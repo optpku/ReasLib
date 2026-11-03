@@ -28,14 +28,6 @@ such bound is `globalDimension R`. -/
 @[stacks 00O6 "uniform projective-dimension bound"]
 #check @HasGlobalDimensionLE
 
-@[stacks 00O6 "module-category transfer"]
-#check @HasGlobalDimensionLE.hasProjectiveDimensionLE_of_module
-
 @[stacks 00O6 "global dimension invariant"]
 #check @globalDimension
 
-@[stacks 00O6 "global dimension realizes a bound"]
-#check @hasGlobalDimensionLE_globalDimension
-
-@[stacks 00O6 "global dimension is minimal"]
-#check @globalDimension_le

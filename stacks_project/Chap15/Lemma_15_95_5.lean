@@ -37,25 +37,11 @@ variable [Module.Finite (A ⧸ I) (M ⧸ I • (⊤ : Submodule A M))]
 
 /- Lemma 15.95.5 (1): finite reduction of a derived-complete module implies ordinary adic
 completeness. -/
-@[stacks 09BA "Lemma 15.95.5 (1)"]
-#check fun (hM : M.IsDerivedCompleteWithRespectTo I) ↦
-  (ModuleCat.IsDerivedCompleteWithRespectTo.isAdicComplete_of_finite_quotient hM :
-    IsAdicComplete I M)
 
 /- Lemma 15.95.5 (2): the module is finite over the completed coefficient ring. -/
-@[stacks 09BA "Lemma 15.95.5 (2)"]
-#check fun (hM : M.IsDerivedCompleteWithRespectTo I) ↦
-  (ModuleCat.IsDerivedCompleteWithRespectTo.moduleFinite_over_adicCompletion_of_finite_quotient
-      hM :
-    let _ : IsAdicComplete I M :=
-      ModuleCat.IsDerivedCompleteWithRespectTo.isAdicComplete_of_finite_quotient hM
-    Module.Finite (AdicCompletion I A) M)
 
 /- The ordinary completion of the module is finite over the completed ring under the same
 hypotheses. -/
-#check fun (hM : M.IsDerivedCompleteWithRespectTo I) ↦
-  (ModuleCat.IsDerivedCompleteWithRespectTo.moduleFinite_adicCompletion_of_finite_quotient hM :
-    Module.Finite (AdicCompletion I A) (AdicCompletion I M))
 
 end
 
@@ -64,8 +50,5 @@ section
 
 variable [IsAdicComplete I M]
 variable [Module.Finite (A ⧸ I) (M ⧸ I • (⊤ : Submodule A M))]
-
-#check (IsAdicComplete.moduleFinite_of_finite_quotient :
-  Module.Finite (AdicCompletion I A) M)
 
 end

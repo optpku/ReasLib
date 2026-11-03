@@ -41,34 +41,4 @@ def evalIso (n : ℕ) :
       (evaluation SimplexCategory A).obj ⦋n⦌ :=
   Iso.refl _
 
-/-- The alternating coface map complex preserves limits of any shape that exists in the
-coefficient category. -/
-@[stacks 019I "alternating coface map complex preserves limits"]
-instance preservesLimitsOfShape (J : Type w) [Category.{w'} J] [HasLimitsOfShape J A] :
-    PreservesLimitsOfShape J (AlgebraicTopology.alternatingCofaceMapComplex A) := sorry
-
-/-- The alternating coface map complex preserves colimits of any shape that exists in the
-coefficient category. -/
-@[stacks 019I "alternating coface map complex preserves colimits"]
-instance preservesColimitsOfShape (J : Type w) [Category.{w'} J] [HasColimitsOfShape J A] :
-    PreservesColimitsOfShape J (AlgebraicTopology.alternatingCofaceMapComplex A) := sorry
-
-/-- The alternating coface map complex preserves finite limits whenever the coefficient category
-has finite limits. -/
-@[stacks 019I "alternating coface map complex preserves finite limits"]
-instance preservesFiniteLimits [HasFiniteLimits A] :
-    PreservesFiniteLimits (AlgebraicTopology.alternatingCofaceMapComplex A) := sorry
-
-/-- The alternating coface map complex preserves finite colimits whenever the coefficient category
-has finite colimits. -/
-@[stacks 019I "alternating coface map complex preserves finite colimits"]
-instance preservesFiniteColimits [HasFiniteColimits A] :
-    PreservesFiniteColimits (AlgebraicTopology.alternatingCofaceMapComplex A) := sorry
-
-/-- The alternating coface map complex, bundled as an exact functor. -/
-@[stacks 019I "bundled exact alternating coface map complex"]
-noncomputable def exactFunctor [HasFiniteLimits A] [HasFiniteColimits A] :
-    CosimplicialObject A ⥤ₑ CochainComplex A ℕ :=
-  ExactFunctor.of (AlgebraicTopology.alternatingCofaceMapComplex A)
-
 end AlgebraicTopology.alternatingCofaceMapComplex

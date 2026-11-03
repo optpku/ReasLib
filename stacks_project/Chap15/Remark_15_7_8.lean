@@ -26,14 +26,3 @@ equivalences, without imposing strict equality on chosen quotient objects.
 #check @FiberProductBaseChangeSituation.relativeFpFlatModuleProperty
 #check @FiberProductBaseChangeSituation.relativeFpFlatQuotientProperty
 
-@[stacks 08KR "Remark 15.7.8 (2)"]
-#check @FiberProductBaseChangeSituation.relativeFpFlatPullbackProperty
-#check @FiberProductBaseChangeSituation.relativeFpFlatPullbackQuotientProperty
-
-#check @FiberProductBaseChangeSituation.RelativeFpFlatQuotient.baseChangeFunctor
-#check @FiberProductBaseChangeSituation.RelativeFpFlatQuotient.fiberProductFunctor
-#check @FiberProductBaseChangeSituation.RelativeFpFlatQuotient.baseChangeFunctor_obj_hom
-#check @FiberProductBaseChangeSituation.RelativeFpFlatQuotient.fiberProductUnderFunctor_obj_hom
-
-@[stacks 08KR "Remark 15.7.8"]
-#check @FiberProductBaseChangeSituation.RelativeFpFlatQuotient.baseChange_isEquivalence

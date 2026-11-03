@@ -28,8 +28,4 @@ variable (f : X ⟶ Spec (CommRingCat.of k))
 `X ×[Spec k] Spec (AlgebraicClosure k)` carries the canonical action of
 `Gal(AlgebraicClosure k / k)ᵐᵒᵖ` by automorphisms.  This is the algebraic-closure specialization
 of the neutral field-extension Galois action. -/
-@[stacks 038A] #check
-  (AlgebraicGeometry.FieldExtension.Galois.opAutHom k (AlgebraicClosure k) f :
-    (Gal(AlgebraicClosure k/k))ᵐᵒᵖ →*
-      CategoryTheory.Aut
-        (AlgebraicGeometry.FieldExtension.baseChange k (AlgebraicClosure k) f))
+

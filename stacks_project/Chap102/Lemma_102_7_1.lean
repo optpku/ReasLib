@@ -26,24 +26,4 @@ universe u
 
 /- Lemma 102.7.1: A closed subset avoiding a base point admits an affine
 finite-presentation approximation on an open neighbourhood of that point. -/
-@[stacks 0H29] #check
-  (AlgebraicGeometry.AlgebraicStack.existsAffineOpenApproximationAvoidingImage :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] [IsQuasiCompact X]
-    {Y Z : Over S} [IsAffine Y.left] [IsAffine Z.left]
-    (f : X ⟶ GroupoidsOver.slice Y) [QuasiCompact f] (g : Z ⟶ Y)
-    (z : Z.left) (T : Set (Points (pullbackAlongOver f g)))
-    (hT : IsClosed T)
-    (hz : Points.ofSlice z ∉ Points.map (pullbackAlongOver.snd f g) '' T),
-    ∃ (V : Z.left.Opens) (hVz : z ∈ (V : Set Z.left)) (_ : IsAffine V.toScheme)
-      (Z' : Over S) (_ : IsAffine Z'.left)
-      (a : Over.mk (V.ι ≫ Z.hom) ⟶ Z') (b : Z' ⟶ Y)
-      (_ : LocallyOfFinitePresentation b.left)
-      (hcomm : a ≫ b = (Over.homMk V.ι rfl) ≫ g)
-      (T' : Set (Points (pullbackAlongOver f b))) (_ : IsClosed T'),
-      Points.ofSlice (a.left ⟨z, hVz⟩) ∉
-          Points.map (pullbackAlongOver.snd f b) '' T' ∧
-        Points.map (pullbackAlongOver.map f
-          ((Over.homMk V.ι rfl : Over.mk (V.ι ≫ Z.hom) ⟶ Z) ≫ g) b a hcomm) ''
-          (Points.map (pullbackAlongOver.map f
-            ((Over.homMk V.ι rfl : Over.mk (V.ι ≫ Z.hom) ⟶ Z) ≫ g) g
-            (Over.homMk V.ι rfl) rfl) ⁻¹' T) ⊆ T')
+

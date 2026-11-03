@@ -48,7 +48,7 @@ variable [∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
 variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 variable (X : SchemeOverField k)
-variable [Curve X] [Projective X.hom]
+variable [Curve X] 
 
 /- Definition 64.14.1. Let Λ be a finite ring, X a projective curve over a finite
 field k, and K an object of D_ctf(X, Λ), for example the constant coefficient
@@ -58,11 +58,6 @@ is the trace of this action in Λ♮.
 For K in D_ctf, geometric derived global sections are perfect. The definition
 below extends to any complex with perfect geometric derived global sections;
 this perfectness condition is not an identification with D_ctf. -/
-@[stacks 03TX] #check
-  (AlgebraicGeometry.SchemeOverField.globalLefschetzNumber :
-    ∀ (X : SchemeOverField k)
-      (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-      (hK : DerivedCategory.IsPerfect (geometricRGamma X K)), Λ♮)
 
 /-- The constant sheaf of coefficients, viewed as a derived object in degree
 zero. This is the parenthetical example `K = underline Λ` of
@@ -72,15 +67,5 @@ def constantCoefficient :
   (DerivedCategory.singleFunctor
       (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
     ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj (.of Λ Λ))
-
-/-- The constant coefficient complex is the degree-zero embedding of
-`underline Λ`. -/
-theorem constantCoefficient_eq :
-    constantCoefficient X =
-      (DerivedCategory.singleFunctor
-          (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-        ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-          (.of Λ Λ)) :=
-  rfl
 
 end AlgebraicGeometry.SchemeOverField

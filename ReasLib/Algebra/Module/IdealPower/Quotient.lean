@@ -413,24 +413,6 @@ theorem positiveMapIso_inv_app (I : Ideal R) {M N : ModuleCat.{v} R}
     (e : M ≅ N) (n : ℕ) :
     (positiveMapIso I e).inv.app (Opposite.op n) = positiveMapApp I e.inv n := rfl
 
-/-- The limit of the positive sequential quotient system is the adic completion. -/
-@[stacks 0EGS "adic completion as a sequential ideal-power quotient limit"]
-noncomputable def positiveLimitIso (I : Ideal R) (M : ModuleCat.{v} R) :
-    limit (positiveSystem I M) ≅ ModuleCat.of R (AdicCompletion I M) :=
-  (AdicCompletion.positiveQuotientSystem I M).toSequentialLimitIso ≪≫
-    AdicCompletion.positiveQuotientLimitIso I M
-
-/-- The inverse limit comparison projects to evaluation modulo `I ^ (n + 1)`. -/
-@[stacks 0EGS "adic completion sequential projection comparison"]
-theorem positiveLimitIso_inv_comp_π (I : Ideal R) (M : ModuleCat.{v} R) (n : ℕ) :
-    (positiveLimitIso I M).inv ≫ limit.π (positiveSystem I M) (Opposite.op n) =
-      ModuleCat.ofHom (AdicCompletion.eval I M (n + 1)) := by
-  simp only [positiveLimitIso, Iso.trans_inv, Category.assoc,
-    PNatInverseSystem.toSequentialLimitIso, HasLimit.isoOfEquivalence_inv_π,
-    Iso.refl_hom, NatTrans.id_app]
-  exact limit.isoLimitCone_inv_π (AdicCompletion.positiveQuotientLimitCone I M)
-    (PNatInverseSystem.indexEquivalence.functor.obj (Opposite.op n))
-
 end PowerQuotient
 
 end Ideal

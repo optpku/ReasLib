@@ -25,13 +25,8 @@ open CategoryTheory
 `D(Ab(ℕ))` is the canonical specialization of `DerivedLimit.functor`.  The stagewise evaluation
 and derived tower are recalled from the neutral sequential-limit API; no chapter-owned notation is
 introduced. -/
-@[stacks 08U4]
-#check
-  (DerivedLimit.functor AddCommGrpCat :
-    DerivedCategory (SequentialInverseSystem AddCommGrpCat) ⥤ DerivedCategory AddCommGrpCat)
 
 #check @DerivedLimit.Stage.evaluation
 #check @DerivedLimit.Stage.derivedEvaluation
-#check @DerivedLimit.Stage.tower
-#check @DerivedLimit.Stage.towerFunctor
+
 #synth HasDerivedCategory (SequentialInverseSystem AddCommGrpCat)

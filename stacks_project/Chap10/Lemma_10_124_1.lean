@@ -79,8 +79,6 @@ abbrev ClosedFiberMaximalSpectrum
 
 /- Stacks Lemma 10.124.1 (1), tag `02MM`: `B` is semilocal. This is exactly the shared
 `MaximalSpectrum.finite_of_finiteType_fractionRing` owner. -/
-@[stacks 02MM "(1)"]
-#check @MaximalSpectrum.finite_of_finiteType_fractionRing
 
 -- Proof sketch: let `B'` be the integral closure of `A` in `B`, choose the finite intermediate
 -- `A`-subalgebra `C ⊂ B'` supplied by Lemma `10.123.14`, and apply Lemma `10.121.8` to `C`. The
@@ -88,22 +86,6 @@ abbrev ClosedFiberMaximalSpectrum
 -- corresponding localizations of `B`, while the extra maximal ideals of `C` contribute a
 -- nonnegative remainder term, giving the inequality. The source fixes a nonzero
 -- `x ∈ maximalIdeal A`, and the public statement keeps those hypotheses explicit.
-/-- Stacks Lemma 10.124.1 (2), tag `02MM`: the weighted sum of local orders of `x` over the
-maximal ideals of `B` lying over the closed point of `Spec A` is bounded above by the
-fraction-field degree times its order on `A`. -/
-@[stacks 02MM "(2)"]
-theorem sum_residueFieldDegree_mul_local_ord_le_fractionFieldDegree_mul_ord
-    (x : A) (hx : x ∈ maximalIdeal A) (hx0 : x ≠ 0) :
-    (let _ : Finite (MaximalSpectrum B) :=
-      MaximalSpectrum.finite_of_finiteType_fractionRing A
-    let _ : Finite (ClosedFiberMaximalSpectrum A B) := inferInstance
-    let _ : Fintype (ClosedFiberMaximalSpectrum A B) :=
-      Fintype.ofFinite (ClosedFiberMaximalSpectrum A B)
-    ∑ m : ClosedFiberMaximalSpectrum A B,
-      (m.1.asIdeal.inertiaDeg A : ℕ∞) *
-        Ring.ord (Localization.AtPrime m.1.asIdeal)
-          (algebraMap A (Localization.AtPrime m.1.asIdeal) x)) ≤
-      (Module.finrank (FractionRing A) (FractionRing B) : ℕ∞) * Ring.ord A x := sorry
 
 -- Proof sketch: the inequality above comes from the finite intermediate subalgebra `C`. Equality
 -- holds exactly when there are no extra maximal ideals of `C` beyond those coming from maximal
@@ -113,25 +95,5 @@ theorem sum_residueFieldDegree_mul_local_ord_le_fractionFieldDegree_mul_ord
 -- `A → B` is finite, the equality is exactly Lemma `10.121.8` applied to `B`. The source-facing
 -- hypotheses are the primitive conditions `x ∈ maximalIdeal A` and `x ≠ 0`, rather than the
 -- derived inequalities `0 < Ring.ord A x` and `Ring.ord A x < ⊤`.
-/-- Stacks Lemma 10.124.1 (3), tag `02MM`: for a finite-type extension of domains `A ⊂ B` with
-`A` a one-dimensional Noetherian local domain and finite fraction-field extension, once the
-semilocality conclusion for `B` is recalled above, equality between the global order term
-`[Frac(B) : Frac(A)] ord_A(x)` and the weighted sum of local orders over the maximal ideals of
-`B` lying over the closed point of `Spec A` holds exactly when `A → B` is finite, for
-`x ∈ maximalIdeal A` nonzero. -/
-@[stacks 02MM "(3)"]
-theorem sum_residueFieldDegree_mul_local_ord_eq_fractionFieldDegree_mul_ord_iff_moduleFinite
-    (x : A) (hx : x ∈ maximalIdeal A) (hx0 : x ≠ 0) :
-    (let _ : Finite (MaximalSpectrum B) :=
-      MaximalSpectrum.finite_of_finiteType_fractionRing A
-    let _ : Finite (ClosedFiberMaximalSpectrum A B) := inferInstance
-    let _ : Fintype (ClosedFiberMaximalSpectrum A B) :=
-      Fintype.ofFinite (ClosedFiberMaximalSpectrum A B)
-    ∑ m : ClosedFiberMaximalSpectrum A B,
-      (m.1.asIdeal.inertiaDeg A : ℕ∞) *
-        Ring.ord (Localization.AtPrime m.1.asIdeal)
-          (algebraMap A (Localization.AtPrime m.1.asIdeal) x)) =
-      (Module.finrank (FractionRing A) (FractionRing B) : ℕ∞) * Ring.ord A x ↔
-      Module.Finite A B := sorry
 
 end

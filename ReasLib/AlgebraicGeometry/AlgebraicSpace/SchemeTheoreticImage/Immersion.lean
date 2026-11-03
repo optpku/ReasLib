@@ -19,15 +19,4 @@ open CategoryTheory AlgebraicGeometry
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage
 
-/-- An immersion of algebraic spaces that is quasi-compact or has reduced source
-maps to any scheme-theoretic image as an open immersion with scheme-theoretically
-dense and topologically dense image. -/
-theorem isOpenImmersion_and_dense_toImage_of_quasiCompact_or_isReduced
-    {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsImmersion f] [IsSchemeTheoreticImage f toImage ι]
-    (hqc_or_red : QuasiCompact f ∨ IsReduced X) :
-    IsOpenImmersion toImage ∧ Open.IsSchemeTheoreticallyDense toImage ∧ Dominant toImage :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage

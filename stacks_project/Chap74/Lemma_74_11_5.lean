@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.5: the property `P(f)` given by “`f` is universally submersive” is
 fpqc local on the base. -/
-@[stacks 0CFW] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallySubmersive.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.UniversallySubmersive S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

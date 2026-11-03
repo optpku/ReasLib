@@ -22,15 +22,11 @@ section
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
 variable (X : AlgebraicSpace (Spec (CommRingCat.of A)))
-variable (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) [Proper f]
-variable (F : X.Modules) [F.IsCoherent]
+variable (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) 
 
 /- Situation 69.22.1: `A` is a Noetherian ring, `I` is an ideal of `A`,
 `f : X ⟶ Spec(A)` is a proper morphism of algebraic spaces, and `F` is a coherent
 sheaf on `X`. -/
-@[stacks 08AV] #check (AlgebraicGeometry.AlgebraicSpace.Proper :
-  (X ⟶ AlgebraicGeometry.AlgebraicSpace.ofOver
-    (Over.mk (𝟙 (Spec (CommRingCat.of A))))) → Prop)
 
 /- Assumption (1): `A` is a Noetherian ring. -/
 #check (inferInstance : IsNoetherianRing A)
@@ -39,10 +35,7 @@ sheaf on `X`. -/
 #check (I : Ideal A)
 
 /- Assumption (3): `f : X ⟶ Spec(A)` is a proper morphism of algebraic spaces. -/
-#check (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A)))))
-#check (inferInstance : Proper f)
 
 /- Assumption (4): `F` is a coherent sheaf on `X`. -/
-#check (inferInstance : F.IsCoherent)
 
 end

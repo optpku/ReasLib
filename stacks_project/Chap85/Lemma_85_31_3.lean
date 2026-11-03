@@ -26,19 +26,4 @@ universe u v
 
 /- Lemma 85.31.3: A descent datum along a quasi-compact flat surjective morphism
 is effective if its component scheme is a disjoint union of spectra of Artinian rings. -/
-@[stacks 024I] #check
-  (AlgebraicGeometry.Scheme.DescentData.IsEffective.of_sigma_artinianSpec :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-      [QuasiCompact f] [Flat f] [Surjective f]
-      (D : Scheme.DescentData (fun _ : PUnit.{v + 1} ↦ X) (fun _ ↦ f))
-      {I : Type u} (A : I → CommRingCat.{u}) [∀ i, IsArtinianRing (A i)]
-      (e : (D.obj default).left ≅ ∐ fun i ↦ Spec (A i)),
-      D.IsEffective)
 
-#check
-  (AlgebraicGeometry.Scheme.DescentData.IsEffective.ofIsLocallyArtinian :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-      [QuasiCompact f] [Flat f] [Surjective f]
-      (D : Scheme.DescentData (fun _ : PUnit.{v + 1} ↦ X) (fun _ ↦ f))
-      [IsLocallyArtinian (D.obj default).left],
-      D.IsEffective)

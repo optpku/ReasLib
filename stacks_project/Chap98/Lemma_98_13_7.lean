@@ -35,14 +35,5 @@ namespace AlgebraicGeometry.Groupoids.Hom
 representable by algebraic spaces, satisfies (98.13.2.1), has
 `X ⟶ (Sch/S)_fppf` limit preserving on objects, and has `Y` limit
 preserving, then `f` is smooth. -/
-@[stacks 07XX] #check
-  (AlgebraicGeometry.Groupoids.Hom.Smooth.of_isSmoothOnPredeformations :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    (hf : relativelyRepresentableByAlgebraicSpaces f)
-    [IsSmoothOnPredeformations f]
-    [LimitPreservingOnObjects (baseProjection.{u + 1, u, u + 1} X)]
-    [LimitPreserving Y],
-    Smooth f)
 
 end AlgebraicGeometry.Groupoids.Hom

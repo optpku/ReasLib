@@ -55,17 +55,6 @@ def of
     HasCancellationProperty P where
   of_comp := of_comp
 
-/-- A morphism property of `WAdm^count` has the cancellation property iff
-`P ψ` and `P (φ.comp ψ)` imply `P φ` for continuous maps. -/
-theorem iff :
-    HasCancellationProperty P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        [CommRing C] [TopologicalSpace C] [IsWeaklyAdmissibleRing C] [IsCountablyIndexed C]
-        (φ : B →+* A) (ψ : C →+* B),
-        Continuous φ → Continuous ψ → P ψ → P (φ.comp ψ) → P φ := sorry
-
 end HasCancellationProperty
 
 end TopologicalRing

@@ -37,38 +37,4 @@ noncomputable def colimitMap (A : Hom f) :
       Ring.DirectLimit A.target (fun i j h ↦ A.targetMap i j h) :=
   Ring.DirectLimit.map A.map (fun _ _ h ↦ A.map_comm h)
 
-/-- The induced colimit map restricts on each source stage to the stagewise
-map followed by the corresponding target-stage inclusion. -/
-@[stacks 00R0 "directed approximation colimit map"]
-theorem colimitMap_comp_of (A : Hom f) (i : A.index) :
-    A.colimitMap.comp
-        (Ring.DirectLimit.of A.source
-          (fun i j h ↦ A.sourceMap i j h) i) =
-      (Ring.DirectLimit.of A.target
-        (fun i j h ↦ A.targetMap i j h) i).comp (A.map i) := sorry
-
-/-- The induced colimit map sends a source-stage generator to the target-stage
-generator determined by the stagewise map. -/
-@[simp, stacks 00R0 "directed approximation colimit map"]
-theorem colimitMap_of (A : Hom f) (i : A.index) (x : A.source i) :
-    A.colimitMap
-        (Ring.DirectLimit.of A.source
-          (fun i j h ↦ A.sourceMap i j h) i x) =
-      Ring.DirectLimit.of A.target
-        (fun i j h ↦ A.targetMap i j h) i (A.map i x) := sorry
-
-/-- After the chosen colimit identifications, the induced colimit map is the
-prescribed limiting ring homomorphism. -/
-@[stacks 00R0 "directed approximation colimit map"]
-theorem targetColimit_comp_colimitMap (A : Hom f) :
-    A.targetColimit.toRingHom.comp A.colimitMap =
-      f.comp A.sourceColimit.toRingHom := sorry
-
-/-- The chosen target-colimit equivalence evaluates the induced colimit map
-through the prescribed limiting ring homomorphism. -/
-@[simp, stacks 00R0 "directed approximation colimit map"]
-theorem targetColimit_colimitMap (A : Hom f)
-    (x : Ring.DirectLimit A.source (fun i j h ↦ A.sourceMap i j h)) :
-    A.targetColimit (A.colimitMap x) = f (A.sourceColimit x) := sorry
-
 end Ring.DirectLimit.Algebra.Approximation.Hom

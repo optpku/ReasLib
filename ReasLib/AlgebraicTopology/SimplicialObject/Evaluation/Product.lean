@@ -29,10 +29,4 @@ namespace CategoryTheory.CosimplicialObject.Pointlike
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The diagonal reindexing of a pointlike cosimplicial object is pointlike in `C × C`. -/
-@[stacks 08QC "diagonal pointlike cosimplicial object"]
-theorem hasHomSpaces_diag (Ubullet : CosimplicialObject C)
-    (hUbullet : HasHomSpaces Ubullet) :
-    HasHomSpaces (Functor.mapCosimplicialObject (Functor.diag C) Ubullet) := sorry
-
 end CategoryTheory.CosimplicialObject.Pointlike

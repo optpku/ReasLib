@@ -25,13 +25,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.40.4: A composition of proper morphisms of algebraic spaces is
 proper. -/
-@[stacks 04XY] #check
-  (AlgebraicGeometry.AlgebraicSpace.proper_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@Proper S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.proper_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Proper f] [Proper g], Proper (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicSpace

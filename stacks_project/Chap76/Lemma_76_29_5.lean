@@ -28,27 +28,10 @@ ring `R` whose structure morphism
 `f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))` is proper and flat.
 If the special fibre `fiber f (IsLocalRing.closedPoint R)` is reduced, then `X`
 is reduced. -/
-@[stacks 0E0B] #check
-  (AlgebraicGeometry.AlgebraicSpace.isReduced_of_proper_flat_of_isReduced_specialFiber :
-    ∀
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R)))))
-    [Proper f] [Flat f]
-    [IsReduced (fiber f (IsLocalRing.closedPoint R))],
-    IsReduced X)
 
 /- Lemma 76.29.5 (2): Let `X` be an algebraic space over a discrete valuation
 ring `R` whose structure morphism
 `f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))` is proper and flat.
 If the special fibre `fiber f (IsLocalRing.closedPoint R)` is reduced, then the
 generic fibre `fiber f (genericPoint (Spec (CommRingCat.of R)))` is reduced. -/
-@[stacks 0E0B] #check
-  (AlgebraicGeometry.AlgebraicSpace.isReduced_genericFiber_of_proper_flat_of_isReduced_specialFiber :
-    ∀
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R)))))
-    [Proper f] [Flat f]
-    [IsReduced (fiber f (IsLocalRing.closedPoint R))],
-    IsReduced (fiber f (genericPoint (Spec (CommRingCat.of R)))))
+

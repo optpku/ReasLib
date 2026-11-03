@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.IsEffectiveCartierDivisor
 
-/-- The inclusion of the open complement of an effective Cartier divisor is affine. -/
-theorem isAffineHom_closedImmersionComplement {S D : Scheme.{u}} (i : D ⟶ S)
-    [AlgebraicGeometry.IsEffectiveCartierDivisor i] :
-    IsAffineHom (closedImmersionComplement i).ι := sorry
-
-/-- The open complement of an effective Cartier divisor is scheme-theoretically dense. -/
-theorem schemeTheoreticallyDense_closedImmersionComplement {S D : Scheme.{u}} (i : D ⟶ S)
-    [AlgebraicGeometry.IsEffectiveCartierDivisor i] :
-    schemeTheoreticallyDense (closedImmersionComplement i) := sorry
-
 end AlgebraicGeometry.IsEffectiveCartierDivisor

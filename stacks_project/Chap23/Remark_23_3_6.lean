@@ -15,8 +15,3 @@ import StacksCheckRecall
 rings does not preserve all colimits. -/
 open CategoryTheory CategoryTheory.Limits
 
-@[stacks 07GY]
-#check (DividedPowerRing.forgetCommRing.notPreservesColimits :
-  ¬ PreservesColimits DividedPowerRing.forgetCommRing)
-
-#check @DividedPowerRing.forgetCommRing.notPreservesPushouts

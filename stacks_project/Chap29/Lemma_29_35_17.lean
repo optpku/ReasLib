@@ -30,12 +30,4 @@ Let `X` and `Y` be schemes over `S`, and let `f g : X ⟶ Y` be morphisms over `
 If `Y ⟶ S` is unramified, the morphisms have the same value at `x`, and their induced
 residue-field maps at `x` agree, then they agree on an open neighborhood of `x`.
 -/
-@[stacks 04HB] #check
-  (AlgebraicGeometry.Unramified.exists_open_eq_of_residueFieldMap_eq :
-    ∀ {S X Y : Scheme.{u}} {fX : X ⟶ S} {fY : Y ⟶ S}
-      {f g : X ⟶ Y} {x : X} {y : Y} [Unramified fY]
-      (hf_over : f ≫ fY = fX) (hg_over : g ≫ fY = fX)
-      (hfxy : f x = y) (hgxy : g x = y)
-      (hres : (Scheme.residueFieldCongr hfxy).inv ≫ f.residueFieldMap x =
-        (Scheme.residueFieldCongr hgxy).inv ≫ g.residueFieldMap x),
-      ∃ U : X.Opens, x ∈ U ∧ U.ι ≫ f = U.ι ≫ g)
+

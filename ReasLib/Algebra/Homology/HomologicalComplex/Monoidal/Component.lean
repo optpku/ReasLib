@@ -48,44 +48,6 @@ noncomputable def unitHomComponent
     𝟙_ C ⟶ K.X 0 :=
   (singleObjXSelf c 0 (𝟙_ C)).inv ≫ f.f 0
 
-/-- A morphism out of a tensor product is determined by all of its homogeneous components. -/
-@[ext]
-theorem tensorHom_ext
-    {K L M : HomologicalComplex C c} [K.HasTensor L]
-    {f g : tensorObj K L ⟶ M}
-    (h : ∀ i j : I, tensorHomComponent f i j = tensorHomComponent g i j) :
-    f = g := sorry
-
-/-- A morphism out of the tensor-unit complex is determined by its degree-zero component. -/
-@[ext]
-theorem unitHom_ext {K : HomologicalComplex C c} {f g : tensorUnit C c ⟶ K}
-    (h : unitHomComponent f = unitHomComponent g) :
-    f = g := sorry
-
-/-- Taking a homogeneous tensor component commutes with postcomposition. -/
-@[reassoc]
-theorem tensorHomComponent_comp
-    {K L M N : HomologicalComplex C c} [K.HasTensor L]
-    (f : tensorObj K L ⟶ M) (g : M ⟶ N) (i j : I) :
-    tensorHomComponent (f ≫ g) i j = tensorHomComponent f i j ≫ g.f (i + j) := sorry
-
-/-- Taking a homogeneous tensor component commutes with maps in both tensor factors. -/
-@[reassoc]
-theorem tensorHomComponent_tensorHom
-    {K K' L L' M : HomologicalComplex C c}
-    [K.HasTensor L] [K'.HasTensor L']
-    (f : K ⟶ K') (g : L ⟶ L') (h : tensorObj K' L' ⟶ M) (i j : I) :
-    tensorHomComponent (tensorHom f g ≫ h) i j =
-      (f.f i ⊗ₘ g.f j) ≫ tensorHomComponent h i j := sorry
-
-/-- Taking the tensor-unit component commutes with postcomposition. -/
-@[reassoc]
-theorem unitHomComponent_comp
-    {K L : HomologicalComplex C c} (f : tensorUnit C c ⟶ K) (g : K ⟶ L) :
-    unitHomComponent (f ≫ g) = unitHomComponent f ≫ g.f 0 := sorry
-
-
-
 end HomologicalComplex.Monoidal
 
 end

@@ -18,10 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsLocallyNoetherian
 
-/-- Local Noetherianity of schemes is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal
-      (AlgebraicGeometry.IsLocallyNoetherian : ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.IsLocallyNoetherian

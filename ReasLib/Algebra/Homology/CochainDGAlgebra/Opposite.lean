@@ -342,45 +342,11 @@ def opposite (f : Hom A B) : Hom A.opposite B.opposite where
   map_one := f.map_one
   map_mul := opposite_map_mul f
 
-/-- The underlying cochain map of the opposite homomorphism is unchanged. -/
-@[simp, stacks 09JG "underlying map of an opposite homomorphism"]
-theorem opposite_toCochainMap {A B : CochainDGAlgebra.{u, v} R} (f : Hom A B) :
-    f.opposite.toCochainMap = f.toCochainMap := rfl
-
 /-- The opposite homomorphism acts degreewise as the original homomorphism. -/
 @[simp, stacks 09JG "opposite homomorphism evaluation"]
 theorem opposite_apply (f : Hom A B) (n : ℤ) (a : A.X n) :
     f.opposite n a = f n a := rfl
 
-/-- Taking the opposite of an identity homomorphism gives an identity homomorphism. -/
-@[simp, stacks 09JG "opposite homomorphism identity"]
-theorem opposite_id (A : CochainDGAlgebra.{u, v} R) :
-    (Hom.id A).opposite = Hom.id A.opposite := rfl
-
-/-- Taking opposites preserves composition of cochain-DGA homomorphisms. -/
-@[simp, stacks 09JG "opposite homomorphism composition"]
-theorem opposite_comp (g : Hom B C) (f : Hom A B) :
-    (Hom.comp g f).opposite = Hom.comp g.opposite f.opposite := rfl
-
 end Hom
-
-/-- The endofunctor taking a cochain DGA and its homomorphisms to their opposites. -/
-@[stacks 09JG "opposite cochain-DGA functor"]
-def oppositeFunctor (R : Type u) [CommRing R] :
-    CochainDGAlgebra.{u, v} R ⥤ CochainDGAlgebra.{u, v} R where
-  obj := opposite
-  map := Hom.opposite
-  map_id := Hom.opposite_id
-  map_comp := fun f g ↦ Hom.opposite_comp g f
-
-/-- The opposite functor acts on objects by `CochainDGAlgebra.opposite`. -/
-@[simp, stacks 09JG "opposite functor on objects"]
-theorem oppositeFunctor_obj (A : CochainDGAlgebra.{u, v} R) :
-    (oppositeFunctor R).obj A = A.opposite := rfl
-
-/-- The opposite functor acts on morphisms by `CochainDGAlgebra.Hom.opposite`. -/
-@[simp, stacks 09JG "opposite functor on morphisms"]
-theorem oppositeFunctor_map {A B : CochainDGAlgebra.{u, v} R} (f : A ⟶ B) :
-    (oppositeFunctor R).map f = f.opposite := rfl
 
 end CochainDGAlgebra

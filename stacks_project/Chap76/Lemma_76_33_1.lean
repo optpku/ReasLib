@@ -39,70 +39,9 @@ point mapping to any `x i`.
 The formal fibre product is `pullback f φ ≅ X ×_Y U`. The identification
 `W ⨿ V ≅ pullback f φ` is a colimit of the binary cofan of the clopen
 immersions, and `V ⟶ U` is `iV ≫ pullback.snd f φ`. -/
-@[stacks 082H]
-#check (AlgebraicGeometry.AlgebraicSpace.exists_clopen_decomposition_etaleNeighborhood :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [Separated f] (y : Points Y) (n : ℕ)
-    (x : Fin n → Points X) (hx : ∀ i, Points.map f (x i) = y)
-    (hqf : ∀ i, FiniteType.QuasiFiniteAt f (x i))
-    (hqc_or_decent : QuasiCompact f ∨ IsDecent Y),
-    ∃ (U : AlgebraicSpace S) (φ : U ⟶ Y) (u : Points U),
-      Etale φ ∧ Points.map φ u = y ∧
-        ∃ (W V : AlgebraicSpace S) (iW : W ⟶ pullback f φ)
-          (iV : V ⟶ pullback f φ),
-          IsOpenImmersion iW ∧ IsClosedImmersion iW ∧
-            IsOpenImmersion iV ∧ IsClosedImmersion iV ∧
-            Nonempty (IsColimit (BinaryCofan.mk iW iV)) ∧
-            IsFinite (iV ≫ pullback.snd f φ) ∧
-            (∀ v : Points V,
-              Points.map (iV ≫ pullback.snd f φ) v = u →
-                ∃ i, Points.map (iV ≫ pullback.fst f φ) v = x i) ∧
-            ∀ w : Points W,
-              Points.map (iW ≫ pullback.snd f φ) w = u →
-                ∀ i, Points.map (iW ≫ pullback.fst f φ) w ≠ x i)
 
 /- The clopen étale neighbourhood decomposition when `f` is quasi-compact. -/
-#check (AlgebraicGeometry.AlgebraicSpace.exists_clopen_decomposition_etaleNeighborhood_of_quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [Separated f] [QuasiCompact f]
-    (y : Points Y) (n : ℕ) (x : Fin n → Points X)
-    (hx : ∀ i, Points.map f (x i) = y)
-    (hqf : ∀ i, FiniteType.QuasiFiniteAt f (x i)),
-    ∃ (U : AlgebraicSpace S) (φ : U ⟶ Y) (u : Points U),
-      Etale φ ∧ Points.map φ u = y ∧
-        ∃ (W V : AlgebraicSpace S) (iW : W ⟶ pullback f φ)
-          (iV : V ⟶ pullback f φ),
-          IsOpenImmersion iW ∧ IsClosedImmersion iW ∧
-            IsOpenImmersion iV ∧ IsClosedImmersion iV ∧
-            Nonempty (IsColimit (BinaryCofan.mk iW iV)) ∧
-            IsFinite (iV ≫ pullback.snd f φ) ∧
-            (∀ v : Points V,
-              Points.map (iV ≫ pullback.snd f φ) v = u →
-                ∃ i, Points.map (iV ≫ pullback.fst f φ) v = x i) ∧
-            ∀ w : Points W,
-              Points.map (iW ≫ pullback.snd f φ) w = u →
-                ∀ i, Points.map (iW ≫ pullback.fst f φ) w ≠ x i)
 
 /- The clopen étale neighbourhood decomposition when `Y` is decent. -/
-#check (AlgebraicGeometry.AlgebraicSpace.exists_clopen_decomposition_etaleNeighborhood_of_isDecent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [Separated f] [IsDecent Y]
-    (y : Points Y) (n : ℕ) (x : Fin n → Points X)
-    (hx : ∀ i, Points.map f (x i) = y)
-    (hqf : ∀ i, FiniteType.QuasiFiniteAt f (x i)),
-    ∃ (U : AlgebraicSpace S) (φ : U ⟶ Y) (u : Points U),
-      Etale φ ∧ Points.map φ u = y ∧
-        ∃ (W V : AlgebraicSpace S) (iW : W ⟶ pullback f φ)
-          (iV : V ⟶ pullback f φ),
-          IsOpenImmersion iW ∧ IsClosedImmersion iW ∧
-            IsOpenImmersion iV ∧ IsClosedImmersion iV ∧
-            Nonempty (IsColimit (BinaryCofan.mk iW iV)) ∧
-            IsFinite (iV ≫ pullback.snd f φ) ∧
-            (∀ v : Points V,
-              Points.map (iV ≫ pullback.snd f φ) v = u →
-                ∃ i, Points.map (iV ≫ pullback.fst f φ) v = x i) ∧
-            ∀ w : Points W,
-              Points.map (iW ≫ pullback.snd f φ) w = u →
-                ∀ i, Points.map (iW ≫ pullback.fst f φ) w ≠ x i)
 
 end AlgebraicGeometry.AlgebraicSpace

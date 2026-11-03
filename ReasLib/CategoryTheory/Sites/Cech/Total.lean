@@ -46,21 +46,6 @@ abbrev rowCechFunctor (U : ι → C) :
     (Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℤ :=
   cechComplexFunctor U ⋙ ComplexShape.embeddingUpNat.extendFunctor A
 
-/-- The rowwise Cech double-complex functor on integer-indexed presheaf complexes. -/
-@[stacks 07MB "double Cech infrastructure for total cup-product constructions"]
-abbrev doubleCechFunctor (U : ι → C) :
-    CochainComplex (Cᵒᵖ ⥤ A) ℤ ⥤ HomologicalComplex₂ A (up ℤ) (up ℤ) :=
-  (rowCechFunctor (A := A) U).mapHomologicalComplex (up ℤ)
-
-/-- The total Cech complex functor obtained from the canonical double-complex totalization.
--/
-@[stacks 07MB "total Cech-complex infrastructure"]
-abbrev totalCechFunctor (U : ι → C) :
-    CochainComplex (Cᵒᵖ ⥤ A) ℤ ⥤ CochainComplex A ℤ :=
-  doubleCechFunctor (A := A) U ⋙
-    (HomologicalComplex₂.totalFunctor A (up ℤ) (up ℤ) (up ℤ) :
-      HomologicalComplex₂ A (up ℤ) (up ℤ) ⥤ HomologicalComplex A (up ℤ))
-
 end CategoryTheory.Cech.Total
 
 end

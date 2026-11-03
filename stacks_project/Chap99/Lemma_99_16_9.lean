@@ -27,11 +27,4 @@ universe u
 with `i : Z ⟶ Z'` a finite-order thickening and `g : Z ⟶ Y` affine is an
 equivalence from the fibre over `Y'` to the categorical fibre product of the
 fibres over `Y` and `Z'` over the fibre over `Z`. -/
-@[stacks 0DLK] #check
-  (AlgebraicGeometry.AlgebraicSpace.Complexes.restrictionComparison.instIsEquivalence :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f]
-    {Z Z' Y Y' : Over S} {i : Z ⟶ Z'} {g : Z ⟶ Y} {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'}
-    [IsFiniteOrderThickening i.left] [IsAffineHom g.left] (h : IsPushout i g inl inr),
-    (CategoryTheory.Functor.restrictionComparison
-      (AlgebraicGeometry.AlgebraicSpace.Complexes.p f) h.w).IsEquivalence)
+

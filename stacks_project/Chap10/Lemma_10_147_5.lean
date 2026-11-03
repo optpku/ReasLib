@@ -22,5 +22,3 @@ canonical map `S ⊗[R] A → A'` is an isomorphism, recalled here through its b
 @[stacks 0CBF "canonical comparison map"]
 #check @TensorProduct.toIntegralClosure
 
-@[stacks 0CBF "ind-smooth base change"]
-#check @TensorProduct.toIntegralClosure_bijective_of_indSmooth

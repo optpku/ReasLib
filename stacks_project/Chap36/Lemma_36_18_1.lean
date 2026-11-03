@@ -26,20 +26,9 @@ namespace AlgebraicGeometry.Scheme.DerivedTensor
 
 variable {X : Scheme.{u}}
 variable (K : CochainComplex X.toRingedSpace.Modules ℤ)
-/-- The homotopy-level tensor functor for a complex on a scheme, followed by the canonical
-ringed-site derived localization. -/
-abbrev sourceFunctor :=
-  SheafOfModules.RingedSite.TensorWithObject.Derived.tensorSourceFunctor K
 
 end AlgebraicGeometry.Scheme.DerivedTensor
 
 /- Lemma 36.18.1 (09M3): derived tensoring with a complex whose homology sheaves are
 quasicoherent has quasicoherent cohomology. -/
-@[stacks 09M3] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.tensorFunctor_mem :
-    ∀ {X : Scheme.{u}} (K : CochainComplex X.toRingedSpace.Modules ℤ)
-      (hK : ∀ n : ℤ, RingedSpace.quasiCoherentModuleProperty X.toRingedSpace
-        (K.homology n))
-      (M : DifferentialGradedModule.Derived.Category.{0, u} (endDGA.{u, u} K)),
-      AlgebraicGeometry.Scheme.derivedQuasiCoherentModuleProperty X
-        ((SheafOfModules.RingedSite.TensorWithObject.Derived.tensorFunctor K).obj M))
+

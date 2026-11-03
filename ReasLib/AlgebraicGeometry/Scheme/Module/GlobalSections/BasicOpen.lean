@@ -26,12 +26,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- Restriction of the global sections of a quasi-coherent module to a basic open is
-localization at the powers of the defining global function. -/
-instance globalSections_isLocalizedModule_basicOpen
-    [CompactSpace X] [QuasiSeparatedSpace X] (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (f : Γ(X, ⊤)) :
-    IsLocalizedModule (.powers f)
-      (ModuleCat.Hom.hom (ℱ.val.map (CategoryTheory.homOfLE (X.basicOpen_le f)).op)) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

@@ -35,15 +35,3 @@ universe u
 #check fun {X : RingedSpace.{u}} (r : ℕ) (F : X.Modules) ↦
   SheafOfModules.IsFiniteLocallyFreeOfRank r F
 
-#check @SheafOfModules.IsLocallyFree.exists_neighborhood
-#check @SheafOfModules.IsLocallyFree.iff_exists_neighborhood
-#check @SheafOfModules.isFiniteLocallyFree_iff
-#check @SheafOfModules.IsFiniteLocallyFree.of_iso
-#check @SheafOfModules.IsFiniteLocallyFree.iff_of_iso
-#check @SheafOfModules.IsFiniteLocallyFree.exists_neighborhood
-#check @SheafOfModules.IsFiniteLocallyFree.iff_exists_neighborhood
-#check @SheafOfModules.isFiniteLocallyFreeOfRank_iff
-#check @SheafOfModules.IsFiniteLocallyFreeOfRank.iff_of_iso
-#check @SheafOfModules.IsFiniteLocallyFreeOfRank.exists_neighborhood
-#check @SheafOfModules.IsFiniteLocallyFreeOfRank.iff_exists_neighborhood
-#check @SheafOfModules.IsFiniteLocallyFreeOfRank.moduleStalkIsoFree

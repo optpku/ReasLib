@@ -23,8 +23,3 @@ The source-faithful local free-summand theorem and its visible-fiber companion a
 @[stacks 0GVC "local free-summand hypothesis"]
 #check @Module.ClosedFiber.HasLocalFreeSummandRankGT
 
-@[stacks 0GVC "splitting a free rank-one summand"]
-#check @Module.ClosedFiber.existsLinearEquivProdOfLocalFreeSummandRankGT
-
-#check @Module.ClosedFiber.hasLocalFreeSummandRankGT_iff_finrank_visible
-#check @Module.ClosedFiber.existsLinearEquivProdOfFinrankVisibleGTDimension

@@ -82,95 +82,9 @@ theorem ofLeftEquivalence.iso
           ρ_ g ≪≫ (λ_ g).symm := by
   rfl
 
-/-- The standard cone built from equivalence data on the left leg is a bilimit cone. -/
-@[stacks 05W9 "standard left-equivalence pseudopullback bilimit"]
-instance ofLeftEquivalence.isBilimit
-    (hf : Bicategory.Equivalence.OnHom f) (g : y ⟶ z) :
-    (ofLeftEquivalence hf g).IsBilimit := sorry
-
 namespace sndEquivalence
 
-/-- The comparison isomorphism aligning the universal map from `P` to the standard cone with
-the target second projection. Naming this alignment keeps the chosen `unit` and `counit`
-computations below independent of implementation `let` bindings. -/
-noncomputable def homIso
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (apexEquivalence P (ofLeftEquivalence hf g)).hom ≅ P.snd :=
-  (ρ_ (apexEquivalence P (ofLeftEquivalence hf g)).hom).symm ≪≫
-    apexEquivalence.homSndIso P (ofLeftEquivalence hf g)
-
-/-- The forward cell of the named second-projection alignment is the composite of the inverse
-right unitor with the universal second-projection comparison. -/
-@[simp]
-theorem homIso.hom
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (homIso P hf).hom =
-      (ρ_ (apexEquivalence P (ofLeftEquivalence hf g)).hom).inv ≫
-        (apexEquivalence.homSndIso P (ofLeftEquivalence hf g)).hom := by
-  rfl
-
-/-- The inverse cell of the named second-projection alignment reverses the universal comparison
-and then the right-unitor alignment. -/
-@[simp]
-theorem homIso.inv
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (homIso P hf).inv =
-      (apexEquivalence.homSndIso P (ofLeftEquivalence hf g)).inv ≫
-        (ρ_ (apexEquivalence P (ofLeftEquivalence hf g)).hom).hom := by
-  rfl
-
 end sndEquivalence
-
-/-- In a bilimit pseudopullback, equivalence data on the left cospan leg induce equivalence
-data on the second projection. -/
-@[stacks 05W9 "pseudopullback second-projection equivalence"]
-noncomputable def sndEquivalence
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    Bicategory.Equivalence.OnHom P.snd :=
-  let T := ofLeftEquivalence hf g
-  let e : P.pt ≌ T.pt := apexEquivalence P T
-  (Bicategory.Equivalence.OnHom.ofEquivalence e).changeHom
-    (sndEquivalence.homIso P hf)
-
-/-- The inverse chosen for the second-projection equivalence is the reverse universal map from
-the standard cone. -/
-@[simp, stacks 05W9 "pseudopullback second-projection inverse readout"]
-theorem sndEquivalence.inv
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (sndEquivalence P hf).inv =
-      (apexEquivalence P (ofLeftEquivalence hf g)).inv := by
-  rfl
-
-/-- The unit selected for the second-projection equivalence is the universal-apex unit
-transported across the named projection alignment. -/
-@[simp]
-theorem sndEquivalence.unit
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (sndEquivalence P hf).unit =
-      Bicategory.Equivalence.OnHom.changeHom.unitIso
-        (Bicategory.Equivalence.OnHom.ofEquivalence
-          (apexEquivalence P (ofLeftEquivalence hf g)))
-        (sndEquivalence.homIso P hf) := by
-  rfl
-
-/-- The counit selected for the second-projection equivalence is the universal-apex counit
-transported across the named projection alignment. -/
-@[simp]
-theorem sndEquivalence.counit
-    (P : PseudoPullbackCone f g) [P.IsBilimit]
-    (hf : Bicategory.Equivalence.OnHom f) :
-    (sndEquivalence P hf).counit =
-      Bicategory.Equivalence.OnHom.changeHom.counitIso
-        (Bicategory.Equivalence.OnHom.ofEquivalence
-          (apexEquivalence P (ofLeftEquivalence hf g)))
-        (sndEquivalence.homIso P hf) := by
-  rfl
 
 /- Data audit (mathlib 4.32): `ofLeftEquivalence` stores its apex, projections, and comparison
 isomorphism explicitly from the supplied `OnHom` data and bicategory coherence.

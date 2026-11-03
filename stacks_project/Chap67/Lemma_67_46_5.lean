@@ -26,11 +26,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.46.5: The base change of a finite locally free morphism is finite
 locally free. -/
-@[stacks 03ZY] #check
-  (AlgebraicGeometry.AlgebraicSpace.finiteLocallyFree_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree S :
-        MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

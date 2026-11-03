@@ -17,11 +17,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- The Picard projection is a stack in groupoids for the fppf topology. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Picard.isStackInGroupoids :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    IsStack.InGroupoids (Scheme.fppfTopology.over S) (Picard.p f))
 
 /- The bundled Picard stack has the Picard category as its total category. -/
-#check (AlgebraicGeometry.AlgebraicSpace.picardStack :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    StackOver.Groupoids (Scheme.fppfTopology.over S))
+

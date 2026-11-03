@@ -169,27 +169,6 @@ theorem exists_refinement_expanded
         ∀ p : ℕ, 0 < p → IsZero (moduleCechCohomology 𝒰 ℱ p) :=
   iff_expanded.mp hℱ hU 𝒱 h𝒱
 
-/-- Lemma 20.11.9 (01EW): Čech acyclicity on a cofinal system of basis-stable covers
-implies positive-degree sheaf-cohomology vanishing on every basis open. -/
-@[stacks 01EW "basiswise cohomology vanishing from cofinal Cech acyclicity"]
-theorem isZero_cohomology
-    [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u})]
-    {B : Set (Opens X.carrier)} {ℱ : X.Modules}
-    (hℱ : IsAcyclicOnBasis ℱ B) (hB : Opens.IsBasis B)
-    {U : Opens X.carrier} (hU : U ∈ B) {p : ℕ} (hp : 0 < p) :
-    IsZero (((moduleUnderlyingSheaf X).obj ℱ).H' p U) := sorry
-
-/-- Module-valued companion of `isZero_cohomology`.  The additive theorem above remains the
-underlying-sheaf view used by the source recall, while this result is the reusable object-level
-statement over `sectionsRingOnOpen X U`. -/
-@[stacks 01EW "module-valued basiswise cohomology vanishing"]
-theorem isZero_module_cohomology
-    {B : Set (Opens X.carrier)} {ℱ : X.Modules}
-    (hℱ : IsAcyclicOnBasis ℱ B) (hB : Opens.IsBasis B)
-    {U : Opens X.carrier} (hU : U ∈ B) {p : ℕ} (hp : 0 < p) :
-    IsZero (moduleCohomologyAtOpen U ℱ p) := sorry
-
 end IsAcyclicOnBasis
 
 end ModuleCech

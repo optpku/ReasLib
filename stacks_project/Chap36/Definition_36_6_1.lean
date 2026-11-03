@@ -23,4 +23,4 @@ cohomology sheaves are supported on `T`. -/
 @[stacks 08DA] #check (AlgebraicGeometry.RingedSpace.ModuleDerived.IsSupportedOn E (T : Set X) : Prop)
 
 /- The canonical predicate is equivalent to the support condition in every cohomological degree. -/
-#check RingedSpace.ModuleDerived.isSupportedOn_iff E (T : Set X)
+

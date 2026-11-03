@@ -18,8 +18,6 @@ import StacksCheckRecall
 
 /- Lemma 10.81.2: an `R`-module `M` is flat if and only if every linear map from a finitely
 presented `R`-module to `M` factors through some finite free `R`-module. -/
-@[stacks 058E]
-#check @Module.Flat.iff_finiteFree_factorization
 
 @[stacks 058E "finite-free factorization owner"]
 #check @Module.Flat.exists_factorization_of_finitePresentation

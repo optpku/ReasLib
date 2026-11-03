@@ -26,13 +26,7 @@ repackaging them in a chapter-specific structure.
 
 /- Lemma 10.154.8 (1), Stacks tag `04GI`: a directed colimit of henselian
 local rings along local homomorphisms is henselian. -/
-@[stacks 04GI "henselian local rings"]
-#check @Ring.DirectLimit.colimitHenselianLocalRing
 
 /- Lemma 10.154.8 (2), Stacks tag `04GI`: a directed colimit of strictly
 henselian local rings along local homomorphisms is strictly henselian. -/
-@[stacks 04GI "strictly henselian local rings"]
-#check @Ring.DirectLimit.colimitStrictHenselianLocalRing
 
-#print axioms Ring.DirectLimit.colimitHenselianLocalRing
-#print axioms Ring.DirectLimit.colimitStrictHenselianLocalRing

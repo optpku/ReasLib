@@ -30,13 +30,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Hom.Differentials
 
 variable {S : Scheme.{u}}
 
-/-- For a cartesian square of algebraic spaces, the canonical comparison from the
-pullback of relative differentials to the relative differentials after base change is
-an isomorphism. -/
-theorem comparison_isIso_of_isPullback
-    {X X' Y Y' : AlgebraicSpace S} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
-    (hpb : IsPullback g' f' f g) :
-    IsIso (comparison g' g f f' hpb.w) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom.Differentials

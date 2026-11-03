@@ -36,27 +36,4 @@ noncomputable def rows
     (P : Presentation R A ι σ) (r : Fin c ↪ σ) : Matrix (Fin c) ι A :=
   fun j i ↦ target P (r j) i
 
-/-- The Jacobian ideal of selected relation rows is the maximal-minor ideal of
-the transposed evaluated row matrix. -/
-@[stacks 07ET]
-theorem minorIdeal_eq
-    (P : Presentation R A ι σ) (r : Fin c ↪ σ) :
-    P.jacobianIdeal r = Matrix.minorIdeal c ((rows P r)ᵀ) := sorry
-
-/-- Membership in a selected-row Jacobian ideal gives a scalar left inverse of
-the transposed evaluated row matrix. -/
-@[stacks 07ET]
-theorem exists_leftInverse
-    (P : Presentation R A ι σ) (r : Fin c ↪ σ) {a : A}
-    (ha : a ∈ P.jacobianIdeal r) :
-    ∃ B : Matrix (Fin c) ι A, B * (rows P r)ᵀ = a • 1 := sorry
-
-/-- A scalar left inverse of the transposed evaluated row matrix places the
-corresponding scalar power in the selected-row Jacobian ideal. -/
-@[stacks 07ET]
-theorem leftInverse_pow_mem
-    (P : Presentation R A ι σ) (r : Fin c ↪ σ) {a : A}
-    (hB : ∃ B : Matrix (Fin c) ι A, B * (rows P r)ᵀ = a • 1) :
-    a ^ c ∈ P.jacobianIdeal r := sorry
-
 end Algebra.Presentation.Jacobian

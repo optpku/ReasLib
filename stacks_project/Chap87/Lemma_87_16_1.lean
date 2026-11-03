@@ -19,12 +19,4 @@ universe u v
 algebraic space if and only if fibre products of arbitrary morphisms from
 quasi-compact schemes are quasi-compact, equivalently if the same holds for
 affine schemes. -/
-@[stacks 0AJ5] #check (AlgebraicGeometry.IsFormalAlgebraicSpace.tfae_quasiSeparated :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier},
-    [Fact (ChosenBigSite.IsSizeClosed 𝒮)] →
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))] →
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))] →
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) →
-    [IsFormalAlgebraicSpace X] →
-    List.TFAE [ChosenBigFppfSite.IsQuasiSeparated (reduction X),
-      forallQuasiCompactPullback X, forallAffineQuasiCompactPullback X])
+

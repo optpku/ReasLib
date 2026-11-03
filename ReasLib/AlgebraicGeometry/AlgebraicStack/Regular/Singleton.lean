@@ -29,13 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A reduced, locally Noetherian algebraic stack `Z` such that
-`|Z|` is a singleton is regular. -/
-@[stacks 06MV]
-instance isRegular_of_isReduced_isLocallyNoetherian_subsingleton
-    {S : Scheme.{u}} (Z : GroupoidsOver S) [AlgebraicStack Z] [IsReduced Z]
-    [IsLocallyNoetherian Z] [Nonempty (Points Z)] [Subsingleton (Points Z)] :
-    IsRegular Z :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

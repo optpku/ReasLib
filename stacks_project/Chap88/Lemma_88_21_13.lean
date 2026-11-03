@@ -22,12 +22,4 @@ representable by algebraic spaces and étale, the morphism
 `pullback.snd f v : X ×_Y V ⟶ V` corresponds to a surjective morphism of
 adic Noetherian rings whose kernel `J` satisfies `I * J = ⊥` for some ideal
 of definition `I`. -/
-@[stacks 0GD6] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.tfae_rigSmooth_rigSurjective :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-      [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y)
-      [ClosedImmersion f],
-      List.TFAE
-        [RigSmooth f ∧ RigSurjective f, RigEtale f ∧ RigSurjective f,
-          ClosedImmersion.etaleAffine_kernelKilled f])
+

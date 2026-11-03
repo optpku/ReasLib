@@ -31,13 +31,4 @@ namespace AlgebraicGeometry.Scheme.AffineBaseChange
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
 
-/-- Pullback on Picard groups along a faithfully flat affine base change is injective when the
-source scheme is quasi-compact and quasi-separated and has semilocal global sections. -/
-@[stacks 0CDY]
-theorem picardPullback_injective
-    [CompactSpace X.carrier] [QuasiSeparatedSpace X.carrier]
-    [Finite (MaximalSpectrum (Γ(X, ⊤)))]
-    (hff : (algebraMap A B).FaithfullyFlat) :
-    Function.Injective (Scheme.Hom.picardPullback (AffineBaseChange.toSource A B f)) := sorry
-
 end AlgebraicGeometry.Scheme.AffineBaseChange

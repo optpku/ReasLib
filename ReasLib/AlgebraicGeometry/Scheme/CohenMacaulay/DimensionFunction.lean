@@ -30,15 +30,4 @@ the local ring at each point. -/
 noncomputable abbrev dimensionFunction (S : Scheme.{u}) [CohenMacaulay S] : S → ℤ :=
   fun s ↦ -(((ringKrullDim (S.presheaf.stalk s)).unbotD 0).toNat : ℤ)
 
-/-- The value of `dimensionFunction S` at `s` is the negative Krull dimension of
-`𝒪_{S,s}`. -/
-@[simp]
-theorem dimensionFunction_apply (S : Scheme.{u}) [CohenMacaulay S] (s : S) :
-    dimensionFunction S s =
-      -(((ringKrullDim (S.presheaf.stalk s)).unbotD 0).toNat : ℤ) := sorry
-
-/-- The negative local-ring dimension is a dimension function on a Cohen–Macaulay scheme. -/
-instance instIsDimensionFunction (S : Scheme.{u}) [CohenMacaulay S] :
-    IsDimensionFunction (dimensionFunction S) := sorry
-
 end AlgebraicGeometry.Scheme.CohenMacaulay

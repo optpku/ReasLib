@@ -28,11 +28,4 @@ namespace AlgebraicGeometry.Scheme.Over
 variable {I : Type u} (S : Scheme.{u})
 variable (T : I → CategoryTheory.Over S)
 
-/-- The structure morphism of an arbitrary product of surjective affine
-morphisms over a fixed base scheme is surjective. -/
-instance instSurjectivePiObjOfIsAffineHom
-    [h_affine : ∀ i, IsAffineHom (T i).hom]
-    [∀ i, Surjective (T i).hom] :
-    Surjective (piObj T).hom := sorry
-
 end AlgebraicGeometry.Scheme.Over

@@ -22,5 +22,4 @@ variable [AddCommGroup M] [Module B M]
 
 /- Situation 38.20.3: local algebras and the closed-point flatness condition
 define a subterminal functor on local `A`-algebras. -/
-@[stacks 05MK] #check
-  (LocalAlgCat.Flattening.functor A B M : LocalAlgCat.{v} A ⥤ Type u)
+

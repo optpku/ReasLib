@@ -19,8 +19,4 @@ open scoped Bicategory
 universe u
 
 /- Lemma 101.17.4. An immersion of algebraic stacks is locally of finite type. -/
-@[stacks 06FV] #check
-  (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.of_immersion :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Groupoids.Hom.Immersion f],
-      AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType f)
+

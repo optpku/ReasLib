@@ -20,25 +20,5 @@ universe u
 
 namespace AbsoluteDeRham
 
-/-- The absolute one-form `b₀ db₁` on the top open of `Spec A`. -/
-noncomputable def basicOneForm (A : Type u) [CommRing A] (b₀ b₁ : A) :
-    (RingedSpace.DeRham.term
-      (terminal.from (Spec (CommRingCat.of A))).toLRSHom.toShHom 1).val.obj
-        (Opposite.op ⊤) :=
-  TopCat.Sheaf.DeRham.basic
-    (RingedSpace.DeRham.structureMap
-      (terminal.from (Spec (CommRingCat.of A))).toLRSHom.toShHom)
-    1 (Opposite.op ⊤) ((Scheme.ΓSpecIso (CommRingCat.of A)).inv b₀)
-      (fun _ ↦ (Scheme.ΓSpecIso (CommRingCat.of A)).inv b₁)
-
-/-- `basicOneForm A b₀ b₁` is the canonical affine section representing `b₀ db₁`. -/
-theorem basicOneForm_apply (A : Type u) [CommRing A] (b₀ b₁ : A) :
-    basicOneForm A b₀ b₁ =
-      TopCat.Sheaf.DeRham.basic
-        (RingedSpace.DeRham.structureMap
-          (terminal.from (Spec (CommRingCat.of A))).toLRSHom.toShHom)
-        1 (Opposite.op ⊤) ((Scheme.ΓSpecIso (CommRingCat.of A)).inv b₀)
-          (fun _ ↦ (Scheme.ΓSpecIso (CommRingCat.of A)).inv b₁) := rfl
-
 end AbsoluteDeRham
 

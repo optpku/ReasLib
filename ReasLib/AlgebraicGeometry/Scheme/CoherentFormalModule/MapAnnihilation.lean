@@ -194,38 +194,4 @@ theorem affineMapsHaveKernelCokernelAnnihilationOnFiniteCover_iff
             ((completedMap U).restrictScalars Γ(X, U.1)) :=
   Iff.rfl
 
-/-- Uniform annihilation at every positive stage, annihilation for every affine completed map,
-and annihilation on a finite affine cover are equivalent for a presented coherent-formal
-morphism. -/
-@[stacks 0888]
-theorem kernelCokernelAnnihilation_tfae
-    {X : Scheme.{u}} [IsNoetherian X] (I K : X.IdealSheafData)
-    {F G : CoherentFormalModules X I} (alpha : F ⟶ G)
-    (M N : (U : X.affineOpens) →
-      FGModuleCat (AdicCompletion (I.ideal U) Γ(X, U.1)))
-    [(U : X.affineOpens) → Module Γ(X, U.1) (M U).obj]
-    [(U : X.affineOpens) →
-      IsScalarTower Γ(X, U.1) (AdicCompletion (I.ideal U) Γ(X, U.1)) (M U).obj]
-    [(U : X.affineOpens) → IsAdicComplete (I.ideal U) (M U).obj]
-    [(U : X.affineOpens) → Module Γ(X, U.1) (N U).obj]
-    [(U : X.affineOpens) →
-      IsScalarTower Γ(X, U.1) (AdicCompletion (I.ideal U) Γ(X, U.1)) (N U).obj]
-    [(U : X.affineOpens) → IsAdicComplete (I.ideal U) (N U).obj]
-    (completedMap : (U : X.affineOpens) →
-      (M U).obj →ₗ[AdicCompletion (I.ideal U) Γ(X, U.1)] (N U).obj)
-    (sourceEquiv : (U : X.affineOpens) → (n : ℕ+) →
-      ((M U).obj ⧸
-          I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (M U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)))
-    (targetEquiv : (U : X.affineOpens) → (n : ℕ+) →
-      ((N U).obj ⧸
-          I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (N U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)))
-    (presentation : IsAffineStagePresentation I alpha M N completedMap sourceEquiv targetEquiv) :
-    List.TFAE [
-      StagesHaveUniformKernelCokernelAnnihilation K alpha,
-      AffineMapsHaveKernelCokernelAnnihilation I K M N completedMap,
-      AffineMapsHaveKernelCokernelAnnihilationOnFiniteCover I K M N completedMap
-    ] := sorry
-
 end AlgebraicGeometry.Scheme.CoherentFormalMap

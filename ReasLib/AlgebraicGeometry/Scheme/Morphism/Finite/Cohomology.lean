@@ -25,15 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.IsFinite
 
-/-- A quasi-finite separated morphism of Noetherian schemes is finite when a coherent module
-with full support has coherent pushforward and vanishing higher direct images in positive degrees. -/
-theorem of_coherent_fullSupport
-    {V X : Scheme.{u}} (f : V ⟶ X) [IsNoetherian V] [IsNoetherian X]
-    [Scheme.Hom.QuasiFinite f] [IsSeparated f] (K : V.Modules) [K.IsCoherent]
-    (h_support : Scheme.Modules.moduleSupport K = Set.univ)
-    [((Scheme.Modules.pushforward f).obj K).IsCoherent]
-    (hR : ∀ q : ℕ, 0 < q →
-      IsZero (RingedSpace.Hom.higherDirectImageModule f.toShHom K q)) :
-    IsFinite f := sorry
-
 end AlgebraicGeometry.IsFinite

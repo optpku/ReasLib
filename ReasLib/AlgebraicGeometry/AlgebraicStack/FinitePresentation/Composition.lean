@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The composition of finitely presented morphisms of algebraic stacks is of
-finite presentation. -/
-instance finitePresentation_comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [FinitePresentation f] [FinitePresentation g] :
-    FinitePresentation (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

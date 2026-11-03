@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfFinitePresentation
 
-/-- Local finite presentation of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.LocallyOfFinitePresentation :
-        MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.LocallyOfFinitePresentation

@@ -34,10 +34,4 @@ def overAugmentation {A : CommRingCat.{u}} {B : Under A}
     (Functor.whiskerRight (Over.forgetCocone B).ι
       (Under.forget A ⋙ forget CommRingCat))
 
-/-- Components of `overAugmentation` are the underlying maps of the given morphisms to `B`. -/
-theorem overAugmentation_app {A : CommRingCat.{u}} {B : Under A}
-    (P : SimplicialObject (Over B)) (n : SimplexCategoryᵒᵖ) :
-    (overAugmentation P).app n =
-      (Under.forget A ⋙ forget CommRingCat).map (P.obj n).hom := sorry
-
 end CommRingCat.Under
