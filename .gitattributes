@@ -1,5 +1,0 @@
-# Local development records are excluded from library source archives.
-/experiment export-ignore
-/experiment/** export-ignore
-/logs export-ignore
-/logs/** export-ignore

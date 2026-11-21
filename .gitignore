@@ -1,15 +1,1 @@
 .lake/
-.m2f*/
-__pycache__/
-*.olean
-*.ilean
-*.ir
-*.server
-*.private
-auth.json
-config.local.toml
-runtime/
-
-# Local development records and acceptance evidence are archived, not published.
-/experiment/
-/logs/
