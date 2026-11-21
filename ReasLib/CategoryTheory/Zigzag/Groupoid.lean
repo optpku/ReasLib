@@ -26,3 +26,20 @@ namespace CategoryTheory.Zigzag
 variable {J : Type u} [Category.{v} J] [IsGroupoid J]
 
 end CategoryTheory.Zigzag
+
+namespace CategoryTheory
+
+/-- A nonempty groupoid is connected exactly when any two objects are isomorphic. -/
+theorem groupoid_isConnected_iff_isomorphic (G : Type u) [Groupoid.{v} G] [Nonempty G] :
+    IsConnected G ↔ ∀ x y : G, Nonempty (x ≅ y) := by
+  constructor
+  · intro h x y
+    let _ : IsConnected G := h
+    simpa using
+      Nonempty.map ((Groupoid.isoEquivHom x y).symm) (nonempty_hom_of_preconnected_groupoid x y)
+  · intro h
+    exact zigzag_isConnected fun x y ↦ by
+      rcases h x y with ⟨e⟩
+      exact Zigzag.of_hom e.hom
+
+end CategoryTheory

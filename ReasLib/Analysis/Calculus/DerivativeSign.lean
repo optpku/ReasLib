@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.DerivativeTest
 
 open Set Filter
 open scoped Topology
@@ -86,3 +87,34 @@ public lemma Set.OrdConnected.antitoneOn_iff_deriv_nonpos {I : Set ℝ} (hI : Se
       hdiff.mono interior_subset
     exact antitoneOn_of_deriv_nonpos hI.convex hcont hdiff_int hderiv_int
 
+
+open SignType
+
+/-- If the derivative of `φ` at `0` is negative, then `φ τ < φ 0` for every
+sufficiently small positive `τ`. -/
+public lemma HasDerivAt.exists_right_lt_of_neg {φ : ℝ → ℝ} {φ' : ℝ}
+    (hφ : HasDerivAt φ φ' 0) (hneg : φ' < 0) :
+    ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → φ τ < φ 0 := by
+  -- Normalize to a function vanishing at `0`, so the derivative-sign theorem applies directly.
+  let ψ : ℝ → ℝ := fun τ ↦ φ τ - φ 0
+  have hψ : HasDerivAt ψ φ' 0 := by
+    simpa [ψ] using hφ.sub_const (φ 0)
+  have hsign : ∀ᶠ x in 𝓝 0, sign (ψ x) = sign (0 - x) := by
+    exact eventually_nhdsWithin_sign_eq_of_deriv_neg
+      (f := ψ) (by rwa [hψ.deriv]) (by simp [ψ])
+  -- Extract an explicit interval around `0` from the neighborhood statement.
+  rcases mem_nhds_iff_exists_Ioo_subset.mp hsign with ⟨l, u, hzero, hIoo⟩
+  let δ : ℝ := min (-l) u
+  have hδ : 0 < δ := by
+    refine lt_min ?_ hzero.2
+    linarith [hzero.1]
+  refine ⟨δ, hδ, ?_⟩
+  intro τ hτ hτδ
+  have hmem : τ ∈ Set.Ioo l u := by
+    refine ⟨lt_trans hzero.1 hτ, lt_of_lt_of_le hτδ (min_le_right _ _)⟩
+  have hsignτ : sign (ψ τ) = sign (0 - τ) := hIoo hmem
+  have hψneg : ψ τ < 0 := by
+    apply (sign_eq_neg_one_iff).mp
+    rw [hsignτ]
+    exact sign_neg (by linarith)
+  exact sub_neg.mp hψneg

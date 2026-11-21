@@ -27,6 +27,27 @@ theorem mem_projection_mapping_iff {C : Set E} {x y : E} :
     y ∈ P[C] x ↔ y ∈ C ∧ IsMinOn (fun z ↦ ‖z - x‖) C y :=
   Iff.rfl
 
+/-- If the distances from `x` and `x'` induce the same pairwise comparisons on `D`,
+then their projection sets onto `D` agree. -/
+theorem projection_mapping_eq_of_pairwise_norm_comparison
+    (D : Set E) (x x' : E)
+    (hcmp : ∀ {y z : E}, y ∈ D → z ∈ D →
+      (‖y - x‖ ≤ ‖z - x‖ ↔ ‖y - x'‖ ≤ ‖z - x'‖)) :
+    P[D] x = P[D] x' := by
+  ext y
+  rw [mem_projection_mapping_iff, mem_projection_mapping_iff]
+  constructor
+  · rintro ⟨hyD, hyMin⟩
+    refine ⟨hyD, ?_⟩
+    rw [isMinOn_iff] at hyMin ⊢
+    intro z hz
+    exact (hcmp hyD hz).mp (hyMin z hz)
+  · rintro ⟨hyD, hyMin⟩
+    refine ⟨hyD, ?_⟩
+    rw [isMinOn_iff] at hyMin ⊢
+    intro z hz
+    exact (hcmp hyD hz).mpr (hyMin z hz)
+
 /-- Every point in the projection set `P[C] x` belongs to `C`. -/
 theorem mem_of_mem_projection_mapping {C : Set E} {x y : E} (hy : y ∈ P[C] x) :
     y ∈ C :=

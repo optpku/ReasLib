@@ -1,0 +1,48 @@
+module
+public import ReasLib.Analysis.Convex.Subdifferential.Basic
+public import ReasLib.Analysis.Convex.EffectiveDomain
+public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
+
+@[expose] public section
+
+universe u
+
+section
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+
+/-- A point minimizes an extended-real-valued function globally exactly when the zero algebraic
+subgradient belongs to its subdifferential, provided the effective domain is nonempty. -/
+theorem isMinOn_univ_iff_zero_mem_subdifferential
+    {f : E → EReal} (hdom : (effective_domain f).Nonempty) {x : E} :
+    IsMinOn f Set.univ x ↔ 0 ∈ subdifferential f x := by
+  rw [isMinOn_univ_iff, mem_subdifferential, is_subgradient_at]
+  constructor
+  · intro hx
+    rcases hdom with ⟨y, hy⟩
+    refine ⟨lt_of_le_of_lt (hx y) hy, ?_⟩
+    intro z
+    simpa using hx z
+  · rintro ⟨_, hx⟩ y
+    simpa using hx y
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- For a real-valued function, global minimization is equivalent to membership of the zero
+continuous linear functional in the canonical continuous-dual subdifferential. -/
+theorem isMinOn_univ_iff_zero_mem_subdifferentialAt
+    {f : E → ℝ} {x : E} :
+    IsMinOn f Set.univ x ↔ (0 : StrongDual ℝ E) ∈ subdifferentialAt f x := by
+  have hdom : (effective_domain fun y ↦ (f y : EReal)).Nonempty := ⟨x, by simp [effective_domain]⟩
+  have hferm :
+      IsMinOn (fun y ↦ (f y : EReal)) Set.univ x ↔
+        (0 : Module.Dual ℝ E) ∈ subdifferential (fun y ↦ (f y : EReal)) x :=
+    isMinOn_univ_iff_zero_mem_subdifferential hdom
+  simp [isMinOn_univ_iff, subdifferentialAt, mem_subdifferential,
+    is_subgradient_at_coe_iff] at hferm ⊢
+
+end

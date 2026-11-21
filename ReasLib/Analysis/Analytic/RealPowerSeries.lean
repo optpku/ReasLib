@@ -4,6 +4,7 @@ public import ReasLib.Analysis.Series.RootTest
 public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Complex.AbelLimit
 
 public import ReasLib.Analysis.Real.Interval
 public import Mathlib.Analysis.Analytic.OfScalars
@@ -1364,3 +1365,140 @@ theorem power_series_algebra
     simpa [f, g, c] using htsum.symm
 
 end Real
+
+
+/-- The affine coordinate `(x - a) / R` approaches `1` from below at the right endpoint of a centered interval. -/
+private lemma helperForTheorem_4_3_1_tendsto_affineToUnit_right {a R : ℝ}
+    (hRpos : 0 < R) :
+    Filter.Tendsto (fun x : ℝ => (x - a) / R)
+      (nhdsWithin (a + R) (Set.Ioo (a - R) (a + R)))
+      (nhdsWithin 1 (Set.Iio 1)) := by
+  have hcont : ContinuousWithinAt (fun x : ℝ => (x - a) / R)
+      (Set.Ioo (a - R) (a + R)) (a + R) := by
+    exact ((continuous_id.sub continuous_const).div_const R).continuousWithinAt
+  have hmaps : Set.MapsTo (fun x : ℝ => (x - a) / R)
+      (Set.Ioo (a - R) (a + R)) (Set.Iio 1) := by
+    intro x hx
+    have hxsub : x - a < R := by
+      linarith [hx.2]
+    exact (div_lt_iff₀ hRpos).2 (by simpa using hxsub)
+  simpa [hRpos.ne'] using hcont.tendsto_nhdsWithin hmaps
+
+/-- The affine coordinate `(a - x) / R` approaches `1` from below at the left endpoint of a centered interval. -/
+private lemma helperForTheorem_4_3_1_tendsto_affineToUnit_left {a R : ℝ}
+    (hRpos : 0 < R) :
+    Filter.Tendsto (fun x : ℝ => (a - x) / R)
+      (nhdsWithin (a - R) (Set.Ioo (a - R) (a + R)))
+      (nhdsWithin 1 (Set.Iio 1)) := by
+  have hcont : ContinuousWithinAt (fun x : ℝ => (a - x) / R)
+      (Set.Ioo (a - R) (a + R)) (a - R) := by
+    exact ((continuous_const.sub continuous_id).div_const R).continuousWithinAt
+  have hmaps : Set.MapsTo (fun x : ℝ => (a - x) / R)
+      (Set.Ioo (a - R) (a + R)) (Set.Iio 1) := by
+    intro x hx
+    have hxsub : a - x < R := by
+      linarith [hx.1]
+    exact (div_lt_iff₀ hRpos).2 (by simpa using hxsub)
+  simpa [hRpos.ne'] using hcont.tendsto_nhdsWithin hmaps
+
+/-- Rescaling a power-series monomial at the right endpoint preserves its value. -/
+private lemma helperForTheorem_4_3_1_termRewrite_right {a R : ℝ}
+    (hRpos : 0 < R) (f : FormalPowerSeriesCenteredAt a) (x : ℝ) (n : ℕ) :
+    f.coeff n * R ^ n * (((x - a) / R) ^ n) = f.coeff n * (x - a) ^ n := by
+  have hRne : R ≠ 0 := ne_of_gt hRpos
+  calc
+    f.coeff n * R ^ n * (((x - a) / R) ^ n)
+        = f.coeff n * (R ^ n * (((x - a) / R) ^ n)) := by
+          ring
+    _ = f.coeff n * ((R * ((x - a) / R)) ^ n) := by
+          rw [mul_pow]
+    _ = f.coeff n * (x - a) ^ n := by
+          congr 1
+          field_simp [hRne]
+
+/-- Rescaling a power-series monomial at the left endpoint preserves its value. -/
+private lemma helperForTheorem_4_3_1_termRewrite_left {a R : ℝ}
+    (hRpos : 0 < R) (f : FormalPowerSeriesCenteredAt a) (x : ℝ) (n : ℕ) :
+    f.coeff n * (-R) ^ n * (((a - x) / R) ^ n) = f.coeff n * (x - a) ^ n := by
+  have hRne : R ≠ 0 := ne_of_gt hRpos
+  calc
+    f.coeff n * (-R) ^ n * (((a - x) / R) ^ n)
+        = f.coeff n * ((-R) ^ n * (((a - x) / R) ^ n)) := by
+          ring
+    _ = f.coeff n * (((-R) * ((a - x) / R)) ^ n) := by
+          rw [mul_pow]
+    _ = f.coeff n * ((-(a - x)) ^ n) := by
+          congr 1
+          field_simp [hRne]
+    _ = f.coeff n * (x - a) ^ n := by
+          congr 1
+          ring
+
+/-- Abel endpoint limits for a real power series centered at `a`, assuming positive radius and summability at both endpoints. -/
+theorem FormalPowerSeriesCenteredAt.abel_theorem {a R : ℝ}
+    (f : FormalPowerSeriesCenteredAt a)
+    (hRpos : 0 < R)
+    (hRadius : f.radiusOfConvergence = ENNReal.ofReal R) :
+    (Summable (fun n : ℕ => f.coeff n * R ^ n) →
+      Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n)
+        (nhdsWithin (a + R) (Set.Ioo (a - R) (a + R)))
+        (nhds (∑' n : ℕ, f.coeff n * R ^ n))) ∧
+    (Summable (fun n : ℕ => f.coeff n * (-R) ^ n) →
+      Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n)
+        (nhdsWithin (a - R) (Set.Ioo (a - R) (a + R)))
+        (nhds (∑' n : ℕ, f.coeff n * (-R) ^ n))) := by
+  constructor
+  · intro hSummableRight
+    let d : ℕ → ℝ := fun n => f.coeff n * R ^ n
+    have hd :
+        Filter.Tendsto
+          (fun n : ℕ => ∑ i ∈ Finset.range n, d i)
+          Filter.atTop
+          (nhds (∑' n : ℕ, d n)) :=
+      hSummableRight.hasSum.tendsto_sum_nat
+    have hAbel :
+        Filter.Tendsto (fun y : ℝ => ∑' n : ℕ, d n * y ^ n)
+          (nhdsWithin 1 (Set.Iio 1))
+          (nhds (∑' n : ℕ, d n)) :=
+      Real.tendsto_tsum_powerSeries_nhdsWithin_lt hd
+    have hComp :
+        Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, d n * (((x - a) / R) ^ n))
+          (nhdsWithin (a + R) (Set.Ioo (a - R) (a + R)))
+          (nhds (∑' n : ℕ, d n)) :=
+      hAbel.comp (helperForTheorem_4_3_1_tendsto_affineToUnit_right (a := a) (R := R) hRpos)
+    have hRewriteFun :
+        (fun x : ℝ => ∑' n : ℕ, d n * (((x - a) / R) ^ n))
+          = (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n) := by
+      funext x
+      apply tsum_congr
+      intro n
+      dsimp [d]
+      exact helperForTheorem_4_3_1_termRewrite_right (a := a) (R := R) hRpos f x n
+    simpa [d, hRewriteFun] using hComp
+  · intro hSummableLeft
+    let d : ℕ → ℝ := fun n => f.coeff n * (-R) ^ n
+    have hd :
+        Filter.Tendsto
+          (fun n : ℕ => ∑ i ∈ Finset.range n, d i)
+          Filter.atTop
+          (nhds (∑' n : ℕ, d n)) :=
+      hSummableLeft.hasSum.tendsto_sum_nat
+    have hAbel :
+        Filter.Tendsto (fun y : ℝ => ∑' n : ℕ, d n * y ^ n)
+          (nhdsWithin 1 (Set.Iio 1))
+          (nhds (∑' n : ℕ, d n)) :=
+      Real.tendsto_tsum_powerSeries_nhdsWithin_lt hd
+    have hComp :
+        Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, d n * (((a - x) / R) ^ n))
+          (nhdsWithin (a - R) (Set.Ioo (a - R) (a + R)))
+          (nhds (∑' n : ℕ, d n)) :=
+      hAbel.comp (helperForTheorem_4_3_1_tendsto_affineToUnit_left (a := a) (R := R) hRpos)
+    have hRewriteFun :
+        (fun x : ℝ => ∑' n : ℕ, d n * (((a - x) / R) ^ n))
+          = (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n) := by
+      funext x
+      apply tsum_congr
+      intro n
+      dsimp [d]
+      exact helperForTheorem_4_3_1_termRewrite_left (a := a) (R := R) hRpos f x n
+    simpa [d, hRewriteFun] using hComp

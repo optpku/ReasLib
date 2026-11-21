@@ -9,10 +9,26 @@ module
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Convex.ProperFunction
 public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Sequences
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Data.List.TFAE
 
 universe u
+
+/-- An extended-real-valued function is upper semicontinuous at a point if and only if its
+pointwise negation is lower semicontinuous there. -/
+public theorem upperSemicontinuousAt_iff_lowerSemicontinuousAt_neg
+    {X : Type u} [TopologicalSpace X] {f : X → EReal} {x : X} :
+    UpperSemicontinuousAt f x ↔ LowerSemicontinuousAt (fun y ↦ -f y) x := by
+  rw [upperSemicontinuousAt_iff, lowerSemicontinuousAt_iff]
+  constructor
+  · intro h y hy
+    have hxy : f x < -y := EReal.lt_neg_comm.mp hy
+    exact (h (-y) hxy).mono fun _ hz ↦ EReal.lt_neg_comm.mp hz
+  · intro h y hy
+    have hxy : -y < -f x := EReal.neg_lt_neg_iff.mpr hy
+    exact (h (-y) hxy).mono fun _ hz ↦ EReal.neg_lt_neg_iff.mp hz
 
 variable {E : Type u} [TopologicalSpace E]
 
@@ -93,6 +109,27 @@ public theorem exists_isMinOn_univ_of_bounded_real_sublevelSets (f : E → EReal
 end
 
 @[expose] public section
+
+/-- An extended-real-valued function that is continuous on its effective domain is lower
+semicontinuous if that domain is closed. -/
+theorem lowerSemicontinuous_of_continuousOn_effective_domain (f : E → EReal)
+    (h_cont : ContinuousOn f (effective_domain f))
+    (h_closed : IsClosed (effective_domain f)) :
+    LowerSemicontinuous f := by
+  refine lowerSemicontinuous_iff_isClosed_preimage.2 fun a ↦ ?_
+  by_cases ha : a = ⊤
+  · simp [ha]
+  · obtain ⟨v, hv_closed, hv_eq⟩ :=
+      lowerSemicontinuousOn_iff_preimage_Iic.1
+        h_cont.lowerSemicontinuousOn a
+    have h_eq : f ⁻¹' Set.Iic a = effective_domain f ∩ v := by
+      calc
+        f ⁻¹' Set.Iic a = effective_domain f ∩ (f ⁻¹' Set.Iic a) := by
+          symm
+          exact Set.inter_eq_right.mpr (preimage_Iic_subset_effective_domain ha)
+        _ = effective_domain f ∩ v := hv_eq
+    rw [h_eq]
+    exact h_closed.inter hv_closed
 
 open Set
 
@@ -232,6 +269,23 @@ lemma lowerSemicontinuous_value_le_liminf_along_sequence
       rw [← Filter.liminf_comp]
       rfl
 
+/-- On a sequential topological space, an extended-real-valued function is lower semicontinuous
+if and only if its value at the limit of each convergent sequence is at most the liminf of its
+values along that sequence. -/
+theorem lowerSemicontinuous_iff_seq_le_liminf [SequentialSpace X] (f : X → EReal) :
+    LowerSemicontinuous f ↔
+      ∀ ⦃x : X⦄ ⦃u : ℕ → X⦄,
+        Tendsto u atTop (nhds x) → f x ≤ liminf (f ∘ u) atTop := by
+  constructor
+  · intro hf x u hu
+    exact lowerSemicontinuous_value_le_liminf_along_sequence f hf hu
+  · refine fun hseq ↦ lowerSemicontinuous_iff_isClosed_preimage.mpr fun a ↦ ?_
+    apply IsSeqClosed.isClosed
+    intro u x hu_mem hu
+    have hliminf_le : liminf (f ∘ u) atTop ≤ a :=
+      Filter.liminf_le_of_frequently_le' (Frequently.of_forall fun n ↦ hu_mem n)
+    exact (hseq hu).trans hliminf_le
+
 end
 
 /-- A finite sum of extended-real-valued lower semicontinuous functions is lower semicontinuous. -/
@@ -266,8 +320,76 @@ lemma lowerSemicontinuous_finset_sum_ereal
           Filter.liminf (f i) (nhds x) +
             Filter.liminf (fun y ↦ Finset.sum s (fun j ↦ f j y)) (nhds x) :=
         add_le_add hi_le hs_le
+
       _ ≤ Filter.liminf (fun y ↦ f i y + Finset.sum s (fun j ↦ f j y)) (nhds x) :=
         EReal.le_liminf_add
       _ = Filter.liminf (fun y ↦ Finset.sum (insert i s) (fun j ↦ f j y)) (nhds x) := by
         simp [hi]
 
+private lemma lowerSemicontinuous_const_mul_of_pos {X : Type u} [TopologicalSpace X]
+    {a : ℝ} (ha : 0 < a) {g : X → EReal}
+    (hg : LowerSemicontinuous g) :
+    LowerSemicontinuous (fun x ↦ (a : EReal) * g x) := by
+  rw [lowerSemicontinuous_iff_le_liminf]
+  intro x
+  have ha_nonneg : (0 : EReal) ≤ (a : EReal) := by
+    exact_mod_cast (le_of_lt ha : 0 ≤ a)
+  calc
+    (a : EReal) * g x ≤ (a : EReal) * Filter.liminf g (nhds x) :=
+      (monotone_mul_left_of_nonneg ha_nonneg) (hg.le_liminf x)
+    _ = Filter.liminf (fun y ↦ (a : EReal) * g y) (nhds x) := by
+      symm
+      exact EReal.liminf_const_mul_of_nonneg_of_ne_top ha_nonneg (EReal.coe_ne_top a)
+
+/-- A finite positive weighted sum of lower semicontinuous extended-real-valued
+functions is lower semicontinuous.
+
+This holds on every topological space and for any finite index type. -/
+public theorem lowerSemicontinuous_weighted_sum
+    {X : Type u} [TopologicalSpace X] {ι : Type v} [Finite ι]
+    {f : ι → X → EReal} {α : ι → ℝ}
+    (hα : ∀ i, 0 < α i) (hf : ∀ i, LowerSemicontinuous (f i)) :
+    let _ : Fintype ι := Fintype.ofFinite ι
+    LowerSemicontinuous (fun x ↦ ∑ i, ((α i : EReal) * f i x)) := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  have hweighted :
+      ∀ i ∈ (Finset.univ : Finset ι), LowerSemicontinuous (fun x ↦ (α i : EReal) * f i x) :=
+    fun i _ ↦ lowerSemicontinuous_const_mul_of_pos (hα i) (hf i)
+  simpa using lowerSemicontinuous_finset_sum_ereal (Finset.univ : Finset ι)
+    (fun i x ↦ (α i : EReal) * f i x) hweighted
+
+
+section
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- The intersection of a closed set with a real EReal sublevel set is closed for a lower
+semicontinuous extended-real-valued function. -/
+theorem isClosed_inter_real_sublevelSet
+    (f : X → EReal) (C : Set X) (fOpt : ℝ)
+    (hC_closed : IsClosed C) (hf_closed : LowerSemicontinuous f) :
+    IsClosed (C ∩ f ⁻¹' Set.Iic (fOpt : EReal)) := by
+  have hsublevel_closed : IsClosed (f ⁻¹' Set.Iic (fOpt : EReal)) :=
+    (lowerSemicontinuous_iff_isClosed_real_sublevelSets f).mp hf_closed fOpt
+  exact hC_closed.inter hsublevel_closed
+
+end
+
+section
+
+variable {X : Type u} [PseudoMetricSpace X]
+
+/-- A point outside a nonempty closed real sublevel intersection has strictly positive infimum
+metric distance from that intersection. -/
+theorem infDist_pos_of_not_mem_inter_real_sublevelSet
+    (f : X → EReal) (C : Set X) (fOpt : ℝ)
+    (hC_closed : IsClosed C) (hf_closed : LowerSemicontinuous f)
+    (hX_nonempty : (C ∩ f ⁻¹' Set.Iic (fOpt : EReal)).Nonempty)
+    {x : X} (hx : x ∉ C ∩ f ⁻¹' Set.Iic (fOpt : EReal)) :
+    0 < Metric.infDist x (C ∩ f ⁻¹' Set.Iic (fOpt : EReal)) := by
+  have hX_closed : IsClosed (C ∩ f ⁻¹' Set.Iic (fOpt : EReal)) :=
+    isClosed_inter_real_sublevelSet f C fOpt hC_closed hf_closed
+  exact (hX_closed.notMem_iff_infDist_pos hX_nonempty).mp hx
+
+end

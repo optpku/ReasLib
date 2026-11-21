@@ -201,3 +201,52 @@ theorem prox_separableSum_eq_coordinatewise
     y ∈ prox[PiLp.separableSum f] x ↔ ∀ i, y i ∈ prox[f i] (x i) := by
   rw [prox_separableSum_eq_coordinatewise f hf_proper x]
   rfl
+
+/-- For proper extended-real coordinate functions on a finite L² product, the proximal set
+of their separable sum at `x` equals `{y}` if and only if each coordinate proximal set at
+`x i` equals `{y i}`. -/
+theorem prox_separableSum_eq_singleton_iff_coordinatewise
+    (f : ∀ i, E i → EReal) (hf_proper : ∀ i, IsProperExtendedRealFunction (f i))
+    (x y : PiLp (2 : ENNReal) E) :
+    prox[PiLp.separableSum f] x = {y} ↔
+      ∀ i : ι, prox[f i] (x i) = {y i} := by
+  classical
+  rw [prox_separableSum_eq_coordinatewise f hf_proper x]
+  constructor
+  · intro h i
+    have hy : ∀ j : ι, y j ∈ prox[f j] (x j) := by
+      intro j
+      have : y ∈ ({y} : Set (PiLp (2 : ENNReal) E)) := by simp
+      rw [← h] at this
+      exact this j
+    ext u
+    constructor
+    · intro hu
+      let z : PiLp (2 : ENNReal) E := WithLp.toLp 2 (Function.update (fun j ↦ y j) i u)
+      have hz : z ∈ ({v : PiLp (2 : ENNReal) E | ∀ j, v j ∈ prox[f j] (x j)} : Set _) := by
+        intro j
+        by_cases hj : j = i
+        · subst hj
+          simpa [z, Function.update] using hu
+        · simpa [z, Function.update, hj] using hy j
+      have hz' : z = y := by
+        have : z ∈ ({y} : Set (PiLp (2 : ENNReal) E)) := by rw [← h]; exact hz
+        simpa using this
+      have : z i = y i := congrArg (fun v : PiLp (2 : ENNReal) E ↦ v i) hz'
+      simpa [z, Function.update] using this
+    · intro hu
+      rw [hu]
+      exact hy i
+  · intro h
+    ext z
+    constructor
+    · intro hz
+      have hz_eq : z = y := by
+        ext i
+        have : z i ∈ prox[f i] (x i) := hz i
+        simpa [h i] using this
+      simpa [hz_eq]
+    · intro hz
+      rw [Set.mem_singleton_iff.mp hz]
+      intro i
+      simpa [h i]

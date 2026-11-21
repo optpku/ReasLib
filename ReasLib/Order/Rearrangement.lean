@@ -11,6 +11,8 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Fin.Rev
+import Mathlib.Data.Fintype.Sort
+import Mathlib.Order.Monotone.MonovaryOrder
 
 @[expose] public section
 
@@ -36,6 +38,20 @@ lemma descendingRearrangement_comp_perm
   funext i
   simpa [descendingRearrangement, Function.comp_assoc] using
     congrFun (Tuple.comp_perm_comp_sort_eq_comp_sort (f := x) (σ := σ)) (Fin.revPerm i)
+
+/-- The decreasing rearrangement of a real finite vector is antitone. -/
+theorem descendingRearrangement_antitone (x : Fin n → ℝ) : Antitone (descendingRearrangement x) := by
+  -- The tuple `x ∘ Tuple.sort x` is monotone, and composing with `Fin.revPerm` reverses the order.
+  simpa [Function.comp_def, descendingRearrangement] using
+    (Tuple.monotone_sort x).comp_antitone Fin.rev_anti
+
+/-- Decreasing rearrangement is idempotent. -/
+theorem descendingRearrangement_idempotent (x : Fin n → ℝ) :
+    descendingRearrangement (descendingRearrangement x) = descendingRearrangement x := by
+  -- The first rearrangement already differs from `x` only by a permutation, so sorting again does
+  -- nothing.
+  simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using!
+    (descendingRearrangement_comp_perm x (Tuple.sort x * Fin.revPerm))
 
 section
 
@@ -414,6 +430,172 @@ lemma ordered_reindexed_diagonal_eq_xOrd_of_prefix_traces
       yOrd zOrd hyOrd_antitone hBlockAntitone hCut
   -- Once `zOrd` is antitone, it is the same decreasing representative of the common multiset.
   exact antitone_eq_of_multiset_eq hzOrd_antitone hxOrd_antitone hZOrdMultiset
+
+/-- The decreasing rearrangement is obtained by sorting the tuple in the dual order. -/
+theorem descendingRearrangement_eq_comp_sort_toDual (x : Fin n → ℝ) :
+    descendingRearrangement x = x ∘ Tuple.sort (OrderDual.toDual ∘ x) := by
+  symm
+  apply sort_toDual_eq_of_antitone_multiset_eq (descendingRearrangement_antitone x)
+  simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using!
+    (multiset_map_comp_perm x (Tuple.sort x * Fin.revPerm)).symm
+
+/-- An antitone permutation of `x` is an antitone tuple obtained by reindexing `x`. -/
+private def IsAntitonePerm {N : ℕ} (x xDown : Fin N → ℝ) : Prop :=
+  Antitone xDown ∧ ∃ σ : Equiv.Perm (Fin N), xDown = x ∘ σ
+
+/-- The canonical decreasing rearrangement is an antitone permutation of the original tuple. -/
+private theorem isAntitonePerm_descendingRearrangement
+    {N : ℕ} (x : Fin N → ℝ) :
+    IsAntitonePerm x (descendingRearrangement x) := by
+  exact ⟨descendingRearrangement_antitone x, Tuple.sort (OrderDual.toDual ∘ x),
+    descendingRearrangement_eq_comp_sort_toDual x⟩
+
+/-- The original dot product equals the dot product of the permuted tuples after reindexing the
+second tuple by the relative permutation. -/
+private lemma dotProduct_eq_sorted_dotProduct_comp_perm
+    {N : ℕ} {x y xDown yDown : Fin N → ℝ}
+    {σx σy : Equiv.Perm (Fin N)}
+    (hxEq : xDown = x ∘ σx) (hyEq : yDown = y ∘ σy) :
+    dotProduct x y = dotProduct xDown (yDown ∘ (σx.trans σy.symm)) := by
+  have hyComp : y ∘ σx = yDown ∘ (σx.trans σy.symm) := by
+    funext i
+    simp [hyEq]
+  -- Move both vectors through the sorting permutation of `x`, then identify the induced
+  -- permutation on the sorted version of `y`.
+  calc
+    dotProduct x y = dotProduct (x ∘ σx) (y ∘ σx) :=
+      (Equiv.sum_comp σx (fun i : Fin N => x i * y i)).symm
+    _ = dotProduct xDown (y ∘ σx) := by
+      simp [hxEq]
+    _ = dotProduct xDown (yDown ∘ (σx.trans σy.symm)) := by
+      simp [hyComp]
+
+/-- If a permuted antitone tuple `yDown` monovaries with the antitone tuple `xDown`, reindexing
+within equal-value blocks of `xDown` recovers `yDown`. -/
+private theorem exists_block_preserving_perm_of_monovary_sorted_comp
+    {N : ℕ} {xDown yDown : Fin N → ℝ}
+    (hxAnti : Antitone xDown) (hyAnti : Antitone yDown)
+    (τ : Equiv.Perm (Fin N))
+    (hmono : Monovary xDown (yDown ∘ τ)) :
+    ∃ ρ : Equiv.Perm (Fin N), xDown ∘ ρ = xDown ∧ yDown ∘ τ ∘ ρ = yDown := by
+  classical
+  obtain ⟨auxOrder, hxAux, hyAux⟩ := hmono.exists_antitone
+  let e : @OrderIso (Fin N) (Fin N) instLEFin auxOrder.toLE :=
+    @monoEquivOfFin (Fin N) _ auxOrder N (Fintype.card_fin N)
+  let ρ : Equiv.Perm (Fin N) := e.toEquiv
+  -- Transport the auxiliary antitone order back to the standard order on `Fin N`.
+  have hxComp : Antitone (xDown ∘ ρ) := by
+    intro i j hij
+    have hij' : @LE.le (Fin N) auxOrder.toLE (ρ i) (ρ j) := by
+      change @LE.le (Fin N) auxOrder.toLE (e i) (e j)
+      exact e.map_rel_iff'.2 hij
+    exact hxAux hij'
+  have hyComp : Antitone (yDown ∘ (ρ.trans τ)) := by
+    intro i j hij
+    have hij' : @LE.le (Fin N) auxOrder.toLE (ρ i) (ρ j) := by
+      change @LE.le (Fin N) auxOrder.toLE (e i) (e j)
+      exact e.map_rel_iff'.2 hij
+    simpa [ρ] using hyAux hij'
+  refine ⟨ρ, ?_, ?_⟩
+  · -- The sorted tuple `xDown` is the unique antitone permutation of itself.
+    have hxEq : xDown ∘ ρ = xDown ∘ Equiv.refl (Fin N) :=
+      Tuple.unique_antitone hxComp (by simpa using hxAnti)
+    simpa using hxEq
+  · -- The same uniqueness argument forces the transported `yDown` tuple back to `yDown`.
+    have hyEq : yDown ∘ (ρ.trans τ) = yDown ∘ Equiv.refl (Fin N) :=
+      Tuple.unique_antitone hyComp (by simpa using hyAnti)
+    simpa [Function.comp_assoc] using hyEq
+
+/-- If `xDown` and `yDown` are antitone permutation representatives of `x` and `y`, their
+dot product bounds the original dot product from above. -/
+private theorem dotProduct_le_of_antitone_perm
+    {N : ℕ} {x y xDown yDown : Fin N → ℝ}
+    (hxDown : IsAntitonePerm x xDown)
+    (hyDown : IsAntitonePerm y yDown) :
+    dotProduct x y ≤ dotProduct xDown yDown := by
+  rcases hxDown with ⟨hxAnti, σx, hxEq⟩
+  rcases hyDown with ⟨hyAnti, σy, hyEq⟩
+  let τ : Equiv.Perm (Fin N) := σx.trans σy.symm
+  have hmono : Monovary xDown yDown := Antitone.monovary hxAnti hyAnti
+  have hineq : dotProduct xDown (yDown ∘ τ) ≤ dotProduct xDown yDown := by
+    have hineq' : ∑ i, xDown i * yDown (τ i) ≤ ∑ i, xDown i * yDown i :=
+      hmono.sum_mul_comp_perm_le_sum_mul
+    simpa [dotProduct, τ] using hineq'
+  -- Rewrite the original inner product into the rearrangement form and apply mathlib's inequality.
+  calc
+    dotProduct x y = dotProduct xDown (yDown ∘ τ) := by
+      simpa [τ] using dotProduct_eq_sorted_dotProduct_comp_perm hxEq hyEq
+    _ ≤ dotProduct xDown yDown := hineq
+
+/-- The dot product of `x` and `y` equals that of their antitone permutation representatives
+`xDown` and `yDown` exactly when a single permutation realizes both representatives. -/
+private theorem dotProduct_eq_iff_of_antitone_perm
+    {N : ℕ} {x y xDown yDown : Fin N → ℝ}
+    (hxDown : IsAntitonePerm x xDown)
+    (hyDown : IsAntitonePerm y yDown) :
+    dotProduct x y = dotProduct xDown yDown ↔
+      ∃ σ : Equiv.Perm (Fin N),
+        xDown = x ∘ σ ∧ yDown = y ∘ σ := by
+  rcases hxDown with ⟨hxAnti, σx, hxEq⟩
+  rcases hyDown with ⟨hyAnti, σy, hyEq⟩
+  let τ : Equiv.Perm (Fin N) := σx.trans σy.symm
+  constructor
+  · intro hEq
+    have hrewrite : dotProduct x y = dotProduct xDown (yDown ∘ τ) := by
+      simpa [τ] using dotProduct_eq_sorted_dotProduct_comp_perm hxEq hyEq
+    have hSortedEq : dotProduct xDown (yDown ∘ τ) = dotProduct xDown yDown := by
+      rw [← hrewrite]
+      exact hEq
+    have hmono : Monovary xDown (yDown ∘ τ) := by
+      have hxy : Monovary xDown yDown := Antitone.monovary hxAnti hyAnti
+      have hSortedEq' : ∑ i, xDown i * yDown (τ i) = ∑ i, xDown i * yDown i := by
+        simpa [dotProduct, τ] using hSortedEq
+      exact (hxy.sum_mul_comp_perm_eq_sum_mul_iff).mp hSortedEq'
+    -- The rearrangement equality case gives monovariance. Reordering within the first tuple's
+    -- equal-value blocks then yields a common sorting permutation.
+    obtain ⟨ρ, hxPres, hyPres⟩ :=
+      exists_block_preserving_perm_of_monovary_sorted_comp hxAnti hyAnti τ hmono
+    refine ⟨ρ.trans σx, ?_, ?_⟩
+    · calc
+        xDown = xDown ∘ ρ := hxPres.symm
+        _ = x ∘ (ρ.trans σx) := by
+          funext i
+          simp [hxEq]
+    · calc
+        yDown = yDown ∘ τ ∘ ρ := hyPres.symm
+        _ = y ∘ (ρ.trans σx) := by
+          funext i
+          simp [τ, hyEq, Function.comp_assoc]
+  · rintro ⟨σ, hxPerm, hyPerm⟩
+    -- A common permutation preserves the dot product, so the sorted and unsorted products agree.
+    calc
+      dotProduct x y = dotProduct (x ∘ σ) (y ∘ σ) :=
+        (Equiv.sum_comp σ (fun i : Fin N => x i * y i)).symm
+      _ = dotProduct xDown yDown := by
+        simp [hxPerm, hyPerm]
+
+/-- The Hardy–Littlewood–Pólya rearrangement inequality for finite real tuples: their dot product
+is bounded above by the dot product of their decreasing rearrangements. -/
+theorem dotProduct_le_descendingRearrangement
+    {N : ℕ} {x y : Fin N → ℝ} :
+    dotProduct x y ≤
+      dotProduct (descendingRearrangement x) (descendingRearrangement y) := by
+  exact dotProduct_le_of_antitone_perm
+      (isAntitonePerm_descendingRearrangement x)
+      (isAntitonePerm_descendingRearrangement y)
+
+/-- Equality in the Hardy–Littlewood–Pólya rearrangement inequality holds exactly when a single
+permutation sorts both real tuples in weakly decreasing order. -/
+theorem dotProduct_eq_descendingRearrangement_iff
+    {N : ℕ} {x y : Fin N → ℝ} :
+    dotProduct x y =
+        dotProduct (descendingRearrangement x) (descendingRearrangement y) ↔
+      ∃ σ : Equiv.Perm (Fin N),
+        descendingRearrangement x = x ∘ σ ∧
+          descendingRearrangement y = y ∘ σ := by
+  exact dotProduct_eq_iff_of_antitone_perm
+      (isAntitonePerm_descendingRearrangement x)
+      (isAntitonePerm_descendingRearrangement y)
 
 end
 

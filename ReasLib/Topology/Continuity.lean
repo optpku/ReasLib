@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.ContinuousOn
 
 @[expose] public section
 
@@ -30,3 +32,34 @@ theorem continuousAt_iff_exists_open_subset_preimage
       exact hUsubset (hVsubset hx)
     exact mem_of_superset hVmem hVs
 
+/-- A real-valued map on a topological space is continuous on `C` if the preimage of every
+open interval with rational endpoints is relatively open in `C`. -/
+lemma Real.continuousOn_of_preimage_eq_open_inter_rat
+    {X : Type*} [TopologicalSpace X] {f : X → ℝ} {C : Set X}
+    (hopen :
+      ∀ a b : ℚ, a < b → ∃ U : Set X, IsOpen U ∧ C ∩ f ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) = C ∩ U) :
+    ContinuousOn f C := by
+  -- We prove continuity of the restricted map by checking preimages of a rational interval basis.
+  rw [continuousOn_iff_continuous_restrict]
+  refine Real.isTopologicalBasis_Ioo_rat.continuous_iff.2 ?_
+  intro s hs
+  rcases Set.mem_iUnion.1 hs with ⟨a, hs⟩
+  rcases Set.mem_iUnion.1 hs with ⟨b, hs⟩
+  rcases Set.mem_iUnion.1 hs with ⟨hab, hs⟩
+  rw [Set.mem_singleton_iff] at hs
+  subst hs
+  rcases hopen a b hab with ⟨U, hUOpen, hEq⟩
+  have hPreimage :
+      (C.restrict f) ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) = Subtype.val ⁻¹' U := by
+    ext x
+    constructor
+    · intro hx
+      have hx' : x.1 ∈ C ∩ f ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) := ⟨x.2, hx⟩
+      rw [hEq] at hx'
+      exact hx'.2
+    · intro hx
+      have hx' : x.1 ∈ C ∩ U := ⟨x.2, hx⟩
+      rw [← hEq] at hx'
+      exact hx'.2
+  rw [hPreimage]
+  exact hUOpen.preimage continuous_subtype_val

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
@@ -20,6 +21,12 @@ variable {n : ℕ}
 
 namespace Matrix
 
+/-- The inner product on real coordinate vectors induced by a positive definite matrix
+through `Matrix.toInnerProductSpace`. -/
+public abbrev qInner (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)
+    (x y : Fin n → ℝ) : ℝ :=
+  @Inner.inner ℝ (Fin n → ℝ) (Q.toInnerProductSpace hQ.posSemidef).toInner x y
+
 /-- For a positive definite real matrix, the inner product induced by
 `Matrix.toInnerProductSpace` agrees with the matrix expression `xᵀ Q y`. -/
 public theorem inner_eq_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) ℝ)
@@ -30,6 +37,13 @@ public theorem inner_eq_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) 
   simp [dotProduct_comm]
 
 end Matrix
+
+/-- The inner product induced by a positive definite real matrix agrees with
+the matrix formula `xᵀ Q y`. -/
+public theorem qInner_eq_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) ℝ)
+    (hQ : Q.PosDef) (x y : Fin n → ℝ) :
+    Q.qInner hQ x y = dotProduct x (Q.mulVec y) := by
+  simpa [Matrix.qInner] using inner_eq_dotProduct_mulVec_of_posDef Q hQ x y
 
 namespace Matrix
 
@@ -106,6 +120,74 @@ public theorem mem_negativeDefiniteMatrices_iff {n : ℕ} (A : Matrix (Fin n) (F
     A ∈ negativeDefiniteMatrices n ↔ (-A).PosDef :=
   Iff.rfl
 
+namespace Matrix
+
+/-- A negative definite real square matrix is symmetric. -/
+public theorem isSymm_of_mem_negativeDefiniteMatrices {A : Matrix (Fin n) (Fin n) ℝ}
+    (hA : A ∈ negativeDefiniteMatrices n) : A.IsSymm :=
+  isSymm_neg_iff.mp
+    (isHermitian_iff_isSymm.mp ((mem_negativeDefiniteMatrices_iff A).mp hA).isHermitian)
+
+/-- A negative definite real square matrix is negative semidefinite. -/
+public theorem mem_negativeSemidefiniteMatrices_of_mem_negativeDefiniteMatrices
+    {A : Matrix (Fin n) (Fin n) ℝ} (hA : A ∈ negativeDefiniteMatrices n) :
+    A ∈ negativeSemidefiniteMatrices n :=
+  (mem_negativeSemidefiniteMatrices_iff A).mpr
+    ((mem_negativeDefiniteMatrices_iff A).mp hA).posSemidef
+
+/-- A negative semidefinite real square matrix is symmetric. -/
+public theorem isSymm_of_mem_negativeSemidefiniteMatrices {A : Matrix (Fin n) (Fin n) ℝ}
+    (hA : A ∈ negativeSemidefiniteMatrices n) : A.IsSymm :=
+  isSymm_neg_iff.mp
+    (isHermitian_iff_isSymm.mp ((mem_negativeSemidefiniteMatrices_iff A).mp hA).isHermitian)
+
+/-- An indefinite real square matrix is symmetric and is neither positive semidefinite
+nor negative semidefinite. -/
+@[expose] public def Indefinite (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=
+  A.IsSymm ∧ ¬ A.PosSemidef ∧ A ∉ negativeSemidefiniteMatrices n
+
+/-- Indefiniteness of a real square matrix is classically decidable. -/
+public instance instDecidableIndefinite (A : Matrix (Fin n) (Fin n) ℝ) :
+    Decidable A.Indefinite :=
+  Classical.propDecidable _
+
+/-- A real square matrix is indefinite exactly when it is symmetric and belongs to
+neither of the positive and negative semidefinite classes. -/
+@[simp] public theorem indefinite_iff {A : Matrix (Fin n) (Fin n) ℝ} :
+    A.Indefinite ↔ A.IsSymm ∧ ¬ A.PosSemidef ∧ A ∉ negativeSemidefiniteMatrices n :=
+  Iff.rfl
+
+namespace Indefinite
+
+/-- An indefinite real square matrix is symmetric. -/
+public theorem isSymm {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.Indefinite) : A.IsSymm :=
+  (indefinite_iff.mp hA).1
+
+/-- An indefinite real square matrix is not positive semidefinite. -/
+public theorem not_posSemidef {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.Indefinite) :
+    ¬ A.PosSemidef :=
+  (indefinite_iff.mp hA).2.1
+
+/-- An indefinite real square matrix is not negative semidefinite. -/
+public theorem not_negSemidef {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.Indefinite) :
+    A ∉ negativeSemidefiniteMatrices n :=
+  (indefinite_iff.mp hA).2.2
+
+/-- An indefinite real square matrix cannot be positive definite. -/
+public theorem not_posDef {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.Indefinite) : ¬ A.PosDef := by
+  intro hPosDef
+  exact hA.not_posSemidef hPosDef.posSemidef
+
+/-- An indefinite real square matrix cannot be negative definite. -/
+public theorem not_negDef {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.Indefinite) :
+    A ∉ negativeDefiniteMatrices n := by
+  intro hNegDef
+  exact hA.not_negSemidef (mem_negativeSemidefiniteMatrices_of_mem_negativeDefiniteMatrices hNegDef)
+
+end Indefinite
+
+end Matrix
+
 /-- Every positive definite real matrix is positive semidefinite. -/
 public theorem positiveDefiniteMatrices_subset_positiveSemidefiniteMatrices (n : ℕ) :
     positiveDefiniteMatrices n ⊆ positiveSemidefiniteMatrices n :=
@@ -171,3 +253,109 @@ public theorem quadratic_positive_semidefinite_range_preimage_existsUnique
       simpa [hbot] using hsubMem
     simpa using hbotMem
   exact sub_eq_zero.mp hsubZero
+
+namespace Matrix.PosSemidef
+
+/-- A matrix equal to a nonnegative real scalar multiple of a positive
+semidefinite real matrix is positive semidefinite. -/
+public theorem of_eq_smul_nonneg
+    {ι : Type*}
+    {a : ℝ}
+    {A B : Matrix ι ι ℝ}
+    (hA : A = a • B)
+    (ha : 0 ≤ a)
+    (hB : B.PosSemidef) :
+    A.PosSemidef := by
+  rw [hA]
+  exact hB.smul ha
+
+end Matrix.PosSemidef
+
+end
+
+public section
+
+noncomputable section
+
+namespace Matrix
+
+universe u
+
+section Inner
+
+variable {n : Type u} [Fintype n] [DecidableEq n]
+
+/-- The `A`-energy pairing on `EuclideanSpace ℝ n` is the inner product from the canonical
+structure induced by the positive semidefinite matrix `A`. The pairing may be degenerate. -/
+@[expose] def energyInner (A : Matrix n n ℝ) (hA : A.PosSemidef)
+    (f₁ f₂ : EuclideanSpace ℝ n) : ℝ :=
+  (A.toInnerProductSpace hA).inner (fun i ↦ f₁ i) (fun i ↦ f₂ i)
+
+end Inner
+
+section Norm
+
+variable {n : Type u} [Fintype n]
+
+/-- The `A`-energy norm on `EuclideanSpace ℝ n`, defined from the canonical norm induced by
+the positive-definite matrix `A`. -/
+@[expose] def energyNorm (A : Matrix n n ℝ) (hA : A.PosDef) (f : EuclideanSpace ℝ n) : ℝ :=
+  (A.toNormedAddCommGroup hA).norm (fun i ↦ f i)
+
+end Norm
+
+namespace Energy
+
+/-- Scoped notation for the `A`-energy inner product `⟪f₁, f₂⟫_[A, hA]`. -/
+scoped notation "⟪" f₁ ", " f₂ "⟫_[" A ", " hA "]" =>
+  Matrix.energyInner A hA f₁ f₂
+
+/-- Scoped notation for the `A`-energy norm `‖f‖_[A, hA]`. -/
+scoped notation:max "‖" f "‖_[" A ", " hA "]" =>
+  Matrix.energyNorm A hA f
+
+end Energy
+
+open scoped Matrix.Energy
+
+section InnerFacts
+
+variable {n : Type u} [Fintype n] [DecidableEq n]
+
+/-- The energy pairing induced by a positive semidefinite matrix `A` equals the Euclidean
+inner product after applying `A` to the first vector. -/
+theorem energyInner_eq (A : Matrix n n ℝ) (hA : A.PosSemidef)
+    (f₁ f₂ : EuclideanSpace ℝ n) :
+    ⟪f₁, f₂⟫_[A, hA] = inner ℝ (A.toEuclideanLin f₁) f₂ := by
+  have htoEuclidean :
+      (A.toEuclideanLin f₂).ofLp = A *ᵥ f₂.ofLp := by
+    simpa only [Matrix.toEuclideanLin, Matrix.toLin'_apply] using
+      (Matrix.ofLp_toLpLin (p := 2) (q := 2) A f₂)
+  have hsymm : A.toEuclideanLin.IsSymmetric :=
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr hA.isHermitian
+  -- Identify the induced inner product with `⟪f₁, A f₂⟫` and use self-adjointness of `A`.
+  calc
+    ⟪f₁, f₂⟫_[A, hA] = inner ℝ f₁ (A.toEuclideanLin f₂) := by
+      rw [EuclideanSpace.inner_eq_star_dotProduct, htoEuclidean]
+      rfl
+    _ = inner ℝ (A.toEuclideanLin f₁) f₂ := by
+      symm
+      exact hsymm f₁ f₂
+
+end InnerFacts
+
+section NormFacts
+
+variable {n : Type u} [Fintype n]
+
+/-- The `A`-energy norm is the square root of the `A`-energy inner product of a
+vector with itself. -/
+theorem energyNorm_eq_sqrt_energyInner (A : Matrix n n ℝ) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ n) :
+    ‖f‖_[A, hA] = Real.sqrt ⟪f, f⟫_[A, hA.posSemidef] := by
+  -- This is the defining relation for the norm induced by `A`.
+  rfl
+
+end NormFacts
+
+end Matrix

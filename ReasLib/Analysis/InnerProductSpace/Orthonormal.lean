@@ -7,6 +7,8 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 @[expose] public section
 
@@ -59,6 +61,33 @@ theorem norm_sq_sum (hv : Orthonormal ℂ v)
       _ = Finset.sum s (fun k => ‖c k‖ ^ (2 : ℕ)) := by
         simp [RCLike.conj_mul, pow_two]
   simpa [f] using hReal
+
+section RealSequence
+
+open scoped InnerProductSpace Topology
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The inner-product coefficients of a real orthonormal sequence against any fixed
+vector tend to zero. -/
+theorem tendsto_inner_right_zero {f : ℕ → H} (hf : Orthonormal ℝ f) (g : H) :
+    Filter.Tendsto (fun n ↦ ⟪f n, g⟫_ℝ) Filter.atTop (𝓝 0) := by
+  have hsq : Filter.Tendsto (fun n ↦ ‖⟪f n, g⟫_ℝ‖ ^ 2) Filter.atTop (𝓝 0) :=
+    (hf.inner_products_summable g).tendsto_atTop_zero
+  have hnorm : Filter.Tendsto (fun n ↦ ‖⟪f n, g⟫_ℝ‖) Filter.atTop (𝓝 0) := by
+    simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using hsq.sqrt
+  exact tendsto_zero_iff_norm_tendsto_zero.2 hnorm
+
+/-- A real orthonormal sequence fails to converge to zero in norm because every term
+has norm one. -/
+theorem not_tendsto_zero {f : ℕ → H} (hf : Orthonormal ℝ f) :
+    ¬ Filter.Tendsto f Filter.atTop (𝓝 0) := by
+  intro h
+  have hconst : Filter.Tendsto (fun _ : ℕ ↦ (1 : ℝ)) Filter.atTop (𝓝 0) := by
+    simpa only [hf.norm_eq_one] using (tendsto_zero_iff_norm_tendsto_zero.1 h)
+  exact one_ne_zero (tendsto_const_nhds_iff.mp hconst)
+
+end RealSequence
 
 end Orthonormal
 

@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
@@ -124,3 +125,72 @@ lemma segmentPullbackIteratedDerivTwo
             rw [← bilinearIteratedFDerivTwo_eq_iteratedFDeriv
               (𝕜 := ℝ) (f := f) (e := AffineMap.lineMap x y t)
               (e₁ := y - x) (e₂ := y - x)]
+
+omit [CompleteSpace E] in
+/-- For a twice continuously differentiable function on a real inner product space, the second
+derivative of the centered line pullback at the midpoint is four times the Hessian quadratic
+form in the direction `v`. -/
+lemma ContDiff.iteratedDeriv_two_comp_centered_lineMap
+    {f : E → ℝ} (hf : ContDiff ℝ 2 f) (x v : E) :
+    iteratedDeriv 2 (fun t : ℝ ↦ f (AffineMap.lineMap (x - v) (x + v) t)) (1 / 2 : ℝ) =
+      4 * bilinearIteratedFDerivTwo ℝ f x v v := by
+  have hmid :
+      (1 / 2 : ℝ) ∈ Set.uIoo (0 : ℝ) 1 := by
+    simpa [Set.uIoo_of_lt zero_lt_one] using
+      (show (1 / 2 : ℝ) ∈ Set.Ioo (0 : ℝ) 1 by norm_num)
+  have hsegment :
+      segment ℝ (x - v) (x + v) ⊆ (Set.univ : Set E) := by
+    intro z hz
+    simp
+  have hdir : (x + v) - (x - v) = (2 : ℝ) • v := by
+    calc
+      (x + v) - (x - v) = v + v := by abel_nf
+      _ = (2 : ℝ) • v := by simp [two_smul]
+  have hmidpoint : AffineMap.lineMap (x - v) (x + v) (1 / 2 : ℝ) = x := by
+    rw [AffineMap.lineMap_apply_module', hdir]
+    calc
+      (1 / 2 : ℝ) • ((2 : ℝ) • v) + (x - v) = v + (x - v) := by simp
+      _ = x := by abel_nf
+  -- Isolate the only affine normalization needed for the centered pullback.
+  calc
+    iteratedDeriv 2 (fun t : ℝ ↦ f (AffineMap.lineMap (x - v) (x + v) t)) (1 / 2 : ℝ)
+        =
+          bilinearIteratedFDerivTwo ℝ f
+            (AffineMap.lineMap (x - v) (x + v) (1 / 2 : ℝ))
+            ((x + v) - (x - v)) ((x + v) - (x - v)) := by
+              simpa using
+                segmentPullbackIteratedDerivTwo (U := Set.univ) (f := f)
+                  (x := x - v) (y := x + v) isOpen_univ hf.contDiffOn hsegment hmid
+    _ = bilinearIteratedFDerivTwo ℝ f x ((2 : ℝ) • v) ((2 : ℝ) • v) := by
+          rw [hmidpoint, hdir]
+    _ = 4 * bilinearIteratedFDerivTwo ℝ f x v v := by
+          calc
+            bilinearIteratedFDerivTwo ℝ f x ((2 : ℝ) • v) ((2 : ℝ) • v)
+                = (2 : ℝ) * ((2 : ℝ) * bilinearIteratedFDerivTwo ℝ f x v v) := by
+                    simp
+            _ = 4 * bilinearIteratedFDerivTwo ℝ f x v v := by
+                    ring
+
+/-- For a twice continuously differentiable function on real Euclidean space, the second derivative
+of the centered line pullback at the midpoint is four times the Hessian quadratic form. -/
+lemma midpointPullbackSecondDeriv_eq_fourHessianQuadratic
+    {f : (EuclideanSpace ℝ (Fin n)) → ℝ} (hf : ContDiff ℝ 2 f) (x v : (EuclideanSpace ℝ (Fin n))) :
+    iteratedDeriv 2 (fun t : ℝ ↦ f (AffineMap.lineMap (x - v) (x + v) t)) (1 / 2 : ℝ) =
+      4 * bilinearIteratedFDerivTwo ℝ f x v v := by
+  exact hf.iteratedDeriv_two_comp_centered_lineMap x v
+
+/-- Differentiating a real-valued function along the affine segment from `y` to `x` at zero yields the gradient pairing with direction `x - y`. -/
+lemma lineMapDerivAtZero_eq_innerGradient
+    (ω : E → ℝ) {x y : E} (hy_diff : DifferentiableAt ℝ ω y) :
+    HasDerivAt (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))
+      (inner ℝ (∇ ω y) (x - y)) 0 := by
+  -- Differentiate the segment pullback by the chain rule at the left endpoint `t = 0`.
+  have hbase : HasFDerivAt ω (fderiv ℝ ω y) ((AffineMap.lineMap y x) (0 : ℝ)) := by
+    simpa using hy_diff.hasFDerivAt
+  have hline : HasDerivAt (AffineMap.lineMap y x) (x - y) (0 : ℝ) :=
+    AffineMap.hasDerivAt_lineMap (a := y) (b := x) (x := (0 : ℝ))
+  have hderiv : HasDerivAt (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))
+      (fderiv ℝ ω y (x - y)) 0 := by
+    convert! HasFDerivAt.comp_hasDerivAt (0 : ℝ) hbase hline using 1 <;> simp
+  -- Rewrite the Fréchet derivative value through the gradient pairing.
+  simpa [inner_gradient_left (f := ω) (x := y) (y := x - y)] using hderiv

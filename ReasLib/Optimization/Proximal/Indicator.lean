@@ -7,13 +7,15 @@ public import Mathlib.Analysis.Normed.Group.Real
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Normed.Projection
+public import ReasLib.Data.Real.Positive
+public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 
 /-! # Proximal mappings of indicator functions
 
-Use `prox_extendedIndicator_eq_projection_mapping` as the public interface for
-`prox[extendedIndicator C] x = P[C] x`. The source-preserved theorem
-`source0_prox_extendedIndicator_eq_projection_mapping` has the same statement and
-retains its independent original proof for provenance. Both declarations remain available.
+The proximal mapping of the extended indicator of a nonempty set is its set-valued
+metric projection. For nonempty closed convex subsets of complete real inner-product spaces,
+positive scaling of the indicator leaves the proximal mapping equal to the singleton metric
+projection. Indicators of nonnegative real intervals give explicit clamp formulas.
 -/
 
 @[expose] public section
@@ -239,8 +241,8 @@ variable {E : Type u} [NormedAddCommGroup E]
 -- minimizers are exactly the minimizers of `y ↦ ‖y - x‖^2` on `C`. Because `t ↦ t^2` is strictly
 -- increasing on `[0, ∞)`, these are the same as the minimizers of `y ↦ ‖y - x‖` on `C`, namely
 -- the points of `P[C] x`.
-/-- Source-preserved indicator/projection theorem with its original independent proof.
-Use `prox_extendedIndicator_eq_projection_mapping` in new mathematical code. -/
+/-- The proximal mapping of the extended indicator of a nonempty set in a normed additive
+commutative group is its set-valued metric projection. -/
 theorem source0_prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :
     prox[extendedIndicator C] x = P[C] x := by
   ext y
@@ -311,8 +313,8 @@ section
 universe u
 variable {E : Type u} [NormedAddCommGroup E]
 
-/-- Preferred public interface: for nonempty `C`, the proximal mapping of its indicator
-is the set-valued projection mapping. The original proof is retained. -/
+/-- For a nonempty set `C` in a normed additive commutative group, the proximal mapping of
+its extended indicator is the set-valued projection mapping. -/
 theorem prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :
     prox[extendedIndicator C] x = P[C] x := by
   ext y
@@ -376,3 +378,22 @@ theorem prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempt
       exact le_top
 
 end
+
+section ScaledIndicator
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+variable (C : Set E)
+
+/-- For a nonempty closed convex set, the proximal mapping of any positive scaling of `δ_ C` is
+the singleton containing the metric projection `P_C(x)`. -/
+theorem prox_scaledExtendedIndicator_eq_singleton_metricProjection
+    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
+    (μ : PosReal) (x : E) :
+    prox[((μ : EReal) • δ_ C)] x = {projectionPoint C hC_nonempty hC_closed hC_convex x} := by
+  rw [smul_extendedIndicator_eq C μ, prox_extendedIndicator_eq_projection_mapping C hC_nonempty x,
+    projection_mapping_eq_singleton_of_nonempty_closed_convex
+      C hC_nonempty hC_closed hC_convex x]
+
+end ScaledIndicator

@@ -27,6 +27,20 @@ open Matrix Matrix.IsHermitian
 
 noncomputable section
 
+namespace Matrix.IsSymm
+
+universe u
+
+variable {n : Type u} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
+
+/-- The trace of a finite real symmetric matrix equals the sum of its Hermitian eigenvalues,
+indexed by the matrix index type and counted with multiplicity. -/
+theorem trace_eq_sum_real_eigenvalues (hA : A.IsSymm) :
+    A.trace = ∑ i, (Matrix.isHermitian_iff_isSymm.2 hA).eigenvalues i := by
+  simpa using (Matrix.isHermitian_iff_isSymm.2 hA).trace_eq_sum_eigenvalues
+
+end Matrix.IsSymm
+
 /-- Every real symmetric matrix admits an orthogonal diagonalization whose diagonal entries
 are its Hermitian eigenvalues. -/
 theorem symmetric_matrix_exists_orthogonal_diagonalization
@@ -43,6 +57,34 @@ theorem symmetric_matrix_exists_orthogonal_diagonalization
 section
 
 variable {n : ℕ}
+
+/-- The Hermitian eigenvalue coordinates of a real symmetric matrix, obtained by Mathlib's
+finite-equivalence reindexing of its decreasing spectrum. These coordinates need not be in
+decreasing order; `symmetric_eigenvalue_function` supplies the ordered coordinates. -/
+noncomputable def symmetricEigenvalues_7_23 (X : symmetricMatrices n) : Fin n → ℝ :=
+  (X.property.isHermitian).eigenvalues
+
+/-- Evaluating the Hermitian eigenvalue-coordinate map gives the corresponding entry of the
+Hermitian eigenvalue vector of the underlying real symmetric matrix. -/
+theorem symmetricEigenvalues_7_23_apply (X : symmetricMatrices n) (i : Fin n) :
+    symmetricEigenvalues_7_23 X i = (X.property.isHermitian).eigenvalues i := by
+  -- This is the defining evaluation rule for the eigenvalue-coordinate map.
+  rfl
+
+/-- The Hermitian eigenvalue coordinates of a real matrix equipped with a symmetry proof,
+obtained by viewing it as an element of the symmetric-matrix submodule. The coordinates use
+Mathlib's finite-equivalence reindexing and need not be in decreasing order. -/
+noncomputable def symmetricEigenvalues
+    (X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}) : Fin n → ℝ :=
+  symmetricEigenvalues_7_23 ⟨X.val, X.property.isHermitian_of_real.isSelfAdjoint⟩
+
+/-- Evaluating the eigenvalue-coordinate map on a symmetry subtype returns the corresponding
+Hermitian eigenvalue of the underlying real symmetric matrix. -/
+theorem symmetricEigenvalues_apply
+    (X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}) (i : Fin n) :
+    symmetricEigenvalues X i = X.property.isHermitian_of_real.eigenvalues i := by
+  -- The Hermitian proofs agree by proof irrelevance, so this is the defining evaluation rule.
+  rfl
 
 /-- The eigenvalue function sends a real symmetric matrix to its eigenvalues listed in weakly
 decreasing order. -/

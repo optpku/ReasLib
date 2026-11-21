@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.Util.Notation3
 
 @[expose] public section
 
@@ -12,6 +13,9 @@ section
 
 variable {ι : Type u} {Ei : ι → Type v}
 variable [∀ i, AddZeroClass (Ei i)]
+
+scoped[BlockUpdate] notation "𝒰[" i "]" =>
+  @Pi.single _ _ _ (Classical.decEq _) i
 
 /-- Updating only the `i`-th block of `x` by the displacement `d`, equivalently `x + Pi.single i d`. -/
 def block_coordinate_update

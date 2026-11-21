@@ -9,7 +9,8 @@ open InnerProductSpace (toDualMap)
 
 @[expose] public section
 
-private lemma conjugate_function_le_pairing_sub_of_mem_subdifferential
+/-- A subgradient bounds the Fenchel conjugate by its affine support value. -/
+lemma conjugate_function_le_pairing_sub_of_mem_subdifferential
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
     {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂ f(x)) :
@@ -41,7 +42,8 @@ private lemma conjugate_function_le_pairing_sub_of_mem_subdifferential
       simpa [mem_effective_domain] using hz
     simp [hzf_top]
 
-private lemma mem_effective_domain_conjugate_function_of_mem_subdifferential
+/-- A subgradient witness places the dual vector in the effective domain of the conjugate. -/
+lemma mem_effective_domain_conjugate_function_of_mem_subdifferential
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
     {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂ f(x)) :
@@ -56,6 +58,51 @@ private lemma mem_effective_domain_conjugate_function_of_mem_subdifferential
   refine mem_effective_domain.mpr ?_
   exact lt_of_le_of_lt
     (conjugate_function_le_pairing_sub_of_mem_subdifferential f hproper hg) hfinite
+
+/-- The conjugate of a proper convex extended-real-valued function is proper in finite-dimensional
+real normed spaces. -/
+theorem isProperExtendedRealFunction_conjugate_function
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
+    (hconvex : is_convex_function f) :
+    IsProperExtendedRealFunction (conjugate_function f) := by
+  refine ⟨conjugate_function_ne_bot_of_proper f hproper, ?_⟩
+  rcases exists_subdifferentiable_point_in_effective_domain_of_proper_convex f hproper hconvex with
+    ⟨x, _hx, hxsub⟩
+  rcases hxsub with ⟨g, hg⟩
+  exact ⟨g, mem_effective_domain_conjugate_function_of_mem_subdifferential f hproper hg⟩
+
+/-- Compatibility theorem exposing properness of the conjugate with an explicit properness input. -/
+theorem instIsProperExtendedRealFunctionConjugateFunction
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → EReal) [hproper : IsProperExtendedRealFunction f]
+    (hconvex : is_convex_function f) :
+    IsProperExtendedRealFunction (conjugate_function f) :=
+  isProperExtendedRealFunction_conjugate_function f hproper hconvex
+
+/-- The Fenchel conjugate of a proper extended-real-valued function never equals bottom. -/
+theorem conjugate_function_ne_bot
+    {E : Type u} [AddCommGroup E] [Module ℝ E]
+    (f : E → EReal) (hproper : IsProperExtendedRealFunction f) (y : Module.Dual ℝ E) :
+    conjugate_function f y ≠ ⊥ := by
+  rcases hproper.effective_domain_nonempty with ⟨z, hz⟩
+  lift f z to ℝ using ⟨hz.ne, hproper.ne_bot z⟩ with fz hfz
+  have hz' : ((y z : EReal) - f z) ≤ conjugate_function f y := by
+    rw [conjugate_function_apply]
+    exact le_sSup (Set.mem_range_self z)
+  have hterm_ne_bot : ((y z : EReal) - f z) ≠ ⊥ := by
+    rw [← hfz]
+    simpa [EReal.coe_sub] using EReal.coe_ne_bot (y z - fz)
+  exact bot_lt_iff_ne_bot.mp <| (bot_lt_iff_ne_bot.mpr hterm_ne_bot).trans_le hz'
+
+/-- The effective domain of the conjugate of a proper convex function is nonempty in finite
+-dimensional real normed spaces. -/
+theorem conjugate_function_effective_domain_nonempty
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
+    (hconvex : is_convex_function f) :
+    (effective_domain (conjugate_function f)).Nonempty := by
+  exact (isProperExtendedRealFunction_conjugate_function f hproper hconvex).effective_domain_nonempty
 
 /-- The Fenchel conjugate of a proper convex function on a proper real inner product space is
 proper when realized on the primal space through the Riesz map. -/

@@ -1,0 +1,87 @@
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import ReasLib.Analysis.Calculus.DerivativeSign
+public import ReasLib.Analysis.Calculus.Gradient.LineDeriv
+public import ReasLib.Optimization.LineSearch.Profile
+
+public section
+
+noncomputable section
+
+namespace LineSearch
+
+universe u
+
+variable {X : Type u} [AddCommMonoid X] [Module ℝ X]
+
+/-- A search direction `p_v` is a descent direction for `J` at `f_v` when there
+exists `δ > 0` such that
+`J (f_v + τ • p_v) < J f_v` for every `τ` with `0 < τ < δ`. -/
+def IsLocalDescentDirection (J : X → ℝ) (f_v p_v : X) : Prop :=
+  ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → profile J f_v p_v τ < profile J f_v p_v 0
+
+/-- A local descent direction is characterized by the inequality
+`J (f_v + τ • p_v) < J f_v` for all sufficiently small positive `τ`. -/
+theorem isLocalDescentDirection_iff {J : X → ℝ} {f_v p_v : X} :
+    IsLocalDescentDirection J f_v p_v ↔
+      ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → J (f_v + τ • p_v) < J f_v := by
+  constructor
+  · rintro ⟨δ, hδ, hdesc⟩
+    refine ⟨δ, hδ, ?_⟩
+    intro τ hτ hτδ
+    simpa [profile_apply] using hdesc hτ hτδ
+  · rintro ⟨δ, hδ, hdesc⟩
+    refine ⟨δ, hδ, ?_⟩
+    intro τ hτ hτδ
+    simpa [profile_apply] using hdesc hτ hτδ
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- If `g` is a gradient of `J` at `f_v`, the line-search profile in direction
+`p_v` has derivative `inner ℝ g p_v` at `0`. -/
+lemma hasDerivAt_profile_zero_of_gradient {J : H → ℝ} {f_v g p_v : H}
+    (hJ : HasGradientAt J g f_v) :
+    HasDerivAt (profile J f_v p_v) (inner ℝ g p_v) 0 := by
+  have hprofile : profile J f_v p_v = fun τ : ℝ ↦ J (f_v + τ • p_v) := by
+    funext τ
+    exact profile_apply J f_v p_v τ
+  rw [hprofile]
+  simpa only [HasLineDerivAt] using hJ.hasLineDerivAt p_v
+
+/-- A negative inner product with an explicit gradient witness produces a
+descent direction. -/
+theorem isLocalDescentDirection_of_hasGradientAt_neg {J : H → ℝ} {f_v g p_v : H}
+    (hJ : HasGradientAt J g f_v) (hneg : inner ℝ g p_v < 0) :
+    IsLocalDescentDirection J f_v p_v := by
+  -- Reduce the descent-direction claim to strict decrease of the scalar profile.
+  exact (hasDerivAt_profile_zero_of_gradient (p_v := p_v) hJ).exists_right_lt_of_neg hneg
+
+/-- If `J` is differentiable at `f_v` and
+`inner ℝ (gradient J f_v) p_v < 0`, then `p_v` is a descent direction for `J`
+at `f_v`. -/
+theorem isLocalDescentDirection_of_inner_gradient_neg {J : H → ℝ} {f_v p_v : H}
+    (hJ : DifferentiableAt ℝ J f_v) (hneg : inner ℝ (gradient J f_v) p_v < 0) :
+    IsLocalDescentDirection J f_v p_v := by
+  -- Specialize the explicit-gradient theorem to the canonical gradient.
+  exact isLocalDescentDirection_of_hasGradientAt_neg hJ.hasGradientAt hneg
+
+/-- If `J` is continuously differentiable and `inner ℝ (gradient J f_v) p_v < 0`,
+then `p_v` is a local descent direction for `J` at `f_v`. -/
+theorem isLocalDescentDirection_of_contDiff_inner_gradient_neg {J : H → ℝ} {f_v p_v : H}
+    (hJ : ContDiff ℝ 1 J) (h36 : inner ℝ (gradient J f_v) p_v < 0) :
+    IsLocalDescentDirection J f_v p_v :=
+  isLocalDescentDirection_of_inner_gradient_neg hJ.contDiffAt.differentiableAt_one h36
+
+/-- If `J` is differentiable at `f_v` and `gradient J f_v ≠ 0`, the steepest-descent
+direction `-gradient J f_v` is a local descent direction. -/
+theorem negGradient_isLocalDescentDirection {J : H → ℝ} {f_v : H}
+    (hJ : DifferentiableAt ℝ J f_v) (hgrad : gradient J f_v ≠ 0) :
+    IsLocalDescentDirection J f_v (-gradient J f_v) := by
+  -- Compute the directional derivative sign of the negative-gradient direction.
+  have hself : 0 < inner ℝ (gradient J f_v) (gradient J f_v) := real_inner_self_pos.2 hgrad
+  have hneg : inner ℝ (gradient J f_v) (-gradient J f_v) < 0 := by
+    simpa [inner_neg_right] using neg_lt_zero.mpr hself
+  exact isLocalDescentDirection_of_inner_gradient_neg hJ hneg
+
+end LineSearch

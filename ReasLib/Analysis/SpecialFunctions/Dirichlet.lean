@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.OneVariable.Darboux
+public import ReasLib.Analysis.BoxIntegral.Riemann
 
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Sequences
@@ -100,6 +101,16 @@ def realRationals : Set ℝ :=
       exact if x ∈ realRationals then 1 else 0) := by
   classical
   rfl
+
+/-- The Dirichlet function is the indicator of the range of the rational cast into `ℝ`. -/
+theorem Real.dirichlet_eq_indicator :
+    Real.dirichlet = (Set.range ((↑) : ℚ → ℝ)).indicator (1 : ℝ → ℝ) := by
+  funext x
+  by_cases hx : x ∈ Set.range ((↑) : ℚ → ℝ)
+  · rw [Set.indicator_of_mem hx]
+    exact Real.dirichlet_value_rational hx
+  · rw [Set.indicator_of_notMem hx]
+    exact Real.dirichlet_value_irrational hx
 
 /-- The Dirichlet function takes values in the closed unit interval. -/
 lemma dirichletFunction_bounds (x : ℝ) :
@@ -279,3 +290,113 @@ lemma dirichletFunction_upper_integral :
     intro y hy
     rcases hy with ⟨P, rfl⟩
     simp [hsum]
+
+namespace Real
+
+open BoxIntegral MeasureTheory
+
+/-- The closed hull of a one-dimensional box contains a tag with rational coordinate. -/
+private lemma existsRationalPointInIcc (J : Box (Fin 1)) :
+    ∃ x : Fin 1 → ℝ, x ∈ Box.Icc J ∧ (x 0) ∈ Set.range ((↑) : ℚ → ℝ) := by
+  obtain ⟨q, hqlower, hqupper⟩ := exists_rat_btwn (J.lower_lt_upper 0)
+  refine ⟨fun _ ↦ q, ?_, ⟨q, rfl⟩⟩
+  refine ⟨?_, ?_⟩ <;> intro i <;> fin_cases i
+  · exact hqlower.le
+  · exact hqupper.le
+
+/-- The closed hull of a one-dimensional box contains a tag with irrational coordinate. -/
+private lemma existsIrrationalPointInIcc (J : Box (Fin 1)) :
+    ∃ x : Fin 1 → ℝ, x ∈ Box.Icc J ∧ Irrational (x 0) := by
+  obtain ⟨x, hxirr, hqlower, hqupper⟩ := exists_irrational_btwn (J.lower_lt_upper 0)
+  refine ⟨fun _ ↦ x, ?_, hxirr⟩
+  refine ⟨?_, ?_⟩ <;> intro i <;> fin_cases i
+  · exact hqlower.le
+  · exact hqupper.le
+
+/-- The Dirichlet integral sum on a partition of the unit box with rational tags is one. -/
+private lemma integralSum_dirichlet_eq_one_of_rationalTags
+    (partition : TaggedPrepartition (Box.ofRealInterval 0 1 zero_lt_one)) (hπp : partition.IsPartition)
+    (hRat : ∀ J ∈ partition, (partition.tag J 0) ∈ Set.range ((↑) : ℚ → ℝ)) :
+    integralSum (fun x ↦ dirichlet (x 0)) volume.toBoxAdditive.toSMul partition = 1 := by
+  -- Each summand equals the volume of its box.
+  calc
+    integralSum (fun x ↦ dirichlet (x 0)) volume.toBoxAdditive.toSMul partition =
+        ∑ J ∈ partition.toPrepartition.boxes, (volume : Measure (Fin 1 → ℝ)).toBoxAdditive J := by
+      unfold integralSum
+      refine Finset.sum_congr rfl ?_
+      intro J hJ
+      dsimp only
+      rw [dirichlet_value_rational (hRat J hJ), BoxAdditiveMap.toSMul_apply, smul_eq_mul,
+        mul_one]
+    _ = (volume : Measure (Fin 1 → ℝ)).toBoxAdditive (Box.ofRealInterval 0 1 zero_lt_one) :=
+      BoxAdditiveMap.sum_partition_boxes
+        (volume : Measure (Fin 1 → ℝ)).toBoxAdditive le_top hπp
+    _ = 1 := by
+      rw [Box.volume_apply, Fin.prod_univ_one, Box.ofRealInterval_upper,
+        Box.ofRealInterval_lower, sub_zero]
+
+/-- The Dirichlet integral sum on a prepartition of the unit box with irrational tags is zero. -/
+private lemma integralSum_dirichlet_eq_zero_of_irrationalTags
+    (partition : TaggedPrepartition (Box.ofRealInterval 0 1 zero_lt_one))
+    (hIrr : ∀ J ∈ partition, Irrational (partition.tag J 0)) :
+    integralSum (fun x ↦ dirichlet (x 0)) volume.toBoxAdditive.toSMul partition = 0 := by
+  unfold integralSum
+  refine Finset.sum_eq_zero ?_
+  intro J hJ
+  dsimp only
+  rw [dirichlet_value_irrational (hIrr J hJ), map_zero]
+
+/-- The Dirichlet function on the unit interval fails tagged-box Riemann integrability.
+Rational and irrational tags give sums one and zero on the same sufficiently fine partition. -/
+theorem not_riemannIntegrableOnUnitInterval_dirichlet :
+    ¬ RiemannIntegrableOnUnitInterval dirichlet := by
+  intro hf
+  classical
+  let I := Box.ofRealInterval 0 1 zero_lt_one
+  let ε : ℝ := 1 / 4
+  have hε : 0 < ε := by norm_num [ε]
+  let r : ℝ := hf.convergenceR ε I.distortion 0
+  have hr : 0 < r := (hf.convergenceR ε I.distortion 0).2
+  have hr2 : 0 < r / 2 := half_pos hr
+  let rhalf : (Fin 1 → ℝ) → Set.Ioi (0 : ℝ) := fun _ ↦ ⟨r / 2, hr2⟩
+  obtain ⟨partition, hπhalf, hπp⟩ :=
+    IntegrationParams.exists_memBaseSet_isPartition IntegrationParams.Riemann I le_rfl rhalf
+  have hconst : ∀ x : Fin 1 → ℝ,
+      hf.convergenceR ε I.distortion x = hf.convergenceR ε I.distortion 0 :=
+    hf.convergenceR_cond ε I.distortion rfl
+  choose rationalTag hRationalTag_mem hRationalTag using existsRationalPointInIcc
+  choose irrationalTag hIrrationalTag_mem hIrrationalTag using existsIrrationalPointInIcc
+  let πq := partition.retag rationalTag hRationalTag_mem
+  let πi := partition.retag irrationalTag hIrrationalTag_mem
+  have hretag (τ : Box (Fin 1) → Fin 1 → ℝ) (hτ : ∀ J, τ J ∈ Box.Icc J) :
+      IntegrationParams.Riemann.MemBaseSet I I.distortion (hf.convergenceR ε I.distortion)
+        (partition.retag τ hτ) := by
+    refine IntegrationParams.MemBaseSet.mono I le_rfl le_rfl ?_
+      (partition.retag_memBaseSet_riemann hr hr2 hπhalf τ hτ)
+    intro x _
+    rw [hconst x]
+  have hπq_partition : πq.IsPartition := by
+    simpa only [πq, TaggedPrepartition.IsPartition, TaggedPrepartition.retag_toPrepartition]
+      using hπp
+  have hπq_rational : ∀ J ∈ πq, (πq.tag J 0) ∈ Set.range ((↑) : ℚ → ℝ) := by
+    intro J hJ
+    rw [← TaggedPrepartition.mem_toPrepartition, TaggedPrepartition.retag_toPrepartition] at hJ
+    rw [partition.retag_tag_of_mem rationalTag hRationalTag_mem hJ]
+    exact hRationalTag J
+  have hπi_irrational : ∀ J ∈ πi, Irrational (πi.tag J 0) := by
+    intro J hJ
+    rw [← TaggedPrepartition.mem_toPrepartition, TaggedPrepartition.retag_toPrepartition] at hJ
+    rw [partition.retag_tag_of_mem irrationalTag hIrrationalTag_mem hJ]
+    exact hIrrationalTag J
+  have hsum_q := integralSum_dirichlet_eq_one_of_rationalTags πq hπq_partition hπq_rational
+  have hsum_i := integralSum_dirichlet_eq_zero_of_irrationalTags πi hπi_irrational
+  have hUnion : πq.iUnion = πi.iUnion := by
+    simp only [πq, πi, TaggedPrepartition.iUnion, TaggedPrepartition.retag_toPrepartition]
+  have hdist := hf.dist_integralSum_le_of_memBaseSet hε hε
+    (hretag rationalTag hRationalTag_mem) (hretag irrationalTag hIrrationalTag_mem) hUnion
+  change dist (integralSum (fun x ↦ dirichlet (x 0)) volume.toBoxAdditive.toSMul πq)
+    (integralSum (fun x ↦ dirichlet (x 0)) volume.toBoxAdditive.toSMul πi) ≤ ε + ε at hdist
+  rw [hsum_q, hsum_i] at hdist
+  norm_num [Real.dist_eq, ε] at hdist
+
+end Real

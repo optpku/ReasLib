@@ -1,0 +1,168 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.Ring
+import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+
+public section
+
+open scoped Matrix
+
+namespace Matrix
+
+universe u
+
+variable {n : Type u}
+
+/-- Applying `B` and then `A` to a Euclidean vector agrees with applying the matrix `A * B`. -/
+theorem toEuclideanLin_mul_apply
+    [Fintype n] [DecidableEq n]
+    (A B : Matrix n n ℝ) (x : EuclideanSpace ℝ n) :
+    Matrix.toEuclideanLin A (Matrix.toEuclideanLin B x) =
+      Matrix.toEuclideanLin (A * B) x := by
+  simpa only [toEuclideanLin, LinearMap.comp_apply] using
+    (congrArg (fun f : EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n => f x)
+      (toLpLin_mul_same (p := 2) A B)).symm
+
+/-- If `fTrue = (Kᵀ * K).toEuclideanLin w`, the transpose source condition holds
+with witness `K.toEuclideanLin w`. -/
+theorem eq_transpose_apply_of_eq_gramian_apply
+    [Fintype n] [DecidableEq n]
+    (K : Matrix n n ℝ) (fTrue w : EuclideanSpace ℝ n)
+    (h_source : fTrue = (Kᵀ * K).toEuclideanLin w) :
+    fTrue = (Kᵀ).toEuclideanLin (K.toEuclideanLin w) := by
+  rwa [toEuclideanLin_mul_apply]
+
+/-- An orthogonal matrix preserves the squared Euclidean norm of each vector it acts on. -/
+theorem toEuclideanLin_norm_sq_eq_of_orthogonal
+    [Fintype n] [DecidableEq n]
+    (V : Matrix n n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (x : EuclideanSpace ℝ n) :
+    ‖Matrix.toEuclideanLin V x‖ ^ 2 = ‖x‖ ^ 2 := by
+  have hVtV : Vᵀ * V = 1 := (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hV
+  -- Expand both norms into coordinate sums and move one copy of `V` across the dot product.
+  rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq]
+  simp only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp]
+  calc
+    ∑ i, (V *ᵥ x.ofLp) i ^ 2 = (V *ᵥ x.ofLp) ⬝ᵥ (V *ᵥ x.ofLp) := by
+          simp [dotProduct, pow_two]
+    _ =
+        x.ofLp ⬝ᵥ (Vᵀ *ᵥ (V *ᵥ x.ofLp)) := by
+          rw [Matrix.dotProduct_transpose_mulVec]
+    _ = x.ofLp ⬝ᵥ x.ofLp := by
+      simpa [Matrix.mulVec_mulVec, hVtV]
+    _ = ∑ i, x.ofLp i ^ 2 := by
+      simp [dotProduct, pow_two]
+
+/-- Applying a real orthogonal matrix to a Euclidean vector preserves its norm. -/
+theorem toEuclideanLin_norm_eq_of_orthogonal
+    [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA : A ∈ Matrix.orthogonalGroup n ℝ)
+    (x : EuclideanSpace ℝ n) :
+    ‖Matrix.toEuclideanLin A x‖ = ‖x‖ := by
+  have hsq := toEuclideanLin_norm_sq_eq_of_orthogonal A hA x
+  exact le_antisymm
+    ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq.le)
+    ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq.ge)
+
+/-- If `Qᵀ * Q = 1`, the real matrix `Q` preserves the norm of every Euclidean vector. -/
+theorem toEuclideanLin_norm_eq_of_transpose_mul_self
+    [Fintype n] [DecidableEq n]
+    (Q : Matrix n n ℝ) (hQ : Qᵀ * Q = 1) (x : EuclideanSpace ℝ n) :
+    ‖Matrix.toEuclideanLin Q x‖ = ‖x‖ := by
+  exact toEuclideanLin_norm_eq_of_orthogonal Q ((Matrix.mem_orthogonalGroup_iff' n ℝ).2 hQ) x
+
+/-- The squared Euclidean norm of a vector acted on by a diagonal matrix is the sum
+of the squared coordinates weighted by the squared diagonal entries. -/
+theorem toEuclideanLin_diagonal_norm_sq
+    [Fintype n] [DecidableEq n]
+    (a : n → ℝ) (x : EuclideanSpace ℝ n) :
+    ‖Matrix.toEuclideanLin (Matrix.diagonal a) x‖ ^ 2 =
+      ∑ i, (a i) ^ 2 * (x i) ^ 2 := by
+  rw [EuclideanSpace.real_norm_sq_eq]
+  simp only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+    Matrix.mulVec_diagonal, mul_pow]
+
+/-- If every diagonal coefficient of `Matrix.diagonal c` has square at most `α ^ 2`,
+its action on `x` has squared norm at most `α ^ 2 * ‖x‖ ^ 2`. -/
+theorem toEuclideanLin_diagonal_norm_sq_le
+    [Fintype n] [DecidableEq n]
+    (c : n → ℝ) (x : EuclideanSpace ℝ n) {α : ℝ}
+    (hbound : ∀ i, (c i) ^ 2 ≤ α ^ 2) :
+    ‖Matrix.toEuclideanLin (Matrix.diagonal c) x‖ ^ 2 ≤ α ^ 2 * ‖x‖ ^ 2 := by
+  -- Reduce the diagonal operator norm estimate to a coordinatewise sum inequality.
+  rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq]
+  simp only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+    Matrix.mulVec_diagonal]
+  calc
+    ∑ i, (c i * x.ofLp i) ^ 2 ≤ ∑ i, (α ^ 2 * (x.ofLp i) ^ 2) := by
+      refine Finset.sum_le_sum fun i _ ↦ ?_
+      rw [mul_pow]
+      exact mul_le_mul_of_nonneg_right (hbound i) (sq_nonneg (x.ofLp i))
+    _ = α ^ 2 * ∑ i, (x.ofLp i) ^ 2 := by
+      rw [← Finset.mul_sum]
+
+/-- If the absolute values of the diagonal entries are bounded by `C ≥ 0`,
+the norm of the diagonal action on `x` is at most `C * ‖x‖`. -/
+theorem toEuclideanLin_diagonal_norm_le
+    [Fintype n] [DecidableEq n]
+    (a : n → ℝ) (C : ℝ) (x : EuclideanSpace ℝ n)
+    (hC_nonneg : 0 ≤ C)
+    (hC : ∀ i, |a i| ≤ C) :
+    ‖Matrix.toEuclideanLin (Matrix.diagonal a) x‖ ≤ C * ‖x‖ := by
+  have hsq :=
+    toEuclideanLin_diagonal_norm_sq_le a x (α := C) fun i ↦ by
+      have hi := hC i
+      rw [← sq_abs (a i)]
+      exact (sq_le_sq₀ (abs_nonneg _) hC_nonneg).2 hi
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hC_nonneg (norm_nonneg x))).1
+  simpa only [mul_pow] using hsq
+
+/-- If `K = U * Matrix.diagonal s * Vᵀ` and `U` is orthogonal, the Gramian `Kᵀ * K`
+is `V * Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ`. -/
+theorem transpose_mul_self_eq_svd_sq
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    Kᵀ * K = V * Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ := by
+  rw [hK]
+  exact Matrix.transpose_mul_self_orthogonal_diagonal (U := V) (V := U) s hU
+
+/-- Applying the transpose of an orthogonal matrix and then the matrix recovers the original vector. -/
+theorem toEuclideanLin_apply_transpose_of_orthogonal
+    [Fintype n] [DecidableEq n]
+    (V : Matrix n n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (x : EuclideanSpace ℝ n) :
+    Matrix.toEuclideanLin V (Matrix.toEuclideanLin Vᵀ x) = x := by
+  have hVVt : V * Vᵀ = 1 :=
+    (Matrix.mem_orthogonalGroup_iff (n := n) (R := ℝ) (A := V)).1 hV
+  -- Collapse the orthogonal pair into the identity matrix before simplifying the action.
+  calc
+    Matrix.toEuclideanLin V (Matrix.toEuclideanLin Vᵀ x) =
+        Matrix.toEuclideanLin (V * Vᵀ) x := by
+          simpa using (toEuclideanLin_mul_apply V Vᵀ x)
+    _ = x := by
+      rw [hVVt]
+      simp [Matrix.toEuclideanLin]
+
+/-- Applying an orthogonal matrix and then its transpose recovers the original vector. -/
+theorem toEuclideanLin_transpose_apply_of_orthogonal
+    [Fintype n] [DecidableEq n]
+    (V : Matrix n n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (x : EuclideanSpace ℝ n) :
+    Matrix.toEuclideanLin Vᵀ (Matrix.toEuclideanLin V x) = x := by
+  have hVtV : Vᵀ * V = 1 := (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hV
+  -- Collapse the transposed orthogonal pair into the identity matrix before simplifying.
+  calc
+    Matrix.toEuclideanLin Vᵀ (Matrix.toEuclideanLin V x) =
+        Matrix.toEuclideanLin (Vᵀ * V) x := by
+          simpa using (toEuclideanLin_mul_apply Vᵀ V x)
+    _ = x := by
+      rw [hVtV]
+      simp [Matrix.toEuclideanLin]
+
+end Matrix

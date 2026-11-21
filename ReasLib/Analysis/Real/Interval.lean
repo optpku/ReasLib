@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Order.Interval.Set.UnorderedInterval
@@ -180,3 +181,34 @@ theorem nonnegative_interval_mem_iff_mem_Icc_toReal
     refine ⟨hy.1, ?_⟩
     rw [← EReal.coe_ennreal_toReal hfin]
     exact_mod_cast hy.2
+
+/-- Adjacent closed intervals in a finite chain of real cuts cover the interval from
+the first cut to the last. The intermediate cuts can occur in any order because the
+first crossing of the point supplies a covering interval. -/
+theorem Real.exists_mem_Icc_adjacent (n : ℕ) (cuts : Fin (n + 2) → ℝ) {x : ℝ}
+    (hleft : cuts 0 ≤ x) (hright : x ≤ cuts (Fin.last (n + 1))) :
+    ∃ i : Fin (n + 1), x ∈ Set.Icc (cuts i.castSucc) (cuts i.succ) := by
+  induction n with
+  | zero => exact ⟨0, hleft, hright⟩
+  | succ n ih =>
+    by_cases hfirst : x ≤ cuts 1
+    · exact ⟨0, hleft, hfirst⟩
+    · have htailLeft : (fun i : Fin (n + 2) ↦ cuts i.succ) 0 ≤ x :=
+        le_of_not_ge hfirst
+      have htailRight : x ≤ (fun i : Fin (n + 2) ↦ cuts i.succ) (Fin.last (n + 1)) := by
+        simpa using hright
+      obtain ⟨i, hi⟩ := ih (fun i : Fin (n + 2) ↦ cuts i.succ) htailLeft htailRight
+      refine ⟨i.succ, ?_, ?_⟩
+      · simpa only [Fin.succ_castSucc] using hi.1
+      · exact hi.2
+
+/-- If a real-valued function is strictly positive on each adjacent closed interval
+of a finite chain of cuts, it is strictly positive throughout the interval from the
+first cut to the last, including its endpoints. -/
+theorem Real.pos_of_Icc_chain (n : ℕ) (cuts : Fin (n + 2) → ℝ)
+    (f : ℝ → ℝ)
+    (hleaf : ∀ i : Fin (n + 1), ∀ x ∈ Set.Icc (cuts i.castSucc) (cuts i.succ), 0 < f x)
+    {x : ℝ} (hleft : cuts 0 ≤ x) (hright : x ≤ cuts (Fin.last (n + 1))) :
+    0 < f x := by
+  obtain ⟨i, hi⟩ := Real.exists_mem_Icc_adjacent n cuts hleft hright
+  exact hleaf i x hi

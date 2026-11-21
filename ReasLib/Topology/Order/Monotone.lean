@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Topology.Order.Interval
 public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -860,4 +861,139 @@ theorem continuous_inverse_of_strictMono {I : Set ℝ} (hI : I.OrdConnected) {f 
     rw [heq]
     exact isOpen_Iio.preimage continuous_subtype_val
 
+/-- For monotone and antitone real functions, one-sided and endpoint limits are given by the corresponding suprema, infima, or infinities under the stated closure and boundedness hypotheses. -/
+lemma monotone_antitone_limit_cases {S : Set ℝ} {c : ℝ} {f g : ℝ → ℝ}
+    (hf : MonotoneOn f S) (hg : AntitoneOn g S) :
+    (c ∈ closure (S ∩ Set.Iio c) →
+        (BddAbove (f '' (S ∩ Set.Iio c)) →
+            Tendsto f (nhdsWithin c (S ∩ Set.Iio c))
+              (nhds (sSup (f '' (S ∩ Set.Iio c))))) ∧
+        (¬ BddAbove (f '' (S ∩ Set.Iio c)) →
+            Tendsto f (nhdsWithin c (S ∩ Set.Iio c)) atTop) ∧
+        (BddBelow (g '' (S ∩ Set.Iio c)) →
+            Tendsto g (nhdsWithin c (S ∩ Set.Iio c))
+              (nhds (sInf (g '' (S ∩ Set.Iio c))))) ∧
+        (¬ BddBelow (g '' (S ∩ Set.Iio c)) →
+            Tendsto g (nhdsWithin c (S ∩ Set.Iio c)) atBot)) ∧
+    (c ∈ closure (S ∩ Set.Ioi c) →
+        (BddBelow (f '' (S ∩ Set.Ioi c)) →
+            Tendsto f (nhdsWithin c (S ∩ Set.Ioi c))
+              (nhds (sInf (f '' (S ∩ Set.Ioi c))))) ∧
+        (¬ BddBelow (f '' (S ∩ Set.Ioi c)) →
+            Tendsto f (nhdsWithin c (S ∩ Set.Ioi c)) atBot) ∧
+        (BddAbove (g '' (S ∩ Set.Ioi c)) →
+            Tendsto g (nhdsWithin c (S ∩ Set.Ioi c))
+              (nhds (sSup (g '' (S ∩ Set.Ioi c))))) ∧
+        (¬ BddAbove (g '' (S ∩ Set.Ioi c)) →
+            Tendsto g (nhdsWithin c (S ∩ Set.Ioi c)) atTop)) ∧
+    (Filter.NeBot ((Filter.atTop : Filter ℝ) ⊓ Filter.principal S) →
+        (BddAbove (f '' S) →
+            Tendsto f ((Filter.atTop : Filter ℝ) ⊓ Filter.principal S)
+              (nhds (sSup (f '' S)))) ∧
+        (¬ BddAbove (f '' S) →
+            Tendsto f ((Filter.atTop : Filter ℝ) ⊓ Filter.principal S) atTop) ∧
+        (BddBelow (g '' S) →
+            Tendsto g ((Filter.atTop : Filter ℝ) ⊓ Filter.principal S)
+              (nhds (sInf (g '' S)))) ∧
+        (¬ BddBelow (g '' S) →
+            Tendsto g ((Filter.atTop : Filter ℝ) ⊓ Filter.principal S) atBot)) ∧
+    (Filter.NeBot ((Filter.atBot : Filter ℝ) ⊓ Filter.principal S) →
+        (BddBelow (f '' S) →
+            Tendsto f ((Filter.atBot : Filter ℝ) ⊓ Filter.principal S)
+              (nhds (sInf (f '' S)))) ∧
+        (¬ BddBelow (f '' S) →
+            Tendsto f ((Filter.atBot : Filter ℝ) ⊓ Filter.principal S) atBot) ∧
+        (BddAbove (g '' S) →
+            Tendsto g ((Filter.atBot : Filter ℝ) ⊓ Filter.principal S)
+              (nhds (sSup (g '' S)))) ∧
+        (¬ BddAbove (g '' S) →
+            Tendsto g ((Filter.atBot : Filter ℝ) ⊓ Filter.principal S) atTop)) := by
+  constructor
+  · intro hc
+    constructor
+    · intro hB
+      exact monotoneOn_left_limit_sup hf hc hB
+    · constructor
+      · intro hUnb
+        exact monotoneOn_left_limit_atTop hf hc hUnb
+      · constructor
+        · intro hBg
+          exact antitoneOn_left_limit_inf hg hc hBg
+        · intro hUnb
+          exact antitoneOn_left_limit_atBot hg hc hUnb
+  · constructor
+    · intro hc
+      constructor
+      · intro hB
+        exact monotoneOn_right_limit_inf hf hc hB
+      · constructor
+        · intro hUnb
+          exact monotoneOn_right_limit_atBot hf hc hUnb
+        · constructor
+          · intro hBg
+            exact antitoneOn_right_limit_sup hg hc hBg
+          · intro hUnb
+            exact antitoneOn_right_limit_atTop hg hc hUnb
+    · constructor
+      · intro hS
+        have hcases := monotoneOn_limit_atTop_cases hf hS
+        have hcases_g := antitoneOn_limit_atTop_cases hg hS
+        constructor
+        · intro hB
+          exact hcases.1 hB
+        · constructor
+          · intro hUnb
+            exact hcases.2 hUnb
+          · constructor
+            · intro hBg
+              exact hcases_g.1 hBg
+            · intro hUnb
+              exact hcases_g.2 hUnb
+      · intro hS
+        have hcases := monotoneOn_limit_atBot_cases hf hS
+        have hcases_g := antitoneOn_limit_atBot_cases hg hS
+        constructor
+        · intro hB
+          exact hcases.1 hB
+        · constructor
+          · intro hUnb
+            exact hcases.2 hUnb
+          · constructor
+            · intro hBg
+              exact hcases_g.1 hBg
+            · intro hUnb
+              exact hcases_g.2 hUnb
+
+
+
 end Real
+
+/-- A sequence that decreases at each successor converges to the infimum of its range
+under the standard conditional completeness and infimum convergence assumptions. -/
+theorem tendsto_atTop_sInf_range_of_succ_le {α : Type u} [TopologicalSpace α]
+    [ConditionallyCompletePartialOrderInf α] [InfConvergenceClass α] {a : ℕ → α}
+    (ha : ∀ n : ℕ, a (n + 1) ≤ a n) (hbdd : BddBelow (Set.range a)) :
+    Tendsto a atTop (nhds (sInf (Set.range a))) := by
+  simpa [sInf_range] using tendsto_atTop_ciInf (antitone_nat_of_succ_le ha) hbdd
+
+namespace EReal
+
+/-- Negation turns monotonicity on a set into antitonicity of the original EReal-valued function. -/
+theorem monotoneOn_neg_iff_antitoneOn {D : Set ℝ} {f : ℝ → EReal} :
+    MonotoneOn (fun ξ ↦ -f ξ) D ↔ AntitoneOn f D := by
+  constructor
+  · intro h ξ hξ η hη hξη
+    exact EReal.neg_le_neg_iff.mp (h hξ hη hξη)
+  · intro h ξ hξ η hη hξη
+    exact EReal.neg_le_neg_iff.mpr (h hξ hη hξη)
+
+/-- Negation turns strict monotonicity on a set into strict antitonicity of the original EReal-valued function. -/
+theorem strictMonoOn_neg_iff_strictAntiOn {D : Set ℝ} {f : ℝ → EReal} :
+    StrictMonoOn (fun ξ ↦ -f ξ) D ↔ StrictAntiOn f D := by
+  constructor
+  · intro h ξ hξ η hη hξη
+    exact EReal.neg_lt_neg_iff.mp (h hξ hη hξη)
+  · intro h ξ hξ η hη hξη
+    exact EReal.neg_lt_neg_iff.mpr (h hξ hη hξη)
+
+end EReal

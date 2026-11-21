@@ -39,6 +39,34 @@ def SeqConvergesFromWith {X : Type*} (d : X → X → ℝ)
     (x : ℕ → X) (m : ℕ) (x0 : X) : Prop :=
   ∀ ε > 0, ∃ N ≥ m, ∀ n ≥ N, d (x n) x0 ≤ ε
 
+/-- The difference between two distances is bounded by the cross distances. -/
+theorem abs_dist_sub_dist_le {X : Type*} [MetricSpace X] (a b c d : X) :
+    |dist a b - dist c d| ≤ dist a c + dist b d := by
+  simpa [Real.dist_eq] using (dist_dist_dist_le a b c d)
+
+/-- If two metric sequences converge from index one, their pairwise distances converge. -/
+theorem dist_seq_converges_of_converges {X : Type*} [MetricSpace X]
+    (x y : ℕ → X) (x0 y0 : X) :
+    SeqConvergesFromWith (d := dist) x 1 x0 →
+      SeqConvergesFromWith (d := dist) y 1 y0 →
+      RealSeqConvergesFrom (fun n => dist (x n) (y n)) 1 (dist x0 y0) := by
+  intro hx hy
+  unfold RealSeqConvergesFrom
+  intro ε hε
+  unfold SeqConvergesFromWith at hx hy
+  rcases hx (ε / 2) (half_pos hε) with ⟨N1, hN1, hxN1⟩
+  rcases hy (ε / 2) (half_pos hε) with ⟨N2, hN2, hyN2⟩
+  refine ⟨max N1 N2, le_trans hN1 (le_max_left _ _), ?_⟩
+  intro n hn
+  have hxN : dist x0 (x n) ≤ ε / 2 := by
+    simpa [dist_comm] using hxN1 n (le_trans (le_max_left _ _) hn)
+  have hyN : dist y0 (y n) ≤ ε / 2 := by
+    simpa [dist_comm] using hyN2 n (le_trans (le_max_right _ _) hn)
+  have hdist := abs_dist_sub_dist_le x0 y0 (x n) (y n)
+  have hsum : dist x0 (x n) + dist y0 (y n) ≤ ε / 2 + ε / 2 :=
+    add_le_add hxN hyN
+  simpa [add_halves] using le_trans hdist hsum
+
 /-- Pointwise domination of distances transfers bounded-start convergence. -/
 lemma seqConvergesFromWith_of_le {X : Type*} {d1 d2 : X → X → ℝ}
     {x : ℕ → X} {m : ℕ} {x0 : X} (h : ∀ u v, d1 u v ≤ d2 u v) :

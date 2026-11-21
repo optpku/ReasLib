@@ -82,3 +82,9 @@ public theorem partial_averaging_sequence_apply
     partial_averaging_sequence x γ g k =
       Finset.sum (Finset.Icc (k / 2) k) fun n ↦ partial_averaging_weight γ g k n • x n := by
   rfl
+
+/-- The normalized shifted-prefix average of a sequence, using the first `n + 1` terms
+`u (k + 1)`. -/
+public def ergodicAverage {E : Type u} [AddCommGroup E] [Module ℝ E]
+    (u : ℕ → E) (n : ℕ) : E :=
+  (1 / ((n : ℝ) + 1)) • Finset.sum (Finset.range (n + 1)) (fun k ↦ u (k + 1))

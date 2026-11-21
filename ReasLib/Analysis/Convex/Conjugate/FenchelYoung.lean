@@ -6,6 +6,10 @@ public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.Conjugate.FenchelMoreau
 public import ReasLib.Data.EReal.Operations
+public import ReasLib.Analysis.Convex.FunctionScaling
+public import ReasLib.Optimization.Proximal.Defs
+public import ReasLib.Optimization.Proximal.Optimality
+public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 
 @[expose] public section
 
@@ -134,6 +138,130 @@ public theorem pairing_eq_add_conjugate_iff_mem_subdifferential_of_proper
     (y : Module.Dual ℝ E) :
     (y x : EReal) = f x + conjugate_function f y ↔ y ∈ ∂ f(x) := by
   simpa using pairing_eq_add_conjugate_iff_mem_subdifferential f hf_proper.ne_bot x y
+
+end
+
+open InnerProductSpace (toDualMap)
+section
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- A scaled proximal singleton yields Fenchel--Young equality at the primal point and its
+reciprocal residual dual point. -/
+lemma fenchel_young_eq_of_scaled_prox_singleton
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    (μ : PosReal) (x u : E)
+    (hprox : prox[((μ : EReal) • f)] x = {u}) :
+    f u + (conjugate_function_primal f) ((μ : ℝ)⁻¹ • (x - u)) =
+      ((inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) : ℝ) : EReal) := by
+  rcases scaled_function_proper_closed_convex_of_pos f hf_proper hf_closed hf_convex μ with
+    ⟨hscaled_proper, _, hscaled_convex⟩
+  have hsub :
+      toDualMap ℝ E (x - u) ∈ strongDualSubdifferential (((μ : EReal) • f)) u := by
+    -- The primal proximal singleton gives the residual subgradient for the scaled problem.
+    exact
+      (prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
+        (((μ : EReal) • f)) hscaled_proper hscaled_convex x u).mp hprox
+  have hsupport_scaled :=
+      (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
+        (((μ : EReal) • f)) hscaled_proper x u).1 hsub
+  have hu_scaled_eff : u ∈ effective_domain (((μ : EReal) • f)) := hsupport_scaled.1
+  have hu_top : f u ≠ ⊤ := by
+    -- Finite scaled value at `u` forces the original value `f u` to be finite.
+    intro hfu_top
+    rw [mem_effective_domain] at hu_scaled_eff
+    rw [Pi.smul_apply, smul_eq_mul, hfu_top, EReal.mul_top_of_pos (by exact_mod_cast μ.2)] at hu_scaled_eff
+    exact not_lt_of_ge le_top hu_scaled_eff
+  have hu_eff : u ∈ effective_domain f :=
+    mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hu_top)
+  let fu : ℝ := (f u).toReal
+  have hu_val : f u = ((fu : ℝ) : EReal) := by
+    exact (EReal.coe_toReal (mem_effective_domain.mp hu_eff).ne (hf_proper.ne_bot u)).symm
+  have hmem :
+      ((toDualMap ℝ E ((μ : ℝ)⁻¹ • (x - u)) : StrongDual ℝ E) : Module.Dual ℝ E) ∈
+        subdifferential f u := by
+    -- Descale the supporting inequality directly on the subdifferential owner predicate.
+    rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
+    refine ⟨hu_eff, ?_⟩
+    intro y hy
+    let fy : ℝ := (f y).toReal
+    have hy_val : f y = ((fy : ℝ) : EReal) := by
+      exact (EReal.coe_toReal (mem_effective_domain.mp hy).ne (hf_proper.ne_bot y)).symm
+    have hy_scaled : y ∈ effective_domain (((μ : EReal) • f)) := by
+      rw [mem_effective_domain]
+      calc
+        (((μ : EReal) • f) y) = (((μ : EReal) * ((fy : ℝ) : EReal)) : EReal) := by
+          rw [Pi.smul_apply, smul_eq_mul, hy_val]
+        _ = ((((μ : ℝ) * fy : ℝ)) : EReal) := by
+              rw [← EReal.coe_mul]
+        _ < ⊤ := EReal.coe_lt_top _
+    have hineq_scaled := hsupport_scaled.2 y hy_scaled
+    have hy_scaled_val : (((μ : EReal) • f) y) = ((((μ : ℝ) * fy : ℝ)) : EReal) := by
+      calc
+        (((μ : EReal) • f) y) = (((μ : EReal) * ((fy : ℝ) : EReal)) : EReal) := by
+          rw [Pi.smul_apply, smul_eq_mul, hy_val]
+        _ = ((((μ : ℝ) * fy : ℝ)) : EReal) := by
+              rw [← EReal.coe_mul]
+    have hu_scaled_val : (((μ : EReal) • f) u) = ((((μ : ℝ) * fu : ℝ)) : EReal) := by
+      calc
+        (((μ : EReal) • f) u) = (((μ : EReal) * ((fu : ℝ) : EReal)) : EReal) := by
+          rw [Pi.smul_apply, smul_eq_mul, hu_val]
+        _ = ((((μ : ℝ) * fu : ℝ)) : EReal) := by
+              rw [← EReal.coe_mul]
+    have hineq_scaled' :
+        ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤
+          ((((μ : ℝ) * fy - (μ : ℝ) * fu : ℝ)) : EReal) := by
+      calc
+        ((inner ℝ (x - u) (y - u) : ℝ) : EReal)
+            ≤ (((μ : EReal) • f) y) - (((μ : EReal) • f) u) := hineq_scaled
+        _ = ((((μ : ℝ) * fy : ℝ)) : EReal) - ((((μ : ℝ) * fu : ℝ)) : EReal) := by
+              rw [hy_scaled_val, hu_scaled_val]
+        _ = ((((μ : ℝ) * fy - (μ : ℝ) * fu : ℝ)) : EReal) := by
+              rw [EReal.coe_sub]
+    have hineq_real : inner ℝ (x - u) (y - u) ≤ (μ : ℝ) * fy - (μ : ℝ) * fu := by
+      exact EReal.coe_le_coe_iff.mp hineq_scaled'
+    have hineq_real' : fu + (μ : ℝ)⁻¹ * inner ℝ (x - u) (y - u) ≤ fy := by
+      have hμpos : 0 < (μ : ℝ) := μ.2
+      have hμ : (μ : ℝ) ≠ 0 := ne_of_gt hμpos
+      have hstep : inner ℝ (x - u) (y - u) + (μ : ℝ) * fu ≤ (μ : ℝ) * fy := by
+        nlinarith [hineq_real]
+      have hmul :
+          (μ : ℝ) * (fu + (μ : ℝ)⁻¹ * inner ℝ (x - u) (y - u)) ≤ (μ : ℝ) * fy := by
+        calc
+          (μ : ℝ) * (fu + (μ : ℝ)⁻¹ * inner ℝ (x - u) (y - u))
+              = (μ : ℝ) * fu + inner ℝ (x - u) (y - u) := by
+                  field_simp [hμ]
+          _ = inner ℝ (x - u) (y - u) + (μ : ℝ) * fu := by
+                ring
+          _ ≤ (μ : ℝ) * fy := hstep
+      exact le_of_mul_le_mul_left hmul hμpos
+    rw [hy_val, hu_val]
+    change ((fy : ℝ) : EReal) ≥ ((fu : ℝ) : EReal) +
+      (((inner ℝ ((μ : ℝ)⁻¹ • (x - u)) (y - u) : ℝ)) : EReal)
+    rw [real_inner_smul_left, ← EReal.coe_add]
+    exact_mod_cast hineq_real'
+  have hfenchel :
+      (((toDualMap ℝ E ((μ : ℝ)⁻¹ • (x - u)) : StrongDual ℝ E) : Module.Dual ℝ E) u : EReal) =
+        f u + conjugate_function f
+          (((toDualMap ℝ E ((μ : ℝ)⁻¹ • (x - u)) : StrongDual ℝ E) : Module.Dual ℝ E)) := by
+    -- Apply the Fenchel--Young equality criterion at the unscaled primal/dual pair.
+    exact
+      (pairing_eq_add_conjugate_iff_mem_subdifferential
+        f hf_proper.ne_bot u
+        (((toDualMap ℝ E ((μ : ℝ)⁻¹ • (x - u)) : StrongDual ℝ E) : Module.Dual ℝ E))).2 hmem
+  have hinner_sub : inner ℝ u (x - u) = inner ℝ x u - ‖u‖ ^ (2 : ℕ) := by
+    -- Expand the residual pairing into the textbook `⟪x, u⟫ - ‖u‖²` form.
+    calc
+      inner ℝ u (x - u) = inner ℝ u x - inner ℝ u u := by
+        rw [inner_sub_right]
+      _ = inner ℝ x u - ‖u‖ ^ (2 : ℕ) := by
+            rw [real_inner_comm, real_inner_self_eq_norm_sq]
+  have hinner :
+      inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) = (μ : ℝ)⁻¹ * (inner ℝ x u - ‖u‖ ^ (2 : ℕ)) := by
+    rw [real_inner_smul_right, hinner_sub]
+  simpa [conjugate_function_primal_apply, InnerProductSpace.toDualMap_apply_apply, hinner] using
+    hfenchel.symm
+
 
 end
 
@@ -327,5 +455,180 @@ public theorem pairing_eq_add_conjugate_iff_eval_mem_subdifferential_conjugate
     (primalPairingEq_iff_conjugatePairingEq_of_proper_closedConvex
       f hf_proper hf_closed hf_convex x y).trans
       (conjugatePairingEq_iff_eval_mem_subdifferential f hf_proper x y)
+
+
+section
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+
+/-- The conjugate value equals the affine-minus-function value at `x` exactly when
+`x` maximizes that objective over the whole space. -/
+public theorem conjugate_function_eq_iff_isMaxOn_pairing_sub_function
+    (f : E → EReal) (x : E) (y : Module.Dual ℝ E) :
+    conjugate_function f y = (y x : EReal) - f x ↔
+      IsMaxOn (fun x' : E ↦ (y x' : EReal) - f x') Set.univ x := by
+  rw [conjugate_function_apply, isMaxOn_univ_iff]
+  constructor
+  · intro hEq x'
+    have hx' :
+        ((y x' : EReal) - f x') ≤
+          sSup (Set.range fun z : E ↦ (y z : EReal) - f z) :=
+      le_sSup (Set.mem_range_self x')
+    simpa [hEq] using hx'
+  · intro hmax
+    apply le_antisymm
+    · refine sSup_le ?_
+      rintro _ ⟨x', rfl⟩
+      exact hmax x'
+    · exact le_sSup (Set.mem_range_self x)
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- For proper, lower-semicontinuous, convex `f`, the equality
+`f x = ⟪y, x⟫ - f* y` holds exactly when `y` maximizes the dual affine-minus-conjugate
+objective over the whole dual space. -/
+public theorem self_eq_pairing_sub_conjugate_iff_isMaxOn_dual_of_proper_closed_convex
+    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
+    (hclosed : LowerSemicontinuous f) (hconvex : is_convex_function f)
+    (x : E) (y : Module.Dual ℝ E) :
+    f x = (y x : EReal) - conjugate_function f y ↔
+      IsMaxOn
+        (fun y' : Module.Dual ℝ E ↦ (y' x : EReal) - conjugate_function f y')
+        Set.univ y := by
+  have hdual :
+      conjugate_function (conjugate_function f) (Module.Dual.eval ℝ E x) =
+          ((Module.Dual.eval ℝ E x) y : EReal) - conjugate_function f y ↔
+        IsMaxOn
+          (fun y' : Module.Dual ℝ E ↦
+            ((Module.Dual.eval ℝ E x) y' : EReal) - conjugate_function f y')
+          Set.univ y := by
+    simpa using
+      (conjugate_function_eq_iff_isMaxOn_pairing_sub_function
+        (f := conjugate_function f) (x := y) (y := Module.Dual.eval ℝ E x))
+  have hbiconj :
+      conjugate_function (conjugate_function f) (Module.Dual.eval ℝ E x) = f x := by
+    simpa [biconjugate_function] using
+      congrArg (fun g : E → EReal ↦ g x)
+        (biconjugate_function_eq_self_of_proper_closed_convex
+          f hproper hclosed hconvex)
+  constructor
+  · intro hEq
+    have hEq' :
+        conjugate_function (conjugate_function f) (Module.Dual.eval ℝ E x) =
+          ((Module.Dual.eval ℝ E x) y : EReal) - conjugate_function f y := by
+      simpa [hbiconj] using hEq
+    simpa using hdual.mp hEq'
+  · intro hmax
+    have hmax' :
+        IsMaxOn
+          (fun y' : Module.Dual ℝ E ↦
+            ((Module.Dual.eval ℝ E x) y' : EReal) - conjugate_function f y')
+          Set.univ y := by
+      simpa using hmax
+    have hEq' :
+        conjugate_function (conjugate_function f) (Module.Dual.eval ℝ E x) =
+          ((Module.Dual.eval ℝ E x) y : EReal) - conjugate_function f y :=
+      hdual.mpr hmax'
+    simpa [hbiconj] using hEq'
+
+end
+
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- On the whole space, a point maximizes the negation of an extended-real objective exactly when it minimizes the objective. -/
+public lemma isMaxOn_univ_neg_iff_isMinOn_univ
+    {X : Type*} (φ : X → EReal) (x : X) :
+    IsMaxOn (fun z ↦ -φ z) Set.univ x ↔ IsMinOn φ Set.univ x := by
+  rw [isMaxOn_univ_iff, isMinOn_univ_iff]
+  constructor
+  · intro hx u
+    exact EReal.neg_le_neg_iff.1 (hx u)
+  · intro hx u
+    exact EReal.neg_le_neg_iff.2 (hx u)
+
+/-- The subdifferential at `x` is the set of dual vectors maximizing the affine-minus-conjugate objective. -/
+public theorem subdifferential_eq_argmax_affine_minus_conjugate
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) (x : E) :
+    ∂ f(x) = {y | IsMaxOn (fun y' : Module.Dual ℝ E ↦ (y' x : EReal) - conjugate_function f y') Set.univ y} := by
+  ext y
+  exact mem_subdifferential_iff_isMaxOn_affine_minus_conjugate f hf_proper hf_closed hf_convex x y
+
+/-- The subdifferential at the origin is the minimizer set of the conjugate. -/
+public theorem subdifferential_zero_eq_argmin_conjugate
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
+    ∂ f(0) = {y | IsMinOn (conjugate_function f) Set.univ y} := by
+  rw [subdifferential_eq_argmax_affine_minus_conjugate f hf_proper hf_closed hf_convex (0 : E)]
+  ext y
+  simpa using (isMaxOn_univ_neg_iff_isMinOn_univ (φ := conjugate_function f) (x := y))
+
+/-- The conjugate subdifferential at `y` is the evaluation image of primal affine-minus-function maximizers. -/
+public theorem subdifferential_conjugate_eq_eval_image_argmax_affine_minus
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) (y : Module.Dual ℝ E) :
+    ∂ (conjugate_function f)(y) =
+      (Module.Dual.eval ℝ E) '' {x | IsMaxOn (fun x' : E ↦ (y x' : EReal) - f x') Set.univ x} := by
+  have hpointwise : ∀ x : E, Module.Dual.eval ℝ E x ∈ ∂ (conjugate_function f)(y) ↔
+      IsMaxOn (fun x' : E ↦ (y x' : EReal) - f x') Set.univ x := by
+    intro x
+    have hyx_ne_top : (y x : EReal) ≠ ⊤ := EReal.coe_ne_top (y x)
+    have hconj_ne_bot : conjugate_function f y ≠ ⊥ := conjugateFunctionNeBot_ofProper f hf_proper y
+    have hpair : Module.Dual.eval ℝ E x ∈ ∂ (conjugate_function f)(y) ↔
+        (y x : EReal) = f x + conjugate_function f y :=
+      (pairing_eq_add_conjugate_iff_eval_mem_subdifferential_conjugate f hf_proper hf_closed hf_convex x y).symm
+    have hsub : (y x : EReal) = f x + conjugate_function f y ↔ conjugate_function f y = (y x : EReal) - f x := by
+      simpa [add_comm] using (eq_add_iff_left_eq_sub_of_ne_bot hconj_ne_bot (hf_proper.ne_bot x) hyx_ne_top)
+    exact hpair.trans <| hsub.trans (conjugate_function_eq_iff_isMaxOn_pairing_sub_function f x y)
+  ext z
+  constructor
+  · intro hz
+    let x : E := (Module.evalEquiv ℝ E).symm z
+    have hz_eval : Module.Dual.eval ℝ E x = z := by
+      change (Module.evalEquiv ℝ E) ((Module.evalEquiv ℝ E).symm z) = z
+      exact (Module.evalEquiv ℝ E).apply_symm_apply z
+    have hx := (hpointwise x).mp (by simpa [hz_eval] using hz)
+    exact ⟨x, hx, hz_eval⟩
+  · rintro ⟨x, hx, rfl⟩
+    exact (hpointwise x).mpr hx
+
+/-- Evaluation membership in the conjugate subdifferential is equivalent to primal affine maximization. -/
+public theorem eval_mem_subdifferential_conjugate_iff_isMaxOn_affine_minus
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    (y : Module.Dual ℝ E) (x : E) :
+    Module.Dual.eval ℝ E x ∈ ∂ (conjugate_function f)(y) ↔
+      IsMaxOn (fun x' : E ↦ (y x' : EReal) - f x') Set.univ x := by
+  rw [subdifferential_conjugate_eq_eval_image_argmax_affine_minus f hf_proper hf_closed hf_convex y]
+  constructor
+  · rintro ⟨x', hx', hEval⟩
+    have hxEq : x' = x := Module.eval_apply_injective ℝ hEval
+    simpa [hxEq] using hx'
+  · intro hx
+    exact ⟨x, hx, rfl⟩
+
+/-- At the zero dual vector, the conjugate subdifferential is the evaluation image of minimizers of `f`. -/
+public theorem subdifferential_conjugate_zero_eq_eval_image_argmin
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
+    ∂ (conjugate_function f)(0) = (Module.Dual.eval ℝ E) '' {x | IsMinOn f Set.univ x} := by
+  rw [subdifferential_conjugate_eq_eval_image_argmax_affine_minus f hf_proper hf_closed hf_convex (0 : Module.Dual ℝ E)]
+  ext z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨x, ?_, rfl⟩
+    exact (isMaxOn_univ_neg_iff_isMinOn_univ (φ := f) (x := x)).mp (by simpa using hx)
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨x, ?_, rfl⟩
+    simpa using (isMaxOn_univ_neg_iff_isMinOn_univ (φ := f) (x := x)).mpr hx
+
+end
 
 end

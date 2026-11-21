@@ -26,6 +26,115 @@ theorem mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one
   · rintro ⟨hAA, _⟩
     exact (Matrix.mem_orthogonalGroup_iff n R).2 hAA
 
+/-- The transpose of a real orthogonal matrix is orthogonal. -/
+theorem transpose_mem_orthogonalGroup
+    {n : Type u} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA : A ∈ Matrix.orthogonalGroup n ℝ) :
+    A.transpose ∈ Matrix.orthogonalGroup n ℝ := by
+  rw [Matrix.mem_orthogonalGroup_iff']
+  simpa [Matrix.transpose_mul] using (Matrix.mem_orthogonalGroup_iff n ℝ).1 hA
+
+open scoped BigOperators Matrix
+
+/-- Conjugation by a real orthogonal matrix `U` preserves the trace of any real square
+matrix `A` in the form `Uᵀ * A * U`. -/
+theorem trace_eq_trace_orthogonal_conj
+    {n : Type u} [Fintype n] [DecidableEq n]
+    (A U : Matrix n n ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ) :
+    Matrix.trace A = Matrix.trace (Uᵀ * A * U) := by
+  have hU' : U * Uᵀ = 1 := (Matrix.mem_orthogonalGroup_iff n ℝ).mp hU
+  calc
+    Matrix.trace A = Matrix.trace (A * U * Uᵀ) := by
+      simp [Matrix.mul_assoc, hU']
+    _ = Matrix.trace (Uᵀ * A * U) := Matrix.trace_mul_cycle A U Uᵀ
+
+/-- The trace of an orthogonal conjugate of a real diagonal matrix is the sum
+of its diagonal entries. -/
+theorem trace_orthogonal_conj_diagonal
+    {n : Type u} [Fintype n] [DecidableEq n]
+    {U : Matrix n n ℝ} (d : n → ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ) :
+    Matrix.trace (U * Matrix.diagonal d * Uᵀ) = ∑ i, d i := by
+  calc
+    Matrix.trace (U * Matrix.diagonal d * Uᵀ) = Matrix.trace (Matrix.diagonal d) := by
+      simpa only [Matrix.transpose_transpose] using
+        (trace_eq_trace_orthogonal_conj (Matrix.diagonal d) Uᵀ
+          (transpose_mem_orthogonalGroup U hU)).symm
+    _ = ∑ i, d i := Matrix.trace_diagonal d
+
+/-- Squaring an orthogonal conjugate of a real diagonal matrix retains the
+orthogonal basis and squares the diagonal entries. -/
+theorem sq_orthogonal_conj_diagonal
+    {n : Type u} [Fintype n] [DecidableEq n]
+    {U : Matrix n n ℝ} (d : n → ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ) :
+    (U * Matrix.diagonal d * Uᵀ) ^ 2 =
+      U * Matrix.diagonal (fun i ↦ d i ^ 2) * Uᵀ := by
+  have hUtU : Uᵀ * U = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hU
+  -- Expand the square once and cancel the orthogonal middle factor.
+  calc
+    (U * Matrix.diagonal d * Uᵀ) ^ 2
+        = (U * Matrix.diagonal d * Uᵀ) * (U * Matrix.diagonal d * Uᵀ) := by
+            rw [pow_two]
+    _ = U * (Matrix.diagonal d * (Uᵀ * U) * Matrix.diagonal d) * Uᵀ := by
+          simp [Matrix.mul_assoc]
+    _ = U * (Matrix.diagonal d * Matrix.diagonal d) * Uᵀ := by
+          rw [hUtU]
+          simp [Matrix.mul_assoc]
+    _ = U * Matrix.diagonal (fun i ↦ d i ^ 2) * Uᵀ := by
+          rw [Matrix.diagonal_mul_diagonal]
+          simp only [pow_two]
+
+/-- The Gram matrix of `V * diagonal c * Uᵀ` with `V` orthogonal is
+`U * diagonal (fun i ↦ c i ^ 2) * Uᵀ`. -/
+theorem transpose_mul_self_orthogonal_diagonal
+    {n : Type u} [Fintype n] [DecidableEq n]
+    {U V : Matrix n n ℝ} (c : n → ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ) :
+    (V * Matrix.diagonal c * Uᵀ)ᵀ * (V * Matrix.diagonal c * Uᵀ) =
+      U * Matrix.diagonal (fun i ↦ c i ^ 2) * Uᵀ := by
+  have hVtV : Vᵀ * V = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hV
+  -- Rewrite the transpose once, then cancel the orthogonal factor on the left basis.
+  calc
+    (V * Matrix.diagonal c * Uᵀ)ᵀ * (V * Matrix.diagonal c * Uᵀ)
+        = (U * Matrix.diagonal c * Vᵀ) * (V * Matrix.diagonal c * Uᵀ) := by
+            simp [Matrix.transpose_mul, Matrix.diagonal_transpose, Matrix.mul_assoc]
+    _ = U * (Matrix.diagonal c * (Vᵀ * V) * Matrix.diagonal c) * Uᵀ := by
+          simp [Matrix.mul_assoc]
+    _ = U * (Matrix.diagonal c * Matrix.diagonal c) * Uᵀ := by
+          rw [hVtV]
+          simp [Matrix.mul_assoc]
+    _ = U * Matrix.diagonal (fun i ↦ c i ^ 2) * Uᵀ := by
+          rw [Matrix.diagonal_mul_diagonal]
+          simp only [pow_two]
+
+namespace orthogonalGroup
+
+/-- A real orthogonal matrix acting after its transpose fixes every vector. -/
+theorem mulVec_transpose_mulVec {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (A : Matrix.orthogonalGroup ι ℝ) (z : ι → ℝ) :
+    (A : Matrix ι ι ℝ).mulVec ((A : Matrix ι ι ℝ).transpose.mulVec z) = z := by
+  -- Collapse the composition to the identity matrix using orthogonality.
+  rw [Matrix.mulVec_mulVec]
+  have hA : (A : Matrix ι ι ℝ) * (A : Matrix ι ι ℝ).transpose = 1 :=
+    (Matrix.mem_orthogonalGroup_iff ι ℝ).1 A.2
+  rw [hA, Matrix.one_mulVec]
+
+/-- The transpose of a real orthogonal matrix cancels its action on every vector. -/
+theorem transpose_mulVec_mulVec {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (A : Matrix.orthogonalGroup ι ℝ) (x : ι → ℝ) :
+    (A : Matrix ι ι ℝ).transpose.mulVec ((A : Matrix ι ι ℝ).mulVec x) = x := by
+  -- Collapse the transpose-after-action composition to the identity matrix.
+  rw [Matrix.mulVec_mulVec]
+  have hA : (A : Matrix ι ι ℝ).transpose * (A : Matrix ι ι ℝ) = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' ι ℝ).1 A.2
+  rw [hA, Matrix.one_mulVec]
+
+end orthogonalGroup
+
 end Matrix
 
 section

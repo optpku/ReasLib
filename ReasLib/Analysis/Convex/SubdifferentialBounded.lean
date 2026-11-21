@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.Lipschitz
+public import ReasLib.Analysis.Convex.SubgradientNormBound
 public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Tactic.GCongr
@@ -344,5 +345,68 @@ theorem subdifferential_biUnion_isBounded_of_isCompact_subset_interior
   exact
     strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure
       (f := f) h_ne_bot hU_open hU_closure_subset hLip (hX_subsetU hxX) hgx
+
+
+section
+
+open Metric
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- A compact subset of the interior of the effective domain has a closed-ball bound for the union of all strong-dual subdifferentials. -/
+lemma subgradient_biUnion_subset_closedBall_of_isCompact
+    (f : E → EReal) (C : Set E) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_convex : is_convex_function f) (hC_compact : IsCompact C)
+    (hC_subset : C ⊆ interior (effective_domain f)) :
+    ∃ R : ℝ,
+      (⋃ x ∈ C, strongDualSubdifferential f x) ⊆ closedBall (0 : StrongDual ℝ E) R := by
+  have hYbounded :=
+    subdifferential_biUnion_isBounded_of_isCompact_subset_interior
+      (f := f) (X := C) (fun x _ ↦ hf_proper.ne_bot x) hf_convex hC_compact hC_subset
+  exact hYbounded.subset_closedBall (0 : StrongDual ℝ E)
+
+omit [FiniteDimensional ℝ E] in
+/-- A closed-ball bound on a union of strong-dual subdifferentials yields a pointwise norm bound. -/
+lemma norm_le_of_mem_subgradient_biUnion_closedBall
+    (f : E → EReal) (C : Set E) {R : ℝ}
+    (hR : (⋃ x ∈ C, strongDualSubdifferential f x) ⊆ closedBall (0 : StrongDual ℝ E) R) :
+    ∀ ⦃x : E⦄ ⦃g : StrongDual ℝ E⦄,
+      x ∈ C → g ∈ strongDualSubdifferential f x → ‖g‖ ≤ max R 1 := by
+  intro x g hx hg
+  have hg_union : g ∈ ⋃ x ∈ C, strongDualSubdifferential f x := by
+    simp only [Set.mem_iUnion]
+    exact ⟨x, hx, hg⟩
+  have hg_ball : g ∈ closedBall (0 : StrongDual ℝ E) R := hR hg_union
+  have hnorm : ‖g‖ ≤ R := by
+    simpa [mem_closedBall_iff_norm''] using hg_ball
+  exact hnorm.trans (le_max_left R 1)
+
+/-- Proper convex functions with a subgradient norm package are Lipschitz on the corresponding set after taking real parts. -/
+theorem lipschitzOnWith_toReal_of_subgradientNormBoundOn
+    (f : E → EReal) (C : Set E) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_convex : is_convex_function f)
+    (hC_subset : C ⊆ interior (effective_domain f))
+    (hbound : SubgradientNormBoundOn f C) :
+    LipschitzOnWith (Real.toNNReal hbound.L_f) (fun x ↦ (f x).toReal) C := by
+  refine lipschitzOnWith_toReal_of_subdifferential_norm_le_on
+      f C (Real.toNNReal hbound.L_f) (fun x _ ↦ hf_proper.ne_bot x) hf_convex hC_subset ?_
+  intro x g hx hg
+  simpa [Real.toNNReal_of_nonneg hbound.L_f_pos.le] using hbound.norm_le hx hg
+
+/-- A compact subset of the interior of the effective domain admits a strictly positive uniform bound on all strong-dual subgradient norms. -/
+theorem exists_pos_subgradient_norm_bound_of_isCompact_subset_interior
+    (f : E → EReal) (C : Set E) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_convex : is_convex_function f) (hC_compact : IsCompact C)
+    (hC_subset : C ⊆ interior (effective_domain f)) :
+    ∃ L_f : ℝ, 0 < L_f ∧
+      ∀ ⦃x : E⦄ ⦃g : StrongDual ℝ E⦄,
+        x ∈ C → g ∈ strongDualSubdifferential f x → ‖g‖ ≤ L_f := by
+  rcases subgradient_biUnion_subset_closedBall_of_isCompact
+      f C hf_proper hf_convex hC_compact hC_subset with ⟨R, hR⟩
+  refine ⟨max R 1, ?_, ?_⟩
+  · exact lt_of_lt_of_le zero_lt_one (le_max_right R 1)
+  · exact norm_le_of_mem_subgradient_biUnion_closedBall f C hR
+
+end
 
 end

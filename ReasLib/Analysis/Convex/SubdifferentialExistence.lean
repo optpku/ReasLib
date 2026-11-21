@@ -234,3 +234,19 @@ theorem subdifferential_biUnion_nonempty_of_nonempty_subset_interior
   exact hg
 
 end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- A convex extended-real-valued function is subdifferentiable throughout any set contained in the interior of its effective domain. -/
+theorem subset_subdifferential_domain_of_subset_interior_effective_domain
+    (f : E → EReal) (C : Set E) (hf_convex : is_convex_function f)
+    (hC : C ⊆ interior (effective_domain f)) :
+    C ⊆ subdifferential_domain f := by
+  intro x hxC
+  rw [mem_subdifferential_domain]
+  exact subdifferential_nonempty_at_interior_point f x hf_convex (hC hxC)
+
+
+end

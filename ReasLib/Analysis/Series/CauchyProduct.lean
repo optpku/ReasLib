@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic.Linarith
@@ -215,5 +216,17 @@ lemma cauchy_product_conditional_diverges :
   -- a summable series must tend to zero
   intro hsum
   exact h_not_tendsto (hsum.tendsto_atTop_zero)
+
+
+/-- The Cauchy product of two summable real series is summable when one converges absolutely. -/
+theorem mertens_convolution {a b : ℕ → ℝ}
+    (ha : Summable a) (hb : Summable b)
+    (habs : Summable (fun n => ‖a n‖) ∨ Summable (fun n => ‖b n‖)) :
+    Summable (fun n : ℕ => (Finset.range (n + 1)).sum fun i => a i * b (n - i)) ∧
+      tsum (fun n : ℕ => (Finset.range (n + 1)).sum fun i => a i * b (n - i)) = tsum a * tsum b := by
+  have ha_abs : Summable (fun n => ‖a n‖) := Or.elim habs (fun h => h) (fun _ => by exact ha.norm)
+  have hb_abs : Summable (fun n => ‖b n‖) := Or.elim habs (fun _ => by exact hb.norm) (fun h => h)
+  refine ⟨summable_sum_mul_range_of_summable_norm' ha_abs ha hb_abs hb, ?_⟩
+  exact (tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' ha_abs ha hb_abs hb).symm
 
 end Real

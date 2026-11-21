@@ -45,6 +45,41 @@ lemma weighted_sum_mem_convexHull_range
 
 end ConvexHull
 
+namespace ReasLib.Analysis.Convex
+
+section ConvexHull
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+
+/-- A point in a real convex hull admits a finite representation by points of the set with
+nonnegative coefficients summing to one, and conversely. -/
+theorem mem_convexHull_iff_exists_fin {S : Set E} {x : E} :
+    x ∈ convexHull ℝ S ↔
+      ∃ m : ℕ,
+        ∃ s : Fin m → E,
+          ∃ w : Fin m → ℝ,
+            (∀ i, s i ∈ S) ∧
+              (∀ i, 0 ≤ w i) ∧
+              (∑ i, w i = 1) ∧
+              (∑ i, w i • s i = x) := by
+  rw [mem_convexHull_iff_exists_fintype]
+  constructor
+  · rintro ⟨ι, _, w, s, hw, hsum, hs, hx⟩
+    let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
+    refine ⟨Fintype.card ι, fun j ↦ s (e.symm j), fun j ↦ w (e.symm j), ?_⟩
+    refine ⟨fun j ↦ hs (e.symm j), fun j ↦ hw (e.symm j), ?_, ?_⟩
+    · simpa [e] using
+        ((Fintype.sum_equiv e w (fun j ↦ w (e.symm j)) (fun i ↦ by simp [e])).symm.trans hsum)
+    · simpa [e] using
+        ((Fintype.sum_equiv e (fun i ↦ w i • s i)
+          (fun j ↦ w (e.symm j) • s (e.symm j)) (fun i ↦ by simp [e])).symm.trans hx)
+  · rintro ⟨m, s, w, hs, hw, hsum, hx⟩
+    exact ⟨Fin m, inferInstance, w, s, hw, hsum, hs, hx⟩
+
+end ConvexHull
+
+end ReasLib.Analysis.Convex
+
 /-- A finite simplex-weighted sum with strictly positive weights lies in the interior of the
 convex hull of its vertices whenever that interior is nonempty. -/
 theorem stdSimplex.sum_smul_mem_interior_convexHull_of_pos

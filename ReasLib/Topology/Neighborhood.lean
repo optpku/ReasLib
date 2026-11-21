@@ -15,6 +15,8 @@ relative topology, and continuity notions derived from them.
 
 universe u
 
+open Filter Topology
+
 @[expose] public section Neighborhood
 
 /-- A bundled topological space: a type together with a topology on it. -/
@@ -204,5 +206,22 @@ public theorem exists_topology_only_empty_univ (X : Type u) :
   refine ⟨⊤, ?_⟩
   intro U
   simpa using (TopologicalSpace.isOpen_top_iff (U := U))
+
+/-- A set belongs to the neighborhood filter of `x` exactly when it contains an open set
+containing `x`. -/
+public theorem mem_nhds_iff_exists_open_subset {X : Type u} [TopologicalSpace X] {x : X} {V : Set X} :
+    V ∈ nhds x ↔ ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ V := by
+  simpa [and_assoc, and_left_comm, and_comm] using
+    (mem_nhds_iff : V ∈ nhds x ↔ ∃ U ⊆ V, IsOpen U ∧ x ∈ U)
+
+/-- A point lies in the interior of a set exactly when the set contains a neighborhood of that point. -/
+public theorem mem_interior_iff_exists_mem_nhds_subset {X : Type u} [TopologicalSpace X] {x : X}
+    {C : Set X} : x ∈ interior C ↔ ∃ V : Set X, V ∈ 𝓝 x ∧ V ⊆ C := by
+  rw [mem_interior_iff_mem_nhds]
+  constructor
+  · intro hC
+    exact ⟨C, hC, fun _ hx ↦ hx⟩
+  · rintro ⟨V, hV, hVC⟩
+    exact Filter.mem_of_superset hV hVC
 
 end Neighborhood

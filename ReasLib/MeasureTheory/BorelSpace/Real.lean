@@ -1,0 +1,73 @@
+module
+
+public import Mathlib.Algebra.Group.EvenFunction
+public import Mathlib.Data.Real.Sign
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Function.FactorsThrough
+import ReasLib.MeasureTheory.MeasurableSpace.Cardinality
+
+public section
+
+open scoped MeasureTheory
+
+/-- The real sign function is Borel measurable. -/
+theorem Real.measurable_sign : Measurable (Real.sign : ℝ → ℝ) := by
+  refine Measurable.piecewise measurableSet_Iio measurable_const ?_
+  exact Measurable.piecewise measurableSet_Ioi measurable_const measurable_const
+
+/-- The pointwise sign of a measurable real-valued function is measurable. -/
+theorem Measurable.real_sign {Ω : Type*} [MeasurableSpace Ω] {X : Ω → ℝ}
+    (hX : Measurable X) : Measurable fun ω ↦ Real.sign (X ω) :=
+  Real.measurable_sign.comp hX
+
+private theorem Real.borel_ne_top : borel ℝ ≠ ⊤ := by
+  intro htop
+  obtain ⟨s, hs⟩ := MeasurableSpace.exists_notMeasurableSet_real
+  apply hs
+  change @MeasurableSet ℝ (borel ℝ) s
+  rw [htop]
+  exact MeasurableSpace.measurableSet_top
+
+/-- The identity map on `ℝ` from the Borel σ-algebra to the powerset σ-algebra is
+not measurable. -/
+theorem Real.not_measurable_id_to_top : ¬ @Measurable ℝ ℝ (borel ℝ) ⊤ id := by
+  intro h
+  apply Real.borel_ne_top
+  apply top_unique
+  intro s hs
+  simpa only [Set.preimage_id] using h hs
+
+/-- A Borel measurable map `g : ℝ → ℝ` is measurable with respect to the pullback of the
+real Borel σ-algebra along absolute value if and only if `g` is even.
+
+Pullback measurability makes `g` constant on the fibers of absolute value, which contain both
+`x` and `-x`. Conversely, evenness gives `g ∘ abs = g`, so measurability follows by composition
+with absolute value from the pullback σ-algebra. -/
+theorem Real.measurable_comap_abs_iff_even (g : ℝ → ℝ) (hg : Measurable g) :
+    Measurable[MeasurableSpace.comap abs (borel ℝ)] g ↔ Function.Even g := by
+  constructor
+  · intro h x
+    have hfactor : Function.FactorsThrough g abs := h.factorsThrough
+    exact hfactor (abs_neg x)
+  · intro h
+    have hcomp : g ∘ abs = g := by
+      funext x
+      change g (abs x) = g x
+      by_cases hx : 0 ≤ x
+      · rw [abs_of_nonneg hx]
+      · rw [abs_of_neg (lt_of_not_ge hx)]
+        exact h x
+    simpa only [hcomp] using hg.comp (comap_measurable abs)
+
+/-- For some measure on `ℝ`, a real function can agree almost everywhere with a Borel-measurable
+real function and still fail to be Borel measurable. The zero measure and the indicator of a
+non-Borel set give such an example. -/
+theorem Real.exists_ae_eq_not_measurable :
+    ∃ (μ : MeasureTheory.Measure ℝ) (f g : ℝ → ℝ),
+      Measurable f ∧ g =ᵐ[μ] f ∧ ¬ Measurable g := by
+  obtain ⟨s, hs⟩ := MeasurableSpace.exists_notMeasurableSet_real
+  refine ⟨0, (fun _ ↦ (0 : ℝ)), s.indicator (fun _ ↦ (1 : ℝ)), measurable_const, ?_, ?_⟩
+  · simp [MeasureTheory.ae_zero, Filter.EventuallyEq]
+  · intro hg
+    exact hs ((measurable_indicator_const_iff (1 : ℝ)).1 hg)

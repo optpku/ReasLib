@@ -16,6 +16,32 @@ variable {E : Type u} {V : Type v}
 variable [AddCommMonoid E] [Module ℝ E]
 variable [AddCommMonoid V] [Module ℝ V]
 
+omit [AddCommMonoid E] [Module ℝ E] [AddCommMonoid V] [Module ℝ V] in
+/-- A strict upper bound on a fiber infimum yields a fiber point below that bound. -/
+lemma exists_fiber_lt_of_sInf_range_lt [Nonempty V]
+    {f : E × V → EReal} {x : E} {a : EReal}
+    (h : sInf (Set.range (fun y : V ↦ f (x, y))) < a) :
+    ∃ y : V, f (x, y) < a := by
+  obtain ⟨z, hzmem, hza⟩ := exists_lt_of_csInf_lt
+    (s := Set.range (fun y : V ↦ f (x, y)))
+    (Set.range_nonempty _)
+    h
+  rcases hzmem with ⟨y, rfl⟩
+  exact ⟨y, hza⟩
+
+omit [AddCommMonoid E] [Module ℝ E] [AddCommMonoid V] [Module ℝ V] in
+/-- Bounds by `r + ε` for every positive `ε` imply an EReal bound by `r`. -/
+lemma ereal_le_coe_of_forall_pos_add {z : EReal} {r : ℝ}
+    (h : ∀ ε > 0, z ≤ ((r + ε : ℝ) : EReal)) : z ≤ (r : EReal) := by
+  by_contra hzr
+  have hrz : (r : EReal) < z := lt_of_not_ge hzr
+  obtain ⟨s, hrs, hsz⟩ := EReal.exists_between_coe_real hrz
+  have hrs' : r < s := EReal.coe_lt_coe_iff.mp hrs
+  have hsEq : r + (s - r) = s := by ring
+  have hzle : z ≤ (s : EReal) := by
+    simpa [hsEq] using h (s - r) (sub_pos.mpr hrs')
+  exact (not_le.mpr hsz) hzle
+
 /-- For a function with convex real epigraph, real bounds on two fiber infima give
 an arbitrarily accurate convex-combination bound on the intermediate fiber infimum. -/
 lemma partialInf_combo_le_addEps_of_epigraph [Nonempty V]

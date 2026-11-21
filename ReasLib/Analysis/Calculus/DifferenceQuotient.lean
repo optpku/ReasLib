@@ -2,6 +2,10 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.Topology.Order.LeftRight
 
 @[expose] public section
 
@@ -9,12 +13,16 @@ open Filter Topology
 
 namespace Real
 
+/-- The real difference quotient of `f` at `c` evaluated at `x`. -/
+noncomputable def differenceQuotient (f : ℝ → ℝ) (c x : ℝ) : ℝ :=
+  (f x - f c) / (x - c)
+
 /-- A real function is differentiable at a point belonging to a set when its
 punctured difference quotient has a limit along the ambient real line. -/
 def DifferentiableAtOn (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop :=
   c ∈ I ∧
     ∃ L : ℝ,
-      Tendsto (fun x => (f x - f c) / (x - c))
+      Tendsto (fun x => differenceQuotient f c x)
         (nhdsWithin c {x | x ≠ c}) (𝓝 L)
 
 /-- The derivative value selected from an existing difference-quotient limit. -/
@@ -40,7 +48,7 @@ lemma differentiableAtOn_iff_hasDerivAt {I : Set ℝ} {f : ℝ → ℝ} {c : ℝ
 /-- The selected derivative is the limit of the original punctured quotient. -/
 lemma derivativeAtOn_spec (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ)
     (h : DifferentiableAtOn I f c) :
-    Tendsto (fun x => (f x - f c) / (x - c))
+    Tendsto (fun x => differenceQuotient f c x)
       (nhdsWithin c {x | x ≠ c}) (𝓝 (derivativeAtOn I f c h)) :=
   Classical.choose_spec h.2
 
@@ -101,4 +109,179 @@ lemma slope_abs_zero_neg {x : ℝ} (hx : x < 0) :
     simp [neg_div, hx_self]
   simp [slope_def_field, abs_zero, abs_of_neg hx, hx_div]
 
+/-- The difference quotient of absolute value from zero at a positive point is one. -/
+lemma differenceQuotient_abs_pos {x : ℝ} (hx : 0 < x) :
+    differenceQuotient (fun x : ℝ => |x|) 0 x = 1 := by
+  have hx_ne : x ≠ 0 := ne_of_gt hx
+  simp [differenceQuotient, abs_zero, abs_of_pos hx, hx_ne]
+
+/-- The difference quotient of absolute value from zero at a negative point is minus one. -/
+lemma differenceQuotient_abs_neg {x : ℝ} (hx : x < 0) :
+    differenceQuotient (fun x : ℝ => |x|) 0 x = -1 := by
+  have hx_ne : x ≠ 0 := ne_of_lt hx
+  have hx_div : (-x) / x = -1 := by
+    have hx_self : x / x = (1 : ℝ) := by simpa using div_self hx_ne
+    simp [neg_div, hx_self]
+  simp [differenceQuotient, abs_zero, abs_of_neg hx, hx_div]
+
 end Real
+
+noncomputable section
+
+open scoped NNReal Topology
+open Filter Set
+
+namespace LocalInvariantGraph
+
+universe u
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-! ## From one-sided sublinear envelopes to a two-sided derivative.
+
+The radius envelope produces a sublinear bound `∀ε>0 ∃δ>0 ∀x∈(0,δ), F x ≤ ε·x` only on the
+positive side.  Applying it to the defect `g(u₀+t) − g u₀ − t•v` for `t>0` and to its mirror
+for `t<0` gives the full two-sided little-o characterization of `HasDerivAt g v u₀`. -/
+
+/-- A two-sided sublinear bound on the secant defect yields `HasDerivAt`.  The two
+hypotheses are exactly the positive- and negative-increment envelope outputs (each phrased as
+an eventual bound on the one-sided neighborhood filter). -/
+theorem hasDerivAt_of_eventually_le_pos_neg
+    (g : ℝ → X) (v : X) (u₀ : ℝ)
+    (hpos : ∀ ε > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ ε * t)
+    (hneg : ∀ ε > 0, ∀ᶠ t in 𝓝[<] (0 : ℝ),
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ ε * (-t)) :
+    HasDerivAt g v u₀ := by
+  rw [hasDerivAt_iff_isLittleO_nhds_zero]
+  rw [Asymptotics.isLittleO_iff]
+  intro c hc
+  -- Assemble the eventual bound on `𝓝 0` from the two one-sided branches (the point `0` is
+  -- absorbed because the defect vanishes there).
+  have hbound : ∀ᶠ t in 𝓝[≠] (0 : ℝ),
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ c * ‖t‖ := by
+    rw [← nhdsLT_sup_nhdsGT, Filter.eventually_sup]
+    refine ⟨?_, ?_⟩
+    · -- negative side: `‖t‖ = -t`.
+      filter_upwards [hneg c hc, self_mem_nhdsWithin] with t ht htneg
+      have htlt : t < 0 := htneg
+      rw [Real.norm_eq_abs, abs_of_neg htlt]
+      exact ht
+    · -- positive side: `‖t‖ = t`.
+      filter_upwards [hpos c hc, self_mem_nhdsWithin] with t ht htpos
+      have htgt : 0 < t := htpos
+      rw [Real.norm_eq_abs, abs_of_pos htgt]
+      exact ht
+  -- Extend from the punctured neighborhood to `𝓝 0`; at `t = 0` the bound is `0 ≤ 0`.
+  have hpure : ∀ᶠ t in pure (0 : ℝ),
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ c * ‖t‖ := by
+    simp
+  rw [← nhdsNE_sup_pure]
+  rw [Filter.eventually_sup]
+  exact ⟨hbound, hpure⟩
+
+/-- Positive and negative secant-defect bounds with explicit positive radii imply
+that `g` has derivative `v` at `u₀`. -/
+theorem hasDerivAt_of_secant_bounds
+    (g : ℝ → X) (v : X) (u₀ : ℝ)
+    (hpos : ∀ ε > 0, ∃ δ > 0, ∀ t, 0 < t → t < δ →
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ ε * t)
+    (hneg : ∀ ε > 0, ∃ δ > 0, ∀ t, -δ < t → t < 0 →
+      ‖g (u₀ + t) - g u₀ - t • v‖ ≤ ε * (-t)) :
+    HasDerivAt g v u₀ := by
+  apply hasDerivAt_of_eventually_le_pos_neg g v u₀
+  · intro ε hε
+    obtain ⟨δ, hδ, hbound⟩ := hpos ε hε
+    filter_upwards [Ioo_mem_nhdsGT hδ] with t ht
+    exact hbound t ht.1 ht.2
+  · intro ε hε
+    obtain ⟨δ, hδ, hbound⟩ := hneg ε hε
+    have hδneg : -δ < (0 : ℝ) := neg_lt_zero.mpr hδ
+    filter_upwards [Ioo_mem_nhdsLT hδneg] with t ht
+    exact hbound t ht.1 ht.2
+
+/-- Convergence of a normalized secant model at zero gives the
+derivative once the model agrees with the genuine secant at every nonzero increment. -/
+theorem hasDerivAt_of_tendsto_normalized_secant
+    (g q : ℝ → X) (v : X) (u : ℝ)
+    (hq : Tendsto q (𝓝 0) (𝓝 v))
+    (hsecant : ∀ t, t ≠ 0 → q t = t⁻¹ • (g (u + t) - g u)) :
+    HasDerivAt g v u := by
+  rw [hasDerivAt_iff_tendsto_slope_zero]
+  apply Tendsto.congr' _ (hq.mono_left inf_le_left)
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact hsecant t ht
+
+/-- Evaluating a BoundedContinuousFunction-valued map at a
+fixed point preserves its filter convergence. -/
+theorem tendsto_boundedContinuousFunction_apply
+    {I α Y : Type*} [TopologicalSpace I] [TopologicalSpace α]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (F : I → BoundedContinuousFunction α Y)
+    (f : BoundedContinuousFunction α Y) (l : Filter I) (x : α)
+    (hF : Tendsto F l (𝓝 f)) :
+    Tendsto (fun i ↦ F i x) l (𝓝 (f x)) := by
+  exact ((BoundedContinuousFunction.evalCLM ℝ x).continuous.tendsto f).comp hF
+
+/-- A convergent BoundedContinuousFunction-valued secant,
+after fixed-point evaluation and constant scaling, yields the derivative of the underlying map. -/
+theorem hasDerivAt_of_tendsto_boundedContinuousFunction_secant
+    {α Y : Type*} [TopologicalSpace α]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (g : ℝ → Y) (sec : ℝ → BoundedContinuousFunction α Y)
+    (a : BoundedContinuousFunction α Y) (scale : ℝ) (x : α) (v : Y) (u : ℝ)
+    (hsec : Tendsto sec (𝓝 0) (𝓝 a))
+    (hscale : ∀ t, t ≠ 0 →
+      scale • sec t x = t⁻¹ • (g (u + t) - g u))
+    (hvalue : scale • a x = v) :
+    HasDerivAt g v u := by
+  have heval : Tendsto (fun t ↦ sec t x) (𝓝 0) (𝓝 (a x)) :=
+    tendsto_boundedContinuousFunction_apply sec a (𝓝 0) x hsec
+  have hscaled : Tendsto (fun t ↦ scale • sec t x) (𝓝 0)
+      (𝓝 (scale • a x)) := by
+    exact tendsto_const_nhds.smul heval
+  rw [hvalue] at hscaled
+  exact hasDerivAt_of_tendsto_normalized_secant g (fun t ↦ scale • sec t x) v u
+    hscaled hscale
+
+/-- A pointwise derivative field that is continuous upgrades the
+underlying scalar map to a globally first-order continuously differentiable map. -/
+theorem contDiff_one_of_hasDerivAt_continuous
+    (g v : ℝ → X)
+    (hderiv : ∀ u, HasDerivAt g (v u) u)
+    (hv : Continuous v) :
+    ContDiff ℝ 1 g := by
+  rw [contDiff_one_iff_deriv]
+  constructor
+  · intro u
+    exact (hderiv u).differentiableAt
+  · have hderiv_eq : deriv g = v := by
+      funext u
+      exact (hderiv u).deriv
+    rw [hderiv_eq]
+    exact hv
+
+/-- A bounded continuous secant family with a continuous limit
+field yields first-order continuous differentiability when its scaled evaluations are the genuine
+nonzero secants at every base point. -/
+theorem contDiff_one_of_tendsto_boundedContinuousFunction_secant
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (g : ℝ → Y) (sec : ℝ → BoundedContinuousFunction ℝ Y)
+    (a : BoundedContinuousFunction ℝ Y) (scale : ℝ) (v : ℝ → Y)
+    (hsec : Tendsto sec (𝓝 0) (𝓝 a))
+    (hscale : ∀ u t, t ≠ 0 →
+      scale • sec t u = t⁻¹ • (g (u + t) - g u))
+    (hvalue : ∀ u, scale • a u = v u)
+    (hv : Continuous v) :
+    ContDiff ℝ 1 g := by
+  apply contDiff_one_of_hasDerivAt_continuous g v ?_ hv
+  intro u
+  apply hasDerivAt_of_tendsto_boundedContinuousFunction_secant
+    g sec a scale u (v u) u hsec
+  · intro t ht
+    exact hscale u t ht
+  · exact hvalue u
+
+end LocalInvariantGraph
+
+end

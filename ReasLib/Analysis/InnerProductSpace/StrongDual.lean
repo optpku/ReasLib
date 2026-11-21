@@ -1,9 +1,14 @@
 module
 
 public import ReasLib.Analysis.Normed.StrongDual
+public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Tactic.Ring
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
 @[expose] public section
 
@@ -101,4 +106,106 @@ theorem primalCounterparts_toDualMap_eq_singleton_normalized
     rw [hx]
     exact normalized_toDualMap_mem_primalCounterparts ha
 
+
+section
+namespace ReasLib.Analysis.InnerProductSpace
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+open scoped Gradient
+/-- Pairing a gradient with its normalized direction equals the gradient norm. -/
+lemma inner_gradient_normalized_eq_norm
+    {f : E → ℝ} {x : E} :
+    inner ℝ (∇ f x) ((‖∇ f x‖)⁻¹ • ∇ f x) = ‖∇ f x‖ := by
+  by_cases h : ∇ f x = 0
+  · simp [h]
+  · rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
+    field_simp
+end ReasLib.Analysis.InnerProductSpace
+
 end
+
+/-- On the real line, the scalar coordinate functional equals the underlying algebraic
+functional of the inner-product dual map. -/
+lemma toSpanSingletonReal_eq_toDualMap (y : ℝ) :
+    LinearMap.toSpanSingleton ℝ ℝ y = (InnerProductSpace.toDualMap ℝ ℝ y : Module.Dual ℝ ℝ) := by
+  -- A linear functional on `ℝ` is determined by its value at `1`.
+  apply LinearMap.ext_ring
+  calc
+    LinearMap.toSpanSingleton ℝ ℝ y 1 = y := by simp
+    _ = inner ℝ y (1 : ℝ) := by
+          calc
+            y = y * 1 := by ring
+            _ = y * inner ℝ (1 : ℝ) (1 : ℝ) := by simp
+            _ = inner ℝ (y • (1 : ℝ)) (1 : ℝ) := by rw [real_inner_smul_left]
+            _ = inner ℝ y (1 : ℝ) := by simp
+    _ = InnerProductSpace.toDualMap ℝ ℝ y 1 := by
+          rw [InnerProductSpace.toDualMap_apply_apply]
+
+namespace ReasLib.Analysis.InnerProductSpace
+
+open scoped _root_.InnerProductSpace
+
+/-- Every continuous real-linear functional `f` on a real Hilbert space has a unique
+representing vector `u` with `f x = ⟪x, u⟫_ℝ` for every `x` and with the same norm as `f`. -/
+theorem existsUnique_riesz_representation
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (f : H →L[ℝ] ℝ) :
+    ∃! u : H, (∀ x : H, f x = ⟪x, u⟫_ℝ) ∧ ‖f‖ = ‖u‖ := by
+  -- The inverse Riesz isometry gives the representative. Its injectivity gives uniqueness.
+  refine ⟨(_root_.InnerProductSpace.toDual ℝ H).symm f, ?_, ?_⟩
+  · constructor
+    · intro x
+      have hu_apply :
+          _root_.InnerProductSpace.toDual ℝ H ((_root_.InnerProductSpace.toDual ℝ H).symm f) x =
+            f x := by
+        exact DFunLike.congr_fun ((_root_.InnerProductSpace.toDual ℝ H).apply_symm_apply f) x
+      calc
+        f x = _root_.InnerProductSpace.toDual ℝ H
+            ((_root_.InnerProductSpace.toDual ℝ H).symm f) x := hu_apply.symm
+        _ = ⟪x, (_root_.InnerProductSpace.toDual ℝ H).symm f⟫_ℝ := by
+          rw [_root_.InnerProductSpace.toDual_apply_apply, real_inner_comm]
+    · exact (((_root_.InnerProductSpace.toDual ℝ H).symm).norm_map f).symm
+  · intro v hv
+    have hv_toDual : _root_.InnerProductSpace.toDual ℝ H v = f := by
+      ext x
+      simpa [_root_.InnerProductSpace.toDual_apply_apply, real_inner_comm] using (hv.1 x).symm
+    exact (_root_.InnerProductSpace.toDual ℝ H).injective <|
+      hv_toDual.trans ((_root_.InnerProductSpace.toDual ℝ H).apply_symm_apply f).symm
+
+/-- Every continuous real-linear functional `F` on a real Hilbert space has a unique vector
+`f` such that `F x = inner ℝ x f` for every `x`. This vector is the inverse image of `F`
+under the Fréchet–Riesz equivalence. -/
+theorem existsUnique_inner_right_eq
+    {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    (F : V →L[ℝ] ℝ) :
+    ∃! f : V, ∀ x : V, F x = inner ℝ x f := by
+  obtain ⟨f, hf, _⟩ := existsUnique_riesz_representation F
+  refine ⟨f, hf.1, ?_⟩
+  intro g hg
+  exact _root_.ext_inner_left ℝ fun x ↦ (hg x).symm.trans (hf.1 x)
+
+open SeparationQuotient in
+/-- Every continuous real-linear functional `F` on a complete real semi-inner-product space
+has a representing vector `f` in that space with `F x = c.inner x f` for every `x`, where `c`
+is the positive semidefinite core. Continuity and completeness use the seminorm induced by `c`. -/
+theorem exists_inner_right_eq
+    {V : Type u} [AddCommGroup V] [Module ℝ V] [c : PreInnerProductSpace.Core ℝ V] :
+    -- Local instance justification (defeq pin): Completeness and continuity use the seminorm induced by c.
+    letI : SeminormedAddCommGroup V := _root_.InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
+    ∀ [CompleteSpace V] (F : V →L[ℝ] ℝ), ∃ f : V, ∀ x : V, F x = c.inner x f :=
+  -- Local instance justification (defeq pin): The quotient uses the same core-induced topology as F.
+  letI : SeminormedAddCommGroup V := _root_.InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
+  fun F => by
+    -- Local instance justification (defeq pin): The quotient pairing descends the pairing of c.
+    letI : InnerProductSpace ℝ V := _root_.InnerProductSpace.ofCore c
+    let Fq : SeparationQuotient V →L[ℝ] ℝ :=
+      liftCLM F fun x y hxy ↦ (hxy.map <| map_continuous F).eq
+    obtain ⟨f, hf, -⟩ := existsUnique_inner_right_eq Fq
+    refine ⟨outCLM ℝ V f, ?_⟩
+    intro x
+    calc
+      F x = Fq (mk x) := by simp [Fq]
+      _ = inner ℝ (mk x) f := hf (mk x)
+      _ = inner ℝ (mk x) (mk (outCLM ℝ V f)) := by rw [mk_outCLM]
+      _ = c.inner x (outCLM ℝ V f) := inner_mk_mk x (outCLM ℝ V f)
+
+end ReasLib.Analysis.InnerProductSpace

@@ -315,4 +315,61 @@ instance equivalences.isMappedBy {D : Type u'} [Category.{v'} D]
   change IsIso (G.map ((Quotient.functor r).map f))
   infer_instance
 
+
+variable (r : HomRel C)
+
+/-- A morphism is a homotopy equivalence when it has a two-sided inverse up to the relation. -/
+def IsHomotopyEquivalence {X Y : C} (f : X ⟶ Y) : Prop :=
+  ∃ g : Y ⟶ X, r (g ≫ f) (𝟙 Y) ∧ r (f ≫ g) (𝟙 X)
+
+namespace IsHomotopyEquivalence
+
+/-- A homotopy equivalence becomes an isomorphism in the quotient category. -/
+theorem isIso_map {X Y : C} {f : X ⟶ Y} (hf : IsHomotopyEquivalence r f) :
+    IsIso ((Quotient.functor r).map f) := by
+  rcases hf with ⟨g, hgf, hfg⟩
+  refine IsIso.mk' ⟨(Quotient.functor r).map g, ?_, ?_⟩
+  · calc
+      (Quotient.functor r).map g ≫ (Quotient.functor r).map f
+          = (Quotient.functor r).map (g ≫ f) := by simp
+      _ = (Quotient.functor r).map (𝟙 Y) := by
+        simpa using CategoryTheory.Quotient.sound r hgf
+      _ = 𝟙 _ := by simp
+  · calc
+      (Quotient.functor r).map f ≫ (Quotient.functor r).map g
+          = (Quotient.functor r).map (f ≫ g) := by simp
+      _ = (Quotient.functor r).map (𝟙 X) := by
+        simpa using CategoryTheory.Quotient.sound r hfg
+      _ = 𝟙 _ := by simp
+
+/-- If a relation is a congruence, invertibility in its quotient gives a homotopy equivalence. -/
+theorem of_isIso_map [Congruence r] {X Y : C} {f : X ⟶ Y}
+    (hf : IsIso ((Quotient.functor r).map f)) :
+    IsHomotopyEquivalence r f := by
+  obtain ⟨g, hg : (Quotient.functor r).map g = inv ((Quotient.functor r).map f)⟩ :=
+    (Quotient.functor r).map_surjective (inv ((Quotient.functor r).map f))
+  refine ⟨g, ?_, ?_⟩
+  · rw [← Quotient.functor_map_eq_iff r (g ≫ f) (𝟙 Y)]
+    calc
+      (Quotient.functor r).map (g ≫ f)
+          = (Quotient.functor r).map g ≫ (Quotient.functor r).map f := by simp
+      _ = inv ((Quotient.functor r).map f) ≫ (Quotient.functor r).map f := by simp [hg]
+      _ = 𝟙 _ := by simp
+      _ = (Quotient.functor r).map (𝟙 Y) := by simp
+  · rw [← Quotient.functor_map_eq_iff r (f ≫ g) (𝟙 X)]
+    calc
+      (Quotient.functor r).map (f ≫ g)
+          = (Quotient.functor r).map f ≫ (Quotient.functor r).map g := by simp
+      _ = (Quotient.functor r).map f ≫ inv ((Quotient.functor r).map f) := by simp [hg]
+      _ = 𝟙 _ := by simp
+      _ = (Quotient.functor r).map (𝟙 X) := by simp
+
+/-- For a congruence relation, homotopy equivalences are exactly the morphisms that become
+isomorphisms in the quotient category. -/
+theorem iff_isIso_map [Congruence r] {X Y : C} {f : X ⟶ Y} :
+    IsHomotopyEquivalence r f ↔ IsIso ((Quotient.functor r).map f) :=
+  ⟨isIso_map r, of_isIso_map r⟩
+
+end IsHomotopyEquivalence
+
 end CategoryTheory.HomRel

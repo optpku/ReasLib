@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Topology.Order.LeftRightNhds
+import Mathlib.Geometry.Manifold.Instances.Real
 
 @[expose] public section
 
@@ -28,6 +29,29 @@ variable {g : Fin m → E → ℝ}
 `g i x ≤ 0`. -/
 @[simp] theorem mem_inequality_feasible_set {x : E} :
     x ∈ inequality_feasible_set g ↔ ∀ i, g i x ≤ 0 :=
+  Iff.rfl
+
+/-- The strict feasible set consists of points satisfying every inequality strictly. -/
+def strict_inequality_feasible_set (g : Fin m → E → ℝ) : Set E :=
+  {x | ∀ i, g i x < 0}
+
+/-- Membership in the strict feasible set is pointwise strict feasibility. -/
+@[simp] theorem mem_strict_inequality_feasible_set {x : E} :
+    x ∈ strict_inequality_feasible_set g ↔ ∀ i, g i x < 0 :=
+  Iff.rfl
+
+/-- Every strictly feasible point is feasible for the corresponding non-strict constraints. -/
+theorem strict_inequality_feasible_set_subset_inequality_feasible_set :
+    strict_inequality_feasible_set g ⊆ inequality_feasible_set g := fun _ hx i ↦
+  le_of_lt (hx i)
+
+/-- Slater's condition asserts nonemptiness of the strict feasible set. -/
+def slaters_condition (g : Fin m → E → ℝ) : Prop :=
+  (strict_inequality_feasible_set g).Nonempty
+
+/-- Slater's condition is equivalent to existence of a point satisfying all constraints strictly. -/
+@[simp] theorem slaters_condition_iff (g : Fin m → E → ℝ) :
+    slaters_condition g ↔ ∃ x : E, ∀ i : Fin m, g i x < 0 :=
   Iff.rfl
 
 end
@@ -65,6 +89,20 @@ theorem polyhedral_projection_feasible_set_eq_setOf
   -- Extensionality reduces the set equality to the rowwise membership characterization.
   ext x
   simp [mem_polyhedral_projection_feasible_set]
+
+/-- The feasible set of a real matrix equality with coordinatewise nonnegativity
+constraints is convex. -/
+theorem Matrix.convex_eq_and_nonneg {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin m)) :
+    Convex ℝ {x : EuclideanSpace ℝ (Fin n) | A.toEuclideanLin x = b ∧ ∀ i : Fin n, 0 ≤ x i} := by
+  have hFiber :
+      Convex ℝ (A.toEuclideanLin ⁻¹' ({b} : Set (EuclideanSpace ℝ (Fin m)))) :=
+    (convex_singleton b).linear_preimage A.toEuclideanLin
+  have hOrthant : Convex ℝ {x : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, 0 ≤ x i} :=
+    EuclideanQuadrant.convex
+  convert hFiber.inter hOrthant using 1
+  ext x
+  simp [Set.preimage]
 
 end
 
@@ -168,7 +206,7 @@ section AffineFeasibleRay
 open Set Filter
 open scoped Topology
 
-/- A finite family of strict inequalities stays positive along a sufficiently short ray.
+/-- A finite family of continuous strict inequalities stays positive along a sufficiently short ray.
 The affine equalities and active inequalities need no continuity assumptions. -/
 theorem exists_pos_forall_mem_feasible_ray
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

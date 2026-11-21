@@ -41,6 +41,39 @@ public theorem conjugate_function_apply (f : E → EReal) (y : Module.Dual ℝ E
     conjugate_function f y = sSup (Set.range fun x : E ↦ (y x : EReal) - f x) :=
   rfl
 
+/-- For a proper extended-real-valued function, each affine perturbation
+`(y x : EReal) - f x` stays away from `⊤`. -/
+lemma affinePairingMinusValue_ne_top_of_proper
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (y : Module.Dual ℝ E) (x : E) :
+    ((y x : EReal) - f x) ≠ ⊤ := by
+  by_cases hfx_top : f x = ⊤
+  · -- If `f x = ⊤`, the affine perturbation is `⊥`, so it certainly is not `⊤`.
+    simp [hfx_top]
+  · -- Otherwise `f x` is finite because properness already rules out `⊥`.
+    lift f x to ℝ using ⟨hfx_top, hf_proper.ne_bot x⟩ with fx hfx
+    simpa [← hfx, EReal.coe_sub] using (EReal.coe_ne_top (y x - fx))
+
+/-- The Fenchel conjugate of a proper extended-real-valued function never takes the value `⊥`. -/
+lemma conjugate_function_ne_bot_of_proper
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f) (y : Module.Dual ℝ E) :
+    conjugate_function f y ≠ ⊥ := by
+  rcases hf_proper.effective_domain_nonempty with ⟨z, hz⟩
+  have hz_term : ((y z : EReal) - f z) ≤ conjugate_function f y := by
+    -- Evaluate the defining supremum at one finite point in the effective domain.
+    rw [conjugate_function_apply]
+    exact le_sSup (Set.mem_range_self z)
+  have hfz_top : f z ≠ ⊤ := ne_of_lt (mem_effective_domain.mp hz)
+  lift f z to ℝ using ⟨hfz_top, hf_proper.ne_bot z⟩ with fz hfz
+  have hz_term' : ((y z : EReal) - (fz : EReal)) ≤ conjugate_function f y := by
+    simpa [← hfz] using hz_term
+  have hz_term_ne_bot : ((y z : EReal) - f z) ≠ ⊥ := by
+    -- The chosen affine perturbation is a finite real value after lifting `f z`.
+    simpa [← hfz, EReal.coe_sub] using EReal.coe_ne_bot (y z - fz)
+  -- One finite point in the supremum range prevents the conjugate from collapsing to `⊥`.
+  exact bot_lt_iff_ne_bot.mp
+    ((bot_lt_iff_ne_bot.mpr hz_term_ne_bot).trans_le (by simpa [← hfz] using hz_term'))
+
 /-- The Fenchel biconjugate of an extended-real-valued function on a real vector space is its
 twice-applied algebraic-dual conjugate restricted along the canonical double-dual evaluation. -/
 public noncomputable def biconjugate_function (f : E → EReal) : E → EReal :=
@@ -55,6 +88,42 @@ public theorem biconjugate_function_apply (f : E → EReal) (x : E) :
     let g : Module.Dual ℝ E → EReal := conjugate_function f
     simpa [biconjugate_function, g] using
       conjugate_function_apply g (Module.Dual.eval ℝ E x)
+
+/-- The algebraic-dual Fenchel biconjugate of an extended-real-valued function is pointwise
+bounded above by the original function. -/
+public theorem biconjugate_function_apply_le (f : E → EReal) (x : E) :
+    biconjugate_function f x ≤ f x := by
+  cases hfx : f x with
+  | bot =>
+      rw [biconjugate_function_apply]
+      refine sSup_le fun z hz ↦ ?_
+      rcases hz with ⟨y, rfl⟩
+      have hx_top : (⊤ : EReal) ∈ Set.range fun z : E ↦ (y z : EReal) - f z := by
+        refine ⟨x, ?_⟩
+        simp [hfx, EReal.sub_bot (EReal.coe_ne_bot (y x))]
+      have hy_top : conjugate_function f y = ⊤ := by
+        rw [conjugate_function_apply]
+        exact top_unique <| le_sSup hx_top
+      simp [hy_top]
+  | coe r =>
+      rw [biconjugate_function_apply]
+      refine sSup_le fun z hz ↦ ?_
+      rcases hz with ⟨y, rfl⟩
+      change (y x : EReal) - conjugate_function f y ≤ (r : EReal)
+      rw [conjugate_function_apply]
+      have hxy :
+          (y x : EReal) - (r : EReal) ≤
+            sSup (Set.range fun z : E ↦ (y z : EReal) - f z) := by
+        refine le_sSup ?_
+        refine ⟨x, ?_⟩
+        simp [hfx]
+      have hy_le :
+          (y x : EReal) ≤
+            sSup (Set.range fun z : E ↦ (y z : EReal) - f z) + (r : EReal) :=
+        (EReal.sub_le_iff_le_add (.inl (EReal.coe_ne_bot r)) (.inl (EReal.coe_ne_top r))).1 hxy
+      exact EReal.sub_le_of_le_add' hy_le
+  | top =>
+      simp
 
 /-- The sum of a proper extended-real-valued function at a point and its Fenchel conjugate at
 an algebraic dual vector is at least the dual pairing. -/

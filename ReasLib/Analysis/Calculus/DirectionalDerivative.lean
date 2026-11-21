@@ -22,6 +22,10 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Data.Fintype.Order
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
@@ -34,7 +38,8 @@ public import Mathlib.Tactic.Linarith
 
 universe u v
 
-open scoped Topology
+open scoped Topology RealInnerProductSpace Gradient
+open InnerProductSpace (toDual)
 open Filter
 
 section
@@ -557,6 +562,60 @@ theorem directional_derivative_iSup_eq_iSup_active_indices
     simpa [supx] using Tendsto.congr' hquotEq' hactiveTendsto'
   -- The directional derivative is the limit identified by the active family.
   simpa [A, supx] using directional_derivative_eq_of_has_directional_derivative_at hhas
+
+end
+
+section
+
+variable {E : Type u} {ι : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [Finite ι] [Nonempty ι]
+
+/-- If each member of a finite family of extended-real-valued functions is differentiable at a
+point, the directional derivative of their pointwise supremum is the supremum of the active
+members' gradient pairings with the direction. -/
+theorem directional_derivative_pointwise_max_eq_sup'_active_gradient_pairings
+    (f : ι → E → EReal) (x d : E) (hdiff : ∀ i : ι, is_differentiable_at (f i) x) :
+    directional_derivative (fun y ↦ ⨆ i : ι, f i y) x d =
+      iSup fun i : {i : ι // f i x = iSup fun j : ι ↦ f j x} ↦
+        ((⟪∇ (fun y ↦ (f i y).toReal) x, d⟫ : ℝ) : EReal) := by
+  have hxfinite : ∀ i : ι, x ∈ interior (finite_domain (f i)) := fun i ↦ (hdiff i).1
+  have hderiv :
+      ∀ i : ι,
+        HasFDerivAt (fun y ↦ (f i y).toReal)
+          (toDual ℝ E (∇ (fun y ↦ (f i y).toReal) x)) x := by
+    intro i
+    exact (hdiff i).2.hasGradientAt.hasFDerivAt
+  have hdir : ∀ i : ι, ∃ ℓ : ℝ, has_directional_derivative_at (f i) x d (ℓ : EReal) := by
+    intro i
+    have hline :
+        HasLineDerivAt ℝ (fun y ↦ (f i y).toReal)
+          (⟪∇ (fun y ↦ (f i y).toReal) x, d⟫) x d := by
+      simpa using (hderiv i).hasLineDerivAt d
+    exact
+      ⟨(⟪∇ (fun y ↦ (f i y).toReal) x, d⟫ : ℝ),
+        has_directional_derivative_at_of_mem_interior_of_hasLineDerivAt (hxfinite i) hline⟩
+  have hx : x ∈ ⋂ i : ι, interior (finite_domain (f i)) := by
+    simpa [Set.mem_iInter] using hxfinite
+  calc
+    directional_derivative (fun y ↦ ⨆ i : ι, f i y) x d
+        = iSup fun i : {i : ι // f i x = iSup fun j : ι ↦ f j x} ↦
+            directional_derivative (f i) x d :=
+      directional_derivative_iSup_eq_iSup_active_indices f x d hx hdir
+    _ = iSup fun i : {i : ι // f i x = iSup fun j : ι ↦ f j x} ↦
+          ((⟪∇ (fun y ↦ (f i y).toReal) x, d⟫ : ℝ) : EReal) := by
+      congr with i
+      simpa using
+        directional_derivative_eq_of_mem_interior_of_hasFDerivAt
+          (hxfinite i) (hderiv i) d
+
+end
+
+section
+
+variable {E : Type u} {ι : Type v}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [Finite ι] [Nonempty ι]
 
 /-- For a finite nonempty family of proper extended-real-valued functions, finite directional
 derivatives at a common interior effective-domain point give the active-index supremum rule. -/

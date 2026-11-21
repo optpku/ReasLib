@@ -10,6 +10,14 @@ public import ReasLib.Topology.Semicontinuity.EReal
 
 open scoped Topology
 
+/-- A real-valued function convex on `D` in a finite-dimensional real normed space
+is continuous on every open convex subset `S` of `D`. -/
+theorem ConvexOn.continuousOn_of_open_convex_subset
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {D S : Set E} {f : E → ℝ} (hSD : S ⊆ D) (hS_open : IsOpen S)
+    (hS_convex : Convex ℝ S) (hf : ConvexOn ℝ D f) : ContinuousOn f S :=
+  ConvexOn.continuousOn hS_open (ConvexOn.subset hf hSD hS_convex)
+
 /-- At a left endpoint of its effective domain, a lower semicontinuous convex
 extended-real-valued function avoiding bottom on that domain has a continuous real-valued
 restriction. -/

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.ProximalGradient
 
 /-!
 # The non-Euclidean gradient method
@@ -86,6 +87,65 @@ public theorem counterpartSequence_mem {target : E → Set E} {f : E → ℝ} {c
     {L : ℕ → ℝ} {x0 : E} (h : IsAdmissible target f counterpart L x0) (k : ℕ) :
     counterpartSequence f counterpart L x0 k ∈ target (iterate f counterpart L x0 k) := by
   simpa [counterpartSequence] using counterpart_mem h k
+
+/-!
+The following predicate records the pointwise invariant of a non-Euclidean
+proximal-gradient trajectory, and its projections expose the reusable
+consequences of that invariant.
+-/
+
+/-- A sequence is a non-Euclidean proximal-gradient trajectory when each iterate
+lies in the effective and subdifferential domains and its successor is a canonical
+non-Euclidean proximal-gradient step. -/
+@[expose] public def is_non_euclidean_proximal_gradient_trajectory
+    (f g ω : E → EReal) (x : ℕ → E) (L : ℕ → PosReal) : Prop :=
+  ∀ k : ℕ,
+    x k ∈ effective_domain g ∩ subdifferential_domain ω ∧
+      non_euclidean_proximal_gradient_step f g ω (x k) (L k) (x (k + 1))
+
+/-- The invariant at iteration `k` gives both domain membership and the canonical
+proximal-gradient step for the successor iterate. -/
+public theorem is_non_euclidean_proximal_gradient_trajectory_step
+    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}
+    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :
+    x k ∈ effective_domain g ∩ subdifferential_domain ω ∧
+      non_euclidean_proximal_gradient_step f g ω (x k) (L k) (x (k + 1)) :=
+  h k
+
+/-- Every iterate of a non-Euclidean proximal-gradient trajectory is a point of
+differentiability for `f`. -/
+public theorem is_non_euclidean_proximal_gradient_trajectory_differentiable_at
+    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}
+    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :
+    is_differentiable_at f (x k) :=
+  (is_non_euclidean_proximal_gradient_trajectory_step h k).2.differentiable_at
+
+/-- Every iterate of a non-Euclidean proximal-gradient trajectory belongs to the
+effective domain of `g` and the subdifferential domain of `ω`. -/
+public theorem is_non_euclidean_proximal_gradient_trajectory_mem_domains
+    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}
+    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :
+    x k ∈ effective_domain g ∩ subdifferential_domain ω :=
+  (is_non_euclidean_proximal_gradient_trajectory_step h k).1
+
+/-- The successor iterate of a non-Euclidean proximal-gradient trajectory satisfies
+the canonical one-step predicate. -/
+public theorem is_non_euclidean_proximal_gradient_trajectory_mem_step
+    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}
+    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :
+    non_euclidean_proximal_gradient_step f g ω (x k) (L k) (x (k + 1)) :=
+  (is_non_euclidean_proximal_gradient_trajectory_step h k).2
+
+/-- The successor iterate globally minimizes the specialized Mirror-C update
+objective on the finite domain of `ω`. -/
+public theorem is_non_euclidean_proximal_gradient_trajectory_isMinOn
+    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}
+    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :
+    IsMinOn
+      (mirror_c_update_objective g ω (x k)
+        (fderiv ℝ (fun y ↦ (f y).toReal) (x k)) ((L k : ℝ)⁻¹))
+      (finite_domain ω) (x (k + 1)) :=
+  (is_non_euclidean_proximal_gradient_trajectory_mem_step h k).isMinOn
 
 end
 

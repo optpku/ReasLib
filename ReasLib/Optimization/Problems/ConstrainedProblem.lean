@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.Semicontinuity.Defs
+public import ReasLib.Order.Minimizer
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Instances.EReal.Function
 
@@ -58,5 +61,37 @@ theorem IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_convex
     (hproblem : IsConvexLipschitzConstrainedMinimizationProblem h C ℓh) :
     is_convex_function h.toEReal :=
   Function.toEReal_isConvexFunction hproblem.objective_convex
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A proper, lower-semicontinuous convex extended-real objective on a real inner-product
+space, with a nonempty closed convex feasible set contained in the interior of its effective
+domain, a specified nonempty set of feasible minimizers, and a real optimal value equal to the
+greatest lower bound of the feasible objective values. -/
+class IsConstrainedConvexProblem
+    (f : E → EReal) (C XStar : Set E) (fOpt : ℝ) : Prop
+    extends IsProperExtendedRealFunction f where
+  closed : LowerSemicontinuous f
+  convex : is_convex_function f
+  feasible_nonempty : C.Nonempty
+  feasible_closed : IsClosed C
+  feasible_convex : Convex ℝ C
+  feasible_subset_interior_effective_domain : C ⊆ interior (effective_domain f)
+  optimal_set_eq : XStar = constrained_problem_solutions f C
+  optimal_set_nonempty : XStar.Nonempty
+  optimal_value_isGLB : IsGLB (f '' C) (fOpt : EReal)
+
+/-- A constrained convex problem packages both existence of minimizers and the
+greatest-lower-bound characterization of the optimal value. -/
+instance instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB
+    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
+    [h : IsConstrainedConvexProblem f C XStar fOpt] :
+    Fact (XStar.Nonempty ∧ IsGLB (f '' C) (fOpt : EReal)) where
+  out := ⟨h.optimal_set_nonempty, h.optimal_value_isGLB⟩
+
 
 end

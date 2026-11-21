@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Ring
+public import ReasLib.LinearAlgebra.Dual.Basis
 
-open scoped BigOperators
+open Matrix
+open scoped BigOperators RealInnerProductSpace
 
 variable {n : ℕ}
 
@@ -11,6 +13,11 @@ variable {n : ℕ}
 public theorem euclideanSpace_norm_eq_sqrt_sum_sq (x : EuclideanSpace ℝ (Fin n)) :
     ‖x‖ = √(∑ i, x i ^ (2 : ℕ)) := by
   simpa [Real.norm_eq_abs, sq_abs] using EuclideanSpace.norm_eq x
+
+/-- The standard inner product on `EuclideanSpace ℝ (Fin n)` is the textbook dot product. -/
+public theorem euclideanSpace_inner_eq_sum_mul (x y : EuclideanSpace ℝ (Fin n)) :
+    ⟪x, y⟫ = ∑ i, x i * y i := by
+  simpa [dotProduct, mul_comm] using EuclideanSpace.inner_eq_star_dotProduct x y
 
 @[expose] public section
 
@@ -100,3 +107,80 @@ theorem EuclideanSpace.exists_tendsto_iff_coordinates {ι : Type*} {n : ℕ}
     refine ⟨l, (hlim l).mpr ?_⟩
     intro k
     simpa [l] using hr k
+
+/-- For a real basis indexed by `Fin n`, the module duality pairing is the
+Euclidean inner product of the dual-basis and primal-basis coordinate vectors. -/
+public theorem Module.dualPairing_eq_basis_inner {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {n : ℕ} (B : Basis (Fin n) ℝ E) (s : Dual ℝ E) (x : E) :
+    Module.dualPairing ℝ E s x =
+      inner ℝ ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.dualBasis.equivFun s))
+        ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.equivFun x)) := by
+  have hdual : (fun i : Fin n ↦ s (B i)) = B.dualBasis.equivFun s := by
+    ext i
+    rw [Basis.dualBasis_equivFun]
+  calc
+    Module.dualPairing ℝ E s x = (fun i : Fin n ↦ s (B i)) ⬝ᵥ B.equivFun x :=
+      Module.dualPairing_eq_basis_dotProduct B s x
+    _ = B.dualBasis.equivFun s ⬝ᵥ B.equivFun x := by
+      rw [hdual]
+    _ = inner ℝ ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.dualBasis.equivFun s))
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.equivFun x)) := by
+      have hinner :
+          ∀ u v : EuclideanSpace ℝ (Fin n), inner ℝ u v = u ⬝ᵥ v := fun u v ↦ by
+            simpa [dotProduct_comm] using (EuclideanSpace.inner_eq_star_dotProduct u v)
+      rw [hinner]
+      simp [EuclideanSpace.equiv]
+
+/-- The finite-dimensional real Cauchy--Schwarz inequality for coordinate vectors. -/
+lemma cauchySchwarz_fin (n : ℕ) (x y : Fin n → ℝ) :
+    (∑ k : Fin n, x k * y k) ^ 2 ≤
+      (∑ k : Fin n, (x k) ^ 2) * (∑ k : Fin n, (y k) ^ 2) := by
+  classical
+  set u : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 x
+  set v : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 y
+  have hcs := real_inner_mul_inner_self_le (x := u) (y := v)
+  have hinner :
+      inner (𝕜 := ℝ) u v = ∑ k : Fin n, x k * y k := by
+    simpa [u, v, dotProduct, mul_comm] using
+      (EuclideanSpace.inner_toLp_toLp (𝕜 := ℝ) (ι := Fin n) x y)
+  have hnormx :
+      ‖u‖ ^ 2 = ∑ k : Fin n, (x k) ^ 2 := by
+    simpa [u, Real.norm_eq_abs] using
+      (EuclideanSpace.norm_sq_eq (𝕜 := ℝ) (n := Fin n) u)
+  have hnormy :
+      ‖v‖ ^ 2 = ∑ k : Fin n, (y k) ^ 2 := by
+    simpa [v, Real.norm_eq_abs] using
+      (EuclideanSpace.norm_sq_eq (𝕜 := ℝ) (n := Fin n) v)
+  have hcs' :
+      (∑ k : Fin n, x k * y k) * (∑ k : Fin n, x k * y k) ≤
+        (∑ k : Fin n, (x k) ^ 2) * (∑ k : Fin n, (y k) ^ 2) := by
+    simpa [hinner, hnormx, hnormy] using hcs
+  simpa [pow_two] using hcs'
+
+/-- The coordinate formula for Euclidean distance on `EuclideanSpace ℝ (Fin n)`. -/
+noncomputable def euclideanStandardDist (n : ℕ)
+    (x y : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  Real.sqrt (∑ k : Fin n, (x k - y k) ^ 2)
+
+/-- The coordinate Euclidean distance equals the metric distance. -/
+lemma euclideanStandardDist_eq_dist (n : ℕ)
+    (x y : EuclideanSpace ℝ (Fin n)) :
+    euclideanStandardDist n x y = dist x y := by
+  classical
+  have hnorm :
+      ‖x - y‖ ^ 2 = ∑ k : Fin n, (x k - y k) ^ 2 := by
+    simpa [Real.norm_eq_abs] using
+      (EuclideanSpace.norm_sq_eq (𝕜 := ℝ) (n := Fin n) (x - y))
+  calc
+    euclideanStandardDist n x y = Real.sqrt (∑ k : Fin n, (x k - y k) ^ 2) := rfl
+    _ = Real.sqrt (‖x - y‖ ^ 2) := by simpa using congrArg Real.sqrt hnorm.symm
+    _ = |‖x - y‖| := by simp
+    _ = ‖x - y‖ := by simp [abs_of_nonneg (norm_nonneg _)]
+    _ = dist x y := by simp [dist_eq_norm]
+
+/-- The coordinate Euclidean distance satisfies the triangle inequality. -/
+lemma euclideanStandardDist_triangle (n : ℕ)
+    (x y z : EuclideanSpace ℝ (Fin n)) :
+    euclideanStandardDist n x z ≤
+      euclideanStandardDist n x y + euclideanStandardDist n y z := by
+  simpa [euclideanStandardDist_eq_dist] using (dist_triangle x y z)

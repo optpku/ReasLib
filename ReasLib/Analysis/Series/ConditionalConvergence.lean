@@ -9,6 +9,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 open scoped BigOperators
+open scoped Topology
 
 /-- The alternating harmonic sequence tends to zero. -/
 public theorem Real.tendsto_alternatingHarmonic :
@@ -185,3 +186,27 @@ public theorem Real.exists_summationByParts_not_summable :
   rcases hData with ⟨ha, hb, hconv, hnotForward⟩
   exact ⟨a, b, 1, 0, ha, hb, hconv, hnotForward⟩
 
+
+
+/-- An antitone nonnegative sequence tending to zero has convergent alternating partial sums. -/
+public lemma Real.alternating_series_converges {x : ℕ → ℝ}
+    (hmono : Antitone fun n : ℕ => x (n + 1))
+    (hpos : ∀ n : ℕ, 0 ≤ x (n + 1))
+    (hlim : Filter.Tendsto (fun n : ℕ => x (n + 1)) Filter.atTop (𝓝 0)) :
+    ∃ l, Filter.Tendsto (fun n : ℕ =>
+      ∑ i ∈ Finset.range n, (-1 : ℝ) ^ (i + 1) * x (i + 1)) Filter.atTop (𝓝 l) := by
+  obtain ⟨l, hl⟩ := hmono.tendsto_alternating_series_of_tendsto_zero hlim
+  refine ⟨-l, ?_⟩
+  simpa [Finset.mul_sum, pow_succ, mul_left_comm, mul_comm, mul_assoc] using hl.const_mul (-1 : ℝ)
+
+/-- Absolutely summable real series are invariant under permutations of their terms. -/
+public lemma Real.absolute_convergence_rearrangement {x : ℕ → ℝ} {s : ℝ}
+    (hs_abs : Summable fun n : ℕ => ‖x (n + 1)‖)
+    (hs_sum : tsum (fun n : ℕ => x (n + 1)) = s) (σ : Equiv.Perm ℕ) :
+    Summable (fun n : ℕ => x (σ n + 1)) ∧ tsum (fun n : ℕ => x (σ n + 1)) = s := by
+  have hsum_perm_norm := hs_abs.comp_injective σ.injective
+  refine ⟨hsum_perm_norm.of_norm, ?_⟩
+  calc
+    tsum (fun n : ℕ => x (σ n + 1)) = tsum (fun n : ℕ => x (n + 1)) := by
+      simpa [Function.comp] using (Equiv.tsum_eq σ (f := fun n : ℕ => x (n + 1)))
+    _ = s := hs_sum

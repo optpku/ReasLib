@@ -10,6 +10,11 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import Mathlib.Topology.Order.MonotoneConvergence
+import ReasLib.Topology.Filter.NetConvergence
 
 /-- If every value of a real sequence is nonnegative, then its limsup along
 `Filter.atTop` is nonnegative. -/
@@ -319,3 +324,278 @@ public theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_lim
       refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
       · exact bot_le
       · simpa [h]
+
+namespace Net
+
+section
+
+variable {A : Type u} [Preorder A] [IsDirectedOrder A]
+
+/-- The limit inferior of a net in a complete lattice is the supremum of the infima of its tails. -/
+public theorem liminf_eq_sSup_tail_sInf {R : Type*} [CompleteLattice R] [Nonempty A]
+    (ξ : A → R) :
+    Filter.liminf ξ atTop = sSup (Set.range fun a : A ↦ sInf (ξ '' Set.Ici a)) := by
+  refine le_antisymm ?_ ?_
+  · calc
+      Filter.liminf ξ atTop
+          = sSup ((fun I ↦ sInf (ξ '' I)) '' (atTop : Filter A).sets) := by
+              simpa using (Filter.liminf_eq_sSup_sInf (atTop : Filter A) ξ)
+      _ ≤ sSup (Set.range fun a : A ↦ sInf (ξ '' Set.Ici a)) := by
+            refine sSup_le ?_
+            intro r hr
+            rcases hr with ⟨I, hI, rfl⟩
+            rcases mem_atTop_sets.mp hI with ⟨a, ha⟩
+            exact le_trans (sInf_le_sInf (Set.image_mono ha)) (le_sSup ⟨a, rfl⟩)
+  · calc
+      sSup (Set.range fun a : A ↦ sInf (ξ '' Set.Ici a))
+          ≤ sSup ((fun I ↦ sInf (ξ '' I)) '' (atTop : Filter A).sets) := by
+            refine sSup_le ?_
+            intro r hr
+            rcases hr with ⟨a, rfl⟩
+            exact le_sSup ⟨Set.Ici a, mem_atTop_sets.mpr ⟨a, fun _ hb ↦ hb⟩, rfl⟩
+      _ = Filter.liminf ξ atTop := by
+            simpa using (Filter.liminf_eq_sSup_sInf (atTop : Filter A) ξ).symm
+
+/-- The limit superior of a net in a complete lattice is the infimum of the suprema of its tails. -/
+public theorem limsup_eq_sInf_tail_sSup {R : Type*} [CompleteLattice R] [Nonempty A]
+    (ξ : A → R) :
+    Filter.limsup ξ atTop = sInf (Set.range fun a : A ↦ sSup (ξ '' Set.Ici a)) := by
+  refine le_antisymm ?_ ?_
+  · calc
+      Filter.limsup ξ atTop
+          = sInf ((fun I ↦ sSup (ξ '' I)) '' (atTop : Filter A).sets) := by
+              simpa using (Filter.limsup_eq_sInf_sSup (atTop : Filter A) ξ)
+      _ ≤ sInf (Set.range fun a : A ↦ sSup (ξ '' Set.Ici a)) := by
+            refine le_sInf ?_
+            intro r hr
+            rcases hr with ⟨a, rfl⟩
+            exact sInf_le_of_le
+              ⟨Set.Ici a, mem_atTop_sets.mpr ⟨a, fun _ hb ↦ hb⟩, rfl⟩ le_rfl
+  · calc
+      sInf (Set.range fun a : A ↦ sSup (ξ '' Set.Ici a))
+          ≤ sInf ((fun I ↦ sSup (ξ '' I)) '' (atTop : Filter A).sets) := by
+            refine le_sInf ?_
+            intro r hr
+            rcases hr with ⟨I, hI, rfl⟩
+            rcases mem_atTop_sets.mp hI with ⟨a, ha⟩
+            exact sInf_le_of_le ⟨a, rfl⟩ (sSup_le_sSup (Set.image_mono ha))
+      _ = Filter.limsup ξ atTop := by
+            simpa using (Filter.limsup_eq_sInf_sSup (atTop : Filter A) ξ).symm
+
+/-- The tail formulas for the limit inferior and limit superior of a net in a complete lattice. -/
+public theorem tail_liminf_limsup_formulas {R : Type*} [CompleteLattice R] [Nonempty A]
+    (ξ : A → R) :
+    Filter.liminf ξ atTop = sSup (Set.range fun a : A ↦ sInf (ξ '' Set.Ici a)) ∧
+      Filter.limsup ξ atTop = sInf (Set.range fun a : A ↦ sSup (ξ '' Set.Ici a)) := by
+  exact ⟨liminf_eq_sSup_tail_sInf ξ, limsup_eq_sInf_tail_sSup ξ⟩
+
+end
+
+variable {A : Type u} [Nonempty A] [Preorder A] [IsDirectedOrder A]
+
+/-- The net of infima over inclusive tails of an extended-real-valued net converges to its
+limit inferior. -/
+public theorem tendsto_tailInf_liminf (ξ : A → EReal) :
+    Tendsto (fun a ↦ sInf (ξ '' Set.Ici a)) atTop (nhds (Filter.liminf ξ atTop)) := by
+  have hmono : Monotone (fun a ↦ sInf (ξ '' Set.Ici a)) := by
+    intro a b hab
+    exact sInf_le_sInf (Set.image_mono (Set.Ici_subset_Ici.mpr hab))
+  rw [liminf_eq_sSup_tail_sInf ξ]
+  exact tendsto_atTop_iSup hmono
+
+/-- The net of suprema over inclusive tails of an extended-real-valued net converges to its
+limit superior. -/
+public theorem tendsto_tailSup_limsup (ξ : A → EReal) :
+    Tendsto (fun a ↦ sSup (ξ '' Set.Ici a)) atTop (nhds (Filter.limsup ξ atTop)) := by
+  have hanti : Antitone (fun a ↦ sSup (ξ '' Set.Ici a)) := by
+    intro a b hab
+    exact sSup_le_sSup (Set.image_mono (Set.Ici_subset_Ici.mpr hab))
+  rw [limsup_eq_sInf_tail_sSup ξ]
+  exact tendsto_atTop_iInf hanti
+
+/-- An extended-real-valued net has a subnet converging to its limit inferior, given by
+a monotone cofinal reindexing map. -/
+public theorem exists_subnet_tendsto_liminf (ξ : A → EReal) :
+    ∃ (B : Type u) (_ : Nonempty B) (_ : Preorder B) (_ : IsDirectedOrder B) (φ : B → A)
+      (_ : Monotone φ) (_ : Tendsto φ atTop atTop),
+        Tendsto (ξ ∘ φ) atTop (nhds (Filter.liminf ξ atTop)) := by
+  rcases mapClusterPt_atTop_iff_exists_subnet_tendsto.mp
+    (MapClusterPt.liminf (u := ξ) (f := atTop)) with
+    ⟨B, hB, hPreorder, hDirected, φ, hMonotone, hTendsto, hConv⟩
+  exact ⟨B, hB, hPreorder, hDirected, φ, hMonotone, hTendsto, hConv⟩
+
+/-- An extended-real-valued net has a subnet converging to its limit superior, given by
+a monotone cofinal reindexing map. -/
+public theorem exists_subnet_tendsto_limsup (ξ : A → EReal) :
+    ∃ (B : Type u) (_ : Nonempty B) (_ : Preorder B) (_ : IsDirectedOrder B) (φ : B → A)
+      (_ : Monotone φ) (_ : Tendsto φ atTop atTop),
+        Tendsto (ξ ∘ φ) atTop (nhds (Filter.limsup ξ atTop)) := by
+  rcases mapClusterPt_atTop_iff_exists_subnet_tendsto.mp
+    (MapClusterPt.limsup (u := ξ) (f := atTop)) with
+    ⟨B, hB, hPreorder, hDirected, φ, hMonotone, hTendsto, hConv⟩
+  exact ⟨B, hB, hPreorder, hDirected, φ, hMonotone, hTendsto, hConv⟩
+
+/-- An extended-real-valued net converges to `x` exactly when its limit inferior and limit
+superior both equal `x`. -/
+public theorem tendsto_iff_liminf_eq_limsup_eq {x : EReal} (ξ : A → EReal) :
+    Tendsto ξ atTop (nhds x) ↔
+      Filter.liminf ξ atTop = x ∧ Filter.limsup ξ atTop = x := by
+  constructor
+  · intro hξ
+    exact ⟨hξ.liminf_eq, hξ.limsup_eq⟩
+  · rintro ⟨h_liminf, h_limsup⟩
+    exact tendsto_of_liminf_eq_limsup h_liminf h_limsup
+
+/-- An extended-real-valued sequence has a strictly increasing subsequence reindexing
+along which it converges to its limit inferior. -/
+public theorem exists_subsequence_tendsto_liminf (ξ : ℕ → EReal) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (ξ ∘ φ) atTop (nhds (Filter.liminf ξ atTop)) := by
+  exact (MapClusterPt.liminf (u := ξ) (f := atTop)).tendsto_subseq
+
+/-- An extended-real-valued sequence has a strictly increasing subsequence reindexing
+along which it converges to its limit superior. -/
+public theorem exists_subsequence_tendsto_limsup (ξ : ℕ → EReal) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (ξ ∘ φ) atTop (nhds (Filter.limsup ξ atTop)) := by
+  exact (MapClusterPt.limsup (u := ξ) (f := atTop)).tendsto_subseq
+
+end Net
+
+/-- Adding a real-valued error term that tends to `0` does not change
+the real `liminf` or `limsup` along `atTop`, even under mathlib's convention for unbounded
+real-valued filters. -/
+public theorem Real.liminf_limsup_add_zero (u e : ℕ → ℝ)
+    (he : Tendsto e atTop (nhds 0)) :
+    liminf (fun n ↦ u n + e n) atTop = liminf u atTop ∧
+      limsup (fun n ↦ u n + e n) atTop = limsup u atTop := by
+  have he_bdd_ge : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop e := he.isBoundedUnder_ge
+  have he_bdd_le : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop e := he.isBoundedUnder_le
+  have hneg_bdd_ge : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop (fun n ↦ -e n) := by
+    simpa using he.neg.isBoundedUnder_ge
+  have hneg_bdd_le : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop (fun n ↦ -e n) := by
+    simpa using he.neg.isBoundedUnder_le
+  have he_liminf : liminf e atTop = 0 := he.liminf_eq
+  have he_limsup : limsup e atTop = 0 := he.limsup_eq
+  have hcancel : (fun n ↦ -e n + (u n + e n)) = u := by
+    funext n
+    ring
+  have liminf_empty (w : ℕ → ℝ) (h : ¬ IsBoundedUnder (· ≥ ·) atTop w) :
+      liminf w atTop = 0 := by
+    have hempty : {a : ℝ | ∀ᶠ n in atTop, a ≤ w n} = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      exact fun a ha ↦ h ⟨a, ha⟩
+    rw [Filter.liminf_eq, hempty, Real.sSup_empty]
+  have limsup_empty (w : ℕ → ℝ) (h : ¬ IsBoundedUnder (· ≤ ·) atTop w) :
+      limsup w atTop = 0 := by
+    have hempty : {a : ℝ | ∀ᶠ n in atTop, w n ≤ a} = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      exact fun a ha ↦ h ⟨a, ha⟩
+    rw [Filter.limsup_eq, hempty, Real.sInf_empty]
+  have liminf_unbounded (w : ℕ → ℝ) (h : ¬ IsCoboundedUnder (· ≥ ·) atTop w) :
+      liminf w atTop = 0 := by
+    rw [Filter.liminf_eq]
+    exact Real.sSup_of_not_bddAbove (fun ⟨a, ha⟩ ↦ h ⟨a, ha⟩)
+  have limsup_unbounded (w : ℕ → ℝ) (h : ¬ IsCoboundedUnder (· ≤ ·) atTop w) :
+      limsup w atTop = 0 := by
+    rw [Filter.limsup_eq]
+    exact Real.sInf_of_not_bddBelow (fun ⟨a, ha⟩ ↦ h ⟨a, ha⟩)
+  constructor
+  · by_cases hu_cob : IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop u
+    · by_cases hu_bdd : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop u
+      · -- In the bounded/cobounded regime, the additive liminf inequalities apply directly.
+        apply le_antisymm
+        · calc
+            liminf (fun n ↦ u n + e n) atTop = liminf (e + u) atTop := by
+              apply Filter.liminf_congr
+              exact Filter.Eventually.of_forall fun n ↦ by simp [Pi.add_apply, add_comm]
+            _ ≤ limsup e atTop + liminf u atTop := by
+              exact liminf_add_le he_bdd_ge he_bdd_le hu_bdd hu_cob
+            _ = liminf u atTop := by simp [he_limsup]
+        · calc
+            liminf u atTop = liminf e atTop + liminf u atTop := by simp [he_liminf]
+            _ ≤ liminf (e + u) atTop := by
+              exact le_liminf_add he_bdd_ge he_bdd_le hu_bdd hu_cob
+            _ = liminf (fun n ↦ u n + e n) atTop := by
+              apply Filter.liminf_congr
+              exact Filter.Eventually.of_forall fun n ↦ by simp [Pi.add_apply, add_comm]
+      · -- If `u` has no eventual lower bound, the same remains true after adding a bounded error.
+        have hsum : ¬ IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop (fun n ↦ u n + e n) := by
+          intro h
+          have h' :
+              IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop
+                (fun n ↦ -e n + (u n + e n)) :=
+            Filter.isBoundedUnder_ge_add hneg_bdd_ge h
+          have h'' : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop u := by
+            exact hcancel ▸ h'
+          exact hu_bdd h''
+        simp [liminf_empty _ hu_bdd, liminf_empty _ hsum]
+    · -- Adding a bounded perturbation preserves failure of coboundedness from below.
+      have hsum : ¬ IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop (fun n ↦ u n + e n) := by
+        intro h
+        have h' :
+            IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop
+              (fun n ↦ -e n + (u n + e n)) :=
+          Filter.isCoboundedUnder_ge_add hneg_bdd_le h
+        have h'' : IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≥ x2) atTop u := by
+          exact hcancel ▸ h'
+        exact hu_cob h''
+      simp [liminf_unbounded _ hu_cob, liminf_unbounded _ hsum]
+  · by_cases hu_cob : IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop u
+    · by_cases hu_bdd : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop u
+      · -- The bounded/cobounded `limsup` case is the dual argument.
+        apply le_antisymm
+        · calc
+            limsup (fun n ↦ u n + e n) atTop = limsup (e + u) atTop := by
+              apply Filter.limsup_congr
+              exact Filter.Eventually.of_forall fun n ↦ by simp [Pi.add_apply, add_comm]
+            _ ≤ limsup e atTop + limsup u atTop := by
+              exact limsup_add_le he_bdd_ge he_bdd_le hu_cob hu_bdd
+            _ = limsup u atTop := by simp [he_limsup]
+        · calc
+            limsup u atTop = limsup u atTop + liminf e atTop := by simp [he_liminf]
+            _ ≤ limsup (u + e) atTop := by
+              exact le_limsup_add hu_bdd hu_cob he_bdd_le he_bdd_ge
+            _ = limsup (fun n ↦ u n + e n) atTop := rfl
+      · -- The additive perturbation cannot restore eventual upper boundedness.
+        have hsum : ¬ IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop (fun n ↦ u n + e n) := by
+          intro h
+          have h' :
+              IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop
+                (fun n ↦ -e n + (u n + e n)) :=
+            Filter.isBoundedUnder_le_add hneg_bdd_le h
+          have h'' : IsBoundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop u := by
+            exact hcancel ▸ h'
+          exact hu_bdd h''
+        simp [limsup_empty _ hu_bdd, limsup_empty _ hsum]
+    · -- The additive perturbation also preserves failure of coboundedness from above.
+      have hsum : ¬ IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop (fun n ↦ u n + e n) := by
+        intro h
+        have h' :
+            IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop
+              (fun n ↦ -e n + (u n + e n)) :=
+          Filter.isCoboundedUnder_le_add hneg_bdd_ge h
+        have h'' : IsCoboundedUnder (fun x1 x2 : ℝ ↦ x1 ≤ x2) atTop u := by
+          exact hcancel ▸ h'
+        exact hu_cob h''
+      simp [limsup_unbounded _ hu_cob, limsup_unbounded _ hsum]
+
+/-- If two real sequences differ by a term tending to `0`, then their
+`liminf` and `limsup` agree along `atTop`. -/
+public theorem Real.liminf_limsup_eq_of_sub (u v : ℕ → ℝ)
+    (h : Tendsto (fun n ↦ u n - v n) atTop (nhds 0)) :
+    liminf u atTop = liminf v atTop ∧ limsup u atTop = limsup v atTop := by
+  have h_add := Real.liminf_limsup_add_zero v (fun n ↦ u n - v n) h
+  constructor
+  · -- Rewrite `u` as `v + (u - v)` and invoke the additive stability lemma.
+    calc
+      liminf u atTop = liminf (fun n ↦ v n + (u n - v n)) atTop := by
+        apply Filter.liminf_congr
+        exact Filter.Eventually.of_forall fun n ↦ by ring
+      _ = liminf v atTop := h_add.1
+  · -- The same rewriting yields the `limsup` identity.
+    calc
+      limsup u atTop = limsup (fun n ↦ v n + (u n - v n)) atTop := by
+        apply Filter.limsup_congr
+        exact Filter.Eventually.of_forall fun n ↦ by ring
+      _ = limsup v atTop := h_add.2

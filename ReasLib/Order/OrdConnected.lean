@@ -24,4 +24,28 @@ theorem Set.forall_Icc_subset_of_lt_iff_ordConnected
   · intro hOrd x y hx hy hxy
     exact hOrd.out hx hy
 
+
+/-- For a linearly ordered type, an order-connected set containing two distinct points
+is equivalent to containing every point strictly between any two of its members. -/
+theorem Set.ordConnected_iff_two_points_and_between
+    {α : Type*} [LinearOrder α] (I : Set α) :
+    (Set.OrdConnected I ∧ ∃ a c, a ≠ c ∧ a ∈ I ∧ c ∈ I) ↔
+      (∃ a c, a ≠ c ∧ a ∈ I ∧ c ∈ I) ∧
+        (∀ {a c b}, a ∈ I → c ∈ I → a < b → b < c → b ∈ I) := by
+  constructor
+  · rintro ⟨hconn, hex⟩
+    refine ⟨hex, ?_⟩
+    intro a c b ha hc hab hbc
+    have hmem : b ∈ Set.Icc a c := ⟨le_of_lt hab, le_of_lt hbc⟩
+    exact hconn.out ha hc hmem
+  · rintro ⟨hex, hbetween⟩
+    refine ⟨?_, hex⟩
+    refine ⟨?_⟩
+    intro a ha c hc b hb
+    rcases lt_or_eq_of_le hb.1 with hlt | rfl
+    · rcases lt_or_eq_of_le hb.2 with hlt' | rfl
+      · exact hbetween ha hc hlt hlt'
+      · simpa using hc
+    · simpa using ha
+
 end

@@ -30,6 +30,53 @@ universe u
 
 namespace Matrix
 
+variable {n : ℕ}
+
+/-- A Smith normal diagonal has positive entries and each entry divides the next one. -/
+def IsSmithNormalDiagonal (d : Fin n → ℤ) : Prop :=
+  (∀ i : Fin n, 0 < d i) ∧
+    ∀ i : Fin (n - 1),
+      d (i.castLT (Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1))) ∣
+        d (i.succ.castLT
+          (Nat.lt_of_lt_of_le i.succ.isLt
+            (le_of_eq
+              (Nat.sub_add_cancel
+                (Nat.succ_le_of_lt
+                  (Nat.lt_of_lt_of_le (Nat.zero_lt_of_lt i.isLt) (Nat.sub_le n 1)))))))
+
+/-- The defining conditions for a Smith normal diagonal. -/
+theorem isSmithNormalDiagonal_iff (d : Fin n → ℤ) :
+    IsSmithNormalDiagonal d ↔
+      (∀ i : Fin n, 0 < d i) ∧
+        ∀ i : Fin (n - 1),
+          d (i.castLT (Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1))) ∣
+            d (i.succ.castLT
+              (Nat.lt_of_lt_of_le i.succ.isLt
+                (le_of_eq
+                  (Nat.sub_add_cancel
+                    (Nat.succ_le_of_lt
+                      (Nat.lt_of_lt_of_le (Nat.zero_lt_of_lt i.isLt) (Nat.sub_le n 1))))))) := by
+  rfl
+
+/-- Positivity of the diagonal entries in a Smith normal diagonal. -/
+theorem IsSmithNormalDiagonal.pos {d : Fin n → ℤ} (hd : IsSmithNormalDiagonal d) (i : Fin n) :
+    0 < d i := hd.1 i
+
+/-- Every entry of a Smith normal diagonal is nonzero. -/
+lemma IsSmithNormalDiagonal.ne_zero {d : Fin n → ℤ} (hd : IsSmithNormalDiagonal d)
+    (i : Fin n) : d i ≠ 0 := ne_of_gt (hd.pos i)
+
+/-- Consecutive divisibility in a Smith normal diagonal. -/
+theorem IsSmithNormalDiagonal.dvd_next
+    {d : Fin n → ℤ} (hd : IsSmithNormalDiagonal d) (i : Fin (n - 1)) :
+    d (i.castLT (Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1))) ∣
+      d (i.succ.castLT
+        (Nat.lt_of_lt_of_le i.succ.isLt
+          (le_of_eq
+            (Nat.sub_add_cancel
+              (Nat.succ_le_of_lt
+                (Nat.lt_of_lt_of_le (Nat.zero_lt_of_lt i.isLt) (Nat.sub_le n 1))))))) := hd.2 i
+
 /-- Definition 15.125.5: the rectangular diagonal matrix with diagonal entries `d`. -/
 @[stacks 0ASR "Definition 15.125.5, rectangular Smith diagonal"]
 def smithNormalDiagonal [Zero R] {n m : ℕ} (d : Fin (Nat.min n m) → R) :

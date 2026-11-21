@@ -1,0 +1,64 @@
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+public section
+
+open scoped Interval
+
+noncomputable section
+
+namespace Fredholm1D
+
+/-- The one-dimensional Fredholm first-kind blur operator on `[0, 1]`
+with difference kernel `k (x - t)`. -/
+@[expose] def operator (k f : ℝ → ℝ) : ℝ → ℝ :=
+  fun x ↦ ∫ t in (0 : ℝ)..1, k (x - t) * f t
+
+/-- Pointwise formula for `Fredholm1D.operator`. -/
+theorem operator_apply (k f : ℝ → ℝ) (x : ℝ) :
+    operator k f x = ∫ t in (0 : ℝ)..1, k (x - t) * f t := rfl
+
+/-- The Gaussian blur kernel with independent amplitude `C` and width parameter `γ`. -/
+@[expose] def gaussianKernel (C γ : ℝ) : ℝ → ℝ :=
+  fun x ↦ C * Real.exp (-(x ^ 2) / (2 * γ ^ 2))
+
+/-- Pointwise formula for `Fredholm1D.gaussianKernel`. -/
+theorem gaussianKernel_apply (C γ x : ℝ) :
+    gaussianKernel C γ x = C * Real.exp (-(x ^ 2) / (2 * γ ^ 2)) := rfl
+
+/-- The midpoint-quadrature matrix for Gaussian blur on `[0, 1]`,
+with each sampled kernel value weighted by the grid spacing `1 / n`. -/
+@[expose] def midpointMatrix (n : ℕ) (C γ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+  fun i j ↦
+    let h : ℝ := 1 / n
+    h * C * Real.exp (-((((((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * h) ^ 2) / (2 * γ ^ 2)))
+
+/-- Entrywise formula for `Fredholm1D.midpointMatrix`. -/
+theorem midpointMatrix_apply (n : ℕ) (C γ : ℝ) (i j : Fin n) :
+    midpointMatrix n C γ i j =
+      let h : ℝ := 1 / n
+      h * C * Real.exp (-((((((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * h) ^ 2) / (2 * γ ^ 2))) := rfl
+
+/-- Sampling the Gaussian difference kernel at pairs of uniform grid midpoints on
+`[0, 1]` and weighting each sample by the spacing `1 / n` gives `midpointMatrix n C γ`. -/
+theorem gaussianMidpointQuadrature_eq_midpointMatrix
+    (n : ℕ) (C γ : ℝ) :
+    ((fun i j : Fin n ↦
+        let h : ℝ := 1 / n
+        let x : Fin n → ℝ := fun a ↦ (((a : ℕ) : ℝ) + (1 / 2 : ℝ)) * h
+        h * gaussianKernel C γ (x i - x j)) : Matrix (Fin n) (Fin n) ℝ) =
+      midpointMatrix n C γ := by
+  apply Matrix.ext
+  intro i j
+  have hsub :
+      (((i : ℕ) : ℝ) + 1 / 2) * (1 / (n : ℝ)) -
+          (((j : ℕ) : ℝ) + 1 / 2) * (1 / (n : ℝ)) =
+        (((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * (1 / (n : ℝ)) := by
+    ring
+  simp only [midpointMatrix_apply, gaussianKernel_apply, hsub, neg_div, mul_assoc]
+
+end Fredholm1D

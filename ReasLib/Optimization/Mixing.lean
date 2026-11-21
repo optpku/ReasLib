@@ -1,0 +1,131 @@
+module
+
+public import ReasLib.Optimization.FeasibleRegion
+
+open scoped IntegerVectorNotation
+
+@[expose] public section
+
+namespace Mixing
+
+variable {n : ℕ}
+
+/-- The tuple embedding sending a purchase vector and production amount to a mixed point with one continuous coordinate. -/
+def point (x : Fin n → ℝ) (y : ℝ) : MixedRealPoint n 1 := (x, fun _ ↦ y)
+
+/-- The first projection of `point x y` is the purchase vector `x`. -/
+theorem point_fst {x : Fin n → ℝ} {y : ℝ} : (point x y).1 = x := by rfl
+
+/-- Every coordinate of the continuous block of `point x y` equals `y`. -/
+theorem point_snd {x : Fin n → ℝ} {y : ℝ} (j : Fin 1) : (point x y).2 j = y := by
+  fin_cases j
+  rfl
+
+/-- The mixing set for demand vector `b` given by the corresponding mixed-integer feasible region. -/
+def feasibleSet (b : Fin n → ℝ) : Set (MixedRealPoint n 1) :=
+  milp_feasible_set (fun i j ↦ if j = i then (-1 : ℝ) else 0)
+    (fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i)
+
+end Mixing
+
+namespace MixingNotation
+scoped notation:max "MIX[" b "]" => Mixing.feasibleSet b
+end MixingNotation
+
+namespace Mixing
+open scoped MixingNotation
+
+/-- Membership in `MIX[b]` is equivalent to nonnegativity, purchase integrality, and covering inequalities. -/
+theorem mem_feasibleSet_iff {b : Fin n → ℝ} {xy : MixedRealPoint n 1} :
+    xy ∈ MIX[b] ↔ 0 ≤ xy.2 0 ∧ 0 ≤ xy.1 ∧ xy.1 ∈ ℤ^n ∧
+      ∀ i : Fin n, b i ≤ xy.2 0 + xy.1 i := by
+  rw [feasibleSet, mem_milp_feasible_set_iff_mem_mixed_integer_lattice]
+  constructor
+  · rintro ⟨hineq, hx_nonneg, hy_nonneg, hxy_lattice⟩
+    have hx_integral : xy.1 ∈ ℤ^n := by
+      exact mem_integerVectors_iff.mpr <| mem_mixed_integer_lattice_exists_iff.mp hxy_lattice
+    refine ⟨hy_nonneg 0, hx_nonneg, hx_integral, ?_⟩
+    intro i
+    simpa [Matrix.mulVec, dotProduct] using hineq i
+  · rintro ⟨hy_nonneg, hx_nonneg, hx_integral, hcover⟩
+    refine ⟨?_, hx_nonneg, ?_, ?_⟩
+    · intro i
+      simpa [Matrix.mulVec, dotProduct] using hcover i
+    · intro j
+      fin_cases j
+      simpa using hy_nonneg
+    · exact mem_mixed_integer_lattice_exists_iff.mpr <| mem_integerVectors_iff.mp hx_integral
+
+/-- `MIX[b]` is definitionally the displayed specialization of `milp_feasible_set`. -/
+theorem feasibleSet_eq_milp_feasible_set (b : Fin n → ℝ) :
+    MIX[b] = milp_feasible_set (fun i j ↦ if j = i then (-1 : ℝ) else 0)
+      (fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i) := rfl
+
+/-- Membership of `point x y` in `MIX[b]` is equivalent to the source-coordinate conditions. -/
+theorem point_mem_feasibleSet_iff {b : Fin n → ℝ} {x : Fin n → ℝ} {y : ℝ} :
+    point x y ∈ MIX[b] ↔ 0 ≤ y ∧ 0 ≤ x ∧ x ∈ ℤ^n ∧
+      ∀ i : Fin n, b i ≤ y + x i := by
+  simpa [point_fst, point_snd] using
+    (mem_feasibleSet_iff : point x y ∈ MIX[b] ↔ 0 ≤ (point x y).2 0 ∧
+      0 ≤ (point x y).1 ∧ (point x y).1 ∈ ℤ^n ∧
+      ∀ i : Fin n, b i ≤ (point x y).2 0 + (point x y).1 i)
+
+end Mixing
+
+namespace Mixing
+
+open scoped BigOperators MixingNotation
+
+variable {n : ℕ}
+
+/-- The expected-cost objective on a mixing-set point, with purchase coefficients `c * p` and production coefficient `h`. -/
+@[expose] def makeOrBuyObjective
+    (h c : ℝ) (p : Fin n → ℝ) : MixedRealPoint n 1 → ℝ :=
+  mixed_linear_objective (fun i ↦ c * p i) (fun _ ↦ h)
+
+/-- The make-or-buy objective is the corresponding mixed linear objective. -/
+theorem makeOrBuyObjective_eq_mixed_linear_objective
+    (h c : ℝ) (p : Fin n → ℝ) :
+    makeOrBuyObjective h c p =
+      mixed_linear_objective (fun i ↦ c * p i) (fun _ ↦ h) :=
+  rfl
+
+/-- Coordinate expansion of the make-or-buy expected-cost objective. -/
+theorem makeOrBuyObjective_def
+    (h c : ℝ) (p : Fin n → ℝ) (xy : MixedRealPoint n 1) :
+    makeOrBuyObjective h c p xy = h * xy.2 0 + c * ∑ i, p i * xy.1 i := by
+  rw [makeOrBuyObjective_eq_mixed_linear_objective, mixed_linear_objective_def]
+  simp_rw [dotProduct, mul_assoc]
+  rw [← Finset.mul_sum, ← Finset.mul_sum]
+  simp [add_comm]
+
+/-- The set of attainable make-or-buy objective values on the mixing set `MIX[b]`. -/
+@[expose] def makeOrBuyObjectiveValues
+    (h c : ℝ) (b p : Fin n → ℝ) : Set ℝ :=
+  makeOrBuyObjective h c p '' MIX[b]
+
+/-- Membership in the attainable objective-value set is witnessed by a feasible point. -/
+theorem mem_makeOrBuyObjectiveValues_iff
+    {h c : ℝ} {b p : Fin n → ℝ} {r : ℝ} :
+    r ∈ makeOrBuyObjectiveValues h c b p ↔
+      ∃ xy : MixedRealPoint n 1, xy ∈ MIX[b] ∧ makeOrBuyObjective h c p xy = r :=
+  Iff.rfl
+
+/-- Every feasible mixing-set point contributes its objective value to the attainable set. -/
+theorem makeOrBuyObjective_mem_values
+    {h c : ℝ} {b p : Fin n → ℝ} {xy : MixedRealPoint n 1}
+    (hxy : xy ∈ MIX[b]) :
+    makeOrBuyObjective h c p xy ∈ makeOrBuyObjectiveValues h c b p :=
+  ⟨xy, hxy, rfl⟩
+
+/-- The displayed scalar make-or-buy cost of a feasible point is attainable. -/
+theorem explicitCost_mem_makeOrBuyObjectiveValues
+    {h c : ℝ} {b p : Fin n → ℝ} {xy : MixedRealPoint n 1}
+    (hxy : xy ∈ MIX[b]) :
+    h * xy.2 0 + c * ∑ i, p i * xy.1 i ∈ makeOrBuyObjectiveValues h c b p := by
+  rw [← makeOrBuyObjective_def]
+  exact makeOrBuyObjective_mem_values hxy
+
+end Mixing
+
+end

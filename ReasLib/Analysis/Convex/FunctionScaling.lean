@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Semicontinuity.EReal
+public import ReasLib.Data.Real.Positive
 
 universe u
 
@@ -99,5 +100,96 @@ lemma scaled_function_proper_closed_convex_of_pos
     simpa [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
       hscaled
   exact ⟨hproper, hclosed, hconvex⟩
+
+
+variable (f : E → EReal) (μ : PosReal)
+
+/-- Multiplication by a positive scalar preserves properness of an extended-real-valued function. -/
+lemma scaled_function_proper_of_pos
+    (hf_proper : IsProperExtendedRealFunction f) :
+    IsProperExtendedRealFunction (((μ : EReal) • f)) := by
+  have hμ_nonneg : (0 : EReal) ≤ (μ : ℝ) := by
+    exact_mod_cast μ.2.le
+  refine ⟨?_, ?_⟩
+  · intro x
+    -- A positive finite scalar cannot create the value `⊥`.
+    rw [Pi.smul_apply, smul_eq_mul]
+    exact
+      (EReal.mul_ne_bot _ _).2
+        ⟨Or.inl (EReal.coe_ne_bot _), Or.inr (hf_proper.ne_bot x),
+          Or.inl (EReal.coe_ne_top _), Or.inl hμ_nonneg⟩
+  · rcases hf_proper.effective_domain_nonempty with ⟨x, hx⟩
+    refine ⟨x, ?_⟩
+    -- A finite point of `f` stays finite after multiplication by `μ > 0`.
+    rw [mem_effective_domain, Pi.smul_apply, smul_eq_mul]
+    exact
+      lt_top_iff_ne_top.mpr <|
+        (EReal.mul_ne_top _ _).2
+          ⟨Or.inl (EReal.coe_ne_bot _), Or.inl hμ_nonneg,
+            Or.inl (EReal.coe_ne_top _), Or.inr (mem_effective_domain.mp hx).ne⟩
+/-- Under properness, positive scaling preserves the effective domain of an extended-real-valued function. -/
+lemma mem_effective_domain_scaled_function_iff
+    (hf_proper : IsProperExtendedRealFunction f) (x : E) :
+    x ∈ effective_domain (((μ : EReal) • f)) ↔ x ∈ effective_domain f := by
+  constructor
+  · intro hx
+    rw [mem_effective_domain] at hx ⊢
+    refine lt_top_iff_ne_top.mpr ?_
+    intro hfx_top
+    have hx_top : (((μ : EReal) • f) x) = ⊤ := by
+      rw [Pi.smul_apply, smul_eq_mul, hfx_top]
+      exact EReal.coe_mul_top_of_pos μ.2
+    exact (lt_irrefl (⊤ : EReal)) (hx_top ▸ hx)
+  · intro hx
+    rw [mem_effective_domain] at hx ⊢
+    rw [Pi.smul_apply, smul_eq_mul]
+    exact
+      lt_top_iff_ne_top.mpr <|
+        (EReal.mul_ne_top _ _).2
+          ⟨Or.inl (EReal.coe_ne_bot _),
+            Or.inl (by exact_mod_cast μ.2.le : (0 : EReal) ≤ (μ : ℝ)),
+            Or.inl (EReal.coe_ne_top _), Or.inr hx.ne⟩
+/-- On the effective domain, the real value of a positively scaled function is the scalar multiple of the original real value. -/
+lemma scaled_function_value_toReal_eq_mul
+    (y : E) (hy : y ∈ effective_domain f) :
+    ((((μ : EReal) • f) y).toReal) = (μ : ℝ) * (f y).toReal := by
+  -- Rewrite the scaled value pointwise and use the multiplicative `toReal` identity.
+  rw [Pi.smul_apply, smul_eq_mul, EReal.toReal_mul, EReal.toReal_coe]
+/-- Multiplication by a positive scalar preserves convexity of an extended-real-valued function. -/
+lemma scaled_function_convex_of_pos
+    (hf_proper : IsProperExtendedRealFunction f) (hf_convex : is_convex_function f) :
+    is_convex_function (((μ : EReal) • f)) := by
+  -- Use the epigraph definition, then rescale the second coordinate by `μ`.
+  rw [is_convex_function]
+  intro p hp q hq a b ha hb hab
+  have hp0 : ((μ : EReal) • f) p.1 ≤ (p.2 : EReal) := by
+    simpa [Set.mem_setOf_eq] using hp
+  have hq0 : ((μ : EReal) • f) q.1 ≤ (q.2 : EReal) := by
+    simpa [Set.mem_setOf_eq] using hq
+  have hμ_pos : (0 : EReal) < (μ : ℝ) := by
+    exact_mod_cast (show 0 < (μ : ℝ) from μ.2)
+  have hμ_top : ((μ : ℝ) : EReal) ≠ ⊤ := EReal.coe_ne_top _
+  have hp' : (p.1, p.2 / (μ : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
+    -- Endpoint membership for the scaled epigraph is equivalent to membership in the original one.
+    rw [Set.mem_setOf_eq, EReal.coe_div]
+    rw [Pi.smul_apply, smul_eq_mul] at hp0
+    exact (EReal.le_div_iff_mul_le hμ_pos hμ_top).2 (by simpa [mul_comm] using hp0)
+  have hq' : (q.1, q.2 / (μ : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
+    rw [Set.mem_setOf_eq, EReal.coe_div]
+    rw [Pi.smul_apply, smul_eq_mul] at hq0
+    exact (EReal.le_div_iff_mul_le hμ_pos hμ_top).2 (by simpa [mul_comm] using hq0)
+  have hcombo := hf_convex hp' hq' ha hb hab
+  have hdivr :
+      a * (p.2 / (μ : ℝ)) + b * (q.2 / (μ : ℝ)) =
+        (a * p.2 + b * q.2) / (μ : ℝ) := by
+    field_simp [(show 0 < (μ : ℝ) from μ.2).ne']
+  have hcombo' :
+      f (a • p.1 + b • q.1) ≤ ((((a * p.2 + b * q.2) / (μ : ℝ) : ℝ)) : EReal) := by
+    simpa [Set.mem_setOf_eq, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, hdivr] using hcombo
+  rw [Set.mem_setOf_eq, Pi.smul_apply, smul_eq_mul]
+  rw [EReal.coe_div] at hcombo'
+  have hscaled := (EReal.le_div_iff_mul_le hμ_pos hμ_top).1 hcombo'
+  simpa [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
+    hscaled
 
 end

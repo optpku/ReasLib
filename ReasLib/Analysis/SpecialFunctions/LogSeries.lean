@@ -11,6 +11,16 @@ open scoped Topology
 
 namespace Real
 
+/-- For `0 < r < 1`, the logarithm `-log (1 - r)` equals the power series
+`∑' n, r ^ (n + 1) / (n + 1)`. -/
+theorem log_one_sub_eq_tsum_power_div
+    {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
+    -Real.log (1 - r) = ∑' n : ℕ, r ^ (n + 1) / (n + 1) := by
+  have hsum : HasSum (fun n : ℕ => r ^ (n + 1) / (n + 1)) (-Real.log (1 - r)) := by
+    have hr_abs : |r| < 1 := by simpa [abs_of_pos hr0] using hr1
+    simpa using (Real.hasSum_pow_div_log_of_abs_lt_one hr_abs)
+  exact hsum.tsum_eq.symm
+
 /-- The centered logarithm-series term equals the negative power of one minus its argument
 divided by its degree. -/
 private lemma logSeries_term_rewrite_center_one (x : ℝ) (n : ℕ) :

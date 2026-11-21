@@ -21,6 +21,32 @@ class IsProperExtendedRealFunction (f : E → EReal) : Prop where
   ne_bot : ∀ x, f x ≠ ⊥
   effective_domain_nonempty : (effective_domain f).Nonempty
 
+/-- Properness is exactly avoidance of bottom and nonemptiness of the effective domain. -/
+theorem isProperExtendedRealFunction_iff (f : E → EReal) :
+    IsProperExtendedRealFunction f ↔
+      (∀ x, f x ≠ ⊥) ∧ (effective_domain f).Nonempty := by
+  constructor
+  · intro h
+    exact ⟨h.ne_bot, h.effective_domain_nonempty⟩
+  · rintro ⟨hbot, hdom⟩
+    exact ⟨hbot, hdom⟩
+
+/-- Properness is equivalent to excluding bottom from the function range and having a
+nonempty effective domain. -/
+theorem isProperExtendedRealFunction_iff_bot_notMem_range (f : E → EReal) :
+    IsProperExtendedRealFunction f ↔
+      ⊥ ∉ Set.range f ∧ (effective_domain f).Nonempty := by
+  rw [isProperExtendedRealFunction_iff]
+  constructor
+  · rintro ⟨hbot, hdom⟩
+    refine ⟨?_, hdom⟩
+    rintro ⟨x, hx⟩
+    exact hbot x hx
+  · rintro ⟨hrange, hdom⟩
+    refine ⟨?_, hdom⟩
+    intro x hx
+    exact hrange ⟨x, hx⟩
+
 namespace Function
 
 section

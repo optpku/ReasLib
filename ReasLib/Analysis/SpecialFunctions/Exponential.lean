@@ -14,3 +14,19 @@ lemma realEulerNumber_eq_tsum :
   rw [realEulerNumber, Real.exp_eq_exp_ℝ]
   simpa using
     congrArg (fun f : ℝ → ℝ => f 1) (NormedSpace.exp_eq_tsum_div (𝔸 := ℝ))
+
+
+/-- The real exponential power series is absolutely summable and sums to the exponential. -/
+lemma exp_series_abs_convergent (x : ℝ) :
+    Summable (fun n : ℕ => ‖x ^ n / (Nat.factorial n : ℝ)‖) ∧
+      tsum (fun n : ℕ => x ^ n / (Nat.factorial n : ℝ)) = Real.exp x := by
+  have hs : Summable (fun n : ℕ => (|x| : ℝ) ^ n / (Nat.factorial n : ℝ)) :=
+    Real.summable_pow_div_factorial |x|
+  have hnorm : (fun n : ℕ => ‖x ^ n / (Nat.factorial n : ℝ)‖) =
+      fun n : ℕ => |x| ^ n / (Nat.factorial n : ℝ) := by
+    funext n
+    have hf : 0 ≤ (Nat.factorial n : ℝ) := by positivity
+    simp [Real.norm_eq_abs, abs_of_nonneg hf]
+  refine ⟨by simpa [hnorm] using hs, ?_⟩
+  rw [Real.exp_eq_exp_ℝ]
+  simpa using (congrArg (fun f : ℝ → ℝ => f x) (NormedSpace.exp_eq_tsum_div (𝔸 := ℝ))).symm

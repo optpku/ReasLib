@@ -10,6 +10,35 @@ namespace ReasLib.Relation
 universe u
 variable {X : Type u}
 
+universe v
+
+variable {α : Type v}
+
+/-- A binary relation on a set is a set of ordered pairs of elements of that set. -/
+abbrev BinaryRelationOn (A : Set α) : Type _ :=
+  Set (Subtype A × Subtype A)
+
+/-- Pair-subset relations on a set are equivalent to curried relations on its subtype. -/
+def binaryRelationOn_equiv_relation (A : Set α) :
+    BinaryRelationOn A ≃ (Subtype A → Subtype A → Prop) := by
+  classical
+  refine
+    { toFun := fun R x y => (x, y) ∈ R
+      invFun := fun r => {p | r p.1 p.2}
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro R
+    ext p
+    rfl
+  · intro r
+    funext x y
+    rfl
+
+/-- The equivalence class of an element is the set of elements related to it. -/
+def equivalenceClass (A : Set α) (R : Subtype A → Subtype A → Prop) (a : Subtype A) :
+    Set (Subtype A) :=
+  {x | R a x}
+
 /-- A relation is an equivalence relation exactly when it is reflexive, symmetric,
 and transitive. -/
 theorem equivalence_iff (R : X → X → Prop) :

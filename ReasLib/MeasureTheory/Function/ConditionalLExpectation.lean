@@ -1,0 +1,38 @@
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalLExpectation
+
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+
+public section
+
+open Filter
+open scoped ENNReal MeasureTheory
+
+namespace MeasureTheory
+
+/-- Conditional Lebesgue expectation commutes almost surely with the pointwise supremum of an
+almost surely increasing, termwise a.e. measurable sequence of `ℝ≥0∞`-valued functions, provided
+the conditioning σ-algebra is a sub-σ-algebra and the trimmed measure is σ-finite. -/
+theorem iSup_condLExp_ae_eq {Ω : Type*} {mΩ ℱ : MeasurableSpace Ω}
+    (hℱ : ℱ ≤ mΩ) {P : Measure[mΩ] Ω} [SigmaFinite (P.trim hℱ)]
+    {f : ℕ → Ω → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) P)
+    (hmono : ∀ᵐ ω ∂P, Monotone fun n ↦ f n ω) :
+    (fun ω ↦ ⨆ n, P⁻[f n | ℱ] ω) =ᵐ[P] P⁻[(fun ω ↦ ⨆ n, f n ω) | ℱ] := by
+  have hmeas (n : ℕ) : Measurable[ℱ] (P⁻[f n | ℱ]) := measurable_condLExp ℱ P (f n)
+  have hstep (n : ℕ) : ∀ᵐ ω ∂P, P⁻[f n | ℱ] ω ≤ P⁻[f n.succ | ℱ] ω :=
+    condLExp_mono (hmono.mono fun _ hω ↦ hω (Nat.le_succ n))
+  refine ae_eq_condLExp hℱ P _ (Measurable.iSup hmeas) ?_
+  intro s hs
+  calc
+    ∫⁻ ω in s, ⨆ n, P⁻[f n | ℱ] ω ∂P
+        = ⨆ n, ∫⁻ ω in s, P⁻[f n | ℱ] ω ∂P :=
+          lintegral_iSup_ae (fun n ↦ (hmeas n).mono hℱ le_rfl)
+            (fun n ↦ ae_restrict_of_ae (hstep n))
+    _ = ⨆ n, ∫⁻ ω in s, f n ω ∂P := by
+          congr with n
+          exact setLIntegral_condLExp hℱ P (f n) hs
+    _ = ∫⁻ ω in s, ⨆ n, f n ω ∂P :=
+          (lintegral_iSup' (fun n ↦ (hf n).restrict) (ae_restrict_of_ae hmono)).symm
+
+end MeasureTheory

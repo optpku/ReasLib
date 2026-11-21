@@ -1,5 +1,7 @@
 module
 
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Tactic.Ring
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
@@ -89,3 +91,59 @@ theorem intervalIntegral.integral_comp_mul_deriv_of_contDiffOn_Icc
   · have hEq : a = b := le_antisymm hab (not_lt.mp hlt)
     subst hEq
     simp
+
+namespace MeasureTheory
+
+/-- For `h > 0`, integrability of `f` on `(ah, ∞)` gives integrability of
+`t ↦ h * f ((t + a) * h)` on `(0, ∞)`. -/
+lemma integrableOn_Ioi_zero_affine {f : ℝ → ℝ} {h a : ℝ}
+    (hh : 0 < h) (hintTail : IntegrableOn f (Set.Ioi (a * h))) :
+    IntegrableOn (fun t ↦ h * f ((t + a) * h)) (Set.Ioi (0 : ℝ)) := by
+  -- First scale the translated tail `Ioi a` onto the physical tail `Ioi (a * h)`.
+  have hscaled : IntegrableOn (fun u : ℝ ↦ f (u * h)) (Set.Ioi a) :=
+    (integrableOn_Ioi_comp_mul_right_iff f a hh).2 hintTail
+  have hpreimage : ((fun t : ℝ ↦ t + a) ⁻¹' Set.Ioi a) = Set.Ioi (0 : ℝ) := by
+    ext t
+    simp
+  -- Then translate `Ioi 0` to `Ioi a`, which preserves Lebesgue measure.
+  have htranslate :
+      IntegrableOn ((fun u : ℝ ↦ f (u * h)) ∘ fun t : ℝ ↦ t + a)
+        ((fun t : ℝ ↦ t + a) ⁻¹' Set.Ioi a) volume :=
+    ((measurePreserving_add_right volume a).integrableOn_comp_preimage
+      ((Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding)
+      (f := fun u : ℝ ↦ f (u * h)) (s := Set.Ioi a)).2 hscaled
+  -- The outside scalar `h` does not affect integrability.
+  change Integrable (fun t ↦ h * f ((t + a) * h)) (volume.restrict (Set.Ioi (0 : ℝ)))
+  simpa [IntegrableOn, Function.comp, hpreimage, mul_add, add_comm, add_left_comm, add_assoc]
+    using htranslate.const_mul h
+
+/-- For `h > 0` and `f` integrable on `(ah, ∞)`, the affine substitution
+`u = (t + a) * h` with weight `h` transforms the integral on `(0, ∞)` into the integral on `(ah, ∞)`. -/
+lemma integral_Ioi_zero_affine {f : ℝ → ℝ} {h a : ℝ}
+    (hh : 0 < h) (_hintTail : IntegrableOn f (Set.Ioi (a * h))) :
+    ∫ t in Set.Ioi (0 : ℝ), h * f ((t + a) * h) = ∫ u in Set.Ioi (a * h), f u := by
+  have hpreimage : ((fun t : ℝ ↦ t + a) ⁻¹' Set.Ioi a) = Set.Ioi (0 : ℝ) := by
+    ext t
+    simp
+  -- Translate the zero-based tail back to `Ioi a` before applying the scaling change of variables.
+  have hshift :
+      ∫ t in Set.Ioi (0 : ℝ), h * f ((t + a) * h) =
+        ∫ u in Set.Ioi a, h * f (u * h) := by
+    simpa [hpreimage, mul_add, add_comm, add_left_comm, add_assoc] using
+      (measurePreserving_add_right volume a).setIntegral_preimage_emb
+        ((Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding)
+        (fun u : ℝ ↦ h * f (u * h)) (Set.Ioi a)
+  -- Finish with the standard multiplicative change of variables on `Ioi`.
+  calc
+    ∫ t in Set.Ioi (0 : ℝ), h * f ((t + a) * h) = ∫ u in Set.Ioi a, h * f (u * h) := hshift
+    _ = h * ∫ u in Set.Ioi a, f (u * h) := by rw [integral_const_mul]
+    _ = h * (h⁻¹ * ∫ u in Set.Ioi (a * h), f u) := by
+          rw [MeasureTheory.integral_comp_mul_right_Ioi f a hh]
+          simp [smul_eq_mul]
+    _ = ∫ u in Set.Ioi (a * h), f u := by
+          calc
+            h * (h⁻¹ * ∫ u in Set.Ioi (a * h), f u)
+                = (h * h⁻¹) * ∫ u in Set.Ioi (a * h), f u := by ring
+            _ = ∫ u in Set.Ioi (a * h), f u := by simp [hh.ne']
+
+end MeasureTheory

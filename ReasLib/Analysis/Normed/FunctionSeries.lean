@@ -28,6 +28,16 @@ def seriesConverges {X : Type*}
   | SeriesConvergenceMode.uniform =>
       TendstoUniformly (fun N => seriesPartialSum f N) g Filter.atTop
 
+/-- Uniform convergence of one-based partial sums implies pointwise convergence. -/
+theorem seriesConverges_pointwise_of_uniform {X : Type*} [MetricSpace X]
+    (f : ℕ → X → ℝ) (g : X → ℝ) :
+    seriesConverges f g SeriesConvergenceMode.uniform →
+      seriesConverges f g SeriesConvergenceMode.pointwise := by
+  intro hunif
+  simp [seriesConverges] at hunif ⊢
+  intro x
+  simpa using (TendstoUniformly.tendsto_at hunif x)
+
 /-- The sum over indices from one to `N` equals the range sum of the shifted family. -/
 lemma seriesPartialSum_eq_sum_range_succ
     {X : Type*} (f : ℕ → X → ℝ) (N : ℕ) (x : X) :

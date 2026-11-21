@@ -3,12 +3,23 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.List.Sort
 public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
 open scoped BigOperators
 
 variable {r : ℕ}
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The sum of the `k` largest coordinate absolute values in a finite-dimensional
+Euclidean space, with coordinates ordered by their descending rearrangement. -/
+noncomputable def sum_k_largest_abs (k : ℕ) (x : EuclideanSpace ℝ ι) : ℝ :=
+  (List.take k
+      ((List.ofFn fun i : Fin (Fintype.card ι) ↦
+          |x ((Fintype.equivFin ι).symm i)|).mergeSort
+        fun a b ↦ decide (a ≥ b))).sum
 
 /-- The Ky Fan `k`-functional on a finite real vector is the sum of the `k` largest absolute
 values, counted with multiplicity. -/

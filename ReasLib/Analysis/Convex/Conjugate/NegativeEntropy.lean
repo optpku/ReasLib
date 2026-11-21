@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.Softmax
 public import Mathlib.LinearAlgebra.Matrix.Dual
+public import ReasLib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Convex.StdSimplexL1
 public import ReasLib.Analysis.Convex.MulLog
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -152,6 +153,26 @@ theorem negative_entropy_fenchel_objective_softmax_eq_log_sum_exp
 section
 
 variable [NeZero n]
+
+/-- In nonzero dimension, negative entropy on the standard simplex is proper: it never
+takes the value `⊥` and is finite at the softmax point of the zero vector. -/
+@[instance] theorem negative_entropy_on_stdSimplex_isProper :
+    IsProperExtendedRealFunction (negative_entropy_on_stdSimplex n) := by
+  refine ⟨?_, ?_⟩
+  · -- The entropy extension only takes finite values on the simplex and `⊤` off it.
+    intro x
+    by_cases hx : x ∈ stdSimplex ℝ (Fin n)
+    · rw [negative_entropy_on_stdSimplex_of_mem (n := n) hx]
+      exact EReal.coe_ne_bot _
+    · rw [negative_entropy_on_stdSimplex_of_not_mem (n := n) hx]
+      exact top_ne_bot
+  · -- The softmax point of the zero vector belongs to the simplex, so the value is finite there.
+    refine ⟨softmax_point (fun _ : Fin n ↦ 0), ?_⟩
+    simpa [effective_domain] using
+      (show negative_entropy_on_stdSimplex n (softmax_point (fun _ : Fin n ↦ 0)) < ⊤ by
+        rw [negative_entropy_on_stdSimplex_of_mem (n := n)
+          (softmax_point_mem_stdSimplex (fun _ ↦ 0))]
+        exact EReal.coe_lt_top _)
 
 /-- In nonzero dimension, the simplex image of the finite Fenchel objective has its greatest
 value at the softmax point. -/
@@ -862,5 +883,214 @@ theorem negative_entropy_on_stdSimplex_is_one_strongly_convex_l2 :
               a * b * ((1 : ℝ) / 2 * ‖x - y‖ ^ (2 : ℕ)) := by
       linarith
     simpa [smul_eq_mul] using hfinal
+
+end
+
+section
+
+variable {n : ℕ}
+
+/-- The scalar negative-entropy integrand `t ↦ t log t` on `[0, ∞)`, extended by `∞` on the
+negative ray. -/
+def negative_entropy_scalar : ℝ → EReal :=
+  fun t ↦ if 0 ≤ t then ((t * Real.log t : ℝ) : EReal) else ⊤
+
+/-- On the nonnegative ray, `negative_entropy_scalar` is the finite value `t log t`. -/
+@[simp] theorem negative_entropy_scalar_of_nonneg {t : ℝ} (ht : 0 ≤ t) :
+    negative_entropy_scalar t = ((t * Real.log t : ℝ) : EReal) := by
+  simp [negative_entropy_scalar, ht]
+
+/-- On the negative ray, `negative_entropy_scalar` takes the value `∞`. -/
+@[simp] theorem negative_entropy_scalar_of_neg {t : ℝ} (ht : t < 0) :
+    negative_entropy_scalar t = ⊤ := by
+  simp [negative_entropy_scalar, not_le_of_gt ht]
+
+/-- The sum of scalar negative entropies over Euclidean coordinates, extended by `∞`
+outside the nonnegative orthant. -/
+def negative_entropy_function (n : ℕ) : EuclideanSpace ℝ (Fin n) → EReal :=
+  fun x ↦ ∑ i : Fin n, negative_entropy_scalar (x i)
+
+/-- Evaluating `negative_entropy_function n` at `x` sums the scalar negative-entropy integrand over
+the coordinates. -/
+@[simp] theorem negative_entropy_function_apply (x : (EuclideanSpace ℝ (Fin n))) :
+    negative_entropy_function n x = ∑ i, negative_entropy_scalar (x i) :=
+  rfl
+
+/-- Scalar negative entropy never takes the value `-∞` and is finite at `1`. -/
+@[instance] lemma negativeEntropyScalar_isProper : IsProperExtendedRealFunction negative_entropy_scalar := by
+  refine ⟨?_, ?_⟩
+  · -- The scalar integrand only takes finite real values or `∞`, never `-∞`.
+    intro t
+    by_cases ht : 0 ≤ t
+    · rw [negative_entropy_scalar_of_nonneg ht]
+      simpa using (EReal.coe_ne_bot (t * Real.log t))
+    · rw [negative_entropy_scalar_of_neg (lt_of_not_ge ht)]
+      simp
+  · -- The point `t = 1` lies in the effective domain and gives a finite value.
+    refine ⟨1, ?_⟩
+    rw [mem_effective_domain, negative_entropy_scalar_of_nonneg]
+    · simp
+    · norm_num
+
+/-- The scalar entropy Fenchel objective is bounded above by `exp (s - 1)`
+on the nonnegative ray. -/
+lemma negativeEntropyObjective_le_expShift {s t : ℝ} (ht : 0 ≤ t) :
+    s * t - t * Real.log t ≤ Real.exp (s - 1) := by
+  by_cases hzero : t = 0
+  · -- At the boundary point `t = 0`, the objective is `0`, so positivity of the exponential
+    -- closes the estimate.
+    subst hzero
+    simpa using le_of_lt (Real.exp_pos (s - 1))
+  · -- For `t > 0`, apply `log u ≤ u - 1` to `u = exp (s - 1) / t`.
+    have ht_pos : 0 < t := lt_of_le_of_ne ht (by simpa [eq_comm] using hzero)
+    have hquot_pos : 0 < Real.exp (s - 1) / t := by
+      exact div_pos (Real.exp_pos (s - 1)) ht_pos
+    have hlog := Real.log_le_sub_one_of_pos hquot_pos
+    have hmul : t * Real.log (Real.exp (s - 1) / t) ≤ t * (Real.exp (s - 1) / t - 1) := by
+      simpa [mul_comm, mul_left_comm, mul_assoc] using mul_le_mul_of_nonneg_right hlog ht
+    have hlog_div : Real.log (Real.exp (s - 1) / t) = (s - 1) - Real.log t := by
+      rw [Real.log_div (Real.exp_ne_zero (s - 1)) hzero, Real.log_exp]
+    have hbound : t * ((s - 1) - Real.log t) ≤ Real.exp (s - 1) - t := by
+      calc
+        t * ((s - 1) - Real.log t) = t * Real.log (Real.exp (s - 1) / t) := by
+          rw [hlog_div]
+        _ ≤ t * (Real.exp (s - 1) / t - 1) := hmul
+        _ = Real.exp (s - 1) - t := by
+          calc
+            t * (Real.exp (s - 1) / t - 1) = t * (Real.exp (s - 1) / t) - t := by ring
+            _ = Real.exp (s - 1) - t := by rw [mul_div_cancel₀ _ hzero]
+    have hadd : t * ((s - 1) - Real.log t) + t ≤ Real.exp (s - 1) - t + t := by
+      simpa [add_comm, add_left_comm, add_assoc] using add_le_add_right hbound t
+    calc
+      s * t - t * Real.log t = t * ((s - 1) - Real.log t) + t := by ring
+      _ ≤ Real.exp (s - 1) - t + t := hadd
+      _ = Real.exp (s - 1) := by ring
+
+/-- The scalar entropy Fenchel objective attains `exp (s - 1)` at `t = exp (s - 1)`. -/
+lemma negativeEntropyObjective_eq_expShift_atExp (s : ℝ) :
+    s * Real.exp (s - 1) - Real.exp (s - 1) * Real.log (Real.exp (s - 1)) =
+      Real.exp (s - 1) := by
+  -- Evaluate the objective at the candidate optimizer and simplify with `log (exp z) = z`.
+  rw [Real.log_exp]
+  ring
+
+/-- The extended-real scalar entropy Fenchel objective has greatest value `exp (s - 1)`. -/
+lemma negativeEntropyScalarObjectiveEReal_isGreatest (s : ℝ) :
+    IsGreatest
+      (Set.range
+        (fun t : ℝ ↦ ((((InnerProductSpace.toDualMap ℝ ℝ) s) t : ℝ) : EReal) -
+          negative_entropy_scalar t))
+      (((Real.exp (s - 1) : ℝ) : EReal)) := by
+  refine ⟨?_, ?_⟩
+  · -- The exponential point realizes the equality case from the scalar evaluation helper.
+    refine ⟨Real.exp (s - 1), ?_⟩
+    change
+      ((((InnerProductSpace.toDualMap ℝ ℝ) s) (Real.exp (s - 1)) : ℝ) : EReal) -
+        negative_entropy_scalar (Real.exp (s - 1)) =
+          ((Real.exp (s - 1) : ℝ) : EReal)
+    have hexp_nonneg : 0 ≤ Real.exp (s - 1) := le_of_lt (Real.exp_pos (s - 1))
+    rw [negative_entropy_scalar_of_nonneg hexp_nonneg]
+    rw [InnerProductSpace.toDualMap_apply_apply, Real.inner_apply, ← EReal.coe_sub]
+    exact congrArg (fun t : ℝ ↦ (t : EReal))
+      (negativeEntropyObjective_eq_expShift_atExp s)
+  · -- Negative inputs give `⊥`, and nonnegative inputs are controlled by the real inequality.
+    intro z hz
+    rcases hz with ⟨t, rfl⟩
+    change ((((InnerProductSpace.toDualMap ℝ ℝ) s) t : ℝ) : EReal) - negative_entropy_scalar t ≤
+      ((Real.exp (s - 1) : ℝ) : EReal)
+    by_cases ht : 0 ≤ t
+    · rw [negative_entropy_scalar_of_nonneg ht]
+      rw [InnerProductSpace.toDualMap_apply_apply, Real.inner_apply, ← EReal.coe_sub]
+      exact_mod_cast negativeEntropyObjective_le_expShift (s := s) ht
+    · rw [negative_entropy_scalar_of_neg (lt_of_not_ge ht), EReal.sub_top]
+      simp
+
+/-- The primal Fenchel conjugate of scalar negative entropy is `s ↦ exp (s - 1)`. -/
+theorem negative_entropy_scalar_conjugate_eq (s : ℝ) :
+    (conjugate_function_primal negative_entropy_scalar) s = ((Real.exp (s - 1) : ℝ) : EReal) := by
+  -- Rewrite the primal conjugate as the `EReal` supremum of the scalar Fenchel objective.
+  rw [conjugate_function_primal_apply, conjugate_function_apply]
+  -- The scalar optimization helper identifies that supremum with its greatest value.
+  exact (negativeEntropyScalarObjectiveEReal_isGreatest s).csSup_eq
+
+/-- The primal Fenchel conjugate of coordinatewise negative entropy on Euclidean space
+is the sum of the scalar conjugates. -/
+theorem negative_entropy_function_conjugate_eq_sum_scalar_conjugates
+    (y : (EuclideanSpace ℝ (Fin n))) :
+    (conjugate_function_primal (negative_entropy_function n)) y = ∑ i, (conjugate_function_primal negative_entropy_scalar) (y i) :=
+  by
+  rw [conjugate_function_primal_apply]
+  -- Package the Euclidean pairing as a coordinate dual on `EuclideanSpace ℝ (Fin n)`.
+  let coordinateDual : Module.Dual ℝ (EuclideanSpace ℝ (Fin n)) :=
+    { toFun := fun x ↦ dotProduct y.ofLp x.ofLp
+      map_add' := by
+        intro x z
+        simp [dotProduct_add]
+      map_smul' := by
+        intro a x
+        simp [dotProduct_smul] }
+  have hdual : ((InnerProductSpace.toDualMap ℝ (EuclideanSpace ℝ (Fin n))) y : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) = coordinateDual := by
+    ext x
+    suffices hinner : inner ℝ y x = y.ofLp ⬝ᵥ x.ofLp by
+      simpa [coordinateDual, InnerProductSpace.toDualMap_apply_apply] using hinner
+    calc
+      inner ℝ y x = x.ofLp ⬝ᵥ y.ofLp := by
+        simpa using (EuclideanSpace.inner_eq_star_dotProduct (x := y) (y := x))
+      _ = y.ofLp ⬝ᵥ x.ofLp := dotProduct_comm _ _
+  rw [hdual]
+  have hcoord :
+      conjugate_function (negative_entropy_function n) coordinateDual =
+        conjugate_function (fun x : Fin n → ℝ ↦ ∑ i, negative_entropy_scalar (x i))
+          (dotProductEquiv ℝ (Fin n) y.ofLp) := by
+    -- Unfold both conjugates and transport the attainable-value range through `ofLp`/`toLp`.
+    rw [conjugate_function_apply, conjugate_function_apply]
+    let primalObj : (EuclideanSpace ℝ (Fin n)) → EReal :=
+      fun x ↦ (coordinateDual x : EReal) - negative_entropy_function n x
+    let coordObj : (Fin n → ℝ) → EReal :=
+      fun x ↦ (((dotProductEquiv ℝ (Fin n) y.ofLp) x : ℝ) : EReal) -
+        ∑ i, negative_entropy_scalar (x i)
+    have hprimal_coord : ∀ x : (EuclideanSpace ℝ (Fin n)), primalObj x = coordObj x.ofLp := by
+      intro x
+      simp [primalObj, coordObj, coordinateDual, negative_entropy_function, dotProductEquiv]
+    have hcoord_primal : ∀ x : Fin n → ℝ, primalObj (WithLp.toLp 2 x) = coordObj x := by
+      intro x
+      simpa [WithLp.ofLp_toLp] using hprimal_coord (WithLp.toLp 2 x)
+    have hrange : Set.range primalObj = Set.range coordObj := by
+      ext r
+      constructor
+      · rintro ⟨x, rfl⟩
+        exact ⟨x.ofLp, hprimal_coord x⟩
+      · rintro ⟨x, rfl⟩
+        exact ⟨WithLp.toLp 2 x, hcoord_primal x⟩
+    rw [hrange]
+  have hsep :=
+    conjugate_function_separable_sum_eq_sum_conjugate_function
+      (f := fun _ : Fin n ↦ negative_entropy_scalar)
+      (h_proper := fun _ : Fin n ↦ negativeEntropyScalar_isProper)
+      (y := fun i : Fin n ↦ LinearMap.toSpanSingleton ℝ ℝ (y i))
+  rw [lsum_toSpanSingleton_eq_dotProductEquiv] at hsep
+  -- The coordinate-side separable-sum theorem now applies directly.
+  calc
+    conjugate_function (negative_entropy_function n) coordinateDual
+        = conjugate_function (fun x : Fin n → ℝ ↦ ∑ i, negative_entropy_scalar (x i))
+            (dotProductEquiv ℝ (Fin n) y.ofLp) := hcoord
+    _ =
+        ∑ i, conjugate_function negative_entropy_scalar
+          (LinearMap.toSpanSingleton ℝ ℝ (y i)) := hsep
+    _ = ∑ i, (conjugate_function_primal negative_entropy_scalar) (y i) := by
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      rw [conjugate_function_primal_apply]
+      congr 1
+
+/-- The primal Fenchel conjugate of coordinatewise negative entropy on Euclidean space
+is the sum of `exp (y i - 1)` over the coordinates. -/
+theorem negative_entropy_function_conjugate_eq_sum_exp
+    (y : (EuclideanSpace ℝ (Fin n))) :
+    (conjugate_function_primal (negative_entropy_function n)) y = ∑ i, ((Real.exp (y i - 1) : ℝ) : EReal) := by
+  -- Replace each scalar conjugate term by the scalar exponential formula.
+  rw [negative_entropy_function_conjugate_eq_sum_scalar_conjugates]
+  -- The remaining finite sum simplifies coordinatewise by the scalar conjugate theorem.
+  simp [negative_entropy_scalar_conjugate_eq]
 
 end

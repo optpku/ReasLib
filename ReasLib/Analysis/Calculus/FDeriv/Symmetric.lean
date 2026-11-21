@@ -1,0 +1,30 @@
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+public section
+
+open Filter
+open scoped Topology
+
+universe u v
+
+variable {H : Type u} {K : Type v}
+variable [NormedAddCommGroup H] [NormedSpace ℝ H]
+variable [NormedAddCommGroup K] [NormedSpace ℝ K]
+
+/-- If `DT` gives the Fréchet derivative of `T` throughout an open neighborhood `U` of `x`,
+and `DT` has Fréchet derivative `D2T` at `x`, then the bilinear second Fréchet derivative
+`(y, z) ↦ D2T y z` is symmetric. -/
+theorem second_derivative_symmetric_of_isOpen
+    {T : H → K} {DT : H → H →L[ℝ] K} {D2T : H →L[ℝ] H →L[ℝ] K}
+    {U : Set H} {x : H}
+    (hU : IsOpen U) (hx : x ∈ U)
+    (hT : ∀ y ∈ U, HasFDerivAt T (DT y) y)
+    (hDT : HasFDerivAt DT D2T x) :
+    ∀ y z : H, D2T y z = D2T z y := by
+  have hT_eventually : ∀ᶠ y in 𝓝 x, HasFDerivAt T (DT y) y := by
+    filter_upwards [hU.mem_nhds hx] with y hy
+    exact hT y hy
+  intro y z
+  exact second_derivative_symmetric_of_eventually_of_real hT_eventually hDT y z

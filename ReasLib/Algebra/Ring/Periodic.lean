@@ -1,0 +1,31 @@
+module
+
+public import Mathlib.Algebra.Ring.Periodic
+public import Mathlib.Data.Int.ModEq
+
+public section
+
+universe u
+
+namespace Function
+
+variable {α : Type u}
+
+/-- An integer-periodic sequence takes equal values on congruent indices modulo its period. -/
+theorem Periodic.eq_of_int_modEq {n : ℕ} {t : ℤ → α} (h : Periodic t (n : ℤ))
+    {i j : ℤ} (hij : i ≡ j [ZMOD n]) : t i = t j := by
+  -- Rewrite the congruence as an integer shift by a multiple of the period.
+  rcases Int.modEq_iff_add_fac.mp hij with ⟨m, rfl⟩
+  -- Periodicity along integer multiples reduces the shifted value back to `t i`.
+  simpa [mul_comm] using (h.int_mul m i).symm
+
+/-- A sequence whose values agree on every congruence class modulo `n` is `n`-periodic. -/
+theorem periodic_of_int_modEq {n : ℕ} {t : ℤ → α}
+    (h : ∀ i j, i ≡ j [ZMOD n] → t i = t j) : Periodic t (n : ℤ) := by
+  intro i
+  -- One period shift preserves the residue class modulo `n`.
+  have hshift : i + n ≡ i [ZMOD n] := by
+    exact Int.add_modEq_right (a := i) (n := (n : ℤ))
+  exact h (i + n) i hshift
+
+end Function

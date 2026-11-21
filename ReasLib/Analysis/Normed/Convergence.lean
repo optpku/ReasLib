@@ -7,6 +7,8 @@ Authors: Chenyi Li
 module
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Topology.MetricSpace.Antilipschitz
+import Mathlib.Analysis.Real.Sqrt
+import ReasLib.Analysis.Series.Dissipation
 import Mathlib.Tactic
 public section
 noncomputable section
@@ -53,3 +55,19 @@ theorem AntilipschitzWith.tendsto_of_dist_div_norm_tendsto_zero
       apply div_le_div_of_nonneg_right _ (norm_nonneg _)
       simpa only [dist_eq_norm] using hf.le_mul_dist (u a) v
     _ = (C:ℝ)*(dist (f (u a)) (f v)/‖u a‖) := by ring
+
+/-- A vector whose norm square tends to zero tends to zero. -/
+public theorem ADMM.ConvergenceProof.tendsto_zero_of_norm_sq {E : Type*} [SeminormedAddCommGroup E]
+    {x : ℕ → E} (h : Tendsto (fun k ↦ ‖x k‖ ^ 2) atTop (nhds 0)) :
+    Tendsto x atTop (nhds 0) := by
+  apply tendsto_zero_iff_norm_tendsto_zero.2
+  simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using h.sqrt
+
+/-- If a storage sequence tends to zero and dominates a fixed positive multiple of
+the squared norm, the underlying vector sequence tends to zero. -/
+public theorem Real.tendsto_zero_of_mul_norm_sq_le_storage {E : Type*} [SeminormedAddCommGroup E]
+    {U : ℕ → ℝ} {x : ℕ → E} {ζ : ℝ} (hζ : 0 < ζ)
+    (hlower : ∀ k, ζ * ‖x k‖ ^ 2 ≤ U k)
+    (hU : Tendsto U atTop (nhds 0)) : Tendsto x atTop (nhds 0) := by
+  apply ADMM.ConvergenceProof.tendsto_zero_of_norm_sq
+  exact ADMM.ConvergenceProof.storage_coercive_tendsto_zero hζ (fun k ↦ sq_nonneg _) hlower hU

@@ -1,0 +1,92 @@
+module
+
+public import Mathlib.Topology.Sion
+
+public section
+
+universe u v
+
+namespace Sion
+
+variable {X : Type u} {U : Type v}
+
+variable [TopologicalSpace X] [AddCommGroup X] [Module ℝ X]
+  [IsTopologicalAddGroup X] [ContinuousSMul ℝ X]
+variable [TopologicalSpace U] [AddCommGroup U] [Module ℝ U]
+  [IsTopologicalAddGroup U] [ContinuousSMul ℝ U]
+
+/-- For a jointly continuous real payoff `Ψ` on a product of nonempty compact sets `P` and `S`,
+convex in the first variable and concave in the second, the infimum over `P` of the slice
+suprema over `S` equals the supremum over `S` of the slice infima over `P`. -/
+theorem minimax_of_continuousOn
+    {P : Set X} {S : Set U} (hP_nonempty : P.Nonempty) (hS_nonempty : S.Nonempty)
+    (hP_compact : IsCompact P) (hS_compact : IsCompact S)
+    {Ψ : X → U → ℝ}
+    (hΨ_cont : ContinuousOn (fun z : X × U ↦ Ψ z.1 z.2) (Set.prod P S))
+    (hΨ_convex : ∀ u ∈ S, ConvexOn ℝ P (fun x ↦ Ψ x u))
+    (hΨ_concave : ∀ x ∈ P, ConcaveOn ℝ S (fun u ↦ Ψ x u)) :
+    sInf ((fun x ↦ sSup ((fun u ↦ Ψ x u) '' S)) '' P) =
+      sSup ((fun u ↦ sInf ((fun x ↦ Ψ x u) '' P)) '' S) := by
+  let u0 : U := hS_nonempty.choose
+  have hu0 : u0 ∈ S := hS_nonempty.choose_spec
+  let x0 : X := hP_nonempty.choose
+  have hx0 : x0 ∈ P := hP_nonempty.choose_spec
+  have hP_convex : Convex ℝ P := (hΨ_convex u0 hu0).1
+  have hS_convex : Convex ℝ S := (hΨ_concave x0 hx0).1
+  have hcont_x : ∀ u ∈ S, ContinuousOn (fun x ↦ Ψ x u) P := by
+    intro u hu
+    simpa only [Function.comp_def] using
+      hΨ_cont.comp
+        (show ContinuousOn (fun x : X ↦ (x, u)) P from continuousOn_id.prodMk continuousOn_const)
+        (show Set.MapsTo (fun x : X ↦ (x, u)) P (Set.prod P S) from
+          fun x hx ↦ ⟨hx, hu⟩)
+  have hcont_u : ∀ x ∈ P, ContinuousOn (fun u ↦ Ψ x u) S := by
+    intro x hx
+    simpa only [Function.comp_def] using
+      hΨ_cont.comp
+        (show ContinuousOn (fun u : U ↦ (x, u)) S from continuousOn_const.prodMk continuousOn_id)
+        (show Set.MapsTo (fun u : U ↦ (x, u)) S (Set.prod P S) from
+          fun u hu ↦ ⟨hx, hu⟩)
+  obtain ⟨xStar, hxStar, uStar, huStar, hsaddle⟩ :=
+    Sion.exists_isSaddlePointOn
+      hP_nonempty hP_convex hP_compact
+      (fun u hu ↦ (hcont_x u hu).lowerSemicontinuousOn)
+      (fun u hu ↦ (hΨ_convex u hu).quasiconvexOn)
+      hS_convex hS_nonempty hS_compact
+      (fun x hx ↦ (hcont_u x hx).upperSemicontinuousOn)
+      (fun x hx ↦ (hΨ_concave x hx).quasiconcaveOn)
+  have hupper_xStar : sSup ((fun u ↦ Ψ xStar u) '' S) = Ψ xStar uStar := by
+    exact (show IsGreatest ((fun u ↦ Ψ xStar u) '' S) (Ψ xStar uStar) from by
+      refine ⟨⟨uStar, huStar, rfl⟩, ?_⟩
+      intro z hz
+      rcases hz with ⟨u, hu, rfl⟩
+      exact hsaddle xStar hxStar u hu).csSup_eq
+  have hlower_uStar : sInf ((fun x ↦ Ψ x uStar) '' P) = Ψ xStar uStar := by
+    exact (show IsLeast ((fun x ↦ Ψ x uStar) '' P) (Ψ xStar uStar) from by
+      refine ⟨⟨xStar, hxStar, rfl⟩, ?_⟩
+      intro z hz
+      rcases hz with ⟨x, hx, rfl⟩
+      exact hsaddle x hx uStar huStar).csInf_eq
+  have hupper_least :
+      IsLeast ((fun x ↦ sSup ((fun u ↦ Ψ x u) '' S)) '' P) (Ψ xStar uStar) := by
+    refine ⟨⟨xStar, hxStar, hupper_xStar⟩, ?_⟩
+    intro z hz
+    rcases hz with ⟨x, hx, rfl⟩
+    have hmem : Ψ x uStar ∈ (fun u ↦ Ψ x u) '' S := ⟨uStar, huStar, rfl⟩
+    have hbdd : BddAbove ((fun u ↦ Ψ x u) '' S) :=
+      (hS_compact.image_of_continuousOn (hcont_u x hx)).bddAbove
+    exact le_trans (hsaddle x hx uStar huStar) (le_csSup hbdd hmem)
+  have hlower_greatest :
+      IsGreatest ((fun u ↦ sInf ((fun x ↦ Ψ x u) '' P)) '' S) (Ψ xStar uStar) := by
+    refine ⟨⟨uStar, huStar, hlower_uStar⟩, ?_⟩
+    intro z hz
+    rcases hz with ⟨u, hu, rfl⟩
+    have hmem : Ψ xStar u ∈ (fun x ↦ Ψ x u) '' P := ⟨xStar, hxStar, rfl⟩
+    have hbdd : BddBelow ((fun x ↦ Ψ x u) '' P) :=
+      (hP_compact.image_of_continuousOn (hcont_x u hu)).bddBelow
+    exact le_trans (csInf_le hbdd hmem) (hsaddle xStar hxStar u hu)
+  calc
+    sInf ((fun x ↦ sSup ((fun u ↦ Ψ x u) '' S)) '' P) = Ψ xStar uStar := hupper_least.csInf_eq
+    _ = sSup ((fun u ↦ sInf ((fun x ↦ Ψ x u) '' P)) '' S) := hlower_greatest.csSup_eq.symm
+
+end Sion

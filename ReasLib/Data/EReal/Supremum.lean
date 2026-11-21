@@ -1,6 +1,11 @@
 module
 
 public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Set.NAry
+public import ReasLib.Data.Real.Positive
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Order.Monotone
 
 @[expose] public section
 
@@ -20,6 +25,28 @@ lemma EReal.iSup_add_eq_iSup_prod {α β : Type*} (u : α → EReal) (v : β →
     refine iSup_le ?_
     intro p
     exact add_le_add (le_iSup u p.1) (le_iSup v p.2)
+
+/-- The supremum of all pairwise sums from two sets of extended reals is the sum of their
+individual suprema, including when either set is empty. -/
+lemma EReal.sSup_image2_add (A B : Set EReal) :
+    sSup (Set.image2 (· + ·) A B) = sSup A + sSup B := by
+  have hRange :
+      Set.range (fun p : A × B ↦ (p.1 : EReal) + (p.2 : EReal)) =
+        Set.image2 (· + ·) A B := by
+    ext z
+    constructor
+    · rintro ⟨⟨a, b⟩, rfl⟩
+      exact Set.mem_image2.mpr ⟨a, a.property, b, b.property, rfl⟩
+    · intro hz
+      rcases Set.mem_image2.mp hz with ⟨a, ha, b, hb, rfl⟩
+      exact ⟨(⟨a, ha⟩, ⟨b, hb⟩), rfl⟩
+  rw [sSup_eq_iSup' A, sSup_eq_iSup' B, EReal.iSup_add_eq_iSup_prod, ← sSup_range, hRange]
+
+/-- The sum of two indexed suprema in `EReal` is the supremum over the product
+index of the pointwise sums. -/
+lemma ereal_iSup_add_eq_iSup_prod {α β : Type*} (u : α → EReal) (v : β → EReal) :
+    (⨆ a, u a) + ⨆ b, v b = ⨆ p : α × β, u p.1 + v p.2 :=
+  EReal.iSup_add_eq_iSup_prod u v
 
 /-- Adding a finite real constant commutes with taking an indexed supremum in `EReal`. -/
 lemma iSup_addRightEReal {ι : Sort*} (K : ℝ) (h : ι → EReal) :
@@ -41,3 +68,81 @@ lemma iSup_addRightEReal {ι : Sort*} (K : ℝ) (h : ι → EReal) :
       rw [← e.map_iSup]
     _ = (⨆ i, h i) + K := by
       rfl
+
+/-- Negating a set of extended-real values turns its infimum into the negated supremum. -/
+lemma ereal_sInf_neg (s : Set EReal) :
+    sInf (-s) = -sSup s := by
+  -- Compare both sides by translating lower and upper bounds through negation.
+  refine le_antisymm ?_ ?_
+  · have hsSup : sSup s ≤ -sInf (-s) := by
+      refine sSup_le fun x hx ↦ ?_
+      have hsInf : sInf (-s) ≤ -x := by
+        exact sInf_le (by simpa [Set.mem_neg] using hx : -x ∈ -s)
+      exact EReal.le_neg.mp hsInf
+    exact EReal.le_neg.mpr hsSup
+  · refine le_sInf fun z hz ↦ ?_
+    exact EReal.neg_le.mpr (le_sSup (by simpa [Set.mem_neg] using hz : -z ∈ s))
+
+/-- Multiplication by a strictly positive real scalar preserves the supremum of an arbitrary
+`EReal`-valued range, including an empty range. -/
+lemma erealPosMul_sSup_range {ι : Sort*} (α : ℝ) (hα : 0 < α) (φ : ι → EReal) :
+    sSup (Set.range fun i ↦ (α : EReal) * φ i) = (α : EReal) * sSup (Set.range φ) := by
+  have hαE : (0 : EReal) < (α : EReal) := by
+    exact_mod_cast hα
+  have hRange :
+      Set.range (fun i ↦ (α : EReal) * φ i) =
+        (fun x : EReal ↦ (α : EReal) * x) '' Set.range φ := by
+    -- Identify the scaled range with the image under multiplication by the positive scalar.
+    ext z
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact ⟨φ i, ⟨i, rfl⟩, rfl⟩
+    · rintro ⟨w, ⟨i, rfl⟩, rfl⟩
+      exact ⟨i, rfl⟩
+  have hMon : Monotone (fun x : EReal ↦ (α : EReal) * x) := by
+    intro a b hab
+    exact mul_le_mul_of_nonneg_left hab hαE.le
+  have hBot : (fun x : EReal ↦ (α : EReal) * x) ⊥ = ⊥ := by
+    simpa using EReal.coe_mul_bot_of_pos hα
+  have hCont :
+      ContinuousAt (fun x : EReal ↦ (α : EReal) * x) (sSup (Set.range φ)) := by
+    simpa using!
+      (EReal.Tendsto.const_mul (a := (α : EReal)) (b := sSup (Set.range φ))
+        continuousAt_id.tendsto
+        (Or.inl (EReal.coe_ne_bot α)) (Or.inl (EReal.coe_ne_top α)))
+  -- Transport the supremum across the order isomorphism once and reuse the resulting formula.
+  calc
+    sSup (Set.range fun i ↦ (α : EReal) * φ i)
+        = sSup ((fun x : EReal ↦ (α : EReal) * x) '' Set.range φ) := by
+            rw [hRange]
+    _ = (α : EReal) * sSup (Set.range φ) := by
+          symm
+          exact hMon.map_sSup_of_continuousAt (s := Set.range φ) hCont hBot
+
+/-! Positive finite scalar multiplication distributes over subtraction in `EReal`. -/
+lemma erealPosMul_sub (α : ℝ) (hα : 0 < α) (a b : EReal) :
+    (α : EReal) * (a - b) = (α : EReal) * a - (α : EReal) * b := by
+  have hαE : (0 : EReal) ≤ (α : EReal) := by
+    exact_mod_cast hα.le
+  rw [sub_eq_add_neg, EReal.left_distrib_of_nonneg_of_ne_top hαE (EReal.coe_ne_top α), mul_neg,
+    sub_eq_add_neg]
+
+
+/-- Multiplication by a positive finite scalar commutes with the infimum of any indexed
+family of extended-real values, including an empty family. -/
+lemma smul_iInf_eq_iInf_smul_of_posreal {ι : Sort*} (g : ι → EReal) (lam : PosReal) :
+    ((lam : EReal) * (⨅ i, g i)) = ⨅ i, (lam : EReal) * g i := by
+  have hlam_pos : 0 < (lam : EReal) := by
+    exact_mod_cast PosReal.coe_pos lam
+  have hlam_nonneg : 0 ≤ (lam : EReal) := le_of_lt hlam_pos
+  have hlam_ne_top : (lam : EReal) ≠ ⊤ := EReal.coe_ne_top (lam : ℝ)
+  refine le_antisymm ?_ ?_
+  · -- Every pointwise lower bound remains a lower bound after scaling by `λ`.
+    refine le_iInf fun i ↦ ?_
+    exact mul_le_mul_of_nonneg_left (iInf_le g i) hlam_nonneg
+  · -- Divide the scaled infimum back by `λ` to recover a lower bound for the original family.
+    have hdiv : (⨅ i, (lam : EReal) * g i) / (lam : EReal) ≤ ⨅ i, g i := by
+      refine le_iInf fun i ↦ ?_
+      rw [EReal.div_le_iff_le_mul hlam_pos hlam_ne_top]
+      exact iInf_le (fun j ↦ (lam : EReal) * g j) i
+    exact (EReal.div_le_iff_le_mul hlam_pos hlam_ne_top).1 hdiv

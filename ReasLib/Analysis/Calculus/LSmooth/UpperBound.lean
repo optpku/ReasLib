@@ -58,3 +58,59 @@ theorem is_l_smooth_on.upper_bound
     (by simp [B]) (HasDerivAt.continuousOn (fun t _ ↦ hB t))
     (fun t _ ↦ (hB t).hasDerivWithinAt) hg' (by norm_num)
   simpa [g, B, g', K, l, div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using he
+
+section
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- On a convex subset `D` of a real normed space, `L`-smoothness gives a quadratic
+upper model between any two points of `D`, with the Fréchet derivative as its linear term. -/
+theorem is_l_smooth_on_fderiv_descent {L : NNReal} {D : Set E} {f : E → ℝ}
+    (hD : Convex ℝ D) (hf : is_l_smooth_on f D L)
+    {x y : E} (hx : x ∈ D) (hy : y ∈ D) :
+    f y ≤
+      f x + fderiv ℝ f x (y - x) + ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) :=
+  hf.upper_bound hD hx hy
+
+/-- On the whole space, `L`-smoothness gives an unrestricted quadratic upper model
+with the Fréchet derivative as its linear term. -/
+theorem is_l_smooth_on_univ_fderiv_descent {L : NNReal} {f : E → ℝ}
+    (hf : is_l_smooth_on f Set.univ L) (x y : E) :
+    f y ≤
+      f x + fderiv ℝ f x (y - x) + ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) :=
+  hf.upper_bound convex_univ (by simp) (by simp)
+
+end
+
+section
+
+universe u
+
+open scoped Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- If `D` is convex and `f` is `L`-smooth on `D` in a real Hilbert space, then
+`f y ≤ f x + ⟪∇ f x, y - x⟫ + (L / 2) * ‖x - y‖²` for all `x, y ∈ D`.
+The gradient is the ambient gradient, using differentiability at each point of `D`. -/
+theorem is_l_smooth_on_descent_lemma {L : NNReal} {D : Set E} {f : E → ℝ}
+    (hD : Convex ℝ D) (hf : is_l_smooth_on f D L)
+    {x y : E} (hx : x ∈ D) (hy : y ∈ D) :
+    f y ≤
+      f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ) := by
+  have hx_diff : DifferentiableAt ℝ f x := hf.1 x hx
+  have h := hf.upper_bound hD hx hy
+  rw [HasGradientAt.fderiv_apply hx_diff.hasGradientAt, norm_sub_rev] at h
+  exact h
+
+/-- On the whole real Hilbert space, `L`-smoothness gives a quadratic upper model
+with the ambient gradient field as its linear term. -/
+theorem is_l_smooth_on_univ_descent_lemma {L : NNReal} {f : E → ℝ}
+    (hf : is_l_smooth_on f Set.univ L) (x y : E) :
+    f y ≤
+      f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ) := by
+  simpa using is_l_smooth_on_descent_lemma convex_univ hf (by simp) (by simp)
+
+end

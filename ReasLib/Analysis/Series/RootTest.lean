@@ -156,4 +156,25 @@ lemma limsup_infinite_not_summable {b : ℕ → ℝ}
   intro hsum
   exact (summable_limsup_ne_top (b := b) hsum) (by simpa [h])
 
+
+/-- Converting a nonnegative root bound into a power bound. -/
+lemma rpow_inv_natCast_le_pow {a r : ℝ} {n : ℕ} (ha : 0 ≤ a) (hn : n ≠ 0)
+    (h : Real.rpow a (1 / (n : ℝ)) ≤ r) : a ≤ r ^ n := by
+  have hpow := Real.rpow_le_rpow (Real.rpow_nonneg ha _) h (by positivity : (0 : ℝ) ≤ (n : ℝ))
+  have hpow' : (Real.rpow a (1 / (n : ℝ))) ^ n ≤ r ^ n := by
+    simpa [Real.rpow_natCast] using hpow
+  calc
+    a = (Real.rpow a (1 / (n : ℝ))) ^ n := by
+      simpa [one_div] using (Real.rpow_inv_natCast_pow ha hn).symm
+    _ ≤ r ^ n := hpow'
+
+/-- A strict root lower bound gives a strict power lower bound. -/
+lemma rpow_inv_natCast_lt_pow {a r : ℝ} {n : ℕ} (ha : 0 ≤ a) (hr : 0 ≤ r) (hn : n ≠ 0)
+    (h : Real.rpow a (1 / (n : ℝ)) > r) : r ^ n < a := by
+  have hpow : r ^ n < (Real.rpow a (1 / (n : ℝ))) ^ n := by
+    exact pow_lt_pow_left₀ (by simpa [gt_iff_lt] using h) hr hn
+  calc
+    r ^ n < (Real.rpow a (1 / (n : ℝ))) ^ n := hpow
+    _ = a := by simpa [one_div] using (Real.rpow_inv_natCast_pow (x := a) (n := n) ha hn)
+
 end Real

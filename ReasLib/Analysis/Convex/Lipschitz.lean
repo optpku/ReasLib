@@ -73,4 +73,27 @@ theorem convex_function_exists_closedBall_lipschitz_bound_at_interior_point
       _ ≤ ((L : ℝ) + 1) * ‖x - x0‖ := by
         nlinarith [norm_nonneg (x - x0)]
 
+namespace ConvexFunction
+
+/-- A convex extended-real-valued function that excludes bottom on its effective domain is Lipschitz on every compact subset of the interior of that domain, with a strictly positive constant. -/
+theorem exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior
+    {f : E → EReal} (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥)
+    (hconvex : is_convex_function f) {X : Set E}
+    (hX_compact : IsCompact X) (hX_subset : X ⊆ interior (effective_domain f)) :
+    ∃ L : NNReal, 0 < L ∧ LipschitzOnWith L (fun x ↦ (f x).toReal) X := by
+  have hloc :
+      LocallyLipschitzOn (interior (effective_domain f)) (fun x ↦ (f x).toReal) :=
+    (convexOn_toReal_of_is_convex_function hconvex h_ne_bot).locallyLipschitzOn_interior
+  obtain ⟨L, hL⟩ :=
+    LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hX_compact (hloc.mono hX_subset)
+  have hLpos : (0 : NNReal) < L + 1 :=
+    lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_left zero_le)
+  refine ⟨L + 1, hLpos, hL.weaken ?_⟩
+  · exact le_add_of_nonneg_right zero_le_one
+
+end ConvexFunction
+
+notation "convex_function_exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior" =>
+  ConvexFunction.exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior
+
 end

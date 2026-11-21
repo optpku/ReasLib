@@ -24,3 +24,70 @@ theorem ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq (A : E →L[ℝ]
   ext u
   simp [InnerProductSpace.toDual_apply_apply,
     ContinuousLinearMap.adjoint_inner_left, mul_comm, mul_assoc]
+
+namespace ContinuousLinearMap
+
+open scoped Gradient
+
+variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+
+/-- The least-squares residual associated to a bounded operator `L` and a target vector `r`.
+It is the squared norm of the affine residual `y ↦ L y - r`. -/
+def leastSquaresResidual (L : H →L[ℝ] K) (r : K) : H → ℝ :=
+  fun y ↦ ‖L y - r‖ ^ 2
+
+/-- Evaluating the least-squares residual at `y` gives the squared norm of `L y - r`. -/
+@[simp] theorem leastSquaresResidual_apply (L : H →L[ℝ] K) (r : K) (y : H) :
+    L.leastSquaresResidual r y = ‖L y - r‖ ^ 2 := rfl
+
+/-- The squared least-squares residual of a bounded operator is twice continuously Fréchet
+differentiable. -/
+theorem contDiff_leastSquaresResidual (L : H →L[ℝ] K) (r : K) :
+    ContDiff ℝ 2 (L.leastSquaresResidual r) := by
+  have hResidual : ContDiff ℝ 2 (fun y : H ↦ L y - r) :=
+    L.contDiff.sub (contDiff_const (c := r))
+  exact (contDiff_norm_sq ℝ).comp hResidual
+
+variable [CompleteSpace H] [CompleteSpace K]
+
+/-- On complete real inner product spaces, the least-squares residual has gradient
+`2 • L.adjoint (L x - r)` at every point `x`. -/
+theorem hasGradientAt_leastSquaresResidual (L : H →L[ℝ] K) (r : K) (x : H) :
+    HasGradientAt (L.leastSquaresResidual r) ((2 : ℝ) • L.adjoint (L x - r)) x := by
+  unfold leastSquaresResidual
+  simpa only [one_mul, mul_one] using
+    L.hasGradientAt_const_mul_norm_sub_sq 1 r x
+
+/-- The Fréchet derivative of the least-squares residual is the continuous linear functional
+represented by the gradient vector `2 • L.adjoint (L x - r)`. -/
+theorem hasFDerivAt_leastSquaresResidual (L : H →L[ℝ] K) (r : K) (x : H) :
+    HasFDerivAt (L.leastSquaresResidual r)
+      (InnerProductSpace.toDual ℝ H ((2 : ℝ) • L.adjoint (L x - r))) x :=
+  hasGradientAt_iff_hasFDerivAt.mp (L.hasGradientAt_leastSquaresResidual r x)
+
+/-- The gradient of the least-squares residual is the affine map
+`x ↦ 2 • L.adjoint (L x - r)`. -/
+theorem gradient_leastSquaresResidual (L : H →L[ℝ] K) (r : K) :
+    ∇ (L.leastSquaresResidual r) = fun x ↦ (2 : ℝ) • L.adjoint (L x - r) := by
+  exact gradient_eq (L.hasGradientAt_leastSquaresResidual r)
+
+/-- The gradient of the least-squares residual has Fréchet derivative equal to the constant
+Hessian operator `2 • L.adjoint.comp L` at every point. -/
+theorem hasFDerivAt_gradient_leastSquaresResidual (L : H →L[ℝ] K) (r : K) (x : H) :
+    HasFDerivAt (∇ (L.leastSquaresResidual r)) ((2 : ℝ) • (L.adjoint.comp L)) x := by
+  rw [L.gradient_leastSquaresResidual r]
+  have hResidual : HasFDerivAt (fun y : H ↦ L y - r) L x :=
+    L.hasFDerivAt.sub_const r
+  have hAffine :
+      HasFDerivAt (fun y : H ↦ L.adjoint (L y - r)) (L.adjoint.comp L) x :=
+    L.adjoint.hasFDerivAt.comp x hResidual
+  exact hAffine.const_smul (2 : ℝ)
+
+/-- The Fréchet derivative of the least-squares gradient map is the constant Hessian operator
+`2 • L.adjoint.comp L`. -/
+theorem fderiv_gradient_leastSquaresResidual (L : H →L[ℝ] K) (r : K) (x : H) :
+    fderiv ℝ (∇ (L.leastSquaresResidual r)) x = (2 : ℝ) • (L.adjoint.comp L) :=
+  (L.hasFDerivAt_gradient_leastSquaresResidual r x).fderiv
+
+end ContinuousLinearMap

@@ -63,6 +63,17 @@ end MulAction
 
 namespace Subgroup
 
+/-- If a subgroup contains the stabilizer of `o`, it contains every group element
+that sends `o` to the same point as one of its members. -/
+theorem mem_of_stabilizer_le_of_smul_eq
+    {G : Type u} {X : Type v} [Group G] [MulAction G X]
+    {H : Subgroup G} {o : X} {h g : G}
+    (hstab : MulAction.stabilizer G o ≤ H) (hh : h ∈ H) (heq : h • o = g • o) :
+    g ∈ H := by
+  have hdiff : h⁻¹ * g ∈ MulAction.stabilizer G o := by
+    rw [MulAction.mem_stabilizer_iff, mul_smul, ← heq, inv_smul_smul]
+  simpa only [← mul_assoc, mul_inv_cancel, one_mul] using H.mul_mem hh (hstab hdiff)
+
 variable {H : Type u} {G : Type v} {X : Type w} {Y : Type z}
 variable [Group H] [Group G] [MulAction H X] [MulAction G Y]
 

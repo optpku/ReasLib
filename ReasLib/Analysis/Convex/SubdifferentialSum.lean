@@ -307,6 +307,28 @@ theorem subdifferential_add_eq_sum_subdifferential_of_mem_interiors
   · -- The easy inclusion is the weak sum rule from part (1).
     exact sum_subdifferential_subset_subdifferential_add f₁ f₂ x
 
+/-- If two proper convex extended-real-valued functions have a common point in the interiors
+of their effective domains, the subdifferential of their pointwise sum is the sum of their
+subdifferentials. -/
+theorem subdifferential_add_eq_sum_subdifferential_of_proper_convex
+    (f₁ f₂ : E → EReal) [IsProperExtendedRealFunction f₁] [IsProperExtendedRealFunction f₂] (x : E)
+    (hconvex₁ : is_convex_function f₁)
+    (hconvex₂ : is_convex_function f₂)
+    (hx₁ : x ∈ interior (effective_domain f₁))
+    (hx₂ : x ∈ interior (effective_domain f₂)) :
+    ∂ (f₁ + f₂)(x) = ∂ f₁(x) + ∂ f₂(x) := by
+  let h_ne_bot₁ : ∀ y, f₁ y ≠ ⊥ := IsProperExtendedRealFunction.ne_bot
+  let h_ne_bot₂ : ∀ y, f₂ y ≠ ⊥ := IsProperExtendedRealFunction.ne_bot
+  simpa [finite_domain_eq_effective_domain h_ne_bot₁,
+    finite_domain_eq_effective_domain h_ne_bot₂] using
+    subdifferential_add_eq_sum_subdifferential_of_mem_interiors f₁ f₂ x hconvex₁ hconvex₂
+      (by
+        simpa [finite_domain_eq_effective_domain h_ne_bot₁]
+          using hx₁)
+      (by
+        simpa [finite_domain_eq_effective_domain h_ne_bot₂]
+          using hx₂)
+
 section
 
 variable {ι : Type v} [Fintype ι]

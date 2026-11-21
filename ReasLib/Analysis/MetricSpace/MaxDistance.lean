@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.MetricSpace.DistanceToSets
 public import ReasLib.Set.Lattice
 public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Data.Finset.Lattice.Fold
@@ -87,5 +88,35 @@ theorem isMinOn_convex_feasibility_max_distance_iff_mem_iInter
     intro y
     rw [convex_feasibility_max_distance_eq_zero_of_mem_iInter S hx]
     exact convex_feasibility_max_distance_nonneg S y
+
+/-- The finite maximum of point-to-set distances equals their pointwise indexed supremum. -/
+theorem convex_feasibility_max_distance_eq_max_distance_to_sets (S : ι → Set α) :
+    convex_feasibility_max_distance S = max_distance_to_sets S := by
+  funext x
+  rw [convex_feasibility_max_distance_apply, max_distance_to_sets_eq_sup'_univ]
+
+/-- A nonempty total intersection gives optimal value zero for the maximum-distance objective. -/
+theorem sInf_range_convex_feasibility_max_distance_eq_zero
+    (S : ι → Set α) (hnonempty : (⋂ i, S i).Nonempty) :
+    sInf (Set.range (convex_feasibility_max_distance S)) = 0 := by
+  rcases hnonempty with ⟨x, hx⟩
+  have hzero_mem : 0 ∈ Set.range (convex_feasibility_max_distance S) := by
+    -- A feasible point from the total intersection realizes the value `0`.
+    exact ⟨x, convex_feasibility_max_distance_eq_zero_of_mem_iInter S hx⟩
+  have hbounded : BddBelow (Set.range (convex_feasibility_max_distance S)) := by
+    -- Nonnegativity of each distance term makes `0` a global lower bound for the range.
+    refine ⟨0, ?_⟩
+    intro y hy
+    rcases hy with ⟨z, rfl⟩
+    exact convex_feasibility_max_distance_nonneg S z
+  refine le_antisymm ?_ ?_
+  · -- The feasible witness places `0` inside the range, so the infimum is at most `0`.
+    exact csInf_le hbounded hzero_mem
+  · -- The lower bound `0` on the whole range pushes the infimum back above `0`.
+    refine le_csInf ?_ ?_
+    · exact ⟨0, hzero_mem⟩
+    · intro y hy
+      rcases hy with ⟨z, rfl⟩
+      exact convex_feasibility_max_distance_nonneg S z
 
 end

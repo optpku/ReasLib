@@ -46,6 +46,17 @@ theorem softmax_point_pos (y : Fin n → ℝ) (i : Fin n) :
     _ = 1 := by
       rw [mul_inv_cancel₀ hsum_pos.ne']
 
+/-- Every softmax coordinate is at most `1` in nonzero dimension. -/
+theorem softmax_point_le_one [NeZero n] (y : Fin n → ℝ) (i : Fin n) :
+    softmax_point y i ≤ 1 := by
+  -- Compare a single nonnegative softmax coordinate with the full simplex sum.
+  have hle_sum : softmax_point y i ≤ ∑ j, softmax_point y j := by
+    simpa using
+      (Finset.single_le_sum
+        (fun j _ ↦ le_of_lt (softmax_point_pos y j))
+        (by simp : i ∈ (Finset.univ : Finset (Fin n))))
+  simpa using hle_sum.trans_eq (sum_softmax_point y)
+
 /-- For `n ≠ 0`, the softmax point is a point of the standard simplex `stdSimplex ℝ (Fin n)`. -/
 theorem softmax_point_mem_stdSimplex [NeZero n] (y : Fin n → ℝ) :
     softmax_point y ∈ stdSimplex ℝ (Fin n) := by

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Data.EReal.Basic
@@ -11,7 +12,11 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.Cone
+public import ReasLib.Analysis.Convex.PolarCone
+public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Topology.Semicontinuity.EReal
+import ReasLib.Data.EReal.Supremum
 
 /-!
 # Support function
@@ -45,6 +50,34 @@ pairings `y x` over `x ∈ C`. -/
 lemma support_function_apply (C : Set E) (y : Module.Dual ℝ E) :
     support_function C y = sSup ((fun x : E ↦ (y x : EReal)) '' C) :=
   rfl
+
+/-- Every point of a set gives a lower bound on its support function. -/
+theorem le_support_function_of_mem {C : Set E} {x : E} (hx : x ∈ C) (y : Module.Dual ℝ E) :
+    (y x : EReal) ≤ support_function C y := by
+  rw [support_function_apply]
+  exact le_sSup ⟨x, hx, rfl⟩
+
+/-- The support function of a nonempty set is strictly above bottom. -/
+theorem bot_lt_support_function (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) :
+    ⊥ < support_function C y := by
+  rcases hC with ⟨x, hx⟩
+  rw [bot_lt_iff_ne_bot]
+  intro hbot
+  have hle : (y x : EReal) ≤ support_function C y := le_support_function_of_mem hx y
+  rw [hbot] at hle
+  exact EReal.coe_ne_bot (y x) (le_bot_iff.mp hle)
+
+/-- The support function of a nonempty set never takes the value bottom. -/
+theorem support_function_ne_bot (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) :
+    support_function C y ≠ ⊥ :=
+  ne_of_gt (bot_lt_support_function C hC y)
+
+/-- If the pairing image has greatest element `a`, then the support function equals `a`. -/
+theorem support_function_eq_of_isGreatest_image (C : Set E) (y : Module.Dual ℝ E) {a : EReal}
+    (hmax : IsGreatest ((fun x : E ↦ (y x : EReal)) '' C) a) :
+    support_function C y = a := by
+  rw [support_function_apply]
+  exact hmax.csSup_eq
 
 /-- The support function of a nonempty finite set is the maximum of its dual pairings. -/
 theorem support_function_finset_eq_sup' (s : Finset E) (hs : s.Nonempty) (y : Module.Dual ℝ E) :
@@ -88,6 +121,8 @@ end Dual
 
 section Primal
 
+open scoped InnerProductSpace Pointwise
+
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The primal support function of a set `C` in a real inner product space, obtained by
@@ -107,6 +142,40 @@ of the set. -/
 theorem support_function_eq_sSup (C : Set E) (x : E) :
     support_function_primal C x = sSup ((fun c : E ↦ (inner ℝ x c : EReal)) '' C) := by
   simp [support_function_primal, support_function_apply]
+
+/-- The extended-real inner-product image of a Minkowski sum in a fixed direction is the
+pairwise-sum image of the two inner-product images. -/
+private lemma inner_image_add_eq_image2_add (C D : Set E) (u : E) :
+    ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' (C + D)) =
+      Set.image2 (· + ·) ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' C)
+        ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' D) := by
+  ext r
+  constructor
+  · intro hr
+    rcases hr with ⟨x, hx, rfl⟩
+    rcases Set.mem_add.mp hx with ⟨c, hc, d, hd, rfl⟩
+    -- Unpack membership in the Minkowski sum and distribute the inner product over addition.
+    refine Set.mem_image2.mpr ?_
+    refine ⟨(⟪c, u⟫_ℝ : EReal), ⟨c, hc, rfl⟩, (⟪d, u⟫_ℝ : EReal), ⟨d, hd, rfl⟩, ?_⟩
+    simp only [inner_add_left, EReal.coe_add]
+  · intro hr
+    rcases Set.mem_image2.mp hr with ⟨a, ha, b, hb, hab⟩
+    rcases ha with ⟨c, hc, rfl⟩
+    rcases hb with ⟨d, hd, rfl⟩
+    -- Reassemble the scalar witnesses into a point of the Minkowski sum.
+    refine ⟨c + d, Set.mem_add.mpr ⟨c, hc, d, hd, rfl⟩, ?_⟩
+    simpa only [inner_add_left, EReal.coe_add] using hab
+
+/-- The primal support function of the Minkowski sum of two subsets of a real inner product
+space is the pointwise sum of their primal support functions. -/
+theorem support_function_primal_minkowski_sum_eq_add (C D : Set E) :
+    support_function_primal (C + D) = support_function_primal C + support_function_primal D := by
+  funext u
+  have hPairing : (fun x : E ↦ (⟪u, x⟫_ℝ : EReal)) = (fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) := by
+    funext x
+    rw [real_inner_comm x u]
+  simp only [Pi.add_apply, support_function_eq_sSup, hPairing]
+  rw [inner_image_add_eq_image2_add, EReal.sSup_image2_add]
 
 /-- The primal support function is the pointwise supremum of the dual evaluations indexed by
 the points of the set. -/
@@ -203,6 +272,106 @@ theorem support_function_convexHull_apply (A : Set E) (x : E) :
     support_function_primal (convexHull ℝ A) x = support_function_primal A x := by
   simpa [(convex_convexHull ℝ A).convexHull_eq] using
     congrArg (fun f : E → EReal ↦ f x) (support_function_eq_support_function_convexHull A).symm
+
+/-- Scaling the direction of a real inner-product image is equivalent to taking the image of
+the scaled set in the original direction. -/
+private lemma inner_image_right_smul_eq_image_smul_set (C : Set E) (ρ : ℝ) (u : E) :
+    ((fun x : E ↦ (⟪x, ρ • u⟫_ℝ : EReal)) '' C) =
+      ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' (ρ • C)) := by
+  ext t
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨ρ • x, ⟨x, hx, rfl⟩, ?_⟩
+    simp only [real_inner_smul_left, real_inner_smul_right]
+  · rintro ⟨y, hy, rfl⟩
+    rcases hy with ⟨x, hx, rfl⟩
+    refine ⟨x, hx, ?_⟩
+    simp only [real_inner_smul_left, real_inner_smul_right]
+
+/-- Dilating a set by a real scalar multiplies each value in its extended-real inner-product
+image by that scalar. -/
+private lemma inner_image_smul_set_eq_ereal_mul_image (C : Set E) (γ : ℝ) (u : E) :
+    ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' (γ • C)) =
+      ((fun t : EReal ↦ (γ : EReal) * t) '' ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' C)) := by
+  ext t
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    rcases hy with ⟨x, hx, rfl⟩
+    refine ⟨(⟪x, u⟫_ℝ : EReal), ⟨x, hx, rfl⟩, ?_⟩
+    simp only [real_inner_smul_left, EReal.coe_mul]
+  · rintro ⟨s, hs, rfl⟩
+    rcases hs with ⟨x, hx, rfl⟩
+    refine ⟨γ • x, ⟨x, hx, rfl⟩, ?_⟩
+    simp only [real_inner_smul_left, EReal.coe_mul]
+
+/-- Multiplication by a strictly positive real scalar preserves the supremum of any set
+of extended real values. -/
+private lemma ereal_pos_mul_sSup (S : Set EReal) {γ : ℝ} (hγ : 0 < γ) :
+    sSup ((fun t : EReal ↦ (γ : EReal) * t) '' S) = (γ : EReal) * sSup S := by
+  rw [Set.image_eq_range]
+  simpa only [Subtype.range_coe_subtype, Set.setOf_mem_eq] using
+    erealPosMul_sSup_range γ hγ (fun t : S ↦ (t : EReal))
+
+/-- Reflection through the origin preserves the real interval `[-1, 1]`. -/
+private lemma neg_one_smul_Icc_neg_one_one :
+    ((-1 : ℝ) • Set.Icc (-1 : ℝ) 1) = Set.Icc (-1 : ℝ) 1 := by
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    change (-1 : ℝ) • y ∈ Set.Icc (-1 : ℝ) 1
+    rw [neg_one_smul]
+    rcases hy with ⟨hy₁, hy₂⟩
+    exact ⟨by linarith, by linarith⟩
+  · intro hx
+    refine ⟨-x, ?_, by simp⟩
+    rcases hx with ⟨hx₁, hx₂⟩
+    exact ⟨by linarith, by linarith⟩
+
+/-- The primal support function of the real interval `[-1, 1]` takes the value `1` at
+direction `1`, where the right endpoint attains the supremum. -/
+private lemma support_function_primal_Icc_neg_one_one_at_one :
+    support_function_primal (Set.Icc (-1 : ℝ) 1) (1 : ℝ) = 1 := by
+  rw [support_function_eq_sSup]
+  apply le_antisymm
+  · refine sSup_le ?_
+    rintro _ ⟨x, hx, rfl⟩
+    have hx₁ : x ≤ 1 := hx.2
+    simpa only [Real.inner_apply, one_mul] using
+      (show (x : EReal) ≤ (1 : EReal) by exact_mod_cast hx₁)
+  · exact le_sSup ⟨1, by simp, by simp⟩
+
+/-- Precomposing the primal support function of `C` with multiplication by `ρ` gives the
+primal support function of the dilated set `ρ • C` for every real scalar `ρ`. -/
+theorem support_function_primal_comp_smul (C : Set E) (ρ : ℝ) :
+    support_function_primal C ∘ (fun u : E ↦ ρ • u) = support_function_primal (ρ • C) := by
+  funext u
+  simp only [Function.comp_apply, support_function_eq_sSup,
+    ← real_inner_comm (ρ • u), ← real_inner_comm u]
+  exact congrArg sSup (inner_image_right_smul_eq_image_smul_set C ρ u)
+
+/-- Precomposing the primal support function of any set `C` with multiplication by a strictly
+positive real scalar `γ` is the same as multiplying its extended-real values by `γ`. -/
+theorem support_function_primal_comp_pos_smul (C : Set E) {γ : ℝ} (hγ : 0 < γ) :
+    support_function_primal C ∘ (fun u : E ↦ γ • u) =
+      fun u : E ↦ (γ : EReal) * support_function_primal C u := by
+  rw [support_function_primal_comp_smul]
+  funext u
+  simp only [support_function_eq_sSup, ← real_inner_comm u]
+  rw [inner_image_smul_set_eq_ereal_mul_image C γ u]
+  exact ereal_pos_mul_sSup _ hγ
+
+/-- For the real interval `[-1, 1]`, precomposing its primal support function with multiplication
+by `-1` differs from multiplying its values by `-1`. The two values at direction `1`
+are `1` and `-1`, respectively. -/
+theorem support_function_primal_Icc_comp_neg_one_ne :
+    support_function_primal (Set.Icc (-1 : ℝ) 1) ∘ (fun u : ℝ ↦ (-1 : ℝ) • u) ≠
+      fun u : ℝ ↦ ((-1 : ℝ) : EReal) * support_function_primal (Set.Icc (-1 : ℝ) 1) u := by
+  intro hEq
+  rw [support_function_primal_comp_smul, neg_one_smul_Icc_neg_one_one] at hEq
+  have hEval := congrFun hEq (1 : ℝ)
+  simp only [support_function_primal_Icc_neg_one_one_at_one, mul_one] at hEval
+  have hReal : (1 : ℝ) = -1 := EReal.coe_injective (by simpa only [EReal.coe_one] using hEval)
+  linarith
 
 section ClosedConvex
 
@@ -361,4 +530,379 @@ theorem support_function_unit_simplex_eq_coordinate_max {n : ℕ} (y : Fin n →
       refine ⟨Pi.single i 1, single_mem_stdSimplex ℝ i, ?_⟩
       simp [dotProductEquiv]
 
+namespace SupportFunction
+
+open Metric
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- The support function of the closed unit ball in a finite-dimensional real normed space equals the dual norm. -/
+theorem support_function_unit_ball_eq_dualNorm (y : Module.Dual ℝ E) :
+    support_function (closedBall (0 : E) 1) y = (dualNorm y : EReal) := by
+  let f : E →L[ℝ] ℝ := y.toContinuousLinearMap
+  have hcompact : IsCompact (closedBall (0 : E) 1) := isCompact_closedBall (0 : E) 1
+  have hnonempty : (closedBall (0 : E) 1).Nonempty := nonempty_closedBall.2 zero_le_one
+  obtain ⟨x, hx_mem, hx_max⟩ := hcompact.exists_isMaxOn hnonempty f.continuous.continuousOn
+  have hdual_nonneg : 0 ≤ dualNorm y := by
+    rw [dualNorm_eq_toContinuousLinearMap_norm]
+    exact norm_nonneg y.toContinuousLinearMap
+  have hyx_nonneg : 0 ≤ y x := by
+    simpa [f] using hx_max (by simp : (0 : E) ∈ closedBall (0 : E) 1)
+  have hdual_le : dualNorm y ≤ y x := by
+    rw [dualNorm_eq_toContinuousLinearMap_norm]
+    change ‖y‖ ≤ y x
+    refine (ContinuousLinearMap.opNorm_le_iff hyx_nonneg).2 fun z ↦ ?_
+    by_cases hz : z = 0
+    · simp [hz]
+    · let u : E := ‖z‖⁻¹ • z
+      have hu_mem : u ∈ closedBall (0 : E) 1 := by
+        refine mem_closedBall_zero_iff.mpr ?_
+        dsimp [u]
+        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+          inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+      have hneg_u_mem : -u ∈ closedBall (0 : E) 1 := by
+        refine mem_closedBall_zero_iff.mpr ?_
+        simpa using (mem_closedBall_zero_iff.mp hu_mem)
+      have hu_le : y u ≤ y x := by
+        simpa [f] using hx_max hu_mem
+      have hneg_u_le : y (-u) ≤ y x := by
+        simpa [f] using hx_max hneg_u_mem
+      have hu_abs_le : |y u| ≤ y x := by
+        refine abs_le.2 ⟨?_, hu_le⟩
+        have hneg : -(y u) ≤ y x := by
+          simpa using hneg_u_le
+        simpa using neg_le_neg hneg
+      have hz_decomp : ‖z‖ • u = z := by
+        dsimp [u]
+        rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hz), one_smul]
+      calc
+        ‖y z‖ = ‖y (‖z‖ • u)‖ := by rw [hz_decomp]
+        _ = ‖‖z‖ • y u‖ := by rw [map_smul]
+        _ = ‖z‖ * ‖y u‖ := by simp
+        _ ≤ ‖z‖ * y x := by
+          gcongr
+          simpa [Real.norm_eq_abs] using hu_abs_le
+        _ = y x * ‖z‖ := by ring
+  have hyx_le : y x ≤ dualNorm y := by
+    calc
+      y x ≤ |y x| := le_abs_self _
+      _ ≤ dualNorm y * ‖x‖ := abs_apply_le_dual_norm_mul_norm y x
+      _ ≤ dualNorm y := by
+        simpa [mul_one] using
+          mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp hx_mem) hdual_nonneg
+  rw [support_function_apply]
+  refine le_antisymm ?_ ?_
+  · refine sSup_le ?_
+    rintro z ⟨z, hz_mem, rfl⟩
+    change (y z : EReal) ≤ (dualNorm y : EReal)
+    exact_mod_cast
+      calc
+        y z ≤ |y z| := le_abs_self _
+        _ ≤ dualNorm y * ‖z‖ := abs_apply_le_dual_norm_mul_norm y z
+        _ ≤ dualNorm y := by
+          simpa [mul_one] using
+            mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp hz_mem) hdual_nonneg
+  · calc
+      (dualNorm y : EReal) = (y x : EReal) := by
+        exact_mod_cast (le_antisymm hyx_le hdual_le).symm
+      _ ≤ sSup ((fun z : E ↦ (y z : EReal)) '' closedBall (0 : E) 1) := by
+        exact le_sSup ⟨x, hx_mem, rfl⟩
+
 end
+
+
+end SupportFunction
+
+
+section
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+
+/-- For a cone containing zero, its support function is the extended indicator of its polar cone. -/
+theorem support_function_eq_indicatorFunction_polarCone
+    (K : Set E) (hK : IsCone K) (h0 : (0 : E) ∈ K) :
+    SupportFunction.support_function K = δ_(polar_cone K) := by
+  classical
+  ext y
+  by_cases hy : y ∈ polar_cone K
+  · rw [extendedIndicator_of_mem hy]
+    apply SupportFunction.support_function_eq_of_isGreatest_image K y
+    constructor
+    · refine ⟨0, h0, ?_⟩
+      simp
+    · rintro _ ⟨x, hx, rfl⟩
+      have hyx : y x ≤ 0 := (mem_polar_cone K y).mp hy x hx
+      exact show ((y x : ℝ) : EReal) ≤ 0 by exact_mod_cast hyx
+  · rw [extendedIndicator_of_not_mem hy]
+    rw [EReal.eq_top_iff_forall_lt]
+    intro r
+    have hneg : ¬ (∀ x ∈ K, y x ≤ 0) := by
+      simpa [mem_polar_cone] using hy
+    push Not at hneg
+    rcases hneg with ⟨x, hxK, hxpos⟩
+    obtain ⟨n, hn⟩ := exists_nat_gt (r / y x)
+    have hlarge : r < (n : ℝ) * y x := by
+      have hmul : (r / y x) * y x < (n : ℝ) * y x :=
+        mul_lt_mul_of_pos_right hn hxpos
+      simpa [div_eq_mul_inv, mul_assoc, ne_of_gt hxpos] using hmul
+    have hscaled : ((n : ℝ) • x) ∈ K :=
+      (isCone_iff_smul_mem.mp hK) (by positivity) hxK
+    have heval : y ((n : ℝ) • x) = (n : ℝ) * y x := by
+      simpa only [smul_eq_mul] using y.map_smul (n : ℝ) x
+    have hsupp : (((n : ℝ) * y x : ℝ) : EReal) ≤ SupportFunction.support_function K y := by
+      rw [← heval]
+      exact SupportFunction.le_support_function_of_mem hscaled y
+    exact lt_of_lt_of_le (by exact_mod_cast hlarge) hsupp
+
+/-- On the polar cone, the support function of a cone containing zero is zero. -/
+@[simp] theorem support_function_of_mem_polar_cone
+    (K : Set E) (hK : IsCone K) (h0 : (0 : E) ∈ K) {y : Module.Dual ℝ E}
+    (hy : y ∈ polar_cone K) :
+    SupportFunction.support_function K y = 0 := by
+  rw [support_function_eq_indicatorFunction_polarCone K hK h0]
+  simpa using extendedIndicator_of_mem hy
+
+/-- Outside the polar cone, the support function of a cone containing zero is top. -/
+@[simp] theorem support_function_of_not_mem_polar_cone
+    (K : Set E) (hK : IsCone K) (h0 : (0 : E) ∈ K) {y : Module.Dual ℝ E}
+    (hy : y ∉ polar_cone K) :
+    SupportFunction.support_function K y = ⊤ := by
+  rw [support_function_eq_indicatorFunction_polarCone K hK h0]
+  simpa using extendedIndicator_of_not_mem hy
+
+namespace PointedCone
+
+/-- For a bundled pointed cone, the support function is the indicator of its polar cone. -/
+theorem support_function_eq_indicatorFunction_polarCone (K : PointedCone ℝ E) :
+    SupportFunction.support_function (K : Set E) = δ_(K.polarCone) :=
+  _root_.support_function_eq_indicatorFunction_polarCone (K : Set E) K.isCone K.zero_mem
+
+/-- The support function of a bundled pointed cone vanishes on its polar cone. -/
+@[simp] theorem support_function_of_mem_polar_cone
+    (K : PointedCone ℝ E) {y : Module.Dual ℝ E} (hy : y ∈ K.polarCone) :
+    SupportFunction.support_function (K : Set E) y = 0 :=
+  _root_.support_function_of_mem_polar_cone (K : Set E) K.isCone K.zero_mem hy
+
+/-- The support function of a bundled pointed cone is top outside its polar cone. -/
+@[simp] theorem support_function_of_not_mem_polar_cone
+    (K : PointedCone ℝ E) {y : Module.Dual ℝ E} (hy : y ∉ K.polarCone) :
+    SupportFunction.support_function (K : Set E) y = ⊤ :=
+  _root_.support_function_of_not_mem_polar_cone (K : Set E) K.isCone K.zero_mem hy
+
+end PointedCone
+
+
+namespace SupportFunction
+
+open scoped Pointwise
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+
+
+/-- The support function is the indexed supremum of dual evaluations over a set. -/
+lemma support_function_eq_iSup_subtype (C : Set E) (y : Module.Dual ℝ E) :
+    support_function C y = ⨆ x : C, ((y (x : E) : ℝ) : EReal) := by
+  rw [support_function_apply, sSup_image']
+
+
+/-- A positive real scalar commutes with an indexed supremum in extended reals. -/
+lemma coe_pos_mul_iSup {ι : Sort*} (f : ι → EReal) {α : ℝ} (hα : 0 < α) :
+    (α : EReal) * (⨆ i, f i) = ⨆ i, (α : EReal) * f i := by
+  let g : EReal → EReal := fun z ↦ (α : EReal) * z
+  have hα0 : (α : EReal) ≠ 0 := by
+    simp [EReal.coe_eq_zero, hα.ne']
+  have hα_nonneg : 0 ≤ (α : EReal) := by
+    exact_mod_cast hα.le
+  have hg_cont : ContinuousAt g (⨆ i, f i) := by
+    have hmul_cont :
+        ContinuousAt (fun p : EReal × EReal ↦ p.1 * p.2) ((α : EReal), ⨆ i, f i) := by
+      exact EReal.continuousAt_mul (.inl hα0) (.inl hα0) (.inl (EReal.coe_ne_bot α))
+        (.inl (EReal.coe_ne_top α))
+    have hpair :
+        ContinuousAt (fun z : EReal ↦ ((α : EReal), z)) (⨆ i, f i) := by
+      fun_prop
+    simpa [g] using! hmul_cont.comp hpair
+  have hg_mono : Monotone g := by
+    intro a b hab
+    exact mul_le_mul_of_nonneg_left hab hα_nonneg
+  have hgbot : g ⊥ = ⊥ := by
+    simpa [g] using EReal.coe_mul_bot_of_pos (x := α) hα
+  simpa [g] using Monotone.map_iSup_of_continuousAt (g := f) hg_cont hg_mono hgbot
+
+
+/-- Adding a finite left constant commutes with an indexed supremum in extended reals. -/
+lemma ereal_const_add_iSup {ι : Sort*} {c : EReal} (hc_top : c ≠ ⊤) (hc_bot : c ≠ ⊥)
+    (f : ι → EReal) :
+    c + (⨆ i, f i) = ⨆ i, c + f i := by
+  let g : EReal → EReal := fun z ↦ c + z
+  have hg_cont : ContinuousAt g (⨆ i, f i) := by
+    have hadd_cont :
+        ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2) (c, ⨆ i, f i) := by
+      exact EReal.continuousAt_add (.inl hc_top) (.inl hc_bot)
+    have hpair : ContinuousAt (fun z : EReal ↦ (c, z)) (⨆ i, f i) := by
+      fun_prop
+    simpa [g] using! hadd_cont.comp hpair
+  have hg_mono : Monotone g := by
+    intro a b hab
+    simpa [g] using add_le_add_right hab c
+  have hgbot : g ⊥ = ⊥ := by
+    simp [g]
+  simpa [g] using Monotone.map_iSup_of_continuousAt (g := f) hg_cont hg_mono hgbot
+
+
+/-- Adding a non-bottom right constant commutes with an indexed supremum above bottom. -/
+lemma ereal_iSup_add_const {ι : Sort*} (f : ι → EReal) {c : EReal}
+    (hSup_bot : (⨆ i, f i) ≠ ⊥) (hc_bot : c ≠ ⊥) :
+    (⨆ i, f i) + c = ⨆ i, f i + c := by
+  let g : EReal → EReal := fun z ↦ z + c
+  have hg_cont : ContinuousAt g (⨆ i, f i) := by
+    have hadd_cont :
+        ContinuousAt (fun p : EReal × EReal ↦ p.2 + p.1) (c, ⨆ i, f i) := by
+      simpa [add_comm] using
+        (EReal.continuousAt_add (.inr hSup_bot) (.inl hc_bot) :
+          ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2) (c, ⨆ i, f i))
+    have hpair : ContinuousAt (fun z : EReal ↦ (c, z)) (⨆ i, f i) := by
+      fun_prop
+    simpa [g] using! hadd_cont.comp hpair
+  have hg_mono : Monotone g := by
+    intro a b hab
+    simpa [g] using add_le_add_left hab c
+  have hgbot : g ⊥ = ⊥ := by
+    simp [g]
+  simpa [g] using Monotone.map_iSup_of_continuousAt (g := f) hg_cont hg_mono hgbot
+
+
+/-- Scaling a set is equivalent to scaling the dual argument of its support function. -/
+lemma support_function_smul_set_eq_support_function_smul_dual
+    (C : Set E) (y : Module.Dual ℝ E) (α : ℝ) :
+    support_function (α • C) y = support_function C (α • y) := by
+  rw [support_function_apply, support_function_apply]
+  congr 1
+  ext z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rcases hx with ⟨w, hw, rfl⟩
+    exact ⟨w, hw, by simp⟩
+  · rintro ⟨w, hw, rfl⟩
+    exact ⟨α • w, ⟨w, hw, rfl⟩, by simp⟩
+
+/-- The support function is positively homogeneous on the dual for nonnegative scalars. -/
+theorem support_function_nonneg_smul_dual
+    (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) {α : ℝ} (hα : 0 ≤ α) :
+    (support_function C) (α • y) = (α : EReal) * (support_function C) y := by
+  rw [support_function_eq_iSup_subtype, support_function_eq_iSup_subtype]
+  by_cases hα0 : α = 0
+  · -- The zero scalar collapses both sides to `0`.
+    subst hα0
+    -- Local instance justification (proof-local temporary data): the zero-scalar simp proof needs a subtype inhabitant.
+    letI : Nonempty C := hC.to_subtype
+    simp
+  · have hα_pos : 0 < α := lt_of_le_of_ne hα (Ne.symm hα0)
+    calc
+      ⨆ x : C, ((((α • y) (x : E) : ℝ)) : EReal)
+          = ⨆ x : C, (((α * y (x : E) : ℝ)) : EReal) := by
+              simp
+      _ = ⨆ x : C, ((α : EReal) * ((y (x : E) : ℝ) : EReal)) := by
+            simp [EReal.coe_mul]
+      _ = (α : EReal) * ⨆ x : C, ((y (x : E) : ℝ) : EReal) := by
+            symm
+            exact coe_pos_mul_iSup (f := fun x : C ↦ ((y (x : E) : ℝ) : EReal)) hα_pos
+
+/-- The support function is subadditive on dual vectors. -/
+theorem support_function_add_le
+    (C : Set E) (y₁ y₂ : Module.Dual ℝ E) :
+    (support_function C) (y₁ + y₂) ≤ (support_function C) y₁ + (support_function C) y₂ := by
+  rw [support_function_eq_iSup_subtype, support_function_eq_iSup_subtype,
+    support_function_eq_iSup_subtype]
+  simpa [Pi.add_apply] using
+    (EReal.iSup_add_le_add_iSup
+      (u := fun x : C ↦ ((y₁ (x : E) : ℝ) : EReal))
+      (v := fun x : C ↦ ((y₂ (x : E) : ℝ) : EReal)))
+
+/-- Scaling a set by a nonnegative scalar scales its support function. -/
+theorem support_function_smul_set
+    (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) {α : ℝ} (hα : 0 ≤ α) :
+    (support_function (α • C)) y = (α : EReal) * (support_function C) y := by
+  rw [support_function_smul_set_eq_support_function_smul_dual]
+  exact support_function_nonneg_smul_dual C hC y hα
+
+
+/-- Function-level form of support-function scaling under nonnegative set dilation. -/
+theorem support_function_smul_set_eq_smul
+    (C : Set E) (hC : C.Nonempty) {α : ℝ} (hα : 0 ≤ α) :
+    support_function (α • C) = (α : EReal) • support_function C := by
+  ext y
+  simpa [Pi.smul_apply, smul_eq_mul] using support_function_smul_set C hC y hα
+
+/-- The support function of a Minkowski sum is the sum of support functions. -/
+theorem support_function_minkowski_sum
+    (A B : Set E) (y : Module.Dual ℝ E) :
+    (support_function (A + B)) y = (support_function A) y + (support_function B) y := by
+  refine le_antisymm ?_ ?_
+  · -- Every point in the Minkowski sum splits as `a + b`, giving the upper bound pointwise.
+    rw [support_function_apply]
+    refine sSup_le ?_
+    rintro _ ⟨x, hx, rfl⟩
+    rcases Set.mem_add.mp hx with ⟨a, ha, b, hb, rfl⟩
+    calc
+      ((y (a + b) : ℝ) : EReal)
+          = ((y a : ℝ) : EReal) + ((y b : ℝ) : EReal) := by simp
+      _ ≤ (support_function A) y + (support_function B) y := by
+        exact add_le_add (le_support_function_of_mem ha y) (le_support_function_of_mem hb y)
+  · by_cases hA : A.Nonempty
+    · by_cases hB : B.Nonempty
+      · have hσA_bot : (support_function A) y ≠ ⊥ := support_function_ne_bot A hA y
+        have hσB_bot : (support_function B) y ≠ ⊥ := support_function_ne_bot B hB y
+        have hBstep :
+            ∀ a : A, ((y (a : E) : ℝ) : EReal) + (support_function B) y ≤ (support_function (A + B)) y := by
+          intro a
+          rw [support_function_eq_iSup_subtype]
+          calc
+            ((y (a : E) : ℝ) : EReal) + (⨆ b : B, ((y (b : E) : ℝ) : EReal))
+                = ⨆ b : B, ((y (a : E) : ℝ) : EReal) + ((y (b : E) : ℝ) : EReal) := by
+                    exact ereal_const_add_iSup (hc_top := EReal.coe_ne_top _)
+                      (hc_bot := EReal.coe_ne_bot _)
+                      (fun b : B ↦ ((y (b : E) : ℝ) : EReal))
+            _ = ⨆ b : B, ((y ((a : E) + (b : E)) : ℝ) : EReal) := by
+                  congr with b
+                  simp
+            _ ≤ (support_function (A + B)) y := by
+                  refine iSup_le ?_
+                  intro b
+                  exact le_support_function_of_mem
+                    (Set.mem_add.mpr ⟨(a : E), a.2, (b : E), b.2, rfl⟩) y
+        rw [support_function_eq_iSup_subtype]
+        calc
+          (⨆ a : A, ((y (a : E) : ℝ) : EReal)) + (support_function B) y
+              = ⨆ a : A, ((y (a : E) : ℝ) : EReal) + (support_function B) y := by
+                  exact ereal_iSup_add_const
+                    (f := fun a : A ↦ ((y (a : E) : ℝ) : EReal))
+                    (hSup_bot := by
+                      simpa [support_function_eq_iSup_subtype] using hσA_bot)
+                    (hc_bot := hσB_bot)
+          _ ≤ (support_function (A + B)) y := by
+                refine iSup_le ?_
+                intro a
+                exact hBstep a
+      · -- If `B` is empty, both sides collapse to `⊥`.
+        have hB_empty : B = ∅ := Set.not_nonempty_iff_eq_empty.mp hB
+        simp [hB_empty]
+    · -- If `A` is empty, both sides collapse to `⊥`.
+      have hA_empty : A = ∅ := Set.not_nonempty_iff_eq_empty.mp hA
+      simp [hA_empty]
+
+
+/-- Function-level form of support-function Minkowski additivity. -/
+theorem support_function_minkowski_sum_eq_add (A B : Set E) :
+    support_function (A + B) = support_function A + support_function B := by
+  ext y
+  simpa using support_function_minkowski_sum A B y
+
+
+end SupportFunction
+
+end
+
+

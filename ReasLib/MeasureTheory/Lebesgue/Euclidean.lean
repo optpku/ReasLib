@@ -11,6 +11,55 @@ public import ReasLib.MeasureTheory.NullMeasurable
 
 namespace MeasureTheory.Lebesgue
 
+/-- A subset of a finite-dimensional real Euclidean space is Lebesgue measurable when it is Carathéodory measurable for volume outer measure. -/
+public def isLebesgueMeasurable (n : ℕ) (E : Set (EuclideanSpace ℝ (Fin n))) : Prop :=
+  (MeasureTheory.volume.toOuterMeasure).IsCaratheodory E
+
+/-- The volume of a Lebesgue-measurable set, represented on the subtype of measurable sets. -/
+public noncomputable def lebesgueMeasureOfSet (n : ℕ) :
+    {E : Set (EuclideanSpace ℝ (Fin n)) // isLebesgueMeasurable n E} → ENNReal :=
+  fun E => (MeasureTheory.volume.toOuterMeasure) E.1
+
+/-- Every open subset of a finite-dimensional real Euclidean space is Carathéodory measurable for volume. -/
+public theorem isCaratheodory_of_isOpen (n : ℕ)
+    {E : Set (EuclideanSpace ℝ (Fin n))} (hE : IsOpen E) :
+    isLebesgueMeasurable n E := by
+  exact (MeasureTheory.le_toOuterMeasure_caratheodory MeasureTheory.volume) E hE.measurableSet
+
+/-- Open and closed subsets of a finite-dimensional real Euclidean space are Carathéodory measurable for volume. -/
+public theorem isCaratheodory_of_isOpen_or_isClosed (n : ℕ) :
+    (∀ E : Set (EuclideanSpace ℝ (Fin n)), IsOpen E → isLebesgueMeasurable n E) ∧
+      (∀ E : Set (EuclideanSpace ℝ (Fin n)), IsClosed E → isLebesgueMeasurable n E) := by
+  constructor
+  · intro E hE
+    exact isCaratheodory_of_isOpen n hE
+  · intro E hE
+    unfold isLebesgueMeasurable
+    have h := MeasureTheory.OuterMeasure.isCaratheodory_compl
+      (MeasureTheory.volume.toOuterMeasure)
+      (isCaratheodory_of_isOpen n hE.isOpen_compl)
+    simpa using h
+
+
+/-- Every set of zero volume outer measure is Carathéodory measurable for volume. -/
+public theorem isCaratheodory_of_outerMeasure_zero (n : ℕ)
+    (E : Set (EuclideanSpace ℝ (Fin n)))
+    (hE0 : (MeasureTheory.volume.toOuterMeasure) E = 0) :
+    isLebesgueMeasurable n E := by
+  unfold isLebesgueMeasurable
+  exact MeasureTheory.Measure.isCaratheodory_of_measure_eq_zero MeasureTheory.volume (by simpa using hE0)
+
+
+
+/-- A subset of a null measurable set is measurable and null. -/
+public theorem isCaratheodory_and_volume_eq_zero_of_subset_of_volume_eq_zero (n : ℕ)
+    (A B : Set (EuclideanSpace ℝ (Fin n))) (hAB : A ⊆ B)
+    (hBzero : MeasureTheory.volume B = 0) :
+    isLebesgueMeasurable n A ∧ MeasureTheory.volume A = 0 := by
+  have hAzero : MeasureTheory.volume A = 0 := MeasureTheory.measure_mono_null hAB hBzero
+  exact ⟨isCaratheodory_of_outerMeasure_zero n A (by simpa using hAzero), hAzero⟩
+
+
 /-- The preimage of an intersection with a translated set is the intersection of the preimage with
 the original set. -/
 private lemma preimage_add_inter_image (n : ℕ)

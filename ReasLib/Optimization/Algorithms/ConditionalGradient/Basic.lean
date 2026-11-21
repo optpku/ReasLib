@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Optimization.Algorithms.ConditionalGradient.Subproblem
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Topology.Closure
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -174,5 +175,22 @@ theorem generalized_conditional_gradient_norm_eq_of_mem_argmin
   -- greatest element coming from the chosen minimizer.
   rw [generalized_conditional_gradient_norm_eq_sSup_gap_objective]
   exact (generalized_conditional_gradient_gap_objective_isGreatest_of_mem_argmin hp).csSup_eq
+
+/-- A generalized conditional-gradient selection assigns each effective-domain point a minimizer
+of the corresponding linearized subproblem. -/
+def IsGeneralizedConditionalGradientSelection
+    (f g : E → EReal) (p : effective_domain f → E) : Prop :=
+  ∀ x : effective_domain f,
+    p x ∈ generalized_conditional_gradient_argmin (fun y ↦ (f y).toReal) g x
+
+/-- A generalized conditional-gradient selection evaluates the canonical norm by its selected
+search point's gap objective. -/
+theorem generalized_conditional_gradient_norm_eq_of_selection
+    {f g : E → EReal} {p : effective_domain f → E}
+    (hselection : IsGeneralizedConditionalGradientSelection f g p) (x : effective_domain f) :
+    generalized_conditional_gradient_norm (fun y ↦ (f y).toReal) g x =
+      generalized_conditional_gradient_gap_objective
+        (fun y ↦ (f y).toReal) g x (p x) :=
+  generalized_conditional_gradient_norm_eq_of_mem_argmin (hselection x)
 
 end

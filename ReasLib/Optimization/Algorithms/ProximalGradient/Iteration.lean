@@ -123,6 +123,22 @@ theorem prox_grad_operator_eq_singleton
       {T[L, f, g] x} :=
   Classical.choose_spec <| proximal_gradient_step_eq_singleton f g L (x : E)
 
+/-- The scaled residual of the proximal-gradient operator on the interior effective domain. -/
+def gradient_mapping (f g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (L : PosReal) :
+    interior (effective_domain f) → E :=
+  fun x ↦ (L : ℝ) • ((x : E) - T[L, f, g] x)
+
+@[inherit_doc] scoped[Gradient] notation:max "G[" L ", " f ", " g "]" =>
+  gradient_mapping f g L
+
+/-- The gradient mapping evaluates to the scaled residual of the proximal-gradient operator. -/
+@[simp] theorem gradient_mapping_apply
+    (f g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (L : PosReal)
+    (x : interior (effective_domain f)) :
+    G[L, f, g] x = (L : ℝ) • ((x : E) - T[L, f, g] x) := rfl
+
 section CoeReal
 
 variable (f : E → ℝ) (g : E → EReal)
@@ -145,6 +161,23 @@ abbrev prox_gradient_operator
 for `f.toEReal` at the canonical interior-domain point associated to `x`. -/
 @[simp] theorem prox_gradient_operator_apply (L : Set.Ioi (0 : ℝ)) (x : E) :
     T[L; f, g] x = T[L, f.toEReal, g] (interior_effective_domain_point_of_real f x) := rfl
+
+/-- The real-valued proximal-gradient mapping is the canonical interior-domain gradient mapping. -/
+abbrev prox_gradient_mapping
+    (f : E → ℝ) (g : E → EReal)
+    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+    [Fact (is_convex_function g)] (L : PosReal) : E → E :=
+  fun x ↦ G[L, f.toEReal, g] (interior_effective_domain_point_of_real f x)
+
+syntax:max "G[" term "; " term ", " term "]" : term
+
+set_option quotPrecheck false in
+macro_rules
+  | `(G[$L; $f, $g]) => `(prox_gradient_mapping $f $g $L)
+
+/-- The real-valued mapping evaluates through the canonical interior-domain point. -/
+@[simp] theorem prox_gradient_mapping_apply (L : PosReal) (x : E) :
+    G[L; f, g] x = G[L, f.toEReal, g] (interior_effective_domain_point_of_real f x) := rfl
 
 end CoeReal
 

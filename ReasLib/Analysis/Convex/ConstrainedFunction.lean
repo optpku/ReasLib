@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+public import ReasLib.Order.Minimizer
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Order.Filter.Extr
@@ -104,6 +105,36 @@ theorem realEpigraph_constrained_problem_objective
       (C ×ˢ (Set.univ : Set ℝ)) ∩ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} := by
   ext p
   by_cases hp : p.1 ∈ C <;> simp [constrained_problem_objective, hp]
+
+
+/-- If the feasible set meets the effective domain, global minimizers of the constrained
+objective are exactly the feasible minimizers of the original objective. -/
+theorem unconstrained_problem_solutions_constrained_problem_objective_eq
+    (f : E → EReal) (C : Set E) (hC_dom : (C ∩ effective_domain f).Nonempty) :
+    unconstrained_problem_solutions (constrained_problem_objective f C) =
+      constrained_problem_solutions f C := by
+  ext x
+  rw [mem_unconstrained_problem_solutions_iff, mem_constrained_problem_solutions_iff]
+  rw [isMinOn_constrained_problem_objective_iff hC_dom]
+
+/-- Under the standard side condition excluding the value `-∞` off the feasible set, the
+objective `f + extendedIndicator C` has exactly the feasible minimizers of `f`. -/
+theorem unconstrained_solutions_add_extendedIndicator_eq
+    (f : E → EReal) (C : Set E) (hC_dom : (C ∩ effective_domain f).Nonempty)
+    (h_ne_bot : ∀ y ∉ C, f y ≠ ⊥) :
+    unconstrained_problem_solutions (f + extendedIndicator C) =
+      constrained_problem_solutions f C := by
+  rw [← constrained_problem_objective_eq_add_extendedIndicator f C h_ne_bot]
+  exact unconstrained_problem_solutions_constrained_problem_objective_eq f C hC_dom
+
+/-- Compatibility alias for the extended-indicator solution-set equality. -/
+theorem unconstrained_problem_solutions_composite_indicator_eq
+    (f : E → EReal) (C : Set E) (hC_dom : (C ∩ effective_domain f).Nonempty)
+    (h_ne_bot : ∀ y ∉ C, f y ≠ ⊥) :
+    unconstrained_problem_solutions (f + extendedIndicator C) =
+      constrained_problem_solutions f C :=
+  unconstrained_solutions_add_extendedIndicator_eq f C hC_dom h_ne_bot
+
 
 end
 

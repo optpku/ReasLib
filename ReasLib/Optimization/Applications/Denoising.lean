@@ -2,8 +2,13 @@ module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.Matrix.Normed
+public import ReasLib.Data.Real.Positive
 
 @[expose] public section
+
+open scoped Matrix Matrix.Norms.Frobenius
 
 universe u v
 
@@ -42,6 +47,29 @@ norm of `x - d`. -/
     (d : E) (R : Y → EReal) (A : E → Y) (x : E) :
     denoising_problem_objective d R A x =
       ((‖x - d‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + R (A x) := rfl
+
+
+section
+
+variable {m n : ℕ}
+
+/-- The two-dimensional total-variation denoising objective specializes the generic
+denoising objective to matrices, the identity forward map, and a positive
+real scaling of an arbitrary matrix regularizer. -/
+abbrev two_dimensional_total_variation_denoising_objective
+    (TV : Matrix (Fin m) (Fin n) ℝ → ℝ) (d : Matrix (Fin m) (Fin n) ℝ) (lam : PosReal) : Matrix (Fin m) (Fin n) ℝ → EReal :=
+  denoising_problem_objective d
+    (fun x ↦ ↑((lam : ℝ) * TV x))
+    id
+
+/-- Evaluating the two-dimensional total-variation denoising objective gives
+half the squared Frobenius norm of the residual plus the scaled regularizer. -/
+@[simp] theorem two_dimensional_total_variation_denoising_objective_apply
+    (TV : Matrix (Fin m) (Fin n) ℝ → ℝ) (d x : Matrix (Fin m) (Fin n) ℝ) (lam : PosReal) :
+    two_dimensional_total_variation_denoising_objective TV d lam x =
+      ((‖x - d‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + ↑((lam : ℝ) * TV x) := rfl
+
+end
 
 /-- The denoising optimal value is the infimum of the range of its objective. -/
 abbrev denoising_problem_optimal_value

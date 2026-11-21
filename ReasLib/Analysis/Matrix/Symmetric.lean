@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import ReasLib.Analysis.Matrix.Frobenius
@@ -24,6 +25,11 @@ public theorem Matrix.IsSymm.isHermitian_of_real {ι : Type*} {X : Matrix ι ι 
     (hX : X.IsSymm) : X.IsHermitian := by
   -- Over `ℝ`, Hermitian matrices are exactly symmetric matrices because conjugation is trivial.
   simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hX
+
+
+/-- A positive-definite real matrix is symmetric. -/
+public theorem Matrix.PosDef.isSymm {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.PosDef) : A.IsSymm := by
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hA.isHermitian
 
 variable {n : ℕ}
 

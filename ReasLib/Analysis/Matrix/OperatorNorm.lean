@@ -1,11 +1,21 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.NNNorm
 
 @[expose] public section
 
+open WithLp
+
 namespace Matrix
+
+scoped syntax:max "‖" term "‖[" term "," term "]" : term
+scoped macro_rules
+  | `(‖$A‖[$a,$b]) => `(‖(($A).toLpLin $a $b).toContinuousLinearMap‖)
+
+open scoped Matrix
 
 section
 
@@ -95,4 +105,104 @@ theorem induced_l1_norm_eq_max_column_sum (A : Matrix (Fin m) (Fin n) ℝ) :
 
 end
 
+section
+
+variable {m n : ℕ}
+variable (a b : ENNReal) [Fact (1 ≤ a)] [Fact (1 ≤ b)]
+variable (A : Matrix (Fin m) (Fin n) ℝ)
+
+/-- For exponents `a` and `b` at least one, the `b`-norm of a real matrix applied to a
+coordinate vector is bounded by the induced `(a,b)`-norm times the vector's `a`-norm. -/
+theorem norm_mulVec_le_opNorm_toLpLin_mul_norm (x : Fin n → ℝ) :
+    ‖toLp b (A *ᵥ x)‖ ≤ ‖A‖[a,b] * ‖toLp a x‖ := by
+  simpa [toLpLin_toLp] using (A.toLpLin a b).toContinuousLinearMap.le_opNorm (toLp a x)
+
+-- Proof sketch: apply `ContinuousLinearMap.unit_le_opNorm` to the continuous linear map induced by
+-- `A`, then rewrite its value on a coordinate vector using `Matrix.toLpLin_toLp`.
+/-- Every vector in the closed unit ball of the `a`-norm is sent to a vector whose `b`-norm is
+bounded by the induced matrix norm. -/
+theorem norm_mulVec_le_opNorm_toLpLin {x : Fin n → ℝ} (hx : ‖toLp a x‖ ≤ 1) :
+    ‖toLp b (A *ᵥ x)‖ ≤ ‖A‖[a,b] := by
+  simpa [toLpLin_toLp] using
+    (A.toLpLin a b).toContinuousLinearMap.unit_le_opNorm (toLp a x) hx
+
+-- Proof sketch: the closed unit ball in `WithLp a (Fin n → ℝ)` is compact, and the map induced by
+-- `A.toLpLin a b` is continuous. Therefore it attains a maximum on that ball, and the preceding
+-- bound identifies that maximum with `‖A‖[a,b]`.
+/-- A vector in the closed unit ball of the `a`-norm realizes the induced `(a,b)`-norm. -/
+theorem exists_norm_le_one_eq_opNorm_toLpLin :
+    ∃ x : Fin n → ℝ,
+      ‖toLp a x‖ ≤ 1 ∧ ‖A‖[a,b] = ‖toLp b (A *ᵥ x)‖ := by
+  let f : WithLp a (Fin n → ℝ) →L[ℝ] WithLp b (Fin m → ℝ) :=
+    (A.toLpLin a b).toContinuousLinearMap
+  have hcompact : IsCompact (Metric.closedBall (0 : WithLp a (Fin n → ℝ)) 1) :=
+    isCompact_closedBall _ _
+  have hnonempty : (Metric.closedBall (0 : WithLp a (Fin n → ℝ)) 1).Nonempty := ⟨0, by simp⟩
+  have hnorm : ContinuousOn (fun z : WithLp a (Fin n → ℝ) ↦ ‖f z‖) (Metric.closedBall 0 1) := by
+    let hf : Continuous fun z : WithLp a (Fin n → ℝ) ↦ ‖f z‖ := f.continuous.norm
+    simpa using hf.continuousOn
+  obtain ⟨y, hy, hySup⟩ :=
+    hcompact.exists_sSup_image_eq hnonempty hnorm
+  refine ⟨y.ofLp, ?_, ?_⟩
+  · simpa using hy
+  · calc
+      ‖A‖[a,b] = ‖f‖ := rfl
+      _ = sSup ((fun z : WithLp a (Fin n → ℝ) ↦ ‖f z‖) '' Metric.closedBall 0 1) := by
+        symm
+        exact ContinuousLinearMap.sSup_unitClosedBall_eq_norm f
+      _ = ‖f y‖ := hySup
+      _ = ‖toLp b (A *ᵥ y.ofLp)‖ := by
+        change ‖A.toLpLin a b y‖ = ‖toLp b (A *ᵥ y.ofLp)‖
+        rw [toLpLin_apply]
+
+end
+
+section
+
+open scoped Matrix.Norms.Frobenius
+
+universe u v
+
+/-- The Euclidean norm of a matrix applied to a vector is bounded by the product of the
+matrix's Frobenius norm and the vector's Euclidean norm. -/
+private lemma toEuclideanLin_apply_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
+    ‖A.toEuclideanLin.toContinuousLinearMap x‖ ≤ ‖A‖ * ‖x‖ := by
+  have hmulVec :
+      ‖replicateCol (Fin 1) (A.mulVec x.ofLp)‖ = ‖WithLp.toLp 2 (A.mulVec x.ofLp)‖ :=
+    frobenius_norm_replicateCol (ι := Fin 1) (v := A.mulVec x.ofLp)
+  have hx :
+      ‖replicateCol (Fin 1) x.ofLp‖ = ‖WithLp.toLp 2 x.ofLp‖ :=
+    frobenius_norm_replicateCol (ι := Fin 1) (v := x.ofLp)
+  calc
+    ‖A.toEuclideanLin.toContinuousLinearMap x‖ = ‖WithLp.toLp 2 (A.mulVec x.ofLp)‖ := by
+      change ‖A.toEuclideanLin x‖ = _
+      rfl
+    _ = ‖replicateCol (Fin 1) (A.mulVec x.ofLp)‖ := by
+      symm
+      exact hmulVec
+    _ = ‖A * replicateCol (Fin 1) x.ofLp‖ := by
+      rw [← replicateCol_mulVec]
+    _ ≤ ‖A‖ * ‖replicateCol (Fin 1) x.ofLp‖ := frobenius_norm_mul A _
+    _ = ‖A‖ * ‖WithLp.toLp 2 x.ofLp‖ := by
+      rw [hx]
+    _ = ‖A‖ * ‖x‖ := by
+      rfl
+
+/-- The continuous linear map induced by a matrix on Euclidean space has operator norm bounded by
+its Frobenius norm. -/
+theorem toEuclideanLin_opNorm_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] [DecidableEq n] (A : Matrix m n 𝕜) :
+    ‖A.toEuclideanLin.toContinuousLinearMap‖ ≤ ‖A‖ := by
+  refine ContinuousLinearMap.opNorm_le_bound
+      A.toEuclideanLin.toContinuousLinearMap (norm_nonneg A) fun x ↦ ?_
+  simpa using toEuclideanLin_apply_le_frobenius_norm A x
+
+end
+
 end Matrix
+
+/-- The induced `(a,b)`-norm of a real matrix bounds the `b`-norm of its image by the
+`a`-norm of the input vector, for exponents `a` and `b` at least one. -/
+alias norm_mulVec_le_opNorm_toLpLin_mul_norm := Matrix.norm_mulVec_le_opNorm_toLpLin_mul_norm

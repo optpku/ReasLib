@@ -6894,3 +6894,6 @@ public import ReasLib.Topology.Spectral.Split
 public import ReasLib.Topology.UniformSpace.Cauchy
 public import ReasLib.Topology.UniformSpace.HeineCantor
 public import ReasLib.Topology.UniformSpace.UniformConvergence
+
+public import ReasLib.Analysis.Complex.PolarChord
+public import ReasLib.Analysis.Convex.HessianLowerBound

@@ -5,6 +5,9 @@ public import Mathlib.Data.Sign.Defs
 public import Mathlib.Algebra.Order.Ring.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic.Abel
+public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Data.Real.Sign
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -79,5 +82,50 @@ theorem soft_thresholding_eq_piecewise {lam : α} (hlam : 0 ≤ lam) (y : α) :
           simp [hly, habs]
 
 end
+
+/-- The real coercion of `SignType.sign` agrees with `Real.sign`. -/
+private theorem signType_sign_coe_eq_real_sign (t : ℝ) :
+    (((SignType.sign t : SignType) : ℝ)) = Real.sign t := by
+  -- Compare the three scalar sign regimes directly.
+  obtain hneg | rfl | hpos := lt_trichotomy t 0
+  · simp [Real.sign_of_neg hneg, SignType.sign, hneg, not_lt.mpr hneg.le]
+  · simp [Real.sign_zero]
+  · simp [Real.sign_of_pos hpos, SignType.sign, hpos]
+
+/-- For a nonnegative threshold `μ`, the magnitude of real soft thresholding is the
+positive-part radius `max (|t| - μ) 0`. -/
+theorem Real.abs_soft_thresholding
+    (μ : NNReal) (t : ℝ) :
+    |soft_thresholding (μ : ℝ) t| = max (|t| - (μ : ℝ)) 0 := by
+  by_cases ht : t = 0
+  · -- At the origin the thresholded value is zero, so its magnitude vanishes.
+    simp [ht, soft_thresholding_apply]
+  · -- Away from the origin, the sign factor contributes absolute value one.
+    have hsign : |(((SignType.sign t : SignType) : ℝ))| = 1 := by
+      obtain hneg | hpos := lt_or_gt_of_ne ht
+      · rw [signType_sign_coe_eq_real_sign]
+        simp [Real.sign_of_neg hneg]
+      · rw [signType_sign_coe_eq_real_sign]
+        simp [Real.sign_of_pos hpos]
+    calc
+      |soft_thresholding (μ : ℝ) t| = |(|t| - (μ : ℝ))⁺ * (((SignType.sign t : SignType) : ℝ))| := by
+        simp [soft_thresholding_apply]
+      _ = |(|t| - (μ : ℝ))⁺| * |(((SignType.sign t : SignType) : ℝ))| := by
+        rw [abs_mul]
+      _ = (|t| - (μ : ℝ))⁺ := by
+        rw [hsign, mul_one, abs_of_nonneg (by positivity)]
+      _ = max (|t| - (μ : ℝ)) 0 := rfl
+
+/-- For a nonnegative threshold, multiplying the soft-threshold magnitude by the input
+real sign recovers the soft-thresholded value. -/
+theorem Real.abs_soft_thresholding_mul_sign
+    (μ : NNReal) (t : ℝ) :
+    |soft_thresholding (μ : ℝ) t| * Real.sign t = soft_thresholding (μ : ℝ) t := by
+  -- Rewrite both sides to the same positive-part times sign expression.
+  rw [show (Real.sign t : ℝ) = (((SignType.sign t : SignType) : ℝ)) by
+    rw [signType_sign_coe_eq_real_sign]]
+  rw [Real.abs_soft_thresholding]
+  rw [soft_thresholding_apply]
+  rfl
 
 end

@@ -205,6 +205,42 @@ theorem is_strongly_convex_function_iff_strongConvexOn_toReal
       exact segmentIneq_of_strongConvexOn_toReal h_ne_bot hsc hx hy ht
     · exact hσ
 
+/-- The real-valued restriction of a strongly convex extended-real-valued function to its
+effective domain is strongly convex with the same modulus. -/
+theorem strongConvexOn_toReal_of_is_strongly_convex_function
+    {f : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ) :
+    StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal) :=
+  (is_strongly_convex_function_iff_strongConvexOn_toReal.mp hf).2.2
+
+/-- A strongly convex extended-real-valued function is convex on its effective domain. -/
+theorem isConvexFunction_of_isStronglyConvex
+    {f : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ) :
+    is_convex_function f := by
+  refine (is_convex_function_iff_convexOn_toReal (f := f) (fun x _ ↦ hf.ne_bot x)).2 ?_
+  have hstrict :
+      StrictConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal) :=
+    (strongConvexOn_toReal_of_is_strongly_convex_function hf).strictConvexOn hf.sigma_pos
+  exact hstrict.convexOn
+
+
+/-- If an extended-real-valued function is strongly convex with a positive modulus, then it is
+strongly convex with every smaller positive modulus. -/
+theorem is_strongly_convex_function.mono
+    {f : E → EReal} {σ₁ σ₂ : ℝ} (hf : is_strongly_convex_function f σ₁)
+    (hσ₂ : 0 < σ₂) (hσ₂σ₁ : σ₂ < σ₁) :
+    is_strongly_convex_function f σ₂ := by
+  rcases is_strongly_convex_function_iff_strongConvexOn_toReal.mp hf with
+    ⟨_, hf_ne_bot, hf_strong⟩
+  exact
+    is_strongly_convex_function_iff_strongConvexOn_toReal.mpr
+      ⟨hσ₂, hf_ne_bot, hf_strong.mono hσ₂σ₁.le⟩
+
+/-- A strongly convex extended-real-valued function has convex effective domain. -/
+theorem is_strongly_convex_function.convex_effective_domain
+    {f : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ) :
+    Convex ℝ (effective_domain f) :=
+  (strongConvexOn_toReal_of_is_strongly_convex_function hf).1
+
 /-- Adding an extended-real-valued function that avoids bottom and whose real-valued restriction
 is convex on its effective domain preserves the strong-convexity modulus. -/
 theorem is_strongly_convex_function_add_of_convexOn_toReal

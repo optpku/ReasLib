@@ -1,0 +1,70 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.Group.PosPart
+public import ReasLib.Optimization.Constraints.Vector
+
+@[expose] public section
+
+universe u
+
+noncomputable section
+
+open WithLp (toLp)
+
+section
+
+variable {E : Type u} {m : ℕ}
+
+/-- The Euclidean norm of the positive part of the inequality-constraint vector `g x`. -/
+def positive_constraint_violation
+    (g : E → Fin m → ℝ) (x : E) : ℝ :=
+  ‖(toLp 2 ((g x)⁺) : EuclideanSpace ℝ (Fin m))‖
+
+-- Proof sketch: unfold `positive_constraint_violation`; it is definitionally the Euclidean norm
+-- of the positive-part vector `[(g x)]_+`.
+/-- Evaluating `positive_constraint_violation g x` gives the Euclidean norm of the positive part
+of the constraint vector `g x`. -/
+@[simp] theorem positive_constraint_violation_def
+    {g : E → Fin m → ℝ} {x : E} :
+    positive_constraint_violation g x =
+      ‖(toLp 2 ((g x)⁺) : EuclideanSpace ℝ (Fin m))‖ := by
+  -- The residual norm is the definition of `positive_constraint_violation`.
+  rfl
+
+end
+
+end
+
+/-- The Euclidean norm of the coordinatewise positive part `[(g(x))]_+` is bounded by the
+Euclidean norm of the full constraint vector `g(x)`. -/
+theorem positive_constraint_violation_norm_le
+    (g : Fin m → E → ℝ) (x : E) :
+    positive_constraint_violation (fun y i ↦ g i y) x ≤
+      ‖dual_projected_subgradient_constraint_vector g x‖ := by
+  let posVec : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 ((fun i : Fin m ↦ g i x)⁺)
+  let constraintVec : EuclideanSpace ℝ (Fin m) := dual_projected_subgradient_constraint_vector g x
+  -- Compare the positive-part and full constraint vectors coordinatewise.
+  have hcoord :
+      ∀ i : Fin m,
+        ‖posVec i‖ ^ (2 : ℕ) ≤ ‖constraintVec i‖ ^ (2 : ℕ) := by
+    intro i
+    have hcoordNorm : ‖posVec i‖ ≤ ‖constraintVec i‖ := by
+      by_cases hi : 0 ≤ g i x
+      · simp [posVec, constraintVec, hi]
+      · have hi' : g i x ≤ 0 := le_of_not_ge hi
+        simp [posVec, constraintVec, hi']
+    nlinarith [hcoordNorm, norm_nonneg (posVec i), norm_nonneg (constraintVec i)]
+  have hPosSq :
+      ‖posVec‖ ^ (2 : ℕ) = ∑ i : Fin m, ‖posVec i‖ ^ (2 : ℕ) := by
+    simpa [posVec] using (PiLp.norm_sq_eq_of_L2 (fun _ : Fin m ↦ ℝ) posVec)
+  have hConstraintSq :
+      ‖constraintVec‖ ^ (2 : ℕ) = ∑ i : Fin m, ‖constraintVec i‖ ^ (2 : ℕ) := by
+    simpa [constraintVec] using (PiLp.norm_sq_eq_of_L2 (fun _ : Fin m ↦ ℝ) constraintVec)
+  have hSq : ‖posVec‖ ^ (2 : ℕ) ≤ ‖constraintVec‖ ^ (2 : ℕ) := by
+    -- Summing the coordinatewise square bounds gives the Euclidean square-norm comparison.
+    rw [hPosSq, hConstraintSq]
+    exact Finset.sum_le_sum fun i _ ↦ hcoord i
+  -- Compare the two nonnegative norms through their squares.
+  rw [positive_constraint_violation_def]
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hSq

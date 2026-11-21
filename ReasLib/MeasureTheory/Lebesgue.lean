@@ -397,11 +397,38 @@ public theorem exists_nonNullMeasurableSet_volume_Icc_real :
 
 namespace Real
 
+/-- A linear self-equivalence of `Fin n → ℝ` pushes Lebesgue volume forward to
+Lebesgue volume scaled by the absolute value of the inverse of its determinant. -/
+public theorem map_linearEquiv_volume_pi_eq_smul_volume_pi (n : ℕ)
+    (L : (Fin n → ℝ) ≃ₗ[ℝ] Fin n → ℝ) :
+    MeasureTheory.Measure.map L (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) =
+      ENNReal.ofReal (abs (LinearEquiv.det L)⁻¹) • MeasureTheory.volume := by
+  have hdet : LinearMap.det L.toLinearMap ≠ 0 := IsUnit.ne_zero L.isUnit_det'
+  simpa only [LinearEquiv.coe_toLinearMap, Units.val_inv_eq_inv_val, LinearEquiv.coe_det] using
+    (map_linearMap_volume_pi_eq_smul_volume_pi (f := L.toLinearMap) hdet)
+
 /-- The volume of a function-order open interval over a nonempty finite real coordinate
 type is the product of the nonnegative coordinate lengths. -/
 public theorem volume_Ioo_pi {ι : Type*} [Fintype ι] [Nonempty ι] {a b : ι → ℝ} :
     MeasureTheory.volume (Set.Ioo a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
   exact (MeasureTheory.measure_congr MeasureTheory.Ioo_ae_eq_Icc).trans volume_Icc_pi
+
+/-- If a half-open coordinate rectangle in `Fin n → ℝ` is contained in the union of a
+sequence of half-open coordinate rectangles, its Lebesgue volume is at most the sum of
+their volumes. -/
+public theorem volume_pi_Ioc_le_tsum_of_cover
+    {n : ℕ} {a b : Fin n → ℝ} (coverA coverB : ℕ → Fin n → ℝ)
+    (hcover :
+      Set.univ.pi (fun i ↦ Set.Ioc (a i) (b i)) ⊆
+        ⋃ k, Set.univ.pi (fun i ↦ Set.Ioc (coverA k i) (coverB k i))) :
+    MeasureTheory.volume (Set.univ.pi (fun i ↦ Set.Ioc (a i) (b i))) ≤
+      ∑' k, MeasureTheory.volume (Set.univ.pi (fun i ↦ Set.Ioc (coverA k i) (coverB k i))) := by
+  calc
+    MeasureTheory.volume (Set.univ.pi (fun i ↦ Set.Ioc (a i) (b i))) ≤
+        MeasureTheory.volume (⋃ k, Set.univ.pi (fun i ↦ Set.Ioc (coverA k i) (coverB k i))) :=
+      MeasureTheory.measure_mono hcover
+    _ ≤ ∑' k, MeasureTheory.volume (Set.univ.pi (fun i ↦ Set.Ioc (coverA k i) (coverB k i))) :=
+      MeasureTheory.measure_iUnion_le _
 
 /-- The closed cube with side length `r⁻¹`, for a nonnegative real `r`, has volume
 `ENNReal.ofReal (r ^ (-(n : ℤ)))` in dimension `n`, including dimension zero. -/
@@ -431,3 +458,140 @@ public theorem volume_Ioo_pi_inv (n : ℕ) (r : ℝ) (hr : 0 ≤ r) (hn : 0 < n)
       exact volume_Icc_pi_inv (n + 1) r hr
 
 end Real
+
+namespace MeasureTheory.Lebesgue
+
+/-- Continuity from below for Lebesgue volume along an increasing sequence of null-measurable sets.-/
+public theorem tendsto_volume_iUnion_atTop
+    (n : ℕ) (A : ℕ → Set (Fin n → ℝ))
+    (h_measurable : ∀ j, NullMeasurableSet (A j)
+      (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))
+    (h_step : ∀ j, A j ⊆ A (j + 1)) :
+    Filter.Tendsto
+      (fun j : ℕ => (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) (A j))
+      Filter.atTop
+      (nhds ((MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) (⋃ j, A j))) := by
+  let _ := h_measurable
+  have h_mono : Monotone A := monotone_nat_of_le_succ h_step
+  convert (MeasureTheory.tendsto_measure_iUnion_atTop
+      (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))) h_mono) using 1 <;> rfl
+
+/-- Continuity from above for completed Lebesgue volume along a decreasing measurable sequence.-/
+public theorem tendsto_volume_completion_iInter_atTop
+    (n : ℕ)
+    (A : ℕ → Set (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
+      (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))))
+    (h_measurable : ∀ j, MeasurableSet (A j))
+    (h_step : ∀ j, A (j + 1) ⊆ A j)
+    (h_finite : MeasureTheory.volume.completion (A 0) < ⊤) :
+    Filter.Tendsto
+      (fun j : ℕ => MeasureTheory.volume.completion (A j))
+      Filter.atTop
+      (nhds (MeasureTheory.volume.completion (⋂ j, A j))) := by
+  have h_antitone : Antitone A := antitone_nat_of_succ_le h_step
+  have h_null : ∀ j, NullMeasurableSet (A j)
+      (MeasureTheory.volume.completion : MeasureTheory.Measure
+        (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
+          (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))) :=
+    fun j => (h_measurable j).nullMeasurableSet
+  have h_exists_finite : ∃ i, (MeasureTheory.volume.completion : MeasureTheory.Measure
+      (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
+        (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))) (A i) ≠ ⊤ :=
+    ⟨0, ne_of_lt h_finite⟩
+  convert (MeasureTheory.tendsto_measure_iInter_atTop
+      (μ := (MeasureTheory.volume.completion : MeasureTheory.Measure
+        (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
+          (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))))
+      h_null h_antitone h_exists_finite) using 1 <;> rfl
+
+/-- Closed inverse-power box volume for an integer side parameter.-/
+public theorem volume_Icc_pi_inv_int (n : ℕ) (q : ℤ) (hq : 1 < q) :
+    (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
+      (Set.Icc (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
+      ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ))) := by
+  exact Real.volume_Icc_pi_inv n (q : ℝ) (by exact_mod_cast (le_of_lt (lt_trans Int.zero_lt_one hq)))
+
+/-- Positive-dimensional open and closed inverse-power box volume identities.-/
+public theorem volume_Ioo_Icc_pi_inv_int (n : ℕ) (q : ℤ) (hq : 1 < q) (hn : 0 < n) :
+    ((MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
+      (Set.Ioo (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
+        ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ)))) ∧
+    ((MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
+      (Set.Icc (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
+        ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ)))) := by
+  exact ⟨Real.volume_Ioo_pi_inv n (q : ℝ)
+      (by exact_mod_cast (le_of_lt (lt_trans Int.zero_lt_one hq))) hn,
+    volume_Icc_pi_inv_int n q hq⟩
+
+/-- Measurability and product formula for a coordinatewise closed box.-/
+public theorem volume_Icc_pi_eq_of_le (n : ℕ) (a b : Fin n → ℝ) (h : ∀ i, a i ≤ b i) :
+    MeasurableSet (Set.Icc a b) ∧
+      (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) (Set.Icc a b) =
+        ENNReal.ofReal (∏ i, (b i - a i)) := by
+  have hMeasurable : MeasurableSet (Set.Icc a b) := isClosed_Icc.measurableSet
+  have hNonneg : ∀ i : Fin n, 0 ≤ b i - a i := fun i => sub_nonneg.mpr (h i)
+  have hVolumeIcc : (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) (Set.Icc a b) =
+      ∏ i : Fin n, ENNReal.ofReal (b i - a i) := by
+    simpa using (Real.volume_Icc_pi (a := a) (b := b))
+  have hProd : (∏ i : Fin n, ENNReal.ofReal (b i - a i)) =
+      ENNReal.ofReal (∏ i : Fin n, (b i - a i)) := by
+    symm
+    simpa using (ENNReal.ofReal_prod_of_nonneg (s := Finset.univ)
+      (f := fun i : Fin n => b i - a i) (fun i hi => hNonneg i))
+  exact ⟨hMeasurable, hVolumeIcc.trans hProd⟩
+
+/-- The symmetric half-open intervals `(-(n + 1), n + 1]` have finite Lebesgue measure
+and exhaust the real line. -/
+private def volume_finiteSpanningSetsIn_ioc :
+    (volume : Measure ℝ).FiniteSpanningSetsIn
+      {S : Set ℝ | ∃ l u, l < u ∧ Set.Ioc l u = S} := by
+  refine ⟨fun n ↦ Set.Ioc (-((n : ℝ) + 1)) ((n : ℝ) + 1), ?_, ?_, ?_⟩
+  · intro n
+    refine ⟨-((n : ℝ) + 1), (n : ℝ) + 1, ?_, rfl⟩
+    have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+    linarith
+  · intro n
+    rw [Real.volume_Ioc]
+    exact ENNReal.ofReal_lt_top
+  · ext x
+    simp only [Set.mem_iUnion, Set.mem_Ioc, Set.mem_univ, iff_true]
+    obtain ⟨n, hn⟩ := exists_nat_gt |x|
+    refine ⟨n, ?_, ?_⟩
+    · have hx : -|x| ≤ x := neg_abs_le x
+      linarith
+    · have hx : x ≤ |x| := le_abs_self x
+      linarith
+
+/-- On the Borel space `Fin n → ℝ`, Lebesgue measure is the unique measure whose value
+on every half-open rectangle `∏ i, (a i, b i]` with `a i < b i` in each coordinate is
+the product of the side lengths. -/
+public theorem existsUnique_measure_pi_Ioc (n : ℕ) :
+    ∃! μ : Measure (Fin n → ℝ),
+      ∀ a b : Fin n → ℝ, (∀ i, a i < b i) →
+        μ (Set.univ.pi fun i ↦ Set.Ioc (a i) (b i)) = ∏ i, ENNReal.ofReal (b i - a i) := by
+  refine ⟨volume, ?_, ?_⟩
+  · intro a b _
+    exact Real.volume_pi_Ioc
+  · intro μ hμ
+    have hpi : Measure.pi (fun _ : Fin n ↦ (volume : Measure ℝ)) = μ := by
+      refine Measure.pi_eq_generateFrom
+        (C := fun _ ↦ {S : Set ℝ | ∃ l u, l < u ∧ Set.Ioc l u = S})
+        (fun _ ↦ (borel_eq_generateFrom_Ioc ℝ).symm)
+        (fun _ ↦ isPiSystem_Ioc (fun x : ℝ ↦ x) (fun x : ℝ ↦ x))
+        (fun _ ↦ volume_finiteSpanningSetsIn_ioc) ?_
+      intro s hs
+      choose a b hab hEq using hs
+      have hrect : Set.univ.pi s = Set.univ.pi (fun i ↦ Set.Ioc (a i) (b i)) :=
+        congrArg (Set.univ.pi) (funext fun i ↦ (hEq i).symm)
+      rw [hrect]
+      calc
+        μ (Set.univ.pi fun i ↦ Set.Ioc (a i) (b i)) = ∏ i, ENNReal.ofReal (b i - a i) :=
+          hμ a b hab
+        _ = ∏ i, volume (s i) := by
+          congr with i
+          rw [← hEq i, Real.volume_Ioc]
+    calc
+      μ = Measure.pi (fun _ : Fin n ↦ (volume : Measure ℝ)) := hpi.symm
+      _ = volume := volume_pi.symm
+
+end MeasureTheory.Lebesgue

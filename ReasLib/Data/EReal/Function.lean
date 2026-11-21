@@ -40,6 +40,44 @@ def realEpigraph (f : X → EReal) : Set (X × ℝ) :=
     (x, y) ∈ realEpigraph f ↔ f x ≤ (y : EReal) :=
   Iff.rfl
 
+/-- Inclusion of real-height epigraphs reverses the pointwise order on extended-real functions. -/
+theorem realEpigraph_subset_realEpigraph_iff {f g : X → EReal} :
+    realEpigraph f ⊆ realEpigraph g ↔ g ≤ f := by
+  constructor
+  · intro hs x
+    by_contra! hx
+    obtain ⟨r, hf, hg⟩ := EReal.lt_iff_exists_real_btwn.mp hx
+    exact hg.not_ge (mem_realEpigraph.mp (hs (mem_realEpigraph.mpr hf.le)))
+  · intro h p hp
+    exact (h p.1).trans hp
+
+/-- The real-valued graph of an extended-real-valued function. -/
+def realGraph (f : X → EReal) : Set (X × ℝ) :=
+  {p | f p.1 = (p.2 : EReal)}
+
+/-- Membership in the real-valued graph is equality with the function value. -/
+@[simp] theorem mem_realGraph {f : X → EReal} {x : X} {y : ℝ} :
+    (x, y) ∈ realGraph f ↔ f x = (y : EReal) :=
+  Iff.rfl
+
+/-- The sublevel set of an extended-real-valued function at a real threshold. -/
+def realSublevelSet (f : X → EReal) (a : ℝ) : Set X :=
+  f ⁻¹' Set.Iic (a : EReal)
+
+/-- Membership in a real sublevel set is boundedness by its threshold. -/
+@[simp] theorem mem_realSublevelSet {f : X → EReal} {a : ℝ} {x : X} :
+    x ∈ realSublevelSet f a ↔ f x ≤ (a : EReal) :=
+  Iff.rfl
+
+/-- The strict sublevel set of an extended-real-valued function at a real threshold. -/
+def strictRealSublevelSet (f : X → EReal) (a : ℝ) : Set X :=
+  f ⁻¹' Set.Iio (a : EReal)
+
+/-- Membership in a strict real sublevel set is strict boundedness by its threshold. -/
+@[simp] theorem mem_strictRealSublevelSet {f : X → EReal} {a : ℝ} {x : X} :
+    x ∈ strictRealSublevelSet f a ↔ f x < (a : EReal) :=
+  Iff.rfl
+
 /-- The real-height epigraph is the preimage of the canonical `EReal` epigraph under the
 height inclusion `ℝ → EReal`. -/
 theorem realEpigraph_eq_preimage_epigraph (f : X → EReal) :

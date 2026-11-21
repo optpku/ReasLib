@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.Linarith
+public import ReasLib.Topology.UniformSpace.UniformConvergence
 
 @[expose] public section
 
@@ -247,5 +248,17 @@ theorem continuousSpace_subset_space
   intro f hf
   dsimp [continuousSpace] at hf
   exact hf.1
+
+
+/-- Uniform convergence of a sequence of continuous functions yields a continuous limit. -/
+theorem continuous_of_tendstoUniformly
+    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    (fseq : ℕ → X → Y) (f : X → Y)
+    (hcont : ∀ n, Continuous (fseq n))
+    (hconv : TendstoUniformly fseq f Filter.atTop) :
+    Continuous f := by
+  have hFreq : ∃ᶠ n in Filter.atTop, Continuous (fseq n) :=
+    Filter.Frequently.of_forall hcont
+  exact hconv.continuous hFreq
 
 end BoundedFunction

@@ -1,6 +1,17 @@
+/-
+Authors: Zichen Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
+-/
+
 module
 
 public import Mathlib.Analysis.PSeries
+public import ReasLib.Analysis.SpecialFunctions.Pow
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import ReasLib.Analysis.Asymptotics.TailSum
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.MetricSpace.Bounded
 
@@ -78,5 +89,474 @@ theorem Real.harmonic_partial_sums_unbounded :
       exact le_trans hge_t hle
     have hcontr := hB (Set.mem_range_self N)
     linarith
+
+end
+
+public section
+
+open Filter
+open scoped Asymptotics
+
+namespace Real
+
+/-- For `q < -1` and a positive natural endpoint `N`, the discrete real-power tail
+exceeds its integral over `(N, ∞)` by a nonnegative amount at most `N ^ q`. -/
+theorem rpowTail_error {q : ℝ} (hq : q < -1) (N : ℕ) (hN : 0 < N) :
+    0 ≤ (∑' n : ℕ, ((n + N : ℕ) : ℝ) ^ q) -
+        (-(N : ℝ) ^ (q + 1) / (q + 1)) ∧
+      (∑' n : ℕ, ((n + N : ℕ) : ℝ) ^ q) -
+        (-(N : ℝ) ^ (q + 1) / (q + 1)) ≤ (N : ℝ) ^ q := by
+  have hNreal : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hqnonpos : q ≤ 0 := by
+    linarith
+  have hanti : AntitoneOn (fun x : ℝ ↦ x ^ q) (Set.Ici (N : ℝ)) := by
+    intro x hx y hy hxy
+    exact Real.rpow_le_rpow_of_nonpos (hNreal.trans_le hx) hxy hqnonpos
+  have hnonneg : ∀ x ∈ Set.Ioi (N : ℝ), 0 ≤ x ^ q := by
+    intro x hx
+    exact Real.rpow_nonneg (hNreal.trans hx).le q
+  have hintegrable : MeasureTheory.IntegrableOn (fun x : ℝ ↦ x ^ q) (Set.Ioi (N : ℝ)) :=
+    integrableOn_Ioi_rpow_of_lt hq hNreal
+  have hsum : Summable (fun n : ℕ ↦ (n : ℝ) ^ q) := Real.summable_nat_rpow.mpr hq
+  have hshift : Summable (fun n : ℕ ↦ ((n + N : ℕ) : ℝ) ^ q) :=
+    (summable_nat_add_iff N).mpr hsum
+  have hsplit : (∑' n : ℕ, ((n + N : ℕ) : ℝ) ^ q) =
+      (N : ℝ) ^ q + ∑' n : ℕ, ((n + N + 1 : ℕ) : ℝ) ^ q := by
+    simpa only [Nat.zero_add, Nat.add_right_comm] using hshift.tsum_eq_zero_add
+  have hlower := hanti.integral_le_tsum_comp_add N hsum hnonneg
+  have hupper := hanti.tsum_comp_add_le_integral N hintegrable hnonneg
+  rw [integral_Ioi_rpow_of_lt hq hNreal] at hlower hupper
+  constructor
+  · linarith
+  · linarith
+
+/-- For `q < -1` and natural endpoints `0 < A ≤ B`, the real-power
+sum over `[A, B)` differs from the integral between its endpoints by at most
+`A ^ q`. The bound follows by subtracting the two controlled infinite tails. -/
+theorem rpowSegment_abs_error {q : ℝ} (hq : q < -1) (A B : ℕ)
+    (hA : 0 < A) (hAB : A ≤ B) :
+    |(∑ n ∈ Finset.Ico A B, (n : ℝ) ^ q) -
+      (-(A : ℝ) ^ (q + 1) / (q + 1) - -(B : ℝ) ^ (q + 1) / (q + 1))| ≤
+      (A : ℝ) ^ q := by
+  have hB : 0 < B := hA.trans_le hAB
+  have htailA := rpowTail_error hq A hA
+  have htailB := rpowTail_error hq B hB
+  have hqnonpos : q ≤ 0 := by
+    linarith
+  have hterm : (B : ℝ) ^ q ≤ (A : ℝ) ^ q :=
+    Real.rpow_le_rpow_of_nonpos (Nat.cast_pos.mpr hA) (Nat.cast_le.mpr hAB) hqnonpos
+  have hsum : Summable (fun n : ℕ ↦ (n : ℝ) ^ q) := Real.summable_nat_rpow.mpr hq
+  have hdecompose : (∑ n ∈ Finset.Ico A B, (n : ℝ) ^ q) +
+      (∑' n : ℕ, ((n + B : ℕ) : ℝ) ^ q) =
+      ∑' n : ℕ, ((n + A : ℕ) : ℝ) ^ q := by
+    rw [Finset.sum_Ico_eq_sub _ hAB]
+    linarith [hsum.sum_add_tsum_nat_add A, hsum.sum_add_tsum_nat_add B]
+  apply abs_le.mpr
+  constructor
+  · linarith [htailA.1, htailB.2]
+  · linarith [htailA.2, htailB.1]
+
+/-- For every positive natural `N`, the sum of `n ^ (-4 / 3)`
+over `[N ^ 3, (N + 1) ^ 3)` differs from `3 / (N * (N + 1))` by at most
+`N ^ (-4)`, uniformly for `N ≥ 1`. -/
+theorem quarticCubicBlock_abs_error (N : ℕ) (hN : 0 < N) :
+    |(∑ n ∈ Finset.Ico (N ^ 3) ((N + 1) ^ 3), (n : ℝ) ^ (-4 / 3 : ℝ)) -
+      3 / ((N : ℝ) * (N + 1))| ≤ (N : ℝ) ^ (-4 : ℤ) := by
+  have hq : (-4 / 3 : ℝ) < -1 := by
+    norm_num
+  have hAB : N ^ 3 ≤ (N + 1) ^ 3 := Nat.pow_le_pow_left (Nat.le_succ N) 3
+  have herror := rpowSegment_abs_error hq (N ^ 3) ((N + 1) ^ 3) (pow_pos hN 3) hAB
+  have hexponent : (-4 / 3 : ℝ) + 1 = -(1 : ℝ) / 3 := by
+    norm_num
+  have hprimitive : -((N ^ 3 : ℕ) : ℝ) ^ ((-4 / 3 : ℝ) + 1) / ((-4 / 3 : ℝ) + 1) -
+      -(((N + 1) ^ 3 : ℕ) : ℝ) ^ ((-4 / 3 : ℝ) + 1) / ((-4 / 3 : ℝ) + 1) =
+      3 / ((N : ℝ) * (N + 1)) := by
+    rw [hexponent, cubic_rpow_neg_third N, cubic_rpow_neg_third (N + 1)]
+    simp only [Nat.cast_add, Nat.cast_one]
+    have hNreal : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
+    have hnext : (N : ℝ) + 1 ≠ 0 := by
+      positivity
+    field_simp
+    ring
+  have hterm : ((N ^ 3 : ℕ) : ℝ) ^ (-4 / 3 : ℝ) = (N : ℝ) ^ (-4 : ℤ) :=
+    cubic_rpow_neg_nat N 4
+  rwa [hprimitive, hterm] at herror
+
+/-- The tail of the real `p`-series with exponent `s > 1` is asymptotic to
+`(s - 1)⁻¹ * j ^ (1 - s)`. -/
+theorem tsum_nat_add_rpow_isEquivalent {s : ℝ} (hs : 1 < s) :
+    (fun j : ℕ ↦ ∑' k : ℕ, (j + k : ℝ) ^ (-s)) ~[atTop]
+      (fun j : ℕ ↦ (s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) := by
+  have hsummableExponent : -s < -1 := by
+    linarith
+  have hnegativeExponent : -s ≤ 0 := by
+    linarith
+  have hshiftedExponent : -s + 1 = -(s - 1) := by
+    ring_nf
+  have herrorExponent : -s - (1 - s) = -1 := by
+    ring_nf
+  have hsummable : Summable (fun n : ℕ ↦ (n : ℝ) ^ (-s)) :=
+    Real.summable_nat_rpow.mpr hsummableExponent
+  have hIntegral (j : ℕ) (hj : 0 < j) :
+      ∫ x : ℝ in Set.Ioi (j : ℝ), x ^ (-s) =
+        (s - 1)⁻¹ * (j : ℝ) ^ (1 - s) := by
+    rw [integral_Ioi_rpow_of_lt hsummableExponent (Nat.cast_pos.mpr hj)]
+    rw [hshiftedExponent, neg_div_neg_eq]
+    ring_nf
+  have hAntitone (j : ℕ) (hj : 0 < j) :
+      AntitoneOn (fun x : ℝ ↦ x ^ (-s)) (Set.Ici (j : ℝ)) := by
+    refine (Real.antitoneOn_rpow_Ioi_of_exponent_nonpos hnegativeExponent).mono ?_
+    intro x hx
+    exact (Nat.cast_pos.mpr hj).trans_le (Set.mem_Ici.mp hx)
+  have hLower : ∀ᶠ j : ℕ in atTop,
+      (s - 1)⁻¹ * (j : ℝ) ^ (1 - s) ≤ ∑' k : ℕ, (j + k : ℝ) ^ (-s) := by
+    filter_upwards [eventually_gt_atTop 0] with j hj
+    rw [← hIntegral j hj]
+    simpa only [Nat.cast_add, Nat.add_comm] using
+      (hAntitone j hj).integral_le_tsum_comp_add j hsummable
+        (fun x hx ↦ Real.rpow_nonneg (le_of_lt ((Nat.cast_pos.mpr hj).trans hx)) _)
+  have hUpper : ∀ᶠ j : ℕ in atTop,
+      (∑' k : ℕ, (j + k : ℝ) ^ (-s)) ≤
+        (j : ℝ) ^ (-s) + (s - 1)⁻¹ * (j : ℝ) ^ (1 - s) := by
+    filter_upwards [eventually_gt_atTop 0] with j hj
+    have hshift : Summable (fun k : ℕ ↦ (j + k : ℝ) ^ (-s)) := by
+      simpa only [Nat.cast_add, Nat.add_comm] using (summable_nat_add_iff j).mpr hsummable
+    have htail := (hAntitone j hj).tsum_comp_add_le_integral j
+      (integrableOn_Ioi_rpow_of_lt hsummableExponent (Nat.cast_pos.mpr hj))
+      (fun x hx ↦ Real.rpow_nonneg (le_of_lt ((Nat.cast_pos.mpr hj).trans hx)) _)
+    have htail' : (∑' k : ℕ, (k + j + 1 : ℝ) ^ (-s)) ≤
+        ∫ x : ℝ in Set.Ioi (j : ℝ), x ^ (-s) := by
+      simpa only [Nat.cast_add, Nat.cast_one] using htail
+    calc
+      (∑' k : ℕ, (j + k : ℝ) ^ (-s)) =
+          (j : ℝ) ^ (-s) + ∑' k : ℕ, (k + j + 1 : ℝ) ^ (-s) := by
+            simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.add_zero, Nat.zero_add,
+              add_zero, zero_add, add_assoc, add_comm, add_left_comm] using hshift.tsum_eq_zero_add
+      _ ≤ (j : ℝ) ^ (-s) + ∫ x : ℝ in Set.Ioi (j : ℝ), x ^ (-s) :=
+        add_le_add_right htail' _
+      _ = (j : ℝ) ^ (-s) + (s - 1)⁻¹ * (j : ℝ) ^ (1 - s) := by
+        rw [hIntegral j hj]
+  have hdenPos : ∀ᶠ j : ℕ in atTop,
+      0 < (s - 1)⁻¹ * (j : ℝ) ^ (1 - s) := by
+    filter_upwards [eventually_gt_atTop 0] with j hj
+    positivity
+  rw [Asymptotics.isEquivalent_iff_tendsto_one (hdenPos.mono fun _ hj ↦ hj.ne')]
+  have hErrorEq : ∀ᶠ j : ℕ in atTop,
+      (j : ℝ) ^ (-s) / ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) =
+        (s - 1) * (j : ℝ)⁻¹ := by
+    filter_upwards [eventually_gt_atTop 0] with j hj
+    calc
+      (j : ℝ) ^ (-s) / ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) =
+          (s - 1) * ((j : ℝ) ^ (-s) / (j : ℝ) ^ (1 - s)) := by
+            field_simp [ne_of_gt (sub_pos.mpr hs),
+              (Real.rpow_pos_of_pos (Nat.cast_pos.mpr hj) _).ne']
+      _ = (s - 1) * (j : ℝ) ^ (-s - (1 - s)) := by
+        exact congrArg ((s - 1) * ·) (Real.rpow_sub (Nat.cast_pos.mpr hj) _ _).symm
+      _ = (s - 1) * (j : ℝ)⁻¹ := by
+        rw [herrorExponent, Real.rpow_neg_one]
+  have hErrorTendsto : Tendsto
+      (fun j : ℕ ↦ (j : ℝ) ^ (-s) / ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)))
+      atTop (nhds 0) := by
+    apply Tendsto.congr' (hErrorEq.mono fun _ hj ↦ hj.symm)
+    have hconst : Tendsto (fun _ : ℕ ↦ s - 1) atTop (nhds (s - 1)) :=
+      tendsto_const_nhds
+    simpa only [Function.comp_apply, mul_zero] using hconst.mul
+      (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop)
+  have hUpperTendsto : Tendsto
+      (fun j : ℕ ↦ 1 + (j : ℝ) ^ (-s) / ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)))
+      atTop (nhds 1) := by
+    simpa only [add_zero] using tendsto_const_nhds.add hErrorTendsto
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    hUpperTendsto ?_ ?_
+  · filter_upwards [hLower, hdenPos] with j hj hpos
+    exact (one_le_div hpos).mpr hj
+  · filter_upwards [hUpper, hdenPos] with j hj hpos
+    calc
+      (∑' k : ℕ, (j + k : ℝ) ^ (-s)) /
+          ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) ≤
+          ((j : ℝ) ^ (-s) + (s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) /
+            ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) :=
+        (div_le_div_iff_of_pos_right hpos).mpr hj
+      _ = 1 + (j : ℝ) ^ (-s) /
+          ((s - 1)⁻¹ * (j : ℝ) ^ (1 - s)) := by
+        rw [add_div, div_self hpos.ne']
+        ring_nf
+
+section
+
+open Finset
+
+/-- Each summand of the inverse-square series starting at `k + 1` is nonnegative. -/
+private lemma shifted_inv_sq_nonneg (k n : ℕ) :
+    0 ≤ (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹ := by
+  positivity
+
+/-- The first `n` inverse-square terms starting at `k + 1` sum to the inverse-square
+sum over the open interval `(k, k + n + 1)` in `ℕ`. -/
+private lemma sum_range_shifted_inv_sq_eq_sum_Ioo_inv_sq (k n : ℕ) :
+    (∑ i ∈ range n, (((i + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹) =
+      ∑ i ∈ Ioo k (k + n + 1), (((i : ℝ) ^ 2)⁻¹) := by
+  -- Rewrite the shifted range as an interval translated by `k + 1`.
+  rw [Finset.range_eq_Ico]
+  rw [Finset.sum_Ico_add' (fun i : ℕ ↦ (((i : ℝ) ^ 2)⁻¹)) 0 n (k + 1)]
+  rw [Nat.zero_add, Nat.add_assoc]
+  -- The translated interval is exactly `Ioo k (k + n + 1)`.
+  congr 1
+  ext i
+  simp only [mem_Ico, mem_Ioo]
+  omega
+
+/-- The inverse-square series starting at `k + 1` is bounded by
+`2 / (k + 1)`. -/
+private lemma tsum_shifted_inv_sq_le_two_div (k : ℕ) :
+    (∑' n : ℕ, (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹) ≤ 2 / ((k + 1 : ℕ) : ℝ) := by
+  -- Compare every partial sum with the standard interval estimate from mathlib.
+  refine Real.tsum_le_of_sum_range_le (shifted_inv_sq_nonneg k) ?_
+  intro n
+  calc
+    ∑ i ∈ range n, (((i + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹
+      = ∑ i ∈ Ioo k (k + n + 1), (((i : ℝ) ^ 2)⁻¹) :=
+        sum_range_shifted_inv_sq_eq_sum_Ioo_inv_sq k n
+    _ ≤ 2 / ((k + 1 : ℕ) : ℝ) := by
+      simpa using (sum_Ioo_inv_sq_le k (k + n + 1) : _)
+
+/-- For real `x`, the inverse-square series starting at `⌊x⌋₊ + 1`,
+multiplied by `2 * x`, is at most `4`. -/
+private lemma two_mul_tsum_nat_add_floor_add_one_inv_sq_le_four (x : ℝ) :
+    2 * x * (∑' n : ℕ, (((n + (⌊x⌋₊ + 1) : ℕ) : ℝ) ^ 2)⁻¹) ≤ 4 := by
+  let k : ℕ := ⌊x⌋₊
+  let tail : ℝ := ∑' n : ℕ, (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹
+  -- First apply the canonical tail estimate with the shifted starting index.
+  have htail : tail ≤ 2 / ((k + 1 : ℕ) : ℝ) := by
+    simpa [tail] using tsum_shifted_inv_sq_le_two_div k
+  have hk_pos : 0 < ((k + 1 : ℕ) : ℝ) := by
+    positivity
+  -- The floor inequality gives `x ≤ k + 1`.
+  have hxk : x ≤ ((k + 1 : ℕ) : ℝ) := by
+    exact (Nat.lt_succ_floor x).le
+  have htail_nonneg : 0 ≤ tail := by
+    exact tsum_nonneg (shifted_inv_sq_nonneg k)
+  have hmul : tail * ((k + 1 : ℕ) : ℝ) ≤ 2 := by
+    exact (le_div_iff₀ hk_pos).mp htail
+  -- Monotonicity transfers the bound from `k + 1` down to `x`.
+  have hxtail : x * tail ≤ 2 := by
+    calc
+      x * tail ≤ ((k + 1 : ℕ) : ℝ) * tail := by gcongr
+      _ = tail * ((k + 1 : ℕ) : ℝ) := by ring
+      _ ≤ 2 := hmul
+  have htwo : 2 * x * tail ≤ 4 := by
+    nlinarith
+  simpa [k, tail, mul_assoc, mul_left_comm, mul_comm] using htwo
+
+/-- For nonnegative real `x`, the inverse-square sum over naturals strictly above `x`
+is the shifted series starting at `⌊x⌋₊ + 1`. -/
+private lemma nat_tail_subtype_tsum_eq_shifted_floor_tail {x : ℝ} (hx : 0 ≤ x) :
+    (∑' n : {n : ℕ // x < (n : ℝ)}, ((n : ℝ) ^ 2)⁻¹) =
+      ∑' n : ℕ, (((n + (⌊x⌋₊ + 1) : ℕ) : ℝ) ^ 2)⁻¹ := by
+  let k : ℕ := ⌊x⌋₊
+  have hset :
+      {n : ℕ | x < (n : ℝ)} = {n : ℕ | n ∉ range (k + 1)} := by
+    ext n
+    change x < (n : ℝ) ↔ n ∉ range (k + 1)
+    rw [Finset.mem_range, Nat.not_lt, Nat.succ_le_iff]
+    exact (Nat.floor_lt hx).symm
+  let e : {n : ℕ // x < (n : ℝ)} ≃ {n : ℕ // n ∉ range (k + 1)} := Equiv.setCongr hset
+  -- First replace the tail condition by the complement of `range (k + 1)`.
+  calc
+    (∑' n : {n : ℕ // x < (n : ℝ)}, ((n : ℝ) ^ 2)⁻¹) =
+        ∑' n : {n : ℕ // n ∉ range (k + 1)}, ((n : ℝ) ^ 2)⁻¹ := by
+          have he (n : {n : ℕ // x < (n : ℝ)}) : (e n : ℕ) = (n : ℕ) := rfl
+          simpa only [he] using
+            e.tsum_eq (fun n : {n : ℕ // n ∉ range (k + 1)} ↦ ((n : ℝ) ^ 2)⁻¹)
+    -- Then use `notMemRangeEquiv` to identify that complement with a shifted copy of `ℕ`.
+    _ = ∑' n : ℕ, ((((notMemRangeEquiv (k + 1)).symm n : ℕ) : ℝ) ^ 2)⁻¹ := by
+          simpa using
+            ((notMemRangeEquiv (k + 1)).symm.tsum_eq
+              (fun n : {n : ℕ // n ∉ range (k + 1)} ↦ ((n : ℝ) ^ 2)⁻¹)).symm
+    -- Finally, `notMemRangeEquiv` shifts the index by exactly `k + 1`.
+    _ = ∑' n : ℕ, (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹ := by
+          simp
+
+/-- For nonnegative real `x`, twice `x` times the inverse-square sum over natural
+numbers strictly greater than `x` is at most `4`. -/
+theorem two_mul_tsum_nat_tail_inv_sq_le_four {x : ℝ} (hx : 0 ≤ x) :
+    2 * x * (∑' n : {n : ℕ // x < (n : ℝ)}, ((n : ℝ) ^ 2)⁻¹) ≤ 4 := by
+  -- Rewrite the subtype-indexed tail as the shifted series starting at `⌊x⌋₊ + 1`.
+  rw [nat_tail_subtype_tsum_eq_shifted_floor_tail hx]
+  -- The remaining estimate is exactly the shifted-tail bound proved above.
+  exact two_mul_tsum_nat_add_floor_add_one_inv_sq_le_four x
+
+end
+
+end Real
+
+namespace Asymptotics.IsEquivalent
+
+/-- If `ε j` is asymptotic to `C * j ^ (-1 / p)` for positive `C` and `p`,
+then the sequence `ε j ^ q` is summable exactly when `p < q`. -/
+theorem summable_rpow_iff {ε : ℕ → ℝ} {C p q : ℝ}
+    (hε : ε ~[atTop] (fun j ↦ C * (j : ℝ) ^ (-1 / p))) (hC : 0 < C) (hp : 0 < p) :
+    Summable (fun j ↦ ε j ^ q) ↔ p < q := by
+  have hpow := Asymptotics.IsEquivalent.rpow (r := q)
+    (fun j ↦ mul_nonneg hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _)) hε
+  refine hpow.summable_iff_nat.trans ?_
+  have hcomparison :
+      (fun j : ℕ ↦ C * (j : ℝ) ^ (-1 / p)) ^ q =
+        (fun j : ℕ ↦ C ^ q * (j : ℝ) ^ (-q / p)) := by
+    funext j
+    rw [Pi.pow_apply, Real.mul_rpow hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _),
+      ← Real.rpow_mul (Nat.cast_nonneg j)]
+    congr 2
+    field_simp [hp.ne']
+  rw [hcomparison, summable_mul_left_iff (Real.rpow_pos_of_pos hC q).ne',
+    Real.summable_nat_rpow]
+  constructor
+  · intro h
+    have h' := (div_lt_iff₀ hp).mp h
+    linarith
+  · intro h
+    apply (div_lt_iff₀ hp).mpr
+    linarith
+
+/-- If `ε j` is asymptotic to `C * j ^ (-1 / p)` for positive `C` and `p`, then
+for `p < q` its shifted `q`-power tail has sharp asymptotic coefficient
+`C ^ q * (p / (q - p))`. -/
+theorem tail_rpow_isEquivalent {ε : ℕ → ℝ} {C p q : ℝ}
+    (hε : ε ~[atTop] (fun j ↦ C * (j : ℝ) ^ (-1 / p))) (hC : 0 < C)
+    (hp : 0 < p) (hq : p < q) :
+    (fun j : ℕ ↦ ∑' k : ℕ, ε (j + k) ^ q) ~[atTop]
+      (fun j : ℕ ↦ C ^ q * (p / (q - p)) * (j : ℝ) ^ (1 - q / p)) := by
+  have hpow := Asymptotics.IsEquivalent.rpow (r := q)
+    (fun j ↦ mul_nonneg hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _)) hε
+  have hcomparison :
+      (fun j : ℕ ↦ C * (j : ℝ) ^ (-1 / p)) ^ q =
+        (fun j : ℕ ↦ C ^ q * (j : ℝ) ^ (-q / p)) := by
+    funext j
+    rw [Pi.pow_apply, Real.mul_rpow hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _),
+      ← Real.rpow_mul (Nat.cast_nonneg j)]
+    congr 2
+    field_simp [hp.ne']
+  rw [hcomparison] at hpow
+  have hexponent : -q / p < -1 := by
+    apply (div_lt_iff₀ hp).mpr
+    linarith
+  have hcomparisonSummable : Summable (fun j : ℕ ↦ C ^ q * (j : ℝ) ^ (-q / p)) :=
+    (Real.summable_nat_rpow.mpr hexponent).mul_left (C ^ q)
+  have hcomparisonPos : ∀ᶠ j : ℕ in atTop, 0 < C ^ q * (j : ℝ) ^ (-q / p) := by
+    filter_upwards [eventually_gt_atTop 0] with j hj
+    exact mul_pos (Real.rpow_pos_of_pos hC q) (Real.rpow_pos_of_pos (Nat.cast_pos.mpr hj) _)
+  -- First pass the asymptotic equivalence through shifted summation.
+  have htail := tsum_nat_add hpow hcomparisonSummable hcomparisonPos
+  have hratio : 1 < q / p := by
+    apply (lt_div_iff₀ hp).mpr
+    linarith
+  have hbase := Real.tsum_nat_add_rpow_isEquivalent hratio
+  have hscaled := (IsEquivalent.refl : (fun _ : ℕ ↦ C ^ q) ~[atTop] fun _ ↦ C ^ q).mul hbase
+  have htailComparison : ∀ j : ℕ,
+      (∑' k : ℕ, C ^ q * ((j + k : ℕ) : ℝ) ^ (-q / p)) =
+        C ^ q * ∑' k : ℕ, (j + k : ℝ) ^ (-(q / p)) := by
+    intro j
+    have hshift : Summable (fun k : ℕ ↦ (j + k : ℝ) ^ (-q / p)) := by
+      simpa only [Nat.cast_add, Nat.add_comm] using
+        (summable_nat_add_iff j).mpr (Real.summable_nat_rpow.mpr hexponent)
+    simpa only [Nat.cast_add, neg_div] using hshift.tsum_mul_left (C ^ q)
+  have hcoefficient : (q / p - 1)⁻¹ = p / (q - p) := by
+    field_simp [hp.ne', sub_ne_zero.mpr hq.ne]
+  have hscaled' :
+      (fun j : ℕ ↦ ∑' k : ℕ, C ^ q * ((j + k : ℕ) : ℝ) ^ (-q / p)) ~[atTop]
+        (fun j : ℕ ↦ C ^ q * (p / (q - p)) * (j : ℝ) ^ (1 - q / p)) := by
+    refine hscaled.congr_left (Eventually.of_forall fun j ↦ ?_) |>.congr_right
+      (Eventually.of_forall fun j ↦ ?_)
+    · simpa only [Pi.mul_apply] using (htailComparison j).symm
+    · simp only [Pi.mul_apply]
+      rw [hcoefficient]
+      ring_nf
+  simpa only [Pi.pow_apply] using htail.trans hscaled'
+
+/-- If `ε j` is asymptotic to `C * j ^ (-1 / p)` for positive `C` and `p`, then
+for `p < q` its shifted `q`-power tail is asymptotic to
+`C ^ p * (p / (q - p)) * ε j ^ (q - p)`. -/
+theorem tail_rpow_isEquivalent_self {ε : ℕ → ℝ} {C p q : ℝ}
+    (hε : ε ~[atTop] (fun j ↦ C * (j : ℝ) ^ (-1 / p))) (hC : 0 < C)
+    (hp : 0 < p) (hq : p < q) :
+    (fun j : ℕ ↦ ∑' k : ℕ, ε (j + k) ^ q) ~[atTop]
+      (fun j : ℕ ↦ C ^ p * (p / (q - p)) * ε j ^ (q - p)) := by
+  have hpow := Asymptotics.IsEquivalent.rpow (r := q - p)
+    (fun j ↦ mul_nonneg hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _)) hε
+  have hcomparison :
+      (fun j : ℕ ↦ C * (j : ℝ) ^ (-1 / p)) ^ (q - p) =
+        (fun j : ℕ ↦ C ^ (q - p) * (j : ℝ) ^ (1 - q / p)) := by
+    funext j
+    rw [Pi.pow_apply, Real.mul_rpow hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _),
+      ← Real.rpow_mul (Nat.cast_nonneg j)]
+    congr 2
+    field_simp [hp.ne']
+    ring_nf
+  rw [hcomparison] at hpow
+  have htail := tail_rpow_isEquivalent hε hC hp hq
+  have hscaled :
+      (fun j : ℕ ↦ C ^ p * (p / (q - p)) * ε j ^ (q - p)) ~[atTop]
+        (fun j : ℕ ↦ C ^ p * (p / (q - p)) *
+          (C ^ (q - p) * (j : ℝ) ^ (1 - q / p))) := by
+    have hconst :
+        (fun _ : ℕ ↦ C ^ p * (p / (q - p))) ~[atTop]
+          (fun _ : ℕ ↦ C ^ p * (p / (q - p))) := IsEquivalent.refl
+    have hmul := hconst.mul hpow
+    convert hmul using 1 <;> (try funext j) <;>
+      simp only [Pi.mul_apply, Pi.pow_apply]
+  have hcoeff : ∀ j : ℕ,
+      C ^ q * (p / (q - p)) * (j : ℝ) ^ (1 - q / p) =
+        C ^ p * (p / (q - p)) *
+          (C ^ (q - p) * (j : ℝ) ^ (1 - q / p)) := by
+    intro j
+    have hCpow : C ^ q = C ^ p * C ^ (q - p) := by
+      calc
+        C ^ q = C ^ (p + (q - p)) := by
+          congr 1
+          ring
+        _ = C ^ p * C ^ (q - p) := Real.rpow_add hC _ _
+    rw [hCpow]
+    ring
+  have htail' := htail.congr_right (Eventually.of_forall hcoeff)
+  exact htail'.trans hscaled.symm
+
+/-- Under the same power-scale asymptotic hypotheses, the shifted `q`-power tail is
+`O(j ^ (1 - q / p))` whenever `p < q`. -/
+theorem tail_rpow_isBigO {ε : ℕ → ℝ} {C p q : ℝ}
+    (hε : ε ~[atTop] (fun j ↦ C * (j : ℝ) ^ (-1 / p))) (hC : 0 < C)
+    (hp : 0 < p) (hq : p < q) :
+    (fun j : ℕ ↦ ∑' k : ℕ, ε (j + k) ^ q) =O[atTop]
+      (fun j : ℕ ↦ (j : ℝ) ^ (1 - q / p)) := by
+  exact (tail_rpow_isEquivalent hε hC hp hq).isBigO.trans
+    (isBigO_const_mul_self (C ^ q * (p / (q - p)))
+      (fun j : ℕ ↦ (j : ℝ) ^ (1 - q / p)) atTop)
+
+/-- Under the same power-scale asymptotic hypotheses, the shifted `q`-power tail is
+`O(ε j ^ (q - p))` whenever `p < q`. -/
+theorem tail_rpow_isBigO_self {ε : ℕ → ℝ} {C p q : ℝ}
+    (hε : ε ~[atTop] (fun j ↦ C * (j : ℝ) ^ (-1 / p))) (hC : 0 < C)
+    (hp : 0 < p) (hq : p < q) :
+    (fun j : ℕ ↦ ∑' k : ℕ, ε (j + k) ^ q) =O[atTop]
+      (fun j : ℕ ↦ ε j ^ (q - p)) := by
+  have hpow := Asymptotics.IsEquivalent.rpow (r := q - p)
+    (fun j ↦ mul_nonneg hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _)) hε
+  have hcomparison :
+      (fun j : ℕ ↦ C * (j : ℝ) ^ (-1 / p)) ^ (q - p) =
+        (fun j : ℕ ↦ C ^ (q - p) * (j : ℝ) ^ (1 - q / p)) := by
+    funext j
+    rw [Pi.pow_apply, Real.mul_rpow hC.le (Real.rpow_nonneg (Nat.cast_nonneg j) _),
+      ← Real.rpow_mul (Nat.cast_nonneg j)]
+    congr 2
+    field_simp [hp.ne']
+    ring_nf
+  rw [hcomparison] at hpow
+  have hindex : (fun j : ℕ ↦ (j : ℝ) ^ (1 - q / p)) =O[atTop]
+      (fun j : ℕ ↦ ε j ^ (q - p)) := by
+    have hconstant : C ^ (q - p) ≠ 0 := (Real.rpow_pos_of_pos hC _).ne'
+    exact (isBigO_self_const_mul hconstant
+      (fun j : ℕ ↦ (j : ℝ) ^ (1 - q / p)) atTop).trans hpow.isBigO_symm
+  exact (tail_rpow_isBigO hε hC hp hq).trans hindex
+
+end Asymptotics.IsEquivalent
 
 end

@@ -1,0 +1,50 @@
+module
+
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Data.PNat.Basic
+public import Mathlib.Analysis.Real.Sqrt
+
+public section
+
+/-- For a positive natural iteration count, a nonnegative coefficient and a uniform
+method estimate on points within a radius imply the corresponding radius-scaled
+output bound. -/
+theorem method_output_suboptimality_le_of_radius
+    {E : Type*} [NormedAddCommGroup E]
+    (f : E → ℝ) (S : ℕ+ → ℝ → E → E) (γ₁ : ℝ) (N : ℕ+) (R : ℝ)
+    (xStar : E) (hγ₁_nonneg : 0 ≤ γ₁)
+    (h_method :
+      ∀ x_0 : E, ‖x_0 - xStar‖ ≤ R →
+        f (S N R x_0) - f xStar ≤
+          (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * ‖x_0 - xStar‖) :
+    ∀ x_0 : E, ‖x_0 - xStar‖ ≤ R →
+      f (S N R x_0) - f xStar ≤
+        (2 * γ₁ * R) / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1)) := by
+  intro x_0 hx_0
+  have h_method_bound := h_method x_0 hx_0
+  have hN_pos : 0 < (N : ℝ) := by
+    exact_mod_cast N.2
+  have hsqrt_pos : 0 < Real.sqrt ((N : ℝ) * ((N : ℝ) + 1)) := by
+    apply Real.sqrt_pos.2
+    have hN_succ_pos : 0 < (N : ℝ) + 1 := by linarith
+    exact mul_pos hN_pos hN_succ_pos
+  have hcoeff_nonneg :
+      0 ≤ (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) := by
+    have htwo_nonneg : 0 ≤ (2 : ℝ) := by norm_num
+    exact div_nonneg (mul_nonneg htwo_nonneg hγ₁_nonneg) hsqrt_pos.le
+  have h_scaled_radius :
+      (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * ‖x_0 - xStar‖ ≤
+        (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * R := by
+    exact mul_le_mul_of_nonneg_left hx_0 hcoeff_nonneg
+  have h_target_form :
+      (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * R =
+        (2 * γ₁ * R) / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1)) := by
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    ring
+  calc
+    f (S N R x_0) - f xStar
+        ≤ (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * ‖x_0 - xStar‖ := h_method_bound
+    _ ≤ (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * R := h_scaled_radius
+    _ = (2 * γ₁ * R) / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1)) := h_target_form
+
+end

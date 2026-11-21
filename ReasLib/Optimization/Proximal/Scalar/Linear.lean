@@ -2,6 +2,8 @@ module
 
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
+public import ReasLib.Optimization.Proximal.Indicator
+public import ReasLib.Optimization.Proximal.Quadratic
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.ProperFunction
 public import Mathlib.Algebra.Order.Group.PosPart
@@ -144,3 +146,34 @@ theorem prox_nonnegative_linear_penalty_eq_singleton_posPart_sub (mu x : ℝ) :
         exact_mod_cast le_antisymm hy_le hc_le
       rw [hc_eq] at hcy
       nlinarith [sq_nonneg y]
+
+/-- The truncated linear penalty `x ↦ μ x` on `[0, α] ∩ ℝ` and `∞` outside that interval. -/
+def truncated_linear_penalty (μ : ℝ) (α : ENNReal) : ℝ → EReal :=
+  extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} +
+    fun x ↦ ((μ * x : ℝ) : EReal)
+
+/-- Evaluating the truncated linear penalty gives the affine term plus the indicator of the
+feasible interval `[0, α] ∩ ℝ`. -/
+@[simp] theorem truncated_linear_penalty_apply (μ x : ℝ) (α : ENNReal) :
+    truncated_linear_penalty μ α x =
+      extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} x + ((μ * x : ℝ) : EReal) :=
+  rfl
+
+/-- For the function `f(x) = μ x` on `[0, α] ∩ ℝ` and `∞` outside, where
+`α ∈ [0, ∞]`, the proximal mapping at `x` is the singleton consisting of the projection of
+`x - μ` onto `[0, α] ∩ ℝ`. -/
+theorem prox_truncated_linear_penalty_eq_singleton
+    (μ : ℝ) (α : ENNReal) (x : ℝ) :
+    prox[truncated_linear_penalty μ α] x =
+      {if α = ⊤ then max (x - μ) 0 else min (max (x - μ) 0) α.toReal} := by
+  set C : Set ℝ := {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)}
+  have hinner (u : ℝ) : inner ℝ μ u = μ * u := by
+    simpa [mul_comm] using real_inner_comm u μ
+  calc
+    prox[truncated_linear_penalty μ α] x
+      = prox[extendedIndicator C] (x - μ) := by
+          simpa [truncated_linear_penalty, C, sub_eq_add_neg, hinner, mul_comm] using
+            proximal_mapping_quadratic_perturbation
+              (extendedIndicator C) 0 (by norm_num) μ x
+    _ = {if α = ⊤ then max (x - μ) 0 else min (max (x - μ) 0) α.toReal} := by
+      simpa [C] using prox_nonnegative_interval_indicator_eq_singleton α (x - μ)

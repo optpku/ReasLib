@@ -43,7 +43,8 @@ theorem SubgradientSelection.eval_mem_subdifferential {f : E → EReal} {C : Set
     s.eval x ∈ subdifferential f x.1 :=
   s.mem_subdifferential x
 
-notation "∂" f "(" x ")" => subdifferential f x
+-- Bind more tightly than addition while leaving the measure binder in integrals available.
+notation:100 "∂" f "(" x ")" => subdifferential f x
 
 /-- Membership in the subdifferential means being a subgradient at the given point. -/
 @[simp] lemma mem_subdifferential {f : E → EReal} {x : E} {g : Module.Dual ℝ E} :

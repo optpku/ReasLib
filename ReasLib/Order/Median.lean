@@ -285,3 +285,35 @@ public theorem median_set_eq_Icc_of_strictMono_even (m : ℕ) (a : Fin (2 * (m +
   simpa [left, right, Fin.ofNat, Nat.mod_eq_of_lt hleft_lt, Nat.mod_eq_of_lt hright_lt] using hmain
 
 end
+
+@[expose] public section
+
+noncomputable section
+
+variable {n : ℕ}
+
+/-- A real number is a possible median of a finite real sample when at least half of the sample
+lies on each side of it, counted with multiplicity. -/
+def IsPossibleMedian (a : Fin n → ℝ) (x : ℝ) : Prop :=
+  2 * (Finset.univ.filter fun i ↦ a i ≤ x).card ≥ n ∧
+    2 * (Finset.univ.filter fun i ↦ x ≤ a i).card ≥ n
+
+/-- The set of possible medians of an indexed finite real sample, counted with multiplicity. -/
+def possibleMedianSet (a : Fin n → ℝ) : Set ℝ :=
+  {x | IsPossibleMedian a x}
+
+/-- Membership in `possibleMedianSet a` is exactly the possible-median predicate. -/
+@[simp] theorem mem_possibleMedianSet {a : Fin n → ℝ} {x : ℝ} :
+    x ∈ possibleMedianSet a ↔ IsPossibleMedian a x :=
+  Iff.rfl
+
+/-- The defining inequalities for a possible sample median. -/
+@[simp] theorem isPossibleMedian_iff {a : Fin n → ℝ} {x : ℝ} :
+    IsPossibleMedian a x ↔
+      2 * (Finset.univ.filter fun i ↦ a i ≤ x).card ≥ n ∧
+        2 * (Finset.univ.filter fun i ↦ x ≤ a i).card ≥ n :=
+  Iff.rfl
+
+end
+
+end

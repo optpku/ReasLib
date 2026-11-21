@@ -15,6 +15,52 @@ public section
 
 open scoped Topology
 
+open Filter
+
+/-- For `0 < p < 2`, the quotient `δ / √(δ ^ p)` tends to zero as `δ` tends
+to zero from above. -/
+theorem Real.tendsto_div_sqrt_rpow_nhdsGT_zero
+    {p : ℝ} (_hp_pos : 0 < p) (hp_lt : p < 2) :
+    Tendsto
+      (fun δ : ℝ ↦ δ / Real.sqrt (Real.rpow δ p))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 0) := by
+  have hExpPos : 0 < 1 - p / 2 := by
+    exact sub_pos.mpr ((div_lt_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by simpa using hp_lt))
+  have hId : Tendsto (fun δ : ℝ ↦ δ) (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 (0 : ℝ)) := by
+    exact tendsto_id.mono_left nhdsWithin_le_nhds
+  have hRpow :
+      Tendsto
+        (fun δ : ℝ ↦ δ ^ (1 - p / 2))
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+        (𝓝 (0 : ℝ)) :=
+    Filter.Tendsto.rpow_const_nhds_zero hId hExpPos
+  have hEq :
+      (fun δ : ℝ ↦ δ ^ (1 - p / 2)) =ᶠ[nhdsWithin (0 : ℝ) (Set.Ioi 0)]
+        fun δ : ℝ ↦ δ / Real.sqrt (Real.rpow δ p) := by
+    filter_upwards [self_mem_nhdsWithin] with δ hδ
+    calc
+      δ ^ (1 - p / 2) = δ ^ ((1 : ℝ) - p / 2) := by
+            rfl
+      _ = δ ^ (1 : ℝ) / δ ^ (p / 2) := by
+            rw [Real.rpow_sub (show 0 < δ from hδ) (1 : ℝ) (p / 2)]
+      _ = δ / δ ^ (p / 2) := by
+            rw [Real.rpow_one]
+      _ = δ / Real.sqrt (Real.rpow δ p) := by
+            have hmul : (δ ^ p) ^ (1 / 2 : ℝ) = δ ^ (p / 2) := by
+              calc
+                (δ ^ p) ^ (1 / 2 : ℝ) = δ ^ (p * (1 / 2 : ℝ)) := by
+                      symm
+                      exact Real.rpow_mul (le_of_lt (show 0 < δ from hδ)) p (1 / 2 : ℝ)
+                _ = δ ^ (p / 2) := by
+                      congr 1
+                      ring
+            rw [Real.sqrt_eq_rpow]
+            change δ / δ ^ (p / 2) = δ / ((δ ^ p) ^ (1 / 2 : ℝ))
+            rw [hmul]
+  -- Rewrite the scalar factor to a single positive real power on `0+`.
+  exact hRpow.congr' hEq
+
 /-- The real-power map on the product of positive real bases and real exponents is continuous. -/
 public theorem Real.continuous_rpow_Ioi_prod :
     Continuous (fun p : Set.Ioi (0 : ℝ) × ℝ => ((p.1 : ℝ) ^ p.2)) := by
@@ -124,6 +170,33 @@ lemma root_const_pow_tendsto_const {c : ℝ} (hc : 0 ≤ c) :
       simpa [Real.rpow_eq_pow, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using
         (Real.rpow_natCast_mul hc n (1 / (n + 1 : ℝ))))
   simpa [Real.rpow_one] using hpow'
+
+/-- For natural numbers `N` and `m`, the real power of the natural
+cube `N ^ 3` with exponent `-m / 3` equals the integer power `N ^ (-m)`,
+including when `N = 0`. -/
+theorem cubic_rpow_neg_nat (N m : ℕ) :
+    ((N ^ 3 : ℕ) : ℝ) ^ (-(m : ℝ) / 3) = (N : ℝ) ^ (-(m : ℤ)) := by
+  rw [Nat.cast_pow, ← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg N)]
+  simp only [Nat.cast_ofNat]
+  have hexponent : (3 : ℝ) * (-(m : ℝ) / 3) = -(m : ℝ) := by
+    ring
+  rw [hexponent, Real.rpow_neg_natCast]
+
+/-- The real power of a natural cube with exponent `-1 / 3`
+equals the reciprocal of its natural base, including when that base is zero. -/
+theorem cubic_rpow_neg_third (N : ℕ) :
+    ((N ^ 3 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) = (N : ℝ)⁻¹ := by
+  simpa only [Nat.cast_one, Int.natCast_one, zpow_neg_one] using cubic_rpow_neg_nat N 1
+
+/-- Raising the square of a positive real number to the power `3 / 2` gives its cube. -/
+theorem rpow_sq_three_halves_of_pos {x : ℝ} (hx : 0 < x) :
+    Real.rpow (x ^ 2) (3 / 2 : ℝ) = x ^ 3 := by
+  calc
+    Real.rpow (x ^ 2) (3 / 2 : ℝ) = Real.rpow x ((2 : ℝ) * (3 / 2 : ℝ)) :=
+      (Real.rpow_natCast_mul hx.le 2 (3 / 2 : ℝ)).symm
+    _ = x ^ 3 := by
+      rw [show (2 : ℝ) * (3 / 2 : ℝ) = ((3 : ℕ) : ℝ) by norm_num]
+      exact Real.rpow_natCast x 3
 
 end Real
 
@@ -244,3 +317,61 @@ theorem Real.absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero
       simpa [hEq] using h
     exact Real.not_differentiableAt_six_mul_abs_zero hContradiction
   exact ⟨hDiffAbsCube, hDiffDerivAbsCube, hDerivFormula, hSecondDerivFormula, hNotDiffAtZero⟩
+
+
+/-- A nonnegative real has a unique nonnegative nth root, with the explicit rpow derivative on positive reals. -/
+theorem Real.nth_root_exists_unique_and_deriv (n : ℕ) (hn : 0 < n) (x : ℝ)
+    (hx : 0 ≤ x) :
+    (∃! y : ℝ, 0 ≤ y ∧ y ^ n = x) ∧
+      ∃ g : ℝ → ℝ, g = (fun t => t ^ (1 / (n : ℝ))) ∧
+        ContDiffOn ℝ 1 g (Set.Ioi 0) ∧
+        ∀ t ∈ Set.Ioi (0 : ℝ),
+          derivWithin g (Set.Ioi 0) t =
+            (1 / (n : ℝ)) * t ^ (((1 : ℝ) - (n : ℝ)) / (n : ℝ)) := by
+  classical
+  have hn_ne : n ≠ 0 := Nat.pos_iff_ne_zero.mp hn
+  have hn_real : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn_ne
+  set g : ℝ → ℝ := fun t : ℝ => t ^ (1 / (n : ℝ))
+  have hxroot : 0 ≤ g x ∧ (g x) ^ n = x := by
+    constructor
+    · simpa [g] using Real.rpow_nonneg hx (1 / (n : ℝ))
+    · simpa [g, one_div] using Real.rpow_inv_natCast_pow hx hn_ne
+  have huniq : ∀ y : ℝ, 0 ≤ y ∧ y ^ n = x → y = g x := by
+    intro y hy
+    have hy_pow : (y ^ n : ℝ) ^ (1 / (n : ℝ)) = y := by
+      simpa [one_div] using Real.pow_rpow_inv_natCast (x := y) hy.1 hn_ne
+    have : g x = y := by simpa [g, hy.2, one_div] using hy_pow
+    exact this.symm
+  have hcontId : ContDiffOn ℝ 1 (fun t : ℝ => t) (Set.Ioi 0) :=
+    (contDiff_id : ContDiff ℝ 1 fun t : ℝ => t).contDiffOn
+  have hcont_g : ContDiffOn ℝ 1 g (Set.Ioi 0) := by
+    have hnonzero : ∀ t ∈ Set.Ioi (0 : ℝ), (t : ℝ) ≠ 0 := fun t ht => ne_of_gt ht
+    simpa [g] using hcontId.rpow_const_of_ne (p := 1 / (n : ℝ)) hnonzero
+  have hcoef : (n : ℝ)⁻¹ - 1 = ((1 : ℝ) - (n : ℝ)) / (n : ℝ) := by
+    have htemp :
+        (1 / (n : ℝ)) - (n : ℝ) / (n : ℝ) = ((1 : ℝ) - (n : ℝ)) / (n : ℝ) := by
+      simpa [sub_eq_add_neg] using (div_sub_div_same (1 : ℝ) (n : ℝ) (n : ℝ))
+    have hdiv : (n : ℝ) / (n : ℝ) = 1 := by simp [hn_real]
+    simpa [one_div, hdiv] using htemp
+  have hderiv_formula :
+      ∀ t ∈ Set.Ioi (0 : ℝ),
+        derivWithin g (Set.Ioi 0) t =
+          (1 / (n : ℝ)) * t ^ (((1 : ℝ) - (n : ℝ)) / (n : ℝ)) := by
+    intro t ht
+    have huniqDiff : UniqueDiffWithinAt ℝ (Set.Ioi 0) t :=
+      IsOpen.uniqueDiffWithinAt isOpen_Ioi ht
+    have hdiff : DifferentiableWithinAt ℝ (fun u : ℝ => u) (Set.Ioi 0) t := by
+      exact differentiableWithinAt_id
+    have hmain :=
+      derivWithin_rpow_const (p := 1 / (n : ℝ)) (hf := hdiff)
+        (hx := Or.inl (ne_of_gt ht)) (hxs := huniqDiff)
+    have hId : derivWithin (fun u : ℝ => u) (Set.Ioi 0) t = (1 : ℝ) :=
+      derivWithin_id' (𝕜 := ℝ) (s := Set.Ioi 0) (x := t) huniqDiff
+    simpa [g, hcoef, hId, mul_comm, mul_left_comm, mul_assoc] using hmain
+  refine ⟨?_, ?_⟩
+  · refine ⟨g x, ?_, ?_⟩
+    · exact hxroot
+    · intro y hy
+      exact huniq y hy
+  · refine ⟨g, rfl, hcont_g, hderiv_formula⟩
+

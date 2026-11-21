@@ -39,6 +39,75 @@ def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
     x ∈ effective_domain f ↔ f x < ⊤ :=
   Iff.rfl
 
+/-- Effective-domain membership is equivalent to avoiding positive infinity. -/
+@[simp] theorem mem_effective_domain_iff_ne_top {f : E → EReal} {x : E} :
+    x ∈ effective_domain f ↔ f x ≠ ⊤ := by
+  rw [mem_effective_domain, lt_top_iff_ne_top]
+
+/-- A point lies outside the effective domain exactly when the value is positive infinity. -/
+@[simp] theorem not_mem_effective_domain_iff {f : E → EReal} {x : E} :
+    x ∉ effective_domain f ↔ f x = ⊤ := by
+  rw [mem_effective_domain_iff_ne_top]
+  simp
+
+/-- Any `Iic a` sublevel set with `a ≠ ⊤` is contained in the effective domain. -/
+theorem preimage_Iic_subset_effective_domain {f : E → EReal} {a : EReal} (ha : a ≠ ⊤) :
+    f ⁻¹' Set.Iic a ⊆ effective_domain f := by
+  intro x hx
+  rw [mem_effective_domain]
+  exact lt_of_le_of_lt hx (lt_top_iff_ne_top.mpr ha)
+
+-- Proof sketch: for `α > 0`, multiplication by `(α : EReal)` is order-preserving and sends `⊤`
+-- to `⊤`, so `((α : EReal) * f x) < ⊤` holds exactly when `f x < ⊤`. Extensionality on points
+-- then gives equality of the two effective domains.
+/-- Multiplication by a positive real scalar preserves the effective domain of an
+extended-real-valued function on an arbitrary type. -/
+theorem effective_domain_pos_real_mul {E : Type u} (f : E → EReal) (α : ℝ) (hα : 0 < α) :
+    effective_domain (fun x ↦ (α : EReal) * f x) = effective_domain f := by
+  have hαE_pos : (0 : EReal) < (α : EReal) := by
+    simpa using hα
+  have hαE_nonneg : (0 : EReal) ≤ (α : EReal) := le_of_lt hαE_pos
+  have hαE_not_le_zero : ¬ (α : EReal) ≤ 0 := not_le_of_gt hαE_pos
+  have hαE_ne_bot : (α : EReal) ≠ ⊥ := by
+    simp
+  have hαE_ne_top : (α : EReal) ≠ ⊤ := by
+    simp
+  ext x
+  -- Reduce both domain memberships to `≠ ⊤` and simplify the positive-scalar product criterion.
+  rw [mem_effective_domain, mem_effective_domain, lt_top_iff_ne_top, lt_top_iff_ne_top]
+  simp [EReal.mul_ne_top, hαE_nonneg, hαE_not_le_zero, hαE_ne_bot, hαE_ne_top]
+
+/-- Every point of the effective domain admits a real height above its function value,
+giving a point in the real epigraph. -/
+theorem exists_mem_realEpigraph_of_mem_effective_domain {f : E → EReal} {x : E}
+    (hx : x ∈ effective_domain f) : ∃ r : ℝ, (x, r) ∈ realEpigraph f := by
+  rcases EReal.lt_iff_exists_real_btwn.mp (mem_effective_domain.mp hx) with ⟨r, hr, _⟩
+  exact ⟨r, mem_realEpigraph.mpr (le_of_lt hr)⟩
+
+-- Proof sketch: unfold the displayed real-epigraph set and `effective_domain`; if `f x ≤ y` with
+-- `y : ℝ`, then
+-- `(y : EReal) < ⊤`, so transitivity gives `f x < ⊤`.
+/-- A point in the real epigraph projects to a point in the effective domain. -/
+theorem mem_effective_domain_of_mem_realEpigraph {f : E → EReal} {x : E} {y : ℝ}
+    (h : (x, y) ∈ realEpigraph f) : x ∈ effective_domain f := by
+  -- Semantic recall: `EReal.coe_lt_top` is the canonical finite-value bridge for real heights.
+  rw [mem_effective_domain]
+  exact lt_of_le_of_lt (mem_realEpigraph.mp h) (EReal.coe_lt_top y)
+
+/-- The first-coordinate image of the real epigraph of an extended-real-valued function is
+its effective domain. -/
+theorem fst_image_realEpigraph (f : E → EReal) :
+    Prod.fst '' realEpigraph f = effective_domain f := by
+  ext x
+  constructor
+  · rintro ⟨⟨y, r⟩, hr, hproj⟩
+    change y = x at hproj
+    subst x
+    exact mem_effective_domain_of_mem_realEpigraph hr
+  · intro hx
+    obtain ⟨r, hr⟩ := exists_mem_realEpigraph_of_mem_effective_domain hx
+    exact ⟨(x, r), hr, rfl⟩
+
 section CoeReal
 
 variable [NormedAddCommGroup E]

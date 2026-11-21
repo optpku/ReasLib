@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Order.CoordinateBox
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Data.NNReal.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -207,5 +208,193 @@ theorem weighted_l1_box_constraint_set_eq_sublevel_weighted_l1_box_penalty
       EReal.add_top_of_ne_bot, EReal.coe_ne_bot]
 
 end
+
+end
+
+
+@[expose] public section
+
+variable {ι : Type*} [Fintype ι]
+
+lemma mem_effective_domain_weighted_l1_box_penalty_iff
+    (ω : ι → NNReal) (α : ι → ENNReal) (y : EuclideanSpace ℝ ι) :
+    y ∈ effective_domain (weighted_l1_box_penalty ω α) ↔
+      ∀ i, ENNReal.ofReal |y i| ≤ α i := by
+  -- The weighted absolute-value sum is always finite; only the indicator term governs finiteness.
+  rw [mem_effective_domain, weighted_l1_box_penalty_apply]
+  by_cases hy : ∀ i, ENNReal.ofReal |y i| ≤ α i
+  · simp [extendedIndicator, hy]
+  · simp [extendedIndicator, hy, EReal.add_top_of_ne_bot, EReal.coe_ne_bot]
+
+/-- on its effective domain, the weighted box penalty reduces to the
+finite weighted absolute-value sum. -/
+lemma weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain
+    (ω : ι → NNReal) (α : ι → ENNReal) {y : EuclideanSpace ℝ ι}
+    (hy : y ∈ effective_domain (weighted_l1_box_penalty ω α)) :
+    weighted_l1_box_penalty ω α y =
+      ((∑ i, (ω i : ℝ) * |y i| : ℝ) : EReal) := by
+  -- Once `y` is known to stay in the box, the indicator term vanishes.
+  have hy_box : ∀ i, ENNReal.ofReal |y i| ≤ α i :=
+    (mem_effective_domain_weighted_l1_box_penalty_iff ω α y).1 hy
+  rw [weighted_l1_box_penalty_apply]
+  simp [extendedIndicator, hy_box]
+
+namespace WeightedL1Box
+
+/-- at zero weights, the weighted box penalty is just the indicator of
+the effective domain of `weighted_l1_box_penalty ω α`, i.e. of the symmetric box. -/
+lemma zero_weights_eq_indicator_effective_domain
+    (ω : ι → NNReal) (α : ι → ENNReal) :
+    weighted_l1_box_penalty (fun _ ↦ (0 : NNReal)) α =
+      extendedIndicator (effective_domain (weighted_l1_box_penalty ω α)) := by
+  funext y
+  -- The zero-weight penalty keeps only the box indicator, and the effective domain does not
+  -- depend on the weights.
+  by_cases hy : ∀ i, ENNReal.ofReal |y i| ≤ α i
+  · rw [weighted_l1_box_penalty_apply]
+    have hy_eff : y ∈ effective_domain (weighted_l1_box_penalty ω α) := by
+      exact (mem_effective_domain_weighted_l1_box_penalty_iff ω α y).2 hy
+    simp [extendedIndicator, hy, hy_eff]
+  · rw [weighted_l1_box_penalty_apply]
+    have hy_not_eff : y ∉ effective_domain (weighted_l1_box_penalty ω α) := by
+      simpa [mem_effective_domain_weighted_l1_box_penalty_iff (ω := ω) (α := α) (y := y)] using hy
+    simp [extendedIndicator, hy, hy_not_eff, EReal.add_top_of_ne_bot, EReal.coe_ne_bot]
+
+end WeightedL1Box
+
+/-- the weighted box penalty is proper, lower semicontinuous, and
+convex, so it fits the generic level-set projection framework from Theorem 6.30. -/
+lemma weighted_l1_box_penalty_proper_closed_convex
+    (ω : ι → NNReal) (α : ι → ENNReal) :
+    IsProperExtendedRealFunction (weighted_l1_box_penalty ω α) ∧
+      LowerSemicontinuous (weighted_l1_box_penalty ω α) ∧
+      is_convex_function (weighted_l1_box_penalty ω α) := by
+  let g : EuclideanSpace ℝ ι → ℝ := fun y ↦ ∑ i, (ω i : ℝ) * |y i|
+  let B : Set (EuclideanSpace ℝ ι) := {y : EuclideanSpace ℝ ι | ∀ i, ENNReal.ofReal |y i| ≤ α i}
+  have hbox_closed : IsClosed B := by
+    have hset :
+        weighted_l1_box_constraint_set (fun _ ↦ (0 : NNReal)) α 0 = B := by
+      ext y
+      simp [B, mem_weighted_l1_box_constraint_set_iff]
+    simpa [hset] using
+      weighted_l1_box_constraint_set_isClosed (fun _ ↦ (0 : NNReal)) α 0
+  have hbox_convex : Convex ℝ B := by
+    have hset :
+        weighted_l1_box_constraint_set (fun _ ↦ (0 : NNReal)) α 0 = B := by
+      ext y
+      simp [B, mem_weighted_l1_box_constraint_set_iff]
+    simpa [hset] using
+      weighted_l1_box_constraint_set_convex (fun _ ↦ (0 : NNReal)) α 0
+  have hcont_g : Continuous g := by
+    -- The weighted absolute-value sum is continuous coordinatewise.
+    unfold g
+    refine continuous_finset_sum Finset.univ ?_
+    intro i hi
+    simpa [Real.norm_eq_abs] using
+      ((PiLp.continuous_apply (2 : ENNReal) (fun _ ↦ ℝ) i).norm.const_mul (ω i : ℝ))
+  have hg_closed : LowerSemicontinuous (fun y ↦ (g y : EReal)) :=
+    (continuous_coe_real_ereal.comp hcont_g).lowerSemicontinuous
+  have hind_closed : LowerSemicontinuous (extendedIndicator B) := by
+    rw [extendedIndicator_lowerSemicontinuous_iff_isClosed]
+    exact hbox_closed
+  have hproper : IsProperExtendedRealFunction (weighted_l1_box_penalty ω α) := by
+    refine ⟨?_, ?_⟩
+    · intro y
+      by_cases hy : ∀ i, ENNReal.ofReal |y i| ≤ α i
+      · rw [weighted_l1_box_penalty_apply]
+        simp [extendedIndicator, hy]
+      · rw [weighted_l1_box_penalty_apply]
+        simp [extendedIndicator, hy, EReal.add_top_of_ne_bot, EReal.coe_ne_bot]
+    · refine ⟨0, ?_⟩
+      have hzero : ∀ i, ENNReal.ofReal |(0 : EuclideanSpace ℝ ι) i| ≤ α i := by
+        intro i
+        simp
+      rw [mem_effective_domain_weighted_l1_box_penalty_iff (ω := ω) (α := α) (y := (0 : EuclideanSpace ℝ ι))]
+      exact hzero
+  have heff :
+      effective_domain (weighted_l1_box_penalty ω α) = B := by
+    ext y
+    simp [B, mem_effective_domain_weighted_l1_box_penalty_iff (ω := ω) (α := α) (y := y)]
+  have hsum_convex : ConvexOn ℝ Set.univ g := by
+    refine ⟨convex_univ, ?_⟩
+    intro y hy z hz a b ha hb hab
+    -- Convexity follows from the triangle inequality coordinatewise and nonnegative weights.
+    change (∑ i, (ω i : ℝ) * |(a • y + b • z) i|) ≤
+      a * (∑ i, (ω i : ℝ) * |y i|) + b * (∑ i, (ω i : ℝ) * |z i|)
+    have hterm :
+        ∀ i,
+          (ω i : ℝ) * |(a • y + b • z) i| ≤
+            (ω i : ℝ) * (a * |y i| + b * |z i|) := by
+      intro i
+      have habs :
+          |(a • y + b • z) i| ≤ a * |y i| + b * |z i| := by
+        calc
+          |(a • y + b • z) i| = |a * y i + b * z i| := by
+            simp [smul_eq_mul]
+          _ ≤ |a * y i| + |b * z i| := by
+            simpa [Real.norm_eq_abs] using norm_add_le (a * y i) (b * z i)
+          _ = a * |y i| + b * |z i| := by
+            rw [abs_mul, abs_of_nonneg ha, abs_mul, abs_of_nonneg hb]
+      have hω : 0 ≤ (ω i : ℝ) := by
+        exact_mod_cast (ω i).2
+      exact mul_le_mul_of_nonneg_left habs hω
+    have hsum :
+        (∑ i, (ω i : ℝ) * |(a • y + b • z) i|) ≤
+          ∑ i, (ω i : ℝ) * (a * |y i| + b * |z i|) := by
+      exact Finset.sum_le_sum fun i hi ↦ hterm i
+    calc
+      (∑ i, (ω i : ℝ) * |(a • y + b • z) i|) ≤
+          ∑ i, (ω i : ℝ) * (a * |y i| + b * |z i|) := hsum
+      _ = a * ∑ i, (ω i : ℝ) * |y i| + b * ∑ i, (ω i : ℝ) * |z i| := by
+        calc
+          (∑ i, (ω i : ℝ) * (a * |y i| + b * |z i|)) =
+              ∑ i, (a * ((ω i : ℝ) * |y i|) + b * ((ω i : ℝ) * |z i|)) := by
+                refine Finset.sum_congr rfl ?_
+                intro i hi
+                ring
+          _ = a * ∑ i, (ω i : ℝ) * |y i| + b * ∑ i, (ω i : ℝ) * |z i| := by
+                simp_rw [Finset.mul_sum]
+                rw [Finset.sum_add_distrib]
+  have hconv_box :
+      ConvexOn ℝ B (fun y ↦ (weighted_l1_box_penalty ω α y).toReal) := by
+    refine ⟨hbox_convex, ?_⟩
+    intro y hy z hz a b ha hb hab
+    have hy_eff : y ∈ effective_domain (weighted_l1_box_penalty ω α) := by
+      simpa [heff] using hy
+    have hz_eff : z ∈ effective_domain (weighted_l1_box_penalty ω α) := by
+      simpa [heff] using hz
+    have hcombo : a • y + b • z ∈ B := hbox_convex hy hz ha hb hab
+    have hcombo_eff : a • y + b • z ∈ effective_domain (weighted_l1_box_penalty ω α) := by
+      simpa [heff] using hcombo
+    -- After restricting to the effective domain, only the finite weighted sum remains.
+    simpa [g,
+        weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain (ω := ω) (α := α)
+          hy_eff,
+        weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain (ω := ω) (α := α)
+          hz_eff,
+        weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain (ω := ω) (α := α)
+          hcombo_eff] using
+      hsum_convex.2 (by simp) (by simp) ha hb hab
+  have hconv : is_convex_function (weighted_l1_box_penalty ω α) := by
+    have hne_bot :
+        ∀ y ∈ effective_domain (weighted_l1_box_penalty ω α),
+          weighted_l1_box_penalty ω α y ≠ ⊥ := by
+      intro y hy
+      rw [weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain (ω := ω) (α := α) hy]
+      exact EReal.coe_ne_bot _
+    refine (is_convex_function_iff_convexOn_toReal hne_bot).2 ?_
+    simpa [heff] using hconv_box
+  have hclosed : LowerSemicontinuous (weighted_l1_box_penalty ω α) := by
+    -- Lower semicontinuity comes from adding the continuous weighted sum and the closed-box
+    -- indicator.
+    have hrepr :
+        weighted_l1_box_penalty ω α = fun y ↦ (g y : EReal) + extendedIndicator B y := by
+      funext y
+      rw [weighted_l1_box_penalty_apply]
+    rw [hrepr]
+    refine hg_closed.add' hind_closed ?_
+    intro y
+    exact EReal.continuousAt_add (Or.inl (EReal.coe_ne_top _)) (Or.inl (EReal.coe_ne_bot _))
+  exact ⟨hproper, hclosed, hconv⟩
 
 end

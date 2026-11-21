@@ -38,6 +38,16 @@ public theorem isClosed_box (ℓ u : ι → EReal) : IsClosed (Box[ℓ,u] : Set 
   rw [hbox]
   exact isClosed_set_pi fun i _ ↦ hs i
 
+/-- A nonempty coordinate box remains nonempty after pullback along `ofLp` to the
+Euclidean coordinate space, for an arbitrary index type. -/
+lemma preimage_box_nonempty_of_box_nonempty (l u : ι → EReal)
+    (hbox : (Box[l,u] : Set (ι → ℝ)).Nonempty) :
+    (((fun y : (EuclideanSpace ℝ ι) ↦ y.ofLp) ⁻¹' Box[l,u]) : Set (EuclideanSpace ℝ ι)).Nonempty := by
+  rcases hbox with ⟨z, hz⟩
+  -- The witness `toLp 2 z` maps back to the original feasible box point `z`.
+  refine ⟨WithLp.toLp 2 z, ?_⟩
+  simpa [WithLp.ofLp_toLp] using hz
+
 /-- With real endpoints, `Box[ℓ,u]` agrees with the pointwise interval `Set.Icc ℓ u`. -/
 public theorem box_eq_Icc (ℓ u : ι → ℝ) :
     Box[(fun i ↦ (ℓ i : EReal)), fun i ↦ (u i : EReal)] = Set.Icc ℓ u := by

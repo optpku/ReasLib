@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Data.EReal.FiniteSum
+public import ReasLib.Algebra.BigOperators.FiniteSum
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Topology.Semicontinuity.EReal
 
@@ -43,6 +44,19 @@ abbrev separableSum (f : ∀ i, E i → EReal) : PiLp (2 : ENNReal) E → EReal 
 end PiLp
 
 end SeparableSum
+
+section FiniteSumDiagonal
+
+variable {E : Type u}
+
+/-- The pointwise finite sum of extended-real functions equals the separable sum evaluated on the diagonal map. -/
+theorem finite_sum_objective_eq_separableSum_comp_const
+    {p : ℕ} (g : Fin p → E → EReal) :
+    finite_sum_objective g = separableSum g ∘ Function.const (Fin p) := by
+  funext x
+  simp [finite_sum_objective_apply, Function.comp_apply, separableSum_apply]
+
+end FiniteSumDiagonal
 
 section PiLpSeparableSumRegularity
 

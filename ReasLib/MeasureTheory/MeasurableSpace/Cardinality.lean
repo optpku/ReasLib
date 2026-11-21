@@ -12,6 +12,27 @@ public import Mathlib.Analysis.Real.Cardinality
 
 namespace MeasurableSpace
 
+open scoped Cardinal
+
+/-- A countably generated measurable space of cardinality at least the continuum has a
+nonmeasurable subset. -/
+public theorem exists_notMeasurableSet_of_countablyGenerated
+    (α : Type*) [MeasurableSpace α] [CountablyGenerated α] (hα : 𝔠 ≤ #α) :
+    ∃ s : Set α, ¬ MeasurableSet s := by
+  have hGenerators : #(countableGeneratingSet α) ≤ 𝔠 :=
+    (countable_countableGeneratingSet (α := α)).le_aleph0.trans Cardinal.aleph0_le_continuum
+  have hMeasurable : #{s : Set α // MeasurableSet s} ≤ 𝔠 := by
+    rw [← generateFrom_countableGeneratingSet (α := α)]
+    exact cardinal_measurableSet_le_continuum hGenerators
+  by_contra h
+  push Not at h
+  have hSurjective : Function.Surjective (Subtype.val : {s : Set α // MeasurableSet s} → Set α) :=
+    fun s ↦ ⟨⟨s, h s⟩, rfl⟩
+  have hPowerset : #(Set α) ≤ 𝔠 :=
+    (Cardinal.mk_le_of_surjective hSurjective).trans hMeasurable
+  rw [Cardinal.mk_set] at hPowerset
+  exact (not_le_of_gt (Cardinal.cantor #α)) (hPowerset.trans hα)
+
 /-- By cardinality, there exists a subset of `ℝ` that is not measurable. -/
 public lemma exists_notMeasurableSet_real :
     ∃ E : Set ℝ, ¬ MeasurableSet E := by

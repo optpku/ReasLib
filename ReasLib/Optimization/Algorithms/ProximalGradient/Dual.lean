@@ -7,9 +7,13 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import ReasLib.Analysis.Normed.Lp.PiLp
+public import ReasLib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.Filter.Extr
+public import ReasLib.Data.Real.Positive
 public import Mathlib.Tactic.Linarith
+import Batteries.Tactic.Alias
 
 @[expose] public section
 
@@ -18,6 +22,342 @@ universe u v
 noncomputable section
 
 open scoped Gradient
+
+section
+
+variable {E : Type u} {Y : Type v}
+variable [AddCommGroup E] [Module ℝ E]
+variable [AddCommGroup Y] [Module ℝ Y]
+
+/-- The Lagrange dual objective of a two-term convex program with coupling map `A`, evaluated at
+an algebraic-dual variable `y` as the negated sum of the conjugates of the two objective terms. -/
+def dual_based_proximal_gradient_lagrange_dual_objective
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : Module.Dual ℝ Y → EReal :=
+  fun y ↦ -conjugate_function f (A.dualMap y) - conjugate_function g (-y)
+
+/-- Evaluating the Lagrange dual objective at `y` gives
+`-conjugate_function f (A.dualMap y) - conjugate_function g (-y)`. -/
+@[simp] theorem dual_based_proximal_gradient_lagrange_dual_objective_apply
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_lagrange_dual_objective f g A y =
+      -conjugate_function f (A.dualMap y) - conjugate_function g (-y) := rfl
+
+
+/-- The dual proximal-gradient `F` term evaluates the conjugate of `f` at the dual pullback `A.dualMap y`. -/
+def dual_based_proximal_gradient_dual_F_term
+    (f : E → EReal) (A : E →ₗ[ℝ] Y) : Module.Dual ℝ Y → EReal :=
+  conjugate_function f ∘ A.dualMap
+
+/-- Evaluating the dual proximal-gradient `F` term gives the conjugate at `A.dualMap y`. -/
+@[simp] theorem dual_based_proximal_gradient_dual_F_term_apply
+    (f : E → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_dual_F_term f A y =
+      conjugate_function f (A.dualMap y) := rfl
+
+/-- The dual proximal-gradient `G` term evaluates the conjugate of `g` at the negated dual variable. -/
+def dual_based_proximal_gradient_dual_G_term
+    (g : Y → EReal) : Module.Dual ℝ Y → EReal :=
+  conjugate_function g ∘ Neg.neg
+
+/-- Evaluating the dual proximal-gradient `G` term gives the conjugate at `-y`. -/
+@[simp] theorem dual_based_proximal_gradient_dual_G_term_apply
+    (g : Y → EReal) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_dual_G_term g y =
+      conjugate_function g (-y) := rfl
+
+/-- The pointwise sum of the two dual proximal-gradient terms is the negated Lagrange dual objective when both terms avoid `⊥`. -/
+theorem DualBasedProximalGradient.sum_eq_neg_lagrange_dual_objective
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)
+    (hF : dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)
+    (hG : dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :
+    (dual_based_proximal_gradient_dual_F_term f A +
+        dual_based_proximal_gradient_dual_G_term g) y =
+      -dual_based_proximal_gradient_lagrange_dual_objective f g A y := by
+  rw [Pi.add_apply, dual_based_proximal_gradient_dual_F_term_apply,
+    dual_based_proximal_gradient_dual_G_term_apply,
+    dual_based_proximal_gradient_lagrange_dual_objective_apply]
+  have hF_top : -conjugate_function f (A.dualMap y) ≠ ⊤ := by
+    intro h
+    have h' : conjugate_function f (A.dualMap y) = ⊥ := by
+      simpa using congrArg Neg.neg h
+    exact hF h'
+  have hneg :
+      -(-conjugate_function f (A.dualMap y) - conjugate_function g (-y)) =
+        - -conjugate_function f (A.dualMap y) + conjugate_function g (-y) :=
+    EReal.neg_sub (Or.inr (by simpa using hG)) (Or.inl hF_top)
+  simpa using hneg.symm
+
+/-- The optimal value of the Lagrange dual problem is the supremum of the range of the dual
+objective over the algebraic dual. -/
+def dual_based_proximal_gradient_lagrange_dual_problem_value
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : EReal :=
+  sSup (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A))
+
+/-- Expanding the dual problem value gives the supremum of the attained values of the dual
+objective. -/
+@[simp] theorem dual_based_proximal_gradient_lagrange_dual_problem_value_eq_sSup
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) :
+    dual_based_proximal_gradient_lagrange_dual_problem_value f g A =
+      sSup (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A)) :=
+  rfl
+
+/-- If both dual proximal-gradient terms avoid `⊥` everywhere, their infimum is the negated
+Lagrange dual problem value. -/
+theorem DualBasedProximalGradient.infimum_eq_neg_lagrange_dual_problem_value
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
+    (hF : ∀ y, dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)
+    (hG : ∀ y, dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :
+    sInf
+        (Set.range
+          ((dual_based_proximal_gradient_dual_F_term f A +
+            dual_based_proximal_gradient_dual_G_term g))) =
+      -dual_based_proximal_gradient_lagrange_dual_problem_value f g A := by
+  rw [dual_based_proximal_gradient_lagrange_dual_problem_value]
+  have hrange :
+      Set.range
+          (dual_based_proximal_gradient_dual_F_term f A +
+            dual_based_proximal_gradient_dual_G_term g) =
+        -Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A) := by
+    ext z
+    constructor
+    · rintro ⟨y, rfl⟩
+      rw [DualBasedProximalGradient.sum_eq_neg_lagrange_dual_objective
+        f g A y (hF y) (hG y)]
+      simp [Set.mem_neg]
+    · intro hz
+      have hz' : -z ∈ Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A) := by
+        simpa [Set.mem_neg] using hz
+      rcases hz' with ⟨y, hy⟩
+      refine ⟨y, ?_⟩
+      rw [DualBasedProximalGradient.sum_eq_neg_lagrange_dual_objective
+        f g A y (hF y) (hG y)]
+      simpa using congrArg Neg.neg hy
+  rw [hrange]
+  exact ereal_sInf_neg
+    (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A))
+
+/-- For two proper extended-real-valued functions, the Lagrange dual objective equals the
+infimum of the split objective minus the residual pairing over all primal pairs. -/
+theorem lagrange_dual_objective_eq_sInf_lagrangian
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)
+    (hf_proper : IsProperExtendedRealFunction f) (hg_proper : IsProperExtendedRealFunction g) :
+    dual_based_proximal_gradient_lagrange_dual_objective f g A y =
+      sInf (Set.range fun xz : E × Y ↦
+        (f xz.1 + g xz.2 - (y (A xz.1 - xz.2) : EReal))) := by
+  have hf_affine_ne_top (x : E) : (((A.dualMap y) x : EReal) - f x) ≠ ⊤ := by
+    by_cases hfx_top : f x = ⊤
+    · simp [hfx_top]
+    · lift f x to ℝ using ⟨hfx_top, hf_proper.ne_bot x⟩ with fx hfx
+      simpa [← hfx, EReal.coe_sub] using (EReal.coe_ne_top ((A.dualMap y) x - fx))
+  have hg_affine_ne_top (z : Y) : (((-y) z : EReal) - g z) ≠ ⊤ := by
+    by_cases hgz_top : g z = ⊤
+    · simp [hgz_top]
+    · lift g z to ℝ using ⟨hgz_top, hg_proper.ne_bot z⟩ with gz hgz
+      simpa [← hgz, EReal.coe_sub] using (EReal.coe_ne_top ((-y) z - gz))
+  have affine_split (x : E) (z : Y) :
+      f x + g z - (y (A x - z) : EReal) =
+        (f x - ((A.dualMap y) x : EReal)) + (g z + (y z : EReal)) := by
+    have hy : (y (A x - z) : EReal) = (((A.dualMap y) x - y z : ℝ) : EReal) := by
+      simp [LinearMap.dualMap_apply, map_sub]
+    rw [hy]
+    have hs : -((((A.dualMap y) x - y z : ℝ) : EReal)) =
+        -(((A.dualMap y) x : EReal)) + (y z : EReal) := by
+      change (((-(((A.dualMap y) x - y z)) : ℝ)) : EReal) =
+          (((-((A.dualMap y) x) + y z : ℝ)) : EReal)
+      norm_num [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+    rw [sub_eq_add_neg, hs]
+    simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  have ereal_sInf_neg (s : Set EReal) : sInf (-s) = -sSup s := by
+    refine le_antisymm ?_ ?_
+    · have hsSup : sSup s ≤ -sInf (-s) := by
+        refine sSup_le fun x hx ↦ ?_
+        have hsInf : sInf (-s) ≤ -x := by
+          exact sInf_le (by simpa [Set.mem_neg] using hx : -x ∈ -s)
+        exact EReal.le_neg.mp hsInf
+      exact EReal.le_neg.mpr hsSup
+    · refine le_sInf fun z hz ↦ ?_
+      exact EReal.neg_le.mpr (le_sSup (by simpa [Set.mem_neg] using hz : -z ∈ s))
+  let ψ : E × Y → EReal :=
+    fun xz ↦ (((A.dualMap y) xz.1 : EReal) - f xz.1) + (((-y) xz.2 : EReal) - g xz.2)
+  have hrange :
+      Set.range (fun xz : E × Y ↦ (f xz.1 + g xz.2 - (y (A xz.1 - xz.2) : EReal))) =
+        -Set.range ψ := by
+    ext w
+    constructor
+    · rintro ⟨⟨x, z⟩, rfl⟩
+      rw [Set.mem_neg]
+      refine ⟨(x, z), ?_⟩
+      have hx_ne_top : (((A.dualMap y) x : EReal) - f x) ≠ ⊤ :=
+        hf_affine_ne_top x
+      have hz_ne_top : (((-y) z : EReal) - g z) ≠ ⊤ :=
+        hg_affine_ne_top z
+      have hsplit :
+          (f x + g z - (y (A x - z) : EReal)) =
+            -((((A.dualMap y) x : EReal) - f x) + (((-y) z : EReal) - g z)) := by
+        have hx_split :
+            -(((A.dualMap y) x : EReal) - f x) = f x - ((A.dualMap y) x : EReal) := by
+          rw [EReal.neg_sub] <;> simp [sub_eq_add_neg, add_comm]
+        have hz_split : -((((-y) z : EReal) - g z)) = g z + (y z : EReal) := by
+          rw [EReal.neg_sub] <;> simp [add_comm]
+        calc
+          (f x + g z - (y (A x - z) : EReal))
+              = (f x - ((A.dualMap y) x : EReal)) + (g z + (y z : EReal)) := by
+                  exact affine_split x z
+          _ = -(((A.dualMap y) x : EReal) - f x) - ((((-y) z : EReal) - g z)) := by
+                  rw [← hx_split, ← hz_split]
+                  simp [sub_eq_add_neg]
+          _ = -((((A.dualMap y) x : EReal) - f x) + (((-y) z : EReal) - g z)) := by
+                  rw [(EReal.neg_add (.inr hz_ne_top) (.inl hx_ne_top)).symm]
+      calc
+        ψ (x, z) = -(-ψ (x, z)) := by simp [ψ]
+        _ = -(f x + g z - (y (A x - z) : EReal)) := by
+          rw [hsplit]
+    · rw [Set.mem_neg]
+      rintro ⟨⟨x, z⟩, hw⟩
+      refine ⟨(x, z), ?_⟩
+      have hx_ne_top : (((A.dualMap y) x : EReal) - f x) ≠ ⊤ :=
+        hf_affine_ne_top x
+      have hz_ne_top : (((-y) z : EReal) - g z) ≠ ⊤ :=
+        hg_affine_ne_top z
+      have hsplit :
+          (f x + g z - (y (A x - z) : EReal)) =
+            -((((A.dualMap y) x : EReal) - f x) + (((-y) z : EReal) - g z)) := by
+        have hx_split :
+            -(((A.dualMap y) x : EReal) - f x) = f x - ((A.dualMap y) x : EReal) := by
+          rw [EReal.neg_sub] <;> simp [sub_eq_add_neg, add_comm]
+        have hz_split : -((((-y) z : EReal) - g z)) = g z + (y z : EReal) := by
+          rw [EReal.neg_sub] <;> simp [add_comm]
+        calc
+          (f x + g z - (y (A x - z) : EReal))
+              = (f x - ((A.dualMap y) x : EReal)) + (g z + (y z : EReal)) := by
+                  exact affine_split x z
+          _ = -(((A.dualMap y) x : EReal) - f x) - ((((-y) z : EReal) - g z)) := by
+                  rw [← hx_split, ← hz_split]
+                  simp [sub_eq_add_neg]
+          _ = -((((A.dualMap y) x : EReal) - f x) + (((-y) z : EReal) - g z)) := by
+                  rw [(EReal.neg_add (.inr hz_ne_top) (.inl hx_ne_top)).symm]
+      have hw' : w = (f x + g z - (y (A x - z) : EReal)) := by
+        calc
+          w = -(-w) := by simp
+          _ = -ψ (x, z) := by rw [← hw]
+          _ = (f x + g z - (y (A x - z) : EReal)) := by
+            rw [hsplit]
+      exact hw'.symm
+  have hf_conj_ne_bot : conjugate_function f (A.dualMap y) ≠ ⊥ := by
+    rcases hf_proper.effective_domain_nonempty with ⟨z, hz⟩
+    have hz_term : (((A.dualMap y) z : EReal) - f z) ≤ conjugate_function f (A.dualMap y) := by
+      rw [conjugate_function_apply]
+      exact le_sSup (Set.mem_range_self z)
+    have hfz_top : f z ≠ ⊤ := ne_of_lt (mem_effective_domain.mp hz)
+    lift f z to ℝ using ⟨hfz_top, hf_proper.ne_bot z⟩ with fz hfz
+    have hz_term_ne_bot : (((A.dualMap y) z : EReal) - f z) ≠ ⊥ := by
+      simpa [← hfz, EReal.coe_sub] using EReal.coe_ne_bot ((A.dualMap y) z - fz)
+    exact bot_lt_iff_ne_bot.mp
+      ((bot_lt_iff_ne_bot.mpr hz_term_ne_bot).trans_le (by simpa [← hfz] using hz_term))
+  have hg_conj_ne_bot : conjugate_function g (-y) ≠ ⊥ := by
+    rcases hg_proper.effective_domain_nonempty with ⟨z, hz⟩
+    have hz_term : (((-y) z : EReal) - g z) ≤ conjugate_function g (-y) := by
+      rw [conjugate_function_apply]
+      exact le_sSup (Set.mem_range_self z)
+    have hfz_top : g z ≠ ⊤ := ne_of_lt (mem_effective_domain.mp hz)
+    lift g z to ℝ using ⟨hfz_top, hg_proper.ne_bot z⟩ with fz hfz
+    have hz_term_ne_bot : (((-y) z : EReal) - g z) ≠ ⊥ := by
+      simpa [← hfz, EReal.coe_sub] using EReal.coe_ne_bot ((-y) z - fz)
+    exact bot_lt_iff_ne_bot.mp
+      ((bot_lt_iff_ne_bot.mpr hz_term_ne_bot).trans_le (by simpa [← hfz] using hz_term))
+  -- Rewrite the dual objective as the negative of a separable supremum over `(x, z)`.
+  calc
+    dual_based_proximal_gradient_lagrange_dual_objective f g A y
+        = -(conjugate_function f (A.dualMap y) + conjugate_function g (-y)) := by
+            rw [dual_based_proximal_gradient_lagrange_dual_objective_apply]
+            rw [(EReal.neg_add (.inl hf_conj_ne_bot) (.inr hg_conj_ne_bot)).symm]
+    _ = -(sSup (Set.range fun x : E ↦ ((A.dualMap y) x : EReal) - f x) +
+          sSup (Set.range fun z : Y ↦ (((-y) z : EReal) - g z))) := by
+            rw [conjugate_function_apply, conjugate_function_apply]
+    _ = -((⨆ x : E, ((A.dualMap y) x : EReal) - f x) +
+          ⨆ z : Y, (((-y) z : EReal) - g z)) := by
+            rw [sSup_range, sSup_range]
+    _ = -(⨆ xz : E × Y, ψ xz) := by
+            rw [EReal.iSup_add_eq_iSup_prod]
+    _ = -sSup (Set.range ψ) := by
+            rw [← sSup_range]
+    _ = sInf (-Set.range ψ) := by
+            simpa using (ereal_sInf_neg (Set.range ψ)).symm
+    _ = sInf (Set.range fun xz : E × Y ↦
+          (f xz.1 + g xz.2 - (y (A xz.1 - xz.2) : EReal))) := by
+            rw [← hrange]
+
+end
+
+section
+
+variable {E : Type u} {Y : Type v}
+variable [AddCommMonoid E] [Module ℝ E]
+variable [AddCommGroup Y] [Module ℝ Y]
+
+/-- The equality-constrained split Lagrangian with residual `A x - z` and dual variable `y`. -/
+def dual_based_proximal_gradient_lagrangian
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
+    (x : E) (z : Y) (y : Module.Dual ℝ Y) : EReal :=
+  (f x + g z) - (y (A x - z) : EReal)
+
+/-- Evaluating the split Lagrangian gives the split objective minus the residual pairing. -/
+@[simp] theorem dual_based_proximal_gradient_lagrangian_apply
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
+    (x : E) (z : Y) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_lagrangian f g A x z y =
+      f x + g z - (y (A x - z) : EReal) := by
+  rfl
+
+/-- The split Lagrangian separates into affine perturbations in the two primal variables. -/
+theorem dual_based_proximal_gradient_lagrangian_eq_affine_split
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
+    (x : E) (z : Y) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_lagrangian f g A x z y =
+      (f x - ((A.dualMap y) x : EReal)) + (g z + (y z : EReal)) := by
+  rw [dual_based_proximal_gradient_lagrangian_apply]
+  have hy : (y (A x - z) : EReal) = (((A.dualMap y) x - y z : ℝ) : EReal) := by
+    simp [LinearMap.dualMap_apply, map_sub]
+  rw [hy]
+  have hs : -((((A.dualMap y) x - y z : ℝ) : EReal)) =
+      -(((A.dualMap y) x : EReal)) + (y z : EReal) := by
+    change (((-(((A.dualMap y) x - y z)) : ℝ)) : EReal) =
+      (((-((A.dualMap y) x) + y z : ℝ)) : EReal)
+    norm_num [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  rw [sub_eq_add_neg, hs]
+  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+
+/-- The split Lagrangian in transpose form is `f x + g z - (Aᵀ y)(x) + y(z)`. -/
+theorem dual_based_proximal_gradient_lagrangian_eq_dualMap_form
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
+    (x : E) (z : Y) (y : Module.Dual ℝ Y) :
+    dual_based_proximal_gradient_lagrangian f g A x z y =
+      f x + g z - ((A.dualMap y) x : EReal) + (y z : EReal) := by
+  rw [dual_based_proximal_gradient_lagrangian_eq_affine_split]
+  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+
+end
+
+section
+
+variable {E : Type u} {Y : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+
+/-- The Lagrange dual objective on a finite-dimensional real inner product space is the
+negated sum of the primal conjugates evaluated at the adjoint image and the negative argument. -/
+abbrev dual_based_proximal_gradient_lagrange_dual_objective_primal
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : Y → EReal :=
+  fun y ↦ -conjugate_function_primal f (A.adjoint y) - conjugate_function_primal g (-y)
+
+/-- Evaluating the primal Lagrange dual objective gives the negative conjugate of the first
+term at the adjoint image minus the conjugate of the second term at the negative argument. -/
+@[simp] theorem dual_based_proximal_gradient_lagrange_dual_objective_primal_apply
+    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Y) :
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
+      -conjugate_function_primal f (A.adjoint y) - conjugate_function_primal g (-y) := rfl
+
+end
 
 section
 
@@ -436,3 +776,186 @@ theorem mem_shiftedDualStep_iff
 end
 
 end DualProximalGradient
+
+section
+
+variable {E : Type u} {V : Type v}
+variable [AddCommMonoid E] [Module ℝ E]
+variable [NormedAddCommGroup V] [Module ℝ V]
+
+/-- The admissible dual updates in step (b) of the dual proximal-gradient method--primal
+representation. A next dual iterate `y⁺` is obtained from a proximal point
+`p ∈ prox_{L g}(A x - L y)` by the affine correction
+`y⁺ = y - (1 / L) A x + (1 / L) p`. -/
+def dual_proximal_gradient_primal_y_step
+    (g : V → EReal) (A : E →ₗ[ℝ] V) (x : E) (y : V) (L : PosReal) : Set V :=
+  (fun p : V ↦ y - (1 / L : ℝ) • A x + (1 / L : ℝ) • p) ''
+    prox[((L : EReal) • g)] (A x - (L : ℝ) • y)
+
+-- Proof sketch: unfold `dual_proximal_gradient_primal_y_step`; membership in the image set is
+-- exactly the existence of a proximal point `p` with the displayed affine update formula.
+/-- Membership in `dual_proximal_gradient_primal_y_step g A x y L` is equivalent to the existence
+of a proximal point `p ∈ prox_{L g}(A x - L y)` producing the updated dual iterate
+`y - (1 / L) A x + (1 / L) p`. -/
+theorem mem_dual_proximal_gradient_primal_y_step_iff
+    {g : V → EReal} {A : E →ₗ[ℝ] V} {x : E} {y yNext : V} {L : PosReal} :
+    yNext ∈ dual_proximal_gradient_primal_y_step g A x y L ↔
+      ∃ p ∈ prox[((L : EReal) • g)] (A x - (L : ℝ) • y),
+        yNext = y - (1 / L : ℝ) • A x + (1 / L : ℝ) • p := by
+  constructor
+  · intro hyNext
+    rcases hyNext with ⟨p, hp, rfl⟩
+    exact ⟨p, hp, rfl⟩
+  · rintro ⟨p, hp, hpNext⟩
+    exact ⟨p, hp, hpNext.symm⟩
+
+end
+
+section
+
+variable {E : Type u} {V : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- The gradient of the shifted adjoint pullback of a proper lower-semicontinuous function
+that is strongly convex on its effective domain is the linear image of its conjugate gradient
+at the shifted point. -/
+alias shiftedGradientConjugatePullback_eq := DualProximalGradient.gradient_shiftedConjugate
+
+/-- For a proper convex function `g` and positive `L`, the proximal set of
+`z ↦ (1 / L) * g∗(-z)` is the negated image of the scaled-conjugate proximal set at `-w`. -/
+alias proxNegatedConjugate_eq_negImageScaledConjugateProx := DualProximalGradient.prox_negConjugate
+
+/-- For a proper lower-semicontinuous convex function `g` and positive `L`, membership in the
+negated reciprocal-scaled conjugate proximal set is equivalent to membership in the primal
+`y`-step at `x` and `v`. -/
+lemma negScaledConjugateProx_mem_iff_memDualPrimalYStep
+    (g : V → EReal) (A : E →ₗ[ℝ] V) (x : E) (v yNext : V) (L : PosReal)
+    (hg_proper : IsProperExtendedRealFunction g) (hg_closed : LowerSemicontinuous g)
+    (hg_convex : is_convex_function g) :
+    yNext ∈ (fun u ↦ -u) '' prox[((((1 / L : PosReal) : EReal) • (conjugate_function_primal g)))] ((1 / L : ℝ) • A x - v) ↔
+      yNext ∈ dual_proximal_gradient_primal_y_step g A x v L := by
+  rw [mem_dual_proximal_gradient_primal_y_step_iff]
+  simpa only [PosReal.coe_div, PosReal.coe_one] using
+    DualProximalGradient.mem_negConjugateProx_iff g A x v yNext L hg_proper hg_closed hg_convex
+
+/-- For proper lower-semicontinuous functions `f` and `g`, with `f` strongly convex on its
+effective domain and `g` convex, the shifted dual proximal-gradient step for
+`F(y) = f∗(A.adjoint y + b)` and `G(y) = g∗(-y)` equals the primal-representation `y`-step
+at `xTilde = ∇ (fun x ↦ (conjugate_function_primal f x).toReal) (A.adjoint v + b)`.
+This canonical point is the maximizer of `x ↦ ⟪x, A.adjoint v + b⟫ - f x`. -/
+theorem DualProximalGradient.mem_primalYStep_iff
+    (σ : PosReal) (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) (b : E)
+    (hf_proper : IsProperExtendedRealFunction f) (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal))
+    (hg_proper : IsProperExtendedRealFunction g) (hg_closed : LowerSemicontinuous g)
+    (hg_convex : is_convex_function g) (y v : V) (L : PosReal) :
+    y ∈ dual_based_proximal_gradient_dual_step
+      (fun z : V ↦ (conjugate_function_primal g) (-z))
+      (fun w ↦ ∇ (fun z : V ↦ (((conjugate_function_primal f) (A.adjoint z + b)).toReal)) w)
+      L
+      v ↔
+      y ∈ dual_proximal_gradient_primal_y_step
+        g
+        A
+        (∇ (fun x : E ↦ (((conjugate_function_primal f) x).toReal)) (A.adjoint v + b))
+        v
+        L := by
+  rw [mem_dual_proximal_gradient_primal_y_step_iff]
+  exact DualProximalGradient.mem_shiftedDualStep_iff
+    σ f g A b hf_proper hf_closed hf_strong hg_proper hg_closed hg_convex y v L
+
+/-- The shifted dual proximal-gradient update belongs to the named primal `y`-step exactly
+when it uses the conjugate-gradient primal point, for proper closed functions with strongly
+convex `f`, convex `g`, and positive stepsize parameter `L`. -/
+alias dual_based_proximal_gradient_dual_step_iff_mem_dual_proximal_gradient_primal_y_step := DualProximalGradient.mem_primalYStep_iff
+
+/-- The admissible primal points in step (a) of the dual proximal-gradient method: `x` belongs to
+this set exactly when it maximizes the affine-minus-`f` objective
+`x' ↦ ⟪x', Aᵀ y⟫ - f(x')` over the whole primal space. -/
+def dual_proximal_gradient_primal_x_argmax
+    (f : E → EReal) (A : E →ₗ[ℝ] V) (y : V) : Set E :=
+  {x | IsMaxOn (fun x' : E ↦ (((inner ℝ x' (A.adjoint y) : ℝ) : EReal) - f x')) Set.univ x}
+
+-- Proof sketch: unfold `dual_proximal_gradient_primal_x_argmax`; membership is definitionally the
+-- `IsMaxOn` argmax condition for the affine-minus-`f` objective on `Set.univ`.
+/-- Membership in `dual_proximal_gradient_primal_x_argmax f A y` means that `x` is an argmax of
+`x' ↦ ⟪x', Aᵀ y⟫ - f(x')`. -/
+@[simp] theorem mem_dual_proximal_gradient_primal_x_argmax_iff
+    {f : E → EReal} {A : E →ₗ[ℝ] V} {y : V} {x : E} :
+    x ∈ dual_proximal_gradient_primal_x_argmax f A y ↔
+      IsMaxOn (fun x' : E ↦ (((inner ℝ x' (A.adjoint y) : ℝ) : EReal) - f x')) Set.univ x :=
+  Iff.rfl
+
+/-- Given an initialization `y⁰ = y0` and an admissible constant stepsize
+parameter `L`, a pair of sequences `(x^k, y^k)` follows the dual proximal-gradient method in
+primal representation when every iterate satisfies step (a)
+`x^k ∈ argmax_x {⟪x, Aᵀ y^k⟫ - f(x)}` and step (b)
+`y^(k+1) = y^k - (1 / L) A x^k + (1 / L) prox_{L g}(A x^k - L y^k)`, recorded here through the
+canonical set-valued owners for the argmax and proximal update. -/
+structure is_dual_proximal_gradient_primal_trajectory
+    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
+    {σ : PosReal}
+    (L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ)
+    (y0 : V) (x : ℕ → E) (y : ℕ → V) : Prop where
+  /-- The dual sequence starts from the prescribed initialization `y⁰ = y0`. -/
+  zero :
+    y 0 = y0
+  /-- At each iteration `k`, the primal point lies in the argmax set. -/
+  primal_step (k : ℕ) :
+    x k ∈ dual_proximal_gradient_primal_x_argmax f A (y k)
+  /-- At each iteration `k`, the next dual point lies in the corresponding affine proximal
+  update set. -/
+  dual_step (k : ℕ) :
+    y (k + 1) ∈ dual_proximal_gradient_primal_y_step g A (x k) (y k) L
+
+namespace is_dual_proximal_gradient_primal_trajectory
+
+/-- The `k`th primal iterate of an initialized trajectory, equipped with its membership in the
+adjoint-objective argmax set at the current dual iterate. -/
+def primalIterate
+    {f : E → EReal} {g : V → EReal} {A : E →ₗ[ℝ] V} {σ : PosReal}
+    {L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ}
+    {y0 : V} {x : ℕ → E} {y : ℕ → V}
+    (h : is_dual_proximal_gradient_primal_trajectory f g A L y0 x y) (k : ℕ) :
+    dual_proximal_gradient_primal_x_argmax f A (y k) :=
+  ⟨x k, h.primal_step k⟩
+
+/-- The underlying value of the argmax-valued primal iterate is the original sequence value. -/
+@[simp] theorem primalIterate_val
+    {f : E → EReal} {g : V → EReal} {A : E →ₗ[ℝ] V} {σ : PosReal}
+    {L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ}
+    {y0 : V} {x : ℕ → E} {y : ℕ → V}
+    (h : is_dual_proximal_gradient_primal_trajectory f g A L y0 x y) (k : ℕ) :
+    (h.primalIterate k).val = x k :=
+  rfl
+
+end is_dual_proximal_gradient_primal_trajectory
+
+end
+
+section
+
+variable {E : Type u}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- In a finite-dimensional real inner-product space, primal argmax membership for the
+duplication map at a block vector is equivalent to primal argmax membership for the identity
+map at the sum of its coordinates, for any extended-real-valued function. -/
+theorem mem_dual_primal_x_argmax_duplication_iff
+    {n : ℕ}
+    {f : E → EReal} {x : E} {v : Fin n → E} :
+    x ∈
+        dual_proximal_gradient_primal_x_argmax
+          f
+          (dual_block_duplication E n).toLinearMap
+          (WithLp.toLp 2 v) ↔
+      x ∈ dual_proximal_gradient_primal_x_argmax f LinearMap.id (∑ i : Fin n, v i) := by
+  rw [mem_dual_proximal_gradient_primal_x_argmax_iff,
+    mem_dual_proximal_gradient_primal_x_argmax_iff]
+  have hadj := by
+    simpa using
+      dual_block_duplication_linear_adjoint_apply (E := E) (p := n) (WithLp.toLp 2 v)
+  constructor <;> intro hx <;> simpa [dual_block_duplication, hadj] using hx
+
+end

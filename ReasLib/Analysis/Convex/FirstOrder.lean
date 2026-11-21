@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.Analysis.InnerProductSpace.Defs
 
 /-! # First-order characterizations of convexity
 
@@ -18,6 +19,30 @@ and the scalar convex derivative API, without completeness or dimension assumpti
 public section
 
 open Set
+
+/-- A real function differentiable on an open convex set is convex there if its derivative is
+nondecreasing on that set. -/
+theorem MonotoneOn.convexOn_of_deriv_of_isOpen (I : Set ℝ) (φ : ℝ → ℝ)
+    (hI_convex : Convex ℝ I) (hI_open : IsOpen I) (hφ_diff : DifferentiableOn ℝ φ I)
+    (hφ'_mono : MonotoneOn (deriv φ) I) :
+    ConvexOn ℝ I φ := by
+  have hφ_diff_interior : DifferentiableOn ℝ φ (interior I) := by
+    simpa [hI_open.interior_eq] using hφ_diff
+  have hφ'_mono_interior : MonotoneOn (deriv φ) (interior I) := by
+    simpa [hI_open.interior_eq] using hφ'_mono
+  exact MonotoneOn.convexOn_of_deriv hI_convex hφ_diff.continuousOn hφ_diff_interior
+    hφ'_mono_interior
+
+/-- A real function differentiable on an open convex set is strictly convex there if its
+derivative is strictly increasing on that set. -/
+theorem StrictMonoOn.strictConvexOn_of_deriv_of_isOpen (I : Set ℝ) (φ : ℝ → ℝ)
+    (hI_convex : Convex ℝ I) (hI_open : IsOpen I) (hφ_diff : DifferentiableOn ℝ φ I)
+    (hφ'_strictMono : StrictMonoOn (deriv φ) I) :
+    StrictConvexOn ℝ I φ := by
+  have hφ'_strictMono_interior : StrictMonoOn (deriv φ) (interior I) := by
+    simpa [hI_open.interior_eq] using hφ'_strictMono
+  exact StrictMonoOn.strictConvexOn_of_deriv hI_convex hφ_diff.continuousOn
+    hφ'_strictMono_interior
 
 /-- A linear support at each point of a convex set implies convexity. -/
 theorem convexOn_of_forall_linear_support {E : Type*} [AddCommGroup E] [Module ℝ E]
@@ -173,3 +198,37 @@ theorem strictConvexOn_iff_strictMono_fderiv {f' : E → E →L[ℝ] ℝ}
       AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using hc
 
 end Normed
+
+
+section SegmentRestriction
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- Restricting a strictly convex function to the affine segment between distinct domain points preserves strict convexity on the unit interval. -/
+lemma strictConvexOnSegmentLineMap
+    (ω : E → ℝ) (D : Set E) (hω : StrictConvexOn ℝ D ω) {x y : E}
+    (hx : x ∈ D) (hy : y ∈ D) (hxy : x ≠ y) :
+    StrictConvexOn ℝ (Set.Icc (0 : ℝ) 1) (fun t : ℝ ↦ ω (AffineMap.lineMap y x t)) := by
+  refine ⟨convex_Icc 0 1, ?_⟩
+  intro s hs t ht hst a b ha hb hab
+  -- Put the segment endpoints back in `D` using convexity of the original domain.
+  have hsD : AffineMap.lineMap y x s ∈ D := hω.1.lineMap_mem hy hx hs
+  have htD : AffineMap.lineMap y x t ∈ D := hω.1.lineMap_mem hy hx ht
+  have hline_injective :
+      Function.Injective (AffineMap.lineMap y x : ℝ → E) :=
+    AffineMap.lineMap_injective (k := ℝ) (p₀ := y) (p₁ := x) hxy.symm
+  have hst' : AffineMap.lineMap y x s ≠ AffineMap.lineMap y x t := by
+    intro hst_line
+    exact hst (hline_injective hst_line)
+  -- Transport strict convexity through the affine combination formula for `lineMap`.
+  have hstrict := hω.2 hsD htD hst' ha hb hab
+  -- Normalize the affine combination on the parameter line before applying `ω`.
+  calc
+    (fun t : ℝ ↦ ω ((AffineMap.lineMap y x) t)) (a • s + b • t)
+        = ω ((AffineMap.lineMap y x) (a • s + b • t)) := rfl
+    _ = ω (a • (AffineMap.lineMap y x) s + b • (AffineMap.lineMap y x) t) := by
+          rw [Convex.combo_affine_apply hab]
+    _ < a • (fun t : ℝ ↦ ω ((AffineMap.lineMap y x) t)) s
+          + b • (fun t : ℝ ↦ ω ((AffineMap.lineMap y x) t)) t := hstrict
+
+
+end SegmentRestriction

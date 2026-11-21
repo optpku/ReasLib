@@ -26,6 +26,19 @@ def negative_log_barrier : ℝ → EReal :=
     negative_log_barrier x = ⊤ := by
   simp [negative_log_barrier, not_lt.mpr hx]
 
+/-- The scalar negative-log barrier never equals `-∞` and has nonempty effective domain. -/
+@[instance] lemma isProperExtendedRealFunction_negative_log_barrier :
+    IsProperExtendedRealFunction negative_log_barrier := by
+  refine ⟨?_, ?_⟩
+  · intro x
+    -- The scalar barrier takes only finite real values or `⊤`, never `⊥`.
+    by_cases hx : 0 < x
+    · simp [negative_log_barrier, hx]
+    · simp [negative_log_barrier, hx]
+  · -- The point `x = 1` belongs to the effective domain.
+    refine ⟨1, ?_⟩
+    simp [effective_domain, negative_log_barrier]
+
 /-- The conjugate-defining range for `negative_log_barrier` splits
 into the `⊥` contribution from the nonpositive half-line and the logarithmic objective on
 `Set.Ioi 0`. -/

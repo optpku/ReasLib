@@ -72,3 +72,56 @@ theorem StrongConvexOn.firstOrder_of_hasFDerivAt {x y : E} {fx' : E →L[ℝ] �
   rw [inner_sub_right, real_inner_self_eq_norm_sq] at h
   rw [norm_sub_sq_real, real_inner_comm x y]
   nlinarith [h]
+
+section
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- A nonnegative weighted sum of two strongly convex functions on a common set is strongly
+convex, with modulus given by the corresponding weighted sum of moduli. -/
+theorem StrongConvexOn.nonneg_weighted_add
+    {Q : Set F} {f₁ f₂ : F → ℝ} {μ₁ μ₂ α₁ α₂ : ℝ}
+    (hf₁ : StrongConvexOn Q μ₁ f₁)
+    (hf₂ : StrongConvexOn Q μ₂ f₂)
+    (hα₁ : 0 ≤ α₁) (hα₂ : 0 ≤ α₂) :
+    StrongConvexOn Q (α₁ * μ₁ + α₂ * μ₂) (α₁ • f₁ + α₂ • f₂) := by
+  refine ⟨hf₁.1, ?_⟩
+  intro x hx y hy a b ha hb hab
+  have h₁ := mul_le_mul_of_nonneg_left (hf₁.2 hx hy ha hb hab) hα₁
+  have h₂ := mul_le_mul_of_nonneg_left (hf₂.2 hx hy ha hb hab) hα₂
+  have h := add_le_add h₁ h₂
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h ⊢
+  ring_nf at h ⊢
+  exact h
+
+end
+
+namespace SmoothInterpolation
+
+open Filter
+open scoped Topology
+
+/-- A global minimizer of a strongly convex function enjoys the full quadratic
+error bound, including when the function itself is not differentiable. -/
+theorem strong_minimum_bound {H : E → ℝ} {m : ℝ}
+    (hH : StrongConvexOn univ m H) {s : E} (hs : ∀ t, H s ≤ H t) (t : E) :
+    H s + m / 2 * ‖t - s‖ ^ 2 ≤ H t := by
+  have hstep (a : ℝ) (ha : 0 < a) (ha1 : a < 1) :
+      m / 2 * ‖t - s‖ ^ 2 ≤ H t - H s + a * (m / 2 * ‖t - s‖ ^ 2) := by
+    have hc := hH.2 (mem_univ t) (mem_univ s) ha.le (by linarith : 0 ≤ 1-a)
+      (by ring : a + (1-a) = 1)
+    have hb := hs (a • t + (1-a) • s)
+    simp only [smul_eq_mul] at hc
+    nlinarith
+  have he : ∀ᶠ a : ℝ in 𝓝[>] 0,
+      m / 2 * ‖t - s‖ ^ 2 ≤ H t - H s + a * (m / 2 * ‖t - s‖ ^ 2) := by
+    filter_upwards [self_mem_nhdsWithin, (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds]
+      with a ha ha1
+    exact hstep a ha ha1
+  have hb := ge_of_tendsto (Continuous.tendsto
+    (by fun_prop : Continuous (fun a : ℝ ↦ H t - H s + a * (m / 2 * ‖t - s‖ ^ 2))) 0 |>.mono_left nhdsWithin_le_nhds :
+    Tendsto (fun a : ℝ ↦ H t - H s + a * (m / 2 * ‖t - s‖ ^ 2)) (𝓝[>] 0)
+      (𝓝 (H t - H s + 0 * (m / 2 * ‖t - s‖ ^ 2)))) he
+  linarith
+
+end SmoothInterpolation

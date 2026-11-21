@@ -95,4 +95,60 @@ theorem exists_pos_bound_and_continuous {𝕜 E F : Type*}
   obtain ⟨M, hM, hbound⟩ := SemilinearMapClass.bound_of_continuous T hT
   exact ⟨M, hM, hbound, hT⟩
 
+section
+
+variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜]
+variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
+variable [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
+
+private lemma continuousAt_zero_of_exists_continuousAt
+    (T : X →ₗ[𝕜] Y) (hT : ∃ x₀ : X, ContinuousAt T x₀) : ContinuousAt T 0 := by
+  rcases hT with ⟨x₀, hx₀⟩
+  have hshift : ContinuousAt (fun z : X ↦ T (x₀ + z) - T x₀) 0 := by
+    have hTx₀ : ContinuousAt T (x₀ + 0) := by
+      simpa using hx₀
+    exact (hTx₀.comp <| continuousAt_const.add continuousAt_id).sub continuousAt_const
+  simpa [LinearMap.map_add] using hshift
+
+/-- A linear map between seminormed spaces over a nontrivially normed field is continuous if and
+only if it is globally Lipschitz. -/
+theorem continuous_iff_exists_lipschitzWith (T : X →ₗ[𝕜] Y) :
+    Continuous T ↔ ∃ K : NNReal, LipschitzWith K T := by
+  constructor
+  · intro hT
+    obtain ⟨K, _, hK⟩ := SemilinearMapClass.nnbound_of_continuous T hT
+    exact ⟨K, AddMonoidHomClass.lipschitz_of_bound_nnnorm T K hK⟩
+  · rintro ⟨K, hK⟩
+    exact hK.continuous
+
+/-- A linear map between seminormed spaces over a nontrivially normed field is continuous at
+some point if and only if it is globally Lipschitz. -/
+theorem exists_continuousAt_iff_exists_lipschitzWith (T : X →ₗ[𝕜] Y) :
+    (∃ x₀ : X, ContinuousAt T x₀) ↔ ∃ K : NNReal, LipschitzWith K T := by
+  constructor
+  · intro hT
+    exact (continuous_iff_exists_lipschitzWith T).mp <|
+      continuous_of_continuousAt_zero T <| continuousAt_zero_of_exists_continuousAt T hT
+  · intro hT
+    exact ⟨0, (continuous_iff_exists_lipschitzWith T).mpr hT |>.continuousAt⟩
+
+/-- A linear map between seminormed spaces over a nontrivially normed field is continuous at
+some point if and only if a nonnegative real constant times the norm of each input difference
+bounds the norm of the corresponding output difference. -/
+theorem exists_continuousAt_iff_exists_norm_sub_le (T : X →ₗ[𝕜] Y) :
+    (∃ x₀ : X, ContinuousAt T x₀) ↔
+      ∃ L : ℝ, 0 ≤ L ∧ ∀ x y : X, ‖T x - T y‖ ≤ L * ‖x - y‖ := by
+  rw [exists_continuousAt_iff_exists_lipschitzWith]
+  constructor
+  · rintro ⟨K, hK⟩
+    refine ⟨K, K.2, ?_⟩
+    intro x y
+    simpa [dist_eq_norm] using hK.dist_le_mul x y
+  · rintro ⟨L, hL, hT⟩
+    refine ⟨Real.toNNReal L, ?_⟩
+    refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
+    simpa [dist_eq_norm, Real.toNNReal_of_nonneg hL] using hT x y
+
+end
+
 end LinearMap

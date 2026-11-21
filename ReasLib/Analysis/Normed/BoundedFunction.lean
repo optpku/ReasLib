@@ -2,12 +2,17 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.NormedSpace.Real
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Tactic.Choose
 
 @[expose] public section
 
 namespace ReasLib
+
+/-- The pointwise sum of a finite indexed family of functions. -/
+def finiteSumRealFunctions {X : Type*} {N : ℕ} (f : Fin N → X → ℝ) : X → ℝ :=
+  fun x => Finset.univ.sum (fun i => f i x)
 
 /-- A finite family of bounded maps admits a family of centers and bounds. -/
 private lemma chooseCentersAndBounds
@@ -48,6 +53,15 @@ theorem finiteSum_boundedFunctions
         ≤ Finset.univ.sum (fun i => max (B i) 0) :=
     le_trans h1 h2
   simpa [y0, M] using h3
+
+/-- A finite pointwise sum of continuous functions is continuous. -/
+theorem finiteSum_continuousFunctions
+    {X Y : Type*} [MetricSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {n : ℕ} (f : Fin n → X → Y) (hfc : ∀ i, Continuous (f i)) :
+    Continuous (fun x => Finset.univ.sum (fun i => f i x)) := by
+  refine continuous_finset_sum (s := Finset.univ) ?_
+  intro i hi
+  exact hfc i
 
 /-- A real-valued function is bounded when its absolute values have a nonnegative uniform bound. -/
 def IsBoundedRealFunction {X : Type*} (f : X → ℝ) : Prop :=

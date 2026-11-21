@@ -114,3 +114,12 @@ lemma integral_eq_of_supported_on_two_Icc
     ∫ x in a..b, f x = ∫ x, f x := hab_eq_global
     _ = ∫ x in c..d, f x := hcd_eq_global.symm
 
+
+/-- The topological support of a compactly supported real function is contained in a
+symmetric open interval of positive radius. -/
+lemma HasCompactSupport.exists_tsupport_subset_Ioo {g : ℝ → ℝ} (hg : HasCompactSupport g) :
+    ∃ R > 0, tsupport g ⊆ Set.Ioo (-R) R := by
+  -- Compact support is bounded, so it sits inside some open ball around the origin.
+  obtain ⟨R, hR, hsub⟩ := hg.isCompact.isBounded.subset_ball_lt (0 : ℝ) 0
+  refine ⟨R, hR, ?_⟩
+  simpa [Real.ball_eq_Ioo] using hsub

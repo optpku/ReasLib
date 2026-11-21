@@ -14,6 +14,7 @@ import Mathlib.Tactic.Ring
 @[expose] public section
 
 open Matrix
+open InnerProductSpace (toDualMap)
 
 noncomputable section
 
@@ -219,5 +220,232 @@ theorem convex_quadratic_function_conjugate_eq
     exact
       QuadraticConjugate.eq_top_of_not_mem_range
         A hA b y c hy
+
+end
+
+section
+
+variable {ι : Type u} [Fintype ι] [DecidableEq ι]
+-- Local declaration justification (source-local notation): E abbreviates the finite-coordinate vector type used uniformly by this API.
+local notation "E" => ι → ℝ
+
+/-- A positive-definite quadratic objective has a greatest value at the inverse solve point. -/
+lemma rewrittenQuadraticObjective_isGreatest_of_posDef
+    (A : Matrix ι ι ℝ) (hA : A.PosDef) (b y : E) (c : ℝ) :
+    IsGreatest
+      (Set.range fun z : E ↦
+        (-(1 / 2 : ℝ)) * dotProduct z (A *ᵥ z) - dotProduct (b - y) z - c)
+      ((-(1 / 2 : ℝ)) * dotProduct (A⁻¹ *ᵥ (y - b)) (A *ᵥ (A⁻¹ *ᵥ (y - b))) -
+        dotProduct (b - y) (A⁻¹ *ᵥ (y - b)) - c) := by
+  let _ : Invertible A := hA.isUnit.invertible
+  let xStar : E := A⁻¹ *ᵥ (y - b)
+  have hxStar : A *ᵥ xStar = y - b := by
+    -- The explicit maximizer solves the linear stationarity equation by matrix inversion.
+    calc
+      A *ᵥ xStar = A *ᵥ (A⁻¹ *ᵥ (y - b)) := by
+        rfl
+      _ = (A * A⁻¹) *ᵥ (y - b) := by
+        rw [Matrix.mulVec_mulVec]
+      _ = (1 : Matrix ι ι ℝ) *ᵥ (y - b) := by
+        rw [Matrix.mul_inv_of_invertible]
+      _ = y - b := by
+        rw [Matrix.one_mulVec]
+  refine ⟨?_, ?_⟩
+  · exact ⟨xStar, rfl⟩
+  · rintro _ ⟨x, rfl⟩
+    have hnonneg : 0 ≤ dotProduct (x - xStar) (A *ᵥ (x - xStar)) := by
+      simpa using hA.posSemidef.dotProduct_mulVec_nonneg (x - xStar)
+    have hhalf_nonneg : 0 ≤ (1 / 2 : ℝ) * dotProduct (x - xStar) (A *ᵥ (x - xStar)) := by
+      nlinarith
+    have hsquare :=
+      rewrittenQuadraticObjective_completeSquare A b y c xStar x hA.isHermitian hxStar
+    -- The complete-square identity reduces the upper-bound claim to nonnegativity.
+    linarith
+
+/-- Evaluating the Fenchel conjugate of `quadratic_affine_function A b c` at `y` gives the
+defining `sSup` of the values `yᵀ x - (1 / 2) xᵀ A x - bᵀ x - c`. -/
+theorem quadratic_affine_function_conjugate_apply (A : Matrix ι ι ℝ)
+    (b y : E) (c : ℝ) :
+    conjugate_function (fun x : E ↦ (quadratic_affine_function A b c x : EReal))
+        (dotProductEquiv ℝ ι y) =
+      sSup (Set.range fun x : E ↦
+        ((dotProduct y x - quadratic_affine_function A b c x : ℝ) : EReal)) := by
+  -- Compare the two defining suprema by identifying the dual pairing with `dotProduct`.
+  rw [conjugate_function_apply]
+  apply congrArg sSup
+  ext r
+  constructor
+  · rintro ⟨x, rfl⟩
+    refine ⟨x, ?_⟩
+    simp [dotProductEquiv]
+  · rintro ⟨x, rfl⟩
+    refine ⟨x, ?_⟩
+    simp [dotProductEquiv]
+
+-- Regroup the affine terms in the defining conjugate supremum by distributivity.
+/-- The conjugate of a quadratic-affine function is the supremum of its normalized
+affine-minus-quadratic objective. -/
+theorem quadratic_affine_function_conjugate_apply_rewrite (A : Matrix ι ι ℝ)
+    (b y : E) (c : ℝ) :
+    conjugate_function (fun x : E ↦ (quadratic_affine_function A b c x : EReal))
+        (dotProductEquiv ℝ ι y) =
+      sSup (Set.range fun x : E ↦
+        (((-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c : ℝ) :
+          EReal)) := by
+  -- Rewrite the range pointwise using the normalized quadratic objective.
+  rw [quadratic_affine_function_conjugate_apply]
+  apply congrArg sSup
+  ext r
+  constructor
+  · rintro ⟨x, rfl⟩
+    refine ⟨x, ?_⟩
+    exact congrArg (fun t : ℝ ↦ (t : EReal)) (quadraticAffineObjective_rewrite A b y x c).symm
+  · rintro ⟨x, rfl⟩
+    refine ⟨x, ?_⟩
+    exact congrArg (fun t : ℝ ↦ (t : EReal)) (quadraticAffineObjective_rewrite A b y x c)
+
+-- Apply the supremum/maximizer equivalence to the normalized objective.
+/-- Equality between the quadratic conjugate and the normalized objective at a point
+is equivalent to that point being a global maximizer. -/
+theorem quadratic_affine_function_conjugate_eq_iff_isMaxOn
+    (A : Matrix ι ι ℝ) (b y : E) (c : ℝ) (x : E) :
+    conjugate_function (fun z : E ↦ (quadratic_affine_function A b c z : EReal))
+        (dotProductEquiv ℝ ι y) =
+      (((-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c : ℝ) : EReal) ↔
+      IsMaxOn
+        (fun z : E ↦
+          (-(1 / 2 : ℝ)) * dotProduct z (A *ᵥ z) - dotProduct (b - y) z - c)
+        Set.univ x := by
+  -- Pass from the rewritten `sSup` formula to the standard `IsMaxOn` characterization.
+  rw [quadratic_affine_function_conjugate_apply_rewrite]
+  simpa using
+    erealSsupCoeRangeEq_iff_isMaxOn
+      (fun z : E ↦ (-(1 / 2 : ℝ)) * dotProduct z (A *ᵥ z) - dotProduct (b - y) z - c) x
+
+-- Combine the normalized conjugate formula with positive-definite attainment of the objective.
+/-- For a positive-definite matrix, the quadratic-affine conjugate attains its
+maximum at the inverse linear solve and the normalized objective has a greatest value there. -/
+theorem quadratic_affine_function_conjugate_attainsMaximum
+    (A : Matrix ι ι ℝ) (hA : A.PosDef) (b y : E) (c : ℝ) :
+    ∃ x : E,
+      conjugate_function (fun z : E ↦ (quadratic_affine_function A b c z : EReal))
+          (dotProductEquiv ℝ ι y) =
+        (((-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c : ℝ) : EReal) ∧
+      IsGreatest
+        (Set.range fun z : E ↦
+          (-(1 / 2 : ℝ)) * dotProduct z (A *ᵥ z) - dotProduct (b - y) z - c)
+        ((-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c) := by
+  let x : E := A⁻¹ *ᵥ (y - b)
+  have hgreatest := rewrittenQuadraticObjective_isGreatest_of_posDef A hA b y c
+  have hmax :
+      IsMaxOn
+        (fun z : E ↦
+          (-(1 / 2 : ℝ)) * dotProduct z (A *ᵥ z) - dotProduct (b - y) z - c)
+        Set.univ x := by
+    -- Turn the range-level greatest-element certificate into the pointwise max condition.
+    rw [isMaxOn_univ_iff]
+    intro z
+    exact hgreatest.2 (Set.mem_range_self z)
+  refine ⟨x, ?_, ?_⟩
+  · -- The local argmax bridge identifies the conjugate value with the objective at `x`.
+    exact (quadratic_affine_function_conjugate_eq_iff_isMaxOn A b y c x).2 hmax
+  · simpa [x] using hgreatest
+
+
+/-! Explicit Euclidean positive-definite quadratic conjugate results. -/
+
+/-- A real-valued range has supremum equal to its value at `x` exactly when `x`
+is a global maximizer on the universal set. -/
+theorem ereal_sSup_coe_range_eq_iff_isMaxOn_univ
+    {α : Type*} (φ : α → ℝ) (x : α) :
+    sSup (Set.range fun z : α ↦ ((φ z : ℝ) : EReal)) = (φ x : EReal) ↔
+      IsMaxOn φ Set.univ x := by
+  rw [isMaxOn_univ_iff]
+  constructor
+  · intro hs z
+    have hz : ((φ z : ℝ) : EReal) ≤ sSup (Set.range fun w : α ↦ ((φ w : ℝ) : EReal)) :=
+      le_sSup (Set.mem_range_self z)
+    rw [hs] at hz
+    exact EReal.coe_le_coe_iff.mp hz
+  · intro hx
+    apply le_antisymm
+    · refine sSup_le ?_
+      rintro _ ⟨z, rfl⟩
+      exact EReal.coe_le_coe_iff.mpr (hx z)
+    · exact le_sSup (Set.mem_range_self x)
+
+/-- For a positive-definite matrix, the normalized quadratic objective on Euclidean
+space is maximized at the inverse solve point. -/
+theorem strictly_convex_quadratic_conjugate_isMaxOn {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (b y : EuclideanSpace ℝ (Fin n)) (c : ℝ)
+    (hA : A.PosDef) :
+    IsMaxOn
+      (fun x : EuclideanSpace ℝ (Fin n) ↦
+        (-(1 / 2 : ℝ)) * dotProduct x.ofLp (A *ᵥ x.ofLp) - dotProduct (b - y).ofLp x.ofLp - c)
+      Set.univ
+      (Matrix.toEuclideanLin (A⁻¹) (y - b)) := by
+  have hgreatest := rewrittenQuadraticObjective_isGreatest_of_posDef A hA b.ofLp y.ofLp c
+  rw [isMaxOn_univ_iff]
+  intro z
+  simpa [Matrix.toLpLin_apply] using hgreatest.2 (Set.mem_range_self z.ofLp)
+
+/-- The Fenchel conjugate of a positive-definite quadratic-affine function has the
+explicit inverse-matrix value on Euclidean space. -/
+theorem strictly_convex_quadratic_conjugate_eq {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (b y : EuclideanSpace ℝ (Fin n)) (c : ℝ)
+    (hA : A.PosDef) :
+    conjugate_function_primal (fun x : EuclideanSpace ℝ (Fin n) ↦
+        (quadratic_affine_function A b.ofLp c x.ofLp : EReal)) y =
+      (((1 / 2 : ℝ) * dotProduct (y - b).ofLp
+          (Matrix.toEuclideanLin (A⁻¹) (y - b)).ofLp - c : ℝ) : EReal) := by
+  let xStar : EuclideanSpace ℝ (Fin n) := Matrix.toEuclideanLin (A⁻¹) (y - b)
+  let ψ : EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun x ↦ (-(1 / 2 : ℝ)) * dotProduct x.ofLp (A *ᵥ x.ofLp) - dotProduct (b - y).ofLp x.ofLp - c
+  let φ : EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun x ↦ inner ℝ y x - quadratic_affine_function A b.ofLp c x.ofLp
+  have hmaxPsi : IsMaxOn ψ Set.univ xStar := by
+    simpa [ψ, xStar] using strictly_convex_quadratic_conjugate_isMaxOn A b y c hA
+  have hφ : ∀ z : EuclideanSpace ℝ (Fin n), φ z = ψ z := by
+    intro z
+    dsimp [φ, ψ]
+    rw [show inner ℝ y z = dotProduct y.ofLp z.ofLp by
+      simpa [dotProduct_comm] using (EuclideanSpace.inner_eq_star_dotProduct (x := y) (y := z))]
+    simpa using (quadraticAffineObjective_rewrite A b.ofLp y.ofLp z.ofLp c)
+  have hmax : IsMaxOn φ Set.univ xStar := by
+    rw [isMaxOn_univ_iff] at hmaxPsi ⊢
+    intro z
+    rw [hφ z, hφ xStar]
+    exact hmaxPsi z
+  have hsup :
+      sSup (Set.range fun z : EuclideanSpace ℝ (Fin n) ↦
+        (((inner ℝ y z : ℝ) : EReal) -
+          (quadratic_affine_function A b.ofLp c z.ofLp : EReal))) = (φ xStar : EReal) := by
+    simpa [φ, EReal.coe_sub] using
+      (ereal_sSup_coe_range_eq_iff_isMaxOn_univ (φ := φ) (x := xStar)).2 hmax
+  have hxStar : A *ᵥ xStar.ofLp = (y - b).ofLp := by
+    let _ : Invertible A := hA.isUnit.invertible
+    simpa [xStar, Matrix.toLpLin_apply] using
+      (show A *ᵥ (Matrix.toEuclideanLin (A⁻¹) (y - b)).ofLp = (y - b).ofLp by
+        ext i
+        simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec])
+  have hvalue : φ xStar = (1 / 2 : ℝ) * dotProduct (y - b).ofLp xStar.ofLp - c := by
+    rw [hφ xStar]
+    dsimp [ψ]
+    have hsub : b.ofLp - y.ofLp = -((y.ofLp - b.ofLp)) := by ext i; simp
+    rw [hsub, hxStar, neg_dotProduct, dotProduct_comm xStar.ofLp (y - b).ofLp]
+    have hd : (y - b).ofLp = y.ofLp - b.ofLp := rfl
+    rw [hd]
+    ring
+  rw [conjugate_function_primal_apply, conjugate_function_apply]
+  have hsupDual :
+      sSup (Set.range fun z : EuclideanSpace ℝ (Fin n) ↦
+        ((((toDualMap ℝ (EuclideanSpace ℝ (Fin n)) y) z : ℝ) : EReal) -
+          (quadratic_affine_function A b.ofLp c z.ofLp : EReal))) = (φ xStar : EReal) := by
+    simpa [InnerProductSpace.toDualMap_apply_apply, real_inner_comm] using hsup
+  calc
+    _ = (φ xStar : EReal) := hsupDual
+    _ = (((1 / 2 : ℝ) * dotProduct (y - b).ofLp xStar.ofLp - c : ℝ) : EReal) := congrArg (fun t : ℝ => (t : EReal)) hvalue
+    _ = (((1 / 2 : ℝ) * dotProduct (y - b).ofLp
+          (Matrix.toEuclideanLin A⁻¹ (y - b)).ofLp - c : ℝ) : EReal) := by simp [xStar]
 
 end

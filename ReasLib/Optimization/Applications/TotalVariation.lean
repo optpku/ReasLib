@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Optimization.Applications.LeastSquares
+public import ReasLib.Algebra.BigOperators.FiniteSum
+public import ReasLib.Data.Real.Positive
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Data.EReal.Basic
 
@@ -13,6 +15,7 @@ noncomputable section
 section
 
 variable {n : ℕ}
+
 
 /-- The one-dimensional first-difference matrix `D` whose `i`-th row encodes the forward
 adjacent difference `x_i - x_(i+1)`. It maps `ℝ^n` to `ℝ^(n-1)`. -/
@@ -177,5 +180,185 @@ data-fidelity term plus the scaled total-variation penalty. -/
       ((‖x - d‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) +
         (((lam : ℝ) * one_dimensional_total_variation x : ℝ) : EReal) := by
   rfl
+
+end
+
+section
+
+variable {n : ℕ}
+
+/-- The even-starting adjacent-edge index associated with a finite half-index. -/
+theorem one_dimensional_total_variation_split_even_edge_lt
+    (i : Fin ((n + 1) / 2)) : 2 * i.1 < n := by
+  omega
+
+/-- The explicit even-starting edge map into the `n` adjacent edges. -/
+def one_dimensional_total_variation_split_even_edge
+    (i : Fin ((n + 1) / 2)) : Fin n :=
+  ⟨2 * i.1, one_dimensional_total_variation_split_even_edge_lt i⟩
+
+/-- The even edge map computes to twice its half-index. -/
+@[simp] theorem one_dimensional_total_variation_split_even_edge_val
+    (i : Fin ((n + 1) / 2)) :
+    (one_dimensional_total_variation_split_even_edge i).1 = 2 * i.1 := rfl
+
+/-- The odd-starting adjacent-edge index associated with a finite half-index. -/
+theorem one_dimensional_total_variation_split_odd_edge_lt
+    (i : Fin (n / 2)) : 2 * i.1 + 1 < n := by
+  omega
+
+/-- The explicit odd-starting edge map into the `n` adjacent edges. -/
+def one_dimensional_total_variation_split_odd_edge
+    (i : Fin (n / 2)) : Fin n :=
+  ⟨2 * i.1 + 1, one_dimensional_total_variation_split_odd_edge_lt i⟩
+
+/-- The odd edge map computes to twice its half-index plus one. -/
+@[simp] theorem one_dimensional_total_variation_split_odd_edge_val
+    (i : Fin (n / 2)) :
+    (one_dimensional_total_variation_split_odd_edge i).1 = 2 * i.1 + 1 := rfl
+
+/-- The EReal penalty formed by scaling the even-starting adjacent-edge absolute differences. -/
+def one_dimensional_total_variation_split_even_edge_penalty
+    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal := fun x ↦
+  (((lam : ℝ) * ∑ i : Fin ((n + 1) / 2),
+    |one_dimensional_total_variation_difference_operator (n + 1) x
+      (one_dimensional_total_variation_split_even_edge i)| : ℝ) : EReal)
+
+/-- Evaluation of the even-edge penalty exposes its defining finite sum. -/
+@[simp] theorem one_dimensional_total_variation_split_even_edge_penalty_apply
+    (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    one_dimensional_total_variation_split_even_edge_penalty lam x =
+      (((lam : ℝ) * ∑ i : Fin ((n + 1) / 2),
+        |one_dimensional_total_variation_difference_operator (n + 1) x
+          (one_dimensional_total_variation_split_even_edge i)| : ℝ) : EReal) := rfl
+
+/-- The EReal penalty formed by scaling the odd-starting adjacent-edge absolute differences. -/
+def one_dimensional_total_variation_split_odd_edge_penalty
+    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal := fun x ↦
+  (((lam : ℝ) * ∑ i : Fin (n / 2),
+    |one_dimensional_total_variation_difference_operator (n + 1) x
+      (one_dimensional_total_variation_split_odd_edge i)| : ℝ) : EReal)
+
+/-- Evaluation of the odd-edge penalty exposes its defining finite sum. -/
+@[simp] theorem one_dimensional_total_variation_split_odd_edge_penalty_apply
+    (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    one_dimensional_total_variation_split_odd_edge_penalty lam x =
+      (((lam : ℝ) * ∑ i : Fin (n / 2),
+        |one_dimensional_total_variation_difference_operator (n + 1) x
+          (one_dimensional_total_variation_split_odd_edge i)| : ℝ) : EReal) := rfl
+
+/-- The finite sum of the two split penalties is their pointwise addition. -/
+@[simp] theorem one_dimensional_total_variation_split_penalties_apply
+    (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    finite_sum_objective (![one_dimensional_total_variation_split_even_edge_penalty lam,
+      one_dimensional_total_variation_split_odd_edge_penalty lam] :
+      Fin 2 → EuclideanSpace ℝ (Fin (n + 1)) → EReal) x =
+      one_dimensional_total_variation_split_even_edge_penalty lam x +
+        one_dimensional_total_variation_split_odd_edge_penalty lam x := by
+  rw [finite_sum_objective_apply, Fin.sum_univ_two]
+  rfl
+
+private def alternating_edge_index : Fin ((n + 1) / 2) ⊕ Fin (n / 2) → Fin n :=
+  Sum.elim one_dimensional_total_variation_split_even_edge
+    one_dimensional_total_variation_split_odd_edge
+
+private theorem alternating_edge_index_bijective : Function.Bijective (@alternating_edge_index n) := by
+  constructor
+  · intro a b hab
+    cases a with
+    | inl i =>
+      cases b with
+      | inl j =>
+        have hijVal : 2 * i.1 = 2 * j.1 := by
+          simpa [alternating_edge_index] using congrArg Fin.val hab
+        have hij : i = j := by
+          apply Fin.ext
+          omega
+        simp [hij]
+      | inr j =>
+        have hijVal : 2 * i.1 = 2 * j.1 + 1 := by
+          simpa [alternating_edge_index] using congrArg Fin.val hab
+        omega
+    | inr i =>
+      cases b with
+      | inl j =>
+        have hijVal : 2 * i.1 + 1 = 2 * j.1 := by
+          simpa [alternating_edge_index] using congrArg Fin.val hab
+        omega
+      | inr j =>
+        have hijVal : 2 * i.1 + 1 = 2 * j.1 + 1 := by
+          simpa [alternating_edge_index] using congrArg Fin.val hab
+        have hij : i = j := by
+          apply Fin.ext
+          omega
+        simp [hij]
+  · intro e
+    rcases Nat.even_or_odd e.1 with he | ho
+    · rcases even_iff_exists_two_mul.mp he with ⟨k, hk⟩
+      refine ⟨Sum.inl ⟨k, by omega⟩, ?_⟩
+      apply Fin.ext
+      simp [alternating_edge_index]
+      omega
+    · rcases odd_iff_exists_bit1.mp ho with ⟨k, hk⟩
+      refine ⟨Sum.inr ⟨k, by omega⟩, ?_⟩
+      apply Fin.ext
+      simp [alternating_edge_index]
+      omega
+
+/-- The sum of absolute adjacent differences splits across even and odd starting edges. -/
+theorem adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    (∑ e : Fin n, |one_dimensional_total_variation_difference_operator (n + 1) x e|) =
+      (∑ i : Fin ((n + 1) / 2), |one_dimensional_total_variation_difference_operator (n + 1) x
+        (one_dimensional_total_variation_split_even_edge i)|) +
+      (∑ i : Fin (n / 2), |one_dimensional_total_variation_difference_operator (n + 1) x
+        (one_dimensional_total_variation_split_odd_edge i)|) := by
+  calc
+    _ = ∑ s : Fin ((n + 1) / 2) ⊕ Fin (n / 2),
+        |one_dimensional_total_variation_difference_operator (n + 1) x (alternating_edge_index s)| := by
+      symm
+      exact Fintype.sum_bijective (@alternating_edge_index n) (@alternating_edge_index_bijective n)
+        (fun s ↦ |one_dimensional_total_variation_difference_operator (n + 1) x (alternating_edge_index s)|)
+        (fun e ↦ |one_dimensional_total_variation_difference_operator (n + 1) x e|) (fun _ ↦ rfl)
+    _ = _ := by rw [Fintype.sum_sum_type]; rfl
+
+namespace TotalVariation
+
+/-- The total variation of a finite real Euclidean signal is the sum of the absolute
+differences between adjacent coordinates. -/
+theorem eq_sum_adjacent_abs_sub {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
+    one_dimensional_total_variation x =
+      ∑ e : Fin (n - 1),
+        |x (one_dimensional_total_variation_edge_right e) -
+          x (one_dimensional_total_variation_edge_left e)| := by
+  change EuclideanSpace.l1Norm (one_dimensional_total_variation_difference_operator n x) = _
+  rw [EuclideanSpace.l1Norm_eq_sum_abs]
+  refine Finset.sum_congr rfl ?_
+  intro e _
+  rw [one_dimensional_total_variation_difference_operator_apply_edge]
+  exact abs_sub_comm _ _
+
+/-- The one-dimensional total variation equals the sum over even and odd adjacent edges. -/
+theorem eq_even_odd_edge_abs_sum (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    one_dimensional_total_variation x =
+      (∑ i : Fin ((n + 1) / 2), |one_dimensional_total_variation_difference_operator (n + 1) x
+        (one_dimensional_total_variation_split_even_edge i)|) +
+      (∑ i : Fin (n / 2), |one_dimensional_total_variation_difference_operator (n + 1) x
+        (one_dimensional_total_variation_split_odd_edge i)|) := by
+  change EuclideanSpace.l1Norm (one_dimensional_total_variation_difference_operator (n + 1) x) = _
+  rw [EuclideanSpace.l1Norm_eq_sum_abs]
+  exact adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum x
+
+end TotalVariation
+
+/-- The scaled one-dimensional total variation is the sum of the two split penalties. -/
+theorem one_dimensional_total_variation_penalty_eq_split_penalties
+    (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    ↑((lam : ℝ) * one_dimensional_total_variation x) =
+      one_dimensional_total_variation_split_even_edge_penalty lam x +
+        one_dimensional_total_variation_split_odd_edge_penalty lam x := by
+  rw [one_dimensional_total_variation_split_even_edge_penalty_apply,
+    one_dimensional_total_variation_split_odd_edge_penalty_apply, ← EReal.coe_add]
+  congr 1
+  rw [TotalVariation.eq_even_odd_edge_abs_sum, mul_add]
 
 end

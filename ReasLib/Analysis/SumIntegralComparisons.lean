@@ -162,4 +162,52 @@ public lemma rpow_sum_Ico_lower_bound
     _ = Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hShift
     _ ≤ Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hInsert
 
+
+open MeasureTheory
+
+namespace AntitoneOn
+
+/-- A nonnegative antitone zero-based sampled tail differs from its
+improper integral by at most the zeroth sample. -/
+lemma tsum_sub_integral_Ioi_zero_bounds {φ : ℝ → ℝ}
+    (hanti : AntitoneOn φ (Set.Ici (0 : ℝ)))
+    (hint : IntegrableOn φ (Set.Ioi (0 : ℝ)))
+    (hnonneg : ∀ t ∈ Set.Ici (0 : ℝ), 0 ≤ φ t) :
+    0 ≤ (∑' n : ℕ, φ n) - ∫ t in Set.Ioi (0 : ℝ), φ t ∧
+      ((∑' n : ℕ, φ n) - ∫ t in Set.Ioi (0 : ℝ), φ t ≤ φ 0) := by
+  have hnonnegIoi : ∀ t ∈ Set.Ioi (0 : ℝ), 0 ≤ φ t := fun t ht ↦
+    hnonneg t (by simpa [Set.mem_Ici] using ht.le)
+  have hsummable : Summable (fun n : ℕ ↦ φ n) :=
+    hanti.summable_of_integrableOn_Ioi_zero hint hnonnegIoi
+  constructor
+  · -- The integral-test lower bound gives the nonnegative side of the sandwich.
+    exact sub_nonneg.mpr (hanti.integral_le_tsum hsummable hnonnegIoi)
+  · -- The converse integral-test bound controls the excess by the first sample.
+    have hupper := hanti.tsum_le_integral hint hnonnegIoi
+    linarith
+
+end AntitoneOn
+
+namespace Finset
+
+/-- The difference between the shifted and unshifted `range m`
+partial sums telescopes to the endpoint defect. -/
+private lemma sumRangeShift_sub_sumRange_eq {α : Type*} [AddCommGroup α] (f : ℕ → α) :
+    ∀ m : ℕ, (∑ k ∈ Finset.range m, f (k + 1)) - ∑ k ∈ Finset.range m, f k = f m - f 0
+  | 0 => by
+      -- The empty prefix has no interior contribution, so only the endpoints remain.
+      simp
+  | m + 1 => by
+      -- Extend the two range sums by one term, then telescope the interior defect inductively.
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      calc
+        (∑ k ∈ Finset.range m, f (k + 1)) + f (m + 1) - ((∑ k ∈ Finset.range m, f k) + f m)
+            = ((∑ k ∈ Finset.range m, f (k + 1)) - ∑ k ∈ Finset.range m, f k) +
+                (f (m + 1) - f m) := by
+                  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        _ = (f m - f 0) + (f (m + 1) - f m) := by rw [sumRangeShift_sub_sumRange_eq]
+        _ = f (m + 1) - f 0 := by abel_nf
+
+end Finset
+
 end

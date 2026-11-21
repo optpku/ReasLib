@@ -10,7 +10,6 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import ReasLib.MergeRecovery.PrivateAccess
 
 @[expose] public section
 
@@ -400,5 +399,36 @@ public theorem proximal_mapping_scaling_translation
     exact ⟨S u, (hmem_transport u).mp hu, hTS u⟩
   · rintro ⟨z, hz, rfl⟩
     exact (hmem_transport (T z)).mpr (by simpa [hST z] using! hz)
+
+/-- For any extended-real-valued function `g` and nonzero real scalar `lam`, the proximal
+minimizer set of the scaled pullback `y ↦ lam * g (lam⁻¹ • y)` at `x` equals `lam` times
+the proximal minimizer set of `z ↦ g z / lam` at `lam⁻¹ • x`. No properness, convexity,
+or positivity assumption is required. -/
+public theorem proximal_mapping_smul_precompose_inv_smul
+    (g : E → EReal) (lam : ℝ) (hlam : lam ≠ 0) (x : E) :
+    prox[fun y : E ↦ (lam : EReal) * g (lam⁻¹ • y)] x =
+      lam • prox[fun z : E ↦ g z / (lam : EReal)] (lam⁻¹ • x) := by
+  let g' : E → EReal := fun z ↦ (lam : EReal) * g z
+  have htransport :=
+    proximal_mapping_scaling_translation g' lam⁻¹ (inv_ne_zero hlam) (0 : E) x
+  have hcoeff : (lam⁻¹ ^ 2 : ℝ) * lam = lam⁻¹ := by
+    field_simp [hlam]
+  have hscale :
+      (((lam⁻¹) ^ 2 : ℝ) : EReal) • g' =
+        fun z : E ↦ g z / (lam : EReal) := by
+    funext z
+    change ((((lam⁻¹) ^ 2 : ℝ) : EReal) * ((lam : EReal) * g z)) =
+      g z / (lam : EReal)
+    rw [← mul_assoc]
+    rw [show ((((lam⁻¹) ^ 2 : ℝ) : EReal) * (lam : EReal)) =
+        ((((lam⁻¹ ^ 2 : ℝ) * lam : ℝ) : EReal)) by
+      norm_num [EReal.coe_mul]]
+    rw [show ((((lam⁻¹ ^ 2 : ℝ) * lam : ℝ) : EReal)) = ((lam⁻¹ : ℝ) : EReal) by
+      exact_mod_cast hcoeff]
+    rw [show ((lam⁻¹ : ℝ) : EReal) = (lam : EReal)⁻¹ by
+      simpa using (EReal.coe_inv lam)]
+    rw [div_eq_mul_inv, mul_comm]
+  rw [hscale] at htransport
+  simpa [g', Set.image_smul, hlam] using htransport
 
 end

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential
+public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import ReasLib.Analysis.Normed.StrongDual
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
@@ -470,5 +471,100 @@ theorem subdifferential_unbounded_of_dim_lt
   have hline_bounded : IsBounded (Set.range fun β : ℝ => g₀ + β • v) :=
     IsBounded.subset hbounded hline_subset
   exact not_isBounded_range_add_smul_of_eval_ne_zero hvz hline_bounded
+
+section Definition_10_64
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Membership in the norm subdifferential after the canonical bidual evaluation map is the
+pointwise supporting inequality for the dual norm. -/
+lemma mem_subdifferentialAt_norm_iff_eval_subgradient_inequality
+    (a : StrongDual ℝ E) {x : E} :
+    NormedSpace.inclusionInDoubleDual ℝ E x ∈
+        subdifferentialAt (fun b : StrongDual ℝ E ↦ ‖b‖) a ↔
+      ∀ b : StrongDual ℝ E, ‖b‖ ≥ ‖a‖ + ((b - a) x : ℝ) := by
+  rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_coe_iff]
+  simp [NormedSpace.dual_def]
+
+/-- Membership in the primal counterpart set implies the supporting inequality for the dual norm. -/
+lemma mem_primalCounterparts_implies_eval_subgradient_inequality
+    (a : StrongDual ℝ E) {x : E} (hx : x ∈ primalCounterparts a) :
+    ∀ b : StrongDual ℝ E, ‖b‖ ≥ ‖a‖ + ((b - a) x : ℝ) := by
+  rcases hx with ⟨hx_norm, hx_apply⟩
+  intro b
+  have hbx : b x ≤ ‖b‖ := by
+    have hunit : ‖b x‖ ≤ ‖b‖ := b.unit_le_opNorm x hx_norm
+    calc
+      b x ≤ ‖b x‖ := le_abs_self (b x)
+      _ ≤ ‖b‖ := by simpa [Real.norm_eq_abs] using hunit
+  calc
+    ‖a‖ + ((b - a) x : ℝ) = b x := by
+      rw [ContinuousLinearMap.sub_apply, hx_apply]
+      ring
+    _ ≤ ‖b‖ := hbx
+
+/-- The supporting inequality for the dual norm forces norm attainment and the unit-ball bound. -/
+lemma apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality
+    (a : StrongDual ℝ E) {x : E}
+    (hineq : ∀ b : StrongDual ℝ E, ‖b‖ ≥ ‖a‖ + ((b - a) x : ℝ)) :
+    a x = ‖a‖ ∧ ‖x‖ ≤ 1 := by
+  have hzero' : ‖a‖ - a x ≤ 0 := by simpa using hineq 0
+  have h_ax_ge : ‖a‖ ≤ a x := sub_nonpos.mp hzero'
+  have htwo' : 2 * ‖a‖ ≥ ‖a‖ + a x := by
+    calc
+      2 * ‖a‖ = ‖(2 : ℝ) • a‖ := by rw [norm_smul, Real.norm_ofNat]
+      _ ≥ ‖a‖ + ((((2 : ℝ) • a) - a) x : ℝ) := hineq ((2 : ℝ) • a)
+      _ = ‖a‖ + a x := by
+        rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply]
+        rw [smul_eq_mul, sub_eq_add_neg]
+        ring
+  have h_ax_le : a x ≤ ‖a‖ := by linarith
+  have hax : a x = ‖a‖ := le_antisymm h_ax_le h_ax_ge
+  have h_eval_le : ∀ b : StrongDual ℝ E, b x ≤ ‖b‖ := by
+    intro b
+    calc
+      b x = ‖a‖ + ((b - a) x : ℝ) := by
+        rw [ContinuousLinearMap.sub_apply, hax]
+        ring
+      _ ≤ ‖b‖ := hineq b
+  have hdual_bound : ∀ b : StrongDual ℝ E, ‖b x‖ ≤ 1 * ‖b‖ := by
+    intro b
+    have hneg_eval : -(b x) ≤ ‖b‖ := by simpa using h_eval_le (-b)
+    have habs : |b x| ≤ ‖b‖ := by
+      refine abs_le.2 ?_
+      constructor <;> linarith [hneg_eval, h_eval_le b]
+    simpa [Real.norm_eq_abs] using habs
+  have hnorm : ‖x‖ ≤ 1 :=
+    NormedSpace.norm_le_dual_bound (𝕜 := ℝ) x (M := 1) (by positivity) hdual_bound
+  exact ⟨hax, hnorm⟩
+
+/-- The primal counterpart condition is equivalent to membership in the transported norm
+subdifferential. -/
+@[simp] theorem mem_primalCounterparts_iff_mem_subdifferentialAt_norm
+    (a : StrongDual ℝ E) {x : E} :
+    x ∈ primalCounterparts a ↔
+      NormedSpace.inclusionInDoubleDual ℝ E x ∈
+        subdifferentialAt (fun b : StrongDual ℝ E ↦ ‖b‖) a := by
+  constructor
+  · intro hx
+    exact (mem_subdifferentialAt_norm_iff_eval_subgradient_inequality a).2
+      (mem_primalCounterparts_implies_eval_subgradient_inequality a hx)
+  · intro hx
+    have hineq := (mem_subdifferentialAt_norm_iff_eval_subgradient_inequality a).1 hx
+    rcases apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality a hineq with ⟨hax, hnorm⟩
+    exact ⟨hnorm, hax⟩
+
+/-- The primal counterpart set is the preimage of the norm subdifferential under the canonical
+inclusion into the bidual. -/
+theorem primalCounterparts_eq_preimage_subdifferentialAt_norm
+    (a : StrongDual ℝ E) :
+    primalCounterparts a =
+      (NormedSpace.inclusionInDoubleDual ℝ E) ⁻¹'
+        subdifferentialAt (fun b : StrongDual ℝ E ↦ ‖b‖) a := by
+  ext x
+  simp
+
+end Definition_10_64
 
 end

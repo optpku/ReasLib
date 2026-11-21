@@ -20,3 +20,8 @@ def IsQuasiCompact (X : Type u) [TopologicalSpace X] : Prop :=
   IsCompact (Set.univ : Set X)
 
 end TopologicalSpace
+
+/-- A noncompact topological space cannot be compact. -/
+theorem NoncompactSpace.not_compactSpace {X : Type*} [TopologicalSpace X]
+    [NoncompactSpace X] : ¬ CompactSpace X :=
+  not_compactSpace_iff.mpr (inferInstance : NoncompactSpace X)

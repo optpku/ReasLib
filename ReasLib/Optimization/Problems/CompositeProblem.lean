@@ -8,6 +8,8 @@ Authors: Wanli Ma
 module
 
 public import ReasLib.Analysis.Convex.SubgradientNormBound
+public import ReasLib.Analysis.Convex.ConstrainedFunction
+public import ReasLib.Optimization.Problems.ConstrainedProblem
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Order.Minimizer
 public import Mathlib.Topology.Semicontinuity.Basic
@@ -148,5 +150,80 @@ theorem instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem
   ⟨h.g_convex⟩
 
 end IsCompositeSmoothMinimizationProblem
+
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A Chapter 8 constrained convex problem together with the Chapter 5 smoothness clause on
+`f.toReal` canonically induces the Chapter 10 composite smooth minimization owner with
+`g = extendedIndicator C`. -/
+theorem IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem
+    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ} {Lf : NNReal}
+    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
+    (h_smooth : is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f)) Lf) :
+    IsCompositeSmoothMinimizationProblem f (extendedIndicator C) XStar fOpt Lf := by
+  have h_ne_bot_off : ∀ y ∉ C, f y ≠ ⊥ := fun y _ ↦ h_problem.ne_bot y
+  have hC_dom : (C ∩ effective_domain f).Nonempty := by
+    rcases h_problem.feasible_nonempty with ⟨x, hxC⟩
+    exact ⟨x, hxC, interior_subset (h_problem.feasible_subset_interior_effective_domain hxC)⟩
+  have h_indicator_proper : IsProperExtendedRealFunction (extendedIndicator C) := by
+    refine
+      { ne_bot := ?_
+        effective_domain_nonempty := ?_ }
+    · intro x
+      by_cases hx : x ∈ C <;> simp [extendedIndicator, hx]
+    · rcases h_problem.feasible_nonempty with ⟨x, hxC⟩
+      exact ⟨x, by simpa using hxC⟩
+  have h_zero_convex : is_convex_function (0 : E → EReal) := by
+    refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
+    · intro x hx
+      simp
+    · simpa [effective_domain] using
+        (convexOn_const (0 : ℝ) (convex_univ : Convex ℝ (Set.univ : Set E)))
+  have h_indicator_convex : is_convex_function (extendedIndicator C) := by
+    have h_constrained_convex :
+        is_convex_function (constrained_problem_objective (0 : E → EReal) C) :=
+      is_convex_function_constrained_problem_objective h_zero_convex h_problem.feasible_convex
+    rw [constrained_problem_objective_eq_add_extendedIndicator
+      (0 : E → EReal) C (fun _ _ ↦ by simp)] at h_constrained_convex
+    simpa using h_constrained_convex
+  refine
+    { f_ne_bot := h_problem.ne_bot
+      g_proper := h_indicator_proper
+      f_closed := h_problem.closed
+      g_closed :=
+        (extendedIndicator_lowerSemicontinuous_iff_isClosed C).2 h_problem.feasible_closed
+      g_convex := h_indicator_convex
+      f_effective_domain_convex :=
+        effective_domain_convex_of_is_convex_function h_problem.convex
+      g_effective_domain_subset_interior_f_effective_domain := by
+        simpa using h_problem.feasible_subset_interior_effective_domain
+      f_toReal_smooth_on_interior_effective_domain := h_smooth
+      optimal_set_eq := by
+        calc
+          XStar = constrained_problem_solutions f C := h_problem.optimal_set_eq
+          _ = unconstrained_problem_solutions
+              ((f + extendedIndicator C)) := by
+            symm
+            exact
+              unconstrained_solutions_add_extendedIndicator_eq
+                f C hC_dom h_ne_bot_off
+      optimal_set_nonempty := h_problem.optimal_set_nonempty
+      optimal_value_isGLB := by
+        refine ⟨?_, ?_⟩
+        · rintro _ ⟨x, rfl⟩
+          by_cases hxC : x ∈ C
+          · simpa [extendedIndicator, hxC] using
+              h_problem.optimal_value_isGLB.left ⟨x, hxC, rfl⟩
+          · have hx_top :
+                (f + extendedIndicator C) x = ⊤ := by
+              simpa [Pi.add_apply, extendedIndicator, hxC] using
+                EReal.add_top_of_ne_bot (h_ne_bot_off x hxC)
+            simp [hx_top]
+        · intro b hb
+          exact h_problem.optimal_value_isGLB.right <| by
+            rintro _ ⟨x, hxC, rfl⟩
+            exact hb ⟨x, by simp [extendedIndicator, hxC]⟩ }
+
 
 end

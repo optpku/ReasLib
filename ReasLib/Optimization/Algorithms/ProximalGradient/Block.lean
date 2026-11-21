@@ -175,6 +175,67 @@ class BlockProximalGradientAssumptions
   f_toReal_smooth_on_interior_effective_domain :
     is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f)) Lf
 
+/-- Randomized block proximal-gradient assumptions extend the canonical block problem
+with convexity of the smooth term and differentiability of its real-valued part
+on the interior of its effective domain. -/
+class RandomizedBlockProximalGradientAssumptions
+    (f : ((i : ι) → Ei i) → EReal) (g : (i : ι) → Ei i → EReal)
+    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)
+    (XStar : Set ((i : ι) → Ei i)) (FOpt : ℝ)
+    (Li : (i : ι) → PosReal) : Prop
+    extends IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li where
+  f_convex : is_convex_function f
+  f_toReal_differentiableOn_interior_effective_domain :
+    DifferentiableOn ℝ (fun x ↦ (f x).toReal) (interior (effective_domain f))
+
+/-- The parent block problem carried by randomized block proximal-gradient assumptions. -/
+instance RandomizedBlockProximalGradientAssumptions.randomizedProblem
+    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+    {Li : (i : ι) → PosReal}
+    [h : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li] :
+    IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li :=
+  h.toIsBlockProximalGradientProblem
+
+namespace RandomizedBlockProximalGradientAssumptions
+
+/-- Construct randomized assumptions from the canonical block problem and the two additional laws. -/
+theorem ofIsBlockProximalGradientProblem
+    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+    {Li : (i : ι) → PosReal}
+    (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
+    (hf_convex : is_convex_function f)
+    (hfdiff : DifferentiableOn ℝ (fun x ↦ (f x).toReal)
+      (interior (effective_domain f))) :
+    RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li where
+  toIsBlockProximalGradientProblem := h
+  f_convex := hf_convex
+  f_toReal_differentiableOn_interior_effective_domain := hfdiff
+
+end RandomizedBlockProximalGradientAssumptions
+
+namespace BlockProximalGradientAssumptions
+
+/-- Forget global smoothness while retaining the randomized block-proximal assumptions. -/
+theorem toRandomizedBlockProximalGradientAssumptions
+    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+    {Lf : NNReal} {Li : (i : ι) → PosReal}
+    (h : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    (hf_convex : is_convex_function f) :
+    RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li :=
+  RandomizedBlockProximalGradientAssumptions.ofIsBlockProximalGradientProblem
+    h.toIsBlockProximalGradientProblem hf_convex
+    (by
+      intro x hx
+      exact (h.f_toReal_smooth_on_interior_effective_domain.1 x hx).differentiableWithinAt)
+
+end BlockProximalGradientAssumptions
+
 /-- Smooth block proximal-gradient assumptions imply the block proximal-gradient problem laws. -/
 theorem instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
@@ -602,5 +663,505 @@ theorem f_toReal_differentiableOn_interior_effective_domain
   exact (hsmooth.1 x hx).differentiableWithinAt
 
 end BlockProximalGradientAssumptions
+
+
+namespace BlockProximalGradient
+
+section
+variable {ι : Type u} {Ei : ι → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
+variable {g : (i : ι) → Ei i → EReal}
+variable {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+variable (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+variable (hg_closed : ∀ i, LowerSemicontinuous (g i))
+variable (hg_convex : ∀ i, is_convex_function (g i))
+variable (i : ι) [ProperSpace (Ei i)]
+
+/-- The block proximal point equals the current block minus the reciprocal-stepsize residual of the block gradient mapping. -/
+lemma block_partial_prox_grad_point_eq_sub_gradient_mapping
+    (L : PosReal) (x : ((j : ι) → Ei j)) :
+    block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x =
+      x i - (1 / (L : ℝ)) • block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x := by
+  have hL_ne : (L : ℝ) ≠ 0 := ne_of_gt L.2
+  have hL : (1 / (L : ℝ)) * (L : ℝ) = 1 := by
+    field_simp [hL_ne]
+  -- Solve the defining residual identity `G_L^i(x) = L • (x_i - T_L^i(x))` for `T_L^i(x)`.
+  calc
+    block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x =
+        x i - (x i - block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x) := by
+          exact
+            (sub_sub_cancel
+              (x i)
+              (block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x)).symm
+    _ =
+        x i - (1 / (L : ℝ)) • block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x := by
+          rw [block_partial_gradient_mapping_def, smul_smul, hL, one_smul]
+
+/-- The block gradient mapping satisfies the real-valued affine support inequality induced by proximal optimality. -/
+lemma block_partial_gradient_mapping_support_ineq_real
+    (L : PosReal) (x : ((j : ι) → Ei j)) :
+    block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x ∈ effective_domain (g i) ∧
+      ∀ y ∈ effective_domain (g i),
+        inner ℝ
+            (block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x - block_gradient i x)
+            (y - block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x) ≤
+          (g i y).toReal -
+            (g i (block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x)).toReal := by
+  let μ : PosReal := 1 / L
+  let z : Ei i := x i - (1 / (L : ℝ)) • block_gradient i x
+  let Tpoint := block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x
+  have hscaled :=
+    scaled_function_proper_closed_convex_of_pos
+      (g i)
+      (hg_proper i)
+      (hg_closed i)
+      (hg_convex i)
+      μ
+  have hprox :
+      prox[(((μ : EReal) • g i))] z = {Tpoint} := by
+    -- The Chapter 11 block prox point is defined as the unique point of this singleton.
+    simpa [μ, z, Tpoint] using
+      block_partial_prox_grad_point_eq_singleton
+        g block_gradient hg_proper hg_closed hg_convex L i x
+  rcases proximal_singleton_support
+      (((μ : EReal) • g i))
+      hscaled.1
+      hscaled.2.2
+      z
+      Tpoint
+      hprox with
+    ⟨hTx_eff_scaled, hsupport⟩
+  have hTx_eff : Tpoint ∈ effective_domain (g i) := by
+    rw [mem_effective_domain] at hTx_eff_scaled ⊢
+    refine lt_top_iff_ne_top.mpr ?_
+    intro hTx_top
+    have hscaled_top : (((μ : EReal) • g i) Tpoint) = ⊤ := by
+      rw [Pi.smul_apply, smul_eq_mul, hTx_top]
+      exact EReal.coe_mul_top_of_pos μ.2
+    exact (lt_irrefl (⊤ : EReal)) (hscaled_top ▸ hTx_eff_scaled)
+  refine ⟨hTx_eff, ?_⟩
+  intro y hy
+  have hy_scaled : y ∈ effective_domain (((μ : EReal) • g i)) := by
+    rw [mem_effective_domain] at hy ⊢
+    rw [Pi.smul_apply, smul_eq_mul]
+    have hμ_nonneg : (0 : EReal) ≤ (μ : ℝ) := by
+      exact_mod_cast (show 0 ≤ (μ : ℝ) by exact le_of_lt μ.2)
+    exact
+      lt_top_iff_ne_top.mpr <|
+        (EReal.mul_ne_top _ _).2
+          ⟨Or.inl (EReal.coe_ne_bot _), Or.inl hμ_nonneg,
+            Or.inl (EReal.coe_ne_top _), Or.inr (mem_effective_domain.mp hy).ne⟩
+  have hy_ne_bot : g i y ≠ ⊥ := (hg_proper i).ne_bot y
+  have hy_val :
+      g i y = (((g i y).toReal : ℝ) : EReal) := by
+    exact
+      (EReal.coe_toReal (mem_effective_domain.mp hy).ne
+        hy_ne_bot).symm
+  have hTx_ne_bot : g i Tpoint ≠ ⊥ :=
+    (hg_proper i).ne_bot _
+  have hTx_val : g i Tpoint = (((g i Tpoint).toReal : ℝ) : EReal) := by
+    exact
+      (EReal.coe_toReal (mem_effective_domain.mp hTx_eff).ne
+        hTx_ne_bot).symm
+  have hTx_scaled_val :
+      (((μ : EReal) • g i) Tpoint) = ((((μ : ℝ) * (g i Tpoint).toReal : ℝ)) : EReal) := by
+    have htoReal : ((((μ : EReal) • g i) Tpoint).toReal) = (μ : ℝ) * (g i Tpoint).toReal := by
+      rw [Pi.smul_apply, smul_eq_mul, EReal.toReal_mul, EReal.toReal_coe]
+    calc
+      (((μ : EReal) • g i) Tpoint) = ((((((μ : EReal) • g i) Tpoint).toReal : ℝ)) : EReal) := by
+        rw [EReal.coe_toReal (mem_effective_domain.mp hTx_eff_scaled).ne (hscaled.1.ne_bot Tpoint)]
+      _ = ((((μ : ℝ) * (g i Tpoint).toReal : ℝ)) : EReal) := by
+        exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) htoReal
+  have hy_scaled_val :
+      (((μ : EReal) • g i) y) = ((((μ : ℝ) * (g i y).toReal : ℝ)) : EReal) := by
+    have htoReal : ((((μ : EReal) • g i) y).toReal) = (μ : ℝ) * (g i y).toReal := by
+      rw [Pi.smul_apply, smul_eq_mul, EReal.toReal_mul, EReal.toReal_coe]
+    calc
+      (((μ : EReal) • g i) y) = ((((((μ : EReal) • g i) y).toReal : ℝ)) : EReal) := by
+        rw [EReal.coe_toReal (mem_effective_domain.mp hy_scaled).ne (hscaled.1.ne_bot y)]
+      _ = ((((μ : ℝ) * (g i y).toReal : ℝ)) : EReal) := by
+        exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) htoReal
+  have hsupport_real :
+      inner ℝ (z - Tpoint) (y - Tpoint) ≤ (μ : ℝ) * ((g i y).toReal - (g i Tpoint).toReal) := by
+    have hsupportE := hsupport y hy_scaled
+    rw [hTx_scaled_val, hy_scaled_val] at hsupportE
+    have hsupportE' :
+        (((inner ℝ (z - Tpoint) (y - Tpoint) : ℝ)) : EReal) ≤
+          ((((μ : ℝ) * ((g i y).toReal - (g i Tpoint).toReal) : ℝ)) : EReal) := by
+      simpa [EReal.coe_sub, mul_sub_left_distrib] using hsupportE
+    exact EReal.coe_le_coe_iff.mp hsupportE'
+  have hsupport_div :
+      inner ℝ ((1 / μ : ℝ) • (z - Tpoint)) (y - Tpoint) ≤
+        (g i y).toReal - (g i Tpoint).toReal := by
+    have hscaled_le :
+        (1 / μ : ℝ) * inner ℝ (z - Tpoint) (y - Tpoint) ≤
+          (1 / μ : ℝ) * ((μ : ℝ) * ((g i y).toReal - (g i Tpoint).toReal)) := by
+      have hμ_inv_nonneg : 0 ≤ (1 / μ : ℝ) := by
+        simpa [one_div] using inv_nonneg.mpr (show 0 ≤ (μ : ℝ) by exact le_of_lt μ.2)
+      exact mul_le_mul_of_nonneg_left hsupport_real hμ_inv_nonneg
+    have hcancel :
+        (1 / μ : ℝ) * ((μ : ℝ) * ((g i y).toReal - (g i Tpoint).toReal)) =
+          (g i y).toReal - (g i Tpoint).toReal := by
+      have hμ_ne : (μ : ℝ) ≠ 0 := ne_of_gt μ.2
+      field_simp [hμ_ne]
+    rw [show inner ℝ ((1 / μ : ℝ) • (z - Tpoint)) (y - Tpoint) =
+        (1 / μ : ℝ) * inner ℝ (z - Tpoint) (y - Tpoint) by
+          simpa using inner_smul_left (z - Tpoint) (y - Tpoint) (1 / μ : ℝ)]
+    rw [hcancel] at hscaled_le
+    exact hscaled_le
+  have hGdef :
+      block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x =
+        (L : ℝ) • (x i - Tpoint) := by
+    -- Use the defining residual formula for the Chapter 11 block gradient mapping.
+    simpa [Tpoint] using
+      (block_partial_gradient_mapping_def
+        g
+        block_gradient
+        hg_proper
+        hg_closed
+        hg_convex
+        L
+        x
+        i)
+  have hz :
+      z - Tpoint =
+        (1 / (L : ℝ)) •
+          (block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x - block_gradient i x) := by
+    have hL_ne : (L : ℝ) ≠ 0 := ne_of_gt L.2
+    have hLinvL : (1 / (L : ℝ)) * (L : ℝ) = 1 := by
+      field_simp [hL_ne]
+    -- Rewrite the forward point using the defining residual formula for `G_L^i(x)`.
+    calc
+      z - Tpoint = (x i - Tpoint) - (1 / (L : ℝ)) • block_gradient i x := by
+        dsimp [z]
+        abel
+      _ =
+          ((1 / (L : ℝ)) * (L : ℝ)) • (x i - Tpoint) -
+            (1 / (L : ℝ)) • block_gradient i x := by
+              rw [hLinvL, one_smul]
+      _ =
+          (1 / (L : ℝ)) • ((L : ℝ) • (x i - Tpoint)) -
+            (1 / (L : ℝ)) • block_gradient i x := by
+              rw [smul_smul]
+      _ =
+          (1 / (L : ℝ)) •
+            block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x -
+              (1 / (L : ℝ)) • block_gradient i x := by
+                rw [← hGdef]
+      _ =
+          (1 / (L : ℝ)) •
+            (block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x - block_gradient i x) := by
+              rw [smul_sub]
+  have hvector :
+      ((1 / μ : ℝ) • (z - Tpoint)) =
+        block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x - block_gradient i x := by
+    have hμinv : (1 / μ : ℝ) = (L : ℝ) := by
+      simp [μ, one_div]
+    have hL_ne : (L : ℝ) ≠ 0 := ne_of_gt L.2
+    have hcancel : (L : ℝ) * (1 / (L : ℝ)) = 1 := by
+      field_simp [hL_ne]
+    -- The Chapter 6 scaling exactly cancels the reciprocal stepsize.
+    rw [hz, hμinv, smul_smul, hcancel, one_smul]
+  -- Rewriting the scaled support inequality gives the residual support estimate in real form.
+  rw [hvector] at hsupport_div
+  simpa [Tpoint] using hsupport_div
+
+/-- Support inequalities at two stepsizes imply a quadratic norm bound for the block gradient mappings. -/
+lemma block_partial_gradient_mapping_quadratic_bound
+    (L₁ L₂ : PosReal) (x : ((j : ι) → Ei j)) :
+    (1 / (L₁ : ℝ)) *
+          ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ ^ (2 : ℕ) +
+        (1 / (L₂ : ℝ)) *
+          ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ ^ (2 : ℕ) ≤
+      ((1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ))) *
+        ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ *
+        ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ := by
+  let grad := block_gradient i x
+  let G₁ := block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x
+  let G₂ := block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x
+  let T₁ := block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L₁ i x
+  let T₂ := block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L₂ i x
+  rcases block_partial_gradient_mapping_support_ineq_real
+      (hg_proper := hg_proper)
+      (hg_closed := hg_closed)
+      (hg_convex := hg_convex)
+      (i := i)
+      L₁
+      x with
+    ⟨hT₁_eff, hsupport₁⟩
+  rcases block_partial_gradient_mapping_support_ineq_real
+      (hg_proper := hg_proper)
+      (hg_closed := hg_closed)
+      (hg_convex := hg_convex)
+      (i := i)
+      L₂
+      x with
+    ⟨hT₂_eff, hsupport₂⟩
+  have h₁ :
+      inner ℝ (G₁ - grad) (T₂ - T₁) ≤
+        (g i T₂).toReal - (g i T₁).toReal := by
+    simpa [G₁, T₁, T₂, grad] using hsupport₁ T₂ hT₂_eff
+  have h₂ :
+      inner ℝ (G₂ - grad) (T₁ - T₂) ≤
+        (g i T₁).toReal - (g i T₂).toReal := by
+    simpa [G₂, T₁, T₂, grad] using hsupport₂ T₁ hT₁_eff
+  have hsum :
+      0 ≤ inner ℝ (G₁ - G₂) (T₁ - T₂) := by
+    have hsum0 :
+        inner ℝ (G₁ - grad) (T₂ - T₁) +
+            inner ℝ (G₂ - grad) (T₁ - T₂) ≤
+          0 := by
+      linarith
+    have hleft :
+        inner ℝ (G₁ - grad) (T₂ - T₁) +
+            inner ℝ (G₂ - grad) (T₁ - T₂) =
+          -inner ℝ (G₁ - G₂) (T₁ - T₂) := by
+      have hneg : T₂ - T₁ = -(T₁ - T₂) := by
+        abel
+      have hsub : (G₂ - grad) - (G₁ - grad) = -(G₁ - G₂) := by
+        abel
+      -- Adding the two inequalities cancels the common block-gradient term.
+      calc
+        inner ℝ (G₁ - grad) (T₂ - T₁) + inner ℝ (G₂ - grad) (T₁ - T₂) =
+            inner ℝ (-(G₁ - grad)) (T₁ - T₂) + inner ℝ (G₂ - grad) (T₁ - T₂) := by
+              rw [hneg, inner_neg_right, inner_neg_left]
+        _ = inner ℝ (-(G₁ - grad) + (G₂ - grad)) (T₁ - T₂) := by
+              rw [← inner_add_left]
+        _ = inner ℝ ((G₂ - grad) - (G₁ - grad)) (T₁ - T₂) := by
+              abel
+        _ = -inner ℝ (G₁ - G₂) (T₁ - T₂) := by
+              rw [hsub, inner_neg_left]
+    rw [hleft] at hsum0
+    linarith
+  have hstep :
+      T₁ - T₂ = (1 / (L₂ : ℝ)) • G₂ - (1 / (L₁ : ℝ)) • G₁ := by
+    -- Rewrite both prox points as the current block minus the scaled residual.
+    dsimp [T₁, T₂]
+    rw [block_partial_prox_grad_point_eq_sub_gradient_mapping
+      (hg_proper := hg_proper)
+      (hg_closed := hg_closed)
+      (hg_convex := hg_convex)
+      (i := i)]
+    rw [block_partial_prox_grad_point_eq_sub_gradient_mapping
+      (hg_proper := hg_proper)
+      (hg_closed := hg_closed)
+      (hg_convex := hg_convex)
+      (i := i)]
+    abel
+  have hinner :
+      inner ℝ (G₁ - G₂) ((1 / (L₂ : ℝ)) • G₂ - (1 / (L₁ : ℝ)) • G₁) =
+        ((1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ))) * inner ℝ G₁ G₂ -
+          (1 / (L₁ : ℝ)) * ‖G₁‖ ^ (2 : ℕ) -
+          (1 / (L₂ : ℝ)) * ‖G₂‖ ^ (2 : ℕ) := by
+    -- Expanding the inner product isolates the norm squares and the mixed term.
+    rw [inner_sub_right, inner_smul_right, inner_smul_right]
+    have hleft :
+        inner ℝ (G₁ - G₂) G₂ = inner ℝ G₁ G₂ - ‖G₂‖ ^ (2 : ℕ) := by
+      rw [inner_sub_left, real_inner_self_eq_norm_sq]
+    have hright :
+        inner ℝ (G₁ - G₂) G₁ = ‖G₁‖ ^ (2 : ℕ) - inner ℝ G₂ G₁ := by
+      rw [inner_sub_left, real_inner_self_eq_norm_sq]
+    rw [hleft, hright, real_inner_comm G₂ G₁]
+    ring
+  have hcs : inner ℝ G₁ G₂ ≤ ‖G₁‖ * ‖G₂‖ := by
+    -- Cauchy--Schwarz bounds the mixed inner product by the product of the norms.
+    exact real_inner_le_norm G₁ G₂
+  rw [hstep, hinner] at hsum
+  have hcore :
+      (1 / (L₁ : ℝ)) * ‖G₁‖ ^ (2 : ℕ) +
+          (1 / (L₂ : ℝ)) * ‖G₂‖ ^ (2 : ℕ) ≤
+        ((1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ))) * inner ℝ G₁ G₂ := by
+    nlinarith
+  have hcoeff_nonneg : 0 ≤ (1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ)) := by
+    exact add_nonneg
+      (one_div_nonneg.mpr (le_of_lt L₁.2))
+      (one_div_nonneg.mpr (le_of_lt L₂.2))
+  have hmul := mul_le_mul_of_nonneg_left hcs hcoeff_nonneg
+  exact le_trans hcore <| by
+    simpa [G₁, G₂, mul_assoc, mul_left_comm, mul_comm] using! hmul
+
+/-- The quadratic estimate yields norm monotonicity and normalized norm antitonicity in the stepsize. -/
+lemma block_partial_gradient_mapping_norm_ratio_bounds
+    {L₁ L₂ : PosReal}
+    (hL : L₂ ≤ L₁)
+    (x : ((j : ι) → Ei j)) :
+    ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ ≤
+        ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ ∧
+      ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ / (L₁ : ℝ) ≤
+        ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ / (L₂ : ℝ) := by
+  let a : ℝ := ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖
+  let b : ℝ := ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖
+  have ha : 0 ≤ a := by
+    dsimp [a]
+    exact norm_nonneg _
+  have hb : 0 ≤ b := by
+    dsimp [b]
+    exact norm_nonneg _
+  have hquad :=
+    block_partial_gradient_mapping_quadratic_bound
+      (g := g)
+      (block_gradient := block_gradient)
+      (hg_proper := hg_proper)
+      (hg_closed := hg_closed)
+      (hg_convex := hg_convex)
+      (i := i)
+      L₁
+      L₂
+      x
+  have hquad_ab :
+      (1 / (L₁ : ℝ)) * a ^ (2 : ℕ) + (1 / (L₂ : ℝ)) * b ^ (2 : ℕ) ≤
+        ((1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ))) * a * b := by
+    simpa [a, b] using hquad
+  have hL₁_ne : (L₁ : ℝ) ≠ 0 := ne_of_gt L₁.2
+  have hL₂_ne : (L₂ : ℝ) ≠ 0 := ne_of_gt L₂.2
+  have hquad' :
+      (L₂ : ℝ) * a ^ (2 : ℕ) + (L₁ : ℝ) * b ^ (2 : ℕ) ≤
+        ((L₁ : ℝ) + (L₂ : ℝ)) * a * b := by
+    have hclear := hquad_ab
+    -- Clearing the positive denominators exposes the scalar quadratic inequality.
+    field_simp [hL₁_ne, hL₂_ne] at hclear
+    nlinarith
+  have hmono : b ≤ a := by
+    by_contra hba
+    have hba' : a < b := lt_of_not_ge hba
+    have hLb : (L₂ : ℝ) * a < (L₁ : ℝ) * b := by
+      have h₁ : (L₂ : ℝ) * a < (L₂ : ℝ) * b := by
+        exact mul_lt_mul_of_pos_left hba' L₂.2
+      have h₂ : (L₂ : ℝ) * b ≤ (L₁ : ℝ) * b := by
+        exact mul_le_mul_of_nonneg_right hL hb
+      exact lt_of_lt_of_le h₁ h₂
+    have hcontr :
+        ((L₁ : ℝ) + (L₂ : ℝ)) * a * b <
+          (L₂ : ℝ) * a ^ (2 : ℕ) + (L₁ : ℝ) * b ^ (2 : ℕ) := by
+      nlinarith
+    exact (not_lt_of_ge hquad') hcontr
+  have hratio_num : (L₂ : ℝ) * a ≤ (L₁ : ℝ) * b := by
+    by_contra hratio
+    have hratio' : (L₁ : ℝ) * b < (L₂ : ℝ) * a := lt_of_not_ge hratio
+    have hab_strict : b < a := by
+      by_contra hab
+      have hab' : a ≤ b := le_of_not_gt hab
+      have h₁ : (L₂ : ℝ) * a ≤ (L₂ : ℝ) * b := by
+        exact mul_le_mul_of_nonneg_left hab' (le_of_lt L₂.2)
+      have h₂ : (L₂ : ℝ) * b ≤ (L₁ : ℝ) * b := by
+        exact mul_le_mul_of_nonneg_right hL hb
+      exact (not_lt_of_ge (le_trans h₁ h₂)) hratio'
+    have hcontr :
+        ((L₁ : ℝ) + (L₂ : ℝ)) * a * b <
+          (L₂ : ℝ) * a ^ (2 : ℕ) + (L₁ : ℝ) * b ^ (2 : ℕ) := by
+      nlinarith
+    exact (not_lt_of_ge hquad') hcontr
+  refine ⟨?_, ?_⟩
+  · simpa [a, b] using hmono
+  · -- Divide the numerator inequality by the positive product `L₁ L₂`.
+    refine (div_le_div_iff₀ L₁.2 L₂.2).2 ?_
+    simpa [a, b, mul_comm] using hratio_num
+
+/-- The norm of the block gradient mapping is monotone in the positive stepsize. -/
+theorem block_partial_gradient_mapping_norm_monotone
+    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : ((j : ι) → Ei j)) :
+    ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ ≤
+      ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ :=
+  (block_partial_gradient_mapping_norm_ratio_bounds
+    (g := g) (block_gradient := block_gradient) (hg_proper := hg_proper)
+    (hg_closed := hg_closed) (hg_convex := hg_convex) (i := i) hL x).1
+
+/-- The norm of the block gradient mapping divided by the stepsize is antitone. -/
+theorem block_partial_gradient_mapping_norm_div_stepsize_antitone
+    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : ((j : ι) → Ei j)) :
+    ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₁ i x‖ / (L₁ : ℝ) ≤
+      ‖block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L₂ i x‖ / (L₂ : ℝ) :=
+  (block_partial_gradient_mapping_norm_ratio_bounds
+    (g := g) (block_gradient := block_gradient) (hg_proper := hg_proper)
+    (hg_closed := hg_closed) (hg_convex := hg_convex) (i := i) hL x).2
+
+
+
+section
+
+variable {ι : Type u} {Ei : ι → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
+variable [∀ i, ProperSpace (Ei i)]
+variable (f : ((i : ι) → Ei i) → EReal) (g : (i : ι) → Ei i → EReal)
+variable (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)
+variable (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+variable (hg_closed : ∀ i, LowerSemicontinuous (g i))
+variable (hg_convex : ∀ i, is_convex_function (g i))
+
+/-- The one-block proximal-gradient point is the unique proximal point of `(1 / L) g_i` at
+`x_i - (1 / L) • block_gradient i x`. -/
+theorem block_partial_prox_grad_point_eq_singleton_on_interior
+    (L : PosReal) (i : ι) (x : ((j : ι) → Ei j)) :
+    prox[((((1 / L : PosReal) : EReal) • g i))]
+      (x i - (1 / L : ℝ) • block_gradient i x) =
+      {block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x} := by
+  exact block_partial_prox_grad_point_eq_singleton
+    g block_gradient hg_proper hg_closed hg_convex L i x
+
+/-- Evaluating the block gradient mapping at a positive stepsize gives the residual
+`L • (x_i - T_L^i(x))`. -/
+@[simp] theorem partial_gradient_mapping_apply
+    (L : PosReal) (i : ι) (x : ((j : ι) → Ei j)) :
+    block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x =
+      (L : ℝ) •
+        (x i -
+          block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x) := by
+  exact block_partial_gradient_mapping_def
+    g block_gradient hg_proper hg_closed hg_convex L x i
+
+/-- If the `i`th penalty is zero, its scaled proximal set at a translated block point
+is the singleton containing that point. -/
+theorem scaled_zero_block_penalty_prox_eq_singleton
+    (L : PosReal) (i : ι) (hgi_zero : g i = 0) (x : ((j : ι) → Ei j)) :
+    prox[((((1 / L : PosReal) : EReal) • g i))]
+      (x i - (1 / L : ℝ) • block_gradient i x) =
+      {x i - (1 / L : ℝ) • block_gradient i x} := by
+  rw [hgi_zero]
+  simpa using (prox_zero_eq_singleton (x i - (1 / L : ℝ) • block_gradient i x))
+
+/-- If the `i`th penalty vanishes, the one-block proximal-gradient point is the translated
+block gradient step. -/
+theorem block_partial_prox_grad_point_eq_gradient_step_of_block_penalty_eq_zero
+    (L : PosReal) (i : ι) (hgi_zero : g i = 0) (x : ((j : ι) → Ei j)) :
+    block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x =
+      x i - (1 / L : ℝ) • block_gradient i x := by
+  apply Set.singleton_injective
+  calc
+    {block_partial_prox_grad_point g block_gradient hg_proper hg_closed hg_convex L i x} =
+        prox[((((1 / L : PosReal) : EReal) • g i))]
+          (x i - (1 / L : ℝ) • block_gradient i x) := by
+      symm
+      exact block_partial_prox_grad_point_eq_singleton_on_interior
+        g block_gradient hg_proper hg_closed hg_convex L i x
+    _ = {x i - (1 / L : ℝ) • block_gradient i x} :=
+      scaled_zero_block_penalty_prox_eq_singleton
+        g block_gradient L i hgi_zero x
+
+/-- If the `i`th penalty vanishes, the partial gradient mapping equals the chosen block gradient. -/
+theorem partial_gradient_mapping_apply_eq_block_gradient
+    (L : PosReal) (i : ι) (hgi_zero : g i = 0) (x : ((j : ι) → Ei j)) :
+    block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x =
+      block_gradient i x := by
+  rw [partial_gradient_mapping_apply,
+    block_partial_prox_grad_point_eq_gradient_step_of_block_penalty_eq_zero
+      g block_gradient hg_proper hg_closed hg_convex L i hgi_zero x]
+  rw [sub_sub_cancel]
+  simp [smul_smul, (PosReal.coe_pos L).ne']
+
+/-- On the interior of the effective domain, vanishing the `i`th penalty makes the
+partial gradient mapping function equal the chosen block gradient function. -/
+theorem partial_gradient_mapping_eq_block_gradient_of_block_penalty_eq_zero
+    (L : PosReal) (i : ι) (hgi_zero : g i = 0) :
+    (fun x : interior (effective_domain f) ↦
+      block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i (x : ((j : ι) → Ei j))) =
+      fun x : interior (effective_domain f) ↦ block_gradient i (x : ((j : ι) → Ei j)) := by
+  funext x
+  exact partial_gradient_mapping_apply_eq_block_gradient
+    g block_gradient hg_proper hg_closed hg_convex L i hgi_zero (x : ((j : ι) → Ei j))
+
+end
+
+end
+end BlockProximalGradient
 
 end

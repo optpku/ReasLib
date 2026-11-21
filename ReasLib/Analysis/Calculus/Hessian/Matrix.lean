@@ -1,0 +1,103 @@
+module
+
+public import ReasLib.Analysis.Convex.Hessian
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.LinearAlgebra.SesquilinearForm.Star
+
+@[expose] public section
+
+noncomputable section
+
+open scoped Matrix.Norms.L2Operator MatrixOrder
+
+variable {n : ℕ}
+
+/-- The bilinear Hessian of a real-valued function on real Euclidean space, written as a matrix
+in the standard Euclidean basis. -/
+def hessian_matrix (f : (EuclideanSpace ℝ (Fin n)) → ℝ) (x : (EuclideanSpace ℝ (Fin n))) : Matrix (Fin n) (Fin n) ℝ :=
+  LinearMap.toMatrix₂ ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (bilinearIteratedFDerivTwo ℝ f x)
+
+/-- Each entry of the Hessian matrix is the bilinear Hessian evaluated on the corresponding
+standard Euclidean basis vectors. -/
+theorem hessian_matrix_apply (f : EuclideanSpace ℝ (Fin n) → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) (i j : Fin n) :
+    hessian_matrix f x i j = bilinearIteratedFDerivTwo ℝ f x
+      (EuclideanSpace.basisFun (Fin n) ℝ i) (EuclideanSpace.basisFun (Fin n) ℝ j) := by
+  exact LinearMap.toMatrix₂_apply _ _ _ _ _
+
+/-- The Hessian matrix of a twice continuously differentiable real-valued function on real
+Euclidean space is Hermitian. -/
+theorem hessian_matrix_isHermitian (f : (EuclideanSpace ℝ (Fin n)) → ℝ) (hf : ContDiff ℝ 2 f) (x : (EuclideanSpace ℝ (Fin n))) :
+    (hessian_matrix f x).IsHermitian := by
+  have hsymm : (bilinearIteratedFDerivTwo ℝ f x).IsSymm := by
+    refine ⟨fun v w ↦ ?_⟩
+    simpa [bilinearIteratedFDerivTwo] using
+      (hf.contDiffAt.isSymmSndFDerivAt (by simp : minSmoothness ℝ 2 ≤ (2 : WithTop ℕ∞))).eq v w
+  exact
+    (LinearMap.isSymm_iff_isHermitian_toMatrix ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis)).mp
+      hsymm
+
+/-- The Hessian matrix of a convex twice continuously differentiable real-valued function on
+real Euclidean space is positive semidefinite. -/
+lemma hessianMatrix_posSemidef
+    {f : (EuclideanSpace ℝ (Fin n)) → ℝ} (hconvex : ConvexOn ℝ Set.univ f) (hf : ContDiff ℝ 2 f) (x : (EuclideanSpace ℝ (Fin n))) :
+    (hessian_matrix f x).PosSemidef := by
+  -- Transport positivity of the Hessian bilinear form to its standard-basis matrix.
+  simpa [hessian_matrix] using
+    (LinearMap.isPosSemidef_iff_posSemidef_toMatrix ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis)).1
+      (hessianBilinear_isPosSemidef hconvex hf x)
+
+/-- The Euclidean operator induced by the Hessian matrix of a twice continuously differentiable
+function is the Riesz representation of its second derivative. -/
+lemma hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian
+    {f : (EuclideanSpace ℝ (Fin n)) → ℝ} (hf : ContDiff ℝ 2 f) (x : (EuclideanSpace ℝ (Fin n))) :
+    Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (hessian_matrix f x) =
+      InnerProductSpace.continuousLinearMapOfBilin (fderiv ℝ (fderiv ℝ f) x) := by
+  have hsymm : (bilinearIteratedFDerivTwo ℝ f x).IsSymm := by
+    refine ⟨fun v w ↦ ?_⟩
+    simpa [bilinearIteratedFDerivTwo] using
+      (hf.contDiffAt.isSymmSndFDerivAt (by simp : minSmoothness ℝ 2 ≤ (2 : WithTop ℕ∞))).eq v w
+  apply ContinuousLinearMap.ext
+  intro v
+  refine
+    (InnerProductSpace.unique_continuousLinearMapOfBilin
+      (B := fderiv ℝ (fderiv ℝ f) x)
+      (v := v)
+      (f := Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (hessian_matrix f x) v)
+      (fun w ↦ ?_))
+  calc
+    inner ℝ (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (hessian_matrix f x) v) w
+        = inner ℝ w (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (hessian_matrix f x) v) := by
+            rw [real_inner_comm]
+    _ = bilinearIteratedFDerivTwo ℝ f x w v := by
+          rw [Matrix.inner_toEuclideanCLM]
+          simpa [hessian_matrix] using!
+            (LinearMap.BilinForm.apply_eq_dotProduct_toMatrix_mulVec
+              ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (bilinearIteratedFDerivTwo ℝ f x)
+              w v).symm
+    _ = bilinearIteratedFDerivTwo ℝ f x v w := by
+          simpa using hsymm.eq w v
+    _ = fderiv ℝ (fderiv ℝ f) x v w := by
+          simp [bilinearIteratedFDerivTwo]
+
+/-- The norm of the second Fréchet derivative of a twice continuously differentiable function
+on real Euclidean space equals the L2 operator norm of its Hessian matrix, in every dimension. -/
+lemma hessianOperatorNNNorm_eq_hessianMatrixNNNorm
+    {f : (EuclideanSpace ℝ (Fin n)) → ℝ} (hf : ContDiff ℝ 2 f) (x : (EuclideanSpace ℝ (Fin n))) :
+    ‖fderiv ℝ (fderiv ℝ f) x‖₊ = ‖hessian_matrix f x‖₊ := by
+  apply NNReal.coe_injective
+  calc
+    ‖fderiv ℝ (fderiv ℝ f) x‖
+        = ‖InnerProductSpace.continuousLinearMapOfBilin (fderiv ℝ (fderiv ℝ f) x)‖ := by
+            symm
+            simpa [InnerProductSpace.continuousLinearMapOfBilin] using!
+              (LinearIsometry.norm_toContinuousLinearMap_comp
+                (f := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin n))).symm.toLinearIsometry)
+                (g := fderiv ℝ (fderiv ℝ f) x))
+    _ = ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (hessian_matrix f x)‖ := by
+          rw [← hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian (hf := hf) x]
+    _ = ‖hessian_matrix f x‖ := by
+          rw [← Matrix.cstar_norm_def]

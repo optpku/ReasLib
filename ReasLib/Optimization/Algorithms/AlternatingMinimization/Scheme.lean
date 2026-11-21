@@ -1,5 +1,9 @@
 module
 
+public import ReasLib.Order.Minimizer
+public import ReasLib.Topology.Semicontinuity.EReal
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Bornology.Constructions
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Filter.Extr
@@ -100,5 +104,137 @@ theorem is_alternating_minimization_trajectory_step
       Set.univ
       (x (k + 1) i) := by
   exact h.step_isMinOn k i
+
+/-- The set of minimizers of the coordinate objective obtained by fixing every other coordinate at the base point. -/
+abbrev alternating_minimization_argmin
+    (F : ((i : Fin p) → Ei i) → EReal) (xBar : (i : Fin p) → Ei i) (i : Fin p) :
+    Set (Ei i) :=
+  unconstrained_problem_solutions (alternating_minimization_block_objective F xBar xBar i)
+
+/-- The fixed-base coordinate argmin is the global minimizer set of the specialized block objective. -/
+theorem alternating_minimization_argmin_def
+    (F : ((i : Fin p) → Ei i) → EReal) (xBar : (i : Fin p) → Ei i) (i : Fin p) :
+    alternating_minimization_argmin F xBar i =
+      unconstrained_problem_solutions (alternating_minimization_block_objective F xBar xBar i) :=
+  rfl
+
+/-- A point belongs to the fixed-base coordinate argmin exactly when it globally minimizes the specialized block objective. -/
+@[simp] theorem mem_alternating_minimization_argmin_iff
+    {F : ((i : Fin p) → Ei i) → EReal} {xBar : (i : Fin p) → Ei i} {i : Fin p} {y : Ei i} :
+    y ∈ alternating_minimization_argmin F xBar i ↔
+      IsMinOn (alternating_minimization_block_objective F xBar xBar i) Set.univ y :=
+  mem_unconstrained_problem_solutions_iff
+
+/-- A point belongs to the fixed-base coordinate argmin exactly when it minimizes the objective along that coordinate update. -/
+@[simp] theorem mem_alternating_minimization_argmin_update_iff
+    {F : ((i : Fin p) → Ei i) → EReal} {xBar : (i : Fin p) → Ei i} {i : Fin p} {y : Ei i} :
+    y ∈ alternating_minimization_argmin F xBar i ↔
+      IsMinOn (fun yi ↦ F (Function.update xBar i yi)) Set.univ y := by
+  have hfun :
+      alternating_minimization_block_objective F xBar xBar i =
+        fun yi ↦ F (Function.update xBar i yi) := by
+    funext yi
+    exact alternating_minimization_block_objective_base_apply F xBar i yi
+  rw [mem_alternating_minimization_argmin_iff, hfun]
+
+section
+
+variable [∀ i, PseudoMetricSpace (Ei i)]
+
+/-- Restricting a lower semicontinuous objective to a fixed-base coordinate update preserves lower semicontinuity. -/
+lemma alternating_minimization_block_update_lowerSemicontinuous
+    (F : ((i : Fin p) → Ei i) → EReal) (hF_closed : LowerSemicontinuous F)
+    (xBar : (i : Fin p) → Ei i) (i : Fin p) :
+    LowerSemicontinuous (fun yi ↦ F (Function.update xBar i yi)) := by
+  -- Transfer lower semicontinuity along the continuous coordinate-update section.
+  simpa [Function.comp] using! hF_closed.comp (continuous_const.update i continuous_id)
+
+/-- Bounded real sublevel sets of an objective induce bounded real sublevel sets of each fixed-base coordinate restriction. -/
+lemma alternating_minimization_block_real_sublevel_bounded
+    (F : ((i : Fin p) → Ei i) → EReal)
+    (hlevel : ∀ α : ℝ, Bornology.IsBounded {x | F x ≤ (α : EReal)})
+    (xBar : (i : Fin p) → Ei i) (i : Fin p) :
+    ∀ α : ℝ, Bornology.IsBounded {yi | F (Function.update xBar i yi) ≤ (α : EReal)} := by
+  intro α
+  let S : Set ((j : Fin p) → Ei j) := {x | F x ≤ (α : EReal)}
+  have hsubset : {yi | F (Function.update xBar i yi) ≤ (α : EReal)} ⊆ (fun x ↦ x i) '' S := by
+    intro yi hyi
+    refine ⟨Function.update xBar i yi, ?_, ?_⟩
+    · simpa [S] using hyi
+    · simp
+  -- The coordinate projection of a bounded ambient sublevel set is bounded.
+  have himage : Bornology.IsBounded ((fun x ↦ x i) '' S) := by
+    simpa using (hlevel α).image_eval i
+  exact himage.subset hsubset
+
+
+end
+
+/-- If the objective attains bottom at the base point, the base coordinate globally minimizes its coordinate restriction. -/
+lemma alternating_minimization_block_bottom_base_isMinOn
+    (F : ((i : Fin p) → Ei i) → EReal)
+    (xBar : (i : Fin p) → Ei i) (i : Fin p) (hbot : F xBar = ⊥) :
+    IsMinOn (fun yi ↦ F (Function.update xBar i yi)) Set.univ (xBar i) := by
+  -- The witness `xBar i` gives the bottom objective value on the slice.
+  rw [isMinOn_univ_iff]
+  intro yi
+  calc
+    F (Function.update xBar i (xBar i)) = ⊥ := by simp [hbot]
+    _ ≤ F (Function.update xBar i yi) := by exact bot_le
+
+section
+
+variable [∀ i, PseudoMetricSpace (Ei i)]
+
+/-- A lower semicontinuous objective with bounded real sublevel sets has a nonempty coordinate argmin at every effective-domain point when the selected coordinate space is proper. -/
+theorem alternating_minimization_argmin_nonempty_of_mem_effective_domain
+    (F : ((i : Fin p) → Ei i) → EReal) (hF_closed : LowerSemicontinuous F)
+    (hlevel : ∀ α : ℝ, Bornology.IsBounded {x | F x ≤ (α : EReal)})
+    (xBar : (i : Fin p) → Ei i) (hxBar : xBar ∈ effective_domain F) (i : Fin p)
+    [ProperSpace (Ei i)] :
+    (alternating_minimization_argmin F xBar i).Nonempty := by
+  let G : Ei i → EReal := fun yi ↦ F (Function.update xBar i yi)
+  by_cases hbot : F xBar = ⊥
+  · refine ⟨xBar i, ?_⟩
+    -- In the bottom branch, the current block value already minimizes the slice globally.
+    rw [mem_alternating_minimization_argmin_update_iff]
+    exact alternating_minimization_block_bottom_base_isMinOn F xBar i hbot
+  · have hG_closed : LowerSemicontinuous G :=
+      alternating_minimization_block_update_lowerSemicontinuous F hF_closed xBar i
+    have hxBar_top : F xBar ≠ ⊤ := (mem_effective_domain.mp hxBar).ne
+    have hxBar_toReal : ((((F xBar).toReal : ℝ) : EReal)) = F xBar :=
+      EReal.coe_toReal hxBar_top hbot
+    let C : Set (Ei i) := {yi | G yi ≤ (((F xBar).toReal : ℝ) : EReal)}
+    have hC_closed : IsClosed C := by
+      -- Lower semicontinuity makes the real sublevel set of the slice closed.
+      simpa [C] using! hG_closed.isClosed_preimage ((((F xBar).toReal : ℝ) : EReal))
+    have hC_bounded : Bornology.IsBounded C := by
+      -- Boundedness is inherited from the ambient real sublevel set of `F`.
+      simpa [C, G] using
+        alternating_minimization_block_real_sublevel_bounded F hlevel xBar i ((F xBar).toReal)
+    have hC_compact : IsCompact C := Metric.isCompact_of_isClosed_isBounded hC_closed hC_bounded
+    have hxBarC : xBar i ∈ C := by
+      -- The base block lies in the chosen real sublevel set because updating it leaves `xBar`
+      -- unchanged.
+      simp [C, G, hxBar_toReal]
+    have hxBarG : xBar i ∈ effective_domain G := by
+      -- The slice is finite at `xBar i` because `G (xBar i) = F xBar < ⊤`.
+      simpa [G] using hxBar
+    obtain ⟨y, hyCdom, hyminC⟩ :=
+      exists_isMinOn_on_compact
+        G
+        C
+        (hG_closed.lowerSemicontinuousOn C)
+        hC_compact
+        ⟨xBar i, ⟨hxBarC, hxBarG⟩⟩
+    have hymin_univ : IsMinOn G Set.univ y :=
+      -- A minimizer on the compact sublevel set is already global.
+      isMinOn_univ_of_isMinOn_sublevel hyCdom.1 hyminC
+    refine ⟨y, ?_⟩
+    -- Return to the coordinate argmin set.
+    rw [mem_alternating_minimization_argmin_update_iff]
+    simpa [G] using hymin_univ
+
+end
 
 end

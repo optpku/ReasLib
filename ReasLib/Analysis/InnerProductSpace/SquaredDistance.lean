@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
+public import ReasLib.Analysis.Calculus.LSmooth
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
@@ -145,3 +146,56 @@ theorem gradient_half_sq_infDist_eq_sub_metricProjection [FiniteDimensional ℝ 
   exact (hasGradientAt_half_sq_infDist C hC_nonempty hC_closed hC_convex x).gradient
 
 end
+
+section Smoothness
+
+open Metric
+open scoped Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+variable [FiniteDimensional ℝ E]
+
+-- The squared-distance gradient is the projection residual. Its nonexpansiveness yields
+-- the Lipschitz gradient estimate required for smoothness.
+private theorem half_sq_infDist_is_l_smooth_of_nonempty_closed
+    (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)
+    (hC_convex : Convex ℝ C) :
+    is_l_smooth_on (fun z ↦ (infDist z C) ^ 2 / 2) Set.univ 1 := by
+  rw [is_l_smooth_on_iff_lipschitzOnWith_gradient]
+  refine ⟨?_, ?_⟩
+  · intro x _
+    have hx :=
+      hasGradientAt_half_sq_infDist C hC_nonempty hC_closed hC_convex x
+    exact hx.differentiableAt
+  · rw [lipschitzOnWith_iff_norm_sub_le]
+    intro x _ y _
+    rw [gradient_half_sq_infDist_eq_sub_metricProjection
+        C hC_nonempty hC_closed hC_convex x,
+      gradient_half_sq_infDist_eq_sub_metricProjection
+        C hC_nonempty hC_closed hC_convex y]
+    simpa using
+      half_sq_infDist_sub_metricProjection_nonexpansive
+        C hC_nonempty hC_closed hC_convex x y
+
+-- Proof sketch: if `C = ∅`, then `Metric.infDist · C = 0`, so the function is constant. If
+-- `C.Nonempty`, replace `C` by its closure; `Metric.infDist` is unchanged by closure, while
+-- `closure C` is closed, nonempty, and convex, so the closed-case estimate applies.
+/-- In a finite-dimensional complete real inner product space, half the squared distance
+to any convex set is globally `1`-smooth. -/
+theorem half_sq_infDist_is_l_smooth (C : Set E) (hC_convex : Convex ℝ C) :
+    is_l_smooth_on (fun z ↦ (infDist z C) ^ 2 / 2) Set.univ 1 := by
+  by_cases hC_nonempty : C.Nonempty
+  · simpa [Metric.infDist_closure] using
+      half_sq_infDist_is_l_smooth_of_nonempty_closed (closure C) hC_nonempty.closure
+        isClosed_closure hC_convex.closure
+  · rw [Set.not_nonempty_iff_eq_empty.mp hC_nonempty]
+    rw [is_l_smooth_on_iff_lipschitzOnWith_gradient]
+    refine ⟨?_, ?_⟩
+    · intro x _
+      simp [Metric.infDist_empty]
+    · rw [lipschitzOnWith_iff_norm_sub_le]
+      intro x _ y _
+      simp [Metric.infDist_empty]
+
+
+end Smoothness

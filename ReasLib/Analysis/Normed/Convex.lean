@@ -22,3 +22,22 @@ lemma half_norm_sq_convexOn_univ :
     hsq.smul (show 0 ≤ (1 / 2 : ℝ) by norm_num)
 
 end
+
+noncomputable section
+
+@[expose] public section
+
+/-- The negative half squared norm is the real-valued function `x ↦ -‖x‖² / 2`. -/
+def negative_half_norm_sq {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (x : E) : ℝ := -(‖x‖ ^ 2 / 2)
+
+/-- The negative half squared norm is concave on every real normed space. -/
+theorem negative_half_norm_sq_concaveOn_univ {E : Type u} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] :
+    ConcaveOn ℝ Set.univ (negative_half_norm_sq (E := E)) := by
+  rw [← neg_convexOn_iff]
+  change ConvexOn ℝ Set.univ (fun x : E ↦ -negative_half_norm_sq x)
+  simpa [negative_half_norm_sq, one_div, div_eq_mul_inv, smul_eq_mul, mul_comm,
+    mul_left_comm, mul_assoc] using (half_norm_sq_convexOn_univ (E := E))
+
+end

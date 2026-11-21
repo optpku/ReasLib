@@ -8,6 +8,8 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Convex.ProperFunction
@@ -81,5 +83,44 @@ theorem attains_min_on_closed_set_of_coercive (f : E → EReal) {S : Set E}
   · exact (isMinOn_iff.mp hxmin x₀ (Or.inl rfl)).trans (hKf ⟨hyK, hyS⟩)
 
 end
+
+end
+
+section
+
+variable {H : Type u} [SeminormedAddCommGroup H]
+
+/-- The cobounded filter of a seminormed additive commutative group is countably generated
+by the sets where the norm is at least a natural number. -/
+instance Bornology.instIsCountablyGeneratedCobounded :
+    (Bornology.cobounded H).IsCountablyGenerated := by
+  let h :
+      (atTop : Filter ℝ).HasCountableBasis (fun _ : ℕ ↦ True) fun n ↦ Set.Ici n :=
+    atTop_hasCountableBasis_of_archimedean
+  exact (HasBasis.cobounded_of_norm h.toHasBasis).isCountablyGenerated
+
+/-- A real-valued functional on a seminormed additive commutative group is coercive when
+its values tend to `atTop` along the cobounded filter. -/
+def IsCoerciveRealFunction (J : H → ℝ) : Prop :=
+  Tendsto J (Bornology.cobounded H) atTop
+
+/-- A coercive functional sends every filter escaping to infinity in `H` to `atTop` in `ℝ`. -/
+theorem IsCoerciveRealFunction.tendsto_comp {J : H → ℝ} (hJ : IsCoerciveRealFunction J)
+    {α : Type*} {l : Filter α} {f : α → H} (hf : Tendsto f l (Bornology.cobounded H)) :
+    Tendsto (fun a ↦ J (f a)) l atTop :=
+  Filter.Tendsto.comp hJ hf
+
+/-- A real-valued functional is coercive if and only if its values tend to infinity
+along every sequence whose norms tend to infinity. -/
+theorem isCoerciveRealFunction_iff {J : H → ℝ} :
+    IsCoerciveRealFunction J ↔
+      ∀ {f : ℕ → H},
+        Tendsto (fun n ↦ ‖f n‖) atTop atTop → Tendsto (fun n ↦ J (f n)) atTop atTop := by
+  rw [IsCoerciveRealFunction, tendsto_iff_seq_tendsto]
+  constructor
+  · intro hJ f hf
+    simpa [Function.comp_def] using hJ f ((tendsto_norm_atTop_iff_cobounded).1 hf)
+  · intro hJ f hf
+    simpa [Function.comp_def] using hJ ((tendsto_norm_atTop_iff_cobounded).2 hf)
 
 end

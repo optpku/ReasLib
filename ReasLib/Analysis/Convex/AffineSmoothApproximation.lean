@@ -1,0 +1,56 @@
+module
+
+public import ReasLib.Analysis.Convex.SmoothApproximation
+
+@[expose] public section
+
+noncomputable section
+
+universe u v
+
+section
+
+variable {E : Type u} {F : Type v}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- The affine norm `x ↦ ‖A x + b‖` associated to a continuous linear map `A` and translation `b`. -/
+def affine_norm (A : E →L[ℝ] F) (b : F) : E → ℝ :=
+  fun x ↦ ‖A x + b‖
+
+/-- The radial smoothing of the affine norm, given by `x ↦ √(‖A x + b‖² + μ²) - μ`. -/
+def affine_norm_smooth_approximation (A : E →L[ℝ] F) (b : F) (μ : PosReal) :
+    E → ℝ :=
+  fun x ↦ norm_smooth_approximation μ (A x + b)
+
+/-- Evaluating the affine radial smoothing yields its square-root formula. -/
+@[simp] theorem affine_norm_smooth_approximation_apply
+    (A : E →L[ℝ] F) (b : F) (μ : PosReal) (x : E) :
+    affine_norm_smooth_approximation A b μ x =
+      Real.sqrt (‖A x + b‖ ^ (2 : ℕ) + (μ : ℝ) ^ (2 : ℕ)) - μ := by
+  simp [affine_norm_smooth_approximation]
+
+end
+
+section
+
+variable {E : Type u} {F : Type v}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [ProperSpace F]
+
+/-- The affine radial smoothing is a nonnegative-parameter smooth approximation of the affine norm with parameters `(‖A‖₊², 1)`. -/
+theorem affine_norm_smooth_approximation_is_smooth_approximation
+    (A : E →L[ℝ] F) (b : F) (μ : PosReal) :
+    IsSmoothApproximationNonneg
+      (affine_norm A b)
+      (affine_norm_smooth_approximation A b μ)
+      (‖A‖₊ ^ (2 : ℕ))
+      1
+      μ := by
+  have h1 : PosReal.toNNReal (1 : PosReal) = (1 : NNReal) := by
+    ext
+    rfl
+  simpa only [affine_norm, affine_norm_smooth_approximation, h1, one_mul] using!
+    (norm_smooth_approximation_is_smooth_approximation μ).toNonneg.precompose_linearMap_add A b
+
+end

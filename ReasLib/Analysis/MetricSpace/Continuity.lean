@@ -45,6 +45,34 @@ lemma continuousAt_iff_punctured
 
 end Metric
 
+namespace Metric
+
+/-- A metric-space function is continuous at a chosen point exactly when its punctured
+epsilon-delta condition holds there, and it is continuous everywhere exactly when the
+same condition holds at every point. -/
+theorem continuousAt_iff_limit_and_continuous_iff_limit_all
+    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    (f : X → Y) (x0 : X) :
+    (ContinuousAt f x0 ↔
+      ∀ ε > 0, ∃ δ > 0, ∀ x : X,
+        0 < dist x x0 ∧ dist x x0 < δ → dist (f x) (f x0) < ε) ∧
+    (Continuous f ↔
+      ∀ x1 : X, ∀ ε > 0, ∃ δ > 0, ∀ x : X,
+        0 < dist x x1 ∧ dist x x1 < δ → dist (f x) (f x1) < ε) := by
+  constructor
+  · exact continuousAt_iff_punctured (f := f) (x0 := x0)
+  · constructor
+    · intro hf x1 ε ε_pos
+      exact (epsDelta_self_iff_punctured (f := f) (x0 := x1)).1
+        ((Metric.continuous_iff (f := f)).1 hf x1) ε ε_pos
+    · intro hf
+      refine (Metric.continuous_iff (f := f)).2 ?_
+      intro x1 ε ε_pos
+      exact (epsDelta_self_iff_punctured (f := f) (x0 := x1)).2
+        (hf x1) ε ε_pos
+
+end Metric
+
 namespace Real
 
 /-- A property holding eventually in a punctured neighborhood of a real point holds

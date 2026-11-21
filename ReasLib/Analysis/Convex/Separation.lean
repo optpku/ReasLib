@@ -239,6 +239,85 @@ lemma verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph
 
 end
 
+namespace Convex
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A closed convex set `S` in a complete real inner-product space and a point `y` outside it
+are strictly separated by an inner-product hyperplane. The normal is obtained by
+Fréchet–Riesz representation of a Hahn–Banach separator. -/
+theorem exists_inner_strict_separation [CompleteSpace E]
+    (S : Set E) (hS_closed : IsClosed S) (hS_convex : Convex ℝ S) (y : E) (hy : y ∉ S) :
+    ∃ p : E, ∃ α : ℝ, (∀ x ∈ S, inner ℝ p x < α) ∧ α < inner ℝ p y := by
+  obtain ⟨f, α, hSlt, hylt⟩ := geometric_hahn_banach_closed_point hS_convex hS_closed hy
+  refine ⟨(InnerProductSpace.toDual ℝ E).symm f, α, ?_, ?_⟩
+  · intro x hx
+    simpa [InnerProductSpace.toDual_symm_apply] using hSlt x hx
+  · simpa [InnerProductSpace.toDual_symm_apply] using hylt
+
+/-- Any vector whose inner-product values strictly separate a nonempty set from a point
+is nonzero. -/
+private lemma ne_zero_of_inner_strict_separation
+    (S : Set E) (hS_nonempty : S.Nonempty) {p y : E} {α : ℝ}
+    (hSlt : ∀ x ∈ S, inner ℝ p x < α) (hylt : α < inner ℝ p y) :
+    p ≠ 0 := by
+  intro hp
+  obtain ⟨x, hx⟩ := hS_nonempty
+  have hzero_lt : (0 : ℝ) < α := by
+    simpa [hp] using hSlt x hx
+  have hlt_zero : α < (0 : ℝ) := by
+    simpa [hp] using hylt
+  exact (lt_irrefl (0 : ℝ)) (hzero_lt.trans hlt_zero)
+
+/-- An upper bound on the inner products with a fixed vector over a nonempty set also bounds
+the real supremum of those inner products. -/
+private lemma sSup_inner_image_le_of_bound
+    (S : Set E) (hS_nonempty : S.Nonempty) {p : E} {α : ℝ}
+    (hbound : ∀ x ∈ S, inner ℝ p x ≤ α) :
+    sSup ((fun x : E ↦ inner ℝ p x) '' S) ≤ α := by
+  exact csSup_le (hS_nonempty.image _) fun z hz ↦ by
+    rcases hz with ⟨x, hx, rfl⟩
+    exact hbound x hx
+
+variable [CompleteSpace E]
+
+/-- For a nonempty closed convex set `S` in a complete real inner-product space, every point
+`y` outside `S` admits a nonzero separating normal `p` and a real threshold `α` with
+`inner ℝ p x ≤ α` on `S` and `α < inner ℝ p y`. -/
+theorem exists_nonzero_separating_inner
+    (S : Set E) (hS_nonempty : S.Nonempty) (hS_closed : IsClosed S)
+    (hS_convex : Convex ℝ S) (y : E) (hy : y ∉ S) :
+    ∃ p : E, p ≠ 0 ∧ ∃ α : ℝ, α < inner ℝ p y ∧ ∀ x ∈ S, inner ℝ p x ≤ α := by
+  obtain ⟨p, α, hSlt, hylt⟩ := exists_inner_strict_separation S hS_closed hS_convex y hy
+  have hp_ne : p ≠ 0 := ne_zero_of_inner_strict_separation S hS_nonempty hSlt hylt
+  exact ⟨p, hp_ne, α, hylt, fun x hx ↦ (hSlt x hx).le⟩
+
+/-- For a nonempty closed convex set `S` in a complete real inner-product space and a point
+`y` outside it, some nonzero normal `p` has bounded inner-product values on `S` from above,
+and its value at `y` strictly exceeds their real supremum. -/
+theorem exists_nonzero_separating_inner_gt_sSup
+    (S : Set E) (hS_nonempty : S.Nonempty) (hS_closed : IsClosed S)
+    (hS_convex : Convex ℝ S) (y : E) (hy : y ∉ S) :
+    ∃ p : E, p ≠ 0 ∧
+      BddAbove ((fun x : E ↦ inner ℝ p x) '' S) ∧
+        inner ℝ p y > sSup ((fun x : E ↦ inner ℝ p x) '' S) := by
+  obtain ⟨p, hp_ne, α, hylt, hbound⟩ :=
+    exists_nonzero_separating_inner S hS_nonempty hS_closed hS_convex y hy
+  have hbdd : BddAbove ((fun x : E ↦ inner ℝ p x) '' S) := by
+    refine ⟨α, ?_⟩
+    intro z hz
+    rcases hz with ⟨x, hx, rfl⟩
+    exact hbound x hx
+  have hsSup_le : sSup ((fun x : E ↦ inner ℝ p x) '' S) ≤ α :=
+    sSup_inner_image_le_of_bound S hS_nonempty hbound
+  exact ⟨p, hp_ne, hbdd, hsSup_le.trans_lt hylt⟩
+
+end
+
+end Convex
+
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -248,25 +327,58 @@ admits a strictly separating inner-product direction. -/
 lemma existsStrictSeparatingInner
     (C : Set E) {y : E} (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) (hy : y ∉ C) :
     ∃ u : E, ∃ α : ℝ, (∀ c ∈ C, inner ℝ c u < α) ∧ α < inner ℝ y u := by
-  -- Convert Hahn-Banach's separating functional to a vector through the Riesz map.
-  obtain ⟨p, α, hpC, hpy⟩ := geometric_hahn_banach_closed_point hC_convex hC_closed hy
-  refine ⟨(InnerProductSpace.toDual ℝ E).symm p, α, ?_, ?_⟩
+  obtain ⟨p, α, hpC, hpy⟩ := Convex.exists_inner_strict_separation C hC_closed hC_convex y hy
+  refine ⟨p, α, ?_, ?_⟩
   · intro c hc
-    have hc' : inner ℝ ((InnerProductSpace.toDual ℝ E).symm p) c = p c := by
-      simpa using
-        (InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := E) (x := c) (y := p))
-    calc
-      inner ℝ c ((InnerProductSpace.toDual ℝ E).symm p)
-          = inner ℝ ((InnerProductSpace.toDual ℝ E).symm p) c := by
-            rw [real_inner_comm]
-      _ = p c := hc'
-      _ < α := hpC c hc
-  · have hy' : inner ℝ ((InnerProductSpace.toDual ℝ E).symm p) y = p y := by
-      simpa using
-        (InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := E) (x := y) (y := p))
-    calc
-      α < p y := hpy
-      _ = inner ℝ ((InnerProductSpace.toDual ℝ E).symm p) y := by rw [← hy']
-      _ = inner ℝ y ((InnerProductSpace.toDual ℝ E).symm p) := by rw [real_inner_comm]
+    rw [real_inner_comm p c]
+    exact hpC c hc
+  · rw [real_inner_comm p y]
+    exact hpy
 
 end
+
+namespace Convex
+
+open scoped InnerProductSpace
+
+variable {𝓗 : Type u} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗] [CompleteSpace 𝓗]
+
+/-- A point outside a closed convex set in a real Hilbert space is excluded by a closed
+inner-product halfspace that contains the set. -/
+theorem exists_closedHalfspace_separating
+    {C : Set 𝓗} (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) {x : 𝓗} (hx : x ∉ C) :
+    ∃ u : 𝓗, ∃ η : ℝ,
+      C ⊆ {y : 𝓗 | ⟪y, u⟫_ℝ ≤ η} ∧ x ∉ {y : 𝓗 | ⟪y, u⟫_ℝ ≤ η} := by
+  -- Hahn–Banach gives a strictly separating functional, and Riesz represents it by a normal.
+  obtain ⟨f, η, hC_lt, hx_lt⟩ := geometric_hahn_banach_closed_point hC_convex hC_closed hx
+  let u : 𝓗 := (InnerProductSpace.toDual ℝ 𝓗).symm f
+  have hinner (y : 𝓗) : ⟪y, u⟫_ℝ = f y := by
+    rw [real_inner_comm u y]
+    exact InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := 𝓗) (x := y) (y := f)
+  refine ⟨u, η, ?_, ?_⟩
+  · intro y hy
+    change ⟪y, u⟫_ℝ ≤ η
+    rw [hinner]
+    exact (hC_lt y hy).le
+  · change ¬ ⟪x, u⟫_ℝ ≤ η
+    rw [hinner]
+    exact hx_lt.not_ge
+
+/-- A closed convex set in a real Hilbert space is the intersection of all closed
+inner-product halfspaces containing it. -/
+theorem eq_iInter_closedHalfspaces {C : Set 𝓗} (hC_closed : IsClosed C)
+    (hC_convex : Convex ℝ C) :
+    C = ⋂ (u : 𝓗) (η : ℝ) (_ : C ⊆ {x : 𝓗 | ⟪x, u⟫_ℝ ≤ η}),
+      {x : 𝓗 | ⟪x, u⟫_ℝ ≤ η} := by
+  let halfspaces (f : StrongDual ℝ 𝓗) : Set 𝓗 :=
+    ⋂ (η : ℝ) (_ : ∀ y ∈ C, RCLike.re (f y) ≤ η), {x | RCLike.re (f x) ≤ η}
+  have hC : C = ⋂ f, halfspaces f :=
+    (RCLike.iInter_halfSpaces_eq' (𝕜 := ℝ) hC_convex hC_closed).symm
+  -- Reindex by Riesz normals. Evaluation identifies both the halfspaces and their containment.
+  have hreindex := (InnerProductSpace.toDual ℝ 𝓗).surjective.iInter_comp halfspaces
+  have hinner (u y : 𝓗) : RCLike.re (InnerProductSpace.toDual ℝ 𝓗 u y) = ⟪y, u⟫_ℝ := by
+    change InnerProductSpace.toDual ℝ 𝓗 u y = ⟪y, u⟫_ℝ
+    rw [InnerProductSpace.toDual_apply_apply, real_inner_comm y u]
+  simpa only [halfspaces, hinner, Set.subset_def, Set.mem_setOf_eq] using hC.trans hreindex.symm
+
+end Convex

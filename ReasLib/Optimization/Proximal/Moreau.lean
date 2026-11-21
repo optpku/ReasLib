@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Proper
+public import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 public import ReasLib.Analysis.Convex.FunctionScaling
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
@@ -97,183 +98,6 @@ private theorem conjugate_function_primal_pos_real_mul
   funext y
   simpa [conjugate_function_primal_apply, Pi.smul_apply, smul_eq_mul] using!
     congrFun (conjugate_function_pos_real_mul f α hα) (toDualMap ℝ E y)
-
-private theorem proximal_mapping_smul_precompose_inv_smul
-    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (g : E → EReal) (lam : ℝ) (hlam : lam ≠ 0) (x : E) :
-    prox[fun y : E ↦ (lam : EReal) * g (lam⁻¹ • y)] x =
-      lam • prox[fun z : E ↦ g z / (lam : EReal)] (lam⁻¹ • x) := by
-  let g' : E → EReal := fun z ↦ (lam : EReal) * g z
-  have htransport :=
-    proximal_mapping_scaling_translation g' lam⁻¹ (inv_ne_zero hlam) (0 : E) x
-  have hcoeff : (lam⁻¹ ^ 2 : ℝ) * lam = lam⁻¹ := by field_simp [hlam]
-  have hscale :
-      (((lam⁻¹) ^ 2 : ℝ) : EReal) • g' =
-        fun z : E ↦ g z / (lam : EReal) := by
-    funext z
-    change ((((lam⁻¹) ^ 2 : ℝ) : EReal) * ((lam : EReal) * g z)) =
-      g z / (lam : EReal)
-    rw [← mul_assoc]
-    rw [show ((((lam⁻¹) ^ 2 : ℝ) : EReal) * (lam : EReal)) =
-        ((((lam⁻¹ ^ 2 : ℝ) * lam : ℝ) : EReal)) by
-      norm_num [EReal.coe_mul]]
-    rw [show ((((lam⁻¹ ^ 2 : ℝ) * lam : ℝ) : EReal)) = ((lam⁻¹ : ℝ) : EReal) by
-      exact_mod_cast hcoeff]
-    rw [show ((lam⁻¹ : ℝ) : EReal) = (lam : EReal)⁻¹ by
-      simpa using (EReal.coe_inv lam)]
-    rw [div_eq_mul_inv, mul_comm]
-  rw [hscale] at htransport
-  simpa [g', Set.image_smul, hlam] using htransport
-
-private lemma prox_eq_singleton_of_effective_domain_and_inner_support
-    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f) (x u : E)
-    (hu : u ∈ effective_domain f)
-    (hineq : ∀ y ∈ effective_domain f,
-      ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤ f y - f u) :
-    prox[f] x = {u} := by
-  have hu_val : f u = (((f u).toReal : ℝ) : EReal) :=
-    (EReal.coe_toReal (mem_effective_domain.mp hu).ne (hf_proper.ne_bot u)).symm
-  have hu_mem : u ∈ prox[f] x := by
-    rw [mem_proximal_mapping_iff, isMinOn_univ_iff]
-    intro y
-    by_cases hy : y ∈ effective_domain f
-    · have hy_val : f y = (((f y).toReal : ℝ) : EReal) :=
-        (EReal.coe_toReal (mem_effective_domain.mp hy).ne (hf_proper.ne_bot y)).symm
-      have hsupport :
-          ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤ f y - f u := hineq y hy
-      have hsupport_add :
-          ((inner ℝ (x - u) (y - u) : ℝ) : EReal) + f u ≤ f y :=
-        (EReal.le_sub_iff_add_le (.inl (hf_proper.ne_bot u))
-          (.inl (mem_effective_domain.mp hu).ne)).1 hsupport
-      have hsupport_real :
-          inner ℝ (x - u) (y - u) + (f u).toReal ≤ (f y).toReal := by
-        have hsupport_add' := hsupport_add
-        rw [hu_val, hy_val] at hsupport_add'
-        have hsupport_add'' :
-            (((inner ℝ (x - u) (y - u) + (f u).toReal : ℝ) : EReal)) ≤
-              (((f y).toReal : ℝ) : EReal) := by
-          simpa [EReal.coe_add] using hsupport_add'
-        exact EReal.coe_le_coe_iff.mp hsupport_add''
-      have hquad :
-          (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) =
-            (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (y - u) +
-              (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) := by
-        have hinner : inner ℝ (u - x) (y - u) = -inner ℝ (x - u) (y - u) := by
-          rw [inner_sub_left, inner_sub_left]
-          ring
-        calc
-          (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) =
-              (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (y - u) +
-                (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) := InnerProductSpace.half_norm_sub_sq_translate x u y
-          _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (y - u) +
-                (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) := by
-                  rw [hinner]
-                  ring
-      have hobj_real :
-          (f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) ≤
-            (f y).toReal + (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) := by
-        nlinarith [hsupport_real, hquad, sq_nonneg ‖y - u‖]
-      have hobjE :
-          ((((f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) : ℝ)) : EReal) ≤
-            ((((f y).toReal + (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) : ℝ)) : EReal) :=
-        EReal.coe_le_coe hobj_real
-      change
-        f u + ((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) : ℝ) : EReal)) ≤
-          f y + ((((1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal))
-      rw [hu_val, hy_val]
-      simpa [EReal.coe_add] using hobjE
-    · have hfy_top : f y = ⊤ := by
-        have hnot : ¬ f y < ⊤ := by simpa [effective_domain] using hy
-        exact le_antisymm le_top (not_lt.mp hnot)
-      rw [proximal_objective_apply, proximal_objective_apply, hfy_top,
-        EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
-      exact le_top
-  refine Set.eq_singleton_iff_unique_mem.2 ⟨hu_mem, ?_⟩
-  intro z hz
-  have hz_eff : z ∈ effective_domain f :=
-    proximal_point_mem_effective_domain f hf_proper x hz
-  have hz_val : f z = (((f z).toReal : ℝ) : EReal) :=
-    (EReal.coe_toReal (mem_effective_domain.mp hz_eff).ne (hf_proper.ne_bot z)).symm
-  have hz_min : proximal_objective f x z ≤ proximal_objective f x u := by
-    rw [mem_proximal_mapping_iff, isMinOn_univ_iff] at hz
-    exact hz u
-  have hz_min_real :
-      (f z).toReal + (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) ≤
-        (f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) := by
-    have hz_min' := hz_min
-    rw [proximal_objective_apply, proximal_objective_apply, hz_val, hu_val] at hz_min'
-    have hz_min'' :
-        ((((f z).toReal + (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) : ℝ)) : EReal) ≤
-          ((((f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) : ℝ)) : EReal) := by
-      simpa [EReal.coe_add] using hz_min'
-    exact EReal.coe_le_coe_iff.mp hz_min''
-  have hsupport :
-      ((inner ℝ (x - u) (z - u) : ℝ) : EReal) ≤ f z - f u := hineq z hz_eff
-  have hsupport_add :
-      ((inner ℝ (x - u) (z - u) : ℝ) : EReal) + f u ≤ f z :=
-    (EReal.le_sub_iff_add_le (.inl (hf_proper.ne_bot u))
-      (.inl (mem_effective_domain.mp hu).ne)).1 hsupport
-  have hsupport_real :
-      inner ℝ (x - u) (z - u) + (f u).toReal ≤ (f z).toReal := by
-    have hsupport_add' := hsupport_add
-    rw [hu_val, hz_val] at hsupport_add'
-    have hsupport_add'' :
-        (((inner ℝ (x - u) (z - u) + (f u).toReal : ℝ) : EReal)) ≤
-          (((f z).toReal : ℝ) : EReal) := by
-      simpa [EReal.coe_add] using hsupport_add'
-    exact EReal.coe_le_coe_iff.mp hsupport_add''
-  have hquad :
-      (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
-        (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (z - u) +
-          (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := by
-    have hinner : inner ℝ (u - x) (z - u) = -inner ℝ (x - u) (z - u) := by
-      have hneg : u - x = -(x - u) := by abel
-      rw [hneg, inner_neg_left]
-    calc
-      (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
-          (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (z - u) +
-            (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := InnerProductSpace.half_norm_sub_sq_translate x u z
-      _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (z - u) +
-            (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := by
-              rw [hinner]
-              ring
-  have hgap_nonneg : 0 ≤ (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := by positivity
-  have hgap_le : (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) ≤ 0 := by
-    nlinarith [hsupport_real, hquad, hz_min_real]
-  have hnorm_sq : ‖z - u‖ ^ (2 : ℕ) = 0 := by nlinarith
-  exact sub_eq_zero.mp (norm_eq_zero.mp (eq_zero_of_pow_eq_zero hnorm_sq))
-
-private lemma conjugate_function_le_pairing_sub_of_mem_subdifferential
-    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
-    {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂ f(x)) :
-    conjugate_function f g ≤ (g x : EReal) - f x := by
-  have hx : x ∈ effective_domain f := by
-    rw [mem_subdifferential] at hg
-    exact hg.1
-  have hne_bot : ∀ z ∈ effective_domain f, f z ≠ ⊥ := fun z _ ↦ hproper.ne_bot z
-  rw [conjugate_function_apply]
-  refine sSup_le ?_
-  rintro _ ⟨z, rfl⟩
-  by_cases hz : z ∈ effective_domain f
-  · have hsub_real :
-        g (z - x) ≤ (f z).toReal - (f x).toReal :=
-      subgradient_eval_le_toReal_sub f x z hne_bot hx hz hg
-    have hpair_real : g z - (f z).toReal ≤ g x - (f x).toReal := by
-      have hlin : g (z - x) = g z - g x := by simp
-      linarith [hsub_real, hlin]
-    have hfx_eq : f x = (((f x).toReal : ℝ) : EReal) :=
-      (EReal.coe_toReal (ne_of_lt hx) (hproper.ne_bot x)).symm
-    have hfz_eq : f z = (((f z).toReal : ℝ) : EReal) :=
-      (EReal.coe_toReal (ne_of_lt hz) (hproper.ne_bot z)).symm
-    change (g z : EReal) - f z ≤ (g x : EReal) - f x
-    rw [hfx_eq, hfz_eq]
-    simpa [EReal.coe_sub] using EReal.coe_le_coe hpair_real
-  · have hzf_top : f z = ⊤ := by
-      refine le_antisymm le_top (not_lt.mp ?_)
-      simpa [mem_effective_domain] using hz
-    simp [hzf_top]
 
 /-- The proximal mapping of the conjugate of a positively scaled proper closed convex function is
 the residual singleton determined by its primal proximal point. -/
@@ -523,5 +347,143 @@ public theorem prox_scaled_conjugate_sum_eq_singleton
     _ = {x} := by
       ext z
       simp [sub_eq_add_neg, add_left_comm]
+
+/-- On a proper real inner product space, the pointwise sum of the proximal sets of a proper
+lower semicontinuous convex function and its primal Fenchel conjugate at `x` is `{x}`. -/
+public theorem prox_conjugate_sum_eq_singleton
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) (x : E) :
+    prox[f] x + prox[conjugate_function_primal f] x = {x} := by
+  simpa using
+    prox_scaled_conjugate_sum_eq_singleton
+      f hf_proper hf_closed hf_convex (⟨1, by
+        change (0 : ℝ) < 1
+        exact zero_lt_one⟩ : Set.Ioi (0 : ℝ)) x
+
+section
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- The transported dual quadratic penalty at the residual point equals the scaled norm-square of `u`. -/
+public lemma dual_quadratic_term_eq_scaled_norm
+    (μ : PosReal) (x u : E) :
+    ((((1 / (2 * ((1 / μ : PosReal) : ℝ)) : ℝ) *
+        ‖((μ : ℝ)⁻¹ • x) - ((μ : ℝ)⁻¹ • (x - u) )‖ ^ (2 : ℕ)) : ℝ) : EReal) =
+      ((((1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
+  have hμ : (μ : ℝ) ≠ 0 := ne_of_gt μ.2
+  have hdiff :
+      ((μ : ℝ)⁻¹ • x) - ((μ : ℝ)⁻¹ • (x - u)) = (μ : ℝ)⁻¹ • u := by
+    -- The dual residual difference is the scaled primal point `u`.
+    rw [smul_sub]
+    abel
+  have hreal :
+      (1 / (2 * ((1 / μ : PosReal) : ℝ)) : ℝ) *
+          ‖((μ : ℝ)⁻¹ • x) - ((μ : ℝ)⁻¹ • (x - u))‖ ^ (2 : ℕ) =
+        (1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) := by
+    -- After rewriting the norm of a scalar multiple, the coefficient simplifies by field algebra.
+    rw [hdiff, norm_smul]
+    have hinv_pos : 0 < (μ : ℝ)⁻¹ := by
+      exact inv_pos.mpr μ.2
+    rw [Real.norm_of_nonneg (le_of_lt hinv_pos)]
+    rw [show ((1 / μ : PosReal) : ℝ) = (μ : ℝ)⁻¹ by simp [one_div]]
+    field_simp [hμ]
+  exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) hreal
+
+
+/-- The Moreau envelope of a proper closed convex function and its conjugate decompose into the
+quadratic kernel at reciprocal scales. -/
+public theorem moreau_envelope_decomposition
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    (μ : PosReal) (x : E) :
+    M[μ, f] x + M[1 / μ, conjugate_function_primal f] ((μ : ℝ)⁻¹ • x) = ω(μ) x := by
+  rcases scaled_function_proper_closed_convex_of_pos f hf_proper hf_closed hf_convex μ with
+    ⟨hscaled_proper, hscaled_closed, hscaled_convex⟩
+  rcases prox_eq_singleton_of_proper_closed_convex (((μ : EReal) • f))
+      hscaled_proper hscaled_closed hscaled_convex x with ⟨u, hprox⟩
+  let q1 : ℝ := (1 / (2 * (μ : ℝ)) : ℝ) * ‖x - u‖ ^ (2 : ℕ)
+  let q2 : ℝ := (1 / (2 * ((1 / μ : PosReal) : ℝ)) : ℝ) *
+      ‖((μ : ℝ)⁻¹ • x) - ((μ : ℝ)⁻¹ • (x - u))‖ ^ (2 : ℕ)
+  have hprimal : M[μ, f] x = f u + ((q1 : ℝ) : EReal) := by
+    -- Evaluate the primal Moreau envelope at its unique proximal point.
+    simpa [q1] using
+      moreau_envelope_eq_of_scaled_prox_eq_singleton (f := f) (μ := μ) (x := x) (u := u) hprox
+  have hdual_prox :
+      prox[((((1 / μ : PosReal) : EReal) • (conjugate_function_primal f)))] ((μ : ℝ)⁻¹ • x) =
+        {((μ : ℝ)⁻¹ • (x - u))} :=
+    dual_moreau_prox_eq_singleton f hf_proper hf_closed hf_convex μ x u hprox
+  have hdual :
+      M[1 / μ, conjugate_function_primal f] ((μ : ℝ)⁻¹ • x) =
+        (conjugate_function_primal f) ((μ : ℝ)⁻¹ • (x - u)) + ((q2 : ℝ) : EReal) := by
+    -- Evaluate the dual Moreau envelope at the transported residual singleton.
+    simpa [q2] using
+      moreau_envelope_eq_of_scaled_prox_eq_singleton (f := conjugate_function_primal f) (μ := 1 / μ)
+        (x := (μ : ℝ)⁻¹ • x) (u := (μ : ℝ)⁻¹ • (x - u)) hdual_prox
+  have hfenchel :
+      f u + (conjugate_function_primal f) ((μ : ℝ)⁻¹ • (x - u)) =
+        ((inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) : ℝ) : EReal) :=
+    fenchel_young_eq_of_scaled_prox_singleton f hf_proper hf_closed hf_convex μ x u hprox
+  have hq2 :
+      ((q2 : ℝ) : EReal) = (((1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) : ℝ) : EReal) := by
+    -- The transported dual quadratic penalty is the scaled norm-square of `u`.
+    simpa [q2] using dual_quadratic_term_eq_scaled_norm (E := E) μ x u
+  have hreal :
+      inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) + q1 + (1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) =
+        (1 / (2 * (μ : ℝ)) : ℝ) * ‖x‖ ^ (2 : ℕ) := by
+    have hμ : (μ : ℝ) ≠ 0 := ne_of_gt μ.2
+    have hnorm :
+        ‖x‖ ^ (2 : ℕ) = ‖x - u‖ ^ (2 : ℕ) + 2 * inner ℝ (x - u) u + ‖u‖ ^ (2 : ℕ) := by
+      -- Rewrite `x` as residual plus proximal point, then expand the squared norm.
+      calc
+        ‖x‖ ^ (2 : ℕ) = ‖(x - u) + u‖ ^ (2 : ℕ) := by
+          congr 1
+          abel
+        _ = ‖x - u‖ ^ (2 : ℕ) + 2 * inner ℝ (x - u) u + ‖u‖ ^ (2 : ℕ) := by
+              rw [norm_add_sq_real]
+    have hinner :
+        inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) = (μ : ℝ)⁻¹ * inner ℝ (x - u) u := by
+      rw [real_inner_smul_right, real_inner_comm]
+    have hscaled := congrArg (fun t : ℝ ↦ (1 / (2 * (μ : ℝ)) : ℝ) * t) hnorm
+    -- Scale the norm expansion by `1 / (2μ)` and match the cross term with the inner product.
+    rw [hinner]
+    simp [q1]
+    have hscaled' :
+        (1 / (2 * (μ : ℝ)) : ℝ) * ‖x‖ ^ (2 : ℕ) =
+          (1 / (2 * (μ : ℝ)) : ℝ) * ‖x - u‖ ^ (2 : ℕ) +
+            (1 / (2 * (μ : ℝ)) : ℝ) * (2 * inner ℝ (x - u) u) +
+            (1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) := by
+      simpa [mul_add, add_mul, add_assoc] using hscaled
+    have hcross :
+        (μ : ℝ)⁻¹ * inner ℝ (x - u) u =
+          (1 / (2 * (μ : ℝ)) : ℝ) * (2 * inner ℝ (x - u) u) := by
+      field_simp [hμ]
+    rw [hcross]
+    simpa [add_assoc, add_left_comm, add_comm] using hscaled'.symm
+  -- Substitute the two envelope evaluations, apply Fenchel--Young, and fold the remaining
+  -- finite real expression back into the owner quadratic term `ω(μ) x`.
+  calc
+    M[μ, f] x + M[1 / μ, conjugate_function_primal f] ((μ : ℝ)⁻¹ • x)
+        = (f u + ((q1 : ℝ) : EReal)) +
+            ((conjugate_function_primal f) ((μ : ℝ)⁻¹ • (x - u)) + ((q2 : ℝ) : EReal)) := by
+              rw [hprimal, hdual]
+    _ = (f u + (conjugate_function_primal f) ((μ : ℝ)⁻¹ • (x - u))) + (((q1 : ℝ) : EReal) + ((q2 : ℝ) : EReal)) := by
+          simp [add_assoc, add_left_comm, add_comm]
+    _ = ((inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) : ℝ) : EReal) +
+          (((q1 : ℝ) : EReal) + ((q2 : ℝ) : EReal)) := by
+            rw [hfenchel]
+    _ = ((inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) : ℝ) : EReal) +
+          (((q1 + (1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) : ℝ) : EReal)) := by
+            rw [hq2, ← EReal.coe_add]
+    _ = (((inner ℝ u ((μ : ℝ)⁻¹ • (x - u)) + q1 +
+          (1 / (2 * (μ : ℝ)) : ℝ) * ‖u‖ ^ (2 : ℕ) : ℝ) : ℝ) : EReal) := by
+            rw [← EReal.coe_add]
+            congr 1
+            ring
+    _ = (((1 / (2 * (μ : ℝ)) : ℝ) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
+          exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) hreal
+    _ = ω(μ) x := by
+          rw [moreau_quadratic_kernel_apply]
+
+end
 
 end

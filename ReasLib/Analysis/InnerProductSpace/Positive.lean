@@ -93,3 +93,33 @@ theorem LinearMap.IsPositive.norm_eq_eigenvalues_zero
       simp
     rw [← hray]
     exact le_ciSup hbdd_nonzero ⟨hS.isSymmetric.eigenvectorBasis hn i0, hi0_ne⟩
+
+universe u
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+namespace ContinuousLinearMap
+
+/-- A bounded operator `L` on a real inner product space is strongly positive if there exists
+`c0 > 0` such that `c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f` for every `f`. -/
+def IsStronglyPositive (L : H →L[ℝ] H) : Prop :=
+  ∃ c0 : ℝ, 0 < c0 ∧ ∀ f : H, c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f
+
+/-- Strong positivity of `L` is equivalent to a uniform lower bound
+`c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f` for all `f`, with `c0 > 0`. -/
+theorem isStronglyPositive_iff {L : H →L[ℝ] H} :
+    L.IsStronglyPositive ↔
+      ∃ c0 : ℝ, 0 < c0 ∧ ∀ f : H, c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f := by
+  rfl
+
+namespace IsStronglyPositive
+
+/-- A strongly positive operator `L` admits a constant `c0 > 0` such that
+`c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f` for every `f`. -/
+theorem exists_inner_lowerBound {L : H →L[ℝ] H} (hL : L.IsStronglyPositive) :
+    ∃ c0 : ℝ, 0 < c0 ∧ ∀ f : H, c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f := by
+  exact hL
+
+end IsStronglyPositive
+
+end ContinuousLinearMap

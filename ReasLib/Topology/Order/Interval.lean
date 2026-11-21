@@ -11,6 +11,18 @@ public import Mathlib.Tactic.Linarith
 
 public section
 
+/-- Open intervals with strictly ordered endpoints form a basis for the order topology
+on a linear order with neither a minimum nor a maximum. -/
+theorem TopologicalSpace.isTopologicalBasis_Ioo {α : Type*} [TopologicalSpace α]
+    [LinearOrder α] [OrderTopology α] [NoMinOrder α] [NoMaxOrder α] :
+    TopologicalSpace.IsTopologicalBasis {s : Set α | ∃ a b, a < b ∧ s = Set.Ioo a b} := by
+  refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
+  · rintro s ⟨a, b, hab, rfl⟩
+    exact isOpen_Ioo
+  · intro x s hx hs
+    rcases mem_nhds_iff_exists_Ioo_subset.1 (hs.mem_nhds hx) with ⟨a, b, hxIoo, hIoo⟩
+    exact ⟨Set.Ioo a b, ⟨a, b, hxIoo.1.trans hxIoo.2, rfl⟩, hxIoo, hIoo⟩
+
 /-- For distinct endpoints in a densely ordered linear order with its order topology,
 the interior of the complement of a half-open interval is the union of the two open rays. -/
 theorem interior_compl_Ico {α : Type*} [TopologicalSpace α] [LinearOrder α]
@@ -291,3 +303,43 @@ lemma Set.OrdConnected.mem_closure_inter_Ioi {I : Set ℝ} (hI : I.OrdConnected)
       simp [hcx0.le]
     simpa [hclosure] using hcIcc
   exact closure_mono hsubset hc_mem
+
+
+/-- Every point of an open real interval has a symmetric subinterval contained in it. -/
+lemma exists_Ioo_subset_of_mem {a b x₀ : ℝ} (hx₀ : x₀ ∈ Set.Ioo a b) :
+    ∃ δ > 0, Set.Ioo (x₀ - δ) (x₀ + δ) ⊆ Set.Ioo a b := by
+  classical
+  obtain ⟨hx₀_left, hx₀_right⟩ := hx₀
+  set δ := min (x₀ - a) (b - x₀)
+  have hδ_pos : 0 < δ := by
+    have hleft : 0 < x₀ - a := sub_pos.mpr hx₀_left
+    have hright : 0 < b - x₀ := sub_pos.mpr hx₀_right
+    simpa [δ] using lt_min hleft hright
+  refine ⟨δ, hδ_pos, ?_⟩
+  intro y hy
+  have hy_left : x₀ - δ < y := hy.1
+  have hy_right : y < x₀ + δ := hy.2
+  have hδ_le_left : δ ≤ x₀ - a := min_le_left _ _
+  have hδ_le_right : δ ≤ b - x₀ := min_le_right _ _
+  have hxδ_left : a ≤ x₀ - δ := by
+    have h' : δ + a ≤ x₀ := by
+      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+        add_le_add_right hδ_le_left a
+    have h'' : a + δ ≤ x₀ := by simpa [add_comm] using h'
+    exact (le_sub_iff_add_le).2 h''
+  have hxδ_right : x₀ + δ ≤ b := by
+    have h' : x₀ + δ ≤ x₀ + (b - x₀) := by
+      simpa [add_comm, add_left_comm] using add_le_add_right hδ_le_right x₀
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using h'
+  have hya : a < y := lt_of_le_of_lt hxδ_left hy_left
+  have hyb : y < b := lt_of_lt_of_le hy_right hxδ_right
+  exact ⟨hya, hyb⟩
+
+/-- The extended-real open ray above a real endpoint is the coercion image of
+    the corresponding real open ray together with the top element. -/
+theorem EReal.Ioi_coe_eq_image_Ioi_union_top (ξ : ℝ) :
+    Set.Ioi (ξ : EReal) = Real.toEReal '' Set.Ioi ξ ∪ ({(⊤ : EReal)} : Set EReal) := by
+  rw [image_coe_Ioi]
+  ext x
+  simp [lt_top_iff_ne_top]
+

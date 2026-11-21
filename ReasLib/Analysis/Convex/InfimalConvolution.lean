@@ -7,11 +7,14 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Data.EReal.Basic
+public import ReasLib.Data.EReal.Supremum
 public import ReasLib.Analysis.Convex.PartialInfimum
 
 @[expose] public section
 
 universe u
+
+open scoped Pointwise
 
 variable {E : Type u} [AddCommGroup E]
 
@@ -26,6 +29,34 @@ infixl:70 " □ " => infimal_convolution
 all `u : E`. -/
 public lemma infimal_convolution_apply (h1 h2 : E → EReal) (x : E) :
     (h1 □ h2) x = ⨅ u : E, h1 u + h2 (x - u) := rfl
+
+section
+
+/-- Positive finite scaling distributes over the infimal convolution of two
+extended-real-valued functions on an additive commutative group. -/
+lemma smul_infimal_convolution_eq_infimal_convolution_smul
+    (h1 h2 : E → EReal) (lam : PosReal) :
+    (lam : EReal) • (h1 □ h2) = ((lam : EReal) • h1) □ ((lam : EReal) • h2) := by
+  ext x
+  have hlam_nonneg : 0 ≤ (lam : EReal) := by
+    exact_mod_cast le_of_lt (PosReal.coe_pos lam)
+  have hlam_ne_top : (lam : EReal) ≠ ⊤ := EReal.coe_ne_top (lam : ℝ)
+  -- Move the scalar through the defining infimum of the infimal convolution.
+  calc
+    (lam : EReal) * ((h1 □ h2) x)
+        = (lam : EReal) * (⨅ u : E, h1 u + h2 (x - u)) := by
+            rw [infimal_convolution_apply]
+    _ = ⨅ u : E, (lam : EReal) * (h1 u + h2 (x - u)) :=
+          smul_iInf_eq_iInf_smul_of_posreal (g := fun u : E ↦ h1 u + h2 (x - u)) lam
+    _ = ⨅ u : E, ((lam : EReal) • h1) u + ((lam : EReal) • h2) (x - u) := by
+          -- Distribute the positive scalar across the translated objective.
+          refine iInf_congr fun u ↦ ?_
+          rw [Pi.smul_apply, smul_eq_mul, Pi.smul_apply, smul_eq_mul,
+            EReal.left_distrib_of_nonneg_of_ne_top hlam_nonneg hlam_ne_top]
+    _ = (((lam : EReal) • h1) □ ((lam : EReal) • h2)) x := by
+          rw [infimal_convolution_apply]
+
+end
 
 variable [Module ℝ E]
 

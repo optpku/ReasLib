@@ -3,6 +3,13 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -93,3 +100,38 @@ theorem exists_unique_log_function :
   refine ⟨Real.log, log_satisfies_LogAxioms, ?_⟩
   intro L' hL' x hx
   exact logAxioms_eq_log_on_pos hL' hx
+
+namespace Real
+
+/-- For `a > 0`, the scalar objective `v ↦ log v + a / v` on positive `v` is minimized at `v = a`. -/
+lemma log_add_one_le_log_add_div (a v : ℝ) (ha : 0 < a) (hv : 0 < v) :
+    Real.log a + 1 ≤ Real.log v + a / v := by
+  have hratio : 0 < a / v := by
+    positivity
+  -- Apply the standard tangent-line upper bound for `log` to the ratio `a / v`.
+  have hlog : Real.log (a / v) ≤ a / v - 1 := Real.log_le_sub_one_of_pos hratio
+  rw [Real.log_div ha.ne' hv.ne'] at hlog
+  linarith
+
+/-- If `F` is twice continuously differentiable at `α` and `F α > 0`, the second derivative
+of `Real.log ∘ F` at `α` is `F'' / F - (F')² / F²`, evaluated at `α`. -/
+lemma iteratedDeriv_two_log_comp_of_pos {F : ℝ → ℝ} {α : ℝ}
+    (hF : ContDiffAt ℝ 2 F α) (hF_pos : 0 < F α) :
+    iteratedDeriv 2 (fun β ↦ Real.log (F β)) α =
+      iteratedDeriv 2 F α / F α - (deriv F α) ^ 2 / (F α) ^ 2 := by
+  have hlog : ContDiffAt ℝ 2 Real.log (F α) := (Real.contDiffAt_log).2 hF_pos.ne'
+  -- Apply the second-derivative chain rule to `Real.log ∘ F`.
+  change iteratedDeriv 2 (Real.log ∘ F) α =
+    iteratedDeriv 2 F α / F α - (deriv F α) ^ 2 / (F α) ^ 2
+  calc
+    iteratedDeriv 2 (Real.log ∘ F) α
+        = iteratedDeriv 2 Real.log (F α) * deriv F α ^ 2 +
+            deriv Real.log (F α) * iteratedDeriv 2 F α := by
+            simpa using iteratedDeriv_comp_two (g := Real.log) (f := F) hlog hF
+    _ = (-(F α ^ 2)⁻¹) * deriv F α ^ 2 + (F α)⁻¹ * iteratedDeriv 2 F α := by
+          rw [iteratedDeriv_succ, iteratedDeriv_one, Real.deriv_log', deriv_inv]
+    _ = iteratedDeriv 2 F α / F α - (deriv F α) ^ 2 / (F α) ^ 2 := by
+          field_simp [hF_pos.ne']
+          ring
+
+end Real

@@ -10,8 +10,18 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.NormalCone
+public import ReasLib.Analysis.Convex.ConstrainedOptimality
 
 @[expose] public section
+
+open scoped BigOperators
+
+-- Proof sketch: unfold `stdSimplex`; its defining predicate is exactly the conjunction of
+-- coordinatewise nonnegativity and the condition that the finite sum of the coordinates is `1`.
+/-- Membership in the unit simplex means coordinatewise nonnegativity and coordinate sum `1`. -/
+theorem mem_unitSimplex_iff (n : ℕ) {x : Fin n → ℝ} :
+    x ∈ stdSimplex ℝ (Fin n) ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
+  rfl
 
 variable {n : ℕ}
 variable {xStar g : Fin n → ℝ}
@@ -176,5 +186,42 @@ theorem dotProduct_sub_nonneg_on_stdSimplex_iff_exists_multiplier
   rw [← neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     hxStar]
   exact neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar
+
+/-- Under properness, convexity, and a relative-interior qualification, minimizing an
+extended-real function on the standard simplex is equivalent to the existence of a
+coordinate subgradient and a scalar simplex multiplier. -/
+theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
+    {f : (Fin n → ℝ) → EReal} (hf : IsProperExtendedRealFunction f)
+    (hconv : is_convex_function f)
+    (hri : (intrinsicInterior ℝ (stdSimplex ℝ (Fin n)) ∩
+      intrinsicInterior ℝ (effective_domain f)).Nonempty)
+    {xStar : Fin n → ℝ} (hxStar : xStar ∈ stdSimplex ℝ (Fin n)) :
+    IsMinOn f (stdSimplex ℝ (Fin n)) xStar ↔
+      ∃ g : Fin n → ℝ,
+        dotProductEquiv ℝ (Fin n) g ∈ subdifferential f xStar ∧
+          ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
+  have hΔ : Convex ℝ (stdSimplex ℝ (Fin n)) := convex_stdSimplex ℝ (Fin n)
+  have howner :
+      IsMinOn f (stdSimplex ℝ (Fin n)) xStar ↔
+        ∃ g' : Module.Dual ℝ (Fin n → ℝ),
+          g' ∈ ∂ f(xStar) ∧ -g' ∈ normal_cone (stdSimplex ℝ (Fin n)) xStar :=
+    isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper (f := f) hf hconv hΔ
+      (by simpa [Set.inter_comm] using hri) hxStar
+  constructor
+  · intro hxmin
+    rcases howner.mp hxmin with ⟨g', hg', hg'normal⟩
+    let g : Fin n → ℝ := (dotProductEquiv ℝ (Fin n)).symm g'
+    refine ⟨g, ?_, ?_⟩
+    · simpa [g] using hg'
+    · have hg'normal' :
+          -dotProductEquiv ℝ (Fin n) g ∈ normal_cone (stdSimplex ℝ (Fin n)) xStar := by
+        simpa [g] using hg'normal
+      exact (neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar).mp
+        hg'normal'
+  · rintro ⟨g, hg, μ, hμ⟩
+    apply howner.mpr
+    refine ⟨dotProductEquiv ℝ (Fin n) g, hg, ?_⟩
+    exact (neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar).mpr
+      ⟨μ, hμ⟩
 
 end
