@@ -50,6 +50,59 @@ shared place for definitions and results that can be used across projects.
 
 The source tree follows these subject areas. [Browse the Lean modules](ReasLib/)
 
+## Search ReasLib
+
+ReasLib Search is a ReasAtlas service that pairs English descriptions of
+ReasLib results with their Lean declarations. Semantic search lets you start
+from a proof goal or a mathematical question before you know a declaration's
+name. Each hit includes the Lean type, import module, English statement, and
+a link to the Lean source.
+
+Include the mathematical setting and the step you need. For example, specify
+that the objective has two blocks and ask how the second proximal gradient
+update uses the first block.
+
+```sh
+curl --fail-with-body --silent --show-error --max-time 30 \
+  https://atlas.reaslab.io/api/v1/search/reaslib/search \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "query": ["For a composite objective in two blocks, how does the second proximal gradient update use the updated first block?"],
+    "num_results": 10,
+    "mode": "semantic"
+  }'
+```
+
+Semantic search is the default. The examples request up to 10 hits per query.
+The HTTP API uses 6 when `num_results` is omitted. The response has one array
+of ranked hits per query, in input order. The first hit's declaration is
+in `[0][0].result`. Join `module_name` and `name` separately with dots to obtain
+the import path and declaration name. Open `doc_url` to retrieve the Lean
+source.
+
+If you already know the Lean identifier or need to match an exact phrase,
+repeat the HTTP request with `"mode": "keyword"`.
+
+### From Lean
+
+In a project with LeanSearchClient, set the endpoint in the environment that
+launches Lean or the editor.
+
+```sh
+export LEANSEARCHCLIENT_LEANSEARCH_API_URL=https://atlas.reaslab.io/api/v1/search/reaslib/search
+```
+
+```lean
+import LeanSearchClient
+
+set_option leansearch.queries 10
+
+#leansearch "For a composite objective in two blocks, how does the second proximal gradient update use the updated first block?"
+```
+
+Agents can use the [ReasLib Search skill](.agents/skills/reaslib-search/SKILL.md)
+to search and verify declarations against a local checkout.
+
 ## Build and import
 
 The repository pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
