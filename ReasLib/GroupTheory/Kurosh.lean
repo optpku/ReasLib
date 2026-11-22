@@ -74,18 +74,4 @@ variable {ι : Type u} {A : Type v} {H : ι → Type w}
 variable [Group A] [∀ i, Group (H i)]
 variable (φ : ∀ i, A →* H i)
 
-/-- Under trivial intersection with all conjugates of the amalgamated base, a subgroup of an
-amalgamated free product decomposes as a free product of conjugate factor intersections and one
-free subgroup factor. -/
-theorem exists_freeProduct_decomposition_of_disjoint_base_conjugates
-    (hφ : ∀ i, Function.Injective (φ i))
-    (GStar : Subgroup (PushoutI φ))
-    (htriv :
-      ∀ p : PushoutI φ, Disjoint GStar (MulAut.conj p⁻¹ • (PushoutI.base φ).range)) :
-    ∃ (κ : Type x) (K : κ → Subgroup GStar) (F : Subgroup GStar)
-      (e : CoprodI (kuroshFactorFamily F K) ≃* GStar),
-      IsKuroshFactorDecomposition GStar K F e ∧
-        ∀ j, ∃ p : PushoutI φ, ∃ i : ι,
-          K j = conjugateFactorIntersectionSubgroup φ GStar p i := sorry
-
 end

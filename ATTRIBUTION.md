@@ -67,3 +67,12 @@ The documentation organization was informed by established Lean projects:
 - [Mathlib contribution guide](https://leanprover-community.github.io/contribute/how-to-contribute.html)
 
 Project-specific governance, automation, build badges, and completion claims from those projects are not implied for this repository.
+
+## Schreier index formula
+
+The modules under [SchreierRank](ReasLib/GroupTheory/FreeGroup/SchreierRank)
+adapt the graph basis, Schreier covering, and index formula from
+[Arthur742Ramos/KuroshSubgroupTheorem](https://github.com/Arthur742Ramos/KuroshSubgroupTheorem/tree/911707126c8b9bb0c764bf853008fe1053c0aad9)
+under Apache License 2.0. The source modules were relocated and converted to
+the Lean module system. The bridge from the finite Schreier basis to
+`Group.rank` is local to ReasLib.

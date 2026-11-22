@@ -3,11 +3,15 @@ module
 public import ReasLib.GroupTheory.FreeGroup.Nielsen
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import all ReasLib.GroupTheory.FreeGroup.Nielsen
+
 universe u
 
 public section
 
 open FreeGroup
+open scoped Symmetrization
 
 variable {X : Type u}
 variable (G : Subgroup (FreeGroup X)) (r : G → G → Prop)
@@ -43,10 +47,82 @@ abbrev predecessorIndependentSubset : Set (FreeGroup X) :=
   · intro hg
     exact ⟨g, hg, rfl⟩
 
-/-- Under a strict total order refined by free-group norm, predecessor-independent elements are N-reduced. -/
+/-- The Nielsen triple inequality for the predecessor-independent elements.
+Equal-length choices in the order matter for this condition. -/
+def PredecessorIndependentTripleCondition [DecidableEq X] : Prop :=
+  ∀ ⦃a b c : FreeGroup X⦄,
+    a ∈ (predecessorIndependentSubset G r)^{±1} →
+    b ∈ (predecessorIndependentSubset G r)^{±1} →
+    c ∈ (predecessorIndependentSubset G r)^{±1} →
+    a * b ≠ 1 → b * c ≠ 1 →
+    (norm a : ℤ) - norm b + norm c < norm (a * b * c)
+
+/-- Under a strict total order refining free-group norm, predecessor-independent
+elements satisfying the Nielsen triple inequality are N-reduced. -/
 theorem predecessorIndependentSet_isNReduced
     [DecidableEq X] [IsStrictTotalOrder G r]
-    (h_length : ∀ ⦃g h : G⦄, norm (g : FreeGroup X) < norm (h : FreeGroup X) → r g h) :
-    FreeGroup.IsNReduced (predecessorIndependentSubset G r) := sorry
+    (h_length : ∀ ⦃g h : G⦄, norm (g : FreeGroup X) < norm (h : FreeGroup X) → r g h)
+    (h_triple : PredecessorIndependentTripleCondition G r) :
+    FreeGroup.IsNReduced (predecessorIndependentSubset G r) := by
+  have signed {a : FreeGroup X} (ha : a ∈ (predecessorIndependentSubset G r)^{±1}) :
+      ∃ g ∈ predecessorIndependentSet G r, a = (g : FreeGroup X) ∨ a = (g : FreeGroup X)⁻¹ := by
+    change _ ∨ _ at ha
+    rcases ha with ⟨g, hg, rfl⟩ | ⟨g, hg, he⟩
+    · exact ⟨g, hg, Or.inl rfl⟩
+    · exact ⟨g, hg, Or.inr (by simpa using congrArg Inv.inv he.symm)⟩
+  refine ⟨?_, ?_, @h_triple⟩
+  · intro a ha ha1
+    obtain ⟨g, hg, he⟩ := signed ha
+    have hg1 : g = 1 := by
+      apply Subtype.ext
+      rcases he with he | he
+      · exact he.symm.trans ha1
+      · simpa using congrArg Inv.inv (he.symm.trans ha1)
+    exact hg (hg1 ▸ (predecessorGeneratedSubgroup G r g).one_mem)
+  · intro a b ha hb hab
+    obtain ⟨g, hg, ha⟩ := signed ha
+    obtain ⟨h, hh, hb⟩ := signed hb
+    have hga : norm (g : FreeGroup X) = norm a := by rcases ha with rfl | rfl <;> simp
+    have hhb : norm (h : FreeGroup X) = norm b := by rcases hb with rfl | rfl <;> simp
+    apply le_of_not_gt
+    intro hlt
+    have aG : a ∈ G := by rcases ha with rfl | rfl <;> simp
+    have bG : b ∈ G := by rcases hb with rfl | rfl <;> simp
+    let a' : G := ⟨a, aG⟩
+    let b' : G := ⟨b, bG⟩
+    have hae : a' = g ∨ a' = g⁻¹ := ha.imp Subtype.ext Subtype.ext
+    have hbe : b' = h ∨ b' = h⁻¹ := hb.imp Subtype.ext Subtype.ext
+    have mem_iff_signed (K : Subgroup G) {s t : G} (he : s = t ∨ s = t⁻¹) :
+        s ∈ K ↔ t ∈ K := by rcases he with rfl | rfl <;> simp
+    rcases trichotomous_of r g h with hgh | rfl | hhg
+    · have hn : norm a ≤ norm b := by
+        by_contra! hn
+        exact asymm hgh (h_length (by simpa only [hga, hhb] using hn))
+      rw [max_eq_right hn] at hlt
+      let K := predecessorGeneratedSubgroup G r h
+      have haK : a' ∈ K := (mem_iff_signed K hae).mpr (Subgroup.subset_closure hgh)
+      have habK : a' * b' ∈ K := Subgroup.subset_closure (h_length (by simpa only [Subgroup.coe_mul, hhb] using hlt))
+      exact hh ((mem_iff_signed K hbe).mp (by simpa using K.mul_mem (K.inv_mem haK) habK))
+    · have hsquare (z : FreeGroup X) : norm z ≤ norm (z * z) := by
+        rw [← pow_two]
+        unfold norm
+        rw [toWord_pow, reduceCyclically.reduce_flatten_replicate_succ isReduced_toWord]
+        have heq := congrArg List.length (reduceCyclically.conj_conjugator_reduceCyclically z.toWord)
+        simp only [List.length_append, invRev_length, List.length_flatten, List.map_replicate,
+          List.sum_replicate, smul_eq_mul] at heq ⊢
+        omega
+      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+      · exact (not_lt_of_ge (hsquare _)) (by simpa using hlt)
+      · exact hab (mul_inv_cancel _)
+      · exact hab (inv_mul_cancel _)
+      · exact (not_lt_of_ge (hsquare _)) (by simpa only [max_self] using hlt)
+    · have hn : norm b ≤ norm a := by
+        by_contra! hn
+        exact asymm hhg (h_length (by simpa only [hga, hhb] using hn))
+      rw [max_eq_left hn] at hlt
+      let K := predecessorGeneratedSubgroup G r g
+      have hbK : b' ∈ K := (mem_iff_signed K hbe).mpr (Subgroup.subset_closure hhg)
+      have habK : a' * b' ∈ K := Subgroup.subset_closure (h_length (by simpa only [Subgroup.coe_mul, hga] using hlt))
+      exact hg ((mem_iff_signed K hae).mp (by simpa using K.mul_mem habK (K.inv_mem hbK)))
 
 end

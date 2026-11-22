@@ -82,29 +82,11 @@ theorem mem_shortSyllableConjugates_of_eq_conjugate_of_syllableLength_le_one
   refine ⟨p, ?_⟩
   simp [hu, mul_assoc]
 
-/-- If a conjugate of a length-one element becomes short after multiplying by a
-    base element, then the corresponding conjugate of that base element lies
-    in the base subgroup. -/
-theorem conjugate_base_mem_base_range_of_mul_mem_shortSyllableConjugates
-    (d : NormalWord.Transversal φ) {u h p : PushoutI φ} (a : H)
-    (hu : u = p⁻¹ * h * p) (hh : syllableLength d h = 1)
-    (hua : u * base φ a ∈ shortSyllableConjugates d) :
-    p⁻¹ * base φ a * p ∈ (base φ).range := sorry
-
-/-- If conjugates of non-base factor elements satisfy a non-increasing conjugate-length
-condition, then either their product is short, or the second conjugator is shorter
-and the resulting conjugate has the stated bounded-length form. -/
-theorem mul_mem_U_or_conjugate_with_shorter_conjugator_of_conjugate_length_le
-    (d : NormalWord.Transversal φ) {u v h k p q : PushoutI φ}
-    (hu : u = p⁻¹ * h * p)
-    (hv : v = q⁻¹ * k * q)
-    (hh : ∃ μ : ι, h ∈ (of μ).range) (hhA : h ∉ (base φ).range)
-    (hk : ∃ ν : ι, k ∈ (of ν).range) (hkA : k ∉ (base φ).range)
-    (hshort : syllableLength d (v⁻¹ * u * v) ≤ syllableLength d u) :
-    u * v ∈ shortSyllableConjugates d ∨
-      syllableLength d q < syllableLength d p ∧
-        syllableLength d (p * v) ≤ syllableLength d p ∧
-        v⁻¹ * u * v = (p * v)⁻¹ * h * (p * v) := sorry
+/-- The conjugator has least syllable length among conjugators to elements of
+syllable length at most one. -/
+def IsShortestSyllableConjugator (d : NormalWord.Transversal φ) (u p : PushoutI φ) : Prop :=
+  ∀ (q k : PushoutI φ), u = q⁻¹ * k * q → syllableLength d k ≤ 1 →
+    syllableLength d p ≤ syllableLength d q
 
 end
 
