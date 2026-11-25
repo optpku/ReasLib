@@ -7,7 +7,9 @@ public import Mathlib.Algebra.Field.Basic
 # Explicit field axioms
 
 The axioms for a field stated directly over rudimentary additive and multiplicative operations,
-their derived algebraic laws, and the equivalence with Mathlib's `Field` typeclass.
+their derived algebraic laws, and a construction of a Mathlib `Field`.
+A type admits a `Field` exactly when it admits a `Field` whose induced operations satisfy
+the explicit axioms.
 -/
 
 @[expose] public section FieldAxioms
@@ -137,8 +139,8 @@ public lemma field_of_field_axioms [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv
     (h : FieldAxioms (F := F)) : Nonempty (Field F) := by
   exact ⟨field_structure_from_axioms (F := F) h⟩
 
-/-- The explicit field axioms are equivalent to the existence of a `Field` instance with the same
-operations. -/
+/-- A type admits a `Field` structure if and only if it admits a `Field` structure whose
+induced operations satisfy the explicit field axioms. -/
 public theorem field_iff_field_axioms :
     (∃ inst : Field F, (by let _ : Field F := inst; exact FieldAxioms (F := F))) ↔
       Nonempty (Field F) := by

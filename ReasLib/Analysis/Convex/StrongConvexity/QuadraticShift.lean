@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
+public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.Data.EReal.Operations
@@ -100,5 +101,86 @@ theorem is_strongly_convex_function_iff_sub_half_sigma_norm_sq_is_convex
     refine hg_convex.congr ?_
     intro x hx
     simpa [g, q] using toReal_sub_coe_eq (f := f) (q := q) h_ne_bot (x := x) hx
+
+/-- The difference of squared-norm corrections with coefficient σ / 2 splits into a linear
+term at x and the quadratic correction for the displacement y − x. -/
+lemma quadraticShiftCorrection_eq
+    {x y : E} {σ : ℝ} :
+    inner ℝ (σ • x) (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) =
+      (σ / 2) * ‖y‖ ^ (2 : ℕ) - (σ / 2) * ‖x‖ ^ (2 : ℕ) := by
+  -- Expand the norm square of `y - x` and collect the resulting inner-product terms.
+  rw [real_inner_smul_left, inner_sub_right, real_inner_self_eq_norm_sq]
+  have hnorm : ‖y - x‖ ^ (2 : ℕ) = ‖y‖ ^ (2 : ℕ) - 2 * inner ℝ y x + ‖x‖ ^ (2 : ℕ) := by
+    simpa using (norm_sub_sq_real y x)
+  rw [hnorm, real_inner_comm x y]
+  ring
+
+/-- Subtracting (σ / 2)‖·‖² turns quadratic lower support by a Euclidean subgradient u at x
+into affine lower support by u − σ • x on the effective domain. -/
+lemma Euclidean.quadraticLowerBound.shiftedSupport
+    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
+    (hquad : Euclidean.quadraticLowerBound f σ)
+    {x y u : E} (hu : u ∈ euclideanSubdifferential f x) (hy : y ∈ effective_domain f) :
+    f y - ((((σ / 2) * ‖y‖ ^ (2 : ℕ) : ℝ) : EReal)) ≥
+      f x - ((((σ / 2) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal)) +
+        ((inner ℝ (u - σ • x) (y - x) : ℝ) : EReal) := by
+  have hu_owner :
+      (((InnerProductSpace.toDualMap ℝ E u : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hu
+    exact hu
+  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hu_owner).1
+  have hxy :
+      f y ≥
+        f x + ((inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
+    hquad x u hu y hy
+  let fx : ℝ := (f x).toReal
+  let fy : ℝ := (f y).toReal
+  let qx : ℝ := (σ / 2) * ‖x‖ ^ (2 : ℕ)
+  let qy : ℝ := (σ / 2) * ‖y‖ ^ (2 : ℕ)
+  have hfx :
+      f x = ((fx : ℝ) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
+  have hfy :
+      f y = ((fy : ℝ) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
+  have hquad_real :
+      inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ fy - fx := by
+    rw [ge_iff_le, hfx, hfy] at hxy
+    have hrealE :
+        (((fx + (inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) ≤
+          ((fy : ℝ) : EReal) := by
+      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hxy
+    have hreal :
+        fx + (inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ fy := by
+      exact_mod_cast hrealE
+    linarith
+  have hshift_real :
+      fx - qx + inner ℝ (u - σ • x) (y - x) ≤ fy - qy := by
+    have hrewrite :
+        inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) =
+          inner ℝ (u - σ • x) (y - x) + (qy - qx) := by
+      calc
+        inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)
+            = inner ℝ u (y - x) - inner ℝ (σ • x) (y - x) +
+                (inner ℝ (σ • x) (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) := by
+                  ring
+        _ = inner ℝ (u - σ • x) (y - x) + (qy - qx) := by
+          rw [inner_sub_left, quadraticShiftCorrection_eq (x := x) (y := y) (σ := σ)]
+    rw [hrewrite] at hquad_real
+    linarith
+  have hx_shift :
+      f x - ((qx : ℝ) : EReal) = (((fx - qx : ℝ)) : EReal) := by
+    rw [hfx]
+    simp [EReal.coe_sub]
+  have hy_shift :
+      f y - ((qy : ℝ) : EReal) = (((fy - qy : ℝ)) : EReal) := by
+    rw [hfy]
+    simp [EReal.coe_sub]
+  rw [ge_iff_le, hx_shift, hy_shift]
+  have hshift_ereal :
+      (((fx - qx + inner ℝ (u - σ • x) (y - x) : ℝ)) : EReal) ≤
+        (((fy - qy : ℝ)) : EReal) :=
+    EReal.coe_le_coe hshift_real
+  simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hshift_ereal
 
 end

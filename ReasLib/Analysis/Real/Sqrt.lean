@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.MetricSpace.Lipschitz
@@ -167,6 +167,60 @@ lemma rate_bound_of_iteration_count_lb
   simpa [mul_comm] using h_mul
 
 namespace Real
+
+/-- For `ε, cμ > 0` and `CF ≥ 0`, suppose the scale satisfies `cμ * ε ≤ μ` and the
+Lipschitz bound satisfies `Lμ ≤ CL / μ`. Any natural-number count `N` bounded by
+`CF * Real.sqrt (Lμ / ε)` is at most `(CF * Real.sqrt (CL / cμ)) / ε`. -/
+theorem natCast_le_inv_scale_of_sqrt_bound
+    {ε μ Lμ CL CF cμ : ℝ} (hε : 0 < ε) (hcμ : 0 < cμ) (hCF : 0 ≤ CF)
+    (hμ : cμ * ε ≤ μ) (hLμ : Lμ ≤ CL / μ) {N : ℕ}
+    (hN : (N : ℝ) ≤ CF * Real.sqrt (Lμ / ε)) :
+    (N : ℝ) ≤ (CF * Real.sqrt (CL / cμ)) / ε := by
+  by_cases hLμε_nonneg : 0 ≤ Lμ / ε
+  · have hμ_pos : 0 < μ := lt_of_lt_of_le (mul_pos hcμ hε) hμ
+    have hLμ_nonneg : 0 ≤ Lμ := by
+      simpa only [zero_mul] using (le_div_iff₀ hε).1 hLμε_nonneg
+    have hLμμ_le : Lμ * μ ≤ CL := (le_div_iff₀ hμ_pos).1 hLμ
+    have hCL : 0 ≤ CL := (mul_nonneg hLμ_nonneg hμ_pos.le).trans hLμμ_le
+    have hLμ_le : Lμ ≤ CL / (cμ * ε) := by
+      refine (le_div_iff₀ (mul_pos hcμ hε)).2 ?_
+      exact (mul_le_mul_of_nonneg_left hμ hLμ_nonneg).trans hLμμ_le
+    have hratio : Lμ / ε ≤ (CL / cμ) / ε ^ (2 : ℕ) := by
+      apply (div_le_iff₀ hε).2
+      have hscale : (CL / cμ) / ε ^ (2 : ℕ) * ε = CL / (cμ * ε) := by
+        field_simp [ne_of_gt hcμ, ne_of_gt hε]
+      rw [hscale]
+      exact hLμ_le
+    have hCLcμ : 0 ≤ CL / cμ := div_nonneg hCL hcμ.le
+    have hsqrt_split : Real.sqrt ((CL / cμ) / ε ^ (2 : ℕ)) = Real.sqrt (CL / cμ) / ε := by
+      rw [Real.sqrt_div hCLcμ, Real.sqrt_sq_eq_abs, abs_of_pos hε]
+    calc
+      (N : ℝ) ≤ CF * Real.sqrt (Lμ / ε) := hN
+      _ ≤ CF * Real.sqrt ((CL / cμ) / ε ^ (2 : ℕ)) :=
+        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hratio) hCF
+      _ = (CF * Real.sqrt (CL / cμ)) / ε := by
+        rw [hsqrt_split, mul_div_assoc]
+  · have hN_zero : (N : ℝ) ≤ 0 := by
+      simpa [Real.sqrt_eq_zero_of_nonpos (le_of_not_ge hLμε_nonneg)] using hN
+    have hrhs_nonneg : 0 ≤ (CF * Real.sqrt (CL / cμ)) / ε := by
+      exact div_nonneg (mul_nonneg hCF (Real.sqrt_nonneg _)) hε.le
+    exact le_trans hN_zero hrhs_nonneg
+
+
+/-- For nonnegative `a` and any real `b`, multiplying `√(a / b)` by `b` gives
+`√(a * b)`, with no sign restriction on the scale `b`. -/
+lemma sqrt_div_mul_eq_sqrt_mul {a b : ℝ} (ha : 0 ≤ a) :
+    Real.sqrt (a / b) * b = Real.sqrt (a * b) := by
+  -- Rewrite the quotient square root as a quotient of square roots.
+  calc
+    Real.sqrt (a / b) * b = (Real.sqrt a / Real.sqrt b) * b := by
+      rw [Real.sqrt_div ha b]
+    _ = Real.sqrt a * (b / Real.sqrt b) := by
+      ring
+    _ = Real.sqrt a * Real.sqrt b := by
+      rw [Real.div_sqrt]
+    _ = Real.sqrt (a * b) := by
+      rw [← Real.sqrt_mul ha b]
 
 /-- For nonnegative `x ≤ y`, the increment of the square root is at most the square root of the increment. -/
 lemma sqrt_sub_le_sqrt_sub {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :

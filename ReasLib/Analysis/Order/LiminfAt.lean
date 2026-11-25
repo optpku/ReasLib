@@ -3,12 +3,44 @@ module
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.MetricSpace.Basic
+import ReasLib.Topology.Filter.NetConvergence
 
 open Filter
 
-universe u
+universe u v
 
 variable {X : Type u}
+
+namespace ERealFunction
+
+/-- The limit inferior of an extended-real-valued function `f` at `x` is its filter limit
+inferior along the neighborhood filter `nhds x`. -/
+public noncomputable abbrev liminfAt [TopologicalSpace X] (f : X → EReal)
+    (x : X) : EReal :=
+  Filter.liminf f (nhds x)
+
+/-- The set of limit inferior values of `f` along nets converging to `x`, indexed by nonempty
+directed preorders. -/
+@[expose] public def netLiminfValuesAt [TopologicalSpace X] (f : X → EReal) (x : X) :
+    Set EReal :=
+  {r | ∃ (A : Type (max u v)) (_ : Preorder A) (_ : IsDirectedOrder A) (_ : Nonempty A)
+      (ξ : A → X), Tendsto ξ atTop (nhds x) ∧ liminf (f ∘ ξ) atTop = r}
+
+/-- In any topological space, the neighborhood limit inferior of an extended-real-valued
+function at `x` is the least limit inferior along nets converging to `x`. It is attained
+by a net whose pushed-forward tail filter is exactly `nhds x`. -/
+public theorem isLeast_netLiminfValuesAt [TopologicalSpace X] (f : X → EReal) (x : X) :
+    IsLeast (netLiminfValuesAt.{u, v} f x) (liminfAt f x) := by
+  constructor
+  · obtain ⟨A, hOrder, hDirected, hNonempty, ξ, hMap⟩ :=
+      Filter.exists_net_map_atTop_eq_nhds.{u, v} x
+    refine ⟨A, hOrder, hDirected, hNonempty, ξ, hMap.le, ?_⟩
+    rw [Filter.liminf_comp, hMap]
+  · intro r hr
+    obtain ⟨A, _, _, _, ξ, hξ, rfl⟩ := hr
+    exact hξ.liminf_le_liminf_comp
+
+end ERealFunction
 
 /-- The set of EReal limit inferior values obtained along sequences converging to `x`. -/
 public def sequentialLiminfValuesAt [TopologicalSpace X] (f : X → EReal) (x : X) :

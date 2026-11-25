@@ -3,6 +3,10 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import ReasLib.Data.Nat.ZeroDelay
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -146,4 +150,108 @@ theorem discounted_prefix_error_le {a b : ℕ → ℝ} {α : ℝ}
   exact (Finset.abs_sum_le_sum_abs _ _).trans
     ((Finset.sum_le_sum fun k _ ↦ hterm k).trans hsum)
 
+/-- For a discount in `[0, 1]`, the absolute discounted total of the difference of two real
+sequences that agree from index `L` is bounded by the sum of absolute errors before `L`. -/
+theorem discounted_tsum_prefix_error_le {a b : ℕ → ℝ} {α : ℝ}
+    (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (L : ℕ)
+    (htail : ∀ k, L ≤ k → a k = b k) :
+    |∑' k, α ^ (2 * k) * (a k - b k)| ≤
+      ∑ k ∈ Finset.range L, |a k - b k| := by
+  have heq : (∑' k, α ^ (2 * k) * (a k - b k)) =
+      ∑ k ∈ Finset.range L, α ^ (2 * k) * (a k - b k) := by
+    apply tsum_eq_sum
+    intro k hk
+    have hkL : L ≤ k := by simpa only [Finset.mem_range, not_lt] using hk
+    rw [htail k hkL, sub_self, mul_zero]
+  rw [heq]
+  exact Real.discounted_prefix_error_le hα0 hα1 L htail L
+
 end Real
+
+namespace ADMM.UnitCircle.Supply
+
+/-- Squared time discount, with the first actual graph point indexed by zero. -/
+def timeWeight (α : ℝ) (k : ℕ) : ℝ := α ^ (2 * k)
+
+/-- The squared time discount is nonnegative for every real discount. -/
+lemma timeWeight_nonneg (α : ℝ) (k : ℕ) : 0 ≤ timeWeight α k := by
+  rw [timeWeight, pow_mul]
+  exact pow_nonneg (sq_nonneg α) k
+
+/-- Shifting the time index by a lag contributes the squared discount at that lag. -/
+lemma timeWeight_add (α : ℝ) (k j : ℕ) :
+    timeWeight α (k + j) = timeWeight α j * timeWeight α k := by
+  rw [timeWeight, Nat.mul_add, pow_add, mul_comm]
+  rfl
+
+/-- Reindexing a zero-extended delay preserves summability and multiplies the
+weighted total by the squared lag discount. -/
+theorem weighted_zeroDelay {x : ℕ → ℝ} {α : ℝ}
+    (hx : Summable (fun k ↦ timeWeight α k * x k)) (j : ℕ) :
+    Summable (fun k ↦ timeWeight α k * zeroDelay x j k) ∧
+      (∑' k, timeWeight α k * zeroDelay x j k) =
+        timeWeight α j * ∑' k, timeWeight α k * x k := by
+  let f : ℕ → ℝ := fun k ↦ timeWeight α k * zeroDelay x j k
+  have htail : (fun k ↦ f (k + j)) =
+      fun k ↦ timeWeight α j * (timeWeight α k * x k) := by
+    funext k
+    simp only [f, zeroDelay_add, timeWeight_add]
+    ring
+  have htailSummable : Summable (fun k ↦ f (k + j)) := by
+    rw [htail]
+    exact hx.mul_left (timeWeight α j)
+  have hs : Summable f := (summable_nat_add_iff j).1 htailSummable
+  refine ⟨hs, ?_⟩
+  have hp : ∑ k ∈ Finset.range j, f k = 0 := by
+    apply Finset.sum_eq_zero
+    intro k hk
+    have hkj : ¬ j ≤ k := Nat.not_le.mpr (Finset.mem_range.mp hk)
+    simp only [f, zeroDelay, if_neg hkj, mul_zero]
+  have heq := hs.sum_add_tsum_nat_add j
+  rw [hp, zero_add, htail, tsum_mul_left] at heq
+  exact heq.symm
+
+/-- For a discount in `[0, 1]`, the absolute difference of two summable discounted supply totals
+is bounded by the sum of absolute supply errors before their common tail. -/
+theorem weighted_totals_prefix_error_le {a b : ℕ → ℝ} {α : ℝ}
+    (ha : Summable (fun k ↦ α ^ (2 * k) * a k))
+    (hb : Summable (fun k ↦ α ^ (2 * k) * b k))
+    (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (L : ℕ)
+    (htail : ∀ k, L ≤ k → a k = b k) :
+    |(∑' k, α ^ (2 * k) * a k) - (∑' k, α ^ (2 * k) * b k)| ≤
+      ∑ k ∈ Finset.range L, |a k - b k| := by
+  rw [← ha.tsum_sub hb]
+  simpa only [mul_sub] using Real.discounted_tsum_prefix_error_le hα0 hα1 L htail
+
+end ADMM.UnitCircle.Supply
+
+namespace ADMM.UnitCircle.Initialized
+
+/-- For a discount in `[0, 1]`, suppose the four discounted series are summable, the actual
+supply total is nonnegative, and the auxiliary supply total plus `ε` times the auxiliary
+residual total is nonpositive. With `ε ≥ 0`, the actual residual total scaled by `ε` is
+bounded by the sum of absolute supply prefix errors plus `ε` times the absolute error
+at residual index zero, when the residuals agree at every positive index. -/
+theorem residual_bound_of_prefix_corrections
+    {actualSupply auxSupply residual auxResidual : ℕ → ℝ} {α ε : ℝ}
+    (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hs : Summable (fun k ↦ α ^ (2 * k) * actualSupply k))
+    (hbs : Summable (fun k ↦ α ^ (2 * k) * auxSupply k))
+    (hr : Summable (fun k ↦ α ^ (2 * k) * residual k))
+    (hbr : Summable (fun k ↦ α ^ (2 * k) * auxResidual k))
+    (hε : 0 ≤ ε) (hSupply : 0 ≤ ∑' k, α ^ (2 * k) * actualSupply k)
+    (hAux : (∑' k, α ^ (2 * k) * auxSupply k) +
+      ε * (∑' k, α ^ (2 * k) * auxResidual k) ≤ 0)
+    (L : ℕ) (hSupplyTail : ∀ k, L ≤ k → auxSupply k = actualSupply k)
+    (hResidualTail : ∀ k, 1 ≤ k → auxResidual k = residual k) :
+    ε * (∑' k, α ^ (2 * k) * residual k) ≤
+      (∑ k ∈ Finset.range L, |auxSupply k - actualSupply k|) +
+        ε * |auxResidual 0 - residual 0| := by
+  have hS := Supply.weighted_totals_prefix_error_le hbs hs hα0 hα1 L hSupplyTail
+  have hR := Supply.weighted_totals_prefix_error_le hbr hr hα0 hα1 1 hResidualTail
+  simp only [Finset.sum_range_one] at hR
+  have hR' := mul_le_mul_of_nonneg_left (abs_le.mp hR).1 hε
+  have hS' := (abs_le.mp hS).1
+  linarith
+
+end ADMM.UnitCircle.Initialized

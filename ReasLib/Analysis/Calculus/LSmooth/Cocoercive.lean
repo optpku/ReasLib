@@ -4,6 +4,10 @@ public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.QuadraticUpperModel
 public import ReasLib.Analysis.InnerProductSpace.Cocoercive
 public import ReasLib.Analysis.InnerProductSpace.QuadraticUpperModel
+public import ReasLib.Data.Real.Positive
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Tactic.TFAE
+public import Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
@@ -11,7 +15,7 @@ section
 noncomputable section
 open Set InnerProductSpace
 
-/- For a differentiable convex function on the whole space, a convex quadratic shift
+/-- For a differentiable convex function on the whole space, a convex quadratic shift
 is equivalent to cocoercivity of its gradient. -/
 theorem convexOn_quadratic_sub_iff_gradient_cocoercive
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -71,7 +75,7 @@ theorem convexOn_quadratic_sub_iff_gradient_cocoercive
     intro x _ y _
     exact hsmooth.upper_bound convex_univ (mem_univ x) (mem_univ y)
 
-/- A convex function is smooth exactly when it is differentiable and its gradient is cocoercive.
+/-- A convex function is smooth exactly when it is differentiable and its gradient is cocoercive.
 Differentiability remains explicit because the canonical gradient otherwise defaults to zero. -/
 theorem is_l_smooth_on_univ_iff_gradient_cocoercive
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -91,3 +95,305 @@ theorem is_l_smooth_on_univ_iff_gradient_cocoercive
     apply is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
     exact ⟨fun x _ ↦ hd x,
       lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner hL (fun x _ y _ ↦ hco x y)⟩
+
+
+open scoped Gradient
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- A gradient quadratic lower bound controls the first-order objective gap by
+`1 / (2 * L)` times the squared difference of the gradients. -/
+def gradient_quadratic_lower_bound (f : E → ℝ) (L : NNReal) : Prop :=
+  ∀ x y : E,
+    f y ≥
+      f x + inner ℝ (∇ f x) (y - x) +
+        (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ)
+
+/-- A gradient quadratic lower-bound hypothesis may be applied directly to a pair of points. -/
+theorem gradient_quadratic_lower_bound.apply {f : E → ℝ} {L : NNReal}
+    (h : gradient_quadratic_lower_bound f L) (x y : E) :
+    f y ≥
+      f x + inner ℝ (∇ f x) (y - x) +
+        (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) :=
+  (by
+    simpa [gradient_quadratic_lower_bound] using h : ∀ x y : E,
+      f y ≥
+        f x + inner ℝ (∇ f x) (y - x) +
+          (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ)) x y
+
+/-- Unfolding `gradient_quadratic_lower_bound` gives exactly the displayed lower-bound
+inequality. -/
+@[simp] theorem gradient_quadratic_lower_bound_iff {f : E → ℝ} {L : NNReal} :
+    gradient_quadratic_lower_bound f L ↔
+      ∀ x y : E,
+        f y ≥
+          f x + inner ℝ (∇ f x) (y - x) +
+            (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) := by
+  simp [gradient_quadratic_lower_bound]
+
+/-- The gradient pairing with the displacement is bounded below by
+`1 / L` times the squared norm of the gradient difference. -/
+def gradient_cocoercive (f : E → ℝ) (L : NNReal) : Prop :=
+  ∀ x y : E,
+    inner ℝ (∇ f x - ∇ f y) (x - y) ≥
+      (1 / (L : ℝ)) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ)
+
+/-- A gradient cocoercivity hypothesis may be applied directly to a pair of points. -/
+theorem gradient_cocoercive.apply {f : E → ℝ} {L : NNReal}
+    (h : gradient_cocoercive f L) (x y : E) :
+    inner ℝ (∇ f x - ∇ f y) (x - y) ≥
+      (1 / (L : ℝ)) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) :=
+  (by
+    simpa [gradient_cocoercive] using h : ∀ x y : E,
+      inner ℝ (∇ f x - ∇ f y) (x - y) ≥
+        (1 / (L : ℝ)) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ)) x y
+
+/-- Unfolding `gradient_cocoercive` gives exactly the displayed cocoercivity inequality. -/
+@[simp] theorem gradient_cocoercive_iff {f : E → ℝ} {L : NNReal} :
+    gradient_cocoercive f L ↔
+      ∀ x y : E,
+        inner ℝ (∇ f x - ∇ f y) (x - y) ≥
+          (1 / (L : ℝ)) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) := by
+  simp [gradient_cocoercive]
+
+/-- For a convex differentiable function and positive `L`, a quadratic upper model
+implies the lower bound by squared gradient differences. -/
+lemma gradientQuadraticLowerBound_of_quadraticUpperModel
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    {L : NNReal} (hL : 0 < L) :
+    quadratic_upper_model f L → gradient_quadratic_lower_bound f L := by
+  intro hupper a b
+  let F := fun z : E ↦ f z - inner ℝ (∇ f a) z
+  let G := fun z : E ↦ ∇ f z - ∇ f a
+  have hmodel (z w : E) :
+      F w ≤ F z + inner ℝ (G z) (w - z) + ((L : ℝ) / 2) * ‖w - z‖ ^ 2 := by
+    have h := hupper.apply z w
+    rw [norm_sub_rev z w] at h
+    dsimp [F, G]
+    simp only [inner_sub_left, inner_sub_right] at h ⊢
+    linarith
+  have hmin : IsMinOn F univ a := by
+    intro z _
+    have h := hf_convex.firstOrder_of_hasFDerivAt (hf_diff a).hasGradientAt.hasFDerivAt
+      (mem_univ a) (mem_univ z)
+    simp only [toDual_apply_apply, inner_sub_right] at h
+    dsimp [F]
+    linarith
+  have hLreal : 0 < (L : ℝ) := by exact_mod_cast hL
+  have hgap := inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model hLreal hmodel hmin b
+  dsimp [F, G] at hgap
+  rw [norm_sub_rev (∇ f b) (∇ f a)] at hgap
+  rw [inner_sub_right]
+  linarith
+
+/-- Adding the two directional gradient quadratic lower bounds gives gradient cocoercivity. -/
+lemma gradientCocoercive_of_gradientQuadraticLowerBound
+    {f : E → ℝ} {L : NNReal} :
+    gradient_quadratic_lower_bound f L → gradient_cocoercive f L := by
+  intro hquad x y
+  -- Add the lower bounds at `(x, y)` and `(y, x)` after normalizing the symmetric terms.
+  have hxy := gradient_quadratic_lower_bound.apply hquad x y
+  have hyx :
+      f x ≥
+        f y + inner ℝ (∇ f y) (x - y) +
+          (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) := by
+    simpa [norm_sub_rev] using gradient_quadratic_lower_bound.apply hquad y x
+  have hlinear :
+      inner ℝ (∇ f x) (y - x) + inner ℝ (∇ f y) (x - y) =
+        -inner ℝ (∇ f x - ∇ f y) (x - y) := by
+    calc
+      inner ℝ (∇ f x) (y - x) + inner ℝ (∇ f y) (x - y)
+          = -inner ℝ (∇ f x) (x - y) + inner ℝ (∇ f y) (x - y) := by
+              rw [show y - x = -(x - y) by abel_nf, inner_neg_right]
+      _ = -(inner ℝ (∇ f x) (x - y) - inner ℝ (∇ f y) (x - y)) := by
+            ring
+      _ = -inner ℝ (∇ f x - ∇ f y) (x - y) := by
+            rw [← inner_sub_left]
+  let a : ℝ := (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ)
+  have hxy' : 0 ≤ f y - f x - inner ℝ (∇ f x) (y - x) - a := by
+    dsimp [a]
+    linarith
+  have hyx' : 0 ≤ f x - f y - inner ℝ (∇ f y) (x - y) - a := by
+    dsimp [a]
+    linarith
+  have hsum :
+      inner ℝ (∇ f x) (y - x) + inner ℝ (∇ f y) (x - y) +
+        (1 / (L : ℝ)) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) ≤ 0 := by
+    have hsum0 := add_nonneg hxy' hyx'
+    dsimp [a] at hsum0
+    ring_nf at hsum0
+    have hsum' :
+        inner ℝ (∇ f x) (y - x) + inner ℝ (∇ f y) (x - y) +
+          ((L : ℝ)⁻¹) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) ≤ 0 := by
+      linarith
+    simpa [one_div] using hsum'
+  rw [hlinear] at hsum
+  nlinarith
+
+/-- For a differentiable function and positive `L`, gradient cocoercivity implies
+global `L`-smoothness through the gradient Lipschitz estimate. -/
+lemma lSmooth_of_gradientCocoercive
+    {f : E → ℝ} (hf_diff : Differentiable ℝ f)
+    {L : NNReal} (hL : 0 < L) :
+    gradient_cocoercive f L → is_l_smooth_on f Set.univ L := by
+  intro hcoco
+  exact is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
+    ⟨fun x _ ↦ hf_diff x,
+      lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner hL (fun x _ y _ ↦ hcoco.apply x y)⟩
+
+/-- For a convex differentiable function and positive `L`, global `L`-smoothness,
+a quadratic upper model, a gradient quadratic lower bound, `1 / L`-cocoercivity of the
+gradient, and a quadratic Jensen lower bound are equivalent. Differentiability
+ensures that the gradient agrees everywhere with the derivative. -/
+theorem convex_l_smooth_tfae
+    [FiniteDimensional ℝ E]
+    (f : E → ℝ) (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    (L : NNReal) (hL : 0 < L) :
+    List.TFAE
+      [is_l_smooth_on f Set.univ L,
+        quadratic_upper_model f L,
+        gradient_quadratic_lower_bound f L,
+        gradient_cocoercive f L,
+        convex_combination_quadratic_lower_bound f L] := by
+  tfae_have 1 → 2 := by
+    intro hsmooth
+    exact is_l_smooth_on_univ_descent_lemma hsmooth
+  tfae_have 2 → 3 := by
+    intro hupper
+    exact gradientQuadraticLowerBound_of_quadraticUpperModel hf_convex hf_diff hL hupper
+  tfae_have 3 → 4 := by
+    intro hquad
+    exact gradientCocoercive_of_gradientQuadraticLowerBound hquad
+  tfae_have 4 → 1 := by
+    intro hcoco
+    exact lSmooth_of_gradientCocoercive hf_diff hL hcoco
+  tfae_have 2 → 5 := by
+    intro hupper
+    exact convexCombinationLowerBound_of_quadraticUpperModel hupper
+  tfae_have 5 → 2 := by
+    intro hcombo
+    exact quadraticUpperModel_of_convexCombinationLowerBound hf_diff hcombo
+  tfae_finish
+
+/-- For a convex differentiable function, global `L`-smoothness is
+equivalent to the quadratic upper model. -/
+theorem convex_l_smooth_iff_quadratic_upper_model
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    {L : NNReal} :
+    is_l_smooth_on f Set.univ L ↔ quadratic_upper_model f L := by
+  by_cases hL : 0 < L
+  · exact
+      List.TFAE.out
+        (convex_l_smooth_tfae
+          f hf_convex hf_diff L hL)
+        0 1
+        (by rfl)
+        (by rfl)
+  · have hL0 : L = 0 := le_antisymm (not_lt.mp hL) (by positivity)
+    subst hL0
+    constructor
+    · intro hf_smooth x y
+      simpa using is_l_smooth_on_univ_descent_lemma hf_smooth x y
+    · intro hupper
+      have hsupport : ∀ x y : E, f y ≥ f x + inner ℝ (∇ f x) (y - x) := by
+        intro x y
+        simpa only [toDual_apply_apply] using
+          hf_convex.firstOrder_of_hasFDerivAt (hf_diff x).hasGradientAt.hasFDerivAt
+            (mem_univ x) (mem_univ y)
+      have haffine : ∀ x y : E, f y = f x + inner ℝ (∇ f x) (y - x) := by
+        intro x y
+        refine le_antisymm ?_ (hsupport x y)
+        simpa using quadratic_upper_model.apply hupper x y
+      have hgrad_eq : ∀ x y : E, ∇ f x = ∇ f y := by
+        intro x y
+        apply (InnerProductSpace.toDualMap ℝ E).injective
+        ext v
+        have hxv : f (x + v) = f x + inner ℝ (∇ f x) v := by
+          simpa using haffine x (x + v)
+        have hyx : f x = f y + inner ℝ (∇ f y) (x - y) := haffine y x
+        have hyv :
+            f (x + v) = f y + inner ℝ (∇ f y) (x - y) + inner ℝ (∇ f y) v := by
+          simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, inner_add_right] using
+            haffine y (x + v)
+        have hinner : inner ℝ (∇ f x) v = inner ℝ (∇ f y) v := by
+          linarith
+        simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hinner
+      rw [is_l_smooth_on_iff]
+      refine ⟨fun x _ ↦ hf_diff x, ?_⟩
+      intro x _ y _
+      have hderiv_eq : fderiv ℝ f x = fderiv ℝ f y := by
+        rw [(hf_diff x).hasGradientAt.hasFDerivAt.fderiv,
+          (hf_diff y).hasGradientAt.hasFDerivAt.fderiv, hgrad_eq x y]
+      simp [hderiv_eq]
+
+/-- For a convex differentiable function and positive `L`, global `L`-smoothness is
+equivalent to the gradient quadratic lower bound. -/
+theorem convex_l_smooth_iff_gradient_quadratic_lower_bound
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    {L : NNReal} (hL : 0 < L) :
+    is_l_smooth_on f Set.univ L ↔ gradient_quadratic_lower_bound f L := by
+  exact
+    List.TFAE.out
+      (convex_l_smooth_tfae
+        f hf_convex hf_diff L hL)
+      0 2
+      (by rfl)
+      (by rfl)
+
+/-- For a convex differentiable function and positive `L`, global `L`-smoothness is
+equivalent to gradient cocoercivity with constant `1 / L`. -/
+theorem convex_l_smooth_iff_gradient_cocoercive
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    {L : NNReal} (hL : 0 < L) :
+    is_l_smooth_on f Set.univ L ↔ gradient_cocoercive f L := by
+  rw [is_l_smooth_on_univ_iff_gradient_cocoercive hf_convex hL]
+  exact ⟨fun h ↦ h.2, fun h ↦ ⟨hf_diff, h⟩⟩
+
+/-- For a convex differentiable function and positive `L`, global `L`-smoothness is
+equivalent to the convex-combination quadratic lower bound. -/
+theorem convex_l_smooth_iff_convex_combination_quadratic_lower_bound
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
+    {L : NNReal} (hL : 0 < L) :
+    is_l_smooth_on f Set.univ L ↔ convex_combination_quadratic_lower_bound f L := by
+  exact
+    List.TFAE.out
+      (convex_l_smooth_tfae
+        f hf_convex hf_diff L hL)
+      0 4
+      (by rfl)
+      (by rfl)
+
+/-- A convex globally `L`-smooth function with positive `L` has a
+`1 / L`-cocoercive gradient. Global smoothness supplies differentiability. -/
+theorem gradient_cocoercive_of_convex_l_smooth
+    [FiniteDimensional ℝ E]
+    {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f) {L : NNReal}
+    (hf_smooth : is_l_smooth_on f Set.univ L) (hL : 0 < L) :
+    gradient_cocoercive f L := by
+  exact ((is_l_smooth_on_univ_iff_gradient_cocoercive hf_convex hL).mp hf_smooth).2
+
+end
+end
+
+section
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+
+/-- On a proper real inner-product space, a convex globally `L`-smooth function has a
+`1 / L`-cocoercive gradient for every strictly positive real `L`. -/
+theorem gradient_cocoercive_of_convex_l_smooth_posReal
+    (L : PosReal) {f : E → ℝ} (hf_convex : ConvexOn ℝ Set.univ f)
+    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L)) :
+    gradient_cocoercive f (PosReal.toNNReal L) := by
+  have hL : 0 < PosReal.toNNReal L := NNReal.coe_pos.mp (by
+    simpa only [PosReal.coe_toNNReal] using PosReal.coe_pos L)
+  exact ((is_l_smooth_on_univ_iff_gradient_cocoercive hf_convex hL).mp hf_smooth).2
+
+end

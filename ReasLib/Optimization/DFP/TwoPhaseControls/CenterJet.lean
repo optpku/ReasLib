@@ -11,6 +11,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterSmoothness
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.Closure
+public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.HalfRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 
 public section
@@ -198,88 +199,6 @@ theorem slowFullHighRemainder (p h : ℝ → ℝ)
       (fun ε : ℝ ↦ ε ^ 9) := by
   exact slowFullHighRemainderViaStability p h hp hh
 
-/-- Along a path agreeing with the slow graph through order five, the low
-coordinate of the normalized first-leg center displacement equals
-`2 * ε ^ 3` up to `o(ε ^ 3)`. -/
-theorem slowHalfLowRemainder (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦
-      (observableMap (ε, p ε, h ε)).halfCenterDisplacement 0 - 2 * ε ^ 3) =o[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 3) := by
-  obtain ⟨hpTendsto, hhTendsto⟩ := slowGraphParameters_tendsto p h hp hh
-  have hcoordinates :=
-    halfCenterDisplacement_coordinates_eventuallyEq p h hpTendsto hhTendsto
-  let c : ℝ → ℝ := fun ε ↦
-    2 * (p ε + 1) / (3 * (1 + 2 * ε ^ 3 + ε ^ 4))
-  have hcTendsto : Tendsto c (𝓝 0) (𝓝 2) := by
-    simpa only [c] using halfCenterCoefficient_tendsto p hpTendsto
-  have htwoTendsto : Tendsto (fun _ : ℝ ↦ (2 : ℝ)) (𝓝 0) (𝓝 2) :=
-    tendsto_const_nhds
-  have hcSub : (fun ε ↦ c ε - 2) =o[𝓝 0] (fun _ : ℝ ↦ (1 : ℝ)) := by
-    apply (Asymptotics.isLittleO_one_iff ℝ).mpr
-    simpa only [sub_self] using hcTendsto.sub htwoTendsto
-  have hproduct := hcSub.mul_isBigO
-    (Asymptotics.isBigO_refl (fun ε : ℝ ↦ ε ^ 3) (𝓝 0))
-  have hmodel : (fun ε ↦ (c ε - 2) * ε ^ 3) =o[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 3) := by
-    simpa only [one_mul] using hproduct
-  have hremainderEq :
-      (fun ε ↦ (c ε - 2) * ε ^ 3) =ᶠ[𝓝 0]
-        (fun ε ↦
-          (observableMap (ε, p ε, h ε)).halfCenterDisplacement 0 - 2 * ε ^ 3) := by
-    filter_upwards [hcoordinates] with ε hε
-    have hcoordinate := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hε
-    simp only [Matrix.cons_val_zero] at hcoordinate
-    rw [hcoordinate]
-    dsimp only [c]
-    ring
-  exact hmodel.congr' hremainderEq Filter.EventuallyEq.rfl
-
-/-- Along a path agreeing with the slow graph through order five, the high
-coordinate of the normalized first-leg center displacement equals
-`2 * ε ^ 5` up to `o(ε ^ 5)`. -/
-theorem slowHalfHighRemainder (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦
-      (observableMap (ε, p ε, h ε)).halfCenterDisplacement 1 - 2 * ε ^ 5) =o[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5) := by
-  obtain ⟨hpTendsto, hhTendsto⟩ := slowGraphParameters_tendsto p h hp hh
-  have hcoordinates :=
-    halfCenterDisplacement_coordinates_eventuallyEq p h hpTendsto hhTendsto
-  let c : ℝ → ℝ := fun ε ↦
-    2 * (p ε + 1) / (3 * (1 + 2 * ε ^ 3 + ε ^ 4))
-  have hcTendsto : Tendsto c (𝓝 0) (𝓝 2) := by
-    simpa only [c] using halfCenterCoefficient_tendsto p hpTendsto
-  have htwoTendsto : Tendsto (fun _ : ℝ ↦ (2 : ℝ)) (𝓝 0) (𝓝 2) :=
-    tendsto_const_nhds
-  have hcSub : (fun ε ↦ c ε - 2) =o[𝓝 0] (fun _ : ℝ ↦ (1 : ℝ)) := by
-    apply (Asymptotics.isLittleO_one_iff ℝ).mpr
-    simpa only [sub_self] using hcTendsto.sub htwoTendsto
-  have hproduct := hcSub.mul_isBigO
-    (Asymptotics.isBigO_refl (fun ε : ℝ ↦ ε ^ 5) (𝓝 0))
-  have hmodel : (fun ε ↦ (c ε - 2) * ε ^ 5) =o[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [one_mul] using hproduct
-  have hremainderEq :
-      (fun ε ↦ (c ε - 2) * ε ^ 5) =ᶠ[𝓝 0]
-        (fun ε ↦
-          (observableMap (ε, p ε, h ε)).halfCenterDisplacement 1 - 2 * ε ^ 5) := by
-    filter_upwards [hcoordinates] with ε hε
-    have hcoordinate := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1) hε
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at hcoordinate
-    rw [hcoordinate]
-    dsimp only [c]
-    ring
-  exact hmodel.congr' hremainderEq Filter.EventuallyEq.rfl
-
 /-- Along any path agreeing with the slow graph through order five, the
 normalized first-leg center displacement is `O(ε ^ 3)`. -/
 theorem slowHalfBound (p h : ℝ → ℝ)
@@ -400,67 +319,5 @@ theorem slowFullHigh :
     fun_prop
   apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ hactual hpolynomial
   simpa only [zero_add, p₀, h₀, slowGraphJetPath_apply, Nat.reduceAdd] using hremainder
-
-/-- The low coordinate of the normalized first-leg center displacement along
-the polynomial slow graph has the order-three jet `2 * ε ^ 3`. -/
-theorem slowHalfLow :
-      FiniteTaylorJet.ofFunction ℝ 3
-        (fun ε : ℝ ↦
-          (observableMap (slowGraphJetPath ε)).halfCenterDisplacement 0) 0 =
-      FiniteTaylorJet.ofFunction ℝ 3 (fun ε : ℝ ↦ 2 * ε ^ 3) 0 := by
-  let p₀ : ℝ → ℝ := fun ε ↦
-    2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h₀ : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  have hzero : (fun _ : ℝ ↦ (0 : ℝ)) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) :=
-    Asymptotics.isBigO_zero (fun ε : ℝ ↦ ε ^ 5) (𝓝 0)
-  have hpZero : (fun ε ↦
-      p₀ ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [p₀, sub_self] using hzero
-  have hhZero : (fun ε ↦ h₀ ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [h₀, sub_self] using hzero
-  have hremainder := slowHalfLowRemainder p₀ h₀ hpZero hhZero
-  have houter := CenterCancellation.halfCenterDisplacement_contDiffAt 3 0
-  rw [← slowGraphJetPath_zero] at houter
-  have hactual : ContDiffAt ℝ 3
-      (fun ε : ℝ ↦
-        (observableMap (slowGraphJetPath ε)).halfCenterDisplacement 0) 0 := by
-    exact houter.comp 0 (slowGraphJetPath_contDiffAt 3)
-  have hpolynomial : ContDiffAt ℝ 3 (fun ε : ℝ ↦ 2 * ε ^ 3) 0 := by
-    fun_prop
-  apply FiniteTaylorJet.ofFunction_eq_of_sub_isLittleO hactual hpolynomial
-  simpa only [zero_add, p₀, h₀, slowGraphJetPath_apply] using hremainder
-
-/-- The high coordinate of the normalized first-leg center displacement along
-the polynomial slow graph has the order-five jet `2 * ε ^ 5`. -/
-theorem slowHalfHigh :
-      FiniteTaylorJet.ofFunction ℝ 5
-        (fun ε : ℝ ↦
-          (observableMap (slowGraphJetPath ε)).halfCenterDisplacement 1) 0 =
-      FiniteTaylorJet.ofFunction ℝ 5 (fun ε : ℝ ↦ 2 * ε ^ 5) 0 := by
-  let p₀ : ℝ → ℝ := fun ε ↦
-    2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h₀ : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  have hzero : (fun _ : ℝ ↦ (0 : ℝ)) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) :=
-    Asymptotics.isBigO_zero (fun ε : ℝ ↦ ε ^ 5) (𝓝 0)
-  have hpZero : (fun ε ↦
-      p₀ ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [p₀, sub_self] using hzero
-  have hhZero : (fun ε ↦ h₀ ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [h₀, sub_self] using hzero
-  have hremainder := slowHalfHighRemainder p₀ h₀ hpZero hhZero
-  have houter := CenterCancellation.halfCenterDisplacement_contDiffAt 5 1
-  rw [← slowGraphJetPath_zero] at houter
-  have hactual : ContDiffAt ℝ 5
-      (fun ε : ℝ ↦
-        (observableMap (slowGraphJetPath ε)).halfCenterDisplacement 1) 0 := by
-    exact houter.comp 0 (slowGraphJetPath_contDiffAt 5)
-  have hpolynomial : ContDiffAt ℝ 5 (fun ε : ℝ ↦ 2 * ε ^ 5) 0 := by
-    fun_prop
-  apply FiniteTaylorJet.ofFunction_eq_of_sub_isLittleO hactual hpolynomial
-  simpa only [zero_add, p₀, h₀, slowGraphJetPath_apply] using hremainder
 
 end DFP.TwoLeg.CenterJet

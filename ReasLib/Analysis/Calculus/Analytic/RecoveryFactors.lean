@@ -23,7 +23,7 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The quotient package used by a two-factor radius/shape recovery map. -/
-def recoveryFactors (S G : E → ℝ × ℝ) (x : E) : ℝ × ℝ × ℝ :=
+@[expose] def recoveryFactors (S G : E → ℝ × ℝ) (x : E) : ℝ × ℝ × ℝ :=
   ((S x).1 * (G x).1 / ((S x).2 * (G x).2),
     (S x).2 * (G x).2 ^ 2 / ((S x).1 * (G x).1 ^ 2),
     (S x).2)

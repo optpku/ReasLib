@@ -8,8 +8,6 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
-public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
-import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 
 public section
 

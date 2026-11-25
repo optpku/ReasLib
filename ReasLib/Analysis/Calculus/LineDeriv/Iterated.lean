@@ -1,0 +1,109 @@
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import ReasLib.Analysis.Calculus.IteratedDeriv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.NormNum
+
+/-!
+# Directional slices and iterated line derivatives
+
+A directional slice restricts a real-valued function to an affine line. Its higher directional
+derivatives are the iterated derivatives of that restriction at zero.
+-/
+
+public section
+
+noncomputable section
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The directional slice of `f` at `x` along `u` is the univariate function
+`t ↦ f (x + t • u)`, from which the first, second, and third directional derivatives at `x` in
+the direction `u` are taken at `t = 0`. -/
+@[expose] def directionalSlice (f : E → ℝ) (x u : E) : ℝ → ℝ :=
+  fun t ↦ f (x + t • u)
+
+/-- The directional slice at parameter `t` evaluates `f` at `x + t • u`. -/
+@[simp] theorem directionalSlice_apply (f : E → ℝ) (x u : E) (t : ℝ) :
+    directionalSlice f x u t = f (x + t • u) := rfl
+
+/-- The first directional derivative at `x` along `u` is the derivative at
+`0` of the directional slice `φ(x; ·)`. -/
+@[simp] theorem lineDeriv_eq_deriv_directionalSlice (f : E → ℝ) (x u : E) :
+    lineDeriv ℝ f x u = deriv (directionalSlice f x u) 0 := rfl
+
+/-- The second directional derivative is the second iterated derivative at `0` of the directional
+slice. -/
+@[expose] def secondDirectionalDerivative (f : E → ℝ) (x u : E) : ℝ :=
+  iteratedDeriv 2 (directionalSlice f x u) 0
+
+/-- The third directional derivative is the third iterated derivative at `0` of the directional
+slice. -/
+@[expose] def thirdDirectionalDerivative (f : E → ℝ) (x u : E) : ℝ :=
+  iteratedDeriv 3 (directionalSlice f x u) 0
+
+/-- The third directional derivative is odd in the direction argument. -/
+@[simp] theorem thirdDirectionalDerivative_neg (f : E → ℝ) (x u : E) :
+    thirdDirectionalDerivative f x (-u) = -thirdDirectionalDerivative f x u := by
+  rw [thirdDirectionalDerivative]
+  have hs : directionalSlice f x (-u) = fun t ↦ directionalSlice f x u (-t) := by
+    funext t
+    simp [directionalSlice]
+  rw [hs]
+  calc
+    iteratedDeriv 3 (fun t ↦ directionalSlice f x u (-t)) 0
+      = (-1 : ℝ) ^ (3 : ℕ) * iteratedDeriv 3 (directionalSlice f x u) 0 := by
+          simpa [smul_eq_mul] using
+            (iteratedDeriv_comp_neg 3 (directionalSlice f x u) 0)
+    _ = -thirdDirectionalDerivative f x u := by
+      norm_num [thirdDirectionalDerivative]
+
+/-- Affine lines in a real normed space differentiate to their
+direction vector. -/
+private theorem affineLineHasDerivAt
+    (x u : E) (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ x + s • u) u t := by
+  -- Differentiate scalar multiplication first and then translate by the base point.
+  simpa [one_smul] using ((hasDerivAt_id t).smul_const u).const_add x
+
+/-- Affine lines have vanishing second iterated derivative. -/
+private theorem affineLineIteratedDerivTwo
+    (x u : E) :
+    iteratedDeriv 2 (fun s : ℝ ↦ x + s • u) = fun _ : ℝ ↦ (0 : E) := by
+  -- Differentiate the affine line once to a constant, then differentiate that constant again.
+  funext t
+  rw [iteratedDeriv_succ, iteratedDeriv_one]
+  have hderiv : deriv (fun s : ℝ ↦ x + s • u) = fun _ : ℝ ↦ u := by
+    funext s
+    exact (affineLineHasDerivAt x u s).deriv
+  rw [hderiv, deriv_const]
+
+/-- Affine lines have vanishing third iterated derivative. -/
+private theorem affineLineIteratedDerivThree
+    (x u : E) :
+    iteratedDeriv 3 (fun s : ℝ ↦ x + s • u) = fun _ : ℝ ↦ (0 : E) := by
+  -- Once the second iterated derivative is zero, one more derivative stays zero.
+  funext t
+  rw [iteratedDeriv_succ, affineLineIteratedDerivTwo, deriv_const]
+
+/-- For a `C³` function, the third directional derivative is the third Fréchet derivative of `f`
+evaluated on the triple `(u, u, u)`. -/
+theorem thirdDirectionalDerivative_eq_iteratedFDeriv
+    {f : E → ℝ} {x u : E} (hf : ContDiffAt ℝ 3 f x) :
+    thirdDirectionalDerivative f x u = iteratedFDeriv ℝ 3 f x (fun _ ↦ u) := by
+  have hf₀ : ContDiffAt ℝ (3 : ℕ) f (x + (0 : ℝ) • u) := by
+    simpa only [Nat.cast_ofNat, zero_smul, add_zero] using hf
+  unfold thirdDirectionalDerivative directionalSlice
+  simpa only [zero_smul, add_zero] using
+    (ReasLib.iteratedDeriv_comp_add_smul (n := 3) (t := 0) hf₀)
+
+/-- On an open domain where `f` is `C³`, the third directional
+derivative at `x ∈ dom` is the third Fréchet derivative evaluated on `(u, u, u)`. -/
+theorem thirdDirectionalDerivative_eq_iteratedFDeriv_of_mem
+    {dom : Set E} {f : E → ℝ} (hdom_open : IsOpen dom) (hcont : ContDiffOn ℝ 3 f dom)
+    {x u : E} (hx : x ∈ dom) :
+    thirdDirectionalDerivative f x u = iteratedFDeriv ℝ 3 f x (fun _ ↦ u) := by
+  exact thirdDirectionalDerivative_eq_iteratedFDeriv (hcont.contDiffAt (hdom_open.mem_nhds hx))

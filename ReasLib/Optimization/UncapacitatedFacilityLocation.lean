@@ -9,6 +9,32 @@ open scoped BigOperators
 
 public section
 
+namespace SimplePlantLocation
+
+/-- The assignment-first binary feasible set for simple plant location. Each customer is
+assigned once, and each assignment is bounded by the corresponding opening variable. -/
+@[expose] def feasibleSet (m n : ℕ) :
+    Set ((Fin m → Fin n → ℝ) × (Fin n → ℝ)) :=
+  { p |
+      (∀ i, ∑ j, p.1 i j = 1) ∧
+      (∀ i j, p.1 i j ≤ p.2 j) ∧
+      (∀ i j, p.1 i j = 0 ∨ p.1 i j = 1) ∧
+      (∀ j, p.2 j = 0 ∨ p.2 j = 1) }
+
+/-- Membership in the simple plant location feasible set is equivalent to unit row sums,
+individual assignment-to-opening bounds, and binary assignment and opening variables. -/
+theorem mem_feasibleSet_iff
+    {m n : ℕ} {p : (Fin m → Fin n → ℝ) × (Fin n → ℝ)} :
+    p ∈ feasibleSet m n ↔
+      (∀ i, ∑ j, p.1 i j = 1) ∧
+      (∀ i j, p.1 i j ≤ p.2 j) ∧
+      (∀ i j, p.1 i j = 0 ∨ p.1 i j = 1) ∧
+      (∀ j, p.2 j = 0 ∨ p.2 j = 1) := by
+  -- This is just the definition of membership in the feasible set.
+  rfl
+
+end SimplePlantLocation
+
 namespace UncapacitatedFacilityLocation
 
 /-- A disaggregated uncapacitated facility location instance with customer demands, facility
@@ -37,13 +63,10 @@ def ofData {m n : ℕ} (demand : Fin m → ℝ) (fixedCost : Fin n → ℝ)
 /-- The feasible opening vectors and assignment matrices `(x, y)` of `P`: every customer is
 assigned exactly once, assignments are linked to opened facilities, and both `x` and `y` are
 binary. -/
-def feasibleSet {m n : ℕ} (P : Disaggregated m n) :
+@[expose] def feasibleSet {m n : ℕ} (P : Disaggregated m n) :
     Set ((Fin n → ℝ) × Matrix (Fin m) (Fin n) ℝ) :=
   let _ := P
-  { xy | (∀ i : Fin m, ∑ j : Fin n, xy.2 i j = 1) ∧
-      (∀ i : Fin m, ∀ j : Fin n, xy.2 i j ≤ xy.1 j) ∧
-      (∀ i : Fin m, ∀ j : Fin n, xy.2 i j = 0 ∨ xy.2 i j = 1) ∧
-      (∀ j : Fin n, xy.1 j = 0 ∨ xy.1 j = 1) }
+  Prod.swap ⁻¹' SimplePlantLocation.feasibleSet m n
 
 /-- Membership in `P.feasibleSet` is exactly the conjunction of the displayed assignment,
 linking, and binary constraints. -/

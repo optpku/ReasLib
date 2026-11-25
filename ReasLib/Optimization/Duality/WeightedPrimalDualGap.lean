@@ -2,9 +2,12 @@ module
 
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import ReasLib.Optimization.Duality.Fenchel
 public import ReasLib.Optimization.Duality.PrimalDualGap
+public import ReasLib.Optimization.EstimatingCertificate
 
 noncomputable section
 
@@ -339,5 +342,102 @@ public theorem weighted_gap_tendsto_zero_of_certificate_bound
 end IntervalConsequences
 
 end GapFunctionCertificateBound
+
+section WeightedLogarithmicGap
+
+variable {E : Type u} {E₁ : Type v}
+variable [AddCommGroup E] [Module ℝ E] [AddCommGroup E₁] [Module ℝ E₁]
+variable {P : Set E} {Ω : Set E₁}
+variable (ψ : P → {r : ℝ // 0 < r}) (u : P → E₁) (ψStar : Ω → {r : ℝ // 0 < r})
+variable {k : ℕ} (x : Fin (k + 1) → P)
+
+/-- Suppose the arithmetic mean of the primal iterates lies in `P` and the center of
+mass of their dual points with inverse-`ψ` weights lies in `Ω`. If the logarithm of
+the ratio of the positive dual objective value to the positive primal objective value
+at these averages is at most `ellStar / Sk`, the primal value is at least the dual
+value multiplied by `Real.exp (-ellStar / Sk)`. -/
+public theorem primal_value_ge_of_weighted_log_gap
+    (hbarx_mem : Finset.univ.centroid ℝ (fun i ↦ (x i : E)) ∈ P)
+    (hbarU_mem :
+      Finset.univ.centerMass (fun i ↦ (ψ (x i) : ℝ)⁻¹) (fun i ↦ u (x i)) ∈ Ω)
+    {Sk ellStar : ℝ}
+    (hloggap :
+      ellStar / Sk ≥
+        Real.log
+          ((ψStar ⟨Finset.univ.centerMass (fun i ↦ (ψ (x i) : ℝ)⁻¹) (fun i ↦ u (x i)),
+              hbarU_mem⟩ : ℝ) /
+            (ψ ⟨Finset.univ.centroid ℝ (fun i ↦ (x i : E)), hbarx_mem⟩ : ℝ))) :
+    (ψ ⟨Finset.univ.centroid ℝ (fun i ↦ (x i : E)), hbarx_mem⟩ : ℝ) ≥
+      (ψStar ⟨Finset.univ.centerMass (fun i ↦ (ψ (x i) : ℝ)⁻¹) (fun i ↦ u (x i)),
+        hbarU_mem⟩ : ℝ) * Real.exp (-ellStar / Sk) := by
+  let dual := ψStar
+    ⟨Finset.univ.centerMass (fun i ↦ (ψ (x i) : ℝ)⁻¹) (fun i ↦ u (x i)), hbarU_mem⟩
+  let primal := ψ ⟨Finset.univ.centroid ℝ (fun i ↦ (x i : E)), hbarx_mem⟩
+  let a : ℝ := dual
+  let b : ℝ := primal
+  have ha : 0 < a := dual.2
+  have hb : 0 < b := primal.2
+  have hratio : a / b ≤ Real.exp (ellStar / Sk) :=
+    (Real.log_le_iff_le_exp (div_pos ha hb)).1 hloggap
+  have hmul : a ≤ Real.exp (ellStar / Sk) * b :=
+    (div_le_iff₀ hb).1 hratio
+  have hexp : 0 < Real.exp (ellStar / Sk) := Real.exp_pos _
+  have hdiv : a / Real.exp (ellStar / Sk) ≤ b :=
+    (div_le_iff₀ hexp).2 (by simpa only [mul_comm] using hmul)
+  rw [neg_div, Real.exp_neg]
+  simpa only [div_eq_mul_inv] using hdiv
+
+end WeightedLogarithmicGap
+
+section AveragedFenchelGap
+
+variable {E : Type u} {F : Type v}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+/-- Form the averaged dual point from the first `t` images `u (xSeq k)` with weights
+`a (k + 1)`. If the normalized linear estimating certificate is below the Fenchel dual value
+there and the stage-`t` primal value minus that certificate is at most `Cv_t / shiftedWeightSum a t`,
+then the primal–dual gap lies in the closed interval from zero to that normalized budget. -/
+public theorem averaged_fenchel_gap_mem_Icc
+    (Q : Set E) (f : E → ℝ) (gradF : E → E) (ψ : Q → ℝ)
+    (barF : E → EReal) (phi : F → EReal) (u : E → F)
+    (xSeq : ℕ → Q) (a : ℕ → ℝ) (t : ℕ) (Cv_t : ℝ)
+    (hhatℓt :
+      let νt := (Finset.range t).centerMass (fun k ↦ a (k + 1)) (fun k ↦ u (xSeq k : E))
+      (linearEstimatingAccuracyCertificate Q a f gradF ψ xSeq t : EReal) ≤
+        fenchel_composite_dual_objective barF phi u (innerₗ F νt))
+    (hcertificate :
+      barF (xSeq t : E) + phi (u (xSeq t : E)) -
+          (linearEstimatingAccuracyCertificate Q a f gradF ψ xSeq t : EReal) ≤
+        ((Cv_t / shiftedWeightSum a t : ℝ) : EReal)) :
+    let νt := (Finset.range t).centerMass (fun k ↦ a (k + 1)) (fun k ↦ u (xSeq k : E))
+    barF (xSeq t : E) + phi (u (xSeq t : E)) -
+        fenchel_composite_dual_objective barF phi u (innerₗ F νt) ∈
+      Set.Icc 0 ((Cv_t / shiftedWeightSum a t : ℝ) : EReal) := by
+  let νt := (Finset.range t).centerMass (fun k ↦ a (k + 1)) (fun k ↦ u (xSeq k : E))
+  let dual := fenchel_composite_dual_objective barF phi u (innerₗ F νt)
+  let primal := barF (xSeq t : E) + phi (u (xSeq t : E))
+  have hcert_le_dual :
+      (linearEstimatingAccuracyCertificate Q a f gradF ψ xSeq t : EReal) ≤ dual := hhatℓt
+  have hweak : dual ≤ primal :=
+    fenchel_composite_dual_objective_le_primal barF phi u (innerₗ F νt) (xSeq t : E)
+  have hprimal_ne_bot : primal ≠ ⊥ := by
+    intro hprimal_bot
+    have hcert_bot :
+        (linearEstimatingAccuracyCertificate Q a f gradF ψ xSeq t : EReal) ≤ ⊥ :=
+      hprimal_bot ▸ hcert_le_dual.trans hweak
+    simp at hcert_bot
+  have hdual_ne_top : dual ≠ ⊤ := by
+    intro hdual_top
+    have hprimal_top : primal = ⊤ := top_le_iff.mp (hdual_top ▸ hweak)
+    have hbudget : primal - (linearEstimatingAccuracyCertificate Q a f gradF ψ xSeq t : EReal) ≤
+        ((Cv_t / shiftedWeightSum a t : ℝ) : EReal) := hcertificate
+    simp [hprimal_top] at hbudget
+  exact Set.mem_Icc.mpr
+    ⟨(EReal.sub_nonneg (Or.inr hdual_ne_top) (Or.inl hprimal_ne_bot)).2 hweak,
+      (EReal.sub_le_sub le_rfl hcert_le_dual).trans hcertificate⟩
+
+end AveragedFenchelGap
 
 end ReasLib.Optimization.Duality

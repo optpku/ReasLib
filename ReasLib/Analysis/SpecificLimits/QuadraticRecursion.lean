@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.Real.Sequence
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Normed.Group.Bounded
@@ -105,4 +106,45 @@ lemma tendsto_quadraticRecursiveSequence_zero :
   exact tendsto_const_nhds
 
 end Real
+
+/-- The quadratic recurrence started at one is unbounded in the explicit
+sequence sense. -/
+lemma quadraticRecursiveSequence_unbounded :
+    ¬ BoundedSequence (quadraticRecursiveSequence 1) := by
+  intro hB
+  rcases hB with ⟨B, hB⟩
+  obtain ⟨N, hN⟩ := exists_nat_gt B
+  have hlower := quadraticRecursiveSequence_one_lower_bound N
+  have hnonneg : 0 ≤ quadraticRecursiveSequence 1 N := by linarith [hlower]
+  have habsle : |quadraticRecursiveSequence 1 N| ≤ B := hB N
+  have hle : quadraticRecursiveSequence 1 N ≤ B := by
+    have hrewrite :
+        |quadraticRecursiveSequence 1 N| =
+          quadraticRecursiveSequence 1 N :=
+      abs_of_nonneg hnonneg
+    simpa [hrewrite] using habsle
+  have hB_lt : (B : ℝ) < (N : ℝ) := by exact_mod_cast hN
+  have hlt : B < quadraticRecursiveSequence 1 N := by
+    linarith [hlower, hB_lt]
+  linarith
+
+/-- The quadratic recursion started at `1` does not converge. -/
+lemma quadraticRecursiveSequence_diverges :
+    ¬ ConvergentSequence (quadraticRecursiveSequence 1) := by
+  intro hconv
+  have hbounded : BoundedSequence (quadraticRecursiveSequence 1) :=
+    convergentSequence_bounded hconv
+  exact quadraticRecursiveSequence_unbounded hbounded
+
+/-- Starting the quadratic recursion at `0` yields a sequence converging to
+`0`. -/
+lemma quadraticRecursiveSequence_zero_converges :
+    ConvergesTo (quadraticRecursiveSequence 0) 0 := by
+  -- rewrite the recursion as the constant zero sequence and apply the constant limit
+  have hconst : ConvergesTo (fun _ : ℕ => (0 : ℝ)) 0 :=
+    constant_seq_converges (0 : ℝ)
+  have hseq : quadraticRecursiveSequence 0 = fun _ : ℕ => (0 : ℝ) := by
+    funext n
+    exact quadraticRecursiveSequence_zero_eq_zero n
+  exact hseq ▸ hconst
 

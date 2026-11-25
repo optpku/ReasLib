@@ -3,9 +3,11 @@ module
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.IdentDistrib
+public import ReasLib.MeasureTheory.Measure.NullSingleton
 public import ReasLib.Probability.DiscreteLaw
 public import ReasLib.Probability.Expectation
 public import ReasLib.Probability.HasLaw
+import Mathlib.MeasureTheory.Measure.Real
 
 public section
 
@@ -13,7 +15,106 @@ open MeasureTheory Filter
 
 open scoped BigOperators MeasureTheory Topology
 
+/-- A defective distribution function on `ℝ` is a Stieltjes function with values in `[0, 1]`
+and limit `0` at `-∞`. -/
+class IsDefectiveDistributionFunction (F : StieltjesFunction ℝ) : Prop where
+  nonneg : ∀ x : ℝ, 0 ≤ F x
+  le_one : ∀ x : ℝ, F x ≤ 1
+  tendsto_atBot_zero : Tendsto F atBot (nhds 0)
+
+/-- A probability distribution function on `ℝ` is a Stieltjes function with values in
+`[0, 1]`, limit `0` at `-∞`, and limit `1` at `+∞`. -/
+class IsDistributionFunction (F : StieltjesFunction ℝ) : Prop extends
+    IsDefectiveDistributionFunction F where
+  tendsto_atTop_one : Tendsto F atTop (nhds 1)
+
+/-- A defective distribution function induces a finite Lebesgue–Stieltjes measure. -/
+instance IsDefectiveDistributionFunction.isFiniteMeasure (F : StieltjesFunction ℝ)
+    [hF : IsDefectiveDistributionFunction F] : IsFiniteMeasure F.measure := by
+  have h_abs : ∀ x, |F x| ≤ (1 : ℝ) := fun x ↦ by
+    rw [abs_of_nonneg (hF.nonneg x)]
+    exact hF.le_one x
+  exact F.isFiniteMeasure_of_forall_abs_le h_abs
+
+/-- A distribution function induces a probability measure via its Lebesgue–Stieltjes measure. -/
+instance IsDistributionFunction.isProbabilityMeasure (F : StieltjesFunction ℝ)
+    [hF : IsDistributionFunction F] : IsProbabilityMeasure F.measure :=
+  F.isProbabilityMeasure hF.toIsDefectiveDistributionFunction.tendsto_atBot_zero
+    hF.tendsto_atTop_one
+
+namespace StieltjesFunction
+
+open Set
+
+/-- The zero Stieltjes function is a defective distribution function. -/
+instance instIsDefectiveDistributionFunction_zero :
+    IsDefectiveDistributionFunction (0 : StieltjesFunction ℝ) where
+  nonneg _ := by simp
+  le_one _ := by simp
+  tendsto_atBot_zero := tendsto_const_nhds
+
+/-- The constant Stieltjes function `1` violates the left-tail limit required of a defective
+distribution function. -/
+theorem not_isDefectiveDistributionFunction_const_one :
+    ¬ IsDefectiveDistributionFunction (StieltjesFunction.const ℝ 1) := by
+  intro h
+  have h_const :
+      Tendsto (StieltjesFunction.const ℝ 1) atBot (𝓝 (1 : ℝ)) := tendsto_const_nhds
+  have h_eq : (1 : ℝ) = 0 := tendsto_nhds_unique h_const h.tendsto_atBot_zero
+  exact one_ne_zero h_eq
+
+/-- The constant Stieltjes function `1` is not a distribution function, since its left-tail
+limit is `1`. -/
+theorem not_isDistributionFunction_const_one :
+    ¬ IsDistributionFunction (StieltjesFunction.const ℝ 1) :=
+  fun h ↦ not_isDefectiveDistributionFunction_const_one h.toIsDefectiveDistributionFunction
+
+/-- For a defective distribution function, the supremum of its range is the real
+total mass of the associated Lebesgue--Stieltjes measure. -/
+theorem sSup_range_eq_measure_univ_toReal (F : StieltjesFunction ℝ)
+    [hF : IsDefectiveDistributionFunction F] :
+    sSup (range F) = (F.measure univ).toReal := by
+  have h_atTop : Tendsto F atTop (𝓝 (sSup (range F))) := by
+    simpa [sSup_range] using
+      (tendsto_atTop_ciSup F.mono
+        ⟨1, fun y hy ↦ by
+          rcases hy with ⟨x, rfl⟩
+          exact hF.le_one x⟩)
+  have h_nonneg : 0 ≤ sSup (range F) := by
+    refine le_trans (hF.nonneg 0) ?_
+    exact le_csSup
+      ⟨1, fun y hy ↦ by
+        rcases hy with ⟨x, rfl⟩
+        exact hF.le_one x⟩
+      (mem_range_self 0)
+  rw [F.measure_univ hF.tendsto_atBot_zero h_atTop]
+  simp [h_nonneg]
+
+/-- Every value of a defective distribution function is bounded by
+its endpoint mass. -/
+theorem le_measure_univ_toReal (G : StieltjesFunction ℝ)
+    [hG : IsDefectiveDistributionFunction G] (x : ℝ) :
+    G x ≤ (G.measure univ).toReal := by
+  -- Rewrite the endpoint mass as the supremum of the range and compare with a range element.
+  rw [← sSup_range_eq_measure_univ_toReal G]
+  exact le_csSup
+    ⟨1, fun y hy ↦ by
+      rcases hy with ⟨z, rfl⟩
+      exact hG.le_one z⟩
+    (mem_range_self x)
+
+end StieltjesFunction
+
 namespace ProbabilityTheory
+
+/-- The canonical cdf of a real probability measure is a distribution function. -/
+instance instIsDistributionFunction_cdf (μ : Measure ℝ) [IsProbabilityMeasure μ] :
+    IsDistributionFunction (cdf μ) where
+  toIsDefectiveDistributionFunction :=
+    { nonneg := cdf_nonneg μ
+      le_one := cdf_le_one μ
+      tendsto_atBot_zero := tendsto_cdf_atBot μ }
+  tendsto_atTop_one := tendsto_cdf_atTop μ
 
 universe u v
 
@@ -66,6 +167,73 @@ theorem empiricalCDF_apply (X : Fin (n + 1) → Ω → ℝ) (ω : Ω) (x : ℝ) 
     empiricalMeasure, Measure.smul_apply, smul_eq_mul, ENNReal.toReal_mul, hdirac,
     ENNReal.toReal_inv, hnat, div_eq_mul_inv, mul_comm]
 
+/-- The empirical CDF is monotone in the threshold. -/
+theorem monotone_empiricalCDF (X : Fin (n + 1) → Ω → ℝ) (ω : Ω) :
+    Monotone (empiricalCDF X ω) :=
+  monotone_cdf (empiricalMeasure X ω)
+
+/-- The open empirical CDF averages the indicators of the strict lower
+intervals `(-∞, x)`. -/
+noncomputable def empiricalCDFLeft
+    (X : Fin (n + 1) → Ω → ℝ) : Ω → ℝ → ℝ :=
+  fun ω x ↦
+    (∑ i : Fin (n + 1), if X i ω < x then (1 : ℝ) else 0) / (n + 1 : ℝ)
+
+/-- The open empirical CDF is the empirical average of the strict
+lower-interval indicators. -/
+theorem empiricalCDFLeft_apply
+    (X : Fin (n + 1) → Ω → ℝ) (ω : Ω) (x : ℝ) :
+    empiricalCDFLeft X ω x =
+      (∑ i : Fin (n + 1), if X i ω < x then (1 : ℝ) else 0) / (n + 1 : ℝ) := by
+  rw [empiricalCDFLeft]
+
+private theorem leftLim_cdf_eq_real_Iio (μ : Measure ℝ) [IsProbabilityMeasure μ] (x : ℝ) :
+    Function.leftLim (cdf μ) x = μ.real (Set.Iio x) := by
+  have hmeasure : (cdf μ).measure (Set.Iio x) = μ (Set.Iio x) := by rw [measure_cdf]
+  have hleft : (cdf μ).measure (Set.Iio x) = ENNReal.ofReal (Function.leftLim (cdf μ) x) := by
+    simpa using (cdf μ).measure_Iio (tendsto_cdf_atBot μ) x
+  obtain ⟨y, hy⟩ := exists_lt x
+  have hnonneg : 0 ≤ Function.leftLim (cdf μ) x :=
+    (cdf_nonneg μ y).trans ((monotone_cdf μ).le_leftLim hy)
+  rw [hmeasure] at hleft
+  rw [measureReal_def, hleft, ENNReal.toReal_ofReal hnonneg]
+
+/-- The left limit of the empirical CDF at `x` is the fraction of the sample strictly below `x`. -/
+theorem leftLim_empiricalCDF (X : Fin (n + 1) → Ω → ℝ) (ω : Ω) (x : ℝ) :
+    Function.leftLim (empiricalCDF X ω) x = empiricalCDFLeft X ω x := by
+  have hdirac :
+      ((∑ i : Fin (n + 1), Measure.dirac (X i ω)) (Set.Iio x)).toReal =
+        ∑ i : Fin (n + 1), if X i ω < x then (1 : ℝ) else 0 := by
+    rw [Measure.finsetSum_apply, ENNReal.toReal_sum (fun i _ ↦ measure_ne_top _ _)]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [Measure.dirac_apply' _ measurableSet_Iio, Set.indicator_apply]
+    by_cases hix : X i ω < x <;> simp [hix]
+  have hnat : ((n + 1 : ℕ) : ℝ≥0∞).toReal = (n + 1 : ℝ) := by
+    simpa using ENNReal.toReal_natCast (n + 1)
+  change Function.leftLim (cdf (empiricalMeasure X ω)) x = empiricalCDFLeft X ω x
+  rw [@leftLim_cdf_eq_real_Iio _ (empiricalMeasure_isProbabilityMeasure X ω) x,
+    empiricalCDFLeft_apply, measureReal_def, empiricalMeasure, Measure.smul_apply, smul_eq_mul,
+    ENNReal.toReal_mul, hdirac, ENNReal.toReal_inv, hnat, div_eq_mul_inv, mul_comm]
+
+/-- If `x < y`, then the closed empirical CDF at `x` is bounded by the
+open empirical CDF at `y`. -/
+theorem empiricalCDF_le_empiricalCDFLeft_of_lt
+    (X : Fin (n + 1) → Ω → ℝ) (ω : Ω) {x y : ℝ} (hxy : x < y) :
+    empiricalCDF X ω x ≤ empiricalCDFLeft X ω y := by
+  rw [empiricalCDF_apply, empiricalCDFLeft_apply]
+  have hsum :
+      ∑ i : Fin (n + 1), (if X i ω ≤ x then (1 : ℝ) else 0) ≤
+        ∑ i : Fin (n + 1), (if X i ω < y then (1 : ℝ) else 0) := by
+    refine Finset.sum_le_sum ?_
+    intro i hi
+    by_cases hix : X i ω ≤ x
+    · have hiy : X i ω < y := lt_of_le_of_lt hix hxy
+      simp [hix, hiy]
+    · by_cases hiy : X i ω < y
+      · simp [hix, hiy]
+      · simp [hix, hiy]
+  exact div_le_div_of_nonneg_right hsum (by positivity)
+
 end
 
 variable {Ω : Type*} [MeasurableSpace Ω]
@@ -88,6 +256,14 @@ theorem cdf_map_eq_real_preimage_Iic (P : Measure Ω)
     [IsProbabilityMeasure P] {X : Ω → ℝ} (hX : Measurable X) (x : ℝ) :
     cdf (P.map X) x = P.real (X ⁻¹' Set.Iic x) :=
   (hasLaw_map P hX).cdf_eq_real_preimage_Iic x
+
+/-- For a measurable real random variable `Y` under a probability measure `P`,
+the left limit of the CDF of its law at `x` is the probability of `Y < x`. -/
+theorem leftLim_cdf_map_eq_real_preimage_Iio
+    (P : Measure Ω) [IsProbabilityMeasure P] {Y : Ω → ℝ} (hY : Measurable Y) (x : ℝ) :
+    Function.leftLim (cdf (P.map Y)) x = P.real (Y ⁻¹' Set.Iio x) := by
+  have hprob : IsProbabilityMeasure (P.map Y) := Measure.isProbabilityMeasure_map hY.aemeasurable
+  rw [@leftLim_cdf_eq_real_Iio _ hprob x, map_measureReal_apply hY measurableSet_Iio]
 
 /-- The Stieltjes measure of the cumulative distribution function of the law of a measurable
 real random variable under a probability measure is the law itself. -/
@@ -156,6 +332,75 @@ theorem cdf_sub_leftLim_eq_real_singleton (ν : Measure ℝ) [IsProbabilityMeasu
     cdf ν x - Function.leftLim (cdf ν) x = ((cdf ν).measure {x}).toReal := by
       rw [StieltjesFunction.measure_singleton, ENNReal.toReal_ofReal hnonneg]
     _ = ν.real {x} := by rw [measure_cdf, measureReal_def]
+
+/-- The cumulative distribution function of a real probability measure that vanishes
+on singletons is continuous. -/
+theorem _root_.cdfContinuousOfNoAtoms (ρ : Measure ℝ) [NullSingletonClass ρ]
+    [IsProbabilityMeasure ρ] : Continuous (cdf ρ) := by
+  refine continuous_iff_continuousAt.2 fun x ↦ ?_
+  have hjump : cdf ρ x - Function.leftLim (cdf ρ) x = 0 := by
+    rw [cdf_sub_leftLim_eq_real_singleton, measureReal_def, measure_singleton, ENNReal.toReal_zero]
+  rw [(monotone_cdf ρ).continuousAt_iff_leftLim_eq_rightLim,
+    StieltjesFunction.rightLim_eq]
+  exact (sub_eq_zero.mp hjump).symm
+
+namespace unitInterval
+
+/-- For a probability measure on the unit interval that vanishes on singletons, the cumulative
+distribution function of its pushforward to `ℝ` is continuous on the unit interval. -/
+theorem continuous_cdf (ρ : Measure _root_.unitInterval) [NullSingletonClass ρ]
+    [IsProbabilityMeasure ρ] :
+    Continuous fun x : _root_.unitInterval ↦ ProbabilityTheory.cdf (ρ.map Subtype.val) x := by
+  have he : MeasurableEmbedding ((↑) : _root_.unitInterval → ℝ) :=
+    MeasurableEmbedding.subtype_coe measurableSet_Icc
+  exact (@cdfContinuousOfNoAtoms (ρ.map Subtype.val)
+    (he.nullSingletonClass_map ρ)
+    (Measure.isProbabilityMeasure_map he.measurable.aemeasurable)).comp continuous_subtype_val
+
+/-- A probability measure on the unit interval that vanishes on singletons realizes every
+target mass in `[0, 1]` as the measure of an initial segment `Set.Icc 0 x`. -/
+theorem exists_measure_Icc_eq (ρ : Measure _root_.unitInterval)
+    [NullSingletonClass ρ] [IsProbabilityMeasure ρ] {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    ∃ x : _root_.unitInterval, ρ (Set.Icc 0 x) = ENNReal.ofReal r := by
+  let ν : Measure ℝ := ρ.map Subtype.val
+  have hzero : ProbabilityTheory.cdf ν 0 = 0 := by
+    -- The left endpoint contributes only the singleton `{0}`, which has zero mass.
+    calc
+      ProbabilityTheory.cdf ν 0 = ρ.real ({0} : Set _root_.unitInterval) := by
+        simpa [ν] using (ProbabilityTheory.unitInterval.cdf_eq_real (μ := ρ) (0 : _root_.unitInterval))
+      _ = 0 := by
+        rw [measureReal_def]
+        simp
+  have hone : ProbabilityTheory.cdf ν 1 = 1 := by
+    -- The full interval `Icc 0 1` is all of the unit interval.
+    calc
+      ProbabilityTheory.cdf ν 1 = ρ.real (Set.Icc 0 (1 : _root_.unitInterval)) := by
+        simpa [ν] using (ProbabilityTheory.unitInterval.cdf_eq_real (μ := ρ) (1 : _root_.unitInterval))
+      _ = 1 := by
+        have hIcc : (Set.Icc 0 (1 : _root_.unitInterval) : Set _root_.unitInterval) = Set.univ := by
+          ext x
+          constructor
+          · intro _
+            simp
+          · intro _
+            exact ⟨x.2.1, x.2.2⟩
+        rw [hIcc]
+        simp [measureReal_def]
+  have hr_mem : r ∈ Set.Icc (ProbabilityTheory.cdf ν 0) (ProbabilityTheory.cdf ν 1) := by
+    rw [hzero, hone]
+    exact ⟨hr0, hr1⟩
+  have he : MeasurableEmbedding ((↑) : _root_.unitInterval → ℝ) :=
+    MeasurableEmbedding.subtype_coe measurableSet_Icc
+  have hcont : Continuous (ProbabilityTheory.cdf ν) :=
+    @cdfContinuousOfNoAtoms ν (he.nullSingletonClass_map ρ)
+      (Measure.isProbabilityMeasure_map he.measurable.aemeasurable)
+  obtain ⟨x, hx, hxr⟩ := intermediate_value_Icc zero_le_one hcont.continuousOn hr_mem
+  refine ⟨⟨x, hx⟩, ?_⟩
+  change ProbabilityTheory.cdf (ρ.map Subtype.val) (⟨x, hx⟩ : _root_.unitInterval) = r at hxr
+  rw [← hxr, ProbabilityTheory.unitInterval.cdf_eq_real, measureReal_def,
+    ENNReal.ofReal_toReal (measure_ne_top ρ _)]
+
+end unitInterval
 
 end ProbabilityTheory
 

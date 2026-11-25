@@ -14,6 +14,45 @@ noncomputable section
 
 section
 
+variable {Ei : Fin 2 → Type w}
+
+/-- The first mixed state of a two-block sweep is the old state with block `0`
+replaced by the candidate value. -/
+lemma alternating_minimization_partial_state_zero_eq_update
+    (xk xNext : (j : Fin 2) → Ei j) (xi : Ei 0) :
+    alternating_minimization_partial_state xk xNext 0 xi =
+      Function.update xk 0 xi := by
+  funext j
+  fin_cases j
+  · simp [alternating_minimization_partial_state, Function.update]
+  · simp [alternating_minimization_partial_state, Function.update]
+
+/-- The second mixed state of a two-block sweep is the exact half-step with block `1`
+replaced by the candidate value. -/
+lemma alternating_minimization_partial_state_one_eq_update_half
+    (xk xNext : (j : Fin 2) → Ei j) (xi : Ei 1) :
+    alternating_minimization_partial_state xk xNext 1 xi =
+      Function.update (alternating_minimization_partial_state xk xNext 0 (xNext 0)) 1 xi := by
+  funext j
+  fin_cases j
+  · simp [alternating_minimization_partial_state, Function.update]
+  · simp [alternating_minimization_partial_state, Function.update]
+
+/-- Replacing block `1` of the exact half-step by the next value in that block
+recovers the full next iterate. -/
+lemma half_step_update_second_eq_next
+    (xk xNext : (j : Fin 2) → Ei j) :
+    Function.update (alternating_minimization_partial_state xk xNext 0 (xNext 0)) 1 (xNext 1) =
+      xNext := by
+  funext j
+  fin_cases j
+  · simp [alternating_minimization_partial_state, Function.update]
+  · simp [Function.update]
+
+end
+
+section
+
 variable {E1 E2 : Type w}
 
 /-- The dependent `Fin 2` block family underlying the two-block product space `E₁ × E₂`. -/
@@ -406,6 +445,8 @@ noncomputable abbrev twoBlockX2InactiveMarginal
     sInf <| Set.range fun z1 : E1 ↦ (((f (z1, y2) : ℝ) : EReal)) + g1 z1
 
 omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2] in
+/-- At a fixed first coordinate, the first partial infimum is the infimum of the full
+objective over the second coordinate. -/
 @[simp] theorem twoBlockX1PartialInfimum_apply
     (f : E1 × E2 → ℝ) (g1 : E1 → EReal) (g2 : E2 → EReal) (y1 : E1) :
     twoBlockX1PartialInfimum f g1 g2 y1 =
@@ -414,6 +455,8 @@ omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [Norme
   rfl
 
 omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2] in
+/-- At a fixed second coordinate, the second partial infimum is the infimum of the full
+objective over the first coordinate. -/
 @[simp] theorem twoBlockX2PartialInfimum_apply
     (f : E1 × E2 → ℝ) (g1 : E1 → EReal) (g2 : E2 → EReal) (y2 : E2) :
     twoBlockX2PartialInfimum f g1 g2 y2 =
@@ -422,6 +465,8 @@ omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [Norme
   rfl
 
 omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2] in
+/-- At a fixed first coordinate, the inactive marginal takes the infimum of the smooth
+term plus the second penalty over the second coordinate. -/
 @[simp] theorem twoBlockX1InactiveMarginal_apply
     (f : E1 × E2 → ℝ) (g2 : E2 → EReal) (y1 : E1) :
     twoBlockX1InactiveMarginal f g2 y1 =
@@ -429,12 +474,15 @@ omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [Norme
   rfl
 
 omit [NormedAddCommGroup E1] [NormedSpace ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2] in
+/-- At a fixed second coordinate, the inactive marginal takes the infimum of the smooth
+term plus the first penalty over the first coordinate. -/
 @[simp] theorem twoBlockX2InactiveMarginal_apply
     (f : E1 × E2 → ℝ) (g1 : E1 → EReal) (y2 : E2) :
     twoBlockX2InactiveMarginal f g1 y2 =
       sInf (Set.range fun z1 : E1 ↦ (((f (z1, y2) : ℝ) : EReal)) + g1 z1) :=
   rfl
 
+/-- Each coordinate of the two-block family inherits its normed additive group structure. -/
 instance twoBlockAlternatingMinimizationSpaceNormedAddCommGroup :
     (i : Fin 2) → NormedAddCommGroup (two_block_alternating_minimization_space E1 E2 i)
   | 0 => by
@@ -444,6 +492,7 @@ instance twoBlockAlternatingMinimizationSpaceNormedAddCommGroup :
       simpa [two_block_alternating_minimization_space] using!
         (inferInstance : NormedAddCommGroup E2)
 
+/-- Each coordinate of the two-block family inherits its real normed space structure. -/
 instance twoBlockAlternatingMinimizationSpaceNormedSpace :
     (i : Fin 2) → NormedSpace ℝ (two_block_alternating_minimization_space E1 E2 i)
   | 0 => by

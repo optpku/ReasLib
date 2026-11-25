@@ -21,7 +21,9 @@ open scoped Topology
 
 namespace DFP.TwoLeg
 
-private lemma firstLegFactorsScale_hasDerivAt (p h : ℝ) :
+/-- For arbitrary real transverse parameters `p` and `h`, the first-leg spectral
+and gradient factor pairs have zero derivative at signed scale zero. -/
+theorem firstLegFactors_scale_hasDerivAt (p h : ℝ) :
     HasDerivAt
       (fun ε : ℝ ↦ (DFP.FirstLeg.spectralFactors ε p h,
         DFP.FirstLeg.gradientFactors ε p h))
@@ -169,7 +171,9 @@ private lemma firstLeg_spectralFactors_zero (p h : ℝ) :
   norm_num [DFP.FirstLeg.spectralFactors, RealSymmetric2.low,
     RealSymmetric2.high, RealSymmetric2.gap]
 
-private lemma firstLeg_gradientFactors_zero (p h : ℝ) :
+/-- At zero scale the first-leg gradient factors are `(1, (p + 1) / 3)`
+for arbitrary real transverse parameters `p` and `h`. -/
+theorem firstLeg_gradientFactors_zero (p h : ℝ) :
     DFP.FirstLeg.gradientFactors 0 p h = (1, (p + 1) / 3) := by
   norm_num [DFP.FirstLeg.gradientFactors, RealSymmetric2.low,
     RealSymmetric2.gap, RealSymmetric2.lowDenom]
@@ -194,11 +198,11 @@ private lemma secondLegFactorsScale_hasDerivAt (p h : ℝ)
   have hspectral : HasDerivAt
       (fun ε ↦ DFP.FirstLeg.spectralFactors ε p h) (0, 0) 0 := by
     simpa using
-      (firstLegFactorsScale_hasDerivAt p h).hasFDerivAt.fst.hasDerivAt
+      (firstLegFactors_scale_hasDerivAt p h).hasFDerivAt.fst.hasDerivAt
   have hgradient : HasDerivAt
       (fun ε ↦ DFP.FirstLeg.gradientFactors ε p h) (0, 0) 0 := by
     simpa using
-      (firstLegFactorsScale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
+      (firstLegFactors_scale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
   have hL : HasDerivAt L 0 0 := by
     simpa [L] using hspectral.hasFDerivAt.fst.hasDerivAt
   have hH : HasDerivAt H 0 0 := by
@@ -422,9 +426,9 @@ private lemma secondLegFactorsScale_hasDerivAt (p h : ℝ)
       a, b, d, q, v, beta, gamma, delta, w₁, w₂, X, L, H, Q, U, two,
       three])
 
-/-- Supporting fact: and Supporting Lemma: on a positive transverse
-slice, every second-leg removable factor is stationary in the signed scale. The
-wrapper exposes the source calculation without its local algebraic scaffolding. -/
+/-- For positive transverse coordinates `p` and `h`, the removable spectral,
+gradient and canonical factors of the second leg have zero signed-scale derivative
+at scale zero. -/
 theorem secondLegFactors_scale_hasDerivAt (p h : ℝ)
     (hp : 0 < p) (hh : 0 < h) :
     HasDerivAt (fun ε : ℝ ↦ DFP.SecondLeg.factors ε p h)
@@ -526,9 +530,9 @@ private theorem iteratedFDeriv_scale_transverse_eq_zero
     hf2.iteratedFDeriv_two_apply_eq_zero_of_eventually_fderiv_line_eq_zero
       ((1, 0, 0) : ℝ × ℝ × ℝ) v (by simpa only [a, u] using hzero)
 
-/-- Supporting fact: and Supporting Lemma: scale stationarity of an
-analytic scalar family annihilates its scale/transverse mixed Hessian at the
-canceled base point. -/
+/-- If a scalar function is analytic at `(0, 2, 1)` and its signed-scale derivative
+vanishes on the positive zero-scale slice, its Hessian at `(0, 2, 1)` vanishes
+on the scale direction paired with any direction whose scale coordinate is zero. -/
 theorem iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity
     (f : (ℝ × ℝ × ℝ) → ℝ)
     (hf : AnalyticAt ℝ f (0, 2, 1))
@@ -579,33 +583,45 @@ theorem stateMap_high_scale_transverse_cross_eq_zero
   intro p h hp hh
   exact stateMap_high_scale_hasDerivAt p h hp hh
 
+/-- The mixed Hessian of the normalized radius along the scale direction and
+the shape direction `(0, 1, 0)` vanishes at `(0, 2, 1)`. -/
 theorem radiusFactor_scale_shape_cross_eq_zero :
     iteratedFDeriv ℝ 2
         (fun x : ℝ × ℝ × ℝ ↦ radiusFactor x.1 x.2.1 x.2.2)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 1, 0)] = 0 :=
   radiusFactor_scale_transverse_cross_eq_zero (0, 1, 0) rfl
 
+/-- The mixed Hessian of the normalized radius along the scale direction and
+the high direction `(0, 0, 1)` vanishes at `(0, 2, 1)`. -/
 theorem radiusFactor_scale_high_cross_eq_zero :
     iteratedFDeriv ℝ 2
         (fun x : ℝ × ℝ × ℝ ↦ radiusFactor x.1 x.2.1 x.2.2)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 0, 1)] = 0 :=
   radiusFactor_scale_transverse_cross_eq_zero (0, 0, 1) rfl
 
+/-- The mixed Hessian of the recovered shape along the scale direction and
+the shape direction `(0, 1, 0)` vanishes at `(0, 2, 1)`. -/
 theorem stateMap_shape_scale_shape_cross_eq_zero :
     iteratedFDeriv ℝ 2 (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.1)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 1, 0)] = 0 :=
   stateMap_shape_scale_transverse_cross_eq_zero (0, 1, 0) rfl
 
+/-- The mixed Hessian of the recovered shape along the scale direction and
+the high direction `(0, 0, 1)` vanishes at `(0, 2, 1)`. -/
 theorem stateMap_shape_scale_high_cross_eq_zero :
     iteratedFDeriv ℝ 2 (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.1)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 0, 1)] = 0 :=
   stateMap_shape_scale_transverse_cross_eq_zero (0, 0, 1) rfl
 
+/-- The mixed Hessian of the recovered high coordinate along the scale direction and
+the shape direction `(0, 1, 0)` vanishes at `(0, 2, 1)`. -/
 theorem stateMap_high_scale_shape_cross_eq_zero :
     iteratedFDeriv ℝ 2 (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.2)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 1, 0)] = 0 :=
   stateMap_high_scale_transverse_cross_eq_zero (0, 1, 0) rfl
 
+/-- The mixed Hessian of the recovered high coordinate along the scale direction and
+the high direction `(0, 0, 1)` vanishes at `(0, 2, 1)`. -/
 theorem stateMap_high_scale_high_cross_eq_zero :
     iteratedFDeriv ℝ 2 (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.2)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), (0, 0, 1)] = 0 :=

@@ -6,9 +6,10 @@ Authors: Chenyi Li, Ziyu Wang, Zaiwen Wen
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.SMul
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! # Gradients of translated quadratic functions -/
+/-! # Gradients of squared norms and operator quadratic-affine functions -/
 public section
 noncomputable section
 open InnerProductSpace
@@ -60,3 +61,128 @@ theorem hasGradientAt_negative_half_norm_sq (x : E) :
 @[simp] theorem gradient_negative_half_norm_sq (x : E) :
     ∇ (fun y : E ↦ -(‖y‖ ^ 2 / 2)) x = -x :=
   (hasGradientAt_negative_half_norm_sq x).gradient
+
+namespace ContinuousLinearMap
+
+open scoped InnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The quadratic-affine functional associated with a bounded linear operator `L` and a vector
+`u`. -/
+def quadraticAffine (L : H →L[ℝ] H) (u : H) : H → ℝ :=
+  fun y ↦ ⟪L y, y⟫_ℝ - ⟪y, u⟫_ℝ
+
+-- Proof sketch: unfold `quadraticAffine`.
+/-- Evaluating `quadraticAffine L u` gives its defining inner-product formula. -/
+@[simp]
+theorem quadraticAffine_apply (L : H →L[ℝ] H) (u y : H) :
+    quadraticAffine L u y = ⟪L y, y⟫_ℝ - ⟪y, u⟫_ℝ := by
+  -- This is exactly the definition of the quadratic-affine functional.
+  rfl
+
+-- Proof sketch: combine the explicit derivatives of the quadratic and affine terms.
+/-- The quadratic-affine functional associated with `L` and `u` is twice Fréchet differentiable. -/
+theorem quadraticAffine_contDiff_two
+    (L : H →L[ℝ] H) (u : H) :
+    ContDiff ℝ 2 (quadraticAffine L u) := by
+  -- Build smoothness directly from the explicit formula as a difference of smooth inner products.
+  have h_quad : ContDiff ℝ 2 (fun y : H ↦ ⟪L y, y⟫_ℝ) := by
+    exact L.contDiff.inner ℝ (contDiff_id : ContDiff ℝ 2 (fun y : H ↦ y))
+  have h_lin : ContDiff ℝ 2 (fun y : H ↦ ⟪y, u⟫_ℝ) := by
+    exact (contDiff_id : ContDiff ℝ 2 (fun y : H ↦ y)).inner ℝ
+      (contDiff_const : ContDiff ℝ 2 (fun _ : H ↦ u))
+  exact h_quad.sub h_lin
+
+section
+
+variable [CompleteSpace H]
+
+/-- The quadratic form `y ↦ ⟪L y, y⟫` has derivative represented by
+`(L + L†) x`. -/
+private lemma quadraticForm_hasFDerivAt
+    (L : H →L[ℝ] H) (x : H) :
+    HasFDerivAt (fun y : H ↦ ⟪L y, y⟫_ℝ)
+      (InnerProductSpace.toDual ℝ H ((L + L.adjoint) x)) x := by
+  -- Differentiate the two inner-product entries and then rewrite the mixed term using the adjoint.
+  have h_quad : HasFDerivAt (fun y : H ↦ ⟪L y, y⟫_ℝ)
+      ((fderivInnerCLM ℝ (L x, x)).comp (L.prod (ContinuousLinearMap.id ℝ H))) x := by
+    exact (L.hasFDerivAt (x := x)).inner ℝ (ContinuousLinearMap.id ℝ H).hasFDerivAt
+  have hRiesz :
+      (InnerProductSpace.toDual ℝ H ((L + L.adjoint) x) : H →L[ℝ] ℝ) =
+        (fderivInnerCLM ℝ (L x, x)).comp (L.prod (ContinuousLinearMap.id ℝ H)) := by
+    ext h
+    simp only [fderivInnerCLM_apply, prod_apply, comp_apply, id_apply, add_apply,
+      InnerProductSpace.toDual_apply_apply, inner_add_left, adjoint_inner_left]
+    rw [real_inner_comm x (L h)]
+  rw [hRiesz]
+  exact h_quad
+
+/-- The linear functional `y ↦ ⟪y, u⟫` has derivative represented by
+`u`. -/
+private lemma inner_right_hasFDerivAt
+    (u x : H) :
+    HasFDerivAt (fun y : H ↦ ⟪y, u⟫_ℝ)
+      (InnerProductSpace.toDual ℝ H u) x := by
+  -- Only the first inner-product entry varies, so the derivative is the corresponding linear form.
+  have hfun : (fun y : H ↦ ⟪y, u⟫_ℝ) = (InnerProductSpace.toDual ℝ H u : H → ℝ) := by
+    funext y
+    exact real_inner_comm u y
+  rw [hfun]
+  exact (InnerProductSpace.toDual ℝ H u : H →L[ℝ] ℝ).hasFDerivAt
+
+-- Proof sketch: expand `quadraticAffine`, use bilinearity of the inner product, and
+-- identify the linear part with the Riesz representative `(L + L.adjoint) x - u`.
+/-- The Fréchet derivative of `y ↦ ⟪L y, y⟫_ℝ - ⟪y, u⟫_ℝ` at `x` is the linear form
+represented by `(L + L.adjoint) x - u`. -/
+theorem quadraticAffine_hasFDerivAt
+    (L : H →L[ℝ] H) (u x : H) :
+    HasFDerivAt (quadraticAffine L u)
+      (InnerProductSpace.toDual ℝ H (((L + L.adjoint) x) - u)) x := by
+  -- Differentiate the quadratic and linear pieces separately, then identify the resulting linear form.
+  have h_quad := quadraticForm_hasFDerivAt L x
+  have h_lin := inner_right_hasFDerivAt u x
+  rw [map_sub]
+  exact h_quad.sub h_lin
+
+/-- The quadratic-affine functional `y ↦ ⟪L y, y⟫_ℝ - ⟪y, u⟫_ℝ` has gradient
+`(L + L.adjoint) x - u` at every point `x`. -/
+theorem quadraticAffine_hasGradientAt
+    (L : H →L[ℝ] H) (u x : H) :
+    HasGradientAt (quadraticAffine L u)
+      ((L + L.adjoint) x - u) x := by
+  exact (hasGradientAt_iff_hasFDerivAt).2 (quadraticAffine_hasFDerivAt L u x)
+
+-- Proof sketch: apply `gradient_eq` to the pointwise gradient formula.
+/-- The gradient of `quadraticAffine L u` is the affine map
+`x ↦ (L + L.adjoint) x - u`. -/
+theorem gradient_quadraticAffine
+    (L : H →L[ℝ] H) (u : H) :
+    ∇ (quadraticAffine L u) = fun x ↦ (L + L.adjoint) x - u := by
+  exact gradient_eq (quadraticAffine_hasGradientAt L u)
+
+-- Proof sketch: the gradient map is affine with constant linear part
+-- `L + L.adjoint`, so its Fréchet derivative is that operator at every point.
+/-- The gradient map of `quadraticAffine L u` has constant Fréchet derivative
+`L + L.adjoint`. -/
+theorem hasFDerivAt_gradient_quadraticAffine
+    (L : H →L[ℝ] H) (u x : H) :
+    HasFDerivAt (∇ (quadraticAffine L u))
+      (L + L.adjoint) x := by
+  -- Rewrite the gradient as an affine map and differentiate that explicit formula.
+  rw [gradient_quadraticAffine L u]
+  exact (L + L.adjoint).hasFDerivAt.sub_const u
+
+-- Proof sketch: take `fderiv` in the preceding `HasFDerivAt` statement.
+/-- The Fréchet derivative of the gradient of `quadraticAffine L u` is
+`L + L.adjoint`. -/
+theorem fderiv_gradient_quadraticAffine
+    (L : H →L[ℝ] H) (u x : H) :
+    fderiv ℝ (∇ (quadraticAffine L u)) x =
+      (L + L.adjoint) := by
+  -- The derivative is the linear part identified in the previous theorem.
+  exact (hasFDerivAt_gradient_quadraticAffine L u x).fderiv
+
+end
+
+end ContinuousLinearMap

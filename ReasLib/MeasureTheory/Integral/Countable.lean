@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 public section
 
-open scoped MeasureTheory
+open scoped MeasureTheory BigOperators ENNReal Function
 
 namespace MeasureTheory
 
@@ -22,5 +24,44 @@ lemma lintegral_comp_nat_eq_tsum_measure_fibers (B : ℕ → Set Ω) (K : Ω →
   rw [lintegral_countable']
   congr with n
   rw [Measure.map_apply hKmeas (by simp), hKfib n, mul_comm]
+
+/-- The nonnegative integral of any function on `(0, ∞)` is the sum of its integrals over
+the disjoint unit intervals `(n, n + 1]`. No measurability assumption is required. -/
+lemma lintegral_Ioi_eq_tsum_lintegral_Ioc_nat (g : ℝ → ℝ≥0∞) :
+    ∫⁻ t in Set.Ioi (0 : ℝ), g t ∂volume =
+      ∑' n : ℕ, ∫⁻ t in Set.Ioc (n : ℝ) (n + 1), g t ∂volume := by
+  have h_union : (⋃ n : ℕ, Set.Ioc (n : ℝ) (n + 1)) = Set.Ioi (0 : ℝ) := by
+    ext x
+    constructor
+    · intro hx
+      rcases Set.mem_iUnion.mp hx with ⟨n, hn⟩
+      exact lt_of_le_of_lt (by exact_mod_cast Nat.zero_le n) hn.1
+    · intro hx
+      let N : ℕ := Nat.ceil x
+      have hN : 1 ≤ N := by
+        simpa [N] using (Nat.one_le_ceil_iff.mpr hx)
+      refine Set.mem_iUnion.mpr ⟨N - 1, ?_⟩
+      constructor
+      · -- The left endpoint is strictly smaller because `N = ⌈x⌉`.
+        have hceil : (N - 1 : ℕ) + 1 ≤ Nat.ceil x := by
+          simp [N, Nat.sub_add_cancel hN]
+        exact (Nat.add_one_le_ceil_iff.mp hceil)
+      · -- The right endpoint bounds `x` from above by the defining property of the ceiling.
+        have hcast : (((N - 1 : ℕ) : ℝ) + 1) = N := by
+          exact_mod_cast (Nat.sub_add_cancel hN)
+        calc
+          x ≤ Nat.ceil x := by exact Nat.le_ceil x
+          _ = (((N - 1 : ℕ) : ℝ) + 1) := by
+                simpa [N] using hcast.symm
+  have h_disjoint : Pairwise (Disjoint on fun n : ℕ => Set.Ioc (n : ℝ) (n + 1)) := by
+    intro m n hmn
+    rcases lt_or_gt_of_ne hmn with hlt | hgt
+    · have hle : m + 1 ≤ n := Nat.succ_le_of_lt hlt
+      exact Set.Ioc_disjoint_Ioc_of_le (by exact_mod_cast hle)
+    · have hle : n + 1 ≤ m := Nat.succ_le_of_lt hgt
+      exact (Set.Ioc_disjoint_Ioc_of_le (by exact_mod_cast hle)).symm
+  -- Rewrite the integral over `(0, ∞)` as the sum over the disjoint unit intervals.
+  rw [← h_union]
+  simpa using (MeasureTheory.lintegral_iUnion (fun n : ℕ => measurableSet_Ioc) h_disjoint g)
 
 end MeasureTheory

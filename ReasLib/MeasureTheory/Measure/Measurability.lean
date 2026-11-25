@@ -1,0 +1,56 @@
+module
+
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+
+public section
+
+open MeasureTheory Set
+
+universe u v
+
+namespace Measurable
+
+variable {Ω₁ : Type u} {Ω₂ : Type v}
+variable [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
+variable {κ : Ω₁ → Measure Ω₂}
+variable {E : Set (Set Ω₂)}
+
+/-- The total mass of a family of measures is measurable if evaluations on `E` are measurable
+and `E` contains every term of an increasing sequence whose union is the whole space. -/
+private theorem measurable_measure_univ_of_exhaustion
+    (hκ : ∀ A ∈ E, Measurable fun ω₁ ↦ κ ω₁ A)
+    {En : ℕ → Set Ω₂} (hEn_mono : Monotone En) (hEn_mem : ∀ n, En n ∈ E)
+    (hEn_spanning : (⋃ n, En n) = univ) :
+    Measurable fun ω₁ ↦ κ ω₁ univ := by
+  have hEn_meas : ∀ n, Measurable fun ω₁ ↦ κ ω₁ (En n) := fun n ↦ hκ (En n) (hEn_mem n)
+  have h_iSup : Measurable fun ω₁ ↦ ⨆ n, κ ω₁ (En n) := Measurable.iSup hEn_meas
+  have h_eq : (fun ω₁ ↦ κ ω₁ univ) = fun ω₁ ↦ ⨆ n, κ ω₁ (En n) := by
+    funext ω₁
+    have h_union : κ ω₁ (⋃ n, En n) = ⨆ n, κ ω₁ (En n) := hEn_mono.measure_iUnion
+    simpa [hEn_spanning] using h_union
+  rw [h_eq]
+  exact h_iSup
+
+/-- A family `κ` of finite measures is measurable if the section maps `ω₁ ↦ κ ω₁ A` are
+measurable for every `A` in a generating π-system `E` containing the whole space. -/
+theorem measure_of_isPiSystem_of_univ_mem
+    [∀ ω₁, IsFiniteMeasure (κ ω₁)]
+    (hgen : ‹MeasurableSpace Ω₂› = MeasurableSpace.generateFrom E) (hE_pi : IsPiSystem E)
+    (hκ : ∀ A ∈ E, Measurable fun ω₁ ↦ κ ω₁ A) (h_univ : univ ∈ E) :
+    Measurable κ :=
+  Measurable.measure_of_isPiSystem hgen hE_pi hκ (hκ univ h_univ)
+
+/-- A family `κ` of finite measures is measurable if the section maps `ω₁ ↦ κ ω₁ A` are
+measurable for every `A` in a generating π-system `E` containing every term of an increasing
+sequence whose union is the whole space. -/
+theorem measure_of_isPiSystem_of_exhaustion
+    [∀ ω₁, IsFiniteMeasure (κ ω₁)]
+    (hgen : ‹MeasurableSpace Ω₂› = MeasurableSpace.generateFrom E) (hE_pi : IsPiSystem E)
+    (hκ : ∀ A ∈ E, Measurable fun ω₁ ↦ κ ω₁ A)
+    {En : ℕ → Set Ω₂} (hEn_mono : Monotone En) (hEn_mem : ∀ n, En n ∈ E)
+    (hEn_spanning : (⋃ n, En n) = univ) :
+    Measurable κ := by
+  apply Measurable.measure_of_isPiSystem hgen hE_pi hκ
+  exact measurable_measure_univ_of_exhaustion hκ hEn_mono hEn_mem hEn_spanning
+
+end Measurable

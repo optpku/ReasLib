@@ -7,6 +7,9 @@ public import ReasLib.Analysis.InnerProductSpace.Orthonormal
 public import ReasLib.Topology.Algebra.Module.WeakSpace
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.WeakSpace
+import Mathlib.Analysis.Normed.Group.Bounded
+import Mathlib.Topology.MetricSpace.Bounded
+import ReasLib.Analysis.Normed.UniformBoundedness
 import Mathlib.Analysis.Real.Sqrt
 
 open Filter
@@ -163,6 +166,16 @@ public theorem Orthonormal.weakSeqTendsto_zero {f : ℕ → H} (hf : Orthonormal
   intro g
   simpa only [inner_zero_left] using hf.tendsto_inner_right_zero g
 
+/-- An orthonormal sequence in a real Hilbert space converges weakly to zero, while its
+sequence of norms does not converge to zero. Thus the norm fails to be weakly sequentially
+continuous at zero in the presence of such a sequence. -/
+public theorem Orthonormal.weakSeqTendsto_zero_and_norm_not_tendsto_zero
+    {f : ℕ → H} (hf : Orthonormal ℝ f) :
+    weakSeqTendsto f 0 ∧ ¬ Tendsto (fun n ↦ ‖f n‖) atTop (𝓝 (0 : ℝ)) := by
+  refine ⟨Orthonormal.weakSeqTendsto_zero hf, ?_⟩
+  intro hnorm
+  exact Orthonormal.not_tendsto_zero hf (tendsto_zero_iff_norm_tendsto_zero.2 hnorm)
+
 /-- A sequence `f : ℕ → H` in a real Hilbert space converges weakly to `fStar` if and only
 if `⟪f n - fStar, g⟫_ℝ` converges to zero for every `g : H`. -/
 public theorem WeakSpace.weakSeqTendsto_iff_forall_inner_sub_tendsto_zero
@@ -175,5 +188,33 @@ public theorem WeakSpace.weakSeqTendsto_iff_forall_inner_sub_tendsto_zero
     simpa only [inner_sub_left] using (tendsto_sub_nhds_zero_iff.2 (h g))
   · intro h g
     exact tendsto_sub_nhds_zero_iff.1 (by simpa only [inner_sub_left] using h g)
+
+/-- A weakly convergent sequence in a real Hilbert space has norm-bounded range. -/
+public theorem WeakSpace.isBounded_range_of_tendsto
+    {x : ℕ → H} {y : H}
+    (hy : Tendsto (fun n ↦ toWeakSpace ℝ H (x n)) atTop (𝓝 (toWeakSpace ℝ H y))) :
+    Bornology.IsBounded (Set.range x) := by
+  have hInner := weakSeqTendsto_iff_forall_inner_tendsto.mp (weakSeqTendsto_iff.mpr hy)
+  let T : ℕ → H →L[ℝ] ℝ := fun n ↦ InnerProductSpace.toDual ℝ H (x n)
+  have hpointwise : ∀ u : H, ∃ C : ℝ, ∀ n : ℕ, ‖T n u‖ ≤ C := by
+    intro u
+    -- Weak convergence gives convergence of each scalar inner-product coordinate.
+    have hu_bounded :
+        Bornology.IsBounded (Set.range fun n ↦ inner ℝ (x n) u) :=
+      Metric.isBounded_range_of_tendsto _ (hInner u)
+    rcases isBounded_iff_forall_norm_le.mp hu_bounded with ⟨C, hC⟩
+    refine ⟨C, ?_⟩
+    intro n
+    have hCn : ‖inner ℝ (x n) u‖ ≤ C := hC _ (Set.mem_range_self n)
+    simpa only [T, InnerProductSpace.toDual_apply_apply] using hCn
+  -- Banach-Steinhaus upgrades the pointwise bounds to a uniform norm bound.
+  obtain ⟨C, hC⟩ := ContinuousLinearMap.uniformBoundedness_real hpointwise
+  rw [isBounded_iff_forall_norm_le]
+  refine ⟨C, ?_⟩
+  rintro z ⟨n, rfl⟩
+  have hTn : ‖T n‖ ≤ C := hC n
+  change ‖InnerProductSpace.toDual ℝ H (x n)‖ ≤ C at hTn
+  rw [(InnerProductSpace.toDual ℝ H).norm_map] at hTn
+  exact hTn
 
 end

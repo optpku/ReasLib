@@ -20,20 +20,29 @@ open scoped Topology
 
 namespace DFP.TwoLeg.Mixed
 
-/-- Supporting fact: the quadratic polynomial with constant, linear,
+/-- The quadratic polynomial with constant, linear,
 and quadratic coefficients `a₀`, `a₁`, and `a₂`. -/
-def quadraticModel (a₀ a₁ a₂ : ℝ) : ℝ → ℝ :=
+@[expose] def quadraticModel (a₀ a₁ a₂ : ℝ) : ℝ → ℝ :=
   fun r ↦ a₀ + a₁ * r + a₂ * r ^ 2
 
-/-- Supporting fact: a scalar path has a continuous quadratic germ
-when it agrees with `quadraticModel a₀ a₁ a₂` modulo the third power. -/
+/-- A scalar path has a quadratic germ at zero when it is continuous there and
+agrees with `quadraticModel a₀ a₁ a₂` modulo the third power. -/
 structure HasQuadraticGerm (f : ℝ → ℝ) (a₀ a₁ a₂ : ℝ) : Prop where
   continuousAt : ContinuousAt f 0
   eqMod : EqModPow 3 f (quadraticModel a₀ a₁ a₂)
 
 namespace HasQuadraticGerm
 
-/-- Supporting fact: every quadratic model is continuous at the origin. -/
+/-- A path continuous at zero that agrees with the quadratic model modulo order
+`n ≥ 3` has the quadratic germ with the model's coefficients. -/
+theorem of_eqModPow_of_order
+    {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ} {n : ℕ}
+    (horder : 3 ≤ n) (hcontinuous : ContinuousAt f 0)
+    (heq : EqModPow n f (quadraticModel a₀ a₁ a₂)) :
+    HasQuadraticGerm f a₀ a₁ a₂ :=
+  ⟨hcontinuous, EqModPow.mono heq horder⟩
+
+/-- Every quadratic model is continuous at the origin. -/
 theorem quadraticModel_continuousAt (a₀ a₁ a₂ : ℝ) :
     ContinuousAt (quadraticModel a₀ a₁ a₂) 0 := by
   unfold quadraticModel
@@ -46,13 +55,13 @@ def modelAt (a₀ a₁ a₂ : ℝ) :
   { continuousAt := quadraticModel_continuousAt a₀ a₁ a₂
     eqMod := EqModPow.refl 3 (quadraticModel a₀ a₁ a₂) }
 
-/-- Supporting fact: a quadratic model carries its own quadratic germ. -/
+/-- A quadratic model carries its own quadratic germ. -/
 def model (a₀ a₁ a₂ : ℝ) :
     HasQuadraticGerm (quadraticModel a₀ a₁ a₂) a₀ a₁ a₂ := by
   exact modelAt a₀ a₁ a₂
 
-/-- Supporting fact: a `C³` path with a quadratic germ has the
-    corresponding second iterated derivative at the origin. -/
+/-- A path that is `C³` at zero and has quadratic coefficient `a₂` in its germ
+has second iterated derivative `2 * a₂` at zero. -/
 theorem iteratedDeriv_two_eq_of_contDiffAt
     {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
@@ -110,7 +119,7 @@ theorem iteratedDeriv_two_eq_of_contDiffAt
     _ = deriv (fun r ↦ a₁ + 2 * a₂ * r) 0 := by rw [hmodelDeriv]
     _ = 2 * a₂ := hlinear'.deriv
 
-/-- Supporting fact: a pointwise equal representative carries the same
+/-- A pointwise equal representative carries the same
 quadratic germ. -/
 theorem congrFunction {f g : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂) (hfg : ∀ r, g r = f r) :
@@ -121,7 +130,7 @@ theorem congrFunction {f g : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
   rw [hfun]
   exact hf
 
-/-- Supporting fact: equal coefficient triples describe the same
+/-- Equal coefficient triples describe the same
 quadratic germ. -/
 theorem congrCoefficients {f : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
@@ -132,7 +141,7 @@ theorem congrCoefficients {f : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ
   subst b₂
   exact hf
 
-/-- Supporting fact: quadratic germs are closed under negation. -/
+/-- Quadratic germs are closed under negation. -/
 theorem neg {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂) :
     HasQuadraticGerm (fun r ↦ -f r) (-a₀) (-a₁) (-a₂) := by
@@ -146,7 +155,7 @@ theorem neg {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
       simp only [quadraticModel]
       ring
 
-/-- Supporting fact: quadratic germs are closed under addition. -/
+/-- Quadratic germs are closed under addition. -/
 theorem add {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
     (hg : HasQuadraticGerm g b₀ b₁ b₂) :
@@ -162,7 +171,7 @@ theorem add {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
       simp only [quadraticModel]
       ring
 
-/-- Supporting fact: quadratic germs are closed under subtraction. -/
+/-- Quadratic germs are closed under subtraction. -/
 theorem sub {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
     (hg : HasQuadraticGerm g b₀ b₁ b₂) :
@@ -178,7 +187,7 @@ theorem sub {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
       simp only [quadraticModel]
       ring
 
-/-- Supporting fact: multiplication convolves quadratic germ
+/-- Multiplication convolves quadratic germ
 coefficients and discards terms of order at least three. -/
 theorem mul {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
@@ -202,7 +211,7 @@ theorem mul {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
         ring
     exact hraw.trans htruncate
 
-/-- Supporting fact: multiplication by a constant scales every
+/-- Multiplication by a constant scales every
 quadratic germ coefficient. -/
 theorem constMul (c : ℝ) {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂) :
@@ -221,8 +230,8 @@ theorem constMul (c : ℝ) {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
   simp only [quadraticModel]
   ring
 
-/-- Supporting fact: the reciprocal of a nonvanishing quadratic germ
-has the standard reciprocal coefficients. -/
+/-- If the constant coefficient `a₀` is nonzero, the reciprocal path has the
+quadratic germ given by the reciprocal coefficients. -/
 theorem inv {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂) (ha₀ : a₀ ≠ 0) :
     HasQuadraticGerm (fun r ↦ (f r)⁻¹)
@@ -256,8 +265,8 @@ theorem inv {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
   · exact hf.continuousAt.inv₀ hf0
   · exact EqModPow.inv_of_mul_eq_one hproductOne hf.continuousAt hf0
 
-/-- Supporting fact: division by a nonvanishing quadratic germ is
-multiplication by its reciprocal germ. -/
+/-- If the denominator germ has nonzero constant coefficient `b₀`, the
+quotient germ is the product of the numerator and reciprocal germs. -/
 theorem div {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
     (hf : HasQuadraticGerm f a₀ a₁ a₂)
     (hg : HasQuadraticGerm g b₀ b₁ b₂) (hb₀ : b₀ ≠ 0) :
@@ -272,7 +281,7 @@ theorem div {f g : ℝ → ℝ} {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ}
   intro r
   rw [div_eq_mul_inv]
 
-/-- Supporting fact: the positive square root of a germ based at one
+/-- The positive square root of a germ based at one
 has coefficients obtained by solving the square equation through order two. -/
 theorem sqrtOne {f : ℝ → ℝ} {a₁ a₂ : ℝ}
     (hf : HasQuadraticGerm f 1 a₁ a₂) :
@@ -314,7 +323,7 @@ end HasQuadraticGerm
 /- The canonical base values in the mixed normal form are
    `(sLow,sHigh,gLow,gHigh) = (2,1,1,2)`. -/
 
-/-- Supporting fact: canonical spectral and gradient component germs
+/-- Canonical spectral and gradient component germs
     determine the recovered radius factor through quadratic order. -/
 theorem recoveryRadiusQuadraticGerm_of_componentGerms
     {sLow sHigh gLow gHigh : ℝ → ℝ}
@@ -351,7 +360,7 @@ theorem recoveryRadiusQuadraticGerm_of_componentGerms
     ring_nf
   exact hquotient.congrCoefficients hconstant hlinear hquadratic
 
-/-- Supporting fact: multiplying the recovered radius factor by the
+/-- Multiplying the recovered radius factor by the
     independent radius shifts the same quadratic germ by one order. -/
 theorem recoveryRadiusPathQuadraticGerm_of_componentGerms
     {sLow sHigh gLow gHigh : ℝ → ℝ}
@@ -382,8 +391,9 @@ theorem recoveryRadiusPathQuadraticGerm_of_componentGerms
     ring
   exact hproduct.congrCoefficients hconstant hlinear hquadratic
 
-/-- Supporting Lemma companion: the five first-leg residual coordinates along the
-independent-radius path have their explicit quadratic germs. -/
+/-- The three first-leg metric residual coordinates along `p = 2 + P * b * r`
+and `h = 1 + J * b * r`, and the two first-leg gradient residual coordinates
+along the same `p` path, have the displayed quadratic germs in `r`. -/
 theorem independentFirstResidualQuadraticGerms (b P J : ℝ) :
     HasQuadraticGerm
         (fun r ↦ (independentFirstResiduals b r (2 + P * b * r) (1 + J * b * r)).1)

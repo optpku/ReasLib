@@ -7,6 +7,7 @@ Authors: Wanli Ma
 module
 
 public import ReasLib.Algebra.Ring.Identities
+public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Continuity
@@ -14,6 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
+
+open scoped BigOperators
+
+/-- The real epigraph of `x ↦ x * Real.log x` on the closed half-line `[0, ∞)`. -/
+noncomputable abbrev Real.mulLogEpigraph : Set (ℝ × ℝ) :=
+  constrainedEpigraph (Set.Ici (0 : ℝ))
+    (fun x : ℝ ↦ ((x * Real.log x : ℝ) : WithTop ℝ))
+
+/-- A real pair `(x, t)` belongs to the epigraph of `x ↦ x * Real.log x` on `[0, ∞)`
+exactly when `0 ≤ x` and `x * Real.log x ≤ t`. -/
+@[simp] theorem Real.mem_mulLogEpigraph_iff {x t : ℝ} :
+    (x, t) ∈ Real.mulLogEpigraph ↔ 0 ≤ x ∧ x * Real.log x ≤ t := by
+  rw [Real.mulLogEpigraph, mem_constrainedEpigraph_iff]
+  change (0 ≤ x ∧ ((x * Real.log x : ℝ) : WithTop ℝ) ≤ (t : WithTop ℝ)) ↔
+    0 ≤ x ∧ x * Real.log x ≤ t
+  rw [WithTop.coe_le_coe]
 
 /-- The function `x ↦ x * Real.log x - x² / 2` is convex on the closed unit interval. -/
 lemma convexOn_mul_log_sub_half_sq :
@@ -74,6 +91,46 @@ lemma coordEntropyGap_ge_weightedSquareDefect
     congrArg (fun t : ℝ ↦ t / 2) (weighted_square_defect_eq (a := a) (b := b) (u := u) (v := v) hab)
   -- Rearranging the two scalar identities leaves exactly the desired Jensen gap.
   linarith
+
+/-- For nonnegative weights `a` and `b`, if positivity of `a` implies positivity of `b`,
+the weighted logarithmic gap dominates the weight difference `a - b`. -/
+theorem Real.sub_le_mul_log_sub_log {a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : 0 < a → 0 < b) :
+    a - b ≤ a * (Real.log a - Real.log b) := by
+  by_cases ha0 : a = 0
+  · -- At zero reference weight, the right-hand side is nonpositive.
+    simpa [ha0] using hb
+  have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+  have hb_pos : 0 < b := hab ha_pos
+  have hbase : a / b - 1 ≤ (a / b) * Real.log (a / b) :=
+    Real.self_sub_one_le_mul_log (x := a / b) (div_nonneg ha hb)
+  have hscaled : b * (a / b - 1) ≤ b * ((a / b) * Real.log (a / b)) :=
+    mul_le_mul_of_nonneg_left hbase hb
+  have hleft : b * (a / b - 1) = a - b := by
+    field_simp [ha_pos.ne, hb_pos.ne]
+  have hright :
+      b * ((a / b) * Real.log (a / b)) = a * (Real.log a - Real.log b) := by
+    rw [Real.log_div ha_pos.ne' hb_pos.ne']
+    field_simp [ha_pos.ne, hb_pos.ne]
+  -- Rescale the standard inequality for `x * log x` back to `(a, b)`.
+  rw [hleft, hright] at hscaled
+  exact hscaled
+
+/-- For nonnegative weights `u` and `v` on a finite type with equal total mass,
+if `v` is positive wherever `u` is positive, the `u`-weighted sum of `log v`
+is at most the `u`-weighted sum of `log u`. -/
+theorem Real.sum_mul_log_le_sum_mul_log_self
+    {ι : Type*} [Fintype ι] (u v : ι → ℝ)
+    (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ v i)
+    (hsum : ∑ i, u i = ∑ i, v i) (hpos : ∀ i, 0 < u i → 0 < v i) :
+    ∑ i, u i * Real.log (v i) ≤ ∑ i, u i * Real.log (u i) := by
+  have hbound :
+      ∑ i, (u i - v i) ≤ ∑ i, u i * (Real.log (u i) - Real.log (v i)) :=
+    Finset.sum_le_sum fun i _ ↦ Real.sub_le_mul_log_sub_log (hu i) (hv i) (hpos i)
+  -- Equal total mass makes the sum of the weight differences vanish.
+  rw [Finset.sum_sub_distrib, hsum, sub_self] at hbound
+  simp only [mul_sub, Finset.sum_sub_distrib] at hbound
+  exact sub_nonneg.mp hbound
 
 /-- For positive `a, b ≤ 1`, the logarithmic gap dominates the squared coordinate gap:
 `(a - b)² ≤ (a - b) * (log a - log b)`. -/

@@ -1,0 +1,255 @@
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.TangentCone.Real
+
+@[expose] public section
+
+noncomputable section
+
+universe u v
+
+section
+
+variable {X : Type u} {Y : Type v}
+variable [NormedAddCommGroup X] [NormedSpace ℝ X]
+variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+/-- `HasOneSidedDirectionalDerivAt F v x h` means that the right directional derivative of
+`F : X → Y` at `x` in the direction `h` exists and equals `v`. -/
+def HasOneSidedDirectionalDerivAt (F : X → Y) (v : Y) (x h : X) : Prop :=
+  HasDerivWithinAt (fun t : ℝ ↦ F (x + t • h)) v (Set.Ici 0) 0
+
+/-- The right directional derivative value `F'(x; h)` of `F : X → Y` at `x` in the direction
+`h`, computed as the derivative within `Set.Ici 0` of `t ↦ F (x + t • h)` at zero.
+The value is zero when this restriction is not differentiable within the half-line at zero. -/
+def oneSidedDirectionalDeriv (F : X → Y) (x h : X) : Y :=
+  derivWithin (fun t : ℝ ↦ F (x + t • h)) (Set.Ici 0) 0
+
+/-- If the right directional derivative of `F` at `x` in the
+direction `h` exists with value `v`, then `oneSidedDirectionalDeriv F x h` recovers that
+value. -/
+theorem HasOneSidedDirectionalDerivAt.oneSidedDirectionalDeriv_eq
+    {F : X → Y} {v : Y} {x h : X}
+    (hF : HasOneSidedDirectionalDerivAt F v x h) :
+    oneSidedDirectionalDeriv F x h = v := by
+  -- Unfold the one-sided wrapper definitions to reach the standard `derivWithin` statement.
+  simp only [HasOneSidedDirectionalDerivAt, oneSidedDirectionalDeriv] at hF ⊢
+  -- Recover the derivative value from the existing `HasDerivWithinAt` witness on `Set.Ici 0`.
+  exact hF.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))
+
+end
+
+open Filter
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- `HasDirectionalTraceWithinDomain Y x d` means that the forward ray `x + t • d` stays in `Y`
+for all sufficiently small positive `t`. -/
+def HasDirectionalTraceWithinDomain (Y : Set X) (x : Y) (d : X) : Prop :=
+  ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), (x : X) + t • d ∈ Y
+
+/-- Unfolding formula for `HasDirectionalTraceWithinDomain`. -/
+theorem hasDirectionalTraceWithinDomain_iff {Y : Set X} {x : Y} {d : X} :
+    HasDirectionalTraceWithinDomain Y x d ↔
+      ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), (x : X) + t • d ∈ Y :=
+  Iff.rfl
+
+/-- The one-sided time domain used for directional derivatives along `d` inside `Y`. -/
+def directionalDerivWithinDomain (Y : Set X) (x : Y) (d : X) : Set ℝ :=
+  {t : ℝ | 0 ≤ t ∧ (x : X) + t • d ∈ Y}
+
+/-- Membership in `directionalDerivWithinDomain Y x d` means nonnegative time and domain
+membership along the ray starting at `x` in direction `d`. -/
+theorem mem_directionalDerivWithinDomain {Y : Set X} {x : Y} {d : X} {t : ℝ} :
+    t ∈ directionalDerivWithinDomain Y x d ↔ 0 ≤ t ∧ (x : X) + t • d ∈ Y :=
+  Iff.rfl
+
+/-- The right directional derivative of `f` at `x` within `Y` in direction `d` has value `f'`
+if the forward ray stays in `Y` for small positive times and `t ↦ f (x + t • d)` has
+derivative `f'` at zero within the admissible nonnegative times. -/
+structure HasDirectionalDerivWithinAt
+    (Y : Set X) (f : X → ℝ) (f' : ℝ) (x : Y) (d : X) : Prop where
+  /-- The forward ray `x + t • d` stays in the domain `Y` for small positive `t`. -/
+  hasDirectionalTraceWithinDomain : HasDirectionalTraceWithinDomain Y x d
+  /-- The curve `t ↦ f (x + t • d)` has right derivative `f'` at `0` along the admissible
+  nonnegative times staying in `Y`. -/
+  hasDerivWithinAt :
+    HasDerivWithinAt
+      (fun t : ℝ ↦ f ((x : X) + t • d))
+      f'
+      (directionalDerivWithinDomain Y x d)
+      0
+
+/-- Unfolding formula for `HasDirectionalDerivWithinAt`. -/
+theorem hasDirectionalDerivWithinAt_iff
+    {Y : Set X} {f : X → ℝ} {f' : ℝ} {x : Y} {d : X} :
+    HasDirectionalDerivWithinAt Y f f' x d ↔
+      HasDirectionalTraceWithinDomain Y x d ∧
+        HasDerivWithinAt
+          (fun t : ℝ ↦ f ((x : X) + t • d))
+          f'
+          (directionalDerivWithinDomain Y x d)
+          0 := by
+  constructor
+  · intro h
+    exact ⟨h.hasDirectionalTraceWithinDomain, h.hasDerivWithinAt⟩
+  · rintro ⟨htrace, hderiv⟩
+    exact ⟨htrace, hderiv⟩
+
+/-- The directional derivative value is the derivative at zero of `t ↦ f (x + t • d)`
+within the nonnegative times for which the ray lies in `Y`. -/
+def directionalDerivWithin (Y : Set X) (f : X → ℝ) (x : Y) (d : X) : ℝ :=
+  derivWithin
+    (fun t : ℝ ↦ f ((x : X) + t • d))
+    (directionalDerivWithinDomain Y x d)
+    0
+
+/-- Unfolding formula for `directionalDerivWithin`. -/
+theorem directionalDerivWithin_eq_derivWithin (Y : Set X) (f : X → ℝ) (x : Y) (d : X) :
+    directionalDerivWithin Y f x d =
+      derivWithin
+        (fun t : ℝ ↦ f ((x : X) + t • d))
+        (directionalDerivWithinDomain Y x d)
+        0 :=
+  rfl
+
+/-- If the forward ray stays in `Y` for small positive times, the admissible time domain
+agrees with `Set.Ici 0` near zero. -/
+theorem directionalDerivWithinDomain_eventuallyEq_Ici
+    {Y : Set X} {x : Y} {d : X} (htrace : HasDirectionalTraceWithinDomain Y x d) :
+    directionalDerivWithinDomain Y x d =ᶠ[nhds (0 : ℝ)] Set.Ici 0 := by
+  -- Restrict to a neighborhood where every positive time already stays inside `Y`.
+  rcases mem_nhdsWithin_iff_exists_mem_nhds_inter.mp htrace with ⟨u, hu_nhds, hu_subset⟩
+  refine Filter.mem_of_superset hu_nhds ?_
+  intro t htu
+  apply propext
+  constructor
+  · intro ht
+    exact ht.1
+  · intro ht0
+    refine ⟨ht0, ?_⟩
+    by_cases hzero : t = 0
+    · simp [hzero, x.2]
+    · exact hu_subset ⟨htu, lt_of_le_of_ne ht0 (Ne.symm hzero)⟩
+
+/-- If the forward ray stays in `Y` for small positive times, a scalar derivative of
+`t ↦ f (x + t • d)` at zero within `Set.Ici 0` gives the same directional derivative within `Y`. -/
+def HasDirectionalDerivWithinAt.of_hasDerivWithinAt_Ici
+    {Y : Set X} {f : X → ℝ} {f' : ℝ} {x : Y} {d : X}
+    (htrace : HasDirectionalTraceWithinDomain Y x d)
+    (hderiv : HasDerivWithinAt (fun t : ℝ ↦ f ((x : X) + t • d)) f' (Set.Ici 0) 0) :
+    HasDirectionalDerivWithinAt Y f f' x d :=
+  ⟨htrace, (hasDerivWithinAt_congr_set
+    (directionalDerivWithinDomain_eventuallyEq_Ici htrace)).mpr hderiv⟩
+
+/-- If the directional derivative exists with value `f'`, then `directionalDerivWithin Y f x d`
+recovers that value. -/
+theorem HasDirectionalDerivWithinAt.directionalDerivWithin_eq
+    {Y : Set X} {f : X → ℝ} {f' : ℝ} {x : Y} {d : X}
+    (h : HasDirectionalDerivWithinAt Y f f' x d) :
+    directionalDerivWithin Y f x d = f' := by
+  -- Normalize the admissible time domain to `Set.Ici 0` so the standard one-sided derivative API
+  -- can recover the derivative value.
+  have hdomain :
+      directionalDerivWithinDomain Y x d =ᶠ[nhds (0 : ℝ)] Set.Ici 0 :=
+    directionalDerivWithinDomain_eventuallyEq_Ici h.hasDirectionalTraceWithinDomain
+  have hderivIci :
+      HasDerivWithinAt
+        (fun t : ℝ ↦ f ((x : X) + t • d))
+        f'
+        (Set.Ici 0)
+        0 := by
+    exact h.hasDerivWithinAt.congr_set hdomain
+  -- With the normalized domain in place, `derivWithin` equals the prescribed derivative.
+  unfold directionalDerivWithin
+  rw [derivWithin_congr_set hdomain]
+  exact hderivIci.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))
+
+/-- Puncturing the admissible time domain at zero leaves exactly the positive times
+for which the forward ray stays in `Y`. -/
+theorem directionalDerivWithinDomain_sdiff_zero_eq
+    {Y : Set X} {x : Y} {d : X} :
+    directionalDerivWithinDomain Y x d \ ({0} : Set ℝ) =
+      Set.Ioi 0 ∩ {t : ℝ | (x : X) + t • d ∈ Y} := by
+  ext t
+  constructor
+  · intro ht
+    rcases ht with ⟨ht, ht0⟩
+    have htne : t ≠ 0 := by simpa using ht0
+    exact ⟨lt_of_le_of_ne ht.1 htne.symm, ht.2⟩
+  · rintro ⟨ht0, htY⟩
+    refine ⟨⟨le_of_lt ht0, htY⟩, ?_⟩
+    simpa using ht0.ne'
+
+/-- A function is directionally differentiable at `x` within `Y` if every direction
+admits a right directional derivative there. -/
+structure DirectionallyDifferentiableWithinAt (Y : Set X) (f : X → ℝ) (x : Y) : Prop where
+  /-- Every direction has a right directional derivative at `x` within the domain `Y`. -/
+  exists_hasDirectionalDerivWithinAt (d : X) :
+    ∃ f' : ℝ, HasDirectionalDerivWithinAt Y f f' x d
+
+/-- A family `g` of right directional derivative values for `f` at `x` within `Y` gives
+directional differentiability there when `g d` is a derivative in every direction `d`. -/
+def DirectionallyDifferentiableWithinAt.of_hasDirectionalDerivWithinAt
+    {Y : Set X} {f : X → ℝ} {x : Y} (g : X → ℝ)
+    (h : ∀ d, HasDirectionalDerivWithinAt Y f (g d) x d) :
+    DirectionallyDifferentiableWithinAt Y f x :=
+  ⟨fun d ↦ ⟨g d, h d⟩⟩
+
+/-- Unfolding formula for `DirectionallyDifferentiableWithinAt`. -/
+theorem directionallyDifferentiableWithinAt_iff {Y : Set X} {f : X → ℝ} {x : Y} :
+    DirectionallyDifferentiableWithinAt Y f x ↔
+      ∀ d : X, ∃ f' : ℝ, HasDirectionalDerivWithinAt Y f f' x d := by
+  constructor
+  · intro h
+    exact h.exists_hasDirectionalDerivWithinAt
+  · intro h
+    exact ⟨h⟩
+
+/-- On the whole space, the admissible directional times are precisely the nonnegative reals. -/
+private theorem directionalDerivWithinDomain_univ (x d : X) :
+    directionalDerivWithinDomain Set.univ ⟨x, by simp⟩ d = Set.Ici 0 := by
+  ext t
+  simp [directionalDerivWithinDomain]
+
+/-- On the whole space, a prescribed directional derivative within the domain is
+equivalent to the one-sided directional derivative with the same value. -/
+theorem hasDirectionalDerivWithinAt_univ_iff_hasOneSidedDirectionalDerivAt
+    {f : X → ℝ} {f' : ℝ} {x d : X} :
+    HasDirectionalDerivWithinAt Set.univ f f' ⟨x, by simp⟩ d ↔
+      HasOneSidedDirectionalDerivAt f f' x d := by
+  rw [hasDirectionalDerivWithinAt_iff]
+  constructor
+  · rintro ⟨_, hderiv⟩
+    rw [HasOneSidedDirectionalDerivAt]
+    simpa [directionalDerivWithinDomain_univ x d] using hderiv
+  · intro h
+    refine ⟨?_, ?_⟩
+    · rw [hasDirectionalTraceWithinDomain_iff]
+      exact Filter.Eventually.of_forall (fun t ↦ by simp)
+    · rw [HasOneSidedDirectionalDerivAt] at h
+      simpa [directionalDerivWithinDomain_univ x d] using h
+
+/-- On the whole space, the directional derivative within the domain equals the
+one-sided directional derivative. -/
+theorem directionalDerivWithin_univ_eq_oneSidedDirectionalDeriv
+    (f : X → ℝ) (x d : X) :
+    directionalDerivWithin Set.univ f ⟨x, by simp⟩ d = oneSidedDirectionalDeriv f x d := by
+  unfold directionalDerivWithin oneSidedDirectionalDeriv
+  rw [directionalDerivWithinDomain_univ x d]
+
+/-- On the whole space, directional differentiability is equivalent to existence
+of a one-sided directional derivative in each direction. -/
+theorem directionallyDifferentiableWithinAt_univ_iff
+    {f : X → ℝ} {x : X} :
+    DirectionallyDifferentiableWithinAt Set.univ f ⟨x, by simp⟩ ↔
+      ∀ d : X, ∃ f' : ℝ, HasOneSidedDirectionalDerivAt f f' x d := by
+  rw [directionallyDifferentiableWithinAt_iff]
+  constructor
+  · intro h d
+    rcases h d with ⟨f', hf'⟩
+    exact ⟨f', hasDirectionalDerivWithinAt_univ_iff_hasOneSidedDirectionalDerivAt.mp hf'⟩
+  · intro h d
+    rcases h d with ⟨f', hf'⟩
+    exact ⟨f', hasDirectionalDerivWithinAt_univ_iff_hasOneSidedDirectionalDerivAt.mpr hf'⟩

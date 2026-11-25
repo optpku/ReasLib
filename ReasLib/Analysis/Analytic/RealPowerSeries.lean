@@ -644,6 +644,166 @@ theorem summable_abs_shifted_coeff_of_Ioo_subset
   rw [hTargetEq]
   exact hSummableTarget
 
+/-- If a real power series is summable on a centered open interval, the sums of
+the absolute factorial-weighted rows for its shift to the center of a contained
+interval of radius `s` are bounded by `C * (s - ε)⁻¹ ^ m` for one `C > 0` and
+all orders `m`, whenever `0 < ε < s`. -/
+theorem tsum_abs_shifted_coeff_le_of_subradius
+    (a : ℝ)
+    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)
+    (hsummable :
+      ∀ x ∈ Set.Ioo (a - r) (a + r),
+        Summable (fun n : ℕ => c n * (x - a) ^ n))
+    {b s : ℝ} (hs : 0 < s)
+    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo (a - r) (a + r))
+    (ε : ℝ) (hε0 : 0 < ε) (hεs : ε < s) :
+    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ,
+      (∑' n : ℕ,
+        |((Nat.factorial (n + m) : ℝ) /
+              ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+            (b - a) ^ n * c (n + m)|) ≤ C * ((s - ε)⁻¹) ^ m := by
+  have hCenter :=
+    Real.center_distance_le_sub_of_Ioo_subset a b r s hs hsub
+  have hDistLe : |b - a| ≤ r - s := by
+    simpa [abs_sub_comm] using hCenter.1
+  let δ : ℝ := ε / 2
+  have hδ0 : 0 < δ := by
+    dsimp [δ]
+    linarith
+  have hδs : δ < s := by
+    dsimp [δ]
+    linarith
+  have hs_le_r : s ≤ r := by
+    linarith [hDistLe, abs_nonneg (b - a)]
+  have hδr : δ < r := lt_of_lt_of_le hδs hs_le_r
+  have hρ0 : 0 < r - δ := sub_pos.mpr hδr
+  let ρ : ℝ := r - δ
+  let x : ℝ := |b - a|
+  have hxnonneg : 0 ≤ x := by
+    simp [x]
+  have hxle : x ≤ r - s := by
+    simpa [x] using hDistLe
+  have hxltρ : x < ρ := by
+    have hrs : r - s < r - δ := by
+      linarith [hδs]
+    exact lt_of_le_of_lt (by simpa [x] using hDistLe) (by simpa [ρ] using hrs)
+  have hρpos : 0 < ρ := by
+    simpa [ρ] using hρ0
+  have hxAbs : |x| < ρ := by
+    simpa [abs_of_nonneg hxnonneg] using hxltρ
+  have hsε0 : 0 < s - ε := sub_pos.mpr hεs
+  have hGap : s - ε ≤ ρ - x := by
+    have hFirst : s - ε ≤ s - δ := by
+      dsimp [δ]
+      linarith
+    have hSecond : s - δ ≤ ρ - x := by
+      dsimp [ρ]
+      linarith [hxle]
+    exact le_trans hFirst hSecond
+  obtain ⟨K, hK0, hKbound⟩ :=
+    powerSeries_coeff_le_of_subradius a hr c hsummable δ hδ0 hδr
+  have hAbsSummable :
+      ∀ m : ℕ,
+        Summable
+          (fun n : ℕ =>
+            |((Nat.factorial (n + m) : ℝ) /
+                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+                (b - a) ^ n * c (n + m)|) :=
+    summable_abs_shifted_coeff_of_Ioo_subset
+      a hr c hsummable hs hsub
+  refine ⟨K * ρ * (s - ε)⁻¹, ?_, ?_⟩
+  · exact mul_pos (mul_pos hK0 hρpos) (inv_pos.mpr hsε0)
+  · intro m
+    let term : ℕ → ℝ :=
+      fun n =>
+        ((Nat.factorial (n + m) : ℝ) /
+              ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+            (b - a) ^ n * c (n + m)
+    let major : ℕ → ℝ :=
+      fun n =>
+        ((Nat.factorial (n + m) : ℝ) /
+              ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+            x ^ n * (ρ⁻¹) ^ (n + m)
+    have hMajorNonneg : ∀ n : ℕ, 0 ≤ major n := by
+      intro n
+      dsimp [major]
+      positivity
+    have hScaled :=
+      scaledGeometricSeries_tsum_and_summable_abs
+        ρ x m hρpos hxAbs
+    have hMajorSummable : Summable major := by
+      have hSummableAbs : Summable (fun n : ℕ => |major n|) := by
+        simpa [major] using hScaled.2
+      have hAbsEq : (fun n : ℕ => |major n|) = major := by
+        funext n
+        exact abs_of_nonneg (hMajorNonneg n)
+      rw [hAbsEq] at hSummableAbs
+      exact hSummableAbs
+    have hPointwise : ∀ n : ℕ, |term n| ≤ K * major n := by
+      intro n
+      have hCoeff : |c (n + m)| ≤ K * (ρ⁻¹) ^ (n + m) := by
+        simpa [ρ] using hKbound (n + m)
+      have hRatioNonneg :
+          0 ≤
+            ((Nat.factorial (n + m) : ℝ) /
+                ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) := by
+        positivity
+      have hAbsMain :
+          |((Nat.factorial (n + m) : ℝ) /
+                ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+              (b - a) ^ n| =
+            ((Nat.factorial (n + m) : ℝ) /
+                ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) * x ^ n := by
+        rw [abs_mul, abs_of_nonneg hRatioNonneg, abs_pow]
+      calc
+        |term n|
+            =
+              |((Nat.factorial (n + m) : ℝ) /
+                    ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+                  (b - a) ^ n| * |c (n + m)| := by
+                dsimp [term]
+                rw [abs_mul]
+        _ ≤
+              |((Nat.factorial (n + m) : ℝ) /
+                    ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+                  (b - a) ^ n| * (K * (ρ⁻¹) ^ (n + m)) := by
+              exact mul_le_mul_of_nonneg_left hCoeff (abs_nonneg _)
+        _ = K *
+              (((Nat.factorial (n + m) : ℝ) /
+                    ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
+                  x ^ n * (ρ⁻¹) ^ (n + m)) := by
+              rw [hAbsMain]
+              ring
+        _ = K * major n := by
+              rfl
+    have hTermAbsSummable : Summable (fun n : ℕ => |term n|) := by
+      simpa [term, mul_assoc] using hAbsSummable m
+    have hMajorScaledSummable : Summable (fun n : ℕ => K * major n) :=
+      hMajorSummable.mul_left K
+    have hTsumBound : (∑' n : ℕ, |term n|) ≤ ∑' n : ℕ, K * major n := by
+      exact Summable.tsum_le_tsum hPointwise hTermAbsSummable hMajorScaledSummable
+    have hMajorClosed :
+        (∑' n : ℕ, major n) = ρ / (ρ - x) ^ (m + 1) := by
+      simpa [major] using hScaled.1.symm
+    have hGapPos : 0 < ρ - x := sub_pos.mpr hxltρ
+    have hInvCompare : (ρ - x)⁻¹ ≤ (s - ε)⁻¹ := by
+      simpa [one_div] using one_div_le_one_div_of_le hsε0 hGap
+    have hPowCompare :
+        ((ρ - x)⁻¹) ^ (m + 1) ≤ ((s - ε)⁻¹) ^ (m + 1) := by
+      exact pow_le_pow_left₀ (inv_nonneg.mpr (le_of_lt hGapPos)) hInvCompare (m + 1)
+    have hKρNonneg : 0 ≤ K * ρ := mul_nonneg (le_of_lt hK0) (le_of_lt hρpos)
+    calc
+      (∑' n : ℕ, |term n|) ≤ ∑' n : ℕ, K * major n := hTsumBound
+      _ = K * (∑' n : ℕ, major n) := by rw [tsum_mul_left]
+      _ = K * (ρ / (ρ - x) ^ (m + 1)) := by rw [hMajorClosed]
+      _ = (K * ρ) * ((ρ - x)⁻¹) ^ (m + 1) := by
+            simp [div_eq_mul_inv, mul_assoc, inv_pow]
+      _ ≤ (K * ρ) * ((s - ε)⁻¹) ^ (m + 1) :=
+            mul_le_mul_of_nonneg_left hPowCompare hKρNonneg
+      _ = K * ρ * (s - ε)⁻¹ * ((s - ε)⁻¹) ^ m := by
+            rw [pow_succ]
+            ring
+
 end ReasLib
 
 open scoped BigOperators Topology

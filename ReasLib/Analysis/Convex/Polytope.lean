@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Defs.Filter
 import Mathlib.Data.Set.Finite.Basic
@@ -46,3 +48,21 @@ theorem isCompactConvexPolytope_iff_isCompact_and_isPolytope {E : Type u}
 
 end Set
 
+universe u
+
+/-- A continuous linear equivalence sends a polytope to a polytope by mapping a finite
+generating set to a finite generating set of the image. -/
+theorem isPolytope_image_continuousLinearEquiv
+    {E F : Type u}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : E ≃L[ℝ] F)
+    {Q : Set E}
+    (hQ : Q.IsPolytope ℝ) :
+    (e '' Q).IsPolytope ℝ := by
+  rcases hQ with ⟨V, hV, hVQ⟩
+  refine ⟨(e : E → F) '' V, hV.image e, ?_⟩
+  calc
+    e '' Q = e '' convexHull ℝ V := by rw [hVQ]
+    _ = convexHull ℝ (e '' V) := by
+          simpa using (LinearMap.image_convexHull e.toLinearMap V)

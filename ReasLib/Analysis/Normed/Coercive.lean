@@ -123,4 +123,21 @@ theorem isCoerciveRealFunction_iff {J : H → ℝ} :
   · intro hJ f hf
     simpa [Function.comp_def] using hJ ((tendsto_norm_atTop_iff_cobounded).2 hf)
 
+/-- If the values of a coercive real-valued function along a sequence are bounded above,
+then the sequence is norm-bounded. -/
+theorem exists_norm_le_of_coercive_of_bddAbove {J : H → ℝ} {f : ℕ → H}
+    (hJ_coercive : IsCoerciveRealFunction J) (hJ_bdd : BddAbove (Set.range fun n ↦ J (f n))) :
+    ∃ R, ∀ n, ‖f n‖ ≤ R := by
+  obtain ⟨A, hA⟩ := hJ_bdd
+  have hEventually : ∀ᶠ x in Bornology.cobounded H, A + 1 ≤ J x :=
+    (tendsto_atTop.1 hJ_coercive) (A + 1)
+  have hSublevel : Bornology.IsBounded {x | J x ≤ A} := by
+    apply Bornology.isBounded_def.mpr
+    filter_upwards [hEventually] with x hx
+    exact not_le_of_gt ((lt_add_of_pos_right A zero_lt_one).trans_le hx)
+  have hRange : Bornology.IsBounded (Set.range f) :=
+    hSublevel.subset (Set.range_subset_iff.mpr fun n ↦ hA ⟨n, rfl⟩)
+  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hRange
+  exact ⟨R, fun n ↦ hR (f n) (Set.mem_range_self n)⟩
+
 end

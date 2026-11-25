@@ -18,7 +18,8 @@ open Asymptotics
 
 namespace DFP.TwoLeg
 
-/-- Two real germs agree through order `n - 1` at the origin. -/
+/-- The difference of two real functions is Big-O of `ε ^ n` on the full neighborhood of zero. -/
+@[expose]
 def EqModPow (n : ℕ) (f g : ℝ → ℝ) : Prop :=
   (fun ε => f ε - g ε) =O[𝓝 0] (fun ε => ε ^ n)
 

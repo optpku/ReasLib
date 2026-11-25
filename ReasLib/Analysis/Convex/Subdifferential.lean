@@ -276,6 +276,27 @@ lemma subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound
     linarith
   simpa [sub_eq_add_neg] using hpairing
 
+/-- Strong monotonicity bounds the increase in subgradient evaluation along the direction
+from the base point to a line point at a positive parameter. -/
+lemma subdifferential_strong_monotonicity.lineSlopeGap
+    {f : E → EReal} {σ : ℝ} (hmono : subdifferential_strong_monotonicity f σ)
+    {x y : E} {t : ℝ} (ht : 0 < t) {g₀ gₜ : Module.Dual ℝ E}
+    (hg₀ : g₀ ∈ ∂f(x)) (hgₜ : gₜ ∈ ∂f(AffineMap.lineMap x y t)) :
+    σ * t * ‖y - x‖ ^ (2 : ℕ) ≤ gₜ (y - x) - g₀ (y - x) := by
+  have hmono' :=
+    hmono.apply (AffineMap.lineMap x y t) x hgₜ hg₀
+  have hline_sub :
+      AffineMap.lineMap x y t - x = t • (y - x) := by
+    -- Rewrite the segment displacement from `x` as the obvious scalar multiple of `y - x`.
+    simpa using AffineMap.lineMap_vsub_left x y t
+  rw [hline_sub, map_smul, smul_eq_mul, LinearMap.sub_apply, norm_smul, Real.norm_eq_abs,
+    abs_of_pos ht] at hmono'
+  have hmono'' :
+      σ * (t * ‖y - x‖) ^ (2 : ℕ) ≤ t * (gₜ (y - x) - g₀ (y - x)) := by
+    simpa [pow_two, sub_eq_add_neg, mul_add, add_comm, add_left_comm, add_assoc, mul_assoc,
+      mul_left_comm, mul_comm] using hmono'
+  nlinarith
+
 end
 
 section

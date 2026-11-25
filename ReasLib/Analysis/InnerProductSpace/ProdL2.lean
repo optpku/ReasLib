@@ -1,0 +1,152 @@
+module
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+
+public section
+
+noncomputable section
+
+namespace L2Prod
+
+/-- The seminormed additive group on a raw product transported from its `L²` model. -/
+@[expose, reducible] noncomputable def seminormedAddCommGroupToProd (E F : Type*)
+    [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] :
+    SeminormedAddCommGroup (E × F) :=
+  WithLp.seminormedAddCommGroupToProd 2 E F
+
+/-- The normed additive group on a raw product transported from its `L²` model. -/
+@[expose, reducible] noncomputable def normedAddCommGroupToProd (E F : Type*)
+    [NormedAddCommGroup E] [NormedAddCommGroup F] :
+    NormedAddCommGroup (E × F) :=
+  WithLp.normedAddCommGroupToProd 2 E F
+
+/-- The normed-space structure on a raw product transported from its `L²` model. -/
+@[reducible] noncomputable def normedSpaceToProd (E F R : Type*)
+    [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+    [NormedField R] [NormedSpace R E] [NormedSpace R F] :
+    let _ := seminormedAddCommGroupToProd E F
+    NormedSpace R (E × F) := by
+  -- Local instance justification (defeq pin): the transported product norm must match the structure returned.
+  -- Local instance justification (defeq pin): the inner product is defined for the transported product norm.
+  letI := seminormedAddCommGroupToProd E F
+  exact WithLp.normedSpaceSeminormedAddCommGroupToProd 2 E F (R := R)
+
+/-- The real inner-product structure on a raw product transported from its `L²` model. -/
+@[reducible] noncomputable def innerProductSpaceToProd (E F : Type*)
+    [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] :
+    let _ := seminormedAddCommGroupToProd E F
+    InnerProductSpace ℝ (E × F) := by
+  -- Local instance justification (defeq pin): the inner product structure uses
+  letI := seminormedAddCommGroupToProd E F
+  -- Local instance justification (defeq pin): the inner product structure uses the transported normed-space structure.
+  letI : NormedSpace ℝ (E × F) :=
+    WithLp.normedSpaceSeminormedAddCommGroupToProd 2 E F
+  exact {
+    inner := fun x y => inner ℝ (WithLp.toLp 2 x) (WithLp.toLp 2 y)
+    norm_sq_eq_re_inner := by
+      intro x
+      change ‖WithLp.toLp 2 x‖ ^ 2 =
+        RCLike.re (inner ℝ (WithLp.toLp 2 x) (WithLp.toLp 2 x))
+      exact InnerProductSpace.norm_sq_eq_re_inner (WithLp.toLp 2 x)
+    conj_inner_symm := by
+      intro x y
+      change inner ℝ (WithLp.toLp 2 y) (WithLp.toLp 2 x) =
+        inner ℝ (WithLp.toLp 2 x) (WithLp.toLp 2 y)
+      simpa using real_inner_comm (WithLp.toLp 2 x) (WithLp.toLp 2 y)
+    add_left := by
+      intro x y z
+      change inner ℝ (WithLp.toLp 2 x + WithLp.toLp 2 y) (WithLp.toLp 2 z) =
+        inner ℝ (WithLp.toLp 2 x) (WithLp.toLp 2 z) +
+          inner ℝ (WithLp.toLp 2 y) (WithLp.toLp 2 z)
+      exact inner_add_left (WithLp.toLp 2 x) (WithLp.toLp 2 y) (WithLp.toLp 2 z)
+    smul_left := by
+      intro x y r
+      change inner ℝ (r • WithLp.toLp 2 x) (WithLp.toLp 2 y) =
+        r * inner ℝ (WithLp.toLp 2 x) (WithLp.toLp 2 y)
+      simpa using real_inner_smul_left (WithLp.toLp 2 x) (WithLp.toLp 2 y) r }
+
+/-- Completeness of a raw product equipped with its transported `L²` structure. -/
+@[reducible] noncomputable def completeSpaceToProd (E F : Type*)
+    [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+    [CompleteSpace E] [CompleteSpace F] :
+    CompleteSpace (E × F) := by
+  -- Local instance justification (defeq pin): completeness is for the transported product topology.
+  letI := seminormedAddCommGroupToProd E F
+  infer_instance
+
+end L2Prod
+
+end
+
+end
+
+@[expose] public section
+
+open scoped InnerProductSpace
+
+universe u
+
+/-- The `ℓ²` product of a type `H` with the real line. -/
+abbrev HilbertProd2 (H : Type u) : Type u := WithLp 2 (H × ℝ)
+
+namespace HilbertProd2
+
+/-- Construct a point of `HilbertProd2 H` from its two coordinates. -/
+def mk {H : Type u} (v : H) (r : ℝ) : HilbertProd2 H :=
+  WithLp.toLp 2 (v, r)
+
+/-- The `H`-coordinate of a point of `HilbertProd2 H`. -/
+def fst {H : Type u} (x : HilbertProd2 H) : H :=
+  (WithLp.ofLp x).1
+
+/-- The real coordinate of a point of `HilbertProd2 H`. -/
+def snd {H : Type u} (x : HilbertProd2 H) : ℝ :=
+  (WithLp.ofLp x).2
+
+/-- The first projection recovers the first coordinate supplied to `mk`. -/
+@[simp]
+theorem fst_mk {H : Type u} (v : H) (r : ℝ) : fst (mk v r) = v := by
+  -- Unwrapping the `WithLp` constructor exposes the first component of the pair.
+  rfl
+
+/-- The second projection recovers the real coordinate supplied to `mk`. -/
+@[simp]
+theorem snd_mk {H : Type u} (v : H) (r : ℝ) : snd (mk v r) = r := by
+  -- Unwrapping the `WithLp` constructor exposes the second component of the pair.
+  rfl
+
+/-- A point of `HilbertProd2 H` is reconstructed from its two projections. -/
+@[simp]
+theorem mk_fst_snd {H : Type u} (x : HilbertProd2 H) : mk (fst x) (snd x) = x := by
+  -- The coordinate pair is `ofLp x`, so `toLp_ofLp` reconstructs `x`.
+  simp only [mk, fst, snd]
+
+/-- Two points of `HilbertProd2 H` are equal when both coordinates agree. -/
+@[ext]
+theorem ext {H : Type u} {x y : HilbertProd2 H}
+    (hfst : fst x = fst y) (hsnd : snd x = snd y) : x = y := by
+  -- Equality of both coordinates gives equality after applying the injective `ofLp` map.
+  apply WithLp.ofLp_injective 2
+  exact Prod.ext hfst hsnd
+
+/-- The squared norm in `HilbertProd2 H` is the sum of the squared coordinate norms. -/
+theorem norm_mk_sq {H : Type u} [NormedAddCommGroup H] (v : H) (r : ℝ) :
+    ‖mk v r‖ ^ 2 = ‖v‖ ^ 2 + r ^ 2 := by
+  -- Specialize the canonical `L²` product norm formula, then remove the real absolute value.
+  simpa only [mk, WithLp.toLp_fst, WithLp.toLp_snd, Real.norm_eq_abs, sq_abs] using
+    WithLp.prod_norm_sq_eq_of_L2 (WithLp.toLp 2 (v, r))
+
+/-- The norm of a Hilbert product point with zero scalar component is the norm
+of its Hilbert component. -/
+theorem norm_mk_zero {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (v : H) : ‖mk v 0‖ = ‖v‖ := by
+  simpa only [mk] using WithLp.norm_toLp_fst 2 H ℝ v
+
+/-- The real inner product in `HilbertProd2 H` is the sum of the coordinate inner products. -/
+theorem inner_mk {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (v w : H) (r s : ℝ) :
+    ⟪mk v r, mk w s⟫_ℝ = ⟪v, w⟫_ℝ + r * s := by
+  -- Expand the canonical product inner product and evaluate both `toLp` coordinate pairs.
+  simp only [mk, WithLp.prod_inner_apply, Real.inner_apply]
+
+end HilbertProd2

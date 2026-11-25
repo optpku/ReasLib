@@ -1,0 +1,71 @@
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+
+public section
+
+open Set Filter
+open scoped Topology
+
+/-- A real step that takes value `f0` up to and including the cut `c` and value
+`f1` thereafter has extended variation equal to the absolute jump on `[a, b]`
+when `a ≤ c < b`. -/
+theorem eVariationOn.ite_le_const_Icc {a c b : ℝ} (hac : a ≤ c) (hcb : c < b)
+    (f0 f1 : ℝ) :
+    eVariationOn (fun x : ℝ ↦ if x ≤ c then f0 else f1) (Icc a b) =
+      ENNReal.ofReal |f1 - f0| := by
+  let f : ℝ → ℝ := fun x ↦ if x ≤ c then f0 else f1
+  change eVariationOn f (Icc a b) = _
+  have hsplit : eVariationOn f (Icc a c) + eVariationOn f (Icc c b) =
+      eVariationOn f (Icc a b) := by
+    simpa only [univ_inter] using
+      (eVariationOn.Icc_add_Icc f (s := univ) hac hcb.le (mem_univ c))
+  have hleft : eVariationOn f (Icc a c) = 0 := by
+    calc
+      eVariationOn f (Icc a c) = eVariationOn (fun _ : ℝ ↦ f0) (Icc a c) := by
+        apply eVariationOn.congr
+        intro x hx
+        exact if_pos hx.2
+      _ = 0 := by
+        apply eVariationOn.constant_on
+        rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+        rfl
+  have hright_zero : eVariationOn f (Ioc c b) = 0 := by
+    calc
+      eVariationOn f (Ioc c b) = eVariationOn (fun _ : ℝ ↦ f1) (Ioc c b) := by
+        apply eVariationOn.congr
+        intro x hx
+        exact if_neg (not_le.mpr hx.1)
+      _ = 0 := by
+        apply eVariationOn.constant_on
+        rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+        rfl
+  have hIccIci : Icc c b ∩ Ici c = Icc c b :=
+    inter_eq_left.mpr fun _ hx ↦ hx.1
+  have hIccIoi : Icc c b ∩ Ioi c = Ioc c b := by
+    ext x
+    exact ⟨fun hx ↦ ⟨hx.2, hx.1.2⟩, fun hx ↦ ⟨⟨hx.1.le, hx.2⟩, hx.1⟩⟩
+  have hright_neBot : (𝓝[Icc c b ∩ Ioi c] c).NeBot := by
+    rw [hIccIoi, show Ioc c b = Ioi c ∩ Iic b from rfl, nhdsWithin_inter_of_mem']
+    · exact nhdsGT_neBot_of_exists_gt ⟨b, hcb⟩
+    · exact mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds hcb)
+  have hright_tendsto : Tendsto f (𝓝[Icc c b ∩ Ioi c] c) (𝓝 f1) := by
+    apply Tendsto.congr' ?_ tendsto_const_nhds
+    filter_upwards [self_mem_nhdsWithin] with x hx
+    dsimp [f]
+    rw [if_neg (not_le.mpr hx.2)]
+  have hjump := eVariationOn.eVariationOn_on_inter_Ici_eq_Ioi_add_edist
+    hright_neBot (show c ∈ Icc c b from ⟨le_rfl, hcb.le⟩) hright_tendsto
+  rw [hIccIci, hIccIoi, hright_zero, zero_add] at hjump
+  have hcut : f c = f0 := if_pos le_rfl
+  rw [← hsplit, hleft, zero_add, hjump, hcut, edist_dist, Real.dist_eq, abs_sub_comm]
+
+/-- The signed real variation from `a` to `b` of the step taking value `f0`
+for `x ≤ c` and `f1` for `c < x` equals the absolute jump when `a ≤ c < b`. -/
+theorem variationOnFromTo.ite_le_const_univ {a c b : ℝ} (hac : a ≤ c) (hcb : c < b)
+    (f0 f1 : ℝ) :
+    variationOnFromTo (fun x : ℝ ↦ if x ≤ c then f0 else f1) univ a b =
+      |f1 - f0| := by
+  rw [variationOnFromTo.eq_of_le _ _ (hac.trans hcb.le), univ_inter,
+    eVariationOn.ite_le_const_Icc hac hcb, ENNReal.toReal_ofReal (abs_nonneg _)]

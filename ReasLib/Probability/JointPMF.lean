@@ -65,6 +65,25 @@ theorem fstMarginal_apply (joint : PMF (α × β)) (x : α) :
     simp [hxx']
   · simp
 
+/-- The sum of the second-coordinate fiber `y ↦ joint (x, y)` equals the first marginal
+at `x`. -/
+theorem tsum_sndFiber_eq_fstMarginal (joint : PMF (α × β)) (x : α) :
+    ∑' y, joint (x, y) = fstMarginal joint x := by
+  exact (fstMarginal_apply joint x).symm
+
+/-- A nonzero first marginal at `x` forces the second-coordinate fiber sum to be nonzero. -/
+theorem tsum_sndFiber_ne_zero
+    (joint : PMF (α × β)) (x : α) (hx : fstMarginal joint x ≠ 0) :
+    ∑' y, joint (x, y) ≠ 0 := by
+  rw [← fstMarginal_apply joint x]
+  exact hx
+
+/-- The second-coordinate fiber sum of a joint PMF at `x` is finite in `ℝ≥0∞`. -/
+theorem tsum_sndFiber_ne_top (joint : PMF (α × β)) (x : α) :
+    ∑' y, joint (x, y) ≠ ⊤ := by
+  rw [← fstMarginal_apply joint x]
+  exact (fstMarginal joint).apply_ne_top x
+
 /-- The second marginal PMF of a joint PMF on `α × β`. -/
 @[expose]
 def sndMarginal (joint : PMF (α × β)) : PMF β :=

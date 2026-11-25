@@ -22,8 +22,8 @@ boundary file records the exact second-order derivative interface still needed
 by the physical-drift calculation, without unfolding the large quotient map.
 -/
 
-/-- Supporting fact: a second derivative of an abstract scalar
-    factor path transports through a pointwise identification of that path. -/
+/-- If the derivative of a real path `f` has derivative `c` at zero, every
+real path that agrees pointwise with `f` has second derivative `c` at zero. -/
 theorem iteratedDeriv_two_of_secondDerivativeTransport
     {f g : ℝ → ℝ} {c : ℝ}
     (hsecond : HasDerivAt (deriv f) c 0)
@@ -37,8 +37,9 @@ theorem iteratedDeriv_two_of_secondDerivativeTransport
     exact hsecond
   simpa only [iteratedDeriv_zero, iteratedDeriv_succ] using hsecondG.deriv
 
-/-- Supporting fact: a factor-level second derivative gives the
-    displayed second-radius derivative of the normalized low-gradient coordinate. -/
+/-- If a factor path agrees pointwise with the normalized low-gradient coordinate
+at fixed parameters, its stated second derivative at zero is also the second
+radius derivative of that coordinate. -/
 theorem independentRadiusSecondGradientLow_iteratedDeriv_two_of_factor
     (θ : ℝ × ℝ × ℝ) (F : ℝ → ℝ)
     (hsecond : HasDerivAt (deriv F)
@@ -49,8 +50,9 @@ theorem independentRadiusSecondGradientLow_iteratedDeriv_two_of_factor
       (θ.1 ^ 2 * (24 * θ.2.2 - 4 * θ.2.1 + 384) - 117) / 9 := by
   exact iteratedDeriv_two_of_secondDerivativeTransport hsecond hpath
 
-/-- Supporting fact: a quadratic germ and `C³` regularity transport
-    the displayed second-radius derivative through the normalized low-gradient path. -/
+/-- A factor path with quadratic germ coefficients `(1, 0, c)` and `C³`
+regularity at zero gives second radius derivative `2 * c` for the normalized
+low-gradient coordinate when the two paths agree pointwise. -/
 theorem independentRadiusSecondGradientLow_iteratedDeriv_two_of_quadraticGerm
     (θ : ℝ × ℝ × ℝ) (F : ℝ → ℝ) (c : ℝ)
     (hGerm : HasQuadraticGerm F 1 0 c)
@@ -68,9 +70,9 @@ theorem independentRadiusSecondGradientLow_iteratedDeriv_two_of_quadraticGerm
         iteratedDeriv 2 F 0 := by rw [← hfun]
     _ = 2 * c := hF
 
-/-- Supporting fact: the low-coordinate chart formed from a metric
-    triple and a gradient pair, with the radius factor kept explicit. -/
-def lowGradientChartPath
+/-- The normalized low-gradient chart of a metric triple and a gradient pair
+along real paths, with the radius factor explicit in the transverse term. -/
+@[expose] def lowGradientChartPath
     (radius metricA metricC metricD gradientQ gradientU : ℝ → ℝ) : ℝ → ℝ :=
   fun r ↦
     let low :=
@@ -81,9 +83,9 @@ def lowGradientChartPath
     ((metricD r - low) * gradientQ r -
       radius r * metricC r * gradientU r) / denominator
 
-/-- Supporting Lemma companion: component quadratic germs combine into the
-    canonical low-gradient quadratic germ.  The quadratic coefficient is
-    independent of the metric diagonal jets and equals `q₂ - c₁² / 2`. -/
+/-- The six component quadratic germs give the normalized low-gradient chart
+constant coefficient `1` and linear coefficient `q₁`. Its quadratic
+coefficient is `q₂ - c₁ ^ 2 / 2`, independent of the metric diagonal jets. -/
 theorem lowGradientChartPath_quadraticGerm_of_componentGerms
     {radius metricA metricC metricD gradientQ gradientU : ℝ → ℝ}
     {a₂ c₁ c₂ d₁ d₂ q₁ q₂ u₁ u₂ : ℝ}
@@ -194,8 +196,9 @@ theorem lowGradientChartPath_quadraticGerm_of_componentGerms
   · ring
   · ring
 
-/-- Supporting fact: a pointwise chart factorization transfers the
-    component quadratic germ to the normalized second-gradient low coordinate. -/
+/-- A pointwise factorization of the normalized second-gradient low coordinate
+through the low-gradient chart transfers the six component quadratic germs to
+a germ with coefficients `(1, q₁, q₂ - c₁ ^ 2 / 2)` for that coordinate. -/
 theorem independentRadiusSecondGradientLow_quadraticGerm_of_chartFactorization
     (θ : ℝ × ℝ × ℝ)
     {radius metricA metricC metricD gradientQ gradientU : ℝ → ℝ}

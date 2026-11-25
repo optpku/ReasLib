@@ -16,6 +16,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RecoveryC
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RecoveryJetAdapter
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RawStepAdapters
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.RawSignInvariance
+import ReasLib.Topology.Filter.UncurrySlice
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusNormalForm
 
 public section
@@ -260,6 +261,19 @@ lemma independentRadiusTruncatedGerm_of_eventuallyEq
     rw [FiniteTaylorJet.scalarCoeff_ofFunction]
     congr 1
     exact (hscalar θ hθ).iteratedDeriv_eq n
+
+/-- Joint eventual equality near `(θ, 0)` for every `θ ∈ K` transports a scalar
+independent-radius truncated germ with its order and coefficients unchanged. -/
+theorem observableScalarGerm_of_uncurry_eventuallyEq
+    {K : Set (ℝ × ℝ × ℝ)}
+    {f g : (ℝ × ℝ × ℝ) → ℝ → ℝ}
+    {m : ℕ} {coeff : Fin m → (ℝ × ℝ × ℝ) → ℝ}
+    (hmap : ∀ θ, θ ∈ K →
+      Function.uncurry f =ᶠ[nhds (θ, 0)] Function.uncurry g)
+    (hGerm : IndependentRadiusTruncatedGerm g K m coeff) :
+    IndependentRadiusTruncatedGerm f K m coeff := by
+  exact independentRadiusTruncatedGerm_of_eventuallyEq hmap
+    (fun θ hθ ↦ (hmap θ hθ).uncurry_slice) hGerm
 
 /-- The raw evaluator agrees with the public map on the independent-radius input away
     from the removable radius-zero branch. -/
@@ -1344,13 +1358,94 @@ attribute [local irreducible] independentRadiusNormalForm map input parameterSet
    that calculation behind a joint interface prevents each projection from reopening the
    same removable branch and coefficient transport obligations. -/
 
+/-- Joint eventual equality at radius zero with the independent-radius normal form transports
+its three prescribed truncated coefficient germs to the removable mixed map on `K`. -/
+theorem mixedTruncatedGerms_of_normalForm
+    {K : Set (ℝ × ℝ × ℝ)}
+    (hmap : ∀ θ, θ ∈ K →
+      Function.uncurry (fun η r ↦ map η.1 (input η r)) =ᶠ[nhds (θ, 0)]
+        (Function.uncurry independentRadiusNormalForm))
+    (hRadius : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).1) K 3
+      (fun n θ ↦ (![0, 1,
+        θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n))
+    (hShape : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).2.1) K 2
+      (fun n θ ↦ (![2,
+        θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n))
+    (hScale : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).2.2) K 2
+      (fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n)) :
+    IndependentRadiusTruncatedGerm
+        (fun θ r ↦ (map θ.1 (input θ r)).1) K 3
+        (fun n θ ↦ (![0, 1,
+          θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n) ∧
+      IndependentRadiusTruncatedGerm
+        (fun θ r ↦ (map θ.1 (input θ r)).2.1) K 2
+        (fun n θ ↦ (![2,
+          θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n) ∧
+      IndependentRadiusTruncatedGerm
+        (fun θ r ↦ (map θ.1 (input θ r)).2.2) K 2
+        (fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n) := by
+  have hslice (θ : ℝ × ℝ × ℝ) (hθ : θ ∈ K) :
+      (fun r : ℝ ↦ map θ.1 (input θ r)) =ᶠ[nhds 0] independentRadiusNormalForm θ := by
+    have ht : Filter.Tendsto (fun r : ℝ ↦ (θ, r)) (nhds 0) (nhds (θ, 0)) :=
+      continuousAt_const.prodMk continuousAt_id
+    exact (hmap θ hθ).comp_tendsto ht
+  have transport (proj : (ℝ × ℝ × ℝ) → ℝ) {m : ℕ}
+      {coeff : Fin m → (ℝ × ℝ × ℝ) → ℝ}
+      (hGerm : IndependentRadiusTruncatedGerm
+        (fun θ r ↦ proj (independentRadiusNormalForm θ r)) K m coeff) :
+      IndependentRadiusTruncatedGerm (fun θ r ↦ proj (map θ.1 (input θ r))) K m coeff :=
+    independentRadiusTruncatedGerm_of_eventuallyEq
+      (f := fun θ r ↦ proj (map θ.1 (input θ r)))
+      (g := fun θ r ↦ proj (independentRadiusNormalForm θ r))
+      (fun θ hθ ↦ (hmap θ hθ).fun_comp proj)
+      (fun θ hθ ↦ (hslice θ hθ).fun_comp proj) hGerm
+  exact ⟨transport (fun y ↦ y.1) hRadius, transport (fun y ↦ y.2.1) hShape,
+    transport (fun y ↦ y.2.2) hScale⟩
+
+/-- On compact `K`, joint local equality with the independent-radius normal form and its
+prescribed truncated germs give separate positive uniform remainder constants for the radius,
+shape, and scale coordinates at orders three, two, and two. -/
+theorem mixedUniformRemainders_of_normalForm
+    {K : Set (ℝ × ℝ × ℝ)}
+    (hK : IsCompact K)
+    (hmap : ∀ θ, θ ∈ K →
+      Function.uncurry (fun η r ↦ map η.1 (input η r)) =ᶠ[nhds (θ, 0)]
+        (Function.uncurry independentRadiusNormalForm))
+    (hRadius : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).1) K 3
+      (fun n θ ↦ (![0, 1,
+        θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n))
+    (hShape : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).2.1) K 2
+      (fun n θ ↦ (![2,
+        θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n))
+    (hScale : IndependentRadiusTruncatedGerm
+      (fun θ r ↦ (independentRadiusNormalForm θ r).2.2) K 2
+      (fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n)) :
+    (∃ C > 0, Asymptotics.IsUniformRemainderOn
+      (fun θ r ↦ (map θ.1 (input θ r)).1 -
+        ∑ n : Fin 3,
+          (![0, 1, θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n *
+            r ^ (n : ℕ)) K C 3) ∧
+    (∃ C > 0, Asymptotics.IsUniformRemainderOn
+      (fun θ r ↦ (map θ.1 (input θ r)).2.1 -
+        ∑ n : Fin 2,
+          (![2, θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n *
+            r ^ (n : ℕ)) K C 2) ∧
+    (∃ C > 0, Asymptotics.IsUniformRemainderOn
+      (fun θ r ↦ (map θ.1 (input θ r)).2.2 -
+        ∑ n : Fin 2, (![1, 8 * θ.1] : Fin 2 → ℝ) n * r ^ (n : ℕ)) K C 2) := by
+  obtain ⟨hRadiusMap, hShapeMap, hScaleMap⟩ :=
+    mixedTruncatedGerms_of_normalForm hmap hRadius hShape hScale
+  exact ⟨uniformRemainderOn_of_independentRadiusTruncatedGerm (by decide) hK hRadiusMap,
+    uniformRemainderOn_of_independentRadiusTruncatedGerm (by decide) hK hShapeMap,
+    uniformRemainderOn_of_independentRadiusTruncatedGerm (by decide) hK hScaleMap⟩
+
 /-- The bounded-control independent-radius cancellation supplies three local germs on
 the strip `|b| < 1 / 4`. -/
--- TODO: transport the completed independent-radius normal form to `map` on a punctured
--- neighborhood, then assemble its first-order recovered-factor jet into these germs.
--- Route correction: the residual, spectral, recovery, and `ContDiffAt` interfaces now
--- compile in `RecoveryAdapter`; the remaining blocker is the oriented-frame sign bridge
--- and its denominator-free first-order jet, not regularity of the normal form itself.
 lemma mixedIndependentRadiusCancellation :
     IndependentRadiusTruncatedGerm
         (fun θ r ↦ (map θ.1 (input θ r)).1)
@@ -1366,89 +1461,10 @@ lemma mixedIndependentRadiusCancellation :
         (fun θ r ↦ (map θ.1 (input θ r)).2.2)
           {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)} 2
         (fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n) := by
-  -- First construct the three normal-form germs; their regularity and zero-radius
-  -- coefficients are independent of the public removable branch.
-  have hnormal := independentRadiusNormalForm_truncatedGerms
-  have htransport_radius :
-      IndependentRadiusTruncatedGerm
-        (fun θ r ↦ (map θ.1 (input θ r)).1)
-          {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)} 3
-        (fun n θ ↦ (![0, 1,
-          θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n) := by
-    refine independentRadiusTruncatedGerm_of_eventuallyEq
-      (f := fun θ r ↦ (map θ.1 (input θ r)).1)
-      (g := fun θ r ↦ (independentRadiusNormalForm θ r).1)
-      (K := {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)})
-      (m := 3)
-      (coeff := fun n θ ↦ (![0, 1,
-        θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18] : Fin 3 → ℝ) n)
-      ?_ ?_ hnormal.1
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hEq' := hEq.symm.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.1)
-      filter_upwards [hEq'] with z hz
-      exact hz
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hpath : Filter.Tendsto (fun r : ℝ ↦ (θ, r)) (nhds 0) (nhds (θ, 0)) :=
-        continuousAt_const.prodMk continuousAt_id
-      have hEq' := hEq.symm.comp_tendsto hpath
-      have hEq'' := hEq'.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.1)
-      filter_upwards [hEq''] with r hr
-      exact hr
-  have htransport_shape :
-      IndependentRadiusTruncatedGerm
-        (fun θ r ↦ (map θ.1 (input θ r)).2.1)
-          {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)} 2
-        (fun n θ ↦ (![2,
-          θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n) := by
-    refine independentRadiusTruncatedGerm_of_eventuallyEq
-      (f := fun θ r ↦ (map θ.1 (input θ r)).2.1)
-      (g := fun θ r ↦ (independentRadiusNormalForm θ r).2.1)
-      (K := {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)})
-      (m := 2)
-      (coeff := fun n θ ↦ (![2,
-        θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9] : Fin 2 → ℝ) n)
-      ?_ ?_ hnormal.2.1
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hEq' := hEq.symm.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.2.1)
-      filter_upwards [hEq'] with z hz
-      exact hz
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hpath : Filter.Tendsto (fun r : ℝ ↦ (θ, r)) (nhds 0) (nhds (θ, 0)) :=
-        continuousAt_const.prodMk continuousAt_id
-      have hEq' := hEq.symm.comp_tendsto hpath
-      have hEq'' := hEq'.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.2.1)
-      filter_upwards [hEq''] with r hr
-      exact hr
-  have htransport_scale :
-      IndependentRadiusTruncatedGerm
-        (fun θ r ↦ (map θ.1 (input θ r)).2.2)
-          {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)} 2
-        (fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n) := by
-    refine independentRadiusTruncatedGerm_of_eventuallyEq
-      (f := fun θ r ↦ (map θ.1 (input θ r)).2.2)
-      (g := fun θ r ↦ (independentRadiusNormalForm θ r).2.2)
-      (K := {θ : ℝ × ℝ × ℝ | |θ.1| < (1 / 4 : ℝ)})
-      (m := 2)
-      (coeff := fun n θ ↦ (![1, 8 * θ.1] : Fin 2 → ℝ) n)
-      ?_ ?_ hnormal.2.2
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hEq' := hEq.symm.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.2.2)
-      filter_upwards [hEq'] with z hz
-      exact hz
-    · intro θ hθ
-      have hEq := independentRadiusNormalForm_eventuallyEq_map θ hθ
-      have hpath : Filter.Tendsto (fun r : ℝ ↦ (θ, r)) (nhds 0) (nhds (θ, 0)) :=
-        continuousAt_const.prodMk continuousAt_id
-      have hEq' := hEq.symm.comp_tendsto hpath
-      have hEq'' := hEq'.fun_comp (fun y : ℝ × ℝ × ℝ ↦ y.2.2)
-      filter_upwards [hEq''] with r hr
-      exact hr
-  exact ⟨htransport_radius, htransport_shape, htransport_scale⟩
+  obtain ⟨hRadius, hShape, hScale⟩ := independentRadiusNormalForm_truncatedGerms
+  exact mixedTruncatedGerms_of_normalForm
+    (fun θ hθ ↦ (independentRadiusNormalForm_eventuallyEq_map θ hθ).symm)
+    hRadius hShape hScale
 
 /-- The independent-radius two-leg map has the stated radius, shape, and scale coefficient germs. -/
 lemma mixedIndependentRadiusCoefficientGerms (β B : ℝ) (_hβ : 0 < β)

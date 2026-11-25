@@ -87,6 +87,30 @@ theorem mixedIntegerStrip_cut_validOn
     (le_div_iff₀ hden_pos).mpr hscaled
   linarith
 
+/-- A property valid on `mixedIntegerStrip β` holds at every pair with integer
+first coordinate `x` and nonnegative real second coordinate `y` satisfying
+`x - y ≤ β`. -/
+private lemma mixedIntegerStrip_property_of_integerPair
+    {β : ℝ} {P : ℝ × ℝ → Prop} {x : ℤ} {y : ℝ}
+    (hvalid : ∀ p ∈ mixedIntegerStrip β, P p)
+    (hy : 0 ≤ y)
+    (hxy : (x : ℝ) - y ≤ β) :
+    P ((x : ℝ), y) := by
+  refine hvalid ((x : ℝ), y) ?_
+  exact intPair_mem_mixedIntegerStrip_iff.mpr ⟨hy, hxy⟩
+
+/-- For an integer `x` and a nonnegative real `y` satisfying `x - y ≤ β`,
+the mixed-integer rounding cut `x - y / (1 - Int.fract β) ≤ ⌊β⌋` is valid. -/
+theorem mixedIntegerStrip_cut_valid
+    (β : ℝ) {x : ℤ} {y : ℝ}
+    (hy : 0 ≤ y)
+    (hxy : (x : ℝ) - y ≤ β) :
+    (x : ℝ) - y / (1 - Int.fract β) ≤ (⌊β⌋ : ℝ) := by
+  refine mixedIntegerStrip_property_of_integerPair (P := fun p ↦
+    p.1 - p.2 / (1 - Int.fract β) ≤ (⌊β⌋ : ℝ)) ?_ hy hxy
+  intro p hp
+  exact mixedIntegerStrip_cut_validOn β hp
+
 end ReasLib.Optimization.IntegerProgramming
 
 end

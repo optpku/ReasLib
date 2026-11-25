@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.StdSimplex
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
@@ -40,6 +41,35 @@ section
 
 variable [Nonempty ι]
 
+/-- The coordinatewise maximum on a nonempty finite real coordinate space is convex. -/
+lemma CoordinatewiseMax.convexOn :
+    ConvexOn ℝ Set.univ (coordinatewiseMax : (ι → ℝ) → ℝ) := by
+  -- Bound each coordinate of a convex combination by the same convex combination of maxima.
+  refine ⟨convex_univ, ?_⟩
+  intro x _ y _ α β hα hβ hαβ
+  change (⨆ i : ι, ((α • x + β • y) i : ℝ)) ≤
+    α * (⨆ i : ι, (x i : ℝ)) + β * (⨆ i : ι, (y i : ℝ))
+  refine ciSup_le fun i : ι ↦ ?_
+  calc
+    (α • x + β • y) i = α * x i + β * y i := by
+      simp [smul_eq_mul]
+    _ ≤ α * (⨆ j : ι, x j) + β * (⨆ j : ι, y j) := by
+      gcongr
+      · exact Finite.le_ciSup_of_le i le_rfl
+      · exact Finite.le_ciSup_of_le i le_rfl
+
+/-- The coordinatewise maximum on a nonempty finite real Euclidean space remains convex
+after coercion to the extended reals. -/
+lemma CoordinatewiseMax.isConvexFunction :
+    is_convex_function (fun z : (EuclideanSpace ℝ ι) ↦ (coordinatewiseMax (ofLp z) : EReal)) := by
+  -- Reduce owner convexity to the real-valued coordinate model and precompose with `ofLp`.
+  let coordMap : (EuclideanSpace ℝ ι) →ₗ[ℝ] ι → ℝ :=
+    (WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := ι → ℝ)).toLinearMap
+  have hconv : ConvexOn ℝ Set.univ (fun z : (EuclideanSpace ℝ ι) ↦ coordinatewiseMax (coordMap z)) := by
+    simpa using! CoordinatewiseMax.convexOn.comp_linearMap coordMap
+  simpa [coordMap, Function.toEReal] using
+    (Function.toEReal_isConvexFunction (ω := fun z : (EuclideanSpace ℝ ι) ↦ coordinatewiseMax (coordMap z)) hconv)
+
 /-- On a nonempty finite coordinate space, `coordinatewiseMax x` is the ordinary finite maximum
 over `Finset.univ`. -/
 theorem coordinatewiseMax_eq_sup' (x : ι → ℝ) :
@@ -53,7 +83,7 @@ lemma coordinatewiseMax_const {n : ℕ} [Nonempty (Fin n)] (c : ℝ) :
   simp
 
 omit [Fintype ι] in
-/- Every coordinate of `x` is bounded above by `coordinatewiseMax x`. -/
+/-- Every coordinate of `x` is bounded above by `coordinatewiseMax x`. -/
 theorem le_coordinatewiseMax [Finite ι] (x : ι → ℝ) (i : ι) :
     x i ≤ coordinatewiseMax x := by
   let _ : Fintype ι := Fintype.ofFinite ι
@@ -62,7 +92,7 @@ theorem le_coordinatewiseMax [Finite ι] (x : ι → ℝ) (i : ι) :
   exact Finset.le_sup' x (Finset.mem_univ i)
 
 omit [Fintype ι] in
-/- Adding a constant to every coordinate translates the coordinatewise maximum by the same constant. -/
+/-- Adding a constant to every coordinate translates the coordinatewise maximum by the same constant. -/
 theorem coordinatewiseMax_add_const [Finite ι] (x : ι → ℝ) (t : ℝ) :
     coordinatewiseMax (fun i ↦ x i + t) = coordinatewiseMax x + t := by
   let _ : Fintype ι := Fintype.ofFinite ι
@@ -411,5 +441,44 @@ theorem subdifferentialAt_coordinatewiseMax_const_eq_image_stdSimplex
       (toLp 2 fun _ : ι ↦ α))
 
 end
+
+end
+
+section
+
+variable {m : ℕ} [NeZero m]
+
+/-- The maximal coordinate of `u ∈ ℝᵐ`. -/
+noncomputable def coordinateMaximum (u : EuclideanSpace ℝ (Fin m)) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (fun j : Fin m ↦ u j)
+
+/-- Expanding `coordinateMaximum u` gives the finite maximum of the coordinates of `u`. -/
+-- Proof sketch: unfold `coordinateMaximum`; the right-hand side is the defining `Finset.sup'`.
+theorem coordinateMaximum_def (u : EuclideanSpace ℝ (Fin m)) :
+    coordinateMaximum u =
+      Finset.univ.sup' Finset.univ_nonempty (fun j : Fin m ↦ u j) := rfl
+
+/-- The vector obtained from `u` by subtracting its maximal coordinate from every component. -/
+noncomputable def centeredByCoordinateMaximum (u : EuclideanSpace ℝ (Fin m)) :
+    EuclideanSpace ℝ (Fin m) :=
+  WithLp.toLp 2 (fun j : Fin m ↦ u j - coordinateMaximum u)
+
+/-- Each coordinate of `centeredByCoordinateMaximum u` is obtained by subtracting
+`coordinateMaximum u` from the corresponding coordinate of `u`. -/
+-- Proof sketch: unfold `centeredByCoordinateMaximum`; `WithLp.toLp` preserves the displayed
+-- coordinate formula.
+theorem centeredByCoordinateMaximum_apply (u : EuclideanSpace ℝ (Fin m)) (j : Fin m) :
+    centeredByCoordinateMaximum u j = u j - coordinateMaximum u := rfl
+
+/-- The max-centered vector recovers `u` after adding back the
+constant vector with value `coordinateMaximum u`. -/
+theorem centeredByCoordinateMaximum_add_coordinateMaximum
+    (u : EuclideanSpace ℝ (Fin m)) :
+    centeredByCoordinateMaximum u + EuclideanSpace.const (coordinateMaximum u) = u := by
+  -- Coordinatewise, subtracting and then re-adding the same maximum restores the original value.
+  apply PiLp.ext
+  intro j
+  rw [PiLp.add_apply, centeredByCoordinateMaximum_apply, EuclideanSpace.const_apply]
+  ring
 
 end

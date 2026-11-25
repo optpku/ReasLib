@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Topology.Path
+public import Mathlib.Topology.Subpath
+public import Mathlib.Topology.Sets.OpenCover
+public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Tactic
 
@@ -201,3 +204,129 @@ theorem path_subdivision_subordinate_to_open_cover
   -- The chosen cover labels witness the subordinate-cover property interval by interval.
   intro k
   exact hi k
+
+/-- Every path admits a finite-cover-compatible monotone partition of the
+unit interval, so each subpath lies entirely in a single member of the open cover. -/
+theorem path_partition_subordinate_to_open_cover
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (hO : TopologicalSpace.IsOpenCover O)
+    {x y : X} (γ : Path x y) :
+    ∃ t : ℕ → I, t 0 = 0 ∧
+      Monotone t ∧
+      (∃ n, ∀ m ≥ n, t m = 1) ∧
+      ∀ n, ∃ i, Set.range (γ.subpath (t n) (t (n + 1))) ⊆ O i := by
+  let c : ι → Set I := fun i ↦ (fun s : I ↦ γ s) ⁻¹' (O i : Set X)
+  have hc₁ : ∀ i, IsOpen (c i) := by
+    intro i
+    exact (O i).isOpen.preimage γ.continuous
+  have hc₂ : Set.univ ⊆ ⋃ i, c i := by
+    intro s _
+    obtain ⟨i, hi⟩ := hO.exists_mem (γ s)
+    exact Set.mem_iUnion.2 ⟨i, hi⟩
+  -- Pull the cover back along `γ` and apply the unit-interval subdivision theorem.
+  obtain ⟨t, ht0, hmono, hstable, hsub⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval hc₁ hc₂
+  refine ⟨t, ht0, hmono, hstable, ?_⟩
+  intro n
+  obtain ⟨i, hi⟩ := hsub n
+  refine ⟨i, ?_⟩
+  -- The range description of `subpath` converts interval containment into cover containment.
+  rw [Path.range_subpath_of_le γ (t n) (t (n + 1)) (hmono (Nat.le_succ n))]
+  intro z hz
+  rcases hz with ⟨s, hs, rfl⟩
+  exact hi hs
+
+/-- The eventually constant monotone partition supplied by the unit
+interval cover lemma can be truncated at a stable value to obtain finite `Fin`-indexed
+subdivision data for the path. -/
+theorem path_subdivision_data_of_open_cover
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (hO : TopologicalSpace.IsOpenCover O)
+    {x y : X} (γ : Path x y) :
+    ∃ n : ℕ, ∃ t : Fin (n + 1) → I,
+      t 0 = 0 ∧
+      t (Fin.last n) = 1 ∧
+      Monotone t ∧
+      ∃ u : Fin n → ι,
+        ∀ k : Fin n, Set.range (γ.subpath (t k.castSucc) (t k.succ)) ⊆ O (u k) := by
+  let c : ι → Set I := fun i ↦ (fun s : I ↦ γ s) ⁻¹' (O i : Set X)
+  have hc₁ : ∀ i, IsOpen (c i) := by
+    -- Pull the cover back along the path.
+    intro i
+    exact (O i).isOpen.preimage γ.continuous
+  have hc₂ : Set.univ ⊆ ⋃ i, c i := by
+    -- Every point of the path lies in some cover member because `O` covers `X`.
+    intro s _
+    obtain ⟨i, hi⟩ := hO.exists_mem (γ s)
+    exact Set.mem_iUnion.2 ⟨i, hi⟩
+  obtain ⟨t, ht0, hmono, hstable, hsub⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval hc₁ hc₂
+  obtain ⟨n, hn⟩ := hstable
+  have hmono_fin : Monotone (fun k : Fin (n + 1) ↦ t k.1) := by
+    -- Restricting a monotone sequence along `Fin` preserves monotonicity.
+    intro a b hab
+    exact hmono hab
+  have hsub_fin : ∀ k : Fin n, ∃ i, Set.range (γ.subpath (t k.castSucc) (t k.succ)) ⊆ O i := by
+    -- Convert interval containment in the pullback cover into range containment for the subpath.
+    intro k
+    obtain ⟨i, hi⟩ := hsub k.1
+    refine ⟨i, ?_⟩
+    rw [Path.range_subpath_of_le γ (t k.castSucc) (t k.succ) (hmono (Nat.le_succ k.1))]
+    intro z hz
+    rcases hz with ⟨s, hs, rfl⟩
+    exact hi hs
+  choose u hu using hsub_fin
+  refine ⟨n, (fun k : Fin (n + 1) ↦ t k.1), ?_, ?_, hmono_fin, u, ?_⟩
+  · simpa using ht0
+  · simpa using hn n le_rfl
+  · -- The finite labels inherit the subordinate-cover property piecewise.
+    intro k
+    simpa using hu k
+
+/-- A continuous square in `X` admits a finite monotone grid whose
+closed cells each land in a single member of the open cover. This is the finite 2-dimensional
+subdivision used to compare homotopic paths cell by cell. -/
+theorem square_subdivision_data_of_open_cover
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (hO : TopologicalSpace.IsOpenCover O)
+    (f : C(I × I, X)) :
+    ∃ n : ℕ, ∃ t : Fin (n + 1) → I,
+      t 0 = 0 ∧
+      t (Fin.last n) = 1 ∧
+      Monotone t ∧
+      ∃ u : Fin n → Fin n → ι,
+        ∀ k l : Fin n,
+          Set.Icc (t k.castSucc) (t k.succ) ×ˢ Set.Icc (t l.castSucc) (t l.succ) ⊆
+            f ⁻¹' (O (u k l) : Set X) := by
+  let c : ι → Set (I × I) := fun i ↦ f ⁻¹' (O i : Set X)
+  have hc₁ : ∀ i, IsOpen (c i) := by
+    -- Pull the open cover back along the square map.
+    intro i
+    exact (O i).isOpen.preimage f.continuous
+  have hc₂ : Set.univ ⊆ ⋃ i, c i := by
+    -- Every point of the square lands in some cover member because `O` covers `X`.
+    intro s _
+    obtain ⟨i, hi⟩ := hO.exists_mem (f s)
+    exact Set.mem_iUnion.2 ⟨i, hi⟩
+  obtain ⟨t, ht0, hmono, hstable, hsub⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval_prod_self hc₁ hc₂
+  obtain ⟨n, hn⟩ := hstable
+  have hmono_fin : Monotone (fun k : Fin (n + 1) ↦ t k.1) := by
+    -- Restrict the monotone sequence to the finite initial segment ending at the stable value.
+    intro a b hab
+    exact hmono hab
+  have hsub_fin :
+      ∀ k l : Fin n,
+        ∃ i,
+          Set.Icc (t k.castSucc) (t k.succ) ×ˢ Set.Icc (t l.castSucc) (t l.succ) ⊆ c i := by
+    -- The square subdivision theorem already provides a cover label for every grid cell.
+    intro k l
+    simpa using hsub k.1 l.1
+  choose u hu using hsub_fin
+  refine ⟨n, (fun k : Fin (n + 1) ↦ t k.1), ?_, ?_, hmono_fin, u, ?_⟩
+  · simpa using ht0
+  · simpa using hn n le_rfl
+  · -- Each finite cell of the grid is subordinate to the chosen cover member.
+    intro k l
+    simpa [c] using hu k l
+

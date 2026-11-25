@@ -1,6 +1,7 @@
 module
 public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 @[expose] public section
 
@@ -56,3 +57,29 @@ theorem projectedSubgradientUsesAdaptiveHalfSquaredDiameterStepsize_apply
     (h : projectedSubgradientUsesAdaptiveHalfSquaredDiameterStepsize Θ L v t) (k : ℕ) :
     t k = projectedSubgradientAdaptiveHalfSquaredDiameterStepsize Θ L k (v k) :=
   h k
+
+namespace ReasLib.Optimization.Subgradient
+
+open Filter Topology
+
+/-- For nonnegative stepsizes tending to zero with divergent prefix sums, the ratio of the
+prefix sum of squares to the prefix sum of the stepsizes tends to zero. Both sums include
+indices zero through `k`. -/
+theorem prefix_sq_sum_div_sum_tendsto_zero
+    (α : ℕ → ℝ)
+    (hα_nonneg : ∀ t : ℕ, 0 ≤ α t)
+    (hα_tendsto_zero : Tendsto α atTop (nhds 0))
+    (hα_sum_diverges : Tendsto (fun k : ℕ ↦ (Finset.range (k + 1)).sum α) atTop atTop) :
+    Tendsto
+      (fun k : ℕ ↦
+        ((Finset.range (k + 1)).sum (fun t ↦ α t ^ 2)) / ((Finset.range (k + 1)).sum α))
+      atTop (nhds 0) := by
+  have hsum : Tendsto (fun k : ℕ ↦ (Finset.range k).sum α) atTop atTop :=
+    (tendsto_add_atTop_iff_nat 1).mp hα_sum_diverges
+  have hsmall : (fun t ↦ α t ^ 2) =o[atTop] α := by
+    simpa only [pow_two, one_mul] using
+      ((Asymptotics.isLittleO_one_iff ℝ).mpr hα_tendsto_zero).mul_isBigO
+        (Asymptotics.isBigO_refl α atTop)
+  exact ((hsmall.sum_range hα_nonneg hsum).tendsto_div_nhds_zero).comp (tendsto_add_atTop_nat 1)
+
+end ReasLib.Optimization.Subgradient

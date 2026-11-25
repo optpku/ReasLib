@@ -59,4 +59,22 @@ theorem uncurry_slice_left
     rfl
   simpa only [hleft, hright] using hcomp
 
+/-- If two curried families agree on the fixed second-coordinate slice at `b` and
+wherever `P` holds, their uncurried maps agree eventually near each `(a, b)` with
+`a ∈ K` provided that the slice and `P` eventually cover each such neighborhood. -/
+theorem uncurry_of_eq_or
+    {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β]
+    {K : Set α} {b : β} {f g : α → β → γ} {P : α → β → Prop}
+    (hbase : ∀ a, f a b = g a b)
+    (hcertificate : ∀ a y, P a y → f a y = g a y)
+    (hbranch : ∀ a, a ∈ K → ∀ᶠ z in 𝓝 (a, b), z.2 = b ∨ P z.1 z.2) :
+    ∀ a, a ∈ K → Function.uncurry f =ᶠ[𝓝 (a, b)] Function.uncurry g := by
+  intro a ha
+  refine (hbranch a ha).mono ?_
+  intro z hz
+  change f z.1 z.2 = g z.1 z.2
+  rcases hz with heq | hP
+  · simpa only [heq] using hbase z.1
+  · exact hcertificate z.1 z.2 hP
+
 end Filter.EventuallyEq

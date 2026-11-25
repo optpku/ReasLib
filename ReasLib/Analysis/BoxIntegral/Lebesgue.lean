@@ -197,64 +197,6 @@ private lemma retaggedAt_memBaseSet_riemann_of_const {ι : Type*} [Fintype ι]
   · intro hD
     cases hD
 
-/-- Replace the tags of all boxes by prescribed points of the ambient closed hull,
-keeping the underlying prepartition fixed. -/
-private def retaggedWith {ι : Type*} [DecidableEq (Box ι)] {I : Box ι}
-    (π : TaggedPrepartition I) (τ : Box ι → ι → ℝ)
-    (hτI : ∀ J, τ J ∈ Box.Icc I) :
-    TaggedPrepartition I :=
-  { toPrepartition := π.toPrepartition
-    tag := τ
-    tag_mem_Icc := hτI }
-
-/-- On boxes of the underlying partition, `retaggedWith` uses the new
-prescribed tags. -/
-private lemma retaggedWith_tag {ι : Type*} [DecidableEq (Box ι)] {I : Box ι}
-    (π : TaggedPrepartition I) (τ : Box ι → ι → ℝ)
-    (hτI : ∀ J, τ J ∈ Box.Icc I) {J : Box ι} (_hJ : J ∈ π) :
-    (retaggedWith π τ hτI).tag J = τ J := by
-  rfl
-
-/-- If a tagged prepartition is subordinate to the constant radius
-`r / 2`, then replacing every tag by another point of the same box keeps it subordinate to the
-constant radius `r`. -/
-private lemma retaggedWith_isSubordinate_const {ι : Type*} [Fintype ι] [DecidableEq (Box ι)]
-    {I : Box ι} (π : TaggedPrepartition I) {r : ℝ} (hr : 0 < r) (hr2 : 0 < r / 2)
-    (hsub : π.IsSubordinate (fun _ : ι → ℝ ↦ ⟨r / 2, hr2⟩))
-    (τ : Box ι → ι → ℝ) (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J)
-    (hτI : ∀ J, τ J ∈ Box.Icc I) :
-    (retaggedWith π τ hτI).IsSubordinate (fun _ : ι → ℝ ↦ ⟨r, hr⟩) := by
-  -- Each retagged box stays inside the old `r / 2`-ball around the old tag, so the new tag is at
-  -- distance at most `r / 2` from every point of the box.
-  intro J hJ y hy
-  rw [retaggedWith_tag π τ hτI hJ, Metric.mem_closedBall]
-  have hy' : dist y (π.tag J) ≤ r / 2 := by
-    exact Metric.mem_closedBall.1 (hsub J hJ hy)
-  have hτ' : dist (π.tag J) (τ J) ≤ r / 2 := by
-    simpa [dist_comm] using Metric.mem_closedBall.1 (hsub J hJ (hτ J hJ))
-  calc
-    dist y (τ J) ≤ dist y (π.tag J) + dist (π.tag J) (τ J) := dist_triangle _ _ _
-    _ ≤ r / 2 + r / 2 := add_le_add hy' hτ'
-    _ = r := by ring
-
-/-- For the Riemann filter, whole-partition retagging by points of the
-same boxes preserves membership in the base set once the common constant radius is doubled. -/
-private lemma retaggedWith_memBaseSet_riemann_of_const {ι : Type*} [Fintype ι]
-    [DecidableEq (Box ι)] {I : Box ι} {c : NNReal}
-    (π : TaggedPrepartition I) {r : ℝ} (hr : 0 < r) (hr2 : 0 < r / 2)
-    (hπ :
-      IntegrationParams.Riemann.MemBaseSet I c (fun _ : ι → ℝ ↦ ⟨r / 2, hr2⟩) π)
-    (τ : Box ι → ι → ℝ) (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J) (hτI : ∀ J, τ J ∈ Box.Icc I) :
-    IntegrationParams.Riemann.MemBaseSet I c (fun _ : ι → ℝ ↦ ⟨r, hr⟩) (retaggedWith π τ hτI) := by
-  refine
-    ⟨retaggedWith_isSubordinate_const π hr hr2 hπ.isSubordinate τ hτ hτI, ?_, ?_, ?_⟩
-  · intro _ J hJ
-    simpa [retaggedWith_tag π τ hτI hJ] using hτ J hJ
-  · intro hD
-    cases hD
-  · intro hD
-    cases hD
-
 /-- A common fine Riemann partition controls the single-box variation
 term obtained by retagging one box. -/
 private lemma single_box_variation_le_of_riemann_partition
@@ -413,21 +355,25 @@ private lemma integralSum_twoRetaggings_le_of_riemannIntegrable
     rw [hconst x]
     change (r / 2 : ℝ) ≤ r
     linarith
-  · intro τ₁ τ₂ hτ₁ hτ₂ hτ₁I hτ₂I
-    let π₁ : TaggedPrepartition I := retaggedWith π τ₁ hτ₁I
-    let π₂ : TaggedPrepartition I := retaggedWith π τ₂ hτ₂I
+  · intro τ₁ τ₂ hτ₁ hτ₂ _ _
+    let complete (τ : Box (Fin 1) → Fin 1 → ℝ) (J : Box (Fin 1)) :=
+      if J ∈ π then τ J else J.lower
+    have hcomplete (τ : Box (Fin 1) → Fin 1 → ℝ)
+        (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J) (J : Box (Fin 1)) :
+        complete τ J ∈ Box.Icc J := by
+      by_cases hJ : J ∈ π
+      · simpa [complete, hJ] using hτ J hJ
+      · simp [complete, hJ]
+    let π₁ := π.retag (complete τ₁) (hcomplete τ₁ hτ₁)
+    let π₂ := π.retag (complete τ₂) (hcomplete τ₂ hτ₂)
     have hπ₁_const :
         IntegrationParams.Riemann.MemBaseSet I I.distortion
-          (fun _ : Fin 1 → ℝ ↦ ⟨r, hr⟩) π₁ := by
-      -- Retagging inside each box preserves the base-set condition after doubling the radius.
-      simpa [π₁] using
-        retaggedWith_memBaseSet_riemann_of_const (π := π) hr hr2 hπhalf τ₁ hτ₁ hτ₁I
+          (fun _ : Fin 1 → ℝ ↦ ⟨r, hr⟩) π₁ :=
+      π.retag_memBaseSet_riemann hr hr2 hπhalf (complete τ₁) (hcomplete τ₁ hτ₁)
     have hπ₂_const :
         IntegrationParams.Riemann.MemBaseSet I I.distortion
-          (fun _ : Fin 1 → ℝ ↦ ⟨r, hr⟩) π₂ := by
-      -- The same transport argument applies to the second retagging.
-      simpa [π₂] using
-        retaggedWith_memBaseSet_riemann_of_const (π := π) hr hr2 hπhalf τ₂ hτ₂ hτ₂I
+          (fun _ : Fin 1 → ℝ ↦ ⟨r, hr⟩) π₂ :=
+      π.retag_memBaseSet_riemann hr hr2 hπhalf (complete τ₂) (hcomplete τ₂ hτ₂)
     have hπ₁ :
         IntegrationParams.Riemann.MemBaseSet I I.distortion
           (hf.convergenceR (ε / 2) I.distortion) π₁ := by
@@ -442,7 +388,8 @@ private lemma integralSum_twoRetaggings_le_of_riemannIntegrable
       rw [hconst x]
     have hUnion : π₁.iUnion = π₂.iUnion := by
       -- Retagging does not change the underlying prepartition, hence the covered set is unchanged.
-      simp [π₁, π₂, retaggedWith]
+      change π₁.toPrepartition.iUnion = π₂.toPrepartition.iUnion
+      simp [π₁, π₂]
     have hdist :
         dist (integralSum g volume.toBoxAdditive.toSMul π₁)
           (integralSum g volume.toBoxAdditive.toSMul π₂) ≤ ε := by
@@ -457,12 +404,18 @@ private lemma integralSum_twoRetaggings_le_of_riemannIntegrable
           ∑ J ∈ π.boxes, volume.toBoxAdditive.toSMul J (g (τ₁ J) - g (τ₂ J)) := by
       -- Expand both integral sums over the same boxes and rewrite each term with `map_sub`.
       unfold integralSum
-      rw [show π₁.boxes = π.boxes by rfl, show π₂.boxes = π.boxes by rfl,
+      rw [show π₁.boxes = π.boxes from congrArg Prepartition.boxes (π.retag_toPrepartition _ _),
+        show π₂.boxes = π.boxes from congrArg Prepartition.boxes (π.retag_toPrepartition _ _),
         ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl ?_
       intro J hJ
-      rw [retaggedWith_tag π τ₁ hτ₁I hJ, retaggedWith_tag π τ₂ hτ₂I hJ]
-      simpa using ((volume.toBoxAdditive.toSMul J).map_sub (g (τ₁ J)) (g (τ₂ J))).symm
+      change volume.toBoxAdditive.toSMul J (g (π₁.tag J)) -
+          volume.toBoxAdditive.toSMul J (g (π₂.tag J)) = _
+      have htag (τ : Box (Fin 1) → Fin 1 → ℝ) (hτ : ∀ K ∈ π, τ K ∈ Box.Icc K) :
+          (π.retag (complete τ) (hcomplete τ hτ)).tag J = τ J :=
+        (π.retag_tag_of_mem (complete τ) (hcomplete τ hτ) hJ).trans (if_pos hJ)
+      rw [htag τ₁ hτ₁, htag τ₂ hτ₂]
+      simp only [BoxAdditiveMap.toSMul_apply, smul_sub]
     rw [← hsum]
     exact hdist
 
@@ -629,6 +582,189 @@ private lemma isOpen_boxIoo (J : Box (Fin 1)) : IsOpen (Box.Ioo J) := by
       (s := fun i : Fin 1 => Set.Ioo (J.lower i) (J.upper i))
       (Set.toFinite (s := (Set.univ : Set (Fin 1)))) (fun _ _ => isOpen_Ioo))
 
+/-- The subset of the closed box hull where the oscillation is at least `η`. -/
+private def highOscillationSet (I : Box (Fin 1)) (g : (Fin 1 → ℝ) → ℝ) (η : ℝ) : Set (Fin 1 → ℝ) :=
+  {y | y ∈ Box.Icc I ∧ ENNReal.ofReal η ≤ oscillationWithin g (Box.Icc I) y}
+
+/-- A high-oscillation point in the interior of a box gives two points in its closed hull
+whose values differ, in decreasing order, by at least `η / 2`. -/
+private lemma existsOrderedPairInBox_of_mem_highOscillationSet
+    {g : (Fin 1 → ℝ) → ℝ} {I J : Box (Fin 1)} {η : ℝ} (hη : 0 < η)
+    {x : Fin 1 → ℝ} (hx : x ∈ highOscillationSet I g η ∩ Box.Ioo J) :
+    ∃ u ∈ Box.Icc J, ∃ v ∈ Box.Icc J, η / 2 ≤ g u - g v := by
+  have hnhds : Box.Ioo J ∈ nhdsWithin x (Box.Icc I) :=
+    mem_nhdsWithin_of_mem_nhds ((isOpen_boxIoo J).mem_nhds hx.2)
+  obtain ⟨u, hu, v, hv, huv⟩ :=
+    highOscillation_exists_pair_of_mem_nhdsWithin (g := g) (I := I) hη hx.1.2 hnhds
+  by_cases hvu : g v ≤ g u
+  · exact ⟨u, J.Ioo_subset_Icc hu, v, J.Ioo_subset_Icc hv,
+      (abs_of_nonneg (sub_nonneg.mpr hvu)) ▸ huv⟩
+  · refine ⟨v, J.Ioo_subset_Icc hv, u, J.Ioo_subset_Icc hu, ?_⟩
+    rw [abs_of_neg (sub_neg.mpr (lt_of_not_ge hvu))] at huv
+    linarith
+
+/-- A Riemann integrable function admits a partition whose boxes meeting the high-oscillation
+set in their interiors cover that set up to the partition and ambient boundaries, with total
+volume at most any given positive tolerance. -/
+private lemma existsFilteredPartition_covering_highOscillation
+    {g : (Fin 1 → ℝ) → ℝ} {I : Box (Fin 1)}
+    (hg : Integrable I IntegrationParams.Riemann g volume.toBoxAdditive.toSMul)
+    {η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ) :
+    ∃ π : TaggedPrepartition I,
+      π.IsPartition ∧
+        highOscillationSet I g η ⊆
+          (π.filter fun J => (highOscillationSet I g η ∩ Box.Ioo J).Nonempty).iUnion ∪
+            ((⋃ J ∈ π.boxes, (Box.Icc J \ Box.Ioo J)) ∪
+              (Box.Icc I \ Box.Ioo I)) ∧
+        volume.real
+            (π.filter fun J => (highOscillationSet I g η ∩ Box.Ioo J).Nonempty).iUnion ≤ δ := by
+  classical
+  obtain ⟨π, hπp, hπmem, hretag⟩ :=
+    integralSum_twoRetaggings_le_of_riemannIntegrable
+      (g := g) hg (mul_pos (half_pos hη) hδ)
+  have hπhen : π.IsHenstock := hπmem.isHenstock rfl
+  let boundary : Set (Fin 1 → ℝ) :=
+    (⋃ J ∈ π.boxes, (Box.Icc J \ Box.Ioo J)) ∪ (Box.Icc I \ Box.Ioo I)
+  let πBad : TaggedPrepartition I :=
+    π.filter fun J => (highOscillationSet I g η ∩ Box.Ioo J).Nonempty
+  have hcover :
+      highOscillationSet I g η ⊆ πBad.iUnion ∪ boundary := by
+    -- Every bad point is either on the isolated boundary exceptional set or lies in the interior
+    -- of its unique partition box, hence in the filtered union.
+    intro x hx
+    by_cases hxBoundary : x ∈ boundary
+    · exact Or.inr hxBoundary
+    · have hxIooI : x ∈ Box.Ioo I := by
+        have hxIcc : x ∈ Box.Icc I := hx.1
+        by_contra hxNotIooI
+        exact hxBoundary (Or.inr ⟨hxIcc, hxNotIooI⟩)
+      have hxI : x ∈ I := I.Ioo_subset_coe hxIooI
+      have hπp' : π.toPrepartition.IsPartition := hπp
+      rcases ExistsUnique.exists (hπp'.existsUnique hxI) with ⟨J, hJπ, hxJ⟩
+      have hxIooJ : x ∈ Box.Ioo J := by
+        have hxIccJ : x ∈ Box.Icc J := Box.coe_subset_Icc hxJ
+        by_contra hxNotIooJ
+        apply hxBoundary
+        left
+        refine Set.mem_iUnion.2 ⟨J, Set.mem_iUnion.2 ⟨hJπ, ?_⟩⟩
+        exact ⟨hxIccJ, hxNotIooJ⟩
+      have hJbad : J ∈ πBad := by
+        exact π.mem_filter.2 ⟨hJπ, ⟨x, ⟨hx, hxIooJ⟩⟩⟩
+      exact Or.inl (πBad.subset_iUnion hJbad hxJ)
+  have hwitness :
+      ∀ J ∈ πBad, ∃ u v, u ∈ Box.Icc J ∧ v ∈ Box.Icc J ∧ η / 2 ≤ g u - g v := by
+    -- On every filtered box, use the bad point inside that box to obtain a large oscillation pair.
+    intro J hJbad
+    rcases (π.mem_filter.1 hJbad).2 with ⟨x, hxBad, hxIooJ⟩
+    rcases existsOrderedPairInBox_of_mem_highOscillationSet (g := g) hη ⟨hxBad, hxIooJ⟩ with
+      ⟨u, hu, v, hv, hgap⟩
+    exact ⟨u, v, hu, hv, hgap⟩
+  choose u₀ v₀ hu₀ hv₀ hgap using hwitness
+  let τHi : Box (Fin 1) → Fin 1 → ℝ := fun J ↦ if hJ : J ∈ πBad then u₀ J hJ else π.tag J
+  let τLo : Box (Fin 1) → Fin 1 → ℝ := fun J ↦ if hJ : J ∈ πBad then v₀ J hJ else π.tag J
+  have hτHi_box : ∀ J ∈ π, τHi J ∈ Box.Icc J := by
+    -- On filtered boxes we use the selected high-value witness; elsewhere we keep the old tag.
+    intro J hJπ
+    by_cases hJbad : J ∈ πBad
+    · simpa [τHi, hJbad] using hu₀ J hJbad
+    · simpa [τHi, hJbad] using hπhen J hJπ
+  have hτLo_box : ∀ J ∈ π, τLo J ∈ Box.Icc J := by
+    -- The second retagging uses the selected low-value witness on filtered boxes.
+    intro J hJπ
+    by_cases hJbad : J ∈ πBad
+    · simpa [τLo, hJbad] using hv₀ J hJbad
+    · simpa [τLo, hJbad] using hπhen J hJπ
+  have hgap_selected : ∀ J ∈ πBad, η / 2 ≤ g (τHi J) - g (τLo J) := by
+    -- The chosen witness pair already has the correct orientation, so the filtered gap is direct.
+    intro J hJbad
+    simpa [τHi, τLo, hJbad] using hgap J hJbad
+  let term : Box (Fin 1) → ℝ :=
+    fun J ↦ volume.toBoxAdditive.toSMul J (g (τHi J) - g (τLo J))
+  have hterm_nonneg : ∀ J ∈ π.boxes, 0 ≤ term J := by
+    -- Every filtered box contributes a nonnegative amount, and boxes outside the filter
+    -- contribute `0` because both retaggings equal the original tag there.
+    intro J hJπ
+    by_cases hJbad : J ∈ πBad
+    · have hvol_nonneg : 0 ≤ volume.toBoxAdditive J := by
+        rw [MeasureTheory.Measure.toBoxAdditive_apply]
+        exact measureReal_nonneg
+      have hgap_nonneg : 0 ≤ g (τHi J) - g (τLo J) := by
+        exact le_trans (le_of_lt (half_pos hη)) (hgap_selected J hJbad)
+      simpa [term, BoxAdditiveMap.toSMul_apply, smul_eq_mul] using
+        mul_nonneg hvol_nonneg hgap_nonneg
+    · simp [term, τHi, τLo, hJbad]
+  have hmeasure_selected :
+      volume.real πBad.iUnion = ∑ J ∈ πBad.boxes, volume.toBoxAdditive J := by
+    -- The volume of the filtered union is the sum of the filtered box volumes.
+    calc
+      volume.real πBad.iUnion = ∑ J ∈ πBad.boxes, volume.real (J : Set (Fin 1 → ℝ)) := by
+        simpa using πBad.toPrepartition.measure_iUnion_toReal (μ := volume)
+      _ = ∑ J ∈ πBad.boxes, volume.toBoxAdditive J := by
+        refine Finset.sum_congr rfl ?_
+        intro J hJ
+        simp [MeasureTheory.Measure.toBoxAdditive_apply]
+  have hterm_lower :
+      ∀ J ∈ πBad.boxes, (η / 2) * volume.toBoxAdditive J ≤ term J := by
+    -- Each filtered box contributes at least `(η / 2) * volume(J)`.
+    intro J hJ
+    have hJbad : J ∈ πBad := hJ
+    have hvol_nonneg : 0 ≤ volume.toBoxAdditive J := by
+      rw [MeasureTheory.Measure.toBoxAdditive_apply]
+      exact measureReal_nonneg
+    have hmul := mul_le_mul_of_nonneg_left (hgap_selected J hJbad) hvol_nonneg
+    simpa [term, BoxAdditiveMap.toSMul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+      using hmul
+  have hsum_selected_le_all :
+      ∑ J ∈ πBad.boxes, term J ≤ ∑ J ∈ π.boxes, term J := by
+    -- The filtered sum is a sub-sum of the full partition sum, and the omitted terms are
+    -- nonnegative.
+    exact Finset.sum_le_sum_of_subset_of_nonneg
+      (fun J hJ ↦ (π.mem_filter.1 hJ).1)
+      (fun J hJπ hJnot ↦ hterm_nonneg J hJπ)
+  have hsum_lower :
+      (η / 2) * volume.real πBad.iUnion ≤ ∑ J ∈ π.boxes, term J := by
+    -- Translate the filtered-volume objective into the retagging sum lower bound.
+    calc
+      (η / 2) * volume.real πBad.iUnion =
+          ∑ J ∈ πBad.boxes, (η / 2) * volume.toBoxAdditive J := by
+            rw [hmeasure_selected, Finset.mul_sum]
+      _ ≤ ∑ J ∈ πBad.boxes, term J := Finset.sum_le_sum hterm_lower
+      _ ≤ ∑ J ∈ π.boxes, term J := hsum_selected_le_all
+  have hsum_bound :
+      ‖∑ J ∈ π.boxes, term J‖ ≤ (η / 2) * δ := by
+    -- The common fine partition controls both retaggings simultaneously.
+    let complete (τ : Box (Fin 1) → Fin 1 → ℝ) (J : Box (Fin 1)) :=
+      if J ∈ π then τ J else π.tag J
+    have hmember (τ : Box (Fin 1) → Fin 1 → ℝ)
+        (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J) :
+        ∀ J ∈ π, complete τ J ∈ Box.Icc J := by
+      intro J hJ
+      simpa [complete, hJ] using hτ J hJ
+    have hambient (τ : Box (Fin 1) → Fin 1 → ℝ)
+        (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J) :
+        ∀ J, complete τ J ∈ Box.Icc I := by
+      intro J
+      by_cases hJ : J ∈ π
+      · exact Box.le_iff_Icc.1 (π.le_of_mem' J hJ) (hmember τ hτ J hJ)
+      · simpa [complete, hJ] using π.tag_mem_Icc J
+    have hsum :
+        (∑ J ∈ π.boxes, volume.toBoxAdditive.toSMul J
+          (g (complete τHi J) - g (complete τLo J))) = ∑ J ∈ π.boxes, term J := by
+      refine Finset.sum_congr rfl ?_
+      intro J hJ
+      simp only [term, complete, if_pos (show J ∈ π from hJ)]
+    rw [← hsum]
+    exact hretag _ _ (hmember τHi hτHi_box) (hmember τLo hτLo_box)
+      (hambient τHi hτHi_box) (hambient τLo hτLo_box)
+  have hsum_nonneg : 0 ≤ ∑ J ∈ π.boxes, term J := Finset.sum_nonneg hterm_nonneg
+  rw [Real.norm_of_nonneg hsum_nonneg] at hsum_bound
+  have hvolume_le : volume.real πBad.iUnion ≤ δ := by
+    have hscaled : (η / 2) * volume.real πBad.iUnion ≤ (η / 2) * δ :=
+      le_trans hsum_lower hsum_bound
+    have hvol_nonneg : 0 ≤ volume.real πBad.iUnion := measureReal_nonneg
+    nlinarith
+  exact ⟨π, hπp, by simpa [πBad, boundary] using hcover, by simpa [πBad] using hvolume_le⟩
+
 /-- Every fixed positive high-oscillation set on the closed interval box
 has zero restricted volume measure. -/
 private lemma measure_highOscillationSet_eq_zero_of_riemannIntegrable
@@ -638,198 +774,34 @@ private lemma measure_highOscillationSet_eq_zero_of_riemannIntegrable
     (volume.restrict (Box.Icc I))
       {y | y ∈ Box.Icc I ∧ ENNReal.ofReal η ≤ oscillationWithin g (Box.Icc I) y} = 0 := by
   classical
-  let μI : Measure (Fin 1 → ℝ) := volume.restrict (Box.Icc I)
-  let K : Set (Fin 1 → ℝ) :=
-    {y | y ∈ Box.Icc I ∧ ENNReal.ofReal η ≤ oscillationWithin g (Box.Icc I) y}
-  have hKcompact : IsCompact K := isCompact_highOscillationSet (g := g) (I := I)
-  have hμ_univ : μI Set.univ < ⊤ := by
-    rw [show μI = volume.restrict (Box.Icc I) from rfl, Measure.restrict_apply_univ]
+  let μ : Measure (Fin 1 → ℝ) := volume.restrict (Box.Icc I)
+  let K := highOscillationSet I g η
+  change μ K = 0
+  by_contra hK
+  have hμ_univ : μ Set.univ < ⊤ := by
+    rw [show μ = volume.restrict (Box.Icc I) from rfl, Measure.restrict_apply_univ]
     exact I.isCompact_Icc.measure_lt_top
-  have hμ_lt_top (s : Set (Fin 1 → ℝ)) : μI s < ⊤ :=
+  have hμ_lt_top (s : Set (Fin 1 → ℝ)) : μ s < ⊤ :=
     (measure_mono (Set.subset_univ s)).trans_lt hμ_univ
-  by_cases hK : μI K = 0
-  · exact hK
-  · have hKpos : 0 < μI K := by
-      exact pos_iff_ne_zero.mpr hK
-    exfalso
-    have hKreal_pos : 0 < μI.real K := ENNReal.toReal_pos hK (hμ_lt_top K).ne
-    obtain ⟨ε, hεpos, hεlt⟩ := exists_between (mul_pos (half_pos hη) hKreal_pos)
-    obtain ⟨π, hπp, hπmem, hretag⟩ :=
-      integralSum_twoRetaggings_le_of_riemannIntegrable (I := I) (g := g) hf hεpos
-    have hπhen : π.IsHenstock := hπmem.isHenstock rfl
-    let boundary : Set (Fin 1 → ℝ) :=
-      (⋃ J ∈ π.boxes, (Box.Icc J \ Box.Ioo J)) ∪ (Box.Icc I \ Box.Ioo I)
-    have hboundary_zero : μI boundary = 0 := by
-      simpa [μI, boundary] using measure_partitionBoundary_eq_zero (I := I) π
-    let πBad : TaggedPrepartition I :=
-      π.filter fun J => ((K \ boundary) ∩ Box.Ioo J).Nonempty
-    have hKdiff_subset : K \ boundary ⊆ πBad.iUnion := by
-      -- Remove the null boundary set so each remaining bad point lies in the interior of one box.
-      intro x hx
-      have hxK : x ∈ K := hx.1
-      have hxIcc : x ∈ Box.Icc I := hxK.1
-      have hxNotBoundary : x ∉ boundary := hx.2
-      have hxIooI : x ∈ Box.Ioo I := by
-        by_contra hxNotIooI
-        exact hxNotBoundary (Or.inr ⟨hxIcc, hxNotIooI⟩)
-      have hxI : x ∈ I := I.Ioo_subset_coe hxIooI
-      have hπp' : π.toPrepartition.IsPartition := hπp
-      rcases ExistsUnique.exists (hπp'.existsUnique hxI) with ⟨J, hJπ, hxJ⟩
-      have hxIooJ : x ∈ Box.Ioo J := by
-        have hxIccJ : x ∈ Box.Icc J := Box.coe_subset_Icc hxJ
-        by_contra hxNotIooJ
-        apply hxNotBoundary
-        left
-        refine Set.mem_iUnion.2 ⟨J, Set.mem_iUnion.2 ⟨hJπ, ?_⟩⟩
-        exact ⟨hxIccJ, hxNotIooJ⟩
-      have hJbad : J ∈ πBad := by
-        exact π.mem_filter.2 ⟨hJπ, ⟨x, ⟨hx, hxIooJ⟩⟩⟩
-      exact πBad.subset_iUnion hJbad hxJ
-    have hKdiff_pos : 0 < μI (K \ boundary) := by
-      rw [measure_sdiff_null hboundary_zero]
-      exact hKpos
-    have hKdiff_real : μI.real (K \ boundary) = μI.real K := by
-      exact congrArg ENNReal.toReal
-        (measure_sdiff_null (μ := μI) (s := K) (t := boundary) hboundary_zero)
-    have hwitness :
-        ∀ J ∈ πBad, ∃ u v, u ∈ Box.Ioo J ∧ v ∈ Box.Ioo J ∧ η / 2 ≤ |g u - g v| := by
-      intro J hJbad
-      rcases (π.mem_filter.1 hJbad).2 with ⟨x, hxKdiff, hxIooJ⟩
-      have hsIoo : Box.Ioo J ∈ nhds x := (isOpen_boxIoo J).mem_nhds hxIooJ
-      have hs : Box.Ioo J ∈ nhdsWithin x (Box.Icc I) := by
-        exact Filter.mem_of_superset (inter_mem_nhdsWithin _ hsIoo) (fun y hy ↦ hy.2)
-      have hxOsc : ENNReal.ofReal η ≤ oscillationWithin g (Box.Icc I) x := hxKdiff.1.2
-      rcases
-        highOscillation_exists_pair_of_mem_nhdsWithin (g := g) (I := I) hη hxOsc hs with
-          ⟨u, hu, v, hv, huv⟩
-      exact ⟨u, v, hu, hv, huv⟩
-    choose u₀ v₀ hu₀ hv₀ hgap using hwitness
-    let τLo : Box (Fin 1) → Fin 1 → ℝ := fun J ↦
-      if hJ : J ∈ πBad then
-        if hle : g (u₀ J hJ) ≤ g (v₀ J hJ) then u₀ J hJ else v₀ J hJ
-      else π.tag J
-    let τHi : Box (Fin 1) → Fin 1 → ℝ := fun J ↦
-      if hJ : J ∈ πBad then
-        if hle : g (u₀ J hJ) ≤ g (v₀ J hJ) then v₀ J hJ else u₀ J hJ
-      else π.tag J
-    have hτLo_box : ∀ J ∈ π, τLo J ∈ Box.Icc J := by
-      -- On bad boxes use the chosen witness; elsewhere keep the old Henstock tag.
-      intro J hJπ
-      by_cases hJbad : J ∈ πBad
-      · by_cases hle : g (u₀ J hJbad) ≤ g (v₀ J hJbad)
-        · have hmem : u₀ J hJbad ∈ Box.Icc J := by
-            exact (Box.Ioo_subset_Icc J) (hu₀ J hJbad)
-          have : u₀ J hJbad ∈ Box.Icc J := hmem
-          simpa [τLo, hJbad, hle] using this
-        · have hmem : v₀ J hJbad ∈ Box.Icc J := by
-            exact (Box.Ioo_subset_Icc J) (hv₀ J hJbad)
-          have : v₀ J hJbad ∈ Box.Icc J := hmem
-          simpa [τLo, hJbad, hle] using this
-      · simpa [τLo, hJbad] using hπhen J hJπ
-    have hτHi_box : ∀ J ∈ π, τHi J ∈ Box.Icc J := by
-      -- The second retagging uses the larger-value witness on bad boxes.
-      intro J hJπ
-      by_cases hJbad : J ∈ πBad
-      · by_cases hle : g (u₀ J hJbad) ≤ g (v₀ J hJbad)
-        · have hmem : v₀ J hJbad ∈ Box.Icc J := by
-            exact (Box.Ioo_subset_Icc J) (hv₀ J hJbad)
-          have : v₀ J hJbad ∈ Box.Icc J := hmem
-          simpa [τHi, hJbad, hle] using this
-        · have hmem : u₀ J hJbad ∈ Box.Icc J := by
-            exact (Box.Ioo_subset_Icc J) (hu₀ J hJbad)
-          have : u₀ J hJbad ∈ Box.Icc J := hmem
-          simpa [τHi, hJbad, hle] using this
-      · simpa [τHi, hJbad] using hπhen J hJπ
-    have hτLo_ambient : ∀ J, τLo J ∈ Box.Icc I := by
-      -- Every chosen witness still lies in the ambient closed box because its box is a subbox of
-      -- the partition.
-      intro J
-      by_cases hJbad : J ∈ πBad
-      · have hJπ : J ∈ π := (π.mem_filter.1 hJbad).1
-        have hJI : J ≤ I := π.toPrepartition.le_of_mem' J hJπ
-        exact Box.le_iff_Icc.1 hJI (hτLo_box J hJπ)
-      · simpa [τLo, hJbad] using π.tag_mem_Icc J
-    have hτHi_ambient : ∀ J, τHi J ∈ Box.Icc I := by
-      -- The same ambient-box argument applies to the upper retagging.
-      intro J
-      by_cases hJbad : J ∈ πBad
-      · have hJπ : J ∈ π := (π.mem_filter.1 hJbad).1
-        have hJI : J ≤ I := π.toPrepartition.le_of_mem' J hJπ
-        exact Box.le_iff_Icc.1 hJI (hτHi_box J hJπ)
-      · simpa [τHi, hJbad] using π.tag_mem_Icc J
-    have hgap_oriented : ∀ J ∈ πBad, η / 2 ≤ g (τHi J) - g (τLo J) := by
-      -- Orient the witness pair by value so every bad-box contribution is nonnegative.
-      intro J hJbad
-      by_cases hle : g (u₀ J hJbad) ≤ g (v₀ J hJbad)
-      · have hnonpos : g (u₀ J hJbad) - g (v₀ J hJbad) ≤ 0 := sub_nonpos.mpr hle
-        simpa [τLo, τHi, hJbad, hle, abs_of_nonpos hnonpos] using hgap J hJbad
-      · have hge : g (v₀ J hJbad) ≤ g (u₀ J hJbad) := le_of_not_ge hle
-        simpa [τLo, τHi, hJbad, hle, abs_of_nonneg (sub_nonneg.mpr hge)] using hgap J hJbad
-    let term : Box (Fin 1) → ℝ :=
-      fun J ↦ volume.toBoxAdditive.toSMul J (g (τHi J) - g (τLo J))
-    have hterm_nonneg : ∀ J ∈ π.boxes, 0 ≤ term J := by
-      -- Every box contributes a nonnegative amount, and non-bad boxes contribute exactly `0`.
-      intro J hJπ
-      by_cases hJbad : J ∈ πBad
-      · have hvol_nonneg : 0 ≤ volume.toBoxAdditive J := by
-          simp [MeasureTheory.Measure.toBoxAdditive_apply]
-        have hgap_nonneg : 0 ≤ g (τHi J) - g (τLo J) := by
-          exact le_trans (le_of_lt (half_pos hη)) (hgap_oriented J hJbad)
-        simpa [term, BoxAdditiveMap.toSMul_apply, smul_eq_mul] using
-          mul_nonneg hvol_nonneg hgap_nonneg
-      · simp [term, τLo, τHi, hJbad]
-    have hmeasure_selected :
-        μI.real πBad.iUnion = ∑ J ∈ πBad.boxes, volume.toBoxAdditive J := by
-      -- On every selected box the restricted measure agrees with the ambient volume.
-      calc
-        μI.real πBad.iUnion = ∑ J ∈ πBad.boxes, μI.real J := by
-          simpa [μI] using πBad.toPrepartition.measure_iUnion_toReal (μ := μI)
-        _ = ∑ J ∈ πBad.boxes, volume.toBoxAdditive J := by
-          refine Finset.sum_congr rfl ?_
-          intro J hJ
-          have hsubsetJ : (J : Set (Fin 1 → ℝ)) ⊆ Box.Icc I := by
-            intro x hx
-            exact Box.le_iff_Icc.1 (πBad.toPrepartition.le_of_mem' J hJ) (Box.coe_subset_Icc hx)
-          calc
-            μI.real J = volume.real (J : Set (Fin 1 → ℝ)) := by
-              simp [μI, measureReal_def, Measure.restrict_eq_self volume hsubsetJ]
-            _ = volume.toBoxAdditive J := by
-              simp [MeasureTheory.Measure.toBoxAdditive_apply]
-    have hKdiff_real_le :
-        μI.real (K \ boundary) ≤ μI.real πBad.iUnion := by
-      exact ENNReal.toReal_mono (hμ_lt_top _).ne (measure_mono hKdiff_subset)
-    have hterm_lower :
-        ∀ J ∈ πBad.boxes, (η / 2) * volume.toBoxAdditive J ≤ term J := by
-      -- Each selected box contributes at least `(η / 2) * volume(J)`.
-      intro J hJ
-      have hJbad : J ∈ πBad := hJ
-      have hvol_nonneg : 0 ≤ volume.toBoxAdditive J := by
-        simp [MeasureTheory.Measure.toBoxAdditive_apply]
-      have hmul := mul_le_mul_of_nonneg_left (hgap_oriented J hJbad) hvol_nonneg
-      simpa [term, BoxAdditiveMap.toSMul_apply, smul_eq_mul,
-        mul_comm, mul_left_comm, mul_assoc] using hmul
-    have hsum_selected_le_all :
-        ∑ J ∈ πBad.boxes, term J ≤ ∑ J ∈ π.boxes, term J := by
-      exact Finset.sum_le_sum_of_subset_of_nonneg
-        (fun J hJ ↦ (π.mem_filter.1 hJ).1)
-        (fun J hJπ hJnot ↦ hterm_nonneg J hJπ)
-    have hsum_lower :
-        (η / 2) * μI.real K ≤ ∑ J ∈ π.boxes, term J := by
-      calc
-        (η / 2) * μI.real K = (η / 2) * μI.real (K \ boundary) := by rw [hKdiff_real]
-        _ ≤ (η / 2) * μI.real πBad.iUnion := by
-          exact mul_le_mul_of_nonneg_left hKdiff_real_le (le_of_lt (half_pos hη))
-        _ = ∑ J ∈ πBad.boxes, (η / 2) * volume.toBoxAdditive J := by
-          rw [hmeasure_selected, Finset.mul_sum]
-        _ ≤ ∑ J ∈ πBad.boxes, term J := Finset.sum_le_sum hterm_lower
-        _ ≤ ∑ J ∈ π.boxes, term J := hsum_selected_le_all
-    have hsum_bound :
-        ‖∑ J ∈ π.boxes, term J‖ ≤ ε := by
-      exact hretag τHi τLo hτHi_box hτLo_box hτHi_ambient hτLo_ambient
-    have hsum_nonneg : 0 ≤ ∑ J ∈ π.boxes, term J := Finset.sum_nonneg hterm_nonneg
-    rw [Real.norm_of_nonneg hsum_nonneg] at hsum_bound
-    have hstrict : ε < ∑ J ∈ π.boxes, term J := lt_of_lt_of_le hεlt hsum_lower
-    exact (not_lt_of_ge hsum_bound) hstrict
+  have hKcompact : IsCompact K := isCompact_highOscillationSet (g := g) (I := I)
+  have hKpos : 0 < μ.real K := ENNReal.toReal_pos hK (hKcompact.measure_lt_top (μ := μ)).ne
+  obtain ⟨δ, hδ, hδlt⟩ := exists_between hKpos
+  obtain ⟨π, _, hcover, hvol⟩ := existsFilteredPartition_covering_highOscillation hf hη hδ
+  let S := (π.filter fun J => (K ∩ Box.Ioo J).Nonempty).iUnion
+  let boundary :=
+    (⋃ J ∈ π.boxes, (Box.Icc J \ Box.Ioo J)) ∪ (Box.Icc I \ Box.Ioo I)
+  have hnull : μ boundary = 0 := measure_partitionBoundary_eq_zero π
+  have hsub : S ⊆ Box.Icc I := fun _ hx ↦ Box.coe_subset_Icc
+    ((π.filter fun J => (K ∩ Box.Ioo J).Nonempty).iUnion_subset hx)
+  have hKsub : K \ boundary ⊆ S := by
+    intro x hx
+    exact (hcover hx.1).resolve_right hx.2
+  have hle : μ.real K ≤ μ.real S := by
+    have hdiff : μ (K \ boundary) = μ K := measure_sdiff_null hnull
+    exact ENNReal.toReal_mono (hμ_lt_top S).ne (hdiff ▸ measure_mono hKsub)
+  have hrestrict : μ.real S = volume.real S := by
+    simp only [measureReal_def, μ, Measure.restrict_eq_self volume hsub]
+  exact (not_lt_of_ge (hle.trans (hrestrict.trans_le hvol))) hδlt
 
 /-- One-dimensional Riemann box integrability implies continuity within the closed hull
 almost everywhere for volume restricted to that hull. -/
@@ -897,6 +869,104 @@ theorem aeContinuousWithinAt_realIntervalBox_of_riemannIntegrable
       exact ⟨hxI, hthreshold⟩
     exact hxBad hxBad'
   exact (OscillationWithin.eq_zero_iff_continuousWithinAt g hxI).1 hosc_zero
+
+/-- A function with bounded image on a closed interval has a uniform norm bound there. -/
+private lemma exists_norm_bound_on_Icc {f : ℝ → ℝ} {a b : ℝ}
+    (hb : Bornology.IsBounded (f '' Set.Icc a b)) :
+    ∃ C : ℝ, ∀ x ∈ Set.Icc a b, ‖f x‖ ≤ C := by
+  obtain ⟨C, hC⟩ := hb.exists_norm_le
+  exact ⟨C, fun x hx ↦ hC (f x) (Set.mem_image_of_mem f hx)⟩
+
+/-- A uniform norm bound on a real interval bounds the coordinate lift on the closed box hull. -/
+private lemma liftedNormBoundOnRealIntervalBox {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hb : ∃ C : ℝ, ∀ x ∈ Set.Icc a b, ‖f x‖ ≤ C) :
+    ∃ C : ℝ, ∀ y ∈ Box.Icc (Box.ofRealInterval a b hab), ‖f (y 0)‖ ≤ C := by
+  obtain ⟨C, hC⟩ := hb
+  refine ⟨C, fun y hy ↦ hC (y 0) ?_⟩
+  rw [Box.Icc_ofRealInterval] at hy
+  simpa [Set.mem_Icc, Pi.le_def] using hy
+
+/-- Evaluating the unique coordinate sends the closed hull of the interval box onto `[a, b]`. -/
+private lemma funUnique_image_realIntervalBox {a b : ℝ} (hab : a < b) :
+    (MeasurableEquiv.funUnique (Fin 1) ℝ) '' Box.Icc (Box.ofRealInterval a b hab) =
+      Set.Icc a b := by
+  rw [Box.Icc_ofRealInterval]
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    simpa [Set.mem_Icc, Pi.le_def] using hy
+  · intro hx
+    refine ⟨fun _ ↦ x, ?_, rfl⟩
+    simpa [Set.mem_Icc, Pi.le_def] using hx
+
+/-- Continuity of the coordinate lift within the closed box hull is equivalent to continuity
+of the original function within the real interval at the corresponding coordinate. -/
+private lemma continuousWithinAt_funUnique_iff {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    {y : Fin 1 → ℝ} (hy : y ∈ Box.Icc (Box.ofRealInterval a b hab)) :
+    ContinuousWithinAt (fun z : Fin 1 → ℝ ↦ f (z 0)) (Box.Icc (Box.ofRealInterval a b hab)) y ↔
+      ContinuousWithinAt f (Set.Icc a b) (y 0) := by
+  let e := Homeomorph.funUnique (Fin 1) ℝ
+  have hmem (z : Fin 1 → ℝ) :
+      z ∈ Box.Icc (Box.ofRealInterval a b hab) ↔ e z ∈ Set.Icc a b := by
+    constructor
+    · intro hz
+      exact (funUnique_image_realIntervalBox hab) ▸ Set.mem_image_of_mem _ hz
+    · intro hz
+      rw [← funUnique_image_realIntervalBox hab] at hz
+      obtain ⟨w, hw, hew⟩ := hz
+      rwa [show w = z from e.injective hew] at hw
+  let eSub : Box.Icc (Box.ofRealInterval a b hab) ≃ₜ Set.Icc a b := e.subtype hmem
+  have hy' : y 0 ∈ Set.Icc a b := (hmem y).mp hy
+  rw [continuousWithinAt_iff_continuousAt_restrict _ hy,
+    continuousWithinAt_iff_continuousAt_restrict _ hy']
+  exact eSub.comp_continuousAt_iff' ((Set.Icc a b).restrict f) ⟨y, hy⟩
+
+/-- Almost-everywhere continuity within the closed interval and within its lifted box hull
+agree for the respective restrictions of Lebesgue volume. -/
+private lemma aeContinuousWithinAt_funUnique_iff {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) :
+    (∀ᵐ y ∂(volume.restrict (Box.Icc (Box.ofRealInterval a b hab))),
+      ContinuousWithinAt (fun z : Fin 1 → ℝ ↦ f (z 0)) (Box.Icc (Box.ofRealInterval a b hab)) y) ↔
+      ∀ᵐ x ∂(volume.restrict (Set.Icc a b)), ContinuousWithinAt f (Set.Icc a b) x := by
+  let I := Box.ofRealInterval a b hab
+  let e := MeasurableEquiv.funUnique (Fin 1) ℝ
+  have hpreimage : e ⁻¹' Set.Icc a b = Box.Icc I := by
+    rw [← funUnique_image_realIntervalBox hab]
+    exact Set.preimage_image_eq _ e.injective
+  have hmap : Measure.map e (volume.restrict (Box.Icc I)) = volume.restrict (Set.Icc a b) := by
+    have hevolume : Measure.map e volume = volume :=
+      (MeasureTheory.volume_preserving_funUnique (Fin 1) ℝ).map_eq
+    rw [← hpreimage, ← e.restrict_map, hevolume]
+  rw [← hmap, e.measurableEmbedding.ae_map_iff]
+  have hmem := self_mem_ae_restrict (μ := volume) I.measurableSet_Icc
+  constructor
+  · intro hc
+    filter_upwards [hmem, hc] with y hy hyc
+    exact (continuousWithinAt_funUnique_iff hab hy).mp hyc
+  · intro hc
+    filter_upwards [hmem, hc] with y hy hyc
+    exact (continuousWithinAt_funUnique_iff hab hy).mpr hyc
+
+/-- A real-valued function with bounded image on a nondegenerate closed interval is
+Riemann integrable there, in the one-dimensional volume-weighted box model, if and only if
+it is continuous within the interval almost everywhere for restricted Lebesgue volume. -/
+theorem riemannIntegrableOn_realInterval_iff_aeContinuousWithinAt
+    {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hb : Bornology.IsBounded (f '' Set.Icc a b)) :
+    Integrable (Box.ofRealInterval a b hab) IntegrationParams.Riemann
+        (fun x ↦ f (x 0)) volume.toBoxAdditive.toSMul ↔
+      ∀ᵐ x ∂(volume.restrict (Set.Icc a b)), ContinuousWithinAt f (Set.Icc a b) x := by
+  rw [← aeContinuousWithinAt_funUnique_iff hab]
+  exact ⟨aeContinuousWithinAt_realIntervalBox_of_riemannIntegrable hab,
+    integrable_of_bounded_and_ae_continuousWithinAt IntegrationParams.Riemann
+      (liftedNormBoundOnRealIntervalBox hab (exists_norm_bound_on_Icc hb)) volume⟩
+
+/-- For a function with bounded image on `[0,1]`, Riemann integrability in the one-dimensional
+box model is equivalent to continuity within `[0,1]` almost everywhere for Lebesgue volume
+restricted to that interval. -/
+theorem riemannIntegrableOn_unitInterval_iff_aeContinuousWithinAt
+    {f : ℝ → ℝ} (hb : Bornology.IsBounded (f '' Set.Icc (0 : ℝ) 1)) :
+    RiemannIntegrableOnUnitInterval f ↔
+      ∀ᵐ x ∂(volume.restrict (Set.Icc (0 : ℝ) 1)), ContinuousWithinAt f (Set.Icc (0 : ℝ) 1) x :=
+  riemannIntegrableOn_realInterval_iff_aeContinuousWithinAt zero_lt_one hb
 
 /-- Riemann box integrability of the unique-coordinate lift implies Lebesgue interval
 integrability and gives the Lebesgue interval integral as the Riemann box integral. -/

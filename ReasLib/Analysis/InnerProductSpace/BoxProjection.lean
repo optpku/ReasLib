@@ -4,12 +4,49 @@ public import ReasLib.Analysis.InnerProductSpace.HyperplaneProjection
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
 public import ReasLib.Analysis.Order.CoordinateBox
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Order.Interval.Set.ProjIcc
 
 @[expose] public section
 
 noncomputable section
 
 open WithLp
+
+namespace EuclideanSpace
+
+variable {ι : Type*}
+
+/-- The closed coordinate box with lower bounds `lower` and upper bounds `upper`. -/
+def closedBox (lower upper : EuclideanSpace ℝ ι) : Set (EuclideanSpace ℝ ι) :=
+  {x | ∀ i, lower i ≤ x i ∧ x i ≤ upper i}
+
+/-- A vector is in the closed box exactly when each coordinate satisfies both bounds. -/
+theorem mem_closedBox_iff (lower upper x : EuclideanSpace ℝ ι) :
+    x ∈ closedBox lower upper ↔ ∀ i, lower i ≤ x i ∧ x i ≤ upper i := Iff.rfl
+
+/-- Projection onto a box with ordered bounds applies interval projection in each coordinate. -/
+def projectBox (lower upper : EuclideanSpace ℝ ι) (h_bounds : ∀ i, lower i ≤ upper i) :
+    EuclideanSpace ℝ ι → EuclideanSpace ℝ ι :=
+  fun x ↦ WithLp.toLp 2 (fun i ↦ (Set.projIcc (lower i) (upper i) (h_bounds i) (x i)).1)
+
+/-- Each coordinate of the box projection is the interval clamp
+`max (lower i) (min (upper i) (x i))`. -/
+theorem projectBox_apply
+    (lower upper : EuclideanSpace ℝ ι) (h_bounds : ∀ i, lower i ≤ upper i)
+    (x : EuclideanSpace ℝ ι) (i : ι) :
+    projectBox lower upper h_bounds x i = max (lower i) (min (upper i) (x i)) := by
+  simp [projectBox, Set.coe_projIcc]
+
+/-- Box projection sends every input vector into the closed box with the given ordered bounds. -/
+theorem projectBox_mem_closedBox
+    (lower upper : EuclideanSpace ℝ ι) (h_bounds : ∀ i, lower i ≤ upper i)
+    (x : EuclideanSpace ℝ ι) :
+    projectBox lower upper h_bounds x ∈ closedBox lower upper := by
+  refine (mem_closedBox_iff lower upper (projectBox lower upper h_bounds x)).2 ?_
+  intro i
+  exact (Set.projIcc (lower i) (upper i) (h_bounds i) (x i)).2
+
+end EuclideanSpace
 
 variable {ι : Type*} [Fintype ι]
 

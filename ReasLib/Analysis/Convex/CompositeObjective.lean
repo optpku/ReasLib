@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Algebra.Group.BlockUpdate
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.ProperFunction
@@ -89,3 +90,44 @@ theorem update_mem_effective_domain_of_block_mem_toEReal_composite
     rw [mem_effective_domain, hy_sum]
     simp
   exact (effective_domain_toEReal_composite_iff_separableSum f g).2 hy_separable
+
+section
+
+variable [∀ i, AddCommGroup (E i)]
+variable {g : (i : ι) → E i → EReal}
+
+/-- If the block penalties are proper, replacing one block of a point in the effective
+domain of their separable sum by a value in that block's effective domain preserves feasibility. -/
+theorem block_coordinate_update_mem_effective_domain_separableSum
+    (hg_proper : ∀ j, IsProperExtendedRealFunction (g j))
+    {i : ι} {x : (j : ι) → E j}
+    (hx : x ∈ effective_domain (separableSum g))
+    {yi : E i} (hyi : yi ∈ effective_domain (g i)) :
+    block_coordinate_update x i (yi - x i) ∈ effective_domain (separableSum g) := by
+  classical
+  rw [block_coordinate_update_eq_update_target, mem_effective_domain, separableSum_apply]
+  refine ereal_sum_lt_top Finset.univ (fun j ↦ g j (Function.update x i yi j)) ?_
+  intro j _
+  by_cases hji : j = i
+  · subst j
+    simpa only [Function.update_self] using mem_effective_domain.mp hyi
+  · rw [Function.update_of_ne hji]
+    exact mem_effective_domain.mp
+      (block_mem_effective_domain_of_mem_separableSum_effective_domain g hg_proper hx j)
+
+/-- After a one-block displacement to `yi`, the composite objective is the coupling term
+at the updated point plus the active penalty at `yi` and the unchanged inactive penalties. -/
+theorem block_update_full_objective_split
+    [DecidableEq ι] {f : ((j : ι) → E j) → EReal}
+    {i : ι} {x : (j : ι) → E j} (yi : E i) :
+    (f + separableSum g) (block_coordinate_update x i (yi - x i)) =
+      f (block_coordinate_update x i (yi - x i)) + g i yi +
+        ∑ j ∈ Finset.univ.erase i, g j (x j) := by
+  rw [Pi.add_apply, separableSum_apply,
+    ← Finset.add_sum_erase _ _ (Finset.mem_univ i), block_coordinate_update_apply_target,
+    add_assoc]
+  congr 2
+  exact Finset.sum_congr rfl fun j hj ↦
+    congrArg (g j) (block_coordinate_update_apply_ne x (yi - x i) (Finset.ne_of_mem_erase hj))
+
+end

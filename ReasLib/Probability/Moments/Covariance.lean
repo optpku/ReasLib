@@ -28,6 +28,26 @@ open MeasureTheory
 open scoped ProbabilityTheory
 
 variable {Ω : Type u} [MeasurableSpace Ω]
+
+/-- Two real random variables are uncorrelated if they are square integrable and their covariance
+vanishes. -/
+@[expose] def IsUncorrelated (X Y : Ω → ℝ) (μ : Measure Ω) : Prop :=
+  MemLp X 2 μ ∧ MemLp Y 2 μ ∧ cov[X, Y; μ] = 0
+
+/-- Independent square-integrable real random variables are uncorrelated because their covariance
+vanishes. -/
+theorem IndepFun.isUncorrelated {μ : Measure Ω} {X Y : Ω → ℝ}
+    (hXY : X ⟂ᵢ[μ] Y) (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
+    IsUncorrelated X Y μ :=
+  ⟨hX, hY, hXY.covariance_eq_zero hX hY⟩
+
+/-- For square-integrable real random variables, failing to be uncorrelated means that the
+covariance is nonzero. -/
+theorem not_isUncorrelated_iff {μ : Measure Ω} {X Y : Ω → ℝ}
+    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) :
+    ¬ IsUncorrelated X Y μ ↔ cov[X, Y; μ] ≠ 0 := by
+  simp [IsUncorrelated, hX, hY]
+
 variable {μ : Measure Ω} {X Y : Ω → ℝ}
 
 /-- Covariance is unchanged when either random variable is replaced by an almost-everywhere
@@ -41,6 +61,60 @@ theorem covariance_congr_ae {X X' Y Y' : Ω → ℝ} (hX : X =ᵐ[μ] X') (hY : 
   refine MeasureTheory.integral_congr_ae ?_
   filter_upwards [hX, hY] with ω hωX hωY
   simp [hωX, hωY, hIntX, hIntY]
+
+/-- The self-covariance of a square-integrable real random variable is nonnegative. -/
+theorem covariance_self_nonneg {X : Ω → ℝ} (hX : MemLp X 2 μ) :
+    0 ≤ cov[X, X; μ] := by
+  rw [covariance_self hX.aemeasurable]
+  exact variance_nonneg X μ
+
+section
+
+variable [IsProbabilityMeasure μ]
+
+open scoped BigOperators
+
+/-- Under a probability measure, covariance with a real random variable that is almost
+surely equal to a constant is zero. -/
+theorem covariance_eq_zero_of_ae_eq_const_right {X Y : Ω → ℝ} {c : ℝ}
+    (hY : Y =ᵐ[μ] fun _ ↦ c) :
+    cov[X, Y; μ] = 0 := by
+  calc
+    cov[X, Y; μ] = cov[X, fun _ ↦ c; μ] := covariance_congr_ae Filter.EventuallyEq.rfl hY
+    _ = 0 := covariance_const_right c
+
+/-- Under a probability measure, the covariance of two affine finite linear combinations of
+square-integrable real random variables is the double sum of their pairwise covariances
+weighted by the products of the corresponding coefficients. -/
+theorem covariance_affine_sum {m n : ℕ} {X : Fin m → Ω → ℝ} {Y : Fin n → Ω → ℝ}
+    (hX : ∀ i, MemLp (X i) 2 μ) (hY : ∀ j, MemLp (Y j) 2 μ)
+    (α : Fin m → ℝ) (β : Fin n → ℝ) (d e : ℝ) :
+    cov[fun ω ↦ d + ∑ i, α i * X i ω, fun ω ↦ e + ∑ j, β j * Y j ω; μ] =
+      ∑ i, ∑ j, α i * β j * cov[X i, Y j; μ] := by
+  let X' : Fin m → Ω → ℝ := fun i ω ↦ α i * X i ω
+  let Y' : Fin n → Ω → ℝ := fun j ω ↦ β j * Y j ω
+  have hX' : ∀ i, MemLp (X' i) 2 μ := fun i ↦ (hX i).const_mul (α i)
+  have hY' : ∀ j, MemLp (Y' j) 2 μ := fun j ↦ (hY j).const_mul (β j)
+  have hsumX_memLp : MemLp (fun ω ↦ ∑ i, X' i ω) 2 μ := by
+    convert memLp_finsetSum' Finset.univ (fun i _ ↦ hX' i) using 1
+    ext ω
+    simp only [Finset.sum_apply]
+  have hsumY_memLp : MemLp (fun ω ↦ ∑ j, Y' j ω) 2 μ := by
+    convert memLp_finsetSum' Finset.univ (fun j _ ↦ hY' j) using 1
+    ext ω
+    simp only [Finset.sum_apply]
+  have hsumX : Integrable (fun ω ↦ ∑ i, X' i ω) μ := hsumX_memLp.integrable (by simp)
+  have hsumY : Integrable (fun ω ↦ ∑ j, Y' j ω) μ := hsumY_memLp.integrable (by simp)
+  change cov[fun ω ↦ d + ∑ i, X' i ω, fun ω ↦ e + ∑ j, Y' j ω; μ] = _
+  rw [covariance_const_add_left hsumX d, covariance_const_add_right hsumY e,
+    covariance_fun_sum_fun_sum hX' hY']
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  change cov[fun ω ↦ α i * X i ω, fun ω ↦ β j * Y j ω; μ] = _
+  rw [covariance_const_mul_left, covariance_const_mul_right]
+  ring
+
+end
 
 section
 

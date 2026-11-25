@@ -236,3 +236,71 @@ public theorem exists_fixedPoint_of_summable_iterate_bound {X : Type u} [MetricS
           (fun m ↦ (β m : ℝ) * dist x₀ (T x₀)) hstep hsummable_dist hx_tendsto n
       _ = (iterateBoundTail β n : ℝ) * dist x₀ (T x₀) := by
         simpa using iterate_tail_sum_as_bound β n (dist x₀ (T x₀))
+
+/-- A self-map of a metric space satisfying a distance bound with a real coefficient in
+`[0, 1)` has an `NNReal` Lipschitz constant and is continuous. -/
+public theorem contraction_has_lipschitz_and_continuous
+    {X : Type*} [MetricSpace X] (f : X → X)
+    (hcontract : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :
+    (∃ K : NNReal, LipschitzWith K f) ∧ Continuous f := by
+  rcases hcontract with ⟨c, hc0, _hc1, hdist⟩
+  let K : NNReal := ⟨c, hc0⟩
+  have hK : LipschitzWith K f := LipschitzWith.of_dist_le_mul hdist
+  exact ⟨⟨K, hK⟩, hK.continuous⟩
+
+/-- A real coefficient in `[0, 1)` bounding distances yields an `NNReal` contraction bound. -/
+private lemma contractingWith_of_nonneg_constant
+    {X : Type*} [MetricSpace X] (f : X → X)
+    (hstrict : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :
+    ∃ K : NNReal, ContractingWith K f := by
+  rcases hstrict with ⟨c, hc0, hc1, hdist⟩
+  let K : NNReal := ⟨c, hc0⟩
+  refine ⟨K, ?_⟩
+  refine ⟨?_, ?_⟩
+  · change c < 1
+    simpa [K] using hc1
+  · refine LipschitzWith.of_dist_le_mul ?_
+    intro x y
+    change dist (f x) (f y) ≤ c * dist x y
+    exact hdist x y
+
+
+
+/-- A contracting self-map of a nonempty complete metric space has a unique fixed point. -/
+private lemma existsUnique_fixedPoint_of_contractingWith
+    {X : Type*} [MetricSpace X] [hN : Nonempty X] [hC : CompleteSpace X]
+    {f : X → X} {K : NNReal} (hfK : ContractingWith K f) :
+    ∃! x : X, Function.IsFixedPt f x :=
+  ⟨ContractingWith.fixedPoint f hfK, hfK.fixedPoint_isFixedPt,
+    fun _ hy => hfK.fixedPoint_unique hy⟩
+
+/-- A self-map of a metric space satisfying a distance bound with a real coefficient in
+`[0, 1)` has at most one fixed point. If the space is nonempty and complete,
+the map has exactly one fixed point. -/
+public theorem contraction_mapping_theorem
+    {X : Type*} [MetricSpace X] (f : X → X)
+    (hstrict : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :
+    (∀ x y : X, Function.IsFixedPt f x → Function.IsFixedPt f y → x = y) ∧
+      (Nonempty X → CompleteSpace X → ∃! x : X, Function.IsFixedPt f x) := by
+  rcases contractingWith_of_nonneg_constant f hstrict with ⟨K, hfK⟩
+  constructor
+  · intro x y hx hy
+    exact hfK.fixedPoint_unique' hx hy
+  · intro hN hC
+    exact existsUnique_fixedPoint_of_contractingWith (hN := hN) (hC := hC) hfK
+
+/-- A self-map of a nonempty complete metric space with a contraction coefficient in
+`(0, 1)` has a unique fixed point, and the iterates from every starting point converge to it. -/
+public theorem banach_fixed_point_theorem
+    {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    (f : X → X)
+    (hcontract : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :
+    ∃ xstar : X,
+      Function.IsFixedPt f xstar ∧
+        (∀ y : X, Function.IsFixedPt f y → y = xstar) ∧
+          ∀ x0 : X,
+            Filter.Tendsto (fun n : ℕ => Nat.iterate f n x0) Filter.atTop (nhds xstar) := by
+  rcases hcontract with ⟨c, hc0, hc1, hdist⟩
+  rcases contractingWith_of_nonneg_constant f ⟨c, le_of_lt hc0, hc1, hdist⟩ with ⟨K, hfK⟩
+  exact ⟨ContractingWith.fixedPoint f hfK, hfK.fixedPoint_isFixedPt,
+    fun _ hy => hfK.fixedPoint_unique hy, hfK.tendsto_iterate_fixedPoint⟩

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
 public section
@@ -56,3 +57,48 @@ instance instFiniteDimensional
   (toWeakSpace ℝ H).finiteDimensional
 
 end WeakSpace
+
+open Filter
+open scoped Topology
+
+variable {H : Type u} {K : Type v}
+  [NormedAddCommGroup H] [NormedSpace ℝ H]
+  [NormedAddCommGroup K] [NormedSpace ℝ K]
+
+namespace ContinuousAffineMap
+
+/-- After transport to the weak spaces, a continuous affine map is the sum of its weakly
+continuous linear part and the constant translation by its value at zero. -/
+private lemma weakSpace_eq_map_add_const (T : H →ᴬ[ℝ] K) :
+    (fun x : WeakSpace ℝ H ↦ toWeakSpace ℝ K (T ((toWeakSpace ℝ H).symm x))) =
+      fun x : WeakSpace ℝ H ↦ WeakSpace.map T.contLinear x + toWeakSpace ℝ K (T 0) := by
+  funext x
+  rw [WeakSpace.map_apply]
+  let y := (toWeakSpace ℝ H).symm x
+  let f : H →ᵃ[ℝ] K := T
+  change f y = f.linear y + f 0
+  simpa only [Pi.add_apply] using congrFun f.decomp y
+
+end ContinuousAffineMap
+
+-- Decompose the continuous affine map into its continuous linear part and its value at zero.
+-- The linear part is weak-to-weak continuous via `WeakSpace.map`, and translation by a fixed
+-- vector is a homeomorphism for the weak topology.
+/-- A continuous affine map between real normed spaces is continuous from the weak topology
+on the domain to the weak topology on the codomain. -/
+theorem continuousAffineMap_continuous_toWeakSpace (T : H →ᴬ[ℝ] K) :
+    Continuous fun x : WeakSpace ℝ H ↦ toWeakSpace ℝ K (T ((toWeakSpace ℝ H).symm x)) := by
+  rw [ContinuousAffineMap.weakSpace_eq_map_add_const]
+  exact (WeakSpace.map T.contLinear).continuous.add continuous_const
+
+-- Apply weak continuity to the net and use preservation of `Tendsto` under composition.
+/-- A weakly convergent directed net remains weakly convergent after application of a continuous
+affine map between real normed spaces. -/
+theorem continuousAffineMap_tendsto_toWeakSpace
+    {A : Type w} [Preorder A] [IsDirectedOrder A] (T : H →ᴬ[ℝ] K) {ξ : A → H} {x : H}
+    (hξ : Tendsto (fun a ↦ toWeakSpace ℝ H (ξ a)) atTop (𝓝 (toWeakSpace ℝ H x))) :
+    Tendsto (fun a ↦ toWeakSpace ℝ K (T (ξ a))) atTop (𝓝 (toWeakSpace ℝ K (T x))) := by
+  have hT :
+      Continuous fun y : WeakSpace ℝ H ↦ toWeakSpace ℝ K (T ((toWeakSpace ℝ H).symm y)) :=
+    continuousAffineMap_continuous_toWeakSpace T
+  exact (hT.tendsto (toWeakSpace ℝ H x)).comp hξ

@@ -68,4 +68,23 @@ public theorem iff_factorsThrough_of_finite
   · intro hx
     exact ⟨x, hx, rfl⟩
 
+/-- If a function factors through a history map with finite range, then
+it is measurable with respect to the pullback σ-algebra of that history map. -/
+public theorem of_factorsThrough_of_finiteRange
+    {Ω β : Type*} [mβ : MeasurableSpace β] [MeasurableSingletonClass β]
+    {f : Ω → β} {u : Ω → ℝ} (hu : u.FactorsThrough f) (hfin : (Set.range f).Finite) :
+    Measurable[mβ.comap f] u := by
+  intro s _
+  have hImage : (f '' (u ⁻¹' s)).Finite :=
+    hfin.subset (Set.image_subset_range f _)
+  refine MeasurableSpace.measurableSet_comap.mpr
+    ⟨f '' (u ⁻¹' s), hImage.measurableSet, ?_⟩
+  ext x
+  change f x ∈ f '' (u ⁻¹' s) ↔ u x ∈ s
+  constructor
+  · rintro ⟨y, hy, hfy⟩
+    exact hu hfy ▸ hy
+  · intro hx
+    exact ⟨x, hx, rfl⟩
+
 end Measurable

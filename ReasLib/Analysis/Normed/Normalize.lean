@@ -1,0 +1,49 @@
+/-
+Authors: Ze Yuan, Zichen Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
+-/
+
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+
+@[expose] public section
+
+open scoped ContinuousMap
+
+noncomputable section
+
+/-- The normalization of a nonzero vector lies on the unit sphere. -/
+lemma NormedSpace.normalize_mem_unitSphere {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {v : V} (hv : v ≠ 0) : NormedSpace.normalize v ∈ Metric.sphere (0 : V) 1 := by
+  -- Turn the goal into the norm-one characterization of the unit sphere.
+  simpa [mem_sphere_zero_iff_norm] using NormedSpace.norm_normalize hv
+
+/-- Package a nonzero vector as the corresponding point on the unit
+sphere obtained by normalization. -/
+def NormedSpace.normalizeToSphere {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (v : V) (hv : v ≠ 0) : Metric.sphere (0 : V) 1 :=
+  ⟨NormedSpace.normalize v, NormedSpace.normalize_mem_unitSphere hv⟩
+
+/-- The normalized nonzero-vector construction is continuous. -/
+lemma NormedSpace.continuous_normalizeToSphere {X V : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (f : C(X, V)) (hf : ∀ x, f x ≠ 0) :
+    Continuous fun x ↦ NormedSpace.normalizeToSphere (f x) (hf x) := by
+  -- Continuity comes from the explicit formula `normalize x = ‖x‖⁻¹ • x`.
+  apply Continuous.subtype_mk
+  change Continuous fun x ↦ (‖f x‖⁻¹ : ℝ) • f x
+  exact
+    ((continuous_norm.comp f.continuous).inv₀ fun x ↦ norm_ne_zero_iff.mpr (hf x)).smul
+      f.continuous
+
+/-- Normalize a continuous nonvanishing vector field into the unit
+sphere. -/
+def ContinuousMap.normalizeToSphere {X V : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (f : C(X, V)) (hf : ∀ x, f x ≠ 0) :
+    C(X, Metric.sphere (0 : V) 1) where
+  toFun x := NormedSpace.normalizeToSphere (f x) (hf x)
+  continuous_toFun := NormedSpace.continuous_normalizeToSphere f hf
+

@@ -4,10 +4,13 @@ public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import ReasLib.Analysis.Normed.StrongDual
 
 @[expose] public section
 
 universe u
+
+open scoped NNReal
 
 section
 
@@ -23,6 +26,86 @@ conjugate at the underlying linear functional. -/
 @[simp] theorem conjugate_function_strongDual_apply (f : E → EReal) (y : StrongDual ℝ E) :
     conjugate_function_strongDual f y = conjugate_function f y :=
   rfl
+
+/-- The Fenchel conjugate of a real-valued function on a real normed space, obtained by coercing
+its values to `EReal` and restricting the algebraic-dual conjugate to the continuous dual. -/
+noncomputable abbrev strongFenchelConjugate (f : E → ℝ) : StrongDual ℝ E → EReal :=
+  conjugate_function_strongDual (fun x ↦ (f x : EReal))
+
+/-- Evaluating the continuous-dual Fenchel conjugate of a real-valued function `f` at `s`
+gives the supremum of the extended-real differences `(s x : EReal) - (f x : EReal)`. -/
+@[simp] theorem strongFenchelConjugate_apply (f : E → ℝ) (s : StrongDual ℝ E) :
+    strongFenchelConjugate f s = ⨆ x : E, (s x : EReal) - (f x : EReal) :=
+  conjugate_function_apply (fun x ↦ (f x : EReal)) s.toLinearMap
+
+/-- If `f x ≤ f 0 + L * ‖x‖` and `u` is a unit vector, then along natural multiples of
+`u` the Fenchel maximand is bounded below by the affine function with slope `s u - L`. -/
+private lemma fenchel_maximand_nat_smul_lower_bound
+    (f : E → ℝ) (L : NNReal) (hgrowth : ∀ x : E, f x ≤ f 0 + (L : ℝ) * ‖x‖)
+    {s : StrongDual ℝ E} {u : E} (hu : ‖u‖ = 1) (n : ℕ) :
+    ((n : ℝ) * (s u - L) - f 0) ≤ s ((n : ℝ) • u) - f ((n : ℝ) • u) := by
+  -- The growth bound turns `f ((n : ℝ) • u)` into an affine upper bound in `n`.
+  have hnorm : ‖((n : ℝ) • u : E)‖ = (n : ℝ) := by
+    rw [norm_smul, hu, Real.norm_of_nonneg (by positivity), mul_one]
+  have hgrowth' : f ((n : ℝ) • u) ≤ f 0 + (n : ℝ) * (L : ℝ) := by
+    simpa [hnorm, mul_comm, mul_left_comm, mul_assoc] using hgrowth ((n : ℝ) • u)
+  -- Linearity identifies the dual pairing along the ray with scalar multiplication by `n`.
+  have hsmap : s ((n : ℝ) • u) = (n : ℝ) * s u := by
+    simp [smul_eq_mul]
+  rw [hsmap]
+  linarith
+
+/-- If `f x ≤ f 0 + L * ‖x‖` and the continuous linear functional `s` evaluates
+strictly above `L` on a unit vector, then the Fenchel conjugate of `f` is `⊤` at `s`. -/
+theorem strongFenchelConjugate_eq_top_of_unit_apply_gt
+    (f : E → ℝ) (L : NNReal) (hgrowth : ∀ x : E, f x ≤ f 0 + (L : ℝ) * ‖x‖)
+    {s : StrongDual ℝ E} {u : E} (hu : ‖u‖ = 1) (hsu : (L : ℝ) < s u) :
+    strongFenchelConjugate f s = ⊤ := by
+  apply le_antisymm le_top
+  -- It suffices to show that every real number lies below the defining supremum.
+  refine (EReal.ge_of_forall_gt_iff_ge).1 ?_
+  intro z _
+  have hslope : 0 < s u - L := by
+    linarith
+  obtain ⟨n, hn⟩ := exists_nat_gt ((z + f 0) / (s u - L))
+  have hlarge : z < (n : ℝ) * (s u - L) - f 0 := by
+    have hmul : z + f 0 < (n : ℝ) * (s u - L) := by
+      exact (div_lt_iff₀ hslope).mp hn
+    linarith
+  have hbound : ((n : ℝ) * (s u - L) - f 0) ≤ s ((n : ℝ) • u) - f ((n : ℝ) • u) :=
+    fenchel_maximand_nat_smul_lower_bound f L hgrowth (s := s) (u := u) hu n
+  rw [strongFenchelConjugate_apply]
+  refine le_iSup_of_le ((n : ℝ) • u) ?_
+  have hreal : z ≤ s ((n : ℝ) • u) - f ((n : ℝ) • u) :=
+    (lt_of_lt_of_le hlarge hbound).le
+  rw [← EReal.coe_sub]
+  exact_mod_cast hreal
+
+/-- If `f x ≤ f 0 + L * ‖x‖` for all `x`, the finite-value domain of the continuous-dual
+Fenchel conjugate of `f` is contained in the closed dual ball of radius `L` centered at zero. -/
+theorem finite_domain_strongFenchelConjugate_subset_closedBall
+    (f : E → ℝ) (L : NNReal) (hgrowth : ∀ x : E, f x ≤ f 0 + (L : ℝ) * ‖x‖) :
+    finite_domain (strongFenchelConjugate f) ⊆ Metric.closedBall 0 L := by
+  intro s hs
+  rw [mem_closedBall_zero_iff]
+  by_contra hs_out
+  have hs_fin : strongFenchelConjugate f s ≠ ⊤ ∧ strongFenchelConjugate f s ≠ ⊥ :=
+    mem_finite_domain_iff.mp hs
+  -- A norm gap above `L` produces a unit ray on which the maximand has positive slope.
+  have hLt : (L : ℝ) < ‖s‖ := lt_of_not_ge hs_out
+  obtain ⟨u, hu, hsu⟩ := StrongDual.exists_unit_apply_gt_of_lt_norm hLt
+  have htop : strongFenchelConjugate f s = ⊤ :=
+    strongFenchelConjugate_eq_top_of_unit_apply_gt f L hgrowth hu hsu
+  exact hs_fin.1 htop
+
+/-- If `f x ≤ f 0 + L * ‖x‖` for all `x`, the finite-value domain of the continuous-dual
+Fenchel conjugate of `f` is bounded. -/
+theorem isBounded_finite_domain_strongFenchelConjugate
+    (f : E → ℝ) (L : NNReal) (hgrowth : ∀ x : E, f x ≤ f 0 + (L : ℝ) * ‖x‖) :
+    Bornology.IsBounded (finite_domain (strongFenchelConjugate f)) := by
+  -- The previous theorem places the domain inside a closed ball, and closed balls are bounded.
+  exact Metric.isBounded_closedBall.subset
+    (finite_domain_strongFenchelConjugate_subset_closedBall f L hgrowth)
 
 /-- The Fenchel conjugate on the continuous dual of a real normed space is lower
 semicontinuous and convex. -/

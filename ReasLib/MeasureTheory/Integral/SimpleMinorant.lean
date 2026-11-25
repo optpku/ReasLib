@@ -22,6 +22,11 @@ def IsNNRealSimpleOn {X : Type*} [MeasurableSpace X] (Ω : Set X)
       s = fun x =>
         ∑ k : Fin m, (a k : ENNReal) * Set.indicator (E k) (fun _ => (1 : ENNReal)) x
 
+/-- The coefficient-measure sum of a finite family of sets weighted by nonnegative real coefficients. -/
+noncomputable def weightedMeasureSum {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (m : ℕ) (a : Fin m → NNReal) (E : Fin m → Set X) : ENNReal :=
+  ∑ k : Fin m, (a k : ENNReal) * μ (E k)
+
 /-- The integral of a finite sum of weighted measurable indicators equals the coefficient-measure sum
 when every indicated set is contained in the integration set. -/
 theorem setLIntegral_sum_mul_indicator {X : Type*} [MeasurableSpace X]
@@ -122,7 +127,7 @@ lemma IsNNRealSimpleOn.eq_zero_of_notMem {X : Type*} [MeasurableSpace X]
   simp [Set.indicator_of_notMem, hxE]
 
 /-- The integral of a supported simple minorant is at most the integral of the function it minorizes. -/
-private lemma lintegral_le_of_nnrealSimpleOn_minorant {X : Type*} [MeasurableSpace X]
+lemma lintegral_le_of_nnrealSimpleOn_minorant {X : Type*} [MeasurableSpace X]
     (μ : Measure X)
     {Ω : Set X} {f s : X → ENNReal}
     (hs : IsNNRealSimpleOn Ω s)

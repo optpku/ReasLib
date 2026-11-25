@@ -36,8 +36,16 @@ def observableCoordinates (x : ℝ × ℝ × ℝ) : Fin 13 → ℝ :=
 /-- The explicitly ordered vector of all thirteen real observable coordinates is smooth to every
 order at the common canceled base state. -/
 theorem observableCoordinateVector_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ k
-    observableCoordinates (0, 2, 1) := by
-  unfold observableCoordinates
+    (fun x : ℝ × ℝ × ℝ ↦
+      let observable := observableMap x
+      ![observable.amplitudeRatio, observable.frameAngleIncrement,
+        observable.halfCenterDisplacement 0, observable.halfCenterDisplacement 1,
+        observable.fullCenterDisplacement 0, observable.fullCenterDisplacement 1,
+        observable.firstEndpointAngleIncrement.toReal,
+        observable.secondEndpointAngleIncrement.toReal,
+        observable.firstStepNorm, observable.secondStepNorm,
+        observable.initialGradientNorm, observable.intermediateGradientNorm,
+        observable.finalGradientNorm]) (0, 2, 1) := by
   rw [contDiffAt_pi]
   intro i
   fin_cases i

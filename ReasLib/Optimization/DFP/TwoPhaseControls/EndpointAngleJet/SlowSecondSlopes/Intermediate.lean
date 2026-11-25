@@ -13,8 +13,6 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.FirstLegSc
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.MixedFlatPath
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
 import all ReasLib.Optimization.DFP.TwoPhaseControls.EndpointAngleJet.SlowSecondReduction
-import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
-import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 
 /-!
 # Intermediate slow-slope germ on the polynomial slow graph
@@ -30,169 +28,14 @@ noncomputable section
 open Filter
 open scoped Topology
 
-namespace DFP.TwoLeg
-
-private lemma firstLegFactorsScale_hasDerivAt (p h : ℝ) :
-    HasDerivAt
-      (fun ε : ℝ ↦ (DFP.FirstLeg.spectralFactors ε p h,
-        DFP.FirstLeg.gradientFactors ε p h))
-      ((0, 0), (0, 0)) 0 := by
-  let X : ℝ → ℝ := fun ε ↦ ε
-  let one : ℝ → ℝ := fun _ ↦ 1
-  let two : ℝ → ℝ := fun _ ↦ 2
-  let three : ℝ → ℝ := fun _ ↦ 3
-  let P : ℝ → ℝ := fun _ ↦ p
-  let H : ℝ → ℝ := fun _ ↦ h
-  have hX : HasDerivAt X 1 0 := hasDerivAt_id 0
-  have hone : HasDerivAt one 0 0 := hasDerivAt_const 0 1
-  have htwo : HasDerivAt two 0 0 := hasDerivAt_const 0 2
-  have hthree : HasDerivAt three 0 0 := hasDerivAt_const 0 3
-  have hP : HasDerivAt P 0 0 := hasDerivAt_const 0 p
-  have hH : HasDerivAt H 0 0 := hasDerivAt_const 0 h
-  let onePlusCube := one + X ^ 3
-  let onePlus := one + X
-  have honePlusCube : HasDerivAt onePlusCube 0 0 := by
-    exact (hone.add (hX.pow 3)).congr_deriv (g' := 0) (by norm_num)
-  have honePlus : HasDerivAt onePlus 1 0 := by
-    exact (hone.add hX).congr_deriv (g' := 1) (by norm_num)
-  let B := one + ((two * X ^ 3) + X ^ 4)
-  have hB : HasDerivAt B 0 0 := by
-    exact (hone.add (((htwo.mul (hX.pow 3))).add (hX.pow 4))).congr_deriv
-      (g' := 0) (by norm_num)
-  let C := onePlusCube ^ 2 + (P * X ^ 6) * onePlus ^ 2
-  have hC : HasDerivAt C 0 0 := by
-    exact ((honePlusCube.pow 2).add
-      ((hP.mul (hX.pow 6)).mul (honePlus.pow 2))).congr_deriv
-        (g' := 0) (by norm_num)
-  have hB_ne : B 0 ≠ 0 := by norm_num [B, one, two, X]
-  have hC_ne : C 0 ≠ 0 := by norm_num [C, onePlusCube, onePlus, one, P, X]
-  let a := H * P - (((H * P ^ 2) * X ^ 6) * onePlus ^ 2) / C + one / B
-  let b := one / B - ((((H * P) * X ^ 3) * onePlus) * onePlusCube) / C
-  let d := H - (H * onePlusCube ^ 2) / C + one / B
-  let q := one - (((two * (P + one)) * X ^ 3) * onePlus) / (three * B)
-  let v := P - ((two * (P + one)) * onePlusCube) / (three * B)
-  have ha : HasDerivAt a 0 0 := by
-    exact (((hH.mul hP).sub
-      ((((hH.mul (hP.pow 2)).mul (hX.pow 6)).mul (honePlus.pow 2)).div hC hC_ne)).add
-        (hone.div hB hB_ne)).congr_deriv (g' := 0)
-          (by norm_num [a, B, C, onePlusCube, onePlus, one, two, P, H, X])
-  have hb : HasDerivAt b 0 0 := by
-    exact ((hone.div hB hB_ne).sub
-      (((((hH.mul hP).mul (hX.pow 3)).mul honePlus).mul honePlusCube).div hC hC_ne)).congr_deriv
-        (g' := 0)
-          (by norm_num [b, B, C, onePlusCube, onePlus, one, two, P, H, X])
-  have hd : HasDerivAt d 0 0 := by
-    exact ((hH.sub ((hH.mul (honePlusCube.pow 2)).div hC hC_ne)).add
-      (hone.div hB hB_ne)).congr_deriv (g' := 0)
-        (by norm_num [d, B, C, onePlusCube, one, two, P, H, X])
-  have hq : HasDerivAt q 0 0 := by
-    exact (hone.sub (((((htwo.mul (hP.add hone)).mul (hX.pow 3)).mul honePlus)).div
-      (hthree.mul hB) (by norm_num [B, one, two, three, X]))).congr_deriv
-        (g' := 0)
-          (by norm_num [q, B, onePlus, one, two, three, P, X])
-  have hv : HasDerivAt v 0 0 := by
-    exact (hP.sub ((((htwo.mul (hP.add hone)).mul honePlusCube)).div
-      (hthree.mul hB) (by norm_num [B, one, two, three, X]))).congr_deriv
-        (g' := 0)
-          (by norm_num [v, B, onePlusCube, one, two, three, P, X])
-  let A := X ^ 4 * a
-  let E := X ^ 2 * b
-  have hA : HasDerivAt A 0 0 := by
-    exact ((hX.pow 4).mul ha).congr_deriv (g' := 0) (by norm_num [A, X])
-  have hE : HasDerivAt E 0 0 := by
-    exact ((hX.pow 2).mul hb).congr_deriv (g' := 0) (by norm_num [E, X])
-  let rad := (d - A) ^ 2 + (fun ε ↦ 4 * (E ^ 2) ε)
-  have hrad : HasDerivAt rad 0 0 := by
-    exact (((hd.sub hA).pow 2).add ((hE.pow 2).const_mul 4)).congr_deriv
-      (g' := 0)
-        (by norm_num [rad, d, A, E, a, b, B, C, onePlusCube, onePlus,
-          one, two, P, H, X])
-  have hrad_ne : rad 0 ≠ 0 := by
-    norm_num [rad, d, A, E, a, b, B, C, onePlusCube, onePlus,
-      one, two, P, H, X]
-  let gap := fun ε ↦ Real.sqrt (rad ε)
-  have hgap : HasDerivAt gap 0 0 := by
-    exact (hrad.sqrt hrad_ne).congr_deriv (g' := 0)
-      (by norm_num [gap, rad, d, A, E, a, b, B, C, onePlusCube,
-        onePlus, one, two, P, H, X])
-  let high := (A + d + gap) / two
-  let low := (A + d - gap) / two
-  have hhigh : HasDerivAt high 0 0 := by
-    exact (((hA.add hd).add hgap).div htwo (by norm_num [two])).congr_deriv
-      (g' := 0) (by norm_num [high, two])
-  have hlow : HasDerivAt low 0 0 := by
-    exact (((hA.add hd).sub hgap).div htwo (by norm_num [two])).congr_deriv
-      (g' := 0) (by norm_num [low, two])
-  let denomRad := (d - low) ^ 2 + E ^ 2
-  have hdenomRad : HasDerivAt denomRad 0 0 := by
-    exact (((hd.sub hlow).pow 2).add (hE.pow 2)).congr_deriv
-      (g' := 0)
-        (by norm_num [denomRad, d, low, high, gap, rad, A, E, a, b,
-          B, C, onePlusCube, onePlus, one, two, P, H, X])
-  have hdenomRad_ne : denomRad 0 ≠ 0 := by
-    norm_num [denomRad, d, low, high, gap, rad, A, E, a, b,
-      B, C, onePlusCube, onePlus, one, two, P, H, X]
-  let denom := fun ε ↦ Real.sqrt (denomRad ε)
-  have hdenom : HasDerivAt denom 0 0 := by
-    exact (hdenomRad.sqrt hdenomRad_ne).congr_deriv (g' := 0)
-      (by norm_num [denom, denomRad, d, low, high, gap, rad, A, E, a, b,
-        B, C, onePlusCube, onePlus, one, two, P, H, X])
-  have hhigh_ne : high 0 ≠ 0 := by
-    norm_num [high, gap, rad, d, A, E, a, b, B, C, onePlusCube,
-      onePlus, one, two, P, H, X]
-  have hdenom_ne : denom 0 ≠ 0 := by
-    norm_num [denom, denomRad, d, low, high, gap, rad, A, E, a, b,
-      B, C, onePlusCube, onePlus, one, two, P, H, X]
-  let spectralLow := (a * d - b ^ 2) / high
-  let gradientLow := ((d - low) * q - (X ^ 4 * b) * v) / denom
-  let gradientHigh := (b * q + (d - low) * v) / denom
-  have hspectralLow : HasDerivAt spectralLow 0 0 := by
-    exact (((ha.mul hd).sub (hb.pow 2)).div hhigh hhigh_ne).congr_deriv
-      (g' := 0)
-        (by norm_num [spectralLow, a, b, d, high, gap, rad, A, E,
-          B, C, onePlusCube, onePlus, one, two, P, H, X])
-  have hgradientLow : HasDerivAt gradientLow 0 0 := by
-    exact ((((hd.sub hlow).mul hq).sub (((hX.pow 4).mul hb).mul hv)).div
-      hdenom hdenom_ne).congr_deriv (g' := 0)
-        (by norm_num [gradientLow, a, b, d, q, v, low, high, gap, rad,
-          A, E, denom, denomRad, B, C, onePlusCube, onePlus, one, two,
-          three, P, H, X])
-  have hgradientHigh : HasDerivAt gradientHigh 0 0 := by
-    exact (((hb.mul hq).add ((hd.sub hlow).mul hv)).div
-      hdenom hdenom_ne).congr_deriv (g' := 0)
-        (by norm_num [gradientHigh, a, b, d, q, v, low, high, gap, rad,
-          A, E, denom, denomRad, B, C, onePlusCube, onePlus, one, two,
-          three, P, H, X])
-  have hfactorData := (hspectralLow.prodMk hhigh).prodMk
-    (hgradientLow.prodMk hgradientHigh)
-  apply hfactorData.congr_of_eventuallyEq
-  exact Filter.Eventually.of_forall (fun ε ↦ by
-    simp [DFP.FirstLeg.spectralFactors, DFP.FirstLeg.gradientFactors,
-      RealSymmetric2.low, RealSymmetric2.high, RealSymmetric2.gap,
-      RealSymmetric2.lowDenom, spectralLow, gradientLow, gradientHigh, denom,
-      denomRad, low, high, gap, rad, A, E, a, b, d, q, v, B, C,
-      onePlusCube, onePlus, one, two, three, P, H, X]
-    ring_nf
-    simp)
-
-
-end DFP.TwoLeg
-
 namespace DFP.TwoLeg.EndpointAngleJet
-
-
-private theorem firstLeg_gradientFactors_zero (p h : ℝ) :
-    DFP.FirstLeg.gradientFactors 0 p h = (1, (p + 1) / 3) := by
-  norm_num [DFP.FirstLeg.gradientFactors, RealSymmetric2.low,
-    RealSymmetric2.gap, RealSymmetric2.lowDenom]
-  ring
 
 private theorem firstLeg_gradientFactor_scale_hasDerivAt_fst (p h : ℝ) :
     HasDerivAt (fun ε : ℝ ↦ (DFP.FirstLeg.gradientFactors ε p h).1) 0 0 := by
   have hgradient : HasDerivAt
       (fun ε : ℝ ↦ DFP.FirstLeg.gradientFactors ε p h) (0, 0) 0 := by
     simpa using
-      (DFP.TwoLeg.firstLegFactorsScale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
+      (DFP.TwoLeg.firstLegFactors_scale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
   simpa using hgradient.hasFDerivAt.fst.hasDerivAt
 
 private theorem firstLeg_gradientFactor_scale_hasDerivAt_snd (p h : ℝ) :
@@ -200,7 +43,7 @@ private theorem firstLeg_gradientFactor_scale_hasDerivAt_snd (p h : ℝ) :
   have hgradient : HasDerivAt
       (fun ε : ℝ ↦ DFP.FirstLeg.gradientFactors ε p h) (0, 0) 0 := by
     simpa using
-      (DFP.TwoLeg.firstLegFactorsScale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
+      (DFP.TwoLeg.firstLegFactors_scale_hasDerivAt p h).hasFDerivAt.snd.hasDerivAt
   simpa using hgradient.hasFDerivAt.snd.hasDerivAt
 
 private theorem gradientFactor_fst_scale_transverse_cross_eq_zero
@@ -236,8 +79,8 @@ private theorem gradientFactor_snd_scale_transverse_cross_eq_zero
 end DFP.TwoLeg.EndpointAngleJet
 namespace DFP.TwoLeg.EndpointAngleJet
 
-/-- The first-leg gradient factors along the polynomial slow graph have the
-displayed order-five germs. -/
+/-- Along the polynomial slow graph, each first-leg gradient factor differs
+from its displayed degree-four polynomial by a remainder of order five at zero. -/
 theorem slowFirstLegGradientFactors_eqModPow_five :
     DFP.TwoLeg.EqModPow 5
         (fun ε : ℝ ↦
@@ -299,7 +142,7 @@ theorem slowFirstLegGradientFactors_eqModPow_five :
     exact Filter.Eventually.of_forall (fun ε ↦ by
       dsimp [a, u, v₃, v₄, full, pure, flat, Q]
       ring_nf
-      rw [firstLeg_gradientFactors_zero, firstLeg_gradientFactors_zero]
+      rw [DFP.TwoLeg.firstLeg_gradientFactors_zero, DFP.TwoLeg.firstLeg_gradientFactors_zero]
       ring)
   have hUmixed : DFP.TwoLeg.EqModPow 5 (fun ε ↦ U (full ε))
       (fun ε ↦ U (pure ε) + U (flat ε) - 1) := by
@@ -308,7 +151,7 @@ theorem slowFirstLegGradientFactors_eqModPow_five :
     exact Filter.Eventually.of_forall (fun ε ↦ by
       dsimp [a, u, v₃, v₄, full, pure, flat, U]
       ring_nf
-      rw [firstLeg_gradientFactors_zero, firstLeg_gradientFactors_zero]
+      rw [DFP.TwoLeg.firstLeg_gradientFactors_zero, DFP.TwoLeg.firstLeg_gradientFactors_zero]
       ring)
   have hQpure : DFP.TwoLeg.EqModPow 5 (fun ε ↦ Q (pure ε)) QP := by
     simpa only [Q, pure, QP] using
@@ -320,12 +163,12 @@ theorem slowFirstLegGradientFactors_eqModPow_five :
     apply DFP.TwoLeg.EqModPow.of_eq 5
     intro ε
     dsimp only [Q, flat, QflatP]
-    rw [firstLeg_gradientFactors_zero]
+    rw [DFP.TwoLeg.firstLeg_gradientFactors_zero]
   have hUflat : DFP.TwoLeg.EqModPow 5 (fun ε ↦ U (flat ε)) UflatP := by
     apply DFP.TwoLeg.EqModPow.of_eq 5
     intro ε
     dsimp only [U, flat, UflatP]
-    rw [firstLeg_gradientFactors_zero]
+    rw [DFP.TwoLeg.firstLeg_gradientFactors_zero]
     dsimp
     ring
   have hQassembled := (hQpure.add hQflat).sub
@@ -407,7 +250,7 @@ theorem slowIntermediateSlope_remainder :
     exact hQouter.comp hpath
   have hQzero : Q 0 ≠ 0 := by
     dsimp only [Q]
-    rw [hpathZero, firstLeg_gradientFactors_zero]
+    rw [hpathZero, DFP.TwoLeg.firstLeg_gradientFactors_zero]
     norm_num
   have hRatio : DFP.TwoLeg.EqModPow 5 (fun ε ↦ U ε / Q ε) R :=
     DFP.TwoLeg.EqModPow.div_approx hU hQ hpoly hQPcont hRcont hQcont hQzero

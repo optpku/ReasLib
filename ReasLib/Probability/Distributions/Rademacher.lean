@@ -34,6 +34,20 @@ theorem isProbabilityMeasure_rademacherMeasure :
 instance instIsProbabilityMeasureRademacherMeasure : IsProbabilityMeasure rademacherMeasure :=
   isProbabilityMeasure_rademacherMeasure
 
+open Classical in
+/-- The Rademacher mass of a set is the sum of the half-masses of the points `1` and `-1`
+that it contains. -/
+@[simp] theorem rademacherMeasure_apply (s : Set ℤ) :
+    rademacherMeasure s = (if (1 : ℤ) ∈ s then 1 / 2 else 0) +
+      (if (-1 : ℤ) ∈ s then 1 / 2 else 0) := by
+  by_cases hpos : (1 : ℤ) ∈ s <;> by_cases hneg : (-1 : ℤ) ∈ s <;>
+    simp [rademacherMeasure, smul_eq_mul, hpos, hneg]
+
+/-- The symmetric Rademacher law assigns probability `1 / 2` to the step `1`. -/
+theorem rademacherMeasure_apply_singleton_one :
+    rademacherMeasure ({1} : Set ℤ) = 1 / 2 := by
+  norm_num [rademacherMeasure_apply]
+
 /-- The symmetric Rademacher law is the pushforward of the uniform law on
 `Bool` along the map sending `true` to `1` and `false` to `-1`. -/
 theorem map_uniformBool_sign_eq_rademacherMeasure :

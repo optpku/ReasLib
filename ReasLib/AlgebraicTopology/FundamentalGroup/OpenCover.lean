@@ -1,0 +1,98 @@
+module
+
+public import ReasLib.Topology.OpenCover.FiniteIntersections
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.CategoryTheory.Limits.Cones
+
+@[expose] public section
+
+universe u v
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace.Opens
+
+variable {ι : Type v} {X : Type u} [TopologicalSpace X]
+
+namespace FundamentalGroup
+
+/-- The diagram of fundamental groups of an indexed family of opens containing a common
+basepoint. Its morphisms are induced by inclusions between the opens. -/
+noncomputable def openCoverDiagram
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (x : X) (hx : ∀ i, x ∈ O i) :
+    TopologicalSpace.IsOpenCover.Index O ⥤ GrpCat where
+  obj i := GrpCat.of (FundamentalGroup (O i) ⟨x, hx i⟩)
+  map f := GrpCat.ofHom <| FundamentalGroup.mapOfEq
+    ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map f).hom (by rfl)
+  map_id i := by
+    apply GrpCat.hom_ext
+    change FundamentalGroup.mapOfEq
+        ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map (𝟙 i)).hom (by rfl) =
+      MonoidHom.id _
+    ext γ
+    refine Quotient.inductionOn γ ?_
+    intro p
+    rw [FundamentalGroup.mapOfEq_apply]
+    rfl
+  map_comp f g := by
+    apply GrpCat.hom_ext
+    change FundamentalGroup.mapOfEq
+        ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map (f ≫ g)).hom (by rfl) =
+      (FundamentalGroup.mapOfEq
+        ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map g).hom (by rfl)).comp
+        (FundamentalGroup.mapOfEq
+          ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map f).hom (by rfl))
+    ext γ
+    refine Quotient.inductionOn γ ?_
+    intro p
+    simp only [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_apply,
+      Path.Homotopic.Quotient.map_cast, Path.Homotopic.Quotient.cast_cast]
+    rfl
+
+/-- Each map in the common-basepoint diagram is the homomorphism induced by the corresponding
+inclusion of opens, with the common basepoint fixed. -/
+theorem openCoverDiagram_map
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (x : X) (hx : ∀ i, x ∈ O i)
+    {i j : TopologicalSpace.IsOpenCover.Index O} (f : i ⟶ j) :
+    (openCoverDiagram O x hx).map f =
+      GrpCat.ofHom (FundamentalGroup.mapOfEq
+        ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map f).hom
+        (show ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map f).hom
+          ⟨x, hx i⟩ = ⟨x, hx j⟩ from rfl)) := rfl
+
+/-- The cocone from fundamental groups of opens containing a common basepoint to the ambient
+fundamental group, induced by the inclusions of those opens into the space. -/
+noncomputable def openCoverCocone
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (x : X) (hx : ∀ i, x ∈ O i) : Cocone (openCoverDiagram O x hx) where
+  pt := GrpCat.of (FundamentalGroup X x)
+  ι :=
+    { app := fun i ↦ GrpCat.ofHom <|
+        FundamentalGroup.mapOfEq (inclusion' (O i)).hom
+          (show (inclusion' (O i)).hom ⟨x, hx i⟩ = x from rfl)
+      naturality := fun i j f ↦ by
+        apply GrpCat.hom_ext
+        change (FundamentalGroup.mapOfEq (inclusion' (O j)).hom (by rfl)).comp
+            (FundamentalGroup.mapOfEq
+              ((inducedFunctor O ⋙ toTopCat (TopCat.of X)).map f).hom (by rfl)) =
+          FundamentalGroup.mapOfEq (inclusion' (O i)).hom (by rfl)
+        ext γ
+        refine Quotient.inductionOn γ ?_
+        intro p
+        simp only [MonoidHom.comp_apply]
+        erw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply,
+          FundamentalGroup.mapOfEq_apply]
+        rfl }
+
+/-- A leg of the common-basepoint cocone is the homomorphism induced by the ambient inclusion
+of the corresponding open. -/
+theorem openCoverCocone_app
+    (O : ι → TopologicalSpace.Opens (TopCat.of X))
+    (x : X) (hx : ∀ i, x ∈ O i)
+    (i : TopologicalSpace.IsOpenCover.Index O) :
+    (openCoverCocone O x hx).ι.app i =
+      GrpCat.ofHom (FundamentalGroup.mapOfEq (inclusion' (O i)).hom
+        (show (inclusion' (O i)).hom ⟨x, hx i⟩ = x from rfl)) := rfl
+
+end FundamentalGroup

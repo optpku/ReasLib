@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import ReasLib.MeasureTheory.Function.LpSeminorm
 
 @[expose] public section
 
@@ -36,6 +37,24 @@ theorem norm_eq_sqrt_integral_sq {α : Type*} [MeasurableSpace α] {μ : Measure
   rw [norm_eq_sqrt_real_inner f, inner_eq_integral_mul f f]
   simp only [pow_two]
 
+/-- The squared norm of a real-valued L² function is the integral of its pointwise square. -/
+theorem norm_sq_eq_integral_sq {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure[m0] Ω}
+    (f : Lp ℝ 2 μ) : ‖f‖ ^ 2 = ∫ ω, (f ω) ^ 2 ∂μ := by
+  rw [← real_inner_self_eq_norm_sq, inner_eq_integral_mul f f]
+  simp only [pow_two]
+
+/-- The squared L² norm of the difference of two real-valued L² functions is the integral
+of the squared difference of any almost-everywhere representatives `F` and `G`. -/
+theorem norm_sub_sq_eq_integral_sq {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure[m0] Ω}
+    {f g : Lp ℝ 2 μ} {F G : Ω → ℝ} (hf : f =ᵐ[μ] F) (hg : g =ᵐ[μ] G) :
+    ‖f - g‖ ^ 2 = ∫ ω, (F ω - G ω) ^ 2 ∂μ := by
+  calc
+    ‖f - g‖ ^ 2 = ∫ ω, ((f - g) ω) ^ 2 ∂μ := norm_sq_eq_integral_sq (f - g)
+    _ = ∫ ω, (F ω - G ω) ^ 2 ∂μ := by
+      refine integral_congr_ae ?_
+      filter_upwards [hf, hg, Lp.coeFn_sub f g] with ω hfω hgω hsub
+      rw [hsub, Pi.sub_apply, hfω, hgω]
+
 /-- For a positive endpoint `T` and a real inner product space `H`, the canonical inner
 product on `L²([0, T]; H)` is the Lebesgue integral over `[0, T]` of the pointwise
 inner product. -/
@@ -45,5 +64,90 @@ theorem inner_eq_integral_Icc_zero {H : Type*} [NormedAddCommGroup H] [InnerProd
   exact inner_def (𝕜 := ℝ) x y
 
 end MeasureTheory.L2
+
+namespace MeasureTheory
+
+open scoped MeasureTheory InnerProductSpace
+
+noncomputable section
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-- The canonical bracket on square-integrable real functions is the integral of their
+pointwise product. -/
+instance instInnerMemLpSubmoduleTwo : Inner ℝ (mem_lp_submodule 2 μ) where
+  inner f g := ∫ x, (f : Ω → ℝ) x * (g : Ω → ℝ) x ∂μ
+
+/-- The integral-of-product bracket on square-integrable real functions is symmetric,
+positive semidefinite and linear in the first variable. -/
+instance memLpTwoPreInnerProductSpaceCore :
+    PreInnerProductSpace.Core ℝ (mem_lp_submodule 2 μ) where
+  toInner := instInnerMemLpSubmoduleTwo (μ := μ)
+  conj_inner_symm f g := by
+    change (∫ x, (g : Ω → ℝ) x * (f : Ω → ℝ) x ∂μ) =
+      ∫ x, (f : Ω → ℝ) x * (g : Ω → ℝ) x ∂μ
+    simp only [mul_comm]
+  re_inner_nonneg f := by
+    change 0 ≤ ∫ x, (f : Ω → ℝ) x * (f : Ω → ℝ) x ∂μ
+    exact integral_nonneg fun x ↦ mul_self_nonneg ((f : Ω → ℝ) x)
+  add_left f g h := by
+    change (∫ x, ((f + g : mem_lp_submodule 2 μ) : Ω → ℝ) x * (h : Ω → ℝ) x ∂μ) =
+      (∫ x, (f : Ω → ℝ) x * (h : Ω → ℝ) x ∂μ) +
+      (∫ x, (g : Ω → ℝ) x * (h : Ω → ℝ) x ∂μ)
+    simp_rw [Submodule.coe_add, Pi.add_apply, add_mul]
+    exact integral_add
+      ((memLp_of_mem_lp_submodule f).integrable_mul (memLp_of_mem_lp_submodule h))
+      ((memLp_of_mem_lp_submodule g).integrable_mul (memLp_of_mem_lp_submodule h))
+  smul_left f g r := by
+    change (∫ x, ((r • f : mem_lp_submodule 2 μ) : Ω → ℝ) x * (g : Ω → ℝ) x ∂μ) =
+      r * (∫ x, (f : Ω → ℝ) x * (g : Ω → ℝ) x ∂μ)
+    simp_rw [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc]
+    exact integral_const_mul r (fun x ↦ (f : Ω → ℝ) x * (g : Ω → ℝ) x)
+
+/-- For square-integrable real representatives, the canonical bracket is the integral
+of the pointwise product. -/
+theorem inner_memLp_two_eq_integral_mul (f g : mem_lp_submodule 2 μ) :
+    ⟪f, g⟫_ℝ = ∫ x, (f : Ω → ℝ) x * (g : Ω → ℝ) x ∂μ :=
+  rfl
+
+/-- For square-integrable real representatives, the inner product of their `L²(μ)` classes is
+the integral of their pointwise product. -/
+theorem inner_toLp_eq_integral_mul {f g : Ω → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+    ⟪hf.toLp f, hg.toLp g⟫_ℝ = ∫ x, f x * g x ∂μ := by
+  rw [L2.inner_eq_integral_mul]
+  apply integral_congr_ae
+  filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hx hy
+  rw [hx, hy]
+
+/-- For a square-integrable real representative, its `L²` seminorm is the square root of the
+self-inner product of its canonical class in `L²(μ)`. -/
+theorem lpNorm_two_eq_sqrt_inner_toLp {f : Ω → ℝ} (hf : MemLp f 2 μ) :
+    lpNorm f 2 μ = Real.sqrt ⟪hf.toLp f, hf.toLp f⟫_ℝ := by
+  rw [← toReal_eLpNorm hf.aestronglyMeasurable, ← Lp.norm_toLp f hf, norm_eq_sqrt_real_inner]
+
+/-- For a square-integrable real representative, the `L²` seminorm is the square root of the
+integral of its pointwise square. -/
+theorem lpNorm_two_eq_sqrt_integral_sq {f : Ω → ℝ} (hf : MemLp f 2 μ) :
+    lpNorm f 2 μ = Real.sqrt (∫ x, f x ^ 2 ∂μ) := by
+  simp only [lpNorm_two_eq_sqrt_inner_toLp hf, inner_toLp_eq_integral_mul hf hf, pow_two]
+
+/-- For a square-integrable real function over any measure, the square root of an upper bound
+on the integral of its square bounds its extended `L²` seminorm. -/
+lemma eLpNorm_two_le_of_integral_sq_le (μ : Measure Ω) {f : Ω → ℝ} (hf_memLp : MemLp f 2 μ)
+    {M : ℝ} (hM : ∫ ω, (f ω) ^ 2 ∂μ ≤ M) :
+    eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt M) := by
+  rw [← ofReal_lpNorm hf_memLp, lpNorm_two_eq_sqrt_integral_sq hf_memLp]
+  exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hM)
+
+/-- For a square-integrable real representative in `ℒ²(μ)`, the `L²` seminorm is the square root
+of its canonical semi-inner product with itself. -/
+theorem lpNorm_two_eq_sqrt_inner_memLpSubmodule (f : mem_lp_submodule 2 μ) :
+    lpNorm (f : Ω → ℝ) 2 μ = Real.sqrt ⟪f, f⟫_ℝ := by
+  simp only [lpNorm_two_eq_sqrt_integral_sq (memLp_of_mem_lp_submodule f),
+    inner_memLp_two_eq_integral_mul, pow_two]
+
+end
+
+end MeasureTheory
 
 end

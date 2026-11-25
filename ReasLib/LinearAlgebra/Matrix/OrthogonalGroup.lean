@@ -8,6 +8,8 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.Tactic.Ring
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import ReasLib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section
 
@@ -110,6 +112,75 @@ theorem transpose_mul_self_orthogonal_diagonal
     _ = U * Matrix.diagonal (fun i ↦ c i ^ 2) * Uᵀ := by
           rw [Matrix.diagonal_mul_diagonal]
           simp only [pow_two]
+
+/-- For an orthogonal factorization `K = U * Matrix.diagonal s * Vᵀ`, the data-space
+Gramian `K * Kᵀ` has eigenvalues `s i ^ 2` in the left singular basis. -/
+theorem mul_transpose_self_eq_svd_sq
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    K * Kᵀ = U * Matrix.diagonal (fun i => s i ^ 2) * Uᵀ := by
+  have hKt : Kᵀ = V * Matrix.diagonal s * Uᵀ := by
+    rw [hK]
+    simp only [Matrix.transpose_mul, Matrix.diagonal_transpose, Matrix.transpose_transpose,
+      Matrix.mul_assoc]
+  simpa only [← hKt, Matrix.transpose_transpose] using
+    Matrix.transpose_mul_self_orthogonal_diagonal (U := U) (V := V) s hV
+
+/-- For an orthogonal factorization `K = U * Matrix.diagonal s * Vᵀ`, the shifted
+data-space Gramian has diagonal entries `s i ^ 2 + α` in the same left singular basis. -/
+theorem mul_transpose_self_add_smul_one_eq_svd_shift
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ) (α : ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    K * Kᵀ + α • (1 : Matrix n n ℝ) =
+      U * Matrix.diagonal (fun i => s i ^ 2 + α) * Uᵀ := by
+  have hUUt : U * Uᵀ = 1 := (Matrix.mem_orthogonalGroup_iff n ℝ).mp hU
+  have hshift : U * Matrix.diagonal (fun _ : n ↦ α) * Uᵀ = α • (1 : Matrix n n ℝ) := by
+    rw [← Matrix.smul_one_eq_diagonal, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hUUt]
+  rw [Matrix.mul_transpose_self_eq_svd_sq K U V s hU hV hK, ← hshift,
+    ← Matrix.add_mul, ← Matrix.mul_add, Matrix.diagonal_add]
+
+/-- For an orthogonal factorization `K = U * Matrix.diagonal s * Vᵀ`, the shifted Gramian
+`Kᵀ * K + α • 1` has diagonal entries `s i ^ 2 + α` in the right singular basis `V`. -/
+theorem transpose_mul_self_add_smul_one_eq_svd_shift
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ) (α : ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    Kᵀ * K + α • (1 : Matrix n n ℝ) =
+      V * Matrix.diagonal (fun i ↦ s i ^ 2 + α) * Vᵀ := by
+  have hKt : Kᵀ = V * Matrix.diagonal s * Uᵀ := by
+    rw [hK]
+    simp only [Matrix.transpose_mul, Matrix.diagonal_transpose, Matrix.transpose_transpose,
+      Matrix.mul_assoc]
+  simpa only [Matrix.transpose_transpose] using
+    Matrix.mul_transpose_self_add_smul_one_eq_svd_shift Kᵀ V U s α hV hU hKt
+
+/-- A square real matrix with an orthogonal factorization and positive singular values
+has invertible determinant. -/
+theorem isUnit_det_of_svd_pos
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ)
+    (hs_pos : ∀ i, 0 < s i) :
+    IsUnit K.det := by
+  have hU_det : IsUnit U.det :=
+    Matrix.isUnit_det_of_right_inverse ((Matrix.mem_orthogonalGroup_iff n ℝ).mp hU)
+  have hV_det : IsUnit V.det :=
+    Matrix.isUnit_det_of_right_inverse ((Matrix.mem_orthogonalGroup_iff n ℝ).mp hV)
+  have hDiag_det : IsUnit (∏ i, s i) := by
+    apply isUnit_iff_ne_zero.mpr
+    exact Finset.prod_ne_zero_iff.mpr (fun i _ => (hs_pos i).ne')
+  rw [hK, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal]
+  exact (hU_det.mul hDiag_det).mul hV_det
 
 namespace orthogonalGroup
 
@@ -258,6 +329,26 @@ open Matrix
 open scoped BigOperators Matrix
 noncomputable section
 variable {n : ℕ}
+
+/-- The trace pairing of two orthogonally diagonalized real matrices is the sum of
+the squared overlaps of their bases, weighted by the two diagonal vectors. -/
+theorem Matrix.trace_mul_orthogonal_diagonal_eq_sum_overlap_sq
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U V : Matrix.orthogonalGroup ι ℝ) (v w : ι → ℝ) :
+    trace (((U : Matrix ι ι ℝ) * diagonal v * (U : Matrix ι ι ℝ)ᵀ) *
+        ((V : Matrix ι ι ℝ) * diagonal w * (V : Matrix ι ι ℝ)ᵀ)) =
+      ∑ i, ∑ j, v i * (((U : Matrix ι ι ℝ)ᵀ * (V : Matrix ι ι ℝ)) i j) ^ (2 : ℕ) * w j := by
+  let K := (U : Matrix ι ι ℝ)ᵀ * (V : Matrix ι ι ℝ)
+  have hK : Kᵀ = (V : Matrix ι ι ℝ)ᵀ * (U : Matrix ι ι ℝ) := by
+    simp [K, Matrix.transpose_mul]
+  calc
+    _ = trace ((U : Matrix ι ι ℝ) * (diagonal v * K * diagonal w * (V : Matrix ι ι ℝ)ᵀ)) := by
+      simp only [K, Matrix.mul_assoc]
+    _ = trace ((diagonal v * K * diagonal w * (V : Matrix ι ι ℝ)ᵀ) * (U : Matrix ι ι ℝ)) :=
+      trace_mul_comm _ _
+    _ = trace (diagonal v * K * diagonal w * Kᵀ) := by
+      simp only [hK, Matrix.mul_assoc]
+    _ = _ := trace_diagonal_mul_mul_transpose_eq_sum_sq v w K
 
 /-- The trace pairing of two diagonal matrices in relative orthogonal coordinates equals the dot
 product against the entrywise square of the orthogonal matrix. -/

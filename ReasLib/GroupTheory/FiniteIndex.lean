@@ -1,15 +1,40 @@
 module
 
+public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.Index
 import Mathlib.Data.Fintype.Perm
+import Mathlib.GroupTheory.OrderOfElement
 
 public section
 
 universe u
 
 namespace Subgroup
+
+/-- A finite subgroup of a torsion-free group is trivial. -/
+private theorem eq_bot_of_finite_of_isMulTorsionFree {G : Type u} [Group G]
+    [IsMulTorsionFree G] (K : Subgroup G) [Finite K] : K = ⊥ := by
+  rw [Subgroup.eq_bot_iff_forall]
+  intro x hx
+  let xK : K := ⟨x, hx⟩
+  have hxK : xK = 1 := (isOfFinOrder_of_finite xK).eq_one'
+  exact congrArg (fun y : K => (y : G)) hxK
+
+/-- A finite-index subgroup of a torsion-free group meets every nontrivial subgroup nontrivially. -/
+theorem inf_ne_bot_of_finiteIndex_of_ne_bot {G : Type u} [Group G] [IsMulTorsionFree G]
+    (H K : Subgroup G) [H.FiniteIndex] (hK : K ≠ ⊥) : H ⊓ K ≠ ⊥ := by
+  intro hHK
+  have hsub : H.subgroupOf K = ⊥ := by
+    rw [Subgroup.subgroupOf_eq_bot, disjoint_iff, hHK]
+  have hfinite : Finite (H.subgroupOf K) := by
+    rw [hsub]
+    infer_instance
+  have hK_finite : Finite K :=
+    (Subgroup.finite_iff_finite_and_finiteIndex (H.subgroupOf K)).2
+      ⟨hfinite, inferInstance⟩
+  exact hK (@eq_bot_of_finite_of_isMulTorsionFree G _ _ K hK_finite)
 
 variable {G : Type u} [Group G] [Group.FG G]
 

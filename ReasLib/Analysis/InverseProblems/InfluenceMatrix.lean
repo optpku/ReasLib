@@ -54,6 +54,13 @@ def regularizedResidual (A : Matrix n n ℝ) (d : EuclideanSpace ℝ n) : Euclid
     regularizedResidual A d = (A - 1).toEuclideanLin d := by
   simp [regularizedResidual]
 
+/-- The regularized residual of perturbed data is the original residual plus the
+perturbation acted on by `A - 1`. -/
+theorem regularizedResidual_add_eq (A : Matrix n n ℝ) (g noise : EuclideanSpace ℝ n) :
+    regularizedResidual A (g + noise) =
+      regularizedResidual A g + (A - 1).toEuclideanLin noise := by
+  simpa only [regularizedResidual_eq] using (A - 1).toEuclideanLin.map_add g noise
+
 end RegularizedResidual
 
 section ResidualFactorization

@@ -32,6 +32,41 @@ domain. -/
   · intro hu
     simpa using EReal.add_lt_top (EReal.coe_ne_top (inner ℝ a u)) hu.ne
 
+/-- Adding the finite linear term `y ↦ ⟪v, y⟫` shifts the algebraic subdifferential by its
+dual functional. Subtracting that functional recovers a subgradient of the original function. -/
+theorem mem_subdifferential_perturbation_iff
+    (h : E → EReal) (v x : E) (η : Module.Dual ℝ E) :
+    η ∈ subdifferential (fun y ↦ ((inner ℝ v y : ℝ) : EReal) + h y) x ↔
+      η - (InnerProductSpace.toDualMap ℝ E v : Module.Dual ℝ E) ∈ subdifferential h x := by
+  let ξ : Module.Dual ℝ E := InnerProductSpace.toDualMap ℝ E v
+  have hsupport (y : E) :
+      ((inner ℝ v x : ℝ) : EReal) + h x + (η (y - x) : EReal) ≤
+          ((inner ℝ v y : ℝ) : EReal) + h y ↔
+        h x + (((η - ξ) (y - x) : ℝ) : EReal) ≤ h y := by
+    have hpair : (η - ξ) (y - x) + inner ℝ v y = inner ℝ v x + η (y - x) := by
+      rw [LinearMap.sub_apply]
+      change η (y - x) - inner ℝ v (y - x) + inner ℝ v y = inner ℝ v x + η (y - x)
+      rw [inner_sub_right]
+      ring
+    have hleft :
+        (h x + (((η - ξ) (y - x) : ℝ) : EReal)) + ((inner ℝ v y : ℝ) : EReal) =
+          ((inner ℝ v x : ℝ) : EReal) + h x + (η (y - x) : EReal) := by
+      rw [add_assoc, ← EReal.coe_add, hpair, EReal.coe_add]
+      ac_rfl
+    rw [← hleft, add_comm ((inner ℝ v y : ℝ) : EReal) (h y)]
+    exact (EReal.addLECancellable_coe _).add_le_add_iff_right
+  rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain,
+    mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
+  constructor
+  · rintro ⟨hx, hη⟩
+    refine ⟨(mem_domain_perturbation_iff h v x).mp hx, ?_⟩
+    intro y hy
+    exact (hsupport y).mp (hη y ((mem_domain_perturbation_iff h v y).mpr hy))
+  · rintro ⟨hx, hη⟩
+    refine ⟨(mem_domain_perturbation_iff h v x).mpr hx, ?_⟩
+    intro y hy
+    exact (hsupport y).mpr (hη y ((mem_domain_perturbation_iff h v y).mp hy))
+
 /-- Zero is a subgradient of the affine perturbation `u ↦ ⟪a, u⟫ + h(u)` at `x` exactly when
 `-a` belongs to the Euclidean subdifferential of `h` at `x`. -/
 theorem zero_mem_perturbation_iff

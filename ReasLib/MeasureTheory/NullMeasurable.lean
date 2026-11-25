@@ -138,3 +138,89 @@ public theorem existsUnique_isComplete_extension
     exact eq_completion_of_isComplete_of_apply_eq μ hν.1 hν.2
 
 end MeasureTheory.Measure
+
+public section
+
+/-- A null-measurable set is Carathéodory measurable for the
+associated outer measure. -/
+lemma MeasureTheory.Measure.isCaratheodory_of_nullMeasurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) {E : Set α}
+    (hE : MeasureTheory.NullMeasurableSet E μ) :
+    μ.toOuterMeasure.IsCaratheodory E := by
+  intro T
+  simpa [MeasureTheory.Measure.toOuterMeasure_apply] using
+    (MeasureTheory.measure_inter_add_diff₀ (μ := μ) T hE).symm
+
+/-- For a complete measure, any non-measurable set cannot be
+almost-everywhere equal to a measurable set. -/
+lemma MeasureTheory.not_ae_eq_measurableSet_of_not_measurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) [μ.IsComplete] {E : Set α}
+    (hE_not_measurable : ¬ MeasurableSet E) :
+    ∀ t : Set α, MeasurableSet t → ¬ (E =ᵐ[μ] t) := by
+  intro t ht_meas hEae
+  have ht_null : MeasureTheory.NullMeasurableSet t μ := ht_meas.nullMeasurableSet
+  have hE_null : MeasureTheory.NullMeasurableSet E μ := ht_null.congr hEae.symm
+  exact hE_not_measurable hE_null.measurable_of_complete
+
+/-- For a complete measure, existence of a non-measurable set
+implies existence of a set not almost-everywhere equal to any measurable set. -/
+lemma MeasureTheory.exists_not_ae_eq_measurableSet_of_exists_not_measurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) [μ.IsComplete]
+    (hExists : ∃ E : Set α, ¬ MeasurableSet E) :
+    ∃ E : Set α, ∀ t : Set α, MeasurableSet t → ¬ (E =ᵐ[μ] t) := by
+  rcases hExists with ⟨E, hE_not_measurable⟩
+  exact
+    ⟨E,
+      MeasureTheory.not_ae_eq_measurableSet_of_not_measurableSet
+        (μ := μ) hE_not_measurable⟩
+
+/-- A non-null-measurable set cannot be almost-everywhere equal to a
+measurable set for the given measure. -/
+lemma MeasureTheory.not_ae_eq_measurableSet_of_not_nullMeasurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) {E : Set α}
+    (hE :
+      ¬ MeasureTheory.NullMeasurableSet E μ) :
+    ∀ t : Set α, MeasurableSet t →
+      ¬ (E =ᵐ[μ] t) := by
+  intro t ht_meas hEae
+  have ht_null :
+      MeasureTheory.NullMeasurableSet t μ :=
+    ht_meas.nullMeasurableSet
+  have hE_null :
+      MeasureTheory.NullMeasurableSet E μ :=
+    ht_null.congr hEae.symm
+  exact hE hE_null
+
+/-- For the given measure, being not almost-everywhere equal to any
+measurable set is equivalent to failing null measurability. -/
+lemma MeasureTheory.not_ae_eq_measurableSet_iff_not_nullMeasurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) {E : Set α} :
+    (∀ t : Set α, MeasurableSet t →
+      ¬ (E =ᵐ[μ] t)) ↔
+      ¬ MeasureTheory.NullMeasurableSet E μ := by
+  constructor
+  · exact (MeasureTheory.not_nullMeasurableSet_of_not_ae_eq_measurableSet (μ := μ))
+  · exact (MeasureTheory.not_ae_eq_measurableSet_of_not_nullMeasurableSet (μ := μ))
+
+/-- Existential forms of the equivalence between lack of a measurable representative and failure of null measurability for the given
+measure. -/
+lemma MeasureTheory.exists_not_ae_eq_measurableSet_iff_exists_not_nullMeasurableSet
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)  :
+    (∃ E : Set α,
+      ∀ t : Set α, MeasurableSet t →
+        ¬ (E =ᵐ[μ] t)) ↔
+      (∃ E : Set α,
+        ¬ MeasureTheory.NullMeasurableSet E μ) := by
+  constructor
+  · intro hExists
+    rcases hExists with ⟨E, hE⟩
+    exact
+      ⟨E,
+        ((MeasureTheory.not_ae_eq_measurableSet_iff_not_nullMeasurableSet (μ := μ)
+          (E := E))).1 hE⟩
+  · intro hExists
+    rcases hExists with ⟨E, hE⟩
+    exact
+      ⟨E,
+        ((MeasureTheory.not_ae_eq_measurableSet_iff_not_nullMeasurableSet (μ := μ)
+          (E := E))).2 hE⟩

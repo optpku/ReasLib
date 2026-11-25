@@ -58,6 +58,25 @@ end
 
 noncomputable section
 
+variable {E : Type u} {Λ : Type v} [AddCommMonoid E] [Module ℝ E]
+  [AddCommMonoid Λ] [Module ℝ Λ]
+
+/-- The feasible set cut out by the ambient constraint `x ∈ Q` and the linear equality
+constraint `A x = b`. -/
+def linearEqualityFeasibleSet (Q : Set E) (A : E →ₗ[ℝ] Λ) (b : Λ) : Set E :=
+  {x | x ∈ Q ∧ A x = b}
+
+/-- Membership in `linearEqualityFeasibleSet Q A b` is exactly ambient feasibility together with
+the equality constraint `A x = b`. -/
+@[simp] theorem mem_linearEqualityFeasibleSet_iff
+    {Q : Set E} {A : E →ₗ[ℝ] Λ} {b : Λ} {x : E} :
+    x ∈ linearEqualityFeasibleSet Q A b ↔ x ∈ Q ∧ A x = b :=
+  Iff.rfl
+
+end
+
+noncomputable section
+
 variable {n p : ℕ}
 
 /-- The polyhedral feasible set consists of the Euclidean vectors satisfying the matrix

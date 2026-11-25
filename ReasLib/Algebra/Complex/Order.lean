@@ -7,6 +7,7 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Data.Complex.Basic
+public import Mathlib.Algebra.Order.Ring.Basic
 
 @[expose] public section
 
@@ -91,5 +92,20 @@ theorem not_exists_positive_negative_zero_partition :
     pos_neg_one_of_trichotomy Pos Neg hTrichotomy hNegToPos hMulPos
   exact false_of_pos_neg_one
     Pos Neg hPosNegExclusive hPosToNeg hMulPos hPosNegOne
+
+/-- No linear order on the complex numbers is compatible with their usual field operations
+as a strict ordered ring. The square of the nonzero imaginary unit would force
+`-1` to be positive. -/
+theorem not_exists_linearOrder_strictOrderedRing :
+    ¬ ∃ o : LinearOrder ℂ, @IsStrictOrderedRing ℂ inferInstance o.toPartialOrder := by
+  rintro ⟨o, ho⟩
+  -- Local instance justification (noncanonical choice): The existential witness supplies the hypothetical linear order for the comparisons and ordered-ring lemmas below.
+  letI : LinearOrder ℂ := o
+  -- Local instance justification (proof-local temporary data): The witness supplies strict ordered ring compatibility for its own order, required by square positivity and positivity of one.
+  letI : IsStrictOrderedRing ℂ := ho
+  have hpos : (0 : ℂ) < -1 :=
+    Complex.I_sq ▸ sq_pos_of_ne_zero Complex.I_ne_zero
+  have hneg : (-1 : ℂ) < 0 := neg_lt_zero.mpr zero_lt_one
+  exact lt_asymm hneg hpos
 
 end Complex

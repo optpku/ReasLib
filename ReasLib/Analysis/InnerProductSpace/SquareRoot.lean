@@ -8,6 +8,7 @@ module
 
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import ReasLib.Analysis.InnerProductSpace.Congruence
+public import ReasLib.Analysis.InnerProductSpace.PositiveLowerBound
 
 public section
 
@@ -25,40 +26,6 @@ namespace ContinuousLinearMap
 
 open RCLike
 open scoped InnerProductSpace
-
-/- The lower-bound helpers establish the positivity and invertibility invariants before the
-   half-power series square-root construction is introduced. -/
-
-/-- A nonnegative Loewner lower bound makes a continuous self-endomorphism positive. -/
-theorem isPositive_of_loewner_lowerBound
-    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-    {H : E →L[ℝ] E} {m : ℝ} (hm : 0 ≤ m)
-    (lower : m • (1 : E →L[ℝ] E) ≤ H) : H.IsPositive := by
-  -- Rewrite the order bound as positivity of the residual and add the scalar identity.
-  have hpos : (H - m • (1 : E →L[ℝ] E)).IsPositive :=
-    (le_def _ _).mp lower
-  have hscalar : (m • (1 : E →L[ℝ] E)).IsPositive :=
-    isPositive_one.smul_of_nonneg hm
-  have hadd := hscalar.add hpos
-  simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using hadd
-
-/-- A strict Loewner lower bound makes a continuous self-endomorphism invertible. -/
-theorem isUnit_of_loewner_lowerBound
-    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-    {H : E →L[ℝ] E} {m : ℝ} (hm : 0 < m)
-    (lower : m • (1 : E →L[ℝ] E) ≤ H) : IsUnit H := by
-  -- The residual is positive, giving the quantitative inner-product estimate required for a unit.
-  have hpos : (H - m • (1 : E →L[ℝ] E)).IsPositive :=
-    (le_def _ _).mp lower
-  apply isUnit_of_forall_le_norm_inner_map H (c := ⟨m, hm.le⟩) hm
-  intro x
-  have hnonneg := hpos.inner_nonneg_left x
-  have hscalar : m * ‖x‖ ^ 2 ≤ @inner ℝ E _ (H x) x := by
-    simpa [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,
-      inner_smul_left, real_inner_self_eq_norm_sq] using hnonneg
-  have hnorm : @inner ℝ E _ (H x) x ≤ ‖@inner ℝ E _ (H x) x‖ := le_abs_self _
-  change ‖x‖ ^ 2 * m ≤ ‖@inner ℝ E _ (H x) x‖
-  simpa [mul_comm] using hscalar.trans hnorm
 
 /- The operator norm controls a positive quadratic form from above. -/
 
@@ -725,5 +692,21 @@ theorem exists_sqrtEquiv_of_lowerBound
     exists_unit_selfAdjoint_factor_of_lowerBound hm lower
   -- The existing packaging lemma turns the unit self-adjoint factor into the equivalence.
   exact continuousLinearEquiv_of_unit_selfAdjoint_factor hS hunitS hfactor
+
+/-- A self-adjoint operator `H` on a complete real inner-product space with a strictly positive
+uniform Loewner lower bound is the pushforward of the identity by a self-adjoint continuous
+linear equivalence `L`. The inverse of `L` pushes `H` forward to the identity. -/
+theorem exists_normalizingSqrtEquiv_of_lowerBound
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {H : E →L[ℝ] E} {m : ℝ} (selfAdjoint : IsSelfAdjoint H) (hm : 0 < m)
+    (lower : m • (1 : E →L[ℝ] E) ≤ H) :
+    ∃ L : E ≃L[ℝ] E,
+      IsSelfAdjoint L.toContinuousLinearMap ∧
+        H = L.toContinuousLinearMap.pushforward 1 ∧
+          L.symm.toContinuousLinearMap.pushforward H = 1 := by
+  obtain ⟨L, hL, hH⟩ := exists_sqrtEquiv_of_lowerBound selfAdjoint hm lower
+  refine ⟨L, hL, hH, ?_⟩
+  rw [hH]
+  exact ContinuousLinearEquiv.symm_pushforward_pushforward_one L
 
 end ContinuousLinearMap

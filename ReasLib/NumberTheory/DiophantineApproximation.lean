@@ -8,6 +8,7 @@ module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Instances.Irrational
 
 @[expose] public section
 
@@ -342,5 +343,254 @@ lemma isDiophantine_iff_exists_exponent_gt_one
     exact HasDiophantineExponent.mono (by linarith : τ ≤ τ + 1) hbound
   · rintro ⟨τ, hτ, hbound⟩
     exact isDiophantine_iff_exists_positive_exponent.mpr ⟨τ, by linarith, hbound⟩
+
+/-- Almost every real number for `μ` is Diophantine if and only if almost every point
+has a Diophantine exponent greater than one. The exponent may depend on the point. -/
+lemma ae_isDiophantine_iff_exists_exponent_gt_one (μ : MeasureTheory.Measure ℝ) :
+    (∀ᵐ x ∂μ, IsDiophantine x) ↔
+      (∀ᵐ x ∂μ, ∃ τ : ℝ, 1 < τ ∧ HasDiophantineExponent τ x) := by
+  constructor
+  · exact fun h => h.mono fun _ hx => isDiophantine_iff_exists_exponent_gt_one.mp hx
+  · exact fun h => h.mono fun _ hx => isDiophantine_iff_exists_exponent_gt_one.mpr hx
+
+/-- A real number is Diophantine if and only if there are an exponent greater than one
+and a positive constant giving a uniform lower bound over all integer numerators and
+positive natural denominators. -/
+lemma isDiophantine_iff_exists_exponent_gt_one_and_bound {x : ℝ} :
+    IsDiophantine x ↔
+      ∃ τ c : ℝ, 1 < τ ∧ 0 < c ∧
+        ∀ p : ℤ, ∀ q : ℕ, 0 < q →
+          |x - (p : ℝ) / (q : ℝ)| ≥ c / (q : ℝ) ^ τ := by
+  rw [isDiophantine_iff_exists_exponent_gt_one]
+  simp only [HasDiophantineExponent]
+  constructor
+  · rintro ⟨τ, hτ, c, hc, hbound⟩
+    exact ⟨τ, c, hτ, hc, hbound⟩
+  · rintro ⟨τ, c, hτ, hc, hbound⟩
+    exact ⟨τ, hτ, c, hc, hbound⟩
+
+/-- A fixed Diophantine exponent holds almost everywhere for `μ` if and only if the
+set of real numbers failing the bound has `μ`-measure zero. -/
+lemma ae_hasDiophantineExponent_iff (μ : MeasureTheory.Measure ℝ) {τ : ℝ} :
+    (∀ᵐ x ∂μ, HasDiophantineExponent τ x) ↔
+      μ {x : ℝ | ¬ HasDiophantineExponent τ x} = 0 :=
+  MeasureTheory.ae_iff
+
+/-- Every rational number fails a fixed-exponent
+Diophantine lower bound with a strictly positive constant. -/
+lemma not_hasDiophantineExponent_int_div_nat
+    {τ : ℝ} (p : ℤ) (q : ℕ) (hq : 0 < q) :
+    ¬ HasDiophantineExponent τ ((p : ℝ) / (q : ℝ)) := by
+  intro hx
+  rcases hx with ⟨c, hc, hbound⟩
+  have hbound_self :
+      |((p : ℝ) / (q : ℝ)) - (p : ℝ) / (q : ℝ)| ≥ c / (q : ℝ) ^ τ := hbound p q hq
+  have hle_zero : c / (q : ℝ) ^ τ ≤ 0 := by
+    have hge_zero : (0 : ℝ) ≥ c / (q : ℝ) ^ τ := by
+      simpa using hbound_self
+    exact hge_zero
+  have hq_pos_real : (0 : ℝ) < (q : ℝ) := by
+    exact_mod_cast hq
+  have hpow_pos : (0 : ℝ) < (q : ℝ) ^ τ := rpow_pos_of_pos hq_pos_real τ
+  have hdiv_pos : 0 < c / (q : ℝ) ^ τ := div_pos hc hpow_pos
+  exact (not_le_of_gt hdiv_pos) hle_zero
+
+/-- Every rational number lies in the complement of the
+fixed-exponent Diophantine set. -/
+lemma not_hasDiophantineExponent_ratCast
+    {τ : ℝ} (r : ℚ) :
+    ¬ HasDiophantineExponent τ (r : ℝ) := by
+  have hr : ((r.num : ℝ) / (r.den : ℝ)) = (r : ℝ) := by
+    exact_mod_cast (Rat.num_div_den r)
+  have hrat : ¬ HasDiophantineExponent τ ((r.num : ℝ) / (r.den : ℝ)) := by
+    exact not_hasDiophantineExponent_int_div_nat
+      (τ := τ) (p := r.num) (q := r.den) (hq := Rat.den_pos r)
+  simpa [hr] using hrat
+
+/-- Negating the fixed-exponent Diophantine lower-bound is
+equivalent to saying that every positive constant is violated by some rational
+approximation. -/
+lemma not_hasDiophantineExponent_iff
+    {τ x : ℝ} :
+    ¬ HasDiophantineExponent τ x ↔
+      ∀ c : ℝ, 0 < c →
+        ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧
+          |x - (p : ℝ) / (q : ℝ)| < c / (q : ℝ) ^ τ := by
+  constructor
+  · intro hnot c hc
+    by_contra hcontra
+    have hbound :
+        ∀ p : ℤ, ∀ q : ℕ, 0 < q →
+          |x - (p : ℝ) / (q : ℝ)| ≥ c / (q : ℝ) ^ τ := by
+      intro p q hq
+      have hnotlt :
+          ¬ |x - (p : ℝ) / (q : ℝ)| < c / (q : ℝ) ^ τ := by
+        intro hlt
+        exact hcontra ⟨p, q, hq, hlt⟩
+      exact le_of_not_gt hnotlt
+    exact hnot ⟨c, hc, hbound⟩
+  · intro hforall hdioph
+    rcases hdioph with ⟨c, hc, hbound⟩
+    rcases hforall c hc with ⟨p, q, hq, hlt⟩
+    exact (not_lt_of_ge (hbound p q hq)) hlt
+
+/-- A nonrational real has a uniform positive lower bound for
+`|x - p/q|` against all integers `p` and all positive denominators `q ≤ N`; with
+`τ ≥ 0`, this yields a bound of the form `c / q^τ`. -/
+lemma exists_pos_rational_error_bound_of_denom_le
+    {τ x : ℝ} (hτ : 0 ≤ τ)
+    (hx_nonrat : x ∉ Set.range ((↑) : ℚ → ℝ))
+    (N : ℕ) :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ p : ℤ, ∀ q : ℕ, 0 < q → q ≤ N →
+        c / (q : ℝ) ^ τ ≤ |x - (p : ℝ) / (q : ℝ)| := by
+  have hx_ne_rat : ∀ q : ℚ, x ≠ (q : ℝ) := by
+    intro q hq
+    exact hx_nonrat ⟨q, hq.symm⟩
+  have hx_irr : Irrational x := by
+    refine (irrational_iff_ne_rational x).2 ?_
+    intro a b hb
+    have hq : x ≠ (((a : ℚ) / (b : ℚ) : ℚ) : ℝ) := hx_ne_rat ((a : ℚ) / (b : ℚ))
+    have hcast : ((((a : ℚ) / (b : ℚ)) : ℚ) : ℝ) = (a : ℝ) / (b : ℝ) := by
+      norm_cast
+    simpa [hcast] using hq
+  let S : Set ℝ :=
+    {ε : ℝ | ∀ q : ℕ, q ≤ N → ∀ p : ℤ, ε ≤ dist x ((p : ℝ) / (q : ℝ))}
+  have hS_nhds : S ∈ nhds (0 : ℝ) := by
+    simpa only [S] using
+      (Filter.eventually_iff.mp (hx_irr.eventually_forall_le_dist_cast_div_of_denom_le N))
+  rcases Metric.mem_nhds_iff.mp hS_nhds with ⟨ε, hεpos, hεball⟩
+  have hhalf_mem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
+    rw [Metric.mem_ball, dist_eq]
+    have hhalf_nonneg : 0 ≤ ε / 2 := by linarith
+    have habs : |ε / 2| = ε / 2 := abs_of_nonneg hhalf_nonneg
+    rw [sub_zero, habs]
+    linarith
+  have hhalf_in_S : ε / 2 ∈ S := hεball hhalf_mem
+  have hhalf_pos : 0 < ε / 2 := by linarith
+  refine ⟨ε / 2, hhalf_pos, ?_⟩
+  intro p q hq hqN
+  have hdist : ε / 2 ≤ dist x ((p : ℝ) / (q : ℝ)) := hhalf_in_S q hqN p
+  have hhalf_nonneg : 0 ≤ ε / 2 := by linarith
+  have hqge1 : (1 : ℝ) ≤ (q : ℝ) := by
+    exact_mod_cast (Nat.succ_le_iff.2 hq)
+  have hqpow_ge1 : (1 : ℝ) ≤ (q : ℝ) ^ τ := by
+    exact one_le_rpow hqge1 hτ
+  have hqpow_pos : (0 : ℝ) < (q : ℝ) ^ τ := by
+    have hqpos : (0 : ℝ) < (q : ℝ) := by
+      exact_mod_cast hq
+    exact rpow_pos_of_pos hqpos τ
+  have hmul : ε / 2 ≤ (ε / 2) * (q : ℝ) ^ τ := by
+    calc
+      ε / 2 = (ε / 2) * 1 := by ring
+      _ ≤ (ε / 2) * (q : ℝ) ^ τ := mul_le_mul_of_nonneg_left hqpow_ge1 hhalf_nonneg
+  have hdiv_le : (ε / 2) / (q : ℝ) ^ τ ≤ ε / 2 := by
+    exact (div_le_iff₀ hqpow_pos).2 hmul
+  calc
+    (ε / 2) / (q : ℝ) ^ τ ≤ ε / 2 := hdiv_le
+    _ ≤ dist x ((p : ℝ) / (q : ℝ)) := hdist
+    _ = |x - (p : ℝ) / (q : ℝ)| := by simpa [dist_eq]
+
+/-- For nonrational `x` and nonnegative exponent `τ`, failure of
+the fixed-exponent Diophantine lower bound implies `LiouvilleWith τ x`. -/
+lemma liouvilleWith_of_not_hasDiophantineExponent
+    {τ x : ℝ} (hτ : 0 ≤ τ)
+    (hx_nonrat : x ∉ Set.range ((↑) : ℚ → ℝ))
+    (hnot : ¬ HasDiophantineExponent τ x) :
+    LiouvilleWith τ x := by
+  have hclose :
+      ∀ c : ℝ, 0 < c →
+        ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧
+          |x - (p : ℝ) / (q : ℝ)| < c / (q : ℝ) ^ τ :=
+    (not_hasDiophantineExponent_iff
+      (τ := τ) (x := x)).1 hnot
+  refine ⟨1, ?_⟩
+  refine Filter.frequently_atTop.2 ?_
+  intro N
+  rcases exists_pos_rational_error_bound_of_denom_le
+      (τ := τ) (x := x) hτ hx_nonrat N with ⟨cN, hcN, hboundN⟩
+  let c : ℝ := min (cN / 2) 1
+  have hcN_half_pos : 0 < cN / 2 := by linarith
+  have hc_pos : 0 < c := by
+    exact lt_min hcN_half_pos zero_lt_one
+  rcases hclose c hc_pos with ⟨p, q, hq, hlt⟩
+  have hq_gt : N < q := by
+    by_contra hq_not_gt
+    have hq_le : q ≤ N := le_of_not_gt hq_not_gt
+    have hqpow_pos : (0 : ℝ) < (q : ℝ) ^ τ := by
+      have hqposR : (0 : ℝ) < (q : ℝ) := by
+        exact_mod_cast hq
+      exact rpow_pos_of_pos hqposR τ
+    have hq_lt_cN : c / (q : ℝ) ^ τ < cN / (q : ℝ) ^ τ := by
+      have hc_lt_cN : c < cN := by
+        have hc_le_half : c ≤ cN / 2 := min_le_left _ _
+        have hc_half_lt : cN / 2 < cN := by linarith
+        exact lt_of_le_of_lt hc_le_half hc_half_lt
+      exact div_lt_div_of_pos_right hc_lt_cN hqpow_pos
+    have hq_ge_cN : cN / (q : ℝ) ^ τ ≤ |x - (p : ℝ) / (q : ℝ)| :=
+      hboundN p q hq hq_le
+    have hq_ge_c : c / (q : ℝ) ^ τ ≤ |x - (p : ℝ) / (q : ℝ)| :=
+      le_trans (le_of_lt hq_lt_cN) hq_ge_cN
+    exact (not_lt_of_ge hq_ge_c) hlt
+  have hqposR : (0 : ℝ) < (q : ℝ) := by
+    exact_mod_cast hq
+  have hqpow_nonneg : (0 : ℝ) ≤ (q : ℝ) ^ τ := by
+    exact le_of_lt (rpow_pos_of_pos hqposR τ)
+  have hc_le_one : c ≤ 1 := min_le_right _ _
+  have hlt_one : |x - (p : ℝ) / (q : ℝ)| < 1 / (q : ℝ) ^ τ := by
+    have hdiv_le : c / (q : ℝ) ^ τ ≤ 1 / (q : ℝ) ^ τ :=
+      div_le_div_of_nonneg_right hc_le_one hqpow_nonneg
+    exact lt_of_lt_of_le hlt hdiv_le
+  have hneq : x ≠ (p : ℝ) / (q : ℝ) := by
+    intro hEq
+    apply hx_nonrat
+    refine ⟨(p : ℚ) / (q : ℚ), ?_⟩
+    have hcast : (((p : ℚ) / (q : ℚ) : ℚ) : ℝ) = (p : ℝ) / (q : ℝ) := by
+      norm_cast
+    exact hcast.trans hEq.symm
+  refine ⟨q, le_of_lt hq_gt, ?_⟩
+  exact ⟨p, hneq, hlt_one⟩
+
+/-- The complement of the fixed-exponent Diophantine set is
+contained in the union of the embedded rationals and the fixed-exponent Liouville set
+(for nonnegative exponent). -/
+private lemma exponent_complement_subset_rat_or_liouvilleWith
+    {τ : ℝ} (hτ : 0 ≤ τ) :
+    {x : ℝ | ¬ HasDiophantineExponent τ x} ⊆
+      Set.range ((↑) : ℚ → ℝ) ∪ {x : ℝ | LiouvilleWith τ x} := by
+  intro x hx
+  by_cases hxrat : x ∈ Set.range ((↑) : ℚ → ℝ)
+  · exact Or.inl hxrat
+  · exact Or.inr
+      (liouvilleWith_of_not_hasDiophantineExponent
+        (τ := τ) (x := x) hτ hxrat hx)
+
+/-- For `τ > 2`, the complement of the fixed-exponent
+Diophantine set has Lebesgue measure zero. -/
+lemma volume_not_hasDiophantineExponent_eq_zero
+    {τ : ℝ} (hτ : 2 < τ) :
+    MeasureTheory.volume {x : ℝ | ¬ HasDiophantineExponent τ x} = 0 := by
+  have hτ_nonneg : 0 ≤ τ := by linarith
+  have hsubset :
+      {x : ℝ | ¬ HasDiophantineExponent τ x} ⊆
+        Set.range ((↑) : ℚ → ℝ) ∪ {x : ℝ | LiouvilleWith τ x} :=
+    exponent_complement_subset_rat_or_liouvilleWith (τ := τ) hτ_nonneg
+  have hRnull : MeasureTheory.volume (Set.range ((↑) : ℚ → ℝ)) = 0 := by
+    exact Set.Countable.measure_zero (Set.countable_range ((↑) : ℚ → ℝ)) MeasureTheory.volume
+  have hLnull : MeasureTheory.volume {x : ℝ | LiouvilleWith τ x} = 0 := by
+    exact volume_setOf_liouvilleWith_eq_zero (p := τ) hτ
+  have hUnionNull :
+      MeasureTheory.volume (Set.range ((↑) : ℚ → ℝ) ∪ {x : ℝ | LiouvilleWith τ x}) = 0 := by
+    rw [MeasureTheory.measure_union_null hRnull hLnull]
+  exact MeasureTheory.measure_mono_null hsubset hUnionNull
+
+/-- For a fixed exponent `τ > 2`, Lebesgue-almost every real number has a positive
+constant `c` such that `|x - p/q| ≥ c / q^τ` for every integer numerator and positive
+natural denominator. The set of exceptions has Lebesgue measure zero. -/
+theorem fullMeasure_hasDiophantineExponent {τ : ℝ} (hτ : 2 < τ) :
+    MeasureTheory.volume {x : ℝ | ¬ HasDiophantineExponent τ x} = 0 ∧
+      (∀ᵐ x : ℝ ∂MeasureTheory.volume, HasDiophantineExponent τ x) :=
+  let hnull := volume_not_hasDiophantineExponent_eq_zero hτ
+  ⟨hnull, (ae_hasDiophantineExponent_iff MeasureTheory.volume).mpr hnull⟩
 
 end Real

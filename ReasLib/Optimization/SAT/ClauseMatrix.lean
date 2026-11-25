@@ -3,6 +3,8 @@ module
 public import ReasLib.Optimization.SAT
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+import all ReasLib.Optimization.SAT
 
 public section
 
@@ -33,11 +35,11 @@ theorem negativeCount_eq_sum {m n : ℕ} (A : ClauseMatrix m n) (i : Fin m) :
     negativeCount A i = ∑ j : Fin n, if A i j = -1 then (1 : ℤ) else 0 := by
   rfl
 
-/-- The source right-hand side vector is the rowwise function `1 - n(A)`. -/
+/-- The right-hand side for each row of `A` is one minus the number of entries equal to `-1`. -/
 def rhs {m n : ℕ} (A : ClauseMatrix m n) : Fin m → ℤ :=
   fun i ↦ 1 - negativeCount A i
 
-/-- Expanding `rhs A i` yields the source term `1 - n(A)_i`. -/
+/-- The value `rhs A i` is one minus the negative-entry count of row `i`. -/
 theorem rhs_eq {m n : ℕ} (A : ClauseMatrix m n) (i : Fin m) :
     rhs A i = 1 - negativeCount A i := by
   rfl
@@ -59,7 +61,7 @@ theorem neg_mem_clause_iff {m n : ℕ} {A : ClauseMatrix m n} (i : Fin m) (j : F
   simp [clause]
 
 /-- The signed matrix `A` determines a SAT instance by interpreting each row as a clause. -/
-def toInstance {m n : ℕ} (A : ClauseMatrix m n) : SAT.Instance :=
+@[expose] def toInstance {m n : ℕ} (A : ClauseMatrix m n) : SAT.Instance :=
   SAT.Instance.ofClauses fun i ↦ clause A i
 
 /-- The SAT instance built from `A` has the same variable count as the matrix column count. -/
@@ -73,4 +75,150 @@ theorem toInstance_m {m n : ℕ} (A : ClauseMatrix m n) :
   simpa [toInstance] using SAT.Instance.ofClauses_m (fun i ↦ clause A i)
 
 end ClauseMatrix
+
+namespace Instance
+
+/-- The clause matrix entry is the positive occurrence indicator minus the negative occurrence
+indicator. It is zero when both signs occur or when neither sign occurs. -/
+@[expose] def constraintMatrix (I : SAT.Instance) : Matrix (Fin I.m) (Fin I.n) ℤ :=
+  fun i j ↦
+    (if Literal.pos j ∈ I.clauses i then (1 : ℤ) else 0) -
+      (if Literal.neg j ∈ I.clauses i then (1 : ℤ) else 0)
+
+/-- Expanding `I.constraintMatrix` yields the row/column entry used in the SAT inequality
+translation. -/
+theorem constraintMatrix_apply (I : SAT.Instance) (i : Fin I.m) (j : Fin I.n) :
+    I.constraintMatrix i j =
+      (if Literal.pos j ∈ I.clauses i then (1 : ℤ) else 0) -
+        (if Literal.neg j ∈ I.clauses i then (1 : ℤ) else 0) := by
+  -- Evaluating the matrix exposes the two signed occurrence indicators.
+  rfl
+
+/-- The function `I.negativeCount` records how many negative literals occur in each clause. -/
+@[expose] def negativeCount (I : SAT.Instance) : Fin I.m → ℤ :=
+  fun i ↦ (I.clauses i).negativeCount
+
+/-- Expanding `I.negativeCount i` yields the sum of the negative-literal indicators in the
+`i`-th clause. -/
+theorem negativeCount_eq_sum (I : SAT.Instance) (i : Fin I.m) :
+    I.negativeCount i =
+      Finset.sum (I.clauses i) fun l ↦
+        match l with
+        | Literal.pos _ => (0 : ℤ)
+        | Literal.neg _ => 1 := by
+  -- Unfold the instance statistic and cast the defining natural-number sum to `ℤ`.
+  rw [negativeCount, SAT.Clause.negativeCount, Nat.cast_sum]
+  -- Each literal's `0` or `1` contribution is unchanged by the cast.
+  refine Finset.sum_congr rfl ?_
+  intro l _hl
+  cases l <;> rfl
+
+/-- The right-hand side of the signed clause inequalities is one minus the negative-literal count
+in each clause. -/
+@[expose] def rhs (I : SAT.Instance) : Fin I.m → ℤ :=
+  fun i ↦ 1 - I.negativeCount i
+
+/-- The bound in row `i` is one minus the number of negative literals in clause `i`. -/
+theorem rhs_eq (I : SAT.Instance) (i : Fin I.m) :
+    I.rhs i = 1 - I.negativeCount i := by
+  -- Evaluating the right-hand side exposes its defining subtraction.
+  rfl
+
+end Instance
+
+namespace Clause
+
+/-- The clause objective at an integer vector is the sum of its coordinates weighted by the
+positive literal membership indicators minus the negative literal membership indicators. -/
+theorem signedMembershipSum_eq_objective
+    {n : ℕ} (C : SAT.Clause n) (x : Fin n → ℤ) :
+    (∑ j : Fin n,
+        ((if Literal.pos j ∈ C then (1 : ℤ) else 0) -
+          (if Literal.neg j ∈ C then (1 : ℤ) else 0)) * x j) = C.objective x := by
+  classical
+  -- Induct over the literals; inserting one literal changes exactly its signed coordinate.
+  unfold SAT.Clause.objective
+  induction C using Finset.induction_on with
+  | empty => simp
+  | @insert l C hl ih =>
+      cases l with
+      | pos j =>
+          rw [Finset.sum_insert hl]
+          calc
+            (∑ k,
+                ((if Literal.pos k ∈ insert (Literal.pos j) C then (1 : ℤ) else 0) -
+                  (if Literal.neg k ∈ insert (Literal.pos j) C then (1 : ℤ) else 0)) *
+                    x k) =
+                ∑ k, ((if k = j then x k else 0) +
+                  ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                    (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k) := by
+                  refine Finset.sum_congr rfl ?_
+                  intro k _hk
+                  by_cases hkj : k = j
+                  · subst k
+                    by_cases hneg : Literal.neg j ∈ C
+                    · simp [hl, hneg]
+                    · simp [hl, hneg]
+                  · simp [hkj]
+            _ = (∑ k, if k = j then x k else 0) +
+                  ∑ k,
+                    ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                      (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k :=
+                Finset.sum_add_distrib
+            _ = x j +
+                  ∑ k,
+                    ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                      (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k := by
+                rw [Fintype.sum_ite_eq']
+            _ = x j + ∑ l ∈ C,
+                  match l with
+                  | Literal.pos k => x k
+                  | Literal.neg k => -x k := congrArg (fun z : ℤ ↦ x j + z) ih
+      | neg j =>
+          rw [Finset.sum_insert hl]
+          calc
+            (∑ k,
+                ((if Literal.pos k ∈ insert (Literal.neg j) C then (1 : ℤ) else 0) -
+                  (if Literal.neg k ∈ insert (Literal.neg j) C then (1 : ℤ) else 0)) *
+                    x k) =
+                ∑ k, ((if k = j then -x k else 0) +
+                  ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                    (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k) := by
+                  refine Finset.sum_congr rfl ?_
+                  intro k _hk
+                  by_cases hkj : k = j
+                  · subst k
+                    by_cases hpos : Literal.pos j ∈ C
+                    · simp [hl, hpos]
+                    · simp [hl, hpos]
+                  · simp [hkj]
+            _ = (∑ k, if k = j then -x k else 0) +
+                  ∑ k,
+                    ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                      (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k :=
+                Finset.sum_add_distrib
+            _ = -x j +
+                  ∑ k,
+                    ((if Literal.pos k ∈ C then (1 : ℤ) else 0) -
+                      (if Literal.neg k ∈ C then (1 : ℤ) else 0)) * x k := by
+                rw [Fintype.sum_ite_eq']
+            _ = -x j + ∑ l ∈ C,
+                  match l with
+                  | Literal.pos k => x k
+                  | Literal.neg k => -x k := congrArg (fun z : ℤ ↦ -x j + z) ih
+
+end Clause
+
+namespace Instance
+
+/-- Multiplying the signed clause row `i` by any integer vector `x` gives the objective of
+clause `i` at `x`. -/
+theorem constraintMatrix_mulVec_eq_objective
+    (I : SAT.Instance) (i : Fin I.m) (x : Fin I.n → ℤ) :
+    Matrix.mulVec I.constraintMatrix x i = (I.clauses i).objective x := by
+  rw [Matrix.mulVec_apply_eq_sum]
+  simpa only [constraintMatrix_apply] using
+    (I.clauses i).signedMembershipSum_eq_objective x
+
+end Instance
 end SAT

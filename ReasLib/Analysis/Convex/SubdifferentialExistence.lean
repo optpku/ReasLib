@@ -4,7 +4,10 @@ public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.EffectiveDomainInterior
 public import ReasLib.Analysis.Convex.Separation
+public import ReasLib.Analysis.Convex.Subgradient
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import ReasLib.Topology.Order.Epigraph
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 @[expose] public section
 
@@ -250,3 +253,209 @@ theorem subset_subdifferential_domain_of_subset_interior_effective_domain
 
 
 end
+
+namespace ReasLib.Analysis.Convex
+
+open scoped BigOperators
+
+variable {n : ℕ}
+
+/-- `Pi.single i t` is the scalar multiple of the `i`-th coordinate
+singleton of weight `1`. -/
+private lemma single_eq_smul_one
+    (i : Fin n)
+    (t : ℝ) :
+    Pi.single i t = t • Pi.single i (1 : ℝ) := by
+  simpa only [smul_eq_mul, mul_one] using
+    (Pi.single_smul (f := fun _ : Fin n ↦ ℝ) i t (1 : ℝ))
+
+/-- A continuous linear functional on `Fin n → ℝ` is determined by its
+values on the coordinate singletons `Pi.single i 1`. -/
+private lemma apply_eq_sum_single_mul
+    (ℓ : (Fin n → ℝ) →L[ℝ] ℝ)
+    (y : Fin n → ℝ) :
+    ℓ y = ∑ i, ℓ (Pi.single i 1) * y i := by
+  calc
+    ℓ y = ∑ i, ℓ (Pi.single i (y i)) :=
+      (ContinuousLinearMap.sum_comp_single ℝ (fun _ : Fin n ↦ ℝ) ℓ y).symm
+    _ = ∑ i, ℓ (Pi.single i 1) * y i := by
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [single_eq_smul_one, map_smul, smul_eq_mul, mul_comm]
+
+/-- A supporting affine functional with negative scalar coefficient on the
+epigraph produces a whole-space subgradient. -/
+private lemma exists_subgradient_of_negative_support
+    {g : (Fin n → ℝ) → ℝ}
+    {x : Fin n → ℝ}
+    (ℓ : (Fin n → ℝ) →L[ℝ] ℝ)
+    {a : ℝ}
+    (ha : a < 0)
+    (hsupport : ∀ y : Fin n → ℝ, ℓ y + a * g y ≤ ℓ x + a * g x) :
+    ∃ s : Fin n → ℝ, is_subgradient_on g Set.univ x s := by
+  let b : ℝ := (-a)⁻¹
+  let s : Fin n → ℝ := fun i ↦ b * ℓ (Pi.single i 1)
+  have hb : 0 < b := by
+    have hneg : 0 < -a := by
+      linarith
+    dsimp [b]
+    exact inv_pos.2 hneg
+  have hsum (z : Fin n → ℝ) : ∑ i, s i * z i = b * ℓ z := by
+    -- Factor the common scalar `b` out of the coordinate expansion of `ℓ`.
+    calc
+      ∑ i, s i * z i = ∑ i, b * (ℓ (Pi.single i 1) * z i) := by
+        refine Finset.sum_congr rfl ?_
+        intro i hi
+        dsimp [s]
+        rw [mul_assoc]
+      _ = b * ∑ i, ℓ (Pi.single i 1) * z i := by
+        rw [Finset.mul_sum]
+      _ = b * ℓ z := by
+        rw [apply_eq_sum_single_mul]
+  refine ⟨s, is_subgradient_on_univ_of_ineq ?_⟩
+  intro y
+  -- Rearrange the supporting-functional inequality into the standard subgradient bound.
+  have hscaled : ℓ y - ℓ x ≤ (-a) * (g y - g x) := by
+    nlinarith only [hsupport y]
+  have hdiv : b * (ℓ y - ℓ x) ≤ g y - g x := by
+    have hmul := mul_le_mul_of_nonneg_left hscaled (le_of_lt hb)
+    have hnegane : (-a) ≠ 0 := by
+      linarith
+    have hcancel : b * (-a) = 1 := by
+      dsimp [b]
+      exact inv_mul_cancel₀ hnegane
+    calc
+      b * (ℓ y - ℓ x) ≤ b * ((-a) * (g y - g x)) := hmul
+      _ = (b * (-a)) * (g y - g x) := by
+        rw [mul_assoc]
+      _ = g y - g x := by
+        rw [hcancel, one_mul]
+  have hsumSub : ∑ i, s i * (y i - x i) = b * (ℓ y - ℓ x) := by
+    calc
+      ∑ i, s i * (y i - x i) = b * ℓ (y - x) := by
+        simpa using hsum (y - x)
+      _ = b * (ℓ y - ℓ x) := by
+        rw [ℓ.map_sub]
+  have : g x + b * (ℓ y - ℓ x) ≤ g y := by
+    linarith
+  simpa [hsumSub] using this
+
+/-- A continuous linear functional on `((Fin n → ℝ) × ℝ)` splits into its
+horizontal linear part and its scalar coefficient on the final coordinate. -/
+private lemma apply_prod_eq_horizontal_add_vertical
+    (f : ((Fin n → ℝ) × ℝ) →L[ℝ] ℝ)
+    (y : Fin n → ℝ)
+    (t : ℝ) :
+    f (y, t) =
+      (f.comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) y + f (0, 1) * t := by
+  have hsplit := (f.comp_inl_add_comp_inr (y, t)).symm
+  change f (y, t) = (f.comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) y +
+    f (0, t) at hsplit
+  rw [hsplit]
+  rw [show ((0 : Fin n → ℝ), t) = t • ((0 : Fin n → ℝ), (1 : ℝ)) by simp,
+    map_smul, smul_eq_mul, mul_comm t]
+
+/-- A continuous linear functional that is maximized at `x` along both
+`x + y` and `x - y` must vanish identically. -/
+private lemma eq_zero_of_add_le_and_sub_le
+    (ℓ : (Fin n → ℝ) →L[ℝ] ℝ)
+    (x : Fin n → ℝ)
+    (hplus : ∀ y : Fin n → ℝ, ℓ (x + y) ≤ ℓ x)
+    (hminus : ∀ y : Fin n → ℝ, ℓ (x - y) ≤ ℓ x) :
+    ℓ = 0 := by
+  apply ContinuousLinearMap.ext
+  intro y
+  change ℓ y = 0
+  -- Compare the support inequalities at `x + y` and `x - y` to force `ℓ y = 0`.
+  have hplusLinear := hplus y
+  have hminusLinear := hminus y
+  have hy_nonpos : ℓ y ≤ 0 := by
+    rw [ℓ.map_add] at hplusLinear
+    linarith
+  have hy_nonneg : 0 ≤ ℓ y := by
+    rw [ℓ.map_sub] at hminusLinear
+    linarith
+  exact le_antisymm hy_nonpos hy_nonneg
+
+/-- A nonzero supporting functional for the graph of `g` over the whole space must have a
+nonzero scalar coefficient on the final coordinate. -/
+private lemma vertical_coeff_ne_zero_of_graph_support
+    {g : (Fin n → ℝ) → ℝ}
+    {x : Fin n → ℝ}
+    (f : ((Fin n → ℝ) × ℝ) →L[ℝ] ℝ)
+    (hfne : f ≠ 0)
+    (hgraph : ∀ y : Fin n → ℝ, f (y, g y) ≤ f (x, g x)) :
+    f (0, 1) ≠ 0 := by
+  let ℓ : (Fin n → ℝ) →L[ℝ] ℝ := f.comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)
+  intro ha0
+  have hplus : ∀ y : Fin n → ℝ, ℓ (x + y) ≤ ℓ x := by
+    intro y
+    -- Rewrite graph support through the normalized product-functional coordinates.
+    have hy := hgraph (x + y)
+    rw [apply_prod_eq_horizontal_add_vertical f (x + y) (g (x + y)),
+      apply_prod_eq_horizontal_add_vertical f x (g x), ha0] at hy
+    simpa only [zero_mul, add_zero, ℓ] using hy
+  have hminus : ∀ y : Fin n → ℝ, ℓ (x - y) ≤ ℓ x := by
+    intro y
+    -- The same normalization handles the `x - y` graph point.
+    have hy := hgraph (x - y)
+    rw [apply_prod_eq_horizontal_add_vertical f (x - y) (g (x - y)),
+      apply_prod_eq_horizontal_add_vertical f x (g x), ha0] at hy
+    simpa only [zero_mul, add_zero, ℓ] using hy
+  have hℓzero : ℓ = 0 :=
+    eq_zero_of_add_le_and_sub_le ℓ x hplus hminus
+  have hℓzero_apply (y : Fin n → ℝ) : ℓ y = 0 := by
+    simpa using congrArg (fun m : (Fin n → ℝ) →L[ℝ] ℝ => m y) hℓzero
+  have hfzero : f = 0 := by
+    apply ContinuousLinearMap.ext
+    rintro ⟨y, t⟩
+    -- Once the horizontal part and scalar coefficient vanish, the separator is zero.
+    rw [apply_prod_eq_horizontal_add_vertical f y t]
+    change ℓ y + f (0, 1) * t = 0
+    simp only [ha0, hℓzero_apply y, zero_mul, add_zero]
+  exact hfne hfzero
+
+/-- A real-valued convex function on the whole coordinate space `ℝ^n` has a
+coordinate subgradient at every point. -/
+theorem _root_.ConvexOn.exists_is_subgradient_on_univ
+    (g : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ)
+    (hconvex : ConvexOn ℝ Set.univ g) :
+    ∃ s : Fin n → ℝ, is_subgradient_on g Set.univ x s := by
+  let A : Set ((Fin n → ℝ) × ℝ) := {p | g p.1 ≤ p.2}
+  have hAconvex : Convex ℝ A := by
+    simpa [A] using hconvex.convex_epigraph
+  have hgraph_mem (y : Fin n → ℝ) : (y, g y) ∈ A := by
+    change g y ≤ g y
+    exact le_rfl
+  have hxA : (x, g x) ∉ interior A := by
+    intro hx
+    have hx' : (x, g x) ∈ interior
+        {p : (Fin n → ℝ) × ℝ | p.1 ∈ Set.univ ∧ g p.1 ≤ p.2} := by
+      simpa [A] using hx
+    have hstrict : (x, g x) ∈
+        {p : (Fin n → ℝ) × ℝ | p.1 ∈ Set.univ ∧ g p.1 < p.2} :=
+      interior_epigraph_subset_strict_epigraph hx'
+    exact lt_irrefl (g x) hstrict.2
+  obtain ⟨f, hfne, hsupport⟩ :=
+    supporting_hyperplane_of_not_mem_interior ⟨(x, g x), hgraph_mem x⟩ hAconvex hxA
+  let ℓ : (Fin n → ℝ) →L[ℝ] ℝ := f.comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)
+  let a : ℝ := f (0, 1)
+  have ha_nonpos : a ≤ 0 := by
+    have hpoint : (x, g x + 1) ∈ A := by simp [A]
+    have hraw := hsupport (x, g x + 1) hpoint
+    rw [apply_prod_eq_horizontal_add_vertical f x (g x + 1),
+      apply_prod_eq_horizontal_add_vertical f x (g x)] at hraw
+    have h : ℓ x + a * (g x + 1) ≤ ℓ x + a * g x := by
+      exact hraw
+    rw [mul_add, mul_one] at h
+    linarith only [h]
+  have hgraph (y : Fin n → ℝ) : f (y, g y) ≤ f (x, g x) :=
+    hsupport (y, g y) (hgraph_mem y)
+  have ha_ne : a ≠ 0 := vertical_coeff_ne_zero_of_graph_support f hfne hgraph
+  refine exists_subgradient_of_negative_support ℓ (lt_of_le_of_ne ha_nonpos ha_ne) ?_
+  intro y
+  have hy := hgraph y
+  rw [apply_prod_eq_horizontal_add_vertical f y (g y),
+    apply_prod_eq_horizontal_add_vertical f x (g x)] at hy
+  exact hy
+
+end ReasLib.Analysis.Convex

@@ -186,4 +186,91 @@ theorem IsWeakWolfe.ofHasGradientAtSelectedConstants {E : Type u}
   exact ofHasGradientAt selectedConstantsAdmissible.1 selectedConstantsAdmissible.2.1
     selectedConstantsAdmissible.2.2 gradientAt gradientAtNext armijo weakCurvature
 
+/-- A weak-Wolfe certificate transfers to an objective differentiable at both endpoints
+when its values and canonical gradients agree with the original objective there. -/
+theorem IsWeakWolfe.congr_endpoints
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {c₁ c₂ : ℝ} {f g : E → ℝ} {x s : E}
+    (h : IsWeakWolfe c₁ c₂ f x s)
+    (hstart : DifferentiableAt ℝ g x)
+    (hnext : DifferentiableAt ℝ g (x + s))
+    (hvalue_start : g x = f x)
+    (hvalue_next : g (x + s) = f (x + s))
+    (hgradient_start : gradient g x = gradient f x)
+    (hgradient_next : gradient g (x + s) = gradient f (x + s)) :
+    IsWeakWolfe c₁ c₂ g x s := by
+  refine
+    { c₁_pos := h.c₁_pos
+      c₁_lt_c₂ := h.c₁_lt_c₂
+      c₂_lt_one := h.c₂_lt_one
+      differentiableAt := hstart
+      differentiableAtNext := hnext
+      armijo := ?_
+      weakCurvature := ?_ }
+  · rw [hvalue_next, hvalue_start, hgradient_start]
+    exact h.armijo
+  · rw [hgradient_start, hgradient_next]
+    exact h.weakCurvature
+
+/-- Certified endpoint gradients provide the canonical-gradient hypotheses needed to transfer a
+weak-Wolfe certificate between objectives with matching endpoint data. -/
+theorem IsWeakWolfe.congr_endpoints_of_hasGradientAt
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {c₁ c₂ : ℝ} {f g : E → ℝ} {x s gStart gNext : E}
+    (h : IsWeakWolfe c₁ c₂ f x s)
+    (hstart : HasGradientAt g gStart x)
+    (hnext : HasGradientAt g gNext (x + s))
+    (hvalue_start : g x = f x)
+    (hvalue_next : g (x + s) = f (x + s))
+    (hgradient_start : gStart = gradient f x)
+    (hgradient_next : gNext = gradient f (x + s)) :
+    IsWeakWolfe c₁ c₂ g x s := by
+  apply h.congr_endpoints hstart.differentiableAt hnext.differentiableAt
+    hvalue_start hvalue_next
+  · exact hstart.gradient.trans hgradient_start
+  · exact hnext.gradient.trans hgradient_next
+
 end LineSearch
+
+section
+
+variable {X : Type u} [AddCommGroup X] [Module ℝ X]
+
+/-- A step-size schedule satisfies exact line search along the trajectory `x` and prescribed
+vectors `p` when each `stepSize k` is a nonnegative minimizer of
+`h ↦ f (x k - h • p k)` on `[0, ∞)`. -/
+@[expose] def SatisfiesExactLineSearchAlong (f : X → ℝ) (x p : ℕ → X)
+    (stepSize : ℕ → ℝ) : Prop :=
+  ∀ k : ℕ,
+    stepSize k ∈ Set.Ici (0 : ℝ) ∧
+      IsMinOn (fun h : ℝ ↦ f (x k - h • p k)) (Set.Ici (0 : ℝ)) (stepSize k)
+
+namespace SatisfiesExactLineSearchAlong
+
+/-- Every exact line-search step size is nonnegative. -/
+theorem nonneg
+    {f : X → ℝ} {x p : ℕ → X} {stepSize : ℕ → ℝ}
+    (hexact : SatisfiesExactLineSearchAlong f x p stepSize) (k : ℕ) :
+    stepSize k ∈ Set.Ici (0 : ℝ) :=
+  (hexact k).1
+
+/-- Every exact line-search step size minimizes the one-variable search objective over
+`[0, ∞)`. -/
+theorem isMinOn
+    {f : X → ℝ} {x p : ℕ → X} {stepSize : ℕ → ℝ}
+    (hexact : SatisfiesExactLineSearchAlong f x p stepSize) (k : ℕ) :
+    IsMinOn (fun h : ℝ ↦ f (x k - h • p k)) (Set.Ici (0 : ℝ)) (stepSize k) :=
+  (hexact k).2
+
+/-- A schedule satisfies exact line search precisely when each step is exact on the additive
+ray with direction `-(p k)` from `x k`. -/
+theorem iff_forall_isExact
+    {f : X → ℝ} {x p : ℕ → X} {stepSize : ℕ → ℝ} :
+    SatisfiesExactLineSearchAlong f x p stepSize ↔
+      ∀ k : ℕ, LineSearch.IsExact f (x k) (-(p k)) (stepSize k) := by
+  simp only [SatisfiesExactLineSearchAlong, LineSearch.isExact_iff, Set.mem_Ici, smul_neg,
+    sub_eq_add_neg]
+
+end SatisfiesExactLineSearchAlong
+
+end

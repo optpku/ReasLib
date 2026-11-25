@@ -191,6 +191,18 @@ lemma mem_kktSet {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m)
   -- Membership reduces to the predicate defining the KKT set.
   rfl
 
+/-- A multiplier is optimal when it occurs in a KKT triple. -/
+def IsOptimalMultiplier {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m)
+    (multiplier : Fin m → ℝ) : Prop :=
+  ∃ x y, P.IsKKT x y multiplier
+
+/-- Characterization of an optimal multiplier by a KKT triple. -/
+theorem isOptimalMultiplier_iff {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m)
+    (multiplier : Fin m → ℝ) :
+    P.IsOptimalMultiplier multiplier ↔ ∃ x y, P.IsKKT x y multiplier := by
+  -- Unfolding the definition makes the two propositions identical.
+  rfl
+
 /-- The infimum of the objective over all feasible primal pairs. -/
 noncomputable def optimalValue {n₁ n₂ m : ℕ} (P : Problem n₁ n₂ m) : EReal :=
   sInf {q | ∃ x y, P.A.mulVec x + P.B.mulVec y = P.b ∧ q = P.objective x y}

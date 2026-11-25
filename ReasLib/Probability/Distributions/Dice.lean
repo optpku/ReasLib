@@ -1,9 +1,11 @@
 module
 
+public import ReasLib.Probability.Independence.InfinitePi
 public import ReasLib.Probability.Independence.SymmetricDifference
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.UniformOn
+import Mathlib.Probability.BorelCantelli
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -600,5 +602,88 @@ theorem uniformOn_cond_odd_given_le_three :
             omega]
       rw [uniformOn_apply_finset, uniformOn_apply_finset]
       exact ennreal_inv_three_six_mul_two_six)
+
+/-- A fair die assigns probability `1 / 6` to each face `a`. -/
+theorem dieMeasure_singleton (a : Die) : dieMeasure {a} = (6 : ℝ≥0∞)⁻¹ := by
+  rw [dieMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton a)]
+  simp
+
+/-- The distinguished face encoding the outcome `6` inside `Fin 6`. -/
+def sixFace : Die := 5
+
+/-- The event that the `n`th die roll is a six. -/
+def sixEvent (n : ℕ) : Set (ℕ → Die) :=
+  Function.eval n ⁻¹' {sixFace}
+
+/-- The product measure describing an infinite sequence of independent fair die rolls. -/
+noncomputable abbrev infiniteRollMeasure : Measure (ℕ → Die) :=
+  Measure.infinitePi (fun _ : ℕ ↦ dieMeasure)
+
+/-- The fair die assigns probability `1 / 6` to the face corresponding to a six. -/
+theorem dieMeasure_sixFace : dieMeasure {sixFace} = (6 : ℝ≥0∞)⁻¹ :=
+  dieMeasure_singleton sixFace
+
+/-- The constant family of events that a single fair die roll shows six. -/
+def singleRollSixEvent : ℕ → Set Die := fun _ ↦ {sixFace}
+
+/-- At each index, the event that the same roll shows six is the singleton containing
+the six face. -/
+@[simp]
+theorem singleRollSixEvent_apply (n : ℕ) :
+    singleRollSixEvent n = ({sixFace} : Set Die) := rfl
+
+/-- The limsup of the repeated six event on one roll is the singleton containing the six face. -/
+theorem limsup_singleRollSixEvent :
+    Filter.limsup singleRollSixEvent Filter.atTop = ({sixFace} : Set Die) :=
+  Filter.limsup_const (f := (Filter.atTop : Filter ℕ)) ({sixFace} : Set Die)
+
+/-- The sum of the probabilities of the repeated six event on a single fair die roll diverges. -/
+theorem tsum_measure_singleRollSixEvent_eq_top :
+    (∑' n : ℕ, dieMeasure (singleRollSixEvent n)) = ∞ := by
+  simp_rw [singleRollSixEvent_apply, dieMeasure_sixFace]
+  exact ENNReal.tsum_const_eq_top_of_ne_zero (by simp [ENNReal.inv_eq_zero])
+
+/-- The limsup of the repeated six event on a single fair die roll has probability `1 / 6`. -/
+theorem measure_limsup_singleRollSixEvent :
+    dieMeasure (Filter.limsup singleRollSixEvent Filter.atTop) = (6 : ℝ≥0∞)⁻¹ := by
+  rw [limsup_singleRollSixEvent]
+  exact dieMeasure_sixFace
+
+/-- Repeating the six event on one fair die roll gives a divergent sum of probabilities and
+a limsup probability of `1 / 6`, illustrating the role of independence in the second
+Borel–Cantelli lemma. -/
+theorem singleRollSixEvent_borelCantelliCounterexample :
+    ((∑' n : ℕ, dieMeasure (singleRollSixEvent n)) = ∞) ∧
+      dieMeasure (Filter.limsup singleRollSixEvent Filter.atTop) = (6 : ℝ≥0∞)⁻¹ :=
+  ⟨tsum_measure_singleRollSixEvent_eq_top, measure_limsup_singleRollSixEvent⟩
+
+/-- Each coordinate-six event is measurable in the product `σ`-algebra on infinite die-roll
+sequences. -/
+theorem measurableSet_sixEvent (n : ℕ) : MeasurableSet (sixEvent n) :=
+  measurable_pi_apply n (measurableSet_singleton sixFace)
+
+/-- The events that the `n`th roll is a six form an independent family under the fair-die product
+measure. -/
+theorem iIndepSet_sixEvent : iIndepSet sixEvent infiniteRollMeasure :=
+  iIndepSet_eval_preimage_infinitePi_toMeasure (PMF.uniformOfFintype Die) (fun _ ↦ {sixFace})
+
+/-- The sum of the probabilities of the coordinate-six events diverges. -/
+theorem tsum_measure_sixEvent_eq_top :
+    (∑' n : ℕ, infiniteRollMeasure (sixEvent n)) = ∞ := by
+  have hconst (n : ℕ) : infiniteRollMeasure (sixEvent n) = (6 : ℝ≥0∞)⁻¹ := by
+    calc
+      infiniteRollMeasure (sixEvent n) = dieMeasure {sixFace} :=
+        (measurePreserving_eval_infinitePi (fun _ : ℕ ↦ dieMeasure) n).measure_preimage
+          (measurableSet_singleton sixFace).nullMeasurableSet
+      _ = (6 : ℝ≥0∞)⁻¹ := dieMeasure_sixFace
+  simp_rw [hconst]
+  exact ENNReal.tsum_const_eq_top_of_ne_zero (by simp [ENNReal.inv_eq_zero])
+
+/-- For an infinite sequence of independent fair die rolls, the event that a six occurs infinitely
+often has probability one. -/
+theorem measure_limsup_sixEvent_eq_one :
+    infiniteRollMeasure (Filter.limsup sixEvent Filter.atTop) = 1 :=
+  ProbabilityTheory.measure_limsup_eq_one measurableSet_sixEvent iIndepSet_sixEvent
+    tsum_measure_sixEvent_eq_top
 
 end ProbabilityTheory.FairDice

@@ -1,7 +1,9 @@
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.Normed.Operator.MinimalSingularValue
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
+import ReasLib.Analysis.InnerProductSpace.Adjoint
 
 @[expose] public section
 
@@ -42,3 +44,20 @@ theorem LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero
       simp [hzero x]
     rw [hT]
     simp
+
+open scoped InnerProduct
+
+universe u v w
+
+/-- Let `A` be a continuous linear map between complete finite-dimensional inner product
+spaces. If its adjoint has positive least singular value, every right-hand side `b` has a
+preimage with norm at most `‖b‖ / (A†).minimalSingularValue`. -/
+theorem ContinuousLinearMap.exists_preimage_norm_le_of_adjoint_minimalSingularValue_pos
+    {𝕜 : Type w} {E₁ : Type u} {E₂ : Type v} [RCLike 𝕜]
+    [NormedAddCommGroup E₁] [InnerProductSpace 𝕜 E₁] [CompleteSpace E₁] [FiniteDimensional 𝕜 E₁]
+    [NormedAddCommGroup E₂] [InnerProductSpace 𝕜 E₂] [CompleteSpace E₂] [FiniteDimensional 𝕜 E₂]
+    (A : E₁ →L[𝕜] E₂) (hA : 0 < (A†).minimalSingularValue) (b : E₂) :
+    ∃ x : E₁, A x = b ∧ ‖x‖ ≤ ‖b‖ / (A†).minimalSingularValue := by
+  obtain ⟨x, _, hx, hnorm⟩ :=
+    A.exists_preimage_norm_le_of_adjoint_lower_bound hA (A†).minimalSingularValue_mul_norm_le b
+  exact ⟨x, hx, hnorm⟩

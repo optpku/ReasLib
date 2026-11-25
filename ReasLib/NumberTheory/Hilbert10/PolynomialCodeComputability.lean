@@ -7,6 +7,7 @@ Authors: Cameron Freer
 module
 
 public import ReasLib.Computability.Primrec.Int
+public import ReasLib.Computability.REPred
 import ReasLib.Computability.PrimrecNat
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCode
 public import Mathlib.Computability.Partrec
@@ -167,6 +168,29 @@ theorem primrec₂_eval : Primrec₂ eval := by
 jointly. -/
 theorem computable₂_eval : Computable₂ eval := primrec₂_eval.to_comp
 
+/-- For a fixed polynomial code, testing whether its value is zero at the concatenation
+of two finite tuples of natural numbers is computable. -/
+theorem computablePred_eval_zero_ofFn (q : PolynomialCode) (n m : ℕ) :
+    ComputablePred fun z : (Fin n → ℕ) × (Fin m → ℕ) =>
+      q.eval (List.ofFn z.1 ++ List.ofFn z.2) = 0 := by
+  have hlist : Primrec fun z : (Fin n → ℕ) × (Fin m → ℕ) => List.ofFn z.1 ++ List.ofFn z.2 :=
+    Primrec.list_append.comp (primrec_ofFn.comp Primrec.fst) (primrec_ofFn.comp Primrec.snd)
+  exact PrimrecPred.computablePred
+    (PrimrecRel.comp Primrec.eq (primrec₂_eval.comp (Primrec.const q) hlist) (Primrec.const 0))
+
+/-- Testing whether an encoded polynomial evaluates to zero at a list of natural numbers
+is computable jointly in the code and the assignment. -/
+theorem computablePred_eval_zero : ComputablePred fun z : PolynomialCode × List ℕ =>
+    z.1.eval z.2 = 0 :=
+  PrimrecPred.computablePred
+    (PrimrecRel.comp Primrec.eq (primrec₂_eval.comp Primrec.fst Primrec.snd) (Primrec.const 0))
+
 end PolynomialCode
+
+/-- Hilbert's tenth problem over the naturals is recursively enumerable: one can search
+for a finite list of natural numbers at which the given polynomial code evaluates to zero. -/
+theorem rePred_natSolvable : REPred NatSolvable :=
+  (ComputablePred.rePred_exists PolynomialCode.computablePred_eval_zero).of_eq
+    fun p => (natSolvable_iff p).symm
 
 end Hilbert10

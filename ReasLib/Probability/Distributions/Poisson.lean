@@ -283,4 +283,52 @@ theorem hasLaw_poissonVector_iff
     have h_joint_pi := jointPoissonLaw_of_iIndep_and_coordinates h_indep h_poisson
     simpa [poissonVector_eq_pi rate] using h_joint_pi
 
+/-- The Poisson measure with rate zero is the Dirac mass at zero. -/
+lemma poissonMeasureZeroEqDirac :
+    (poissonMeasure (0 : NNReal) : Measure ℕ) = Measure.dirac 0 := by
+  refine Measure.ext_of_singleton fun n ↦ ?_
+  rw [poissonMeasure_singleton]
+  by_cases hn : n = 0
+  · subst n
+    simp
+  · simp [Ne.symm hn, zero_pow hn]
+
+/-- Under a probability measure, the constant zero random variable has Poisson law with rate
+zero. -/
+lemma hasLawZeroPoissonMeasureZero {μ : Measure Ω} [IsProbabilityMeasure μ] :
+    HasLaw (fun _ : Ω ↦ (0 : ℕ)) (poissonMeasure 0) μ := by
+  rw [poissonMeasureZeroEqDirac]
+  exact hasLaw_dirac_of_ae_eq (Filter.EventuallyEq.rfl)
+
+/-- A finite sum of independent Poisson variables is Poisson with the
+sum of the rates. -/
+theorem iIndepFun.hasLaw_sum_range_poissonMeasure
+    {P : Measure Ω} [IsProbabilityMeasure P]
+    {rates : ℕ → NNReal} {Y : ℕ → Ω → ℕ}
+    (hY_indep : iIndepFun Y P)
+    (hY_law : ∀ n, HasLaw (Y n) (poissonMeasure (rates n)) P) :
+    ∀ N : ℕ,
+      HasLaw (∑ n ∈ Finset.range N, Y n)
+        (poissonMeasure (∑ n ∈ Finset.range N, rates n)) P
+  | 0 => by
+      -- The empty sum is identically zero, whose law is `poissonMeasure 0`.
+      rw [Finset.range_zero, Finset.sum_empty, Finset.sum_empty]
+      exact hasLawZeroPoissonMeasureZero
+  | N + 1 => by
+      have hsum :
+          HasLaw (∑ n ∈ Finset.range N, Y n)
+            (poissonMeasure (∑ n ∈ Finset.range N, rates n)) P :=
+        iIndepFun.hasLaw_sum_range_poissonMeasure hY_indep hY_law N
+      have hindep :
+          IndepFun (∑ n ∈ Finset.range N, Y n) (Y N) P :=
+        hY_indep.indepFun_sum_range_succ₀ (fun n ↦ (hY_law n).aemeasurable) N
+      have hstep :
+          HasLaw ((∑ n ∈ Finset.range N, Y n) + Y N)
+            (poissonMeasure ((∑ n ∈ Finset.range N, rates n) + rates N))
+            P :=
+        hindep.hasLaw_add_poissonMeasure hsum (hY_law N)
+      -- Rewrite the successor-range sum on both the random-variable side and the
+      -- rate side.
+      simpa [Finset.sum_range_succ] using hstep
+
 end ProbabilityTheory

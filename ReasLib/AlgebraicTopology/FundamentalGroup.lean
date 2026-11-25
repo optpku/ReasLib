@@ -6,11 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Homotopy.HSpaces
+public import Mathlib.GroupTheory.EckmannHilton
 
 @[expose] public section
 
@@ -59,6 +63,27 @@ theorem fundamentalGroupMulEquivOfPath_map_mul
         FundamentalGroup.fundamentalGroupMulEquivOfPath a h := by
   exact (FundamentalGroup.fundamentalGroupMulEquivOfPath a).map_mul g h
 
+/-- Basepoint change along the concatenation of two composable paths is the composition
+of the basepoint-change equivalences along the first and then the second path. -/
+theorem fundamentalGroupMulEquivOfPath_trans {z : X} (a : Path x y) (b : Path y z) :
+    FundamentalGroup.fundamentalGroupMulEquivOfPath (a.trans b) =
+      (FundamentalGroup.fundamentalGroupMulEquivOfPath a).trans
+        (FundamentalGroup.fundamentalGroupMulEquivOfPath b) := by
+  let α : FundamentalGroupoid.mk x ≅ FundamentalGroupoid.mk y :=
+    (Groupoid.isoEquivHom _ _).symm ⟦a⟧
+  let β : FundamentalGroupoid.mk y ≅ FundamentalGroupoid.mk z :=
+    (Groupoid.isoEquivHom _ _).symm ⟦b⟧
+  have hcomp : (Groupoid.isoEquivHom (FundamentalGroupoid.mk x)
+      (FundamentalGroupoid.mk z)).symm ⟦a.trans b⟧ = α ≪≫ β := by
+    ext
+    rfl
+  apply MulEquiv.ext
+  intro f
+  change ((Groupoid.isoEquivHom (FundamentalGroupoid.mk x)
+    (FundamentalGroupoid.mk z)).symm ⟦a.trans b⟧).conj f = β.conj (α.conj f)
+  rw [hcomp]
+  exact Iso.trans_conj α β f
+
 private lemma path_symm_iso_eq_inverse {a : Path x y} :
     ((Groupoid.isoEquivHom
       (FundamentalGroupoid.mk x)
@@ -105,6 +130,63 @@ theorem fundamentalGroupMap_comp (p : C(X, Y)) (q : C(Y, Z)) (x : X) :
   rfl
 
 namespace FundamentalGroup
+
+open scoped ContinuousMap FundamentalGroupoid
+
+/-- The fundamental group of a contractible space is trivial at every basepoint. -/
+theorem subsingleton_of_contractible [ContractibleSpace X] (x : X) :
+    Subsingleton (FundamentalGroup X x) := by
+  infer_instance
+
+/-- The multiplicative equivalence between the fundamental groups at corresponding
+basepoints induced by an unbased homotopy equivalence. -/
+noncomputable def mulEquivOfHomotopyEquiv
+    (e : X ≃ₕ Y)
+    (x : X) :
+    FundamentalGroup X x ≃* FundamentalGroup Y (e x) :=
+  let F := (FundamentalGroupoidFunctor.equivOfHomotopyEquiv e).functor
+  let hF : F.FullyFaithful := .ofFullyFaithful F
+  hF.mulEquivEnd (FundamentalGroupoid.mk x)
+
+/-- The underlying homomorphism of the homotopy-equivalence-induced fundamental-group
+equivalence is the homomorphism induced by the forward continuous map. -/
+@[simp] theorem mulEquivOfHomotopyEquiv_toMonoidHom
+    (e : X ≃ₕ Y)
+    (x : X) :
+    (mulEquivOfHomotopyEquiv e x).toMonoidHom = FundamentalGroup.map e.toFun x :=
+  rfl
+
+/-- The projections from a product space induce a multiplicative equivalence from the
+fundamental group at `(x, y)` to the product of the fundamental groups at `x` and `y`.
+It is induced by the product comparison on fundamental groupoids, and its inverse pairs
+loop classes. -/
+noncomputable def mulEquivProd (x : X) (y : Y) :
+    FundamentalGroup (X × Y) (x, y) ≃* (FundamentalGroup X x × FundamentalGroup Y y) :=
+  let comparison := FundamentalGroupoidFunctor.prodIso (TopCat.of X) (TopCat.of Y)
+  let E : πₓ (TopCat.of (X × Y)) ≌ Grpd.of (πₓ (TopCat.of X) × πₓ (TopCat.of Y)) :=
+    CategoryTheory.Equivalence.mk comparison.inv comparison.hom
+      (eqToIso comparison.inv_hom_id.symm) (eqToIso comparison.hom_inv_id)
+  E.fullyFaithfulFunctor.mulEquivEnd (FundamentalGroupoid.mk (x, y))
+
+/-- The forward homomorphism of the product equivalence is the pair of homomorphisms induced
+by the two continuous projections at `(x, y)`. -/
+@[simp] theorem mulEquivProd_toMonoidHom (x : X) (y : Y) :
+    (mulEquivProd x y).toMonoidHom =
+      MonoidHom.prod (FundamentalGroup.map ContinuousMap.fst (x, y))
+        (FundamentalGroup.map ContinuousMap.snd (x, y)) :=
+  rfl
+
+/-- The homomorphism induced by the two projections from the fundamental group of a product
+at `(x, y)` to the product of the fundamental groups is an isomorphism in `GrpCat`. -/
+instance isIso_map_prod (x : X) (y : Y) :
+    IsIso (GrpCat.ofHom
+      (MonoidHom.prod (FundamentalGroup.map ContinuousMap.fst (x, y))
+        (FundamentalGroup.map ContinuousMap.snd (x, y)))) := by
+  let i : GrpCat.of (FundamentalGroup (X × Y) (x, y)) ≅
+      GrpCat.of (FundamentalGroup X x × FundamentalGroup Y y) :=
+    (mulEquivProd x y).toGrpIso
+  rw [← mulEquivProd_toMonoidHom x y]
+  exact i.isIso_hom
 
 /-- The maps induced by a continuous map `f` commute with basepoint change along a path
 `δ` and along its image, transported to the target endpoints specified by `hx` and `hx'`. -/
@@ -187,6 +269,72 @@ theorem fundamentalGroup_mapOfEq_range_conjugate_of_pathConnectedSpace {E : Type
         MulAut.conj g • (mapOfEq ⟨p, hp.continuous⟩ e.property).range :=
   fundamentalGroup_mapOfEq_range_conjugate_of_joined hp e e' (PathConnectedSpace.joined e.1 e'.1)
 
+variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
+
+/-- Lifting a loop at `b` along a covering map from a point in the fiber over `b` ends in
+the same fiber. -/
+theorem liftPath_endpoint_mem_fiber (hp : IsCoveringMap p) {b : B} (e : p ⁻¹' {b})
+    (γ : Path b b) :
+    p (hp.liftPath γ e.1 (γ.source.trans e.2.symm) 1) = b := by
+  -- Project the lifted loop back to the base and evaluate at the endpoint.
+  simpa using
+    (congr_fun (hp.liftPath_lifts γ e.1 (γ.source.trans e.2.symm)) 1).trans γ.target
+
+/-- The endpoint of the lifted loop, viewed as a point of the fiber over `b`. -/
+private noncomputable abbrev lifted_loop_endpoint (hp : IsCoveringMap p) {b : B}
+    (e : p ⁻¹' {b}) (γ : Path b b) : p ⁻¹' {b} :=
+  ⟨hp.liftPath γ e.1 (γ.source.trans e.2.symm) 1, liftPath_endpoint_mem_fiber hp e γ⟩
+
+/-- The lift of a loop at `b` as a path in the total space from `e` to its lifted endpoint. -/
+private noncomputable abbrev lifted_loop_path (hp : IsCoveringMap p) {b : B}
+    (e : p ⁻¹' {b}) (γ : Path b b) : Path e.1 (lifted_loop_endpoint hp e γ).1 :=
+  Path.mk (hp.liftPath γ e.1 (γ.source.trans e.2.symm))
+    (hp.liftPath_zero γ e.1 (γ.source.trans e.2.symm))
+    rfl
+
+/-- Projecting the lifted path and transporting its endpoints to `b` recovers the original loop. -/
+private theorem liftPath_projection_eq_loop (hp : IsCoveringMap p) {b : B} (e : p ⁻¹' {b})
+    (γ : Path b b) :
+    ((lifted_loop_path hp e γ).map hp.continuous).cast e.property.symm
+      (lifted_loop_endpoint hp e γ).property.symm = γ := by
+  -- The lifted path was defined precisely so that its projection is `γ` pointwise.
+  ext t
+  simpa [lifted_loop_path] using
+    congr_fun (hp.liftPath_lifts γ e.1 (γ.source.trans e.2.symm)) t
+
+/-- The endpoint of the lift of `γ` from `e` has fundamental-group image equal to the
+conjugate of the image at `e` by the class of `γ`. -/
+private theorem exists_fiberPoint_mapOfEq_range_eq_conjugate_of_loop
+    (hp : IsCoveringMap p) {b : B} (e : p ⁻¹' {b}) (γ : Path b b) :
+    ∃ e' : p ⁻¹' {b},
+      (mapOfEq ⟨p, hp.continuous⟩ e'.property).range =
+        MulAut.conj (fromPath ⟦γ⟧) • (mapOfEq ⟨p, hp.continuous⟩ e.property).range := by
+  refine ⟨lifted_loop_endpoint hp e γ, ?_⟩
+  have hconj :=
+    FundamentalGroup.mapOfEq_range_eq_conj_of_path ⟨p, hp.continuous⟩ e.property
+      (lifted_loop_endpoint hp e γ).property
+      (lifted_loop_path hp e γ)
+  -- Replace the projected lifted loop by the original loop representative `γ`.
+  rwa [liftPath_projection_eq_loop (hp := hp) e γ] at hconj
+
+/-- For a covering map `p : E → B` and a point `e` of the fiber over `b`, every conjugate
+of the image subgroup `p_*(π₁(E, e))` in `π₁(B, b)` is the image subgroup at some point of
+the same fiber. -/
+theorem exists_fiberPoint_mapOfEq_range_eq_conj (hp : IsCoveringMap p) {b : B}
+    (e : p ⁻¹' {b}) (g : FundamentalGroup B b) :
+    ∃ e' : p ⁻¹' {b},
+      (mapOfEq ⟨p, hp.continuous⟩ e'.property).range =
+        MulAut.conj g • (mapOfEq ⟨p, hp.continuous⟩ e.property).range := by
+  -- Choose a loop representative of `g`, lift it from `e`, and apply the loop-level lemma.
+  simpa using
+    (Path.Homotopic.Quotient.ind
+      (motive := fun q : Path.Homotopic.Quotient b b ↦
+        ∃ e' : p ⁻¹' {b},
+          (mapOfEq ⟨p, hp.continuous⟩ e'.property).range =
+            MulAut.conj (fromPath q) • (mapOfEq ⟨p, hp.continuous⟩ e.property).range)
+      (fun γ ↦ exists_fiberPoint_mapOfEq_range_eq_conjugate_of_loop (hp := hp) e γ)
+      (FundamentalGroup.toPath g))
+
 end IsCoveringMap
 
 namespace SimplyConnectedSpace
@@ -212,3 +360,349 @@ theorem iff_pathConnected_subsingleton :
     exact Quotient.exact (@Subsingleton.elim (Path.Homotopic.Quotient x x) hsub ⟦γ⟧ ⟦Path.refl x⟧)
 
 end SimplyConnectedSpace
+
+noncomputable section
+
+open scoped unitInterval
+
+section HSpace
+
+variable {X : Type u} [TopologicalSpace X] [HSpace X]
+
+/-- Pointwise multiplication of based-loop homotopy classes induced by the ambient
+`HSpace` multiplication, with both endpoints transported back to its unit. -/
+def loop_hmul_class
+    (p q : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    Path.Homotopic.Quotient (HSpace.e : X) HSpace.e :=
+  ((Path.Homotopic.prod p q).map HSpace.hmul).cast
+    HSpace.hmul_e_e.symm
+    HSpace.hmul_e_e.symm
+
+/-- The left-unit homotopy of an `HSpace` gives a based homotopy from the pointwise
+product of the constant loop and a loop to that loop. -/
+private lemma loop_hmul_refl_left_homotopic (γ : Path (HSpace.e : X) HSpace.e) :
+    ((((Path.refl HSpace.e).prod γ).map HSpace.hmul.continuous).cast
+      HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).Homotopic γ := by
+  -- Track the homotopy `(t, s) ↦ e ⋀ γ s` directly on the square.
+  refine ⟨{
+    toFun := fun p => HSpace.eHmul (p.1, γ p.2)
+    continuous_toFun := by fun_prop
+    map_zero_left := by
+      intro s
+      simp [Path.cast]
+    map_one_left := by
+      intro s
+      simp
+    prop' := by
+      intro t s hs
+      rcases hs with rfl | rfl
+      · calc
+          ({ toFun := fun x ↦ HSpace.eHmul ((t, x).1, γ (t, x).2), continuous_toFun := by
+                fun_prop } : C(I, X)) 0 = HSpace.eHmul (t, (HSpace.e : X)) := by
+              simp
+          _ = HSpace.e := by
+            calc
+              HSpace.eHmul (t, (HSpace.e : X)) = HSpace.hmul (HSpace.e, HSpace.e) := by
+                exact HSpace.eHmul.2 t (HSpace.e : X) (by simp)
+              _ = HSpace.e := HSpace.hmul_e_e
+          _ = ((((Path.refl HSpace.e).prod γ).map HSpace.hmul.continuous).cast
+                HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).toContinuousMap 0 := by
+              simp [Path.cast, HSpace.hmul_e_e]
+      · calc
+          ({ toFun := fun x ↦ HSpace.eHmul ((t, x).1, γ (t, x).2), continuous_toFun := by
+                fun_prop } : C(I, X)) 1 = HSpace.eHmul (t, (HSpace.e : X)) := by
+              simp
+          _ = HSpace.e := by
+            calc
+              HSpace.eHmul (t, (HSpace.e : X)) = HSpace.hmul (HSpace.e, HSpace.e) := by
+                exact HSpace.eHmul.2 t (HSpace.e : X) (by simp)
+              _ = HSpace.e := HSpace.hmul_e_e
+          _ = ((((Path.refl HSpace.e).prod γ).map HSpace.hmul.continuous).cast
+                HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).toContinuousMap 1 := by
+              simp [Path.cast, HSpace.hmul_e_e] }⟩
+
+/-- The right-unit homotopy of an `HSpace` gives a based homotopy from the pointwise
+product of a loop and the constant loop to that loop. -/
+private lemma loop_hmul_refl_right_homotopic (γ : Path (HSpace.e : X) HSpace.e) :
+    (((γ.prod (Path.refl HSpace.e)).map HSpace.hmul.continuous).cast
+      HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).Homotopic γ := by
+  -- Track the homotopy `(t, s) ↦ γ s ⋀ e` directly on the square.
+  refine ⟨{
+    toFun := fun p => HSpace.hmulE (p.1, γ p.2)
+    continuous_toFun := by fun_prop
+    map_zero_left := by
+      intro s
+      simp [Path.cast]
+    map_one_left := by
+      intro s
+      simp
+    prop' := by
+      intro t s hs
+      rcases hs with rfl | rfl
+      · calc
+          ({ toFun := fun x ↦ HSpace.hmulE ((t, x).1, γ (t, x).2), continuous_toFun := by
+                fun_prop } : C(I, X)) 0 = HSpace.hmulE (t, (HSpace.e : X)) := by
+              simp
+          _ = HSpace.e := by
+            calc
+              HSpace.hmulE (t, (HSpace.e : X)) = HSpace.hmul (HSpace.e, HSpace.e) := by
+                exact HSpace.hmulE.2 t (HSpace.e : X) (by simp)
+              _ = HSpace.e := HSpace.hmul_e_e
+          _ = (((γ.prod (Path.refl HSpace.e)).map HSpace.hmul.continuous).cast
+                HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).toContinuousMap 0 := by
+              simp [Path.cast, HSpace.hmul_e_e]
+      · calc
+          ({ toFun := fun x ↦ HSpace.hmulE ((t, x).1, γ (t, x).2), continuous_toFun := by
+                fun_prop } : C(I, X)) 1 = HSpace.hmulE (t, (HSpace.e : X)) := by
+              simp
+          _ = HSpace.e := by
+            calc
+              HSpace.hmulE (t, (HSpace.e : X)) = HSpace.hmul (HSpace.e, HSpace.e) := by
+                exact HSpace.hmulE.2 t (HSpace.e : X) (by simp)
+              _ = HSpace.e := HSpace.hmul_e_e
+          _ = (((γ.prod (Path.refl HSpace.e)).map HSpace.hmul.continuous).cast
+                HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).toContinuousMap 1 := by
+              simp [Path.cast, HSpace.hmul_e_e] }⟩
+
+end HSpace
+
+section
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- Composition of path homotopy classes commutes with transport of their endpoints. -/
+private lemma loop_class_cast_trans {a₂ b₂ c₂ a₁ b₁ c₁ : X}
+    (p : Path.Homotopic.Quotient a₂ b₂) (q : Path.Homotopic.Quotient b₂ c₂)
+    (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) :
+    (p.cast ha hb).trans (q.cast hb hc) = (p.trans q).cast ha hc := by
+  induction p using Quotient.ind
+  rename_i p
+  induction q using Quotient.ind
+  rename_i q
+  rfl
+
+end
+
+section HSpace
+
+variable {X : Type u} [TopologicalSpace X] [HSpace X]
+
+/-- The constant loop is a left unit for pointwise multiplication of based-loop
+homotopy classes in an `HSpace`. -/
+lemma loop_hmul_class_refl_left (q : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    loop_hmul_class (X := X) (Path.Homotopic.Quotient.refl HSpace.e) q = q := by
+  induction q using Quotient.ind
+  rename_i γ
+  -- Reduce to the explicit left-unit homotopy on representatives.
+  change Path.Homotopic.Quotient.mk
+      ((((Path.refl HSpace.e).prod γ).map HSpace.hmul.continuous).cast
+        HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm) = Path.Homotopic.Quotient.mk γ
+  rw [Path.Homotopic.Quotient.eq]
+  exact loop_hmul_refl_left_homotopic (X := X) γ
+
+/-- The constant loop is a right unit for pointwise multiplication of based-loop
+homotopy classes in an `HSpace`. -/
+lemma loop_hmul_class_refl_right (q : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    loop_hmul_class (X := X) q (Path.Homotopic.Quotient.refl HSpace.e) = q := by
+  induction q using Quotient.ind
+  rename_i γ
+  -- Reduce to the explicit right-unit homotopy on representatives.
+  change Path.Homotopic.Quotient.mk
+      (((γ.prod (Path.refl HSpace.e)).map HSpace.hmul.continuous).cast
+        HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm) = Path.Homotopic.Quotient.mk γ
+  rw [Path.Homotopic.Quotient.eq]
+  exact loop_hmul_refl_right_homotopic (X := X) γ
+
+/-- Pointwise multiplication of based-loop homotopy classes in an `HSpace` satisfies
+the interchange law with path composition. -/
+lemma loop_hmul_class_interchange
+    (p₁ q₁ p₂ q₂ : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    (loop_hmul_class (X := X) p₁ q₁).trans (loop_hmul_class (X := X) p₂ q₂) =
+      loop_hmul_class (X := X) (p₁.trans p₂) (q₁.trans q₂) := by
+  induction p₁, q₁ using Path.Homotopic.Quotient.ind₂
+  rename_i a c
+  induction p₂, q₂ using Path.Homotopic.Quotient.ind₂
+  rename_i b d
+  -- On representatives this is the interchange between product paths and composition.
+  change Path.Homotopic.Quotient.mk
+      ((((a.prod c).map HSpace.hmul.continuous).cast HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).trans
+        (((b.prod d).map HSpace.hmul.continuous).cast HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm)) =
+    Path.Homotopic.Quotient.mk
+      ((((a.trans b).prod (c.trans d)).map HSpace.hmul.continuous).cast
+        HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm)
+  congr 1
+  calc
+    ((((a.prod c).map HSpace.hmul.continuous).cast HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm).trans
+        (((b.prod d).map HSpace.hmul.continuous).cast HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm)) =
+        ((((a.prod c).map HSpace.hmul.continuous).trans ((b.prod d).map HSpace.hmul.continuous)).cast
+          HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm) := by
+            simpa using (Path.cast_trans
+              ((a.prod c).map HSpace.hmul.continuous)
+              ((b.prod d).map HSpace.hmul.continuous)
+              HSpace.hmul_e_e.symm
+              HSpace.hmul_e_e.symm
+              HSpace.hmul_e_e.symm).symm
+    _ = ((((a.prod c).trans (b.prod d)).map HSpace.hmul.continuous).cast
+          HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm) := by
+            rw [← Path.map_trans]
+    _ = ((((a.trans b).prod (c.trans d)).map HSpace.hmul.continuous).cast
+          HSpace.hmul_e_e.symm HSpace.hmul_e_e.symm) := by
+            simp [Path.trans_prod_eq_prod_trans]
+
+/-- Pointwise multiplication of based-loop homotopy classes in an `HSpace` agrees
+with path composition. -/
+lemma loop_hmul_class_eq_trans
+    (p q : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    loop_hmul_class (X := X) p q = p.trans q := by
+  let htrans :
+      EckmannHilton.IsUnital
+        (Path.Homotopic.Quotient.trans :
+          Path.Homotopic.Quotient (HSpace.e : X) HSpace.e →
+            Path.Homotopic.Quotient (HSpace.e : X) HSpace.e →
+              Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+        (Path.Homotopic.Quotient.refl HSpace.e) :=
+    { left_id := Path.Homotopic.Quotient.refl_trans
+      right_id := Path.Homotopic.Quotient.trans_refl }
+  let hhmul :
+      EckmannHilton.IsUnital (loop_hmul_class (X := X)) (Path.Homotopic.Quotient.refl HSpace.e) :=
+    { left_id := loop_hmul_class_refl_left (X := X)
+      right_id := loop_hmul_class_refl_right (X := X) }
+  -- Apply the abstract Eckmann-Hilton argument to the two loop operations.
+  exact
+    (congr_fun₂ (EckmannHilton.mul htrans hhmul (loop_hmul_class_interchange (X := X))) p q).symm
+
+/-- Path composition is commutative on based-loop homotopy classes at the unit of
+an `HSpace`. -/
+private lemma loop_trans_comm
+    (p q : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) :
+    p.trans q = q.trans p := by
+  let htrans :
+      EckmannHilton.IsUnital
+        (Path.Homotopic.Quotient.trans :
+          Path.Homotopic.Quotient (HSpace.e : X) HSpace.e →
+            Path.Homotopic.Quotient (HSpace.e : X) HSpace.e →
+              Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+        (Path.Homotopic.Quotient.refl HSpace.e) :=
+    { left_id := Path.Homotopic.Quotient.refl_trans
+      right_id := Path.Homotopic.Quotient.trans_refl }
+  let hhmul :
+      EckmannHilton.IsUnital (loop_hmul_class (X := X)) (Path.Homotopic.Quotient.refl HSpace.e) :=
+    { left_id := loop_hmul_class_refl_left (X := X)
+      right_id := loop_hmul_class_refl_right (X := X) }
+  -- Compare path composition to the `HSpace` loop product, then use its commutativity.
+  calc
+    p.trans q = loop_hmul_class (X := X) p q := (loop_hmul_class_eq_trans (X := X) p q).symm
+    _ = loop_hmul_class (X := X) q p :=
+      (EckmannHilton.mul_comm htrans hhmul (loop_hmul_class_interchange (X := X))).comm p q
+    _ = q.trans p := loop_hmul_class_eq_trans (X := X) q p
+
+/-- Multiplication on the fundamental group at the unit of an `HSpace` is commutative. -/
+-- Proof sketch: use the `HSpace` multiplication on loops based at `HSpace.e`, compare it with path
+-- composition at the level of homotopy classes, and conclude by the Eckmann-Hilton argument.
+theorem fundamentalGroup_mul_comm (a b : FundamentalGroup X HSpace.e) :
+    a * b = b * a := by
+  -- Translate the group law into path composition of loop classes and use commutativity there.
+  change (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e).trans
+      (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) =
+    (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e).trans
+      (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+  exact
+    loop_trans_comm (X := X)
+      (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+      (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+
+/-- The fundamental group at the unit of an `HSpace` is abelian. In particular, the fundamental
+group of a topological group at the identity is abelian via `IsTopologicalGroup.hSpace`. -/
+instance fundamentalGroup_commGroup : CommGroup (FundamentalGroup X HSpace.e) :=
+  { (inferInstance : Group (FundamentalGroup X HSpace.e)) with
+      mul_comm := fundamentalGroup_mul_comm }
+
+end HSpace
+
+section ContinuousMul
+
+variable {G : Type u} [TopologicalSpace G] [MulOneClass G] [ContinuousMul G]
+
+/-- For loops based at the unit of a topological space with continuous unital
+multiplication, pointwise multiplication is homotopic relative to endpoints to path
+composition. In particular, this applies to topological groups. -/
+-- Proof sketch: consider the square `(s, t) ↦ γ s * δ t`; its diagonal recovers the identity-loop
+-- specialization of `Path.mul`, while its boundary yields a reparametrization of `γ.trans δ`.
+theorem loop_pointwise_mul_homotopic_trans (γ δ : Path (1 : G) 1) :
+    ((γ.mul δ).cast (one_mul (1 : G)).symm (one_mul (1 : G)).symm).Homotopic (γ.trans δ) := by
+  have he : (IsTopologicalGroup.toHSpace G).e = 1 := rfl
+  have hq := @loop_hmul_class_eq_trans G _ (IsTopologicalGroup.toHSpace G) ⟦γ⟧ ⟦δ⟧
+  have hq' := congrArg (fun z : Path.Homotopic.Quotient
+      (IsTopologicalGroup.toHSpace G).e (IsTopologicalGroup.toHSpace G).e =>
+    z.cast he.symm he.symm) hq
+  rw [← Path.Homotopic.Quotient.eq]
+  convert hq' using 1 <;> simp [loop_hmul_class, Path.mul,
+    Path.Homotopic.Quotient.mk''_eq_mk, Path.Homotopic.prod_lift,
+    ← Path.Homotopic.Quotient.mk_map, Path.Homotopic.Quotient.mk_cast] ; rfl
+
+/-- Multiplication in the fundamental group at the unit of a topological space with
+continuous unital multiplication is commutative. No associativity assumption is needed. -/
+theorem fundamentalGroup_mul_comm_of_continuousMul (a b : FundamentalGroup G (1 : G)) :
+    a * b = b * a := by
+  exact @fundamentalGroup_mul_comm G _ (IsTopologicalGroup.toHSpace G) a b
+
+end ContinuousMul
+
+namespace FundamentalGroup
+
+/-- For reflexive basepoint transport, the induced homomorphism is the ordinary map
+on fundamental groups. -/
+theorem mapOfEq_rfl {f : C(X, Y)} (x : X) :
+    map f x = mapOfEq f rfl := by
+  ext q
+  rw [mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
+  rfl
+
+/-- The homomorphism on fundamental groups induced by a composite of continuous maps is
+the composite of the induced homomorphisms, with basepoints transported along the two
+given equalities. -/
+theorem mapOfEq_comp (f : C(X, Y)) (g : C(Y, Z)) {x : X} {y : Y} {z : Z}
+    (hf : f x = y) (hg : g y = z) :
+    mapOfEq (g.comp f) ((congrArg g hf).trans hg) =
+      (mapOfEq g hg).comp (mapOfEq f hf) := by
+  cases hf
+  cases hg
+  change mapOfEq (g.comp f) (x := x) rfl =
+    (mapOfEq g (x := f x) rfl).comp (mapOfEq f (x := x) rfl)
+  rw [← mapOfEq_rfl (f := g.comp f) x, ← mapOfEq_rfl (f := g) (f x),
+    ← mapOfEq_rfl (f := f) x]
+  exact fundamentalGroupMap_comp f g x
+
+section TopologicalGroup
+
+variable {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+
+/-- The class of a loop at the identity multiplied by the class of its pointwise inverse
+is the identity in the fundamental group. -/
+private theorem pointwiseInvLoopClass_mul_eq_one (δ : Path (1 : G) 1) :
+    fromPath (.mk δ) * fromPath (.mk (δ.inv.cast inv_one.symm inv_one.symm)) = 1 := by
+  let δinv : Path (1 : G) 1 := δ.inv.cast inv_one.symm inv_one.symm
+  have hmul_refl :
+      (δinv.mul δ).cast (one_mul (1 : G)).symm (one_mul (1 : G)).symm =
+        Path.refl (1 : G) := by
+    ext t
+    change (δ t)⁻¹ * δ t = 1
+    exact inv_mul_cancel (δ t)
+  have hhom := loop_pointwise_mul_homotopic_trans δinv δ
+  rw [hmul_refl] at hhom
+  rw [FundamentalGroup.mul_def, FundamentalGroup.one_def]
+  exact Path.Homotopic.Quotient.eq.mpr hhom.symm
+
+/-- Pointwise inversion of a loop at the identity represents the same fundamental-group
+class as path reversal. -/
+theorem pointwiseInvLoopClass_eq_symm (δ : Path (1 : G) 1) :
+    fromPath (.mk (δ.inv.cast inv_one.symm inv_one.symm)) = fromPath (.mk δ.symm) := by
+  have hinv := (inv_eq_of_mul_eq_one_right (pointwiseInvLoopClass_mul_eq_one δ)).symm
+  rw [FundamentalGroup.inv_def] at hinv
+  exact hinv
+
+end TopologicalGroup
+
+end FundamentalGroup
+
+end

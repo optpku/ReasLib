@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Intrinsic
 public import ReasLib.Analysis.Convex.PolarCone
 public import ReasLib.Analysis.Convex.SupportFunction
+public import ReasLib.Analysis.Convex.SupportFunction.LinearFiber
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import ReasLib.Optimization.Duality.ADMM
@@ -241,60 +242,11 @@ theorem admm_objective_convex
       (fun xz ↦ h₁_proper.ne_bot xz.1)
       (fun xz ↦ h₂_proper.ne_bot xz.2)
 
-/-- a linear fiber is a translate of the kernel through any feasible
-base point. -/
-theorem linear_fiber_eq_singleton_add_ker
-    {E : Type*} {F : Type*}
-    [AddCommGroup E] [Module ℝ E]
-    [AddCommGroup F] [Module ℝ F]
-    (L : E →ₗ[ℝ] F) (x0 : E) (c : F) (hx0 : L x0 = c) :
-    {x : E | L x = c} = ({x0} : Set E) + (LinearMap.ker L : Set E) := by
-  ext x
-  constructor
-  · intro hx
-    -- Rewrite a feasible point as the base point plus a kernel vector.
-    refine Set.mem_add.2 ⟨x0, by simp, x - x0, ?_, ?_⟩
-    · simpa [LinearMap.mem_ker] using
-        show L (x - x0) = 0 by
-          calc
-            L (x - x0) = L x - L x0 := by rw [map_sub]
-            _ = c - c := by rw [hx, hx0]
-            _ = 0 := sub_self c
-    · abel
-  · intro hx
-    rcases Set.mem_add.1 hx with ⟨u, hu, z, hz, rfl⟩
-    rcases Set.mem_singleton_iff.1 hu with rfl
-    have hz' : L z = 0 := by simpa [LinearMap.mem_ker] using hz
-    -- Adding a kernel vector to a chosen solution preserves feasibility.
-    simpa using
-      show L (u + z) = c by
-        rw [map_add, hx0, hz', add_zero]
+export SupportFunction (linear_fiber_eq_singleton_add_ker support_function_singleton
+  support_function_linear_fiber_eq_eval_add_indicator_dual_range)
 
-/-- the polar cone of a submodule carrier is its dual annihilator. -/
-theorem polar_cone_submodule_eq_dualAnnihilator
-    {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (W : Submodule ℝ E) :
-    polar_cone (W : Set E) = W.dualAnnihilator := by
-  ext φ
-  rw [mem_polar_cone]
-  constructor
-  · intro h
-    change φ ∈ W.dualAnnihilator
-    rw [Submodule.mem_dualAnnihilator]
-    intro w hw
-    -- Test the polar inequality on `w` and `-w` to upgrade nonpositivity to equality.
-    have hle : φ w ≤ 0 := h w hw
-    have hneg : φ (-w) ≤ 0 := h (-w) (by simpa using W.neg_mem hw)
-    have hge : 0 ≤ φ w := by
-      have hneg' : -φ w ≤ 0 := by simpa using hneg
-      exact neg_nonpos.mp hneg'
-    exact le_antisymm hle hge
-  · intro h
-    change φ ∈ W.dualAnnihilator at h
-    rw [Submodule.mem_dualAnnihilator] at h
-    -- Vanishing on the submodule is stronger than the polar-cone inequality.
-    intro w hw
-    simp [h w hw]
+/-- The polar cone of a real submodule is its dual annihilator. -/
+alias polar_cone_submodule_eq_dualAnnihilator := _root_.polar_cone_submodule_eq_dualAnnihilator
 
 /-- the set-theoretic range of `dualMap` matches its linear-map range. -/
 theorem set_range_dualMap_eq_linearMap_range
@@ -310,77 +262,6 @@ theorem set_range_dualMap_eq_linearMap_range
   · intro hξ
     rcases LinearMap.mem_range.1 hξ with ⟨η, rfl⟩
     exact ⟨η, rfl⟩
-
-/-- the support function of a singleton is evaluation at its unique
-point. -/
-theorem support_function_singleton
-    {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (x0 : E) (ξ : Module.Dual ℝ E) :
-    SupportFunction.support_function ({x0} : Set E) ξ = (ξ x0 : EReal) := by
-  -- The image set is a singleton, so its unique element is automatically greatest.
-  have hmax :
-      IsGreatest ((fun x : E ↦ (ξ x : EReal)) '' ({x0} : Set E)) (ξ x0 : EReal) := by
-    constructor
-    · exact ⟨x0, by simp, rfl⟩
-    · rintro _ ⟨x, hx, rfl⟩
-      rcases Set.mem_singleton_iff.1 hx with rfl
-      simp
-  exact SupportFunction.support_function_eq_of_isGreatest_image ({x0} : Set E) ξ hmax
-
-/-- the support function of an affine linear fiber is evaluation at the
-base point plus the indicator of the transpose range. -/
-theorem support_function_linear_fiber_eq_eval_add_indicator_dual_range
-    {E : Type*} {F : Type*}
-    [AddCommGroup E] [Module ℝ E]
-    [AddCommGroup F] [Module ℝ F]
-    (L : E →ₗ[ℝ] F) (x0 : E) (c : F) (hx0 : L x0 = c) (ξ : Module.Dual ℝ E) :
-    SupportFunction.support_function ({x : E | L x = c}) ξ =
-      (ξ x0 : EReal) + extendedIndicator (Set.range L.dualMap) ξ := by
-  have hcone : IsCone (LinearMap.ker L : Set E) := by
-    rw [isCone_iff_smul_mem]
-    intro a _ha x hx
-    exact Submodule.smul_mem _ a hx
-  have hzero : (0 : E) ∈ (LinearMap.ker L : Set E) := by
-    simp
-  -- Translate the affine fiber to a singleton plus the kernel, then rewrite the kernel support.
-  calc
-    SupportFunction.support_function ({x : E | L x = c}) ξ
-        = SupportFunction.support_function (({x0} : Set E) + (LinearMap.ker L : Set E)) ξ := by
-            rw [← linear_fiber_eq_singleton_add_ker L x0 c hx0]
-    _ = SupportFunction.support_function ({x0} : Set E) ξ +
-          SupportFunction.support_function (LinearMap.ker L : Set E) ξ := by
-            simpa using
-              congrFun
-                (SupportFunction.support_function_minkowski_sum_eq_add
-                  ({x0} : Set E) (LinearMap.ker L : Set E))
-                ξ
-    _ = (ξ x0 : EReal) + SupportFunction.support_function (LinearMap.ker L : Set E) ξ := by
-            rw [support_function_singleton]
-    _ = (ξ x0 : EReal) +
-          extendedIndicator (polar_cone (LinearMap.ker L : Set E)) ξ := by
-            congr 1
-            simpa only [SupportFunction.support_function] using
-              congrFun (support_function_eq_indicatorFunction_polarCone
-                (LinearMap.ker L : Set E) hcone hzero) ξ
-    _ = (ξ x0 : EReal) +
-          extendedIndicator (Set.range L.dualMap) ξ := by
-            have hrange :
-                polar_cone (LinearMap.ker L : Set E) = Set.range L.dualMap := by
-              have hpolar :
-                  (polar_cone (LinearMap.ker L : Set E) : Set (Module.Dual ℝ E)) =
-                    ((LinearMap.ker L).dualAnnihilator : Set (Module.Dual ℝ E)) := by
-                simpa using
-                  congrArg
-                    (fun K : PointedCone ℝ (Module.Dual ℝ E) => (K : Set (Module.Dual ℝ E)))
-                    (polar_cone_submodule_eq_dualAnnihilator (W := LinearMap.ker L))
-              calc
-                polar_cone (LinearMap.ker L : Set E)
-                    = ((LinearMap.ker L).dualAnnihilator : Set (Module.Dual ℝ E)) := by
-                      exact hpolar
-                _ = (LinearMap.range L.dualMap : Set (Module.Dual ℝ E)) := by
-                  rw [← LinearMap.range_dualMap_eq_dualAnnihilator_ker]
-                _ = Set.range L.dualMap := (set_range_dualMap_eq_linearMap_range L).symm
-            rw [hrange]
 
 /-- once a feasible base point is fixed, the ADMM constraint set is the
 affine subspace obtained by translating `ker (A.coprod B)` through that point. -/

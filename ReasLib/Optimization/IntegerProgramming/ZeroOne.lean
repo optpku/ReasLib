@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 
 open scoped BigOperators
 
@@ -49,6 +50,11 @@ theorem apply {n : ℕ} {x : Fin n → ℝ} (hx : is_zero_one_vector x) (i : Fin
     x i = 0 ∨ x i = 1 :=
   is_zero_one_family.apply hx i
 
+/-- Each coordinate of a `0/1` real vector is idempotent under multiplication. -/
+theorem sq_eq_self {n : ℕ} {b : Fin n → ℝ} (hb : is_zero_one_vector b) (i : Fin n) :
+    b i ^ 2 = b i := by
+  rcases apply hb i with hbi | hbi <;> simp [hbi]
+
 /-- Each coordinate of a `0/1` real vector is nonnegative. -/
 theorem nonneg {n : ℕ} {x : Fin n → ℝ} (hx : is_zero_one_vector x) (i : Fin n) :
     0 ≤ x i := by
@@ -68,6 +74,42 @@ theorem le_sum_univ {n : ℕ} {x : Fin n → ℝ} (hx : is_zero_one_vector x) (i
       exact Finset.sum_erase_add (s := Finset.univ) (f := x) (Finset.mem_univ i)
 
 end is_zero_one_vector
+
+/-- The real indicator vector of a finite subset of `Fin n` takes only the values `0` and `1`. -/
+theorem is_zero_one_vector_finsetIndicator {n : ℕ} (S : Finset (Fin n)) :
+    is_zero_one_vector (fun i : Fin n ↦ if i ∈ S then (1 : ℝ) else 0) := by
+  rw [is_zero_one_vector_iff]
+  intro i
+  by_cases hi : i ∈ S <;> simp [hi]
+
+/-- The product of two binary real scalars is binary and satisfies the two upper bounds
+and the lower bound of the standard `0,1` product linearization. -/
+theorem zeroOne_mul_linearization
+    {a b : ℝ} (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1) :
+    (a * b = 0 ∨ a * b = 1) ∧ a * b ≤ a ∧ a * b ≤ b ∧ a + b - 1 ≤ a * b := by
+  -- The scalar statement is finite, so we verify the four binary cases directly.
+  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> norm_num
+
+/-- For binary real factors, a binary real value satisfying the two upper bounds and
+the lower bound of the standard product linearization equals their product. -/
+theorem eq_mul_of_zeroOne_linearization
+    {a b y : ℝ}
+    (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1) (hy : y = 0 ∨ y = 1)
+    (hya : y ≤ a) (hyb : y ≤ b) (haby : a + b - 1 ≤ y) :
+    y = a * b := by
+  -- The inequalities leave only the unique feasible binary value in each of the four cases.
+  rcases ha with rfl | rfl <;>
+    rcases hb with rfl | rfl <;>
+    rcases hy with rfl | rfl <;>
+    nlinarith
+
+/-- Decoding a binary real scalar by its zero test gives a natural number whose real cast
+is the original scalar. -/
+theorem natCast_ite_zero_one_eq_of_zeroOne
+    {x : ℝ} (hx : x = 0 ∨ x = 1) :
+    (((if x = 0 then 0 else 1 : ℕ) : ℝ) = x) := by
+  -- The reconstructed entry is exactly the unique binary value already carried by `x`.
+  rcases hx with rfl | rfl <;> norm_num
 
 end ReasLib.Optimization.IntegerProgramming
 

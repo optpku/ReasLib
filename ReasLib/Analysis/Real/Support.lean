@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 public section
@@ -123,3 +124,11 @@ lemma HasCompactSupport.exists_tsupport_subset_Ioo {g : ℝ → ℝ} (hg : HasCo
   obtain ⟨R, hR, hsub⟩ := hg.isCompact.isBounded.subset_ball_lt (0 : ℝ) 0
   refine ⟨R, hR, ?_⟩
   simpa [Real.ball_eq_Ioo] using hsub
+
+open scoped CompactlySupported in
+/-- The topological support of a compactly supported continuous real function is contained in a
+symmetric closed interval of positive radius. -/
+lemma CompactlySupportedContinuousMap.exists_tsupport_subset_Icc (f : C_c(ℝ, ℝ)) :
+    ∃ R > 0, tsupport f ⊆ Set.Icc (-R) R := by
+  obtain ⟨R, hR, hsub⟩ := f.hasCompactSupport.exists_tsupport_subset_Ioo
+  exact ⟨R, hR, hsub.trans Set.Ioo_subset_Icc_self⟩

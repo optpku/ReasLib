@@ -227,3 +227,62 @@ theorem sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace :
 
 end
 
+namespace Real
+
+/-- The scalar unit-ball map sends `t` to `t / √(1 + t²)`. -/
+def divSqrtOneAddSq (t : ℝ) : ℝ :=
+  t / Real.sqrt (1 + t ^ (2 : ℕ))
+
+/-- The scalar unit-ball map agrees pointwise with the canonical real unit-ball homeomorphism. -/
+theorem divSqrtOneAddSq_eq_univUnitBall (t : ℝ) :
+    divSqrtOneAddSq t = OpenPartialHomeomorph.univUnitBall t := by
+  rw [divSqrtOneAddSq, OpenPartialHomeomorph.univUnitBall_apply, norm_eq_abs, sq_abs,
+    smul_eq_mul, div_eq_mul_inv, mul_comm]
+
+/-- The derivative of `t ↦ √(1 + t²)` at `x` is `x / √(1 + x²)`. -/
+private theorem hasDerivAt_sqrtOneAddSq (x : ℝ) :
+    HasDerivAt (fun y : ℝ ↦ Real.sqrt (1 + y ^ (2 : ℕ)))
+      (x / Real.sqrt (1 + x ^ (2 : ℕ))) x := by
+  -- Differentiate the inner quadratic, then apply the square-root chain rule.
+  have h_inner : HasDerivAt (fun y : ℝ ↦ 1 + y ^ (2 : ℕ)) (2 * x) x := by
+    simpa [pow_two, two_mul] using (((hasDerivAt_id' x).pow 2).const_add 1)
+  have hx : (1 + x ^ (2 : ℕ)) ≠ 0 := by positivity
+  have hs : Real.sqrt (1 + x ^ (2 : ℕ)) ≠ 0 := by positivity
+  convert h_inner.sqrt hx using 1
+  field_simp [hs]
+
+/-- The quotient `t ↦ t / √(1 + t²)` has derivative `((√(1 + t²))⁻¹)^3`. -/
+theorem hasDerivAt_divSqrtOneAddSq (x : ℝ) :
+    HasDerivAt divSqrtOneAddSq
+      ((Real.sqrt (1 + x ^ (2 : ℕ)))⁻¹ ^ (3 : ℕ)) x := by
+  let s : ℝ := Real.sqrt (1 + x ^ (2 : ℕ))
+  have hs : s ≠ 0 := by
+    dsimp [s]
+    positivity
+  have hsq : s ^ (2 : ℕ) = 1 + x ^ (2 : ℕ) := Real.sq_sqrt (by positivity)
+  have hdiv : HasDerivAt divSqrtOneAddSq ((s - x * (x / s)) / s ^ (2 : ℕ)) x := by
+    change HasDerivAt (fun y : ℝ ↦ y / Real.sqrt (1 + y ^ (2 : ℕ)))
+      ((s - x * (x / s)) / s ^ (2 : ℕ)) x
+    simpa only [one_mul] using
+      (hasDerivAt_id' x).fun_div (hasDerivAt_sqrtOneAddSq x) hs
+  -- The quotient rule simplifies using the square of the positive denominator.
+  have hcoeff : (s - x * (x / s)) / s ^ (2 : ℕ) = s⁻¹ ^ (3 : ℕ) := by
+    calc
+      _ = (s ^ (2 : ℕ) - x ^ (2 : ℕ)) / s ^ (3 : ℕ) := by
+        field_simp [hs]
+      _ = _ := by rw [hsq, add_sub_cancel_right, one_div, inv_pow]
+  rw [hcoeff] at hdiv
+  exact hdiv
+
+/-- The derivative of `t ↦ t / √(1 + t²)` is `1 / (√(1 + t²))^3`. -/
+theorem deriv_divSqrtOneAddSq (t : ℝ) :
+    deriv divSqrtOneAddSq t = 1 / (Real.sqrt (1 + t ^ (2 : ℕ)) ^ (3 : ℕ)) := by
+  simpa only [one_div, inv_pow] using (hasDerivAt_divSqrtOneAddSq t).deriv
+
+/-- The derivative of `t ↦ t / √(1 + t²)` is nonzero at every real point. -/
+theorem deriv_divSqrtOneAddSq_ne_zero (t : ℝ) :
+    deriv divSqrtOneAddSq t ≠ 0 := by
+  rw [deriv_divSqrtOneAddSq]
+  positivity
+
+end Real

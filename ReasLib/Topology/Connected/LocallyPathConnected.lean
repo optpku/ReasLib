@@ -44,4 +44,12 @@ theorem locallyPathConnectedSpace_iff_isTopologicalBasis_isOpen_isPathConnected 
   mpr h :=
     LocallyPathConnectedSpace.of_bases (fun x ↦ h.nhds_hasBasis) fun _ _ hs ↦ hs.1.2
 
+/-- A binary product of locally path-connected spaces is locally path connected. -/
+instance Prod.instLocallyPathConnectedSpace {Y : Type*} [TopologicalSpace Y]
+    [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y] :
+    LocallyPathConnectedSpace (X × Y) :=
+  LocallyPathConnectedSpace.of_bases
+    (fun x : X × Y ↦ (path_connected_basis x.1).prod_nhds (path_connected_basis x.2))
+    (fun _ _ h ↦ h.1.2.prod h.2.2)
+
 end

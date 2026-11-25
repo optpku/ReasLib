@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.Ring
@@ -152,3 +153,19 @@ theorem exists_continuousAt_iff_exists_norm_sub_le (T : X →ₗ[𝕜] Y) :
 end
 
 end LinearMap
+
+namespace ContinuousLinearMap
+
+/-- A continuous real-linear map into a real seminormed space attains its operator norm on the
+unit sphere of its finite-dimensional, nontrivial real normed domain. -/
+theorem exists_norm_eq_on_unitSphere {E : Type u} {F : Type v}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
+    [SeminormedAddCommGroup F] [NormedSpace ℝ F] (A : E →L[ℝ] F) :
+    ∃ h ∈ Metric.sphere (0 : E) 1, ‖A‖ = ‖A h‖ := by
+  have hcont : ContinuousOn (fun h : E ↦ ‖A h‖) (Metric.sphere (0 : E) 1) :=
+    A.continuous.norm.continuousOn
+  obtain ⟨h, hh, hsSup⟩ := (isCompact_sphere (0 : E) 1).exists_sSup_image_eq
+    (NormedSpace.sphere_nonempty.mpr zero_le_one) hcont
+  exact ⟨h, hh, A.sSup_sphere_eq_norm.symm.trans hsSup⟩
+
+end ContinuousLinearMap

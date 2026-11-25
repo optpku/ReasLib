@@ -63,3 +63,50 @@ public theorem isMinOn_univ_of_isMinOn_sublevel
   · have hlt : a < G z := lt_of_not_ge hz
     exact le_trans hy hlt.le
 
+/-- A minimizer of `f` that belongs to `C` realizes the infimum of `f '' C` in a
+complete infimum semilattice. -/
+public theorem IsMinOn.eq_sInf_image {β : Type w} [CompleteSemilatticeInf β]
+    {f : E → β} {C : Set E} {x : E} (hx : x ∈ C) (hmin : IsMinOn f C x) :
+    f x = sInf (f '' C) := by
+  have hglb : IsGLB (f '' C) (f x) := by
+    simpa only [Set.image] using IsMinOn.isGLB hx hmin
+  exact hglb.unique (isGLB_sInf (f '' C))
+
+/-- A function into a complete infimum semilattice has a minimizer in `C` exactly when
+some point of `C` realizes the infimum of `f '' C`. -/
+public theorem exists_isMinOn_iff_exists_eq_sInf_image {β : Type w} [CompleteSemilatticeInf β]
+    (f : E → β) (C : Set E) :
+    (∃ x ∈ C, IsMinOn f C x) ↔ ∃ x ∈ C, f x = sInf (f '' C) := by
+  constructor
+  · rintro ⟨x, hxC, hmin⟩
+    exact ⟨x, hxC, IsMinOn.eq_sInf_image hxC hmin⟩
+  · rintro ⟨x, hxC, hx⟩
+    refine ⟨x, hxC, ?_⟩
+    rw [isMinOn_iff]
+    intro y hyC
+    rw [hx]
+    exact sInf_le (Set.mem_image_of_mem f hyC)
+
+/-- A maximizer of `f` that belongs to `C` realizes the supremum of `f '' C` in a
+complete supremum semilattice. -/
+public theorem IsMaxOn.eq_sSup_image {β : Type w} [CompleteSemilatticeSup β]
+    {f : E → β} {C : Set E} {x : E} (hx : x ∈ C) (hmax : IsMaxOn f C x) :
+    f x = sSup (f '' C) := by
+  have hlub : IsLUB (f '' C) (f x) := by
+    simpa only [Set.image] using IsMaxOn.isLUB hx hmax
+  exact hlub.unique (isLUB_sSup (f '' C))
+
+/-- A function into a complete supremum semilattice has a maximizer in `C` exactly when
+some point of `C` realizes the supremum of `f '' C`. -/
+public theorem exists_isMaxOn_iff_exists_eq_sSup_image {β : Type w} [CompleteSemilatticeSup β]
+    (f : E → β) (C : Set E) :
+    (∃ x ∈ C, IsMaxOn f C x) ↔ ∃ x ∈ C, f x = sSup (f '' C) := by
+  constructor
+  · rintro ⟨x, hxC, hmax⟩
+    exact ⟨x, hxC, IsMaxOn.eq_sSup_image hxC hmax⟩
+  · rintro ⟨x, hxC, hx⟩
+    refine ⟨x, hxC, ?_⟩
+    rw [isMaxOn_iff]
+    intro y hyC
+    rw [hx]
+    exact le_sSup (Set.mem_image_of_mem f hyC)

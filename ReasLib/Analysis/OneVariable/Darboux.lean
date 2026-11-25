@@ -237,6 +237,11 @@ lemma IntervalPartition.sum_delta (P : IntervalPartition a b) :
   have h := sum_succ_sub_castSucc (g := P.points)
   simpa [IntervalPartition.delta, P.left_eq, P.right_eq, Fin.last] using h
 
+/-- The total mesh length of a partition of the unit interval is one. -/
+lemma IntervalPartition.sum_delta_unit (P : IntervalPartition 0 1) :
+    (∑ i : Fin P.n, P.delta i) = 1 := by
+  simpa using (IntervalPartition.sum_delta P)
+
 /-- The one-cell partition of the unit interval with points zero and one. -/
 def unitIntervalPartition : IntervalPartition 0 1 :=
   { n := 1

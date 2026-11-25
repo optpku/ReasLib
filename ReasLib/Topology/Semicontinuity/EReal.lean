@@ -13,6 +13,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Sequences
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Data.List.TFAE
+import ReasLib.Order.Minimizer
 
 universe u
 
@@ -29,6 +30,23 @@ public theorem upperSemicontinuousAt_iff_lowerSemicontinuousAt_neg
   · intro h y hy
     have hxy : -y < -f x := EReal.neg_lt_neg_iff.mpr hy
     exact (h (-y) hxy).mono fun _ hz ↦ EReal.neg_lt_neg_iff.mp hz
+
+/-- If a real-valued function `f` is lower semicontinuous at `x` and `u` tends to `x` along
+`F`, then `f x` is at most the extended-real liminf of `f ∘ u` along `F`. -/
+public theorem LowerSemicontinuousAt.leLiminfEReal_of_tendsto {α ι : Type*} [TopologicalSpace α]
+    {f : α → ℝ} {x : α} {u : ι → α} {F : Filter ι} (hf : LowerSemicontinuousAt f x)
+    (hu : Filter.Tendsto u F (nhds x)) :
+    (f x : EReal) ≤ Filter.liminf (fun i ↦ (f (u i) : EReal)) F := by
+  -- Reduce the liminf comparison to eventual lower bounds below `f x`.
+  rw [Filter.le_liminf_iff']
+  intro y hy
+  -- Choose a real threshold strictly between `y` and `f x`.
+  obtain ⟨z, hyz, hzfx⟩ := EReal.lt_iff_exists_real_btwn.1 hy
+  have hzfx' : z < f x := EReal.coe_lt_coe_iff.1 hzfx
+  have hzEventually : ∀ᶠ x' in nhds x, z < f x' := (lowerSemicontinuousAt_iff.1 hf) z hzfx'
+  -- Push the eventual lower bound forward along the convergent map `u`.
+  filter_upwards [hu hzEventually] with i hi
+  exact le_of_lt (hyz.trans (EReal.coe_lt_coe_iff.2 hi))
 
 variable {E : Type u} [TopologicalSpace E]
 
@@ -49,6 +67,27 @@ public theorem exists_isMinOn_on_compact (f : E → EReal) (C : Set E)
   obtain ⟨x, hxC, hxmin⟩ := h_lsc.exists_isMinOn ⟨y, hyC⟩ hC
   refine ⟨x, ⟨hxC, ?_⟩, hxmin⟩
   exact lt_of_le_of_lt (isMinOn_iff.mp hxmin y hyC) hy_dom
+
+/-- A lower semicontinuous extended-real-valued function on a Hausdorff space attains its
+minimum on any compact set `C` that contains a point where `f` is strictly below `⊤`. -/
+public theorem LowerSemicontinuous.ereal_exists_isMinOn_of_isCompact {X : Type u}
+    [TopologicalSpace X] [T2Space X] {f : X → EReal} {C : Set X}
+    (hf : LowerSemicontinuous f) (hC : IsCompact C)
+    (hdom : (C ∩ { x | f x < ⊤ }).Nonempty) :
+    ∃ x ∈ C, IsMinOn f C x := by
+  obtain ⟨x, hxC, _⟩ := hdom
+  exact (hf.lowerSemicontinuousOn C).exists_isMinOn ⟨x, hxC⟩ hC
+
+/-- If an extended-real-valued function `f` is lower semicontinuous on a Hausdorff space and
+a compact set `C` contains a point where `f` is strictly below `⊤`, some point of `C`
+realizes the infimum of `f '' C`. -/
+public theorem LowerSemicontinuous.ereal_exists_eq_sInf_image_of_isCompact {X : Type u}
+    [TopologicalSpace X] [T2Space X] {f : X → EReal} {C : Set X}
+    (hf : LowerSemicontinuous f) (hC : IsCompact C)
+    (hdom : (C ∩ { x | f x < ⊤ }).Nonempty) :
+    ∃ x ∈ C, f x = sInf (f '' C) := by
+  obtain ⟨x, hxC, hmin⟩ := hf.ereal_exists_isMinOn_of_isCompact hC hdom
+  exact ⟨x, hxC, _root_.IsMinOn.eq_sInf_image hxC hmin⟩
 
 /-- A lower semicontinuous extended-real-valued function that avoids bottom on a compact set
 has a real lower bound on that set. -/
@@ -287,6 +326,20 @@ theorem lowerSemicontinuous_iff_seq_le_liminf [SequentialSpace X] (f : X → ERe
     exact (hseq hu).trans hliminf_le
 
 end
+
+/-- The pointwise sum of two lower semicontinuous extended-real-valued functions on a
+topological space is lower semicontinuous. -/
+lemma LowerSemicontinuous.ereal_add {H : Type u} [TopologicalSpace H]
+    {g h : H → EReal} (hg : LowerSemicontinuous g)
+    (hh : LowerSemicontinuous h) :
+    LowerSemicontinuous (fun x ↦ g x + h x) := by
+  rw [lowerSemicontinuous_iff_le_liminf]
+  intro x
+  -- Compare the pointwise sum with the liminf of each summand separately.
+  calc
+    g x + h x ≤ Filter.liminf g (nhds x) + Filter.liminf h (nhds x) :=
+      add_le_add (hg.le_liminf x) (hh.le_liminf x)
+    _ ≤ Filter.liminf (fun y ↦ g y + h y) (nhds x) := EReal.le_liminf_add
 
 /-- A finite sum of extended-real-valued lower semicontinuous functions is lower semicontinuous. -/
 lemma lowerSemicontinuous_finset_sum_ereal

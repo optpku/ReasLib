@@ -1,8 +1,16 @@
 module
 
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Data.Rat.Cast.CharZero
+public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.MixedInteger
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Logic.Equiv.Set
+import Mathlib.Tactic.Ring
+import ReasLib.Optimization.Farkas
+import ReasLib.Set.FunctionLaws
 
 open scoped IntegerVectorNotation Matrix MixedIntegerNotation
 
@@ -147,5 +155,391 @@ theorem mem_rationalMixedIntegerLinearSet_iff
     (xy := xy)
 
 end Definition12FeasibleRegion
+
+section MixedPolyhedron
+
+/-- The flattened block matrix `[A G]` whose rows encode the mixed system
+`A *ᵥ x + G *ᵥ y ≤ b`. -/
+@[expose] def mixedConstraintMatrix
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ) :
+    Matrix (Fin m) (Fin (n + p)) ℝ :=
+  fun i ↦ Fin.addCases (A i) (G i)
+
+/-- Multiplying `mixedConstraintMatrix A G` against `Fin.append x y` recovers the mixed left-hand
+side `A *ᵥ x + G *ᵥ y`. -/
+theorem mixedConstraintMatrix_mulVec_append
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (x : Fin n → ℝ)
+    (y : Fin p → ℝ) :
+    mixedConstraintMatrix A G *ᵥ Fin.append x y = A *ᵥ x + G *ᵥ y := by
+  -- Split the block matrix-vector product along the appended coordinates.
+  ext i
+  simp [mixedConstraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add]
+
+/-- The mixed polyhedron cut out by the real block system `A *ᵥ x + G *ᵥ y ≤ b`, pulled back from
+the feasible region on `Fin (n + p) → ℝ` along `Fin.appendEquiv`. -/
+@[expose] def real_mixed_polyhedron
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    Set (MixedRealPoint n p) :=
+  (Fin.appendEquiv n p).symm '' primal_feasible_region (mixedConstraintMatrix A G) b
+
+/-- Membership in `real_mixed_polyhedron A G b` is exactly the inequality system
+`A *ᵥ x + G *ᵥ y ≤ b`. -/
+theorem mem_real_mixed_polyhedron_iff
+    {m n p : ℕ}
+    {A : Matrix (Fin m) (Fin n) ℝ}
+    {G : Matrix (Fin m) (Fin p) ℝ}
+    {b : Fin m → ℝ}
+    {xy : MixedRealPoint n p} :
+    xy ∈ real_mixed_polyhedron A G b ↔ A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b := by
+  rw [real_mixed_polyhedron, Set.mem_image_equiv, Equiv.symm_symm,
+    mem_primal_feasible_region_iff]
+  change mixedConstraintMatrix A G *ᵥ Fin.append xy.1 xy.2 ≤ b ↔
+    A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b
+  rw [mixedConstraintMatrix_mulVec_append]
+
+/-- A subset of the mixed space is a mixed polyhedron when its flattening along `Fin.appendEquiv`
+is a polyhedron given by finitely many linear inequalities. -/
+@[expose] def is_mixed_polyhedron
+    {n p : ℕ}
+    (P : Set (MixedRealPoint n p)) : Prop :=
+  is_polyhedron ((Fin.appendEquiv n p) '' P)
+
+/-- A mixed-coordinate set is a mixed polyhedron exactly when its flattened image is a polyhedron. -/
+theorem is_mixed_polyhedron_iff
+    {n p : ℕ}
+    {P : Set (MixedRealPoint n p)} :
+    is_mixed_polyhedron P ↔ is_polyhedron ((Fin.appendEquiv n p) '' P) := by
+  rfl
+
+/-- Flattening `real_mixed_polyhedron A G b` along `Fin.appendEquiv` recovers the flat polyhedron
+cut out by `mixedConstraintMatrix A G`. -/
+theorem image_real_mixed_polyhedron_eq_polyhedron_le_set
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    (Fin.appendEquiv n p) '' real_mixed_polyhedron A G b =
+      primal_feasible_region (mixedConstraintMatrix A G) b := by
+  exact (Fin.appendEquiv n p).image_symm_image _
+
+/-- Every explicit mixed-system presentation `real_mixed_polyhedron A G b` defines a mixed
+polyhedron whose flattened presentation uses the block matrix `mixedConstraintMatrix A G`. -/
+theorem is_mixed_polyhedron_real_mixed_polyhedron
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    is_mixed_polyhedron (real_mixed_polyhedron A G b) := by
+  rw [is_mixed_polyhedron_iff, is_polyhedron_iff]
+  refine ⟨m, mixedConstraintMatrix A G, b, ?_⟩
+  exact image_real_mixed_polyhedron_eq_polyhedron_le_set A G b
+
+variable {n p : ℕ}
+
+/-- A set `P'` is a linear relaxation of `S` if it contains `S` and is a real mixed polyhedron
+of the form `real_mixed_polyhedron A G b` for a finite block system. -/
+structure IsLinearRelaxation
+    (S : Set (MixedRealPoint n p))
+    (P' : Set (MixedRealPoint n p)) : Prop where
+  presentation :
+    ∃ m : ℕ,
+      ∃ A : Matrix (Fin m) (Fin n) ℝ,
+        ∃ G : Matrix (Fin m) (Fin p) ℝ,
+          ∃ b : Fin m → ℝ, P' = real_mixed_polyhedron A G b
+  subset : S ⊆ P'
+
+/-- Construct `IsLinearRelaxation S P'` from an explicit mixed-system presentation of `P'` and the
+containment `S ⊆ P'`. -/
+@[expose]
+def IsLinearRelaxation.ofPresentation
+    (S : Set (MixedRealPoint n p))
+    (P' : Set (MixedRealPoint n p))
+    (m : ℕ)
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ)
+    (hP' : P' = real_mixed_polyhedron A G b)
+    (hSP' : S ⊆ P') :
+    IsLinearRelaxation S P' :=
+  { presentation := ⟨m, A, G, b, hP'⟩
+    subset := hSP' }
+
+namespace IsLinearRelaxation
+
+/-- Every linear relaxation is, in particular, a mixed polyhedron. -/
+theorem isMixedPolyhedron
+    (S : Set (MixedRealPoint n p))
+    (P' : Set (MixedRealPoint n p))
+    (hP' : IsLinearRelaxation S P') :
+    is_mixed_polyhedron P' := by
+  rcases hP'.presentation with ⟨m, A, G, b, rfl⟩
+  exact is_mixed_polyhedron_real_mixed_polyhedron A G b
+
+private def nonnegativeIntegerBlock
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) :
+    Matrix (Fin (m + (n + p))) (Fin n) ℝ :=
+  fun row col ↦
+    Fin.addCases
+      (fun i ↦ A i col)
+      (Fin.addCases (fun j ↦ if col = j then -1 else 0) (fun _ ↦ 0))
+      row
+
+private def nonnegativeContinuousBlock
+    {m n p : ℕ}
+    (G : Matrix (Fin m) (Fin p) ℝ) :
+    Matrix (Fin (m + (n + p))) (Fin p) ℝ :=
+  fun row col ↦
+    Fin.addCases
+      (fun i ↦ G i col)
+      (Fin.addCases (fun _ ↦ 0) (fun j ↦ if col = j then -1 else 0))
+      row
+
+private def nonnegativeRhs
+    {m n p : ℕ}
+    (b : Fin m → ℝ) :
+    Fin (m + (n + p)) → ℝ :=
+  Fin.addCases b (fun _ ↦ 0)
+
+private theorem nonnegativeConstraints_le_iff
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ)
+    (xy : MixedRealPoint n p) :
+    nonnegativeIntegerBlock A *ᵥ xy.1 + nonnegativeContinuousBlock G *ᵥ xy.2 ≤
+        nonnegativeRhs b ↔
+      A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b ∧ 0 ≤ xy.1 ∧ 0 ≤ xy.2 := by
+  constructor
+  · intro hxy
+    refine ⟨?_, ?_, ?_⟩
+    · intro i
+      have hrow := hxy (Fin.castAdd (n + p) i)
+      simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+        Matrix.mulVec, dotProduct] using hrow
+    · intro j
+      have hrow := hxy (Fin.natAdd m (Fin.castAdd p j))
+      exact neg_nonpos.mp (by
+        simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+          Matrix.mulVec, dotProduct] using hrow)
+    · intro j
+      have hrow := hxy (Fin.natAdd m (Fin.natAdd n j))
+      exact neg_nonpos.mp (by
+        simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+          Matrix.mulVec, dotProduct] using hrow)
+  · rintro ⟨hineq, hx_nonneg, hy_nonneg⟩
+    intro row
+    refine Fin.addCases ?_ ?_ row
+    · intro i
+      simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+        Matrix.mulVec, dotProduct] using hineq i
+    · refine Fin.addCases ?_ ?_
+      · intro j
+        simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+          Matrix.mulVec, dotProduct] using neg_nonpos.mpr (hx_nonneg j)
+      · intro j
+        simpa [nonnegativeIntegerBlock, nonnegativeContinuousBlock, nonnegativeRhs,
+          Matrix.mulVec, dotProduct] using neg_nonpos.mpr (hy_nonneg j)
+
+private theorem lpFeasibleSet_eq_augmentedPolyhedron
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    lp_relaxation_feasible_set A G b =
+      real_mixed_polyhedron
+        (nonnegativeIntegerBlock A)
+        (nonnegativeContinuousBlock G)
+        (nonnegativeRhs b) := by
+  ext xy
+  rw [mem_lp_relaxation_feasible_set_iff, mem_real_mixed_polyhedron_iff,
+    nonnegativeConstraints_le_iff]
+
+/-- For arbitrary real coefficient data `A`, `G`, and `b`, the natural LP feasible region
+is a linear relaxation of the mixed-integer feasible region. Appending the nonnegativity
+constraints on both coordinate blocks gives a finite mixed-polyhedron presentation. -/
+theorem lpRelaxation
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    IsLinearRelaxation (milp_feasible_set A G b) (lp_relaxation_feasible_set A G b) := by
+  exact
+    IsLinearRelaxation.ofPresentation
+      (milp_feasible_set A G b)
+      (lp_relaxation_feasible_set A G b)
+      (m + (n + p))
+      (nonnegativeIntegerBlock A)
+      (nonnegativeContinuousBlock G)
+      (nonnegativeRhs b)
+      (lpFeasibleSet_eq_augmentedPolyhedron A G b)
+      (milp_feasible_set_subset_lp_relaxation_feasible_set A G b)
+
+end IsLinearRelaxation
+
+/-- Unfolding equation for `IsLinearRelaxation`, exposing the mixed-system presentation and the
+containment `S ⊆ P'`. -/
+theorem isLinearRelaxation_iff
+    (S : Set (MixedRealPoint n p))
+    (P' : Set (MixedRealPoint n p)) :
+    IsLinearRelaxation S P' ↔
+      ∃ m : ℕ,
+        ∃ A : Matrix (Fin m) (Fin n) ℝ,
+          ∃ G : Matrix (Fin m) (Fin p) ℝ,
+            ∃ b : Fin m → ℝ, P' = real_mixed_polyhedron A G b ∧ S ⊆ P' := by
+  constructor
+  · intro hP'
+    rcases hP'.presentation with ⟨m, A, G, b, hPresentation⟩
+    exact ⟨m, A, G, b, hPresentation, hP'.subset⟩
+  · rintro ⟨m, A, G, b, hPresentation, hSubset⟩
+    exact IsLinearRelaxation.ofPresentation S P' m A G b hPresentation hSubset
+
+end MixedPolyhedron
+
+section
+
+variable {m n : ℕ}
+
+/-- The nonnegative polyhedron defined by the matrix inequalities `A x ≥ b`. -/
+@[expose] def nonnegativePolyhedron
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ) : Set (Fin n → ℝ) :=
+  {x | b ≤ A *ᵥ x ∧ 0 ≤ x}
+
+/-- Membership in `nonnegativePolyhedron A b` is exactly the conjunction of the inequalities
+`A x ≥ b` and coordinatewise nonnegativity. -/
+theorem mem_nonnegativePolyhedron_iff
+    {A : Matrix (Fin m) (Fin n) ℝ}
+    {b : Fin m → ℝ}
+    {x : Fin n → ℝ} :
+    x ∈ nonnegativePolyhedron A b ↔ b ≤ A *ᵥ x ∧ 0 ≤ x :=
+  Iff.rfl
+
+/-- `nonnegativePolyhedron A b` is convex because both the matrix
+system `b ≤ A *ᵥ x` and the coordinatewise nonnegativity constraints are preserved by convex
+combinations. -/
+lemma convex_nonnegativePolyhedron
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ) :
+    Convex ℝ (nonnegativePolyhedron A b) := by
+  intro x hx y hy a c ha hc hac
+  rw [mem_nonnegativePolyhedron_iff] at hx hy ⊢
+  refine ⟨?_, ?_⟩
+  · -- Combine the row inequalities linearly and use `a + c = 1`.
+    intro i
+    have hx_i : b i ≤ (A *ᵥ x) i := hx.1 i
+    have hy_i : b i ≤ (A *ᵥ y) i := hy.1 i
+    calc
+      b i = a * b i + c * b i := by rw [← add_mul, hac, one_mul]
+      _ ≤ a * (A *ᵥ x) i + c * (A *ᵥ y) i := by
+        exact add_le_add (mul_le_mul_of_nonneg_left hx_i ha) (mul_le_mul_of_nonneg_left hy_i hc)
+      _ = (A *ᵥ (a • x + c • y)) i := by
+        rw [Matrix.mulVec, dotProduct, Matrix.mulVec, dotProduct, Matrix.mulVec, dotProduct]
+        calc
+          a * ∑ j, A i j * x j + c * ∑ j, A i j * y j
+              = ∑ j, (a * (A i j * x j) + c * (A i j * y j)) := by
+                  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+          _ = ∑ j, A i j * (a • x + c • y) j := by
+                refine Finset.sum_congr rfl ?_
+                intro j hj
+                simp [Pi.smul_apply]
+                ring
+  · -- Coordinatewise nonnegativity is preserved termwise.
+    intro j
+    exact add_nonneg (mul_nonneg ha (hx.2 j)) (mul_nonneg hc (hy.2 j))
+
+end
+
+/-- The first-coordinate projection of the polyhedron
+`{(x, z) | A *ᵥ x + B *ᵥ z = b ∧ z ≥ 0}` is the set of `x` satisfying
+`u ⬝ᵥ (A *ᵥ x) ≤ u ⬝ᵥ b` for every multiplier `u` with `u ᵥ* B ≥ 0`. -/
+theorem polyhedron_x_projection_image_eq_forall_nonneg_multipliers
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (B : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    Prod.fst '' {xz : (Fin n → ℝ) × (Fin p → ℝ) |
+      A *ᵥ xz.1 + B *ᵥ xz.2 = b ∧ 0 ≤ xz.2} =
+      {x : Fin n → ℝ | ∀ u : Fin m → ℝ, 0 ≤ u ᵥ* B → u ⬝ᵥ (A *ᵥ x) ≤ u ⬝ᵥ b} := by
+  ext x
+  rw [mem_image_fst_iff]
+  change (∃ z : Fin p → ℝ, A *ᵥ x + B *ᵥ z = b ∧ 0 ≤ z) ↔
+    ∀ u : Fin m → ℝ, 0 ≤ u ᵥ* B → u ⬝ᵥ (A *ᵥ x) ≤ u ⬝ᵥ b
+  -- Apply the Farkas alternative to the negated residual system
+  -- `(-B) *ᵥ z = -(b - A *ᵥ x)` with `z ≥ 0`.
+  have h_residual_feasible :
+      (∃ z : Fin p → ℝ, B *ᵥ z = b - A *ᵥ x ∧ 0 ≤ z) ↔
+        ∀ u : Fin m → ℝ, 0 ≤ u ᵥ* B → 0 ≤ u ⬝ᵥ (b - A *ᵥ x) := by
+    have h_farkas :=
+      feasible_nonnegative_linear_system_iff_nonpositive_row_multipliers
+        (-B) (-(b - A *ᵥ x))
+    have h_left :
+        (∃ z : Fin p → ℝ, (-B) *ᵥ z = -(b - A *ᵥ x) ∧ 0 ≤ z) ↔
+          (∃ z : Fin p → ℝ, B *ᵥ z = b - A *ᵥ x ∧ 0 ≤ z) := by
+      constructor
+      · rintro ⟨z, hz, hz_nonneg⟩
+        refine ⟨z, ?_, hz_nonneg⟩
+        have hz' : -((-B) *ᵥ z) = b - A *ᵥ x := by
+          simpa using congrArg Neg.neg hz
+        simpa [Matrix.neg_mulVec] using hz'
+      · rintro ⟨z, hz, hz_nonneg⟩
+        refine ⟨z, ?_, hz_nonneg⟩
+        have hz' : -(B *ᵥ z) = -(b - A *ᵥ x) := by
+          simpa using congrArg Neg.neg hz
+        simpa [Matrix.neg_mulVec] using hz'
+    have h_right :
+        (∀ u : Fin m → ℝ, u ᵥ* (-B) ≤ 0 → u ⬝ᵥ (-(b - A *ᵥ x)) ≤ 0) ↔
+          ∀ u : Fin m → ℝ, 0 ≤ u ᵥ* B → 0 ≤ u ⬝ᵥ (b - A *ᵥ x) := by
+      constructor
+      · intro h u hu_nonneg
+        have hu_neg : u ᵥ* (-B) ≤ 0 := by
+          have hu' : -(u ᵥ* B) ≤ 0 := neg_nonpos.mpr hu_nonneg
+          simpa [Matrix.vecMul_neg] using hu'
+        have hu_eval : u ⬝ᵥ (-(b - A *ᵥ x)) ≤ 0 := h u hu_neg
+        have hu_eval' : -(u ⬝ᵥ (b - A *ᵥ x)) ≤ 0 := by
+          simpa [dotProduct_neg] using hu_eval
+        simpa using (neg_nonneg.mpr hu_eval')
+      · intro h u hu_nonpos
+        have hu_nonneg : 0 ≤ u ᵥ* B := by
+          have hu' : -(u ᵥ* B) ≤ 0 := by
+            simpa [Matrix.vecMul_neg] using hu_nonpos
+          simpa using (neg_nonneg.mpr hu')
+        have hu_eval : 0 ≤ u ⬝ᵥ (b - A *ᵥ x) := h u hu_nonneg
+        have hu_eval' : -(u ⬝ᵥ (b - A *ᵥ x)) ≤ 0 := neg_nonpos.mpr hu_eval
+        simpa [dotProduct_neg] using hu_eval'
+    exact h_left.symm.trans (h_farkas.trans h_right)
+  constructor
+  · intro hx
+    rcases hx with ⟨z, hz_eq, hz_nonneg⟩
+    -- Rewrite the original feasibility equation into the residual form
+    -- needed by `h_residual_feasible`.
+    have hz_residual : ∃ z : Fin p → ℝ, B *ᵥ z = b - A *ᵥ x ∧ 0 ≤ z := by
+      refine ⟨z, ?_, hz_nonneg⟩
+      exact eq_sub_iff_add_eq.mpr <| by
+        simpa [add_comm, add_left_comm, add_assoc] using hz_eq
+    -- Apply the specialized Farkas alternative, then rewrite the residual inequality back.
+    intro u hu_nonneg
+    have hu_residual : 0 ≤ u ⬝ᵥ (b - A *ᵥ x) := h_residual_feasible.mp hz_residual u hu_nonneg
+    simpa [dotProduct_sub, sub_nonneg] using hu_residual
+  · intro hx
+    -- Translate the target family of valid inequalities into nonnegativity on the residual.
+    have hx_residual :
+        ∀ u : Fin m → ℝ, 0 ≤ u ᵥ* B → 0 ≤ u ⬝ᵥ (b - A *ᵥ x) := by
+      intro u hu_nonneg
+      have hu_eval : u ⬝ᵥ (A *ᵥ x) ≤ u ⬝ᵥ b := hx u hu_nonneg
+      simpa [dotProduct_sub, sub_nonneg] using hu_eval
+    obtain ⟨z, hz_residual_eq, hz_nonneg⟩ := h_residual_feasible.mpr hx_residual
+    -- Convert residual feasibility back to the original equality-constrained projection form.
+    refine ⟨z, ?_, hz_nonneg⟩
+    have hz_eq : B *ᵥ z + A *ᵥ x = b := (eq_sub_iff_add_eq).mp hz_residual_eq
+    simpa [add_comm, add_left_comm, add_assoc] using hz_eq
 
 end

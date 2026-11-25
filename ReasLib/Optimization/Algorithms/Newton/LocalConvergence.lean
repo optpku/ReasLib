@@ -1,0 +1,474 @@
+module
+
+public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
+public import ReasLib.Optimization.Algorithms.Newton.System
+public import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+public section
+
+noncomputable section
+
+universe u
+
+open scoped Gradient InnerProduct
+open NewtonSystem (AdmissiblePoint)
+
+namespace Newton
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-- The local convergence radius `2 μ / (3 M)` for Newton iteration, with positivity of `M`
+encoded in `M : NNRealˣ`. -/
+@[expose] def localRadius (μ : ℝ) (M : NNRealˣ) : ℝ :=
+  2 * μ / (3 * (M : ℝ))
+
+/-- Expanding `localRadius μ M` gives the formula `2 μ / (3 M)`. -/
+theorem localRadius_def (μ : ℝ) (M : NNRealˣ) :
+    localRadius μ M = 2 * μ / (3 * (M : ℝ)) :=
+  rfl
+
+section
+
+variable {μ : ℝ} {M : NNRealˣ} {f : E → ℝ} {xStar x0 : E}
+
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+/-- Inside the local Newton ball, the scaled error term is bounded by
+`2 μ / 3`. -/
+private theorem local_scaled_error_le
+    {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    (M : ℝ) * ‖x - xStar‖ ≤ 2 * μ / 3 := by
+  have hM_pos : 0 < (M : ℝ) := by
+    have hnonneg : 0 ≤ (M : ℝ) := by
+      positivity
+    have hne : (M : ℝ) ≠ 0 := by
+      exact_mod_cast M.ne_zero
+    exact lt_of_le_of_ne hnonneg (Ne.symm hne)
+  have hscaled := mul_le_mul_of_nonneg_left hx hM_pos.le
+  dsimp [localRadius] at hscaled
+  have hthreeM_ne : (3 : ℝ) * (M : ℝ) ≠ 0 := by
+    positivity
+  field_simp [hthreeM_ne] at hscaled
+  linarith
+
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+/-- The spectral margin `μ - M ‖x - x*‖` stays above `μ / 3` inside
+`B(x*, 2 μ / (3 M))`. -/
+private theorem local_margin_lower
+    {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    μ / 3 ≤ μ - (M : ℝ) * ‖x - xStar‖ := by
+  -- Convert the ball constraint into the textbook `M ‖x - x*‖ ≤ 2 μ / 3` bound.
+  have hscaled := local_scaled_error_le (μ := μ) (M := M) (xStar := xStar) hx
+  linarith
+
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+/-- The spectral margin in the denominator of the Newton estimate is
+strictly positive on the local Newton ball. -/
+private theorem local_margin_pos
+    (hμ : 0 < μ) {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    0 < μ - (M : ℝ) * ‖x - xStar‖ := by
+  -- The explicit lower bound `μ / 3` gives the positivity needed for invertibility estimates.
+  have hmargin : μ / 3 ≤ μ - (M : ℝ) * ‖x - xStar‖ :=
+    local_margin_lower (μ := μ) (M := M) (xStar := xStar) hx
+  have hthird_pos : 0 < μ / 3 := by
+    positivity
+  exact lt_of_lt_of_le hthird_pos hmargin
+
+/-- The Hessian at any point `x` inherits the lower Loewner bound `μ - M ‖x - x*‖`. -/
+private theorem hessian_shift_isPositive
+    (hf : f ∈ C22[M])
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    {x : E} :
+    (hessian f x - (μ - (M : ℝ) * ‖x - xStar‖) • (1 : E →L[ℝ] E)).IsPositive := by
+  let s : ℝ := (M : ℝ) * ‖x - xStar‖
+  have hHstar' : (hessian f xStar - μ • (1 : E →L[ℝ] E)).IsPositive := by
+    simpa [hessian_def] using hHstar
+  have hloewner : hessian f xStar - s • (1 : E →L[ℝ] E) ≤ hessian f x := by
+    -- The Hessian-Lipschitz comparison transports the lower bound from `xStar` to `x`.
+    simpa [s] using
+      (HasLipschitzContinuousHessian.loewner_bounds (M := (M : NNReal)) hf xStar x).1
+  rw [ContinuousLinearMap.le_def] at hloewner
+  have hsum :
+      (hessian f x - (μ - s) • (1 : E →L[ℝ] E)) =
+        (hessian f x - (hessian f xStar - s • (1 : E →L[ℝ] E))) +
+          (hessian f xStar - μ • (1 : E →L[ℝ] E)) := by
+    ext u
+    rw [sub_smul]
+    abel_nf
+  -- Split the shifted Hessian into the transported comparison term and the base-point positivity.
+  rw [hsum]
+  exact hloewner.add hHstar'
+
+/-- If the Hessian is `M`-Lipschitz and dominates `μ I` at the center for `μ > 0`,
+then it is nonsingular throughout the closed ball of radius `2 μ / (3 M)`. -/
+theorem hessian_det_ne_zero_of_mem_localBall
+    (hμ : 0 < μ) (hf : f ∈ C22[M])
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    (fderiv ℝ (∇ f) x).det ≠ 0 := by
+  let c : ℝ := μ - (M : ℝ) * ‖x - xStar‖
+  have hc_pos : 0 < c :=
+    local_margin_pos (μ := μ) (M := M) (xStar := xStar) hμ hx
+  have hshift_pos :
+      (hessian f x - c • (1 : E →L[ℝ] E)).IsPositive := by
+    simpa [c] using
+      hessian_shift_isPositive
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hf hHstar
+  rw [ne_eq, LinearMap.det_eq_zero_iff_ker_ne_bot]
+  intro hker
+  obtain ⟨u, hu_mem, hu_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
+  have hu_zero : hessian f x u = 0 := by
+    rw [hessian_def]
+    exact hu_mem
+  have hquad_nonneg : c * ‖u‖ ^ (2 : ℕ) ≤ 0 := by
+    -- A nonzero kernel vector would force the positive quadratic form to become strictly negative.
+    simpa [c, hu_zero, inner_smul_left, inner_self_eq_norm_sq_to_K] using
+      hshift_pos.inner_nonneg_left u
+  have hnorm_pos : 0 < ‖u‖ ^ (2 : ℕ) := by
+    positivity
+  have hprod_pos : 0 < c * ‖u‖ ^ (2 : ℕ) := by
+    positivity
+  linarith
+
+/-- A point of the closed local Newton ball, bundled with the nonsingularity of its Hessian
+for the Newton system `∇ f = 0`. -/
+abbrev localPoint
+    (hμ : 0 < μ) (hf : f ∈ C22[M])
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    AdmissiblePoint (∇ f) :=
+  ⟨x, hessian_det_ne_zero_of_mem_localBall hμ hf hHstar hx⟩
+
+/-- The inverse Hessian on the local Newton ball is controlled by the
+reciprocal spectral margin `1 / (μ - M ‖x - x*‖)`. -/
+private theorem inverse_hessian_apply_le_of_mem_localBall
+    (hμ : 0 < μ) (hf : f ∈ C22[M])
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    {x : E} (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    let A := fderiv ℝ (∇ f) x
+    let Ainv :=
+      ((A.toContinuousLinearEquivOfDetNeZero
+        (hessian_det_ne_zero_of_mem_localBall hμ hf hHstar hx)).symm :
+          E →L[ℝ] E)
+    ∀ v : E, ‖Ainv v‖ ≤ (1 / (μ - (M : ℝ) * ‖x - xStar‖)) * ‖v‖ := by
+  let c : ℝ := μ - (M : ℝ) * ‖x - xStar‖
+  let A : E →L[ℝ] E := fderiv ℝ (∇ f) x
+  let hA : A.det ≠ 0 := by
+    simpa [A, hessian_def] using
+      hessian_det_ne_zero_of_mem_localBall
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hμ hf hHstar hx
+  let Ainv : E →L[ℝ] E := ((A.toContinuousLinearEquivOfDetNeZero hA).symm : E →L[ℝ] E)
+  have hc_pos : 0 < c :=
+    local_margin_pos (μ := μ) (M := M) (xStar := xStar) hμ hx
+  have hshift_pos : (A - c • (1 : E →L[ℝ] E)).IsPositive := by
+    simpa [A, c, hessian_def] using
+      hessian_shift_isPositive
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hf hHstar
+  have hlower (u : E) : c * ‖u‖ ≤ ‖A u‖ := by
+    by_cases hu : u = 0
+    · simp [hu]
+    · have hquad_nonneg : 0 ≤ inner ℝ ((A - c • (1 : E →L[ℝ] E)) u) u :=
+        hshift_pos.inner_nonneg_left u
+      have hquad_le : c * ‖u‖ ^ (2 : ℕ) ≤ inner ℝ (A u) u := by
+        have hrewrite :
+            inner ℝ ((A - c • (1 : E →L[ℝ] E)) u) u =
+              inner ℝ (A u) u - c * ‖u‖ ^ (2 : ℕ) := by
+          simp [inner_sub_left, inner_smul_left, inner_self_eq_norm_sq_to_K]
+        rw [hrewrite] at hquad_nonneg
+        linarith
+      have hcs : c * ‖u‖ ^ (2 : ℕ) ≤ ‖A u‖ * ‖u‖ := by
+        have hinner_le : inner ℝ (A u) u ≤ ‖A u‖ * ‖u‖ := by
+          exact le_trans (le_abs_self _) <| by
+            simpa [real_inner_comm] using abs_real_inner_le_norm (A u) u
+        calc
+          c * ‖u‖ ^ (2 : ℕ) ≤ inner ℝ (A u) u := hquad_le
+          _ ≤ ‖A u‖ * ‖u‖ := hinner_le
+      have hu_norm_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu
+      have hcs' : c * ‖u‖ * ‖u‖ ≤ ‖A u‖ * ‖u‖ := by
+        simpa [pow_two, mul_assoc] using hcs
+      exact (mul_le_mul_iff_of_pos_right hu_norm_pos).mp hcs'
+  dsimp
+  intro v
+  by_cases hv : v = 0
+  · simp [hv]
+  · have hmain := hlower (Ainv v)
+    have happly : A (Ainv v) = v := by
+      exact ContinuousLinearEquiv.apply_symm_apply (A.toContinuousLinearEquivOfDetNeZero hA) v
+    rw [happly] at hmain
+    have hdiv : ‖Ainv v‖ ≤ ‖v‖ / c := by
+      refine (le_div_iff₀ hc_pos).2 ?_
+      simpa [mul_comm, mul_left_comm, mul_assoc] using hmain
+    change ‖Ainv v‖ ≤ (1 / c) * ‖v‖
+    rw [one_div, mul_comm, ← div_eq_mul_inv]
+    exact hdiv
+
+/-- A single Newton step from a point in the local Newton ball stays in that ball and satisfies
+the quadratic error bound with denominator `2 (μ - M ‖x - xStar‖)`. -/
+theorem localStep_mem_ball_and_quadratic_error_bound
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    {x : E}
+    (hx : ‖x - xStar‖ ≤ localRadius μ M) :
+    ‖NewtonSystem.step (∇ f) (localPoint hμ hf hHstar hx) - xStar‖ ≤
+        localRadius μ M ∧
+      ‖NewtonSystem.step (∇ f) (localPoint hμ hf hHstar hx) - xStar‖ ≤
+        ((M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ)) /
+          (2 * (μ - (M : ℝ) * ‖x - xStar‖)) := by
+  let e : E := x - xStar
+  let A : E →L[ℝ] E := fderiv ℝ (∇ f) x
+  let hA : A.det ≠ 0 := by
+    simpa [A, hessian_def] using
+      hessian_det_ne_zero_of_mem_localBall
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hμ hf hHstar hx
+  let Ainv : E →L[ℝ] E := ((A.toContinuousLinearEquivOfDetNeZero hA).symm : E →L[ℝ] E)
+  let stepPoint : AdmissiblePoint (∇ f) := localPoint hμ hf hHstar hx
+  have hstep_eq :
+      NewtonSystem.step (∇ f) stepPoint - xStar = Ainv (A e - ∇ f x) := by
+    -- Rewrite the Newton correction as inverse Hessian applied to the gradient Taylor remainder.
+    calc
+      NewtonSystem.step (∇ f) stepPoint - xStar
+          = (x - Ainv (∇ f x)) - xStar := by
+              simp [NewtonSystem.step_def, stepPoint, A, Ainv]
+      _ = e - Ainv (∇ f x) := by
+            simp [e, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      _ = Ainv (A e) - Ainv (∇ f x) := by
+            rw [show Ainv (A e) = e by
+              exact ContinuousLinearEquiv.symm_apply_apply
+                (A.toContinuousLinearEquivOfDetNeZero hA) e]
+      _ = Ainv (A e - ∇ f x) := by
+            simp
+  have hremainder_raw : ‖A e - ∇ f x‖ ≤ ((M : ℝ) / 2) * ‖xStar - x‖ ^ (2 : ℕ) := by
+    -- Evaluate the gradient remainder from the current point to the stationary point.
+    simpa [A, e, hessian_def, hgrad, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+      (HasLipschitzContinuousHessian.gradient_remainder_le (M := (M : NNReal)) hf x xStar)
+  have hremainder : ‖A e - ∇ f x‖ ≤ ((M : ℝ) / 2) * ‖e‖ ^ (2 : ℕ) := by
+    calc
+      ‖A e - ∇ f x‖ ≤ ((M : ℝ) / 2) * ‖xStar - x‖ ^ (2 : ℕ) := hremainder_raw
+      _ = ((M : ℝ) / 2) * ‖e‖ ^ (2 : ℕ) := by
+            rw [norm_sub_rev]
+  have hAinv : ∀ v : E, ‖Ainv v‖ ≤ (1 / (μ - (M : ℝ) * ‖x - xStar‖)) * ‖v‖ := by
+    simpa [A, Ainv] using
+      inverse_hessian_apply_le_of_mem_localBall
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hμ hf hHstar hx
+  have hmargin_pos : 0 < μ - (M : ℝ) * ‖x - xStar‖ :=
+    local_margin_pos (μ := μ) (M := M) (xStar := xStar) hμ hx
+  have hquad :
+      ‖NewtonSystem.step (∇ f) stepPoint - xStar‖ ≤
+        ((M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ)) /
+          (2 * (μ - (M : ℝ) * ‖x - xStar‖)) := by
+    rw [hstep_eq]
+    calc
+      ‖Ainv (A e - ∇ f x)‖
+          ≤ (1 / (μ - (M : ℝ) * ‖x - xStar‖)) * ‖A e - ∇ f x‖ :=
+            hAinv _
+      _ ≤ (1 / (μ - (M : ℝ) * ‖x - xStar‖)) * (((M : ℝ) / 2) * ‖e‖ ^ (2 : ℕ)) := by
+            gcongr
+      _ = ((M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ)) /
+            (2 * (μ - (M : ℝ) * ‖x - xStar‖)) := by
+            field_simp [hmargin_pos.ne']
+            ring
+  have hradius_sq :
+      (M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ) ≤
+        (M : ℝ) * (localRadius μ M) ^ (2 : ℕ) := by
+    gcongr
+  have hmargin_lower : μ / 3 ≤ μ - (M : ℝ) * ‖x - xStar‖ :=
+    local_margin_lower (μ := μ) (M := M) (xStar := xStar) hx
+  have hball : ‖NewtonSystem.step (∇ f) stepPoint - xStar‖ ≤ localRadius μ M := by
+    calc
+      ‖NewtonSystem.step (∇ f) stepPoint - xStar‖
+          ≤ ((M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ)) /
+              (2 * (μ - (M : ℝ) * ‖x - xStar‖)) := hquad
+      _ ≤ ((M : ℝ) * (localRadius μ M) ^ (2 : ℕ)) /
+            (2 * (μ / 3)) := by
+            have hden_comp : 2 * (μ / 3) ≤ 2 * (μ - (M : ℝ) * ‖x - xStar‖) := by
+              gcongr
+            refine (div_le_div_iff₀ ?_ ?_).2 ?_
+            · positivity
+            · positivity
+            calc
+              ((M : ℝ) * ‖x - xStar‖ ^ (2 : ℕ)) * (2 * (μ / 3))
+                  ≤ ((M : ℝ) * (localRadius μ M) ^ (2 : ℕ)) * (2 * (μ / 3)) := by
+                    gcongr
+              _ ≤ ((M : ℝ) * (localRadius μ M) ^ (2 : ℕ)) *
+                    (2 * (μ - (M : ℝ) * ‖x - xStar‖)) := by
+                      gcongr
+      _ = localRadius μ M := by
+            have hM_pos : (0 : ℝ) < (M : ℝ) := by
+              have hnonneg : 0 ≤ (M : ℝ) := by
+                positivity
+              have hne : (M : ℝ) ≠ 0 := by
+                exact_mod_cast M.ne_zero
+              exact lt_of_le_of_ne hnonneg (Ne.symm hne)
+            rw [localRadius_def]
+            field_simp [hM_pos.ne']
+  exact ⟨hball, hquad⟩
+
+private abbrev LocalState (μ : ℝ) (M : NNRealˣ) (xStar : E) :=
+  {x : E // ‖x - xStar‖ ≤ localRadius μ M}
+
+private def localStateStep
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive) :
+    LocalState μ M xStar → LocalState μ M xStar :=
+  fun x ↦
+    let hstep :=
+      localStep_mem_ball_and_quadratic_error_bound
+        hμ hf hgrad hHstar x.property
+    ⟨NewtonSystem.step (∇ f) (localPoint hμ hf hHstar x.property), hstep.1⟩
+
+private def localStateOrbit
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    ℕ → LocalState μ M xStar :=
+  fun k ↦
+    ((localStateStep hμ hf hgrad hHstar)^[k]
+      ⟨x0, hx0⟩)
+
+/-- The recursive state orbit advances by one application of the local
+Newton state step. -/
+private theorem localStateOrbit_succ
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) (k : ℕ) :
+    localStateOrbit hμ hf hgrad hHstar hx0 (k + 1) =
+      localStateStep hμ hf hgrad hHstar
+        (localStateOrbit hμ hf hgrad hHstar hx0 k) := by
+  -- This is just the canonical `Function.iterate` successor rule.
+  exact Function.iterate_succ_apply' _ k _
+
+/-- The local Newton method starts from the prescribed
+initial point `x0`. -/
+private theorem localMethod_x_zero
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    ((localPoint hμ hf hHstar
+      (localStateOrbit hμ hf hgrad hHstar hx0 0).property :
+        AdmissiblePoint (∇ f)) : E) = x0 := by
+  rfl
+
+/-- The local Newton method satisfies the Newton update
+at each successor step. -/
+private theorem localMethod_step_eq
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) (k : ℕ) :
+    ((localPoint hμ hf hHstar
+      (localStateOrbit hμ hf hgrad hHstar hx0 (k + 1)).property :
+        AdmissiblePoint (∇ f)) : E) =
+      NewtonSystem.step (∇ f)
+        (localPoint hμ hf hHstar
+          (localStateOrbit hμ hf hgrad hHstar hx0 k).property) := by
+  -- Expand one state-orbit step and read off the first coordinate of the resulting subtype.
+  rw [localStateOrbit_succ hμ hf hgrad hHstar hx0 k]
+  rfl
+
+/-- The Newton method for `∇ f = 0` obtained by iterating the Newton step on the invariant
+closed ball about the stationary point `xStar`, starting at `x0`. -/
+def localMethod
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    NewtonSystem.Method (∇ f) x0 :=
+  NewtonSystem.Method.ofPoints
+    (fun k ↦ localPoint hμ hf hHstar
+      (localStateOrbit hμ hf hgrad hHstar hx0 k).property)
+    (localMethod_x_zero hμ hf hgrad hHstar hx0)
+    (localMethod_step_eq hμ hf hgrad hHstar hx0)
+
+/-- The ambient trajectory of the local Newton method started at `x0`. -/
+abbrev localOrbit
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    ℕ → E :=
+  (localMethod hμ hf hgrad hHstar hx0).iterates
+
+/-- Every local Newton iterate stays in the closed ball of radius `2 μ / (3 M)` about `xStar`. -/
+theorem localOrbit_mem_ball
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) (k : ℕ) :
+    ‖localOrbit hμ hf hgrad hHstar hx0 k - xStar‖ ≤
+      localRadius μ M := by
+  simpa [localOrbit, localMethod] using
+    (localStateOrbit hμ hf hgrad hHstar hx0 k).property
+
+/-- The local Newton orbit starts at the prescribed initial point. -/
+theorem localOrbit_zero
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    localOrbit hμ hf hgrad hHstar hx0 0 = x0 :=
+  (localMethod hμ hf hgrad hHstar hx0).zero_eq
+
+/-- Each successor of the local Newton orbit is the Newton step at the current admissible point. -/
+theorem localOrbit_succ
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) (k : ℕ) :
+    localOrbit hμ hf hgrad hHstar hx0 (k + 1) =
+      NewtonSystem.step (∇ f) ((localMethod hμ hf hgrad hHstar hx0).x k) :=
+  (localMethod hμ hf hgrad hHstar hx0).succ_eq k
+
+/-- If `f : E → ℝ` has `M`-Lipschitz Hessian for a positive constant encoded by
+`M : NNRealˣ`, `xStar` is critical, and the Hessian at `xStar` dominates `μ I`, then the
+recursively defined Newton orbit for the stationarity system `∇ f = 0` started at an initial
+point in the closed ball of radius `2 μ / (3 M)` around `xStar` is well defined, stays in that
+closed ball, and satisfies the standard quadratic one-step error estimate. -/
+-- Proof sketch: first show that every point in the local ball has nondegenerate Hessian. This
+-- makes the Newton step well defined there, and the one-step estimate keeps the orbit inside the
+-- same ball. Iterating that invariant yields the recursive orbit together with iteratewise
+-- Hessian nondegeneracy and the quadratic error bound.
+theorem localOrbit_mem_ball_and_quadratic_error_bound
+    (hμ : 0 < μ) (hf : f ∈ C22[M]) (hgrad : ∇ f xStar = 0)
+    (hHstar : (fderiv ℝ (∇ f) xStar - μ • (1 : E →L[ℝ] E)).IsPositive)
+    (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
+    let traj :=
+      localOrbit hμ hf hgrad hHstar hx0
+    (∀ k, ‖traj k - xStar‖ ≤ localRadius μ M) ∧
+      (∀ k, (fderiv ℝ (∇ f) (traj k)).det ≠ 0) ∧
+      ∀ k,
+        ‖traj (k + 1) - xStar‖ ≤
+          ((M : ℝ) * ‖traj k - xStar‖ ^ (2 : ℕ)) /
+            (2 * (μ - (M : ℝ) * ‖traj k - xStar‖)) := by
+  let traj := localOrbit hμ hf hgrad hHstar hx0
+  refine ⟨?_, ?_, ?_⟩
+  · intro k
+    -- The recursive state orbit already stores the closed-ball invariant at every iterate.
+    simpa [traj] using localOrbit_mem_ball hμ hf hgrad hHstar hx0 k
+  · intro k
+    exact (localMethod hμ hf hgrad hHstar hx0).jacobian_nondegenerate k
+  · intro k
+    have hstep :=
+      localStep_mem_ball_and_quadratic_error_bound
+        (μ := μ) (M := M) (f := f) (xStar := xStar) hμ hf hgrad hHstar
+        ((localStateOrbit hμ hf hgrad hHstar hx0 k).property)
+    have hsucc :
+        traj (k + 1) =
+          NewtonSystem.step (∇ f)
+            (localPoint hμ hf hHstar
+              (localStateOrbit hμ hf hgrad hHstar hx0 k).property) := by
+      simpa [traj, localMethod] using
+        localOrbit_succ hμ hf hgrad hHstar hx0 k
+    have hsucc' :
+        NewtonSystem.step (∇ f)
+            (localPoint hμ hf hHstar
+              (localStateOrbit hμ hf hgrad hHstar hx0 k).property) =
+          traj (k + 1) := by
+      simpa using hsucc.symm
+    -- Specialize the one-step estimate at the `k`th orbit point and rewrite the successor iterate.
+    simpa [traj, localOrbit, localMethod, hsucc'] using hstep.2
+
+end
+
+end Newton
+
+end

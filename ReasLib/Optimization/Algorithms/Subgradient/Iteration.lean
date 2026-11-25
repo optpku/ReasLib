@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import ReasLib.Analysis.Convex.Subgradient
+import Mathlib.Tactic.Abel
 
 @[expose] public section
 
@@ -81,3 +83,112 @@ theorem subgradient_method_stepsize_pos
   exact (h k).2
 
 end
+
+section
+
+variable {n : ℕ}
+
+/-- One coordinatewise subgradient step with stepsize `α`. -/
+def subgradient_step
+    (x g : Fin n → ℝ)
+    (α : ℝ) : Fin n → ℝ :=
+  fun i ↦ x i - α * g i
+
+end
+
+namespace ReasLib.Optimization.Subgradient
+
+open scoped BigOperators
+open ReasLib.Analysis.Convex (is_subgradient_on)
+
+variable {n : ℕ}
+
+/-- Evaluating a subgradient step at coordinate `i` subtracts the stepsize times the direction at that coordinate. -/
+theorem step_apply
+    (x g : Fin n → ℝ)
+    (α : ℝ)
+    (i : Fin n) :
+    _root_.subgradient_step x g α i = x i - α * g i :=
+  rfl
+
+/-- `IsMethodSequence f α x g` means that `x` evolves by the subgradient method for
+`f` with stepsizes `α` and chosen subgradients `g`. -/
+def IsMethodSequence
+    (f : (Fin n → ℝ) → ℝ)
+    (α : ℕ → ℝ)
+    (x g : ℕ → Fin n → ℝ) : Prop :=
+  ∀ t : ℕ,
+    is_subgradient_on f Set.univ (x t) (g t) ∧
+      x (t + 1) = _root_.subgradient_step (x t) (g t) (α t)
+
+/-- Unfolding `IsMethodSequence` gives the stagewise subgradient condition together with
+the update rule. -/
+theorem isMethodSequence_iff
+    (f : (Fin n → ℝ) → ℝ)
+    (α : ℕ → ℝ)
+    (x g : ℕ → Fin n → ℝ) :
+    IsMethodSequence f α x g ↔
+      ∀ t : ℕ,
+        is_subgradient_on f Set.univ (x t) (g t) ∧
+          x (t + 1) = _root_.subgradient_step (x t) (g t) (α t) :=
+  Iff.rfl
+
+namespace IsMethodSequence
+
+/-- Each chosen direction in a subgradient method sequence is a subgradient at the current
+iterate. -/
+theorem isSubgradientAt
+    {f : (Fin n → ℝ) → ℝ}
+    {α : ℕ → ℝ}
+    {x g : ℕ → Fin n → ℝ}
+    (hmethod : IsMethodSequence f α x g)
+    (t : ℕ) :
+    is_subgradient_on f Set.univ (x t) (g t) :=
+  (hmethod t).1
+
+/-- Each iterate after the initial point is obtained from the previous iterate by one
+subgradient step. -/
+theorem step_eq
+    {f : (Fin n → ℝ) → ℝ}
+    {α : ℕ → ℝ}
+    {x g : ℕ → Fin n → ℝ}
+    (hmethod : IsMethodSequence f α x g)
+    (t : ℕ) :
+    x (t + 1) = _root_.subgradient_step (x t) (g t) (α t) :=
+  (hmethod t).2
+
+end IsMethodSequence
+
+/-- One subgradient step is the old iterate plus the increment
+`(-α) • g`. -/
+lemma step_eq_add_neg_smul
+    (x g : Fin n → ℝ)
+    (α : ℝ) :
+    _root_.subgradient_step x g α = x + (-α) • g := by
+  -- Rewrite the coordinatewise subtraction into vector-addition form.
+  ext i
+  simp [_root_.subgradient_step, sub_eq_add_neg]
+
+/-- Iterating the update rule produces the initial point plus the sum of
+all past subgradient increments. -/
+lemma iterate_eq_initial_add_sum
+    (α : ℕ → ℝ)
+    (x g : ℕ → Fin n → ℝ)
+    (hstep : ∀ t : ℕ, x (t + 1) = _root_.subgradient_step (x t) (g t) (α t)) :
+    ∀ t : ℕ, x t = x 0 + ∑ i ∈ Finset.range t, (-α i) • g i := by
+  intro t
+  induction t with
+  | zero =>
+      -- At time `0` there are no increments yet.
+      simp
+  | succ t ih =>
+      -- One more step appends the next increment to the partial sum.
+      calc
+        x (t + 1) = _root_.subgradient_step (x t) (g t) (α t) := hstep t
+        _ = x t + (-α t) • g t := step_eq_add_neg_smul (x t) (g t) (α t)
+        _ = x 0 + ∑ i ∈ Finset.range (t + 1), (-α i) • g i := by
+          rw [ih]
+          rw [Finset.sum_range_succ]
+          abel
+
+end ReasLib.Optimization.Subgradient

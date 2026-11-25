@@ -20,9 +20,9 @@ universe u
 The metric fixed-graph equation reads `ζ ∘ φ = L ∘ ζ + g` with `g u = (R (u, ζ u)).2`.
 The fiber-contraction cocycle that propagates differentiability from order to order is
 `L + ∂₂R`, where `∂₂R` is the derivative of the remainder `R` in its *fiber* (second) slot.
-The present file isolates the seed of that cocycle at order `m = 0`: the second-slot
-fiber derivative `derivFiber`, the bound `‖derivFiber‖ ≤ ε` (from `R` being `ε`-Lipschitz),
-and the concrete value `derivFiber 0 = L` at the origin (from the center-stable germ).
+At order `m = 0`, the second-slot derivative `derivFiber` has norm at most `ε`
+because `R` is `ε`-Lipschitz. Its value at the origin is `L` when the derivative of
+`d.R` at `(0, 0)` is the center-stable block `LocalCutoff.centerStable d.L`.
 
 Higher-order Faà-di-Bruno isolation of `∂₂R` (the atomic term of `iteratedDeriv m g`) is
 the recursive step and is deferred; only the non-circular seed lives here. -/
@@ -31,19 +31,17 @@ namespace LocalInvariantGraph
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The fiber (second-slot) derivative of the metric remainder `R` at a base point `u`,
-viewed as a continuous linear map `X →L[ℝ] X`.  Concretely it is the derivative of the
-fiber slice `x ↦ R (u, x)` at `ζ u`, equivalently the second column of the full derivative
-`fderiv R (u, ζ u) ∘ inr`. -/
+/-- The stable projection of the Fréchet derivative of the fiber slice `x ↦ d.R (u, x)`
+at `ζ u`, viewed as a continuous linear map `X →L[ℝ] X`. It is obtained by composing
+the full derivative at `(u, ζ u)` with the inclusion `w ↦ (0, w)` and the stable projection. -/
 def derivFiber
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) : X →L[ℝ] X :=
   (ContinuousLinearMap.snd ℝ ℝ X).comp
     ((fderiv ℝ d.R (u, (ζ : ℝ → X) u)).comp (ContinuousLinearMap.inr ℝ ℝ X))
 
-/-- Application form of `derivFiber`: `derivFiber d ζ u w = (fderiv R (u, ζ u) (0, w)).2`, i.e. the
-second-slot column of the full derivative.  Exposed for downstream leaves that cannot unfold the
-`derivFiber` definition across the module boundary. -/
+/-- The evaluation `derivFiber d ζ u w = (fderiv ℝ d.R (u, ζ u) (0, w)).2` gives the stable
+component of the full derivative in the fiber direction `(0, w)`. -/
 theorem derivFiber_apply
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) (w : X) :
@@ -52,9 +50,9 @@ theorem derivFiber_apply
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
     ContinuousLinearMap.inr_apply]
 
-/-- The fiber derivative is bounded in norm by `ε`: the remainder `R` is `ε`-Lipschitz, so
-its full derivative has norm `≤ ε` at every point, and `∂₂R` is a sub-column
-(`‖snd‖ ≤ 1` and `‖inr‖ ≤ 1` since both are linear isometries). -/
+/-- The stable component of the fiber derivative has operator norm at most `d.epsilon`.
+The full derivative has this bound because the remainder is Lipschitz, and restriction
+to the fiber and projection onto the stable component are nonexpansive. -/
 theorem norm_derivFiber_le
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
@@ -88,9 +86,8 @@ theorem norm_derivFiber_le
     _ = ‖fderiv ℝ d.R (u, (ζ : ℝ → X) u)‖ := mul_one _
     _ ≤ (d.epsilon : ℝ) := hfderiv
 
-/-- At the origin, the fiber derivative of the remainder equals the stable block `L`: this is
-the center-stable germ `F = centerStable L + O(‖x‖²)`, whose derivative at zero is
-`centerStable L`, whose second column is exactly `L`. -/
+/-- If `d.R` has derivative `LocalCutoff.centerStable d.L` at `(0, 0)`, the stable
+component of its fiber derivative along the graph at zero equals `d.L`. -/
 theorem derivFiber_zero
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)

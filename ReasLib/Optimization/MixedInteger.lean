@@ -83,4 +83,24 @@ theorem mixed_linear_objective_def
     mixed_linear_objective c h xy = c ⬝ᵥ xy.1 + h ⬝ᵥ xy.2 := by
   rfl
 
+namespace MixedRealPoint
+
+/-- The set of values attained by the mixed linear objective with coefficients `c` and `h`
+on the set `P'`, given by the image of `P'` under that objective. -/
+@[expose] def objectiveValues
+    {n p : ℕ}
+    (P' : Set (MixedRealPoint n p))
+    (c : Fin n → ℝ) (h : Fin p → ℝ) : Set ℝ :=
+  mixed_linear_objective c h '' P'
+
+/-- A value belongs to `objectiveValues P' c h` exactly when the mixed linear objective
+with coefficients `c` and `h` attains that value at some point of `P'`. -/
+theorem mem_objectiveValues_iff
+    {n p : ℕ} {P' : Set (MixedRealPoint n p)}
+    {c : Fin n → ℝ} {h : Fin p → ℝ} {r : ℝ} :
+    r ∈ objectiveValues P' c h ↔ ∃ xy ∈ P', mixed_linear_objective c h xy = r :=
+  Iff.rfl
+
+end MixedRealPoint
+
 end

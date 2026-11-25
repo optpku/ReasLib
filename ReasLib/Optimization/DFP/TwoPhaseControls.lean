@@ -23,6 +23,7 @@ structure PlanarDFPControl where
 namespace TwoPhaseControls
 
 /-- The canonical-state radius determined by the common control scale. -/
+@[expose]
 def radius (ε : ℝ) : ℝ :=
   ε ^ 2
 
@@ -32,6 +33,7 @@ theorem radius_def (ε : ℝ) : radius ε = ε ^ 2 := by
   rfl
 
 /-- The first planar control, with off-diagonal entry `ε` and ratio `2 / 3`. -/
+@[expose]
 def first (ε : ℝ) : PlanarDFPControl where
   matrix := RealSymmetric2.matrix 1 ε 1
   tau := 2 / 3
@@ -42,12 +44,31 @@ theorem first_matrix (ε : ℝ) :
   -- The public symmetric-matrix equation exposes the stored entries.
   simpa only [first] using RealSymmetric2.matrix_eq 1 ε 1
 
+/-- The first control defect exchanges the two coordinates and multiplies them by
+the negative control scale. -/
+theorem first_defect
+    (b : ℝ) (s : Fin 2 → ℝ) :
+    s - (TwoPhaseControls.first b).matrix *ᵥ s = ![-b * s 1, -b * s 0] := by
+  rw [TwoPhaseControls.first_matrix]
+  funext i
+  fin_cases i
+  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+
 /-- The first control has ratio `2 / 3`. -/
 theorem first_tau (ε : ℝ) : (first ε).tau = 2 / 3 := by
   -- The ratio is the second field of the first control.
   rfl
 
+/-- At zero scale, the first planar control has the identity matrix and ratio `2 / 3`. -/
+theorem first_zero :
+    first 0 =
+      ({ matrix := (1 : Matrix (Fin 2) (Fin 2) ℝ), tau := 2 / 3 } : PlanarDFPControl) := by
+  have hmatrix : RealSymmetric2.matrix 1 0 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) :=
+    (RealSymmetric2.matrix_eq 1 0 1).trans (Matrix.one_fin_two (α := ℝ)).symm
+  exact congrArg (fun matrix => (⟨matrix, 2 / 3⟩ : PlanarDFPControl)) hmatrix
+
 /-- The second planar control, with off-diagonal entry `-2 * ε` and ratio `1 / 3`. -/
+@[expose]
 def second (ε : ℝ) : PlanarDFPControl where
   matrix := RealSymmetric2.matrix 1 (-2 * ε) 1
   tau := 1 / 3
@@ -58,12 +79,32 @@ theorem second_matrix (ε : ℝ) :
   -- The public symmetric-matrix equation exposes the stored entries.
   simpa only [second] using RealSymmetric2.matrix_eq 1 (-2 * ε) 1
 
+/-- The second control defect exchanges the two coordinates and multiplies them by
+twice the control scale. -/
+theorem second_defect
+    (b : ℝ) (s : Fin 2 → ℝ) :
+    s - (TwoPhaseControls.second b).matrix *ᵥ s = ![2 * b * s 1, 2 * b * s 0] := by
+  rw [TwoPhaseControls.second_matrix]
+  funext i
+  fin_cases i
+  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+
 /-- The second control has ratio `1 / 3`. -/
 theorem second_tau (ε : ℝ) : (second ε).tau = 1 / 3 := by
   -- The ratio is the second field of the second control.
   rfl
 
+/-- At zero scale, the second planar control has the identity matrix and ratio `1 / 3`. -/
+theorem second_zero :
+    second 0 =
+      ({ matrix := (1 : Matrix (Fin 2) (Fin 2) ℝ), tau := 1 / 3 } : PlanarDFPControl) := by
+  have hmatrix : RealSymmetric2.matrix 1 (-2 * 0) 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+    rw [mul_zero, RealSymmetric2.matrix_eq]
+    exact (Matrix.one_fin_two (α := ℝ)).symm
+  exact congrArg (fun matrix => (⟨matrix, 1 / 3⟩ : PlanarDFPControl)) hmatrix
+
 /-- The ordered two-phase family, whose two legs share the same scale `ε`. -/
+@[expose]
 def phase (ε : ℝ) : Fin 2 → PlanarDFPControl :=
   ![first ε, second ε]
 

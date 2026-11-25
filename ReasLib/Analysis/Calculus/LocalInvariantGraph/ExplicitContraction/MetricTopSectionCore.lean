@@ -26,7 +26,7 @@ variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 /-! ## Regularity tools for metric invariant graphs.
 
 These results isolate the fiber contribution in the differentiated graph equation and provide
-support and exterior-regularity facts for fixed graphs.
+compact support for fixed graphs and exterior regularity for small Lipschitz graphs.
 
 The analytic content is the **fiber-contraction cocycle**.  The fixed-graph equation
 `ζ ∘ φ = L ∘ ζ + g` (with `φ = centerMap ζ`, `g u = (R (u, ζ u)).2`) is differentiated `m` times
@@ -36,8 +36,8 @@ via the Faà-di-Bruno formula.  The atomic term carries the full chain-rule deri
 `derivFiber d ζ u (iteratedDeriv m ζ u)`.  The second-slot part feeds the contraction cocycle
 `𝒯V(w) = (φ′u)⁻¹ (L + ∂₂R) V(φu)`; the non-atomic Faà-di-Bruno sum is strictly lower order in `ζ`.
 
-The resulting decomposition separates the stable-coordinate term from the fiber derivative, while
-compact support makes all iterated derivatives locally constant outside the graph support.
+The resulting decomposition separates the stable-coordinate term from the fiber derivative.
+Every iterated derivative is locally zero on the complement of the graph's topological support.
 -/
 
 /-- **Bivariate linear isolation, order `m = 1`.** At a point where the graph is differentiable,
@@ -88,8 +88,9 @@ theorem fiber_atomic_isolate_one
   rw [hdecomp, map_add]
   exact (ContinuousLinearMap.snd ℝ ℝ X).map_add _ _
 
-/-- Supporting fact: at the base point, the center-stable derivative
-annihilates the stable-coordinate contribution to the order-one fiber atom. -/
+/-- If the graph is differentiable at zero and the remainder has the center-stable
+Fréchet derivative at `(0, 0)`, the first-slot contribution to the order-one fiber atom
+vanishes, leaving only the fiber derivative applied to the first derivative of the graph. -/
 theorem fiber_atomic_isolate_one_at_origin
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -176,17 +177,14 @@ theorem fixedGraph_hasCompactSupport
   have hnorm_zero : ‖ζ u‖ = 0 := by nlinarith [hlinearRate_real, norm_nonneg (ζ u)]
   exact norm_eq_zero.mp hnorm_zero
 
-/-! ## Exterior triviality of the iterated derivative.
+/-! ## Exterior vanishing of iterated derivatives.
 
-`ζ` has compact support (`fixedGraph_hasCompactSupport`), so outside the (closed) support `ζ`
-agrees with the zero function on a whole neighbourhood.  Consequently every iterated derivative
-`iteratedDeriv m ζ` agrees with `0` on that neighbourhood and therefore has derivative `0` there.
-This is the localization lever: the top-section obligation `∀ u, HasDerivAt (iteratedDeriv m ζ) …`
-is automatic off the compact support, so only the compact set `tsupport ζ` carries analytic
-content. -/
+The complement of the topological support of a small Lipschitz graph is open, and the graph
+agrees with zero on a neighbourhood of every point in that complement. Every iterated derivative
+inherits this local equality and has derivative zero at such a point. -/
 
-/-- Off the (compact) support of `ζ`, the graph agrees with the zero function on a neighbourhood.
-This is a purely topological consequence of `tsupport` being closed; no fixed-point data needed. -/
+/-- At every point in the complement of the topological support of a small Lipschitz
+graph, the graph agrees with the zero function on a neighbourhood. -/
 theorem fixedGraph_eventuallyEq_zero_of_notMem_tsupport
     {d : MetricGraphTransformData X}
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -198,8 +196,8 @@ theorem fixedGraph_eventuallyEq_zero_of_notMem_tsupport
   filter_upwards [hopen.mem_nhds hmem] with y hy
   exact image_eq_zero_of_notMem_tsupport (by simpa using hy)
 
-/-- Off the support of `ζ`, every iterated derivative has derivative `0`.  This discharges the
-top-section obligation on the complement of the compact support without any analytic work. -/
+/-- At a point in the complement of the topological support of a small Lipschitz graph,
+the iterated derivative of any order, including order zero, has derivative zero. -/
 theorem hasDerivAt_iteratedDeriv_of_notMem_tsupport
     {d : MetricGraphTransformData X}
     (ζ : SmallLipschitzGraph X d.radius d.slope)

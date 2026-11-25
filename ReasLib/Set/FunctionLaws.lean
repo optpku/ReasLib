@@ -34,4 +34,15 @@ theorem image_union_inter_subset {f : α → β} {C D : Set α} :
 
 end ReasLib
 
+/-- A point lies in `Prod.fst '' S` exactly when it is the first coordinate of some point of `S`. -/
+theorem mem_image_fst_iff
+    {S : Set (α × β)}
+    {x : α} :
+    x ∈ Prod.fst '' S ↔ ∃ y : β, (x, y) ∈ S := by
+  constructor
+  · rintro ⟨xy, hxy, rfl⟩
+    exact ⟨xy.2, hxy⟩
+  · rintro ⟨y, hxy⟩
+    exact ⟨(x, y), hxy, rfl⟩
+
 end

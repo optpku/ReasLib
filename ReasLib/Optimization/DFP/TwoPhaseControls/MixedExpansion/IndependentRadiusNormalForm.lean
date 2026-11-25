@@ -30,6 +30,40 @@ def independentRawStep (H : Matrix (Fin 2) (Fin 2) ℝ) (g : Fin 2 → ℝ)
   let y := control.matrix *ᵥ s
   (Matrix.inverseDFPUpdate H s y, g + y)
 
+/-- If the inverse Hessian annihilates the gradient, the independent raw DFP step
+leaves both unchanged for every planar control. -/
+theorem independentRawStep_eq_of_mulVec_eq_zero
+    (H : Matrix (Fin 2) (Fin 2) ℝ) (g : Fin 2 → ℝ)
+    (control : PlanarDFPControl) (hzero : H *ᵥ g = 0) :
+    independentRawStep H g control = (H, g) :=
+  congrArg (fun t => (t.1, t.2.1))
+    (rawObservableStep_eq_of_mulVec_eq_zero H g control hzero)
+
+/-- At zero radius, the independent raw DFP step fixes the diagonal metric with
+entries `0` and `d` and the gradient `![1, p * 0]` for every planar control. -/
+theorem independentRawStep_zeroRadius_diagonal
+    (d : ℝ) (p : ℝ) (control : PlanarDFPControl) :
+    independentRawStep (Matrix.diagonal ![(0 : ℝ), d]) ![(1 : ℝ), p * 0] control =
+      (Matrix.diagonal ![(0 : ℝ), d], ![(1 : ℝ), 0]) := by
+  have hzero : (Matrix.diagonal ![(0 : ℝ), d]) *ᵥ (![(1 : ℝ), p * 0] : Fin 2 → ℝ) = 0 := by
+    ext i
+    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simpa only [mul_zero] using independentRawStep_eq_of_mulVec_eq_zero _ _ control hzero
+
+/-- A first diagonal entry scaled by `0 ^ 2` gives the same stationary
+zero-radius independent raw DFP step for every planar control. -/
+theorem independentRawStep_zeroRadius_scaled
+    (a d p : ℝ) (control : PlanarDFPControl) :
+    independentRawStep
+        (Matrix.diagonal ![a * (0 : ℝ) ^ 2, d]) ![(1 : ℝ), p * 0] control =
+      (Matrix.diagonal ![(0 : ℝ), d], ![(1 : ℝ), 0]) := by
+  have hmatrix :
+      Matrix.diagonal ![a * (0 : ℝ) ^ 2, d] = Matrix.diagonal ![(0 : ℝ), d] := by
+    congr 1
+    norm_num
+  rw [hmatrix]
+  exact independentRawStep_zeroRadius_diagonal d p control
+
 /-- Evaluates the two controlled DFP steps and extracts the resulting recovery
     radius, shape, and high spectral factor for the independent-radius data. -/
 def independentMapRaw (b r p h : ℝ) : ℝ × ℝ × ℝ :=

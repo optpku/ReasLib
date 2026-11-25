@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 public section
@@ -10,6 +11,55 @@ open scoped MeasureTheory
 namespace MeasureTheory
 
 universe u v
+
+section Elementary
+
+variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
+
+/-- For integrable real functions `X` and `Y`, conditional expectation commutes almost everywhere
+with the affine combination `c • X + Y`. -/
+theorem condExp_smul_add {ℱ : MeasurableSpace Ω} {X Y : Ω → ℝ}
+    (c : ℝ) (hX : Integrable X P) (hY : Integrable Y P) :
+    P[c • X + Y | ℱ] =ᵐ[P] c • P[X | ℱ] + P[Y | ℱ] := by
+  calc
+    P[c • X + Y | ℱ] =ᵐ[P] P[c • X | ℱ] + P[Y | ℱ] := condExp_add (hX.smul c) hY ℱ
+    _ =ᵐ[P] c • P[X | ℱ] + P[Y | ℱ] := (condExp_smul c X ℱ).add Filter.EventuallyEq.rfl
+
+/-- If `X` and `X * Y` are integrable and `Y` is measurable with respect to `ℱ`, then
+conditioning `X * Y` on `ℱ` gives the product of the conditional expectation of `X` and `Y`
+almost everywhere. -/
+theorem condExp_mul_of_measurable_right {ℱ : MeasurableSpace Ω} {X Y : Ω → ℝ}
+    (hX : Integrable X P) (hXY : Integrable (X * Y) P)
+    (hY_meas : Measurable[ℱ] Y) :
+    P[X * Y | ℱ] =ᵐ[P] P[X | ℱ] * Y :=
+  condExp_mul_of_stronglyMeasurable_right hY_meas.stronglyMeasurable hXY hX
+
+/-- An integrable real function measurable with respect to a sub-σ-algebra `ℱ` agrees almost
+everywhere with its conditional expectation, provided the trimmed measure is σ-finite. -/
+theorem condExp_of_measurable_ae_eq {ℱ : MeasurableSpace Ω} (hℱ : ℱ ≤ mΩ) {Y : Ω → ℝ}
+    [SigmaFinite (P.trim hℱ)] (hY : Integrable Y P) (hY_meas : Measurable[ℱ] Y) :
+    P[Y | ℱ] =ᵐ[P] Y :=
+  Filter.EventuallyEq.of_eq <| condExp_of_stronglyMeasurable hℱ hY_meas.stronglyMeasurable hY
+
+/-- An integrable ambient-measurable real function agrees almost everywhere with its conditional
+expectation on its generated σ-algebra, provided the trimmed measure is σ-finite. -/
+theorem condExp_comap_self_ae_eq {Y : Ω → ℝ} (hY : Integrable Y P) (hY_meas : Measurable[mΩ] Y)
+    [SigmaFinite (P.trim hY_meas.comap_le)] :
+    P[Y | MeasurableSpace.comap Y (borel ℝ)] =ᵐ[P] Y :=
+  Filter.EventuallyEq.of_eq <|
+    condExp_of_stronglyMeasurable hY_meas.comap_le (comap_measurable Y).stronglyMeasurable hY
+
+/-- If `𝒢 ≤ ℱ` and the measure trimmed to the ambient sub-σ-algebra `ℱ` is σ-finite,
+conditioning the `𝒢`-conditional expectation of a real function on `ℱ` leaves it unchanged
+almost everywhere. -/
+theorem condExp_tower_right_ae_eq {ℱ 𝒢 : MeasurableSpace Ω} (hℱ : ℱ ≤ mΩ) (h𝒢ℱ : 𝒢 ≤ ℱ)
+    [SigmaFinite (P.trim hℱ)] {X : Ω → ℝ} :
+    P[P[X | 𝒢] | ℱ] =ᵐ[P] P[X | 𝒢] := by
+  refine Filter.EventuallyEq.of_eq ?_
+  exact condExp_of_stronglyMeasurable hℱ (stronglyMeasurable_condExp.mono h𝒢ℱ)
+    integrable_condExp
+
+end Elementary
 
 section L2
 

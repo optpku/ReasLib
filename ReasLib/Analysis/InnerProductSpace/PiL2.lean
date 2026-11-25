@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.Ext
+import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -127,3 +128,103 @@ lemma average_shift_norm_sq_split (hcard : 0 < Fintype.card ι) (x u : PiLp (2 :
           simp [horth]
     _ = ‖toLp 2 (fun _ : ι ↦ δ)‖ ^ (2 : ℕ) + ‖u - x - toLp 2 (fun _ : ι ↦ δ)‖ ^ (2 : ℕ) := by
           simp [c, r]
+
+section
+
+variable {n : ℕ}
+
+/-- Rebuild a vector in `ℝ^(n+2)` from its head pair and double
+tail. -/
+def prepend_pair (p : EuclideanSpace ℝ (Fin 2)) (w : EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℝ (Fin (n + 2)) :=
+  toLp 2 (Fin.cons (p 0) (Fin.cons (p 1) w))
+
+/-- The rebuilt vector has head coordinate `p 0`. -/
+@[simp] theorem prepend_pair_zero (p : EuclideanSpace ℝ (Fin 2))
+    (w : EuclideanSpace ℝ (Fin n)) :
+    prepend_pair p w 0 = p 0 := by
+  -- Read the first coordinate from the `Fin.cons` reconstruction.
+  simp [prepend_pair]
+
+/-- The rebuilt vector has second coordinate `p 1`. -/
+@[simp] theorem prepend_pair_one (p : EuclideanSpace ℝ (Fin 2))
+    (w : EuclideanSpace ℝ (Fin n)) :
+    prepend_pair p w 1 = p 1 := by
+  -- Read the second coordinate from the same reconstruction.
+  simp [prepend_pair]
+
+/-- Dropping the first two coordinates of the rebuilt vector
+recovers the tail block. -/
+@[simp] theorem prepend_pair_double_tail (p : EuclideanSpace ℝ (Fin 2))
+    (w : EuclideanSpace ℝ (Fin n)) :
+    toLp 2 (Fin.tail (Fin.tail (prepend_pair p w))) = w := by
+  -- After removing the head pair, only the tail block remains.
+  ext i
+  simp [prepend_pair, Fin.tail]
+
+/-- Reading the first two coordinates of the rebuilt vector
+recovers the input pair. -/
+@[simp] theorem prepend_pair_head_pair (p : EuclideanSpace ℝ (Fin 2))
+    (w : EuclideanSpace ℝ (Fin n)) :
+    toLp 2 ![prepend_pair p w 0, prepend_pair p w 1] = p := by
+  -- The head coordinates of `prepend_pair p w` were defined to be exactly `p`.
+  ext i
+  fin_cases i <;> simp [prepend_pair]
+
+/-- Every vector in `ℝ^(n+2)` is recovered from its head pair and
+double tail. -/
+@[simp] theorem prepend_pair_reconstruct (x : EuclideanSpace ℝ (Fin (n + 2))) :
+    prepend_pair (toLp 2 ![x 0, x 1]) (toLp 2 (Fin.tail (Fin.tail x))) = x := by
+  -- Check the head coordinates and the tail coordinates separately.
+  ext i
+  refine Fin.cases ?_ ?_ i
+  · simp [prepend_pair]
+  · intro i
+    refine Fin.cases ?_ ?_ i
+    · simp [prepend_pair]
+    · intro j
+      simp [prepend_pair, Fin.tail]
+
+/-- In `ℝ^(n+2)`, the squared Euclidean distance splits into the
+two head-coordinate contributions and the squared norm of the double-tail difference. -/
+theorem one_dimensional_total_variation_double_tail_norm_sq_split
+    (x u : EuclideanSpace ℝ (Fin (n + 2))) :
+    ‖u - x‖ ^ (2 : ℕ) =
+      (u 0 - x 0) ^ (2 : ℕ) + (u 1 - x 1) ^ (2 : ℕ) +
+        ‖(toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x)))‖ ^ (2 : ℕ) := by
+  -- Expand the full norm and the tail norm, then identify the remaining sum with the double tail.
+  have htail :
+      ∑ i : Fin (n + 1), (u - x) i.succ ^ (2 : ℕ) =
+        (u 1 - x 1) ^ (2 : ℕ) +
+          ‖(toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x)))‖ ^ (2 : ℕ) := by
+    have htail_sum :
+        ∑ i : Fin (n + 1), (u - x) i.succ ^ (2 : ℕ) =
+          ‖toLp 2 (Fin.tail u - Fin.tail x)‖ ^ (2 : ℕ) := by
+      simpa [Fin.tail, sub_eq_add_neg, pow_two] using
+        (EuclideanSpace.real_norm_sq_eq (toLp 2 (Fin.tail u - Fin.tail x))).symm
+    have htail_full := EuclideanSpace.real_norm_sq_eq (toLp 2 (Fin.tail u - Fin.tail x))
+    rw [Fin.sum_univ_succ] at htail_full
+    have hdouble_sum :
+        ∑ i : Fin n, (toLp 2 (Fin.tail u - Fin.tail x)) i.succ ^ (2 : ℕ) =
+          ‖(toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x)))‖ ^ (2 : ℕ) := by
+      simpa [Fin.tail, sub_eq_add_neg, pow_two] using
+        (EuclideanSpace.real_norm_sq_eq
+          ((toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x))))).symm
+    calc
+      ∑ i : Fin (n + 1), (u - x) i.succ ^ (2 : ℕ) =
+          ‖toLp 2 (Fin.tail u - Fin.tail x)‖ ^ (2 : ℕ) := htail_sum
+      _ = (u 1 - x 1) ^ (2 : ℕ) +
+            ‖(toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x)))‖ ^ (2 : ℕ) := by
+            rw [htail_full, hdouble_sum]
+            simp [Fin.tail, sub_eq_add_neg, pow_two, add_comm]
+  have hfull := EuclideanSpace.real_norm_sq_eq (u - x)
+  rw [Fin.sum_univ_succ] at hfull
+  calc
+    ‖u - x‖ ^ (2 : ℕ) = (u - x) 0 ^ (2 : ℕ) + ∑ i : Fin (n + 1), (u - x) i.succ ^ (2 : ℕ) := by
+      simpa using hfull
+    _ = (u 0 - x 0) ^ (2 : ℕ) + (u 1 - x 1) ^ (2 : ℕ) +
+          ‖(toLp 2 (Fin.tail (Fin.tail u))) - (toLp 2 (Fin.tail (Fin.tail x)))‖ ^ (2 : ℕ) := by
+      rw [htail]
+      simp [sub_eq_add_neg, pow_two, add_assoc, add_comm]
+
+end

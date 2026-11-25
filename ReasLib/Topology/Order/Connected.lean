@@ -20,3 +20,24 @@ theorem Real.isConnected_iff_interval_or_singleton {S : Set ℝ} (hS : S.Nonempt
       exact ⟨hS, hpre⟩
     · simpa using (isConnected_singleton (x := x))
 
+/-- An order-connected set in a linear order with its order topology lies entirely on one
+side of each of its frontier points. -/
+theorem Set.OrdConnected.subset_Ici_or_subset_Iic_of_mem_frontier
+    {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+    {s : Set α} (hs : Set.OrdConnected s) {m : α} (hm : m ∈ frontier s) :
+    s ⊆ Set.Ici m ∨ s ⊆ Set.Iic m := by
+  classical
+  by_cases hright : s ⊆ Set.Ici m
+  · exact Or.inl hright
+  · right
+    intro x hx
+    by_contra hxm
+    have hmx : m < x := not_le.mp hxm
+    rcases Set.not_subset.mp hright with ⟨y, hy, hym⟩
+    have hym' : y < m := not_le.mp hym
+    apply hm.2
+    refine mem_interior_iff_mem_nhds.mpr
+      (Filter.mem_of_superset (isOpen_Ioo.mem_nhds ⟨hym', hmx⟩) ?_)
+    intro z hz
+    exact hs.out hy hx ⟨hz.1.le, hz.2.le⟩
+

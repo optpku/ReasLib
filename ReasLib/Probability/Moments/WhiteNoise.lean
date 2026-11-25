@@ -7,11 +7,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Probability.Moments.SecondMomentMatrix
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.MkIffOfInductiveProp
 
 public section
 
 noncomputable section
+
+open scoped Matrix
 
 namespace FilterRegularization
 
@@ -77,6 +81,43 @@ theorem expected_sqNorm_div_card_eq [Nonempty n]
     exact_mod_cast Fintype.card_ne_zero
   rw [expected_sqNorm_eq_trace_isotropic hη, Matrix.trace_smul, smul_eq_mul, Matrix.trace_one]
   exact mul_div_cancel_right₀ _ hcard
+
+/-- Under a probability measure, semidiscrete white noise has zero mean after
+applying a fixed matrix `B` and pairing with a fixed vector `b`. -/
+theorem integral_inner_matrix_eq_zero
+    (hη : HasSemidiscreteWhiteNoiseModel μ η σ)
+    (b : EuclideanSpace ℝ n) (B : Matrix n n ℝ) :
+    ∫ ω, inner ℝ b (B.toEuclideanLin (η ω)) ∂μ = 0 := by
+  have h₂ : (1 : ENNReal) ≤ 2 := by norm_num
+  have hηInt : MeasureTheory.Integrable η μ := hη.memLp.integrable h₂
+  have hBInt : MeasureTheory.Integrable (fun ω ↦ B.toEuclideanLin (η ω)) μ :=
+    (hη.memLp.continuousLinearMap_comp B.toEuclideanLin.toContinuousLinearMap).integrable h₂
+  have hMean : ∫ ω, B.toEuclideanLin (η ω) ∂μ = 0 := by
+    calc
+      ∫ ω, B.toEuclideanLin (η ω) ∂μ =
+          B.toEuclideanLin (∫ ω, η ω ∂μ) :=
+        B.toEuclideanLin.toContinuousLinearMap.integral_comp_comm hηInt
+      _ = 0 := by rw [hη.mean_zero, map_zero]
+  rw [integral_inner (𝕜 := ℝ) hBInt b, hMean, inner_zero_right]
+
+/-- Under a probability measure, the expected squared norm of semidiscrete white noise
+at scale `σ` after applying a matrix `B` equals `σ ^ 2` times the trace of `Bᵀ * B`. -/
+theorem integral_sqNorm_matrix_eq_trace
+    (hη : HasSemidiscreteWhiteNoiseModel μ η σ)
+    (B : Matrix n n ℝ) :
+    ∫ ω, ‖B.toEuclideanLin (η ω)‖ ^ 2 ∂μ =
+      σ ^ 2 * Matrix.trace (Bᵀ * B) := by
+  have hLinearEq :
+      (fun ω ↦ B.toEuclideanLin (η ω)) = ProbabilityTheory.linearEstimator B η := by
+    funext ω
+    rw [ProbabilityTheory.linearEstimator_apply]
+  have hNoiseLp : MeasureTheory.MemLp (fun ω ↦ B.toEuclideanLin (η ω)) 2 μ :=
+    hη.memLp.continuousLinearMap_comp B.toEuclideanLin.toContinuousLinearMap
+  rw [ProbabilityTheory.expected_sqNorm_eq_trace_secondMomentMatrix hNoiseLp,
+    hLinearEq, ProbabilityTheory.MinimumVarianceLinear.secondMomentMatrix_linearEstimator
+      hη.memLp B, hη.secondMoment_eq]
+  simp only [Matrix.mul_smul, Matrix.smul_mul, mul_one, Matrix.trace_smul, smul_eq_mul]
+  rw [Matrix.trace_mul_comm B Bᵀ]
 
 end HasSemidiscreteWhiteNoiseModel
 

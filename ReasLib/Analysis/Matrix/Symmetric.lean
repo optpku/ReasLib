@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -44,6 +45,21 @@ public theorem mem_symmetricMatrices_iff {A : Matrix (Fin n) (Fin n) ℝ} :
   change IsSelfAdjoint A ↔ Aᵀ = A
   rw [← Matrix.isHermitian_iff_isSelfAdjoint]
   simp [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial]
+
+/-- A real square matrix is self-adjoint for the identity bilinear form exactly when it is
+symmetric. -/
+public theorem RealSymmetricMatrixSpace.mem_iff_isSymm {X : Matrix (Fin n) (Fin n) ℝ} :
+    X ∈ selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) ↔ X.IsSymm := by
+  rw [mem_selfAdjointMatricesSubmodule]
+  simp [Matrix.IsSelfAdjoint, Matrix.IsAdjointPair, Matrix.IsSymm]
+
+/-- The submodule of real matrices self-adjoint for the identity bilinear form equals the
+submodule of real symmetric matrices. -/
+public theorem selfAdjointMatricesSubmodule_one_eq_symmetricMatrices (n : ℕ) :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) = symmetricMatrices n := by
+  apply Submodule.ext
+  intro X
+  rw [RealSymmetricMatrixSpace.mem_iff_isSymm, Matrix.IsSymm, mem_symmetricMatrices_iff]
 
 /-- For symmetric real matrices, the trace of the product equals the entrywise Frobenius sum. -/
 public theorem matrixDotProduct_eq_sum_mul_symmetricMatrices
@@ -114,3 +130,116 @@ public theorem symmetricRankOneDualPairing_sub_eq
     _ = dotProduct v ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ v) -
           dotProduct v ((X : Matrix (Fin n) (Fin n) ℝ) *ᵥ v) := by
       rw [Matrix.sub_mulVec, dotProduct_sub]
+
+namespace RealSymmetricMatrixSpace
+
+/-- The identity matrix as an element of the real symmetric submodule. -/
+@[expose] public def identity :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  ⟨1, mem_iff_isSymm.mpr Matrix.isSymm_one⟩
+
+/-- The matrix underlying the symmetric identity is the ambient identity matrix. -/
+@[simp] public theorem coe_identity :
+    (identity (n := n) : Matrix (Fin n) (Fin n) ℝ) = 1 :=
+  rfl
+
+/-- The product `(XY)X` of real symmetric matrices in this order is symmetric. -/
+private theorem sandwich_mem
+    (X Y : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    X.val * Y.val * X.val ∈ selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) := by
+  have hX := mem_iff_isSymm.mp X.property
+  have hY := mem_iff_isSymm.mp Y.property
+  rw [mem_iff_isSymm, Matrix.IsSymm]
+  simp [Matrix.transpose_mul, Matrix.mul_assoc, hX.eq, hY.eq]
+
+/-- The ambient sandwich product `(XY)X` belongs to the real symmetric submodule. -/
+@[expose] public def sandwich
+    (X Y : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  ⟨X.val * Y.val * X.val, by exact sandwich_mem X Y⟩
+
+/-- The matrix underlying the symmetric sandwich is the ambient product `(XY)X`. -/
+@[simp] public theorem coe_sandwich
+    (X Y : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    (sandwich X Y : Matrix (Fin n) (Fin n) ℝ) = X.val * Y.val * X.val :=
+  rfl
+
+/-- The third power of a real symmetric matrix is symmetric. -/
+private theorem cube_mem
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    X.val ^ (3 : ℕ) ∈ selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  mem_iff_isSymm.mpr ((mem_iff_isSymm.mp X.property).pow (3 : ℕ))
+
+/-- The ambient cube `X^3` belongs to the real symmetric submodule. -/
+@[expose] public def cube
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  ⟨X.val ^ (3 : ℕ), by exact cube_mem X⟩
+
+/-- The matrix underlying the symmetric cube is the ambient third power. -/
+@[simp] public theorem coe_cube
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    (cube X : Matrix (Fin n) (Fin n) ℝ) = X.val ^ (3 : ℕ) :=
+  rfl
+
+/-- Natural powers in the real symmetric submodule are induced by ambient matrix powers. -/
+public instance instPowNat :
+    Pow (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) ℕ where
+  pow X k := ⟨X.val ^ k, mem_iff_isSymm.mpr ((mem_iff_isSymm.mp X.property).pow k)⟩
+
+/-- Coercing a natural power of a real symmetric matrix gives its ambient matrix power. -/
+@[simp] public theorem coe_pow
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) (k : ℕ) :
+    ((X ^ k : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+      Matrix (Fin n) (Fin n) ℝ) = (X : Matrix (Fin n) (Fin n) ℝ) ^ k :=
+  rfl
+
+/-- For a real symmetric matrix `X` and a natural exponent `k`, `powerTrace k X`
+is the ambient trace of the symmetric power `X ^ k`. -/
+public abbrev powerTrace (k : ℕ)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
+  Matrix.trace ((X ^ k : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    Matrix (Fin n) (Fin n) ℝ)
+
+/- The notation for the trace of the `k`-th power of a real symmetric matrix. -/
+scoped[RealSymmetricMatrixSpace] notation "π[" k "]" => RealSymmetricMatrixSpace.powerTrace k
+
+/-- Expanding `π[k] X` gives the trace of the `k`-th power of the ambient matrix. -/
+public theorem powerTrace_def (k : ℕ)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    π[k] X = Matrix.trace ((X : Matrix (Fin n) (Fin n) ℝ) ^ k) :=
+  rfl
+
+open scoped MatrixOrder
+
+/-- The ambient functional-calculus absolute value is again a real symmetric matrix. -/
+private theorem abs_mem
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    CFC.abs X.val ∈ selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) := by
+  rw [mem_iff_isSymm]
+  exact Matrix.isHermitian_iff_isSymm.mp
+    (Matrix.nonneg_iff_posSemidef.mp (CFC.abs_nonneg X.val)).isHermitian
+
+/-- The absolute value of a real symmetric matrix is the ambient functional-calculus absolute
+value regarded as an element of the symmetric submodule. -/
+@[expose] public def abs
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  ⟨CFC.abs X.val, by exact abs_mem X⟩
+
+/-- Coercing the symmetric absolute value to a matrix recovers the ambient functional-calculus
+absolute value. -/
+@[simp] public theorem coe_abs
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    (abs X : Matrix (Fin n) (Fin n) ℝ) = CFC.abs X.val :=
+  rfl
+
+/-- The absolute value of a real symmetric matrix is positive semidefinite in the ambient
+matrix order. -/
+public theorem abs_nonneg
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    0 ≤ (abs X : Matrix (Fin n) (Fin n) ℝ) := by
+  rw [coe_abs]
+  exact CFC.abs_nonneg X.val
+
+end RealSymmetricMatrixSpace

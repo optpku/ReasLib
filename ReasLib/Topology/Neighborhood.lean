@@ -225,3 +225,16 @@ public theorem mem_interior_iff_exists_mem_nhds_subset {X : Type u} [Topological
     exact Filter.mem_of_superset hV hVC
 
 end Neighborhood
+
+/-- A point lies in the interior of a set in a pseudometric space if and only if some
+positive-radius open ball centered at the point is contained in the set. -/
+public theorem Metric.mem_interior_iff_exists_ball_subset {X : Type u} [PseudoMetricSpace X]
+    {s : Set X} {x : X} :
+    x ∈ interior s ↔ ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ s :=
+  mem_interior_iff_mem_nhds.trans Metric.mem_nhds_iff
+
+/-- An interior point of a set in a pseudometric space is the center of a positive-radius open
+ball contained in the set. -/
+public theorem Metric.exists_ball_subset_of_mem_interior {X : Type u} [PseudoMetricSpace X]
+    {s : Set X} {x : X} (hx : x ∈ interior s) : ∃ r > 0, Metric.ball x r ⊆ s :=
+  Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hx)

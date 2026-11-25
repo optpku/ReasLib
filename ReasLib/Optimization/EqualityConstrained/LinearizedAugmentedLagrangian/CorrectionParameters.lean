@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseParameters
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -779,6 +780,74 @@ from the uncorrected scalar bounds in positive constraint dimension. -/
       multiplierPrimalConstant_le_of_baseBounds hm delta beta rho multiplierBound
         hBaseParameter hBaseModel hBasePenalty }
 
+/-- The base parameter inequalities imply the corrected multiplier-bound inequality. -/
+theorem parameterBound_le_of_base {h : EqualityConstrained.Regularity f c}
+    (base : LALM.Base.AdmissibleParameters h) :
+    (h.gradientBound + base.beta * base.delta +
+      base.rho * h.constraintGradientBound * errorFactor h base.delta *
+        base.delta ^ 2) / h.licqModulus ≤ base.multiplierBound := by
+  exact parameterBound_le_of_baseBounds base.delta base.beta base.rho base.multiplierBound
+    base.parameterBound_le (by simpa only [LALM.Base.modelConstant_def] using base.modelConstant_le)
+
+/-- The base model inequality implies its corrected counterpart. -/
+theorem modelConstant_le_of_base {h : EqualityConstrained.Regularity f c}
+    (base : LALM.Base.AdmissibleParameters h) :
+    modelConstant h base.delta base.rho base.multiplierBound ≤
+      3 * base.beta / 8 := by
+  exact modelConstant_le_of_baseBounds base.delta base.beta base.rho base.multiplierBound
+    base.parameterBound_le (by simpa only [LALM.Base.modelConstant_def] using base.modelConstant_le)
+
+/-- The base multiplier-primal inequality implies its corrected counterpart in
+positive constraint dimension. -/
+theorem multiplierPrimalConstant_le_of_base
+    {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    8 * multiplierPrimalConstant h base.delta base.beta base.rho
+      base.multiplierBound / base.beta ≤ base.rho := by
+  apply multiplierPrimalConstant_le_of_baseBounds hm base.delta base.beta base.rho
+    base.multiplierBound base.parameterBound_le
+    (by simpa only [LALM.Base.modelConstant_def] using base.modelConstant_le)
+  simpa only [LALM.Base.multiplierPrimalConstant_def, LALM.Base.primalComparisonConstant_def,
+    LALM.Base.primalConstant_def] using base.multiplierPrimalConstant_le
+
+/-- In positive constraint dimension, convert the four base admissibility inequalities
+to their corrected counterparts while preserving the numerical parameter tuple. -/
+@[expose] def ofBase {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    AdmissibleParameters h :=
+  ofBaseBounds hm base.delta base.beta base.rho base.multiplierBound
+    base.parameterBound_le base.comparisonBound_le
+    (by simpa only [LALM.Base.modelConstant_def] using base.modelConstant_le)
+    (by simpa only [LALM.Base.multiplierPrimalConstant_def, LALM.Base.primalComparisonConstant_def,
+      LALM.Base.primalConstant_def] using base.multiplierPrimalConstant_le)
+
+/-- The containment conversion preserves the complete numerical parameter tuple. -/
+theorem ofBase_values {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    (ofBase hm base).values =
+      base.values := rfl
+
+/-- The containment conversion preserves the step-radius parameter. -/
+theorem ofBase_delta {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    (ofBase hm base).delta = base.delta := rfl
+
+/-- The containment conversion preserves the proximal parameter. -/
+theorem ofBase_beta {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    (ofBase hm base).beta = base.beta := rfl
+
+/-- The containment conversion preserves the penalty parameter. -/
+theorem ofBase_rho {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    (ofBase hm base).rho = base.rho := rfl
+
+/-- The containment conversion preserves the multiplier bound. -/
+theorem ofBase_multiplierBound {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) (base : LALM.Base.AdmissibleParameters h) :
+    (ofBase hm base).multiplierBound =
+      base.multiplierBound := rfl
+
 end AdmissibleParameters
 
 /-- Corrected admissible parameters together with the two bounds imposed by the
@@ -827,6 +896,28 @@ theorem spec {h : EqualityConstrained.Regularity f c}
   ⟨params.toAdmissibleParameters.spec.1,
     ⟨params.toAdmissibleParameters.spec.2,
       ⟨params.norm_multiplier₀_le, params.initialResidual_le⟩⟩⟩
+
+/-- In positive constraint dimension, convert initialized NR-LALM parameters to initialized
+NR-LALM+SOC parameters while preserving the complete numerical tuple and initialization. -/
+@[expose] def ofBase {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) {x₀ : EuclideanSpace ℝ (Fin n)}
+    {multiplier₀ : EuclideanSpace ℝ (Fin m)}
+    (base : LALM.Base.Parameters h x₀ multiplier₀) :
+    Parameters h x₀ multiplier₀ :=
+  { toAdmissibleParameters :=
+      AdmissibleParameters.ofBase hm base.toAdmissibleParameters
+    norm_multiplier₀_le := base.norm_multiplier₀_le
+    initialResidual_le := base.initialResidual_le }
+
+/-- The initialized containment conversion preserves the step radius, proximal
+parameter, penalty parameter, and multiplier bound. -/
+theorem ofBase_values {h : EqualityConstrained.Regularity f c}
+    (hm : 0 < m) {x₀ : EuclideanSpace ℝ (Fin n)}
+    {multiplier₀ : EuclideanSpace ℝ (Fin m)}
+    (base : LALM.Base.Parameters h x₀ multiplier₀) :
+    (ofBase hm base).toAdmissibleParameters.values =
+      base.toAdmissibleParameters.values := by
+  exact AdmissibleParameters.ofBase_values hm base.toAdmissibleParameters
 
 end Parameters
 

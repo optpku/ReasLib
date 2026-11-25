@@ -6,6 +6,9 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.StdBasis
 
 open scoped BigOperators
 
@@ -212,3 +215,201 @@ theorem isClique_iff_clique_indicator_valid_inequality_on_stableSetPolytope
       G.IsClique K ↔ ∀ ⦃x : V → ℝ⦄, x ∈ stableSetPolytope G → K.sum x ≤ 1)
 
 end StableSetPolytopeExtra
+
+section
+
+variable {V : Type} (G : SimpleGraph V)
+
+/-- The empty stable set has zero indicator vector. -/
+lemma stableSetIndicator_empty :
+    stableSetIndicator (∅ : Finset V) = 0 := by
+  ext v
+  exact stableSetIndicator_of_notMem (Finset.notMem_empty v)
+
+/-- Singleton stable sets give coordinate unit vectors. -/
+lemma stableSetIndicator_singleton [DecidableEq V] (v : V) :
+    stableSetIndicator ({v} : Finset V) = Pi.single v 1 := by
+  ext u
+  by_cases huv : u = v
+  · subst u
+    simpa using stableSetIndicator_of_mem (s := {v}) (Finset.mem_singleton_self v)
+  · rw [stableSetIndicator_of_notMem (s := {v}) (by simpa using huv)]
+    simp [huv]
+
+/-- Two-point indicators split as a sum of coordinate unit vectors. -/
+lemma stableSetIndicator_pair_of_ne [DecidableEq V] {v w : V} (hvw : v ≠ w) :
+    stableSetIndicator ({v, w} : Finset V) = Pi.single v 1 + Pi.single w 1 := by
+  ext u
+  by_cases huv : u = v
+  · subst u
+    rw [stableSetIndicator_of_mem (s := {v, w}) (Finset.mem_insert_self _ _)]
+    simp [hvw]
+  · by_cases huw : u = w
+    · subst u
+      rw [stableSetIndicator_of_mem (s := {v, w}) (by simp)]
+      simp [huv]
+    · rw [stableSetIndicator_of_notMem (s := {v, w}) (by simp [huv, huw])]
+      simp [huv, huw]
+
+open scoped Classical in
+/-- Singleton coordinate points belong to the stable-set polytope. -/
+lemma single_mem_stableSetPolytope (v : V) :
+    (Pi.single v (1 : ℝ) : V → ℝ) ∈ stableSetPolytope G := by
+  classical
+  -- Rewrite the singleton indicator into the corresponding sparse coordinate vector.
+  simpa [stableSetIndicator_singleton] using
+    (stableSetIndicator_mem_stableSetPolytope G
+      (by simp : G.IsIndepSet ({v} : Finset V)))
+
+open scoped Classical in
+/-- Stable pairs give sparse two-coordinate points of the stable-set
+polytope. -/
+lemma add_single_mem_stableSetPolytope_of_isIndepSet_pair {u v : V} (huv : u ≠ v)
+    (huv_indep : G.IsIndepSet ({u, v} : Finset V)) :
+    (Pi.single u (1 : ℝ) + Pi.single v 1 : V → ℝ) ∈ stableSetPolytope G := by
+  classical
+  simpa [stableSetIndicator_pair_of_ne huv] using
+    (stableSetIndicator_mem_stableSetPolytope G huv_indep)
+
+open scoped Classical in
+/-- `0` together with the coordinate unit vectors is affinely
+independent in `ℝ^V`. -/
+private lemma affineIndependentNoneOrSingle :
+    AffineIndependent ℝ
+      (fun o : Option V ↦ Option.elim o (0 : V → ℝ) (fun v ↦ Pi.single v (1 : ℝ))) := by
+  classical
+  let p : Option V → V → ℝ :=
+    fun o ↦ Option.elim o (0 : V → ℝ) (fun v ↦ Pi.single v (1 : ℝ))
+  let e : {o : Option V // o ≠ none} → V := fun o ↦
+    match o with
+    | ⟨none, hnone⟩ => False.elim (hnone rfl)
+    | ⟨some v, _⟩ => v
+  have he_injective : Function.Injective e := by
+    intro a b hab
+    rcases a with ⟨oa, hoa⟩
+    rcases b with ⟨ob, hob⟩
+    cases oa with
+    | none => exact False.elim (hoa rfl)
+    | some va =>
+        cases ob with
+        | none => exact False.elim (hob rfl)
+        | some vb =>
+            simp only [ne_eq] at hab
+            subst hab
+            rfl
+  -- Affine independence reduces to linear independence of the standard basis.
+  rw [affineIndependent_iff_linearIndependent_vsub ℝ p none]
+  have hvsub :
+      (fun i : {o : Option V // o ≠ none} ↦ (p i -ᵥ p none : V → ℝ)) =
+        fun i : {o : Option V // o ≠ none} ↦ Pi.single (e i) (1 : ℝ) := by
+    funext i
+    rcases i with ⟨o, ho⟩
+    cases o with
+    | none => exact False.elim (ho rfl)
+    | some v =>
+        simp [p, e, vsub_eq_sub]
+  rw [hvsub]
+  exact (Pi.linearIndependent_single_one V ℝ).comp e he_injective
+
+/-- The stable-set polytope spans the whole ambient function space. -/
+theorem affineSpan_stableSetPolytope_eq_top [Finite V] :
+    affineSpan ℝ (stableSetPolytope G) = ⊤ := by
+  classical
+  let _ : Fintype V := Fintype.ofFinite V
+  let p : Option V → V → ℝ :=
+    fun o ↦ Option.elim o (0 : V → ℝ) (fun v ↦ Pi.single v (1 : ℝ))
+  have hp : Set.range p ⊆ stableSetPolytope G := by
+    intro x hx
+    rcases hx with ⟨o, rfl⟩
+    cases o with
+    | none =>
+        -- The origin comes from the empty stable set.
+        have h0 : stableSetIndicator (∅ : Finset V) ∈ stableSetPolytope G :=
+          stableSetIndicator_mem_stableSetPolytope G
+            (by simp : G.IsIndepSet (∅ : Finset V))
+        simpa [p, stableSetIndicator_empty] using h0
+    | some v =>
+        simpa [p] using single_mem_stableSetPolytope G v
+  have hp_affine : AffineIndependent ℝ p := by
+    -- The chosen family is exactly the origin plus the coordinate unit vectors.
+    simpa [p] using (affineIndependentNoneOrSingle (V := V))
+  have htop : affineSpan ℝ (Set.range p) = ⊤ := by
+    -- The family has `|V| + 1` points in an ambient space of dimension `|V|`.
+    have hcard : Fintype.card (Option V) = Fintype.card V + 1 := by
+      simp
+    exact hp_affine.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr (by
+      rw [Module.finrank_fintype_fun_eq_card]
+      exact hcard)
+  have hmono : affineSpan ℝ (Set.range p) ≤ affineSpan ℝ (stableSetPolytope G) :=
+    affineSpan_mono ℝ hp
+  -- A superset of a spanning affine family has full affine span.
+  exact top_unique (by simpa [htop] using hmono)
+
+/-- A dot-product inequality that holds on every stable-set vertex holds
+on the whole stable-set polytope. -/
+lemma dotProduct_le_of_mem_stableSetPolytope [Fintype V]
+    {c : V → ℝ} {δ : ℝ}
+    (hvertex : ∀ s : Finset V, G.IsIndepSet s → c ⬝ᵥ stableSetIndicator s ≤ δ)
+    {x : V → ℝ} (hx : x ∈ stableSetPolytope G) :
+    c ⬝ᵥ x ≤ δ := by
+  classical
+  let H : Set (V → ℝ) := {y : V → ℝ | c ⬝ᵥ y ≤ δ}
+  have hconvex : Convex ℝ H := by
+    -- A dot-product inequality cuts out a linear halfspace.
+    simpa [H, dotProductBilin_apply_apply] using
+      convex_halfSpace_le (dotProductBilin ℝ ℝ c).isLinear δ
+  have hsubset : convexHull ℝ (stableSetVertices G) ⊆ H := by
+    refine convexHull_min ?_ hconvex
+    intro y hy
+    rw [mem_stableSetVertices_iff] at hy
+    rcases hy with ⟨s, hs, rfl⟩
+    exact hvertex s hs
+  rw [stableSetPolytope_eq_convexHull] at hx
+  exact hsubset hx
+
+/-- Summing the coordinates of a stable-set indicator counts its support. -/
+lemma sum_stableSetIndicator_eq_card [Fintype V] (s : Finset V) :
+    (∑ v, stableSetIndicator s v) = s.card := by
+  classical
+  -- Each active coordinate contributes `1`, and each inactive coordinate contributes `0`.
+  simp [stableSetIndicator]
+
+end
+
+namespace SimpleGraph
+
+variable {V : Type} (G : SimpleGraph V) [Fintype V]
+
+/-- The equality face of `stableSetPolytope G` cut out by the stability-number inequality. -/
+def stableSetCardinalityFace : Set (V → ℝ) :=
+  {x | x ∈ stableSetPolytope G ∧ ∑ i, x i = (G.indepNum : ℝ)}
+
+/-- Membership in `stableSetCardinalityFace G` means belonging to `stableSetPolytope G` and
+saturating the stability-number inequality. -/
+theorem mem_stableSetCardinalityFace_iff (x : V → ℝ) :
+    x ∈ stableSetCardinalityFace G ↔ x ∈ stableSetPolytope G ∧ ∑ i, x i = (G.indepNum : ℝ) :=
+  Iff.rfl
+
+/-- The face equation in `stableSetCardinalityFace G` can be read as the all-ones dot product. -/
+theorem mem_stableSetCardinalityFace_iff_one_dotProduct (x : V → ℝ) :
+    x ∈ stableSetCardinalityFace G ↔
+      x ∈ stableSetPolytope G ∧ (1 : V → ℝ) ⬝ᵥ x = (G.indepNum : ℝ) := by
+  rw [mem_stableSetCardinalityFace_iff]
+  simp [one_dotProduct]
+
+/-- The sum of the coordinates of any point in the stable-set polytope of a finite graph is
+at most its stability number, expressed using the all-ones dot product. -/
+theorem one_dotProduct_le_indepNum_of_mem_stableSetPolytope {x : V → ℝ}
+    (hx : x ∈ stableSetPolytope G) :
+    (1 : V → ℝ) ⬝ᵥ x ≤ (G.indepNum : ℝ) := by
+  -- It is enough to check the inequality on stable-set vertices and then use convexity.
+  refine dotProduct_le_of_mem_stableSetPolytope G ?_ hx
+  intro s hs
+  calc
+    (1 : V → ℝ) ⬝ᵥ stableSetIndicator s = (∑ v, stableSetIndicator s v) := by
+      simp [dotProduct]
+    _ = (s.card : ℝ) := sum_stableSetIndicator_eq_card s
+    _ ≤ (G.indepNum : ℝ) := by
+      exact_mod_cast hs.card_le_indepNum
+
+end SimpleGraph

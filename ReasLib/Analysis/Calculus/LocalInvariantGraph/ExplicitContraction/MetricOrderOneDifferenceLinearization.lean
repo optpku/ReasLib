@@ -28,7 +28,7 @@ recurrence.  The denominator is evaluated at the candidate section, while the ce
 term contains the output of a fixed slope section.  No second derivative of the graph is used.
 -/
 
-/-- Supporting fact: the selected inverse center map cancels the center map. -/
+/-- The selected inverse center map cancels the center map at every source coordinate. -/
 theorem MetricGraphTransformData.inverseCenter_centerMap
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
@@ -36,8 +36,8 @@ theorem MetricGraphTransformData.inverseCenter_centerMap
   rw [d.inverseCenter_eq zeta]
   exact Function.leftInverse_invFun (d.centerMap_bijective zeta).1 u
 
-/-- Supporting fact: before using the cone self-map inequality, the explicit
-order-one slope value satisfies the sharper numerator-over-denominator bound. -/
+/-- The explicit order-one slope value is bounded pointwise by the numerator bound
+times the reciprocal of the lower denominator bound, before the cone self-map estimate. -/
 theorem norm_metricOrderOneSlopeValue_le_sharp
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -61,8 +61,8 @@ theorem norm_metricOrderOneSlopeValue_le_sharp
         (d.lower : ℝ)⁻¹ := by
       ring
 
-/-- Supporting fact: a fixed slope section obeys the sharp pointwise
-numerator-over-denominator bound, without assuming differentiability of the section. -/
+/-- A fixed slope section satisfies the sharp pointwise numerator-over-denominator
+bound without any differentiability assumption on the section. -/
 theorem MetricSlopeSection.norm_apply_le_sharp_of_fixed
     {d : MetricGraphTransformData X}
     {zeta : SmallLipschitzGraph X d.radius d.slope}
@@ -81,8 +81,8 @@ theorem MetricSlopeSection.norm_apply_le_sharp_of_fixed
     _ ≤ ((d.linearRate : ℝ) * (d.slope : ℝ) + (d.epsilon : ℝ)) *
         (d.lower : ℝ)⁻¹ := norm_metricOrderOneSlopeValue_le_sharp d zeta b y
 
-/-- Supporting fact: at a fixed slope section, the numerator equals the
-candidate denominator times the fixed output over the corresponding center coordinate. -/
+/-- For a fixed slope section `b`, the numerator equals the denominator at `b`
+acting on the fixed output at the corresponding center coordinate. -/
 theorem metricOrderOneNumerator_eq_denominator_smul_fixedValue
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -105,9 +105,9 @@ theorem metricOrderOneNumerator_eq_denominator_smul_fixedValue
   rw [smul_smul, mul_inv_cancel₀ hdenominator_ne, one_smul] at hscaled
   exact hscaled
 
-/-- Supporting fact: the exact finite-difference coefficient of the rational
-order-one slope transform.  Its denominator is taken at the candidate `c`, and its rank-one
-feedback uses the fixed output `b (centerMap zeta u)`. -/
+/-- The continuous linear coefficient for finite differences of the rational order-one
+slope transform takes its denominator at the candidate `c`. Its rank-one feedback
+uses the reference output `b.1 (d.centerMap zeta u)`. -/
 def metricOrderOneDifferenceCoefficient
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -116,8 +116,8 @@ def metricOrderOneDifferenceCoefficient
     (d.L + derivFiber d zeta u -
       (derivCenterFiber d zeta u).smulRight (b.1 (d.centerMap zeta u)))
 
-/-- Supporting fact: application of the order-one difference coefficient
-exposes its fiber term and fixed-output center feedback. -/
+/-- Applying the order-one difference coefficient to a vector scales the fiber term
+minus the center feedback from the reference output by the reciprocal candidate denominator. -/
 theorem metricOrderOneDifferenceCoefficient_apply
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -128,8 +128,8 @@ theorem metricOrderOneDifferenceCoefficient_apply
           (derivCenterFiber d zeta u w) • b.1 (d.centerMap zeta u)) := by
   rfl
 
-/-- Supporting fact: at `y = centerMap zeta u`, subtracting a fixed slope
-section from the transformed candidate is the difference coefficient applied to `c u - b u`. -/
+/-- At `d.centerMap zeta u`, subtracting a fixed slope section from the transformed
+candidate gives the difference coefficient applied to `c.1 u - b.1 u`. -/
 theorem metricOrderOneSlopeOperator_sub_fixed_apply_centerMap
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -157,8 +157,9 @@ theorem metricOrderOneSlopeOperator_sub_fixed_apply_centerMap
     ← hnumerator_sub, ← hdenominator_sub, hcollapse, smul_sub, smul_smul,
     inv_mul_cancel₀ hdenominator_ne, one_smul]
 
-/-- Supporting fact: the exact order-one difference coefficient has the sharp
-pointwise bound `metricGraphTransformRate * lower⁻¹`, paid for by the fixed slope output bound. -/
+/-- For a fixed reference section, the sharp pointwise slope bound controls the
+center feedback in the difference coefficient. The norm of its value on a vector is bounded
+by `metricGraphTransformRate * lower⁻¹` times the norm of that vector. -/
 theorem metricOrderOneDifferenceCoefficient_apply_norm_le
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)
@@ -259,8 +260,8 @@ theorem metricOrderOneDifferenceCoefficient_apply_norm_le
         (d.lower : ℝ)⁻¹) * ‖w‖ := by
       ring
 
-/-- Supporting infrastructure: the operator norm of the exact order-one difference coefficient is
-bounded by `metricGraphTransformRate * lower⁻¹`. -/
+/-- For a fixed reference section, the operator norm of the exact order-one difference
+coefficient is bounded by `metricGraphTransformRate * lower⁻¹`. -/
 theorem norm_metricOrderOneDifferenceCoefficient_le
     (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope)

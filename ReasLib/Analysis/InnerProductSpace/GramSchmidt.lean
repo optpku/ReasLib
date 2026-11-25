@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
@@ -145,5 +146,77 @@ theorem gramSchmidtEqOfStepOne
   simpa [coe_gramSchmidtBasis] using
     congrArg (fun b : Basis (Fin n) ℝ E ↦ (b : Fin n → E))
       (basisReductionStepOnePreservesGramSchmidtBasis B B' hstep)
+
+/-- The `j`-th Gram-Schmidt vector pairs with `b j` by its norm square. -/
+lemma inner_basis_eq_norm_sq
+    (b : Basis (Fin n) ℝ E) (j : Fin n) :
+    ⟪gramSchmidt ℝ b j, b j⟫_ℝ = ‖gramSchmidt ℝ b j‖ ^ 2 := by
+  -- Expand `b j` into its Gram-Schmidt part plus earlier orthogonal directions.
+  rw [gramSchmidt_def'' ℝ b j]
+  simp only [inner_add_right, inner_sum, inner_smul_right]
+  have hsum :
+      ∑ i ∈ Finset.Iio j,
+        (⟪gramSchmidt ℝ b i, b j⟫_ℝ / ‖gramSchmidt ℝ b i‖ ^ 2) *
+          ⟪gramSchmidt ℝ b j, gramSchmidt ℝ b i⟫_ℝ = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    have hij : i < j := Finset.mem_Iio.mp hi
+    simp [gramSchmidt_orthogonal ℝ b hij.ne']
+  simp [hsum]
+
+/-- The normalized Gram-Schmidt vector at index `i` pairs with `B i` by the
+norm of the unnormalized Gram-Schmidt vector. -/
+lemma normed_inner_basis_self_eq_norm
+    {n : ℕ}
+    (B : Basis (Fin n) ℝ E)
+    (i : Fin n) :
+    ⟪gramSchmidtNormed ℝ B i, B i⟫_ℝ = ‖gramSchmidt ℝ B i‖ := by
+  have hg_ne : gramSchmidt ℝ B i ≠ 0 :=
+    InnerProductSpace.gramSchmidt_ne_zero (𝕜 := ℝ) (f := B) i B.linearIndependent
+  have hnorm_ne : ‖gramSchmidt ℝ B i‖ ≠ 0 := norm_ne_zero_iff.mpr hg_ne
+  -- Normalize the diagonal Gram-Schmidt pairing by the norm of the Gram-Schmidt vector.
+  calc
+    ⟪gramSchmidtNormed ℝ B i, B i⟫_ℝ
+        = (‖gramSchmidt ℝ B i‖ : ℝ)⁻¹ * ⟪gramSchmidt ℝ B i, B i⟫_ℝ := by
+            simp [gramSchmidtNormed, inner_smul_left]
+    _ = (‖gramSchmidt ℝ B i‖ : ℝ)⁻¹ * ‖gramSchmidt ℝ B i‖ ^ 2 := by
+          rw [ReasLib.GramSchmidt.inner_basis_eq_norm_sq B i]
+    _ = ‖gramSchmidt ℝ B i‖ := by
+          rw [pow_two]
+          field_simp [hnorm_ne]
+
+open scoped BigOperators
+
+/-- The diagonal coordinate in the Gram–Schmidt orthonormal basis is the norm of the
+corresponding unnormalized Gram–Schmidt vector. -/
+lemma orthonormalBasis_inner_self_eq_norm [FiniteDimensional ℝ E]
+    (b : Basis (Fin n) ℝ E) (i : Fin n) :
+    let ob := gramSchmidtOrthonormalBasis (Module.finrank_eq_card_basis b) b
+    ⟪ob i, b i⟫_ℝ = ‖gramSchmidtBasis b i‖ := by
+  dsimp only
+  have hne : gramSchmidt ℝ b i ≠ 0 := gramSchmidt_ne_zero i b.linearIndependent
+  have hnormed : gramSchmidtNormed ℝ b i ≠ 0 := by simp [gramSchmidtNormed, hne]
+  rw [gramSchmidtOrthonormalBasis_apply _ hnormed]
+  simpa only [coe_gramSchmidtBasis] using normed_inner_basis_self_eq_norm b i
+
+/-- The absolute determinant of a basis in any orthonormal reference basis equals the
+product of the norms of its unnormalized Gram–Schmidt vectors. -/
+theorem abs_det_eq_prod_norm [FiniteDimensional ℝ E]
+    (e : OrthonormalBasis (Fin n) ℝ E) (b : Basis (Fin n) ℝ E) :
+    |e.toBasis.det b| = ∏ i, ‖gramSchmidtBasis b i‖ := by
+  let hdim := Module.finrank_eq_card_basis b
+  let ob := gramSchmidtOrthonormalBasis hdim b
+  have hchange : |e.toBasis.det ob| = 1 := by
+    rcases e.det_to_matrix_orthonormalBasis_real ob with h | h <;> simp [h]
+  have hdet : e.toBasis.det b = e.toBasis.det ob * ob.toBasis.det b := by
+    have h := congrArg (fun f : (E [⋀^Fin n]→ₗ[ℝ] ℝ) ↦ f b)
+      (e.toBasis.det.eq_smul_basis_det ob.toBasis)
+    simpa only [AlternatingMap.smul_apply, smul_eq_mul, OrthonormalBasis.coe_toBasis] using h
+  have hdiag : ∀ i, ⟪ob i, b i⟫_ℝ = ‖gramSchmidtBasis b i‖ :=
+    orthonormalBasis_inner_self_eq_norm b
+  rw [hdet, abs_mul, hchange, one_mul, show ob.toBasis.det b = ∏ i, ⟪ob i, b i⟫_ℝ from
+    gramSchmidtOrthonormalBasis_det hdim b]
+  simp_rw [hdiag]
+  exact abs_of_nonneg (Finset.prod_nonneg fun i _ ↦ norm_nonneg _)
 
 end ReasLib.GramSchmidt

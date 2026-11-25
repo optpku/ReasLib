@@ -58,6 +58,30 @@ private theorem admissibleDivergence_memLp_top
       (g := fun y : EuclideanSpace ℝ (Fin d) ↦ y.ofLp i) rfl
   exact hcontinuous.memLp_top_of_hasCompactSupport hsupport (domainMeasure Ω)
 
+/-- The product of an `L¹(Ω)` representative and the divergence of an admissible test field
+is integrable on `Ω`. -/
+lemma integrable_mul_admissibleDivergence
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+    (v : AdmissibleTestField Ω) :
+    MeasureTheory.Integrable (fun x ↦ f x * admissibleDivergence v x) (domainMeasure Ω) := by
+  -- The `L¹` representative of `f` pairs integrably with the `L∞` divergence factor.
+  have hf : MeasureTheory.MemLp (fun x ↦ f x) 1 (domainMeasure Ω) := by
+    simpa using MeasureTheory.Lp.memLp f
+  exact hf.integrable_mul (admissibleDivergence_memLp_top v)
+
+/-- Negating the scalar function in the divergence integral gives the pairing against
+the negated admissible test field. -/
+lemma integral_neg_mul_admissibleDivergence
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+    (v : AdmissibleTestField Ω) :
+    (∫ x, (-(f x)) * admissibleDivergence v x ∂domainMeasure Ω) =
+      admissibleDivergencePairing f v.negate := by
+  -- Rewrite the negated divergence through `v.negate` and simplify the pointwise product.
+  rw [admissibleDivergencePairing_def]
+  simp [admissibleDivergence_negate, mul_comm]
+
 /-- Pairing an `L¹(Ω)` function with the divergence of a fixed admissible test field
 defines a continuous real linear functional on `L¹(Ω)`. -/
 def admissibleDivergencePairingL1CLM

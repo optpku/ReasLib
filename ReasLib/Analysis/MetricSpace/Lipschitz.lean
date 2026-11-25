@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 
@@ -66,3 +67,65 @@ public theorem exists_lipschitzWith_iff_exists_pos {X : Type u} {Y : Type v}
     exact ⟨K + 1, by positivity, hK.weaken (le_add_of_nonneg_right zero_le_one)⟩
   · rintro ⟨K, -, hK⟩
     exact ⟨K, hK⟩
+
+section
+
+variable {X : Type u} {Z : Type v}
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Z]
+
+/-- `f` is locally Lipschitz at `x` within `Y` if it is Lipschitz on some
+neighborhood of `x` relative to `Y`. -/
+@[expose] public def LocallyLipschitzWithinAt (Y : Set X) (f : X → Z) (x : Y) : Prop :=
+  ∃ K : NNReal, ∃ t ∈ nhdsWithin (x : X) Y, LipschitzOnWith K f t
+
+/-- Unfolding formula for `LocallyLipschitzWithinAt`. -/
+public theorem locallyLipschitzWithinAt_iff {Y : Set X} {f : X → Z} {x : Y} :
+    LocallyLipschitzWithinAt Y f x ↔
+      ∃ K : NNReal, ∃ t ∈ nhdsWithin (x : X) Y, LipschitzOnWith K f t :=
+  Iff.rfl
+
+/-- A locally Lipschitz map on `Y` is locally Lipschitz relative to `Y` at every point of `Y`. -/
+public theorem LocallyLipschitzOn.locallyLipschitzWithinAt
+    {Y : Set X} {f : X → Z} (h : LocallyLipschitzOn Y f) (x : Y) :
+    LocallyLipschitzWithinAt Y f x :=
+  h x.2
+
+/-- A map is locally Lipschitz on `Y` exactly when it is locally Lipschitz relative to `Y`
+at every point of `Y`. -/
+public theorem locallyLipschitzOn_iff_forall_locallyLipschitzWithinAt
+    {Y : Set X} {f : X → Z} :
+    LocallyLipschitzOn Y f ↔ ∀ x : Y, LocallyLipschitzWithinAt Y f x := by
+  constructor
+  · intro h x
+    exact h.locallyLipschitzWithinAt x
+  · intro h x hx
+    exact h ⟨x, hx⟩
+
+end
+
+open scoped BigOperators
+
+/-- A finite pointwise convex combination of `1`-Lipschitz maps from a common
+pseudometric space into a real normed space is `1`-Lipschitz. -/
+public theorem LipschitzWith.convex_sum
+    {I X F : Type*} [Fintype I] [PseudoMetricSpace X]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (β : I → ℝ) (R : I → X → F) (hR : ∀ i, LipschitzWith 1 (R i))
+    (hβ : ∀ i, 0 ≤ β i) (hβ_sum : ∑ i, β i = 1) :
+    LipschitzWith 1 (fun x : X ↦ ∑ i, β i • R i x) := by
+  refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
+  calc
+    dist (∑ i, β i • R i x) (∑ i, β i • R i y)
+        = ‖∑ i, β i • (R i x - R i y)‖ := by
+          simp only [dist_eq_norm, smul_sub, Finset.sum_sub_distrib]
+    _ ≤ ∑ i, ‖β i • (R i x - R i y)‖ := norm_sum_le _ _
+    _ = ∑ i, β i * ‖R i x - R i y‖ := by
+          refine Finset.sum_congr rfl fun i _ ↦ ?_
+          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hβ i)]
+    _ ≤ ∑ i, β i * dist x y := by
+          refine Finset.sum_le_sum fun i _ ↦ ?_
+          have hi : ‖R i x - R i y‖ ≤ dist x y := by
+            simpa [dist_eq_norm] using (hR i).dist_le_mul x y
+          exact mul_le_mul_of_nonneg_left hi (hβ i)
+    _ = (∑ i, β i) * dist x y := by rw [Finset.sum_mul]
+    _ = (↑(1 : NNReal) : ℝ) * dist x y := by rw [hβ_sum, NNReal.coe_one]

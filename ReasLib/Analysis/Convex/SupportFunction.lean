@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 public import ReasLib.Analysis.Convex.Cone
 public import ReasLib.Analysis.Convex.PolarCone
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -32,30 +33,23 @@ open InnerProductSpace (toDualMap)
 
 @[expose] public section
 
+/-- The real-valued support function of a set of finite real coordinate vectors sends a
+direction to the real supremum of its dot products with vectors in the set. -/
+noncomputable def supportFunction {ι : Type u} [Fintype ι] (C : Set (ι → ℝ)) :
+    (ι → ℝ) → ℝ :=
+  fun x => sSup {r : ℝ | ∃ y ∈ C, r = dotProduct x y}
+
+/-- The real support function at `x` is the real supremum of the dot products of `x`
+with the vectors in `C`. -/
+theorem supportFunction_apply {ι : Type u} [Fintype ι] (C : Set (ι → ℝ)) (x : ι → ℝ) :
+    supportFunction C x = sSup {r : ℝ | ∃ y ∈ C, r = dotProduct x y} :=
+  rfl
+
 namespace SupportFunction
 
 section Dual
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
-
-/-- The support function of a set `C` in a real vector space `E`, the extended-real-valued
-function on the dual space `Module.Dual ℝ E` that sends a dual vector `y` to the supremum of the
-pairings `y x` over `x ∈ C`. -/
-noncomputable def support_function (C : Set E) : Module.Dual ℝ E → EReal :=
-  fun y ↦ sSup ((fun x : E ↦ (y x : EReal)) '' C)
-
-/-- Evaluating the support function of `C` at a dual vector `y` gives the supremum of the
-pairings `y x` over `x ∈ C`. -/
-@[simp]
-lemma support_function_apply (C : Set E) (y : Module.Dual ℝ E) :
-    support_function C y = sSup ((fun x : E ↦ (y x : EReal)) '' C) :=
-  rfl
-
-/-- Every point of a set gives a lower bound on its support function. -/
-theorem le_support_function_of_mem {C : Set E} {x : E} (hx : x ∈ C) (y : Module.Dual ℝ E) :
-    (y x : EReal) ≤ support_function C y := by
-  rw [support_function_apply]
-  exact le_sSup ⟨x, hx, rfl⟩
 
 /-- The support function of a nonempty set is strictly above bottom. -/
 theorem bot_lt_support_function (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) :
@@ -71,13 +65,6 @@ theorem bot_lt_support_function (C : Set E) (hC : C.Nonempty) (y : Module.Dual �
 theorem support_function_ne_bot (C : Set E) (hC : C.Nonempty) (y : Module.Dual ℝ E) :
     support_function C y ≠ ⊥ :=
   ne_of_gt (bot_lt_support_function C hC y)
-
-/-- If the pairing image has greatest element `a`, then the support function equals `a`. -/
-theorem support_function_eq_of_isGreatest_image (C : Set E) (y : Module.Dual ℝ E) {a : EReal}
-    (hmax : IsGreatest ((fun x : E ↦ (y x : EReal)) '' C) a) :
-    support_function C y = a := by
-  rw [support_function_apply]
-  exact hmax.csSup_eq
 
 /-- The support function of a nonempty finite set is the maximum of its dual pairings. -/
 theorem support_function_finset_eq_sup' (s : Finset E) (hs : s.Nonempty) (y : Module.Dual ℝ E) :
@@ -100,48 +87,42 @@ theorem support_function_iUnion_apply
   rw [support_function_apply, Set.image_iUnion, sSup_iUnion]
   simp_rw [support_function_apply]
 
-/-- A linear functional has the same support function on a set and on its convex hull. -/
-theorem support_function_convexHull_dual_apply (A : Set E) (l : Module.Dual ℝ E) :
-    support_function (convexHull ℝ A) l = support_function A l := by
-  rw [support_function_apply, support_function_apply]
-  refine le_antisymm ?_ ?_
-  · refine sSup_le ?_
-    rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨z, hzA, hzy⟩ :=
-      (LinearMap.convexOn l (convex_univ : Convex ℝ (Set.univ : Set E))).exists_ge_of_mem_convexHull
-        (Set.subset_univ A) hy
-    exact
-      (show (l y : EReal) ≤ (l z : EReal) from by exact_mod_cast hzy).trans <|
-        le_sSup ⟨z, hzA, rfl⟩
-  · refine sSup_le ?_
-    rintro _ ⟨y, hy, rfl⟩
-    exact le_sSup ⟨y, subset_convexHull ℝ A hy, rfl⟩
-
 end Dual
+
+section ContinuousDual
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- The support function of a subset `Ω` of a real normed space sends each continuous linear
+functional `ξ` to the extended-real supremum of the pairings `ξ x` over `x ∈ Ω`. The supremum
+is bottom when `Ω` is empty. -/
+noncomputable def support_function_continuous (Ω : Set X) : (X →L[ℝ] ℝ) → EReal :=
+  fun ξ ↦ support_function Ω ξ.toLinearMap
+
+/-- The support function at a continuous linear functional `ξ` is the supremum of its
+extended-real evaluations on the set `Ω`. -/
+@[simp] theorem support_function_continuous_apply (Ω : Set X) (ξ : X →L[ℝ] ℝ) :
+    support_function_continuous Ω ξ = sSup ((fun x : X ↦ (ξ x : EReal)) '' Ω) := rfl
+
+/-- The support function of the empty set at any continuous linear functional is the empty
+supremum `⊥`. -/
+@[simp] theorem support_function_continuous_empty (ξ : X →L[ℝ] ℝ) :
+    support_function_continuous (∅ : Set X) ξ = ⊥ := by
+  rw [support_function_continuous_apply, Set.image_empty, sSup_empty]
+
+/-- The value of a continuous linear functional `ξ` at any point of `Ω`, coerced to
+`EReal`, is bounded above by the support function of `Ω` at `ξ`. -/
+theorem le_support_function_continuous_of_mem {Ω : Set X} (ξ : X →L[ℝ] ℝ) {x : X}
+    (hx : x ∈ Ω) : (ξ x : EReal) ≤ support_function_continuous Ω ξ :=
+  le_support_function_of_mem hx ξ.toLinearMap
+
+end ContinuousDual
 
 section Primal
 
 open scoped InnerProductSpace Pointwise
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- The primal support function of a set `C` in a real inner product space, obtained by
-evaluating the support function along the Riesz map `toDualMap ℝ E`. -/
-noncomputable abbrev support_function_primal (C : Set E) : E → EReal :=
-  fun x ↦ support_function C (toDualMap ℝ E x)
-
-/-- Evaluating the primal support function of `C` at `x` is the support function of `C` at the
-dual vector corresponding to `x`. -/
-@[simp]
-theorem support_function_primal_apply (C : Set E) (x : E) :
-    support_function_primal C x = support_function C (toDualMap ℝ E x) :=
-  rfl
-
-/-- The primal support function equals the supremum of the inner-product pairings with the points
-of the set. -/
-theorem support_function_eq_sSup (C : Set E) (x : E) :
-    support_function_primal C x = sSup ((fun c : E ↦ (inner ℝ x c : EReal)) '' C) := by
-  simp [support_function_primal, support_function_apply]
 
 /-- The extended-real inner-product image of a Minkowski sum in a fixed direction is the
 pairwise-sum image of the two inner-product images. -/
@@ -210,68 +191,6 @@ epigraph. -/
 theorem support_function_isConvexFunction (C : Set E) :
     is_convex_function (support_function_primal C) :=
   (support_function_closed_and_convex C).2
-
-/-- Replacing a set by its topological closure does not change its primal support function. -/
-lemma support_function_eq_support_function_closure (A : Set E) :
-    support_function_primal A = support_function_primal (closure A) := by
-  ext x
-  rw [support_function_eq_sSup, support_function_eq_sSup]
-  refine le_antisymm ?_ ?_
-  · refine sSup_le ?_
-    rintro _ ⟨y, hyA, rfl⟩
-    exact le_sSup ⟨y, subset_closure hyA, rfl⟩
-  · refine sSup_le ?_
-    rintro _ ⟨y, hyA, rfl⟩
-    let f : E → EReal := fun z ↦ (inner ℝ x z : EReal)
-    have hf_cont : Continuous f := by
-      simpa [f, InnerProductSpace.toDualMap_apply_apply] using!
-        (continuous_coe_real_ereal.comp (toDualMap ℝ E x).continuous)
-    have hsubset : f '' A ⊆ Set.Iic (sSup (f '' A)) := by
-      rintro _ ⟨z, hzA, rfl⟩
-      exact le_sSup (Set.mem_image_of_mem f hzA)
-    have hclosure :
-        closure (f '' A) ⊆ Set.Iic (sSup (f '' A)) :=
-      closure_minimal hsubset isClosed_Iic
-    have hy_mem : f y ∈ closure (f '' A) := by
-      exact (image_closure_subset_closure_image hf_cont) ⟨y, hyA, rfl⟩
-    exact hclosure hy_mem
-
-/-- Pointwise rewriting companion for closure invariance of the primal support function. -/
-@[simp]
-theorem support_function_closure_apply (A : Set E) (x : E) :
-    support_function_primal (closure A) x = support_function_primal A x := by
-  simpa [closure_closure] using
-    congrArg (fun f : E → EReal ↦ f x) (support_function_eq_support_function_closure A).symm
-
-/-- Replacing a set by its convex hull does not change its primal support function. -/
-lemma support_function_eq_support_function_convexHull (A : Set E) :
-    support_function_primal A = support_function_primal (convexHull ℝ A) := by
-  ext x
-  rw [support_function_eq_sSup, support_function_eq_sSup]
-  refine le_antisymm ?_ ?_
-  · refine sSup_le ?_
-    rintro _ ⟨y, hyA, rfl⟩
-    exact le_sSup ⟨y, subset_convexHull ℝ A hyA, rfl⟩
-  · refine sSup_le ?_
-    rintro _ ⟨y, hyA, rfl⟩
-    have hconv :
-        ConvexOn ℝ (Set.univ : Set E) (fun z : E ↦ inner ℝ x z) := by
-      simpa [InnerProductSpace.toDualMap_apply_apply] using!
-        LinearMap.convexOn (toDualMap ℝ E x).toLinearMap
-          (convex_univ : Convex ℝ (Set.univ : Set E))
-    obtain ⟨z, hzA, hzmax⟩ :=
-      hconv.exists_ge_of_mem_convexHull (Set.subset_univ A) hyA
-    exact
-      (show (inner ℝ x y : EReal) ≤ (inner ℝ x z : EReal) from by
-        exact_mod_cast hzmax).trans <|
-        le_sSup ⟨z, hzA, rfl⟩
-
-/-- Pointwise rewriting companion for convex-hull invariance of the primal support function. -/
-@[simp]
-theorem support_function_convexHull_apply (A : Set E) (x : E) :
-    support_function_primal (convexHull ℝ A) x = support_function_primal A x := by
-  simpa [(convex_convexHull ℝ A).convexHull_eq] using
-    congrArg (fun f : E → EReal ↦ f x) (support_function_eq_support_function_convexHull A).symm
 
 /-- Scaling the direction of a real inner-product image is equivalent to taking the image of
 the scaled set in the original direction. -/

@@ -117,6 +117,20 @@ noncomputable def delay (j : ℤ) (x : TimeSequence) : TimeSequence :=
   change fourierBasis.repr (characterMultiply j (transform x)) k = _
   rw [fourierBasis_repr, fourierCoeff_characterMultiply, fourierCoeff_transform]
 
+/-- In the complex inner product of bilateral square-summable sequences,
+a delay in the first argument transfers to the second with the opposite sign. -/
+theorem delay_inner_swap (j : ℤ) (G X : TimeSequence) :
+    inner ℂ (delay j G) X = inner ℂ G (delay (-j) X) := by
+  rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+  simp only [RCLike.inner_apply', delay_apply]
+  have heq := (Equiv.addRight j).tsum_eq (fun k : ℤ ↦ conj (G (k - j)) * X k)
+  change (∑' k : ℤ, conj (G (k + j - j)) * X (k + j)) =
+    (∑' k : ℤ, conj (G (k - j)) * X k) at heq
+  rw [← heq]
+  apply tsum_congr
+  intro k
+  simp only [add_sub_cancel_right, sub_neg_eq_add]
+
 /-- Synthesizing a sequence delayed by `j` multiplies its synthesis by the `j`th Fourier character. -/
 @[simp] theorem transform_delay (j : ℤ) (x : TimeSequence) :
     transform (delay j x) = characterMultiply j (transform x) :=

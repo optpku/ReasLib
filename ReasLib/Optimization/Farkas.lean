@@ -318,7 +318,7 @@ theorem farkas_lemma_linear_inequalities_fin
     rintro ⟨u, hu⟩
     exact farkas_certificate_excludes_solution hu
 
-/-- Theorem 3.4 (Farkas’ Lemma). A finite system of linear inequalities `A *ᵥ x ≤ b` is
+/-- Farkas’ lemma for linear inequalities. A finite system of linear inequalities `A *ᵥ x ≤ b` is
 infeasible if and only if there is a nonnegative multiplier vector `u` such that `u ᵥ* A = 0`
 and `u ⬝ᵥ b < 0`. -/
 theorem farkas_lemma_linear_inequalities
@@ -339,6 +339,103 @@ theorem farkas_lemma_linear_inequalities
   exact
     (not_congr hfeasible).symm.trans <|
       (farkas_lemma_linear_inequalities_fin A' b').trans hcertificate
+
+/-- Over a linearly ordered field, the finite system `A *ᵥ x = b` has a componentwise
+nonnegative solution if and only if `u ⬝ᵥ b ≤ 0` for every row multiplier `u` satisfying
+`u ᵥ* A ≤ 0`. -/
+theorem feasible_nonnegative_linear_system_iff_nonpositive_row_multipliers
+    {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n 𝕜) (b : m → 𝕜) :
+    (∃ x : n → 𝕜, A *ᵥ x = b ∧ 0 ≤ x) ↔
+      ∀ u : m → 𝕜, u ᵥ* A ≤ 0 → u ⬝ᵥ b ≤ 0 := by
+  constructor
+  · rintro ⟨x, rfl, hx_nonneg⟩ u huA
+    calc
+      u ⬝ᵥ (A *ᵥ x) = (u ᵥ* A) ⬝ᵥ x := by rw [Matrix.dotProduct_mulVec]
+      _ ≤ 0 := by
+        simpa [dotProduct] using
+          Finset.sum_nonpos fun j _ ↦ by
+            have hneg : 0 ≤ -((u ᵥ* A) j) := neg_nonneg.mpr (huA j)
+            have hmul : 0 ≤ -((u ᵥ* A) j) * x j := mul_nonneg hneg (hx_nonneg j)
+            nlinarith
+  · intro h_multiplier
+    by_contra h_feasible
+    classical
+    let M : Matrix ((m ⊕ m) ⊕ n) n 𝕜 :=
+      Matrix.fromRows (Matrix.fromRows A (-A)) (-(1 : Matrix n n 𝕜))
+    let c : ((m ⊕ m) ⊕ n) → 𝕜 :=
+      Sum.elim (Sum.elim b (-b)) 0
+    have h_system :
+        (∃ x : n → 𝕜, M *ᵥ x ≤ c) ↔ ∃ x : n → 𝕜, A *ᵥ x = b ∧ 0 ≤ x := by
+      constructor
+      · rintro ⟨x, hx⟩
+        refine ⟨x, le_antisymm ?_ ?_, ?_⟩
+        · intro i
+          simpa [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec] using
+            hx (Sum.inl (Sum.inl i))
+        · intro i
+          have hi :
+              (-(A *ᵥ x)) i ≤ (-b) i := by
+            simpa [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec] using
+              hx (Sum.inl (Sum.inr i))
+          simpa using (neg_le_neg_iff.mp hi)
+        · intro i
+          have hi : (-x) i ≤ (0 : n → 𝕜) i := by
+            simpa [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec] using
+              hx (Sum.inr i)
+          simpa using (neg_nonpos.mp hi)
+      · rintro ⟨x, hx_eq, hx_nonneg⟩
+        refine ⟨x, ?_⟩
+        intro s
+        rcases s with (i | i) | j
+        · simp [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, congrFun hx_eq i]
+        · simp [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, congrFun hx_eq i]
+        · simpa [M, c, Matrix.fromRows_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec] using
+            neg_nonpos.mpr (hx_nonneg j)
+    have h_infeasible : ¬ ∃ x : n → 𝕜, M *ᵥ x ≤ c := by
+      exact fun hx ↦ h_feasible (h_system.mp hx)
+    obtain ⟨v, hv⟩ := (farkas_lemma_linear_inequalities M c).mp h_infeasible
+    let v₁ : m → 𝕜 := fun i ↦ v (Sum.inl (Sum.inl i))
+    let v₂ : m → 𝕜 := fun i ↦ v (Sum.inl (Sum.inr i))
+    let w : m → 𝕜 := v₂ - v₁
+    have hw_eq :
+        w ᵥ* A = -(fun j ↦ v (Sum.inr j)) := by
+      ext j
+      have h_ann :
+          v₁ ᵥ* A + v₂ ᵥ* (-A) + (fun k ↦ v (Sum.inr k)) ᵥ* (-(1 : Matrix n n 𝕜)) = 0 :=
+        by
+          simpa [M, v₁, v₂, Matrix.vecMul_fromRows, Function.comp_def] using hv.annihilates
+      have hj : (v₁ ᵥ* A) j - (v₂ ᵥ* A) j - v (Sum.inr j) = 0 := by
+        simpa [Matrix.vecMul_neg, Matrix.vecMul_one, sub_eq_add_neg] using congrFun h_ann j
+      have hwj : (w ᵥ* A) j = (v₂ ᵥ* A) j - (v₁ ᵥ* A) j := by
+        simpa [w] using congrFun (Matrix.sub_vecMul A v₂ v₁) j
+      have hj' : (v₂ ᵥ* A) j - (v₁ ᵥ* A) j = -v (Sum.inr j) := by
+        linarith
+      exact hwj.trans hj'
+    have hw_nonpos : w ᵥ* A ≤ 0 := by
+      intro j
+      have hj_nonneg : 0 ≤ v (Sum.inr j) := hv.nonneg (Sum.inr j)
+      have hj_eq : (w ᵥ* A) j = -v (Sum.inr j) := congrFun hw_eq j
+      rw [hj_eq]
+      exact neg_nonpos.mpr hj_nonneg
+    have hw_pos : 0 < w ⬝ᵥ b := by
+      have hv_rhs :
+          v ⬝ᵥ c = v₁ ⬝ᵥ b - v₂ ⬝ᵥ b := by
+        have hv_split :
+            v = Sum.elim (Sum.elim v₁ v₂) (fun j ↦ v (Sum.inr j)) := by
+          funext s
+          rcases s with (i | i) | j <;> rfl
+        calc
+          v ⬝ᵥ c = v ⬝ᵥ Sum.elim (Sum.elim b (-b)) 0 := by rfl
+          _ = (Sum.elim v₁ v₂) ⬝ᵥ Sum.elim b (-b) + (fun j ↦ v (Sum.inr j)) ⬝ᵥ 0 := by
+            rw [hv_split, sumElim_dotProduct_sumElim]
+            simp
+          _ = (Sum.elim v₁ v₂) ⬝ᵥ Sum.elim b (-b) := by simp
+          _ = v₁ ⬝ᵥ b + v₂ ⬝ᵥ (-b) := by rw [sumElim_dotProduct_sumElim]
+          _ = v₁ ⬝ᵥ b - v₂ ⬝ᵥ b := by simp [sub_eq_add_neg]
+      have hw_dot : w ⬝ᵥ b = v₂ ⬝ᵥ b - v₁ ⬝ᵥ b := by
+        simp [w, sub_dotProduct]
+      linarith [hv.negative_rhs, hv_rhs, hw_dot]
+    exact not_lt_of_ge (h_multiplier w hw_nonpos) hw_pos
 
 /-- a coordinatewise strict solution of `A *ᵥ x` can be rescaled to
 satisfy `A *ᵥ y ≤ -1` coordinatewise. -/
@@ -676,5 +773,192 @@ theorem mixed_linear_system_feasible_iff_nonnegative_multiplier_evaluation
           exact (h_no_certificate.mpr h) (h_farkas.mp hz)⟩
 
 end OrderedField
+
+/-- A valid inequality `c ⬝ᵥ x ≤ δ` on a nonempty finite system `A *ᵥ x ≤ b`
+is certified by a nonnegative row multiplier `u` with `u ᵥ* A = c` and `u ⬝ᵥ b ≤ δ`. -/
+lemma exists_nonneg_row_multiplier_of_valid_inequality
+    {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℝ)
+    (b : m → ℝ)
+    (c : n → ℝ)
+    (δ : ℝ)
+    (hP_nonempty : Set.Nonempty {x : n → ℝ | A *ᵥ x ≤ b})
+    (hvalid : ∀ ⦃x : n → ℝ⦄, x ∈ {x : n → ℝ | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ) :
+    ∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+  let M : Matrix (n ⊕ Unit) (m ⊕ Unit) ℝ :=
+    Matrix.fromBlocks A.transpose 0 (fun _ i ↦ b i) (1 : Matrix Unit Unit ℝ)
+  let d : (n ⊕ Unit) → ℝ := Sum.elim c fun _ ↦ δ
+  have htranspose_mulVec (u : m → ℝ) : A.transpose *ᵥ u = u ᵥ* A := by
+    simpa using (Matrix.vecMul_transpose A.transpose u).symm
+  have hbottom_block_mulVec (u : m → ℝ) :
+      ((fun _ i ↦ b i : Matrix Unit m ℝ) *ᵥ u) () = u ⬝ᵥ b := by
+    change ∑ i, b i * u i = u ⬝ᵥ b
+    simpa [dotProduct] using dotProduct_comm b u
+  have hrow_eval (w : (n ⊕ Unit) → ℝ) (i : m) :
+      (w ᵥ* M) (Sum.inl i) = (A *ᵥ (w ∘ Sum.inl)) i + w (Sum.inr ()) * b i := by
+    have htop : ((w ∘ Sum.inl) ᵥ* A.transpose) i = (A *ᵥ (w ∘ Sum.inl)) i := by
+      simpa using congrFun (Matrix.vecMul_transpose A (w ∘ Sum.inl)) i
+    calc
+      (w ᵥ* M) (Sum.inl i)
+          = ((w ∘ Sum.inl) ᵥ* A.transpose) i + ((w ∘ Sum.inr) ᵥ* (fun _ j ↦ b j)) i := by
+              simp [M, Matrix.vecMul_fromBlocks]
+      _ = (A *ᵥ (w ∘ Sum.inl)) i + ((w ∘ Sum.inr) ᵥ* (fun _ j ↦ b j)) i := by
+            rw [htop]
+      _ = (A *ᵥ (w ∘ Sum.inl)) i + w (Sum.inr ()) * b i := by
+            simp [Matrix.vecMul, dotProduct]
+  have hslack_eval (w : (n ⊕ Unit) → ℝ) :
+      (w ᵥ* M) (Sum.inr ()) = w (Sum.inr ()) := by
+    simp [M, Matrix.vecMul_fromBlocks]
+  have hdual_eval (w : (n ⊕ Unit) → ℝ) :
+      w ⬝ᵥ d = c ⬝ᵥ (w ∘ Sum.inl) + w (Sum.inr ()) * δ := by
+    have hw : w = Sum.elim (w ∘ Sum.inl) (w ∘ Sum.inr) := by
+      funext s
+      rcases s with j | _
+      · rfl
+      · rfl
+    calc
+      w ⬝ᵥ d = Sum.elim (w ∘ Sum.inl) (w ∘ Sum.inr) ⬝ᵥ Sum.elim c (fun _ ↦ δ) := by
+        rw [hw]
+        rfl
+      _ = (w ∘ Sum.inl) ⬝ᵥ c + (w ∘ Sum.inr) ⬝ᵥ (fun _ ↦ δ) := by
+        simpa using
+          sumElim_dotProduct_sumElim (w ∘ Sum.inl) c ((w ∘ Sum.inr) : Unit → ℝ)
+            (fun _ : Unit ↦ δ)
+      _ = c ⬝ᵥ (w ∘ Sum.inl) + w (Sum.inr ()) * δ := by
+        simp [dotProduct_comm]
+  have hfeasible :
+      (∃ z : m ⊕ Unit → ℝ, M *ᵥ z = d ∧ 0 ≤ z) ↔
+        ∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+    constructor
+    · rintro ⟨z, hz, hz_nonneg⟩
+      let u : m → ℝ := z ∘ Sum.inl
+      have hu_row : u ᵥ* A = c := by
+        ext j
+        have hj : (M *ᵥ z) (Sum.inl j) = d (Sum.inl j) :=
+          congrFun hz (Sum.inl j)
+        simpa [M, d, u, Matrix.fromBlocks_mulVec, htranspose_mulVec u] using hj
+      have hu_eval_le : u ⬝ᵥ b ≤ δ := by
+        have hbottom : (M *ᵥ z) (Sum.inr ()) = d (Sum.inr ()) :=
+          congrFun hz (Sum.inr ())
+        have hs_nonneg : 0 ≤ z (Sum.inr ()) := hz_nonneg (Sum.inr ())
+        have hbottom' : u ⬝ᵥ b + z (Sum.inr ()) = δ := by
+          simpa [M, d, u, Matrix.fromBlocks_mulVec, hbottom_block_mulVec] using hbottom
+        linarith
+      exact ⟨u, fun i ↦ hz_nonneg (Sum.inl i), hu_row, hu_eval_le⟩
+    · rintro ⟨u, hu_nonneg, hu_row, hu_eval_le⟩
+      let z : m ⊕ Unit → ℝ := Sum.elim u fun _ ↦ δ - u ⬝ᵥ b
+      refine ⟨z, ?_, ?_⟩
+      · ext s
+        rcases s with j | _
+        · simpa [M, d, z, Matrix.fromBlocks_mulVec, htranspose_mulVec u] using congrFun hu_row j
+        · have hbottom : u ⬝ᵥ b + (δ - u ⬝ᵥ b) = δ := by
+            ring
+          simp [M, d, z, Matrix.fromBlocks_mulVec, hbottom_block_mulVec, hbottom]
+      · intro s
+        rcases s with i | _
+        · exact hu_nonneg i
+        · exact sub_nonneg.mpr hu_eval_le
+  have hdual :
+      (∀ w : (n ⊕ Unit) → ℝ, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0) ↔
+        ∀ ⦃x : n → ℝ⦄, x ∈ {x : n → ℝ | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ := by
+    constructor
+    · intro h x hx
+      let w : (n ⊕ Unit) → ℝ := Sum.elim x fun _ ↦ (-1 : ℝ)
+      have hw : w ᵥ* M ≤ 0 := by
+        intro s
+        rcases s with i | _
+        · have hi : (A *ᵥ x) i + w (Sum.inr ()) * b i ≤ 0 := by
+            simpa [w, sub_eq_add_neg] using sub_nonpos.mpr (hx i)
+          simpa [hrow_eval, w] using hi
+        · have hneg : (-1 : ℝ) ≤ 0 := neg_nonpos.mpr zero_le_one
+          simp [hslack_eval, w, hneg]
+      have hwd : w ⬝ᵥ d ≤ 0 := h w hw
+      have hsub : c ⬝ᵥ x - δ ≤ 0 := by
+        simpa [hdual_eval, w, sub_eq_add_neg] using hwd
+      exact sub_nonpos.mp hsub
+    · intro hvalid' w hw
+      let x : n → ℝ := w ∘ Sum.inl
+      let α : ℝ := w (Sum.inr ())
+      have hα_nonpos : α ≤ 0 := by
+        simpa [α, hslack_eval] using hw (Sum.inr ())
+      rcases lt_or_eq_of_le hα_nonpos with hα_neg | hα_zero
+      · let t : ℝ := -α
+        have ht_pos : 0 < t := by
+          simpa [t] using neg_pos.mpr hα_neg
+        let y : n → ℝ := t⁻¹ • x
+        have hy : y ∈ {x : n → ℝ | A *ᵥ x ≤ b} := by
+          intro i
+          have hi : (A *ᵥ x) i + α * b i ≤ 0 := by
+            simpa [x, α, hrow_eval] using hw (Sum.inl i)
+          have hbound : (A *ᵥ x) i ≤ t * b i := by
+            have hsub : (A *ᵥ x) i - t * b i ≤ 0 := by
+              simpa [t, sub_eq_add_neg] using hi
+            exact sub_nonpos.mp hsub
+          calc
+            (A *ᵥ y) i = t⁻¹ * (A *ᵥ x) i := by
+              simp [y, Matrix.mulVec_smul]
+            _ ≤ t⁻¹ * (t * b i) := mul_le_mul_of_nonneg_left hbound (inv_nonneg.mpr ht_pos.le)
+            _ = b i := by
+              rw [← mul_assoc, inv_mul_cancel₀ ht_pos.ne', one_mul]
+        have hy_valid : c ⬝ᵥ y ≤ δ := hvalid' hy
+        have hx_eq : x = t • y := by
+          ext j
+          dsimp [y]
+          calc
+            x j = (t * t⁻¹) * x j := by rw [mul_inv_cancel₀ ht_pos.ne', one_mul]
+            _ = t * (t⁻¹ * x j) := by ring
+        have hwd_eq : w ⬝ᵥ d = t * (c ⬝ᵥ y - δ) := by
+          calc
+            w ⬝ᵥ d = c ⬝ᵥ x + α * δ := by
+              simp [x, α, hdual_eval]
+            _ = c ⬝ᵥ (t • y) - t * δ := by
+              simp [hx_eq, t, α]
+            _ = t * (c ⬝ᵥ y) - t * δ := by
+              rw [dotProduct_smul, smul_eq_mul]
+            _ = t * (c ⬝ᵥ y - δ) := by
+              ring
+        rw [hwd_eq]
+        exact mul_nonpos_of_nonneg_of_nonpos ht_pos.le (sub_nonpos.mpr hy_valid)
+      · have hdir : A *ᵥ x ≤ 0 := by
+          intro i
+          have hi : (A *ᵥ x) i + α * b i ≤ 0 := by
+            simpa [x, α, hrow_eval] using hw (Sum.inl i)
+          simpa [hα_zero] using hi
+        obtain ⟨x₀, hx₀⟩ := hP_nonempty
+        have hcx_nonpos : c ⬝ᵥ x ≤ 0 := by
+          by_contra hcx
+          have hcx_pos : 0 < c ⬝ᵥ x := lt_of_not_ge hcx
+          let t : ℝ := (δ - c ⬝ᵥ x₀ + 1) / (c ⬝ᵥ x)
+          have ht_nonneg : 0 ≤ t := by
+            dsimp [t]
+            refine div_nonneg ?_ hcx_pos.le
+            linarith [hvalid' hx₀]
+          have hxt : x₀ + t • x ∈ {x : n → ℝ | A *ᵥ x ≤ b} := by
+            intro i
+            have hmuli : t * (A *ᵥ x) i ≤ 0 :=
+              mul_nonpos_of_nonneg_of_nonpos ht_nonneg (hdir i)
+            have hsum : (A *ᵥ x₀) i + t * (A *ᵥ x) i ≤ b i := by
+              linarith [hx₀ i]
+            simpa [Matrix.mulVec_add, Matrix.mulVec_smul] using hsum
+          have hxt_valid : c ⬝ᵥ (x₀ + t • x) ≤ δ := hvalid' hxt
+          have ht_mul : t * (c ⬝ᵥ x) = δ - c ⬝ᵥ x₀ + 1 := by
+            dsimp [t]
+            field_simp [hcx_pos.ne']
+          have : δ + 1 ≤ δ := by
+            calc
+              δ + 1 = c ⬝ᵥ x₀ + t * (c ⬝ᵥ x) := by
+                linarith
+              _ = c ⬝ᵥ (x₀ + t • x) := by
+                rw [dotProduct_add, dotProduct_smul]
+                simp [smul_eq_mul]
+              _ ≤ δ := hxt_valid
+          linarith
+        simpa [x, α, hα_zero, hdual_eval] using hcx_nonpos
+  have hcertificate :
+      (∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ) ↔
+        ∀ w : (n ⊕ Unit) → ℝ, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0 := by
+    exact hfeasible.symm.trans <|
+      feasible_nonnegative_linear_system_iff_nonpositive_row_multipliers M d
+  exact hcertificate.2 ((hdual).2 hvalid)
 
 end

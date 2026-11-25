@@ -1,0 +1,78 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
+
+open scoped BigOperators
+
+universe u
+
+variable {Ω : Type u}
+
+noncomputable section
+
+/-- The coordinate process on the path space `ℝ^ℕ`. -/
+def coordinateProcess (n : ℕ) : (ℕ → ℝ) → ℝ :=
+  fun ω ↦ ω n
+
+/-- The partial sum `Sₙ = X₀ + ⋯ + Xₙ₋₁` of a `0`-based real sequence `X 0, X 1, …`. For the
+textbook indexing `X₁, X₂, …`, apply this definition to `fun k ↦ X (k + 1)`. -/
+def partialSum (X : ℕ → Ω → ℝ) (n : ℕ) : Ω → ℝ :=
+  fun ω ↦ ∑ i ∈ Finset.range n, X i ω
+
+-- Proof sketch: unfold `partialSum`; it is exactly the finite sum over `Finset.range n`.
+/-- The partial sum evaluates pointwise as the sum of the first `n` terms. -/
+theorem partialSum_apply (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    partialSum X n ω = ∑ i ∈ Finset.range n, X i ω := by
+  -- This is exactly the defining finite sum.
+  rfl
+
+/-- The one-based partial sums satisfy the recursion `S_{n+1} = S_n + X_{n+1}`. -/
+theorem partialSum_shift_succ (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    partialSum (fun k ↦ X (k + 1)) (n + 1) ω =
+      partialSum (fun k ↦ X (k + 1)) n ω + X (n + 1) ω := by
+  -- Split the shifted range sum at its top endpoint to isolate the new increment.
+  rw [partialSum_apply, partialSum_apply]
+  simpa using (Finset.sum_range_succ (fun i : ℕ ↦ X (i + 1) ω) n)
+
+-- Proof sketch: rewrite the shifted `0`-based sum over `Finset.range n` as the textbook sum over
+-- `Finset.Icc 1 n`.
+/-- For the textbook sequence `X₁, X₂, …`, represented by `fun k ↦ X (k + 1)`, the partial sum is
+`Sₙ = X₁ + ⋯ + Xₙ`. -/
+theorem partialSum_textbook_apply (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    partialSum (fun k ↦ X (k + 1)) n ω = ∑ i ∈ Finset.Icc 1 n, X i ω := by
+  -- Reindex the shifted range sum as the interval `Icc 1 n`.
+  rw [partialSum]
+  rw [← Finset.Ico_add_one_right_eq_Icc]
+  rw [Finset.sum_Ico_eq_sum_range]
+  simp [Nat.add_comm]
+
+/-- The tail increment from `k` to `n` is the corresponding `Ico` sum. -/
+lemma partialSum_sub_eq_sum_Ico (X : ℕ → Ω → ℝ) {k n : ℕ} (hk : k ≤ n) (ω : Ω) :
+    partialSum X n ω - partialSum X k ω = ∑ i ∈ Finset.Ico k n, X i ω := by
+  -- Split the long partial sum into the prefix up to `k` and the future block `Ico k n`.
+  rw [partialSum_apply, partialSum_apply]
+  have hsplit :
+      ∑ i ∈ Finset.range n, X i ω =
+        ∑ i ∈ Finset.range k, X i ω + ∑ i ∈ Finset.Ico k n, X i ω := by
+    simpa using (Finset.sum_range_add_sum_Ico (fun i ↦ X i ω) hk).symm
+  have hdiff := congrArg (fun x : ℝ ↦ x - ∑ i ∈ Finset.range k, X i ω) hsplit
+  simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hdiff
+
+namespace ProbabilityTheory
+
+/-- The shifted partial-sum process of the real increments `Y` sums coordinates
+`0` through `n` at time `n`. -/
+abbrev shiftedPartialSum (Y : ℕ → Ω → ℝ) : ℕ → Ω → ℝ :=
+  fun n ↦ partialSum Y (n + 1)
+
+/-- The difference of consecutive shifted partial sums is the next increment. -/
+lemma shiftedPartialSum_succ_sub {Y : ℕ → Ω → ℝ} (n : ℕ) (ω : Ω) :
+    shiftedPartialSum Y (n + 1) ω - shiftedPartialSum Y n ω = Y (n + 1) ω := by
+  -- The tail between consecutive shifted partial sums is a singleton.
+  simpa only [shiftedPartialSum, Nat.Ico_succ_singleton, Finset.sum_singleton] using
+    partialSum_sub_eq_sum_Ico Y (Nat.le_succ (n + 1)) ω
+
+end ProbabilityTheory

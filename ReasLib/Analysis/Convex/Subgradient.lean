@@ -2,6 +2,10 @@ module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Set.Basic
 
 @[expose] public section
 
@@ -59,3 +63,59 @@ theorem is_subgradient_at_coe_iff (f : E → ℝ) (x : E) (g : Module.Dual ℝ E
     simpa only [ge_iff_le, EReal.coe_add] using h
 
 end
+
+namespace ReasLib.Analysis.Convex
+
+variable {n : ℕ}
+
+/-- A function `g` has an affine lower-support inequality at `x` with slope
+`s` on the comparison set `P` when the inequality holds at every point of `P`. -/
+def is_subgradient_on
+    {α : Type*} [LE α] [Add α] [CoeTC ℝ α]
+    (g : (Fin n → ℝ) → α)
+    (P : Set (Fin n → ℝ))
+    (x s : Fin n → ℝ) : Prop :=
+  ∀ y ∈ P, g y ≥ g x + ((∑ i, s i * (y i - x i) : ℝ) : α)
+
+/-- A whole-space subgradient of a real-valued function yields the affine lower bound at
+every comparison point. -/
+theorem is_subgradient_on_univ_ineq
+    {g : (Fin n → ℝ) → ℝ} {x s : Fin n → ℝ}
+    (hs : is_subgradient_on g Set.univ x s) (y : Fin n → ℝ) :
+    g y ≥ g x + ∑ i, s i * (y i - x i) :=
+  hs y (Set.mem_univ y)
+
+/-- A slope is a whole-space subgradient of a real-valued function if its affine lower
+bound holds at every comparison point. -/
+theorem is_subgradient_on_univ_of_ineq
+    {g : (Fin n → ℝ) → ℝ} {x s : Fin n → ℝ}
+    (hs : ∀ y : Fin n → ℝ, g y ≥ g x + ∑ i, s i * (y i - x i)) :
+    is_subgradient_on g Set.univ x s :=
+  fun y _ ↦ hs y
+
+open scoped Matrix
+
+/-- A whole-space subgradient `s` at `x` bounds `g` from below along its own direction
+by `g x + t * (s ⬝ᵥ s)` for every real step `t`. -/
+theorem subgradient_self_ray_lower_bound
+    (g : (Fin n → ℝ) → ℝ) (x s : Fin n → ℝ)
+    (hs : is_subgradient_on g Set.univ x s) (t : ℝ) :
+    g (x + t • s) ≥ g x + t * (s ⬝ᵥ s) := by
+  have hlower := is_subgradient_on_univ_ineq hs (x + t • s)
+  change g (x + t • s) ≥ g x + (s ⬝ᵥ ((x + t • s) - x)) at hlower
+  rw [add_sub_cancel_left, dotProduct_smul] at hlower
+  exact hlower
+
+/-- Moving along a whole-space subgradient `s` by a nonnegative step cannot lower
+the objective below its value at the base point. -/
+theorem subgradient_self_ray_ge
+    (g : (Fin n → ℝ) → ℝ) (x s : Fin n → ℝ)
+    (hs : is_subgradient_on g Set.univ x s) {t : ℝ} (ht : 0 ≤ t) :
+    g (x + t • s) ≥ g x := by
+  -- Over the reals the self-dot-product is a sum of squares.
+  have hdot : 0 ≤ s ⬝ᵥ s :=
+    Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (s i)
+  exact (le_add_of_nonneg_right (mul_nonneg ht hdot)).trans
+    (subgradient_self_ray_lower_bound g x s hs t)
+
+end ReasLib.Analysis.Convex

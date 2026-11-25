@@ -1,0 +1,61 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+
+/-!
+# Peiffer transformations on group-valued lists
+
+List concatenation isolates a single adjacent pair between a common prefix and suffix.
+The adjacent conjugating swap replaces `(a, b)` by `(a * b * a⁻¹, a)` and preserves the
+length and ordered list product. Its converse, obtained by exchanging the two list arguments
+as in `Function.swap`, gives the first-kind move `(a, b) ↦ (b, b⁻¹ * a * b)`.
+-/
+
+public section
+
+universe u
+
+set_option autoImplicit false
+
+namespace List
+
+variable {G : Type u} [Group G]
+
+/-- An adjacent conjugating swap from `π` to `π'` replaces a pair `(a, b)` by
+`(a * b * a⁻¹, a)` in a common prefix and suffix. -/
+@[expose]
+def IsAdjacentConjugatingSwap (π π' : List G) : Prop :=
+  ∃ left right : List G, ∃ a b : G,
+    π = left ++ [a, b] ++ right ∧
+      π' = left ++ [a * b * a⁻¹, a] ++ right
+
+/-- An adjacent conjugating swap preserves the length of the sequence. -/
+theorem length_eq_of_isAdjacentConjugatingSwap {π π' : List G}
+    (h : IsAdjacentConjugatingSwap π π') :
+    π.length = π'.length := by
+  rcases h with ⟨left, right, a, b, rfl, rfl⟩
+  simp
+
+/-- An adjacent conjugating swap preserves the total product of the sequence. -/
+theorem prod_eq_of_isAdjacentConjugatingSwap {π π' : List G}
+    (h : IsAdjacentConjugatingSwap π π') :
+    π.prod = π'.prod := by
+  rcases h with ⟨left, right, a, b, rfl, rfl⟩
+  simp [List.prod_append, mul_assoc]
+
+/-- A first-kind Peiffer move replaces an adjacent pair `(a, b)` by `(b, b⁻¹ * a * b)`
+in a common prefix and suffix. It is the converse of an adjacent conjugating swap. -/
+theorem isPeifferTransformationFirstKind_iff (π π' : List G) :
+    (∃ left right : List G, ∃ a b : G,
+      π = left ++ [a, b] ++ right ∧
+        π' = left ++ [b, b⁻¹ * a * b] ++ right) ↔
+      IsAdjacentConjugatingSwap π' π := by
+  constructor
+  · rintro ⟨left, right, a, b, hπ, hπ'⟩
+    refine ⟨left, right, b, b⁻¹ * a * b, hπ', ?_⟩
+    simpa [mul_assoc] using hπ
+  · rintro ⟨left, right, a, b, hπ', hπ⟩
+    refine ⟨left, right, a * b * a⁻¹, a, hπ, ?_⟩
+    simpa [mul_assoc] using hπ'
+
+end List

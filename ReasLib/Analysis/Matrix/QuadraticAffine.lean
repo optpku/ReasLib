@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.Calculus.ContDiff.MatrixMulVec
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Normed.Lp.Dual
 public import ReasLib.Analysis.Matrix.OperatorNorm
@@ -159,6 +160,31 @@ def quadratic_affine_function_on_lp (p : ENNReal) (A : Matrix ι ι ℝ) (b : (�
     (A : Matrix ι ι ℝ) (b : (ι → ℝ)) (c : ℝ) (x : WithLp p (ι → ℝ)) :
     quadratic_affine_function_on_lp p A b c x = quadratic_affine_function A b c (ofLp x) :=
   rfl
+
+/-- The quadratic polynomial `x ↦ xᵀ A x + bᵀ x + c` on a finite real Euclidean space. -/
+def quadratic_affine_function_unscaled
+    (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
+  dotProduct x.ofLp (A.mulVec x.ofLp) + dotProduct b.ofLp x.ofLp + c
+
+/-- Evaluating the unscaled quadratic-affine function at `x` gives
+`xᵀ A x + bᵀ x + c`. -/
+theorem quadratic_affine_function_unscaled_apply
+    (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (x : EuclideanSpace ℝ ι) :
+    quadratic_affine_function_unscaled A b c x =
+      dotProduct x.ofLp (A.mulVec x.ofLp) + dotProduct b.ofLp x.ofLp + c :=
+  rfl
+
+/-- The quadratic polynomial `x ↦ xᵀ A x + bᵀ x + c` is smooth on the entire Euclidean space. -/
+theorem quadratic_affine_function_unscaled_contDiff
+    (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) :
+    ContDiff ℝ ⊤ (quadratic_affine_function_unscaled A b c) := by
+  have hcoord : ContDiff ℝ ⊤ (fun x : EuclideanSpace ℝ ι ↦ x.ofLp) :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ↦ ℝ)).toContinuousLinearMap.contDiff
+  have hmulVec : ContDiff ℝ ⊤ (fun x : EuclideanSpace ℝ ι ↦ A.mulVec x.ofLp) :=
+    contDiff_matrix_mulVec (f := fun _ ↦ A) contDiff_const hcoord
+  have hlinear : ContDiff ℝ ⊤ (fun x : EuclideanSpace ℝ ι ↦ dotProduct b.ofLp x.ofLp) :=
+    contDiff_dotProduct (f := fun _ ↦ b.ofLp) contDiff_const hcoord
+  exact ((contDiff_dotProduct hcoord hmulVec).add hlinear).add contDiff_const
 
 section
 
@@ -402,3 +428,22 @@ theorem quadratic_affine_function_on_lp_opNorm_isLeast_smoothness_parameter
 end
 
 end
+
+/-- Expansion of the quadratic form on a linear combination. -/
+public lemma Matrix.dotProduct_mulVec_combo {ι : Type*} [Fintype ι] {Q : Matrix (ι) (ι) ℝ}
+    (x y : ι → ℝ) (t u : ℝ) :
+    dotProduct (t • x + u • y) (Q.mulVec (t • x + u • y)) =
+      t ^ 2 * dotProduct x (Q.mulVec x) + u ^ 2 * dotProduct y (Q.mulVec y) +
+        t * u * (dotProduct x (Q.mulVec y) + dotProduct y (Q.mulVec x)) := by
+  simp [mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add, smul_dotProduct,
+    dotProduct_smul, smul_eq_mul, pow_two]
+  ring
+
+/-- Quadratic form of a difference expressed via cross terms. -/
+public lemma Matrix.dotProduct_mulVec_sub_self {ι : Type*} [Fintype ι] {Q : Matrix (ι) (ι) ℝ}
+    (x y : ι → ℝ) :
+    dotProduct (x - y) (Q.mulVec (x - y)) =
+      dotProduct x (Q.mulVec x) + dotProduct y (Q.mulVec y) -
+        (dotProduct x (Q.mulVec y) + dotProduct y (Q.mulVec x)) := by
+  simpa [sub_eq_add_neg, pow_two, neg_smul] using
+    (Matrix.dotProduct_mulVec_combo (Q := Q) x y (1 : ℝ) (-1 : ℝ))

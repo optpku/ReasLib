@@ -111,4 +111,26 @@ theorem HasLaw.preimage_singleton_eq_ofFintype
       (PMF.ofFintype p hp).toMeasure_apply_singleton e (measurableSet_singleton e)
     _ = p e := PMF.ofFintype_apply hp e
 
+section
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- The `PMF` associated to an `ℕ`-valued measurable random variable under a probability measure. -/
+@[expose]
+noncomputable def natLawPMF (P : Measure Ω) [IsProbabilityMeasure P]
+    (X : Ω → ℕ) (hX : Measurable X) : PMF ℕ :=
+  (P.map X).toPMF (h := Measure.isProbabilityMeasure_map hX.aemeasurable)
+
+/-- The measure associated to `natLawPMF` is the pushforward law of the random
+variable. -/
+theorem natLawPMF_toMeasure (P : Measure Ω) [IsProbabilityMeasure P]
+    (X : Ω → ℕ) (hX : Measurable X) :
+    (natLawPMF P X hX).toMeasure = P.map X := by
+  -- Unfold the `PMF` built from the pushforward law and simplify `toPMF.toMeasure`.
+  unfold natLawPMF
+  exact @Measure.toPMF_toMeasure ℕ _ _ _ (P.map X)
+    (Measure.isProbabilityMeasure_map hX.aemeasurable)
+
+end
+
 end ProbabilityTheory

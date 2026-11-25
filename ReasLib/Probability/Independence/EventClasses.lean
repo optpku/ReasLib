@@ -135,4 +135,115 @@ theorem iIndepSets_biUnion_of_pairwise_disjoint (π : ι → Set (Set Ω)) (I : 
     μ (⋂ i ∈ S, B i) = ∏ i ∈ S.attach, μ (B i) := h_block
     _ = ∏ i ∈ S, μ (B i) := Finset.prod_attach S (fun i ↦ μ (B i))
 
+/-- If each `ℰ i` is a π-system generating the measurable space on the codomain of the
+measurable map `X i`, and the preimage event classes are independent under `μ`, then the
+maps `X i` are independent under `μ`. -/
+theorem iIndepFun_of_iIndepSets_preimage_generators {Ω : Type u} {ι : Type v}
+    {β : ι → Type w} [mΩ : MeasurableSpace Ω] [mβ : ∀ i, MeasurableSpace (β i)] (μ : Measure Ω)
+    (X : ∀ i, Ω → β i) (hX : ∀ i, Measurable (X i)) (ℰ : ∀ i, Set (Set (β i)))
+    (hℰ_pi : ∀ i, IsPiSystem (ℰ i))
+    (hℰ_generate : ∀ i, MeasurableSpace.generateFrom (ℰ i) = mβ i)
+    (h_indep : iIndepSets (fun i ↦ Set.preimage (X i) '' ℰ i) μ) :
+    iIndepFun X μ := by
+  rw [iIndepFun_iff_iIndep]
+  exact iIndepSets.iIndep
+    (fun i ↦ (hX i).comap_le)
+    (fun i ↦ Set.preimage (X i) '' ℰ i)
+    (fun i ↦ by
+      -- This is exactly the comap-stability of π-systems.
+      simpa only [Set.image] using IsPiSystem.comap (hℰ_pi i) (X i))
+    (fun i ↦ by
+      -- This is the standard `comap_generateFrom` identity after rewriting the codomain σ-algebra.
+      rw [← hℰ_generate i, MeasurableSpace.comap_generateFrom])
+    h_indep
+
+private lemma isPiSystem_insert_empty_range_singleton {E : Type w} [MeasurableSpace E] :
+    IsPiSystem (insert ∅ (range fun x : E ↦ ({x} : Set E))) := by
+  apply IsPiSystem.insert_empty
+  intro s hs t ht hst
+  obtain ⟨x, rfl⟩ := hs
+  obtain ⟨y, rfl⟩ := ht
+  obtain ⟨z, hzx, hzy⟩ := hst
+  have hxy : x = y := (Set.mem_singleton_iff.mp hzx).symm.trans (Set.mem_singleton_iff.mp hzy)
+  rw [hxy, Set.inter_self]
+  exact ⟨y, rfl⟩
+
+private lemma generateFrom_insert_empty_range_singleton_eq
+    {E : Type w} [MeasurableSpace E] [MeasurableSingletonClass E] [Countable E] :
+    MeasurableSpace.generateFrom (insert ∅ (range fun x : E ↦ ({x} : Set E))) =
+      ‹MeasurableSpace E› := by
+  apply le_antisymm
+  · apply MeasurableSpace.generateFrom_le
+    intro t ht
+    rcases ht with rfl | ⟨x, rfl⟩ <;> simp
+  · intro s _
+    rw [← Set.biUnion_of_singleton s]
+    apply MeasurableSet.biUnion (Set.to_countable s)
+    intro x _
+    exact MeasurableSpace.measurableSet_generateFrom (Set.mem_insert_of_mem _ ⟨x, rfl⟩)
+
+private lemma singleton_preimage_family_iIndepSets
+    {Ω : Type u} {ι : Type v} {E : Type w} [MeasurableSpace Ω] [MeasurableSpace E]
+    (μ : Measure Ω) (X : ι → Ω → E)
+    (h :
+      ∀ (J : Finset ι) (x : J → E),
+        μ (⋂ j : J, X j.1 ⁻¹' ({x j} : Set E)) = ∏ j : J, μ (X j.1 ⁻¹' ({x j} : Set E))) :
+    iIndepSets
+      (fun i ↦ Set.preimage (X i) '' insert ∅ (range fun x : E ↦ ({x} : Set E))) μ := by
+  rw [iIndepSets_iff]
+  intro J s hs
+  classical
+  by_cases h_empty : ∃ i, i ∈ J ∧ s i = ∅
+  · rcases h_empty with ⟨i, hiJ, hsi⟩
+    have h_inter : (⋂ j ∈ J, s j) = ∅ := by
+      rw [Set.iInter₂_eq_empty_iff]
+      intro ω
+      exact ⟨i, hiJ, by simp [hsi]⟩
+    have h_prod : ∏ j ∈ J, μ (s j) = 0 := by
+      exact Finset.prod_eq_zero hiJ (by simp [hsi])
+    simp [h_inter, h_prod]
+  · have hx : ∀ j : J, ∃ x : E, s j.1 = X j.1 ⁻¹' ({x} : Set E) := by
+      intro j
+      rcases hs j.1 j.2 with ⟨t, ht, hts⟩
+      rcases ht with rfl | ⟨x, rfl⟩
+      · exact False.elim <| h_empty ⟨j.1, j.2, hts.symm⟩
+      · exact ⟨x, hts.symm⟩
+    choose x hx using hx
+    rw [← Set.iInter_subtype (· ∈ J) (fun j : J ↦ s j.1)]
+    rw [show (⋂ j : J, s j.1) = ⋂ j : J, X j.1 ⁻¹' ({x j} : Set E) by
+      ext ω
+      simp [hx]]
+    rw [show (∏ i ∈ J, μ (s i)) = ∏ j : J, μ (s j.1) by
+      exact (Finset.prod_attach J fun i ↦ μ (s i)).symm]
+    rw [show (∏ j : J, μ (s j.1)) = ∏ j : J, μ (X j.1 ⁻¹' ({x j} : Set E)) by
+      simp [hx]]
+    exact h J x
+
+/-- A family `X` of measurable maps into a countable space with measurable singletons is
+independent under `μ` if and only if, for every finite set of indices and every choice of
+values at those indices, the measure of the joint singleton event is the product of the
+individual singleton-event measures. -/
+theorem iIndepFun_iff_measure_preimage_singleton_eq_prod
+    {Ω : Type u} {ι : Type v} {E : Type w} [MeasurableSpace Ω] [MeasurableSpace E]
+    [MeasurableSingletonClass E] [Countable E] (μ : Measure Ω) (X : ι → Ω → E)
+    (hX : ∀ i, Measurable (X i)) :
+    iIndepFun X μ ↔
+      ∀ (J : Finset ι) (x : J → E),
+        μ (⋂ j : J, X j.1 ⁻¹' ({x j} : Set E)) = ∏ j : J, μ (X j.1 ⁻¹' ({x j} : Set E)) := by
+  constructor
+  · intro h J x
+    have hJ : iIndepFun (fun j : J ↦ X j.1) μ := h.precomp Subtype.val_injective
+    simpa using hJ.measure_inter_preimage_eq_mul Finset.univ
+      (fun j _ ↦ measurableSet_singleton (x j))
+  · intro h
+    have h_singleton :
+        iIndepSets
+          (fun i ↦ Set.preimage (X i) '' insert ∅ (range fun x : E ↦ ({x} : Set E))) μ :=
+      singleton_preimage_family_iIndepSets μ X h
+    exact iIndepFun_of_iIndepSets_preimage_generators μ X hX
+      (fun _ ↦ insert ∅ (range fun x : E ↦ ({x} : Set E)))
+      (fun _ ↦ isPiSystem_insert_empty_range_singleton)
+      (fun _ ↦ generateFrom_insert_empty_range_singleton_eq)
+      h_singleton
+
 end ProbabilityTheory

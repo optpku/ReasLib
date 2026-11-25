@@ -605,6 +605,13 @@ sends a real-valued `L^p` element to the same almost-everywhere equivalence clas
     Lp ℝ p μ → Lp ℝ p' μ :=
   fun f ↦ ⟨(f : α →ₘ[μ] ℝ), Lp.antitone hp'le f.2⟩
 
+/-- On a finite measure space with `1 ≤ p' ≤ p`, the included `L^{p'}` representative
+agrees almost everywhere with the original `L^p` representative. -/
+theorem inclusion_ae_eq {α : Type u} [MeasurableSpace α] (μ : Measure α)
+    [IsFiniteMeasure μ] {p' p : ℝ≥0∞} [Fact (1 ≤ p')] [Fact (1 ≤ p)] (hp'le : p' ≤ p)
+    (f : Lp ℝ p μ) : inclusion μ hp'le f =ᵐ[μ] f := by
+  simp [inclusion]
+
 /-- On a finite measure space with `1 ≤ p' ≤ p`, the inclusion of real-valued `L^p` into
 `L^{p'}` is the linear inclusion of the corresponding submodules of almost-everywhere classes. -/
 @[expose] noncomputable def inclusionLinear {α : Type u} [MeasurableSpace α] (μ : Measure α)
@@ -658,6 +665,13 @@ theorem norm_inclusionLinear_le {α : Type u} [MeasurableSpace α] (μ : Measure
     (hp'le : p' ≤ p) : Lp ℝ p μ →L[ℝ] Lp ℝ p' μ :=
   LinearMap.mkContinuous (inclusionLinear μ hp'le) (inclusionBound μ hp'le)
     (norm_inclusionLinear_le μ hp'le)
+
+/-- For a finite measure and `1 ≤ p' ≤ p`, the continuous linear inclusion evaluates
+to the canonical inclusion of almost-everywhere equivalence classes. -/
+@[simp] theorem inclusionContinuousLinear_apply {α : Type u} [MeasurableSpace α]
+    (μ : Measure α) [IsFiniteMeasure μ] {p' p : ℝ≥0∞} [Fact (1 ≤ p')] [Fact (1 ≤ p)]
+    (hp'le : p' ≤ p) (f : Lp ℝ p μ) :
+    inclusionContinuousLinear μ hp'le f = inclusion μ hp'le f := rfl
 
 /-- On a finite measure space with `1 ≤ p' ≤ p`, the continuous linear inclusion retains
 the underlying almost-everywhere equivalence class. -/

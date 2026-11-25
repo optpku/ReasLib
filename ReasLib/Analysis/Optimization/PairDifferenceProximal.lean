@@ -20,6 +20,15 @@ noncomputable section
 def pair_difference_penalty (lam : ℝ) : EuclideanSpace ℝ (Fin 2) → EReal :=
   fun x ↦ ((lam * |x 0 - x 1| : ℝ) : EReal)
 
+/-- The pair proximal objective is always finite, so it can be
+cancelled as a real summand in `EReal` inequalities. -/
+theorem pair_difference_proximal_objective_eq_coe
+    (lam : ℝ) (x u : EuclideanSpace ℝ (Fin 2)) :
+    ∃ r : ℝ, proximal_objective (pair_difference_penalty lam) x u = (r : EReal) := by
+  -- Unfold the pair penalty and the quadratic term; both are ordinary real quantities.
+  refine ⟨lam * |u 0 - u 1| + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ), ?_⟩
+  simp [proximal_objective_apply, pair_difference_penalty, EReal.coe_add]
+
 /-- For `λ ≥ 0`, the two-coordinate penalty is the rank-one absolute-value penalty attached to the
 vector `(λ, -λ)`. -/
 theorem pair_difference_penalty_eq_abs_inner (lam : ℝ) (hlam : 0 ≤ lam) :

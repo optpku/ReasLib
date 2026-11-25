@@ -18,10 +18,32 @@ namespace DFP.SecondLeg
 open DFP.TwoLeg.Mixed
 open DFP.TwoLeg
 
+/-- The identity path has quadratic germ with coefficients zero, one, and zero. -/
 private theorem germId : HasQuadraticGerm (fun ε : ℝ => ε) 0 1 0 := by
   apply (HasQuadraticGerm.model 0 1 0).congrFunction
   intro r; simp [quadraticModel]
 
+/-- The square path has constant and linear coefficients zero and quadratic coefficient one. -/
+private theorem gsq : HasQuadraticGerm (fun r : ℝ => r^2) 0 0 1 := by
+  have := germId.mul germId
+  apply (this.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
+
+/-- The cube path has vanishing constant, linear, and quadratic coefficients at zero. -/
+private theorem germCube : HasQuadraticGerm (fun ε : ℝ => ε ^ 3) 0 0 0 := by
+  have h := gsq.mul germId
+  apply (h.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
+
+/-- The fourth power path has vanishing constant, linear, and quadratic coefficients at zero. -/
+private theorem germFourthPower : HasQuadraticGerm (fun ε : ℝ => ε ^ 4) 0 0 0 := by
+  have h := gsq.mul gsq
+  apply (h.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
+
+/-- The sixth power path has vanishing constant, linear, and quadratic coefficients at zero. -/
+private theorem germSixthPower : HasQuadraticGerm (fun ε : ℝ => ε ^ 6) 0 0 0 := by
+  have h := germCube.mul germCube
+  apply (h.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
+
+/-- A constant path has vanishing linear and quadratic coefficients. -/
 private theorem germConst (c : ℝ) : HasQuadraticGerm (fun _ : ℝ => c) c 0 0 := by
   refine ⟨by fun_prop, ?_⟩
   apply EqModPow.of_factor (q := fun _ => 0) (by fun_prop)
@@ -153,6 +175,31 @@ private theorem germLowDenom {A B D : ℝ → ℝ} {Ac Bc d0 : ℝ}
   apply (this.congrCoefficients (by norm_num) (by norm_num) (by norm_num)).congrFunction
   intro ε; simp only [RealSymmetric2.lowDenom]
 
+/-- When the metric and gradient paths have the displayed quadratic germs, the
+normalized low-eigenvalue chart has constant coefficient one and vanishing
+linear and quadratic coefficients at zero. -/
+private theorem germFlatLowChart
+    (p h : ℝ)
+    {a b d q v : ℝ → ℝ}
+    (ha : HasQuadraticGerm a (h * p + 1) 0 0)
+    (hb : HasQuadraticGerm b 1 0 0)
+    (hd : HasQuadraticGerm d 1 0 0)
+    (hq : HasQuadraticGerm q 1 0 0)
+    (hv : HasQuadraticGerm v ((p - 2) / 3) 0 0) :
+    HasQuadraticGerm
+      (fun ε =>
+        let A := ε ^ 4 * a ε
+        let E := ε ^ 2 * b ε
+        let D := d ε
+        let low := RealSymmetric2.low A E D
+        let den := RealSymmetric2.lowDenom A E D
+        ((D - low) * q ε - ε ^ 4 * b ε * v ε) / den) 1 0 0 := by
+  have hLow := germLow ha hb hd (by norm_num)
+  have hDen := germLowDenom ha hb hd (by norm_num)
+  have hNum := ((hd.sub hLow).mul hq).sub ((germFourthPower.mul hb).mul hv)
+  have hQuot := hNum.div hDen (by norm_num)
+  apply hQuot.congrCoefficients <;> ring
+
 /-! ## FirstLeg factor germs (as functions of ε at symbolic p h) -/
 
 section FirstLeg
@@ -168,8 +215,14 @@ private theorem germFLaF : HasQuadraticGerm
     germ_flat 1 (fun ε => 2 + ε) (by fun_prop) (fun ε => by ring) (by fun_prop)
   have hInvB : HasQuadraticGerm (fun ε : ℝ => 1/((1:ℝ)+2*ε^3+ε^4)) 1 0 0 := by
     have := (germConst (1:ℝ)).div hB (by norm_num); apply this.congrCoefficients <;> norm_num
-  have hNum : HasQuadraticGerm (fun ε : ℝ => h*p^2*ε^6*(1+ε)^2) 0 0 0 :=
-    germ_flat 0 (fun ε => h*p^2*ε^3*(1+ε)^2) (by fun_prop) (fun ε => by ring) (by fun_prop)
+  have hPoly : HasQuadraticGerm (fun ε : ℝ => h*p^2*(1+ε)^2) (h*p^2) (2*(h*p^2)) (h*p^2) := by
+    apply (HasQuadraticGerm.model (h*p^2) (2*(h*p^2)) (h*p^2)).congrFunction
+    intro ε
+    simp only [quadraticModel]
+    ring
+  have hNum : HasQuadraticGerm (fun ε : ℝ => h*p^2*ε^6*(1+ε)^2) 0 0 0 := by
+    have hprod := germSixthPower.mul hPoly
+    apply (hprod.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
   have hDiv : HasQuadraticGerm (fun ε : ℝ => h*p^2*ε^6*(1+ε)^2/((1+ε^3)^2 + p*ε^6*(1+ε)^2)) 0 0 0 := by
     have := hNum.div hC (by norm_num); apply this.congrCoefficients <;> norm_num
   have := ((germConst (h*p)).sub hDiv).add hInvB
@@ -276,21 +329,9 @@ private theorem germFLL : HasQuadraticGerm
 constant coefficient `1` and vanishing linear and quadratic coefficients at zero signed scale. -/
 theorem _root_.DFP.FirstLeg.gradientFactors_low_scale_quadraticGerm : HasQuadraticGerm
     (fun ε : ℝ => (DFP.FirstLeg.gradientFactors ε p h).1) 1 0 0 := by
-  -- Q = ((d_F - low_F)*q_F - ε^4 * b_F * v_F) / denom_F
-  have hId2 : HasQuadraticGerm (fun ε : ℝ => ε^2) 0 0 1 := by
-    have := germId.mul germId
-    apply (this.congrFunction (fun r => by ring)).congrCoefficients <;> ring
-  have hId4 : HasQuadraticGerm (fun ε : ℝ => ε^4) 0 0 0 := by
-    have := hId2.mul hId2
-    apply (this.congrFunction (fun r => by ring)).congrCoefficients <;> ring
-  have hDmLow := (germFLdF p h).sub (germFLlow p h)
-  have hNum := (hDmLow.mul (germFLqF p)).sub
-    ((hId4.mul (germFLbF p h)).mul (germFLvF p))
-  have hQ := hNum.div (germFLdenom p h) (by norm_num)
-  apply hQ.congrFunction (fun ε => by rfl) |>.congrCoefficients
-  · ring
-  · ring
-  · ring
+  have hGerm := germFlatLowChart p h
+    (germFLaF p h) (germFLbF p h) (germFLdF p h) (germFLqF p) (germFLvF p)
+  exact hGerm.congrFunction (fun ε => by rfl)
 
 /-- FirstLeg gradient factor `U₁` germ (const `(p+1)/3`). -/
 private theorem germFLU : HasQuadraticGerm
@@ -536,11 +577,6 @@ private theorem caf (hh : 0 < h) (hp1 : (p + 1) / 3 ≠ 0) : ContinuousAt (af p 
   apply hcont.congr
   filter_upwards with ε
   rw [af]
-
--- germ of r² (0 0 1) and r⁴ (0 0 0)
-private theorem gsq : HasQuadraticGerm (fun r : ℝ => r^2) 0 0 1 := by
-  have := germId.mul germId
-  apply (this.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
 
 -- metricA = r⁴·af has germ (0,0,0)
 private theorem gmetricA (hh : 0 < h) (hp1 : (p + 1) / 3 ≠ 0) :

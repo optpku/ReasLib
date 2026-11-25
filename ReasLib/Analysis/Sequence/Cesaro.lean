@@ -7,6 +7,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+import Mathlib.Tactic.Ring
+
 public section
 
 open Filter
@@ -71,3 +73,47 @@ theorem Cesaro.extrema_eq_tail (X : ℕ → Ω → ℝ) (N : ℕ) (ω : Ω) :
   exact Real.liminf_limsup_eq_of_sub
     (fun n ↦ Cesaro.average X n ω) (fun n ↦ Cesaro.tailAverage X N n ω)
     (Cesaro.tendsto_average_sub_tail X N ω)
+
+/-- The normalized `(n + 1)`st term is the difference between the successive Cesàro
+average and the previous average scaled by `n / (n + 1)`. -/
+lemma Cesaro.normalized_term_eq_succ_average_sub_scaled_average
+    (u : ℕ → ℝ) (n : ℕ) :
+    u (n + 1) / (n + 1 : ℝ) =
+      (∑ i ∈ Finset.range (n + 1), u (i + 1)) / (n + 1 : ℝ) -
+        ((n : ℝ) / (n + 1 : ℝ)) * ((∑ i ∈ Finset.range n, u (i + 1)) / n) := by
+  cases n with
+  | zero =>
+      -- Proof comment: the first average has one summand and the zeroth average is empty.
+      simp
+  | succ k =>
+      -- Proof comment: expand the last term of the longer average and simplify algebraically.
+      have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
+      have hk' : ((k : ℝ) + 2) ≠ 0 := by positivity
+      rw [Finset.sum_range_succ]
+      push_cast
+      field_simp [hk, hk']
+      ring
+
+/-- If the Cesàro averages of a real sequence starting at index one converge, then
+the normalized terms `u (n + 1) / (n + 1)` tend to zero. -/
+theorem Cesaro.tendsto_normalized_term_of_tendsto_average
+    (u : ℕ → ℝ) {a : ℝ}
+    (havg : Tendsto (fun n : ℕ ↦ (∑ i ∈ Finset.range n, u (i + 1)) / n) atTop (𝓝 a)) :
+    Tendsto (fun n : ℕ ↦ u (n + 1) / (n + 1 : ℝ)) atTop (𝓝 0) := by
+  let avg : ℕ → ℝ := fun n ↦ (∑ i ∈ Finset.range n, u (i + 1)) / n
+  have havg_succ : Tendsto (fun n : ℕ ↦ avg (n + 1)) atTop (𝓝 a) := by
+    -- Proof comment: shifting the averaging index preserves the same `atTop` limit.
+    exact havg.comp (tendsto_add_atTop_nat 1)
+  have hratio : Tendsto (fun n : ℕ ↦ (n : ℝ) / (n + 1 : ℝ)) atTop (𝓝 1) := by
+    -- Proof comment: the deterministic prefactor converges to `1`.
+    simpa using (tendsto_natCast_div_add_atTop (1 : ℝ))
+  have hscaled : Tendsto (fun n : ℕ ↦ ((n : ℝ) / (n + 1 : ℝ)) * avg n) atTop (𝓝 (1 * a)) := by
+    -- Proof comment: multiplying by an asymptotically unit factor preserves the limit.
+    exact hratio.mul havg
+  have hdiff :
+      Tendsto
+        (fun n : ℕ ↦ avg (n + 1) - ((n : ℝ) / (n + 1 : ℝ)) * avg n)
+        atTop (𝓝 (a - 1 * a)) := by
+    -- Proof comment: the normalized term is the difference of two asymptotically equal pieces.
+    exact havg_succ.sub hscaled
+  simpa [avg, Cesaro.normalized_term_eq_succ_average_sub_scaled_average, one_mul] using hdiff

@@ -14,6 +14,8 @@ import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 
@@ -239,4 +241,202 @@ theorem abs_inner_sub_gradientWithin_sub_le
       ring
     _ = (β : ℝ) * ‖y - x‖ ^ 2 := by
       rw [norm_sub_rev]
+
+section
+
+universe v
+
+variable {E₂ : Type v} [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [CompleteSpace E₂]
+
+/-- Along a feasible segment, the corrected first-order remainder has
+derivative given by the gradient increment paired with the segment direction. -/
+private lemma segment_corrected_within_remainder_hasDerivWithinAt
+    {Q₂ : Set E₂} {φ : E₂ → ℝ} (hQ₂_convex : Convex ℝ Q₂)
+    (hφ_hasGradientWithinAt :
+      ∀ ⦃u : E₂⦄, u ∈ Q₂ →
+        HasGradientWithinAt φ (gradientWithin φ Q₂ u) Q₂ u)
+    {uBase u : E₂} (huBase : uBase ∈ Q₂) (hu : u ∈ Q₂)
+    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    HasDerivWithinAt
+      (fun s : ℝ ↦
+        φ (AffineMap.lineMap uBase u s) - φ uBase -
+          s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+      (inner ℝ
+        (gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) -
+          gradientWithin φ Q₂ uBase)
+        (u - uBase))
+      (Set.Icc (0 : ℝ) 1)
+      t := by
+  let seg : ℝ → E₂ := AffineMap.lineMap uBase u
+  have hseg_maps : Set.MapsTo seg (Set.Icc (0 : ℝ) 1) Q₂ := hQ₂_convex.mapsTo_lineMap huBase hu
+  have hseg_mem : seg t ∈ Q₂ := hseg_maps ht
+  have hseg_deriv :
+      HasDerivWithinAt
+        (fun s : ℝ ↦ φ (seg s))
+        (inner ℝ (gradientWithin φ Q₂ (seg t)) (u - uBase))
+        (Set.Icc (0 : ℝ) 1)
+        t := by
+    -- Differentiate `φ` along the feasible chord from `uBase` to `u`.
+    simpa only [seg, Function.comp_def, InnerProductSpace.toDual_apply_apply] using
+      (hφ_hasGradientWithinAt hseg_mem).hasFDerivWithinAt.comp_hasDerivWithinAt_of_eq t
+        AffineMap.hasDerivWithinAt_lineMap hseg_maps rfl
+  have hlin :
+      HasDerivWithinAt
+        (fun s : ℝ ↦ s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+        (inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+        (Set.Icc (0 : ℝ) 1)
+        t := by
+    -- The affine correction contributes the fixed base gradient pairing.
+    simpa [one_mul] using
+      ((hasDerivAt_id t).mul_const
+        (inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))).hasDerivWithinAt
+  have hconst : HasDerivWithinAt (fun _ : ℝ ↦ φ uBase) 0 (Set.Icc (0 : ℝ) 1) t := by
+    simpa using (hasDerivAt_const t (φ uBase)).hasDerivWithinAt
+  have hmain :
+      HasDerivWithinAt
+        (fun s : ℝ ↦
+          φ (seg s) - φ uBase -
+            s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+        (inner ℝ (gradientWithin φ Q₂ (seg t)) (u - uBase) -
+          inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+        (Set.Icc (0 : ℝ) 1)
+        t := by
+    -- Subtract the constant part first, then the linear correction.
+    change HasDerivWithinAt
+      (((fun s : ℝ ↦ φ (seg s)) - (fun _ : ℝ ↦ φ uBase)) -
+        (fun s : ℝ ↦ s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))) _ _ _
+    simpa only [sub_zero] using (hseg_deriv.sub hconst).sub hlin
+  -- Rewrite the derivative as the inner product with the gradient increment.
+  simpa [inner_sub_left] using hmain
+
+/-- On the open segment, the derivative of the corrected first-order remainder
+is bounded in absolute value by the Lipschitz constant times the segment parameter and the
+squared chord length. -/
+private lemma segment_corrected_within_remainder_deriv_abs_le
+    {Q₂ : Set E₂} {φ : E₂ → ℝ} {L₂φ : NNReal} (hQ₂_convex : Convex ℝ Q₂)
+    (hφ_hasGradientWithinAt :
+      ∀ ⦃u : E₂⦄, u ∈ Q₂ →
+        HasGradientWithinAt φ (gradientWithin φ Q₂ u) Q₂ u)
+    (hφ_gradient_lipschitz :
+      LipschitzOnWith L₂φ (fun u ↦ gradientWithin φ Q₂ u) Q₂)
+    {uBase u : E₂} (huBase : uBase ∈ Q₂) (hu : u ∈ Q₂)
+    {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    |deriv
+        (fun s : ℝ ↦
+          φ (AffineMap.lineMap uBase u s) - φ uBase -
+            s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase))
+        t| ≤
+      (L₂φ : ℝ) * t * ‖u - uBase‖ ^ (2 : ℕ) := by
+  have hderivWithin :=
+    segment_corrected_within_remainder_hasDerivWithinAt
+      hQ₂_convex hφ_hasGradientWithinAt huBase hu (Set.mem_Icc_of_Ioo ht)
+  have hderivAt := hderivWithin.hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+  rw [hderivAt.deriv]
+  have hseg_mem : AffineMap.lineMap uBase u t ∈ Q₂ :=
+    (hQ₂_convex.mapsTo_lineMap huBase hu) (Set.mem_Icc_of_Ioo ht)
+  have hgrad_bound :
+      ‖gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) - gradientWithin φ Q₂ uBase‖ ≤
+        (L₂φ : ℝ) * ‖AffineMap.lineMap uBase u t - uBase‖ := by
+    simpa [dist_eq_norm] using hφ_gradient_lipschitz.norm_sub_le hseg_mem huBase
+  have hseg_norm : ‖AffineMap.lineMap uBase u t - uBase‖ = t * ‖u - uBase‖ := by
+    simpa [dist_eq_norm, Real.norm_eq_abs, abs_of_pos ht.1, norm_sub_rev] using
+      (dist_lineMap_left uBase u t)
+  have hinner :
+      |inner ℝ
+          (gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) -
+            gradientWithin φ Q₂ uBase)
+          (u - uBase)| ≤
+        ‖gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) -
+            gradientWithin φ Q₂ uBase‖ * ‖u - uBase‖ := by
+    simpa [real_inner_comm] using
+      abs_real_inner_le_norm
+        (gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) - gradientWithin φ Q₂ uBase)
+        (u - uBase)
+  -- Combine Cauchy-Schwarz with the feasible-set Lipschitz gradient estimate.
+  calc
+    |inner ℝ
+        (gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) -
+          gradientWithin φ Q₂ uBase)
+        (u - uBase)| ≤
+      ‖gradientWithin φ Q₂ (AffineMap.lineMap uBase u t) -
+          gradientWithin φ Q₂ uBase‖ * ‖u - uBase‖ := hinner
+    _ ≤ ((L₂φ : ℝ) * ‖AffineMap.lineMap uBase u t - uBase‖) * ‖u - uBase‖ := by
+      gcongr
+    _ = ((L₂φ : ℝ) * (t * ‖u - uBase‖)) * ‖u - uBase‖ := by
+      rw [hseg_norm]
+    _ = (L₂φ : ℝ) * t * ‖u - uBase‖ ^ (2 : ℕ) := by
+      ring
+
+/-- If the within-gradient of `φ` is valid and Lipschitz on the convex set `Q₂`,
+its first-order model at a feasible base point minus half the Lipschitz constant times
+the squared displacement is a lower bound for `φ` at every feasible point. -/
+theorem gradientWithin_lower_quadratic_model
+    {Q₂ : Set E₂} {φ : E₂ → ℝ} {L₂φ : NNReal} (hQ₂_convex : Convex ℝ Q₂)
+    (hφ_hasGradientWithinAt :
+      ∀ ⦃u : E₂⦄, u ∈ Q₂ →
+        HasGradientWithinAt φ (gradientWithin φ Q₂ u) Q₂ u)
+    (hφ_gradient_lipschitz :
+      LipschitzOnWith L₂φ (fun u ↦ gradientWithin φ Q₂ u) Q₂)
+    {uBase u : E₂} (huBase : uBase ∈ Q₂) (hu : u ∈ Q₂) :
+    φ uBase +
+        inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase) -
+        ((L₂φ : ℝ) / 2) * ‖u - uBase‖ ^ (2 : ℕ) ≤
+      φ u := by
+  let remainder : ℝ → ℝ := fun s ↦
+    φ (AffineMap.lineMap uBase u s) - φ uBase -
+      s * inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase)
+  have hcont : ContinuousOn remainder (Set.Icc (0 : ℝ) 1) := by
+    intro t ht
+    -- Every point of the feasible segment has a within-set derivative for the corrected remainder.
+    exact
+      (segment_corrected_within_remainder_hasDerivWithinAt
+        hQ₂_convex hφ_hasGradientWithinAt huBase hu ht).continuousWithinAt
+  have hdiff : DifferentiableOn ℝ remainder (Set.Ioo (0 : ℝ) 1) := by
+    intro t ht
+    -- On the open interval, the within-derivative upgrades to an ordinary derivative.
+    exact
+      ((segment_corrected_within_remainder_hasDerivWithinAt
+          hQ₂_convex hφ_hasGradientWithinAt huBase hu
+          (Set.mem_Icc_of_Ioo ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).differentiableAt
+        |>.differentiableWithinAt
+  have hbound :=
+    norm_sub_le_integral_of_norm_deriv_le_of_le
+      (by norm_num)
+      hcont
+      hdiff
+      (Filter.Eventually.of_forall fun t ht_mem ↦
+        segment_corrected_within_remainder_deriv_abs_le
+          hQ₂_convex hφ_hasGradientWithinAt hφ_gradient_lipschitz huBase hu ht_mem)
+      (by
+        simpa [mul_assoc] using
+          (show IntervalIntegrable (fun t : ℝ ↦ t) MeasureTheory.volume 0 1 from
+            intervalIntegrable_id).const_mul ((L₂φ : ℝ) * ‖u - uBase‖ ^ (2 : ℕ)))
+  have hR0 : remainder 0 = 0 := by
+    simp [remainder]
+  have hR1 :
+      remainder 1 =
+        φ u - φ uBase - inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase) := by
+    simp [remainder]
+  rw [hR1, hR0, sub_zero, Real.norm_eq_abs] at hbound
+  have hrem :=
+    abs_le.mp <|
+      calc
+        |φ u - φ uBase - inner ℝ (gradientWithin φ Q₂ uBase) (u - uBase)| ≤
+            ∫ t in (0 : ℝ)..1, (L₂φ : ℝ) * t * ‖u - uBase‖ ^ (2 : ℕ) := hbound
+        _ = ((L₂φ : ℝ) / 2) * ‖u - uBase‖ ^ (2 : ℕ) := by
+            calc
+              ∫ t in (0 : ℝ)..1, (L₂φ : ℝ) * t * ‖u - uBase‖ ^ (2 : ℕ) =
+                  ∫ t in (0 : ℝ)..1, ((L₂φ : ℝ) * ‖u - uBase‖ ^ (2 : ℕ)) * t := by
+                    congr with t
+                    ring
+              _ = ((L₂φ : ℝ) * ‖u - uBase‖ ^ (2 : ℕ)) * ∫ t in (0 : ℝ)..1, t := by
+                    rw [intervalIntegral.integral_const_mul]
+              _ = ((L₂φ : ℝ) / 2) * ‖u - uBase‖ ^ (2 : ℕ) := by
+                    rw [integral_id]
+                    norm_num
+                    ring
+  linarith [hrem.1]
+
+end
+
 end ReasLib.Analysis.Calculus

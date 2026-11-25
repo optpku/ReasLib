@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.HasLaw
+public import Mathlib.Probability.Independence.Integration
 public import Mathlib.Probability.Notation
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Convex.Integral
@@ -16,6 +17,11 @@ public section
 
 open MeasureTheory
 open scoped ProbabilityTheory NNReal ENNReal
+
+/-- A real random variable is centered if it is integrable and its expectation is zero. -/
+@[expose] def IsCentered {Ω : Type*} [MeasurableSpace Ω]
+    (X : Ω → ℝ) (μ : Measure Ω) : Prop :=
+  Integrable X μ ∧ μ[X] = 0
 
 namespace ProbabilityTheory
 
@@ -46,6 +52,13 @@ theorem integral_eq_integral_mul_density {P : Measure Ω} [IsProbabilityMeasure 
       hX_law.integral_eq
     _ = ∫ x, x * (f x : ℝ) ∂(volume : Measure ℝ) :=
       MeasureTheory.integral_withDensity_eq_integral_mul (μ := volume) hf (fun x : ℝ ↦ x)
+
+/-- For independent integrable real random variables, the expectation of their product is the
+product of their expectations. -/
+theorem IndepFun.integral_mul_eq_mul_integral_of_integrable {X Y : Ω → ℝ}
+    (hXY : X ⟂ᵢ[μ] Y) (hX : Integrable X μ) (hY : Integrable Y μ) :
+    μ[X * Y] = μ[X] * μ[Y] :=
+  hXY.integral_mul_eq_mul_integral hX.aestronglyMeasurable hY.aestronglyMeasurable
 
 /-- The expectation of a real linear combination of two integrable random variables is the same
 linear combination of their expectations. -/

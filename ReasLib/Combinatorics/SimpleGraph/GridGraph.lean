@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 public section
 
@@ -11,6 +12,58 @@ noncomputable instance instDecidableRelPathGraphAdj (n : ℕ) :
     DecidableRel (pathGraph n).Adj := by
   classical
   infer_instance
+
+/-- Every vertex of a finite path graph has degree at most `2`. -/
+theorem degree_pathGraph_le_two (n : ℕ) (v : Fin n) :
+    (SimpleGraph.pathGraph n).degree v ≤ 2 := by
+  classical
+  cases n with
+  | zero =>
+      exact Fin.elim0 v
+  | succ n =>
+      have hpath :
+          (SimpleGraph.pathGraph (n + 1)).degree v ≤ (SimpleGraph.cycleGraph (n + 1)).degree v := by
+        exact SimpleGraph.degree_le_of_le
+          (G := SimpleGraph.pathGraph (n + 1))
+          (H := SimpleGraph.cycleGraph (n + 1))
+          (v := v)
+          SimpleGraph.pathGraph_le_cycleGraph
+      cases n with
+      | zero =>
+          exact hpath.trans (by simp [SimpleGraph.cycleGraph_one_eq_bot])
+      | succ n =>
+          refine hpath.trans ?_
+          rw [SimpleGraph.cycleGraph_degree_two_le]
+          exact Finset.card_le_two
+
+/-- The origin vertex of a nonempty path graph has at most one
+neighbor. -/
+theorem degree_pathGraph_zero_le_one {n : ℕ} (hn : 0 < n) :
+    (SimpleGraph.pathGraph n).degree ⟨0, hn⟩ ≤ 1 := by
+  classical
+  rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn) with ⟨m, rfl⟩
+  cases m with
+  | zero =>
+      have hzero : (SimpleGraph.pathGraph 1).degree (0 : Fin 1) = 0 := by
+        exact SimpleGraph.degree_eq_zero_of_subsingleton
+          (G := SimpleGraph.pathGraph 1)
+          (v := (0 : Fin 1))
+      have horigin : (⟨0, hn⟩ : Fin 1) = 0 := by
+        ext
+        simp
+      rw [horigin, hzero]
+      exact Nat.zero_le 1
+  | succ m =>
+      have hdegree : (SimpleGraph.pathGraph (m + 2)).degree (0 : Fin (m + 2)) = 1 := by
+        rw [SimpleGraph.degree_eq_one_iff_existsUnique_adj]
+        refine ⟨1, ?_, ?_⟩
+        · simp [SimpleGraph.pathGraph_adj]
+        · intro w hw
+          rw [SimpleGraph.pathGraph_adj] at hw
+          rcases hw with hw | hw
+          · simpa [Fin.ext_iff] using hw.symm
+          · exact (Nat.succ_ne_zero _ hw).elim
+      exact hdegree.le
 
 end SimpleGraph
 

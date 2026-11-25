@@ -19,6 +19,8 @@ public import Mathlib.Data.Rat.Cast.Order
 
 public import Mathlib.Tactic.NormNum
 
+public import Mathlib.RingTheory.Localization.Rat
+
 public section
 
 /-- A natural multiple of a rational number is an integer cast whenever the rational denominator divides the multiplier. -/
@@ -152,3 +154,13 @@ lemma Real.finite_Icc_zero_one_rat_den_le (K : ℕ) :
       ((fun q : ℚ => (q : ℝ)) '' S).Finite :=
     hSfinite.image _
   exact hset ▸ himage
+
+/-- A rational number is an integer exactly when its reduced denominator is `1`. -/
+theorem Rat.isLocalizationIsInteger_iff_den_eq_one (q : ℚ) :
+    IsLocalization.IsInteger ℤ q ↔ q.den = 1 := by
+  rw [Rat.isLocalizationIsInteger_iff, Rat.den_eq_one_iff]
+  constructor
+  · rintro ⟨z, rfl⟩
+    simp
+  · intro hq
+    exact ⟨q.num, hq⟩

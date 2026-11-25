@@ -1,9 +1,11 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Tactic.NormNum
 
 public section
 
@@ -51,3 +53,13 @@ lemma deriv_lineMap_eq_inner_gradient (J : H → ℝ) (x y : H) (t : ℝ)
         = (fderiv ℝ J (AffineMap.lineMap x y t)) (y - x) := hcomp.deriv
     _ = inner ℝ (gradient J (AffineMap.lineMap x y t)) (y - x) := by
       rw [← inner_gradient_left (f := J) (x := AffineMap.lineMap x y t) (y := y - x)]
+
+/-- If `J` is C² at the point with parameter `t` on the affine line from `x` to `y`,
+the derivative of its restriction there is the inner product of the gradient with `y - x`. -/
+lemma hasDerivAt_lineMap_eq_inner_gradient (J : H → ℝ) {x y : H} {t : ℝ}
+    (hJt : ContDiffAt ℝ 2 J (AffineMap.lineMap x y t)) :
+    HasDerivAt (fun r : ℝ ↦ J (AffineMap.lineMap x y r))
+      (inner ℝ (gradient J (AffineMap.lineMap x y t)) (y - x)) t := by
+  rw [inner_gradient_left]
+  exact (hJt.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t
+    AffineMap.hasDerivAt_lineMap

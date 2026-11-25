@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 
@@ -14,15 +15,47 @@ universe u
 
 variable {n : Type u}
 
-/-- Applying `B` and then `A` to a Euclidean vector agrees with applying the matrix `A * B`. -/
+/-- Applying two composable real matrices to a Euclidean vector agrees with applying their product. -/
 theorem toEuclideanLin_mul_apply
-    [Fintype n] [DecidableEq n]
-    (A B : Matrix n n ℝ) (x : EuclideanSpace ℝ n) :
+    {m o : Type*} [Fintype n] [DecidableEq n] [Fintype o] [DecidableEq o]
+    (A : Matrix m n ℝ) (B : Matrix n o ℝ) (x : EuclideanSpace ℝ o) :
     Matrix.toEuclideanLin A (Matrix.toEuclideanLin B x) =
       Matrix.toEuclideanLin (A * B) x := by
   simpa only [toEuclideanLin, LinearMap.comp_apply] using
-    (congrArg (fun f : EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n => f x)
+    (congrArg (fun f : EuclideanSpace ℝ o →ₗ[ℝ] EuclideanSpace ℝ m => f x)
       (toLpLin_mul_same (p := 2) A B)).symm
+
+/-- Moving a real matrix action from the right input of a Euclidean dot product to the left
+input replaces the matrix by its transpose. -/
+theorem dotProduct_toEuclideanLin_eq_transpose
+    {m : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (x : EuclideanSpace ℝ m) (y : EuclideanSpace ℝ n) :
+    dotProduct x (A.toEuclideanLin y) = dotProduct ((Aᵀ).toEuclideanLin x) y := by
+  change dotProduct x.ofLp (A *ᵥ y.ofLp) = dotProduct (Aᵀ *ᵥ x.ofLp) y.ofLp
+  rw [dotProduct_comm (Aᵀ *ᵥ x.ofLp) y.ofLp]
+  exact (dotProduct_transpose_mulVec A y.ofLp x.ofLp).symm
+
+/-- The Euclidean quadratic form of a real matrix action is the coordinate quadratic
+form `xᵀ A x`. -/
+theorem inner_toEuclideanLin_eq_dotProduct_mulVec
+    [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (x : EuclideanSpace ℝ n) :
+    inner ℝ x (A.toEuclideanLin x) = x.ofLp ⬝ᵥ A *ᵥ x.ofLp := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin]
+  simp [dotProduct_comm]
+
+/-- A square real matrix with unit determinant sends only the zero Euclidean vector to zero. -/
+theorem eq_zero_of_toEuclideanLin_eq_zero
+    [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA_det : IsUnit A.det) {x : EuclideanSpace ℝ n}
+    (hx : A.toEuclideanLin x = 0) :
+    x = 0 := by
+  have hMul : Function.Injective A.mulVec :=
+    Matrix.mulVec_injective_iff_isUnit.mpr ((Matrix.isUnit_iff_isUnit_det A).mpr hA_det)
+  apply WithLp.ofLp_injective
+  apply hMul
+  simpa [Matrix.toEuclideanLin, Matrix.toLpLin_apply] using
+    congrArg (fun v : EuclideanSpace ℝ n => WithLp.ofLp v) hx
 
 /-- If `fTrue = (Kᵀ * K).toEuclideanLin w`, the transpose source condition holds
 with witness `K.toEuclideanLin w`. -/

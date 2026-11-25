@@ -52,8 +52,9 @@ private theorem eqModPow_div_approx {n : ℕ}
 
 set_option maxHeartbeats 1000000 in
 -- The explicit first-leg rational and square-root normalization has a large elaboration term.
-/-- The four first-leg spectral and gradient factors have their stated order-seven
-germs on the polynomial slow graph. -/
+/-- On the polynomial slow graph, the first-leg spectral and gradient factors,
+the output metric's off-diagonal entry, and its bottom-right entry minus the low
+eigenvalue agree with their respective degree-seven truncations modulo order eight. -/
 private theorem slowGraphFirstLegAllGerms :
     EqModPow 8
         (fun ε : ℝ ↦
@@ -672,8 +673,9 @@ private theorem slowGraphFirstLegAllGerms :
 
 set_option maxHeartbeats 2000000 in
 -- The explicit second-leg rational and square-root normalization has a large elaboration term.
-/-- The removable second-leg low-gradient factor has the stated order-seven germ on
-the polynomial slow graph. -/
+/-- On the polynomial slow graph, the removable second-leg low-gradient factor,
+the output metric's off-diagonal entry, and its bottom-right entry minus the low
+eigenvalue agree with their respective degree-seven truncations modulo order eight. -/
 private theorem slowGraphSecondLegAllGerms :
     EqModPow 8
       (fun ε : ℝ ↦
@@ -1591,8 +1593,9 @@ theorem slowGraphSecondLegAmplitudeGerm :
         1 - (13 / 2) * ε ^ 4 + (116 / 5) * ε ^ 6 - (976 / 5) * ε ^ 7) := by
   exact slowGraphSecondLegAllGerms.1
 
-/-- Along the polynomial slow graph, the first- and second-leg raw frame
-off-diagonal entries and high-minus-low entries have these order-eight germs. -/
+/-- Along the polynomial slow graph, each leg's output metric has the stated
+order-eight germs for its off-diagonal entry and its bottom-right entry minus
+the low eigenvalue. -/
 theorem slowGraphRawFrameGerms :
     EqModPow 8
       (fun ε : ℝ ↦
@@ -1646,8 +1649,8 @@ theorem slowGraphRawFrameGerms :
     · intro ε
       rfl
 
-/-- Along the polynomial slow graph, the normalized amplitude equals its stated
-degree-seven polynomial up to `O(ε ^ 8)`, independently of the legacy theorem. -/
+/-- Along the polynomial slow graph, the normalized observable amplitude agrees
+with the stated degree-seven polynomial up to `O(ε ^ 8)` near zero. -/
 theorem slowGraphAmplitudeRemainderDirect :
     (fun ε : ℝ ↦
       (observableMap (slowGraphJetPath ε)).amplitudeRatio -

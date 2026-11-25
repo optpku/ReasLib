@@ -9,6 +9,7 @@ module
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import ReasLib.Analysis.Convex.Conjugate.InnerProduct
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Data.EReal.Supremum
 public import Mathlib.LinearAlgebra.Pi
@@ -25,21 +26,35 @@ universe u
 
 open InnerProductSpace (toDualMap)
 
-@[expose] public section Dual
+@[expose] public section AlgebraicConjugate
 
-variable {E : Type u} [AddCommGroup E] [Module ℝ E]
+variable {E : Type u} [AddCommMonoid E] [Module ℝ E]
 
-/-- The Fenchel conjugate of an extended-real-valued function `f` on a real vector space `E`,
-the extended-real-valued function on the algebraic dual `Module.Dual ℝ E` that sends a dual
-vector `y` to the supremum of `y x - f x` over all `x : E`. -/
+/-- The Fenchel conjugate of an extended-real-valued function `f` on a real module `E` with
+additive commutative monoid structure sends an algebraic dual vector `y` to the supremum of
+the affine functions `y x - f x` over all `x : E`. For proper convex `f`, this is the usual
+Fenchel conjugate of convex analysis. -/
 public noncomputable def conjugate_function (f : E → EReal) : Module.Dual ℝ E → EReal :=
   fun y ↦ sSup (Set.range fun x : E ↦ (y x : EReal) - f x)
 
-/-- Evaluating the Fenchel conjugate of `f` at a dual vector `y` gives the supremum of the
-dual pairing `y x` minus `f x` over all `x : E`. -/
+/-- Over a real module `E` with additive commutative monoid structure, evaluating the Fenchel
+conjugate of `f` at a dual vector `y` gives the supremum of `y x - f x` over all `x : E`. -/
 public theorem conjugate_function_apply (f : E → EReal) (y : Module.Dual ℝ E) :
     conjugate_function f y = sSup (Set.range fun x : E ↦ (y x : EReal) - f x) :=
   rfl
+
+/-- The value of the dual pairing minus the function value at any point is a lower bound for
+the Fenchel conjugate at that dual functional. -/
+public theorem sub_le_conjugate_function (f : E → EReal) (y : Module.Dual ℝ E) (x : E) :
+    (y x : EReal) - f x ≤ conjugate_function f y := by
+  rw [conjugate_function_apply]
+  exact le_sSup (Set.mem_range_self x)
+
+end AlgebraicConjugate
+
+@[expose] public section Dual
+
+variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
 /-- For a proper extended-real-valued function, each affine perturbation
 `(y x : EReal) - f x` stays away from `⊤`. -/
@@ -156,8 +171,9 @@ end Dual
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The primal realization of the Fenchel conjugate on an inner product space, obtained by
-evaluating the conjugate along the Riesz identification `toDualMap ℝ E` of `E` with its dual. -/
+/-- The primal realization of the Fenchel conjugate evaluates the algebraic-dual conjugate
+at the pairing functional `toDualMap ℝ E x` induced by each point `x` of the real inner-product
+space. -/
 public noncomputable abbrev conjugate_function_primal (f : E → EReal) : E → EReal :=
   fun x ↦ conjugate_function f (toDualMap ℝ E x)
 
@@ -166,6 +182,40 @@ at the dual vector corresponding to `x`. -/
 public theorem conjugate_function_primal_apply (f : E → EReal) (x : E) :
     conjugate_function_primal f x = conjugate_function f (toDualMap ℝ E x) :=
   rfl
+
+/-- The inner-product Fenchel conjugate of an extended-real-valued function agrees with
+its algebraic-dual conjugate evaluated along the functionals induced by the inner product. -/
+public theorem ERealFunction.conjugate_eq_conjugate_function_primal (f : E → EReal) :
+    ERealFunction.conjugate f = conjugate_function_primal f := by
+  funext u
+  rw [ERealFunction.conjugate_apply, conjugate_function_primal_apply,
+    conjugate_function_apply, sSup_range]
+  simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.toDualMap_apply_apply,
+    real_inner_comm u]
+
+
+namespace ERealFunction
+
+open scoped InnerProductSpace
+
+/-- The Fenchel conjugate of a proper extended-real-valued function on a real inner-product
+space never takes the value `-∞`. -/
+public theorem conjugate_ne_bot_of_isProper
+    {f : E → EReal} (hproper : IsProperExtendedRealFunction f) (u : E) :
+    f∗ u ≠ ⊥ := by
+  rw [conjugate_eq_conjugate_function_primal, conjugate_function_primal_apply]
+  exact conjugate_function_ne_bot_of_proper f hproper (toDualMap ℝ E u)
+
+/-- For a proper extended-real-valued function on a real inner-product space, the Fenchel–Young
+inequality bounds the inner product `⟪x, u⟫` above by `f x + f∗ u`. -/
+public theorem fenchel_young_inequality
+    {f : E → EReal} (hproper : IsProperExtendedRealFunction f) (x u : E) :
+    ((⟪x, u⟫_ℝ : ℝ) : EReal) ≤ f x + f∗ u := by
+  rw [conjugate_eq_conjugate_function_primal, conjugate_function_primal_apply]
+  simpa only [ContinuousLinearMap.coe_coe, InnerProductSpace.toDualMap_apply_apply,
+    real_inner_comm x u] using fenchel_inequality f x (toDualMap ℝ E u) hproper
+
+end ERealFunction
 
 end Primal
 

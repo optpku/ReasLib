@@ -168,6 +168,22 @@ theorem block_mem_effective_domain_of_mem_separableSum_effective_domain
     rw [separableSum_apply, hsum, hgi_top, EReal.top_add_of_ne_bot hrest_ne_bot]
   exact (lt_top_iff_ne_top.mp (mem_effective_domain.mp hx)) hsum_eq_top
 
+/-- On the effective domain of a finite separable sum of proper functions, its value is the
+real sum of the coordinate values, coerced to `EReal`. -/
+theorem separableSum_eq_coe_sum_toReal_of_mem_effective_domain
+    (g : (i : ι) → Ei i → EReal)
+    (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+    {x : (i : ι) → Ei i} (hx : x ∈ effective_domain (separableSum g)) :
+    separableSum g x = ((∑ i, (g i (x i)).toReal : ℝ) : EReal) := by
+  rw [separableSum_apply]
+  calc
+    ∑ i, g i (x i) = ∑ i, ((g i (x i)).toReal : EReal) := by
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      have hi := block_mem_effective_domain_of_mem_separableSum_effective_domain g hg_proper hx i
+      exact (EReal.coe_toReal (mem_effective_domain.mp hi).ne ((hg_proper i).ne_bot _)).symm
+    _ = _ := ereal_sum_coe Finset.univ (fun i ↦ (g i (x i)).toReal)
+
 end
 
 section

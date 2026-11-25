@@ -418,7 +418,7 @@ theorem map_spec (ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ] 
 
 /-- The center coordinates of two graph transforms differ by the center-fiber
 estimate when their graph values are evaluated at one common parameter. -/
-private theorem centerProjection_dist_apply_le_of_center_fiber
+theorem centerProjection_dist_apply_le_of_center_fiber
     (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ] X)
     (N : ℝ × X → ℝ × X) (centerFiber : ℝ≥0)
     (h_center_fiber : ∀ u : ℝ, ∀ z w : X,
@@ -446,7 +446,7 @@ private theorem centerProjection_dist_apply_le_of_center_fiber
 
 /-- The stable output estimate for two graph transforms, assuming the inverse
 center parameters already satisfy the quantitative distance bound. -/
-private theorem map_dist_apply_le_of_inverse_dist
+theorem map_dist_apply_le_of_inverse_dist
     (ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ] X)
     (N : ℝ × X → ℝ × X)
     (lower linearRate stableBound stableCenter stableFiber centerFiber : ℝ≥0)

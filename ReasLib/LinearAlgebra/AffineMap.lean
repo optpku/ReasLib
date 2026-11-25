@@ -1,6 +1,11 @@
 module
 
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.Tactic.Linarith
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
@@ -8,6 +13,16 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
 public section
+
+/-- Membership in the preimage of a set under a linear map translated by `b` is exactly
+the condition that the linear image plus `b` belongs to the set. -/
+@[simp] theorem mem_preimage_linearMap_add_iff
+    {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E]
+    [AddCommGroup F] [Module R F]
+    {A : E →ₗ[R] F} {b : F} {Qx : Set F} {y : E} :
+    y ∈ ((A.toAffineMap +ᵥ AffineMap.const R E b) ⁻¹' Qx) ↔
+      A y + b ∈ Qx :=
+  Iff.rfl
 
 universe u v
 
@@ -150,3 +165,148 @@ theorem AffineMap.sum_smul_apply
       simp [his, ih, smul_eq_mul]
 
 end
+
+/-- A real-valued affine map on a nonempty affine subspace extends to the ambient real module
+by projecting along a complement of the direction and matching the value at a chosen point. -/
+theorem AffineSubspace.exists_affineMap_extension
+    {F : Type*} [AddCommGroup F] [Module ℝ F]
+    (s : AffineSubspace ℝ F) [Nonempty s] (b : s →ᵃ[ℝ] ℝ) :
+    ∃ a : F →ᵃ[ℝ] ℝ, ∀ x : s, a x = b x := by
+  obtain ⟨q, hq⟩ := Submodule.exists_isCompl s.direction
+  obtain ⟨p0⟩ := ‹Nonempty s›
+  let L : F →ₗ[ℝ] ℝ := b.linear.comp (s.direction.projectionOnto q hq)
+  let c : ℝ := b p0 - L p0
+  let a : F →ᵃ[ℝ] ℝ :=
+    { toFun := fun x ↦ L x + c
+      linear := L
+      map_vadd' := by
+        intro p v
+        simp [c, map_add, add_assoc, add_left_comm, add_comm] }
+  refine ⟨a, ?_⟩
+  intro x
+  have hproj_x : s.direction.projectionOnto q hq (x -ᵥ p0) = x -ᵥ p0 := by
+    exact Submodule.projectionOnto_apply_left hq (x -ᵥ p0)
+  have hproj_sub :
+      (s.direction.projectionOnto q hq x : F) -
+          s.direction.projectionOnto q hq p0 =
+        (x : F) - p0 := by
+    calc
+      (s.direction.projectionOnto q hq x : F) -
+          s.direction.projectionOnto q hq p0 =
+        ↑((s.direction.projectionOnto q hq) ((x : F) - p0)) := by
+          simp [LinearMap.map_sub]
+      _ = ↑(x -ᵥ p0) := congrArg Subtype.val hproj_x
+      _ = (x : F) - p0 := rfl
+  have hproj_vsub :
+      s.direction.projectionOnto q hq x -
+          s.direction.projectionOnto q hq p0 =
+        x -ᵥ p0 := by
+    exact Subtype.ext hproj_sub
+  change L x + c = b x
+  dsimp [c]
+  have hb : b x = b.linear (x -ᵥ p0) + b p0 := by
+    change b x = b.linear (x -ᵥ p0) +ᵥ b p0
+    rw [← b.map_vadd, vsub_vadd]
+  have hlin :
+      b.linear (s.direction.projectionOnto q hq x) -
+          b.linear (s.direction.projectionOnto q hq p0) =
+        b.linear (x -ᵥ p0) := by
+    rw [← b.linear.map_sub]
+    simpa using congrArg b.linear hproj_vsub
+  have hLx : L x = b.linear (s.direction.projectionOnto q hq x) := by
+    rfl
+  have hLp0 : L p0 = b.linear (s.direction.projectionOnto q hq p0) := by
+    rfl
+  rw [hLx, hLp0]
+  linarith [hb, hlin]
+
+/-- An affine map between modules evaluates to its linear part plus its value at zero. -/
+theorem AffineMap.apply_eq_linear_add_apply_zero
+    {R V W : Type*} [Ring R] [AddCommGroup V] [Module R V]
+    [AddCommGroup W] [Module R W] (f : V →ᵃ[R] W) (x : V) :
+    f x = f.linear x + f 0 :=
+  congrFun (AffineMap.decomp f) x
+
+namespace ReasLib
+
+/-- A map between real coordinate spaces is affine when it preserves two-point affine
+combinations for every real scalar. -/
+@[expose] def IsAffineTransformation (n m : Nat)
+    (T : (Fin n → Real) → (Fin m → Real)) : Prop :=
+  ∀ x y : Fin n → Real, ∀ r : Real,
+    T ((1 - r) • x + r • y) = (1 - r) • T x + r • T y
+
+/-- Any affine transformation has a linear part plus a constant vector. -/
+private lemma exists_linearMap_add_of_isAffineTransformation (n m : Nat)
+    (T : (Fin n → Real) → (Fin m → Real)) :
+    IsAffineTransformation n m T →
+      ∃ A : (Fin n → Real) →ₗ[Real] (Fin m → Real), ∃ a : Fin m → Real,
+        ∀ x : Fin n → Real, T x = A x + a := by
+  intro hT
+  obtain ⟨f, rfl⟩ := (affine_combination_iff_exists_affineMap T).1 hT
+  exact ⟨f.linear, f 0, f.apply_eq_linear_add_apply_zero⟩
+
+/-- Any map of the form `x ↦ A x + a` is an affine transformation. -/
+private lemma isAffineTransformation_linearMap_add (n m : Nat)
+    (A : (Fin n → Real) →ₗ[Real] (Fin m → Real)) (a : Fin m → Real) :
+    IsAffineTransformation n m (fun x => A x + a) := by
+  exact (affine_combination_iff_exists_affineMap _).2
+    ⟨A.toAffineMap +ᵥ AffineMap.const ℝ (Fin n → ℝ) a, rfl⟩
+
+/-- A function between real coordinate spaces is affine if and only if it is pointwise
+a linear map plus a constant vector. -/
+theorem isAffineTransformation_iff_exists_linearMap_add (n m : Nat)
+    (T : (Fin n → Real) → (Fin m → Real)) :
+    IsAffineTransformation n m T ↔
+      ∃ A : (Fin n → Real) →ₗ[Real] (Fin m → Real), ∃ a : Fin m → Real,
+        ∀ x : Fin n → Real, T x = A x + a := by
+  constructor
+  · exact exists_linearMap_add_of_isAffineTransformation n m T
+  · rintro ⟨A, a, hT⟩
+    have hAff : IsAffineTransformation n m (fun x => A x + a) :=
+      isAffineTransformation_linearMap_add n m A a
+    have hT' : T = fun x => A x + a := by
+      funext x
+      exact hT x
+    simpa [hT'] using hAff
+
+/-- An affine transformation preserves sums of scalar multiples of points when the
+coefficients over the full finite index type sum to one. -/
+lemma IsAffineTransformation.map_affineCombination_univ {m n : Nat}
+    (T : (Fin n → Real) → (Fin n → Real))
+    (b : Fin (m + 1) → Fin n → Real) (coeffs : Fin (m + 1) → Real)
+    (hT : IsAffineTransformation n n T)
+    (hsum : Finset.sum Finset.univ (fun i => coeffs i) = 1) :
+    T (Finset.sum Finset.univ (fun i => coeffs i • b i)) =
+      Finset.sum Finset.univ (fun i => coeffs i • T (b i)) := by
+  obtain ⟨f, rfl⟩ := (affine_combination_iff_exists_affineMap T).1 hT
+  simpa only [Finset.affineCombination_eq_linear_combination _ _ _ hsum, Function.comp_apply]
+    using Finset.map_affineCombination (s := Finset.univ) b coeffs hsum f
+
+/-- Rewrite the inverse formula into linear-plus-constant form. -/
+private lemma linearEquiv_symm_sub_eq_add (n : Nat)
+    (A : (Fin n → Real) ≃ₗ[Real] (Fin n → Real)) (a : Fin n → Real) :
+    (fun x => A.symm (x - a)) =
+      (fun x => (A.symm : (Fin n → Real) →ₗ[Real] (Fin n → Real)) x + (-A.symm a)) := by
+  funext x
+  simp [sub_eq_add_neg]
+
+/-- The inverse formula is affine as a linear map plus translation. -/
+private lemma isAffineTransformation_linearEquiv_symm_add (n : Nat)
+    (A : (Fin n → Real) ≃ₗ[Real] (Fin n → Real)) (a : Fin n → Real) :
+    IsAffineTransformation n n
+      (fun x => (A.symm : (Fin n → Real) →ₗ[Real] (Fin n → Real)) x + (-A.symm a)) := by
+  simpa using
+    (isAffineTransformation_linearMap_add n n
+      (A.symm : (Fin n → Real) →ₗ[Real] (Fin n → Real)) (-A.symm a))
+
+/-- The inverse of an affine map with linear part `A` is affine. -/
+theorem isAffineTransformation_inverse_linearEquiv_add (n : Nat)
+    (A : (Fin n → Real) ≃ₗ[Real] (Fin n → Real)) (a : Fin n → Real) :
+    IsAffineTransformation n n (fun x => A x + a) →
+      IsAffineTransformation n n (fun x => A.symm (x - a)) := by
+  intro _
+  rw [linearEquiv_symm_sub_eq_add n A a]
+  exact isAffineTransformation_linearEquiv_symm_add n A a
+
+end ReasLib

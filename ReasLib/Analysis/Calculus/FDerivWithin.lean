@@ -50,3 +50,39 @@ theorem LinearMap.differentiableWithinAt_comp_and_fderivWithin
   · simpa only [ContinuousLinearMap.fderiv] using!
       (fderiv_comp_fderivWithin x0
         (LinearMap.toContinuousLinearMap T).differentiableAt hf hUnique)
+
+/-- Postcomposition with a linear map preserves within differentiability in Euclidean
+spaces. The selected within derivative is the continuous realization of the linear map
+composed with the selected input derivative if zero is an input within-derivative
+witness or if the output within-derivative witnesses are unique. -/
+theorem LinearMap.comp_of_zero_or_unique
+    {k n m : ℕ}
+    {E : Set (EuclideanSpace ℝ (Fin k))}
+    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
+    {x0 : EuclideanSpace ℝ (Fin k)}
+    (hf : DifferentiableWithinAt ℝ f E x0)
+    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))
+    (hZeroOrCanonicity :
+      HasFDerivWithinAt f
+        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0 ∨
+      (∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),
+        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →
+        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →
+        L1 = L2)) :
+    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0 ∧
+      fderivWithin ℝ (fun x => T (f x)) E x0 =
+        (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0) := by
+  have hComp : HasFDerivWithinAt (fun x => T (f x))
+      ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0 :=
+    (LinearMap.toContinuousLinearMap T).hasFDerivAt.comp_hasFDerivWithinAt x0
+      hf.hasFDerivWithinAt
+  refine ⟨hComp.differentiableWithinAt, ?_⟩
+  rcases hZeroOrCanonicity with hZero | hUnique
+  · have hCompZero :=
+      (LinearMap.toContinuousLinearMap T).hasFDerivAt.comp_hasFDerivWithinAt x0 hZero
+    rw [ContinuousLinearMap.comp_zero] at hCompZero
+    have hSelectedZero : fderivWithin ℝ (fun x => T (f x)) E x0 = 0 :=
+      hCompZero.fderivWithin_eq_zero
+    rw [hSelectedZero, hZero.fderivWithin_eq_zero,
+      ContinuousLinearMap.comp_zero]
+  · exact hComp.fderivWithin_of_unique hUnique

@@ -95,4 +95,41 @@ lemma swapEndpointsMetric_metricAxioms : MetricAxioms swapEndpointsMetric := by
     (fun x => (swapEndpointsOnUnitInterval x : ℝ))
     (Subtype.val_injective.comp swapEndpointsOnUnitInterval_bijective.injective)
 
+open scoped unitInterval
+open unitInterval
+
+/-- The real number `2 / 3` belongs to the closed unit interval. -/
+theorem twoThirds_mem_unitInterval : ((2 : ℝ) / 3) ∈ I := by
+  norm_num
+
+/-- The point `2 / 3` in the closed real unit interval. -/
+noncomputable def twoThirdsUnitInterval : unitInterval :=
+  ⟨(2 : ℝ) / 3, twoThirds_mem_unitInterval⟩
+
+/-- The real number `1 / 2` belongs to the closed unit interval. -/
+theorem oneHalf_mem_unitInterval : ((1 : ℝ) / 2) ∈ I := by
+  norm_num
+
+/-- The midpoint coefficient `1 / 2` in the closed real unit interval. -/
+noncomputable def oneHalfUnitInterval : unitInterval :=
+  ⟨(1 : ℝ) / 2, oneHalf_mem_unitInterval⟩
+
+namespace unitInterval
+
+/-- The nonnegative real weight of a unit interval parameter is positive away from zero. -/
+lemma toNNReal_pos_of_ne_zero (p : unitInterval) (hp0 : p ≠ 0) :
+    0 < toNNReal p := by
+  apply NNReal.coe_pos.mp
+  rw [coe_toNNReal]
+  change (0 : unitInterval) < p
+  exact unitInterval.pos_iff_ne_zero.mpr hp0
+
+/-- The nonnegative real weight of the complementary parameter `1 - p` is positive away
+from `p = 1`. -/
+lemma toNNReal_symm_pos_of_ne_one (p : unitInterval) (hp1 : p ≠ 1) :
+    0 < toNNReal (σ p) :=
+  toNNReal_pos_of_ne_zero (σ p) (fun h ↦ hp1 (symm_eq_zero.mp h))
+
+end unitInterval
+
 end

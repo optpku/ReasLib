@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Slice
+public import Mathlib.Data.Fintype.Card
 public import ReasLib.Combinatorics.Clutter
 
 public section
@@ -83,5 +84,15 @@ theorem isOfOrder_iff
   · rintro ⟨h_card_eq, h_subset_ground, h_sized, h_pair_cover⟩
     refine IsOfOrder.ofCardEqAndIsOn h_card_eq ?_
     exact IsOn.ofSubsetGroundSizedAndPairCover h_subset_ground h_sized h_pair_cover
+
+/-- A Steiner triple system on the universal ground set of `Fin n` has order `n`.
+Conversely, a system of order `n` on that ground set satisfies the Steiner conditions. -/
+theorem isOfOrder_univ_iff_isOn {n : ℕ} {S : Set (Finset (Fin n))} :
+    IsOfOrder n Finset.univ S ↔ IsOn Finset.univ S := by
+  constructor
+  · intro h
+    exact h.isOn
+  · intro h
+    exact IsOfOrder.ofCardEqAndIsOn (by simp) h
 
 end SteinerTripleSystem

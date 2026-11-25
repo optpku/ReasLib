@@ -2,11 +2,16 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ReasLib.Analysis.Calculus.ContDiff.CoordinateProduct
+public import ReasLib.Analysis.Order.PositiveOrthant
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Calculus.Deriv.Rpow
+import ReasLib.Algebra.BigOperators.CauchySchwarz
 
 open scoped BigOperators
 
@@ -168,5 +173,196 @@ public theorem concaveOn_weightedGeometricMean {α : ℝ} (hα0 : 0 ≤ α) (hα
   simpa [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, mul_assoc, mul_left_comm, mul_comm] using
     (sum_weightedGeometricMean_le_weightedGeometricMean_sum hα0' hα1' ha hb
       hx.1 hx.2 hy.1 hy.2)
+
+/-- For two nonnegative families on a finite set and positive weights `a` and `b` summing to one,
+finite Hölder bounds the sum of their pointwise weighted geometric means by the weighted geometric
+mean of their sums. -/
+public theorem sum_rpow_mul_rpow_le
+    {ι : Type*} (t : Finset ι) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1)
+    (u v : ι → ℝ) (hu : ∀ i ∈ t, 0 ≤ u i) (hv : ∀ i ∈ t, 0 ≤ v i) :
+    ∑ i ∈ t, (u i) ^ a * (v i) ^ b ≤ (∑ i ∈ t, u i) ^ a * (∑ i ∈ t, v i) ^ b := by
+  -- Apply finite Hölder to the sequences `u^a` and `v^b`, then cancel the reciprocal exponents.
+  have hHolder := Real.inner_le_Lp_mul_Lq_of_nonneg (s := t)
+    (f := fun i ↦ (u i) ^ a) (g := fun i ↦ (v i) ^ b)
+    (Real.holderConjugate_one_div ha hb hab)
+    (fun i hi ↦ Real.rpow_nonneg (hu i hi) a)
+    (fun i hi ↦ Real.rpow_nonneg (hv i hi) b)
+  have ha_mul : a * (1 / a) = 1 := by field_simp [ha.ne']
+  have hb_mul : b * (1 / b) = 1 := by field_simp [hb.ne']
+  have hsum_u : ∑ i ∈ t, ((u i) ^ a) ^ (1 / a) = ∑ i ∈ t, u i := by
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    rw [← Real.rpow_mul (hu i hi), ha_mul, Real.rpow_one]
+  have hsum_v : ∑ i ∈ t, ((v i) ^ b) ^ (1 / b) = ∑ i ∈ t, v i := by
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    rw [← Real.rpow_mul (hv i hi), hb_mul, Real.rpow_one]
+  have ha_inv : 1 / (1 / a) = a := by field_simp [ha.ne']
+  have hb_inv : 1 / (1 / b) = b := by field_simp [hb.ne']
+  change (∑ i ∈ t, (u i) ^ a * (v i) ^ b) ≤
+    (∑ i ∈ t, ((u i) ^ a) ^ (1 / a)) ^ (1 / (1 / a)) *
+      (∑ i ∈ t, ((v i) ^ b) ^ (1 / b)) ^ (1 / (1 / b)) at hHolder
+  rwa [hsum_u, hsum_v, ha_inv, hb_inv] at hHolder
+
+end Real
+
+/-- The negative geometric mean is `C^2` on the positive orthant. -/
+public lemma contDiffOn_negGeomMean_pos {n : Nat} :
+    ContDiffOn ℝ 2 (fun x : Fin n → Real =>
+      -(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real))))
+      {x | ∀ i, 0 < x i} := by
+  exact (contDiffOn_prod_coord.rpow_const_of_ne (fun _ hx => prod_ne_zero_of_pos hx)).neg
+
+open scoped Topology
+
+namespace Real
+
+/-- The negative geometric mean is continuous on the nonnegative orthant. -/
+public lemma continuousOn_negGeometricMean_nonneg {n : Nat} :
+    ContinuousOn (fun x : Fin n → Real =>
+      -(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real))))
+      {x | ∀ i, 0 ≤ x i} := by
+  classical
+  have hprod :
+      ContinuousOn (fun x : Fin n → Real => Finset.univ.prod (fun i => x i))
+        {x | ∀ i, 0 ≤ x i} :=
+    (contDiffOn_prod_coord (C := {x | ∀ i, 0 ≤ x i})).continuousOn
+  have hpow_nonneg : 0 ≤ (1 / (n : Real)) := by
+    have hn : 0 ≤ (n : Real) := by exact_mod_cast (Nat.zero_le n)
+    exact div_nonneg (by norm_num) hn
+  have hpow :
+      ContinuousOn (fun x : Fin n → Real =>
+        (Finset.univ.prod (fun i => x i)) ^ (1 / (n : Real)))
+        {x | ∀ i, 0 ≤ x i} :=
+    ContinuousOn.rpow_const (p := (1 / (n : Real))) hprod (by
+      intro x hx
+      exact Or.inr hpow_nonneg)
+  exact hpow.neg
+
+/-- At a point of the positive orthant in nonzero dimension, the second derivative of the negative
+geometric mean along a line is given by the coordinate ratios of its direction and base point. -/
+public lemma deriv_deriv_negGeometricMean_line_zero {n : Nat} (hn : n ≠ 0) {x z : Fin n → Real}
+    (hx : ∀ i, 0 < x i) :
+    let g : (Fin n → Real) → Real :=
+      fun x => -(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))
+    deriv (deriv (fun t : ℝ => g (x + t • z))) 0 =
+      (1 / (n : Real)) ^ 2 * g x *
+        ((∑ i, z i / x i) ^ 2 - (n : Real) * ∑ i, (z i / x i) ^ 2) := by
+  classical
+  let g : (Fin n → Real) → Real :=
+    fun x => -(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))
+  let P : ℝ → ℝ := fun t => Finset.univ.prod (fun i => x i + t * z i)
+  have hx_ne : ∀ i, x i ≠ 0 := fun i => ne_of_gt (hx i)
+  have hP0 : P 0 ≠ 0 := by
+    simpa [P] using (prod_ne_zero_of_pos (x := x) hx)
+  have hP_diff : Differentiable ℝ P := by
+    intro t
+    exact DifferentiableAt.fun_finsetProd (u := Finset.univ)
+      (f := fun i s => x i + s * z i) (fun i _ => by simp)
+  have hP_near : ∀ᶠ t in 𝓝 0, P t ≠ 0 :=
+    Real.eventually_coordProd_line_ne_zero (z := z) hx
+  have hP' : DifferentiableAt ℝ (deriv P) 0 := by
+    simpa [P] using (Real.differentiableAt_deriv_coordProd_line_zero (x := x) (z := z))
+  have hline_rpow :
+      deriv (deriv (fun t => (P t) ^ (1 / (n : Real)))) 0 =
+        (1 / (n : Real)) * ((1 / (n : Real)) - 1) *
+              (P 0) ^ ((1 / (n : Real)) - 1 - 1) *
+              (deriv P 0) ^ 2 +
+          (1 / (n : Real)) * (P 0) ^ ((1 / (n : Real)) - 1) * deriv (deriv P) 0 := by
+    exact Real.deriv_deriv_rpow_const_comp_zero hP0 (Filter.Eventually.of_forall hP_diff)
+      hP_near (hP_diff 0) hP'
+  have hneg :
+      deriv (deriv (fun t => -(P t) ^ (1 / (n : Real)))) 0 =
+        - deriv (deriv (fun t => (P t) ^ (1 / (n : Real)))) 0 := by
+    calc
+      deriv (deriv (fun t => -(P t) ^ (1 / (n : Real)))) 0 =
+          deriv (fun t => - deriv (fun s => (P s) ^ (1 / (n : Real))) t) 0 := by
+            simp [deriv.fun_neg']
+      _ = - deriv (deriv (fun t => (P t) ^ (1 / (n : Real)))) 0 := by
+            simp
+  have hderiv_P :
+      deriv P 0 =
+        (Finset.univ.prod (fun i => x i)) * Finset.univ.sum (fun i => z i / x i) := by
+    simpa [P] using (Real.deriv_coordProd_line_zero (x := x) (z := z) hx_ne)
+  have hderiv2_P :
+      deriv (deriv P) 0 =
+        (Finset.univ.prod (fun i => x i)) *
+          ((Finset.univ.sum (fun i => z i / x i)) ^ 2 -
+            Finset.univ.sum (fun i => (z i / x i) ^ 2)) := by
+    simpa [P] using (Real.deriv_deriv_coordProd_line_zero (x := x) (z := z) hx_ne)
+  have hP0_eq : P 0 = Finset.univ.prod (fun i => x i) := by
+    simp [P]
+  have hn' : (n : Real) ≠ 0 := by exact_mod_cast hn
+  have hcalc :
+      deriv (deriv (fun t : ℝ => g (x + t • z))) 0 =
+        (1 / (n : Real)) ^ 2 * g x *
+          ((∑ i, z i / x i) ^ 2 - (n : Real) * ∑ i, (z i / x i) ^ 2) := by
+    calc
+      deriv (deriv (fun t : ℝ => g (x + t • z))) 0
+          = deriv (deriv (fun t => -(P t) ^ (1 / (n : Real)))) 0 := by
+              simp [g, P, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      _ = - deriv (deriv (fun t => (P t) ^ (1 / (n : Real)))) 0 := hneg
+      _ =
+          - ((1 / (n : Real)) * ((1 / (n : Real)) - 1) *
+                (P 0) ^ ((1 / (n : Real)) - 1 - 1) * (deriv P 0) ^ 2 +
+              (1 / (n : Real)) * (P 0) ^ ((1 / (n : Real)) - 1) * deriv (deriv P) 0) := by
+          rw [hline_rpow]
+      _ =
+          (1 / (n : Real)) ^ 2 * g x *
+            ((∑ i, z i / x i) ^ 2 - (n : Real) * ∑ i, (z i / x i) ^ 2) := by
+          let a : ℝ := 1 / (n : ℝ)
+          let A : ℝ := ∏ i, x i
+          let S : ℝ := ∑ i, z i / x i
+          let Q : ℝ := ∑ i, (z i / x i) ^ 2
+          have hA : A ≠ 0 := prod_ne_zero_of_pos hx
+          have hpow₂ : A ^ (a - 1 - 1) * A ^ (2 : ℕ) = A ^ a := by
+            have hexp : a - 1 - 1 + (↑(2 : ℕ) : ℝ) = a := by push_cast; ring
+            rw [← Real.rpow_add_natCast hA, hexp]
+          have hpow₁ : A ^ (a - 1) * A = A ^ a := by
+            simpa using (Real.rpow_add_natCast hA (a - 1) 1).symm
+          rw [hP0_eq, hderiv_P, hderiv2_P]
+          change -(a * (a - 1) * A ^ (a - 1 - 1) * (A * S) ^ 2 +
+            a * A ^ (a - 1) * (A * (S ^ 2 - Q))) = a ^ 2 * -(A ^ a) * (S ^ 2 - (n : ℝ) * Q)
+          rw [mul_pow, mul_assoc (a * (a - 1)), ← mul_assoc (A ^ (a - 1 - 1)), hpow₂,
+            mul_assoc a (A ^ (a - 1)), ← mul_assoc (A ^ (a - 1)), hpow₁]
+          dsimp [a]
+          field_simp [hn']
+          ring
+  simpa [g] using hcalc
+
+/-- Nonnegativity of the quadratic form for the negative geometric mean. -/
+public lemma negGeometricMean_line_curvature_nonneg {n : Nat} {x z : Fin n → Real}
+    (hx : ∀ i, 0 < x i) :
+    0 ≤ (1 / (n : Real)) ^ 2 *
+        (-(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))) *
+        ((∑ i, z i / x i) ^ 2 - (n : Real) * ∑ i, (z i / x i) ^ 2) := by
+  classical
+  set u : Fin n → Real := fun i => z i / x i
+  have hsum_le :
+      (Finset.univ.sum u) ^ 2 ≤ (n : Real) * Finset.univ.sum (fun i => (u i) ^ 2) :=
+    sum_sq_le_n_mul_sum_sq u
+  have hbracket :
+      (Finset.univ.sum u) ^ 2 - (n : Real) * Finset.univ.sum (fun i => (u i) ^ 2) ≤ 0 := by
+    linarith
+  have hprod_pos : 0 < Finset.univ.prod (fun i => x i) := by
+    refine Finset.prod_pos ?_
+    intro i hi
+    exact hx i
+  have hpos : 0 ≤ (Finset.univ.prod (fun i => x i)) ^ (1 / (n : Real)) := by
+    exact le_of_lt (Real.rpow_pos_of_pos hprod_pos (1 / (n : Real)))
+  have hg : (-(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))) ≤ 0 := by
+    simpa using (neg_nonpos.mpr hpos)
+  have hnonneg : 0 ≤ (1 / (n : Real)) ^ 2 := by
+    simp
+  have hmul : 0 ≤
+      (-(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))) *
+        ((Finset.univ.sum u) ^ 2 - (n : Real) * Finset.univ.sum (fun i => (u i) ^ 2)) := by
+    exact mul_nonneg_of_nonpos_of_nonpos hg hbracket
+  have hmul' :
+      0 ≤ (1 / (n : Real)) ^ 2 *
+        ((-(Real.rpow (Finset.univ.prod (fun i => x i)) (1 / (n : Real)))) *
+          ((Finset.univ.sum u) ^ 2 - (n : Real) * Finset.univ.sum (fun i => (u i) ^ 2))) := by
+    exact mul_nonneg hnonneg hmul
+  simpa [u, mul_assoc] using hmul'
 
 end Real

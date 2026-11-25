@@ -68,15 +68,14 @@ theorem norm_firstOrderRemainder_le_of_holderDerivative
     _ ≤ C * ‖y - x‖ ^ β * ‖y - x‖ := hmean
     _ = _ := by ring
 
-namespace LALM
-
 open scoped NNReal
 
-/-- A Lipschitz Fréchet derivative on the segment from `x` to `y` gives a first-order
-Taylor remainder bounded by half the Lipschitz constant times `‖y - x‖ ^ 2`. -/
-lemma norm_sub_sub_fderiv_le
+/-- If `g` is differentiable at every point of `s` and its Fréchet derivative is
+`L`-Lipschitz on `s`, then on any segment from `x` to `y` contained in `s`, the
+first-order Taylor remainder is bounded by `(L / 2) * ‖y - x‖ ^ 2`. -/
+theorem norm_sub_sub_fderiv_le_of_lipschitzOnWith
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : E → F) (L : ℝ≥0) (s : Set E) (x y : E)
     (hg : ∀ z ∈ s, DifferentiableAt ℝ g z)
     (hL : LipschitzOnWith L (fderiv ℝ g) s)
@@ -173,5 +172,20 @@ lemma norm_sub_sub_fderiv_le
         hintegralId]
       simp only [d]
       ring
+
+namespace LALM
+
+/-- A Lipschitz Fréchet derivative on the segment from `x` to `y` gives a first-order
+Taylor remainder bounded by half the Lipschitz constant times `‖y - x‖ ^ 2`. -/
+lemma norm_sub_sub_fderiv_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (g : E → F) (L : ℝ≥0) (s : Set E) (x y : E)
+    (hg : ∀ z ∈ s, DifferentiableAt ℝ g z)
+    (hL : LipschitzOnWith L (fderiv ℝ g) s)
+    (hsegment : segment ℝ x y ⊆ s) :
+    ‖g y - g x - fderiv ℝ g x (y - x)‖ ≤
+      (L : ℝ) / 2 * ‖y - x‖ ^ 2 :=
+  norm_sub_sub_fderiv_le_of_lipschitzOnWith g L s x y hg hL hsegment
 
 end LALM

@@ -1,6 +1,9 @@
 module
 
+public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.InnerProductSpace.Convex
+import Mathlib.Tactic.NormNum
+import ReasLib.Analysis.InnerProductSpace.Quadratic
 
 public section
 
@@ -46,3 +49,37 @@ theorem exists_eq_singleton_of_forall_norm_eq
   exact ⟨z, (subsingleton_of_forall_norm_eq C β hC_convex hC_norm).eq_singleton_of_mem hz⟩
 
 end Convex
+
+namespace InnerProductSpace
+
+/-- On a real inner product space, the squared norm is uniformly convex on the whole space
+with modulus `r ↦ r ^ 2`. -/
+theorem uniformConvexOn_norm_sq :
+    UniformConvexOn (Set.univ : Set H) (fun r : ℝ ↦ r ^ 2) (fun x : H ↦ ‖x‖ ^ 2) := by
+  refine ⟨convex_univ, ?_⟩
+  intro x _ y _ a b _ _ hab
+  have hb_eq : b = 1 - a := by
+    linarith
+  rw [hb_eq]
+  -- Express the affine-combination identity in subtraction form.
+  have hgap :
+      ‖a • x + (1 - a) • y‖ ^ 2 =
+        a * ‖x‖ ^ 2 + (1 - a) * ‖y‖ ^ 2 - a * (1 - a) * ‖x - y‖ ^ 2 := by
+    linarith [norm_sq_affine_combination x y a]
+  simpa only [smul_eq_mul] using le_of_eq hgap
+
+/-- The squared norm is strictly convex on the whole space of a real inner product space. -/
+theorem strictConvexOn_norm_sq : StrictConvexOn ℝ Set.univ (fun x : H ↦ ‖x‖ ^ 2) := by
+  refine uniformConvexOn_norm_sq.strictConvexOn ?_
+  intro r hr
+  exact sq_pos_of_ne_zero hr
+
+end InnerProductSpace
+
+/-- The squared norm is strongly convex with constant `2` on the whole of a real inner product
+space, since the corresponding modulus of uniform convexity is `r ↦ r ^ 2`. -/
+theorem norm_sq_strongConvexOn_univ :
+    StrongConvexOn (Set.univ : Set H) (2 : ℝ) (fun x : H ↦ ‖x‖ ^ 2) := by
+  have h : (2 : ℝ) / 2 = 1 := by norm_num
+  simpa only [StrongConvexOn, h, one_mul] using
+    (InnerProductSpace.uniformConvexOn_norm_sq (H := H))

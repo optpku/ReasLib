@@ -3,6 +3,10 @@ module
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Tactic.Linarith
+import ReasLib.Analysis.Convex.Segment
+import ReasLib.Order.FiniteFamily
 
 /-! # Intrinsic interior and convex combinations -/
 
@@ -150,3 +154,220 @@ theorem mem_intrinsicInterior_iInter_finset_of_forall
     simpa [hi, Set.mem_iInter] using mem_intrinsicInterior_inter hx_i hx_s
 
 end
+
+section IntrinsicInterior
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {C D : Set E} {x y : E}
+
+private theorem lineMap_mem_intrinsicInterior_of_mem_Ico [FiniteDimensional ℝ E]
+    (hC : Convex ℝ C) (hx : x ∈ intrinsicInterior ℝ C) (hy : y ∈ closure C)
+    {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
+    AffineMap.lineMap x y t ∈ intrinsicInterior ℝ C := by
+  simpa [AffineMap.lineMap_apply_module] using
+    hC.combo_intrinsicInterior_closure_mem_intrinsicInterior hx hy (sub_pos.mpr ht.2)
+      (sub_le_self 1 ht.1)
+
+/-- The intrinsic interior of a convex set in a finite-dimensional real normed space
+is convex. -/
+theorem Convex.intrinsicInterior [FiniteDimensional ℝ E] (hC : Convex ℝ C) :
+    Convex ℝ (_root_.intrinsicInterior ℝ C) := by
+  refine convex_iff_segment_subset.2 ?_
+  intro x hx y hy z hz
+  rw [segment_eq_image_lineMap] at hz
+  rcases hz with ⟨t, ht, rfl⟩
+  rcases eq_or_lt_of_le ht.2 with rfl | ht₁
+  · simpa using hy
+  · exact lineMap_mem_intrinsicInterior_of_mem_Ico hC hx
+      (subset_closure (intrinsicInterior_subset hy)) ⟨ht.1, ht₁⟩
+
+private theorem exists_pos_add_smul_mem_closedBall (x v : E) {r : ℝ} (hr : 0 < r) :
+    ∃ t : ℝ, 0 < t ∧ x + t • v ∈ Metric.closedBall x r := by
+  let t := r / (‖v‖ + 1)
+  have hd : 0 < ‖v‖ + 1 := by positivity
+  have ht : 0 < t := div_pos hr hd
+  refine ⟨t, ht, ?_⟩
+  rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+    abs_of_pos ht]
+  calc
+    t * ‖v‖ ≤ t * (‖v‖ + 1) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) ht.le
+    _ = r := div_mul_cancel₀ r hd.ne'
+
+/-- In finite dimension, a convex set and its intrinsic interior have the same affine
+span, including for the empty set. -/
+theorem Convex.affineSpan_intrinsicInterior [FiniteDimensional ℝ E] (hC : Convex ℝ C) :
+    affineSpan ℝ (_root_.intrinsicInterior ℝ C) = affineSpan ℝ C := by
+  apply le_antisymm (affineSpan_mono ℝ intrinsicInterior_subset)
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hC hne
+  obtain ⟨hxA, r, hr, hball⟩ := mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.1 hx
+  intro y hy
+  obtain ⟨t, ht, hty⟩ := exists_pos_add_smul_mem_closedBall x (y - x) (half_pos hr)
+  let z := AffineMap.lineMap x y t
+  have hzball : z ∈ Metric.closedBall x (r / 2) := by
+    simpa [z, AffineMap.lineMap_apply_module', add_comm] using hty
+  have hzA : z ∈ affineSpan ℝ C := AffineMap.lineMap_mem t hxA hy
+  have hz : z ∈ _root_.intrinsicInterior ℝ C := by
+    refine mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.2
+      ⟨hzA, r / 2, half_pos hr, fun w hw ↦ hball ⟨?_, hw.2⟩⟩
+    have hwz := Metric.mem_closedBall.mp hw.1
+    have hzx := Metric.mem_closedBall.mp hzball
+    exact Metric.mem_closedBall.mpr ((dist_triangle w z x).trans (by linarith))
+  have h := AffineMap.lineMap_mem t⁻¹
+    (subset_affineSpan ℝ _ hx) (subset_affineSpan ℝ _ hz)
+  simpa [z, AffineMap.lineMap_lineMap_right, inv_mul_cancel₀ ht.ne'] using h
+
+/-- In finite dimension, taking the closure of any set can only enlarge its intrinsic
+interior. -/
+theorem intrinsicInterior_subset_intrinsicInterior_closure [FiniteDimensional ℝ E] :
+    intrinsicInterior ℝ C ⊆ intrinsicInterior ℝ (closure C) := by
+  have hspan : affineSpan ℝ (closure C) = affineSpan ℝ C := by
+    rw [← intrinsicClosure_eq_closure (𝕜 := ℝ), affineSpan_intrinsicClosure]
+  intro x hx
+  rw [mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset, hspan]
+  obtain ⟨hxA, r, hr, hball⟩ := mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.1 hx
+  exact ⟨hxA, r, hr, hball.trans subset_closure⟩
+
+/-- From any base point in a set, the affine line through an intrinsic interior point
+can be extended strictly past that point while staying in the set at the extended point. -/
+theorem exists_lineMap_mem_of_mem_intrinsicInterior (hx : x ∈ intrinsicInterior ℝ C)
+    (hy : y ∈ C) : ∃ t : ℝ, 1 < t ∧ AffineMap.lineMap y x t ∈ C := by
+  obtain ⟨hxA, r, hr, hball⟩ := mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.1 hx
+  obtain ⟨t, ht, hstep⟩ := exists_pos_add_smul_mem_closedBall x (x - y) hr
+  refine ⟨1 + t, lt_add_of_pos_right 1 ht, hball ⟨?_, ?_⟩⟩
+  · have hline : AffineMap.lineMap y x (1 + t) = x + t • (x - y) := by
+      rw [AffineMap.lineMap_apply_module', add_smul, one_smul]
+      abel
+    rwa [hline]
+  · exact AffineMap.lineMap_mem _ (subset_affineSpan ℝ C hy) hxA
+
+private theorem mem_intrinsicInterior_of_lineMap_mem_closure [FiniteDimensional ℝ E]
+    (hC : Convex ℝ C) (hx : x ∈ intrinsicInterior ℝ C) {t : ℝ} (ht : 1 < t)
+    (h : AffineMap.lineMap x y t ∈ closure C) : y ∈ intrinsicInterior ℝ C := by
+  have ht0 : 0 < t := zero_lt_one.trans ht
+  have hmem := lineMap_mem_intrinsicInterior_of_mem_Ico hC hx h
+    (t := t⁻¹) ⟨(inv_pos.mpr ht0).le, inv_lt_one_of_one_lt₀ ht⟩
+  simpa [AffineMap.lineMap_lineMap_right, inv_mul_cancel₀ ht0.ne'] using hmem
+
+/-- A convex set in a finite-dimensional real normed space has the same intrinsic
+interior as its closure. -/
+theorem Convex.intrinsicInterior_closure [FiniteDimensional ℝ E] (hC : Convex ℝ C) :
+    _root_.intrinsicInterior ℝ (closure C) = _root_.intrinsicInterior ℝ C := by
+  refine subset_antisymm ?_ intrinsicInterior_subset_intrinsicInterior_closure
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hC hne
+  intro y hy
+  obtain ⟨t, ht, hmem⟩ :=
+    exists_lineMap_mem_of_mem_intrinsicInterior hy (subset_closure (intrinsicInterior_subset hx))
+  exact mem_intrinsicInterior_of_lineMap_mem_closure hC hx ht hmem
+
+/-- In a nonempty convex set in finite dimension, a point is in the intrinsic interior
+exactly when the affine line from every point of the set through it extends past it
+to a point of the set. -/
+theorem Convex.mem_intrinsicInterior_iff_forall_exists_lineMap_mem [FiniteDimensional ℝ E]
+    (hC : Convex ℝ C) (hne : C.Nonempty) :
+    x ∈ _root_.intrinsicInterior ℝ C ↔ ∀ y ∈ C, ∃ t : ℝ, 1 < t ∧ AffineMap.lineMap y x t ∈ C := by
+  refine ⟨fun hx _ hy ↦ exists_lineMap_mem_of_mem_intrinsicInterior hx hy, ?_⟩
+  intro h
+  obtain ⟨y, hy⟩ := Set.Nonempty.intrinsicInterior hC hne
+  obtain ⟨t, ht, hmem⟩ := h y (intrinsicInterior_subset hy)
+  exact mem_intrinsicInterior_of_lineMap_mem_closure hC hy ht (subset_closure hmem)
+
+/-- If two sets have the same affine span and the first set is disjoint from the
+intrinsic interior of the second, no intrinsic interior point of the first set is
+in the closure of the intrinsic interior of the second. -/
+theorem not_mem_closure_intrinsicInterior_of_disjoint
+    (hx : x ∈ intrinsicInterior ℝ C) (hspan : affineSpan ℝ C = affineSpan ℝ D)
+    (hdisj : Disjoint C (intrinsicInterior ℝ D)) :
+    x ∉ closure (intrinsicInterior ℝ D) := by
+  intro hxcl
+  obtain ⟨_, r, hr, hball⟩ := mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.1 hx
+  obtain ⟨y, hy, hdist⟩ := (Metric.mem_closure_iff.mp hxcl) r hr
+  have hyA : y ∈ affineSpan ℝ D := subset_affineSpan ℝ D (intrinsicInterior_subset hy)
+  have hyA' : y ∈ affineSpan ℝ C := by rwa [hspan]
+  exact Set.disjoint_left.mp hdisj
+    (hball ⟨Metric.mem_closedBall.mpr (by simpa [dist_comm] using hdist.le), hyA'⟩) hy
+
+private theorem mem_closure_of_lineMap_mem_Ico
+    {S : Set E} (h : MapsTo (AffineMap.lineMap x y) (Ico (0 : ℝ) 1) S) : y ∈ closure S := by
+  have hc : Continuous (AffineMap.lineMap x y : ℝ → E) := by
+    exact (continuous_id.smul continuous_const).add continuous_const
+  have h1 : (1 : ℝ) ∈ closure (Ico (0 : ℝ) 1) := by
+    rw [closure_Ico zero_ne_one]
+    exact ⟨zero_le_one, le_rfl⟩
+  simpa using h.closure hc h1
+
+/-- The intrinsic interior of a convex set is dense in its closure in finite dimension. -/
+theorem Convex.closure_intrinsicInterior [FiniteDimensional ℝ E] (hC : Convex ℝ C) :
+    closure (_root_.intrinsicInterior ℝ C) = closure C := by
+  refine subset_antisymm (closure_mono intrinsicInterior_subset) ?_
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hC hne
+  intro y hy
+  exact mem_closure_of_lineMap_mem_Ico (x := x)
+    (fun _ ht ↦ lineMap_mem_intrinsicInterior_of_mem_Ico hC hx hy ht)
+
+variable {ι : Type v}
+
+/-- For a family of convex sets with a common intrinsic interior point, every point
+in all the closures lies in the closure of the intersection of the intrinsic interiors. -/
+theorem iInter_closure_subset_closure_iInter_intrinsicInterior [FiniteDimensional ℝ E]
+    (C : ι → Set E) (hC : ∀ i, Convex ℝ (C i))
+    (hri : (⋂ i, intrinsicInterior ℝ (C i)).Nonempty) :
+    (⋂ i, closure (C i)) ⊆ closure (⋂ i, intrinsicInterior ℝ (C i)) := by
+  obtain ⟨x, hx⟩ := hri
+  intro y hy
+  refine mem_closure_of_lineMap_mem_Ico (x := x) (fun _ ht ↦ mem_iInter.2 fun i ↦ ?_)
+  exact lineMap_mem_intrinsicInterior_of_mem_Ico (hC i) (mem_iInter.1 hx i)
+    (mem_iInter.1 hy i) ht
+
+/-- For a finite family of convex sets, a line from a common member to a common
+intrinsic interior point can be extended past that point into every set at once. -/
+theorem exists_lineMap_mem_iInter_of_mem_intrinsicInterior [Finite ι]
+    (C : ι → Set E) (hC : ∀ i, Convex ℝ (C i))
+    (hx : x ∈ ⋂ i, C i) (hy : y ∈ ⋂ i, intrinsicInterior ℝ (C i)) :
+    ∃ t : ℝ, 1 < t ∧ AffineMap.lineMap x y t ∈ ⋂ i, C i := by
+  choose t ht hmem using (fun i ↦
+    exists_lineMap_mem_of_mem_intrinsicInterior (mem_iInter.1 hy i) (mem_iInter.1 hx i))
+  obtain ⟨δ, hδ, _, hle⟩ := Finite.exists_pos_le (1 : ℝ) (fun i ↦ t i - 1)
+    zero_lt_one (fun i ↦ sub_pos.mpr (ht i))
+  refine ⟨1 + δ, lt_add_of_pos_right 1 hδ, mem_iInter.2 fun i ↦ ?_⟩
+  exact (hC i).lineMap_mem_of_one_le_of_le (intrinsicInterior_subset (mem_iInter.1 hy i))
+    (ht i) (le_add_of_nonneg_right hδ.le) (by linarith [hle i]) (hmem i)
+
+/-- Closure commutes with arbitrary intersections of convex sets sharing a point in
+all their intrinsic interiors in a finite-dimensional real normed space. -/
+theorem closure_iInter_eq_iInter_closure_of_common_intrinsicInterior [FiniteDimensional ℝ E]
+    (C : ι → Set E) (hC : ∀ i, Convex ℝ (C i))
+    (hri : (⋂ i, intrinsicInterior ℝ (C i)).Nonempty) :
+    closure (⋂ i, C i) = ⋂ i, closure (C i) := by
+  refine subset_antisymm (subset_iInter fun i ↦ closure_mono (iInter_subset C i)) ?_
+  exact (iInter_closure_subset_closure_iInter_intrinsicInterior C hC hri).trans
+    (closure_mono (iInter_mono fun _ ↦ intrinsicInterior_subset))
+
+/-- Intrinsic interior commutes with finite intersections of convex sets sharing a point
+in all their intrinsic interiors in a finite-dimensional real normed space. -/
+theorem intrinsicInterior_iInter_eq_iInter_intrinsicInterior_of_finite [FiniteDimensional ℝ E]
+    [Finite ι] (C : ι → Set E) (hC : ∀ i, Convex ℝ (C i))
+    (hri : (⋂ i, intrinsicInterior ℝ (C i)).Nonempty) :
+    intrinsicInterior ℝ (⋂ i, C i) = ⋂ i, intrinsicInterior ℝ (C i) := by
+  have hsub : (⋂ i, intrinsicInterior ℝ (C i)) ⊆ ⋂ i, C i :=
+    iInter_mono fun _ ↦ intrinsicInterior_subset
+  have hc : Convex ℝ (⋂ i, C i) := convex_iInter hC
+  have hci : Convex ℝ (⋂ i, intrinsicInterior ℝ (C i)) :=
+    convex_iInter fun i ↦ (hC i).intrinsicInterior
+  have hcl : closure (⋂ i, C i) = closure (⋂ i, intrinsicInterior ℝ (C i)) := by
+    refine subset_antisymm ?_ (closure_mono hsub)
+    rw [closure_iInter_eq_iInter_closure_of_common_intrinsicInterior C hC hri]
+    exact iInter_closure_subset_closure_iInter_intrinsicInterior C hC hri
+  refine subset_antisymm ?_ ?_
+  · rw [← hc.intrinsicInterior_closure, hcl, hci.intrinsicInterior_closure]
+    exact intrinsicInterior_subset
+  · intro y hy
+    exact (hc.mem_intrinsicInterior_iff_forall_exists_lineMap_mem (hri.mono hsub)).2
+      (fun x hx ↦ exists_lineMap_mem_iInter_of_mem_intrinsicInterior C hC hx hy)
+
+end IntrinsicInterior

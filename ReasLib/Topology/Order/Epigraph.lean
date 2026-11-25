@@ -36,3 +36,18 @@ theorem mem_frontier_epigraph {E : Type*} [TopologicalSpace E]
     simp [hx]
   rw [he,interior_Ici] at hp
   exact lt_irrefl (f x) hp
+
+/-- Every interior point of the epigraph over a comparison set lies strictly above the graph. -/
+theorem interior_epigraph_subset_strict_epigraph {E : Type*} [TopologicalSpace E]
+    {f : E → ℝ} {s : Set E} :
+    interior {p : E × ℝ | p.1 ∈ s ∧ f p.1 ≤ p.2} ⊆
+      {p : E × ℝ | p.1 ∈ s ∧ f p.1 < p.2} := by
+  rintro ⟨x, r⟩ hp
+  have hmem : (x, r) ∈ {p : E × ℝ | p.1 ∈ s ∧ f p.1 ≤ p.2} := interior_subset hp
+  change x ∈ s ∧ f x ≤ r at hmem
+  change x ∈ s ∧ f x < r
+  obtain ⟨hx, hle⟩ := hmem
+  refine ⟨hx, lt_of_le_of_ne hle ?_⟩
+  intro heq
+  subst r
+  exact (mem_frontier_epigraph (f := f) hx).2 hp

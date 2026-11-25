@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.MixedInteger
+public import ReasLib.Optimization.IntegerProgramming.Branching
 public import Mathlib.Order.WithBot
 import Mathlib.Tactic
 
@@ -91,5 +92,245 @@ theorem relativeGapStep_spec
   have hproduct : (1 - p / 100) * zStar ≤ zBar :=
     hscaled.trans hstep_expanded
   exact (le_div_iff₀ hzStar_pos).2 hproduct
+
+/-- Pruning by infeasibility removes an active node whose relaxation polyhedron is empty and leaves
+the lower bound and incumbent unchanged. -/
+def pruneByInfeasibility
+    {n m : ℕ}
+    (σ τ : State n m) : Prop :=
+  ∃ pre P suffix,
+    σ.activeNodes = pre ++ P :: suffix ∧
+      P = ∅ ∧
+      τ.activeNodes = pre ++ suffix ∧
+      τ.lowerBound = σ.lowerBound ∧
+      τ.incumbent = σ.incumbent
+
+/-- Pruning by integrality removes an active node whose LP optimum is attained at a feasible mixed
+integer point, updates the lower bound to `max {L, z}`, and records the optimum as the incumbent
+when it strictly improves the bound. -/
+def pruneByIntegrality
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (σ τ : State n m) : Prop :=
+  ∃ pre P suffix xy z,
+    σ.activeNodes = pre ++ P :: suffix ∧
+      xy ∈ P ∧
+      IsGreatest (mixed_linear_objective c h '' P) z ∧
+      mixed_linear_objective c h xy = z ∧
+      xy ∈ mixed_integer_lattice n m ∧
+      xy ∈ S ∧
+      τ.activeNodes = pre ++ suffix ∧
+      τ.lowerBound = max σ.lowerBound (z : WithBot ℝ) ∧
+      (σ.lowerBound < (z : WithBot ℝ) ∧ τ.incumbent = some xy ∨
+        (z : WithBot ℝ) ≤ σ.lowerBound ∧ τ.incumbent = σ.incumbent)
+
+/-- Pruning by bound removes an active node when the selected LP maximizer fails membership in
+the intersection of the mixed-integer lattice and the feasible set `S`, and its objective value
+`z` is at most the current lower bound. The lower bound and incumbent are preserved. -/
+def pruneByBound
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (σ τ : State n m) : Prop :=
+  ∃ pre P suffix xy z,
+    σ.activeNodes = pre ++ P :: suffix ∧
+      xy ∈ P ∧
+      IsGreatest (mixed_linear_objective c h '' P) z ∧
+      mixed_linear_objective c h xy = z ∧
+      ¬ (xy ∈ mixed_integer_lattice n m ∧ xy ∈ S) ∧
+      (z : WithBot ℝ) ≤ σ.lowerBound ∧
+      τ.activeNodes = pre ++ suffix ∧
+      τ.lowerBound = σ.lowerBound ∧
+      τ.incumbent = σ.incumbent
+
+/-- Branching replaces an active node with its floor and ceiling split children at a fractional
+integer-variable coordinate of the selected LP maximizer. That maximizer has objective value
+strictly above the current lower bound and fails membership in the intersection of the
+mixed-integer lattice and the feasible set `S`. The resulting active nodes may be permuted,
+and the lower bound and incumbent are preserved. -/
+def branchOnFractional
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (σ τ : State n m) : Prop :=
+  ∃ pre P suffix xy z j,
+    σ.activeNodes = pre ++ P :: suffix ∧
+      xy ∈ P ∧
+      IsGreatest (mixed_linear_objective c h '' P) z ∧
+      mixed_linear_objective c h xy = z ∧
+      ¬ (xy ∈ mixed_integer_lattice n m ∧ xy ∈ S) ∧
+      σ.lowerBound < (z : WithBot ℝ) ∧
+      Int.fract (xy.1 j) ≠ 0 ∧
+      List.Perm τ.activeNodes
+        (leftChild P j (xy.1 j) :: rightChild P j (xy.1 j) :: (pre ++ suffix)) ∧
+      τ.lowerBound = σ.lowerBound ∧
+      τ.incumbent = σ.incumbent
+
+/-- One step of MILP branch-and-bound is an infeasibility, integrality, or bound pruning step,
+or a branching step on a fractional integer-variable coordinate. -/
+def stagewiseClause
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (σ τ : State n m) : Prop :=
+  pruneByInfeasibility σ τ ∨
+    pruneByIntegrality S c h σ τ ∨
+    pruneByBound S c h σ τ ∨
+    branchOnFractional S c h σ τ
+
+/-- The one-step MILP branch-and-bound relation holds exactly when one of the three pruning
+relations or fractional branching holds. -/
+theorem stagewiseClause_iff
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (σ τ : State n m) :
+    stagewiseClause S c h σ τ ↔
+      pruneByInfeasibility σ τ ∨
+        pruneByIntegrality S c h σ τ ∨
+        pruneByBound S c h σ τ ∨
+        branchOnFractional S c h σ τ :=
+  Iff.rfl
+
+/-- `IsAlgorithm S P₀ c h L₀ incumbent₀ run` certifies a MILP branch-and-bound run.
+The feasible set `S` lies in the mixed-integer lattice and in the root relaxation `P₀`.
+The run starts with `P₀` as its sole active node and with the prescribed lower bound `L₀`
+and optional incumbent `incumbent₀`. The incumbent specification holds at every stage,
+and each state with active nodes advances by one of the four stagewise cases. -/
+structure IsAlgorithm
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (P₀ : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (L₀ : WithBot ℝ)
+    (incumbent₀ : Option (MixedRealPoint n m))
+    (run : ℕ → State n m) : Prop where
+  subsetLattice : S ⊆ mixed_integer_lattice n m
+  subsetRoot : S ⊆ P₀
+  initialRun : run 0 = initial P₀ L₀ incumbent₀
+  incumbentInvariant : ∀ k, incumbentSpec S c h (run k).lowerBound (run k).incumbent
+  stagewiseStep : ∀ k, (run k).activeNodes ≠ [] → stagewiseClause S c h (run k) (run (k + 1))
+
+namespace IsAlgorithm
+
+/-- The initial active-node list of a certified run is the singleton list containing the
+root relaxation `P₀`. -/
+@[simp] theorem initialActiveNodes
+    {n m : ℕ}
+    {S : Set (MixedRealPoint n m)}
+    {P₀ : Set (MixedRealPoint n m)}
+    {c : Fin n → ℝ}
+    {h : Fin m → ℝ}
+    {L₀ : WithBot ℝ}
+    {incumbent₀ : Option (MixedRealPoint n m)}
+    {run : ℕ → State n m}
+    (hAlgorithm : IsAlgorithm S P₀ c h L₀ incumbent₀ run) :
+    (run 0).activeNodes = [P₀] := by
+  simp [hAlgorithm.initialRun]
+
+/-- The lower bound at stage zero of a certified run is the prescribed starting bound `L₀`. -/
+@[simp] theorem initialLowerBound
+    {n m : ℕ}
+    {S : Set (MixedRealPoint n m)}
+    {P₀ : Set (MixedRealPoint n m)}
+    {c : Fin n → ℝ}
+    {h : Fin m → ℝ}
+    {L₀ : WithBot ℝ}
+    {incumbent₀ : Option (MixedRealPoint n m)}
+    {run : ℕ → State n m}
+    (hAlgorithm : IsAlgorithm S P₀ c h L₀ incumbent₀ run) :
+    (run 0).lowerBound = L₀ := by
+  simp [hAlgorithm.initialRun]
+
+/-- The optional incumbent stored at stage zero of a certified run is the prescribed
+starting incumbent `incumbent₀`. -/
+@[simp] theorem initialIncumbent_eq
+    {n m : ℕ}
+    {S : Set (MixedRealPoint n m)}
+    {P₀ : Set (MixedRealPoint n m)}
+    {c : Fin n → ℝ}
+    {h : Fin m → ℝ}
+    {L₀ : WithBot ℝ}
+    {incumbent₀ : Option (MixedRealPoint n m)}
+    {run : ℕ → State n m}
+    (hAlgorithm : IsAlgorithm S P₀ c h L₀ incumbent₀ run) :
+    (run 0).incumbent = incumbent₀ := by
+  simp [hAlgorithm.initialRun]
+
+/-- The stage-zero invariant of a certified run gives the incumbent specification for
+the prescribed starting lower bound `L₀` and optional incumbent `incumbent₀`. -/
+theorem initialIncumbent
+    {n m : ℕ}
+    {S : Set (MixedRealPoint n m)}
+    {P₀ : Set (MixedRealPoint n m)}
+    {c : Fin n → ℝ}
+    {h : Fin m → ℝ}
+    {L₀ : WithBot ℝ}
+    {incumbent₀ : Option (MixedRealPoint n m)}
+    {run : ℕ → State n m}
+    (hAlgorithm : IsAlgorithm S P₀ c h L₀ incumbent₀ run) :
+    incumbentSpec S c h L₀ incumbent₀ := by
+  rw [← hAlgorithm.initialLowerBound, ← hAlgorithm.initialIncumbent_eq]
+  exact hAlgorithm.incumbentInvariant 0
+
+end IsAlgorithm
+
+/-- Certify a branch-and-bound run from the feasible-set containments, initialization,
+all-stage incumbent invariant, and transitions at states with active nodes. -/
+def IsAlgorithm.ofClauses
+    {n m : ℕ}
+    {S : Set (MixedRealPoint n m)}
+    {P₀ : Set (MixedRealPoint n m)}
+    {c : Fin n → ℝ}
+    {h : Fin m → ℝ}
+    {L₀ : WithBot ℝ}
+    {incumbent₀ : Option (MixedRealPoint n m)}
+    {run : ℕ → State n m}
+    (h_subsetLattice : S ⊆ mixed_integer_lattice n m)
+    (h_subsetRoot : S ⊆ P₀)
+    (h_initialRun : run 0 = initial P₀ L₀ incumbent₀)
+    (h_incumbentInvariant : ∀ k, incumbentSpec S c h (run k).lowerBound (run k).incumbent)
+    (h_stagewiseStep :
+      ∀ k, (run k).activeNodes ≠ [] → stagewiseClause S c h (run k) (run (k + 1))) :
+    IsAlgorithm S P₀ c h L₀ incumbent₀ run where
+  subsetLattice := h_subsetLattice
+  subsetRoot := h_subsetRoot
+  initialRun := h_initialRun
+  incumbentInvariant := h_incumbentInvariant
+  stagewiseStep := h_stagewiseStep
+
+/-- A branch-and-bound run satisfies `IsAlgorithm` exactly when the feasible set lies in
+the mixed-integer lattice and root relaxation, the run has the prescribed initial state,
+the incumbent specification holds at every stage, and each state with active nodes
+satisfies the stagewise transition relation with its successor. -/
+theorem isAlgorithm_iff
+    {n m : ℕ}
+    (S : Set (MixedRealPoint n m))
+    (P₀ : Set (MixedRealPoint n m))
+    (c : Fin n → ℝ)
+    (h : Fin m → ℝ)
+    (L₀ : WithBot ℝ)
+    (incumbent₀ : Option (MixedRealPoint n m))
+    (run : ℕ → State n m) :
+    IsAlgorithm S P₀ c h L₀ incumbent₀ run ↔
+      S ⊆ mixed_integer_lattice n m ∧
+        S ⊆ P₀ ∧
+        run 0 = initial P₀ L₀ incumbent₀ ∧
+        (∀ k, incumbentSpec S c h (run k).lowerBound (run k).incumbent) ∧
+        (∀ k, (run k).activeNodes ≠ [] → stagewiseClause S c h (run k) (run (k + 1))) := by
+  constructor
+  · intro hAlgorithm
+    exact ⟨hAlgorithm.subsetLattice, hAlgorithm.subsetRoot, hAlgorithm.initialRun,
+      hAlgorithm.incumbentInvariant, hAlgorithm.stagewiseStep⟩
+  · rintro ⟨h_subsetLattice, h_subsetRoot, h_initialRun, h_incumbentInvariant, h_stagewiseStep⟩
+    exact IsAlgorithm.ofClauses h_subsetLattice h_subsetRoot h_initialRun h_incumbentInvariant
+      h_stagewiseStep
 
 end MilpBranchAndBound

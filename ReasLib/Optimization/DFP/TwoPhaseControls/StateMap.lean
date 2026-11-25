@@ -8,8 +8,6 @@ module
 
 public import ReasLib.Analysis.Analytic.Sqrt
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
-public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
-import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 
 public section
 
@@ -21,12 +19,12 @@ open scoped Topology
 namespace DFP.TwoLeg
 
 /-- The normalized second-leg radius factor in the removable two-leg coordinates. -/
-def radiusFactor (ε p h : ℝ) : ℝ :=
+@[expose] def radiusFactor (ε p h : ℝ) : ℝ :=
   (DFP.SecondLeg.canonicalFactors ε p h).1
 
 /-- The signed extension of the scale coordinate obtained from the normalized radius
 factor. -/
-def signedEpsilon (ε p h : ℝ) : ℝ :=
+@[expose] def signedEpsilon (ε p h : ℝ) : ℝ :=
   ε * Real.sqrt (radiusFactor ε p h)
 
 /-- The normalized second-leg radius factor is jointly real analytic at `(0, 2, 1)`. -/
@@ -149,7 +147,7 @@ theorem analyticAt_signedEpsilon :
 
 /-- The signed factored two-leg state map sends the common scale, shape, and high
 eigenvalue to `ε * √ℛ₂`, `p₂`, and `ℋ₂`. -/
-def stateMap : (ℝ × ℝ × ℝ) → (ℝ × ℝ × ℝ) := fun x ↦
+@[expose] def stateMap : (ℝ × ℝ × ℝ) → (ℝ × ℝ × ℝ) := fun x ↦
   let canonical := DFP.SecondLeg.canonicalFactors x.1 x.2.1 x.2.2
   let spectral := DFP.SecondLeg.spectralFactors x.1 x.2.1 x.2.2
   (signedEpsilon x.1 x.2.1 x.2.2, canonical.2, spectral.2)

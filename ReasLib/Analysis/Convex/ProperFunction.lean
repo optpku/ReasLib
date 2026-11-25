@@ -11,7 +11,7 @@ public import ReasLib.Data.EReal.Function
 
 @[expose] public section
 
-universe u
+universe u v
 
 variable {E : Type u}
 
@@ -30,6 +30,20 @@ theorem isProperExtendedRealFunction_iff (f : E → EReal) :
     exact ⟨h.ne_bot, h.effective_domain_nonempty⟩
   · rintro ⟨hbot, hdom⟩
     exact ⟨hbot, hdom⟩
+
+/-- Precomposing a proper extended-real-valued function with `g` preserves properness
+when its effective domain meets the range of `g`. -/
+theorem IsProperExtendedRealFunction.comp_of_nonempty_inter_range
+    {H : Type u} {K : Type v} {f : K → EReal}
+    (hf : IsProperExtendedRealFunction f) (g : H → K)
+    (hdom : (effective_domain f ∩ Set.range g).Nonempty) :
+    IsProperExtendedRealFunction (f ∘ g) := by
+  -- Avoidance of bottom is inherited pointwise from `f`.
+  refine ⟨fun x ↦ hf.ne_bot (g x), ?_⟩
+  rcases hdom with ⟨y, hy_dom, hy_range⟩
+  rcases hy_range with ⟨x, rfl⟩
+  -- A preimage of the intersection point lies in the effective domain of the composition.
+  exact ⟨x, (mem_effective_domain_comp_iff f g x).2 hy_dom⟩
 
 /-- Properness is equivalent to excluding bottom from the function range and having a
 nonempty effective domain. -/

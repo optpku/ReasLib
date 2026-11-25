@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 @[expose] public section
 
@@ -21,3 +22,25 @@ theorem exists_sum_smul_eq_zero_pos_of_not_linearIndepOn
     · simpa [neg_smul] using congrArg Neg.neg hd_sum
     · have hdi_neg : d i < 0 := lt_of_le_of_ne (le_of_not_gt hdi_pos) hdi_ne
       simpa using neg_pos.mpr hdi_neg
+
+universe u
+
+/-- An inclusionwise maximal linearly independent subset `S'` of `S` spans the
+same submodule as `S`. Maximality says that inserting any element of `S \ S'`
+destroys linear independence. -/
+theorem LinearIndepOn.span_eq_of_maximal_subset
+    {K : Type u} [DivisionRing K] {V : Type*} [AddCommGroup V] [Module K V] {S S' : Set V}
+    (hsubset : S' ⊆ S)
+    (hindep : LinearIndepOn K id S')
+    (hmax : ∀ ⦃x : V⦄, x ∈ S → x ∉ S' → ¬ LinearIndepOn K id (insert x S')) :
+    Submodule.span K S = Submodule.span K S' := by
+  apply le_antisymm
+  · refine Submodule.span_le.2 ?_
+    intro x hx
+    by_cases hx' : x ∈ S'
+    · exact Submodule.subset_span hx'
+    · by_contra hxspan
+      have hinsert : LinearIndepOn K id (insert x S') :=
+        (LinearIndepOn.notMem_span_iff_id hindep).1 hxspan |>.1
+      exact hmax hx hx' hinsert
+  · exact Submodule.span_mono hsubset

@@ -30,33 +30,30 @@ theorems can be instantiated. It deliberately does not assert regularity of the 
 mixed evaluator: that analytic input belongs to a later cancellation proof.
 -/
 
-/-- Independent-radius mixed expansion prerequisite: the canonical state path used by the
-mixed evaluator, with the radius kept independent of the signed control coordinate. -/
+/-- The canonical mixed input state at radius `r`, with `r` independent of the signed
+control coordinate of `θ`. -/
 def independentRadiusPath (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ × ℝ × ℝ :=
   input θ r
 
-/-- Independent-radius mixed expansion prerequisite: the exact output state evaluated on the
-canonical independent-radius path. -/
+/-- The exact mixed output on the independent-radius path, evaluated using the signed
+control coordinate of `θ`. -/
 def independentRadiusOutput (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ × ℝ × ℝ :=
   map θ.1 (independentRadiusPath θ r)
 
-/-- Independent-radius mixed expansion prerequisite: the radius coordinate family of the
-exact output on the canonical path. -/
+/-- The radius coordinate of the exact mixed output on the independent-radius path. -/
 def independentRadiusRadius (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
   (independentRadiusOutput θ r).1
 
-/-- Independent-radius mixed expansion prerequisite: the recovered shape coordinate family
-of the exact output on the canonical path. -/
+/-- The recovered shape coordinate of the exact mixed output on the independent-radius path. -/
 def independentRadiusShape (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
   (independentRadiusOutput θ r).2.1
 
-/-- Independent-radius mixed expansion prerequisite: the recovered high-scale coordinate
-family of the exact output on the canonical path. -/
+/-- The recovered high-scale coordinate of the exact mixed output on the independent-radius path. -/
 def independentRadiusScale (θ : ℝ × ℝ × ℝ) (r : ℝ) : ℝ :=
   (independentRadiusOutput θ r).2.2
 
-/-- Independent-radius mixed expansion prerequisite: the bounded mixed parameter region is
-compact whenever its radius parameters are finite. -/
+/-- The product of the closed interval `[-β, β]` and the closed ball of radius `B`
+centered at zero in the shape and scale coordinates is compact for all real `β` and `B`. -/
 theorem parameterSet_isCompact (β B : ℝ) :
     IsCompact (parameterSet β B) := by
   have hset : parameterSet β B = Set.Icc (-β) β ×ˢ Metric.closedBall
@@ -66,9 +63,9 @@ theorem parameterSet_isCompact (β B : ℝ) :
   rw [hset]
   exact isCompact_Icc.prod (isCompact_closedBall (0 : ℝ × ℝ) B)
 
-/-- Independent-radius mixed expansion prerequisite: a scalar family is jointly `C^m` on a
-compact parameter fiber at the zero-radius base. The coefficient family is the intended
-factorial-normalized Taylor polynomial. -/
+/-- A scalar coefficient germ records joint `C^m` regularity of `f` at `(θ, 0)` for
+each `θ ∈ K` and identifies the factorial-normalized Taylor coefficients of `f θ`
+at zero through degree `m` with `coeff`. -/
 structure IndependentRadiusCoefficientGerm
     (f : (ℝ × ℝ × ℝ) → ℝ → ℝ) (K : Set (ℝ × ℝ × ℝ)) (m : ℕ)
     (coeff : Fin (m + 1) → (ℝ × ℝ × ℝ) → ℝ) : Prop where
@@ -89,8 +86,8 @@ def independentRadiusCoefficientGerm
   { regularity := regularity
     coefficient_eq := coefficient_eq }
 
-/-- Independent-radius mixed expansion prerequisite: a coefficient germ identifies the
-finite Taylor remainder with the explicit polynomial residual. -/
+/-- For a parameter in `K`, subtracting the polynomial prescribed by a scalar
+coefficient germ gives the canonical finite Taylor remainder at every radius. -/
 lemma scalarCoefficientGerm_residual_eq
     {f : (ℝ × ℝ × ℝ) → ℝ → ℝ} {K : Set (ℝ × ℝ × ℝ)} {m : ℕ}
     {coeff : Fin (m + 1) → (ℝ × ℝ × ℝ) → ℝ}
@@ -107,8 +104,8 @@ lemma scalarCoefficientGerm_residual_eq
   rw [hGerm.coefficient_eq n θ hθ]
   ring
 
-/-- Independent-radius mixed expansion prerequisite: a compactly uniform scalar coefficient
-germ yields its explicit scalar remainder estimate. -/
+/-- On a compact parameter set `K`, a scalar coefficient germ gives a uniform
+order-`m` bound on the prescribed polynomial residual for every positive constant `C`. -/
 theorem uniformRemainderOn_of_independentRadiusGerm
     {f : (ℝ × ℝ × ℝ) → ℝ → ℝ} {K : Set (ℝ × ℝ × ℝ)} {m : ℕ}
     {coeff : Fin (m + 1) → (ℝ × ℝ × ℝ) → ℝ}
@@ -131,44 +128,43 @@ theorem uniformRemainderOn_of_independentRadiusGerm
   rw [scalarCoefficientGerm_residual_eq hGerm hθ r]
   simpa only [Real.norm_eq_abs] using hbound'
 
-/-- Independent-radius mixed expansion prerequisite: the radius coefficient family has the
-constant, linear, and displayed quadratic coefficients. -/
+/-- The coefficients of the mixed radius polynomial through degree three, with zero
+constant and cubic coefficients and linear coefficient one. -/
 def radiusCoefficient (n : Fin 4) (θ : ℝ × ℝ × ℝ) : ℝ :=
   (![0, 1, θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18, 0] : Fin 4 → ℝ) n
 
-/-- Independent-radius mixed expansion prerequisite: the shape coefficient family has the
-displayed constant and linear coefficients and vanishing quadratic coefficient. -/
+/-- The coefficients of the mixed shape polynomial through degree two, with
+constant coefficient two and zero quadratic coefficient. -/
 def shapeCoefficient (n : Fin 3) (θ : ℝ × ℝ × ℝ) : ℝ :=
   (![2, θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9, 0] : Fin 3 → ℝ) n
 
-/-- Independent-radius mixed expansion prerequisite: the scale coefficient family has the
-displayed constant and linear coefficients and vanishing quadratic coefficient. -/
+/-- The coefficients of the mixed high-scale polynomial through degree two, with
+constant coefficient one, linear coefficient `8 * θ.1`, and zero quadratic coefficient. -/
 def scaleCoefficient (n : Fin 3) (θ : ℝ × ℝ × ℝ) : ℝ :=
   (![1, 8 * θ.1, 0] : Fin 3 → ℝ) n
 
-/-- Independent-radius mixed expansion prerequisite: the radius coefficient polynomial is the
-displayed constant, linear, and quadratic expression. -/
+/-- The mixed radius coefficient polynomial evaluates to the sum of its linear and
+quadratic terms. -/
 lemma radiusCoefficient_polynomial (θ : ℝ × ℝ × ℝ) (r : ℝ) :
     ∑ n : Fin 4, radiusCoefficient n θ * r ^ (n : ℕ) =
       r + (θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18) * r ^ 2 := by
   simp [radiusCoefficient, Fin.sum_univ_succ]
 
-/-- Independent-radius mixed expansion prerequisite: the shape coefficient polynomial is the
-displayed constant and linear expression. -/
+/-- The mixed shape coefficient polynomial evaluates to its constant and linear terms. -/
 lemma shapeCoefficient_polynomial (θ : ℝ × ℝ × ℝ) (r : ℝ) :
     ∑ n : Fin 3, shapeCoefficient n θ * r ^ (n : ℕ) =
       2 + (θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9) * r := by
   simp [shapeCoefficient, Fin.sum_univ_succ]
 
-/-- Independent-radius mixed expansion prerequisite: the scale coefficient polynomial is the
-displayed constant and linear expression. -/
+/-- The mixed high-scale coefficient polynomial evaluates to its constant and linear terms. -/
 lemma scaleCoefficient_polynomial (θ : ℝ × ℝ × ℝ) (r : ℝ) :
     ∑ n : Fin 3, scaleCoefficient n θ * r ^ (n : ℕ) =
       1 + 8 * θ.1 * r := by
   simp [scaleCoefficient, Fin.sum_univ_succ]
 
-/-- Independent-radius mixed expansion prerequisite: a radius coefficient germ supplies the
-paper-facing order-three radius remainder for any positive coefficient. -/
+/-- On a compact parameter set `K`, a radius coefficient germ gives a uniform
+order-three bound on the residual after subtracting the mixed radius polynomial,
+for every positive constant `C`. -/
 theorem radiusRemainderOn_of_germ
     {K : Set (ℝ × ℝ × ℝ)} (hK : IsCompact K)
     (hGerm : IndependentRadiusCoefficientGerm independentRadiusRadius K 3
@@ -195,8 +191,9 @@ theorem radiusRemainderOn_of_germ
       ring
     _ ≤ C * |r| ^ (3 : ℝ) := hbound'
 
-/-- Independent-radius mixed expansion prerequisite: a shape coefficient germ supplies the
-paper-facing order-two shape remainder for any positive coefficient. -/
+/-- On a compact parameter set `K`, a shape coefficient germ gives a uniform
+order-two bound on the residual after subtracting the mixed shape polynomial,
+for every positive constant `C`. -/
 theorem shapeRemainderOn_of_germ
     {K : Set (ℝ × ℝ × ℝ)} (hK : IsCompact K)
     (hGerm : IndependentRadiusCoefficientGerm independentRadiusShape K 2
@@ -223,8 +220,9 @@ theorem shapeRemainderOn_of_germ
       ring
     _ ≤ C * |r| ^ (2 : ℝ) := hbound'
 
-/-- Independent-radius mixed expansion prerequisite: a scale coefficient germ supplies the
-paper-facing order-two high-scale remainder for any positive coefficient. -/
+/-- On a compact parameter set `K`, a high-scale coefficient germ gives a uniform
+order-two bound on the residual after subtracting the mixed high-scale polynomial,
+for every positive constant `C`. -/
 theorem scaleRemainderOn_of_germ
     {K : Set (ℝ × ℝ × ℝ)} (hK : IsCompact K)
     (hGerm : IndependentRadiusCoefficientGerm independentRadiusScale K 2
@@ -248,8 +246,8 @@ theorem scaleRemainderOn_of_germ
       ring
     _ ≤ C * |r| ^ (2 : ℝ) := hbound'
 
-/-- Supporting fact: the three independent-radius coefficient germs and their
-positive constants form one reusable certificate for the radius, shape, and scale remainders. -/
+/-- A mixed remainder certificate records the radius, shape, and high-scale coefficient
+germs of orders three, two, and two, together with a positive constant for each residual. -/
 structure IndependentRadiusMixedRemainderCertificate
     (K : Set (ℝ × ℝ × ℝ))
     (radiusConstant shapeConstant scaleConstant : ℝ) : Prop where
@@ -285,8 +283,9 @@ def independentRadiusMixedRemainderCertificate
     shapeConstant_pos := shapeConstant_pos
     scaleConstant_pos := scaleConstant_pos }
 
-/-- Supporting infrastructure: a mixed independent-radius remainder certificate exposes all three
-uniform estimates consumed by the paper-facing expansion layer. -/
+/-- On a compact parameter set `K`, the three germs of a mixed remainder certificate
+give uniform radius, shape, and high-scale residual bounds of orders three, two, and two
+with the respective certified constants. -/
 theorem IndependentRadiusMixedRemainderCertificate.uniformRemainders
     {K : Set (ℝ × ℝ × ℝ)}
     {radiusConstant shapeConstant scaleConstant : ℝ}

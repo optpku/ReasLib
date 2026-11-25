@@ -35,6 +35,16 @@ theorem periodicIndex_natCast {n : ℕ} (h : 0 < n) (i : Fin n) :
     exact Int.emod_eq_of_lt (Int.natCast_nonneg i) (Int.ofNat_lt.mpr i.isLt)
   simpa using congrArg Int.toNat hmod
 
+/-- Reducing the signed difference of two indices modulo a positive period gives their
+subtraction in `Fin n`. -/
+theorem periodicIndex_natCast_sub_natCast {n : ℕ} (h : 0 < n) (i k : Fin n) :
+    periodicIndex n h (((i : ℕ) : ℤ) - ((k : ℕ) : ℤ)) = i - k := by
+  -- Compare both reduced indices through their residue representatives in `ℤ`.
+  apply Fin.ext
+  have hsub : ((i - k : Fin n) : ℤ) = ((i : ℤ) - (k : ℤ)) % n :=
+    Fin.coe_int_sub_eq_mod i k
+  simpa [periodicIndex_val] using congrArg Int.toNat hsub.symm
+
 /-- Adding one full period does not change the reduced `Fin` index. -/
 theorem periodicIndex_add_period {n : ℕ} (h : 0 < n) (k : ℤ) :
     periodicIndex n h (k + n) = periodicIndex n h k := by
@@ -106,5 +116,19 @@ theorem periodicExtensionOfNeZero_apply_natCast {n : ℕ} [NeZero n]
 theorem periodicExtensionOfNeZero_isPeriodic {n : ℕ} [NeZero n] (t : Fin n → α) :
     Function.Periodic (periodicExtensionOfNeZero t) (n : ℤ) := by
   simpa [periodicExtensionOfNeZero] using periodicExtension_isPeriodic n.pos_of_neZero t
+
+/-- For a positive length `n`, the periodic extension of `t : Fin n → α` is `n`-periodic
+and agrees with `t` on the base window `0, ..., n - 1`. -/
+theorem periodicExtension_spec {n : ℕ} (h : 0 < n) (t : Fin n → α) :
+    Function.Periodic (periodicExtension h t) (n : ℤ) ∧
+      ∀ i : Fin n, periodicExtension h t ((i : ℕ) : ℤ) = t i := by
+  exact ⟨periodicExtension_isPeriodic h t, periodicExtension_apply_natCast h t⟩
+
+/-- The `[NeZero n]` periodic extension of `t : Fin n → α` is `n`-periodic and agrees with
+`t` on the base window `0, ..., n - 1`. -/
+theorem periodicExtensionOfNeZero_spec {n : ℕ} [NeZero n] (t : Fin n → α) :
+    Function.Periodic (periodicExtensionOfNeZero t) (n : ℤ) ∧
+      ∀ i : Fin n, periodicExtensionOfNeZero t ((i : ℕ) : ℤ) = t i := by
+  exact ⟨periodicExtensionOfNeZero_isPeriodic t, periodicExtensionOfNeZero_apply_natCast t⟩
 
 end Function

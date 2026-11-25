@@ -230,7 +230,7 @@ lemma derivPartialSumExtension_eq_sum_of_mem_Icc
     calc
       ∫ t in x0..x, (Finset.range N).sum (fun n => deriv (f (n + 1)) t)
           = (Finset.range N).sum (fun n => ∫ t in x0..x, deriv (f (n + 1)) t) := by
-              refine intervalIntegral.integral_finset_sum (μ := MeasureTheory.volume)
+              refine intervalIntegral.integral_finsetSum (μ := MeasureTheory.volume)
                 (f := fun n t => (deriv (f (n + 1)) t : ℝ)) ?_
               intro n hn
               exact ((h_diff_cont n).mono huIcc_subset).intervalIntegrable

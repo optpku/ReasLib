@@ -85,6 +85,14 @@ theorem norm_inl {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ]
   simp only [real_inner_self_eq_norm_sq] at hsquare
   nlinarith [norm_nonneg (inl z : EuclideanSpace ℝ (ι ⊕ κ)), norm_nonneg z]
 
+/-- Extending a vector family by zero on the right summand preserves and reflects
+convergence of its norms to a real limit along any filter. -/
+theorem tendsto_norm_inl_iff {ι : Type u} {κ : Type v} {α : Type*}
+    [Fintype ι] [Fintype κ] (l : Filter α) (g : α → EuclideanSpace ℝ ι) (G : ℝ) :
+    Filter.Tendsto (fun a ↦ ‖(inl (g a) : EuclideanSpace ℝ (ι ⊕ κ))‖) l (nhds G) ↔
+      Filter.Tendsto (fun a ↦ ‖g a‖) l (nhds G) := by
+  simp only [norm_inl]
+
 /-- Extend a square matrix by the identity on a right coordinate summand. -/
 def extendMatrix {ι : Type u} {κ : Type v} [DecidableEq κ]
     (H : Matrix ι ι ℝ) : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ :=

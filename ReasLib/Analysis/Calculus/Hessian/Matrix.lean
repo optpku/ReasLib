@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Hessian
+public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
@@ -27,6 +28,19 @@ theorem hessian_matrix_apply (f : EuclideanSpace ℝ (Fin n) → ℝ)
     hessian_matrix f x i j = bilinearIteratedFDerivTwo ℝ f x
       (EuclideanSpace.basisFun (Fin n) ℝ i) (EuclideanSpace.basisFun (Fin n) ℝ j) := by
   exact LinearMap.toMatrix₂_apply _ _ _ _ _
+
+/-- The `(i, j)` entry of the standard-basis bilinear Hessian matrix on real Euclidean
+space is the inner product of the operator Hessian applied to the `i`th coordinate
+unit vector with the `j`th coordinate unit vector. -/
+theorem hessian_matrix_apply_eq_inner (J : EuclideanSpace ℝ (Fin n) → ℝ)
+    (f : EuclideanSpace ℝ (Fin n)) (i j : Fin n) :
+    hessian_matrix J f i j =
+      inner ℝ (hessian J f (EuclideanSpace.single i (1 : ℝ)))
+        (EuclideanSpace.single j (1 : ℝ)) := by
+  rw [hessian_matrix_apply, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_apply]
+  simpa [bilinearIteratedFDerivTwo] using
+    (hessian_inner J f (EuclideanSpace.single i (1 : ℝ))
+      (EuclideanSpace.single j (1 : ℝ))).symm
 
 /-- The Hessian matrix of a twice continuously differentiable real-valued function on real
 Euclidean space is Hermitian. -/
@@ -101,3 +115,33 @@ lemma hessianOperatorNNNorm_eq_hessianMatrixNNNorm
           rw [← hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian (hf := hf) x]
     _ = ‖hessian_matrix f x‖ := by
           rw [← Matrix.cstar_norm_def]
+
+/-- The Hessian matrix of `φ` on `G`, computed from the second derivative within `G`
+in the standard basis of `ℝⁿ`. -/
+def hessianMatrixWithin
+    (φ : EuclideanSpace ℝ (Fin n) → ℝ)
+    (G : Set (EuclideanSpace ℝ (Fin n)))
+    (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
+  LinearMap.toMatrix₂
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (bilinearIteratedFDerivWithinTwo ℝ φ G x)
+
+/-- An entry of the within-Hessian matrix is the within second derivative evaluated on the
+corresponding standard Euclidean basis vectors. -/
+theorem hessianMatrixWithin_apply (φ : EuclideanSpace ℝ (Fin n) → ℝ)
+    (G : Set (EuclideanSpace ℝ (Fin n))) (x : EuclideanSpace ℝ (Fin n)) (i j : Fin n) :
+    hessianMatrixWithin φ G x i j = bilinearIteratedFDerivWithinTwo ℝ φ G x
+      (EuclideanSpace.basisFun (Fin n) ℝ i) (EuclideanSpace.basisFun (Fin n) ℝ j) := by
+  exact LinearMap.toMatrix₂_apply _ _ _ _ _
+
+/-- A twice continuously differentiable real-valued function on an open convex subset of
+Euclidean space is convex exactly when its within-Hessian matrix is positive semidefinite
+at every point of the subset. -/
+theorem convexOn_iff_hessianMatrixWithin_posSemidef
+    {G : Set (EuclideanSpace ℝ (Fin n))} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
+    (hG_open : IsOpen G) (hG_convex : Convex ℝ G) (hφ_c2 : ContDiffOn ℝ 2 φ G) :
+    ConvexOn ℝ G φ ↔ ∀ x ∈ G, (hessianMatrixWithin φ G x).PosSemidef := by
+  rw [convexOn_iff_bilinearIteratedFDerivWithinTwo_isPosSemidef hG_open hG_convex hφ_c2]
+  exact forall_congr' fun x ↦ imp_congr_right fun _ ↦
+    LinearMap.isPosSemidef_iff_posSemidef_toMatrix (EuclideanSpace.basisFun (Fin n) ℝ).toBasis

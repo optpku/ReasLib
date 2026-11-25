@@ -110,8 +110,8 @@ theorem slope_def
   -- Unfold the slope definition.
   rfl
 
-/-- The lattice points of `S` with positive first coordinate, i.e. the domain of the source
-maximization problem. -/
+/-- The feasible lattice points with positive first coordinate form the domain of
+slope maximization. -/
 def admissiblePoints (a₁ a₂ u : ℤ) : Set (ℤ × ℤ) :=
   {x | x ∈ latticeSet a₁ a₂ u ∧ 0 < x.1}
 
@@ -182,8 +182,8 @@ theorem xStar_isOptimalPoint
   -- Project the optimality certificate stored in the problem data.
   exact E.hxStar_opt
 
-/-- The point `E.xStar` is the distinguished reduced lattice point determining the
-positive-slope boundary ray in the Definition 1.33 setup. -/
+/-- The distinguished lattice point `E.xStar` attains the greatest admissible slope,
+and the absolute values of its coordinates are coprime. -/
 theorem xStar_isDistinguishedBoundaryLatticePoint
     (E : Problem) :
     isOptimalPoint E.a₁ E.a₂ E.u E.xStar ∧
@@ -213,9 +213,8 @@ theorem boundaryLatticePoint_def
   -- Unfold the integer endpoint on the distinguished ray.
   rfl
 
-/-- The distinguished endpoint of the positive-slope boundary segment of
-`convexHull ℝ (PureIntegerSlope.realLatticeSet E.a₁ E.a₂ E.u)`, realized as the real lift of
-`E.boundaryLatticePoint`. -/
+/-- The coordinatewise real cast of `E.boundaryLatticePoint = E.k • E.xStar`,
+the terminal integer multiple of the distinguished optimal point. -/
 noncomputable def boundaryPoint (E : Problem) : ℝ × ℝ :=
   ((E.boundaryLatticePoint.1 : ℝ), (E.boundaryLatticePoint.2 : ℝ))
 
@@ -503,9 +502,8 @@ lemma mem_segment_zero_boundaryPoint_iff
       · field_simp [hk_ne, hxStar₁_ne]
         nlinarith [hcross]
 
-/-- The distinguished boundary point `E.boundaryPoint` is the endpoint of the positive-slope boundary
-segment of `convexHull ℝ (PureIntegerSlope.realLatticeSet E.a₁ E.a₂ E.u)` emanating from the origin.
--/
+/-- The segment from the origin to `E.boundaryPoint` equals the convex hull of the real
+lattice set intersected with the nonnegative ray through `E.xStar`. The ray may be horizontal. -/
 theorem boundaryPoint_isPositiveSlopeBoundaryEndpoint
     (E : Problem) :
     segment ℝ (0 : ℝ × ℝ) E.boundaryPoint =
@@ -534,7 +532,7 @@ theorem boundaryPoint_isPositiveSlopeBoundaryEndpoint
       ⟨hp₁_nonneg, hp₂_nonneg, hcross, hp₁_le⟩
 
 
-/-- The positive-slope endpoint at first coordinate `u` on the ray through `E.xStar`. -/
+/-- The real point at first coordinate `E.u` on the ray from the origin through `E.xStar`. -/
 noncomputable def positiveSlopeEndpoint (E : Problem) : ℝ × ℝ :=
   ((E.u : ℝ), (E.u : ℝ) * (E.xStar.2 : ℝ) / (E.xStar.1 : ℝ))
 

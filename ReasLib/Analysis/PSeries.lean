@@ -560,3 +560,203 @@ theorem tail_rpow_isBigO_self {ε : ℕ → ℝ} {C p q : ℝ}
 end Asymptotics.IsEquivalent
 
 end
+
+public section
+
+open Set Filter Real
+open scoped BigOperators
+
+/-- Telescoping sum for successive differences. -/
+private lemma Real.sum_range_sub_telescope (u : ℕ → ℝ) :
+    ∀ N, (Finset.sum (Finset.range N) fun n => u n - u (n + 1)) = u 0 - u N := by
+  intro N
+  induction N with
+  | zero =>
+      simp
+  | succ N ih =>
+      calc
+        Finset.sum (Finset.range N.succ) (fun n => u n - u (n + 1))
+            = Finset.sum (Finset.range N) (fun n => u n - u (n + 1)) +
+                (u N - u (N + 1)) := by
+              simpa using
+                (Finset.sum_range_succ (f := fun n => u n - u (n + 1)) N)
+        _ = (u 0 - u N) + (u N - u (N + 1)) := by simp [ih]
+        _ = u 0 - u (N + 1) := by ring
+
+/-- For `m ≥ 1`, the term `1 / m^2` dominates the telescoping difference
+`1 / m - 1 / (m + 1)`. -/
+private lemma Real.inv_sq_ge_sub_inv_succ {m : ℕ} (hm : 1 ≤ m) :
+    (1 : ℝ) / (m : ℝ) ^ 2 ≥ 1 / (m : ℝ) - 1 / (m.succ : ℝ) := by
+  have hm0 : 0 < (m : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mp hm)
+  have hm0' : (m : ℝ) ≠ 0 := ne_of_gt hm0
+  have hdiff :
+      1 / (m : ℝ) - 1 / (m.succ : ℝ) =
+        1 / ((m : ℝ) * (m.succ : ℝ)) := by
+    have hmsucc : (m.succ : ℝ) = (m : ℝ) + 1 := by norm_cast
+    have hcalc :
+        1 / (m : ℝ) - 1 / ((m : ℝ) + 1) =
+          1 / ((m : ℝ) * ((m : ℝ) + 1)) := by
+      have hpos : (m : ℝ) + 1 ≠ 0 := by nlinarith
+      field_simp [hm0', hpos]
+      ring_nf
+    simpa [hmsucc] using hcalc
+  have hmul_le : (m : ℝ) ^ 2 ≤ (m : ℝ) * (m.succ : ℝ) := by
+    have hm_nonneg : 0 ≤ (m : ℝ) := by exact_mod_cast (Nat.zero_le m)
+    have hm_le : (m : ℝ) ≤ m.succ := by exact_mod_cast (Nat.le_succ m)
+    nlinarith
+  have hpos : 0 < (m : ℝ) ^ 2 := pow_pos hm0 _
+  have hrecip :
+      1 / ((m : ℝ) * (m.succ : ℝ)) ≤ 1 / (m : ℝ) ^ 2 :=
+    one_div_le_one_div_of_le hpos hmul_le
+  calc
+    1 / (m : ℝ) - 1 / (m.succ : ℝ)
+        = 1 / ((m : ℝ) * (m.succ : ℝ)) := hdiff
+    _ ≤ 1 / (m : ℝ) ^ 2 := hrecip
+
+/-- For `m ≥ 1`, the next term `1 / (m + 1)^2` is bounded above by the same
+telescoping difference `1 / m - 1 / (m + 1)`. -/
+private lemma Real.inv_sq_succ_le_sub_inv {m : ℕ} (hm : 1 ≤ m) :
+    (1 : ℝ) / (m.succ : ℝ) ^ 2 ≤ 1 / (m : ℝ) - 1 / (m.succ : ℝ) := by
+  have hm0 : 0 < (m : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mp hm)
+  have hm0' : (m : ℝ) ≠ 0 := ne_of_gt hm0
+  have hmpos_succ : 0 < (m.succ : ℝ) := by exact_mod_cast (Nat.succ_pos m)
+  have hdiff :
+      1 / (m : ℝ) - 1 / (m.succ : ℝ) =
+        1 / ((m : ℝ) * (m.succ : ℝ)) := by
+    have hmsucc : (m.succ : ℝ) = (m : ℝ) + 1 := by norm_cast
+    have hcalc :
+        1 / (m : ℝ) - 1 / ((m : ℝ) + 1) =
+          1 / ((m : ℝ) * ((m : ℝ) + 1)) := by
+      have hpos : (m : ℝ) + 1 ≠ 0 := by nlinarith
+      field_simp [hm0', hpos]
+      ring_nf
+    simpa [hmsucc] using hcalc
+  have hmul_le : (m : ℝ) * (m.succ : ℝ) ≤ (m.succ : ℝ) ^ 2 := by
+    have hm_nonneg : 0 ≤ (m : ℝ) := by exact_mod_cast (Nat.zero_le m)
+    have hm_le : (m : ℝ) ≤ m.succ := by exact_mod_cast (Nat.le_succ m)
+    nlinarith
+  have hpos : 0 < (m : ℝ) * (m.succ : ℝ) := by
+    nlinarith [hm0, hmpos_succ]
+  have hrecip :
+      1 / (m.succ : ℝ) ^ 2 ≤ 1 / ((m : ℝ) * (m.succ : ℝ)) :=
+    one_div_le_one_div_of_le hpos hmul_le
+  calc
+    (1 : ℝ) / (m.succ : ℝ) ^ 2
+        ≤ 1 / ((m : ℝ) * (m.succ : ℝ)) := hrecip
+    _ = 1 / (m : ℝ) - 1 / (m.succ : ℝ) := hdiff.symm
+
+/-- For a positive natural number `k`, the reciprocal-square series starting at `k` lies between `1 / k` and `1 / k + 1 / k²`. -/
+lemma Real.one_div_nat_sq_tail_bounds {k : ℕ} (hk : 1 ≤ k) :
+    1 / (k : ℝ) ≤ tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) ∧
+      tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) ≤
+        1 / (k : ℝ) ^ 2 + 1 / (k : ℝ) := by
+  have h := Real.rpowTail_error (q := (-2 : ℝ)) (by norm_num) k (Nat.succ_le_iff.mp hk)
+  have hpow (x : ℝ) : x ^ (-2 : ℝ) = 1 / x ^ (2 : ℕ) := by
+    rw [Real.rpow_neg_eq_inv_rpow, Real.rpow_two]
+    simp [one_div, inv_pow]
+  have h' :
+      0 ≤ (∑' n : ℕ, (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) - 1 / (k : ℝ) ∧
+      (∑' n : ℕ, (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) - 1 / (k : ℝ) ≤
+        1 / (k : ℝ) ^ 2 := by
+    norm_num [hpow, Real.rpow_neg_one] at h ⊢
+    exact h
+  constructor <;> linarith [h'.1, h'.2]
+
+/-- Using the integral test with `f x = 1 / x^2` gives explicit
+bounds on the Basel series. For any integer `k ≥ 1`,
+`∑_{n=1}^{k-1} 1 / n^2 + 1 / k ≤ ∑_{n=1}^{∞} 1 / n^2 ≤
+∑_{n=1}^{k-1} 1 / n^2 + 1 / k + 1 / k^2`. Numerically, taking `k = 10`
+shows the sum lies between `1.6397…` and `1.6497…`, while the exact value is
+`π^2 / 6 ≈ 1.6449…`. -/
+theorem Real.one_div_nat_sq_bounds {k : ℕ} (hk : 1 ≤ k) :
+    Summable (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ∧
+      ((Finset.sum (Finset.range (k - 1))
+            (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) + 1 / (k : ℝ) ≤
+        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2)) ∧
+      (tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ≤
+        Finset.sum (Finset.range (k - 1))
+    (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) + 1 / (k : ℝ) +
+          1 / ((k : ℝ) ^ 2))) :=
+by
+  classical
+  -- Basic summability of the p-series with `p = 2`.
+  have hbase :
+      Summable (fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ (2 : ℕ)) :=
+    (Real.summable_one_div_nat_pow).2 (by decide)
+  have hs :
+      Summable (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) :=
+    (summable_nat_add_iff 1).2 hbase
+  have hk' : k - 1 + 1 = k := Nat.sub_add_cancel hk
+  -- Splitting the full sum into the first `k - 1` terms and the tail.
+  have hsplit :
+      Finset.sum (Finset.range (k - 1))
+            (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+          tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) =
+        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) := by
+    simpa [hk', Nat.succ_eq_add_one, Nat.add_assoc] using
+      (Summable.sum_add_tsum_nat_add (k := k - 1) hs)
+  have htsum_comm :
+      tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) +
+        Finset.sum (Finset.range (k - 1))
+          (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) =
+      tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) := by
+    calc
+      tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) +
+            Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2)
+          =
+          Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+            tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) := by
+        ac_rfl
+      _ = tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) := hsplit
+  have htail := Real.one_div_nat_sq_tail_bounds hk
+  -- Assemble the bounds.
+  constructor
+  · exact hs
+  constructor
+  · -- Lower bound with the partial sum.
+    have hineq :=
+      add_le_add_left htail.1
+        (Finset.sum (Finset.range (k - 1))
+          (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2))
+    have hsum_le :
+        Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) + 1 / (k : ℝ) ≤
+          tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) := by
+      have hrewrite := hsplit
+      linarith
+    exact hsum_le
+  · -- Upper bound with the partial sum.
+    have htsum :
+        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) =
+          Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+            tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) := by
+      exact hsplit.symm
+    have hbound :
+        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ≤
+          Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+            (1 / (k : ℝ) ^ 2 + 1 / (k : ℝ)) := by
+      calc
+        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2)
+            = Finset.sum (Finset.range (k - 1))
+                  (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+                tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) := htsum
+        _ ≤ Finset.sum (Finset.range (k - 1))
+                (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+              (1 / (k : ℝ) ^ 2 + 1 / (k : ℝ)) := by
+              linarith [htail.2]
+    calc
+      tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ≤
+          Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+            (1 / (k : ℝ) ^ 2 + 1 / (k : ℝ)) := hbound
+      _ =
+          Finset.sum (Finset.range (k - 1))
+              (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) +
+            1 / (k : ℝ) + 1 / (k : ℝ) ^ 2 := by
+        ac_rfl
+
+end

@@ -3,6 +3,8 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import ReasLib.Analysis.Convex.Cone
+public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section
 
@@ -57,3 +59,58 @@ lemma normal_cone_eq_empty_of_not_mem (S : Set E) {x : E} (hx : x ∉ S) :
   simp [normal_cone, hx]
 
 end
+
+/-- A vector `x*` is normal to a convex set `C` at a point `a ∈ C` if
+`⟪x - a, x*⟫ ≤ 0` for every `x ∈ C`; the set of all vectors normal to `C` at `a`
+is called the normal cone to `C` at `a`. -/
+def Set.IsCoordinateNormal (n : Nat) (C : Set (Fin n → Real)) (a xstar : Fin n → Real) : Prop :=
+  a ∈ C ∧ ∀ x ∈ C, (x - a) ⬝ᵥ xstar ≤ 0
+
+/-- The coordinate normal cone to `C` at `a` is the set of vectors normal to `C` at `a`.
+It is empty when `a ∉ C`. -/
+def Set.coordinateNormalCone (n : Nat) (C : Set (Fin n → Real)) (a : Fin n → Real) :
+    Set (Fin n → Real) :=
+  {xstar : Fin n → Real | Set.IsCoordinateNormal n C a xstar}
+
+/-- A vector is in the coordinate normal cone precisely when the basepoint is feasible and
+the dot product with every feasible displacement is nonpositive. -/
+theorem Set.mem_coordinateNormalCone_iff (n : Nat) (C : Set (Fin n → ℝ))
+    (a xstar : Fin n → ℝ) :
+    xstar ∈ Set.coordinateNormalCone n C a ↔ a ∈ C ∧ ∀ x ∈ C, (x - a) ⬝ᵥ xstar ≤ 0 :=
+  Iff.rfl
+
+/-- The normal cone at `a` is closed under addition. -/
+lemma Set.coordinateNormalCone_add_mem (n : Nat) (C : Set (Fin n → Real)) (a : Fin n → Real)
+    {xstar1 : Fin n → Real} (hx1 : xstar1 ∈ Set.coordinateNormalCone n C a)
+    {xstar2 : Fin n → Real} (hx2 : xstar2 ∈ Set.coordinateNormalCone n C a) :
+    xstar1 + xstar2 ∈ Set.coordinateNormalCone n C a := by
+  rcases hx1 with ⟨ha1, hx1⟩
+  rcases hx2 with ⟨_, hx2⟩
+  refine ⟨ha1, ?_⟩
+  intro x hxC
+  have h1 : (x - a) ⬝ᵥ xstar1 ≤ 0 := hx1 x hxC
+  have h2 : (x - a) ⬝ᵥ xstar2 ≤ 0 := hx2 x hxC
+  have hsum : (x - a) ⬝ᵥ xstar1 + (x - a) ⬝ᵥ xstar2 ≤ 0 := add_nonpos h1 h2
+  simpa [dotProduct_add] using hsum
+
+/-- The normal cone at `a` is closed under positive scalar multiplication. -/
+lemma Set.coordinateNormalCone_smul_mem (n : Nat) (C : Set (Fin n → Real)) (a : Fin n → Real)
+    {xstar : Fin n → Real} (hx : xstar ∈ Set.coordinateNormalCone n C a) {t : Real} (ht : 0 < t) :
+    t • xstar ∈ Set.coordinateNormalCone n C a := by
+  rcases hx with ⟨ha, hx⟩
+  refine ⟨ha, ?_⟩
+  intro x hxC
+  rw [dotProduct_smul, smul_eq_mul]
+  exact mul_nonpos_of_nonneg_of_nonpos ht.le (hx x hxC)
+
+/-- For a convex set `C ⊆ ℝ^n` and a point `a ∈ C`, the normal cone to
+`C` at `a` is a convex cone. -/
+theorem Set.isConvexCone_coordinateNormalCone (n : Nat) (C : Set (Fin n → Real)) (a : Fin n → Real)
+    (_hC : Convex Real C) (_ha : a ∈ C) :
+    IsConvexCone n (Set.coordinateNormalCone n C a) := by
+  refine (isConvexCone_iff_add_closed_and_pos_smul_closed n (Set.coordinateNormalCone n C a)).2 ?_
+  refine ⟨?_, ?_⟩
+  · intro x hx y hy
+    exact Set.coordinateNormalCone_add_mem n C a hx hy
+  · intro x hx t ht
+    exact Set.coordinateNormalCone_smul_mem n C a hx ht

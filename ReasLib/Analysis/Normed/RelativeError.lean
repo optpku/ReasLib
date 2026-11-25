@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.FieldSimp
 
 public noncomputable section
 
@@ -51,3 +52,21 @@ theorem relativeIterateError_eq_zero_iff
     exact sub_eq_zero.mp (norm_eq_zero.mp hnum)
   · intro h
     rw [h, sub_self, norm_zero, zero_div]
+
+/-- For a nonzero vector `u`, the relative distance bound `‖u - v‖ ≤ α * ‖u‖`
+forces the norm ratio `‖v‖ / ‖u‖` to differ from one by at most `α`. -/
+theorem abs_one_sub_norm_div_norm_le_of_norm_sub_le
+    (u v : H) (hu : u ≠ 0) (α : ℝ) (hclose : ‖u - v‖ ≤ α * ‖u‖) :
+    |1 - ‖v‖ / ‖u‖| ≤ α := by
+  -- Normalize the closeness hypothesis by dividing the standard norm-gap estimate by `‖u‖`.
+  have hu0 : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  have hgap : |‖u‖ - ‖v‖| ≤ α * ‖u‖ := (abs_norm_sub_norm_le u v).trans hclose
+  have hratio : 1 - ‖v‖ / ‖u‖ = (‖u‖ - ‖v‖) / ‖u‖ := by
+    field_simp [hu0.ne']
+  have hdiv : |‖u‖ - ‖v‖| / ‖u‖ ≤ α := by
+    rw [div_le_iff₀ hu0]
+    exact hgap
+  calc
+    |1 - ‖v‖ / ‖u‖| = |(‖u‖ - ‖v‖) / ‖u‖| := by rw [hratio]
+    _ = |‖u‖ - ‖v‖| / ‖u‖ := by rw [abs_div, abs_of_pos hu0]
+    _ ≤ α := hdiv

@@ -1,0 +1,62 @@
+module
+
+public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
+public import Mathlib.Analysis.Convex.Strong
+
+public section
+
+universe u
+
+namespace ConvexAnalysis
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A real-valued objective on a real normed space lies in the strongly convex `C³`
+regime with parameters `σ₂` and `L₃` when `σ₂ > 0`, the objective is `σ₂`-strongly
+convex on the whole space, its Hessian is globally `L₃`-Lipschitz in the sense of
+`C22[L₃]`, and it is three-times continuously differentiable. -/
+class IsStrongConvexC3Objective
+    (σ2 : ℝ) (L3 : NNReal) (f : E → ℝ) : Prop
+    extends HasLipschitzContinuousHessian L3 f where
+  /-- The strong-convexity parameter `σ₂` is positive. -/
+  sigma_pos : 0 < σ2
+  /-- The objective is `σ₂`-strongly convex on the whole space. -/
+  strongConvex : StrongConvexOn Set.univ σ2 f
+  /-- The objective is three-times continuously differentiable. -/
+  contDiffThree : ContDiff ℝ 3 f
+
+end ConvexAnalysis
+
+/-- The set of strongly convex `C³` objectives with modulus `σ₂` and Hessian Lipschitz bound
+`L₃`. -/
+scoped[StrongConvexC22] notation "𝓢[" σ2 ", " L3 "]²²" =>
+  setOf (ConvexAnalysis.IsStrongConvexC3Objective σ2 L3)
+
+namespace ConvexAnalysis.IsStrongConvexC3Objective
+
+open scoped StrongConvexC22 Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Membership in `𝓢[σ₂, L₃]²²` is equivalent to the strongly convex `C³` objective predicate
+at the same parameters. -/
+theorem mem_iff {σ2 : ℝ} {L3 : NNReal} {f : E → ℝ} :
+    f ∈ 𝓢[σ2, L3]²² ↔ IsStrongConvexC3Objective σ2 L3 f :=
+  Iff.rfl
+
+/-- An objective in `𝓢[σ₂, L₃]²²` belongs to the Hessian-Lipschitz class `C22[L₃]`. -/
+theorem mem_C22 {σ2 : ℝ} {L3 : NNReal} {f : E → ℝ}
+    (hf : f ∈ 𝓢[σ2, L3]²²) :
+    f ∈ C22[L3] :=
+  hf.toHasLipschitzContinuousHessian
+
+/-- On a real Hilbert space, an objective in `𝓢[σ₂, L₃]²²` satisfies the Hessian
+operator-norm estimate `‖∇² f(x) - ∇² f(y)‖ ≤ L₃ ‖x - y‖`. -/
+theorem hessian_norm_sub_le
+    {X : Type u} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    {σ2 : ℝ} {L3 : NNReal} {f : X → ℝ}
+    (hf : f ∈ 𝓢[σ2, L3]²²) (x y : X) :
+    ‖hessian f x - hessian f y‖ ≤ (L3 : ℝ) * ‖x - y‖ :=
+  HasLipschitzContinuousHessian.norm_sub_le (mem_C22 hf) x y
+
+end ConvexAnalysis.IsStrongConvexC3Objective

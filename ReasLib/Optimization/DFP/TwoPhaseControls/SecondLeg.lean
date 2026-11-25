@@ -19,7 +19,7 @@ namespace DFP.SecondLeg
 
 /-- The second DFP metric in the first output's oriented eigenframe, with every
 common power of `ε` canceled from the entrywise update formulas. -/
-def outputMetric (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def outputMetric (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h
   let L := spectral.1
@@ -37,7 +37,7 @@ def outputMetric (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 /-- The normalized second updated gradient in the first output's oriented frame,
 with its removable factor `ε ^ 2` retained in the second coordinate. -/
-def outputGradient (ε p h : ℝ) : Fin 2 → ℝ :=
+@[expose] def outputGradient (ε p h : ℝ) : Fin 2 → ℝ :=
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h
   let L := spectral.1
@@ -53,23 +53,23 @@ def outputGradient (ε p h : ℝ) : Fin 2 → ℝ :=
   ![q, ε ^ 2 * v]
 
 /-- The fixed analytic eigenframe of the second updated metric. -/
-def frame (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def frame (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   let H := outputMetric ε p h
   EuclideanPlane.frame (RealSymmetric2.lowVector (H 0 0) (H 0 1) (H 1 1))
 
 /-- The low and high eigenvalues of the second updated metric in the fixed branch. -/
-def eigenvalues (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def eigenvalues (ε p h : ℝ) : ℝ × ℝ :=
   let H := outputMetric ε p h
   (RealSymmetric2.low (H 0 0) (H 0 1) (H 1 1),
     RealSymmetric2.high (H 0 0) (H 0 1) (H 1 1))
 
 /-- The fixed-frame coordinates of the normalized second updated gradient. -/
-def coordinates (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def coordinates (ε p h : ℝ) : ℝ × ℝ :=
   let g := (frame ε p h).transpose *ᵥ outputGradient ε p h
   (g 0, g 1)
 
 /-- The removable low-eigenvalue factor `L₂` and high eigenvalue `ℋ₂`. -/
-def spectralFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def spectralFactors (ε p h : ℝ) : ℝ × ℝ :=
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h
   let L := spectral.1
@@ -88,7 +88,7 @@ def spectralFactors (ε p h : ℝ) : ℝ × ℝ :=
 
 /-- The removable oriented-gradient factors `𝒢₂` and `U₂`, with the factor
 `ε ^ 2` canceled from the high-frame coordinate. -/
-def gradientFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def gradientFactors (ε p h : ℝ) : ℝ × ℝ :=
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h
   let L := spectral.1
@@ -112,7 +112,7 @@ def gradientFactors (ε p h : ℝ) : ℝ × ℝ :=
 
 /-- The canonical radius factor `ℛ₂` and recovered shape `p₂` formed from the
 second-leg removable spectral and gradient factors. -/
-def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
   let spectral := spectralFactors ε p h
   let gradient := gradientFactors ε p h
   (spectral.1 * gradient.1 / (spectral.2 * gradient.2),
@@ -120,14 +120,14 @@ def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
 
 /-- The radius and shape recovered from the actual second-leg spectral and
 oriented-gradient coordinates. -/
-def recovered (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def recovered (ε p h : ℝ) : ℝ × ℝ :=
   let eigen := eigenvalues ε p h
   let gradient := coordinates ε p h
   (CycleBoundaryState.recoveryRadius eigen.1 eigen.2 gradient.1 gradient.2,
     CycleBoundaryState.recoveryShape eigen.1 eigen.2 gradient.1 gradient.2)
 
 /-- The three pairs of removable second-leg factors: spectral, gradient, and canonical. -/
-def factors (ε p h : ℝ) : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) :=
+@[expose] def factors (ε p h : ℝ) : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) :=
   (spectralFactors ε p h, gradientFactors ε p h, canonicalFactors ε p h)
 
 /-- The bundled second-leg factor package decomposes into its spectral, gradient,
@@ -958,8 +958,8 @@ theorem factorsBase :
   -- Substitute the two factor pairs before normalizing the canonical quotients.
   norm_num [factors, canonicalFactors, hspectral, hgradient]
 
-/-- The low second-leg gradient factor is constant on the positive zero-scale slice;
-this cancellation supports Supporting Lemma (Near-return winding number is nonzero). -/
+/-- At scale `ε = 0`, the low second-leg gradient factor equals one for positive
+shape `p` and arbitrary height `h`. -/
 theorem gradientFactors_low_zeroScale (p h : ℝ) (hp : 0 < p) :
     (gradientFactors 0 p h).1 = 1 := by
   have hp_one_ne : p + 1 ≠ 0 := by
@@ -976,13 +976,5 @@ theorem gradientFactors_low_zeroScale (p h : ℝ) (hp : 0 < p) :
     RealSymmetric2.lowDenom]
   field_simp [hp_one_ne]
   all_goals norm_num
-
-/- Claim 2 of Supporting Lemma — `DFP.SecondLeg.lowGradientFactorTransverseFDeriv_norm_bound`
-(the uniform cubic bound on the transverse derivative of the low gradient factor) — is now proven
-unconditionally in the leaf module
-`ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.TransverseNormBoundFinal`.
-Its declaration site had to move out of this file: `SecondLeg.lean` is imported *by* the second-scale
-certificate chain, so the proof term (which depends on that chain) cannot live here without an import
-cycle.  Consumers should `import all ...SecondLeg.TransverseNormBoundFinal`. -/
 
 end DFP.SecondLeg

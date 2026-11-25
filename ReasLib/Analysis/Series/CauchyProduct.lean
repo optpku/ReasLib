@@ -1,6 +1,7 @@
 module
 
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic.Linarith
@@ -228,5 +229,44 @@ theorem mertens_convolution {a b : ℕ → ℝ}
   have hb_abs : Summable (fun n => ‖b n‖) := Or.elim habs (fun _ => by exact hb.norm) (fun h => h)
   refine ⟨summable_sum_mul_range_of_summable_norm' ha_abs ha hb_abs hb, ?_⟩
   exact (tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' ha_abs ha hb_abs hb).symm
+
+/-- The Cauchy-product coefficient sequence attached to `c, d : ℕ → ℝ`. -/
+def cauchyProductCoeff (c d : ℕ → ℝ) (n : ℕ) : ℝ :=
+  ∑ m ∈ Finset.range (n + 1), c m * d (n - m)
+
+/-- The finite convolution of monomial terms equals the convolution coefficient times the common power. -/
+lemma cauchyProductCoeff_mul_pow
+    (c d : ℕ → ℝ) (t : ℝ) (n : ℕ) :
+    (∑ k ∈ Finset.range (n + 1),
+        (c k * t ^ k) * (d (n - k) * t ^ (n - k))) =
+      cauchyProductCoeff c d n * t ^ n := by
+  calc
+    (∑ k ∈ Finset.range (n + 1),
+        (c k * t ^ k) * (d (n - k) * t ^ (n - k)))
+        = ∑ k ∈ Finset.range (n + 1), (c k * d (n - k)) * t ^ n := by
+            refine Finset.sum_congr rfl ?_
+            intro k hk
+            have hk_le : k ≤ n := by
+              exact Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+            calc
+              (c k * t ^ k) * (d (n - k) * t ^ (n - k))
+                  = (c k * d (n - k)) * (t ^ k * t ^ (n - k)) := by ring
+              _ = (c k * d (n - k)) * t ^ (k + (n - k)) := by
+                    simp [pow_add]
+              _ = (c k * d (n - k)) * t ^ n := by
+                    simp [Nat.add_sub_of_le hk_le]
+    _ = (∑ k ∈ Finset.range (n + 1), c k * d (n - k)) * t ^ n := by
+          rw [Finset.sum_mul]
+    _ = cauchyProductCoeff c d n * t ^ n := by
+          simp [cauchyProductCoeff]
+
+/-- The power series with Cauchy-product coefficients sums to the product of the two sums when both monomial sequences are summable. -/
+theorem hasSum_cauchyProduct_mul_pow (c d : ℕ → ℝ) (t : ℝ)
+    (hc : Summable (fun n : ℕ => c n * t ^ n))
+    (hd : Summable (fun n : ℕ => d n * t ^ n)) :
+    HasSum (fun n : ℕ => cauchyProductCoeff c d n * t ^ n)
+      ((∑' n : ℕ, c n * t ^ n) * (∑' n : ℕ, d n * t ^ n)) := by
+  simpa only [cauchyProductCoeff_mul_pow] using
+    hasSum_sum_range_mul_of_summable_norm hc.norm hd.norm
 
 end Real

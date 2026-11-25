@@ -15,7 +15,7 @@ namespace DFP.TwoLeg
 /- ReasLib/Optimization/DFP/TwoPhaseControls/GraphJet.lean: Polynomial graph paths from DFP-ReasBook-4-32-1. -/
 /-- The polynomial graph path with independently specified cubic and quartic
 coefficients in the shape and high-eigenvalue coordinates. -/
-def graphJetPath (P₃ H₃ P₄ H₄ ε : ℝ) : ℝ × ℝ × ℝ :=
+@[expose] def graphJetPath (P₃ H₃ P₄ H₄ ε : ℝ) : ℝ × ℝ × ℝ :=
   (ε, 2 + P₃ * ε ^ 3 + P₄ * ε ^ 4, 1 + H₃ * ε ^ 3 + H₄ * ε ^ 4)
 
 /-- The three coordinates of the polynomial graph path. -/
@@ -25,7 +25,7 @@ theorem graphJetPath_apply (P₃ H₃ P₄ H₄ ε : ℝ) :
   rfl
 
 /-- The polynomial approximation to the invariant slow graph through degree four. -/
-noncomputable def slowGraphJetPath (ε : ℝ) : ℝ × ℝ × ℝ :=
+@[expose] noncomputable def slowGraphJetPath (ε : ℝ) : ℝ × ℝ × ℝ :=
   graphJetPath (198 / 5) 8 (-9 / 5) 0 ε
 
 /-- The three coordinates of the polynomial slow-graph approximation. -/

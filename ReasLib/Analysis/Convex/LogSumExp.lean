@@ -1,0 +1,288 @@
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
+public import ReasLib.Data.Real.Positive
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Convex.GeometricMean
+
+namespace ReasLib.Analysis.Convex
+
+open scoped BigOperators
+
+variable {ι E : Type*}
+
+/-- At each point, the sum of a nonempty finite family of real exponentials is strictly positive. -/
+private lemma sum_exp_pos
+    {t : Finset ι} (ht : t.Nonempty) (f : ι → E → ℝ) (x : E) :
+    0 < ∑ i ∈ t, Real.exp (f i x) := by
+  -- Every summand is positive, so the whole finite sum is positive on a nonempty index set.
+  exact Finset.sum_pos (fun i _ ↦ Real.exp_pos (f i x)) ht
+
+/-- For positive bases, the logarithm of the product of two real powers is the sum of the
+logarithms of the bases weighted by their respective exponents. -/
+private lemma log_rpow_mul_rpow
+    {A B a b : ℝ} (hA : 0 < A) (hB : 0 < B) :
+    Real.log (A ^ a * B ^ b) = a * Real.log A + b * Real.log B := by
+  -- Positivity lets us expand the logarithm across the product and then across each power.
+  rw [Real.log_mul (Real.rpow_pos_of_pos hA a).ne' (Real.rpow_pos_of_pos hB b).ne',
+    Real.log_rpow hA, Real.log_rpow hB]
+
+variable [AddCommMonoid E] [Module ℝ E]
+
+/-- For a convex function on a common domain, exponentiating the two-point convexity
+inequality bounds the exponential by a weighted geometric mean. -/
+private lemma exp_convex_combination_le
+    {s : Set E} {g : E → ℝ} (hg : ConvexOn ℝ s g)
+    {x y : E} (hx : x ∈ s) (hy : y ∈ s)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    Real.exp (g (a • x + b • y)) ≤ (Real.exp (g x)) ^ a * (Real.exp (g y)) ^ b := by
+  -- Rewrite the convexity bound into the multiplicative exponential form used later in the sum.
+  have hconv : g (a • x + b • y) ≤ a * g x + b * g y := by
+    simpa [smul_eq_mul] using hg.2 hx hy ha hb hab
+  calc
+    Real.exp (g (a • x + b • y)) ≤ Real.exp (a * g x + b * g y) := Real.exp_le_exp.mpr hconv
+    _ = Real.exp (a * g x) * Real.exp (b * g y) := by rw [Real.exp_add]
+    _ = (Real.exp (g x)) ^ a * (Real.exp (g y)) ^ b := by
+      rw [mul_comm a (g x), mul_comm b (g y), Real.exp_mul, Real.exp_mul]
+
+/-- The log-sum-exp of a nonempty finite family of functions convex on `s` is convex on `s`. -/
+public theorem _root_.convexOn_log_sum_exp_of_convexOn
+    (s : Set E) {t : Finset ι} {f : ι → E → ℝ}
+    (ht : t.Nonempty) (hf : ∀ i ∈ t, ConvexOn ℝ s (f i)) :
+    ConvexOn ℝ s (fun x ↦ Real.log (∑ i ∈ t, Real.exp (f i x))) := by
+  refine ⟨?_, ?_⟩
+  · -- Any one family member already carries the common-domain convexity of `s`.
+    rcases ht with ⟨i, hi⟩
+    exact (hf i hi).1
+  · intro x hx y hy a b ha hb hab
+    -- Rewrite scalar multiplication on `ℝ` as ordinary multiplication before the final estimate.
+    simp only [smul_eq_mul]
+    by_cases ha0 : a = 0
+    · -- Endpoint `a = 0`: the convex combination collapses to `y`.
+      subst a
+      have hb1 : b = 1 := by simpa using hab
+      simp [hb1]
+    · by_cases hb0 : b = 0
+      · -- Endpoint `b = 0`: the convex combination collapses to `x`.
+        subst b
+        have ha1 : a = 1 := by simpa using hab
+        simp [ha1]
+      · have ha_pos : 0 < a := lt_of_le_of_ne ha (fun h ↦ ha0 h.symm)
+        have hb_pos : 0 < b := lt_of_le_of_ne hb (fun h ↦ hb0 h.symm)
+        have hsum_le_weighted :
+            ∑ i ∈ t, Real.exp (f i (a • x + b • y))
+              ≤ ∑ i ∈ t, (Real.exp (f i x)) ^ a * (Real.exp (f i y)) ^ b := by
+          -- Sum the pointwise convexity estimates after exponentiating each one.
+          refine Finset.sum_le_sum ?_
+          intro i hi
+          exact exp_convex_combination_le (hf i hi) hx hy ha hb hab
+        have hweighted :
+            ∑ i ∈ t, (Real.exp (f i x)) ^ a * (Real.exp (f i y)) ^ b
+              ≤ (∑ i ∈ t, Real.exp (f i x)) ^ a * (∑ i ∈ t, Real.exp (f i y)) ^ b := by
+          -- Apply the finite weighted geometric-mean inequality.
+          exact
+            Real.sum_rpow_mul_rpow_le t ha_pos hb_pos hab
+              (fun i ↦ Real.exp (f i x)) (fun i ↦ Real.exp (f i y))
+              (fun _ _ ↦ (Real.exp_pos _).le) (fun _ _ ↦ (Real.exp_pos _).le)
+        have hsum_pos_xy : 0 < ∑ i ∈ t, Real.exp (f i (a • x + b • y)) :=
+          sum_exp_pos ht f (a • x + b • y)
+        have hsum_pos_x : 0 < ∑ i ∈ t, Real.exp (f i x) := sum_exp_pos ht f x
+        have hsum_pos_y : 0 < ∑ i ∈ t, Real.exp (f i y) := sum_exp_pos ht f y
+        calc
+          Real.log (∑ i ∈ t, Real.exp (f i (a • x + b • y)))
+              ≤ Real.log ((∑ i ∈ t, Real.exp (f i x)) ^ a * (∑ i ∈ t, Real.exp (f i y)) ^ b) :=
+            Real.log_le_log hsum_pos_xy (hsum_le_weighted.trans hweighted)
+          _ = a * Real.log (∑ i ∈ t, Real.exp (f i x))
+                + b * Real.log (∑ i ∈ t, Real.exp (f i y)) :=
+            log_rpow_mul_rpow hsum_pos_x hsum_pos_y
+
+end ReasLib.Analysis.Convex
+
+@[expose] public section
+
+noncomputable section
+
+open scoped BigOperators
+
+universe v
+
+variable {ι : Type v} [Fintype ι]
+
+/-- The finite-family log-sum-exp function `x ↦ log (∑ i, exp (x i))` on
+`EuclideanSpace ℝ ι`. Taking `ι = Fin n` gives the `n`-variable formula. -/
+def logSumExp : EuclideanSpace ℝ ι → ℝ :=
+  fun x ↦ Real.log (∑ i : ι, Real.exp (x i))
+
+/-- Evaluating `logSumExp` at `x` gives `log (∑ i, exp (x i))`. -/
+@[simp] theorem logSumExp_apply (x : EuclideanSpace ℝ ι) :
+    logSumExp x = Real.log (∑ i : ι, Real.exp (x i)) :=
+  rfl
+
+/-- The log-sum-exp smoothing potential
+`η_μ(u) = μ log (∑ⱼ exp (uⱼ / μ))` on a finite score family for a positive smoothing parameter
+`μ`. -/
+def η (μ : PosReal) (u : EuclideanSpace ℝ ι) : ℝ :=
+  (μ : ℝ) * logSumExp (WithLp.toLp 2 (fun j : ι ↦ u j / (μ : ℝ)))
+
+/-- Evaluating `η μ` at `u` gives the defining log-sum-exp formula
+`μ log (∑ⱼ exp (uⱼ / μ))`. -/
+theorem eta_apply (μ : PosReal) (u : EuclideanSpace ℝ ι) :
+    η μ u = (μ : ℝ) * Real.log (∑ j : ι, Real.exp (u j / (μ : ℝ))) :=
+  rfl
+
+section
+
+variable {m : ℕ} [NeZero m]
+
+/-- The finite exponential denominator in `η μ x` is strictly
+positive. -/
+theorem eta_sum_exp_pos
+    (μ : PosReal) (x : EuclideanSpace ℝ (Fin m)) :
+    0 < ∑ j : Fin m, Real.exp (x j / (μ : ℝ)) := by
+  let j0 : Fin m := ⟨0, Nat.pos_of_neZero m⟩
+  -- A single strictly positive exponential term keeps the whole finite sum positive.
+  refine Finset.sum_pos' ?_ ?_
+  · intro j hj
+    exact Real.exp_nonneg (x j / (μ : ℝ))
+  · exact ⟨j0, Finset.mem_univ j0, Real.exp_pos (x j0 / (μ : ℝ))⟩
+
+/-- Uniformly shifting every coordinate by `c` adds exactly `c` to
+`η μ`. -/
+theorem eta_add_constant
+    (μ : PosReal) (x : EuclideanSpace ℝ (Fin m)) (c : ℝ) :
+    η μ (x + EuclideanSpace.const c) = c + η μ x := by
+  have hμ_ne : (μ : ℝ) ≠ 0 := ne_of_gt μ.property
+  have hsum_pos : 0 < ∑ j : Fin m, Real.exp (x j / (μ : ℝ)) :=
+    eta_sum_exp_pos μ x
+  have hshifted_sum :
+      ∑ j : Fin m, Real.exp ((x + EuclideanSpace.const c : EuclideanSpace ℝ (Fin m)) j / (μ : ℝ)) =
+        Real.exp (c / (μ : ℝ)) * ∑ j : Fin m, Real.exp (x j / (μ : ℝ)) := by
+    -- Rewrite each shifted coordinate as `x j + c`, then factor the common exponential term.
+    calc
+      ∑ j : Fin m, Real.exp ((x + EuclideanSpace.const c : EuclideanSpace ℝ (Fin m)) j / (μ : ℝ))
+          = ∑ j : Fin m, Real.exp (c / (μ : ℝ)) * Real.exp (x j / (μ : ℝ)) := by
+              refine Finset.sum_congr rfl ?_
+              intro j hj
+              rw [PiLp.add_apply, EuclideanSpace.const_apply, add_div, Real.exp_add, mul_comm]
+      _ = Real.exp (c / (μ : ℝ)) * ∑ j : Fin m, Real.exp (x j / (μ : ℝ)) := by
+            rw [Finset.mul_sum]
+  have hexp_ne : Real.exp (c / (μ : ℝ)) ≠ 0 := (Real.exp_pos _).ne'
+  have hmul : (μ : ℝ) * (c / (μ : ℝ)) = c := by
+    rw [← mul_div_assoc, mul_div_cancel_left₀ _ hμ_ne]
+  -- Pull the multiplicative exponential factor out of `log`, then simplify `μ * (c / μ)`.
+  calc
+    η μ (x + EuclideanSpace.const c)
+        = (μ : ℝ) *
+            Real.log
+              (Real.exp (c / (μ : ℝ)) *
+                ∑ j : Fin m, Real.exp (x j / (μ : ℝ))) := by
+            rw [eta_apply, hshifted_sum]
+    _ = (μ : ℝ) *
+          (Real.log (Real.exp (c / (μ : ℝ))) +
+            Real.log (∑ j : Fin m, Real.exp (x j / (μ : ℝ)))) := by
+          rw [Real.log_mul hexp_ne hsum_pos.ne']
+    _ = (μ : ℝ) * (c / (μ : ℝ) + Real.log (∑ j : Fin m, Real.exp (x j / (μ : ℝ)))) := by
+          rw [Real.log_exp]
+    _ = (μ : ℝ) * (c / (μ : ℝ)) +
+          (μ : ℝ) * Real.log (∑ j : Fin m, Real.exp (x j / (μ : ℝ))) := by
+          ring
+    _ = c + (μ : ℝ) * Real.log (∑ j : Fin m, Real.exp (x j / (μ : ℝ))) := by
+          rw [hmul]
+    _ = c + η μ x := by
+          rw [eta_apply]
+
+/-- If `v` is obtained from `u` by subtracting the maximal coordinate
+`coordinateMaximum u` from every component, then the log-sum-exp potential satisfies
+`η(u) = coordinateMaximum u + η(v)`. -/
+-- Proof sketch: factor `exp (coordinateMaximum u / μ)` out of the finite sum
+-- `∑ⱼ exp (uⱼ / μ)`, rewrite the remaining summand using
+-- `centeredByCoordinateMaximum_apply`, and then apply `Real.log_mul` to pull out the additive
+-- term `coordinateMaximum u`.
+theorem eta_eq_coordinateMaximum_add_eta_centered
+    (μ : PosReal) (u : EuclideanSpace ℝ (Fin m)) :
+    η μ u = coordinateMaximum u + η μ (centeredByCoordinateMaximum u) := by
+  -- Rewrite `u` as its centered part plus the uniform maximum shift.
+  calc
+    η μ u =
+        η μ (centeredByCoordinateMaximum u + EuclideanSpace.const (coordinateMaximum u)) := by
+      rw [centeredByCoordinateMaximum_add_coordinateMaximum u]
+    _ = coordinateMaximum u + η μ (centeredByCoordinateMaximum u) := by
+      simpa using
+        eta_add_constant μ (centeredByCoordinateMaximum u) (coordinateMaximum u)
+
+/-- After subtracting the maximal coordinate from a nonempty family of `m` real scores, the
+log-sum-exp potential with positive parameter `μ` lies between zero and `μ log m`. -/
+lemma eta_centeredByCoordinateMaximum_bounds
+    (μ : PosReal) (u : EuclideanSpace ℝ (Fin m)) :
+    0 ≤ η μ (centeredByCoordinateMaximum u) ∧
+      η μ (centeredByCoordinateMaximum u) ≤ (μ : ℝ) * Real.log (m : ℝ) := by
+  obtain ⟨jmax, -, hjmax⟩ :=
+    Finset.exists_mem_eq_sup' Finset.univ_nonempty (fun j : Fin m ↦ u j)
+  have hmu_nonneg : 0 ≤ (μ : ℝ) := le_of_lt μ.property
+  have hzero : centeredByCoordinateMaximum u jmax = 0 := by
+    -- At a maximizing coordinate, centering subtracts the coordinate from itself.
+    rw [centeredByCoordinateMaximum_apply, coordinateMaximum_def, hjmax]
+    simp
+  have hcentered_nonpos (j : Fin m) : centeredByCoordinateMaximum u j ≤ 0 := by
+    -- Every centered coordinate is the original coordinate minus an upper bound for that
+    -- coordinate.
+    rw [centeredByCoordinateMaximum_apply]
+    exact sub_nonpos.mpr <|
+      by simpa [coordinateMaximum_def] using
+        (Finset.le_sup' (f := fun k : Fin m ↦ u k) (Finset.mem_univ j))
+  have hsum_ge_one :
+      1 ≤ ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) := by
+    have hsingle :
+        Real.exp (centeredByCoordinateMaximum u jmax / (μ : ℝ)) ≤
+          ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) := by
+      -- The maximizing coordinate contributes one full `exp 0 = 1` term to the sum.
+      simpa using
+        (Finset.single_le_sum
+          (f := fun j : Fin m ↦ Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)))
+          (fun j _ ↦ Real.exp_nonneg _)
+          (Finset.mem_univ jmax))
+    calc
+      1 = Real.exp (centeredByCoordinateMaximum u jmax / (μ : ℝ)) := by
+        rw [hzero]
+        simp
+      _ ≤ ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) := hsingle
+  have hsum_le_card :
+      ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) ≤ (m : ℝ) := by
+    -- Each centered exponent is at most `exp 0 = 1`, so the whole sum is bounded by the number
+    -- of coordinates.
+    calc
+      ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) ≤
+          ∑ j : Fin m, (1 : ℝ) := by
+        exact Finset.sum_le_sum fun j _ ↦ by
+          have hdiv_nonpos :
+              centeredByCoordinateMaximum u j / (μ : ℝ) ≤ 0 := by
+            rw [div_eq_mul_inv]
+            exact mul_nonpos_of_nonpos_of_nonneg (hcentered_nonpos j)
+              (inv_nonneg.mpr hmu_nonneg)
+          have hexp_le :
+              Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) ≤ Real.exp 0 := by
+            exact Real.exp_le_exp.mpr hdiv_nonpos
+          simpa using hexp_le
+      _ = (m : ℝ) := by simp
+  have hlower : 0 ≤ η μ (centeredByCoordinateMaximum u) := by
+    -- A sum at least `1` has nonnegative logarithm, and `μ` is positive.
+    rw [eta_apply]
+    exact mul_nonneg hmu_nonneg (Real.log_nonneg hsum_ge_one)
+  have hupper : η μ (centeredByCoordinateMaximum u) ≤ (μ : ℝ) * Real.log (m : ℝ) := by
+    -- Monotonicity of `log` transfers the cardinality bound to the centered remainder.
+    rw [eta_apply]
+    have hsum_pos :
+        0 < ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) :=
+      eta_sum_exp_pos μ (centeredByCoordinateMaximum u)
+    have hlog_le :
+        Real.log (∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ))) ≤
+          Real.log (m : ℝ) := by
+      exact Real.log_le_log hsum_pos hsum_le_card
+    exact mul_le_mul_of_nonneg_left hlog_le hmu_nonneg
+  exact ⟨hlower, hupper⟩
+
+end

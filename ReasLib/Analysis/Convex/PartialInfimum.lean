@@ -3,12 +3,15 @@ module
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import ReasLib.Analysis.Convex.FiberInfimum
+public import ReasLib.Analysis.Convex.FiniteEpigraph
+import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-universe u v
+universe u v w
 
 section
 
@@ -125,5 +128,436 @@ theorem partial_iInf_is_convex_function
     {f : E × V → EReal} (hf : is_convex_function f) :
     is_convex_function (fun x ↦ ⨅ y : V, f (x, y)) := by
   simpa using! partial_infimum_is_convex_function hf
+
+end
+
+noncomputable section
+
+variable {X : Type u} {Y : Type v}
+
+/-- The constrained partial infimum of `φ` over the fiber of `Q` above `x`, recorded in `EReal`
+so that unbounded-below fibers are represented faithfully by `⊥`. -/
+def partialInfProjection (Q : Set (X × Y)) (φ : X × Y → EReal) : X → EReal :=
+  fun x ↦ sInf (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x})
+
+/-- Evaluating the constrained partial infimum gives the infimum of the `φ`-values attained on
+the feasible fiber above `x`. -/
+@[simp] theorem partialInfProjection_eq_sInf
+    {Q : Set (X × Y)} {φ : X × Y → EReal} {x : X} :
+    partialInfProjection Q φ x =
+      sInf (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}) :=
+  rfl
+
+/-- The constrained partial infimum is the infimum on the fiber of the first-coordinate
+map from the feasible subtype. -/
+theorem partialInfProjection_eq_fiberInfimum
+    (Q : Set (X × Y)) (φ : X × Y → EReal) (x : X) :
+    partialInfProjection Q φ x =
+      fiberInfimum (fun z : Q ↦ z.val.1) (fun z : Q ↦ φ z.val) x := by
+  rw [partialInfProjection_eq_sInf, fiberInfimum_apply]
+  congr 1
+  ext r
+  constructor
+  · rintro ⟨z, ⟨hzQ, hzx⟩, rfl⟩
+    exact ⟨⟨z, hzQ⟩, hzx, rfl⟩
+  · rintro ⟨⟨z, hzQ⟩, hzx, rfl⟩
+    exact ⟨z, ⟨hzQ, hzx⟩, rfl⟩
+
+/-- The unconstrained partial infimum of `F` at `x` is bounded above by every slice value
+`F (x, y)`. -/
+lemma partialInfProjection_univ_le_apply
+    (F : X × Y → EReal) (x : X) (y : Y) :
+    partialInfProjection Set.univ F x ≤ F (x, y) := by
+  rw [partialInfProjection_eq_sInf]
+  exact sInf_le (Set.mem_image_of_mem F ⟨Set.mem_univ _, rfl⟩)
+
+/-- If the unconstrained partial infimum at `x` is finite, any slice value `F (x, y)`
+bounded above by a real number is finite. -/
+lemma mem_finite_slice_of_partialInfProjection_le
+    {F : X × Y → EReal} {x : X} {y : Y} {r : ℝ}
+    (hx : x ∈ {z | partialInfProjection Set.univ F z ≠ ⊤ ∧
+      partialInfProjection Set.univ F z ≠ ⊥})
+    (hxy : F (x, y) ≤ (r : EReal)) :
+    x ∈ {z | F (z, y) ≠ ⊤ ∧ F (z, y) ≠ ⊥} := by
+  refine ⟨ne_of_lt (hxy.trans_lt (EReal.coe_lt_top r)), ?_⟩
+  intro hbot
+  have hproj_le_bot : partialInfProjection Set.univ F x ≤ (⊥ : EReal) := by
+    simpa only [hbot] using partialInfProjection_univ_le_apply F x y
+  exact hx.2 (le_antisymm hproj_le_bot bot_le)
+
+/-- The sublevel set of an unconstrained partial infimum at a real level is the intersection,
+over positive extended-real tolerances, of the unions of the corresponding relaxed slice
+sublevel sets. This includes fibers whose infimum is `⊥`. -/
+theorem partialInfProjection_univ_sublevel_eq
+    (F : X × Y → EReal) (level : ℝ) :
+    {x | partialInfProjection Set.univ F x ≤ (level : EReal)} =
+      ⋂ (ε : EReal) (_ : 0 < ε), ⋃ y : Y, {x | F (x, y) ≤ (level : EReal) + ε} := by
+  ext x
+  simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion]
+  constructor
+  · intro hx ε hε
+    have hlt : partialInfProjection Set.univ F x < (level : EReal) + ε := by
+      apply lt_of_le_of_lt hx
+      by_cases hε_top : ε = ⊤
+      · rw [hε_top, EReal.coe_add_top]
+        exact EReal.coe_lt_top level
+      · have hε_bot : ε ≠ ⊥ := ne_of_gt (bot_le.trans_lt hε)
+        lift ε to ℝ using ⟨hε_top, hε_bot⟩
+        change ((0 : ℝ) : EReal) < (ε : EReal) at hε
+        rw [← EReal.coe_add]
+        exact EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right level (EReal.coe_lt_coe_iff.mp hε))
+    rw [partialInfProjection_eq_sInf] at hlt
+    obtain ⟨_, ⟨⟨x', y⟩, ⟨_, hx'⟩, rfl⟩, hy⟩ := sInf_lt_iff.mp hlt
+    cases hx'
+    exact ⟨y, hy.le⟩
+  · intro happrox
+    apply ereal_le_coe_of_forall_pos_add
+    intro ε hε
+    have hε' : (0 : EReal) < (ε : EReal) := EReal.coe_lt_coe_iff.mpr hε
+    obtain ⟨y, hy⟩ := happrox (ε : EReal) hε'
+    rw [EReal.coe_add]
+    exact (partialInfProjection_univ_le_apply F x y).trans hy
+
+/-- An unconstrained partial infimum at `x` is at most a real level if and only if each
+positive extended-real tolerance admits a slice value at most that level plus the tolerance. -/
+theorem partialInfProjection_univ_le_iff
+    (F : X × Y → EReal) (x : X) (level : ℝ) :
+    partialInfProjection Set.univ F x ≤ (level : EReal) ↔
+      ∀ ε : EReal, 0 < ε → ∃ y : Y, F (x, y) ≤ (level : EReal) + ε := by
+  simpa only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion] using
+    iff_of_eq (congrArg (fun s : Set X ↦ x ∈ s) (partialInfProjection_univ_sublevel_eq F level))
+
+/-- On the finite-value domain of the unconstrained partial infimum, membership in a real
+sublevel set is equivalent to having a finite slice value in every relaxed sublevel set.
+The tolerance ranges over all positive extended-real values. -/
+theorem partialInfProjection_univ_finiteSublevel_eq
+    (F : X × Y → EReal) (level : ℝ) :
+    {x | x ∈ {z | partialInfProjection Set.univ F z ≠ ⊤ ∧
+        partialInfProjection Set.univ F z ≠ ⊥} ∧
+      partialInfProjection Set.univ F x ≤ (level : EReal)} =
+      {z | partialInfProjection Set.univ F z ≠ ⊤ ∧ partialInfProjection Set.univ F z ≠ ⊥} ∩
+        ⋂ (ε : EReal) (_ : 0 < ε), ⋃ y : Y,
+          {x | x ∈ {z | F (z, y) ≠ ⊤ ∧ F (z, y) ≠ ⊥} ∧ F (x, y) ≤ (level : EReal) + ε} := by
+  ext x
+  simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_iUnion, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨hxdom, hlevel⟩
+    refine ⟨hxdom, ?_⟩
+    have happrox := (partialInfProjection_univ_le_iff F x level).mp hlevel
+    intro ε hε
+    by_cases hε_top : ε = ⊤
+    · -- A fixed positive real tolerance gives a finite witness for the top tolerance.
+      have hone : (0 : EReal) < ((1 : ℝ) : EReal) :=
+        EReal.coe_lt_coe_iff.mpr zero_lt_one
+      obtain ⟨y, hy⟩ := happrox ((1 : ℝ) : EReal) hone
+      refine ⟨y, mem_finite_slice_of_partialInfProjection_le (r := level + 1) hxdom ?_, ?_⟩
+      · rwa [EReal.coe_add]
+      · rw [hε_top, EReal.coe_add_top]
+        exact le_top
+    · have hε_bot : ε ≠ ⊥ := ne_of_gt (bot_le.trans_lt hε)
+      lift ε to ℝ using ⟨hε_top, hε_bot⟩
+      obtain ⟨y, hy⟩ := happrox (ε : EReal) hε
+      refine ⟨y, mem_finite_slice_of_partialInfProjection_le (r := level + ε) hxdom ?_, hy⟩
+      rwa [EReal.coe_add]
+  · rintro ⟨hxdom, happrox⟩
+    refine ⟨hxdom, (partialInfProjection_univ_le_iff F x level).mpr ?_⟩
+    intro ε hε
+    obtain ⟨y, _, hy⟩ := happrox ε hε
+    exact ⟨y, hy⟩
+
+/-- A finite constrained partial infimum comes from a nonempty fiber
+whose real values are bounded below. -/
+lemma fiber_value_set_nonempty_bddBelow_of_mem_dom
+    {Q : Set (X × Y)} {φ : X × Y → ℝ} {x : X}
+    (hx : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥}) :
+    (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}).Nonempty ∧
+      BddBelow (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}) := by
+  let S : Set ℝ := φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}
+  constructor
+  · -- An empty fiber would force the infimum to be `⊤`, contradicting finiteness.
+    by_contra hS_nonempty
+    have hS_empty : S = ∅ := Set.not_nonempty_iff_eq_empty.mp hS_nonempty
+    have htop : partialInfProjection Q (Real.toEReal ∘ φ) x = ⊤ := by
+      rw [partialInfProjection_eq_sInf]
+      simp [S, hS_empty, ← Set.image_image]
+    exact hx.1 htop
+  · -- If the real fiber values were not bounded below, the extended-real infimum would be `⊥`.
+    by_contra hS_bddBelow
+    have hbot : partialInfProjection Q (Real.toEReal ∘ φ) x = ⊥ := by
+      rw [partialInfProjection_eq_sInf]
+      calc
+        sInf ((Real.toEReal ∘ φ) '' {z : X × Y | z ∈ Q ∧ z.1 = x}) =
+            sInf (Real.toEReal '' S) :=
+          congrArg sInf (Set.image_image Real.toEReal φ {z | z ∈ Q ∧ z.1 = x}).symm
+        _ = ⊥ := EReal.sInf_image_coe_eq_bot_of_not_bddBelow hS_bddBelow
+    exact hx.2 hbot
+
+/-- At a point where the constrained partial infimum is finite, its canonical real part agrees
+with the infimum of the real fiber values. -/
+theorem extendedRealRealPart_partialInfProjection_eq_sInf
+    {Q : Set (X × Y)} {φ : X × Y → ℝ} {x : X}
+    (hx : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥}) :
+    extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) x =
+      sInf (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}) := by
+  let S : Set ℝ := φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}
+  obtain ⟨hS_nonempty, hS_bddBelow⟩ :=
+    fiber_value_set_nonempty_bddBelow_of_mem_dom hx
+  -- Transport the real infimum across the order embedding `ℝ ↪ EReal`.
+  have hS_glb : IsGLB S (sInf S) := Real.isGLB_sInf hS_nonempty hS_bddBelow
+  have hS_glb' : IsGLB (Real.toEReal '' S) ((sInf S : ℝ) : EReal) := by
+    refine ⟨?_, ?_⟩
+    · rintro z ⟨y, hy, rfl⟩
+      exact_mod_cast hS_glb.1 hy
+    · intro z hz
+      by_cases hz_bot : z = ⊥
+      · simp [hz_bot]
+      · have hz_top : z ≠ ⊤ := by
+          rcases hS_nonempty with ⟨y, hy⟩
+          have hz_le : z ≤ (y : EReal) := hz ⟨y, hy, rfl⟩
+          intro hz_eq_top
+          rw [hz_eq_top] at hz_le
+          simp at hz_le
+        lift z to ℝ using ⟨hz_top, hz_bot⟩ with z_real
+        have hz_real : ∀ y ∈ S, z_real ≤ y := by
+          intro y hy
+          exact_mod_cast (hz ⟨y, hy, rfl⟩)
+        exact_mod_cast hS_glb.2 hz_real
+  have hψ :
+      partialInfProjection Q (Real.toEReal ∘ φ) x = ((sInf S : ℝ) : EReal) := by
+    rw [partialInfProjection_eq_sInf]
+    calc
+      sInf ((Real.toEReal ∘ φ) '' {z : X × Y | z ∈ Q ∧ z.1 = x}) =
+          sInf (Real.toEReal '' S) := by
+            simp [S, ← Set.image_image]
+      _ = ((sInf S : ℝ) : EReal) := by
+            exact hS_glb'.csInf_eq (hS_nonempty.image Real.toEReal)
+  -- Read the `EReal` identity back through the real-part coercion identity.
+  apply EReal.coe_injective
+  calc
+    (((extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) x : ℝ) : EReal)) =
+        partialInfProjection Q (Real.toEReal ∘ φ) x :=
+      coe_extendedRealRealPart hx
+    _ = ((sInf S : ℝ) : EReal) := hψ
+    _ = (((sInf (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}) : ℝ) : ℝ) : EReal) := by
+      simp [S]
+
+private theorem pairFiber_image_eq_secondFiber_image
+    {α : Type w} (Q : Set (X × Y)) (φ : X × Y → α) (x : X) :
+    φ '' {z : X × Y | z ∈ Q ∧ z.1 = x} =
+      (fun y : Y ↦ φ (x, y)) '' {y | (x, y) ∈ Q} := by
+  ext r
+  constructor
+  · rintro ⟨⟨x', y⟩, hz, rfl⟩
+    rcases hz with ⟨hxy, rfl⟩
+    exact ⟨y, hxy, rfl⟩
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨(x, y), ⟨hy, rfl⟩, rfl⟩
+
+/-- If the constrained partial infimum of the real objective `φ` is finite at `x`, its real
+part equals the real infimum of `φ (x, y)` over the feasible second-coordinate slice
+`{y | (x, y) ∈ Q}`. -/
+theorem partialInfProjection_realPart_eq_sInf_slice
+    {Q : Set (X × Y)} {φ : X × Y → ℝ} {x : X}
+    (hx : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥}) :
+    extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) x =
+      sInf ((fun y : Y ↦ φ (x, y)) '' {y | (x, y) ∈ Q}) := by
+  rw [extendedRealRealPart_partialInfProjection_eq_sInf hx]
+  rw [pairFiber_image_eq_secondFiber_image Q φ x]
+
+/-- Every finite fiber infimum admits a feasible point whose value is
+strictly below the fiberwise infimum plus `ε`, for every positive `ε`. -/
+lemma exists_fiber_value_lt_sInf_add
+    {Q : Set (X × Y)} {φ : X × Y → ℝ} {x : X} {ε : ℝ}
+    (hx : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥}) (hε : 0 < ε) :
+    ∃ z : X × Y, z ∈ Q ∧ z.1 = x ∧
+      φ z < sInf (φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}) + ε := by
+  let S : Set ℝ := φ '' {z : X × Y | z ∈ Q ∧ z.1 = x}
+  obtain ⟨hS_nonempty, -⟩ :=
+    fiber_value_set_nonempty_bddBelow_of_mem_dom hx
+  -- Choose a fiber value strictly below the infimum plus `ε`.
+  obtain ⟨r, hrS, hrlt⟩ := exists_lt_of_csInf_lt hS_nonempty (lt_add_of_pos_right (sInf S) hε)
+  rcases hrS with ⟨z, hz, rfl⟩
+  exact ⟨z, hz.1, hz.2, by simpa [S] using hrlt⟩
+
+section RealConvex
+
+variable [AddCommMonoid X] [Module ℝ X]
+variable [AddCommMonoid Y] [Module ℝ Y]
+
+/-- The real part of the constrained partial infimum satisfies the Jensen inequality when the
+infimum is finite at both endpoints and their convex combination. -/
+private lemma partialInfProjection_jensen_of_mem_dom
+    {Q : Set (X × Y)} {φ : X × Y → ℝ}
+    (hQ : Convex ℝ Q) (hφ : ConvexOn ℝ Q φ)
+    {x y : X} {a b : ℝ}
+    (hx : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥})
+    (hy : y ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥})
+    (hz : a • x + b • y ∈ {z | partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊤ ∧
+      partialInfProjection Q (Real.toEReal ∘ φ) z ≠ ⊥})
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) (a • x + b • y) ≤
+      a * extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) x +
+        b * extendedRealRealPart (partialInfProjection Q (Real.toEReal ∘ φ)) y := by
+  let ψ : X → EReal := partialInfProjection Q (Real.toEReal ∘ φ)
+  let z : X := a • x + b • y
+  -- Work with an arbitrary `ε > 0`, build approximate minimizers at the endpoints, and then
+  -- remove `ε` at the end.
+  refine le_of_forall_pos_le_add ?_
+  intro ε hε
+  obtain ⟨zx, hzxQ, hzx1, hzxlt⟩ :=
+    exists_fiber_value_lt_sInf_add hx hε
+  obtain ⟨zy, hzyQ, hzy1, hzylt⟩ :=
+    exists_fiber_value_lt_sInf_add hy hε
+  let mz : X × Y := a • zx + b • zy
+  have hmQ : mz ∈ Q := by
+    dsimp [mz]
+    exact hQ hzxQ hzyQ ha hb hab
+  have hm1 : mz.1 = z := by
+    dsimp [mz, z]
+    simp [hzx1, hzy1]
+  have hψ_le : ψ z ≤ (φ mz : EReal) := by
+    -- The convex combination of the two near minimizers is a feasible candidate above `z`.
+    dsimp [ψ, z, mz]
+    exact sInf_le ⟨a • zx + b • zy, ⟨hmQ, hm1⟩, rfl⟩
+  have hφ_le : φ mz ≤ a * φ zx + b * φ zy := by
+    -- Convexity of `φ` gives the key Jensen step on the product space.
+    dsimp [mz]
+    simpa [smul_eq_mul] using hφ.2 hzxQ hzyQ ha hb hab
+  have hx_mul :
+      a * φ zx ≤ a * (sInf (φ '' {w : X × Y | w ∈ Q ∧ w.1 = x}) + ε) := by
+    exact mul_le_mul_of_nonneg_left hzxlt.le ha
+  have hy_mul :
+      b * φ zy ≤ b * (sInf (φ '' {w : X × Y | w ∈ Q ∧ w.1 = y}) + ε) := by
+    exact mul_le_mul_of_nonneg_left hzylt.le hb
+  have hmid_le :
+      ψ z ≤
+        ((a * extendedRealRealPart ψ x + b * extendedRealRealPart ψ y + ε : ℝ) : EReal) := by
+    calc
+      ψ z ≤ (φ mz : EReal) := hψ_le
+      _ ≤ ((a * φ zx + b * φ zy : ℝ) : EReal) := by
+            exact_mod_cast hφ_le
+      _ ≤ ((a * (sInf (φ '' {w : X × Y | w ∈ Q ∧ w.1 = x}) + ε) +
+            b * (sInf (φ '' {w : X × Y | w ∈ Q ∧ w.1 = y}) + ε) : ℝ) : EReal) := by
+            exact_mod_cast (add_le_add hx_mul hy_mul)
+      _ = ((a * extendedRealRealPart ψ x + b * extendedRealRealPart ψ y + ε : ℝ) : EReal) := by
+            rw [extendedRealRealPart_partialInfProjection_eq_sInf hx,
+              extendedRealRealPart_partialInfProjection_eq_sInf hy]
+            congr 1
+            ring_nf
+            nlinarith [hab]
+  -- Translate the `EReal` estimate back to the finite real part at the midpoint.
+  simpa [ψ, z] using (extendedRealRealPart_le_iff hz).2 hmid_le
+
+omit [AddCommMonoid X] [Module ℝ X] [AddCommMonoid Y] [Module ℝ Y] in
+/-- A finite constrained partial infimum must come from a nonempty
+feasible fiber. -/
+lemma exists_feasible_of_mem_dom_partialInfProjection
+    {Q : Set (X × Y)} {φ : X × Y → EReal} {x : X}
+    (hx : x ∈ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥}) :
+    ∃ y : Y, (x, y) ∈ Q := by
+  -- An empty feasible fiber would make the constrained infimum equal to `⊤`.
+  by_contra hfeasible
+  have hfiber_empty : {z : X × Y | z ∈ Q ∧ z.1 = x} = ∅ := by
+    ext z
+    rcases z with ⟨zx, zy⟩
+    constructor
+    · intro hz
+      have hzQ : (x, zy) ∈ Q := by
+        rw [← hz.2]
+        exact hz.1
+      exact False.elim <| hfeasible ⟨zy, hzQ⟩
+    · intro hz
+      simp at hz
+  have htop : partialInfProjection Q φ x = ⊤ := by
+    rw [partialInfProjection_eq_sInf]
+    simp [hfiber_empty]
+  exact hx.1 htop
+
+omit [AddCommMonoid X] [Module ℝ X] [AddCommMonoid Y] [Module ℝ Y] in
+/-- If the objective is finite on `Q`, coercing its real part back to `EReal` leaves the constrained
+partial infimum unchanged. -/
+lemma partialInfProjection_eq_toEReal_extendedRealRealPart
+    {Q : Set (X × Y)} {φ : X × Y → EReal}
+    (hQdom : Q ⊆ {z | φ z ≠ ⊤ ∧ φ z ≠ ⊥}) :
+    partialInfProjection Q φ =
+      partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) := by
+  -- The objective is finite at every feasible point, so the fiber image sets agree.
+  funext x
+  rw [partialInfProjection_eq_sInf, partialInfProjection_eq_sInf]
+  congr 1
+  ext a
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    refine ⟨z, hz, ?_⟩
+    simpa using (coe_extendedRealRealPart (f := φ) (x := z) (hQdom hz.1))
+  · rintro ⟨z, hz, rfl⟩
+    refine ⟨z, hz, ?_⟩
+    simpa using (coe_extendedRealRealPart (f := φ) (x := z) (hQdom hz.1)).symm
+
+/-- For convex `Q`, if every feasible fiber has finite infimum, then the finite-value domain of
+the constrained partial infimum is convex. -/
+lemma convex_dom_partialInfProjection
+    {Q : Set (X × Y)} {φ : X × Y → EReal}
+    (hQ : Convex ℝ Q)
+    (hfinite :
+      ∀ ⦃x : X⦄, (∃ y : Y, (x, y) ∈ Q) →
+        x ∈ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥}) :
+    Convex ℝ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥} := by
+  -- Domain membership gives feasible endpoint fibers, and convexity of `Q` propagates them.
+  intro x hx y hy a b ha hb hab
+  rcases exists_feasible_of_mem_dom_partialInfProjection (Q := Q) (φ := φ) hx with ⟨yx, hyx⟩
+  rcases exists_feasible_of_mem_dom_partialInfProjection (Q := Q) (φ := φ) hy with ⟨yy, hyy⟩
+  apply hfinite
+  refine ⟨a • yx + b • yy, ?_⟩
+  simpa using hQ hyx hyy ha hb hab
+
+/-- The real part of the constrained partial infimum is convex on its finite-value domain if
+`Q` is convex, the objective's real part is convex on its finite-value domain, the objective
+is finite on `Q`, and every feasible fiber has finite infimum. -/
+theorem partialInfProjection_convexOn
+    {Q : Set (X × Y)} {φ : X × Y → EReal}
+    (hQ : Convex ℝ Q)
+    (hφ : ConvexOn ℝ {z | φ z ≠ ⊤ ∧ φ z ≠ ⊥} (extendedRealRealPart φ))
+    (hQdom : Q ⊆ {z | φ z ≠ ⊤ ∧ φ z ≠ ⊥})
+    (hfinite :
+      ∀ ⦃x : X⦄, (∃ y : Y, (x, y) ∈ Q) →
+        x ∈ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥}) :
+    ConvexOn ℝ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥}
+      (extendedRealRealPart (partialInfProjection Q φ)) := by
+  have hproj_eq :
+      partialInfProjection Q φ =
+        partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) :=
+    partialInfProjection_eq_toEReal_extendedRealRealPart (Q := Q) (φ := φ) hQdom
+  have hdom_conv : Convex ℝ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥} :=
+    convex_dom_partialInfProjection (Q := Q) (φ := φ) hQ hfinite
+  have hφQ : ConvexOn ℝ Q (extendedRealRealPart φ) := hφ.subset hQdom hQ
+  refine ⟨hdom_conv, ?_⟩
+  intro x hx y hy a b ha hb hab
+  -- The convexity of the finite-value domain supplies the midpoint finiteness needed for Jensen.
+  have hz :
+      a • x + b • y ∈ {z | partialInfProjection Q φ z ≠ ⊤ ∧ partialInfProjection Q φ z ≠ ⊥} :=
+    hdom_conv hx hy ha hb hab
+  have hx' : x ∈ {z | partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊤ ∧
+        partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊥} := by
+    simpa only [hproj_eq] using hx
+  have hy' : y ∈ {z | partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊤ ∧
+        partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊥} := by
+    simpa only [hproj_eq] using hy
+  have hz' :
+      a • x + b • y ∈ {z | partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊤ ∧
+        partialInfProjection Q (Real.toEReal ∘ extendedRealRealPart φ) z ≠ ⊥} := by
+    simpa only [hproj_eq] using hz
+  -- Normalize to the finite real-part model on `Q` and reuse the existing real-valued Jensen step.
+  simpa only [hproj_eq, smul_eq_mul] using
+    (partialInfProjection_jensen_of_mem_dom
+      (Q := Q) (φ := extendedRealRealPart φ) hQ hφQ hx' hy' hz' ha hb hab)
+
+end RealConvex
 
 end

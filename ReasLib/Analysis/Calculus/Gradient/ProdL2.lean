@@ -69,3 +69,100 @@ theorem lipschitzWith_gradient_snd_slice (h : Differentiable ℝ H) (hl : Lipsch
   exact (WithLp.norm_snd_le E (gradient H z - gradient H z')).trans (hl z z')
 
 end WithLp
+
+section
+
+open scoped Gradient
+
+universe v w
+
+variable {E₂ : Type v} {E₃ : Type w}
+  [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [CompleteSpace E₂]
+  [NormedAddCommGroup E₃] [InnerProductSpace ℝ E₃] [CompleteSpace E₃]
+
+namespace ReasLib
+
+/-- The Fréchet derivative of a pointwise differentiable real-valued function on a product
+of real Hilbert spaces is the sum of the two slice-gradient pairings. -/
+theorem fderiv_prod_eq_sum_inner_sliceGradient
+    {Φ : E₂ × E₃ → ℝ} {y u : E₂} {z v : E₃}
+    (hΦ : DifferentiableAt ℝ Φ (y, z)) :
+    fderiv ℝ Φ (y, z) (u, v) =
+      inner ℝ (∇ (fun y' : E₂ ↦ Φ (y', z)) y) u +
+        inner ℝ (∇ (fun z' : E₃ ↦ Φ (y, z')) z) v := by
+  have hleft :
+      HasFDerivAt (fun y' : E₂ ↦ Φ (y', z))
+        ((fderiv ℝ Φ (y, z)).comp (ContinuousLinearMap.inl ℝ E₂ E₃)) y := by
+    exact hΦ.hasFDerivAt.comp y (hasFDerivAt_prodMk_left y z)
+  have hright :
+      HasFDerivAt (fun z' : E₃ ↦ Φ (y, z'))
+        ((fderiv ℝ Φ (y, z)).comp (ContinuousLinearMap.inr ℝ E₂ E₃)) z := by
+    exact hΦ.hasFDerivAt.comp z (hasFDerivAt_prodMk_right y z)
+  have hsplit : ((u, v) : E₂ × E₃) = (u, (0 : E₃)) + ((0 : E₂), v) := by
+    ext <;> simp
+  have hleft_apply :
+      fderiv ℝ (fun y' : E₂ ↦ Φ (y', z)) y u =
+        fderiv ℝ Φ (y, z) (u, (0 : E₃)) := by
+    rw [hleft.fderiv]
+    simp
+  have hright_apply :
+      fderiv ℝ (fun z' : E₃ ↦ Φ (y, z')) z v =
+        fderiv ℝ Φ (y, z) ((0 : E₂), v) := by
+    rw [hright.fderiv]
+    simp
+  calc
+    fderiv ℝ Φ (y, z) (u, v)
+        = fderiv ℝ Φ (y, z) (u, (0 : E₃)) + fderiv ℝ Φ (y, z) ((0 : E₂), v) := by
+            rw [hsplit, map_add]
+    _ = fderiv ℝ (fun y' : E₂ ↦ Φ (y', z)) y u +
+          fderiv ℝ (fun z' : E₃ ↦ Φ (y, z')) z v := by
+            rw [← hleft_apply, ← hright_apply]
+    _ = inner ℝ (∇ (fun y' : E₂ ↦ Φ (y', z)) y) u +
+          inner ℝ (∇ (fun z' : E₃ ↦ Φ (y, z')) z) v := by
+            rw [← inner_gradient_left (f := fun y' : E₂ ↦ Φ (y', z)) (x := y) (y := u),
+              ← inner_gradient_left (f := fun z' : E₃ ↦ Φ (y, z')) (x := z) (y := v)]
+
+end ReasLib
+
+/-- If the lift `w ↦ Φ w.ofLp` is differentiable at `WithLp.toLp 2 (y, z)` in the
+canonical `L²` product, its gradient paired with `WithLp.toLp 2 (u, v)` equals the
+sum of the two slice gradients paired with `u` and `v`, respectively. -/
+theorem sum_partialGradient_pairings_eq_inner_gradient_pair
+    {Φ : E₂ × E₃ → ℝ} {y u : E₂} {z v : E₃}
+    (hΦ : DifferentiableAt ℝ (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp) (WithLp.toLp 2 (y, z))) :
+    inner ℝ (∇ (fun y' : E₂ ↦ Φ (y', z)) y) u +
+        inner ℝ (∇ (fun z' : E₃ ↦ Φ (y, z')) z) v =
+      inner ℝ
+        (∇ (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp) (WithLp.toLp 2 (y, z)))
+        (WithLp.toLp 2 (u, v)) := by
+  have hΦraw : DifferentiableAt ℝ Φ (y, z) := by
+    simpa using
+      ((WithLp.prodContinuousLinearEquiv 2 ℝ E₂ E₃).comp_right_differentiableAt_iff).1 hΦ
+  have hchain :
+      fderiv ℝ (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp) (WithLp.toLp 2 (y, z))
+          (WithLp.toLp 2 (u, v)) =
+        fderiv ℝ Φ (y, z) (u, v) := by
+    have hchain_has :
+        HasFDerivAt (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp)
+          ((fderiv ℝ Φ (y, z)).comp
+            (WithLp.prodContinuousLinearEquiv 2 ℝ E₂ E₃).toContinuousLinearMap)
+          (WithLp.toLp 2 (y, z)) := by
+      exact hΦraw.hasFDerivAt.comp (WithLp.toLp 2 (y, z))
+        (WithLp.prodContinuousLinearEquiv 2 ℝ E₂ E₃).hasFDerivAt
+    rw [hchain_has.fderiv]
+    rfl
+  calc
+    inner ℝ (∇ (fun y' : E₂ ↦ Φ (y', z)) y) u +
+        inner ℝ (∇ (fun z' : E₃ ↦ Φ (y, z')) z) v
+      = fderiv ℝ Φ (y, z) (u, v) := by
+          symm
+          exact ReasLib.fderiv_prod_eq_sum_inner_sliceGradient hΦraw
+    _ = fderiv ℝ (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp) (WithLp.toLp 2 (y, z))
+          (WithLp.toLp 2 (u, v)) := hchain.symm
+    _ = inner ℝ
+          (∇ (fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp) (WithLp.toLp 2 (y, z)))
+          (WithLp.toLp 2 (u, v)) := by
+          rw [← inner_gradient_left (f := fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp)
+            (x := WithLp.toLp 2 (y, z)) (y := WithLp.toLp 2 (u, v))]
+
+end

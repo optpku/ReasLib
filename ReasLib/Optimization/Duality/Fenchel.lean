@@ -6,7 +6,7 @@ public import ReasLib.Analysis.Convex.Conjugate
 
 noncomputable section
 
-universe u
+universe u v
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
@@ -148,3 +148,42 @@ def fenchel_dual_problem_value (f g : E → EReal) : EReal :=
 /-- The dual problem value is the `EReal` supremum of the range of `fenchel_dual_objective`. -/
 @[simp] theorem fenchel_dual_problem_value_eq_sSup (f g : E → EReal) :
     fenchel_dual_problem_value f g = sSup (Set.range (fenchel_dual_objective f g)) := rfl
+
+section Composite
+
+variable {X : Type u} {Y : Type v} [AddCommMonoid Y] [Module ℝ Y]
+
+/-- The Fenchel dual objective for the composite primal objective `barF x + phi (u x)` is
+the infimum of `barF x + y (u x)` over all primal points, minus the conjugate of `phi` at `y`. -/
+def fenchel_composite_dual_objective
+    (barF : X → EReal) (phi : Y → EReal) (u : X → Y) (y : Module.Dual ℝ Y) : EReal :=
+  sInf (Set.range fun x ↦ barF x + (y (u x) : EReal)) - conjugate_function phi y
+
+/-- Evaluating the composite Fenchel dual objective gives the infimum of the primal component
+plus the dual pairing, minus the conjugate of the outer function. -/
+theorem fenchel_composite_dual_objective_apply
+    (barF : X → EReal) (phi : Y → EReal) (u : X → Y) (y : Module.Dual ℝ Y) :
+    fenchel_composite_dual_objective barF phi u y =
+      sInf (Set.range fun x ↦ barF x + (y (u x) : EReal)) - conjugate_function phi y := rfl
+
+/-- The composite Fenchel dual objective at any algebraic dual functional is bounded above by
+the composite primal objective at every primal point. -/
+theorem fenchel_composite_dual_objective_le_primal
+    (barF : X → EReal) (phi : Y → EReal) (u : X → Y) (y : Module.Dual ℝ Y) (x : X) :
+    fenchel_composite_dual_objective barF phi u y ≤ barF x + phi (u x) := by
+  have hinf : sInf (Set.range fun z ↦ barF z + (y (u z) : EReal)) ≤
+      barF x + (y (u x) : EReal) := sInf_le (Set.mem_range_self x)
+  have hsample := sub_le_conjugate_function phi y (u x)
+  calc
+    fenchel_composite_dual_objective barF phi u y
+        ≤ (barF x + (y (u x) : EReal)) - ((y (u x) : EReal) - phi (u x)) :=
+      EReal.sub_le_sub hinf hsample
+    _ = barF x + (y (u x) : EReal) + (-(y (u x) : EReal) + phi (u x)) := by
+      rw [sub_eq_add_neg, EReal.neg_sub (Or.inl (EReal.coe_ne_bot _))
+        (Or.inl (EReal.coe_ne_top _))]
+    _ = (barF x + phi (u x)) + (y (u x) : EReal) - (y (u x) : EReal) := by
+      rw [sub_eq_add_neg]
+      ac_rfl
+    _ = barF x + phi (u x) := EReal.add_sub_cancel_right
+
+end Composite

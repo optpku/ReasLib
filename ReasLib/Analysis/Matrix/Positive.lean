@@ -52,3 +52,24 @@ lemma hessianMatrix_nnnorm_le_iff_topEigenvalue_le
     (hApos : A.PosSemidef) :
     ‖A‖₊ ≤ L ↔ hAherm.eigenvalues₀ ⟨0, by simpa using hn⟩ ≤ (L : ℝ) := by
   exact Matrix.nnnorm_le_iff_topEigenvalue_le_of_posSemidef hn hAherm hApos
+
+/-- The Euclidean operator norm of a positive semidefinite real matrix on a nonempty
+finite index type belongs to its real spectrum. -/
+theorem Matrix.l2_opNorm_mem_spectrum_of_nonneg
+    {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (A : Matrix ι ι ℝ) (hA : 0 ≤ A) : ‖A‖ ∈ spectrum ℝ A := by
+  obtain ⟨x, hx, hx_norm⟩ :=
+    (IsometricContinuousFunctionalCalculus.isGreatest_norm_spectrum
+      (𝕜 := ℝ) A (IsSelfAdjoint.of_nonneg hA)).1
+  have hx_nonneg : 0 ≤ x := spectrum_nonneg_of_nonneg hA hx
+  change ‖x‖ = ‖A‖ at hx_norm
+  rwa [← hx_norm, Real.norm_eq_abs, abs_of_nonneg hx_nonneg]
+
+/-- For a positive semidefinite real matrix on a nonempty finite index type, its
+Euclidean operator norm is the greatest point of its real spectrum. -/
+theorem Matrix.isGreatest_spectrum_l2_opNorm_of_nonneg
+    {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (A : Matrix ι ι ℝ) (hA : 0 ≤ A) : IsGreatest (spectrum ℝ A) ‖A‖ := by
+  refine ⟨A.l2_opNorm_mem_spectrum_of_nonneg hA, ?_⟩
+  intro x hx
+  exact (Real.le_norm_self x).trans (spectrum.norm_le_norm_of_mem hx)

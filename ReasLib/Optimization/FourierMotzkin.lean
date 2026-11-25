@@ -438,3 +438,67 @@ theorem fourier_step_row_multiplier_dot_rhs {m n : ℕ}
 
 end Commutative
 
+
+/-- A nonempty one-variable system of linear inequalities that is bounded
+above has a greatest feasible value given by one positive-coefficient row. -/
+lemma exists_isGreatest_one_variable_system_of_nonempty_bddAbove
+    {ι : Type*} [Finite ι]
+    (B : Matrix ι (Fin 1) ℝ)
+    (r : ι → ℝ)
+    (hnonempty : Set.Nonempty {z : ℝ | B *ᵥ (fun _ : Fin 1 ↦ z) ≤ r})
+    (hbounded : BddAbove {z : ℝ | B *ᵥ (fun _ : Fin 1 ↦ z) ≤ r}) :
+    ∃ h : ι, 0 < B h 0 ∧
+      IsGreatest {z : ℝ | B *ᵥ (fun _ : Fin 1 ↦ z) ≤ r} (r h / B h 0) := by
+  classical
+  rcases hnonempty with ⟨z₀, hz₀⟩
+  let posRows : Finset ι := (Set.toFinite {i : ι | 0 < B i 0}).toFinset
+  have hrow_of_mem :
+      ∀ {z : ℝ} (hz : B *ᵥ (fun _ : Fin 1 ↦ z) ≤ r) (i : ι), B i 0 * z ≤ r i := by
+    intro z hz i
+    simpa [Matrix.mulVec, dotProduct] using hz i
+  have hpos_nonempty : posRows.Nonempty := by
+    by_contra hpos_empty
+    rcases hbounded with ⟨a, ha⟩
+    have hcoeff_nonpos : ∀ i : ι, B i 0 ≤ 0 := by
+      intro i
+      by_contra hi
+      exact hpos_empty ⟨i, by simp [posRows, not_le.mp hi]⟩
+    let z' : ℝ := max a z₀ + 1
+    have hz'_feasible : B *ᵥ (fun _ : Fin 1 ↦ z') ≤ r := by
+      intro i
+      have hz₀_row : B i 0 * z₀ ≤ r i := hrow_of_mem hz₀ i
+      have hz'_ge : z₀ ≤ z' := by
+        dsimp [z']
+        linarith [le_max_right a z₀]
+      have hmul : B i 0 * z' ≤ B i 0 * z₀ := by
+        exact mul_le_mul_of_nonpos_left hz'_ge (hcoeff_nonpos i)
+      simpa [Matrix.mulVec, dotProduct] using hmul.trans hz₀_row
+    have hz'_gt : a < z' := by
+      dsimp [z']
+      linarith [le_max_left a z₀]
+    exact (not_lt_of_ge (ha hz'_feasible)) hz'_gt
+  rcases posRows.exists_min_image (fun i ↦ r i / B i 0) hpos_nonempty with
+    ⟨h, hh_mem, hh_min⟩
+  have hh_pos : 0 < B h 0 := by
+    simpa [posRows] using hh_mem
+  have hz₀_le : z₀ ≤ r h / B h 0 := by
+    have hz₀_row : B h 0 * z₀ ≤ r h := hrow_of_mem hz₀ h
+    exact (le_div_iff₀ hh_pos).2 (by simpa [mul_comm] using hz₀_row)
+  refine ⟨h, hh_pos, ?_⟩
+  constructor
+  · -- The minimizing positive row gives a feasible terminal value.
+    intro i
+    by_cases hi_pos : 0 < B i 0
+    · have hi_mem : i ∈ posRows := by
+        simp [posRows, hi_pos]
+      have hz_le : r h / B h 0 ≤ r i / B i 0 := hh_min i hi_mem
+      simpa [Matrix.mulVec, dotProduct, mul_comm] using (le_div_iff₀ hi_pos).1 hz_le
+    · have hi_nonpos : B i 0 ≤ 0 := le_of_not_gt hi_pos
+      have hz₀_row : B i 0 * z₀ ≤ r i := hrow_of_mem hz₀ i
+      have hmul : B i 0 * (r h / B h 0) ≤ B i 0 * z₀ := by
+        exact mul_le_mul_of_nonpos_left hz₀_le hi_nonpos
+      simpa [Matrix.mulVec, dotProduct] using hmul.trans hz₀_row
+  · -- Any feasible value is bounded above by the positive row that realizes the minimum ratio.
+    intro z hz
+    have hz_row : B h 0 * z ≤ r h := hrow_of_mem hz h
+    exact (le_div_iff₀ hh_pos).2 (by simpa [mul_comm] using hz_row)

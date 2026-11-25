@@ -79,6 +79,16 @@ def HasNoNegativeLengthCircuit
   ∀ ⦃v : V⦄ (P : D.Path v v),
     P.IsCircuit → 0 ≤ P.addWeight ℓ
 
+/-- A weighted digraph has no negative-length circuit if and only if every closed directed path
+that is a circuit has nonnegative additive length. -/
+theorem hasNoNegativeLengthCircuit_iff
+    {R : Type v} [Preorder R] [AddMonoid R]
+    (D : Digraph V)
+    (ℓ : ∀ {u v : V}, D.Edge u v → R) :
+    D.HasNoNegativeLengthCircuit ℓ ↔
+      ∀ ⦃v : V⦄ (P : D.Path v v), P.IsCircuit → 0 ≤ P.addWeight ℓ :=
+  Iff.rfl
+
 end Digraph
 
 namespace Quiver.Path

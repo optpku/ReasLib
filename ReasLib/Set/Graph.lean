@@ -6,6 +6,7 @@ Authors: Wanli Ma
 
 module
 
+public import Mathlib.Data.Rel
 public import Mathlib.Data.Set.Function
 
 @[expose] public section
@@ -171,5 +172,82 @@ noncomputable def isFunctionGraphEquivSubtype (A : Set α) (B : Set β) :
 
 
 end ReasLib
+
+universe u v w
+
+/-- A set-valued operator from `X` to `Y` assigns a subset of `Y` to each element of `X`. -/
+abbrev SetValuedOperator (X : Type u) (Y : Type v) : Type (max u v) := X → Set Y
+
+namespace SetValuedOperator
+
+variable {X : Type u} {Y : Type v} {Z : Type w}
+
+/-- The graph of a set-valued operator consists of the pairs `(x, u)` with `u ∈ A x`. -/
+def graph (A : SetValuedOperator X Y) : SetRel X Y := { xu | xu.2 ∈ A xu.1 }
+
+/-- A pair `(x, u)` belongs to the graph of `A` exactly when `u` belongs to `A x`. -/
+@[simp] theorem mem_graph (A : SetValuedOperator X Y) (x : X) (u : Y) :
+    (x, u) ∈ A.graph ↔ u ∈ A x :=
+  Iff.rfl
+
+/-- The domain of a set-valued operator `A` is the set of points `x` for which
+`A x` is nonempty, equivalently the domain of its graph relation. -/
+def dom (A : SetValuedOperator X Y) : Set X :=
+  A.graph.dom
+
+/-- A point belongs to the domain exactly when the corresponding value set is nonempty. -/
+@[simp]
+lemma mem_dom (A : SetValuedOperator X Y) (x : X) :
+    x ∈ A.dom ↔ (A x).Nonempty := by
+  -- Relational-domain membership is exactly the existence of a value at `x`.
+  rfl
+
+/-- A selection of a set-valued operator `A` picks an element of `A x` at each point
+`x` of the domain of `A`. -/
+abbrev Selection (A : SetValuedOperator X Y) : Type (max u v) := ∀ x : A.dom, A x
+
+/-- A selection takes each point of the domain of `A` to a point of the corresponding value
+set. -/
+@[simp] theorem selection_apply_mem {A : SetValuedOperator X Y} (T : Selection A)
+    (x : A.dom) : (T x : Y) ∈ A x :=
+  (T x).property
+
+/-- The range of a set-valued operator `A` is the union of all of its value sets. -/
+def range (A : SetValuedOperator X Y) : Set Y := ⋃ x, A x
+
+/-- A point belongs to the range exactly when it lies in the value set `A x` for some `x`. -/
+theorem mem_range_iff (A : SetValuedOperator X Y) (y : Y) :
+    y ∈ A.range ↔ ∃ x, y ∈ A x := by
+  simp [range]
+
+/-- The image `A(C)` of a set `C` under a set-valued operator `A` is the union of
+the value sets `A x` for `x ∈ C`. -/
+def image (A : SetValuedOperator X Y) (C : Set X) : Set Y := ⋃ x ∈ C, A x
+
+/-- Membership in the image of a set under a set-valued operator is equivalent to belonging to
+one of the value sets over that set. -/
+@[simp] theorem mem_image (A : SetValuedOperator X Y) (C : Set X) (y : Y) :
+    y ∈ A.image C ↔ ∃ x ∈ C, y ∈ A x := by
+  simp [image]
+
+/-- The composition of set-valued operators sends `x` to the image of the value set `A x` under
+`B`. -/
+def comp (B : SetValuedOperator Y Z) (A : SetValuedOperator X Y) : SetValuedOperator X Z :=
+  fun x ↦ B.image (A x)
+
+/-- Evaluating the composition of set-valued operators amounts to taking the image of the value
+set under the second operator. -/
+@[simp] theorem comp_apply (B : SetValuedOperator Y Z) (A : SetValuedOperator X Y) (x : X) :
+    B.comp A x = B.image (A x) :=
+  rfl
+
+/-- Membership in the composition of set-valued operators is equivalent to the existence of an
+intermediate point in the first value set whose image under the second operator contains the
+element. -/
+@[simp] theorem mem_comp (B : SetValuedOperator Y Z) (A : SetValuedOperator X Y) (x : X) (z : Z) :
+    z ∈ B.comp A x ↔ ∃ y ∈ A x, z ∈ B y := by
+  simp [comp]
+
+end SetValuedOperator
 
 end

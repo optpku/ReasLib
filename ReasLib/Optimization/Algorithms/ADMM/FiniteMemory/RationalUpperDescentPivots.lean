@@ -1,0 +1,88 @@
+module
+
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentMatrixEntries
+import Mathlib.Data.Fin.Tuple.Reflection
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+
+public section
+
+open scoped BigOperators
+
+set_option maxRecDepth 4096
+set_option maxHeartbeats 6400000
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.Descent
+
+private theorem finThreeMkTwo (h : 2 < 3) : (⟨2, h⟩ : Fin 3) = 2 := rfl
+
+/-- Each diagonal pivot in the upper-endpoint descent table is the corresponding matrix
+diagonal entry minus the sum of squared lower entries weighted by earlier pivots. -/
+theorem pivotRecurrence (i : Fin 3 × Fin 2) :
+    candidateD i = candidateK i i - ∑ r : Fin 3 × Fin 2,
+      if coordinateRank r < coordinateRank i then
+        candidateL i r ^ 2 * candidateD r else 0 := by
+  fin_cases i <;> norm_num [finThreeMkTwo, coordinateRank, Fintype.sum_prod_type, Fin.sum_univ_succ]
+
+/-- When the row has strictly higher rank than the column, the lower-table entry is the
+matrix entry minus the contributions of earlier pivots, divided by the column pivot. -/
+theorem lowerRecurrence (i j : Fin 3 × Fin 2) (h : coordinateRank i < coordinateRank j) :
+    candidateL j i =
+      (candidateK j i - ∑ r : Fin 3 × Fin 2,
+        if coordinateRank r < coordinateRank i then
+          candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
+  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
+  all_goals norm_num [finThreeMkTwo, coordinateRank, Fintype.sum_prod_type, Fin.sum_univ_succ]
+
+/-- Every computed rational LDL pivot of the upper-endpoint descent matrix for the
+memory-two ADMM certificate strictly exceeds `1 / 10000000`. -/
+theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
+  refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
+    pivotRecurrence lowerRecurrence ?_
+  intro i
+  fin_cases i <;> norm_num [finThreeMkTwo]
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.Descent
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Descent
+
+private theorem finSevenMkTwo (h : 2 < 7) : (⟨2, h⟩ : Fin 7) = 2 := rfl
+private theorem finSevenMkThree (h : 3 < 7) : (⟨3, h⟩ : Fin 7) = 3 := rfl
+private theorem finSevenMkFour (h : 4 < 7) : (⟨4, h⟩ : Fin 7) = 4 := rfl
+private theorem finSevenMkFive (h : 5 < 7) : (⟨5, h⟩ : Fin 7) = 5 := rfl
+private theorem finSevenMkSix (h : 6 < 7) : (⟨6, h⟩ : Fin 7) = 6 := rfl
+
+/-- Each diagonal pivot in the memory-six upper-endpoint descent table is the corresponding
+matrix diagonal entry minus the sum of squared lower entries weighted by earlier pivots. -/
+theorem pivotRecurrence (i : Fin 7 × Fin 2) :
+    candidateD i = candidateK i i - ∑ r : Fin 7 × Fin 2,
+      if coordinateRank r < coordinateRank i then
+        candidateL i r ^ 2 * candidateD r else 0 := by
+  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+  all_goals norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
+    finSevenMkSix, coordinateRank]
+
+/-- For a row strictly later than the column in the memory-six upper-endpoint descent table,
+the lower entry is the matrix entry minus the contributions of earlier pivots, divided by
+the column pivot. -/
+theorem lowerRecurrence (i j : Fin 7 × Fin 2) (h : coordinateRank i < coordinateRank j) :
+    candidateL j i =
+      (candidateK j i - ∑ r : Fin 7 × Fin 2,
+        if coordinateRank r < coordinateRank i then
+          candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
+  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
+  all_goals
+    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+    norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
+      finSevenMkSix, coordinateRank]
+
+/-- Every computed rational LDL pivot of the memory-six upper-endpoint ADMM descent matrix
+strictly exceeds `1 / 10000000`. -/
+theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
+  refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
+    pivotRecurrence lowerRecurrence ?_
+  intro i
+  fin_cases i <;> norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
+    finSevenMkSix]
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Descent

@@ -27,6 +27,7 @@ open scoped EuclideanSpace Matrix Topology Nat ContDiff
 namespace DFP.TwoLeg.CenterCancellation
 
 /-- The coordinate formula for the first DFP displacement at parameters ε and p. -/
+@[expose]
 def firstDisplacement (ε p : ℝ) : Fin 2 → ℝ :=
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let c := 2 * (p + 1) / (3 * B)
@@ -194,6 +195,7 @@ theorem secondDisplacement_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ k
     fun_prop (disch := norm_num [secondEnergyFactor_base])
 
 /-- The first center displacement written with the line-search singularity removed. -/
+@[expose]
 def canceledHalfCenterDisplacement (x : ℝ × ℝ × ℝ) : EuclideanSpace ℝ (Fin 2) :=
   let ε := x.1
   let p := x.2.1
@@ -309,13 +311,15 @@ theorem fullCenterDisplacement_contDiffAt (k : ℕ∞ω) (i : Fin 2) :
   filter_upwards [centerDisplacements_eventuallyEq] with x hx
   exact congrArg (fun y ↦ y.2 i) hx
 
-/-- The nonvanishing factor left after extracting `ε²` from the first displacement. -/
+/-- The factor left after extracting `ε²` from the first displacement. It is nonzero at
+the base parameters `(ε, p) = (0, 2)`. -/
 def firstDisplacementFactor (ε p : ℝ) : Fin 2 → ℝ :=
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let c := 2 * (p + 1) / (3 * B)
   ![-c * ε ^ 2, -c]
 
-/-- The nonvanishing factor left after extracting `ε²` from the second displacement. -/
+/-- The factor left after extracting `ε²` from the second displacement. Its image under the
+first-leg frame is nonzero at the base parameters `(ε, p, h) = (0, 2, 1)`. -/
 def secondDisplacementFactor (ε p h : ℝ) : Fin 2 → ℝ :=
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h

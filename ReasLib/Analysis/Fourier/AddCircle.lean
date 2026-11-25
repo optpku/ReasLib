@@ -335,3 +335,154 @@ theorem IsTrigonometricPolynomial.plancherel
     _ = Finset.sum s (fun n => ‖fourierCoeff f n‖ ^ (2 : ℕ)) := htsumToFinsetCoeff
 
 end
+
+public section
+
+namespace ContinuousMap
+
+/-- Every continuous complex-valued function on the unit additive circle can be approximated
+in sup norm, to within any strictly positive tolerance, by an element of the Fourier span. -/
+lemma exists_mem_fourierSpan_norm_sub_lt
+    (f : C(AddCircle (1 : ℝ), ℂ)) (ε : ℝ) (hε : 0 < ε) :
+    ∃ P : C(AddCircle (1 : ℝ), ℂ),
+      P ∈ Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ)))) ∧ ‖f - P‖ < ε := by
+  have hf_mem_submodule_closure :
+      f ∈ (Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ))))).topologicalClosure := by
+    rw [span_fourier_closure_eq_top]
+    exact Submodule.mem_top
+  have hf_mem_set_closure :
+      f ∈ closure
+        (↑(Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ)))) ) :
+          Set (C(AddCircle (1 : ℝ), ℂ))) := by
+    rw [← Submodule.topologicalClosure_coe]
+    exact hf_mem_submodule_closure
+  rcases Metric.mem_closure_iff.mp hf_mem_set_closure ε hε with ⟨P, hPspan, hdist⟩
+  refine ⟨P, hPspan, ?_⟩
+  simpa [dist_eq_norm] using hdist
+
+/-- Every element of the Fourier span admits a finitely supported expansion in the Fourier characters. -/
+private lemma eq_finsupp_sum_fourier_of_mem_span
+    {P : C(AddCircle (1 : ℝ), ℂ)}
+    (hP : P ∈ Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ))))) :
+    ∃ c : ℤ →₀ ℂ, P = c.sum (fun n a => a • fourier (T := (1 : ℝ)) n) := by
+  rcases (Finsupp.mem_span_range_iff_exists_finsupp.mp hP) with ⟨c, hc⟩
+  refine ⟨c, ?_⟩
+  exact hc.symm
+
+/-- The support of a finitely supported coefficient family lies in the symmetric integer interval
+whose radius is the largest absolute value of a frequency in its support. -/
+private lemma fourier_support_subset_symmetric_Icc
+    (c : ℤ →₀ ℂ) :
+    let N : ℕ := c.support.sup Int.natAbs
+    ∀ n ∈ c.support, n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ) := by
+  intro N n hn
+  have hn_le_N_nat : Int.natAbs n ≤ N := by
+    have hs : Int.natAbs n ≤ c.support.sup Int.natAbs := Finset.le_sup hn
+    simpa [N] using hs
+  have hAbs_le : |n| ≤ (N : ℤ) := by
+    have hcast : (Int.natAbs n : ℤ) ≤ (N : ℤ) := by
+      exact_mod_cast hn_le_N_nat
+    calc
+      |n| = (Int.natAbs n : ℤ) := Int.abs_eq_natAbs n
+      _ ≤ (N : ℤ) := hcast
+  have hBounds : (-(N : ℤ)) ≤ n ∧ n ≤ (N : ℤ) := (abs_le.mp hAbs_le)
+  simpa [Finset.mem_Icc] using hBounds
+
+end ContinuousMap
+
+/-- A finitely supported sum of Fourier characters on the unit additive circle is a
+trigonometric polynomial. -/
+lemma isTrigonometricPolynomial_finsupp_sum_fourier
+    (c : ℤ →₀ ℂ) :
+    IsTrigonometricPolynomial (c.sum (fun n a => a • fourier (T := (1 : ℝ)) n)) := by
+  classical
+  let N : ℕ := c.support.sup Int.natAbs
+  let d : ℤ → ℂ := fun n => if n ∈ c.support then c n else 0
+  refine ⟨N, d, ?_⟩
+  have hsupport_subset : c.support ⊆ Finset.Icc (-(N : ℤ)) (N : ℤ) := by
+    intro n hn
+    have hs := ContinuousMap.fourier_support_subset_symmetric_Icc c
+    simpa [N] using hs n hn
+  have hsum_support_eq_Icc :
+      (∑ n ∈ c.support, d n • fourier (T := (1 : ℝ)) n) =
+        (∑ n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), d n • fourier (T := (1 : ℝ)) n) := by
+    refine Finset.sum_subset hsupport_subset ?_
+    intro n hnIcc hnNotMem
+    by_cases hcn : c n = 0
+    · have hz : d n = 0 := by
+        simp [d, hcn]
+      rw [hz]
+      exact zero_smul ℂ (fourier (T := (1 : ℝ)) n)
+    · exfalso
+      exact hnNotMem (Finsupp.mem_support_iff.mpr hcn)
+  have hsum_finsupp_eq_support :
+      c.sum (fun n a => a • fourier (T := (1 : ℝ)) n) =
+        (∑ n ∈ c.support, d n • fourier (T := (1 : ℝ)) n) := by
+    calc
+      c.sum (fun n a => a • fourier (T := (1 : ℝ)) n)
+          = ∑ n ∈ c.support, c n • fourier (T := (1 : ℝ)) n := by
+              simp [Finsupp.sum]
+      _ = ∑ n ∈ c.support, d n • fourier (T := (1 : ℝ)) n := by
+            refine Finset.sum_congr rfl ?_
+            intro n hn
+            by_cases hcn : c n = 0
+            · have hnnot : n ∉ c.support := Finsupp.notMem_support_iff.mpr hcn
+              exact (hnnot hn).elim
+            · simp [d, hcn]
+  calc
+    c.sum (fun n a => a • fourier (T := (1 : ℝ)) n)
+        = ∑ n ∈ c.support, d n • fourier (T := (1 : ℝ)) n := hsum_finsupp_eq_support
+    _ = ∑ n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), d n • fourier (T := (1 : ℝ)) n := hsum_support_eq_Icc
+
+namespace ContinuousMap
+
+/-- For every continuous complex-valued function on the unit additive circle and every positive
+tolerance `ε`, there is a trigonometric polynomial within sup-norm distance at most `ε`. -/
+theorem exists_trigonometricPolynomial_norm_sub_le
+    (f : C(AddCircle (1 : ℝ), ℂ)) (ε : ℝ) (hε : 0 < ε) :
+    ∃ P : C(AddCircle (1 : ℝ), ℂ),
+      IsTrigonometricPolynomial P ∧ ‖f - P‖ ≤ ε := by
+  rcases exists_mem_fourierSpan_norm_sub_lt f ε hε with ⟨P, hPspan, hPdist⟩
+  rcases eq_finsupp_sum_fourier_of_mem_span hPspan with ⟨c, rfl⟩
+  refine ⟨c.sum (fun n a => a • fourier (T := (1 : ℝ)) n),
+    isTrigonometricPolynomial_finsupp_sum_fourier c, ?_⟩
+  exact le_of_lt hPdist
+
+/-- The Fourier coefficient of a continuous function on the unit additive circle is the integral
+over `[0, 1]` of the function times the opposite-frequency character. -/
+lemma integral_Icc_mul_fourier_neg_eq_fourierCoeff
+    (f : C(AddCircle (1 : ℝ), ℂ)) (n : ℤ) :
+    (∫ y in Set.Icc (0 : ℝ) 1,
+      f (y : AddCircle (1 : ℝ)) * fourier (T := (1 : ℝ)) (-n) (y : AddCircle (1 : ℝ)))
+      = fourierCoeff f n := by
+  calc
+    (∫ y in Set.Icc (0 : ℝ) 1,
+        f (y : AddCircle (1 : ℝ)) * fourier (T := (1 : ℝ)) (-n) (y : AddCircle (1 : ℝ)))
+        = ∫ y in Set.Ioc (0 : ℝ) 1,
+            f (y : AddCircle (1 : ℝ)) * fourier (T := (1 : ℝ)) (-n) (y : AddCircle (1 : ℝ)) := by
+            rw [MeasureTheory.integral_Icc_eq_integral_Ioc]
+    _ = ∫ y : AddCircle (1 : ℝ), f y * fourier (T := (1 : ℝ)) (-n) y := by
+          simpa using (AddCircle.integral_preimage 1 0
+            (fun z : AddCircle (1 : ℝ) => f z * fourier (T := (1 : ℝ)) (-n) z))
+    _ = ∫ y : AddCircle (1 : ℝ), fourier (T := (1 : ℝ)) (-n) y • f y := by
+          refine MeasureTheory.integral_congr_ae ?_
+          filter_upwards with y
+          simp [smul_eq_mul, mul_comm]
+    _ = fourierCoeff f n := by
+          simp [fourierCoeff,
+            AddCircle.volume_eq_smul_haarAddCircle]
+
+end ContinuousMap
+
+namespace AddCircle
+
+/-- A Fourier character at a difference factors as the character at the first point times
+the opposite-frequency character at the second point. -/
+lemma fourier_sub_apply
+    {T : ℝ} (n : ℤ) (x y : AddCircle T) :
+    fourier (T := T) n (x - y) = fourier (T := T) n x * fourier (T := T) (-n) y := by
+  simp [fourier_apply, sub_eq_add_neg, AddCircle.toCircle_add]
+
+end AddCircle
+
+end

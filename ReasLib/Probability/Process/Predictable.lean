@@ -45,4 +45,10 @@ theorem isStronglyPredictable
 
 end IsPredictableWithConstantStart
 
+/-- The constant real-valued process `1` is strongly predictable for any discrete filtration. -/
+lemma isStronglyPredictable_one {ℱ : Filtration ℕ mΩ} :
+    IsStronglyPredictable ℱ (fun _ _ ↦ (1 : ℝ)) :=
+  IsStronglyPredictable.of_measurable_add_one stronglyMeasurable_const
+    (fun _ ↦ stronglyMeasurable_const)
+
 end MeasureTheory

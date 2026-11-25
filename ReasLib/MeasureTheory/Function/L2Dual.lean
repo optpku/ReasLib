@@ -1,0 +1,53 @@
+module
+
+public import ReasLib.MeasureTheory.Function.L2
+import ReasLib.Analysis.InnerProductSpace.StrongDual
+import Mathlib.MeasureTheory.Function.LpSpace.Complete
+
+public section
+
+namespace MeasureTheory.L2
+
+open scoped MeasureTheory InnerProductSpace
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-- For any measure `μ`, every continuous real-linear functional on `L²(μ)` has a unique
+representative `f` in `L²(μ)` such that its value at every `g` is the integral of `f * g`.
+This is the real `L²` form of the Fréchet–Riesz representation theorem. -/
+theorem existsUnique_integral_representation (F : Lp ℝ 2 μ →L[ℝ] ℝ) :
+    ∃! f : Lp ℝ 2 μ, ∀ g : Lp ℝ 2 μ, F g = ∫ x, f x * g x ∂μ := by
+  obtain ⟨f, hf, huniq⟩ := ReasLib.Analysis.InnerProductSpace.existsUnique_inner_right_eq F
+  refine ⟨f, ?_, ?_⟩
+  · intro g
+    calc
+      F g = inner ℝ g f := hf g
+      _ = inner ℝ f g := real_inner_comm _ _
+      _ = ∫ x, f x * g x ∂μ := inner_eq_integral_mul f g
+  · intro g hg
+    apply huniq g
+    intro h
+    calc
+      F h = ∫ x, g x * h x ∂μ := hg h
+      _ = inner ℝ g h := (inner_eq_integral_mul g h).symm
+      _ = inner ℝ h g := real_inner_comm _ _
+
+/-- A real-valued function on real `L²(μ)` underlies a continuous linear map if and only if it
+sends each `g` to the integral of `f * g` for some fixed `f` in `L²(μ)`. -/
+theorem exists_continuousLinearMap_iff_exists_integral_representation (F : Lp ℝ 2 μ → ℝ) :
+    (∃ L : Lp ℝ 2 μ →L[ℝ] ℝ, F = L) ↔
+      ∃ f : Lp ℝ 2 μ, F = fun g ↦ ∫ x, f x * g x ∂μ := by
+  constructor
+  · rintro ⟨L, rfl⟩
+    obtain ⟨f, hf, -⟩ := existsUnique_integral_representation L
+    exact ⟨f, funext hf⟩
+  · rintro ⟨f, rfl⟩
+    refine ⟨InnerProductSpace.toDual ℝ (Lp ℝ 2 μ) f, funext fun g ↦ ?_⟩
+    calc
+      ∫ x, f x * g x ∂μ = inner ℝ f g := (inner_eq_integral_mul f g).symm
+      _ = (InnerProductSpace.toDual ℝ (Lp ℝ 2 μ) f) g := by
+        rw [InnerProductSpace.toDual_apply_apply]
+
+end MeasureTheory.L2
+
+end

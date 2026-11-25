@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.NegativeEntropy
+public import ReasLib.Analysis.Convex.LogSumExp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
@@ -20,7 +21,7 @@ variable {n : ℕ}
 /-- The log-sum-exp function `x ↦ log (∑ j, exp (x_j))` on `ℝ^n`, regarded as an
 `EReal`-valued function so that its Fenchel conjugate is expressed by `conjugate_function`. -/
 def log_sum_exp_function : (Fin n → ℝ) → EReal :=
-  fun x ↦ ((Real.log (∑ j : Fin n, Real.exp (x j)) : ℝ) : EReal)
+  fun x ↦ (logSumExp (WithLp.toLp 2 x) : EReal)
 
 -- Proof sketch: unfold `log_sum_exp_function`; the statement is exactly its defining coordinate
 -- formula cast from `ℝ` to `EReal`.

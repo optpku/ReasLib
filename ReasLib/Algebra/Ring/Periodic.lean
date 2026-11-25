@@ -28,4 +28,14 @@ theorem periodic_of_int_modEq {n : ℕ} {t : ℤ → α}
     exact Int.add_modEq_right (a := i) (n := (n : ℤ))
   exact h (i + n) i hshift
 
+/-- An integer-indexed function is `n`-periodic exactly when its values agree on every
+congruence class modulo `n`. -/
+theorem periodic_iff_int_modEq {n : ℕ} {t : ℤ → α} :
+    Periodic t (n : ℤ) ↔ ∀ i j, i ≡ j [ZMOD n] → t i = t j := by
+  constructor
+  · intro h i j hij
+    exact h.eq_of_int_modEq hij
+  · intro h
+    exact periodic_of_int_modEq h
+
 end Function

@@ -119,37 +119,30 @@ private theorem bilinear_smul
       fin_cases i <;> rfl
     _ = (c * d) • A ![x, y] := h
 
-private theorem diagonal_two_scale_cubic_quartic
-    (A : E [×2]→L[ℝ] F) (u v₃ v₄ : E)
-    (hcross : A ![u, v₃] + A ![v₃, u] = 0) (ε : ℝ) :
+private theorem diagonal_two_scale_cubic_quartic_sub_cross
+    (A : E [×2]→L[ℝ] F) (u v₃ v₄ : E) (ε : ℝ) :
     A (fun _ : Fin 2 =>
           ε • u + (ε ^ 3 • v₃ + ε ^ 4 • v₄)) -
         A (fun _ : Fin 2 => ε • u) -
-        A (fun _ : Fin 2 => ε ^ 3 • v₃ + ε ^ 4 • v₄) =
+        A (fun _ : Fin 2 => ε ^ 3 • v₃ + ε ^ 4 • v₄) -
+        ε ^ 4 • (A ![u, v₃] + A ![v₃, u]) =
       ε ^ 5 • (A ![u, v₄] + A ![v₄, u]) := by
   rw [diagonal_two_add_sub]
   rw [bilinear_add_right, bilinear_add_left]
   rw [bilinear_smul, bilinear_smul, bilinear_smul, bilinear_smul]
-  calc
-    (ε * ε ^ 3) • A ![u, v₃] + (ε * ε ^ 4) • A ![u, v₄] +
-        ((ε ^ 3 * ε) • A ![v₃, u] + (ε ^ 4 * ε) • A ![v₄, u]) =
-      ε ^ 4 • (A ![u, v₃] + A ![v₃, u]) +
-        ε ^ 5 • (A ![u, v₄] + A ![v₄, u]) := by
-      module
-    _ = ε ^ 5 • (A ![u, v₄] + A ![v₄, u]) := by
-      rw [hcross, smul_zero, zero_add]
+  module
 
-/-- For a formal power series, the mixed part of its degree-four partial sum along
-`ε • u + ε³ • v₃ + ε⁴ • v₄` is order five when the quadratic cross coefficient
-in the `(u, v₃)` directions vanishes. -/
-theorem partialSum_five_mixed_cubic_quartic_isBigO
-    (p : FormalMultilinearSeries ℝ E F) (u v₃ v₄ : E)
-    (hcross : p 2 ![u, v₃] + p 2 ![v₃, u] = 0) :
+/-- The mixed difference of the degree-four partial sum of a formal multilinear series
+along `ε • u` and `ε³ • v₃ + ε⁴ • v₄` is of order five after subtracting the
+order-four linear-cubic term from both argument orders of the quadratic coefficient. -/
+theorem partialSum_five_mixed_cubic_quartic_remainder_isBigO
+    (p : FormalMultilinearSeries ℝ E F) (u v₃ v₄ : E) :
     (fun ε : ℝ =>
       let x := ε • u
       let y := ε ^ 3 • v₃ + ε ^ 4 • v₄
       p.partialSum 5 (x + y) - p.partialSum 5 x -
-        p.partialSum 5 y + p.partialSum 5 0) =O[𝓝 0]
+        p.partialSum 5 y + p.partialSum 5 0 -
+        ε ^ 4 • (p 2 ![u, v₃] + p 2 ![v₃, u])) =O[𝓝 0]
       (fun ε : ℝ => ε ^ 5) := by
   let x : ℝ → E := fun ε => ε • u
   let y : ℝ → E := fun ε => ε ^ 3 • v₃ + ε ^ 4 • v₄
@@ -205,7 +198,8 @@ theorem partialSum_five_mixed_cubic_quartic_isBigO
   have hterm₂ :
       (fun ε : ℝ =>
         p 2 (fun _ : Fin 2 => x ε + y ε) - p 2 (fun _ : Fin 2 => x ε) -
-          p 2 (fun _ : Fin 2 => y ε) + p 2 (fun _ : Fin 2 => 0)) =O[𝓝 0]
+          p 2 (fun _ : Fin 2 => y ε) + p 2 (fun _ : Fin 2 => 0) -
+          ε ^ 4 • (p 2 ![u, v₃] + p 2 ![v₃, u])) =O[𝓝 0]
         (fun ε : ℝ => ε ^ 5) := by
     have hconst : (fun _ : ℝ => p 2 ![u, v₄] + p 2 ![v₄, u]) =O[𝓝 0]
         (fun _ : ℝ => (1 : ℝ)) :=
@@ -215,7 +209,8 @@ theorem partialSum_five_mixed_cubic_quartic_isBigO
     · filter_upwards
       intro ε
       rw [show p 2 (fun _ : Fin 2 => 0) = 0 by exact (p 2).map_zero, add_zero]
-      exact (diagonal_two_scale_cubic_quartic (p 2) u v₃ v₄ hcross ε).symm
+      exact
+        (diagonal_two_scale_cubic_quartic_sub_cross (p 2) u v₃ v₄ ε).symm
     · filter_upwards
       intro ε
       simp
@@ -307,16 +302,31 @@ theorem partialSum_five_mixed_cubic_quartic_isBigO
     intro ε
     simp
 
-/-- An analytic map has no mixed terms through degree four along a linear direction
-and a cubic-quartic perturbation if its quadratic cross derivative in the linear and
-cubic directions vanishes. -/
-theorem analytic_mixed_cubic_quartic_isBigO [CompleteSpace F]
-    (f : E → F) (a u v₃ v₄ : E) (hf : AnalyticAt ℝ f a)
-    (hcross : iteratedFDeriv ℝ 2 f a ![u, v₃] = 0) :
+/-- For a formal power series, the mixed part of its degree-four partial sum along
+`ε • u + ε³ • v₃ + ε⁴ • v₄` is order five when the quadratic cross coefficient
+in the `(u, v₃)` directions vanishes. -/
+theorem partialSum_five_mixed_cubic_quartic_isBigO
+    (p : FormalMultilinearSeries ℝ E F) (u v₃ v₄ : E)
+    (hcross : p 2 ![u, v₃] + p 2 ![v₃, u] = 0) :
     (fun ε : ℝ =>
       let x := ε • u
       let y := ε ^ 3 • v₃ + ε ^ 4 • v₄
-      f (a + (x + y)) - f (a + x) - f (a + y) + f a) =O[𝓝 0]
+      p.partialSum 5 (x + y) - p.partialSum 5 x -
+        p.partialSum 5 y + p.partialSum 5 0) =O[𝓝 0]
+      (fun ε : ℝ => ε ^ 5) := by
+  simpa only [hcross, smul_zero, sub_zero] using
+    partialSum_five_mixed_cubic_quartic_remainder_isBigO p u v₃ v₄
+
+/-- For a map analytic at `a` with complete codomain, the mixed difference along
+`ε • u` and `ε³ • v₃ + ε⁴ • v₄` is of order five after subtracting the order-four
+Hessian term `ε ^ 4 • iteratedFDeriv ℝ 2 f a ![u, v₃]`. -/
+theorem analytic_mixed_cubic_quartic_remainder_isBigO [CompleteSpace F]
+    (f : E → F) (a u v₃ v₄ : E) (hf : AnalyticAt ℝ f a) :
+    (fun ε : ℝ =>
+      let x := ε • u
+      let y := ε ^ 3 • v₃ + ε ^ 4 • v₄
+      f (a + (x + y)) - f (a + x) - f (a + y) + f a -
+        ε ^ 4 • iteratedFDeriv ℝ 2 f a ![u, v₃]) =O[𝓝 0]
       (fun ε : ℝ => ε ^ 5) := by
   obtain ⟨p, hpAt⟩ := hf
   obtain ⟨r, hpBall⟩ := hpAt
@@ -339,9 +349,6 @@ theorem analytic_mixed_cubic_quartic_isBigO [CompleteSpace F]
       Finset.sum_singleton, hid, hswap]
   have hiter := hpBall.iteratedFDeriv_eq_sum_of_completeSpace ![u, v₃]
   rw [hsumPerm] at hiter
-  have hcrossCoeff : p 2 ![u, v₃] + p 2 ![v₃, u] = 0 := by
-    rw [← hiter]
-    exact hcross
   let x : ℝ → E := fun ε => ε • u
   let y : ℝ → E := fun ε => ε ^ 3 • v₃ + ε ^ 4 • v₄
   let z : ℝ → E := fun ε => x ε + y ε
@@ -420,10 +427,11 @@ theorem analytic_mixed_cubic_quartic_isBigO [CompleteSpace F]
   have hpoly :
       (fun ε : ℝ =>
         p.partialSum 5 (x ε + y ε) - p.partialSum 5 (x ε) -
-          p.partialSum 5 (y ε) + p.partialSum 5 0) =O[𝓝 0]
+          p.partialSum 5 (y ε) + p.partialSum 5 0 -
+          ε ^ 4 • (p 2 ![u, v₃] + p 2 ![v₃, u])) =O[𝓝 0]
         (fun ε : ℝ => ε ^ 5) := by
     simpa only [x, y] using
-      partialSum_five_mixed_cubic_quartic_isBigO p u v₃ v₄ hcrossCoeff
+      partialSum_five_mixed_cubic_quartic_remainder_isBigO p u v₃ v₄
   have hp0 : p.partialSum 5 0 = f a := by
     have hp1 : p 1 (fun _ : Fin 1 => (0 : E)) = 0 := (p 1).map_zero
     have hp2 : p 2 (fun _ : Fin 2 => (0 : E)) = 0 := (p 2).map_zero
@@ -438,7 +446,21 @@ theorem analytic_mixed_cubic_quartic_isBigO [CompleteSpace F]
   refine hall.congr_left ?_
   intro ε
   dsimp only [rem, z, x, y]
-  rw [hp0]
+  rw [hp0, ← hiter]
   abel
+
+/-- An analytic map has no mixed terms through degree four along a linear direction
+and a cubic-quartic perturbation if its quadratic cross derivative in the linear and
+cubic directions vanishes. -/
+theorem analytic_mixed_cubic_quartic_isBigO [CompleteSpace F]
+    (f : E → F) (a u v₃ v₄ : E) (hf : AnalyticAt ℝ f a)
+    (hcross : iteratedFDeriv ℝ 2 f a ![u, v₃] = 0) :
+    (fun ε : ℝ =>
+      let x := ε • u
+      let y := ε ^ 3 • v₃ + ε ^ 4 • v₄
+      f (a + (x + y)) - f (a + x) - f (a + y) + f a) =O[𝓝 0]
+      (fun ε : ℝ => ε ^ 5) := by
+  simpa only [hcross, smul_zero, sub_zero] using
+    analytic_mixed_cubic_quartic_remainder_isBigO f a u v₃ v₄ hf
 
 end FiniteTaylorJet

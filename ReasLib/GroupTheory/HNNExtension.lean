@@ -112,6 +112,31 @@ by taking its product in the swapped extension and applying stable-letter invers
 
 end
 
+/-- A reduced word with a nonempty list of stable-letter syllables evaluates to a nonidentity
+element of the HNN extension. Equivalently, a reduced sequence
+`g₀, t^{ε₁}, g₁, ..., t^{εₙ}, gₙ` with `n ≥ 1` does not represent `1`. -/
+theorem toHNNExtension_ne_one_of_toList_ne_nil {φ : A ≃* B}
+    (w : ReducedWord G B A) (hw : w.toList ≠ []) :
+    w.toHNNExtension φ ≠ 1 := by
+  intro h
+  have hprod : w.prod φ.symm = 1 := by
+    apply (HNNExtension.swapEquiv φ).injective
+    calc
+      HNNExtension.swapEquiv φ (w.prod φ.symm) = 1 := h
+      _ = HNNExtension.swapEquiv φ 1 := (map_one (HNNExtension.swapEquiv φ)).symm
+  have hrange : w.prod φ.symm ∈ (HNNExtension.of.range : Subgroup (HNNExtension G B A φ.symm)) :=
+    ⟨(1 : G), (map_one HNNExtension.of).trans hprod.symm⟩
+  exact hw (HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range φ.symm w hrange)
+
+/-- A reduced word that evaluates to the identity in the HNN extension has an empty
+list of stable-letter syllables. Equivalently, a reduced sequence with at least one
+stable letter cannot represent the identity. -/
+theorem toList_eq_nil_of_toHNNExtension_eq_one {φ : A ≃* B}
+    (w : ReducedWord G B A) (hprod : w.toHNNExtension φ = 1) :
+    w.toList = [] := by
+  by_contra hnil
+  exact (w.toHNNExtension_ne_one_of_toList_ne_nil hnil) hprod
+
 /-- Two reduced words with equal evaluations in the HNN extension have the same ordered
 list of stable-letter exponents, hence the same number of stable letters and the same sign
 at each position. -/
@@ -124,3 +149,21 @@ theorem map_fst_eq_of_toHNNExtension_eq {φ : A ≃* B}
   exact (HNNExtension.swapEquiv φ).injective hprod
 
 end HNNExtension.NormalWord.ReducedWord
+
+namespace HNNExtension.NormalWord
+
+/-- A pair of right-coset transversals for `B` and `A` gives each element of the
+HNN extension for `φ : A ≃* B` a unique normal word, by stable-letter inversion
+followed by normalization in the swapped extension. -/
+noncomputable def swappedEquiv (φ : A ≃* B) (d : TransversalPair G B A) :
+    HNNExtension G A B φ ≃ NormalWord d :=
+  (HNNExtension.swapEquiv φ).toEquiv.symm.trans (equiv φ.symm d)
+
+/-- The inverse of the transported normal-form equivalence evaluates the underlying
+reduced word in the original HNN extension. -/
+theorem swappedEquiv_symm_apply (φ : A ≃* B) (d : TransversalPair G B A)
+    (w : NormalWord d) :
+    (swappedEquiv φ d).symm w = ReducedWord.toHNNExtension φ w.toReducedWord := by
+  rfl
+
+end HNNExtension.NormalWord

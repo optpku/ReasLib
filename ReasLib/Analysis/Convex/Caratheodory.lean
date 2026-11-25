@@ -1,0 +1,40 @@
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+public section
+
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [FiniteDimensional 𝕜 E]
+
+/-- In a finite-dimensional vector space over an ordered field, a point in the convex hull of
+`X` lies in the convex hull of an affinely independent finite subset of `X`. Its cardinality
+is at most one plus the dimension of the direction of `affineSpan 𝕜 X`. -/
+theorem exists_affineIndependent_convexCombination_of_mem_convexHull
+    {X : Set E} {v : E} (hv : v ∈ convexHull 𝕜 X) :
+    ∃ t : Finset E,
+      (t : Set E) ⊆ X ∧
+      AffineIndependent 𝕜 ((↑) : t → E) ∧
+      v ∈ convexHull 𝕜 (t : Set E) ∧
+      t.card ≤ Module.finrank 𝕜 (affineSpan 𝕜 X).direction + 1 := by
+  let t := Caratheodory.minCardFinsetOfMemConvexHull hv
+  refine ⟨t, Caratheodory.minCardFinsetOfMemConvexHull_subseteq hv,
+    Caratheodory.affineIndependent_minCardFinsetOfMemConvexHull hv,
+    Caratheodory.mem_minCardFinsetOfMemConvexHull hv, ?_⟩
+  have ht_card :
+      Fintype.card t ≤ Module.finrank 𝕜 (vectorSpan 𝕜 (Set.range ((↑) : t → E))) + 1 := by
+    simpa using
+      (Caratheodory.affineIndependent_minCardFinsetOfMemConvexHull hv).card_le_finrank_succ
+  have ht_range_subset : Set.range ((↑) : t → E) ⊆ X := by
+    rw [Subtype.range_coe_subtype]
+    exact Caratheodory.minCardFinsetOfMemConvexHull_subseteq hv
+  have ht_finrank :
+      Module.finrank 𝕜 (vectorSpan 𝕜 (Set.range ((↑) : t → E))) ≤
+        Module.finrank 𝕜 (affineSpan 𝕜 X).direction := by
+    rw [direction_affineSpan]
+    exact Submodule.finrank_mono (vectorSpan_mono 𝕜 ht_range_subset)
+  have ht_bound :
+      Fintype.card t ≤ Module.finrank 𝕜 (affineSpan 𝕜 X).direction + 1 :=
+    ht_card.trans <| by simpa [add_comm] using add_le_add_right ht_finrank 1
+  simpa using ht_bound

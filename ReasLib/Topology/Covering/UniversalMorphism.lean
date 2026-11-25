@@ -1,0 +1,73 @@
+module
+
+public import ReasLib.Topology.Covering.Universal
+public import ReasLib.Topology.Covering.Morphism
+
+public section
+
+open CategoryTheory
+open scoped FundamentalGroup
+
+universe u
+
+namespace IsUniversalCoveringMap
+
+variable {E E' B : Type u}
+  [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B]
+  {p : C(E, B)} {p' : C(E', B)}
+
+/-- A universal covering has trivial image in the fundamental group of the base at every
+chosen fiber point, since its total space is simply connected. -/
+theorem mapOfEq_range_eq_bot
+    (hp : IsUniversalCoveringMap p) (b : B) (e : p ⁻¹' {b}) :
+    (FundamentalGroup.mapOfEq p e.2).range = ⊥ := by
+  rw [MonoidHom.range_eq_bot_iff]
+  apply MonoidHom.ext
+  intro γ
+  have hγ : γ = 1 := by
+    -- Local instance justification (proof-local temporary data): the fundamental group is subsingleton by simple connectedness supplied by the explicit covering proof.
+    letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+    exact Subsingleton.elim γ 1
+  rw [hγ, map_one, MonoidHom.one_apply]
+
+variable [LocallyPathConnectedSpace E]
+
+/-- From a universal covering with locally path-connected total space to a path-connected
+covering over the same base, there is a unique morphism sending a chosen point to a chosen
+point over the same basepoint. The trivial source image gives the required subgroup inclusion. -/
+theorem existsUnique_pointPreservingHom
+    (hp : IsUniversalCoveringMap p) (hp' : IsPathConnectedCoveringMap p')
+    (b : B) (e : p ⁻¹' {b}) (e' : p' ⁻¹' {b}) :
+    ∃! h : Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p'), h.left.hom e.1 = e'.1 := by
+  -- Local instance justification (proof-local temporary data): the subgroup-inclusion criterion needs path connectedness derived from the explicit universal covering proof.
+  letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+  apply (IsPathConnectedCoveringMap.existsUnique_coveringSpaceMorphism_iff_fundamentalGroup_range_le
+    hp.isPathConnectedCoveringMap hp' b e e').2
+  rw [mapOfEq_range_eq_bot hp b e]
+  exact bot_le
+
+/-- Between two universal coverings with locally path-connected total spaces over the same base,
+there is a unique isomorphism sending a chosen point to a chosen point over the same basepoint.
+The two fundamental-group images are trivial, so the unique pointed morphism is invertible. -/
+theorem existsUnique_pointPreservingIso
+    [LocallyPathConnectedSpace E']
+    (hp : IsUniversalCoveringMap p) (hp' : IsUniversalCoveringMap p')
+    (b : B) (e : p ⁻¹' {b}) (e' : p' ⁻¹' {b}) :
+    ∃! i : Over.mk (TopCat.ofHom p) ≅ Over.mk (TopCat.ofHom p'),
+      i.hom.left.hom e.1 = e'.1 := by
+  obtain ⟨h, hh, huniq⟩ :=
+    hp.existsUnique_pointPreservingHom hp'.isPathConnectedCoveringMap b e e'
+  have hIso : IsIso h := by
+    -- Local instance justification (proof-local temporary data): the subgroup-equality criterion needs path connectedness of the source from its universal covering proof.
+    letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+    -- Local instance justification (proof-local temporary data): the subgroup-equality criterion needs path connectedness of the target from its universal covering proof.
+    letI : SimplyConnectedSpace E' := hp'.simplyConnectedSpace
+    apply (IsPathConnectedCoveringMap.coveringSpaceMorphism_isIso_iff_fundamentalGroup_range_eq
+      hp.isPathConnectedCoveringMap hp'.isPathConnectedCoveringMap b e e' h hh).2
+    rw [mapOfEq_range_eq_bot hp b e, mapOfEq_range_eq_bot hp' b e']
+  refine ⟨@asIso _ _ _ _ h hIso, ?_, ?_⟩
+  · exact hh
+  · intro i hi
+    exact Iso.ext (huniq i.hom hi)
+
+end IsUniversalCoveringMap

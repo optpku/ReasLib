@@ -26,6 +26,29 @@ lemma EReal.iSup_add_eq_iSup_prod {α β : Type*} (u : α → EReal) (v : β →
     intro p
     exact add_le_add (le_iSup u p.1) (le_iSup v p.2)
 
+/-- For nonnegative real weights, the supremum of the pointwise weighted sums of two
+extended-real families is at most the weighted sum of their separate suprema. -/
+lemma EReal.iSup_weighted_add_le {J : Type*} {u v : J → EReal} {a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    (⨆ j, (a : EReal) * u j + (b : EReal) * v j) ≤
+      (a : EReal) * (⨆ j, u j) + (b : EReal) * (⨆ j, v j) := by
+  have haE : (0 : EReal) ≤ (a : EReal) := by
+    exact_mod_cast ha
+  have hbE : (0 : EReal) ≤ (b : EReal) := by
+    exact_mod_cast hb
+  -- Bound each weighted supremum termwise by the corresponding weighted global supremum.
+  have hu : (⨆ j, (a : EReal) * u j) ≤ (a : EReal) * (⨆ j, u j) := by
+    refine iSup_le fun j ↦ ?_
+    exact mul_le_mul_of_nonneg_left (le_iSup u j) haE
+  have hv : (⨆ j, (b : EReal) * v j) ≤ (b : EReal) * (⨆ j, v j) := by
+    refine iSup_le fun j ↦ ?_
+    exact mul_le_mul_of_nonneg_left (le_iSup v j) hbE
+  -- The supremum of sums is controlled by the sum of the separate suprema.
+  calc
+    (⨆ j, (a : EReal) * u j + (b : EReal) * v j)
+        ≤ (⨆ j, (a : EReal) * u j) + ⨆ j, (b : EReal) * v j := EReal.iSup_add_le_add_iSup
+    _ ≤ (a : EReal) * (⨆ j, u j) + (b : EReal) * (⨆ j, v j) := add_le_add hu hv
+
 /-- The supremum of all pairwise sums from two sets of extended reals is the sum of their
 individual suprema, including when either set is empty. -/
 lemma EReal.sSup_image2_add (A B : Set EReal) :
@@ -146,3 +169,11 @@ lemma smul_iInf_eq_iInf_smul_of_posreal {ι : Sort*} (g : ι → EReal) (lam : P
       rw [EReal.div_le_iff_le_mul hlam_pos hlam_ne_top]
       exact iInf_le (fun j ↦ (lam : EReal) * g j) i
     exact (EReal.div_le_iff_le_mul hlam_pos hlam_ne_top).1 hdiv
+
+/-- The supremum of a set of extended reals is the negative of the infimum of its negated image. -/
+theorem EReal.sSup_eq_neg_sInf_image_neg (S : Set EReal) :
+    sSup S = -sInf ((-·) '' S) := by
+  apply neg_injective
+  rw [neg_neg]
+  change (negOrderIso (sSup S) : ERealᵒᵈ) = sSup (negOrderIso '' S)
+  exact (negOrderIso.isLUB_image'.2 (isLUB_sSup S)).unique (isLUB_sSup _)

@@ -30,7 +30,7 @@ namespace DFP.FirstLeg
 
 /-- The first DFP metric after canceling every common power of `ε` in the entrywise
 one-step formulas for the canonical input with radius `ε ^ 2`. -/
-def outputMetric (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def outputMetric (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let C := (1 + ε ^ 3) ^ 2 + p * ε ^ 6 * (1 + ε) ^ 2
   let a := h * p - h * p ^ 2 * ε ^ 6 * (1 + ε) ^ 2 / C + 1 / B
@@ -49,7 +49,7 @@ theorem outputMetric_eq_symmetricMatrix (ε p h : ℝ) :
 
 /-- The first updated gradient divided by its incoming amplitude, with the removable
 factor `ε ^ 2` retained explicitly in its second incoming-frame coordinate. -/
-def outputGradient (ε p h : ℝ) : Fin 2 → ℝ :=
+@[expose] def outputGradient (ε p h : ℝ) : Fin 2 → ℝ :=
   let _ := h
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let q := 1 - 2 * (p + 1) * ε ^ 3 * (1 + ε) / (3 * B)
@@ -66,8 +66,10 @@ theorem outputGradient_apply (ε p h : ℝ) :
       ![q, ε ^ 2 * v] := by
   rfl
 
-/-- The fixed analytic, positively oriented eigenframe of the first updated metric. -/
-def frame (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+/-- The fixed low-eigenvector frame formula for the first updated metric. It is analytic
+near the base parameters and positively oriented orthogonal where the low-vector
+normalization denominator is nonzero. -/
+@[expose] def frame (ε p h : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   let H := outputMetric ε p h
   EuclideanPlane.frame (RealSymmetric2.lowVector (H 0 0) (H 0 1) (H 1 1))
 
@@ -81,7 +83,7 @@ theorem frame_eq_lowEigenframe (ε p h : ℝ) :
   rfl
 
 /-- The low and high eigenvalues of the first updated metric in the fixed analytic branch. -/
-def eigenvalues (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def eigenvalues (ε p h : ℝ) : ℝ × ℝ :=
   let H := outputMetric ε p h
   (RealSymmetric2.low (H 0 0) (H 0 1) (H 1 1),
     RealSymmetric2.high (H 0 0) (H 0 1) (H 1 1))
@@ -97,12 +99,12 @@ theorem eigenvalues_eq_lowHigh (ε p h : ℝ) :
   rfl
 
 /-- The fixed-frame coordinates of the normalized first updated gradient. -/
-def coordinates (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def coordinates (ε p h : ℝ) : ℝ × ℝ :=
   let g := (frame ε p h).transpose *ᵥ outputGradient ε p h
   (g 0, g 1)
 
 /-- The removable low-eigenvalue factor `L₁` and the high eigenvalue `ℋ₁`. -/
-def spectralFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def spectralFactors (ε p h : ℝ) : ℝ × ℝ :=
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let C := (1 + ε ^ 3) ^ 2 + p * ε ^ 6 * (1 + ε) ^ 2
   let a := h * p - h * p ^ 2 * ε ^ 6 * (1 + ε) ^ 2 / C + 1 / B
@@ -125,7 +127,7 @@ theorem spectralFactors_apply (ε p h : ℝ) :
 
 /-- The removable oriented-gradient factors `𝒢₁` and `U₁`, obtained by canceling
 the factor `ε ^ 2` from the high-frame coordinate before evaluating at `ε = 0`. -/
-def gradientFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def gradientFactors (ε p h : ℝ) : ℝ × ℝ :=
   let B := 1 + 2 * ε ^ 3 + ε ^ 4
   let C := (1 + ε ^ 3) ^ 2 + p * ε ^ 6 * (1 + ε) ^ 2
   let a := h * p - h * p ^ 2 * ε ^ 6 * (1 + ε) ^ 2 / C + 1 / B
@@ -156,7 +158,7 @@ theorem gradientFactors_apply (ε p h : ℝ) :
 
 /-- The canonical radius factor `ℛ₁` and recovered shape `p₁` formed from the
 removable spectral and gradient factors. -/
-def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
   let spectral := spectralFactors ε p h
   let gradient := gradientFactors ε p h
   (spectral.1 * gradient.1 / (spectral.2 * gradient.2),
@@ -164,14 +166,14 @@ def canonicalFactors (ε p h : ℝ) : ℝ × ℝ :=
 
 /-- The radius and shape recovered from the actual first-leg spectral and oriented-gradient
 coordinates. -/
-def recovered (ε p h : ℝ) : ℝ × ℝ :=
+@[expose] def recovered (ε p h : ℝ) : ℝ × ℝ :=
   let eigen := eigenvalues ε p h
   let gradient := coordinates ε p h
   (CycleBoundaryState.recoveryRadius eigen.1 eigen.2 gradient.1 gradient.2,
     CycleBoundaryState.recoveryShape eigen.1 eigen.2 gradient.1 gradient.2)
 
 /-- The three pairs of removable first-leg factors: spectral, gradient, and canonical. -/
-def factors (ε p h : ℝ) : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) :=
+@[expose] def factors (ε p h : ℝ) : (ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ) :=
   (spectralFactors ε p h, gradientFactors ε p h, canonicalFactors ε p h)
 
 /-- The combined first-leg factor package exposes its spectral, gradient, and
@@ -558,9 +560,9 @@ theorem frameDiagonalization :
     RealSymmetric2.frame_diagonalizes (metricEntryTriple x).1
       (metricEntryTriple x).2.1 (metricEntryTriple x).2.2 hchart
 
-/-- In the oriented first-leg eigenframe, the updated gradient has the exact
-factored coordinates `G • ![𝒢₁, ε ^ 2 * U₁]` for every parameter triple
-and amplitude. -/
+/-- Applying the transpose of the fixed first-leg frame formula to the updated gradient
+gives `G • ![𝒢₁, ε ^ 2 * U₁]` for every parameter triple and amplitude,
+including where the frame formula degenerates. -/
 theorem frame_transpose_mulVec_outputGradient (ε p h G : ℝ) :
     (frame ε p h).transpose *ᵥ (G • outputGradient ε p h) =
       G • ![(gradientFactors ε p h).1,
@@ -612,7 +614,7 @@ theorem frame_mem_specialOrthogonalGroup (ε p h : ℝ)
   exact RealSymmetric2.frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
     (H 0 0) (H 0 1) (H 1 1) hdenom
 
-/-- Locally at `(0, 2, 1)`, the oriented first updated gradient coordinates factor as
+/-- Locally at `(0, 2, 1)`, the first updated gradient coordinates in the fixed frame factor as
 `G • ![𝒢₁, ε ^ 2 * U₁]` for every amplitude `G`. -/
 theorem gradientFactorization :
     ∀ᶠ x in 𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ), ∀ G : ℝ,

@@ -36,6 +36,43 @@ theorem isLocalDescentDirection_iff {J : X → ℝ} {f_v p_v : X} :
     intro τ hτ hτδ
     simpa [profile_apply] using hdesc hτ hτδ
 
+/-- A direction `s` is a local ascent direction for `g` at `x` when every sufficiently
+small positive step along `s` strictly increases the objective. -/
+@[expose]
+def IsLocalAscentDirection (g : X → ℝ) (x s : X) : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧
+    ∀ ⦃t : ℝ⦄, 0 < t → t < ε → g (x + t • s) > g x
+
+/-- Local ascent along `s` is equivalent to strict increase at every positive step
+below some positive threshold. -/
+theorem isLocalAscentDirection_iff {g : X → ℝ} {x s : X} :
+    IsLocalAscentDirection g x s ↔
+      ∃ ε : ℝ, 0 < ε ∧
+        ∀ ⦃t : ℝ⦄, 0 < t → t < ε → g (x + t • s) > g x :=
+  Iff.rfl
+
+/-- A direction gives strict local descent for `g` if and only if it gives strict
+local ascent for the negated objective. -/
+theorem isLocalDescentDirection_iff_neg_ascent {g : X → ℝ} {x s : X} :
+    IsLocalDescentDirection g x s ↔ IsLocalAscentDirection (fun y ↦ -g y) x s := by
+  simp only [isLocalDescentDirection_iff, isLocalAscentDirection_iff, neg_lt_neg_iff]
+
+/-- A local descent direction supplies a positive threshold below which each positive
+step gives a strict decrease. -/
+theorem IsLocalDescentDirection.exists_pos {g : X → ℝ} {x s : X}
+    (hs : IsLocalDescentDirection g x s) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ ⦃t : ℝ⦄, 0 < t → t < ε → g (x + t • s) < g x :=
+  isLocalDescentDirection_iff.mp hs
+
+/-- Strict decrease at every positive step below a positive threshold makes `s` a
+local descent direction for `g` at `x`. -/
+theorem IsLocalDescentDirection.of_exists_pos {g : X → ℝ} {x s : X}
+    (hs : ∃ ε : ℝ, 0 < ε ∧
+      ∀ ⦃t : ℝ⦄, 0 < t → t < ε → g (x + t • s) < g x) :
+    IsLocalDescentDirection g x s :=
+  isLocalDescentDirection_iff.mpr hs
+
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
 /-- If `g` is a gradient of `J` at `f_v`, the line-search profile in direction

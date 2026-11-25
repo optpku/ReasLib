@@ -11,6 +11,11 @@ universe u
 
 namespace ProbabilityTheory
 
+/-- The standard deviation of a real random variable is the square root of its variance. -/
+@[expose] noncomputable def standardDeviation {Ω : Type*} [MeasurableSpace Ω]
+    (X : Ω → ℝ) (μ : Measure Ω) : ℝ :=
+  Real.sqrt (Var[X; μ])
+
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
 
@@ -40,5 +45,71 @@ theorem sq_integral_le_integral_sq (hX : MemLp X 2 μ) :
     μ[X] ^ 2 ≤ μ[X ^ 2] := by
   rw [← sub_nonneg, ← variance_eq_sub hX]
   exact variance_nonneg X μ
+
+/-- An almost everywhere strongly measurable real function on a probability space is square
+integrable if its extended variance is bounded by a finite nonnegative real. -/
+lemma memLp_two_of_evariance_le {P : Measure Ω} [IsProbabilityMeasure P] {f : Ω → ℝ}
+    (hf_meas : AEStronglyMeasurable f P) {C : NNReal}
+    (hC : eVar[f; P] ≤ (C : ENNReal)) : MemLp f 2 P := by
+  exact (evariance_lt_top_iff_memLp hf_meas).mp (lt_of_le_of_lt hC ENNReal.coe_lt_top)
+
+/-- For an almost everywhere strongly measurable real function on a probability space, bounds
+on its absolute expectation and extended variance give an upper bound on its second moment
+equal to the square of the expectation bound plus the variance bound. -/
+lemma integral_sq_le_sq_mean_bound_add_evariance_bound
+    {P : Measure Ω} [IsProbabilityMeasure P] {f : Ω → ℝ}
+    (hf_meas : AEStronglyMeasurable f P) {Cm Cv : NNReal}
+    (hmean : |P[f]| ≤ (Cm : ℝ)) (hvar : eVar[f; P] ≤ (Cv : ENNReal)) :
+    ∫ ω, (f ω) ^ 2 ∂P ≤ (Cm : ℝ) ^ 2 + (Cv : ℝ) := by
+  have hLp : MemLp f 2 P := memLp_two_of_evariance_le hf_meas hvar
+  have hvar_real : Var[f; P] ≤ (Cv : ℝ) := by
+    change (eVar[f; P]).toReal ≤ (Cv : ℝ)
+    exact ENNReal.toReal_mono ENNReal.coe_ne_top hvar
+  have hmean_sq : P[f] ^ 2 ≤ (Cm : ℝ) ^ 2 :=
+    sq_le_sq' (abs_le.mp hmean).1 (abs_le.mp hmean).2
+  calc
+    ∫ ω, (f ω) ^ 2 ∂P = P[f ^ 2] := rfl
+    _ = Var[f; P] + P[f] ^ 2 := sub_eq_iff_eq_add.mp (variance_eq_sub hLp).symm
+    _ ≤ (Cv : ℝ) + (Cm : ℝ) ^ 2 := add_le_add hvar_real hmean_sq
+    _ = (Cm : ℝ) ^ 2 + (Cv : ℝ) := add_comm _ _
+
+open scoped BigOperators in
+/-- Under a probability measure, the variance of a finite sum of square-integrable real
+random variables is the sum of their variances plus the ordered sum of off-diagonal
+covariances (Bienaymé formula). -/
+theorem variance_sum_eq_sum_variance_add_sum_covariance_off_diagonal {m : ℕ}
+    {X : Fin m → Ω → ℝ} (hX : ∀ i, MemLp (X i) 2 μ) :
+    Var[∑ i, X i; μ] =
+      (∑ i, Var[X i; μ]) +
+        ∑ i, ∑ j ∈ Finset.univ.erase i, cov[X i, X j; μ] := by
+  calc
+    Var[∑ i, X i; μ] = ∑ i, ∑ j, cov[X i, X j; μ] := variance_sum hX
+    _ = ∑ i, (cov[X i, X i; μ] + ∑ j ∈ Finset.univ.erase i, cov[X i, X j; μ]) := by
+          refine Finset.sum_congr rfl fun i _ ↦ ?_
+          have hsplit :=
+            Finset.sum_erase_add Finset.univ
+              (fun j ↦ cov[X i, X j; μ]) (Finset.mem_univ i)
+          rw [add_comm] at hsplit
+          exact hsplit.symm
+    _ = ∑ i, (Var[X i; μ] + ∑ j ∈ Finset.univ.erase i, cov[X i, X j; μ]) := by
+          refine Finset.sum_congr rfl fun i _ ↦ ?_
+          rw [covariance_self (hX i).aemeasurable]
+    _ = (∑ i, Var[X i; μ]) + ∑ i, ∑ j ∈ Finset.univ.erase i, cov[X i, X j; μ] := by
+          rw [Finset.sum_add_distrib]
+
+open scoped BigOperators in
+/-- Under a probability measure, the variance of a finite sum of pairwise uncorrelated
+square-integrable real random variables is the sum of their variances. -/
+theorem variance_sum_eq_sum_variance_of_pairwise_uncorrelated {m : ℕ}
+    {X : Fin m → Ω → ℝ} (hX : ∀ i, MemLp (X i) 2 μ)
+    (h_uncorr : Pairwise fun i j ↦ cov[X i, X j; μ] = 0) :
+    Var[∑ i, X i; μ] = ∑ i, Var[X i; μ] := by
+  rw [variance_sum_eq_sum_variance_add_sum_covariance_off_diagonal hX]
+  have hoffdiag : ∑ i, ∑ j ∈ Finset.univ.erase i, cov[X i, X j; μ] = 0 := by
+    refine Finset.sum_eq_zero fun i _ ↦ ?_
+    refine Finset.sum_eq_zero fun j hj ↦ ?_
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    exact h_uncorr (fun hij ↦ hji hij.symm)
+  rw [hoffdiag, add_zero]
 
 end ProbabilityTheory

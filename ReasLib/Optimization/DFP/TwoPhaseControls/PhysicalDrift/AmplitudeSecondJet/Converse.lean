@@ -50,6 +50,36 @@ theorem quadraticModel_deriv_at_zero (a₀ a₁ a₂ : ℝ) :
   rw [hfunction] at hsum'
   exact hsum'.deriv
 
+/-- For a scalar function with a quadratic germ and `C²` regularity at zero,
+its derivative at zero equals the germ's linear Taylor coefficient. -/
+theorem HasQuadraticGerm.deriv_eq_linear_of_contDiffAt
+    {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
+    (hf : HasQuadraticGerm f a₀ a₁ a₂)
+    (hregular : ContDiffAt ℝ 2 f 0) :
+    deriv f 0 = a₁ := by
+  have htwoLeThree : (2 : ℕ) ≤ 3 := by
+    norm_num
+  have hmodelRegular : ContDiffAt ℝ 1 (quadraticModel a₀ a₁ a₂) 0 := by
+    unfold quadraticModel
+    fun_prop
+  have hregularOrder : (1 : WithTop ENat) ≤ (2 : WithTop ENat) := by
+    norm_num
+  have hjet :
+      FiniteTaylorJet.ofFunction ℝ 1 f 0 =
+        FiniteTaylorJet.ofFunction ℝ 1 (quadraticModel a₀ a₁ a₂) 0 := by
+    apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ
+      (hregular.of_le hregularOrder) hmodelRegular
+    have hmodTwo := hf.eqMod.mono (n := 2) (m := 3)
+      htwoLeThree
+    simpa only [zero_add, Nat.reduceAdd] using hmodTwo.to_isBigO
+  have hderivs :=
+    (FiniteTaylorJet.ofFunction_eq_iff_iteratedDeriv_eq 1 f
+      (quadraticModel a₀ a₁ a₂) 0 0).mp hjet
+  have hindex : (1 : ℕ) < 1 + 1 := by
+    norm_num
+  have hfirst := hderivs ⟨1, hindex⟩
+  simpa only [iteratedDeriv_succ, iteratedDeriv_zero, quadraticModel_deriv_at_zero] using hfirst
+
 /-- The second iterated derivative at zero of a quadratic model equals twice
     its quadratic coefficient. -/
 theorem quadraticModel_iteratedDeriv_two_at_zero (a₀ a₁ a₂ : ℝ) :
@@ -166,37 +196,17 @@ theorem HasQuadraticGerm.iteratedDeriv_coefficients_of_contDiffAt
         iteratedDeriv 2 f 0 = 2 * a₂ := by
   have hthree : 0 < (3 : ℕ) := by
     norm_num
-  have htwoLeThree : (2 : ℕ) ≤ 3 := by
-    norm_num
   have hzeroSquare : (0 : ℝ) ^ (2 : ℕ) = 0 := by
     norm_num
   have hzeroValue : f 0 = a₀ := by
     have hvalue := EqModPow.eq_at_zero_of_pos (n := 3)
       hthree hf.eqMod
     simpa only [quadraticModel, zero_mul, mul_zero, one_mul, add_zero, hzeroSquare] using hvalue
-  have hfirstModel : deriv (quadraticModel a₀ a₁ a₂) 0 = a₁ := by
-    exact quadraticModel_deriv_at_zero a₀ a₁ a₂
   have hfirstValue : iteratedDeriv 1 f 0 = a₁ := by
-    have hmodelRegular : ContDiffAt ℝ 1 (quadraticModel a₀ a₁ a₂) 0 := by
-      unfold quadraticModel
-      fun_prop
-    have hregularOrder : (1 : WithTop ENat) ≤ (3 : WithTop ENat) := by
+    have hregularOrder : (2 : WithTop ENat) ≤ (3 : WithTop ENat) := by
       norm_num
-    have hjet :
-        FiniteTaylorJet.ofFunction ℝ 1 f 0 =
-          FiniteTaylorJet.ofFunction ℝ 1 (quadraticModel a₀ a₁ a₂) 0 := by
-      apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ
-        (hregular.of_le hregularOrder) hmodelRegular
-      have hmodTwo := hf.eqMod.mono (n := 2) (m := 3)
-        htwoLeThree
-      simpa only [zero_add, Nat.reduceAdd] using hmodTwo.to_isBigO
-    have hderivs :=
-      (FiniteTaylorJet.ofFunction_eq_iff_iteratedDeriv_eq 1 f
-        (quadraticModel a₀ a₁ a₂) 0 0).mp hjet
-    have hindex : (1 : ℕ) < 1 + 1 := by
-      norm_num
-    have hfirst := hderivs ⟨1, hindex⟩
-    simpa only [iteratedDeriv_succ, iteratedDeriv_zero, hfirstModel] using hfirst
+    simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using
+      hf.deriv_eq_linear_of_contDiffAt (hregular.of_le hregularOrder)
   have hsecondValue := hf.iteratedDeriv_two_eq_of_contDiffAt hregular
   have hzeroIterated : iteratedDeriv 0 f 0 = a₀ := by
     simpa only [iteratedDeriv_zero] using hzeroValue

@@ -1,12 +1,14 @@
 module
 
 public import ReasLib.Analysis.Matrix.SingularValues
+public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Data.PNat.Defs
 
 @[expose] public section
 
 open Matrix WithLp
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix RealSymmetricMatrixSpace
 
 noncomputable section
 
@@ -120,6 +122,157 @@ theorem matrix_schatten_two_norm_eq_sqrt_trace_transpose_mul
       Real.sqrt (Matrix.trace (Xᵀ * X)) := by
   rw [matrix_schatten_two_norm_eq_sqrt_sum_sq_singular_values]
   rw [sum_sq_singular_values_eq_trace_transpose_mul]
+
+namespace RealSymmetricMatrixSpace
+
+open scoped MatrixOrder
+
+/-- For an exponent `1 ≤ p ≤ ∞`, the spectral `p`-norm of a real symmetric matrix is the
+`ℓ_p` norm of its Hermitian eigenvalue vector, with eigenvalues counted with multiplicity. -/
+def spectralPNorm (p : Set.Ici (1 : ENNReal))
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
+  ‖WithLp.toLp (p : ENNReal) (mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues‖
+
+/-- The spectral `p`-norm is computed as the `WithLp` norm of the Hermitian eigenvalue vector. -/
+theorem spectralPNorm_eq_eigenvalueNorm (p : Set.Ici (1 : ENNReal))
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    spectralPNorm p X =
+      ‖WithLp.toLp (p : ENNReal) (mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues‖ :=
+  rfl
+
+/-- The `ℓ_p` norms of the eigenvalue vectors of a real symmetric matrix and its absolute
+value coincide. -/
+private theorem absEigenvalueLpNormEqOriginal (p : Set.Ici (1 : ENNReal))
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    ‖WithLp.toLp (p : ENNReal)
+        (mem_iff_isSymm.mp (abs X).property).isHermitian_of_real.eigenvalues‖ =
+      ‖WithLp.toLp (p : ENNReal) (mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues‖ := by
+  let hX := (mem_iff_isSymm.mp X.property).isHermitian_of_real
+  let hAbs := (mem_iff_isSymm.mp (abs X).property).isHermitian_of_real
+  change ‖WithLp.toLp (p : ENNReal) hAbs.eigenvalues‖ =
+    ‖WithLp.toLp (p : ENNReal) hX.eigenvalues‖
+  have hNonneg : ∀ i, 0 ≤ hAbs.eigenvalues i := fun i =>
+    (Matrix.nonneg_iff_posSemidef.mp (abs_nonneg X)).eigenvalues_nonneg i
+  have hNorm : ∀ i, ‖hAbs.eigenvalues i‖ = hAbs.eigenvalues i := fun i => by
+    rw [Real.norm_eq_abs, abs_of_nonneg (hNonneg i)]
+  by_cases hpTop : (p : ENNReal) = ⊤
+  · -- The supremum norm depends only on the range, including in dimension zero.
+    have hRange :
+        Set.range (fun i => ‖hAbs.eigenvalues i‖) = Set.range (fun i => ‖hX.eigenvalues i‖) := by
+      calc
+        Set.range (fun i => ‖hAbs.eigenvalues i‖) = Set.range hAbs.eigenvalues :=
+          congrArg Set.range (funext hNorm)
+        _ = spectrum ℝ ((abs X : Matrix (Fin n) (Fin n) ℝ)) :=
+          hAbs.spectrum_real_eq_range_eigenvalues.symm
+        _ = (fun z : ℝ => ‖z‖) '' spectrum ℝ X.val := by
+          rw [coe_abs]
+          exact CFC.spectrum_abs X.val hX.isSelfAdjoint
+        _ = Set.range (fun i => ‖hX.eigenvalues i‖) := by
+          rw [hX.spectrum_real_eq_range_eigenvalues]
+          exact (Set.range_comp' (fun z : ℝ => ‖z‖) hX.eigenvalues).symm
+    rw [hpTop, PiLp.norm_eq_ciSup, PiLp.norm_eq_ciSup]
+    change sSup (Set.range (fun i => ‖hAbs.eigenvalues i‖)) =
+      sSup (Set.range (fun i => ‖hX.eigenvalues i‖))
+    rw [hRange]
+  · -- For finite p, the trace comparison counts each eigenvalue with its multiplicity.
+    have hpPos : 0 < (p : ENNReal).toReal :=
+      ENNReal.toReal_pos (ne_of_gt (zero_lt_one.trans_le p.property)) hpTop
+    let f : ℝ → ℝ := fun x => x ^ (p : ENNReal).toReal
+    have hContinuous : Continuous f :=
+      Real.continuous_rpow_const hpPos.le
+    have hSum : ∑ i, f ‖hAbs.eigenvalues i‖ = ∑ i, f ‖hX.eigenvalues i‖ := calc
+      ∑ i, f ‖hAbs.eigenvalues i‖ = ∑ i, f (hAbs.eigenvalues i) := by
+        simp only [hNorm]
+      _ = (hAbs.cfc f).trace := by
+        simpa only [RCLike.ofReal_real_eq_id, id_eq] using
+          (hAbs.trace_cfc_eq_sum_map_eigenvalues f).symm
+      _ = (cfc (fun x : ℝ => f ‖x‖) X.val).trace := by
+        rw [← hAbs.cfc_eq, coe_abs]
+        simpa only [RCLike.ofReal_real_eq_id, id_eq] using
+          congrArg Matrix.trace
+            (cfc_comp_norm f X.val hX.isSelfAdjoint hContinuous.continuousOn).symm
+      _ = (hX.cfc (fun x : ℝ => f ‖x‖)).trace := by
+        rw [hX.cfc_eq]
+      _ = ∑ i, f ‖hX.eigenvalues i‖ := by
+        simpa only [RCLike.ofReal_real_eq_id, id_eq] using
+          hX.trace_cfc_eq_sum_map_eigenvalues (fun x : ℝ => f ‖x‖)
+    rw [PiLp.norm_eq_sum hpPos, PiLp.norm_eq_sum hpPos]
+    change (∑ i, f ‖hAbs.eigenvalues i‖) ^ (1 / (p : ENNReal).toReal) =
+      (∑ i, f ‖hX.eigenvalues i‖) ^ (1 / (p : ENNReal).toReal)
+    rw [hSum]
+
+/-- For every exponent `1 ≤ p ≤ ∞`, the spectral `p`-norm can also be computed from the
+eigenvalue vector of the symmetric absolute value. -/
+theorem spectralPNorm_eq_abs_eigenvalueNorm (p : Set.Ici (1 : ENNReal))
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    spectralPNorm p X =
+      ‖WithLp.toLp (p : ENNReal)
+        (mem_iff_isSymm.mp (abs X).property).isHermitian_of_real.eigenvalues‖ := by
+  rw [spectralPNorm_eq_eigenvalueNorm]
+  exact (absEigenvalueLpNormEqOriginal p X).symm
+
+end RealSymmetricMatrixSpace
+
+/-- For a positive integer `p`, the smoothing functional on real symmetric matrices is
+half the squared `ℓ_{2p}` norm of the eigenvalue vector. It is defined as half the
+`1/p` power of the trace of the `2p`-th matrix power. -/
+def squaredLpMatrixNormSmoothing (p : ℕ+)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
+  (1 / 2 : ℝ) * Real.rpow (π[2 * (p : ℕ)] X) (1 / (p : ℝ))
+
+/-- The smoothing functional at a positive integer `p` is half the `1/p` power of
+the trace of `X ^ (2p)`. -/
+theorem squaredLpMatrixNormSmoothing_eq_half_rpow_powerTrace (p : ℕ+)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    squaredLpMatrixNormSmoothing p X =
+      (1 / 2 : ℝ) * Real.rpow (π[2 * (p : ℕ)] X) (1 / (p : ℝ)) :=
+  rfl
+
+namespace RealSymmetricMatrixSpace
+
+/-- For each positive integer `p`, the smoothing functional of a real symmetric matrix
+is half the square of its spectral `2p`-norm. -/
+theorem squaredLpMatrixNormSmoothing_eq_half_sq_spectralPNorm (p : ℕ+)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    squaredLpMatrixNormSmoothing p X =
+      (1 / 2 : ℝ) *
+        spectralPNorm ⟨((2 * (p : ℕ) : ℕ) : ENNReal), by
+          change 1 ≤ ((2 * (p : ℕ) : ℕ) : ENNReal)
+          have hp := p.pos
+          exact_mod_cast (show 1 ≤ 2 * (p : ℕ) by omega)⟩ X ^ (2 : ℕ) := by
+  let k : ℕ := 2 * (p : ℕ)
+  have hk : 1 ≤ (k : ENNReal) := by
+    have hp := p.pos
+    exact_mod_cast (show 1 ≤ k by dsimp [k]; omega)
+  let hX := (mem_iff_isSymm.mp X.property).isHermitian_of_real
+  change squaredLpMatrixNormSmoothing p X =
+    (1 / 2 : ℝ) * spectralPNorm ⟨(k : ENNReal), hk⟩ X ^ (2 : ℕ)
+  have hNorm : spectralPNorm ⟨(k : ENNReal), hk⟩ X =
+      (∑ i, ‖hX.eigenvalues i‖ ^ k) ^ (1 / (k : ℝ)) := by
+    rw [spectralPNorm_eq_eigenvalueNorm]
+    exact @PiLp.norm_eq_of_nat (Fin n) _ (k : ENNReal) ⟨hk⟩ (fun _ => ℝ) _ k rfl
+      (WithLp.toLp (k : ENNReal) hX.eigenvalues)
+  have hTrace : (∑ i, ‖hX.eigenvalues i‖ ^ k) = π[k] X := by
+    calc
+      ∑ i, ‖hX.eigenvalues i‖ ^ k = ∑ i, hX.eigenvalues i ^ k := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Real.norm_eq_abs, pow_mul, pow_mul, sq_abs]
+      _ = (hX.cfc (fun x : ℝ => x ^ k)).trace := by
+        simpa only [RCLike.ofReal_real_eq_id, id_eq] using
+          (hX.trace_cfc_eq_sum_map_eigenvalues (fun x : ℝ => x ^ k)).symm
+      _ = π[k] X := by
+        rw [← hX.cfc_eq, cfc_pow_id X.val k hX.isSelfAdjoint, powerTrace_def]
+  have hNonneg : 0 ≤ π[k] X := by
+    rw [← hTrace]
+    exact Finset.sum_nonneg fun i _ => pow_nonneg (norm_nonneg _) _
+  have hExponent : (1 / (k : ℝ)) * (2 : ℕ) = 1 / (p : ℝ) := by
+    have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast p.pos
+    simp only [k, Nat.cast_mul, Nat.cast_ofNat]
+    field_simp [hp.ne']
+  rw [hNorm, hTrace, ← Real.rpow_mul_natCast hNonneg, hExponent]
+  rfl
+
+end RealSymmetricMatrixSpace
 
 end
 

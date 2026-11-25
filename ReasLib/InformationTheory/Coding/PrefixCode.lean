@@ -2,6 +2,7 @@ module
 
 public import ReasLib.InformationTheory.Entropy
 public import Mathlib.Data.List.Infix
+public import Mathlib.InformationTheory.Coding.UniquelyDecodable
 import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -18,7 +19,72 @@ structure PrefixCode (α : Type*) (E : Type*) where
 
 namespace PrefixCode
 
-variable {α E : Type*} [Fintype E]
+variable {α E : Type*}
+
+/-- Prefix-freeness forces the encoding map of a prefix code to be injective. -/
+theorem injective (C : PrefixCode α E) : Function.Injective C.encode := by
+  intro e₁ e₂ hencode
+  by_contra hne
+  exact (C.prefix_free hne) (hencode ▸ by simp)
+
+/-- The image of a prefix code is uniquely decodable as soon as no codeword is empty. -/
+theorem uniquelyDecodable (C : PrefixCode α E) (hε : ∀ e, C.encode e ≠ []) :
+    UniquelyDecodable (Set.range C.encode) := by
+  intro L₁
+  induction L₁ with
+  | nil =>
+      intro L₂ _ h₂ hflat
+      cases L₂ with
+      | nil => rfl
+      | cons w₂ t₂ =>
+          rcases h₂ w₂ (by simp) with ⟨e₂, rfl⟩
+          simp [hε e₂] at hflat
+  | cons w₁ t₁ ih =>
+      intro L₂ h₁ h₂ hflat
+      rcases h₁ w₁ (by simp) with ⟨e₁, rfl⟩
+      cases L₂ with
+      | nil =>
+          simp [hε e₁] at hflat
+      | cons w₂ t₂ =>
+          rcases h₂ w₂ (by simp) with ⟨e₂, rfl⟩
+          let W := C.encode e₁ ++ t₁.flatten
+          have hW : W = C.encode e₂ ++ t₂.flatten := hflat
+          have hcompare : C.encode e₁ <+: C.encode e₂ ∨ C.encode e₂ <+: C.encode e₁ := by
+            by_cases hlen : (C.encode e₁).length ≤ (C.encode e₂).length
+            · left
+              have htake₁ : W.take (C.encode e₁).length = C.encode e₁ := by
+                simp [W]
+              have htake₂ : W.take (C.encode e₂).length = C.encode e₂ := by
+                rw [hW]
+                simp
+              rw [← htake₁, ← htake₂]
+              exact (List.take_isPrefix_take).2 (Or.inl hlen)
+            · right
+              have hlen' : (C.encode e₂).length ≤ (C.encode e₁).length := le_of_not_ge hlen
+              have htake₁ : W.take (C.encode e₁).length = C.encode e₁ := by
+                simp [W]
+              have htake₂ : W.take (C.encode e₂).length = C.encode e₂ := by
+                rw [hW]
+                simp
+              rw [← htake₂, ← htake₁]
+              exact (List.take_isPrefix_take).2 (Or.inl hlen')
+          have heq : e₁ = e₂ := by
+            by_contra hne
+            cases hcompare with
+            | inl hprefix => exact (C.prefix_free hne) hprefix
+            | inr hprefix => exact (C.prefix_free (fun h ↦ hne h.symm)) hprefix
+          subst heq
+          have htail : t₁.flatten = t₂.flatten := by
+            exact (List.append_right_injective (C.encode e₁)) hflat
+          have h₁tail : ∀ w ∈ t₁, w ∈ Set.range C.encode := by
+            intro w hw
+            exact h₁ w (by simp [hw])
+          have h₂tail : ∀ w ∈ t₂, w ∈ Set.range C.encode := by
+            intro w hw
+            exact h₂ w (by simp [hw])
+          simpa using congrArg (List.cons (C.encode e₁)) (ih _ h₁tail h₂tail htail)
+
+variable [Fintype E]
 
 /-- The expected code length is the `p`-weighted sum of the codeword
 lengths. -/

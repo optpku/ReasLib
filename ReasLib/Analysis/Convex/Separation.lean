@@ -1,4 +1,6 @@
 module
+public import Mathlib.Analysis.Convex.Intrinsic
+import ReasLib.LinearAlgebra.AffineMap
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
@@ -382,3 +384,130 @@ theorem eq_iInter_closedHalfspaces {C : Set 𝓗} (hC_closed : IsClosed C)
   simpa only [halfspaces, hinner, Set.subset_def, Set.mem_setOf_eq] using hC.trans hreindex.symm
 
 end Convex
+
+section
+
+open Set
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- A nonempty convex set has nonempty interior when regarded as a subset of its affine span. -/
+private lemma exists_carrierInteriorPoint_of_nonemptyConvex {G : Set F}
+    (hG : Convex ℝ G) (hGne : G.Nonempty) :
+    ∃ y : _root_.affineSpan ℝ G, y ∈ interior (((↑) : _root_.affineSpan ℝ G → F) ⁻¹' G) := by
+  -- intrinsic interior is defined as ordinary interior in the affine-span carrier.
+  obtain ⟨x, hx⟩ := hGne.intrinsicInterior hG
+  rcases mem_intrinsicInterior.mp hx with ⟨y, hy, rfl⟩
+  exact ⟨y, hy⟩
+
+/-- For a convex set `G` in a finite-dimensional real normed space and a point `m` in its
+intrinsic frontier, there is an ambient affine functional with `a m ≤ a x` on `G` and
+strict inequality at some point of `G`. -/
+theorem Convex.exists_affineSeparator_of_mem_intrinsicFrontier {G : Set F} {m : F}
+    (hG : Convex ℝ G) (hm : m ∈ intrinsicFrontier ℝ G) :
+    ∃ a : F →ᵃ[ℝ] ℝ, (∀ x ∈ G, a m ≤ a x) ∧ ∃ y ∈ G, a m < a y := by
+  let Carrier : Set (_root_.affineSpan ℝ G) := ((↑) ⁻¹' G : Set (_root_.affineSpan ℝ G))
+  obtain ⟨mₛ, hmₛ, hm_coe⟩ :
+      ∃ y : _root_.affineSpan ℝ G, y ∈ frontier Carrier ∧ (y : F) = m := by
+    simpa [Carrier] using hm
+  have hGne : G.Nonempty := by
+    -- an intrinsic-frontier point belongs to the intrinsic closure, so the carrier
+    -- cannot be empty.
+    have hclosure : m ∈ intrinsicClosure ℝ G :=
+      intrinsicFrontier_subset_intrinsicClosure hm
+    exact (show (intrinsicClosure ℝ G).Nonempty from ⟨m, hclosure⟩).ofIntrinsicClosure
+  obtain ⟨uₛ, huₛ⟩ := exists_carrierInteriorPoint_of_nonemptyConvex hG hGne
+  -- Local instance justification (proof-local temporary data): the transported point mₛ supplies the affine span torsor nonemptiness needed by constVSub.
+  letI : Nonempty (_root_.affineSpan ℝ G) := ⟨mₛ⟩
+  let e := AffineIsometryEquiv.constVSub ℝ mₛ
+  let γ : (_root_.affineSpan ℝ G).direction →ᵃ[ℝ] F :=
+    (_root_.affineSpan ℝ G).subtype.comp e.symm.toAffineEquiv.toAffineMap
+  let H : Set (_root_.affineSpan ℝ G).direction := γ ⁻¹' G
+  have hH : H = e '' Carrier := by
+    ext v
+    constructor
+    · intro hv
+      refine ⟨e.symm v, ?_, e.apply_symm_apply v⟩
+      simpa [H, Carrier, γ]
+    · rintro ⟨x, hx, rfl⟩
+      simpa [H, Carrier, γ]
+  have hH_conv : Convex ℝ H := by
+    -- after translating the affine-span carrier so that `m` becomes `0`, the
+    -- carrier becomes an ordinary convex set in the direction space.
+    simpa [H, γ] using hG.affine_preimage γ
+  have hzero_frontier : (0 : (_root_.affineSpan ℝ G).direction) ∈ frontier H := by
+    rw [hH]
+    have hm_img : e mₛ ∈ e '' frontier Carrier := ⟨mₛ, hmₛ, rfl⟩
+    have hm_front : e mₛ ∈ frontier (e '' Carrier) := by
+      exact (e.toHomeomorph.image_frontier Carrier) ▸ hm_img
+    simpa [e] using hm_front
+  have hzero_not_mem_interior : (0 : (_root_.affineSpan ℝ G).direction) ∉ interior H := by
+    exact fun hzero_int ↦ hzero_frontier.2 hzero_int
+  have hH_int : (interior H).Nonempty := by
+    rw [hH]
+    have hu_img : e uₛ ∈ e '' interior Carrier := ⟨uₛ, huₛ, rfl⟩
+    have hu_int : e uₛ ∈ interior (e '' Carrier) := by
+      exact (e.toHomeomorph.image_interior Carrier) ▸ hu_img
+    exact ⟨e uₛ, hu_int⟩
+  obtain ⟨f, hf_ne, hf_le⟩ :=
+    geometric_hahn_banach_of_nonempty_interior_point hH_conv hzero_not_mem_interior hH_int
+  have hCarrier_top : affineSpan ℝ Carrier = ⊤ := by
+    exact @affineSpan_coe_preimage_eq_top ℝ F F _ _ _ _ G hGne.to_subtype
+  have hH_top : affineSpan ℝ H = ⊤ := by
+    rw [hH]
+    exact AffineMap.span_eq_top_of_surjective
+      (f := e.toAffineEquiv.toAffineMap) e.toAffineEquiv.surjective hCarrier_top
+  have hstrict_on_H : ∃ z ∈ H, f z < 0 := by
+    by_contra hno
+    have hEqZero : Set.EqOn f.toAffineMap (AffineMap.const ℝ _ (0 : ℝ)) H := by
+      intro z hz
+      have hz_nonneg : 0 ≤ f z := by
+        exact not_lt.mp (fun hzlt ↦ hno ⟨z, hz, hzlt⟩)
+      have hz_nonpos : f z ≤ 0 := by
+        simpa using hf_le z hz
+      have hz_zero : f z = 0 := le_antisymm hz_nonpos hz_nonneg
+      simpa using hz_zero
+    have hf_zero_aff : f.toAffineMap = AffineMap.const ℝ _ (0 : ℝ) :=
+      AffineMap.ext_on hH_top hEqZero
+    have hf_zero : f = 0 := by
+      ext z
+      have hz := congrArg (fun g : (_root_.affineSpan ℝ G).direction →ᵃ[ℝ] ℝ ↦ g z) hf_zero_aff
+      simpa using hz
+    exact hf_ne hf_zero
+  obtain ⟨z, hzH, hzlt⟩ := hstrict_on_H
+  let c : (_root_.affineSpan ℝ G) →ᵃ[ℝ] ℝ :=
+    ((-f).toAffineMap).comp e.toAffineEquiv.toAffineMap
+  obtain ⟨a, ha_ext⟩ := AffineSubspace.exists_affineMap_extension (_root_.affineSpan ℝ G) c
+  have ha_ge : ∀ x ∈ G, a m ≤ a x := by
+    intro x hx
+    let xₛ : _root_.affineSpan ℝ G := ⟨x, subset_affineSpan ℝ G hx⟩
+    have hxH : e xₛ ∈ H := by
+      simpa [H, Carrier, γ] using hx
+    have hx_nonpos : f (e xₛ) ≤ 0 := by
+      simpa using hf_le (e xₛ) hxH
+    -- the separator is normalized so that `a m = 0`, hence `a` is nonnegative on
+    -- all of `G`.
+    calc
+      a m = c mₛ := by simpa [hm_coe] using ha_ext mₛ
+      _ = 0 := by simp [c, e]
+      _ ≤ c xₛ := by
+        change 0 ≤ -f (e xₛ)
+        linarith
+      _ = a x := by simpa [xₛ] using (ha_ext xₛ).symm
+  have ha_strict : ∃ y ∈ G, a m < a y := by
+    rw [hH] at hzH
+    rcases hzH with ⟨yₛ, hyₛ, rfl⟩
+    refine ⟨(yₛ : F), ?_, ?_⟩
+    · simpa [Carrier] using hyₛ
+    · -- the nonzero separator is not constant on the carrier, giving a strict
+      -- supporting witness after extending back to the ambient space.
+      calc
+        a m = c mₛ := by simpa [hm_coe] using ha_ext mₛ
+        _ = 0 := by simp [c, e]
+        _ < c yₛ := by
+          change 0 < -f (e yₛ)
+          linarith
+        _ = a yₛ := by simpa using (ha_ext yₛ).symm
+  exact ⟨a, ha_ge, ha_strict⟩
+
+end

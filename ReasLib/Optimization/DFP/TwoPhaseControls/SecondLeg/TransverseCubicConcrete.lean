@@ -19,7 +19,7 @@ namespace DFP.SecondLeg
 
 /-- The unnormalized low-frame coordinate expression formed from the output metric and
 output gradient at a second-leg state. -/
-def lowGradientTransverseNumerator (x : ℝ × ℝ × ℝ) : ℝ :=
+@[expose] def lowGradientTransverseNumerator (x : ℝ × ℝ × ℝ) : ℝ :=
   let metric := outputMetric x.1 x.2.1 x.2.2
   let gradient := outputGradient x.1 x.2.1 x.2.2
   (metric 1 1 - RealSymmetric2.low (metric 0 0) (metric 0 1) (metric 1 1)) *
@@ -27,7 +27,7 @@ def lowGradientTransverseNumerator (x : ℝ × ℝ × ℝ) : ℝ :=
 
 /-- The `RealSymmetric2` low-eigenvector normalization of the output metric at a
 second-leg state. -/
-def lowGradientTransverseDenominator (x : ℝ × ℝ × ℝ) : ℝ :=
+@[expose] def lowGradientTransverseDenominator (x : ℝ × ℝ × ℝ) : ℝ :=
   let metric := outputMetric x.1 x.2.1 x.2.2
   RealSymmetric2.lowDenom (metric 0 0) (metric 0 1) (metric 1 1)
 

@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
@@ -44,5 +46,23 @@ lemma Metric.hasBoundedCenter_iff_isBounded {X : Type*} [PseudoMetricSpace X] [N
     refine ⟨p, B, ?_⟩
     intro x hx
     exact (Metric.mem_closedBall').1 (hB hx)
+
+/-- If every squared distance from `v k` to `xStar` is at most `2 * D`, the range of `v`
+lies in the closed ball about `xStar` of radius `Real.sqrt (2 * D)`. -/
+lemma Metric.range_subset_closedBall_of_norm_sub_sq_le {E : Type*} [SeminormedAddCommGroup E]
+    (xStar : E) (D : ℝ) (v : ℕ → E)
+    (hv : ∀ k, ‖v k - xStar‖ ^ 2 ≤ 2 * D) :
+    Set.range v ⊆ Metric.closedBall xStar (Real.sqrt (2 * D)) := by
+  rintro _ ⟨k, rfl⟩
+  rw [mem_closedBall_iff_norm]
+  exact Real.le_sqrt_of_sq_le (hv k)
+
+/-- A sequence whose squared distances to `xStar` are uniformly bounded by `2 * D` has
+bounded range, since the entire range lies in one closed ball. -/
+theorem Metric.isBounded_range_of_norm_sub_sq_le {E : Type*} [SeminormedAddCommGroup E]
+    (xStar : E) (D : ℝ) (v : ℕ → E)
+    (hv : ∀ k, ‖v k - xStar‖ ^ 2 ≤ 2 * D) :
+    Bornology.IsBounded (Set.range v) :=
+  Metric.isBounded_closedBall.subset (Metric.range_subset_closedBall_of_norm_sub_sq_le xStar D v hv)
 
 end

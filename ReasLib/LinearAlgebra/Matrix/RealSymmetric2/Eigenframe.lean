@@ -6,6 +6,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import ReasLib.Geometry.Euclidean.Plane.SignedAngle
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 
 public section
@@ -107,6 +108,28 @@ theorem frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
   rw [lowVector_apply, norm_smul, Real.norm_eq_abs, abs_inv,
     abs_of_pos hdenomPos, lowDenom_eq_norm_lowRaw]
   exact inv_mul_cancel₀ hraw
+
+/-- When both canonical low eigenvectors have nonzero normalization denominators,
+the two normalizing factors cancel from the signed-angle coordinate of their ordered
+frame product. -/
+theorem signedAngle_frame_lowVector_mul (a₁ b₁ d₁ a₂ b₂ d₂ : ℝ)
+    (h₁ : RealSymmetric2.lowDenom a₁ b₁ d₁ ≠ 0)
+    (h₂ : RealSymmetric2.lowDenom a₂ b₂ d₂ ≠ 0) :
+    EuclideanPlane.SignedAngle.coordinate
+        (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
+          EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) =
+      Real.arctan
+        (-(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
+            (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
+          ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
+              (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
+  unfold EuclideanPlane.SignedAngle.coordinate EuclideanPlane.frame
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
+    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
+  congr 1
+  field_simp [h₁, h₂]
+  ring
 
 /-- A positive base-point pairing with an analytic vector field persists on a positive-radius
 ball, using the fixed analytic low-eigenvector branch throughout. -/

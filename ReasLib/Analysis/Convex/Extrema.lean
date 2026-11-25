@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Extrema
+public import ReasLib.Analysis.Convex.Quasiconvex
 
 public section
 
@@ -19,3 +20,12 @@ theorem StrictConvexOn.lt_of_isLocalMinOn
   have hle : f x ≤ f xStar := le_of_not_gt hlt
   have hminX : IsMinOn f S x := fun y hy ↦ le_trans hle (hminStar hy)
   exact hxx (hf.eq_of_isMinOn hminStar hminX hxStar hx).symm
+
+/-- The set of feasible global minimizers of a convex function into an ordered module is convex. -/
+theorem ConvexOn.convex_constrained_problem_solutions
+    {𝕜 E β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
+    [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β]
+    [Module 𝕜 E] [Module 𝕜 β] [PosSMulMono 𝕜 β]
+    {s : Set E} {f : E → β} (hf : ConvexOn 𝕜 s f) :
+    Convex 𝕜 (constrained_problem_solutions f s) :=
+  hf.quasiconvexOn.convex_constrained_problem_solutions

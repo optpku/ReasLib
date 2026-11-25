@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Complex.BigOperators
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -24,5 +26,21 @@ theorem re_dotProduct_mulVec_ge_of_posSemidef_sub_smul_one {n : Type*}
   rw [sub_mulVec, smul_mulVec, one_mulVec, dotProduct_sub, dotProduct_smul, hnorm,
     smul_eq_mul, ← Complex.ofReal_mul, Complex.sub_re, Complex.ofReal_re] at h
   exact sub_nonneg.mp h
+
+/-- If subtracting `a` times the identity leaves a complex matrix positive
+semidefinite, then subtracting `b` times the identity also does so for any
+real `b ≤ a`. -/
+theorem PosSemidef.sub_real_smul_one_of_le {n : Type*} [DecidableEq n]
+    {A : Matrix n n ℂ} {a b : ℝ}
+    (hA : (A - (a : ℂ) • (1 : Matrix n n ℂ)).PosSemidef)
+    (hab : b ≤ a) :
+    (A - (b : ℂ) • (1 : Matrix n n ℂ)).PosSemidef := by
+  have hI := (Matrix.PosSemidef.one (n := n) (R := ℂ)).smul
+    (Complex.zero_le_real.mpr (sub_nonneg.mpr hab))
+  convert! hA.add hI using 1
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Complex.ofReal_sub]
+  ring
 
 end Matrix

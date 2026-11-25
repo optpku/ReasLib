@@ -63,3 +63,11 @@ lemma Real.continuousOn_of_preimage_eq_open_inter_rat
       exact hx'.2
   rw [hPreimage]
   exact hUOpen.preimage continuous_subtype_val
+
+/-- If a map is continuous at the ambient point underlying `x : E`, its restriction
+to `E` is continuous at `x` in the subtype topology. -/
+theorem ContinuousAt.restrict_domain
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+    (E : Set X) {x : E} (hf : ContinuousAt f (x : X)) :
+    ContinuousAt (E.restrict f) x :=
+  hf.comp continuousAt_subtype_val

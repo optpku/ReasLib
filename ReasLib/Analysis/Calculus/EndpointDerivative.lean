@@ -53,3 +53,29 @@ public theorem deriv_at_right_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ
   refine ⟨hderiv_Icc.differentiableWithinAt, ?_⟩
   exact hderiv_Icc.derivWithin hUD
 
+
+/-- The derivative within the closed interval at the left endpoint equals the usual
+derivative when `f` is differentiable there. -/
+public lemma derivWithin_left_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
+    (hfa : DifferentiableAt ℝ f a) (h₁ : a < b) :
+    derivWithin f (Set.Icc a b) a = deriv f a := by
+  have h := hfa.hasDerivAt
+  have hwithin : HasDerivWithinAt f (deriv f a) (Set.Icc a b) a := by
+    simpa [h.deriv] using h.hasDerivWithinAt (s := Set.Icc a b)
+  have hUD :
+      UniqueDiffWithinAt ℝ (Set.Icc a b) a :=
+    (uniqueDiffOn_Icc h₁) _ ⟨le_rfl, h₁.le⟩
+  exact hwithin.derivWithin hUD
+
+/-- The derivative within the closed interval at the right endpoint equals the usual
+derivative when `f` is differentiable there. -/
+public lemma derivWithin_right_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
+    (hfb : DifferentiableAt ℝ f b) (h₁ : a < b) :
+    derivWithin f (Set.Icc a b) b = deriv f b := by
+  have h := hfb.hasDerivAt
+  have hwithin : HasDerivWithinAt f (deriv f b) (Set.Icc a b) b := by
+    simpa [h.deriv] using h.hasDerivWithinAt (s := Set.Icc a b)
+  have hUD :
+      UniqueDiffWithinAt ℝ (Set.Icc a b) b :=
+    (uniqueDiffOn_Icc h₁) _ ⟨h₁.le, le_rfl⟩
+  exact hwithin.derivWithin hUD

@@ -687,3 +687,140 @@ lemma x_over_square_power_series :
     exact not_lt_of_ge hnge hnlt
 
 end ReasLib
+
+/-- convert `|x| < 1` into the norm inequality
+`‖x‖ < 1` used by geometric-series lemmas. -/
+private lemma ReasLib.RealGeometric.norm_lt_one_of_abs_lt_one
+    {x : ℝ} (hx : |x| < 1) : ‖x‖ < 1 := by
+  simpa [Real.norm_eq_abs] using hx
+
+/-- rewrite the geometric-series sum in the form
+`1 / (1 - x)`. -/
+private lemma ReasLib.RealGeometric.tsum_eq_one_div
+    {x : ℝ} (hx : ‖x‖ < 1) :
+    (∑' n : ℕ, x ^ n) = 1 / (1 - x) := by
+  have hHasSum : HasSum (fun n : ℕ => x ^ n) ((1 - x)⁻¹) :=
+    hasSum_geometric_of_norm_lt_one hx
+  have hTsum : (∑' n : ℕ, x ^ n) = (1 - x)⁻¹ := hHasSum.tsum_eq
+  simpa [one_div] using hTsum
+
+/-- for every real number x with |x| < 1, the geometric
+series ∑' n : ℕ, x^n converges and equals 1 / (1 - x). -/
+theorem ReasLib.geometricSeries_summable_tsum
+    (x : ℝ) (hx : |x| < 1) :
+    Summable (fun n : ℕ => x ^ n) ∧
+      (∑' n : ℕ, x ^ n) = 1 / (1 - x) := by
+  have hNorm : ‖x‖ < 1 := ReasLib.RealGeometric.norm_lt_one_of_abs_lt_one hx
+  have hSummable : Summable (fun n : ℕ => x ^ n) :=
+    (hasSum_geometric_of_norm_lt_one (ξ := x) hNorm).summable
+  have hTsum : (∑' n : ℕ, x ^ n) = 1 / (1 - x) :=
+    ReasLib.RealGeometric.tsum_eq_one_div (x := x) hNorm
+  exact And.intro hSummable hTsum
+
+/-- convert `|x - 1/2| < 1/2` into the norm bound
+`‖2 * (x - 1/2)‖ < 1` used by geometric-series lemmas. -/
+private lemma ReasLib.RealGeometric.norm_lt_one_scaledShift
+    {x : ℝ} (hx : |x - (1 / 2 : ℝ)| < (1 / 2 : ℝ)) :
+    ‖(2 : ℝ) * (x - (1 / 2 : ℝ))‖ < 1 := by
+  have hmul : (2 : ℝ) * |x - (1 / 2 : ℝ)| < (2 : ℝ) * (1 / 2 : ℝ) := by
+    have htwo : (0 : ℝ) < 2 := by
+      norm_num
+    exact mul_lt_mul_of_pos_left hx htwo
+  have hAbs : |(2 : ℝ) * (x - (1 / 2 : ℝ))| < 1 := by
+    calc
+      |(2 : ℝ) * (x - (1 / 2 : ℝ))|
+          = |(2 : ℝ)| * |x - (1 / 2 : ℝ)| := by
+            rw [abs_mul]
+      _ = (2 : ℝ) * |x - (1 / 2 : ℝ)| := by
+            norm_num
+      _ < (2 : ℝ) * (1 / 2 : ℝ) := hmul
+      _ = 1 := by
+            norm_num
+  simpa [Real.norm_eq_abs] using hAbs
+
+/-- rewrite the centered-series term as a scaled
+geometric term in the ratio `2 * (x - 1/2)`. -/
+private lemma ReasLib.RealGeometric.centeredTerm_eq_scaledGeometric
+    (x : ℝ) (n : ℕ) :
+    (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n =
+      2 * ((2 : ℝ) * (x - (1 / 2 : ℝ))) ^ n := by
+  calc
+    (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n
+        = ((2 : ℝ) ^ n * 2) * (x - (1 / 2 : ℝ)) ^ n := by
+            rw [pow_succ]
+    _ = 2 * ((2 : ℝ) ^ n * (x - (1 / 2 : ℝ)) ^ n) := by
+          ring
+    _ = 2 * ((2 : ℝ) * (x - (1 / 2 : ℝ))) ^ n := by
+          rw [← mul_pow]
+
+/-- the centered geometric series has the
+closed-form sum `2 * (1 - 2*(x - 1/2))⁻¹`. -/
+private lemma ReasLib.RealGeometric.hasSum_centeredSeries
+    {x : ℝ} (hx : |x - (1 / 2 : ℝ)| < (1 / 2 : ℝ)) :
+    HasSum
+      (fun n : ℕ => (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n)
+      (2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹) := by
+  have hNorm : ‖(2 : ℝ) * (x - (1 / 2 : ℝ))‖ < 1 :=
+    ReasLib.RealGeometric.norm_lt_one_scaledShift hx
+  have hGeom :
+      HasSum
+        (fun n : ℕ => ((2 : ℝ) * (x - (1 / 2 : ℝ))) ^ n)
+        ((1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹) :=
+    hasSum_geometric_of_norm_lt_one hNorm
+  have hScaled :
+      HasSum
+        (fun n : ℕ => 2 * (((2 : ℝ) * (x - (1 / 2 : ℝ))) ^ n))
+        (2 * ((1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹)) :=
+    hGeom.mul_left (2 : ℝ)
+  have hTermEq :
+      (fun n : ℕ => (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n) =
+        (fun n : ℕ => 2 * (((2 : ℝ) * (x - (1 / 2 : ℝ))) ^ n)) := by
+    funext n
+    exact ReasLib.RealGeometric.centeredTerm_eq_scaledGeometric x n
+  convert hScaled using 1
+
+/-- simplify the centered closed form to
+`1 / (1 - x)`. -/
+private lemma ReasLib.RealGeometric.centeredSumValue
+    (x : ℝ) :
+    2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹ = 1 / (1 - x) := by
+  by_cases h : 1 - x = 0
+  · have hx : x = 1 := by
+      linarith
+    subst hx
+    norm_num
+  · have hrewrite : 1 - (2 : ℝ) * (x - (1 / 2 : ℝ)) = 2 * (1 - x) := by
+      ring
+    rw [hrewrite, one_div]
+    have htwo : (2 : ℝ) ≠ 0 := by
+      norm_num
+    have hmul : 2 * (1 - x) ≠ 0 := mul_ne_zero htwo h
+    field_simp [h, hmul]
+
+/-- if `x : ℝ` satisfies `|x - 1/2| < 1/2`, then the geometric
+series `∑' n : ℕ, 2^(n+1) * (x - 1/2)^n` converges and equals `1 / (1 - x)`. -/
+theorem ReasLib.centeredGeometricSeries_summable_tsum
+    (x : ℝ) (hx : |x - (1 / 2 : ℝ)| < (1 / 2 : ℝ)) :
+    Summable (fun n : ℕ => (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n) ∧
+      (∑' n : ℕ, (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n) = 1 / (1 - x) := by
+  have hHasSum :
+      HasSum
+        (fun n : ℕ => (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n)
+        (2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹) :=
+    ReasLib.RealGeometric.hasSum_centeredSeries hx
+  have hSummable :
+      Summable (fun n : ℕ => (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n) :=
+    hHasSum.summable
+  have hTsumAux :
+      (∑' n : ℕ, (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n) =
+        2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹ :=
+    hHasSum.tsum_eq
+  have hValueRewrite :
+      2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹ = 1 / (1 - x) :=
+    ReasLib.RealGeometric.centeredSumValue x
+  constructor
+  · exact hSummable
+  · calc
+      (∑' n : ℕ, (2 : ℝ) ^ (n + 1) * (x - (1 / 2 : ℝ)) ^ n)
+          = 2 * (1 - (2 : ℝ) * (x - (1 / 2 : ℝ)))⁻¹ := hTsumAux
+      _ = 1 / (1 - x) := hValueRewrite

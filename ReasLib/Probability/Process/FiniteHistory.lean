@@ -1,5 +1,7 @@
 module
 
+public import ReasLib.Probability.Process.Filtration
+
 public import Mathlib.Probability.Process.Predictable
 public import ReasLib.MeasureTheory.MeasurableSpace.FactorsThrough
 
@@ -65,3 +67,112 @@ theorem isStronglyPredictable_coinTossFiltration_iff (hD : ∀ n, Measurable (D 
   exact and_congr (slice 0 (H 0)) (forall_congr' fun n ↦ slice n (H (n + 1)))
 
 end ProbabilityTheory
+
+public section
+
+open MeasureTheory
+
+namespace ProbabilityTheory
+
+universe u v w
+
+variable {Ω : Type u} [mΩ : MeasurableSpace Ω]
+variable {T : Type v} [LinearOrder T]
+variable {E : Type w} [mE : MeasurableSpace E]
+
+/-- The event that a process realizes the prescribed finite history `states` at the times
+`times`. -/
+@[expose] def finiteHistoryEvent {n : ℕ} (X : T → Ω → E) (times : Fin (n + 1) → T)
+    (states : Fin (n + 1) → E) : Set Ω :=
+  {ω | ∀ k, X (times k) ω = states k}
+
+/-- `finiteHistoryEvent X times states` is the singleton fiber of the
+history tuple `ω ↦ (k ↦ X (times k) ω)`. -/
+lemma finiteHistoryEvent_eq_preimage_historyTuple {n : ℕ} (X : T → Ω → E)
+    (times : Fin (n + 1) → T) (states : Fin (n + 1) → E) :
+    finiteHistoryEvent X times states = (fun ω k ↦ X (times k) ω) ⁻¹' {states} := by
+  -- Proof comment: prescribing the whole finite history is exactly requiring the history tuple to
+  -- hit the singleton value `states`.
+  ext ω
+  simp [finiteHistoryEvent, funext_iff]
+
+/-- The finite-history tuple is measurable with respect to the generated
+filtration at its terminal time. -/
+lemma historyTuple_comap_le_generatedFiltrationSpace {n : ℕ} (X : T → Ω → E)
+    (times : Fin (n + 1) → T) (htimes : StrictMono times) :
+    MeasurableSpace.comap (fun ω k ↦ X (times k) ω) inferInstance ≤
+      generatedFiltrationSpace X (times (Fin.last n)) := by
+  -- Proof comment: every coordinate of the history tuple comes from a time at most the terminal
+  -- time `times (Fin.last n)`, so the tuple is measurable for that generated filtration.
+  have hmeas :
+      Measurable[generatedFiltrationSpace X (times (Fin.last n))]
+        (fun ω k ↦ X (times k) ω) := by
+    refine @measurable_pi_lambda Ω (Fin (n + 1)) (fun _ ↦ E)
+      (generatedFiltrationSpace X (times (Fin.last n))) (fun _ ↦ mE) _ fun k ↦ ?_
+    refine measurable_iff_comap_le.mpr ?_
+    exact le_iSup_of_le (times k) <| le_iSup_of_le
+      (htimes.monotone (Fin.le_last k)) le_rfl
+  simpa using hmeas.comap_le
+
+/-- A finite-history atom is measurable once every process coordinate is
+measurable. -/
+lemma measurableSet_finiteHistoryEvent {n : ℕ} (X : T → Ω → E)
+    [MeasurableSingletonClass E]
+    (times : Fin (n + 1) → T) (states : Fin (n + 1) → E) (hX : ∀ t, Measurable (X t)) :
+    MeasurableSet (finiteHistoryEvent X times states) := by
+  -- Proof comment: the history event is the preimage of the measurable singleton `{states}`
+  -- under the finite intersection of coordinate singleton fibers.
+  simpa only [finiteHistoryEvent, Set.setOf_forall, Set.preimage, Set.mem_singleton_iff] using
+    MeasurableSet.iInter fun k ↦ (hX (times k)) (measurableSet_singleton (states k))
+
+/-- Every finite-history atom lies inside the fiber of its terminal
+observed state. -/
+lemma finiteHistoryEvent_subset_terminalFiber {n : ℕ} (X : T → Ω → E)
+    (times : Fin (n + 1) → T) (states : Fin (n + 1) → E) :
+    finiteHistoryEvent X times states ⊆
+      {ω | X (times (Fin.last n)) ω = states (Fin.last n)} := by
+  -- Proof comment: any realization of the whole history in particular realizes the terminal
+  -- coordinate of that history.
+  intro ω hω
+  exact hω (Fin.last n)
+
+/-- Intersecting a finite-history event with the present-state fiber
+`{X s = j}` appends the observation `(s, j)` to the history. -/
+lemma finiteHistoryEvent_inter_present_eq_snoc {n : ℕ} (X : T → Ω → E)
+    (times : Fin (n + 1) → T) (states : Fin (n + 1) → E) (s : T) (j : E) :
+    finiteHistoryEvent X times states ∩ {ω | X s ω = j} =
+      finiteHistoryEvent X (Fin.snoc times s) (Fin.snoc states j) := by
+  -- Proof comment: intersecting with the present-state fiber appends one more coordinate
+  -- condition to the existing finite history.
+  ext ω
+  constructor
+  · rintro ⟨hω, hsω⟩ k
+    rcases Fin.eq_castSucc_or_eq_last k with ⟨k', rfl⟩ | rfl
+    · simpa [Fin.snoc_castSucc] using hω k'
+    · simpa [Fin.snoc_last] using hsω
+  · intro hω
+    refine ⟨?_, ?_⟩
+    · intro k
+      simpa [Fin.snoc_castSucc] using hω k.castSucc
+    · simpa [Fin.snoc_last] using hω (Fin.last (n + 1))
+
+/-- A history atom can be partitioned by the present-state fibers at time
+`s`. -/
+lemma finiteHistoryEvent_eq_iUnion_presentSlices {n : ℕ} (X : T → Ω → E)
+    (times : Fin (n + 1) → T) (states : Fin (n + 1) → E) (s : T) :
+    finiteHistoryEvent X times states =
+      ⋃ j : E, finiteHistoryEvent X times states ∩ {ω | X s ω = j} := by
+  -- Proof comment: every realization belongs to the slice determined by its present state, and
+  -- every such slice is contained in the original history event.
+  ext ω
+  constructor
+  · intro hω
+    refine Set.mem_iUnion.2 ⟨X s ω, ?_⟩
+    exact ⟨hω, rfl⟩
+  · intro hω
+    rcases Set.mem_iUnion.1 hω with ⟨j, hj⟩
+    exact hj.1
+
+end ProbabilityTheory
+
+end

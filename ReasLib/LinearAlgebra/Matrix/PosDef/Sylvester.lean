@@ -26,6 +26,14 @@ namespace Matrix
 
 open ADMM.UnitCircle (hermitianTwoByTwo)
 
+/-- The two-by-two matrix with real diagonal entries and conjugate off-diagonal
+entries is Hermitian. -/
+theorem isHermitian_hermitianTwoByTwo (a d : ℝ) (b : ℂ) :
+    (hermitianTwoByTwo a d b).IsHermitian := by
+  apply Matrix.IsHermitian.ext
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp [hermitianTwoByTwo]
+
 /-- For a nonzero first pivot, the Hermitian matrix is the congruence of a diagonal
 matrix by a unit upper triangular matrix. -/
 theorem hermitianTwoByTwo_factorization {a d : ℝ} {b : ℂ} (ha : a ≠ 0) :
@@ -100,7 +108,23 @@ end ADMM.UnitCircle
 
 namespace Matrix.IsHermitian
 
-open ADMM.UnitCircle (hermitian_eq_twoByTwo hermitianTwoByTwo_det hermitianTwoByTwo_posDef)
+open ADMM.UnitCircle
+  (hermitianTwoByTwo hermitian_eq_twoByTwo hermitianTwoByTwo_det hermitianTwoByTwo_posDef)
+
+/-- A complex Hermitian two-by-two matrix whose diagonal and upper-right entries
+share a real factor `d` is `d` times the Hermitian matrix formed from the real
+parts of the residual diagonal entries and the residual upper-right entry.
+Taking real parts allows the factor to be zero and imposes no realness
+assumption on the residual diagonal entries. -/
+theorem eq_smul_hermitianTwoByTwo_of_entries {Q : Matrix (Fin 2) (Fin 2) ℂ}
+    (hQ : Q.IsHermitian) (d : ℝ) (a b c : ℂ)
+    (h00 : Q 0 0 = (d : ℂ) * a) (h11 : Q 1 1 = (d : ℂ) * b)
+    (h01 : Q 0 1 = (d : ℂ) * c) :
+    Q = (d : ℂ) • hermitianTwoByTwo a.re b.re c := by
+  conv_lhs => rw [hermitian_eq_twoByTwo hQ]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [hermitianTwoByTwo, h00, h11, h01, Complex.mul_re]
 
 /-- A complex Hermitian matrix on `Fin 2` is positive definite if the real parts of
 its first diagonal entry and its determinant are both strictly positive. -/

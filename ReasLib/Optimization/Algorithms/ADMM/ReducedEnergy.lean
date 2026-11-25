@@ -103,3 +103,64 @@ theorem reduced_increment_summable {m : ℕ} {γ : ℝ} (hγ : 0 < γ)
   simpa only [← mul_assoc, inv_mul_cancel₀ hhalf, one_mul] using hs.mul_left (γ / 2)⁻¹
 
 end ADMM.ConvergenceProof
+
+namespace ADMM.UnitCircle.Supply
+
+open ADMM.ConvergenceProof (coordinateSquare coordinateSquare_nonneg)
+
+/-- Young's inequality controls coordinate pairings without depending on the
+supremum norm instance of the coordinate function type. -/
+theorem abs_dotProduct_le_square {m : ℕ} (x y : Fin m → ℝ) :
+    |dotProduct x y| ≤ (coordinateSquare x + coordinateSquare y) / 2 := by
+  have hp := coordinateSquare_nonneg (x + y)
+  have hm := coordinateSquare_nonneg (x - y)
+  simp only [coordinateSquare, add_dotProduct, sub_dotProduct, dotProduct_add,
+    dotProduct_sub] at hp hm
+  rw [dotProduct_comm y x] at hp hm
+  apply abs_le.mpr
+  constructor <;> dsimp only [coordinateSquare] <;> linarith
+
+end ADMM.UnitCircle.Supply
+
+namespace ADMM.ConvergenceProof
+
+/-- A symmetric Young bound with an arbitrary real coefficient, in the
+coordinate inner product used by the normalized ADMM orbit. -/
+lemma coordinate_young_abs {m : ℕ} (a : ℝ) (d r : Fin m → ℝ) :
+    2 * a * dotProduct d r ≤ |a| * (coordinateSquare d + coordinateSquare r) := by
+  have hsign : a * dotProduct d r ≤ |a| * |dotProduct d r| := by
+    rw [← abs_mul]
+    exact le_abs_self _
+  have hscale := mul_le_mul_of_nonneg_left
+    (ADMM.UnitCircle.Supply.abs_dotProduct_le_square d r)
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (abs_nonneg a))
+  calc
+    2 * a * dotProduct d r = 2 * (a * dotProduct d r) := by ring
+    _ ≤ 2 * (|a| * |dotProduct d r|) := mul_le_mul_of_nonneg_left hsign (by norm_num)
+    _ = (2 * |a|) * |dotProduct d r| := by ring
+    _ ≤ (2 * |a|) * ((coordinateSquare d + coordinateSquare r) / 2) := hscale
+    _ = |a| * (coordinateSquare d + coordinateSquare r) := by ring
+
+/-- Classical one-step descent, using monotonicity between two consecutive
+second-block graph points. For a nonnegative relaxation parameter and
+a nonnegative sum of block pairings, the primal-dual energy is augmented by
+the weighted residual square from the preceding step. -/
+lemma classical_energy_step {m : ℕ} {γ : ℝ} (hγ : 0 ≤ γ)
+    (η₀ η₁ w₀ w₁ rprev : Fin m → ℝ)
+    (hpair : 0 ≤
+      dotProduct (η₀ - γ • w₀ - (η₁ + (w₁ - w₀))) (η₁ + (w₁ - w₀)) +
+        dotProduct (γ • w₀ + (w₁ - w₀)) η₁)
+    (hadj : 0 ≤ dotProduct (η₁ - η₀) ((w₁ - w₀) + (γ - 1) • rprev)) :
+    (γ ^ 2 * coordinateSquare w₁ + γ * coordinateSquare η₁ +
+        γ * |γ - 1| * coordinateSquare (w₁ - w₀)) +
+      γ * (1 - |γ - 1|) * coordinateSquare (η₁ - η₀) +
+      γ * (2 - γ - |γ - 1|) * coordinateSquare (w₁ - w₀) ≤
+    γ ^ 2 * coordinateSquare w₀ + γ * coordinateSquare η₀ +
+      γ * |γ - 1| * coordinateSquare rprev := by
+  have heq := reduced_energy_identity γ η₀ η₁ w₀ w₁
+  have hy := coordinate_young_abs (γ - 1) (η₁ - η₀) rprev
+  simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at hadj
+  nlinarith [mul_nonneg hγ hpair, mul_nonneg hγ hadj,
+    mul_le_mul_of_nonneg_left hy hγ]
+
+end ADMM.ConvergenceProof

@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
 public section
@@ -18,12 +19,16 @@ open scoped EuclideanSpace Matrix
 namespace EuclideanPlane
 
 /-- The orientation of the Euclidean plane determined by its standard orthonormal basis. -/
-def orientation : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) :=
+@[expose] def orientation : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) :=
   (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
 
 /-- Counterclockwise right-angle rotation in standard Euclidean coordinates. -/
-def perp : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+@[expose] def perp : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   orientation.rightAngleRotation
+
+/-- The coordinate matrix of counterclockwise rotation through `π / 2` in the Euclidean plane. -/
+@[expose] def quarterTurnMatrix : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![0, -1; 1, 0]
 
 /-- The standard orientation's volume form is the determinant in the standard orthonormal basis. -/
 private lemma volumeForm_eq_standardBasisDet :
@@ -32,7 +37,7 @@ private lemma volumeForm_eq_standardBasisDet :
   exact orientation.volumeForm_robust (EuclideanSpace.basisFun (Fin 2) ℝ) rfl
 
 /-- The standard oriented area form is the usual coordinate determinant. -/
-private lemma standardAreaForm_apply (x y : EuclideanSpace ℝ (Fin 2)) :
+theorem standardAreaForm_apply (x y : EuclideanSpace ℝ (Fin 2)) :
     orientation.areaForm x y = x 0 * y 1 - x 1 * y 0 := by
   -- Pass through the volume form and evaluate its determinant in standard coordinates.
   simp only [Orientation.areaForm_to_volumeForm, volumeForm_eq_standardBasisDet,
@@ -62,8 +67,18 @@ theorem perp_apply (x : EuclideanSpace ℝ (Fin 2)) :
         orientation.inner_rightAngleRotation_left x (EuclideanSpace.basisFun (Fin 2) ℝ 1)
       _ = x 0 := by simp [standardAreaForm_apply]
 
+/-- The quarter-turn matrix acts as the positively oriented right-angle rotation. -/
+theorem quarterTurnMatrix_toEuclideanLin (x : EuclideanSpace ℝ (Fin 2)) :
+    Matrix.toEuclideanLin quarterTurnMatrix x = perp x := by
+  -- Rewrite the geometric quarter-turn in coordinates, then evaluate each matrix row.
+  rw [perp_apply]
+  ext i
+  fin_cases i
+  · simp [Matrix.toLpLin_apply, quarterTurnMatrix, dotProduct, Fin.sum_univ_two]
+  · simp [Matrix.toLpLin_apply, quarterTurnMatrix, dotProduct, Fin.sum_univ_two]
+
 /-- Rotation of the standard Euclidean plane by an oriented angle. -/
-def rotation (theta : Real.Angle) :
+@[expose] def rotation (theta : Real.Angle) :
     EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   orientation.rotation theta
 
@@ -74,7 +89,7 @@ theorem rotation_apply (theta : Real.Angle) (x : EuclideanSpace ℝ (Fin 2)) :
   rfl
 
 /-- The standard-coordinate matrix of rotation by `theta`. -/
-def rotationMatrix (theta : Real.Angle) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def rotationMatrix (theta : Real.Angle) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![theta.cos, -theta.sin; theta.sin, theta.cos]
 
 /-- The matrix of the bundled rotation in the standard Euclidean basis is `rotationMatrix`. -/
@@ -126,7 +141,7 @@ theorem det_rotationMatrix (theta : Real.Angle) :
   exact orientation.det_rotation theta
 
 /-- The matrix whose columns are a vector and its positively oriented perpendicular. -/
-def frame (e : EuclideanSpace ℝ (Fin 2)) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def frame (e : EuclideanSpace ℝ (Fin 2)) : Matrix (Fin 2) (Fin 2) ℝ :=
   fun i ↦ ![e i, perp e i]
 
 /-- Frame coordinates reconstruct the corresponding linear combination of `e` and `perp e`. -/

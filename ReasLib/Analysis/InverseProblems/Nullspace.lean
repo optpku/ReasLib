@@ -33,4 +33,23 @@ theorem nullspaceComponent_eq_sub_orthogonalProjection (K : H →L[ℝ] F) (fTru
   rw [nullspaceComponent_eq_starProjection]
   exact eq_sub_iff_add_eq.mpr (K.ker.starProjection_add_starProjection_orthogonal fTrue)
 
+/-- The nullspace component of `x` belongs to the kernel of `K`. -/
+theorem nullspaceComponent_mem_ker (K : H →L[ℝ] F) (x : H) :
+    nullspaceComponent K x ∈ K.ker := by
+  rw [nullspaceComponent_eq_starProjection]
+  exact K.ker.starProjection_apply_mem x
+
+/-- Subtracting the nullspace component of `x` leaves a vector orthogonal to the kernel of `K`. -/
+theorem sub_nullspaceComponent_mem_kerOrthogonal (K : H →L[ℝ] F) (x : H) :
+    x - nullspaceComponent K x ∈ K.kerᗮ := by
+  rw [nullspaceComponent_eq_starProjection]
+  exact Submodule.sub_starProjection_mem_orthogonal (K := K.ker) x
+
+/-- Removing the orthogonal projection of `x` onto the kernel of `K` leaves `K x` unchanged. -/
+theorem map_sub_nullspaceComponent (K : H →L[ℝ] F) (x : H) :
+    K (x - nullspaceComponent K x) = K x := by
+  have hNull : K (nullspaceComponent K x) = 0 :=
+    LinearMap.mem_ker.mp (nullspaceComponent_mem_ker K x)
+  rw [map_sub, hNull, sub_zero]
+
 end FilterRegularization

@@ -3,6 +3,11 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import ReasLib.MeasureTheory.Measure.Stieltjes
 
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import ReasLib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.MeasureTheory.Measure.Prod
+
 public section
 
 open Set
@@ -67,5 +72,66 @@ theorem existsUnique_sigmaFinite_pi_of_finite_or_stieltjes
     exact @Measure.pi_pi _ _ _ _ μs (fun i ↦ (hμs i).sigmaFinite) (fun i ↦ Ioc (a i) (b i))
   · intro ν hν
     exact (pi_eq_of_Ioc μs hspan hν.2).symm
+
+/-- On `Fin n`, the product of one-dimensional `withDensity` measures is
+the `withDensity` measure of the coordinatewise product density. -/
+lemma pi_fin_withDensity {n : ℕ}
+    (g : Fin n → ℝ → ENNReal) (hg : ∀ i, Measurable (g i))
+    [∀ i, IsFiniteMeasure (volume.withDensity (g i))] :
+    Measure.pi (fun i ↦ volume.withDensity (g i)) =
+      volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i, g i (x i)) := by
+  induction n with
+  | zero =>
+      -- Proof comment: in dimension `0`, both measures are the unit mass on the unique point.
+      calc
+        Measure.pi (fun i : Fin 0 ↦ volume.withDensity (g i))
+            = Measure.dirac (fun i ↦ i.elim0) := by
+                simpa using
+                  (Measure.pi_of_empty
+                    (μ := fun i : Fin 0 ↦ volume.withDensity (g i))
+                    (x := fun i ↦ i.elim0))
+        _ = (volume : Measure (Fin 0 → ℝ)) := by
+              simpa using
+                (Measure.volume_pi_eq_dirac
+                  (α := fun _ : Fin 0 ↦ ℝ) (x := fun i ↦ i.elim0)).symm
+        _ = volume.withDensity (fun x : Fin 0 → ℝ ↦ ∏ i : Fin 0, g i (x i)) := by
+              simp
+  | succ n ihn =>
+      let e : (Fin (n + 1) → ℝ) ≃ᵐ ℝ × (Fin n → ℝ) :=
+        MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0
+      have htail_meas :
+          Measurable (fun x : Fin n → ℝ ↦ ∏ i : Fin n, g i.succ (x i)) := by
+        exact Finset.measurable_prod Finset.univ fun i _ ↦
+          (hg i.succ).comp (continuous_apply i).measurable
+      have hprod_meas :
+          Measurable (fun x : Fin (n + 1) → ℝ ↦ ∏ i : Fin (n + 1), g i (x i)) := by
+        exact Finset.measurable_prod Finset.univ fun i _ ↦
+          (hg i).comp (continuous_apply i).measurable
+
+      apply (MeasurableEmbedding.map_injective e.measurableEmbedding)
+      calc
+        Measure.map e (Measure.pi (fun i : Fin (n + 1) ↦ volume.withDensity (g i)))
+            = (volume.withDensity (g 0)).prod
+                (Measure.pi (fun i : Fin n ↦ volume.withDensity (g i.succ))) := by
+              simpa [e] using
+                (measurePreserving_piFinSuccAbove
+                  (fun i : Fin (n + 1) ↦ volume.withDensity (g i)) 0).map_eq
+        _ = (volume.withDensity (g 0)).prod
+              (volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i : Fin n, g i.succ (x i))) := by
+              rw [ihn (g := fun i : Fin n ↦ g i.succ) (hg := fun i ↦ hg i.succ)]
+        _ = ((volume : Measure ℝ).prod (volume : Measure (Fin n → ℝ))).withDensity
+              (fun z : ℝ × (Fin n → ℝ) ↦ g 0 z.1 * ∏ i : Fin n, g i.succ (z.2 i)) := by
+              rw [prod_withDensity (hg 0) htail_meas]
+        _ = Measure.map e
+              (volume.withDensity (fun x : Fin (n + 1) → ℝ ↦ ∏ i : Fin (n + 1), g i (x i))) := by
+              symm
+              simpa [e, Measure.volume_eq_prod, hprod_meas, htail_meas, MeasurableEquiv.piFinSuccAbove_symm_apply,
+                Fin.insertNthEquiv, Fin.prod_univ_succ, Fin.insertNth_zero, Fin.zero_succAbove,
+                cast_eq, Fin.cons_zero, Fin.cons_succ] using
+                map_withDensity_of_volumePreserving
+                  (e := e)
+                  (hpres := volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) ↦ ℝ) 0)
+                  (g := fun x : Fin (n + 1) → ℝ ↦ ∏ i : Fin (n + 1), g i (x i))
+                  hprod_meas
 
 end MeasureTheory.Measure

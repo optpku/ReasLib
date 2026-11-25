@@ -106,6 +106,36 @@ private lemma mem_coeffCone_erase (s : Finset ι) (V : ι → E)
       have k'jpos : 0 < k' j := by simp [k']; simp at kjpos; exact Ne.lt_of_le kjneq0 kjpos
       apply pos_case k' k'sum0 j k'jpos
 
+/-- Each point in the pointed cone hull of a finite linearly dependent family
+belongs to the hull of the family with some generator erased. -/
+theorem PointedCone.exists_mem_hull_finset_erase_of_not_linearIndependent
+    {s : Finset ι} {V : ι → E}
+    (hdep : ¬ LinearIndependent ℝ (fun i : s ↦ V i.1))
+    (hx : x ∈ (PointedCone.hull ℝ (V '' (s : Set ι)) : Set E)) :
+    ∃ j ∈ s, x ∈ (PointedCone.hull ℝ (V '' (s.erase j : Set ι)) : Set E) := by
+  have hcoeff : x ∈ coeffCone s V := by rwa [coeffCone_eq_hull]
+  obtain ⟨j, hj⟩ := mem_coeffCone_erase s V hdep hcoeff
+  rw [coeffCone_eq_hull] at hj
+  exact ⟨j.1, j.2, hj⟩
+
+/-- The pointed cone hull of a finite linearly dependent family is the union of
+the pointed hulls obtained by erasing one generator at a time. -/
+theorem PointedCone.hull_finset_image_eq_biUnion_erase_of_not_linearIndependent
+    (s : Finset ι) (V : ι → E)
+    (hdep : ¬ LinearIndependent ℝ (fun i : s ↦ V i.1)) :
+    (PointedCone.hull ℝ (V '' (s : Set ι)) : Set E) =
+      ⋃ j ∈ s, (PointedCone.hull ℝ (V '' (s.erase j : Set ι)) : Set E) := by
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨j, hj, hyj⟩ := PointedCone.exists_mem_hull_finset_erase_of_not_linearIndependent hdep hy
+    exact Set.mem_iUnion.mpr ⟨j, Set.mem_iUnion.mpr ⟨hj, hyj⟩⟩
+  · intro hy
+    obtain ⟨j, hyj⟩ := Set.mem_iUnion.mp hy
+    obtain ⟨_, hyj⟩ := Set.mem_iUnion.mp hyj
+    have hsubset : (s.erase j : Set ι) ⊆ (s : Set ι) := Finset.erase_subset j s
+    exact Submodule.span_mono (Set.image_mono hsubset) hyj
+
 omit [DecidableEq ι] in
 /-- A point in a finitely generated pointed cone has a linearly independent generating
 subfamily of least cardinality among all subfamilies of the given generators.

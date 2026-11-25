@@ -1,0 +1,108 @@
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+public import Mathlib.Algebra.Category.Grp.Basic
+
+@[expose] public section
+
+open CategoryTheory Limits
+
+noncomputable section
+
+/-- The chosen basepoint of a based space in `Under (⊤_ TopCat)` is the value of its
+structure map at the unique point of the terminal space. -/
+noncomputable def underTopBasepoint (X : Under (⊤_ TopCat)) : X.right :=
+  X.hom (TopCat.terminalIsoPUnit.inv PUnit.unit)
+
+/-- A morphism of based spaces sends the chosen basepoint to the chosen basepoint. -/
+-- Evaluate the commuting triangle at the unique point of the terminal space.
+theorem fundamentalGroupFunctorMap_basepoint {X Y : Under (⊤_ TopCat)} (f : X ⟶ Y) :
+    f.right.hom (underTopBasepoint X) = underTopBasepoint Y := by
+  change
+    (X.hom ≫ f.right) (TopCat.terminalIsoPUnit.inv PUnit.unit) =
+      Y.hom (TopCat.terminalIsoPUnit.inv PUnit.unit)
+  rw [CategoryTheory.Under.w f]
+
+/-- The identity morphism of a based space induces the identity homomorphism on its
+fundamental group. -/
+-- The induced map fixes each loop class in the vertex group, with trivial endpoint transport.
+theorem fundamentalGroupFunctor_map_id (X : Under (⊤_ TopCat)) :
+    GrpCat.ofHom
+        (FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
+          (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))) =
+      𝟙 (GrpCat.of (FundamentalGroup X.right (underTopBasepoint X))) := by
+  have hhom :
+      FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
+        (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X)) =
+      MonoidHom.id (FundamentalGroup X.right (underTopBasepoint X)) := by
+    ext γ
+    refine Quotient.inductionOn γ ?_
+    intro p
+    have hmap :=
+      FundamentalGroup.mapOfEq_apply
+        (f := (𝟙 X : X ⟶ X).right.hom)
+        (h := fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))
+        (p := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+    change
+      FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
+          (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))
+          (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) =
+        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)
+    rw [hmap]
+    rfl
+  -- Convert the equality of group homomorphisms into equality in `GrpCat`.
+  simpa using congrArg GrpCat.ofHom hhom
+
+/-- The homomorphism induced by a composite of based-space morphisms is the composite
+of their induced homomorphisms on fundamental groups. -/
+-- Composition of quotient maps agrees with the successive endpoint transports in `mapOfEq`.
+theorem fundamentalGroupFunctor_map_comp {X Y Z : Under (⊤_ TopCat)} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    GrpCat.ofHom
+        (FundamentalGroup.mapOfEq (f ≫ g).right.hom
+          (fundamentalGroupFunctorMap_basepoint (f ≫ g))) =
+      GrpCat.ofHom
+          (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)) ≫
+        GrpCat.ofHom
+          (FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g)) := by
+  have hhom :
+      FundamentalGroup.mapOfEq (f ≫ g).right.hom
+        (fundamentalGroupFunctorMap_basepoint (f ≫ g)) =
+      (FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g)).comp
+        (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)) := by
+    ext γ
+    refine Quotient.inductionOn γ ?_
+    intro p
+    change
+      FundamentalGroup.mapOfEq (f ≫ g).right.hom (fundamentalGroupFunctorMap_basepoint (f ≫ g))
+          (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) =
+        ((FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g)).comp
+          (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)))
+            (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+    simp only [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_apply]
+    change
+      ((Path.Homotopic.Quotient.mk p).map (g.right.hom.comp f.right.hom)).cast _ _ =
+        ((((Path.Homotopic.Quotient.mk p).map f.right.hom).cast _ _).map g.right.hom).cast _ _
+    simp only [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_cast,
+      Path.Homotopic.Quotient.cast_cast]
+    rfl
+  -- Convert the equality of underlying homomorphisms into equality in `GrpCat`.
+  simpa using congrArg GrpCat.ofHom hhom
+
+/-- The fundamental group defines a functor from based spaces in `Under (⊤_ TopCat)`
+to groups. -/
+noncomputable def fundamentalGroupFunctor : Under (⊤_ TopCat) ⥤ GrpCat where
+  obj X := GrpCat.of (FundamentalGroup X.right (underTopBasepoint X))
+  map f :=
+    GrpCat.ofHom (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f))
+  map_id := fundamentalGroupFunctor_map_id
+  map_comp := fundamentalGroupFunctor_map_comp
+
+/-- The fundamental group functor maps a based-space morphism to its induced homomorphism
+on fundamental groups, with endpoints transported along basepoint preservation. -/
+theorem fundamentalGroupFunctor_map_eq {X Y : Under (⊤_ TopCat)} (f : X ⟶ Y) :
+    fundamentalGroupFunctor.map f =
+      GrpCat.ofHom
+        (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)) :=
+  rfl

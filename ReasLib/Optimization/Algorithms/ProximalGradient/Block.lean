@@ -117,6 +117,35 @@ end
 section
 
 variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)]
+
+/-- A radius `Rα` bounds the positive `α`-sublevel of `f + separableSum g` relative to every point of `XStar`
+if each sublevel point `x` satisfies `‖x - xStar‖ ≤ Rα` for every `xStar ∈ XStar`. -/
+def SublevelDistanceToEachOptimalPointBound
+    (f : ((i : ι) → Ei i) → EReal) (g : (i : ι) → Ei i → EReal)
+    (XStar : Set ((i : ι) → Ei i)) (α Rα : PosReal) : Prop :=
+  ∀ {x xStar : (i : ι) → Ei i},
+    (f + separableSum g) x ≤ ((α : ℝ) : EReal) →
+    xStar ∈ XStar →
+      ‖x - xStar‖ ≤ (Rα : ℝ)
+
+/-- A fixed-radius pairwise bound controls the distance from a point in the positive
+`α`-sublevel of `f + separableSum g` to any point of `XStar`. -/
+theorem SublevelDistanceToEachOptimalPointBound.apply
+    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+    {XStar : Set ((i : ι) → Ei i)} {α Rα : PosReal}
+    (h : SublevelDistanceToEachOptimalPointBound f g XStar α Rα)
+    {x xStar : (i : ι) → Ei i}
+    (hx : (f + separableSum g) x ≤ ((α : ℝ) : EReal))
+    (hxStar : xStar ∈ XStar) :
+    ‖x - xStar‖ ≤ (Rα : ℝ) :=
+  h hx hxStar
+
+end
+
+section
+
+variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
 variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
 
 /-- A block proximal-gradient problem satisfies the blockwise penalty
@@ -174,6 +203,61 @@ class BlockProximalGradientAssumptions
   f_effective_domain_convex : Convex ℝ (effective_domain f)
   f_toReal_smooth_on_interior_effective_domain :
     is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f)) Lf
+
+/-- The convex cyclic block proximal-gradient assumptions add convexity of the smooth term
+`f` to the standing block assumptions. For each positive level `α`, they also require one
+positive radius bounding the distance from every point of the `α`-sublevel of
+`f + separableSum g` to every optimizer in `XStar`. -/
+class CyclicBlockProximalGradientConvexAssumptions
+    (f : ((i : ι) → Ei i) → EReal) (g : (i : ι) → Ei i → EReal)
+    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)
+    (XStar : Set ((i : ι) → Ei i)) (FOpt : ℝ)
+    (Lf : NNReal) (Li : (i : ι) → PosReal) : Prop
+    extends BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li where
+  f_convex : is_convex_function f
+  bounded_sublevel_distance_to_each_optimal_point (α : PosReal) :
+    ∃ Rα : PosReal, SublevelDistanceToEachOptimalPointBound f g XStar α Rα
+
+namespace CyclicBlockProximalGradientConvexAssumptions
+
+variable {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+variable {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+variable {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+
+variable {Lf : NNReal} {Li : (i : ι) → PosReal}
+
+/-- The uniform pairwise bound on a positive sublevel of `f + separableSum g` also
+bounds the distance to the nonempty optimizer set `XStar` on that sublevel. -/
+theorem bounded_sublevel_distance_to_optimal_set
+    (h : CyclicBlockProximalGradientConvexAssumptions f g block_gradient XStar FOpt Lf Li)
+    (α : PosReal) :
+    ∃ Rα : PosReal,
+      ∀ ⦃x : (i : ι) → Ei i⦄,
+        (f + separableSum g) x ≤ ((α : ℝ) : EReal) →
+        Metric.infDist x XStar ≤ Rα := by
+  rcases h.bounded_sublevel_distance_to_each_optimal_point α with ⟨Rα, hRα⟩
+  refine ⟨Rα, ?_⟩
+  intro x hx
+  rcases h.optimal_set_nonempty with ⟨xStar, hxStar⟩
+  refine (Metric.infDist_le_dist_of_mem hxStar).trans ?_
+  simpa [dist_eq_norm] using hRα.apply hx hxStar
+
+/-- If the initial objective value is at most a positive level `α`, the radius for
+the `α`-sublevel bounds the distance to `XStar` throughout the initial sublevel. -/
+theorem bounded_initial_sublevel_distance_to_optimal_set
+    (h : CyclicBlockProximalGradientConvexAssumptions f g block_gradient XStar FOpt Lf Li)
+    {x0 : (i : ι) → Ei i} {α : PosReal}
+    (hx0 : (f + separableSum g) x0 ≤ ((α : ℝ) : EReal)) :
+    ∃ Rα : PosReal,
+      ∀ ⦃x : (i : ι) → Ei i⦄,
+        (f + separableSum g) x ≤ (f + separableSum g) x0 →
+        Metric.infDist x XStar ≤ Rα := by
+  rcases h.bounded_sublevel_distance_to_optimal_set α with ⟨Rα, hRα⟩
+  refine ⟨Rα, ?_⟩
+  intro x hx
+  exact hRα (hx.trans hx0)
+
+end CyclicBlockProximalGradientConvexAssumptions
 
 /-- Randomized block proximal-gradient assumptions extend the canonical block problem
 with convexity of the smooth term and differentiability of its real-valued part

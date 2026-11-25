@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 public section
 
@@ -90,3 +92,41 @@ theorem cond_eq_mul_div_tsum_cond_mul {Ω : Type u} [MeasurableSpace Ω] {I : Ty
       rw [ENNReal.div_eq_inv_mul, ← htotal, mul_assoc]
 
 end ProbabilityTheory
+
+noncomputable section
+
+open scoped MeasureTheory
+
+namespace ProbabilityTheory
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- Averaging the indicator of a measurable event over the conditioning
+fiber set `s` gives the scalar conditional probability of that event under `μ[|s]`. -/
+lemma setAverage_indicator_eq_condReal
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {s t : Set Ω} (ht : MeasurableSet t) :
+    ⨍ x in s, t.indicator (fun _ ↦ (1 : ℝ)) x ∂μ = (μ[|s]).real t := by
+  by_cases hs0 : μ s = 0
+  · -- Proof comment: when the conditioning event has zero mass, both the normalized average and
+    -- the conditional probability are definitionally zero.
+    have hcond0 : μ[|s] = 0 := ProbabilityTheory.cond_eq_zero_of_meas_eq_zero hs0
+    have hsreal0 : μ.real s = 0 := by
+      simp [MeasureTheory.measureReal_def, hs0]
+    simp [MeasureTheory.setAverage_eq, hsreal0, hcond0]
+  · -- Proof comment: otherwise both sides reduce to the same normalized mass
+    -- `μ(s ∩ t) / μ(s)`.
+    have hIndicator :
+        ∫ x in s, t.indicator (fun _ ↦ (1 : ℝ)) x ∂μ =
+          ∫ x in s ∩ t, (fun _ ↦ (1 : ℝ)) x ∂μ := by
+      exact MeasureTheory.setIntegral_indicator ht
+    rw [MeasureTheory.setAverage_eq,
+      hIndicator,
+      MeasureTheory.setIntegral_const, smul_eq_mul, smul_eq_mul, mul_one,
+      MeasureTheory.measureReal_def]
+    change (μ s).toReal⁻¹ * μ.real (s ∩ t) = ((μ[|s]) t).toReal
+    rw [ProbabilityTheory.cond_apply' ht μ]
+    rw [ENNReal.toReal_mul, ENNReal.toReal_inv, MeasureTheory.measureReal_def]
+
+end ProbabilityTheory
+
+end

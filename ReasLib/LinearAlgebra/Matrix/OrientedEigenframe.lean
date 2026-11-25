@@ -18,7 +18,7 @@ open scoped Matrix
 namespace OrientedEigenframe
 
 /-- Choose the explicit low eigenvector with sign directed toward the updated gradient. -/
-def lowVector (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2)) :
+@[expose] def lowVector (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2)) :
     EuclideanSpace ℝ (Fin 2) :=
   if 0 < inner ℝ (RealSymmetric2.lowVector a b d) g then
     RealSymmetric2.lowVector a b d
@@ -75,7 +75,7 @@ theorem inner_lowVector_pos (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2))
     exact neg_pos.mpr hneg
 
 /-- The positively oriented frame determined by the gradient-oriented low eigenvector. -/
-def frame (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2)) :
+@[expose] def frame (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2)) :
     Matrix (Fin 2) (Fin 2) ℝ :=
   EuclideanPlane.frame (lowVector a b d g)
 

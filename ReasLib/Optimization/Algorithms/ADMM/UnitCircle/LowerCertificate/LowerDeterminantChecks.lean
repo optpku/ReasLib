@@ -1,0 +1,20 @@
+module
+
+public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantConvolution
+public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentLookup
+
+public section
+
+namespace ADMM.UnitCircle.LowerCertificate.Determinant
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators at indices 160 through 167
+agree with the direct determinant convolution of the fixed diagonal, lower second-diagonal,
+and lower cross coefficient lookups. -/
+theorem lowerCheck020 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (160 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (160 + i.val)) = true := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Determinant

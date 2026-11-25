@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Quasiconvex
+public import ReasLib.Order.Minimizer
 
 public section
 
@@ -64,5 +65,24 @@ theorem QuasiconvexOn.iSup_univ
     {I : Type x} {f : I → E → β} (hf : ∀ i, QuasiconvexOn 𝕜 Set.univ (f i)) :
     QuasiconvexOn 𝕜 Set.univ (fun x ↦ ⨆ i, f i x) :=
   convex_univ.quasiconvexOn_iSup hf
+
+end
+
+section
+
+variable [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E] [Preorder β]
+
+/-- The set of feasible global minimizers of a quasiconvex function into a preorder is convex. -/
+theorem QuasiconvexOn.convex_constrained_problem_solutions
+    {s : Set E} {f : E → β} (hf : QuasiconvexOn 𝕜 s f) :
+    Convex 𝕜 (constrained_problem_solutions f s) := by
+  intro x hx y hy a b ha hb hab
+  obtain ⟨hxS, hxMin⟩ := mem_constrained_problem_solutions_iff_mem_and_forall_le.mp hx
+  obtain ⟨hyS, hyMin⟩ := mem_constrained_problem_solutions_iff_mem_and_forall_le.mp hy
+  have hfeasible : a • x + b • y ∈ s :=
+    (hf (f x) (x := x) ⟨hxS, le_rfl⟩ (y := y) ⟨hyS, hyMin x hxS⟩ ha hb hab).1
+  refine mem_constrained_problem_solutions_iff_mem_and_forall_le.mpr ⟨hfeasible, ?_⟩
+  intro z hz
+  exact (hf (f z) (x := x) ⟨hxS, hxMin z hz⟩ (y := y) ⟨hyS, hyMin z hz⟩ ha hb hab).2
 
 end

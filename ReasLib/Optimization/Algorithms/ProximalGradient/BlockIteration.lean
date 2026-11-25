@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
+import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
 
 @[expose] public section
 
@@ -115,6 +116,133 @@ theorem succ_eq_sub_block_partial_gradient_mapping
 
 end
 
+section
+
+variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
+variable [∀ i, ProperSpace (Ei i)]
+variable {Li : (i : ι) → PosReal}
+
+variable {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+variable {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+variable {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+
+namespace IsBlockProximalGradientProblem
+
+variable (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
+variable (x0 : effective_domain (separableSum g))
+variable (sampled_block : ℕ → ι)
+
+/-- A realized randomized block proximal-gradient update preserves the effective domain of
+the block-separable regularizer. -/
+private lemma randomizedBlockProximalGradientStepMemEffectiveDomain
+    (k : ℕ) {xk : (j : ι) → Ei j} (hxk : xk ∈ effective_domain (separableSum g)) :
+    block_coordinate_update xk (sampled_block k)
+      (hproblem.prox_point (Li (sampled_block k)) (sampled_block k) xk - xk (sampled_block k)) ∈
+        effective_domain (separableSum g) := by
+  let xkEff : effective_domain (separableSum g) := ⟨xk, hxk⟩
+  -- Package the raw iterate as a subtype so the arbitrary-block domain-preservation theorem applies.
+  simpa [xkEff] using
+    IsBlockProximalGradientProblem.block_coordinate_update_prox_point_mem_effective_domain
+      hproblem
+      (Li (sampled_block k))
+      xkEff
+      (sampled_block k)
+
+-- Proof sketch: argue by induction on `k`. The base case is `x0.2`. For the inductive step,
+-- `x[k + 1]` is obtained from `x[k]` by one realized RBPG update, and
+-- `block_coordinate_update_prox_point_mem_effective_domain` preserves the effective domain of the
+-- block-separable regularizer.
+/-- Every randomized block proximal-gradient iterate remains in the effective domain of the
+block-separable regularizer when the initial point lies in that domain. -/
+theorem randomized_block_proximal_gradient_iterate_mem_effective_domain
+    (k : ℕ) :
+    randomized_block_proximal_gradient_method
+        hproblem
+        (hproblem.interior_effective_domain_point x0)
+        sampled_block
+        k ∈
+      effective_domain (separableSum g) := by
+  induction k with
+  | zero =>
+      -- The initial iterate is exactly the given starting point in the effective domain.
+      exact x0.2
+  | succ k ih =>
+      -- Rewrite the next iterate as one realized RBPG update and propagate domain membership.
+      rw [randomized_block_proximal_gradient_method_succ]
+      exact randomizedBlockProximalGradientStepMemEffectiveDomain hproblem sampled_block k ih
+
+end IsBlockProximalGradientProblem
+
+namespace RandomizedBlockProximalGradientAssumptions
+
+variable (hproblem : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li)
+variable (x0 : effective_domain (separableSum g))
+variable (sampled_block : ℕ → ι)
+
+-- Proof sketch: combine the iterate-domain theorem with the one-block sufficient-decrease theorem
+-- `IsBlockProximalGradientProblem.block_partial_gradient_sufficient_decrease_of_block_lipschitz`
+-- specialized to the current iterate `x[k]` and the realized sampled block
+-- `i_k = sampled_block k`. The convexity input is supplied by
+-- `effective_domain_convex_of_is_convex_function hproblem.f_convex`, and the resulting one-step
+-- update agrees with `x[k + 1]` by `randomized_block_proximal_gradient_method_succ`.
+/-- Along any realized randomized block proximal-gradient sample path, each step decreases
+the composite objective by at least `(1 / (2 L_{i_k})) ‖G^{i_k}_{L_{i_k}}(x^k)‖^2`, where `i_k`
+is the sampled block and `L_{i_k}` is its Lipschitz constant. -/
+theorem randomized_block_proximal_gradient_sufficient_decrease
+    (k : ℕ) :
+    (f + separableSum g)
+        (randomized_block_proximal_gradient_method
+          hproblem.toIsBlockProximalGradientProblem
+          (hproblem.interior_effective_domain_point x0)
+          sampled_block
+          k) -
+      (f + separableSum g)
+        (randomized_block_proximal_gradient_method
+          hproblem.toIsBlockProximalGradientProblem
+          (hproblem.interior_effective_domain_point x0)
+          sampled_block
+          (k + 1)) ≥
+      ((((1 : ℝ) / (2 * (Li (sampled_block k) : ℝ))) *
+          ‖hproblem.toIsBlockProximalGradientProblem.gradient_mapping
+              (Li (sampled_block k)) (sampled_block k)
+              (randomized_block_proximal_gradient_method
+                hproblem.toIsBlockProximalGradientProblem
+                (hproblem.interior_effective_domain_point x0)
+                sampled_block
+                k)‖ ^
+            (2 : ℕ) :
+          ℝ) :
+        EReal) := by
+  let xk : effective_domain (separableSum g) :=
+    ⟨randomized_block_proximal_gradient_method
+        hproblem.toIsBlockProximalGradientProblem
+        (hproblem.interior_effective_domain_point x0)
+        sampled_block
+        k,
+      IsBlockProximalGradientProblem.randomized_block_proximal_gradient_iterate_mem_effective_domain
+        hproblem.toIsBlockProximalGradientProblem
+        x0
+        sampled_block
+        k⟩
+  simpa [xk, randomized_block_proximal_gradient_method_succ] using
+    IsBlockProximalGradientProblem.block_partial_gradient_sufficient_decrease_of_block_lipschitz
+      hproblem.toIsBlockProximalGradientProblem
+      (effective_domain_convex_of_is_convex_function hproblem.f_convex)
+      (sampled_block k)
+      (Li (sampled_block k))
+      (fun x d hx hxd ↦ by
+        simpa using
+          hproblem.block_partial_gradient_lipschitz
+            (sampled_block k)
+            hx
+            hxd)
+      xk
+
+end RandomizedBlockProximalGradientAssumptions
+
+end
+
 end
 
 section
@@ -134,11 +262,15 @@ noncomputable abbrev randomized_block_gradient_mapping
     (x : (i : ι) → Ei i) : (i : ι) → Ei i :=
   fun i ↦ h.gradient_mapping (Li i) i x
 
+/-- The residual at block `i` is the block gradient mapping evaluated with
+the positive block constant `Li i`. -/
 @[simp] theorem randomized_block_gradient_mapping_apply
     (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
     (x : (i : ι) → Ei i) (i : ι) :
     randomized_block_gradient_mapping h x i = h.gradient_mapping (Li i) i x := rfl
 
+/-- The residual at block `i` is `Li i` times the difference between the
+current block coordinate and its proximal-gradient point. -/
 @[simp] theorem randomized_block_gradient_mapping_apply_def
     (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
     (x : (i : ι) → Ei i) (i : ι) :

@@ -343,3 +343,20 @@ theorem EReal.Ioi_coe_eq_image_Ioi_union_top (ξ : ℝ) :
   ext x
   simp [lt_top_iff_ne_top]
 
+/-- For two real functions continuous on [0, 1], a pointwise inequality on (0, 1]
+also holds at the left endpoint. -/
+lemma leftEndpoint_le_of_forall_mem_Ioc_of_continuousOn
+    {L R : ℝ → ℝ}
+    (hL : ContinuousOn L (Set.Icc (0 : ℝ) 1))
+    (hR : ContinuousOn R (Set.Icc (0 : ℝ) 1))
+    (hle : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α) :
+    L 0 ≤ R 0 := by
+  -- The order relation is closed, so continuity lets the interior inequality pass to `α = 0`.
+  have hzero : (0 : ℝ) ∈ closure (Set.Ioc (0 : ℝ) 1) := by
+    rw [closure_Ioc (show (0 : ℝ) ≠ 1 by norm_num)]
+    simp
+  exact
+    ContinuousWithinAt.closure_le hzero
+      ((hL 0 (by simp)).mono Set.Ioc_subset_Icc_self)
+      ((hR 0 (by simp)).mono Set.Ioc_subset_Icc_self)
+      hle

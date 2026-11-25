@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Dual
+public import Mathlib.LinearAlgebra.Dual.Defs
 public import ReasLib.Analysis.Convex.Cone
 
 @[expose] public section
@@ -46,3 +47,30 @@ abbrev polarCone {E : Type u} [AddCommGroup E] [Module ℝ E] (K : PointedCone �
   Iff.rfl
 
 end PointedCone
+
+/-- The polar cone of a real submodule is its dual annihilator because a linear
+functional that is nonpositive on the submodule must vanish there. -/
+theorem polar_cone_submodule_eq_dualAnnihilator
+    {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (W : Submodule ℝ E) :
+    polar_cone (W : Set E) = W.dualAnnihilator := by
+  ext φ
+  rw [mem_polar_cone]
+  constructor
+  · intro h
+    change φ ∈ W.dualAnnihilator
+    rw [Submodule.mem_dualAnnihilator]
+    intro w hw
+    -- Test the polar inequality on `w` and `-w` to upgrade nonpositivity to equality.
+    have hle : φ w ≤ 0 := h w hw
+    have hneg : φ (-w) ≤ 0 := h (-w) (by simpa using W.neg_mem hw)
+    have hge : 0 ≤ φ w := by
+      have hneg' : -φ w ≤ 0 := by simpa using hneg
+      exact neg_nonpos.mp hneg'
+    exact le_antisymm hle hge
+  · intro h
+    change φ ∈ W.dualAnnihilator at h
+    rw [Submodule.mem_dualAnnihilator] at h
+    -- Vanishing on the submodule is stronger than the polar-cone inequality.
+    intro w hw
+    simp [h w hw]

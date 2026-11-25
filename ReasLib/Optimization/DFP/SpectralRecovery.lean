@@ -14,12 +14,14 @@ namespace CycleBoundaryState
 
 /-- The canonical radius determined by ordered spectral values and oriented gradient
 coordinates. -/
+@[expose]
 noncomputable def recoveryRadius
     (lambdaMinus lambdaPlus gammaMinus gammaPlus : ℝ) : ℝ :=
   lambdaMinus * gammaMinus / (lambdaPlus * gammaPlus)
 
 /-- The canonical shape parameter determined by ordered spectral values and oriented gradient
 coordinates. -/
+@[expose]
 noncomputable def recoveryShape
     (lambdaMinus lambdaPlus gammaMinus gammaPlus : ℝ) : ℝ :=
   lambdaPlus * gammaPlus ^ 2 / (lambdaMinus * gammaMinus ^ 2)

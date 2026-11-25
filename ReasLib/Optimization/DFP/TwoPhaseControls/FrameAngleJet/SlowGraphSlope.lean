@@ -11,8 +11,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FrameAngleJet.SlowGraphR
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg.Continuity
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Continuity
-import all ReasLib.Geometry.Euclidean.Plane.Rotation
-import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
+import ReasLib.LinearAlgebra.Matrix.RealSymmetric2.Eigenframe
 import all ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.SlowGraphRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FrameAngleJet.SlowGraphReduction
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
@@ -128,26 +127,6 @@ theorem rawFrameQuotient_algebra
     hslopePCont hdenCont hdenZero
   simpa only [num, den, slopeP] using hquot
 
-/-- The normalization of the two canonical low eigenvectors cancels from the
-tangent coordinate of their frame product. -/
-private theorem relativeFrameSlope_lowVector_mul (a₁ b₁ d₁ a₂ b₂ d₂ : ℝ)
-    (h₁ : RealSymmetric2.lowDenom a₁ b₁ d₁ ≠ 0)
-    (h₂ : RealSymmetric2.lowDenom a₂ b₂ d₂ ≠ 0) :
-    (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
-        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 1 0 /
-      (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
-        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 0 0 =
-      -(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
-          (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
-        ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
-            (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂) := by
-  unfold EuclideanPlane.frame
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
-    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
-  field_simp [h₁, h₂]
-  ring
-
 /-- Along the polynomial slow graph, the relative-frame tangent coordinate has
 the stated order-seven germ. -/
 theorem slowGraphRelativeFrameSlopeGerm :
@@ -254,10 +233,11 @@ theorem slowGraphRelativeFrameSlopeGerm :
     have hden₂ : RealSymmetric2.lowDenom (A₂ ε) (E₂ ε) (D₂ ε) ≠ 0 := by
       change N₂ ε ≠ 0
       exact hN₂
-    have hformula := relativeFrameSlope_lowVector_mul
+    have hangle := RealSymmetric2.signedAngle_frame_lowVector_mul
       (A₁ ε) (E₁ ε) (D₁ ε) (A₂ ε) (E₂ ε) (D₂ ε) hden₁ hden₂
+    unfold EuclideanPlane.SignedAngle.coordinate at hangle
     simpa only [slowGraphRelativeFrameSlope, DFP.FirstLeg.frame, DFP.SecondLeg.frame,
-      A₁, E₁, D₁, X₁, A₂, E₂, D₂, X₂] using hformula
+      A₁, E₁, D₁, X₁, A₂, E₂, D₂, X₂] using Real.arctan_injective hangle
   have hslopeEightRaw : EqModPow 8 slowGraphRelativeFrameSlope
       (fun ε => -3 * ε ^ 2 - (196 / 5) * ε ^ 5 - (17 / 5) * ε ^ 6) := by
     apply EqModPow.of_isBigO
@@ -268,8 +248,9 @@ theorem slowGraphRelativeFrameSlopeGerm :
     (fun ε => -3 * ε ^ 2 - (196 / 5) * ε ^ 5 - (17 / 5) * ε ^ 6)
   exact hslopeEightRaw.mono (by norm_num : 7 ≤ 8)
 
-/-- The slow-graph frame-angle expansion follows unconditionally from the clean
-raw-frame germ computation and the scalar arctangent reduction. -/
+/-- Along `slowGraphJetPath`, the frame-angle increment of `observableMap` differs
+from `-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6` by an
+`O(ε ^ 7)` remainder as `ε` tends to zero. -/
 theorem slowGraphFrameAngleRemainder_viaSlope :
     (fun ε : ℝ ↦
       (observableMap (slowGraphJetPath ε)).frameAngleIncrement -

@@ -6,6 +6,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Perfect
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -239,10 +242,24 @@ noncomputable def IteratedDerivativeSub (E : Set ℝ) (f : E → ℝ) : ℕ → 
 def IsOnceDifferentiableSub (E : Set ℝ) (f : E → ℝ) : Prop :=
   ∀ x : E, DifferentiableWithinAt ℝ (SubtypeExtension E f) E (x : ℝ)
 
+/-- A set of real numbers has no isolated points if each of its points lies in the
+closure of the set with that point removed. -/
+def Real.HasNoIsolatedPoints (E : Set ℝ) : Prop :=
+  ∀ x ∈ E, x ∈ closure (E \ {x})
+
+/-- A real set is preperfect exactly when it has no isolated points. -/
+theorem Real.preperfect_iff_hasNoIsolatedPoints (E : Set ℝ) :
+    Preperfect E ↔ Real.HasNoIsolatedPoints E := by
+  constructor
+  · intro h x hx
+    exact mem_closure_iff_clusterPt.2 (accPt_principal_iff_clusterPt.1 (h x hx))
+  · intro h x hx
+    exact accPt_principal_iff_clusterPt.2 (mem_closure_iff_clusterPt.1 (h x hx))
+
 /-- A function on a real set is differentiable to order `k` when every point of the set lies in the closure of its punctured domain and its first `k` recursive subtype derivatives are once differentiable. The closure condition is required even at order zero. -/
 def IsKTimesDifferentiableSub (E : Set ℝ) (f : E → ℝ) : ℕ → Prop :=
   fun k =>
-    (∀ x ∈ E, x ∈ closure (E \ {x})) ∧
+    Real.HasNoIsolatedPoints E ∧
       Nat.rec (motive := fun _ => Prop) True
         (fun n ih => IsOnceDifferentiableSub E (IteratedDerivativeSub E f n) ∧ ih) k
 
@@ -331,7 +348,7 @@ lemma isOnceDifferentiableSub_iteratedDerivativeSub_of_contDiffOn
 
 /-- If every point of a real set is in the closure of its punctured domain and every recursive subtype derivative is once differentiable, the function is differentiable to every finite order. -/
 lemma isKTimesDifferentiableSub_of_allOnceDifferentiable
-    {E : Set ℝ} (f : E → ℝ) (hNoIso : (∀ x ∈ E, x ∈ closure (E \ {x})))
+    {E : Set ℝ} (f : E → ℝ) (hNoIso : Real.HasNoIsolatedPoints E)
     (hOnce : ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n)) :
     ∀ k : ℕ, IsKTimesDifferentiableSub E f k := by
   intro k
@@ -341,3 +358,134 @@ lemma isKTimesDifferentiableSub_of_allOnceDifferentiable
       simp [IsKTimesDifferentiableSub]
   | succ k ih =>
       simpa [IsKTimesDifferentiableSub] using And.intro (hOnce k) ih
+
+/-- every open subset of `ℝ` has no isolated points. -/
+lemma IsOpen.real_hasNoIsolatedPoints
+    {E : Set ℝ} (hE : IsOpen E) : Real.HasNoIsolatedPoints E := by
+  intro x hx
+  rw [Metric.mem_closure_iff]
+  intro ε hε
+  rcases (Metric.isOpen_iff.1 hE) x hx with ⟨δ, hδ, hδE⟩
+  let t : ℝ := min (ε / 2) (δ / 2)
+  have ht : 0 < t := by
+    unfold t
+    refine lt_min ?_ ?_
+    · linarith
+    · linarith
+  have hxt_mem_ball : x + t ∈ Metric.ball x δ := by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have htδ : t < δ := by
+      have hle : t ≤ δ / 2 := by
+        unfold t
+        exact min_le_right _ _
+      linarith
+    have habs : |(x + t) - x| < δ := by
+      simpa [sub_eq_add_neg, add_assoc, abs_of_nonneg (le_of_lt ht)] using htδ
+    simpa [sub_eq_add_neg, add_assoc] using habs
+  have hxt_mem : x + t ∈ E := hδE hxt_mem_ball
+  have hxt_ne : x + t ≠ x := by
+    linarith
+  have hxt_not_mem_singleton : x + t ∉ ({x} : Set ℝ) := by
+    simpa [Set.mem_singleton_iff] using hxt_ne
+  have hxt_mem_diff : x + t ∈ E \ {x} := ⟨hxt_mem, hxt_not_mem_singleton⟩
+  refine ⟨x + t, ?_, ?_⟩
+  · exact hxt_mem_diff
+  · have hdist : dist x (x + t) = t := by
+      rw [Real.dist_eq]
+      calc
+        |x - (x + t)| = |-t| := by ring_nf
+        _ = |t| := by rw [abs_neg]
+        _ = t := by exact abs_of_nonneg (le_of_lt ht)
+    rw [hdist]
+    have hle : t ≤ ε / 2 := by
+      unfold t
+      exact min_le_left _ _
+    linarith
+
+/-- local interval and ambient set are eventually equal at the center. -/
+lemma centeredIoo_eventuallyEq_of_subset
+    {E : Set ℝ} {a r : ℝ} (hr : 0 < r)
+    (hI : Set.Ioo (a - r) (a + r) ⊆ E) :
+    Set.Ioo (a - r) (a + r) =ᶠ[nhds a] E := by
+  have hIooNhds : Set.Ioo (a - r) (a + r) ∈ nhds a := by
+    exact Ioo_mem_nhds (by linarith) (by linarith)
+  refine Filter.eventuallyEq_iff_exists_mem.2 ?_
+  refine ⟨Set.Ioo (a - r) (a + r), hIooNhds, ?_⟩
+  intro x hx
+  have hxE : x ∈ E := hI hx
+  exact propext (Iff.intro (fun _ => hxE) (fun _ => hx))
+
+/-- iterated derivatives within eventually equal sets agree at the center. -/
+lemma iteratedDerivWithin_congr_set
+    {g : ℝ → ℝ} {a : ℝ} {s t : Set ℝ}
+    (hst : s =ᶠ[nhds a] t) :
+    ∀ k : ℕ, iteratedDerivWithin k g s a = iteratedDerivWithin k g t a := by
+  intro k
+  calc
+    iteratedDerivWithin k g s a
+        = (iteratedFDerivWithin ℝ k g s a : (Fin k → ℝ) → ℝ) (fun _ : Fin k => (1 : ℝ)) := by
+            rw [iteratedDerivWithin_eq_iteratedFDerivWithin]
+    _ = (iteratedFDerivWithin ℝ k g t a : (Fin k → ℝ) → ℝ) (fun _ : Fin k => (1 : ℝ)) := by
+          rw [iteratedFDerivWithin_congr_set hst k]
+    _ = iteratedDerivWithin k g t a := by
+          rw [iteratedDerivWithin_eq_iteratedFDerivWithin]
+
+/-- identify ambient and interval iterated subtype derivatives at the center. -/
+lemma iteratedDerivativeSub_eq_centeredIoo_at_center
+    {E : Set ℝ} (f : E → ℝ) (a : E) {r : ℝ} (hr : 0 < r)
+    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)
+    (haI : (a : ℝ) ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)) :
+    ∀ k : ℕ,
+      IteratedDerivativeSub E f k a =
+        IteratedDerivativeSub
+          (Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))
+          (fun x : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) => f ⟨x, hI x.property⟩)
+          k
+          ⟨(a : ℝ), haI⟩ := by
+  intro k
+  let I : Set ℝ := Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)
+  have hI_mem_of_mem_I :
+      ∀ {x : ℝ}, x ∈ I → x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) := by
+    intro x hx
+    simpa [I] using hx
+  let fI : I → ℝ := fun x => f ⟨x, hI (hI_mem_of_mem_I x.property)⟩
+  have hEventually : E =ᶠ[nhds (a : ℝ)] I :=
+    (centeredIoo_eventuallyEq_of_subset hr hI).symm
+  have haI' : (a : ℝ) ∈ I := by
+    simpa [I] using haI
+  have hEqOnI :
+      Set.EqOn
+        (SubtypeExtension E f)
+        (SubtypeExtension I fI)
+        I := by
+    intro x hx
+    have hxIoo : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) := hI_mem_of_mem_I hx
+    have hxE : x ∈ E := hI hxIoo
+    simp [SubtypeExtension, fI, I, hx, hxE, hxIoo]
+  have hSetChange :
+      iteratedDerivWithin k (SubtypeExtension E f) E (a : ℝ) =
+        iteratedDerivWithin k (SubtypeExtension E f) I (a : ℝ) :=
+    iteratedDerivWithin_congr_set
+      (g := SubtypeExtension E f) (a := (a : ℝ)) (s := E) (t := I) hEventually k
+  have hCongrAt :
+      iteratedDerivWithin k (SubtypeExtension E f) I (a : ℝ) =
+        iteratedDerivWithin k (SubtypeExtension I fI) I (a : ℝ) := by
+    exact (iteratedDerivWithin_congr (n := k) hEqOnI) haI'
+  have hSubE :
+      IteratedDerivativeSub E f k a =
+        iteratedDerivWithin k (SubtypeExtension E f) E (a : ℝ) := by
+    simpa using
+      (iteratedDerivativeSub_eq_iteratedDerivWithin
+        E f k (a : ℝ) a.property)
+  have hSubI :
+      IteratedDerivativeSub I fI k ⟨(a : ℝ), haI'⟩ =
+        iteratedDerivWithin k (SubtypeExtension I fI) I (a : ℝ) := by
+    simpa using
+      (iteratedDerivativeSub_eq_iteratedDerivWithin
+        I fI k (a : ℝ) haI')
+  calc
+    IteratedDerivativeSub E f k a
+        = iteratedDerivWithin k (SubtypeExtension E f) E (a : ℝ) := hSubE
+    _ = iteratedDerivWithin k (SubtypeExtension E f) I (a : ℝ) := hSetChange
+    _ = iteratedDerivWithin k (SubtypeExtension I fI) I (a : ℝ) := hCongrAt
+    _ = IteratedDerivativeSub I fI k ⟨(a : ℝ), haI'⟩ := hSubI.symm

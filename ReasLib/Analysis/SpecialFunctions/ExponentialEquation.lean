@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Tactic.Linarith
 
 public section
@@ -181,3 +182,16 @@ theorem exists_unique_exp_function : ∃! E : ℝ → ℝ, ExpAxioms E := by
   calc
     E x = Real.exp (Real.log (E x)) := by simpa using (Real.exp_log hxpos).symm
     _ = Real.exp x := by simp [hlogE]
+
+/-- The real exponential is the unique global solution of the ordinary differential equation
+`f′ = f` with initial value `f 0 = 1`. -/
+theorem Real.existsUnique_hasDerivAt_eq_self_zero_eq_one :
+    ∃! f : ℝ → ℝ, (∀ x : ℝ, HasDerivAt f (f x) x) ∧ f 0 = 1 := by
+  refine ⟨Real.exp, ⟨Real.hasDerivAt_exp, Real.exp_zero⟩, ?_⟩
+  intro g hg
+  exact ODE_solution_unique_univ (v := fun _ y : ℝ => y)
+    (s := fun _ => Set.univ) (K := 1) (t₀ := 0)
+    (fun _ => (LipschitzWith.id : LipschitzWith 1 (id : ℝ → ℝ)).lipschitzOnWith)
+    (fun t => ⟨hg.1 t, Set.mem_univ _⟩)
+    (fun t => ⟨Real.hasDerivAt_exp t, Set.mem_univ _⟩)
+    (hg.2.trans Real.exp_zero.symm)

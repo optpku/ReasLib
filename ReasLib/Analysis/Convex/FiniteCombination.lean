@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Data.Finset.Lattice.Fold
@@ -8,6 +9,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -75,6 +77,18 @@ theorem mem_convexHull_iff_exists_fin {S : Set E} {x : E} :
           (fun j ↦ w (e.symm j) • s (e.symm j)) (fun i ↦ by simp [e])).symm.trans hx)
   · rintro ⟨m, s, w, hs, hw, hsum, hx⟩
     exact ⟨Fin m, inferInstance, w, s, hw, hsum, hs, hx⟩
+
+/-- A point lies in the convex hull of a set in a real vector space exactly when it is a finite
+center of mass of points of the set with nonnegative weights summing to one. -/
+theorem mem_convexHull_iff_exists_centerMass (C : Set E) (x : E) :
+    x ∈ convexHull ℝ C ↔
+      ∃ ι : Type, ∃ t : Finset ι, ∃ w : ι → ℝ, ∃ z : ι → E,
+        (∀ i ∈ t, 0 ≤ w i) ∧
+          ∑ i ∈ t, w i = 1 ∧
+          (∀ i ∈ t, z i ∈ C) ∧
+          t.centerMass w z = x := by
+  rw [_root_.convexHull_eq]
+  simp only [Set.mem_setOf_eq]
 
 end ConvexHull
 
@@ -164,3 +178,62 @@ theorem stdSimplex.sum_smul_mem_interior_convexHull_of_pos
   exact (convex_convexHull ℝ (Set.range a)).combo_self_interior_mem_interior
     hzΩ hyΩ hden_pos.le hε_pos (by ring)
 
+
+section CenterMass
+
+universe uι uR uU
+
+variable {ι : Type uι}
+variable {R : Type uR} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- A convex set contains the center of mass of a finite family of its points when the weights
+are nonnegative and sum to one. -/
+theorem Convex.centerMass_mem_of_sum_eq_one
+    {U : Type uU} [Fintype ι] [AddCommGroup U] [Module R U]
+    {S : Set U} (hS : Convex R S) (u : ι → U) (hu : ∀ i, u i ∈ S)
+    (α : ι → R) (hα_nonneg : ∀ i, 0 ≤ α i) (hα_sum : ∑ i, α i = 1) :
+    (Finset.univ).centerMass α u ∈ S := by
+  classical
+  exact hS.centerMass_mem
+    (fun i _ ↦ hα_nonneg i)
+    (by simpa only [hα_sum] using (zero_lt_one : (0 : R) < 1))
+    (fun i _ ↦ hu i)
+
+end CenterMass
+
+/-- If a finite convex combination of real values bounded above by `c` equals `c`,
+then every term with nonzero weight equals `c`. -/
+lemma eq_of_weighted_sum_eq_of_nonneg_of_le
+    {ι : Type*}
+    (t : Finset ι)
+    (w f : ι → ℝ)
+    (c : ℝ)
+    (hw₀ : ∀ i ∈ t, 0 ≤ w i)
+    (hw₁ : ∑ i ∈ t, w i = 1)
+    (hf : ∀ i ∈ t, f i ≤ c)
+    (hsum : ∑ i ∈ t, w i * f i = c) :
+    ∀ i ∈ t, w i ≠ 0 → f i = c := by
+  intro i hi hwi
+  -- The nonnegative deficits `w i * (c - f i)` sum to zero, so each one vanishes.
+  have hsum_zero : ∑ j ∈ t, w j * (c - f j) = 0 := by
+    calc
+      ∑ j ∈ t, w j * (c - f j)
+          = ∑ j ∈ t, (w j * c - w j * f j) := by
+              refine Finset.sum_congr rfl ?_
+              intro j hj
+              ring
+      _ = (∑ j ∈ t, w j * c) - ∑ j ∈ t, w j * f j := by
+            rw [Finset.sum_sub_distrib]
+      _ = c - c := by
+            rw [← Finset.sum_mul, hw₁, one_mul, hsum]
+      _ = 0 := by ring
+  have hterm_zero :
+      ∀ j ∈ t, w j * (c - f j) = 0 := by
+    refine (Finset.sum_eq_zero_iff_of_nonneg ?_).mp hsum_zero
+    intro j hj
+    exact mul_nonneg (hw₀ j hj) (sub_nonneg.mpr (hf j hj))
+  have hfactor_zero : c - f i = 0 := by
+    rcases mul_eq_zero.mp (hterm_zero i hi) with hwi_zero | hfactor_zero
+    · exact False.elim (hwi hwi_zero)
+    · exact hfactor_zero
+  linarith

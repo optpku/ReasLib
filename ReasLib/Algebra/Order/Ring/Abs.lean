@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Real.Sign
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -65,6 +66,26 @@ lemma abs_sq_sub_bound {x c : ℝ} (h : |x - c| < 1) :
     _ ≤ |x - c| * (2 * |c| + 1) := hmul
     _ = (2 * |c| + 1) * |x - c| := by
             simp [mul_comm]
+
+/-- Multiplying a real difference by a scalar of absolute value at most one gives
+a product bounded above by the absolute difference. -/
+theorem sub_mul_le_abs_sub_of_abs_le_one (f0 f1 m : ℝ) (hm : |m| ≤ 1) :
+    (f0 - f1) * m ≤ |f1 - f0| := by
+  calc
+    (f0 - f1) * m ≤ |(f0 - f1) * m| := le_abs_self _
+    _ = |f0 - f1| * |m| := by rw [abs_mul]
+    _ ≤ |f0 - f1| * 1 := mul_le_mul_of_nonneg_left hm (abs_nonneg _)
+    _ = |f0 - f1| := mul_one _
+    _ = |f1 - f0| := abs_sub_comm _ _
+
+/-- Multiplying a real difference by its sign gives the absolute difference. -/
+theorem sub_mul_sign_eq_abs_sub (f0 f1 : ℝ) :
+    (f0 - f1) * Real.sign (f0 - f1) = |f1 - f0| := by
+  rw [abs_sub_comm f1 f0]
+  rcases lt_trichotomy (f0 - f1) 0 with hneg | hzero | hpos
+  · rw [Real.sign_of_neg hneg, abs_of_neg hneg, mul_neg_one]
+  · simp [hzero]
+  · rw [Real.sign_of_pos hpos, abs_of_pos hpos, mul_one]
 
 end Real
 

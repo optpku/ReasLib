@@ -8,6 +8,8 @@ module
 
 public import ReasLib.Analysis.Convex.HessianLowerBound
 public import ReasLib.Analysis.Convex.Hessian
+public import Mathlib.Analysis.Calculus.MeanValue
+import ReasLib.Analysis.Calculus.Gradient.Hessian
 
 public section
 
@@ -45,3 +47,54 @@ theorem inner_gradient_sub_pos_of_hessian_lower_bound
   have hleft : 0 < m * ‖y - x‖ ^ 2 := mul_pos hm hquadratic
   exact lt_of_lt_of_le hleft
     (inner_gradient_sub_ge_of_hessian_lower_bound f m hf hm h_lower x y)
+
+/-- A uniform operator-norm bound on the derivative of a gradient controls gradient
+differences along every chord. -/
+theorem norm_gradient_sub_le_of_hessian_norm_le
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {M : ℝ} (hgradient : Differentiable ℝ (gradient f))
+    (hbound : ∀ z : E, ‖fderiv ℝ (gradient f) z‖ ≤ M) (x y : E) :
+    ‖gradient f y - gradient f x‖ ≤ M * ‖y - x‖ := by
+  exact Convex.norm_image_sub_le_of_norm_fderiv_le
+    (s := Set.univ) (f := gradient f) (C := M) (x := x) (y := y)
+    (fun z _ ↦ hgradient z) (fun z _ ↦ hbound z) convex_univ
+    (Set.mem_univ x) (Set.mem_univ y)
+
+/-- A uniform Hessian operator-norm bound controls the absolute value of the inner product
+of the gradient secant with the displacement. -/
+theorem abs_inner_gradient_sub_le_of_hessian_norm_le
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {M : ℝ} (hgradient : Differentiable ℝ (gradient f))
+    (hbound : ∀ z : E, ‖fderiv ℝ (gradient f) z‖ ≤ M) (x y : E) :
+    |inner ℝ (gradient f y - gradient f x) (y - x)| ≤ M * ‖y - x‖ ^ 2 := by
+  have hsecant := norm_gradient_sub_le_of_hessian_norm_le hgradient hbound x y
+  calc
+    |inner ℝ (gradient f y - gradient f x) (y - x)| ≤
+        ‖gradient f y - gradient f x‖ * ‖y - x‖ :=
+      abs_real_inner_le_norm _ _
+    _ ≤ (M * ‖y - x‖) * ‖y - x‖ :=
+      mul_le_mul_of_nonneg_right hsecant (norm_nonneg (y - x))
+    _ = M * ‖y - x‖ ^ 2 := by
+      rw [pow_two, mul_assoc]
+
+/-- The secant quadratic form lies between the signed bounds supplied by a uniform
+Hessian operator-norm estimate. -/
+theorem inner_gradient_sub_bounds_of_hessian_norm_le
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {M : ℝ} (hgradient : Differentiable ℝ (gradient f))
+    (hbound : ∀ z : E, ‖fderiv ℝ (gradient f) z‖ ≤ M) (x y : E) :
+    -M * ‖y - x‖ ^ 2 ≤ inner ℝ (gradient f y - gradient f x) (y - x) ∧
+      inner ℝ (gradient f y - gradient f x) (y - x) ≤ M * ‖y - x‖ ^ 2 := by
+  have habs := abs_inner_gradient_sub_le_of_hessian_norm_le hgradient hbound x y
+  simpa only [neg_mul] using (abs_le.mp habs)
+
+/-- For a globally twice continuously differentiable function with a uniform Hessian
+operator-norm bound, the gradient secant norm is bounded by that bound times the
+distance between the endpoints. -/
+theorem ContDiff.norm_gradient_sub_le_of_hessian_norm_le
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {f : E → ℝ} {M : ℝ} (hf : ContDiff ℝ 2 f)
+    (hbound : ∀ z : E, ‖fderiv ℝ (gradient f) z‖ ≤ M) (x y : E) :
+    ‖gradient f y - gradient f x‖ ≤ M * ‖y - x‖ := by
+  exact _root_.norm_gradient_sub_le_of_hessian_norm_le
+    (hf.gradient_succ (n := 1)).differentiable_one hbound x y

@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.Distributions.Exponential
 public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic.FieldSimp
 
@@ -47,32 +48,36 @@ theorem expMeasure_const_mul
   -- Compose the original law with the positive scaling map and identify the pushforward.
   exact HasLaw.comp ⟨by fun_prop, expMeasure_map_const_mul hθ ha⟩ hX
 
+/-- The mean of the exponential measure of positive rate `θ` is `1 / θ`. -/
+theorem integral_id_expMeasure {θ : ℝ} (hθ : 0 < θ) :
+    (∫ x, x ∂expMeasure θ) = 1 / θ := by
+  rw [expMeasure, gammaMeasure,
+    integral_withDensity_eq_integral_toReal_smul (μ := volume) (f := gammaPDF 1 θ)
+      (measurable_gammaPDFReal 1 θ).ennreal_ofReal
+      (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
+  have hIndicator :
+      (fun x : ℝ ↦ (gammaPDF 1 θ x).toReal • x) =
+        indicator (Ici 0) (fun x ↦ θ * (x ^ ((2 : ℝ) - 1) * Real.exp (-(θ * x)))) := by
+    funext x
+    rw [gammaPDF, ENNReal.toReal_ofReal (gammaPDFReal_nonneg zero_lt_one hθ x), smul_eq_mul]
+    by_cases hx : 0 ≤ x
+    · simp [gammaPDFReal, hx, show (2 : ℝ) - 1 = 1 by norm_num,
+        mul_comm, mul_left_comm]
+    · simp [gammaPDFReal, hx]
+  have hGamma : Real.Gamma 2 = 1 := by
+    rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.Gamma_add_one one_ne_zero, Real.Gamma_one,
+      mul_one]
+  rw [hIndicator, integral_indicator measurableSet_Ici, integral_Ici_eq_integral_Ioi,
+    integral_const_mul,
+    Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 2) (r := θ) (by norm_num) hθ,
+    hGamma, mul_one, Real.rpow_two]
+  field_simp [hθ.ne']
+
 /-- The identity function is integrable under the exponential measure of positive rate `θ`. -/
 theorem integrable_id_expMeasure {θ : ℝ} (hθ : 0 < θ) :
     Integrable (fun x : ℝ ↦ x) (expMeasure θ) := by
-  have hIntegral : (∫ x, x ∂expMeasure θ) = 1 / θ := by
-    rw [expMeasure, gammaMeasure,
-      integral_withDensity_eq_integral_toReal_smul (μ := volume) (f := gammaPDF 1 θ)
-        (measurable_gammaPDFReal 1 θ).ennreal_ofReal
-        (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
-    have hIndicator :
-        (fun x : ℝ ↦ (gammaPDF 1 θ x).toReal • x) =
-          indicator (Ici 0) (fun x ↦ θ * (x ^ ((2 : ℝ) - 1) * Real.exp (-(θ * x)))) := by
-      funext x
-      rw [gammaPDF, ENNReal.toReal_ofReal (gammaPDFReal_nonneg zero_lt_one hθ x), smul_eq_mul]
-      by_cases hx : 0 ≤ x
-      · simp [gammaPDFReal, hx, show (2 : ℝ) - 1 = 1 by norm_num,
-          mul_comm, mul_left_comm]
-      · simp [gammaPDFReal, hx]
-    have hGamma : Real.Gamma 2 = 1 := by
-      rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.Gamma_add_one one_ne_zero, Real.Gamma_one,
-        mul_one]
-    rw [hIndicator, integral_indicator measurableSet_Ici, integral_Ici_eq_integral_Ioi,
-      integral_const_mul,
-      Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 2) (r := θ) (by norm_num) hθ,
-      hGamma, mul_one, Real.rpow_two]
-    field_simp [hθ.ne']
-  exact Integrable.of_integral_ne_zero (hIntegral.trans_ne (one_div_ne_zero hθ.ne'))
+  exact Integrable.of_integral_ne_zero
+    ((integral_id_expMeasure hθ).trans_ne (one_div_ne_zero hθ.ne'))
 
 open Filter
 open scoped ENNReal ProbabilityTheory Topology
@@ -105,6 +110,183 @@ theorem expMeasure_Ioi_eq_exp_of_nonneg {θ t : ℝ} (hθ : 0 < θ) (ht : 0 ≤ 
       exact ne_top_of_le_ne_top (hExpProb.measure_univ ▸ ENNReal.one_ne_top)
         (measure_mono (subset_univ _))
     _ = ENNReal.ofReal (Real.exp (-(θ * t))) := by rw [hTailReal]
+
+/-- The exponential measure is zero when its rate is nonpositive. -/
+lemma expMeasure_eq_zero_of_nonpos {θ : ℝ} (hθ : θ ≤ 0) : expMeasure θ = 0 := by
+  -- Proof comment: rewrite the exponential law as a `withDensity` measure and show the density
+  -- vanishes pointwise because it is zero on `(-∞, 0)` and nonpositive on `[0, ∞)`.
+  rw [expMeasure, gammaMeasure]
+  have hzero : gammaPDF 1 θ =ᵐ[volume] 0 := by
+    filter_upwards with x
+    by_cases hx : 0 ≤ x
+    · rw [show gammaPDF 1 θ x = exponentialPDF θ x by rfl, exponentialPDF_of_nonneg hx]
+      apply ENNReal.ofReal_eq_zero.2
+      exact mul_nonpos_of_nonpos_of_nonneg hθ (le_of_lt (Real.exp_pos _))
+    · exact exponentialPDF_of_neg (lt_of_not_ge hx)
+  rw [withDensity_congr_ae hzero, withDensity_zero]
+
+/-- A random variable on a probability space with exponential law of rate `θ`
+has positive rate. -/
+theorem HasLaw.expMeasure_rate_pos {X : Ω → ℝ} {θ : ℝ}
+    (hX : HasLaw X (expMeasure θ) P) : 0 < θ := by
+  by_contra! hθ
+  have hProb := hX.isProbabilityMeasure_iff.mp (inferInstance : IsProbabilityMeasure P)
+  have hUniv := hProb.measure_univ
+  rw [expMeasure_eq_zero_of_nonpos hθ] at hUniv
+  simp at hUniv
+
+omit [IsProbabilityMeasure P] in
+/-- A random variable with exponential law is almost surely nonnegative. -/
+theorem HasLaw.ae_nonneg_of_expMeasure {X : Ω → ℝ} {θ : ℝ} (hX : HasLaw X (expMeasure θ) P) :
+    ∀ᵐ ω ∂P, 0 ≤ X ω := by
+  -- Proof comment: the exponential density vanishes on `Iio 0`, so the pushforward law gives
+  -- zero mass to the negative half-line and `HasLaw.ae_iff` transports the support statement back.
+  have hIio : expMeasure θ (Set.Iio 0) = 0 := by
+    rw [expMeasure, gammaMeasure, withDensity_apply _ measurableSet_Iio]
+    change ∫⁻ x in Iio 0, exponentialPDF θ x = 0
+    exact lintegral_exponentialPDF_of_nonpos (x := 0) le_rfl
+  have hAe : ∀ᵐ x ∂expMeasure θ, 0 ≤ x := by
+    rw [ae_iff]
+    simpa only [not_le, ← Set.Iio_def] using hIio
+  have hp : Measurable fun x : ℝ ↦ 0 ≤ x := by fun_prop
+  exact (hX.ae_iff (p := fun x : ℝ ↦ 0 ≤ x) hp).2 hAe
+
+/-- For positive rate `θ`, the integral of a real function against the exponential
+measure is its Lebesgue integral weighted by the exponential density. -/
+theorem integral_expMeasure_eq_integral_density {θ : ℝ} (hθ : 0 < θ) {f : ℝ → ℝ} :
+    ∫ x, f x ∂expMeasure θ = ∫ x, exponentialPDFReal θ x * f x := by
+  -- Proof comment: unfold `expMeasure` as a `withDensity` measure and simplify the scalar density.
+  rw [expMeasure, gammaMeasure,
+    integral_withDensity_eq_integral_toReal_smul (μ := volume) (f := gammaPDF 1 θ)
+      (measurable_gammaPDFReal 1 θ).ennreal_ofReal
+      (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
+  refine integral_congr_ae ?_
+  filter_upwards with x
+  rw [gammaPDF, ENNReal.toReal_ofReal (gammaPDFReal_nonneg zero_lt_one hθ x), smul_eq_mul]
+  rfl
+
+/-- A random variable on a probability space with exponential law is integrable. -/
+theorem HasLaw.integrable_of_expMeasure {X : Ω → ℝ} {θ : ℝ}
+    (hX : HasLaw X (expMeasure θ) P) : Integrable X P := by
+  have hId : Integrable (fun x : ℝ ↦ x) (P.map X) := by
+    rw [hX.map_eq]
+    exact integrable_id_expMeasure hX.expMeasure_rate_pos
+  exact (integrable_map_measure aestronglyMeasurable_id hX.aemeasurable).1 hId
+
+/-- The pointwise minimum of two random variables with the same exponential law
+on a probability space is integrable. -/
+theorem integrable_min_of_hasLaw_expMeasure {X₁ X₂ : Ω → ℝ} {θ : ℝ}
+    (hX₁ : HasLaw X₁ (expMeasure θ) P) (hX₂ : HasLaw X₂ (expMeasure θ) P) :
+    Integrable (fun ω ↦ X₁ ω ⊓ X₂ ω) P :=
+  hX₁.integrable_of_expMeasure.inf hX₂.integrable_of_expMeasure
+
+/-- For positive rate `θ` and nonnegative cutoff `x`, the first moment of the exponential
+density on `[0, x]` is `1 / θ - (x + 1 / θ) * exp (-(θ * x))`. -/
+theorem intervalIntegral_expDensity_mul_id {θ x : ℝ} (hθ : 0 < θ) (hx : 0 ≤ x) :
+    ∫ y in 0..x, (θ * Real.exp (-(θ * y))) * y =
+      1 / θ - (x + 1 / θ) * Real.exp (-(θ * x)) := by
+  -- Proof comment: evaluate the interval integral by the fundamental theorem of calculus with the
+  -- antiderivative `y ↦ -(y + 1 / θ) * exp (-(θ * y))`.
+  let F : ℝ → ℝ := fun y ↦ -(y + 1 / θ) * Real.exp (-(θ * y))
+  have hFderiv : ∀ y ∈ Set.Ioo 0 x, HasDerivAt F ((θ * Real.exp (-(θ * y))) * y) y := by
+    intro y _
+    dsimp [F]
+    have hLeft : HasDerivAt (fun t : ℝ ↦ -(t + 1 / θ)) (-1) y := by
+      exact ((hasDerivAt_id y).add_const (1 / θ)).neg
+    have hRight : HasDerivAt (fun t : ℝ ↦ Real.exp (-(θ * t)))
+        (-(θ * Real.exp (-(θ * y)))) y := by
+      have hNeg := (hasDerivAt_neg_exp_mul_exp (r := θ) (x := y)).neg
+      change HasDerivAt (fun t : ℝ ↦ -(-Real.exp (-(θ * t))))
+        (-(θ * Real.exp (-(θ * y)))) y at hNeg
+      simpa only [neg_neg] using hNeg
+    have hDerivative :
+        -1 * Real.exp (-(θ * y)) + -(y + 1 / θ) * -(θ * Real.exp (-(θ * y))) =
+          (θ * Real.exp (-(θ * y))) * y := by
+      field_simp [hθ.ne']
+      ring
+    rw [← hDerivative]
+    exact hLeft.mul hRight
+  have hFcont : ContinuousOn F (Set.Icc 0 x) := by
+    -- Proof comment: the antiderivative is built from continuous algebraic and exponential pieces.
+    refine Continuous.continuousOn ?_
+    continuity
+  have hInt : IntervalIntegrable (fun y ↦ (θ * Real.exp (-(θ * y))) * y) volume 0 x := by
+    -- Proof comment: continuity on the closed interval gives interval integrability directly.
+    refine ContinuousOn.intervalIntegrable_of_Icc hx ?_
+    refine Continuous.continuousOn ?_
+    continuity
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hx hFcont hFderiv hInt]
+  simp [F]
+  field_simp [hθ.ne']
+  ring
+
+/-- For positive rate `θ` and nonnegative cap `x`, the expectation of the minimum of
+`x` and an exponential variable of rate `θ` is `(1 - exp (-(θ * x))) / θ`. -/
+theorem integral_min_expMeasure_of_nonneg {θ x : ℝ} (hθ : 0 < θ) (hx : 0 ≤ x) :
+    ∫ y, x ⊓ y ∂expMeasure θ = (1 - Real.exp (-(θ * x))) / θ := by
+  -- Split the expectation at the cap into a truncated first moment and a tail term.
+  have hAeNonneg : ∀ᵐ y ∂expMeasure θ, 0 ≤ y :=
+    (HasLaw.id (μ := expMeasure θ)).ae_nonneg_of_expMeasure
+  have hMinInt : Integrable (fun y : ℝ ↦ x ⊓ y) (expMeasure θ) := by
+    -- Proof comment: on the almost-sure support `{y | 0 ≤ y}`, the minimum is nonnegative and
+    -- bounded above by `y`, so the known first moment controls the whole integrand.
+    refine (integrable_id_expMeasure hθ).mono'
+      ((stronglyMeasurable_const.inf stronglyMeasurable_id).aestronglyMeasurable) ?_
+    filter_upwards [hAeNonneg] with y hy
+    have hMinNonneg : 0 ≤ x ⊓ y := le_inf hx hy
+    rw [Real.norm_of_nonneg hMinNonneg]
+    exact inf_le_right
+  have hLeft :
+      ∫ y in Set.Iic x, x ⊓ y ∂expMeasure θ =
+        ∫ y in 0..x, (θ * Real.exp (-(θ * y))) * y := by
+    -- Proof comment: on `Iic x`, the minimum collapses to `y`; rewriting the set integral through
+    -- the exponential density leaves exactly the finite interval `[0, x]`.
+    calc
+      ∫ y in Set.Iic x, x ⊓ y ∂expMeasure θ = ∫ y in Set.Iic x, y ∂expMeasure θ := by
+        refine setIntegral_congr_fun measurableSet_Iic (fun y hy ↦ ?_)
+        exact min_eq_right hy
+      _ = ∫ y in 0..x, (θ * Real.exp (-(θ * y))) * y := by
+        rw [← integral_indicator measurableSet_Iic, integral_expMeasure_eq_integral_density hθ]
+        have hIndicator :
+            (fun y ↦
+              exponentialPDFReal θ y * Set.indicator (Set.Iic x) (fun z ↦ z) y) =
+              Set.indicator (Set.Icc 0 x) (fun y ↦ (θ * Real.exp (-(θ * y))) * y) := by
+          funext y
+          by_cases hyx : y ≤ x <;> by_cases hy0 : 0 ≤ y <;>
+            simp [Set.indicator, hyx, hy0, exponentialPDFReal, gammaPDFReal]
+        rw [hIndicator, integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
+          ← intervalIntegral.integral_of_le hx]
+  have hRight :
+      ∫ y in Set.Ioi x, x ⊓ y ∂expMeasure θ = x * Real.exp (-(θ * x)) := by
+    have hIoi : (expMeasure θ).real (Set.Ioi x) = Real.exp (-(θ * x)) := by
+      rw [Measure.real_def, expMeasure_Ioi_eq_exp_of_nonneg hθ hx,
+        ENNReal.toReal_ofReal (Real.exp_pos _).le]
+    calc
+      ∫ y in Set.Ioi x, x ⊓ y ∂expMeasure θ = ∫ y in Set.Ioi x, x ∂expMeasure θ := by
+        apply setIntegral_congr_fun measurableSet_Ioi
+        intro y hy
+        exact min_eq_left (le_of_lt hy)
+      _ = (expMeasure θ).real (Set.Ioi x) * x := by
+        rw [MeasureTheory.setIntegral_const]
+        simp [smul_eq_mul, mul_comm]
+      _ = x * Real.exp (-(θ * x)) := by
+        rw [hIoi]
+        ring
+  calc
+    ∫ y, x ⊓ y ∂expMeasure θ
+        = ∫ y in Set.Iic x, x ⊓ y ∂expMeasure θ
+            + ∫ y in Set.Ioi x, x ⊓ y ∂expMeasure θ := by
+            symm
+            simpa [Set.compl_Iic] using
+              (integral_add_compl (μ := expMeasure θ) (f := fun y : ℝ ↦ x ⊓ y)
+                measurableSet_Iic hMinInt)
+    _ = (∫ y in 0..x, (θ * Real.exp (-(θ * y))) * y) + x * Real.exp (-(θ * x)) := by
+          rw [hLeft, hRight]
+    _ = (1 / θ - (x + 1 / θ) * Real.exp (-(θ * x))) + x * Real.exp (-(θ * x)) := by
+          rw [intervalIntegral_expDensity_mul_id (θ := θ) (x := x) hθ hx]
+    _ = (1 - Real.exp (-(θ * x))) / θ := by
+          field_simp [hθ.ne']
+          ring
 
 /-- A nonnegative tail identity determines the whole pushforward law
 by comparing cdfs on the positive and negative half-lines. -/

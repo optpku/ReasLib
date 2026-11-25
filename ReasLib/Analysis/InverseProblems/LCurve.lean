@@ -56,6 +56,41 @@ theorem curvatureFromEnergies_def (R S : ℝ → ℝ) (α : ℝ) :
         Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ) := by
   simp [curvatureFromEnergies]
 
+/-- The normalized L-curve curvature term from the residual and solution energies
+`R` and `S` at `α`, with no energy derivative in the numerator. -/
+@[expose] def leadingEnergyCurvatureTerm (R S : ℝ → ℝ) (α : ℝ) : ℝ :=
+  R α * S α * (α * R α + α ^ 2 * S α) /
+    Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ)
+
+/-- The leading curvature term at `α` is the energy numerator divided by the
+common L-curve curvature denominator. -/
+theorem leadingEnergyCurvatureTerm_apply (R S : ℝ → ℝ) (α : ℝ) :
+    leadingEnergyCurvatureTerm R S α =
+      R α * S α * (α * R α + α ^ 2 * S α) /
+        Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ) := rfl
+
+/-- The normalized L-curve curvature term formed from the squared product of
+`R α` and `S α` divided by the solution energy derivative at `α` and the
+common curvature denominator. -/
+@[expose] def derivativeEnergyCurvatureTerm (R S : ℝ → ℝ) (α : ℝ) : ℝ :=
+  ((R α * S α) ^ 2 / deriv S α) /
+    Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ)
+
+/-- The derivative-dependent curvature term at `α` divides the squared energy
+product by `deriv S α` and then by the common curvature denominator. -/
+theorem derivativeEnergyCurvatureTerm_apply (R S : ℝ → ℝ) (α : ℝ) :
+    derivativeEnergyCurvatureTerm R S α =
+      ((R α * S α) ^ 2 / deriv S α) /
+        Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ) := rfl
+
+/-- The signed energy curvature at `α` is the negative of the sum of the
+leading and derivative-dependent normalized terms. -/
+theorem curvatureFromEnergies_eq_neg_add (R S : ℝ → ℝ) (α : ℝ) :
+    curvatureFromEnergies R S α =
+      -(leadingEnergyCurvatureTerm R S α + derivativeEnergyCurvatureTerm R S α) := by
+  rw [curvatureFromEnergies_def, leadingEnergyCurvatureTerm_apply,
+    derivativeEnergyCurvatureTerm_apply, neg_div, add_div]
+
 /-- A parameter `α` satisfies the corner criterion if its curvature is at least that of every
 positive parameter. -/
 @[expose] def IsCornerParameter (κ : ℝ → ℝ) (α : ℝ) : Prop :=

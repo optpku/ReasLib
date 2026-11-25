@@ -140,6 +140,27 @@ lemma add_extendedIndicator_apply_of_not_mem
     (f + δ_ C) x = ⊤ := by
   rw [Pi.add_apply, extendedIndicator_of_not_mem hx, EReal.add_top_of_ne_bot (hbot x)]
 
+/-- The real-height epigraph of one plus the extended indicator of `C` is
+`C ×ˢ Set.Ici 1`. -/
+theorem realEpigraph_one_add_extendedIndicator (C : Set α) :
+    realEpigraph ((fun _ ↦ (1 : EReal)) + extendedIndicator C) = C ×ˢ Set.Ici (1 : ℝ) := by
+  ext ⟨x, t⟩
+  rw [mem_realEpigraph, Set.mem_prod, Set.mem_Ici]
+  by_cases hx : x ∈ C
+  · rw [add_extendedIndicator_apply_of_mem (fun _ ↦ (1 : EReal)) C hx]
+    change ((1 : ℝ) : EReal) ≤ (t : EReal) ↔ x ∈ C ∧ 1 ≤ t
+    simp only [EReal.coe_le_coe_iff, hx, true_and]
+  · rw [add_extendedIndicator_apply_of_not_mem (fun _ ↦ (1 : EReal)) C
+      (fun _ ↦ EReal.coe_ne_bot 1) hx]
+    simp only [top_le_iff, EReal.coe_ne_top, hx, false_and]
+
+/-- If `C` is convex, then one plus its extended indicator has a convex real-height epigraph. -/
+theorem convex_realEpigraph_one_add_extendedIndicator [AddCommGroup α] [Module ℝ α]
+    (C : Set α) (hC : Convex ℝ C) :
+    Convex ℝ (realEpigraph ((fun _ ↦ (1 : EReal)) + extendedIndicator C)) := by
+  rw [realEpigraph_one_add_extendedIndicator C]
+  exact hC.prod (convex_Ici (1 : ℝ))
+
 /-- Adding the extended indicator of `C` to a function that avoids `⊥` preserves
 that property. -/
 lemma add_extendedIndicator_apply_ne_bot

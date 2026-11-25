@@ -124,4 +124,34 @@ theorem isStoppingTime_iff_measurableSet_eq
   · intro hτ
     exact isStoppingTime_of_measurableSet_eq hτ
 
+/-- The stopped filtration `𝓕^τ` is the meet of `ℱ` and the constant filtration at the
+stopping-time σ-algebra of `τ`. Its time-`t` σ-algebra is `𝓕_{τ ∧ t}`. -/
+@[expose]
+def stoppedFiltration
+    {Ω : Type u} {ι : Type v} {m : MeasurableSpace Ω} [LinearOrder ι]
+    (ℱ : Filtration ι m) {τ : Ω → WithTop ι} (hτ : IsStoppingTime ℱ τ) : Filtration ι m :=
+  Filtration.const ι hτ.measurableSpace hτ.measurableSpace_le ⊓ ℱ
+
+/-- At each deterministic time `t`, the stopped filtration agrees with the stopping-time
+σ-algebra of `τ ∧ t`. -/
+@[simp]
+theorem stoppedFiltration_apply
+    {Ω : Type u} {ι : Type v} {m : MeasurableSpace Ω} [LinearOrder ι]
+    (ℱ : Filtration ι m) {τ : Ω → WithTop ι} (hτ : IsStoppingTime ℱ τ) (t : ι) :
+    stoppedFiltration ℱ hτ t = (hτ.min_const t).measurableSpace := by
+  rw [stoppedFiltration, Filtration.coeFn_inf, Pi.inf_apply, Filtration.const_apply]
+  exact (hτ.measurableSpace_min_const (i := t)).symm
+
+/-- If a real-valued discrete-time process `X` is adapted to `ℱ` and `τ` is a stopping
+time for `ℱ`, then the stopped process `X^τ` is adapted to the stopped filtration. -/
+theorem Adapted.stoppedProcess_stoppedFiltration
+    {Ω : Type u} [mΩ : MeasurableSpace Ω] {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → ℝ}
+    {τ : Ω → WithTop ℕ} (hX : Adapted ℱ X) (hτ : IsStoppingTime ℱ τ) :
+    Adapted (stoppedFiltration ℱ hτ) (stoppedProcess X τ) := by
+  intro n
+  -- At time `n`, use the stopped value at `τ ∧ n` and its stopping-time σ-algebra.
+  rw [stoppedFiltration_apply ℱ hτ n, stoppedProcess_eq_stoppedValue]
+  simpa [min_comm] using
+    measurable_stoppedValue (hX.stronglyAdapted.isStronglyProgressive_of_discrete) (hτ.min_const n)
+
 end MeasureTheory

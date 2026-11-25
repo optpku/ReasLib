@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Probability.CDF
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
@@ -14,6 +16,19 @@ noncomputable section
 open scoped BigOperators ENNReal ProbabilityTheory unitInterval
 
 namespace FairCoin
+
+/-- The Bernoulli sequence space `{0,1}^ℕ`, modeled as `ℕ → Bool`. -/
+abbrev Sequence := ℕ → Bool
+
+/-- The fair Bernoulli product measure on sequences of Boolean outcomes. -/
+@[expose] def sequenceMeasure : MeasureTheory.Measure Sequence :=
+  MeasureTheory.Measure.infinitePi fun _ : ℕ ↦ (PMF.uniformOfFintype Bool).toMeasure
+
+/-- The fair Bernoulli product measure has total mass one. -/
+instance instIsProbabilityMeasureSequenceMeasure :
+    MeasureTheory.IsProbabilityMeasure sequenceMeasure := by
+  unfold sequenceMeasure
+  infer_instance
 
 /-- The fair-coin success probability `1 / 2` as an element of the unit interval. -/
 def fairProb : I :=

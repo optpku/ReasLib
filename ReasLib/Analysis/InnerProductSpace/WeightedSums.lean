@@ -162,4 +162,19 @@ public theorem norm_weighted_sum_sq_add_half_pairwise_eq_sum_norm_sq
   simpa [real_inner_self_eq_norm_sq] using
     inner_weighted_sum_add_half_pairwise_eq_sum_inner s x x α hα
 
+/-- For real weights summing to one, the weighted sum of squared distances to `c` is the
+weighted sum of squared norms minus the squared norm of the weighted barycenter, plus the
+squared distance from that barycenter to `c`. -/
+public theorem sum_weighted_norm_sub_sq_eq
+    (s : Finset ι) (x : ι → H) (w : ι → ℝ) (hw : (∑ i ∈ s, w i) = 1) (c : H) :
+    (∑ i ∈ s, w i * ‖x i - c‖ ^ 2) =
+      (∑ i ∈ s, w i * ‖x i‖ ^ 2) - ‖∑ i ∈ s, w i • x i‖ ^ 2 +
+        ‖(∑ i ∈ s, w i • x i) - c‖ ^ 2 := by
+  have htranslate : (∑ i ∈ s, w i • (x i - c)) = (∑ i ∈ s, w i • x i) - c := by
+    simp_rw [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw, one_smul]
+  have hshift := norm_weighted_sum_sq_add_half_pairwise_eq_sum_norm_sq
+    s (fun i ↦ x i - c) w hw
+  simp only [htranslate, sub_sub_sub_cancel_right] at hshift
+  linarith [norm_weighted_sum_sq_add_half_pairwise_eq_sum_norm_sq s x w hw]
+
 end InnerProductSpace

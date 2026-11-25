@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
@@ -470,5 +471,187 @@ theorem exists_subgradient_selection_eq_intervalIntegral
   exact
     exists_subgradient_selection_of_rightDerivIntervalIntegrable
       f hne_bot h_closed h_convex hab hdom hint
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Evaluating an algebraic subgradient at an affine line point in the line direction
+gives a scalar Euclidean subgradient of the line restriction. -/
+lemma Euclidean.lineSlope_mem_subdifferential
+    {f : E → EReal} {x y : E} {t : ℝ} {g : Module.Dual ℝ E}
+    (hg : g ∈ ∂f(AffineMap.lineMap x y t)) :
+    g (y - x) ∈ euclideanSubdifferential (fun τ : ℝ ↦ f (AffineMap.lineMap x y τ)) t := by
+  rw [real_slope_mem_euclideanSubdifferential_iff]
+  have hz : AffineMap.lineMap x y t ∈ effective_domain f := (mem_subdifferential.mp hg).1
+  refine ⟨by simpa [effective_domain] using hz, ?_⟩
+  intro s
+  have hsub := (mem_subdifferential.mp hg).2 (AffineMap.lineMap x y s)
+  have hline_sub :
+      AffineMap.lineMap x y s - AffineMap.lineMap x y t = (s - t) • (y - x) := by
+    -- Normalize the line-map difference to a scalar multiple of the segment direction.
+    have hs :
+        AffineMap.lineMap x y s - x = s • (y - x) := by
+      simpa using AffineMap.lineMap_vsub_left x y s
+    have ht :
+        AffineMap.lineMap x y t - x = t • (y - x) := by
+      simpa using AffineMap.lineMap_vsub_left x y t
+    calc
+      AffineMap.lineMap x y s - AffineMap.lineMap x y t
+          = (AffineMap.lineMap x y s - x) - (AffineMap.lineMap x y t - x) := by
+              abel
+      _ = s • (y - x) - t • (y - x) := by rw [hs, ht]
+      _ = (s - t) • (y - x) := by rw [sub_smul]
+  have heval :
+      g (AffineMap.lineMap x y s - AffineMap.lineMap x y t) = g (y - x) * (s - t) := by
+    rw [hline_sub, map_smul, smul_eq_mul, mul_comm]
+  have hevalE :
+      ((g (AffineMap.lineMap x y s - AffineMap.lineMap x y t) : ℝ) : EReal) =
+        ((g (y - x) * (s - t) : ℝ) : EReal) := by
+    exact congrArg (fun r : ℝ ↦ (r : EReal)) heval
+  rw [hevalE] at hsub
+  simpa [mul_comm, add_comm, add_left_comm, add_assoc] using hsub
+
+end
+
+/-- At an interior point of an interval in the effective domain of a convex function that
+never takes the value ⊥, every scalar Euclidean subgradient is bounded above by the right
+derivative of the real-valued restriction. -/
+lemma Euclidean.slope_le_rightDeriv
+    {φ : ℝ → EReal} {a b t s : ℝ} (h_convex : is_convex_function φ)
+    (h_ne_bot : ∀ z, φ z ≠ ⊥) (hdom : Set.Icc a b ⊆ effective_domain φ)
+    (ht : t ∈ Set.Ioo a b) (hs : s ∈ euclideanSubdifferential φ t) :
+    s ≤ derivWithin (fun x ↦ (φ x).toReal) (Set.Ioi t) t := by
+  let g : ℝ → ℝ := fun x ↦ (φ x).toReal
+  have hconv : ConvexOn ℝ (effective_domain φ) g :=
+    convexOn_toReal_of_is_convex_function h_convex (fun z _ ↦ h_ne_bot z)
+  have ht_int : t ∈ interior (effective_domain φ) :=
+    mem_interior_effectiveDomain_of_mem_Ioo hdom ht
+  have ht_dom : t ∈ effective_domain φ := interior_subset ht_int
+  have hs_support :
+      ∀ y : ℝ, φ y ≥ φ t + ((s * (y - t) : ℝ) : EReal) :=
+    (real_slope_mem_euclideanSubdifferential_iff.mp hs).2
+  -- The right derivative is the infimum of the secant slopes to points on the right.
+  rw [hconv.rightDeriv_eq_sInf_slope_of_mem_interior ht_int]
+  have hnonempty :
+      (slope g t '' {y | y ∈ effective_domain φ ∧ t < y}).Nonempty := by
+    refine ⟨slope g t b, ?_⟩
+    refine ⟨b, ?_, rfl⟩
+    exact ⟨hdom ⟨ht.1.le.trans ht.2.le, le_rfl⟩, ht.2⟩
+  refine le_csInf hnonempty ?_
+  rintro _ ⟨y, ⟨hy_dom, hty⟩, rfl⟩
+  have hy_val : φ y = (((φ y).toReal : ℝ) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hy_dom) (h_ne_bot y)).symm
+  have ht_val : φ t = (((φ t).toReal : ℝ) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt ht_dom) (h_ne_bot t)).symm
+  have hsupportE :
+      ((((φ t).toReal + s * (y - t) : ℝ) : EReal)) ≤ (((φ y).toReal : ℝ) : EReal) := by
+    -- Rewrite the subgradient support inequality at `y` into the finite real-valued restriction.
+    have hsupport := hs_support y
+    rw [ge_iff_le, hy_val, ht_val] at hsupport
+    simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hsupport
+  have hsupport :
+      g t + s * (y - t) ≤ g y := by
+    exact_mod_cast hsupportE
+  have hslope_eq : g y - g t = slope g t y * (y - t) := by
+    have hslope_eq' : (y - t) * slope g t y = g y - g t := by
+      simpa [smul_eq_mul] using (sub_smul_slope g t y)
+    calc
+      g y - g t = (y - t) * slope g t y := hslope_eq'.symm
+      _ = slope g t y * (y - t) := by ring
+  have hmul : s * (y - t) ≤ slope g t y * (y - t) := by
+    linarith
+  have hty_pos : 0 < y - t := sub_pos.mpr hty
+  nlinarith
+
+/-- An affine lower bound A + B * t on the right derivative of a lower semicontinuous
+convex function on (0, 1) gives the endpoint difference bound A + B / 2 when
+[0, 1] lies in the effective domain and the function never takes the value ⊥. -/
+lemma lineRestriction_endpointLowerBound_of_rightDerivLowerBound
+    {φ : ℝ → EReal} {A B : ℝ}
+    (h_ne_bot : ∀ z, φ z ≠ ⊥) (h_closed : LowerSemicontinuous φ)
+    (h_convex : is_convex_function φ)
+    (hdom : Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ)
+    (hderiv_lower :
+      ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+        A + B * t ≤ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t) :
+    A + B / 2 ≤ (φ 1).toReal - (φ 0).toReal := by
+  let g : ℝ → ℝ := fun t ↦ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t
+  have hconv_toReal : ConvexOn ℝ (effective_domain φ) (fun t ↦ (φ t).toReal) :=
+    convexOn_toReal_of_is_convex_function h_convex (fun z _ ↦ h_ne_bot z)
+  have hint_g :
+      IntervalIntegrable g MeasureTheory.volume 0 1 := by
+    -- Reuse the one-dimensional convex-analysis integrability package for the right derivative.
+    simpa [g] using
+      rightDeriv_intervalIntegrableOnIccOfLowerSemicontinuousConvex
+        φ h_ne_bot h_closed h_convex (by norm_num) hdom
+  have hint_affine :
+      IntervalIntegrable (fun t : ℝ ↦ A + B * t) MeasureTheory.volume 0 1 := by
+    -- The affine lower-bound model is continuous, hence interval integrable on `[0, 1]`.
+    exact (continuous_const.add (continuous_const.mul continuous_id)).intervalIntegrable 0 1
+  have hmono :
+      ∫ t in 0..1, (A + B * t) ≤ ∫ t in 0..1, g t := by
+    -- Integrate the pointwise derivative lower bound over the interval.
+    refine intervalIntegral.integral_mono_on_of_le_Ioo (a := (0 : ℝ)) (b := 1) zero_le_one
+      hint_affine hint_g ?_
+    intro t ht
+    simpa [g] using hderiv_lower t ht
+  have hcont :
+      ContinuousOn (fun t ↦ (φ t).toReal) (Set.Icc (0 : ℝ) 1) := by
+    -- Closed convex one-dimensional restrictions are continuous on every finite interval inside
+    -- the effective domain.
+    exact
+      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+        h_closed h_convex (fun z _ ↦ h_ne_bot z)).mono hdom
+  have hhasDeriv :
+      ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+        HasDerivWithinAt (fun s ↦ (φ s).toReal) (g t) (Set.Ioi t) t := by
+    intro t ht
+    have ht_int : t ∈ interior (effective_domain φ) :=
+      mem_interior_effectiveDomain_of_mem_Ioo hdom ht
+    -- Interior convex points identify the one-sided derivative with the canonical right
+    -- derivative.
+    simpa [g] using hconv_toReal.hasDerivWithinAt_rightDeriv_of_mem_interior ht_int
+  have hftc :
+      ∫ t in 0..1, g t = (φ 1).toReal - (φ 0).toReal := by
+    -- Apply the one-sided fundamental theorem of calculus to the right derivative.
+    simpa [g] using
+      intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+        (show (0 : ℝ) ≤ 1 by norm_num) hcont hhasDeriv hint_g
+  have haffine_eval :
+      ∫ t in 0..1, (A + B * t) = A + B / 2 := by
+    let F : ℝ → ℝ := fun t ↦ A * t + (B / 2) * t ^ (2 : ℕ)
+    have hFcont : ContinuousOn F (Set.Icc (0 : ℝ) 1) := by
+      exact ((continuous_const.mul continuous_id).add
+        (continuous_const.mul (continuous_id.pow 2))).continuousOn
+    have hFderiv :
+        ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+          HasDerivWithinAt F (A + B * t) (Set.Ioi t) t := by
+      intro t _ht
+      have hpoly :
+          HasDerivAt F (A + t * (2 * (B / 2))) t := by
+        -- Differentiate the affine-quadratic antiderivative explicitly.
+        dsimp [F]
+        simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using!
+          ((hasDerivAt_id t).const_mul A).add
+            (((hasDerivAt_id t).pow 2).const_mul (B / 2))
+      have hderiv_eq : A + t * (2 * (B / 2)) = A + B * t := by
+        ring
+      exact hderiv_eq ▸ hpoly.hasDerivWithinAt
+    have hftc_affine :
+        ∫ t in 0..1, (A + B * t) = F 1 - F 0 := by
+      exact
+        intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+          (show (0 : ℝ) ≤ 1 by norm_num) hFcont hFderiv hint_affine
+    calc
+      ∫ t in 0..1, (A + B * t) = F 1 - F 0 := hftc_affine
+      _ = A + B / 2 := by
+        dsimp [F]
+        ring
+  -- Compare the integrated affine lower bound with the exact endpoint difference.
+  calc
+    A + B / 2 = ∫ t in 0..1, (A + B * t) := haffine_eval.symm
+    _ ≤ ∫ t in 0..1, g t := hmono
+    _ = (φ 1).toReal - (φ 0).toReal := hftc
 
 end

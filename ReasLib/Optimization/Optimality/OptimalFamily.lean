@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
 
@@ -31,5 +32,24 @@ theorem isOptimalParameterFamily_const_iff {τ : Type u}
     (objective : ℕ → τ → ℝ) (S : Set τ) (a : ℕ → τ) :
     IsOptimalParameterFamily objective (fun _ ↦ S) a ↔
       ∀ n, IsMinOn (objective n) S (a n) := Iff.rfl
+
+/-- Reindexing natural-indexed objectives, admissible sets and parameters by
+Nat.succ gives an admissible optimal family exactly when each parameter
+at a positive natural index belongs to its admissible set and minimizes
+its objective there. -/
+theorem isOptimalParameterFamily_succ_iff {τ : Type u}
+    (objective : ℕ → τ → ℝ) (admissible : ℕ → Set τ) (a : ℕ → τ) :
+    ((∀ n : ℕ, a n.succ ∈ admissible n.succ) ∧
+      IsOptimalParameterFamily (fun n ↦ objective n.succ) (fun n ↦ admissible n.succ)
+        (fun n ↦ a n.succ)) ↔
+    ∀ n : ℕ+, a n ∈ admissible n ∧ IsMinOn (objective n) (admissible n) (a n) := by
+  rw [isOptimalParameterFamily_iff]
+  constructor
+  · rintro ⟨h_mem, h_min⟩ n
+    exact ⟨by simpa only [Nat.succ_eq_add_one, PNat.natPred_add_one] using h_mem n.natPred,
+      by simpa only [Nat.succ_eq_add_one, PNat.natPred_add_one] using h_min n.natPred⟩
+  · intro h
+    exact ⟨fun n ↦ by simpa only [Nat.succPNat_coe] using (h n.succPNat).1,
+      fun n ↦ by simpa only [Nat.succPNat_coe] using (h n.succPNat).2⟩
 
 end ParameterChoice

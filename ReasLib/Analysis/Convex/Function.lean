@@ -11,12 +11,18 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.ProperFunction
+public import ReasLib.Analysis.Convex.IntrinsicInterior
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.List.TFAE
+import Mathlib.Tactic.TFAE
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
@@ -27,6 +33,172 @@ public import Mathlib.Analysis.Normed.Module.Basic
 @[expose] public section
 
 universe u v
+
+section
+
+variable {𝕜 E : Type*} [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E]
+variable {Q : Set E} {f : E → 𝕜}
+
+/-- On a convex set in a module over a linearly ordered ring, convexity of a scalar-valued
+function is equivalent to the two-point Jensen inequality with weights `α` and `1 - α`
+for every `α ∈ [0, 1]`. -/
+theorem convexOn_iff_segment_inequality
+    (hQ : Convex 𝕜 Q) :
+    ConvexOn 𝕜 Q f ↔
+      ∀ ⦃x⦄, x ∈ Q → ∀ ⦃y⦄, y ∈ Q → ∀ ⦃α : 𝕜⦄, α ∈ Set.Icc (0 : 𝕜) 1 →
+        f (α • x + (1 - α) • y) ≤ α * f x + (1 - α) * f y := by
+  constructor
+  · intro hf x hx y hy α hα
+    have hsum : α + (1 - α) = 1 := by
+      abel_nf
+    simpa [smul_eq_mul] using hf.2 hx hy hα.1 (sub_nonneg.mpr hα.2) hsum
+  · intro h
+    rw [convexOn_iff_forall_pos]
+    refine ⟨hQ, ?_⟩
+    intro x hx y hy a b ha hb hab
+    have ha' : a ∈ Set.Icc (0 : 𝕜) 1 := by
+      refine ⟨le_of_lt ha, ?_⟩
+      exact (by
+        have ha_lt : a < 1 := by
+          simpa [hab] using lt_add_of_pos_right a hb
+        exact ha_lt.le)
+    have hb_eq : b = 1 - a := by
+      rw [eq_sub_iff_add_eq]
+      simpa [add_comm] using hab
+    simpa [smul_eq_mul, hb_eq] using h hx hy ha'
+
+end
+
+section
+
+variable {𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [AddCommGroup E] [Module 𝕜 E]
+
+/-- On an arbitrary subset `s` of a module over a linearly ordered field, the two-point Jensen
+upper bound is equivalent to the forward affine-ray secant lower bound. Each inequality is
+required only when both endpoints and the interpolation or extrapolation point belong to `s`. -/
+theorem segment_inequality_iff_affine_ray_inequality
+    (s : Set E) (f : E → 𝕜) :
+    (∀ ⦃x y : E⦄, x ∈ s → y ∈ s →
+      ∀ ⦃α : 𝕜⦄, α ∈ Set.Icc (0 : 𝕜) 1 →
+        α • x + (1 - α) • y ∈ s →
+          f (α • x + (1 - α) • y) ≤ α * f x + (1 - α) * f y) ↔
+    (∀ ⦃x y : E⦄, x ∈ s → y ∈ s →
+      ∀ ⦃β : 𝕜⦄, 0 ≤ β →
+        y + β • (y - x) ∈ s →
+          f (y + β • (y - x)) ≥ f y + β * (f y - f x)) := by
+  constructor
+  · intro hseg x y hx hy β hβ hz
+    let z : E := y + β • (y - x)
+    let d : 𝕜 := 1 + β
+    have hd : 0 < d := by
+      dsimp [d]
+      positivity
+    have hα : (1 / d : 𝕜) ∈ Set.Icc (0 : 𝕜) 1 := by
+      refine ⟨div_nonneg zero_le_one hd.le, (div_le_iff₀ hd).2 ?_⟩
+      simpa [d] using hβ
+    have hcoeff : 1 - 1 / d = β / d := by
+      field_simp [hd.ne']
+      simp [d]
+    -- Express the middle point as a convex combination of the ray point and the first endpoint.
+    have hscale : d • y = z + β • x := by
+      dsimp [d, z]
+      rw [add_smul, one_smul, smul_sub]
+      abel
+    have hy_repr : (1 / d) • z + (1 - 1 / d) • x = y := by
+      rw [hcoeff, one_div, div_eq_mul_inv β d, mul_comm β d⁻¹, mul_smul, ← smul_add,
+        ← hscale, smul_smul, inv_mul_cancel₀ hd.ne', one_smul]
+    have hy_mem : (1 / d) • z + (1 - 1 / d) • x ∈ s := hy_repr.symm ▸ hy
+    have hsegment := hseg (show z ∈ s from hz) hx hα hy_mem
+    rw [hy_repr, hcoeff] at hsegment
+    have hbound : f y * d ≤ f z + β * f x := by
+      apply (le_div_iff₀ hd).1
+      calc
+        f y ≤ (1 / d) * f z + (β / d) * f x := hsegment
+        _ = (f z + β * f x) / d := by ring
+    change f y + β * (f y - f x) ≤ f z
+    calc
+      f y + β * (f y - f x) = f y * d - β * f x := by
+        dsimp [d]
+        ring
+      _ ≤ f z := sub_le_iff_le_add.2 hbound
+  · intro hray x y hx hy α hα hu
+    by_cases hα0 : α = 0
+    · simp [hα0]
+    · have hαpos : 0 < α := lt_of_le_of_ne hα.1 (Ne.symm hα0)
+      let u : E := α • x + (1 - α) • y
+      have hu_mem : u ∈ s := hu
+      have hsum : α + (1 - α) = 1 := by ring
+      have hu_sub : u - y = α • (x - y) := by
+        have hy_repr : α • y + (1 - α) • y = y := by
+          rw [← add_smul, hsum, one_smul]
+        calc
+          u - y = (α • x + (1 - α) • y) - (α • y + (1 - α) • y) := by
+            rw [hy_repr]
+          _ = α • (x - y) := by
+            rw [smul_sub]
+            abel
+      -- Extrapolate from the second endpoint through the interpolation point to the first.
+      have hx_repr : u + ((1 - α) / α) • (u - y) = x := by
+        rw [hu_sub, ← mul_smul, div_mul_cancel₀ _ hα0]
+        calc
+          u + (1 - α) • (x - y) = α • x + (1 - α) • x := by
+            dsimp [u]
+            rw [smul_sub]
+            abel
+          _ = x := by rw [← add_smul, hsum, one_smul]
+      have hβ : 0 ≤ (1 - α) / α := div_nonneg (sub_nonneg.mpr hα.2) hαpos.le
+      have hx_mem : u + ((1 - α) / α) • (u - y) ∈ s := hx_repr.symm ▸ hx
+      have hbound := hray hy hu_mem hβ hx_mem
+      rw [hx_repr] at hbound
+      change f u ≤ α * f x + (1 - α) * f y
+      have hclear : f u - (1 - α) * f y ≤ f x * α := by
+        apply (div_le_iff₀ hαpos).1
+        calc
+          (f u - (1 - α) * f y) / α =
+              f u + ((1 - α) / α) * (f u - f y) := by
+                field_simp [hα0]
+                ring
+          _ ≤ f x := hbound
+      simpa [mul_comm (f x) α] using (sub_le_iff_le_add.mp hclear)
+
+/-- A scalar-valued function on a convex set `s` is convex on `s` if and only if its
+value at every forward affine-ray point in `s` is bounded below by the secant extrapolation
+from the two endpoints in `s`. -/
+theorem convexOn_iff_affine_ray_inequality
+    (s : Set E) (f : E → 𝕜) (hs : Convex 𝕜 s) :
+    ConvexOn 𝕜 s f ↔
+    (∀ ⦃x y : E⦄, x ∈ s → y ∈ s →
+      ∀ ⦃β : 𝕜⦄, 0 ≤ β →
+        y + β • (y - x) ∈ s →
+          f (y + β • (y - x)) ≥ f y + β * (f y - f x)) := by
+  have howner :
+      ConvexOn 𝕜 s f ↔
+        ∀ ⦃x : E⦄, x ∈ s →
+          ∀ ⦃y : E⦄, y ∈ s →
+            ∀ ⦃α : 𝕜⦄, α ∈ Set.Icc (0 : 𝕜) 1 →
+              f (α • x + (1 - α) • y) ≤ α * f x + (1 - α) * f y :=
+    convexOn_iff_segment_inequality hs
+  have hsegment :
+      ConvexOn 𝕜 s f ↔
+        ∀ ⦃x y : E⦄, x ∈ s → y ∈ s →
+          ∀ ⦃α : 𝕜⦄, α ∈ Set.Icc (0 : 𝕜) 1 →
+            α • x + (1 - α) • y ∈ s →
+              f (α • x + (1 - α) • y) ≤ α * f x + (1 - α) * f y := by
+    constructor
+    · intro hf x y hx hy α hα _
+      exact howner.mp hf hx hy hα
+    · intro h
+      refine howner.mpr ?_
+      intro x hx y hy α hα
+      have hxy : α • x + (1 - α) • y ∈ s := by
+        refine hs hx hy hα.1 (sub_nonneg.mpr hα.2) ?_
+        ring
+      exact h hx hy hα hxy
+  exact hsegment.trans (segment_inequality_iff_affine_ray_inequality s f)
+
+end
 
 section
 
@@ -46,7 +218,625 @@ lemma is_convex_function_iff_convex_real_epigraph (f : E → EReal) :
 
 end
 
+namespace ERealFunction
+
+variable {H : Type u}
+
+/-- At a point in the effective domain with value above `⊥`, the real height `(f x).toReal`
+gives an epigraph point. -/
+private lemma mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot (f : H → EReal)
+    {x : H} (hx : x ∈ effective_domain f) (hbot : f x ≠ ⊥) :
+    (x, (f x).toReal) ∈ realEpigraph f := by
+  have htop : f x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
+  exact mem_realEpigraph.mpr (EReal.coe_toReal htop hbot).ge
+
+/-- Membership in a real sublevel set puts a point in the effective domain because its function
+value is bounded above by a real number. -/
+private lemma mem_effective_domain_of_mem_realSublevelSet (f : H → EReal) {ξ : ℝ} {x : H}
+    (hx : x ∈ realSublevelSet f ξ) : x ∈ effective_domain f := by
+  rw [mem_effective_domain]
+  exact lt_of_le_of_lt (mem_realSublevelSet.mp hx) (EReal.coe_lt_top ξ)
+
+/-- If two extended-real values lie below a common real level, then their weighted sum with
+nonnegative real coefficients summing to one also lies below that level. -/
+private lemma weighted_sum_le_level_of_le_level (ξ : ℝ) {u v : EReal} {a b : ℝ}
+    (hu : u ≤ (ξ : EReal)) (hv : v ≤ (ξ : EReal)) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : a + b = 1) : (a : EReal) * u + (b : EReal) * v ≤ (ξ : EReal) := by
+  -- First compare each weighted term with the corresponding weight times the common level `ξ`.
+  have haE : 0 ≤ (a : EReal) := by
+    rw [EReal.coe_nonneg]
+    exact ha
+  have hbE : 0 ≤ (b : EReal) := by
+    rw [EReal.coe_nonneg]
+    exact hb
+  have hu_weighted :
+      (a : EReal) * u ≤ (a : EReal) * (ξ : EReal) :=
+    mul_le_mul_of_nonneg_left hu haE
+  have hv_weighted :
+      (b : EReal) * v ≤ (b : EReal) * (ξ : EReal) :=
+    mul_le_mul_of_nonneg_left hv hbE
+  -- Then collapse the weighted sum of `ξ` back to `ξ` using `a + b = 1`.
+  calc
+    (a : EReal) * u + (b : EReal) * v
+        ≤ (a : EReal) * (ξ : EReal) + (b : EReal) * (ξ : EReal) :=
+      add_le_add hu_weighted hv_weighted
+    _ = ((a * ξ + b * ξ : ℝ) : EReal) := by
+      rw [← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add]
+    _ = (ξ : EReal) := by
+      have hsum : a * ξ + b * ξ = ξ := by
+        -- Rewrite `(a + b) * ξ = ξ` using the coefficient identity `a + b = 1`.
+        simpa [add_mul] using congrArg (fun t : ℝ => t * ξ) hab
+      simpa using congrArg (fun t : ℝ => (t : EReal)) hsum
+
+section
+
+variable [AddCommMonoid H] [Module ℝ H]
+
+/-- For a convex real epigraph, every strict convex combination of a point where `f` takes
+the value `⊥` and a point in the effective domain also has value `⊥`. -/
+private lemma combo_value_eq_bot_of_left_bot_of_convex_realEpigraph (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) {x y : H} (hfx : f x = ⊥)
+    (hy : y ∈ effective_domain f) {α : ℝ} (hα : 0 < α) (hα_lt_one : α < 1) :
+    f (α • x + (1 - α) • y) = ⊥ := by
+  -- The heights above a bottom-valued point can drive the combined height below any real bound.
+  refine (EReal.eq_bot_iff_forall_lt _).2 ?_
+  intro r
+  rcases exists_mem_realEpigraph_of_mem_effective_domain hy with ⟨ξ, hy_mem⟩
+  let η : ℝ := (r - (1 - α) * ξ) / α - 1
+  have hx_mem : (x, η) ∈ realEpigraph f := by
+    -- Any real height lies above `-∞`.
+    rw [mem_realEpigraph, hfx]
+    simp
+  have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
+  have hcombo_mem :
+      (α • (x, η) + (1 - α) • (y, ξ)) ∈ realEpigraph f := by
+    -- Convexity transfers the two epigraph points to their strict convex combination.
+    exact (convex_iff_forall_pos.mp hconv) hx_mem hy_mem hα hβ (by ring)
+  have hcombo_le :
+      f (α • x + (1 - α) • y) ≤ ((α * η + (1 - α) * ξ : ℝ) : EReal) := by
+    -- Rewrite the product-space combination into the desired first and second coordinates.
+    change f _ ≤ ((_ : ℝ) : EReal) at hcombo_mem
+    simpa [Prod.smul_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hcombo_mem
+  have hη_eq : α * η + (1 - α) * ξ = r - α := by
+    -- The definition of `η` was chosen exactly so that the combined height equals `r - α`.
+    dsimp [η]
+    field_simp [hα.ne']
+    ring
+  have hheight_lt : ((α * η + (1 - α) * ξ : ℝ) : EReal) < (r : EReal) := by
+    -- Since `α > 0`, the combined height is strictly below the target bound `r`.
+    rw [hη_eq]
+    exact EReal.coe_lt_coe_iff.mpr (sub_lt_self _ hα)
+  exact lt_of_le_of_lt hcombo_le hheight_lt
+
+-- Forward, a bottom endpoint allows arbitrarily low real heights, while finite values
+-- yield exact real heights via `toReal`. Reverse, arbitrary epigraph heights bound the
+-- endpoint values and give the domain premises for Jensen's inequality.
+/-- The real-height epigraph of an extended-real-valued function on a real module is convex
+if and only if Jensen's inequality holds for every pair in the effective domain
+`{x | f x < ⊤}` and every coefficient strictly between zero and one. -/
+theorem convex_epigraph_iff_jensen_on_dom (f : H → EReal) :
+    Convex ℝ (realEpigraph f) ↔
+      ∀ ⦃x y : H⦄, x ∈ effective_domain f → y ∈ effective_domain f →
+        ∀ ⦃α : ℝ⦄, 0 < α → α < 1 →
+          f (α • x + (1 - α) • y) ≤
+            (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+  constructor
+  · intro hconv x y hx hy α hα hα_lt_one
+    by_cases hfx : f x = ⊥
+    · -- If the left endpoint is `-∞`, convexity pushes the whole strict segment value down to `-∞`.
+      have hcombo_bot :
+          f (α • x + (1 - α) • y) = ⊥ :=
+        combo_value_eq_bot_of_left_bot_of_convex_realEpigraph f hconv hfx hy hα hα_lt_one
+      rw [hcombo_bot]
+      exact bot_le
+    · by_cases hfy : f y = ⊥
+      · -- The right-endpoint `-∞` case is reduced to the left-endpoint lemma by symmetry.
+        have hcombo_bot_swapped :
+            f ((1 - α) • y + (1 - (1 - α)) • x) = ⊥ :=
+          combo_value_eq_bot_of_left_bot_of_convex_realEpigraph f hconv hfy hx
+            (sub_pos.mpr hα_lt_one) (by linarith)
+        have hrewrite : 1 - (1 - α) = α := by ring
+        have hcombo_bot :
+            f (α • x + (1 - α) • y) = ⊥ := by
+          simpa [hrewrite, add_comm, add_left_comm, add_assoc] using hcombo_bot_swapped
+        rw [hcombo_bot]
+        exact bot_le
+      · -- Finite endpoint values give exact real epigraph heights.
+        have hx_mem : (x, (f x).toReal) ∈ realEpigraph f :=
+          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hx hfx
+        have hy_mem : (y, (f y).toReal) ∈ realEpigraph f :=
+          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hy hfy
+        have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
+        have hcombo_mem :
+            (α • (x, (f x).toReal) + (1 - α) • (y, (f y).toReal)) ∈ realEpigraph f := by
+          -- Convexity of the epigraph gives the combined real-height point.
+          exact (convex_iff_forall_pos.mp hconv) hx_mem hy_mem hα hβ (by ring)
+        have hcombo_le :
+            f (α • x + (1 - α) • y) ≤
+              ((α * (f x).toReal + (1 - α) * (f y).toReal : ℝ) : EReal) := by
+          -- Expand the product-space convex combination into its two coordinates.
+          change f _ ≤ ((_ : ℝ) : EReal) at hcombo_mem
+          simpa [Prod.smul_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hcombo_mem
+        have hxtop : f x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
+        have hytop : f y ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hy
+        calc
+          f (α • x + (1 - α) • y)
+              ≤ ((α * (f x).toReal + (1 - α) * (f y).toReal : ℝ) : EReal) := hcombo_le
+          _ = (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+            rw [EReal.coe_add, EReal.coe_mul, EReal.coe_mul, EReal.coe_toReal hxtop hfx,
+              EReal.coe_toReal hytop hfy]
+  · intro hJ
+    refine (convex_iff_forall_pos).2 ?_
+    intro p hp q hq a b ha hb hab
+    rcases p with ⟨x, ξ⟩
+    rcases q with ⟨y, η⟩
+    have hx : x ∈ effective_domain f := mem_effective_domain_of_mem_realEpigraph hp
+    have hy : y ∈ effective_domain f := mem_effective_domain_of_mem_realEpigraph hq
+    have ha_lt_one : a < 1 := by nlinarith
+    have hb_eq : b = 1 - a := by nlinarith
+    have haE : 0 < (a : EReal) := EReal.coe_pos.mpr ha
+    have hbE : 0 < (b : EReal) := EReal.coe_pos.mpr hb
+    have hJxy :
+        f (a • x + b • y) ≤ (a : EReal) * f x + ((b : EReal) * f y) := by
+      -- Rewrite the Jensen coefficient `1 - a` using `a + b = 1`.
+      simpa [hb_eq] using hJ hx hy ha ha_lt_one
+    have hx_le :
+        (a : EReal) * f x ≤ (a : EReal) * (ξ : EReal) :=
+      mul_le_mul_of_nonneg_left (mem_realEpigraph.mp hp) haE.le
+    have hy_le :
+        (b : EReal) * f y ≤ (b : EReal) * (η : EReal) :=
+      mul_le_mul_of_nonneg_left (mem_realEpigraph.mp hq) hbE.le
+    have hsum_le :
+        (a : EReal) * f x + (b : EReal) * f y ≤
+          (a : EReal) * (ξ : EReal) + (b : EReal) * (η : EReal) :=
+      add_le_add hx_le hy_le
+    have hfinal :
+        f (a • x + b • y) ≤ ((a * ξ + b * η : ℝ) : EReal) := by
+      -- Compare the Jensen upper bound with the given epigraph heights.
+      calc
+        f (a • x + b • y)
+            ≤ (a : EReal) * f x + (b : EReal) * f y := hJxy
+        _ ≤ (a : EReal) * (ξ : EReal) + (b : EReal) * (η : EReal) := hsum_le
+        _ = ((a * ξ + b * η : ℝ) : EReal) := by
+          rw [← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add]
+    -- This is exactly the epigraph membership of the convex combination point.
+    change f _ ≤ ((_ : ℝ) : EReal)
+    simpa [Prod.smul_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hfinal
+
+/-- If the real-height epigraph of an extended-real-valued function on a real module is convex,
+then its sublevel set `{x | f x ≤ (ξ : EReal)}` at every real level `ξ` is convex. -/
+theorem convex_lowerLevelSet_of_convex_epigraph (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) (ξ : ℝ) :
+    Convex ℝ (realSublevelSet f ξ) := by
+  refine (convex_iff_forall_pos).2 ?_
+  intro x hx y hy a b ha hb hab
+  -- Jensen's inequality applies to endpoints in the effective domain.
+  have hx_dom : x ∈ effective_domain f := mem_effective_domain_of_mem_realSublevelSet f hx
+  have hy_dom : y ∈ effective_domain f := mem_effective_domain_of_mem_realSublevelSet f hy
+  have ha_lt_one : a < 1 := by
+    nlinarith
+  have hb_eq : b = 1 - a := by
+    nlinarith
+  have hJensen :
+      f (a • x + b • y) ≤ (a : EReal) * f x + (b : EReal) * f y := by
+    simpa [hb_eq] using
+      ((convex_epigraph_iff_jensen_on_dom f).1 hconv hx_dom hy_dom ha ha_lt_one)
+  -- The common bound at the endpoints bounds the Jensen upper bound.
+  rw [mem_realSublevelSet]
+  exact hJensen.trans <|
+    weighted_sum_le_level_of_le_level ξ
+      (mem_realSublevelSet.mp hx) (mem_realSublevelSet.mp hy)
+      (le_of_lt ha) (le_of_lt hb) hab
+
+end
+
+section
+
+variable [AddCommGroup H] [Module ℝ H]
+
+/-- If the real epigraph is convex, the function value at a finite barycenter is at most the
+weighted sum of the real epigraph heights, for nonnegative weights summing to one. -/
+private lemma weighted_sum_mem_epigraph_of_convex_epigraph (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H)
+    (ξ : ι → ℝ) (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hw₁ : ∑ i ∈ t, w i = 1)
+    (hξ : ∀ i ∈ t, f (x i) ≤ (ξ i : EReal)) :
+    f (∑ i ∈ t, w i • x i) ≤ ((∑ i ∈ t, w i * ξ i : ℝ) : EReal) := by
+  have hmem : ∀ i ∈ t, (x i, ξ i) ∈ realEpigraph f := by
+    -- Each chosen real height places the corresponding point in the epigraph.
+    intro i hi
+    exact mem_realEpigraph.mpr (hξ i hi)
+  have hsum_mem :
+      (∑ i ∈ t, w i • (x i, ξ i)) ∈ realEpigraph f :=
+    hconv.sum_mem hw₀ hw₁ hmem
+  -- Expanding the product-space weighted sum exposes the desired first and second coordinates.
+  change f _ ≤ ((_ : ℝ) : EReal) at hsum_mem
+  simpa [Prod.fst_sum, Prod.snd_sum, Prod.smul_mk, smul_eq_mul, mul_comm, mul_left_comm,
+    mul_assoc] using hsum_mem
+
+/-- For a convex real epigraph, a finite barycenter of effective-domain points has value
+`⊥` if a point with value `⊥` has positive weight and all weights are nonnegative and sum
+to one. -/
+private lemma weighted_sum_value_eq_bot_of_mem_bot_of_convex_epigraph (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H)
+    {k : ι} (hk : k ∈ t) (hbot : f (x k) = ⊥) (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hwk : 0 < w k)
+    (hw₁ : ∑ i ∈ t, w i = 1) (hdom : ∀ i ∈ t, x i ∈ effective_domain f) :
+    f (∑ i ∈ t, w i • x i) = ⊥ := by
+  classical
+  -- At the point with value `-∞`, choose a height that drives the total below any real bound.
+  refine (EReal.eq_bot_iff_forall_lt _).2 ?_
+  intro r
+  have hrest :
+      ∀ i ∈ t.erase k, ∃ ξ : ℝ, (x i, ξ) ∈ realEpigraph f := by
+    intro i hi
+    exact exists_mem_realEpigraph_of_mem_effective_domain (hdom i (Finset.mem_of_mem_erase hi))
+  let ξ : ι → ℝ := fun i ↦
+    if hi : i ∈ t.erase k then Classical.choose (hrest i hi) else 0
+  let s : ℝ := ∑ i ∈ t.erase k, w i * ξ i
+  let η : ℝ := (r - s) / w k - 1
+  let ξ' : ι → ℝ := fun i ↦ if i = k then η else ξ i
+  have hξ' : ∀ i ∈ t, f (x i) ≤ (ξ' i : EReal) := by
+    intro i hi
+    by_cases hik : i = k
+    · -- At the distinguished index, any real height lies above `-∞`.
+      subst hik
+      rw [hbot]
+      simp [ξ']
+    · -- Away from `k`, use the chosen finite epigraph witnesses from the effective domain.
+      have hi_erase : i ∈ t.erase k := by
+        simp [Finset.mem_erase, hik, hi]
+      have hξi : f (x i) ≤ (ξ i : EReal) := by
+        have hξ_eq : ξ i = Classical.choose (hrest i hi_erase) := by
+          dsimp [ξ]
+          rw [dif_pos hi_erase]
+        rw [hξ_eq]
+        exact mem_realEpigraph.mp (Classical.choose_spec (hrest i hi_erase))
+      simpa [ξ', hik] using hξi
+  have hsum_le :
+      f (∑ i ∈ t, w i • x i) ≤ ((∑ i ∈ t, w i * ξ' i : ℝ) : EReal) :=
+    weighted_sum_mem_epigraph_of_convex_epigraph f hconv t w x ξ'
+      hw₀ hw₁ hξ'
+  have hsum_real :
+      ∑ i ∈ t, w i * ξ' i = w k * η + s := by
+    -- Isolate the distinguished index from the remaining finite sum.
+    have htail :
+        ∑ x ∈ t.erase k, w x * ξ' x = ∑ x ∈ t.erase k, w x * ξ x := by
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      have hik : i ≠ k := Finset.ne_of_mem_erase hi
+      simp [ξ', hik]
+    calc
+      ∑ i ∈ t, w i * ξ' i = w k * ξ' k + ∑ x ∈ t.erase k, w x * ξ' x := by
+        rw [add_comm, Finset.sum_erase_add t (fun i ↦ w i * ξ' i) hk]
+      _ = w k * η + ∑ x ∈ t.erase k, w x * ξ x := by
+        rw [htail]
+        simp [ξ']
+      _ = w k * η + s := by
+        rfl
+  have hη_eq : w k * η + s = r - w k := by
+    -- The definition of `η` was chosen to place the total height strictly below `r`.
+    dsimp [η]
+    field_simp [hwk.ne']
+    ring
+  have hheight_lt : ((∑ i ∈ t, w i * ξ' i : ℝ) : EReal) < (r : EReal) := by
+    rw [hsum_real, hη_eq]
+    exact EReal.coe_lt_coe_iff.mpr (sub_lt_self _ hwk)
+  exact lt_of_le_of_lt hsum_le hheight_lt
+
+/-- A convex real epigraph gives Jensen's inequality for a finite family with finite function
+values and nonnegative weights summing to one. -/
+private lemma finite_jensen_of_convex_epigraph_of_ne_bot (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H)
+    (hw₀ : ∀ i ∈ t, 0 ≤ w i) (hw₁ : ∑ i ∈ t, w i = 1)
+    (hdom : ∀ i ∈ t, x i ∈ effective_domain f) (hne_bot : ∀ i ∈ t, f (x i) ≠ ⊥) :
+    f (∑ i ∈ t, w i • x i) ≤ ∑ i ∈ t, (w i : EReal) * f (x i) := by
+  classical
+  let ξ : ι → ℝ := fun i ↦ (f (x i)).toReal
+  have hξ : ∀ i ∈ t, f (x i) ≤ (ξ i : EReal) := by
+    -- Finite values admit their canonical real representatives via `toReal`.
+    intro i hi
+    exact EReal.le_coe_toReal (mem_effective_domain_iff_ne_top.mp (hdom i hi))
+  have hreal_le :
+      f (∑ i ∈ t, w i • x i) ≤ ((∑ i ∈ t, w i * ξ i : ℝ) : EReal) :=
+    weighted_sum_mem_epigraph_of_convex_epigraph f hconv t w x ξ hw₀ hw₁ hξ
+  have hsum_eq :
+      ((∑ i ∈ t, w i * ξ i : ℝ) : EReal) =
+        ∑ i ∈ t, (w i : EReal) * f (x i) := by
+    -- With no `⊥` values and no `⊤` values on the domain, each term is the cast of a real product.
+    classical
+    revert hdom hne_bot
+    refine Finset.induction_on t ?_ ?_
+    · intro _ _
+      simp
+    · intro i t hi ih hdom hne_bot
+      have hdom_t : ∀ j ∈ t, x j ∈ effective_domain f := by
+        intro j hj
+        exact hdom j (Finset.mem_insert_of_mem hj)
+      have hne_bot_t : ∀ j ∈ t, f (x j) ≠ ⊥ := by
+        intro j hj
+        exact hne_bot j (Finset.mem_insert_of_mem hj)
+      have htop_i : f (x i) ≠ ⊤ := mem_effective_domain_iff_ne_top.mp
+        (hdom i (Finset.mem_insert_self i t))
+      have hbot_i : f (x i) ≠ ⊥ := hne_bot i (Finset.mem_insert_self i t)
+      simp [hi, ξ, ih hdom_t hne_bot_t, EReal.coe_add, EReal.coe_mul,
+        EReal.coe_toReal htop_i hbot_i]
+  exact hreal_le.trans_eq hsum_eq
+
+/-- Jensen's inequality for all finite families in the effective domain with positive weights
+summing to one implies the strict two-point Jensen inequality there. -/
+private lemma two_point_jensen_of_finite_jensen (f : H → EReal)
+    (hfin :
+      ∀ {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H),
+        (∀ i ∈ t, 0 < w i) →
+        (∑ i ∈ t, w i = 1) →
+        (∀ i ∈ t, x i ∈ effective_domain f) →
+        f (∑ i ∈ t, w i • x i) ≤
+          ∑ i ∈ t, (w i : EReal) * f (x i))
+    {x y : H} (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f) {α : ℝ} (hα : 0 < α)
+    (hα_lt_one : α < 1) :
+    f (α • x + (1 - α) • y) ≤
+      (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+  let w : ULift.{v, 0} (Fin 2) → ℝ := fun i ↦ ![α, 1 - α] i.down
+  let z : ULift.{v, 0} (Fin 2) → H := fun i ↦ ![x, y] i.down
+  have hw_pos : ∀ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), 0 < w i := by
+    intro i _
+    rcases i with ⟨i⟩
+    fin_cases i <;> simp [w, hα, sub_pos.mpr hα_lt_one]
+  have hw_sum : ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i = 1 := by
+    -- Transport the finite sum over `ULift (Fin 2)` back to `Fin 2`.
+    calc
+      ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i =
+          ∑ i : ULift.{v, 0} (Fin 2), w i := by
+        simp
+      _ = ∑ j : Fin 2, w ⟨j⟩ := by
+        exact
+          (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm) w).symm
+      _ = 1 := by
+        simp [w, Fin.sum_univ_two]
+  have hz_dom : ∀ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), z i ∈ effective_domain f := by
+    intro i _
+    rcases i with ⟨i⟩
+    fin_cases i
+    · simpa [z] using hx
+    · simpa [z] using hy
+  have htwo :=
+    hfin (ι := ULift.{v, 0} (Fin 2))
+      (Finset.univ : Finset (ULift.{v, 0} (Fin 2))) w z hw_pos hw_sum hz_dom
+  have hsum_left :
+      (∑ i : ULift.{v, 0} (Fin 2), w i • z i) = α • x + (1 - α) • y := by
+    have hleft_ulift :
+        (∑ i : ULift.{v, 0} (Fin 2), w i • z i) = ∑ j : Fin 2, w ⟨j⟩ • z ⟨j⟩ := by
+      exact
+        (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm)
+          (fun i ↦ w i • z i)).symm
+    exact hleft_ulift.trans <| by simp [w, z, Fin.sum_univ_two]
+  have hsum_right :
+      (∑ i : ULift.{v, 0} (Fin 2), (w i : EReal) * f (z i)) =
+        (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+    have hright_ulift :
+        (∑ i : ULift.{v, 0} (Fin 2), (w i : EReal) * f (z i)) =
+          ∑ j : Fin 2, (w ⟨j⟩ : EReal) * f (z ⟨j⟩) := by
+      exact
+        (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm)
+          (fun i ↦ (w i : EReal) * f (z i))).symm
+    exact hright_ulift.trans <| by simp [w, z, Fin.sum_univ_two]
+  -- Simplifying the two-index family recovers the standard binary Jensen inequality.
+  simpa [hsum_left, hsum_right] using htwo
+
+-- Forward, take barycenters of real epigraph points. Finite values give exact real heights,
+-- and a bottom value with positive weight lets the combined height fall below any real bound.
+-- Reverse, use a two-point index set with weights `α` and `1 - α` to obtain binary Jensen.
+/-- The real epigraph of an extended-real-valued function is convex if and only if Jensen's
+inequality holds for every finite family in its effective domain with strictly positive real
+weights summing to one. -/
+theorem convex_realEpigraph_iff_finite_jensen_on_effective_domain (f : H → EReal) :
+    Convex ℝ (realEpigraph f) ↔
+      ∀ {ι : Type v} (t : Finset ι) (w : ι → ℝ) (x : ι → H),
+        (∀ i ∈ t, 0 < w i) →
+        (∑ i ∈ t, w i = 1) →
+        (∀ i ∈ t, x i ∈ effective_domain f) →
+        f (∑ i ∈ t, w i • x i) ≤
+          ∑ i ∈ t, (w i : EReal) * f (x i) := by
+  constructor
+  · intro hconv ι t w x hw_pos hw_sum hdom
+    by_cases hbot : ∃ i ∈ t, f (x i) = ⊥
+    · rcases hbot with ⟨k, hk, hk_bot⟩
+      have hleft_bot :
+          f (∑ i ∈ t, w i • x i) = ⊥ :=
+        weighted_sum_value_eq_bot_of_mem_bot_of_convex_epigraph f hconv t w x hk hk_bot
+          (fun i hi ↦ (hw_pos i hi).le) (hw_pos k hk) hw_sum hdom
+      have hright_bot :
+          ∑ i ∈ t, (w i : EReal) * f (x i) = ⊥ := by
+        -- A positive weight multiplying a `-∞` value makes the whole sum equal to `-∞`.
+        exact
+          (WithBot.sum_eq_bot_iff
+            (s := t) (f := fun i ↦ ((w i : EReal) * f (x i)))).2 <| by
+              refine ⟨k, hk, ?_⟩
+              change (w k : EReal) * f (x k) = (⊥ : EReal)
+              rw [hk_bot]
+              exact EReal.coe_mul_bot_of_pos (hw_pos k hk)
+      simp [hleft_bot, hright_bot]
+    · have hne_bot : ∀ i ∈ t, f (x i) ≠ ⊥ := by
+        intro i hi
+        exact fun hi_bot ↦ hbot ⟨i, hi, hi_bot⟩
+      -- Once the `⊥` case is excluded, the finite epigraph barycenter proof rewrites directly.
+      exact finite_jensen_of_convex_epigraph_of_ne_bot f hconv t w x
+        (fun i hi ↦ (hw_pos i hi).le) hw_sum hdom hne_bot
+  · intro hfin
+    -- The reverse direction reduces to the two-point Jensen criterion.
+    exact (convex_epigraph_iff_jensen_on_dom f).2 <| by
+      intro x y hx hy α hα hα_lt_one
+      exact two_point_jensen_of_finite_jensen f hfin hx hy hα hα_lt_one
+
+end
+
+end ERealFunction
+
 open scoped BigOperators
+
+namespace ERealFunction
+
+variable {H : Type u} [AddCommGroup H] [Module ℝ H]
+
+/-- If the real epigraph is convex, the value at a finite barycenter of effective-domain
+points is at most the weighted sum of their values for positive weights summing to one. -/
+theorem finset_jensen_on_effective_domain (f : H → EReal)
+    (hconv : Convex ℝ (realEpigraph f)) {ι : Type v} (s : Finset ι) (α : ι → ℝ) (x : ι → H)
+    (hα : ∀ i ∈ s, 0 < α i) (hα_sum : ∑ i ∈ s, α i = 1)
+    (hdom : ∀ i ∈ s, x i ∈ effective_domain f) :
+    f (∑ i ∈ s, α i • x i) ≤ ∑ i ∈ s, (α i : EReal) * f (x i) := by
+  by_cases hbot : ∃ i ∈ s, f (x i) = ⊥
+  · rcases hbot with ⟨k, hk, hk_bot⟩
+    have hleft_bot :
+        f (∑ i ∈ s, α i • x i) = ⊥ :=
+      weighted_sum_value_eq_bot_of_mem_bot_of_convex_epigraph f hconv s α x hk hk_bot
+        (fun i hi ↦ (hα i hi).le) (hα k hk) hα_sum hdom
+    rw [hleft_bot]
+    exact bot_le
+  · have hne_bot : ∀ i ∈ s, f (x i) ≠ ⊥ := by
+      intro i hi
+      exact fun hi_bot ↦ hbot ⟨i, hi, hi_bot⟩
+    -- Once the `⊥` case is excluded, the finite epigraph barycenter proof rewrites directly.
+    exact finite_jensen_of_convex_epigraph_of_ne_bot f hconv s α x
+      (fun i hi ↦ (hα i hi).le) hα_sum hdom hne_bot
+
+/-- The real epigraph is convex if and only if binary Jensen holds for every pair of
+effective-domain points and every weight in `[0, 1]`. -/
+theorem convex_epigraph_iff_closedSegment_jensen (f : H → EReal) :
+    Convex ℝ (realEpigraph f) ↔
+      ∀ x y : H, ∀ α : ℝ, α ∈ Set.Icc (0 : ℝ) 1 →
+        x ∈ effective_domain f → y ∈ effective_domain f →
+        f (α • x + (1 - α) • y) ≤
+          (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+  constructor
+  · intro hconv x y α hα hx hy
+    rcases hα with ⟨hα_nonneg, hα_le_one⟩
+    by_cases hα0 : α = 0
+    · -- At `α = 0`, the affine combination collapses to the right endpoint.
+      subst α
+      simp
+    by_cases hα1 : α = 1
+    · -- At `α = 1`, the affine combination collapses to the left endpoint.
+      subst α
+      simp
+    -- Away from the endpoints, the strict binary criterion gives the open-segment Jensen inequality.
+    have hα_pos : 0 < α := lt_of_le_of_ne hα_nonneg (Ne.symm hα0)
+    have hα_lt_one : α < 1 := lt_of_le_of_ne hα_le_one hα1
+    exact (convex_epigraph_iff_jensen_on_dom f).1 hconv hx hy hα_pos hα_lt_one
+  · intro hclosed
+    refine (convex_epigraph_iff_jensen_on_dom f).2 ?_
+    intro x y hx hy α hα_pos hα_lt_one
+    -- The closed-segment formulation applies in particular to coefficients in `]0,1[`.
+    exact hclosed x y α ⟨le_of_lt hα_pos, le_of_lt hα_lt_one⟩ hx hy
+
+/-- Finite Jensen for weights in `(0, 1)` summing to one on the effective domain implies
+binary Jensen for the same domain and weight interval. -/
+private lemma openSegment_jensen_of_finset_jensen (f : H → EReal)
+    (hfin :
+      ∀ {ι : Type v} (s : Finset ι) (α : ι → ℝ) (x : ι → H),
+        (∀ i ∈ s, α i ∈ Set.Ioo (0 : ℝ) 1) →
+        (∑ i ∈ s, α i = 1) →
+        (∀ i ∈ s, x i ∈ effective_domain f) →
+          f (∑ i ∈ s, α i • x i) ≤
+            ∑ i ∈ s, (α i : EReal) * f (x i))
+    {x y : H} {α : ℝ} (hα : α ∈ Set.Ioo (0 : ℝ) 1) (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f) :
+    f (α • x + (1 - α) • y) ≤
+      (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+  let w : ULift.{v, 0} (Fin 2) → ℝ := fun i ↦ ![α, 1 - α] i.down
+  let z : ULift.{v, 0} (Fin 2) → H := fun i ↦ ![x, y] i.down
+  have hw_mem : ∀ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i ∈ Set.Ioo (0 : ℝ) 1 := by
+    intro i _
+    rcases i with ⟨i⟩
+    fin_cases i
+    · simpa [w] using hα
+    · dsimp [w]
+      constructor
+      · exact sub_pos.mpr hα.2
+      · linarith [hα.1]
+  have hw_sum : ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i = 1 := by
+    -- Transport the `ULift (Fin 2)` sum back to `Fin 2` and evaluate it there.
+    calc
+      ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i =
+          ∑ i : ULift.{v, 0} (Fin 2), w i := by
+        simp
+      _ = ∑ j : Fin 2, w ⟨j⟩ := by
+        exact
+          (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm) w).symm
+      _ = 1 := by
+        simp [w, Fin.sum_univ_two]
+  have hz_dom : ∀ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), z i ∈ effective_domain f := by
+    intro i _
+    rcases i with ⟨i⟩
+    fin_cases i
+    · simpa [z] using hx
+    · simpa [z] using hy
+  have htwo :=
+    hfin (ι := ULift.{v, 0} (Fin 2))
+      (Finset.univ : Finset (ULift.{v, 0} (Fin 2))) w z hw_mem hw_sum hz_dom
+  have hsum_left :
+      (∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i • z i) =
+        α • x + (1 - α) • y := by
+    -- The two-point barycenter is exactly the affine combination from the statement.
+    calc
+      ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), w i • z i =
+          ∑ i : ULift.{v, 0} (Fin 2), w i • z i := by
+        simp
+      _ = ∑ j : Fin 2, w ⟨j⟩ • z ⟨j⟩ := by
+        exact
+          (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm)
+            (fun i ↦ w i • z i)).symm
+      _ = α • x + (1 - α) • y := by
+        simp [w, z, Fin.sum_univ_two]
+  have hsum_right :
+      (∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), (w i : EReal) * f (z i)) =
+        (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+    -- The two-term weighted value sum simplifies to the desired right-hand side.
+    calc
+      ∑ i ∈ (Finset.univ : Finset (ULift.{v, 0} (Fin 2))), (w i : EReal) * f (z i) =
+          ∑ i : ULift.{v, 0} (Fin 2), (w i : EReal) * f (z i) := by
+        simp
+      _ = ∑ j : Fin 2, (w ⟨j⟩ : EReal) * f (z ⟨j⟩) := by
+        exact
+          (Equiv.sum_comp ((Equiv.ulift : ULift.{v, 0} (Fin 2) ≃ Fin 2).symm)
+            (fun i ↦ (w i : EReal) * f (z i))).symm
+      _ = (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y) := by
+        simp [w, z, Fin.sum_univ_two]
+  -- Simplifying the specialized finite-family inequality gives the binary Jensen inequality.
+  simpa [hsum_left, hsum_right] using htwo
+
+/-- Convexity of the real epigraph, finite Jensen on the effective domain for weights
+in `(0, 1)` summing to one, and binary Jensen on the effective domain for a weight in
+`(0, 1)` are equivalent. -/
+theorem convex_realEpigraph_jensen_tfae (f : H → EReal) :
+    List.TFAE [
+      Convex ℝ (realEpigraph f),
+      ∀ {ι : Type v} (s : Finset ι) (α : ι → ℝ) (x : ι → H),
+        (∀ i ∈ s, α i ∈ Set.Ioo (0 : ℝ) 1) →
+        (∑ i ∈ s, α i = 1) →
+        (∀ i ∈ s, x i ∈ effective_domain f) →
+          f (∑ i ∈ s, α i • x i) ≤
+            ∑ i ∈ s, (α i : EReal) * f (x i),
+      ∀ x y : H, ∀ α : ℝ, α ∈ Set.Ioo (0 : ℝ) 1 →
+        x ∈ effective_domain f → y ∈ effective_domain f →
+        f (α • x + (1 - α) • y) ≤
+          (α : EReal) * f x + (((1 - α : ℝ) : EReal) * f y)
+    ] := by
+  tfae_have 1 → 2 := by
+    intro hconv ι s α x hα hs hx
+    -- Convexity gives the finite Jensen inequality through the epigraph barycenter argument.
+    exact finset_jensen_on_effective_domain f hconv s α x (fun i hi ↦ (hα i hi).1) hs hx
+  tfae_have 2 → 3 := by
+    intro hfin x y α hα hx hy
+    -- Specializing the finite-family inequality to two points recovers the open-segment form.
+    exact openSegment_jensen_of_finset_jensen f hfin hα hx hy
+  tfae_have 3 → 1 := by
+    intro hopen
+    -- The strict binary criterion turns the open-segment Jensen inequality back into convexity.
+    exact (convex_epigraph_iff_jensen_on_dom f).2 <| by
+      intro x y hx hy α hα_pos hα_lt_one
+      exact hopen x y α ⟨hα_pos, hα_lt_one⟩ hx hy
+  tfae_finish
+
+end ERealFunction
 
 section
 
@@ -59,6 +849,42 @@ lemma realEpigraph_iSup_eq_iInter {ι : Type v} {f : ι → E → EReal} :
   -- Normalize the supremum inequality pointwise.
   ext p
   simp [iSup_le_iff]
+
+section
+
+variable {E : Type u}
+
+/-- The real epigraph of a finite pointwise infimum is the union of the real epigraphs. -/
+lemma realEpigraph_iInf_of_finite {ι : Type v} [Finite ι] {f : ι → E → EReal} :
+    realEpigraph (⨅ i : ι, f i) = ⋃ i : ι, realEpigraph (f i) := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  have hinf (x : E) (y : ℝ) :
+      Finset.univ.inf (fun i : ι ↦ f i x) ≤ (y : EReal) ↔
+        ∃ i, f i x ≤ (y : EReal) := by
+    have h :
+        Finset.univ.inf (fun i : ι ↦ f i x) ≤ (y : EReal) ↔
+          ∃ i, i ∈ (Finset.univ : Finset ι) ∧ f i x ≤ (y : EReal) :=
+      Finset.inf_le_iff (EReal.coe_lt_top y)
+    simpa using h
+  ext p
+  rcases p with ⟨x, y⟩
+  constructor
+  · intro hp
+    rw [mem_realEpigraph] at hp
+    have hpx : (⨅ i, f i x) ≤ (y : EReal) := by simpa using hp
+    rw [← Finset.inf_univ_eq_iInf (fun i : ι ↦ f i x), hinf] at hpx
+    rcases hpx with ⟨i, hi⟩
+    exact Set.mem_iUnion.2 ⟨i, by simpa [mem_realEpigraph] using hi⟩
+  · intro hp
+    rcases Set.mem_iUnion.1 hp with ⟨i, hi⟩
+    rw [mem_realEpigraph] at hi ⊢
+    have hpx : (⨅ i, f i x) ≤ (y : EReal) := by
+      rw [← Finset.inf_univ_eq_iInf (fun i : ι ↦ f i x), hinf]
+      exact ⟨i, hi⟩
+    simpa using hpx
+
+end
 
 end
 
@@ -380,6 +1206,26 @@ theorem is_convex_function_iSup {ι : Type v} {f : ι → E → EReal}
   -- Normalize the target epigraph to an intersection of known convex epigraphs.
   rw [realEpigraph_iSup_eq_iInter]
   exact convex_iInter fun i ↦ (is_convex_function_iff_convex_real_epigraph (f i)).1 (hf i)
+
+end
+
+section
+
+variable {H : Type u} {I : Type v} [AddCommGroup H] [Module ℝ H]
+
+/-- The supremum of an arbitrary family of extended-real-valued functions with convex
+real-height epigraphs again has a convex real-height epigraph. -/
+theorem convex_realEpigraph_iSup (f : I → H → EReal)
+    (hconv : ∀ i, Convex ℝ (realEpigraph (f i))) :
+    Convex ℝ (realEpigraph (⨆ i, f i)) := by
+  have hf (i : I) : is_convex_function (f i) :=
+    (is_convex_function_iff_convex_real_epigraph (f i)).2 (hconv i)
+  have hEpigraph : realEpigraph (⨆ i, f i) = realEpigraph (fun x ↦ ⨆ i, f i x) := by
+    ext p
+    change (⨆ i, f i) p.1 ≤ (p.2 : EReal) ↔ (⨆ i, f i p.1) ≤ (p.2 : EReal)
+    rw [iSup_apply]
+  rw [hEpigraph]
+  exact (is_convex_function_iff_convex_real_epigraph _).1 (is_convex_function_iSup hf)
 
 end
 
@@ -721,6 +1567,52 @@ theorem ConvexOn.finset_nonneg_weighted_sum
   exact hsum t hf hα
 
 
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The line restriction of a convex extended-real-valued function is finite above on the unit
+interval whenever both endpoints lie in the effective domain. -/
+lemma lineMap_mem_effectiveDomain
+    {f : E → EReal} (hf_convex : is_convex_function f) {x y : E}
+    (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f) :
+    Set.Icc (0 : ℝ) 1 ⊆ effective_domain (fun t : ℝ ↦ f (AffineMap.lineMap x y t)) := by
+  intro t ht
+  exact (effective_domain_convex_of_is_convex_function hf_convex).lineMap_mem hx hy ht
+
+/-- A proper convex extended-real-valued function on a finite-dimensional real normed space
+has a nonempty relative interior of its effective domain. -/
+lemma intrinsicInterior_effectiveDomain_nonempty_of_proper_convex
+    [FiniteDimensional ℝ E] {f : E → EReal} (hf_proper : IsProperExtendedRealFunction f)
+    (hf_convex : is_convex_function f) :
+    (intrinsicInterior ℝ (effective_domain f)).Nonempty := by
+  -- Finite-dimensional convex sets with a nonempty effective domain have nonempty relative
+  -- interior.
+  exact
+    Set.Nonempty.intrinsicInterior
+      (effective_domain_convex_of_is_convex_function hf_convex)
+      hf_proper.effective_domain_nonempty
+
+/-- A convex combination of an effective-domain point and a relative-interior point of that
+domain lies in the relative interior when the latter point has positive weight. -/
+lemma convexCombo_mem_intrinsicInterior_effectiveDomain
+    [FiniteDimensional ℝ E] {f : E → EReal} (hf_convex : is_convex_function f)
+    {x z : E} (hx : x ∈ effective_domain f)
+    (hz : z ∈ intrinsicInterior ℝ (effective_domain f)) {α : ℝ}
+    (hα : α ∈ Set.Ioc (0 : ℝ) 1) :
+    (1 - α) • x + α • z ∈ intrinsicInterior ℝ (effective_domain f) := by
+  -- Apply the relative-interior line-segment principle with the interior point as the first
+  -- endpoint and the effective-domain point as the closure endpoint.
+  have hconv := effective_domain_convex_of_is_convex_function hf_convex
+  have hx_closure : x ∈ closure (effective_domain f) := subset_closure hx
+  have hmem :
+      α • z + (1 - α) • x ∈ intrinsicInterior ℝ (effective_domain f) :=
+    hconv.combo_intrinsicInterior_closure_mem_intrinsicInterior
+      hz hx_closure hα.1 hα.2
+  simpa [add_comm, add_left_comm, add_assoc] using hmem
+
+end
+
 section ToRealJensen
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E] {f : E → EReal}
@@ -969,5 +1861,159 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
       f (∑ i, w i • x i) = f (Finset.sum s (fun i ↦ w i • x i)) := by rw [hpoint]
       _ ≤ Finset.sum s (fun i ↦ w i * f (x i)) := hJensenEReal
       _ = ∑ i, w i * f (x i) := by rw [← hvalue]
+
+end
+
+section
+
+variable {X : Type*}
+
+/-- A point of the effective domain admits a real epigraph height. -/
+private lemma exists_real_ge_of_mem_effective_domain (g : X → EReal) {x : X}
+    (hx : x ∈ effective_domain g) :
+    ∃ ξ : ℝ, g x ≤ (ξ : EReal) := by
+  -- Domain membership means exactly that `g x` lies strictly below `⊤`.
+  rw [mem_effective_domain] at hx
+  rcases EReal.lt_iff_exists_real_btwn.mp hx with ⟨ξ, hξ, _⟩
+  exact ⟨ξ, le_of_lt hξ⟩
+
+/-- A finite-above non-`⊥` value yields a canonical real epigraph
+point via `toReal`. -/
+private lemma mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot
+    (g : X → EReal) {x : X} (hx : x ∈ effective_domain g) (hbot : g x ≠ ⊥) :
+    (x, (g x).toReal) ∈ realEpigraph g := by
+  -- The `toReal` coordinate lands exactly at `g x` once both infinities are excluded.
+  have htop : g x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
+  simp [mem_realEpigraph, EReal.coe_toReal htop hbot]
+
+variable [AddCommGroup X] [Module ℝ X]
+
+/-- If the left endpoint has value `⊥`, convexity of the epigraph
+pushes every strict convex combination with a finite point back to `⊥`. -/
+private lemma combo_value_eq_bot_of_left_bot_of_convex_realEpigraph
+    (g : X → EReal) (hconv : Convex ℝ (realEpigraph g)) {x y : X} (hgx : g x = ⊥)
+    (hy : y ∈ effective_domain g) {α : ℝ} (hα : 0 < α) (hα_lt_one : α < 1) :
+    g (α • x + (1 - α) • y) = ⊥ := by
+  -- When the left endpoint is `⊥`, use arbitrary real heights above it and
+  -- drive the convex-combination height below every prescribed real bound.
+  refine (EReal.eq_bot_iff_forall_lt _).2 ?_
+  intro r
+  rcases exists_real_ge_of_mem_effective_domain g hy with ⟨ξ, hξ⟩
+  let η : ℝ := (r - (1 - α) * ξ) / α - 1
+  have hx_mem : (x, η) ∈ realEpigraph g := by
+    -- Any real ordinate lies above `⊥`.
+    rw [mem_realEpigraph, hgx]
+    simp
+  have hy_mem : (y, ξ) ∈ realEpigraph g := by
+    -- The domain witness gives a genuine real-height epigraph point at `y`.
+    simpa [mem_realEpigraph] using hξ
+  have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
+  have hcombo_mem :
+      (α • (x, η) + (1 - α) • (y, ξ)) ∈ realEpigraph g := by
+    -- Convexity propagates membership to the strict convex combination.
+    exact (convex_iff_forall_pos.mp hconv) hx_mem hy_mem hα hβ (by ring)
+  have hcombo_le :
+      g (α • x + (1 - α) • y) ≤ ((α * η + (1 - α) * ξ : ℝ) : EReal) := by
+    -- Rewrite product-space convexity into the scalar Jensen inequality.
+    exact mem_realEpigraph.mp hcombo_mem
+  have hη_eq : α * η + (1 - α) * ξ = r - α := by
+    -- The chosen `η` makes the combined height exactly `r - α`.
+    dsimp [η]
+    field_simp [hα.ne']
+    ring
+  have hheight_lt : ((α * η + (1 - α) * ξ : ℝ) : EReal) < (r : EReal) := by
+    -- Since `α > 0`, the height `r - α` lies strictly below `r`.
+    rw [hη_eq]
+    exact EReal.coe_lt_coe_iff.mpr (sub_lt_self _ hα)
+  exact lt_of_le_of_lt hcombo_le hheight_lt
+
+/-- The real epigraph of an extended-real-valued function is convex exactly when the strict
+Jensen inequality holds between any two points of its effective domain, including points where
+the function takes the value −∞. -/
+theorem convex_realEpigraph_iff_jensen_on_effective_domain (g : X → EReal) :
+    Convex ℝ (realEpigraph g) ↔
+      ∀ ⦃x y : X⦄, x ∈ effective_domain g → y ∈ effective_domain g → ∀ ⦃α : ℝ⦄, 0 < α → α < 1 →
+        g (α • x + (1 - α) • y) ≤
+          (α : EReal) * g x + (((1 - α : ℝ) : EReal) * g y) := by
+  constructor
+  · intro hconv x y hx hy α hα hα_lt_one
+    by_cases hgx : g x = ⊥
+    · -- If the left endpoint is `⊥`, the whole strict segment value is forced to `⊥`.
+      have hcombo_bot :
+          g (α • x + (1 - α) • y) = ⊥ :=
+        combo_value_eq_bot_of_left_bot_of_convex_realEpigraph g hconv hgx hy hα hα_lt_one
+      have hαE : 0 < (α : EReal) := EReal.coe_pos.mpr hα
+      rw [hcombo_bot, hgx, EReal.mul_bot_of_pos hαE, EReal.bot_add]
+    · by_cases hgy : g y = ⊥
+      · -- Swap the two endpoints to reduce to the previous `⊥` case.
+        have hcombo_bot_swapped :
+            g ((1 - α) • y + (1 - (1 - α)) • x) = ⊥ :=
+          combo_value_eq_bot_of_left_bot_of_convex_realEpigraph g hconv hgy hx
+            (sub_pos.mpr hα_lt_one) (by linarith)
+        have hrewrite : 1 - (1 - α) = α := by ring
+        have hcombo_bot :
+            g (α • x + (1 - α) • y) = ⊥ := by
+          simpa [hrewrite, add_comm, add_left_comm, add_assoc] using hcombo_bot_swapped
+        have hβE : 0 < ((1 - α : ℝ) : EReal) := EReal.coe_pos.mpr (sub_pos.mpr hα_lt_one)
+        rw [hcombo_bot, hgy, EReal.mul_bot_of_pos hβE, EReal.add_bot]
+      · -- Once both endpoint values are finite real numbers, the usual `toReal` argument works.
+        have hx_mem : (x, (g x).toReal) ∈ realEpigraph g :=
+          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hx hgx
+        have hy_mem : (y, (g y).toReal) ∈ realEpigraph g :=
+          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hy hgy
+        have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
+        have hcombo_mem :
+            (α • (x, (g x).toReal) + (1 - α) • (y, (g y).toReal)) ∈ realEpigraph g := by
+          -- Convexity of the epigraph yields the combined real-height point.
+          exact (convex_iff_forall_pos.mp hconv) hx_mem hy_mem hα hβ (by ring)
+        have hcombo_le :
+            g (α • x + (1 - α) • y) ≤
+              ((α * (g x).toReal + (1 - α) * (g y).toReal : ℝ) : EReal) := by
+          -- Expand the product-space convex combination into the desired coordinates.
+          exact mem_realEpigraph.mp hcombo_mem
+        have hxtop : g x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
+        have hytop : g y ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hy
+        calc
+          g (α • x + (1 - α) • y)
+              ≤ ((α * (g x).toReal + (1 - α) * (g y).toReal : ℝ) : EReal) := hcombo_le
+          _ = (α : EReal) * g x + (((1 - α : ℝ) : EReal) * g y) := by
+            rw [EReal.coe_add, EReal.coe_mul, EReal.coe_mul, EReal.coe_toReal hxtop hgx,
+              EReal.coe_toReal hytop hgy]
+  · intro hJ
+    refine (convex_iff_forall_pos).2 ?_
+    intro p hp q hq a b ha hb hab
+    rcases p with ⟨x, ξ⟩
+    rcases q with ⟨y, η⟩
+    have hx : x ∈ effective_domain g := mem_effective_domain_of_mem_realEpigraph hp
+    have hy : y ∈ effective_domain g := mem_effective_domain_of_mem_realEpigraph hq
+    have ha_lt_one : a < 1 := by nlinarith
+    have hb_eq : b = 1 - a := by nlinarith
+    have haE : 0 < (a : EReal) := EReal.coe_pos.mpr ha
+    have hbE : 0 < (b : EReal) := EReal.coe_pos.mpr hb
+    have hJxy :
+        g (a • x + b • y) ≤ (a : EReal) * g x + ((b : EReal) * g y) := by
+      -- Rewrite the second coefficient to fit the Jensen hypothesis.
+      simpa [hb_eq] using hJ hx hy ha ha_lt_one
+    have hx_le :
+        (a : EReal) * g x ≤ (a : EReal) * (ξ : EReal) :=
+      mul_le_mul_of_nonneg_left (mem_realEpigraph.mp hp) haE.le
+    have hy_le :
+        (b : EReal) * g y ≤ (b : EReal) * (η : EReal) :=
+      mul_le_mul_of_nonneg_left (mem_realEpigraph.mp hq) hbE.le
+    have hsum_le :
+        (a : EReal) * g x + (b : EReal) * g y ≤
+          (a : EReal) * (ξ : EReal) + (b : EReal) * (η : EReal) :=
+      add_le_add hx_le hy_le
+    have hfinal :
+        g (a • x + b • y) ≤ ((a * ξ + b * η : ℝ) : EReal) := by
+      -- Compare the Jensen upper bound with the chosen epigraph heights.
+      calc
+        g (a • x + b • y)
+            ≤ (a : EReal) * g x + (b : EReal) * g y := hJxy
+        _ ≤ (a : EReal) * (ξ : EReal) + (b : EReal) * (η : EReal) := hsum_le
+        _ = ((a * ξ + b * η : ℝ) : EReal) := by
+          rw [← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add]
+    -- This is exactly the epigraph condition for the convex combination point.
+    exact mem_realEpigraph.mpr hfinal
 
 end

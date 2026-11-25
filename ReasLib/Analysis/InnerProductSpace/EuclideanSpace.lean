@@ -1,8 +1,11 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Dual.Basis
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 open Matrix
 open scoped BigOperators RealInnerProductSpace
@@ -25,6 +28,14 @@ noncomputable section
 
 namespace EuclideanSpace
 
+/-- The real Euclidean vector whose coordinates are all equal to `c`. -/
+def const {ι : Type*} (c : ℝ) : EuclideanSpace ℝ ι :=
+  WithLp.toLp 2 (fun _ : ι ↦ c)
+
+/-- Every coordinate of the constant Euclidean vector with value `c` equals `c`. -/
+theorem const_apply {ι : Type*} (c : ℝ) (j : ι) :
+    const c j = c := rfl
+
 variable {ι : Type*} [Fintype ι]
 
 /-- The Euclidean `ℓ¹` norm on a finite product, specializing to `ℝ^n` when `ι = Fin n`. -/
@@ -38,7 +49,21 @@ abbrev l1Norm (x : EuclideanSpace ℝ ι) : ℝ :=
   · simp
   · norm_num
 
+/-- The coordinate ℓ∞ norm of a real Euclidean vector with finitely many coordinates. -/
+def lInfNorm (x : EuclideanSpace ℝ ι) : ℝ :=
+  ‖WithLp.toLp (⊤ : ENNReal) x.ofLp‖
+
 end EuclideanSpace
+
+/-- The coordinate `ℓ¹` norm is convex on the whole finite-dimensional real Euclidean space. -/
+lemma convexOn_univ_euclidean_l1_norm {ι : Type*} [Fintype ι] :
+    ConvexOn ℝ Set.univ (fun y : EuclideanSpace ℝ ι ↦ EuclideanSpace.l1Norm y) := by
+  let l1Map : EuclideanSpace ℝ ι →ₗ[ℝ] WithLp (1 : ENNReal) (ι → ℝ) :=
+    ((WithLp.linearEquiv (1 : ENNReal) ℝ (ι → ℝ)).symm.toLinearMap).comp
+      ((WithLp.linearEquiv (2 : ENNReal) ℝ (ι → ℝ)).toLinearMap)
+  have hconv : ConvexOn ℝ Set.univ (fun y : EuclideanSpace ℝ ι ↦ ‖l1Map y‖) := by
+    simpa using! convexOn_univ_norm.comp_linearMap l1Map
+  simpa [EuclideanSpace.l1Norm, l1Map] using hconv
 
 /-- On the nonnegative orthant, the Euclidean norm is bounded by the sum of the coordinates. -/
 lemma norm_le_sum_coords_of_nonneg
@@ -107,6 +132,22 @@ theorem EuclideanSpace.exists_tendsto_iff_coordinates {ι : Type*} {n : ℕ}
     refine ⟨l, (hlim l).mpr ?_⟩
     intro k
     simpa [l] using hr k
+
+/-- The inverse coordinate map for a real basis indexed by `Fin n` sends a Euclidean
+coordinate vector to the sum of its coordinates times the corresponding basis vectors. -/
+public theorem Module.Basis.equivFun_symm_apply_euclideanSpace {E : Type*} [AddCommGroup E]
+    [Module ℝ E] {n : ℕ} (B : Basis (Fin n) ℝ E) (x : EuclideanSpace ℝ (Fin n)) :
+    B.equivFun.symm (EuclideanSpace.equiv (Fin n) ℝ x) = ∑ i : Fin n, x i • B i := by
+  simpa only [EuclideanSpace.equiv, PiLp.coe_continuousLinearEquiv] using
+    B.equivFun_symm_apply (EuclideanSpace.equiv (Fin n) ℝ x)
+
+/-- For a real basis indexed by `Fin n`, the `i`th Euclidean dual-basis coordinate
+of a covector `s` is its evaluation on the basis vector `B i`. -/
+public theorem Module.Basis.dualBasis_equivFun_apply_euclideanSpace {E : Type*} [AddCommGroup E]
+    [Module ℝ E] {n : ℕ} (B : Basis (Fin n) ℝ E) (s : Dual ℝ E) (i : Fin n) :
+    ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.dualBasis.equivFun s)) i = s (B i) := by
+  change B.dualBasis.equivFun s i = s (B i)
+  exact B.dualBasis_equivFun s i
 
 /-- For a real basis indexed by `Fin n`, the module duality pairing is the
 Euclidean inner product of the dual-basis and primal-basis coordinate vectors. -/
@@ -184,3 +225,47 @@ lemma euclideanStandardDist_triangle (n : ℕ)
     euclideanStandardDist n x z ≤
       euclideanStandardDist n x y + euclideanStandardDist n y z := by
   simpa [euclideanStandardDist_eq_dist] using (dist_triangle x y z)
+
+
+open WithLp (toLp ofLp)
+open InnerProductSpace (toDualMap)
+
+/-- The linear equivalence sending a real Euclidean vector to the continuous functional
+on coordinate space given by its dot product. -/
+noncomputable def EuclideanSpace.coordinateDual :
+    EuclideanSpace ℝ (Fin n) ≃ₗ[ℝ] StrongDual ℝ (Fin n → ℝ) :=
+  (WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := Fin n → ℝ)).trans
+    ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap)
+
+/-- Evaluating the coordinate dual of a Euclidean vector on a coordinate vector agrees with
+evaluating its Riesz functional on the corresponding Euclidean vector. -/
+lemma EuclideanSpace.coordinateDual_apply
+    (z : (EuclideanSpace ℝ (Fin n))) (y : Fin n → ℝ) :
+    EuclideanSpace.coordinateDual z y =
+      (toDualMap ℝ (EuclideanSpace ℝ (Fin n)) z) (toLp 2 y) := by
+  -- Both sides are the same dot-product pairing after rewriting the Euclidean inner product.
+  simpa [EuclideanSpace.coordinateDual, dotProductEquiv, InnerProductSpace.toDualMap_apply_apply, dotProduct, mul_comm] using!
+    (EuclideanSpace.inner_toLp_toLp (ofLp z) y)
+
+/-- The coordinate dual of `toLp 2 coeff` is the continuous dot-product functional of `coeff`. -/
+lemma EuclideanSpace.coordinateDual_toLp
+    (coeff : Fin n → ℝ) :
+    EuclideanSpace.coordinateDual (toLp 2 coeff) =
+      ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap) coeff := by
+  -- `ofLp` is the inverse of `toLp 2` on the coordinate model.
+  simp [EuclideanSpace.coordinateDual]
+
+/-- For arbitrary real coefficients, the transpose matrix action is the Euclidean vector
+of the weighted sum of the matrix rows. -/
+lemma Matrix.transpose_apply_weights
+    {m : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (coeff : Fin m → ℝ) :
+    A.transpose.toEuclideanLin (toLp 2 coeff) = toLp 2 (∑ i : Fin m, coeff i • A i) := by
+  -- Convert the transpose action to row-vector multiplication and then to the explicit sum.
+  calc
+    A.transpose.toEuclideanLin (toLp 2 coeff)
+        = toLp 2 ((Matrix.toLin' A.transpose) coeff) := by
+            exact Matrix.toLpLin_toLp 2 2 A.transpose coeff
+    _ = toLp 2 (coeff ᵥ* A) := by
+      simp [Matrix.mulVec_transpose]
+    _ = toLp 2 (∑ i : Fin m, coeff i • A i) := by
+      rw [Matrix.vecMul_eq_sum]

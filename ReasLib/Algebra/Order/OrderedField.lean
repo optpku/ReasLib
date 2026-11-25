@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Order.Bounds.Defs
 
 /-!
@@ -117,5 +118,12 @@ public theorem infimum_exists_of_bddBelow {F : Type u} [Field F] [LinearOrder F]
       have := neg_le_neg hcle
       simpa [neg_neg] using this
     exact hneg
+
+/-- If `0 < x < y` in a strictly ordered field, then `1 / y` is positive and less than
+`1 / x`. -/
+public theorem one_div_pos_and_lt_one_div_of_lt {F : Type u} [Field F] [LinearOrder F]
+    [IsStrictOrderedRing F] {x y : F} (hx : 0 < x) (hxy : x < y) :
+    0 < 1 / y ∧ 1 / y < 1 / x :=
+  ⟨one_div_pos.mpr (hx.trans hxy), one_div_lt_one_div_of_lt hx hxy⟩
 
 end OrderedFieldAxioms

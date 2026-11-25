@@ -88,4 +88,18 @@ theorem iIndepFun.prodMk_of_indepFun
       ((hX_meas i).prodMk (hU_meas i) :
         AEMeasurable (fun ω ↦ (X i ω, U i ω)) μ)
 
+/-- Taking measurable preimages coordinatewise along independent measurable functions gives
+an independent family of events. -/
+lemma iIndepFun.iIndepSet_preimage
+    {E : Type*} [MeasurableSpace E] (μ : Measure Ω) (Y : ι → Ω → E)
+    (hY_meas : ∀ n, Measurable (Y n)) (hY_indep : iIndepFun Y μ)
+    (s : ι → Set E) (hs : ∀ n, MeasurableSet (s n)) :
+    iIndepSet (fun n ↦ Y n ⁻¹' s n) μ := by
+  -- Proof comment: reduce set independence to the finite-product identity already packaged for
+  -- independent random variables.
+  rw [ProbabilityTheory.iIndepSet_iff_meas_biInter fun i => by
+    simpa using (hY_meas i) (hs i)]
+  intro t
+  simpa using hY_indep.measure_inter_preimage_eq_mul t fun i _ ↦ hs i
+
 end ProbabilityTheory

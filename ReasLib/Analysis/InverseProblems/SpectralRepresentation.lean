@@ -5,6 +5,7 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
@@ -100,6 +101,70 @@ theorem trace_sq_eq_sum
   exact
     Matrix.trace_orthogonal_conj_diagonal (U := U) (fun i ↦ (wα (s i ^ 2)) ^ 2) hAα.orthogonal
 
+/-- Subtracting the identity from a spectrally represented influence matrix
+subtracts one from each filter weight in the same orthogonal basis. -/
+theorem sub_one_eq_orthogonalDiagonal
+    {A U : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ}
+    (hA : HasInfluenceMatrixSpectralRep A U w s) :
+    A - 1 = U * Matrix.diagonal (fun i ↦ w (s i ^ 2) - 1) * Uᵀ := by
+  have hUUt : U * Uᵀ = 1 :=
+    (Matrix.mem_orthogonalGroup_iff n ℝ).mp hA.orthogonal
+  rw [hA.eq_spectralRep, ← Matrix.diagonal_sub, Matrix.diagonal_one, Matrix.mul_sub,
+    Matrix.sub_mul, Matrix.mul_one, hUUt]
+
+/-- If the influence matrix and forward factorization share the left basis
+`U`, the signed residual operator composed with `K` has diagonal
+coefficients `(w (s i ^ 2) - 1) * s i` between the left and right bases. -/
+theorem sub_one_mul_forward_eq
+    {A K U V : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ}
+    (hA : HasInfluenceMatrixSpectralRep A U w s)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    (A - 1) * K =
+      U * Matrix.diagonal (fun i ↦ (w (s i ^ 2) - 1) * s i) * Vᵀ := by
+  have hUtU : Uᵀ * U = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hA.orthogonal
+  rw [hA.sub_one_eq_orthogonalDiagonal, hK]
+  calc
+    _ = U * Matrix.diagonal (fun i ↦ w (s i ^ 2) - 1) * (Uᵀ * U) *
+          Matrix.diagonal s * Vᵀ := by simp only [Matrix.mul_assoc]
+    _ = U * Matrix.diagonal (fun i ↦ w (s i ^ 2) - 1) *
+          Matrix.diagonal s * Vᵀ := by rw [hUtU, Matrix.mul_one]
+    _ = _ := by rw [Matrix.mul_assoc U, Matrix.diagonal_mul_diagonal]
+
+/-- For a spectrally represented influence matrix, the trace of the squared
+signed residual operator is the sum of the squared filter deviations from one. -/
+theorem trace_sub_one_sq_eq_sum
+    {A U : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ}
+    (hA : HasInfluenceMatrixSpectralRep A U w s) :
+    Matrix.trace ((A - 1) ^ 2) = ∑ i, (w (s i ^ 2) - 1) ^ 2 := by
+  rw [hA.sub_one_eq_orthogonalDiagonal,
+    Matrix.sq_orthogonal_conj_diagonal (U := U) (hU := hA.orthogonal)]
+  exact Matrix.trace_orthogonal_conj_diagonal
+    (fun i ↦ (w (s i ^ 2) - 1) ^ 2) hA.orthogonal
+
+/-- With an orthogonal right factor `V` and matching left spectral basis
+`U`, the normalized squared deterministic residual for `K fTrue` is the
+sum of squared right coordinates of `fTrue` weighted by squared singular values
+and squared filter deviations. -/
+theorem predictiveRisk_residual_forward_eq_sum
+    {A K U V : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ} {fTrue : EuclideanSpace ℝ n}
+    (hA : HasInfluenceMatrixSpectralRep A U w s)
+    (_hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    predictiveRisk (regularizedResidual A (K.toEuclideanLin fTrue)) =
+      (1 / (Fintype.card n : ℝ)) *
+        ∑ i : n, (w (s i ^ 2) - 1) ^ 2 * s i ^ 2 * (((Vᵀ).toEuclideanLin fTrue) i) ^ 2 := by
+  let D := Matrix.diagonal (fun i ↦ (w (s i ^ 2) - 1) * s i)
+  have hForward : (A - 1) * K = U * D * Vᵀ := hA.sub_one_mul_forward_eq hK
+  rw [regularizedResidual_eq, Matrix.toEuclideanLin_mul_apply, hForward,
+    ← Matrix.toEuclideanLin_mul_apply (U * D) Vᵀ,
+    ← Matrix.toEuclideanLin_mul_apply U D,
+    predictiveRisk_toEuclideanLin_eq_of_orthogonal U hA.orthogonal]
+  dsimp only [D]
+  rw [predictiveRisk_diagonal_eq_sum, div_eq_inv_mul, one_div]
+  congr 1
+  exact Finset.sum_congr rfl (fun i _ ↦ by rw [mul_pow])
+
 end HasInfluenceMatrixSpectralRep
 
 /-- If orthogonal `U` diagonalizes `Aα` with weights `wα (s i ^ 2)`,
@@ -187,6 +252,80 @@ lemma singularValueMul_filterQuotient_eq_weight
   · simp [hs, hw0]
   · exact mul_div_cancel₀ (wα (s i ^ 2)) hs
 
+namespace HasReconstructionSpectralRep
+
+variable {K U V Rα : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
+
+/-- If `K` and `Rα` have matching forward and reconstruction factorizations,
+`Rα * K` acts diagonally in the solution coordinates `V` with weights `wα (s i ^ 2)`. -/
+theorem mul_forward_eq
+    (hRα : HasReconstructionSpectralRep Rα U V wα s)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    Rα * K = V * Matrix.diagonal (fun i ↦ wα (s i ^ 2)) * Vᵀ := by
+  have hUtU : Uᵀ * U = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hRα.orthogonalU
+  have hDiagonal :
+      Matrix.diagonal (fun i ↦ wα (s i ^ 2) / s i) * Matrix.diagonal s =
+        Matrix.diagonal (fun i ↦ wα (s i ^ 2)) := by
+    rw [Matrix.diagonal_mul_diagonal]
+    exact congrArg Matrix.diagonal (funext fun i ↦
+      (mul_comm _ _).trans (singularValueMul_filterQuotient_eq_weight wα s hRα.filter_zero i))
+  calc
+    Rα * K =
+        V * Matrix.diagonal (fun i ↦ wα (s i ^ 2) / s i) * (Uᵀ * U) *
+          Matrix.diagonal s * Vᵀ := by
+      rw [hRα.eq_spectralRep, hK]
+      simp only [Matrix.mul_assoc]
+    _ = V * (Matrix.diagonal (fun i ↦ wα (s i ^ 2) / s i) * Matrix.diagonal s) * Vᵀ := by
+      rw [hUtU, Matrix.mul_one, Matrix.mul_assoc V]
+    _ = _ := by rw [hDiagonal]
+
+omit [Fintype n] [DecidableEq n] in
+/-- Multiplying the squared-denominator filter quotient by the singular value
+recovers the filter quotient with a single power of the singular value in the denominator. -/
+private lemma singularValueMul_filterSquareQuotient_eq_filterQuotient
+    (wα : ℝ → ℝ) (s : n → ℝ) (hw0 : wα 0 = 0) :
+    ∀ i, s i * (if s i = 0 then 0 else wα (s i ^ 2) / (s i ^ 2)) =
+      wα (s i ^ 2) / s i := by
+  intro i
+  by_cases hs : s i = 0
+  · simp [hs, hw0]
+  · rw [if_neg hs, pow_two, div_mul_eq_div_div, mul_div_assoc', mul_div_cancel_left₀ _ hs]
+
+/-- Every output of a reconstruction with matching filter and forward factorizations
+belongs to the orthogonal complement of the forward kernel. -/
+theorem toEuclideanLin_mem_kerOrthogonal
+    (hRα : HasReconstructionSpectralRep Rα U V wα s)
+    (hK : K = U * Matrix.diagonal s * Vᵀ)
+    (x : EuclideanSpace ℝ n) :
+    Rα.toEuclideanLin x ∈ K.toEuclideanLin.kerᗮ := by
+  let c : n → ℝ := fun i ↦ if s i = 0 then 0 else wα (s i ^ 2) / (s i ^ 2)
+  let C : Matrix n n ℝ := U * Matrix.diagonal c * Uᵀ
+  have hUtU : Uᵀ * U = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' n ℝ).mp hRα.orthogonalU
+  have hDiagonal :
+      Matrix.diagonal s * Matrix.diagonal c =
+        Matrix.diagonal (fun i ↦ wα (s i ^ 2) / s i) := by
+    rw [Matrix.diagonal_mul_diagonal]
+    exact congrArg Matrix.diagonal
+      (funext (singularValueMul_filterSquareQuotient_eq_filterQuotient wα s hRα.filter_zero))
+  have hFactor : Kᵀ * C = Rα := by
+    calc
+      Kᵀ * C = V * Matrix.diagonal s * (Uᵀ * U) * Matrix.diagonal c * Uᵀ := by
+        rw [hK]
+        simp only [C, Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.diagonal_transpose,
+          Matrix.mul_assoc]
+      _ = V * (Matrix.diagonal s * Matrix.diagonal c) * Uᵀ := by
+        rw [hUtU, Matrix.mul_one, Matrix.mul_assoc V]
+      _ = Rα := by rw [hDiagonal, hRα.eq_spectralRep]
+  have hAdj : K.toEuclideanLin.adjoint = Kᵀ.toEuclideanLin := by
+    simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+      (Matrix.toEuclideanLin_conjTranspose_eq_adjoint K).symm
+  rw [LinearMap.orthogonal_ker]
+  exact ⟨C.toEuclideanLin x, by rw [hAdj, Matrix.toEuclideanLin_mul_apply, hFactor]⟩
+
+end HasReconstructionSpectralRep
+
 /-- When `wα 0 = 0`, the product of the singular-value and filter-quotient
 diagonal matrices is the diagonal matrix of spectral filter weights. -/
 private lemma singularValueDiagonal_mul_filterDiagonal_eq
@@ -224,6 +363,16 @@ theorem influenceMatrix_eq_spectralRep
           simpa [Matrix.mul_assoc] using
             congrArg (fun M ↦ U * M * Uᵀ)
               (singularValueDiagonal_mul_filterDiagonal_eq wα s hRα.filter_zero)
+
+/-- The product of a forward matrix and a matching spectral reconstruction has
+the filter weights `w (s i ^ 2)` in the orthogonal left basis `U`. -/
+theorem HasReconstructionSpectralRep.influenceMatrix
+    {K R U V : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ}
+    (hR : HasReconstructionSpectralRep R U V w s)
+    (hK : K = U * Matrix.diagonal s * Vᵀ) :
+    HasInfluenceMatrixSpectralRep (_root_.influenceMatrix K R) U w s :=
+  HasInfluenceMatrixSpectralRep.ofOrthogonalEq hR.orthogonalU
+    (influenceMatrix_eq_spectralRep K U V R w s hK hR)
 
 /-- The influence matrix `K * Rα` is symmetric when `K` has the factorization
 `U * Matrix.diagonal s * Vᵀ` and `Rα` has the matching reconstruction spectral

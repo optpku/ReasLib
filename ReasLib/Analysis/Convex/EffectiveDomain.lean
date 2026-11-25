@@ -17,6 +17,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Constructions
 public import ReasLib.Data.EReal.Function
+import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -37,6 +38,13 @@ def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
 `∞`. -/
 @[simp] lemma mem_effective_domain {f : E → EReal} {x : E} :
     x ∈ effective_domain f ↔ f x < ⊤ :=
+  Iff.rfl
+
+/-- A point is in the effective domain of `f ∘ g` exactly when its image under `g` is
+in the effective domain of `f`. -/
+theorem mem_effective_domain_comp_iff {H : Type u} {K : Type v}
+    (f : K → EReal) (g : H → K) (x : H) :
+    x ∈ effective_domain (f ∘ g) ↔ g x ∈ effective_domain f :=
   Iff.rfl
 
 /-- Effective-domain membership is equivalent to avoiding positive infinity. -/
@@ -193,6 +201,20 @@ the function value is not `⊥`. -/
     x ∈ finite_domain f ↔ x ∈ effective_domain f ∧ f x ≠ ⊥ :=
   Iff.rfl
 
+/-- A point belongs to the finite domain exactly when its value is neither `⊤` nor `⊥`. -/
+theorem mem_finite_domain_iff {f : E → EReal} {x : E} :
+    x ∈ finite_domain f ↔ f x ≠ ⊤ ∧ f x ≠ ⊥ := by
+  rw [mem_finite_domain, mem_effective_domain_iff_ne_top]
+
+/-- The finite domain is nonempty exactly when the function takes a finite value somewhere. -/
+theorem finite_domain_nonempty_iff {f : E → EReal} :
+    (finite_domain f).Nonempty ↔ ∃ x, f x ≠ ⊤ ∧ f x ≠ ⊥ := by
+  constructor
+  · rintro ⟨x, hx⟩
+    exact ⟨x, mem_finite_domain_iff.mp hx⟩
+  · rintro ⟨x, hx⟩
+    exact ⟨x, mem_finite_domain_iff.mpr hx⟩
+
 /-- If a function never takes the value `⊥`, its finite domain equals its effective domain. -/
 theorem finite_domain_eq_effective_domain {f : E → EReal} (h_ne_bot : ∀ x, f x ≠ ⊥) :
     finite_domain f = effective_domain f := by
@@ -227,20 +249,8 @@ omit [Fintype ι] in
 theorem finset_sum_ne_bot_of_forall_neBot
     (f : ι → E → EReal) (s : Finset ι)
     (h_ne_bot : ∀ i ∈ s, ∀ y : E, f i y ≠ ⊥) (x : E) :
-    s.sum (fun i ↦ f i x) ≠ ⊥ := by
-  classical
-  revert h_ne_bot
-  refine Finset.induction_on s ?_ ?_
-  · intro h_ne_bot
-    simp
-  · intro i s hi ih h_ne_bot
-    have hi_ne_bot : f i x ≠ ⊥ := h_ne_bot i (Finset.mem_insert_self i s) x
-    have hs_ne_bot :
-        s.sum (fun j ↦ f j x) ≠ ⊥ := by
-      apply ih
-      intro j hj y
-      exact h_ne_bot j (Finset.mem_insert_of_mem hj) y
-    simp [Finset.sum_insert, hi, hi_ne_bot, hs_ne_bot]
+    s.sum (fun i ↦ f i x) ≠ ⊥ :=
+  EReal.finset_sum_ne_bot s (fun i ↦ f i x) (fun i hi ↦ h_ne_bot i hi x)
 
 omit [Fintype ι] in
 /-- For a finite family of functions that avoid bottom, a point belongs to the effective domain of

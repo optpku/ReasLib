@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
+public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+public import Mathlib.Data.PNat.Basic
 
 public section
 
@@ -37,5 +39,56 @@ theorem saturatedConstant_def (c p normKStarSq : ℝ) :
     saturatedConstant c p normKStarSq =
       ((c ^ (1 / p) * (2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0)) /
         normKStarSq) ^ (p / (2 * p + 1)) := rfl
+
+universe u v
+
+section DiscrepancyEquation
+
+variable {H : Type u} {F : Type v}
+variable [NormedAddCommGroup H] [NormedSpace ℝ H]
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- At a positive data size `n`, a Tikhonov parameter solves the discrepancy equation
+when the squared reconstruction residual divided by `n` equals `σ ^ 2`. -/
+@[expose]
+def IsTikhonovDiscrepancyParameter
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtikh : ℕ → ℝ → F →L[ℝ] H)
+    (σ : ℝ) (n : ℕ+) (α : ℝ) : Prop :=
+  ‖K n (Rtikh n α (d n)) - d n‖ ^ 2 / (n : ℝ) = σ ^ 2
+
+/-- The defining characterization of `IsTikhonovDiscrepancyParameter`. -/
+theorem isTikhonovDiscrepancyParameter_iff
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtikh : ℕ → ℝ → F →L[ℝ] H)
+    (σ : ℝ) (n : ℕ+) (α : ℝ) :
+    IsTikhonovDiscrepancyParameter K d Rtikh σ n α ↔
+      ‖K n (Rtikh n α (d n)) - d n‖ ^ 2 / (n : ℝ) = σ ^ 2 := by
+  -- The exposed owner is definitionally the displayed discrepancy equation.
+  rfl
+
+/-- A Tikhonov discrepancy parameter family is nonnegative and solves the normalized
+squared residual equation at every positive data size. -/
+@[expose]
+def IsTikhonovDiscrepancyParameterFamily
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtikh : ℕ → ℝ → F →L[ℝ] H)
+    (σ : ℝ) (alphaDiscrep : ℕ → ℝ) : Prop :=
+  ∀ n : ℕ+, 0 ≤ alphaDiscrep n ∧
+    IsTikhonovDiscrepancyParameter K d Rtikh σ n (alphaDiscrep n)
+
+/-- The defining pointwise characterization of
+`IsTikhonovDiscrepancyParameterFamily`. -/
+theorem isTikhonovDiscrepancyParameterFamily_iff
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtikh : ℕ → ℝ → F →L[ℝ] H)
+    (σ : ℝ) (alphaDiscrep : ℕ → ℝ) :
+    IsTikhonovDiscrepancyParameterFamily K d Rtikh σ alphaDiscrep ↔
+      ∀ n : ℕ+, 0 ≤ alphaDiscrep n ∧
+        IsTikhonovDiscrepancyParameter K d Rtikh σ n (alphaDiscrep n) := by
+  -- The family owner is definitionally pointwise.
+  rfl
+
+end DiscrepancyEquation
 
 end TikhonovDiscrepancy

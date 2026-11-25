@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.InnerProductSpace.ScalarCoordinate
-public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
+public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.ParameterRegion
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -486,4 +486,420 @@ theorem witness_spec :
     norm_initialMultiplier, ?_⟩
   exact ⟨delta_eq, beta_eq, rho_eq, multiplierBound_eq⟩
 
+/-- Every base certificate for the fixed initialization has multiplier bound at least four. -/
+private lemma baseMultiplierBound_ge_four
+    (base : Base.Parameters regularity initialPoint initialMultiplier) :
+    (4 : ℝ) ≤ base.multiplierBound := by
+  rw [← norm_initialMultiplier]
+  exact base.norm_multiplier₀_le
+
+/-- Any base certificate at `β = 50` and `ρ = 2200` would have
+`Δ_base ≥ 9 / 250`. -/
+private lemma baseDelta_ge_nine_div_twoFifty
+    (base : Base.Parameters regularity initialPoint initialMultiplier)
+    (hbeta : base.beta = beta) (hrho : base.rho = rho) :
+    (9 : ℝ) / 250 ≤ base.delta := by
+  have hcomparison := base.comparisonBound_le
+  have hmultiplier := baseMultiplierBound_ge_four base
+  have hbetaReal : (base.beta : ℝ) = 50 := by rw [hbeta, beta_eq]
+  have hrhoReal : (base.rho : ℝ) = 2200 := by rw [hrho, rho_eq]
+  rw [hbetaReal, hrhoReal] at hcomparison
+  norm_num [regularity] at hcomparison
+  nlinarith
+
+/-- No base initialized certificate exists at the fixed scalar values
+`β = 50` and `ρ = 2200`. -/
+theorem noBaseParameters
+    (base : Base.Parameters regularity initialPoint initialMultiplier)
+    (hbeta : base.beta = beta) (hrho : base.rho = rho) : False := by
+  have hdelta := baseDelta_ge_nine_div_twoFifty base hbeta hrho
+  have hbetaReal : (base.beta : ℝ) = 50 := by rw [hbeta, beta_eq]
+  have hrhoReal : (base.rho : ℝ) = 2200 := by rw [hrho, rho_eq]
+  have hprimal :
+      LALM.Base.primalConstant regularity base.delta base.beta base.rho =
+        50 + 3300 * (base.delta : ℝ) := by
+    rw [LALM.Base.primalConstant_def, hbetaReal, hrhoReal,
+      LALM.linearizationConstant_def]
+    norm_num [regularity]
+  have hmaxLower :
+      (50 + 3300 * (base.delta : ℝ)) ^ 2 ≤
+        max ((LALM.Base.primalConstant regularity base.delta base.beta base.rho) ^ 2)
+          ((LALM.Base.primalComparisonConstant regularity base.delta base.beta base.rho
+            base.multiplierBound) ^ 2) := by
+    rw [hprimal]
+    exact le_max_left _ _
+  rw [hbetaReal, hrhoReal] at hmaxLower
+  have hpenalty := base.multiplierPrimalConstant_le
+  rw [LALM.Base.multiplierPrimalConstant_def, hbetaReal, hrhoReal] at hpenalty
+  have hlicqReal : (regularity.licqModulus : ℝ) = 1 := rfl
+  rw [hlicqReal] at hpenalty
+  norm_num at hpenalty
+  have hlower : (50 : ℝ) + 3300 * (9 / 250) ≤ 50 + 3300 * (base.delta : ℝ) := by
+    linarith
+  have hnonneg : (0 : ℝ) ≤ 50 + 3300 * (9 / 250) := by norm_num
+  have hsquare := pow_le_pow_left₀ hnonneg hlower 2
+  nlinarith only [hmaxLower, hpenalty, hsquare]
+
 end LALM.Correction.ScalarStrictness
+
+namespace LALM.Correction
+
+/-- The constraint gradient of the identity map is the
+identity continuous linear map. -/
+private lemma constraintGradient_id
+    (x : EuclideanSpace ℝ (Fin 1)) :
+    EqualityConstrained.constraintGradient
+        (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) x =
+      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) := by
+  -- Reduce the constraint gradient to the adjoint of the derivative of `id`.
+  rw [EqualityConstrained.constraintGradient_def, fderiv_id,
+    ContinuousLinearMap.adjoint_id]
+
+/-- The identity constraint gradient has operator norm
+at most one at every point. -/
+private lemma norm_constraintGradient_id_le_one
+    (x : EuclideanSpace ℝ (Fin 1)) :
+    ‖EqualityConstrained.constraintGradient
+      (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) x‖ ≤
+        (1 : ℝ≥0) := by
+  -- Rewrite to the identity continuous linear map and use its canonical norm bound.
+  rw [constraintGradient_id]
+  exact ContinuousLinearMap.norm_id_le
+
+/-- The identity constraint gradient is one-Lipschitz
+on every subset of the scalar Euclidean space. -/
+private lemma constraintGradient_id_lipschitzOn
+    (s : Set (EuclideanSpace ℝ (Fin 1))) :
+    LipschitzOnWith (1 : ℝ≥0)
+      (EqualityConstrained.constraintGradient
+        (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1))) s := by
+  -- Both endpoint gradients are the same identity map, so their distance vanishes.
+  intro x hx y hy
+  rw [constraintGradient_id, constraintGradient_id]
+  simp
+
+/-- The zero objective and identity constraint admit
+the fixed global regularity constants used in the strictness witness. -/
+private lemma existsRegularityForZeroObjectiveIdentityConstraint :
+    ∃ h : EqualityConstrained.Regularity
+        (fun _ : EuclideanSpace ℝ (Fin 1) => 0)
+        (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)),
+      h.region = Set.univ ∧
+        h.gradientBound = 4 / 25 ∧
+        h.gradientLipschitz = 1 / 100 ∧
+        h.constraintGradientBound = 1 ∧
+        h.constraintGradientLipschitz = 1 ∧
+        h.licqModulus = 1 := by
+  -- Establish each analytic field before assembling the regularity record.
+  have objectiveLower_le :
+      ∀ x : EuclideanSpace ℝ (Fin 1), x ∈ Set.univ → (0 : ℝ) ≤ 0 := by
+    intro x hx
+    norm_num
+  have norm_gradient_le :
+      ∀ x : EuclideanSpace ℝ (Fin 1), x ∈ Set.univ →
+        ‖gradient (fun _ : EuclideanSpace ℝ (Fin 1) => (0 : ℝ)) x‖ ≤
+          (4 / 25 : ℝ≥0) := by
+    intro x hx
+    norm_num
+  have lipschitzOn_gradient :
+      LipschitzOnWith (1 / 100 : ℝ≥0)
+        (gradient (fun _ : EuclideanSpace ℝ (Fin 1) => (0 : ℝ))) Set.univ := by
+    intro x hx y hy
+    simp
+  have differentiableOn_objective :
+      DifferentiableOn ℝ (fun _ : EuclideanSpace ℝ (Fin 1) => (0 : ℝ)) Set.univ := by
+    apply Differentiable.differentiableOn
+    exact differentiable_const 0
+  have differentiableOn_constraint :
+      DifferentiableOn ℝ
+        (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) Set.univ := by
+    apply Differentiable.differentiableOn
+    exact differentiable_id
+  have gradientBound_pos : (0 : ℝ≥0) < 4 / 25 := by
+    norm_num
+  have gradientLipschitz_pos : (0 : ℝ≥0) < 1 / 100 := by
+    norm_num
+  have constraintGradientBound_pos : (0 : ℝ≥0) < 1 := by
+    norm_num
+  have constraintGradientLipschitz_pos : (0 : ℝ≥0) < 1 := by
+    norm_num
+  have norm_constraintGradient_le :
+      ∀ x : EuclideanSpace ℝ (Fin 1), x ∈ Set.univ →
+        ‖EqualityConstrained.constraintGradient
+          (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) x‖ ≤
+            (1 : ℝ≥0) := by
+    intro x hx
+    exact norm_constraintGradient_id_le_one x
+  have licqLowerBound :
+      ∀ x : EuclideanSpace ℝ (Fin 1), x ∈ Set.univ →
+        ∀ u : EuclideanSpace ℝ (Fin 1),
+          (1 : NNRealˣ) * ‖u‖ ≤
+            ‖EqualityConstrained.constraintGradient
+              (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) x u‖ := by
+    intro x hx u
+    rw [constraintGradient_id]
+    norm_num
+  let h : EqualityConstrained.Regularity
+      (fun _ : EuclideanSpace ℝ (Fin 1) => 0)
+      (id : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) :=
+    { region := Set.univ
+      objectiveLower := 0
+      gradientBound := 4 / 25
+      gradientLipschitz := 1 / 100
+      constraintGradientBound := 1
+      constraintGradientLipschitz := 1
+      licqModulus := 1
+      nonempty_region := Set.univ_nonempty
+      isOpen_region := isOpen_univ
+      gradientBound_pos
+      gradientLipschitz_pos
+      constraintGradientBound_pos
+      constraintGradientLipschitz_pos
+      differentiableOn_objective
+      differentiableOn_constraint
+      objectiveLower_le
+      norm_gradient_le
+      lipschitzOn_gradient
+      norm_constraintGradient_le
+      lipschitzOn_constraintGradient := constraintGradient_id_lipschitzOn Set.univ
+      licqLowerBound }
+  -- The constructor stores the six chosen constants without further transport.
+  refine ⟨h, ?_⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- The first two scalar base-parameter inequalities
+with `β = 1` and `ρ = 128` are inconsistent. -/
+private lemma baseFirstTwoParameterBoundsInconsistent
+    (delta multiplierBound : ℝ)
+    (parameterBound : 4 / 25 + delta + 64 * delta ^ 2 ≤ multiplierBound)
+    (comparisonBound : 4 / 25 + 3 * multiplierBound / 129 ≤ delta) : False := by
+  -- The discriminant obstruction is exposed by the square centered at `21 / 64`.
+  nlinarith [sq_nonneg (64 * delta - 21)]
+
+/-- The fixed scalar regularity constants make the base
+parameter region empty at `β = 1` and `ρ = 128`. -/
+private lemma baseParameterRegion_eq_empty_of_scalarIdentityBounds
+    {f : EuclideanSpace ℝ (Fin 1) → ℝ}
+    {c : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)}
+    (h : EqualityConstrained.Regularity f c) (beta rho : NNRealˣ)
+    (gradientBound_eq : h.gradientBound = 4 / 25)
+    (constraintGradientBound_eq : h.constraintGradientBound = 1)
+    (constraintGradientLipschitz_eq : h.constraintGradientLipschitz = 1)
+    (licqModulus_eq : h.licqModulus = 1)
+    (beta_eq : (beta : ℝ) = 1) (rho_eq : (rho : ℝ) = 128) :
+    LALM.parameterRegion h beta rho = ∅ := by
+  -- Expose a hypothetical base certificate and normalize only its first two bounds.
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro values values_mem
+  rw [LALM.mem_parameterRegion] at values_mem
+  obtain ⟨params, params_beta, params_rho, params_delta, params_multiplierBound⟩ :=
+    values_mem
+  have params_beta_eq : (params.beta : ℝ) = 1 := by
+    rw [params_beta, beta_eq]
+  have params_rho_eq : (params.rho : ℝ) = 128 := by
+    rw [params_rho, rho_eq]
+  have parameterBound :
+      4 / 25 + (params.delta : ℝ) + 64 * (params.delta : ℝ) ^ 2 ≤
+        (params.multiplierBound : ℝ) := by
+    have parameterBound_le := params.parameterBound_le
+    norm_num [LALM.linearizationConstant_def, gradientBound_eq,
+      constraintGradientBound_eq, constraintGradientLipschitz_eq, licqModulus_eq,
+      params_beta_eq, params_rho_eq] at parameterBound_le ⊢
+    exact parameterBound_le
+  have comparisonBound :
+      4 / 25 + 3 * (params.multiplierBound : ℝ) / 129 ≤
+        (params.delta : ℝ) := by
+    have comparisonBound_le := params.comparisonBound_le
+    norm_num [gradientBound_eq, constraintGradientBound_eq, licqModulus_eq,
+      params_beta_eq, params_rho_eq] at comparisonBound_le ⊢
+    exact comparisonBound_le
+  -- The normalized pair is ruled out by the scalar polynomial obstruction.
+  exact baseFirstTwoParameterBoundsInconsistent _ _ parameterBound comparisonBound
+
+/-- The fixed scalar regularity constants admit the
+corrected parameter pair `Δ = 1 / 4`, `Λ = 1 / 2` at `β = 1`, `ρ = 128`. -/
+private lemma correctedParameterRegion_nonempty_of_scalarIdentityBounds
+    {f : EuclideanSpace ℝ (Fin 1) → ℝ}
+    {c : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)}
+    (h : EqualityConstrained.Regularity f c)
+    (gradientBound_eq : h.gradientBound = 4 / 25)
+    (gradientLipschitz_eq : h.gradientLipschitz = 1 / 100)
+    (constraintGradientBound_eq : h.constraintGradientBound = 1)
+    (constraintGradientLipschitz_eq : h.constraintGradientLipschitz = 1)
+    (licqModulus_eq : h.licqModulus = 1) :
+    ∃ beta rho : NNRealˣ,
+      (beta : ℝ) = 1 ∧ (rho : ℝ) = 128 ∧
+        (parameterRegion h beta rho).Nonempty := by
+  -- Build the three nontrivial positive unit values from named nonzero facts.
+  have delta_ne : (1 / 4 : ℝ≥0) ≠ 0 := by
+    norm_num
+  have rho_ne : (128 : ℝ≥0) ≠ 0 := by
+    norm_num
+  have multiplierBound_ne : (1 / 2 : ℝ≥0) ≠ 0 := by
+    norm_num
+  let delta : NNRealˣ := Units.mk0 (1 / 4 : ℝ≥0) delta_ne
+  let beta : NNRealˣ := 1
+  let rho : NNRealˣ := Units.mk0 (128 : ℝ≥0) rho_ne
+  let multiplierBound : NNRealˣ := Units.mk0 (1 / 2 : ℝ≥0) multiplierBound_ne
+  have delta_eq : (delta : ℝ) = 1 / 4 := by
+    simp [delta]
+  have beta_eq : (beta : ℝ) = 1 := by
+    norm_num [beta]
+  have rho_eq : (rho : ℝ) = 128 := by
+    simp [rho]
+  have multiplierBound_eq : (multiplierBound : ℝ) = 1 / 2 := by
+    simp [multiplierBound]
+  -- Normalize each corrected constant once before using it in the four rational bounds.
+  have stepConstant_eq : stepConstant h = 1 / 2 := by
+    rw [stepConstant_def, constraintGradientLipschitz_eq, licqModulus_eq]
+    norm_num
+  have errorConstant_eq : errorConstant h = 1 / 8 := by
+    rw [errorConstant_def, constraintGradientLipschitz_eq, licqModulus_eq]
+    norm_num
+  have errorFactor_eq : errorFactor h delta = 1 / 128 := by
+    rw [errorFactor_def, errorConstant_eq, delta_eq]
+    norm_num
+  have displacementFactor_eq : displacementFactor h delta = 9 / 8 := by
+    rw [displacementFactor_def, stepConstant_eq, delta_eq]
+    norm_num
+  have primalConstant_eq : primalConstant h delta beta rho = 5 / 4 := by
+    rw [primalConstant_def, constraintGradientBound_eq, errorFactor_eq,
+      delta_eq, beta_eq, rho_eq]
+    norm_num
+  have primalComparisonConstant_eq :
+      primalComparisonConstant h delta beta rho multiplierBound = 1459 / 800 := by
+    rw [primalComparisonConstant_def, primalConstant_eq, gradientLipschitz_eq,
+      constraintGradientLipschitz_eq, multiplierBound_eq, displacementFactor_eq]
+    norm_num
+  have parameterBound_le :
+      ((h.gradientBound + beta * delta +
+        rho * h.constraintGradientBound * errorFactor h delta * delta ^ 2) /
+          h.licqModulus : ℝ) ≤ multiplierBound := by
+    rw [gradientBound_eq, constraintGradientBound_eq, licqModulus_eq, errorFactor_eq,
+      delta_eq, beta_eq, rho_eq, multiplierBound_eq]
+    norm_num
+  have comparisonBound_le :
+      (h.gradientBound / beta +
+        3 * h.constraintGradientBound * multiplierBound /
+          (beta + rho * h.licqModulus ^ 2) : ℝ) ≤ delta := by
+    rw [gradientBound_eq, constraintGradientBound_eq, licqModulus_eq,
+      delta_eq, beta_eq, rho_eq, multiplierBound_eq]
+    norm_num
+  have modelConstant_le :
+      modelConstant h delta rho multiplierBound ≤ 3 * beta / 8 := by
+    rw [modelConstant_def, gradientBound_eq, gradientLipschitz_eq,
+      constraintGradientBound_eq, stepConstant_eq, errorFactor_eq, displacementFactor_eq,
+      delta_eq, beta_eq, rho_eq, multiplierBound_eq]
+    norm_num
+  have max_branch : ((5 : ℝ) / 4) ^ 2 ≤ ((1459 : ℝ) / 800) ^ 2 := by
+    norm_num
+  have multiplierPrimalConstant_le :
+      8 * multiplierPrimalConstant h delta beta rho multiplierBound / beta ≤ rho := by
+    rw [multiplierPrimalConstant_def, licqModulus_eq, primalConstant_eq,
+      primalComparisonConstant_eq, max_eq_right max_branch, beta_eq, rho_eq]
+    norm_num
+  let params : AdmissibleParameters h :=
+    { delta
+      beta
+      rho
+      multiplierBound
+      parameterBound_le
+      comparisonBound_le
+      modelConstant_le
+      multiplierPrimalConstant_le }
+  -- The nonemptiness companion packages the certificate at its own varying coordinates.
+  refine ⟨beta, rho, beta_eq, rho_eq, ?_⟩
+  rw [parameterRegion_nonempty_iff]
+  exact ⟨params, rfl, rfl⟩
+
+/-- The auxiliary, initialization-independent sufficient regions can already be
+strictly separated for a globally regular scalar problem. -/
+theorem strictAuxiliaryParameterRegion :
+    ∃ (f : EuclideanSpace ℝ (Fin 1) → ℝ)
+      (c : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1))
+      (h : EqualityConstrained.Regularity f c)
+      (beta rho : NNRealˣ),
+      h.region = Set.univ ∧
+        LALM.parameterRegion h beta rho = ∅ ∧
+          (parameterRegion h beta rho).Nonempty := by
+  -- Obtain the global scalar regularity witness and expose its fixed constants.
+  obtain ⟨h, hregion, hgradientBound, hgradientLipschitz,
+    hconstraintGradientBound, hconstraintGradientLipschitz, hlicqModulus⟩ :=
+      existsRegularityForZeroObjectiveIdentityConstraint
+  -- Use the explicit corrected certificate, then rule out every base pair at the same `β, ρ`.
+  obtain ⟨beta, rho, beta_eq, rho_eq, corrected_nonempty⟩ :=
+    correctedParameterRegion_nonempty_of_scalarIdentityBounds h hgradientBound
+      hgradientLipschitz hconstraintGradientBound hconstraintGradientLipschitz
+      hlicqModulus
+  have base_empty :=
+    baseParameterRegion_eq_empty_of_scalarIdentityBounds h beta rho hgradientBound
+      hconstraintGradientBound hconstraintGradientLipschitz hlicqModulus beta_eq rho_eq
+  -- Assemble the scalar problem and its strict region comparison.
+  exact ⟨fun _ : EuclideanSpace ℝ (Fin 1) => 0, id, h, beta, rho,
+    hregion, base_empty, corrected_nonempty⟩
+
+/-- For the scalar problem `f(x) = sin x`, `c(x) = 2x - cos x`
+with its unique feasible starting point, the initialized base region is empty
+and the corrected region contains the prescribed pair at
+`Δ = 1 / 20`, `Λ = 4`, `β = 50`, and `ρ = 2200`. -/
+theorem sourceStrictParameterRegion :
+    ScalarStrictness.regularity.region = Set.univ ∧
+      (∃! x : EuclideanSpace ℝ (Fin 1), ScalarStrictness.constraint x = 0) ∧
+      ScalarStrictness.constraint ScalarStrictness.initialPoint = 0 ∧
+      ‖ScalarStrictness.initialMultiplier‖ = 4 ∧
+      (ScalarStrictness.delta : ℝ) = 1 / 20 ∧
+      (ScalarStrictness.beta : ℝ) = 50 ∧
+      (ScalarStrictness.rho : ℝ) = 2200 ∧
+      (ScalarStrictness.multiplierBound : ℝ) = 4 ∧
+      LALM.initializedParameterRegion ScalarStrictness.regularity
+        ScalarStrictness.beta ScalarStrictness.rho ScalarStrictness.initialPoint
+        ScalarStrictness.initialMultiplier = ∅ ∧
+      (ScalarStrictness.delta, ScalarStrictness.multiplierBound) ∈
+        initializedParameterRegion ScalarStrictness.regularity ScalarStrictness.beta
+          ScalarStrictness.rho ScalarStrictness.initialPoint
+          ScalarStrictness.initialMultiplier := by
+  obtain ⟨hregion, hunique, hfeasible, hnorm, _, _, _, _⟩ :=
+    ScalarStrictness.witness_spec
+  have hbaseEmpty :
+      LALM.initializedParameterRegion ScalarStrictness.regularity
+        ScalarStrictness.beta ScalarStrictness.rho ScalarStrictness.initialPoint
+        ScalarStrictness.initialMultiplier = ∅ := by
+    apply Set.eq_empty_iff_forall_notMem.mpr
+    intro values hvalues
+    rw [LALM.mem_initializedParameterRegion] at hvalues
+    obtain ⟨base, hbeta, hrho, _, _⟩ := hvalues
+    exact ScalarStrictness.noBaseParameters base hbeta hrho
+  obtain ⟨hdelta, hbeta, hrho, hmultiplierBound⟩ :=
+    ScalarStrictness.correctedParameters_coordinates
+  have hcorrectedMem :
+      (ScalarStrictness.delta, ScalarStrictness.multiplierBound) ∈
+        initializedParameterRegion ScalarStrictness.regularity ScalarStrictness.beta
+          ScalarStrictness.rho ScalarStrictness.initialPoint
+          ScalarStrictness.initialMultiplier := by
+    rw [mem_initializedParameterRegion]
+    exact ⟨ScalarStrictness.correctedParameters, hbeta, hrho, hdelta,
+      hmultiplierBound⟩
+  exact ⟨hregion, hunique, hfeasible, hnorm, ScalarStrictness.delta_eq,
+    ScalarStrictness.beta_eq, ScalarStrictness.rho_eq,
+    ScalarStrictness.multiplierBound_eq, hbaseEmpty, hcorrectedMem⟩
+
+/-- There is a globally regular scalar problem and common initialization for which
+the NR-LALM parameter region is empty and the NR-LALM+SOC region is nonempty. -/
+theorem strictParameterRegion :
+    ∃ (f : EuclideanSpace ℝ (Fin 1) → ℝ)
+      (c : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1))
+      (h : EqualityConstrained.Regularity f c)
+      (beta rho : NNRealˣ)
+      (x₀ : EuclideanSpace ℝ (Fin 1))
+      (multiplier₀ : EuclideanSpace ℝ (Fin 1)),
+      h.region = Set.univ ∧
+        LALM.initializedParameterRegion h beta rho x₀ multiplier₀ = ∅ ∧
+          (initializedParameterRegion h beta rho x₀ multiplier₀).Nonempty := by
+  obtain ⟨hregion, _, _, _, _, _, _, _, hbaseEmpty, hcorrectedMem⟩ :=
+    sourceStrictParameterRegion
+  exact ⟨ScalarStrictness.objective, ScalarStrictness.constraint, ScalarStrictness.regularity,
+    ScalarStrictness.beta, ScalarStrictness.rho, ScalarStrictness.initialPoint,
+    ScalarStrictness.initialMultiplier, hregion, hbaseEmpty,
+    ⟨(ScalarStrictness.delta, ScalarStrictness.multiplierBound), hcorrectedMem⟩⟩
+
+end LALM.Correction

@@ -13,6 +13,15 @@ open Matrix
 namespace Matrix
 
 
+/-- The product of the Euclidean norms of the columns of a square real matrix. -/
+@[expose] noncomputable def columnNormProduct {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+  ∏ j : Fin n, ‖WithLp.toLp 2 (B.col j)‖
+
+/-- The column norm product expands into the product of the norms of the columns `B.col j`. -/
+theorem columnNormProduct_eq {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) :
+    B.columnNormProduct = ∏ j : Fin n, ‖WithLp.toLp 2 (B.col j)‖ :=
+  rfl
+
 /-- The determinant of the columns of a matrix in the standard Euclidean basis equals its matrix determinant. -/
 theorem basisFun_det_matrix_cols_eq_det {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) :
     (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.det (fun j ↦ WithLp.toLp 2 (B.col j)) = B.det := by

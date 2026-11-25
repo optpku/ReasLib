@@ -148,6 +148,239 @@ lemma iSup_cutoffPower_eq {p : ℝ} (hp_nonneg : 0 ≤ p) {X : Ω → ℝ} (ω :
       exact le_of_lt (by exact_mod_cast hn)
     simp [cutoffPower, hmin]
 
+/-- On a probability space, let `a` and `b` be Hölder conjugates. If every bounded measurable
+real test `Y` gives an integrable product `X * Y` and the absolute pairing is bounded by
+`C` times the `L^b` norm of `Y`, then `X` belongs to `L^a` and has norm at most `C`. -/
+theorem memLp_and_lpNorm_le_of_bounded_measurable_pairing
+    {P : Measure Ω} [IsProbabilityMeasure P] {a b : ℝ} {X : Ω → ℝ} (C : NNReal)
+    (hab : a.HolderConjugate b)
+    (hpair :
+      ∀ ⦃Y : Ω → ℝ⦄, Measurable Y →
+        (∃ M : NNReal, ∀ ω, |Y ω| ≤ M) →
+        Integrable (X * Y) P ∧
+          |∫ ω, X ω * Y ω ∂P| ≤ (C : ℝ) * lpNorm Y (ENNReal.ofReal b) P) :
+    MemLp X (ENNReal.ofReal a) P ∧ lpNorm X (ENNReal.ofReal a) P ≤ C := by
+  have ha : 1 < a := (Real.holderConjugate_iff.mp hab).1
+  have hb : 1 < b := (Real.holderConjugate_iff.mp hab.symm).1
+  have ha_pos : 0 < a := lt_trans zero_lt_one ha
+  have ha_nonneg : 0 ≤ a := le_of_lt ha_pos
+  have hb_nonneg : 0 ≤ b := le_of_lt (lt_trans zero_lt_one hb)
+  -- Recover integrability of `X` to apply the cutoff estimates to a measurable representative.
+  have hX_int : Integrable X P := by
+    have hOne_meas : Measurable (fun _ : Ω ↦ (1 : ℝ)) := measurable_const
+    have hconst :=
+      hpair (Y := fun _ ↦ (1 : ℝ)) hOne_meas ⟨1, fun _ ↦ by norm_num⟩
+    simpa using (show Integrable (fun ω ↦ X ω * (1 : ℝ)) P from hconst.1)
+  let Xm : Ω → ℝ := hX_int.aestronglyMeasurable.mk X
+  have hXm_meas : Measurable Xm := hX_int.aestronglyMeasurable.measurable_mk
+  have hXm_eq : X =ᵐ[P] Xm := hX_int.aestronglyMeasurable.ae_eq_mk
+  have hpairXm :
+      ∀ ⦃Y : Ω → ℝ⦄, Measurable Y →
+        (∃ M : NNReal, ∀ ω, |Y ω| ≤ M) →
+        Integrable (Xm * Y) P ∧
+          |∫ ω, Xm ω * Y ω ∂P| ≤ (C : ℝ) * lpNorm Y (ENNReal.ofReal b) P := by
+    intro Y hY_meas hY_bdd
+    rcases hpair hY_meas hY_bdd with ⟨hXY_int, hXY_bound⟩
+    have hXmY_int : Integrable (Xm * Y) P := by
+      refine hXY_int.congr ?_
+      filter_upwards [hXm_eq] with ω hω
+      simp [hω]
+    have hIntegral_eq : ∫ ω, Xm ω * Y ω ∂P = ∫ ω, X ω * Y ω ∂P := by
+      refine integral_congr_ae ?_
+      filter_upwards [hXm_eq] with ω hω
+      simp [hω]
+    refine ⟨hXmY_int, ?_⟩
+    rw [hIntegral_eq]
+    exact hXY_bound
+  -- Proof comment: the cutoff powers turn the pairing estimate into a uniform bound on the
+  -- truncated `a`-moments of the measurable representative `Xm`.
+  have hcutoff_int_bound : ∀ n : ℕ,
+      Integrable (cutoffPower a Xm n) P ∧
+        ∫ ω, cutoffPower a Xm n ω ∂P ≤ (C : ℝ) ^ a := by
+    intro n
+    rcases cutoffSignedPower_measurable_bound ha hXm_meas n with ⟨hYn_meas, hYn_bdd⟩
+    have hYn_memLp : MemLp (cutoffSignedPower a Xm n) (ENNReal.ofReal b) P := by
+      rcases hYn_bdd with ⟨M, hM⟩
+      refine MemLp.of_bound hYn_meas.aestronglyMeasurable (M : ℝ) ?_
+      exact Filter.Eventually.of_forall fun ω ↦ by
+        simpa [Real.norm_eq_abs] using hM ω
+    have hcutoff_int : Integrable (cutoffPower a Xm n) P := by
+      have hnorm_int :
+          Integrable
+            (fun ω ↦ ‖cutoffSignedPower a Xm n ω‖ ^ (ENNReal.ofReal b).toReal) P :=
+        (integrable_norm_rpow_iff hYn_meas.aestronglyMeasurable
+          (show ENNReal.ofReal b ≠ 0 by positivity) (by simp)).2 hYn_memLp
+      refine hnorm_int.congr ?_
+      exact Filter.Eventually.of_forall fun ω ↦ by
+        simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hb_nonneg] using
+          cutoffSignedPower_abs_rpow_eq_cutoffPower hab (X := Xm) n ω
+    have hcutoff_nonneg : 0 ≤ᵐ[P] cutoffPower a Xm n :=
+      Filter.Eventually.of_forall fun ω ↦
+        Real.rpow_nonneg (le_min (abs_nonneg _) (Nat.cast_nonneg n)) _
+    rcases hpairXm hYn_meas hYn_bdd with ⟨hpair_int, hpair_bound⟩
+    have hpair_lower :
+        ∫ ω, cutoffPower a Xm n ω ∂P ≤
+          ∫ ω, Xm ω * cutoffSignedPower a Xm n ω ∂P := by
+      refine integral_mono hcutoff_int hpair_int ?_
+      intro ω
+      exact cutoffPower_le_mul_cutoffSignedPower ha (X := Xm) n ω
+    have hLp_eq :
+        lpNorm (cutoffSignedPower a Xm n) (ENNReal.ofReal b) P =
+          (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+      calc
+        lpNorm (cutoffSignedPower a Xm n) (ENNReal.ofReal b) P
+            = (∫ ω, ‖cutoffSignedPower a Xm n ω‖ ^ b ∂P) ^ (1 / b) := by
+                rw [lpNorm_eq_integral_norm_rpow_toReal (by positivity) (by simp)
+                  hYn_meas.aestronglyMeasurable]
+                simp [ENNReal.toReal_ofReal hb_nonneg]
+        _ = (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+            congr 1
+            refine integral_congr_ae ?_
+            exact Filter.Eventually.of_forall fun ω ↦ by
+              simpa [Real.norm_eq_abs] using
+                cutoffSignedPower_abs_rpow_eq_cutoffPower hab (X := Xm) n ω
+    have hmoment_le :
+        ∫ ω, cutoffPower a Xm n ω ∂P ≤
+          (C : ℝ) * (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+      calc
+        ∫ ω, cutoffPower a Xm n ω ∂P
+            ≤ ∫ ω, Xm ω * cutoffSignedPower a Xm n ω ∂P := hpair_lower
+        _ ≤ |∫ ω, Xm ω * cutoffSignedPower a Xm n ω ∂P| := le_abs_self _
+        _ ≤ (C : ℝ) * lpNorm (cutoffSignedPower a Xm n) (ENNReal.ofReal b) P := hpair_bound
+        _ = (C : ℝ) * (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by rw [hLp_eq]
+    have hcutoff_nonneg_int : 0 ≤ ∫ ω, cutoffPower a Xm n ω ∂P :=
+      integral_nonneg_of_ae hcutoff_nonneg
+    refine ⟨hcutoff_int, ?_⟩
+    by_cases hzero : ∫ ω, cutoffPower a Xm n ω ∂P = 0
+    · simpa [hzero] using Real.rpow_nonneg (show 0 ≤ (C : ℝ) from C.2) a
+    · have hpos_int : 0 < ∫ ω, cutoffPower a Xm n ω ∂P := by
+        exact lt_of_le_of_ne hcutoff_nonneg_int (by simpa [eq_comm] using hzero)
+      have hsplit :
+          ∫ ω, cutoffPower a Xm n ω ∂P =
+            (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a) *
+              (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+        have hinv : 1 / a + 1 / b = 1 := by
+          simpa [one_div] using hab.inv_add_inv_eq_one
+        calc
+          ∫ ω, cutoffPower a Xm n ω ∂P
+              = (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 : ℝ) := by
+                  rw [Real.rpow_one]
+          _ = (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a + 1 / b) := by
+                  rw [hinv]
+          _ = (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a) *
+                (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+                  rw [Real.rpow_add hpos_int]
+      have hroot_le : (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a) ≤ (C : ℝ) := by
+        have hbpow_pos :
+            0 < (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) :=
+          Real.rpow_pos_of_pos hpos_int _
+        have hmul_le :
+            (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a) *
+                (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) ≤
+              (C : ℝ) * (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := by
+          calc
+            (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / a) *
+                (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b)
+                = ∫ ω, cutoffPower a Xm n ω ∂P := hsplit.symm
+            _ ≤ (C : ℝ) * (∫ ω, cutoffPower a Xm n ω ∂P) ^ (1 / b) := hmoment_le
+        exact le_of_mul_le_mul_right hmul_le hbpow_pos
+      have hroot_le' : (∫ ω, cutoffPower a Xm n ω ∂P) ^ a⁻¹ ≤ (C : ℝ) := by
+        simpa [one_div] using hroot_le
+      exact (Real.rpow_inv_le_iff_of_pos hcutoff_nonneg_int (show 0 ≤ (C : ℝ) from C.2)
+        ha_pos).1 hroot_le'
+  have hcutoff_nonneg : ∀ n : ℕ, 0 ≤ᵐ[P] cutoffPower a Xm n :=
+    fun n ↦ Filter.Eventually.of_forall fun ω ↦
+      Real.rpow_nonneg (le_min (abs_nonneg _) (Nat.cast_nonneg n)) _
+  -- Proof comment: monotone convergence upgrades the uniform cutoff estimate to the full
+  -- `a`-moment bound, and then the `L^a` norm is controlled by `C`.
+  have hpower_lintegral :
+      ∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ a) ∂P ≤ ENNReal.ofReal ((C : ℝ) ^ a) := by
+    have hcutoff_meas : ∀ n : ℕ, Measurable fun ω ↦ ENNReal.ofReal (cutoffPower a Xm n ω) :=
+      fun n ↦ by
+        simpa [cutoffPower] using ((hXm_meas.abs.min measurable_const).pow_const a).ennreal_ofReal
+    have hcutoff_mono :
+        Monotone fun n : ℕ ↦ fun ω ↦ ENNReal.ofReal (cutoffPower a Xm n ω) := by
+      intro n m hnm ω
+      apply ENNReal.ofReal_le_ofReal
+      refine Real.rpow_le_rpow (le_min (abs_nonneg _) (Nat.cast_nonneg n)) ?_ ha_nonneg
+      exact min_le_min le_rfl (by exact_mod_cast hnm)
+    calc
+      ∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ a) ∂P
+          = ∫⁻ ω, ⨆ n : ℕ, ENNReal.ofReal (cutoffPower a Xm n ω) ∂P := by
+              congr with ω
+              symm
+              exact iSup_cutoffPower_eq ha_nonneg (X := Xm) ω
+      _ = ⨆ n : ℕ, ∫⁻ ω, ENNReal.ofReal (cutoffPower a Xm n ω) ∂P := by
+            rw [lintegral_iSup hcutoff_meas hcutoff_mono]
+      _ ≤ ENNReal.ofReal ((C : ℝ) ^ a) := by
+            refine iSup_le fun n ↦ ?_
+            have hcutoff_int := (hcutoff_int_bound n).1
+            have hcutoff_bound := (hcutoff_int_bound n).2
+            rw [← ofReal_integral_eq_lintegral_ofReal hcutoff_int (hcutoff_nonneg n)]
+            exact ENNReal.ofReal_le_ofReal hcutoff_bound
+  have hpower_integrable : Integrable (fun ω ↦ |Xm ω| ^ a) P := by
+    refine (lintegral_ofReal_ne_top_iff_integrable
+      ((hXm_meas.abs.pow_const a).aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun ω ↦ Real.rpow_nonneg (abs_nonneg _) _)).1 ?_
+    exact ne_top_of_le_ne_top (by simp) hpower_lintegral
+  have hXm_memLp : MemLp Xm (ENNReal.ofReal a) P := by
+    rw [← integrable_norm_rpow_iff hXm_meas.aestronglyMeasurable (by positivity) (by simp)]
+    simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal ha_nonneg] using hpower_integrable
+  have hXm_lpNorm_le : lpNorm Xm (ENNReal.ofReal a) P ≤ C := by
+    have hIntegral_eq :
+        ENNReal.ofReal (∫ ω, |Xm ω| ^ a ∂P) =
+          ∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ a) ∂P := by
+      rw [ofReal_integral_eq_lintegral_ofReal hpower_integrable]
+      exact Filter.Eventually.of_forall fun ω ↦ Real.rpow_nonneg (abs_nonneg _) _
+    have hIntegral_toReal :
+        (∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ a) ∂P).toReal =
+          ∫ ω, |Xm ω| ^ a ∂P := by
+      rw [← hIntegral_eq, ENNReal.toReal_ofReal]
+      positivity
+    have hmoment_toReal_le :
+        (∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ a) ∂P).toReal ≤ (C : ℝ) ^ a := by
+      exact ENNReal.toReal_le_of_le_ofReal
+        (Real.rpow_nonneg (show 0 ≤ (C : ℝ) from C.2) a) hpower_lintegral
+    have hmoment_le : ∫ ω, |Xm ω| ^ a ∂P ≤ (C : ℝ) ^ a := by
+      simpa [hIntegral_toReal] using hmoment_toReal_le
+    have hmoment_nonneg : 0 ≤ ∫ ω, |Xm ω| ^ a ∂P := by
+      refine integral_nonneg ?_
+      intro ω
+      exact Real.rpow_nonneg (abs_nonneg _) _
+    have hnorm_eq :
+        lpNorm Xm (ENNReal.ofReal a) P = (∫ ω, |Xm ω| ^ a ∂P) ^ (1 / a) := by
+      rw [lpNorm_eq_integral_norm_rpow_toReal (by positivity) (by simp)
+        hXm_meas.aestronglyMeasurable]
+      simp [Real.norm_eq_abs, ENNReal.toReal_ofReal ha_nonneg]
+    have hC_eq : ((C : ℝ) ^ a) ^ (1 / a) = C := by
+      calc
+        ((C : ℝ) ^ a) ^ (1 / a) = (C : ℝ) ^ (a * (1 / a)) := by
+          rw [← Real.rpow_mul (show 0 ≤ (C : ℝ) from C.2)]
+        _ = (C : ℝ) ^ (1 : ℝ) := by
+          congr 1
+          field_simp [ha_pos.ne']
+        _ = C := by
+          rw [Real.rpow_one]
+    rw [hnorm_eq]
+    calc
+      (∫ ω, |Xm ω| ^ a ∂P) ^ (1 / a) ≤ ((C : ℝ) ^ a) ^ (1 / a) := by
+        exact Real.rpow_le_rpow hmoment_nonneg hmoment_le (by positivity)
+      _ = C := hC_eq
+  have hX_memLp : MemLp X (ENNReal.ofReal a) P :=
+    (memLp_congr_ae hXm_eq).2 hXm_memLp
+  have hlpNorm_eq :
+      lpNorm X (ENNReal.ofReal a) P = lpNorm Xm (ENNReal.ofReal a) P := by
+    calc
+      lpNorm X (ENNReal.ofReal a) P = (eLpNorm X (ENNReal.ofReal a) P).toReal := by
+        symm
+        exact toReal_eLpNorm hX_memLp.aestronglyMeasurable
+      _ = (eLpNorm Xm (ENNReal.ofReal a) P).toReal := by
+        congr 1
+        exact eLpNorm_congr_ae hXm_eq
+      _ = lpNorm Xm (ENNReal.ofReal a) P := by
+        exact toReal_eLpNorm hXm_memLp.aestronglyMeasurable
+  exact ⟨hX_memLp, by simpa [hlpNorm_eq] using hXm_lpNorm_le⟩
+
 /-- For Hölder-conjugate exponents `p` and `q`, a real-valued function `X` on a
 probability space belongs to `L^p` exactly when its product with every bounded measurable
 real test function `Y` is integrable and the absolute pairing integral is bounded by
@@ -196,173 +429,6 @@ theorem memLp_iff_bounded_measurable_pairing
           lpNorm Y (ENNReal.ofReal q) P := by
         rfl
   · rintro ⟨C, hC⟩
-    have hp : 1 < p := (Real.holderConjugate_iff.mp hpq).1
-    have hq : 1 < q := (Real.holderConjugate_iff.mp hpq.symm).1
-    have hp_pos : 0 < p := lt_trans zero_lt_one hp
-    have hp_nonneg : 0 ≤ p := le_of_lt hp_pos
-    have hq_nonneg : 0 ≤ q := le_of_lt (lt_trans zero_lt_one hq)
-    -- Route correction: first recover `Integrable X`, then move to a measurable representative.
-    have hX_int : Integrable X P := by
-      have hconst :=
-        hC (Y := fun _ : Ω => (1 : ℝ)) measurable_const
-          ⟨1, fun _ => by norm_num⟩
-      simpa using (show Integrable (fun ω => X ω * (1 : ℝ)) P from hconst.1)
-    let Xm : Ω → ℝ := hX_int.aestronglyMeasurable.mk X
-    have hXm_meas : Measurable Xm := hX_int.aestronglyMeasurable.measurable_mk
-    have hXm_eq : X =ᵐ[P] Xm := hX_int.aestronglyMeasurable.ae_eq_mk
-    -- Transport the hypothesis from `X` to the measurable representative `Xm`.
-    have hCm : ∀ ⦃Y : Ω → ℝ⦄, Measurable Y →
-        (∃ M : NNReal, ∀ ω, |Y ω| ≤ M) →
-        Integrable (Xm * Y) P ∧
-          |∫ ω, Xm ω * Y ω ∂P| ≤ (C : ℝ) * lpNorm Y (ENNReal.ofReal q) P := by
-      intro Y hY_meas hY_bdd
-      rcases hC hY_meas hY_bdd with ⟨hXY_int, hXY_bound⟩
-      have hXmY_int : Integrable (Xm * Y) P := by
-        refine hXY_int.congr ?_
-        filter_upwards [hXm_eq] with ω hω
-        simp [Xm, hω]
-      have hIntegral_eq : ∫ ω, Xm ω * Y ω ∂P = ∫ ω, X ω * Y ω ∂P := by
-        refine integral_congr_ae ?_
-        filter_upwards [hXm_eq] with ω hω
-        simp [Xm, hω]
-      refine ⟨hXmY_int, ?_⟩
-      rw [hIntegral_eq]
-      exact hXY_bound
-    -- Each cutoff test yields a finite truncated `p`-moment with a uniform bound.
-    have hcutoff_int_bound : ∀ n : ℕ,
-        Integrable (cutoffPower p Xm n) P ∧
-          ∫ ω, cutoffPower p Xm n ω ∂P ≤ (C : ℝ) ^ p := by
-      intro n
-      rcases cutoffSignedPower_measurable_bound hp hXm_meas n with ⟨hYn_meas, hYn_bdd⟩
-      have hYn_memLp : MemLp (cutoffSignedPower p Xm n) (ENNReal.ofReal q) P :=
-        by
-          rcases hYn_bdd with ⟨M, hM⟩
-          refine MemLp.of_bound hYn_meas.aestronglyMeasurable (M : ℝ) ?_
-          exact Filter.Eventually.of_forall fun ω => by
-            simpa [Real.norm_eq_abs] using hM ω
-      have hcutoff_int : Integrable (cutoffPower p Xm n) P := by
-        have hnorm_int :
-            Integrable
-              (fun ω => ‖cutoffSignedPower p Xm n ω‖ ^ (ENNReal.ofReal q).toReal) P :=
-          (integrable_norm_rpow_iff hYn_meas.aestronglyMeasurable
-            (show ENNReal.ofReal q ≠ 0 by positivity) (by simp)).2 hYn_memLp
-        refine hnorm_int.congr ?_
-        exact Filter.Eventually.of_forall fun ω => by
-          simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hq_nonneg] using
-            cutoffSignedPower_abs_rpow_eq_cutoffPower hpq (X := Xm) n ω
-      have hcutoff_nonneg : 0 ≤ᵐ[P] cutoffPower p Xm n :=
-        Filter.Eventually.of_forall fun ω => Real.rpow_nonneg
-          (le_min (abs_nonneg _) (Nat.cast_nonneg n)) _
-      rcases hCm hYn_meas hYn_bdd with ⟨hpair_int, hpair_bound⟩
-      have hpair_lower :
-          ∫ ω, cutoffPower p Xm n ω ∂P ≤
-            ∫ ω, Xm ω * cutoffSignedPower p Xm n ω ∂P := by
-        refine integral_mono hcutoff_int hpair_int ?_
-        intro ω
-        exact cutoffPower_le_mul_cutoffSignedPower hp (X := Xm) n ω
-      have hLp_eq :
-          lpNorm (cutoffSignedPower p Xm n) (ENNReal.ofReal q) P =
-            (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-        calc
-          lpNorm (cutoffSignedPower p Xm n) (ENNReal.ofReal q) P
-              = (∫ ω, ‖cutoffSignedPower p Xm n ω‖ ^ q ∂P) ^ (1 / q) := by
-                  rw [lpNorm_eq_integral_norm_rpow_toReal (by positivity) (by simp)
-                    hYn_meas.aestronglyMeasurable]
-                  simp [ENNReal.toReal_ofReal hq_nonneg]
-          _ = (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-              congr 1
-              refine integral_congr_ae ?_
-              exact Filter.Eventually.of_forall fun ω => by
-                simpa [Real.norm_eq_abs] using
-                  cutoffSignedPower_abs_rpow_eq_cutoffPower hpq (X := Xm) n ω
-      have hmoment_le :
-          ∫ ω, cutoffPower p Xm n ω ∂P ≤
-            (C : ℝ) * (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-        calc
-          ∫ ω, cutoffPower p Xm n ω ∂P
-              ≤ ∫ ω, Xm ω * cutoffSignedPower p Xm n ω ∂P := hpair_lower
-          _ ≤ |∫ ω, Xm ω * cutoffSignedPower p Xm n ω ∂P| := le_abs_self _
-          _ ≤ (C : ℝ) * lpNorm (cutoffSignedPower p Xm n) (ENNReal.ofReal q) P := hpair_bound
-          _ = (C : ℝ) * (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by rw [hLp_eq]
-      have hcutoff_nonneg_int : 0 ≤ ∫ ω, cutoffPower p Xm n ω ∂P :=
-        integral_nonneg_of_ae hcutoff_nonneg
-      refine ⟨hcutoff_int, ?_⟩
-      by_cases hzero : ∫ ω, cutoffPower p Xm n ω ∂P = 0
-      · simpa [hzero] using Real.rpow_nonneg (show 0 ≤ (C : ℝ) from C.2) p
-      · have hpos_int : 0 < ∫ ω, cutoffPower p Xm n ω ∂P := by
-          exact lt_of_le_of_ne hcutoff_nonneg_int (by simpa [eq_comm] using hzero)
-        have hsplit :
-            ∫ ω, cutoffPower p Xm n ω ∂P =
-              (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p) *
-                (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-          have hinv : 1 / p + 1 / q = 1 := by
-            simpa [one_div] using hpq.inv_add_inv_eq_one
-          calc
-            ∫ ω, cutoffPower p Xm n ω ∂P
-                = (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 : ℝ) := by
-                    rw [Real.rpow_one]
-            _ = (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p + 1 / q) := by
-                    rw [hinv]
-            _ = (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p) *
-                  (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-                    rw [Real.rpow_add hpos_int]
-        have hroot_le : (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p) ≤ (C : ℝ) := by
-          have hqpow_pos :
-              0 < (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) :=
-            Real.rpow_pos_of_pos hpos_int _
-          have hmul_le :
-              (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p) *
-                  (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) ≤
-                (C : ℝ) * (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := by
-            calc
-              (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / p) *
-                  (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q)
-                  = ∫ ω, cutoffPower p Xm n ω ∂P := hsplit.symm
-              _ ≤ (C : ℝ) * (∫ ω, cutoffPower p Xm n ω ∂P) ^ (1 / q) := hmoment_le
-          exact le_of_mul_le_mul_right hmul_le hqpow_pos
-        have hroot_le' : (∫ ω, cutoffPower p Xm n ω ∂P) ^ p⁻¹ ≤ (C : ℝ) := by
-          simpa [one_div] using hroot_le
-        exact (Real.rpow_inv_le_iff_of_pos hcutoff_nonneg_int (show 0 ≤ (C : ℝ) from C.2)
-          hp_pos).1 hroot_le'
-    have hcutoff_nonneg : ∀ n : ℕ, 0 ≤ᵐ[P] cutoffPower p Xm n :=
-      fun n => Filter.Eventually.of_forall fun ω =>
-        Real.rpow_nonneg (le_min (abs_nonneg _) (Nat.cast_nonneg n)) _
-    -- Monotone convergence upgrades the uniform cutoff bound to a full `p`-moment bound.
-    have hpower_lintegral :
-        ∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ p) ∂P ≤ ENNReal.ofReal ((C : ℝ) ^ p) := by
-      have hcutoff_meas : ∀ n : ℕ, Measurable fun ω => ENNReal.ofReal (cutoffPower p Xm n ω) :=
-        fun n => by
-          simpa [cutoffPower] using ((hXm_meas.abs.min measurable_const).pow_const p).ennreal_ofReal
-      have hcutoff_mono :
-          Monotone fun n : ℕ => fun ω => ENNReal.ofReal (cutoffPower p Xm n ω) := by
-        intro n m hnm ω
-        apply ENNReal.ofReal_le_ofReal
-        refine Real.rpow_le_rpow (le_min (abs_nonneg _) (Nat.cast_nonneg n)) ?_ hp_nonneg
-        exact min_le_min le_rfl (by exact_mod_cast hnm)
-      calc
-        ∫⁻ ω, ENNReal.ofReal (|Xm ω| ^ p) ∂P
-            = ∫⁻ ω, ⨆ n : ℕ, ENNReal.ofReal (cutoffPower p Xm n ω) ∂P := by
-                congr with ω
-                symm
-                exact iSup_cutoffPower_eq hp_nonneg (X := Xm) ω
-        _ = ⨆ n : ℕ, ∫⁻ ω, ENNReal.ofReal (cutoffPower p Xm n ω) ∂P := by
-              rw [lintegral_iSup hcutoff_meas hcutoff_mono]
-        _ ≤ ENNReal.ofReal ((C : ℝ) ^ p) := by
-              refine iSup_le fun n => ?_
-              have hcutoff_int := (hcutoff_int_bound n).1
-              have hcutoff_bound := (hcutoff_int_bound n).2
-              rw [← ofReal_integral_eq_lintegral_ofReal hcutoff_int (hcutoff_nonneg n)]
-              exact ENNReal.ofReal_le_ofReal hcutoff_bound
-    have hpower_lintegrable :
-        Integrable (fun ω => |Xm ω| ^ p) P := by
-      refine (lintegral_ofReal_ne_top_iff_integrable
-        ((hXm_meas.abs.pow_const p).aestronglyMeasurable)
-        (Filter.Eventually.of_forall fun ω => Real.rpow_nonneg (abs_nonneg _) _)).1 ?_
-      exact ne_top_of_le_ne_top (by simp) hpower_lintegral
-    -- Convert the `p`-moment of the representative back into `MemLp X`.
-    have hXm_memLp : MemLp Xm (ENNReal.ofReal p) P := by
-      rw [← integrable_norm_rpow_iff hXm_meas.aestronglyMeasurable (by positivity) (by simp)]
-      simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hp_nonneg] using hpower_lintegrable
-    exact (memLp_congr_ae hXm_eq).2 hXm_memLp
+    exact (memLp_and_lpNorm_le_of_bounded_measurable_pairing C hpq hC).1
 
 end MeasureTheory

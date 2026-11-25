@@ -1,6 +1,9 @@
 module
 
 public import ReasLib.Analysis.Convex.StrongConvexity
+public import ReasLib.Analysis.Convex.StrongConvexity.QuadraticShift
+public import ReasLib.Analysis.Convex.SubgradientSelection
+public import ReasLib.Topology.Order.Interval
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Function
@@ -27,739 +30,14 @@ namespace Euclidean
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-namespace Proof
-
-open _root_.Euclidean
-
-
-private theorem real_slope_mem_euclideanSubdifferential_iff
-    {f : ℝ → EReal} {t g : ℝ} :
-    g ∈ euclideanSubdifferential f t ↔
-      t ∈ effective_domain f ∧ ∀ y : ℝ, f y ≥ f t + ((g * (y - t) : ℝ) : EReal) := by
-  -- Rewrite Euclidean subgradient membership into the owner affine-support inequality.
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential]
-  have happly : ∀ y : ℝ, (InnerProductSpace.toDualMap ℝ ℝ g : Module.Dual ℝ ℝ) (y - t) = g * (y - t) := by
-    intro y
-    simpa [InnerProductSpace.toDualMap_apply_apply] using (RCLike.inner_apply' g (y - t))
-  simp [is_subgradient_at, ge_iff_le, happly]
-private lemma mem_interior_effectiveDomain_of_mem_Ioo
-    {f : ℝ → EReal} {a b t : ℝ} (hdom : Set.Icc a b ⊆ effective_domain f)
-    (ht : t ∈ Set.Ioo a b) :
-    t ∈ interior (effective_domain f) := by
-  -- The open interval `Set.Ioo a b` is the interior of `Set.Icc a b`, so interior monotonicity
-  -- transfers the interval inclusion into an interior-domain inclusion.
-  refine interior_mono hdom ?_
-  simpa [interior_Icc] using ht
-private lemma rightDeriv_intervalIntegrableOnLeftHalf
-    (f : ℝ → EReal) (hne_bot : ∀ x, f x ≠ ⊥) (h_closed : LowerSemicontinuous f)
-    (h_convex : is_convex_function f) {a b : ℝ} (hab : a < b)
-    (hdom : Set.Icc a b ⊆ effective_domain f) :
-    IntervalIntegrable
-      (fun x ↦ derivWithin (fun y ↦ (f y).toReal) (Set.Ioi x) x)
-      MeasureTheory.volume a ((a + b) / 2) := by
-  let g : ℝ → ℝ := fun x ↦ (f x).toReal
-  let h : ℝ → ℝ := fun x ↦ derivWithin g (Set.Ioi x) x
-  let m : ℝ := (a + b) / 2
-  let K : ℝ := h m
-  have hcont : ContinuousOn g (Set.Icc a b) := by
-    -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
-    exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
-        h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
-  have hconv : ConvexOn ℝ (effective_domain f) g :=
-    convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
-  have ham : a < m := by
-    -- The midpoint lies strictly inside `[a, b]`.
-    dsimp [m]
-    linarith
-  have hmb : m < b := by
-    -- The midpoint lies strictly inside `[a, b]`.
-    dsimp [m]
-    linarith
-  have hm_int : m ∈ interior (effective_domain f) :=
-    mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨ham, hmb⟩
-  have hcont_left : ContinuousOn g (Set.Icc a m) := by
-    -- Restrict the ambient continuity of `g` to the left half interval.
-    refine hcont.mono ?_
-    intro x hx
-    exact ⟨hx.1, hx.2.trans hmb.le⟩
-  have hcont_shift : ContinuousOn (fun x : ℝ ↦ K * x - g x) (Set.Icc a m) := by
-    -- The shifted function has nonnegative right derivative on the left half.
-    exact (continuous_const.mul continuous_id).continuousOn.sub hcont_left
-  have hderiv_shift :
-      ∀ x ∈ Set.Ioo a m,
-        HasDerivWithinAt (fun y : ℝ ↦ K * y - g y) (K - h x) (Set.Ioi x) x := by
-    intro x hx
-    have hx_int : x ∈ interior (effective_domain f) :=
-      mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨hx.1, hx.2.trans hmb⟩
-    have hg : HasDerivWithinAt g (h x) (Set.Ioi x) x := by
-      -- On interior points, convexity identifies the one-sided derivative with the right derivative.
-      simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
-    -- Differentiate the affine shift `x ↦ K * x` and subtract the derivative of `g`.
-    simpa [h] using! (hasDerivAt_const_mul K).hasDerivWithinAt.sub hg
-  have hshift_nonneg : ∀ x ∈ Set.Ioo a m, 0 ≤ K - h x := by
-    intro x hx
-    have hx_int : x ∈ interior (effective_domain f) :=
-      mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨hx.1, hx.2.trans hmb⟩
-    have hle : h x ≤ h m :=
-      hconv.monotoneOn_rightDeriv hx_int hm_int hx.2.le
-    -- Monotonicity of the right derivative turns the shift derivative into a nonnegative function.
-    simpa [K] using sub_nonneg.mpr hle
-  have hK_sub_h :
-      MeasureTheory.IntegrableOn (fun x ↦ K - h x) (Set.Ioc a m) MeasureTheory.volume := by
-    -- Apply the one-sided FTC integrability criterion to the shifted left-half function.
-    exact intervalIntegral.integrableOn_deriv_right_of_nonneg
-      hcont_shift hderiv_shift hshift_nonneg
-  have hh_ioc :
-      MeasureTheory.IntegrableOn h (Set.Ioc a m) MeasureTheory.volume := by
-    have hconst :
-        MeasureTheory.IntegrableOn (fun _ : ℝ ↦ K) (Set.Ioc a m) MeasureTheory.volume :=
-      MeasureTheory.integrableOn_const measure_Ioc_lt_top.ne
-    have hshifted :
-        MeasureTheory.IntegrableOn
-          (fun x : ℝ ↦ K - (K - h x)) (Set.Ioc a m) MeasureTheory.volume :=
-      hconst.sub hK_sub_h
-    have hrecover : (fun x : ℝ ↦ K - (K - h x)) = h := by
-      funext x
-      ring
-    -- Recover the right derivative itself by undoing the affine shift.
-    simpa [hrecover] using hshifted
-  -- Convert the left-half `IntegrableOn` statement into the requested interval-integrability form.
-  exact (intervalIntegrable_iff_integrableOn_Ioc_of_le ham.le).2 hh_ioc
-
-
-private lemma rightDeriv_intervalIntegrableOnRightHalf
-    (f : ℝ → EReal) (hne_bot : ∀ x, f x ≠ ⊥) (h_closed : LowerSemicontinuous f)
-    (h_convex : is_convex_function f) {a b : ℝ} (hab : a < b)
-    (hdom : Set.Icc a b ⊆ effective_domain f) :
-    IntervalIntegrable
-      (fun x ↦ derivWithin (fun y ↦ (f y).toReal) (Set.Ioi x) x)
-      MeasureTheory.volume ((a + b) / 2) b := by
-  let g : ℝ → ℝ := fun x ↦ (f x).toReal
-  let h : ℝ → ℝ := fun x ↦ derivWithin g (Set.Ioi x) x
-  let m : ℝ := (a + b) / 2
-  let K : ℝ := h m
-  have hcont : ContinuousOn g (Set.Icc a b) := by
-    -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
-    exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
-        h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
-  have hconv : ConvexOn ℝ (effective_domain f) g :=
-    convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
-  have ham : a < m := by
-    -- The midpoint lies strictly inside `[a, b]`.
-    dsimp [m]
-    linarith
-  have hmb : m < b := by
-    -- The midpoint lies strictly inside `[a, b]`.
-    dsimp [m]
-    linarith
-  have hm_int : m ∈ interior (effective_domain f) :=
-    mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨ham, hmb⟩
-  have hcont_right : ContinuousOn g (Set.Icc m b) := by
-    -- Restrict the ambient continuity of `g` to the right half interval.
-    refine hcont.mono ?_
-    intro x hx
-    exact ⟨ham.le.trans hx.1, hx.2⟩
-  have hcont_shift : ContinuousOn (fun x : ℝ ↦ g x - K * x) (Set.Icc m b) := by
-    -- The shifted function has nonnegative right derivative on the right half.
-    exact hcont_right.sub (continuous_const.mul continuous_id).continuousOn
-  have hderiv_shift :
-      ∀ x ∈ Set.Ioo m b,
-        HasDerivWithinAt (fun y : ℝ ↦ g y - K * y) (h x - K) (Set.Ioi x) x := by
-    intro x hx
-    have hx_int : x ∈ interior (effective_domain f) :=
-      mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨ham.trans hx.1, hx.2⟩
-    have hg : HasDerivWithinAt g (h x) (Set.Ioi x) x := by
-      -- On interior points, convexity identifies the one-sided derivative with the right derivative.
-      simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
-    -- Differentiate the affine shift `x ↦ K * x` and subtract it from the derivative of `g`.
-    simpa [h] using! hg.sub (hasDerivAt_const_mul K).hasDerivWithinAt
-  have hshift_nonneg : ∀ x ∈ Set.Ioo m b, 0 ≤ h x - K := by
-    intro x hx
-    have hx_int : x ∈ interior (effective_domain f) :=
-      mem_interior_effectiveDomain_of_mem_Ioo hdom ⟨ham.trans hx.1, hx.2⟩
-    have hle : h m ≤ h x :=
-      hconv.monotoneOn_rightDeriv hm_int hx_int hx.1.le
-    -- Monotonicity of the right derivative turns the shift derivative into a nonnegative function.
-    simpa [K] using sub_nonneg.mpr hle
-  have hh_sub_K :
-      MeasureTheory.IntegrableOn (fun x ↦ h x - K) (Set.Ioc m b) MeasureTheory.volume := by
-    -- Apply the one-sided FTC integrability criterion to the shifted right-half function.
-    exact intervalIntegral.integrableOn_deriv_right_of_nonneg
-      hcont_shift hderiv_shift hshift_nonneg
-  have hh_ioc :
-      MeasureTheory.IntegrableOn h (Set.Ioc m b) MeasureTheory.volume := by
-    have hconst :
-        MeasureTheory.IntegrableOn (fun _ : ℝ ↦ K) (Set.Ioc m b) MeasureTheory.volume :=
-      MeasureTheory.integrableOn_const measure_Ioc_lt_top.ne
-    have hshifted :
-        MeasureTheory.IntegrableOn
-          (fun x : ℝ ↦ (h x - K) + K) (Set.Ioc m b) MeasureTheory.volume :=
-      hh_sub_K.add hconst
-    have hrecover : (fun x : ℝ ↦ (h x - K) + K) = h := by
-      funext x
-      ring
-    -- Recover the right derivative itself by undoing the affine shift.
-    simpa [hrecover] using hshifted
-  -- Convert the right-half `IntegrableOn` statement into the requested interval-integrability form.
-  exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hmb.le).2 hh_ioc
-
-
-private lemma rightDeriv_intervalIntegrableOnIccOfLowerSemicontinuousConvex
-    (f : ℝ → EReal) (hne_bot : ∀ x, f x ≠ ⊥) (h_closed : LowerSemicontinuous f)
-    (h_convex : is_convex_function f) {a b : ℝ} (hab : a < b)
-    (hdom : Set.Icc a b ⊆ effective_domain f) :
-    IntervalIntegrable
-      (fun x ↦ derivWithin (fun y ↦ (f y).toReal) (Set.Ioi x) x)
-      MeasureTheory.volume a b := by
-  let m : ℝ := (a + b) / 2
-  have hleft :=
-    rightDeriv_intervalIntegrableOnLeftHalf f hne_bot h_closed h_convex hab hdom
-  have hright :=
-    rightDeriv_intervalIntegrableOnRightHalf f hne_bot h_closed h_convex hab hdom
-  -- Join the two half-interval integrability statements at the midpoint.
-  simpa [m] using IntervalIntegrable.trans (b := m) hleft hright
-
-
-private theorem is_strongly_convex_function_iff_convexOn_toReal_sub_half_sigma_norm_sq
-    (f : E → EReal) (σ : ℝ) (hσ : 0 < σ) (h_ne_bot : ∀ x, f x ≠ ⊥) :
-    is_strongly_convex_function f σ ↔
-      ConvexOn ℝ (effective_domain f)
-        (fun x ↦ (f x).toReal - (σ / 2) * ‖x‖ ^ (2 : ℕ)) := by
-  rw [is_strongly_convex_function_iff_strongConvexOn_toReal]
-  constructor
-  · rintro ⟨_, _, hf⟩
-    simpa using (strongConvexOn_iff_convex.mp hf)
-  · intro hf
-    refine ⟨hσ, h_ne_bot, ?_⟩
-    simpa using (strongConvexOn_iff_convex.mpr hf)
-
-private theorem strongConvexOn_toReal_of_is_strongly_convex_function
-    {f : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ) :
-    StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal) :=
-  (is_strongly_convex_function_iff_strongConvexOn_toReal.mp hf).2.2
-
-
-
-open Euclidean
-
--- Declarations for this item will be appended below by the statement pipeline.
-
-
-section
-
-variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-
-
-
-private def subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
-    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal)
-
-
-private theorem subgradient_quadratic_lower_bound.apply {f : E → EReal} {σ : ℝ}
-    (h : subgradient_quadratic_lower_bound f σ) (x : E) {g : Module.Dual ℝ E}
-    (hg : g ∈ ∂f(x)) (y : E) (hy : y ∈ effective_domain f) :
-    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-  h x g hg y hy
-
-
-@[simp] private theorem subgradient_quadratic_lower_bound_iff
-    {f : E → EReal} {σ : ℝ} :
-    subgradient_quadratic_lower_bound f σ ↔
-      ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
-        f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
-  rfl
-
-
-private def subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
-    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y)
-
-
-private theorem subdifferential_strong_monotonicity.apply {f : E → EReal} {σ : ℝ}
-    (h : subdifferential_strong_monotonicity f σ) (x y : E)
-    {gₓ gᵧ : Module.Dual ℝ E} (hgₓ : gₓ ∈ ∂f(x)) (hgᵧ : gᵧ ∈ ∂f(y)) :
-    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) :=
-  h x y gₓ hgₓ gᵧ hgᵧ
-
-
-@[simp] private theorem subdifferential_strong_monotonicity_iff
-    {f : E → EReal} {σ : ℝ} :
-    subdifferential_strong_monotonicity f σ ↔
-      ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
-        σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) := by
-  rfl
-
--- Proof sketch: use the canonical owner-level strong-convexity statement
--- `StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal)` for clause (i). For
--- `(i) → (iii)`, apply the strong-convexity support inequality at `x` and `y` and add the two
--- resulting estimates. For `(iii) → (ii)`, restrict `f` to segments from `x` toward relative-
--- interior perturbations of `y`, use the one-dimensional subgradient selection formula from
--- Lemma 5.22 together with the line-segment principle from Lemma 5.23, and integrate the strong
--- monotonicity estimate. For `(ii) → (i)`, apply (ii) at interior convex-combination points along
--- perturbed segments and pass to the endpoint limit using lower semicontinuity of `f`.
-
-private lemma subgradientQuadraticLowerBound_of_strongConvexOn
+/-- Strong convexity of the real-valued restriction to the effective domain gives Euclidean
+quadratic lower support when the modulus is positive and the function never takes the value ⊥. -/
+public lemma quadraticLowerBound_of_strongConvexOn
     {f : E → EReal} {σ : ℝ} (hσ : 0 < σ) (h_ne_bot : ∀ z, f z ≠ ⊥)
     (hstrong : StrongConvexOn (effective_domain f) σ (fun z ↦ (f z).toReal)) :
-    subgradient_quadratic_lower_bound f σ := by
+    quadraticLowerBound f σ := by
   intro x g hg y hy
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hg).1
-  by_cases hxy : x = y
-  · -- When the two points coincide, the quadratic term vanishes and the claim is tautological.
-    subst y
-    rw [ge_iff_le]
-    have hfx :
-        f x = (((f x).toReal : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-    rw [hfx]
-    simp
-  · -- Route correction: prove the lower support estimate directly from `StrongConvexOn` by
-    -- comparing the subgradient slope at `x` with the strong-convex Jensen inequality on short
-    -- segments from `x` to `y`, then force the endpoint coefficient by a small-parameter
-    -- contradiction.
-    let fx : ℝ := (f x).toReal
-    let fy : ℝ := (f y).toReal
-    let q : ℝ := (σ / 2) * ‖x - y‖ ^ (2 : ℕ)
-    have hq_pos : 0 < q := by
-      dsimp [q]
-      have hnorm_pos : 0 < ‖x - y‖ := by
-        refine norm_pos_iff.mpr ?_
-        exact sub_ne_zero.mpr hxy
-      positivity
-    have hfx :
-        f x = ((fx : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-    have hfy :
-        f y = ((fy : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-    have hsub_base :
-        g (y - x) ≤ fy - fx :=
-      subgradient_eval_le_toReal_sub f x y (fun z _ ↦ h_ne_bot z) hx hy hg
-    have hquad_real :
-        g (y - x) + q ≤ fy - fx := by
-      by_contra hfail
-      have hfail' : fy - fx < g (y - x) + q := by
-        linarith
-      let δ : ℝ := g (y - x) + q - (fy - fx)
-      have hδ_pos : 0 < δ := by
-        dsimp [δ]
-        linarith
-      let t : ℝ := min (1 / 2 : ℝ) (δ / (2 * q))
-      have ht_pos : 0 < t := by
-        dsimp [t]
-        refine lt_min ?_ ?_
-        · norm_num
-        · positivity
-      have ht_nonneg : 0 ≤ t := ht_pos.le
-      have ht_le_half : t ≤ (1 / 2 : ℝ) := by
-        dsimp [t]
-        exact min_le_left _ _
-      have ht_lt_one : t < 1 := by
-        linarith
-      have h_one_sub_nonneg : 0 ≤ 1 - t := by
-        linarith
-      let z : E := (1 - t) • x + t • y
-      have hz_mem : z ∈ effective_domain f := by
-        refine hstrong.1 hx hy h_one_sub_nonneg ht_nonneg ?_
-        linarith
-      have hz_sub : z - x = t • (y - x) := by
-        dsimp [z]
-        calc
-          ((1 - t) • x + t • y) - x
-              = ((1 - t) • x + t • y) + (-1 : ℝ) • x := by
-                  simp [sub_eq_add_neg]
-          _ = t • (y - x) := by
-                  simp [sub_eq_add_neg, smul_add, add_smul, add_left_comm, add_comm]
-      have hsub_z :
-          t * g (y - x) ≤ (f z).toReal - fx := by
-        have hsub :=
-          subgradient_eval_le_toReal_sub f x z (fun z' _ ↦ h_ne_bot z') hx hz_mem hg
-        rw [hz_sub, map_smul, smul_eq_mul] at hsub
-        simpa [fx] using hsub
-      have hstrong_z :
-          (f z).toReal ≤
-            (1 - t) * fx + t * fy - (1 - t) * t * q := by
-        dsimp [z, fx, fy, q]
-        simpa [mul_assoc, mul_left_comm, mul_comm] using
-          hstrong.2 hx hy h_one_sub_nonneg ht_nonneg (by linarith)
-      have hscaled :
-          t * g (y - x) ≤ t * (fy - fx) - t * (1 - t) * q := by
-        linarith
-      have hbound :
-          g (y - x) ≤ fy - fx - (1 - t) * q := by
-        nlinarith
-      have hδ_le_tq : δ ≤ t * q := by
-        dsimp [δ]
-        linarith
-      have ht_le_ratio : t ≤ δ / (2 * q) := by
-        dsimp [t]
-        exact min_le_right _ _
-      have htq_le_halfδ : t * q ≤ δ / 2 := by
-        have hmul : t * q ≤ (δ / (2 * q)) * q :=
-          mul_le_mul_of_nonneg_right ht_le_ratio hq_pos.le
-        calc
-          t * q ≤ (δ / (2 * q)) * q := hmul
-          _ = δ / 2 := by
-            field_simp [hq_pos.ne']
-      linarith
-    -- Convert the real inequality back to the original `EReal` lower support statement.
-    rw [ge_iff_le, hfx, hfy]
-    have hsum_real : fx + (g (y - x) + q) ≤ fy := by
-      linarith
-    have hsum_ereal :
-        (((fx + (g (y - x) + q) : ℝ) : EReal)) ≤ ((fy : ℝ) : EReal) :=
-      EReal.coe_le_coe hsum_real
-    simpa [fx, fy, q, norm_sub_rev, EReal.coe_add, add_assoc] using hsum_ereal
-
-
-private lemma subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound
-    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hquad : subgradient_quadratic_lower_bound f σ) :
-    subdifferential_strong_monotonicity f σ := by
-  intro x y gₓ hgₓ gᵧ hgᵧ
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hgₓ).1
-  have hy : y ∈ effective_domain f := (mem_subdifferential.mp hgᵧ).1
-  have hxy :
-      f y ≥
-        f x + ((gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad.apply x hgₓ y hy
-  have hyx :
-      f x ≥
-        f y + ((gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad.apply y hgᵧ x hx
-  have hfx :
-      f x = ((((f x).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-  have hfy :
-      f y = ((((f y).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-  have hxy_real :
-      gₓ (y - x) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hxy
-    have hxy_real' :
-        (f x).toReal + (gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
-      exact_mod_cast hxy
-    have hxy_real'' :
-        gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-      linarith
-    simpa [norm_sub_rev] using hxy_real''
-  have hyx_real :
-      gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hyx
-    have hyx_real' :
-        (f y).toReal + (gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
-      exact_mod_cast hyx
-    linarith
-  -- Rewrite the two support estimates so the common quadratic term can be added.
-  have hxy_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal + gₓ (x - y) := by
-    have hgₓ_neg : gₓ (y - x) = -gₓ (x - y) := by
-      rw [show y - x = -(x - y) by abel, map_neg]
-    rw [hgₓ_neg] at hxy_real
-    linarith
-  have hyx_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal - gᵧ (x - y) := by
-    linarith
-  -- The function-value differences cancel after adding the two directional estimates.
-  have hpairing :
-      σ * ‖x - y‖ ^ (2 : ℕ) ≤ gₓ (x - y) - gᵧ (x - y) := by
-    linarith
-  simpa [sub_eq_add_neg] using hpairing
-
-
-private lemma lineMap_mem_effectiveDomain
-    {f : E → EReal} (hf_convex : is_convex_function f) {x y : E}
-    (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f) :
-    Set.Icc (0 : ℝ) 1 ⊆ effective_domain (fun t : ℝ ↦ f (AffineMap.lineMap x y t)) := by
-  intro t ht
-  -- The effective domain is convex for a convex function, so every line point stays finite.
-  have hdom_convex := effective_domain_convex_of_is_convex_function hf_convex
-  have hline_mem :
-      AffineMap.lineMap x y t ∈ effective_domain f :=
-    by
-      simpa [AffineMap.lineMap_apply_module, add_comm, add_left_comm, add_assoc] using
-        hdom_convex hx hy (sub_nonneg.mpr ht.2) ht.1 (by linarith)
-  simpa [effective_domain] using hline_mem
-
-
-private lemma lineSlope_mem_euclideanSubdifferential_of_mem_subdifferential
-    {f : E → EReal} {x y : E} {t : ℝ} {g : Module.Dual ℝ E}
-    (hg : g ∈ ∂f(AffineMap.lineMap x y t)) :
-    g (y - x) ∈ euclideanSubdifferential (fun τ : ℝ ↦ f (AffineMap.lineMap x y τ)) t := by
-  rw [real_slope_mem_euclideanSubdifferential_iff]
-  have hz : AffineMap.lineMap x y t ∈ effective_domain f := (mem_subdifferential.mp hg).1
-  refine ⟨by simpa [effective_domain] using hz, ?_⟩
-  intro s
-  have hsub := (mem_subdifferential.mp hg).2 (AffineMap.lineMap x y s)
-  have hline_sub :
-      AffineMap.lineMap x y s - AffineMap.lineMap x y t = (s - t) • (y - x) := by
-    -- Normalize the line-map difference to a scalar multiple of the segment direction.
-    have hs :
-        AffineMap.lineMap x y s - x = s • (y - x) := by
-      simpa using AffineMap.lineMap_vsub_left x y s
-    have ht :
-        AffineMap.lineMap x y t - x = t • (y - x) := by
-      simpa using AffineMap.lineMap_vsub_left x y t
-    calc
-      AffineMap.lineMap x y s - AffineMap.lineMap x y t
-          = (AffineMap.lineMap x y s - x) - (AffineMap.lineMap x y t - x) := by
-              abel
-      _ = s • (y - x) - t • (y - x) := by rw [hs, ht]
-      _ = (s - t) • (y - x) := by rw [sub_smul]
-  have heval :
-      g (AffineMap.lineMap x y s - AffineMap.lineMap x y t) = g (y - x) * (s - t) := by
-    rw [hline_sub, map_smul, smul_eq_mul, mul_comm]
-  have hevalE :
-      ((g (AffineMap.lineMap x y s - AffineMap.lineMap x y t) : ℝ) : EReal) =
-        ((g (y - x) * (s - t) : ℝ) : EReal) := by
-    exact congrArg (fun r : ℝ ↦ (r : EReal)) heval
-  rw [hevalE] at hsub
-  simpa [mul_comm, add_comm, add_left_comm, add_assoc] using hsub
-
-
-private lemma lineSlopeGap_of_subdifferentialStrongMonotonicity
-    {f : E → EReal} {σ : ℝ} (hmono : subdifferential_strong_monotonicity f σ)
-    {x y : E} {t : ℝ} (ht : 0 < t) {g₀ gₜ : Module.Dual ℝ E}
-    (hg₀ : g₀ ∈ ∂f(x)) (hgₜ : gₜ ∈ ∂f(AffineMap.lineMap x y t)) :
-    σ * t * ‖y - x‖ ^ (2 : ℕ) ≤ gₜ (y - x) - g₀ (y - x) := by
-  have hmono' :=
-    hmono.apply (AffineMap.lineMap x y t) x hgₜ hg₀
-  have hline_sub :
-      AffineMap.lineMap x y t - x = t • (y - x) := by
-    -- Rewrite the segment displacement from `x` as the obvious scalar multiple of `y - x`.
-    simpa using AffineMap.lineMap_vsub_left x y t
-  rw [hline_sub, map_smul, smul_eq_mul, LinearMap.sub_apply, norm_smul, Real.norm_eq_abs,
-    abs_of_pos ht] at hmono'
-  have hmono'' :
-      σ * (t * ‖y - x‖) ^ (2 : ℕ) ≤ t * (gₜ (y - x) - g₀ (y - x)) := by
-    simpa [pow_two, sub_eq_add_neg, mul_add, add_comm, add_left_comm, add_assoc, mul_assoc,
-      mul_left_comm, mul_comm] using hmono'
-  nlinarith
-
-
-private lemma lineRestriction_endpointLowerBound_of_rightDerivLowerBound
-    {φ : ℝ → EReal} {A B : ℝ}
-    (h_ne_bot : ∀ z, φ z ≠ ⊥) (h_closed : LowerSemicontinuous φ)
-    (h_convex : is_convex_function φ)
-    (hdom : Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ)
-    (hderiv_lower :
-      ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-        A + B * t ≤ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t) :
-    A + B / 2 ≤ (φ 1).toReal - (φ 0).toReal := by
-  let g : ℝ → ℝ := fun t ↦ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t
-  have hconv_toReal : ConvexOn ℝ (effective_domain φ) (fun t ↦ (φ t).toReal) :=
-    convexOn_toReal_of_is_convex_function h_convex (fun z _ ↦ h_ne_bot z)
-  have hint_g :
-      IntervalIntegrable g MeasureTheory.volume 0 1 := by
-    -- Reuse the one-dimensional convex-analysis integrability package for the right derivative.
-    simpa [g] using
-      rightDeriv_intervalIntegrableOnIccOfLowerSemicontinuousConvex
-        φ h_ne_bot h_closed h_convex (by norm_num) hdom
-  have hint_affine :
-      IntervalIntegrable (fun t : ℝ ↦ A + B * t) MeasureTheory.volume 0 1 := by
-    -- The affine lower-bound model is continuous, hence interval integrable on `[0, 1]`.
-    exact (continuous_const.add (continuous_const.mul continuous_id)).intervalIntegrable 0 1
-  have hmono :
-      ∫ t in 0..1, (A + B * t) ≤ ∫ t in 0..1, g t := by
-    -- Integrate the pointwise derivative lower bound over the interval.
-    refine intervalIntegral.integral_mono_on_of_le_Ioo (a := (0 : ℝ)) (b := 1) zero_le_one
-      hint_affine hint_g ?_
-    intro t ht
-    simpa [g] using hderiv_lower t ht
-  have hcont :
-      ContinuousOn (fun t ↦ (φ t).toReal) (Set.Icc (0 : ℝ) 1) := by
-    -- Closed convex one-dimensional restrictions are continuous on every finite interval inside
-    -- the effective domain.
-    exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
-        h_closed h_convex (fun z _ ↦ h_ne_bot z)).mono hdom
-  have hhasDeriv :
-      ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-        HasDerivWithinAt (fun s ↦ (φ s).toReal) (g t) (Set.Ioi t) t := by
-    intro t ht
-    have ht_int : t ∈ interior (effective_domain φ) :=
-      mem_interior_effectiveDomain_of_mem_Ioo hdom ht
-    -- Interior convex points identify the one-sided derivative with the canonical right
-    -- derivative.
-    simpa [g] using hconv_toReal.hasDerivWithinAt_rightDeriv_of_mem_interior ht_int
-  have hftc :
-      ∫ t in 0..1, g t = (φ 1).toReal - (φ 0).toReal := by
-    -- Apply the one-sided fundamental theorem of calculus to the right derivative.
-    simpa [g] using
-      intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
-        (show (0 : ℝ) ≤ 1 by norm_num) hcont hhasDeriv hint_g
-  have haffine_eval :
-      ∫ t in 0..1, (A + B * t) = A + B / 2 := by
-    let F : ℝ → ℝ := fun t ↦ A * t + (B / 2) * t ^ (2 : ℕ)
-    have hFcont : ContinuousOn F (Set.Icc (0 : ℝ) 1) := by
-      exact ((continuous_const.mul continuous_id).add
-        (continuous_const.mul (continuous_id.pow 2))).continuousOn
-    have hFderiv :
-        ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-          HasDerivWithinAt F (A + B * t) (Set.Ioi t) t := by
-      intro t _ht
-      have hpoly :
-          HasDerivAt F (A + t * (2 * (B / 2))) t := by
-        -- Differentiate the affine-quadratic antiderivative explicitly.
-        dsimp [F]
-        simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using!
-          ((hasDerivAt_id t).const_mul A).add
-            (((hasDerivAt_id t).pow 2).const_mul (B / 2))
-      have hderiv_eq : A + t * (2 * (B / 2)) = A + B * t := by
-        ring
-      exact hderiv_eq ▸ hpoly.hasDerivWithinAt
-    have hftc_affine :
-        ∫ t in 0..1, (A + B * t) = F 1 - F 0 := by
-      exact
-        intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
-          (show (0 : ℝ) ≤ 1 by norm_num) hFcont hFderiv hint_affine
-    calc
-      ∫ t in 0..1, (A + B * t) = F 1 - F 0 := hftc_affine
-      _ = A + B / 2 := by
-        dsimp [F]
-        ring
-  -- Compare the integrated affine lower bound with the exact endpoint difference.
-  calc
-    A + B / 2 = ∫ t in 0..1, (A + B * t) := haffine_eval.symm
-    _ ≤ ∫ t in 0..1, g t := hmono
-    _ = (φ 1).toReal - (φ 0).toReal := hftc
-
-
-private lemma intrinsicInterior_effectiveDomain_nonempty_of_proper_convex
-    [FiniteDimensional ℝ E] {f : E → EReal} (hf_proper : IsProperExtendedRealFunction f)
-    (hf_convex : is_convex_function f) :
-    (intrinsicInterior ℝ (effective_domain f)).Nonempty := by
-  -- Finite-dimensional convex sets with a nonempty effective domain have nonempty relative
-  -- interior.
-  exact
-    Set.Nonempty.intrinsicInterior
-      (effective_domain_convex_of_is_convex_function hf_convex)
-      hf_proper.effective_domain_nonempty
-
-
-private lemma convexCombo_mem_intrinsicInterior_effectiveDomain
-    [FiniteDimensional ℝ E] {f : E → EReal} (hf_convex : is_convex_function f)
-    {x z : E} (hx : x ∈ effective_domain f)
-    (hz : z ∈ intrinsicInterior ℝ (effective_domain f)) {α : ℝ}
-    (hα : α ∈ Set.Ioc (0 : ℝ) 1) :
-    (1 - α) • x + α • z ∈ intrinsicInterior ℝ (effective_domain f) := by
-  -- Apply the relative-interior line-segment principle with the interior point as the first
-  -- endpoint and the effective-domain point as the closure endpoint.
-  have hconv := effective_domain_convex_of_is_convex_function hf_convex
-  have hx_closure : x ∈ closure (effective_domain f) := subset_closure hx
-  have hmem :
-      α • z + (1 - α) • x ∈ intrinsicInterior ℝ (effective_domain f) :=
-    hconv.combo_intrinsicInterior_closure_mem_intrinsicInterior
-      hz hx_closure hα.1 hα.2
-  simpa [add_comm, add_left_comm, add_assoc] using hmem
-
-end
-
-section Euclidean
-
-variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
--- The strong-convexity and Euclidean subdifferential owners are imported above; the dual-pairing
--- predicates remain private companion bridge forms.
-
-
-private def euclidean_subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x : E, ∀ g ∈ euclideanSubdifferential f x, ∀ y ∈ effective_domain f,
-    f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal)
-
-
-private theorem euclidean_subgradient_quadratic_lower_bound_iff
-    {f : E → EReal} {σ : ℝ} :
-    euclidean_subgradient_quadratic_lower_bound f σ ↔
-      ∀ x : E, ∀ g ∈ euclideanSubdifferential f x, ∀ y ∈ effective_domain f,
-        f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
-  -- This clause is definitionally the displayed Euclidean quadratic support inequality.
-  rfl
-
-
-private lemma existsEuclideanSubgradient_of_memSubdifferential
-    [FiniteDimensional ℝ E] {f : E → EReal} {x : E} {g : Module.Dual ℝ E}
-    (hg : g ∈ ∂f(x)) :
-    ∃ w ∈ euclideanSubdifferential f x, ∀ u : E, g u = inner ℝ w u := by
-  -- Choose the Riesz vector representing the owner dual witness in the continuous-dual model.
-  let gcont : StrongDual ℝ E := LinearMap.toContinuousLinearMap g
-  rcases (InnerProductSpace.toDual ℝ E).surjective gcont with
-    ⟨w, hw⟩
-  refine ⟨w, ?_, ?_⟩
-  · -- Rewrite Euclidean membership to the owner subdifferential and recover the original witness.
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
-    have hw_dual : (((InnerProductSpace.toDualMap ℝ E w : StrongDual ℝ E) : Module.Dual ℝ E)) = g := by
-      ext u
-      have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
-      simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using! hu
-    simpa [hw_dual] using hg
-  · -- The chosen Riesz vector reproduces the same pairing as the owner functional at each test
-    -- vector.
-    intro u
-    have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
-    simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply,
-      InnerProductSpace.toDualMap_apply_apply] using! hu.symm
-
-
-private lemma leRightDeriv_of_memEuclideanSubdifferentialOnIoo
-    {φ : ℝ → EReal} {a b t s : ℝ} (h_convex : is_convex_function φ)
-    (h_ne_bot : ∀ z, φ z ≠ ⊥) (hdom : Set.Icc a b ⊆ effective_domain φ)
-    (ht : t ∈ Set.Ioo a b) (hs : s ∈ euclideanSubdifferential φ t) :
-    s ≤ derivWithin (fun x ↦ (φ x).toReal) (Set.Ioi t) t := by
-  let g : ℝ → ℝ := fun x ↦ (φ x).toReal
-  have hconv : ConvexOn ℝ (effective_domain φ) g :=
-    convexOn_toReal_of_is_convex_function h_convex (fun z _ ↦ h_ne_bot z)
-  have ht_int : t ∈ interior (effective_domain φ) :=
-    mem_interior_effectiveDomain_of_mem_Ioo hdom ht
-  have ht_dom : t ∈ effective_domain φ := interior_subset ht_int
-  have hs_support :
-      ∀ y : ℝ, φ y ≥ φ t + ((s * (y - t) : ℝ) : EReal) :=
-    (real_slope_mem_euclideanSubdifferential_iff.mp hs).2
-  -- The right derivative is the infimum of the secant slopes to points on the right.
-  rw [hconv.rightDeriv_eq_sInf_slope_of_mem_interior ht_int]
-  have hnonempty :
-      (slope g t '' {y | y ∈ effective_domain φ ∧ t < y}).Nonempty := by
-    refine ⟨slope g t b, ?_⟩
-    refine ⟨b, ?_, rfl⟩
-    exact ⟨hdom ⟨ht.1.le.trans ht.2.le, le_rfl⟩, ht.2⟩
-  refine le_csInf hnonempty ?_
-  rintro _ ⟨y, ⟨hy_dom, hty⟩, rfl⟩
-  have hy_val : φ y = (((φ y).toReal : ℝ) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy_dom) (h_ne_bot y)).symm
-  have ht_val : φ t = (((φ t).toReal : ℝ) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt ht_dom) (h_ne_bot t)).symm
-  have hsupportE :
-      ((((φ t).toReal + s * (y - t) : ℝ) : EReal)) ≤ (((φ y).toReal : ℝ) : EReal) := by
-    -- Rewrite the subgradient support inequality at `y` into the finite real-valued restriction.
-    have hsupport := hs_support y
-    rw [ge_iff_le, hy_val, ht_val] at hsupport
-    simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hsupport
-  have hsupport :
-      g t + s * (y - t) ≤ g y := by
-    exact_mod_cast hsupportE
-  have hslope_eq : g y - g t = slope g t y * (y - t) := by
-    have hslope_eq' : (y - t) * slope g t y = g y - g t := by
-      simpa [smul_eq_mul] using (sub_smul_slope g t y)
-    calc
-      g y - g t = (y - t) * slope g t y := hslope_eq'.symm
-      _ = slope g t y * (y - t) := by ring
-  have hmul : s * (y - t) ≤ slope g t y * (y - t) := by
-    linarith
-  have hty_pos : 0 < y - t := sub_pos.mpr hty
-  nlinarith
-
-
-private lemma euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
-    {f : E → EReal} {σ : ℝ} (hσ : 0 < σ) (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hstrong : StrongConvexOn (effective_domain f) σ (fun z ↦ (f z).toReal)) :
-    euclidean_subgradient_quadratic_lower_bound f σ := by
-  intro x g hg y hy
-  -- Convert the Euclidean witness to the owner subgradient used by the already-proved owner-level
-  -- quadratic support estimate.
+  -- Apply the algebraic-dual support estimate to the Riesz functional of the subgradient.
   have hg_owner : (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
     rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
     exact hg
@@ -768,172 +46,21 @@ private lemma euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
       hσ h_ne_bot hstrong x
       (g := ((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E))
       hg_owner y hy
-  -- Rewrite the owner pairing as the Euclidean inner product supplied by the Riesz map.
+  -- The Riesz functional evaluates as an inner product.
   simpa [InnerProductSpace.toDualMap_apply_apply] using howner
 
+namespace Proof
 
-private lemma euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
-    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hquad : euclidean_subgradient_quadratic_lower_bound f σ) :
-    euclidean_subdifferential_strong_monotonicity f σ := by
-  intro x y gₓ hgₓ gᵧ hgᵧ
-  -- Recover the owner-domain memberships of the two base points from the Euclidean witnesses.
-  have hgₓ_owner :
-      (((InnerProductSpace.toDualMap ℝ E gₓ : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hgₓ
-    exact hgₓ
-  have hgᵧ_owner :
-      (((InnerProductSpace.toDualMap ℝ E gᵧ : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(y) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hgᵧ
-    exact hgᵧ
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hgₓ_owner).1
-  have hy : y ∈ effective_domain f := (mem_subdifferential.mp hgᵧ_owner).1
-  have hxy :
-      f y ≥
-        f x + ((inner ℝ gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad x gₓ hgₓ y hy
-  have hyx :
-      f x ≥
-        f y + ((inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) : EReal) : EReal) :=
-    hquad y gᵧ hgᵧ x hx
-  have hfx :
-      f x = ((((f x).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-  have hfy :
-      f y = ((((f y).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-  have hxy_real :
-      inner ℝ gₓ (y - x) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hxy
-    have hxy_real' :
-        (f x).toReal + (inner ℝ gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
-      exact_mod_cast hxy
-    have hxy_real'' :
-        inner ℝ gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-      linarith
-    simpa [norm_sub_rev] using hxy_real''
-  have hyx_real :
-      inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hyx
-    have hyx_realE :
-        (((f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) : ℝ) : EReal) ≤
-          (((f x).toReal : ℝ) : EReal) := by
-      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using! hyx
-    have hyx_real' :
-        (f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
-      exact_mod_cast hyx_realE
-    linarith
-  -- Rewrite the directional pairing so both inequalities use the same vector `x - y`.
-  have hxy_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤
-        (f y).toReal - (f x).toReal + inner ℝ gₓ (x - y) := by
-    have hgₓ_neg : inner ℝ gₓ (y - x) = -inner ℝ gₓ (x - y) := by
-      rw [show y - x = -(x - y) by abel, inner_neg_right]
-    rw [hgₓ_neg] at hxy_real
-    linarith
-  have hyx_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤
-        (f x).toReal - (f y).toReal - inner ℝ gᵧ (x - y) := by
-    linarith
-  -- After the function-value terms cancel, the remaining inequality is exactly strong
-  -- monotonicity of the Euclidean subdifferential.
-  have hpairing :
-      σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ gₓ (x - y) - inner ℝ gᵧ (x - y) := by
-    linarith
-  have hpairing' :
-      σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y) := by
-    rw [inner_sub_left]
-    linarith
-  exact hpairing'
-
-
-private lemma quadraticShiftCorrection_eq
-    {x y : E} {σ : ℝ} :
-    inner ℝ (σ • x) (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) =
-      (σ / 2) * ‖y‖ ^ (2 : ℕ) - (σ / 2) * ‖x‖ ^ (2 : ℕ) := by
-  -- Expand the norm square of `y - x` and collect the resulting inner-product terms.
-  rw [real_inner_smul_left, inner_sub_right, real_inner_self_eq_norm_sq]
-  have hnorm : ‖y - x‖ ^ (2 : ℕ) = ‖y‖ ^ (2 : ℕ) - 2 * inner ℝ y x + ‖x‖ ^ (2 : ℕ) := by
-    simpa using (norm_sub_sq_real y x)
-  rw [hnorm, real_inner_comm x y]
-  ring
-
-
-private lemma quadraticShiftSupport_of_euclideanSubgradientQuadraticLowerBound
-    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hquad : euclidean_subgradient_quadratic_lower_bound f σ)
-    {x y u : E} (hu : u ∈ euclideanSubdifferential f x) (hy : y ∈ effective_domain f) :
-    f y - ((((σ / 2) * ‖y‖ ^ (2 : ℕ) : ℝ) : EReal)) ≥
-      f x - ((((σ / 2) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal)) +
-        ((inner ℝ (u - σ • x) (y - x) : ℝ) : EReal) := by
-  have hu_owner :
-      (((InnerProductSpace.toDualMap ℝ E u : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hu
-    exact hu
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hu_owner).1
-  have hxy :
-      f y ≥
-        f x + ((inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad x u hu y hy
-  let fx : ℝ := (f x).toReal
-  let fy : ℝ := (f y).toReal
-  let qx : ℝ := (σ / 2) * ‖x‖ ^ (2 : ℕ)
-  let qy : ℝ := (σ / 2) * ‖y‖ ^ (2 : ℕ)
-  have hfx :
-      f x = ((fx : ℝ) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-  have hfy :
-      f y = ((fy : ℝ) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-  have hquad_real :
-      inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ fy - fx := by
-    rw [ge_iff_le, hfx, hfy] at hxy
-    have hrealE :
-        (((fx + (inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) ≤
-          ((fy : ℝ) : EReal) := by
-      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hxy
-    have hreal :
-        fx + (inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ fy := by
-      exact_mod_cast hrealE
-    linarith
-  have hshift_real :
-      fx - qx + inner ℝ (u - σ • x) (y - x) ≤ fy - qy := by
-    have hrewrite :
-        inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) =
-          inner ℝ (u - σ • x) (y - x) + (qy - qx) := by
-      calc
-        inner ℝ u (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)
-            = inner ℝ u (y - x) - inner ℝ (σ • x) (y - x) +
-                (inner ℝ (σ • x) (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) := by
-                  ring
-        _ = inner ℝ (u - σ • x) (y - x) + (qy - qx) := by
-          rw [inner_sub_left, quadraticShiftCorrection_eq (x := x) (y := y) (σ := σ)]
-    rw [hrewrite] at hquad_real
-    linarith
-  have hx_shift :
-      f x - ((qx : ℝ) : EReal) = (((fx - qx : ℝ)) : EReal) := by
-    rw [hfx]
-    simp [EReal.coe_sub]
-  have hy_shift :
-      f y - ((qy : ℝ) : EReal) = (((fy - qy : ℝ)) : EReal) := by
-    rw [hfy]
-    simp [EReal.coe_sub]
-  rw [ge_iff_le, hx_shift, hy_shift]
-  have hshift_ereal :
-      (((fx - qx + inner ℝ (u - σ • x) (y - x) : ℝ)) : EReal) ≤
-        (((fy - qy : ℝ)) : EReal) :=
-    EReal.coe_le_coe hshift_real
-  simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hshift_ereal
-
-
-private lemma ambientSlopeLowerBound_of_euclideanStrongMonotonicity
+/-- Euclidean strong monotonicity bounds the directional evaluation of an algebraic subgradient
+at an interior line point in terms of the Euclidean subgradient at the base point. -/
+private lemma ambientSlopeLowerBound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hmono : euclidean_subdifferential_strong_monotonicity f σ)
     {x y : E} {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1)
     {g : E} (hg : g ∈ euclideanSubdifferential f x)
     {ξ : Module.Dual ℝ E} (hξ : ξ ∈ ∂f(AffineMap.lineMap x y t)) :
     inner ℝ g (y - x) + σ * t * ‖y - x‖ ^ (2 : ℕ) ≤ ξ (y - x) := by
-  rcases existsEuclideanSubgradient_of_memSubdifferential hξ with ⟨w, hw, hw_eval⟩
+  rcases exists_subgradient_of_mem_dual hξ with ⟨w, hw, hw_eval⟩
   have hmono' :
       σ * ‖AffineMap.lineMap x y t - x‖ ^ (2 : ℕ) ≤
         inner ℝ (w - g) (AffineMap.lineMap x y t - x) :=
@@ -958,8 +85,9 @@ private lemma ambientSlopeLowerBound_of_euclideanStrongMonotonicity
   rw [hξ_eval]
   linarith
 
-
-private lemma lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicity
+/-- Euclidean strong monotonicity gives an affine lower bound on the right derivative along
+a segment from a subgradient base point to a relative-interior point of the effective domain. -/
+private lemma lineRightDerivLowerBound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f) (hf_convex : is_convex_function f)
     (hmono : euclidean_subdifferential_strong_monotonicity f σ)
@@ -993,35 +121,19 @@ private lemma lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicit
       hf_convex hx_t_ri with ⟨ξ, hξ⟩
   have hslope :
       ξ (y - x) ∈ euclideanSubdifferential φ t :=
-    lineSlope_mem_euclideanSubdifferential_of_mem_subdifferential hξ
+    lineSlope_mem_subdifferential hξ
   have hslope_le :
       ξ (y - x) ≤ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t :=
-    leRightDeriv_of_memEuclideanSubdifferentialOnIoo
+    slope_le_rightDeriv
       hφ_convex (fun z ↦ hf_proper.ne_bot (AffineMap.lineMap x y z)) hφ_dom ht hslope
   have hambient :
       inner ℝ g (y - x) + σ * t * ‖y - x‖ ^ (2 : ℕ) ≤ ξ (y - x) :=
-    ambientSlopeLowerBound_of_euclideanStrongMonotonicity hmono ht hg hξ
+    ambientSlopeLowerBound hmono ht hg hξ
   simpa [φ] using le_trans hambient hslope_le
 
-
-private lemma leftEndpoint_le_of_forall_mem_Ioc_of_continuousOn
-    {L R : ℝ → ℝ}
-    (hL : ContinuousOn L (Set.Icc (0 : ℝ) 1))
-    (hR : ContinuousOn R (Set.Icc (0 : ℝ) 1))
-    (hle : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α) :
-    L 0 ≤ R 0 := by
-  -- The order relation is closed, so continuity lets the interior inequality pass to `α = 0`.
-  have hzero : (0 : ℝ) ∈ closure (Set.Ioc (0 : ℝ) 1) := by
-    rw [closure_Ioc (show (0 : ℝ) ≠ 1 by norm_num)]
-    simp
-  exact
-    ContinuousWithinAt.closure_le hzero
-      ((hL 0 (by simp)).mono Set.Ioc_subset_Icc_self)
-      ((hR 0 (by simp)).mono Set.Ioc_subset_Icc_self)
-      hle
-
-
-private lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
+/-- For a proper lower semicontinuous convex function, Euclidean strong monotonicity yields
+quadratic lower support at every relative-interior target in the effective domain. -/
+private lemma quadraticLowerBound_at_intrinsicInterior
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
@@ -1047,7 +159,7 @@ private lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
       Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ :=
     lineMap_mem_effectiveDomain hf_convex hx hy_dom
   have hderiv_lower :=
-    lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicity
+    lineRightDerivLowerBound
       hf_proper hf_convex hmono hg hy
   have hendpoint :
       inner ℝ g (y - x) + (σ * ‖y - x‖ ^ (2 : ℕ)) / 2 ≤
@@ -1077,109 +189,16 @@ private lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
           (inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) ≤
         ((((f y).toReal : ℝ)) : EReal) :=
     EReal.coe_le_coe hsupport_real
-  -- Convert the finite real inequality back to the source `EReal` statement.
+  -- Convert the finite real inequality to an extended-real inequality.
   rw [ge_iff_le, hfx, hfy]
   simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hsupport_ereal
 
-private lemma euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
-    [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
-    (hf_proper : IsProperExtendedRealFunction f)
-    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
-    (hmono : euclidean_subdifferential_strong_monotonicity f σ) :
-    euclidean_subgradient_quadratic_lower_bound f σ := by
-  intro x g hg y hy
-  -- Route correction: stay on the Euclidean surface and prove the boundary case by perturbing `y`
-  -- toward one relative-interior point, then close the resulting scalar inequality at `α = 0`.
-  have hx_owner :
-      (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
-    exact hg
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hx_owner).1
-  rcases intrinsicInterior_effectiveDomain_nonempty_of_proper_convex hf_proper hf_convex with
-    ⟨z, hz⟩
-  let yα : ℝ → E := AffineMap.lineMap y z
-  let L : ℝ → ℝ := fun α ↦
-    (f x).toReal +
-      (inner ℝ g (yα α - x) + (σ / 2) * ‖yα α - x‖ ^ (2 : ℕ))
-  let R : ℝ → ℝ := fun α ↦ (f (yα α)).toReal
-  have hyα_cont : Continuous yα := by
-    simpa [yα] using AffineMap.lineMap_continuous (p := y) (q := z)
-  have hL_cont : ContinuousOn L (Set.Icc (0 : ℝ) 1) := by
-    -- The affine/quadratic right-hand side is continuous in the perturbation parameter `α`.
-    have hyα_sub_cont : Continuous (fun α : ℝ ↦ yα α - x) := hyα_cont.sub continuous_const
-    have hinner_cont : Continuous (fun α : ℝ ↦ inner ℝ g (yα α - x)) := by
-      simpa using Continuous.inner continuous_const hyα_sub_cont
-    have hnormsq_cont : Continuous (fun α : ℝ ↦ ‖yα α - x‖ ^ (2 : ℕ)) :=
-      hyα_sub_cont.norm.pow 2
-    have hcont : Continuous L := by
-      dsimp [L]
-      exact continuous_const.add (hinner_cont.add (continuous_const.mul hnormsq_cont))
-    exact hcont.continuousOn
-  have hR_cont : ContinuousOn R (Set.Icc (0 : ℝ) 1) := by
-    -- The scalar line restriction of a closed convex function is continuous on the whole segment.
-    let φ : ℝ → EReal := fun α ↦ f (yα α)
-    have hz_dom : z ∈ effective_domain f := intrinsicInterior_subset hz
-    have hφ_closed : LowerSemicontinuous φ := by
-      simpa [φ, yα, Function.comp] using!
-        hf_closed.comp (AffineMap.lineMap_continuous (p := y) (q := z))
-    have hφ_convex : is_convex_function φ := by
-      simpa [φ, yα] using
-        is_convex_function_precompose_affineMap hf_convex (AffineMap.lineMap y z)
-    have hφ_dom :
-        Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ :=
-      lineMap_mem_effectiveDomain hf_convex hy hz_dom
-    simpa [R, φ, yα] using
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
-        hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (yα α))).mono hφ_dom
-  have hinterior_bound : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
-    intro α hα
-    have hyα_ri :
-        yα α ∈ intrinsicInterior ℝ (effective_domain f) := by
-      simpa [yα, AffineMap.lineMap_apply_module] using
-        convexCombo_mem_intrinsicInterior_effectiveDomain hf_convex hy hz hα
-    have hyα_dom : yα α ∈ effective_domain f := intrinsicInterior_subset hyα_ri
-    have hsupport :=
-      euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
-        hf_proper hf_closed hf_convex hmono hg hyα_ri
-    have hfx :
-        f x = ((((f x).toReal : ℝ)) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hx) (hf_proper.ne_bot x)).symm
-    have hyα_val :
-        f (yα α) = ((((f (yα α)).toReal : ℝ)) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hyα_dom) (hf_proper.ne_bot (yα α))).symm
-    have hsupport_real :
-        (f x).toReal +
-            (inner ℝ g (yα α - x) + (σ / 2) * ‖yα α - x‖ ^ (2 : ℕ)) ≤
-          (f (yα α)).toReal := by
-      rw [ge_iff_le, hfx, hyα_val] at hsupport
-      exact_mod_cast hsupport
-    simpa [L, R] using hsupport_real
-  have hboundary : L 0 ≤ R 0 :=
-    leftEndpoint_le_of_forall_mem_Ioc_of_continuousOn hL_cont hR_cont hinterior_bound
-  have hboundary' :
-      (f x).toReal + (inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
-    -- Evaluate the perturbation inequality at `α = 0`.
-    simpa [L, R, yα] using hboundary
-  have hfx :
-      f x = ((((f x).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hx) (hf_proper.ne_bot x)).symm
-  have hfy :
-      f y = ((((f y).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy) (hf_proper.ne_bot y)).symm
-  have hboundaryE :
-      ((((f x).toReal +
-          (inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) ≤
-        ((((f y).toReal : ℝ)) : EReal) :=
-    EReal.coe_le_coe hboundary'
-  -- Convert the closed real inequality back to the source quadratic support statement.
-  rw [ge_iff_le, hfx, hfy]
-  simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hboundaryE
-
-
-private lemma shiftedChordJensen_of_quadraticShiftSupport
+/-- After subtracting the norm-square correction, quadratic lower support gives Jensen's
+inequality on a chord whose left endpoint is perturbed toward the relative interior. -/
+private lemma shiftedChordJensen
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f) (hf_convex : is_convex_function f)
-    (hquad : euclidean_subgradient_quadratic_lower_bound f σ)
+    (hquad : quadraticLowerBound f σ)
     {x y z : E} {t α : ℝ}
     (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f)
     (hz : z ∈ intrinsicInterior ℝ (effective_domain f))
@@ -1202,7 +221,7 @@ private lemma shiftedChordJensen_of_quadraticShiftSupport
     simpa [u, xα, AffineMap.lineMap_apply_module, add_comm, add_left_comm, add_assoc] using
       convexCombo_mem_intrinsicInterior_effectiveDomain hf_convex hy hxα_ri h_one_sub_t
   rcases subdifferential_nonempty_at_relativeInterior_point f u hf_convex hu_ri with ⟨ξ, hξ⟩
-  rcases existsEuclideanSubgradient_of_memSubdifferential hξ with ⟨w, hw, _⟩
+  rcases exists_subgradient_of_mem_dual hξ with ⟨w, hw, _⟩
   have hu_dom : u ∈ effective_domain f := intrinsicInterior_subset hu_ri
   have hshift_value {p : E} (hp : p ∈ effective_domain f) :
       f p - ((((σ / 2) * ‖p‖ ^ (2 : ℕ) : ℝ) : EReal)) = (((ψ p : ℝ)) : EReal) := by
@@ -1213,11 +232,11 @@ private lemma shiftedChordJensen_of_quadraticShiftSupport
     rw [hp_val]
     simp [ψ, EReal.coe_sub]
   have hshift_x :=
-    quadraticShiftSupport_of_euclideanSubgradientQuadraticLowerBound
+    quadraticLowerBound.shiftedSupport
       (f := f) (σ := σ) hf_proper.ne_bot hquad
       (x := u) (y := xα) (u := w) hw hxα_dom
   have hshift_y :=
-    quadraticShiftSupport_of_euclideanSubgradientQuadraticLowerBound
+    quadraticLowerBound.shiftedSupport
       (f := f) (σ := σ) hf_proper.ne_bot hquad
       (x := u) (y := y) (u := w) hw hy
   have hshift_x_real :
@@ -1293,19 +312,112 @@ private lemma shiftedChordJensen_of_quadraticShiftSupport
     nlinarith [hweighted_x, hweighted_y, hcancel]
   simpa [ψ, xα, u] using hψ_u
 
+end Proof
 
-private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBound
+/-- For a proper lower semicontinuous convex function on a finite-dimensional real inner-product
+space, strong monotonicity of its Euclidean subdifferential implies quadratic lower support. -/
+public lemma quadraticLowerBound_of_strongMonotone
+    [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    (hmono : euclidean_subdifferential_strong_monotonicity f σ) :
+    quadraticLowerBound f σ := by
+  intro x g hg y hy
+  have hx_owner :
+      (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
+    exact hg
+  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hx_owner).1
+  rcases intrinsicInterior_effectiveDomain_nonempty_of_proper_convex hf_proper hf_convex with
+    ⟨z, hz⟩
+  let yα : ℝ → E := AffineMap.lineMap y z
+  let L : ℝ → ℝ := fun α ↦
+    (f x).toReal +
+      (inner ℝ g (yα α - x) + (σ / 2) * ‖yα α - x‖ ^ (2 : ℕ))
+  let R : ℝ → ℝ := fun α ↦ (f (yα α)).toReal
+  have hyα_cont : Continuous yα := by
+    simpa [yα] using AffineMap.lineMap_continuous (p := y) (q := z)
+  have hL_cont : ContinuousOn L (Set.Icc (0 : ℝ) 1) := by
+    -- The affine/quadratic right-hand side is continuous in the perturbation parameter `α`.
+    have hyα_sub_cont : Continuous (fun α : ℝ ↦ yα α - x) := hyα_cont.sub continuous_const
+    have hinner_cont : Continuous (fun α : ℝ ↦ inner ℝ g (yα α - x)) := by
+      simpa using Continuous.inner continuous_const hyα_sub_cont
+    have hnormsq_cont : Continuous (fun α : ℝ ↦ ‖yα α - x‖ ^ (2 : ℕ)) :=
+      hyα_sub_cont.norm.pow 2
+    have hcont : Continuous L := by
+      dsimp [L]
+      exact continuous_const.add (hinner_cont.add (continuous_const.mul hnormsq_cont))
+    exact hcont.continuousOn
+  have hR_cont : ContinuousOn R (Set.Icc (0 : ℝ) 1) := by
+    -- The scalar line restriction of a closed convex function is continuous on the whole segment.
+    let φ : ℝ → EReal := fun α ↦ f (yα α)
+    have hz_dom : z ∈ effective_domain f := intrinsicInterior_subset hz
+    have hφ_closed : LowerSemicontinuous φ := by
+      simpa [φ, yα, Function.comp] using!
+        hf_closed.comp (AffineMap.lineMap_continuous (p := y) (q := z))
+    have hφ_convex : is_convex_function φ := by
+      simpa [φ, yα] using
+        is_convex_function_precompose_affineMap hf_convex (AffineMap.lineMap y z)
+    have hφ_dom :
+        Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ :=
+      lineMap_mem_effectiveDomain hf_convex hy hz_dom
+    simpa [R, φ, yα] using
+      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+        hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (yα α))).mono hφ_dom
+  have hinterior_bound : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
+    intro α hα
+    have hyα_ri :
+        yα α ∈ intrinsicInterior ℝ (effective_domain f) := by
+      simpa [yα, AffineMap.lineMap_apply_module] using
+        convexCombo_mem_intrinsicInterior_effectiveDomain hf_convex hy hz hα
+    have hyα_dom : yα α ∈ effective_domain f := intrinsicInterior_subset hyα_ri
+    have hsupport :=
+      Proof.quadraticLowerBound_at_intrinsicInterior
+        hf_proper hf_closed hf_convex hmono hg hyα_ri
+    have hfx :
+        f x = ((((f x).toReal : ℝ)) : EReal) := by
+      exact (EReal.coe_toReal (ne_of_lt hx) (hf_proper.ne_bot x)).symm
+    have hyα_val :
+        f (yα α) = ((((f (yα α)).toReal : ℝ)) : EReal) := by
+      exact (EReal.coe_toReal (ne_of_lt hyα_dom) (hf_proper.ne_bot (yα α))).symm
+    have hsupport_real :
+        (f x).toReal +
+            (inner ℝ g (yα α - x) + (σ / 2) * ‖yα α - x‖ ^ (2 : ℕ)) ≤
+          (f (yα α)).toReal := by
+      rw [ge_iff_le, hfx, hyα_val] at hsupport
+      exact_mod_cast hsupport
+    simpa [L, R] using hsupport_real
+  have hboundary : L 0 ≤ R 0 :=
+    leftEndpoint_le_of_forall_mem_Ioc_of_continuousOn hL_cont hR_cont hinterior_bound
+  have hboundary' :
+      (f x).toReal + (inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
+    -- Evaluate the perturbation inequality at `α = 0`.
+    simpa [L, R, yα] using hboundary
+  have hfx :
+      f x = ((((f x).toReal : ℝ)) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hx) (hf_proper.ne_bot x)).symm
+  have hfy :
+      f y = ((((f y).toReal : ℝ)) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hy) (hf_proper.ne_bot y)).symm
+  have hboundaryE :
+      ((((f x).toReal +
+          (inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) ≤
+        ((((f y).toReal : ℝ)) : EReal) :=
+    EReal.coe_le_coe hboundary'
+  -- Convert the endpoint inequality to extended-real quadratic support.
+  rw [ge_iff_le, hfx, hfy]
+  simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hboundaryE
+
+/-- For a proper lower semicontinuous convex function on a finite-dimensional real inner-product
+space, Euclidean quadratic lower support with a positive modulus implies strong convexity. -/
+public lemma stronglyConvex_of_quadraticLowerBound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
-    (hquad : euclidean_subgradient_quadratic_lower_bound f σ) :
+    (hquad : quadraticLowerBound f σ) :
     is_strongly_convex_function f σ := by
-  -- Route correction: the quadratic term has now been normalized by
-  -- `quadraticShiftSupport_of_euclideanSubgradientQuadraticLowerBound`, so the remaining work is
-  -- the convexity proof for the shifted function from Theorem 5.17 rather than the old raw
-  -- quadratic perturbed-chord route.
   rw [is_strongly_convex_function_iff_convexOn_toReal_sub_half_sigma_norm_sq
-    (f := f) (σ := σ) hσ hf_proper.ne_bot]
+    f σ hσ hf_proper.ne_bot]
   let ψ : E → ℝ := fun p ↦ (f p).toReal - (σ / 2) * ‖p‖ ^ (2 : ℕ)
   rcases intrinsicInterior_effectiveDomain_nonempty_of_proper_convex hf_proper hf_convex with
     ⟨z, hz⟩
@@ -1392,7 +504,7 @@ private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
   have hinterior_jensen : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
     intro α hα
     have hshift :=
-      shiftedChordJensen_of_quadraticShiftSupport
+      Proof.shiftedChordJensen
         hf_proper hf_convex hquad hx hy hz hb_strict hα
     simpa [L, R, xα, ψ, AffineMap.lineMap_apply_module] using hshift
   have hboundary : L 0 ≤ R 0 :=
@@ -1401,95 +513,76 @@ private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
   simpa [L, R, xα, ψ, ha_eq, AffineMap.lineMap_apply_module, add_comm, add_left_comm, add_assoc]
     using hboundary
 
-
-private theorem strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
+/-- For a proper lower semicontinuous convex function on a finite-dimensional real inner-product
+space and a positive modulus, strong convexity, Euclidean quadratic lower support, and strong
+monotonicity of the Euclidean subdifferential are equivalent. -/
+public theorem stronglyConvex_tfae
     [FiniteDimensional ℝ E] (f : E → EReal) (σ : ℝ) (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
     List.TFAE
       [is_strongly_convex_function f σ,
-        euclidean_subgradient_quadratic_lower_bound f σ,
+        quadraticLowerBound f σ,
         euclidean_subdifferential_strong_monotonicity f σ] := by
-  -- Route correction: assemble the theorem from owner-level implications, and keep the Euclidean
-  --/dual transport isolated in the bridge lemmas above.
   tfae_have 1 → 2 := by
     intro hstrong
-    -- Strong convexity gives the Euclidean quadratic support inequality after one owner rewrite.
+    -- Use strong convexity of the real-valued restriction to the effective domain.
     exact
-      euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
+      quadraticLowerBound_of_strongConvexOn
         hstrong.sigma_pos hstrong.ne_bot
         (strongConvexOn_toReal_of_is_strongly_convex_function hstrong)
   tfae_have 2 → 3 := by
     intro hquad
     -- Add the two Euclidean support inequalities directly.
     exact
-      euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
+      strongMonotone_of_quadraticLowerBound
         hf_proper.ne_bot hquad
   tfae_have 2 → 1 := by
     intro hquad
     -- Recover strong convexity directly from the Euclidean quadratic lower support inequality.
     exact
-      isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBound
+      stronglyConvex_of_quadraticLowerBound
         hσ hf_proper hf_closed hf_convex hquad
   tfae_have 3 → 2 := by
     intro hmono
-    -- Use the direct Euclidean converse `(iii) → (ii)`.
     exact
-      euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
+      quadraticLowerBound_of_strongMonotone
         hf_proper hf_closed hf_convex hmono
   tfae_finish
 
-
-private theorem is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
+/-- For a proper lower semicontinuous convex function on a finite-dimensional real inner-product
+space and a positive modulus, strong convexity is equivalent to Euclidean quadratic lower support. -/
+public theorem stronglyConvex_iff_quadraticLowerBound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
-    is_strongly_convex_function f σ ↔ euclidean_subgradient_quadratic_lower_bound f σ := by
+    is_strongly_convex_function f σ ↔ quadraticLowerBound f σ := by
   -- Read off the first and second clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
+      (stronglyConvex_tfae
         f σ hσ hf_proper hf_closed hf_convex)
       0 1
       (by rfl)
       (by rfl)
 
-
-private theorem
-    euclidean_subgradient_quadratic_lower_bound_iff_euclidean_subdifferential_strong_monotonicity
+/-- For a proper lower semicontinuous convex function on a finite-dimensional real inner-product
+space and a positive modulus, Euclidean quadratic lower support is equivalent to strong monotonicity
+of its Euclidean subdifferential. -/
+public theorem quadraticLowerBound_iff_strongMonotone
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
-    euclidean_subgradient_quadratic_lower_bound f σ ↔
+    quadraticLowerBound f σ ↔
       euclidean_subdifferential_strong_monotonicity f σ := by
   -- Read off the second and third clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
+      (stronglyConvex_tfae
         f σ hσ hf_proper hf_closed hf_convex)
       1 2
       (by rfl)
       (by rfl)
-
-end Euclidean
-
-
-variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-private theorem proof_equivalence
-    [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
-    (hf_proper : IsProperExtendedRealFunction f)
-    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
-    is_strongly_convex_function f σ ↔ euclidean_subdifferential_strong_monotonicity f σ := by
-  exact
-    List.TFAE.out
-      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
-        f σ hσ hf_proper hf_closed hf_convex)
-      0 2
-      (by rfl)
-      (by rfl)
-
-end Proof
 
 /-- Strong convexity is equivalent to strong monotonicity of the Euclidean subdifferential under
 properness, lower semicontinuity, convexity, and finite-dimensionality. -/
@@ -1499,7 +592,8 @@ public theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
     is_strongly_convex_function f σ ↔
       _root_.Euclidean.euclidean_subdifferential_strong_monotonicity f σ := by
-  exact Proof.proof_equivalence hσ hf_proper hf_closed hf_convex
+  exact (stronglyConvex_tfae f σ hσ hf_proper hf_closed hf_convex).out
+    0 2 (by rfl) (by rfl)
 
 end Euclidean
 

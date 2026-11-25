@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 @[expose] public section
 
@@ -10,7 +11,7 @@ open scoped RealInnerProductSpace
 
 namespace ConsensusADMM
 
-universe u
+universe u v
 
 noncomputable section
 
@@ -62,6 +63,17 @@ theorem secondNormal_apply {N : ℕ} {E : Type u} [AddCommGroup E] [Module ℝ E
   -- Expose the defining expression for the second supporting normal.
   rfl
 
+/-- The four derived cycle vectors commute with a real linear map applied to the input families. -/
+theorem cycleVectors_map {N : ℕ} {E : Type u} {F : Type v}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (L : E →ₗ[ℝ] F) (γ : ℝ) (η ν : ZMod N → E) (i : ZMod N) :
+    residual γ (fun j ↦ L (ν j)) i = L (residual γ ν i) ∧
+    xVertex γ (fun j ↦ L (η j)) (fun j ↦ L (ν j)) i = L (xVertex γ η ν i) ∧
+    firstNormal γ (fun j ↦ L (η j)) (fun j ↦ L (ν j)) i = L (firstNormal γ η ν i) ∧
+    secondNormal γ (fun j ↦ L (ν j)) i = L (secondNormal γ ν i) := by
+  simp [residual_apply, xVertex_apply, firstNormal_apply, secondNormal_apply]
+
 /-- The origin and every phase vertex other than `p i` are supported at `p i`
 by the normal `n i`. -/
 def NonselfSupports {N : ℕ} {E : Type u}
@@ -92,6 +104,16 @@ theorem strictNonselfSupports_iff {N : ℕ} {E : Type u}
         ∀ j, j ≠ i → 0 < inner ℝ (n i) (p i - p j) := by
   -- Expose the origin and distinct-phase inequalities in the definition.
   rfl
+
+/-- A real linear isometry preserves and reflects strict support against the origin
+and each distinct phase. -/
+theorem strictNonselfSupports_map_iff {N : ℕ} {E : Type u} {F : Type v}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (L : E →ₗᵢ[ℝ] F) (p n : ZMod N → E) :
+    StrictNonselfSupports (fun i ↦ L (p i)) (fun i ↦ L (n i)) ↔
+      StrictNonselfSupports p n := by
+  simp only [strictNonselfSupports_iff, ← map_sub, LinearIsometry.inner_map_map]
 
 /-- An injective family of nonzero vectors of equal norm strictly supports the origin
 and every other phase at each vertex, using the vertex itself as normal. -/
@@ -293,6 +315,27 @@ theorem isStrictProjectionCycle_iff {N : ℕ} {E : Type u}
 
 namespace IsStrictProjectionCycle
 
+open ProjectionCycle in
+/-- Real linear isometries preserve and reflect strict projection cycles. -/
+theorem map_iff {N : ℕ} {E : Type u} {F : Type v}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (L : E →ₗᵢ[ℝ] F) (γ : ℝ) (η ν : ZMod N → E) :
+    IsStrictProjectionCycle γ (fun i ↦ L (η i)) (fun i ↦ L (ν i)) ↔
+      IsStrictProjectionCycle γ η ν := by
+  have hx : xVertex γ (fun i ↦ L (η i)) (fun i ↦ L (ν i)) =
+      fun i ↦ L (xVertex γ η ν i) :=
+    funext fun i ↦ (cycleVectors_map L.toLinearMap γ η ν i).2.1
+  have ha : firstNormal γ (fun i ↦ L (η i)) (fun i ↦ L (ν i)) =
+      fun i ↦ L (firstNormal γ η ν i) :=
+    funext fun i ↦ (cycleVectors_map L.toLinearMap γ η ν i).2.2.1
+  have hc : secondNormal γ (fun i ↦ L (ν i)) = fun i ↦ L (secondNormal γ ν i) :=
+    funext fun i ↦ (cycleVectors_map L.toLinearMap γ η ν i).2.2.2
+  simpa only [isStrictProjectionCycle_iff, hx, ha, hc] using
+    and_congr
+      (strictNonselfSupports_map_iff L (xVertex γ η ν) (firstNormal γ η ν))
+      (strictNonselfSupports_map_iff L η (secondNormal γ ν))
+
 /-- Forgetting strictness turns a strict projection cycle into a projection cycle. -/
 theorem isProjectionCycle {N : ℕ} {E : Type u}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {γ : ℝ} {η ν : ZMod N → E}
@@ -312,5 +355,89 @@ theorem isProjectionCycle {N : ℕ} {E : Type u}
 end IsStrictProjectionCycle
 
 end
+
+/-- A common orthogonal phase shift makes the paired inner product of two
+advanced cyclic families independent of the phase. -/
+lemma cyclicInner_eq_zeroPhase
+    {N : ℕ} [NeZero N] {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (p n : ZMod N → E) (U : E ≃ₗᵢ[ℝ] E)
+    (advance : ∀ i, U (p i) = p (i + 1) ∧ U (n i) = n (i + 1))
+    (i : ZMod N) :
+    inner ℝ (n i) (p i) = inner ℝ (n 0) (p 0) := by
+  -- The common isometry makes the paired inner product successor-invariant.
+  have next_eq (j : ZMod N) :
+      inner ℝ (n (j + 1)) (p (j + 1)) = inner ℝ (n j) (p j) := by
+    rw [← (advance j).2, ← (advance j).1,
+      LinearIsometryEquiv.inner_map_map]
+  exact ProjectionCycle.cyclic_statistic_constant (fun j ↦ inner ℝ (n j) (p j)) next_eq i 0
+
+/-- Strict cyclic supports with an orthogonal phase shift have one positive
+self-product, and each phase form is strictly active at its own vertex. -/
+lemma cyclicSupport_activeForm
+    {N : ℕ} [NeZero N] {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (p n : ZMod N → E)
+    (supports : ProjectionCycle.StrictNonselfSupports p n)
+    (symmetry : ProjectionCycle.HasOrthogonalCyclicSymmetry p n) :
+    ∃ α : ℝ, 0 < α ∧
+      (∀ i, inner ℝ (n i) (p i) = α) ∧
+      ∀ i j, j ≠ i → inner ℝ (n j) (p i) < α := by
+  -- Choose the zero-phase value and use cyclic invariance for every self term.
+  obtain ⟨U, advance⟩ := symmetry
+  let α := inner ℝ (n 0) (p 0)
+  have alpha_pos : 0 < α := (supports 0).1
+  have self_eq (i : ZMod N) : inner ℝ (n i) (p i) = α := by
+    exact cyclicInner_eq_zeroPhase p n U advance i
+  refine ⟨α, alpha_pos, self_eq, ?_⟩
+  -- The strict support inequality for normal `n j`, rewritten with the common
+  -- self-product, says precisely that its value at `p i` is smaller.
+  intro i j hji
+  have strict_support := (supports j).2 i hji.symm
+  rw [inner_sub_right, self_eq j] at strict_support
+  linarith
+
+/-- Orthogonal symmetry of projection-cycle data advances the two derived
+vertex-normal support families as well. -/
+lemma projectionCycleSupportFamilies_hasOrthogonalCyclicSymmetry
+    {N : ℕ} {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (gamma : ℝ) (eta nu : ZMod N → E)
+    (symmetry : ProjectionCycle.HasOrthogonalCyclicSymmetry eta nu) :
+    ProjectionCycle.HasOrthogonalCyclicSymmetry
+        (ProjectionCycle.xVertex gamma eta nu)
+        (ProjectionCycle.firstNormal gamma eta nu) ∧
+      ProjectionCycle.HasOrthogonalCyclicSymmetry eta
+        (ProjectionCycle.secondNormal gamma nu) := by
+  obtain ⟨U, advance⟩ := symmetry
+  -- Linearity transports the residual recurrence through the phase isometry.
+  have residual_advance (i : ZMod N) :
+      U (ProjectionCycle.residual gamma nu i) =
+        ProjectionCycle.residual gamma nu (i + 1) := by
+    rw [ProjectionCycle.residual_apply, ProjectionCycle.residual_apply,
+      LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_sub,
+      (advance i).2, (advance (i - 1)).2]
+    simp only [sub_add_cancel, add_sub_cancel_right]
+  have vertex_advance (i : ZMod N) :
+      U (ProjectionCycle.xVertex gamma eta nu i) =
+        ProjectionCycle.xVertex gamma eta nu (i + 1) := by
+    rw [ProjectionCycle.xVertex_apply, ProjectionCycle.xVertex_apply,
+      LinearIsometryEquiv.map_add, (advance i).1, residual_advance]
+  have firstNormal_advance (i : ZMod N) :
+      U (ProjectionCycle.firstNormal gamma eta nu i) =
+        ProjectionCycle.firstNormal gamma eta nu (i + 1) := by
+    rw [ProjectionCycle.firstNormal_apply, ProjectionCycle.firstNormal_apply,
+      LinearIsometryEquiv.map_sub, LinearIsometryEquiv.map_sub,
+      (advance (i - 1)).1, (advance (i - 1)).2, vertex_advance]
+    simp only [sub_add_cancel, add_sub_cancel_right]
+  have secondNormal_advance (i : ZMod N) :
+      U (ProjectionCycle.secondNormal gamma nu i) =
+        ProjectionCycle.secondNormal gamma nu (i + 1) := by
+    rw [ProjectionCycle.secondNormal_apply, ProjectionCycle.secondNormal_apply,
+      LinearIsometryEquiv.map_add, (advance (i - 1)).2, residual_advance]
+    simp only [sub_add_cancel, add_sub_cancel_right]
+  -- Package the same isometry with its two derived phase-advance laws.
+  exact ⟨⟨U, fun i ↦ ⟨vertex_advance i, firstNormal_advance i⟩⟩,
+    ⟨U, fun i ↦ ⟨(advance i).1, secondNormal_advance i⟩⟩⟩
 
 end ConsensusADMM

@@ -10,6 +10,19 @@ public import Mathlib.Tactic.Linarith
 
 universe u
 
+/-- In a real inner product space, the squared norm of an affine combination plus the
+weighted squared distance equals the corresponding affine combination of squared norms,
+for every real coefficient `α` and its complement `1 - α`. -/
+theorem InnerProductSpace.norm_sq_affine_combination
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (x y : E) (α : ℝ) :
+    ‖α • x + (1 - α) • y‖ ^ 2 + α * (1 - α) * ‖x - y‖ ^ 2 =
+      α * ‖x‖ ^ 2 + (1 - α) * ‖y‖ ^ 2 := by
+  rw [norm_add_sq_real, norm_sub_sq_real]
+  simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+    real_inner_smul_left, real_inner_smul_right]
+  ring
+
 /-- Translating the base point in a half squared norm separates its affine and quadratic terms. -/
 theorem InnerProductSpace.half_norm_sub_sq_translate
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

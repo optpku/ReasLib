@@ -12,6 +12,13 @@ public import ReasLib.Analysis.Calculus.Gradient.CoordinateChange
 public import ReasLib.Analysis.Calculus.Gradient.HessianNorm
 public import ReasLib.Analysis.InnerProductSpace.Congruence
 
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import ReasLib.Analysis.Calculus.Gradient.Add
+import ReasLib.Analysis.Calculus.Gradient.Comp
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Tactic.NormNum
+
 public section
 
 /-!
@@ -25,7 +32,7 @@ noncomputable section
 
 universe u v
 
-open scoped InnerProduct
+open scoped BigOperators Gradient InnerProduct
 
 /-- The gradient of a `C^{n+1}` real-valued function is `C^n`. -/
 theorem ContDiff.gradient_succ {E : Type u} [NormedAddCommGroup E]
@@ -45,6 +52,16 @@ theorem ContDiffAt.gradient_succ {E : Type u} [NormedAddCommGroup E]
   exact hf.fderiv_right_succ.continuousLinearMap_comp
     ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E)
 
+/-- The gradient of a real-valued function that is `C²` at a point of a real Hilbert
+space is differentiable at that point. -/
+theorem ContDiffAt.differentiableAt_gradient_of_two {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {x : E}
+    (hf : ContDiffAt ℝ 2 f x) : DifferentiableAt ℝ (gradient f) x := by
+  have hgrad : ContDiffAt ℝ 1 (gradient f) x := by
+    apply ContDiffAt.gradient_succ (n := 1)
+    rwa [show ((1 : ℕ∞) : WithTop ℕ∞) + 1 = 2 by decide]
+  exact hgrad.differentiableAt (by norm_num)
+
 /-- The Hessian of a real-valued function, represented as a continuous linear endomorphism. -/
 def hessian {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     (f : E → ℝ) (x : E) : E →L[ℝ] E :=
@@ -55,6 +72,24 @@ theorem hessian_def {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E
     [CompleteSpace E] (f : E → ℝ) (x : E) :
     hessian f x = fderiv ℝ (gradient f) x := by
   rfl
+
+/-- The Riesz image of the Hessian at `x` applied to `u`, evaluated at `v`, is the inner product
+of the Hessian applied to `u` with `v`. -/
+@[simp] theorem hessian_toDualMap_apply {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] (f : E → ℝ) (x u v : E) :
+    (((InnerProductSpace.toDualMap ℝ E).toContinuousLinearMap.comp (hessian f x)) u) v =
+      inner ℝ (hessian f x u) v := by
+  rfl
+
+/-- If the gradient of `f` is differentiable at `x`, the derivative at `x` of its Riesz image
+in the continuous dual is the Hessian followed by the forward Riesz map. -/
+theorem hasFDerivAt_toDualMap_gradient {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E]
+    (f : E → ℝ) (x : E) (hf : DifferentiableAt ℝ (gradient f) x) :
+    HasFDerivAt ((InnerProductSpace.toDualMap ℝ E) ∘ gradient f)
+      ((InnerProductSpace.toDualMap ℝ E).toContinuousLinearMap.comp (hessian f x)) x := by
+  simpa only [hessian_def, LinearIsometry.coe_toContinuousLinearMap] using
+    ((InnerProductSpace.toDualMap ℝ E).toContinuousLinearMap.hasFDerivAt.comp x hf.hasFDerivAt)
 
 /-- Pairing the Hessian with two directions evaluates the second iterated Frechet derivative. -/
 theorem hessian_apply_inner {E : Type u} [NormedAddCommGroup E]
@@ -78,6 +113,54 @@ theorem hessian_apply_inner {E : Type u} [NormedAddCommGroup E]
           (fderiv ℝ (fderiv ℝ f) x u)) v =
         fderiv ℝ (fderiv ℝ f) x u v := InnerProductSpace.toDual_symm_apply
     _ = iteratedFDeriv ℝ 2 f x ![u, v] := (iteratedFDeriv_two_apply f x ![u, v]).symm
+
+/-- Pairing the Hessian with two directions evaluates the curried second Fréchet derivative. -/
+theorem hessian_inner {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] (f : E → ℝ) (x u v : E) :
+    inner ℝ (hessian f x u) v = fderiv ℝ (fderiv ℝ f) x u v := by
+  simpa only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one] using
+    hessian_apply_inner f x u v
+
+/-- The Hessian is the bounded operator representing the bilinear second Fréchet derivative
+under the Fréchet–Riesz correspondence. -/
+theorem hessian_eq_continuousLinearMapOfBilin {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] (f : E → ℝ) (x : E) :
+    hessian f x = InnerProductSpace.continuousLinearMapOfBilin (fderiv ℝ (fderiv ℝ f) x) := by
+  apply ContinuousLinearMap.ext
+  intro u
+  exact InnerProductSpace.unique_continuousLinearMapOfBilin
+    (fderiv ℝ (fderiv ℝ f) x) (hessian_inner f x u)
+
+/-- A symmetric second Fréchet derivative at a point makes the Hessian self-adjoint there. -/
+theorem hessian_isSelfAdjoint_of_isSymmSndFDerivAt {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] (f : E → ℝ) (x : E)
+    (hf : IsSymmSndFDerivAt ℝ f x) : IsSelfAdjoint (hessian f x) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
+  intro u v
+  calc
+    inner ℝ (hessian f x u) v = fderiv ℝ (fderiv ℝ f) x u v := hessian_inner f x u v
+    _ = fderiv ℝ (fderiv ℝ f) x v u := hf.eq u v
+    _ = inner ℝ (hessian f x v) u := (hessian_inner f x v u).symm
+    _ = inner ℝ u (hessian f x v) := real_inner_comm _ _
+
+/-- If `J` is C² at the point with parameter `t` on the affine line from `x` to `y`,
+the derivative of the gradient paired with `y - x` along the line is the Hessian quadratic
+form in direction `y - x`. -/
+lemma hasDerivAt_inner_gradient_lineMap
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (J : H → ℝ) {x y : H} {t : ℝ}
+    (hJt : ContDiffAt ℝ 2 J (AffineMap.lineMap x y t)) :
+    HasDerivAt (fun r : ℝ ↦ inner ℝ (gradient J (AffineMap.lineMap x y r)) (y - x))
+      (inner ℝ (hessian J (AffineMap.lineMap x y t) (y - x)) (y - x)) t := by
+  have hgrad : ContDiffAt ℝ 1 (gradient J) (AffineMap.lineMap x y t) := by
+    apply ContDiffAt.gradient_succ (n := 1)
+    rwa [show ((1 : ℕ∞) : WithTop ℕ∞) + 1 = 2 by decide]
+  have hcomp : HasDerivAt (fun r : ℝ ↦ gradient J (AffineMap.lineMap x y r))
+      (hessian J (AffineMap.lineMap x y t) (y - x)) t := by
+    rw [hessian_def]
+    exact (hgrad.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t
+      AffineMap.hasDerivAt_lineMap
+  simpa using hcomp.inner ℝ (hasDerivAt_const t (y - x))
 
 /-- The Hessian norm agrees with the norm of the second iterated Frechet derivative. -/
 theorem norm_hessian_eq_norm_iteratedFDeriv_two {E : Type u} [NormedAddCommGroup E]
@@ -171,6 +254,51 @@ theorem HasHessianBoundsAt.of_quadraticForm {E : Type u} [NormedAddCommGroup E]
         one_apply_eq_self, inner_sub_left, real_inner_smul_left,
         real_inner_self_eq_norm_sq]
       linarith
+
+/-- The Hessian of a finite sum is the sum of the Hessians when every
+summand is `C²`. -/
+theorem hessian_finset_sum
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {ι : Type*} (s : Finset ι) (f : ι → E → ℝ)
+    (hf : ∀ i ∈ s, ContDiff ℝ 2 (f i)) (x : E) :
+    hessian (fun y ↦ Finset.sum s fun i => f i y) x =
+      Finset.sum s fun i => hessian (f i) x := by
+  have hgrad :
+      ∇ (fun y ↦ Finset.sum s fun i => f i y) =
+        fun y : E ↦ Finset.sum s fun i => ∇ (f i) y := by
+    -- Identify the gradient of the finite sum first so the Hessian becomes a derivative of a sum.
+    funext y
+    exact gradient_sum (u := s) (A := f) (x := y) (fun i hi =>
+      (hf i hi).contDiffAt.differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0))
+  rw [hessian, hgrad]
+  calc
+    fderiv ℝ (fun y : E ↦ ∑ i ∈ s, ∇ (f i) y) x
+        = ∑ i ∈ s, fderiv ℝ (fun y : E ↦ ∇ (f i) y) x := by
+            exact fderiv_fun_sum fun i hi =>
+              (hf i hi).contDiffAt.differentiableAt_gradient_of_two
+    _ = ∑ i ∈ s, hessian (f i) x := by
+          simp [hessian]
+
+/-- Precomposing a twice continuously differentiable real scalar field with a continuous linear
+map pulls back its Hessian by adjoint congruence. -/
+theorem ContinuousLinearMap.comp_right_hessian
+    {E : Type u} {F : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    (A : E →L[ℝ] F) {f : F → ℝ} (hf : ContDiff ℝ 2 f) (x : E) :
+    hessian (f ∘ A) x = A.pullback (hessian f (A x)) := by
+  have hgrad : gradient (f ∘ A) = fun z ↦ A.adjoint (gradient f (A z)) := by
+    refine gradient_eq fun z ↦ ?_
+    have hd : DifferentiableAt ℝ f (A z) :=
+      hf.contDiffAt.differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0)
+    exact hd.hasGradientAt.comp_hasFDerivAt A.hasFDerivAt
+  have hinner : HasFDerivAt (fun z ↦ gradient f (A z)) ((hessian f (A x)).comp A) x :=
+    (hf.contDiffAt (x := A x)).differentiableAt_gradient_of_two.hasFDerivAt.comp
+      x A.hasFDerivAt
+  have houter := A.adjoint.hasFDerivAt.comp x hinner
+  rw [hessian_def, hgrad]
+  simpa only [Function.comp_def, ContinuousLinearMap.pullback_def,
+    ContinuousLinearMap.comp_assoc] using
+    houter.fderiv
 
 /-- Hessians transform by adjoint congruence under a continuous linear equivalence. -/
 theorem ContinuousLinearEquiv.comp_right_hessian

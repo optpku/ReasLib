@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -37,3 +38,28 @@ theorem intervalIntegral.continuousOn_primitive_and_hasDerivAt
     refine AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem ?_ hmem
     exact hint.integrable.aestronglyMeasurable
   exact intervalIntegral.integral_hasDerivAt_right hint_ac hmeas hcontc
+
+/-- For a function differentiable on both closed pieces of a split interval, with
+interval-integrable derivative and zero outer endpoint values, the sum of the two
+weighted derivative integrals is the difference of the weights times the value at the cut. -/
+theorem intervalIntegral.integral_const_mul_deriv_add_integral_const_mul_deriv
+    {a c b : ℝ} (hac : a ≤ c) (hcb : c ≤ b)
+    (f0 f1 : ℝ) (v : ℝ → ℝ)
+    (hderiv_left : ∀ x ∈ Set.Icc a c, DifferentiableAt ℝ v x)
+    (hderiv_right : ∀ x ∈ Set.Icc c b, DifferentiableAt ℝ v x)
+    (hint_left : IntervalIntegrable (deriv v) volume a c)
+    (hint_right : IntervalIntegrable (deriv v) volume c b)
+    (hva : v a = 0) (hvb : v b = 0) :
+    (∫ x in a..c, f0 * deriv v x) + (∫ x in c..b, f1 * deriv v x) =
+      (f0 - f1) * v c := by
+  -- Convert differentiability on each closed interval to the unordered interval used by FTC.
+  have hleft : (∫ x in a..c, deriv v x) = v c - v a :=
+    intervalIntegral.integral_deriv_eq_sub
+      (by simpa only [Set.uIcc_of_le hac] using hderiv_left) hint_left
+  have hright : (∫ x in c..b, deriv v x) = v b - v c :=
+    intervalIntegral.integral_deriv_eq_sub
+      (by simpa only [Set.uIcc_of_le hcb] using hderiv_right) hint_right
+  -- Pull out each weight, substitute the endpoint differences, and cancel the outer values.
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
+    hleft, hright, hva, hvb]
+  ring

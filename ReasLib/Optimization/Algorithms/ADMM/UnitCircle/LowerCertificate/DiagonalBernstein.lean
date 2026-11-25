@@ -5,6 +5,7 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.F
 public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.SignPowerCache
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -87,11 +88,133 @@ theorem diagonalAffine00_length : diagonalAffine00.length = 257 := by
 theorem diagonalExpansion00_length : diagonalExpansion00.length = 257 := by
   decide +kernel
 
+/-- The scaled affine and Bernstein power coefficients for the first diagonal interval agree
+in degrees 200 through 207. -/
+theorem diagonal00Chunk25 : ∀ i : Fin 8,
+    diagonalAffine00.getD (i.val + 200) 0 = diagonalExpansion00.getD (i.val + 200) 0 := by
+  decide +kernel
+
+
+/-- The scaled affine and Bernstein integer coefficients agree in degrees 248 through 255
+for the diagonal polynomial under the substitution `t ↦ -1 + t / 4`. -/
+theorem diagonal00Chunk31 : ∀ i : Fin 8,
+    diagonalAffine00.getD (i.val + 248) 0 = diagonalExpansion00.getD (i.val + 248) 0 := by
+  decide +kernel
+
 /-- Each of the 257 stored integer Bernstein weights is strictly positive. -/
 theorem diagonalBernstein00_pos : ∀ i : Fin 257, 0 < diagonalBernsteinTree00.get i := by
   decide +kernel
 
 end ADMM.UnitCircle.LowerCertificate.Leaves
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- At degree 256 the scaled affine and Bernstein power coefficients of the diagonal
+polynomial agree for the substitution `t ↦ -1 + t / 4`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    Leaves.diagonalAffine00.getD (i.val + 256) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 256) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- On the first diagonal interval, the scaled affine transform and the scaled Bernstein
+expansion have equal power coefficients in degrees 240 through 247. -/
+theorem coefficient_eq_block30 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 240) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 240) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine and Bernstein power coefficients agree in degrees 232 through 239
+for the first diagonal interval, under the substitution `t ↦ -1 + t / 4`. -/
+theorem coefficient_eq_block29 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 232) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 232) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine and Bernstein integer power coefficients agree in degrees
+224 through 231 for the degree-256 diagonal polynomial under `t ↦ (-4 + t) / 4`. -/
+theorem coefficient_eq_block28 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 224) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 224) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine and Bernstein expansion integer coefficients agree in degrees
+216 through 223 for the degree-256 diagonal polynomial under `t ↦ -1 + t / 4`. -/
+theorem coefficient_eq_block27 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 216) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 216) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine coefficients under `t ↦ -1 + t / 4` and the scaled Bernstein power
+coefficients agree in degrees 208 through 215. -/
+theorem coefficient_eq_block26 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 208) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 208) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein expansion
+coefficients agree at degrees 184 through 191. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 184) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 184) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine and Bernstein power coefficients agree in degrees 168 through 175
+for the substitution `t ↦ -1 + t / 4`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 168) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 168) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine and Bernstein expansion coefficients for the substitution
+`t ↦ -1 + t / 4` agree in degrees 160 through 167. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 160) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 160) 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
+
+/-- The scaled affine coefficients for `t ↦ -1 + t / 4` and the scaled Bernstein
+power coefficients agree in degrees 0 through 7. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD i 0 = Leaves.diagonalExpansion00.getD i 0 := by
+  decide +kernel
+
+end ADMM.UnitCircle.LowerCertificate.Diagonal00
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal01
 
@@ -238,6 +361,60 @@ theorem coefficient_eq_block31 : ∀ i : Fin 8,
     leftCoefficient (i.val + 248) = rightCoefficient (i.val + 248) := by
   decide +kernel
 
+/-- The scaled affine and direct Bernstein integer power coefficients agree at degree
+256 for the diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+128 through 135 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+136 through 143 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+144 through 151 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+152 through 159 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+160 through 167 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+168 through 175 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+176 through 183 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+184 through 191 for the degree-256 diagonal polynomial under `t ↦ (-3 + t) / 4`. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal01
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal02
@@ -289,7 +466,367 @@ def rightCoefficient (j : ℕ) : ℤ := scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     256 (fun k ↦ bernsteinTree.get k) j
 
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+0 through 7 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 0) = rightCoefficient (i.val + 0) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+8 through 15 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 8) = rightCoefficient (i.val + 8) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+16 through 23 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 16) = rightCoefficient (i.val + 16) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+24 through 31 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 24) = rightCoefficient (i.val + 24) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+32 through 39 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 32) = rightCoefficient (i.val + 32) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+40 through 47 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 40) = rightCoefficient (i.val + 40) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+48 through 55 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 48) = rightCoefficient (i.val + 48) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+56 through 63 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 56) = rightCoefficient (i.val + 56) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 128–135. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 136–143. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 144–151. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 152–159. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 160–167. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 168–175. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 176–183. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions of the degree-256 diagonal polynomial
+under `t ↦ (-1 + t) / 2` have equal power coefficients in degrees 184–191. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
+/-- At degree 256, the scaled affine expansion for `t ↦ (-1 + t) / 2` and the scaled
+expansion of the stored integer Bernstein weights have the same power coefficient. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+64 through 71 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block8 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 64) = rightCoefficient (i.val + 64) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+72 through 79 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block9 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 72) = rightCoefficient (i.val + 72) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+80 through 87 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block10 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 80) = rightCoefficient (i.val + 80) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+88 through 95 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block11 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 88) = rightCoefficient (i.val + 88) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+96 through 103 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block12 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 96) = rightCoefficient (i.val + 96) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+104 through 111 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block13 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 104) = rightCoefficient (i.val + 104) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+112 through 119 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block14 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 112) = rightCoefficient (i.val + 112) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+120 through 127 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block15 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 120) = rightCoefficient (i.val + 120) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+192 through 199 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block24 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 192) = rightCoefficient (i.val + 192) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+200 through 207 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block25 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 200) = rightCoefficient (i.val + 200) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+208 through 215 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block26 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 208) = rightCoefficient (i.val + 208) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+216 through 223 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block27 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 216) = rightCoefficient (i.val + 216) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+224 through 231 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block28 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 224) = rightCoefficient (i.val + 224) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+232 through 239 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block29 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 232) = rightCoefficient (i.val + 232) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+240 through 247 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block30 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 240) = rightCoefficient (i.val + 240) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+248 through 255 for the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq_block31 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 248) = rightCoefficient (i.val + 248) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree at every degree
+from 0 through 256 for the diagonal substitution `t ↦ (-1 + t) / 2`. -/
+theorem coefficient_eq : ∀ i : Fin 257, leftCoefficient i = rightCoefficient i := by
+  intro i
+  by_cases h0 : i.val < 8
+  · simpa only [Nat.add_zero] using coefficient_eq_block0 ⟨i.val, h0⟩
+  · by_cases h1 : i.val < 16
+    · have he := coefficient_eq_block1 ⟨i.val - 8, by omega⟩
+      simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+    · by_cases h2 : i.val < 24
+      · have he := coefficient_eq_block2 ⟨i.val - 16, by omega⟩
+        simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+      · by_cases h3 : i.val < 32
+        · have he := coefficient_eq_block3 ⟨i.val - 24, by omega⟩
+          simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+        · by_cases h4 : i.val < 40
+          · have he := coefficient_eq_block4 ⟨i.val - 32, by omega⟩
+            simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+          · by_cases h5 : i.val < 48
+            · have he := coefficient_eq_block5 ⟨i.val - 40, by omega⟩
+              simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+            · by_cases h6 : i.val < 56
+              · have he := coefficient_eq_block6 ⟨i.val - 48, by omega⟩
+                simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+              · by_cases h7 : i.val < 64
+                · have he := coefficient_eq_block7 ⟨i.val - 56, by omega⟩
+                  simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+                · by_cases h8 : i.val < 72
+                  · have he := coefficient_eq_block8 ⟨i.val - 64, by omega⟩
+                    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+                  · by_cases h9 : i.val < 80
+                    · have he := coefficient_eq_block9 ⟨i.val - 72, by omega⟩
+                      simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+                    · by_cases h10 : i.val < 88
+                      · have he := coefficient_eq_block10 ⟨i.val - 80, by omega⟩
+                        simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+                      · by_cases h11 : i.val < 96
+                        · have he := coefficient_eq_block11 ⟨i.val - 88, by omega⟩
+                          simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+                        · by_cases h12 : i.val < 104
+                          · have he := coefficient_eq_block12 ⟨i.val - 96, by omega⟩
+                            simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+                          · by_cases h13 : i.val < 112
+                            · have he := coefficient_eq_block13 ⟨i.val - 104, by omega⟩
+                              simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+                            · by_cases h14 : i.val < 120
+                              · have he := coefficient_eq_block14 ⟨i.val - 112, by omega⟩
+                                simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+                              · by_cases h15 : i.val < 128
+                                · have he := coefficient_eq_block15 ⟨i.val - 120, by omega⟩
+                                  simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+                                · by_cases h16 : i.val < 136
+                                  · have he :=
+                                      coefficient_eq_block16 ⟨i.val - 128, by omega⟩
+                                    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+                                  · by_cases h17 : i.val < 144
+                                    · have he :=
+                                        coefficient_eq_block17 ⟨i.val - 136, by omega⟩
+                                      simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+                                    · by_cases h18 : i.val < 152
+                                      · have he :=
+                                          coefficient_eq_block18 ⟨i.val - 144, by omega⟩
+                                        simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+                                      · by_cases h19 : i.val < 160
+                                        · have he :=
+                                            coefficient_eq_block19 ⟨i.val - 152, by omega⟩
+                                          simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+                                        · by_cases h20 : i.val < 168
+                                          · have he :=
+                                              coefficient_eq_block20 ⟨i.val - 160, by omega⟩
+                                            simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+                                          · by_cases h21 : i.val < 176
+                                            · have he :=
+                                                coefficient_eq_block21 ⟨i.val - 168, by omega⟩
+                                              simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+                                            · by_cases h22 : i.val < 184
+                                              · have he :=
+                                                  coefficient_eq_block22 ⟨i.val - 176, by omega⟩
+                                                simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+                                              · by_cases h23 : i.val < 192
+                                                · have he :=
+                                                    coefficient_eq_block23 ⟨i.val - 184, by omega⟩
+                                                  simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+                                                · by_cases h24 : i.val < 200
+                                                  · have he := coefficient_eq_block24 ⟨i.val - 192, by omega⟩
+                                                    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+                                                  · by_cases h25 : i.val < 208
+                                                    · have he := coefficient_eq_block25 ⟨i.val - 200, by omega⟩
+                                                      simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+                                                    · by_cases h26 : i.val < 216
+                                                      · have he := coefficient_eq_block26 ⟨i.val - 208, by omega⟩
+                                                        simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+                                                      · by_cases h27 : i.val < 224
+                                                        · have he := coefficient_eq_block27 ⟨i.val - 216, by omega⟩
+                                                          simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+                                                        · by_cases h28 : i.val < 232
+                                                          · have he := coefficient_eq_block28 ⟨i.val - 224, by omega⟩
+                                                            simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+                                                          · by_cases h29 : i.val < 240
+                                                            · have he := coefficient_eq_block29 ⟨i.val - 232, by omega⟩
+                                                              simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+                                                            · by_cases h30 : i.val < 248
+                                                              · have he := coefficient_eq_block30 ⟨i.val - 240, by omega⟩
+                                                                simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+                                                              · by_cases h31 : i.val < 256
+                                                                · have he := coefficient_eq_block31 ⟨i.val - 248, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+                                                                ·
+                                                                  have he := coefficient_eq_block32
+                                                                    ⟨i.val - 256, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+
+/-- For the degree-256 diagonal polynomial under `t ↦ (-1 + t) / 2`, the affine
+integer coefficient list scaled by the common Bernstein denominator equals the
+direct Bernstein expansion with integer weights scaled by `2 ^ 256`. -/
+theorem scaled_affine_eq_direct :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 256 (fun k ↦ Leaves.diagonalTree.get k) (-1) 1 2) =
+    Polynomial.Int.scale ((2 : ℤ) ^ 256)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        256 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.identity_of_direct_coefficients Data.choose Data.signPower
+    Leaves.diagonalPSign00 (fun _ ↦ 1) powerS Data.choose_correct (-1) 1 2 bernsteinDenominator
+    Leaves.diagonalPSign00_correct (fun m ↦ (one_pow m).symm) powerS_correct
+  intro i
+  have h := coefficient_eq i
+  simpa only [leftCoefficient, rightCoefficient, scaleFactor_correct] using h
+
+/-- The polynomial with the 257 ascending diagonal numerator coefficients is strictly
+positive at `(-1 + t) / 2` for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate (List.ofFn (fun k : Fin 257 ↦ (Leaves.diagonalTree.get k : ℚ)))
+      ((((-1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 256 (fun k ↦ Leaves.diagonalTree.get k)
+    (fun k ↦ bernsteinTree.get k) (-1) 1 2 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_affine_eq_direct t
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal02
+
+namespace ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal02
+
+/-- The rational diagonal polynomial is strictly positive on the closed interval
+`[-1/2, 0]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((-1 / 2) : ℝ) ((0 / 1) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.Diagonal x := by
+  let t : unitInterval := ⟨(2 : ℝ) * x + 1, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := _root_.ADMM.UnitCircle.LowerCertificate.Diagonal02.eval_pos_unit t
+  have ht : ((((-1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Leaves.diagonalCachedRoundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hd : (0 : ℤ) < Leaves.diagonalDenominator := by decide +kernel
+  have hdq : (0 : ℚ) < Leaves.diagonalDenominator := by exact_mod_cast hd
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
+
+end ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal02
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal03
 
@@ -328,7 +865,369 @@ def rightCoefficient (j : ℕ) : ℤ := Diagonal02.scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     256 (fun k ↦ bernsteinTree.get k) j
 
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+0 through 7 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 0) = rightCoefficient (i.val + 0) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+8 through 15 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 8) = rightCoefficient (i.val + 8) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+16 through 23 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 16) = rightCoefficient (i.val + 16) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+24 through 31 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 24) = rightCoefficient (i.val + 24) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+32 through 39 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 32) = rightCoefficient (i.val + 32) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+40 through 47 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 40) = rightCoefficient (i.val + 40) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+48 through 55 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 48) = rightCoefficient (i.val + 48) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+56 through 63 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 56) = rightCoefficient (i.val + 56) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+128 through 135 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+136 through 143 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+144 through 151 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+152 through 159 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+160 through 167 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+168 through 175 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+176 through 183 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+184 through 191 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein power coefficients agree at degree 256
+for the diagonal substitution `t ↦ t / 2`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+64 through 71 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block8 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 64) = rightCoefficient (i.val + 64) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+72 through 79 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block9 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 72) = rightCoefficient (i.val + 72) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+80 through 87 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block10 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 80) = rightCoefficient (i.val + 80) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+88 through 95 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block11 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 88) = rightCoefficient (i.val + 88) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+96 through 103 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block12 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 96) = rightCoefficient (i.val + 96) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+104 through 111 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block13 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 104) = rightCoefficient (i.val + 104) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+112 through 119 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block14 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 112) = rightCoefficient (i.val + 112) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+120 through 127 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block15 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 120) = rightCoefficient (i.val + 120) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+192 through 199 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block24 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 192) = rightCoefficient (i.val + 192) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+200 through 207 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block25 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 200) = rightCoefficient (i.val + 200) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+208 through 215 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block26 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 208) = rightCoefficient (i.val + 208) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+216 through 223 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block27 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 216) = rightCoefficient (i.val + 216) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+224 through 231 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block28 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 224) = rightCoefficient (i.val + 224) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+232 through 239 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block29 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 232) = rightCoefficient (i.val + 232) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+240 through 247 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block30 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 240) = rightCoefficient (i.val + 240) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+248 through 255 for the degree-256 diagonal polynomial under `t ↦ t / 2`. -/
+theorem coefficient_eq_block31 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 248) = rightCoefficient (i.val + 248) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in every degree
+from 0 through 256 for the diagonal substitution `t ↦ t / 2`. -/
+theorem coefficient_eq : ∀ i : Fin 257, leftCoefficient i = rightCoefficient i := by
+  intro i
+  by_cases h0 : i.val < 8
+  · simpa only [Nat.add_zero] using coefficient_eq_block0 ⟨i.val, h0⟩
+  · by_cases h1 : i.val < 16
+    · have he := coefficient_eq_block1 ⟨i.val - 8, by omega⟩
+      simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+    · by_cases h2 : i.val < 24
+      · have he := coefficient_eq_block2 ⟨i.val - 16, by omega⟩
+        simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+      · by_cases h3 : i.val < 32
+        · have he := coefficient_eq_block3 ⟨i.val - 24, by omega⟩
+          simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+        · by_cases h4 : i.val < 40
+          · have he := coefficient_eq_block4 ⟨i.val - 32, by omega⟩
+            simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+          · by_cases h5 : i.val < 48
+            · have he := coefficient_eq_block5 ⟨i.val - 40, by omega⟩
+              simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+            · by_cases h6 : i.val < 56
+              · have he := coefficient_eq_block6 ⟨i.val - 48, by omega⟩
+                simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+              · by_cases h7 : i.val < 64
+                · have he := coefficient_eq_block7 ⟨i.val - 56, by omega⟩
+                  simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+                · by_cases h8 : i.val < 72
+                  · have he := coefficient_eq_block8 ⟨i.val - 64, by omega⟩
+                    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+                  · by_cases h9 : i.val < 80
+                    · have he := coefficient_eq_block9 ⟨i.val - 72, by omega⟩
+                      simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+                    · by_cases h10 : i.val < 88
+                      · have he := coefficient_eq_block10 ⟨i.val - 80, by omega⟩
+                        simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+                      · by_cases h11 : i.val < 96
+                        · have he := coefficient_eq_block11 ⟨i.val - 88, by omega⟩
+                          simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+                        · by_cases h12 : i.val < 104
+                          · have he := coefficient_eq_block12 ⟨i.val - 96, by omega⟩
+                            simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+                          · by_cases h13 : i.val < 112
+                            · have he := coefficient_eq_block13 ⟨i.val - 104, by omega⟩
+                              simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+                            · by_cases h14 : i.val < 120
+                              · have he := coefficient_eq_block14 ⟨i.val - 112, by omega⟩
+                                simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+                              · by_cases h15 : i.val < 128
+                                · have he := coefficient_eq_block15 ⟨i.val - 120, by omega⟩
+                                  simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+                                · by_cases h16 : i.val < 136
+                                  · have he :=
+                                      coefficient_eq_block16 ⟨i.val - 128, by omega⟩
+                                    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+                                  · by_cases h17 : i.val < 144
+                                    · have he :=
+                                        coefficient_eq_block17 ⟨i.val - 136, by omega⟩
+                                      simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+                                    · by_cases h18 : i.val < 152
+                                      · have he :=
+                                          coefficient_eq_block18 ⟨i.val - 144, by omega⟩
+                                        simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+                                      · by_cases h19 : i.val < 160
+                                        · have he :=
+                                            coefficient_eq_block19 ⟨i.val - 152, by omega⟩
+                                          simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+                                        · by_cases h20 : i.val < 168
+                                          · have he :=
+                                              coefficient_eq_block20 ⟨i.val - 160, by omega⟩
+                                            simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+                                          · by_cases h21 : i.val < 176
+                                            · have he :=
+                                                coefficient_eq_block21 ⟨i.val - 168, by omega⟩
+                                              simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+                                            · by_cases h22 : i.val < 184
+                                              · have he :=
+                                                  coefficient_eq_block22 ⟨i.val - 176, by omega⟩
+                                                simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+                                              · by_cases h23 : i.val < 192
+                                                · have he :=
+                                                    coefficient_eq_block23 ⟨i.val - 184, by omega⟩
+                                                  simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+                                                · by_cases h24 : i.val < 200
+                                                  · have he := coefficient_eq_block24 ⟨i.val - 192, by omega⟩
+                                                    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+                                                  · by_cases h25 : i.val < 208
+                                                    · have he := coefficient_eq_block25 ⟨i.val - 200, by omega⟩
+                                                      simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+                                                    · by_cases h26 : i.val < 216
+                                                      · have he := coefficient_eq_block26 ⟨i.val - 208, by omega⟩
+                                                        simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+                                                      · by_cases h27 : i.val < 224
+                                                        · have he := coefficient_eq_block27 ⟨i.val - 216, by omega⟩
+                                                          simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+                                                        · by_cases h28 : i.val < 232
+                                                          · have he := coefficient_eq_block28 ⟨i.val - 224, by omega⟩
+                                                            simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+                                                          · by_cases h29 : i.val < 240
+                                                            · have he := coefficient_eq_block29 ⟨i.val - 232, by omega⟩
+                                                              simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+                                                            · by_cases h30 : i.val < 248
+                                                              · have he := coefficient_eq_block30 ⟨i.val - 240, by omega⟩
+                                                                simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+                                                              · by_cases h31 : i.val < 256
+                                                                · have he := coefficient_eq_block31 ⟨i.val - 248, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+                                                                ·
+                                                                  have he := coefficient_eq_block32
+                                                                    ⟨i.val - 256, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+
+/-- For the degree-256 diagonal polynomial under `t ↦ t / 2`, the affine integer
+coefficient list scaled by the common Bernstein denominator equals the direct
+Bernstein expansion with integer weights scaled by `2 ^ 256`. -/
+theorem scaled_affine_eq_direct :
+    Polynomial.Int.scale Diagonal02.bernsteinDenominator
+      (Polynomial.Int.affine 256 (fun k ↦ Leaves.diagonalTree.get k) (0) 1 2) =
+    Polynomial.Int.scale ((2 : ℤ) ^ 256)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        256 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.identity_of_direct_coefficients Data.choose Data.signPower
+    powerA (fun _ ↦ 1) Diagonal02.powerS Data.choose_correct (0) 1 2
+    Diagonal02.bernsteinDenominator powerA_correct (fun m ↦ (one_pow m).symm)
+    Diagonal02.powerS_correct
+  intro i
+  have h := coefficient_eq i
+  simpa only [leftCoefficient, rightCoefficient, Diagonal02.scaleFactor_correct] using h
+
+/-- The polynomial with the 257 ascending diagonal numerator coefficients is strictly
+positive at `t / 2` for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate (List.ofFn (fun k : Fin 257 ↦ (Leaves.diagonalTree.get k : ℚ)))
+      ((((0 : ℤ) : ℚ) / (2 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 256 (fun k ↦ Leaves.diagonalTree.get k)
+    (fun k ↦ bernsteinTree.get k) (0) 1 2 Diagonal02.bernsteinDenominator
+    (by decide +kernel) Diagonal02.bernsteinDenominator_pos coefficients_pos
+    scaled_affine_eq_direct t
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal03
+
+namespace ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal03
+
+/-- The rational diagonal polynomial is strictly positive on the closed interval
+`[0, 1/2]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((0 / 1) : ℝ) ((1 / 2) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.Diagonal x := by
+  let t : unitInterval := ⟨(2 : ℝ) * x - (0), by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := _root_.ADMM.UnitCircle.LowerCertificate.Diagonal03.eval_pos_unit t
+  have ht : ((((0 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (2 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Leaves.diagonalCachedRoundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hd : (0 : ℤ) < Leaves.diagonalDenominator := by decide +kernel
+  have hdq : (0 : ℚ) < Leaves.diagonalDenominator := by exact_mod_cast hd
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
+
+end ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal03
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal04
 
@@ -352,6 +1251,108 @@ integer Bernstein weights for `t ↦ (2 + t) / 4`, scaled by `4 ^ 256`. -/
 def rightCoefficient (j : ℕ) : ℤ := Diagonal01.scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     256 (fun k ↦ bernsteinTree.get k) j
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+0 through 7 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 0) = rightCoefficient (i.val + 0) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+8 through 15 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 8) = rightCoefficient (i.val + 8) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+16 through 23 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 16) = rightCoefficient (i.val + 16) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+24 through 31 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 24) = rightCoefficient (i.val + 24) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+32 through 39 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 32) = rightCoefficient (i.val + 32) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+40 through 47 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 40) = rightCoefficient (i.val + 40) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+48 through 55 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 48) = rightCoefficient (i.val + 48) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+56 through 63 for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 56) = rightCoefficient (i.val + 56) := by
+  decide +kernel
+
+/-- In degrees 128 through 135, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- In degrees 136 through 143, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- In degrees 144 through 151, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- In degrees 152 through 159, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- In degrees 160 through 167, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- In degrees 168 through 175, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- In degrees 176 through 183, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- In degrees 184 through 191, the scaled affine and direct Bernstein coefficients
+agree for the degree-256 diagonal polynomial under `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degree 256
+for the substitution `t ↦ (2 + t) / 4`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
 
 end ADMM.UnitCircle.LowerCertificate.Diagonal04
 
@@ -419,6 +1420,204 @@ def rightCoefficient (j : ℕ) : ℤ := scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     256 (fun k ↦ bernsteinTree.get k) j
 
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+0 through 7 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 0) = rightCoefficient (i.val + 0) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+8 through 15 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 8) = rightCoefficient (i.val + 8) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+16 through 23 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 16) = rightCoefficient (i.val + 16) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+24 through 31 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 24) = rightCoefficient (i.val + 24) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+32 through 39 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 32) = rightCoefficient (i.val + 32) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+40 through 47 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 40) = rightCoefficient (i.val + 40) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+48 through 55 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 48) = rightCoefficient (i.val + 48) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+56 through 63 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 56) = rightCoefficient (i.val + 56) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+64 through 71 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block8 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 64) = rightCoefficient (i.val + 64) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+72 through 79 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block9 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 72) = rightCoefficient (i.val + 72) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+80 through 87 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block10 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 80) = rightCoefficient (i.val + 80) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+88 through 95 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block11 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 88) = rightCoefficient (i.val + 88) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+96 through 103 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block12 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 96) = rightCoefficient (i.val + 96) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+104 through 111 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block13 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 104) = rightCoefficient (i.val + 104) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+112 through 119 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block14 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 112) = rightCoefficient (i.val + 112) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+120 through 127 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block15 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 120) = rightCoefficient (i.val + 120) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+128 through 135 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+136 through 143 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+144 through 151 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+152 through 159 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+160 through 167 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+168 through 175 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+176 through 183 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree exactly in degrees
+184 through 191 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree at degree 256
+for the diagonal polynomial under the substitution `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+192 through 199 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block24 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 192) = rightCoefficient (i.val + 192) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+200 through 207 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block25 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 200) = rightCoefficient (i.val + 200) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+208 through 215 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block26 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 208) = rightCoefficient (i.val + 208) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+216 through 223 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block27 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 216) = rightCoefficient (i.val + 216) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+224 through 231 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block28 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 224) = rightCoefficient (i.val + 224) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+232 through 239 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block29 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 232) = rightCoefficient (i.val + 232) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+240 through 247 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block30 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 240) = rightCoefficient (i.val + 240) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+248 through 255 for the degree-256 diagonal polynomial under `t ↦ (6 + t) / 8`. -/
+theorem coefficient_eq_block31 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 248) = rightCoefficient (i.val + 248) := by
+  decide +kernel
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal05
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal06
@@ -458,4 +1657,357 @@ def rightCoefficient (j : ℕ) : ℤ := Diagonal05.scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     256 (fun k ↦ bernsteinTree.get k) j
 
+/-- In degrees 64 through 71, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block8 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 64) = rightCoefficient (i.val + 64) := by
+  decide +kernel
+
+/-- In degrees 72 through 79, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block9 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 72) = rightCoefficient (i.val + 72) := by
+  decide +kernel
+
+/-- In degrees 80 through 87, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block10 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 80) = rightCoefficient (i.val + 80) := by
+  decide +kernel
+
+/-- In degrees 88 through 95, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block11 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 88) = rightCoefficient (i.val + 88) := by
+  decide +kernel
+
+/-- In degrees 96 through 103, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block12 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 96) = rightCoefficient (i.val + 96) := by
+  decide +kernel
+
+/-- In degrees 104 through 111, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block13 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 104) = rightCoefficient (i.val + 104) := by
+  decide +kernel
+
+/-- In degrees 112 through 119, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block14 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 112) = rightCoefficient (i.val + 112) := by
+  decide +kernel
+
+/-- In degrees 120 through 127, the scaled affine expansion and the scaled
+direct Bernstein expansion for `t ↦ (7 + t) / 8` have equal integer power coefficients. -/
+theorem coefficient_eq_block15 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 120) = rightCoefficient (i.val + 120) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+192 through 199 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block24 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 192) = rightCoefficient (i.val + 192) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+200 through 207 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block25 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 200) = rightCoefficient (i.val + 200) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+208 through 215 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block26 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 208) = rightCoefficient (i.val + 208) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+216 through 223 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block27 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 216) = rightCoefficient (i.val + 216) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+224 through 231 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block28 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 224) = rightCoefficient (i.val + 224) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+232 through 239 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block29 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 232) = rightCoefficient (i.val + 232) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+240 through 247 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block30 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 240) = rightCoefficient (i.val + 240) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+248 through 255 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block31 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 248) = rightCoefficient (i.val + 248) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+0 through 7 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block0 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 0) = rightCoefficient (i.val + 0) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+8 through 15 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 8) = rightCoefficient (i.val + 8) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+16 through 23 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 16) = rightCoefficient (i.val + 16) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+24 through 31 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 24) = rightCoefficient (i.val + 24) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+32 through 39 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 32) = rightCoefficient (i.val + 32) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+40 through 47 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 40) = rightCoefficient (i.val + 40) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+48 through 55 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 48) = rightCoefficient (i.val + 48) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+56 through 63 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 56) = rightCoefficient (i.val + 56) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+128 through 135 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 128) = rightCoefficient (i.val + 128) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+136 through 143 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 136) = rightCoefficient (i.val + 136) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+144 through 151 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 144) = rightCoefficient (i.val + 144) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+152 through 159 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 152) = rightCoefficient (i.val + 152) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+160 through 167 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block20 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 160) = rightCoefficient (i.val + 160) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+168 through 175 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block21 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 168) = rightCoefficient (i.val + 168) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+176 through 183 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block22 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 176) = rightCoefficient (i.val + 176) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degrees
+184 through 191 for the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block23 : ∀ i : Fin 8,
+    leftCoefficient (i.val + 184) = rightCoefficient (i.val + 184) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein integer coefficients agree in degree 256
+for the substitution `t ↦ (7 + t) / 8`. -/
+theorem coefficient_eq_block32 : ∀ i : Fin 1,
+    leftCoefficient (i.val + 256) = rightCoefficient (i.val + 256) := by
+  decide +kernel
+
+/-- The scaled affine and direct Bernstein expansions for `t ↦ (7 + t) / 8`
+have equal integer power coefficients in every degree from 0 through 256. -/
+theorem coefficient_eq : ∀ i : Fin 257, leftCoefficient i = rightCoefficient i := by
+  intro i
+  by_cases h0 : i.val < 8
+  · simpa only [Nat.add_zero] using coefficient_eq_block0 ⟨i.val, h0⟩
+  · by_cases h1 : i.val < 16
+    · have he := coefficient_eq_block1 ⟨i.val - 8, by omega⟩
+      simpa only [Nat.sub_add_cancel (show 8 ≤ i.val by omega)] using he
+    · by_cases h2 : i.val < 24
+      · have he := coefficient_eq_block2 ⟨i.val - 16, by omega⟩
+        simpa only [Nat.sub_add_cancel (show 16 ≤ i.val by omega)] using he
+      · by_cases h3 : i.val < 32
+        · have he := coefficient_eq_block3 ⟨i.val - 24, by omega⟩
+          simpa only [Nat.sub_add_cancel (show 24 ≤ i.val by omega)] using he
+        · by_cases h4 : i.val < 40
+          · have he := coefficient_eq_block4 ⟨i.val - 32, by omega⟩
+            simpa only [Nat.sub_add_cancel (show 32 ≤ i.val by omega)] using he
+          · by_cases h5 : i.val < 48
+            · have he := coefficient_eq_block5 ⟨i.val - 40, by omega⟩
+              simpa only [Nat.sub_add_cancel (show 40 ≤ i.val by omega)] using he
+            · by_cases h6 : i.val < 56
+              · have he := coefficient_eq_block6 ⟨i.val - 48, by omega⟩
+                simpa only [Nat.sub_add_cancel (show 48 ≤ i.val by omega)] using he
+              · by_cases h7 : i.val < 64
+                · have he := coefficient_eq_block7 ⟨i.val - 56, by omega⟩
+                  simpa only [Nat.sub_add_cancel (show 56 ≤ i.val by omega)] using he
+                · by_cases h8 : i.val < 72
+                  · have he := coefficient_eq_block8 ⟨i.val - 64, by omega⟩
+                    simpa only [Nat.sub_add_cancel (show 64 ≤ i.val by omega)] using he
+                  · by_cases h9 : i.val < 80
+                    · have he := coefficient_eq_block9 ⟨i.val - 72, by omega⟩
+                      simpa only [Nat.sub_add_cancel (show 72 ≤ i.val by omega)] using he
+                    · by_cases h10 : i.val < 88
+                      · have he := coefficient_eq_block10 ⟨i.val - 80, by omega⟩
+                        simpa only [Nat.sub_add_cancel (show 80 ≤ i.val by omega)] using he
+                      · by_cases h11 : i.val < 96
+                        · have he := coefficient_eq_block11 ⟨i.val - 88, by omega⟩
+                          simpa only [Nat.sub_add_cancel (show 88 ≤ i.val by omega)] using he
+                        · by_cases h12 : i.val < 104
+                          · have he := coefficient_eq_block12 ⟨i.val - 96, by omega⟩
+                            simpa only [Nat.sub_add_cancel (show 96 ≤ i.val by omega)] using he
+                          · by_cases h13 : i.val < 112
+                            · have he := coefficient_eq_block13 ⟨i.val - 104, by omega⟩
+                              simpa only [Nat.sub_add_cancel (show 104 ≤ i.val by omega)] using he
+                            · by_cases h14 : i.val < 120
+                              · have he := coefficient_eq_block14 ⟨i.val - 112, by omega⟩
+                                simpa only [Nat.sub_add_cancel (show 112 ≤ i.val by omega)] using he
+                              · by_cases h15 : i.val < 128
+                                · have he := coefficient_eq_block15 ⟨i.val - 120, by omega⟩
+                                  simpa only [Nat.sub_add_cancel (show 120 ≤ i.val by omega)] using he
+                                · by_cases h16 : i.val < 136
+                                  · have he := coefficient_eq_block16 ⟨i.val - 128, by omega⟩
+                                    simpa only [Nat.sub_add_cancel (show 128 ≤ i.val by omega)] using he
+                                  · by_cases h17 : i.val < 144
+                                    · have he := coefficient_eq_block17 ⟨i.val - 136, by omega⟩
+                                      simpa only [Nat.sub_add_cancel (show 136 ≤ i.val by omega)] using he
+                                    · by_cases h18 : i.val < 152
+                                      · have he := coefficient_eq_block18 ⟨i.val - 144, by omega⟩
+                                        simpa only [Nat.sub_add_cancel (show 144 ≤ i.val by omega)] using he
+                                      · by_cases h19 : i.val < 160
+                                        · have he := coefficient_eq_block19 ⟨i.val - 152, by omega⟩
+                                          simpa only [Nat.sub_add_cancel (show 152 ≤ i.val by omega)] using he
+                                        · by_cases h20 : i.val < 168
+                                          · have he := coefficient_eq_block20 ⟨i.val - 160, by omega⟩
+                                            simpa only [Nat.sub_add_cancel (show 160 ≤ i.val by omega)] using he
+                                          · by_cases h21 : i.val < 176
+                                            · have he := coefficient_eq_block21 ⟨i.val - 168, by omega⟩
+                                              simpa only [Nat.sub_add_cancel (show 168 ≤ i.val by omega)] using he
+                                            · by_cases h22 : i.val < 184
+                                              · have he := coefficient_eq_block22 ⟨i.val - 176, by omega⟩
+                                                simpa only [Nat.sub_add_cancel (show 176 ≤ i.val by omega)] using he
+                                              · by_cases h23 : i.val < 192
+                                                · have he := coefficient_eq_block23 ⟨i.val - 184, by omega⟩
+                                                  simpa only [Nat.sub_add_cancel (show 184 ≤ i.val by omega)] using he
+                                                · by_cases h24 : i.val < 200
+                                                  · have he := coefficient_eq_block24 ⟨i.val - 192, by omega⟩
+                                                    simpa only [Nat.sub_add_cancel (show 192 ≤ i.val by omega)] using he
+                                                  · by_cases h25 : i.val < 208
+                                                    · have he := coefficient_eq_block25 ⟨i.val - 200, by omega⟩
+                                                      simpa only [Nat.sub_add_cancel (show 200 ≤ i.val by omega)] using he
+                                                    · by_cases h26 : i.val < 216
+                                                      · have he := coefficient_eq_block26 ⟨i.val - 208, by omega⟩
+                                                        simpa only [Nat.sub_add_cancel (show 208 ≤ i.val by omega)] using he
+                                                      · by_cases h27 : i.val < 224
+                                                        · have he := coefficient_eq_block27 ⟨i.val - 216, by omega⟩
+                                                          simpa only [Nat.sub_add_cancel (show 216 ≤ i.val by omega)] using he
+                                                        · by_cases h28 : i.val < 232
+                                                          · have he := coefficient_eq_block28 ⟨i.val - 224, by omega⟩
+                                                            simpa only [Nat.sub_add_cancel (show 224 ≤ i.val by omega)] using he
+                                                          · by_cases h29 : i.val < 240
+                                                            · have he := coefficient_eq_block29 ⟨i.val - 232, by omega⟩
+                                                              simpa only [Nat.sub_add_cancel (show 232 ≤ i.val by omega)] using he
+                                                            · by_cases h30 : i.val < 248
+                                                              · have he := coefficient_eq_block30 ⟨i.val - 240, by omega⟩
+                                                                simpa only [Nat.sub_add_cancel (show 240 ≤ i.val by omega)] using he
+                                                              · by_cases h31 : i.val < 256
+                                                                · have he := coefficient_eq_block31 ⟨i.val - 248, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 248 ≤ i.val by omega)] using he
+                                                                ·
+                                                                  have he := coefficient_eq_block32 ⟨i.val - 256, by omega⟩
+                                                                  simpa only [Nat.sub_add_cancel (show 256 ≤ i.val by omega)] using he
+
+/-- For the degree-256 diagonal polynomial under `t ↦ (7 + t) / 8`, the affine integer
+coefficient list scaled by the common Bernstein denominator equals the direct
+Bernstein expansion with integer weights scaled by `8 ^ 256`. -/
+theorem scaled_affine_eq_direct :
+    Polynomial.Int.scale Diagonal05.bernsteinDenominator
+      (Polynomial.Int.affine 256 (fun k ↦ Leaves.diagonalTree.get k) (7) 1 8) =
+    Polynomial.Int.scale ((8 : ℤ) ^ 256)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        256 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.identity_of_direct_coefficients Data.choose Data.signPower
+    powerA (fun _ ↦ 1) Diagonal05.powerS Data.choose_correct (7) 1 8
+    Diagonal05.bernsteinDenominator powerA_correct (fun m ↦ (one_pow m).symm)
+    Diagonal05.powerS_correct
+  intro i
+  have h := coefficient_eq i
+  simpa only [leftCoefficient, rightCoefficient, Diagonal05.scaleFactor_correct] using h
+
+/-- The polynomial with the 257 ascending diagonal numerator coefficients is strictly
+positive at `(7 + t) / 8` for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate (List.ofFn (fun k : Fin 257 ↦ (Leaves.diagonalTree.get k : ℚ)))
+      ((((7 : ℤ) : ℚ) / (8 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 256 (fun k ↦ Leaves.diagonalTree.get k)
+    (fun k ↦ bernsteinTree.get k) (7) 1 8 Diagonal05.bernsteinDenominator
+    (by decide +kernel) Diagonal05.bernsteinDenominator_pos coefficients_pos
+    scaled_affine_eq_direct t
+
 end ADMM.UnitCircle.LowerCertificate.Diagonal06
+
+namespace ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal06
+
+/-- The rational diagonal polynomial is strictly positive on the closed interval
+`[7/8, 1]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((7 / 8) : ℝ) ((1 / 1) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.Diagonal x := by
+  let t : unitInterval := ⟨(8 : ℝ) * x - (7), by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := _root_.ADMM.UnitCircle.LowerCertificate.Diagonal06.eval_pos_unit t
+  have ht : ((((7 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Leaves.diagonalCachedRoundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hd : (0 : ℤ) < Leaves.diagonalDenominator := by decide +kernel
+  have hdq : (0 : ℚ) < Leaves.diagonalDenominator := by exact_mod_cast hd
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
+
+end ADMM.UnitCircle.LowerCertificate.Certificates.Diagonal06

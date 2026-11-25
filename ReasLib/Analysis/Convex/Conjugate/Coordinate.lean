@@ -71,4 +71,11 @@ theorem fenchelBiconjugate_eq_biconjugate_function {n : ℕ} (φ : (Fin n → �
     rw [fenchelConjugate_eq_conjugate_function]
     exact hy.symm
 
+/-- The biconjugate lies below any finite upper bound for the original value. -/
+lemma fenchelBiconjugate_le_of_le {m : ℕ} {φ : (Fin m → ℝ) → EReal}
+    {x : Fin m → ℝ} {c : ℝ} (h : φ x ≤ (c : EReal)) :
+    ERealConvex.fenchelBiconjugate φ x ≤ (c : EReal) := by
+  rw [fenchelBiconjugate_eq_biconjugate_function]
+  exact (biconjugate_function_apply_le φ x).trans h
+
 end ERealConvex

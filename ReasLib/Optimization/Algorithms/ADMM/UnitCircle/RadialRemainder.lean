@@ -25,6 +25,25 @@ theorem supplySymbol_radial_identity {ℓ : ℕ} (c : LagWeights ℓ) (α γ : �
   ext i j
   exact (supplySymbol_radialExpansion c γ i j).identity α z
 
+/-- For `α ≤ 1`, pointwise scalar lower bounds `a` for the unit-discount
+supply and `b` for its radial remainder give the scalar lower bound
+`a + (1 - α) * b` for the actual discounted supply. -/
+theorem supplySymbol_radial_lower_bound {ℓ : ℕ} (c : LagWeights ℓ)
+    {α γ a b : ℝ} (ha : α ≤ 1) (z : ℂ)
+    (hQ : (supplySymbol c 1 γ z -
+      (a : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef)
+    (hR : (supplyRadialRemainder c γ α z -
+      (b : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef) :
+    (supplySymbol c α γ z -
+      ((a + (1 - α) * b : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef := by
+  have h := hQ.add (hR.smul (Complex.zero_le_real.mpr (sub_nonneg.mpr ha)))
+  convert! h using 1
+  rw [supplySymbol_radial_identity]
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Complex.ofReal_add, Complex.ofReal_sub, Complex.ofReal_mul]
+  ring
+
 /-- The constructed remainder is jointly continuous off the pole `z=0`. -/
 theorem supplyRadialRemainder_continuousAt {ℓ : ℕ} (c : LagWeights ℓ)
     (γ : ℝ) (p : ℝ × ℂ) (hp : p.2 ≠ 0) :

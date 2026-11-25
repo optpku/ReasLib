@@ -78,4 +78,41 @@ lemma indicatorLIntegral_mono_set {X : Type*} [MeasurableSpace X]
       exact hxΩ (hΩ'sub hx)
     simp [hxΩ, hxΩ']
 
+/-- The indicator-based lower integral over a set is bounded between `0` and `⊤`. -/
+private lemma indicatorLIntegral_bounds {X : Type*} [MeasurableSpace X]
+    (μ : MeasureTheory.Measure X) (Ω : Set X) (f : X → ENNReal) :
+    0 ≤ indicatorLIntegral μ Ω f ∧ indicatorLIntegral μ Ω f ≤ ⊤ := by
+  constructor
+  · exact bot_le
+  · exact le_top
+
+/-- On a measurable set, the indicator-based lower integral of a measurable function
+lies between zero and infinity and vanishes exactly when the function is zero almost
+everywhere on the set with respect to the ambient measure. -/
+theorem indicatorLIntegral_bounds_and_eq_zero_iff {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    {Ω : Set X} (hΩ : MeasurableSet Ω) {f : X → ENNReal} (hf : Measurable f) :
+    (0 ≤ indicatorLIntegral μ Ω f ∧ indicatorLIntegral μ Ω f ≤ ⊤) ∧
+      (indicatorLIntegral μ Ω f = 0 ↔ ∀ᵐ x ∂μ, x ∈ Ω → f x = 0) := by
+  constructor
+  · exact indicatorLIntegral_bounds μ Ω f
+  · rw [indicatorLIntegral_eq_setLIntegral μ hΩ f]
+    exact MeasureTheory.setLIntegral_eq_zero_iff hΩ hf
+
+/-- Extension by zero of a function on a set to the ambient space. -/
+noncomputable def extendByZero {X : Type*} (Ω : Set X) (f : Ω → ENNReal) : X → ENNReal := by
+  classical
+  exact fun x => if hx : x ∈ Ω then f ⟨x, hx⟩ else 0
+
+/-- On the set, extension by zero equals the original function at the corresponding subtype point. -/
+lemma extendByZero_of_mem {X : Type*} (Ω : Set X) (f : Ω → ENNReal)
+    {x : X} (hx : x ∈ Ω) : extendByZero Ω f x = f ⟨x, hx⟩ := by
+  classical
+  simp [extendByZero, hx]
+
+/-- Outside the set, extension by zero vanishes. -/
+lemma extendByZero_of_notMem {X : Type*} (Ω : Set X) (f : Ω → ENNReal)
+    {x : X} (hx : x ∉ Ω) : extendByZero Ω f x = 0 := by
+  classical
+  simp [extendByZero, hx]
+
 end MeasureTheory

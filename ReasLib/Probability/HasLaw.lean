@@ -86,4 +86,40 @@ theorem JointlyDistributed.hasLaw_map
     HasLaw (fun ω ↦ (X ω, Y ω)) (Measure.map (fun ω ↦ (X ω, Y ω)) μ) μ :=
   ProbabilityTheory.hasLaw_map μ (hXY.measurable_fst.prodMk hXY.measurable_snd)
 
+/-- On a countable target space, null-measurable singleton fibers already
+give almost-everywhere measurability of the function. -/
+private theorem aemeasurable_of_countable_preimage_singleton_nullMeasurableSet
+    {β : Type*} [MeasurableSpace β] [Countable β] [MeasurableSingletonClass β]
+    {f : Ω → β} {μ : Measure Ω}
+    (hfiber : ∀ x : β, NullMeasurableSet (f ⁻¹' ({x} : Set β)) μ) :
+    AEMeasurable f μ := by
+  have hmeas : @Measurable (NullMeasurableSpace Ω μ) β _ _ f := by
+    -- Proof comment: in the completed measure space, null-measurable singleton fibers become
+    -- genuinely measurable singleton fibers, so `measurable_to_countable'` applies.
+    refine measurable_to_countable' ?_
+    intro x
+    exact hfiber x
+  have hnull : NullMeasurable f μ := hmeas
+  -- Proof comment: measurable maps on the completed space are null measurable for `μ`, and
+  -- countably generated target spaces upgrade null measurability to a.e.-measurability.
+  exact hnull.aemeasurable
+
+/-- If a countable-valued random variable has null-measurable singleton
+fibers with the correct singleton masses, then those singleton masses determine its full law. -/
+theorem hasLaw_of_countable_preimage_singleton
+    {β : Type*} [MeasurableSpace β] [Countable β] [MeasurableSingletonClass β]
+    {f : Ω → β} {μ : Measure Ω} {ν : Measure β}
+    (hfiber : ∀ x : β, NullMeasurableSet (f ⁻¹' ({x} : Set β)) μ)
+    (hmass : ∀ x : β, μ (f ⁻¹' ({x} : Set β)) = ν ({x} : Set β)) :
+    HasLaw f ν μ := by
+  have hf : AEMeasurable f μ :=
+    aemeasurable_of_countable_preimage_singleton_nullMeasurableSet hfiber
+  refine ⟨hf, ?_⟩
+  refine Measure.ext_of_singleton (μ := Measure.map f μ) (ν := ν) ?_
+  intro x
+  -- Proof comment: on a countable discrete codomain, equality of all singleton masses determines
+  -- the whole pushforward measure.
+  rw [Measure.map_apply_of_aemeasurable hf (measurableSet_singleton x)]
+  exact hmass x
+
 end ProbabilityTheory

@@ -4,11 +4,79 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Real.Sqrt
 
 namespace ReasLib.Optimization.Duality
 
 universe u v
+
+/-- If `D₂` is positive and `μ₁ = lambda₁ * opNorm12 * √(D₂ / D₁)`, the first
+smoothing contribution `μ₁ * D₁` equals `lambda₁ * opNorm12 * √(D₁ * D₂)`. -/
+private lemma first_smoothing_contribution_eq
+    {D₁ D₂ lambda₁ μ₁ opNorm12 : ℝ}
+    (hD₂ : 0 < D₂)
+    (hμ₁ : μ₁ = lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) :
+    μ₁ * D₁ = lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) := by
+  -- Substitute the parametrization of `μ₁` and normalize the square root factor.
+  calc
+    μ₁ * D₁ = (lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) * D₁ := by
+      rw [hμ₁]
+    _ = lambda₁ * opNorm12 * (Real.sqrt (D₂ / D₁) * D₁) := by
+      ring
+    _ = lambda₁ * opNorm12 * Real.sqrt (D₂ * D₁) := by
+      rw [Real.sqrt_div_mul_eq_sqrt_mul hD₂.le]
+    _ = lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) := by
+      rw [mul_comm D₂ D₁]
+
+/-- If `D₁` is positive and `μ₂ = lambda₂ * opNorm12 * √(D₁ / D₂)`, the second
+smoothing contribution `μ₂ * D₂` equals `lambda₂ * opNorm12 * √(D₁ * D₂)`. -/
+private lemma second_smoothing_contribution_eq
+    {D₁ D₂ lambda₂ μ₂ opNorm12 : ℝ}
+    (hD₁ : 0 < D₁)
+    (hμ₂ : μ₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) :
+    μ₂ * D₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := by
+  -- Substitute the parametrization of `μ₂` and normalize the symmetric square root factor.
+  calc
+    μ₂ * D₂ = (lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) * D₂ := by
+      rw [hμ₂]
+    _ = lambda₂ * opNorm12 * (Real.sqrt (D₁ / D₂) * D₂) := by
+      ring
+    _ = lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := by
+      rw [Real.sqrt_div_mul_eq_sqrt_mul hD₁.le]
+
+-- Proof sketch: substitute the defining formulas for `μ₁` and `μ₂` into the assumed duality-gap
+-- bound, use `D₁ > 0` and `D₂ > 0` to simplify
+-- `Real.sqrt (D₂ / D₁) * D₁ = Real.sqrt (D₁ * D₂)` and
+-- `Real.sqrt (D₁ / D₂) * D₂ = Real.sqrt (D₁ * D₂)`, and then factor the common term
+-- `opNorm12 * Real.sqrt (D₁ * D₂)`.
+/-- For positive `D₁` and `D₂`, suppose the smoothing parameters are
+`μ₁ = lambda₁ * opNorm12 * √(D₂ / D₁)` and
+`μ₂ = lambda₂ * opNorm12 * √(D₁ / D₂)`. If the pointwise primal-dual gap
+`f xBar - φ uBar` is at most `μ₁ * D₁ + μ₂ * D₂`, it is at most
+`(lambda₁ + lambda₂) * opNorm12 * √(D₁ * D₂)`. -/
+public theorem gap_le_symmetric_smoothing_bound
+    {X : Type u} {U : Type v}
+    {f : X → ℝ} {φ : U → ℝ} {xBar : X} {uBar : U}
+    {D₁ D₂ lambda₁ lambda₂ μ₁ μ₂ opNorm12 : ℝ}
+    (hD₁ : 0 < D₁) (hD₂ : 0 < D₂)
+    (hμ₁ : μ₁ = lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁))
+    (hμ₂ : μ₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂))
+    (hgap : f xBar - φ uBar ≤ μ₁ * D₁ + μ₂ * D₂) :
+    f xBar - φ uBar ≤ (lambda₁ + lambda₂) * opNorm12 * Real.sqrt (D₁ * D₂) := by
+  -- Rewrite both smoothing contributions to the same geometric-mean scale.
+  rw [first_smoothing_contribution_eq hD₂ hμ₁,
+    second_smoothing_contribution_eq hD₁ hμ₂] at hgap
+  -- Factor the common term `opNorm12 * √(D₁ D₂)` from the budget.
+  calc
+    f xBar - φ uBar
+        ≤ lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) +
+            lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := hgap
+    _ = (lambda₁ + lambda₂) * opNorm12 * Real.sqrt (D₁ * D₂) := by
+      ring
 
 variable {E : Type u} {U : Type v} {α : Type*} [AddCommGroup α] [Preorder α]
   [AddLeftMono α] [AddRightMono α]
@@ -40,6 +108,44 @@ public theorem decomposition_mem_Icc_and_gap_le
   refine ⟨?_, h_gap⟩
   rw [Set.mem_Icc]
   exact ⟨h_nonneg, h_le_gap⟩
+
+/-- Suppose the smoothed primal value `fμ₂ μ₂ x` is bounded below by `f x - μ₂ * D2`
+for every `μ₂` and `x`. If at each stage `k` the smoothed value at `barx k` and parameter
+`4 * L2phi / ((k + 1) * (k + 2))` is at most the dual value `φ (baru k)`, then the
+primal-dual gap `f (barx k) - φ (baru k)` is at most `4 * L2phi * D2 / ((k + 1) * (k + 2))`. -/
+public theorem gap_le_inverse_quadratic_of_smoothed_le
+    {X : Type u} {U : Type v} {f : X → ℝ} {φ : U → ℝ} {fμ₂ : ℝ → X → ℝ}
+    {barx : ℕ → X} {baru : ℕ → U} {L2phi D2 : ℝ}
+    (happrox : ∀ μ₂ x, f x - μ₂ * D2 ≤ fμ₂ μ₂ x)
+    (hscheme :
+      ∀ k : ℕ,
+        fμ₂ ((4 * L2phi) / (((k : ℝ) + 1) * ((k : ℝ) + 2))) (barx k) ≤ φ (baru k))
+    (k : ℕ) :
+    f (barx k) - φ (baru k) ≤
+      (4 * L2phi * D2) / (((k : ℝ) + 1) * ((k : ℝ) + 2)) := by
+  let μk : ℝ := (4 * L2phi) / (((k : ℝ) + 1) * ((k : ℝ) + 2))
+  have h_shifted : f (barx k) - μk * D2 ≤ φ (baru k) :=
+    (happrox μk (barx k)).trans (hscheme k)
+  have h_gap : f (barx k) - φ (baru k) ≤ μk * D2 :=
+    sub_le_iff_le_add'.mpr (sub_le_iff_le_add.mp h_shifted)
+  simpa only [μk, div_mul_eq_mul_div] using h_gap
+
+/-- If the smoothed primal value `fμ₂ xBar` is at least `f xBar - μ₂ * D₂`,
+lies between `φ uBar` and `f xBar`, and has residual smoothed gap
+`fμ₂ xBar - φ uBar` at most `r`, then the primal-dual gap `f xBar - φ uBar`
+lies in the closed interval `[0, μ₂ * D₂ + r]`. -/
+public theorem gap_mem_Icc_of_smoothed_lower_approximation
+    {Q₁ : Type u} {Q₂ : Type v}
+    {f fμ₂ : Q₁ → ℝ} {φ : Q₂ → ℝ} {μ₂ D₂ r : ℝ}
+    {xBar : Q₁} {uBar : Q₂}
+    (happrox : f xBar - μ₂ * D₂ ≤ fμ₂ xBar)
+    (hφ_le : φ uBar ≤ fμ₂ xBar) (hresidual : fμ₂ xBar - φ uBar ≤ r)
+    (hsmoothed_le : fμ₂ xBar ≤ f xBar) :
+    f xBar - φ uBar ∈ Set.Icc 0 (μ₂ * D₂ + r) := by
+  have hsmoothing_defect : f xBar - fμ₂ xBar ≤ μ₂ * D₂ := by
+    linarith
+  refine Set.mem_Icc.mpr ⟨sub_nonneg.mpr (le_trans hφ_le hsmoothed_le), ?_⟩
+  linarith
 
 section
 

@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Util.Notation3
 
 @[expose] public section
@@ -54,5 +56,80 @@ theorem block_coordinate_update_eq_update
   · subst j
     simp [block_coordinate_update]
   · simp [block_coordinate_update, Function.update, hj]
+
+
+/-- A zero displacement in any block leaves the point unchanged. -/
+@[simp] theorem block_coordinate_update_zero
+    (x : (i : ι) → Ei i) (i : ι) :
+    block_coordinate_update x i 0 = x := by
+  funext j
+  by_cases hji : j = i
+  · subst j
+    simp
+  · exact block_coordinate_update_apply_ne x 0 hji
+
+end
+
+section
+
+variable {ι : Type u} {Ei : ι → Type v}
+variable [∀ i, AddMonoid (Ei i)]
+
+/-- Two successive updates in the same block add their displacements in order. -/
+theorem block_coordinate_update_add
+    {i : ι} (x : (j : ι) → Ei j) (d e : Ei i) :
+    block_coordinate_update (block_coordinate_update x i d) i e =
+      block_coordinate_update x i (d + e) := by
+  funext j
+  by_cases hji : j = i
+  · subst j
+    simp [add_assoc]
+  · simp [block_coordinate_update_apply_ne, hji]
+
+end
+
+section
+
+variable {ι : Type u} {Ei : ι → Type v}
+variable [∀ i, AddCommGroup (Ei i)]
+
+/-- Displacing block `i` by the residual to `yi` makes its updated value equal to `yi`. -/
+@[simp] theorem block_coordinate_update_apply_target
+    (x : (i : ι) → Ei i) (i : ι) (yi : Ei i) :
+    block_coordinate_update x i (yi - x i) i = yi := by
+  rw [block_coordinate_update_apply_same, add_comm, sub_add_cancel]
+
+/-- Displacing block `i` by the residual to `yi` is direct replacement by `yi`. -/
+theorem block_coordinate_update_eq_update_target
+    [DecidableEq ι] (x : (i : ι) → Ei i) (i : ι) (yi : Ei i) :
+    block_coordinate_update x i (yi - x i) = Function.update x i yi := by
+  rw [block_coordinate_update_eq_update, add_comm, sub_add_cancel]
+
+/-- Following a displacement `d` by the residual `e - d` yields the displacement `e`
+from the original point. -/
+theorem block_coordinate_update_sub
+    {i : ι} (x : (j : ι) → Ei j) (d e : Ei i) :
+    block_coordinate_update (block_coordinate_update x i d) i (e - d) =
+      block_coordinate_update x i e := by
+  rw [block_coordinate_update_add, add_comm d, sub_add_cancel]
+
+/-- At a fixed base point and block, affine combinations of updated points agree with
+updating by the affine combination of their displacements. -/
+theorem block_coordinate_update_affine_combination
+    [∀ i, Module ℝ (Ei i)]
+    {i : ι} (x : (j : ι) → Ei j) (d e : Ei i)
+    {a b : ℝ} (hab : a + b = 1) :
+    a • block_coordinate_update x i d + b • block_coordinate_update x i e =
+      block_coordinate_update x i (a • d + b • e) := by
+  funext j
+  simp only [Pi.add_apply, Pi.smul_apply]
+  by_cases hji : j = i
+  · subst j
+    calc
+      _ = (a • x i + b • x i) + (a • d + b • e) := by
+        simp only [block_coordinate_update_apply_same, smul_add, add_add_add_comm]
+      _ = _ := by
+        rw [← add_smul, hab, one_smul, block_coordinate_update_apply_same]
+  · simp only [block_coordinate_update_apply_ne _ _ hji, ← add_smul, hab, one_smul]
 
 end

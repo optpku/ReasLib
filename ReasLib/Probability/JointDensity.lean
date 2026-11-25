@@ -6,6 +6,8 @@ public import Mathlib.Probability.Kernel.CompProdEqIff
 public import Mathlib.Probability.Kernel.CondDistrib
 public import Mathlib.Probability.Kernel.WithDensity
 import ReasLib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -382,5 +384,174 @@ theorem condDistrib_apply_ae_eq_lintegral_densityRatio
     (P := P) (X := X) (Y := Y) (f := f) hf hXY_law] with x hx
   rw [hx, Kernel.withDensity_apply' (Kernel.const ℝ (volume : Measure ℝ)) hratio_meas x s,
     Kernel.const_apply]
+
+/-- Swapping the coordinates of a joint Lebesgue density pushes forward its measure
+to the measure with the swapped density. -/
+private lemma map_swap_withDensity_jointDensity {f : ℝ → ℝ → ENNReal}
+    (hf : Measurable fun z : ℝ × ℝ ↦ f z.1 z.2) :
+    ((((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+        fun z : ℝ × ℝ ↦ f z.1 z.2)).map Prod.swap
+      = (((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+          fun z : ℝ × ℝ ↦ f z.2 z.1) := by
+  have hswap : MeasurePreserving
+      (MeasurableEquiv.prodComm : ℝ × ℝ ≃ᵐ ℝ × ℝ)
+      ((volume : Measure ℝ).prod volume) ((volume : Measure ℝ).prod volume) :=
+    ⟨measurable_swap, Measure.prod_swap⟩
+  exact hswap.map_withDensity_equiv _ hf
+
+/-- Integrating against the flipped density-ratio kernel gives the quotient of the two
+real Lebesgue integrals when the marginal density is finite and positive. -/
+private lemma integralCondKernelEqJointDensityRatio
+    {f : ℝ → ℝ → ENNReal} (h : ℝ → ℝ)
+    (hf : Measurable fun z : ℝ × ℝ ↦ f z.1 z.2) {y : ℝ}
+    (hy_pos : 0 < fstMarginalDensity (fun y x ↦ f x y) y)
+    (hy_top : fstMarginalDensity (fun y x ↦ f x y) y < ⊤) :
+    ∫ x, h x ∂(Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+        (fun y x ↦ f x y / fstMarginalDensity (fun y x ↦ f x y) y) y)
+      = (∫ x, h x * (f x y).toReal) / (∫ x, (f x y).toReal) := by
+  let d : ℝ≥0∞ := fstMarginalDensity (fun y x ↦ f x y) y
+  have hf_flip : Measurable fun z : ℝ × ℝ ↦ f z.2 z.1 := hf.comp measurable_swap
+  have hd_meas : Measurable (fun y : ℝ ↦ fstMarginalDensity (fun y x ↦ f x y) y) :=
+    measurable_fstMarginalDensity hf_flip
+  have hratio_meas :
+      Measurable (Function.uncurry fun y x ↦ f x y / fstMarginalDensity (fun y x ↦ f x y) y) :=
+    hf_flip.div (hd_meas.comp measurable_fst)
+  have hfiber_meas : Measurable fun x : ℝ ↦ f x y := by
+    exact hf.comp (measurable_id.prodMk measurable_const)
+  have hfiber_lt_top : ∫⁻ x, f x y ∂(volume : Measure ℝ) < ⊤ := by
+    simpa [d, fstMarginalDensity] using hy_top
+  have hfiber_ae_lt_top : ∀ᵐ x ∂(volume : Measure ℝ), f x y < ⊤ :=
+    ae_lt_top hfiber_meas hfiber_lt_top.ne
+  have hd_ne_zero : d ≠ 0 := ne_of_gt hy_pos
+  have hratio_ae_lt_top : ∀ᵐ x ∂(volume : Measure ℝ), f x y / d < ⊤ := by
+    filter_upwards [hfiber_ae_lt_top] with x hx
+    exact ENNReal.div_lt_top hx.ne hd_ne_zero
+  have hden :
+      (∫ x, (f x y).toReal ∂(volume : Measure ℝ)) = d.toReal := by
+    rw [integral_toReal hfiber_meas.aemeasurable hfiber_ae_lt_top]
+    simp [d, fstMarginalDensity]
+  have hkernel_integrand :
+      (fun x : ℝ ↦ ((f x y / d).toReal) * h x) =
+        fun x ↦ (h x * (f x y).toReal) / d.toReal := by
+    funext x
+    rw [ENNReal.toReal_div, div_eq_mul_inv, div_eq_mul_inv]
+    ring
+  -- Proof comment: rewrite the kernel value as a `withDensity` measure on `volume`, convert the
+  -- density to a real scalar, and then pull out the constant denominator.
+  calc
+    ∫ x, h x ∂(Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+        (fun y x ↦ f x y / fstMarginalDensity (fun y x ↦ f x y) y) y)
+      = ∫ x, ((f x y / d).toReal) * h x ∂(volume : Measure ℝ) := by
+          have hratio_fiber_meas :
+              Measurable fun x ↦ f x y / fstMarginalDensity (fun y x ↦ f x y) y :=
+            Measurable.of_uncurry_left hratio_meas
+          rw [Kernel.withDensity_apply _ hratio_meas, Kernel.const_apply,
+            integral_withDensity_eq_integral_toReal_smul hratio_fiber_meas]
+          · simp [smul_eq_mul, d]
+          · simpa [d] using hratio_ae_lt_top
+    _ = ∫ x, (h x * (f x y).toReal) / d.toReal ∂(volume : Measure ℝ) := by
+          rw [hkernel_integrand]
+    _ = (∫ x, h x * (f x y).toReal ∂(volume : Measure ℝ)) / d.toReal := by
+          rw [integral_div]
+    _ = (∫ x, h x * (f x y).toReal) / (∫ x, (f x y).toReal) := by
+          rw [hden]
+
+variable {P}
+
+-- Proof sketch: identify the conditional expectation of `h ∘ X` given `Y` with the integral of
+-- `h` against the regular conditional distribution of `X` given `Y`, then use the joint-density
+-- hypothesis to compute that conditional distribution by disintegrating the joint law of `(X, Y)`
+-- along the second coordinate and normalizing by the marginal density of `Y`.
+/-- If `X` and `Y` have joint Lebesgue density `f` and `h(X)` is
+integrable, then the conditional expectation of `h(X)` given `Y` is almost surely the ratio of the
+`x`-integral of `h(x) f(x, Y)` and the `x`-integral of `f(x, Y)`. -/
+theorem condExp_comp_right_ae_eq_densityRatio
+    {X Y : Ω → ℝ} {f : ℝ → ℝ → ENNReal} {h : ℝ → ℝ}
+    (hf : Measurable fun z : ℝ × ℝ ↦ f z.1 z.2)
+    (h_joint : HasLaw (fun ω ↦ (X ω, Y ω))
+      (((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+        fun z : ℝ × ℝ ↦ f z.1 z.2) P)
+    (hX_meas : Measurable X) (hY_meas : Measurable Y)
+    (hh_meas : Measurable h) (hh_int : Integrable (fun ω ↦ h (X ω)) P) :
+    P[h ∘ X | MeasurableSpace.comap Y (borel ℝ)] =ᵐ[P]
+      fun ω ↦
+        (∫ x, h x * (f x (Y ω)).toReal) /
+          (∫ x, (f x (Y ω)).toReal) := by
+  let g : ℝ → ℝ → ENNReal := fun y x ↦ f x y
+  have hg_meas : Measurable fun z : ℝ × ℝ ↦ g z.1 z.2 := by
+    exact hf.comp measurable_swap
+  have hswap_joint :
+      HasLaw (fun ω ↦ (Y ω, X ω))
+        (((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+          fun z : ℝ × ℝ ↦ g z.1 z.2) P := by
+    have hswap_law :
+        HasLaw Prod.swap
+          (Measure.map Prod.swap
+            ((((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+              fun z : ℝ × ℝ ↦ f z.1 z.2)))
+          ((((volume : Measure ℝ).prod (volume : Measure ℝ)).withDensity
+            fun z : ℝ × ℝ ↦ f z.1 z.2)) := by
+      exact ⟨measurable_swap.aemeasurable, rfl⟩
+    -- Proof comment: swap the coordinates in the given joint law and rewrite the pushed-forward
+    -- density using the swap transport lemma.
+    change HasLaw (fun ω ↦ (Y ω, X ω))
+      (((volume : Measure ℝ).prod volume).withDensity (fun z ↦ f z.2 z.1)) P
+    rw [← map_swap_withDensity_jointDensity hf]
+    exact hswap_law.comp h_joint
+  have hcondKernel :
+      condDistrib X Y P =ᵐ[P.map Y]
+        Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+          (fun y x ↦ g y x / fstMarginalDensity g y) := by
+    simpa [g] using
+      (condDistrib_ae_eq_densityRatio
+        (P := P) (X := Y) (Y := X) (f := g) hg_meas hswap_joint)
+  have hpos :
+      ∀ᵐ y ∂P.map Y, 0 < fstMarginalDensity g y := by
+    simpa [g] using
+      (fstMarginalDensity_pos_ae_of_jointDensity
+        (P := P) (X := Y) (Y := X) (f := g) hg_meas hswap_joint)
+  have hg_marginal_meas : Measurable (fstMarginalDensity g) :=
+    measurable_fstMarginalDensity hg_meas
+  have hY_law :=
+    hasLaw_fst_of_jointDensity (P := P) (X := Y) (Y := X) (f := g)
+      hg_meas hswap_joint
+  have hfinite_ne_top : ∫⁻ y, fstMarginalDensity g y ∂(volume : Measure ℝ) ≠ ∞ := by
+    have hfinite_univ :
+        ((volume : Measure ℝ).withDensity (fstMarginalDensity g)) Set.univ ≠ ∞ := by
+      simpa [hY_law.map_eq] using measure_ne_top (P.map Y) Set.univ
+    simpa [withDensity_apply, Measure.restrict_univ] using hfinite_univ
+  have hfinite_volume :
+      ∀ᵐ y ∂(volume : Measure ℝ), fstMarginalDensity g y < ∞ :=
+    ae_lt_top hg_marginal_meas hfinite_ne_top
+  have hfinite :
+      ∀ᵐ y ∂P.map Y, fstMarginalDensity g y < ∞ := by
+    rw [hY_law.map_eq, ae_withDensity_iff hg_marginal_meas]
+    filter_upwards [hfinite_volume] with y hy _
+    exact hy
+  have hcondInt :
+      P[h ∘ X | MeasurableSpace.comap Y (borel ℝ)] =ᵐ[P]
+        fun ω ↦ ∫ x, h x ∂condDistrib X Y P (Y ω) := by
+    -- Proof comment: rewrite the conditional expectation as an integral against the regular
+    -- conditional law of `X` given `Y`.
+    rw [← BorelSpace.measurable_eq (α := ℝ)]
+    exact condExp_ae_eq_integral_condDistrib hY_meas hX_meas.aemeasurable
+      hh_meas.stronglyMeasurable hh_int
+  have hkernel_comp :
+      (fun ω ↦ condDistrib X Y P (Y ω)) =ᵐ[P]
+        fun ω ↦
+          Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+            (fun y x ↦ g y x / fstMarginalDensity g y) (Y ω) :=
+    ae_eq_comp hY_meas.aemeasurable hcondKernel
+  have hpos_comp :
+      ∀ᵐ ω ∂P, 0 < fstMarginalDensity g (Y ω) :=
+    ae_of_ae_map hY_meas.aemeasurable hpos
+  have hfinite_comp :
+      ∀ᵐ ω ∂P, fstMarginalDensity g (Y ω) < ∞ :=
+    ae_of_ae_map hY_meas.aemeasurable hfinite
+  filter_upwards [hcondInt, hkernel_comp, hpos_comp, hfinite_comp] with ω hω hκ hposω hfiniteω
+  rw [hω, hκ]
+  simpa [g] using
+    integralCondKernelEqJointDensityRatio (f := f) (h := h) hf
+      (y := Y ω) hposω hfiniteω
 
 end ProbabilityTheory

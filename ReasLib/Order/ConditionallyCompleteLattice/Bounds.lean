@@ -1,0 +1,24 @@
+module
+
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-- If every element of a nonempty set `A` is below every element of a nonempty set
+`B`, then `A` is bounded above, `B` is bounded below, and `sSup A ≤ sInf B`. -/
+public theorem csSup_le_csInf_of_forall_le {α : Type*} [ConditionallyCompleteLattice α]
+    {A B : Set α} (hA : A.Nonempty) (hB : B.Nonempty)
+    (h : ∀ x ∈ A, ∀ y ∈ B, x ≤ y) :
+    BddAbove A ∧ BddBelow B ∧ sSup A ≤ sInf B := by
+  obtain ⟨a, ha⟩ := hA
+  obtain ⟨b, hb⟩ := hB
+  refine ⟨⟨b, fun _ hx => h _ hx b hb⟩, ⟨a, fun _ hy => h a ha _ hy⟩, ?_⟩
+  exact csSup_le ⟨a, ha⟩ fun x hx => le_csInf ⟨b, hb⟩ fun y hy => h x hx y hy
+
+/-- For a nonempty bounded-above set `S` and a positive tolerance `ε`, some member
+of `S` lies strictly above `sSup S - ε` and at or below `sSup S`. -/
+public theorem exists_mem_between_sub_csSup {α : Type*} [ConditionallyCompleteLinearOrder α]
+    [AddGroup α] [AddLeftStrictMono α] {S : Set α} (hS : S.Nonempty) (hSb : BddAbove S)
+    {ε : α} (hε : 0 < ε) :
+    ∃ x ∈ S, sSup S - ε < x ∧ x ≤ sSup S := by
+  obtain ⟨x, hxS, hx⟩ := exists_lt_of_lt_csSup hS (sub_lt_self (sSup S) hε)
+  exact ⟨x, hxS, hx, le_csSup hSb hxS⟩

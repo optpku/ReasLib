@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Probability.JointPMF
+import ReasLib.Analysis.Convex.MulLog
 import Mathlib.Tactic.Ring
 
 public section
@@ -77,7 +78,7 @@ theorem posteriorPmf_apply
   rfl
 
 /-- The real-valued posterior weights over the finite hidden space sum to `1`. -/
-private theorem sum_posteriorPmf_toReal_eq_one
+theorem sum_posteriorPmf_toReal_eq_one
     [Fintype X] (joint : Theta → PMF (X × Y)) (theta : Theta) (y : Y)
     (hy : observedPmf joint theta y ≠ 0) :
     ∑ x, (posteriorPmf joint theta y hy x).toReal = 1 := by
@@ -328,6 +329,77 @@ theorem observedLogLikelihood_eq_qFunction_sub_hFunction_of_nonvanishing
       observedLogLikelihood_eq_qFunction_sub_hFunction joint theta thetaV y hV hSupport
     _ = qFunction joint theta thetaV y hV - hFunction joint theta thetaV y hy hV := by
       rw [hH]
+
+/-- Positive real reference posterior mass implies positive real candidate posterior mass
+when the candidate joint mass is nonzero on the reference posterior support. -/
+theorem posteriorPmf_toReal_pos_of_reference_pos
+    [Fintype X] (joint : Theta → PMF (X × Y)) (theta thetaV : Theta) (y : Y)
+    (hy : observedPmf joint theta y ≠ 0) (hV : observedPmf joint thetaV y ≠ 0)
+    (hSupport : ∀ x, posteriorPmf joint thetaV y hV x ≠ 0 → joint theta (x, y) ≠ 0)
+    {x : X} :
+    0 < (posteriorPmf joint thetaV y hV x).toReal →
+      0 < (posteriorPmf joint theta y hy x).toReal := by
+  intro hx
+  have href_ne_zero : posteriorPmf joint thetaV y hV x ≠ 0 := by
+    -- A strictly positive real coercion comes from a nonzero posterior mass.
+    intro hzero
+    simp [hzero] at hx
+  have hjoint_ne_zero : joint theta (x, y) ≠ 0 :=
+    hSupport x href_ne_zero
+  have hpost_ne_zero : posteriorPmf joint theta y hy x ≠ 0 := by
+    -- The support hypothesis keeps the normalized candidate posterior nonzero.
+    rw [posteriorPmf_apply]
+    exact ENNReal.div_ne_zero.2 ⟨hjoint_ne_zero, PMF.apply_ne_top (observedPmf joint theta) y⟩
+  -- Convert the nonzero `ENNReal` posterior mass back to positive real form.
+  exact ENNReal.toReal_pos_iff.mpr
+    ⟨pos_iff_ne_zero.mpr hpost_ne_zero, PMF.apply_lt_top (posteriorPmf joint theta y hy) x⟩
+
+/-- With nonzero observed mass at both parameters and nonzero candidate joint mass on the
+reference posterior support, the entropy correction at `theta` is at most its value
+at `thetaV`. Both corrections use the reference posterior weights. -/
+theorem hFunction_le_self
+    [Fintype X] (joint : Theta → PMF (X × Y)) (theta thetaV : Theta) (y : Y)
+    (hy : observedPmf joint theta y ≠ 0) (hV : observedPmf joint thetaV y ≠ 0)
+    (hSupport : ∀ x, posteriorPmf joint thetaV y hV x ≠ 0 → joint theta (x, y) ≠ 0) :
+    hFunction joint theta thetaV y hy hV ≤ hFunction joint thetaV thetaV y hV hV := by
+  rw [hFunction_def, hFunction_def]
+  simp_rw [conditionalLogLikelihood_def]
+  refine Real.sum_mul_log_le_sum_mul_log_self
+    (fun x ↦ (posteriorPmf joint thetaV y hV x).toReal)
+    (fun x ↦ (posteriorPmf joint theta y hy x).toReal)
+    (fun _ ↦ ENNReal.toReal_nonneg) (fun _ ↦ ENNReal.toReal_nonneg) ?_ ?_
+  · rw [sum_posteriorPmf_toReal_eq_one joint thetaV y hV,
+      sum_posteriorPmf_toReal_eq_one joint theta y hy]
+  · intro x hx
+    exact posteriorPmf_toReal_pos_of_reference_pos joint theta thetaV y hy hV hSupport hx
+
+/-- If the reference observed mass at `y` is nonzero and candidate joint mass is nonzero on
+the reference posterior support, an increase in `qFunction` from `thetaV` to `theta`
+implies a nondecrease in the observed-data log-likelihood at `y`. -/
+theorem observedLogLikelihood_ge_of_qFunction_ge
+    [Fintype X] (joint : Theta → PMF (X × Y)) (theta thetaV : Theta) (y : Y)
+    (hV : observedPmf joint thetaV y ≠ 0)
+    (hSupport : ∀ x, posteriorPmf joint thetaV y hV x ≠ 0 → joint theta (x, y) ≠ 0)
+    (hQ : qFunction joint theta thetaV y hV ≥ qFunction joint thetaV thetaV y hV) :
+    observedLogLikelihood joint theta y ≥ observedLogLikelihood joint thetaV y := by
+  have hy : observedPmf joint theta y ≠ 0 :=
+    observedPmf_ne_zero_of_posterior_support joint theta thetaV y hV hSupport
+  have hSelfSupport : ∀ x, posteriorPmf joint thetaV y hV x ≠ 0 → joint thetaV (x, y) ≠ 0 := by
+    intro x hx hJoint
+    exact hx <| by simp [posteriorPmf_apply, hJoint]
+  calc
+    observedLogLikelihood joint thetaV y
+        = qFunction joint thetaV thetaV y hV - hFunction joint thetaV thetaV y hV hV := by
+      exact observedLogLikelihood_eq_qFunction_sub_hFunction_of_nonvanishing
+        joint thetaV thetaV y hV hV hSelfSupport
+    _ ≤ qFunction joint theta thetaV y hV - hFunction joint thetaV thetaV y hV hV := by
+      exact sub_le_sub_right hQ _
+    _ ≤ qFunction joint theta thetaV y hV - hFunction joint theta thetaV y hy hV := by
+      exact sub_le_sub_left (hFunction_le_self joint theta thetaV y hy hV hSupport) _
+    _ = observedLogLikelihood joint theta y := by
+      exact (observedLogLikelihood_eq_qFunction_sub_hFunction_of_nonvanishing
+        joint theta thetaV y hy hV hSupport
+      ).symm
 
 /-- A one-step discrete EM update from `thetaV` to `thetaNext` for the observed datum
 `y` consists of a nonvanishing observed mass at `thetaV` together with `thetaNext`

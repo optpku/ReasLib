@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.OneVariable.Darboux
 public import ReasLib.Analysis.BoxIntegral.Riemann
+public import ReasLib.Analysis.Calculus.Darboux
 
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Sequences
@@ -93,6 +94,48 @@ def realRationals : Set ℝ :=
 /-- A real number belongs to the rational subset precisely when it is a rational cast. -/
 @[simp] lemma mem_realRationals (x : ℝ) :
     x ∈ realRationals ↔ ∃ q : ℚ, (q : ℝ) = x := Iff.rfl
+
+/-- The complementary Dirichlet function is zero at rational reals and one at irrational reals. -/
+noncomputable def Real.irrationalIndicator (x : ℝ) : ℝ := by
+  classical
+  exact if x ∈ realRationals then 0 else 1
+
+/-- The complementary Dirichlet function vanishes on the rational subset of the reals. -/
+lemma Real.irrationalIndicator_of_mem_realRationals {x : ℝ} (hx : x ∈ realRationals) :
+    Real.irrationalIndicator x = 0 := by
+  classical
+  simp [Real.irrationalIndicator, hx]
+
+/-- The complementary Dirichlet function equals one off the rational subset of the reals. -/
+lemma Real.irrationalIndicator_of_notMem_realRationals {x : ℝ} (hx : x ∉ realRationals) :
+    Real.irrationalIndicator x = 1 := by
+  classical
+  simp [Real.irrationalIndicator, hx]
+
+/-- No differentiable real function has the complementary Dirichlet function as its derivative
+at every real point, since it fails the Darboux intermediate value property. -/
+theorem Real.not_exists_hasDerivAt_irrationalIndicator :
+    ¬ ∃ f : ℝ → ℝ, Differentiable ℝ f ∧ ∀ x, HasDerivAt f (Real.irrationalIndicator x) x := by
+  rintro ⟨f, hf, hderiv⟩
+  obtain ⟨b, hb_irr, hb0, _⟩ := exists_irrational_btwn (show (0 : ℝ) < 1 by norm_num)
+  have h0mem : (0 : ℝ) ∈ realRationals := ⟨0, by simp⟩
+  have hbmem : b ∉ realRationals := by
+    simpa [realRationals, Irrational] using hb_irr
+  have hzero : deriv f 0 = 0 :=
+    (hderiv 0).deriv.trans (Real.irrationalIndicator_of_mem_realRationals h0mem)
+  have hone : deriv f b = 1 :=
+    (hderiv b).deriv.trans (Real.irrationalIndicator_of_notMem_realRationals hbmem)
+  have hy : deriv f 0 < (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) < deriv f b := by
+    rw [hzero, hone]
+    norm_num
+  obtain ⟨c, _, hc⟩ := darboux_deriv hb0 hf.differentiableOn hf.differentiableAt
+    hf.differentiableAt (Or.inl hy)
+  have hhalf : Real.irrationalIndicator c = (1 / 2 : ℝ) := (hderiv c).deriv.symm.trans hc
+  by_cases hcrat : c ∈ realRationals
+  · rw [Real.irrationalIndicator_of_mem_realRationals hcrat] at hhalf
+    norm_num at hhalf
+  · rw [Real.irrationalIndicator_of_notMem_realRationals hcrat] at hhalf
+    norm_num at hhalf
 
 /-- The Dirichlet function is the indicator of the rational subset of the real numbers. -/
 @[simp] lemma Real.dirichlet_apply (x : ℝ) :

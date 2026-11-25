@@ -1,6 +1,9 @@
 module
 
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Topology.Sion
+public import Mathlib.Topology.UnitInterval
 
 public section
 
@@ -90,3 +93,23 @@ theorem minimax_of_continuousOn
     _ = sSup ((fun u ↦ sInf ((fun x ↦ Ψ x u) '' P)) '' S) := hlower_greatest.csSup_eq.symm
 
 end Sion
+
+variable {Q : Type u}
+
+/-- A minimax linearization parameter for `f₁, f₂ : Q → ℝ` is a scalar
+`lam ∈ [0, 1]` such that the extended-real infimum of the pointwise maximum
+`x ↦ max (f₁ x) (f₂ x)` equals the extended-real infimum of the affine combination
+`x ↦ lam * f₁ x + (1 - lam) * f₂ x`. -/
+@[expose] def IsMinimaxLinearizationParameter
+    (f₁ f₂ : Q → ℝ) (lam : unitInterval) : Prop :=
+  sInf (Set.range fun x ↦ ((max (f₁ x) (f₂ x) : ℝ) : EReal)) =
+    sInf (Set.range fun x ↦ ((AffineMap.lineMap (f₂ x) (f₁ x) (lam : ℝ) : ℝ) : EReal))
+
+/-- A weight is a minimax linearization parameter exactly when the extended-real infimum of
+the pointwise maximum equals that of the weighted affine combination. -/
+@[simp] theorem isMinimaxLinearizationParameter_iff
+    (f₁ f₂ : Q → ℝ) (lam : unitInterval) :
+    IsMinimaxLinearizationParameter f₁ f₂ lam ↔
+      sInf (Set.range fun x ↦ ((max (f₁ x) (f₂ x) : ℝ) : EReal)) =
+        sInf (Set.range fun x ↦ ((AffineMap.lineMap (f₂ x) (f₁ x) (lam : ℝ) : ℝ) : EReal)) :=
+  Iff.rfl

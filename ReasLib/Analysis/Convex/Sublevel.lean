@@ -1,0 +1,129 @@
+module
+
+public import ReasLib.Analysis.Convex.FunctionOn
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+public section
+
+open scoped BigOperators
+
+/-- Strict real sublevel sets of a convex function are convex. -/
+lemma convex_sublevel_lt_real_of_convexFunction {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunction f) (r : Real) :
+    Convex ℝ {x | f x < (r : EReal)} := by
+  classical
+  have hf' : ConvexFunctionOn (Set.univ) f := by
+    simpa [ConvexFunction] using hf
+  have hstrict := (convexFunctionOn_univ_iff_strict_inequality (f := f)).1 hf'
+  intro x hx y hy a b ha hb hab
+  by_cases hb0 : b = 0
+  · have ha1 : a = 1 := by linarith [hab, hb0]
+    simpa [hb0, ha1] using hx
+  by_cases ha0 : a = 0
+  · have hb1 : b = 1 := by linarith [hab, ha0]
+    simpa [ha0, hb1] using hy
+  have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
+  have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+  have hb_lt1 : b < 1 := by linarith [hab, ha_pos]
+  have ha_eq : a = 1 - b := by linarith [hab]
+  have hlt :
+      f ((1 - b) • x + b • y) <
+        ((1 - b : Real) : EReal) * (r : EReal) + ((b : Real) : EReal) * (r : EReal) :=
+    hstrict x y r r b hx hy hb_pos hb_lt1
+  have hcalc_real : (1 - b) * r + b * r = r := by ring
+  have hcalc :
+      ((1 - b : Real) : EReal) * (r : EReal) + ((b : Real) : EReal) * (r : EReal)
+        = (r : EReal) := by
+    rw [← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add, hcalc_real]
+  have hcomb : a • x + b • y = (1 - b) • x + b • y := by
+    simp [ha_eq]
+  have hlt' :
+      f (a • x + b • y) <
+        ((1 - b : Real) : EReal) * (r : EReal) + ((b : Real) : EReal) * (r : EReal) := by
+    simpa [hcomb] using hlt
+  exact (lt_of_lt_of_eq hlt' hcalc)
+
+/-- The strict sublevel at `⊤` is the effective domain, hence convex. -/
+lemma convex_sublevel_lt_top_of_convexFunction {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunction f) :
+    Convex ℝ {x | f x < (⊤ : EReal)} := by
+  have hf' : ConvexFunctionOn (Set.univ) f := by
+    simpa [ConvexFunction] using hf
+  have hconv : Convex ℝ (effectiveDomain Set.univ f) :=
+    effectiveDomain_convex (S := Set.univ) (f := f) hf'
+  simpa [effectiveDomain_eq] using hconv
+
+/-- A non-strict sublevel is the intersection of strict real sublevels above it. -/
+lemma sublevel_le_eq_iInter_lt_real {X : Type*} {f : X → EReal} (α : EReal) :
+    {x | f x ≤ α} =
+      ⋂ (β : {β : Real // (α : EReal) < β}), {x | f x < (β : EReal)} := by
+  ext x; constructor
+  · intro hx
+    refine Set.mem_iInter.2 ?_
+    intro β
+    exact lt_of_le_of_lt hx β.property
+  · intro hx
+    have hx' :
+        ∀ β : {β : Real // (α : EReal) < β}, f x < (β : EReal) := by
+      intro β
+      have hxβ : x ∈ {x | f x < (β : EReal)} := (Set.mem_iInter.1 hx) β
+      simpa using hxβ
+    by_contra hnot
+    have hlt : α < f x := lt_of_not_ge hnot
+    obtain ⟨β, hαβ, hβfx⟩ := EReal.exists_between_coe_real hlt
+    have hfx : f x < (β : EReal) := hx' ⟨β, hαβ⟩
+    exact (lt_asymm hβfx hfx)
+
+/-- For any convex function `f` and any `α ∈ [-∞, +∞]`, the level sets
+`{x | f x < α}` and `{x | f x ≤ α}` are convex. -/
+theorem convexFunction_level_sets_convex {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunction f) (α : EReal) :
+    Convex ℝ {x | f x < α} ∧ Convex ℝ {x | f x ≤ α} := by
+  classical
+  have hstrict : Convex ℝ {x | f x < α} := by
+    cases α using EReal.rec with
+    | bot =>
+        have hset : {x | f x < (⊥ : EReal)} = (∅ : Set (Fin n → Real)) := by
+          ext x; simp
+        simpa [hset] using (convex_empty : Convex ℝ (∅ : Set (Fin n → Real)))
+    | coe r =>
+        simpa using (convex_sublevel_lt_real_of_convexFunction (f := f) hf r)
+    | top =>
+        simpa using (convex_sublevel_lt_top_of_convexFunction (f := f) hf)
+  have hle : Convex ℝ {x | f x ≤ α} := by
+    have hconv :
+        ∀ β : {β : Real // (α : EReal) < β}, Convex ℝ {x | f x < (β : EReal)} := by
+      intro β
+      simpa using (convex_sublevel_lt_real_of_convexFunction (f := f) hf (β : Real))
+    simpa [sublevel_le_eq_iInter_lt_real (f := f) (α := α)] using (convex_iInter hconv)
+  exact ⟨hstrict, hle⟩
+
+/-- Let `f_i` be a convex function on `ℝ^n` and `α_i` be a real number for each
+`i ∈ I`. Then `C = {x | f_i(x) ≤ α_i, ∀ i ∈ I}` is a convex set. -/
+lemma convex_iInter_sublevel_sets {n : Nat} {I : Type*}
+    (f : I → (Fin n → Real) → EReal) (α : I → Real) (hf : ∀ i, ConvexFunction (f i)) :
+    Convex ℝ {x | ∀ i, f i x ≤ (α i : EReal)} := by
+  have hconv : ∀ i, Convex ℝ {x | f i x ≤ (α i : EReal)} := by
+    intro i
+    exact (convexFunction_level_sets_convex (f := f i) (α := (α i : EReal)) (hf i)).2
+  simpa [Set.setOf_forall] using (convex_iInter hconv)
+
+/-- A convex extended-real function has convex strict and weak sublevels. Simultaneous
+real sublevel constraints for a family of convex functions define a convex set. When the
+first function avoids `⊥`, it also satisfies Jensen’s inequality for nonnegative weights
+summing to one. -/
+lemma convexity_inequality_analysis {n : Nat} {f : (Fin n → Real) → EReal}
+    (hf : ConvexFunction f) (hnotbot : ∀ x, f x ≠ ⊥) (β : EReal) {I : Type*}
+    (g : I → (Fin n → Real) → EReal) (α : I → Real) (hg : ∀ i, ConvexFunction (g i)) :
+    (Convex ℝ {x | f x < β} ∧ Convex ℝ {x | f x ≤ β}) ∧
+      Convex ℝ {x | ∀ i, g i x ≤ (α i : EReal)} ∧
+      (∀ m : Nat, ∀ w : Fin m → Real, ∀ x : Fin m → (Fin n → Real),
+        (∀ i, 0 ≤ w i) → (Finset.univ.sum (fun i => w i) = 1) →
+          f (Finset.univ.sum (fun i => w i • x i)) ≤
+            Finset.univ.sum (fun i => ((w i : Real) : EReal) * f (x i))) := by
+  refine ⟨convexFunction_level_sets_convex (f := f) hf β, ?_⟩
+  refine ⟨convex_iInter_sublevel_sets (f := g) (α := α) hg, ?_⟩
+  have hf' : ConvexFunctionOn Set.univ f := by
+    simpa [ConvexFunction] using hf
+  simpa using (jensen_inequality_of_convexFunctionOn_univ (f := f) hf' hnotbot)

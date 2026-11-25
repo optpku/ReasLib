@@ -14,12 +14,25 @@ matrix product `xᵀ Q y`.
 -/
 
 open Matrix
+open scoped Matrix
 
 noncomputable section
 
 variable {n : ℕ}
 
 namespace Matrix
+
+/-- Adding a positive scalar multiple of the identity to the Gramian `Kᵀ * K` of a real
+rectangular matrix gives a positive definite matrix. -/
+public theorem posDef_transpose_mul_self_add_smul_one
+    {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
+    (K : Matrix m n ℝ) (α : ℝ) (hα_pos : 0 < α) :
+    (Kᵀ * K + α • (1 : Matrix n n ℝ)).PosDef := by
+  -- Combine the positive semidefinite Gramian with the positive definite scalar shift.
+  have hgram : (Kᵀ * K).PosSemidef := by
+    simpa using Matrix.posSemidef_conjTranspose_mul_self K
+  have hshift : (α • (1 : Matrix n n ℝ)).PosDef := Matrix.PosDef.smul Matrix.PosDef.one hα_pos
+  simpa [add_comm] using hshift.add_posSemidef hgram
 
 /-- The inner product on real coordinate vectors induced by a positive definite matrix
 through `Matrix.toInnerProductSpace`. -/

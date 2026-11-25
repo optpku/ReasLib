@@ -6,9 +6,11 @@ public import ReasLib.Optimization.MixedInteger
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Real.Basic
 public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.Tactic.Linarith
 
 /-! Integer-programming validity results for Gomory fractional cuts. -/
 
@@ -678,10 +680,9 @@ theorem pure_gomory_relaxation_optimal_solution.basic_coordinates_nonnegative_of
   rw [hbasicValue]
   exact hbbarRealNonnegative
 
-/-- Basis-level bookkeeping: `Ā`, `b̄`, and `c̄_N` are the tableau and
-reduced-cost data attached to the integer basis block `A_B`. The ambient linear-program data is
-suppressed, but the source-required basis condition `det A_B ≠ 0` and the exported tableau-side
-properties remain explicit. -/
+/-- The integer basis block `A_B` has nonzero determinant, the reduced costs `c̄_N`
+are nonnegative, and multiplication by `|det A_B|` makes the tableau coefficients `Ā`
+and right-hand sides `b̄` integral. -/
 structure pure_gomory_basis_tableau_data
     [Fintype B] [DecidableEq B]
     (AB : Matrix B B ℤ)
@@ -800,3 +801,70 @@ theorem pure_gomory_basic_coordinates_nonnegative
 
 
 end ReasLib.Optimization.IntegerProgramming
+
+section
+
+variable {n : ℕ}
+
+/-- For a tableau row `x_h + ∑_{j ∈ N} ā_j x_j = b̄` with
+`f_j = ā_j - ⌊ā_j⌋` and `f₀ = b̄ - ⌊b̄⌋`, the associated Gomory fractional cut
+is the halfspace `∑_{j ∈ N} f_j x_j ≥ f₀`. The fractional parts of the rational
+coefficients and right-hand side are cast to real numbers. -/
+@[expose]
+def gomory_fractional_cut
+    (N : Finset (Fin n))
+    (tableauCoeff : Fin n → ℚ)
+    (tableauRhs : ℚ) : Set (Fin n → ℝ) :=
+  {x : Fin n → ℝ |
+    (Int.fract tableauRhs : ℝ) ≤
+      Finset.sum N fun j ↦ (Int.fract (tableauCoeff j) : ℝ) * x j}
+
+/-- Membership in `gomory_fractional_cut N tableauCoeff tableauRhs` is exactly the inequality
+`f₀ ≤ ∑_{j ∈ N} f_j x_j` built from the fractional parts of the tableau row coefficients and
+right-hand side. -/
+@[simp]
+theorem mem_gomory_fractional_cut_iff
+    (N : Finset (Fin n))
+    (tableauCoeff : Fin n → ℚ)
+    (tableauRhs : ℚ)
+    (x : Fin n → ℝ) :
+    x ∈ gomory_fractional_cut N tableauCoeff tableauRhs ↔
+      (Int.fract tableauRhs : ℝ) ≤
+        Finset.sum N fun j ↦ (Int.fract (tableauCoeff j) : ℝ) * x j :=
+  Iff.rfl
+
+/-- The equality with a nonnegative slack variable is an extended formulation whose
+projection to the original variables is exactly the Gomory fractional cut. -/
+theorem gomory_fractional_cut_eq_slack_projection
+    (N : Finset (Fin n))
+    (tableauCoeff : Fin n → ℚ)
+    (tableauRhs : ℚ) :
+    Prod.fst '' {xs : (Fin n → ℝ) × ℝ |
+      (Finset.sum N fun j ↦ -((Int.fract (tableauCoeff j) : ℝ) * xs.1 j)) + xs.2 =
+          -(Int.fract tableauRhs : ℝ) ∧
+        0 ≤ xs.2} =
+      gomory_fractional_cut N tableauCoeff tableauRhs := by
+  apply Set.Subset.antisymm
+  · intro x hx
+    rcases hx with ⟨⟨x', s⟩, hs, rfl⟩
+    rcases hs with ⟨hs_eq, hs_nonneg⟩
+    set cutValue : ℝ :=
+      Finset.sum N fun j ↦ (Int.fract (tableauCoeff j) : ℝ) * x' j
+    have hs_eq' : -cutValue + s = -(Int.fract tableauRhs : ℝ) := by
+      simpa [cutValue] using hs_eq
+    rw [mem_gomory_fractional_cut_iff]
+    linarith
+  · intro x hx
+    rw [mem_gomory_fractional_cut_iff] at hx
+    set cutValue : ℝ :=
+      Finset.sum N fun j ↦ (Int.fract (tableauCoeff j) : ℝ) * x j
+    refine ⟨(x, cutValue - (Int.fract tableauRhs : ℝ)), ?_, rfl⟩
+    constructor
+    · have hneg :
+          Finset.sum N (fun j ↦ -((Int.fract (tableauCoeff j) : ℝ) * x j)) = -cutValue := by
+        simp [cutValue]
+      linarith
+    · simpa [cutValue] using hx
+
+
+end

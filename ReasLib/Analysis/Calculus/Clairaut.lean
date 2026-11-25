@@ -12,6 +12,14 @@ real Euclidean space, the mixed second directional derivatives within the open s
 commute, both componentwise and as vector-valued derivatives.
 -/
 
+/-- A map between finite-dimensional real coordinate spaces is twice continuously
+differentiable on a set when the set is open and the map is `ContDiffOn` of order `2` there. -/
+public def IsTwiceContinuouslyDifferentiableOn
+    {n m : ℕ}
+    (E : Set (Fin n → ℝ))
+    (f : (Fin n → ℝ) → (Fin m → ℝ)) : Prop :=
+  IsOpen E ∧ ContDiffOn ℝ 2 f E
+
 /-- Clairaut's theorem: if `f` is twice continuously differentiable on an open set `E` in a
 finite-dimensional real Euclidean space, then at every `x₀ ∈ E` the mixed second directional
 derivatives of `f` within `E` exist and pair-commute, agreeing componentwise and as

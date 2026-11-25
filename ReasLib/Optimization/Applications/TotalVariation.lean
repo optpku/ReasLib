@@ -187,15 +187,123 @@ section
 
 variable {n : ℕ}
 
+-- Proof sketch: if `i < n / 2`, then `2 i + 1 < n`, so `2 i < n - 1`; this is exactly the range
+-- condition for an adjacent edge index of `one_dimensional_total_variation_difference_operator n`.
+/-- The `i`-th even-starting adjacent edge determines a canonical edge index in `Fin (n - 1)`. -/
+theorem one_dimensional_total_variation_even_edge_lt (i : Fin (n / 2)) :
+    2 * i.1 < n - 1 := by
+  -- Reduce the degenerate `n = 0` case to the empty index type, then finish the positive-length
+  -- cases by Presburger arithmetic on `i.is_lt`.
+  cases n with
+  | zero =>
+      exact i.elim0
+  | succ n =>
+      have hi : i.1 < (Nat.succ n) / 2 := i.is_lt
+      omega
+
+/-- The `i`-th even-starting adjacent edge, viewed as an edge of the canonical first-difference
+operator. -/
+def one_dimensional_total_variation_even_edge (i : Fin (n / 2)) : Fin (n - 1) :=
+  ⟨2 * i.1, one_dimensional_total_variation_even_edge_lt i⟩
+
+/-- The even edge index has underlying value `2 i`. -/
+@[simp] theorem one_dimensional_total_variation_even_edge_val (i : Fin (n / 2)) :
+    (one_dimensional_total_variation_even_edge i).1 = 2 * i.1 :=
+  rfl
+
+-- Proof sketch: if `i < (n - 1) / 2`, then `2 i + 2 < n`, so `2 i + 1 < n - 1`; this is the
+-- odd-start edge index in the canonical adjacent-edge family.
+/-- The `i`-th odd-starting adjacent edge determines a canonical edge index in `Fin (n - 1)`. -/
+theorem one_dimensional_total_variation_odd_edge_lt (i : Fin ((n - 1) / 2)) :
+    2 * i.1 + 1 < n - 1 := by
+  -- Reduce the degenerate `n = 0` case to the empty index type, then rewrite `n - 1` in the
+  -- successor case and close the arithmetic bound with `omega`.
+  cases n with
+  | zero =>
+      exact i.elim0
+  | succ n =>
+      have hi : i.1 < n / 2 := i.is_lt
+      omega
+
+/-- The `i`-th odd-starting adjacent edge, viewed as an edge of the canonical first-difference
+operator. -/
+def one_dimensional_total_variation_odd_edge (i : Fin ((n - 1) / 2)) : Fin (n - 1) :=
+  ⟨2 * i.1 + 1, one_dimensional_total_variation_odd_edge_lt i⟩
+
+/-- The odd edge index has underlying value `2 i + 1`. -/
+@[simp] theorem one_dimensional_total_variation_odd_edge_val (i : Fin ((n - 1) / 2)) :
+    (one_dimensional_total_variation_odd_edge i).1 = 2 * i.1 + 1 :=
+  rfl
+
+/-- The first split total-variation block
+`g₁(x) = λ ∑ |x_(2 i) - x_(2 i + 1)|`, for the positive weight `lam : PosReal`,
+realized as the sum over the even-starting adjacent edges of the canonical difference operator
+`one_dimensional_total_variation_difference_operator n`. -/
+def one_dimensional_total_variation_even_edge_penalty (lam : PosReal) : EuclideanSpace ℝ (Fin n) → EReal :=
+  fun x ↦
+    (((lam : ℝ) *
+        ∑ i : Fin (n / 2),
+          |one_dimensional_total_variation_difference_operator n x
+            (one_dimensional_total_variation_even_edge i)| : ℝ) : EReal)
+
+-- Proof sketch: unfold `one_dimensional_total_variation_even_edge_penalty`; the displayed
+-- even-start pair sum
+-- is its defining formula.
+/-- Evaluating the even-edge split penalty gives the scaled sum over the even-starting adjacent
+TV edges. -/
+@[simp] theorem one_dimensional_total_variation_even_edge_penalty_apply (lam : PosReal) (x : EuclideanSpace ℝ (Fin n)) :
+    one_dimensional_total_variation_even_edge_penalty lam x =
+      (((lam : ℝ) *
+          ∑ i : Fin (n / 2),
+            |one_dimensional_total_variation_difference_operator n x
+              (one_dimensional_total_variation_even_edge i)| : ℝ) : EReal) :=
+  rfl
+
+/-- The second split total-variation block
+`g₂(x) = λ ∑ |x_(2 i + 1) - x_(2 i + 2)|`, for the positive weight
+`lam : PosReal`, realized as the sum over the odd-starting adjacent edges of the canonical
+difference operator. -/
+def one_dimensional_total_variation_odd_edge_penalty (lam : PosReal) : EuclideanSpace ℝ (Fin n) → EReal :=
+  fun x ↦
+    (((lam : ℝ) *
+        ∑ i : Fin ((n - 1) / 2),
+          |one_dimensional_total_variation_difference_operator n x
+            (one_dimensional_total_variation_odd_edge i)| : ℝ) : EReal)
+
+-- Proof sketch: unfold `one_dimensional_total_variation_odd_edge_penalty`; the displayed odd-start
+-- pair sum
+-- is its defining formula.
+/-- Evaluating the odd-edge split penalty gives the scaled sum over the odd-starting adjacent TV
+edges. -/
+@[simp] theorem one_dimensional_total_variation_odd_edge_penalty_apply (lam : PosReal) (x : EuclideanSpace ℝ (Fin n)) :
+    one_dimensional_total_variation_odd_edge_penalty lam x =
+      (((lam : ℝ) *
+          ∑ i : Fin ((n - 1) / 2),
+            |one_dimensional_total_variation_difference_operator n x
+              (one_dimensional_total_variation_odd_edge i)| : ℝ) : EReal) :=
+  rfl
+
+/-- The left endpoint of the `i`-th even-starting edge is the coordinate `2 i`. -/
+@[simp] theorem one_dimensional_total_variation_even_edge_left_val (i : Fin (n / 2)) :
+    (one_dimensional_total_variation_edge_left (one_dimensional_total_variation_even_edge i)).1 =
+      2 * i.1 := by
+  simp [one_dimensional_total_variation_even_edge]
+
+/-- The right endpoint of the `i`-th even-starting edge is the coordinate `2 i + 1`. -/
+@[simp] theorem one_dimensional_total_variation_even_edge_right_val (i : Fin (n / 2)) :
+    (one_dimensional_total_variation_edge_right (one_dimensional_total_variation_even_edge i)).1 =
+      2 * i.1 + 1 := by
+  simp [one_dimensional_total_variation_even_edge]
+
 /-- The even-starting adjacent-edge index associated with a finite half-index. -/
 theorem one_dimensional_total_variation_split_even_edge_lt
-    (i : Fin ((n + 1) / 2)) : 2 * i.1 < n := by
-  omega
+    (i : Fin ((n + 1) / 2)) : 2 * i.1 < n :=
+  one_dimensional_total_variation_even_edge_lt (n := n + 1) i
 
 /-- The explicit even-starting edge map into the `n` adjacent edges. -/
 def one_dimensional_total_variation_split_even_edge
     (i : Fin ((n + 1) / 2)) : Fin n :=
-  ⟨2 * i.1, one_dimensional_total_variation_split_even_edge_lt i⟩
+  one_dimensional_total_variation_even_edge (n := n + 1) i
 
 /-- The even edge map computes to twice its half-index. -/
 @[simp] theorem one_dimensional_total_variation_split_even_edge_val
@@ -204,13 +312,13 @@ def one_dimensional_total_variation_split_even_edge
 
 /-- The odd-starting adjacent-edge index associated with a finite half-index. -/
 theorem one_dimensional_total_variation_split_odd_edge_lt
-    (i : Fin (n / 2)) : 2 * i.1 + 1 < n := by
-  omega
+    (i : Fin (n / 2)) : 2 * i.1 + 1 < n :=
+  one_dimensional_total_variation_odd_edge_lt (n := n + 1) i
 
 /-- The explicit odd-starting edge map into the `n` adjacent edges. -/
 def one_dimensional_total_variation_split_odd_edge
     (i : Fin (n / 2)) : Fin n :=
-  ⟨2 * i.1 + 1, one_dimensional_total_variation_split_odd_edge_lt i⟩
+  one_dimensional_total_variation_odd_edge (n := n + 1) i
 
 /-- The odd edge map computes to twice its half-index plus one. -/
 @[simp] theorem one_dimensional_total_variation_split_odd_edge_val
@@ -219,10 +327,8 @@ def one_dimensional_total_variation_split_odd_edge
 
 /-- The EReal penalty formed by scaling the even-starting adjacent-edge absolute differences. -/
 def one_dimensional_total_variation_split_even_edge_penalty
-    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal := fun x ↦
-  (((lam : ℝ) * ∑ i : Fin ((n + 1) / 2),
-    |one_dimensional_total_variation_difference_operator (n + 1) x
-      (one_dimensional_total_variation_split_even_edge i)| : ℝ) : EReal)
+    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal :=
+  one_dimensional_total_variation_even_edge_penalty lam
 
 /-- Evaluation of the even-edge penalty exposes its defining finite sum. -/
 @[simp] theorem one_dimensional_total_variation_split_even_edge_penalty_apply
@@ -234,10 +340,8 @@ def one_dimensional_total_variation_split_even_edge_penalty
 
 /-- The EReal penalty formed by scaling the odd-starting adjacent-edge absolute differences. -/
 def one_dimensional_total_variation_split_odd_edge_penalty
-    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal := fun x ↦
-  (((lam : ℝ) * ∑ i : Fin (n / 2),
-    |one_dimensional_total_variation_difference_operator (n + 1) x
-      (one_dimensional_total_variation_split_odd_edge i)| : ℝ) : EReal)
+    (lam : PosReal) : EuclideanSpace ℝ (Fin (n + 1)) → EReal :=
+  one_dimensional_total_variation_odd_edge_penalty lam
 
 /-- Evaluation of the odd-edge penalty exposes its defining finite sum. -/
 @[simp] theorem one_dimensional_total_variation_split_odd_edge_penalty_apply

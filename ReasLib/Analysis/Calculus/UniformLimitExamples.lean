@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -175,6 +176,26 @@ theorem tendstoUniformly_sinScaledSeq :
     simpa [dist_eq_norm, norm_sub_rev] using hbound
   exact lt_of_le_of_lt hdist hn
 
+/-- On `[0, 2π]`, the scaled sine sequence `n^{-1/2} sin(n x)` converges uniformly to
+zero, but its derivatives converge neither pointwise nor uniformly to the derivative of zero.
+The failure of pointwise convergence to that derivative occurs at zero. -/
+theorem sinScaledSeq_uniformLimit_deriv_counterexample :
+    TendstoUniformlyOn sinScaledSeq (fun _ : ℝ => (0 : ℝ)) Filter.atTop
+        (Set.Icc (0 : ℝ) (2 * Real.pi)) ∧
+      ¬ (∀ x ∈ Set.Icc (0 : ℝ) (2 * Real.pi),
+        Filter.Tendsto (fun n => deriv (sinScaledSeq n) x) Filter.atTop
+          (nhds (deriv (fun _ : ℝ => (0 : ℝ)) x))) ∧
+      ¬ TendstoUniformlyOn (fun n x => deriv (sinScaledSeq n) x)
+        (fun x => deriv (fun _ : ℝ => (0 : ℝ)) x) Filter.atTop
+        (Set.Icc (0 : ℝ) (2 * Real.pi)) := by
+  have hx0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) (2 * Real.pi) :=
+    ⟨le_rfl, mul_nonneg (by norm_num) Real.pi_pos.le⟩
+  refine ⟨tendstoUniformly_sinScaledSeq.tendstoUniformlyOn, ?_, ?_⟩
+  · intro h
+    exact not_tendsto_deriv_sinScaledSeq_zero (by simpa only [deriv_const] using h 0 hx0)
+  · intro h
+    exact not_tendsto_deriv_sinScaledSeq_zero (by simpa only [deriv_const] using h.tendsto_at hx0)
+
 /-- The sequence of functions `f_n(x) = sqrt(1/n^2 + x^2)` on `ℝ`. -/
 noncomputable def sqrtShiftedSeq (n : ℕ) (x : ℝ) : ℝ :=
   Real.sqrt (1 / (n : ℝ) ^ 2 + x ^ 2)
@@ -184,6 +205,24 @@ lemma sqrtShiftedSeq_zero :
     sqrtShiftedSeq 0 = (abs : ℝ → ℝ) := by
   funext x
   simp [sqrtShiftedSeq, Real.sqrt_sq_eq_abs]
+
+/-- Real absolute value fails to be differentiable on `[-1, 1]`. -/
+private lemma UniformLimitExamples.not_differentiableOn_abs_Icc :
+    ¬ DifferentiableOn ℝ (abs : ℝ → ℝ) (Set.Icc (-1 : ℝ) 1) := by
+  intro h
+  exact not_differentiableAt_abs_zero (h.differentiableAt (Icc_mem_nhds (by norm_num) (by norm_num)))
+
+/-- The zeroth shifted square-root function fails to be differentiable on `[-1, 1]`. -/
+private lemma UniformLimitExamples.not_differentiableOn_sqrtShiftedSeq_zero :
+    ¬ DifferentiableOn ℝ (sqrtShiftedSeq 0) (Set.Icc (-1 : ℝ) 1) := by
+  rw [sqrtShiftedSeq_zero]
+  exact UniformLimitExamples.not_differentiableOn_abs_Icc
+
+/-- The zeroth term rules out differentiability on `[-1, 1]` for the entire shifted square-root sequence. -/
+private lemma UniformLimitExamples.not_forall_differentiableOn_sqrtShiftedSeq :
+    ¬ (∀ n, DifferentiableOn ℝ (sqrtShiftedSeq n) (Set.Icc (-1 : ℝ) 1)) := by
+  intro h
+  exact UniformLimitExamples.not_differentiableOn_sqrtShiftedSeq_zero (h 0)
 
 /-- The shifted square-root function approximates absolute value with error at most the reciprocal index. -/
 lemma norm_sqrtShiftedSeq_sub_abs_le_inv (n : ℕ) (x : ℝ) :
@@ -322,3 +361,15 @@ theorem tendstoUniformly_sqrtShiftedSeq :
   have hdist : dist |x| (sqrtShiftedSeq n x) ≤ (n : ℝ)⁻¹ := by
     simpa [dist_eq_norm, norm_sub_rev] using hbound
   exact lt_of_le_of_lt hdist hn
+
+/-- On `[-1, 1]`, the sequence `sqrt(1/n^2 + x^2)` converges uniformly to absolute value.
+Every term with `1 ≤ n` is differentiable on the interval, while the limit is
+not differentiable at zero. Thus a uniform limit of differentiable functions can fail
+to be differentiable. -/
+theorem sqrtShiftedSeq_uniformLimit_nondifferentiable_limit :
+    TendstoUniformlyOn sqrtShiftedSeq (abs : ℝ → ℝ) Filter.atTop (Set.Icc (-1 : ℝ) 1) ∧
+      (∀ n, 1 ≤ n → DifferentiableOn ℝ (sqrtShiftedSeq n) (Set.Icc (-1 : ℝ) 1)) ∧
+        ¬ DifferentiableAt ℝ (abs : ℝ → ℝ) 0 :=
+  ⟨tendstoUniformly_sqrtShiftedSeq.tendstoUniformlyOn,
+    fun n hn => differentiableOn_sqrtShiftedSeq n hn,
+    not_differentiableAt_abs_zero⟩

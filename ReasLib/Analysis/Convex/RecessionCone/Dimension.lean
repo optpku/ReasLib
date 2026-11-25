@@ -1,0 +1,13 @@
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import ReasLib.Analysis.Convex.RecessionCone.Set
+
+@[expose] public section
+
+/-- The recession dimension of a set `P` in a finite-dimensional real vector space is the
+dimension of the linear span of its recession cone. -/
+noncomputable def recessionConeDim {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] (P : Set E) : ℕ :=
+  Module.finrank ℝ (Submodule.span ℝ (_root_.recessionCone ℝ P))

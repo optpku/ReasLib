@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 @[expose] public section
@@ -88,6 +90,74 @@ theorem not_tendsto_zero {f : ℕ → H} (hf : Orthonormal ℝ f) :
   exact one_ne_zero (tendsto_const_nhds_iff.mp hconst)
 
 end RealSequence
+
+section RealFiniteFamily
+
+open scoped BigOperators InnerProductSpace
+
+variable {I : Type*} [Fintype I]
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The squared error from a linear combination of a finite real orthonormal family splits
+into the orthogonal projection remainder and the sum of squared coefficient errors. -/
+theorem norm_sub_sum_smul_sq
+    (e : I → H) (he : Orthonormal ℝ e) (x : H) (α : I → ℝ) :
+    ‖x - ∑ i : I, α i • e i‖ ^ 2 =
+      ‖x‖ ^ 2 - ∑ i : I, |⟪x, e i⟫_ℝ| ^ 2 + ∑ i : I, |α i - ⟪x, e i⟫_ℝ| ^ 2 := by
+  -- Expand the squared norm and evaluate the mixed and quadratic terms in coordinates.
+  rw [norm_sub_sq_real]
+  have h_inner : ⟪x, ∑ i : I, α i • e i⟫_ℝ = ∑ i : I, α i * ⟪x, e i⟫_ℝ := by
+    simp only [_root_.inner_sum, inner_smul_right]
+  have h_norm : ‖∑ i : I, α i • e i‖ ^ 2 = ∑ i : I, |α i| ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq]
+    simp only [sq_abs]
+    simpa only [RCLike.conj_to_real, pow_two] using he.inner_sum α α Finset.univ
+  rw [h_inner, h_norm]
+  have h_expand :
+      ∑ i : I, |α i - ⟪x, e i⟫_ℝ| ^ 2 =
+        ∑ i : I, |α i| ^ 2 - 2 * ∑ i : I, α i * ⟪x, e i⟫_ℝ +
+          ∑ i : I, |⟪x, e i⟫_ℝ| ^ 2 := by
+    -- Complete the square pointwise and sum the resulting identity.
+    have h_pointwise (i : I) :
+        |α i - ⟪x, e i⟫_ℝ| ^ 2 =
+          |α i| ^ 2 - (2 * (α i * ⟪x, e i⟫_ℝ)) + |⟪x, e i⟫_ℝ| ^ 2 := by
+      rw [sq_abs, sq_abs, sq_abs, sub_sq]
+      ring
+    simp_rw [h_pointwise, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  linarith
+
+/-- The inner-product coefficients of a point in a finite real orthonormal family minimize
+the squared distance from the point to a linear combination of that family. -/
+theorem sum_inner_smul_sq_le (e : I → H) (he : Orthonormal ℝ e) (x : H) :
+    ∀ β : I → ℝ,
+      ‖x - ∑ i : I, ⟪x, e i⟫_ℝ • e i‖ ^ 2 ≤ ‖x - ∑ i : I, β i • e i‖ ^ 2 := by
+  intro β
+  -- The completed-square identity leaves only a nonnegative coefficient error.
+  rw [norm_sub_sum_smul_sq e he x (fun i ↦ ⟪x, e i⟫_ℝ), norm_sub_sum_smul_sq e he x β]
+  have hnonneg : 0 ≤ ∑ i : I, |β i - ⟪x, e i⟫_ℝ| ^ 2 :=
+    Finset.sum_nonneg fun i _ ↦ sq_nonneg _
+  simpa using le_add_of_nonneg_right
+    (a := ‖x‖ ^ 2 - ∑ i : I, |⟪x, e i⟫_ℝ| ^ 2) hnonneg
+
+/-- For a finite real orthonormal family, attaining the minimal squared error forces every
+coefficient to equal the corresponding inner-product coordinate of the point. -/
+theorem eq_inner_of_sq_eq_minimum (e : I → H) (he : Orthonormal ℝ e) (x : H) :
+    ∀ β : I → ℝ,
+      ‖x - ∑ i : I, β i • e i‖ ^ 2 = ‖x - ∑ i : I, ⟪x, e i⟫_ℝ • e i‖ ^ 2 →
+        β = fun i ↦ ⟪x, e i⟫_ℝ := by
+  intro β hβ
+  rw [norm_sub_sum_smul_sq e he x β, norm_sub_sum_smul_sq e he x (fun i ↦ ⟪x, e i⟫_ℝ)] at hβ
+  simp only [sub_self, abs_zero, zero_pow (by decide : (2 : ℕ) ≠ 0),
+    Finset.sum_const_zero, add_zero] at hβ
+  have hsum : ∑ i : I, |β i - ⟪x, e i⟫_ℝ| ^ 2 = 0 := by linarith
+  -- The nonnegative sum of squares vanishes only if every coordinate error vanishes.
+  funext i
+  have hi : |β i - ⟪x, e i⟫_ℝ| ^ 2 = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun j _ ↦ sq_nonneg |β j - ⟪x, e j⟫_ℝ|)).1
+      hsum i (Finset.mem_univ i)
+  exact sub_eq_zero.mp (abs_eq_zero.mp (sq_eq_zero_iff.mp hi))
+
+end RealFiniteFamily
 
 end Orthonormal
 

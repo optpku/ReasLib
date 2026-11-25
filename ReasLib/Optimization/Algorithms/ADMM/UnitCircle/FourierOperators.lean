@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Fourier.Bilateral
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.Symbol
+public import ReasLib.Optimization.Algorithms.ADMM.DiscountedSequence
 
 @[expose] public section
 
@@ -112,3 +113,48 @@ theorem transform_normalSignal_ae (α γ : ℝ) (s : Fin 2 → TimeSequence) (b 
 end
 
 end ADMM.UnitCircle.Fourier
+
+namespace ADMM.UnitCircle.Initialized
+
+open Supply
+
+/-- Discounting and zero extension turn a real one-sided delay into exactly
+`α^j` times the true bilateral Hilbert-space delay. -/
+theorem complexLp_zeroDelay {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
+    (hx : SquareSummable α x) (j : ℕ) (a : Fin m) :
+    complexLp α (zeroDelay x j) (hx.zeroDelay j) a =
+      ((α : ℂ) ^ j) • Fourier.delay (j : ℤ) (complexLp α x hx a) := by
+  apply lp.ext
+  funext k
+  simp only [lp.coeFn_smul, Pi.smul_apply, complexLp_apply]
+  change complexSequence α (zeroDelay x j) a k =
+    ((α : ℂ) ^ j) * Fourier.delay (j : ℤ) (complexLp α x hx a) k
+  rw [Fourier.delay_apply, complexLp_apply]
+  cases k with
+  | ofNat k =>
+    change complexSequence α (zeroDelay x j) a (k : ℤ) =
+      ((α : ℂ) ^ j) * complexSequence α x a ((k : ℤ) - j)
+    rw [complexSequence_nat, complexSequence_delay_nat]
+    by_cases hj : j ≤ k
+    · simp only [zeroDelay, if_pos hj]
+      have hpow : α ^ k = α ^ j * α ^ (k - j) := by
+        rw [← pow_add, Nat.add_sub_of_le hj]
+      rw [hpow]
+      simp only [Complex.ofReal_mul, Complex.ofReal_pow, mul_assoc]
+    · simp [zeroDelay, hj]
+  | negSucc k =>
+    have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
+    have hneg' : ¬ (0 : ℤ) ≤ Int.negSucc k - (j : ℤ) := by omega
+    simp only [complexSequence, extendZero, if_neg hneg, if_neg hneg', mul_zero]
+
+/-- The discounted bilateral first difference represents the zero-padded real first
+difference of a square-summable signal in each coordinate. -/
+theorem complexLp_difference {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
+    (hx : SquareSummable α x) (a : Fin m) :
+    complexLp α (x - zeroDelay x 1) (hx.sub (hx.zeroDelay 1)) a =
+      Fourier.difference α (complexLp α x hx a) := by
+  rw [complexLp_sub α x (zeroDelay x 1) hx (hx.zeroDelay 1) a,
+    complexLp_zeroDelay α x hx 1 a]
+  simp only [pow_one, Fourier.difference, Int.natCast_one]
+
+end ADMM.UnitCircle.Initialized

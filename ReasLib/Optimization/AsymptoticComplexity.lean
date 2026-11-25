@@ -490,4 +490,101 @@ theorem gradientComplexity_isBigO_interiorPoint
   rw [Real.norm_of_nonneg hleft_nonneg, Real.norm_of_nonneg htarget_nonneg]
   exact hsum
 
+/-- The polynomial `p n^2 + n^3` is dominated by `n^2 (n + p)` on the restricted-dimension filter. -/
+private lemma mixedProfile_isBigO_n_sq_mul_n_add_p :
+    (fun dims : DimPair ↦
+      (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ) + (dims.1 : ℝ) ^ (3 : ℕ)) =O[
+        restrictedDimensionFilter]
+      (fun dims ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)) := by
+  have hprofile :
+      (fun dims : DimPair ↦ (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ) + (dims.1 : ℝ) ^ (3 : ℕ)) =
+        (fun dims ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)) := by
+    funext dims
+    ring
+  simpa only [hprofile] using
+    isBigO_refl (fun dims : DimPair ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2))
+      restrictedDimensionFilter
+
+/-- For natural dimension pairs with `n → ∞` and `0 < p < n (n + 1) / 2`,
+the quadratic order term `p^2` is `O(n^2 (n + p))`. -/
+lemma snd_sq_isBigO_n_sq_mul_n_add_p :
+    (fun dims : DimPair ↦ (dims.2 : ℝ) ^ (2 : ℕ)) =O[restrictedDimensionFilter]
+      (fun dims ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)) := by
+  refine IsBigO.of_bound 1 ?_
+  -- The principal component supplies the strict upper bound on the order.
+  have hlt_nat :
+      ∀ᶠ dims in restrictedDimensionFilter, dims.2 < dims.1 * (dims.1 + 1) / 2 := by
+    rw [restrictedDimensionFilter, Filter.eventually_inf_principal]
+    exact Filter.Eventually.of_forall fun _dims hmem ↦ hmem.2
+  filter_upwards [restrictedDimensionFilter_eventually_fst_pos, hlt_nat] with dims hn_pos hlt_nat
+  have hlt_cast :
+      (dims.2 : ℝ) < ((dims.1 * (dims.1 + 1) / 2 : ℕ) : ℝ) := by
+    exact_mod_cast hlt_nat
+  have hlt : (dims.2 : ℝ) < (dims.1 : ℝ) * ((dims.1 : ℝ) + 1) / 2 := by
+    refine lt_of_lt_of_le hlt_cast ?_
+    calc
+      ((dims.1 * (dims.1 + 1) / 2 : ℕ) : ℝ) ≤ ((dims.1 * (dims.1 + 1) : ℕ) : ℝ) / 2 :=
+        Nat.cast_div_le
+      _ = (dims.1 : ℝ) * ((dims.1 : ℝ) + 1) / 2 := by
+        norm_num [Nat.cast_add, Nat.cast_mul]
+  have hn_one : (1 : ℝ) ≤ dims.1 := by
+    exact_mod_cast (Nat.succ_le_of_lt hn_pos)
+  -- Since n ≥ 1, the quadratic bound gives p ≤ n^2 and hence p^2 ≤ p n^2.
+  have hp_le_nsq : (dims.2 : ℝ) ≤ (dims.1 : ℝ) ^ (2 : ℕ) := by
+    have hmul : (dims.1 : ℝ) * 1 ≤ (dims.1 : ℝ) * dims.1 :=
+      mul_le_mul_of_nonneg_left hn_one (by positivity)
+    nlinarith only [hlt, hmul]
+  have hsq : (dims.2 : ℝ) * dims.2 ≤ (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ) :=
+    mul_le_mul_of_nonneg_left hp_le_nsq (by positivity)
+  have hcube : 0 ≤ (dims.1 : ℝ) ^ (3 : ℕ) := by positivity
+  have hbound :
+      (dims.2 : ℝ) ^ (2 : ℕ) ≤ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2) := by
+    nlinarith only [hsq, hcube]
+  change ‖(dims.2 : ℝ) ^ (2 : ℕ)‖ ≤
+    1 * ‖(dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)‖
+  rw [Real.norm_of_nonneg (by positivity : 0 ≤ (dims.2 : ℝ) ^ (2 : ℕ)),
+    Real.norm_of_nonneg (by positivity : 0 ≤ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)),
+    one_mul]
+  exact hbound
+
+/-- The sum `p n^2 + n^3 + p^2` is `O(n^2 (n + p))` on the restricted-dimension filter. -/
+private lemma explicitProfile_isBigO_n_sq_mul_n_add_p :
+    (fun dims : DimPair ↦
+      (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ) +
+        (dims.1 : ℝ) ^ (3 : ℕ) + (dims.2 : ℝ) ^ (2 : ℕ)) =O[
+          restrictedDimensionFilter]
+      (fun dims ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)) := by
+  exact mixedProfile_isBigO_n_sq_mul_n_add_p.add snd_sq_isBigO_n_sq_mul_n_add_p
+
+/-- Along the restricted-dimension regime `n → ∞` and `0 < p < n (n + 1) / 2`,
+three real-valued work profiles bounded by `O(p n^2)`, `O(n^3)`, and `O(p^2)` respectively
+have pointwise sum bounded by `O(n^2 (n + p))`. -/
+theorem iterationWork_isBigO_n_sq_mul_n_add_p
+    (gradientWork projectionWork auxiliaryWork : DimPair → ℝ)
+    (hgradient : gradientWork =O[restrictedDimensionFilter]
+      (fun dims ↦ (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ)))
+    (hprojection : projectionWork =O[restrictedDimensionFilter]
+      (fun dims ↦ (dims.1 : ℝ) ^ (3 : ℕ)))
+    (hauxiliary : auxiliaryWork =O[restrictedDimensionFilter]
+      (fun dims ↦ (dims.2 : ℝ) ^ (2 : ℕ))) :
+    (fun dims ↦ gradientWork dims + projectionWork dims + auxiliaryWork dims) =O[
+      restrictedDimensionFilter]
+      (fun dims ↦ (dims.1 : ℝ) ^ (2 : ℕ) * ((dims.1 : ℝ) + dims.2)) := by
+  -- Add the component bounds and remove the norms of the nonnegative comparison profiles.
+  have hnorm :
+      (fun dims : DimPair ↦
+        ‖‖(dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ)‖ + ‖(dims.1 : ℝ) ^ (3 : ℕ)‖‖ +
+          ‖(dims.2 : ℝ) ^ (2 : ℕ)‖) =
+        (fun dims ↦
+          (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ) + (dims.1 : ℝ) ^ (3 : ℕ) +
+            (dims.2 : ℝ) ^ (2 : ℕ)) := by
+    funext dims
+    rw [Real.norm_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _)),
+      Real.norm_of_nonneg (by positivity : 0 ≤ (dims.2 : ℝ) * (dims.1 : ℝ) ^ (2 : ℕ)),
+      Real.norm_of_nonneg (by positivity : 0 ≤ (dims.1 : ℝ) ^ (3 : ℕ)),
+      Real.norm_of_nonneg (by positivity : 0 ≤ (dims.2 : ℝ) ^ (2 : ℕ))]
+  have hsum := (hgradient.add_add hprojection).add_add hauxiliary
+  rw [hnorm] at hsum
+  exact hsum.trans explicitProfile_isBigO_n_sq_mul_n_add_p
+
 end AsymptoticComplexity

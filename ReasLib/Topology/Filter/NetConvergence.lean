@@ -5,10 +5,24 @@ public import Mathlib.Topology.Defs.Filter
 public import Mathlib.Topology.ClusterPt
 import Mathlib.Order.Filter.AtTopBot.Tendsto
 import Mathlib.Topology.Continuous
+import Mathlib.Topology.ClusterPt
 
 namespace Filter
 
 universe u v
+
+/-- A point `x` is a cluster point of a net `ξ` indexed by a nonempty directed preorder
+if and only if each neighborhood of `x` contains a value of `ξ` on every inclusive tail. -/
+public theorem mapClusterPt_atTop_iff {A : Type u} [Nonempty A] [Preorder A] [IsDirectedOrder A]
+    {X : Type v} [TopologicalSpace X] (ξ : A → X) (x : X) :
+    MapClusterPt x Filter.atTop ξ ↔
+      ∀ V : Set X, V ∈ nhds x → ∀ b : A, ∃ a : A, b ≤ a ∧ ξ a ∈ V := by
+  rw [mapClusterPt_iff_frequently]
+  constructor
+  · intro h V hV b
+    exact (Filter.frequently_atTop.mp (h V hV)) b
+  · intro h V hV
+    exact Filter.frequently_atTop.mpr (h V hV)
 
 variable {A : Type u} [Preorder A] [IsDirectedOrder A] [Nonempty A]
 variable {X : Type v} [TopologicalSpace X]
@@ -220,6 +234,23 @@ private lemma tendsto_liftedNhdsPoint {X : Type u} [TopologicalSpace X] {x : X} 
   intro U hU
   exact ⟨ULift.up ⟨(x, U), mem_of_mem_nhds hU, hU⟩, fun p hp ↦ hp p.down.value_mem⟩
 
+/-- Every neighborhood filter is the pushforward of the tail filter of a net indexed by a
+nonempty directed preorder. -/
+public theorem Filter.exists_net_map_atTop_eq_nhds {X : Type u} [TopologicalSpace X] (x : X) :
+    ∃ (A : Type (max u v)) (_ : Preorder A) (_ : IsDirectedOrder A) (_ : Nonempty A)
+      (ξ : A → X), Filter.map ξ atTop = nhds x := by
+  let A := ULift.{v} (NhdsPoint x)
+  let order : Preorder A := @Preorder.lift _ _ NhdsPoint.preorder ULift.down
+  have directed : @IsDirectedOrder A order.toLE := NhdsPoint.directed_ulift
+  have nonempty : Nonempty A := (NhdsPoint.nonempty x).map ULift.up
+  let ξ : A → X := fun p ↦ p.down.value
+  refine ⟨A, order, directed, nonempty, ξ, le_antisymm tendsto_liftedNhdsPoint ?_⟩
+  intro s hs
+  obtain ⟨p, hp⟩ := (@Filter.mem_atTop_sets A order directed nonempty _).mp (Filter.mem_map.mp hs)
+  refine Filter.mem_of_superset p.down.carrier_mem_nhds ?_
+  intro y hy
+  exact hp (ULift.up ⟨(y, p.down.carrier), hy, p.down.carrier_mem_nhds⟩) Set.Subset.rfl
+
 private lemma continuousAt_of_tendsto_liftedNhdsPoint
     {X : Type u} [TopologicalSpace X] {Y : Type w} [TopologicalSpace Y]
     {f : X → Y} {x : X}
@@ -252,5 +283,64 @@ public theorem continuousAt_iff_net_tendsto
       (@Preorder.lift _ _ NhdsPoint.preorder ULift.down) NhdsPoint.directed_ulift
       (fun p ↦ p.down.value) tendsto_liftedNhdsPoint
     exact continuousAt_of_tendsto_liftedNhdsPoint hImage
+
+end
+
+section
+
+universe u
+
+open Filter
+
+private lemma nhds_reverse_inclusion_directed {X : Type u} [TopologicalSpace X] {x : X} :
+    IsDirected {U : Set X // U ∈ nhds x} (fun U V => (V : Set X) ⊆ U) := by
+  refine ⟨?_⟩
+  intro U V
+  -- Intersections provide a common smaller neighborhood, which is an upper bound
+  -- for the reverse-inclusion order.
+  refine ⟨⟨(U : Set X) ∩ V, inter_mem U.2 V.2⟩, ?_, ?_⟩
+  · intro y hy
+    exact hy.1
+  · intro y hy
+    exact hy.2
+
+private theorem exists_tendsto_subtype_of_mem_closure {X : Type u} [TopologicalSpace X]
+    {C : Set X} {x : X} (h : x ∈ closure C) :
+    ∃ (A : Type u) (_ : Preorder A) (_ : IsDirectedOrder A) (_ : Nonempty A)
+      (ξ : A → C), Tendsto (fun a ↦ (ξ a : X)) atTop (nhds x) := by
+  classical
+  let A := OrderDual {U : Set X // U ∈ nhds x}
+  have hDirected : IsDirectedOrder A := nhds_reverse_inclusion_directed
+  have hNonempty : Nonempty A := ⟨⟨Set.univ, univ_mem⟩⟩
+  have hclosure : ∀ t ∈ nhds x, ∃ y : C, (y : X) ∈ t := (mem_closure_iff_nhds').1 h
+  let ξ : A → C := fun U ↦ Classical.choose (hclosure U.val U.2)
+  refine ⟨A, inferInstance, hDirected, hNonempty, ξ, ?_⟩
+  rw [Filter.tendsto_def]
+  intro W hW
+  apply (@Filter.mem_atTop_sets A inferInstance hDirected hNonempty _).2
+  -- Once the index neighborhood lies inside `W`, the chosen point is also in `W`.
+  refine ⟨⟨W, hW⟩, ?_⟩
+  intro U hU
+  have hξU : (ξ U : X) ∈ U.val := Classical.choose_spec (hclosure U.val U.2)
+  exact hU hξU
+
+/-- A point belongs to the closure of a subset `C` of a topological space if and only if
+some net with values in `C`, indexed by a nonempty directed preorder in the same universe,
+converges to that point. -/
+public theorem mem_closure_iff_exists_net_tendsto {X : Type u} [TopologicalSpace X]
+    {C : Set X} {x : X} :
+    x ∈ closure C ↔
+      ∃ (A : Type u) (_ : Preorder A) (_ : IsDirectedOrder A) (_ : Nonempty A)
+        (ξ : A → C), Tendsto (fun a ↦ (ξ a : X)) atTop (nhds x) := by
+  constructor
+  · intro hx
+    -- Build the net by choosing one point of `C` in each neighborhood of `x`.
+    exact exists_tendsto_subtype_of_mem_closure hx
+  · rintro ⟨A, hPreorder, hDirected, hNonempty, ξ, hξ⟩
+    have hNeBot : NeBot (@atTop A hPreorder) :=
+      atTop_neBot_iff.mpr ⟨hNonempty, hDirected⟩
+    -- A convergent net whose values lie in `C` has limit in `closure C`.
+    exact @mem_closure_of_tendsto X _ A x C _ _ hNeBot hξ <|
+      Filter.Eventually.of_forall fun a ↦ (ξ a).2
 
 end

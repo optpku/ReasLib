@@ -771,4 +771,292 @@ lemma FormalLimit.cauchySeq_diagonal (X : Type u) [MetricSpace X]
     hdist_le n
   simpa [pow_succ, mul_comm, mul_left_comm, mul_assoc] using hdist
 
+
+/-- A subsequence with representatives satisfying geometric tail bounds converges to the
+class of the Cauchy diagonal selected by a monotone index. -/
+private lemma CompletionViaFormalLimits.tendsto_subseq_diagonal (X : Type u) [MetricSpace X]
+    {u : ℕ → CompletionViaFormalLimits X} {m : ℕ → ℕ}
+    {x : ℕ → FormalLimit X}
+    (hx : ∀ n, u (m n) = Quotient.mk (FormalLimitSetoid (X := X)) (x n))
+    {k : ℕ → ℕ} (hkmono : Monotone k)
+    (hA : ∀ n, ∀ j ≥ k n,
+      Dist.dist ((x n).1 j) ((x (n + 1)).1 j) < (1 / 2 : ℝ) ^ (n + 2))
+    (hB : ∀ n, ∀ j ≥ k n,
+      Dist.dist ((x (n + 1)).1 (k n)) ((x (n + 1)).1 j) < (1 / 2 : ℝ) ^ (n + 2))
+    (hy : CauchySeq (fun n => (x n).1 (k n))) :
+    Tendsto (fun n => u (m n)) atTop
+      (nhds
+        (Quotient.mk (FormalLimitSetoid (X := X))
+          ⟨fun n => (x n).1 (k n), hy⟩)) := by
+  classical
+  let y : ℕ → X := fun n => (x n).1 (k n)
+  let L : CompletionViaFormalLimits X :=
+    Quotient.mk (FormalLimitSetoid (X := X)) ⟨y, hy⟩
+  have hy' : CauchySeq y := hy
+  refine Metric.tendsto_atTop.2 ?_
+  intro ε hε
+  have hε8 : 0 < ε / 8 := by
+    linarith
+  rcases pow_half_eventually_lt (ε / 8) hε8 with ⟨N1, hN1⟩
+  have hyc' := (Metric.cauchySeq_iff).1 hy'
+  rcases hyc' (ε / 8) hε8 with ⟨N2, hN2⟩
+  refine ⟨max N1 N2, ?_⟩
+  intro n hn
+  have hn1 : N1 ≤ n := le_trans (le_max_left _ _) hn
+  have hn2 : N2 ≤ n := le_trans (le_max_right _ _) hn
+  let J := max (k n) N2
+  have hJk : k n ≤ J := le_max_left _ _
+  have hJN2 : N2 ≤ J := le_max_right _ _
+  have hbound : ∀ j ≥ J, Dist.dist ((x n).1 j) (y j) < ε / 2 := by
+    intro j hj
+    have hjk : k n ≤ j := le_trans hJk hj
+    have hjN2 : N2 ≤ j := le_trans hJN2 hj
+    have hrn : (1 / 2 : ℝ) ^ (n + 2) < ε / 8 :=
+      hN1 (n + 2) (hn1.trans (Nat.le_add_right n 2))
+    have hA' :
+        Dist.dist ((x n).1 j) ((x (n + 1)).1 j) < (1 / 2 : ℝ) ^ (n + 2) := hA n j hjk
+    have hB1 :
+        Dist.dist ((x (n + 1)).1 j) ((x (n + 1)).1 (k n)) < (1 / 2 : ℝ) ^ (n + 2) := by
+      simpa [_root_.dist_comm] using hB n j hjk
+    have hkn : k n ≤ k (n + 1) := hkmono (Nat.le_succ n)
+    have hB2 :
+        Dist.dist ((x (n + 1)).1 (k n)) (y (n + 1)) < (1 / 2 : ℝ) ^ (n + 2) := by
+      simpa [y] using hB n (k (n + 1)) hkn
+    have hY :
+        Dist.dist (y (n + 1)) (y j) < ε / 8 := by
+      have hn2' : N2 ≤ n + 1 := le_trans hn2 (Nat.le_succ n)
+      exact hN2 (n + 1) hn2' j hjN2
+    have htri1 :
+        Dist.dist ((x n).1 j) (y j) ≤
+          Dist.dist ((x n).1 j) ((x (n + 1)).1 j) +
+            Dist.dist ((x (n + 1)).1 j) (y j) :=
+      _root_.dist_triangle _ _ _
+    have htri2 :
+        Dist.dist ((x (n + 1)).1 j) (y j) ≤
+          Dist.dist ((x (n + 1)).1 j) ((x (n + 1)).1 (k n)) +
+            Dist.dist ((x (n + 1)).1 (k n)) (y j) :=
+      _root_.dist_triangle _ _ _
+    have htri3 :
+        Dist.dist ((x (n + 1)).1 (k n)) (y j) ≤
+          Dist.dist ((x (n + 1)).1 (k n)) (y (n + 1)) +
+            Dist.dist (y (n + 1)) (y j) :=
+      _root_.dist_triangle _ _ _
+    have htri_all :
+        Dist.dist ((x n).1 j) (y j) ≤
+          Dist.dist ((x n).1 j) ((x (n + 1)).1 j) +
+            Dist.dist ((x (n + 1)).1 j) ((x (n + 1)).1 (k n)) +
+              Dist.dist ((x (n + 1)).1 (k n)) (y (n + 1)) +
+                Dist.dist (y (n + 1)) (y j) := by
+      linarith [htri1, htri2, htri3]
+    have hsum :
+        Dist.dist ((x n).1 j) (y j) <
+          (1 / 2 : ℝ) ^ (n + 2) +
+            (1 / 2 : ℝ) ^ (n + 2) +
+              (1 / 2 : ℝ) ^ (n + 2) + ε / 8 := by
+      have hsum' :
+          Dist.dist ((x n).1 j) ((x (n + 1)).1 j) +
+              Dist.dist ((x (n + 1)).1 j) ((x (n + 1)).1 (k n)) +
+                Dist.dist ((x (n + 1)).1 (k n)) (y (n + 1)) +
+                  Dist.dist (y (n + 1)) (y j) <
+            (1 / 2 : ℝ) ^ (n + 2) +
+              (1 / 2 : ℝ) ^ (n + 2) +
+                (1 / 2 : ℝ) ^ (n + 2) + ε / 8 := by
+        linarith [hA', hB1, hB2, hY]
+      exact lt_of_le_of_lt htri_all hsum'
+    have hfinal : Dist.dist ((x n).1 j) (y j) < ε / 2 := by
+      linarith [hsum, hrn]
+    exact hfinal
+  have hle : ∀ᶠ j in atTop, Dist.dist ((x n).1 j) (y j) ≤ ε / 2 := by
+    refine (eventually_atTop.2 ?_)
+    refine ⟨J, ?_⟩
+    intro j hj
+    exact le_of_lt (hbound j hj)
+  have hlim :
+      Tendsto (fun j => Dist.dist ((x n).1 j) (y j)) atTop
+        (nhds (FormalLimit.dist (X := X) (x n) ⟨y, hy⟩)) := by
+    exact FormalLimit.tendsto_dist (X := X) (x n) ⟨y, hy⟩
+  have hle' :
+      FormalLimit.dist (X := X) (x n) ⟨y, hy⟩ ≤ ε / 2 := by
+    exact tendsto_le_of_eventuallyLE hlim (tendsto_const_nhds) hle
+  have hdist_le :
+      completionViaFormalLimitsDist X (u (m n)) L ≤ ε / 2 := by
+    simpa [completionViaFormalLimitsDist, hx n, L, y] using hle'
+  have hdist_lt : completionViaFormalLimitsDist X (u (m n)) L < ε := by
+    have hhalf : ε / 2 < ε := by
+      linarith
+    exact lt_of_le_of_lt hdist_le hhalf
+  simpa [L] using! hdist_lt
+
+/-- The quotient of Cauchy sequences with the limit-of-pointwise-distances metric is
+complete. -/
+instance CompletionViaFormalLimits.completeSpace (X : Type u) [MetricSpace X] :
+    CompleteSpace (CompletionViaFormalLimits X) := by
+  classical
+  refine Metric.complete_of_cauchySeq_tendsto ?_
+  intro u hu
+  obtain ⟨m, hm, hbound⟩ := Metric.exists_subseq_bounded_of_cauchySeq u hu
+    (fun n => (1 / 2 : ℝ) ^ (n + 2)) (fun n => pow_pos one_half_pos (n + 2))
+  have hdist (n : ℕ) : Dist.dist (u (m n)) (u (m (n + 1))) < (1 / 2 : ℝ) ^ (n + 2) := by
+    simpa only [_root_.dist_comm] using hbound n (m (n + 1)) (hm.monotone (Nat.le_succ n))
+  rcases CompletionViaFormalLimits.exists_representatives X (fun n => u (m n))
+      with ⟨x, hx⟩
+  rcases CompletionViaFormalLimits.exists_diagonal_index (X := X) (u := u) (m := m) (x := x) hx hdist
+      with ⟨k, hkmono, hA, hB⟩
+  have hy : CauchySeq (fun n => (x n).1 (k n)) :=
+    FormalLimit.cauchySeq_diagonal (X := X) (x := x) (k := k) hkmono hA hB
+  let L : CompletionViaFormalLimits X :=
+    Quotient.mk (FormalLimitSetoid (X := X)) ⟨fun n => (x n).1 (k n), hy⟩
+  have hsub :
+      Tendsto (fun n => u (m n)) atTop (nhds L) := by
+    simpa [L] using
+      (CompletionViaFormalLimits.tendsto_subseq_diagonal (X := X) (u := u) (m := m)
+        (x := x) hx (k := k) hkmono hA hB hy)
+  have hfull : Tendsto u atTop (nhds L) :=
+    tendsto_nhds_of_cauchySeq_of_subseq hu hm.tendsto_atTop hsub
+  exact ⟨L, hfull⟩
+
+/-- The canonical map `X →` formal-limit completion, sending `x` to the constant sequence. -/
+def CompletionViaFormalLimits.iota (X : Type u) [MetricSpace X] :
+    X → CompletionViaFormalLimits X :=
+  fun x =>
+    Quotient.mk (FormalLimitSetoid (X := X))
+      ⟨fun _ : ℕ => x, cauchySeq_const x⟩
+
+/-- The canonical map into the formal completion preserves distances. -/
+lemma CompletionViaFormalLimits.dist_iota {X : Type u} [MetricSpace X] (x y : X) :
+    Dist.dist x y =
+      completionViaFormalLimitsDist X (CompletionViaFormalLimits.iota X x)
+        (CompletionViaFormalLimits.iota X y) := by
+  have hcy : CauchySeq (fun _ : ℕ => Dist.dist x y) := by
+    simpa using
+      (cauchySeq_const (x := Dist.dist x y) : CauchySeq (fun _ : ℕ => Dist.dist x y))
+  have hlim :
+      Tendsto (fun _ : ℕ => Dist.dist x y) atTop
+        (nhds (limUnder atTop (fun _ : ℕ => Dist.dist x y))) :=
+    CauchySeq.tendsto_limUnder hcy
+  have hconst :
+      Tendsto (fun _ : ℕ => Dist.dist x y) atTop (nhds (Dist.dist x y)) := by
+    simpa using
+      (tendsto_const_nhds :
+        Tendsto (fun _ : ℕ => Dist.dist x y) atTop (nhds (Dist.dist x y)))
+  have hlim_eq : limUnder atTop (fun _ : ℕ => Dist.dist x y) = Dist.dist x y :=
+    tendsto_nhds_unique hlim hconst
+  have hdist_eq :
+      FormalLimit.dist (X := X)
+          ⟨fun _ : ℕ => x, cauchySeq_const x⟩
+          ⟨fun _ : ℕ => y, cauchySeq_const y⟩ = Dist.dist x y := by
+    simpa [FormalLimit.dist] using! hlim_eq
+  simp [completionViaFormalLimitsDist, CompletionViaFormalLimits.iota, hdist_eq]
+
+/-- The canonical embedding into the formal completion is an isometry. -/
+theorem CompletionViaFormalLimits.isometry_iota {X : Type u} [MetricSpace X] :
+    Isometry (CompletionViaFormalLimits.iota X) := by
+  refine (isometry_iff_dist_eq).2 ?_
+  intro x y
+  simpa using! (CompletionViaFormalLimits.dist_iota (X := X) x y).symm
+
+/-- Equality in `X` is equivalent to equality in the formal completion via `iota`. -/
+lemma CompletionViaFormalLimits.iota_eq_iff {X : Type u} [MetricSpace X] (x y : X) :
+    x = y ↔ CompletionViaFormalLimits.iota X x = CompletionViaFormalLimits.iota X y :=
+  ⟨congrArg (CompletionViaFormalLimits.iota X),
+    fun h => (CompletionViaFormalLimits.isometry_iota (X := X)).injective h⟩
+
+/-- Each formal limit class lies in the closure of the canonical image of the metric space. -/
+private lemma CompletionViaFormalLimits.mk_mem_closure_range_iota {X : Type u} [MetricSpace X]
+    (x : FormalLimit X) :
+    Quotient.mk (FormalLimitSetoid (X := X)) x ∈
+      closure (Set.range (CompletionViaFormalLimits.iota X)) := by
+  classical
+  let q : CompletionViaFormalLimits X :=
+    Quotient.mk (FormalLimitSetoid (X := X)) x
+  have hq : q ∈ closure (Set.range (CompletionViaFormalLimits.iota X)) := by
+    refine (Metric.mem_closure_iff).2 ?_
+    intro ε hε
+    rcases (Metric.cauchySeq_iff).1 x.2 with hx
+    have hε' : 0 < ε / 2 := by
+      linarith
+    rcases hx (ε / 2) hε' with ⟨N, hN⟩
+    refine ⟨CompletionViaFormalLimits.iota X (x.1 N), ?_, ?_⟩
+    · exact ⟨x.1 N, rfl⟩
+    let zN : FormalLimit X :=
+      ⟨fun _ : ℕ => x.1 N, cauchySeq_const (x.1 N)⟩
+    have hle : ∀ᶠ n in atTop, Dist.dist (x.1 n) (x.1 N) ≤ ε / 2 := by
+      refine (eventually_atTop.2 ?_)
+      refine ⟨N, ?_⟩
+      intro n hn
+      have hdist' : Dist.dist (x.1 N) (x.1 n) < ε / 2 := hN N (le_rfl) n hn
+      have hdist : Dist.dist (x.1 n) (x.1 N) < ε / 2 := by
+        simpa [_root_.dist_comm] using hdist'
+      exact le_of_lt hdist
+    have hlim :
+        Tendsto (fun n : ℕ => Dist.dist (x.1 n) (x.1 N)) atTop
+          (nhds (FormalLimit.dist (X := X) x zN)) := by
+      exact FormalLimit.tendsto_dist (X := X) x zN
+    have hle' :
+        FormalLimit.dist (X := X) x zN ≤ ε / 2 := by
+      exact tendsto_le_of_eventuallyLE hlim (tendsto_const_nhds) hle
+    have hdist_le :
+        completionViaFormalLimitsDist X q
+          (CompletionViaFormalLimits.iota X (x.1 N)) ≤ ε / 2 := by
+      simpa [completionViaFormalLimitsDist, CompletionViaFormalLimits.iota, zN, q] using hle'
+    have hhalf : ε / 2 < ε := by
+      linarith
+    have hdist_lt :
+        completionViaFormalLimitsDist X q
+          (CompletionViaFormalLimits.iota X (x.1 N)) < ε := by
+      exact lt_of_le_of_lt hdist_le hhalf
+    change
+        completionViaFormalLimitsDist X q
+          (CompletionViaFormalLimits.iota X (x.1 N)) < ε
+    exact hdist_lt
+  simpa [q] using! hq
+
+/-- The canonical map into the formal-limit completion has dense range. -/
+theorem CompletionViaFormalLimits.denseRange_iota (X : Type u) [MetricSpace X] :
+    DenseRange (CompletionViaFormalLimits.iota X) := by
+  intro q
+  refine Quotient.inductionOn q ?_
+  intro x
+  exact CompletionViaFormalLimits.mk_mem_closure_range_iota (X := X) x
+
+/-- A Cauchy sequence converging in the metric space is equivalent to the constant
+sequence at its limit. -/
+private lemma FormalLimitRel.const_of_tendsto {X : Type u} [MetricSpace X]
+    (x : ℕ → X) {x0 : X} (hx : CauchySeq x) (hlim : Tendsto x atTop (nhds x0)) :
+    FormalLimitRel (X := X) ⟨x, hx⟩
+      ⟨fun _ : ℕ => x0, cauchySeq_const x0⟩ := by
+  have hdist : Tendsto (fun n => Dist.dist (x n) x0) atTop (nhds 0) :=
+    tendsto_iff_dist_tendsto_zero.mp hlim
+  simpa [FormalLimitRel] using hdist
+
+/-- A convergent Cauchy sequence has formal-limit class equal to the embedded limit. -/
+theorem CompletionViaFormalLimits.limit_eq_iota {X : Type u} [MetricSpace X] (x : ℕ → X) {x0 : X}
+    (hx : CauchySeq x) (hlim : Tendsto x atTop (nhds x0)) :
+    Quotient.mk (FormalLimitSetoid (X := X)) ⟨x, hx⟩ = CompletionViaFormalLimits.iota X x0 := by
+  have hrel :
+      FormalLimitRel (X := X) ⟨x, hx⟩
+        ⟨fun _ : ℕ => x0, cauchySeq_const x0⟩ :=
+    FormalLimitRel.const_of_tendsto (x := x) (x0 := x0) hx hlim
+  have hquot :
+      Quotient.mk (FormalLimitSetoid (X := X)) ⟨x, hx⟩ =
+        Quotient.mk (FormalLimitSetoid (X := X))
+          ⟨fun _ : ℕ => x0, cauchySeq_const x0⟩ :=
+    Quotient.sound hrel
+  simpa [CompletionViaFormalLimits.iota] using hquot
+
+/-- Every metric space has a complete metric space in the same universe with a dense
+isometric embedding from the original space. -/
+theorem MetricSpace.exists_completion (X : Type u) [MetricSpace X] :
+    ∃ (Xbar : Type u) (inst : MetricSpace Xbar),
+      @CompleteSpace Xbar inst.toPseudoMetricSpace.toUniformSpace ∧
+        ∃ iota : X → Xbar,
+          @Isometry X Xbar inferInstance inst.toPseudoMetricSpace.toPseudoEMetricSpace iota ∧
+          @DenseRange Xbar inst.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace X iota := by
+  refine ⟨CompletionViaFormalLimits X, CompletionViaFormalLimits.metricSpace X, ?_⟩
+  refine And.intro ?_ ?_
+  · exact CompletionViaFormalLimits.completeSpace (X := X)
+  · refine ⟨CompletionViaFormalLimits.iota X, ?_, ?_⟩
+    · exact CompletionViaFormalLimits.isometry_iota (X := X)
+    · exact CompletionViaFormalLimits.denseRange_iota (X := X)
+
 end

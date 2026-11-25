@@ -33,7 +33,7 @@ structure Instance where
 namespace Instance
 
 /-- Build a SAT instance from an explicit row-indexed clause family. -/
-def ofClauses {n m : ℕ} (clauses : Fin m → Clause n) : SAT.Instance where
+@[expose] def ofClauses {n m : ℕ} (clauses : Fin m → Clause n) : SAT.Instance where
   n := n
   m := m
   clauses := clauses
@@ -93,6 +93,28 @@ def negativeCount {n : ℕ} (C : Clause n) : ℕ :=
     match l with
     | .pos _ => 0
     | .neg _ => 1
+
+/-- The number of negative literals in a clause never exceeds the
+number of literals in that clause. -/
+theorem negativeCount_le_card {n : ℕ} (C : SAT.Clause n) :
+    C.negativeCount ≤ C.card := by
+  -- Each clause literal contributes either `0` or `1` to `negativeCount`.
+  unfold SAT.Clause.negativeCount
+  have hsum :
+      Finset.sum C (fun l ↦ match l with
+        | SAT.Literal.pos _ => 0
+        | SAT.Literal.neg _ => 1) ≤
+        Finset.sum C (fun _l ↦ (1 : ℕ)) := by
+    refine Finset.sum_le_sum ?_
+    intro l hl
+    cases l <;> simp
+  calc
+    Finset.sum C (fun l ↦ match l with
+      | SAT.Literal.pos _ => 0
+      | SAT.Literal.neg _ => 1) ≤
+        Finset.sum C (fun _l ↦ (1 : ℕ)) := hsum
+    _ = C.card := by
+      simp
 
 /-- The signed clause objective on an integer vector `x`. -/
 def objective {n : ℕ} (C : Clause n) (x : Fin n → ℤ) : ℤ :=
@@ -312,7 +334,7 @@ theorem fromIndexSets_satisfiedBy_iff_clauseInequality
   · intro hineq
     exact (sub_le_iff_le_add).mp ((sub_le_sub_iff_right _).mp hineq)
 
-/-- A binary integer vector has clause objective at least the negative-literal count. -/
+/-- A binary integer vector has clause objective at least the negation of the negative-literal count. -/
 theorem objectiveGeNegNegativeCountOfBinary
     {n : ℕ} (C : Clause n) {x : Fin n → ℤ}
     (hx : ∀ j, x j = 0 ∨ x j = 1) :
@@ -366,6 +388,25 @@ theorem notSatisfiedByIffObjectiveLtRhsOfBoolVector
   · intro hall hsatisfied
     obtain ⟨l, hl, hlSatisfied⟩ := hsatisfied
     exact (hliteral l).mpr (hall l hl) hlSatisfied
+
+/-- A Boolean assignment satisfies a clause exactly when its 0/1 integer encoding gives a
+clause objective at least one minus the negative-literal count. -/
+theorem satisfiedBy_iff_rhs_le_objective
+    {n : ℕ} (C : SAT.Clause n) (τ : Fin n → Bool) :
+    C.satisfiedBy τ ↔
+      1 - (C.negativeCount : ℤ) ≤
+        C.objective (fun j ↦ if τ j then (1 : ℤ) else 0) := by
+  constructor
+  · intro hsatisfied
+    -- Satisfaction excludes the complementary strict-violation condition.
+    apply le_of_not_gt
+    intro hlt
+    exact ((C.notSatisfiedByIffObjectiveLtRhsOfBoolVector τ).mpr hlt) hsatisfied
+  · intro hobjective
+    -- The non-strict bound contradicts every strict violation of the clause inequality.
+    by_contra hnotSatisfied
+    have hlt := (C.notSatisfiedByIffObjectiveLtRhsOfBoolVector τ).mp hnotSatisfied
+    exact (not_lt_of_ge hobjective) hlt
 
 end Clause
 

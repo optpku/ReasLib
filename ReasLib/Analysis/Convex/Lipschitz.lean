@@ -12,6 +12,37 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- If a real-valued function is convex on `C` in a finite-dimensional real normed space, each
+interior point of `C` admits a positive-radius open ball contained in `C` on which the function
+is Lipschitz. -/
+theorem ConvexOn.exists_lipschitzOnWith_ball
+    {C : Set E} {g : E → ℝ} (hf : ConvexOn ℝ C g) {x0 : E} (hx0 : x0 ∈ interior C) :
+    ∃ r > 0, Metric.ball x0 r ⊆ C ∧
+      ∃ K : NNReal, LipschitzOnWith K g (Metric.ball x0 r) := by
+  obtain ⟨K, t, ht, hK⟩ := hf.locallyLipschitzOn_interior hx0
+  obtain ⟨r₁, hr₁, hr₁sub⟩ := Metric.mem_nhdsWithin_iff.mp ht
+  obtain ⟨r₂, hr₂, hr₂sub⟩ := Metric.mem_nhds_iff.mp (isOpen_interior.mem_nhds hx0)
+  have hball : Metric.ball x0 (min r₁ r₂) ⊆ interior C :=
+    (Metric.ball_subset_ball (min_le_right r₁ r₂)).trans hr₂sub
+  refine ⟨min r₁ r₂, lt_min hr₁ hr₂, hball.trans interior_subset, K, hK.mono ?_⟩
+  intro y hy
+  exact hr₁sub ⟨Metric.ball_subset_ball (min_le_left r₁ r₂) hy, hball hy⟩
+
+/-- If a real-valued function is convex on `C` in a finite-dimensional real normed space, each
+interior point of `C` admits a positive-radius open ball contained in `C` whose image is
+bounded. -/
+theorem ConvexOn.exists_isBounded_image_ball
+    {C : Set E} {g : E → ℝ} (hf : ConvexOn ℝ C g) {x0 : E} (hx0 : x0 ∈ interior C) :
+    ∃ r > 0, Metric.ball x0 r ⊆ C ∧ Bornology.IsBounded (g '' Metric.ball x0 r) := by
+  obtain ⟨r, hr, hball, K, hK⟩ := hf.exists_lipschitzOnWith_ball hx0
+  have hclosed : Bornology.IsBounded (Metric.closedBall (g x0) (K * r)) :=
+    Metric.isBounded_closedBall
+  refine ⟨r, hr, hball, hclosed.subset ?_⟩
+  rintro z ⟨y, hy, rfl⟩
+  rw [Metric.mem_closedBall]
+  exact (hK.dist_le_mul y hy x0 (Metric.mem_ball_self hr)).trans <|
+    mul_le_mul_of_nonneg_left (Metric.mem_ball.1 hy).le K.coe_nonneg
+
 /-- A convex extended-real-valued function that excludes bottom on its effective domain has
 a real-valued restriction that is locally Lipschitz on the interior of that domain. -/
 theorem convex_function_toReal_locallyLipschitzOn_interior
@@ -95,5 +126,52 @@ end ConvexFunction
 
 notation "convex_function_exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior" =>
   ConvexFunction.exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior
+
+end
+
+section
+
+variable {E : Type u} [PseudoMetricSpace E] [AddCommMonoid E] [Module ℝ E]
+variable {Q : Set E} {M : NNReal} {f : E → ℝ}
+
+/-- A real-valued function is convex and `M`-Lipschitz on `Q` when it satisfies
+`ConvexOn ℝ Q f` and `LipschitzOnWith M f Q`. The set of such functions is denoted
+`𝓕⁰⁰[M](Q)`. -/
+def ConvexLipschitzOn (Q : Set E) (M : NNReal) (f : E → ℝ) : Prop :=
+  ConvexOn ℝ Q f ∧ LipschitzOnWith M f Q
+
+scoped[ConvexLipschitz] notation "𝓕⁰⁰[" M "](" Q ")" =>
+  setOf (ConvexLipschitzOn Q M)
+
+open scoped ConvexLipschitz
+
+/-- Membership in `𝓕⁰⁰[M](Q)` is equivalent to being convex and `M`-Lipschitz on `Q`. -/
+@[simp] theorem mem_F00_iff :
+    f ∈ 𝓕⁰⁰[M](Q) ↔ ConvexLipschitzOn Q M f :=
+  Iff.rfl
+
+namespace ConvexLipschitzOn
+
+/-- A member of `𝓕⁰⁰[M](Q)` is convex on `Q`. -/
+theorem convexOn (hf : f ∈ 𝓕⁰⁰[M](Q)) :
+    ConvexOn ℝ Q f :=
+  hf.1
+
+/-- A member of `𝓕⁰⁰[M](Q)` is `M`-Lipschitz on `Q`. -/
+theorem lipschitzOnWith (hf : f ∈ 𝓕⁰⁰[M](Q)) :
+    LipschitzOnWith M f Q :=
+  hf.2
+
+/-- Membership in `𝓕⁰⁰[M](Q)` implies that the domain `Q` is convex. -/
+theorem convex (hf : f ∈ 𝓕⁰⁰[M](Q)) :
+    Convex ℝ Q :=
+  (convexOn hf).1
+
+/-- A function that is convex and `M`-Lipschitz on `Q` belongs to `𝓕⁰⁰[M](Q)`. -/
+theorem mem_F00 (hconv : ConvexOn ℝ Q f) (hlip : LipschitzOnWith M f Q) :
+    f ∈ 𝓕⁰⁰[M](Q) :=
+  ⟨hconv, hlip⟩
+
+end ConvexLipschitzOn
 
 end

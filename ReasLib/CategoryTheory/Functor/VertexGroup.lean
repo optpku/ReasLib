@@ -1,0 +1,46 @@
+module
+
+public import Mathlib.CategoryTheory.Groupoid.VertexGroup
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+public section
+
+universe u₁ u₂ u₃ v₁ v₂ v₃
+
+open CategoryTheory
+
+namespace CategoryTheory.Functor
+
+variable {X : Type u₁} {E : Type u₂} {B : Type u₃}
+variable [Groupoid.{v₁} X] [Groupoid.{v₂} E] [Groupoid.{v₃} B]
+
+/-- If `g : X ⥤ E` factors `f : X ⥤ B` through `p : E ⥤ B` and sends `x₀` to the
+underlying object of `e₀ : p.Fiber (f.obj x₀)`, then the image of the vertex group at `x₀`
+under `f` is contained in the image of the vertex group at `e₀.1` under `p`, transported
+along `e₀.2` to the vertex group at `f.obj x₀`. -/
+theorem mapVertexGroup_range_le_of_lift {p : E ⥤ B} {f : X ⥤ B} {g : X ⥤ E} (x₀ : X)
+    (e₀ : p.Fiber (f.obj x₀)) (hg : g ⋙ p = f) (hg₀ : g.obj x₀ = e₀.1) :
+    (Functor.mapVertexGroup f x₀).range ≤
+      e₀.2 ▸ (Functor.mapVertexGroup p e₀.1).range := by
+  have he₀ : e₀ = ⟨g.obj x₀, congrArg (fun k : X ⥤ B ↦ k.obj x₀) hg⟩ := by
+    apply Subtype.ext
+    exact hg₀.symm
+  cases he₀
+  cases hg
+  intro γ hγ
+  rcases hγ with ⟨δ, rfl⟩
+  exact ⟨g.map δ, rfl⟩
+
+/-- A loop belongs to the transported image of the vertex group if and only if
+conjugating it back along the object equality gives a loop in the original image. -/
+theorem mem_transport_mapVertexGroup_range_iff {p : E ⥤ B} {e : E} {b : B}
+    (h : p.obj e = b) (δ : b ⟶ b) :
+    δ ∈ h ▸ (Functor.mapVertexGroup p e).range ↔
+      eqToHom h ≫ δ ≫ eqToHom h.symm ∈ (Functor.mapVertexGroup p e).range := by
+  cases h
+  simp
+
+end CategoryTheory.Functor
+
+end

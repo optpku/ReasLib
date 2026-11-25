@@ -1,5 +1,6 @@
 module
 
+import Mathlib.NumberTheory.SumFourSquares
 import Mathlib.Tactic
 public import ReasLib.NumberTheory.Hilbert10.PolynomialCodeAlgebra
 
@@ -20,7 +21,9 @@ nonnegative over `ℤ`. -/
 def fourSqConstraint (n i : ℕ) : PolynomialCode :=
   npow (add (X i) (neg (fourSq n i))) 2
 
-/-- **The four-square transformation.** -/
+/-- The four-square transformation adds to the square of `p` a squared constraint for
+each original variable, forcing that variable to equal the sum of squares of its four
+consecutive witness variables at any integer zero. -/
 def fourSquares (p : PolynomialCode) : PolynomialCode :=
   add (npow p 2)
     (((List.range p.arity).map fun i => fourSqConstraint p.arity i).foldr add zero)
@@ -97,8 +100,8 @@ theorem sum_eq_zero_of_nonneg : ∀ {l : List ℤ}, (∀ x ∈ l, 0 ≤ x) → l
     · exact ha0
     · exact sum_eq_zero_of_nonneg (fun z hz => h z (by simp [hz])) has0 x hx'
 
-/-- A sum of four squares is nonnegative. Stated here so the root proof learns `0 ≤ y.getD i 0`
-from the packaged constraint without unfolding `fourSq`. -/
+/-- The sum of the four squares in the witness block for variable `i` is nonnegative
+under any integer assignment. -/
 theorem evalInt_fourSq_nonneg (n i : ℕ) (y : List ℤ) : 0 ≤ evalInt (fourSq n i) y := by
   rw [evalInt_fourSq]
   have h1 := sq_nonneg' (y.getD (n + 4 * i) 0)
@@ -173,7 +176,8 @@ theorem arity_foldr_add_le {α : Type*} (l : List α) (f : α → PolynomialCode
     simp only [List.map_cons, List.foldr_cons, arity_add, max_le_iff]
     exact ⟨h a (by simp), ih fun b hb => h b (by simp [hb])⟩
 
-/-- **The frozen arity bound.** -/
+/-- The four-square transformation has arity at most five times the original arity,
+accounting for the original variables and four witness variables per original variable. -/
 theorem arity_fourSquares_le (p : PolynomialCode) : (fourSquares p).arity ≤ 5 * p.arity := by
   simp only [fourSquares, arity_add, max_le_iff]
   refine ⟨le_trans (arity_npow_le _ 2) (by omega), ?_⟩
@@ -184,5 +188,109 @@ theorem arity_fourSquares_le (p : PolynomialCode) : (fourSquares p).arity ≤ 5 
   omega
 
 end PolynomialCode
+
+open PolynomialCode
+
+/-- A polynomial code has a natural root if and only if its four-square transformation
+has an integer root. The transformation keeps the original variables and constrains each
+to equal a sum of four integer squares. -/
+theorem natSolvable_iff_intSolvable_fourSquares (p : PolynomialCode) :
+    NatSolvable p ↔ IntSolvable (fourSquares p) := by
+  set n := p.arity with hn
+  constructor
+  · rintro hp
+    obtain ⟨x, hxlen, hx⟩ := (natSolvable_iff_arity p).mp hp
+    -- Lagrange supplies four witnesses for every coordinate
+    choose a b c d hw using fun i : ℕ => Nat.sum_four_squares (x.getD i 0)
+    set w : ℕ → ℕ := fun k =>
+      if k % 4 = 0 then a (k / 4) else if k % 4 = 1 then b (k / 4)
+      else if k % 4 = 2 then c (k / 4) else d (k / 4) with hwdef
+    refine ⟨x.map (Nat.cast : ℕ → ℤ)
+        ++ (List.range (4 * n)).map fun k => ((w k : ℕ) : ℤ), ?_⟩
+    set y : List ℤ := x.map (Nat.cast : ℕ → ℤ)
+      ++ (List.range (4 * n)).map fun k => ((w k : ℕ) : ℤ) with hy
+    have hfirst : (x.map (Nat.cast : ℕ → ℤ)).length = n := by
+      simp only [List.length_map, hxlen, hn]
+    -- the original block
+    have hx0 : ∀ i < n, y.getD i 0 = ((x.getD i 0 : ℕ) : ℤ) := by
+      intro i hi
+      rw [hy, List.getD_eq_getElem?_getD, List.getElem?_append_left (by omega : i < _),
+        ← List.getD_eq_getElem?_getD, getD_map_natCast]
+    -- the interleaved witness block, stated only at `n + (4 * i + r)`
+    have hacc : ∀ i r : ℕ, i < n → r < 4 →
+        y.getD (n + (4 * i + r)) 0 = ((w (4 * i + r) : ℕ) : ℤ) := by
+      intro i r hi hr
+      have hlt : 4 * i + r < 4 * n := by omega
+      rw [hy, List.getD_eq_getElem?_getD,
+        List.getElem?_append_right (by omega : (x.map (Nat.cast : ℕ → ℤ)).length ≤ n + (4 * i + r))]
+      rw [hfirst, show n + (4 * i + r) - n = 4 * i + r from by omega,
+        List.getElem?_map, List.getElem?_range hlt]
+      simp
+    refine (evalInt_fourSquares_eq_zero_iff p y).mpr ⟨?_, fun i hi => ?_⟩
+    · -- `p` only reads the first block
+      have : evalInt p y = evalInt p (x.map (Nat.cast : ℕ → ℤ)) := by
+        rw [hy]
+        exact evalInt_append_of_arity_le (by rw [hfirst]) _
+      rw [this, evalInt_map_natCast, hx]
+    · -- each constraint holds by Lagrange
+      have e0 := hacc i 0 hi (by omega)
+      have e1 := hacc i 1 hi (by omega)
+      have e2 := hacc i 2 hi (by omega)
+      have e3 := hacc i 3 hi (by omega)
+      have hw0 : w (4 * i + 0) = a i := by simp [hwdef]
+      have hw1 : w (4 * i + 1) = b i := by
+        have hm : (4 * i + 1) % 4 = 1 := by omega
+        have hd : (4 * i + 1) / 4 = i := by omega
+        simp [hwdef, hm, hd]
+      have hw2 : w (4 * i + 2) = c i := by
+        have hm : (4 * i + 2) % 4 = 2 := by omega
+        have hd : (4 * i + 2) / 4 = i := by omega
+        simp [hwdef, hm, hd]
+      have hw3 : w (4 * i + 3) = d i := by
+        have hm : (4 * i + 3) % 4 = 3 := by omega
+        have hd : (4 * i + 3) / 4 = i := by omega
+        simp [hwdef, hm, hd]
+      rw [hx0 i hi, evalInt_fourSq,
+        show n + 4 * i + 3 = n + (4 * i + 3) from by omega,
+        show n + 4 * i + 2 = n + (4 * i + 2) from by omega,
+        show n + 4 * i + 1 = n + (4 * i + 1) from by omega,
+        show n + 4 * i = n + (4 * i + 0) from by omega,
+        e0, e1, e2, e3, hw0, hw1, hw2, hw3, ← hw i]
+      push_cast
+      ring
+  · rintro ⟨y₀, hy₀⟩
+    -- normalise to the full arity bound, then split off the first block
+    obtain ⟨y, hylen, hyval⟩ :=
+      exists_length_eq_evalInt_eq (fourSquares p) y₀ (arity_fourSquares_le p)
+    have hzero : evalInt (fourSquares p) y = 0 := by rw [hyval, hy₀]
+    obtain ⟨hp, hc⟩ := (evalInt_fourSquares_eq_zero_iff p y).mp hzero
+    have hnonneg : ∀ i < n, 0 ≤ y.getD i 0 := by
+      intro i hi
+      rw [hc i hi]
+      exact evalInt_fourSq_nonneg _ _ _
+    refine (natSolvable_iff_arity p).mpr ⟨(y.take n).map Int.toNat, ?_, ?_⟩
+    · simp only [List.length_map, List.length_take, hylen]
+      omega
+    have hcast : ((y.take n).map Int.toNat).map (Nat.cast : ℕ → ℤ) = y.take n := by
+      refine List.ext_getElem (by simp) fun i h1 h2 => ?_
+      have hi : i < n := by
+        simp only [List.length_take, hylen] at h2
+        omega
+      have := hnonneg i hi
+      simp only [List.getElem_map, List.getElem_take]
+      have hy0 : y.getD i 0 = y[i]'(by omega) := by
+        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]
+        simp
+      rw [hy0] at this
+      omega
+    rw [eval_eq_evalInt, hcast]
+    have hsplit : evalInt p (y.take n) = evalInt p y := by
+      have harity : p.arity ≤ (y.take n).length := by
+        simp only [List.length_take, hylen]
+        omega
+      have := evalInt_append_of_arity_le (p := p) (x := y.take n) harity (y.drop n)
+      rw [List.take_append_drop] at this
+      exact this.symm
+    rw [hsplit, hp]
 
 end Hilbert10

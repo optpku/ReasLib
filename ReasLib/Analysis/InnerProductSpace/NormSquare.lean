@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Geometry.Euclidean.Triangle
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -37,5 +39,86 @@ theorem norm_sub_sq_eq_midpoint_expansion (x y z : H) :
   have h := EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq z x y
   simp only [dist_eq_norm] at h
   linarith only [h]
+
+/-- For `α ∈ (0,1)`, the difference between `‖x‖²` and the squared norm of
+`(1 - α⁻¹) • x + α⁻¹ • y`, scaled by `α²`, equals
+`(2 * α - 1) * ‖x‖ ^ 2 + 2 * (1 - α) * ⟪x, y⟫_ℝ - ‖y‖ ^ 2`. -/
+theorem sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_inner
+    (x y : H) {α : ℝ} (hα : α ∈ Set.Ioo (0 : ℝ) 1) :
+    α ^ 2 * (‖x‖ ^ 2 - ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2) =
+      (2 * α - 1) * ‖x‖ ^ 2 + 2 * (1 - α) * ⟪x, y⟫_ℝ - ‖y‖ ^ 2 := by
+  have hα0 : α ≠ 0 := ne_of_gt hα.1
+  have hnorm :
+      ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2 =
+        (1 - α⁻¹) ^ 2 * ‖x‖ ^ 2 + 2 * ((1 - α⁻¹) * α⁻¹ * ⟪x, y⟫_ℝ) + (α⁻¹) ^ 2 * ‖y‖ ^ 2 := by
+    rw [norm_add_sq_real]
+    simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs,
+      real_inner_smul_left, real_inner_smul_right]
+    ring
+  rw [hnorm]
+  field_simp [hα0]
+  ring
+
+/-- For `α ∈ (0,1)`, the inverse-affine squared-norm gap scaled by `α²` equals
+`2 * (1 - α) * ⟪x, y⟫_ℝ - (‖y‖ ^ 2 + (1 - 2 * α) * ‖x‖ ^ 2)`. -/
+theorem sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_inner_sub
+    (x y : H) {α : ℝ} (hα : α ∈ Set.Ioo (0 : ℝ) 1) :
+    α ^ 2 * (‖x‖ ^ 2 - ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2) =
+      2 * (1 - α) * ⟪x, y⟫_ℝ - (‖y‖ ^ 2 + (1 - 2 * α) * ‖x‖ ^ 2) := by
+  calc
+    α ^ 2 * (‖x‖ ^ 2 - ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2)
+        = (2 * α - 1) * ‖x‖ ^ 2 + 2 * (1 - α) * ⟪x, y⟫_ℝ - ‖y‖ ^ 2 :=
+          sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_inner x y hα
+    _ = 2 * (1 - α) * ⟪x, y⟫_ℝ - (‖y‖ ^ 2 + (1 - 2 * α) * ‖x‖ ^ 2) := by
+      ring
+
+/-- For `α ∈ (0,1)`, the inverse-affine squared-norm gap scaled by `α²` equals
+`α * (‖x‖ ^ 2 - α⁻¹ * (1 - α) * ‖x - y‖ ^ 2 - ‖y‖ ^ 2)`. -/
+theorem sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_norm_sub
+    (x y : H) {α : ℝ} (hα : α ∈ Set.Ioo (0 : ℝ) 1) :
+    α ^ 2 * (‖x‖ ^ 2 - ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2) =
+      α * (‖x‖ ^ 2 - α⁻¹ * (1 - α) * ‖x - y‖ ^ 2 - ‖y‖ ^ 2) := by
+  have hα0 : α ≠ 0 := ne_of_gt hα.1
+  calc
+    α ^ 2 * (‖x‖ ^ 2 - ‖(1 - α⁻¹) • x + α⁻¹ • y‖ ^ 2)
+        = (2 * α - 1) * ‖x‖ ^ 2 + 2 * (1 - α) * ⟪x, y⟫_ℝ - ‖y‖ ^ 2 :=
+          sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_inner x y hα
+    _ = α * (‖x‖ ^ 2 - α⁻¹ * (1 - α) * ‖x - y‖ ^ 2 - ‖y‖ ^ 2) := by
+      rw [norm_sub_sq_real]
+      field_simp [hα0]
+      ring
+
+/-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
+`4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2)`. -/
+theorem norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq
+    (x y : H) :
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2) := by
+  rw [norm_sub_sq_real, real_inner_smul_left, real_inner_comm x y, norm_smul,
+    Real.norm_eq_abs, mul_pow, sq_abs]
+  ring
+
+/-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
+`4 * ⟪x - y, y⟫_ℝ`. -/
+theorem norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub
+    (x y : H) :
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * ⟪x - y, y⟫_ℝ := by
+  calc
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2) :=
+      norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq x y
+    _ = 4 * ⟪x - y, y⟫_ℝ := by
+      rw [inner_sub_left, real_inner_self_eq_norm_sq]
+
+/-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
+`2 * (‖x‖ ^ 2 - ‖x - y‖ ^ 2 - ‖y‖ ^ 2)`. -/
+theorem norm_sq_sub_norm_sq_reflection_eq_two_mul_norm_sub
+    (x y : H) :
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 =
+      2 * (‖x‖ ^ 2 - ‖x - y‖ ^ 2 - ‖y‖ ^ 2) := by
+  calc
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2) :=
+      norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq x y
+    _ = 2 * (‖x‖ ^ 2 - ‖x - y‖ ^ 2 - ‖y‖ ^ 2) := by
+      rw [norm_sub_sq_real]
+      ring
 
 end InnerProductSpace

@@ -27,6 +27,15 @@ end Function
 
 open Set
 
+/-- The finite real part of an extended-real-valued function, extended by `0` at `±∞`. -/
+abbrev extendedRealRealPart {X : Type u} (f : X → EReal) : X → ℝ :=
+  EReal.toReal ∘ f
+
+/-- Evaluating `extendedRealRealPart` simply applies `EReal.toReal` to `f x`. -/
+@[simp] theorem extendedRealRealPart_eq_toReal {X : Type u} {f : X → EReal} {x : X} :
+    extendedRealRealPart f x = (f x).toReal :=
+  rfl
+
 section
 
 variable {X : Type u}

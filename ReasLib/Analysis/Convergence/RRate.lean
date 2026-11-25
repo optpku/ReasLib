@@ -115,6 +115,24 @@ theorem rSuperlinearConvergenceTo.tendsto
     Tendsto x atTop (nhds xStar) :=
   h.1
 
+/-- A sequence converges linearly to `xStar` when its errors admit a global geometric bound
+`‖x k - xStar‖ ≤ C * q ^ k` for every natural index `k`, with `C ≥ 0` and `0 < q < 1`. -/
+def LinearlyConvergesTo (x : ℕ → E) (xStar : E) : Prop :=
+  ∃ C q : ℝ,
+    0 ≤ C ∧
+      q ∈ Set.Ioo (0 : ℝ) 1 ∧
+      ∀ k : ℕ, ‖x k - xStar‖ ≤ C * q ^ k
+
+/-- Linear convergence to `xStar` is equivalent to the existence of a single pair of real
+constants `C ≥ 0` and `0 < q < 1` bounding every norm error by `C * q ^ k`. -/
+theorem linearlyConvergesTo_iff (x : ℕ → E) (xStar : E) :
+    LinearlyConvergesTo x xStar ↔
+      ∃ C q : ℝ,
+        0 ≤ C ∧
+          q ∈ Set.Ioo (0 : ℝ) 1 ∧
+          ∀ k : ℕ, ‖x k - xStar‖ ≤ C * q ^ k :=
+  Iff.rfl
+
 /-- At-least-linear `R`-convergence means convergence to `xStar` with `R₁ < 1`.
 This includes both the strict `R`-linear case `0 < R₁ < 1` and the faster case `R₁ = 0`. -/
 def rAtLeastLinearConvergenceTo (x : ℕ → E) (xStar : E) : Prop :=

@@ -135,3 +135,20 @@ lemma iteratedDeriv_two_log_comp_of_pos {F : ℝ → ℝ} {α : ℝ}
           ring
 
 end Real
+
+universe u
+
+/-- The logarithmic transform of a real-valued function `ψ` is its pointwise composition
+with the total real logarithm, sending `x` to `Real.log (ψ x)`. -/
+noncomputable def logarithmicTransform {X : Type u} (ψ : X → ℝ) : X → ℝ :=
+  Real.log ∘ ψ
+
+/-- The logarithmic transform is exactly composition of `ψ` with the real logarithm. -/
+theorem logarithmicTransform_def {X : Type u} (ψ : X → ℝ) :
+    logarithmicTransform ψ = Real.log ∘ ψ :=
+  rfl
+
+/-- The logarithmic transform is computed pointwise by taking the real logarithm of `ψ`. -/
+@[simp] theorem logarithmicTransform_apply {X : Type u} (ψ : X → ℝ) (x : X) :
+    logarithmicTransform ψ x = Real.log (ψ x) :=
+  rfl

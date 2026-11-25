@@ -62,6 +62,28 @@ theorem mem_feasibleSet_iff (I : ZeroOneILPInstance) (x : Fin I.n → ℤ) :
     x ∈ I.feasibleSet ↔
       (∀ j, x j = 0 ∨ x j = 1) ∧ I.matrix *ᵥ x ≤ I.rhs := Iff.rfl
 
+/-- An integer vector is binary exactly when it is the coordinatewise 0/1 encoding of a
+Boolean vector. -/
+theorem binary_iff_exists_boolVector
+    {n : ℕ} (x : Fin n → ℤ) :
+    (∀ j, x j = 0 ∨ x j = 1) ↔
+      ∃ τ : Fin n → Bool, (fun j ↦ if τ j then (1 : ℤ) else 0) = x := by
+  constructor
+  · intro hbinary
+    let τ : Fin n → Bool := fun j ↦ if x j = 1 then true else false
+    refine ⟨τ, ?_⟩
+    -- Decode each binary coordinate and verify that re-encoding returns it.
+    funext j
+    dsimp only [τ]
+    rcases hbinary j with hzero | hone
+    · simp [hzero]
+    · simp [hone]
+  · rintro ⟨τ, hτ⟩
+    intro j
+    -- Transport the evident binary alternative along the encoding equality.
+    rw [← congrFun hτ j]
+    cases τ j <;> simp
+
 /-- Expanding `I.hasFeasibleAssignment` recovers the textbook existential over an integer vector
 whose coordinates are all `0` or `1`. -/
 theorem hasFeasibleAssignment_iff_exists_binaryIntVector (I : ZeroOneILPInstance) :
@@ -69,25 +91,14 @@ theorem hasFeasibleAssignment_iff_exists_binaryIntVector (I : ZeroOneILPInstance
       ∃ x : Fin I.n → ℤ, (∀ j, x j = 0 ∨ x j = 1) ∧ I.matrix *ᵥ x ≤ I.rhs := by
   constructor
   · rintro ⟨β, hβ⟩
-    refine ⟨fun j ↦ if β j then 1 else 0, ?_, ?_⟩
-    · intro j
-      by_cases h : β j
-      · right; simp [h]
-      · left; simp [h]
-    · intro i
-      simpa using hβ i
-  · rintro ⟨x, hxBinary, hxFeasible⟩
-    let β : Fin I.n → Bool := fun j ↦ if x j = 1 then true else false
-    refine ⟨β, ?_⟩
+    refine ⟨fun j ↦ if β j then 1 else 0, (binary_iff_exists_boolVector _).mpr ⟨β, rfl⟩, ?_⟩
     intro i
-    have hxAsBool : (fun j ↦ if β j then 1 else 0) = x := by
-      funext j
-      dsimp [β]
-      rcases hxBinary j with h0 | h1
-      · simp [h0]
-      · simp [h1]
-    rw [hxAsBool]
-    exact hxFeasible i
+    exact hβ i
+  · rintro ⟨x, hxBinary, hxFeasible⟩
+    obtain ⟨β, hβ⟩ := (binary_iff_exists_boolVector x).mp hxBinary
+    refine ⟨β, ?_⟩
+    rw [hβ]
+    exact hxFeasible
 
 /-- A binary integer linear system is feasible exactly when its canonical feasible set is
 nonempty. -/

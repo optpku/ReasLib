@@ -15,6 +15,35 @@ open Filter
 
 universe u
 
+/-- A sequence `u` has a subsequence converging to `a` when there is a strictly increasing
+extraction `φ` such that `u ∘ φ` converges to `a`. -/
+@[expose] def HasSubsequenceTendstoTo {α : Type u} [TopologicalSpace α]
+    (u : ℕ → α) (a : α) : Prop :=
+  ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (nhds a)
+
+/-- A sequence `u` has a subsequence converging to `a` if and only if there is a strictly
+increasing index map `φ : ℕ → ℕ` for which `u ∘ φ` tends to `a` along `atTop`. -/
+theorem hasSubsequenceTendstoTo_iff {α : Type u} [TopologicalSpace α]
+    (u : ℕ → α) (a : α) :
+    HasSubsequenceTendstoTo u a ↔
+      ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (nhds a) :=
+  Iff.rfl
+
+/-- A subsequential limit `x` of a sequence `u` is a filter-based cluster point of `u`
+along `atTop`. -/
+theorem HasSubsequenceTendstoTo.mapClusterPt {X : Type u} [TopologicalSpace X]
+    {u : ℕ → X} {x : X} (hx : HasSubsequenceTendstoTo u x) :
+    MapClusterPt x atTop u := by
+  rcases hx with ⟨φ, hφ, hφt⟩
+  exact MapClusterPt.of_comp hφ.tendsto_atTop hφt.mapClusterPt
+
+/-- If `x` is a subsequential limit of `u`, there is a strictly increasing index map
+`φ : ℕ → ℕ` such that `u ∘ φ` converges to `x`. -/
+theorem HasSubsequenceTendstoTo.exists_subseq_tendsto {X : Type u} [TopologicalSpace X]
+    {u : ℕ → X} {x : X} (hx : HasSubsequenceTendstoTo u x) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (nhds x) :=
+  (hasSubsequenceTendstoTo_iff u x).mp hx
+
 /-- A point lies in the closure of a sequence's range exactly when it is attained or is an
 `atTop` cluster point of the sequence. -/
 lemma mem_closure_range_iff_mem_or_mapClusterPt {X : Type u} [TopologicalSpace X] [T1Space X]
@@ -80,6 +109,58 @@ theorem isSeqClosed_iff_tendsto_mem {X : Type u} [TopologicalSpace X] {C : Set X
       ∀ ⦃x : ℕ → X⦄ ⦃p : X⦄, (∀ n, x n ∈ C) → Tendsto x atTop (𝓝 p) → p ∈ C :=
   Iff.rfl
 
+namespace IsSeqCompact
+
+/-- A sequence contained in a sequentially compact set converges to `x` if every
+limit of a convergent subsequence equals `x`. -/
+theorem tendsto_of_unique_subsequence_limit {X : Type u} [TopologicalSpace X]
+    {C : Set X} (hC : IsSeqCompact C) {u : ℕ → X} (huC : ∀ n, u n ∈ C)
+    {x : X} (hunique : ∀ y : X, HasSubsequenceTendstoTo u y → y = x) :
+    Tendsto u atTop (nhds x) := by
+  by_contra hu_not
+  rcases Filter.not_tendsto_iff_exists_frequently_notMem.1 hu_not with ⟨U, hUx, hfreqU⟩
+  rcases Filter.extraction_of_frequently_atTop hfreqU with ⟨φ, hφmono, hφU⟩
+  have huφC : ∀ n, (u ∘ φ) n ∈ C := fun n ↦ huC (φ n)
+  rcases hC huφC with ⟨y, _, ψ, hψmono, hconv⟩
+  have hy_eq_x : y = x := by
+    apply hunique y
+    exact ⟨φ ∘ ψ, hφmono.comp hψmono, by simpa only [Function.comp_def] using hconv⟩
+  have hconvx : Tendsto (u ∘ (φ ∘ ψ)) atTop (nhds x) := by
+    simpa only [Function.comp_def, hy_eq_x] using hconv
+  have hEventIn : ∀ᶠ n in atTop, u ((φ ∘ ψ) n) ∈ U := hconvx.eventually_mem hUx
+  have hEventOut : ∀ᶠ n in atTop, u ((φ ∘ ψ) n) ∉ U :=
+    Filter.Eventually.of_forall fun n ↦ hφU (ψ n)
+  rcases (hEventIn.and hEventOut).exists with ⟨n, hnIn, hnOut⟩
+  exact hnOut hnIn
+
+/-- A sequentially compact subset of a Hausdorff space is sequentially closed. -/
+theorem isSeqClosed {X : Type u} [TopologicalSpace X] [T2Space X] {C : Set X}
+    (hC : IsSeqCompact C) : IsSeqClosed C := by
+  intro u x hu hx
+  -- Extract a convergent subsequence whose limit stays inside `C`.
+  obtain ⟨y, hyC, φ, hφ_mono, hφ_tendsto⟩ := hC hu
+  -- Reindex the original convergence along the subsequence map.
+  have hφ_tendsto_x := hx.comp hφ_mono.tendsto_atTop
+  -- In a Hausdorff space the subsequence limit must agree with the ambient limit.
+  have hy_eq_x : y = x := tendsto_nhds_unique hφ_tendsto hφ_tendsto_x
+  simpa [hy_eq_x] using hyC
+
+/-- A subset `A` of a sequentially compact set `C` is sequentially compact if `A` is
+sequentially closed in the ambient topological space. -/
+theorem of_isSeqClosed_subset {X : Type u} [TopologicalSpace X] {A C : Set X}
+    (hC : IsSeqCompact C) (hA_closed : IsSeqClosed A) (hA : A ⊆ C) : IsSeqCompact A := by
+  intro u huA
+  -- View the sequence as taking values in `C` and extract a convergent subsequence there.
+  obtain ⟨x, hxC, φ, hφ_mono, hφ_tendsto⟩ := hC (fun n ↦ hA (huA n))
+  -- The subsequence still lies in `A`, so sequential closedness forces its limit back into `A`.
+  have hsubseq_mem_A : ∀ n, (u ∘ φ) n ∈ A := by
+    intro n
+    exact huA (φ n)
+  have hxA : x ∈ A := hA_closed hsubseq_mem_A hφ_tendsto
+  exact ⟨x, hxA, φ, hφ_mono, hφ_tendsto⟩
+
+end IsSeqCompact
+
 /-- If a sequence in a metric space visits every neighborhood strictly after every
 index, then each point is the limit of a strictly increasing subsequence. -/
 theorem exists_subseq_tendsto_of_tail_dense
@@ -133,3 +214,48 @@ theorem SequentialSpace.iff_continuous_iff_seqContinuous :
     exact isOpen_compl_iff.mp (isOpen_iff_continuous_mem.mpr hcont')
 
 end
+
+/-- A map into a subtype of a topological product converges along a filter exactly when
+both coordinate maps converge to the corresponding coordinates of the limit. -/
+theorem tendsto_subtype_prod_iff {ι X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {U : Set (X × Y)} {p : U} {s : ι → U} {l : Filter ι} :
+    Tendsto s l (𝓝 p) ↔
+      Tendsto (fun i => (s i).1.1) l (𝓝 p.1.1) ∧
+      Tendsto (fun i => (s i).1.2) l (𝓝 p.1.2) :=
+  tendsto_subtype_rng.trans (Prod.tendsto_iff (fun i => (s i).1) p.1)
+
+/-- A map on a Fréchet–Urysohn subtype of a product is continuous at a point exactly when it
+preserves limits of sequences whose two coordinates converge to those of that point. -/
+theorem continuousAt_iff_seq_tendsto_subtype_prod {X Y Z : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    {U : Set (X × Y)} [FrechetUrysohnSpace U] {F : U → Z} {p : U} :
+    ContinuousAt F p ↔
+      ∀ s : ℕ → U,
+        Tendsto (fun n => (s n).1.1) atTop (𝓝 p.1.1) →
+        Tendsto (fun n => (s n).1.2) atTop (𝓝 p.1.2) →
+        Tendsto (fun n => F (s n)) atTop (𝓝 (F p)) := by
+  rw [ContinuousAt, tendsto_nhds_iff_seq_tendsto]
+  constructor
+  · intro h s h₁ h₂
+    exact h s (tendsto_subtype_prod_iff.mpr ⟨h₁, h₂⟩)
+  · intro h s hs
+    obtain ⟨h₁, h₂⟩ := tendsto_subtype_prod_iff.mp hs
+    exact h s h₁ h₂
+
+/-- A map on a sequential subtype of a product is continuous exactly when it preserves
+limits of sequences converging coordinatewise to points of the subtype. -/
+theorem continuous_iff_seq_tendsto_subtype_prod {X Y Z : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    {U : Set (X × Y)} [SequentialSpace U] {F : U → Z} :
+    Continuous F ↔
+      ∀ (p : U) (s : ℕ → U),
+        Tendsto (fun n => (s n).1.1) atTop (𝓝 p.1.1) →
+        Tendsto (fun n => (s n).1.2) atTop (𝓝 p.1.2) →
+        Tendsto (fun n => F (s n)) atTop (𝓝 (F p)) := by
+  rw [continuous_iff_seqContinuous]
+  constructor
+  · intro h p s h₁ h₂
+    exact h (tendsto_subtype_prod_iff.mpr ⟨h₁, h₂⟩)
+  · intro h s p hs
+    obtain ⟨h₁, h₂⟩ := tendsto_subtype_prod_iff.mp hs
+    exact h p s h₁ h₂

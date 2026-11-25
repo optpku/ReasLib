@@ -63,7 +63,7 @@ theorem norm_effectiveMultiplier_le
 
 /-- Regularity, an effective-multiplier bound, and the scalar comparison inequality
 bound the norm of the primal step at a point in the regularity region. -/
-private lemma normStep_le_of_normEffectiveMultiplier_le
+theorem norm_step_le_of_norm_effectiveMultiplier_le
     (h : EqualityConstrained.Regularity f c)
     (run : Run f c ρ β x₀ multiplier₀)
     (hComparison : h.gradientBound / β +
@@ -259,7 +259,7 @@ theorem admissiblePrefix_bounds
       have heffective :=
         run.norm_effectiveMultiplier_le hInitialMultiplier hInitialResidual N hbounds.2
       have hnewStep :=
-        normStep_le_of_normEffectiveMultiplier_le h run hComparison N hx heffective
+        run.norm_step_le_of_norm_effectiveMultiplier_le h hComparison N hx heffective
       have hnewMultiplier :=
         normMultiplier_succ_le_of_normStep_le h run hDelta hParameter N hsegment hnewStep
       constructor

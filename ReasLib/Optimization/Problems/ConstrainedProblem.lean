@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Order.Minimizer
@@ -93,5 +94,54 @@ instance instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB
     Fact (XStar.Nonempty ∧ IsGLB (f '' C) (fOpt : EReal)) where
   out := ⟨h.optimal_set_nonempty, h.optimal_value_isGLB⟩
 
+
+namespace IsConstrainedConvexProblem
+
+/-- For a constrained convex problem on a finite-dimensional real inner-product space,
+the real part of the objective is continuous at every interior point of its effective domain. -/
+theorem continuousAt_toReal
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
+    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E}
+    (hy : y ∈ interior (effective_domain f)) :
+    ContinuousAt (fun z : E ↦ (f z).toReal) y := by
+  have hconv :
+      ConvexOn ℝ (effective_domain f) (fun z : E ↦ (f z).toReal) :=
+    convexOn_toReal_of_is_convex_function h_problem.convex
+      (fun z hz ↦ h_problem.ne_bot z)
+  have hcontOn :
+      ContinuousOn (fun z : E ↦ (f z).toReal) (interior (effective_domain f)) :=
+    hconv.continuousOn_interior
+  -- The interior of a convex domain is open, so continuity within the interior is ordinary
+  -- continuity at the chosen point.
+  exact (hcontOn y hy).continuousAt (isOpen_interior.mem_nhds hy)
+
+/-- A feasible point of a constrained convex problem whose real objective value equals the
+recorded optimum `fOpt` belongs to the specified optimal set `XStar`. -/
+theorem mem_optimal_of_toReal_eq
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
+    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E}
+    (hyC : y ∈ C) (hyOpt : (f y).toReal = fOpt) :
+    y ∈ XStar := by
+  have hyDom : y ∈ effective_domain f := by
+    exact interior_subset (h_problem.feasible_subset_interior_effective_domain hyC)
+  have hyTop : f y ≠ ⊤ := ne_of_lt hyDom
+  have hyBot : f y ≠ ⊥ := h_problem.ne_bot y
+  have hyEq : f y = (fOpt : EReal) := by
+    calc
+      f y = (((f y).toReal : ℝ) : EReal) := by
+        symm
+        exact EReal.coe_toReal hyTop hyBot
+      _ = (fOpt : EReal) := by
+        simp [hyOpt]
+  rw [h_problem.optimal_set_eq, mem_constrained_problem_solutions_iff_mem_and_forall_le]
+  refine ⟨hyC, ?_⟩
+  intro z hzC
+  have hzImage : f z ∈ f '' C := ⟨z, hzC, rfl⟩
+  have hglb : (fOpt : EReal) ≤ f z := h_problem.optimal_value_isGLB.left hzImage
+  simpa [hyEq] using hglb
+
+end IsConstrainedConvexProblem
 
 end

@@ -7,8 +7,6 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
-public import ReasLib.Geometry.Euclidean.Plane.Rotation
-import all ReasLib.Geometry.Euclidean.Plane.Rotation
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 public import Mathlib.Analysis.Matrix.Normed
@@ -27,7 +25,7 @@ def chart : Set (Matrix (Fin 2) (Fin 2) ℝ) :=
   {M | 0 < M 0 0}
 
 /-- The local signed-angle coordinate obtained from the lower-left and upper-left entries. -/
-def coordinate (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+@[expose] def coordinate (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
   Real.arctan (M 1 0 / M 0 0)
 
 /-- Membership in the signed-angle chart is positivity of the upper-left entry. -/

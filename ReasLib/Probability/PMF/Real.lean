@@ -1,0 +1,49 @@
+module
+
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+public section
+
+open scoped BigOperators
+
+namespace PMF
+
+/-- The real-valued singleton masses of a probability mass function sum to
+`1`. -/
+theorem tsum_toReal_eq_one (p : PMF ℕ) : ∑' k : ℕ, (p k).toReal = 1 := by
+  -- Convert the `ENNReal` normalization of a `PMF` to the real-valued series used below.
+  simpa [PMF.tsum_coe] using
+    (ENNReal.tsum_toReal_eq (fun k => p.apply_ne_top k) :
+      (∑' k : ℕ, p k).toReal = ∑' k : ℕ, (p k).toReal).symm
+
+/-- The probability of a set is the real series of its singleton masses. -/
+theorem toMeasure_toReal_eq_tsum_indicator (p : PMF ℕ) (A : Set ℕ) :
+    (p.toMeasure A).toReal = ∑' k : ℕ, A.indicator (fun j => (p j).toReal) k := by
+  -- Rewrite the measure as the `ENNReal` sum over singletons and then pass to `toReal`.
+  rw [PMF.toMeasure_apply_eq_tsum, ENNReal.tsum_toReal_eq]
+  · refine tsum_congr ?_
+    intro k
+    by_cases hk : k ∈ A <;> simp [hk]
+  · intro k
+    by_cases hk : k ∈ A <;> simp [hk, p.apply_ne_top]
+
+/-- The indicator-mass series of a set is summable because it is dominated
+by the full mass series. -/
+theorem summable_indicator_toReal (p : PMF ℕ) (A : Set ℕ) :
+    Summable (fun k : ℕ => A.indicator (fun j => (p j).toReal) k) := by
+  -- The indicator terms are nonnegative and bounded by the summable total-mass series.
+  refine Summable.of_nonneg_of_le ?_ ?_ (ENNReal.summable_toReal p.tsum_coe_ne_top)
+  · intro k
+    by_cases hk : k ∈ A <;> simp [hk]
+  · intro k
+    by_cases hk : k ∈ A <;> simp [hk]
+
+/-- The real probability of a finite set is the corresponding finite sum of
+singleton masses. -/
+theorem toMeasure_toReal_finset (p : PMF ℕ) (s : Finset ℕ) :
+    ((p.toMeasure (s : Set ℕ)).toReal) = ∑ k ∈ s, (p k).toReal := by
+  -- Convert the finite `ENNReal` mass formula to a real-valued finite sum.
+  rw [p.toMeasure_apply_finset, ENNReal.toReal_sum (fun a _ha => p.apply_ne_top a)]
+
+end PMF

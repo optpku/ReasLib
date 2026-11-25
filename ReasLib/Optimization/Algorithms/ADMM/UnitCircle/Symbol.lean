@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
@@ -47,6 +48,16 @@ theorem normSq_delaySymbol {α : ℝ} {z : ℂ} (hz : ‖z‖ = 1) :
   simp [delaySymbol, Complex.normSq_sub, Complex.normSq_mul, hi, Complex.normSq_ofReal,
     Complex.mul_re]
   ring
+
+/-- On the complex unit circle, the squared norm of the undamped delay symbol
+equals the squared distance to the zero-frequency point `1`. -/
+theorem normSq_delaySymbol_one_eq_dist_sq {z : ℂ} (hz : ‖z‖ = 1) :
+    Complex.normSq (delaySymbol 1 z) = dist z 1 ^ 2 := by
+  have hz0 : z ≠ 0 := norm_ne_zero_iff.mp (by rw [hz]; norm_num)
+  have h : delaySymbol 1 z = (z - 1) / z := by
+    simp only [delaySymbol, Complex.ofReal_one, one_mul]
+    field_simp [hz0]
+  rw [Complex.normSq_eq_norm_sq, h, norm_div, hz, div_one, dist_eq_norm]
 
 /-- `b_(α,γ) = 1 + (γ-1) α z⁻¹`. -/
 noncomputable def multiplierSymbol (α γ : ℝ) (z : ℂ) : ℂ :=

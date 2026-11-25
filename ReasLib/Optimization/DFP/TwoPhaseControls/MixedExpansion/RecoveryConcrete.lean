@@ -44,11 +44,50 @@ theorem independentRadiusRecoveryFactors_hasDerivAt_corrected
       (2, 1) := independentRadiusSecondSpectral_zero θ
   have hG0 : (fun r : ℝ ↦ independentRadiusSecondGradient (θ, r)) 0 =
       (1, 2) := independentRadiusSecondGradient_zero θ
+  have hS₁ : HasDerivAt (fun r : ℝ ↦ (independentRadiusSecondSpectral (θ, r)).1) s₁ 0 := by
+    simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply]
+      using hS.hasFDerivAt.fst.hasDerivAt
+  have hS₂ : HasDerivAt (fun r : ℝ ↦ (independentRadiusSecondSpectral (θ, r)).2) s₂ 0 := by
+    simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply]
+      using hS.hasFDerivAt.snd.hasDerivAt
+  have hG₁ : HasDerivAt (fun r : ℝ ↦ (independentRadiusSecondGradient (θ, r)).1) g₁ 0 := by
+    simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply]
+      using hG.hasFDerivAt.fst.hasDerivAt
+  have hG₂ : HasDerivAt (fun r : ℝ ↦ (independentRadiusSecondGradient (θ, r)).2) g₂ 0 := by
+    simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply]
+      using hG.hasFDerivAt.snd.hasDerivAt
   have hrec := recoveryFactors_hasDerivAt_of_componentJets
     (fun r : ℝ ↦ independentRadiusSecondSpectral (θ, r))
     (fun r : ℝ ↦ independentRadiusSecondGradient (θ, r))
-    s₁ s₂ g₁ g₂ hS.fst hS.snd hG.fst hG.snd hS0 hG0
+    s₁ s₂ g₁ g₂ hS₁ hS₂ hG₁ hG₂ hS0 hG0
   rw [independentRadiusRecoveryFactors_eq_analyticRecovery θ]
   exact hrec
+
+/-- Corrected second spectral and gradient jets at zero radius determine the derivative
+of the independent-radius recovery factors. For `θ = (b, P, J)`, the radius coefficient is
+`b * (6 * J + 5 * P - 276) / 18`, the shape coefficient is `b * (6 * J - P + 300) / 9`,
+and the high-scale coefficient is `8 * b`. -/
+theorem independentRadiusRecoveryFactors_hasDerivAt_of_correctedJets
+    (θ : ℝ × ℝ × ℝ)
+    (hS : HasDerivAt
+      (fun r : ℝ ↦ independentRadiusSecondSpectral (θ, r))
+      (θ.1 * (2 * θ.2.2 + θ.2.1 - 12), 8 * θ.1) 0)
+    (hG : HasDerivAt
+      (fun r : ℝ ↦ independentRadiusSecondGradient (θ, r))
+      (0, 4 * θ.1 * (3 * θ.2.2 + θ.2.1 + 6) / 9) 0) :
+    HasDerivAt (fun r ↦ independentRadiusRecoveryFactors (θ, r))
+      (θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 276) / 18,
+        (θ.1 * (6 * θ.2.2 - θ.2.1 + 300) / 9, 8 * θ.1)) 0 := by
+  have h := independentRadiusRecoveryFactors_hasDerivAt_corrected θ
+    (θ.1 * (2 * θ.2.2 + θ.2.1 - 12)) (8 * θ.1) 0
+    (4 * θ.1 * (3 * θ.2.2 + θ.2.1 + 6) / 9) hS hG
+  refine h.congr_deriv ?_
+  apply Prod.ext
+  · dsimp only
+    ring
+  · apply Prod.ext
+    · dsimp only
+      ring
+    · rfl
 
 end DFP.TwoLeg.Mixed

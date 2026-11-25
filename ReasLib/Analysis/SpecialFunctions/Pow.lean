@@ -375,3 +375,58 @@ theorem Real.nth_root_exists_unique_and_deriv (n : ℕ) (hn : 0 < n) (x : ℝ)
       exact huniq y hy
   · refine ⟨g, rfl, hcont_g, hderiv_formula⟩
 
+/-- If `ε`, `δ`, and `v` are positive and `x²` exceeds `ε² v`, then `x²` is bounded by the
+absolute power of order `2 + δ` scaled by `ε⁻ᵟ` and the inverse of `v ^ (δ / 2)`. -/
+theorem Real.sq_le_mul_rpow_abs_of_lt_scaled_sq
+    {x ε δ v : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (hv : 0 < v)
+    (hx : ε ^ 2 * v < x ^ 2) :
+    x ^ 2 ≤ ε ^ (-δ) * (Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := by
+  -- Proof comment: raise the truncation inequality to the exponent `δ / 2`.
+  have hpow : ε ^ δ * Real.rpow v (δ / 2) ≤ Real.rpow |x| δ := by
+    have hpow' :=
+      Real.rpow_le_rpow (by positivity : 0 ≤ ε ^ 2 * v) hx.le (by positivity : 0 ≤ δ / 2)
+    have hεrewrite : (ε ^ 2 : ℝ) ^ (δ / 2) = ε ^ δ := by
+      calc
+        (ε ^ 2 : ℝ) ^ (δ / 2) = ε ^ ((2 : ℝ) * (δ / 2)) := by
+          simpa using (Real.rpow_natCast_mul hε.le 2 (δ / 2)).symm
+        _ = ε ^ δ := by
+          congr 1
+          ring
+    have hxrewrite : (x ^ 2 : ℝ) ^ (δ / 2) = Real.rpow |x| δ := by
+      calc
+        (x ^ 2 : ℝ) ^ (δ / 2) = (|x| ^ 2 : ℝ) ^ (δ / 2) := by rw [sq_abs]
+        _ = |x| ^ ((2 : ℝ) * (δ / 2)) := by
+          simpa using (Real.rpow_natCast_mul (abs_nonneg x) 2 (δ / 2)).symm
+        _ = Real.rpow |x| δ := by
+          congr 1
+          ring
+    calc
+      ε ^ δ * Real.rpow v (δ / 2) = ε ^ δ * (v ^ (δ / 2) : ℝ) := by
+        rfl
+      _ = (ε ^ 2 * v) ^ (δ / 2) := by
+        rw [Real.mul_rpow (by positivity) hv.le, hεrewrite]
+      _ ≤ (x ^ 2) ^ (δ / 2) := hpow'
+      _ = Real.rpow |x| δ := hxrewrite
+  -- Proof comment: multiply by `|x| ^ 2` and fold the powers into `|x| ^ (2 + δ)`.
+  have hmul : |x| ^ 2 * (ε ^ δ * Real.rpow v (δ / 2)) ≤ Real.rpow |x| (2 + δ) := by
+    have habs_add : |x| ^ 2 * Real.rpow |x| δ = Real.rpow |x| (2 + δ) := by
+      symm
+      change |x| ^ ((2 : ℝ) + δ) = |x| ^ (2 : ℕ) * |x| ^ δ
+      rw [Real.rpow_add_of_nonneg (abs_nonneg x) (by positivity : 0 ≤ (2 : ℝ)) hδ.le,
+        Real.rpow_two]
+    calc
+      |x| ^ 2 * (ε ^ δ * Real.rpow v (δ / 2)) ≤ |x| ^ 2 * Real.rpow |x| δ := by
+        gcongr
+      _ = Real.rpow |x| (2 + δ) := habs_add
+  have hconst_pos : 0 < ε ^ δ * Real.rpow v (δ / 2) := by
+    exact mul_pos (Real.rpow_pos_of_pos hε _) (Real.rpow_pos_of_pos hv _)
+  have hmain : |x| ^ 2 ≤ (ε ^ δ * Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := by
+    rw [le_inv_mul_iff₀ hconst_pos]
+    simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+  -- Proof comment: rewrite the reciprocal constant as `ε ^ (-δ) * v ^ (-δ / 2)`.
+  calc
+    x ^ 2 = |x| ^ 2 := by rw [sq_abs]
+    _ ≤ (ε ^ δ * Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := hmain
+    _ = ε ^ (-δ) * (Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := by
+      rw [mul_inv_rev, Real.rpow_neg hε.le]
+      ac_rfl

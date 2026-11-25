@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section
 noncomputable section
@@ -91,3 +93,21 @@ theorem fderiv_gradient_leastSquaresResidual (L : H →L[ℝ] K) (r : K) (x : H)
   (L.hasFDerivAt_gradient_leastSquaresResidual r x).fderiv
 
 end ContinuousLinearMap
+
+namespace Matrix
+
+/-- The Hessian matrix of quadratically regularized linear least squares with forward
+matrix `K` and regularization coefficient `α`. It is constant on Euclidean space,
+with value `Kᵀ K + α I`. -/
+def regularizedLeastSquaresHessian (n : ℕ) (K : Matrix (Fin n) (Fin n) ℝ) (α : ℝ) :
+    EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ :=
+  fun _ ↦ K.transpose * K + α • (1 : Matrix (Fin n) (Fin n) ℝ)
+
+/-- At every Euclidean point `f`, the regularized least-squares Hessian is the
+Gram matrix `Kᵀ K` plus `α` times the identity. -/
+theorem regularizedLeastSquaresHessian_apply (n : ℕ) (K : Matrix (Fin n) (Fin n) ℝ)
+    (α : ℝ) (f : EuclideanSpace ℝ (Fin n)) :
+    regularizedLeastSquaresHessian n K α f =
+      K.transpose * K + α • (1 : Matrix (Fin n) (Fin n) ℝ) := rfl
+
+end Matrix

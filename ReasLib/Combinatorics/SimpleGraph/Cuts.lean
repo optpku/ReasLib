@@ -11,6 +11,32 @@ universe u
 
 variable {V : Type u} (G : SimpleGraph V)
 
+/-- The cut edges `δ(S)` in the ambient edge coordinates of a graph with finitely many edges. -/
+noncomputable def cutEdgeFinsetOfFintypeEdges [Fintype G.edgeSet] (S : Set V) :
+    Finset G.edgeSet :=
+  let _ : DecidablePred fun e : G.edgeSet ↦ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V) :=
+    Classical.decPred _
+  Finset.univ.filter fun e ↦ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V)
+
+/-- An ambient edge belongs to the cut of `S` exactly when one endpoint is in `S` and the
+other is outside `S`. -/
+theorem mem_cutEdgeFinsetOfFintypeEdges_iff [Fintype G.edgeSet] {S : Set V} {e : G.edgeSet} :
+    e ∈ G.cutEdgeFinsetOfFintypeEdges S ↔ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V) := by
+  simp [cutEdgeFinsetOfFintypeEdges]
+
+/-- The cut edges `δ(S)` of a vertex set `S`, regarded as a finset of edge coordinates of `G`. -/
+noncomputable def cutEdgeFinset [Fintype V] (S : Set V) : Finset G.edgeSet :=
+  let _ : Fintype G.edgeSet := Fintype.ofFinite G.edgeSet
+  let _ : DecidablePred fun e : G.edgeSet ↦ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V) :=
+    Classical.decPred _
+  Finset.univ.filter fun e ↦ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V)
+
+/-- An edge-coordinate belongs to the cut edges of `S` exactly when one endpoint lies in `S` and the other lies outside `S`. -/
+theorem mem_cutEdgeFinset_iff [Fintype V] {S : Set V} {e : G.edgeSet} :
+    e ∈ G.cutEdgeFinset S ↔ ∃ u ∈ S, ∃ v ∉ S, s(u, v) = (e : Sym2 V) := by
+  classical
+  simp [cutEdgeFinset]
+
 /-- The edge boundary `δ(S)` of a vertex set `S`, realized as the edge set of `G.between S Sᶜ`. -/
 def cutEdgeSet (S : Set V) : Set (Sym2 V) :=
   (G.between S Sᶜ).edgeSet
@@ -173,5 +199,31 @@ theorem existsCutContainingEdgeSetIffIsBipartiteFromEdgeSet {V : Type u} (G : Si
 end OddCycleHittingSet
 
 end SimpleGraph
+
+namespace SimpleGraph.MinimumCut
+
+/-- The edges of `G` crossing the cut side `S`, viewed as a finset of ambient graph edges. -/
+@[expose] noncomputable def cutEdges {V : Type u} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : Finset G.edgeSet :=
+  G.cutEdgeFinsetOfFintypeEdges (S : Set V)
+
+variable {V : Type u} [Fintype V] [DecidableEq V]
+variable (G : SimpleGraph V) [DecidableRel G.Adj]
+
+/-- An ambient edge belongs to the cut finset exactly when it has one endpoint in `S`
+and the other outside `S`. -/
+theorem mem_cutEdges_iff {S : Finset V} {e : G.edgeSet} :
+    e ∈ cutEdges G S ↔ ∃ u ∈ S, ∃ v ∉ S, e.1 = s(u, v) := by
+  simpa only [cutEdges, Finset.mem_coe, eq_comm] using
+    (G.mem_cutEdgeFinsetOfFintypeEdges_iff (S := (S : Set V)) (e := e))
+
+/-- The finite cut boundary filters the ambient edge universe by the crossing predicate. -/
+theorem cutEdges_eq_filter (S : Finset V) :
+    cutEdges G S = Finset.univ.filter (fun e ↦ ∃ u ∈ S, ∃ v ∉ S, e.1 = s(u, v)) := by
+  ext e
+  rw [mem_cutEdges_iff, Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and]
+
+end SimpleGraph.MinimumCut
 
 end

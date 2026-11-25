@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
 namespace MeasurableSpace
 
@@ -52,5 +52,40 @@ public theorem comap_isLeast {Ω : Type u} {Ω' : Type v} [Nonempty Ω]
   · -- Any competing `σ`-algebra making `X` measurable must contain the pullback one.
     intro m hm
     exact hm.comap_le
+
+section
+
+variable {Ω : Type u} {I : Type v} {Ωi : I → Type w}
+variable (m : ∀ i, MeasurableSpace (Ωi i)) (X : ∀ i, Ω → Ωi i)
+
+/-- The pullback of the product σ-algebra along `ω ↦ fun i ↦ X i ω` is the least measurable
+space on `Ω` making this map measurable, or equivalently making every coordinate map measurable. -/
+public theorem isLeast_comap_pi :
+    IsLeast
+      {mΩ : MeasurableSpace Ω |
+        Measurable[mΩ, @MeasurableSpace.pi I Ωi m] (fun ω i ↦ X i ω)}
+      ((@MeasurableSpace.pi I Ωi m).comap (fun ω i ↦ X i ω)) := by
+  refine ⟨comap_measurable _, ?_⟩
+  intro mΩ hmΩ
+  exact hmΩ.comap_le
+
+/-- The supremum of the coordinate pullbacks is the least measurable space on `Ω` for which
+every `X i` is measurable into `m i`. -/
+public theorem isLeast_iSup_comap :
+    IsLeast {mΩ : MeasurableSpace Ω | ∀ i, Measurable[mΩ, m i] (X i)}
+      (⨆ i, (m i).comap (X i) : MeasurableSpace Ω) := by
+  simpa only [MeasurableSpace.comap_process_pi, measurable_pi_iff] using
+    isLeast_comap_pi m X
+
+-- Expand the supremum inequality with `iSup_le_iff` and apply `measurable_iff_comap_le`
+-- to each component.
+/-- A measurable space on `Ω` contains `⨆ i, (m i).comap (X i)` exactly when every `X i` is
+measurable from it into `m i`. -/
+public theorem iSup_comap_le_iff {mΩ : MeasurableSpace Ω} :
+    (⨆ i, (m i).comap (X i) : MeasurableSpace Ω) ≤ mΩ ↔
+      ∀ i, Measurable[mΩ, m i] (X i) := by
+  simp only [iSup_le_iff, measurable_iff_comap_le]
+
+end
 
 end MeasurableSpace

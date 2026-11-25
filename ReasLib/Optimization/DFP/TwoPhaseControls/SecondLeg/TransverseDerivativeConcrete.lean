@@ -29,7 +29,7 @@ numerator and denominator derivatives give an ε³ certificate for the quotient.
 -/
 
 /-- The continuous-linear-map coefficient for the derivative of a scalar quotient. -/
-def transverseQuotientDerivative
+@[expose] def transverseQuotientDerivative
     (numerator denominator : ℝ) (A B : (ℝ × ℝ) →L[ℝ] ℝ) :
     (ℝ × ℝ) →L[ℝ] ℝ :=
   denominator⁻¹ • A - (numerator / denominator ^ 2) • B

@@ -175,6 +175,24 @@ theorem eval_append_of_arity_le {p : PolynomialCode} {x : List ℕ} (h : p.arity
   exact List.map_congr_left fun t ht => by
     rw [evalMonomial_append_of_length_le (Nat.le_trans (length_le_arity ht) h)]
 
+/-- Padding a natural assignment with zeros and truncating it to any length `m` at least the
+polynomial code's arity preserves its value. -/
+theorem exists_length_eq_eval_eq (p : PolynomialCode) (x : List ℕ) {m : ℕ}
+    (hm : p.arity ≤ m) : ∃ y : List ℕ, y.length = m ∧ p.eval y = p.eval x := by
+  let padded := x ++ List.replicate m 0
+  have hlen : (padded.take m).length = m := by
+    simp only [padded, List.length_take, List.length_append, List.length_replicate]
+    omega
+  refine ⟨padded.take m, hlen, ?_⟩
+  have hcover : p.arity ≤ (padded.take m).length := by
+    rw [hlen]
+    exact hm
+  calc
+    p.eval (padded.take m) = p.eval (padded.take m ++ padded.drop m) :=
+      (eval_append_of_arity_le hcover _).symm
+    _ = p.eval padded := congrArg p.eval (List.take_append_drop m padded)
+    _ = p.eval x := eval_append_replicate_zero p x m
+
 
 
 /-- The value of a monomial at an integer assignment, by structural recursion on the exponent
@@ -340,6 +358,64 @@ theorem length_mem_mulX {k : ℕ} {q : PolynomialCode} {N : ℕ}
   obtain ⟨s, hs, rfl⟩ := List.mem_map.mp ht
   simpa using hq s hs
 
+
+/-- A list of known length is `List.ofFn` of the corresponding function. -/
+theorem ofFn_getD_of_length_eq {l : List ℕ} {m : ℕ} (hl : l.length = m) :
+    List.ofFn (fun i : Fin m => l.getD i 0) = l := by
+  subst hl
+  refine List.ext_getElem (by simp) fun i h1 h2 => ?_
+  simp
+
+/-- Assembling a `List.ofFn` from a `Fin`-indexed tuple is primitive recursive. -/
+theorem primrec_ofFn {n : ℕ} : Primrec fun x : Fin n → ℕ => List.ofFn x :=
+  Primrec.list_ofFn fun i => Primrec.fin_app.comp Primrec.id (Primrec.const i)
+
+
+end PolynomialCode
+
+/-- Hilbert's tenth problem over the naturals asks whether an encoded polynomial has a
+natural-number assignment at which its value is zero. The witness list can have any length. -/
+def NatSolvable (p : PolynomialCode) : Prop := ∃ x : List ℕ, p.eval x = 0
+
+/-- A polynomial code is naturally solvable exactly when some list of natural numbers
+evaluates to zero under the code. -/
+theorem natSolvable_iff (p : PolynomialCode) :
+    NatSolvable p ↔ ∃ x : List ℕ, p.eval x = 0 := Iff.rfl
+
+/-- Natural solvability is equivalent to having a root of length exactly the code's arity.
+Padding with zeros and truncating to the arity works for roots of any initial length. -/
+theorem natSolvable_iff_arity (p : PolynomialCode) :
+    NatSolvable p ↔ ∃ x : List ℕ, x.length = p.arity ∧ p.eval x = 0 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨y, hlen, hy⟩ := p.exists_length_eq_eval_eq x (Nat.le_refl p.arity)
+    exact ⟨y, hlen, hy.trans hx⟩
+  · rintro ⟨x, _, hx⟩
+    exact ⟨x, hx⟩
+
+/-- Hilbert's tenth problem over the integers asks whether an encoded polynomial has
+an integer root. The witness list can have any length. -/
+def IntSolvable (p : PolynomialCode) : Prop := ∃ x : List ℤ, p.evalInt x = 0
+
+/-- An encoded polynomial is solvable over the integers exactly when it evaluates to
+zero on some list of integers. -/
+theorem intSolvable_iff (p : PolynomialCode) :
+    IntSolvable p ↔ ∃ x : List ℤ, p.evalInt x = 0 := Iff.rfl
+
+namespace PolynomialCode
+
+/-- Roots may be taken in `List.ofFn` form at any length at least the arity. Thus unrestricted natural roots
+can equivalently be expressed using `Fin`-indexed witnesses. -/
+theorem hasNatRoot_iff_fin_of_arity_le {p : PolynomialCode} {m : ℕ} (h : p.arity ≤ m) :
+    NatSolvable p ↔ ∃ y : Fin m → ℕ, p.eval (List.ofFn y) = 0 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨y, hlen, hy⟩ := p.exists_length_eq_eval_eq x h
+    refine ⟨fun i => y.getD i 0, ?_⟩
+    rw [ofFn_getD_of_length_eq hlen]
+    exact hy.trans hx
+  · rintro ⟨y, hy⟩
+    exact ⟨List.ofFn y, hy⟩
 
 end PolynomialCode
 

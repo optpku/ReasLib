@@ -47,4 +47,17 @@ theorem method_output_suboptimality_le_of_radius
     _ ≤ (2 * γ₁ / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1))) * R := h_scaled_radius
     _ = (2 * γ₁ * R) / Real.sqrt ((N : ℝ) * ((N : ℝ) + 1)) := h_target_form
 
+universe u
+
+/-- The a priori radius estimate is the objective value at the base point `x0`
+divided by the supplied real scalar `γ₀`, equivalently `γ₀⁻¹ * f x0`. -/
+@[expose] noncomputable def aPrioriRadiusEstimate {X : Type u}
+    (f : X → ℝ) (γ₀ : ℝ) (x0 : X) : ℝ :=
+  f x0 / γ₀
+
+/-- The a priori radius estimate computes to the quotient `f x0 / γ₀`. -/
+@[simp]
+theorem aPrioriRadiusEstimate_eq_div {X : Type u} (f : X → ℝ) (γ₀ : ℝ) (x0 : X) :
+    aPrioriRadiusEstimate f γ₀ x0 = f x0 / γ₀ := rfl
+
 end

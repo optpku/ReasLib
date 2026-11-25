@@ -397,3 +397,60 @@ lemma closedBox_volume_le_boxOuterMeasure
         = MeasureTheory.volume (Set.Icc a b) := hIccVolume.symm
     _ ≤ boxOuterMeasure (d + 1) (Set.Icc a b) :=
       volume_le_boxOuterMeasure (d := d + 1) (Ω := Set.Icc a b)
+
+/-- The outer-measure and volume bounds supplied by a sequence of open-box covers. -/
+theorem boxOuterMeasure_cover_bounds
+    (d : ℕ) (Ω : Set (Fin d → ℝ)) (B : ℕ → OpenBox d) :
+    (IsCoveredByBoxes Ω B →
+      boxOuterMeasure d Ω ≤ boxOuterMeasure d (⋃ j, (B j).toSet) ∧
+        boxOuterMeasure d (⋃ j, (B j).toSet) ≤
+          ∑' j, boxOuterMeasure d ((B j).toSet) ∧
+          (∑' j, boxOuterMeasure d ((B j).toSet)) =
+            ∑' j, ENNReal.ofReal ((B j).volume)) ∧
+      boxOuterMeasure d Ω ≤
+        sInf
+          {r : ENNReal |
+            ∃ C : ℕ → OpenBox d,
+              IsCoveredByBoxes Ω C ∧
+                r = ∑' j, ENNReal.ofReal ((C j).volume)} := by
+  constructor
+  · intro hcover
+    refine ⟨?_, ?_, ?_⟩
+    · exact (boxOuterMeasure d).mono hcover
+    · simpa using
+        (MeasureTheory.measure_iUnion_le (μ := boxOuterMeasure d)
+          (s := fun j => (B j).toSet))
+    · exact tsum_boxOuterMeasure_toSet (B := B)
+  · exact boxOuterMeasure_le_rawInf (Ω := Ω)
+
+/-- Basic range, monotonicity, finite-subadditivity, and countable-subadditivity
+properties of an outer measure, together with a translation-invariance implication. -/
+theorem outerMeasure_basic_properties
+    (n : ℕ) (m : MeasureTheory.OuterMeasure (Fin n → ℝ)) :
+    m ∅ = 0 ∧
+      (∀ Ω : Set (Fin n → ℝ), 0 ≤ m Ω ∧ m Ω ≤ ⊤) ∧
+      (∀ ⦃A B : Set (Fin n → ℝ)⦄, A ⊆ B → m A ≤ m B) ∧
+      (∀ {J : Type*} (s : Finset J) (A : J → Set (Fin n → ℝ)),
+        m (⋃ j ∈ s, A j) ≤ Finset.sum s (fun j => m (A j))) ∧
+      (∀ {J : Type*} [Countable J] (A : J → Set (Fin n → ℝ)),
+        m (⋃ j, A j) ≤ ∑' j, m (A j)) ∧
+      ((∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),
+          m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω) →
+        ∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),
+          m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω) := by
+  constructor
+  · exact m.empty
+  constructor
+  · intro Ω
+    exact ⟨bot_le, le_top⟩
+  constructor
+  · intro A B hAB
+    exact m.mono hAB
+  constructor
+  · intro J s A
+    simpa using MeasureTheory.measure_biUnion_finset_le (μ := m) s A
+  constructor
+  · intro J _ A
+    simpa using MeasureTheory.measure_iUnion_le (μ := m) (s := A)
+  · intro h Ω x
+    exact h Ω x

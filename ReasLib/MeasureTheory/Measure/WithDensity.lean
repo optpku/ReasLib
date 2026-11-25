@@ -2,6 +2,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 
+import Mathlib.MeasureTheory.Measure.Map
+
 public section
 
 open scoped MeasureTheory ENNReal
@@ -57,4 +59,34 @@ theorem map_fst_prod_withDensity (μ : Measure α) (ν : Measure β) [SFinite μ
 
 end
 
+/-- A volume-preserving measurable equivalence transports a
+`withDensity` measure by precomposing the density with the inverse equivalence. -/
+lemma map_withDensity_of_volumePreserving {α β : Type*}
+    [MeasureSpace α] [MeasureSpace β]
+    (e : α ≃ᵐ β) (hpres : MeasurePreserving e volume volume)
+    (g : α → ENNReal) (hg : Measurable g) :
+    Measure.map e (volume.withDensity g) =
+      volume.withDensity (fun y : β ↦ g (e.symm y)) := by
+  refine Measure.ext fun s hs ↦ ?_
+  -- Proof comment: evaluate both measures on the same measurable set and move the density through
+  -- the volume-preserving equivalence once.
+  rw [Measure.map_apply e.measurable hs, withDensity_apply _ hs,
+    withDensity_apply _ (e.measurable hs)]
+  simpa using hpres.setLIntegral_comp_preimage hs (hg.comp e.symm.measurable)
+
 end MeasureTheory.Measure
+
+namespace MeasureTheory.MeasurePreserving
+
+/-- A measure-preserving measurable equivalence transports a measure weighted by a measurable
+density to the target measure weighted by that density composed with the inverse equivalence. -/
+theorem map_withDensity_equiv {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+    {μ : Measure α} {ν : Measure β} {e : α ≃ᵐ β} (hpres : MeasurePreserving e μ ν)
+    (g : α → ℝ≥0∞) (hg : Measurable g) :
+    Measure.map e (μ.withDensity g) = ν.withDensity (fun y ↦ g (e.symm y)) := by
+  refine Measure.ext fun s hs ↦ ?_
+  rw [Measure.map_apply e.measurable hs, withDensity_apply _ hs,
+    withDensity_apply _ (e.measurable hs)]
+  simpa using hpres.setLIntegral_comp_preimage hs (hg.comp e.symm.measurable)
+
+end MeasureTheory.MeasurePreserving

@@ -15,8 +15,8 @@ noncomputable section
 
 namespace DFP.TwoLeg.Mixed
 
-/-- The first residual pair along the independent-radius path has explicit value and
-    derivative data at the zero-radius base point. -/
+/-- The derivative at zero radius of the three normalized first-step DFP metric
+    residuals along the independent-radius path, with the parameter triple fixed. -/
 lemma independentRadiusFirstResiduals_hasDerivAt (θ : ℝ × ℝ × ℝ) :
     HasDerivAt (fun r ↦ independentRadiusFirstResiduals (θ, r))
       (θ.1 * (2 * θ.2.2 + θ.2.1 - 2), (-4 * θ.1, -2 * θ.1)) 0 := by

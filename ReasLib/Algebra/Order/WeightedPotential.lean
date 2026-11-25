@@ -58,3 +58,29 @@ theorem Antitone.le_div_mul_succ_of_mul_le_sub {u V : ℕ → ℝ} (hu : Antiton
   have hpos : 0 < c * ((k : ℝ) + 1) := by positivity
   apply (le_div_iff₀ hpos).mpr
   nlinarith [hm, hsum]
+
+-- Proof sketch: argue by induction on `k`. The base case uses `A 0 = 0`. For the inductive step,
+-- combine the one-step estimate `ψ (k + 1) x ≤ ψ k x + a k * hatF x` with the inductive
+-- hypothesis and then rewrite the coefficient of `hatF x` using `A (k + 1) = A k + a k`.
+/-- If the accumulated weights start at `A 0 = 0` and satisfy
+`A (k + 1) = A k + a k`, the one-step upper estimates
+`ψ (k + 1) x ≤ ψ k x + a k * hatF x` on `Q` imply
+`ψ k x ≤ A k * hatF x + ψ 0 x` for every `k` and every `x ∈ Q`. -/
+theorem estimating_function_le_mul_add_initial
+    {X : Type*} {α : Type*} [Semiring α] [PartialOrder α] [IsOrderedRing α]
+    {Q : Set X} {hatF : X → α} {ψ : ℕ → X → α} {A a : ℕ → α}
+    (hA0 : A 0 = 0)
+    (hA_succ : ∀ k : ℕ, A (k + 1) = A k + a k)
+    (hpsi_succ : ∀ k : ℕ, ∀ ⦃x : X⦄, x ∈ Q → ψ (k + 1) x ≤ ψ k x + a k * hatF x)
+    (k : ℕ) (x : X) (hx : x ∈ Q) :
+    ψ k x ≤ A k * hatF x + ψ 0 x := by
+  induction k with
+  | zero =>
+      simp [hA0]
+  | succ k ih =>
+      calc
+        ψ (k + 1) x ≤ ψ k x + a k * hatF x := hpsi_succ k hx
+        _ ≤ (A k * hatF x + ψ 0 x) + a k * hatF x := add_le_add ih le_rfl
+        _ = A k * hatF x + a k * hatF x + ψ 0 x := by ac_rfl
+        _ = (A k + a k) * hatF x + ψ 0 x := by rw [← add_mul]
+        _ = A (k + 1) * hatF x + ψ 0 x := by rw [hA_succ]

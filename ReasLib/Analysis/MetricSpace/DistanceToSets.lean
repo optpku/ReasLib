@@ -12,6 +12,30 @@ universe u v
 
 section
 
+open Filter
+open scoped Topology
+
+variable {X : Type u} [PseudoMetricSpace X]
+variable {C : Set X} {xₙ : ℕ → X}
+
+/-- If a sequence converges and its infimum distances to a nonempty closed set tend to zero,
+then its limit belongs to the set. -/
+theorem Metric.mem_of_tendsto_of_infDist_tendsto_zero
+    {z : X} (hz : Tendsto xₙ atTop (𝓝 z))
+    (hzero : Tendsto (fun n ↦ Metric.infDist (xₙ n) C) atTop (𝓝 0))
+    (hC_closed : IsClosed C) (hC_nonempty : C.Nonempty) :
+    z ∈ C := by
+  -- Continuity of `Metric.infDist` transports the sequence limit to the limit distance.
+  have hz_infDist :
+      Tendsto (fun n ↦ Metric.infDist (xₙ n) C) atTop (𝓝 (Metric.infDist z C)) := by
+    exact (Metric.continuous_infDist_pt C).tendsto z |>.comp hz
+  have hz_zero : Metric.infDist z C = 0 := tendsto_nhds_unique hz_infDist hzero
+  exact (hC_closed.mem_iff_infDist_zero hC_nonempty).2 hz_zero
+
+end
+
+section
+
 open Metric
 
 variable {α : Type u} [PseudoMetricSpace α]

@@ -1,6 +1,8 @@
 module
 
+import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Tactic.NormNum
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.OrderClosed
@@ -79,6 +81,27 @@ public theorem endpointOrder_of_mem_convex_not_mem_interior
 
 open scoped BigOperators Pointwise
 
+/-- If a convex set contains zero, a positive dilate is contained in every larger
+dilate of the set. -/
+public theorem Convex.smul_set_subset_smul_set_of_zero_mem
+    {E : Type u} [AddCommGroup E] [Module ℝ E] {C : Set E} (hC_convex : Convex ℝ C)
+    (h0C : (0 : E) ∈ C) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    a • C ⊆ b • C := by
+  intro x hx
+  rcases hx with ⟨y, hy, rfl⟩
+  have hb : 0 < b := lt_of_lt_of_le ha hab
+  have hratio_mem : (a / b) • y ∈ C := by
+    -- Contract the point `y` toward the origin inside the convex set.
+    have hratio : a / b ∈ Set.Icc (0 : ℝ) 1 := by
+      constructor
+      · exact div_nonneg ha.le hb.le
+      · exact (div_le_one hb).2 hab
+    exact hC_convex.smul_mem_of_zero_mem h0C hy hratio
+  refine ⟨(a / b) • y, hratio_mem, ?_⟩
+  -- Expanding the larger-scale witness recovers the original point.
+  change b • ((a / b) • y) = a • y
+  rw [smul_smul, mul_div_cancel₀ a hb.ne']
+
 /-- A subset `C` of a real module is convex exactly when it is closed under combinations
 `a • x + (1 - a) • y` with `0 < a < 1`, expressed setwise as
 `a • C + (1 - a) • C ⊆ C`. -/
@@ -131,3 +154,95 @@ public theorem convex {C : Set E} (hC : ClosedConvex C) : Convex ℝ C :=
 end ClosedConvex
 
 end Set
+
+/-- A set in a real module is convex exactly when it contains
+`(1 - t) • x + t • y` for each pair of its points and every `0 < t < 1`. -/
+public theorem convex_iff_sub_smul_add_smul_mem_of_pos {E : Type*}
+    [AddCommMonoid E] [Module ℝ E] (C : Set E) :
+    Convex ℝ C ↔
+      ∀ x ∈ C, ∀ y ∈ C, ∀ t : ℝ, 0 < t → t < 1 → (1 - t) • x + t • y ∈ C := by
+  constructor
+  · intro hC x hx y hy t ht0 ht1
+    exact convex_iff_forall_pos.mp hC hx hy (sub_pos.mpr ht1) ht0 (sub_add_cancel 1 t)
+  · intro hC
+    refine convex_iff_forall_pos.mpr ?_
+    intro x hx y hy a b ha hb hab
+    have hb1 : b < 1 := by linarith
+    have hcoeff : 1 - b = a := by linarith
+    simpa only [hcoeff] using hC x hx y hy b hb hb1
+
+public section
+
+section
+variable {E : Type*} [AddCommGroup E]
+open scoped Pointwise
+
+/-- Translation by adding on the right equals translation by adding on the left. -/
+private lemma image_add_right_eq_image_add_left (C : Set E)
+    (a : E) :
+    Set.image (fun x => x + a) C = Set.image (fun x => a + x) C := by
+  ext y
+  constructor <;> rintro ⟨x, hx, rfl⟩ <;> refine ⟨x, hx, ?_⟩ <;>
+    simp [add_comm]
+
+variable [Module ℝ E]
+
+/-- A nonempty convex set symmetric about the origin contains zero. -/
+theorem Convex.zero_mem_of_eq_neg {C : Set E} (hC_nonempty : C.Nonempty)
+    (hC_convex : Convex ℝ C) (hC_symmetric : C = -C) : (0 : E) ∈ C := by
+  obtain ⟨y, hy⟩ := hC_nonempty
+  have hy_neg : -y ∈ C := by
+    rw [hC_symmetric, Set.mem_neg, neg_neg]
+    exact hy
+  simpa only [midpoint_self_neg] using hC_convex.midpoint_mem hy hy_neg
+
+/-- Translating a convex set on the right by a vector preserves convexity. -/
+theorem Convex.translate_right {C : Set E} (hC : Convex ℝ C) (a : E) :
+    Convex ℝ ((fun x => x + a) '' C) := by
+  simpa [image_add_right_eq_image_add_left C a] using hC.translate a
+
+/-- A convex set equals the sum of its dilates with coefficients `r` and `1 - r`
+when `0 ≤ r ≤ 1`. -/
+theorem Convex.self_eq_smul_add_one_sub_smul {C : Set E} (hC : Convex ℝ C)
+    {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) : C = r • C + (1 - r) • C := by
+  simpa using hC.add_smul hr0 (sub_nonneg.mpr hr1)
+
+/-- The sum of a convex set with itself is its dilation by two. -/
+theorem Convex.add_self_eq_two_smul {C : Set E} (hC : Convex ℝ C) :
+    C + C = (2 : ℝ) • C := by
+  simpa only [one_smul, one_add_one_eq_two] using (hC.add_smul (p := (1 : ℝ)) (q := 1) zero_le_one zero_le_one).symm
+
+/-- The threefold Minkowski sum of a convex set is its dilation by three. -/
+theorem Convex.add_self_add_self_eq_three_smul {C : Set E} (hC : Convex ℝ C) :
+    C + C + C = (3 : ℝ) • C := by
+  rw [hC.add_self_eq_two_smul]
+  convert (hC.add_smul (p := (2 : ℝ)) (q := 1) (by norm_num) zero_le_one).symm using 1 <;> norm_num
+end
+
+section
+variable {E : Type*} [AddCommGroup E] [PartialOrder E] [IsOrderedAddMonoid E]
+open scoped Pointwise
+
+private lemma upper_set_subset_add_nonneg {C1 : Set E} :
+    {x : E | ∃ x1 ∈ C1, x1 ≤ x} ⊆ C1 + Set.Ici (0 : E) := by
+  rintro x ⟨x1, hx1, hxle⟩
+  exact Set.mem_add.mpr ⟨x1, hx1, x - x1, sub_nonneg.mpr hxle, by simp⟩
+
+private lemma add_nonneg_subset_upper_set {C1 : Set E} :
+    C1 + Set.Ici (0 : E) ⊆ {x : E | ∃ x1 ∈ C1, x1 ≤ x} := by
+  rintro x hx
+  rcases Set.mem_add.mp hx with ⟨x1, hx1, x2, hx2, rfl⟩
+  exact ⟨x1, hx1, le_add_of_nonneg_right hx2⟩
+
+variable [Module ℝ E] [PosSMulMono ℝ E]
+
+/-- The upward closure of a convex set in an ordered real module is convex. -/
+theorem Convex.upper_set_of_le {C1 : Set E} (hC1 : Convex ℝ C1) :
+    Convex ℝ {x : E | ∃ x1 ∈ C1, x1 ≤ x} := by
+  have heq : {x : E | ∃ x1 ∈ C1, x1 ≤ x} = C1 + Set.Ici (0 : E) :=
+    Set.Subset.antisymm
+      (fun x hx => upper_set_subset_add_nonneg hx)
+      (fun x hx => add_nonneg_subset_upper_set hx)
+  rw [heq]
+  exact hC1.add (convex_Ici 0)
+end

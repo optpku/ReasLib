@@ -4,6 +4,7 @@ public import ReasLib.Analysis.InverseProblems.ParameterChoice
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Order.LiminfLimsup
 
 public section
 
@@ -171,5 +172,61 @@ theorem MinimizingSequence.tendsto_residual_zero
     · exact h.residual_sq_le_error_sq_add_penalty hJ_nonneg_q
   -- Apply `sqrt` to pass from the squared residual to the residual itself.
   simpa [Real.sqrt_sq (norm_nonneg _)] using h_sq.sqrt
+
+section
+
+variable {F : Q → Y} {Fn : ℕ → Q → Y} {T : ℕ → Q → ℝ}
+variable {C : ℕ → Set Q} {q : ℕ → Q} {d : ℕ → Y} {J : Q → ℝ}
+variable {α δ : ℕ → ℝ} {qTrue : Q}
+
+/-- Along a minimizing sequence, the penalty values `J (q n)` are bounded above because the
+squared data errors divided by the positive regularization weights converge to zero. -/
+theorem MinimizingSequence.bddAbove_penalty_range
+    (hMin : MinimizingSequence F Fn T C q d J α δ qTrue) :
+    BddAbove (Set.range fun n ↦ J (q n)) := by
+  -- Bound the error-ratio term first and then absorb the fixed penalty at `qTrue`.
+  rcases hMin.regularization.tendstoErrorSqDivAlpha.bddAbove_range with ⟨A, hA⟩
+  refine ⟨A + J qTrue, ?_⟩
+  rintro _ ⟨n, rfl⟩
+  calc
+    J (q n) ≤ δ n ^ 2 / α n + J qTrue :=
+      hMin.penalty_le_error_sq_div_add_penalty n
+    _ ≤ A + J qTrue := add_le_add_left (hA (Set.mem_range_self n)) _
+
+/-- For a minimizing sequence in the vanishing regularization regime, a uniform lower bound
+on the penalty values `J (q n)` implies that the residual norms `‖F (q n) - d n‖` tend to zero. -/
+theorem MinimizingSequence.tendsto_residual_zero_of_penalty_bddBelow
+    (hMin : MinimizingSequence F Fn T C q d J α δ qTrue)
+    (hJ_lower : ∃ m, ∀ n, m ≤ J (q n)) :
+    Tendsto (fun n ↦ ‖F (q n) - d n‖) atTop (𝓝 0) := by
+  rcases hJ_lower with ⟨m, hm⟩
+  have h_truePenalty :
+      Tendsto (fun n ↦ α n * (J qTrue - m)) atTop (𝓝 0) := by
+    simpa using hMin.regularization.tendstoAlpha.mul_const (J qTrue - m)
+  have h_upper :
+      Tendsto (fun n ↦ δ n ^ 2 + α n * (J qTrue - m)) atTop (𝓝 0) := by
+    simpa using
+      hMin.tendsto_error_sq_zero.add h_truePenalty
+  have h_sq_upper :
+      ∀ n, ‖F (q n) - d n‖ ^ 2 ≤ δ n ^ 2 + α n * (J qTrue - m) := by
+    intro n
+    -- Rewrite the minimizing property and then substitute the lower bound `m ≤ J (q n)`.
+    have h_min := hMin.objective_le_true n
+    simp only [hMin.objective_eq, hMin.q_residual_eq, hMin.qTrue_residual_eq] at h_min
+    rw [← hMin.delta_eq n] at h_min
+    have h_scaled : α n * m ≤ α n * J (q n) :=
+      mul_le_mul_of_nonneg_left (hm n) (hMin.alpha_pos n).le
+    rw [mul_sub, ← add_sub_assoc, le_sub_iff_add_le]
+    exact (add_le_add_right h_scaled _).trans h_min
+  have h_sq :
+      Tendsto (fun n ↦ ‖F (q n) - d n‖ ^ 2) atTop (𝓝 0) := by
+    -- Squeeze the squared residual between `0` and the upper bound that tends to `0`.
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h_upper ?_ h_sq_upper
+    intro n
+    exact sq_nonneg _
+  -- Apply `sqrt` to recover convergence of the residual itself.
+  simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using h_sq.sqrt
+
+end
 
 end OutputLeastSquares

@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Probability.Distributions.Rademacher
 public import ReasLib.Probability.Process.LocalTime
+public import ReasLib.Probability.RandomWalk.PartialSum
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Tactic.NormNum
@@ -32,6 +33,39 @@ theorem aemeasurable_position
       filter_upwards with ω
       change X n ω + (X (n + 1) ω - X n ω) = X (n + 1) ω
       omega
+
+/-- For an integer walk starting at zero with Rademacher increment laws, each real-cast
+position is almost everywhere strongly measurable. -/
+theorem aestronglyMeasurable_position_real
+    (hX_zero : X 0 = 0)
+    (hX_law : ∀ n, HasLaw (fun ω ↦ X (n + 1) ω - X n ω) rademacherMeasure P) :
+    ∀ n, AEStronglyMeasurable (fun ω ↦ (X n ω : ℝ)) P := by
+  intro n
+  exact Int.cast_continuous.comp_aestronglyMeasurable
+    (aemeasurable_position hX_zero hX_law n).aestronglyMeasurable
+
+/-- If every `Y n` has the symmetric Rademacher law, each one-step increment of the
+partial-sum walk of `Y` has that law. -/
+theorem hasLaw_partialSum_increment
+    (P : Measure Ω) (Y : ℕ → Ω → ℤ)
+    (hY_law : ∀ n, HasLaw (Y n) rademacherMeasure P) (n : ℕ) :
+    HasLaw (fun ω ↦ randomWalkProcess Y (n + 1) ω - randomWalkProcess Y n ω)
+      rademacherMeasure P := by
+  refine (hY_law n).congr ?_
+  exact Filter.Eventually.of_forall fun ω ↦ randomWalkProcess_increment Y n ω
+
+/-- The zero-based partial-sum walk of jointly independent Rademacher steps has independent
+increments, and each one-step increment again has the symmetric Rademacher law. -/
+theorem hasIndepIncrements_and_hasLaw_partialSum
+    (P : Measure Ω) (Y : ℕ → Ω → ℤ)
+    (hY_indep : iIndepFun Y P)
+    (hY_law : ∀ n, HasLaw (Y n) rademacherMeasure P) :
+    HasIndepIncrements (randomWalkProcess Y) P ∧
+      ∀ n, HasLaw (fun ω ↦ randomWalkProcess Y (n + 1) ω - randomWalkProcess Y n ω)
+        rademacherMeasure P := by
+  constructor
+  · exact randomWalkProcess_hasIndepIncrements P Y hY_indep fun n ↦ (hY_law n).aemeasurable
+  · exact hasLaw_partialSum_increment P Y hY_law
 
 /-- For a walk starting at zero with Rademacher increment laws, the indicator of a return
 to zero at time `n` is integrable. -/

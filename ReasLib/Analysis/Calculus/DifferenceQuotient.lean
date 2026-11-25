@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
@@ -283,5 +284,48 @@ theorem contDiff_one_of_tendsto_boundedContinuousFunction_secant
   · exact hvalue u
 
 end LocalInvariantGraph
+
+end
+
+section
+
+variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+
+/-- At a nonzero step `h`, the extended slope `dslope f x (x + h)` of a scalar-valued
+function is the forward difference quotient `(f (x + h) - f x) / h`. -/
+theorem dslope_add_eq_div (f : 𝕜 → 𝕜) (x h : 𝕜) (hh : h ≠ 0) :
+    dslope f x (x + h) = (f (x + h) - f x) / h := by
+  have hne : x + h ≠ x := by
+    simpa using hh
+  rw [dslope_of_ne f hne, slope_def_field, add_sub_cancel_left]
+
+/-- A function has derivative `f'` at `x` exactly when its extended difference quotients
+`dslope f x (x + h)` converge to `f'` along the full neighborhood of zero. At zero step,
+the extended quotient is `deriv f x`. -/
+theorem hasDerivAt_iff_tendsto_dslope_add {f : 𝕜 → E} {f' : E} {x : 𝕜} :
+    HasDerivAt f f' x ↔ Tendsto (fun h ↦ dslope f x (x + h)) (𝓝 0) (𝓝 f') := by
+  constructor
+  · intro hf
+    have hcont : ContinuousAt (dslope f x) x :=
+      continuousAt_dslope_same.mpr hf.differentiableAt
+    have hadd : ContinuousAt (fun h : 𝕜 ↦ x + h) 0 :=
+      continuousAt_const.add continuousAt_id
+    have hcont' : ContinuousAt (dslope f x) ((fun h : 𝕜 ↦ x + h) 0) := by
+      simpa only [add_zero] using hcont
+    have hcomp : ContinuousAt (fun h : 𝕜 ↦ dslope f x (x + h)) 0 := hcont'.comp hadd
+    simpa only [add_zero, dslope_same, hf.deriv] using hcomp.tendsto
+  · intro hdslope
+    apply hasDerivAt_iff_tendsto_slope_zero.mpr
+    refine Tendsto.congr' ?_ (hdslope.mono_left nhdsWithin_le_nhds)
+    filter_upwards [self_mem_nhdsWithin] with h hh
+    have hne : x + h ≠ x := by
+      simpa using (show h ≠ 0 from hh)
+    rw [dslope_of_ne f hne, slope_def_module, add_sub_cancel_left]
+
+/-- If `f` has derivative `f'` at `x`, its extended difference quotients
+`dslope f x (x + h)` converge to `f'` as `h` tends to zero. -/
+theorem HasDerivAt.tendsto_dslope_add {f : 𝕜 → E} {f' : E} {x : 𝕜} (hf : HasDerivAt f f' x) :
+    Tendsto (fun h ↦ dslope f x (x + h)) (𝓝 0) (𝓝 f') :=
+  hasDerivAt_iff_tendsto_dslope_add.mp hf
 
 end

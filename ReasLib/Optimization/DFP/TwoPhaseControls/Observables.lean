@@ -35,7 +35,8 @@ structure CompleteTwoLegObservables where
 `(ε, p, h)`. The frame increment uses `EuclideanPlane.SignedAngle.coordinate`, the
 identity-centered local coordinate, while endpoint increments remain quotient-valued
 `Real.Angle`s. -/
-def observableMap : (ℝ × ℝ × ℝ) → CompleteTwoLegObservables := fun x ↦
+@[expose]
+def observableMap (x : ℝ × ℝ × ℝ) : CompleteTwoLegObservables :=
   let ε := x.1
   let p := x.2.1
   let h := x.2.2

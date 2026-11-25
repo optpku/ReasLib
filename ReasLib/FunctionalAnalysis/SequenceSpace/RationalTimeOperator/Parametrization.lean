@@ -97,4 +97,17 @@ theorem parametrizedPoint_apply (d : C0Seq) (a : L1Seq) (t : ℝ) :
   -- Coercion from the subtype reduces to its stored ambient value.
   rfl
 
+/-- The affine combination obtained by adding `r` times `h` to `ξ`
+in the parametrized subspace. -/
+@[expose]
+def addScaled {d : C0Seq} (ξ h : parametrizedSubspace d) (r : ℝ) :
+    parametrizedSubspace d := ξ + r • h
+
+/-- In the ambient product, the affine combination is the ambient value of `ξ`
+plus `r` times the ambient value of `h`. -/
+theorem coe_addScaled {d : C0Seq} (ξ h : parametrizedSubspace d) (r : ℝ) :
+    (addScaled ξ h r : C0Seq × L1Seq) =
+      (ξ : C0Seq × L1Seq) + r • (h : C0Seq × L1Seq) := by
+  rfl
+
 end Lorentz

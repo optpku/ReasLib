@@ -17,6 +17,7 @@ abbrev columnSwapMatrix (i j : Fin n) : Matrix (Fin n) (Fin n) R :=
   Matrix.swap R i j
 
 /-- The elementary column-sign matrix negating column `i`. -/
+@[expose]
 def columnNegMatrix (i : Fin n) : Matrix (Fin n) (Fin n) R :=
   fun r c ↦ if r = c then if r = i then (-1 : R) else 1 else 0
 
@@ -26,6 +27,7 @@ abbrev columnAddMatrix (source target : Fin n) (c : R) : Matrix (Fin n) (Fin n) 
 
 /-- A square matrix is elementary unimodular if it is a column swap with distinct indices,
 a column sign change, or a distinct-index column addition. -/
+@[expose]
 def IsElementaryUnimodularColumnMatrix (M : Matrix (Fin n) (Fin n) R) : Prop :=
   (∃ i j : Fin n, i ≠ j ∧ M = columnSwapMatrix i j) ∨
     (∃ i : Fin n, M = columnNegMatrix i) ∨

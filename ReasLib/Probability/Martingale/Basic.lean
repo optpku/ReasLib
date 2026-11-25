@@ -1,11 +1,18 @@
 module
 
 public import Mathlib.Probability.Martingale.Basic
+public import Mathlib.Probability.Notation
+public import ReasLib.Analysis.Convex.Integral
+public import ReasLib.Probability.Process.Filtration
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 
 open ProbabilityTheory
 open scoped ProbabilityTheory
 
 namespace MeasureTheory.Submartingale
+
+open scoped MeasureTheory
 
 universe u v
 
@@ -20,6 +27,26 @@ public theorem pos_sub_const {X : ι → Ω → ℝ} [IsFiniteMeasure μ]
     (hX : Submartingale X ℱ μ) (a : ℝ) :
     Submartingale ((X - fun _ _ ↦ a)⁺) ℱ μ := by
   simpa using (hX.sub_martingale (martingale_const ℱ μ a)).pos
+
+/-- A globally convex, nondecreasing real transform of a real-valued submartingale on a
+probability space is a submartingale if the positive part of the transform is integrable at
+each time. -/
+public theorem convex_monotone_comp [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {φ : ℝ → ℝ} [IsProbabilityMeasure μ]
+    (hX : Submartingale X ℱ μ) (hφ : ConvexOn ℝ Set.univ φ) (hφ_mono : Monotone φ)
+    (hφ_int : ∀ i, Integrable (fun ω ↦ (φ (X i ω))⁺) μ) :
+    Submartingale (fun i ω ↦ φ (X i ω)) ℱ μ := by
+  have hφ_cont : Continuous φ := continuousOn_univ.1 (hφ.continuousOn isOpen_univ)
+  have hint (i : ι) : Integrable (φ ∘ X i) μ :=
+    hφ.integrable_comp_of_posPart (hX.integrable i) (hφ_int i)
+  refine ⟨fun i ↦ hφ_cont.comp_stronglyMeasurable (hX.stronglyMeasurable i), ?_, hint⟩
+  intro i j hij
+  -- Monotonicity transports the submartingale inequality through the transform.
+  have hmono : (fun ω ↦ φ (X i ω)) ≤ᵐ[μ] φ ∘ μ[X j | ℱ i] := by
+    filter_upwards [hX.ae_le_condExp hij] with ω hω
+    exact hφ_mono hω
+  exact hmono.trans
+    (ConvexOn.map_condExp_le_of_finiteDimensional (ℱ.le i) hφ (hX.integrable j) (hint j))
 
 end MeasureTheory.Submartingale
 
@@ -77,5 +104,434 @@ public theorem Supermartingale.of_int_succ (hadp : StronglyAdapted ℱ f) (hint 
   refine (Submartingale.of_int_succ hadp.neg (fun i ↦ (hint i).neg) fun i ↦
     Filter.EventuallyLE.trans ?_ (condExp_neg ..).symm.le).neg
   filter_upwards [hf i] with x hx using neg_le_neg hx
+
+end MeasureTheory
+
+namespace MeasureTheory
+
+open Filter
+open scoped MeasureTheory
+
+universe u v
+
+section
+
+variable {ι : Type u} {Ω : Type v} [Preorder ι]
+variable {m0 : MeasurableSpace Ω}
+variable {ℱ : Filtration ι m0} {μ : Measure Ω}
+variable {X Y : ι → Ω → ℝ}
+
+/-- For a finite nonzero measure and any filtration, a deterministic real path is a
+submartingale exactly when its values are nondecreasing. -/
+public theorem submartingale_const_path_iff [IsFiniteMeasure μ] [hμ : NeZero μ] (a : ι → ℝ) :
+    Submartingale (fun i _ ↦ a i) ℱ μ ↔ Monotone a := by
+  constructor
+  · intro h i j hij
+    have hle := h.ae_le_condExp hij
+    change (fun _ : Ω ↦ a i) ≤ᵐ[μ] μ[fun _ : Ω ↦ a j | ℱ i] at hle
+    rw [condExp_const (ℱ.le i) (a j)] at hle
+    obtain ⟨_, hpoint⟩ := hle.exists
+    exact hpoint
+  · intro ha
+    refine ⟨stronglyAdapted_const' ℱ a, ?_, fun i ↦ integrable_const (a i)⟩
+    intro i j hij
+    change (fun _ : Ω ↦ a i) ≤ᵐ[μ] μ[fun _ : Ω ↦ a j | ℱ i]
+    rw [condExp_const (ℱ.le i) (a j)]
+    exact Filter.Eventually.of_forall fun _ ↦ ha hij
+
+/-- A real-valued process is a supermartingale exactly when its pointwise negative
+is a submartingale for the same filtration and measure. -/
+public theorem supermartingale_iff_neg_submartingale :
+    Supermartingale X ℱ μ ↔ Submartingale (-X) ℱ μ := by
+  constructor
+  · intro hX
+    -- Negation converts the supermartingale inequality into the submartingale inequality.
+    simpa using hX.neg
+  · intro hX
+    -- Negating back recovers the original process.
+    simpa using hX.neg
+
+/-- A real linear combination of two martingales for the same filtration and measure
+is a martingale. -/
+public theorem Martingale.linear_combination (hX : Martingale X ℱ μ) (hY : Martingale Y ℱ μ)
+    (a b : ℝ) :
+    Martingale (a • X + b • Y) ℱ μ := by
+  -- Scale each martingale and then add the two resulting martingales.
+  exact (hX.smul a).add (hY.smul b)
+
+/-- A nonnegative real linear combination of two supermartingales for the same filtration
+and measure is a supermartingale. -/
+public theorem Supermartingale.nonneg_linear_combination (hX : Supermartingale X ℱ μ)
+    (hY : Supermartingale Y ℱ μ) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    Supermartingale (a • X + b • Y) ℱ μ := by
+  -- Nonnegative scalar multiples preserve the supermartingale property, and sums do as well.
+  exact (hX.smul_nonneg ha).add (hY.smul_nonneg hb)
+
+/-- The pointwise minimum of two real-valued supermartingales for the same filtration
+and measure is a supermartingale. -/
+public theorem Supermartingale.inf (hX : Supermartingale X ℱ μ) (hY : Supermartingale Y ℱ μ) :
+    Supermartingale (X ⊓ Y) ℱ μ := by
+  -- Pass to the negatives, take the pointwise supremum there, and negate back.
+  have hsup : Submartingale ((-X) ⊔ (-Y)) ℱ μ := hX.neg.sup hY.neg
+  simpa [neg_sup] using hsup.neg
+
+end
+
+section
+
+variable {Ω : Type v} {m0 : MeasurableSpace Ω}
+variable {𝒢 : Filtration ℕ m0} {μ : Measure Ω} {X : ℕ → Ω → ℝ}
+
+/-- If the expectation of a discrete-time supermartingale at time `T` is at least its
+initial expectation, then the conditional expectation of its terminal value given the
+filtration at any time `r ≤ T` equals its value at `r` almost surely. -/
+public theorem Supermartingale.condExp_terminal_ae_eq_of_expectation_ge [SigmaFiniteFiltration μ 𝒢]
+    (hX : Supermartingale X 𝒢 μ) {T r : ℕ} (hrT : r ≤ T) (hEX : μ[X T] ≥ μ[X 0]) :
+    μ[X T | 𝒢 r] =ᵐ[μ] X r := by
+  -- The supermartingale property gives the pointwise inequality between the two random variables.
+  have hle : μ[X T | 𝒢 r] ≤ᵐ[μ] X r := hX.condExp_ae_le hrT
+  -- Their expectations must coincide because the supermartingale expectations can only decrease.
+  have hTr_le : μ[X T] ≤ μ[X r] := by
+    simpa [setIntegral_univ] using hX.setIntegral_le hrT MeasurableSet.univ
+  have hr0_le : μ[X r] ≤ μ[X 0] := by
+    simpa [setIntegral_univ] using hX.setIntegral_le (Nat.zero_le r) MeasurableSet.univ
+  have hTr : μ[X T] = μ[X r] := le_antisymm hTr_le (hr0_le.trans hEX)
+  have hIntegralEq : ∫ ω, μ[X T | 𝒢 r] ω ∂μ = ∫ ω, X r ω ∂μ := by
+    calc
+      ∫ ω, μ[X T | 𝒢 r] ω ∂μ = μ[X T] := by
+        simpa using integral_condExp (𝒢.le r) (μ := μ) (f := X T)
+      _ = μ[X r] := hTr
+      _ = ∫ ω, X r ω ∂μ := by
+        rfl
+  -- Equality of expectations upgrades the a.e. inequality to a.e. equality.
+  exact (integral_eq_iff_of_ae_le integrable_condExp (hX.integrable r) hle).mp hIntegralEq
+
+/-- If the expectation of a discrete-time supermartingale at time `T` is at least its
+initial expectation, then for `s ≤ t ≤ T` the conditional expectation of its value
+at `t` given the filtration at `s` equals its value at `s` almost surely. -/
+public theorem Supermartingale.condExp_ae_eq_of_expectation_ge [SigmaFiniteFiltration μ 𝒢]
+    (hX : Supermartingale X 𝒢 μ) {T s t : ℕ} (hst : s ≤ t) (htT : t ≤ T)
+    (hEX : μ[X T] ≥ μ[X 0]) :
+    μ[X t | 𝒢 s] =ᵐ[μ] X s := by
+  -- First identify both `X t` and `X s` with the terminal conditional expectations from time `T`.
+  have ht : μ[X T | 𝒢 t] =ᵐ[μ] X t :=
+    Supermartingale.condExp_terminal_ae_eq_of_expectation_ge hX htT hEX
+  have hs : μ[X T | 𝒢 s] =ᵐ[μ] X s :=
+    Supermartingale.condExp_terminal_ae_eq_of_expectation_ge hX (Nat.le_trans hst htT) hEX
+  -- Then rewrite through the tower property for conditional expectation.
+  calc
+    μ[X t | 𝒢 s] =ᵐ[μ] μ[μ[X T | 𝒢 t] | 𝒢 s] := by
+      exact condExp_congr_ae ht.symm
+    _ =ᵐ[μ] μ[X T | 𝒢 s] :=
+      𝒢.condExp_condExp (X T) hst
+    _ =ᵐ[μ] X s := hs
+
+/-- A discrete-time supermartingale is a martingale if its expectation is at least its
+initial expectation at every time in a sequence tending to infinity. -/
+public theorem Supermartingale.martingale_of_expectation_ge_along_subsequence
+    [SigmaFiniteFiltration μ 𝒢] (hX : Supermartingale X 𝒢 μ) {T : ℕ → ℕ}
+    (hT : Tendsto T atTop atTop) (hEX : ∀ N, μ[X (T N)] ≥ μ[X 0]) :
+    Martingale X 𝒢 μ := by
+  refine ⟨hX.stronglyAdapted, ?_⟩
+  intro s t hst
+  -- Choose a subsequence horizon that lies beyond the requested time `t`.
+  obtain ⟨N, -, htN⟩ := Filter.exists_le_of_tendsto_atTop hT 0 t
+  -- The finite-horizon equality theorem at time `T N` gives the martingale identity.
+  exact Supermartingale.condExp_ae_eq_of_expectation_ge hX hst htN (hEX N)
+
+end
+
+section
+
+variable {ι : Type u} {Ω : Type v} [Preorder ι]
+variable {m0 : MeasurableSpace Ω}
+variable {ℱ : Filtration ι m0} {μ : Measure Ω}
+variable [SigmaFiniteFiltration μ ℱ]
+variable {X : ι → Ω → ℝ}
+
+/-- The expectations of a real-valued martingale for a sigma-finite filtration agree
+at any two times `s ≤ t`. -/
+public theorem martingale_expectation_eq (hX : Martingale X ℱ μ) {s t : ι} (hst : s ≤ t) :
+    μ[X s] = μ[X t] := by
+  simpa [setIntegral_univ] using hX.setIntegral_eq hst MeasurableSet.univ
+
+/-- The expectation of a real-valued submartingale for a sigma-finite filtration is
+monotone in time. -/
+public theorem submartingale_expectation_monotone (hX : Submartingale X ℱ μ) :
+    Monotone fun t ↦ μ[X t] := by
+  intro s t hst
+  simpa [setIntegral_univ] using hX.setIntegral_le hst MeasurableSet.univ
+
+/-- The expectation of a real-valued supermartingale for a sigma-finite filtration is
+antitone in time. -/
+public theorem supermartingale_expectation_antitone (hX : Supermartingale X ℱ μ) :
+    Antitone fun t ↦ μ[X t] := by
+  intro s t hst
+  simpa [setIntegral_univ] using hX.setIntegral_le hst MeasurableSet.univ
+
+end
+
+section
+
+variable {Ω : Type u} {mΩ : MeasurableSpace Ω}
+variable {ℱ : Filtration ℕ mΩ} {μ : Measure Ω}
+
+/-- On a finite measure space, a strongly adapted discrete process with values in a real Banach
+space extends to a martingale on `ℕ∞` if the terminal value is integrable, strongly
+measurable for `⨆ n, ℱ n`, and its conditional expectation given `ℱ n` agrees almost
+everywhere with `X n` for each finite time `n`. -/
+public theorem martingale_withInfinity_of_ae_eq_condExp
+    [IsFiniteMeasure μ]
+    {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {X : ℕ → Ω → E} {Xinf : Ω → E}
+    (hadp : StronglyAdapted ℱ X) (hXinfm : StronglyMeasurable[⨆ n, ℱ n] Xinf)
+    (hXinfint : Integrable Xinf μ)
+    (hcond : ∀ n : ℕ, μ[Xinf | ℱ n] =ᵐ[μ] X n) :
+    Martingale
+      (show ℕ∞ → Ω → E from ENat.recTopCoe Xinf X)
+      (ℱ.withInfinity) μ := by
+  refine ⟨hadp.withInfinity hXinfm, ?_⟩
+  intro i j hij
+  -- Proof comment: split the index comparison into finite-finite, finite-`∞`, and `∞`-`∞`
+  -- cases; the tower property handles the finite-finite branch.
+  cases i using ENat.recTopCoe with
+  | top =>
+      cases j using ENat.recTopCoe with
+      | top =>
+          simpa only [Filtration.withInfinity_top, ENat.recTopCoe_top] using
+            (Filter.EventuallyEq.of_eq
+              (condExp_of_stronglyMeasurable
+                ((ℱ.withInfinity).le ⊤)
+                hXinfm
+                hXinfint))
+      | coe j =>
+          have : False := by
+            simp at hij
+          exact this.elim
+  | coe i =>
+      cases j using ENat.recTopCoe with
+      | top =>
+          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+      | coe j =>
+          have hij' : i ≤ j := by
+            simpa using hij
+          -- Proof comment: rewrite `X j` using the terminal conditional expectation and then
+          -- collapse the nested conditional expectations by the filtration tower property.
+          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using
+            ((condExp_congr_ae (hcond j).symm).trans
+              ((ℱ.condExp_condExp Xinf hij').trans (hcond i)))
+
+/-- A real-valued discrete submartingale on a finite measure space extends to `ℕ∞` if its
+terminal value is integrable and strongly measurable for `⨆ n, ℱ n`, and at each finite
+time its conditional expectation given `ℱ n` almost everywhere bounds `X n` from above. -/
+public theorem Submartingale.withInfinity_of_ae_le_condExp
+    [IsFiniteMeasure μ]
+    {X : ℕ → Ω → ℝ} {Xinf : Ω → ℝ}
+    (hX : Submartingale X ℱ μ) (hXinfm : StronglyMeasurable[⨆ n, ℱ n] Xinf)
+    (hXinfint : Integrable Xinf μ)
+    (hcond : ∀ n : ℕ, X n ≤ᵐ[μ] μ[Xinf | ℱ n]) :
+    Submartingale
+      (show ℕ∞ → Ω → ℝ from ENat.recTopCoe Xinf X)
+      (ℱ.withInfinity) μ := by
+  refine ⟨hX.stronglyAdapted.withInfinity hXinfm, ?_, ?_⟩
+  · intro i j hij
+    -- Proof comment: finite-finite comes from `hX`, finite-`∞` is the hypothesis, and
+    -- `∞`-`∞` is the self-conditioning identity at `ℱ∞`.
+    cases i using ENat.recTopCoe with
+    | top =>
+        cases j using ENat.recTopCoe with
+        | top =>
+            simpa only [Filtration.withInfinity_top, ENat.recTopCoe_top] using
+              (Filter.EventuallyEq.of_eq
+                (condExp_of_stronglyMeasurable
+                  ((ℱ.withInfinity).le ⊤)
+                  hXinfm
+                  hXinfint)).symm.le
+        | coe j =>
+            have : False := by
+              simp at hij
+            exact this.elim
+    | coe i =>
+        cases j using ENat.recTopCoe with
+        | top =>
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+        | coe j =>
+            have hij' : i ≤ j := by
+              simpa using hij
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using hX.ae_le_condExp hij'
+  · intro i
+    -- Proof comment: the finite slices stay integrable from the original submartingale, and the
+    -- terminal slice uses the supplied integrability hypothesis.
+    cases i using ENat.recTopCoe with
+    | top =>
+        simpa using hXinfint
+    | coe n =>
+        simpa using hX.integrable n
+
+/-- A real-valued discrete supermartingale on a finite measure space extends to `ℕ∞` if its
+terminal value is integrable and strongly measurable for `⨆ n, ℱ n`, and at each finite
+time its conditional expectation given `ℱ n` is almost everywhere at most `X n`. -/
+public theorem Supermartingale.withInfinity_of_condExp_ae_le
+    [IsFiniteMeasure μ]
+    {X : ℕ → Ω → ℝ} {Xinf : Ω → ℝ}
+    (hX : Supermartingale X ℱ μ) (hXinfm : StronglyMeasurable[⨆ n, ℱ n] Xinf)
+    (hXinfint : Integrable Xinf μ)
+    (hcond : ∀ n : ℕ, μ[Xinf | ℱ n] ≤ᵐ[μ] X n) :
+    Supermartingale
+      (show ℕ∞ → Ω → ℝ from ENat.recTopCoe Xinf X)
+      (ℱ.withInfinity) μ := by
+  refine ⟨hX.stronglyAdapted.withInfinity hXinfm, ?_, ?_⟩
+  · intro i j hij
+    -- Proof comment: finite-finite comes from `hX`, finite-`∞` is the hypothesis, and
+    -- `∞`-`∞` again follows from self-conditioning at the terminal sigma-algebra.
+    cases i using ENat.recTopCoe with
+    | top =>
+        cases j using ENat.recTopCoe with
+        | top =>
+            simpa only [Filtration.withInfinity_top, ENat.recTopCoe_top] using
+              (Filter.EventuallyEq.of_eq
+                (condExp_of_stronglyMeasurable
+                  ((ℱ.withInfinity).le ⊤)
+                  hXinfm
+                  hXinfint)).le
+        | coe j =>
+            have : False := by
+              simp at hij
+            exact this.elim
+    | coe i =>
+        cases j using ENat.recTopCoe with
+        | top =>
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+        | coe j =>
+            have hij' : i ≤ j := by
+              simpa using hij
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using hX.condExp_ae_le hij'
+  · intro i
+    -- Proof comment: integrability is inherited from the finite-time supermartingale and from
+    -- the supplied terminal-value integrability.
+    cases i using ENat.recTopCoe with
+    | top =>
+        simpa using hXinfint
+    | coe n =>
+        simpa using hX.integrable n
+
+end
+
+section
+
+variable {ι : Type u} [Preorder ι]
+variable {Ω : Type v} {m0 : MeasurableSpace Ω}
+variable {ℱ 𝒢 : Filtration ι m0} {μ : Measure Ω} [IsFiniteMeasure μ]
+variable {X : ι → Ω → ℝ}
+
+-- Proof sketch: combine the tower property
+-- `μ[μ[X t | 𝒢 s] | ℱ s] = μ[X t | ℱ s]` with the martingale identity for `𝒢`, and use the
+-- `ℱ s`-measurability of `X s` coming from the assumed adaptation to `ℱ`.
+/-- For a finite measure, a real-valued martingale for a filtration `𝒢`
+is a martingale for a smaller filtration `ℱ ≤ 𝒢` if the process is adapted to `ℱ`. -/
+public theorem martingale_of_le_filtration (hℱ𝒢 : ℱ ≤ 𝒢) (hX : Martingale X 𝒢 μ)
+    (hXad : Adapted ℱ X) :
+    Martingale X ℱ μ := by
+  refine ⟨hXad.stronglyAdapted, ?_⟩
+  intro s t hst
+  -- Rewrite the smaller conditional expectation through the larger filtration.
+  have htower : μ[X t | ℱ s] =ᵐ[μ] μ[μ[X t | 𝒢 s] | ℱ s] :=
+    (condExp_condExp_of_le (hℱ𝒢 s) (𝒢.le s)).symm
+  -- Replace the inner conditional expectation using the martingale property for `𝒢`.
+  have hlarge : μ[μ[X t | 𝒢 s] | ℱ s] =ᵐ[μ] μ[X s | ℱ s] :=
+    condExp_congr_ae (hX.condExp_ae_eq hst)
+  -- Collapse the self-conditioning term because `X s` is already `ℱ s`-measurable.
+  have hself : μ[X s | ℱ s] =ᵐ[μ] X s :=
+    Filter.EventuallyEq.of_eq <|
+      condExp_of_stronglyMeasurable (ℱ.le s) (hXad.stronglyAdapted s) (hX.integrable s)
+  exact htower.trans (hlarge.trans hself)
+
+-- Proof sketch: apply the tower property to rewrite `μ[X t | ℱ s]` as
+-- `μ[μ[X t | 𝒢 s] | ℱ s]`, use the `𝒢`-submartingale inequality inside the inner conditional
+-- expectation, then collapse `μ[X s | ℱ s]` to `X s` using adaptation to `ℱ`.
+/-- For a finite measure, a real-valued submartingale for a filtration `𝒢`
+is a submartingale for a smaller filtration `ℱ ≤ 𝒢` if the process is adapted to `ℱ`. -/
+public theorem submartingale_of_le_filtration (hℱ𝒢 : ℱ ≤ 𝒢) (hX : Submartingale X 𝒢 μ)
+    (hXad : Adapted ℱ X) :
+    Submartingale X ℱ μ := by
+  refine ⟨hXad.stronglyAdapted, ?_, hX.integrable⟩
+  intro s t hst
+  -- Rewrite the target conditional expectation through the larger filtration.
+  have htower : μ[μ[X t | 𝒢 s] | ℱ s] =ᵐ[μ] μ[X t | ℱ s] :=
+    condExp_condExp_of_le (hℱ𝒢 s) (𝒢.le s)
+  -- Condition the large-filtration inequality down to `ℱ s`.
+  have hmono : μ[X s | ℱ s] ≤ᵐ[μ] μ[μ[X t | 𝒢 s] | ℱ s] :=
+    condExp_mono (hX.integrable s) integrable_condExp (hX.ae_le_condExp hst)
+  -- Identify `X s` with its conditional expectation because the process is `ℱ`-adapted.
+  have hself : μ[X s | ℱ s] =ᵐ[μ] X s :=
+    Filter.EventuallyEq.of_eq <|
+      condExp_of_stronglyMeasurable (ℱ.le s) (hXad.stronglyAdapted s) (hX.integrable s)
+  exact hself.symm.le.trans (hmono.trans_eq htower)
+
+-- Proof sketch: rewrite `μ[X t | ℱ s]` by conditioning first with respect to `𝒢 s`, use the
+-- `𝒢`-supermartingale inequality, and then identify `μ[X s | ℱ s]` with `X s` from the
+-- adaptation hypothesis.
+/-- For a finite measure, a real-valued supermartingale for a filtration `𝒢`
+is a supermartingale for a smaller filtration `ℱ ≤ 𝒢` if the process is adapted to `ℱ`. -/
+public theorem supermartingale_of_le_filtration (hℱ𝒢 : ℱ ≤ 𝒢) (hX : Supermartingale X 𝒢 μ)
+    (hXad : Adapted ℱ X) :
+    Supermartingale X ℱ μ := by
+  refine ⟨hXad.stronglyAdapted, ?_, hX.integrable⟩
+  intro s t hst
+  -- Rewrite the smaller conditional expectation through the larger filtration.
+  have htower : μ[X t | ℱ s] =ᵐ[μ] μ[μ[X t | 𝒢 s] | ℱ s] :=
+    (condExp_condExp_of_le (hℱ𝒢 s) (𝒢.le s)).symm
+  -- Condition the large-filtration supermartingale inequality down to `ℱ s`.
+  have hmono : μ[μ[X t | 𝒢 s] | ℱ s] ≤ᵐ[μ] μ[X s | ℱ s] :=
+    condExp_mono integrable_condExp (hX.integrable s) (hX.condExp_ae_le hst)
+  -- Collapse the self-conditioning term using the small-filtration adaptation.
+  have hself : μ[X s | ℱ s] =ᵐ[μ] X s :=
+    Filter.EventuallyEq.of_eq <|
+      condExp_of_stronglyMeasurable (ℱ.le s) (hXad.stronglyAdapted s) (hX.integrable s)
+  exact htower.le.trans (hmono.trans_eq hself)
+
+-- Proof sketch: the natural filtration of `X` is contained in `ℱ` by
+-- `adapted_iff_natural_le`, using the strong measurability obtained from `hX.stronglyAdapted`;
+-- then apply
+-- `martingale_of_le_filtration`.
+/-- For a finite measure, a real-valued martingale is a martingale with
+respect to its own natural filtration. -/
+public theorem martingale_natural_filtration (hX : Martingale X ℱ μ) :
+    Martingale X
+      (Filtration.natural X (fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i))) μ := by
+  let hXm : ∀ i, StronglyMeasurable (X i) := fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i)
+  have hnat : Filtration.natural X hXm ≤ ℱ :=
+    (_root_.adapted_iff_natural_le hXm).mp hX.stronglyAdapted.adapted
+  refine martingale_of_le_filtration
+    hnat hX (Filtration.stronglyAdapted_natural hXm).adapted
+
+-- Proof sketch: use the containment of the natural filtration in `ℱ` coming from the
+-- strong measurability of the submartingale via `adapted_iff_natural_le`, then apply
+-- `submartingale_of_le_filtration`.
+/-- For a finite measure, a real-valued submartingale is a submartingale with
+respect to its own natural filtration. -/
+public theorem submartingale_natural_filtration (hX : Submartingale X ℱ μ) :
+    Submartingale X
+      (Filtration.natural X (fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i))) μ := by
+  let hXm : ∀ i, StronglyMeasurable (X i) := fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i)
+  have hnat : Filtration.natural X hXm ≤ ℱ :=
+    (_root_.adapted_iff_natural_le hXm).mp hX.stronglyAdapted.adapted
+  refine submartingale_of_le_filtration
+    hnat hX (Filtration.stronglyAdapted_natural hXm).adapted
+
+-- Proof sketch: the natural filtration is smaller than `ℱ` by `adapted_iff_natural_le`, and the
+-- supermartingale statement then follows from `supermartingale_of_le_filtration`.
+/-- For a finite measure, a real-valued supermartingale is a supermartingale with
+respect to its own natural filtration. -/
+public theorem supermartingale_natural_filtration (hX : Supermartingale X ℱ μ) :
+    Supermartingale X
+      (Filtration.natural X (fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i))) μ := by
+  let hXm : ∀ i, StronglyMeasurable (X i) := fun i ↦ (hX.stronglyAdapted i).mono (ℱ.le i)
+  have hnat : Filtration.natural X hXm ≤ ℱ :=
+    (_root_.adapted_iff_natural_le hXm).mp hX.stronglyAdapted.adapted
+  refine supermartingale_of_le_filtration
+    hnat hX (Filtration.stronglyAdapted_natural hXm).adapted
+
+end
 
 end MeasureTheory

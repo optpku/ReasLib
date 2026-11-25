@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+import Mathlib.Data.Fintype.Order
 
 @[expose] public section
 
@@ -26,6 +29,15 @@ objective values `f (x^n)` over all indices `n = 0, 1, …, k`. -/
 def best_achieved_function_value (f : E → α) (x : ℕ → E) (k : ℕ) : α :=
   ((Finset.range (k + 1)).image fun n ↦ f (x n)).min' (objective_value_prefix_nonempty f x k)
 
+/-- The best achieved function value through iteration `k` is the infimum over the
+indices from zero through `k`, inclusive. -/
+theorem best_achieved_function_value_eq_inf'
+    (f : E → α) (x : ℕ → E) (k : ℕ) :
+    best_achieved_function_value f x k =
+      (Finset.range (k + 1)).inf' (by simp) (fun n ↦ f (x n)) := by
+  rw [best_achieved_function_value, Finset.min'_eq_inf', Finset.inf'_image]
+  rfl
+
 /-- Each prefix objective value belongs to the image finset of all
 objective values attained up to iteration `k`. -/
 lemma objective_value_mem_prefix_image
@@ -46,6 +58,75 @@ theorem best_achieved_function_value_le_objective_value
   -- Apply the minimum comparison to the member indexed by `n`.
   exact Finset.min'_le _ _ (objective_value_mem_prefix_image f x hn)
 
+
+/-- The best achieved value through iteration `k` is bounded above by the current objective value. -/
+theorem best_achieved_function_value_le_current (f : E → α) (x : ℕ → E) (k : ℕ) :
+    best_achieved_function_value f x k ≤ f (x k) :=
+  best_achieved_function_value_le_objective_value f x k k (by simp)
+
+/-- Extending the prefix of iterates from `k` to `k + 1` cannot increase the minimum
+objective value attained in the prefix. -/
+theorem best_achieved_function_value_antitone_step (f : E → α) (x : ℕ → E) (k : ℕ) :
+    best_achieved_function_value f x (k + 1) ≤ best_achieved_function_value f x k := by
+  unfold best_achieved_function_value
+  apply Finset.min'_subset
+  intro a ha
+  obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp ha
+  exact objective_value_mem_prefix_image f x
+    (Finset.mem_range.mpr (Nat.lt_succ_of_lt (Finset.mem_range.mp hn)))
+
+/-- The minimum objective value attained up to iteration `k` is the value at some
+iterate indexed by `0, …, k`. -/
+theorem best_achieved_function_value_exists_eq (f : E → α) (x : ℕ → E) (k : ℕ) :
+    ∃ j : Fin (k + 1), f (x j) = best_achieved_function_value f x k := by
+  have hmem : best_achieved_function_value f x k ∈
+      ((Finset.range (k + 1)).image fun n ↦ f (x n)) :=
+    Finset.min'_mem _ (objective_value_prefix_nonempty f x k)
+  obtain ⟨n, hn, hvalue⟩ := Finset.mem_image.mp hmem
+  exact ⟨⟨n, Finset.mem_range.mp hn⟩, hvalue⟩
+
 end
+
+/-- In a conditionally complete linear order, the minimum objective value attained up to
+iteration `k` equals the indexed infimum over the first `k + 1` iterates. -/
+theorem best_achieved_function_value_eq_iInf {E : Type u} {α : Type v}
+    [ConditionallyCompleteLinearOrder α] (f : E → α) (x : ℕ → E) (k : ℕ) :
+    best_achieved_function_value f x k = (⨅ j : Fin (k + 1), f (x j)) := by
+  have hrange :
+      (↑((Finset.range (k + 1)).image fun n ↦ f (x n)) : Set α) =
+        Set.range (fun j : Fin (k + 1) ↦ f (x j)) := by
+    ext a
+    change a ∈ ((Finset.range (k + 1)).image fun n ↦ f (x n)) ↔
+      a ∈ Set.range (fun j : Fin (k + 1) ↦ f (x j))
+    constructor
+    · intro ha
+      obtain ⟨n, hn, hvalue⟩ := Finset.mem_image.mp ha
+      exact ⟨⟨n, Finset.mem_range.mp hn⟩, hvalue⟩
+    · rintro ⟨j, rfl⟩
+      exact objective_value_mem_prefix_image f x (Finset.mem_range.mpr j.isLt)
+  unfold best_achieved_function_value iInf
+  rw [← (objective_value_prefix_nonempty f x k).csInf_eq_min', hrange]
+
+/-- If each sampled objective gap `f (xSeq i) - f xStar` is bounded by `ω (radii i)` for
+`0 ≤ i ≤ k`, the minimum objective value over that inclusive prefix minus `f xStar` is
+bounded by `ω` of the minimum radius over the same prefix. The modulus `ω` is monotone
+and may take the value `⊤`. The finite minima are attained, so applying the modulus to
+the minimum radius gives the minimum of its values on the sampled radii. -/
+theorem bestFunctionValueGapUpTo_le_modulusAtBestRadius {X : Type u}
+    (f : X → ℝ) (ω : ℝ → WithTop ℝ) (hω_mono : Monotone ω)
+    (xSeq : ℕ → X) (xStar : X) (radii : ℕ → ℝ) (k : ℕ)
+    (hbound : ∀ i : Fin (k + 1), ↑(f (xSeq i) - f xStar) ≤ ω (radii i)) :
+    ↑((⨅ i : Fin (k + 1), f (xSeq i)) - f xStar) ≤
+      ω (⨅ i : Fin (k + 1), radii i) := by
+  have hsub_mono : Monotone (fun y : ℝ ↦ (↑(y - f xStar) : WithTop ℝ)) := by
+    intro a b hab
+    exact WithTop.coe_le_coe.mpr (sub_le_sub_right hab (f xStar))
+  calc
+    (↑((⨅ i : Fin (k + 1), f (xSeq i)) - f xStar) : WithTop ℝ) =
+        ⨅ i : Fin (k + 1), (↑(f (xSeq i) - f xStar) : WithTop ℝ) :=
+      Finite.map_iInf_of_monotone (fun i : Fin (k + 1) ↦ f (xSeq i)) hsub_mono
+    _ ≤ ⨅ i : Fin (k + 1), ω (radii i) := Finite.ciInf_mono hbound
+    _ = ω (⨅ i : Fin (k + 1), radii i) :=
+      (Finite.map_iInf_of_monotone (fun i : Fin (k + 1) ↦ radii i) hω_mono).symm
 
 end

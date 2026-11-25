@@ -3,6 +3,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 import ReasLib.Analysis.Convex.Compactness
+import ReasLib.Analysis.Convex.WeakClosed
+import ReasLib.Analysis.InnerProductSpace.WeakTopology
+import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
 
 public section
 
@@ -37,3 +40,61 @@ theorem isCompact_image_convexHull_iUnion_of_finite
     (fun i ↦ (toWeakSpace ℝ 𝓗) '' C i) hconvWeak hweaklyCompact
 
 end WeakSpace
+
+universe u
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+-- Proof sketch: a Hilbert space is reflexive, so closed bounded sets are weakly compact after
+-- passing to the weak topology. A norm-closed convex subset is weakly closed, hence a weakly
+-- closed subset of a weakly compact closed ball and therefore weakly compact.
+/-- A bounded closed convex subset of a real Hilbert space has compact image in
+`WeakSpace ℝ H`, which expresses compactness in the weak topology. -/
+theorem weaklyCompact_of_bounded_closed_convex
+    {C : Set H} (hCbdd : Bornology.IsBounded C) (hCclosed : IsClosed C)
+    (hCconv : Convex ℝ C) :
+    IsCompact (toWeakSpace ℝ H '' C) := by
+  have hweakClosed : IsClosed ((toWeakSpace ℝ H) '' C) :=
+    (isClosed_iff_weak_image_isClosed_of_convex hCconv).1 hCclosed
+  -- The Hilbert-space weak compactness criterion finishes once weak closedness and boundedness
+  -- are available.
+  exact
+    (weaklyCompact_iff_weaklyClosed_and_bounded :
+      IsCompact ((toWeakSpace ℝ H) '' C) ↔
+        IsClosed ((toWeakSpace ℝ H) '' C) ∧ Bornology.IsBounded C).2
+      ⟨hweakClosed, hCbdd⟩
+
+-- Proof sketch: apply weak compactness from the previous theorem, then use the Hilbert-space
+-- form of the Eberlein-Smulian theorem to identify weak compactness with weak sequential
+-- compactness on subsets of `H`.
+/-- A bounded closed convex subset of a real Hilbert space has sequentially compact image in
+`WeakSpace ℝ H`, which expresses sequential compactness in the weak topology. -/
+theorem weaklySeqCompact_of_bounded_closed_convex
+    {C : Set H} (hCbdd : Bornology.IsBounded C) (hCclosed : IsClosed C)
+    (hCconv : Convex ℝ C) :
+    IsSeqCompact (toWeakSpace ℝ H '' C) := by
+  -- First obtain weak compactness from the closed-convex bounded criterion.
+  have hcompact : IsCompact (toWeakSpace ℝ H '' C) :=
+    weaklyCompact_of_bounded_closed_convex hCbdd hCclosed hCconv
+  -- Then apply the Hilbert-space Eberlein-Smulian equivalence on the same weak image.
+  exact (WeakSpace.isCompact_image_iff_isSeqCompact C).1 hcompact
+
+open Filter
+
+-- Weak sequential compactness produces a convergent subsequence in the weak-space image.
+-- Image membership supplies a limit in the original set.
+/-- Every sequence in a bounded, norm-closed convex subset of a real Hilbert space has a
+weakly convergent subsequence whose limit belongs to that subset. -/
+theorem Convex.exists_subseq_tendsto_weakly_mem {C : Set H}
+    (hC_bounded : Bornology.IsBounded C) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
+    (u : ℕ → H) (hu : ∀ n, u n ∈ C) :
+    ∃ x ∈ C, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      Tendsto (fun n ↦ toWeakSpace ℝ H (u (φ n))) atTop (nhds (toWeakSpace ℝ H x)) := by
+  have hseqCompact : IsSeqCompact ((toWeakSpace ℝ H) '' C) :=
+    weaklySeqCompact_of_bounded_closed_convex hC_bounded hC_closed hC_convex
+  have hu_mem : ∀ n, toWeakSpace ℝ H (u n) ∈ (toWeakSpace ℝ H) '' C :=
+    fun n ↦ ⟨u n, hu n, rfl⟩
+  obtain ⟨w, hw, φ, hφ, hφw⟩ := hseqCompact hu_mem
+  rcases hw with ⟨x, hxC, hwx⟩
+  subst w
+  exact ⟨x, hxC, φ, hφ, hφw⟩

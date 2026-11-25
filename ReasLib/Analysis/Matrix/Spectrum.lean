@@ -17,6 +17,7 @@ public import Mathlib.Order.Monotone.Monovary
 public import ReasLib.Analysis.Matrix.Symmetric
 public import ReasLib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
@@ -26,6 +27,45 @@ open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace
 open Matrix Matrix.IsHermitian
 
 noncomputable section
+
+namespace Matrix.IsHermitian
+
+/-- The trace of the functional calculus of a finite Hermitian matrix is the sum of the scalar
+function applied to each eigenvalue, counted with multiplicity and embedded in the matrix field. -/
+theorem trace_cfc_eq_sum_map_eigenvalues
+    {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) (f : ℝ → ℝ) :
+    (hA.cfc f).trace = ∑ i, (RCLike.ofReal (f (hA.eigenvalues i)) : 𝕜) := by
+  rw [Matrix.IsHermitian.cfc, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle,
+    Unitary.coe_star_mul_self, one_mul, Matrix.trace_diagonal]
+  simp only [Function.comp_apply]
+
+/-- The trace of a natural power of a finite Hermitian matrix is the sum of the same powers
+of its eigenvalues, counted with multiplicity and embedded in the matrix field. -/
+theorem trace_pow_eq_sum_eigenvalue_pow
+    {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) (k : ℕ) :
+    (A ^ k).trace = ∑ i, (RCLike.ofReal (hA.eigenvalues i ^ k) : 𝕜) := by
+  have hpow : hA.cfc (fun x : ℝ ↦ x ^ k) = A ^ k :=
+    (hA.cfc_eq (fun x : ℝ ↦ x ^ k)).symm.trans
+      (cfc_pow_id A k (hA : IsSelfAdjoint A))
+  rw [← hpow]
+  exact hA.trace_cfc_eq_sum_map_eigenvalues (fun x : ℝ ↦ x ^ k)
+
+/-- The spectral radius computed from the real spectrum of a finite Hermitian matrix over an
+`RCLike` field, viewed as a real number, is the supremum of the absolute values of its eigenvalues.
+In nonzero dimension this is the maximum absolute eigenvalue. -/
+theorem toReal_spectralRadius_eq_iSup_abs_eigenvalues
+    {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) :
+    (spectralRadius ℝ A).toReal = ⨆ i : ι, |hA.eigenvalues i| := by
+  rw [spectralRadius, hA.spectrum_real_eq_range_eigenvalues, iSup_range]
+  rw [ENNReal.toReal_iSup]
+  · simp [Real.norm_eq_abs]
+  · intro i
+    simp
+
+end Matrix.IsHermitian
 
 namespace Matrix.IsSymm
 
@@ -116,12 +156,30 @@ noncomputable def symmetric_schatten_one_norm (X : symmetricMatrices n) : ℝ :=
 
 notation "‖" X "‖ₛ₁" => symmetric_schatten_one_norm X
 
-/-- The Schatten `1`-norm of a symmetric matrix is the sum of the absolute values of the ordered
-eigenvalues of its canonical Hermitian representative. -/
+/-- The Schatten `1`-norm of a symmetric matrix is the sum of the absolute values of its
+Hermitian eigenvalues, counted with multiplicity. -/
 @[simp] theorem symmetric_schatten_one_norm_apply (X : symmetricMatrices n) :
     symmetric_schatten_one_norm X = ∑ i, |X.property.isHermitian.eigenvalues i| := by
   -- Collapse the defining `let`-binding to the canonical Hermitian structure of `X`.
   simp [symmetric_schatten_one_norm]
+
+/-- The Schatten `1`-norm unit ball consists of the real symmetric matrices with
+Schatten `1`-norm at most `1`. -/
+def symmetricSchattenOneUnitBall (n : ℕ) :
+    Set (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
+  {X |
+    let hX := (RealSymmetricMatrixSpace.mem_iff_isSymm.mp X.property).isHermitian_of_real
+    symmetric_schatten_one_norm ⟨X.val, hX.isSelfAdjoint⟩ ≤ 1}
+
+/-- A real symmetric matrix lies in the Schatten `1`-norm unit ball exactly when
+the sum of the absolute values of its eigenvalues, counted with multiplicity, is at most `1`. -/
+theorem mem_symmetricSchattenOneUnitBall_iff
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    X ∈ symmetricSchattenOneUnitBall n ↔
+      ∑ i : Fin n,
+        |(RealSymmetricMatrixSpace.mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues i|
+        ≤ (1 : ℝ) :=
+  Iff.rfl
 
 /-- The Schatten `1`-norm of a symmetric matrix is nonnegative. -/
 theorem symmetric_schatten_one_norm_nonneg (X : symmetricMatrices n) :

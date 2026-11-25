@@ -11,6 +11,7 @@ public import Mathlib.Data.Matrix.Block
 public import ReasLib.Optimization.DFP.Orbit
 public import ReasLib.Optimization.LineSearch
 public import ReasLib.Optimization.DFP.OrthogonalSum.Transport
+public import ReasLib.Optimization.DFP.OrthogonalSum.Lift
 public import ReasLib.Optimization.LineSearch.OrthogonalSum
 
 public section
@@ -199,59 +200,6 @@ theorem inverseDFPUpdate_matrix {ι : Type u} {κ : Type v}
 
 end DFP.OrthogonalSum
 
-namespace DFP.OrthogonalSum.Lift
-
-/-- A DFP orbit lifts through the orthogonal-sum embedding. -/
-theorem isOrbit {ι : Type u} {κ : Type v}
-    [Fintype ι] [Fintype κ] [DecidableEq κ]
-    {f : EuclideanSpace ℝ ι → ℝ} {α : ℕ → ℝ}
-    {x g : ℕ → EuclideanSpace ℝ ι} {H : ℕ → Matrix ι ι ℝ}
-    (h : DFP.IsOrbit f α x g H) :
-    DFP.IsOrbit (EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f) α
-      (fun k ↦ EuclideanSpace.OrthogonalSum.inl (κ := κ) (x k))
-      (fun k ↦ EuclideanSpace.OrthogonalSum.inl (κ := κ) (g k))
-      (fun k ↦ EuclideanSpace.OrthogonalSum.extendMatrix (κ := κ) (H k)) := by
-  refine {
-    stepLengthPos := h.stepLengthPos
-    gradientAt := fun k =>
-      EuclideanSpace.OrthogonalSum.Gradient.hasGradientAt_objective_inl (h.gradientAt k)
-    pointSucc := ?_
-    inverseHessianSucc := ?_
-  }
-  · intro k
-    rw [DFP.steps_apply,
-      DFP.OrthogonalSum.Transport.directions_inl (κ := κ) H g k]
-    rw [← (EuclideanSpace.OrthogonalSum.inl (ι := ι) (κ := κ)).map_smul,
-      ← (EuclideanSpace.OrthogonalSum.inl (ι := ι) (κ := κ)).map_add]
-    have hp := congrArg (EuclideanSpace.OrthogonalSum.inl (ι := ι) (κ := κ))
-      (h.pointSucc k)
-    rw [DFP.steps_apply] at hp
-    exact hp
-  · intro k
-    rw [DFP.steps_apply,
-      DFP.OrthogonalSum.Transport.directions_inl (κ := κ) H g k,
-      ← (EuclideanSpace.OrthogonalSum.inl (ι := ι) (κ := κ)).map_smul,
-      ← DFP.steps_apply α (DFP.directions H g) k,
-      DFP.gradientChanges_apply,
-      ← (EuclideanSpace.OrthogonalSum.inl (ι := ι) (κ := κ)).map_sub,
-      ← DFP.gradientChanges_apply g k,
-      DFP.OrthogonalSum.Transport.inverseDFPUpdate_extendMatrix_inl]
-    exact congrArg (EuclideanSpace.OrthogonalSum.extendMatrix (κ := κ))
-      (h.inverseHessianSucc k)
-
-/-- The weak Wolfe conditions are invariant under the orthogonal-sum embedding. -/
-theorem weakWolfe_iff {ι : Type u} {κ : Type v}
-    [Fintype ι] [Fintype κ] {c₁ c₂ : ℝ}
-    {f : EuclideanSpace ℝ ι → ℝ} {x s : EuclideanSpace ℝ ι} :
-    LineSearch.IsWeakWolfe c₁ c₂
-        (EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f)
-        (EuclideanSpace.OrthogonalSum.inl (κ := κ) x)
-        (EuclideanSpace.OrthogonalSum.inl (κ := κ) s) ↔
-      LineSearch.IsWeakWolfe c₁ c₂ f x s := by
-  exact LineSearch.IsWeakWolfe.orthogonalSum_inl_iff (κ := κ)
-
-end DFP.OrthogonalSum.Lift
-
 namespace DFP.IsOrbit
 
 /-- The quadratic objective and identity-block matrices transport a certified DFP orbit
@@ -268,7 +216,7 @@ theorem orthogonalSum {ι : Type u} {κ : Type v}
         ℕ → EuclideanSpace ℝ (ι ⊕ κ))
       (fun k ↦ DFP.OrthogonalSum.matrix (H k) :
         ℕ → Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ) := by
-  exact DFP.OrthogonalSum.Lift.isOrbit (κ := κ) h
+  exact h.orthogonalSum_inl (κ := κ)
 
 end DFP.IsOrbit
 
@@ -354,6 +302,6 @@ theorem orthogonalSum_iff {ι : Type u} {κ : Type v}
         (DFP.OrthogonalSum.embed x : EuclideanSpace ℝ (ι ⊕ κ))
         (DFP.OrthogonalSum.embed s : EuclideanSpace ℝ (ι ⊕ κ)) ↔
       LineSearch.IsWeakWolfe c₁ c₂ f x s := by
-  exact DFP.OrthogonalSum.Lift.weakWolfe_iff (κ := κ)
+  exact LineSearch.IsWeakWolfe.orthogonalSum_inl_iff (κ := κ)
 
 end LineSearch.IsWeakWolfe

@@ -178,7 +178,7 @@ lemma periodicInnerProduct_self_eq_setIntegral_normSq
   simpa using (Complex.mul_conj (f.1 x))
 
 /-- The real part of the self-pairing equals the interval integral of the pointwise squared norm. -/
-lemma helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq
+lemma periodicInnerProduct_re_eq_intervalIntegral_normSq
     (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
     (periodicInnerProduct f f).re = ∫ x in (0 : ℝ)..1, Complex.normSq (f.1 x) := by
   have hInt :
@@ -244,7 +244,7 @@ lemma periodicInnerProduct_re_pos_of_nonzero
       exact Complex.normSq_nonneg (f.1 x)
     · refine ⟨x0, hx0mem, ?_⟩
       exact Complex.normSq_pos.mpr hx0ne
-  rw [helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+  rw [periodicInnerProduct_re_eq_intervalIntegral_normSq]
   exact hIntPos
 
 /-- The real part of the self-pairing vanishes exactly for the zero function. -/
@@ -266,7 +266,7 @@ private lemma PeriodicL2.norm_eq_zero_iff_re_self_eq_zero
     periodicL2Norm f = 0 ↔ (periodicInnerProduct f f).re = 0 := by
   have hNonneg : 0 ≤ (periodicInnerProduct f f).re := by
     have h01 : (0 : ℝ) ≤ 1 := by norm_num
-    rw [helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+    rw [periodicInnerProduct_re_eq_intervalIntegral_normSq]
     exact intervalIntegral.integral_nonneg h01 (fun x hx => Complex.normSq_nonneg (f.1 x))
   simpa [periodicL2Norm] using (Real.sqrt_eq_zero hNonneg)
 
@@ -328,7 +328,7 @@ private lemma PeriodicL2.integral_rpow_factor_eq_norm
     calc
       (periodicInnerProduct u u).re
           = ∫ x in (0 : ℝ)..1, Complex.normSq (u.1 x) :=
-            helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq u
+            periodicInnerProduct_re_eq_intervalIntegral_normSq u
       _ = ∫ x in Set.Icc (0 : ℝ) 1, Complex.normSq (u.1 x) := by
             rw [MeasureTheory.integral_Icc_eq_integral_Ioc]
             rw [← intervalIntegral.integral_of_le (f := fun x : ℝ => Complex.normSq (u.1 x)) h01]
@@ -422,7 +422,7 @@ private lemma PeriodicL2.re_self_pos_of_exists_nonzero
       exact Complex.normSq_nonneg (f.1 x)
     · refine ⟨x0, hx0mem, ?_⟩
       exact Complex.normSq_pos.mpr hx0ne
-  rw [helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+  rw [periodicInnerProduct_re_eq_intervalIntegral_normSq]
   exact hIntPos
 
 /-- The imaginary part of the self-pairing vanishes. -/
@@ -441,7 +441,7 @@ lemma periodicInnerProduct_positivity
       (periodicInnerProduct f f = 0 ↔ f.1 = 0) := by
   constructor
   · have h01 : (0 : ℝ) ≤ 1 := by norm_num
-    rw [helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+    rw [periodicInnerProduct_re_eq_intervalIntegral_normSq]
     exact intervalIntegral.integral_nonneg h01 (fun x hx => Complex.normSq_nonneg (f.1 x))
   constructor
   · exact PeriodicL2.self_inner_im_eq_zero f
@@ -571,7 +571,7 @@ lemma periodicInnerProduct_add_self
             ring
 
 /-- The real part of the self-pairing equals the square of the L² norm. -/
-lemma helperForLemma_5_2_7c_re_self_eq_sq_l2Norm
+lemma periodicInnerProduct_re_self_eq_sq_l2Norm
     (u : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
     (periodicInnerProduct u u).re = periodicL2Norm u ^ (2 : ℕ) := by
   have hNonneg : 0 ≤ (periodicInnerProduct u u).re :=
@@ -617,9 +617,9 @@ private lemma PeriodicL2.re_add_self_le_sq_sum_norm
     rw [periodicInnerProduct_add_self f g]
     simp [Complex.add_re, add_assoc, add_left_comm, add_comm]
   have hSelfF : (periodicInnerProduct f f).re = periodicL2Norm f ^ (2 : ℕ) :=
-    helperForLemma_5_2_7c_re_self_eq_sq_l2Norm f
+    periodicInnerProduct_re_self_eq_sq_l2Norm f
   have hSelfG : (periodicInnerProduct g g).re = periodicL2Norm g ^ (2 : ℕ) :=
-    helperForLemma_5_2_7c_re_self_eq_sq_l2Norm g
+    periodicInnerProduct_re_self_eq_sq_l2Norm g
   have hCross :
       (periodicInnerProduct f g).re + (periodicInnerProduct g f).re ≤
         2 * (periodicL2Norm f * periodicL2Norm g) :=
@@ -683,9 +683,9 @@ private lemma PeriodicL2.re_add_self_eq_sum_sq_of_orthogonal
     rw [periodicInnerProduct_add_self f g]
     simp [Complex.add_re, add_assoc, add_left_comm, add_comm]
   have hSelfF : (periodicInnerProduct f f).re = periodicL2Norm f ^ (2 : ℕ) :=
-    helperForLemma_5_2_7c_re_self_eq_sq_l2Norm f
+    periodicInnerProduct_re_self_eq_sq_l2Norm f
   have hSelfG : (periodicInnerProduct g g).re = periodicL2Norm g ^ (2 : ℕ) :=
-    helperForLemma_5_2_7c_re_self_eq_sq_l2Norm g
+    periodicInnerProduct_re_self_eq_sq_l2Norm g
   have hCrossZero :
       (periodicInnerProduct f g).re + (periodicInnerProduct g f).re = 0 :=
     PeriodicL2.cross_re_sum_eq_zero f g hfg
@@ -709,7 +709,7 @@ lemma periodicL2Norm_pythagoras
   calc
     periodicL2Norm (addPeriodicFunction f g) ^ (2 : ℕ)
         = (periodicInnerProduct (addPeriodicFunction f g) (addPeriodicFunction f g)).re :=
-          (helperForLemma_5_2_7c_re_self_eq_sq_l2Norm (addPeriodicFunction f g)).symm
+          (periodicInnerProduct_re_self_eq_sq_l2Norm (addPeriodicFunction f g)).symm
     _ = periodicL2Norm f ^ (2 : ℕ) + periodicL2Norm g ^ (2 : ℕ) :=
           PeriodicL2.re_add_self_eq_sum_sq_of_orthogonal f g hfg
 
@@ -741,7 +741,7 @@ lemma periodicInnerProduct_re_smul_self
   calc
     (periodicInnerProduct (smulPeriodicFunction c f) (smulPeriodicFunction c f)).re
         = ∫ x in (0 : ℝ)..1, Complex.normSq ((smulPeriodicFunction c f).1 x) := by
-            rw [helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+            rw [periodicInnerProduct_re_eq_intervalIntegral_normSq]
     _ = ∫ x in (0 : ℝ)..1, (‖c‖ ^ (2 : ℕ)) * Complex.normSq (f.1 x) := by
           refine intervalIntegral.integral_congr_ae ?_
           filter_upwards with x hx
@@ -749,7 +749,7 @@ lemma periodicInnerProduct_re_smul_self
     _ = (‖c‖ ^ (2 : ℕ)) * ∫ x in (0 : ℝ)..1, Complex.normSq (f.1 x) := by
           rw [intervalIntegral.integral_const_mul]
     _ = (‖c‖ ^ (2 : ℕ)) * (periodicInnerProduct f f).re := by
-          rw [← helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq]
+          rw [← periodicInnerProduct_re_eq_intervalIntegral_normSq]
 
 /-- The square root of a squared complex norm times a nonnegative real factors as the norm times the square root. -/
 private lemma PeriodicL2.sqrt_norm_sq_mul
@@ -776,20 +776,20 @@ lemma periodicL2Norm_smul
   simpa using PeriodicL2.sqrt_norm_sq_mul c hReNonneg
 
 /-- The product of one continuous periodic function and the conjugate of another is integrable on the closed unit interval. -/
-lemma helperForLemma_5_2_5c_integrableOn_mul_star
+lemma periodicInnerProduct_integrableOn_integrand
     (u v : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
     MeasureTheory.IntegrableOn (fun x : ℝ => u.1 x * star (v.1 x)) (Set.Icc (0 : ℝ) 1) := by
   exact (u.2.1.mul (continuous_star.comp v.2.1)).integrableOn_Icc
 
 /-- The pairing integrand distributes over pointwise addition in its first argument. -/
-lemma helperForLemma_5_2_5c_addIntegrand_expand
+private lemma PeriodicL2.add_integrand_expand
     (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (x : ℝ) :
     ((f.1 + g.1) x) * star (h.1 x) =
       f.1 x * star (h.1 x) + g.1 x * star (h.1 x) := by
   simp [add_mul]
 
 /-- A scalar factors out of the first argument of the pairing integrand. -/
-lemma helperForLemma_5_2_5c_smulIntegrand_factor
+private lemma PeriodicL2.smul_integrand_factor
     (c : ℂ) (f g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (x : ℝ) :
     (c • f.1) x * star (g.1 x) = c * (f.1 x * star (g.1 x)) := by
   simp [mul_assoc]

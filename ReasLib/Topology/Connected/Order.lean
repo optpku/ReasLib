@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Topology.Connected.Metric
 public import ReasLib.Order.OrdConnected
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
@@ -22,5 +23,24 @@ theorem Real.isConnected_tfae (X : Set Real) (hX : X.Nonempty) :
       exact ⟨hX, (isPreconnected_iff_ordConnected (s := X)).2 hOrd⟩
   tfae_have 2 ↔ 3 := Set.forall_Icc_subset_of_lt_iff_ordConnected X
   tfae_finish
+
+/-- A nonempty subset of the real line is connected if and only if it is order-connected. -/
+lemma Real.isConnected_iff_ordConnected_of_nonempty
+    {X : Set Real} (hX : X.Nonempty) : IsConnected X ↔ Set.OrdConnected X := by
+  constructor
+  · intro hconn
+    exact (isPreconnected_iff_ordConnected (s := X)).1 hconn.2
+  · intro hOrd
+    constructor
+    · exact hX
+    · exact (isPreconnected_iff_ordConnected (s := X)).2 hOrd
+
+/-- For a nonempty subset of the real line, connectedness through the induced metric, containment of every closed interval between strictly ordered members, and order-connectedness are equivalent. -/
+theorem Metric.isConnectedSubset_real_tfae (X : Set Real) (hX : X.Nonempty) :
+    List.TFAE
+      [Metric.IsConnectedSubset Real X,
+        ∀ ⦃x y : Real⦄, x ∈ X → y ∈ X → x < y → Set.Icc x y ⊆ X,
+        Set.OrdConnected X] := by
+  simpa only [Metric.isConnectedSubset_iff_isConnected] using Real.isConnected_tfae X hX
 
 end

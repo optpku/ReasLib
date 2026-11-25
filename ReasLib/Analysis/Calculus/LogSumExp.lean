@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Softmax
 public import ReasLib.Analysis.Convex.MulLog
 public import ReasLib.Analysis.Convex.Conjugate.LogSumExp
+public import ReasLib.Analysis.Convex.LogSumExp
 public import ReasLib.Analysis.Calculus.LSmooth
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -279,3 +280,88 @@ theorem log_sum_exp_l2_function_is_one_smooth (n : ℕ) :
         simpa using (hasGradientAt_logSumExpToReal y).gradient
       rw [hx, hy]
       simpa using norm_softmax_point_sub_le x y
+
+section
+
+variable {m : ℕ} [NeZero m]
+
+/-- The finite log-sum-exp potential `η μ` is differentiable at
+every point. -/
+theorem differentiableAt_eta
+    (μ : PosReal) (x : EuclideanSpace ℝ (Fin m)) :
+    DifferentiableAt ℝ (η μ) x := by
+  have hsum_diff :
+      DifferentiableAt ℝ
+        (fun y : EuclideanSpace ℝ (Fin m) ↦ ∑ j : Fin m, Real.exp (y j / (μ : ℝ))) x := by
+    -- Each summand is an exponential of a linear coordinate functional.
+    refine DifferentiableAt.fun_sum ?_
+    intro j hj
+    have hproj_diff : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin m) ↦ y j) x := by
+      exact (EuclideanSpace.proj j : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ).differentiableAt
+    have hscaled_diff :
+        DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin m) ↦ (μ : ℝ)⁻¹ * y j) x := by
+      simpa using (hproj_diff.const_mul ((μ : ℝ)⁻¹))
+    simpa only [div_eq_mul_inv, mul_comm] using hscaled_diff.exp
+  have hlog_diff :
+      DifferentiableAt ℝ
+        (fun y : EuclideanSpace ℝ (Fin m) ↦ Real.log (∑ j : Fin m, Real.exp (y j / (μ : ℝ)))) x := by
+    -- The positive exponential sum keeps `Real.log` on its differentiable branch.
+    exact hsum_diff.log (eta_sum_exp_pos μ x).ne'
+  -- Multiplying by the fixed positive parameter `μ` preserves differentiability.
+  change DifferentiableAt ℝ
+    (fun y ↦ (μ : ℝ) * Real.log (∑ j : Fin m, Real.exp (y j / (μ : ℝ)))) x
+  exact hlog_diff.const_mul (μ : ℝ)
+
+/-- Uniformly shifting every coordinate by `c` leaves the gradient of
+`η μ` unchanged. -/
+theorem gradient_eta_add_constant
+    (μ : PosReal) (x : EuclideanSpace ℝ (Fin m)) (c : ℝ) :
+    ∇ (η μ) (x + EuclideanSpace.const c) = ∇ (η μ) x := by
+  have hgrad_shifted :
+      HasGradientAt (η μ) (∇ (η μ) (x + EuclideanSpace.const c)) (x + EuclideanSpace.const c) :=
+    (differentiableAt_eta μ (x + EuclideanSpace.const c)).hasGradientAt
+  have hgrad_base :
+      HasGradientAt (η μ) (∇ (η μ) x) x :=
+    (differentiableAt_eta μ x).hasGradientAt
+  have htranslated :
+      HasGradientAt
+        (fun y : EuclideanSpace ℝ (Fin m) ↦ η μ (y + EuclideanSpace.const c))
+        (∇ (η μ) (x + EuclideanSpace.const c))
+        x := by
+    -- Translating the input by a fixed vector does not change the derivative map.
+    rw [hasGradientAt_iff_hasFDerivAt]
+    exact (hasFDerivAt_comp_add_right (f := η μ) (x := x) (EuclideanSpace.const c)).2
+      hgrad_shifted.hasFDerivAt
+  have htranslated_from_value :
+      HasGradientAt
+        (fun y : EuclideanSpace ℝ (Fin m) ↦ η μ (y + EuclideanSpace.const c))
+        (∇ (η μ) x)
+        x := by
+    -- Replace the translated function by the equal function `y ↦ c + η μ y`.
+    have hvalue :
+        (fun y : EuclideanSpace ℝ (Fin m) ↦ η μ (y + EuclideanSpace.const c)) =
+          fun y ↦ c + η μ y := by
+      funext y
+      exact eta_add_constant μ y c
+    rw [hvalue, hasGradientAt_iff_hasFDerivAt]
+    exact hgrad_base.hasFDerivAt.const_add c
+  exact HasGradientAt.unique htranslated htranslated_from_value
+
+/-- Subtracting the same maximal coordinate from every component leaves the
+gradient of the log-sum-exp potential unchanged. -/
+-- Proof sketch: differentiate the explicit softmax formula for `η`, or differentiate the identity
+-- from `eta_eq_coordinateMaximum_add_eta_centered` on regions where the maximizing index is fixed
+-- and then use the explicit coordinate formula to remove the local partition.
+theorem gradient_eta_eq_gradient_eta_centered
+    (μ : PosReal) (u : EuclideanSpace ℝ (Fin m)) :
+    ∇ (η μ) u = ∇ (η μ) (centeredByCoordinateMaximum u) := by
+  -- Rewrite `u` as the centered vector plus its maximal-coordinate shift.
+  calc
+    ∇ (η μ) u =
+        ∇ (η μ) (centeredByCoordinateMaximum u + EuclideanSpace.const (coordinateMaximum u)) := by
+      rw [centeredByCoordinateMaximum_add_coordinateMaximum u]
+    _ = ∇ (η μ) (centeredByCoordinateMaximum u) := by
+      simpa using
+        gradient_eta_add_constant μ (centeredByCoordinateMaximum u) (coordinateMaximum u)
+
+end

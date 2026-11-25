@@ -5,6 +5,7 @@ Authors: Chenyi Li, Ziyu Wang
 -/
 module
 public import ReasLib.Analysis.Convex.FirstOrder
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -16,6 +17,35 @@ completeness, a gradient representative, or convexity of the unshifted function.
 public section
 noncomputable section
 open Set InnerProductSpace
+
+section AddConvexOn
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {Q : Set E} {f g : E → ℝ} {μ : ℝ}
+
+/-- Adding a convex function to a strongly convex function preserves the latter's strong-convexity
+modulus on the common domain. -/
+lemma StrongConvexOn.add_convexOn
+    (hg : StrongConvexOn Q μ g) (hf : ConvexOn ℝ Q f) :
+    StrongConvexOn Q μ (f + g) := by
+  simpa [StrongConvexOn] using hf.uniformConvexOn_zero.add hg
+
+end AddConvexOn
+
+/-- A real objective is smoothly strongly convex when it has a positive strong-convexity
+modulus, is continuously differentiable, and has a globally Lipschitz derivative. -/
+@[expose] def IsSmoothStronglyConvex {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : E → ℝ) : Prop :=
+  ∃ μ : ℝ, ∃ L : NNReal, 0 < μ ∧ StrongConvexOn Set.univ μ f ∧
+    ContDiff ℝ 1 f ∧ LipschitzWith L (fderiv ℝ f)
+
+/-- Smooth strong convexity exposes its modulus and derivative Lipschitz constant. -/
+theorem isSmoothStronglyConvex_iff {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} :
+    IsSmoothStronglyConvex f ↔
+      ∃ μ : ℝ, ∃ L : NNReal, 0 < μ ∧ StrongConvexOn Set.univ μ f ∧
+        ContDiff ℝ 1 f ∧ LipschitzWith L (fderiv ℝ f) := by
+  rfl
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {s : Set E} {f : E → ℝ} {m : ℝ}

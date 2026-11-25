@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.NNNorm
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
 
 @[expose] public section
 
@@ -198,6 +201,80 @@ theorem toEuclideanLin_opNorm_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
   refine ContinuousLinearMap.opNorm_le_bound
       A.toEuclideanLin.toContinuousLinearMap (norm_nonneg A) fun x ↦ ?_
   simpa using toEuclideanLin_apply_le_frobenius_norm A x
+
+end
+
+section
+
+open scoped Matrix.Norms.L2Operator MatrixOrder
+
+/-- A nonnegative real square matrix of positive dimension contains its Euclidean operator
+norm in its real spectrum. -/
+private lemma norm_mem_real_spectrum_of_nonneg
+    {n : ℕ} (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (hG : 0 ≤ G) :
+    ‖G‖ ∈ spectrum ℝ G := by
+  let T : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
+    Matrix.toEuclideanCLM (n := Fin (n + 1)) (𝕜 := ℝ) G
+  have hG_selfAdjoint : IsSelfAdjoint G := IsSelfAdjoint.of_nonneg hG
+  have hT_selfAdjoint : IsSelfAdjoint T := by
+    -- Convert matrix nonnegativity to self-adjointness of the Euclidean operator representing `G`.
+    have hT_symm : (Matrix.toEuclideanLin G).IsSymmetric :=
+      (Matrix.isSymmetric_toEuclideanLin_iff (A := G)).2 hG_selfAdjoint.isHermitian
+    have hT_linear : IsSelfAdjoint (Matrix.toEuclideanLin G) :=
+      (LinearMap.isSymmetric_iff_isSelfAdjoint _).mp hT_symm
+    have hT_eq : (Matrix.toEuclideanLin G).toContinuousLinearMap = T := by
+      ext x
+      rfl
+    rw [← hT_eq]
+    exact (LinearMap.isSelfAdjoint_toContinuousLinearMap_iff
+      (T := Matrix.toEuclideanLin G)).2 hT_linear
+  have hrad_eq : spectralRadius ℝ G = ‖G‖₊ := by
+    -- Compare the matrix spectral radius with the Euclidean operator spectral radius, then use the
+    -- self-adjoint operator formula on `T`.
+    calc
+      spectralRadius ℝ G = spectralRadius ℝ T := by
+        unfold spectralRadius
+        rw [ContinuousLinearMap.spectrum_eq]
+        simp [T, Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, Matrix.spectrum_toEuclideanLin]
+      _ = ‖T‖₊ := ContinuousLinearMap.spectralRadius_eq_nnnorm (T := T) hT_selfAdjoint
+      _ = ‖G‖₊ := by
+        simpa [T] using (Matrix.cstar_nnnorm_def G).symm
+  have hspec_nonempty : (spectrum ℝ G).Nonempty := by
+    refine ⟨hG_selfAdjoint.isHermitian.eigenvalues 0, ?_⟩
+    exact hG_selfAdjoint.isHermitian.eigenvalues_mem_spectrum_real 0
+  have hspec :
+      (spectralRadius ℝ G).toReal ∈ spectrum ℝ G :=
+    Real.spectralRadius_mem_spectrum (a := G) hspec_nonempty
+      (SpectrumRestricts.nnreal_of_nonneg hG)
+  -- The nonnegative spectral-radius point is exactly the matrix norm after the previous rewrite.
+  simpa [hrad_eq] using hspec
+
+/-- The Euclidean operator norm of a real matrix is the square root of the supremum of
+the real spectrum of its Gram matrix, including a zero-dimensional domain. -/
+theorem l2_opNorm_eq_sqrt_sSup_spectrum_transpose_mul_self
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+    ‖A‖ = Real.sqrt (sSup (spectrum ℝ (Aᵀ * A))) := by
+  cases n with
+  | zero =>
+      have hA0 : A = 0 := Subsingleton.elim _ _
+      subst hA0
+      simp
+  | succ n =>
+      let G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := Aᵀ * A
+      have hG : 0 ≤ G := by
+        rw [Matrix.nonneg_iff_posSemidef]
+        simpa [G] using Matrix.posSemidef_conjTranspose_mul_self A
+      have hgreatest : IsGreatest (spectrum ℝ G) ‖G‖ := by
+        refine ⟨norm_mem_real_spectrum_of_nonneg G hG, ?_⟩
+        intro x hx
+        exact (Real.le_norm_self x).trans (spectrum.norm_le_norm_of_mem hx)
+      have hGnorm : ‖G‖ = ‖A‖ ^ (2 : ℕ) := by
+        simpa [G, pow_two] using Matrix.l2_opNorm_conjTranspose_mul_self A
+      calc
+        ‖A‖ = Real.sqrt (‖A‖ ^ (2 : ℕ)) := by
+          rw [Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg A)]
+        _ = Real.sqrt ‖G‖ := by rw [hGnorm]
+        _ = Real.sqrt (sSup (spectrum ℝ G)) := by rw [hgreatest.csSup_eq]
 
 end
 

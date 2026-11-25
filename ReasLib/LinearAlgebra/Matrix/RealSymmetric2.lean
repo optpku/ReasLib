@@ -22,7 +22,7 @@ namespace RealSymmetric2
 open scoped Matrix Topology
 
 /-- The real symmetric matrix with diagonal entries `a`, `d` and off-diagonal entry `b`. -/
-def matrix (a b d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def matrix (a b d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![a, b; b, d]
 
 /-- The entries of `matrix a b d` are the displayed symmetric matrix. -/
@@ -31,7 +31,7 @@ theorem matrix_eq (a b d : ℝ) :
   rfl
 
 /-- The spectral gap `√((d - a) ^ 2 + 4 * b ^ 2)` of a real symmetric `2 × 2` matrix. -/
-def gap (a b d : ℝ) : ℝ :=
+@[expose] def gap (a b d : ℝ) : ℝ :=
   √((d - a) ^ 2 + 4 * b ^ 2)
 
 /-- Evaluation formula for the explicit spectral gap. -/
@@ -40,7 +40,7 @@ theorem gap_apply (a b d : ℝ) :
   rfl
 
 /-- The lower eigenvalue in the explicit quadratic formula. -/
-def low (a b d : ℝ) : ℝ :=
+@[expose] def low (a b d : ℝ) : ℝ :=
   (a + d - gap a b d) / 2
 
 /-- Evaluation formula for the lower eigenvalue branch. -/
@@ -49,7 +49,7 @@ theorem low_apply (a b d : ℝ) :
   rfl
 
 /-- The upper eigenvalue in the explicit quadratic formula. -/
-def high (a b d : ℝ) : ℝ :=
+@[expose] def high (a b d : ℝ) : ℝ :=
   (a + d + gap a b d) / 2
 
 /-- Evaluation formula for the upper eigenvalue branch. -/
@@ -58,11 +58,11 @@ theorem high_apply (a b d : ℝ) :
   rfl
 
 /-- The unnormalized, positively oriented low-eigenvector branch near `matrix 0 0 1`. -/
-def lowRaw (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
+@[expose] def lowRaw (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 ![d - low a b d, -b]
 
 /-- The normalization denominator of `lowRaw`. -/
-def lowDenom (a b d : ℝ) : ℝ :=
+@[expose] def lowDenom (a b d : ℝ) : ℝ :=
   √((d - low a b d) ^ 2 + b ^ 2)
 
 /-- Evaluation formula for the normalization denominator of the low eigenvector. -/
@@ -77,7 +77,7 @@ theorem lowDenom_nonneg (a b d : ℝ) : 0 ≤ lowDenom a b d := by
   positivity
 
 /-- The explicit normalized low-eigenvector branch near `matrix 0 0 1`. -/
-def lowVector (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
+@[expose] def lowVector (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (lowDenom a b d)⁻¹ • lowRaw a b d
 
 /-- Evaluation formula for the normalized low-eigenvector branch. -/
@@ -86,11 +86,11 @@ theorem lowVector_apply (a b d : ℝ) :
   rfl
 
 /-- The explicit perpendicular high-eigenvector branch near `matrix 0 0 1`. -/
-def highVector (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
+@[expose] def highVector (a b d : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (lowDenom a b d)⁻¹ • WithLp.toLp 2 ![b, d - low a b d]
 
 /-- The coordinate chart `a < d` containing the diagonal matrix `matrix 0 0 1`. -/
-def lowChart : Set (ℝ × ℝ × ℝ) :=
+@[expose] def lowChart : Set (ℝ × ℝ × ℝ) :=
   {p | p.1 < p.2.2}
 
 /-- The explicit matrix is Hermitian. -/
