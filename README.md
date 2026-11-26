@@ -21,13 +21,11 @@ shared place for definitions and results that can be used across projects.
 | --- | ---: |
 | Modules | 29,356 |
 | Lean source lines | 2,403,402 |
-| Lean code lines | 1,521,384 |
 | Definitions and abbreviations | 32,418 |
 | Theorems and lemmas | 62,207 |
 
 Counts cover `ReasLib.lean` and `ReasLib/`, including private declarations.
-Source lines include blank lines and comments. Code lines exclude blank and
-comment-only lines.
+Source lines include blank lines and comments.
 
 ## Mathematical coverage
 
