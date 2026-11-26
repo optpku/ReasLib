@@ -142,6 +142,29 @@ theorem mem_optimal_of_toReal_eq
   have hglb : (fOpt : EReal) ≤ f z := h_problem.optimal_value_isGLB.left hzImage
   simpa [hyEq] using hglb
 
+/-- At every feasible point of a constrained convex problem, the real objective value
+is at least the optimal value. -/
+theorem objective_gap_nonneg
+    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
+    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E} (hy : y ∈ C) :
+    0 ≤ (f y).toReal - fOpt := by
+  have hyImage : f y ∈ f '' C := by
+    exact ⟨y, hy, rfl⟩
+  have hlower : (fOpt : EReal) ≤ f y :=
+    h_problem.optimal_value_isGLB.1 hyImage
+  have hyDom : y ∈ effective_domain f := by
+    -- Feasibility puts `y` inside the finite-valued domain of the objective.
+    exact interior_subset (h_problem.feasible_subset_interior_effective_domain hy)
+  have hyTop : f y ≠ ⊤ := ne_of_lt hyDom
+  have hyBot : f y ≠ ⊥ := h_problem.ne_bot y
+  have hvalue_eq :
+      (((f y).toReal : ℝ) : EReal) = f y := by
+    -- Feasible objective values are finite, so coercing back from `toReal` recovers them.
+    exact EReal.coe_toReal hyTop hyBot
+  have hreal : fOpt ≤ (f y).toReal := by
+    exact EReal.coe_le_coe_iff.mp (hlower.trans_eq hvalue_eq.symm)
+  exact sub_nonneg.mpr hreal
+
 end IsConstrainedConvexProblem
 
 end

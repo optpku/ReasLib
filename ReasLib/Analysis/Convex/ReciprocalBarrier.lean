@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
+public import ReasLib.Analysis.Convex.Perspective
+public import ReasLib.Analysis.Convex.Square
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Algebra.Order.Field
@@ -152,5 +154,70 @@ theorem positive_reciprocal_barrier_lowerSemicontinuous :
   -- Reuse the closed real epigraph characterization already established above.
   rw [lowerSemicontinuous_iff_isClosed_real_epigraph]
   exact positive_reciprocal_barrier_real_epigraph_is_closed
+
+/-- Both branches of the extended-real reciprocal barrier take values strictly above `-∞`. -/
+theorem positive_reciprocal_barrier_value_mem_Ioi_bot (ξ : ℝ) :
+    (⊥ : EReal) < if 0 < ξ then ((1 / ξ : ℝ) : EReal) else ⊤ := by
+  by_cases hξ : 0 < ξ
+  · simpa only [if_pos hξ] using EReal.bot_lt_coe (1 / ξ)
+  · simpa only [if_neg hξ] using (bot_lt_top : (⊥ : EReal) < ⊤)
+
+namespace ERealFunction
+
+/-- The reciprocal barrier with values in `(-∞, +∞]`, equal to `1 / ξ` for positive `ξ`
+and `+∞` for nonpositive `ξ`. -/
+def positiveReciprocal : ℝ → Set.Ioi (⊥ : EReal) :=
+  fun ξ ↦ ⟨positive_reciprocal_barrier ξ, positive_reciprocal_barrier_value_mem_Ioi_bot ξ⟩
+
+/-- The extended-real reciprocal barrier equals the adjoint of the lifted square at every
+real input. -/
+theorem positiveReciprocal_eq_adjoint_square (ξ : ℝ) :
+    (positiveReciprocal ξ : EReal) = (adjoint square ξ : EReal) := by
+  change positive_reciprocal_barrier ξ = (adjoint square ξ : EReal)
+  by_cases hξ : 0 < ξ
+  · rw [positive_reciprocal_barrier_of_pos hξ, adjoint_apply_of_pos square hξ,
+      square_apply, ← EReal.coe_mul]
+    have hreal : ξ * (1 / ξ) ^ 2 = 1 / ξ := by
+      rw [pow_two, ← mul_assoc, mul_one_div_cancel hξ.ne', one_mul]
+    rw [hreal]
+  · have hξ_nonpos := le_of_not_gt hξ
+    rw [positive_reciprocal_barrier_of_nonpos hξ_nonpos, adjoint_apply_of_nonpos square hξ_nonpos]
+
+end ERealFunction
+
+/-- The real-height epigraph of the positive reciprocal barrier is convex. -/
+theorem convex_realEpigraph_positive_reciprocal_barrier :
+    Convex ℝ (realEpigraph positive_reciprocal_barrier) := by
+  have hadjoint :
+      positive_reciprocal_barrier = fun ξ ↦ (ERealFunction.adjoint ERealFunction.square ξ : EReal) :=
+    funext ERealFunction.positiveReciprocal_eq_adjoint_square
+  rw [hadjoint]
+  exact ERealFunction.convex_realEpigraph_adjoint_of_isConvexOn_univ
+    ERealFunction.square ERealFunction.square_isConvexOn_univ
+
+/-- The reciprocal barrier satisfies Jensen's inequality for positive inputs and weights
+strictly between zero and one. -/
+theorem positive_reciprocal_barrier_jensen_of_pos {ξ₁ ξ₂ α : ℝ}
+    (hξ₁ : 0 < ξ₁) (hξ₂ : 0 < ξ₂) (hα₀ : 0 < α) (hα₁ : α < 1) :
+    positive_reciprocal_barrier (α * ξ₁ + (1 - α) * ξ₂) ≤
+      (α : EReal) * positive_reciprocal_barrier ξ₁ +
+        (1 - α : EReal) * positive_reciprocal_barrier ξ₂ := by
+  have hcoef : ((1 - α : ℝ) : EReal) = (1 - (α : EReal)) := by
+    rw [EReal.coe_sub, EReal.coe_one]
+  simpa only [smul_eq_mul, hcoef] using
+    (ERealFunction.convex_epigraph_iff_jensen_on_dom positive_reciprocal_barrier).1
+      convex_realEpigraph_positive_reciprocal_barrier
+      ((mem_effective_domain_positive_reciprocal_barrier ξ₁).2 hξ₁)
+      ((mem_effective_domain_positive_reciprocal_barrier ξ₂).2 hξ₂) hα₀ hα₁
+
+/-- The extended-real reciprocal barrier satisfies Jensen's inequality for arbitrary real
+inputs and every weight in `[0, 1]`. -/
+theorem positive_reciprocal_barrier_jensen (ξ₁ ξ₂ α : ℝ) (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) :
+    positive_reciprocal_barrier (α * ξ₁ + (1 - α) * ξ₂) ≤
+      (α : EReal) * positive_reciprocal_barrier ξ₁ +
+        (1 - α : EReal) * positive_reciprocal_barrier ξ₂ := by
+  have hconv := ERealFunction.isConvex_of_convex_epigraph ERealFunction.positiveReciprocal
+    convex_realEpigraph_positive_reciprocal_barrier
+  simpa only [smul_eq_mul] using! hconv (x := ξ₁) (y := ξ₂) hα₀ hα₁
 
 end

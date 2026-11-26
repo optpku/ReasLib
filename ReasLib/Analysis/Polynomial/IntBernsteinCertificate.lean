@@ -5,6 +5,8 @@ public import ReasLib.Algebra.Polynomial.OfFn
 public import ReasLib.Analysis.Polynomial.BernsteinCertificate
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -167,6 +169,48 @@ theorem evaluate_directExpansion (choose : ℕ → ℕ → ℕ) (sign : ℕ → 
   rw [Polynomial.Rat.evaluate_ofFn]
   simpa only [_root_.Rat.cast_intCast] using h
 
+/-- With correct binomial and sign evaluators, the rational cast of the direct Bernstein
+coefficient list evaluates to the weighted Bernstein sum at every real argument,
+including arguments outside `[0, 1]`. -/
+theorem evaluate_directExpansion_unrestricted (choose : ℕ → ℕ → ℕ)
+    (sign : ℕ → ℤ) (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (n : ℕ) (c : Fin (n + 1) → ℤ) (x : ℝ) :
+    Polynomial.Rat.evaluate (toRational (directExpansion choose sign n c)) x =
+      ∑ k : Fin (n + 1), (c k : ℝ) * (choose n k : ℝ) *
+        x ^ (k : ℕ) * (1 - x) ^ (n - k) := by
+  have h := congrArg (fun p : ℝ[X] ↦ p.eval x)
+    (directExpansion_polynomial_identity choose sign hchoose hsign n c)
+  rw [Polynomial.ofFn_eq_sum_monomial, Polynomial.bernsteinExpansion] at h
+  simp only [eval_finsetSum, eval_monomial, eval_mul, eval_C, eval_pow, eval_X,
+    bernsteinPolynomial, eval_natCast, eval_sub, eval_one] at h
+  simp only [toRational, directExpansion, List.map_ofFn, Function.comp_def]
+  rw [Polynomial.Rat.evaluate_ofFn]
+  simpa only [_root_.Rat.cast_intCast, hchoose, ← Nat.choose_eq_fast_choose, mul_assoc] using h
+
+/-- Evaluating the direct Bernstein coefficient list at an integer base is
+the corresponding homogeneous sum, with no frequency or interval condition. -/
+theorem encoded_directExpansion (choose : ℕ → ℕ → ℕ) (sign : ℕ → ℤ)
+    (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (b : ℤ) (n : ℕ)
+    (c : Fin (n + 1) → ℤ) :
+    encoded b (directExpansion choose sign n c) =
+      ∑ k : Fin (n + 1), (c k * (choose n k : ℤ)) * b ^ (k : ℕ) *
+        (1 - b) ^ (n - k) := by
+  have h := evaluate_directExpansion_unrestricted choose sign hchoose hsign n c (b : ℝ)
+  rw [evaluate_toRational, ← cast_encoded] at h
+  exact_mod_cast h
+
+/-- With correct binomial and sign evaluators, the Bernstein encoding at any integer
+base `b` is computed by a linear homogeneous Horner fold at `(b, 1 - b)`. -/
+theorem encoded_directExpansion_homogeneous (choose : ℕ → ℕ → ℕ)
+    (sign : ℕ → ℤ) (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (b : ℤ) (n : ℕ)
+    (c : Fin (n + 1) → ℤ) :
+    encoded b (directExpansion choose sign n c) =
+      Polynomial.homogeneousHorner b (1 - b)
+        (List.ofFn (fun k : Fin (n + 1) ↦ c k * (choose n k : ℤ))) := by
+  rw [encoded_directExpansion choose sign hchoose hsign, Polynomial.homogeneousHorner_ofFn_degree]
+
 /-- Positive integer Bernstein weights and an identity between the scaled affine list
 and the directly tabulated Bernstein list certify strict positivity at
 `A / S + (B / S) * t` for `t ∈ [0,1]`. The scales `S` and `E` must be positive,
@@ -222,5 +266,120 @@ theorem identity_of_direct_coefficients
   congr 1
   funext j
   exact h j
+
+/-- The uniform absolute bound for integer Bernstein-to-power coefficients of degree
+parameter `n`, with Bernstein weight bound `C`. -/
+def bernsteinBound (n : ℕ) (C : ℤ) : ℤ :=
+  ((n + 1 : ℕ) : ℤ) * C * 4 ^ n
+
+/-- The Bernstein coefficient bound is nonnegative for a nonnegative weight bound `C`. -/
+theorem bernsteinBound_nonneg (n : ℕ) {C : ℤ} (hC : 0 ≤ C) :
+    0 ≤ bernsteinBound n C := by
+  unfold bernsteinBound
+  positivity
+
+/-- The weight bound `C` gives a coarse uniform absolute bound on every Bernstein-to-power
+coefficient computed by correct binomial and sign evaluators, including indices outside the degree range. -/
+theorem abs_directCoefficient_le (choose : ℕ → ℕ → ℕ) (sign : ℕ → ℤ)
+    (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (n : ℕ) (c : Fin (n + 1) → ℤ)
+    {C : ℤ} (hC : 0 ≤ C) (hc : ∀ k, |c k| ≤ C) (j : ℕ) :
+    |directCoefficient choose sign n c j| ≤ bernsteinBound n C := by
+  let f : Fin (n + 1) → ℤ := fun k ↦ if (k : ℕ) ≤ j then
+    c k * (choose n k : ℤ) * choose (n - k) (j - k) * sign (j - k) else 0
+  have hterm (k : Fin (n + 1)) : |f k| ≤ C * 4 ^ n := by
+    by_cases hk : (k : ℕ) ≤ j
+    · have hcn := abs_choose_le_two_pow choose hchoose n k n le_rfl
+      have hck := abs_choose_le_two_pow choose hchoose (n - k) (j - k) n
+        (Nat.sub_le _ _)
+      have hs : |sign (j - k)| = 1 := by simp [hsign, abs_pow]
+      have hfirst : |c k| * |(choose n k : ℤ)| ≤ C * 2 ^ n :=
+        mul_le_mul (hc k) hcn (abs_nonneg _) hC
+      calc
+        |f k| = |c k| * |(choose n k : ℤ)| *
+            |(choose (n - k) (j - k) : ℤ)| := by
+          simp only [f, if_pos hk, abs_mul, hs, mul_one]
+        _ ≤ C * 2 ^ n * 2 ^ n :=
+          mul_le_mul hfirst hck (abs_nonneg _) (by positivity)
+        _ = C * 4 ^ n := by rw [mul_assoc, ← mul_pow]; norm_num
+    · simp only [f, if_neg hk, abs_zero]
+      positivity
+  calc
+    _ = |∑ k, f k| := rfl
+    _ ≤ ∑ k, |f k| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _k : Fin (n + 1), C * 4 ^ n :=
+      Finset.sum_le_sum (fun k _ ↦ hterm k)
+    _ = bernsteinBound n C := by simp [bernsteinBound, mul_assoc]
+
+/-- The direct Bernstein-to-power list satisfies the uniform absolute bound when its
+weights are bounded by `C` and its binomial and sign evaluators are correct. -/
+theorem bounded_directExpansion (choose : ℕ → ℕ → ℕ) (sign : ℕ → ℤ)
+    (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (n : ℕ) (c : Fin (n + 1) → ℤ)
+    {C : ℤ} (hC : 0 ≤ C) (hc : ∀ k, |c k| ≤ C) :
+    Bounded (directExpansion choose sign n c) (bernsteinBound n C) := by
+  intro a ha
+  obtain ⟨j, rfl⟩ := List.mem_ofFn.mp ha
+  exact abs_directCoefficient_le choose sign hchoose hsign n c hC hc j
+
+/-- The common absolute bound for the affine list scaled by `E` and the direct
+Bernstein-to-power list scaled by `S ^ n`. -/
+def bernsteinEncodingBound (n : ℕ) (P C R S E : ℤ) : ℤ :=
+  max (|E| * affineBound n P R) (|S| ^ n * bernsteinBound n C)
+
+/-- The common bound on the scaled affine and Bernstein-to-power lists is nonnegative
+when `P` and `C` are nonnegative and `R ≥ 1`. -/
+theorem bernsteinEncodingBound_nonneg (n : ℕ) {P C R S E : ℤ}
+    (hP : 0 ≤ P) (_hC : 0 ≤ C) (hR : 1 ≤ R) :
+    0 ≤ bernsteinEncodingBound n P C R S E :=
+  (mul_nonneg (abs_nonneg E) (affineBound_nonneg n hP hR)).trans (le_max_left _ _)
+
+/-- For bounded input coefficients and affine parameters, a base strictly greater than
+twice the common bound makes equality of the integer encodings imply equality of the scaled lists. -/
+theorem scaled_eq_of_encoded_eq (choose : ℕ → ℕ → ℕ) (sign : ℕ → ℤ)
+    (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (n : ℕ) (p c : Fin (n + 1) → ℤ)
+    {P C R A B S E b : ℤ} (hP : 0 ≤ P) (hC : 0 ≤ C) (hR : 1 ≤ R)
+    (hp : ∀ k, |p k| ≤ P) (hc : ∀ k, |c k| ≤ C)
+    (hA : |A| ≤ R) (hB : |B| ≤ R) (hS : |S| ≤ R)
+    (hb : 2 * bernsteinEncodingBound n P C R S E < b)
+    (heq : encoded b
+      (scale E (affine n p A B S)) =
+      encoded b (scale (S ^ n)
+        (directExpansion choose sign n c))) :
+    scale E (affine n p A B S) =
+      scale (S ^ n) (directExpansion choose sign n c) := by
+  apply eq_of_encoded_eq (bernsteinEncodingBound_nonneg n hP hC hR) hb
+  · simp only [length_scale, affine,
+      directExpansion, List.length_ofFn]
+  · exact Bounded.mono (Bounded.scale (bounded_affine n p hP hR hp hA hB hS) E) (le_max_left _ _)
+  · have h := Bounded.scale (bounded_directExpansion choose sign hchoose hsign n c hC hc) (S ^ n)
+    rw [abs_pow] at h
+    exact Bounded.mono h (le_max_right _ _)
+  · exact heq
+
+/-- For bounded input coefficients and affine parameters, a base `b` strictly greater
+than twice the common bound makes equality of the two scaled homogeneous Horner evaluations imply
+equality of the scaled coefficient lists. The evaluations are linear in the list length, using
+`(A + B * b, S)` on the input power coefficients and `(b, 1 - b)` on the binomial-weighted
+Bernstein coefficients. -/
+theorem scaled_eq_of_homogeneous_eq (choose : ℕ → ℕ → ℕ) (sign : ℕ → ℤ)
+    (hchoose : ∀ n k, choose n k = Nat.fast_choose n k)
+    (hsign : ∀ m, sign m = (-1) ^ m) (n : ℕ) (p c : Fin (n + 1) → ℤ)
+    {P C R A B S E b : ℤ} (hP : 0 ≤ P) (hC : 0 ≤ C) (hR : 1 ≤ R)
+    (hp : ∀ k, |p k| ≤ P) (hc : ∀ k, |c k| ≤ C)
+    (hA : |A| ≤ R) (hB : |B| ≤ R) (hS : |S| ≤ R)
+    (hb : 2 * bernsteinEncodingBound n P C R S E < b)
+    (heq : E * Polynomial.homogeneousHorner (A + B * b) S (List.ofFn p) =
+      S ^ n * Polynomial.homogeneousHorner b (1 - b)
+        (List.ofFn (fun k ↦ c k * (choose n k : ℤ)))) :
+    scale E (affine n p A B S) =
+      scale (S ^ n) (directExpansion choose sign n c) := by
+  apply scaled_eq_of_encoded_eq choose sign hchoose hsign n p c
+    hP hC hR hp hc hA hB hS hb
+  rw [encoded_scale, encoded_scale,
+    encoded_affine_homogeneous,
+    encoded_directExpansion_homogeneous choose sign hchoose hsign]
+  exact heq
 
 end Polynomial.Int

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 
@@ -61,5 +62,30 @@ lemma familySum_eq_iSup_nonemptyFinitePartialSums (f : I → H → EReal) (hI : 
   rw [familySum_of_infinite f hI]
   ext x
   rw [nonemptyFinitePartialSums, sSup_range]
+
+/-- If all values `f i x` are nonnegative, their family sum at `x` is nonnegative. -/
+theorem familySum_nonneg (f : I → H → EReal) (x : H)
+    (hf : ∀ i, 0 ≤ f i x) : 0 ≤ familySum f x := by
+  classical
+  by_cases hI : Finite I
+  · rw [@familySum_of_finite H I f hI]
+    exact Finset.sum_nonneg fun i _ ↦ hf i
+  · rw [familySum_eq_iSup_nonemptyFinitePartialSums f hI]
+    obtain ⟨i⟩ := @Infinite.nonempty I (not_finite_iff_infinite.mp hI)
+    let J : {s : Finset I // s.Nonempty} := ⟨{i}, Finset.singleton_nonempty i⟩
+    calc
+      0 ≤ ∑ j ∈ (J : Finset I), f j x := Finset.sum_nonneg fun j _ ↦ hf j
+      _ ≤ ⨆ K : {s : Finset I // s.Nonempty}, ∑ j ∈ (K : Finset I), f j x :=
+        le_iSup (fun K : {s : Finset I // s.Nonempty} ↦ ∑ j ∈ (K : Finset I), f j x) J
+
+/-- If all values `f i x` vanish, their family sum at `x` is zero. -/
+theorem familySum_eq_zero (f : I → H → EReal) (x : H)
+    (hf : ∀ i, f i x = 0) : familySum f x = 0 := by
+  refine le_antisymm ?_ (familySum_nonneg f x fun i ↦ (hf i).symm.le)
+  by_cases hI : Finite I
+  · rw [@familySum_of_finite H I f hI]
+    simp [hf]
+  · rw [familySum_eq_iSup_nonemptyFinitePartialSums f hI]
+    exact iSup_le fun J ↦ by simp [hf]
 
 end ERealFunction

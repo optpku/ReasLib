@@ -132,3 +132,28 @@ lemma CompactlySupportedContinuousMap.exists_tsupport_subset_Icc (f : C_c(ℝ, �
     ∃ R > 0, tsupport f ⊆ Set.Icc (-R) R := by
   obtain ⟨R, hR, hsub⟩ := f.hasCompactSupport.exists_tsupport_subset_Ioo
   exact ⟨R, hR, hsub.trans Set.Ioo_subset_Icc_self⟩
+
+/-- A real function is compactly supported when it vanishes outside some ordered closed interval. -/
+@[expose] def IsCompactlySupported (f : ℝ → ℝ) : Prop :=
+  ∃ a b : ℝ, IsSupportedOnIcc a b f
+
+/-- The oriented Lebesgue interval integral of `f` from `a` to `b`. -/
+@[expose] noncomputable def compactSupportIntegral (a b : ℝ) (f : ℝ → ℝ) : ℝ :=
+  ∫ x in a..b, f x
+
+/-- A compactly supported real function has its support in an ordered closed interval. -/
+lemma IsCompactlySupported.exists_support_subset_Icc
+    (u : ℝ → ℝ) (hu : IsCompactlySupported u) :
+    ∃ a b : ℝ, a ≤ b ∧ Function.support u ⊆ Set.Icc a b := by
+  rcases hu with ⟨a, b, hab⟩
+  exact ⟨a, b, (isSupportedOnIcc_iff_support_subset a b u).1 hab⟩
+
+/-- Interval compact support implies compactness of the topological support. -/
+lemma IsCompactlySupported.hasCompactSupport
+    (u : ℝ → ℝ) (hu : IsCompactlySupported u) : HasCompactSupport u :=
+  (hasCompactSupport_iff_exists_isSupportedOnIcc u).2 hu
+
+/-- A real function vanishes outside an ordered closed interval exactly when it has compact support. -/
+theorem isCompactlySupported_iff_hasCompactSupport (f : ℝ → ℝ) :
+    IsCompactlySupported f ↔ HasCompactSupport f :=
+  (hasCompactSupport_iff_exists_isSupportedOnIcc f).symm

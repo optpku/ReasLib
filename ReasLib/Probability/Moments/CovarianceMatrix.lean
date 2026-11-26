@@ -7,6 +7,7 @@ import Mathlib.Probability.Moments.Variance
 public import ReasLib.Probability.Moments.Covariance
 public import ReasLib.Probability.Moments.SecondMomentMatrix
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import ReasLib.Probability.Expectation
 
 public section
 
@@ -158,6 +159,36 @@ theorem secondMomentMatrix_eq_covarianceMatrix_of_mean_zero
   rw [secondMomentMatrix_apply, covarianceMatrix_apply]
   rw [ProbabilityTheory.covariance_eq_sub (hXcoord i) (hXcoord j)]
   simp [h_mean_coord]
+
+
+variable [Fintype n] [Fintype m]
+
+/-- For square-integrable random vectors under a probability measure, the cross-correlation
+matrix of the vectors centered by their respective means equals their cross-covariance matrix. -/
+theorem crossCorrelationMatrix_centered_eq_crossCovarianceMatrix
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {X : Ω → EuclideanSpace ℝ n} {Z : Ω → EuclideanSpace ℝ m}
+    (hX : MeasureTheory.MemLp X 2 μ) (hZ : MeasureTheory.MemLp Z 2 μ) :
+    crossCorrelationMatrix μ (X - fun _ ↦ μ[X]) (Z - fun _ ↦ μ[Z]) =
+      crossCovarianceMatrix μ X Z := by
+  -- Compare the matrix entries and rewrite the coordinate means via `integral_euclideanSpace_apply`.
+  have hX_int : MeasureTheory.Integrable X μ := hX.integrable (by norm_num)
+  have hZ_int : MeasureTheory.Integrable Z μ := hZ.integrable (by norm_num)
+  ext i j
+  rw [crossCorrelationMatrix_apply, crossCovarianceMatrix_apply, ProbabilityTheory.covariance]
+  simp [← integral_euclideanSpace_apply hX_int i, ← integral_euclideanSpace_apply hZ_int j]
+
+/-- For a square-integrable random vector under a probability measure, the second-moment
+matrix after subtracting the vector mean equals the covariance matrix of the original vector. -/
+theorem secondMomentMatrix_centered_eq_covarianceMatrix
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {Z : Ω → EuclideanSpace ℝ m} (hZ : MeasureTheory.MemLp Z 2 μ) :
+    secondMomentMatrix μ (Z - fun _ ↦ μ[Z]) = covarianceMatrix μ Z := by
+  -- Compare the matrix entries and rewrite the coordinate means via `integral_euclideanSpace_apply`.
+  have hZ_int : MeasureTheory.Integrable Z μ := hZ.integrable (by norm_num)
+  ext i j
+  rw [secondMomentMatrix_apply, covarianceMatrix_apply, ProbabilityTheory.covariance]
+  simp [← integral_euclideanSpace_apply hZ_int i, ← integral_euclideanSpace_apply hZ_int j]
 
 end
 

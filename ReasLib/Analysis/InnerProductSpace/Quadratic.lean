@@ -23,6 +23,18 @@ theorem InnerProductSpace.norm_sq_affine_combination
     real_inner_smul_left, real_inner_smul_right]
   ring
 
+/-- The standard quadratic function on a real inner-product space. -/
+noncomputable def standardQuadratic {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (x : E) : ℝ :=
+  (1 / 2 : ℝ) * ‖x‖ ^ (2 : ℕ)
+
+/-- The standard quadratic function evaluates to half the squared norm. -/
+@[simp] theorem standardQuadratic_apply {E : Type u} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (x : E) :
+    standardQuadratic x = (1 / 2 : ℝ) * ‖x‖ ^ (2 : ℕ) := by
+  -- Unfolding the definition makes both sides judgmentally equal.
+  rfl
+
 /-- Translating the base point in a half squared norm separates its affine and quadratic terms. -/
 theorem InnerProductSpace.half_norm_sub_sq_translate
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

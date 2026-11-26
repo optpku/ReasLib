@@ -1,0 +1,84 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+
+public section
+
+open scoped BigOperators
+
+/-- A nonnegative finite weight vector with total at least `d` contains a
+bounded nonnegative subvector summing exactly to `d`. -/
+theorem Fin.exists_bounded_sum_eq
+    {t : ℕ} (w : Fin t → ℝ)
+    (hw_nonneg : ∀ i, 0 ≤ w i) {d : ℝ}
+    (hd_nonneg : 0 ≤ d) (hd_le : d ≤ ∑ i, w i) :
+    ∃ y : Fin t → ℝ, (∀ i, 0 ≤ y i) ∧ (∀ i, y i ≤ w i) ∧ ∑ i, y i = d := by
+  revert d
+  induction t with
+  | zero =>
+      intro d hd_nonneg hd_le
+      -- In the empty case the only possible target sum is `0`.
+      have hd_le_zero : d ≤ 0 := by
+        simpa using hd_le
+      have hd_zero : d = 0 := by
+        linarith
+      refine ⟨fun i ↦ Fin.elim0 i, ?_, ?_, ?_⟩
+      · intro i
+        exact Fin.elim0 i
+      · intro i
+        exact Fin.elim0 i
+      · simpa [hd_zero]
+  | succ t ih =>
+      intro d hd_nonneg hd_le
+      let front : Fin t → ℝ := fun i ↦ w i.castSucc
+      let frontSum : ℝ := ∑ i : Fin t, front i
+      have htotal :
+          ∑ i : Fin (t + 1), w i = frontSum + w (Fin.last t) := by
+        -- Split the sum into the first `t` coordinates and the last coordinate.
+        simp [front, frontSum, Fin.sum_univ_castSucc]
+      by_cases hfront : d ≤ frontSum
+      · obtain ⟨yFront, hyFront_nonneg, hyFront_le, hyFront_sum⟩ :=
+          ih
+            (fun i ↦ w i.castSucc)
+            (by
+              intro i
+              exact hw_nonneg i.castSucc)
+            hd_nonneg
+            hfront
+        refine ⟨Fin.snoc yFront 0, ?_, ?_, ?_⟩
+        · -- Keep the recursive fill on the front coordinates and set the last coordinate to `0`.
+          intro i
+          refine Fin.lastCases ?_ (fun j ↦ ?_) i
+          · simp
+          · simpa [Fin.snoc_castSucc] using hyFront_nonneg j
+        · -- The front coordinates stay bounded by the recursion, and the last one is trivial.
+          intro i
+          refine Fin.lastCases ?_ (fun j ↦ ?_) i
+          · have hw_last_nonneg : 0 ≤ w (Fin.last t) := hw_nonneg (Fin.last t)
+            simpa [Fin.snoc_last] using hw_last_nonneg
+          · simpa [Fin.snoc_castSucc] using hyFront_le j
+        · -- The sum is unchanged because the new last coordinate is zero.
+          simp [Fin.sum_univ_castSucc, hyFront_sum]
+      · have hfront_lt : frontSum < d := lt_of_not_ge hfront
+        have hres_nonneg : 0 ≤ d - frontSum := by
+          linarith
+        have hres_le_last : d - frontSum ≤ w (Fin.last t) := by
+          rw [htotal] at hd_le
+          linarith
+        refine ⟨Fin.snoc (fun i ↦ w i.castSucc) (d - frontSum), ?_, ?_, ?_⟩
+        · -- Use the original front weights and put the residual demand on the last coordinate.
+          intro i
+          refine Fin.lastCases ?_ (fun j ↦ ?_) i
+          · simpa using hres_nonneg
+          · simpa [Fin.snoc_castSucc] using hw_nonneg j.castSucc
+        · -- The front coordinates are tight, and the last coordinate is bounded by the tail weight.
+          intro i
+          refine Fin.lastCases ?_ (fun j ↦ ?_) i
+          · simpa [Fin.snoc_last, frontSum] using hres_le_last
+          · simp [Fin.snoc_castSucc]
+        · -- The front sum plus the residual last coordinate adds back up to `d`.
+          simp [front, frontSum, Fin.sum_univ_castSucc]
+
+end

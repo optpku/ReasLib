@@ -52,8 +52,9 @@ private theorem liftSequence_endpointGradientAngle (orbit : DFP.TwoPhaseOrbit) (
   | succ n ih =>
       rw [Real.Angle.liftSequence_succ, endpointGradientAngleLift_succ, ih]
 
-/-- The quotient-valued endpoint polar angle minus the gradient angle is the physical
-oriented angle from the endpoint gradient to the radial displacement. -/
+/-- For a nonzero endpoint gradient and a nonzero radial displacement from the center,
+the quotient-valued endpoint polar angle minus the gradient angle equals the oriented
+angle from the gradient to the radial displacement. -/
 theorem endpointPolarAngle_sub_gradientAngle
     (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ)
     (hgradient : orbit.endpointGradient k ≠ 0) (hradial : orbit.endpoint k - C ≠ 0) :
@@ -68,8 +69,9 @@ theorem endpointPolarAngle_sub_gradientAngle
   rw [endpointPolarAngle_def, endpointGradientAngle_def]
   exact EuclideanPlane.orientation.oangle_sub_left hbasis hgradient hradial
 
-/-- Coercing the difference of the endpoint polar and gradient lifts gives the physical
-polar-to-gradient correction angle. -/
+/-- For a nonzero endpoint gradient and a nonzero radial displacement from the center,
+coercing the real polar lift minus the real gradient lift to `Real.Angle` gives the
+oriented correction angle from the gradient to the radial displacement. -/
 theorem polarGradientLiftDifference_coe
     (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ)
     (hgradient : orbit.endpointGradient k ≠ 0) (hradial : orbit.endpoint k - C ≠ 0) :
@@ -82,9 +84,11 @@ theorem polarGradientLiftDifference_coe
   rw [endpointPolarAngleLift_coe, endpointGradientAngleLift_coe]
   exact endpointPolarAngle_sub_gradientAngle orbit C k hgradient hradial
 
-/-- If the initial endpoint polar and gradient representatives are both in a common
-quarter-turn chart, their lifted difference is the principal representative of the
-physical correction angle. -/
+/-- At index zero, suppose the endpoint gradient and radial displacement are nonzero
+and the principal representatives of the polar and gradient angles each have absolute
+value strictly less than π/4. The real polar lift minus the real gradient lift then
+equals the principal representative of the oriented angle from the gradient to the
+radial displacement. -/
 theorem polarGradientLiftDifference_zero_of_small
     (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
     (hgradient : orbit.endpointGradient 0 ≠ 0) (hradial : orbit.endpoint 0 - C ≠ 0)
@@ -116,9 +120,12 @@ theorem polarGradientLiftDifference_zero_of_small
   rw [hprincipalReal] at hreal
   exact hreal
 
-/-- Small consecutive polar and gradient increments select a single real branch on
-which the difference of their lifts equals the physical correction angle at every
-endpoint. -/
+/-- Suppose the endpoint gradients and radial displacements are nonzero and the real
+polar lift minus the real gradient lift at index zero equals the principal representative
+of the oriented correction angle from the gradient to the radial displacement. If the
+principal polar increment, principal gradient increment, and principal correction angle
+each have absolute value strictly less than π/4 at every index, the real lift difference
+equals the principal correction angle at every endpoint. -/
 theorem polarGradientLiftDifference_eq_correction_of_small
     (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
     (hgradientNe : ∀ k : ℕ, orbit.endpointGradient k ≠ 0)

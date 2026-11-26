@@ -21,26 +21,6 @@ variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 
 variable {ρ β Δ Λ : ℝ}
 
-/-- A segment in the regularity region gives the quadratic
-upper Taylor estimate for the objective. -/
-private lemma objectiveChange_le
-    (h : EqualityConstrained.Regularity f c)
-    (x y : EuclideanSpace ℝ (Fin n))
-    (hsegment : segment ℝ x y ⊆ h.region) :
-    f y - f x ≤
-      ⟪gradient f x, y - x⟫_ℝ +
-        (h.gradientLipschitz : ℝ) / 2 * ‖y - x‖ ^ 2 := by
-  -- Bound the signed Taylor remainder by its norm, then use the segment estimate.
-  have hremainder := norm_sub_sub_fderiv_le f h.gradientLipschitz h.region x y
-    (fun _ hz ↦ h.differentiableAt_objective hz) h.lipschitzOn_objectiveFDeriv hsegment
-  have hsigned :
-      f y - f x - fderiv ℝ f x (y - x) ≤
-        ‖f y - f x - fderiv ℝ f x (y - x)‖ := by
-    simpa only [Real.norm_eq_abs] using
-      (le_abs_self (f y - f x - fderiv ℝ f x (y - x)))
-  rw [← inner_gradient_left] at hremainder hsigned
-  linarith
-
 /-- Model optimality gives the exact change of the
 linearized augmented-Lagrangian terms. -/
 private lemma linearizedAugmentedLagrangianChange_eq
@@ -256,7 +236,7 @@ theorem augmentedLagrangianChange_le_of_bounds
       f (run.point (k + 1)) - f (run.point k) ≤
         ⟪gradient f (run.point k), run.step k⟫_ℝ +
           (h.gradientLipschitz : ℝ) / 2 * ‖run.step k‖ ^ 2 := by
-    have htaylor := objectiveChange_le h (run.point k) (run.point (k + 1)) hsegment
+    have htaylor := h.objectiveChange_le (run.point k) (run.point (k + 1)) hsegment
     simpa only [run.point_succ k, add_sub_cancel_left] using htaylor
   have hconstraint := constraintRemainderContribution_le h run k hsegment hstep heffective
   have hlinearized := linearizedAugmentedLagrangianChange_eq run k

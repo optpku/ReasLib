@@ -3,7 +3,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 public import ReasLib.Analysis.FunctionSymmetry.PermutationAverage
+public import ReasLib.MeasureTheory.MeasurableSpace.Tail
 import Mathlib.MeasureTheory.Group.Arithmetic
+import Mathlib.Logic.Equiv.Fintype
 
 @[expose] public section
 
@@ -255,3 +257,264 @@ theorem measurable_exchangeableAverage_nExchangeableSigmaAlgebra
     rw [measurable_iff_comap_le]
     exact le_iSup_of_le f le_rfl
   exact havg_symm.comp (comap_measurable X)
+
+/-- Extending a permutation of a shorter prefix gives the same action on sequences. -/
+private theorem permutePrefix_viaFintypeEmbedding {E : Type u} {m n : ℕ} (hmn : m ≤ n)
+    (ρ : Equiv.Perm (Fin m)) (x : ℕ → E) :
+    permutePrefix n (ρ.viaFintypeEmbedding (Fin.castLEEmb hmn)) x = permutePrefix m ρ x := by
+  funext i
+  by_cases hin : i < n
+  · let j : Fin n := ⟨i, hin⟩
+    change permutePrefix n (ρ.viaFintypeEmbedding (Fin.castLEEmb hmn)) x j =
+      permutePrefix m ρ x i
+    rw [permutePrefix_eval_fin]
+    by_cases him : i < m
+    · let a : Fin m := ⟨i, him⟩
+      change x ((ρ.viaFintypeEmbedding (Fin.castLEEmb hmn)) (Fin.castLEEmb hmn a)) =
+        permutePrefix m ρ x a
+      rw [Equiv.Perm.viaFintypeEmbedding_apply_image, permutePrefix_eval_fin]
+      rfl
+    · have hj : j ∉ Set.range (Fin.castLEEmb hmn) := by
+        rintro ⟨a, ha⟩
+        have heq : (a : ℕ) = i := congrArg Fin.val ha
+        exact him (heq ▸ a.isLt)
+      rw [Equiv.Perm.viaFintypeEmbedding_apply_notMem_range ρ _ hj,
+        permutePrefix_eval_tail ρ x (Nat.le_of_not_gt him)]
+  · have hn : n ≤ i := Nat.le_of_not_gt hin
+    rw [permutePrefix_eval_tail _ x hn, permutePrefix_eval_tail ρ x (hmn.trans hn)]
+
+/-- Finite symmetric sigma-algebras form a decreasing family. -/
+private theorem nSymmetricSequenceSigmaAlgebra_antitone :
+    Antitone (fun n : ℕ ↦ nSymmetricSequenceSigmaAlgebra (E := E) n) := by
+  intro m n hmn s hs
+  rw [measurableSet_nSymmetricSequenceSigmaAlgebra_iff] at hs ⊢
+  rcases hs with ⟨hs_meas, hs_symm⟩
+  refine ⟨hs_meas, ?_⟩
+  intro ρ
+  let ρ' : Equiv.Perm (Fin n) := ρ.viaFintypeEmbedding (Fin.castLEEmb hmn)
+  have hpre :
+      permutePrefix m ρ ⁻¹' s = permutePrefix n ρ' ⁻¹' s := by
+    -- Proof comment: compare the short and long prefix actions through the canonical extension.
+    ext x
+    simp [ρ', permutePrefix_viaFintypeEmbedding hmn ρ x]
+  simpa [hpre] using hs_symm ρ'
+
+/-- The pulled-back finite exchangeable `σ`-algebras are antitone. -/
+theorem nExchangeableSigmaAlgebra_antitone {Ω : Type v} {X : Ω → ℕ → E} :
+    Antitone (fun n : ℕ ↦ nExchangeableSigmaAlgebra X n) := by
+  intro m n hmn
+  -- Proof comment: pull back the sequence-space antitone statement along the sample-sequence map.
+  exact MeasurableSpace.comap_mono (nSymmetricSequenceSigmaAlgebra_antitone (E := E) hmn)
+
+/-- The exchangeable sigma-algebra of a sequence of maps is the intersection of the finite
+exchangeable stages pulled back along its sample map. -/
+theorem exchangeableSigmaAlgebra_eq_iInf_nExchangeableSigmaAlgebra
+    {Ω : Type v} {E : Type u} [MeasurableSpace E] {X : ℕ → Ω → E} :
+    exchangeableSigmaAlgebra (Function.swap X) =
+      ⨅ n, nExchangeableSigmaAlgebra (Function.swap X) n := by
+  refine le_antisymm
+    (exchangeableSigmaAlgebra_le_iInf_nExchangeableSigmaAlgebra (Function.swap X)) ?_
+  intro s hs
+  classical
+  rw [exchangeableSigmaAlgebra,
+    exchangeableSequenceSigmaAlgebra_eq_iInf_nSymmetricSequenceSigmaAlgebra,
+    MeasurableSpace.measurableSet_comap]
+  rw [MeasurableSpace.measurableSet_iInf] at hs
+  have hs_stage :
+      ∀ n, ∃ t : Set (ℕ → E),
+        MeasurableSet[nSymmetricSequenceSigmaAlgebra n] t ∧ Function.swap X ⁻¹' t = s := by
+    intro n
+    exact MeasurableSpace.measurableSet_comap.mp (hs n)
+  choose B hB_meas hB_pre using hs_stage
+  let C : ℕ → Set (ℕ → E) := fun n ↦ ⋂ j : ℕ, B (n + j)
+  let A : Set (ℕ → E) := ⋃ n : ℕ, C n
+  have hC_mono : Monotone C := by
+    intro a b hab x hx
+    change x ∈ ⋂ j : ℕ, B (a + j) at hx
+    change x ∈ ⋂ j : ℕ, B (b + j)
+    simp only [Set.mem_iInter] at hx ⊢
+    intro j
+    rcases Nat.exists_eq_add_of_le hab with ⟨d, rfl⟩
+    simpa [Nat.add_assoc] using hx (d + j)
+  refine ⟨A, ?_, ?_⟩
+  · -- Proof comment: rewrite measurability in the exchangeable sequence algebra as membership in
+    -- every finite symmetric stage, then use the increasing tail union `⋃ r, C (m + r)`.
+    rw [MeasurableSpace.measurableSet_iInf]
+    intro m
+    have hA_eq : A = ⋃ r : ℕ, C (m + r) := by
+      ext x
+      simp only [A, Set.mem_iUnion]
+      constructor
+      · intro hx
+        rcases hx with ⟨n, hn⟩
+        exact ⟨n, hC_mono (Nat.le_add_left n m) hn⟩
+      · intro hx
+        rcases hx with ⟨r, hr⟩
+        exact ⟨m + r, hr⟩
+    rw [hA_eq]
+    refine MeasurableSet.iUnion fun r ↦ ?_
+    refine MeasurableSet.iInter fun j ↦ ?_
+    simpa [Nat.add_assoc] using
+      ((nSymmetricSequenceSigmaAlgebra_antitone (E := E) (Nat.le_add_right m (r + j)))
+        _ (hB_meas (m + (r + j))))
+  · -- Proof comment: every stage witness `B n` pulls back to the same event `s`, so the
+    -- countable intersections and union still pull back to `s`.
+    ext ω
+    simp only [A, C, Set.mem_preimage, Set.mem_iUnion, Set.mem_iInter]
+    constructor
+    · rintro ⟨n, hn⟩
+      have hBn : (Function.swap X) ω ∈ B n ↔ ω ∈ s := by
+        simpa [Set.mem_preimage] using congrArg (fun t : Set Ω ↦ ω ∈ t) (hB_pre n)
+      exact hBn.mp (by simpa using hn 0)
+    · intro hω
+      refine ⟨0, ?_⟩
+      intro j
+      have hBj : (Function.swap X) ω ∈ B j ↔ ω ∈ s := by
+        simpa [Set.mem_preimage] using congrArg (fun t : Set Ω ↦ ω ∈ t) (hB_pre j)
+      simpa using hBj.mpr hω
+
+/-- The sigma-algebra generated by coordinates from `n` onward lies in the finite
+exchangeable stage at `n`. -/
+private theorem tailStage_le_nExchangeableSigmaAlgebra {Ω : Type v} (X : ℕ → Ω → E) (n : ℕ) :
+    (⨆ i ∈ Set.Ici n, MeasurableSpace.comap (X i) inferInstance) ≤
+      nExchangeableSigmaAlgebra (Function.swap X) n := by
+  refine iSup_le fun i ↦ iSup_le fun hi ↦ ?_
+  have hi' : n ≤ i := hi
+  have hEval : Measurable[nSymmetricSequenceSigmaAlgebra n] (Function.eval i : (ℕ → E) → E) := by
+    rw [measurable_iff_comap_le]
+    intro s hs
+    rcases (MeasurableSpace.measurableSet_comap.mp hs) with ⟨t, ht, rfl⟩
+    rw [measurableSet_nSymmetricSequenceSigmaAlgebra_iff]
+    refine ⟨measurableSet_preimage (measurable_pi_apply i) ht, ?_⟩
+    intro ρ
+    ext x
+    simp [permutePrefix_eval_tail ρ x hi']
+  calc
+    MeasurableSpace.comap (X i) inferInstance =
+        (MeasurableSpace.comap (Function.eval i) inferInstance).comap (Function.swap X) := by
+          exact (MeasurableSpace.comap_comp (f := Function.eval i)
+            (g := Function.swap X)).symm
+    _ ≤ (nSymmetricSequenceSigmaAlgebra n).comap (Function.swap X) :=
+      MeasurableSpace.comap_mono hEval.comap_le
+    _ = nExchangeableSigmaAlgebra (Function.swap X) n := rfl
+
+/-- The tail sigma-algebra of a sequence of maps is contained in the exchangeable sigma-algebra
+of its sample map. -/
+theorem MeasurableSpace.tail_le_exchangeable_of_sequence {Ω : Type v} (X : ℕ → Ω → E) :
+    tailRandomVariableMeasurableSpace X ≤ exchangeableSigmaAlgebra (Function.swap X) := by
+  rw [tailRandomVariableMeasurableSpace, tailMeasurableSpace_nat_eq_iInf_iSup_Ici,
+    exchangeableSigmaAlgebra_eq_iInf_nExchangeableSigmaAlgebra]
+  exact iInf_mono (tailStage_le_nExchangeableSigmaAlgebra X)
+
+/-- On sequence space, the tail sigma-algebra of the coordinate process is contained in the
+exchangeable sigma-algebra. -/
+theorem MeasurableSpace.coordinateTail_le_exchangeable :
+    tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E) ≤
+      exchangeableSequenceSigmaAlgebra := by
+  have h := MeasurableSpace.tail_le_exchangeable_of_sequence
+    (Function.eval : ℕ → (ℕ → E) → E)
+  have hswap : Function.swap (Function.eval : ℕ → (ℕ → E) → E) = id := rfl
+  rwa [exchangeableSigmaAlgebra, hswap, MeasurableSpace.comap_id] at h
+
+/-- The event that every coordinate is `false` is measurable in the product sigma-algebra on
+Boolean sequence space. -/
+private theorem allFalse_measurableSet :
+    MeasurableSet {x : ℕ → Bool | ∀ n, x n = false} := by
+  have h :
+      {x : ℕ → Bool | ∀ n, x n = false} =
+        ⋂ n : ℕ, (Function.eval n) ⁻¹' ({false} : Set Bool) := by
+    ext x
+    simp
+  rw [h]
+  exact MeasurableSet.iInter fun n ↦
+    measurableSet_preimage (measurable_pi_apply n) (measurableSet_singleton false)
+
+/-- The all-false event on Boolean sequence space is invariant under every permutation of the
+first `n` coordinates. -/
+private theorem allFalse_isNSymmetricSequenceSet (n : ℕ) :
+    IsNSymmetricSequenceSet n {x : ℕ → Bool | ∀ k, x k = false} := by
+  intro ρ
+  ext x
+  change (∀ k, x ((ρ.extendDomain Fin.equivSubtype) k) = false) ↔ ∀ k, x k = false
+  constructor
+  · intro hx k
+    obtain ⟨j, rfl⟩ := (ρ.extendDomain Fin.equivSubtype).surjective k
+    exact hx j
+  · intro hx k
+    exact hx _
+
+/-- The all-false event is measurable in each finite symmetric sigma-algebra and hence in the
+exchangeable sigma-algebra on Boolean sequence space. -/
+private theorem allFalse_measurableSet_mem_exchangeableSequenceSigmaAlgebra :
+    MeasurableSet[exchangeableSequenceSigmaAlgebra] {x : ℕ → Bool | ∀ n, x n = false} := by
+  rw [exchangeableSequenceSigmaAlgebra_eq_iInf_nSymmetricSequenceSigmaAlgebra,
+    MeasurableSpace.measurableSet_iInf]
+  intro n
+  exact (measurableSet_nSymmetricSequenceSigmaAlgebra_iff n _).2
+    ⟨allFalse_measurableSet, allFalse_isNSymmetricSequenceSet n⟩
+
+/-- The sigma-algebra generated by the Boolean coordinates with indices at least one is the
+pullback of the product sigma-algebra along the one-step shift. -/
+private theorem tailStageOne_eq_shiftComap :
+    (⨆ i ∈ Set.Ici (1 : ℕ),
+      MeasurableSpace.comap (Function.eval i : (ℕ → Bool) → Bool) inferInstance) =
+      MeasurableSpace.comap (fun (x : ℕ → Bool) (j : ℕ) ↦ x (j + 1)) inferInstance := by
+  let shift : (ℕ → Bool) → (ℕ → Bool) := fun x j ↦ x (j + 1)
+  calc
+    (⨆ i ∈ Set.Ici (1 : ℕ),
+      MeasurableSpace.comap (Function.eval i : (ℕ → Bool) → Bool) inferInstance) =
+        ⨆ j : ℕ, MeasurableSpace.comap (Function.eval (j + 1)) inferInstance := by
+      apply le_antisymm
+      · refine iSup_le fun i ↦ iSup_le fun hi ↦ ?_
+        rcases Nat.exists_eq_add_of_le (show 1 ≤ i from hi) with ⟨j, rfl⟩
+        rw [Nat.add_comm 1 j]
+        exact le_iSup (fun j : ℕ ↦
+          MeasurableSpace.comap (Function.eval (j + 1) : (ℕ → Bool) → Bool) inferInstance) j
+      · refine iSup_le fun j ↦ le_iSup_of_le (j + 1) ?_
+        exact le_iSup_of_le (Nat.succ_le_succ (Nat.zero_le j) : j + 1 ∈ Set.Ici 1) le_rfl
+    _ = MeasurableSpace.comap shift (MeasurableSpace.pi : MeasurableSpace (ℕ → Bool)) := by
+      rw [MeasurableSpace.pi, MeasurableSpace.comap_iSup]
+      simp only [MeasurableSpace.comap_comp, Function.comp_def, shift]
+
+/-- The all-false event is not tail measurable for the Boolean coordinate process, since its
+membership can change when only coordinate zero changes. -/
+private theorem allFalse_not_measurableSet_tailRandomVariableMeasurableSpace_eval :
+    ¬ MeasurableSet[tailRandomVariableMeasurableSpace
+      (Function.eval : ℕ → (ℕ → Bool) → Bool)] {x : ℕ → Bool | ∀ n, x n = false} := by
+  let A : Set (ℕ → Bool) := {x | ∀ n, x n = false}
+  intro hA
+  have hle :
+      tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → Bool) → Bool) ≤
+        ⨆ i ∈ Set.Ici (1 : ℕ),
+          MeasurableSpace.comap (Function.eval i : (ℕ → Bool) → Bool) inferInstance := by
+    rw [tailRandomVariableMeasurableSpace, tailMeasurableSpace_nat_eq_iInf_iSup_Ici]
+    exact iInf_le _ 1
+  have hStage := hle A hA
+  rw [tailStageOne_eq_shiftComap, MeasurableSpace.measurableSet_comap] at hStage
+  obtain ⟨B, _, hB⟩ := hStage
+  let x₀ : ℕ → Bool := fun _ ↦ false
+  let x₁ : ℕ → Bool := fun n ↦ if n = 0 then true else false
+  have hx₀ : x₀ ∈ A := by simp [A, x₀]
+  have hx₁ : x₁ ∉ A := by
+    intro hx
+    have h := (show ∀ n, x₁ n = false from hx) 0
+    simp [x₁] at h
+  have hshift : (fun j ↦ x₀ (j + 1)) = (fun j ↦ x₁ (j + 1)) := by
+    funext j
+    simp [x₀, x₁]
+  apply hx₁
+  rw [← hB] at hx₀ ⊢
+  change (fun j ↦ x₀ (j + 1)) ∈ B at hx₀
+  change (fun j ↦ x₁ (j + 1)) ∈ B
+  rwa [← hshift]
+
+/-- On Boolean sequence space, the tail sigma-algebra is strictly contained in the
+exchangeable sigma-algebra, as witnessed by the all-false event. -/
+theorem MeasurableSpace.coordinateTail_lt_exchangeable_bool :
+    tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → Bool) → Bool) <
+      exchangeableSequenceSigmaAlgebra := by
+  refine lt_of_le_of_ne MeasurableSpace.coordinateTail_le_exchangeable ?_
+  intro h
+  apply allFalse_not_measurableSet_tailRandomVariableMeasurableSpace_eval
+  rw [h]
+  exact allFalse_measurableSet_mem_exchangeableSequenceSigmaAlgebra

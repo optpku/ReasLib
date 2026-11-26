@@ -5,6 +5,7 @@ public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import ReasLib.Analysis.Convex.FiberInfimum
 public import ReasLib.Analysis.Convex.FiniteEpigraph
+public import ReasLib.Analysis.Convex.Jensen
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -130,6 +131,79 @@ theorem partial_iInf_is_convex_function
   simpa using! partial_infimum_is_convex_function hf
 
 end
+
+namespace ERealFunction
+
+variable {H : Type u} {K : Type v}
+
+/-- The marginal function of a `]-∞,+∞]`-valued function on a product takes the infimum over
+the second variable. -/
+noncomputable def marginalFunction (F : H × K → Set.Ioi (⊥ : EReal)) : H → EReal :=
+  fun x ↦ sInf (Set.range fun y : K ↦ (F (x, y) : EReal))
+
+/-- The marginal at a point is bounded above by each value on the corresponding fiber. -/
+theorem marginalFunction_le (F : H × K → Set.Ioi (⊥ : EReal)) (x : H) (y : K) :
+    marginalFunction F x ≤ (F (x, y) : EReal) := by
+  rw [marginalFunction]
+  exact sInf_le (Set.mem_range_self y)
+
+/-- A strict upper bound on the marginal admits a fiber value strictly below that bound. -/
+lemma exists_lt_fiber_of_marginalFunction_lt
+    (F : H × K → Set.Ioi (⊥ : EReal)) {x : H} {ξ : EReal}
+    (hξ : marginalFunction F x < ξ) :
+    ∃ y : K, (F (x, y) : EReal) < ξ := by
+  rw [marginalFunction] at hξ
+  obtain ⟨z, hzmem, hzlt⟩ := sInf_lt_iff.mp hξ
+  rw [Set.mem_range] at hzmem
+  obtain ⟨y, rfl⟩ := hzmem
+  exact ⟨y, hzlt⟩
+
+variable [AddCommGroup H] [Module ℝ H]
+variable [AddCommGroup K] [Module ℝ K]
+
+/-- If the input is Jensen convex on the whole product, every marginal value is strictly
+below `⊤`. -/
+lemma marginalFunction_lt_top
+    (F : H × K → Set.Ioi (⊥ : EReal)) (hF : IsConvexOn F Set.univ) (x : H) :
+    marginalFunction F x < ⊤ := by
+  obtain ⟨⟨_, y₀⟩, -⟩ := hF.nonempty
+  exact (marginalFunction_le F x y₀).trans_lt
+    (mem_effective_domain.mp (hF.subset_effective_domain (Set.mem_univ (x, y₀))))
+
+/-- Jensen's inequality on the whole product, with the convex combination written
+in coordinates. -/
+private lemma convex_pair_value_le
+    (F : H × K → Set.Ioi (⊥ : EReal)) (hF : IsConvexOn F Set.univ)
+    {x₁ x₂ : H} {y₁ y₂ : K} {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
+    (F (α • x₁ + (1 - α) • x₂, α • y₁ + (1 - α) • y₂) : EReal) ≤
+      (α : EReal) * (F (x₁, y₁) : EReal) +
+        ((1 - α : ℝ) : EReal) * (F (x₂, y₂) : EReal) := by
+  have hcoef : (1 - (α : EReal)) = ((1 - α : ℝ) : EReal) := by
+    rw [EReal.coe_sub]
+    norm_num
+  simpa only [Prod.smul_mk, Prod.mk_add_mk, hcoef] using
+    hF.ineq (Set.mem_univ (x₁, y₁)) (Set.mem_univ (x₂, y₂)) hα0 hα1
+
+/-- Infimizing a Jensen-convex `]-∞,+∞]`-valued function on a product over the second variable
+gives a marginal that satisfies Jensen's inequality for all weights in `[0, 1]`. -/
+theorem marginalFunction_convex
+    (F : H × K → Set.Ioi (⊥ : EReal)) (hF : IsConvexOn F Set.univ)
+    {x₁ x₂ : H} {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
+    marginalFunction F (α • x₁ + (1 - α) • x₂) ≤
+      (α : EReal) * marginalFunction F x₁ +
+        ((1 - α : ℝ) : EReal) * marginalFunction F x₂ := by
+  have hinput : is_convex_function (fun p : H × K ↦ (F p : EReal)) := by
+    refine (convex_epigraph_iff_jensen_on_dom (fun p : H × K ↦ (F p : EReal))).2 ?_
+    rintro ⟨z₁, y₁⟩ ⟨z₂, y₂⟩ _ _ β hβ0 hβ1
+    exact convex_pair_value_le F hF (x₁ := z₁) (x₂ := z₂) (y₁ := y₁) (y₂ := y₂) hβ0 hβ1
+  -- The epigraph proof uses approximate fiber minimizers, so the infimum need not be attained.
+  have hmarginal : is_convex_function (marginalFunction F) :=
+    partial_infimum_is_convex_function hinput
+  exact (convex_epigraph_iff_closedSegment_jensen (marginalFunction F)).mp hmarginal
+    x₁ x₂ α ⟨hα0, hα1⟩ (mem_effective_domain.mpr (marginalFunction_lt_top F hF x₁))
+    (mem_effective_domain.mpr (marginalFunction_lt_top F hF x₂))
+
+end ERealFunction
 
 noncomputable section
 

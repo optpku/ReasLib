@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -8,13 +9,28 @@ import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Convex.ClosedWithTopFunction
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.GammaZero
 public import ReasLib.Analysis.Convex.Set
+import ReasLib.Analysis.Convex.Topology
 public import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Topology.Order.OrderClosed
+import ReasLib.Topology.Instances.EReal.Function
 
 @[expose] public section
 
 open scoped Topology WithTopConvexAnalysis
+
+universe u
+
+/-- A real-valued function convex on an entire finite-dimensional real inner product space is
+continuous. -/
+theorem ConvexOn.continuous_univ
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (f : H → ℝ) (hconv : ConvexOn ℝ Set.univ f) :
+    Continuous f := by
+  -- Finite-dimensional convexity gives local Lipschitz continuity.
+  have hloc : LocallyLipschitz f := hconv.locallyLipschitz
+  exact hloc.continuous
 
 /-- A real-valued function convex on `D` in a finite-dimensional real normed space
 is continuous on every open convex subset `S` of `D`. -/
@@ -303,6 +319,14 @@ theorem ClosedConvexFunction.continuousOn_withTopRealPart
 
 namespace ERealFunction
 
+/-- The real-valued representative of a function in `Γ₀(ℝ)` is continuous relative to its
+entire effective domain, including any endpoints that belong to the domain. -/
+theorem continuousOn_toReal_effectiveDomain_of_mem_gammaZero
+    {f : ℝ → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(ℝ)) :
+    ContinuousOn (fun x : ℝ ↦ (f x : EReal).toReal) (effectiveDomain f) :=
+  continuousOn_toReal_effective_domain (f := f.asEReal) (mem_gammaZero_iff.mp hf).1
+    (convex_epigraph_asEReal_of_mem_gammaZero hf) (fun x _ ↦ (f x).property.ne')
+
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
 -- Combine the convexity inequality along the segment from `x` to `y`, which bounds
@@ -375,6 +399,188 @@ theorem tendsto_lineMap_right_zero
         Filter.limsup_le_limsup huv
       _ = (f x : EReal) := hv_tendsto.limsup_eq
   exact tendsto_of_le_liminf_of_limsup_le h_liminf h_limsup
+
+/-- A function in `Γ₀(H)` has the same extended-real infimum on a convex set `C` and on
+its closure if its effective domain meets the interior of `C`. -/
+theorem sInf_image_closure_eq_of_mem_gammaZero
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {C : Set H} (hC : Convex ℝ C)
+    (hinter : (effectiveDomain f ∩ interior C).Nonempty) :
+    sInf (f.asEReal '' closure C) = sInf (f.asEReal '' C) := by
+  rcases hinter with ⟨x₁, hx₁dom, hx₁int⟩
+  refine le_antisymm (sInf_le_sInf (Set.image_mono subset_closure)) (le_sInf ?_)
+  rintro _ ⟨x₀, hx₀closure, rfl⟩
+  by_cases hx₀dom : x₀ ∈ effectiveDomain f
+  · have htendsto :=
+      tendsto_lineMap_right_zero (mem_gammaZero_iff.mp hf).1
+        (convex_epigraph_asEReal_of_mem_gammaZero hf)
+        (mem_effectiveDomain_iff.mp hx₀dom) (mem_effectiveDomain_iff.mp hx₁dom)
+    have hα_pos : ∀ᶠ α : ℝ in 𝓝[>] (0 : ℝ), 0 < α := self_mem_nhdsWithin
+    have hα_lt_one : ∀ᶠ α : ℝ in 𝓝[>] (0 : ℝ), α < 1 :=
+      nhdsWithin_le_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))
+    apply ge_of_tendsto htendsto
+    filter_upwards [hα_pos, hα_lt_one] with α hpos hlt
+    have hline : AffineMap.lineMap x₁ x₀ (1 - α) ∈ interior C :=
+      hC.lineMap_mem_interior_of_mem_Ico hx₁int hx₀closure
+        ⟨sub_nonneg.mpr hlt.le, sub_lt_self _ hpos⟩
+    rw [AffineMap.lineMap_apply_one_sub] at hline
+    exact sInf_le (Set.mem_image_of_mem f.asEReal (interior_subset hline))
+  · have htop : f.asEReal x₀ = ⊤ :=
+      top_unique (not_lt.mp (fun h ↦ hx₀dom (mem_effectiveDomain_iff.mpr h)))
+    rw [htop]
+    exact le_top
+
+omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
+/-- If the effective domain lies in the closed upper half-space, the function takes the value
+`⊤` at every point with negative second coordinate. -/
+private lemma value_eq_top_of_neg_snd_of_effectiveDomain_subset_closedUpperHalfSpace
+    {φ : H × ℝ → Set.Ioi (⊥ : EReal)}
+    (hdomφ : effectiveDomain φ ⊆ Set.univ ×ˢ Set.Ici (0 : ℝ))
+    {x : H} {t : ℝ} (ht : t < 0) :
+    (φ (x, t) : EReal) = ⊤ := by
+  apply (not_mem_effective_domain_iff (f := φ.asEReal) (x := (x, t))).mp
+  intro hmem
+  exact (not_lt_of_ge (hdomφ hmem).2) ht
+
+/-- For two `Γ₀(H × ℝ)` functions agreeing on the open upper half-space and finite at a
+common point there, a finite boundary value of the first function is also the boundary value
+of the second. -/
+private lemma boundary_value_eq_of_mem_effectiveDomain
+    {f g : H × ℝ → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H × ℝ)) (hg : g ∈ Γ₀(H × ℝ))
+    (heq : Set.EqOn f g (Set.univ ×ˢ Set.Ioi (0 : ℝ)))
+    {x y : H} {η : ℝ}
+    (hyf : (y, η) ∈ effectiveDomain f) (hyg : (y, η) ∈ effectiveDomain g) (hη : 0 < η)
+    (hx : (x, (0 : ℝ)) ∈ effectiveDomain f) :
+    (g (x, 0) : EReal) < ⊤ ∧ (f (x, 0) : EReal) = (g (x, 0) : EReal) := by
+  let line : ℝ → H × ℝ := fun α ↦ AffineMap.lineMap (x, (0 : ℝ)) (y, η) α
+  have hx_finite : (f (x, 0) : EReal) < ⊤ := mem_effectiveDomain_iff.mp hx
+  have hyf_finite : (f (y, η) : EReal) < ⊤ := mem_effectiveDomain_iff.mp hyf
+  have hyg_finite : (g (y, η) : EReal) < ⊤ := mem_effectiveDomain_iff.mp hyg
+  -- The segment values converge to the finite boundary value of `f`.
+  have hf_tendsto :
+      Filter.Tendsto (fun α : ℝ ↦ (f (line α) : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (f (x, 0) : EReal)) := by
+    simpa [line] using
+      (tendsto_lineMap_right_zero
+        (f := f) hf.1 (convex_epigraph_asEReal_of_mem_gammaZero hf)
+        (x := (x, (0 : ℝ))) (y := (y, η)) hx_finite hyf_finite)
+  have hline_eq :
+      Set.EqOn
+        (fun α : ℝ ↦ (f (line α) : EReal))
+        (fun α : ℝ ↦ (g (line α) : EReal))
+        (Set.Ioi (0 : ℝ)) := by
+    intro α hα
+    have hline_mem : line α ∈ Set.univ ×ˢ Set.Ioi (0 : ℝ) := by
+      have hηα : 0 < η * α := mul_pos hη hα
+      simp [line, AffineMap.lineMap_apply_module, Set.mem_prod, Set.mem_univ, hηα, mul_comm]
+    simpa using congrArg (fun z : Set.Ioi (⊥ : EReal) ↦ (z : EReal)) (heq hline_mem)
+  -- On the open upper half-space the two segment traces coincide, so `g` has the same right-limit.
+  have hg_to_f_tendsto :
+      Filter.Tendsto (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (f (x, 0) : EReal)) :=
+    Filter.Tendsto.congr' (hline_eq.eventuallyEq_of_mem self_mem_nhdsWithin) hf_tendsto
+  have hg_line_lsc : LowerSemicontinuous (fun α : ℝ ↦ (g (line α) : EReal)) := by
+    -- Lower semicontinuity is preserved by the continuous line map.
+    exact hg.1.comp (AffineMap.lineMap_continuous (p := (x, (0 : ℝ))) (q := (y, η)))
+  have hg_le_liminf :
+      (g (x, 0) : EReal) ≤ Filter.liminf (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝[>] (0 : ℝ)) := by
+    -- Lower semicontinuity compares the boundary value with the right-hand liminf.
+    calc
+      (g (x, 0) : EReal) = (fun α : ℝ ↦ (g (line α) : EReal)) 0 := by
+        simp [line]
+      _ ≤ Filter.liminf (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝 (0 : ℝ)) :=
+        (hg_line_lsc.lowerSemicontinuousAt 0).le_liminf
+      _ ≤ Filter.liminf (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝[>] (0 : ℝ)) :=
+        Filter.liminf_le_liminf_of_le
+          (show 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) from nhdsWithin_le_nhds)
+  have hgx_le_hfx : (g (x, 0) : EReal) ≤ (f (x, 0) : EReal) := by
+    calc
+      (g (x, 0) : EReal) ≤ Filter.liminf (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝[>] (0 : ℝ)) :=
+        hg_le_liminf
+      _ = (f (x, 0) : EReal) := by
+        simpa using hg_to_f_tendsto.liminf_eq
+  have hxg : (x, (0 : ℝ)) ∈ effectiveDomain g := by
+    -- The finite right-limit forces the boundary value of `g` to be finite as well.
+    rw [mem_effectiveDomain_iff]
+    exact lt_of_le_of_lt hgx_le_hfx hx_finite
+  have hg_tendsto :
+      Filter.Tendsto (fun α : ℝ ↦ (g (line α) : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (g (x, 0) : EReal)) := by
+    -- Finiteness at the boundary lets us apply the same segment limit to `g`.
+    simpa [line] using
+      (tendsto_lineMap_right_zero
+        (f := g) hg.1 (convex_epigraph_asEReal_of_mem_gammaZero hg)
+        (x := (x, (0 : ℝ))) (y := (y, η))
+        (mem_effectiveDomain_iff.mp hxg) hyg_finite)
+  have hboundary_eq : (g (x, 0) : EReal) = (f (x, 0) : EReal) :=
+    tendsto_nhds_unique hg_tendsto hg_to_f_tendsto
+  exact ⟨mem_effectiveDomain_iff.mp hxg, hboundary_eq.symm⟩
+
+/-- Two `Γ₀(H × ℝ)` functions that agree on the open upper half-space and are finite at a
+common point there also agree on the boundary slice `H × {0}`. -/
+private lemma eq_on_boundary_of_eqOn_openUpperHalfSpace
+    {f g : H × ℝ → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H × ℝ)) (hg : g ∈ Γ₀(H × ℝ))
+    (heq : Set.EqOn f g (Set.univ ×ˢ Set.Ioi (0 : ℝ)))
+    (hproper :
+      (effectiveDomain f ∩ (Set.univ ×ˢ Set.Ioi (0 : ℝ))).Nonempty) :
+    ∀ x : H, (f (x, 0) : EReal) = (g (x, 0) : EReal) := by
+  rcases hproper with ⟨⟨y, η⟩, hyf, hy_open⟩
+  have hη : 0 < η := by
+    simpa [Set.mem_prod, Set.mem_univ] using hy_open
+  have hy_val_eq : (f (y, η) : EReal) = (g (y, η) : EReal) := by
+    simpa using congrArg (fun z : Set.Ioi (⊥ : EReal) ↦ (z : EReal)) (heq hy_open)
+  have hyg : (y, η) ∈ effectiveDomain g := by
+    -- The positive witness stays finite for `g` because `f` and `g` agree there.
+    rw [mem_effectiveDomain_iff]
+    simpa [hy_val_eq] using (mem_effectiveDomain_iff.mp hyf)
+  intro x
+  by_cases hxf : (x, (0 : ℝ)) ∈ effectiveDomain f
+  · -- Apply the finite-boundary comparison directly to `f`.
+    exact (boundary_value_eq_of_mem_effectiveDomain hf hg heq hyf hyg hη hxf).2
+  · by_cases hxg : (x, (0 : ℝ)) ∈ effectiveDomain g
+    · -- Symmetry reduces the mixed case to the previous step and contradicts `x ∉ dom f`.
+      have hswap :=
+        boundary_value_eq_of_mem_effectiveDomain
+          (f := g) (g := f) hg hf heq.symm hyg hyf hη hxg
+      exact False.elim (hxf (mem_effectiveDomain_iff.mpr hswap.1))
+    · -- Outside both effective domains, both extended values must be `⊤`.
+      have hf_top : (f (x, 0) : EReal) = ⊤ :=
+        (not_mem_effective_domain_iff (f := f.asEReal)).mp hxf
+      have hg_top : (g (x, 0) : EReal) = ⊤ :=
+        (not_mem_effective_domain_iff (f := g.asEReal)).mp hxg
+      rw [hf_top, hg_top]
+
+/-- Two functions in `Γ₀(H × ℝ)` whose effective domains lie in the closed upper half-space
+are equal if they agree on the open upper half-space and their common restriction has a finite
+value there. -/
+theorem eq_of_eqOn_openUpperHalfSpace
+    {f g : H × ℝ → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H × ℝ)) (hg : g ∈ Γ₀(H × ℝ))
+    (hdom :
+      effectiveDomain f ∪ effectiveDomain g ⊆ Set.univ ×ˢ Set.Ici (0 : ℝ))
+    (heq : Set.EqOn f g (Set.univ ×ˢ Set.Ioi (0 : ℝ)))
+    (hproper :
+      (effectiveDomain f ∩ (Set.univ ×ˢ Set.Ioi (0 : ℝ))).Nonempty) :
+    f = g := by
+  have hdomf : effectiveDomain f ⊆ Set.univ ×ˢ Set.Ici (0 : ℝ) := by
+    intro p hp
+    exact hdom (Or.inl hp)
+  have hdomg : effectiveDomain g ⊆ Set.univ ×ˢ Set.Ici (0 : ℝ) := by
+    intro p hp
+    exact hdom (Or.inr hp)
+  have hboundary :
+      ∀ x : H, (f (x, 0) : EReal) = (g (x, 0) : EReal) :=
+    eq_on_boundary_of_eqOn_openUpperHalfSpace hf hg heq hproper
+  funext p
+  rcases p with ⟨x, t⟩
+  apply Subtype.ext
+  by_cases hpos : 0 < t
+  · -- The given equality hypothesis already covers the open upper half-space.
+    have hp_mem : (x, t) ∈ Set.univ ×ˢ Set.Ioi (0 : ℝ) := by
+      simpa [Set.mem_prod, Set.mem_univ] using hpos
+    simpa using congrArg (fun z : Set.Ioi (⊥ : EReal) ↦ (z : EReal)) (heq hp_mem)
+  · by_cases hzero : t = 0
+    · -- The boundary slice was settled by the auxiliary lemma above.
+      simpa [hzero] using hboundary x
+    · -- Below the boundary, domain containment forces both values to be `⊤`.
+      have hneg : t < 0 := lt_of_le_of_ne (le_of_not_gt hpos) hzero
+      rw [value_eq_top_of_neg_snd_of_effectiveDomain_subset_closedUpperHalfSpace hdomf hneg,
+        value_eq_top_of_neg_snd_of_effectiveDomain_subset_closedUpperHalfSpace hdomg hneg]
 
 end ERealFunction
 
@@ -449,3 +655,54 @@ lemma ConvexOn.closure_of_continuousOn {E : Type*} [AddCommGroup E] [Module ℝ 
   have hle : F (x, y) ≤ G (x, y) :=
     le_on_closure (s := s) hineq hcont_F hcont_G hxy
   simpa [F, G] using hle
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The real part of an everywhere finite convex extended-real function is convex on the
+whole space. -/
+private lemma convexOn_toReal_of_isConvex_realValued
+    (g : E → EReal) (hg_convex : is_convex_function g)
+    (hreal : ∀ x, ∃ r : ℝ, g x = (r : EReal)) :
+    ConvexOn ℝ Set.univ (fun x ↦ (g x).toReal) := by
+  -- The real-valued hypothesis removes `⊥` and identifies the effective domain with `univ`.
+  have hg_ne_bot : ∀ x, g x ≠ ⊥ := by
+    intro x
+    rcases hreal x with ⟨r, hr⟩
+    rw [hr]
+    exact EReal.coe_ne_bot r
+  have hdom : effective_domain g = Set.univ := by
+    ext x
+    constructor
+    · intro hx
+      simp
+    · intro hx
+      refine mem_effective_domain.mpr ?_
+      rcases hreal x with ⟨r, hr⟩
+      rw [hr]
+      exact EReal.coe_lt_top r
+  have hg_convex_dom : ConvexOn ℝ (effective_domain g) (fun x ↦ (g x).toReal) := by
+    exact convexOn_toReal_of_is_convex_function hg_convex (fun x _ ↦ hg_ne_bot x)
+  simpa [hdom] using hg_convex_dom
+
+variable [FiniteDimensional ℝ E]
+
+/-- An everywhere finite convex extended-real function on a finite-dimensional real
+normed space is lower semicontinuous. -/
+theorem lowerSemicontinuous_of_isConvex_realValued
+    (g : E → EReal) (hg_convex : is_convex_function g)
+    (hreal : ∀ x, ∃ r : ℝ, g x = (r : EReal)) :
+    LowerSemicontinuous g := by
+  let gReal : E → ℝ := fun x ↦ (g x).toReal
+  have hgReal_convex : ConvexOn ℝ Set.univ gReal := by
+    simpa [gReal] using convexOn_toReal_of_isConvex_realValued g hg_convex hreal
+  have hgReal_cont : Continuous gReal := by
+    simpa [gReal, continuousOn_univ] using ConvexOn.continuousOn isOpen_univ hgReal_convex
+  have hg_eq : g = gReal.toEReal := by
+    simpa [gReal] using Function.eq_toEReal_toReal_of_realValued g hreal
+  -- Transfer lower semicontinuity through the continuous real-valued model.
+  rw [hg_eq]
+  exact Function.toEReal_lowerSemicontinuous_of_continuous hgReal_cont
+
+end

@@ -60,9 +60,9 @@ theorem augmentedLagrangian_multiplier_succ_eq
   field_simp [run.rho_pos.ne']
   ring
 
-/-- The admissible parameter inequality bounds the
-multiplier-primal coefficient after division by the penalty. -/
-private lemma multiplierPrimalConstant_div_rho_le_beta_div_eight
+/-- For admissible base-run parameters, the multiplier-primal coefficient divided
+by the penalty is at most one eighth of the proximal parameter. -/
+theorem multiplierPrimalConstant_div_rho_le_beta_div_eight
     (h : EqualityConstrained.Regularity f c)
     (params : Base.Parameters h x₀ multiplier₀) :
     Base.multiplierPrimalConstant h params.delta params.beta params.rho
@@ -77,46 +77,6 @@ private lemma multiplierPrimalConstant_div_rho_le_beta_div_eight
   -- Clear the positive penalty denominator and normalize the scalar factors.
   apply (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.2.1).2
   nlinarith
-
-/-- A bounded multiplier gives the standard uniform
-lower bound for the augmented Lagrangian on the regularity region. -/
-private lemma augmentedLagrangian_lowerBound_of_norm_multiplier_le
-    (h : EqualityConstrained.Regularity f c) (rho : ℝ)
-    (x : EuclideanSpace ℝ (Fin n))
-    (multiplier : EuclideanSpace ℝ (Fin m)) (B : ℝ)
-    (hrho : 0 < rho) (hx : x ∈ h.region)
-    (hmultiplier : ‖multiplier‖ ≤ B) (hB : 0 ≤ B) :
-    h.objectiveLower - B ^ 2 / (2 * rho) ≤
-      ℒ[f, c; rho](x, multiplier) := by
-  -- Cauchy–Schwarz controls the possibly negative multiplier pairing.
-  have hinner : -(‖multiplier‖ * ‖c x‖) ≤ ⟪multiplier, c x⟫_ℝ :=
-    neg_le_of_abs_le (abs_real_inner_le_norm multiplier (c x))
-  -- Young's inequality completes the square against the quadratic penalty.
-  have hyoung :
-      2 * ‖c x‖ * ‖multiplier‖ ≤
-        rho * ‖c x‖ ^ 2 + rho⁻¹ * ‖multiplier‖ ^ 2 :=
-    two_mul_le_add_mul_sq hrho
-  have htwoNonneg : (0 : ℝ) ≤ 2 := by norm_num
-  have hyoungDivided := div_le_div_of_nonneg_right hyoung htwoNonneg
-  have hyoungHalf :
-      ‖multiplier‖ * ‖c x‖ ≤
-        rho / 2 * ‖c x‖ ^ 2 + ‖multiplier‖ ^ 2 / (2 * rho) := by
-    calc
-      ‖multiplier‖ * ‖c x‖ = (2 * ‖c x‖ * ‖multiplier‖) / 2 := by ring
-      _ ≤ (rho * ‖c x‖ ^ 2 + rho⁻¹ * ‖multiplier‖ ^ 2) / 2 :=
-        hyoungDivided
-      _ = rho / 2 * ‖c x‖ ^ 2 + ‖multiplier‖ ^ 2 / (2 * rho) := by
-        field_simp [hrho.ne']
-  have hmultiplierSq : ‖multiplier‖ ^ 2 ≤ B ^ 2 :=
-    (sq_le_sq₀ (norm_nonneg multiplier) hB).2 hmultiplier
-  have htwoRhoPos : 0 < 2 * rho := by positivity
-  have hdiv :
-      ‖multiplier‖ ^ 2 / (2 * rho) ≤ B ^ 2 / (2 * rho) :=
-    (div_le_div_iff_of_pos_right htwoRhoPos).2 hmultiplierSq
-  -- Combine the objective lower bound with the completed-square estimate.
-  rw [augmentedLagrangian_def]
-  have hobjective := h.objectiveLower_le x hx
-  linarith
 
 /-- On an admissible prefix, each positive-index Lyapunov step
 decreases by at least `(params.beta / 4) * ‖run.step k‖ ^ 2`. -/
@@ -208,7 +168,7 @@ theorem lyapunovLowerBoundValue_le_baseLyapunov (h : EqualityConstrained.Regular
   have hmultiplier := hbounds.2 k hk
   -- Completion of squares supplies the lower bound for the augmented term.
   have hboundNonneg : (0 : ℝ) ≤ params.multiplierBound := by positivity
-  have hlower := augmentedLagrangian_lowerBound_of_norm_multiplier_le h params.rho
+  have hlower := LALM.augmentedLagrangian_lowerBound h params.rho
     (run.point k) (run.multiplier k) params.multiplierBound run.rho_pos hx
     hmultiplier hboundNonneg
   have hconstantNonneg :

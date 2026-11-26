@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.HasLaw
@@ -24,6 +25,15 @@ open scoped ProbabilityTheory NNReal ENNReal
   Integrable X μ ∧ μ[X] = 0
 
 namespace ProbabilityTheory
+
+/-- The `i`-th coordinate of the expectation of an integrable Euclidean-space-valued function
+`X` is the expectation of its `i`-th coordinate function. -/
+theorem integral_euclideanSpace_apply
+    {Ω : Type*} [MeasurableSpace Ω] {n : Type*} [Fintype n]
+    {μ : Measure Ω} {X : Ω → EuclideanSpace ℝ n}
+    (hX : Integrable X μ) (i : n) :
+    μ[X] i = μ[fun ω ↦ X ω i] := by
+  simpa using (EuclideanSpace.proj i).integral_comp_comm hX |>.symm
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 

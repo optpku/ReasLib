@@ -147,3 +147,43 @@ public theorem tendsto_reciprocal_convex_combination_to_right
   have hline := (tendsto_const_nhds (x := y)).lineMap (tendsto_const_nhds (x := x)) hrecip
   rw [AffineMap.lineMap_apply_zero] at hline
   simpa only [AffineMap.lineMap_apply_module, add_comm] using hline
+
+open Affine in
+/-- Moving both endpoints of a chord toward the same target `a` with parameter `s`
+commutes with interpolation along the chord with parameter `r`. -/
+public lemma AffineMap.lineMap_lineMap_same_target
+    {k V P : Type*} [CommRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
+    (x y a : P) (r s : k) :
+    AffineMap.lineMap (AffineMap.lineMap x a s) (AffineMap.lineMap y a s) r =
+      AffineMap.lineMap (AffineMap.lineMap x y r) a s := by
+  simpa only [AffineMap.homothety_eq_lineMap, AffineMap.lineMap_apply_one_sub] using
+    ((AffineMap.homothety a (1 - s)).apply_lineMap x y r).symm
+
+/-- If `u` lies outside the segment from `v` to `w` and the directions `u - v` and `w - v`
+are linearly independent, interpolation from `u` toward `v` with parameter in `(0, 1)`
+stays outside the segment from `v` to `w`. -/
+public lemma AffineMap.lineMap_notMem_segment_of_linearIndependent_sub
+    {E : Type u} [AddCommGroup E] [Module ℝ E] {v w u : E} (huOutside : u ∉ segment ℝ v w)
+    (hlin : LinearIndependent ℝ ![u - v, w - v]) {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1) :
+    AffineMap.lineMap u v s ∉ segment ℝ v w := by
+  intro hSeg
+  -- The slid point lies on both segments `[v, u]` and `[v, w]`, so linear independence forces it
+  -- to be the common endpoint `v`.
+  have huv_seg : AffineMap.lineMap u v s ∈ segment ℝ v u := by
+    simpa [segment_symm] using
+      (openSegment_subset_segment (𝕜 := ℝ) u v
+        (lineMap_mem_openSegment (𝕜 := ℝ) u v hs))
+  have hmem :
+      AffineMap.lineMap u v s ∈ segment ℝ v u ∩ segment ℝ v w := ⟨huv_seg, hSeg⟩
+  have hEq : AffineMap.lineMap u v s = v := by
+    have hInter :
+        segment ℝ v u ∩ segment ℝ v w = ({v} : Set E) :=
+      segment_inter_eq_endpoint_of_linearIndependent_sub (𝕜 := ℝ) (c := v) (x := u) (y := w) hlin
+    have hsingleton : AffineMap.lineMap u v s ∈ ({v} : Set E) := by
+      simpa [hInter] using hmem
+    simpa using hsingleton
+  have hu_ne_v : u ≠ v := by
+    intro hu_eq
+    exact huOutside (hu_eq ▸ left_mem_segment ℝ v w)
+  have hs_one : s = 1 := (AffineMap.lineMap_eq_right_iff.mp hEq).resolve_left hu_ne_v
+  exact hs.2.ne hs_one

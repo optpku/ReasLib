@@ -6,6 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ContractionData
+import ReasLib.Analysis.Calculus.LocalInvariantGraph.Germ
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.Tangent
 
 public section
@@ -71,5 +72,79 @@ theorem exists_invariantGraph_of_explicit_contraction
     d.L (SmallLipschitzGraph.zero_apply ζ) hζ_deriv hF_zero hF_deriv hinvariant hL
   refine ⟨ζ, hζ_smooth, SmallLipschitzGraph.zero_apply ζ, htangent, ?_⟩
   exact hinvariant
+
+/-- Given quantitative cutoff graph-transform data, the center-stable derivative of the
+cutoff model at zero, and `C^ν` regularity of its fixed graphs there, any map with the
+same germ at zero has a locally invariant `C^ν` graph through zero with zero derivative. -/
+theorem exists_invariantGraph_of_cutoff_germ
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : GraphTransformContractionData (X := X) (radius := radius) (slope := slope))
+    (hS_deriv : HasFDerivAt
+      (LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N)
+      (LocalCutoff.centerStable d.L) (0, 0))
+    (hregular : ∀ ζ : SmallLipschitzGraph X radius slope,
+      d.transform ζ = ζ → ContDiffAt ℝ d.ν (ζ : ℝ → X) 0)
+    (F : ℝ × X → ℝ × X)
+    (hF_germ : F =ᶠ[𝓝 (0, 0)]
+      LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N) :
+    ∃ ζ : ℝ → X,
+      ContDiffAt ℝ d.ν ζ 0 ∧
+        ζ 0 = 0 ∧
+          HasFDerivAt ζ (0 : ℝ →L[ℝ] X) 0 ∧
+            (fun u ↦ (F (u, ζ u)).2) =ᶠ[𝓝 0] fun u ↦ ζ (F (u, ζ u)).1 := by
+  obtain ⟨ζ, hζ_smooth, hζ_zero, hζ_deriv, hS_invariant⟩ :=
+    exists_invariantGraph_of_explicit_contraction d hS_deriv hregular
+  have hF_germ' : F =ᶠ[𝓝 (0, ζ 0)]
+      LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N := by
+    simpa only [hζ_zero] using hF_germ
+  exact ⟨ζ, hζ_smooth, hζ_zero, hζ_deriv,
+    invariantGraph_congr_germ hζ_smooth.continuousAt hF_germ' hS_invariant⟩
+
+/-- If the rescaled cutoff is differentiable at zero and the nonlinear remainder has zero
+value and zero Fréchet derivative there, the cutoff model has the center-stable block
+derivative at zero. -/
+theorem GraphTransformContractionData.hasFDerivAt_centerStableLinearize_of_zeroDerivative
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : GraphTransformContractionData (X := X) (radius := radius) (slope := slope))
+    (hχ : DifferentiableAt ℝ
+      (fun x : ℝ × X ↦ d.χ (d.ρ⁻¹ • x)) 0)
+    (hN : HasFDerivAt d.N (0 : (ℝ × X) →L[ℝ] (ℝ × X)) 0)
+    (hN_zero : d.N 0 = 0) :
+    HasFDerivAt
+      (LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N)
+      (LocalCutoff.centerStable d.L) (0, 0) := by
+  have hlinearize : LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N =
+      LocalCutoff.linearize d.χ d.ρ (LocalCutoff.centerStable d.L) d.N := by
+    funext x
+    rw [LocalCutoff.centerStableLinearize_apply, LocalCutoff.linearize_apply]
+  rw [hlinearize]
+  simpa only [Prod.mk_zero_zero] using
+    LocalCutoff.hasFDerivAt_linearize_zero d.χ d.ρ (LocalCutoff.centerStable d.L)
+      d.N hχ hN hN_zero
+
+/-- A map with the same germ as the cutoff model at zero has a locally invariant `C^ν`
+graph through zero with zero derivative, provided the fixed graphs have the stated
+regularity, the rescaled cutoff is differentiable there, and the nonlinear remainder
+has zero value and zero derivative there. -/
+theorem exists_invariantGraph_of_zeroDerivative_cutoff_germ
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : GraphTransformContractionData (X := X) (radius := radius) (slope := slope))
+    (hχ : DifferentiableAt ℝ
+      (fun x : ℝ × X ↦ d.χ (d.ρ⁻¹ • x)) 0)
+    (hN : HasFDerivAt d.N (0 : (ℝ × X) →L[ℝ] (ℝ × X)) 0)
+    (hN_zero : d.N 0 = 0)
+    (hregular : ∀ ζ : SmallLipschitzGraph X radius slope,
+      d.transform ζ = ζ → ContDiffAt ℝ d.ν (ζ : ℝ → X) 0)
+    (F : ℝ × X → ℝ × X)
+    (hF_germ : F =ᶠ[𝓝 (0, 0)]
+      LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N) :
+    ∃ ζ : ℝ → X,
+      ContDiffAt ℝ d.ν ζ 0 ∧
+        ζ 0 = 0 ∧
+          HasFDerivAt ζ (0 : ℝ →L[ℝ] X) 0 ∧
+            (fun u ↦ (F (u, ζ u)).2) =ᶠ[𝓝 0] fun u ↦ ζ (F (u, ζ u)).1 := by
+  exact exists_invariantGraph_of_cutoff_germ d
+    (d.hasFDerivAt_centerStableLinearize_of_zeroDerivative hχ hN hN_zero)
+    hregular F hF_germ
 
 end LocalInvariantGraph

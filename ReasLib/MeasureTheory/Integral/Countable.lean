@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -63,5 +64,14 @@ lemma lintegral_Ioi_eq_tsum_lintegral_Ioc_nat (g : ℝ → ℝ≥0∞) :
   -- Rewrite the integral over `(0, ∞)` as the sum over the disjoint unit intervals.
   rw [← h_union]
   simpa using (MeasureTheory.lintegral_iUnion (fun n : ℕ => measurableSet_Ioc) h_disjoint g)
+
+/-- For a sequence of integrable real functions that are nonnegative almost everywhere,
+the lower integral of the pointwise series of their `ENNReal` images equals the series
+of their Bochner integrals coerced by `ENNReal.ofReal`. The sum may be infinite. -/
+theorem lintegral_tsum_ofReal_eq_tsum_ofReal_integral {X : ℕ → Ω → ℝ}
+    (hX_int : ∀ n, Integrable (X n) μ) (hX_nonneg : ∀ n, 0 ≤ᵐ[μ] X n) :
+    ∫⁻ ω, ∑' n, ENNReal.ofReal (X n ω) ∂μ = ∑' n, ENNReal.ofReal (∫ ω, X n ω ∂μ) := by
+  rw [lintegral_tsum fun n ↦ (hX_int n).1.aemeasurable.ennreal_ofReal]
+  simp_rw [← ofReal_integral_eq_lintegral_ofReal (hX_int _) (hX_nonneg _)]
 
 end MeasureTheory

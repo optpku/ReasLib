@@ -387,6 +387,24 @@ public theorem exists_pos_add_smul_mem_of_mem_interior {C : Set E} {z : E}
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
   exact half_lt_self hδ
 
+/-- An interior point of a set in a real normed space is a strict convex combination of
+a distinct anchor and a point obtained by extrapolating away from that anchor inside the set. -/
+public theorem exists_strict_convexCombination_of_mem_interior {C : Set E} {x x₀ : E}
+    (hx : x ∈ interior C) (_hxx₀ : x ≠ x₀) :
+    ∃ y : E, ∃ α : ℝ, y ∈ C ∧ 0 < α ∧ α < 1 ∧ x = α • y + (1 - α) • x₀ := by
+  obtain ⟨ε, hε, hy⟩ := exists_pos_add_smul_mem_of_mem_interior hx (x - x₀)
+  let α : ℝ := 1 / (1 + ε)
+  have hden : 0 < 1 + ε := by positivity
+  refine ⟨x + ε • (x - x₀), α, hy, one_div_pos.mpr hden,
+    (div_lt_one hden).2 (lt_add_of_pos_right 1 hε), ?_⟩
+  have hdiff : x + ε • (x - x₀) - x₀ = (1 + ε) • (x - x₀) := by
+    rw [add_smul, one_smul]
+    abel
+  have hscale : α * (1 + ε) = 1 := div_mul_cancel₀ 1 hden.ne'
+  have hline : AffineMap.lineMap x₀ (x + ε • (x - x₀)) α = x := by
+    rw [AffineMap.lineMap_apply_module', hdiff, smul_smul, hscale, one_smul, sub_add_cancel]
+  simpa only [AffineMap.lineMap_apply_module, add_comm] using hline.symm
+
 /-- In a finite-dimensional real normed space, a point is interior to a convex set
 exactly when every direction admits a positive step from that point into the set. -/
 public theorem Convex.mem_interior_iff_forall_exists_pos_add_smul_mem [FiniteDimensional ℝ E]

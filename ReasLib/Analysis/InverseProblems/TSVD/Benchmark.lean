@@ -36,6 +36,39 @@ theorem optimalIndexProfile_def (b c p q σ : ℝ) (n : ℕ) :
       ((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q)))) := by
   rfl
 
+/-- The scalar coefficient in the TSVD filter-parameter power-law benchmark,
+given by raising the ratio `c ^ q / b ^ p` to the power `1 / (p + q)`. -/
+@[expose] def parameterConstant (b c p q : ℝ) : ℝ :=
+  (c ^ q / b ^ p) ^ (1 / (p + q))
+
+/-- The defining closed form for the TSVD filter-parameter benchmark coefficient. -/
+theorem parameterConstant_def (b c p q : ℝ) :
+    parameterConstant b c p q = (c ^ q / b ^ p) ^ (1 / (p + q)) := by
+  rfl
+
+/-- The TSVD filter-parameter benchmark scales the ratio of squared noise scale to sample
+size, raised to the power `p / (p + q)`, by the coefficient `parameterConstant b c p q`. -/
+@[expose] def parameterBenchmark (b c p q σ : ℝ) : ℕ → ℝ :=
+  fun n ↦ parameterConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (p / (p + q)))
+
+/-- The defining pointwise power-law formula for the TSVD filter-parameter benchmark. -/
+theorem parameterBenchmark_def (b c p q σ : ℝ) (n : ℕ) :
+    parameterBenchmark b c p q σ n =
+      parameterConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (p / (p + q))) := by
+  rfl
+
+/-- The TSVD filter threshold at each sample size is `c` times the natural-valued
+truncation index cast to the reals and raised to the power `-p`. -/
+@[expose] def optimalFilterParameter (b c p q σ : ℝ) : ℕ → ℝ :=
+  fun n ↦ c * ((TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p))
+
+/-- The defining pointwise formula for the TSVD filter threshold in terms of the
+natural-valued truncation index. -/
+theorem optimalFilterParameter_def (b c p q σ : ℝ) (n : ℕ) :
+    optimalFilterParameter b c p q σ n =
+      c * ((TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p)) := by
+  rfl
+
 /-- The explicit asymptotic coefficient in the TSVD expected squared estimation-error benchmark,
 as a function of the real parameters `b`, `c`, `p`, and `q`. -/
 @[expose] def optimalErrorConstant (b c p q : ℝ) : ℝ :=

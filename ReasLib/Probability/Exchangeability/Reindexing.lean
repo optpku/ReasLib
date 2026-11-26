@@ -20,6 +20,30 @@ theorem aemeasurable_swap [Countable I] (hX : IsExchangeable X μ) :
     AEMeasurable (Function.swap X) μ :=
   aemeasurable_pi_lambda _ fun i ↦ (hX.identDistrib i i).aemeasurable_snd
 
+/-- The coordinate process on sequence space is exchangeable under the pushforward law of
+the sample map of an exchangeable sequence. -/
+theorem isExchangeable_eval_map_swap {X : ℕ → Ω → E} (hX : IsExchangeable X μ) :
+    IsExchangeable (Function.eval : ℕ → (ℕ → E) → E) (μ.map (Function.swap X)) := by
+  intro n u σ
+  let f : (ℕ → E) → Fin n → E := fun x i ↦ x (u (σ i))
+  let g : (ℕ → E) → Fin n → E := fun x i ↦ x (u i)
+  have hf_meas : Measurable f :=
+    measurable_pi_lambda _ fun i ↦ measurable_pi_apply (u (σ i))
+  have hg_meas : Measurable g :=
+    measurable_pi_lambda _ fun i ↦ measurable_pi_apply (u i)
+  -- The pushforward measure is the law of the sample map.
+  have hLaw :
+      IdentDistrib (Function.swap X) (id : (ℕ → E) → ℕ → E) μ (μ.map (Function.swap X)) := by
+    exact ⟨hX.aemeasurable_swap, aemeasurable_id, Measure.map_id.symm⟩
+  -- Precomposition with the sample map recovers the finite tuples of the original family.
+  have hfg : IdentDistrib (f ∘ Function.swap X) (g ∘ Function.swap X) μ μ :=
+    hX.identDistrib_comp_perm u σ
+  have hf_pull : IdentDistrib (f ∘ Function.swap X) f μ (μ.map (Function.swap X)) :=
+    hLaw.comp hf_meas
+  have hg_pull : IdentDistrib (g ∘ Function.swap X) g μ (μ.map (Function.swap X)) :=
+    hLaw.comp hg_meas
+  exact (hf_pull.symm.trans hfg).trans hg_pull
+
 /-- Under a finite measure, the full law of a countably indexed exchangeable family is unchanged
 by injective reindexing into the same index type. -/
 theorem identDistrib_swap_reindex [Countable I] [IsFiniteMeasure μ]
@@ -45,8 +69,8 @@ theorem identDistrib_swap_reindex [Countable I] [IsFiniteMeasure μ]
   exact htuple.comp es.measurable
 
 /-- Permuting any finite prefix of an exchangeable sequence preserves its full sequence law
-under a probability measure. -/
-theorem identDistrib_permutePrefix {X : ℕ → Ω → E} [IsProbabilityMeasure μ]
+under a finite measure. -/
+theorem identDistrib_permutePrefix {X : ℕ → Ω → E} [IsFiniteMeasure μ]
     (hX : IsExchangeable X μ) (n : ℕ) (ρ : Equiv.Perm (Fin n)) :
     IdentDistrib (Function.swap X) (permutePrefix n ρ ∘ Function.swap X) μ μ :=
   hX.identDistrib_swap_reindex (ρ.extendDomain Fin.equivSubtype).toEmbedding

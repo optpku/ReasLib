@@ -4,14 +4,16 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Order.WithTop.Untop0
 public import Mathlib.Data.Set.Prod
 public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Analysis.Convex.Homogeneity
 import ReasLib.Analysis.Convex.Function
 
 @[expose] public section
 
-universe u
+universe u v
 
 /-- The effective domain of an `ℝ ∪ {+∞}`-valued function, i.e. the points where the value is
 finite. -/
@@ -35,6 +37,19 @@ abbrev withTopRealPart {X : Type u} (f : X → WithTop ℝ) : X → ℝ :=
 @[simp] theorem mem_withTopEffectiveDomain_iff {X : Type u} {f : X → WithTop ℝ} {x : X} :
     x ∈ dom f ↔ f x < ⊤ :=
   Iff.rfl
+
+/-- Precomposition pulls the effective domain back along the precomposing function. -/
+theorem withTopEffectiveDomain_comp {X : Type u} {Y : Type v}
+    (σ : Y → WithTop ℝ) (g : X → Y) :
+    withTopEffectiveDomain (σ ∘ g) = g ⁻¹' withTopEffectiveDomain σ := by
+  rfl
+
+/-- The effective domain of a proper lower semicontinuous `WithTop ℝ`-valued function `σ`
+on finite-dimensional Euclidean space is the set of points where `σ` is finite. -/
+theorem withTopEffectiveDomain_eq {d : ℕ} (σ : EuclideanSpace ℝ (Fin d) → WithTop ℝ)
+    (hProper : ∃ x, σ x < ⊤) (hLsc : LowerSemicontinuous σ) :
+    withTopEffectiveDomain σ = {x | σ x < ⊤} := by
+  rfl
 
 namespace WithTopConvexAnalysis
 

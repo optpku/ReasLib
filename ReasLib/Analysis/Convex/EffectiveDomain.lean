@@ -17,6 +17,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Constructions
 public import ReasLib.Data.EReal.Function
+public import ReasLib.Data.EReal.Operations
 import ReasLib.Data.EReal.FiniteSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -39,6 +40,27 @@ def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
 @[simp] lemma mem_effective_domain {f : E → EReal} {x : E} :
     x ∈ effective_domain f ↔ f x < ⊤ :=
   Iff.rfl
+
+namespace ERealFunction
+
+/-- The effective domain of a `]-∞,+∞]`-valued function consists of its finite-valued points. -/
+def effectiveDomain (f : E → Set.Ioi (⊥ : EReal)) : Set E :=
+  {x | (f x : EReal) < ⊤}
+
+/-- A point belongs to the effective domain exactly when its value is below positive infinity. -/
+theorem mem_effectiveDomain_iff {f : E → Set.Ioi (⊥ : EReal)} {x : E} :
+    x ∈ effectiveDomain f ↔ (f x : EReal) < ⊤ :=
+  mem_effective_domain
+
+end ERealFunction
+
+/-- The lift of a real-valued function to `]-∞,+∞]` has full effective domain. -/
+@[simp] theorem Function.effectiveDomain_toEReal (f : E → ℝ) :
+    ERealFunction.effectiveDomain f.toERealIoi = Set.univ := by
+  ext x
+  rw [ERealFunction.mem_effectiveDomain_iff, Function.toERealIoi_apply]
+  simp only [Set.mem_univ, iff_true]
+  exact EReal.coe_lt_top (f x)
 
 /-- A point is in the effective domain of `f ∘ g` exactly when its image under `g` is
 in the effective domain of `f`. -/
@@ -214,6 +236,55 @@ theorem finite_domain_nonempty_iff {f : E → EReal} :
     exact ⟨x, mem_finite_domain_iff.mp hx⟩
   · rintro ⟨x, hx⟩
     exact ⟨x, mem_finite_domain_iff.mpr hx⟩
+
+/-- Membership in the finite domain is equivalent to avoiding both infinities. -/
+@[simp] theorem mem_finite_domain_iff_ne_top {f : E → EReal} {x : E} :
+    x ∈ finite_domain f ↔ f x ≠ ⊤ ∧ f x ≠ ⊥ := by
+  rw [mem_finite_domain, mem_effective_domain_iff_ne_top]
+
+/-- A point belongs to the finite domain exactly when its function value is a real coercion. -/
+theorem mem_finite_domain_iff_exists_real {f : E → EReal} {x : E} :
+    x ∈ finite_domain f ↔ ∃ r : ℝ, f x = (r : EReal) := by
+  constructor
+  · intro hx
+    rcases (mem_finite_domain_iff_ne_top.mp hx) with ⟨h_top, h_bot⟩
+    exact ⟨(f x).toReal, (EReal.coe_toReal h_top h_bot).symm⟩
+  · rintro ⟨r, hr⟩
+    rw [mem_finite_domain_iff_ne_top]
+    simp [hr]
+
+/-- A point is in the finite domain of the pointwise sum exactly when it is in the finite
+domains of both summands. The sum uses ordinary addition except that both mixed-infinity
+pairs yield `⊤`. -/
+theorem mem_finite_domain_pointwiseSum_iff {X : Type u} (f g : X → EReal) (x : X) :
+    x ∈ finite_domain (EReal.pointwiseSum f g) ↔ x ∈ finite_domain f ∧ x ∈ finite_domain g := by
+  rw [mem_finite_domain_iff_exists_real (f := EReal.pointwiseSum f g),
+    mem_finite_domain_iff_exists_real (f := f), mem_finite_domain_iff_exists_real (f := g),
+    EReal.pointwiseSum_apply]
+  exact EReal.exists_real_eq_sumWithTopBotAsTop_iff (a := f x) (b := g x)
+
+/-- The finite domain of the pointwise sum is the intersection of the finite domains of the
+two summands. The sum uses ordinary addition except that both mixed-infinity pairs yield `⊤`. -/
+theorem finite_domain_pointwiseSum_eq_inter {X : Type u} (f g : X → EReal) :
+    finite_domain (EReal.pointwiseSum f g) = finite_domain f ∩ finite_domain g := by
+  apply Set.ext
+  intro x
+  rw [Set.mem_inter_iff, mem_finite_domain_pointwiseSum_iff]
+
+/-- A point lies in the intersection of the finite domain and the continuity locus of an
+extended-real-valued function exactly when its value is the coercion of a real number and the
+function is continuous there. -/
+theorem mem_finite_domain_inter_continuousAt_iff {X : Type u} [TopologicalSpace X]
+    (f : X → EReal) (x : X) :
+    x ∈ finite_domain f ∩ {y | ContinuousAt f y} ↔
+      (∃ r : ℝ, f x = (r : EReal)) ∧ ContinuousAt f x := by
+  rw [Set.mem_inter_iff, Set.mem_setOf_eq, mem_finite_domain_iff_exists_real]
+
+/-- The finite domain is the effective domain intersected with the locus where the value is not bottom. -/
+theorem finite_domain_eq_effective_domain_inter_neBot {f : E → EReal} :
+    finite_domain f = effective_domain f ∩ {x | f x ≠ ⊥} := by
+  ext x
+  rw [Set.mem_inter_iff, Set.mem_setOf_eq, mem_finite_domain]
 
 /-- If a function never takes the value `⊥`, its finite domain equals its effective domain. -/
 theorem finite_domain_eq_effective_domain {f : E → EReal} (h_ne_bot : ∀ x, f x ≠ ⊥) :

@@ -364,4 +364,91 @@ theorem totalSourceCapacity_le_cutCapacity
     totalSourceCapacityEqCutPartition]
   linarith
 
+/-- The total capacity entering the new sink is the sum of the sink-arc capacities
+over all supported vertices. -/
+@[expose]
+def totalSinkCapacity (tail head : A → V) (lower : A → ℝ) : ℝ :=
+  Finset.sum (incidentVertexSupport tail head).attach (sinkCapacity tail head lower)
+
+/-- The auxiliary cut side consisting of the new source and all supported original nodes. -/
+@[expose]
+def fullSourceSide (tail head : A → V) : Set (Vertex V) :=
+  {Vertex.source} ∪ Set.range fun v : SupportVertex tail head ↦ Vertex.node v.1
+
+private lemma incomingCutArcs_incidentVertexSupport_eq_empty (tail head : A → V) :
+    incomingCutArcs tail head (incidentVertexSupport tail head) = ∅ := by
+  ext a
+  simp [tail_mem_incidentVertexSupport tail head a]
+
+private lemma outgoingCutArcs_incidentVertexSupport_eq_empty (tail head : A → V) :
+    outgoingCutArcs tail head (incidentVertexSupport tail head) = ∅ := by
+  ext a
+  simp [head_mem_incidentVertexSupport tail head a]
+
+/-- The total capacities of the added source and sink arcs agree for any lower-bound vector. -/
+theorem totalSourceCapacity_eq_totalSinkCapacity (tail head : A → V) (lower : A → ℝ) :
+    totalSourceCapacity tail head lower = totalSinkCapacity tail head lower := by
+  apply sub_eq_zero.mp
+  unfold totalSourceCapacity totalSinkCapacity
+  rw [← Finset.sum_sub_distrib]
+  simp only [sourceCapacity_sub_sinkCapacity]
+  rw [Finset.sum_attach _ (vertexBalance tail head lower), sum_vertexBalance_eq_cut_difference,
+    incomingCutArcs_incidentVertexSupport_eq_empty, outgoingCutArcs_incidentVertexSupport_eq_empty]
+  simp
+
+/-- The singleton consisting of the auxiliary source is a source–sink cut side. -/
+theorem isSTCutSide_sourceSingleton :
+    IsSTCutSide Vertex.source Vertex.sink ({Vertex.source} : Set (Vertex V)) := by
+  simp [IsSTCutSide]
+
+/-- The auxiliary source together with all supported original nodes forms a source–sink cut side. -/
+theorem isSTCutSide_fullSourceSide (tail head : A → V) :
+    IsSTCutSide Vertex.source Vertex.sink (fullSourceSide tail head) := by
+  simp [IsSTCutSide, fullSourceSide]
+
+/-- The capacity of the singleton source cut is the total capacity of the added source arcs. -/
+theorem cutCapacity_sourceSingleton (tail head : A → V) (lower upper : A → ℝ) :
+    cutCapacity (LowerBound.tail tail head) (LowerBound.head tail head)
+        (capacity tail head lower upper) ({Vertex.source} : Set (Vertex V)) =
+      totalSourceCapacity tail head lower := by
+  classical
+  rw [cutCapacity_eq tail head lower upper _ isSTCutSide_sourceSingleton]
+  have hcut : cutVertices tail head ({Vertex.source} : Set (Vertex V)) = ∅ := by
+    ext v
+    simp [cutVertices]
+  rw [hcut]
+  have hout : outgoingCutArcs tail head (↑(∅ : Finset V) : Set V) = ∅ := by
+    ext a
+    simp
+  rw [hout]
+  simp [sourceArcCutVertices, sinkArcCutVertices, totalSourceCapacity]
+
+/-- The cut containing the auxiliary source and all supported original nodes has capacity equal
+to the total capacity of the added sink arcs. -/
+theorem cutCapacity_fullSourceSide (tail head : A → V) (lower upper : A → ℝ) :
+    cutCapacity (LowerBound.tail tail head) (LowerBound.head tail head)
+        (capacity tail head lower upper) (fullSourceSide tail head) =
+      totalSinkCapacity tail head lower := by
+  classical
+  -- Only sink arcs leave the side containing the source and all supported nodes.
+  have hnode (v : SupportVertex tail head) : Vertex.node v.1 ∈ fullSourceSide tail head :=
+    Or.inr ⟨v, rfl⟩
+  have hcut : cutVertices tail head (fullSourceSide tail head) =
+      incidentVertexSupport tail head := by
+    ext v
+    simp only [cutVertices, Finset.mem_filter, and_iff_left_iff_imp]
+    intro hv
+    exact hnode ⟨v, hv⟩
+  rw [cutCapacity_eq tail head lower upper _ (isSTCutSide_fullSourceSide tail head), hcut,
+    outgoingCutArcs_incidentVertexSupport_eq_empty]
+  simp [sourceArcCutVertices, sinkArcCutVertices, totalSinkCapacity, hnode]
+
+/-- If each lower bound is at most its upper bound, all auxiliary capacities are nonnegative. -/
+theorem capacity_nonneg (tail head : A → V) (lower upper : A → ℝ)
+    (hle : ∀ a, lower a ≤ upper a) :
+    ∀ e : Arc tail head, 0 ≤ capacity tail head lower upper e
+  | Sum.inl a => sub_nonneg.mpr (hle a)
+  | Sum.inr (Sum.inl v) => by simp [capacity, sourceCapacity]
+  | Sum.inr (Sum.inr v) => by simp [capacity, sinkCapacity]
+
 end NetworkFlow.LowerBound

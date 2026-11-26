@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li
 -/
 module
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import ReasLib.Analysis.Calculus.Gradient.Comp
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
@@ -164,5 +166,88 @@ theorem sum_partialGradient_pairings_eq_inner_gradient_pair
           (WithLp.toLp 2 (u, v)) := by
           rw [← inner_gradient_left (f := fun w : WithLp 2 (E₂ × E₃) ↦ Φ w.ofLp)
             (x := WithLp.toLp 2 (y, z)) (y := WithLp.toLp 2 (u, v))]
+
+namespace WithLp
+
+/-- The gradient of a real-valued function lifted to the ℓ² product has the two
+frozen-coordinate slice gradients as its components at any point where the
+original function is differentiable, for any two complete real inner product spaces. -/
+theorem gradient_comp_ofLp_toLp (H : E₂ × E₃ → ℝ) (x : E₂) (y : E₃)
+    (hH : DifferentiableAt ℝ H (x, y)) :
+    gradient (H ∘ WithLp.ofLp) (WithLp.toLp 2 (x, y)) =
+      WithLp.toLp 2 (gradient (fun a ↦ H (a, y)) x, gradient (fun b ↦ H (x, b)) y) := by
+  -- All three derivatives come from the same derivative of H by the chain rule.
+  let derivative := fderiv ℝ H (x, y)
+  let forget := (WithLp.prodContinuousLinearEquiv 2 ℝ
+    E₂ E₃).toContinuousLinearMap
+  have forgetLift (point : E₂ × E₃) :
+      forget (WithLp.toLp 2 point) = point := WithLp.ofLp_toLp 2 point
+  have jointDeriv : HasFDerivAt (H ∘ WithLp.ofLp) (derivative ∘L forget)
+      (WithLp.toLp 2 (x, y)) := by
+    have hAt : HasFDerivAt H derivative (forget (WithLp.toLp 2 (x, y))) := by
+      rw [forgetLift]
+      exact hH.hasFDerivAt
+    exact hAt.comp _ forget.hasFDerivAt
+  have fstDeriv : HasFDerivAt (fun a ↦ H (a, y))
+      (derivative ∘L ContinuousLinearMap.inl ℝ _ _) x :=
+    hH.hasFDerivAt.comp x (hasFDerivAt_prodMk_left x y)
+  have sndDeriv : HasFDerivAt (fun b ↦ H (x, b))
+      (derivative ∘L ContinuousLinearMap.inr ℝ _ _) y :=
+    hH.hasFDerivAt.comp y (hasFDerivAt_prodMk_right x y)
+  let jointGradient := gradient (H ∘ WithLp.ofLp) (WithLp.toLp 2 (x, y))
+  -- Pairing with a lifted direction reads off the derivative in that direction.
+  have jointPairing (point : E₂ × E₃) :
+      inner ℝ jointGradient (WithLp.toLp 2 point) = derivative point := by
+    simp only [jointGradient, inner_gradient_left, jointDeriv.fderiv,
+      ContinuousLinearMap.comp_apply, forgetLift]
+  refine WithLp.ofLp_injective 2 ?_
+  rw [WithLp.ofLp_toLp]
+  refine Prod.ext (ext_inner_right ℝ ?_) (ext_inner_right ℝ ?_)
+  · -- Test on the first axis: the second term of the product inner product vanishes.
+    intro direction
+    calc
+      _ = inner ℝ jointGradient (WithLp.toLp 2 (direction, 0)) := by
+        simp only [jointGradient, WithLp.prod_inner_apply, inner_zero_right, add_zero]
+      _ = derivative (direction, 0) := jointPairing _
+      _ = _ := by
+        rw [inner_gradient_left, fstDeriv.fderiv, ContinuousLinearMap.comp_apply,
+          ContinuousLinearMap.inl_apply]
+  · -- Test on the second axis in the same way to recover the other slice gradient.
+    intro direction
+    calc
+      _ = inner ℝ jointGradient (WithLp.toLp 2 (0, direction)) := by
+        simp only [jointGradient, WithLp.prod_inner_apply, inner_zero_right, zero_add]
+      _ = derivative (0, direction) := jointPairing _
+      _ = _ := by
+        rw [inner_gradient_left, sndDeriv.fderiv, ContinuousLinearMap.comp_apply,
+          ContinuousLinearMap.inr_apply]
+
+/-- Both partial gradients of a `C¹` coupling are jointly continuous. -/
+theorem continuous_slice_gradients {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    {H : E × F → ℝ} (hH : ContDiff ℝ 1 H) :
+    Continuous (fun p : E × F ↦
+      gradient (fun x ↦ H (x, p.2)) p.1) ∧
+    Continuous (fun p : E × F ↦
+      gradient (fun y ↦ H (p.1, y)) p.2) := by
+  -- Identify the pair of slice gradients with the joint gradient in ℓ² coordinates.
+  let forget := WithLp.prodContinuousLinearEquiv 2 ℝ E F
+  have hLift : ContDiff ℝ 1 (H ∘ forget) :=
+    hH.comp_continuousLinearMap (g := forget.toContinuousLinearMap)
+  have hGrad : Continuous (gradient (H ∘ forget)) :=
+    (InnerProductSpace.toDual ℝ _).symm.continuous.comp (hLift.continuous_fderiv one_ne_zero)
+  have hPair : Continuous (fun p : E × F ↦
+      (gradient (fun x ↦ H (x, p.2)) p.1, gradient (fun y ↦ H (p.1, y)) p.2)) := by
+    have hEq : forget ∘ gradient (H ∘ forget) ∘ WithLp.toLp 2 = fun p ↦
+        (gradient (fun x ↦ H (x, p.2)) p.1, gradient (fun y ↦ H (p.1, y)) p.2) := by
+      funext p
+      have hGradPair := WithLp.gradient_comp_ofLp_toLp H p.1 p.2 (hH.differentiable one_ne_zero p)
+      exact (congrArg (WithLp.ofLp) hGradPair).trans (WithLp.ofLp_toLp _ _)
+    rw [← hEq]
+    exact forget.continuous.comp (hGrad.comp (WithLp.prod_continuous_toLp 2 _ _))
+  exact ⟨hPair.fst, hPair.snd⟩
+
+end WithLp
 
 end

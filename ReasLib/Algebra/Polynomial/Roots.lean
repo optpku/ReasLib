@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 public section
@@ -109,5 +110,26 @@ theorem rootMultiplicity_sub_C_eval_eq_one_iff
       (Polynomial.one_lt_rootMultiplicity_iff_isRoot hr).trans (and_iff_right hroot)
     rw [← hlt]
     omega
+
+/--
+If `P` is irreducible and `Q` has smaller degree, then the nonzero derivative of `Q`
+does not vanish at any root of `P` in the algebraic closure.
+-/
+theorem not_isRoot_map_derivative_of_irreducible_of_natDegree_lt
+    (P Q : Polynomial 𝕜) (hP : Irreducible P) (hdeg : Q.natDegree < P.natDegree)
+    (hQ' : Q.derivative ≠ 0) :
+    ∀ α : AlgebraicClosure 𝕜,
+      (P.map (algebraMap 𝕜 (AlgebraicClosure 𝕜))).IsRoot α →
+        ¬ ((Q.derivative.map (algebraMap 𝕜 (AlgebraicClosure 𝕜))).IsRoot α) := by
+  intro α hPα hQα
+  have hcop : IsCoprime P Q.derivative := by
+    by_contra h
+    have hdvd := hP.dvd_iff_not_isCoprime.mpr h
+    have hle := natDegree_le_of_dvd hdvd hQ'
+    have hderiv : Q.derivative.natDegree ≤ Q.natDegree :=
+      (natDegree_derivative_le Q).trans (Nat.sub_le _ _)
+    exact (not_lt_of_ge (hle.trans hderiv)) hdeg
+  rw [IsRoot, eval_map_algebraMap] at hPα hQα
+  exact (aeval_ne_zero_of_isCoprime hcop α).elim (fun h => h hPα) (fun h => h hQα)
 
 end Polynomial

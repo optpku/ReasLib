@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.Calculus.QuadraticScaling
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -80,6 +81,25 @@ theorem hessianDerivMatrix_toEuclideanLin {n : ℕ} (f : EuclideanSpace ℝ (Fin
     (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (fderiv ℝ (_root_.hessian f) x u).toLinearMap
 
 end ConvexAnalysis
+
+namespace BFGS.Scale
+
+/-- The derivative of the scaled objective's gradient corresponds to the original
+Hessian linear map at the inverse-scaled point. -/
+theorem hessian_objective {n : ℕ} {c : ℝ} (hc : c ≠ 0)
+    {F : EuclideanSpace ℝ (Fin n) → ℝ} (hF : ContDiff ℝ 2 F)
+    (z : EuclideanSpace ℝ (Fin n)) :
+    (Matrix.toEuclideanCLM :
+        Matrix (Fin n) (Fin n) ℝ ≃⋆ₐ[ℝ]
+          (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))).symm
+        (fderiv ℝ (gradient (objective c F)) z) =
+      (Matrix.toEuclideanCLM :
+        Matrix (Fin n) (Fin n) ℝ ≃⋆ₐ[ℝ]
+          (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))).symm
+        (fderiv ℝ (gradient F) (c⁻¹ • z)) := by
+  rw [fderiv_gradient_objective hc hF z]
+
+end BFGS.Scale
 
 open scoped Gradient MatrixOrder
 

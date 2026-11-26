@@ -1,6 +1,8 @@
 module
 
+public import ReasLib.Optimization.Algorithms.Feasibility.FiniteIntersectionProjection
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
+public import ReasLib.Optimization.Constraints.PolyhedralHalfspace
 public import ReasLib.Optimization.Proximal.Indicator
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Applications.Denoising
@@ -141,7 +143,7 @@ theorem polyhedral_projection_dpg_dual_iterates_succ
 
 -- Proof sketch: unfold `polyhedral_projection_dpg_primal_iterates`; by definition `x^k` is the
 -- shared primal-point owner evaluated at the current dual iterate `y^k`.
-/-- The primal iterates satisfy the textbook identity `x^k = Aᵀ y^k + d`. -/
+/-- The primal iterates satisfy `x^k = Aᵀ y^k + d`. -/
 theorem polyhedral_projection_dpg_primal_iterates_eq
     (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
     (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
@@ -201,7 +203,7 @@ theorem polyhedral_projection_primal_point_sub_data
   ext i
   simp [polyhedral_projection_primal_point]
 
-/-- The the affine-minus-quadratic step-(a) objective is a constant minus
+/-- The affine-minus-quadratic objective is a constant minus
 the squared distance to the explicit primal point `Aᵀ y + d`. -/
 theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq_real
     (A : Matrix (Fin p) (Fin n) ℝ)
@@ -245,7 +247,7 @@ theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq_real
   -- Route correction: close the completed square from the two explicit normal-form bridges above.
   nlinarith [hsplit, hquad, hconst]
 
-/-- The the affine-minus-quadratic step-(a) objective is a constant minus
+/-- The affine-minus-quadratic objective is a constant minus
 the squared distance to the explicit primal point `Aᵀ y + d`. -/
 theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq
     (A : Matrix (Fin p) (Fin n) ℝ)
@@ -270,7 +272,7 @@ theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq
       (A := A) (d := d) y x')
 
 /-- The explicit primal point `Aᵀ y + d` globally maximizes
-the step-(a) affine-minus-quadratic objective. -/
+the affine-minus-quadratic objective. -/
 private theorem polyhedral_projection_primal_point_isMaxOn
     (A : Matrix (Fin p) (Fin n) ℝ)
     (d : EuclideanSpace ℝ (Fin n)) (y : EuclideanSpace ℝ (Fin p)) :
@@ -317,7 +319,7 @@ private theorem polyhedral_projection_primal_point_isMaxOn
   rw [hxObjective, hcenterObjective]
   exact EReal.coe_le_coe_iff.mpr (by nlinarith)
 
-/-- The explicit primal point `Aᵀ y + d` is the step-(a) argmax point for the quadratic projection
+/-- The explicit primal point `Aᵀ y + d` belongs to the argmax set for the quadratic projection
 objective. -/
 theorem polyhedral_projection_primal_point_mem_argmax
     (A : Matrix (Fin p) (Fin n) ℝ) (d : EuclideanSpace ℝ (Fin n)) (y : EuclideanSpace ℝ (Fin p)) :
@@ -454,7 +456,7 @@ theorem polyhedral_projection_dual_update_mem_y_step
 -- Proof sketch: combine `polyhedral_projection_dpg_dual_iterates_succ` with
 -- the explicit dual-update definition, then rewrite the primal point through
 -- `polyhedral_projection_dpg_primal_iterates_eq`.
-/-- The dual iterates satisfy the textbook general step
+/-- The dual iterates satisfy the upper-box projection update
 `y^(k+1) = y^k - (1 / L) A x^k + (1 / L) upperBoxClamp (A x^k - L y^k) b`. -/
 theorem polyhedral_projection_dpg_dual_iterates_update
     (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
@@ -524,6 +526,338 @@ theorem polyhedral_projection_dpg_is_dual_proximal_gradient_primal_trajectory
     exact polyhedral_projection_dpg_primal_iterates_mem_argmax A b d L y0 k
   · intro k
     exact polyhedral_projection_dpg_dual_iterates_mem_y_step A b d L y0 k
+
+end
+
+end
+
+section
+
+open scoped BigOperators
+
+variable {n p : ℕ}
+
+/-- The second-version fast dual proximal-gradient sequence for the row halfspaces
+`C_i = {x | ⟪a_i, x⟫ ≤ b_i}` of `A x ≤ b`, with each row halfspace nonempty and
+initialization `w⁰ = y⁰ = y0 ∈ (ℝ^n)^p`. The constant stepsize `L` is positive and
+at least the squared operator norm of block duplication. This gives `p ≤ L` when
+`EuclideanSpace ℝ (Fin n)` is nontrivial. -/
+def polyhedral_projection_second_fdpg_y
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    ℕ → Fin p → EuclideanSpace ℝ (Fin n) :=
+  finite_intersection_fdpg_y
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0
+
+/-- The second-FDPG extrapolated block sequence `w^k`. -/
+def polyhedral_projection_second_fdpg_w
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    ℕ → Fin p → EuclideanSpace ℝ (Fin n) :=
+  finite_intersection_fdpg_w
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0
+
+/-- The auxiliary primal sequence `u^k = ∑ i, w_i^k + d` derived from the second FDPG iterates. -/
+def polyhedral_projection_second_fdpg_u
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    ℕ → EuclideanSpace ℝ (Fin n) :=
+  finite_intersection_fdpg_u
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0
+
+section
+
+variable (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+variable (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+variable (d : EuclideanSpace ℝ (Fin n))
+variable (L : DualBasedProximalGradientDualStepsizeParameter
+  (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+variable (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+
+private theorem polyhedral_projection_second_fdpg_cancel
+    (u w : EuclideanSpace ℝ (Fin n)) (hL0 : (L : ℝ) ≠ 0) :
+    w - (1 / L : ℝ) • u + (1 / L : ℝ) • (u - (L : ℝ) • w) = 0 := by
+  have hL : (1 / (L : ℝ)) * (L : ℝ) = 1 := by
+    field_simp [hL0]
+  calc
+    w - (1 / L : ℝ) • u + (1 / L : ℝ) • (u - (L : ℝ) • w) =
+        w - (1 / L : ℝ) • u +
+          ((1 / L : ℝ) • u - (((1 / (L : ℝ)) * (L : ℝ)) • w)) := by
+            rw [smul_sub, smul_smul]
+    _ = w - (1 / L : ℝ) • u + ((1 / L : ℝ) • u - w) := by
+      rw [hL]
+      simp
+    _ = 0 := by
+      abel_nf
+
+/-- The second-FDPG dual sequence starts from the prescribed initialization `y⁰ = y0`. -/
+@[simp] theorem polyhedral_projection_second_fdpg_y_zero
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 0 = y0 :=
+  finite_intersection_fdpg_y_zero
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0
+
+/-- The second-FDPG extrapolated sequence starts from `w⁰ = y⁰ = y0`. -/
+@[simp] theorem polyhedral_projection_second_fdpg_w_zero
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 0 = y0 :=
+  finite_intersection_fdpg_w_zero
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0
+
+/-- At each iteration `k`, the auxiliary point is the sum of the extrapolated blocks
+plus the offset, `u^k = ∑ i, w_i^k + d`. -/
+theorem polyhedral_projection_second_fdpg_u_eq
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+    (k : ℕ) :
+    polyhedral_projection_second_fdpg_u A b hC_nonempty d L y0 k =
+      (∑ i : Fin p, polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 k i) + d :=
+  finite_intersection_fdpg_u_eq
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0 k
+
+/-- Each successor dual block vector is the finite-intersection projection update on the row
+halfspaces, evaluated at the primal point `u^k` and the extrapolated vector `w^k`. -/
+theorem polyhedral_projection_second_fdpg_y_succ
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+    (k : ℕ) :
+    polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 1) =
+      finite_intersection_projection_dual_update
+        (polyhedral_projection_halfspace A b)
+        hC_nonempty
+        (polyhedral_projection_halfspace_isClosed A b)
+        (polyhedral_projection_halfspace_convex A b)
+        L
+        (polyhedral_projection_second_fdpg_u A b hC_nonempty d L y0 k)
+        (polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 k) :=
+  finite_intersection_fdpg_y_succ
+    (polyhedral_projection_halfspace A b)
+    hC_nonempty
+    (polyhedral_projection_halfspace_isClosed A b)
+    (polyhedral_projection_halfspace_convex A b)
+    L d y0 k
+
+/-- For a nonzero row normal `a_i`, the successor block is a negative multiple of `a_i`.
+The coefficient is the positive part of the row violation at `u^k - L • w_i^k` divided
+by `L * ‖a_i‖²`. -/
+theorem polyhedral_projection_second_fdpg_y_succ_apply
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+    (k : ℕ) (i : Fin p) (ha : polyhedral_projection_halfspace_normal A i ≠ 0) :
+    polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 1) i =
+      -((max
+            (inner ℝ
+              (polyhedral_projection_halfspace_normal A i)
+              (polyhedral_projection_second_fdpg_u A b hC_nonempty d L y0 k -
+                (L : ℝ) • polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 k i) -
+              b i)
+            0) /
+          ((L : ℝ) * ‖polyhedral_projection_halfspace_normal A i‖ ^ (2 : ℕ))) •
+        polyhedral_projection_halfspace_normal A i := by
+  set u := polyhedral_projection_second_fdpg_u A b hC_nonempty d L y0 k
+  set w := polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 k i
+  set a := polyhedral_projection_halfspace_normal A i
+  set t : ℝ := inner ℝ a (u - (L : ℝ) • w) - b i
+  have ha0 : a ≠ 0 := by
+    simpa [a] using ha
+  have hproj :
+      projectionPoint (polyhedral_projection_halfspace A b i) (hC_nonempty i)
+        (polyhedral_projection_halfspace_isClosed A b i)
+        (polyhedral_projection_halfspace_convex A b i) (u - (L : ℝ) • w) =
+        (u - (L : ℝ) • w) - ((t⁺ / ‖a‖ ^ (2 : ℕ)) • a) := by
+    have hCi_eq :
+        polyhedral_projection_halfspace_nonempty_of_normal_ne_zero A b i ha0 =
+          hC_nonempty i := by
+      apply Subsingleton.elim
+    cases hCi_eq
+    simpa [a, t, u, w] using
+      polyhedral_projection_halfspace_projectionPoint_eq
+        A b i (u - (L : ℝ) • w) ha0
+  have hL0 : (L : ℝ) ≠ 0 := by
+    exact (PosReal.coe_pos (L : PosReal)).ne'
+  have hnorm : ‖a‖ ^ (2 : ℕ) ≠ 0 := by
+    exact pow_ne_zero _ (norm_ne_zero_iff.mpr ha0)
+  have hcancel :
+      w - (1 / L : ℝ) • u + (1 / L : ℝ) • (u - (L : ℝ) • w) =
+        (0 : EuclideanSpace ℝ (Fin n)) := by
+    simpa using polyhedral_projection_second_fdpg_cancel L u w hL0
+  have hscalar :
+      (1 / (L : ℝ)) * (t⁺ / ‖a‖ ^ (2 : ℕ)) =
+        t⁺ / ((L : ℝ) * ‖a‖ ^ (2 : ℕ)) := by
+    field_simp [hL0, hnorm]
+  rw [polyhedral_projection_second_fdpg_y_succ, finite_intersection_projection_dual_update_apply]
+  have hmain :
+      w - (1 / L : ℝ) • u +
+        (1 / L : ℝ) •
+          projectionPoint (polyhedral_projection_halfspace A b i) (hC_nonempty i)
+            (polyhedral_projection_halfspace_isClosed A b i)
+            (polyhedral_projection_halfspace_convex A b i) (u - (L : ℝ) • w) =
+        -((max t 0 / ((L : ℝ) * ‖a‖ ^ (2 : ℕ))) • a) := by
+    rw [hproj]
+    calc
+      w - (1 / L : ℝ) • u +
+          (1 / L : ℝ) • ((u - (L : ℝ) • w) - ((t⁺ / ‖a‖ ^ (2 : ℕ)) • a)) =
+        (w - (1 / L : ℝ) • u + (1 / L : ℝ) • (u - (L : ℝ) • w)) -
+          (1 / L : ℝ) • ((t⁺ / ‖a‖ ^ (2 : ℕ)) • a) := by
+            simp [sub_eq_add_neg, add_assoc, add_left_comm]
+      _ = -((1 / L : ℝ) • ((t⁺ / ‖a‖ ^ (2 : ℕ)) • a)) := by
+        rw [hcancel, zero_sub]
+      _ = -(((1 / (L : ℝ)) * (t⁺ / ‖a‖ ^ (2 : ℕ))) • a) := by
+        simp [smul_smul]
+      _ = -((t⁺ / ((L : ℝ) * ‖a‖ ^ (2 : ℕ))) • a) := by
+        rw [hscalar]
+      _ = -((max t 0 / ((L : ℝ) * ‖a‖ ^ (2 : ℕ))) • a) := by
+        rfl
+  simpa [u, w, a, t] using hmain
+
+/-- If the `i`th row normal vanishes, then the corresponding halfspace is all of `ℝ^n`, so the
+successor block collapses to `0`. -/
+theorem polyhedral_projection_second_fdpg_y_succ_apply_of_zero
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+    (k : ℕ) (i : Fin p) (ha : polyhedral_projection_halfspace_normal A i = 0) :
+    polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 1) i = 0 := by
+  set u := polyhedral_projection_second_fdpg_u A b hC_nonempty d L y0 k
+  set w := polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 k i
+  have hbi : 0 ≤ b i := by
+    rcases hC_nonempty i with ⟨z, hz⟩
+    rw [polyhedral_projection_halfspace, mem_halfSpace_iff] at hz
+    simpa [ha] using hz
+  have hx_mem : u - (L : ℝ) • w ∈ polyhedral_projection_halfspace A b i := by
+    rw [polyhedral_projection_halfspace, mem_halfSpace_iff]
+    simpa [ha] using hbi
+  have hproj :
+      projectionPoint (polyhedral_projection_halfspace A b i) (hC_nonempty i)
+        (polyhedral_projection_halfspace_isClosed A b i)
+        (polyhedral_projection_halfspace_convex A b i) (u - (L : ℝ) • w) =
+        u - (L : ℝ) • w := by
+    exact
+      projectionPoint_eq_self_of_mem
+        (polyhedral_projection_halfspace A b i)
+        (hC_nonempty i)
+        (polyhedral_projection_halfspace_isClosed A b i)
+        (polyhedral_projection_halfspace_convex A b i)
+        hx_mem
+  have hL0 : (L : ℝ) ≠ 0 := by
+    exact (PosReal.coe_pos (L : PosReal)).ne'
+  have hcancel :
+      w - (1 / L : ℝ) • u + (1 / L : ℝ) • (u - (L : ℝ) • w) =
+        (0 : EuclideanSpace ℝ (Fin n)) := by
+    simpa using polyhedral_projection_second_fdpg_cancel L u w hL0
+  rw [polyhedral_projection_second_fdpg_y_succ, finite_intersection_projection_dual_update_apply]
+  have hmain :
+      w - (1 / L : ℝ) • u +
+        (1 / L : ℝ) •
+          projectionPoint (polyhedral_projection_halfspace A b i) (hC_nonempty i)
+            (polyhedral_projection_halfspace_isClosed A b i)
+            (polyhedral_projection_halfspace_convex A b i) (u - (L : ℝ) • w) =
+        0 := by
+    rw [hproj]
+    exact hcancel
+  simpa [u, w] using hmain
+
+/-- The first extrapolated iterate satisfies `w¹ = y¹`. -/
+theorem polyhedral_projection_second_fdpg_w_one
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n)) :
+    polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 1 =
+      polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 1 := by
+  simpa [polyhedral_projection_second_fdpg_w, polyhedral_projection_second_fdpg_y] using
+    finite_intersection_fdpg_w_one
+      (polyhedral_projection_halfspace A b)
+      hC_nonempty
+      (polyhedral_projection_halfspace_isClosed A b)
+      (polyhedral_projection_halfspace_convex A b)
+      L d y0
+
+/-- For every `k`, the later extrapolated iterates satisfy the FISTA extrapolation recurrence
+`w^(k+2) = y^(k+2) + (((t_(k+1) - 1) / t_(k+2)) • (y^(k+2) - y^(k+1)))`. -/
+theorem polyhedral_projection_second_fdpg_w_succ_succ
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    (hC_nonempty : ∀ i, (polyhedral_projection_halfspace A b i).Nonempty)
+    (d : EuclideanSpace ℝ (Fin n))
+    (L : DualBasedProximalGradientDualStepsizeParameter
+      (dual_block_duplication (EuclideanSpace ℝ (Fin n)) p) 1)
+    (y0 : Fin p → EuclideanSpace ℝ (Fin n))
+    (k : ℕ) :
+    polyhedral_projection_second_fdpg_w A b hC_nonempty d L y0 (k + 2) =
+      polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 2) +
+        ((fista_momentum_sequence (k + 1) - 1) / fista_momentum_sequence (k + 2)) •
+          (polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 2) -
+            polyhedral_projection_second_fdpg_y A b hC_nonempty d L y0 (k + 1)) := by
+  simpa [polyhedral_projection_second_fdpg_w, polyhedral_projection_second_fdpg_y] using
+    finite_intersection_fdpg_w_succ_succ
+      (polyhedral_projection_halfspace A b)
+      hC_nonempty
+      (polyhedral_projection_halfspace_isClosed A b)
+      (polyhedral_projection_halfspace_convex A b)
+      L d y0 k
 
 end
 

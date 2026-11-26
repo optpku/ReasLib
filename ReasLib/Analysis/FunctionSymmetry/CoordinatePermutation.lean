@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.PNat.Defs
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.SetTheory.Cardinal.NatCard
 
@@ -18,6 +19,13 @@ theorem permutePrefix_eval_fin {E : Type u} {n : ℕ} (ρ : Equiv.Perm (Fin n)) 
     (i : Fin n) : permutePrefix n ρ x i = x (ρ i) := by
   exact congrArg x
     (Equiv.Perm.extendDomain_apply_image (e := ρ) (f := Fin.equivSubtype) i)
+
+/-- Restricting a permuted sequence to its first `n` coordinates, for positive `n`, gives the
+restriction of the original sequence composed with the finite permutation. -/
+theorem permutePrefix_restrict {E : Type u} {n : ℕ+} (ρ : Equiv.Perm (Fin n)) (x : ℕ → E) :
+    (fun i : Fin n ↦ permutePrefix (n : ℕ) ρ x i) = (fun i : Fin n ↦ x i) ∘ ρ := by
+  funext i
+  exact permutePrefix_eval_fin ρ x i
 
 /-- At an index `j` with `n ≤ j`, permuting the first `n` coordinates leaves the value fixed. -/
 theorem permutePrefix_eval_tail {E : Type u} {n : ℕ} (ρ : Equiv.Perm (Fin n)) (x : ℕ → E)

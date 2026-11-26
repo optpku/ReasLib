@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Real.Basic
+public import ReasLib.Analysis.Convex.EffectiveDomain
+public import ReasLib.Data.EReal.Function
+import ReasLib.Analysis.Convex.Function
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Abel
@@ -476,3 +480,103 @@ public theorem comp_of_monotoneOn_image
   simpa [g, Function.comp_apply, smul_eq_mul, hba] using hseg
 
 end ConvexOn
+
+namespace ERealFunction
+
+universe u
+
+variable {H : Type u}
+
+/-- The composition with the top extension is finite exactly when the inner value is finite and
+its real value lies in the effective domain of the outer function. -/
+private theorem mem_effective_domain_comp_extendTop_iff
+    (f : H → Set.Ioi (⊥ : EReal)) (φ : ℝ → Set.Ioi (⊥ : EReal)) (x : H) :
+    x ∈ effective_domain (fun z : H ↦ extendTop φ (f z)) ↔
+      x ∈ effectiveDomain f ∧ (f x : EReal).toReal ∈ effectiveDomain φ := by
+  constructor
+  · intro hx
+    have hcomp : extendTop φ (f x) < ⊤ := mem_effective_domain.mp hx
+    -- Finiteness of the composition rules out the top branch of the inner function.
+    have hfx : (f x : EReal) < ⊤ := by
+      apply lt_top_iff_ne_top.mpr
+      intro htop
+      have hfx_top : f x = ⟨(⊤ : EReal), Set.mem_Ioi.mpr bot_lt_top⟩ := Subtype.ext htop
+      rw [hfx_top, extendTop_apply_top] at hcomp
+      exact lt_irrefl _ hcomp
+    rw [extendTop_apply_of_lt_top φ hfx] at hcomp
+    exact ⟨mem_effectiveDomain_iff.mpr hfx, mem_effectiveDomain_iff.mpr hcomp⟩
+  · rintro ⟨hfx, hφx⟩
+    apply mem_effective_domain.mpr
+    rw [extendTop_apply_of_lt_top φ (mem_effectiveDomain_iff.mp hfx)]
+    exact mem_effectiveDomain_iff.mp hφx
+
+/-- Let `f : H → ]-∞,+∞]` and `φ : ℝ → ]-∞,+∞]` have convex real-height epigraphs.
+If the convex hull of the real values attained by `f` lies in the effective domain of `φ`
+and `φ` is nondecreasing on that hull, the composition with the extension of `φ` that sends
+`+∞` to `+∞` also has a convex real-height epigraph. -/
+public theorem convex_realEpigraph_comp_extendTop [AddCommGroup H] [Module ℝ H]
+    (f : H → Set.Ioi (⊥ : EReal)) (φ : ℝ → Set.Ioi (⊥ : EReal))
+    (hf : Convex ℝ (realEpigraph fun x : H ↦ (f x : EReal)))
+    (hφ : Convex ℝ (realEpigraph fun t : ℝ ↦ (φ t : EReal)))
+    (hdom : convexHull ℝ (realRange f) ⊆ effectiveDomain φ)
+    (hmono : MonotoneOn (fun t ↦ (φ t : EReal)) (convexHull ℝ (realRange f))) :
+    Convex ℝ (realEpigraph fun x : H ↦ extendTop φ (f x)) := by
+  refine (convex_epigraph_iff_jensen_on_dom _).2 ?_
+  intro x y hx hy α hα hα_lt_one
+  have hx_fdom := ((mem_effective_domain_comp_extendTop_iff f φ x).1 hx).1
+  have hy_fdom := ((mem_effective_domain_comp_extendTop_iff f φ y).1 hy).1
+  have hx_finite := mem_effectiveDomain_iff.mp hx_fdom
+  have hy_finite := mem_effectiveDomain_iff.mp hy_fdom
+  let tx : ℝ := (f x : EReal).toReal
+  let ty : ℝ := (f y : EReal).toReal
+  let z : H := α • x + (1 - α) • y
+  let tz : ℝ := (f z : EReal).toReal
+  let s : ℝ := α * tx + (1 - α) * ty
+  have htx : (tx : EReal) = (f x : EReal) :=
+    EReal.coe_toReal (ne_of_lt hx_finite) (ne_of_gt (f x).property)
+  have hty : (ty : EReal) = (f y : EReal) :=
+    EReal.coe_toReal (ne_of_lt hy_finite) (ne_of_gt (f y).property)
+  have hgx : extendTop φ (f x) = φ tx := extendTop_apply_of_lt_top φ hx_finite
+  have hgy : extendTop φ (f y) = φ ty := extendTop_apply_of_lt_top φ hy_finite
+  have hx_dom : x ∈ effective_domain (fun w : H ↦ (f w : EReal)) := hx_fdom
+  have hy_dom : y ∈ effective_domain (fun w : H ↦ (f w : EReal)) := hy_fdom
+  -- Jensen's inequality for `f` gives a real upper bound on its segment value.
+  have hf_combo : (f z : EReal) ≤ (s : EReal) := by
+    calc
+      (f z : EReal) ≤ (α : EReal) * (f x : EReal) +
+          (((1 - α : ℝ) : EReal) * (f y : EReal)) :=
+        (convex_epigraph_iff_jensen_on_dom _).1 hf hx_dom hy_dom hα hα_lt_one
+      _ = (s : EReal) := by
+        rw [← htx, ← hty, ← EReal.coe_mul, ← EReal.coe_mul, ← EReal.coe_add]
+  have hz_finite : (f z : EReal) < ⊤ := lt_of_le_of_lt hf_combo (EReal.coe_lt_top s)
+  have hgz : extendTop φ (f z) = φ tz := extendTop_apply_of_lt_top φ hz_finite
+  have htx_hull : tx ∈ convexHull ℝ (realRange f) :=
+    subset_convexHull ℝ (realRange f) ((mem_realRange_iff f tx).2 ⟨x, htx.symm⟩)
+  have hty_hull : ty ∈ convexHull ℝ (realRange f) :=
+    subset_convexHull ℝ (realRange f) ((mem_realRange_iff f ty).2 ⟨y, hty.symm⟩)
+  have htz_hull : tz ∈ convexHull ℝ (realRange f) :=
+    subset_convexHull ℝ (realRange f) ((mem_realRange_iff f tz).2
+      ⟨z, (EReal.coe_toReal (ne_of_lt hz_finite) (ne_of_gt (f z).property)).symm⟩)
+  have hs_hull : s ∈ convexHull ℝ (realRange f) := by
+    simpa only [s, smul_eq_mul] using
+      (convex_convexHull ℝ (realRange f)) htx_hull hty_hull hα.le
+        (sub_nonneg.mpr hα_lt_one.le) (by linarith : α + (1 - α) = 1)
+  have htz_le_s : tz ≤ s := by
+    simpa only [EReal.toReal_coe] using
+      EReal.toReal_le_toReal hf_combo (ne_of_gt (f z).property) (EReal.coe_ne_top s)
+  have hxφ_dom : tx ∈ effective_domain (fun t : ℝ ↦ (φ t : EReal)) := hdom htx_hull
+  have hyφ_dom : ty ∈ effective_domain (fun t : ℝ ↦ (φ t : EReal)) := hdom hty_hull
+  have hφJ : (φ s : EReal) ≤ (α : EReal) * (φ tx : EReal) +
+      (((1 - α : ℝ) : EReal) * (φ ty : EReal)) := by
+    simpa only [s, smul_eq_mul] using
+      (convex_epigraph_iff_jensen_on_dom _).1 hφ hxφ_dom hyφ_dom hα hα_lt_one
+  -- Monotonicity on the hull transfers the inner bound before applying outer Jensen.
+  calc
+    extendTop φ (f z) = φ tz := hgz
+    _ ≤ (φ s : EReal) := hmono htz_hull hs_hull htz_le_s
+    _ ≤ (α : EReal) * (φ tx : EReal) + (((1 - α : ℝ) : EReal) * (φ ty : EReal)) := hφJ
+    _ = (α : EReal) * extendTop φ (f x) +
+        (((1 - α : ℝ) : EReal) * extendTop φ (f y)) := by
+      rw [hgx, hgy]
+
+end ERealFunction

@@ -1,0 +1,231 @@
+module
+
+public import ReasLib.Analysis.Convex.MatrixPolyhedron
+public import ReasLib.Analysis.Convex.FinitelyGeneratedCone.Closed
+public import ReasLib.Analysis.Convex.RecessionCone.BoundedSum
+import ReasLib.LinearAlgebra.Matrix.MulVecOrder
+import ReasLib.Optimization.LinearProgramming.StrictFeasibility
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+
+public section
+
+open scoped Matrix Pointwise
+
+/-- Any direction with nonpositive homogeneous image under `A` is a recession direction
+of the primal feasible region of `A *ᵥ x ≤ b`. -/
+lemma mem_recessionCone_primal_feasible_region_of_mulVec_nonpos
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    {r : Fin n → ℝ}
+    (hr : A *ᵥ r ≤ 0) :
+    r ∈ recessionCone ℝ (primal_feasible_region A b) := by
+  rw [mem_recessionCone_iff]
+  intro x hx a ha
+  change A *ᵥ (x + a • r) ≤ b
+  intro i
+  have hx_le : (A *ᵥ x) i ≤ b i := hx i
+  have hr_le : (A *ᵥ r) i ≤ 0 := hr i
+  have hmul : a * (A *ᵥ r) i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha hr_le
+  have hsum : (A *ᵥ x) i + a * (A *ᵥ r) i ≤ b i := by
+    linarith
+  simpa [Matrix.mulVec_add, Matrix.mulVec_smul] using hsum
+
+/-- The recession cone of a nonempty real matrix inequality region `A *ᵥ x ≤ b`
+consists of the directions `r` satisfying `A *ᵥ r ≤ 0`. -/
+theorem polyhedron_recessionCone_eq_homogeneous_solution_set
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b)) :
+    recessionCone ℝ (primal_feasible_region A b) = {r : Fin n → ℝ | A *ᵥ r ≤ 0} := by
+  ext r
+  constructor
+  · intro hr
+    rw [mem_recessionCone_iff] at hr
+    rcases h_nonempty with ⟨x₀, hx₀⟩
+    -- First control each row by testing the recession property at a fixed feasible base point.
+    change A *ᵥ r ≤ 0
+    intro i
+    by_contra h_not_le
+    have hpos : 0 < (A *ᵥ r) i := lt_of_not_ge h_not_le
+    let a : ℝ := (b i - (A *ᵥ x₀) i + 1) / (A *ᵥ r) i
+    have hx₀_le : (A *ᵥ x₀) i ≤ b i := hx₀ i
+    have ha_nonneg : 0 ≤ a := by
+      dsimp [a]
+      refine div_nonneg ?_ hpos.le
+      linarith
+    have hxa : x₀ + a • r ∈ primal_feasible_region A b := hr hx₀ a ha_nonneg
+    have hrow : (A *ᵥ x₀) i + a * (A *ᵥ r) i ≤ b i := by
+      simpa [primal_feasible_region, Matrix.mulVec_add, Matrix.mulVec_smul] using hxa i
+    have ha_mul : a * (A *ᵥ r) i = b i - (A *ᵥ x₀) i + 1 := by
+      dsimp [a]
+      field_simp [hpos.ne']
+    linarith
+  · exact mem_recessionCone_primal_feasible_region_of_mulVec_nonpos A b
+
+/-- If a nonempty real matrix inequality region is the sum of a finite vertex
+convex hull and a finite ray cone, its recession cone is that ray cone. -/
+theorem polyhedron_recessionCone_eq_finitely_generated_cone
+    {m n p q : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ)
+    (vertices : Fin p → Fin n → ℝ) (rays : Fin q → Fin n → ℝ)
+    (h_nonempty : (primal_feasible_region A b).Nonempty)
+    (h_repr : primal_feasible_region A b = convexHull ℝ (Set.range vertices) +
+      (PointedCone.hull ℝ (Set.range rays) : Set (Fin n → ℝ))) :
+    recessionCone ℝ (primal_feasible_region A b) =
+      (PointedCone.hull ℝ (Set.range rays) : Set (Fin n → ℝ)) := by
+  rw [h_repr]
+  apply recessionCone_add_eq_of_isBounded_of_isClosed
+  · exact isBounded_convexHull.mpr (Set.finite_range vertices).isBounded
+  · obtain ⟨x, hx⟩ := h_nonempty
+    rw [h_repr] at hx
+    obtain ⟨y, hy, _, _, _⟩ := Set.mem_add.mp hx
+    exact ⟨y, hy⟩
+  · rw [Matrix.coe_columnCone_eq_hull_range rays]
+    exact Matrix.isClosed_columnCone rays
+
+/-- Row indices whose matrix evaluation is zero on every recession direction of the
+primal feasible region. An implicit equality constrains feasible points, while membership
+in this set concerns recession directions. -/
+@[expose] def recessionFixedRows
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ) : Set (Fin m) :=
+  {i : Fin m |
+    ∀ r : Fin n → ℝ, r ∈ recessionCone ℝ (primal_feasible_region A b) → (A *ᵥ r) i = 0}
+
+/-- A row is recession-fixed exactly when its evaluation vanishes on every recession
+direction of the primal feasible region. -/
+theorem mem_recessionFixedRows_iff
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    {i : Fin m} :
+    i ∈ recessionFixedRows A b ↔
+      ∀ r : Fin n → ℝ, r ∈ recessionCone ℝ (primal_feasible_region A b) → (A *ᵥ r) i = 0 := by
+  rfl
+
+private lemma row_eq_zero_of_mem_recessionFixedRows
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    {i : Fin m}
+    (hi : i ∈ recessionFixedRows A b)
+    {r : Fin n → ℝ}
+    (hr : r ∈ recessionCone ℝ (primal_feasible_region A b)) :
+    (A *ᵥ r) i = 0 := by
+  exact (mem_recessionFixedRows_iff A b).1 hi r hr
+
+private lemma exists_strict_drop_direction_of_not_mem_recessionFixedRows
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b))
+    {i : Fin m}
+    (hi : i ∉ recessionFixedRows A b) :
+    ∃ r : Fin n → ℝ,
+      r ∈ recessionCone ℝ (primal_feasible_region A b) ∧
+      (A *ᵥ r) i < 0 := by
+  have hi' :
+      ¬ ∀ r : Fin n → ℝ, r ∈ recessionCone ℝ (primal_feasible_region A b) → (A *ᵥ r) i = 0 := by
+    exact fun h ↦ hi ((mem_recessionFixedRows_iff A b).2 h)
+  obtain ⟨r, hr, hr_ne⟩ :
+      ∃ r ∈ recessionCone ℝ (primal_feasible_region A b), (A *ᵥ r) i ≠ 0 := by
+    by_contra h
+    apply hi'
+    intro r hr
+    by_contra hne
+    exact h ⟨r, hr, hne⟩
+  have hr_nonpos : A *ᵥ r ≤ 0 := by
+    rw [polyhedron_recessionCone_eq_homogeneous_solution_set A b h_nonempty] at hr
+    exact hr
+  exact ⟨r, hr, lt_of_le_of_ne (hr_nonpos i) hr_ne⟩
+
+private lemma exists_common_drop_direction
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b)) :
+    ∃ d : Fin n → ℝ,
+      (∀ j : Fin m, (A *ᵥ d) j ≤ 0) ∧
+      (∀ j : Fin m, j ∈ recessionFixedRows A b → (A *ᵥ d) j = 0) ∧
+      (∀ j : Fin m, j ∉ recessionFixedRows A b → (A *ᵥ d) j < 0) := by
+  classical
+  let I : Finset (Fin m) := Finset.univ.filter (fun i ↦ i ∉ recessionFixedRows A b)
+  have hzero : (primal_feasible_region A (0 : Fin m → ℝ)).Nonempty := by
+    refine ⟨0, (mem_primal_feasible_region_iff A 0 0).2 ?_⟩
+    simp
+  have hstrict :
+      ∀ i ∈ I, ∃ r ∈ primal_feasible_region A (0 : Fin m → ℝ), (A *ᵥ r) i < 0 := by
+    intro i hi
+    have hi' : i ∉ recessionFixedRows A b := (Finset.mem_filter.mp hi).2
+    obtain ⟨r, hr, hr_lt⟩ :=
+      exists_strict_drop_direction_of_not_mem_recessionFixedRows A b h_nonempty hi'
+    rw [polyhedron_recessionCone_eq_homogeneous_solution_set A b h_nonempty] at hr
+    exact ⟨r, hr, hr_lt⟩
+  obtain ⟨d, hd, hd_strict⟩ :=
+    exists_mem_polyhedron_le_set_strict_on_finset A 0 I hzero hstrict
+  have hd_nonpos := (mem_primal_feasible_region_iff A 0 d).1 hd
+  have hd_rec := mem_recessionCone_primal_feasible_region_of_mulVec_nonpos A b hd_nonpos
+  refine ⟨d, fun j ↦ hd_nonpos j, ?_, ?_⟩
+  · intro j hj
+    exact row_eq_zero_of_mem_recessionFixedRows A b hj hd_rec
+  · intro j hj
+    exact hd_strict j (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩)
+
+/-- Adding the negative recession cone to a nonempty real matrix inequality region gives
+the subsystem of inequalities on rows that vanish on every recession direction. -/
+theorem primal_feasible_region_add_neg_recessionCone_eq_restricted_rows
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b)) :
+    primal_feasible_region A b + -recessionCone ℝ (primal_feasible_region A b) =
+      {y : Fin n → ℝ |
+        A.submatrix (Subtype.val : {i // i ∈ recessionFixedRows A b} → Fin m) id *ᵥ y ≤
+          b ∘ (Subtype.val : {i // i ∈ recessionFixedRows A b} → Fin m)} := by
+  ext y
+  constructor
+  · intro hy
+    rcases Set.mem_add.mp hy with ⟨x, hx, r, hr, rfl⟩
+    exact
+      (Matrix.mulVec_le_iff_forall_mem A b (recessionFixedRows A b)
+        (x + r)).2 <| by
+      intro i hi
+      have hneg_rec : -r ∈ recessionCone ℝ (primal_feasible_region A b) := by
+        rwa [← mem_neg_recessionCone_iff]
+      have hrow_zero_neg :
+          (A *ᵥ (-r)) i = 0 :=
+        row_eq_zero_of_mem_recessionFixedRows A b hi hneg_rec
+      have hrow_zero : (A *ᵥ r) i = 0 := by
+        simpa [Matrix.mulVec_neg] using congrArg Neg.neg hrow_zero_neg
+      calc
+        (A *ᵥ (x + r)) i
+            = (A *ᵥ x) i + (A *ᵥ r) i := by
+                rw [Matrix.mulVec_add]
+                simp
+        _ = (A *ᵥ x) i := by simp [hrow_zero]
+        _ ≤ b i := hx i
+  · intro hy
+    have hy' :=
+      (Matrix.mulVec_le_iff_forall_mem A b (recessionFixedRows A b) y).1 hy
+    rcases exists_common_drop_direction A b h_nonempty with
+      ⟨d, hd_nonpos, hd_zero, hd_strict⟩
+    rcases
+        exists_feasible_shift_of_common_drop_direction A b (recessionFixedRows A b)
+          hy' hd_zero hd_strict with
+      ⟨t, ht_nonneg, ht_feasible⟩
+    have htd_nonpos : A *ᵥ (t • d) ≤ 0 := by
+      intro i
+      have hmul : t * (A *ᵥ d) i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ht_nonneg (hd_nonpos i)
+      simpa [Matrix.mulVec_smul] using hmul
+    have htd_rec : t • d ∈ recessionCone ℝ (primal_feasible_region A b) :=
+      mem_recessionCone_primal_feasible_region_of_mulVec_nonpos A b htd_nonpos
+    refine Set.mem_add.mpr ?_
+    refine ⟨y + t • d, ht_feasible, -(t • d), ?_, ?_⟩
+    · simpa using htd_rec
+    · ext i
+      simp

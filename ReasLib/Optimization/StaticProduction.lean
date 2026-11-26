@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Defs
+public import Mathlib.Order.Filter.Extr
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -45,3 +48,47 @@ theorem staticProductionAverageEfficiency_def
     staticProductionAverageEfficiency ψ x =
       Real.rpow (staticProductionTotalOutput ψ x) ((1 : ℝ) / (N + 1 : ℝ)) :=
   rfl
+
+/-- A static strategy `xStatic` that maximizes cumulative output also maximizes
+geometric-mean efficiency over the feasible subtype `P`. -/
+theorem staticEfficiency_isMaxOn_of_totalOutput
+    {P : Set X} {N : ℕ}
+    (ψ : Fin (N + 1) → P → {r : ℝ // 0 < r})
+    (xStatic : P)
+    (hoptimal : IsMaxOn (staticProductionTotalOutput ψ) Set.univ xStatic) :
+    IsMaxOn (staticProductionAverageEfficiency ψ) Set.univ xStatic := by
+  rw [isMaxOn_univ_iff] at hoptimal ⊢
+  intro y
+  rw [staticProductionAverageEfficiency_def, staticProductionAverageEfficiency_def]
+  have hy_nonneg : 0 ≤ staticProductionTotalOutput ψ y := by
+    rw [staticProductionTotalOutput_def]
+    exact le_of_lt (Finset.prod_pos fun k _ ↦ (ψ k y).property)
+  exact Real.rpow_le_rpow
+    hy_nonneg
+    (hoptimal y)
+    (by positivity)
+
+/-- A static strategy `xStatic` that maximizes cumulative output attains the supremum
+of geometric-mean efficiencies over the feasible subtype `P`. -/
+theorem staticProductionAverageEfficiency_eq_sSup_of_optimalStaticStrategy
+    {P : Set X} {N : ℕ}
+    (ψ : Fin (N + 1) → P → {r : ℝ // 0 < r})
+    (xStatic : P)
+    (hoptimal : IsMaxOn (staticProductionTotalOutput ψ) Set.univ xStatic) :
+    sSup (Set.range (staticProductionAverageEfficiency ψ)) =
+      staticProductionAverageEfficiency ψ xStatic := by
+  have hoptimalEfficiency :
+      IsMaxOn (staticProductionAverageEfficiency ψ) Set.univ xStatic :=
+    staticEfficiency_isMaxOn_of_totalOutput ψ xStatic
+      hoptimal
+  have hne : (Set.range (staticProductionAverageEfficiency ψ)).Nonempty :=
+    ⟨_, xStatic, rfl⟩
+  have hbdd : BddAbove (Set.range (staticProductionAverageEfficiency ψ)) := by
+    refine ⟨staticProductionAverageEfficiency ψ xStatic, ?_⟩
+    rintro y ⟨z, rfl⟩
+    exact (isMaxOn_univ_iff.mp hoptimalEfficiency z)
+  apply le_antisymm
+  · refine csSup_le hne ?_
+    rintro y ⟨z, rfl⟩
+    exact (isMaxOn_univ_iff.mp hoptimalEfficiency z)
+  · exact le_csSup hbdd ⟨xStatic, rfl⟩

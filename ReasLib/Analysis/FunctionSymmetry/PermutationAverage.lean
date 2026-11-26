@@ -20,16 +20,16 @@ first `n` coordinates. -/
 noncomputable def exchangeableAverage (n : ℕ) (φ : (ℕ → E) → ℝ) : (ℕ → E) → ℝ :=
   fun x ↦ (∑ ρ : Equiv.Perm (Fin n), φ (permutePrefix n ρ x)) / Nat.factorial n
 
-/-- Each fiber of the map `ρ ↦ ρ 0` on `Equiv.Perm (Fin n)` has
+/-- Each fiber of the evaluation at `i : Fin n` on `Equiv.Perm (Fin n)` has
 cardinality `(n - 1)!`. -/
-private theorem cardPermApplyZeroFiber (n : ℕ+) (i : Fin (n : ℕ)) :
-    Fintype.card {ρ : Equiv.Perm (Fin (n : ℕ)) // ρ 0 = i} = Nat.factorial ((n : ℕ) - 1) := by
+theorem Equiv.Perm.card_apply_fiber_fin {n : ℕ} (i j : Fin n) :
+    Fintype.card {ρ : Equiv.Perm (Fin n) // ρ i = j} = Nat.factorial (n - 1) := by
   classical
-  let c : ℕ := Fintype.card {ρ : Equiv.Perm (Fin (n : ℕ)) // ρ 0 = 0}
+  let c : ℕ := Fintype.card {ρ : Equiv.Perm (Fin n) // ρ i = i}
   have hconst :
-      ∀ j : Fin (n : ℕ), Fintype.card {ρ : Equiv.Perm (Fin (n : ℕ)) // ρ 0 = j} = c := by
+      ∀ j : Fin n, Fintype.card {ρ : Equiv.Perm (Fin n) // ρ i = j} = c := by
     intro j
-    -- Every fiber is equivalent to the fiber over `0`.
+    -- Every fiber is equivalent to the fiber over `i`.
     dsimp [c]
     refine Fintype.card_congr ?_
     refine
@@ -37,11 +37,11 @@ private theorem cardPermApplyZeroFiber (n : ℕ+) (i : Fin (n : ℕ)) :
         invFun := fun ρ ↦ ?_
         left_inv := ?_
         right_inv := ?_ }
-    · -- Swapping `j` with `0` sends the `j`-fiber to the `0`-fiber.
-      refine ⟨Equiv.swap j 0 * ρ.1, ?_⟩
+    · -- Swapping `j` with `i` sends the `j`-fiber to the `i`-fiber.
+      refine ⟨Equiv.swap j i * ρ.1, ?_⟩
       simp [Equiv.Perm.mul_apply, ρ.2]
     · -- The same swap is an involution, so it also gives the inverse map.
-      refine ⟨Equiv.swap j 0 * ρ.1, ?_⟩
+      refine ⟨Equiv.swap j i * ρ.1, ?_⟩
       simp [Equiv.Perm.mul_apply, ρ.2]
     · intro ρ
       ext k
@@ -52,40 +52,41 @@ private theorem cardPermApplyZeroFiber (n : ℕ+) (i : Fin (n : ℕ)) :
       -- The same involutive cancellation proves the right inverse identity.
       simp
   have hcard :
-      Nat.factorial (n : ℕ) = (n : ℕ) * c := by
-    -- Partition the permutation set by the value of `ρ 0` and replace each fiber by the common
+      Nat.factorial n = n * c := by
+    -- Partition the permutation set by the value of `ρ i` and replace each fiber by the common
     -- cardinal `c`.
     have hMapsTo :
-        ((Finset.univ : Finset (Equiv.Perm (Fin (n : ℕ)))) :
-          Set (Equiv.Perm (Fin (n : ℕ)))).MapsTo
-          (fun ρ : Equiv.Perm (Fin (n : ℕ)) ↦ ρ 0) (Finset.univ : Finset (Fin (n : ℕ))) :=
+        ((Finset.univ : Finset (Equiv.Perm (Fin n))) :
+          Set (Equiv.Perm (Fin n))).MapsTo
+          (fun ρ : Equiv.Perm (Fin n) ↦ ρ i) (Finset.univ : Finset (Fin n)) :=
       fun _ _ ↦ Finset.mem_univ _
     calc
-      Nat.factorial (n : ℕ) =
-          ∑ j : Fin (n : ℕ),
-            (Finset.filter (fun ρ : Equiv.Perm (Fin (n : ℕ)) ↦ ρ 0 = j)
-              (Finset.univ : Finset (Equiv.Perm (Fin (n : ℕ))))).card := by
+      Nat.factorial n =
+          ∑ j : Fin n,
+            (Finset.filter (fun ρ : Equiv.Perm (Fin n) ↦ ρ i = j)
+              (Finset.univ : Finset (Equiv.Perm (Fin n)))).card := by
             simpa [Fintype.card_perm] using
               (Finset.card_eq_sum_card_fiberwise hMapsTo)
-      _ = ∑ j : Fin (n : ℕ), Fintype.card {ρ : Equiv.Perm (Fin (n : ℕ)) // ρ 0 = j} := by
+      _ = ∑ j : Fin n, Fintype.card {ρ : Equiv.Perm (Fin n) // ρ i = j} := by
             refine Finset.sum_congr rfl ?_
             intro j hj
             simpa using
-              (Fintype.card_subtype (fun ρ : Equiv.Perm (Fin (n : ℕ)) ↦ ρ 0 = j)).symm
-      _ = ∑ j : Fin (n : ℕ), c := by
+              (Fintype.card_subtype (fun ρ : Equiv.Perm (Fin n) ↦ ρ i = j)).symm
+      _ = ∑ j : Fin n, c := by
             refine Finset.sum_congr rfl ?_
             intro j hj
             exact hconst j
-      _ = (n : ℕ) * c := by
+      _ = n * c := by
             simp [c]
-  have hfiberZero : c = Nat.factorial ((n : ℕ) - 1) := by
+  have hn : 0 < n := Nat.zero_lt_of_lt i.isLt
+  have hfiber : c = Nat.factorial (n - 1) := by
     -- Compare the partition count with `n * (n - 1)! = n!`.
-    apply Nat.mul_left_cancel n.pos
+    apply Nat.mul_left_cancel hn
     calc
-      (n : ℕ) * c = Nat.factorial (n : ℕ) := hcard.symm
-      _ = (n : ℕ) * Nat.factorial ((n : ℕ) - 1) := by
-            exact (Nat.mul_factorial_pred (Nat.ne_of_gt n.pos)).symm
-  exact (hconst i).trans hfiberZero
+      n * c = Nat.factorial n := hcard.symm
+      _ = n * Nat.factorial (n - 1) := by
+            exact (Nat.mul_factorial_pred (Nat.ne_of_gt hn)).symm
+  exact (hconst j).trans hfiber
 
 /-- Summing `x (ρ 0)` over all finite permutations counts each of the
 first `n` coordinates exactly `(n - 1)!` times. -/
@@ -126,7 +127,7 @@ private theorem sum_perm_apply_zero_eq_factorialPred_mul_sum (n : ℕ+) (x : ℕ
     _ = ∑ i : Fin (n : ℕ), (Nat.factorial ((n : ℕ) - 1) : ℝ) * x i := by
           refine Finset.sum_congr rfl ?_
           intro i hi
-          simp [cardPermApplyZeroFiber]
+          rw [Equiv.Perm.card_apply_fiber_fin (0 : Fin (n : ℕ)) i]
     _ = (Nat.factorial ((n : ℕ) - 1) : ℝ) * ∑ i : Fin (n : ℕ), x i := by
           rw [← Finset.mul_sum]
 
@@ -199,3 +200,9 @@ theorem exchangeableAverage_isNSymmetric {E : Type u} (n : ℕ) (φ : (ℕ → E
               (Function.Bijective.sum_comp (Group.mulLeft_bijective ρ)
                 (fun τ : Equiv.Perm (Fin n) ↦ φ (permutePrefix n τ x)))
   simp [exchangeableAverage, hsumReindex]
+
+/-- The average over permutations of the first `n` coordinates of a real-valued functional of the
+first `k` coordinates is `n`-symmetric for arbitrary `n` and `k`. -/
+theorem symmetrizedAverage_isNSymmetric (n k : ℕ) (φ : (Fin k → E) → ℝ) :
+    IsNSymmetricSequenceMap n (exchangeableAverage n (fun x ↦ φ (fun i ↦ x i))) :=
+  exchangeableAverage_isNSymmetric n (fun x ↦ φ (fun i ↦ x i))

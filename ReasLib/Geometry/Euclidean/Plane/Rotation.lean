@@ -6,6 +6,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.UnitaryGroup
@@ -29,6 +30,32 @@ namespace EuclideanPlane
 /-- The coordinate matrix of counterclockwise rotation through `π / 2` in the Euclidean plane. -/
 @[expose] def quarterTurnMatrix : Matrix (Fin 2) (Fin 2) ℝ :=
   !![0, -1; 1, 0]
+
+private theorem quarterTurnMatrix_transpose :
+    quarterTurnMatrix.transpose = -quarterTurnMatrix := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [quarterTurnMatrix]
+
+private theorem quarterTurnMatrix_sq : quarterTurnMatrix * quarterTurnMatrix = -1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [quarterTurnMatrix, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The bounded endomorphism of the Euclidean plane induced by the counterclockwise
+quarter-turn matrix `[[0, -1], [1, 0]]`. -/
+@[expose] def quarterTurnOperator :
+    EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin 2) quarterTurnMatrix
+
+/-- The adjoint of the counterclockwise quarter-turn is its negative. -/
+theorem quarterTurnOperator_adjoint_eq_neg :
+    quarterTurnOperator.adjoint = -quarterTurnOperator := by
+  rw [quarterTurnOperator, ← ContinuousLinearMap.star_eq_adjoint, ← map_star,
+    Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial,
+    quarterTurnMatrix_transpose, map_neg]
+
+/-- The square of the bounded quarter-turn endomorphism is the negative identity. -/
+theorem quarterTurnOperator_sq : quarterTurnOperator ^ 2 = -1 := by
+  rw [pow_two, quarterTurnOperator, ← map_mul, quarterTurnMatrix_sq, map_neg, map_one]
 
 /-- The standard orientation's volume form is the determinant in the standard orthonormal basis. -/
 private lemma volumeForm_eq_standardBasisDet :

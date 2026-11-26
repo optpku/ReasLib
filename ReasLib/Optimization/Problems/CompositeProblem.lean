@@ -154,9 +154,8 @@ end IsCompositeSmoothMinimizationProblem
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A Chapter 8 constrained convex problem together with the Chapter 5 smoothness clause on
-`f.toReal` canonically induces the Chapter 10 composite smooth minimization owner with
-`g = extendedIndicator C`. -/
+/-- A constrained convex minimization problem whose real objective is smooth on the interior
+of its effective domain induces a composite smooth problem with penalty `extendedIndicator C`. -/
 theorem IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem
     {f : E → EReal} {C XStar : Set E} {fOpt : ℝ} {Lf : NNReal}
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
@@ -225,5 +224,56 @@ theorem IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem
             rintro _ ⟨x, hxC, rfl⟩
             exact hb ⟨x, by simp [extendedIndicator, hxC]⟩ }
 
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {f g : E → EReal} {XStar : Set E} {FOpt : ℝ}
+
+/-- Every optimal point of a composite convex minimization problem lies in the effective domain
+of its penalty `g`. -/
+lemma mirrorCOptimalPoint_memEffectiveDomain
+    (h_problem : IsCompositeConvexMinimizationProblem f g XStar FOpt)
+    {xStar : E} (hxStar : xStar ∈ XStar) :
+    xStar ∈ effective_domain g := by
+  -- Compare the optimal point against a finite point of `g` to rule out `g xStar = ⊤`.
+  have hxStar_min : IsMinOn (fun y ↦ f y + g y) Set.univ xStar := by
+    simpa [h_problem.optimal_set_eq] using hxStar
+  obtain ⟨z, hz_dom⟩ := h_problem.g_proper.effective_domain_nonempty
+  have hz_f : z ∈ effective_domain f := by
+    exact interior_subset
+      (h_problem.g_effective_domain_subset_interior_f_effective_domain hz_dom)
+  have hz_sum_lt_top : f z + g z < ⊤ := by
+    exact EReal.add_lt_top (mem_effective_domain.mp hz_f).ne (mem_effective_domain.mp hz_dom).ne
+  have hxStar_le_z : f xStar + g xStar ≤ f z + g z := by
+    exact (isMinOn_iff.mp hxStar_min) z (by simp)
+  have hxStar_sum_lt_top : f xStar + g xStar < ⊤ := by
+    exact lt_of_le_of_lt hxStar_le_z hz_sum_lt_top
+  have hg_ne_top : g xStar ≠ ⊤ := by
+    intro hg_top
+    have hf_ne_bot : f xStar ≠ ⊥ := h_problem.toIsProperExtendedRealFunction.ne_bot xStar
+    have hsum_top : f xStar + g xStar = ⊤ := by
+      simp [hg_top, hf_ne_bot]
+    exact (ne_of_lt hxStar_sum_lt_top) hsum_top
+  exact mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hg_ne_top)
+
+/-- At every optimal point of a composite convex minimization problem, the real part of the
+composite objective equals the recorded optimal value. -/
+lemma compositeOptimalPoint_toReal_eq_FOpt
+    (h_problem : IsCompositeConvexMinimizationProblem f g XStar FOpt)
+    {xStar : E} (hxStar : xStar ∈ XStar) :
+    (f xStar + g xStar).toReal = FOpt := by
+  -- The optimizer-induced GLB agrees with the stored optimal value.
+  have hxStar_min : IsMinOn (fun y ↦ f y + g y) Set.univ xStar := by
+    simpa [h_problem.optimal_set_eq] using hxStar
+  have hvalue :
+      f xStar + g xStar = (FOpt : EReal) := by
+    exact IsGLB.unique
+      (by simpa [Set.mem_range] using! hxStar_min.isGLB (by simp))
+      h_problem.optimal_value_isGLB
+  rw [hvalue]
+  exact EReal.toReal_coe FOpt
 
 end

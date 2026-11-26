@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Smooth
+public import ReasLib.Analysis.Convex.Conjugate.Primal
+public import ReasLib.Analysis.Convex.Conjugate.Proper
 public import ReasLib.Optimization.Proximal.Affine
 public import ReasLib.Optimization.Proximal.Moreau
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -340,9 +342,137 @@ end
 
 section
 
+open InnerProductSpace (toDualMap)
+
+variable {Y : Type v} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+
+/-- Evaluating the dual proximal-gradient term `G` at the Riesz functional of `y` gives the
+primal conjugate of `g` at `-y`. -/
+@[simp] theorem dual_based_proximal_gradient_dual_G_primal_apply
+    (g : Y → EReal) (y : Y) :
+    dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ Y y) =
+      conjugate_function_primal g (-y) := by
+  -- Expand both conjugates and identify dual negation with primal negation.
+  rw [dual_based_proximal_gradient_dual_G_term_apply, conjugate_function_primal_apply]
+  congr 1
+  ext x
+  -- Negation commutes with the Riesz identification pointwise.
+  simp [InnerProductSpace.toDualMap_apply_apply]
+
+/-- If `g` is proper and convex on a finite-dimensional real inner-product space, then its
+primal conjugate precomposed with negation is proper. -/
+theorem dual_based_proximal_gradient_dual_G_primal_proper
+    [FiniteDimensional ℝ Y]
+    (g : Y → EReal) (hg_proper : IsProperExtendedRealFunction g)
+    (hg_convex : is_convex_function g) :
+    IsProperExtendedRealFunction (fun y : Y ↦ conjugate_function_primal g (-y)) := by
+  have hg_conj_proper : IsProperExtendedRealFunction (conjugate_function_primal g) :=
+    conjugate_function_primal_proper_of_proper_convex g hg_proper hg_convex
+  refine ⟨?_, ?_⟩
+  · -- Properness on `g∗` immediately gives the no-`⊥` field after negation.
+    intro y
+    exact hg_conj_proper.ne_bot (-y)
+  · -- A finite point for `g∗` pulls back to a finite point of `y ↦ g∗(-y)`.
+    rcases hg_conj_proper.effective_domain_nonempty with ⟨y0, hy0⟩
+    refine ⟨-y0, ?_⟩
+    simpa using hy0
+
+/-- The primal conjugate of `g` precomposed with negation is lower semicontinuous and convex. -/
+theorem dual_based_proximal_gradient_dual_G_primal_closed_and_convex
+    (g : Y → EReal) :
+    LowerSemicontinuous (fun y : Y ↦ conjugate_function_primal g (-y)) ∧
+      is_convex_function (fun y : Y ↦ conjugate_function_primal g (-y)) := by
+  let negCLM : Y →L[ℝ] Y := -ContinuousLinearMap.id ℝ Y
+  let negId : Y →ₗ[ℝ] Y := -LinearMap.id
+  constructor
+  · -- Closedness is preserved by continuous precomposition with negation.
+    have hnegClosed :
+        LowerSemicontinuous (fun y : Y ↦ conjugate_function_primal g (negCLM y)) :=
+      (conjugate_function_closed_and_convex g).1.comp negCLM.continuous
+    simpa [negCLM] using hnegClosed
+  · -- Convexity is preserved by linear precomposition with the negation map.
+    have hnegConvex :
+        is_convex_function (fun y : Y ↦ conjugate_function_primal g (negId y + 0)) :=
+      is_convex_function_precompose_linearMap_add
+        (conjugate_function_closed_and_convex g).2
+        negId
+        0
+    simpa [negId] using hnegConvex
+
+end
+
+section
+
+open InnerProductSpace (toDualMap)
+
 variable {E : Type u} {Y : Type v}
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+
+/-- Evaluating the dual proximal-gradient term `F` at the Riesz functional of `y` gives the
+primal conjugate of `f` at `A.adjoint y`. -/
+@[simp] theorem dual_based_proximal_gradient_dual_F_primal_apply
+    (f : E → EReal) (A : E →ₗ[ℝ] Y) (y : Y) :
+    dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ Y y) =
+      conjugate_function_primal f (A.adjoint y) := by
+  -- Expand both terms and identify the pulled-back dual functional.
+  rw [dual_based_proximal_gradient_dual_F_term_apply, conjugate_function_primal_apply]
+  congr 1
+  ext x
+  -- The transpose pullback `A.dualMap` agrees with the primal adjoint under the Riesz map.
+  simpa [LinearMap.dualMap_apply, InnerProductSpace.toDualMap_apply_apply] using
+    (A.adjoint_inner_left x y).symm
+
+/-- The pullback of the primal conjugate of `f` along `A.adjoint` is convex. -/
+theorem dual_based_proximal_gradient_dual_F_primal_convex
+    (f : E → EReal) (A : E →ₗ[ℝ] Y) :
+    is_convex_function (fun y : Y ↦ conjugate_function_primal f (A.adjoint y)) := by
+  -- Use convexity of the primal conjugate before precomposing.
+  have hconj_convex : is_convex_function (conjugate_function_primal f) :=
+    (conjugate_function_closed_and_convex f).2
+  -- Precomposing a convex function with the linear map `A.adjoint` preserves convexity.
+  simpa using
+    is_convex_function_precompose_linearMap_add
+      hconj_convex
+      A.adjoint
+      0
+
+/-- If `f` is proper and lower semicontinuous and its real part is `σ`-strongly convex on
+the effective domain, then its primal conjugate is finite at every `A.adjoint y`. -/
+theorem dual_based_proximal_gradient_dual_F_primal_finite_valued
+    (σ : PosReal) (f : E → EReal) (A : E →ₗ[ℝ] Y)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal)) :
+    ∀ y : Y,
+      conjugate_function_primal f (A.adjoint y) ≠ ⊥ ∧
+        conjugate_function_primal f (A.adjoint y) < ⊤ := by
+  intro y
+  -- Finiteness of the continuous-dual conjugate applies at the Riesz functional of the adjoint image.
+  have hfinite := conjugate_function_finite_of_proper_closed_strongConvexOn
+    (σ : ℝ) (PosReal.coe_pos σ) f hf_proper hf_closed hf_strong (toDualMap ℝ E (A.adjoint y))
+  rw [conjugate_function_strongDual_apply] at hfinite
+  rw [conjugate_function_primal_apply]
+  exact hfinite
+
+/-- If `f` is proper and lower semicontinuous and its real part is `σ`-strongly convex on
+the effective domain, then the real part of its primal conjugate pulled back along `A.adjoint`
+is globally smooth with constant `‖A.toContinuousLinearMap‖₊^2 / σ`. -/
+theorem dual_based_proximal_gradient_dual_F_primal_is_l_smooth
+    (σ : PosReal) (f : E → EReal) (A : E →ₗ[ℝ] Y)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal)) :
+    is_l_smooth_on
+      (fun y : Y ↦ (conjugate_function_primal f (A.adjoint y)).toReal)
+      Set.univ
+      (Real.toNNReal (1 / (σ : ℝ)) * ‖A.toContinuousLinearMap‖₊ ^ (2 : ℕ)) := by
+  have hs := is_l_smooth_on.precompose_continuousAffineMap
+    (φ := A.adjoint.toContinuousLinearMap.toContinuousAffineMap)
+    (conjugate_function_primal.isLSmoothOn_of_strongConvexOn σ f hf_proper hf_closed hf_strong)
+  change is_l_smooth_on (fun y : Y ↦ (conjugate_function_primal f (A.adjoint y)).toReal)
+    Set.univ (Real.toNNReal (1 / (σ : ℝ)) * ‖A.adjoint.toContinuousLinearMap‖₊ ^ (2 : ℕ)) at hs
+  rwa [LinearMap.adjoint_toContinuousLinearMap, LinearIsometryEquiv.nnnorm_map] at hs
 
 /-- The Lagrange dual objective on a finite-dimensional real inner product space is the
 negated sum of the primal conjugates evaluated at the adjoint image and the negative argument. -/

@@ -8,6 +8,10 @@ public import ReasLib.Analysis.Convex.Subgradient
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import ReasLib.Topology.Order.Epigraph
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.Lemmas
+import ReasLib.Topology.Semicontinuity.EReal
 
 @[expose] public section
 
@@ -459,3 +463,247 @@ theorem _root_.ConvexOn.exists_is_subgradient_on_univ
   exact hy
 
 end ReasLib.Analysis.Convex
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+/-- A proper lower-semicontinuous convex extended-real function on a real Banach space
+has a continuous-dual subgradient at every interior point of its effective domain. -/
+theorem strongDualSubdifferential_nonempty_of_lsc
+    {f : E → EReal} (hproper : IsProperExtendedRealFunction f) {x : E}
+    (h_closed : LowerSemicontinuous f) (h_convex : is_convex_function f)
+    (hx : x ∈ interior (effective_domain f)) :
+    ∃ ζ : StrongDual ℝ E, ζ ∈ strongDualSubdifferential f x := by
+  let s : Set E := effective_domain f
+  let A : Set (E × ℝ) := {p : E × ℝ | f p.1 ≤ p.2}
+  have hx_dom : x ∈ s := interior_subset hx
+  have hfx_ne_top : f x ≠ ⊤ := ne_of_lt hx_dom
+  have hfx_ne_bot : f x ≠ ⊥ := hproper.ne_bot x
+  have hsublevel_closed : ∀ n : ℕ, IsClosed {y : E | f y ≤ (n : ℝ)} := by
+    intro n
+    exact (lowerSemicontinuous_iff_isClosed_real_sublevelSets f).mp h_closed (n : ℝ)
+  have hA_convex : Convex ℝ A := by
+    simpa [A] using (is_convex_function_iff_convex_real_epigraph f).mp h_convex
+  have hA_closed : IsClosed A := by
+    simpa [A] using! h_closed.isClosed_real_epigraph
+  have hA_int : (interior A).Nonempty := by
+    rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hx) with ⟨ε, hε_pos, hε_subset⟩
+    let B : Set E := Metric.ball x ε
+    have hB_open : IsOpen B := Metric.isOpen_ball
+    have hB_nonempty : B.Nonempty := ⟨x, by simpa [B, Metric.mem_ball] using hε_pos⟩
+    let F : ℕ → Set B := fun n ↦ ((↑) : B → E) ⁻¹' {y : E | f y ≤ (n : ℝ)}
+    have hF_closed : ∀ n : ℕ, IsClosed (F n) := by
+      intro n
+      exact (hsublevel_closed n).preimage continuous_subtype_val
+    have hF_cover : ⋃ n, F n = Set.univ := by
+      ext u
+      constructor
+      · intro _
+        simp
+      · intro _
+        obtain ⟨n, hn⟩ := exists_nat_ge ((f u).toReal)
+        have hu_dom : (u : E) ∈ s := by
+          exact interior_subset (hε_subset u.property)
+        have hfu : f u ≤ (n : ℝ) := by
+          rw [← EReal.coe_toReal (ne_of_lt hu_dom) (hproper.ne_bot u)]
+          exact_mod_cast hn
+        exact Set.mem_iUnion.2 ⟨n, hfu⟩
+    obtain ⟨n, hn_int⟩ :=
+      @nonempty_interior_of_iUnion_of_closed B ℕ _ hB_open.baireSpace
+        hB_nonempty.to_subtype _ F hF_closed hF_cover
+    rcases hn_int with ⟨z, hz_int⟩
+    obtain ⟨ρ₁, hρ₁_pos, hρ₁_ball⟩ := Metric.mem_nhds_iff.1 (hB_open.mem_nhds z.property)
+    obtain ⟨ρ₂, hρ₂_pos, hρ₂_ball⟩ := Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hz_int)
+    let ρ : ℝ := min ρ₁ ρ₂
+    have hρ_pos : 0 < ρ := lt_min hρ₁_pos hρ₂_pos
+    have hball_sublevel :
+        Metric.ball (z : E) ρ ⊆ {y : E | f y ≤ (n : ℝ)} := by
+      intro y hy
+      have hy_lt : dist y (z : E) < ρ := by
+        simpa [Metric.mem_ball] using hy
+      have hyB : y ∈ B := by
+        exact hρ₁_ball (by
+          simpa [Metric.mem_ball] using lt_of_lt_of_le hy_lt (min_le_left _ _))
+      have hy_subtype : (⟨y, hyB⟩ : B) ∈ Metric.ball z ρ₂ := by
+        simpa [Metric.mem_ball] using! lt_of_lt_of_le hy_lt (min_le_right _ _)
+      have hyFn : (⟨y, hyB⟩ : B) ∈ F n := interior_subset (hρ₂_ball hy_subtype)
+      exact hyFn
+    let O : Set (E × ℝ) := Metric.ball (z : E) ρ ×ˢ Set.Ioi (n : ℝ)
+    have hO_open : IsOpen O := Metric.isOpen_ball.prod isOpen_Ioi
+    have hO_subset : O ⊆ A := by
+      intro p hp
+      rcases hp with ⟨hp₁, hp₂⟩
+      have hp₂' : (n : ℝ) ≤ p.2 := le_of_lt hp₂
+      exact le_trans
+        (show f p.1 ≤ (n : ℝ) from hball_sublevel hp₁)
+        (by exact_mod_cast hp₂')
+    refine ⟨((z : E), (n : ℝ) + 1), ?_⟩
+    refine interior_maximal hO_subset hO_open ?_
+    exact ⟨by simpa [Metric.mem_ball] using hρ_pos, by simp⟩
+  have hpoint_not_int : ((x, (f x).toReal) : E × ℝ) ∉ interior A := by
+    intro hxA
+    rcases Metric.mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 hxA) with ⟨ε, hε_pos, hball⟩
+    have hfst : x ∈ Metric.ball x ε := by
+      simpa [Metric.mem_ball] using hε_pos
+    have hsnd : (f x).toReal - ε / 2 ∈ Metric.ball (f x).toReal ε := by
+      have hhalf : ε / 2 < ε := by
+        linarith
+      have habs : |((f x).toReal - ε / 2) - (f x).toReal| = ε / 2 := by
+        have hcalc : ((f x).toReal - ε / 2) - (f x).toReal = -(ε / 2) := by
+          ring
+        rw [hcalc, abs_neg, abs_of_nonneg (by positivity)]
+      have hhalf' : |ε| / 2 < ε := by
+        simpa [abs_of_pos hε_pos] using hhalf
+      simpa [Metric.mem_ball, Real.dist_eq, habs] using hhalf'
+    have hdown_prod :
+        ((x, (f x).toReal - ε / 2) : E × ℝ) ∈
+          Metric.ball x ε ×ˢ Metric.ball (f x).toReal ε := by
+      exact ⟨hfst, hsnd⟩
+    have hdown_ball :
+        ((x, (f x).toReal - ε / 2) : E × ℝ) ∈ Metric.ball ((x, (f x).toReal) : E × ℝ) ε := by
+      simpa [ball_prod_same] using hdown_prod
+    have hdown_mem : ((x, (f x).toReal - ε / 2) : E × ℝ) ∈ A := hball hdown_ball
+    have hdown_lt :
+        (((f x).toReal - ε / 2 : ℝ) : EReal) < f x := by
+      rw [← EReal.coe_toReal hfx_ne_top hfx_ne_bot]
+      exact_mod_cast sub_lt_self ((f x).toReal) (half_pos hε_pos)
+    exact (not_le_of_gt hdown_lt) hdown_mem
+  obtain ⟨L, hLne, hLsup⟩ :=
+    geometric_hahn_banach_of_nonempty_interior_point hA_convex hpoint_not_int hA_int
+  let a : ℝ := L ((0 : E), (1 : ℝ))
+  let horiz : StrongDual ℝ E := L.comp (ContinuousLinearMap.inl ℝ E ℝ)
+  have hdecomp (y : E) (r : ℝ) :
+      L (y, r) = horiz y + r * a := by
+    calc
+      L (y, r) = L ((y, (0 : ℝ)) + ((0 : E), r)) := by simp
+      _ = L (y, (0 : ℝ)) + L ((0 : E), r) := by rw [map_add]
+      _ = horiz y + r * a := by
+        rw [show ((0 : E), r) = r • ((0 : E), (1 : ℝ)) by simp, map_smul]
+        simp [horiz, a, smul_eq_mul]
+  have ha_nonpos : a ≤ 0 := by
+    have hxup : ((x, (f x).toReal + 1) : E × ℝ) ∈ A := by
+      change f x ≤ (((f x).toReal + 1 : ℝ) : EReal)
+      rw [← EReal.coe_toReal hfx_ne_top hfx_ne_bot]
+      exact_mod_cast le_add_of_nonneg_right zero_le_one
+    have hstep := hLsup ((x, (f x).toReal + 1) : E × ℝ) hxup
+    rw [hdecomp x ((f x).toReal + 1), hdecomp x (f x).toReal] at hstep
+    linarith
+  have ha_ne : a ≠ 0 := by
+    intro ha_zero
+    have hhoriz_zero : ∀ v : E, horiz v = 0 := by
+      intro v
+      rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hx) with ⟨ε, hε_pos, hε_subset⟩
+      let t : ℝ := min (ε / (‖v‖ + 1)) 1
+      have ht_pos : 0 < t := by
+        dsimp [t]
+        refine lt_min ?_ zero_lt_one
+        positivity
+      have ht_nonneg : 0 ≤ t := ht_pos.le
+      have hle : t ≤ ε / (‖v‖ + 1) := by
+        dsimp [t]
+        exact min_le_left _ _
+      have hscaled : t * (‖v‖ + 1) ≤ ε := by
+        have hden : 0 < ‖v‖ + 1 := by
+          positivity
+        have hmul := mul_le_mul_of_nonneg_right hle hden.le
+        calc
+          t * (‖v‖ + 1) ≤ (ε / (‖v‖ + 1)) * (‖v‖ + 1) := hmul
+          _ = ε := by
+            field_simp [hden.ne']
+      have hnorm_lt : ‖t • v‖ < ε := by
+        have hlt_aux : t * ‖v‖ < t * (‖v‖ + 1) := by
+          nlinarith [ht_pos]
+        have htv : t * ‖v‖ < ε := lt_of_lt_of_le hlt_aux hscaled
+        simpa [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht_nonneg] using htv
+      have hplus_mem : x + t • v ∈ s := by
+        apply interior_subset
+        apply hε_subset
+        simpa [Metric.mem_ball, dist_eq_norm, sub_eq_add_neg, add_assoc] using hnorm_lt
+      have hminus_mem : x - t • v ∈ s := by
+        apply interior_subset
+        apply hε_subset
+        simpa [Metric.mem_ball, dist_eq_norm, sub_eq_add_neg, add_assoc, sub_eq_add_neg, norm_neg]
+          using hnorm_lt
+      have hplus :=
+        hLsup ((x + t • v, (f (x + t • v)).toReal) : E × ℝ) (by
+          change f (x + t • v) ≤ (((f (x + t • v)).toReal : ℝ) : EReal)
+          exact EReal.le_coe_toReal (ne_of_lt hplus_mem))
+      have hminus :=
+        hLsup ((x - t • v, (f (x - t • v)).toReal) : E × ℝ) (by
+          change f (x - t • v) ≤ (((f (x - t • v)).toReal : ℝ) : EReal)
+          exact EReal.le_coe_toReal (ne_of_lt hminus_mem))
+      rw [hdecomp (x + t • v) (f (x + t • v)).toReal,
+        hdecomp x (f x).toReal, ha_zero] at hplus
+      rw [hdecomp (x - t • v) (f (x - t • v)).toReal,
+        hdecomp x (f x).toReal, ha_zero] at hminus
+      have hpos : t * horiz v ≤ 0 := by
+        have hpos' : horiz x + t * horiz v ≤ horiz x := by
+          simpa [horiz, map_add, map_smul, smul_eq_mul, add_comm, add_left_comm, add_assoc]
+            using hplus
+        linarith
+      have hneg : (-t) * horiz v ≤ 0 := by
+        have hneg' : horiz x + horiz (-(t • v)) ≤ horiz x := by
+          simpa [horiz, sub_eq_add_neg, map_add, add_comm, add_left_comm, add_assoc] using hminus
+        rw [show -(t • v) = (-t) • v by simp, map_smul, smul_eq_mul] at hneg'
+        linarith
+      have hv_nonpos : horiz v ≤ 0 := by
+        nlinarith [hpos, ht_pos]
+      have hv_nonneg : 0 ≤ horiz v := by
+        nlinarith [hneg, ht_pos]
+      exact le_antisymm hv_nonpos hv_nonneg
+    have hLzero : L = 0 := by
+      apply ContinuousLinearMap.ext
+      intro q
+      rcases q with ⟨v, r⟩
+      simp [hdecomp, ha_zero, hhoriz_zero v]
+    exact hLne hLzero
+  have ha : a < 0 := lt_of_le_of_ne ha_nonpos ha_ne
+  let g : StrongDual ℝ E := ((-a)⁻¹) • horiz
+  refine ⟨g, ?_⟩
+  rw [mem_strongDualSubdifferential, mem_subdifferential]
+  rw [is_subgradient_at_iff_forall_mem_effective_domain]
+  refine ⟨hx_dom, ?_⟩
+  intro y hy
+  have hsupp : L (y, (f y).toReal) ≤ L (x, (f x).toReal) := by
+    exact hLsup ((y, (f y).toReal) : E × ℝ) (by
+      change f y ≤ (((f y).toReal : ℝ) : EReal)
+      exact EReal.le_coe_toReal (ne_of_lt hy))
+  have hsupp' :
+      horiz y + (f y).toReal * a ≤ horiz x + (f x).toReal * a := by
+    simpa [hdecomp] using hsupp
+  have hhoriz :
+      horiz (y - x) ≤ (-a) * ((f y).toReal - (f x).toReal) := by
+    have hyx : horiz y = horiz (y - x) + horiz x := by
+      calc
+        horiz y = horiz ((y - x) + x) := by simp
+        _ = horiz (y - x) + horiz x := by rw [map_add]
+    rw [hyx] at hsupp'
+    linarith
+  have hg_real : (f x).toReal + g (y - x) ≤ (f y).toReal := by
+    have hvalue :
+        g (y - x) ≤ (f y).toReal - (f x).toReal := by
+      have hg_apply : g (y - x) = horiz (y - x) / (-a) := by
+        rw [show g (y - x) = ((-a)⁻¹ * horiz (y - x)) by
+          simp [g, horiz, smul_eq_mul]]
+        rw [div_eq_mul_inv, mul_comm]
+      rw [hg_apply]
+      exact (div_le_iff₀ (neg_pos.mpr ha)).2 (by simpa [mul_comm] using hhoriz)
+    linarith
+  have hfy_ne_top : f y ≠ ⊤ := ne_of_lt hy
+  have hfy_ne_bot : f y ≠ ⊥ := hproper.ne_bot y
+  have hfx_eq : f x = (((f x).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal hfx_ne_top hfx_ne_bot).symm
+  have hfy_eq : f y = (((f y).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal hfy_ne_top hfy_ne_bot).symm
+  have hxy_ereal' :
+      (((f x).toReal : ℝ) : EReal) + (g (y - x) : EReal) ≤ (((f y).toReal : ℝ) : EReal) := by
+    exact_mod_cast hg_real
+  calc
+    f x + (g (y - x) : EReal) =
+        (((f x).toReal : ℝ) : EReal) + (g (y - x) : EReal) := by
+      rw [hfx_eq, EReal.toReal_coe]
+    _ ≤ (((f y).toReal : ℝ) : EReal) := hxy_ereal'
+    _ = f y := hfy_eq.symm
+
+end

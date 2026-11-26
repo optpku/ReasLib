@@ -18,6 +18,15 @@ variable {E E' B : Type u}
 
 namespace CategoryTheory.Over
 
+/-- A morphism over `B` sends each point of the fiber of `p` over `b` into the fiber
+of `p'` over `b`. -/
+theorem topCatHom_mem_fiber {p : C(E, B)} {p' : C(E', B)} {b : B}
+    (h : Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p')) (e : p ⁻¹' {b}) :
+    p' (h.left.hom e.1) = b := by
+  have hcomm : p' (h.left.hom e.1) = p e.1 :=
+    congrArg (fun f : TopCat.of E ⟶ TopCat.of B ↦ f.hom e.1) (Over.w h)
+  exact hcomm.trans e.2
+
 /-- Equal continuous maps induce equal homomorphisms on fundamental groups when the
 source and target basepoints agree. -/
 private theorem mapOfEq_eq_of_eq {X Y : Type u}
@@ -53,6 +62,39 @@ theorem fundamentalGroup_mapOfEq_range_le
 end CategoryTheory.Over
 
 namespace IsPathConnectedCoveringMap
+
+/-- Restriction of a morphism over `B` between continuous projections to the fiber over `b`. -/
+@[expose] def coveringSpaceHomToFiberFun {p : C(E, B)} {p' : C(E', B)} (b : B) :
+    (Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p')) →
+      p ⁻¹' {b} → p' ⁻¹' {b} :=
+  fun h e ↦ ⟨h.left.hom e.1, Over.topCatHom_mem_fiber h e⟩
+
+section
+
+variable {p : C(E, B)}
+
+/-- Restricting the identity covering-space endomorphism to a fiber
+gives the identity map. -/
+theorem coveringSpaceHomToFiberFun_id (b : B) :
+    coveringSpaceHomToFiberFun (p := p) (p' := p) b (𝟙 (Over.mk (TopCat.ofHom p))) = id := by
+  funext x
+  -- The identity over-morphism acts trivially on the chosen fiber point.
+  apply Subtype.ext
+  rfl
+
+/-- Restricting a composite covering-space endomorphism to a fiber
+composes the induced fiber maps in the same order. -/
+theorem coveringSpaceHomToFiberFun_comp (b : B)
+    (h₁ h₂ : Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p)) :
+    coveringSpaceHomToFiberFun (p := p) (p' := p) b (h₁ ≫ h₂) =
+      coveringSpaceHomToFiberFun (p := p) (p' := p) b h₂ ∘
+        coveringSpaceHomToFiberFun (p := p) (p' := p) b h₁ := by
+  funext x
+  -- Composition in the over-category composes the underlying maps on fiber points.
+  apply Subtype.ext
+  rfl
+
+end
 
 /-- The inverse of an isomorphism over `B` sending `e` to `e'` sends `e'` back to `e`. -/
 private theorem inv_left_maps_basepoint

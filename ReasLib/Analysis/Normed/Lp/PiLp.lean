@@ -16,6 +16,20 @@ universe u
 
 variable {ι : Type u} [Fintype ι]
 
+/-- The Euclidean product norm of a finite dependent family is at most the square root
+of the number of coordinates times its supremum norm. -/
+public theorem norm_toLp_two_le_sqrt_card_mul
+    {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)] (x : (i : ι) → E i) :
+    ‖WithLp.toLp 2 x‖ ≤ Real.sqrt (Fintype.card ι) * ‖x‖ := by
+  have hright : 0 ≤ Real.sqrt (Fintype.card ι) * ‖x‖ :=
+    mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
+  apply (sq_le_sq₀ (norm_nonneg _) hright).mp
+  rw [PiLp.norm_sq_eq_of_L2, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+  calc
+    ∑ i, ‖x i‖ ^ 2 ≤ ∑ _i : ι, ‖x‖ ^ 2 :=
+      Finset.sum_le_sum fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm x i) 2
+    _ = (Fintype.card ι : ℝ) * ‖x‖ ^ 2 := by simp
+
 /-- Hölder's inequality for finite real families: for `1 ≤ p`, the sum of the absolute
 coordinate products is bounded by the product of the `ℓ^p` norm of `x` and the `ℓ^{p*}`
 norm of `y`, where `p* = p.conjExponent`. -/

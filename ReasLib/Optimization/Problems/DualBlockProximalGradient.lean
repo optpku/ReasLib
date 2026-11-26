@@ -6,10 +6,13 @@ public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
+public import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlock
+public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Normed.Lp.PiLp
+import ReasLib.Data.EReal.FiniteSum
 
 
 @[expose] public section
@@ -77,17 +80,10 @@ section
 variable {E : Type u}
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/- Definition 12.17 is `source-facing`: for the finite-sum model
-`min_x {f x + ∑ i : Fin p, g i x}`, the textbook introduces the block dual objective
-`q(y) = -f*(∑ i, y_i) - ∑ i, g_i*(-y_i)`, its optimal value `q_opt`, and the corresponding
-optimal dual set `Λ*`.
-
-The `core/canonical` Chapter 12 owner is still Definition 12.4's
-`dual_based_proximal_gradient_lagrange_dual_objective_primal`, specialized to the separable block
-sum `PiLp.separableSum g` and the diagonal duplication operator `dual_block_duplication E p`.
-The public API here should therefore expose the block objective and value directly on
-the block space `Fin p → E`, together with the canonical optimal-set owner defined from `IsMaxOn`,
-with only a bridge theorem back to the owner. -/
+/- For the finite-sum primal model `min_x {f x + ∑ i : Fin p, g i x}`,
+the block dual objective is `q(y) = -f*(∑ i, y_i) - ∑ i, g_i*(-y_i)`. Its optimal
+value is the supremum of its range and its optimal set consists of its global maximizers.
+The Lagrange dual formulation uses the separable block sum and diagonal duplication. -/
 
 /-- the block dual objective
 `q(y) = -f*(∑ i, y_i) - ∑ i, g_i*(-y_i)` for the finite-sum dual block proximal-gradient model. -/
@@ -95,7 +91,7 @@ def dual_block_proximal_gradient_dual_objective
     {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) : (Fin p → E) → EReal :=
   fun y ↦ -(conjugate_function_primal f (∑ i : Fin p, y i)) - ∑ i : Fin p, (conjugate_function_primal (g i)) (-y i)
 
-/-- Evaluating the block dual objective at `y` gives the textbook formula
+/-- Evaluating the block dual objective at `y` gives the conjugate formula
 `-f*(∑ i, y_i) - ∑ i, g_i*(-y_i)`. -/
 @[simp] theorem dual_block_proximal_gradient_dual_objective_apply
     {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) (y : Fin p → E) :
@@ -218,8 +214,7 @@ theorem toDualMap_neg_eq_lsum_comp_continuousLinearEquiv
 
 omit [FiniteDimensional ℝ E] in
 /-- Transporting the `PiLp` block-separable conjugate through the
-canonical coordinate equivalence reduces it to the plain finite-product conjugate from Theorem 4.3.
--/
+coordinate equivalence gives the finite-product conjugate with the same coordinate pairing. -/
 theorem conjugate_function_separableSum_eq_conjugate_function_coordinate_sum
     {p : ℕ} (g : Fin p → E → EReal)
     (y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :
@@ -267,7 +262,7 @@ theorem conjugate_function_primal_separableSum_neg_eq_sum
     (conjugate_function_primal (PiLp.separableSum g)) (-y) =
       ∑ i : Fin p, (conjugate_function_primal (g i)) (-y i) := by
   -- Rewrite the primal conjugate through the Riesz map and transport the `PiLp` supremum to the
-  -- coordinate product where Theorem 4.3 applies directly.
+  -- coordinate product.
   rw [conjugate_function_primal_apply, toDualMap_neg_eq_lsum_comp_continuousLinearEquiv]
   rw [conjugate_function_separableSum_eq_conjugate_function_coordinate_sum]
   simpa [conjugate_function_primal_apply] using
@@ -279,9 +274,8 @@ theorem conjugate_function_primal_separableSum_neg_eq_sum
 -- `∑ i, y i` and rewrite the separable conjugate term with
 -- `conjugate_function_separable_sum_eq_sum_conjugate_function`, which now uses the canonical
 -- properness owner on the block functions `g i`.
-/-- The dual objective specialized to the block-separable model agrees with the
-block dual objective from Definition 12.17, under the block-properness
-hypothesis needed for the separable-conjugate bridge. -/
+/-- For proper block penalties, the Lagrange dual objective for the separable block sum
+and diagonal duplication equals the block dual objective. -/
 theorem lagrange_dual_objective_primal_eq_dual_objective
     {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal)
     (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
@@ -289,8 +283,6 @@ theorem lagrange_dual_objective_primal_eq_dual_objective
     dual_based_proximal_gradient_lagrange_dual_objective_primal f
       (PiLp.separableSum g) (dual_block_duplication E p) y =
       q(f, g) y := by
-  -- Route correction: keep the owner intact and bridge only the adjoint and
-  -- separable-conjugate terms to the textbook block formula.
   rw [dual_based_proximal_gradient_lagrange_dual_objective_primal_apply,
     dual_block_proximal_gradient_dual_objective_apply]
   -- The two bridge lemmas exactly match the source proof: the duplication adjoint sums the blocks,
@@ -375,3 +367,459 @@ theorem bounded_dual_superlevel_distance_to_optimal_set
 end
 
 end DualBlockProximalGradient
+
+section
+
+variable {E : Type u} {p : ℕ}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+open scoped Pointwise RealInnerProductSpace
+
+namespace DualBlockMinimizationView
+
+/-- The smooth term of the block dual minimization objective evaluates the primal
+conjugate of `f` at the sum of the dual blocks. -/
+abbrev smoothTerm (f : E → EReal) : (Fin p → E) → EReal :=
+  fun w ↦ conjugate_function_primal f (∑ i : Fin p, w i)
+
+/-- The separable regularizer of the block dual minimization objective sums the
+conjugates of the block penalties evaluated at the negated dual coordinates. -/
+abbrev regularizer (g : Fin p → E → EReal) : (Fin p → E) → EReal :=
+  separableSum (fun i z ↦ conjugate_function_primal (g i) (-z))
+
+/-- The block dual minimization objective is the pointwise sum of the smooth
+conjugate term and the separable conjugate regularizer. -/
+abbrev objective (f : E → EReal) (g : Fin p → E → EReal) : (Fin p → E) → EReal :=
+  smoothTerm f + regularizer g
+
+/-- The smooth term at a block vector is the conjugate value at the sum of its coordinates. -/
+@[simp] lemma smoothTerm_apply
+    (f : E → EReal) (v : Fin p → E) :
+    smoothTerm f v = conjugate_function_primal f (∑ i : Fin p, v i) :=
+  rfl
+
+/-- The regularizer at a block vector is the sum of the conjugate penalties at its negated coordinates. -/
+@[simp] lemma regularizer_apply
+    (g : Fin p → E → EReal) (v : Fin p → E) :
+    regularizer g v = ∑ i : Fin p, conjugate_function_primal (g i) (-v i) := by
+  simp [regularizer]
+
+/-- The minimization objective at a block vector adds the smooth term to the regularizer. -/
+@[simp] lemma objective_apply
+    (f : E → EReal) (g : Fin p → E → EReal) (v : Fin p → E) :
+    objective f g v = smoothTerm f v + regularizer g v :=
+  rfl
+
+end DualBlockMinimizationView
+
+/-- For proper primal and block terms, the block dual minimization objective is
+pointwise the negation of the block dual maximization objective. -/
+lemma dual_block_dual_minimization_view_apply
+    (f : E → EReal) (g : Fin p → E → EReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    (v : Fin p → E) :
+    DualBlockMinimizationView.objective f g v =
+      - q(f, g) v := by
+  let a : EReal := conjugate_function_primal f (∑ i : Fin p, v i)
+  let b : EReal := ∑ i : Fin p, conjugate_function_primal (g i) (-v i)
+  have ha_ne_bot : a ≠ ⊥ := by
+    simpa [a, conjugate_function_primal_apply] using
+      conjugate_function_ne_bot_of_proper
+        f
+        hf_proper
+        (InnerProductSpace.toDualMap ℝ E (∑ i : Fin p, v i))
+  have hb_ne_bot : b ≠ ⊥ := by
+    refine EReal.finset_sum_ne_bot Finset.univ (fun i ↦ conjugate_function_primal (g i) (-v i)) ?_
+    intro i _
+    simpa [conjugate_function_primal_apply] using
+      conjugate_function_ne_bot_of_proper
+        (g i)
+        (hg_proper i)
+        (InnerProductSpace.toDualMap ℝ E (-v i))
+  have ha_top : -a ≠ ⊤ := by
+    intro ha_top
+    have : a = ⊥ := by
+      simpa [a] using congrArg Neg.neg ha_top
+    exact ha_ne_bot this
+  have hneg : -(-a - b) = a + b := by
+    have hraw : -(-a - b) = -(-a) + b := by
+      exact EReal.neg_sub (Or.inr hb_ne_bot) (Or.inl ha_top)
+    simpa [a, b] using hraw
+  rw [DualBlockMinimizationView.objective_apply,
+    DualBlockMinimizationView.smoothTerm_apply,
+    DualBlockMinimizationView.regularizer_apply,
+    dual_block_proximal_gradient_dual_objective_apply]
+  change a + b = -(-a - b)
+  simpa [a, b] using hneg.symm
+
+/-- For proper primal and block terms, if a dual maximizer and the comparison point
+have finite dual values, the real minimization gap equals the real dual maximization gap. -/
+lemma dual_block_minimization_view_gap_toReal_eq_dual_gap
+    (f : E → EReal) (g : Fin p → E → EReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {yBar yStar : Fin p → E}
+    (hyStar : yStar ∈ Λ*(f, g))
+    (hyStar_finite : yStar ∈ finite_domain (q(f, g)))
+    (hyBar_finite : yBar ∈ finite_domain (q(f, g))) :
+    (DualBlockMinimizationView.objective f g yBar).toReal -
+        (-EReal.toReal (q_opt(f, g))) =
+      (q_opt(f, g) - q(f, g) yBar).toReal := by
+  have hyBar_ne_top : q(f, g) yBar ≠ ⊤ := by
+    exact (mem_effective_domain.mp (mem_finite_domain.mp hyBar_finite).1).ne
+  have hyBar_ne_bot : q(f, g) yBar ≠ ⊥ := by
+    exact (mem_finite_domain.mp hyBar_finite).2
+  have hobj_real :
+      DualBlockMinimizationView.objective f g yBar =
+        (((-(q(f, g) yBar).toReal : ℝ)) : EReal) := by
+    rw [dual_block_dual_minimization_view_apply f g hf_proper hg_proper yBar]
+    simpa using congrArg Neg.neg (EReal.coe_toReal hyBar_ne_top hyBar_ne_bot).symm
+  have hgap :
+      (q_opt(f, g) - q(f, g) yBar).toReal =
+        EReal.toReal (q_opt(f, g)) - (q(f, g) yBar).toReal :=
+    dual_gap_toReal_eq_of_mem_finite_domain f g hyStar hyStar_finite hyBar_finite
+  calc
+    (DualBlockMinimizationView.objective f g yBar).toReal -
+        (-EReal.toReal (q_opt(f, g)))
+        =
+      (-(q(f, g) yBar).toReal) - (-EReal.toReal (q_opt(f, g))) := by
+        rw [hobj_real]
+        simp
+    _ = EReal.toReal (q_opt(f, g)) - (q(f, g) yBar).toReal := by
+        ring
+    _ = (q_opt(f, g) - q(f, g) yBar).toReal := by
+        symm
+        exact hgap
+
+namespace DualBlockMinimizationView
+
+/-- For proper block penalties, a block vector is in the effective domain of the
+separable regularizer exactly when every negated coordinate is in its conjugate domain. -/
+theorem mem_effective_domain_regularizer_iff
+    (g : Fin p → E → EReal)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {v : Fin p → E} :
+    v ∈ effective_domain (regularizer g) ↔
+      ∀ i : Fin p, v i ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z)) := by
+  constructor
+  · intro hv i
+    -- A single `⊤` block would force the entire separable regularizer to be `⊤`.
+    refine mem_effective_domain.mpr <| lt_top_iff_ne_top.mpr ?_
+    intro hi_top
+    have hrest_ne_bot :
+        Finset.sum (Finset.univ.erase i) (fun j ↦ conjugate_function_primal (g j) (-v j)) ≠ ⊥ := by
+      exact
+        EReal.finset_sum_ne_bot
+          (Finset.univ.erase i)
+          (fun j ↦ conjugate_function_primal (g j) (-v j))
+          (fun j _ ↦ by
+            simpa [conjugate_function_primal_apply] using
+              conjugate_function_ne_bot_of_proper
+                (g j)
+                (hg_proper j)
+                (InnerProductSpace.toDualMap ℝ E (-v j)))
+    have hsum :
+        Finset.sum Finset.univ (fun j ↦ conjugate_function_primal (g j) (-v j)) =
+          conjugate_function_primal (g i) (-v i) +
+            Finset.sum (Finset.univ.erase i) (fun j ↦ conjugate_function_primal (g j) (-v j)) := by
+      symm
+      exact Finset.add_sum_erase Finset.univ
+        (fun j ↦ conjugate_function_primal (g j) (-v j)) (Finset.mem_univ i)
+    have hreg_top : regularizer g v = ⊤ := by
+      rw [regularizer_apply, hsum, hi_top, EReal.top_add_of_ne_bot hrest_ne_bot]
+    exact (lt_top_iff_ne_top.mp (mem_effective_domain.mp hv)) hreg_top
+  · intro hv
+    -- Coordinatewise finiteness makes the finite separable sum stay below `⊤`.
+    rw [mem_effective_domain, regularizer_apply]
+    exact
+      ereal_sum_lt_top
+        Finset.univ
+        (fun i ↦ conjugate_function_primal (g i) (-v i))
+        (fun i _ ↦ mem_effective_domain.mp (hv i))
+
+end DualBlockMinimizationView
+
+/-- For proper primal and block terms, the dual value is finite if the conjugate of
+the primal term at the sum of the dual blocks and all conjugate penalties at negated blocks
+are finite above. -/
+lemma dual_value_mem_finite_domain_of_smooth_conjugate_mem_effective_domain
+    (f : E → EReal) (g : Fin p → E → EReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {v : Fin p → E}
+    (hsmooth : (∑ i : Fin p, v i) ∈ effective_domain (conjugate_function_primal f))
+    (hv : ∀ i : Fin p, v i ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z))) :
+    v ∈ finite_domain (q(f, g)) := by
+  let a : EReal := conjugate_function_primal f (∑ i : Fin p, v i)
+  let b : EReal := DualBlockMinimizationView.regularizer g v
+  have ha_ne_bot : a ≠ ⊥ := by
+    -- Properness rules out `⊥` for the smooth conjugate block at every aggregated dual vector.
+    simpa [a, conjugate_function_primal_apply] using
+      conjugate_function_ne_bot_of_proper
+        f
+        hf_proper
+        (InnerProductSpace.toDualMap ℝ E (∑ i : Fin p, v i))
+  have ha_lt_top : a < ⊤ := by
+    -- The helper hypothesis contributes exactly the missing upper finiteness of the smooth term.
+    simpa [a] using mem_effective_domain.mp hsmooth
+  have hb_eff : v ∈ effective_domain (DualBlockMinimizationView.regularizer g) := by
+    -- The coordinatewise conjugate-domain hypotheses exactly reassemble into
+    -- regularizer finiteness.
+    exact
+      (DualBlockMinimizationView.mem_effective_domain_regularizer_iff
+        g hg_proper).2 hv
+  have hb_lt_top : b < ⊤ := by
+    simpa [b] using mem_effective_domain.mp hb_eff
+  have hb_ne_bot : b ≠ ⊥ := by
+    -- Properness of each block penalty keeps every conjugate term, hence their finite sum, above
+    -- `⊥`.
+    rw [show b = ∑ i : Fin p, conjugate_function_primal (g i) (-v i) by simp [b]]
+    refine EReal.finset_sum_ne_bot Finset.univ (fun i ↦ conjugate_function_primal (g i) (-v i)) ?_
+    intro i _
+    simpa [conjugate_function_primal_apply] using
+      conjugate_function_ne_bot_of_proper
+        (g i)
+        (hg_proper i)
+        (InnerProductSpace.toDualMap ℝ E (-v i))
+  have hobj_ne_bot : DualBlockMinimizationView.objective f g v ≠ ⊥ := by
+    -- The minimization-view objective is a sum of two non-`⊥` terms.
+    rw [DualBlockMinimizationView.objective_apply]
+    change a + b ≠ ⊥
+    exact EReal.add_ne_bot_iff.mpr ⟨ha_ne_bot, hb_ne_bot⟩
+  have hobj_ne_top : DualBlockMinimizationView.objective f g v ≠ ⊤ := by
+    -- The same decomposition stays below `⊤` because both summands are finite above.
+    rw [DualBlockMinimizationView.objective_apply]
+    change a + b ≠ ⊤
+    exact ne_of_lt <| EReal.add_lt_top (ne_of_lt ha_lt_top) (ne_of_lt hb_lt_top)
+  have hq_ne_top : q(f, g) v ≠ ⊤ := by
+    -- The sign relation transfers the exclusion of `⊥` for the minimization objective to
+    -- the exclusion of `⊤` for `q`.
+    intro hq_top
+    have hobj_bot : DualBlockMinimizationView.objective f g v = ⊥ := by
+      rw [dual_block_dual_minimization_view_apply f g hf_proper hg_proper v, hq_top]
+      simp
+    exact hobj_ne_bot hobj_bot
+  have hq_ne_bot : q(f, g) v ≠ ⊥ := by
+    -- The same transport turns non-`⊤` of the minimization view into non-`⊥` of `q`.
+    intro hq_bot
+    have hobj_top : DualBlockMinimizationView.objective f g v = ⊤ := by
+      rw [dual_block_dual_minimization_view_apply f g hf_proper hg_proper v, hq_bot]
+      simp
+    exact hobj_ne_top hobj_top
+  exact
+    mem_finite_domain.mpr
+      ⟨mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hq_ne_top), hq_ne_bot⟩
+
+/-- In a finite-dimensional dual block proximal-gradient problem, the dual value is
+finite if every conjugate penalty evaluated at its negated dual block is finite above. -/
+lemma dual_value_mem_finite_domain_of_coordinatewise_dual_term
+    [FiniteDimensional ℝ E]
+    (σ : PosReal) (f : E → EReal) (g : Fin p → E → EReal)
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {v : Fin p → E}
+    (hv : ∀ i : Fin p, v i ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z))) :
+    v ∈ finite_domain (q(f, g)) := by
+  have hconj_finite :
+      ∀ z : E, conjugate_function_primal f z ≠ ⊥ ∧ conjugate_function_primal f z < ⊤ := by
+    intro z
+    have hfin :=
+      conjugate_function_finite_of_proper_closed_strongConvexOn
+        (σ : ℝ)
+        σ.2
+        f
+        h_problem.toIsProperExtendedRealFunction
+        h_problem.f_closed
+        h_problem.f_strongly_convex
+        (InnerProductSpace.toDual ℝ E z)
+    simpa [conjugate_function_strongDual, conjugate_function_primal_apply, conjugate_function]
+      using hfin
+  have hsmooth :
+      (∑ i : Fin p, v i) ∈ effective_domain (conjugate_function_primal f) := by
+    exact mem_effective_domain.mpr (hconj_finite _).2
+  exact
+    dual_value_mem_finite_domain_of_smooth_conjugate_mem_effective_domain
+      f
+      g
+      h_problem.toIsProperExtendedRealFunction
+      h_problem.g_proper
+      hsmooth
+      hv
+
+/-- For proper primal and block terms, a finite dual value implies that each
+negated dual coordinate belongs to the effective domain of its block conjugate. -/
+lemma block_dual_term_mem_effective_domain_of_mem_finite_domain
+    (f : E → EReal) (g : Fin p → E → EReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    {v : Fin p → E} (hv : v ∈ finite_domain (q(f, g))) (i : Fin p) :
+    v i ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z)) := by
+  let a : EReal := conjugate_function_primal f (∑ j : Fin p, v j)
+  have ha_ne_bot : a ≠ ⊥ := by
+    -- Properness already keeps the smooth conjugate block away from `⊥`.
+    simpa [a, conjugate_function_primal_apply] using
+      conjugate_function_ne_bot_of_proper
+        f
+        hf_proper
+        (InnerProductSpace.toDualMap ℝ E (∑ j : Fin p, v j))
+  have hobj_ne_top : DualBlockMinimizationView.objective f g v ≠ ⊤ := by
+    -- Rewriting `objective = -q` turns the `⊥`-exclusion for `q` into the needed `⊤`-exclusion.
+    rw [dual_block_dual_minimization_view_apply f g hf_proper hg_proper v]
+    simpa [EReal.neg_eq_top_iff] using (mem_finite_domain.mp hv).2
+  have hreg_ne_top : DualBlockMinimizationView.regularizer g v ≠ ⊤ := by
+    intro hreg_top
+    have hobj_top : DualBlockMinimizationView.objective f g v = ⊤ := by
+      have hreg_top' : ∑ j : Fin p, conjugate_function_primal (g j) (-v j) = ⊤ := by
+        simpa [DualBlockMinimizationView.regularizer_apply] using hreg_top
+      rw [DualBlockMinimizationView.objective_apply,
+        DualBlockMinimizationView.smoothTerm_apply,
+        DualBlockMinimizationView.regularizer_apply]
+      rw [hreg_top', EReal.add_top_of_ne_bot ha_ne_bot]
+    exact hobj_ne_top hobj_top
+  have hreg :
+      v ∈ effective_domain (DualBlockMinimizationView.regularizer g) := by
+    -- Finiteness of the whole minimization-view objective forces the regularizer below `⊤`.
+    exact mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hreg_ne_top)
+  -- Once the regularizer is finite, the coordinatewise bridge recovers the requested block.
+  exact
+    (DualBlockMinimizationView.mem_effective_domain_regularizer_iff
+      g hg_proper).1 hreg i
+
+/-- For proper primal and block terms, an initial point with finite dual value
+belongs to the effective domain of the separable conjugate regularizer. -/
+lemma initial_dual_point_mem_effective_domain_minimization_view
+    (f : E → EReal) (g : Fin p → E → EReal)
+    (y0 : Fin p → E)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
+    (hy0_finite : y0 ∈ finite_domain (q(f, g))) :
+    y0 ∈ effective_domain (DualBlockMinimizationView.regularizer g) := by
+  have hy0_blocks :
+      ∀ i : Fin p, y0 i ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z)) := by
+    -- Recover each coordinatewise conjugate-domain condition from the finite dual value.
+    intro i
+    exact
+      block_dual_term_mem_effective_domain_of_mem_finite_domain
+        f
+        g
+        hf_proper
+        hg_proper
+        hy0_finite
+        i
+  -- Reassemble the separable regularizer domain from the blockwise data.
+  exact
+    (DualBlockMinimizationView.mem_effective_domain_regularizer_iff
+      g hg_proper).2 hy0_blocks
+
+/-- In a finite-dimensional dual block proximal-gradient problem, every point
+in a single primal-representation block update from a finite dual point has finite dual value. -/
+lemma dual_block_primal_y_step_mem_finite_domain
+    [FiniteDimensional ℝ E]
+    (σ : PosReal) (f : E → EReal) (g : Fin p → E → EReal)
+    (h_problem : IsDualBlockProximalGradientProblem f g σ)
+    {xTilde : E} {v yNext : Fin p → E} {i : Fin p}
+    (hv : v ∈ finite_domain (q(f, g)))
+    (hyNext : yNext ∈ dual_block_proximal_gradient_primal_y_step g σ xTilde v i) :
+    yNext ∈ finite_domain (q(f, g)) := by
+  rcases (mem_dual_block_proximal_gradient_primal_y_step_iff.mp hyNext) with
+    ⟨yiNext, hyiNext, hyupdate⟩
+  have hcoords :
+      ∀ j : Fin p, yNext j ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g j) (-z)) := by
+    intro j
+    by_cases hji : j = i
+    · subst j
+      rcases (mem_dual_proximal_gradient_primal_y_step_iff.mp hyiNext) with
+        ⟨u, hu, hyiEq⟩
+      have hp_support :=
+        scaled_proximal_support_of_mem
+          (g i)
+          (h_problem.g_proper i)
+          (h_problem.g_convex i)
+          (σ⁻¹)
+          hu
+      rcases hp_support with ⟨hp_eff, hsupport⟩
+      have hσ_ne : (σ : ℝ) ≠ 0 := ne_of_gt σ.2
+      have hvector :
+          (1 / (σ⁻¹ : PosReal) : ℝ) •
+              ((xTilde - ((σ⁻¹ : PosReal) : ℝ) • v i) - u) =
+            -yiNext := by
+        -- Normalize the active-block proximal displacement to the final dual variable `-yiNext`.
+        rw [hyiEq]
+        have hσ :
+            (1 / (σ⁻¹ : PosReal) : ℝ) = (σ : ℝ) := by
+          change (1 : ℝ) / ((σ : ℝ)⁻¹) = (σ : ℝ)
+          field_simp [hσ_ne]
+        rw [hσ, smul_sub, smul_sub, smul_smul]
+        have hcancel : (σ : ℝ) * (((σ⁻¹ : PosReal) : ℝ)) = 1 := by
+          change (σ : ℝ) * ((σ : ℝ)⁻¹) = 1
+          field_simp [hσ_ne]
+        rw [hcancel, one_smul]
+        simp [LinearMap.id_apply]
+        abel
+      have hsub :
+          (InnerProductSpace.toDualMap ℝ E (-yiNext) : Module.Dual ℝ E) ∈
+            subdifferential (g i) u := by
+        -- Convert the scaled proximal support inequality into an unscaled subgradient witness.
+        have hshift : (u - yiNext) - u = -yiNext := by
+          abel
+        have hsupport_shift :
+            u ∈ effective_domain (g i) ∧
+              ∀ y ∈ effective_domain (g i),
+                ((inner ℝ ((u - yiNext) - u) (y - u) : ℝ) : EReal) ≤ g i y - g i u := by
+          refine ⟨hp_eff, ?_⟩
+          intro y hy
+          calc
+            ((inner ℝ ((u - yiNext) - u) (y - u) : ℝ) : EReal)
+                = ((inner ℝ (-yiNext) (y - u) : ℝ) : EReal) := by
+                    rw [hshift]
+            _ =
+                ((inner ℝ
+                    ((1 / (σ⁻¹ : PosReal) : ℝ) •
+                      ((xTilde - ((σ⁻¹ : PosReal) : ℝ) • v i) - u))
+                    (y - u) : ℝ) : EReal) := by
+                      rw [← hvector]
+            _ ≤ g i y - g i u := hsupport y hy
+        have hstrong :
+            InnerProductSpace.toDualMap ℝ E (-yiNext) ∈ strongDualSubdifferential (g i) u := by
+          simpa only [hshift] using
+            (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
+              (g i) (h_problem.g_proper i) (u - yiNext) u).2 hsupport_shift
+        exact mem_strongDualSubdifferential.mp hstrong
+      have hyi_eff :
+          yiNext ∈ effective_domain (fun z : E ↦ conjugate_function_primal (g i) (-z)) := by
+        -- A subgradient witness at the active proximal point places `-yiNext` in the conjugate
+        -- domain.
+        simpa [conjugate_function_primal_apply] using
+          mem_effective_domain_conjugate_function_of_mem_subdifferential
+            (g i)
+            (h_problem.g_proper i)
+            hsub
+      have hsame : yNext i = yiNext := by
+        -- The selected coordinate is exactly the updated active block.
+        have hsame' := congrArg (fun y : Fin p → E ↦ y i) hyupdate
+        simpa [block_coordinate_update_apply_same] using hsame'.symm
+      simpa [hsame] using hyi_eff
+    · have hrest : yNext j = v j := by
+        -- All inactive coordinates remain unchanged by the block update.
+        have hrest' := congrArg (fun y : Fin p → E ↦ y j) hyupdate
+        have hupdatej : block_coordinate_update v i (yiNext - v i) j = v j := by
+          simp [block_coordinate_update_apply_ne, hji]
+        exact hrest'.symm.trans hupdatej
+      simpa [hrest] using
+        block_dual_term_mem_effective_domain_of_mem_finite_domain
+          f
+          g
+          h_problem.toIsProperExtendedRealFunction
+          h_problem.g_proper
+          hv
+          j
+  -- Reassemble the coordinatewise conjugate-domain invariant into finiteness of the full dual
+  -- value.
+  exact
+    dual_value_mem_finite_domain_of_coordinatewise_dual_term
+      σ
+      f
+      g
+      h_problem
+      hcoords
+
+end

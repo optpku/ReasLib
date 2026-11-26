@@ -201,6 +201,44 @@ theorem update_posDef [DecidableEq ι] {B : Matrix ι ι ℝ} (hB : B.PosDef)
       nlinarith
   simpa only [star_trivial] using hformpos
 
+/-- Simultaneously scaling both secant vectors by a nonzero scalar leaves the BFGS
+rank-two update unchanged. -/
+theorem update_smul {c : ℝ} (hc : c ≠ 0) (B : Matrix ι ι ℝ)
+    (s y : EuclideanSpace ℝ ι) :
+    update B (c • s) (c • y) = update B s y := by
+  -- Bilinearity contributes the same factor `c ^ 2` to each denominator and numerator.
+  classical
+  have hquadratic : dotProduct (c • s.ofLp) (Matrix.mulVec B (c • s.ofLp)) =
+      c ^ 2 * dotProduct s.ofLp (Matrix.mulVec B s.ofLp) := by
+    rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul]
+    simp only [smul_eq_mul]
+    ring
+  have hsecant : dotProduct (c • s.ofLp) (c • y.ofLp) =
+      c ^ 2 * dotProduct s.ofLp y.ofLp := by
+    rw [smul_dotProduct, dotProduct_smul]
+    simp only [smul_eq_mul]
+    ring
+  have hstepRank : Matrix.vecMulVec (c • s.ofLp) (c • s.ofLp) =
+      c ^ 2 • Matrix.vecMulVec s.ofLp s.ofLp := by
+    rw [Matrix.smul_vecMulVec, Matrix.vecMulVec_smul, smul_smul]
+    congr 1
+    ring
+  have hgradientRank : Matrix.vecMulVec (c • y.ofLp) (c • y.ofLp) =
+      c ^ 2 • Matrix.vecMulVec y.ofLp y.ofLp := by
+    rw [Matrix.smul_vecMulVec, Matrix.vecMulVec_smul, smul_smul]
+    congr 1
+    ring
+  have hcancel (a : ℝ) (M : Matrix ι ι ℝ) :
+      (c ^ 2 * a)⁻¹ • (c ^ 2 • M) = a⁻¹ • M := by
+    rw [mul_inv_rev, smul_smul, mul_assoc,
+      inv_mul_cancel₀ (pow_ne_zero 2 hc), mul_one]
+  rw [update_def, update_def]
+  simp only [WithLp.ofLp_smul]
+  -- Inverting the scalar product cancels that nonzero quadratic factor independently
+  -- of whether either secant denominator itself vanishes.
+  rw [hquadratic, hsecant, hstepRank, hgradientRank, Matrix.mul_smul,
+    Matrix.smul_mul, hcancel, hcancel]
+
 end Update
 
 section SearchDirection
@@ -232,6 +270,29 @@ theorem searchDirection_spec {B : Matrix ι ι ℝ} (hB : B.PosDef)
     rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv B hdet, Matrix.one_mulVec]
   simpa only [searchDirection, ContinuousLinearEquiv.apply_symm_apply, EuclideanSpace.equiv,
     PiLp.coe_continuousLinearEquiv, Matrix.mulVec_neg] using congrArg Neg.neg hinv
+
+/-- A positive-definite matrix equation `C s = -a g` identifies `s` as `a` times
+the search direction for `g`. -/
+theorem eq_smul_searchDirection_of_mulVec_eq_neg_smul
+    {C : Matrix ι ι ℝ} (hC : C.PosDef) {s g : EuclideanSpace ℝ ι} {a : ℝ}
+    (hCs : Matrix.mulVec C s.ofLp = -(a • g).ofLp) :
+    s = a • BFGS.searchDirection C g := by
+  -- Apply the injective positive-definite matrix to both sides and use the solve equation.
+  apply WithLp.ofLp_injective 2
+  apply Matrix.mulVec_injective_of_isUnit hC.isUnit
+  have hDirectionSpec : Matrix.mulVec C (BFGS.searchDirection C g).ofLp = -g.ofLp :=
+    searchDirection_spec hC g
+  rw [hCs]
+  simp only [WithLp.ofLp_smul, Matrix.mulVec_smul, hDirectionSpec, smul_neg]
+
+/-- Scaling the gradient by a real scalar scales the associated BFGS search
+direction by the same scalar. -/
+theorem searchDirection_smul
+    (B : Matrix ι ι ℝ) (g : EuclideanSpace ℝ ι) (c : ℝ) :
+    searchDirection B (c • g) = c • searchDirection B g := by
+  -- Move the scalar through each linear operation in the search direction.
+  simp only [searchDirection_def, map_smul, Matrix.mulVec_smul]
+  rw [← smul_neg, map_smul]
 
 end SearchDirection
 

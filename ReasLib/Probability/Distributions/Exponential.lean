@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.Distributions.Exponential
 public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic.FieldSimp
@@ -83,6 +84,8 @@ open Filter
 open scoped ENNReal ProbabilityTheory Topology
 
 universe u
+
+section
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {P : Measure Ω} [IsProbabilityMeasure P] {X : Ω → ℝ}
@@ -799,5 +802,111 @@ theorem hasLaw_expMeasure_iff_tail_eq_exp_mul_tail
     have hStep := hTail s t hs ht
     rw [expMeasure_Ioi_eq_exp_of_nonneg hθ ht]
     simpa using hStep
+
+end
+
+/-- Under a product of positive-rate exponential laws, the integral of the indicator of
+`{(x, y) | x < y}` is the first marginal's average of the second marginal's strict upper tail. -/
+private lemma integral_indicator_lt_expMeasure_prod {θ ρ : ℝ} (hθ : 0 < θ) (hρ : 0 < ρ) :
+    ∫ z, Set.indicator {p : ℝ × ℝ | p.1 < p.2} (fun _ ↦ (1 : ℝ)) z
+        ∂((expMeasure θ).prod (expMeasure ρ)) =
+      ∫ x, (expMeasure ρ).real (Set.Ioi x) ∂expMeasure θ := by
+  have hFinθ : IsFiniteMeasure (expMeasure θ) :=
+    ⟨by rw [(isProbabilityMeasure_expMeasure hθ).measure_univ]; exact ENNReal.one_lt_top⟩
+  have hFinρ : IsFiniteMeasure (expMeasure ρ) :=
+    ⟨by rw [(isProbabilityMeasure_expMeasure hρ).measure_univ]; exact ENNReal.one_lt_top⟩
+  have hFinProd := @Measure.prod.instIsFiniteMeasure _ _ _ _ _ _ hFinθ hFinρ
+  have hIntegrable :
+      Integrable (Set.indicator {p : ℝ × ℝ | p.1 < p.2} (fun _ ↦ (1 : ℝ)))
+        ((expMeasure θ).prod (expMeasure ρ)) := by
+    exact ((integrable_const_iff_isFiniteMeasure one_ne_zero).2 hFinProd).indicator
+      (measurableSet_lt measurable_fst measurable_snd)
+  -- Fubini computes the integral by vertical sections.
+  rw [@integral_prod ℝ ℝ ℝ _ _ _ _ _
+    (@instSFiniteOfSigmaFinite _ _ _ (@IsFiniteMeasure.toSigmaFinite _ _ _ hFinρ)) _
+    (@instSFiniteOfSigmaFinite _ _ _ (@IsFiniteMeasure.toSigmaFinite _ _ _ hFinθ)) _ hIntegrable]
+  refine integral_congr_ae ?_
+  filter_upwards with x
+  -- At a fixed first coordinate `x`, the vertical section of the region is `Ioi x`.
+  have hSection :
+      (fun y ↦ Set.indicator {p : ℝ × ℝ | p.1 < p.2} (fun _ ↦ (1 : ℝ)) (x, y)) =
+        Set.indicator (Set.Ioi x) (fun _ ↦ (1 : ℝ)) := by
+    funext y
+    simp [Set.indicator]
+  rw [hSection]
+  exact integral_indicator_one measurableSet_Ioi
+
+/-- The strict upper-tail mass of an exponential law of positive rate `ρ` is
+`Real.exp (-(ρ * x))` for nonnegative thresholds `x` and `1` for negative thresholds. -/
+theorem expMeasure_real_Ioi {ρ x : ℝ} (hρ : 0 < ρ) :
+    (expMeasure ρ).real (Set.Ioi x) = if 0 ≤ x then Real.exp (-(ρ * x)) else 1 := by
+  have hProb := isProbabilityMeasure_expMeasure hρ
+  -- Compute the strict tail as the complement of the CDF on the closed lower ray.
+  rw [← Set.compl_Iic,
+    @probReal_compl_eq_one_sub _ _ _ (Set.Iic x) hProb measurableSet_Iic,
+    ← @cdf_eq_real (expMeasure ρ) hProb x, cdf_expMeasure_eq hρ x]
+  by_cases hx : 0 ≤ x <;> simp [hx]
+
+/-- The average of the survival function of a positive-rate exponential law with rate `ρ`
+against a positive-rate exponential law with rate `θ` is `θ / (θ + ρ)`. -/
+private lemma integral_expMeasure_survival {θ ρ : ℝ} (hθ : 0 < θ) (hρ : 0 < ρ) :
+    ∫ x, (if 0 ≤ x then Real.exp (-(ρ * x)) else 1) ∂expMeasure θ = θ / (θ + ρ) := by
+  -- Rewrite `expMeasure θ` by its density and evaluate the remaining exponential
+  -- integral on `(0, ∞)` using the Gamma-function identity at shape parameter `1`.
+  rw [integral_expMeasure_eq_integral_density hθ]
+  have hIndicator :
+      (fun x ↦ exponentialPDFReal θ x * (if 0 ≤ x then Real.exp (-(ρ * x)) else 1)) =
+        Set.indicator (Set.Ici 0) (fun x ↦ θ * Real.exp (-((θ + ρ) * x))) := by
+    funext x
+    by_cases hx : 0 ≤ x
+    · simp [exponentialPDFReal, gammaPDFReal, hx]
+      rw [mul_assoc, ← Real.exp_add]
+      congr 2
+      ring
+    · simp [exponentialPDFReal, gammaPDFReal, hx]
+  rw [hIndicator, integral_indicator measurableSet_Ici, integral_Ici_eq_integral_Ioi]
+  have hRewrite :
+      (fun x ↦ θ * Real.exp (-((θ + ρ) * x))) =
+        fun x ↦ θ * (x ^ ((1 : ℝ) - 1) * Real.exp (-((θ + ρ) * x))) := by
+    -- Use the Gamma integral with shape parameter `1`.
+    funext x
+    rw [show ((1 : ℝ) - 1) = 0 by norm_num, Real.rpow_zero]
+    ring
+  rw [hRewrite, integral_const_mul,
+    Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 1) (r := θ + ρ) (by norm_num) (add_pos hθ hρ)]
+  rw [Real.Gamma_one, Real.rpow_one]
+  simp [div_eq_mul_inv]
+
+/-- For independent real random variables with exponential laws of positive rates `θ` and `ρ`,
+the probability that the first variable is strictly smaller than the second is `θ / (θ + ρ)`. -/
+theorem IndepFun.measureReal_lt_of_hasLaw_expMeasure
+    {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {X Y : Ω → ℝ} {θ ρ : ℝ}
+    (hX : HasLaw X (expMeasure θ) P)
+    (hY : HasLaw Y (expMeasure ρ) P)
+    (hXY : X ⟂ᵢ[P] Y)
+    (hθ : 0 < θ) (hρ : 0 < ρ) :
+    P.real {ω | X ω < Y ω} = θ / (θ + ρ) := by
+  have hProb := hX.isProbabilityMeasure_iff.2 (isProbabilityMeasure_expMeasure hθ)
+  have hFinite : IsFiniteMeasure P :=
+    ⟨by rw [hProb.measure_univ]; exact ENNReal.one_lt_top⟩
+  -- Independence gives the product of the two marginal laws as the law of the pair.
+  have hPair := @IndepFun.hasLaw_prod Ω ℝ _ _ X _ P hFinite ℝ _ _ Y hX hY hXY
+  have hRegion : MeasurableSet {p : ℝ × ℝ | p.1 < p.2} :=
+    measurableSet_lt measurable_fst measurable_snd
+  calc
+    P.real {ω | X ω < Y ω} =
+        ((expMeasure θ).prod (expMeasure ρ)).real {p : ℝ × ℝ | p.1 < p.2} :=
+      -- Transport the strict-order event along the joint law of the pair.
+      hPair.measureReal_eq hRegion
+    _ = ∫ z, Set.indicator {p : ℝ × ℝ | p.1 < p.2} (fun _ ↦ (1 : ℝ)) z
+        ∂((expMeasure θ).prod (expMeasure ρ)) :=
+      (integral_indicator_one hRegion).symm
+    _ = ∫ x, (expMeasure ρ).real (Set.Ioi x) ∂expMeasure θ :=
+      integral_indicator_lt_expMeasure_prod hθ hρ
+    _ = ∫ x, (if 0 ≤ x then Real.exp (-(ρ * x)) else 1) ∂expMeasure θ := by
+      refine integral_congr_ae ?_
+      filter_upwards with x
+      rw [expMeasure_real_Ioi hρ]
+    _ = θ / (θ + ρ) := integral_expMeasure_survival hθ hρ
 
 end ProbabilityTheory

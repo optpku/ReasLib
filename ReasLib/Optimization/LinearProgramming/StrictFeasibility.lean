@@ -3,6 +3,7 @@ module
 public import ReasLib.Optimization.LinearProgramming
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Matrix.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 open scoped Matrix
@@ -146,3 +147,63 @@ theorem exists_mem_polyhedron_le_set_strict_on_finset
     intro i hi
     rw [hI_empty] at hi
     exact False.elim (Finset.notMem_empty i hi)
+
+/-- Once a common decreasing direction is available, a sufficiently large nonnegative shift along
+it restores all omitted inequalities simultaneously. -/
+lemma exists_feasible_shift_of_common_drop_direction
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (I' : Set (Fin m))
+    {y d : Fin n → ℝ}
+    (hy : ∀ i : Fin m, i ∈ I' → (A *ᵥ y) i ≤ b i)
+    (hd_zero : ∀ j : Fin m, j ∈ I' → (A *ᵥ d) j = 0)
+    (hd_strict : ∀ j : Fin m, j ∉ I' → (A *ᵥ d) j < 0) :
+    ∃ t : ℝ, 0 ≤ t ∧ ∀ i : Fin m, (A *ᵥ (y + t • d)) i ≤ b i := by
+  classical
+  let threshold : Fin m → ℝ := fun i ↦
+    if hi : i ∈ I' then
+      0
+    else
+      max 0 (((A *ᵥ y) i - b i) / (-(A *ᵥ d) i))
+  let t : ℝ := ∑ i : Fin m, threshold i
+  refine ⟨t, ?_, ?_⟩
+  · exact Finset.sum_nonneg fun i _ ↦ by
+      by_cases hi : i ∈ I'
+      · simp [threshold, hi]
+      · simp [threshold, hi]
+  · intro i
+    have ht_ge : threshold i ≤ t := by
+      exact Finset.univ.single_le_sum
+        (fun j _ ↦ by
+          by_cases hj : j ∈ I'
+          · simp [threshold, hj]
+          · simp [threshold, hj])
+        (by simp)
+    by_cases hi : i ∈ I'
+    · have hrow_zero : (A *ᵥ d) i = 0 := hd_zero i hi
+      calc
+        (A *ᵥ (y + t • d)) i
+            = (A *ᵥ y) i + t * (A *ᵥ d) i := by
+                rw [Matrix.mulVec_add, Matrix.mulVec_smul]
+                simp
+        _ = (A *ᵥ y) i := by simp [hrow_zero]
+        _ ≤ b i := hy i hi
+    · have hden_pos : 0 < -(A *ᵥ d) i := by
+        linarith [hd_strict i hi]
+      have hratio_le_threshold :
+          ((A *ᵥ y) i - b i) / (-(A *ᵥ d) i) ≤ threshold i := by
+        simp [threshold, hi]
+      have hratio_le_t :
+          ((A *ᵥ y) i - b i) / (-(A *ᵥ d) i) ≤ t :=
+        le_trans hratio_le_threshold ht_ge
+      have hscaled :
+          (A *ᵥ y) i - b i ≤ t * (-(A *ᵥ d) i) := by
+        exact (div_le_iff₀ hden_pos).mp hratio_le_t
+      calc
+        (A *ᵥ (y + t • d)) i
+            = (A *ᵥ y) i + t * (A *ᵥ d) i := by
+                rw [Matrix.mulVec_add, Matrix.mulVec_smul]
+                simp
+        _ ≤ b i := by
+          nlinarith

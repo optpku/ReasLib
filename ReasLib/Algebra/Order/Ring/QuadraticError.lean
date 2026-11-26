@@ -101,4 +101,10 @@ theorem quadratic_gap_bounds_and_pos_of_lead_one
 
 end Real
 
+/-- The mixed quadratic expression `a² + b² - a * b` is bounded below by `3a² / 4`,
+with equality at `b = a / 2`. -/
+lemma mixed_quadratic_lower_bound_three_quarters (a b : ℝ) :
+    (3 / 4 : ℝ) * a ^ (2 : ℕ) ≤ a ^ (2 : ℕ) + b ^ (2 : ℕ) - a * b := by
+  nlinarith [sq_nonneg (a / 2 - b)]
+
 end

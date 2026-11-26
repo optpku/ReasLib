@@ -41,6 +41,16 @@ abbrev separableSum (f : ∀ i, E i → EReal) : PiLp (2 : ENNReal) E → EReal 
     PiLp.separableSum f x = ∑ i, f i (x i) :=
   rfl
 
+/-- Scaling a separable sum on a finite dependent `PiLp` product by a nonnegative
+extended real `a ≠ ⊤` is equivalent to scaling each coordinate function by `a`. -/
+theorem smul_separableSum (f : ∀ i, E i → EReal) (a : EReal) (ha : 0 ≤ a)
+    (ha_top : a ≠ ⊤) :
+    a • PiLp.separableSum f = PiLp.separableSum (fun i ↦ a • f i) := by
+  funext x
+  rw [Pi.smul_apply, PiLp.separableSum_apply, PiLp.separableSum_apply]
+  simp_rw [Pi.smul_apply, smul_eq_mul]
+  exact EReal.mul_finset_sum_of_nonneg_of_ne_top a ha ha_top Finset.univ (fun i ↦ f i (x i))
+
 end PiLp
 
 end SeparableSum

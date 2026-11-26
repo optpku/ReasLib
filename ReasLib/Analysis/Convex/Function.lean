@@ -17,6 +17,7 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
+public import ReasLib.Data.EReal.Operations
 import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
@@ -1208,6 +1209,80 @@ theorem is_convex_function_iSup {ι : Type v} {f : ι → E → EReal}
   exact convex_iInter fun i ↦ (is_convex_function_iff_convex_real_epigraph (f i)).1 (hf i)
 
 end
+
+namespace ERealFunction
+
+variable {H : Type u}
+
+/-- Multiplying by a strictly positive real preserves the effective domain. -/
+private theorem mem_effective_domain_posReal_smul_iff (a : PosReal)
+    (f : H → Set.Ioi (⊥ : EReal)) (x : H) :
+    x ∈ effective_domain (fun y : H ↦ ((a • f) y : EReal)) ↔
+      x ∈ effective_domain (fun y : H ↦ (f y : EReal)) := by
+  rw [mem_effective_domain_iff_ne_top, mem_effective_domain_iff_ne_top, posReal_smul_apply]
+  constructor
+  · intro hmul htop
+    -- If the original value were `⊤`, positive scaling would stay `⊤`, contradicting finiteness.
+    exact hmul (by simpa [htop] using EReal.coe_mul_top_of_pos a.2)
+  · intro hf
+    -- Positive scaling cannot create `⊤` from a value already below `⊤`.
+    rw [EReal.mul_ne_top]
+    refine ⟨Or.inl (EReal.coe_ne_bot (a : ℝ)), Or.inl (EReal.coe_nonneg.mpr a.2.le),
+      Or.inl (EReal.coe_ne_top (a : ℝ)), Or.inr hf⟩
+
+variable [AddCommGroup H] [Module ℝ H]
+
+/-- The ordinary pointwise sum of two `]-∞,+∞]`-valued functions has a convex real-height
+epigraph if both summands have convex real-height epigraphs. -/
+theorem convex_epigraph_pointwiseAdd
+    {f g : H → Set.Ioi (⊥ : EReal)}
+    (hf : Convex ℝ (realEpigraph fun x : H ↦ (f x : EReal)))
+    (hg : Convex ℝ (realEpigraph fun x : H ↦ (g x : EReal))) :
+    Convex ℝ (realEpigraph fun x : H ↦ (pointwiseAdd f g x : EReal)) := by
+  have hadd := is_convex_function_pointwise_add
+    (f := fun x : H ↦ (f x : EReal)) (g := fun x : H ↦ (g x : EReal))
+    hf hg (fun x ↦ ne_of_gt (f x).property) (fun x ↦ ne_of_gt (g x).property)
+  simpa only [is_convex_function, realEpigraph, Pi.add_apply, pointwiseAdd_apply] using hadd
+
+-- Apply the Jensen inequality on the effective domain, then multiply by the positive
+-- scalar and use the same inequality criterion for the scaled function.
+/-- Every strictly positive pointwise scalar multiple of a `]-∞,+∞]`-valued function
+with a convex real-height epigraph again has a convex real-height epigraph. -/
+theorem convex_epigraph_smul
+    {f : H → Set.Ioi (⊥ : EReal)}
+    (hf : Convex ℝ (realEpigraph fun x : H ↦ (f x : EReal)))
+    (a : PosReal) :
+    Convex ℝ (realEpigraph fun x : H ↦ ((a • f) x : EReal)) := by
+  refine (convex_epigraph_iff_jensen_on_dom _).2 ?_
+  intro x y hx hy α hα hα_lt_one
+  have hx' := (mem_effective_domain_posReal_smul_iff a f x).1 hx
+  have hy' := (mem_effective_domain_posReal_smul_iff a f y).1 hy
+  have ha_nonneg : (0 : EReal) ≤ (a : EReal) := EReal.coe_nonneg.mpr a.2.le
+  have ha_ne_top : (a : EReal) ≠ ⊤ := EReal.coe_ne_top (a : ℝ)
+  have hJ :=
+    (convex_epigraph_iff_jensen_on_dom (fun z : H ↦ (f z : EReal))).1 hf
+      hx' hy' hα hα_lt_one
+  have hscaled :
+      (a : EReal) * (f (α • x + (1 - α) • y) : EReal) ≤
+        (a : EReal) *
+          ((α : EReal) * (f x : EReal) + (((1 - α : ℝ) : EReal) * (f y : EReal))) :=
+    mul_le_mul_of_nonneg_left hJ ha_nonneg
+  -- Multiply the Jensen inequality by the positive scalar and distribute it across the rhs.
+  calc
+    ((a • f) (α • x + (1 - α) • y) : EReal)
+        = (a : EReal) * (f (α • x + (1 - α) • y) : EReal) := by
+            rw [posReal_smul_apply]
+    _ ≤ (a : EReal) *
+          ((α : EReal) * (f x : EReal) + (((1 - α : ℝ) : EReal) * (f y : EReal))) := hscaled
+    _ = (a : EReal) * ((α : EReal) * (f x : EReal)) +
+          (a : EReal) * ((((1 - α : ℝ) : EReal) * (f y : EReal))) := by
+            rw [EReal.left_distrib_of_nonneg_of_ne_top ha_nonneg ha_ne_top]
+    _ = (α : EReal) * ((a • f) x : EReal) +
+          (((1 - α : ℝ) : EReal) * ((a • f) y : EReal)) := by
+            rw [posReal_smul_apply, posReal_smul_apply]
+            simp [mul_assoc, mul_left_comm, mul_comm]
+
+end ERealFunction
 
 section
 

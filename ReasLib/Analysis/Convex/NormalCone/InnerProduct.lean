@@ -1,0 +1,119 @@
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import ReasLib.Analysis.Convex.InnerPolarCone
+public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
+open scoped InnerProductSpace Pointwise
+
+universe u
+
+namespace Set
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The normal cone to `C` at `x ∈ C` consists of the vectors whose extended-real
+inner-product supremum on `C - x` is nonpositive. It is empty when `x ∉ C`. -/
+noncomputable def normalCone (C : Set H) (x : H) : Set H :=
+  {u : H | x ∈ C ∧ SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0}
+
+/-- A vector belongs to the normal cone to `C` at `x` exactly when `x ∈ C` and its inner
+product with every displacement `z - x` from `x` to a point `z ∈ C` is nonpositive. -/
+theorem mem_normalCone_iff {C : Set H} {x u : H} :
+    u ∈ normalCone C x ↔ x ∈ C ∧ ∀ z ∈ C, inner ℝ (z - x) u ≤ 0 := by
+  change (x ∈ C ∧ SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0) ↔ _
+  rw [SupportFunction.support_function_primal_apply_eq_sSup]
+  constructor
+  · rintro ⟨hx, hsup⟩
+    refine ⟨hx, fun z hz ↦ EReal.coe_nonpos.mp ?_⟩
+    have hmem : z - x ∈ C - ({x} : Set H) :=
+      Set.sub_mem_sub hz (Set.mem_singleton x)
+    have hImage : (inner ℝ (z - x) u : EReal) ∈
+        (fun v : H ↦ (inner ℝ v u : EReal)) '' (C - ({x} : Set H)) :=
+      ⟨z - x, hmem, rfl⟩
+    exact (le_sSup hImage).trans hsup
+  · rintro ⟨hx, hinner⟩
+    refine ⟨hx, sSup_le ?_⟩
+    rintro _ ⟨v, hv, rfl⟩
+    obtain ⟨z, hz, y, hy, rfl⟩ := Set.mem_sub.mp hv
+    have hyx : y = x := Set.mem_singleton_iff.mp hy
+    subst y
+    exact EReal.coe_nonpos.mpr (hinner z hz)
+
+/-- At a point of `C`, the normal cone is the negative polar of `C - x`, given by the
+nonpositive sublevel set of the primal support function of `C - x`. -/
+theorem normalCone_of_mem {C : Set H} {x : H} (hx : x ∈ C) :
+    normalCone C x =
+      {u : H | SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0} := by
+  ext u
+  -- At a point of `C`, the defining conjunction reduces to the inner-supremum inequality.
+  simp [normalCone, hx]
+
+/-- The normal cone is empty away from the set. -/
+theorem normalCone_of_not_mem {C : Set H} {x : H} (hx : x ∉ C) :
+    normalCone C x = ∅ := by
+  ext u
+  -- Away from `C`, the leading membership condition is false, so the cone is empty.
+  simp [normalCone, hx]
+
+/-- If every vector in the translate `K - {x}` of a positive cone at one of its points has
+nonpositive inner product with `u`, then `x` is orthogonal to `u`. -/
+theorem inner_eq_zero_of_forall_inner_sub_nonpos {K : Set H} (hK_cone : IsPositiveCone K)
+    {x u : H} (hx : x ∈ K) (hsub : ∀ v ∈ K - ({x} : Set H), ⟪v, u⟫_ℝ ≤ 0) :
+    ⟪x, u⟫_ℝ = 0 := by
+  have hhalf_mem : (1 / 2 : ℝ) • x ∈ K :=
+    hK_cone.smul_subset (by norm_num) (Set.smul_mem_smul_set hx)
+  have htwo_mem : (2 : ℝ) • x ∈ K :=
+    hK_cone.smul_subset (by norm_num) (Set.smul_mem_smul_set hx)
+  -- The displacements from x to x/2 and 2x give opposite bounds.
+  have hhalf := hsub _ (Set.sub_mem_sub hhalf_mem (Set.mem_singleton x))
+  have htwo := hsub _ (Set.sub_mem_sub htwo_mem (Set.mem_singleton x))
+  rw [inner_sub_left, real_inner_smul_left] at hhalf htwo
+  linarith
+
+/-- For a point `x` of a positive cone `K` in a real Hilbert space, the extended-real support
+function of `K - {x}` is nonpositive in direction `u` exactly when `u` is in the negative polar
+of `K` and is orthogonal to `x`. -/
+theorem support_sub_singleton_nonpos_iff_mem_polar_inter_orthogonal [CompleteSpace H]
+    {K : Set H} (hK_cone : IsPositiveCone K) {x u : H} (hx : x ∈ K) :
+    SupportFunction.support_function_primal (K - ({x} : Set H)) u ≤ 0 ↔
+      u ∈ (ProperCone.innerDual (-K) : Set H) ∩ orthogonalSet ({x} : Set H) := by
+  rw [SupportFunction.support_function_primal_apply_eq_sSup]
+  constructor
+  · intro hsup
+    have hsub : ∀ v ∈ K - ({x} : Set H), ⟪v, u⟫_ℝ ≤ 0 := by
+      intro v hv
+      have himage : (⟪v, u⟫_ℝ : EReal) ∈
+          (fun w : H ↦ (⟪w, u⟫_ℝ : EReal)) '' (K - ({x} : Set H)) := ⟨v, hv, rfl⟩
+      exact EReal.coe_nonpos.mp ((le_sSup himage).trans hsup)
+    have horth := inner_eq_zero_of_forall_inner_sub_nonpos hK_cone hx hsub
+    refine ⟨ProperCone.mem_innerDual_neg_iff.mpr ?_, mem_orthogonalSet.mpr ?_⟩
+    · intro y hy
+      have hy_sub := hsub _ (Set.sub_mem_sub hy (Set.mem_singleton x))
+      simpa [inner_sub_left, horth] using hy_sub
+    · intro y hy
+      obtain rfl := Set.mem_singleton_iff.mp hy
+      exact horth
+  · rintro ⟨hpolar, horth⟩
+    have hx_zero := mem_orthogonalSet.mp horth x (Set.mem_singleton x)
+    refine sSup_le ?_
+    rintro _ ⟨v, hv, rfl⟩
+    rcases Set.mem_sub.mp hv with ⟨y, hy, z, hz, rfl⟩
+    obtain rfl := Set.mem_singleton_iff.mp hz
+    apply EReal.coe_nonpos.mpr
+    simpa [inner_sub_left, hx_zero] using ProperCone.mem_innerDual_neg_iff.mp hpolar y hy
+
+/-- At a point `x` of a convex positive cone `K` in a real Hilbert space, the normal cone is the
+intersection of the negative polar of `K` and the orthogonal set of `{x}`. -/
+theorem normalCone_eq_innerDual_neg_inter_orthogonalSet [CompleteSpace H]
+    {K : Set H} (hK_cone : IsPositiveCone K) (_hK_convex : Convex ℝ K) {x : H} (hx : x ∈ K) :
+    normalCone K x = (ProperCone.innerDual (-K) : Set H) ∩ orthogonalSet ({x} : Set H) := by
+  rw [normalCone_of_mem hx]
+  ext u
+  exact support_sub_singleton_nonpos_iff_mem_polar_inter_orthogonal hK_cone hx
+
+end Set

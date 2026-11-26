@@ -17,4 +17,14 @@ theorem lowerCheck020 : ∀ i : Fin 8,
         (160 + i.val)) = true := by
   decide +kernel
 
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored lower-endpoint Laurent numerators at indices 328
+through 335 agree with the direct determinant convolution of the fixed diagonal, lower
+second-diagonal, and lower cross coefficient lookups. -/
+theorem lowerDeterminantCoefficientCheck328To335 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (328 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (328 + i.val)) = true := by
+  decide +kernel
+
 end ADMM.UnitCircle.LowerCertificate.Determinant

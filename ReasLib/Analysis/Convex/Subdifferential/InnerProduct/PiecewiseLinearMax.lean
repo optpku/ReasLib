@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Coordinates
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialAffineNorm
+import ReasLib.Analysis.Convex.Subdifferential.Optimality
 
 @[expose] public section
 
@@ -148,3 +149,43 @@ theorem PiecewiseLinearMax.subdifferential
   -- Route correction: combine the generic `toLp 2` transport with the Euclidean active-face
   -- formula, then normalize the outer image map.
   rw [htransport, heuclidean, Set.image_image]
+
+/-- For a positive number of affine pieces, a point `x` minimizes their maximum globally if
+and only if there are simplex weights in the active coordinate face of the affine-value vector
+`i ↦ a i ⬝ᵥ x + b i` whose weighted sum of the slope vectors is zero. -/
+theorem isMinOn_piecewiseLinearMax_iff_exists_activeWeights
+    (hm : 0 < m) (a : Fin m → (Fin n → ℝ)) (b : Fin m → ℝ) (x : Fin n → ℝ) :
+    IsMinOn (piecewiseLinearMax a b) Set.univ x ↔
+      ∃ weights : Fin m → ℝ,
+        weights ∈ activeCoordinateFace (fun i ↦ a i ⬝ᵥ x + b i) ∧
+          (∑ i, weights i • a i) = 0 := by
+  rw [isMinOn_univ_iff_zero_mem_subdifferentialAt]
+  rw [PiecewiseLinearMax.subdifferential hm a b x]
+  simp only [Set.mem_image]
+  constructor
+  · rintro ⟨_, ⟨weights, hweights, rfl⟩, hzero⟩
+    exact ⟨weights, hweights,
+      ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap).map_eq_zero_iff.mp
+        hzero⟩
+  · rintro ⟨weights, hweights, hzero⟩
+    exact ⟨∑ i, weights i • a i, ⟨weights, hweights, rfl⟩,
+      ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap).map_eq_zero_iff.mpr
+        hzero⟩
+
+/-- For a positive number of affine pieces with slope matrix `A`, a point `x` minimizes their
+maximum globally if and only if the active coordinate face of the affine-value vector at `x`
+contains simplex weights whose product with the transpose of `A` is zero. -/
+theorem isMinOn_piecewiseLinearMax_matrix_iff_exists_activeWeights
+    (hm : 0 < m) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (x : Fin n → ℝ) :
+    IsMinOn (piecewiseLinearMax (fun i ↦ A i) b) Set.univ x ↔
+      ∃ weights : Fin m → ℝ,
+        weights ∈ activeCoordinateFace (fun i ↦ A i ⬝ᵥ x + b i) ∧
+          Aᵀ *ᵥ weights = 0 := by
+  rw [isMinOn_piecewiseLinearMax_iff_exists_activeWeights hm (fun i ↦ A i) b x]
+  constructor
+  · rintro ⟨weights, hweights, hsum⟩
+    refine ⟨weights, hweights, ?_⟩
+    simpa [Matrix.mulVec_transpose, Matrix.vecMul_eq_sum] using hsum
+  · rintro ⟨weights, hweights, hmul⟩
+    refine ⟨weights, hweights, ?_⟩
+    simpa [Matrix.mulVec_transpose, Matrix.vecMul_eq_sum] using hmul

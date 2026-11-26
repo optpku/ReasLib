@@ -358,18 +358,9 @@ theorem fenchelPerturbationValue_zero_le_dualObjective_of_subgradient
       fenchelPerturbationValue f g (0 : E) ≤ ⊤ := le_top
       _ = f x + g z + -((η (z - x) : EReal)) := hvalue_top.symm
 
--- Proof sketch: apply Fenchel--Rockafellar duality to the separable objective on `E × E` composed
--- with the diagonal map `x ↦ (x, x)`. The relative-interior qualification is exactly the standard
--- constraint qualification for this formulation. The source displays a primal `min`, but the
--- canonical Chapter 4 owner records the corresponding primal optimal value as the infimum
--- `sInf (Set.range fun x ↦ f x + g x)`; the dual side remains the same supremum problem
--- `y ↦ -f*(y) - g*(-y)`.
-/-- Fenchel's duality. For proper convex extended-real-valued functions on a
-finite-dimensional real normed space whose effective domains have intersecting relative interiors,
-the source's displayed primal `min` is formalized here as the equality of optimal values
-`sInf (Set.range fun x ↦ f x + g x) = fenchel_dual_problem_value f g`; equivalently, this is the
-equality between the primal infimum of `f + g` and the supremum of
-`y ↦ -f*(y) - g*(-y)`. -/
+/-- For proper convex extended-real-valued functions on a finite-dimensional real normed
+space whose effective domains have intersecting relative interiors, the infimum of `f + g`
+equals the supremum of the Fenchel dual objective `y ↦ -f*(y) - g*(-y)`. -/
 theorem fenchel_duality_value_eq (f g : E → EReal)
     (hf_proper : IsProperExtendedRealFunction f)
     (hg_proper : IsProperExtendedRealFunction g)
@@ -408,23 +399,20 @@ theorem fenchel_duality_value_eq (f g : E → EReal)
   -- Replace the perturbation value at `0` by the primal infimum.
   simpa [fenchelPerturbationValue_zero_eq_primalValue] using hzero_eq
 
--- Proof sketch: under the same qualification, Fenchel--Rockafellar duality gives existence of a
--- dual maximizer whenever the dual problem value is a real number. Rephrase the attained maximum
--- as an `IsGreatest` statement for the range of `fenchel_dual_objective`.
-/-- If Fenchel's dual problem value is finite, then the dual optimization
-problem attains its maximum. -/
-theorem exists_isGreatest_fenchel_dual_objective_of_finite_value (f g : E → EReal)
+/-- The Fenchel dual of two proper convex extended-real-valued functions on a
+finite-dimensional real normed space attains its supremum when the relative interiors of
+their effective domains intersect. The negative of a subgradient of the perturbation value
+at zero gives a maximizing functional. -/
+theorem exists_isGreatest_fenchel_dual_objective (f g : E → EReal)
     (hf_proper : IsProperExtendedRealFunction f)
     (hg_proper : IsProperExtendedRealFunction g)
     (hf_convex : is_convex_function f)
     (hg_convex : is_convex_function g)
     (hqual :
       (intrinsicInterior ℝ (effective_domain f) ∩
-        intrinsicInterior ℝ (effective_domain g)).Nonempty)
-    (hfinite : ∃ r : ℝ, fenchel_dual_problem_value f g = (r : EReal)) :
+        intrinsicInterior ℝ (effective_domain g)).Nonempty) :
     ∃ y : Module.Dual ℝ E,
       IsGreatest (Set.range (fenchel_dual_objective f g)) (fenchel_dual_objective f g y) := by
-  let _ := hfinite
   have hf_ne_bot : ∀ x : E, f x ≠ ⊥ := hf_proper.ne_bot
   have hg_ne_bot : ∀ x : E, g x ≠ ⊥ := hg_proper.ne_bot
   have hψ_convex :
@@ -465,5 +453,20 @@ theorem exists_isGreatest_fenchel_dual_objective_of_finite_value (f g : E → ER
       rw [fenchel_dual_problem_value_eq_sSup]
       exact le_sSup (Set.mem_range_self y)
     _ = fenchel_dual_objective f g (-η) := hattain
+
+/-- The Fenchel dual attains its finite supremum for two proper convex functions
+whose effective domains have intersecting relative interiors. -/
+theorem exists_isGreatest_fenchel_dual_objective_of_finite_value (f g : E → EReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hg_proper : IsProperExtendedRealFunction g)
+    (hf_convex : is_convex_function f)
+    (hg_convex : is_convex_function g)
+    (hqual :
+      (intrinsicInterior ℝ (effective_domain f) ∩
+        intrinsicInterior ℝ (effective_domain g)).Nonempty)
+    (hfinite : ∃ r : ℝ, fenchel_dual_problem_value f g = (r : EReal)) :
+    ∃ y : Module.Dual ℝ E,
+      IsGreatest (Set.range (fenchel_dual_objective f g)) (fenchel_dual_objective f g y) :=
+  exists_isGreatest_fenchel_dual_objective f g hf_proper hg_proper hf_convex hg_convex hqual
 
 end

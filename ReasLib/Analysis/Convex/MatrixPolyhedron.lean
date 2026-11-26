@@ -1,6 +1,8 @@
 module
 
 import Mathlib.Algebra.CharP.Invertible
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Geometry.Convex.Cone.DualFinite
@@ -29,6 +31,13 @@ theorem is_polyhedron_iff {P : Set (Fin n → ℝ)} :
       ∃ m : ℕ, ∃ A : Matrix (Fin m) (Fin n) ℝ, ∃ b : Fin m → ℝ,
         P = primal_feasible_region A b := by
   rfl
+
+/-- Every polyhedron defined by a finite system of real linear inequalities is convex. -/
+lemma is_polyhedron.convex
+    {n : ℕ} {P : Set (Fin n → ℝ)} (hP : is_polyhedron P) :
+    Convex ℝ P := by
+  rcases is_polyhedron_iff.mp hP with ⟨m, A, b, rfl⟩
+  exact convex_primal_feasible_region A b
 
 /-- A set of real coordinate vectors is a rational polyhedron if it is cut out by
 finitely many linear inequalities with rational coefficients and a rational right-hand side. -/
@@ -150,6 +159,44 @@ lemma smul_mem_matrix_cone
   have hscaled : a • (A *ᵥ x) ≤ a • (0 : Fin _ → ℝ) :=
     smul_le_smul_of_nonneg_left hx ha
   simpa [Matrix.mulVec_smul] using hscaled
+
+/-- The lineality space of a nonempty polyhedron is the kernel of its
+defining matrix. -/
+lemma linealitySpace_primal_feasible_region_eq_kernel
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ)
+    (h_nonempty : (primal_feasible_region A b).Nonempty) :
+    linealitySpace ℝ (primal_feasible_region A b) = {r : Fin n → ℝ | A *ᵥ r = 0} := by
+  ext r
+  constructor
+  · intro hr
+    rw [mem_linealitySpace_iff] at hr
+    obtain ⟨x₀, hx₀⟩ := h_nonempty
+    ext i
+    by_contra hri
+    let a : ℝ := (b i - (A *ᵥ x₀) i + 1) / (A *ᵥ r) i
+    have ha_mem : x₀ + a • r ∈ primal_feasible_region A b := hr hx₀ a
+    have ha_le : (A *ᵥ (x₀ + a • r)) i ≤ b i := ha_mem i
+    have hmul :
+        a * (A *ᵥ r) i =
+          b i - (A *ᵥ x₀) i + 1 := by
+      dsimp [a]
+      exact div_mul_cancel₀ _ hri
+    have ha_eq : (A *ᵥ (x₀ + a • r)) i = b i + 1 := by
+      calc
+        (A *ᵥ (x₀ + a • r)) i = (A *ᵥ x₀) i + a * (A *ᵥ r) i := by
+          simp [a, Matrix.mulVec_add, Matrix.mulVec_smul]
+        _ = (A *ᵥ x₀) i + (b i - (A *ᵥ x₀) i + 1) := by
+          rw [hmul]
+        _ = b i + 1 := by ring
+    linarith
+  · intro hr
+    rw [mem_linealitySpace_iff]
+    intro x hx a
+    change A *ᵥ (x + a • r) ≤ b
+    intro i
+    have hri : (A *ᵥ r) i = 0 := by
+      simpa using congrArg (fun v ↦ v i) hr
+    simpa [Matrix.mulVec_add, Matrix.mulVec_smul, hri] using hx i
 
 /-- In a homogeneous matrix cone, the lineality space is the
 kernel of the defining matrix. -/

@@ -5,7 +5,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
 open Set MeasurableSpace
 
-private theorem isCountablySpanning_Iic_rat :
+/-- The family of closed lower rays with rational endpoints admits a countable covering of `ℝ`. -/
+public theorem Real.isCountablySpanning_Iic_rat :
     IsCountablySpanning (⋃ q : ℚ, {Iic (q : ℝ)}) := by
   classical
   cases nonempty_encodable ℚ
@@ -26,7 +27,7 @@ public theorem MeasurableSpace.pi_eq_generateFrom_Iic {ι : Type*} [Finite ι] :
         generateFrom (Set.pi univ '' Set.pi univ (fun _ : ι ↦ C)) = MeasurableSpace.pi :=
       generateFrom_eq_pi (α := fun _ : ι ↦ ℝ) (C := fun _ : ι ↦ C)
         (fun _ ↦ Real.borel_eq_generateFrom_Iic_rat.symm)
-        (fun _ ↦ isCountablySpanning_Iic_rat)
+        (fun _ ↦ Real.isCountablySpanning_Iic_rat)
     rw [← hpi]
     apply generateFrom_mono
     rintro _ ⟨s, hs, rfl⟩

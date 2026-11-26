@@ -53,24 +53,33 @@ theorem endpointCorrection_def (orbit : DFP.TwoPhaseOrbit)
       orbit.endpointGradient k - (orbit.endpoint k - C) := by
   rw [endpointCorrection]
 
-/-- The endpoint correction is the limiting center minus the endpoint center. -/
+/-- The endpoint correction is the reference center minus the endpoint center. -/
 theorem endpointCorrection_eq_center (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ) :
     orbit.endpointCorrection C k = C - orbit.endpointCenter k := by
   rw [endpointCorrection, endpointCenter]
   abel
 
-/-- At an even endpoint, the correction is the limiting center minus the boundary center. -/
+/-- At an even endpoint, the correction is the reference center minus the boundary center. -/
 theorem endpointCorrection_even (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) (j : ℕ) :
     orbit.endpointCorrection C (2 * j) = C - (orbit.state j).center := by
   rw [endpointCorrection_eq_center, endpointCenter_even]
 
-/-- At an odd endpoint, the correction is the limiting center minus the intermediate center. -/
+/-- At an odd endpoint, the correction is the reference center minus the intermediate center. -/
 theorem endpointCorrection_odd (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) (j : ℕ) :
     orbit.endpointCorrection C (2 * j + 1) = C - (orbit.state j).middleCenter := by
   rw [endpointCorrection_eq_center, endpointCenter_odd]
+
+/-- The norm of the displacement from the reference center minus the prescribed endpoint
+gradient equals the norm of the endpoint correction. -/
+theorem norm_endpoint_sub_center_sub_gradient
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (k : ℕ) :
+    ‖orbit.endpoint k - C - orbit.endpointGradient k‖ =
+      ‖orbit.endpointCorrection C k‖ := by
+  rw [endpointCorrection_def]
+  rw [norm_sub_rev]
 
 /-- The squared cycle scale `r(k)` attached to flattened endpoint `k`. -/
 def endpointRadius (orbit : DFP.TwoPhaseOrbit) (k : ℕ) : ℝ :=
@@ -102,7 +111,10 @@ theorem endpointScale_mul_radius (orbit : DFP.TwoPhaseOrbit) (k : ℕ) :
   rw [endpointRadius_def]
   ring
 
-/-- A single positive constant uniformly controls endpoint corrections by the cube of their cycle scale. -/
+/-- For an invariant slow curve with the prescribed jets, a single positive constant times
+the cube of the cycle scale bounds the endpoint correction norm at every endpoint.
+This bound holds for all sufficiently small positive initial scales and every limit
+of the resulting orbit's cycle-boundary centers. -/
 theorem slowCurveEndpointCorrectionUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
@@ -158,7 +170,10 @@ theorem slowCurveEndpointCorrectionUniformBound (p h : ℝ → ℝ)
         le_add_of_nonneg_left (norm_nonneg _)
       _ ≤ Kcenter * (orbit.state j).ε ^ 3 := htail
 
-/-- A single positive constant uniformly controls endpoint corrections by scale times endpoint radius. -/
+/-- For an invariant slow curve with the prescribed jets, a single positive constant times
+the cycle scale and endpoint radius bounds the endpoint correction norm at every endpoint.
+This bound holds for all sufficiently small positive initial scales and every limit
+of the resulting orbit's cycle-boundary centers. -/
 theorem slowCurveEndpointCorrectionRadiusUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]

@@ -36,6 +36,31 @@ lemma separable_proximal_objective_eq_sum_coordinate_objectives
   rw [hquad, ← Finset.sum_add_distrib]
   simp [proximal_objective_apply]
 
+/-- Coordinatewise proximal memberships assemble into proximal membership for the separable
+sum on a finite dependent L² product, without properness assumptions. -/
+theorem mem_prox_separableSum_of_coordinatewise
+    {φ : ∀ i, E i → EReal}
+    {x : PiLp (2 : ENNReal) E}
+    {y : ∀ i, E i}
+    (hy : ∀ i, y i ∈ prox[φ i] (x i)) :
+    WithLp.toLp 2 y ∈ prox[PiLp.separableSum φ] x := by
+  -- Rewrite proximal membership as global minimization of the separable proximal objective.
+  rw [mem_proximal_mapping_iff, isMinOn_univ_iff]
+  intro z
+  have hyCoord :
+      ∀ i, IsMinOn (proximal_objective (φ i) (x i)) Set.univ (y i) := by
+    intro i
+    exact (mem_proximal_mapping_iff.mp (hy i))
+  have hyCoordLe :
+      ∀ i u, proximal_objective (φ i) (x i) (y i) ≤ proximal_objective (φ i) (x i) u := by
+    intro i u
+    exact (isMinOn_univ_iff.mp (hyCoord i)) u
+  -- Separate the product-space objective into the finite sum of coordinate objectives.
+  rw [separable_proximal_objective_eq_sum_coordinate_objectives φ x (WithLp.toLp 2 y)]
+  rw [separable_proximal_objective_eq_sum_coordinate_objectives φ x z]
+  exact Finset.sum_le_sum (fun i _ ↦ by simpa using hyCoordLe i (z i))
+
+
 /-- Every coordinate proximal objective is strictly below top at a global minimizer of a proper separable proximal objective. -/
 lemma coordinate_objective_lt_top_of_isMinOn_separable
     (f : ∀ i, E i → EReal) (hf_proper : ∀ i, IsProperExtendedRealFunction (f i))

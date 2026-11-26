@@ -81,6 +81,26 @@ theorem eq_iff_mutual_rowwise
 
 end primal_feasible_region
 
+/-- The mixed polyhedron cut out by `A *ᵥ x ≤ b` and `C *ᵥ x = d`. -/
+@[expose] def mixed_constraint_polyhedron {m p n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (C : Matrix (Fin p) (Fin n) ℝ)
+    (d : Fin p → ℝ) :
+    Set (Fin n → ℝ) :=
+  {x | A *ᵥ x ≤ b ∧ C *ᵥ x = d}
+
+/-- Membership in `mixed_constraint_polyhedron` means satisfying the inequality subsystem
+`A *ᵥ x ≤ b` and the equality subsystem `C *ᵥ x = d`. -/
+theorem mem_mixed_constraint_polyhedron {m p n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (C : Matrix (Fin p) (Fin n) ℝ)
+    (d : Fin p → ℝ)
+    (x : Fin n → ℝ) :
+    x ∈ mixed_constraint_polyhedron A b C d ↔ A *ᵥ x ≤ b ∧ C *ᵥ x = d :=
+  Iff.rfl
+
 /-- The subset of `ℝ^n` cut out by a rational inequality system after coercing the data to `ℝ`. -/
 abbrev rational_matrix_polyhedron {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) : Set (Fin n → ℝ) :=

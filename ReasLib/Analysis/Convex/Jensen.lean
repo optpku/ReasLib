@@ -1,7 +1,9 @@
 module
 
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.EReal
+import ReasLib.Data.EReal.FiniteSum
 
 @[expose] public section
 
@@ -15,7 +17,7 @@ variable {H : Type u} [AddCommGroup H] [Module ℝ H]
 its effective domain when it satisfies Jensen's inequality for coefficients strictly between
 zero and one. No convexity assumption on the subset is imposed. -/
 def IsConvexOn (f : H → Set.Ioi (⊥ : EReal)) (C : Set H) : Prop :=
-  C.Nonempty ∧ C ⊆ effective_domain (fun x ↦ (f x : EReal)) ∧
+  C.Nonempty ∧ C ⊆ effectiveDomain f ∧
     ∀ ⦃x : H⦄, x ∈ C → ∀ ⦃y : H⦄, y ∈ C → ∀ ⦃α : ℝ⦄, 0 < α → α < 1 →
       (f (α • x + (1 - α) • y) : EReal) ≤
         (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal)
@@ -48,6 +50,75 @@ theorem IsConvexOn.convex_realEpigraph {f : H → Set.Ioi (⊥ : EReal)}
     rw [EReal.coe_sub]
     norm_num
   simpa only [hcoef] using hf.ineq hx hy hα hα_lt_one
+
+/-- Jensen convexity on the entire effective domain makes the effective domain convex. -/
+theorem IsConvexOn.convex_effectiveDomain {f : H → Set.Ioi (⊥ : EReal)}
+    (hf : IsConvexOn f (effectiveDomain f)) : Convex ℝ (effectiveDomain f) := by
+  have hconv : is_convex_function f.asEReal := hf.convex_realEpigraph
+  exact effective_domain_convex_of_is_convex_function hconv
+
+/-- For a function valued in `]-∞,+∞]`, Jensen convexity on the entire effective domain
+implies convexity in the sense of `ConvexOn` of the finite real representative on that domain. -/
+theorem IsConvexOn.toReal_convexOn_effectiveDomain {f : H → Set.Ioi (⊥ : EReal)}
+    (hf : IsConvexOn f (effectiveDomain f)) :
+    _root_.ConvexOn ℝ (effectiveDomain f) (fun x ↦ (f x : EReal).toReal) := by
+  have hconv : is_convex_function f.asEReal := hf.convex_realEpigraph
+  exact convexOn_toReal_of_is_convex_function hconv (fun x _ ↦ (f x).property.ne')
+
+/-- A `]-∞,+∞]`-valued function is strictly convex if the strict Jensen inequality holds
+for distinct points in its effective domain and every coefficient in `(0,1)`. The effective
+domain may be empty. -/
+def StrictlyConvex (f : H → Set.Ioi (⊥ : EReal)) : Prop :=
+  ∀ ⦃x : H⦄, x ∈ effectiveDomain f → ∀ ⦃y : H⦄, y ∈ effectiveDomain f → x ≠ y →
+    ∀ ⦃α : ℝ⦄, 0 < α → α < 1 →
+      (f (α • x + (1 - α) • y) : EReal) <
+        (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal)
+
+/-- A `]-∞,+∞]`-valued function is strictly convex on a nonempty subset of its effective
+domain if the strict Jensen inequality holds for distinct points in the subset and every
+coefficient in `(0,1)`. The inequality is evaluated in the ambient space. -/
+def StrictlyConvexOn (f : H → Set.Ioi (⊥ : EReal)) (C : Set H) : Prop :=
+  C.Nonempty ∧ C ⊆ effectiveDomain f ∧
+    ∀ ⦃x : H⦄, x ∈ C → ∀ ⦃y : H⦄, y ∈ C → x ≠ y → ∀ ⦃α : ℝ⦄, 0 < α → α < 1 →
+      (f (α • x + (1 - α) • y) : EReal) <
+        (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal)
+
+/-- A strictly convex function satisfies the strict Jensen inequality at any two distinct
+effective-domain points. -/
+theorem StrictlyConvex.ineq {f : H → Set.Ioi (⊥ : EReal)} (hf : StrictlyConvex f)
+    {x y : H} (hx : x ∈ effectiveDomain f) (hy : y ∈ effectiveDomain f) (hxy : x ≠ y)
+    {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
+    (f (α • x + (1 - α) • y) : EReal) <
+      (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal) :=
+  hf hx hy hxy hα0 hα1
+
+/-- A strictly convex function is strictly convex on each nonempty subset of its effective
+domain. -/
+theorem StrictlyConvex.strictlyConvexOn {f : H → Set.Ioi (⊥ : EReal)} {C : Set H}
+    (hf : StrictlyConvex f) (hC_nonempty : C.Nonempty) (hC_dom : C ⊆ effectiveDomain f) :
+    StrictlyConvexOn f C := by
+  refine ⟨hC_nonempty, hC_dom, ?_⟩
+  intro x hx y hy hxy α hα0 hα1
+  exact hf.ineq (hC_dom hx) (hC_dom hy) hxy hα0 hα1
+
+/-- A set on which a function is strictly Jensen convex is nonempty. -/
+theorem StrictlyConvexOn.nonempty {f : H → Set.Ioi (⊥ : EReal)} {C : Set H}
+    (hf : StrictlyConvexOn f C) : C.Nonempty :=
+  hf.1
+
+/-- A set on which a function is strictly Jensen convex is contained in its effective domain. -/
+theorem StrictlyConvexOn.subset_effectiveDomain {f : H → Set.Ioi (⊥ : EReal)} {C : Set H}
+    (hf : StrictlyConvexOn f C) : C ⊆ effectiveDomain f :=
+  hf.2.1
+
+/-- A function strictly convex on `C` satisfies the strict Jensen inequality for distinct points
+of `C`. -/
+theorem StrictlyConvexOn.ineq {f : H → Set.Ioi (⊥ : EReal)} {C : Set H}
+    (hf : StrictlyConvexOn f C) {x y : H} (hx : x ∈ C) (hy : y ∈ C) (hxy : x ≠ y)
+    {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
+    (f (α • x + (1 - α) • y) : EReal) <
+      (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal) :=
+  hf.2.2 hx hy hxy hα0 hα1
 
 /-- For `]-∞,+∞]`-valued functions, Jensen convexity on the closed segment implies convexity of
 the real-height epigraph. -/
@@ -107,5 +178,178 @@ theorem isConvex_of_convex_epigraph (f : H → Set.Ioi (⊥ : EReal))
       exact EReal.top_add_of_ne_bot hy_term_ne_bot
     exact by
       simp [hrhs_top]
+
+open scoped BigOperators
+
+universe v
+
+omit [AddCommGroup H] [Module ℝ H] in
+/-- At an effective-domain point, the extended-real weighted value is the coercion of
+the real weight times the real representative of the function value. -/
+private lemma weighted_value_term_eq_coe_toReal (f : H → Set.Ioi (⊥ : EReal))
+    {x : H} (hx : x ∈ effectiveDomain f) (a : ℝ) :
+    (a : EReal) * (f x : EReal) = ((a * (f x : EReal).toReal : ℝ) : EReal) := by
+  have htop := ne_of_lt ((mem_effectiveDomain_iff).mp hx)
+  have hfinite := EReal.coe_toReal htop (f x).property.ne'
+  rw [EReal.coe_mul, hfinite]
+
+/-- The effective domain of a strictly convex extended-real-valued function is convex. -/
+theorem StrictlyConvex.convex_effectiveDomain {f : H → Set.Ioi (⊥ : EReal)}
+    (hf : StrictlyConvex f) : Convex ℝ (effectiveDomain f) := by
+  refine convex_iff_pairwise_pos.mpr ?_
+  intro x hx y hy hxy a b ha hb hab
+  rw [mem_effectiveDomain_iff]
+  have hineq := hf.ineq hx hy hxy ha (show a < 1 by linarith)
+  have hb_eq : 1 - a = b := by linarith
+  rw [← EReal.coe_one, ← EReal.coe_sub, hb_eq] at hineq
+  calc
+    (f (a • x + b • y) : EReal) <
+        (a : EReal) * (f x : EReal) + (b : EReal) * (f y : EReal) := hineq
+    _ = ((a * (f x : EReal).toReal + b * (f y : EReal).toReal : ℝ) : EReal) := by
+      rw [weighted_value_term_eq_coe_toReal f hx, weighted_value_term_eq_coe_toReal f hy,
+        EReal.coe_add]
+    _ < ⊤ := EReal.coe_lt_top _
+
+/-- A strictly convex `]-∞,+∞]`-valued function has a strictly convex real representative
+on its effective domain. -/
+theorem StrictlyConvex.toReal_strictConvexOn_effectiveDomain
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : StrictlyConvex f) :
+    _root_.StrictConvexOn ℝ (effectiveDomain f) (fun x ↦ (f x : EReal).toReal) := by
+  have hconv := hf.convex_effectiveDomain
+  refine ⟨hconv, ?_⟩
+  intro x hx y hy hxy a b ha hb hab
+  have hmem : a • x + b • y ∈ effectiveDomain f := hconv hx hy ha.le hb.le hab
+  have htop := ne_of_lt ((mem_effectiveDomain_iff).mp hmem)
+  have hfinite := EReal.coe_toReal htop (f (a • x + b • y)).property.ne'
+  have hineq := hf.ineq hx hy hxy ha (show a < 1 by linarith)
+  have hb_eq : 1 - a = b := by linarith
+  rw [← EReal.coe_one, ← EReal.coe_sub, hb_eq] at hineq
+  rw [weighted_value_term_eq_coe_toReal f hx, weighted_value_term_eq_coe_toReal f hy,
+    ← EReal.coe_add, ← hfinite] at hineq
+  exact EReal.coe_lt_coe_iff.mp hineq
+
+omit [AddCommGroup H] [Module ℝ H] in
+/-- The sum of extended-real weighted values at effective-domain points is the coercion
+of the corresponding real weighted sum of the real representatives. -/
+private lemma weighted_value_sum_eq_coe_sum_toReal (f : H → Set.Ioi (⊥ : EReal))
+    {I : Type v} (s : Finset I) (α : I → ℝ) (x : I → H)
+    (hdom : ∀ i ∈ s, x i ∈ effectiveDomain f) :
+    (∑ i ∈ s, (α i : EReal) * (f (x i) : EReal)) =
+      ((∑ i ∈ s, α i * (f (x i) : EReal).toReal : ℝ) : EReal) := by
+  calc
+    (∑ i ∈ s, (α i : EReal) * (f (x i) : EReal)) =
+        ∑ i ∈ s, ((α i * (f (x i) : EReal).toReal : ℝ) : EReal) :=
+      Finset.sum_congr rfl (fun i hi ↦ weighted_value_term_eq_coe_toReal f (hdom i hi) (α i))
+    _ = _ := ereal_sum_coe s _
+
+/-- For weights summing to one, a family is constant on the indexing finset if and only if
+each of its points there equals the barycenter. -/
+private lemma exists_constant_iff_eq_barycenter {I : Type v} (s : Finset I) (α : I → ℝ) (x : I → H)
+    (hsum : ∑ i ∈ s, α i = 1) :
+    (∃ y, ∀ i ∈ s, x i = y) ↔ ∀ i ∈ s, x i = ∑ i ∈ s, α i • x i := by
+  let barycenter := ∑ i ∈ s, α i • x i
+  constructor
+  · intro hconst i hi
+    rcases hconst with ⟨y, hy⟩
+    have hbary : barycenter = y := by
+      -- A constant weighted family collapses to the common value because the weights sum to `1`.
+      calc
+        barycenter = ∑ j ∈ s, α j • y := by
+          simp only [barycenter]
+          refine Finset.sum_congr rfl ?_
+          intro j hj
+          simp [hy j hj]
+        _ = (∑ j ∈ s, α j) • y := by
+          symm
+          exact Finset.sum_smul
+        _ = y := by
+          simp [hsum]
+    change x i = barycenter
+    rw [hbary]
+    exact hy i hi
+  · intro hbary
+    exact ⟨barycenter, hbary⟩
+
+/-- A `]-∞,+∞]`-valued function is strictly convex if and only if finite Jensen's inequality
+holds for families in its effective domain with real weights in `(0,1)` summing to one,
+with equality exactly when the family is constant on the indexing finset. -/
+theorem strictlyConvex_iff_finset_jensen
+    (f : H → Set.Ioi (⊥ : EReal)) :
+    StrictlyConvex f ↔
+      ∀ {I : Type v} (s : Finset I) (α : I → ℝ) (x : I → H),
+        (∀ i ∈ s, α i ∈ Set.Ioo (0 : ℝ) 1) →
+        (∑ i ∈ s, α i = 1) →
+        (∀ i ∈ s, x i ∈ effectiveDomain f) →
+          (f (∑ i ∈ s, α i • x i) : EReal) ≤
+              ∑ i ∈ s, (α i : EReal) * (f (x i) : EReal) ∧
+            ((f (∑ i ∈ s, α i • x i) : EReal) =
+                ∑ i ∈ s, (α i : EReal) * (f (x i) : EReal) ↔
+              ∃ y, ∀ i ∈ s, x i = y) := by
+  constructor
+  · intro hf I s α x hα hsum hdom
+    let barycenter : H := ∑ i ∈ s, α i • x i
+    let g : H → ℝ := fun z ↦ (f z : EReal).toReal
+    have hg : _root_.StrictConvexOn ℝ (effectiveDomain f) g :=
+      hf.toReal_strictConvexOn_effectiveDomain
+    have hα_nonneg : ∀ i ∈ s, 0 ≤ α i := fun i hi ↦ (hα i hi).1.le
+    -- Convexity of the effective domain keeps the barycenter in the domain.
+    have hbary_dom : barycenter ∈ effectiveDomain f := hg.1.sum_mem hα_nonneg hsum hdom
+    have hbary_eq : (g barycenter : EReal) = (f barycenter : EReal) :=
+      EReal.coe_toReal (ne_of_lt ((mem_effectiveDomain_iff).mp hbary_dom))
+        (f barycenter).property.ne'
+    have hvalue_sum :
+        (∑ i ∈ s, (α i : EReal) * (f (x i) : EReal)) =
+          ((∑ i ∈ s, α i * g (x i) : ℝ) : EReal) :=
+      weighted_value_sum_eq_coe_sum_toReal f s α x hdom
+    have hreal_le : g barycenter ≤ ∑ i ∈ s, α i * g (x i) :=
+      hg.convexOn.map_sum_le hα_nonneg hsum hdom
+    have hreal_eq :
+        g barycenter = ∑ i ∈ s, α i * g (x i) ↔ ∀ i ∈ s, x i = barycenter :=
+      hg.map_sum_eq_iff (fun i hi ↦ (hα i hi).1) hsum hdom
+    -- Both sides are finite, so the real Jensen inequality and its equality case transfer.
+    change (f barycenter : EReal) ≤ _ ∧ ((f barycenter : EReal) = _ ↔ _)
+    rw [← hbary_eq, hvalue_sum]
+    exact ⟨EReal.coe_le_coe hreal_le,
+      EReal.coe_eq_coe_iff.trans
+        (hreal_eq.trans (exists_constant_iff_eq_barycenter s α x hsum).symm)⟩
+  · intro hstrict x hx y hy hxy α hα hα_lt_one
+    let s2 : Finset (ULift.{v, 0} (Fin 2)) := {⟨0⟩, ⟨1⟩}
+    let β : ULift.{v, 0} (Fin 2) → ℝ := fun i ↦ ![α, 1 - α] i.down
+    let p : ULift.{v, 0} (Fin 2) → H := fun i ↦ ![x, y] i.down
+    have h01 : (⟨0⟩ : ULift.{v, 0} (Fin 2)) ≠ ⟨1⟩ := by
+      intro h
+      have hdown := congrArg ULift.down h
+      exact (by decide : (0 : Fin 2) ≠ 1) hdown
+    have hβ_mem : ∀ i ∈ s2, β i ∈ Set.Ioo (0 : ℝ) 1 := by
+      intro i _
+      rcases i with ⟨i⟩
+      fin_cases i
+      · exact ⟨hα, hα_lt_one⟩
+      · simpa [β] using
+          (show 1 - α ∈ Set.Ioo (0 : ℝ) 1 from ⟨by linarith, by linarith⟩)
+    have hβ_sum : ∑ i ∈ s2, β i = 1 := by
+      simp [s2, Finset.sum_pair h01, β]
+    have hp_dom : ∀ i ∈ s2, p i ∈ effectiveDomain f := by
+      intro i _
+      rcases i with ⟨i⟩
+      fin_cases i
+      · simpa [p] using hx
+      · simpa [p] using hy
+    have hfamily := hstrict s2 β p hβ_mem hβ_sum hp_dom
+    have hpair :
+        (f (α • x + (1 - α) • y) : EReal) ≤
+            (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal) ∧
+          ((f (α • x + (1 - α) • y) : EReal) =
+              (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal) ↔
+            ∃ z, ∀ i ∈ s2, p i = z) := by
+      simpa only [s2, Finset.sum_pair h01, β, p, Matrix.cons_val_zero, Matrix.cons_val_one,
+        EReal.coe_sub, EReal.coe_one] using hfamily
+    -- Equality in the two-point family would identify the distinct endpoints.
+    refine lt_of_le_of_ne hpair.1 ?_
+    intro heq
+    obtain ⟨z, hz⟩ := hpair.2.mp heq
+    have hxz : x = z := hz ⟨0⟩ (by simp [s2])
+    have hyz : y = z := hz ⟨1⟩ (by simp [s2])
+    exact hxy (hxz.trans hyz.symm)
 
 end ERealFunction

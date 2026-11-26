@@ -4,8 +4,12 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Order.Filter.Extr
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic.NormNum
+import ReasLib.Analysis.InnerProductSpace.ClosedBall
+import ReasLib.Analysis.Normed.Normalize
 
 public section
 
@@ -63,3 +67,51 @@ lemma hasDerivAt_lineMap_eq_inner_gradient (J : H → ℝ) {x y : H} {t : ℝ}
   rw [inner_gradient_left]
   exact (hJt.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t
     AffineMap.hasDerivAt_lineMap
+
+open scoped Gradient
+
+/-- The negative of the normalized gradient lies on the unit sphere when the gradient is
+nonzero. -/
+private lemma neg_normalize_gradient_mem_unitSphere
+    {f : H → ℝ} {xBar : H} (hgrad : ∇ f xBar ≠ 0) :
+    -NormedSpace.normalize (∇ f xBar) ∈ Metric.sphere (0 : H) 1 := by
+  rw [← NormedSpace.normalize_neg]
+  exact NormedSpace.normalize_mem_unitSphere (neg_ne_zero.mpr hgrad)
+
+/-- At a point of Fréchet differentiability, the line derivative in every unit direction
+is bounded below by the negative of the gradient norm. -/
+theorem neg_norm_gradient_le_lineDeriv_of_mem_unitSphere
+    {f : H → ℝ} {xBar s : H} (hf : DifferentiableAt ℝ f xBar)
+    (hs : s ∈ Metric.sphere (0 : H) 1) :
+    -‖∇ f xBar‖ ≤ lineDeriv ℝ f xBar s := by
+  rw [DifferentiableAt.lineDeriv_eq_inner_gradient f xBar s hf]
+  rw [mem_sphere_zero_iff_norm] at hs
+  have hbound : -(‖∇ f xBar‖ * ‖s‖) ≤ inner ℝ (∇ f xBar) s :=
+    neg_le_of_abs_le (abs_real_inner_le_norm (∇ f xBar) s)
+  simpa [hs] using hbound
+
+/-- At a point with nonzero gradient, the line derivative in the negative normalized
+gradient direction equals the negative of the gradient norm. -/
+theorem lineDeriv_neg_normalize_gradient
+    {f : H → ℝ} {xBar : H} (hgrad : ∇ f xBar ≠ 0) :
+    lineDeriv ℝ f xBar (-NormedSpace.normalize (∇ f xBar)) = -‖∇ f xBar‖ := by
+  have hf : DifferentiableAt ℝ f xBar := by
+    by_contra hnot_diff
+    exact hgrad (gradient_eq_zero_of_not_differentiableAt hnot_diff)
+  rw [DifferentiableAt.lineDeriv_eq_inner_gradient f xBar _ hf, inner_neg_right,
+    real_inner_normalize_right]
+
+/-- At a point with nonzero gradient, the negative normalized gradient lies on the unit
+sphere and minimizes the line derivative over all unit directions. -/
+theorem isMinOn_lineDeriv_unitSphere_neg_normalize_gradient
+    {f : H → ℝ} {xBar : H} (hgrad : ∇ f xBar ≠ 0) :
+    -NormedSpace.normalize (∇ f xBar) ∈ Metric.sphere (0 : H) 1 ∧
+      IsMinOn (lineDeriv ℝ f xBar) (Metric.sphere (0 : H) 1)
+        (-NormedSpace.normalize (∇ f xBar)) := by
+  have hf : DifferentiableAt ℝ f xBar := by
+    by_contra hnot_diff
+    exact hgrad (gradient_eq_zero_of_not_differentiableAt hnot_diff)
+  refine ⟨neg_normalize_gradient_mem_unitSphere hgrad, isMinOn_iff.mpr ?_⟩
+  intro s hs
+  rw [lineDeriv_neg_normalize_gradient hgrad]
+  exact neg_norm_gradient_le_lineDeriv_of_mem_unitSphere hf hs

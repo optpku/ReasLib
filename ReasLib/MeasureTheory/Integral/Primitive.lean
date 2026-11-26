@@ -171,6 +171,31 @@ lemma primitive_jensen_lt (ψ : ℝ → ℝ) (x y t : ℝ) (hψstrict : StrictMo
   · -- If `y < x`, apply the ordered strict inequality directly.
     exact primitive_jensen_lt_of_lt ψ x y t hψstrict hyx_lt ht0 ht1
 
+/-- The oriented primitive from any real basepoint of a monotone real function satisfies Jensen's
+inequality at every pair of real endpoints and every weight in `[0, 1]`. -/
+theorem primitive_jensen_le_from (ψ : ℝ → ℝ) (α x y t : ℝ) (hψ : Monotone ψ)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ∫ u in α..(t * x + (1 - t) * y), ψ u ≤
+      t * (∫ u in α..x, ψ u) + (1 - t) * (∫ u in α..y, ψ u) := by
+  have hsplit (s : ℝ) :
+      (∫ u in α..s, ψ u) = (∫ u in α..0, ψ u) + ∫ u in 0..s, ψ u :=
+    (integral_add_adjacent_intervals hψ.intervalIntegrable hψ.intervalIntegrable).symm
+  rw [hsplit (t * x + (1 - t) * y), hsplit x, hsplit y]
+  nlinarith only [primitive_jensen_le ψ x y t hψ ht0 ht1]
+
+/-- The oriented primitive from any real basepoint of a strictly increasing real function
+satisfies strict Jensen's inequality at distinct real endpoints and every weight in `(0, 1)`. -/
+theorem primitive_jensen_lt_from (ψ : ℝ → ℝ) (α x y t : ℝ) (hψ : StrictMono ψ)
+    (hxy : x ≠ y) (ht0 : 0 < t) (ht1 : t < 1) :
+    ∫ u in α..(t * x + (1 - t) * y), ψ u <
+      t * (∫ u in α..x, ψ u) + (1 - t) * (∫ u in α..y, ψ u) := by
+  have hsplit (s : ℝ) :
+      (∫ u in α..s, ψ u) = (∫ u in α..0, ψ u) + ∫ u in 0..s, ψ u :=
+    (integral_add_adjacent_intervals hψ.monotone.intervalIntegrable
+      hψ.monotone.intervalIntegrable).symm
+  rw [hsplit (t * x + (1 - t) * y), hsplit x, hsplit y]
+  nlinarith only [primitive_jensen_lt ψ x y t hψ hxy ht0 ht1]
+
 /-- The primitive `s ↦ ∫ t in 0..s, ψ t` is monotone on `[0,+∞)` when
 `ψ` is increasing and `ψ 0 ≥ 0`. -/
 lemma monotoneOn_primitive_Ici_zero (ψ : ℝ → ℝ) (hψmono : Monotone ψ)

@@ -7,6 +7,12 @@ public import ReasLib.Analysis.Calculus.ERealDifferentiability
 public import ReasLib.Analysis.Optimization.Bregman
 public import ReasLib.Optimization.Algorithms.MirrorDescent.BregmanForm
 public import ReasLib.Optimization.Proximal.SecondProxObjective
+public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import ReasLib.Analysis.Convex.FunctionScaling
+import ReasLib.Optimization.Problems.CompositeMinimizer
+import ReasLib.Optimization.Problems.MirrorC
+import ReasLib.Optimization.Proximal.LinearizedSecondProxObjective
 
 @[expose] public section
 
@@ -557,8 +563,9 @@ theorem
         g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mpr
         hmin_scaled_finite
 
-/-- a short-name compatibility alias for the canonical unconstrained
-textbook-model characterization of admissible next iterates. -/
+/-- For a Bregman potential and a differentiable base point in `dom(g) ∩ dom(∂ω)`, a next
+iterate is admissible exactly when it lies in `dom(g)` and globally minimizes the textbook
+model. -/
 theorem non_euclidean_proximal_gradient_step_iff_textbook_model_argmin
     {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
     (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
@@ -567,7 +574,6 @@ theorem non_euclidean_proximal_gradient_step_iff_textbook_model_argmin
     non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
       xNext ∈ effective_domain g ∧
         IsMinOn (non_euclidean_textbook_model f g ω xk Lk) Set.univ xNext := by
-  -- This short label theorem forwards to the canonical chapter API.
   exact
     non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ
       hω hfxk hxk
@@ -602,8 +608,9 @@ theorem non_euclidean_proximal_gradient_step.isMinOn_textbook_model_univ
       (f := f) (g := g) (ω := ω) (xk := xk) (xNext := xNext) (Lk := Lk)
       hω hstep.differentiable_at hxk).mp hstep).2
 
-/-- a short-name compatibility alias for the canonical unconstrained
-textbook-model characterization of admissible next iterates. -/
+/-- For a Bregman potential and a differentiable base point in `dom(g) ∩ dom(∂ω)`, a next
+iterate is admissible exactly when it lies in `dom(g)` and globally minimizes the textbook
+model. -/
 theorem non_euclidean_proximal_gradient_step_iff_textbook_model_univ
     {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
     (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
@@ -612,7 +619,6 @@ theorem non_euclidean_proximal_gradient_step_iff_textbook_model_univ
     non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
       xNext ∈ effective_domain g ∧
         IsMinOn (non_euclidean_textbook_model f g ω xk Lk) Set.univ xNext := by
-  -- This short-name alias forwards to the canonical theorem used by downstream API.
   exact
     non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ
       hω hfxk hxk
@@ -660,7 +666,8 @@ theorem
         hscaled_finite
 
 
-/-- Concise compatibility theorem for the finite-domain textbook-model characterization. -/
+/-- At a differentiability point of `f`, an admissible step is exactly a minimizer of the
+textbook model on the finite domain of `ω` that belongs to that domain. -/
 theorem NonEuclideanGradient.step_iff_textbook
     {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
     (hfxk : is_differentiable_at f xk) :
@@ -669,7 +676,8 @@ theorem NonEuclideanGradient.step_iff_textbook
         IsMinOn (non_euclidean_textbook_model f g ω xk Lk) (finite_domain ω) xNext :=
   non_euclidean_proximal_gradient_step_iff_isMinOn_textbook_model hfxk
 
-/-- Concise compatibility theorem for the specialized Mirror-C/textbook minimizer equivalence. -/
+/-- At a differentiability point of `f`, a candidate in the finite domain of `ω` minimizes
+the reciprocal-curvature Mirror-C objective there exactly when it minimizes the textbook model. -/
 theorem NonEuclideanGradient.mirrorC_iff_textbook
     (f g ω : E → EReal) (xk xNext : E) (Lk : PosReal)
     (hfxk : is_differentiable_at f xk) (hxNext : xNext ∈ finite_domain ω) :
@@ -679,12 +687,284 @@ theorem NonEuclideanGradient.mirrorC_iff_textbook
       IsMinOn (non_euclidean_textbook_model f g ω xk Lk) (finite_domain ω) xNext :=
   isMinOn_mirror_c_update_iff_isMinOn_textbook_model f g ω xk xNext Lk hfxk hxNext
 
-/-- Historical compatibility alias for the finite-domain textbook-model characterization. -/
+/-- At a differentiability point of `f`, the step relation is equivalent to membership in
+the finite domain of `ω` and minimization of the textbook model on that domain. -/
 alias non_euclidean_proximal_gradient_step_iff_isMinOn_non_euclidean_proximal_gradient_model :=
   NonEuclideanGradient.step_iff_textbook
 
-/-- Historical compatibility alias for the specialized Mirror-C/textbook minimizer equivalence. -/
+/-- For a candidate in the finite domain of `ω` at a differentiable base point, minimization
+of the specialized Mirror-C objective and of the textbook model agree on that domain. -/
 alias isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model :=
   NonEuclideanGradient.mirrorC_iff_textbook
+
+end
+
+section
+
+open scoped Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- At reciprocal curvature, the Mirror-C step objective is the sum of its real linear
+functional, the reciprocally scaled penalty, and the potential. The functional uses the
+Fréchet derivative of the real part of `f` at `xk`. -/
+lemma mirror_c_step_objective_eq_scaled_auxiliary_objective
+    (f g ω : E → EReal) (xk : E) (Lk : PosReal) :
+    mirror_c_update_objective g ω xk
+      (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) =
+      fun x ↦
+        (((mirror_c_problem_functional ω xk
+            (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((1 / Lk : PosReal) : ℝ) x : ℝ) : EReal) +
+          ((((1 / Lk : PosReal) : EReal) • g) x)) +
+          ω x := by
+  -- Expand both owner definitions once and normalize the reciprocal curvature spelling.
+  funext x
+  have hInv : ((Lk : ℝ)⁻¹) = ((1 / Lk : PosReal) : ℝ) := by
+    simpa using (PosReal.coe_inv Lk).symm
+  rw [mirror_c_update_objective_apply, Pi.smul_apply, smul_eq_mul, hInv]
+
+variable [FiniteDimensional ℝ E]
+variable (f g ω : E → EReal)
+variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+  [Fact (is_convex_function g)] [IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ)]
+
+/-- For a proper, lower semicontinuous, convex penalty and a modulus-one Bregman potential,
+the scaled Bregman objective at `xk ∈ dom(g) ∩ dom(∂ω)` has a unique global minimizer in
+the effective domain of `g`. -/
+lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
+    (xk : E) (Lk : PosReal)
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω) :
+    ∃! xNext : E,
+      IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xNext ∧
+        xNext ∈ effective_domain g := by
+  -- Build the scaled linearized penalty first, then minimize the composite objective.
+  let s : StrongDual ℝ E := ((Lk : ℝ)⁻¹) • fderiv ℝ (fun y ↦ (f y).toReal) xk
+  let ψ : E → EReal := fun x ↦ ((s x : ℝ) : EReal) + ((((1 / Lk : PosReal) : EReal) • g) x)
+  have hscaled_struct :
+      IsProperExtendedRealFunction ((((1 / Lk : PosReal) : EReal) • g)) ∧
+        LowerSemicontinuous ((((1 / Lk : PosReal) : EReal) • g)) ∧
+        is_convex_function ((((1 / Lk : PosReal) : EReal) • g)) :=
+    scaled_backtracking_penalty_proper_closed_convex g Lk
+  have hψ_dom_scaled :
+      effective_domain ψ = effective_domain ((((1 / Lk : PosReal) : EReal) • g)) := by
+    -- The scaled derivative term is finite everywhere, so it leaves the domain unchanged.
+    simpa [ψ] using MirrorC.effective_domain_add_toEReal_linear s ((((1 / Lk : PosReal) : EReal) • g))
+  have hψ_dom : effective_domain ψ = effective_domain g := by
+    rw [hψ_dom_scaled, scaled_backtracking_penalty_effective_domain_eq g Lk]
+  have hψ_proper : IsProperExtendedRealFunction ψ := by
+    -- Properness survives the finite linear perturbation.
+    simpa [ψ] using MirrorC.isProper_add_toEReal_linear s hscaled_struct.1
+  have hψ_closed : LowerSemicontinuous ψ := by
+    -- Lower semicontinuity survives the same perturbation.
+    simpa [ψ] using MirrorC.lowerSemicontinuous_add_toEReal_linear s hscaled_struct.2.1
+  have hψ_convex : is_convex_function ψ := by
+    -- Convexity also survives finite linear perturbations.
+    simpa [ψ] using MirrorC.isConvexFunction_add_toEReal_linear s hscaled_struct.2.2 hscaled_struct.1
+  have hωψ : IsBregmanPotentialOn ω (effective_domain ψ) (1 : ℝ) := by
+    -- The Bregman-potential owner only depends on the unchanged effective domain.
+    simpa [hψ_dom] using
+      (inferInstance : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
+  let aω : StrongDual ℝ E := InnerProductSpace.toDual ℝ E (-∇ (fun z ↦ (ω z).toReal) xk)
+  have haω_apply : ∀ x : E, (aω x : ℝ) = -inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) x := by
+    intro x
+    simpa [aω, InnerProductSpace.toDual_apply_apply]
+  have hψb_proper :
+      IsProperExtendedRealFunction (affinePerturbedPenalty ψ ω xk) := by
+    -- The normalized affine perturbation preserves properness.
+    exact AffinePerturbedPenalty.proper ψ ω xk hψ_proper
+  have hψb_closed :
+      LowerSemicontinuous (affinePerturbedPenalty ψ ω xk) := by
+    have hclosed := MirrorC.lowerSemicontinuous_add_toEReal_linear aω hψ_closed
+    have hclosed' : LowerSemicontinuous (fun x ↦ ψ x + ((aω x : ℝ) : EReal)) := by
+      simpa [Pi.add_apply, add_comm] using hclosed
+    have heq : (fun x ↦ ψ x + ((aω x : ℝ) : EReal)) =
+        affinePerturbedPenalty ψ ω xk := by
+      funext x
+      dsimp only [affinePerturbedPenalty]
+      rw [haω_apply]
+    rw [← heq]
+    exact hclosed'
+  have hψb_convex :
+      is_convex_function (affinePerturbedPenalty ψ ω xk) := by
+    -- The same finite-perturbation route gives convexity.
+    have hconvex :=
+      MirrorC.isConvexFunction_add_toEReal_linear aω hψ_convex hψ_proper
+    have hconvex' : is_convex_function (fun x ↦ ψ x + ((aω x : ℝ) : EReal)) := by
+      simpa [Pi.add_apply, add_comm] using hconvex
+    simpa [affinePerturbedPenalty, haω_apply, Pi.add_apply] using hconvex'
+  have hψb_dom : effective_domain (affinePerturbedPenalty ψ ω xk) = effective_domain ψ := by
+    exact AffinePerturbedPenalty.effectiveDomain ψ ω xk
+  have hωψb :
+      IsBregmanPotentialOn ω (effective_domain (affinePerturbedPenalty ψ ω xk)) (1 : ℝ) := by
+    -- The normalized perturbation again leaves the feasible set unchanged.
+    simpa [hψb_dom] using hωψ
+  rcases existsUnique_composite_minimizer_mem_effectiveDomain
+      hωψb hψb_proper hψb_closed hψb_convex with
+    ⟨xStar, hxStar, huniqStar⟩
+  have hxStar_lin :
+      IsMinOn (linearizedSecondProxObjective ψ ω xk) Set.univ xStar := by
+    -- Rewrite the composite objective in its linearized form.
+    simpa [LinearizedSecondProxObjective.eq_affinePerturbed_add ψ ω xk hωψ]
+      using hxStar.1
+  have hxStar_eff_g : xStar ∈ effective_domain g := by
+    -- The minimizer lies in the unchanged effective domain of the scaled penalty.
+    simpa [hψb_dom, hψ_dom] using hxStar.2
+  -- The second-prox objective differs from the linearized one only by a constant shift.
+  have hscaled_eq :
+      ∀ x,
+        scaled_bregman_objective f g ω xk Lk x =
+          (((1 : ℝ) : EReal) * linearizedSecondProxObjective ψ ω xk x) +
+            (((inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) xk - (ω xk).toReal : ℝ)) : EReal) := by
+    intro x
+    simpa [ψ, scaled_bregman_objective, Pi.smul_apply, smul_eq_mul, add_assoc, add_left_comm,
+      add_comm, one_mul] using! SecondProxObjective.eq_linearized_add_const ψ ω xk x
+  have hmin_iff (x : E) :
+      IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ x ↔
+        IsMinOn (linearizedSecondProxObjective ψ ω xk) Set.univ x :=
+    isMinOn_iff_of_pos_mul_add_constant (by norm_num) hscaled_eq
+  refine ⟨xStar, ⟨(hmin_iff xStar).mpr hxStar_lin, hxStar_eff_g⟩, ?_⟩
+  · intro y hy
+    have hy_lin := (hmin_iff y).mp hy.1
+    have hy_comp :
+        IsMinOn (fun x ↦ affinePerturbedPenalty ψ ω xk x + ω x) Set.univ y := by
+      -- Rewrite the competing minimizer back to the same composite owner.
+      simpa [LinearizedSecondProxObjective.eq_affinePerturbed_add ψ ω xk hωψ]
+        using hy_lin
+    exact huniqStar y ⟨hy_comp, by simpa [hψb_dom, hψ_dom] using hy.2⟩
+
+/-- A global minimizer of the scaled Bregman objective lies in `dom(∂ω)` when the intrinsic
+interiors of the effective domains of `g` and `ω` meet. -/
+lemma scaledBacktrackingAuxiliaryMinimizer_mem_subdifferentialDomain
+    (xk : E) (Lk : PosReal)
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω)
+    (hqual : (intrinsicInterior ℝ (effective_domain g) ∩
+      intrinsicInterior ℝ (effective_domain ω)).Nonempty)
+    {xNext : E} (hmin : IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xNext) :
+    xNext ∈ subdifferential_domain ω := by
+  let s : StrongDual ℝ E := ((Lk : ℝ)⁻¹) • fderiv ℝ (fun y ↦ (f y).toReal) xk
+  let ψ : E → EReal := fun x ↦ ((s x : ℝ) : EReal) + ((((1 / Lk : PosReal) : EReal) • g) x)
+  have hscaled_struct :
+      IsProperExtendedRealFunction ((((1 / Lk : PosReal) : EReal) • g)) ∧
+        LowerSemicontinuous ((((1 / Lk : PosReal) : EReal) • g)) ∧
+        is_convex_function ((((1 / Lk : PosReal) : EReal) • g)) :=
+    scaled_backtracking_penalty_proper_closed_convex g Lk
+  have hψ_dom_scaled :
+      effective_domain ψ = effective_domain ((((1 / Lk : PosReal) : EReal) • g)) := by
+    simpa [ψ] using MirrorC.effective_domain_add_toEReal_linear s ((((1 / Lk : PosReal) : EReal) • g))
+  have hψ_dom : effective_domain ψ = effective_domain g := by
+    rw [hψ_dom_scaled, scaled_backtracking_penalty_effective_domain_eq g Lk]
+  have hψ_proper : IsProperExtendedRealFunction ψ := by
+    simpa [ψ] using MirrorC.isProper_add_toEReal_linear s hscaled_struct.1
+  have hψ_convex : is_convex_function ψ := by
+    simpa [ψ] using MirrorC.isConvexFunction_add_toEReal_linear s hscaled_struct.2.2 hscaled_struct.1
+  have hωψ : IsBregmanPotentialOn ω (effective_domain ψ) (1 : ℝ) := by
+    simpa [hψ_dom] using
+      (inferInstance : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
+  have hqualψ :
+      (intrinsicInterior ℝ (effective_domain ψ) ∩
+        intrinsicInterior ℝ (effective_domain ω)).Nonempty := by
+    simpa [hψ_dom] using hqual
+  have hscaled_secondProx :
+      secondProxObjective ψ ω xk = scaled_bregman_objective f g ω xk Lk := by
+    funext x
+    have hInv : ((((Lk : ℝ)⁻¹ : ℝ) : EReal)) = (((1 / Lk : PosReal) : EReal)) := by
+      simpa using congrArg (fun t : ℝ ↦ (t : EReal)) (PosReal.coe_inv Lk)
+    have hEInv : ((Lk : EReal)⁻¹) = ((((Lk : ℝ)⁻¹ : ℝ) : EReal)) := by
+      simpa using (EReal.coe_inv (Lk : ℝ)).symm
+    simp [SecondProxObjective.apply, s, ψ, scaled_bregman_objective, Pi.smul_apply,
+      smul_eq_mul, EReal.coe_mul, hInv, add_assoc, add_comm]
+    rw [← hInv, hEInv]
+  have hxNext_secondProx :
+      IsMinOn (secondProxObjective ψ ω xk) Set.univ xNext := by
+    rw [hscaled_secondProx]
+    exact hmin
+  exact
+    SecondProxObjective.minimizer_mem_subdifferential_domain
+      hωψ hψ_proper hψ_convex hxNext_secondProx hqualψ
+
+/-- When the intrinsic interiors of the effective domains of `g` and `ω` meet, the scaled
+Bregman objective has a unique global minimizer in `dom(g) ∩ dom(∂ω)`. -/
+lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer
+    (xk : E) (Lk : PosReal)
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω)
+    (hqual : (intrinsicInterior ℝ (effective_domain g) ∩
+      intrinsicInterior ℝ (effective_domain ω)).Nonempty) :
+    ∃! xNext : E,
+      IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xNext ∧
+        xNext ∈ effective_domain g ∩ subdifferential_domain ω := by
+  rcases existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
+      f g ω xk Lk hxk with ⟨xStar, hxStar, huniqStar⟩
+  have hxStar_sub : xStar ∈ subdifferential_domain ω :=
+    scaledBacktrackingAuxiliaryMinimizer_mem_subdifferentialDomain
+      f g ω xk Lk hxk hqual hxStar.1
+  refine ⟨xStar, ⟨hxStar.1, hxStar.2, hxStar_sub⟩, ?_⟩
+  intro y hy
+  exact huniqStar y ⟨hy.1, hy.2.1⟩
+
+/-- If `f` is differentiable at the feasible base point and `g` is proper, lower semicontinuous,
+and convex, the non-Euclidean proximal-gradient step for a modulus-one Bregman potential has a
+unique next iterate in the effective domain of `g`. -/
+theorem existsUnique_non_euclidean_proximal_gradient_step_mem_effectiveDomain
+    (xk : E) (Lk : PosReal)
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω)
+    (hfxk : is_differentiable_at f xk) :
+    ∃! xNext : E,
+      non_euclidean_proximal_gradient_step f g ω xk Lk xNext ∧
+        xNext ∈ effective_domain g := by
+  rcases existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
+      f g ω xk Lk hxk with ⟨xStar, hxStar, huniqStar⟩
+  refine ⟨xStar, ?_, ?_⟩
+  · refine ⟨?_, hxStar.2⟩
+    have hstep :
+        non_euclidean_proximal_gradient_step f g ω xk Lk xStar ↔
+          xStar ∈ effective_domain g ∧
+            IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xStar :=
+      non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
+        inferInstance hfxk hxk
+    exact hstep.mpr hxStar.symm
+  · intro y hy
+    apply huniqStar
+    refine ⟨?_, hy.2⟩
+    have hstep :
+        non_euclidean_proximal_gradient_step f g ω xk Lk y ↔
+          y ∈ effective_domain g ∧
+            IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ y :=
+      non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
+        inferInstance hfxk hxk
+    exact (hstep.mp hy.1).2
+
+/-- If `f` is differentiable at the feasible base point and the intrinsic interiors of
+`dom(g)` and `dom(ω)` meet, the non-Euclidean proximal-gradient step has a unique next iterate
+in `dom(g) ∩ dom(∂ω)`. -/
+theorem existsUnique_non_euclidean_proximal_gradient_step_mem_domains
+    (xk : E) (Lk : PosReal)
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω)
+    (hqual : (intrinsicInterior ℝ (effective_domain g) ∩
+      intrinsicInterior ℝ (effective_domain ω)).Nonempty)
+    (hfxk : is_differentiable_at f xk) :
+    ∃! xNext : E,
+      non_euclidean_proximal_gradient_step f g ω xk Lk xNext ∧
+        xNext ∈ effective_domain g ∩ subdifferential_domain ω := by
+  rcases existsUnique_scaledBacktrackingAuxiliaryMinimizer
+      f g ω xk Lk hxk hqual with ⟨xStar, hxStar, huniqStar⟩
+  refine ⟨xStar, ?_, ?_⟩
+  · refine ⟨?_, hxStar.2⟩
+    have hstep :
+        non_euclidean_proximal_gradient_step f g ω xk Lk xStar ↔
+          xStar ∈ effective_domain g ∧
+            IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xStar :=
+      non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
+        inferInstance hfxk hxk
+    exact hstep.mpr ⟨hxStar.2.1, hxStar.1⟩
+  · intro y hy
+    apply huniqStar
+    refine ⟨?_, hy.2⟩
+    have hstep :
+        non_euclidean_proximal_gradient_step f g ω xk Lk y ↔
+          y ∈ effective_domain g ∧
+            IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ y :=
+      non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
+        inferInstance hfxk hxk
+    exact (hstep.mp hy.1).2
 
 end

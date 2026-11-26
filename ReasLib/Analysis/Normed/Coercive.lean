@@ -12,6 +12,7 @@ public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.Instances.EReal.Lemmas
+public import ReasLib.Analysis.Convex.MinimizingSequence
 public import ReasLib.Analysis.Convex.ProperFunction
 
 @[expose] public section
@@ -141,3 +142,113 @@ theorem exists_norm_le_of_coercive_of_bddAbove {J : H → ℝ} {f : ℕ → H}
   exact ⟨R, fun n ↦ hR (f n) (Set.mem_range_self n)⟩
 
 end
+
+/-- An extended-real-valued function on a bornological space tends to `+∞` along the
+cobounded filter if and only if its sublevel set at every real threshold is bounded. -/
+theorem EReal.tendsto_top_cobounded_iff_isBounded_realSublevelSet
+    {X : Type u} [Bornology X] (f : X → EReal) :
+    Tendsto f (Bornology.cobounded X) (nhds (⊤ : EReal)) ↔
+      ∀ ξ : ℝ, Bornology.IsBounded (realSublevelSet f ξ) := by
+  have hcompl (ξ : ℝ) :
+      (realSublevelSet f ξ)ᶜ = {x : X | (ξ : EReal) < f x} := by
+    ext x
+    simp only [Set.mem_compl_iff, mem_realSublevelSet, Set.mem_setOf_eq, not_le]
+  rw [EReal.tendsto_nhds_top_iff_real]
+  constructor
+  · intro hf ξ
+    rw [Bornology.isBounded_def, hcompl]
+    exact hf ξ
+  · intro h ξ
+    have hξ := Bornology.isBounded_def.mp (h ξ)
+    rw [hcompl] at hξ
+    exact hξ
+
+namespace ERealFunction
+
+variable {H : Type u} [SeminormedAddCommGroup H]
+
+/-- An extended-real-valued function is coercive when its values tend to
+`+∞` along every net for which `‖x‖ → +∞`. -/
+abbrev Coercive (f : H → EReal) : Prop :=
+  Filter.Tendsto f (Bornology.cobounded H) (nhds (⊤ : EReal))
+
+/-- An extended-real-valued function is supercoercive when the quotient
+`f x / ‖x‖` tends to `+∞` as `‖x‖ → +∞`. -/
+abbrev Supercoercive (f : H → EReal) : Prop :=
+  Filter.Tendsto (fun x ↦ f x / ‖x‖) (Bornology.cobounded H) (nhds (⊤ : EReal))
+
+/-- Coercivity is equivalently convergence to `+∞` along the norm-at-infinity filter. -/
+theorem coercive_iff_tendsto_norm_atTop (f : H → EReal) :
+    Coercive f ↔
+      Filter.Tendsto f (Filter.comap (fun x : H ↦ ‖x‖) Filter.atTop) (nhds (⊤ : EReal)) := by
+  simp [Coercive, comap_norm_atTop]
+
+/-- An extended-real-valued function on a seminormed additive commutative group is coercive
+if and only if its sublevel set at every real threshold is bounded. -/
+theorem coercive_iff_bounded_lowerLevelSet (f : H → EReal) :
+    Coercive f ↔ ∀ ξ : ℝ, Bornology.IsBounded (realSublevelSet f ξ) :=
+  EReal.tendsto_top_cobounded_iff_isBounded_realSublevelSet f
+
+/-- Every minimizing sequence of a coercive extended-real-valued function on a seminormed
+additive commutative group has bounded range. A real level above the infimum gives a bounded
+sublevel set containing the tail of the sequence, and the finite prefix is also bounded. -/
+theorem IsMinimizingSequence.isBounded_range_of_coercive
+    {f : H → EReal} (hf : Coercive f) {x : ℕ → H} (hx : IsMinimizingSequence f x) :
+    Bornology.IsBounded (Set.range x) := by
+  have hinf : sInf (Set.range f) < ⊤ :=
+    (sInf_le (Set.mem_range_self (x 0))).trans_lt (hx.lt_top 0)
+  obtain ⟨ξ, hξ, _⟩ := EReal.exists_between_coe_real hinf
+  exact hx.isBounded_range_of_bounded_realSublevelSet hξ
+    ((coercive_iff_bounded_lowerLevelSet f).mp hf ξ)
+
+/-- Supercoercivity is equivalently convergence of `x ↦ f x / ‖x‖` to `+∞` along the
+norm-at-infinity filter. -/
+theorem supercoercive_iff_tendsto_norm_atTop (f : H → EReal) :
+    Supercoercive f ↔
+      Filter.Tendsto (fun x ↦ f x / ‖x‖)
+        (Filter.comap (fun x : H ↦ ‖x‖) Filter.atTop) (nhds (⊤ : EReal)) := by
+  simp [Supercoercive, comap_norm_atTop]
+
+/-- On a subsingleton seminormed additive group, every extended-real-valued function is coercive. -/
+theorem coercive_of_subsingleton [Subsingleton H] (f : H → EReal) :
+    Coercive f := by
+  simp [Coercive]
+
+/-- On a subsingleton seminormed additive group, every extended-real-valued function is supercoercive. -/
+theorem supercoercive_of_subsingleton [Subsingleton H] (f : H → EReal) :
+    Supercoercive f := by
+  simp [Supercoercive]
+
+/-- A supercoercive extended-real-valued function is coercive. -/
+theorem coercive_of_supercoercive {f : H → EReal} (hf : Supercoercive f) :
+    Coercive f := by
+  change Filter.Tendsto f (Bornology.cobounded H) (nhds (⊤ : EReal))
+  change Filter.Tendsto (fun x ↦ f x / ‖x‖) (Bornology.cobounded H) (nhds (⊤ : EReal)) at hf
+  rw [EReal.tendsto_nhds_top_iff_real] at hf ⊢
+  intro ξ
+  have hnorm : ∀ᶠ x in Bornology.cobounded H, (1 : ℝ) ≤ ‖x‖ := by
+    simpa using
+      (eventually_cobounded_le_norm (1 : ℝ) :
+        ∀ᶠ x in Bornology.cobounded H, (1 : ℝ) ≤ ‖x‖)
+  by_cases hξ : 0 ≤ ξ
+  · have hquot : ∀ᶠ x in Bornology.cobounded H, (ξ : EReal) < f x / ‖x‖ := hf ξ
+    filter_upwards [hquot, hnorm] with x hxquot hxnorm
+    have hnorm_pos : (0 : EReal) < ‖x‖ := by
+      exact_mod_cast lt_of_lt_of_le zero_lt_one hxnorm
+    have hxmul : (ξ : EReal) * ‖x‖ < f x :=
+      (EReal.lt_div_iff hnorm_pos (EReal.coe_ne_top ‖x‖)).1 hxquot
+    have hxle : (ξ : EReal) ≤ (ξ : EReal) * ‖x‖ := by
+      rw [← EReal.coe_mul]
+      exact EReal.coe_le_coe (le_mul_of_one_le_right hξ hxnorm)
+    exact lt_of_le_of_lt hxle hxmul
+  · have hquot : ∀ᶠ x in Bornology.cobounded H, (0 : EReal) < f x / ‖x‖ := hf 0
+    filter_upwards [hquot, hnorm] with x hxquot hxnorm
+    have hnorm_pos : (0 : EReal) < ‖x‖ := by
+      exact_mod_cast lt_of_lt_of_le zero_lt_one hxnorm
+    have hpos' : (0 : EReal) * ‖x‖ < f x :=
+      (EReal.lt_div_iff hnorm_pos (EReal.coe_ne_top ‖x‖)).1 hxquot
+    have hpos : (0 : EReal) < f x := by
+      simpa using hpos'
+    exact lt_trans (by exact_mod_cast not_le.mp hξ) hpos
+
+end ERealFunction

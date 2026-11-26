@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
+public import ReasLib.Topology.Maps.WellPosed
 
 public section
 
@@ -23,6 +24,30 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Complete
 the identity endomorphism. -/
 abbrev shiftedHessian (f : E → ℝ) (x : E) (γ : ℝ) : E →L[ℝ] E :=
   hessian f x + γ • (1 : E →L[ℝ] E)
+
+/-- Applying the shifted Hessian to `s` adds the scalar multiple `γ • s` to the Hessian action. -/
+theorem shiftedHessian_apply (J : E → ℝ) (f s : E) (γ : ℝ) :
+    shiftedHessian J f γ s = hessian J f s + γ • s := by
+  simp [shiftedHessian, ContinuousLinearMap.one_def, ContinuousLinearMap.id_apply]
+
+/-- The regularized Newton solve applies the inverse of the well-posed shifted Hessian
+to the gradient at `f`. -/
+@[expose] def solve (J : E → ℝ) (f : E) (γ : ℝ)
+    (hReg : Function.WellPosed (shiftedHessian J f γ)) : E :=
+  hReg.inverse (gradient J f)
+
+/-- The regularized Newton solve is the inverse response to the gradient at `f`. -/
+theorem solve_def (J : E → ℝ) (f : E) (γ : ℝ)
+    (hReg : Function.WellPosed (shiftedHessian J f γ)) :
+    solve J f γ hReg = hReg.inverse (gradient J f) :=
+  rfl
+
+/-- Applying the shifted Hessian to the regularized Newton solve recovers the gradient at `f`. -/
+theorem shiftedHessian_solve (J : E → ℝ) (f : E) (γ : ℝ)
+    (hReg : Function.WellPosed (shiftedHessian J f γ)) :
+    shiftedHessian J f γ (solve J f γ hReg) = gradient J f := by
+  rw [solve_def]
+  exact hReg.apply_inverse (gradient J f)
 
 end Core
 

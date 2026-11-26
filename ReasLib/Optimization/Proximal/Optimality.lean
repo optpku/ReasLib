@@ -6,6 +6,7 @@ public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.InnerProductSpace.Quadratic
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import ReasLib.Analysis.Convex.FunctionScaling
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
@@ -475,5 +476,255 @@ theorem prox_eq_singleton_tfae_strongDualSubdifferential_inner_le
       exact (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le f hf_proper x u).2
         ⟨hu, fun y hy ↦ hineq_all y⟩
   tfae_finish
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+open scoped Pointwise RealInnerProductSpace
+
+/-- A proximal point of a proper convex function belongs to its effective domain, and its
+residual gives an affine support inequality throughout that domain. -/
+lemma proximal_support_of_mem
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_convex : is_convex_function f) (x u : E) (hu : u ∈ prox[f] x) :
+    u ∈ effective_domain f ∧
+      ∀ y ∈ effective_domain f, ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤ f y - f u := by
+  have hu_eff : u ∈ effective_domain f := proximal_point_mem_effective_domain f hf_proper x hu
+  refine ⟨hu_eff, ?_⟩
+  intro y hy_eff
+  by_cases hyu : y = u
+  · -- At `y = u`, the support inequality is the trivial `0 ≤ 0`.
+    subst y
+    have hzero : ((0 : ℝ) : EReal) ≤ f u - f u := by
+      have hsupport_add :
+          ((0 : ℝ) : EReal) + f u ≤ f u := by
+        simp
+      exact (EReal.le_sub_iff_add_le (.inl (hf_proper.ne_bot u))
+        (.inl (mem_effective_domain.mp hu_eff).ne)).2 hsupport_add
+    simpa using hzero
+  · set A : ℝ := inner ℝ (x - u) (y - u) - ((f y).toReal - (f u).toReal)
+    set B : ℝ := (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ)
+    have hA_le_tB : ∀ {t : ℝ}, 0 < t → t ≤ 1 → A ≤ t * B := by
+      intro t ht_pos ht_one
+      have ht_mem : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht_pos.le, ht_one⟩
+      let z : E := t • y + (1 - t) • u
+      have hz_eff : z ∈ effective_domain f :=
+        combo_mem_effective_domain_of_is_convex_function hf_convex hy_eff hu_eff ht_mem
+      have hy_val :
+          f y = (((f y).toReal : ℝ) : EReal) :=
+        (EReal.coe_toReal (mem_effective_domain.mp hy_eff).ne (hf_proper.ne_bot y)).symm
+      have hu_min : proximal_objective f x u ≤ proximal_objective f x z := by
+        -- Unfold the proximal membership into minimality of the penalized objective.
+        rw [mem_proximal_mapping_iff, isMinOn_univ_iff] at hu
+        exact hu z
+      have hu_val :
+          f u = (((f u).toReal : ℝ) : EReal) :=
+        (EReal.coe_toReal (mem_effective_domain.mp hu_eff).ne (hf_proper.ne_bot u)).symm
+      have hz_val :
+          f z = (((f z).toReal : ℝ) : EReal) :=
+        (EReal.coe_toReal (mem_effective_domain.mp hz_eff).ne (hf_proper.ne_bot z)).symm
+      have hu_obj_real :
+          (f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) ≤
+            (f z).toReal + (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) := by
+        -- Convert proximal minimality from `EReal` to the real line at finite points.
+        have hu_min' := hu_min
+        rw [proximal_objective_apply, proximal_objective_apply, hu_val, hz_val] at hu_min'
+        have hu_min'' :
+            ((((f u).toReal + (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) : ℝ)) : EReal) ≤
+              ((((f z).toReal + (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) : ℝ)) : EReal) := by
+          simpa [EReal.coe_add] using hu_min'
+        exact EReal.coe_le_coe_iff.mp hu_min''
+      have hz_convE :
+          f z ≤ (t : EReal) * f y + ((1 - t : ℝ) : EReal) * f u := by
+        -- Convexity controls the objective along the segment from `u` to `y`.
+        simpa [z, add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc] using
+          (is_convex_function_iff_segment_ineq.mp hf_convex) y hy_eff u hu_eff ht_mem
+      have hz_conv :
+          (f z).toReal ≤ t * (f y).toReal + (1 - t) * (f u).toReal := by
+        have hz_convE' := hz_convE
+        rw [hz_val, hy_val, hu_val] at hz_convE'
+        have hz_convE'' :
+            (((f z).toReal : ℝ) : EReal) ≤
+              ((((t * (f y).toReal + (1 - t) * (f u).toReal : ℝ)) : EReal)) := by
+          simpa [EReal.coe_add, EReal.coe_mul] using hz_convE'
+        exact EReal.coe_le_coe_iff.mp hz_convE''
+      have hz_sub : z - u = t • (y - u) := by
+        have hz_def : z = u + t • (y - u) := by
+          dsimp [z]
+          rw [smul_sub]
+          module
+        calc
+          z - u = (u + t • (y - u)) - u := by rw [hz_def]
+          _ = t • (y - u) := by
+            abel
+      have hinner_smul :
+          inner ℝ (u - x) (t • (y - u)) = -t * inner ℝ (x - u) (y - u) := by
+        have hinner_base :
+            inner ℝ (u - x) (y - u) = -inner ℝ (x - u) (y - u) := by
+          have hneg : u - x = -(x - u) := by
+            abel
+          rw [hneg, inner_neg_left]
+        rw [inner_smul_right]
+        rw [hinner_base]
+        ring
+      have hnorm_smul :
+          (1 / 2 : ℝ) * ‖t • (y - u)‖ ^ (2 : ℕ) = t ^ (2 : ℕ) * B := by
+        dsimp [B]
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht_pos.le]
+        ring
+      have hz_quad :
+          (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
+            (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - t * inner ℝ (x - u) (y - u) +
+              t ^ (2 : ℕ) * B := by
+        -- The quadratic identity isolates the linear support term plus a `t^2` remainder.
+        calc
+          (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
+              (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (z - u) +
+                (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) :=
+                  InnerProductSpace.half_norm_sub_sq_translate x u z
+          _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - t * inner ℝ (x - u) (y - u) +
+                t ^ (2 : ℕ) * B := by
+            rw [hz_sub, hinner_smul, hnorm_smul]
+            ring
+      have hstep :
+          (f u).toReal + inner ℝ (x - u) (y - u) - (f y).toReal ≤ t * B := by
+        nlinarith [hu_obj_real, hz_conv, hz_quad]
+      simpa [A, B, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hstep
+    have hB_nonneg : 0 ≤ B := by
+      dsimp [B]
+      positivity
+    have hA_nonpos : A ≤ 0 := by
+      by_contra hA
+      have hA_pos : 0 < A := lt_of_not_ge hA
+      let t : ℝ := min 1 (A / (B + 1))
+      have ht_pos : 0 < t := by
+        dsimp [t]
+        refine lt_min (by norm_num) ?_
+        have hden_pos : 0 < B + 1 := by
+          linarith
+        exact div_pos hA_pos hden_pos
+      have ht_one : t ≤ 1 := by
+        dsimp [t]
+        exact min_le_left _ _
+      have hAt : A ≤ t * B := hA_le_tB ht_pos ht_one
+      have ht_bound : t ≤ A / (B + 1) := by
+        dsimp [t]
+        exact min_le_right _ _
+      have hmul_bound : t * B ≤ A * B / (B + 1) := by
+        have := mul_le_mul_of_nonneg_right ht_bound hB_nonneg
+        simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using this
+      have hstrict : A * B / (B + 1) < A := by
+        have hden_pos : 0 < B + 1 := by
+          linarith
+        field_simp [hden_pos.ne']
+        nlinarith [hA_pos, hB_nonneg]
+      exact (not_lt_of_ge (le_trans hAt hmul_bound)) hstrict
+    have hreal :
+        inner ℝ (x - u) (y - u) ≤ (f y).toReal - (f u).toReal := by
+      dsimp [A] at hA_nonpos
+      linarith
+    have hsupport_add_real :
+        inner ℝ (x - u) (y - u) + (f u).toReal ≤ (f y).toReal := by
+      linarith
+    have hsupport_addE :
+        ((((inner ℝ (x - u) (y - u) + (f u).toReal : ℝ)) : EReal)) ≤
+          (((f y).toReal : ℝ) : EReal) := EReal.coe_le_coe hsupport_add_real
+    have hu_val :
+        f u = (((f u).toReal : ℝ) : EReal) :=
+      (EReal.coe_toReal (mem_effective_domain.mp hu_eff).ne (hf_proper.ne_bot u)).symm
+    have hy_val :
+        f y = (((f y).toReal : ℝ) : EReal) :=
+      (EReal.coe_toReal (mem_effective_domain.mp hy_eff).ne (hf_proper.ne_bot y)).symm
+    have hsupport_add :
+        (((inner ℝ (x - u) (y - u) : ℝ)) : EReal) + f u ≤ f y := by
+      rw [hu_val, hy_val]
+      simpa [EReal.coe_add] using hsupport_addE
+    exact (EReal.le_sub_iff_add_le (.inl (hf_proper.ne_bot u))
+      (.inl (mem_effective_domain.mp hu_eff).ne)).2 hsupport_add
+
+/-- A proximal point of a positively scaled proper convex function lies in the original
+effective domain, and its inverse-scaled residual supports the original function there. -/
+lemma scaled_proximal_support_of_mem
+    (g : E → EReal) (hg_proper : IsProperExtendedRealFunction g)
+    (hg_convex : is_convex_function g)
+    (c : PosReal) {x u : E}
+    (hu : u ∈ prox[((c : EReal) • g)] x) :
+    u ∈ effective_domain g ∧
+      ∀ y ∈ effective_domain g,
+        ((inner ℝ ((1 / c : ℝ) • (x - u)) (y - u) : ℝ) : EReal) ≤ g y - g u := by
+  let gScaled : E → EReal := ((c : EReal) • g)
+  have hgScaled_proper : IsProperExtendedRealFunction gScaled :=
+    scaled_function_proper_of_pos g c hg_proper
+  have hgScaled_convex : is_convex_function gScaled :=
+    scaled_function_convex_of_pos g c hg_proper hg_convex
+  obtain ⟨hu_eff_scaled, hsupport_scaled⟩ :=
+    proximal_support_of_mem gScaled hgScaled_proper hgScaled_convex x u hu
+  have hu_eff : u ∈ effective_domain g :=
+    (mem_effective_domain_scaled_function_iff g c hg_proper u).mp hu_eff_scaled
+  refine ⟨hu_eff, ?_⟩
+  intro y hy
+  have hy_scaled : y ∈ effective_domain gScaled :=
+    (mem_effective_domain_scaled_function_iff g c hg_proper y).mpr hy
+  have hu_val :
+      g u = (((g u).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal (mem_effective_domain.mp hu_eff).ne (hg_proper.ne_bot u)).symm
+  have hy_val :
+      g y = (((g y).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal (mem_effective_domain.mp hy).ne (hg_proper.ne_bot y)).symm
+  have hu_scaled_val :
+      gScaled u = (((((c : ℝ) * (g u).toReal : ℝ)) : ℝ) : EReal) := by
+    have htoReal : (gScaled u).toReal = (c : ℝ) * (g u).toReal :=
+      scaled_function_value_toReal_eq_mul g c u hu_eff
+    calc
+      gScaled u = (((gScaled u).toReal : ℝ) : EReal) := by
+        rw [EReal.coe_toReal (mem_effective_domain.mp hu_eff_scaled).ne (hgScaled_proper.ne_bot u)]
+      _ = (((((c : ℝ) * (g u).toReal : ℝ)) : ℝ) : EReal) := by
+        exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) htoReal
+  have hy_scaled_val :
+      gScaled y = (((((c : ℝ) * (g y).toReal : ℝ)) : ℝ) : EReal) := by
+    have htoReal : (gScaled y).toReal = (c : ℝ) * (g y).toReal :=
+      scaled_function_value_toReal_eq_mul g c y hy
+    calc
+      gScaled y = (((gScaled y).toReal : ℝ) : EReal) := by
+        rw [EReal.coe_toReal (mem_effective_domain.mp hy_scaled).ne (hgScaled_proper.ne_bot y)]
+      _ = (((((c : ℝ) * (g y).toReal : ℝ)) : ℝ) : EReal) := by
+        exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) htoReal
+  have hsupport_real :
+      inner ℝ (x - u) (y - u) ≤ (c : ℝ) * ((g y).toReal - (g u).toReal) := by
+    have hsupportE := hsupport_scaled y hy_scaled
+    rw [hu_scaled_val, hy_scaled_val] at hsupportE
+    have hsupportE' :
+        (((inner ℝ (x - u) (y - u) : ℝ)) : EReal) ≤
+          ((((c : ℝ) * ((g y).toReal - (g u).toReal) : ℝ)) : EReal) := by
+      simpa [EReal.coe_sub, mul_sub_left_distrib] using hsupportE
+    exact EReal.coe_le_coe_iff.mp hsupportE'
+  have hsupport_div :
+      inner ℝ ((1 / c : ℝ) • (x - u)) (y - u) ≤ (g y).toReal - (g u).toReal := by
+    have hscaled :
+        (1 / c : ℝ) * inner ℝ (x - u) (y - u) ≤
+          (1 / c : ℝ) * ((c : ℝ) * ((g y).toReal - (g u).toReal)) := by
+      exact
+        mul_le_mul_of_nonneg_left hsupport_real
+          (by
+            simpa [one_div] using
+              inv_nonneg.mpr (show 0 ≤ (c : ℝ) by exact le_of_lt c.2))
+    have hcancel :
+        (1 / c : ℝ) * ((c : ℝ) * ((g y).toReal - (g u).toReal)) =
+          (g y).toReal - (g u).toReal := by
+      field_simp [show (c : ℝ) ≠ 0 by exact_mod_cast c.2.ne']
+    calc
+      inner ℝ ((1 / c : ℝ) • (x - u)) (y - u)
+          = (1 / c : ℝ) * inner ℝ (x - u) (y - u) := by
+            simpa using inner_smul_left (x - u) (y - u) (1 / c : ℝ)
+      _ ≤ (1 / c : ℝ) * ((c : ℝ) * ((g y).toReal - (g u).toReal)) := hscaled
+      _ = (g y).toReal - (g u).toReal := hcancel
+  have hsupport_realE :
+      (((inner ℝ ((1 / c : ℝ) • (x - u)) (y - u) : ℝ)) : EReal) ≤
+        (((((g y).toReal - (g u).toReal : ℝ)) : EReal)) :=
+    EReal.coe_le_coe hsupport_div
+  rw [hy_val, hu_val]
+  simpa [EReal.coe_sub] using hsupport_realE
 
 end

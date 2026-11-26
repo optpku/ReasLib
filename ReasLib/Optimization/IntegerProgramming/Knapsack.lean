@@ -6,6 +6,7 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 open scoped BigOperators
 
@@ -49,6 +50,28 @@ theorem mem_zero_one_knapsack_set_iff
     x ∈ zero_one_knapsack_set a b ↔
       (∀ i : ι, x i = 0 ∨ x i = 1) ∧ ∑ i : ι, a i * x i ≤ b := by
   rfl
+
+
+/-- A natural assignment belongs to the real `0`--`1` knapsack set after casting the assignment,
+weights, and capacity exactly when its coordinates are binary and its natural weighted sum
+is at most the capacity. -/
+theorem mem_zero_one_knapsack_set_natCast_iff
+    {ι : Type*} [Fintype ι] (a x : ι → ℕ) (b : ℕ) :
+    ((∀ i, x i = 0 ∨ x i = 1) ∧ ∑ i, a i * x i ≤ b) ↔
+      (fun i ↦ (x i : ℝ)) ∈ zero_one_knapsack_set (fun i ↦ (a i : ℝ)) (b : ℝ) := by
+  rw [mem_zero_one_knapsack_set_iff]
+  have hweight :
+      (∑ i, a i * x i ≤ b) ↔ ∑ i, (a i : ℝ) * (x i : ℝ) ≤ (b : ℝ) := by
+    simpa only [Nat.cast_sum, Nat.cast_mul] using
+      (Nat.cast_le (α := ℝ) (m := ∑ i, a i * x i) (n := b)).symm
+  rw [← hweight]
+  constructor
+  · rintro ⟨hbin, hle⟩
+    exact ⟨fun i ↦ (hbin i).imp (by intro h; exact_mod_cast h)
+      (by intro h; exact_mod_cast h), hle⟩
+  · rintro ⟨hbin, hle⟩
+    exact ⟨fun i ↦ (hbin i).imp (by intro h; exact_mod_cast h)
+      (by intro h; exact_mod_cast h), hle⟩
 
 
 universe u
@@ -99,6 +122,40 @@ theorem isMinimalKnapsackCover_iff
     exact ⟨h.toIsKnapsackCover, h.erase_sum_le⟩
   · rintro ⟨hCover, hErase⟩
     exact { toIsKnapsackCover := hCover, erase_sum_le := hErase }
+
+/-- The excess of a minimal cover over capacity is at most the weight of any member of the cover. -/
+theorem IsMinimalKnapsackCover.excess_le_weight
+    {n : ℕ}
+    (a : Fin n → ℕ)
+    (b : ℕ)
+    (C : Finset (Fin n))
+    (hC : IsMinimalKnapsackCover a b C)
+    (h : Fin n)
+    (hhC : h ∈ C) :
+    C.sum a - b ≤ a h := by
+  -- Rewrite the full cover sum as the erased sum plus the pivot weight.
+  have hsum_le : C.sum a ≤ b + a h := by
+    calc
+      C.sum a = (C.erase h).sum a + a h := by
+        rw [(Finset.sum_erase_add (s := C) (a := h) (f := a) hhC).symm]
+      _ ≤ b + a h := Nat.add_le_add_right (hC.erase_sum_le h hhC) (a h)
+  omega
+
+/-- Every member of a minimal knapsack cover has positive weight. -/
+theorem IsMinimalKnapsackCover.weight_pos_of_mem
+    {n : ℕ}
+    (a : Fin n → ℕ)
+    (b : ℕ)
+    (C : Finset (Fin n))
+    (hC : IsMinimalKnapsackCover a b C)
+    (h : Fin n)
+    (hhC : h ∈ C) :
+    0 < a h := by
+  -- The cover excess is positive for every cover, and minimality bounds it by `a h`.
+  have hexcess_pos : 0 < C.sum a - b := Nat.sub_pos_of_lt hC.sum_gt_capacity
+  have hexcess_le : C.sum a - b ≤ a h :=
+    IsMinimalKnapsackCover.excess_le_weight a b C hC h hhC
+  omega
 
 namespace IsKnapsackCover
 

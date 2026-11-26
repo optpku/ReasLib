@@ -1,14 +1,22 @@
 module
 
+public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.ENNReal.Inv
 
 public section
 
 universe u
 
 namespace Metric
+
+/-- In a seminormed additive commutative group, the extended distance from `x` to `S`
+is the infimum of `ENNReal.ofReal ‖y - x‖` over all `y ∈ S`. -/
+theorem infEDist_eq_iInf_norm_sub {E : Type u} [SeminormedAddCommGroup E] (x : E) (S : Set E) :
+    Metric.infEDist x S = (⨅ y ∈ S, ENNReal.ofReal ‖y - x‖) := by
+  simp only [Metric.infEDist, edist_dist, dist_eq_norm_sub']
 
 /-- In a pseudometric space, the absolute difference of the infimum distances from
 two points to any fixed set is bounded by the distance between the points. This is
@@ -58,5 +66,21 @@ theorem tendsto_infDist_zero_of_contracts
         (Metric.infDist (xₙ 0) C)
   -- Squeeze the nonnegative distance sequence between `0` and its geometric majorant.
   refine squeeze_zero (fun n ↦ Metric.infDist_nonneg) (fun n ↦ hgeom n) hgeom_tendsto
+
+/-- For a positive real scale, the scaled extended distance from a point to a set is at
+least one exactly when every scaled distance to a point of the set is at least one. -/
+theorem one_le_ofReal_mul_infEDist_iff {X : Type*} [PseudoMetricSpace X] {x : X} {S : Set X}
+    {a : ℝ} (ha : 0 < a) :
+    (1 : ENNReal) ≤ ENNReal.ofReal a * Metric.infEDist x S ↔
+      ∀ y ∈ S, 1 ≤ a * dist x y := by
+  -- Divide by the positive scale so the infimum can be tested pointwise.
+  have ha₀ := ENNReal.ofReal_ne_zero_iff.mpr ha
+  have haTop : ENNReal.ofReal a ≠ ⊤ := ENNReal.ofReal_ne_top
+  rw [mul_comm, ← ENNReal.div_le_iff_le_mul (Or.inl ha₀) (Or.inl haTop), Metric.le_infEDist]
+  refine forall_congr' fun y ↦ forall_congr' fun _ ↦ ?_
+  -- Return to real distances after undoing the division at each point.
+  rw [ENNReal.div_le_iff_le_mul (Or.inl ha₀) (Or.inl haTop), edist_dist, mul_comm,
+    ← ENNReal.ofReal_mul ha.le, ← ENNReal.ofReal_one]
+  exact ENNReal.ofReal_le_ofReal_iff (mul_nonneg ha.le dist_nonneg)
 
 end Metric

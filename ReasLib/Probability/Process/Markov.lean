@@ -18,6 +18,49 @@ namespace ProbabilityTheory
 
 universe u v w
 
+section
+
+variable {ι : Type u} [Preorder ι]
+variable {Ω : Type v} [mΩ : MeasurableSpace Ω]
+variable {E : Type w} [mE : MeasurableSpace E]
+
+/-- Under a probability measure `μ`, a process `X` has the Markov property with respect to a
+filtration `ℱ` if it is adapted to `ℱ` and, for each measurable set `A` and all times `s ≤ t`,
+the conditional probability of `{ω | X t ω ∈ A}` given `ℱ s` agrees almost surely with its
+conditional probability given the present state `X s`. -/
+@[expose] def HasMarkovProperty (ℱ : Filtration ι mΩ) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : ι → Ω → E) : Prop :=
+  Adapted ℱ X ∧
+    ∀ ⦃A : Set E⦄, MeasurableSet A → ∀ ⦃s t : ι⦄, s ≤ t →
+      μ⟦X t ⁻¹' A | ℱ s⟧ =ᵐ[μ]
+        μ⟦X t ⁻¹' A | MeasurableSpace.comap (X s) mE⟧
+
+/-- A process with the Markov property relative to `ℱ` is adapted to `ℱ`. -/
+theorem HasMarkovProperty.adapted {ℱ : Filtration ι mΩ} {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : ι → Ω → E} (h : HasMarkovProperty ℱ μ X) :
+    Adapted ℱ X :=
+  h.1
+
+/-- At each time `t`, a process with the Markov property is measurable from the ambient
+measurable space on the sample space to the state space. -/
+theorem HasMarkovProperty.measurable {ℱ : Filtration ι mΩ} {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {X : ι → Ω → E} (h : HasMarkovProperty ℱ μ X) (t : ι) :
+    Measurable (X t) :=
+  h.adapted.measurable
+
+/-- The Markov property relative to `ℱ` unfolds to adaptedness together with the almost-sure
+conditional-probability identity for each measurable state event and all times `s ≤ t`. -/
+theorem hasMarkovProperty_iff (ℱ : Filtration ι mΩ) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : ι → Ω → E) :
+    HasMarkovProperty ℱ μ X ↔
+      Adapted ℱ X ∧
+        ∀ ⦃A : Set E⦄, MeasurableSet A → ∀ ⦃s t : ι⦄, s ≤ t →
+          μ⟦X t ⁻¹' A | ℱ s⟧ =ᵐ[μ]
+            μ⟦X t ⁻¹' A | MeasurableSpace.comap (X s) mE⟧ :=
+  Iff.rfl
+
+end
+
 variable {Ω : Type u} [mΩ : MeasurableSpace Ω]
 variable {T : Type v} [LinearOrder T]
 variable {E : Type w} [mE : MeasurableSpace E]

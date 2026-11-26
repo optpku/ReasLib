@@ -9,6 +9,7 @@ module
 public import Mathlib.Geometry.Convex.Cone.Basic
 public import Mathlib.Data.EReal.Inv
 public import ReasLib.Data.EReal.Function
+public import ReasLib.Data.EReal.Operations
 public import Mathlib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.ConicEpigraph
 public import ReasLib.Analysis.Convex.Homogeneity
@@ -26,6 +27,30 @@ open scoped Pointwise
 universe u
 
 namespace ERealFunction
+
+/-- The adjoint of `φ : ℝ → ]-∞,+∞]` takes values in `]-∞,+∞]`.
+At `ξ > 0` it equals `ξ φ(1 / ξ)`, and at `ξ ≤ 0` it equals `+∞`. -/
+noncomputable def adjoint (φ : ℝ → Set.Ioi (⊥ : EReal)) : ℝ → Set.Ioi (⊥ : EReal) :=
+  fun ξ ↦
+    if hξ : 0 < ξ then
+      ⟨(ξ : EReal) * (φ (1 / ξ) : EReal), adjoint_mul_mem_Ioi_bot ξ hξ (φ (1 / ξ))⟩
+    else
+      ⟨(⊤ : EReal), Set.mem_Ioi.2 bot_lt_top⟩
+
+/-- The positive branch of the adjoint definition evaluates to `ξ φ(1 / ξ)`. -/
+-- Proof sketch: unfold `adjoint` and simplify the defining `if` using the hypothesis `0 < ξ`.
+@[simp] theorem adjoint_apply_of_pos (φ : ℝ → Set.Ioi (⊥ : EReal)) {ξ : ℝ} (hξ : 0 < ξ) :
+    (adjoint φ ξ : EReal) = (ξ : EReal) * (φ (1 / ξ) : EReal) := by
+  -- Select the positive branch in the defining case split of `adjoint`.
+  simp [adjoint, hξ]
+
+/-- The nonpositive branch of the adjoint definition evaluates to `+∞`. -/
+-- Proof sketch: unfold `adjoint` and simplify the defining `if` using `¬ 0 < ξ`, obtained from
+-- the assumption `ξ ≤ 0`.
+@[simp] theorem adjoint_apply_of_nonpos (φ : ℝ → Set.Ioi (⊥ : EReal)) {ξ : ℝ} (hξ : ξ ≤ 0) :
+    (adjoint φ ξ : EReal) = ⊤ := by
+  -- Select the nonpositive branch in the defining case split of `adjoint`.
+  simp [adjoint, not_lt.mpr hξ]
 
 variable {H : Type u}
 
@@ -55,6 +80,17 @@ theorem perspective_apply_of_nonpos (φ : H → EReal) {ξ : ℝ} {x : H} (hξ :
   simp [perspective, not_lt_of_ge hξ]
 
 end
+
+-- Proof sketch: split on the sign of `ξ`. For `ξ > 0`, use `ξ⁻¹ • (1 : ℝ) = 1 / ξ`.
+-- For `ξ ≤ 0`, both sides reduce to `⊤`.
+/-- The adjoint is the perspective transform specialized to the second coordinate `1`. -/
+theorem adjoint_eq_perspective_one (φ : ℝ → Set.Ioi (⊥ : EReal)) (ξ : ℝ) :
+    (adjoint φ ξ : EReal) = perspective (fun x : ℝ ↦ (φ x : EReal)) (ξ, (1 : ℝ)) := by
+  by_cases hξ : 0 < ξ
+  · rw [adjoint_apply_of_pos φ hξ, perspective_apply_of_pos _ hξ]
+    simp [one_div, smul_eq_mul]
+  · have hξ_nonpos : ξ ≤ 0 := le_of_not_gt hξ
+    rw [adjoint_apply_of_nonpos φ hξ_nonpos, perspective_apply_of_nonpos _ hξ_nonpos]
 
 /-- The unit epigraph slice is the set of triples `((1, x), η)` with `η : ℝ` and
 `(x, η) ∈ realEpigraph φ`. -/
@@ -213,6 +249,28 @@ theorem perspective_epigraph_eq_cone_and_convex (φ : H → EReal)
       Convex ℝ (realEpigraph (perspective φ)) := by
   -- The two claims are exactly the cone description and the induced convexity proved above.
   exact ⟨epigraph_perspective_eq_cone φ hφ_convex, convex_epigraph_perspective φ hφ_convex⟩
+
+/-- If `φ : ℝ → ]-∞,+∞]` is Jensen convex on all of `ℝ`, the real-height epigraph
+of its adjoint is convex. The adjoint equals `ξ φ(1 / ξ)` for `ξ > 0` and `+∞` for
+`ξ ≤ 0`, so its effective domain is contained in the positive real axis. -/
+theorem convex_realEpigraph_adjoint_of_isConvexOn_univ
+    (φ : ℝ → Set.Ioi (⊥ : EReal)) (hφ : IsConvexOn φ Set.univ) :
+    Convex ℝ (realEpigraph (fun ξ : ℝ ↦ (adjoint φ ξ : EReal))) := by
+  have hdom : effective_domain (fun x : ℝ ↦ (φ x : EReal)) = Set.univ :=
+    Subset.antisymm (Set.subset_univ _) hφ.subset_effective_domain
+  have hφ' : IsConvexOn φ (effective_domain (fun x : ℝ ↦ (φ x : EReal))) :=
+    hdom.symm ▸ hφ
+  have hpersp : is_convex_function (perspective (fun x : ℝ ↦ (φ x : EReal))) :=
+    convex_epigraph_perspective _ hφ'.convex_realEpigraph
+  let slice : ℝ →ᵃ[ℝ] ℝ × ℝ := (AffineMap.id ℝ ℝ).prod (AffineMap.const ℝ ℝ (1 : ℝ))
+  have hslice := is_convex_function_precompose_affineMap hpersp slice
+  have hadjoint :
+      (fun ξ : ℝ ↦ (adjoint φ ξ : EReal)) = perspective (fun x : ℝ ↦ (φ x : EReal)) ∘ slice := by
+    funext ξ
+    simpa only [slice, Function.comp_apply, AffineMap.prod_apply, AffineMap.id_apply,
+      AffineMap.const_apply] using adjoint_eq_perspective_one φ ξ
+  rw [hadjoint]
+  exact hslice
 
 /-- The perspective of a Jensen-convex extended-real-valued function on a real vector space
 is sublinear. -/

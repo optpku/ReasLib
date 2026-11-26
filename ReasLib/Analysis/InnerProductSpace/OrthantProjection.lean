@@ -20,6 +20,17 @@ noncomputable section
 open WithLp (toLp)
 open scoped RealInnerProductSpace
 
+/-- The residual from truncating `x` at zero has nonpositive product with
+every displacement from the truncation point to a nonnegative real number. -/
+theorem posPart_sub_mul_nonpos_of_nonneg (x y : ℝ) (hy : 0 ≤ y) :
+    (x - x⁺) * (y - x⁺) ≤ 0 := by
+  by_cases hx : 0 ≤ x
+  · rw [posPart_eq_self.2 hx]
+    simp
+  · have hx' : x ≤ 0 := le_of_lt (lt_of_not_ge hx)
+    rw [posPart_eq_zero.2 hx']
+    simpa using mul_nonpos_of_nonpos_of_nonneg hx' hy
+
 section
 
 variable {ι : Type*}
@@ -36,14 +47,7 @@ private lemma inner_le_zero_of_mem_nonnegativeOrthant
     simpa using (EuclideanSpace.inner_toLp_toLp (z - z⁺) (v - z⁺))]
   rw [dotProduct]
   exact Finset.sum_nonpos fun i _ ↦ by
-    by_cases hzi : 0 ≤ z i
-    · have hzpos : z⁺ i = z i := posPart_eq_self.2 hzi
-      simp [hzpos]
-    · have hznonpos : z i ≤ 0 := le_of_not_ge hzi
-      have hzpos : z⁺ i = 0 := posPart_eq_zero.2 hznonpos
-      have hvi : 0 ≤ v i := hv i
-      have hmul : v i * z i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hvi hznonpos
-      simpa [hzpos, mul_comm] using hmul
+    simpa [mul_comm] using posPart_sub_mul_nonpos_of_nonneg (z i) (v i) (hv i)
 
 /-- The set of nearest points in the nonnegative orthant of a finite real Euclidean product
 is the singleton containing the coordinatewise positive part of the input. -/

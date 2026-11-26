@@ -15,6 +15,8 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.GroupTheory.EckmannHilton
+import ReasLib.Topology.Homotopy.Relative
+public import ReasLib.CategoryTheory.Conj
 
 @[expose] public section
 
@@ -83,6 +85,69 @@ theorem fundamentalGroupMulEquivOfPath_trans {z : X} (a : Path x y) (b : Path y 
     (FundamentalGroupoid.mk z)).symm ⟦a.trans b⟧).conj f = β.conj (α.conj f)
   rw [hcomp]
   exact Iso.trans_conj α β f
+
+/-- Inserting the loop `a.trans b.symm` before `b` gives a path homotopic to `a`
+relative to the endpoints. -/
+private lemma trans_symm_cancel_homotopic (a b : Path x y) :
+    ((a.trans b.symm).trans b).Homotopic a := by
+  -- Reassociate the concatenation so that `b.symm.trans b` cancels to the constant path.
+  refine (Path.Homotopic.trans_assoc a b.symm b).trans ?_
+  -- Replace the middle loop by the constant path and then remove the trailing constant segment.
+  refine (Path.Homotopic.hcomp (Path.Homotopic.refl a) (Path.Homotopic.symm_trans b)).trans ?_
+  exact Path.Homotopic.trans_refl a
+
+/-- Basepoint change along any loop at `x` is the identity automorphism when the
+fundamental group at `x` is abelian. -/
+theorem fundamentalGroupMulEquivOfLoop_eq_one_of_commutative
+    [Std.Commutative ((· * ·) : FundamentalGroup X x → FundamentalGroup X x → FundamentalGroup X x)]
+    (ℓ : Path x x) :
+    FundamentalGroup.fundamentalGroupMulEquivOfPath ℓ =
+      (1 : FundamentalGroup X x ≃* FundamentalGroup X x) := by
+  let α : FundamentalGroupoid.mk x ≅ FundamentalGroupoid.mk x :=
+    (Groupoid.isoEquivHom _ _).symm ⟦ℓ⟧
+  -- Unfold the loop action to conjugation by the corresponding groupoid isomorphism.
+  ext g
+  change α.conj g = g
+  exact α.conj_apply_eq_self_of_commutative g
+
+/-- If the fundamental group at `x` is abelian, the basepoint-change equivalence
+from the fundamental group at `x` to the one at `y` is independent of the chosen
+path class from `x` to `y`. -/
+theorem fundamentalGroupMulEquivOfPath_eq_of_abelian
+    [Std.Commutative ((· * ·) : FundamentalGroup X x → FundamentalGroup X x → FundamentalGroup X x)]
+    (a b : Path x y) :
+    FundamentalGroup.fundamentalGroupMulEquivOfPath a =
+      FundamentalGroup.fundamentalGroupMulEquivOfPath b := by
+  let loop := a.trans b.symm
+  have hloop : FundamentalGroup.fundamentalGroupMulEquivOfPath loop =
+      (1 : FundamentalGroup X x ≃* FundamentalGroup X x) :=
+    fundamentalGroupMulEquivOfLoop_eq_one_of_commutative loop
+  have hpath : (loop.trans b).Homotopic a :=
+    trans_symm_cancel_homotopic a b
+  -- Compare `a` with `b` through the loop `a.trans b.symm` based at `x`.
+  calc
+    FundamentalGroup.fundamentalGroupMulEquivOfPath a =
+        FundamentalGroup.fundamentalGroupMulEquivOfPath (loop.trans b) :=
+      (fundamentalGroupMulEquivOfPath_homotopic_eq hpath).symm
+    -- Split basepoint change along the composite into the loop action followed by transport along `b`.
+    _ = (FundamentalGroup.fundamentalGroupMulEquivOfPath loop).trans
+          (FundamentalGroup.fundamentalGroupMulEquivOfPath b) :=
+      fundamentalGroupMulEquivOfPath_trans loop b
+    -- The loop action is trivial in an abelian fundamental group.
+    _ = FundamentalGroup.fundamentalGroupMulEquivOfPath b := by
+      rw [hloop]
+      ext g
+      rfl
+
+/-- If the fundamental group at `x` is abelian, the basepoint-change equivalence
+from `x` to `y` along the path selected by `h : Joined x y` agrees with the
+equivalence induced by any path `a` from `x` to `y`. -/
+theorem FundamentalGroup.mulEquivOfJoined_eq_of_path
+    [Std.Commutative ((· * ·) : FundamentalGroup X x → FundamentalGroup X x → FundamentalGroup X x)]
+    (h : Joined x y) (a : Path x y) :
+    FundamentalGroup.fundamentalGroupMulEquivOfPath h.somePath =
+      FundamentalGroup.fundamentalGroupMulEquivOfPath a :=
+  _root_.fundamentalGroupMulEquivOfPath_eq_of_abelian h.somePath a
 
 private lemma path_symm_iso_eq_inverse {a : Path x y} :
     ((Groupoid.isoEquivHom
@@ -212,6 +277,73 @@ theorem mapOfEq_comp_basepointChange (f : C(X, Y)) {x x' : X} {y y' : Y}
   change endIso.conj (F.map (pathIso.conj α)) = mappedIso.conj (startIso.conj (F.map α))
   simp only [F.map_conj, hMapped, Iso.trans_conj, Iso.symm_self_conj]
   rfl
+
+/-- For a homotopy `H` from `p` to `q`, the fundamental-group map induced by `p` at `x`
+followed by basepoint change along `H.evalAt x` equals the map induced by `q` at `x`. -/
+theorem basepointChange_comp_map_of_homotopy (p q : C(X, Y)) (H : p.Homotopy q) (x : X) :
+    (fundamentalGroupMulEquivOfPath (H.evalAt x)).toMonoidHom.comp (FundamentalGroup.map p x) =
+      FundamentalGroup.map q x := by
+  let e : (FundamentalGroupoid.map p).obj ⟨x⟩ ≅ (FundamentalGroupoid.map q).obj ⟨x⟩ :=
+    (Groupoid.isoEquivHom _ _).symm ⟦H.evalAt x⟧
+  ext α
+  change e.conj ((FundamentalGroupoid.map p).map α) = (FundamentalGroupoid.map q).map α
+  have hnat :
+      (FundamentalGroupoid.map p).map α ≫ e.hom =
+        e.hom ≫ (FundamentalGroupoid.map q).map α := by
+    simpa [e, FundamentalGroupoidFunctor.homotopicMapsNatIso] using
+      NatTrans.naturality (FundamentalGroupoidFunctor.homotopicMapsNatIso H) α
+  have hconj :
+      (FundamentalGroupoid.map q).map α =
+        e.inv ≫ ((FundamentalGroupoid.map p).map α ≫ e.hom) :=
+    (e.eq_inv_comp).2 hnat.symm
+  change e.inv ≫ ((FundamentalGroupoid.map p).map α ≫ e.hom) =
+    (FundamentalGroupoid.map q).map α
+  exact hconj.symm
+
+/-- Maps homotopic relative to a singleton induce the same fundamental-group homomorphism
+after identifying their values at the fixed point with a common target basepoint. -/
+theorem mapOfEq_eq_of_homotopyRel_singleton
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {f g : C(X, Y)} {x : X} {y : Y}
+    (H : f.HomotopyRel g ({x} : Set X)) (hf : f x = y) (hg : g x = y) :
+    FundamentalGroup.mapOfEq f hf = FundamentalGroup.mapOfEq g hg := by
+  -- First identify the track of the fixed point with the constant path at the chosen basepoint.
+  have htrack : (H.evalAt x).cast hf.symm hg.symm = Path.refl y :=
+    H.evalAt_singleton_cast_eq_refl hf hg
+  let eP : FundamentalGroupoid.mk (f x) ≅ FundamentalGroupoid.mk (g x) :=
+    (Groupoid.isoEquivHom _ _).symm ⟦H.evalAt x⟧
+  let eHf : FundamentalGroupoid.mk (f x) ≅ FundamentalGroupoid.mk y :=
+    eqToIso (congr_arg FundamentalGroupoid.mk hf)
+  let eHg : FundamentalGroupoid.mk (g x) ≅ FundamentalGroupoid.mk y :=
+    eqToIso (congr_arg FundamentalGroupoid.mk hg)
+  -- The casted track is trivial, so composing the track with the endpoint identifications gives
+  -- exactly the equality isomorphism from `f x` to `y`.
+  have htrans_hom : eP.hom ≫ eHg.hom = eHf.hom := by
+    have hcast_hom :
+        eqToHom (congr_arg FundamentalGroupoid.mk hf.symm) ≫ eP.hom ≫ eHg.hom = 𝟙 _ := by
+      have hcast := FundamentalGroupoid.conj_eqToHom
+        (p := Path.Homotopic.Quotient.mk (H.evalAt x)) hf.symm hg.symm
+      rw [← Path.Homotopic.Quotient.mk_cast, htrack] at hcast
+      rw [FundamentalGroupoid.id_eq_path_refl]
+      exact hcast
+    simpa [eHf, Category.assoc] using
+      congrArg (fun k ↦ eHf.hom ≫ k) hcast_hom
+  have htrans_iso : eP ≪≫ eHg = eHf := by
+    ext
+    exact htrans_hom
+  ext α
+  -- The homotopy track gives the basepoint-change relation before the endpoint transport.
+  have hcomm : eP.conj (FundamentalGroup.map f x α) = FundamentalGroup.map g x α := by
+    exact congrArg (fun k ↦ k α)
+      (FundamentalGroup.basepointChange_comp_map_of_homotopy f g H.toHomotopy x)
+  -- Transporting that relation to the common basepoint turns it into equality of `mapOfEq`.
+  have hconj :
+      eHg.conj (eP.conj (FundamentalGroup.map f x α)) =
+        eHf.conj (FundamentalGroup.map f x α) := by
+    simpa [htrans_iso] using
+      (eP.trans_conj eHg (FundamentalGroup.map f x α)).symm
+  change eHf.conj (FundamentalGroup.map f x α) = eHg.conj (FundamentalGroup.map g x α)
+  rw [← hconj, hcomm]
 
 /-- If the endpoints of `δ` both map to `b` under `f`, the range of the map on fundamental
 groups at the second endpoint is the conjugate of the range at the first endpoint by the class

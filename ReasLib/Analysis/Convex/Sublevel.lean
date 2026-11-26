@@ -1,6 +1,11 @@
 module
 
 public import ReasLib.Analysis.Convex.FunctionOn
+public import ReasLib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Normed.Module.Basic
+import ReasLib.Analysis.Convex.Topology
+import ReasLib.Data.EReal.Operations
+import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -127,3 +132,47 @@ lemma convexity_inequality_analysis {n : Nat} {f : (Fin n → Real) → EReal}
   have hf' : ConvexFunctionOn Set.univ f := by
     simpa [ConvexFunction] using hf
   simpa using (jensen_inequality_of_convexFunctionOn_univ (f := f) hf' hnotbot)
+
+namespace ERealFunction
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+/-- If a function with values above bottom is Jensen convex on its effective domain and has a
+point strictly below a real threshold, the interior of the weak sublevel lies in the strict
+sublevel. -/
+theorem IsConvexOn.interior_realSublevelSet_subset_strictRealSublevelSet
+    {f : H → Set.Ioi (⊥ : EReal)} {r : ℝ} {x₀ : H}
+    (hconv : IsConvexOn f (effectiveDomain f)) (hx₀ : (f x₀ : EReal) < (r : EReal)) :
+    interior (realSublevelSet f.asEReal r) ⊆ strictRealSublevelSet f.asEReal r := by
+  intro x hx
+  apply mem_strictRealSublevelSet.mpr
+  by_cases hxx₀ : x = x₀
+  · simpa only [hxx₀] using hx₀
+  · obtain ⟨y, α, hy, hα0, hα1, hx_eq⟩ :=
+      exists_strict_convexCombination_of_mem_interior hx hxx₀
+    have hdom : realSublevelSet f.asEReal r ⊆ effectiveDomain f :=
+      preimage_Iic_subset_effective_domain (EReal.coe_ne_top r)
+    have hx₀_dom : x₀ ∈ effectiveDomain f := hdom (mem_realSublevelSet.mpr hx₀.le)
+    have hy_le : (f y : EReal) ≤ (r : EReal) := mem_realSublevelSet.mp hy
+    -- Extrapolation provides the second endpoint for Jensen's inequality.
+    rw [hx_eq]
+    exact (hconv.ineq (hdom hy) hx₀_dom hα0 hα1).trans_lt
+      (EReal.convexCombination_lt_coe hα0 hα1 hy_le hx₀)
+
+/-- For a function with values above bottom that is Jensen convex on its effective domain,
+a nonempty strict real sublevel equals the interior of the corresponding weak sublevel if
+the function is ambiently upper semicontinuous at every point of the strict sublevel. -/
+theorem IsConvexOn.strictRealSublevelSet_eq_interior
+    {f : H → Set.Ioi (⊥ : EReal)} {r : ℝ}
+    (hconv : IsConvexOn f (effectiveDomain f))
+    (hne : (strictRealSublevelSet f.asEReal r).Nonempty)
+    (husc : ∀ x ∈ strictRealSublevelSet f.asEReal r, UpperSemicontinuousAt f.asEReal x) :
+    strictRealSublevelSet f.asEReal r = interior (realSublevelSet f.asEReal r) := by
+  apply Set.Subset.antisymm
+  · intro x hx
+    exact (husc x hx).mem_interior_realSublevelSet (mem_strictRealSublevelSet.mp hx)
+  · obtain ⟨x₀, hx₀⟩ := hne
+    exact hconv.interior_realSublevelSet_subset_strictRealSublevelSet
+      (x₀ := x₀) (mem_strictRealSublevelSet.mp hx₀)
+
+end ERealFunction

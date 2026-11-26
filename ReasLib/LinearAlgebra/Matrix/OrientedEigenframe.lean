@@ -127,4 +127,48 @@ theorem frame_diagonalizes (a b d : ℝ) (g : EuclideanSpace ℝ (Fin 2))
     simpa only [Matrix.transpose_neg, Matrix.neg_mul, Matrix.mul_neg, neg_neg] using
       RealSymmetric2.frame_diagonalizes a b d hchart
 
+/-- The first transposed-frame coordinate is the inner product with the frame's first column. -/
+private theorem frame_transpose_mulVec_zero
+    (e : EuclideanSpace ℝ (Fin 2)) (v : Fin 2 → ℝ) :
+    (EuclideanPlane.frame e).transpose.mulVec v 0 = inner ℝ e (WithLp.toLp 2 v) := by
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.transpose_apply,
+    EuclideanPlane.frame, PiLp.inner_apply, mul_comm]
+
+/-- If a vector has fixed low-eigenframe coordinates `![q, u]` with `0 < q`, its oriented
+low eigenframe equals the fixed frame. -/
+theorem frame_eq_of_pos_coord
+    (a b d q u : ℝ) (v : Fin 2 → ℝ)
+    (hcoords :
+      (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
+        ![q, u]) (hq : 0 < q) :
+    OrientedEigenframe.frame a b d (WithLp.toLp 2 v) =
+      EuclideanPlane.frame (RealSymmetric2.lowVector a b d) := by
+  have hinner : inner ℝ (RealSymmetric2.lowVector a b d)
+      (WithLp.toLp 2 v) = q := by
+    rw [← frame_transpose_mulVec_zero]
+    exact congrArg (fun w : Fin 2 → ℝ ↦ w 0) hcoords
+  have hinnerPos : 0 < inner ℝ (RealSymmetric2.lowVector a b d)
+      (WithLp.toLp 2 v) := by
+    rwa [hinner]
+  rw [frame, lowVector, if_pos hinnerPos]
+
+/-- If a vector has fixed low-eigenframe coordinates `![q, u]` with `0 < q`, then its
+negation has first coordinate `q` in the low eigenframe oriented by that negation. -/
+theorem lowCoord_neg_eq_of_pos
+    (a b d q u : ℝ) (v : Fin 2 → ℝ)
+    (hcoords :
+      (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
+        ![q, u]) (hq : 0 < q) :
+    (OrientedEigenframe.frame a b d (WithLp.toLp 2 (-v))).transpose.mulVec (-v) 0 = q := by
+  have hinner : inner ℝ (RealSymmetric2.lowVector a b d)
+      (WithLp.toLp 2 v) = q := by
+    rw [← frame_transpose_mulVec_zero]
+    exact congrArg (fun w : Fin 2 → ℝ ↦ w 0) hcoords
+  have hneg : ¬ 0 < inner ℝ (RealSymmetric2.lowVector a b d)
+      (WithLp.toLp 2 (-v)) := by
+    rw [WithLp.toLp_neg, inner_neg_right, hinner]
+    exact not_lt.mpr (neg_nonpos.mpr hq.le)
+  rw [frame, lowVector, if_neg hneg, frame_transpose_mulVec_zero, WithLp.toLp_neg,
+    inner_neg_left, inner_neg_right, neg_neg, hinner]
+
 end OrientedEigenframe

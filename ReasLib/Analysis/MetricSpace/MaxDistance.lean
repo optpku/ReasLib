@@ -95,6 +95,12 @@ theorem convex_feasibility_max_distance_eq_max_distance_to_sets (S : ι → Set 
   funext x
   rw [convex_feasibility_max_distance_apply, max_distance_to_sets_eq_sup'_univ]
 
+/-- The finite maximum of point-to-set distances is globally Lipschitz with constant one. -/
+theorem lipschitzWith_convex_feasibility_max_distance {S : ι → Set α} :
+    LipschitzWith 1 (convex_feasibility_max_distance S) := by
+  rw [convex_feasibility_max_distance_eq_max_distance_to_sets]
+  exact lipschitzWith_max_distance_to_sets S
+
 /-- A nonempty total intersection gives optimal value zero for the maximum-distance objective. -/
 theorem sInf_range_convex_feasibility_max_distance_eq_zero
     (S : ι → Set α) (hnonempty : (⋂ i, S i).Nonempty) :

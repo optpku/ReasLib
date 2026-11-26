@@ -1,11 +1,13 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 public import ReasLib.Analysis.Convex.Integral
 public import ReasLib.Probability.Process.Filtration
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+import ReasLib.Analysis.Convex.Abs
 
 open ProbabilityTheory
 open scoped ProbabilityTheory
@@ -49,6 +51,125 @@ public theorem convex_monotone_comp [SigmaFiniteFiltration μ ℱ]
     (ConvexOn.map_condExp_le_of_finiteDimensional (ℱ.le i) hφ (hX.integrable j) (hint j))
 
 end MeasureTheory.Submartingale
+
+namespace MeasureTheory.Martingale
+
+open scoped MeasureTheory
+
+universe u v
+
+variable {ι : Type u} {Ω : Type v} [Preorder ι]
+variable {m0 : MeasurableSpace Ω}
+variable {ℱ : Filtration ι m0} {μ : Measure Ω}
+
+/-- Taking the positive part of a globally convex real function preserves convexity. -/
+private lemma convexOn_posPart_comp {φ : ℝ → ℝ} (hφ : ConvexOn ℝ Set.univ φ) :
+    ConvexOn ℝ Set.univ (fun x : ℝ ↦ (φ x)⁺) := by
+  -- The positive part is the pointwise supremum with the zero function.
+  have hsup : ConvexOn ℝ Set.univ (φ ⊔ (fun _ : ℝ ↦ (0 : ℝ))) :=
+    hφ.sup (convexOn_const (0 : ℝ) (convex_univ : Convex ℝ Set.univ))
+  have heq : (φ ⊔ (fun _ : ℝ ↦ (0 : ℝ))) = fun x ↦ (φ x)⁺ := by
+    funext x
+    rw [Pi.sup_apply, posPart_def]
+  exact heq ▸ hsup
+
+/-- Conditional Jensen bounds a convex transform of a real martingale at an earlier time by
+the conditional expectation of the later transform, when its positive part is integrable. -/
+private lemma ae_le_condExp_convex_comp [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {φ : ℝ → ℝ} [IsProbabilityMeasure μ]
+    (hX : Martingale X ℱ μ) (hφ : ConvexOn ℝ Set.univ φ)
+    (hφ_int : ∀ i, Integrable (fun ω ↦ (φ (X i ω))⁺) μ) {i j : ι} (hij : i ≤ j) :
+    (fun ω ↦ φ (X i ω)) ≤ᵐ[μ] μ[fun ω ↦ φ (X j ω) | ℱ i] := by
+  have hφ_comp_int : Integrable (φ ∘ X j) μ :=
+    hφ.integrable_comp_of_posPart (hX.integrable j) (hφ_int j)
+  have hJensen :
+      (fun ω ↦ φ (μ[X j | ℱ i] ω)) ≤ᵐ[μ] μ[fun ω ↦ φ (X j ω) | ℱ i] :=
+    ConvexOn.map_condExp_le_of_finiteDimensional (ℱ.le i) hφ (hX.integrable j) hφ_comp_int
+  -- Replace the conditional expectation by the earlier value using the martingale law.
+  filter_upwards [hJensen, hX.condExp_ae_eq hij] with ω hJensenω hcond
+  simpa [Function.comp_apply, hcond] using hJensenω
+
+/-- A globally convex real transform of a real martingale on a probability space is a
+submartingale if the filtration is sigma-finite and the positive part of the transform is
+integrable at every time. Positive-part integrability gives full integrability of the transform,
+so conditional Jensen applies. -/
+public theorem submartingale_convex_comp [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {φ : ℝ → ℝ} [IsProbabilityMeasure μ]
+    (hX : Martingale X ℱ μ) (hφ : ConvexOn ℝ Set.univ φ)
+    (hφ_int : ∀ i, Integrable (fun ω ↦ (φ (X i ω))⁺) μ) :
+    Submartingale (fun i ω ↦ φ (X i ω)) ℱ μ := by
+  have hφ_cont : Continuous φ := continuousOn_univ.1 (hφ.continuousOn isOpen_univ)
+  refine ⟨?_, ?_, ?_⟩
+  · intro i
+    exact hφ_cont.comp_stronglyMeasurable (hX.stronglyMeasurable i)
+  · intro i j hij
+    exact ae_le_condExp_convex_comp hX hφ hφ_int hij
+  · intro i
+    exact hφ.integrable_comp_of_posPart (hX.integrable i) (hφ_int i)
+
+/-- For a real martingale with a sigma-finite filtration and a globally convex real function
+`φ`, integrability of the positive part of `φ ∘ X j` implies integrability of the
+positive part of `φ ∘ X i` whenever `i ≤ j`. -/
+public theorem integrable_posPart_comp_of_le [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {φ : ℝ → ℝ}
+    (hX : Martingale X ℱ μ) (hφ : ConvexOn ℝ Set.univ φ) {i j : ι} (hij : i ≤ j)
+    (hφ_j : Integrable (fun ω ↦ (φ (X j ω))⁺) μ) :
+    Integrable (fun ω ↦ (φ (X i ω))⁺) μ := by
+  have hφ_cont : Continuous φ := continuousOn_univ.1 (hφ.continuousOn isOpen_univ)
+  have hψ : ConvexOn ℝ Set.univ (fun x : ℝ ↦ (φ x)⁺) := convexOn_posPart_comp hφ
+  have hψ_cont : Continuous (fun x : ℝ ↦ (φ x)⁺) := continuous_posPart.comp hφ_cont
+  have hJensen :
+      (fun ω ↦ (φ (μ[X j | ℱ i] ω))⁺) ≤ᵐ[μ] μ[((fun x : ℝ ↦ (φ x)⁺) ∘ X j) | ℱ i] :=
+    ConvexOn.map_condExp_le_of_finiteDimensional (ℱ.le i) hψ (hX.integrable j) hφ_j
+  have hBound :
+      (fun ω ↦ (φ (X i ω))⁺) ≤ᵐ[μ] μ[((fun x : ℝ ↦ (φ x)⁺) ∘ X j) | ℱ i] := by
+    filter_upwards [hJensen, hX.condExp_ae_eq hij] with ω hJensenω hcond
+    simpa [Function.comp_apply, hcond] using hJensenω
+  have hMeas : AEStronglyMeasurable (fun ω ↦ (φ (X i ω))⁺) μ :=
+    hψ_cont.comp_aestronglyMeasurable (hX.integrable i).aestronglyMeasurable
+  -- The Jensen bound dominates the earlier positive part by an integrable conditional expectation.
+  exact Integrable.mono_nonneg integrable_condExp hMeas
+    (Filter.Eventually.of_forall fun _ ↦ posPart_nonneg _) hBound
+
+/-- For a real martingale on a probability space with a sigma-finite filtration and a greatest
+time index, integrability of the positive part of a globally convex real transform at that
+index implies integrability of that positive part at every time. The earlier positive part is
+bounded by the conditional expectation of the terminal positive part by Jensen's inequality. -/
+public theorem integrable_posPart_comp_of_top [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {φ : ℝ → ℝ} [OrderTop ι] [IsProbabilityMeasure μ]
+    (hX : Martingale X ℱ μ) (hφ : ConvexOn ℝ Set.univ φ)
+    (hφ_top : Integrable (fun ω ↦ (φ (X ⊤ ω))⁺) μ) :
+    ∀ i, Integrable (fun ω ↦ (φ (X i ω))⁺) μ :=
+  fun _ ↦ hX.integrable_posPart_comp_of_le hφ le_top hφ_top
+
+/-- For a real martingale on a probability space with a sigma-finite filtration and a real
+exponent `p ≥ 1`, the process `(i, ω) ↦ |X i ω| ^ p` is a submartingale if its value is
+integrable at every time. This uses convexity of the absolute real power. -/
+public theorem submartingale_abs_rpow [SigmaFiniteFiltration μ ℱ]
+    {X : ι → Ω → ℝ} {p : ℝ} [IsProbabilityMeasure μ]
+    (hX : Martingale X ℱ μ) (hp : 1 ≤ p)
+    (hXp : ∀ i, Integrable (fun ω ↦ |X i ω| ^ p) μ) :
+    Submartingale (fun i ω ↦ |X i ω| ^ p) ℱ μ := by
+  refine hX.submartingale_convex_comp (Real.convexOn_abs_rpow p hp) ?_
+  intro i
+  have hpos (ω : Ω) : (|X i ω| ^ p)⁺ = |X i ω| ^ p :=
+    posPart_eq_self.mpr (Real.rpow_nonneg (abs_nonneg _) _)
+  simpa only [hpos] using hXp i
+
+/-- The pointwise absolute value of a real martingale is a submartingale for the same
+filtration and measure. -/
+public theorem submartingale_abs {X : ι → Ω → ℝ} (hX : Martingale X ℱ μ) :
+    Submartingale (fun i ω ↦ |X i ω|) ℱ μ := by
+  -- Proof comment: on `ℝ`, `|x| = x ⊔ (-x)`, and the supremum of two submartingales is again a
+  -- submartingale.
+  have habs : (fun i ω ↦ |X i ω|) = X ⊔ -X := by
+    funext i ω
+    change |X i ω| = max (X i ω) (-X i ω)
+    exact abs_eq_max_neg
+  rw [habs]
+  exact hX.submartingale.sup hX.neg.submartingale
+
+end MeasureTheory.Martingale
 
 namespace MeasureTheory
 
@@ -533,5 +654,16 @@ public theorem supermartingale_natural_filtration (hX : Supermartingale X ℱ μ
     hnat hX (Filtration.stronglyAdapted_natural hXm).adapted
 
 end
+
+/-- A real-valued backward martingale on a finite measure space is uniformly integrable in
+`L¹`. Each stage almost everywhere equals the conditional expectation of the time-zero
+variable given the filtration at that stage. -/
+public theorem Martingale.uniformIntegrable_backward {Ω : Type u} [mΩ : MeasurableSpace Ω]
+    {μ : Measure Ω} {ℱ : Filtration (OrderDual ℕ) mΩ} {X : OrderDual ℕ → Ω → ℝ}
+    [IsFiniteMeasure μ] (hX : Martingale X ℱ μ) : UniformIntegrable X 1 μ := by
+  have hUI : UniformIntegrable (fun n : OrderDual ℕ ↦ μ[X 0 | ℱ n]) 1 μ :=
+    (hX.integrable 0).uniformIntegrable_condExp_filtration (f := ℱ)
+  exact hUI.ae_eq fun n ↦
+    hX.condExp_ae_eq (show n ≤ (0 : OrderDual ℕ) from Nat.zero_le (OrderDual.ofDual n))
 
 end MeasureTheory

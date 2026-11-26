@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Algebra.Pointwise.Stabilizer
 public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section
@@ -60,6 +61,16 @@ theorem stabilizerHomOfFixed_apply (x : X) (hfixed : ∀ g : G, g • x = x) (g 
 -- ambient value is definitionally `g`.
 
 end MulAction
+
+/-- An equivariant map sends a point to a point whose stabilizer contains the original
+stabilizer. -/
+theorem MulActionHom.stabilizer_le
+    {G : Type v} {X Y : Type u} [Group G] [MulAction G X] [MulAction G Y]
+    (φ : X →[G] Y) (x : X) :
+    MulAction.stabilizer G x ≤ MulAction.stabilizer G (φ x) := by
+  intro g hg
+  rw [MulAction.mem_stabilizer_iff] at hg ⊢
+  rw [← φ.map_smul, hg]
 
 namespace Subgroup
 

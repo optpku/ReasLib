@@ -5,7 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.MeasureTheory.SetSemiring
-import Mathlib.Logic.Encodable.Lattice
+import ReasLib.Set.CountableUnion
+public import ReasLib.Data.Set.Trace
+import ReasLib.Set.Finpartition
 
 public section
 
@@ -25,38 +27,45 @@ theorem exists_disjoint_iUnion_eq {α : Type*} {A : Set (Set α)}
   choose P hP using fun n ↦ hA.mem_supClosure_iff.mp (h_layers n)
   let parts : (Σ n, (P n).parts) → Set α := fun a ↦ a.2.1
   have h_mem : ∀ a, parts a ∈ A := fun a ↦ hP a.1 a.2.2
-  have h_disjoint : Pairwise (fun a b ↦ Disjoint (parts a) (parts b)) := by
-    rintro ⟨i, a⟩ ⟨j, b⟩ hab
-    by_cases hij : i = j
-    · subst j
-      exact (P i).disjoint a.2 b.2 fun heq ↦ hab (congrArg (Sigma.mk i) (Subtype.ext heq))
-    · exact (disjoint_disjointed s hij).mono ((P i).le a.2) ((P j).le b.2)
-  have h_union : (⋃ a, parts a) = ⋃ n, disjointed s n := by
-    ext x
-    constructor
-    · intro hx
-      rcases mem_iUnion.mp hx with ⟨a, ha⟩
-      exact mem_iUnion.mpr ⟨a.1, (P a.1).le a.2.2 ha⟩
-    · intro hx
-      rcases mem_iUnion.mp hx with ⟨n, hn⟩
-      have hx_sup : x ∈ (P n).parts.sup id := by
-        rw [(P n).sup_parts]
-        exact hn
-      have hx_parts : x ∈ ⋃ t ∈ (P n).parts, t := by
-        simpa [Finset.sup_set_eq_biUnion] using hx_sup
-      rcases mem_iUnion.mp hx_parts with ⟨t, ht⟩
-      rcases mem_iUnion.mp ht with ⟨htP, hxt⟩
-      exact mem_iUnion.mpr ⟨⟨n, ⟨t, htP⟩⟩, hxt⟩
+  have h_disjoint : Pairwise (fun a b ↦ Disjoint (parts a) (parts b)) :=
+    Finpartition.pairwiseDisjoint_sigma_parts (disjoint_disjointed s) P
+  have h_union : (⋃ a, parts a) = ⋃ n, disjointed s n :=
+    Finpartition.iUnion_sigma_parts P
   obtain ⟨encoding⟩ := nonempty_encodable (Σ n, (P n).parts)
-  let d : ℕ → Set α := fun n ↦ ⋃ a ∈ @Encodable.decode₂ (Σ n, (P n).parts) encoding n, parts a
-  refine ⟨d, ?_, ?_, ?_⟩
-  · intro n
-    exact @Encodable.iUnion_decode₂_cases _ _ encoding parts (fun t ↦ t ∈ A) hA.empty_mem h_mem n
-  · exact @Encodable.iUnion_decode₂_disjoint_on _ _ encoding parts h_disjoint
-  · calc
-      (⋃ n, d n) = ⋃ a, parts a := @Encodable.iUnion_decode₂ _ _ encoding parts
-      _ = ⋃ n, disjointed s n := h_union
-      _ = ⋃ n, s n := iUnion_disjointed
+  obtain ⟨d, hd_mem, hd_disjoint, hd_union⟩ :=
+    Encodable.exists_nat_reindex_pairwiseDisjoint (encoding := encoding)
+      hA.empty_mem parts h_mem h_disjoint
+  exact ⟨d, hd_mem, hd_disjoint, hd_union.trans (h_union.trans iUnion_disjointed)⟩
+
+/-- A finite union of members of a semiring of sets can be rewritten as a finite pairwise disjoint
+union of members of the same semiring. The disjoint pieces form a single finset. -/
+theorem exists_disjoint_biUnion_eq {Ω ι : Type*} {A : Set (Set Ω)}
+    (hA : IsSetSemiring A) (t : Finset ι) (s : ι → Set Ω) (hs : ∀ i ∈ t, s i ∈ A) :
+    ∃ J : Finset (Set Ω), SetLike.coe J ⊆ A ∧ Set.PairwiseDisjoint (SetLike.coe J) id ∧
+      ⋃₀ SetLike.coe J = ⋃ i ∈ t, s i := by
+  classical
+  let I : Finset (Set Ω) := t.image s
+  have hI : (I : Set (Set Ω)) ⊆ A := by
+    intro u hu
+    rcases Finset.mem_image.mp hu with ⟨i, hi, rfl⟩
+    exact hs i hi
+  refine ⟨I.biUnion (hA.disjointOfUnion hI), ?_, ?_, ?_⟩
+  · intro u hu
+    change u ∈ I.biUnion (hA.disjointOfUnion hI) at hu
+    rcases Finset.mem_biUnion.mp hu with ⟨v, hv, huv⟩
+    exact hA.disjointOfUnion_subset hI hv huv
+  · -- Mathlib already packages the flattened family as pairwise disjoint.
+    rw [Finset.coe_biUnion]
+    exact hA.pairwiseDisjoint_biUnion_disjointOfUnion hI
+  · -- Rewrite the disjointized image family back to the original finite indexed union.
+    calc
+      ⋃₀ ((I.biUnion (hA.disjointOfUnion hI) : Finset (Set Ω)) : Set (Set Ω))
+          = ⋃₀ ⋃ x ∈ I, (hA.disjointOfUnion hI x : Set (Set Ω)) := by
+              simp [Finset.coe_biUnion]
+      _ = ⋃₀ (I : Set (Set Ω)) := hA.sUnion_disjointOfUnion hI
+      _ = ⋃ i ∈ t, s i := by
+        change ⋃₀ (↑(t.image s) : Set (Set Ω)) = ⋃ i ∈ t, s i
+        simp only [Finset.coe_image, Set.sUnion_image, Finset.mem_coe]
 
 /-- Preimages of a semiring family along a map form a semiring. -/
 theorem preimage {α β : Type*} {C : Set (Set β)} (hC : IsSetSemiring C)
@@ -100,5 +109,24 @@ theorem preimage {α β : Type*} {C : Set (Set β)} (hC : IsSetSemiring C)
         have hx' : f x ∈ ⋃₀ ↑I := mem_sUnion.mpr ⟨i, hiI, hxj⟩
         have hxuv : f x ∈ u \ v := by rwa [← hdiff] at hx'
         simpa [Set.mem_sdiff, Set.mem_preimage] using hxuv
+
+/-- Restricting a set semiring `C` to any subset `A` yields a set semiring on the subtype `A`. -/
+theorem traceOn {Ω : Type*} (A : Set Ω) (C : Set (Set Ω))
+    (hC : IsSetSemiring C) : IsSetSemiring (Set.traceOn C A) := by
+  have hTrace : Set.traceOn C A = {s : Set A | ∃ t ∈ C, s = Subtype.val ⁻¹' t} :=
+    Set.ext fun _ ↦ Set.mem_traceOn_iff
+  rw [hTrace]
+  exact hC.preimage (Subtype.val : A → Ω)
+
+/-- The pullback to `A` of the difference of two members of a set semiring `C` is a finite
+pairwise disjoint union of members of the trace of `C` on `A`. -/
+private lemma traceOn_sdiff_eq_sUnion {Ω : Type*} (A : Set Ω) {C : Set (Set Ω)}
+    (hC : IsSetSemiring C) {s t : Set Ω} (hs : s ∈ C) (ht : t ∈ C) :
+    ∃ J : Finset (Set A), ↑J ⊆ Set.traceOn C A ∧ PairwiseDisjoint (J : Set (Set A)) id ∧
+      Subtype.val ⁻¹' (s \ t) = ⋃₀ (↑J : Set (Set A)) := by
+  rw [Set.preimage_sdiff]
+  exact (traceOn A C hC).sdiff_eq_sUnion' _
+    (Set.mem_traceOn_iff.mpr ⟨s, hs, rfl⟩) _
+    (Set.mem_traceOn_iff.mpr ⟨t, ht, rfl⟩)
 
 end MeasureTheory.IsSetSemiring

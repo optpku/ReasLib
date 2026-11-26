@@ -79,6 +79,22 @@ universe u v
 
 variable {Ω : Type u} {mΩ : MeasurableSpace Ω}
 
+/-- Reversing a finite antitone block produces a forward filtration on
+`ℕ`. -/
+def Filtration.reverseBlock {m : ℕ → MeasurableSpace Ω}
+    (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m) (N K : ℕ) :
+    Filtration ℕ mΩ :=
+  { seq := fun j ↦ m (K - min j (K - N))
+    mono' := fun _ _ hij ↦
+      hm_anti (Nat.sub_le_sub_left (min_le_min_right (K - N) hij) K)
+    le' := fun j ↦ hm_le (K - min j (K - N)) }
+
+/-- At stage `j`, the reversed block filtration is the original `σ`-algebra at
+`K - min j (K - N)`. -/
+theorem Filtration.reverseBlock_apply {m : ℕ → MeasurableSpace Ω}
+    (hm_le : ∀ n, m n ≤ mΩ) (hm_anti : Antitone m) (N K j : ℕ) :
+    Filtration.reverseBlock hm_le hm_anti N K j = m (K - min j (K - N)) := rfl
+
 /-- Extend a discrete filtration to `ℕ∞` by adjoining the terminal σ-algebra
 `⨆ n, ℱ n` at time `⊤`. -/
 def Filtration.withInfinity (ℱ : Filtration ℕ mΩ) : Filtration ℕ∞ mΩ where

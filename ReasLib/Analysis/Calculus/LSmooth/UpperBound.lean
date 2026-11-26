@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! # Quadratic upper bounds for smooth functions on convex domains -/
 public section
@@ -114,3 +117,93 @@ theorem is_l_smooth_on_univ_descent_lemma {L : NNReal} {f : E → ℝ}
   simpa using is_l_smooth_on_descent_lemma convex_univ hf (by simp) (by simp)
 
 end
+
+namespace ReasLib.Analysis.Calculus
+
+/-- For a differentiable function, the derivative along `t ↦ t • w + v` pairs the gradient
+with the direction `w`. -/
+private lemma hasDerivAt_along_ray {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [CompleteSpace E] {h : E → ℝ} (hh : Differentiable ℝ h) (w v : E) (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ h (s • w + v)) (inner ℝ w (gradient h (t • w + v))) t := by
+  -- The path has constant velocity, so the chain rule evaluates the derivative on `w`.
+  have pathDeriv : HasDerivAt (fun s : ℝ ↦ s • w + v) w t := by
+    simpa only [one_smul] using ((hasDerivAt_id' t).smul_const w).add_const v
+  simpa only [Function.comp_def, ← inner_gradient_left, real_inner_comm] using!
+    (hh (t • w + v)).hasFDerivAt.comp_hasDerivAt t pathDeriv
+
+/-- Along a ray, a Lipschitz gradient increases its pairing with
+the direction by at most `((L : ℝ) * ‖w‖ ^ 2) * t` for `0 ≤ t`. -/
+private lemma inner_gradient_increment_along_ray_le {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {h : E → ℝ} {L : NNReal}
+    (hLip : LipschitzWith L (gradient h)) (w v : E) {t : ℝ} (ht : 0 ≤ t) :
+    inner ℝ w (gradient h (t • w + v)) - inner ℝ w (gradient h v) ≤
+      ((L : ℝ) * ‖w‖ ^ 2) * t := by
+  -- Lipschitz continuity bounds the gradient increment by the distance along the ray.
+  have increment : ‖gradient h (t • w + v) - gradient h v‖ ≤ (L : ℝ) * (t * ‖w‖) := by
+    simpa only [dist_eq_norm, add_sub_cancel_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
+      using hLip.dist_le_mul (t • w + v) v
+  -- Cauchy–Schwarz bounds the directional increment by one more factor of `‖w‖`.
+  rw [← inner_sub_right]
+  calc
+    _ ≤ ‖w‖ * ‖gradient h (t • w + v) - gradient h v‖ := real_inner_le_norm _ _
+    _ ≤ ‖w‖ * ((L : ℝ) * (t * ‖w‖)) := mul_le_mul_of_nonneg_left increment (norm_nonneg w)
+    _ = ((L : ℝ) * ‖w‖ ^ 2) * t := by ring
+
+/-- An affine upper bound `a + b * t` on the derivative over
+`Set.Icc 0 1` gives the endpoint bound `g 1 ≤ g 0 + a + b / 2`. -/
+private lemma endpoint_le_of_affine_derivative_bound {g g' : ℝ → ℝ} {a b : ℝ}
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt g (g' t) t)
+    (hbound : ∀ t ∈ Set.Icc (0 : ℝ) 1, g' t ≤ a + b * t) :
+    g 1 ≤ g 0 + a + b / 2 := by
+  -- Subtract the quadratic model so the derivative of the residual is nonpositive.
+  let residual : ℝ → ℝ := fun t ↦ g t - (t * a + (b / 2) * (t * t))
+  have residualDeriv (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      HasDerivAt residual (g' t - (a + b * t)) t := by
+    have idDeriv := hasDerivAt_id' t
+    have modelSlope : 1 * a + (b / 2) * (1 * t + t * 1) = a + b * t := by ring
+    simpa only [modelSlope, residual, Pi.sub_def, Pi.add_def, Pi.mul_def] using!
+      (hg t ht).sub ((idDeriv.mul_const a).add ((idDeriv.mul idDeriv).const_mul (b / 2)))
+  -- Antitonicity compares the residual at the two endpoints.
+  have residualAntitone : AntitoneOn residual (Set.Icc (0 : ℝ) 1) :=
+    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 1)
+      (fun t ht ↦ (residualDeriv t ht).continuousAt.continuousWithinAt)
+      (fun t ht ↦ (residualDeriv t (interior_subset ht)).hasDerivWithinAt)
+      (fun t ht ↦ sub_nonpos.mpr (hbound t (interior_subset ht)))
+  have endpoints := residualAntitone (Set.left_mem_Icc.mpr zero_le_one)
+    (Set.right_mem_Icc.mpr zero_le_one) zero_le_one
+  simp only [residual, one_mul, mul_one, zero_mul, mul_zero, add_zero, sub_zero] at endpoints
+  linarith only [endpoints]
+
+/-- On a complete real inner product space, a differentiable function with an
+`Lh`-Lipschitz gradient is bounded above by its linearization at `v` plus
+`((Lh : ℝ) / 2) * ‖u - v‖ ^ 2`. -/
+private lemma differentiable_le_quadratic_model {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {h : E → ℝ} {Lh : NNReal}
+    (hh : Differentiable ℝ h) (hLip : LipschitzWith Lh (gradient h)) (u v : E) :
+    h u ≤ h v + inner ℝ (u - v) (gradient h v) + ((Lh : ℝ) / 2) * ‖u - v‖ ^ 2 := by
+  -- Restrict to the segment from `v` to `u` and bound its derivative by an affine function.
+  let w := u - v
+  have slopeBound (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      inner ℝ w (gradient h (t • w + v)) ≤
+        inner ℝ w (gradient h v) + ((Lh : ℝ) * ‖w‖ ^ 2) * t := by
+    rw [add_comm (inner ℝ w (gradient h v))]
+    exact sub_le_iff_le_add.mp (inner_gradient_increment_along_ray_le hLip w v ht.1)
+  have segmentBound := endpoint_le_of_affine_derivative_bound
+    (fun t _ ↦ hasDerivAt_along_ray hh w v t) slopeBound
+  -- Evaluate the segment endpoints and put the Lipschitz coefficient in the stated form.
+  have quadraticCoefficient : ((Lh : ℝ) * ‖w‖ ^ 2) / 2 = ((Lh : ℝ) / 2) * ‖w‖ ^ 2 := by
+    ring
+  simpa only [one_smul, zero_smul, zero_add, quadraticCoefficient, w, sub_add_cancel]
+    using segmentBound
+
+end ReasLib.Analysis.Calculus
+
+/-- A `C¹` function on Euclidean space with an `Lh`-Lipschitz gradient at all points
+lies below its first-order approximation at `v` plus the quadratic term
+`((Lh : ℝ) / 2) * ‖u - v‖ ^ 2`. -/
+theorem ContDiff.descentLemma {d : ℕ} {h : EuclideanSpace ℝ (Fin d) → ℝ} {Lh : NNReal}
+    (hSmooth : ContDiff ℝ 1 h) (hLip : LipschitzWith Lh (gradient h))
+    (u v : EuclideanSpace ℝ (Fin d)) :
+    h u ≤ h v + inner ℝ (u - v) (gradient h v) + ((Lh : ℝ) / 2) * ‖u - v‖ ^ 2 := by
+  -- The Hilbert-space bound applies because `C¹` regularity gives differentiability.
+  exact ReasLib.Analysis.Calculus.differentiable_le_quadratic_model hSmooth.differentiable_one hLip u v

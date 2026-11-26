@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import ReasLib.MeasureTheory.BorelSpace.Pi
+
+import Mathlib.Data.Fintype.Order
 
 public section
 
@@ -24,5 +27,39 @@ theorem ext_of_generateFrom_of_probability
   apply MeasureTheory.ext_of_generate_finite E hA hE h_eq
   -- Both total masses simplify to one.
   simp
+
+open Set
+
+/-- In a finite product of real lines, the closed lower orthants with constant natural-number
+cut vectors cover the whole space. -/
+private theorem iUnion_Iic_const_nat_eq_univ {ι : Type*} [Finite ι] :
+    (⋃ m : ℕ, Iic (fun _ : ι ↦ (m : ℝ))) = univ := by
+  ext x
+  constructor
+  · intro _
+    simp
+  · intro _
+    rcases Finite.bddAbove_range x with ⟨a, ha⟩
+    rcases exists_nat_ge a with ⟨m, hm⟩
+    refine mem_iUnion.2 ⟨m, ?_⟩
+    show x ≤ fun _ : ι ↦ (m : ℝ)
+    intro i
+    exact le_trans (ha ⟨i, rfl⟩) hm
+
+/-- Two probability measures on a finite product of Borel real lines are equal if they agree
+on every closed lower orthant `Set.Iic b` in the pointwise order. These orthants form a
+`π`-system generating the product σ-algebra. -/
+theorem ext_of_pi_Iic {ι : Type*} [Finite ι] {μ ν : Measure (ι → ℝ)}
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (h : ∀ b : ι → ℝ, μ (Set.Iic b) = ν (Set.Iic b)) : μ = ν := by
+  have hIic : IsPiSystem (range (Iic : (ι → ℝ) → Set (ι → ℝ))) := by
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ -
+    exact ⟨a ⊓ b, Set.Iic_inter_Iic.symm⟩
+  refine ext_of_generateFrom_of_iUnion (range (Iic : (ι → ℝ) → Set (ι → ℝ)))
+    (fun m : ℕ ↦ Iic (fun _ : ι ↦ (m : ℝ))) MeasurableSpace.pi_eq_generateFrom_Iic hIic
+    iUnion_Iic_const_nat_eq_univ (fun _ ↦ Set.mem_range_self _)
+    (fun _ ↦ measure_ne_top μ _) ?_
+  rintro _ ⟨b, rfl⟩
+  exact h b
 
 end MeasureTheory.Measure

@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import ReasLib.MeasureTheory.Measure.UniformAbsoluteContinuity
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Tactic.Positivity
@@ -92,5 +94,101 @@ theorem not_totallyContinuous_volume_standardNormal :
     hvolume.eventually (Iio_mem_nhds (show (0 : ℝ≥0∞) < 1 by simp))
   obtain ⟨n, hn⟩ := hsmall.exists
   simp [Real.volume_Ici] at hn
+
+/-
+Authors: Xuanzhi Ren
+Released under Apache 2.0 license as described in the file LICENSE.
+Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d11c1:ReasBook/Books/ProbabilityTheory_Klenke_2020/README.md (formalization contributor).
+-/
+
+/-- The centered real Gaussian law with variance `ε` for `ε > 0`. The variance is
+clipped at zero for `ε ≤ 0`. -/
+@[expose] noncomputable def centeredGaussianReal (ε : ℝ) : Measure ℝ :=
+  gaussianReal 0 (Real.toNNReal ε)
+
+/-- The centered real Gaussian law with positive variance assigns zero mass to `{0}`. -/
+theorem centeredGaussianReal_apply_singleton_zero {ε : ℝ} (hε : 0 < ε) :
+    centeredGaussianReal ε ({0} : Set ℝ) = 0 := by
+  have hvariance : Real.toNNReal ε ≠ 0 := (Real.toNNReal_pos.mpr hε).ne'
+  exact (nullSingletonClass_gaussianReal (μ := 0) hvariance).measure_singleton 0
+
+/-- For positive radius `δ` and variance `ε`, the centered Gaussian density on
+`[x - δ, x + δ]` is bounded below by its value at the endpoint farthest from zero,
+at distance `|x| + δ`. -/
+private theorem gaussianPDFReal_lowerBound_on_Icc {x δ ε y : ℝ} (hδ : 0 < δ) (hε : 0 < ε)
+    (hy : y ∈ Set.Icc (x - δ) (x + δ)) :
+    (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε)) ≤
+      gaussianPDFReal 0 (Real.toNNReal ε) y := by
+  -- Proof comment: points in `Icc (x - δ) (x + δ)` satisfy `|y| ≤ |x| + δ`, so the Gaussian
+  -- exponent at `y` is bounded below by the exponent at the farthest endpoint.
+  have hyAbs : |y| ≤ |x| + δ := by
+    have hLower : -(|x| + δ) ≤ y := by
+      linarith [hy.1, neg_abs_le x]
+    have hUpper : y ≤ |x| + δ := by
+      linarith [hy.2, le_abs_self x]
+    exact abs_le.2 ⟨hLower, hUpper⟩
+  have hySqAbs : |y| ^ 2 ≤ (|x| + δ) ^ 2 := by
+    have hRadiusNonneg : 0 ≤ |x| + δ := add_nonneg (abs_nonneg x) hδ.le
+    nlinarith [hyAbs, abs_nonneg y, hRadiusNonneg]
+  have hySq : y ^ 2 ≤ (|x| + δ) ^ 2 := by
+    simpa [sq_abs] using hySqAbs
+  rw [gaussianPDFReal_def, Real.coe_toNNReal', max_eq_left hε.le]
+  have hExp :
+      Real.exp (-((|x| + δ) ^ 2) / (2 * ε)) ≤ Real.exp (-(y ^ 2) / (2 * ε)) := by
+    apply Real.exp_le_exp.mpr
+    have hDiv : y ^ 2 / (2 * ε) ≤ (|x| + δ) ^ 2 / (2 * ε) := by
+      exact div_le_div_of_nonneg_right hySq (by positivity)
+    have hNegDiv : -((|x| + δ) ^ 2 / (2 * ε)) ≤ -(y ^ 2 / (2 * ε)) := neg_le_neg hDiv
+    simpa [neg_div] using hNegDiv
+  have hCoeff : 0 ≤ (Real.sqrt (2 * Real.pi * ε))⁻¹ := by
+    positivity
+  simpa [sub_zero] using mul_le_mul_of_nonneg_left hExp hCoeff
+
+/-- For positive radius `δ` and variance `ε`, the Gaussian mass of `[x - δ, x + δ]` is
+at least its length `2 * δ` times the centered density at distance `|x| + δ` from zero. -/
+theorem centeredGaussianReal_Icc_lowerBound {x δ ε : ℝ}
+    (hδ : 0 < δ) (hε : 0 < ε) :
+    ENNReal.ofReal
+      (2 * δ * (Real.sqrt (2 * Real.pi * ε))⁻¹ *
+        Real.exp (-((|x| + δ) ^ 2) / (2 * ε))) ≤
+      centeredGaussianReal ε (Set.Icc (x - δ) (x + δ)) := by
+  -- Compare the Gaussian density with a constant inside the real interval integral.
+  have hεnn : Real.toNNReal ε ≠ 0 := (Real.toNNReal_pos.mpr hε).ne'
+  have hOrder : x - δ ≤ x + δ := by
+    linarith
+  rw [centeredGaussianReal, gaussianReal_apply_eq_integral 0 hεnn _]
+  apply ENNReal.ofReal_le_ofReal
+  have hIntConst :
+      IntervalIntegrable
+        (fun _ : ℝ ↦
+          (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε)))
+        volume (x - δ) (x + δ) := by
+    exact
+      (intervalIntegrable_const :
+        IntervalIntegrable
+          (fun _ : ℝ ↦
+            (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε)))
+          volume (x - δ) (x + δ))
+  have hIntPdf :
+      IntervalIntegrable (gaussianPDFReal 0 (Real.toNNReal ε)) volume (x - δ) (x + δ) := by
+    simpa using (integrable_gaussianPDFReal 0 (Real.toNNReal ε)).intervalIntegrable
+  have hIntegral :
+      ∫ y in x - δ..x + δ,
+          (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε))
+        ≤ ∫ y in x - δ..x + δ, gaussianPDFReal 0 (Real.toNNReal ε) y := by
+    -- Proof comment: monotonicity of interval integrals turns the pointwise density floor into an
+    -- interval mass lower bound.
+    refine intervalIntegral.integral_mono_on hOrder hIntConst hIntPdf ?_
+    intro y hy
+    exact gaussianPDFReal_lowerBound_on_Icc hδ hε hy
+  calc
+    2 * δ * (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε))
+        = ∫ y in x - δ..x + δ,
+            (Real.sqrt (2 * Real.pi * ε))⁻¹ * Real.exp (-((|x| + δ) ^ 2) / (2 * ε)) := by
+          rw [intervalIntegral.integral_const, smul_eq_mul]
+          ring
+    _ ≤ ∫ y in x - δ..x + δ, gaussianPDFReal 0 (Real.toNNReal ε) y := hIntegral
+    _ = ∫ y in Set.Icc (x - δ) (x + δ), gaussianPDFReal 0 (Real.toNNReal ε) y := by
+          rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hOrder]
 
 end ProbabilityTheory

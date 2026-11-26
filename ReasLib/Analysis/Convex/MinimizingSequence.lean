@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Bornology.Basic
 public import ReasLib.Analysis.Convex.EffectiveDomain
 
 @[expose] public section
@@ -36,12 +37,34 @@ theorem IsMinimizingSequence.tendsto {f : X → EReal} {x : ℕ → X}
     Tendsto (f ∘ x) atTop (nhds (sInf (Set.range f))) :=
   hx.2
 
-/-- A sequence is minimizing exactly when its values are finite and converge to the infimum of
-the function's range. -/
+/-- A sequence is minimizing exactly when its values are strictly below `+∞` and converge to the
+infimum of the function's range. Values equal to `−∞` are allowed. -/
 theorem isMinimizingSequence_iff_lt_top (f : X → EReal) (x : ℕ → X) :
     IsMinimizingSequence f x ↔
       (∀ n : ℕ, f (x n) < ⊤) ∧
         Tendsto (f ∘ x) atTop (nhds (sInf (Set.range f))) := by
   simp [IsMinimizingSequence, mem_effective_domain]
+
+/-- A minimizing sequence has bounded range if the real sublevel set at some threshold strictly
+above the infimum of the function's range is bounded. The sequence is eventually in that
+sublevel set, and its finite initial segment is bounded. -/
+theorem IsMinimizingSequence.isBounded_range_of_bounded_realSublevelSet [Bornology X]
+    {f : X → EReal} {x : ℕ → X} (hx : IsMinimizingSequence f x) {ξ : ℝ}
+    (hξ : sInf (Set.range f) < (ξ : EReal))
+    (hbounded : Bornology.IsBounded (realSublevelSet f ξ)) :
+    Bornology.IsBounded (Set.range x) := by
+  have htail : ∀ᶠ n in atTop, x n ∈ realSublevelSet f ξ := by
+    have hle : ∀ᶠ n in atTop, f (x n) ≤ (ξ : EReal) :=
+      hx.tendsto.eventually (Iic_mem_nhds hξ)
+    simpa only [mem_realSublevelSet] using hle
+  rcases eventually_atTop.mp htail with ⟨N, hN⟩
+  let s₀ : Set X := x '' {n : ℕ | n < N}
+  have hs₀_finite : s₀.Finite := (Set.finite_lt_nat N).image x
+  have hrange_subset : Set.range x ⊆ s₀ ∪ realSublevelSet f ξ := by
+    rintro y ⟨n, rfl⟩
+    by_cases hn : n < N
+    · exact Or.inl ⟨n, hn, rfl⟩
+    · exact Or.inr (hN n (Nat.le_of_not_lt hn))
+  exact (hs₀_finite.isBounded.union hbounded).subset hrange_subset
 
 end ERealFunction

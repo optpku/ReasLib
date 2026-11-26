@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Normed.CoordinateDual
 public import ReasLib.Optimization.Constraints.ValidInequality
 
@@ -17,6 +19,23 @@ def linear_hyperplane {n : ℕ} (c : Fin n → ℝ) (δ : ℝ) : Set (Fin n → 
 theorem mem_linear_hyperplane_iff {n : ℕ} {c x : Fin n → ℝ} {δ : ℝ} :
     x ∈ linear_hyperplane c δ ↔ c ⬝ᵥ x = δ := by
   rfl
+
+/-- Every point of the affine hull of a set already lying in one
+hyperplane still satisfies that defining equation. -/
+lemma affineSpan_subset_hyperplane_of_subset
+    {n : ℕ} {S : Set (Fin n → ℝ)} {c : Fin n → ℝ} {δ : ℝ}
+    (hS : S ⊆ {x : Fin n → ℝ | c ⬝ᵥ x = δ}) :
+    (affineSpan ℝ S : Set (Fin n → ℝ)) ⊆ {x : Fin n → ℝ | c ⬝ᵥ x = δ} := by
+  intro x hx
+  refine affineSpan_induction (k := ℝ) (s := S) (p := fun y : Fin n → ℝ ↦ c ⬝ᵥ y = δ) hx ?_ ?_
+  · intro y hy
+    exact hS hy
+  · intro a u v w hu hv hw
+    calc
+      c ⬝ᵥ (a • (u - v) + w) = a * (c ⬝ᵥ u - c ⬝ᵥ v) + c ⬝ᵥ w := by
+        simp [dotProduct_add, dotProduct_sub, dotProduct_smul]
+      _ = a * (δ - δ) + δ := by rw [hu, hv, hw]
+      _ = δ := by ring
 
 /-- The equality section of `P` at the level `c ⬝ᵥ x = δ`. For a valid inequality
 `c ⬝ᵥ x ≤ δ`, it consists of the points attaining the bound. If `c = 0`, it is `P`

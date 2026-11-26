@@ -1,13 +1,16 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.IdentDistrib
 public import ReasLib.MeasureTheory.Measure.NullSingleton
+public import ReasLib.MeasureTheory.Measure.SubProbability
 public import ReasLib.Probability.DiscreteLaw
 public import ReasLib.Probability.Expectation
 public import ReasLib.Probability.HasLaw
 import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.Topology.Order.AtTopBotIxx
 
 public section
 
@@ -105,6 +108,23 @@ theorem le_measure_univ_toReal (G : StieltjesFunction ℝ)
 
 end StieltjesFunction
 
+/-- The Lebesgue–Stieltjes measure of a defective distribution function has total mass at most
+`1`. -/
+instance IsDefectiveDistributionFunction.isSubProbabilityMeasure
+    (F : StieltjesFunction ℝ) [hF : IsDefectiveDistributionFunction F] :
+    IsSubProbabilityMeasure F.measure := by
+  have h_sup : sSup (Set.range F) ≤ 1 := by
+    refine csSup_le ⟨F 0, Set.mem_range_self 0⟩ ?_
+    rintro _ ⟨x, rfl⟩
+    exact hF.le_one x
+  rw [StieltjesFunction.sSup_range_eq_measure_univ_toReal F] at h_sup
+  refine ⟨?_⟩
+  calc
+    F.measure Set.univ = ENNReal.ofReal ((F.measure Set.univ).toReal) :=
+      (ENNReal.ofReal_toReal (measure_ne_top F.measure Set.univ)).symm
+    _ ≤ ENNReal.ofReal (1 : ℝ) := ENNReal.ofReal_le_ofReal h_sup
+    _ = 1 := ENNReal.ofReal_one
+
 namespace ProbabilityTheory
 
 /-- The canonical cdf of a real probability measure is a distribution function. -/
@@ -115,6 +135,252 @@ instance instIsDistributionFunction_cdf (μ : Measure ℝ) [IsProbabilityMeasure
       le_one := cdf_le_one μ
       tendsto_atBot_zero := tendsto_cdf_atBot μ }
   tendsto_atTop_one := tendsto_cdf_atTop μ
+
+/-- For a finite real measure, the cumulative mass function `x ↦ μ.real (Set.Iic x)` is monotone.
+-/
+private theorem monotone_measureReal_Iic (μ : Measure ℝ) [IsFiniteMeasure μ] :
+    Monotone (fun x : ℝ ↦ μ.real (Set.Iic x)) := by
+  intro a b hab
+  exact measureReal_mono (Set.Iic_subset_Iic.mpr hab)
+
+/-- The distribution function attached to a finite real measure, viewed as a Stieltjes function.
+-/
+noncomputable def finiteCdf (μ : Measure ℝ) [hfinite : IsFiniteMeasure μ] :
+    StieltjesFunction ℝ :=
+  (monotone_measureReal_Iic μ).stieltjesFunction
+
+/-- The cumulative mass function of a finite real measure is
+right-continuous on `ℝ`. -/
+theorem tendsto_measureReal_Iic_nhdsGT (μ : Measure ℝ) [IsFiniteMeasure μ] (x : ℝ) :
+    Tendsto (fun y : ℝ ↦ μ.real (Set.Iic y)) (𝓝[>] x) (𝓝 (μ.real (Set.Iic x))) := by
+  -- Re-index the right neighborhood by the subtype `Ioi x`, so continuity from above applies
+  -- directly to the decreasing family of rays `Iic y`.
+  have h_measure_sub :
+      Tendsto (fun y : Set.Ioi x => μ (Set.Iic (y : ℝ))) atBot
+        (𝓝 (μ (⋂ y : Set.Ioi x, Set.Iic (y : ℝ)))) := by
+    refine tendsto_measure_iInter_atBot (μ := μ)
+      (fun _ ↦ measurableSet_Iic.nullMeasurableSet) ?_ ?_
+    · intro a b hab
+      exact Set.Iic_subset_Iic.mpr hab
+    · refine ⟨⟨x + 1, lt_add_of_pos_right x zero_lt_one⟩, measure_ne_top μ _⟩
+  have h_inter : (⋂ y : Set.Ioi x, Set.Iic (y : ℝ)) = Set.Iic x := by
+    -- Intersecting all right-shifted rays recovers the original closed ray.
+    ext z
+    constructor
+    · intro hz
+      simp only [Set.mem_iInter, Set.mem_Iic] at hz ⊢
+      by_contra hzx
+      have hzx' : x < z := lt_of_not_ge hzx
+      obtain ⟨y, hxy, hyz⟩ := exists_between hzx'
+      exact not_le_of_gt hyz (hz ⟨y, hxy⟩)
+    · intro hz
+      simp only [Set.mem_iInter, Set.mem_Iic] at hz ⊢
+      intro y
+      exact hz.trans y.2.le
+  have h_real_sub :
+      Tendsto (fun y : Set.Ioi x => μ.real (Set.Iic (y : ℝ))) atBot
+        (𝓝 (μ.real (Set.Iic x))) := by
+    -- After identifying the intersection, pass from `μ` to `μ.real` via `ENNReal.toReal`.
+    rw [h_inter] at h_measure_sub
+    simpa [measureReal_def, Function.comp_def] using
+      (ENNReal.tendsto_toReal (measure_ne_top μ (Set.Iic x))).comp h_measure_sub
+  simpa using
+    (tendsto_comp_coe_Ioi_atBot (f := fun y : ℝ ↦ μ.real (Set.Iic y)) (a := x)).1 h_real_sub
+
+/-- The cumulative mass function of a finite real measure tends to `0`
+at `-∞`. -/
+theorem tendsto_measureReal_Iic_atBot (μ : Measure ℝ) [IsFiniteMeasure μ] :
+    Tendsto (fun x : ℝ ↦ μ.real (Set.Iic x)) atBot (𝓝 0) := by
+  -- Continuity from above identifies the limit with the measure of the total intersection.
+  have h_measure :
+      Tendsto (fun x : ℝ ↦ μ (Set.Iic x)) atBot (𝓝 (μ (⋂ y : ℝ, Set.Iic y))) := by
+    refine tendsto_measure_iInter_atBot (μ := μ)
+      (fun _ ↦ measurableSet_Iic.nullMeasurableSet) ?_ ?_
+    · intro a b hab
+      exact Set.Iic_subset_Iic.mpr hab
+    · exact ⟨0, measure_ne_top μ _⟩
+  have h_inter : (⋂ y : ℝ, Set.Iic y) = (∅ : Set ℝ) := by
+    -- No real number lies below every real number.
+    ext z
+    constructor
+    · intro hz
+      simp only [Set.mem_iInter, Set.mem_Iic] at hz
+      have h_not : ¬ z ≤ z - 1 := by linarith
+      exact h_not (hz (z - 1))
+    · intro hz
+      simp at hz
+  rw [h_inter, measure_empty] at h_measure
+  -- Passing to `μ.real` turns the `ENNReal` limit `0` into the real limit `0`.
+  simpa [measureReal_def, Function.comp_def] using
+    (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h_measure
+
+-- Proof sketch: identify the right-limit regularization defining `finiteCdf`
+-- with the actual cumulative mass function `x ↦ μ.real (Set.Iic x)` using right-continuity from
+-- above for the finite measure of the rays `Set.Iic x`.
+/-- The distribution function attached to a finite real measure evaluates to the cumulative mass
+`μ (-∞, x]`, encoded as `μ.real (Set.Iic x)`. -/
+theorem finiteCdf_apply (μ : Measure ℝ) [IsFiniteMeasure μ] (x : ℝ) :
+    finiteCdf μ x = μ.real (Set.Iic x) := by
+  -- The Stieltjes regularization agrees with the original cumulative mass function because that
+  -- function is already right-continuous.
+  rw [finiteCdf, Monotone.stieltjesFunction_eq]
+  exact rightLim_eq_of_tendsto (tendsto_measureReal_Iic_nhdsGT μ x)
+
+/-- For a real probability measure, the finite-measure distribution function agrees with the
+canonical cdf. -/
+theorem cdf_eq_finiteCdf (μ : Measure ℝ) [IsProbabilityMeasure μ] :
+    ProbabilityTheory.cdf μ = finiteCdf μ := by
+  ext x
+  rw [finiteCdf_apply, ProbabilityTheory.cdf_eq_real]
+
+/-- The distribution function attached to a real probability measure is a distribution function. -/
+instance instIsDistributionFunction_finiteCdf (μ : Measure ℝ)
+    [IsProbabilityMeasure μ] : IsDistributionFunction (finiteCdf μ) := by
+  rw [← cdf_eq_finiteCdf μ]
+  infer_instance
+
+/-- The distribution function attached to a real sub-probability measure is defective. -/
+instance instIsDefectiveDistributionFunction_finiteCdf (μ : Measure ℝ)
+    [hμ : IsSubProbabilityMeasure μ] :
+    IsDefectiveDistributionFunction (finiteCdf μ) := by
+  constructor
+  · intro x
+    -- The cumulative mass of a measurable set is nonnegative.
+    rw [finiteCdf_apply]
+    exact measureReal_nonneg
+  · intro x
+    -- Every ray `Iic x` sits inside `univ`, so its mass is bounded by the total mass.
+    rw [finiteCdf_apply]
+    calc
+      μ.real (Set.Iic x) ≤ μ.real Set.univ := measureReal_mono (Set.subset_univ _)
+      _ ≤ 1 := by
+        rw [measureReal_def]
+        have hμ_le : μ Set.univ ≤ ENNReal.ofReal (1 : ℝ) := by
+          simpa using (hμ.measure_univ_le_one)
+        exact ENNReal.toReal_le_of_le_ofReal zero_le_one hμ_le
+  · -- The mass of `Iic x` vanishes as `x → -∞`.
+    convert tendsto_measureReal_Iic_atBot μ using 1
+    ext x
+    exact finiteCdf_apply μ x
+
+/-- A real sub-probability measure gives rise to a defective distribution function. -/
+theorem isDefectiveDistributionFunction_finiteCdf
+    (μ : Measure ℝ) (hμ : IsSubProbabilityMeasure μ) :
+    IsDefectiveDistributionFunction
+      (finiteCdf μ (hfinite := IsSubProbabilityMeasure.isFiniteMeasure μ (hμ := hμ))) :=
+  instIsDefectiveDistributionFunction_finiteCdf μ (hμ := hμ)
+
+/-- The Lebesgue–Stieltjes measure of the cumulative function of a finite real measure
+recovers the measure. -/
+theorem finiteCdf_measure (μ : Measure ℝ) [hfinite : IsFiniteMeasure μ] :
+    (finiteCdf μ).measure = μ := by
+  have h_bot : Tendsto (finiteCdf μ) atBot (𝓝 0) := by
+    convert tendsto_measureReal_Iic_atBot μ using 1
+    ext x
+    exact finiteCdf_apply μ x
+  symm
+  refine Measure.ext_of_Iic μ (finiteCdf μ).measure fun a ↦ ?_
+  rw [StieltjesFunction.measure_Iic _ h_bot, sub_zero, finiteCdf_apply,
+    measureReal_def, ENNReal.ofReal_toReal (measure_ne_top μ _)]
+
+/-- The cumulative function of a sub-probability measure using its stored mass bound. -/
+private noncomputable abbrev subprobabilityFiniteCdf
+    (μ : {μ : Measure ℝ // IsSubProbabilityMeasure μ}) : StieltjesFunction ℝ :=
+  finiteCdf μ.1 (hfinite := IsSubProbabilityMeasure.isFiniteMeasure μ.1 (hμ := μ.2))
+
+/-- The cumulative function of the Lebesgue–Stieltjes measure of a defective distribution
+function. -/
+private noncomputable abbrev defectiveMeasureFiniteCdf
+    (F : {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F}) : StieltjesFunction ℝ :=
+  finiteCdf F.1.measure (hfinite := IsDefectiveDistributionFunction.isFiniteMeasure F.1 (hF := F.2))
+
+/-- The cumulative function of a sub-probability measure is defective. -/
+private theorem isDefectiveDistributionFunction_subprobabilityFiniteCdf
+    (μ : {μ : Measure ℝ // IsSubProbabilityMeasure μ}) :
+    IsDefectiveDistributionFunction (subprobabilityFiniteCdf μ) :=
+  isDefectiveDistributionFunction_finiteCdf μ.1 μ.2
+
+/-- The cumulative function of the Lebesgue–Stieltjes measure of a defective distribution
+function is defective. -/
+private theorem isDefectiveDistributionFunction_defectiveMeasureFiniteCdf
+    (F : {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F}) :
+    IsDefectiveDistributionFunction (defectiveMeasureFiniteCdf F) :=
+  isDefectiveDistributionFunction_finiteCdf F.1.measure
+    (IsDefectiveDistributionFunction.isSubProbabilityMeasure F.1 (hF := F.2))
+
+/-- Probability measures on `ℝ` are in bijection with distribution functions via the canonical
+CDF and Lebesgue–Stieltjes measure. -/
+noncomputable def cdfEquiv :
+    ProbabilityMeasure ℝ ≃ {F : StieltjesFunction ℝ // IsDistributionFunction F} where
+  toFun μ := ⟨cdf μ, inferInstance⟩
+  invFun F := ⟨F.1.measure, IsDistributionFunction.isProbabilityMeasure F.1 (hF := F.2)⟩
+  left_inv μ := by
+    apply ProbabilityMeasure.toMeasure_injective
+    exact measure_cdf (μ : Measure ℝ)
+  right_inv F := by
+    apply Subtype.ext
+    exact cdf_measure_stieltjesFunction F.1
+      F.2.toIsDefectiveDistributionFunction.tendsto_atBot_zero F.2.tendsto_atTop_one
+
+/-- The forward probability correspondence gives the canonical CDF. -/
+theorem cdfEquiv_apply (μ : ProbabilityMeasure ℝ) : (cdfEquiv μ).1 = cdf μ := by
+  rfl
+
+/-- The inverse probability correspondence gives the Lebesgue–Stieltjes measure. -/
+theorem cdfEquiv_symm_apply (F : {F : StieltjesFunction ℝ // IsDistributionFunction F}) :
+    (cdfEquiv.symm F : Measure ℝ) = F.1.measure := by
+  rfl
+
+/-- Taking the Lebesgue–Stieltjes measure of a sub-probability measure's cumulative function
+recovers the original sub-probability measure. -/
+private theorem subprobabilityCdf_left_inv
+    (μ : {μ : Measure ℝ // IsSubProbabilityMeasure μ}) :
+    ⟨(subprobabilityFiniteCdf μ).measure,
+      IsDefectiveDistributionFunction.isSubProbabilityMeasure _
+        (hF := isDefectiveDistributionFunction_subprobabilityFiniteCdf μ)⟩ = μ := by
+  apply Subtype.ext
+  exact finiteCdf_measure μ.1 (hfinite := IsSubProbabilityMeasure.isFiniteMeasure μ.1 (hμ := μ.2))
+
+/-- The cumulative function of the Lebesgue–Stieltjes measure of a defective distribution
+function recovers the original function. -/
+private theorem subprobabilityCdf_right_inv
+    (F : {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F}) :
+    ⟨defectiveMeasureFiniteCdf F, isDefectiveDistributionFunction_defectiveMeasureFiniteCdf F⟩ =
+      F := by
+  apply Subtype.ext
+  ext x
+  change defectiveMeasureFiniteCdf F x = F.1 x
+  rw [defectiveMeasureFiniteCdf, finiteCdf_apply, measureReal_def,
+    StieltjesFunction.measure_Iic _ F.2.tendsto_atBot_zero, sub_zero,
+    ENNReal.toReal_ofReal (F.2.nonneg x)]
+
+/-- Real sub-probability measures are in bijection with defective distribution functions via the
+finite-measure CDF and Lebesgue–Stieltjes measure. -/
+noncomputable def subprobabilityCdfEquiv :
+    {μ : Measure ℝ // IsSubProbabilityMeasure μ} ≃
+      {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F} where
+  toFun μ := ⟨subprobabilityFiniteCdf μ, isDefectiveDistributionFunction_subprobabilityFiniteCdf μ⟩
+  invFun F := ⟨F.1.measure, IsDefectiveDistributionFunction.isSubProbabilityMeasure F.1 (hF := F.2)⟩
+  left_inv := subprobabilityCdf_left_inv
+  right_inv := subprobabilityCdf_right_inv
+
+/-- The forward sub-probability correspondence gives the finite-measure CDF. -/
+theorem subprobabilityCdfEquiv_apply (μ : {μ : Measure ℝ // IsSubProbabilityMeasure μ}) :
+    (subprobabilityCdfEquiv μ).1 =
+      finiteCdf μ.1 (hfinite := IsSubProbabilityMeasure.isFiniteMeasure μ.1 (hμ := μ.2)) := by
+  rfl
+
+/-- The inverse sub-probability correspondence gives the Lebesgue–Stieltjes measure. -/
+theorem subprobabilityCdfEquiv_symm_apply
+    (F : {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F}) :
+    (subprobabilityCdfEquiv.symm F).1 = F.1.measure := by
+  rfl
+
+/-- The cumulative-mass assignment is a bijection from real probability measures to distribution
+functions and from real sub-probability measures to defective distribution functions. -/
+theorem cdf_bijective :
+    Function.Bijective cdfEquiv ∧ Function.Bijective subprobabilityCdfEquiv :=
+  ⟨cdfEquiv.bijective, subprobabilityCdfEquiv.bijective⟩
 
 universe u v
 

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Edge
+public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Matrix.Mul
 
@@ -17,6 +18,33 @@ public theorem Set.polytopeSkeleton_adj_iff {P : Set E} {v w : P.extremePoints �
     P.polytopeSkeleton.Adj v w ↔ v ≠ w ∧ IsEdgeOf P (segment ℝ (v : E) (w : E)) := by
   rw [polytopeSkeleton, SimpleGraph.fromRel_adj]
   simp only [IsEdgeOf.segment_symm (v := (w : E)) (w := (v : E)), or_self]
+
+/-- Two distinct extreme points of a polyhedron `P` are adjacent in its skeleton exactly when
+their midpoint lies on no closed segment joining two points of `P` outside the segment
+between the extreme points. -/
+public theorem Set.polytopeSkeleton_adj_iff_midpoint_notMem_segment
+    {n : ℕ} {P : Set (Fin n → ℝ)} {v w : Fin n → ℝ} (hP : is_polyhedron P)
+    (hv : v ∈ P.extremePoints ℝ) (hw : w ∈ P.extremePoints ℝ) (hvw : v ≠ w) :
+    (Set.polytopeSkeleton P).Adj ⟨v, hv⟩ ⟨w, hw⟩ ↔
+      ∀ x ∈ P \ segment ℝ v w, ∀ y ∈ P \ segment ℝ v w, midpoint ℝ v w ∉ segment ℝ x y := by
+  have hconvexP : Convex ℝ P := is_polyhedron.convex hP
+  rw [Set.polytopeSkeleton_adj_iff]
+  constructor
+  · rintro ⟨_, hEdge⟩
+    -- Rewrite adjacency to an extreme-segment statement, then apply the midpoint obstruction.
+    have hExtreme : IsExtreme ℝ P (segment ℝ v w) := (IsEdgeOf.segment_iff hvw).1 hEdge
+    exact
+      (Convex.isExtreme_segment_iff_midpoint_notMem_segment
+        hconvexP hv hw hvw).1 hExtreme
+  · intro hmidpoint
+    -- The converse uses the packaged midpoint-obstruction-to-extremality implication.
+    refine ⟨?_, ?_⟩
+    · intro hEq
+      exact hvw (congrArg Subtype.val hEq)
+    · have hExtreme : IsExtreme ℝ P (segment ℝ v w) :=
+        (Convex.isExtreme_segment_iff_midpoint_notMem_segment
+          hconvexP hv hw hvw).2 hmidpoint
+      exact (IsEdgeOf.segment_iff hvw).2 hExtreme
 
 /-- If a global minimizing vertex of `P` already lies in `S`, then it is optimal for the objective
 restricted to `S`. -/

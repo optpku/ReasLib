@@ -8,6 +8,7 @@ public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.S
 public import ReasLib.Analysis.Polynomial.IntBernsteinCertificate
 public import ReasLib.Data.Int.PowerCache
 public import ReasLib.Data.Tree.Lookup
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -60,6 +61,113 @@ Bernstein weights, scaled by the affine denominator clearing factor `8 ^ 512`. -
 def rightCoefficient (j : ℕ) : ℤ := LowerDeterminant12.scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     512 (fun k ↦ bernsteinTree.get k) j
+
+/-- The bound `2 ^ 1032` for the absolute values of the start determinant numerator coefficients. -/
+def inputBound : ℤ := 2 ^ 1032
+/-- The bound `2 ^ 2153` for the absolute values of the stored Bernstein weights. -/
+def bernsteinWeightBound : ℤ := 2 ^ 2153
+/-- The common bound `8` for the absolute values of the integer parameters of `(-7 + t) / 8`. -/
+def affineRadius : ℤ := 8
+/-- The base `2 ^ 4805` used to encode both scaled integer coefficient lists. -/
+def encodingBase : ℤ := 2 ^ 4805
+
+/-- Each of the 513 start determinant numerator coefficients is bounded in absolute value
+by `inputBound`. -/
+theorem abs_inputCoefficient_le : ∀ k : Fin 513,
+    |Data.IntegerPolynomials.StartDeterminant.coefficients.get k| ≤ inputBound := by
+  decide +kernel
+
+/-- Each of the 513 stored Bernstein weights is bounded in absolute value by `bernsteinWeightBound`. -/
+theorem abs_bernsteinWeight_le : ∀ k : Fin 513,
+    |bernsteinTree.get k| ≤ bernsteinWeightBound := by
+  decide +kernel
+
+/-- Twice the common absolute coefficient bound for the scaled affine and Bernstein lists
+is strictly less than the encoding base, so the bounded signed lists can be recovered from
+their encodings. -/
+theorem two_mul_encodingBound_lt_base :
+    2 * Polynomial.Int.bernsteinEncodingBound 512 inputBound bernsteinWeightBound affineRadius
+      8 bernsteinDenominator < encodingBase := by
+  decide +kernel
+
+/-- The homogeneous Horner encoding of the degree-512 start determinant numerator after
+substituting `(-7 + t) / 8` and clearing the affine denominator, scaled by the common
+Bernstein denominator. -/
+def affineEncoding : ℤ := bernsteinDenominator *
+  Polynomial.homogeneousHorner ((-7) + (1 : ℤ) * encodingBase) (8)
+    (List.ofFn (fun k : Fin 513 ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k))
+
+/-- The homogeneous Horner encoding of the binomial-weighted Bernstein list at
+`(encodingBase, 1 - encodingBase)`, scaled by `8 ^ 512`. -/
+def bernsteinEncoding : ℤ := LowerDeterminant12.scaleFactor *
+  Polynomial.homogeneousHorner encodingBase (1 - encodingBase)
+    (List.ofFn (fun k : Fin 513 ↦ bernsteinTree.get k * (Data.choose 512 k : ℤ)))
+
+/-- The two exact homogeneous Horner encodings are equal. This single integer equality
+compares the encodings of the entire coefficient lists. -/
+theorem horner_encodings_eq : affineEncoding = bernsteinEncoding := by
+  decide +kernel
+
+/-- For the degree-512 start determinant numerator under `t ↦ (-7 + t) / 8`, the affine
+coefficient list scaled by the common Bernstein denominator equals the direct expansion
+of the stored Bernstein weights scaled by `8 ^ 512`. The equality follows from injectivity
+of the bounded integer encoding. -/
+theorem scaled_coefficients_eq :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 512
+        (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k) (-7) 1 8) =
+    Polynomial.Int.scale ((8 : ℤ) ^ 512)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        512 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.scaled_eq_of_homogeneous_eq Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k)
+    (P := inputBound) (C := bernsteinWeightBound) (R := affineRadius)
+    (b := encodingBase)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact abs_inputCoefficient_le
+  · exact abs_bernsteinWeight_le
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact two_mul_encodingBound_lt_base
+  · simpa only [affineEncoding, bernsteinEncoding, LowerDeterminant12.scaleFactor_correct] using
+      horner_encodings_eq
+
+/-- The start determinant numerator has strictly positive evaluation at `(-7 + t) / 8`
+for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate
+      (List.ofFn (fun k : Fin 513 ↦ (Data.IntegerPolynomials.StartDeterminant.coefficients.get k : ℚ)))
+      ((((-7 : ℤ) : ℚ) / (8 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k) (-7) 1 8 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_coefficients_eq t
+
+/-- The rational start determinant polynomial is strictly positive on the closed interval
+`[-7/8, -3/4]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((-7 / 8) : ℝ) ((-3 / 4) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.StartDeterminant x := by
+  let t : unitInterval := ⟨(8 : ℝ) * x + 7, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := eval_pos_unit t
+  have ht : ((((-7 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Data.IntegerPolynomials.StartDeterminant.roundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hdq : (0 : ℚ) < Data.IntegerPolynomials.StartDeterminant.denominator := by
+    exact_mod_cast Data.IntegerPolynomials.StartDeterminant.denominator_pos
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
 
 end ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant01
 
@@ -116,6 +224,107 @@ def rightCoefficient (j : ℕ) : ℤ := scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     512 (fun k ↦ bernsteinTree.get k) j
 
+/-- The bound `2 ^ 1647` for the absolute values of the stored Bernstein weights. -/
+def bernsteinWeightBound : ℤ := 2 ^ 1647
+
+/-- The common bound `4` for the absolute values of the integer parameters of `(-3 + t) / 4`. -/
+def affineRadius : ℤ := 4
+
+/-- The base `2 ^ 3784` used to encode both scaled integer coefficient lists. -/
+def encodingBase : ℤ := 2 ^ 3784
+
+/-- Each of the 513 stored Bernstein weights is bounded in absolute value by
+`bernsteinWeightBound`. -/
+theorem abs_bernsteinWeight_le : ∀ k : Fin 513,
+    |bernsteinTree.get k| ≤ bernsteinWeightBound := by
+  decide +kernel
+
+/-- Twice the common absolute coefficient bound for the scaled affine and Bernstein lists is
+strictly less than the encoding base, which makes the encoding injective on these bounded lists. -/
+theorem two_mul_encodingBound_lt_base :
+    2 * Polynomial.Int.bernsteinEncodingBound 512 StartDeterminant01.inputBound
+      bernsteinWeightBound affineRadius 4 bernsteinDenominator < encodingBase := by
+  decide +kernel
+
+/-- The homogeneous Horner encoding of the complete degree-512 start determinant numerator
+after substituting `(-3 + t) / 4` and clearing the affine denominator, scaled by the common
+Bernstein denominator. -/
+def affineEncoding : ℤ := bernsteinDenominator *
+  Polynomial.homogeneousHorner ((-3) + (1 : ℤ) * encodingBase) 4
+    (List.ofFn (fun k : Fin 513 ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k))
+
+/-- The homogeneous Horner encoding of the complete binomial-weighted Bernstein list at
+`(encodingBase, 1 - encodingBase)`, scaled by `4 ^ 512`. -/
+def bernsteinEncoding : ℤ := scaleFactor *
+  Polynomial.homogeneousHorner encodingBase (1 - encodingBase)
+    (List.ofFn (fun k : Fin 513 ↦ bernsteinTree.get k * (Data.choose 512 k : ℤ)))
+
+/-- A single exact equality compares the homogeneous Horner encodings of the two
+complete scaled coefficient lists. -/
+theorem horner_encodings_eq : affineEncoding = bernsteinEncoding := by
+  decide +kernel
+
+/-- For the degree-512 start determinant numerator under `t ↦ (-3 + t) / 4`, the affine
+coefficient list scaled by the common Bernstein denominator equals the direct expansion
+of the stored Bernstein weights scaled by `4 ^ 512`. The equality follows from injectivity
+of the bounded integer encoding. -/
+theorem scaled_coefficients_eq :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 512
+        (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k) (-3) 1 4) =
+    Polynomial.Int.scale ((4 : ℤ) ^ 512)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        512 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.scaled_eq_of_homogeneous_eq Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k)
+    (P := StartDeterminant01.inputBound) (C := bernsteinWeightBound) (R := affineRadius)
+    (b := encodingBase)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact StartDeterminant01.abs_inputCoefficient_le
+  · exact abs_bernsteinWeight_le
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact two_mul_encodingBound_lt_base
+  · simpa only [affineEncoding, bernsteinEncoding, scaleFactor_correct] using
+      horner_encodings_eq
+
+/-- The start determinant numerator has strictly positive evaluation at `(-3 + t) / 4`
+for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate
+      (List.ofFn (fun k : Fin 513 ↦ (Data.IntegerPolynomials.StartDeterminant.coefficients.get k : ℚ)))
+      ((((-3 : ℤ) : ℚ) / (4 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k) (-3) 1 4 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_coefficients_eq t
+
+/-- The rational start determinant polynomial is strictly positive on the closed interval
+`[-3/4, -1/2]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((-3 / 4) : ℝ) ((-1 / 2) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.StartDeterminant x := by
+  let t : unitInterval := ⟨(4 : ℝ) * x + 3, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := eval_pos_unit t
+  have ht : ((((-3 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Data.IntegerPolynomials.StartDeterminant.roundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hdq : (0 : ℚ) < Data.IntegerPolynomials.StartDeterminant.denominator := by
+    exact_mod_cast Data.IntegerPolynomials.StartDeterminant.denominator_pos
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
+
 end ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant02
 
 namespace ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant05
@@ -157,6 +366,104 @@ stored Bernstein weights, scaled by the affine denominator-clearing factor `4 ^ 
 def rightCoefficient (j : ℕ) : ℤ := scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     512 (fun k ↦ bernsteinTree.get k) j
+
+/-- The bound `2 ^ 1650` for the absolute values of the stored Bernstein weights
+of the start determinant numerator under `t ↦ (2 + t) / 4`. -/
+def bernsteinWeightBound : ℤ := 2 ^ 1650
+
+/-- Each of the 513 stored Bernstein weights is bounded in absolute value by
+`bernsteinWeightBound`. -/
+theorem abs_bernsteinWeight_le : ∀ k : Fin 513,
+    |bernsteinTree.get k| ≤ bernsteinWeightBound := by
+  decide +kernel
+
+/-- Twice the common absolute coefficient bound for the scaled affine and Bernstein lists is
+strictly less than the base, so the bounded integer encoding is injective on these lists. -/
+theorem two_mul_encodingBound_lt_base :
+    2 * Polynomial.Int.bernsteinEncodingBound 512 StartDeterminant01.inputBound
+      bernsteinWeightBound StartDeterminant02.affineRadius 4 bernsteinDenominator <
+      StartDeterminant02.encodingBase := by
+  decide +kernel
+
+/-- The homogeneous Horner encoding of the degree-512 start determinant numerator after
+substituting `(2 + t) / 4` and clearing the affine denominator, scaled by the common
+Bernstein denominator. -/
+def affineEncoding : ℤ := bernsteinDenominator *
+  Polynomial.homogeneousHorner (2 + (1 : ℤ) * StartDeterminant02.encodingBase) 4
+    (List.ofFn (fun k : Fin 513 ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k))
+
+/-- With `b` the encoding base, the homogeneous Horner encoding of the complete
+binomial-weighted Bernstein list at `(b, 1 - b)`, scaled by `4 ^ 512`. -/
+def bernsteinEncoding : ℤ := scaleFactor *
+  Polynomial.homogeneousHorner StartDeterminant02.encodingBase
+    (1 - StartDeterminant02.encodingBase)
+    (List.ofFn (fun k : Fin 513 ↦ bernsteinTree.get k * (Data.choose 512 k : ℤ)))
+
+/-- The two homogeneous Horner encodings are equal. This single exact integer equality
+compares the encodings of all coefficients in the two scaled lists. -/
+theorem horner_encodings_eq : affineEncoding = bernsteinEncoding := by
+  decide +kernel
+
+/-- For the degree-512 start determinant numerator under `t ↦ (2 + t) / 4`, the affine
+coefficient list scaled by the common Bernstein denominator equals the direct expansion
+of the stored Bernstein weights scaled by `4 ^ 512`. The equality follows from injectivity
+of the bounded integer encoding. -/
+theorem scaled_coefficients_eq :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 512
+        (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k) 2 1 4) =
+    Polynomial.Int.scale ((4 : ℤ) ^ 512)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        512 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.scaled_eq_of_homogeneous_eq Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k)
+    (P := StartDeterminant01.inputBound) (C := bernsteinWeightBound)
+    (R := StartDeterminant02.affineRadius) (b := StartDeterminant02.encodingBase)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact StartDeterminant01.abs_inputCoefficient_le
+  · exact abs_bernsteinWeight_le
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact two_mul_encodingBound_lt_base
+  · simpa only [affineEncoding, bernsteinEncoding, scaleFactor_correct] using
+      horner_encodings_eq
+
+/-- The start determinant numerator has strictly positive evaluation at `(2 + t) / 4`
+for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate
+      (List.ofFn (fun k : Fin 513 ↦ (Data.IntegerPolynomials.StartDeterminant.coefficients.get k : ℚ)))
+      ((((2 : ℤ) : ℚ) / (4 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k) 2 1 4 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_coefficients_eq t
+
+/-- The rational start determinant polynomial is strictly positive on the closed interval
+`[1/2, 3/4]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((1 / 2) : ℝ) ((3 / 4) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.StartDeterminant x := by
+  let t : unitInterval := ⟨(4 : ℝ) * x - 2, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := eval_pos_unit t
+  have ht : ((((2 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (4 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Data.IntegerPolynomials.StartDeterminant.roundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hdq : (0 : ℚ) < Data.IntegerPolynomials.StartDeterminant.denominator := by
+    exact_mod_cast Data.IntegerPolynomials.StartDeterminant.denominator_pos
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
 
 end ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant05
 
@@ -207,6 +514,92 @@ of the stored Bernstein weights, scaled by the affine denominator-clearing facto
 def rightCoefficient (j : ℕ) : ℤ := LowerDeterminant12.scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     512 (fun k ↦ bernsteinTree.get k) j
+
+/-- Each of the 513 stored Bernstein weights for the substitution `t ↦ (6 + t) / 8`
+is bounded in absolute value by `2 ^ 2153`. -/
+theorem abs_bernsteinWeight_le : ∀ k : Fin 513,
+    |bernsteinTree.get k| ≤ StartDeterminant01.bernsteinWeightBound := by
+  decide +kernel
+
+/-- The homogeneous Horner encoding of the degree-512 start determinant numerator after
+substituting `(6 + t) / 8` and clearing the affine denominator, scaled by the common
+Bernstein denominator. -/
+def affineEncoding : ℤ := bernsteinDenominator *
+  Polynomial.homogeneousHorner (6 + (1 : ℤ) * StartDeterminant01.encodingBase) 8
+    (List.ofFn (fun k : Fin 513 ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k))
+
+/-- The homogeneous Horner encoding of the binomial-weighted Bernstein list for
+`t ↦ (6 + t) / 8` at `(b, 1 - b)` with `b = 2 ^ 4805`, scaled by `8 ^ 512`. -/
+def bernsteinEncoding : ℤ := LowerDeterminant12.scaleFactor *
+  Polynomial.homogeneousHorner StartDeterminant01.encodingBase
+    (1 - StartDeterminant01.encodingBase)
+    (List.ofFn (fun k : Fin 513 ↦ bernsteinTree.get k * (Data.choose 512 k : ℤ)))
+
+/-- For the substitution `t ↦ (6 + t) / 8`, a single integer equality compares the
+homogeneous Horner encodings of the entire scaled affine and Bernstein coefficient lists. -/
+theorem horner_encodings_eq : affineEncoding = bernsteinEncoding := by
+  decide +kernel
+
+/-- For the degree-512 start determinant numerator under `t ↦ (6 + t) / 8`, the affine
+coefficient list scaled by the common Bernstein denominator equals the direct expansion
+of the stored Bernstein weights scaled by `8 ^ 512`. The equality follows from injectivity
+of the bounded integer encoding. -/
+theorem scaled_coefficients_eq :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 512
+        (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k) 6 1 8) =
+    Polynomial.Int.scale ((8 : ℤ) ^ 512)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        512 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.scaled_eq_of_homogeneous_eq Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k)
+    (P := StartDeterminant01.inputBound) (C := StartDeterminant01.bernsteinWeightBound)
+    (R := StartDeterminant01.affineRadius) (b := StartDeterminant01.encodingBase)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact StartDeterminant01.abs_inputCoefficient_le
+  · exact abs_bernsteinWeight_le
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact StartDeterminant01.two_mul_encodingBound_lt_base
+  · simpa only [affineEncoding, bernsteinEncoding, LowerDeterminant12.scaleFactor_correct] using
+      horner_encodings_eq
+
+/-- The start determinant numerator has strictly positive evaluation at `(6 + t) / 8`
+for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate
+      (List.ofFn (fun k : Fin 513 ↦ (Data.IntegerPolynomials.StartDeterminant.coefficients.get k : ℚ)))
+      ((((6 : ℤ) : ℚ) / (8 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k) 6 1 8 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_coefficients_eq t
+
+/-- The rational start determinant polynomial is strictly positive on the closed interval
+`[3/4, 7/8]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((3 / 4) : ℝ) ((7 / 8) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.StartDeterminant x := by
+  let t : unitInterval := ⟨(8 : ℝ) * x - 6, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := eval_pos_unit t
+  have ht : ((((6 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (8 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Data.IntegerPolynomials.StartDeterminant.roundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hdq : (0 : ℚ) < Data.IntegerPolynomials.StartDeterminant.denominator := by
+    exact_mod_cast Data.IntegerPolynomials.StartDeterminant.denominator_pos
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
 
 end ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant06
 
@@ -278,5 +671,108 @@ stored Bernstein weights, scaled by the affine denominator-clearing factor `16 ^
 def rightCoefficient (j : ℕ) : ℤ := scaleFactor *
   Polynomial.Int.directCoefficient Data.choose Data.signPower
     512 (fun k ↦ bernsteinTree.get k) j
+
+/-- The bound `2 ^ 2662` for the absolute values of the stored Bernstein weights
+for the start determinant numerator under `t ↦ (14 + t) / 16`. -/
+def bernsteinWeightBound : ℤ := 2 ^ 2662
+
+/-- The common bound `16` for the absolute values of the integer parameters
+`14`, `1`, and `16` of the substitution `t ↦ (14 + t) / 16`. -/
+def affineRadius : ℤ := 16
+
+/-- The base `2 ^ 5827` used to encode the scaled affine and Bernstein coefficient lists. -/
+def encodingBase : ℤ := 2 ^ 5827
+
+/-- Each of the 513 stored Bernstein weights has absolute value at most
+`bernsteinWeightBound`. -/
+theorem abs_bernsteinWeight_le : ∀ k : Fin 513,
+    |bernsteinTree.get k| ≤ bernsteinWeightBound := by
+  decide +kernel
+
+/-- Twice the common coefficient bound for the affine list scaled by the Bernstein
+denominator and the Bernstein expansion scaled by `16 ^ 512` is strictly below
+`encodingBase`. -/
+theorem two_mul_encodingBound_lt_base :
+    2 * Polynomial.Int.bernsteinEncodingBound 512 StartDeterminant01.inputBound
+      bernsteinWeightBound affineRadius 16 bernsteinDenominator < encodingBase := by
+  decide +kernel
+
+/-- The homogeneous Horner evaluation of the ascending start determinant numerator coefficients
+at `(14 + 1 * encodingBase, 16)`, scaled by the common Bernstein denominator. -/
+def affineEncoding : ℤ := bernsteinDenominator *
+  Polynomial.homogeneousHorner (14 + (1 : ℤ) * encodingBase) 16
+    (List.ofFn (fun k : Fin 513 ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k))
+
+/-- The homogeneous Horner evaluation of the ascending binomial-weighted Bernstein list
+at `(encodingBase, 1 - encodingBase)`, scaled by `16 ^ 512`. -/
+def bernsteinEncoding : ℤ := scaleFactor *
+  Polynomial.homogeneousHorner encodingBase (1 - encodingBase)
+    (List.ofFn (fun k : Fin 513 ↦ bernsteinTree.get k * (Data.choose 512 k : ℤ)))
+
+/-- A single exact integer equality compares the homogeneous Horner encodings
+of the entire scaled affine and Bernstein coefficient lists. -/
+theorem horner_encodings_eq : affineEncoding = bernsteinEncoding := by
+  decide +kernel
+
+/-- For the degree-512 start determinant numerator under `t ↦ (14 + t) / 16`, the affine
+coefficient list scaled by the common Bernstein denominator equals the direct expansion
+of the stored Bernstein weights scaled by `16 ^ 512`. The equality follows from injectivity
+of the bounded integer encoding. -/
+theorem scaled_coefficients_eq :
+    Polynomial.Int.scale bernsteinDenominator
+      (Polynomial.Int.affine 512
+        (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k) 14 1 16) =
+    Polynomial.Int.scale ((16 : ℤ) ^ 512)
+      (Polynomial.Int.directExpansion Data.choose Data.signPower
+        512 (fun k ↦ bernsteinTree.get k)) := by
+  apply Polynomial.Int.scaled_eq_of_homogeneous_eq Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k)
+    (P := StartDeterminant01.inputBound) (C := bernsteinWeightBound) (R := affineRadius)
+    (b := encodingBase)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact StartDeterminant01.abs_inputCoefficient_le
+  · exact abs_bernsteinWeight_le
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · exact two_mul_encodingBound_lt_base
+  · simpa only [affineEncoding, bernsteinEncoding, scaleFactor_correct] using
+      horner_encodings_eq
+
+/-- The start determinant numerator has strictly positive evaluation at `(14 + t) / 16`
+for every `t` in the closed unit interval. -/
+theorem eval_pos_unit (t : unitInterval) :
+    0 < Polynomial.Rat.evaluate
+      (List.ofFn (fun k : Fin 513 ↦ (Data.IntegerPolynomials.StartDeterminant.coefficients.get k : ℚ)))
+      ((((14 : ℤ) : ℚ) / (16 : ℤ) : ℚ) +
+        ((((1 : ℤ) : ℚ) / (16 : ℤ) : ℚ) : ℝ) * (t : ℝ)) := by
+  exact Polynomial.Int.positive_affine_direct Data.choose Data.signPower
+    Data.choose_correct Data.signPower_correct 512
+    (fun k ↦ Data.IntegerPolynomials.StartDeterminant.coefficients.get k)
+    (fun k ↦ bernsteinTree.get k) 14 1 16 bernsteinDenominator
+    (by decide +kernel) bernsteinDenominator_pos coefficients_pos scaled_coefficients_eq t
+
+/-- The rational start determinant polynomial is strictly positive on the closed interval
+`[7/8, 15/16]`. -/
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc ((7 / 8) : ℝ) ((15 / 16) : ℝ)) :
+    0 < Polynomial.Rat.evaluate Data.StartDeterminant x := by
+  let t : unitInterval := ⟨(16 : ℝ) * x - 14, by
+    constructor <;> norm_num at * <;> linarith [hx.1, hx.2]⟩
+  have h := eval_pos_unit t
+  have ht : ((((14 : ℤ) : ℚ) / (16 : ℤ) : ℚ) : ℝ) +
+      ((((1 : ℤ) : ℚ) / (16 : ℤ) : ℚ) : ℝ) * (t : ℝ) = x := by
+    dsimp [t]
+    norm_num
+    ring
+  rw [ht] at h
+  rw [Data.IntegerPolynomials.StartDeterminant.roundtrip, Polynomial.Rat.evaluate_scale]
+  apply mul_pos _ h
+  have hdq : (0 : ℚ) < Data.IntegerPolynomials.StartDeterminant.denominator := by
+    exact_mod_cast Data.IntegerPolynomials.StartDeterminant.denominator_pos
+  exact Rat.cast_pos.mpr (one_div_pos.mpr hdq)
 
 end ADMM.UnitCircle.LowerCertificate.Certificates.StartDeterminant07

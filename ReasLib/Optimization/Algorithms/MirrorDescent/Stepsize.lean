@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.Real.Sqrt
+public import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 public import ReasLib.Optimization.Algorithms.Stepsize.FixedIteration
 
 @[expose] public section
@@ -29,6 +30,61 @@ def mirror_descent_predefined_diminishing_stepsize (Lf σ : ℝ) : ℕ → ℝ :
 @[simp] theorem mirror_descent_predefined_diminishing_stepsize_apply (Lf σ : ℝ) (k : ℕ) :
     mirror_descent_predefined_diminishing_stepsize Lf σ k =
       Real.sqrt (2 * σ) / (Lf * Real.sqrt ((k : ℝ) + 1)) := rfl
+
+namespace MirrorDescent
+
+open ReasLib.Analysis.SpecialFunctions.HarmonicTail (inverseSqrtPrefixSum inverseSqrtPrefixSum_eq_sum)
+
+variable {Lf σ : ℝ} {t : ℕ → ℝ}
+
+/-- A sequence equals the predefined diminishing mirror-descent schedule exactly when every
+term is `√(2σ) / (L_f √(k + 1))`. -/
+theorem predefined_eq_iff :
+    t = mirror_descent_predefined_diminishing_stepsize Lf σ ↔
+      ∀ k, t k = Real.sqrt (2 * σ) / (Lf * Real.sqrt ((k : ℝ) + 1)) := by
+  constructor
+  · intro h k
+    rw [h, mirror_descent_predefined_diminishing_stepsize_apply]
+  · intro h
+    funext k
+    rw [h k, mirror_descent_predefined_diminishing_stepsize_apply]
+
+/-- For positive `Lf`, the predefined diminishing mirror-descent schedule is nonincreasing. -/
+lemma antitone_predefined
+    (hLf : 0 < Lf) :
+    Antitone (mirror_descent_predefined_diminishing_stepsize Lf σ) := by
+  -- Increasing the index increases the square-root denominator, so the closed-form stepsizes
+  -- decrease monotonically.
+  intro i j hij
+  rw [mirror_descent_predefined_diminishing_stepsize_apply,
+    mirror_descent_predefined_diminishing_stepsize_apply]
+  have hnum_nonneg : 0 ≤ Real.sqrt (2 * σ) := by positivity
+  have hden_pos : 0 < Lf * Real.sqrt ((i : ℝ) + 1) := by positivity
+  have hden_le :
+      Lf * Real.sqrt ((i : ℝ) + 1) ≤
+        Lf * Real.sqrt ((j : ℝ) + 1) := by
+    have hij_real : (i : ℝ) + 1 ≤ (j : ℝ) + 1 := by
+      exact_mod_cast Nat.succ_le_succ hij
+    have hsqrt_le : Real.sqrt ((i : ℝ) + 1) ≤ Real.sqrt ((j : ℝ) + 1) :=
+      Real.sqrt_le_sqrt hij_real
+    nlinarith [hLf, hsqrt_le]
+  exact div_le_div_of_nonneg_left hnum_nonneg hden_pos hden_le
+
+/-- The sum of the predefined diminishing steps through iteration `k` equals the
+inverse-square-root prefix sum scaled by `√(2σ) / L_f`. -/
+lemma sum_predefined
+    (h_stepsize : t = mirror_descent_predefined_diminishing_stepsize Lf σ)
+    (k : ℕ) :
+    Finset.sum (Finset.range (k + 1)) (fun n ↦ t n) =
+      (Real.sqrt (2 * σ) / Lf) * inverseSqrtPrefixSum k := by
+  -- Pull the constant factor `√(2σ) / L_f` out of the explicit stepsize formula.
+  rw [h_stepsize, inverseSqrtPrefixSum_eq_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl ?_
+  intro n hn
+  rw [mirror_descent_predefined_diminishing_stepsize_apply]
+  ring_nf
+
+end MirrorDescent
 
 end
 
@@ -125,6 +181,41 @@ theorem fixed_iteration_uniform_steps_eq_mirror_descent_textbook_stepsize
       Real.sqrt_eq_zero_of_nonpos hLeftArgNonpos,
       Real.sqrt_eq_zero_of_nonpos hRightArgNonpos
     ]
+
+/-- For positive `Lf` and `σ`, the uniform fixed-iteration schedule with coefficient
+`Lf ^ 2 / (2 * σ)` equals the constant `√(2 * Theta0 * σ) / (Lf * √N)` on `Fin N`. -/
+theorem fixed_iteration_uniform_steps_eq_mirror_c_textbook_stepsize
+    (Theta0 Lf σ : ℝ) (N : ℕ) (hLf : 0 < Lf) (hσ : 0 < σ) :
+    fixed_iteration_uniform_steps (Fin N) Theta0 (Lf ^ 2 / (2 * σ)) =
+      fun _ : Fin N ↦ Real.sqrt (2 * Theta0 * σ) / (Lf * Real.sqrt (N : ℝ)) := by
+  cases N with
+  | zero =>
+      funext i
+      exact Fin.elim0 i
+  | succ N =>
+      rw [fixed_iteration_uniform_steps_eq_mirror_descent_textbook_stepsize Theta0 Lf σ N hLf hσ]
+      funext i
+      rw [mirror_descent_textbook_stepsize_apply, Nat.cast_succ]
+
+section
+
+variable {t : ℕ → ℝ} {Lf σ : ℝ}
+
+/-- If the first `N` steps have the constant mirror-descent value
+`√(2 * Theta0 * σ) / (Lf * √N)` with positive `Lf` and `σ`, their restriction to `Fin N`
+is the uniform fixed-iteration schedule with coefficient `Lf ^ 2 / (2 * σ)`. -/
+lemma mirrorCRestrictedSteps_eq_fixedIterationUniformSteps
+    (Theta0 : ℝ) {N : ℕ}
+    (h_stepsize :
+      ∀ n : Fin N, t n = Real.sqrt (2 * Theta0 * σ) / (Lf * Real.sqrt (N : ℝ)))
+    (hLf : 0 < Lf) (hσ : 0 < σ) :
+    (fun n : Fin N ↦ t n) =
+      fixed_iteration_uniform_steps (Fin N) Theta0 (Lf ^ 2 / (2 * σ)) := by
+  funext n
+  rw [h_stepsize n]
+  rw [fixed_iteration_uniform_steps_eq_mirror_c_textbook_stepsize Theta0 Lf σ N hLf hσ]
+
+end
 
 /-- The optimal constant mirror-descent stepsize is positive at every iteration index when
 `Theta0`, `Lf`, and `σ` are positive. -/

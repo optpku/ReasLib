@@ -5,6 +5,7 @@ public import Mathlib.Data.Real.Sign
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Function.FactorsThrough
+import Mathlib.Topology.Algebra.Order.Archimedean
 import ReasLib.MeasureTheory.MeasurableSpace.Cardinality
 
 public section
@@ -71,3 +72,37 @@ theorem Real.exists_ae_eq_not_measurable :
   · simp [MeasureTheory.ae_zero, Filter.EventuallyEq]
   · intro hg
     exact hs ((measurable_indicator_const_iff (1 : ℝ)).1 hg)
+
+open Set
+
+/-- Rational intervals `(a, b]` generate the Borel
+`σ`-algebra on `ℝ`. -/
+lemma borel_real_eq_generateFrom_rational_ioc :
+    borel ℝ =
+      MeasurableSpace.generateFrom
+        {S : Set ℝ | ∃ a b : ℚ, a < b ∧ Ioc (a : ℝ) (b : ℝ) = S} := by
+  -- Apply the dense-endpoint interval theorem with the rational points.
+  rw [Rat.denseRange_cast.borel_eq_generateFrom_Ioc_mem (α := ℝ)]
+  congr 1
+  ext S
+  constructor
+  · rintro ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, hab, hS⟩
+    exact ⟨a, b, by exact_mod_cast hab, hS⟩
+  · rintro ⟨a, b, hab, hS⟩
+    exact ⟨a, ⟨a, rfl⟩, b, ⟨b, rfl⟩, by exact_mod_cast hab, hS⟩
+
+/-- Rational intervals `[a, b)` generate the Borel
+`σ`-algebra on `ℝ`. -/
+lemma Real.borel_eq_generateFrom_Ico_rat :
+    borel ℝ =
+      MeasurableSpace.generateFrom
+        {S : Set ℝ | ∃ a b : ℚ, a < b ∧ Ico (a : ℝ) (b : ℝ) = S} := by
+  -- Apply the dense-endpoint interval theorem with the rational points.
+  rw [Rat.denseRange_cast.borel_eq_generateFrom_Ico_mem (α := ℝ)]
+  congr 1
+  ext S
+  constructor
+  · rintro ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, hab, hS⟩
+    exact ⟨a, b, by exact_mod_cast hab, hS⟩
+  · rintro ⟨a, b, hab, hS⟩
+    exact ⟨a, ⟨a, rfl⟩, b, ⟨b, rfl⟩, by exact_mod_cast hab, hS⟩

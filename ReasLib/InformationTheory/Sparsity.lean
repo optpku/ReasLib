@@ -34,6 +34,22 @@ theorem support_encard_eq_hammingNorm (x : ι → α) :
   ext i
   simp [Function.support]
 
+/-- The Hamming count is the cardinality of the complement
+of the set of vanishing coordinates. -/
+theorem hammingNorm_eq_card_sub_card_zeros
+    (point : ι → α) (zeros : Finset ι) (hzeros : ∀ i, point i = 0 ↔ i ∈ zeros) :
+    hammingNorm point = Fintype.card ι - zeros.card := by
+  classical
+  -- Identify the zero filter and subtract its cardinality from the total.
+  have hz : Finset.univ.filter (fun i ↦ point i = 0) = zeros := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, hzeros i]
+  have hcard := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset ι))
+    (fun i ↦ point i = 0)
+  rw [hz, Finset.card_univ] at hcard
+  have hsum : zeros.card + hammingNorm point = Fintype.card ι := hcard
+  omega
+
 /-- On a finite index type, a function is `s`-sparse exactly when its Hamming norm is at most
 `s`. -/
 @[simp]

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.InnerProductSpace.Monotone
 
 @[expose] public section
 
@@ -93,6 +94,13 @@ theorem LinearMap.IsPositive.norm_eq_eigenvalues_zero
       simp
     rw [← hray]
     exact le_ciSup hbdd_nonzero ⟨hS.isSymmetric.eigenvectorBasis hn i0, hi0_ne⟩
+
+/-- A positive linear operator on a real inner product space is monotone because its
+diagonal inner products are nonnegative. -/
+theorem LinearMap.IsPositive.isMonotone
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {T : H →ₗ[ℝ] H} (hT : T.IsPositive) : T.IsMonotone :=
+  hT.inner_nonneg_left
 
 universe u
 

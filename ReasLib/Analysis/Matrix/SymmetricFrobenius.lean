@@ -14,6 +14,7 @@ restrict to their real symmetric submodule.
 public section
 
 open Matrix
+open scoped BigOperators
 
 noncomputable section
 
@@ -142,6 +143,14 @@ theorem frobeniusInner_square_trace_sandwich
     ⟪X, sandwich Y identity⟫_F = Matrix.trace (Y.val * X.val * Y.val) ∧
       Matrix.trace (Y.val * X.val * Y.val) = ⟪identity, sandwich Y X⟫_F :=
   ⟨frobeniusInner_square_eq_trace_sandwich X Y, (frobeniusInner_one_sandwich_eq_trace X Y).symm⟩
+
+/-- The Frobenius pairing of real symmetric matrices is the double sum of the
+products of their corresponding entries. -/
+theorem frobeniusInner_eq_sum_entrywise_mul
+    (X Y : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    ⟪X, Y⟫_F = ∑ i : Fin n, ∑ j : Fin n, X.val i j * Y.val i j := by
+  rw [frobeniusInner_def]
+  exact _root_.trace_transpose_mul_eq_sum_entrywise_mul X.val Y.val
 
 /-- The real symmetric submodule is a uniform additive group for the inherited uniformity. -/
 instance symmetricMatrixIsUniformAddGroup :

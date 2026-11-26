@@ -3,6 +3,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import ReasLib.Data.Real.Positive
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -256,3 +259,110 @@ theorem Set.norm_le_of_min_on_closedBall_inter
     have hr_lt : r < ‖v‖ := by
       simpa [Metric.mem_closedBall, dist_zero_right, not_le] using hv_ball
     exact hu_le.trans hr_lt.le
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- For a point outside a closed ball of nonnegative radius, radial truncation along
+the ray from the center gives a point in the ball. -/
+lemma radial_retraction_mem_closedBall_of_lt_norm
+    (c x : E) (r : ℝ) (hr : 0 ≤ r) (hx : r < ‖x - c‖) :
+    c + (r / ‖x - c‖) • (x - c) ∈ Metric.closedBall c r := by
+  have hnorm_pos : 0 < ‖x - c‖ := by
+    linarith
+  -- Compute the radius of the radial truncation directly from the scalar factor.
+  rw [Metric.mem_closedBall, dist_eq_norm]
+  calc
+    ‖(c + (r / ‖x - c‖) • (x - c)) - c‖ = ‖(r / ‖x - c‖) • (x - c)‖ := by
+      abel_nf
+    _ = |r / ‖x - c‖| * ‖x - c‖ := by
+      rw [norm_smul, Real.norm_eq_abs]
+    _ = (r / ‖x - c‖) * ‖x - c‖ := by
+      rw [abs_of_nonneg]
+      exact div_nonneg hr hnorm_pos.le
+    _ = r := by
+      field_simp [hnorm_pos.ne']
+  exact le_rfl
+
+/-- For a point outside a closed ball of nonnegative radius, the radial truncation
+is at least as close as any point of the ball. -/
+lemma radial_retraction_distance_le_of_mem_closedBall
+    (c x y : E) (r : ℝ) (hr : 0 ≤ r) (hy : y ∈ Metric.closedBall c r) (hx : r < ‖x - c‖) :
+    ‖x - (c + (r / ‖x - c‖) • (x - c))‖ ≤ ‖x - y‖ := by
+  have hnorm_pos : 0 < ‖x - c‖ := by
+    linarith
+  have hxp : ‖x - (c + (r / ‖x - c‖) • (x - c))‖ = ‖x - c‖ - r := by
+    have hrepr :
+        x - (c + (r / ‖x - c‖) • (x - c)) = (1 - r / ‖x - c‖) • (x - c) := by
+      calc
+        x - (c + (r / ‖x - c‖) • (x - c)) = (x - c) - (r / ‖x - c‖) • (x - c) := by
+          abel_nf
+        _ = (1 - r / ‖x - c‖) • (x - c) := by
+          calc
+            (x - c) - (r / ‖x - c‖) • (x - c) =
+                (1 : ℝ) • (x - c) + (-(r / ‖x - c‖)) • (x - c) := by
+                  rw [one_smul, sub_eq_add_neg, neg_smul]
+            _ = (1 + -(r / ‖x - c‖)) • (x - c) := by
+              rw [← add_smul]
+            _ = (1 - r / ‖x - c‖) • (x - c) := by
+              ring_nf
+    have habs : |1 - r / ‖x - c‖| = 1 - r / ‖x - c‖ := by
+      apply abs_of_nonneg
+      have hdiv : r / ‖x - c‖ < 1 := by
+        rw [div_lt_iff₀ hnorm_pos]
+        linarith
+      linarith
+    -- The correction stays on the ray through `x - c`, so its norm collapses to a scalar identity.
+    rw [hrepr, norm_smul, Real.norm_eq_abs, habs]
+    have hscalar : (1 - r / ‖x - c‖) * ‖x - c‖ = ‖x - c‖ - r := by
+      field_simp [hnorm_pos.ne']
+    simpa using hscalar
+  have hy_le : ‖y - c‖ ≤ r := by
+    simpa [Metric.mem_closedBall, dist_eq_norm, dist_comm, norm_sub_rev] using hy
+  have htriangle : ‖x - c‖ ≤ ‖x - y‖ + ‖y - c‖ := by
+    -- Compare `x - c` with the decomposition through the feasible competitor `y`.
+    calc
+      ‖x - c‖ = ‖(x - y) + (y - c)‖ := by
+        abel_nf
+      _ ≤ ‖x - y‖ + ‖y - c‖ := norm_add_le _ _
+  have hlower : ‖x - c‖ - r ≤ ‖x - y‖ := by
+    linarith
+  rw [hxp]
+  exact hlower
+
+end
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- `radial_ball_clip μ x` is the radial projection of `x` onto the
+closed ball of radius `μ`. -/
+def radial_ball_clip (μ : PosReal) (x : E) : E :=
+  if ‖x‖ ≤ μ then x else ((μ : ℝ) / ‖x‖) • x
+
+/-- The clipping map is the usual radial retraction written with
+`max ‖x‖ μ`. -/
+theorem radial_ball_clip_eq_radial_retraction (μ : PosReal) (x : E) :
+    radial_ball_clip μ x = ((μ : ℝ) / max ‖x‖ μ) • x := by
+  -- Split into the inside and outside branches of the closed ball.
+  by_cases hx : ‖x‖ ≤ μ
+  · rw [radial_ball_clip, if_pos hx, max_eq_right hx]
+    rw [div_self (show (μ : ℝ) ≠ 0 by exact ne_of_gt μ.2), one_smul]
+  · have hlt : μ < ‖x‖ := lt_of_not_ge hx
+    rw [radial_ball_clip, if_neg hx, max_eq_left (le_of_lt hlt)]
+
+/-- Radial clipping is the identity minus the radial shrinkage factor
+from the norm proximal formula. -/
+theorem radial_ball_clip_eq_sub_shrinkage (μ : PosReal) (x : E) :
+    radial_ball_clip μ x = x - (1 - (μ : ℝ) / max ‖x‖ μ) • x := by
+  -- Rewrite the clip as the radial retraction and simplify the scalar coefficient.
+  rw [radial_ball_clip_eq_radial_retraction]
+  calc
+    ((μ : ℝ) / max ‖x‖ μ) • x = (1 - (1 - (μ : ℝ) / max ‖x‖ μ)) • x := by
+      ring_nf
+    _ = x - (1 - (μ : ℝ) / max ‖x‖ μ) • x := by
+      rw [sub_smul, one_smul]
+
+end

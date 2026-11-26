@@ -7,6 +7,14 @@ public section
 
 namespace List
 
+/-- At an index in `Fin n`, defaulted lookup in a list tabulated by `f` returns
+`f j` for any fallback. -/
+theorem getD_ofFn_fin {α : Type*} {n : ℕ} (f : Fin n → α) (j : Fin n) (fallback : α) :
+    (List.ofFn f).getD j.val fallback = f j := by
+  have hj : j.val < (List.ofFn f).length := by
+    simpa only [List.length_ofFn] using j.isLt
+  rw [List.getD_eq_getElem _ fallback hj, List.getElem_ofFn]
+
 /-- Two lists of length `n` are equal if their defaulted lookups with a shared fallback
 agree at every index in `Fin n`. -/
 theorem ext_getD {α : Type} (p q : List α) (default : α) (n : ℕ)

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -9,7 +10,7 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
-open scoped Pointwise
+open scoped Pointwise Matrix
 
 namespace AffineSubspace
 
@@ -95,3 +96,39 @@ public theorem affineSpan_eq_top_of_forall_exists_pos_add_smul_mem
   have hp := AffineMap.lineMap_mem t⁻¹
     (subset_affineSpan ℝ C hzC) (subset_affineSpan ℝ C hw')
   simpa [AffineMap.lineMap_lineMap_right, inv_mul_cancel₀ ht.ne'] using hp
+
+/-- If the affine hull of `P` is the solution set of `Aeq *ᵥ x = beq` and `P` contains `x0`,
+then the direction of the affine hull is the kernel of `Aeq.mulVecLin`. -/
+public lemma affine_hull_direction_eq_matrix_kernel_of_eq_system
+    {n meq : ℕ}
+    (P : Set (Fin n → ℝ))
+    (Aeq : Matrix (Fin meq) (Fin n) ℝ)
+    (beq : Fin meq → ℝ)
+    (x0 : Fin n → ℝ)
+    (hx0 : x0 ∈ P)
+    (hAff : (affineSpan ℝ P : Set (Fin n → ℝ)) = {x : Fin n → ℝ | Aeq *ᵥ x = beq}) :
+    (affineSpan ℝ P).direction = LinearMap.ker Aeq.mulVecLin := by
+  have hx0_aff : x0 ∈ affineSpan ℝ P := subset_affineSpan ℝ P hx0
+  have hx0_eq : Aeq *ᵥ x0 = beq := by
+    change x0 ∈ (affineSpan ℝ P : Set (Fin n → ℝ)) at hx0_aff
+    have hx0_eq_set :
+        x0 ∈ ({x : Fin n → ℝ | Aeq *ᵥ x = beq} : Set (Fin n → ℝ)) := by
+      rwa [hAff] at hx0_aff
+    exact hx0_eq_set
+  have hSet :
+      {x : Fin n → ℝ | Aeq *ᵥ x = beq} =
+        (AffineSubspace.mk' x0 Aeq.mulVecLin.ker : Set (Fin n → ℝ)) := by
+    ext x
+    -- Rewrite the affine solution set as a translate of the matrix kernel through one solution.
+    change Aeq *ᵥ x = beq ↔ x ∈ AffineSubspace.mk' x0 Aeq.mulVecLin.ker
+    rw [AffineSubspace.mem_mk', vsub_eq_sub, LinearMap.mem_ker, Matrix.mulVecLin_apply,
+      Matrix.mulVec_sub, hx0_eq, sub_eq_zero]
+  have hAffSubspace :
+      affineSpan ℝ P = AffineSubspace.mk' x0 Aeq.mulVecLin.ker := by
+    ext x
+    change
+      (x ∈ (affineSpan ℝ P : Set (Fin n → ℝ))) ↔
+        x ∈ (AffineSubspace.mk' x0 Aeq.mulVecLin.ker : Set (Fin n → ℝ))
+    rw [hAff, hSet]
+  -- The direction of a point-translate is the underlying kernel submodule.
+  rw [hAffSubspace, AffineSubspace.direction_mk']

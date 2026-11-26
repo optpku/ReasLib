@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.PiSystem
+public import ReasLib.MeasureTheory.MeasurableSpace.Generate
 
 namespace MeasurableSpace.DynkinSystem
 
@@ -60,4 +61,97 @@ public theorem ofMeasurableSpace_generateFrom {Ω : Type u} {E : Set (Set Ω)}
   simpa [ofMeasurableSpace_toMeasurableSpace] using
     congrArg ofMeasurableSpace (generateFrom_eq hE)
 
+open Set
+
+/-- Pairwise disjointness is preserved when a family is pulled back along
+an equivalence. -/
+private lemma pairwise_disjoint_preimage_equiv_nat {α β : Type*} (e : α ≃ β) {f : ℕ → Set β}
+    (hf : Pairwise fun i j ↦ Disjoint (f i) (f j)) :
+    Pairwise fun i j ↦ Disjoint (e ⁻¹' f i) (e ⁻¹' f j) := by
+  intro i j hij
+  exact Disjoint.preimage _ (hf hij)
+
+/-- The empty set belongs to the pullback of a Dynkin system along an
+equivalence. -/
+private lemma has_preimage_equiv_empty {α β : Type*} (e : α ≃ β)
+    (d : DynkinSystem α) :
+    d.Has (e ⁻¹' (∅ : Set β)) := by
+  simpa using d.has_empty
+
+/-- Complements remain in the pullback of a Dynkin system along an
+equivalence. -/
+private lemma has_preimage_equiv_compl {α β : Type*} (e : α ≃ β)
+    (d : DynkinSystem α) {s : Set β} (hs : d.Has (e ⁻¹' s)) :
+    d.Has (e ⁻¹' sᶜ) := by
+  simpa only [Set.preimage_compl] using d.has_compl hs
+
+/-- Countable disjoint unions remain in the pullback of a Dynkin system
+along an equivalence. -/
+private lemma has_preimage_equiv_iUnion_nat {α β : Type*} (e : α ≃ β)
+    (d : DynkinSystem α) {f : ℕ → Set β}
+    (hf : Pairwise fun i j ↦ Disjoint (f i) (f j)) (hs : ∀ n, d.Has (e ⁻¹' f n)) :
+    d.Has (e ⁻¹' ⋃ n, f n) := by
+  -- Rewrite the pullback of the union as the union of the pullbacks.
+  simpa only [Set.preimage_iUnion] using d.has_iUnion_nat (pairwise_disjoint_preimage_equiv_nat e hf) hs
+
+/-- Transport a Dynkin system along an equivalence of ambient types by taking preimages. -/
+@[expose] public def comapEquiv {α β : Type*} (e : α ≃ β)
+    (d : DynkinSystem α) : DynkinSystem β :=
+  { Has := fun s ↦ d.Has (e ⁻¹' s)
+    has_empty := by exact has_preimage_equiv_empty e d
+    has_compl := by
+      intro s hs
+      exact has_preimage_equiv_compl e d hs
+    has_iUnion_nat := by
+      intro f hf hs
+      exact has_preimage_equiv_iUnion_nat e d hf hs }
+
+/-- The pullback Dynkin system tests membership by taking preimages along
+the chosen equivalence. -/
+@[simp] public lemma has_comapEquiv {α β : Type*} (e : α ≃ β)
+    (d : DynkinSystem α) {s : Set β} :
+    (comapEquiv e d).Has s ↔ d.Has (e ⁻¹' s) :=
+  Iff.rfl
+
 end MeasurableSpace.DynkinSystem
+
+@[expose] public section
+
+open Set MeasureTheory MeasurableSpace
+open scoped MeasureTheory
+
+universe u
+
+/-- A family of sets is a lambda-system if it is the underlying family of a Dynkin system. -/
+def MeasureTheory.IsLambdaSystem {Ω : Type u} (A : Set (Set Ω)) : Prop :=
+  ∃ d : DynkinSystem Ω, d.Has = A
+
+/-- The measurable sets of a measurable space form a lambda-system. -/
+theorem MeasureTheory.isLambdaSystem_measurableSet {Ω : Type u} (m : MeasurableSpace Ω) :
+    MeasureTheory.IsLambdaSystem {s : Set Ω | MeasurableSet[m] s} := by
+  exact ⟨DynkinSystem.ofMeasurableSpace m, rfl⟩
+
+/-- The canonical Dynkin system attached to a measurable space has
+exactly the measurable sets as its underlying family. -/
+theorem MeasurableSpace.DynkinSystem.has_ofMeasurableSpace_eq {Ω : Type u} (m : MeasurableSpace Ω) :
+    {s : Set Ω | (DynkinSystem.ofMeasurableSpace m).Has s} =
+      {s : Set Ω | MeasurableSet[m] s} := by
+  -- This Dynkin-system predicate is definitionally the measurable-set predicate.
+  rfl
+
+/-- Every sigma-algebra is a lambda-system. -/
+theorem MeasureTheory.IsSigmaAlgebra.isLambdaSystem {Ω : Type u} {A : Set (Set Ω)}
+    (hA : MeasureTheory.IsSigmaAlgebra A) :
+    MeasureTheory.IsLambdaSystem A := by
+  obtain ⟨m, rfl⟩ := hA
+  exact MeasureTheory.isLambdaSystem_measurableSet m
+
+/-- If a family already occurs as the measurable sets of some measurable
+space, then the Dynkin system generated from that family adds no new sets. -/
+lemma MeasureTheory.IsSigmaAlgebra.generateDynkin_eq {Ω : Type u} {A : Set (Set Ω)}
+    (hA : MeasureTheory.IsSigmaAlgebra A) :
+    {s : Set Ω | (DynkinSystem.generate A).Has s} = A :=
+  (DynkinSystem.exists_has_eq_iff_generate_has_eq A).mp
+    (MeasureTheory.IsSigmaAlgebra.isLambdaSystem hA)
+
+end

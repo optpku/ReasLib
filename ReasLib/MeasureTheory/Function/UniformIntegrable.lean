@@ -482,4 +482,129 @@ theorem uniformIntegrable_of_bounded_memLp_of_one_lt (μ : Measure Ω) [IsFinite
 
 end BoundedLp
 
+section FamilyOperations
+
+namespace UniformIntegrable
+
+variable {α β γ ι κ : Type*} [MeasurableSpace α] {μ : Measure α}
+  [NormedAddCommGroup β] {p : ℝ≥0∞} {f g : ι → α → β}
+
+/-- Reindexing a uniformly integrable family along any map preserves uniform integrability at
+the same exponent. -/
+theorem comp (hf : UniformIntegrable f p μ) (k : κ → ι) :
+    UniformIntegrable (f ∘ k) p μ := by
+  obtain ⟨hfm, hsmall, C, hC⟩ := hf
+  refine ⟨fun j ↦ hfm (k j), ?_, C, fun j ↦ hC (k j)⟩
+  intro ε hε
+  obtain ⟨δ, hδ, hbound⟩ := hsmall hε
+  exact ⟨δ, hδ, fun j s hs hμs ↦ hbound (k j) s hs hμs⟩
+
+/-- The pointwise sum of two uniformly integrable families with the same index is uniformly
+integrable for `1 ≤ p`. Minkowski's inequality combines their small-set and global bounds. -/
+theorem add (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :
+    UniformIntegrable (f + g) p μ := by
+  obtain ⟨Cf, hCf⟩ := hf.2.2
+  obtain ⟨Cg, hCg⟩ := hg.2.2
+  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).add (hg.aestronglyMeasurable i),
+    hf.unifIntegrable.add hg.unifIntegrable hp hf.aestronglyMeasurable hg.aestronglyMeasurable,
+    Cf + Cg, fun i ↦ ?_⟩
+  rw [ENNReal.coe_add]
+  exact (eLpNorm_add_le (hf.aestronglyMeasurable i) (hg.aestronglyMeasurable i) hp).trans
+    (add_le_add (hCf i) (hCg i))
+
+/-- The pointwise difference of two uniformly integrable families with the same index is
+uniformly integrable for `1 ≤ p`. Negating the second family leaves its seminorm bounds unchanged. -/
+theorem sub (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :
+    UniformIntegrable (f - g) p μ := by
+  obtain ⟨Cf, hCf⟩ := hf.2.2
+  obtain ⟨Cg, hCg⟩ := hg.2.2
+  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).sub (hg.aestronglyMeasurable i),
+    hf.unifIntegrable.sub hg.unifIntegrable hp hf.aestronglyMeasurable hg.aestronglyMeasurable,
+    Cf + Cg, fun i ↦ ?_⟩
+  rw [ENNReal.coe_add]
+  exact (eLpNorm_sub_le (hf.aestronglyMeasurable i) (hg.aestronglyMeasurable i) hp).trans
+    (add_le_add (hCf i) (hCg i))
+
+/-- An almost everywhere strongly measurable family is uniformly integrable if each member's
+norm is almost everywhere bounded by the norm of some member of a uniformly integrable
+family. The same small-set and global seminorm bounds apply to the dominated family. -/
+theorem of_ae_norm_le [NormedAddCommGroup γ] {g : κ → α → γ}
+    (hf : UniformIntegrable f p μ) (hg : ∀ j, AEStronglyMeasurable (g j) μ)
+    (hdom : ∀ j, ∃ i, ∀ᵐ x ∂μ, ‖g j x‖ ≤ ‖f i x‖) : UniformIntegrable g p μ := by
+  obtain ⟨C, hC⟩ := hf.2.2
+  refine ⟨hg, ?_, C, fun j ↦ ?_⟩
+  · intro ε hε
+    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable hε
+    refine ⟨δ, hδ, fun j s hs hμs ↦ ?_⟩
+    obtain ⟨i, hi⟩ := hdom j
+    have hindicator : ∀ᵐ x ∂μ, ‖s.indicator (g j) x‖ ≤ ‖s.indicator (f i) x‖ := by
+      filter_upwards [hi] with x hx
+      by_cases hxs : x ∈ s
+      · simpa only [Set.indicator_of_mem hxs] using hx
+      · simp [hxs]
+    exact (eLpNorm_mono_ae hindicator).trans (hbound i s hs hμs)
+  · obtain ⟨i, hi⟩ := hdom j
+    exact (eLpNorm_mono_ae hi).trans (hC i)
+
+end UniformIntegrable
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- A finite set of integrable real-valued functions is uniformly integrable at exponent `1`.
+The family is indexed by the subtype of the set, and integrability gives `MemLp` at exponent
+`1` for each member. -/
+theorem _root_.Set.Finite.uniformIntegrable (μ : Measure Ω) {F : Set (Ω → ℝ)}
+    (hF_fin : F.Finite) (hF_int : ∀ f ∈ F, Integrable f μ) :
+    UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ := by
+  have : Finite F := Set.finite_coe_iff.mpr hF_fin
+  refine uniformIntegrable_finite le_rfl (by simp) fun f ↦ ?_
+  exact memLp_one_iff_integrable.mpr (hF_int f f.2)
+
+namespace UniformIntegrable
+
+/-- All pairwise sums from two uniformly integrable sets of real-valued functions form a
+uniformly integrable family at exponent `1`. -/
+theorem add_sets (μ : Measure Ω) {F G : Set (Ω → ℝ)}
+    (hF : UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ)
+    (hG : UniformIntegrable ((↑) : G → Ω → ℝ) 1 μ) :
+    UniformIntegrable (fun fg : F × G ↦ (fg.1 : Ω → ℝ) + (fg.2 : Ω → ℝ)) 1 μ :=
+  (hF.comp (Prod.fst : F × G → F)).add (hG.comp (Prod.snd : F × G → G)) le_rfl
+
+/-- All ordered pairwise differences from two uniformly integrable sets of real-valued
+functions form a uniformly integrable family at exponent `1`. -/
+theorem sub_sets (μ : Measure Ω) {F G : Set (Ω → ℝ)}
+    (hF : UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ)
+    (hG : UniformIntegrable ((↑) : G → Ω → ℝ) 1 μ) :
+    UniformIntegrable (fun fg : F × G ↦ (fg.1 : Ω → ℝ) - (fg.2 : Ω → ℝ)) 1 μ :=
+  (hF.comp (Prod.fst : F × G → F)).sub (hG.comp (Prod.snd : F × G → G)) le_rfl
+
+/-- Taking pointwise absolute values of a uniformly integrable set of real-valued functions
+preserves uniform integrability at exponent `1`, since each function retains its pointwise norm. -/
+theorem abs_set (μ : Measure Ω) {F : Set (Ω → ℝ)}
+    (hF : UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ) :
+    UniformIntegrable (fun f : F ↦ |(f : Ω → ℝ)|) 1 μ := by
+  refine hF.of_ae_norm_le (fun f ↦ ?_) (fun f ↦ ⟨f, ?_⟩)
+  · have habs : |(f : Ω → ℝ)| = (fun x ↦ |(f : Ω → ℝ) x|) :=
+      funext fun x ↦ Pi.abs_apply (f : Ω → ℝ) x
+    rw [habs]
+    simpa only [Real.norm_eq_abs] using (hF.aestronglyMeasurable f).norm
+  · exact Filter.Eventually.of_forall fun x ↦ by simp [Pi.abs_apply, Real.norm_eq_abs]
+
+/-- A set of almost everywhere strongly measurable real-valued functions is uniformly
+integrable at exponent `1` if each member is pointwise dominated in absolute value by some
+member of a uniformly integrable set. -/
+theorem of_abs_dominated_set (μ : Measure Ω) {F G : Set (Ω → ℝ)}
+    (hF : UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ)
+    (hG_meas : ∀ g ∈ G, AEStronglyMeasurable g μ)
+    (hdom : ∀ g ∈ G, ∃ f ∈ F, ∀ x, |g x| ≤ |f x|) :
+    UniformIntegrable ((↑) : G → Ω → ℝ) 1 μ := by
+  refine hF.of_ae_norm_le (fun g ↦ hG_meas g g.2) fun g ↦ ?_
+  obtain ⟨f, hf, hfg⟩ := hdom g g.2
+  exact ⟨⟨f, hf⟩, Filter.Eventually.of_forall fun x ↦ by
+    simpa only [Real.norm_eq_abs] using hfg x⟩
+
+end UniformIntegrable
+
+end FamilyOperations
+
 end MeasureTheory

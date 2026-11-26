@@ -89,7 +89,7 @@ theorem exists_suitable_neighborhood_subset
 
 /-- Every point of a locally path-connected, semilocally simply connected space has a suitable
 open neighborhood. -/
-private theorem exists_suitable_neighborhood
+theorem exists_suitable_neighborhood
     [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B] (x : B) :
     ∃ U : OpenNhdsOf x, U.IsSuitableForUniversalCover := by
   obtain ⟨U, -, hU⟩ := exists_suitable_neighborhood_subset x ⊤
@@ -104,6 +104,18 @@ theorem endpoint_mem_of_mem_basicSet
   rcases hr with ⟨y, c, rfl⟩
   -- The endpoint is exactly the witness `y : U` used in the definition of `U[q]`.
   exact y.2
+
+/-- Extending a path class by a path inside `U` produces a point of the
+associated basic set. -/
+theorem pathClass_mem_basicSet
+    {b0 : B} (q : universalCoverCandidate (B := B) b0)
+    (U : TopologicalSpace.OpenNhdsOf q.1)
+    (u : U) (c : Path ⟨q.1, U.mem⟩ u) :
+    (⟨u.1, q.2.trans ((mk c).map (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B)))⟩ :
+      universalCoverCandidate (B := B) b0) ∈
+        basicSet q U := by
+  -- The defining witnesses are precisely the endpoint `u` and the chosen path `c`.
+  exact ⟨u, c, rfl⟩
 
 /-- Every point belongs to the basic set indexed by itself. -/
 theorem mem_basicSet_self
@@ -121,6 +133,72 @@ theorem mem_basicSet_self
       exact (congrArg
         (fun δ : Path.Homotopic.Quotient b x ↦ (⟨x, δ⟩ : universalCoverCandidate b))
         (Path.Homotopic.Quotient.trans_refl γ)).symm
+
+/-- If inclusion of the open neighborhood induces the trivial based fundamental-group map,
+extending a fixed path class by paths in that neighborhood with the same endpoint gives the
+same point of the path-class space. -/
+theorem pathClass_eq_of_paths
+    {b0 : B} (q : universalCoverCandidate (B := B) b0)
+    (U : OpenNhdsOf q.1)
+    (htriv : FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B))
+      ⟨q.1, U.mem⟩ = 1)
+    (u : U) (c₁ c₂ : Path ⟨q.1, U.mem⟩ u) :
+    (⟨u.1, q.2.trans ((mk c₁).map (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B)))⟩ :
+      universalCoverCandidate (B := B) b0) =
+      ⟨u.1, q.2.trans ((mk c₂).map (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B)))⟩ := by
+  let i : C(U, B) := (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B))
+  have hloop_refl :
+      (((mk (c₁.trans c₂.symm)).map i) : Path.Homotopic.Quotient q.1 q.1) =
+        Path.Homotopic.Quotient.refl q.1 := by
+    let base : U := ⟨q.1, U.mem⟩
+    have hloop_one :
+        (FundamentalGroup.map i base)
+            (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (c₁.trans c₂.symm))) = 1 := by
+      -- Apply the trivial induced fundamental-group map to the explicit loop `c₁ * c₂⁻¹`.
+      exact congrArg
+        (fun g : FundamentalGroup U base →* FundamentalGroup B q.1 ↦
+          g (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (c₁.trans c₂.symm))))
+        htriv
+    rw [FundamentalGroup.mapOfEq_rfl (f := i) base] at hloop_one
+    rw [FundamentalGroup.mapOfEq_apply] at hloop_one
+    rw [show (1 : FundamentalGroup B q.1) =
+        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl q.1)) by rfl] at hloop_one
+    exact hloop_one
+  have hpaths :
+      ((((mk c₁).map i).trans (((mk c₂).map i).symm)) : Path.Homotopic.Quotient q.1 q.1) =
+        Path.Homotopic.Quotient.refl q.1 := by
+    -- Rewrite the loop built from the two endpoint paths into the explicit concatenation
+    -- `c₁.trans c₂.symm`, then use trivial monodromy in `U`.
+    calc
+      ((((mk c₁).map i).trans (((mk c₂).map i).symm)) : Path.Homotopic.Quotient q.1 q.1) =
+          (((mk (c₁.trans c₂.symm)).map i) : Path.Homotopic.Quotient q.1 q.1) := by
+            rw [← mk_map, ← mk_map, ← mk_symm, ← mk_trans, ← mk_map]
+            simp [Path.map_trans, Path.map_symm]
+      _ = Path.Homotopic.Quotient.refl q.1 := hloop_refl
+  have hpaths_eq :
+      (((mk c₁).map i) : Path.Homotopic.Quotient q.1 u.1) =
+        ((mk c₂).map i) := by
+    -- Cancel the right-hand path class by composing the trivial loop with `c₂`.
+    calc
+      (((mk c₁).map i) : Path.Homotopic.Quotient q.1 u.1) =
+          (((mk c₁).map i).trans (Path.Homotopic.Quotient.refl u.1)) := by
+            exact (Path.Homotopic.Quotient.trans_refl ((mk c₁).map i)).symm
+      _ = (((mk c₁).map i).trans ((((mk c₂).map i).symm).trans ((mk c₂).map i))) := by
+            exact congrArg
+              (fun γ : Path.Homotopic.Quotient u.1 u.1 ↦ ((mk c₁).map i).trans γ)
+              (Path.Homotopic.Quotient.symm_trans ((mk c₂).map i)).symm
+      _ =
+          ((((mk c₁).map i).trans (((mk c₂).map i).symm)).trans ((mk c₂).map i)) := by
+            rw [← Path.Homotopic.Quotient.trans_assoc]
+      _ = (Path.Homotopic.Quotient.refl q.1).trans ((mk c₂).map i) := by
+            rw [hpaths]
+      _ = ((mk c₂).map i) := by
+            exact Path.Homotopic.Quotient.refl_trans ((mk c₂).map i)
+  -- Once the endpoint extensions agree, the corresponding sigma points agree as well.
+  exact congrArg
+    (fun γ : Path.Homotopic.Quotient q.1 u.1 ↦
+      (⟨u.1, q.2.trans γ⟩ : universalCoverCandidate (B := B) b0))
+    hpaths_eq
 
 /-- A smaller basic sheet through a point of `U[q]` still lies in
 `U[q]` whenever the smaller neighborhood is contained in `U`. -/
@@ -215,5 +293,110 @@ theorem isTopologicalBasis_basicSets
         exact mem_basicSet_self (b := b) r U
       refine Set.mem_sUnion.mpr ⟨U[r], ?_, hrbasic⟩
       exact ⟨r, U, hU, rfl⟩
+
+/-- The endpoint projection on the path-class space is continuous for
+the topology generated by the standard basic sets. -/
+theorem continuous_projection
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B] (b0 : B) :
+    Continuous (fun q : universalCoverCandidate (B := B) b0 ↦ q.1) := by
+  let hBasis := isTopologicalBasis_basicSets (B := B) b0
+  rw [continuous_def]
+  intro N hN
+  rw [hBasis.isOpen_iff]
+  intro r hr
+  let Nnhd : TopologicalSpace.OpenNhdsOf r.1 := ⟨⟨N, hN⟩, hr⟩
+  rcases exists_suitable_neighborhood_subset (B := B) r.1 Nnhd with
+    ⟨U, hUN, hU⟩
+  refine ⟨basicSet r U, ?_, ?_, ?_⟩
+  · -- Suitable basic sheets are among the chosen basis elements by construction.
+    exact ⟨r, U, hU, rfl⟩
+  · -- The point `r` lies in its own `U`-sheet by the constant-path witness.
+    exact mem_basicSet_self r U
+  · -- Every point of the `U`-sheet projects into `U ⊆ N`.
+    intro s hs
+    exact hUN (endpoint_mem_of_mem_basicSet r U hs)
+
+/-- The path-class model carries the canonical endpoint projection to
+the base space. -/
+def projectionMap
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B] (b0 : B) :
+    C(universalCoverCandidate (B := B) b0, B) :=
+  ⟨fun q ↦ q.1, continuous_projection (B := B) b0⟩
+
+/-- The continuous endpoint projection sends a path class to its endpoint. -/
+@[simp] theorem projectionMap_apply [LocallyPathConnectedSpace B]
+    [SemilocallySimplyConnectedSpace B] (b0 : B) (q : universalCoverCandidate b0) :
+    projectionMap b0 q = q.1 := rfl
+
+/-- Each suitable basic sheet is open in the generated topology on the
+path-class total space. -/
+theorem isOpen_basicSet
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B]
+    {b0 : B} (q : universalCoverCandidate (B := B) b0)
+    (U : TopologicalSpace.OpenNhdsOf q.1) (hU : U.IsSuitableForUniversalCover) :
+    IsOpen (basicSet q U) := by
+  -- The path-class topology was generated from these suitable basic sheets.
+  exact TopologicalSpace.isOpen_generateFrom_of_mem ⟨q, U, hU, rfl⟩
+
+/-- The endpoint projection maps each suitable basic sheet onto its
+indexing neighborhood. -/
+theorem surjOn_basicSet
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B]
+    {b0 : B} (q : universalCoverCandidate (B := B) b0)
+    (U : TopologicalSpace.OpenNhdsOf q.1) (hU : U.IsSuitableForUniversalCover) :
+    (basicSet q U).SurjOn
+      (projectionMap (B := B) b0) (U : Set B) := by
+  intro y hy
+  let yU : U := ⟨y, hy⟩
+  let c : Path ⟨q.1, U.mem⟩ yU :=
+    (hU.1.joinedIn q.1 U.mem y hy).joined_subtype.somePath
+  refine ⟨⟨y, q.2.trans ((mk c).map (⟨Subtype.val, continuous_subtype_val⟩ : C(U, B)))⟩, ?_, rfl⟩
+  -- Path connectedness of `U` supplies the required in-sheet point above `y`.
+  exact pathClass_mem_basicSet q U yU c
+
+/-- The endpoint projection carries a suitable basic sheet exactly onto
+its indexing neighborhood. -/
+theorem image_basicSet
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B]
+    {b0 : B} (q : universalCoverCandidate (B := B) b0)
+    (U : TopologicalSpace.OpenNhdsOf q.1) (hU : U.IsSuitableForUniversalCover) :
+    projectionMap (B := B) b0 ''
+        basicSet q U =
+      (U : Set B) := by
+  ext y
+  constructor
+  · rintro ⟨r, hr, rfl⟩
+    -- Any point of the basic sheet projects into the indexing neighborhood.
+    exact endpoint_mem_of_mem_basicSet q U hr
+  · intro hy
+    -- Surjectivity of the basic sheet projection produces a point over any `y ∈ U`.
+    have hsurjOn :=
+      surjOn_basicSet (B := B) (q := q) U hU
+    rcases hsurjOn hy with
+      ⟨r, hr, hpr⟩
+    exact ⟨r, hr, hpr⟩
+
+/-- The endpoint projection is an open map, since each suitable basic sheet projects
+onto its open indexing neighborhood. -/
+theorem isOpenMap_projectionMap
+    [LocallyPathConnectedSpace B] [SemilocallySimplyConnectedSpace B] (b0 : B) :
+    IsOpenMap (projectionMap (B := B) b0) := by
+  let hBasis := isTopologicalBasis_basicSets (B := B) b0
+  intro s hs
+  rw [hBasis.isOpen_iff] at hs
+  rw [isOpen_iff_mem_nhds]
+  intro y hy
+  rcases hy with ⟨r, hrs, rfl⟩
+  rcases hs r hrs with ⟨t, ht, hrt, hts⟩
+  rcases ht with ⟨q, U, hU, rfl⟩
+  refine mem_nhds_iff.mpr ⟨U, ?_, U.isOpen, ?_⟩
+  · intro z hz
+    have hsurjOn :=
+      surjOn_basicSet (B := B) (q := q) U hU
+    rcases hsurjOn hz with
+      ⟨x, hxBasic, hpx⟩
+    exact ⟨x, hts hxBasic, hpx⟩
+  · -- The chosen basis element containing `r` projects onto an open neighborhood of `p r`.
+    exact endpoint_mem_of_mem_basicSet q U hrt
 
 end UniversalCover

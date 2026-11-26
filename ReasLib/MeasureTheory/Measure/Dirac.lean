@@ -243,4 +243,26 @@ theorem isLocallyFiniteMeasure_sum_smul_dirac_iff
         · exact Icc_mem_nhds (by linarith) (by linarith)
         · exact weightedAtomicMeasure_Icc_ltTop_of_boundedWeightSummable x α hloc)
 
+/-- The sum of Dirac measures with summable nonnegative weights has finite total mass. -/
+theorem isFiniteMeasure_sum_smul_dirac (x : ℕ → ℝ) (α : ℕ → NNReal)
+    (hα : Summable α) :
+    IsFiniteMeasure (Measure.sum (fun n ↦ (α n : ℝ≥0∞) • Measure.dirac (x n))) := by
+  refine ⟨?_⟩
+  -- Compute the total mass on `univ` by summing the weights.
+  have hmass :
+      (Measure.sum (fun n ↦ (α n : ℝ≥0∞) • Measure.dirac (x n))) Set.univ =
+        ∑' n, (α n : ℝ≥0∞) := by
+    rw [Measure.sum_apply _ MeasurableSet.univ]
+    refine tsum_congr fun n ↦ ?_
+    simp [Measure.smul_apply]
+  rw [hmass]
+  exact lt_top_iff_ne_top.mpr (ENNReal.tsum_coe_ne_top_iff_summable.mpr hα)
+
+/-- A weighted sum of Dirac measures is finite when summability of its weights is available
+as a fact. -/
+instance isFiniteMeasure_sum_smul_dirac_of_fact (x : ℕ → ℝ) (α : ℕ → NNReal)
+    [hα : Fact (Summable α)] :
+    IsFiniteMeasure (Measure.sum (fun n ↦ (α n : ℝ≥0∞) • Measure.dirac (x n))) :=
+  isFiniteMeasure_sum_smul_dirac x α hα.out
+
 end MeasureTheory.Measure

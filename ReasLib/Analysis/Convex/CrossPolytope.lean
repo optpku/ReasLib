@@ -1,10 +1,13 @@
 module
 
+public import Mathlib.Algebra.GroupWithZero.Action.Pi
+public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Group.MinMax
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -266,3 +269,83 @@ theorem image_fst_octahedron_extension_eq_octahedron {n : ℕ} (hn : 0 < n) :
     rcases exists_mem_octahedron_extension_of_sum_abs_le_one hn hsum_abs with ⟨z, hz⟩
     rw [Set.mem_image]
     exact ⟨(x, z), hz, rfl⟩
+
+namespace CrossPolytope
+
+open scoped Pointwise
+
+noncomputable section
+
+variable {p : ℕ}
+
+/-- The point in dimension `p` with every coordinate equal to `1 / 2`. -/
+def halfCenter (p : ℕ) : Fin p → ℝ :=
+  fun _ ↦ (1 / 2 : ℝ)
+
+/-- The closed `ℓ¹` ball of radius `p / 2` centered at the point with every coordinate
+equal to `1 / 2`. -/
+def halfCenteredOctahedron (p : ℕ) : Set (Fin p → ℝ) :=
+  {x | ∑ i : Fin p, |x i - halfCenter p i| ≤ (p : ℝ) / 2}
+
+/-- For a nonnegative scalar `a`, a point lies in the `a`-dilate of the unit octahedron
+exactly when the sum of its absolute coordinates is at most `a`. -/
+lemma mem_smul_octahedron_iff_sum_abs_le
+    {a : ℝ} (ha : 0 ≤ a) (r : Fin p → ℝ) :
+    r ∈ a • octahedron p ↔ ∑ i : Fin p, |r i| ≤ a := by
+  by_cases ha_zero : a = 0
+  · have hzero_mem : (0 : Fin p → ℝ) ∈ octahedron p := by
+      -- The origin is the center of the canonical octahedron.
+      rw [mem_octahedron_iff]
+      simp
+    have hocta_nonempty : (octahedron p : Set (Fin p → ℝ)).Nonempty := ⟨0, hzero_mem⟩
+    rw [ha_zero, Set.zero_smul_set hocta_nonempty]
+    change r = 0 ↔ ∑ i : Fin p, |r i| ≤ 0
+    constructor
+    · intro hr_zero
+      -- If the point is forced to be the origin, its `ℓ¹` norm vanishes.
+      simp [hr_zero]
+    · intro hsum_le
+      -- A nonnegative finite sum can be at most `0` only if every summand vanishes.
+      have hsum_eq : ∑ i : Fin p, |r i| = 0 := by
+        refine le_antisymm hsum_le ?_
+        exact Finset.sum_nonneg fun i _ ↦ abs_nonneg (r i)
+      rw [Finset.sum_eq_zero_iff_of_nonneg fun i _ ↦ abs_nonneg (r i)] at hsum_eq
+      ext i
+      have hi_mem : i ∈ Finset.univ := by
+        simp
+      exact abs_eq_zero.mp (hsum_eq i hi_mem)
+  · have ha_pos : 0 < a := by
+      exact lt_of_le_of_ne ha fun hzero => ha_zero hzero.symm
+    -- For a positive scalar, rewrite set membership by pulling the scalar onto the point.
+    rw [Set.mem_smul_set_iff_inv_smul_mem₀ ha_zero, mem_octahedron_iff]
+    have hsum :
+        ∑ i : Fin p, |(a⁻¹ • r) i| = a⁻¹ * ∑ i : Fin p, |r i| := by
+      calc
+        ∑ i : Fin p, |(a⁻¹ • r) i|
+            = ∑ i : Fin p, a⁻¹ * |r i| := by
+                refine Finset.sum_congr rfl ?_
+                intro i hi
+                simp [Pi.smul_apply, abs_mul, abs_of_nonneg (inv_nonneg.mpr ha)]
+        _ = a⁻¹ * ∑ i : Fin p, |r i| := by
+              rw [Finset.mul_sum]
+    rw [hsum]
+    simpa using
+      (inv_mul_le_iff₀ ha_pos :
+        a⁻¹ * ∑ i : Fin p, |r i| ≤ (1 : ℝ) ↔ ∑ i : Fin p, |r i| ≤ a * 1)
+
+/-- Translating the octahedron centered at the all-half point by the negative of its center
+gives the dilation of the unit octahedron by `p / 2`. -/
+theorem halfCenteredOctahedron_translate_eq_smul
+    (p : ℕ) :
+    {r : Fin p → ℝ | halfCenter p + r ∈ halfCenteredOctahedron p} =
+      ((p : ℝ) / 2) • octahedron p := by
+  ext r
+  have hhalf_nonneg : 0 ≤ ((p : ℝ) / 2) := by
+    positivity
+  -- Translating by the center removes the offset and leaves the `ℓ¹` ball of radius `p / 2`.
+  rw [mem_smul_octahedron_iff_sum_abs_le (p := p) (a := (p : ℝ) / 2) hhalf_nonneg r]
+  simp [halfCenteredOctahedron, halfCenter]
+
+end
+
+end CrossPolytope

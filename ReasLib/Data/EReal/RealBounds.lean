@@ -10,6 +10,14 @@ public section
 
 namespace EReal
 
+/-- Multiplying on the right by a positive finite extended real preserves strict inequalities. -/
+lemma mul_lt_mul_right_of_pos_of_ne_top {a b c : EReal}
+    (hc0 : 0 < c) (hc_top : c ≠ ⊤) (hab : a < b) : a * c < b * c := by
+  have cancel (x : EReal) : x * c / c = x :=
+    (EReal.div_eq_iff (ne_bot_of_gt hc0) hc_top (ne_of_gt hc0)).2 rfl
+  apply (EReal.strictMono_div_right_of_pos hc0 hc_top).lt_iff_lt.mp
+  simpa only [cancel] using hab
+
 /-- Coercing a greatest real element into `EReal` preserves greatestness
 for the coerced image set. -/
 lemma isGreatest_image_coe

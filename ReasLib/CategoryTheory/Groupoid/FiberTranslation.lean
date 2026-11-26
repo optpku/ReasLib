@@ -4,6 +4,7 @@ public import ReasLib.CategoryTheory.Groupoid.Covering
 public import ReasLib.CategoryTheory.Functor.GroupoidAction
 public import ReasLib.Algebra.GroupAction.Transitivity
 public import ReasLib.Algebra.Group.Action.QuotientStabilizer
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.SetTheory.Cardinal.Defs
 import Mathlib.GroupTheory.QuotientGroup.Basic
@@ -13,7 +14,7 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 universe u₁ u₂ v₁ v₂
 
 open CategoryTheory
-open scoped Cardinal
+open scoped Cardinal Pointwise
 
 namespace CategoryTheory.Functor.IsCovering
 
@@ -370,6 +371,101 @@ theorem fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range
     -- The inverse loop `δ⁻¹` upstairs lifts the base loop and returns to the basepoint.
     simpa [x₀] using
       (fiberTranslationMap_map_eq_of_hom (hp := hp) (x := e) (y := e) δ⁻¹)
+
+/-- The stabilizer of a point `e` under fiber translation is the image of the vertex group
+at `e.1`, transported along `e.2` to the vertex group at the base object. -/
+theorem fiberTranslation_stabilizer_eq_mapVertexGroup_range
+    (hp : Functor.IsCovering p) {b : B} (e : p.Fiber b) :
+    @MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e =
+      e.2 ▸ (Functor.mapVertexGroup p e.1).range := by
+  rcases e with ⟨e, rfl⟩
+  exact fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range hp e
+
+/-- If the fiber-translation action over `p.obj e` is pretransitive, a covering functor
+`p` is universal at `e` if and only if that action is free. -/
+theorem isUniversalCovering_iff_fiberTranslation_free
+    (hp : Functor.IsCovering p) (e : E)
+    (hpre : fiberTranslationMulAction.IsPretransitive hp (p.obj e)) :
+    Functor.IsUniversalCovering p e ↔ fiberTranslationMulAction.IsFree hp (p.obj e) := by
+  -- With the covering hypothesis fixed, universality means triviality of the vertex-group image.
+  have hrange : Functor.IsUniversalCovering p e ↔ (Functor.mapVertexGroup p e).range = ⊥ :=
+    ⟨Functor.IsUniversalCovering.mapVertexGroup_range_eq_bot, fun h ↦ ⟨hp, h⟩⟩
+  -- Pretransitivity reduces freeness to triviality of the stabilizer at the distinguished point.
+  have hfree := @MulAction.isCancelSMul_iff_stabilizer_eq_bot_of_isPretransitive
+    (p.obj e ⟶ p.obj e) (p.Fiber (p.obj e)) _
+    (fiberTranslationMulAction hp (p.obj e)) hpre ⟨e, rfl⟩
+  rw [fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range hp e] at hfree
+  exact hrange.trans hfree.symm
+
+/-- A covering functor `p` is regular at `e` if and only if the stabilizer of `⟨e, rfl⟩`
+under the fiber translation action over `p.obj e` is normal in the vertex group. -/
+theorem isRegularCovering_iff_fiberTranslation_stabilizer_normal
+    (hp : Functor.IsCovering p) (e : E) :
+    Functor.IsRegularCovering p e ↔
+      (@MulAction.stabilizer (p.obj e ⟶ p.obj e) (p.Fiber (p.obj e)) _
+        (fiberTranslationMulAction hp (p.obj e)) ⟨e, rfl⟩).Normal := by
+  rw [fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range hp e]
+  exact ⟨Functor.IsRegularCovering.normal_mapVertexGroup_range, fun h ↦ ⟨hp, h⟩⟩
+
+/-- If the total groupoid is connected, a covering functor `p` is universal at `e` if and only
+if the fiber translation action over `p.obj e` is free and transitive. -/
+theorem isUniversalCovering_iff_fiberTranslation_free_and_transitive [IsConnected E]
+    (hp : Functor.IsCovering p) (e : E) :
+    Functor.IsUniversalCovering p e ↔
+      fiberTranslationMulAction.IsFree hp (p.obj e) ∧
+        fiberTranslationMulAction.IsTransitive hp (p.obj e) := by
+  -- Connectedness supplies pretransitivity for the freeness criterion.
+  have hfree :
+      Functor.IsUniversalCovering p e ↔ fiberTranslationMulAction.IsFree hp (p.obj e) :=
+    isUniversalCovering_iff_fiberTranslation_free hp e
+      (fiberTranslationMulAction_isPretransitive hp (p.obj e))
+  rw [hfree]
+  exact ⟨fun h ↦ ⟨h, fiberTranslationMulAction_isTransitive hp (p.obj e)⟩, And.left⟩
+
+/-- For a covering functor `p` with connected total groupoid, regularity at `e` is equivalent
+to normality of the basepoint stabilizer, and universality at `e` is equivalent to freeness
+and transitivity of the same fiber translation action over `p.obj e`. -/
+theorem regular_and_universal_covering_characterizations
+    (hp : Functor.IsCovering p) (e : E) [IsConnected E] :
+    (Functor.IsRegularCovering p e ↔
+        (@MulAction.stabilizer (p.obj e ⟶ p.obj e) (p.Fiber (p.obj e)) _
+          (fiberTranslationMulAction hp (p.obj e)) ⟨e, rfl⟩).Normal) ∧
+      (Functor.IsUniversalCovering p e ↔
+        fiberTranslationMulAction.IsFree hp (p.obj e) ∧
+          fiberTranslationMulAction.IsTransitive hp (p.obj e)) :=
+  ⟨isRegularCovering_iff_fiberTranslation_stabilizer_normal hp e,
+    isUniversalCovering_iff_fiberTranslation_free_and_transitive hp e⟩
+
+/-- The image under a covering functor of the vertex group at `e.1`, transported along `e.2`,
+is the stabilizer of the fiber point `e` under the fiber translation action. -/
+theorem mapVertexGroup_range_eq_fiberTranslation_stabilizer
+    (hp : Functor.IsCovering p) {b : B} (e : p.Fiber b) :
+    e.2 ▸ (Functor.mapVertexGroup p e.1).range =
+      @MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e := by
+  rcases e with ⟨e, rfl⟩
+  exact (fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range hp e).symm
+
+/-- For a covering functor `p` and a point `e` in the fiber over `b`, the conjugate by a loop `g`
+of the transported vertex-group image at `e` is the transported image at a point of the same
+fiber. Applying `g` in the fiber translation action translates `e` along the inverse of `g`. -/
+theorem exists_fiberPoint_mapVertexGroup_range_eq_conjugate (hp : Functor.IsCovering p) {b : B}
+    (e : p.Fiber b) (g : b ⟶ b) :
+    ∃ e' : p.Fiber b,
+      e'.2 ▸ (Functor.mapVertexGroup p e'.1).range =
+        MulAut.conj g • (e.2 ▸ (Functor.mapVertexGroup p e.1).range) := by
+  let e' := (fiberTranslationMulAction hp b).smul g e
+  refine ⟨e', ?_⟩
+  calc
+    e'.2 ▸ (Functor.mapVertexGroup p e'.1).range =
+        @MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e' :=
+      mapVertexGroup_range_eq_fiberTranslation_stabilizer hp e'
+    _ = (@MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e).map
+          (MulAut.conj g).toMonoidHom :=
+      @MulAction.stabilizer_smul_eq_stabilizer_map_conj (b ⟶ b) (p.Fiber b) _
+        (fiberTranslationMulAction hp b) g e
+    _ = MulAut.conj g • (e.2 ▸ (Functor.mapVertexGroup p e.1).range) := by
+      rw [mapVertexGroup_range_eq_fiberTranslation_stabilizer hp e, Subgroup.pointwise_smul_def]
+      rfl
 
 /-- Fiber translation along the equality morphism of `h` transports any point of the
 source fiber along `h`. -/

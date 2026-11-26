@@ -18,7 +18,7 @@ noncomputable section
 
 variable {m n : ℕ}
 
-universe u v
+universe u v w
 
 namespace Matrix
 
@@ -158,22 +158,58 @@ public theorem frobenius_norm_eq_sqrt_sum_sq
   simp only [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow, Real.rpow_two,
     Real.norm_eq_abs, sq_abs]
 
+/-- The Frobenius loss between two real matrices is half the squared Frobenius norm
+of their difference. -/
+@[expose] public def frobeniusLoss
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) : ℝ :=
+  (1 / 2 : ℝ) * ‖A - B‖ ^ 2
+
+/-- The Frobenius loss from a real matrix to a product is half the squared Frobenius
+norm of the factorization residual. -/
+public theorem frobeniusLoss_mul
+    {m : Type u} {n : Type v} {r : Type w} [Fintype m] [Fintype n] [Fintype r]
+    (A : Matrix m n ℝ) (X : Matrix m r ℝ) (Y : Matrix r n ℝ) :
+    frobeniusLoss A (X * Y) = (1 / 2 : ℝ) * ‖A - X * Y‖ ^ 2 := by
+  rfl
+
+/-- The Frobenius loss is half the sum of squared entrywise differences. -/
+public lemma frobeniusLoss_eq_sum
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
+    frobeniusLoss A B = (1 / 2 : ℝ) * (∑ i, ∑ j, (A i j - B i j) ^ 2) := by
+  -- The norm of the residual is the square root of its entrywise sum of squares.
+  have normSq : ‖A - B‖ ^ 2 = ∑ i, ∑ j, (A i j - B i j) ^ 2 := by
+    rw [frobenius_norm_eq_sqrt_sum_sq (A - B)]
+    simp only [Matrix.sub_apply]
+    -- Each entry square is nonnegative, so squaring cancels the root.
+    exact Real.sq_sqrt
+      (Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg (A i j - B i j))
+  rw [frobeniusLoss, normSq]
+
+/-- The Frobenius loss is nonnegative. -/
+public lemma frobeniusLoss_nonneg
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
+    0 ≤ frobeniusLoss A B := by
+  -- Both the scalar factor and the squared residual norm are nonnegative.
+  have halfNonneg : 0 ≤ (1 / 2 : ℝ) := by norm_num
+  exact mul_nonneg halfNonneg (sq_nonneg ‖A - B‖)
+
+/-- The Frobenius loss vanishes exactly when the matrices are equal. -/
+public lemma frobeniusLoss_eq_zero_iff
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
+    frobeniusLoss A B = 0 ↔ A = B := by
+  -- The scalar factor cannot vanish, so a zero loss forces a zero residual norm.
+  have halfNeZero : (1 / 2 : ℝ) ≠ 0 := by norm_num
+  simp only [frobeniusLoss, pow_two, mul_eq_zero, halfNeZero, false_or, or_self,
+    norm_eq_zero, sub_eq_zero]
+
 /-- Squaring the Frobenius norm of a finite real matrix gives the sum of the
 squares of all its entries. -/
 public theorem frobenius_norm_sq_eq_sum_sq
-    (A : Matrix (Fin m) (Fin n) ℝ) :
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A : Matrix m n ℝ) :
     ‖A‖ ^ (2 : ℕ) = ∑ i, ∑ j, A i j ^ (2 : ℕ) := by
-  have hnorm :
-      ‖A‖ = Real.sqrt (∑ i, ∑ j, ‖A i j‖ ^ (2 : ℕ)) := by
-    simpa [Real.sqrt_eq_rpow] using (Matrix.frobenius_norm_def A)
-  calc
-    ‖A‖ ^ (2 : ℕ) = Real.sqrt (∑ i, ∑ j, ‖A i j‖ ^ (2 : ℕ)) ^ (2 : ℕ) := by
-      rw [hnorm]
-    _ = ∑ i, ∑ j, ‖A i j‖ ^ (2 : ℕ) := by
-      apply Real.sq_sqrt
-      exact Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg _
-    _ = ∑ i, ∑ j, A i j ^ (2 : ℕ) := by
-      simp_rw [Real.norm_eq_abs, sq_abs]
+  rw [frobenius_norm_eq_sqrt_sum_sq]
+  exact Real.sq_sqrt
+    (Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg (A i j))
 
 /-- The Frobenius inner product on real matrices is the trace pairing `Tr(Bᵀ A)`. -/
 public theorem inner_eq_trace_transpose_mul (A B : Matrix (Fin m) (Fin n) ℝ) :
@@ -205,8 +241,6 @@ squared norms of its entries. -/
 public theorem frobenius_norm_eq_sqrt_sum_mul_norm (A : Matrix (Fin m) (Fin n) ℝ) :
     ‖A‖ = Real.sqrt (∑ i, ∑ j, ‖A i j‖ * ‖A i j‖) := by
   simp only [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow, Real.rpow_two, pow_two]
-
-universe w
 
 /-- Left multiplication by a bundled unitary matrix preserves the Frobenius norm
 of a finite rectangular matrix over an `RCLike` field. -/
@@ -394,5 +428,93 @@ public theorem eq_diag_of_frobenius_norm_sub_diagonal_le
   have hentry : X i i = d i := by
     rwa [sub_eq_zero] at hentry_zero
   simpa using hentry.symm
+
+section
+
+variable {rows : Type u} {rank : Type*} {cols : Type v}
+  [Fintype rows] [Fintype rank] [Fintype cols]
+
+/-- The trace pairing sums the products of corresponding entries. -/
+public theorem trace_mul_transpose_eq_sum (R D : Matrix rows cols ℝ) :
+    trace (R * D.transpose) = ∑ i, ∑ j, R i j * D i j := by
+  -- Expand the trace on the diagonal of the rectangular product.
+  rw [trace]
+  simp only [diag_apply]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [Matrix.mul_apply]
+  rfl
+
+/-- The trace of a row Gram matrix is the squared Frobenius norm. -/
+public theorem frobenius_norm_sq_eq_trace_mul_transpose (M : Matrix rows cols ℝ) :
+    ‖M‖ ^ 2 = trace (M * M.transpose) := by
+  -- Pairing a matrix with itself sums the squares of its entries.
+  rw [frobenius_norm_sq_eq_sum_sq M, trace_mul_transpose_eq_sum M M]
+  simp only [pow_two]
+
+/-- The squared Frobenius norm of a finite real matrix is the trace of its column Gram matrix. -/
+public theorem frobenius_norm_sq_eq_trace_transpose_mul (M : Matrix rows cols ℝ) :
+    ‖M‖ ^ 2 = trace (M.transpose * M) := by
+  -- Cycle the rectangular factors to pass from the row trace to the column trace.
+  exact (frobenius_norm_sq_eq_trace_mul_transpose M).trans (trace_mul_comm M M.transpose)
+
+/-- The Gram norm bounds the squared factor norm up to a dimension factor. -/
+public theorem frobenius_norm_sq_le_card_succ_mul_gram (M : Matrix rows cols ℝ) :
+    ‖M‖ ^ 2 ≤ ((Fintype.card rows : ℝ) + 1) * ‖M * M.transpose‖ := by
+  -- Bound each diagonal entry by the Gram norm, then enlarge the dimension factor.
+  calc
+    ‖M‖ ^ 2 = ∑ i, (M * M.transpose) i i := frobenius_norm_sq_eq_trace_mul_transpose M
+    _ ≤ ∑ _ : rows, ‖M * M.transpose‖ := by
+      refine Finset.sum_le_sum fun i _ ↦ (le_abs_self _).trans ?_
+      let gram := frobeniusToLp (M * M.transpose)
+      exact (PiLp.norm_apply_le (gram i) i).trans (PiLp.norm_apply_le gram i)
+    _ = (Fintype.card rows : ℝ) * ‖M * M.transpose‖ := by
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    _ ≤ ((Fintype.card rows : ℝ) + 1) * ‖M * M.transpose‖ :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)
+
+/-- The Gram norm is bounded above by the squared factor norm. -/
+public theorem frobenius_norm_gram_le_sq (M : Matrix rows cols ℝ) :
+    ‖M * M.transpose‖ ≤ ‖M‖ ^ 2 := by
+  -- Apply Frobenius submultiplicativity and transpose invariance.
+  simpa only [frobenius_norm_transpose, pow_two] using frobenius_norm_mul M M.transpose
+
+/-- The two Gram matrices of a rectangular matrix have equal
+Frobenius norms. -/
+public theorem frobenius_norm_mul_transpose_eq_transpose_mul (M : Matrix rows cols ℝ) :
+    ‖M * M.transpose‖ = ‖M.transpose * M‖ := by
+  -- Both Gram matrices are symmetric, so cycle one factor in the trace of their squares.
+  refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
+  rw [frobenius_norm_sq_eq_trace_mul_transpose, frobenius_norm_sq_eq_trace_mul_transpose]
+  simp only [transpose_mul, transpose_transpose]
+  calc
+    trace ((M * M.transpose) * (M * M.transpose)) =
+        trace (M * (M.transpose * (M * M.transpose))) := by rw [Matrix.mul_assoc]
+    _ = trace ((M.transpose * (M * M.transpose)) * M) := trace_mul_comm _ _
+    _ = trace ((M.transpose * M) * (M.transpose * M)) := by simp only [Matrix.mul_assoc]
+
+/-- Cauchy–Schwarz for the Frobenius trace pairing. -/
+private lemma trace_mul_transpose_le (R D : Matrix rows cols ℝ) :
+    trace (R * D.transpose) ≤ ‖R‖ * ‖D‖ := by
+  -- Apply finite Cauchy–Schwarz on the row-column pairs.
+  have h := Real.sum_mul_le_sqrt_mul_sqrt (Finset.univ : Finset (rows × cols))
+    (fun ij ↦ R ij.1 ij.2) (fun ij ↦ D ij.1 ij.2)
+  simpa only [Fintype.sum_prod_type, ← frobenius_norm_sq_eq_sum_sq, Real.sqrt_sq (norm_nonneg _),
+    trace_mul_transpose_eq_sum] using h
+
+/-- The Gram modulus bounds the quadratic remainder of a right product. -/
+public theorem frobenius_norm_sq_mul_le_gram (D : Matrix rows rank ℝ) (Y : Matrix rank cols ℝ) :
+    ‖D * Y‖ ^ 2 ≤ ‖Y * Y.transpose‖ * ‖D‖ ^ 2 := by
+  -- Move one multiplier across the self-pairing and apply the Frobenius product bound.
+  calc
+    ‖D * Y‖ ^ 2 = trace ((D * (Y * Y.transpose)) * D.transpose) := by
+      rw [frobenius_norm_sq_eq_trace_mul_transpose, transpose_mul,
+          ← Matrix.mul_assoc (D * Y) Y.transpose D.transpose,
+          Matrix.mul_assoc D Y Y.transpose]
+    _ ≤ ‖D * (Y * Y.transpose)‖ * ‖D‖ := trace_mul_transpose_le _ _
+    _ ≤ (‖D‖ * ‖Y * Y.transpose‖) * ‖D‖ :=
+      mul_le_mul_of_nonneg_right (frobenius_norm_mul _ _) (norm_nonneg _)
+    _ = ‖Y * Y.transpose‖ * ‖D‖ ^ 2 := by ring
+
+end
 
 end Matrix

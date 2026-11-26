@@ -185,6 +185,23 @@ theorem next_candidate_orthogonal (o : Orientation ℝ E (Fin 2))
   rw [hDirectionInner, ← parallelCoefficient_apply, ← tangentCoefficient_apply, scale_apply]
   ring
 
+/-- A nondegenerate recurrence step preserves the adjacent-pair inner-product relation. -/
+theorem preStep_next (o : Orientation ℝ E (Fin 2))
+    (gPrev g : E) (δPrev δ : ℝ) (hPrev : gPrev ≠ 0) (hg : g ≠ 0)
+    (hDistinct : g ≠ gPrev)
+    (hPre : inner ℝ (g - gPrev) g = inner ℝ g (perturbation o gPrev δPrev))
+    (hScale : scale o gPrev g δ ≠ 0) :
+    inner ℝ (next o gPrev g δ - g) (next o gPrev g δ) =
+      inner ℝ (next o gPrev g δ) (perturbation o g δ) := by
+  -- Orthogonality of the recurrence candidate is rearranged into the next pre-step law.
+  have hOrthogonal := next_candidate_orthogonal o gPrev g δPrev δ
+    (perturbation o (next o gPrev g δ) 0) hPrev hg hDistinct hPre hScale
+    (inner_perturbation o (next o gPrev g δ) 0)
+  rw [perturbation_apply, zero_smul, add_zero, candidate_apply,
+    inner_sub_right, inner_add_right] at hOrthogonal
+  rw [inner_sub_left, real_inner_comm (next o gPrev g δ) g]
+  linarith
+
 /-- The next gradient lies in the span of the difference of the adjacent gradients. -/
 theorem next_mem_span (o : Orientation ℝ E (Fin 2))
     (gPrev g : E) (δPrev δ : ℝ) (hPrev : gPrev ≠ 0) (hg : g ≠ 0)

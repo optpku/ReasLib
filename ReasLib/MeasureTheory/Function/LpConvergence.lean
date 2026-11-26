@@ -13,6 +13,62 @@ namespace MeasureTheory
 
 universe u v
 
+@[expose] public section
+
+variable {Ω : Type u} [MeasurableSpace Ω]
+variable {E : Type v} [NormedAddCommGroup E]
+
+/-- For `1 ≤ p`, a sequence `fₙ : Ω → E` converges to `f` in `L^p(μ)` when each
+`fₙ` and `f` belongs to `ℒ^p(μ)` and the associated classes in the canonical space
+`MeasureTheory.Lp E p μ` converge. -/
+abbrev TendstoInLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (μ : Measure Ω) (fSeq : ℕ → Ω → E)
+    (f : Ω → E) : Prop :=
+  ∃ h_memLpSeq : ∀ n, MemLp (fSeq n) p μ,
+    ∃ h_memLp : MemLp f p μ,
+      Tendsto (fun n ↦ (h_memLpSeq n).toLp (fSeq n)) atTop (𝓝 (h_memLp.toLp f))
+
+variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure Ω} {fSeq : ℕ → Ω → E} {f : Ω → E}
+
+/-- Every term of a sequence converging in `L^p(μ)` belongs to `ℒ^p(μ)`. -/
+theorem TendstoInLp.memLpSeq (h : TendstoInLp p μ fSeq f) :
+    ∀ n, MemLp (fSeq n) p μ := by
+  rcases h with ⟨h_memLpSeq, -, -⟩
+  exact h_memLpSeq
+
+/-- The limit of a sequence converging in `L^p(μ)` belongs to `ℒ^p(μ)`. -/
+theorem TendstoInLp.memLp (h : TendstoInLp p μ fSeq f) :
+    MemLp f p μ := by
+  rcases h with ⟨-, h_memLp, -⟩
+  exact h_memLp
+
+/-- If a sequence of functions converges in `L^p(μ)`, its associated classes in `Lp E p μ`
+converge to the class of the limit function. -/
+theorem TendstoInLp.tendsto_toLp (h : TendstoInLp p μ fSeq f) :
+    Tendsto (fun n ↦ (h.memLpSeq n).toLp (fSeq n)) atTop (𝓝 (h.memLp.toLp f)) := by
+  rcases h with ⟨h_memLpSeq, h_memLp, h_tendsto⟩
+  simpa using h_tendsto
+
+/-- If a sequence of functions converges in `L^p(μ)` to `f`, the `eLpNorm` of its pointwise
+difference from `f` tends to zero. -/
+theorem TendstoInLp.tendsto_eLpNorm (h : TendstoInLp p μ fSeq f) :
+    Tendsto (fun n ↦ eLpNorm (fSeq n - f) p μ) atTop (𝓝 0) := by
+  exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' fSeq h.memLpSeq f h.memLp).1 h.tendsto_toLp
+
+/-- A sequence converges in `L^p(μ)` to `f` if and only if every term and `f` belong to
+`ℒ^p(μ)` and the `eLpNorm` of the pointwise difference from `f` tends to zero. -/
+theorem tendstoInLp_iff_tendsto_eLpNorm :
+    TendstoInLp p μ fSeq f ↔
+      (∀ n, MemLp (fSeq n) p μ) ∧
+        MemLp f p μ ∧
+        Tendsto (fun n ↦ eLpNorm (fSeq n - f) p μ) atTop (𝓝 0) := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · exact ⟨h.memLpSeq, h.memLp, h.tendsto_eLpNorm⟩
+  · rcases h with ⟨h_memLpSeq, h_memLp, h_tendsto⟩
+    refine ⟨h_memLpSeq, h_memLp, ?_⟩
+    exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' fSeq h_memLpSeq f h_memLp).2 h_tendsto
+
+end
+
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {E : Type v} [NormedAddCommGroup E]
 variable (μ : Measure Ω) (fSeq : ℕ → Ω → E) (f : Ω → E)

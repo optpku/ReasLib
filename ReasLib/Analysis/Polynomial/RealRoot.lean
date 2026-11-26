@@ -5,6 +5,10 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.NormNum
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Topology.Instances.Sign
+import ReasLib.Topology.Order.Connected
 
 @[expose] public section
 
@@ -94,5 +98,69 @@ theorem exists_eval_eq_zero_of_odd_natDegree {p : Polynomial ℝ} (hodd : Odd p.
       obtain ⟨c, _, hc⟩ :=
         intermediate_value_Ioo hab.le hcont_on ⟨hneg_eval, hpos_eval⟩
       exact ⟨c, hc⟩
+
+open SignType (sign)
+
+/-- A polynomial without derivative roots in
+an open interval is strictly monotone or strictly antitone on its closure. -/
+private lemma strictMonoOrAntiOnOfDerivativeNonzero {p : ℝ[X]} {a b : ℝ}
+    (hab : a < b) (h : ∀ x ∈ Set.Ioo a b, p.derivative.eval x ≠ 0) :
+    StrictMonoOn p.eval (Set.Icc a b) ∨ StrictAntiOn p.eval (Set.Icc a b) := by
+  -- The derivative has the same sign as its value at any one interior point.
+  obtain ⟨sample, hs⟩ := Set.nonempty_Ioo.mpr hab
+  have hsign x (hx : x ∈ Set.Ioo a b) :=
+    isPreconnected_Ioo.sign_eq_of_continuousOn p.derivative.continuousOn h hx hs
+  rcases (h sample hs).lt_or_gt with hneg | hpos
+  · refine Or.inr (strictAntiOn_of_deriv_neg (convex_Icc _ _) p.continuousOn ?_)
+    rw [interior_Icc]
+    intro x hx
+    rw [p.deriv, ← sign_eq_neg_one_iff, hsign x hx]
+    exact sign_eq_neg_one_iff.mpr hneg
+  · refine Or.inl (strictMonoOn_of_deriv_pos (convex_Icc _ _) p.continuousOn ?_)
+    rw [interior_Icc]
+    intro x hx
+    rw [p.deriv, ← sign_eq_one_iff, hsign x hx]
+    exact sign_eq_one_iff.mpr hpos
+
+/-- In a bounded derivative-root-free gap,
+the polynomial has a unique root exactly when the endpoint values have opposite signs. -/
+lemma existsUnique_isRoot_Ioo_iff {p : ℝ[X]} {a b : ℝ}
+    (hab : a < b) (h : ∀ x ∈ Set.Ioo a b, p.derivative.eval x ≠ 0) :
+    (∃! x, x ∈ Set.Ioo a b ∧ p.IsRoot x) ↔ p.eval a * p.eval b < 0 := by
+  have ha : a ∈ Set.Icc a b := ⟨le_rfl, hab.le⟩
+  have hb : b ∈ Set.Icc a b := ⟨hab.le, le_rfl⟩
+  obtain hp | hp := strictMonoOrAntiOnOfDerivativeNonzero hab h
+  · constructor
+    · rintro ⟨x, ⟨hx, hzero⟩, _⟩
+      -- Strict increase puts zero strictly between the endpoint values.
+      have hleft := hp ha (Set.Ioo_subset_Icc_self hx) hx.1
+      have hright := hp (Set.Ioo_subset_Icc_self hx) hb hx.2
+      rw [IsRoot.def] at hzero
+      exact mul_neg_of_neg_of_pos (hzero ▸ hleft) (hzero ▸ hright)
+    · intro hprod
+      have hends := hp ha hb hab
+      have hzero : 0 ∈ Set.Ioo (p.eval a) (p.eval b) := by
+        rcases mul_neg_iff.mp hprod with hsign | hsign
+        · exact (not_lt_of_gt (hsign.2.trans hsign.1) hends).elim
+        · exact hsign
+      obtain ⟨x, hx, hroot⟩ := intermediate_value_Ioo hab.le p.continuousOn hzero
+      exact ⟨x, ⟨hx, hroot⟩, fun y hy ↦
+        hp.injOn (Set.Ioo_subset_Icc_self hy.1) (Set.Ioo_subset_Icc_self hx) (hy.2.trans hroot.symm)⟩
+  · constructor
+    · rintro ⟨x, ⟨hx, hzero⟩, _⟩
+      -- Strict decrease gives the reverse order of endpoint signs.
+      have hleft := hp ha (Set.Ioo_subset_Icc_self hx) hx.1
+      have hright := hp (Set.Ioo_subset_Icc_self hx) hb hx.2
+      rw [IsRoot.def] at hzero
+      exact mul_neg_of_pos_of_neg (hzero ▸ hleft) (hzero ▸ hright)
+    · intro hprod
+      have hends := hp ha hb hab
+      have hzero : 0 ∈ Set.Ioo (p.eval b) (p.eval a) := by
+        rcases mul_neg_iff.mp hprod with hsign | hsign
+        · exact ⟨hsign.2, hsign.1⟩
+        · exact (not_lt_of_gt (hsign.1.trans hsign.2) hends).elim
+      obtain ⟨x, hx, hroot⟩ := intermediate_value_Ioo' hab.le p.continuousOn hzero
+      exact ⟨x, ⟨hx, hroot⟩, fun y hy ↦
+        hp.injOn (Set.Ioo_subset_Icc_self hy.1) (Set.Ioo_subset_Icc_self hx) (hy.2.trans hroot.symm)⟩
 
 end Polynomial

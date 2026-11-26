@@ -181,4 +181,17 @@ macro_rules
 
 end CoeReal
 
+/-- For a proper lower semicontinuous convex penalty `g` and positive parameter `L`,
+the proximal set of the scaled penalty at the forward-gradient point of `f` is the
+singleton containing the real-domain proximal-gradient update. -/
+lemma prox_gradient_operator_real_eq_singleton_forward
+    (f : E → ℝ) (g : E → EReal) (L : PosReal)
+    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+    [Fact (is_convex_function g)] (x : E) :
+    prox[((((1 / L : PosReal) : EReal) • g))] (x - (1 / (L : ℝ)) • ∇ f x) =
+      {T[L; f, g] x} := by
+  simpa [proximal_gradient_step] using!
+    (prox_grad_operator_eq_singleton f.toEReal g L
+      (interior_effective_domain_point_of_real f x))
+
 end

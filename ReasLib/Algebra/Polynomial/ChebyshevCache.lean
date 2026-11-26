@@ -4,9 +4,11 @@ public import ReasLib.Algebra.Polynomial.IntCoefficients
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.List.GetD
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 @[expose] public section
 
@@ -42,6 +44,42 @@ theorem chebyshevCache_length {T : ℕ → List ℤ} {N : ℕ}
     rw [hT.2.2 ⟨m, by omega⟩, Polynomial.Int.length_add, List.length_cons,
       Polynomial.Int.length_scale, Polynomial.Int.length_scale, ih1 (by omega), ih0 (by omega)]
     omega
+
+/-- In a first-kind Chebyshev cache valid through `N`, the zero-default coefficient
+at index `j` of row `m ≤ N` vanishes whenever `m` and `j` have different parity.
+This follows from the cache recurrence. -/
+theorem chebyshevCache_getD_eq_zero_of_parity_ne {T : ℕ → List ℤ} {N : ℕ}
+    (hT : ChebyshevCacheValid T N) {m : ℕ} (hm : m ≤ N)
+    (j : ℕ) (hpar : m % 2 ≠ j % 2) : (T m).getD j 0 = 0 := by
+  induction m using Nat.twoStepInduction generalizing j with
+  | zero =>
+    rw [hT.1]
+    cases j with
+    | zero => simp at hpar
+    | succ j => simp
+  | one =>
+    rw [hT.2.1]
+    cases j with
+    | zero => rfl
+    | succ j =>
+      cases j with
+      | zero => simp at hpar
+      | succ j => simp
+  | more m ih0 ih1 =>
+    rw [hT.2.2 ⟨m, by omega⟩, Polynomial.Int.coefficient_add]
+    cases j with
+    | zero =>
+      rw [List.getD_cons_zero, Polynomial.Int.coefficient_scale]
+      have h0 : (T m).getD 0 0 = 0 := by apply ih0 <;> omega
+      rw [h0]
+      ring
+    | succ j =>
+      rw [List.getD_cons_succ,
+        Polynomial.Int.coefficient_scale, Polynomial.Int.coefficient_scale]
+      have h0 : (T m).getD (j + 1) 0 = 0 := by apply ih0 <;> omega
+      have h1 : (T (m + 1)).getD j 0 = 0 := by apply ih1 <;> omega
+      rw [h0, h1]
+      ring
 
 /-- At every index `m ≤ N`, rational Horner evaluation of the valid cache row `T m`
 at a real number agrees with evaluation of the first-kind Chebyshev polynomial. -/
@@ -100,6 +138,35 @@ using zero for entries beyond the end of a row. -/
 def directChebCoefficient (T : ℕ → List ℤ) (n : ℕ)
     (c : Fin (n + 1) → ℤ) (j : ℕ) : ℤ :=
   ∑ k : Fin (n + 1), c k * (T k).getD j 0
+
+/-- Compute coefficient `j` as a weighted sum over rows `k ≤ n`. Include only
+rows with `j ≤ k` and the same parity as `j`, using zero for every excluded term
+and for entries beyond the end of a row. -/
+def sparseChebCoefficient (T : ℕ → List ℤ) (n : ℕ)
+    (c : Fin (n + 1) → ℤ) (j : ℕ) : ℤ :=
+  ∑ k : Fin (n + 1), if j ≤ (k : ℕ) ∧ (k : ℕ) % 2 = j % 2 then
+    c k * (T k).getD j 0 else 0
+
+/-- For a first-kind Chebyshev cache valid through `N` and `n ≤ N`, the sparse
+and direct weighted coefficients agree at every index `j`. The degree and parity
+guards skip only zero coefficients. -/
+theorem sparseChebCoefficient_eq (T : ℕ → List ℤ) (N : ℕ)
+    (hT : ChebyshevCacheValid T N) (n : ℕ) (hn : n ≤ N)
+    (c : Fin (n + 1) → ℤ) (j : ℕ) :
+    sparseChebCoefficient T n c j = directChebCoefficient T n c j := by
+  unfold sparseChebCoefficient directChebCoefficient
+  apply Finset.sum_congr rfl
+  intro k _
+  have hk : (k : ℕ) ≤ N := (Nat.lt_succ_iff.mp k.isLt).trans hn
+  split_ifs with h
+  · rfl
+  · by_cases hj : j ≤ (k : ℕ)
+    · have hp : (k : ℕ) % 2 ≠ j % 2 := fun hp => h ⟨hj, hp⟩
+      rw [chebyshevCache_getD_eq_zero_of_parity_ne hT hk j hp, mul_zero]
+    · have hlen : (T k).length ≤ j := by
+        rw [_root_.ADMM.UnitCircle.LowerCertificate.chebyshevCache_length hT hk]
+        omega
+      rw [List.getD_eq_default _ 0 hlen, mul_zero]
 
 /-- Tabulate the weighted row coefficients in ascending order through degree `n`.
 Computing each coefficient directly avoids constructing and extracting

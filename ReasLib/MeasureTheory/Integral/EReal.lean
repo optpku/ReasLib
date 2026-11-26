@@ -816,4 +816,124 @@ theorem Integrable.integral_le_ereal_of_ae_le {Ω : Type*} [MeasurableSpace Ω]
   exact _root_.EReal.sub_le_sub (_root_.EReal.coe_ennreal_le_coe_ennreal_iff.mpr hpos)
     (_root_.EReal.coe_ennreal_le_coe_ennreal_iff.mpr hneg)
 
+section RealMonotoneLimit
+
+open Filter
+open scoped ENNReal Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+variable {ZSeq : ℕ → Ω → ℝ} {Z : Ω → ℝ}
+
+/-- The negative part of the almost-everywhere limit of an almost-everywhere increasing
+sequence of integrable real functions has finite lower integral, since the limit lies
+above the first term almost everywhere. -/
+private theorem lintegral_neg_limit_lt_top_of_monotone_limit
+    (hZSeq_int : ∀ n, Integrable (ZSeq n) μ)
+    (h_mono : ∀ᵐ ω ∂μ, Monotone fun n ↦ ZSeq n ω)
+    (h_tendsto : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ ZSeq n ω) atTop (𝓝 (Z ω))) :
+    ∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ < ⊤ := by
+  have h_le_limit : ZSeq 0 ≤ᵐ[μ] Z := by
+    filter_upwards [h_mono, h_tendsto] with ω hω_mono hω_tendsto
+    exact Monotone.ge_of_tendsto hω_mono hω_tendsto 0
+  exact ((hZSeq_int 0).integral_le_ereal_of_ae_le h_le_limit).1
+
+/-- If a sequence of integrable real functions increases almost everywhere and converges
+almost everywhere to a real function, its Bochner integrals converge in `EReal` to the
+difference of the lower integrals of the positive and negative parts of the limit. -/
+theorem tendsto_coe_integral_of_ae_monotone
+    (hZSeq_int : ∀ n, Integrable (ZSeq n) μ)
+    (h_mono : ∀ᵐ ω ∂μ, Monotone fun n ↦ ZSeq n ω)
+    (h_tendsto : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ ZSeq n ω) atTop (𝓝 (Z ω))) :
+    Tendsto
+      (fun n ↦ ((∫ ω, ZSeq n ω ∂μ : ℝ) : EReal))
+      atTop
+      (𝓝
+        (((∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ) : EReal) -
+          ((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : EReal))) := by
+  have hpos :
+      Tendsto (fun n ↦ ∫⁻ ω, ENNReal.ofReal (ZSeq n ω) ∂μ) atTop
+        (𝓝 (∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ)) := by
+    refine lintegral_tendsto_of_tendsto_of_monotone ?_ ?_ ?_
+    · intro n
+      exact (hZSeq_int n).1.aemeasurable.ennreal_ofReal
+    · exact h_mono.mono fun ω hω ↦
+        fun i j hij ↦ ENNReal.ofReal_le_ofReal (hω hij)
+    · exact h_tendsto.mono fun ω hω ↦
+        (ENNReal.continuous_ofReal.tendsto _).comp hω
+  have hneg :
+      Tendsto (fun n ↦ ∫⁻ ω, ENNReal.ofReal (-ZSeq n ω) ∂μ) atTop
+        (𝓝 (∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ)) := by
+    refine lintegral_tendsto_of_tendsto_of_antitone ?_ ?_ ?_ ?_
+    · intro n
+      exact (hZSeq_int n).neg.1.aemeasurable.ennreal_ofReal
+    · exact h_mono.mono fun ω hω ↦
+        fun i j hij ↦ ENNReal.ofReal_le_ofReal (neg_le_neg (hω hij))
+    · exact ne_of_lt <|
+        (lintegral_mono fun ω ↦ Real.ofReal_le_enorm (-ZSeq 0 ω)).trans_lt
+          (hasFiniteIntegral_iff_enorm.mp (hZSeq_int 0).neg.hasFiniteIntegral)
+    · exact h_tendsto.mono fun ω hω ↦
+        (ENNReal.continuous_ofReal.tendsto _).comp (Filter.Tendsto.neg hω)
+  have hneg_limit_ne_top : ∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ ≠ ⊤ :=
+    (lintegral_neg_limit_lt_top_of_monotone_limit hZSeq_int h_mono h_tendsto).ne
+  have hpos_ereal :
+      Tendsto (fun n ↦ ((∫⁻ ω, ENNReal.ofReal (ZSeq n ω) ∂μ) : EReal)) atTop
+        (𝓝 (((∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ) : EReal))) := by
+    simpa using EReal.tendsto_coe_ennreal.2 hpos
+  have hneg_ereal :
+      Tendsto (fun n ↦ ((∫⁻ ω, ENNReal.ofReal (-ZSeq n ω) ∂μ) : EReal)) atTop
+        (𝓝 (((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : EReal))) := by
+    simpa using EReal.tendsto_coe_ennreal.2 hneg
+  have hneg_ereal_neg :
+      Tendsto
+        (fun n ↦ -(((∫⁻ ω, ENNReal.ofReal (-ZSeq n ω) ∂μ) : EReal))) atTop
+        (𝓝 (-(((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : EReal)))) := by
+    exact Filter.Tendsto.neg hneg_ereal
+  have hterm :
+      (fun n ↦ ((∫ ω, ZSeq n ω ∂μ : ℝ) : EReal)) =
+        fun n ↦
+          (((∫⁻ ω, ENNReal.ofReal (ZSeq n ω) ∂μ) : EReal) -
+            ((∫⁻ ω, ENNReal.ofReal (-ZSeq n ω) ∂μ) : EReal)) := by
+    funext n
+    have hpos_ne_top : ∫⁻ ω, ENNReal.ofReal (ZSeq n ω) ∂μ ≠ ⊤ :=
+      ne_of_lt <| (lintegral_mono fun ω ↦ Real.ofReal_le_enorm (ZSeq n ω)).trans_lt
+        (hasFiniteIntegral_iff_enorm.mp (hZSeq_int n).hasFiniteIntegral)
+    have hneg_ne_top : ∫⁻ ω, ENNReal.ofReal (-ZSeq n ω) ∂μ ≠ ⊤ :=
+      ne_of_lt <| (lintegral_mono fun ω ↦ Real.ofReal_le_enorm (-ZSeq n ω)).trans_lt
+        (hasFiniteIntegral_iff_enorm.mp (hZSeq_int n).neg.hasFiniteIntegral)
+    rw [integral_eq_lintegral_pos_part_sub_lintegral_neg_part (hZSeq_int n), EReal.coe_sub,
+      EReal.coe_ennreal_toReal hpos_ne_top, EReal.coe_ennreal_toReal hneg_ne_top]
+  have hcont : ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2)
+      (((∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ) : EReal),
+        -((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : EReal)) :=
+    EReal.continuousAt_add
+      (Or.inr fun h ↦ hneg_limit_ne_top (EReal.coe_ennreal_eq_top_iff.mp (EReal.neg_eq_bot_iff.mp h)))
+      (Or.inl (EReal.coe_ennreal_ne_bot _))
+  rw [hterm]
+  simp only [sub_eq_add_neg]
+  exact hcont.tendsto.comp (hpos_ereal.prodMk_nhds hneg_ereal_neg)
+
+/-- For the almost-everywhere limit of an almost-everywhere increasing sequence of
+integrable real functions, the difference of the positive and negative lower integrals
+in `EReal` is unequal to `-∞`. It may be `+∞`. -/
+theorem lintegral_pos_sub_neg_ne_bot_of_ae_monotone
+    (hZSeq_int : ∀ n, Integrable (ZSeq n) μ)
+    (h_mono : ∀ᵐ ω ∂μ, Monotone fun n ↦ ZSeq n ω)
+    (h_tendsto : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ ZSeq n ω) atTop (𝓝 (Z ω))) :
+    (((∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ) : EReal) -
+        ((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : EReal)) ≠ ⊥ := by
+  have hneg_lt_top : ∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ < ⊤ :=
+    lintegral_neg_limit_lt_top_of_monotone_limit hZSeq_int h_mono h_tendsto
+  have hpos_ne_bot : (((∫⁻ ω, ENNReal.ofReal (Z ω) ∂μ) : ENNReal) : EReal) ≠ ⊥ :=
+    EReal.coe_ennreal_ne_bot _
+  have hneg_ne_top : (((∫⁻ ω, ENNReal.ofReal (-Z ω) ∂μ) : ENNReal) : EReal) ≠ ⊤ := by
+    intro h_top
+    exact hneg_lt_top.ne (EReal.coe_ennreal_eq_top_iff.1 h_top)
+  intro h_bot
+  rw [sub_eq_add_neg, EReal.add_eq_bot_iff] at h_bot
+  rcases h_bot with h_bot | h_bot
+  · exact hpos_ne_bot h_bot
+  · exact hneg_ne_top ((EReal.neg_eq_bot_iff.1 h_bot))
+
+end RealMonotoneLimit
+
 end MeasureTheory

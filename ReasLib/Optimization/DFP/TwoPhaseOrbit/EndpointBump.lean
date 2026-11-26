@@ -190,6 +190,19 @@ theorem endpointBump_tsum_eq_of_ne_zero (orbit : DFP.TwoPhaseOrbit)
     (fun n : ℕ ↦ orbit.endpointBump C G n z) k h_active
     (endpointBump_activeIndices_subsingleton orbit C G h_radius h_disjoint z)
 
+/-- For positive interpolation radii and pairwise-disjoint interpolation closed balls,
+the pointwise tsum is zero at any point `z` where every endpoint bump vanishes. -/
+theorem endpointBump_tsum_eq_zero (orbit : DFP.TwoPhaseOrbit)
+    (C : EuclideanSpace ℝ (Fin 2)) (G : ℝ)
+    (_h_radius : ∀ k : ℕ, 0 < orbit.interpolationRadius C G k)
+    (_h_disjoint : Set.univ.PairwiseDisjoint (fun k : ℕ ↦
+      Metric.closedBall (orbit.endpoint k) (orbit.interpolationRadius C G k)))
+    (z : EuclideanSpace ℝ (Fin 2))
+    (h_zero : ∀ k : ℕ, orbit.endpointBump C G k z = 0) :
+    (∑' k : ℕ, orbit.endpointBump C G k z) = 0 := by
+  exact DisjointFinsum.tsum_eq_zero_of_forall_eq_zero
+    (fun k : ℕ ↦ orbit.endpointBump C G k z) h_zero
+
 /-- The finsum-defined endpoint correction equals the pointwise endpoint-bump tsum. -/
 theorem bumpCorrection_eq_tsum (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) (G : ℝ)

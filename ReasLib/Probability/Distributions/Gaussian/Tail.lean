@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 -/
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.Moments.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Topology.Algebra.Order.Field
@@ -279,5 +280,82 @@ theorem standardNormal_tail_bounds
   · exact standardNormalTailUpperBound hX hx
 
 end HasLaw
+
+/-- For positive radius `r` and variance `ε`, the centered Gaussian mass of the two closed
+tails at distance at least `r` is at most `2 * exp (-r^2 / (2ε))` by the Chernoff bound. -/
+theorem gaussianReal_symmetricTail_real_le {r ε : ℝ} (hr : 0 < r)
+    (hε : 0 < ε) :
+    (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r) ∪ Set.Ici r) ≤
+      2 * Real.exp (-(r ^ 2) / (2 * ε)) := by
+  have hIntRight :
+      Integrable (fun x : ℝ ↦ Real.exp ((r / ε) * x)) (gaussianReal 0 (Real.toNNReal ε)) := by
+    -- Proof comment: the Gaussian mgf is finite for every real parameter, so the positive-tail
+    -- Chernoff bound is available at the optimizing slope `r / ε`.
+    exact integrable_exp_mul_gaussianReal (r / ε)
+  have hIntLeft :
+      Integrable (fun x : ℝ ↦ Real.exp ((-r / ε) * x)) (gaussianReal 0 (Real.toNNReal ε)) := by
+    -- Proof comment: the same mgf input controls the left tail after flipping the sign of the
+    -- Chernoff parameter.
+    exact integrable_exp_mul_gaussianReal (-r / ε)
+  have hRight :
+      (gaussianReal 0 (Real.toNNReal ε)).real (Set.Ici r) ≤
+        Real.exp (-(r ^ 2) / (2 * ε)) := by
+    have hChernoff :
+        (gaussianReal 0 (Real.toNNReal ε)).real (Set.Ici r) ≤
+          Real.exp (-(r / ε) * r) * mgf id (gaussianReal 0 (Real.toNNReal ε)) (r / ε) := by
+      -- Proof comment: apply the standard upper-tail Chernoff estimate to the identity random
+      -- variable under the Gaussian law.
+      simpa [Set.Ici] using
+        (measure_ge_le_exp_mul_mgf (μ := gaussianReal 0 (Real.toNNReal ε)) (X := id)
+          (t := r / ε) r (show 0 ≤ r / ε by positivity) hIntRight)
+    have hεne : ε ≠ 0 := ne_of_gt hε
+    calc
+      (gaussianReal 0 (Real.toNNReal ε)).real (Set.Ici r) ≤
+          Real.exp (-(r / ε) * r) * mgf id (gaussianReal 0 (Real.toNNReal ε)) (r / ε) :=
+        hChernoff
+      _ = Real.exp (-(r ^ 2) / (2 * ε)) := by
+        -- Proof comment: the Gaussian mgf closes the optimized exponent exactly.
+        rw [mgf_id_gaussianReal]
+        simp only [neg_mul, zero_mul, Real.coe_toNNReal', zero_add]
+        rw [max_eq_left hε.le]
+        rw [← Real.exp_add]
+        congr 1
+        field_simp [hεne]
+        ring
+  have hLeft :
+      (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r)) ≤
+        Real.exp (-(r ^ 2) / (2 * ε)) := by
+    have hChernoff :
+        (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r)) ≤
+          Real.exp (-(-r / ε) * (-r)) * mgf id (gaussianReal 0 (Real.toNNReal ε)) (-r / ε) := by
+      -- Proof comment: apply the lower-tail Chernoff estimate with the negative optimizing slope.
+      simpa [Set.Iic] using
+        (measure_le_le_exp_mul_mgf (μ := gaussianReal 0 (Real.toNNReal ε)) (X := id)
+          (t := -r / ε) (-r)
+          (show -r / ε ≤ 0 by
+            exact div_nonpos_of_nonpos_of_nonneg (by linarith) hε.le)
+          hIntLeft)
+    have hεne : ε ≠ 0 := ne_of_gt hε
+    calc
+      (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r)) ≤
+          Real.exp (-(-r / ε) * (-r)) * mgf id (gaussianReal 0 (Real.toNNReal ε)) (-r / ε) :=
+        hChernoff
+      _ = Real.exp (-(r ^ 2) / (2 * ε)) := by
+        -- Proof comment: the left-tail optimization gives the same quadratic exponent.
+        rw [mgf_id_gaussianReal]
+        simp only [mul_neg, neg_mul, neg_neg, zero_mul, Real.coe_toNNReal', zero_add]
+        rw [max_eq_left hε.le]
+        rw [← Real.exp_add]
+        congr 1
+        field_simp [hεne]
+        ring
+  calc
+    (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r) ∪ Set.Ici r) ≤
+        (gaussianReal 0 (Real.toNNReal ε)).real (Set.Iic (-r)) +
+          (gaussianReal 0 (Real.toNNReal ε)).real (Set.Ici r) :=
+      measureReal_union_le _ _
+    _ ≤ Real.exp (-(r ^ 2) / (2 * ε)) + Real.exp (-(r ^ 2) / (2 * ε)) :=
+      add_le_add hLeft hRight
+    _ = 2 * Real.exp (-(r ^ 2) / (2 * ε)) := by ring
 
 end ProbabilityTheory

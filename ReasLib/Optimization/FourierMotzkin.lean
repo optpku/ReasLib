@@ -45,6 +45,20 @@ def fourier_step_rhs {ι : Type*} {n : ℕ} (A : Matrix ι (Fin (n + 1)) 𝕜) (
   | Sum.inr i =>
       b i.1
 
+/-- One Fourier-Motzkin elimination step preserves a pointwise zero
+right-hand side. -/
+theorem FourierMotzkin.step_rhs_eq_zero_of_pointwise_zero
+    {ι : Type*} {n : ℕ}
+    (A : Matrix ι (Fin (n + 1)) 𝕜)
+    {b : ι → 𝕜}
+    (hb : ∀ i, b i = 0) :
+    ∀ s : FourierStepIndex A, fourier_step_rhs A b s = 0 := by
+  intro s
+  -- Split the new inequality row according to the explicit Fourier-step rhs formula.
+  rcases s with ⟨i, k⟩ | i
+  · simp [fourier_step_rhs, hb i.1, hb k.1]
+  · simp [fourier_step_rhs, hb i.1]
+
 /-- The Fourier-Motzkin elimination system obtained from `A *ᵥ y ≤ b` by eliminating the last
 coordinate, written canonically as the explicit eliminated matrix system. -/
 abbrev satisfies_fourier_motzkin_step

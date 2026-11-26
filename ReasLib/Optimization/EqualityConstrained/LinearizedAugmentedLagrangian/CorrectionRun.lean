@@ -3,11 +3,13 @@ module
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.LiftedState
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunConstruction
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Module
 
 public section
 
 open Filter Topology
-open scoped LALM
+open scoped InnerProductSpace LALM
 
 namespace LALM.Correction
 
@@ -50,6 +52,40 @@ structure Run
     multiplier (k + 1) = nextMultiplier c ρ (point k) (multiplier k) (baseStep k)
 
 namespace Run
+
+/-- A corrected finite prefix is admissible when both segments of every corrected
+transition below its horizon, through the trial point, lie in the regularity region. -/
+@[expose] def IsAdmissiblePrefix
+    (run : Run f c ρ β x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (K : ℕ) : Prop :=
+  ∀ k < K, IsAdmissible h (run.point k) (run.baseStep k)
+
+/-- Corrected prefix admissibility is equivalent to the pointwise two-segment
+condition at every index below the horizon. -/
+theorem isAdmissiblePrefix_iff
+    (run : Run f c ρ β x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (K : ℕ) :
+    run.IsAdmissiblePrefix h K ↔
+      ∀ k < K, IsAdmissible h (run.point k) (run.baseStep k) := by
+  -- The public characterization is the defining pointwise predicate.
+  rfl
+
+/-- Minimization of the quadratic step model gives the damped normal equation
+for the base step of a corrected run. -/
+theorem baseStepOptimality
+    (run : Run f c ρ β x₀ multiplier₀) (k : ℕ) :
+    β • run.baseStep k + ρ •
+        EqualityConstrained.constraintGradient c (run.point k)
+          (fderiv ℝ c (run.point k) (run.baseStep k)) =
+      -gradient f (run.point k) -
+        EqualityConstrained.constraintGradient c (run.point k)
+          (run.multiplier k + ρ • c (run.point k)) := by
+  -- Cancel the corrected residual in the perturbed-stationarity identity.
+  have hperturbed := perturbedMultiplierIdentity f c ρ β (run.point k)
+    (run.multiplier k) (run.baseStep k) (run.minimizes_baseStep k)
+  rw [nextMultiplier_def, error_def] at hperturbed
+  simp only [map_add, map_sub, map_smul] at hperturbed ⊢
+  linear_combination (norm := module) hperturbed
 
 /-- Construct a corrected run from explicit sequences and certificates for all
 initialization, minimization, and update laws. -/

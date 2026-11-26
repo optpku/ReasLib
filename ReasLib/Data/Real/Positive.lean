@@ -20,6 +20,10 @@ def toNNReal (x : PosReal) : NNReal :=
 -- Preserve interval-shaped instance lookup used by existing source consumers.
 instance : One PosReal := ⟨1, by simp⟩
 
+/-- The strictly positive reals form a monoid under ordinary real multiplication, with unit `1`. -/
+instance instMonoid : Monoid PosReal :=
+  inferInstanceAs (Monoid {x : ℝ // 0 < x})
+
 instance : Add PosReal := ⟨fun x y ↦ ⟨(x : ℝ) + y, by simpa using add_pos x.2 y.2⟩⟩
 
 instance : Inv PosReal := ⟨fun x ↦ ⟨(x : ℝ)⁻¹, by

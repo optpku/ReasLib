@@ -1,11 +1,16 @@
 module
 
+public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Circulant
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Fourier.Circulant
 public import ReasLib.Analysis.Matrix.CirculantFrobenius
 public import ReasLib.Analysis.Matrix.Frobenius
+public import ReasLib.LinearAlgebra.Matrix.Toeplitz
 
 public section
 
@@ -185,6 +190,295 @@ def circulantFrobeniusApproximation {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
 theorem circulantFrobeniusApproximation_eq_circulant_coeffs
     {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
     circulantFrobeniusApproximation A = Matrix.circulant (circulantFrobeniusCoeffs A) := rfl
+
+/-- The Frobenius approximation of a real square matrix `A` belongs to the real
+circulant submodule, with generating vector `circulantFrobeniusCoeffs A`. -/
+theorem circulantFrobeniusApproximation_mem_circulantSubmodule
+    {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    circulantFrobeniusApproximation A ∈ circulantSubmodule ℝ n :=
+  mem_circulantSubmodule_iff.mpr
+    ⟨circulantFrobeniusCoeffs A, (circulantFrobeniusApproximation_eq_circulant_coeffs A).symm⟩
+
+/-- The real Frobenius circulant approximation as a linear endomorphism of square matrices. -/
+@[expose] def circulantFrobeniusApproximationLinear (n : ℕ) :
+    Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ where
+  toFun := circulantFrobeniusApproximation
+  map_add' := by
+    intro A B
+    simp only [circulantFrobeniusApproximation_eq_circulant_coeffs]
+    rw [← Matrix.circulant_add, Matrix.Fin.circulant_inj]
+    ext j
+    simp only [Pi.add_apply, circulantFrobeniusCoeffs_apply, inner_add_left, mul_add]
+  map_smul' := by
+    intro c A
+    simp only [circulantFrobeniusApproximation_eq_circulant_coeffs]
+    rw [← Matrix.circulant_smul, Matrix.Fin.circulant_inj]
+    ext j
+    simp only [RingHom.id_apply, Pi.smul_apply, circulantFrobeniusCoeffs_apply,
+      inner_smul_left_eq_smul, smul_eq_mul]
+    ac_rfl
+
+/-- Applying the bundled linear endomorphism gives the Frobenius circulant approximation. -/
+@[simp] theorem circulantFrobeniusApproximationLinear_apply {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    circulantFrobeniusApproximationLinear n A = circulantFrobeniusApproximation A := rfl
+
+/-- The coefficient at `j` averages the entries of the wrapped diagonal with row minus column
+equal to `j`. -/
+theorem circulantFrobeniusCoeffs_apply_diagonalAverage {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) :
+    circulantFrobeniusCoeffs A j = (1 / (n : ℝ)) * ∑ k : Fin n, A (k + j) k := by
+  rw [circulantFrobeniusCoeffs_apply, circulantRightShift_pow_eq_circulant_single_one,
+    frobenius_inner_eq_sum_mul, Finset.sum_comm]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  simp only [circulant_single_one_apply]
+  rw [Finset.sum_eq_single_of_mem (k + j) (Finset.mem_univ _)]
+  · simp
+  · intro i _ hi
+    simp [hi]
+
+/-- The entry of a real Toeplitz matrix at row `k + j` and column `k` is `t j` when
+the sum of the natural indices is less than `n`, and `t (j - n)` otherwise. -/
+lemma toeplitzByDiag_apply_wrappedDiagonal
+    {n : ℕ} (t : ℤ → ℝ) (j k : Fin n) :
+    toeplitzByDiag n t (k + j) k =
+      if (k : ℕ) + (j : ℕ) < n then
+        t ((j : ℕ) : ℤ)
+      else
+        t (((j : ℕ) : ℤ) - (n : ℤ)) := by
+  -- Rewrite the shifted row index into its wrapped integer normal form.
+  rw [toeplitzByDiag_apply, Fin.coe_int_add_eq_ite]
+  by_cases hwrap : (k : ℕ) + (j : ℕ) < n
+  · -- Before the wrap, the Toeplitz offset is exactly `j`.
+    have hoffset : (((k : ℕ) : ℤ) + (j : ℕ) : ℤ) - (k : ℕ) = ((j : ℕ) : ℤ) := by
+      omega
+    simp [hwrap, hoffset]
+  · -- After the wrap, one full copy of `n` has been subtracted from the offset.
+    have hoffset :
+        ((((k : ℕ) : ℤ) + (j : ℕ) : ℤ) - (n : ℤ)) - (k : ℕ) =
+          ((j : ℕ) : ℤ) - (n : ℤ) := by
+      omega
+    simpa [hwrap] using congrArg t hoffset
+
+/-- The sum along the wrapped diagonal of offset `j` in a real Toeplitz matrix counts
+`n - j` entries with kernel value `t j` and `j` entries with value `t (j - n)`. -/
+lemma sum_toeplitzByDiag_wrappedDiagonal
+    {n : ℕ} (t : ℤ → ℝ) (j : Fin n) :
+    ∑ k : Fin n, toeplitzByDiag n t (k + j) k =
+      (((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+        (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ))) := by
+  -- Replace each wrapped diagonal entry by its two-case Toeplitz value.
+  calc
+    ∑ k : Fin n, toeplitzByDiag n t (k + j) k
+        = ∑ k : Fin n,
+            if (k : ℕ) + (j : ℕ) < n then
+              t ((j : ℕ) : ℤ)
+            else
+              t (((j : ℕ) : ℤ) - (n : ℤ)) := by
+            refine Finset.sum_congr rfl ?_
+            intro k hk
+            exact toeplitzByDiag_apply_wrappedDiagonal t j k
+    _ = Finset.sum (Finset.range n) (fun k ↦
+          if k + (j : ℕ) < n then
+            t ((j : ℕ) : ℤ)
+          else
+            t (((j : ℕ) : ℤ) - (n : ℤ))) := by
+          rw [Fin.sum_univ_eq_sum_range fun k ↦
+            if k + (j : ℕ) < n then
+              t ((j : ℕ) : ℤ)
+            else
+              t (((j : ℕ) : ℤ) - (n : ℤ))]
+    _ = Finset.sum (Finset.range (n - (j : ℕ)))
+          (fun k ↦
+            if k + (j : ℕ) < n then
+              t ((j : ℕ) : ℤ)
+            else
+              t (((j : ℕ) : ℤ) - (n : ℤ))) +
+          Finset.sum (Finset.range (j : ℕ))
+            (fun k ↦
+              if (n - (j : ℕ) + k) + (j : ℕ) < n then
+                t ((j : ℕ) : ℤ)
+              else
+                t (((j : ℕ) : ℤ) - (n : ℤ))) := by
+          -- Split the natural range at the unique wrap point `n - j`.
+          let f : ℕ → ℝ := fun k ↦
+            if k + (j : ℕ) < n then
+              t ((j : ℕ) : ℤ)
+            else
+              t (((j : ℕ) : ℤ) - (n : ℤ))
+          simpa [f, Nat.sub_add_cancel (Nat.le_of_lt j.2)] using
+            (Finset.sum_range_add (f := f) (n - (j : ℕ)) (j : ℕ))
+    _ = Finset.sum (Finset.range (n - (j : ℕ))) (fun _ ↦ t ((j : ℕ) : ℤ)) +
+          Finset.sum (Finset.range (j : ℕ)) (fun _ ↦ t (((j : ℕ) : ℤ) - (n : ℤ))) := by
+          -- Normalize each block to its constant Toeplitz value.
+          congr 1
+          · refine Finset.sum_congr rfl ?_
+            intro k hk
+            have hklt : k < n - (j : ℕ) := Finset.mem_range.mp hk
+            have hlt : k + (j : ℕ) < n := by
+              omega
+            simp [hlt]
+          · refine Finset.sum_congr rfl ?_
+            intro k hk
+            have hklt : k < (j : ℕ) := Finset.mem_range.mp hk
+            have hnot : ¬ ((n - (j : ℕ) + k) + (j : ℕ) < n) := by
+              omega
+            simp [hnot]
+    _ = (((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+          (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ))) := by
+          -- Evaluate the two constant blocks by their cardinalities.
+          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul, add_comm]
+
+/-- The Frobenius circulant coefficient at `j` of a real Toeplitz matrix is the
+weighted average of `t j` and `t (j - n)` with respective counts `n - j` and `j`. -/
+theorem circulantFrobeniusCoeffs_toeplitzByDiag
+    {n : ℕ} (t : ℤ → ℝ) (j : Fin n) :
+    circulantFrobeniusCoeffs (toeplitzByDiag n t) j =
+      ((((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+          (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ)))) / (n : ℝ) := by
+  -- Rewrite the Frobenius coefficient as a wrapped diagonal average.
+  calc
+    circulantFrobeniusCoeffs (toeplitzByDiag n t) j
+        = (1 / (n : ℝ)) * ∑ k : Fin n, toeplitzByDiag n t (k + j) k := by
+            exact circulantFrobeniusCoeffs_apply_diagonalAverage (toeplitzByDiag n t) j
+    _ = (1 / (n : ℝ)) *
+          ((((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+            (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ)))) := by
+          rw [sum_toeplitzByDiag_wrappedDiagonal]
+    _ = ((((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+          (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ)))) / (n : ℝ) := by
+          ring
+
+/-- The Frobenius circulant approximation of a real Toeplitz matrix is generated by
+the weighted diagonal averages, with counts `n - j` and `j` at each offset `j`. -/
+theorem circulantFrobeniusApproximation_toeplitzByDiag
+    {n : ℕ} (t : ℤ → ℝ) :
+    circulantFrobeniusApproximation (toeplitzByDiag n t) =
+      circulant
+        (fun j : Fin n ↦
+          ((((n - (j : ℕ) : ℕ) : ℝ) * t ((j : ℕ) : ℤ)) +
+              (((j : ℕ) : ℝ) * t (((j : ℕ) : ℤ) - (n : ℤ)))) / (n : ℝ)) := by
+  rw [circulantFrobeniusApproximation_eq_circulant_coeffs, Fin.circulant_inj]
+  ext j
+  exact circulantFrobeniusCoeffs_toeplitzByDiag t j
+
+/-- Extracting the Frobenius coefficients of a circulant matrix recovers its generating vector. -/
+theorem circulantFrobeniusCoeffs_circulant {n : ℕ} (c : Fin n → ℝ) :
+    circulantFrobeniusCoeffs (Matrix.circulant c) = c := by
+  ext j
+  cases n with
+  | zero => exact j.elim0
+  | succ n =>
+      rw [circulantFrobeniusCoeffs_apply_diagonalAverage]
+      have hdiag (k : Fin (n + 1)) : Matrix.circulant c (k + j) k = c j := by
+        rw [Matrix.circulant_apply, add_comm k j, add_sub_cancel_right]
+      simp_rw [hdiag]
+      have hn : ((n + 1 : ℕ) : ℝ) ≠ 0 := by positivity
+      calc
+        (1 / ((n + 1 : ℕ) : ℝ)) * ∑ _k : Fin (n + 1), c j =
+            (1 / ((n + 1 : ℕ) : ℝ)) * (((n + 1 : ℕ) : ℝ) * c j) := by simp
+        _ = c j := by field_simp
+
+/-- An entry of the Frobenius circulant approximation averages the entries obtained by shifting
+both indices cyclically by the same amount. -/
+theorem circulantFrobeniusApproximation_apply_diagonalAverage {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
+    circulantFrobeniusApproximation A i j =
+      (1 / (n : ℝ)) * ∑ k : Fin n, A (k + i) (k + j) := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+      rw [circulantFrobeniusApproximation_eq_circulant_coeffs, Matrix.circulant_apply,
+        circulantFrobeniusCoeffs_apply_diagonalAverage]
+      refine congrArg ((1 / ((n + 1 : ℕ) : ℝ)) * ·) ?_
+      -- Reindex the wrapped diagonal by subtracting the column index.
+      let e : Fin (n + 1) → Fin (n + 1) := fun k ↦ k - j
+      have hleft : Function.LeftInverse (fun x : Fin (n + 1) ↦ x + j) e := by
+        intro x
+        simp [e]
+      have he : Function.Bijective e := by
+        refine ⟨hleft.injective, ?_⟩
+        intro k
+        exact ⟨k + j, by simp [e]⟩
+      exact Fintype.sum_bijective e he
+        (fun k ↦ A (k + (i - j)) k) (fun k ↦ A (k + i) (k + j))
+        (fun k ↦ by
+          have hrow : e k + i = k + (i - j) := by
+            dsimp [e]
+            abel
+          have hcol : e k + j = k := hleft k
+          rw [hrow, hcol])
+
+/-- The Frobenius circulant approximation is the average of the simultaneous cyclic row and
+column reindexings of the input matrix. -/
+theorem circulantFrobeniusApproximation_eq_avg_shiftedSubmatrices {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    circulantFrobeniusApproximation A =
+      (1 / (n : ℝ)) • ∑ k : Fin n, A.submatrix (fun i ↦ k + i) (fun j ↦ k + j) := by
+  ext i j
+  rw [circulantFrobeniusApproximation_apply_diagonalAverage, Matrix.smul_apply, Matrix.sum_apply]
+  rfl
+
+/-- The Frobenius circulant approximation fixes each element of the real circulant submodule. -/
+theorem circulantFrobeniusApproximation_eq_self_of_mem_circulantSubmodule {n : ℕ}
+    {A : Matrix (Fin n) (Fin n) ℝ} (hA : A ∈ circulantSubmodule ℝ n) :
+    circulantFrobeniusApproximation A = A := by
+  rcases mem_circulantSubmodule_iff.mp hA with ⟨c, rfl⟩
+  rw [circulantFrobeniusApproximation_eq_circulant_coeffs, circulantFrobeniusCoeffs_circulant]
+
+/-- The Frobenius circulant approximation preserves addition. -/
+theorem circulantFrobeniusApproximation_map_add {n : ℕ}
+    (A B : Matrix (Fin n) (Fin n) ℝ) :
+    circulantFrobeniusApproximation (A + B) =
+      circulantFrobeniusApproximation A + circulantFrobeniusApproximation B := by
+  simpa only [circulantFrobeniusApproximationLinear_apply] using
+    (circulantFrobeniusApproximationLinear n).map_add A B
+
+/-- The Frobenius circulant approximation commutes with real scalar multiplication. -/
+theorem circulantFrobeniusApproximation_map_smul {n : ℕ}
+    (c : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) :
+    circulantFrobeniusApproximation (c • A) = c • circulantFrobeniusApproximation A := by
+  simpa only [circulantFrobeniusApproximationLinear_apply] using
+    (circulantFrobeniusApproximationLinear n).map_smul c A
+
+/-- The real Frobenius circulant approximation is a linear projection onto the circulant
+submodule. -/
+theorem circulantFrobeniusApproximation_isProj (n : ℕ) :
+    LinearMap.IsProj (circulantSubmodule ℝ n) (circulantFrobeniusApproximationLinear n) :=
+  ⟨circulantFrobeniusApproximation_mem_circulantSubmodule,
+    fun _ hA ↦ circulantFrobeniusApproximation_eq_self_of_mem_circulantSubmodule hA⟩
+
+/-- The range of the real Frobenius circulant approximation is the circulant submodule. -/
+theorem circulantFrobeniusApproximationLinear_range_eq_circulantSubmodule (n : ℕ) :
+    (circulantFrobeniusApproximationLinear n).range = circulantSubmodule ℝ n :=
+  (circulantFrobeniusApproximation_isProj n).range
+
+/-- The Frobenius circulant approximation of a symmetric real matrix is symmetric. -/
+theorem circulantFrobeniusApproximation_isSymm {n : ℕ}
+    {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) :
+    (circulantFrobeniusApproximation A).IsSymm := by
+  refine Matrix.IsSymm.ext fun i j ↦ ?_
+  rw [circulantFrobeniusApproximation_apply_diagonalAverage,
+    circulantFrobeniusApproximation_apply_diagonalAverage]
+  congr 1
+  exact Finset.sum_congr rfl fun k _ ↦ hA.apply (k + i) (k + j)
+
+/-- The Frobenius circulant approximation of a positive-definite real matrix is positive definite. -/
+theorem circulantFrobeniusApproximation_posDef {n : ℕ}
+    {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.PosDef) :
+    (circulantFrobeniusApproximation A).PosDef := by
+  cases n with
+  | zero =>
+      have hEq : circulantFrobeniusApproximation A = A := Subsingleton.elim _ _
+      rwa [hEq]
+  | succ n =>
+      rw [circulantFrobeniusApproximation_eq_avg_shiftedSubmatrices]
+      have hs : (Finset.univ : Finset (Fin (n + 1))).Nonempty := ⟨0, Finset.mem_univ _⟩
+      have hsum :
+          (∑ k : Fin (n + 1), A.submatrix (fun i ↦ k + i) (fun j ↦ k + j)).PosDef :=
+        Matrix.posDef_sum hs fun k _ ↦ hA.submatrix fun _ _ h ↦ add_left_cancel h
+      exact hsum.smul (show 0 < 1 / ((n + 1 : ℕ) : ℝ) by positivity)
 
 /-- The real matrix `Matrix.circulantFrobeniusApproximation A`, viewed over `ℂ`, is circulant. -/
 theorem circulantFrobeniusApproximation_mem_circulantMatrices

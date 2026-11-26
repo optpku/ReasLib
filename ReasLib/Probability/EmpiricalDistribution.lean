@@ -242,3 +242,14 @@ theorem empiricalDistributionEvent_eq_countLevelSet
     rw [hxCount a, congrArg (fun k : S → ℕ ↦ k a) hy]
 
 end ProbabilityTheory
+
+/-- The deterministic empirical distribution of the first `n` entries of a sequence, for
+positive `n`, is unchanged by permuting those entries. -/
+theorem empiricalDistribution_isNSymmetric (n : ℕ+) :
+    IsNSymmetricSequenceMap (n : ℕ)
+      (fun x : ℕ → E ↦ empiricalDistributionTuple (fun i : Fin n ↦ x i)) := by
+  intro ρ x
+  change empiricalDistributionTuple (fun i : Fin n ↦ permutePrefix (n : ℕ) ρ x i) =
+    empiricalDistributionTuple (fun i : Fin n ↦ x i)
+  rw [permutePrefix_restrict]
+  exact empiricalDistributionTuple_comp_perm ρ (fun i : Fin n ↦ x i)

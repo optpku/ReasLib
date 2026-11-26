@@ -1,7 +1,9 @@
 module
 
 public import ReasLib.Optimization.LinearProgramming
+public import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import ReasLib.Optimization.LinearProgramming.StrictFeasibility
+import Mathlib.Tactic.Linarith
 
 open scoped Matrix
 
@@ -297,3 +299,42 @@ theorem remaining_inequality_indices_eq_empty_of_polyhedron_le_set_eq_empty
     exact by rwa [hP] at hx
   · intro hi
     simp at hi
+
+/-- Every implicit equality row of a nonempty primal feasible region vanishes on each
+recession direction. The row takes the same value at a feasible point and its translate
+by the direction. -/
+lemma mulVec_row_eq_zero_of_mem_implicit_equality_indices
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b))
+    {i : Fin m}
+    (hi : i ∈ implicit_equality_indices A b)
+    {r : Fin n → ℝ}
+    (hr : r ∈ recessionCone ℝ (primal_feasible_region A b)) :
+    (A *ᵥ r) i = 0 := by
+  rcases h_nonempty with ⟨x, hx⟩
+  have hi' : is_implicit_equality A b i := (mem_implicit_equality_indices_iff A b i).1 hi
+  rw [mem_recessionCone_iff] at hr
+  have hx_eq : (A *ᵥ x) i = b i := hi' ((mem_primal_feasible_region_iff A b x).1 hx)
+  have hxr : A *ᵥ (x + r) ≤ b := by
+    have hmem : x + (1 : ℝ) • r ∈ primal_feasible_region A b := hr hx 1 zero_le_one
+    simpa using (mem_primal_feasible_region_iff A b _).1 hmem
+  have hxr_eq : (A *ᵥ (x + r)) i = b i := hi' hxr
+  have hsum : (A *ᵥ (x + r)) i = (A *ᵥ x) i + (A *ᵥ r) i := by
+    rw [Matrix.mulVec_add]
+    simp
+  linarith
+
+/-- For a nonempty primal feasible region, the implicit equality indices are contained
+in the set of rows whose evaluations vanish on every recession direction. -/
+theorem implicit_equality_indices_subset_recessionFixedRows
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (h_nonempty : Set.Nonempty (primal_feasible_region A b)) :
+    implicit_equality_indices A b ⊆ recessionFixedRows A b := by
+  intro i hi
+  apply (mem_recessionFixedRows_iff A b).2
+  intro r hr
+  exact mulVec_row_eq_zero_of_mem_implicit_equality_indices A b h_nonempty hi hr

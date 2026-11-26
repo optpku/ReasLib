@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8
 module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
@@ -307,5 +308,100 @@ theorem order_smul {x : ℕ → E} {xStar : E} {c : ℝ} (hc : c ≠ 0) :
   rw [order_def, order_def, admissibleExponents_smul hc]
 
 end ScalarMultiplication
+
+/-- A linear isometry preserves the
+error of a sequence at every index. -/
+theorem error_linearIsometry
+    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (f : E →ₗᵢ[ℝ] E') (x : ℕ → E) (xStar : E) (k : ℕ) :
+    QConvergence.error (fun j ↦ f (x j)) (f xStar) k =
+      QConvergence.error x xStar k := by
+  -- Move the difference through the linear map and use norm preservation.
+  rw [QConvergence.error_apply, QConvergence.error_apply, ← map_sub, f.norm_map]
+
+/-- A linear isometry preserves and
+reflects every lower Q-order bound. -/
+theorem hasOrderAtLeast_linearIsometry
+    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (f : E →ₗᵢ[ℝ] E') (x : ℕ → E) (xStar : E) (p : ℝ) :
+    QConvergence.HasOrderAtLeast (fun k ↦ f (x k)) (f xStar) p ↔
+      QConvergence.HasOrderAtLeast x xStar p := by
+  have hTendsto :
+      Filter.Tendsto (fun k ↦ f (x k)) Filter.atTop (𝓝 (f xStar)) ↔
+        Filter.Tendsto x Filter.atTop (𝓝 xStar) := by
+    constructor
+    · intro hImage
+      rw [tendsto_iff_norm_sub_tendsto_zero] at hImage
+      rw [tendsto_iff_norm_sub_tendsto_zero]
+      simpa only [← map_sub, f.norm_map] using hImage
+    · intro hSource
+      rw [tendsto_iff_norm_sub_tendsto_zero] at hSource
+      rw [tendsto_iff_norm_sub_tendsto_zero]
+      simpa only [← map_sub, f.norm_map] using hSource
+  have hNe (k : ℕ) : f (x k) ≠ f xStar ↔ x k ≠ xStar := by
+    constructor
+    · intro hImage hEq
+      exact hImage (congrArg f hEq)
+    · intro hSource hEq
+      exact hSource (f.injective hEq)
+  -- All four clauses in the quantitative characterization are unchanged.
+  simp only [QConvergence.hasOrderAtLeast_iff, hTendsto, hNe,
+    QConvergence.error_linearIsometry]
+
+/-- A linear isometry preserves
+Q-superlinear convergence. -/
+theorem isSuperlinear_linearIsometry
+    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (f : E →ₗᵢ[ℝ] E') (x : ℕ → E) (xStar : E)
+    (h : QConvergence.IsSuperlinear x xStar) :
+    QConvergence.IsSuperlinear (fun k ↦ f (x k)) (f xStar) := by
+  rw [QConvergence.isSuperlinear_iff_ratio] at h ⊢
+  rcases h with ⟨hTendsto, hNe, hRatio⟩
+  refine ⟨?_, ?_, ?_⟩
+  · -- Norm preservation transfers convergence to the embedded limit.
+    rw [tendsto_iff_norm_sub_tendsto_zero] at hTendsto ⊢
+    simpa only [← map_sub, f.norm_map] using hTendsto
+  · filter_upwards [hNe] with k hk
+    intro hEq
+    exact hk (f.injective hEq)
+  · -- The adjacent-error quotient is literally unchanged.
+    simpa only [QConvergence.error_linearIsometry] using hRatio
+
+/-- A linear isometry preserves the
+totalized Q-order. -/
+theorem order_linearIsometry
+    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (f : E →ₗᵢ[ℝ] E') (x : ℕ → E) (xStar : E) :
+    QConvergence.order (fun k ↦ f (x k)) (f xStar) =
+      QConvergence.order x xStar := by
+  have hExponents :
+      QConvergence.admissibleExponents (fun k ↦ f (x k)) (f xStar) =
+        QConvergence.admissibleExponents x xStar := by
+    ext p
+    rw [QConvergence.mem_admissibleExponents, QConvergence.mem_admissibleExponents,
+      QConvergence.hasOrderAtLeast_linearIsometry]
+  -- Equal admissible exponent sets have equal extended suprema.
+  rw [QConvergence.order_def, QConvergence.order_def, hExponents]
+
+/-- Multiplication by a nonzero
+real scalar preserves Q-superlinear convergence. -/
+theorem isSuperlinear_smul
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (x : ℕ → E) (xStar : E) (c : ℝ) (hc : c ≠ 0)
+    (h : QConvergence.IsSuperlinear x xStar) :
+    QConvergence.IsSuperlinear (fun k ↦ c • x k) (c • xStar) := by
+  rw [QConvergence.isSuperlinear_iff_ratio] at h ⊢
+  rcases h with ⟨hTendsto, hNe, hRatio⟩
+  refine ⟨?_, ?_, ?_⟩
+  · exact (tendsto_const_smul_iff₀ hc).2 hTendsto
+  · filter_upwards [hNe] with k hk
+    intro hEq
+    exact hk (smul_right_inj hc |>.mp hEq)
+  · have habs : |c| ≠ 0 := abs_ne_zero.mpr hc
+    simpa only [QConvergence.error_smul, mul_div_mul_left _ _ habs] using hRatio
 
 end QConvergence

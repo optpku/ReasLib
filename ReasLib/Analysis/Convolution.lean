@@ -384,3 +384,129 @@ lemma convolution_approx_identity_bound
     _ ≤ ε * 1 + (2 * M) * ε := h_mid_le
     _ = (1 + 2 * M) * ε := by ring
     _ ≤ (1 + 4 * M) * ε := h_coeff_le
+
+/-- The convolution of real functions `f` and `g` at `x` is the Lebesgue integral of
+`t ↦ f (x - t) * g t`. -/
+@[expose] noncomputable def realConvolutionFun (f g : ℝ → ℝ) : ℝ → ℝ :=
+  fun x => ∫ t, f (x - t) * g t
+
+/-- The real integral convention agrees with bilinear convolution for real multiplication. -/
+lemma realConvolutionFun_eq_convolution (f g : ℝ → ℝ) :
+    realConvolutionFun f g =
+      MeasureTheory.convolution f g (ContinuousLinearMap.mul ℝ ℝ) MeasureTheory.MeasureSpace.volume := by
+  funext x
+  simpa [realConvolutionFun] using (MeasureTheory.convolution_mul_swap
+    (μ := (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure ℝ)) (f := f) (g := g) (x := x)).symm
+
+/-- The convolution of two compactly supported real functions is compactly supported. -/
+theorem isCompactlySupported_convolution
+    (u v : ℝ → ℝ) (hu : IsCompactlySupported u) (hv : IsCompactlySupported v) :
+    IsCompactlySupported (realConvolutionFun u v) := by
+  rw [isCompactlySupported_iff_hasCompactSupport, realConvolutionFun_eq_convolution]
+  exact HasCompactSupport.convolution (ContinuousLinearMap.mul ℝ ℝ)
+    (IsCompactlySupported.hasCompactSupport u hu)
+    (IsCompactlySupported.hasCompactSupport v hv)
+
+/-- Convolution is additive in its right argument for continuous functions whose right factors have compact support. -/
+lemma convolution_add_right
+    (u v w : ℝ → ℝ) (hu : Continuous u) (hv : Continuous v) (hw : Continuous w)
+    (hvs : IsCompactlySupported v) (hws : IsCompactlySupported w) :
+    ∀ x : ℝ,
+      realConvolutionFun u (fun t => v t + w t) x =
+        realConvolutionFun u v x + realConvolutionFun u w x := by
+  let L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ
+  have hvs' : HasCompactSupport v :=
+    IsCompactlySupported.hasCompactSupport v hvs
+  have hws' : HasCompactSupport w :=
+    IsCompactlySupported.hasCompactSupport w hws
+  have hconv_v : MeasureTheory.ConvolutionExists u v L MeasureTheory.MeasureSpace.volume :=
+    hvs'.convolutionExists_right (L := L) hu.locallyIntegrable hv
+  have hconv_w : MeasureTheory.ConvolutionExists u w L MeasureTheory.MeasureSpace.volume :=
+    hws'.convolutionExists_right (L := L) hu.locallyIntegrable hw
+  have hdistrib :
+      MeasureTheory.convolution u (v + w) L MeasureTheory.MeasureSpace.volume =
+        MeasureTheory.convolution u v L MeasureTheory.MeasureSpace.volume +
+          MeasureTheory.convolution u w L MeasureTheory.MeasureSpace.volume :=
+    MeasureTheory.ConvolutionExists.distrib_add (L := L) (μ := MeasureTheory.MeasureSpace.volume) hconv_v hconv_w
+  intro x
+  have hdistrib_x := congrArg (fun F : ℝ → ℝ => F x) hdistrib
+  have hadd_fun : (fun t : ℝ => v t + w t) = v + w := rfl
+  rw [hadd_fun]
+  simpa [Pi.add_apply, L, realConvolutionFun_eq_convolution] using hdistrib_x
+
+/-- Continuous compactly supported real functions have continuous compactly supported convolution, with commutativity, right additivity, and both scalar identities. -/
+theorem convolution_basic_properties
+    (f g h : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
+    (hfs : IsCompactlySupported f) (hgs : IsCompactlySupported g)
+    (hhs : IsCompactlySupported h) :
+    (Continuous (realConvolutionFun f g) ∧ IsCompactlySupported (realConvolutionFun f g)) ∧
+      (∀ x : ℝ, realConvolutionFun f g x = realConvolutionFun g f x) ∧
+        (∀ x : ℝ,
+          realConvolutionFun f (fun t => g t + h t) x =
+            realConvolutionFun f g x + realConvolutionFun f h x) ∧
+          (∀ c x : ℝ,
+            realConvolutionFun f (fun t => c * g t) x =
+              realConvolutionFun (fun t => c * f t) g x ∧
+            realConvolutionFun f (fun t => c * g t) x =
+              c * realConvolutionFun f g x) := by
+  let L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ
+  have hgs' : HasCompactSupport g :=
+    IsCompactlySupported.hasCompactSupport g hgs
+  have hcont_conv :
+      Continuous (MeasureTheory.convolution f g L MeasureTheory.MeasureSpace.volume) :=
+    hgs'.continuous_convolution_right (L := L) hf.locallyIntegrable hg
+  have hcont : Continuous (realConvolutionFun f g) := by
+    simpa [L, realConvolutionFun_eq_convolution] using hcont_conv
+  have hcomp : IsCompactlySupported (realConvolutionFun f g) :=
+    isCompactlySupported_convolution f g hfs hgs
+  have hmul_flip : L.flip = L := by
+    ext
+    exact mul_comm _ _
+  have hflip :
+      MeasureTheory.convolution g f L MeasureTheory.MeasureSpace.volume =
+        MeasureTheory.convolution f g L MeasureTheory.MeasureSpace.volume := by
+    simpa [hmul_flip, L] using
+      (MeasureTheory.convolution_flip (L := L)
+        (μ := (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure ℝ)) (f := f) (g := g))
+  have hcomm : ∀ x : ℝ, realConvolutionFun f g x = realConvolutionFun g f x := by
+    intro x
+    have hflip_x := congrArg (fun F : ℝ → ℝ => F x) hflip
+    simpa [L, realConvolutionFun_eq_convolution] using hflip_x.symm
+  have hadd :
+      ∀ x : ℝ,
+        realConvolutionFun f (fun t => g t + h t) x =
+          realConvolutionFun f g x + realConvolutionFun f h x :=
+    convolution_add_right f g h hf hg hh hgs hhs
+  have hsmul_right :
+      ∀ c x : ℝ,
+        realConvolutionFun f (fun t => c * g t) x = c * realConvolutionFun f g x := by
+    intro c x
+    have hconv_smul :=
+      MeasureTheory.convolution_smul (L := L) (μ := MeasureTheory.MeasureSpace.volume)
+        (f := f) (g := g) (y := c)
+    have hconv_smul_x := congrArg (fun F : ℝ → ℝ => F x) hconv_smul
+    have hsmul_fun : (fun t : ℝ => c * g t) = c • g := by
+      funext t
+      simp [Pi.smul_apply]
+    rw [hsmul_fun]
+    simpa [L, Pi.smul_apply, realConvolutionFun_eq_convolution] using hconv_smul_x
+  have hsmul_left :
+      ∀ c x : ℝ,
+        realConvolutionFun (fun t => c * f t) g x = c * realConvolutionFun f g x := by
+    intro c x
+    have hsmul_conv :=
+      MeasureTheory.smul_convolution (L := L) (μ := MeasureTheory.MeasureSpace.volume)
+        (f := f) (g := g) (y := c)
+    have hsmul_conv_x := congrArg (fun F : ℝ → ℝ => F x) hsmul_conv
+    have hsmul_fun : (fun t : ℝ => c * f t) = c • f := by
+      funext t
+      simp [Pi.smul_apply]
+    rw [hsmul_fun]
+    simpa [L, Pi.smul_apply, realConvolutionFun_eq_convolution] using hsmul_conv_x
+  refine ⟨⟨hcont, hcomp⟩, hcomm, hadd, ?_⟩
+  intro c x
+  constructor
+  · calc
+      realConvolutionFun f (fun t => c * g t) x = c * realConvolutionFun f g x := hsmul_right c x
+      _ = realConvolutionFun (fun t => c * f t) g x := (hsmul_left c x).symm
+  · exact hsmul_right c x

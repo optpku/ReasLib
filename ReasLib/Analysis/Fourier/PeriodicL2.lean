@@ -810,3 +810,87 @@ lemma addPeriodicFunction_apply
 lemma smulPeriodicFunction_apply
     (c : ℂ) (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (x : ℝ) :
     (smulPeriodicFunction c f).1 x = c * f.1 x := rfl
+
+namespace PeriodicL2
+
+/-- The integral pairing is additive in its first argument. -/
+lemma inner_add_left (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
+    periodicInnerProduct (addPeriodicFunction f g) h =
+      periodicInnerProduct f h + periodicInnerProduct g h := by
+  have hIntF :
+      MeasureTheory.IntegrableOn (fun x : ℝ => f.1 x * star (h.1 x)) (Set.Icc (0 : ℝ) 1) :=
+    periodicInnerProduct_integrableOn_integrand f h
+  have hIntG :
+      MeasureTheory.IntegrableOn (fun x : ℝ => g.1 x * star (h.1 x)) (Set.Icc (0 : ℝ) 1) :=
+    periodicInnerProduct_integrableOn_integrand g h
+  calc
+    periodicInnerProduct (addPeriodicFunction f g) h
+        = ∫ x in Set.Icc (0 : ℝ) 1, (f.1 + g.1) x * star (h.1 x) := rfl
+    _ = ∫ x in Set.Icc (0 : ℝ) 1, (f.1 x * star (h.1 x) + g.1 x * star (h.1 x)) := by
+          refine MeasureTheory.integral_congr_ae ?_
+          filter_upwards with x
+          exact PeriodicL2.add_integrand_expand f g h x
+    _ = (∫ x in Set.Icc (0 : ℝ) 1, f.1 x * star (h.1 x)) +
+          (∫ x in Set.Icc (0 : ℝ) 1, g.1 x * star (h.1 x)) := by
+          simpa using
+            (MeasureTheory.integral_add
+              (μ := MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)) hIntF hIntG)
+    _ = periodicInnerProduct f h + periodicInnerProduct g h := rfl
+
+/-- The integral pairing is complex linear under scaling in its first argument. -/
+lemma inner_smul_left (c : ℂ) (f g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
+    periodicInnerProduct (smulPeriodicFunction c f) g = c * periodicInnerProduct f g := by
+  calc
+    periodicInnerProduct (smulPeriodicFunction c f) g
+        = ∫ x in Set.Icc (0 : ℝ) 1, (c • f.1) x * star (g.1 x) := rfl
+    _ = ∫ x in Set.Icc (0 : ℝ) 1, c * (f.1 x * star (g.1 x)) := by
+          refine MeasureTheory.integral_congr_ae ?_
+          filter_upwards with x
+          exact PeriodicL2.smul_integrand_factor c f g x
+    _ = c * (∫ x in Set.Icc (0 : ℝ) 1, f.1 x * star (g.1 x)) := by
+          simpa using
+            (MeasureTheory.integral_const_mul
+              (μ := MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)) c
+              (fun x : ℝ => f.1 x * star (g.1 x)))
+    _ = c * periodicInnerProduct f g := by rfl
+
+/-- The integral pairing is additive in its second argument. -/
+lemma inner_add_right (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
+    periodicInnerProduct f (addPeriodicFunction g h) =
+      periodicInnerProduct f g + periodicInnerProduct f h := by
+  rw [periodicInnerProduct_hermitian (addPeriodicFunction g h) f, inner_add_left, star_add,
+    ← periodicInnerProduct_hermitian g f, ← periodicInnerProduct_hermitian h f]
+
+/-- Scaling the second argument conjugates the scalar in the integral pairing. -/
+lemma inner_smul_right (c : ℂ) (f g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
+    periodicInnerProduct f (smulPeriodicFunction c g) =
+      star c * periodicInnerProduct f g := by
+  rw [periodicInnerProduct_hermitian (smulPeriodicFunction c g) f, inner_smul_left, star_mul',
+    ← periodicInnerProduct_hermitian g f]
+
+/-- For continuous one-periodic complex functions, the integral pairing over the closed unit
+interval is additive and complex linear under scaling in its first argument. -/
+lemma inner_linearity_first
+    (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (c : ℂ) :
+    periodicInnerProduct (addPeriodicFunction f g) h =
+      periodicInnerProduct f h + periodicInnerProduct g h ∧
+      periodicInnerProduct (smulPeriodicFunction c f) g = c * periodicInnerProduct f g :=
+  ⟨inner_add_left f g h, inner_smul_left c f g⟩
+
+/-- For continuous one-periodic complex functions, the integral pairing over the closed unit
+interval is additive and conjugate linear under scaling in its second argument. -/
+lemma inner_antilinearity_second
+    (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (c : ℂ) :
+    periodicInnerProduct f (addPeriodicFunction g h) =
+      periodicInnerProduct f g + periodicInnerProduct f h ∧
+      periodicInnerProduct f (smulPeriodicFunction c g) = star c * periodicInnerProduct f g :=
+  ⟨inner_add_right f g h, inner_smul_right c f g⟩
+
+/-- A nonzero continuous one-periodic complex function has strictly positive `L^2` norm. -/
+lemma norm_pos_of_nonzero
+    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1})
+    (hne : f.1 ≠ 0) :
+    0 < periodicL2Norm f :=
+  Real.sqrt_pos.2 (periodicInnerProduct_re_pos_of_nonzero f hne)
+
+end PeriodicL2

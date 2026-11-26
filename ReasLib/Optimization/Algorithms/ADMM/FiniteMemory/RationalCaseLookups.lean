@@ -198,6 +198,10 @@ namespace ADMM.FiniteMemory.Reconstruction
 @[simp] theorem caseTwo_zeta :
     caseTwo.zeta = (1 / 10000) := rfl
 
+/-- The memory-six certificate selects `17/10` at the lower endpoint. -/
+@[simp] theorem caseTwo_endpointGamma_lower :
+    endpointGamma caseTwo .lower = (17 / 10) := rfl
+
 /-- Selecting the upper endpoint of the memory-six certificate gives `187 / 100`. -/
 @[simp] theorem caseTwo_endpointGamma_upper :
     endpointGamma caseTwo .upper = (187 / 100) := rfl
@@ -717,6 +721,726 @@ namespace ADMM.FiniteMemory.Reconstruction
 /-- The omitted memory-six diagonal interpolation weight for block `J` at index `5` is zero. -/
 @[simp] theorem caseTwo_packedMuValue_J_6_5 :
     packedMuValue caseTwo .J (some 5) 5 = 0 := rfl
+
+/-- The entry at row `(0, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_0 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (0, 0) = (254526940 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_1 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (0, 1) = (-1773300 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_2 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (1, 0) = (-115651940 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_3 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (1, 1) = (233347933 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_4 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (2, 0) = (-206761880 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_5 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (2, 1) = (106990111 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_6 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (3, 0) = (80119360 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_7 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (3, 1) = (22397480 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_8 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (4, 0) = (1429780 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_9 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (4, 1) = (-19274240 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_10 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (5, 0) = (-3390940 / 2000000000) := rfl
+
+/-- The entry at row `(0, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_0_11 :
+    upperTriangleMatrix caseTwo .lower (0, 0) (5, 1) = (8666820 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_0 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (0, 0) = (-1773300 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_1 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (0, 1) = (267615550 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_2 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (1, 0) = (-105587253 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_3 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (1, 1) = (-34160840 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_4 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (2, 0) = (24380920 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_5 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (2, 1) = (-211999700 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_6 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (3, 0) = (82849553 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_7 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (3, 1) = (21758560 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_8 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (4, 0) = (686560 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_9 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (4, 1) = (-22396340 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_10 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (5, 0) = (-441240 / 2000000000) := rfl
+
+/-- The entry at row `(0, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_1_11 :
+    upperTriangleMatrix caseTwo .lower (0, 1) (5, 1) = (5546720 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_0 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (0, 0) = (-115651940 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_1 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (0, 1) = (-105587253 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_2 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (1, 0) = (210460900 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_3 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (1, 1) = (-317196584 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_4 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (2, 0) = (6992160 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_5 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (2, 1) = (23016720 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_6 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (3, 0) = (-180910100 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_7 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (3, 1) = (-1359880 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_8 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (4, 0) = (77233260 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_9 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (4, 1) = (28317080 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_10 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (5, 0) = (1860140 / 2000000000) := rfl
+
+/-- The entry at row `(1, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_2_11 :
+    upperTriangleMatrix caseTwo .lower (1, 0) (5, 1) = (-23460860 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_0 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (0, 0) = (233347933 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_1 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (0, 1) = (-34160840 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_2 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (1, 0) = (-317196584 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_3 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (1, 1) = (62340840 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_4 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (2, 0) = (92380500 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_5 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (2, 1) = (-4948140 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_6 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (3, 0) = (-56995260 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_7 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (3, 1) = (-41273200 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_8 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (4, 0) = (53053511 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_9 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (4, 1) = (20695420 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_10 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (5, 0) = (2848580 / 2000000000) := rfl
+
+/-- The entry at row `(1, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_3_11 :
+    upperTriangleMatrix caseTwo .lower (1, 1) (5, 1) = (-6319160 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_0 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (0, 0) = (-206761880 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_1 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (0, 1) = (24380920 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_2 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (1, 0) = (6992160 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_3 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (1, 1) = (92380500 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_4 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (2, 0) = (367497500 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_5 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (2, 1) = (-116658401 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_6 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (3, 0) = (-78694560 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_7 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (3, 1) = (-4591880 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_8 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (4, 0) = (-150829580 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_9 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (4, 1) = (-1358280 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_10 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (5, 0) = (58242960 / 2000000000) := rfl
+
+/-- The entry at row `(2, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_4_11 :
+    upperTriangleMatrix caseTwo .lower (2, 0) (5, 1) = (18281840 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_0 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (0, 0) = (106990111 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_1 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (0, 1) = (-211999700 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_2 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (1, 0) = (23016720 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_3 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (1, 1) = (-4948140 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_4 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (2, 0) = (-116658401 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_5 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (2, 1) = (253737411 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_6 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (3, 0) = (-2453280 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_7 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (3, 1) = (-30931720 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_8 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (4, 0) = (-43982680 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_9 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (4, 1) = (-32853620 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_10 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (5, 0) = (35386110 / 2000000000) := rfl
+
+/-- The entry at row `(2, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_5_11 :
+    upperTriangleMatrix caseTwo .lower (2, 1) (5, 1) = (15542660 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_0 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (0, 0) = (80119360 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_1 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (0, 1) = (82849553 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_2 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (1, 0) = (-180910100 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_3 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (1, 1) = (-56995260 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_4 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (2, 0) = (-78694560 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_5 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (2, 1) = (-2453280 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_6 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (3, 0) = (319380380 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_7 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (3, 1) = (1200900 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_8 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (4, 0) = (-73531000 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_9 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (4, 1) = (-872000 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_10 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (5, 0) = (-107123120 / 2000000000) := rfl
+
+/-- The entry at row `(3, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_6_11 :
+    upperTriangleMatrix caseTwo .lower (3, 0) (5, 1) = (-3171700 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_0 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (0, 0) = (22397480 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_1 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (0, 1) = (21758560 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_2 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (1, 0) = (-1359880 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_3 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (1, 1) = (-41273200 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_4 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (2, 0) = (-4591880 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_5 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (2, 1) = (-30931720 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_6 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (3, 0) = (1200900 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_7 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (3, 1) = (116489531 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_8 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (4, 0) = (-8015640 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_9 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (4, 1) = (-28196560 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_10 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (5, 0) = (-31569320 / 2000000000) := rfl
+
+/-- The entry at row `(3, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_7_11 :
+    upperTriangleMatrix caseTwo .lower (3, 1) (5, 1) = (-24046680 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_0 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (0, 0) = (1429780 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_1 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (0, 1) = (686560 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_2 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (1, 0) = (77233260 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_3 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (1, 1) = (53053511 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_4 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (2, 0) = (-150829580 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_5 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (2, 1) = (-43982680 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_6 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (3, 0) = (-73531000 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_7 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (3, 1) = (-8015640 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_8 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (4, 0) = (232208080 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_9 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (4, 1) = (-5733040 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_10 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (5, 0) = (-41518000 / 2000000000) := rfl
+
+/-- The entry at row `(4, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_8_11 :
+    upperTriangleMatrix caseTwo .lower (4, 0) (5, 1) = (5807920 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_0 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (0, 0) = (-19274240 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_1 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (0, 1) = (-22396340 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_2 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (1, 0) = (28317080 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_3 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (1, 1) = (20695420 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_4 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (2, 0) = (-1358280 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_5 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (2, 1) = (-32853620 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_6 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (3, 0) = (-872000 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_7 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (3, 1) = (-28196560 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_8 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (4, 0) = (-5733040 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_9 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (4, 1) = (70325555 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_10 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (5, 0) = (4798740 / 2000000000) := rfl
+
+/-- The entry at row `(4, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_9_11 :
+    upperTriangleMatrix caseTwo .lower (4, 1) (5, 1) = (-19629160 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_0 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (0, 0) = (-3390940 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_1 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (0, 1) = (-441240 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_2 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (1, 0) = (1860140 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_3 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (1, 1) = (2848580 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_4 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (2, 0) = (58242960 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_5 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (2, 1) = (35386110 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_6 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (3, 0) = (-107123120 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_7 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (3, 1) = (-31569320 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_8 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (4, 0) = (-41518000 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_9 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (4, 1) = (4798740 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_10 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (5, 0) = (153689580 / 2000000000) := rfl
+
+/-- The entry at row `(5, 0)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_10_11 :
+    upperTriangleMatrix caseTwo .lower (5, 0) (5, 1) = (-2006000 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(0, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_0 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (0, 0) = (8666820 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(0, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_1 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (0, 1) = (5546720 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(1, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_2 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (1, 0) = (-23460860 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(1, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_3 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (1, 1) = (-6319160 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(2, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_4 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (2, 0) = (18281840 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(2, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_5 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (2, 1) = (15542660 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(3, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_6 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (3, 0) = (-3171700 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(3, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_7 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (3, 1) = (-24046680 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(4, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_8 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (4, 0) = (5807920 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(4, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_9 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (4, 1) = (-19629160 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(5, 0)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_10 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (5, 0) = (-2006000 / 2000000000) := rfl
+
+/-- The entry at row `(5, 1)` and column `(5, 1)` of the
+memory-six lower-endpoint principal block. -/
+@[simp] theorem caseTwo_upperTriangleMatrix_lower_11_11 :
+    upperTriangleMatrix caseTwo .lower (5, 1) (5, 1) = (59936690 / 2000000000) := rfl
 
 /-- The upper-endpoint principal block of the memory-six certificate has entry `2544838200 /
 20000000000` at row `(0, 0)` and column `(0, 0)`. -/
@@ -1461,6 +2185,10 @@ namespace ADMM.FiniteMemory.Reconstruction
 /-- The endpoint parameter selected by `.lower` for `caseThree` is `187 / 100`. -/
 @[simp] theorem caseThree_endpointGamma_lower :
     endpointGamma caseThree .lower = (187 / 100) := rfl
+
+/-- The upper parameter endpoint selected from the memory-eight certificate is `47 / 25`. -/
+@[simp] theorem caseThree_endpointGamma_upper :
+    endpointGamma caseThree .upper = (47 / 25) := rfl
 
 /-- The negative-direction lag weight of `caseThree` for block `F` at index `0` is `96 /
 30000000000`. -/
@@ -3621,5 +4349,1285 @@ namespace ADMM.FiniteMemory.Reconstruction
 `59967181377 / 6000000000000`. -/
 @[simp] theorem caseThree_upperTriangleMatrix_lower_15_15 :
     upperTriangleMatrix caseThree .lower (7, 1) (7, 1) = (59967181377 / 6000000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(0, 0)` is
+`195032291250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_0 :
+    upperTriangleMatrix caseThree .upper (0, 0) (0, 0) = (195032291250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(0, 1)` is
+`3040240800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_1 :
+    upperTriangleMatrix caseThree .upper (0, 0) (0, 1) = (3040240800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(1, 0)` is
+`-93976427100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_2 :
+    upperTriangleMatrix caseThree .upper (0, 0) (1, 0) = (-93976427100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(1, 1)` is
+`177460931291 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_3 :
+    upperTriangleMatrix caseThree .upper (0, 0) (1, 1) = (177460931291 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(2, 0)` is
+`-157107010200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_4 :
+    upperTriangleMatrix caseThree .upper (0, 0) (2, 0) = (-157107010200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(2, 1)` is
+`156018054471 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_5 :
+    upperTriangleMatrix caseThree .upper (0, 0) (2, 1) = (156018054471 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(3, 0)` is
+`58134814650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_6 :
+    upperTriangleMatrix caseThree .upper (0, 0) (3, 0) = (58134814650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(3, 1)` is
+`1109074500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_7 :
+    upperTriangleMatrix caseThree .upper (0, 0) (3, 1) = (1109074500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(4, 0)` is
+`-2311407600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_8 :
+    upperTriangleMatrix caseThree .upper (0, 0) (4, 0) = (-2311407600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(4, 1)` is
+`-24984188250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_9 :
+    upperTriangleMatrix caseThree .upper (0, 0) (4, 1) = (-24984188250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(5, 0)` is
+`941234400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_10 :
+    upperTriangleMatrix caseThree .upper (0, 0) (5, 0) = (941234400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(5, 1)` is
+`5226392700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_11 :
+    upperTriangleMatrix caseThree .upper (0, 0) (5, 1) = (5226392700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(6, 0)` is
+`2526766050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_12 :
+    upperTriangleMatrix caseThree .upper (0, 0) (6, 0) = (2526766050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(6, 1)` is
+`-3259164900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_13 :
+    upperTriangleMatrix caseThree .upper (0, 0) (6, 1) = (-3259164900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(7, 0)` is
+`1474975200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_14 :
+    upperTriangleMatrix caseThree .upper (0, 0) (7, 0) = (1474975200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 0)` and column `(7, 1)` is
+`4377027600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_0_15 :
+    upperTriangleMatrix caseThree .upper (0, 0) (7, 1) = (4377027600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(0, 0)` is
+`3040240800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_0 :
+    upperTriangleMatrix caseThree .upper (0, 1) (0, 0) = (3040240800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(0, 1)` is
+`196524304512 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_1 :
+    upperTriangleMatrix caseThree .upper (0, 1) (0, 1) = (196524304512 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(1, 0)` is
+`-95972251833 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_2 :
+    upperTriangleMatrix caseThree .upper (0, 1) (1, 0) = (-95972251833 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(1, 1)` is
+`-10636530750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_3 :
+    upperTriangleMatrix caseThree .upper (0, 1) (1, 1) = (-10636530750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(2, 0)` is
+`33721362300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_4 :
+    upperTriangleMatrix caseThree .upper (0, 1) (2, 0) = (33721362300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(2, 1)` is
+`-158311675350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_5 :
+    upperTriangleMatrix caseThree .upper (0, 1) (2, 1) = (-158311675350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(3, 0)` is
+`59921569233 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_6 :
+    upperTriangleMatrix caseThree .upper (0, 1) (3, 0) = (59921569233 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(3, 1)` is
+`1084542600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_7 :
+    upperTriangleMatrix caseThree .upper (0, 1) (3, 1) = (1084542600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(4, 0)` is
+`-2319690150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_8 :
+    upperTriangleMatrix caseThree .upper (0, 1) (4, 0) = (-2319690150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(4, 1)` is
+`-25667550300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_9 :
+    upperTriangleMatrix caseThree .upper (0, 1) (4, 1) = (-25667550300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(5, 0)` is
+`277821900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_10 :
+    upperTriangleMatrix caseThree .upper (0, 1) (5, 0) = (277821900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(5, 1)` is
+`5966956800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_11 :
+    upperTriangleMatrix caseThree .upper (0, 1) (5, 1) = (5966956800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(6, 0)` is
+`998953200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_12 :
+    upperTriangleMatrix caseThree .upper (0, 1) (6, 0) = (998953200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(6, 1)` is
+`-3295827000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_13 :
+    upperTriangleMatrix caseThree .upper (0, 1) (6, 1) = (-3295827000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(7, 0)` is
+`1506985200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_14 :
+    upperTriangleMatrix caseThree .upper (0, 1) (7, 0) = (1506985200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(0, 1)` and column `(7, 1)` is
+`345869850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_1_15 :
+    upperTriangleMatrix caseThree .upper (0, 1) (7, 1) = (345869850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(0, 0)` is
+`-93976427100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_0 :
+    upperTriangleMatrix caseThree .upper (1, 0) (0, 0) = (-93976427100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(0, 1)` is
+`-95972251833 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_1 :
+    upperTriangleMatrix caseThree .upper (1, 0) (0, 1) = (-95972251833 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(1, 0)` is
+`179045450250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_2 :
+    upperTriangleMatrix caseThree .upper (1, 0) (1, 0) = (179045450250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(1, 1)` is
+`-260812432391 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_3 :
+    upperTriangleMatrix caseThree .upper (1, 0) (1, 1) = (-260812432391 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(2, 0)` is
+`-10101601050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_4 :
+    upperTriangleMatrix caseThree .upper (1, 0) (2, 0) = (-10101601050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(2, 1)` is
+`-55363079400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_5 :
+    upperTriangleMatrix caseThree .upper (1, 0) (2, 1) = (-55363079400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(3, 0)` is
+`-132867226050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_6 :
+    upperTriangleMatrix caseThree .upper (1, 0) (3, 0) = (-132867226050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(3, 1)` is
+`74041553115 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_7 :
+    upperTriangleMatrix caseThree .upper (1, 0) (3, 1) = (74041553115 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(4, 0)` is
+`56339298300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_8 :
+    upperTriangleMatrix caseThree .upper (1, 0) (4, 0) = (56339298300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(4, 1)` is
+`9512797050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_9 :
+    upperTriangleMatrix caseThree .upper (1, 0) (4, 1) = (9512797050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(5, 0)` is
+`-1260746850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_10 :
+    upperTriangleMatrix caseThree .upper (1, 0) (5, 0) = (-1260746850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(5, 1)` is
+`-30490422000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_11 :
+    upperTriangleMatrix caseThree .upper (1, 0) (5, 1) = (-30490422000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(6, 0)` is
+`-829650750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_12 :
+    upperTriangleMatrix caseThree .upper (1, 0) (6, 0) = (-829650750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(6, 1)` is
+`5182886400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_13 :
+    upperTriangleMatrix caseThree .upper (1, 0) (6, 1) = (5182886400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(7, 0)` is
+`2995780350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_14 :
+    upperTriangleMatrix caseThree .upper (1, 0) (7, 0) = (2995780350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 0)` and column `(7, 1)` is
+`-3731532900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_2_15 :
+    upperTriangleMatrix caseThree .upper (1, 0) (7, 1) = (-3731532900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(0, 0)` is
+`177460931291 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_0 :
+    upperTriangleMatrix caseThree .upper (1, 1) (0, 0) = (177460931291 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(0, 1)` is
+`-10636530750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_1 :
+    upperTriangleMatrix caseThree .upper (1, 1) (0, 1) = (-10636530750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(1, 0)` is
+`-260812432391 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_2 :
+    upperTriangleMatrix caseThree .upper (1, 1) (1, 0) = (-260812432391 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(1, 1)` is
+`20005963413 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_3 :
+    upperTriangleMatrix caseThree .upper (1, 1) (1, 1) = (20005963413 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(2, 0)` is
+`81281590200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_4 :
+    upperTriangleMatrix caseThree .upper (1, 1) (2, 0) = (81281590200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(2, 1)` is
+`-3900846600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_5 :
+    upperTriangleMatrix caseThree .upper (1, 1) (2, 1) = (-3900846600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(3, 0)` is
+`-24791017800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_6 :
+    upperTriangleMatrix caseThree .upper (1, 1) (3, 0) = (-24791017800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(3, 1)` is
+`-6430787700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_7 :
+    upperTriangleMatrix caseThree .upper (1, 1) (3, 1) = (-6430787700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(4, 0)` is
+`31670559600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_8 :
+    upperTriangleMatrix caseThree .upper (1, 1) (4, 0) = (31670559600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(4, 1)` is
+`1688791500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_9 :
+    upperTriangleMatrix caseThree .upper (1, 1) (4, 1) = (1688791500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(5, 0)` is
+`-1961704500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_10 :
+    upperTriangleMatrix caseThree .upper (1, 1) (5, 0) = (-1961704500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(5, 1)` is
+`-5422926900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_11 :
+    upperTriangleMatrix caseThree .upper (1, 1) (5, 1) = (-5422926900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(6, 0)` is
+`-3420343350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_12 :
+    upperTriangleMatrix caseThree .upper (1, 1) (6, 0) = (-3420343350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(6, 1)` is
+`6169540950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_13 :
+    upperTriangleMatrix caseThree .upper (1, 1) (6, 1) = (6169540950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(7, 0)` is
+`545930250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_14 :
+    upperTriangleMatrix caseThree .upper (1, 1) (7, 0) = (545930250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(1, 1)` and column `(7, 1)` is
+`-1495288500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_3_15 :
+    upperTriangleMatrix caseThree .upper (1, 1) (7, 1) = (-1495288500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(0, 0)` is
+`-157107010200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_0 :
+    upperTriangleMatrix caseThree .upper (2, 0) (0, 0) = (-157107010200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(0, 1)` is
+`33721362300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_1 :
+    upperTriangleMatrix caseThree .upper (2, 0) (0, 1) = (33721362300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(1, 0)` is
+`-10101601050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_2 :
+    upperTriangleMatrix caseThree .upper (2, 0) (1, 0) = (-10101601050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(1, 1)` is
+`81281590200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_3 :
+    upperTriangleMatrix caseThree .upper (2, 0) (1, 1) = (81281590200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(2, 0)` is
+`313760979600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_4 :
+    upperTriangleMatrix caseThree .upper (2, 0) (2, 0) = (313760979600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(2, 1)` is
+`-109247311371 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_5 :
+    upperTriangleMatrix caseThree .upper (2, 0) (2, 1) = (-109247311371 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(3, 0)` is
+`-80336715450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_6 :
+    upperTriangleMatrix caseThree .upper (2, 0) (3, 0) = (-80336715450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(3, 1)` is
+`-61967640000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_7 :
+    upperTriangleMatrix caseThree .upper (2, 0) (3, 1) = (-61967640000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(4, 0)` is
+`-112973188500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_8 :
+    upperTriangleMatrix caseThree .upper (2, 0) (4, 0) = (-112973188500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(4, 1)` is
+`69846508500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_9 :
+    upperTriangleMatrix caseThree .upper (2, 0) (4, 1) = (69846508500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(5, 0)` is
+`47734785150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_10 :
+    upperTriangleMatrix caseThree .upper (2, 0) (5, 0) = (47734785150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(5, 1)` is
+`6380743650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_11 :
+    upperTriangleMatrix caseThree .upper (2, 0) (5, 1) = (6380743650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(6, 0)` is
+`4199451000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_12 :
+    upperTriangleMatrix caseThree .upper (2, 0) (6, 0) = (4199451000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(6, 1)` is
+`-24373934550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_13 :
+    upperTriangleMatrix caseThree .upper (2, 0) (6, 1) = (-24373934550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(7, 0)` is
+`-12393692550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_14 :
+    upperTriangleMatrix caseThree .upper (2, 0) (7, 0) = (-12393692550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 0)` and column `(7, 1)` is
+`2790529800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_4_15 :
+    upperTriangleMatrix caseThree .upper (2, 0) (7, 1) = (2790529800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(0, 0)` is
+`156018054471 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_0 :
+    upperTriangleMatrix caseThree .upper (2, 1) (0, 0) = (156018054471 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(0, 1)` is
+`-158311675350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_1 :
+    upperTriangleMatrix caseThree .upper (2, 1) (0, 1) = (-158311675350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(1, 0)` is
+`-55363079400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_2 :
+    upperTriangleMatrix caseThree .upper (2, 1) (1, 0) = (-55363079400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(1, 1)` is
+`-3900846600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_3 :
+    upperTriangleMatrix caseThree .upper (2, 1) (1, 1) = (-3900846600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(2, 0)` is
+`-109247311371 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_4 :
+    upperTriangleMatrix caseThree .upper (2, 1) (2, 0) = (-109247311371 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(2, 1)` is
+`172936649154 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_5 :
+    upperTriangleMatrix caseThree .upper (2, 1) (2, 1) = (172936649154 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(3, 0)` is
+`6575555400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_6 :
+    upperTriangleMatrix caseThree .upper (2, 1) (3, 0) = (6575555400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(3, 1)` is
+`-12456455700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_7 :
+    upperTriangleMatrix caseThree .upper (2, 1) (3, 1) = (-12456455700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(4, 0)` is
+`-20241259800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_8 :
+    upperTriangleMatrix caseThree .upper (2, 1) (4, 0) = (-20241259800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(4, 1)` is
+`-5917044000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_9 :
+    upperTriangleMatrix caseThree .upper (2, 1) (4, 1) = (-5917044000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(5, 0)` is
+`25677525000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_10 :
+    upperTriangleMatrix caseThree .upper (2, 1) (5, 0) = (25677525000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(5, 1)` is
+`1133220600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_11 :
+    upperTriangleMatrix caseThree .upper (2, 1) (5, 1) = (1133220600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(6, 0)` is
+`-928667100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_12 :
+    upperTriangleMatrix caseThree .upper (2, 1) (6, 0) = (-928667100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(6, 1)` is
+`-4022836950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_13 :
+    upperTriangleMatrix caseThree .upper (2, 1) (6, 1) = (-4022836950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(7, 0)` is
+`-3166504050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_14 :
+    upperTriangleMatrix caseThree .upper (2, 1) (7, 0) = (-3166504050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(2, 1)` and column `(7, 1)` is
+`4939271100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_5_15 :
+    upperTriangleMatrix caseThree .upper (2, 1) (7, 1) = (4939271100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(0, 0)` is
+`58134814650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_0 :
+    upperTriangleMatrix caseThree .upper (3, 0) (0, 0) = (58134814650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(0, 1)` is
+`59921569233 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_1 :
+    upperTriangleMatrix caseThree .upper (3, 0) (0, 1) = (59921569233 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(1, 0)` is
+`-132867226050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_2 :
+    upperTriangleMatrix caseThree .upper (3, 0) (1, 0) = (-132867226050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(1, 1)` is
+`-24791017800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_3 :
+    upperTriangleMatrix caseThree .upper (3, 0) (1, 1) = (-24791017800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(2, 0)` is
+`-80336715450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_4 :
+    upperTriangleMatrix caseThree .upper (3, 0) (2, 0) = (-80336715450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(2, 1)` is
+`6575555400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_5 :
+    upperTriangleMatrix caseThree .upper (3, 0) (2, 1) = (6575555400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(3, 0)` is
+`274736381100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_6 :
+    upperTriangleMatrix caseThree .upper (3, 0) (3, 0) = (274736381100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(3, 1)` is
+`-13379004750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_7 :
+    upperTriangleMatrix caseThree .upper (3, 0) (3, 1) = (-13379004750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(4, 0)` is
+`-65271426750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_8 :
+    upperTriangleMatrix caseThree .upper (3, 0) (4, 0) = (-65271426750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(4, 1)` is
+`-51517675650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_9 :
+    upperTriangleMatrix caseThree .upper (3, 0) (4, 1) = (-51517675650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(5, 0)` is
+`-90796928400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_10 :
+    upperTriangleMatrix caseThree .upper (3, 0) (5, 0) = (-90796928400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(5, 1)` is
+`55006517004 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_11 :
+    upperTriangleMatrix caseThree .upper (3, 0) (5, 1) = (55006517004 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(6, 0)` is
+`34424047650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_12 :
+    upperTriangleMatrix caseThree .upper (3, 0) (6, 0) = (34424047650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(6, 1)` is
+`2243843850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_13 :
+    upperTriangleMatrix caseThree .upper (3, 0) (6, 1) = (2243843850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(7, 0)` is
+`10689057600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_14 :
+    upperTriangleMatrix caseThree .upper (3, 0) (7, 0) = (10689057600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 0)` and column `(7, 1)` is
+`-16824568800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_6_15 :
+    upperTriangleMatrix caseThree .upper (3, 0) (7, 1) = (-16824568800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(0, 0)` is
+`1109074500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_0 :
+    upperTriangleMatrix caseThree .upper (3, 1) (0, 0) = (1109074500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(0, 1)` is
+`1084542600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_1 :
+    upperTriangleMatrix caseThree .upper (3, 1) (0, 1) = (1084542600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(1, 0)` is
+`74041553115 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_2 :
+    upperTriangleMatrix caseThree .upper (3, 1) (1, 0) = (74041553115 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(1, 1)` is
+`-6430787700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_3 :
+    upperTriangleMatrix caseThree .upper (3, 1) (1, 1) = (-6430787700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(2, 0)` is
+`-61967640000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_4 :
+    upperTriangleMatrix caseThree .upper (3, 1) (2, 0) = (-61967640000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(2, 1)` is
+`-12456455700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_5 :
+    upperTriangleMatrix caseThree .upper (3, 1) (2, 1) = (-12456455700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(3, 0)` is
+`-13379004750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_6 :
+    upperTriangleMatrix caseThree .upper (3, 1) (3, 0) = (-13379004750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(3, 1)` is
+`56452444974 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_7 :
+    upperTriangleMatrix caseThree .upper (3, 1) (3, 1) = (56452444974 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(4, 0)` is
+`755879400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_8 :
+    upperTriangleMatrix caseThree .upper (3, 1) (4, 0) = (755879400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(4, 1)` is
+`-11848643700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_9 :
+    upperTriangleMatrix caseThree .upper (3, 1) (4, 1) = (-11848643700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(5, 0)` is
+`-18703629300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_10 :
+    upperTriangleMatrix caseThree .upper (3, 1) (5, 0) = (-18703629300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(5, 1)` is
+`-5701919250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_11 :
+    upperTriangleMatrix caseThree .upper (3, 1) (5, 1) = (-5701919250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(6, 0)` is
+`16303220400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_12 :
+    upperTriangleMatrix caseThree .upper (3, 1) (6, 0) = (16303220400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(6, 1)` is
+`865365300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_13 :
+    upperTriangleMatrix caseThree .upper (3, 1) (6, 1) = (865365300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(7, 0)` is
+`5096972085 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_14 :
+    upperTriangleMatrix caseThree .upper (3, 1) (7, 0) = (5096972085 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(3, 1)` and column `(7, 1)` is
+`-2546317200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_7_15 :
+    upperTriangleMatrix caseThree .upper (3, 1) (7, 1) = (-2546317200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(0, 0)` is
+`-2311407600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_0 :
+    upperTriangleMatrix caseThree .upper (4, 0) (0, 0) = (-2311407600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(0, 1)` is
+`-2319690150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_1 :
+    upperTriangleMatrix caseThree .upper (4, 0) (0, 1) = (-2319690150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(1, 0)` is
+`56339298300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_2 :
+    upperTriangleMatrix caseThree .upper (4, 0) (1, 0) = (56339298300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(1, 1)` is
+`31670559600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_3 :
+    upperTriangleMatrix caseThree .upper (4, 0) (1, 1) = (31670559600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(2, 0)` is
+`-112973188500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_4 :
+    upperTriangleMatrix caseThree .upper (4, 0) (2, 0) = (-112973188500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(2, 1)` is
+`-20241259800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_5 :
+    upperTriangleMatrix caseThree .upper (4, 0) (2, 1) = (-20241259800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(3, 0)` is
+`-65271426750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_6 :
+    upperTriangleMatrix caseThree .upper (4, 0) (3, 0) = (-65271426750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(3, 1)` is
+`755879400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_7 :
+    upperTriangleMatrix caseThree .upper (4, 0) (3, 1) = (755879400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(4, 0)` is
+`208661386800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_8 :
+    upperTriangleMatrix caseThree .upper (4, 0) (4, 0) = (208661386800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(4, 1)` is
+`-5378743800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_9 :
+    upperTriangleMatrix caseThree .upper (4, 0) (4, 1) = (-5378743800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(5, 0)` is
+`-38124335700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_10 :
+    upperTriangleMatrix caseThree .upper (4, 0) (5, 0) = (-38124335700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(5, 1)` is
+`-37042149204 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_11 :
+    upperTriangleMatrix caseThree .upper (4, 0) (5, 1) = (-37042149204 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(6, 0)` is
+`-55125987300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_12 :
+    upperTriangleMatrix caseThree .upper (4, 0) (6, 0) = (-55125987300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(6, 1)` is
+`44158742148 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_13 :
+    upperTriangleMatrix caseThree .upper (4, 0) (6, 1) = (44158742148 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(7, 0)` is
+`1136796900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_14 :
+    upperTriangleMatrix caseThree .upper (4, 0) (7, 0) = (1136796900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 0)` and column `(7, 1)` is
+`27595350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_8_15 :
+    upperTriangleMatrix caseThree .upper (4, 0) (7, 1) = (27595350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(0, 0)` is
+`-24984188250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_0 :
+    upperTriangleMatrix caseThree .upper (4, 1) (0, 0) = (-24984188250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(0, 1)` is
+`-25667550300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_1 :
+    upperTriangleMatrix caseThree .upper (4, 1) (0, 1) = (-25667550300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(1, 0)` is
+`9512797050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_2 :
+    upperTriangleMatrix caseThree .upper (4, 1) (1, 0) = (9512797050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(1, 1)` is
+`1688791500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_3 :
+    upperTriangleMatrix caseThree .upper (4, 1) (1, 1) = (1688791500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(2, 0)` is
+`69846508500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_4 :
+    upperTriangleMatrix caseThree .upper (4, 1) (2, 0) = (69846508500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(2, 1)` is
+`-5917044000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_5 :
+    upperTriangleMatrix caseThree .upper (4, 1) (2, 1) = (-5917044000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(3, 0)` is
+`-51517675650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_6 :
+    upperTriangleMatrix caseThree .upper (4, 1) (3, 0) = (-51517675650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(3, 1)` is
+`-11848643700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_7 :
+    upperTriangleMatrix caseThree .upper (4, 1) (3, 1) = (-11848643700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(4, 0)` is
+`-5378743800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_8 :
+    upperTriangleMatrix caseThree .upper (4, 1) (4, 0) = (-5378743800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(4, 1)` is
+`36765709698 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_9 :
+    upperTriangleMatrix caseThree .upper (4, 1) (4, 1) = (36765709698 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(5, 0)` is
+`5581646550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_10 :
+    upperTriangleMatrix caseThree .upper (4, 1) (5, 0) = (5581646550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(5, 1)` is
+`-8738504400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_11 :
+    upperTriangleMatrix caseThree .upper (4, 1) (5, 1) = (-8738504400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(6, 0)` is
+`-8658798150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_12 :
+    upperTriangleMatrix caseThree .upper (4, 1) (6, 0) = (-8658798150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(6, 1)` is
+`-4973523450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_13 :
+    upperTriangleMatrix caseThree .upper (4, 1) (6, 1) = (-4973523450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(7, 0)` is
+`348485250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_14 :
+    upperTriangleMatrix caseThree .upper (4, 1) (7, 0) = (348485250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(4, 1)` and column `(7, 1)` is
+`199232100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_9_15 :
+    upperTriangleMatrix caseThree .upper (4, 1) (7, 1) = (199232100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(0, 0)` is
+`941234400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_0 :
+    upperTriangleMatrix caseThree .upper (5, 0) (0, 0) = (941234400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(0, 1)` is
+`277821900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_1 :
+    upperTriangleMatrix caseThree .upper (5, 0) (0, 1) = (277821900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(1, 0)` is
+`-1260746850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_2 :
+    upperTriangleMatrix caseThree .upper (5, 0) (1, 0) = (-1260746850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(1, 1)` is
+`-1961704500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_3 :
+    upperTriangleMatrix caseThree .upper (5, 0) (1, 1) = (-1961704500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(2, 0)` is
+`47734785150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_4 :
+    upperTriangleMatrix caseThree .upper (5, 0) (2, 0) = (47734785150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(2, 1)` is
+`25677525000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_5 :
+    upperTriangleMatrix caseThree .upper (5, 0) (2, 1) = (25677525000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(3, 0)` is
+`-90796928400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_6 :
+    upperTriangleMatrix caseThree .upper (5, 0) (3, 0) = (-90796928400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(3, 1)` is
+`-18703629300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_7 :
+    upperTriangleMatrix caseThree .upper (5, 0) (3, 1) = (-18703629300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(4, 0)` is
+`-38124335700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_8 :
+    upperTriangleMatrix caseThree .upper (5, 0) (4, 0) = (-38124335700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(4, 1)` is
+`5581646550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_9 :
+    upperTriangleMatrix caseThree .upper (5, 0) (4, 1) = (5581646550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(5, 0)` is
+`136812338700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_10 :
+    upperTriangleMatrix caseThree .upper (5, 0) (5, 0) = (136812338700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(5, 1)` is
+`-1047710250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_11 :
+    upperTriangleMatrix caseThree .upper (5, 0) (5, 1) = (-1047710250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(6, 0)` is
+`-47548807500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_12 :
+    upperTriangleMatrix caseThree .upper (5, 0) (6, 0) = (-47548807500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(6, 1)` is
+`-26158569348 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_13 :
+    upperTriangleMatrix caseThree .upper (5, 0) (6, 1) = (-26158569348 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(7, 0)` is
+`-4977030000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_14 :
+    upperTriangleMatrix caseThree .upper (5, 0) (7, 0) = (-4977030000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 0)` and column `(7, 1)` is
+`32622004287 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_10_15 :
+    upperTriangleMatrix caseThree .upper (5, 0) (7, 1) = (32622004287 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(0, 0)` is
+`5226392700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_0 :
+    upperTriangleMatrix caseThree .upper (5, 1) (0, 0) = (5226392700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(0, 1)` is
+`5966956800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_1 :
+    upperTriangleMatrix caseThree .upper (5, 1) (0, 1) = (5966956800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(1, 0)` is
+`-30490422000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_2 :
+    upperTriangleMatrix caseThree .upper (5, 1) (1, 0) = (-30490422000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(1, 1)` is
+`-5422926900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_3 :
+    upperTriangleMatrix caseThree .upper (5, 1) (1, 1) = (-5422926900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(2, 0)` is
+`6380743650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_4 :
+    upperTriangleMatrix caseThree .upper (5, 1) (2, 0) = (6380743650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(2, 1)` is
+`1133220600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_5 :
+    upperTriangleMatrix caseThree .upper (5, 1) (2, 1) = (1133220600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(3, 0)` is
+`55006517004 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_6 :
+    upperTriangleMatrix caseThree .upper (5, 1) (3, 0) = (55006517004 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(3, 1)` is
+`-5701919250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_7 :
+    upperTriangleMatrix caseThree .upper (5, 1) (3, 1) = (-5701919250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(4, 0)` is
+`-37042149204 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_8 :
+    upperTriangleMatrix caseThree .upper (5, 1) (4, 0) = (-37042149204 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(4, 1)` is
+`-8738504400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_9 :
+    upperTriangleMatrix caseThree .upper (5, 1) (4, 1) = (-8738504400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(5, 0)` is
+`-1047710250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_10 :
+    upperTriangleMatrix caseThree .upper (5, 1) (5, 0) = (-1047710250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(5, 1)` is
+`27028899999 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_11 :
+    upperTriangleMatrix caseThree .upper (5, 1) (5, 1) = (27028899999 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(6, 0)` is
+`2647702950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_12 :
+    upperTriangleMatrix caseThree .upper (5, 1) (6, 0) = (2647702950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(6, 1)` is
+`-8425934550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_13 :
+    upperTriangleMatrix caseThree .upper (5, 1) (6, 1) = (-8425934550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(7, 0)` is
+`-1739389050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_14 :
+    upperTriangleMatrix caseThree .upper (5, 1) (7, 0) = (-1739389050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(5, 1)` and column `(7, 1)` is
+`-3067008000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_11_15 :
+    upperTriangleMatrix caseThree .upper (5, 1) (7, 1) = (-3067008000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(0, 0)` is
+`2526766050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_0 :
+    upperTriangleMatrix caseThree .upper (6, 0) (0, 0) = (2526766050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(0, 1)` is
+`998953200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_1 :
+    upperTriangleMatrix caseThree .upper (6, 0) (0, 1) = (998953200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(1, 0)` is
+`-829650750 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_2 :
+    upperTriangleMatrix caseThree .upper (6, 0) (1, 0) = (-829650750 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(1, 1)` is
+`-3420343350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_3 :
+    upperTriangleMatrix caseThree .upper (6, 0) (1, 1) = (-3420343350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(2, 0)` is
+`4199451000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_4 :
+    upperTriangleMatrix caseThree .upper (6, 0) (2, 0) = (4199451000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(2, 1)` is
+`-928667100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_5 :
+    upperTriangleMatrix caseThree .upper (6, 0) (2, 1) = (-928667100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(3, 0)` is
+`34424047650 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_6 :
+    upperTriangleMatrix caseThree .upper (6, 0) (3, 0) = (34424047650 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(3, 1)` is
+`16303220400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_7 :
+    upperTriangleMatrix caseThree .upper (6, 0) (3, 1) = (16303220400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(4, 0)` is
+`-55125987300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_8 :
+    upperTriangleMatrix caseThree .upper (6, 0) (4, 0) = (-55125987300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(4, 1)` is
+`-8658798150 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_9 :
+    upperTriangleMatrix caseThree .upper (6, 0) (4, 1) = (-8658798150 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(5, 0)` is
+`-47548807500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_10 :
+    upperTriangleMatrix caseThree .upper (6, 0) (5, 0) = (-47548807500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(5, 1)` is
+`2647702950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_11 :
+    upperTriangleMatrix caseThree .upper (6, 0) (5, 1) = (2647702950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(6, 0)` is
+`79281987900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_12 :
+    upperTriangleMatrix caseThree .upper (6, 0) (6, 0) = (79281987900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(6, 1)` is
+`4408604850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_13 :
+    upperTriangleMatrix caseThree .upper (6, 0) (6, 1) = (4408604850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(7, 0)` is
+`-8134679700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_14 :
+    upperTriangleMatrix caseThree .upper (6, 0) (7, 0) = (-8134679700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 0)` and column `(7, 1)` is
+`-18520417287 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_12_15 :
+    upperTriangleMatrix caseThree .upper (6, 0) (7, 1) = (-18520417287 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(0, 0)` is
+`-3259164900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_0 :
+    upperTriangleMatrix caseThree .upper (6, 1) (0, 0) = (-3259164900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(0, 1)` is
+`-3295827000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_1 :
+    upperTriangleMatrix caseThree .upper (6, 1) (0, 1) = (-3295827000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(1, 0)` is
+`5182886400 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_2 :
+    upperTriangleMatrix caseThree .upper (6, 1) (1, 0) = (5182886400 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(1, 1)` is
+`6169540950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_3 :
+    upperTriangleMatrix caseThree .upper (6, 1) (1, 1) = (6169540950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(2, 0)` is
+`-24373934550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_4 :
+    upperTriangleMatrix caseThree .upper (6, 1) (2, 0) = (-24373934550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(2, 1)` is
+`-4022836950 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_5 :
+    upperTriangleMatrix caseThree .upper (6, 1) (2, 1) = (-4022836950 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(3, 0)` is
+`2243843850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_6 :
+    upperTriangleMatrix caseThree .upper (6, 1) (3, 0) = (2243843850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(3, 1)` is
+`865365300 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_7 :
+    upperTriangleMatrix caseThree .upper (6, 1) (3, 1) = (865365300 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(4, 0)` is
+`44158742148 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_8 :
+    upperTriangleMatrix caseThree .upper (6, 1) (4, 0) = (44158742148 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(4, 1)` is
+`-4973523450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_9 :
+    upperTriangleMatrix caseThree .upper (6, 1) (4, 1) = (-4973523450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(5, 0)` is
+`-26158569348 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_10 :
+    upperTriangleMatrix caseThree .upper (6, 1) (5, 0) = (-26158569348 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(5, 1)` is
+`-8425934550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_11 :
+    upperTriangleMatrix caseThree .upper (6, 1) (5, 1) = (-8425934550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(6, 0)` is
+`4408604850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_12 :
+    upperTriangleMatrix caseThree .upper (6, 1) (6, 0) = (4408604850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(6, 1)` is
+`18178748478 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_13 :
+    upperTriangleMatrix caseThree .upper (6, 1) (6, 1) = (18178748478 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(7, 0)` is
+`-1607852700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_14 :
+    upperTriangleMatrix caseThree .upper (6, 1) (7, 0) = (-1607852700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(6, 1)` and column `(7, 1)` is
+`-6456411450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_13_15 :
+    upperTriangleMatrix caseThree .upper (6, 1) (7, 1) = (-6456411450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(0, 0)` is
+`1474975200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_0 :
+    upperTriangleMatrix caseThree .upper (7, 0) (0, 0) = (1474975200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(0, 1)` is
+`1506985200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_1 :
+    upperTriangleMatrix caseThree .upper (7, 0) (0, 1) = (1506985200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(1, 0)` is
+`2995780350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_2 :
+    upperTriangleMatrix caseThree .upper (7, 0) (1, 0) = (2995780350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(1, 1)` is
+`545930250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_3 :
+    upperTriangleMatrix caseThree .upper (7, 0) (1, 1) = (545930250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(2, 0)` is
+`-12393692550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_4 :
+    upperTriangleMatrix caseThree .upper (7, 0) (2, 0) = (-12393692550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(2, 1)` is
+`-3166504050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_5 :
+    upperTriangleMatrix caseThree .upper (7, 0) (2, 1) = (-3166504050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(3, 0)` is
+`10689057600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_6 :
+    upperTriangleMatrix caseThree .upper (7, 0) (3, 0) = (10689057600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(3, 1)` is
+`5096972085 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_7 :
+    upperTriangleMatrix caseThree .upper (7, 0) (3, 1) = (5096972085 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(4, 0)` is
+`1136796900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_8 :
+    upperTriangleMatrix caseThree .upper (7, 0) (4, 0) = (1136796900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(4, 1)` is
+`348485250 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_9 :
+    upperTriangleMatrix caseThree .upper (7, 0) (4, 1) = (348485250 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(5, 0)` is
+`-4977030000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_10 :
+    upperTriangleMatrix caseThree .upper (7, 0) (5, 0) = (-4977030000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(5, 1)` is
+`-1739389050 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_11 :
+    upperTriangleMatrix caseThree .upper (7, 0) (5, 1) = (-1739389050 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(6, 0)` is
+`-8134679700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_12 :
+    upperTriangleMatrix caseThree .upper (7, 0) (6, 0) = (-8134679700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(6, 1)` is
+`-1607852700 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_13 :
+    upperTriangleMatrix caseThree .upper (7, 0) (6, 1) = (-1607852700 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(7, 0)` is
+`9300907350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_14 :
+    upperTriangleMatrix caseThree .upper (7, 0) (7, 0) = (9300907350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 0)` and column `(7, 1)` is
+`699860550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_14_15 :
+    upperTriangleMatrix caseThree .upper (7, 0) (7, 1) = (699860550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(0, 0)` is
+`4377027600 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_0 :
+    upperTriangleMatrix caseThree .upper (7, 1) (0, 0) = (4377027600 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(0, 1)` is
+`345869850 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_1 :
+    upperTriangleMatrix caseThree .upper (7, 1) (0, 1) = (345869850 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(1, 0)` is
+`-3731532900 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_2 :
+    upperTriangleMatrix caseThree .upper (7, 1) (1, 0) = (-3731532900 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(1, 1)` is
+`-1495288500 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_3 :
+    upperTriangleMatrix caseThree .upper (7, 1) (1, 1) = (-1495288500 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(2, 0)` is
+`2790529800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_4 :
+    upperTriangleMatrix caseThree .upper (7, 1) (2, 0) = (2790529800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(2, 1)` is
+`4939271100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_5 :
+    upperTriangleMatrix caseThree .upper (7, 1) (2, 1) = (4939271100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(3, 0)` is
+`-16824568800 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_6 :
+    upperTriangleMatrix caseThree .upper (7, 1) (3, 0) = (-16824568800 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(3, 1)` is
+`-2546317200 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_7 :
+    upperTriangleMatrix caseThree .upper (7, 1) (3, 1) = (-2546317200 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(4, 0)` is
+`27595350 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_8 :
+    upperTriangleMatrix caseThree .upper (7, 1) (4, 0) = (27595350 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(4, 1)` is
+`199232100 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_9 :
+    upperTriangleMatrix caseThree .upper (7, 1) (4, 1) = (199232100 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(5, 0)` is
+`32622004287 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_10 :
+    upperTriangleMatrix caseThree .upper (7, 1) (5, 0) = (32622004287 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(5, 1)` is
+`-3067008000 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_11 :
+    upperTriangleMatrix caseThree .upper (7, 1) (5, 1) = (-3067008000 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(6, 0)` is
+`-18520417287 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_12 :
+    upperTriangleMatrix caseThree .upper (7, 1) (6, 0) = (-18520417287 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(6, 1)` is
+`-6456411450 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_13 :
+    upperTriangleMatrix caseThree .upper (7, 1) (6, 1) = (-6456411450 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(7, 0)` is
+`699860550 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_14 :
+    upperTriangleMatrix caseThree .upper (7, 1) (7, 0) = (699860550 / 1500000000000) := rfl
+
+/-- The upper-endpoint principal block of `caseThree` at row `(7, 1)` and column `(7, 1)` is
+`14440024737 / 1500000000000`. -/
+@[simp] theorem caseThree_upperTriangleMatrix_upper_15_15 :
+    upperTriangleMatrix caseThree .upper (7, 1) (7, 1) = (14440024737 / 1500000000000) := rfl
 
 end ADMM.FiniteMemory.Reconstruction

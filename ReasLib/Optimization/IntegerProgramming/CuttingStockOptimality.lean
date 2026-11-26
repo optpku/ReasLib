@@ -29,6 +29,13 @@ outside the width-feasible patterns. -/
     ⟨Subtype.val, fun _ _ h ↦ Subtype.ext h⟩
     x
 
+/-- The multiplicity of each raw pattern in `x`, extended by zero off the width-feasible set,
+viewed as an ordinary function. -/
+abbrev Assignment.toPatternCount
+    {w : Fin m → ℕ} {W : ℕ}
+    (x : Assignment W w) : (Fin m → ℕ) → ℕ :=
+  x.patternCount
+
 /-- On a width-feasible pattern, the raw profile equals its multiplicity in the assignment. -/
 @[simp] theorem Assignment.patternCount_apply_of_mem
     {w : Fin m → ℕ} {W : ℕ}
@@ -88,6 +95,15 @@ theorem Assignment.feasible_iff_activePatterns
     change (b i ≤ x.support.sum (fun s ↦ s.1 i * x s)) ↔ _
     rw [coordinateSum_eq_activePatterns_sum x i]
 
+/-- An assignment covers demand `b` exactly when its raw multiplicities belong to the
+Gilmore–Gomory feasible set on its active patterns. -/
+theorem Assignment.feasible_eq_gilmoreGomory
+    {w : Fin m → ℕ} {W : ℕ}
+    (b : Fin m → ℕ) (x : Assignment W w) :
+    feasible W w b x = (x.toPatternCount ∈ gilmore_gomory_feasible_set b x.activePatterns) :=
+  propext ((Assignment.feasible_iff_activePatterns b x).trans
+    (mem_gilmore_gomory_feasible_set_iff b x.activePatterns x.toPatternCount).symm)
+
 /-- The cutting-stock objective is the Gilmore–Gomory roll count obtained by summing
 the multiplicities of the active raw patterns. -/
 theorem Assignment.objective_eq_activePatterns_sum
@@ -96,6 +112,15 @@ theorem Assignment.objective_eq_activePatterns_sum
     objective x = x.activePatterns.sum x.patternCount := by
   rw [objective_eq_sum, Finsupp.sum, activePatterns, Finset.sum_map]
   exact Finset.sum_congr rfl fun s _ ↦ (patternCount_apply_of_mem x s.1 s.2).symm
+
+/-- The roll count of an assignment equals the Gilmore–Gomory objective of its raw
+multiplicities on its active patterns. -/
+theorem Assignment.objective_eq_gilmoreGomory
+    {w : Fin m → ℕ} {W : ℕ}
+    (x : Assignment W w) :
+    objective x = gilmore_gomory_objective x.activePatterns x.toPatternCount :=
+  (Assignment.objective_eq_activePatterns_sum x).trans
+    (gilmore_gomory_objective_eq x.activePatterns x.toPatternCount).symm
 
 /-- A cutting-stock solution is optimal when it is feasible and minimizes the number of used
 stock rolls among all feasible solutions. -/
@@ -264,7 +289,7 @@ lemma patternCount_singleItemAssignment
 
 /-- The explicit singleton raw-pattern family delivers exactly `b j` in
 coordinate `j`. -/
-private lemma singletonPatternFamily_exactCoordinate
+lemma singletonPatternFamily_exactCoordinate
     (b : Fin m → ℕ) (j : Fin m) :
     (∑ i, Finsupp.single (Pi.single i (1 : ℕ)) (b i)).sum
         (fun s n ↦ s j * n) = b j := by

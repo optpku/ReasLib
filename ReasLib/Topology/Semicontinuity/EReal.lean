@@ -31,6 +31,16 @@ public theorem upperSemicontinuousAt_iff_lowerSemicontinuousAt_neg
     have hxy : -y < -f x := EReal.neg_lt_neg_iff.mpr hy
     exact (h (-y) hxy).mono fun _ hz ↦ EReal.neg_lt_neg_iff.mp hz
 
+/-- At a point of upper semicontinuity where an extended-real-valued function is strictly below
+a real threshold, the point lies in the interior of the corresponding weak sublevel set. -/
+public theorem UpperSemicontinuousAt.mem_interior_realSublevelSet
+    {X : Type u} [TopologicalSpace X] {f : X → EReal} {x : X} {r : ℝ}
+    (hf : UpperSemicontinuousAt f x) (hx : f x < (r : EReal)) :
+    x ∈ interior (realSublevelSet f r) := by
+  rw [mem_interior_iff_mem_nhds]
+  exact ((upperSemicontinuousAt_iff.mp hf) (r : EReal) hx).mono fun _ hy ↦
+    mem_realSublevelSet.mpr hy.le
+
 /-- If a real-valued function `f` is lower semicontinuous at `x` and `u` tends to `x` along
 `F`, then `f x` is at most the extended-real liminf of `f ∘ u` along `F`. -/
 public theorem LowerSemicontinuousAt.leLiminfEReal_of_tendsto {α ι : Type*} [TopologicalSpace α]
@@ -446,3 +456,15 @@ theorem infDist_pos_of_not_mem_inter_real_sublevelSet
   exact (hX_closed.notMem_iff_infDist_pos hX_nonempty).mp hx
 
 end
+
+/-- A lower semicontinuous extended-real-valued function has the same supremum on a set
+and on its closure. -/
+public theorem ERealFunction.sSup_image_closure_eq_of_lowerSemicontinuous
+    {H : Type u} [TopologicalSpace H] {f : H → EReal}
+    (hf : LowerSemicontinuous f) (C : Set H) :
+    sSup (f '' closure C) = sSup (f '' C) := by
+  refine le_antisymm (sSup_le ?_) (sSup_le_sSup (Set.image_mono subset_closure))
+  have hsubset : C ⊆ f ⁻¹' Set.Iic (sSup (f '' C)) :=
+    fun x hx ↦ le_sSup (Set.mem_image_of_mem f hx)
+  rintro _ ⟨x, hx, rfl⟩
+  exact closure_minimal hsubset (hf.isClosed_preimage _) hx

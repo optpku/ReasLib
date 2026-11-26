@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Pi
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
+import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
 
 @[expose] public section
 
@@ -169,3 +170,84 @@ theorem zero_one_knapsack_polytope_finrank_direction_affineSpan {n : ℕ}
     _ = n - J.card := hcard
     _ = n - (zero_one_knapsack_overweight_indices a b).card := by
       rfl
+
+namespace ZeroOneKnapsack
+
+variable {n : ℕ}
+
+/-- Every `0/1` knapsack vector lies in the ambient unit box. -/
+lemma set_subset_unit_box
+    (a : Fin n → ℕ) (b : ℕ) :
+    zero_one_knapsack_set (fun i ↦ (a i : ℝ)) (b : ℝ) ⊆
+      Set.univ.pi (fun _ : Fin n ↦ Set.Icc (0 : ℝ) 1) := by
+  refine Set.Subset.trans ?_ (ReasLib.Optimization.IntegerProgramming.zero_one_cube_subset_unit_box n)
+  intro x hx
+  exact ReasLib.Optimization.IntegerProgramming.mem_zero_one_cube_iff.mpr
+    ((mem_zero_one_knapsack_set_iff _ _ x).mp hx).1
+
+/-- The knapsack polytope stays inside the ambient unit box. -/
+lemma polytope_subset_unit_box
+    (a : Fin n → ℕ) (b : ℕ) :
+    zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) ⊆
+      Set.univ.pi (fun _ : Fin n ↦ Set.Icc (0 : ℝ) 1) := by
+  rw [zero_one_knapsack_polytope_eq_convexHull]
+  apply ReasLib.Optimization.IntegerProgramming.convexHull_subset_unit_box
+  intro x hx
+  exact ReasLib.Optimization.IntegerProgramming.mem_zero_one_cube_iff.mpr
+    ((mem_zero_one_knapsack_set_iff _ _ x).mp hx).1
+
+/-- Every point of the `0,1` knapsack polytope satisfies
+`0 ≤ x i ≤ 1` coordinatewise. -/
+lemma coord_bounds
+    {a : Fin n → ℕ} {b : ℕ} {x : Fin n → ℝ}
+    (hx : x ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ))
+    (i : Fin n) :
+    0 ≤ x i ∧ x i ≤ 1 := by
+  have hxBox := polytope_subset_unit_box a b hx
+  rw [Set.mem_univ_pi] at hxBox
+  exact hxBox i
+
+/-- If each item fits individually, every coordinate lies outside the overweight index set. -/
+lemma not_mem_overweight_of_all_le
+    (a : Fin n → ℕ) (b : ℕ) (ha_le_b : ∀ j, a j ≤ b)
+    (j : Fin n) :
+    j ∉ zero_one_knapsack_overweight_indices (fun i ↦ (a i : ℝ)) (b : ℝ) := by
+  have hj_le : (a j : ℝ) ≤ (b : ℝ) := by
+    exact_mod_cast ha_le_b j
+  -- The singleton is allowed exactly when its weight does not exceed the capacity.
+  simpa [zero_one_knapsack_overweight_indices] using
+    (show ¬ ((b : ℝ) < (a j : ℝ)) from not_lt.mpr hj_le)
+
+/-- If items `i` and `j` fit together, then the vector with ones in
+exactly those two coordinates belongs to the knapsack polytope. -/
+lemma add_single_mem_polytope
+    (a : Fin n → ℕ) (b : ℕ) {i j : Fin n} (hij : i ≠ j)
+    (hpair : a i + a j ≤ b) :
+    Pi.single i (1 : ℝ) + Pi.single j 1 ∈
+      zero_one_knapsack_polytope (fun k ↦ (a k : ℝ)) (b : ℝ) := by
+  rw [zero_one_knapsack_polytope_eq_convexHull]
+  -- The two-singleton vector is itself a feasible binary point.
+  apply subset_convexHull ℝ (zero_one_knapsack_set (fun k ↦ (a k : ℝ)) (b : ℝ))
+  rw [mem_zero_one_knapsack_set_iff]
+  constructor
+  · intro k
+    by_cases hki : k = i
+    · right
+      subst hki
+      simp [hij]
+    · by_cases hkj : k = j
+      · right
+        subst hkj
+        simp [hij]
+      · left
+        simp [hki, hkj]
+  · have hpair_real : (a i : ℝ) + (a j : ℝ) ≤ (b : ℝ) := by
+      exact_mod_cast hpair
+    -- The weight sum splits across the two singleton supports.
+    have hweight :
+        (fun k ↦ (a k : ℝ)) ⬝ᵥ (Pi.single i (1 : ℝ) + Pi.single j (1 : ℝ)) ≤ (b : ℝ) := by
+      rw [dotProduct_add, dotProduct_single_one, dotProduct_single_one]
+      exact hpair_real
+    simpa [dotProduct] using hweight
+
+end ZeroOneKnapsack

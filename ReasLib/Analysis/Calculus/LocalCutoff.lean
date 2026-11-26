@@ -177,6 +177,24 @@ theorem linearize_zero (χ : E → ℝ) (ρ : ℝ) (A : E →L[ℝ] F)
     linearize χ ρ A N 0 = 0 := by
   simp [linearize, remainder, hN]
 
+/-- A rescaled cutoff perturbation of `A` has Fréchet derivative `A` at zero
+when the rescaled cutoff is differentiable there and the nonlinear remainder has
+zero value and zero Fréchet derivative there. -/
+theorem hasFDerivAt_linearize_zero (χ : E → ℝ) (ρ : ℝ) (A : E →L[ℝ] F)
+    (N : E → F) (hχ : DifferentiableAt ℝ (fun x ↦ χ (ρ⁻¹ • x)) 0)
+    (hN : HasFDerivAt N (0 : E →L[ℝ] F) 0) (hN_zero : N 0 = 0) :
+    HasFDerivAt (linearize χ ρ A N) A 0 := by
+  have hrem_raw := hχ.hasFDerivAt.smul hN
+  have hrem : HasFDerivAt (remainder χ ρ N) (0 : E →L[ℝ] F) 0 := by
+    convert hrem_raw using 1
+    · rfl
+    · simp [hN_zero]
+  have hfun : linearize χ ρ A N = (A : E → F) + remainder χ ρ N := by
+    funext x
+    rfl
+  rw [hfun]
+  simpa only [add_zero] using A.hasFDerivAt.add hrem
+
 /-- If the nonlinear map has zero value and derivative at zero, then a differentiable
 rescaled cutoff perturbation has derivative `A` there. -/
 theorem fderiv_linearize_zero (χ : E → ℝ) (ρ : ℝ) (A : E →L[ℝ] F)
@@ -184,18 +202,8 @@ theorem fderiv_linearize_zero (χ : E → ℝ) (ρ : ℝ) (A : E →L[ℝ] F)
     (hN : DifferentiableAt ℝ N 0) (hN_zero : N 0 = 0)
     (hDN_zero : fderiv ℝ N 0 = 0) :
     fderiv ℝ (linearize χ ρ A N) 0 = A := by
-  have hrem_raw := hχ.hasFDerivAt.smul hN.hasFDerivAt
-  have hrem : HasFDerivAt (remainder χ ρ N) (0 : E →L[ℝ] F) 0 := by
-    convert hrem_raw using 1
-    · rfl
-    · simp [hN_zero, hDN_zero]
-  have hfun : linearize χ ρ A N = (A : E → F) + remainder χ ρ N := by
-    funext x
-    rfl
-  have hlin : HasFDerivAt (linearize χ ρ A N) (A + 0) 0 := by
-    rw [hfun]
-    exact A.hasFDerivAt.add hrem
-  simpa using hlin.fderiv
+  have hN' : HasFDerivAt N (0 : E →L[ℝ] F) 0 := hN.hasFDerivAt.congr_fderiv hDN_zero
+  exact (hasFDerivAt_linearize_zero χ ρ A N hχ hN' hN_zero).fderiv
 
 /-- Under explicit first-order remainder and derivative bounds, shrinking a compact
 `C¹` cutoff makes the derivative of the cutoff remainder uniformly small. -/

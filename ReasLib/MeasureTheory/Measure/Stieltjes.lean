@@ -8,7 +8,9 @@ import Mathlib.Topology.Order.AtTopBotIxx
 
 public section
 
-open MeasureTheory Set
+open MeasureTheory Set Filter
+
+open scoped ENNReal Topology
 
 namespace StieltjesFunction
 
@@ -21,11 +23,68 @@ theorem existsUnique_measure (f : StieltjesFunction ℝ) :
   exact (Measure.ext_of_Ioc f.measure μ fun a b _ ↦
     (f.measure_Ioc a b).trans (hμ.2 a b).symm).symm
 
+/-- If `F x - F (-x)` tends to `1`, then the total mass of `F.measure`
+is exactly `1`. -/
+private theorem measure_univ_eq_one_of_tendsto_sub_comp_neg (F : StieltjesFunction ℝ)
+    (h : Tendsto (fun x ↦ F x - F (-x)) atTop (𝓝 1)) :
+    F.measure Set.univ = 1 := by
+  have hltTwo : ∀ᶠ x in atTop, F x - F (-x) < 2 := by
+    exact h (Iio_mem_nhds (show (1 : ℝ) < 2 by norm_num))
+  rcases Filter.eventually_atTop.1 hltTwo with ⟨x₀, hx₀⟩
+  let c : ℝ := max x₀ 0
+  have h_bddAbove : BddAbove (Set.range F) := by
+    refine ⟨max (F c) (F 0 + 2), ?_⟩
+    rintro y ⟨x, rfl⟩
+    by_cases hcx : c ≤ x
+    · have hdiff : F x - F (-x) < 2 := hx₀ x (le_trans (le_max_left x₀ 0) hcx)
+      have hc0 : (0 : ℝ) ≤ c := le_max_right x₀ 0
+      have hnegx : -x ≤ 0 := by linarith
+      have hFx : F x ≤ F 0 + 2 := by
+        have hstep : F x < F (-x) + 2 := by linarith
+        exact hstep.le.trans <| by simpa [add_comm] using add_le_add_right (F.mono hnegx) 2
+      exact le_max_of_le_right hFx
+    · exact le_max_of_le_left (F.mono (le_of_not_ge hcx))
+  have h_bddBelow : BddBelow (Set.range F) := by
+    refine ⟨min (F (-c)) (F 0 - 2), ?_⟩
+    rintro y ⟨x, rfl⟩
+    by_cases hxc : x ≤ -c
+    · have hcx : c ≤ -x := by linarith
+      have hdiff : F (-x) - F x < 2 := by
+        simpa using hx₀ (-x) (le_trans (le_max_left x₀ 0) hcx)
+      have hc0 : (0 : ℝ) ≤ c := le_max_right x₀ 0
+      have h0le : 0 ≤ -x := by linarith
+      have hFx : F 0 - 2 ≤ F x := by
+        have h0 : F 0 ≤ F (-x) := F.mono h0le
+        linarith
+      exact (min_le_right _ _).trans hFx
+    · have hcx : -c ≤ x := le_of_not_ge hxc
+      exact (min_le_left _ _).trans (F.mono hcx)
+  have h_top : Tendsto F atTop (𝓝 (sSup (Set.range F))) :=
+    tendsto_atTop_ciSup F.mono h_bddAbove
+  have h_bot : Tendsto F atBot (𝓝 (sInf (Set.range F))) :=
+    tendsto_atBot_ciInf F.mono h_bddBelow
+  have h_neg : Tendsto (fun x ↦ F (-x)) atTop (𝓝 (sInf (Set.range F))) :=
+    h_bot.comp tendsto_neg_atTop_atBot
+  have h_sub :
+      Tendsto (fun x ↦ F x - F (-x)) atTop (𝓝 (sSup (Set.range F) - sInf (Set.range F))) :=
+    h_top.sub h_neg
+  have hs : sSup (Set.range F) - sInf (Set.range F) = 1 :=
+    tendsto_nhds_unique h_sub h
+  -- The total mass is the gap between the two endpoint limits.
+  calc
+    F.measure Set.univ = ENNReal.ofReal (sSup (Set.range F) - sInf (Set.range F)) := by
+      simpa using StieltjesFunction.measure_univ F h_bot h_top
+    _ = 1 := by simp [hs]
+
+/-- If `F x - F (-x)` tends to `1` as `x → ∞`, then the associated
+Lebesgue--Stieltjes measure is a probability measure. -/
+theorem isProbabilityMeasure_of_tendsto_sub_comp_neg (F : StieltjesFunction ℝ)
+    (h : Tendsto (fun x ↦ F x - F (-x)) atTop (𝓝 1)) :
+    IsProbabilityMeasure F.measure := by
+  rw [isProbabilityMeasure_iff]
+  exact measure_univ_eq_one_of_tendsto_sub_comp_neg F h
+
 end StieltjesFunction
-
-open Filter
-
-open scoped ENNReal Topology
 
 noncomputable section
 

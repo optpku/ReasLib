@@ -72,6 +72,85 @@ theorem polarSet_eq_setOf_forall_inner_le_one (C : Set 𝓗) :
   change u ∈ Cᵒ⊙ ↔ ∀ x ∈ C, ⟪x, u⟫_ℝ ≤ 1
   exact mem_polarSet_iff_forall_inner_le_one
 
+/-- The origin belongs to the polar set of every subset of a real inner product space. -/
+theorem zero_mem_polarSet (C : Set 𝓗) : (0 : 𝓗) ∈ Cᵒ⊙ := by
+  rw [mem_polarSet_iff_forall_inner_le_one]
+  intro x hx
+  simp
+
+/-- The polar set of any subset of a real inner product space is closed in the norm topology.
+It is the intersection of the closed halfspaces given by the inner-product bounds. -/
+theorem isClosed_polarSet (C : Set 𝓗) : IsClosed (Cᵒ⊙) := by
+  have hrepr : Cᵒ⊙ = ⋂ x ∈ C, {u : 𝓗 | ⟪x, u⟫_ℝ ≤ 1} := by
+    ext u
+    simp only [mem_polarSet_iff_forall_inner_le_one, mem_iInter, mem_setOf_eq]
+  rw [hrepr]
+  exact isClosed_biInter fun x hx ↦
+    isClosed_le (continuous_const.inner continuous_id) continuous_const
+
+/-- The polar set of any subset of a real inner product space is convex.
+Each defining inner-product bound is preserved by convex combinations. -/
+theorem convex_polarSet (C : Set 𝓗) : Convex ℝ (Cᵒ⊙) := by
+  intro u hu v hv a b ha hb hab
+  rw [mem_polarSet_iff_forall_inner_le_one] at hu hv ⊢
+  intro x hx
+  rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+  calc
+    a * ⟪x, u⟫_ℝ + b * ⟪x, v⟫_ℝ ≤ a * 1 + b * 1 :=
+      add_le_add (mul_le_mul_of_nonneg_left (hu x hx) ha)
+        (mul_le_mul_of_nonneg_left (hv x hx) hb)
+    _ = 1 := by simpa only [mul_one] using hab
+
+/-- Every point of `C` and the origin belong to the bipolar set of `C`. -/
+theorem union_singleton_zero_subset_polarSet_polarSet (C : Set 𝓗) :
+    C ∪ ({0} : Set 𝓗) ⊆ (Cᵒ⊙)ᵒ⊙ := by
+  intro x hx
+  rcases hx with hxC | hx0
+  · rw [mem_polarSet_iff_forall_inner_le_one]
+    intro u hu
+    rw [mem_polarSet_iff_forall_inner_le_one] at hu
+    simpa only [real_inner_comm u x] using hu x hxC
+  · rcases Set.mem_singleton_iff.mp hx0 with rfl
+    exact zero_mem_polarSet (Cᵒ⊙)
+
+/-- Enlarging a set can only shrink its polar set, since it adds inner-product bounds. -/
+theorem polarSet_antitone : Antitone (polarSet : Set 𝓗 → Set 𝓗) := by
+  intro C D hCD u hu
+  rw [mem_polarSet_iff_forall_inner_le_one] at hu ⊢
+  intro x hx
+  exact hu x (hCD hx)
+
+/-- Taking the polar set twice preserves inclusion of sets. -/
+theorem polarSet_polarSet_monotone : Monotone (fun C : Set 𝓗 ↦ (Cᵒ⊙)ᵒ⊙) := by
+  intro C D hCD
+  exact polarSet_antitone (polarSet_antitone hCD)
+
+/-- Taking the polar set three times gives the same set as taking it once. -/
+theorem polarSet_triple_eq (C : Set 𝓗) : ((Cᵒ⊙)ᵒ⊙)ᵒ⊙ = Cᵒ⊙ := by
+  apply Subset.antisymm
+  · have hC : C ⊆ (Cᵒ⊙)ᵒ⊙ := by
+      intro x hx
+      exact union_singleton_zero_subset_polarSet_polarSet C (Or.inl hx)
+    exact polarSet_antitone hC
+  · intro u hu
+    exact union_singleton_zero_subset_polarSet_polarSet (Cᵒ⊙) (Or.inl hu)
+
+/-- A vector belongs to the polar set of `C` exactly when the extended-real primal support
+function of `C` at that vector is at most `1`. -/
+theorem mem_polarSet_iff_support_function_primal_le_one {C : Set 𝓗} {u : 𝓗} :
+    u ∈ Cᵒ⊙ ↔ SupportFunction.support_function_primal C u ≤ 1 := by
+  rw [polarSet_eq_setOf_support_function_primal_le_one, Set.mem_setOf_eq]
+
+/-- Passing to the closed convex hull of a set leaves its polar set unchanged, since its
+primal support function is unchanged. -/
+theorem polarSet_closure_convexHull_eq (C : Set 𝓗) :
+    (closure (convexHull ℝ C))ᵒ⊙ = Cᵒ⊙ := by
+  ext u
+  rw [mem_polarSet_iff_support_function_primal_le_one,
+    mem_polarSet_iff_support_function_primal_le_one]
+  obtain ⟨hconv, hclosure⟩ := SupportFunction.support_function_primal_eq_convexHull_and_closure C
+  rw [← congrFun (hconv.trans hclosure) u]
+
 /-- The one-sided polar set of the union of two subsets of a real inner product space is
 the intersection of their polar sets. -/
 theorem polarSet_union (C D : Set 𝓗) :

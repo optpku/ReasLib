@@ -178,3 +178,32 @@ lemma erealReal_sub_iInf_eq_iSup_sub {ι : Sort*} (r : ℝ) (φ : ι → EReal) 
     simpa [sub_eq_add_neg] using add_le_add_right (show -b ≤ -a by simpa using hab) (r : EReal)
   simpa [Function.comp, sub_eq_add_neg] using!
     (Antitone.map_iInf_of_continuousAt (g := φ) hcont hantitone (by simp))
+
+namespace EReal
+
+/-- Coercing an `sInf` of `ℝ≥0∞` values to `EReal` agrees with taking
+the `sInf` after coercion. -/
+theorem sInf_image_coe_ennreal (S : Set ENNReal) :
+    sInf (((↑) : ENNReal → EReal) '' S) = ((sInf S : ENNReal) : EReal) := by
+  have hImage :
+      IsGLB (((↑) : ENNReal → EReal) '' S) ((sInf S : ENNReal) : EReal) := by
+    refine ⟨?_, ?_⟩
+    · intro y hy
+      rcases hy with ⟨x, hx, rfl⟩
+      exact_mod_cast (isGLB_sInf S).1 hx
+    · intro z hz
+      have hzENNReal : z.toENNReal ≤ sInf S := by
+        refine (isGLB_sInf S).2 ?_
+        intro x hx
+        simpa using EReal.toENNReal_le_toENNReal (hz ⟨x, hx, rfl⟩)
+      -- every lower bound of the coerced image is below its nonnegative
+      -- truncation, and that truncation is a lower bound of `S`.
+      calc
+        z ≤ (z.toENNReal : EReal) := by
+          rw [EReal.coe_toENNReal_eq_max]
+          exact le_max_right _ _
+        _ ≤ ((sInf S : ENNReal) : EReal) := by
+          exact_mod_cast hzENNReal
+  exact hImage.sInf_eq
+
+end EReal

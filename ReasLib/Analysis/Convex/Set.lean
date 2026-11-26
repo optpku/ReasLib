@@ -8,6 +8,8 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Convex sets in real vector spaces
@@ -170,6 +172,67 @@ public theorem convex_iff_sub_smul_add_smul_mem_of_pos {E : Type*}
     have hb1 : b < 1 := by linarith
     have hcoeff : 1 - b = a := by linarith
     simpa only [hcoeff] using hC x hx y hy b hb hb1
+
+section
+
+open scoped Pointwise
+
+variable {X : Type u} [AddCommGroup X] [Module ℝ X]
+
+omit [Module ℝ X] in
+/-- A set closed under pointwise addition contains the sum of any two of its points. -/
+private lemma add_mem_of_add_subset {C : Set X} (hAdd : C + C ⊆ C) {x y : X} (hx : x ∈ C) (hy : y ∈ C) :
+    x + y ∈ C := by
+  -- Turn the elementwise assumptions into membership in the pointwise sum `C + C`.
+  exact hAdd (Set.add_mem_add hx hy)
+
+omit [Module ℝ X] in
+/-- A set containing zero and closed under pointwise addition contains every natural
+multiple of each of its points. -/
+private lemma nsmul_mem_of_zero_add_subset {C : Set X} (h0C : (0 : X) ∈ C) (hAdd : C + C ⊆ C)
+    {x : X} (hx : x ∈ C) : ∀ n : ℕ, n • x ∈ C := by
+  intro n
+  induction n with
+  | zero =>
+      -- The zeroth multiple is `0`, which belongs to `C` by assumption.
+      simpa using h0C
+  | succ n ihn =>
+      -- Pass from `n • x` to `(n + 1) • x` by one more application of additive closure.
+      simpa [succ_nsmul] using add_mem_of_add_subset hAdd ihn hx
+
+/-- A convex set containing zero and closed under pointwise addition contains every
+nonnegative real scalar multiple of each of its points. -/
+public theorem Convex.smul_mem_of_zero_mem_add_subset {C : Set X} (hC_convex : Convex ℝ C)
+    (h0C : (0 : X) ∈ C) (hAdd : C + C ⊆ C) {x : X} (hx : x ∈ C) {a : ℝ} (ha : 0 ≤ a) :
+    a • x ∈ C := by
+  obtain ⟨n, hna⟩ := exists_nat_ge a
+  have hNx_nat : ((n + 1 : ℕ) • x) ∈ C := by
+    -- First build a large natural multiple of `x` that still stays in `C`.
+    exact nsmul_mem_of_zero_add_subset h0C hAdd hx (n + 1)
+  have hNx : ((((n + 1 : ℕ) : ℝ)) • x) ∈ C := by
+    -- Rewrite that natural multiple as a real scalar multiple.
+    rw [Nat.cast_smul_eq_nsmul ℝ (n + 1) x]
+    exact hNx_nat
+  have hfrac : a / (((n + 1 : ℕ) : ℝ)) ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor
+    · -- The rescaling factor is nonnegative because both numerator and denominator are.
+      exact div_nonneg ha (by positivity)
+    · -- It is at most `1` because `n + 1` was chosen to dominate `a`.
+      have hle : a ≤ (((n + 1 : ℕ) : ℝ)) := by
+        exact le_trans hna (by exact_mod_cast Nat.le_succ n)
+      exact div_le_one_of_le₀ hle (by positivity)
+  have hmem : (a / (((n + 1 : ℕ) : ℝ))) • ((((n + 1 : ℕ) : ℝ)) • x) ∈ C := by
+    -- Convexity from `0` now contracts the large multiple back down.
+    exact hC_convex.smul_mem_of_zero_mem h0C hNx hfrac
+  have hscale : (a / (((n + 1 : ℕ) : ℝ))) • ((((n + 1 : ℕ) : ℝ)) • x) = a • x := by
+    -- The chosen contraction exactly recovers the target scalar multiple.
+    rw [smul_smul]
+    have h : (a / (((n + 1 : ℕ) : ℝ))) * (((n + 1 : ℕ) : ℝ)) = a := by
+      field_simp
+    rw [h]
+  exact hscale ▸ hmem
+
+end
 
 public section
 

@@ -34,7 +34,7 @@ private lemma recession_increment_gt_bot
 domain is nonempty. -/
 -- A point of the nonempty effective domain yields an increment `f (x + y) - f x`
 -- strictly above bottom. The defining supremum is at least this increment.
-private theorem recession_sup_gt_bot (f : H → Set.Ioi (⊥ : EReal))
+theorem recession_sup_gt_bot (f : H → Set.Ioi (⊥ : EReal))
     (hdom : (effective_domain (fun x ↦ (f x : EReal))).Nonempty) (y : H) :
     ⊥ < sSup ((fun x : H ↦ (f (x + y) : EReal) - (f x : EReal)) '' effective_domain (fun x ↦ (f x : EReal))) := by
   rcases hdom with ⟨x, hx⟩
@@ -49,16 +49,16 @@ private theorem recession_sup_gt_bot (f : H → Set.Ioi (⊥ : EReal))
   -- Comparing the witness with the supremum shows that the supremum is also above `-∞`.
   exact lt_of_lt_of_le hinc hle
 
-/-- The recession function sends `y` to the supremum of the translated increments
-`f (x + y) - f x` over the effective domain of `f`. -/
+/-- For `f` with nonempty effective domain, the recession function sends `y` to the supremum
+of the translated increments `f (x + y) - f x` over that domain. -/
 noncomputable def recession (f : H → Set.Ioi (⊥ : EReal))
     (hdom : (effective_domain (fun x ↦ (f x : EReal))).Nonempty) : H → Set.Ioi (⊥ : EReal) :=
   fun y ↦
     ⟨sSup ((fun x : H ↦ (f (x + y) : EReal) - (f x : EReal)) '' effective_domain (fun x ↦ (f x : EReal))),
       by exact recession_sup_gt_bot f hdom y⟩
 
-/-- The value of the recession function is the supremum of the translated increments over the
-effective domain. -/
+/-- For `f` with nonempty effective domain, the `EReal` value of its recession function at `y`
+is the supremum of the translated increments `f (x + y) - f x` over that domain. -/
 -- Proof sketch: unfold `recession`; the coercion to `EReal` forgets only the proof that the
 -- defining supremum is strictly above `-∞`.
 @[simp] theorem recession_apply (f : H → Set.Ioi (⊥ : EReal))

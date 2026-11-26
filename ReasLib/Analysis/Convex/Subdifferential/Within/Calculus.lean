@@ -7,6 +7,7 @@ Authors: Chenyi Li
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
+public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 public import ReasLib.Analysis.Convex.FirstOrder
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
@@ -37,3 +38,13 @@ theorem subdifferentialWithinAt_eq_singleton {E : Type*}
   · rintro rfl
     intro y hy
     exact hf.firstOrder_of_hasFDerivAt hd (interior_subset hx) hy
+
+/-- For a globally convex real-valued function, the Fréchet derivative at a differentiability
+point belongs to the continuous-dual subdifferential. -/
+theorem fderiv_mem_subdifferentialAt_of_convexOn_univ {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
+    (hf_convex : ConvexOn ℝ Set.univ f) {x : E} (hdiff : DifferentiableAt ℝ f x) :
+    fderiv ℝ f x ∈ subdifferentialAt f x := by
+  rw [← subdifferentialWithinAt_univ f x,
+    subdifferentialWithinAt_eq_singleton (by simp) hf_convex hdiff.hasFDerivAt]
+  exact Set.mem_singleton _

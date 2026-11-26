@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.Constraints.ExposedFace
 public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.LinearAlgebra.StdBasis
@@ -12,6 +13,20 @@ import Mathlib.Tactic.Ring
 /-! # Affine dimension and equality faces of the real standard simplex -/
 
 @[expose] public section
+
+namespace StdSimplex
+
+/-- Insert a zero into the omitted coordinate and keep the remaining
+coordinates unchanged. -/
+def insertZero {m : ℕ} (i : Fin m) :
+    ({j : Fin m // j ≠ i} → ℝ) →ₗ[ℝ] (Fin m → ℝ) :=
+  LinearMap.pi fun k : Fin m ↦
+    if h : k = i then
+      (0 : ({j : Fin m // j ≠ i} → ℝ) →ₗ[ℝ] ℝ)
+    else
+      LinearMap.proj (R := ℝ) (φ := fun _ : {j : Fin m // j ≠ i} ↦ ℝ) ⟨k, h⟩
+
+end StdSimplex
 
 noncomputable section
 
@@ -276,5 +291,83 @@ lemma facet_eq_coordinateFace {m : ℕ} (hm : 0 < m)
                 exact hcoeff j
       _ = δ * ∑ j : Fin m, x j := by rw [Finset.mul_sum]
       _ = δ := by rw [hx.1.2, mul_one]
+
+/-- Zero insertion evaluates to zero at the omitted index and to the original value elsewhere. -/
+theorem insertZero_apply {m : ℕ} (i : Fin m)
+    (w : {j : Fin m // j ≠ i} → ℝ) (k : Fin m) :
+    insertZero i w k = if h : k = i then 0 else w ⟨k, h⟩ := by
+  -- Expand the `pi`-linear map coordinatewise and split on the omitted index.
+  by_cases hk : k = i
+  · simp [insertZero, hk]
+  · simp [insertZero, hk]
+
+/-- The simplex face `z i = 0` is the image of the smaller simplex on
+the omitted-index subtype under zero insertion. -/
+theorem coordinateFace_eq_image_insertZero {m : ℕ} (i : Fin m) :
+    {z : Fin m → ℝ | z ∈ stdSimplex ℝ (Fin m) ∧ z i = 0} =
+      insertZero i '' stdSimplex ℝ {j : Fin m // j ≠ i} := by
+  -- Restrict to the smaller simplex and reinsert the omitted zero coordinate.
+  ext z
+  constructor
+  · intro hz
+    refine ⟨fun j ↦ z j.1, ?_, ?_⟩
+    · -- Restricting a face point to the omitted coordinates preserves simplex nonnegativity
+      -- and sum.
+      refine ⟨fun j ↦ hz.1.1 j.1, ?_⟩
+      rw [← hz.1.2, Fintype.sum_eq_add_sum_subtype_ne (f := z) i, hz.2, zero_add]
+    · -- Reinserting the omitted zero recovers the original face point coordinatewise.
+      ext k
+      by_cases hk : k = i
+      · simp [insertZero_apply, hk, hz.2]
+      · simp [insertZero_apply, hk]
+  · rintro ⟨w, hw, rfl⟩
+    refine ⟨?_, ?_⟩
+    · -- Zero insertion preserves simplex membership because it adds one zero coordinate.
+      refine ⟨?_, ?_⟩
+      · intro k
+        by_cases hk : k = i
+        · simp [insertZero_apply, hk]
+        · simpa [insertZero_apply, hk] using hw.1 ⟨k, hk⟩
+      · rw [Fintype.sum_eq_add_sum_subtype_ne (f := insertZero i w) i]
+        have hsum_sub :
+            (∑ x : {j : Fin m // j ≠ i},
+                insertZero i w x.1) =
+              ∑ x : {j : Fin m // j ≠ i}, w x := by
+          refine Finset.sum_congr rfl ?_
+          intro x hx
+          simp [insertZero_apply, x.2]
+        rw [hsum_sub, hw.2]
+        simp [insertZero_apply]
+    · -- The inserted point vanishes at the omitted coordinate by construction.
+      simp [insertZero_apply]
+
+/-- Zero insertion sends the basis vector at a retained index `j` to the ambient basis
+vector at `j.1`. -/
+theorem insertZero_single {m : ℕ} (i : Fin m)
+    (j : {j : Fin m // j ≠ i}) :
+    insertZero i (Pi.single j (1 : ℝ)) = Pi.single j.1 (1 : ℝ) := by
+  -- The only surviving coordinate is the one indexed by `j`.
+  ext k
+  by_cases hk : k = i
+  · simp [insertZero_apply, hk, j.2]
+  · simp [insertZero_apply, hk, Pi.single_apply, Subtype.ext_iff]
+
+/-- Every simplex coordinate face is the convex hull of the basis vectors
+omitting that coordinate. -/
+theorem coordinateFace_eq_convexHull {m : ℕ} (i : Fin m) :
+    {z : Fin m → ℝ | z ∈ stdSimplex ℝ (Fin m) ∧ z i = 0} =
+      convexHull ℝ (Set.range (fun j : {j : Fin m // j ≠ i} ↦ Pi.single j.1 (1 : ℝ))) := by
+  -- Rewrite the coordinate face as a smaller simplex and then push its basis-vertex convex hull
+  -- through the zero-insertion linear map.
+  rw [coordinateFace_eq_image_insertZero]
+  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := {j : Fin m // j ≠ i})]
+  rw [LinearMap.image_convexHull]
+  congr 1
+  ext z
+  constructor
+  · rintro ⟨w, ⟨j, rfl⟩, rfl⟩
+    exact ⟨j, (insertZero_single i j).symm⟩
+  · rintro ⟨j, rfl⟩
+    exact ⟨Pi.single j (1 : ℝ), ⟨j, rfl⟩, insertZero_single i j⟩
 
 end StdSimplex

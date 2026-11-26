@@ -90,4 +90,52 @@ theorem orientedLowCoordinate_eq_of_signedFrameCertificate
   · rw [hF, Matrix.transpose_neg, Matrix.neg_mulVec, hcoords]
     simp
 
+/-- If the fixed low-eigenframe coordinates of a vector are `![q, u]` with `0 < q`,
+the first coordinate in the low eigenframe oriented by that vector is also `q`. -/
+theorem orientedEigenframe_lowCoordinate_eq_of_positive_coordinate
+    (a b d q u : ℝ) (v : Fin 2 → ℝ)
+    (hcoords :
+      (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
+        ![q, u]) (hq : 0 < q) :
+    (OrientedEigenframe.frame a b d (WithLp.toLp 2 v)).transpose.mulVec v 0 = q := by
+  have hframe := OrientedEigenframe.frame_eq_of_pos_coord a b d q u v hcoords hq
+  rw [hframe]
+  exact congrArg (fun w : Fin 2 → ℝ ↦ w 0) hcoords
+
+/-- The physical amplitude ratio equals the low independent-radius second-gradient factor
+when its raw value is the low coordinate in the eigenframe oriented by `v`, the fixed
+low-eigenvector frame and its coordinates have the corresponding signs, and the positive
+low coordinate `q` equals that factor. -/
+theorem physicalAmplitude_eq_secondGradientLow_of_signedFrame
+    (θ : ℝ × ℝ × ℝ) (r a b d q u : ℝ)
+    (rawAmplitude : ℝ) (F : Matrix (Fin 2) (Fin 2) ℝ) (v : Fin 2 → ℝ)
+    (hraw :
+      (observableMap θ.1 (input θ r)).amplitudeRatio = rawAmplitude)
+    (hrawCoordinate : rawAmplitude = F.transpose.mulVec v 0)
+    (hFOriented : F = OrientedEigenframe.frame a b d (WithLp.toLp 2 v))
+    (hsigned :
+      (F = EuclideanPlane.frame (RealSymmetric2.lowVector a b d) ∧
+        (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
+          ![q, u]) ∨
+      (F = -EuclideanPlane.frame (RealSymmetric2.lowVector a b d) ∧
+        (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
+          -![q, u]))
+    (hq : 0 < q)
+    (hqtarget : q = (independentRadiusSecondGradient (θ, r)).1) :
+    (observableMap θ.1 (input θ r)).amplitudeRatio =
+      (independentRadiusSecondGradient (θ, r)).1 := by
+  have hcoordinate : F.transpose.mulVec v 0 = q := by
+    rcases hsigned with hpositive | hnegative
+    · have hbridge := orientedEigenframe_lowCoordinate_eq_of_positive_coordinate
+        a b d q u v hpositive.2 hq
+      rw [hFOriented]
+      exact hbridge
+    · exact orientedLowCoordinate_eq_of_signedFrameCertificate
+        a b d q u v F (Or.inr hnegative)
+  calc
+    (observableMap θ.1 (input θ r)).amplitudeRatio = rawAmplitude := hraw
+    _ = F.transpose.mulVec v 0 := hrawCoordinate
+    _ = q := hcoordinate
+    _ = (independentRadiusSecondGradient (θ, r)).1 := hqtarget
+
 end DFP.TwoLeg.Mixed

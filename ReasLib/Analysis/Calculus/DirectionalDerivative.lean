@@ -66,6 +66,32 @@ theorem directional_derivative_eq_of_has_directional_derivative_at
 
 end
 
+namespace ERealFunction
+
+variable {H : Type u} [AddCommGroup H] [Module ℝ H]
+
+/-- A `]-∞,+∞]`-valued function `f` has directional derivative `ξ` at `x` in the direction `y`
+when `f x` is finite and the difference quotient `(f (x + α • y) - f x) / α` tends to `ξ`
+as `α ↓ 0`. -/
+def HasDirectionalDerivativeAt
+    (f : H → Set.Ioi (⊥ : EReal)) (x y : H) (ξ : EReal) : Prop :=
+  x ∈ effectiveDomain f ∧ _root_.has_directional_derivative_at f.asEReal x y ξ
+
+/-- The right derivative of an `]-∞,+∞]`-valued function on `ℝ` is the directional derivative in
+the direction `1`. -/
+abbrev HasRightDerivativeAt
+    (f : ℝ → Set.Ioi (⊥ : EReal)) (x : ℝ) (ξ : EReal) : Prop :=
+  HasDirectionalDerivativeAt f x 1 ξ
+
+/-- The left derivative of an `]-∞,+∞]`-valued function on `ℝ` is the negative of the directional
+derivative in the direction `-1`. At a finite base point it is the left-hand limit of the usual
+difference quotient. -/
+abbrev HasLeftDerivativeAt
+    (f : ℝ → Set.Ioi (⊥ : EReal)) (x : ℝ) (ξ : EReal) : Prop :=
+  HasDirectionalDerivativeAt f x (-1) (-ξ)
+
+end ERealFunction
+
 section
 
 variable {V : Type u} {E : Type v}

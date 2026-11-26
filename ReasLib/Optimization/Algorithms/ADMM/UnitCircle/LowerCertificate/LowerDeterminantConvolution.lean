@@ -16,4 +16,13 @@ theorem lowerCheck003 : ∀ i : Fin 8,
         (24 + i.val)) = true := by
   decide +kernel
 
+set_option maxRecDepth 16384 in
+/-- The stored lower-endpoint integer Laurent determinant numerators agree with the direct
+shifted convolution at indices 304 through 311 by bounded kernel computation. -/
+theorem lowerDeterminantCoefficientCheck304To311 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (304 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (304 + i.val)) = true := by
+  decide +kernel
+
 end ADMM.UnitCircle.LowerCertificate.Determinant

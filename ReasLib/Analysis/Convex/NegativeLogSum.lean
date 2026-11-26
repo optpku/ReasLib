@@ -1,6 +1,10 @@
 module
 
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.NegativeLog
+public import ReasLib.Analysis.Convex.SeparableSum
+public import ReasLib.Data.Real.Positive
 public import ReasLib.Analysis.InnerProductSpace.StrongDual
 public import ReasLib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Order.PositiveOrthant
@@ -180,5 +184,352 @@ theorem sum_negative_log_barrier_conjugate_eq
     _ = if ∀ i : Fin n, y i < 0 then
           ((-(n : ℝ) - ∑ i : Fin n, Real.log (-y i) : ℝ) : EReal)
         else ⊤ := sum_negative_log_barrier_scalar_conjugates y
+
+section
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The negative-log barrier on a finite Euclidean product is the separable sum of the
+scalar negative-log barriers of its coordinates. -/
+abbrev PiLp.negativeLogBarrier : EuclideanSpace ℝ ι → EReal :=
+  PiLp.separableSum (fun _ : ι ↦ negative_log_barrier)
+
+/-- The finite Euclidean negative-log barrier equals minus the sum of the coordinate
+logarithms on the strictly positive orthant and equals `⊤` elsewhere. -/
+theorem PiLp.negativeLogBarrier_apply (x : EuclideanSpace ℝ ι) :
+    PiLp.negativeLogBarrier x =
+      if ∀ i, 0 < x i then ((-∑ i, Real.log (x i) : ℝ) : EReal) else ⊤ := by
+  classical
+  unfold PiLp.negativeLogBarrier
+  by_cases hx : ∀ i, 0 < x i
+  · rw [if_pos hx, PiLp.separableSum_apply]
+    calc
+      (∑ i, negative_log_barrier (x i)) =
+          ∑ i, ((-Real.log (x i) : ℝ) : EReal) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact negative_log_barrier_of_pos (hx i)
+      _ = (((∑ i, -Real.log (x i) : ℝ)) : EReal) := by
+            symm
+            simpa using
+              (ereal_coe_sum Finset.univ (fun i : ι ↦ -Real.log (x i)))
+      _ = ((-∑ i, Real.log (x i) : ℝ) : EReal) := by
+            congr 1
+            simp [Finset.sum_neg_distrib]
+  · rw [if_neg hx, PiLp.separableSum_apply]
+    obtain ⟨i, hi⟩ := not_forall.mp hx
+    have hrest_ne_bot :
+        Finset.sum (Finset.univ.erase i) (fun j ↦ negative_log_barrier (x j)) ≠ ⊥ := by
+      exact EReal.finset_sum_ne_bot (Finset.univ.erase i)
+        (fun j ↦ negative_log_barrier (x j)) (fun j hj ↦ by
+          by_cases hj' : 0 < x j
+          · simp [negative_log_barrier, hj']
+          · simp [negative_log_barrier, hj'])
+    calc
+      (∑ j, negative_log_barrier (x j)) =
+          negative_log_barrier (x i) +
+            Finset.sum (Finset.univ.erase i) (fun j ↦ negative_log_barrier (x j)) := by
+              symm
+              exact Finset.add_sum_erase (s := Finset.univ) (a := i)
+                (fun j ↦ negative_log_barrier (x j)) (Finset.mem_univ i)
+      _ = ⊤ := by
+            rw [negative_log_barrier_of_nonpos (le_of_not_gt hi)]
+            exact EReal.top_add_of_ne_bot hrest_ne_bot
+
+/-- The positive-product superlevel set at a real threshold `α` consists of vectors
+with strictly positive coordinates whose product is at least `α`. -/
+def positiveProductSuperlevelSet (α : ℝ) : Set (EuclideanSpace ℝ ι) :=
+  {x | (∀ i, 0 < x i) ∧ α ≤ ∏ i, x i}
+
+/-- A vector belongs to `positiveProductSuperlevelSet α` exactly when all of its coordinates are
+positive and its coordinate product is at least `α`. -/
+@[simp]
+theorem mem_positiveProductSuperlevelSet_iff (α : ℝ) (x : EuclideanSpace ℝ ι) :
+    x ∈ positiveProductSuperlevelSet α ↔
+      (∀ i, 0 < x i) ∧ α ≤ ∏ i, x i :=
+  Iff.rfl
+
+/-- The effective domain of the separable-sum negative-log barrier is
+exactly the positive orthant. -/
+theorem mem_effective_domain_separableSum_negative_log_barrier_iff (x : EuclideanSpace ℝ ι) :
+    x ∈ effective_domain PiLp.negativeLogBarrier ↔ ∀ i, 0 < x i := by
+  -- The finite separable barrier is finite exactly when every coordinate stays on the positive
+  -- ray.
+  have hsum :
+      PiLp.negativeLogBarrier x =
+        if ∀ i, 0 < x i then ((-∑ i, Real.log (x i) : ℝ) : EReal) else ⊤ := by
+    exact PiLp.negativeLogBarrier_apply x
+  rw [mem_effective_domain, hsum]
+  by_cases hx : ∀ i, 0 < x i
+  · simpa [hx] using (EReal.coe_lt_top (-∑ i, Real.log (x i)))
+  · simp [hx]
+
+/-- The separable-sum negative-log barrier is proper, lower
+semicontinuous, and convex. -/
+lemma separableSum_negative_log_barrier_proper_closed_convex :
+    IsProperExtendedRealFunction (PiLp.negativeLogBarrier (ι := ι)) ∧
+      LowerSemicontinuous (PiLp.negativeLogBarrier (ι := ι)) ∧
+      is_convex_function (PiLp.negativeLogBarrier (ι := ι)) := by
+  have hne_bot_all : ∀ x : EuclideanSpace ℝ ι, PiLp.negativeLogBarrier x ≠ ⊥ := by
+    intro x
+    -- The barrier either evaluates to a real number or to `⊤`, never to `⊥`.
+    have hsum :
+        PiLp.negativeLogBarrier x =
+          if ∀ i, 0 < x i then ((-∑ i, Real.log (x i) : ℝ) : EReal) else ⊤ := by
+      exact PiLp.negativeLogBarrier_apply x
+    rw [hsum]
+    split_ifs <;> simp
+  refine ⟨?_, ?_, ?_⟩
+  · -- Properness comes from the absence of `⊥` and the finite value at the all-ones point.
+    refine ⟨hne_bot_all, ?_⟩
+    refine ⟨WithLp.toLp 2 (fun _ : ι ↦ (1 : ℝ)), ?_⟩
+    rw [mem_effective_domain_separableSum_negative_log_barrier_iff]
+    intro i
+    simp
+  · -- Each strict superlevel set is open by a product inequality on the positive parts.
+    rw [lowerSemicontinuous_iff_isOpen_preimage]
+    intro y
+    by_cases hy_top : y = ⊤
+    · simpa [hy_top]
+    · by_cases hy_bot : y = ⊥
+      · have hpreimage : (PiLp.negativeLogBarrier (ι := ι)) ⁻¹' Set.Ioi y = Set.univ := by
+          ext x
+          constructor
+          · intro hx
+            simp
+          · intro hx
+            simpa [hy_bot] using (bot_lt_iff_ne_bot.mpr (hne_bot_all x))
+        simpa [hpreimage]
+      · have hy_coe : (((y.toReal : ℝ)) : EReal) = y := EReal.coe_toReal hy_top hy_bot
+        rw [← hy_coe]
+        let g : EuclideanSpace ℝ ι → ℝ := fun x ↦ ∏ i, max (x i) 0
+        have hg : Continuous g := by
+          unfold g
+          refine continuous_finsetProd Finset.univ ?_
+          intro i hi
+          exact (PiLp.continuous_apply (2 : ENNReal) (fun _ : ι ↦ ℝ) i).max continuous_const
+        have hpreimage :
+            PiLp.negativeLogBarrier ⁻¹' Set.Ioi (((y.toReal : ℝ)) : EReal) =
+              g ⁻¹' Set.Iio (Real.exp (-y.toReal)) := by
+          ext x
+          constructor
+          · intro hx
+            by_cases hxpos : ∀ i, 0 < x i
+            · have hprod_pos : 0 < ∏ i, x i := by
+                exact Finset.prod_pos fun i hi ↦ hxpos i
+              have hreal : y.toReal < -∑ i, Real.log (x i) := by
+                have hsum :
+                    PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+                  simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+                rw [Set.mem_preimage, hsum] at hx
+                have hx' :
+                    (((y.toReal : ℝ)) : EReal) <
+                      (((-∑ i, Real.log (x i) : ℝ)) : EReal) := hx
+                exact_mod_cast hx'
+              have hlog : Real.log (∏ i, x i) < -y.toReal := by
+                rw [Real.log_prod]
+                · linarith
+                · intro i hi
+                  exact (hxpos i).ne'
+              have hprod_lt : ∏ i, x i < Real.exp (-y.toReal) :=
+                (Real.log_lt_iff_lt_exp hprod_pos).1 hlog
+              have hg_eq : g x = ∏ i, x i := by
+                unfold g
+                refine Finset.prod_congr rfl ?_
+                intro i hi
+                exact max_eq_left (le_of_lt (hxpos i))
+              simpa [Set.mem_preimage, hg_eq] using hprod_lt
+            · obtain ⟨i, hi⟩ := not_forall.mp hxpos
+              have hprod_zero : g x = 0 := by
+                unfold g
+                rw [Finset.prod_eq_zero_iff]
+                exact ⟨i, Finset.mem_univ i, by simp [le_of_not_gt hi]⟩
+              have hxg : g x < Real.exp (-y.toReal) := by
+                simpa [hprod_zero] using Real.exp_pos (-y.toReal)
+              simpa [Set.mem_preimage] using hxg
+          · intro hx
+            by_cases hxpos : ∀ i, 0 < x i
+            · have hprod_pos : 0 < ∏ i, x i := by
+                exact Finset.prod_pos fun i hi ↦ hxpos i
+              have hprod_lt : ∏ i, x i < Real.exp (-y.toReal) := by
+                have hg_eq : g x = ∏ i, x i := by
+                  unfold g
+                  refine Finset.prod_congr rfl ?_
+                  intro i hi
+                  exact max_eq_left (le_of_lt (hxpos i))
+                simpa [Set.mem_preimage, hg_eq] using hx
+              have hlog : Real.log (∏ i, x i) < -y.toReal :=
+                (Real.log_lt_iff_lt_exp hprod_pos).2 hprod_lt
+              have hreal : y.toReal < -∑ i, Real.log (x i) := by
+                rw [Real.log_prod] at hlog
+                · linarith
+                · intro i hi
+                  exact (hxpos i).ne'
+              have hx' :
+                  (((y.toReal : ℝ)) : EReal) <
+                    (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+                exact_mod_cast hreal
+              have hsum :
+                  PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+                  simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+              rw [Set.mem_preimage, hsum]
+              exact hx'
+            · have hx' : (((y.toReal : ℝ)) : EReal) < (⊤ : EReal) := by
+                simp
+              have hsum : PiLp.negativeLogBarrier x = (⊤ : EReal) := by
+                simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+              rw [Set.mem_preimage, hsum]
+              exact hx'
+        simpa [hpreimage] using! isOpen_lt hg continuous_const
+  · have hne_bot :
+        ∀ x : EuclideanSpace ℝ ι,
+          x ∈ effective_domain PiLp.negativeLogBarrier → PiLp.negativeLogBarrier x ≠ ⊥ := by
+        intro x hx
+        exact hne_bot_all x
+    rw [is_convex_function_iff_convexOn_toReal hne_bot]
+    have hneglog_convex : ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun t : ℝ ↦ -Real.log t) := by
+      exact
+        ((strictConcaveOn_log_Ioi.concaveOn).neg :
+          ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun t : ℝ ↦ -Real.log t))
+    refine ⟨?_, ?_⟩
+    · -- Positivity of each coordinate is preserved under convex combinations.
+      intro x hx y hy a b ha hb hab
+      rw [mem_effective_domain_separableSum_negative_log_barrier_iff] at hx hy ⊢
+      intro i
+      have hcomb : (a • x + b • y) i = a * x i + b * y i := by
+        simp [smul_eq_mul]
+      rw [hcomb]
+      by_cases ha0 : a = 0
+      · have hb1 : b = 1 := by linarith
+        rw [ha0, zero_mul, hb1, one_mul]
+        simpa using hy i
+      · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+        have hax : 0 < a * x i := mul_pos hapos (hx i)
+        have hby : 0 ≤ b * y i := mul_nonneg hb (hy i).le
+        nlinarith
+    · intro x hx y hy a b ha hb hab
+      have hxpos := (mem_effective_domain_separableSum_negative_log_barrier_iff x).1 hx
+      have hypos := (mem_effective_domain_separableSum_negative_log_barrier_iff y).1 hy
+      have hcomb_pos : ∀ i, 0 < (a • x + b • y) i := by
+        intro i
+        have hcomb : (a • x + b • y) i = a * x i + b * y i := by
+          simp [smul_eq_mul]
+        rw [hcomb]
+        by_cases ha0 : a = 0
+        · have hb1 : b = 1 := by linarith
+          rw [ha0, zero_mul, hb1, one_mul]
+          simpa using hypos i
+        · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+          have hax : 0 < a * x i := mul_pos hapos (hxpos i)
+          have hby : 0 ≤ b * y i := mul_nonneg hb (hypos i).le
+          nlinarith
+      have hcoord :
+          ∀ i,
+            -Real.log ((a • x + b • y) i) ≤
+              a * (-Real.log (x i)) + b * (-Real.log (y i)) := by
+        intro i
+        have hineq :=
+          hneglog_convex.2 (show x i ∈ Set.Ioi (0 : ℝ) by exact hxpos i)
+            (show y i ∈ Set.Ioi (0 : ℝ) by exact hypos i) ha hb hab
+        simpa [smul_eq_mul] using hineq
+      have hsum :
+          ∑ i, -Real.log ((a • x + b • y) i) ≤
+            ∑ i, (a * (-Real.log (x i)) + b * (-Real.log (y i))) := by
+        exact Finset.sum_le_sum fun i hi ↦ hcoord i
+      have hx_toReal : (PiLp.negativeLogBarrier x).toReal = ∑ i, -Real.log (x i) := by
+        have hsum : PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+          simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+        rw [hsum]
+        simp [Finset.sum_neg_distrib]
+      have hy_toReal : (PiLp.negativeLogBarrier y).toReal = ∑ i, -Real.log (y i) := by
+        have hsum : PiLp.negativeLogBarrier y = (((-∑ i, Real.log (y i) : ℝ)) : EReal) := by
+          simpa [hypos] using PiLp.negativeLogBarrier_apply y
+        rw [hsum]
+        simp [Finset.sum_neg_distrib]
+      have hcomb_toReal : (PiLp.negativeLogBarrier (a • x + b • y)).toReal = ∑ i, -Real.log ((a • x + b • y) i) := by
+        have hsum :
+            PiLp.negativeLogBarrier (a • x + b • y) =
+              if ∀ i, 0 < (a • x + b • y) i then
+                (((-∑ i, Real.log ((a • x + b • y) i) : ℝ)) : EReal)
+              else ⊤ := by
+          exact PiLp.negativeLogBarrier_apply (a • x + b • y)
+        rw [hsum]
+        rw [if_pos hcomb_pos]
+        simp [Finset.sum_neg_distrib]
+      calc
+        (PiLp.negativeLogBarrier (a • x + b • y)).toReal = ∑ i, -Real.log ((a • x + b • y) i) := hcomb_toReal
+        _ ≤ ∑ i, (a * (-Real.log (x i)) + b * (-Real.log (y i))) := hsum
+        _ = a * ∑ i, -Real.log (x i) + b * ∑ i, -Real.log (y i) := by
+          calc
+            ∑ i, (a * (-Real.log (x i)) + b * (-Real.log (y i))) =
+                ∑ i, a * (-Real.log (x i)) + ∑ i, b * (-Real.log (y i)) := by
+                  rw [Finset.sum_add_distrib]
+            _ = a * ∑ i, -Real.log (x i) + b * ∑ i, -Real.log (y i) := by
+                  simp_rw [Finset.mul_sum]
+        _ = a * (PiLp.negativeLogBarrier x).toReal + b * (PiLp.negativeLogBarrier y).toReal := by
+          rw [hx_toReal, hy_toReal]
+
+-- Proof sketch: unfold `positiveProductSuperlevelSet` and
+-- `PiLp.negativeLogBarrier_apply`. On the positive orthant, the inequality
+-- `-∑ j log (x j) ≤ -log α` is equivalent to `α ≤ ∏ j, x j` by logarithm identities, while
+-- outside the positive orthant the barrier value is `⊤`, so the sublevel condition fails.
+/-- The positive-product superlevel set is the `(-log α)`-sublevel set of the canonical
+separable-sum negative-log barrier. -/
+theorem positiveProductSuperlevelSet_eq_sublevelSet
+    (α : PosReal) :
+    positiveProductSuperlevelSet (ι := ι) (α : ℝ) =
+      PiLp.negativeLogBarrier ⁻¹' Set.Iic ((-Real.log (α : ℝ) : ℝ) : EReal) := by
+  ext x
+  constructor
+  · intro hx
+    rcases hx with ⟨hxpos, hαx⟩
+    -- On the positive orthant, the barrier inequality is equivalent to the product constraint.
+    have hsum : PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+      simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+    have hlog_le : Real.log (α : ℝ) ≤ ∑ i, Real.log (x i) := by
+      have hxprod_pos : 0 < ∏ i, x i := by
+        exact Finset.prod_pos fun i hi ↦ hxpos i
+      have hαlog : Real.log (α : ℝ) ≤ Real.log (∏ i, x i) :=
+        Real.log_le_log α.2 hαx
+      rwa [Real.log_prod (fun i hi ↦ (hxpos i).ne')] at hαlog
+    have hreal : (-∑ i, Real.log (x i) : ℝ) ≤ -Real.log (α : ℝ) := by
+      linarith
+    rw [Set.mem_preimage, Set.mem_Iic, hsum]
+    exact_mod_cast hreal
+  · intro hx
+    by_cases hxpos : ∀ i, 0 < x i
+    · -- Once the barrier value is finite, exponentiating the log inequality recovers the product
+      -- lower bound.
+      have hsum : PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
+        simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+      have hreal : (-∑ i, Real.log (x i) : ℝ) ≤ -Real.log (α : ℝ) := by
+        have hx' : PiLp.negativeLogBarrier x ≤ (((-Real.log (α : ℝ) : ℝ)) : EReal) := by
+          simpa [Set.mem_preimage, Set.mem_Iic] using hx
+        rw [hsum] at hx'
+        exact_mod_cast hx'
+      have hlog : Real.log (α : ℝ) ≤ ∑ i, Real.log (x i) := by
+        linarith
+      have hαx : (α : ℝ) ≤ ∏ i, x i := by
+        calc
+          (α : ℝ) = Real.exp (Real.log (α : ℝ)) := by
+            rw [Real.exp_log α.2]
+          _ ≤ Real.exp (∑ i, Real.log (x i)) := by
+            exact Real.exp_le_exp.mpr hlog
+          _ = ∏ i, x i := by
+            rw [Real.exp_sum]
+            refine Finset.prod_congr rfl ?_
+            intro i hi
+            rw [Real.exp_log (hxpos i)]
+      exact ⟨hxpos, hαx⟩
+    · -- Outside the positive orthant, the separable barrier is `⊤`, so the sublevel condition
+      -- cannot hold.
+      have hsum : PiLp.negativeLogBarrier x = (⊤ : EReal) := by
+        simpa [hxpos] using PiLp.negativeLogBarrier_apply x
+      have hx' : ¬ x ∈ PiLp.negativeLogBarrier ⁻¹' Set.Iic (((-Real.log (α : ℝ) : ℝ)) : EReal) := by
+        rw [Set.mem_preimage, Set.mem_Iic, hsum]
+        simp
+      exact False.elim (hx' hx)
+
+end
 
 end

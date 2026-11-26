@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
+import Mathlib.Tactic.Module
 
 @[expose] public section
 
@@ -294,3 +295,33 @@ theorem gradient_mapping_norm_div_stepsize_antitone
   exact (gradient_mapping_norm_ratio_bounds f g hL x).2
 
 end
+
+section RealDomain
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+variable (f : E → ℝ) (g : E → EReal) (L : PosReal)
+variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+  [Fact (is_convex_function g)]
+
+/-- The real-domain proximal-gradient update is the current point minus the gradient
+mapping scaled by `1 / L`. -/
+lemma prox_gradient_operator_eq_sub_gradient_mapping (x : E) :
+    T[L; f, g] x = x - (1 / (L : ℝ)) • G[L; f, g] x :=
+  prox_grad_operator_eq_sub_gradient_mapping f.toEReal g L
+    (interior_effective_domain_point_of_real f x)
+
+/-- The difference of the forward-gradient inputs equals the difference of the
+proximal-gradient updates plus the difference of the residual gaps `G_L - ∇f` scaled
+by `1 / L`. -/
+lemma prox_gradient_forward_difference_eq_step_add_residual_gap (x y : E) :
+    (x - (1 / (L : ℝ)) • ∇ f x) - (y - (1 / (L : ℝ)) • ∇ f y) =
+      (T[L; f, g] x - T[L; f, g] y) +
+        (1 / (L : ℝ)) •
+          ((G[L; f, g] x - G[L; f, g] y) - (∇ f x - ∇ f y)) := by
+  -- Rewrite each prox-gradient step as `id - (1 / L) G_L` and then collect the residual gap.
+  rw [prox_gradient_operator_eq_sub_gradient_mapping]
+  rw [prox_gradient_operator_eq_sub_gradient_mapping]
+  simp only [sub_eq_add_neg, add_assoc]
+  module
+
+end RealDomain

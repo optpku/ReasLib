@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Instances.Sign
+import Mathlib.Topology.Connected.TotallyDisconnected
 
 public section
 
@@ -41,3 +43,15 @@ theorem Set.OrdConnected.subset_Ici_or_subset_Iic_of_mem_frontier
     intro z hz
     exact hs.out hy hx ⟨hz.1.le, hz.2.le⟩
 
+
+/-- A continuous function into a linearly ordered space with the order topology
+has constant sign on any preconnected set where it does not vanish. -/
+theorem IsPreconnected.sign_eq_of_continuousOn
+    {α β : Type*} [TopologicalSpace α] [LinearOrder β] [Zero β]
+    [TopologicalSpace β] [OrderTopology β] {s : Set α} (hs : IsPreconnected s)
+    {f : α → β} (hf : ContinuousOn f s) (hzero : ∀ x ∈ s, f x ≠ 0)
+    {x y : α} (hx : x ∈ s) (hy : y ∈ s) : SignType.sign (f x) = SignType.sign (f y) := by
+  have hsign : ContinuousOn (fun z ↦ SignType.sign (f z)) s := by
+    intro z hz
+    exact (continuousAt_sign_of_ne_zero (hzero z hz)).comp_continuousWithinAt (hf z hz)
+  exact hs.constant hsign hx hy

@@ -4,6 +4,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+
 public section
 
 open scoped MeasureTheory
@@ -100,6 +102,39 @@ theorem eLpNorm_sub_condExp_le {ℱ : MeasurableSpace Ω} (hℱ : ℱ ≤ mΩ) {
   exact hdist
 
 end L2
+
+section Lp
+
+open Filter
+open scoped ENNReal Topology
+
+/-- On a finite-measure space, if a sequence of real-valued `Lᵖ` functions converges in the
+extended `Lᵖ` seminorm to `X ∈ Lᵖ` for `p ≥ 1`, then their conditional expectations with
+respect to a fixed sub-σ-algebra converge in the same seminorm to the conditional expectation
+of `X`. -/
+theorem tendsto_eLpNorm_condExp_sub_of_tendsto_eLpNorm {Ω : Type u} [mΩ : MeasurableSpace Ω]
+    {μ : Measure[mΩ] Ω} [IsFiniteMeasure μ] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    {ℱ : MeasurableSpace Ω} (hℱ : ℱ ≤ mΩ) {X : Ω → ℝ} {XSeq : ℕ → Ω → ℝ}
+    (hX : MemLp X p μ) (hXSeq : ∀ n, MemLp (XSeq n) p μ)
+    (h_tendsto : Tendsto (fun n ↦ eLpNorm (XSeq n - X) p μ) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ eLpNorm (μ[XSeq n | ℱ] - μ[X | ℱ]) p μ) atTop (𝓝 0) := by
+  have hp_one : (1 : ℝ≥0∞) ≤ p := Fact.out
+  have hX_int : Integrable X μ :=
+    memLp_one_iff_integrable.1 <| hX.mono_exponent hp_one
+  have hterm_bound :
+      ∀ n, eLpNorm (μ[XSeq n | ℱ] - μ[X | ℱ]) p μ ≤ eLpNorm (XSeq n - X) p μ := by
+    intro n
+    have hXSeq_int : Integrable (XSeq n) μ :=
+      memLp_one_iff_integrable.1 <| (hXSeq n).mono_exponent hp_one
+    -- Apply contraction after moving the difference inside the conditional expectation.
+    calc
+      eLpNorm (μ[XSeq n | ℱ] - μ[X | ℱ]) p μ = eLpNorm (μ[XSeq n - X | ℱ]) p μ :=
+        eLpNorm_congr_ae (condExp_sub hXSeq_int hX_int ℱ).symm
+      _ ≤ eLpNorm (XSeq n - X) p μ := eLpNorm_condExp_le_eLpNorm (XSeq n - X) hp_one
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h_tendsto
+    (fun _ ↦ zero_le) hterm_bound
+
+end Lp
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {S : Type v} [mS : MeasurableSpace S]

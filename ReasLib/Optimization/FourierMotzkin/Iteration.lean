@@ -367,3 +367,99 @@ theorem fourier_stage_dim_eq {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) (k : 
         _ = n - (k + 1) := by omega
 
 end LinearOrderRing
+
+namespace FourierMotzkin
+
+/-- Transporting the column dimension of a matrix evaluates by casting the column index back. -/
+private lemma cast_matrix_entry_eq
+    {ι : Type*} {p q : ℕ}
+    (h : p = q)
+    (A : Matrix ι (Fin p) ℝ)
+    (i : ι)
+    (j : Fin q) :
+    cast (congrArg (fun t ↦ Matrix ι (Fin t) ℝ) h) A i j = A i (Fin.cast h.symm j) := by
+  -- Eliminate the equality proof so the transported matrix entry becomes definitional.
+  cases h
+  rfl
+
+/-- One Fourier–Motzkin step preserves entrywise rational-cast coefficients. -/
+private lemma step_matrix_entries_are_rational
+    {ι : Type*} {n : ℕ}
+    (A : Matrix ι (Fin (n + 1)) ℝ)
+    (hA : ∀ i j, ∃ q : ℚ, A i j = (q : ℝ)) :
+    ∀ s : FourierStepIndex A, ∀ j : Fin n,
+      ∃ q : ℚ, fourier_step_matrix A s j = (q : ℝ) := by
+  intro s j
+  -- Read the explicit step-row formula and combine the rational witnesses by rational arithmetic.
+  rcases s with ⟨i, k⟩ | i
+  · rcases hA i.1 (Fin.last n) with ⟨qiLast, hqiLast⟩
+    rcases hA k.1 (Fin.last n) with ⟨qkLast, hqkLast⟩
+    rcases hA i.1 j.castSucc with ⟨qij, hqij⟩
+    rcases hA k.1 j.castSucc with ⟨qkj, hqkj⟩
+    refine ⟨qiLast * qkj - qkLast * qij, ?_⟩
+    calc
+      fourier_step_matrix A (Sum.inl (i, k)) j
+          = (qiLast : ℝ) * (qkj : ℝ) - (qkLast : ℝ) * (qij : ℝ) := by
+              simp [fourier_step_matrix, hqiLast, hqkLast, hqij, hqkj]
+      _ = ((qiLast * qkj : ℚ) : ℝ) - ((qkLast * qij : ℚ) : ℝ) := by
+            rw [Rat.cast_mul, Rat.cast_mul]
+      _ = ((qiLast * qkj - qkLast * qij : ℚ) : ℝ) := by
+            rw [← Rat.cast_sub]
+  · simpa [fourier_step_matrix] using hA i.1 j.castSucc
+
+/-- If the entries of `A` are rational casts, then every entry at Fourier–Motzkin
+stage `t` is a rational cast provided `t` is at most the initial number of columns.
+Each elimination step combines coefficients using only multiplication and subtraction. -/
+theorem stage_matrix_entries_are_rational
+    {m n t : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+    (hA : ∀ i j, ∃ q : ℚ, A i j = (q : ℝ)) (ht : t ≤ n)
+    (i : fourier_stage_row A t) (j : Fin (fourier_stage_dim A t)) :
+    ∃ q : ℚ, fourier_stage_matrix A t i j = (q : ℝ) := by
+  induction t with
+  | zero =>
+      -- Stage `0` is the starting matrix itself.
+      simpa using hA i j
+  | succ t ih =>
+      have htle : t ≤ n := by omega
+      let r : ℕ := n - (t + 1)
+      have hDim : fourier_stage_dim A t = r + 1 := by
+        rw [fourier_stage_dim_eq]
+        dsimp [r]
+        omega
+      let Mk : Matrix (fourier_stage_row A t) (Fin (r + 1)) ℝ :=
+        cast
+          (congrArg (fun q ↦ Matrix (fourier_stage_row A t) (Fin q) ℝ) hDim)
+          (fourier_stage_matrix A t)
+      have hMk :
+          ∀ a : fourier_stage_row A t, ∀ b : Fin (r + 1), ∃ q : ℚ, Mk a b = (q : ℝ) := by
+        intro a b
+        rcases ih htle a (Fin.cast hDim.symm b) with ⟨q, hq⟩
+        refine ⟨q, ?_⟩
+        -- Read the casted predecessor-stage entry by transporting the column index back.
+        rw [show Mk a b = fourier_stage_matrix A t a (Fin.cast hDim.symm b) by
+          simpa [Mk] using cast_matrix_entry_eq hDim (fourier_stage_matrix A t) a b]
+        exact hq
+      have hNext : fourier_stage_dim A (t + 1) = r :=
+        fourier_stage_dim_eq A (t + 1)
+      rcases fourier_stage_succ_reindex_data A 0 hDim hNext with ⟨e, hMatrixEq, _⟩
+      -- Normalize the successor-stage columns so the reindexed step matrix can be read entrywise.
+      have hEntry :
+          fourier_stage_matrix A (t + 1) i j =
+            fourier_step_matrix Mk (e i) (Fin.cast hNext j) := by
+        -- Read the successor-stage casted entry through the reindexing equivalence from one step.
+        have hEntry0 := congrFun (congrFun hMatrixEq i) j
+        have hCastEntry :=
+          cast_matrix_entry_eq
+            (h := hNext.symm)
+            (((fourier_step_matrix Mk).reindex e.symm (Equiv.refl _)))
+            i
+            j
+        rw [hCastEntry] at hEntry0
+        simpa [Matrix.reindex_apply] using hEntry0
+      rcases
+        step_matrix_entries_are_rational Mk hMk (e i) (Fin.cast hNext j)
+        with ⟨q, hq⟩
+      refine ⟨q, ?_⟩
+      rw [hEntry, hq]
+
+end FourierMotzkin

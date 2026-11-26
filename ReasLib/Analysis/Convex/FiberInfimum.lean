@@ -2,26 +2,34 @@ module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Set.Insert
 
 @[expose] public section
+
+open Set
 
 /-- The infimum of the values of `φ` at points mapped to `q` by `u`.
 The infimum of an empty fiber is the top element. -/
 def fiberInfimum {X Y L : Type*} [CompleteLattice L]
     (u : X → Y) (φ : X → L) (q : Y) : L :=
-  sInf {r | ∃ x, u x = q ∧ r = φ x}
+  sInf (φ '' (u ⁻¹' {q}))
 
 /-- The fiber infimum is the infimum of the set of objective values on the fiber. -/
 theorem fiberInfimum_apply {X Y L : Type*} [CompleteLattice L]
     (u : X → Y) (φ : X → L) (q : Y) :
-    fiberInfimum u φ q = sInf {r | ∃ x, u x = q ∧ r = φ x} :=
-  rfl
+    fiberInfimum u φ q = sInf {r | ∃ x, u x = q ∧ r = φ x} := by
+  unfold fiberInfimum
+  congr 1
+  ext r
+  simp only [Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  exact ⟨fun ⟨x, hx, hr⟩ ↦ ⟨x, hx, hr.symm⟩, fun ⟨x, hx, hr⟩ ↦ ⟨x, hx, hr.symm⟩⟩
 
 /-- The objective value of any point in the fiber bounds its infimum from above. -/
 theorem fiberInfimum_le_of_eq {X Y L : Type*} [CompleteLattice L]
     (u : X → Y) (φ : X → L) {x : X} {q : Y} (hx : u x = q) :
-    fiberInfimum u φ q ≤ φ x :=
-  sInf_le ⟨x, hx, rfl⟩
+    fiberInfimum u φ q ≤ φ x := by
+  rw [fiberInfimum_apply]
+  exact sInf_le ⟨x, hx, rfl⟩
 
 namespace ADMM.ImageReduction
 
@@ -33,9 +41,8 @@ noncomputable def fiberInf {n m : ℕ} (φ : (Fin n → ℝ) → EReal)
 /-- Evaluation of a fiber infimum by its defining set of attained values. -/
 theorem fiberInf_apply {n m : ℕ} (φ : (Fin n → ℝ) → EReal)
     (L : Matrix (Fin m) (Fin n) ℝ) (q : Fin m → ℝ) :
-    fiberInf φ L q = sInf {r | ∃ x, L.mulVec x = q ∧ r = φ x} := by
-  -- Unfolding the named fiber infimum exposes exactly the displayed set.
-  rfl
+    fiberInf φ L q = sInf {r | ∃ x, L.mulVec x = q ∧ r = φ x} :=
+  fiberInfimum_apply L.mulVec φ q
 
 /-- A fiber infimum is bounded above by the value at every displayed point of
 the fiber. -/
@@ -55,9 +62,8 @@ noncomputable def shiftedFiberInf {n m : ℕ} (φ : (Fin n → ℝ) → EReal)
 theorem shiftedFiberInf_apply {n m : ℕ} (φ : (Fin n → ℝ) → EReal)
     (L : Matrix (Fin m) (Fin n) ℝ) (b v : Fin m → ℝ) :
     shiftedFiberInf φ L b v =
-      sInf {r | ∃ x, L.mulVec x - b = v ∧ r = φ x} := by
-  -- Unfolding the affine-fiber infimum exposes the same defining set.
-  rfl
+      sInf {r | ∃ x, L.mulVec x - b = v ∧ r = φ x} :=
+  fiberInfimum_apply (fun x ↦ L.mulVec x - b) φ v
 
 /-- The affine fiber construction with zero shift is the ordinary matrix
 fiber construction. -/

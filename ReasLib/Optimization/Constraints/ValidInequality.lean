@@ -18,6 +18,14 @@ theorem is_valid_inequality_iff
     is_valid_inequality P c δ ↔ ∀ ⦃x : ι → ℝ⦄, x ∈ P → c ⬝ᵥ x ≤ δ := by
   rfl
 
+/-- The lower bound `β ≤ α ⬝ᵥ x` holds throughout `P` if and only if the upper bound
+`(-α) ⬝ᵥ x ≤ -β` is valid on `P`. -/
+theorem valid_ge_inequality_iff_is_valid_inequality_neg
+    {n : ℕ} {P : Set (Fin n → ℝ)} {α : Fin n → ℝ} {β : ℝ} :
+    (∀ ⦃x : Fin n → ℝ⦄, x ∈ P → β ≤ α ⬝ᵥ x) ↔ is_valid_inequality P (-α) (-β) := by
+  rw [is_valid_inequality_iff]
+  simp only [neg_dotProduct, neg_le_neg_iff]
+
 namespace is_valid_inequality
 
 /-- On a set `P` in the nonnegative orthant, decreasing the coefficients pointwise

@@ -37,6 +37,12 @@ lemma EReal.finset_sum_ne_bot {κ : Type*} (s : Finset κ) (φ : κ → EReal)
     intro i hi
     exact hφ i (by simp [hi])
 
+/-- A sum over a finite type of values in `]-∞,+∞]` still lies in `]-∞,+∞]`. -/
+theorem EReal.fintype_sum_mem_Ioi_bot {I : Type*} [Fintype I]
+    (a : I → Set.Ioi (⊥ : EReal)) : (∑ i, (a i : EReal)) ∈ Set.Ioi (⊥ : EReal) :=
+  bot_lt_iff_ne_bot.mpr <|
+    EReal.finset_sum_ne_bot Finset.univ (fun i ↦ (a i : EReal)) (fun i _ ↦ (a i).2.ne')
+
 /-- An extended-real finite sum whose summands avoid both infinities equals the coercion
 of the sum of their real values. -/
 lemma EReal.finset_sum_eq_coe_sum_toReal {κ : Type*} (s : Finset κ) (φ : κ → EReal)

@@ -27,3 +27,19 @@ lemma LinearMap.pi_apply_eq_sum_mul_univ {ι : Type*} [Fintype ι] [DecidableEq 
     (A : (ι → ℝ) →ₗ[ℝ] ℝ) (x : ι → ℝ) :
     A x = ∑ i, x i * A (fun j => if j = i then 1 else 0) := by
   simpa only [smul_eq_mul, eq_comm] using A.pi_apply_eq_sum_univ x
+
+section SupportRestriction
+
+variable {V : Type}
+
+/-- The vectors supported on `S` are those that vanish on every coordinate outside `S`. -/
+def zero_outside (S : Finset V) : Set (V → ℝ) :=
+  {x | ∀ v, v ∉ S → x v = 0}
+
+/-- Membership in `zero_outside S` means that all coordinates outside `S` vanish. -/
+theorem mem_zero_outside_iff
+    (S : Finset V) (x : V → ℝ) :
+    x ∈ zero_outside S ↔ ∀ v, v ∉ S → x v = 0 :=
+  Iff.rfl
+
+end SupportRestriction

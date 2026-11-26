@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Data.EReal.Basic
@@ -88,6 +89,34 @@ with `x` in the second argument. -/
 theorem support_function_primal_apply_eq_sSup (C : Set E) (x : E) :
     support_function_primal C x = sSup ((fun g : E ↦ (inner ℝ g x : EReal)) '' C) :=
   rfl
+
+/-- The primal support function of a singleton is the extended-real inner product of its
+point with the given direction. -/
+@[simp]
+theorem support_function_primal_singleton (x u : E) :
+    support_function_primal ({x} : Set E) u = (inner ℝ x u : EReal) := by
+  rw [support_function_primal_apply_eq_sSup, Set.image_singleton, sSup_singleton]
+
+open scoped Pointwise in
+/-- The primal support of the translate `C - {p}` in direction `u` is nonpositive exactly when
+the inner product of each displacement `z - p` for `z ∈ C` with `u` is nonpositive. -/
+theorem support_function_primal_sub_singleton_le_zero_iff {C : Set E} {u p : E} :
+    support_function_primal (C - ({p} : Set E)) u ≤ 0 ↔ ∀ z ∈ C, inner ℝ (z - p) u ≤ 0 := by
+  rw [support_function_primal_apply_eq_sSup]
+  constructor
+  · intro hsup z hz
+    have hmem : z - p ∈ C - ({p} : Set E) := Set.sub_mem_sub hz (Set.mem_singleton p)
+    have himage : (inner ℝ (z - p) u : EReal) ∈
+        (fun v : E ↦ (inner ℝ v u : EReal)) '' (C - ({p} : Set E)) :=
+      ⟨z - p, hmem, rfl⟩
+    exact EReal.coe_nonpos.mp ((le_sSup himage).trans hsup)
+  · intro hinner
+    refine sSup_le ?_
+    rintro _ ⟨v, hv, rfl⟩
+    obtain ⟨z, hz, q, hq, rfl⟩ := Set.mem_sub.mp hv
+    have hqp : q = p := Set.mem_singleton_iff.mp hq
+    subst q
+    exact EReal.coe_nonpos.mpr (hinner z hz)
 
 /-- The extended-real primal support function of a nonempty set in a real inner-product space
 is positively homogeneous for every bundled nonnegative scalar. -/
@@ -242,14 +271,70 @@ lemma support_function_eq_support_function_closure (A : Set E) :
     ⟨⊤, fun _ _ ↦ le_top⟩ (Set.image_mono subset_closure)
     (image_closure_subset_closure_image hf)).symm
 
+/-- The extended-real primal support function of a set in a real inner-product space is unchanged
+by passing to its convex hull and then to its closed convex hull.
+
+Linear evaluations on the convex hull are bounded above by the original support value.
+Continuity extends this bound to the closure, and the inclusions give the reverse inequalities. -/
+theorem support_function_primal_eq_convexHull_and_closure (C : Set E) :
+    support_function_primal C = support_function_primal (convexHull ℝ C) ∧
+      support_function_primal (convexHull ℝ C) =
+        support_function_primal (closure (convexHull ℝ C)) :=
+  ⟨support_function_eq_support_function_convexHull C,
+    support_function_eq_support_function_closure (convexHull ℝ C)⟩
+
 /-- The primal support value at `x` is unchanged when `A` is replaced by its closure. -/
 @[simp]
 theorem support_function_closure_apply (A : Set E) (x : E) :
     support_function_primal (closure A) x = support_function_primal A x :=
   congrFun (support_function_eq_support_function_closure A).symm x
 
+/-- The extended-real primal support function of a set in a real inner-product space equals
+the primal support function of its closed convex hull. -/
+theorem support_function_primal_closure_convexHull_eq (C : Set E) :
+    support_function_primal (closure (convexHull ℝ C)) = support_function_primal C := by
+  obtain ⟨hconv, hclosure⟩ := support_function_primal_eq_convexHull_and_closure C
+  exact hclosure.symm.trans hconv.symm
+
 end Closure
 
 end SupportFunction
+
+section
+
+open scoped InnerProductSpace
+
+variable {𝓗 : Type u} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
+
+/-- The `EReal`-valued infimum of the functional `x ↦ ⟪x, u⟫` on `D`. -/
+noncomputable abbrev innerInfimumOn (D : Set 𝓗) (u : 𝓗) : EReal :=
+  sInf ((fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' D)
+
+/-- The inner-product infimum on `D` is the infimum of the image of `D` under
+`x ↦ ⟪x, u⟫`. -/
+theorem innerInfimumOn_eq_sInf_image (D : Set 𝓗) (u : 𝓗) :
+    innerInfimumOn D u = sInf ((fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' D) := rfl
+
+/-- In each direction, the extended-real inner-product infimum is unchanged by passing
+from a set to its closed convex hull. -/
+theorem innerInfimumOn_closure_convexHull_eq (C : Set 𝓗) (u : 𝓗) :
+    innerInfimumOn (closure (convexHull ℝ C)) u = innerInfimumOn C u := by
+  have hneg (D : Set 𝓗) :
+      -SupportFunction.support_function_primal D (-u) = innerInfimumOn D u := by
+    have himage : (-·) '' ((fun x : 𝓗 ↦ (⟪x, -u⟫_ℝ : EReal)) '' D) =
+        (fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' D := by
+      rw [Set.image_image]
+      simp only [inner_neg_right, EReal.coe_neg, neg_neg]
+    rw [SupportFunction.support_function_primal_apply_eq_sSup,
+      EReal.sSup_eq_neg_sInf_image_neg, neg_neg, innerInfimumOn_eq_sInf_image, himage]
+  rw [← hneg (closure (convexHull ℝ C)), ← hneg C,
+    SupportFunction.support_function_primal_closure_convexHull_eq]
+
+/-- The inner-product infimum over a singleton is its unique value. -/
+@[simp] theorem innerInfimumOn_singleton (x u : 𝓗) :
+    innerInfimumOn ({x} : Set 𝓗) u = (⟪x, u⟫_ℝ : EReal) := by
+  rw [innerInfimumOn_eq_sInf_image, Set.image_singleton, sInf_singleton]
+
+end
 
 end

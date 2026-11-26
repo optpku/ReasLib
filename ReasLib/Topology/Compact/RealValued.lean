@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Group.Real
+public import ReasLib.Topology.Compactness.FiberCover
 
 namespace Continuous
 
@@ -54,3 +55,22 @@ public theorem exists_min_max {X : Type*} [PseudoMetricSpace X]
   · exact hymax.2 hx
 
 end Continuous
+
+namespace IsCompact
+
+/-- An open cover of the zero fiber in a compact
+enclosure gives a finite cover of all levels sufficiently close to zero. -/
+public lemma exists_small_level_cover {X ι : Type*} [TopologicalSpace X] {K : Set X}
+    (hK : IsCompact K) {level : X → ℝ} (hLevel : Continuous level)
+    {U : ι → Set X} (hOpen : ∀ i, IsOpen (U i))
+    (hZero : ∀ x ∈ K, level x = 0 → ∃ i, x ∈ U i) :
+    ∃ (charts : Finset ι) (ε : ℝ), 0 < ε ∧
+      ∀ x ∈ K, |level x| < ε → ∃ i ∈ charts, x ∈ U i := by
+  -- A metric ball inside the open neighborhood supplies the uniform cutoff.
+  obtain ⟨charts, V, hV, hZeroV, hCover⟩ :=
+    IsCompact.exists_finset_cover_near_fiber hK hLevel.continuousOn hOpen hZero
+  obtain ⟨ε, hε, hBall⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds hZeroV)
+  refine ⟨charts, ε, hε, fun x hx hSmall ↦ hCover x hx (hBall ?_)⟩
+  simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hSmall
+
+end IsCompact

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.Topology.Category.TopCat.Opens
 
 @[expose] public section
@@ -12,6 +13,15 @@ open Path.Homotopic.Quotient
 open scoped FundamentalGroupoid
 
 namespace FundamentalGroupoid
+
+/-- The fundamental groupoid of a path-connected space is a connected category. -/
+instance instIsConnected {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] :
+    CategoryTheory.IsConnected (FundamentalGroupoid X) := by
+  refine CategoryTheory.IsConnected.of_any_functor_const_on_obj ?_
+  intro α F x y
+  ext
+  exact CategoryTheory.Discrete.eq_of_hom <|
+    F.map (show x ⟶ y from fromPath ⟦PathConnectedSpace.somePath x.as y.as⟧)
 
 noncomputable section
 

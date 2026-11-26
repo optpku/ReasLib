@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneProjection
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
+public import ReasLib.Analysis.InnerProductSpace.MetricProjection
 public import ReasLib.Analysis.Order.CoordinateBox
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Order.Interval.Set.ProjIcc
@@ -11,6 +12,25 @@ public import Mathlib.Order.Interval.Set.ProjIcc
 noncomputable section
 
 open WithLp
+
+/-- The residual from clamping `x` to the real interval `[l, u]` has nonpositive product
+with the displacement from the clamp to any `y ∈ Set.Icc l u`. -/
+lemma projIcc_sub_mul_nonpos_of_mem_Icc
+    (l u x y : ℝ) (hlu : l ≤ u) (hy : y ∈ Set.Icc l u) :
+    (x - ((Set.projIcc l u hlu x : Set.Icc l u) : ℝ)) *
+      (y - ((Set.projIcc l u hlu x : Set.Icc l u) : ℝ)) ≤ 0 := by
+  by_cases hxl : x ≤ l
+  · rw [Set.projIcc_of_le_left hlu hxl]
+    simp
+    exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hxl) (sub_nonneg.mpr hy.1)
+  · by_cases hux : u ≤ x
+    · rw [Set.projIcc_of_right_le hlu hux]
+      simp
+      exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hux) (sub_nonpos.mpr hy.2)
+    · have hx_mem : x ∈ Set.Icc l u := by
+        exact ⟨le_of_not_ge hxl, le_of_not_ge hux⟩
+      rw [Set.projIcc_of_mem (h := hlu) hx_mem]
+      simp
 
 namespace EuclideanSpace
 
@@ -49,6 +69,33 @@ theorem projectBox_mem_closedBox
 end EuclideanSpace
 
 variable {ι : Type*} [Fintype ι]
+
+/-- The nearest points in an ordered coordinate interval in finite real Euclidean space
+form the singleton obtained by clamping each coordinate with `Set.projIcc`. -/
+lemma projection_mapping_Icc_eq_singleton_coordinatewiseClamp
+    (l u : ι → ℝ) (hlu : ∀ i, l i ≤ u i) (x : EuclideanSpace ℝ ι) :
+    P[((fun y : EuclideanSpace ℝ ι ↦ y.ofLp) ⁻¹' Set.Icc l u)] x =
+      {WithLp.toLp (p := (2 : ENNReal))
+        (fun i ↦ ((Set.projIcc (l i) (u i) (hlu i) (x.ofLp i) : Set.Icc (l i) (u i)) : ℝ))} := by
+  let C : Set (EuclideanSpace ℝ ι) := (fun y ↦ y.ofLp) ⁻¹' Set.Icc l u
+  let p := EuclideanSpace.projectBox (toLp 2 l) (toLp 2 u) hlu x
+  have hconvex : Convex ℝ C :=
+    (convex_Icc l u).linear_preimage ((WithLp.linearEquiv 2 ℝ (ι → ℝ)).toLinearMap)
+  have hp : p ∈ C := by
+    have hp_coord := (EuclideanSpace.mem_closedBox_iff (toLp 2 l) (toLp 2 u) p).1
+      (EuclideanSpace.projectBox_mem_closedBox (toLp 2 l) (toLp 2 u) hlu x)
+    exact ⟨fun i ↦ (hp_coord i).1, fun i ↦ (hp_coord i).2⟩
+  change P[C] x = {p}
+  refine (projection_mapping_eq_singleton_iff_inner_le_zero C hconvex x hp).2 ?_
+  intro y hy
+  have hy_interval : y.ofLp ∈ Set.Icc l u := hy
+  -- Compare each coordinate with its interval clamp and sum the nonpositive products.
+  change inner ℝ (toLp 2 (x.ofLp - p.ofLp)) (toLp 2 (y.ofLp - p.ofLp)) ≤ 0
+  rw [EuclideanSpace.inner_toLp_toLp, star_trivial, dotProduct]
+  exact Finset.sum_nonpos fun i _ ↦ by
+    simpa only [p, EuclideanSpace.projectBox, WithLp.ofLp_toLp, Pi.sub_apply, mul_comm] using
+      projIcc_sub_mul_nonpos_of_mem_Icc
+        (l i) (u i) (x.ofLp i) (y.ofLp i) (hlu i) ⟨hy_interval.1 i, hy_interval.2 i⟩
 
 /-- If the Euclidean projection of `x - μ • toLp 2 a` onto the pulled-back box lies in the
 coordinate hyperplane, it equals the projection of `x` onto the pulled-back hyperplane-box
@@ -96,10 +143,7 @@ theorem projection_mapping_inter_box_eq_of_subset
     P[(coordinateHalfSpace a b ∩ Box[l,u])] x =
       P[Box[l,u]] x := by
   by_cases hbox : (Box[l,u] : Set (ι → ℝ)).Nonempty
-  ·
-    -- Local instance justification (proof-local temporary data): finite-dimensional properness is needed only for this existence proof.
-    letI : ProperSpace (ι → ℝ) := FiniteDimensional.proper ℝ (ι → ℝ)
-    have hproj_nonempty : (P[Box[l,u]] x).Nonempty :=
+  · have hproj_nonempty : (P[Box[l,u]] x).Nonempty :=
       projection_mapping_nonempty_of_nonempty_isClosed (Box[l,u]) hbox (isClosed_box l u) x
     simpa [Set.inter_comm] using
       projection_mapping_inter_eq_of_projection_mapping_subset

@@ -34,6 +34,23 @@ def mixedIntegerPrefixLattice (hp : p ≤ n) : Set (Fin n → ℝ) :=
     x ∈ mixedIntegerPrefixLattice hp ↔
       ∀ i : Fin p, ∃ z : ℤ, x (Fin.castLE hp i) = (z : ℝ) := Iff.rfl
 
+/-- A point belongs to the full prefix lattice in two dimensions exactly when it is the
+coordinatewise real cast of an integral vector. -/
+theorem memFullPrefixLatticeIff
+    (x : Fin 2 → ℝ) :
+    x ∈ mixedIntegerPrefixLattice (le_rfl : 2 ≤ 2) ↔
+      ∃ z : Fin 2 → ℤ, x = fun i ↦ (z i : ℝ) := by
+  rw [memMixedIntegerPrefixLatticeIff]
+  change (∀ i : Fin 2, ∃ z : ℤ, x i = (z : ℝ)) ↔ _
+  constructor
+  · intro hx
+    classical
+    refine ⟨fun i ↦ Classical.choose (hx i), ?_⟩
+    funext i
+    exact Classical.choose_spec (hx i)
+  · rintro ⟨z, rfl⟩ i
+    exact ⟨z i, rfl⟩
+
 /-- The rational tableau equations for the basic indices. -/
 def tableauEquations
     (hp : p ≤ n)

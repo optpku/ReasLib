@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 
 public section
 
-universe u v
+universe u v w
 
 open scoped MeasureTheory
 
@@ -123,6 +123,33 @@ theorem isStoppingTime_iff_measurableSet_eq
     exact hτ.measurableSet_eq_of_countable t
   · intro hτ
     exact isStoppingTime_of_measurableSet_eq hτ
+
+/-- For a filtration indexed by a countable partial order, evaluating an adapted process `X`
+at a finite stopping time `τ : Ω → ι` gives a measurable function `ω ↦ X (τ ω) ω`
+with respect to the stopping-time σ-algebra. The stopping-time hypothesis uses the
+coercion from `ι` to `WithTop ι`. -/
+theorem Adapted.measurable_eval_stoppingTime
+    {Ω : Type u} {ι : Type v} {S : Type w} {mΩ : MeasurableSpace Ω}
+    [PartialOrder ι] [Countable ι] {ℱ : Filtration ι mΩ}
+    [MeasurableSpace S] {X : ι → Ω → S} {τ : Ω → ι}
+    (hX : Adapted ℱ X) (hτ : IsStoppingTime ℱ fun ω ↦ (τ ω : WithTop ι)) :
+    Measurable[hτ.measurableSpace] (fun ω ↦ X (τ ω) ω) := by
+  intro A hA
+  have h_preimage :
+      (fun ω ↦ X (τ ω) ω) ⁻¹' A =
+        ⋃ i : ι, X i ⁻¹' A ∩ {ω | (τ ω : WithTop ι) = i} := by
+    ext ω
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq,
+      WithTop.coe_eq_coe]
+    constructor
+    · intro hω
+      exact ⟨τ ω, hω, rfl⟩
+    · rintro ⟨i, hi, hτi⟩
+      simpa only [hτi] using hi
+  rw [h_preimage]
+  refine MeasurableSet.iUnion fun i ↦ ?_
+  exact (hτ.measurableSet_inter_eq_iff (X i ⁻¹' A) i).mpr
+    (((hX i) hA).inter (hτ.measurableSet_eq_of_countable i))
 
 /-- The stopped filtration `𝓕^τ` is the meet of `ℱ` and the constant filtration at the
 stopping-time σ-algebra of `τ`. Its time-`t` σ-algebra is `𝓕_{τ ∧ t}`. -/

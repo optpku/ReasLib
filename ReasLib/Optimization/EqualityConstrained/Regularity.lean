@@ -8,9 +8,12 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 
+import ReasLib.Analysis.Calculus.FDeriv.Estimates
+import Mathlib.Tactic.Linarith
+
 public section
 
-open scoped ContDiff Gradient NNReal
+open scoped ContDiff Gradient InnerProductSpace NNReal
 
 namespace EqualityConstrained
 
@@ -232,6 +235,26 @@ theorem lipschitzOn_objectiveFDeriv (h : Regularity f c) :
   intro x hx y hy
   simpa only [← toDual_gradient, LinearIsometryEquiv.edist_map] using
     h.lipschitzOn_gradient hx hy
+
+/-- A segment in the regularity region gives a quadratic upper Taylor estimate
+for the signed objective increment, with half the gradient Lipschitz constant. -/
+lemma objectiveChange_le
+    (h : EqualityConstrained.Regularity f c)
+    (x y : EuclideanSpace ℝ (Fin n))
+    (hsegment : segment ℝ x y ⊆ h.region) :
+    f y - f x ≤
+      ⟪gradient f x, y - x⟫_ℝ +
+        (h.gradientLipschitz : ℝ) / 2 * ‖y - x‖ ^ 2 := by
+  -- Bound the signed Taylor remainder by its norm, then use the segment estimate.
+  have hremainder := norm_sub_sub_fderiv_le_of_lipschitzOnWith f h.gradientLipschitz h.region x y
+    (fun _ hz ↦ h.differentiableAt_objective hz) h.lipschitzOn_objectiveFDeriv hsegment
+  have hsigned :
+      f y - f x - fderiv ℝ f x (y - x) ≤
+        ‖f y - f x - fderiv ℝ f x (y - x)‖ := by
+    simpa only [Real.norm_eq_abs] using
+      (le_abs_self (f y - f x - fderiv ℝ f x (y - x)))
+  rw [← inner_gradient_left] at hremainder hsigned
+  linarith
 
 /-- The constraint derivative is Lipschitz on the regularity region. -/
 theorem lipschitzOn_constraintFDeriv (h : Regularity f c) :

@@ -77,6 +77,25 @@ def is_subgradient_on
     (x s : Fin n → ℝ) : Prop :=
   ∀ y ∈ P, g y ≥ g x + ((∑ i, s i * (y i - x i) : ℝ) : α)
 
+/-- A real function `φ` has supergradient `g` at `x` on `P` when the negated function has
+subgradient `-g` there, with comparison points restricted to `P`. -/
+abbrev is_supergradient_on
+    (φ : (Fin n → ℝ) → ℝ)
+    (P : Set (Fin n → ℝ))
+    (x g : Fin n → ℝ) : Prop :=
+  is_subgradient_on (fun x' ↦ -φ x') P x (-g)
+
+/-- The supergradient condition on `P` is the affine upper-support inequality at every
+comparison point in `P`. -/
+theorem is_supergradient_on_iff
+    (φ : (Fin n → ℝ) → ℝ)
+    (P : Set (Fin n → ℝ))
+    (x g : Fin n → ℝ) :
+    is_supergradient_on φ P x g ↔
+      ∀ x' ∈ P, φ x' ≤ φ x + ∑ j, g j * (x' j - x j) := by
+  change (∀ y ∈ P, -φ x + (∑ j, (-g) j * (y j - x j)) ≤ -φ y) ↔ _
+  simp only [Pi.neg_apply, neg_mul, Finset.sum_neg_distrib, ← neg_add, neg_le_neg_iff]
+
 /-- A whole-space subgradient of a real-valued function yields the affine lower bound at
 every comparison point. -/
 theorem is_subgradient_on_univ_ineq

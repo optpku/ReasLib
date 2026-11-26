@@ -11,9 +11,10 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 /-!
 # Descent directions for extended-real-valued functions
 
-A descent direction is a nonzero direction along which the right difference quotient of an
-extended-real-valued function has a strictly negative limit in `EReal` as the step size tends
-to zero from the right.
+For a `]-∞,+∞]`-valued function, strict descent at a finite base point means that every step
+along a sufficiently short positive ray strictly lowers the function value.
+The directional-quotient notion requires a nonzero direction along which the right difference
+quotient has a strictly negative limit in `EReal` as the step size tends to zero from the right.
 -/
 
 open Filter
@@ -105,3 +106,26 @@ public theorem exists_strict_decrease_along_descent_direction
   exact lt_of_diffQuotient_neg (f := f) (x := x) (d := d) hfx_bot hfx_top ht.1 htq
 
 end
+
+namespace ERealFunction
+
+variable {H : Type u} [AddCommGroup H] [Module ℝ H]
+
+/-- A vector `y` is a descent direction of a `]-∞,+∞]`-valued function `f` at a point `x` of
+its effective domain if there is a positive radius `ε` such that every step `x + α • y`
+with `α ∈ ]0, ε]` strictly decreases the value of `f`. -/
+@[expose] public def IsDescentDirectionAt (f : H → Set.Ioi (⊥ : EReal)) (x y : H) : Prop :=
+  x ∈ effectiveDomain f ∧
+    ∃ ε > (0 : ℝ), ∀ ⦃α : ℝ⦄, α ∈ Set.Ioc (0 : ℝ) ε →
+      f.asEReal (x + α • y) < f.asEReal x
+
+/-- Strict descent of `f` at `x` along `y` is equivalent to finiteness of `f x` and strict
+decrease at all steps in a short positive interval that includes its upper endpoint. -/
+public theorem isDescentDirectionAt_iff {f : H → Set.Ioi (⊥ : EReal)} {x y : H} :
+    IsDescentDirectionAt f x y ↔
+      x ∈ effectiveDomain f ∧
+        ∃ ε > (0 : ℝ), ∀ ⦃α : ℝ⦄, α ∈ Set.Ioc (0 : ℝ) ε →
+          f.asEReal (x + α • y) < f.asEReal x :=
+  Iff.rfl
+
+end ERealFunction

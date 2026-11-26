@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.RCLike.Basic
+import ReasLib.Analysis.InnerProductSpace.Pseudoinverse
 
 public section
 
@@ -23,6 +26,8 @@ theorem isCompactOperator_of_finiteDimensional_range
     rfl
   simpa only [hComp] using (hId.comp_clm K.rangeRestrict).clm_comp K.range.subtypeL
 
+section NormedField
+
 variable {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w}
 variable [NontriviallyNormedField 𝕜]
 variable [NormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
@@ -41,5 +46,61 @@ theorem isCompactOperator_iff_isCompact_closure_image_of_bounded
     refine (isCompactOperator_iff_exists_mem_nhds_isCompact_closure_image K).2 ?_
     exact ⟨Metric.closedBall (0 : H₁) 1, Metric.closedBall_mem_nhds (0 : H₁) zero_lt_one,
       hK Metric.isBounded_closedBall⟩
+
+end NormedField
+
+section RCLike
+
+variable {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w}
+variable [RCLike 𝕜]
+variable [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
+variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
+
+/-- A compact continuous linear operator between complete inner product spaces with closed
+range has finite-dimensional range. -/
+theorem finiteDimensional_range_of_compact_of_isClosed
+    (K : H₁ →L[𝕜] H₂) (hK : IsCompactOperator K) (hclosed : IsClosed (Set.range K)) :
+    FiniteDimensional 𝕜 K.range := by
+  let Kr : H₁ →L[𝕜] K.range := K.codRestrict K.range (fun x ↦ ⟨x, rfl⟩)
+  let Kp : H₂ →L[𝕜] H₁ := K.pseudoInverseOfClosedRange hclosed
+  have hKr : IsCompactOperator Kr :=
+    hK.codRestrict (fun x ↦ show K x ∈ K.range from ⟨x, rfl⟩) hclosed
+  have h_comp : IsCompactOperator (Kr.comp (Kp.comp K.range.subtypeL)) :=
+    hKr.comp_clm (Kp.comp K.range.subtypeL)
+  have h_comp_eq : Kr.comp (Kp.comp K.range.subtypeL) = ContinuousLinearMap.id 𝕜 K.range := by
+    ext1 y
+    apply Subtype.ext
+    simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
+      ContinuousLinearMap.id_apply]
+    have h_pseudo : Kp ↑y = (K.kerOrthogonalEquivRange.symm y : H₁) :=
+      K.pseudoInverseOfClosedRange_apply_of_mem_range hclosed y.property
+    rw [h_pseudo]
+    simpa only [Kr, coe_codRestrict_apply, kerOrthogonalRangeRestrict_apply] using
+      congrArg (fun z : K.range ↦ (z : H₂)) (K.kerOrthogonalEquivRange_symm_apply y)
+  exact FiniteDimensional.of_isCompactOperator_id (by
+    simpa only [h_comp_eq, ContinuousLinearMap.coe_id'] using h_comp)
+
+/-- A compact continuous linear operator between complete inner product spaces with
+infinite-dimensional range is not surjective. -/
+theorem not_surjective_of_compact_of_infiniteDimensional_range
+    (K : H₁ →L[𝕜] H₂) (hK : IsCompactOperator K)
+    (h_range_inf : ¬ FiniteDimensional 𝕜 K.range) :
+    ¬ Function.Surjective K := by
+  intro hsurj
+  have hclosed : IsClosed (Set.range K) := by
+    rw [Set.range_eq_univ.2 hsurj]
+    exact isClosed_univ
+  exact h_range_inf (K.finiteDimensional_range_of_compact_of_isClosed hK hclosed)
+
+/-- A compact continuous linear operator between complete inner product spaces with
+infinite-dimensional range has nonclosed range. -/
+theorem not_isClosed_range_of_compact_of_infiniteDimensional_range
+    (K : H₁ →L[𝕜] H₂) (hK : IsCompactOperator K)
+    (h_range_inf : ¬ FiniteDimensional 𝕜 K.range) :
+    ¬ IsClosed (Set.range K) := by
+  intro hclosed
+  exact h_range_inf (K.finiteDimensional_range_of_compact_of_isClosed hK hclosed)
+
+end RCLike
 
 end ContinuousLinearMap

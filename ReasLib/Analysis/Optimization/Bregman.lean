@@ -8,11 +8,13 @@ public import ReasLib.Topology.Instances.EReal.Function
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Convex.FunctionScaling
 public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import Mathlib.Analysis.Convex.Deriv
 public import ReasLib.Analysis.Calculus.LineMap
 public import ReasLib.Analysis.Convex.FirstOrder
+public import ReasLib.Analysis.Convex.StrongConvex
 
 public section
 
@@ -36,6 +38,31 @@ notation "B[" ω "]" => bregmanDistance (Function.toEReal ω)
     B[ω] x y =
       (ω x).toReal - (ω y).toReal - inner ℝ (∇ (fun z ↦ (ω z).toReal) y) (x - y) := by
   rfl
+
+
+/-- For three points, the gradient-difference pairing plus the direct Bregman distance equals
+the sum of the two Bregman distances through the intermediate point. -/
+theorem bregmanDistance_three_point_add (ω : E → EReal) (u a b : E) :
+    inner ℝ ((∇ (fun z ↦ (ω z).toReal) b) - (∇ (fun z ↦ (ω z).toReal) a)) (u - a) +
+      B[ω] u b = B[ω] u a + B[ω] a b := by
+  rw [bregmanDistance_def, bregmanDistance_def, bregmanDistance_def]
+  have hsplit : u - b = (u - a) + (a - b) := by abel
+  rw [hsplit, inner_add_right, inner_sub_left]
+  ring
+
+/-- Strong convexity of the real part of a potential bounds the Bregman distance from below
+by half the modulus times the squared displacement. The base point is a differentiability point
+and both points lie in the strong convexity set. -/
+theorem bregmanDistance_lower_quadratic_bound_of_strongConvexOn
+    {ω : E → EReal} {C : Set E} {σ : ℝ} {a b : E}
+    (hω : StrongConvexOn C σ (fun z ↦ (ω z).toReal))
+    (ha : a ∈ C) (hb : b ∈ C)
+    (hdiff : DifferentiableAt ℝ (fun z ↦ (ω z).toReal) b) :
+    (σ / 2) * ‖a - b‖ ^ 2 ≤ B[ω] a b := by
+  have hs := hω.firstOrder_of_hasFDerivAt hdiff.hasGradientAt.hasFDerivAt hb ha
+  rw [InnerProductSpace.toDual_apply_apply] at hs
+  rw [bregmanDistance_def]
+  linarith
 
 /-- If the potential has gradients `ωa` at `a` and `ωb` at `b`, the associated
 three-point identity for the Bregman distance is
@@ -99,6 +126,27 @@ class IsBregmanPotentialOn (ω : E → EReal) (C : Set E) (σ : ℝ) : Prop
   subset_effective_domain : C ⊆ effective_domain ω
   sigma_pos : 0 < σ
   strongConvexOn : StrongConvexOn C σ (fun x ↦ (ω x).toReal)
+
+/-- A Bregman potential of modulus one on the effective domain of a proper penalty remains
+a potential of modulus one on the effective domain after positive reciprocal scaling. -/
+instance scaled_backtracking_penalty_isBregmanPotentialOn
+    (g ω : E → EReal) [IsProperExtendedRealFunction g]
+    [IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ)] (Lk : PosReal) :
+    IsBregmanPotentialOn ω
+      (effective_domain ((((1 / Lk : PosReal) : EReal) • g))) (1 : ℝ) := by
+  let hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ) := inferInstance
+  refine
+    { toIsProperExtendedRealFunction := hω.toIsProperExtendedRealFunction
+      closed := hω.closed
+      convex := hω.convex
+      differentiableOn_subdifferential_domain := hω.differentiableOn_subdifferential_domain
+      subset_effective_domain := ?_
+      sigma_pos := hω.sigma_pos
+      strongConvexOn := ?_ }
+  · rw [scaled_backtracking_penalty_effective_domain_eq g Lk]
+    exact hω.subset_effective_domain
+  · rw [scaled_backtracking_penalty_effective_domain_eq g Lk]
+    exact hω.strongConvexOn
 
 /-- For a Bregman potential, adding the indicator of `C` has effective domain `C`. -/
 private theorem effectiveDomainAddIndicator_eq

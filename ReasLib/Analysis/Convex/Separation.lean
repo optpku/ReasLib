@@ -4,12 +4,15 @@ import ReasLib.LinearAlgebra.AffineMap
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.Topology.MetricSpace.Sequences
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
+import ReasLib.Analysis.Convex.MinkowskiSum
+public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 
 @[expose] public section
 
@@ -509,5 +512,349 @@ theorem Convex.exists_affineSeparator_of_mem_intrinsicFrontier {G : Set F} {m : 
           linarith
         _ = a yₛ := by simpa using (ha_ext yₛ).symm
   exact ⟨a, ha_ge, ha_strict⟩
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {𝓗 : Type u} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
+
+/-- The support-function inequality is equivalent to the corresponding pointwise
+inner-product inequalities. -/
+theorem innerSupremumOn_le_innerInfimumOn_iff_forall_inner_le (C D : Set 𝓗) (u : 𝓗) :
+    SupportFunction.support_function_primal C u ≤ innerInfimumOn D u ↔
+      ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ := by
+  rw [SupportFunction.support_function_primal_apply_eq_sSup, innerInfimumOn_eq_sInf_image]
+  constructor
+  · intro hsep x hx y hy
+    have hx_le : (⟪x, u⟫_ℝ : EReal) ≤
+        sSup ((fun z : 𝓗 ↦ (⟪z, u⟫_ℝ : EReal)) '' C) :=
+      le_sSup ⟨x, hx, rfl⟩
+    have hy_ge : sInf ((fun z : 𝓗 ↦ (⟪z, u⟫_ℝ : EReal)) '' D) ≤
+        (⟪y, u⟫_ℝ : EReal) :=
+      sInf_le ⟨y, hy, rfl⟩
+    exact EReal.coe_le_coe_iff.mp ((hx_le.trans hsep).trans hy_ge)
+  · intro hxy
+    refine sSup_le ?_
+    rintro _ ⟨x, hx, rfl⟩
+    refine le_sInf ?_
+    rintro _ ⟨y, hy, rfl⟩
+    exact EReal.coe_le_coe_iff.mpr (hxy x hx y hy)
+
+/-- Two subsets `C` and `D` of a real inner-product space are separated when some nonzero
+vector `u` has extended-real inner-product supremum on `C` at most its infimum on `D`. -/
+def AreSeparated (C D : Set 𝓗) : Prop :=
+  ∃ u : 𝓗, u ≠ 0 ∧ SupportFunction.support_function_primal C u ≤ innerInfimumOn D u
+
+/-- Two sets are separated exactly when there is a nonzero normal vector whose inner-product
+supremum on the first set does not exceed the inner-product infimum on the second. -/
+@[simp] theorem areSeparated_iff_exists_nonzero (C D : Set 𝓗) :
+    AreSeparated C D ↔
+      ∃ u : 𝓗, u ≠ 0 ∧ SupportFunction.support_function_primal C u ≤ innerInfimumOn D u := Iff.rfl
+
+/-- Two sets are separated exactly when there is a nonzero normal vector whose inner products on
+the first set are pointwise bounded above by those on the second set. -/
+theorem areSeparated_iff_exists_nonzero_forall_inner_le (C D : Set 𝓗) :
+    AreSeparated C D ↔
+      ∃ u : 𝓗, u ≠ 0 ∧ ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ := by
+  rw [areSeparated_iff_exists_nonzero]
+  constructor
+  · rintro ⟨u, hu, hsep⟩
+    exact ⟨u, hu, (innerSupremumOn_le_innerInfimumOn_iff_forall_inner_le C D u).mp hsep⟩
+  · rintro ⟨u, hu, hxy⟩
+    exact ⟨u, hu, (innerSupremumOn_le_innerInfimumOn_iff_forall_inner_le C D u).mpr hxy⟩
+
+/-- A nonzero vector whose inner products on `C` are pointwise bounded above by those on `D`
+separates `C` and `D`. -/
+theorem areSeparated_of_forall_inner_le {C D : Set 𝓗} {u : 𝓗} (hu : u ≠ 0)
+    (hxy : ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ) :
+    AreSeparated C D :=
+  (areSeparated_iff_exists_nonzero_forall_inner_le C D).2 ⟨u, hu, hxy⟩
+
+/-- A separating support-function inequality yields the corresponding pointwise
+inner-product inequalities. -/
+theorem forall_inner_le_of_innerSupremumOn_le_innerInfimumOn {C D : Set 𝓗} {u : 𝓗}
+    (hsep : SupportFunction.support_function_primal C u ≤ innerInfimumOn D u) :
+    ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ :=
+  (innerSupremumOn_le_innerInfimumOn_iff_forall_inner_le C D u).1 hsep
+
+section
+
+open Filter
+
+/-- Two nonempty sets with a pointwise strict separator also have a unit normal preserving
+the strict inequalities. -/
+private lemma unit_separator_of_pointwise_strict {C D : Set 𝓗}
+    (hC_nonempty : C.Nonempty) (hD_nonempty : D.Nonempty)
+    (hpoint : ∃ u : 𝓗, ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ < ⟪y, u⟫_ℝ) :
+    ∃ v : 𝓗, ‖v‖ = 1 ∧ ∀ x ∈ C, ∀ y ∈ D, ⟪x, v⟫_ℝ < ⟪y, v⟫_ℝ := by
+  -- Extract a pointwise strict separator and show it is nonzero by evaluating it on one pair of points.
+  rcases hpoint with ⟨u, hu_point⟩
+  obtain ⟨x0, hx0⟩ := hC_nonempty
+  obtain ⟨y0, hy0⟩ := hD_nonempty
+  have hu_ne : u ≠ 0 := by
+    intro hu0
+    have : (0 : ℝ) < 0 := by
+      simpa [hu0] using hu_point x0 hx0 y0 hy0
+    exact lt_irrefl _ this
+  -- Rescale the normal vector to norm one; positivity of the scale preserves the strict inequalities.
+  let v : 𝓗 := ‖u‖⁻¹ • u
+  have hnorm_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
+  have hv_norm : ‖v‖ = 1 := by
+    change ‖(‖u‖⁻¹ : ℝ) • u‖ = 1
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hnorm_pos), inv_mul_cancel₀ hnorm_pos.ne']
+  refine ⟨v, hv_norm, ?_⟩
+  intro x hx y hy
+  have hu_lt : ⟪x, u⟫_ℝ < ⟪y, u⟫_ℝ := hu_point x hx y hy
+  simp only [v, real_inner_smul_right]
+  exact mul_lt_mul_of_pos_left hu_lt (inv_pos.mpr hnorm_pos)
+
+/-- Eventual strict inner-product inequalities along a convergent subsequence give a weak
+inequality at the limit. -/
+private lemma inner_le_of_eventually_lt_along_subseq {v : ℕ → 𝓗} {φ : ℕ → ℕ} {u x y : 𝓗}
+    (hvu : Tendsto (fun n ↦ v (φ n)) atTop (nhds u))
+    (hevent : ∀ᶠ n in atTop, ⟪x, v (φ n)⟫_ℝ < ⟪y, v (φ n)⟫_ℝ) :
+    ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ := by
+  -- Apply continuity of the inner product to both coordinate functionals.
+  have hx_tendsto : Tendsto (fun n ↦ ⟪x, v (φ n)⟫_ℝ) atTop (nhds ⟪x, u⟫_ℝ) :=
+    ((continuous_const.inner continuous_id).tendsto u).comp hvu
+  have hy_tendsto : Tendsto (fun n ↦ ⟪y, v (φ n)⟫_ℝ) atTop (nhds ⟪y, u⟫_ℝ) :=
+    ((continuous_const.inner continuous_id).tendsto u).comp hvu
+  -- The order is closed, so eventual strict inequalities yield a weak inequality at the limit.
+  exact le_of_tendsto_of_tendsto hx_tendsto hy_tendsto (hevent.mono fun n hn ↦ hn.le)
+
+/-- Two nonempty disjoint closed convex sets in a finite-dimensional real inner-product space
+are weakly separated by a nonzero normal, whose inner-product supremum on the first set is at
+most its inner-product infimum on the second. -/
+theorem areSeparated_of_disjoint_of_closed_convex [FiniteDimensional ℝ 𝓗]
+    {C D : Set 𝓗} (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
+    (hD_nonempty : D.Nonempty) (hD_closed : IsClosed D) (hD_convex : Convex ℝ D)
+    (hCD : Disjoint C D) :
+    AreSeparated C D := by
+  classical
+  obtain ⟨y0, hy0D⟩ := hD_nonempty
+  let Dn : ℕ → Set 𝓗 := fun n ↦ D ∩ Metric.closedBall y0 (n : ℝ)
+  -- Exhaust `D` by bounded closed convex truncations centered at a fixed point of `D`.
+  have hDn_nonempty : ∀ n, (Dn n).Nonempty := by
+    intro n
+    refine ⟨y0, hy0D, ?_⟩
+    simp [Metric.mem_closedBall]
+  have hDn_closed : ∀ n, IsClosed (Dn n) := by
+    intro n
+    exact hD_closed.inter
+      (Metric.isClosed_closedBall : IsClosed (Metric.closedBall y0 (n : ℝ)))
+  have hDn_convex : ∀ n, Convex ℝ (Dn n) := by
+    intro n
+    exact hD_convex.inter (convex_closedBall y0 (n : ℝ))
+  have hDn_compact : ∀ n, IsCompact (Dn n) := by
+    intro n
+    exact (isCompact_closedBall y0 (n : ℝ)).of_isClosed_subset (hDn_closed n) fun z hz ↦ hz.2
+  have hDn_disjoint : ∀ n, Disjoint C (Dn n) := by
+    intro n
+    exact hCD.inter_right (Metric.closedBall y0 (n : ℝ))
+  -- Apply mathlib's compact/closed Hahn-Banach separation theorem to each truncation, then convert
+  -- the separating functional to an inner-product vector using Riesz representation.
+  have hstrict : ∀ n, ∃ u : 𝓗, ∀ x ∈ C, ∀ y ∈ Dn n, ⟪x, u⟫_ℝ < ⟪y, u⟫_ℝ := by
+    intro n
+    obtain ⟨f, a, b, hCside, hab, hDside⟩ :=
+      geometric_hahn_banach_closed_compact hC_convex hC_closed (hDn_convex n) (hDn_compact n)
+        (hDn_disjoint n)
+    let u : 𝓗 := (InnerProductSpace.toDual ℝ 𝓗).symm f
+    refine ⟨u, ?_⟩
+    intro x hx y hy
+    have hxy : f x < f y := lt_trans (hCside x hx) (lt_trans hab (hDside y hy))
+    rw [real_inner_comm u x, real_inner_comm u y]
+    simpa only [u, InnerProductSpace.toDual_symm_apply] using hxy
+  choose v hv_norm hv_lt using fun n ↦
+    unit_separator_of_pointwise_strict hC_nonempty (hDn_nonempty n) (hstrict n)
+  have hv_mem : ∀ n, v n ∈ Metric.closedBall (0 : 𝓗) 1 := by
+    intro n
+    rw [Metric.mem_closedBall, dist_zero_right, hv_norm n]
+  -- Extract a convergent subsequence of unit normals from the bounded sequence.
+  obtain ⟨u, -, φ, hφmono, hφtendsto⟩ :=
+    tendsto_subseq_of_bounded Metric.isBounded_closedBall hv_mem
+  have hu_norm : ‖u‖ = 1 := by
+    have hnorm_tendsto : Tendsto (fun n ↦ ‖v (φ n)‖) atTop (nhds ‖u‖) := hφtendsto.norm
+    have hconst : Tendsto (fun n ↦ ‖v (φ n)‖) atTop (nhds 1) := by
+      exact tendsto_const_nhds.congr fun n ↦ (hv_norm (φ n)).symm
+    exact tendsto_nhds_unique hnorm_tendsto hconst
+  have hu_ne : u ≠ 0 := by
+    intro hu0
+    simp [hu0] at hu_norm
+  -- For fixed `x ∈ C` and `y ∈ D`, the truncations eventually contain `y`, so the strict
+  -- subsequence inequalities pass to the limit.
+  have hlimit : ∀ x ∈ C, ∀ y ∈ D, ⟪x, u⟫_ℝ ≤ ⟪y, u⟫_ℝ := by
+    intro x hx y hy
+    have hy_event : ∀ᶠ n in atTop, y ∈ Dn (φ n) := by
+      let N : ℕ := ⌈dist y0 y⌉₊
+      filter_upwards [eventually_ge_atTop N] with n hn
+      change y ∈ D ∩ Metric.closedBall y0 (φ n : ℝ)
+      refine ⟨hy, ?_⟩
+      rw [Metric.mem_closedBall, dist_comm]
+      calc
+        dist y0 y ≤ N := Nat.le_ceil _
+        _ ≤ n := by exact_mod_cast hn
+        _ ≤ φ n := by exact_mod_cast (hφmono.id_le n)
+    have hstrict_event : ∀ᶠ n in atTop, ⟪x, v (φ n)⟫_ℝ < ⟪y, v (φ n)⟫_ℝ := by
+      exact hy_event.mono fun n hyn ↦ hv_lt (φ n) x hx y hyn
+    exact inner_le_of_eventually_lt_along_subseq hφtendsto hstrict_event
+  -- Convert the pointwise inequalities for the limit vector into the definition of separation.
+  exact areSeparated_of_forall_inner_le hu_ne hlimit
+
+end
+
+/-- Two sets are strongly separated when some nonzero vector yields a strict gap between the
+corresponding inner-product supremum and infimum. -/
+def AreStronglySeparated (C D : Set 𝓗) : Prop :=
+  ∃ u : 𝓗, u ≠ 0 ∧ SupportFunction.support_function_primal C u < innerInfimumOn D u
+
+/-- Two sets are strongly separated exactly when there is a nonzero normal vector whose
+inner-product supremum on the first set is strictly smaller than the inner-product infimum on the
+second. -/
+theorem areStronglySeparated_iff_exists_nonzero (C D : Set 𝓗) :
+    AreStronglySeparated C D ↔
+      ∃ u : 𝓗, u ≠ 0 ∧ SupportFunction.support_function_primal C u < innerInfimumOn D u := Iff.rfl
+
+open scoped Pointwise
+
+/-- A strict negative upper bound on the inner product with `u` over `C - D` yields a
+uniform pointwise margin between the inner-product values on `C` and `D`. -/
+private lemma pointwise_margin_of_sub_upper_bound {C D : Set 𝓗} {u : 𝓗} {ε : ℝ}
+    (hbound : ∀ z ∈ C - D, ⟪z, u⟫_ℝ < -ε) :
+    ∀ c ∈ C, ∀ d ∈ D, (⟪c, u⟫_ℝ : EReal) + ε ≤ (⟪d, u⟫_ℝ : EReal) := by
+  intro c hc d hd
+  have hmem : c - d ∈ C - D := Set.mem_sub.mpr ⟨c, hc, d, hd, rfl⟩
+  have hlt : ⟪c - d, u⟫_ℝ < -ε := hbound (c - d) hmem
+  have hle : ⟪c, u⟫_ℝ + ε ≤ ⟪d, u⟫_ℝ := by
+    rw [inner_sub_left] at hlt
+    linarith
+  have hcast : (((⟪c, u⟫_ℝ + ε : ℝ) : EReal) ≤ (⟪d, u⟫_ℝ : EReal)) := by
+    exact_mod_cast hle
+  simpa [EReal.coe_add] using hcast
+
+/-- A uniform positive inner-product margin between two nonempty sets yields a strict gap
+between the supremum on `C` and the infimum on `D`. -/
+private lemma areStronglySeparated_of_uniform_inner_margin {C D : Set 𝓗} {u : 𝓗} {ε : ℝ}
+    (hC : C.Nonempty) (hD : D.Nonempty) (hε : 0 < ε)
+    (hmargin : ∀ c ∈ C, ∀ d ∈ D, (⟪c, u⟫_ℝ : EReal) + ε ≤ (⟪d, u⟫_ℝ : EReal)) :
+    AreStronglySeparated C D := by
+  have hu_ne : u ≠ 0 := by
+    intro hu0
+    obtain ⟨c, hc⟩ := hC
+    obtain ⟨d, hd⟩ := hD
+    have h : ((0 : ℝ) : EReal) + ε ≤ (0 : EReal) := by
+      simpa [hu0] using hmargin c hc d hd
+    have hε' : ((0 : ℝ) : EReal) < ε := by
+      exact_mod_cast hε
+    exact (not_le_of_gt hε') (by simpa using h)
+  refine ⟨u, hu_ne, ?_⟩
+  let S : Set EReal := (fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' C
+  let T : Set EReal := (fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' D
+  have hε_ne_top : ((ε : ℝ) : EReal) ≠ ⊤ := by simp
+  have hε_ne_bot : ((ε : ℝ) : EReal) ≠ ⊥ := by simp
+  have hnegε_ne_top : ((-ε : ℝ) : EReal) ≠ ⊤ := by simp
+  have hsup_bound : sSup S ≤ sInf T - ε := by
+    refine (isLUB_sSup S).2 ?_
+    rintro _ ⟨c, hc, rfl⟩
+    refine (EReal.le_sub_iff_add_le (Or.inl hε_ne_bot) (Or.inl hε_ne_top)).2 ?_
+    refine (isGLB_sInf T).2 ?_
+    rintro _ ⟨d, hd, rfl⟩
+    exact hmargin c hc d hd
+  have hsup_margin : sSup S + ε ≤ sInf T := EReal.add_le_of_le_sub hsup_bound
+  obtain ⟨c0, hc0⟩ := hC
+  obtain ⟨d0, hd0⟩ := hD
+  have hsSup_upper : sSup S ≤ (⟪d0, u⟫_ℝ : EReal) - ε := by
+    refine (isLUB_sSup S).2 ?_
+    rintro _ ⟨c, hc, rfl⟩
+    exact (EReal.le_sub_iff_add_le (Or.inl hε_ne_bot) (Or.inl hε_ne_top)).2
+      (hmargin c hc d0 hd0)
+  have hinner_d0_ne_top : (⟪d0, u⟫_ℝ : EReal) ≠ ⊤ := by simp
+  have hsSup_upper_ne_top : ((⟪d0, u⟫_ℝ : EReal) - ε) ≠ ⊤ := by
+    have hfinite : (⟪d0, u⟫_ℝ : EReal) + (-ε : EReal) ≠ ⊤ :=
+      EReal.add_ne_top hinner_d0_ne_top hnegε_ne_top
+    simpa [sub_eq_add_neg] using hfinite
+  have hsSup_ne_top : sSup S ≠ ⊤ :=
+    ne_top_of_le_ne_top hsSup_upper_ne_top hsSup_upper
+  have hsSup_ne_bot : sSup S ≠ ⊥ := by
+    have : (⟪c0, u⟫_ℝ : EReal) ≤ sSup S := le_sSup ⟨c0, hc0, rfl⟩
+    exact ne_bot_of_le_ne_bot (by simp) this
+  have hsInf_lower : (⟪c0, u⟫_ℝ : EReal) + ε ≤ sInf T := by
+    refine (isGLB_sInf T).2 ?_
+    rintro _ ⟨d, hd, rfl⟩
+    exact hmargin c0 hc0 d hd
+  have hsInf_ne_top : sInf T ≠ ⊤ :=
+    ne_top_of_le_ne_top hinner_d0_ne_top (sInf_le ⟨d0, hd0, rfl⟩)
+  have hinner_c0_margin_ne_bot : (⟪c0, u⟫_ℝ : EReal) + ε ≠ ⊥ :=
+    EReal.add_ne_bot_iff.2 ⟨by simp, hε_ne_bot⟩
+  have hsInf_ne_bot : sInf T ≠ ⊥ :=
+    ne_bot_of_le_ne_bot hinner_c0_margin_ne_bot hsInf_lower
+  have hsSup_plus_ne_bot : sSup S + ε ≠ ⊥ :=
+    EReal.add_ne_bot_iff.2 ⟨hsSup_ne_bot, hε_ne_bot⟩
+  have h' : (sSup S + ε).toReal ≤ (sInf T).toReal :=
+    EReal.toReal_le_toReal hsup_margin hsSup_plus_ne_bot hsInf_ne_top
+  have hadd : (sSup S + ε).toReal = (sSup S).toReal + ε :=
+    EReal.toReal_add hsSup_ne_top hsSup_ne_bot hε_ne_top hε_ne_bot
+  have hreal : (sSup S).toReal + ε ≤ (sInf T).toReal := by
+    simpa [hadd] using h'
+  have hlt_real : (sSup S).toReal < (sInf T).toReal :=
+    lt_of_lt_of_le (lt_add_of_pos_right _ hε) hreal
+  rw [SupportFunction.support_function_primal_apply_eq_sSup, innerInfimumOn_eq_sInf_image]
+  change sSup S < sInf T
+  rw [← EReal.coe_toReal hsSup_ne_top hsSup_ne_bot, ← EReal.coe_toReal hsInf_ne_top hsInf_ne_bot]
+  exact_mod_cast hlt_real
+
+/-- If nonempty subsets `C` and `D` of a real Hilbert space are disjoint and their
+Minkowski difference `C - D` is closed and convex, then `C` and `D` are strongly separated. -/
+theorem areStronglySeparated_of_disjoint_of_closed_convex_sub [CompleteSpace 𝓗]
+    {C D : Set 𝓗}
+    (hC : C.Nonempty) (hD : D.Nonempty) (hCD : Disjoint C D) (hclosed : IsClosed (C - D))
+    (hconvex : Convex ℝ (C - D)) : AreStronglySeparated C D := by
+  obtain ⟨u, β, hsub, hβ0⟩ :=
+    Convex.exists_inner_strict_separation (C - D) hclosed hconvex 0 hCD.zero_notMem_sub_set
+  have hβ : β < 0 := by simpa using hβ0
+  have hbound : ∀ z ∈ C - D, ⟪z, u⟫_ℝ < -(-β) := by
+    intro z hz
+    simpa only [neg_neg, real_inner_comm z u] using hsub z hz
+  exact areStronglySeparated_of_uniform_inner_margin hC hD (neg_pos.mpr hβ)
+    (pointwise_margin_of_sub_upper_bound hbound)
+
+/-- Two nonempty closed convex disjoint subsets `C` and `D` of a real Hilbert space are
+strongly separated if `D` is bounded. -/
+theorem areStronglySeparated_of_disjoint_of_bounded_right [CompleteSpace 𝓗]
+    {C D : Set 𝓗} (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
+    (hD_nonempty : D.Nonempty) (hD_closed : IsClosed D) (hD_convex : Convex ℝ D)
+    (hCD : Disjoint C D) (hD_bounded : Bornology.IsBounded D) : AreStronglySeparated C D := by
+  refine
+    areStronglySeparated_of_disjoint_of_closed_convex_sub
+      hC_nonempty hD_nonempty hCD ?_ ?_
+  · simpa [sub_eq_add_neg] using
+      IsClosed.add_of_convex_of_isBounded hC_closed hC_convex
+        hD_closed.neg hD_convex.neg hD_bounded.neg
+  · simpa using hC_convex.sub hD_convex
+
+/-- A point is separated from `D` when some nonzero normal vector bounds its evaluation by the
+inner-product infimum on `D`. -/
+def IsSeparatedFrom (x : 𝓗) (D : Set 𝓗) : Prop :=
+  ∃ u : 𝓗, u ≠ 0 ∧ (⟪x, u⟫_ℝ : EReal) ≤ innerInfimumOn D u
+
+/-- A point is separated from `D` exactly when its singleton is separated from `D`. -/
+@[simp] theorem isSeparatedFrom_iff_singleton (x : 𝓗) (D : Set 𝓗) :
+    IsSeparatedFrom x D ↔ AreSeparated ({x} : Set 𝓗) D := by
+  rw [IsSeparatedFrom, areSeparated_iff_exists_nonzero]
+  simp only [SupportFunction.support_function_primal_singleton]
+
+/-- A point is strongly separated from `D` when some nonzero normal vector yields a strict gap
+between its value at `x` and the inner-product infimum on `D`. -/
+def IsStronglySeparatedFrom (x : 𝓗) (D : Set 𝓗) : Prop :=
+  ∃ u : 𝓗, u ≠ 0 ∧ (⟪x, u⟫_ℝ : EReal) < innerInfimumOn D u
+
+/-- A point is strongly separated from `D` exactly when its singleton is strongly separated from
+`D`. -/
+theorem isStronglySeparatedFrom_iff_singleton (x : 𝓗) (D : Set 𝓗) :
+    IsStronglySeparatedFrom x D ↔ AreStronglySeparated ({x} : Set 𝓗) D := by
+  rw [IsStronglySeparatedFrom, areStronglySeparated_iff_exists_nonzero]
+  simp only [SupportFunction.support_function_primal_singleton]
 
 end

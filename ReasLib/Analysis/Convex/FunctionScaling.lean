@@ -192,4 +192,36 @@ lemma scaled_function_convex_of_pos
   simpa [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
     hscaled
 
+/-- Scaling a proper penalty `g` by the reciprocal of a positive curvature preserves its
+effective domain. -/
+lemma scaled_backtracking_penalty_effective_domain_eq
+    (g : E → EReal) [IsProperExtendedRealFunction g] (Lk : PosReal) :
+    effective_domain ((((1 / Lk : PosReal) : EReal) • g)) = effective_domain g := by
+  -- Compare domain membership pointwise through the positive-scaling equivalence.
+  ext x
+  exact mem_effective_domain_scaled_function_iff g (1 / Lk : PosReal) inferInstance x
+
+namespace ScaledBacktrackingPenalty
+
+/-- Positive reciprocal scaling preserves properness of the backtracking penalty. -/
+instance instIsProper
+    (g : E → EReal) [IsProperExtendedRealFunction g] (Lk : PosReal) :
+    IsProperExtendedRealFunction ((((1 / Lk : PosReal) : EReal) • g)) :=
+  scaled_function_proper_of_pos g (1 / Lk : PosReal) inferInstance
+
+end ScaledBacktrackingPenalty
+
+/-- Scaling a proper, lower semicontinuous, convex penalty by the reciprocal of a positive
+curvature preserves all three properties. -/
+lemma scaled_backtracking_penalty_proper_closed_convex
+    (g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (Lk : PosReal) :
+    IsProperExtendedRealFunction ((((1 / Lk : PosReal) : EReal) • g)) ∧
+      LowerSemicontinuous ((((1 / Lk : PosReal) : EReal) • g)) ∧
+      is_convex_function ((((1 / Lk : PosReal) : EReal) • g)) := by
+  let hg_closed : LowerSemicontinuous g := Fact.out
+  let hg_convex : is_convex_function g := Fact.out
+  simpa using
+    scaled_function_proper_closed_convex_of_pos g inferInstance hg_closed hg_convex (1 / Lk)
+
 end

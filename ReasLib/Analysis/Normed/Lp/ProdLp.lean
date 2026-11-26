@@ -20,3 +20,17 @@ noncomputable section
       Real.sqrt ((x - y) ^ (2 : ℕ) + (x - z) ^ (2 : ℕ)) := by
   simpa [Real.norm_eq_abs, sq_abs] using
     (prod_norm_eq_of_L2 (toLp 2 (x - y, x - z)))
+
+open Filter
+open scoped Topology
+
+/-- Vanishing ℓ² gaps give vanishing gaps in the product metric. -/
+theorem WithLp.tendsto_prod_dist_zero_of_norm_toLp_sub {E F ι : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    {l : Filter ι} {u v : ι → E × F}
+    (h : Tendsto (fun k ↦ ‖WithLp.toLp 2 (u k - v k)‖) l (𝓝 0)) :
+    Tendsto (fun k ↦ dist (u k) (v k)) l (𝓝 0) := by
+  -- Forgetting the ℓ² norm is 1-Lipschitz.
+  refine squeeze_zero (fun _ ↦ dist_nonneg) (fun k ↦ ?_) h
+  simpa only [WithLp.ofLp_toLp, NNReal.coe_one, one_mul, dist_eq_norm, ← WithLp.toLp_sub] using
+    (WithLp.prod_lipschitzWith_ofLp 2 E F).dist_le_mul (WithLp.toLp 2 (u k))
+      (WithLp.toLp 2 (v k))

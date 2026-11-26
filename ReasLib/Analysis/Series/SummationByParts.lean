@@ -101,3 +101,17 @@ public theorem Real.summable_of_nonneg_of_two_mul_le_add_sub
       (fun n => add_nonneg (ha n) (mul_nonneg hC (sub_nonneg.mpr (hV n))))
       (fun n => ha (n+1)) (fun n => by have h := hstep n; nlinarith)
   exact (summable_nat_add_iff 1).mp hs
+
+/-- A two-step bound by the drop of an eventually nonnegative potential makes the
+tail of a nonnegative step sequence summable. -/
+public theorem Real.summable_of_eventually_two_mul_le_add_sub {d P : ℕ → ℝ} {C : ℝ}
+    (hd : ∀ j, 0 ≤ d j) (hC : 0 ≤ C) (hP : ∀ᶠ j in Filter.atTop, 0 ≤ P j)
+    (hDrop : ∀ᶠ j in Filter.atTop, 2 * d (j + 1) ≤ d j + C * (P j - P (j + 1))) :
+    Summable (fun j ↦ d (j + 1)) := by
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hP.and hDrop)
+  have hTail : Summable (fun j ↦ d (j + N)) :=
+    Real.summable_of_nonneg_of_two_mul_le_add_sub (V := fun j ↦ P (j + N)) (L := 0)
+      (fun j ↦ hd (j + N)) (fun j ↦ (hN _ (Nat.le_add_left N j)).1) hC
+      (fun j ↦ by simpa only [Nat.add_right_comm j 1 N] using (hN _ (Nat.le_add_left N j)).2)
+  have hSummable : Summable d := (summable_nat_add_iff N).mp hTail
+  exact (summable_nat_add_iff 1).mpr hSummable

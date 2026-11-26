@@ -1,11 +1,13 @@
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.NNReal.Defs
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.RingTheory.Finiteness.Defs
+public import ReasLib.Geometry.Convex.Cone.Hull
 
 @[expose] public section
 
@@ -67,5 +69,130 @@ theorem matrix_cone_is_finitely_generated {n k : ℕ}
     (R : Matrix (Fin n) (Fin k) ℝ) :
     (matrix_cone R).FG := by
   exact (fg_iff_exists_matrix_cone).2 ⟨k, R, rfl⟩
+
+namespace Matrix
+
+/-- The pointed hull of a finite ray family is the carrier of the cone of the matrix
+whose columns are those rays. -/
+theorem coe_columnCone_eq_hull_range {n q : ℕ} (rays : Fin q → Fin n → ℝ) :
+    (PointedCone.hull ℝ (Set.range rays) : Set (Fin n → ℝ)) =
+      (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ)) :=
+  rfl
+
+/-- A point in the cone formed by adjoining a column `r` is a nonnegative
+multiple of `r` plus a point in the cone of the remaining columns. -/
+lemma mem_columnCone_cons_iff
+    {n q : ℕ} (r : Fin n → ℝ) (rays : Fin q → Fin n → ℝ) {x : Fin n → ℝ} :
+    x ∈ (matrix_cone
+      (fun i j ↦ ((Fin.cons r rays : Fin (q + 1) → Fin n → ℝ) j) i) : Set (Fin n → ℝ)) ↔
+      ∃ a : ℝ, 0 ≤ a ∧
+        ∃ y : Fin n → ℝ, y ∈ (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ)) ∧
+          x = a • r + y := by
+  rw [← coe_columnCone_eq_hull_range (Fin.cons r rays)]
+  rw [PointedCone.mem_hull_range_iff_exists_nonneg_sum]
+  constructor
+  · rintro ⟨μ, hμ_nonneg, hsum⟩
+    refine ⟨μ 0, hμ_nonneg 0, ∑ i : Fin q, μ i.succ • rays i, ?_, ?_⟩
+    · -- The tail coefficients still witness membership in the old cone.
+      rw [← coe_columnCone_eq_hull_range rays]
+      refine PointedCone.mem_hull_range_iff_exists_nonneg_sum.mpr ⟨fun i ↦ μ i.succ, ?_, rfl⟩
+      intro i
+      exact hμ_nonneg i.succ
+    · -- Splitting the head coefficient separates the new ray from the old cone part.
+      calc
+        x = ∑ j : Fin (q + 1), μ j • Fin.cons r rays j := hsum
+        _ = μ 0 • r + ∑ i : Fin q, μ i.succ • rays i := by
+              rw [Fin.sum_univ_succ]
+              simp
+  · rintro ⟨a, ha, y, hy, rfl⟩
+    rw [← coe_columnCone_eq_hull_range rays] at hy
+    rcases PointedCone.mem_hull_range_iff_exists_nonneg_sum.mp hy with ⟨μ, hμ_nonneg, rfl⟩
+    refine ⟨Fin.cons a μ, ?_, ?_⟩
+    · -- Reassembling the head coefficient preserves nonnegativity.
+      intro j
+      cases j using Fin.cases with
+      | zero =>
+          simpa using ha
+      | succ j =>
+          simpa using hμ_nonneg j
+    · -- The reassembled coefficients recover the desired sum in the larger cone.
+      rw [Fin.sum_univ_succ]
+      simp
+
+/-- Adjoining a column already in the cone of the remaining columns leaves
+the cone unchanged. -/
+lemma columnCone_cons_eq_of_head_mem
+    {n q : ℕ} (r : Fin n → ℝ) (rays : Fin q → Fin n → ℝ)
+    (hr : r ∈ (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ))) :
+    (matrix_cone
+      (fun i j ↦ ((Fin.cons r rays : Fin (q + 1) → Fin n → ℝ) j) i) : Set (Fin n → ℝ)) =
+      (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ)) := by
+  ext x
+  rw [mem_columnCone_cons_iff]
+  constructor
+  · rintro ⟨a, ha, y, hy, hxy⟩
+    -- The old cone is stable under nonnegative scaling of `r` and under addition.
+    have har : a • r ∈ (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ)) :=
+      PointedCone.smul_mem (matrix_cone (fun i j ↦ rays j i)) ha hr
+    have hsum :
+        a • r + y ∈
+          ((matrix_cone (fun i j ↦ rays j i)) : PointedCone ℝ (Fin n → ℝ)) :=
+      add_mem har hy
+    simpa [hxy] using hsum
+  · intro hx
+    -- The larger cone contains the old cone by taking zero coefficient on the new ray.
+    exact ⟨0, le_rfl, x, hx, by simp⟩
+
+/-- Permuting a finite family of columns leaves its cone unchanged. -/
+lemma columnCone_reindex
+    {n q : ℕ} (rays : Fin q → Fin n → ℝ) (e : Fin q ≃ Fin q) :
+    (matrix_cone (fun i j ↦ rays (e j) i) : Set (Fin n → ℝ)) =
+      (matrix_cone (fun i j ↦ rays j i) : Set (Fin n → ℝ)) := by
+  rw [← coe_columnCone_eq_hull_range (fun j ↦ rays (e j)),
+    ← coe_columnCone_eq_hull_range rays]
+  have hrange : Set.range (fun j ↦ rays (e j)) = Set.range rays := by
+    ext x
+    constructor
+    · rintro ⟨j, rfl⟩
+      exact ⟨e j, rfl⟩
+    · rintro ⟨j, rfl⟩
+      exact ⟨e.symm j, by simp⟩
+  rw [hrange]
+
+/-- Deleting a column gives a subcone of the original column cone. -/
+lemma columnCone_delete_subset
+    {n q : ℕ} (rays : Fin (q + 1) → Fin n → ℝ) (i : Fin (q + 1)) :
+    (matrix_cone (fun a j ↦ rays (i.succAbove j) a) : Set (Fin n → ℝ)) ⊆
+      (matrix_cone (fun a j ↦ rays j a) : Set (Fin n → ℝ)) := by
+  rw [← coe_columnCone_eq_hull_range (fun j : Fin q ↦ rays (i.succAbove j)),
+    ← coe_columnCone_eq_hull_range rays]
+  apply Submodule.span_mono
+  rintro _ ⟨j, rfl⟩
+  exact ⟨i.succAbove j, rfl⟩
+
+/-- If a nonnegative column combination has zero coefficient at `i`, its sum
+belongs to the cone formed by deleting column `i`. -/
+lemma mem_columnCone_delete_of_zero_coeff
+    {n q : ℕ} (rays : Fin (q + 1) → Fin n → ℝ)
+    {i : Fin (q + 1)} {x : Fin n → ℝ} {μ : Fin (q + 1) → ℝ}
+    (hμ_nonneg : ∀ j : Fin (q + 1), 0 ≤ μ j)
+    (hμi : μ i = 0)
+    (hx : x = ∑ j : Fin (q + 1), μ j • rays j) :
+    x ∈ (matrix_cone (fun a j ↦ rays (i.succAbove j) a) : Set (Fin n → ℝ)) := by
+  rw [← coe_columnCone_eq_hull_range (fun j : Fin q ↦ rays (i.succAbove j))]
+  refine PointedCone.mem_hull_range_iff_exists_nonneg_sum.mpr ⟨fun j ↦ μ (i.succAbove j), ?_, ?_⟩
+  · -- Restricting the witness to the deleted family preserves nonnegativity.
+    intro j
+    exact hμ_nonneg (i.succAbove j)
+  · -- The zero coefficient drops out after splitting the full sum at `i`.
+    calc
+      x = ∑ j : Fin (q + 1), μ j • rays j := hx
+      _ = μ i • rays i + ∑ j : Fin q, μ (i.succAbove j) • rays (i.succAbove j) := by
+            simpa using
+              (Fin.sum_univ_succAbove (f := fun j : Fin (q + 1) ↦ μ j • rays j) i)
+      _ = ∑ j : Fin q, μ (i.succAbove j) • rays (i.succAbove j) := by
+            simp [hμi]
+
+end Matrix
 
 end

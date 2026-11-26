@@ -557,73 +557,6 @@ theorem secondStep_output (s : State) (h : PhaseValidity s) :
   exact DFP.SecondLeg.outputEqStep (secondStep s h) s.ε s.p s.h s.amplitude
     rfl rfl rfl rfl
 
-/-- A nonzero low-eigenvector normalization denominator gives a special orthogonal
-oriented eigenframe. -/
-private theorem lowFrame_mem_specialOrthogonal_of_denom_ne_zero (a b d : ℝ)
-    (hdenom : RealSymmetric2.lowDenom a b d ≠ 0) :
-    EuclideanPlane.frame (RealSymmetric2.lowVector a b d) ∈
-      Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-  rw [EuclideanPlane.frame_mem_specialOrthogonalGroup_iff]
-  have hdenomNonneg : 0 ≤ RealSymmetric2.lowDenom a b d := by
-    unfold RealSymmetric2.lowDenom
-    positivity
-  have hdenomPos : 0 < RealSymmetric2.lowDenom a b d :=
-    lt_of_le_of_ne hdenomNonneg (Ne.symm hdenom)
-  have hraw : ‖RealSymmetric2.lowRaw a b d‖ ≠ 0 := by
-    rw [← RealSymmetric2.lowDenom_eq_norm_lowRaw]
-    exact hdenom
-  rw [RealSymmetric2.lowVector, norm_smul, Real.norm_eq_abs, abs_inv,
-    abs_of_pos hdenomPos, RealSymmetric2.lowDenom_eq_norm_lowRaw]
-  exact inv_mul_cancel₀ hraw
-
-/-- A normalized nonzero low frame diagonalizes its real symmetric matrix without a
-choice of coordinate chart. -/
-private theorem lowFrame_diagonalizes_of_denom_ne_zero (a b d : ℝ)
-    (hdenom : RealSymmetric2.lowDenom a b d ≠ 0) :
-    (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose *
-          RealSymmetric2.matrix a b d *
-        EuclideanPlane.frame (RealSymmetric2.lowVector a b d) =
-      Matrix.diagonal
-        ![RealSymmetric2.low a b d, RealSymmetric2.high a b d] := by
-  let F := EuclideanPlane.frame (RealSymmetric2.lowVector a b d)
-  let D := Matrix.diagonal
-    ![RealSymmetric2.low a b d, RealSymmetric2.high a b d]
-  have hspecial : F ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-    exact lowFrame_mem_specialOrthogonal_of_denom_ne_zero a b d hdenom
-  have horthogonal : F ∈ Matrix.orthogonalGroup (Fin 2) ℝ :=
-    (Matrix.mem_specialOrthogonalGroup_iff.mp hspecial).1
-  have hcancel : F.transpose * F = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (Fin 2) ℝ).mp horthogonal
-  have hlow : RealSymmetric2.matrix a b d *ᵥ
-      WithLp.ofLp (RealSymmetric2.lowVector a b d) =
-        RealSymmetric2.low a b d •
-          WithLp.ofLp (RealSymmetric2.lowVector a b d) := by
-    simpa only [Matrix.ofLp_toEuclideanCLM, WithLp.ofLp_smul] using
-      congrArg WithLp.ofLp (RealSymmetric2.lowVector_eigen a b d)
-  have hhigh : RealSymmetric2.matrix a b d *ᵥ
-      WithLp.ofLp (RealSymmetric2.highVector a b d) =
-        RealSymmetric2.high a b d •
-          WithLp.ofLp (RealSymmetric2.highVector a b d) := by
-    simpa only [Matrix.ofLp_toEuclideanCLM, WithLp.ofLp_smul] using
-      congrArg WithLp.ofLp (RealSymmetric2.highVector_eigen a b d)
-  have hmul : RealSymmetric2.matrix a b d * F = F * D := by
-    ext i j
-    fin_cases j
-    · have hcoord := congrArg (fun v : Fin 2 → ℝ ↦ v i) hlow
-      simpa [F, D, EuclideanPlane.frame, Matrix.mul_apply, Matrix.mulVec,
-        dotProduct, mul_comm] using hcoord
-    · have hcoord := congrArg (fun v : Fin 2 → ℝ ↦ v i) hhigh
-      rw [RealSymmetric2.highVector_eq_perp_lowVector] at hcoord
-      simpa [F, D, EuclideanPlane.frame, Matrix.mul_apply, Matrix.mulVec,
-        dotProduct, mul_comm] using hcoord
-  calc
-    F.transpose * RealSymmetric2.matrix a b d * F =
-        F.transpose * (RealSymmetric2.matrix a b d * F) := by
-          rw [Matrix.mul_assoc]
-    _ = F.transpose * (F * D) := by rw [hmul]
-    _ = (F.transpose * F) * D := by rw [Matrix.mul_assoc]
-    _ = D := by rw [hcancel, Matrix.one_mul]
-
 /-- The fixed second-leg gradient coordinates have their removable pointwise
 factorization for every parameter triple. -/
 private theorem secondLeg_gradientFactorization (ε p h G : ℝ) :
@@ -682,7 +615,7 @@ private theorem secondLegFrame_mem_specialOrthogonal (s : State) (h : PhaseValid
   change EuclideanPlane.frame
       (RealSymmetric2.lowVector (M 0 0) (M 0 1) (M 1 1)) ∈
     Matrix.specialOrthogonalGroup (Fin 2) ℝ
-  exact lowFrame_mem_specialOrthogonal_of_denom_ne_zero
+  exact RealSymmetric2.frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
     (M 0 0) (M 0 1) (M 1 1) (secondLegFrameDenom_ne_zero s h)
 
 /-- A nonzero high eigenvalue exposes the pointwise removable second-leg spectrum. -/
@@ -717,7 +650,7 @@ private theorem secondLeg_frameDiagonalization (s : State) (h : PhaseValidity s)
   have hmatrix : M = RealSymmetric2.matrix (M 0 0) (M 0 1) (M 1 1) := by
     unfold M DFP.SecondLeg.outputMetric RealSymmetric2.matrix
     rfl
-  have hdiagonal := lowFrame_diagonalizes_of_denom_ne_zero
+  have hdiagonal := RealSymmetric2.frame_diagonalizes_of_lowDenom_ne_zero
     (M 0 0) (M 0 1) (M 1 1) (secondLegFrameDenom_ne_zero s h)
   have hspectrum := secondLeg_spectrumFactorization_of_high_ne_zero s.ε s.p s.h
     (ne_of_gt h.secondSpectralHigh_pos)
@@ -994,7 +927,7 @@ private theorem firstLegFrame_mem_specialOrthogonal (s : State) (h : PhaseValidi
   change EuclideanPlane.frame
       (RealSymmetric2.lowVector (M 0 0) (M 0 1) (M 1 1)) ∈
     Matrix.specialOrthogonalGroup (Fin 2) ℝ
-  exact lowFrame_mem_specialOrthogonal_of_denom_ne_zero
+  exact RealSymmetric2.frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
     (M 0 0) (M 0 1) (M 1 1) (firstLegFrameDenom_ne_zero s h)
 
 /-- A valid physical transition preserves special orthogonality of the stored frame. -/
@@ -1166,6 +1099,15 @@ def ofState (s₀ : State) : DFP.TwoPhaseOrbit where
 /-- Generate the physical two-phase orbit from a chosen slow curve and initial scale. -/
 def ofSlowCurve (p h : ℝ → ℝ) (ε₀ : ℝ) : DFP.TwoPhaseOrbit :=
   ofState (State.initial p h ε₀)
+
+/-- If an orbit equals the orbit generated by `p`, `h`, and initial scale `ε₀`,
+its state scale at cycle `j` equals the corresponding slow-curve orbit scale. -/
+theorem state_scale_eq_of_eq_slowCurve
+    {orbit : DFP.TwoPhaseOrbit} (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ)
+    (horbit : orbit = DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀) :
+    (orbit.state j).ε =
+      ((DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀).state j).ε := by
+  rw [horbit]
 
 /-- An iterated orbit starts at its prescribed physical state. -/
 theorem ofState_zero (s₀ : State) : (ofState s₀).state 0 = s₀ := by

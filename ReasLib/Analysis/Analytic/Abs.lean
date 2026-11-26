@@ -2,6 +2,10 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Analysis.SpecialFunctions.Exponential
 
 @[expose] public section
 
@@ -60,3 +64,21 @@ theorem Real.abs_analyticity :
   · exact Real.not_analyticAt_abs_zero
   · intro a ha
     exact Real.analyticAt_abs_of_ne_zero ha
+
+open Filter Set in
+/-- For any real exponent `p`, the function `t ↦ |t| ^ p` is real analytic
+at every nonzero real point. -/
+lemma Real.analyticAt_abs_rpow {x : ℝ} (hx : x ≠ 0) (p : ℝ) :
+    AnalyticAt ℝ (fun t : ℝ ↦ |t| ^ p) x := by
+  have hAbs := Real.analyticAt_abs_of_ne_zero hx
+  -- On this neighborhood the power is the exponential of a multiple of the logarithm.
+  have hLog : AnalyticAt ℝ (fun t : ℝ ↦ Real.log |t| * p) x :=
+    (hAbs.log (abs_pos.mpr hx)).mul (analyticAt_const (v := p))
+  have hExp : AnalyticAt ℝ Real.exp (Real.log |x| * p) := by
+    rw [Real.exp_eq_exp_ℝ]
+    exact NormedSpace.exp_analytic _
+  have hComp : AnalyticAt ℝ (fun t : ℝ ↦ Real.exp (Real.log |t| * p)) x :=
+    hExp.comp (f := fun t : ℝ ↦ Real.log |t| * p) hLog
+  refine hComp.congr ?_
+  filter_upwards [(isOpen_ne.preimage continuous_id).mem_nhds hx] with t ht
+  exact (Real.rpow_def_of_pos (abs_pos.mpr ht) p).symm

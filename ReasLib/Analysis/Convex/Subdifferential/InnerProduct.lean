@@ -9,6 +9,9 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Tactic.Linarith
+
 @[expose] public section
 
 universe u
@@ -45,5 +48,68 @@ Riesz functional belongs to the continuous-dual subdifferential of that function
     z ∈ innerProductSubdifferentialAt f x ↔
       toDualMap ℝ E z ∈ subdifferentialAt f x :=
   mem_innerProductSubdifferential_iff
+
+open scoped RealInnerProductSpace
+
+/-- The convex subdifferential consists of global affine supports at a finite function value. -/
+def finiteInnerProductSubdifferential (f : E → EReal) (point : E) : Set E :=
+  {v | ⊥ < f point ∧ f point < ⊤ ∧
+    ∀ y, f point + (⟪v, y - point⟫ : EReal) ≤ f y}
+
+/-- Membership in the convex subdifferential is characterized by finiteness and the global
+affine support inequality. -/
+theorem mem_finiteInnerProductSubdifferential_iff {f : E → EReal} {x v : E} :
+    v ∈ finiteInnerProductSubdifferential f x ↔
+      ⊥ < f x ∧ f x < ⊤ ∧ ∀ y, f x + (⟪v, y - x⟫ : EReal) ≤ f y := by
+  -- Set-builder membership exposes the finiteness bounds and affine support directly.
+  rfl
+
+/-- A vector belongs to the finite-value subdifferential exactly when the base point is in the
+finite domain and the vector belongs to the inner-product subdifferential there. -/
+theorem mem_finiteInnerProductSubdiff_iff_domain {f : E → EReal} {x v : E} :
+    v ∈ finiteInnerProductSubdifferential f x ↔
+      x ∈ finite_domain f ∧ v ∈ innerProductSubdifferential f x := by
+  rw [mem_finiteInnerProductSubdifferential_iff, mem_innerProductSubdifferential_iff,
+    mem_strongDualSubdifferential, mem_subdifferential, is_subgradient_at, mem_finite_domain]
+  simp only [mem_effective_domain, ← bot_lt_iff_ne_bot, ContinuousLinearMap.coe_coe,
+    InnerProductSpace.toDualMap_apply_apply]
+  constructor
+  · rintro ⟨hBot, hTop, hSupport⟩
+    exact ⟨⟨hTop, hBot⟩, hTop, hSupport⟩
+  · rintro ⟨⟨hTop, hBot⟩, _, hSupport⟩
+    exact ⟨hBot, hTop, hSupport⟩
+
+/-- Zero belongs to the finite-value vector subdifferential at a finite global minimizer. -/
+theorem zero_mem_finiteInnerProductSubdifferential_of_isMinOn {f : E → EReal} {x₀ : E} (hMin : IsMinOn f Set.univ x₀)
+    (hBot : ⊥ < f x₀) (hTop : f x₀ < ⊤) : 0 ∈ finiteInnerProductSubdifferential f x₀ := by
+  -- The affine support with zero slope is exactly the global minimum bound.
+  refine mem_finiteInnerProductSubdifferential_iff.mpr ⟨hBot, hTop, fun y ↦ ?_⟩
+  simpa only [inner_zero_left, EReal.coe_zero, add_zero] using isMinOn_univ_iff.mp hMin y
+
+/-- If the global minimum is above `⊥`, the value gap at a point with a finite-value
+subgradient is bounded by its norm times the distance to the set of global minimizers. -/
+theorem value_gap_le_norm_mul_infDist_minimizers {f : E → EReal} {x₀ x v : E} (hMin : IsMinOn f Set.univ x₀)
+    (hBot : ⊥ < f x₀) (hv : v ∈ finiteInnerProductSubdifferential f x) :
+    (f x).toReal - (f x₀).toReal ≤ ‖v‖ * Metric.infDist x {y | IsMinOn f Set.univ y} := by
+  -- Compare the affine support at `x` to the minimum at each minimizer.
+  obtain ⟨hxBot, hxTop, hSupport⟩ := mem_finiteInnerProductSubdifferential_iff.mp hv
+  have hxCast := EReal.coe_toReal hxTop.ne hxBot.ne'
+  have hBaseCast := EReal.coe_toReal ((isMinOn_univ_iff.mp hMin x).trans_lt hxTop).ne hBot.ne'
+  have hPointwise (y : E) (hy : IsMinOn f Set.univ y) :
+      (f x).toReal - (f x₀).toReal ≤ ‖v‖ * dist x y := by
+    have hE := (hSupport y).trans (isMinOn_univ_iff.mp hy x₀)
+    rw [← hxCast, ← hBaseCast, ← EReal.coe_add, EReal.coe_le_coe_iff] at hE
+    calc
+      _ ≤ -⟪v, y - x⟫ := by linarith only [hE]
+      _ ≤ ‖v‖ * dist x y := by
+        simpa only [inner_neg_left, norm_neg, dist_eq_norm_sub'] using
+          real_inner_le_norm (-v) (y - x)
+  -- Pass the pointwise bound to the infimum, treating a zero slope separately.
+  rcases (norm_nonneg v).eq_or_lt with hnorm | hnorm
+  · simpa only [← hnorm, zero_mul] using hPointwise x₀ hMin
+  · have hNonempty : {y | IsMinOn f Set.univ y}.Nonempty := ⟨x₀, hMin⟩
+    rw [mul_comm, ← div_le_iff₀ hnorm, Metric.le_infDist hNonempty]
+    intro y hy
+    exact (div_le_iff₀ hnorm).mpr ((hPointwise y hy).trans_eq (mul_comm _ _))
 
 end

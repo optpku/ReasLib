@@ -6,6 +6,14 @@ namespace MeasurableSpace
 
 universe u v w z
 
+/-- The product σ-algebra on a dependent function space is the supremum of the σ-algebras
+pulled back along its coordinate evaluations. -/
+public theorem pi_eq_iSup_comap {I : Type u} {Ωi : I → Type v}
+    [∀ i, MeasurableSpace (Ωi i)] :
+    (inferInstance : MeasurableSpace (∀ i, Ωi i)) =
+      ⨆ i, (inferInstance : MeasurableSpace (Ωi i)).comap (Function.eval i) :=
+  rfl
+
 -- Proof sketch: for the forward implication, compose each measurable `X i` with `Y`, using that
 -- `hA'` makes every `X i` measurable from `Ω'`. For the converse, rewrite measurability of `Y`
 -- as a `comap` inequality and use `hA'`, `MeasurableSpace.comap_iSup`, `MeasurableSpace.comap_comp`,

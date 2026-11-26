@@ -16,19 +16,40 @@ universe u
 
 open scoped Pointwise
 
-variable {E : Type u} [AddCommGroup E]
+section
+
+variable {E : Type u} [AddGroup E]
 
 /-- The infimal convolution of two extended-real-valued functions is the pointwise infimum
 of the translates `u ↦ h1 u + h2 (x - u)`. -/
 public noncomputable def infimal_convolution (h1 h2 : E → EReal) : E → EReal :=
   fun x ↦ ⨅ u : E, h1 u + h2 (x - u)
 
-infixl:70 " □ " => infimal_convolution
+infixl:70 " □ " => fun f g x ↦
+  infimal_convolution (fun y ↦ (f y : EReal)) (fun y ↦ (g y : EReal)) x
 
 /-- Evaluating the infimal convolution at `x` gives the infimum of `h1 u + h2 (x - u)` over
 all `u : E`. -/
 public lemma infimal_convolution_apply (h1 h2 : E → EReal) (x : E) :
     (h1 □ h2) x = ⨅ u : E, h1 u + h2 (x - u) := rfl
+
+namespace ERealFunction.infimalConvolution
+
+/-- For functions taking values strictly above `⊥`, infimal convolution is exact at `x`
+if some `y` attains the defining infimum of `(f □ g) x`. -/
+def ExactAt (f g : E → Set.Ioi (⊥ : EReal)) (x : E) : Prop :=
+  ∃ y : E, (f □ g) x = (f y : EReal) + (g (x - y) : EReal)
+
+/-- For functions taking values strictly above `⊥`, infimal convolution is exact
+if its defining infimum is attained at every point of its effective domain. -/
+def Exact (f g : E → Set.Ioi (⊥ : EReal)) : Prop :=
+  ∀ ⦃x : E⦄, x ∈ effective_domain (f □ g) → ExactAt f g x
+
+end ERealFunction.infimalConvolution
+
+end
+
+variable {E : Type u} [AddCommGroup E]
 
 section
 
@@ -59,6 +80,35 @@ lemma smul_infimal_convolution_eq_infimal_convolution_smul
 end
 
 variable [Module ℝ E]
+
+/-- The infimal convolution of two convex extended-real functions is convex if neither
+function takes the value `⊥`. -/
+theorem infimal_convolution.isConvex_of_ne_bot
+    (f ω : E → EReal) (hf_convex : is_convex_function f) (hω_convex : is_convex_function ω)
+    (hf_ne_bot : ∀ x, f x ≠ ⊥) (hω_ne_bot : ∀ x, ω x ≠ ⊥) :
+    is_convex_function (f □ ω) := by
+  -- Build the jointly convex slice kernel and then minimize in the second coordinate.
+  have hSecond : is_convex_function (fun p : E × E ↦ f p.2) := by
+    simpa using
+      is_convex_function_precompose_linearMap_add
+        hf_convex
+        (LinearMap.snd ℝ E E)
+        (0 : E)
+  have hDifference : is_convex_function (fun p : E × E ↦ ω (p.1 - p.2)) := by
+    simpa using
+      is_convex_function_precompose_linearMap_add
+        hω_convex
+        (LinearMap.fst ℝ E E - LinearMap.snd ℝ E E)
+        (0 : E)
+  have hKernel : is_convex_function (fun p : E × E ↦ f p.2 + ω (p.1 - p.2)) := by
+    simpa [Pi.add_apply] using
+      is_convex_function_pointwise_add hSecond hDifference
+        (fun p ↦ hf_ne_bot p.2)
+        (fun p ↦ hω_ne_bot (p.1 - p.2))
+  simpa [infimal_convolution_apply] using
+    partial_iInf_is_convex_function
+      (f := fun p : E × E ↦ f p.2 + ω (p.1 - p.2))
+      hKernel
 
 /-- The joint kernel `(x, y) ↦ h₁ y + h₂.toEReal (x - y)` is convex when both
 factors are convex and `h₁` never attains `⊥`. -/

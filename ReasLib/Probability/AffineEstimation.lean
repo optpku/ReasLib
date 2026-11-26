@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.Moments.CovarianceMatrix
@@ -112,6 +113,39 @@ theorem covarianceFormulaEstimator_apply (μ : MeasureTheory.Measure Ω)
     (Z : Ω → EuclideanSpace ℝ m) (ω : Ω) :
     covarianceFormulaEstimator μ X Z ω = μ[X] +
       (crossCovarianceMatrix μ X Z * (covarianceMatrix μ Z)⁻¹).toEuclideanLin (Z ω - μ[Z]) := rfl
+
+/-- The centered covariance predictor is affine in the observations, with matrix
+`crossCovarianceMatrix μ X Z * (covarianceMatrix μ Z)⁻¹` and offset given by subtracting
+that matrix applied to the observation mean from the target mean. -/
+theorem covarianceFormulaEstimator_eq_affineEstimator
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {X : Ω → EuclideanSpace ℝ n} {Z : Ω → EuclideanSpace ℝ m} :
+    covarianceFormulaEstimator μ X Z =
+      affineEstimator
+        (crossCovarianceMatrix μ X Z * (covarianceMatrix μ Z)⁻¹)
+        (μ[X] - (crossCovarianceMatrix μ X Z * (covarianceMatrix μ Z)⁻¹).toEuclideanLin μ[Z])
+        Z := by
+  -- Rewrite the centered covariance formula as an offset plus a linear response in `Z`.
+  funext ω
+  rw [covarianceFormulaEstimator_apply, affineEstimator_apply]
+  rw [map_sub]
+  simp [sub_eq_add_neg, add_left_comm, add_comm]
+
+/-- Under a probability measure, every affine estimator of a square-integrable observation
+is square-integrable. -/
+theorem memLp_affineEstimator_of_memLp
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {Z : Ω → EuclideanSpace ℝ m} (hZ : MeasureTheory.MemLp Z 2 μ)
+    (A : Matrix n m ℝ) (b : EuclideanSpace ℝ n) :
+    MeasureTheory.MemLp (affineEstimator A b Z) 2 μ := by
+  -- Split the affine estimator into a constant term and a linear term.
+  have hLinear : MeasureTheory.MemLp (fun ω ↦ A.toEuclideanLin (Z ω)) 2 μ := by
+    simpa using hZ.continuousLinearMap_comp A.toEuclideanLin.toContinuousLinearMap
+  have hAffineEq : affineEstimator A b Z = (fun _ ↦ b) + fun ω ↦ A.toEuclideanLin (Z ω) := by
+    funext ω
+    simp [affineEstimator_apply]
+  rw [hAffineEq]
+  exact (MeasureTheory.memLp_const b).add hLinear
 
 end
 

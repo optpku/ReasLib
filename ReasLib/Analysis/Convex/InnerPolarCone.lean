@@ -124,6 +124,24 @@ theorem mem_polarCone_iff_forall_inner_nonpos {C : Set 𝓗} {u : 𝓗} :
     rw [← EReal.coe_zero, EReal.coe_le_coe_iff]
     exact hu x hx
 
+/-- The orthogonal set of `C` is contained in its polar cone, since vanishing inner products
+are nonpositive. -/
+theorem orthogonalSet_subset_polarCone (C : Set 𝓗) : orthogonalSet C ⊆ polarCone C := by
+  intro u hu
+  rw [mem_orthogonalSet] at hu
+  rw [mem_polarCone_iff_forall_inner_nonpos]
+  intro x hx
+  exact (hu x hx).le
+
+/-- The polar cone of `C` is contained in its polar set, since the inner-product bound of
+`0` implies the bound of `1`. -/
+theorem polarCone_subset_polarSet (C : Set 𝓗) : polarCone C ⊆ polarSet C := by
+  intro u hu
+  rw [mem_polarCone_iff_forall_inner_nonpos] at hu
+  rw [mem_polarSet_iff_forall_inner_le_one]
+  intro x hx
+  exact (hu x hx).trans zero_le_one
+
 /-- On a strictly positive cone, the polar-set bound `⟪x, u⟫ ≤ 1` forces the polar-cone
 bound `⟪x, u⟫ ≤ 0` by scaling points of the cone. -/
 theorem polarSet_subset_polarCone_of_isPositiveCone {C : Set 𝓗} (hC : IsPositiveCone C) :

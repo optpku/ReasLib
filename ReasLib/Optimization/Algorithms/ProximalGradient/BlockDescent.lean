@@ -3,6 +3,10 @@ module
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 import ReasLib.Optimization.Proximal.MoreauEnvelope
+import ReasLib.Optimization.Proximal.Nonexpansive
+import Mathlib.Algebra.BigOperators.Pi
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Normed.Operator.NormedSpace
 
 @[expose] public section
 
@@ -660,5 +664,242 @@ theorem block_partial_gradient_sufficient_decrease_step_norm
   simpa [hcore, x', xPlus] using hdecrease'
 
 end BlockProximalGradientAssumptions
+
+end
+
+section
+
+variable {p : ℕ} {Ei : Fin p → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
+variable [∀ i, ProperSpace (Ei i)]
+
+variable {f : ((i : Fin p) → Ei i) → EReal} {g : (i : Fin p) → Ei i → EReal}
+variable {block_gradient : (i : Fin p) → ((j : Fin p) → Ei j) → Ei i}
+variable {XStar : Set ((i : Fin p) → Ei i)} {FOpt : ℝ}
+variable {Lf : NNReal} {Li : (i : Fin p) → PosReal}
+
+omit [∀ i, ProperSpace (Ei i)] in
+/-- The raw product sup norm is bounded by the canonical `PiLp` `L²`
+norm after transporting along `toPiLp`. -/
+private lemma BlockProximalGradientAssumptions.raw_norm_le_l2
+    (v : (i : Fin p) → Ei i) :
+    let toPiLp := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm
+    ‖v‖ ≤ ‖toPiLp v‖ := by
+  intro toPiLp
+  -- Rewrite the raw product norm as the finite supremum of the coordinate norms.
+  suffices hnn : ‖v‖₊ ≤ ‖toPiLp v‖₊ by
+    exact_mod_cast hnn
+  rw [Pi.nnnorm_def]
+  refine Finset.sup_le ?_
+  intro i hi
+  have hi_norm :
+      ‖v i‖ ≤ ‖toPiLp v‖ := by
+    simpa [toPiLp, PiLp.coe_symm_continuousLinearEquiv] using
+      (PiLp.norm_apply_le (toPiLp v) i)
+  exact_mod_cast hi_norm
+
+/-- Restricting the ambient Fréchet derivative of `x ↦ (f x).toReal` to
+the `j`-th singleton block direction recovers the dual map of the block gradient. -/
+lemma fderiv_comp_single_eq_block_toDual
+    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    (j : Fin p)
+    (x : (i : Fin p) → Ei i)
+    (hx : x ∈ interior (effective_domain f)) :
+    (fderiv ℝ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) x).comp
+        (@ContinuousLinearMap.single ℝ _ (Fin p) Ei _ _ _ (Classical.decEq _) j) =
+      InnerProductSpace.toDualMap ℝ (Ei j) (block_gradient j x) := by
+  let single := @ContinuousLinearMap.single ℝ _ (Fin p) Ei _ _ _ (Classical.decEq _) j
+  have hupdate : HasFDerivAt (block_coordinate_update x j) single 0 := by
+    change HasFDerivAt (fun d : Ei j ↦ x + single d) single 0
+    exact single.hasFDerivAt.const_add x
+  have hdiff : DifferentiableAt ℝ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) x :=
+    (hproblem.f_toReal_differentiableOn_interior_effective_domain x hx).differentiableAt
+      (isOpen_interior.mem_nhds hx)
+  have hbase : block_coordinate_update x j 0 = x := by
+    change x + single 0 = x
+    simp
+  have hambient :
+      HasFDerivAt (fun y : (i : Fin p) → Ei i ↦ (f y).toReal)
+        (fderiv ℝ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) x)
+        (block_coordinate_update x j 0) := by
+    rw [hbase]
+    exact hdiff.hasFDerivAt
+  have hslice := hproblem.toIsBlockProximalGradientProblem.block_partial_gradient_spec j hx
+  exact (hambient.comp 0 hupdate).unique hslice
+
+/-- On the interior of the smooth term's effective domain, the ambient Fréchet derivative
+in a direction is the sum of the inner products of its block gradients with that direction's
+coordinates. -/
+lemma cbpg_fderiv_apply_eq_sum_block_pairings
+    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    {x d : (i : Fin p) → Ei i} (hx : x ∈ interior (effective_domain f)) :
+    (fderiv ℝ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) x) d =
+      ∑ i, inner ℝ (block_gradient i x) (d i) := by
+  let D := fderiv ℝ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) x
+  let single := @Pi.single (Fin p) Ei (fun _ ↦ inferInstance) (Classical.decEq _)
+  have hcoord (j : Fin p) : D (single j (d j)) = inner ℝ (block_gradient j x) (d j) := by
+    have hcomp := fderiv_comp_single_eq_block_toDual hproblem j x hx
+    exact congrArg (fun A : Ei j →L[ℝ] ℝ ↦ A (d j)) hcomp
+  have hsplit : (∑ i, single i (d i)) = d :=
+    @Finset.univ_sum_single (Fin p) (Classical.decEq _) Ei _ _ d
+  change D d = _
+  calc
+    D d = D (∑ i, single i (d i)) := congrArg (fun z ↦ D z) hsplit.symm
+    _ = ∑ i, D (single i (d i)) := map_sum D _ _
+    _ = ∑ i, inner ℝ (block_gradient i x) (d i) := Finset.sum_congr rfl fun i _ ↦ hcoord i
+
+/-- On `interior (effective_domain f)`, each block gradient is
+`Lf`-Lipschitz with respect to the canonical block `L²` norm transported by `toPiLp`. -/
+lemma cbpg_block_gradient_difference_le_lf_mul_toPiLp_norm
+    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    (j : Fin p)
+    (x y : (i : Fin p) → Ei i)
+    (hx : x ∈ interior (effective_domain f))
+    (hy : y ∈ interior (effective_domain f)) :
+    let toPiLp := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm
+    ‖block_gradient j x - block_gradient j y‖ ≤
+      (Lf : ℝ) * ‖toPiLp x - toPiLp y‖ := by
+  intro toPiLp
+  let single := @ContinuousLinearMap.single ℝ _ (Fin p) Ei _ _ _ (Classical.decEq _) j
+  have hambient :
+      ‖fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+          fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y‖ ≤
+        (Lf : ℝ) * ‖x - y‖ := by
+    exact (is_l_smooth_on_iff.mp hproblem.f_toReal_smooth_on_interior_effective_domain).2 x hx y hy
+  have hcoord :
+      ‖block_gradient j x - block_gradient j y‖ ≤
+        ‖fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+            fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y‖ := by
+    have hcomp :
+        ‖((fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+              fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y).comp single)‖ ≤
+          ‖fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+              fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y‖ := by
+      calc
+        ‖((fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+              fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y).comp single)‖ ≤
+            ‖fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+                fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y‖ *
+              ‖single‖ := by
+          exact ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ ‖fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+              fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y‖ := by
+          have hsingle_norm :
+              ‖single‖ ≤ (1 : ℝ) :=
+            @ContinuousLinearMap.norm_single_le_one (Fin p) _ (Classical.decEq _) ℝ _ Ei _ _ j
+          nlinarith [norm_nonneg
+            (fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+              fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y)]
+    have hdual :
+        ((fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) x -
+            fderiv ℝ (fun z : (i : Fin p) → Ei i ↦ (f z).toReal) y).comp single) =
+          InnerProductSpace.toDualMap ℝ (Ei j) (block_gradient j x - block_gradient j y) := by
+      ext d
+      simp [single, fderiv_comp_single_eq_block_toDual hproblem j x hx,
+        fderiv_comp_single_eq_block_toDual hproblem j y hy,
+        InnerProductSpace.toDualMap_apply_apply]
+    have hnorm :
+        ‖InnerProductSpace.toDualMap ℝ (Ei j) (block_gradient j x - block_gradient j y)‖ =
+          ‖block_gradient j x - block_gradient j y‖ := by
+      simpa using!
+        (InnerProductSpace.toDual ℝ (Ei j)).norm_map
+          (block_gradient j x - block_gradient j y)
+    rw [← hnorm, ← hdual]
+    exact hcomp
+  have hraw :
+      ‖x - y‖ ≤ ‖toPiLp x - toPiLp y‖ := by
+    -- Compare the raw ambient norm with the canonical `PiLp` norm only once at the end.
+    simpa [toPiLp, map_sub] using BlockProximalGradientAssumptions.raw_norm_le_l2 (v := x - y)
+  have hLf_nonneg : 0 ≤ (Lf : ℝ) := by
+    exact_mod_cast Lf.2
+  exact hcoord.trans <|
+    hambient.trans <|
+      mul_le_mul_of_nonneg_left hraw hLf_nonneg
+
+/-- If two points agree in the active block `j`, then the corresponding
+same-stepsize partial gradient mappings differ by at most the block-gradient drift. -/
+lemma BlockProximalGradientAssumptions.mapping_dist_le_of_eq_coord
+    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    (M : PosReal) (j : Fin p)
+    (x y : (i : Fin p) → Ei i)
+    (hxy : x j = y j) :
+    let hcore := hproblem.toIsBlockProximalGradientProblem
+    ‖hcore.gradient_mapping M j x - hcore.gradient_mapping M j y‖ ≤
+      ‖block_gradient j x - block_gradient j y‖ := by
+  intro hcore
+  let zx : Ei j := x j - (1 / (M : ℝ)) • block_gradient j x
+  let zy : Ei j := y j - (1 / (M : ℝ)) • block_gradient j y
+  let ux : Ei j := hproblem.toIsBlockProximalGradientProblem.prox_point M j x
+  let uy : Ei j := hproblem.toIsBlockProximalGradientProblem.prox_point M j y
+  have hscaled :=
+    scaled_function_proper_closed_convex_of_pos
+      (g j)
+      (hproblem.block_g_proper j)
+      (hproblem.block_g_closed j)
+      (hproblem.block_g_convex j)
+      (1 / M)
+  have hprox_x :
+      prox[((((1 / M : PosReal) : EReal) • g j))] zx = {ux} := by
+    -- The owner-level prox point at `x` is the singleton proximal point of the frozen block model.
+    simpa [zx, ux] using
+      hcore.prox_point_eq_singleton M j x
+  have hprox_y :
+      prox[((((1 / M : PosReal) : EReal) • g j))] zy = {uy} := by
+    -- The same singleton description holds for the frozen block model based at `y`.
+    simpa [zy, uy] using
+      hcore.prox_point_eq_singleton M j y
+  have hprox_nonexp :
+      ‖ux - uy‖ ≤ ‖zx - zy‖ := by
+    -- Apply proximal nonexpansiveness to the common scaled block penalty.
+    exact
+      prox_eq_singleton_nonexpansive
+        (f := (((1 / M : PosReal) : EReal) • g j))
+        zx
+        zy
+        ux
+        uy
+        hscaled.1
+        hscaled.2.1
+        hscaled.2.2
+        hprox_x
+        hprox_y
+  have hgrad_map :
+      hcore.gradient_mapping M j x - hcore.gradient_mapping M j y = (M : ℝ) • (uy - ux) := by
+    -- Expand both residuals and cancel the shared block value `x j = y j`.
+    calc
+      hcore.gradient_mapping M j x - hcore.gradient_mapping M j y =
+          (M : ℝ) • (x j - ux) - (M : ℝ) • (y j - uy) := by
+        rw [hproblem.toIsBlockProximalGradientProblem.gradient_mapping_def M x j,
+          hproblem.toIsBlockProximalGradientProblem.gradient_mapping_def M y j]
+      _ = (M : ℝ) • ((x j - ux) - (y j - uy)) := by
+        rw [← smul_sub]
+      _ = (M : ℝ) • (uy - ux) := by
+        rw [hxy]
+        congr 1
+        abel_nf
+  have hz :
+      zx - zy = -((1 / (M : ℝ)) • (block_gradient j x - block_gradient j y)) := by
+    -- The forward points differ only through the block-gradient drift because the active block
+    -- coordinate is shared.
+    dsimp [zx, zy]
+    rw [hxy]
+    rw [smul_sub]
+    abel_nf
+  have hM_nonneg : 0 ≤ (M : ℝ) := le_of_lt M.2
+  have hMinv_nonneg : 0 ≤ (1 / (M : ℝ)) := by positivity
+  have hM_ne : (M : ℝ) ≠ 0 := ne_of_gt M.2
+  calc
+    ‖hcore.gradient_mapping M j x - hcore.gradient_mapping M j y‖ = ‖(M : ℝ) • (uy - ux)‖ := by
+      rw [hgrad_map]
+    _ = (M : ℝ) * ‖uy - ux‖ := by
+      rw [norm_smul, Real.norm_of_nonneg hM_nonneg]
+    _ = (M : ℝ) * ‖ux - uy‖ := by
+      rw [norm_sub_rev]
+    _ ≤ (M : ℝ) * ‖zx - zy‖ := by
+      exact mul_le_mul_of_nonneg_left hprox_nonexp hM_nonneg
+    _ = (M : ℝ) * ((1 / (M : ℝ)) * ‖block_gradient j x - block_gradient j y‖) := by
+      rw [hz, norm_neg, norm_smul, Real.norm_of_nonneg hMinv_nonneg]
+    _ = ‖block_gradient j x - block_gradient j y‖ := by
+      field_simp [hM_ne]
 
 end

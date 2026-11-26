@@ -1,0 +1,47 @@
+module
+
+public import ReasLib.Order.Sublevel
+public import Mathlib.Topology.Closure
+
+public section
+
+universe u v
+
+open Set
+
+/-- A feasible set `𝓕` is sufficiently large at `x0` for the preorder-valued objective `f` if
+`x0` lies in its interior and `𝓕` contains the entire weak sublevel set at `f x0`. -/
+@[expose] def IsSufficientlyLargeFeasibleSetAt
+    {E : Type u} [TopologicalSpace E] {α : Type v} [Preorder α]
+    (f : E → α) (𝓕 : Set E) (x0 : E) : Prop :=
+  x0 ∈ interior 𝓕 ∧ (f ⁻¹' Set.Iic (f x0)) ⊆ 𝓕
+
+namespace IsSufficientlyLargeFeasibleSetAt
+
+variable {E : Type u} [TopologicalSpace E] {α : Type v} [Preorder α]
+variable {f : E → α} {𝓕 : Set E} {x0 : E}
+
+/-- The whole space is sufficiently large at every point for any preorder-valued objective. -/
+@[simp] theorem univ (f : E → α) (x0 : E) :
+    IsSufficientlyLargeFeasibleSetAt f Set.univ x0 := by
+  simp [IsSufficientlyLargeFeasibleSetAt]
+
+/-- A sufficiently large feasible set contains the base point `x0` in its interior. -/
+theorem mem_interior
+    (hlarge : IsSufficientlyLargeFeasibleSetAt f 𝓕 x0) :
+    x0 ∈ interior 𝓕 :=
+  hlarge.1
+
+/-- A sufficiently large feasible set contains every point with objective value at most `f x0`. -/
+theorem levelSet_subset
+    (hlarge : IsSufficientlyLargeFeasibleSetAt f 𝓕 x0) :
+    (f ⁻¹' Set.Iic (f x0)) ⊆ 𝓕 :=
+  hlarge.2
+
+/-- A sufficiently large feasible set contains the base point `x0`. -/
+@[simp] theorem mem
+    (hlarge : IsSufficientlyLargeFeasibleSetAt f 𝓕 x0) :
+    x0 ∈ 𝓕 :=
+  hlarge.levelSet_subset (mem_levelSet_iff.mpr (le_refl (f x0)))
+
+end IsSufficientlyLargeFeasibleSetAt

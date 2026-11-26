@@ -139,7 +139,7 @@ lemma lowerSemicontinuous_infimalConvolution_of_realValued
     · intro hx
       refine mem_effective_domain.mpr ?_
       rcases hreal x with ⟨r, hr⟩
-      dsimp [f]
+      dsimp [f] at hr ⊢
       rw [hr]
       exact EReal.coe_lt_top r
   -- Convexity of the finite-valued real model now holds on the whole space.
@@ -182,13 +182,13 @@ theorem infimal_convolution_eq_dual_conjugate_of_sum_conjugates
     refine ⟨?_, ?_⟩
     · intro x
       rcases hreal x with ⟨r, hr⟩
-      dsimp [f]
+      dsimp [f] at hr ⊢
       rw [hr]
       exact EReal.coe_ne_bot r
     · rcases hreal 0 with ⟨r, hr⟩
-      refine ⟨0, ?_⟩
-      dsimp [f]
-      rw [mem_effective_domain, hr]
+      refine ⟨0, mem_effective_domain.mpr ?_⟩
+      dsimp [f] at hr ⊢
+      rw [hr]
       exact EReal.coe_lt_top r
   have hf_biconjugate : f = biconjugate_function f := by
     simpa using
@@ -681,5 +681,85 @@ theorem proper_closed_convex_add_real_convex_eq_biconjugate
   simpa using
     (biconjugate_function_eq_self_of_proper_closed_convex
       (fun x ↦ h₁ x + h₂.toEReal x) hsum_proper hsum_closed hsum_convex).symm
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
+/-- An everywhere finite infimal convolution is proper. -/
+private lemma infimalConvolution_isProper_of_realValued
+    (f ω : E → EReal) (h_infimal_real : ∀ x, ∃ r : ℝ, (f □ ω) x = (r : EReal)) :
+    IsProperExtendedRealFunction (f □ ω) := by
+  -- Normalize the everywhere-finite hypothesis into the owner properness fields.
+  refine ⟨?_, ?_⟩
+  · intro x
+    rcases h_infimal_real x with ⟨r, hr⟩
+    rw [hr]
+    exact EReal.coe_ne_bot r
+  · rcases h_infimal_real 0 with ⟨r, hr⟩
+    refine ⟨0, ?_⟩
+    rw [mem_effective_domain, hr]
+    exact EReal.coe_lt_top r
+
+/-- For proper lower-semicontinuous convex extended-real functions whose infimal
+convolution is everywhere finite, the convolution equals the Fenchel conjugate of
+the sum of the conjugates, pulled back by the bidual equivalence `Module.evalEquiv ℝ E`. -/
+theorem infimal_convolution.eq_conjugate_sum
+    (f ω : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hω_proper : IsProperExtendedRealFunction ω) (hf_closed : LowerSemicontinuous f)
+    (hω_closed : LowerSemicontinuous ω) (hf_convex : is_convex_function f)
+    (hω_convex : is_convex_function ω)
+    (h_infimal_real : ∀ x, ∃ r : ℝ, (f □ ω) x = (r : EReal)) :
+    (infimal_convolution f ω : E → EReal) =
+      conjugate_function (conjugate_function f + conjugate_function ω) ∘ Module.evalEquiv ℝ E := by
+  let _ := hf_closed
+  let _ := hω_closed
+  -- Identify the everywhere finite convex infimal convolution with its biconjugate.
+  have h_infimal_convex : is_convex_function (f □ ω) := by
+    exact
+      infimal_convolution.isConvex_of_ne_bot
+        f ω hf_convex hω_convex hf_proper.ne_bot hω_proper.ne_bot
+  have h_infimal_closed : LowerSemicontinuous (f □ ω) := by
+    exact
+      lowerSemicontinuous_of_isConvex_realValued
+        (f □ ω) h_infimal_convex h_infimal_real
+  have h_infimal_proper : IsProperExtendedRealFunction (f □ ω) := by
+    exact infimalConvolution_isProper_of_realValued f ω h_infimal_real
+  have h_infimal_biconjugate : (f □ ω) = biconjugate_function (f □ ω) := by
+    simpa using
+      (biconjugate_function_eq_self_of_proper_closed_convex
+        (f □ ω) h_infimal_proper h_infimal_closed h_infimal_convex).symm
+  -- Replace the inner conjugate of the biconjugate using the conjugacy rule for infimal convolution.
+  calc
+    (f □ ω) = biconjugate_function (f □ ω) := h_infimal_biconjugate
+    _ =
+        conjugate_function
+          (conjugate_function f + conjugate_function ω)
+          ∘ Module.evalEquiv ℝ E := by
+            ext x
+            rw [biconjugate_function]
+            rw [conjugate_function_infimal_convolution_eq_add_of_proper
+              f ω hf_proper hω_proper]
+            simp [Function.comp]
+
+/-- For proper lower-semicontinuous convex extended-real functions with everywhere
+finite infimal convolution, the value at `x` is the conjugate of the sum of their
+Fenchel conjugates evaluated at `Module.Dual.eval ℝ E x`. -/
+theorem infimal_convolution.eq_conjugate_sum_apply
+    (f ω : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hω_proper : IsProperExtendedRealFunction ω) (hf_closed : LowerSemicontinuous f)
+    (hω_closed : LowerSemicontinuous ω) (hf_convex : is_convex_function f)
+    (hω_convex : is_convex_function ω)
+    (h_infimal_real : ∀ x, ∃ r : ℝ, (f □ ω) x = (r : EReal)) (x : E) :
+    (f □ ω) x =
+      conjugate_function
+        (conjugate_function f + conjugate_function ω)
+        (Module.Dual.eval ℝ E x) := by
+  simpa using congrArg (fun h : E → EReal ↦ h x)
+    (infimal_convolution.eq_conjugate_sum
+      f ω hf_proper hω_proper hf_closed hω_closed hf_convex hω_convex h_infimal_real)
 
 end

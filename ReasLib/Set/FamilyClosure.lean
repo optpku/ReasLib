@@ -3,9 +3,51 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Data.Set.Function
 public import Mathlib.Data.Set.Lattice
+public import Mathlib.MeasureTheory.PiSystem
+public import Mathlib.Order.CountableSupClosed
+public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SupClosed
 
 @[expose] public section
+
+section
+
+open Set
+
+universe u
+
+variable {X : Type u} {A : Set (Set X)}
+
+/-- A family closed under all binary intersections is a π-system. -/
+theorem InfClosed.isPiSystem (hA : InfClosed A) : IsPiSystem A := by
+  intro s hs t ht _
+  exact hA hs ht
+
+/-- A π-system containing the empty set is closed under all binary intersections. -/
+theorem IsPiSystem.infClosed (hA : IsPiSystem A) (hEmpty : (∅ : Set X) ∈ A) :
+    InfClosed A := by
+  intro s hs t ht
+  change s ∩ t ∈ A
+  by_cases hst : (s ∩ t).Nonempty
+  · exact hA s hs t ht hst
+  · rw [not_nonempty_iff_eq_empty] at hst
+    rwa [hst]
+
+/-- A family of sets is difference-closed if it contains the difference of any two of its members. -/
+structure IsDiffClosed (A : Set (Set X)) : Prop where
+  diff_mem : ∀ ⦃s t : Set X⦄, s ∈ A → t ∈ A → s \ t ∈ A
+
+/-- The intersection of two difference-closed families is difference-closed. -/
+def IsDiffClosed.inter {B : Set (Set X)} (hA : IsDiffClosed A) (hB : IsDiffClosed B) :
+    IsDiffClosed (A ∩ B) where
+  diff_mem := by
+    intro s t hs ht
+    change s ∈ A ∧ s ∈ B at hs
+    change t ∈ A ∧ t ∈ B at ht
+    change s \ t ∈ A ∧ s \ t ∈ B
+    exact ⟨hA.diff_mem hs.1 ht.1, hB.diff_mem hs.2 ht.2⟩
+
+end
 
 namespace ReasLib
 
@@ -69,4 +111,123 @@ theorem countableInterClosed_iff_countableUnionClosed_of_mapsTo_compl
     rw [Set.sInter_eq_compl_sUnion_compl]
     exact hA h_sUnion_compl
 
+section
+
+variable {X : Type u} {A : Set (Set X)}
+
+/-- For a family containing the empty set, the π-system condition is equivalent to closure
+under all binary intersections. -/
+theorem isPiSystem_iff_infClosed_of_empty_mem (hEmpty : (∅ : Set X) ∈ A) :
+    IsPiSystem A ↔ InfClosed A :=
+  ⟨fun hA ↦ hA.infClosed hEmpty, InfClosed.isPiSystem⟩
+
+/-- A family is closed under intersections of nonempty countable subfamilies if and only if
+it contains the intersection of every natural-number sequence of its members. -/
+theorem countableInfClosed_iff_iInter_mem :
+    CountableInfClosed A ↔ ∀ s : ℕ → Set X, (∀ n, s n ∈ A) → (⋂ n, s n) ∈ A :=
+  ⟨fun hA _ hs ↦ hA.iInf_mem hs, CountableInfClosed.of_iInf_mem⟩
+
+/-- A family is closed under unions of nonempty countable subfamilies if and only if
+it contains the union of every natural-number sequence of its members. -/
+theorem countableSupClosed_iff_iUnion_mem :
+    CountableSupClosed A ↔ ∀ s : ℕ → Set X, (∀ n, s n ∈ A) → (⋃ n, s n) ∈ A :=
+  ⟨fun hA _ hs ↦ hA.iSup_mem hs, CountableSupClosed.of_iSup_mem⟩
+
+/-- A family of sets is complement-closed if it contains the complement of each of its members. -/
+def IsComplClosed (A : Set (Set X)) : Prop :=
+  ∀ ⦃s : Set X⦄, s ∈ A → sᶜ ∈ A
+
+end
+
 end ReasLib
+
+section
+
+open Set
+
+universe u v
+
+/-- The intersection of a sequence of sets is its head minus the union of the differences
+between the head and each successor term. -/
+lemma Set.iInter_eq_head_sdiff_iUnion_tail_sdiff {Ω : Type u} (s : ℕ → Set Ω) :
+    (⋂ n, s n) = s 0 \ ⋃ n, (s 0 \ s (n + 1)) := by
+  ext x
+  constructor
+  · intro hx
+    -- Unpack the intersection so we can isolate the head set and exclude each tail difference.
+    have hx' : ∀ n, x ∈ s n := by
+      simpa only [mem_iInter] using hx
+    refine ⟨hx' 0, ?_⟩
+    intro hxUnion
+    rcases mem_iUnion.mp hxUnion with ⟨n, hn⟩
+    exact hn.2 (hx' (n + 1))
+  · intro hx
+    rcases hx with ⟨hx0, hxnot⟩
+    -- Recover every tail membership by contradiction from the excluded differences.
+    have hx' : ∀ n, x ∈ s n := by
+      intro n
+      cases n with
+      | zero => exact hx0
+      | succ k =>
+          by_contra hmem
+          apply hxnot
+          exact mem_iUnion.mpr ⟨k, ⟨hx0, hmem⟩⟩
+    simpa only [mem_iInter] using hx'
+
+/-- The disjointed family of members of a difference-closed family still consists of members
+of that family. -/
+lemma IsDiffClosed.disjointed_mem {Ω : Type u} {A : Set (Set Ω)} (hA : IsDiffClosed A)
+    {ι : Type v} [Preorder ι] [LocallyFiniteOrderBot ι] {s : ι → Set Ω}
+    (hs : ∀ i, s i ∈ A) : ∀ i, disjointed s i ∈ A := by
+  intro i
+  -- The `disjointed` construction is obtained by repeatedly subtracting earlier sets.
+  refine disjointedRec (f := s) ?_ (hs i)
+  intro t j ht
+  exact hA.diff_mem ht (hs j)
+
+/-- A family closed under set difference is closed under binary intersections. -/
+theorem IsDiffClosed.infClosed {Ω : Type u} {A : Set (Set Ω)}
+    (hA : IsDiffClosed A) : InfClosed A := by
+  intro s hs t ht
+  change s ∩ t ∈ A
+  rw [← Set.sdiff_sdiff_right_self s t]
+  exact hA.diff_mem hs (hA.diff_mem hs ht)
+
+/-- A family closed under set difference and nonempty countable unions is closed under
+nonempty countable intersections. -/
+theorem IsDiffClosed.countableInfClosed {Ω : Type u}
+    {A : Set (Set Ω)} (hA : IsDiffClosed A) (hσA : CountableSupClosed A) :
+    CountableInfClosed A := by
+  refine CountableInfClosed.of_iInf_mem ?_
+  intro s hs
+  change (⋂ n, s n) ∈ A
+  -- Rewrite the countable intersection into a difference from the head set.
+  rw [Set.iInter_eq_head_sdiff_iUnion_tail_sdiff]
+  -- The head set belongs to `A`, and so does the countable union of all tail differences.
+  refine hA.diff_mem (hs 0) ?_
+  refine hσA.iSup_mem (A := fun n : ℕ ↦ s 0 \ s (n + 1)) ?_
+  intro n
+  exact hA.diff_mem (hs 0) (hs (n + 1))
+
+namespace ReasLib
+
+/-- `t` is a disjoint-union decomposition in `A` of the union of the family `s`. -/
+structure IsDisjointUnionDecomposition {ι : Type v} {Ω : Type u}
+    (A : Set (Set Ω)) (s t : ι → Set Ω) : Prop where
+  mem : ∀ i, t i ∈ A
+  pairwiseDisjoint : Pairwise fun i j ↦ Disjoint (t i) (t j)
+  iUnion_eq : (⋃ i, t i) = ⋃ i, s i
+
+/-- The canonical `disjointed` family gives a disjoint decomposition of the union of `s`
+within the difference-closed family `A`. -/
+def IsDisjointUnionDecomposition.ofDisjointed {Ω : Type u} {A : Set (Set Ω)}
+    {ι : Type v} [LinearOrder ι] [LocallyFiniteOrderBot ι] (hA : IsDiffClosed A)
+    {s : ι → Set Ω} (hs : ∀ i, s i ∈ A) :
+    IsDisjointUnionDecomposition A s (disjointed s) where
+  mem := hA.disjointed_mem hs
+  pairwiseDisjoint := by simpa [Function.onFun] using disjoint_disjointed s
+  iUnion_eq := iUnion_disjointed (f := s)
+
+end ReasLib
+
+end

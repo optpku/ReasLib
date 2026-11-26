@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.Martingale.Convergence
 public import ReasLib.Probability.Process.Filtration
 import ReasLib.Probability.Martingale.Basic
+import ReasLib.MeasureTheory.Integral.Scheffe
 
 open Filter ProbabilityTheory
 open scoped ProbabilityTheory Topology
@@ -36,6 +37,83 @@ public theorem Filtration.stronglyMeasurable_neg_limitProcess :
   exact h_limit.neg
 
 variable [IsFiniteMeasure μ]
+
+/-- For a pointwise nonnegative real-valued discrete-time martingale on a finite measure space,
+the expectation of its canonical almost-sure limit equals the initial expectation if and only if
+the martingale is uniformly integrable in `L¹`.
+
+Constant martingale expectations give a uniform `L¹` bound and hence almost-sure convergence.
+When the limit preserves expectation, Scheffé's theorem gives `L¹` convergence and thus uniform
+integrability. Conversely, integrating the conditional-expectation identity at time zero
+recovers the initial expectation. -/
+public theorem nonnegative_martingale_limitProcess_expectation_eq_iff_uniformIntegrable
+    {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {ℱ : Filtration ℕ ‹MeasurableSpace Ω›} {X : ℕ → Ω → ℝ}
+    (hX : Martingale X ℱ μ) (hX_nonneg : 0 ≤ X) :
+    μ[ℱ.limitProcess X μ] = μ[X 0] ↔ UniformIntegrable X 1 μ := by
+  let Xlim : Ω → ℝ := ℱ.limitProcess X μ
+  constructor
+  · intro h_limit_expectation
+    have h_expectation_eq : ∀ n, μ[X n] = μ[X 0] := by
+      intro n
+      exact (martingale_expectation_eq hX (Nat.zero_le n)).symm
+    let R : NNReal := Real.toNNReal (μ[X 0])
+    have h_bound : ∀ n, eLpNorm (X n) 1 μ ≤ (R : ENNReal) := by
+      intro n
+      calc
+        eLpNorm (X n) 1 μ = ENNReal.ofReal (∫ ω, ‖X n ω‖ ∂μ) := by
+          rw [eLpNorm_one_eq_lintegral_enorm]
+          exact (ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)).symm
+        _ = ENNReal.ofReal (μ[X n]) := by
+          refine congrArg ENNReal.ofReal ?_
+          refine integral_congr_ae ?_
+          filter_upwards [Filter.Eventually.of_forall fun ω ↦ hX_nonneg n ω] with ω hω
+          rw [Real.norm_eq_abs, abs_of_nonneg hω]
+        _ = ENNReal.ofReal (μ[X 0]) := by rw [h_expectation_eq n]
+        _ ≤ (R : ENNReal) := le_rfl
+    have h_tendsto_ae :
+        ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X n ω) atTop (𝓝 (Xlim ω)) :=
+      hX.submartingale.ae_tendsto_limitProcess h_bound
+    have h_nonneg_ae : ∀ n, 0 ≤ᵐ[μ] X n := fun n ↦ .of_forall (hX_nonneg n)
+    have h_expectation_const : Tendsto (fun n ↦ μ[X n]) atTop (𝓝 (μ[X 0])) := by
+      have h_eq :
+          (fun n ↦ μ[X n]) = fun _ : ℕ ↦ μ[X 0] := by
+        funext n
+        rw [h_expectation_eq n]
+      simp [h_eq]
+    obtain ⟨h_limit_integrable, h_tendsto_integral_norm⟩ :=
+      scheffe_of_nonnegative_ae_tendsto
+        (fun n ↦ hX.integrable n) h_nonneg_ae h_tendsto_ae h_expectation_const
+    have h_tendsto_integral_norm_zero :
+        Tendsto (fun n ↦ ∫ ω, ‖X n ω - Xlim ω‖ ∂μ) atTop (𝓝 0) := by
+      simpa [Xlim, h_limit_expectation] using h_tendsto_integral_norm
+    have h_tendsto_eLpNorm :
+        Tendsto (fun n ↦ eLpNorm (X n - Xlim) 1 μ) atTop (𝓝 0) := by
+      have h_ofReal :
+          Tendsto
+            (fun n ↦ ENNReal.ofReal (∫ ω, ‖X n ω - Xlim ω‖ ∂μ))
+            atTop (𝓝 (ENNReal.ofReal 0)) :=
+        (ENNReal.continuous_ofReal.tendsto 0).comp h_tendsto_integral_norm_zero
+      have h_eq :
+          (fun n ↦ eLpNorm (X n - Xlim) 1 μ) =
+            fun n ↦ ENNReal.ofReal (∫ ω, ‖X n ω - Xlim ω‖ ∂μ) := by
+        funext n
+        rw [eLpNorm_one_eq_lintegral_enorm]
+        exact (ofReal_integral_norm_eq_lintegral_enorm
+          ((hX.integrable n).sub h_limit_integrable)).symm
+      simpa [h_eq] using h_ofReal
+    refine ⟨fun n ↦ (hX.integrable n).aestronglyMeasurable, ?_, ⟨R, h_bound⟩⟩
+    exact unifIntegrable_of_tendsto_Lp le_rfl (by simp)
+      (fun n ↦ memLp_one_iff_integrable.mpr (hX.integrable n))
+      (memLp_one_iff_integrable.mpr h_limit_integrable) h_tendsto_eLpNorm
+  · intro hUI
+    calc
+      μ[Xlim] = ∫ ω, (μ[Xlim | ℱ 0]) ω ∂μ := by
+        symm
+        simpa using integral_condExp (ℱ.le 0)
+      _ = μ[X 0] := by
+        refine integral_congr_ae ?_
+        exact (hX.ae_eq_condExp_limitProcess hUI 0).symm
 
 /-- On a finite measure space, a pointwise nonnegative supermartingale has an integrable
 signed limit `ω ↦ -(ℱ.limitProcess (-X) μ ω)` and converges to it almost everywhere. -/

@@ -60,4 +60,18 @@ public theorem isTransitive_iff_of_mulEquiv
     apply eX.injective
     simpa using (hcompat (eH.symm k) (eX.symm y)).symm
 
+/-- A pretransitive group action is free if and only if the stabilizer of a chosen point
+is trivial. -/
+public theorem isCancelSMul_iff_stabilizer_eq_bot_of_isPretransitive
+    [IsPretransitive G S] (s : S) : IsCancelSMul G S ↔ stabilizer G s = ⊥ := by
+  constructor
+  · intro hfree
+    exact (_root_.isCancelSMul_iff_stabilizer_eq_bot.mp hfree) s
+  · intro hs
+    apply _root_.isCancelSMul_iff_stabilizer_eq_bot.mpr
+    intro t
+    -- Pretransitivity makes every stabilizer a conjugate of the chosen one.
+    obtain ⟨g, rfl⟩ := (isPretransitive_iff_base s).mp ‹IsPretransitive G S› t
+    rw [stabilizer_smul_eq_stabilizer_map_conj, hs, Subgroup.map_bot]
+
 end MulAction

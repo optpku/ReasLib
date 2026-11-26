@@ -205,6 +205,30 @@ theorem mem_real_mixed_polyhedron_iff
     A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b
   rw [mixedConstraintMatrix_mulVec_append]
 
+/-- The mixed-integer set represented by the explicit real system `A *ᵥ x + G *ᵥ y ≤ b`, with the
+first block constrained to lie in `mixed_integer_lattice n p`. -/
+@[expose]
+def realMixedIntegerLinearSet
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ) :
+    Set (MixedRealPoint n p) :=
+  real_mixed_polyhedron A G b ∩ mixed_integer_lattice n p
+
+/-- Membership in `realMixedIntegerLinearSet A G b` is exactly the defining mixed system together
+with integrality of the first block. -/
+theorem mem_realMixedIntegerLinearSet_iff
+    {m n p : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (G : Matrix (Fin m) (Fin p) ℝ)
+    (b : Fin m → ℝ)
+    (xy : MixedRealPoint n p) :
+    xy ∈ realMixedIntegerLinearSet A G b ↔
+      A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b ∧ xy ∈ mixed_integer_lattice n p := by
+  -- Normalize membership in the defining intersection to the two intended constraints.
+  rw [realMixedIntegerLinearSet, Set.mem_inter_iff, mem_real_mixed_polyhedron_iff]
+
 /-- A subset of the mixed space is a mixed polyhedron when its flattening along `Fin.appendEquiv`
 is a polyhedron given by finitely many linear inequalities. -/
 @[expose] def is_mixed_polyhedron

@@ -64,6 +64,53 @@ theorem mem_mixed_integer_lattice_iff
     xy ∈ (ℤ^n×ℝ^p) ↔ xy.1 ∈ ℤ^n := by
   rw [mem_mixed_integer_lattice_exists_iff, mem_integerVectors_iff]
 
+section
+
+variable {n : ℕ}
+
+/-- A coefficient vector for the mixed-integer index set `I` is integral on the coordinates in
+`I` and vanishes on the continuous-variable coordinates. -/
+@[expose] def IsMixedIntegerCoefficient
+    (I : Finset (Fin n))
+    (α : Fin n → ℝ) : Prop :=
+  (∀ j : Fin n, j ∈ I → ∃ z : ℤ, α j = (z : ℝ)) ∧
+    ∀ j : Fin n, j ∉ I → α j = 0
+
+/-- `IsMixedIntegerCoefficient I α` unfolds to integrality on `I` and vanishing outside `I`. -/
+theorem isMixedIntegerCoefficient_iff
+    (I : Finset (Fin n))
+    (α : Fin n → ℝ) :
+    IsMixedIntegerCoefficient I α ↔
+      (∀ j : Fin n, j ∈ I → ∃ z : ℤ, α j = (z : ℝ)) ∧
+        ∀ j : Fin n, j ∉ I → α j = 0 :=
+  Iff.rfl
+
+namespace IsMixedIntegerCoefficient
+
+/-- A mixed-integer coefficient vector is integral on the coordinates indexed by `I`. -/
+theorem exists_int
+    {I : Finset (Fin n)}
+    {α : Fin n → ℝ}
+    (hα : IsMixedIntegerCoefficient I α)
+    {j : Fin n}
+    (hj : j ∈ I) :
+    ∃ z : ℤ, α j = (z : ℝ) :=
+  hα.1 j hj
+
+/-- A mixed-integer coefficient vector vanishes on the coordinates outside `I`. -/
+theorem eq_zero_of_not_mem
+    {I : Finset (Fin n)}
+    {α : Fin n → ℝ}
+    (hα : IsMixedIntegerCoefficient I α)
+    {j : Fin n}
+    (hj : j ∉ I) :
+    α j = 0 :=
+  hα.2 j hj
+
+end IsMixedIntegerCoefficient
+
+end
+
 end
 
 public section

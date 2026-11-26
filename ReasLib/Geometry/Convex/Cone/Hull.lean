@@ -65,4 +65,17 @@ theorem linearCombination_image_nonneg_eq_hull_finset_image (s : Finset ι) (x :
   rw [mem_hull_finset_image_iff_exists_nonneg_subtype_sum]
   simp only [Set.mem_image, Set.mem_setOf_eq, Fintype.linearCombination_apply]
 
+/-- A point belongs to the pointed cone hull of a finite family exactly when it is a
+sum of the generators with nonnegative real coefficients. -/
+theorem mem_hull_range_iff_exists_nonneg_sum [Fintype ι] {rays : ι → E} {y : E} :
+    y ∈ (PointedCone.hull ℝ (Set.range rays) : Set E) ↔
+      ∃ a : ι → ℝ, (∀ i, 0 ≤ a i) ∧ y = ∑ i, a i • rays i := by
+  change y ∈ Submodule.span NNReal (Set.range rays) ↔ _
+  rw [Submodule.mem_span_range_iff_exists_fun]
+  constructor
+  · rintro ⟨a, ha⟩
+    exact ⟨fun i ↦ (a i : ℝ), fun i ↦ (a i).property, ha.symm⟩
+  · rintro ⟨a, hnonneg, ha⟩
+    exact ⟨fun i ↦ ⟨a i, hnonneg i⟩, ha.symm⟩
+
 end PointedCone

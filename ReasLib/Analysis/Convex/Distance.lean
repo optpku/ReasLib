@@ -25,10 +25,11 @@ theorem infimal_convolution_extendedIndicator_norm_eq_infDist
     (δ_ C □ fun z : E ↦ (‖z‖ : EReal)) x =
       (Metric.infDist x C : EReal) := by
   let F : EReal := (δ_ C □ fun z : E ↦ (‖z‖ : EReal)) x
+  have hF_apply : F = ⨅ y : E, (δ_ C) y + (‖x - y‖ : EReal) :=
+    infimal_convolution_apply (δ_ C) (fun z : E ↦ (‖z‖ : EReal)) x
   have hF_nonneg : 0 ≤ F := by
     -- Every summand in the defining infimum is nonnegative, so the infimum is nonnegative.
-    dsimp [F]
-    rw [infimal_convolution_apply]
+    rw [hF_apply]
     refine le_iInf ?_
     intro y
     by_cases hy : y ∈ C
@@ -38,8 +39,7 @@ theorem infimal_convolution_extendedIndicator_norm_eq_infDist
     -- A witness from the nonempty set gives a finite upper bound on the infimum.
     rcases hCne with ⟨y, hy⟩
     have hFy : F ≤ (dist x y : EReal) := by
-      dsimp [F]
-      rw [infimal_convolution_apply]
+      rw [hF_apply]
       exact iInf_le_of_le y (by simp [hy, dist_eq_norm])
     intro hF_top
     simp [hF_top] at hFy
@@ -52,15 +52,13 @@ theorem infimal_convolution_extendedIndicator_norm_eq_infDist
     · intro r hr
       rcases hr with ⟨y, hy, rfl⟩
       have hFy : F ≤ (dist x y : EReal) := by
-        dsimp [F]
-        rw [infimal_convolution_apply]
+        rw [hF_apply]
         exact iInf_le_of_le y (by simp [hy, dist_eq_norm])
       exact EReal.toReal_le_toReal hFy hF_bot (by simp)
     · intro z hz
       have hz' : (z : EReal) ≤ F := by
         -- Any lower bound on the distance image is also a lower bound on every summand.
-        dsimp [F]
-        rw [infimal_convolution_apply]
+        rw [hF_apply]
         refine le_iInf ?_
         intro y
         by_cases hy : y ∈ C
@@ -109,7 +107,7 @@ lemma effectiveDomain_infimalConvolutionExtendedIndicatorNorm_eq_univ
   rw [infimal_convolution_extendedIndicator_norm_eq_infDist C hCne x]
   simp
 
-/-- For a convex set `C` in a real normed space, the distance function to `C` is convex on
+/-- For a convex set `C` in a real seminormed space, the distance function to `C` is convex on
 the whole space, including the empty-set case. -/
 theorem convexOn_infDist (C : Set E) (hC : Convex ℝ C) :
     ConvexOn ℝ Set.univ (fun x : E ↦ Metric.infDist x C) := by
@@ -120,18 +118,20 @@ theorem convexOn_infDist (C : Set E) (hC : Convex ℝ C) :
       dsimp [g]
       exact infimal_convolution_is_convex (δ_ C) (fun z : E ↦ ‖z‖)
         (extendedIndicator_isConvexFunction_of_convex C hC) convexOn_univ_norm
+    have hg_apply (x : E) : g x = (Metric.infDist x C : EReal) :=
+      infimal_convolution_extendedIndicator_norm_eq_infDist C hCne x
+    have hg_domain : effective_domain g = Set.univ :=
+      effectiveDomain_infimalConvolutionExtendedIndicatorNorm_eq_univ C hCne
     have hg_toReal :
         ConvexOn ℝ (effective_domain g) (fun x : E ↦ (g x).toReal) := by
       -- The nonempty-set identity turns every value of `g` into the finite distance cast.
       refine convexOn_toReal_of_is_convex_function hg_convex ?_
-      intro x hx
-      dsimp [g]
-      rw [infimal_convolution_extendedIndicator_norm_eq_infDist C hCne x]
+      intro x _
+      rw [hg_apply x]
       simp
     -- Rewrite the effective domain to `univ` and the finite-valued restriction to `Metric.infDist`.
-    dsimp [g] at hg_toReal ⊢
-    simpa [effectiveDomain_infimalConvolutionExtendedIndicatorNorm_eq_univ C hCne,
-      infimal_convolution_extendedIndicator_norm_eq_infDist C hCne] using hg_toReal
+    rw [hg_domain] at hg_toReal
+    simpa only [hg_apply, EReal.toReal_coe] using hg_toReal
   · have hEmpty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hCne
     -- The distance to the empty set is identically zero, hence convex.
     simpa [hEmpty, Metric.infDist_empty] using

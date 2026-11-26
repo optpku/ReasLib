@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
 @[expose] public section
@@ -39,6 +40,18 @@ theorem HasOneSidedDirectionalDerivAt.oneSidedDirectionalDeriv_eq
   exact hF.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))
 
 end
+
+/-- If a real-valued function `f` is differentiable at `xBar`, its right directional
+derivative along `s` equals its Fréchet derivative at `xBar` applied to `s`.
+The line derivative gives the derivative at zero of `α ↦ f (xBar + α • s)`, which restricts
+to the nonnegative half-line. -/
+theorem DifferentiableAt.hasOneSidedDirectionalDerivAt
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} {xBar s : E} (hf : DifferentiableAt ℝ f xBar) :
+    HasOneSidedDirectionalDerivAt f (fderiv ℝ f xBar s) xBar s := by
+  have hslice : HasDerivAt (fun α : ℝ ↦ f (xBar + α • s)) (fderiv ℝ f xBar s) 0 := by
+    simpa only [HasLineDerivAt] using hf.hasFDerivAt.hasLineDerivAt s
+  exact hslice.hasDerivWithinAt (s := Set.Ici 0)
 
 open Filter
 

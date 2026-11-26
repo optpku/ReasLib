@@ -10,6 +10,8 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAs
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrixEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMoments
+import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
@@ -39,3 +41,29 @@ public theorem lowerEntry_eq_candidate (i j : Fin 3 × Fin 2) :
       interpolationPosition, currentPairMatrix_apply] <;> norm_num
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+/-- At the lower endpoint of the memory-six certificate, the symmetrized literal storage
+entry minus the interpolation correction from the literal moments and the `ζ`-weighted
+current-pair entry equals the corresponding entry of the lower LDL candidate. -/
+public theorem lowerEntry_eq_candidate (i j : Fin 7 × Fin 2) :
+    (literalP i j + literalP j i) / 2 -
+      (∑ b : Block, ∑ d : Option (Fin 6),
+        -(interpolationNormal (endpointGamma caseTwo .lower) b d (unitVector i) *
+            literalMoment b d j +
+          interpolationNormal (endpointGamma caseTwo .lower) b d (unitVector j) *
+            literalMoment b d i) / 2) -
+      caseTwo.zeta * currentPairMatrix 6 i j =
+        ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Lower.candidateK i j := by
+  rcases i with ⟨i, a⟩
+  rcases j with ⟨j, d⟩
+  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
+    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
+      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge

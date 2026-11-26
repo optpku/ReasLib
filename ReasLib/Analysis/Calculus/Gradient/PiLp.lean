@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import ReasLib.Analysis.Normed.Lp.CoordinateSlice
+import Mathlib.Analysis.Calculus.FDeriv.Add
 
 @[expose] public section
 
@@ -58,3 +60,99 @@ lemma toDual_comp_block_single_eq_block_toDual
   · intro j _ hji
     simp [Pi.single_eq_of_ne hji]
   · simp
+
+namespace PiLp
+
+/-- The continuous linear inclusion of one block into the finite ℓ² product sends every other
+coordinate to zero. -/
+private def blockSingle {I : Type v} [DecidableEq I] {G : I → Type u}
+    [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace ℝ (G i)]
+    (i : I) : G i →L[ℝ] PiLp 2 G :=
+  (PiLp.continuousLinearEquiv 2 ℝ G).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.single ℝ G i)
+
+/-- The continuous linear inclusion sends a vector to its `PiLp.single` tuple. -/
+private lemma blockSingle_apply {I : Type v} [DecidableEq I] {G : I → Type u}
+    [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace ℝ (G i)]
+    (i : I) (direction : G i) :
+    blockSingle i direction = PiLp.single 2 i direction := by
+  change WithLp.toLp 2 (Pi.single i direction) = _
+  exact PiLp.toLp_single 2 i direction
+
+section
+
+variable {q : ℕ} {F : Fin (q + 1) → Type u}
+variable [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
+
+/-- Insertion into fixed blocks translates the single-block inclusion by the tuple with zero in
+the active block. -/
+private lemma insertNth_eq_add_blockSingle (i : Fin (q + 1))
+    (frozen : (j : Fin q) → F (i.succAbove j)) (value : F i) :
+    WithLp.toLp 2 (i.insertNth value frozen) =
+      WithLp.toLp 2 (i.insertNth 0 frozen) + blockSingle i value := by
+  rw [blockSingle_apply]
+  refine PiLp.ext (i.succAboveCases ?_ ?_)
+  · simp only [PiLp.add_apply, Fin.insertNth_apply_same,
+      PiLp.single_eq_same, zero_add]
+  · intro j
+    simp only [PiLp.add_apply, Fin.insertNth_apply_succAbove,
+      PiLp.single_eq_of_ne 2 (Fin.succAbove_ne i j), add_zero]
+
+/-- The derivative of a frozen block slice through a point is the joint derivative at that point
+restricted to directions in the active block. -/
+private lemma hasFDerivAt_blockSlice {coupling : PiLp 2 F → ℝ} {point : PiLp 2 F}
+    {derivative : PiLp 2 F →L[ℝ] ℝ} (i : Fin (q + 1))
+    (hDeriv : HasFDerivAt coupling derivative point) :
+    HasFDerivAt (PALM.blockSlice coupling i (i.removeNth point.ofLp))
+      (derivative.comp (blockSingle i)) (point i) := by
+  let frozen := i.removeNth point.ofLp
+  let insert : F i → PiLp 2 F := fun value ↦ WithLp.toLp 2 (i.insertNth value frozen)
+  let inclusion := blockSingle (G := F) i
+  -- The affine insertion has the same derivative as its linear part.
+  have hAffine : insert = fun value ↦ insert 0 + inclusion value := by
+    funext value
+    exact insertNth_eq_add_blockSingle i frozen value
+  have hInsert : HasFDerivAt insert inclusion (point i) := by
+    rw [hAffine]
+    exact inclusion.hasFDerivAt.const_add _
+  -- Reinserting the original active coordinate gives the base point for the chain rule.
+  have hPoint : insert (point i) = point :=
+    (congrArg (WithLp.toLp 2) (Fin.insertNth_self_removeNth i point.ofLp)).trans
+      (WithLp.toLp_ofLp 2 point)
+  have hAtInsert : HasFDerivAt coupling derivative (insert (point i)) := hPoint.symm ▸ hDeriv
+  have hSlice : coupling ∘ insert = PALM.blockSlice coupling i frozen :=
+    funext fun value ↦ (PALM.blockSlice_apply coupling i frozen value).symm
+  simpa only [hSlice] using hAtInsert.comp (point i) hInsert
+
+end
+
+/-- Pairing with a direction supported in one block reads off the inner product in that block. -/
+private lemma inner_blockSingle_right [DecidableEq ι]
+    (point : PiLp 2 E) (i : ι) (direction : E i) :
+    inner ℝ point (blockSingle i direction) = inner ℝ (point i) direction := by
+  have hDual := congrArg (fun map : E i →L[ℝ] ℝ ↦ map direction)
+    (toDual_comp_block_single_eq_block_toDual i point)
+  simpa only [ContinuousLinearMap.comp_apply, InnerProductSpace.toDualMap_apply_apply,
+    blockSingle] using hDual
+
+/-- At a point of differentiability of a real-valued function on a finite ℓ² product of complete
+real inner product spaces, the `i`th component of the joint gradient equals the gradient of the
+slice with all other blocks fixed, evaluated at the original `i`th coordinate. -/
+theorem gradient_apply_blockSlice {q : ℕ} {F : Fin (q + 1) → Type u}
+    [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
+    [∀ i, CompleteSpace (F i)] (coupling : PiLp 2 F → ℝ) (point : PiLp 2 F)
+    (i : Fin (q + 1)) (hDiff : DifferentiableAt ℝ coupling point) :
+    gradient coupling point i =
+      gradient (PALM.blockSlice coupling i (i.removeNth point.ofLp)) (point i) := by
+  -- Both gradients pair with each block direction as the same restricted derivative.
+  have hSlice := hasFDerivAt_blockSlice i hDiff.hasFDerivAt
+  refine ext_inner_right ℝ ?_
+  intro direction
+  calc
+    _ = inner ℝ (gradient coupling point) (blockSingle i direction) :=
+      (inner_blockSingle_right (gradient coupling point) i direction).symm
+    _ = fderiv ℝ coupling point (blockSingle i direction) := inner_gradient_left
+    _ = _ := by
+      rw [inner_gradient_left, hSlice.fderiv, ContinuousLinearMap.comp_apply]
+
+end PiLp

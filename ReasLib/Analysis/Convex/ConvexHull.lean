@@ -1,5 +1,6 @@
 module
 public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
 public section
@@ -39,3 +40,17 @@ theorem sSup_image_convexHull_eq_sSup_image_vertices
   exact le_antisymm hupper hlower
 
 end ConvexOn
+
+/-- For a quasiconvex function with values in a complete lattice, the supremum on the convex
+hull of any subset of its domain equals the supremum on that subset. -/
+theorem QuasiconvexOn.sSup_image_convexHull
+    {𝕜 : Type u} [Semiring 𝕜] [PartialOrder 𝕜]
+    {E : Type v} [AddCommMonoid E] [Module 𝕜 E]
+    {β : Type w} [CompleteLattice β] {s C : Set E} {f : E → β}
+    (hf : QuasiconvexOn 𝕜 s f) (hC : C ⊆ s) :
+    sSup (f '' convexHull 𝕜 C) = sSup (f '' C) := by
+  have hsubset : C ⊆ {x ∈ s | f x ≤ sSup (f '' C)} :=
+    fun x hx ↦ ⟨hC hx, le_sSup (Set.mem_image_of_mem f hx)⟩
+  refine le_antisymm (sSup_le ?_) (sSup_le_sSup (Set.image_mono (subset_convexHull 𝕜 C)))
+  rintro _ ⟨x, hx, rfl⟩
+  exact (convexHull_min hsubset (hf _) hx).2

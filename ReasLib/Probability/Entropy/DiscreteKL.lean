@@ -6,6 +6,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 public section
@@ -316,5 +317,189 @@ theorem klDiv_toReal_eq_sum_logRatio_of_absolutelyContinuous
             (Real.log ((ν : Measure S) {a}).toReal - Real.log ((μ : Measure S) {a}).toReal) := by
           rw [hμmass, hνmass]
           ring
+
+/-- On a finite alphabet, absolute continuity lets one rewrite the
+real-valued KL divergence as the finite sum of the singleton gap terms
+`μ {a} * klFun (ν {a} / μ {a})`. -/
+theorem klDiv_toReal_eq_sum_klFun_of_absolutelyContinuous {α : Type v}
+    [MeasurableSpace α] [MeasurableSingletonClass α] [Fintype α]
+    (μ ν : ProbabilityMeasure α) (h_ac : (ν : Measure α) ≪ (μ : Measure α)) :
+    (InformationTheory.klDiv (ν : Measure α) (μ : Measure α)).toReal =
+      ∑ a : α,
+        ((μ : Measure α) {a}).toReal *
+          InformationTheory.klFun
+            ((((ν : Measure α) {a}) / ((μ : Measure α) {a})).toReal) := by
+  rw [klDiv_eq_sum_klFun_of_absolutelyContinuous μ ν h_ac,
+    ENNReal.toReal_sum (fun _ _ ↦ ENNReal.ofReal_ne_top)]
+  refine Finset.sum_congr rfl fun a _ ↦ ?_
+  exact ENNReal.toReal_ofReal
+    (mul_nonneg ENNReal.toReal_nonneg (klFun_nonneg ENNReal.toReal_nonneg))
+
+/-- The finite-alphabet KL divergence is convex under convex
+combinations of absolutely continuous probability-measure witnesses. -/
+theorem klDiv_toReal_le_convexCombination {α : Type v}
+    [MeasurableSpace α] [MeasurableSingletonClass α] [Finite α]
+    (μ ν₁ ν₂ : ProbabilityMeasure α)
+    (hν₁ : (ν₁ : Measure α) ≪ (μ : Measure α))
+    (hν₂ : (ν₂ : Measure α) ≪ (μ : Measure α))
+    (p : Set.Icc (0 : ℝ) 1) :
+    let νp : ProbabilityMeasure α :=
+      ⟨unitInterval.toNNReal p • (ν₁ : Measure α) +
+          unitInterval.toNNReal (unitInterval.symm p) • (ν₂ : Measure α), inferInstance⟩
+    (InformationTheory.klDiv (νp : Measure α) (μ : Measure α)).toReal ≤
+      (p : ℝ) * (InformationTheory.klDiv (ν₁ : Measure α) (μ : Measure α)).toReal +
+        (unitInterval.symm p : ℝ) *
+          (InformationTheory.klDiv (ν₂ : Measure α) (μ : Measure α)).toReal := by
+  classical
+  -- Local instance justification (proof-local temporary data): The singleton KL formula needs an enumeration of the finite alphabet.
+  letI : Fintype α := Fintype.ofFinite α
+  let νp : ProbabilityMeasure α :=
+    ⟨unitInterval.toNNReal p • (ν₁ : Measure α) +
+        unitInterval.toNNReal (unitInterval.symm p) • (ν₂ : Measure α), inferInstance⟩
+  let a : ℝ := p
+  let b : ℝ := unitInterval.symm p
+  have ha : 0 ≤ a := p.2.1
+  have hb : 0 ≤ b := by
+    simpa [b, unitInterval.coe_symm_eq] using (unitInterval.symm p).2.1
+  have hab : a + b = 1 := by
+    simp [a, b, unitInterval.coe_symm_eq]
+  have hνp : (νp : Measure α) ≪ (μ : Measure α) :=
+    (hν₁.smul_left (unitInterval.toNNReal p)).add_left
+      (hν₂.smul_left (unitInterval.toNNReal (unitInterval.symm p)))
+  have hνpFormula :=
+    InformationTheory.klDiv_toReal_eq_sum_klFun_of_absolutelyContinuous (μ := μ) (ν := νp) hνp
+  have hν₁Formula :=
+    InformationTheory.klDiv_toReal_eq_sum_klFun_of_absolutelyContinuous (μ := μ) (ν := ν₁) hν₁
+  have hν₂Formula :=
+    InformationTheory.klDiv_toReal_eq_sum_klFun_of_absolutelyContinuous (μ := μ) (ν := ν₂) hν₂
+  have hPointwise :
+      ∀ x : α,
+        ((μ : Measure α) {x}).toReal *
+            InformationTheory.klFun ((((νp : Measure α) {x}) / ((μ : Measure α) {x})).toReal) ≤
+          ((μ : Measure α) {x}).toReal *
+            (a * InformationTheory.klFun
+                  ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+              b * InformationTheory.klFun
+                  ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal)) := by
+    intro x
+    by_cases hμx : (μ : Measure α) {x} = 0
+    · have hν₁x : (ν₁ : Measure α) {x} = 0 := hν₁ hμx
+      have hν₂x : (ν₂ : Measure α) {x} = 0 := hν₂ hμx
+      have hνpx : (νp : Measure α) {x} = 0 := by
+        change
+          (unitInterval.toNNReal p • (ν₁ : Measure α) +
+              unitInterval.toNNReal (unitInterval.symm p) • (ν₂ : Measure α)) ({x} : Set α) = 0
+        simp [Measure.add_apply, Measure.smul_apply, hν₁x, hν₂x]
+      -- on a `μ`-null singleton, every absolutely continuous witness has zero
+      -- mass, so the weighted KL summand vanishes.
+      simp [hμx, hν₁x, hν₂x, hνpx]
+    · have hνp_apply :
+          (νp : Measure α) {x} =
+            unitInterval.toNNReal p * (ν₁ : Measure α) {x} +
+              unitInterval.toNNReal (unitInterval.symm p) * (ν₂ : Measure α) {x} := by
+        simp [νp, Measure.add_apply, Measure.smul_apply]
+      have hratio :
+          ((((νp : Measure α) {x}) / ((μ : Measure α) {x})).toReal) =
+            a * ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+              b * ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) := by
+        have hμxReal :
+            ((μ : Measure α) {x}).toReal ≠ 0 := by
+          exact ENNReal.toReal_ne_zero.2 ⟨hμx, measure_ne_top _ _⟩
+        rw [hνp_apply, ENNReal.toReal_div]
+        rw [ENNReal.toReal_add
+          (ENNReal.mul_ne_top ENNReal.coe_ne_top (measure_ne_top _ _))
+          (ENNReal.mul_ne_top ENNReal.coe_ne_top (measure_ne_top _ _))]
+        rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_div, ENNReal.toReal_div]
+        simp [a, b, unitInterval.coe_symm_eq]
+        field_simp [hμxReal]
+      have hRatio₁Nonneg :
+          0 ≤ ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) :=
+        ENNReal.toReal_nonneg
+      have hRatio₂Nonneg :
+          0 ≤ ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) :=
+        ENNReal.toReal_nonneg
+      have hKl :
+          InformationTheory.klFun ((((νp : Measure α) {x}) / ((μ : Measure α) {x})).toReal) ≤
+            a * InformationTheory.klFun
+                  ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+              b * InformationTheory.klFun
+                  ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) := by
+        -- after rewriting the mixed density ratio as the convex combination of the
+        -- endpoint density ratios, convexity of `klFun` gives the one-point KL bound.
+        rw [hratio]
+        exact InformationTheory.convexOn_klFun.2
+          (by simpa using hRatio₁Nonneg)
+          (by simpa using hRatio₂Nonneg)
+          ha hb hab
+      exact mul_le_mul_of_nonneg_left hKl ENNReal.toReal_nonneg
+  -- sum the pointwise convexity bound over the finite alphabet and factor the two
+  -- weight coefficients back out of the finite sums.
+  calc
+    (InformationTheory.klDiv (νp : Measure α) (μ : Measure α)).toReal
+        = ∑ x : α,
+            ((μ : Measure α) {x}).toReal *
+              InformationTheory.klFun
+                ((((νp : Measure α) {x}) / ((μ : Measure α) {x})).toReal) := by
+            simpa using hνpFormula
+    _ ≤ ∑ x : α,
+          ((μ : Measure α) {x}).toReal *
+            (a * InformationTheory.klFun
+                  ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+              b * InformationTheory.klFun
+                  ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal)) := by
+          exact Finset.sum_le_sum (fun x _ ↦ hPointwise x)
+    _ = a * ∑ x : α,
+          ((μ : Measure α) {x}).toReal *
+            InformationTheory.klFun
+              ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+        b * ∑ x : α,
+          ((μ : Measure α) {x}).toReal *
+            InformationTheory.klFun
+              ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) := by
+          calc
+            ∑ x : α,
+                ((μ : Measure α) {x}).toReal *
+                  (a * InformationTheory.klFun
+                        ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+                    b * InformationTheory.klFun
+                        ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal))
+                = ∑ x : α,
+                    (a *
+                        (((μ : Measure α) {x}).toReal *
+                          InformationTheory.klFun
+                            ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal)) +
+                      b *
+                        (((μ : Measure α) {x}).toReal *
+                          InformationTheory.klFun
+                            ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal))) := by
+                    refine Finset.sum_congr rfl fun x _ ↦ ?_
+                    ring
+            _ = ∑ x : α,
+                  a *
+                    (((μ : Measure α) {x}).toReal *
+                      InformationTheory.klFun
+                        ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal)) +
+                ∑ x : α,
+                  b *
+                    (((μ : Measure α) {x}).toReal *
+                      InformationTheory.klFun
+                        ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal)) := by
+                  rw [Finset.sum_add_distrib]
+            _ = a * ∑ x : α,
+                  ((μ : Measure α) {x}).toReal *
+                    InformationTheory.klFun
+                      ((((ν₁ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) +
+                b * ∑ x : α,
+                  ((μ : Measure α) {x}).toReal *
+                    InformationTheory.klFun
+                      ((((ν₂ : Measure α) {x}) / ((μ : Measure α) {x})).toReal) := by
+                  rw [Finset.mul_sum, Finset.mul_sum]
+    _ = a * (InformationTheory.klDiv (ν₁ : Measure α) (μ : Measure α)).toReal +
+        b * (InformationTheory.klDiv (ν₂ : Measure α) (μ : Measure α)).toReal := by
+          rw [hν₁Formula, hν₂Formula]
+    _ = (p : ℝ) * (InformationTheory.klDiv (ν₁ : Measure α) (μ : Measure α)).toReal +
+        (unitInterval.symm p : ℝ) *
+          (InformationTheory.klDiv (ν₂ : Measure α) (μ : Measure α)).toReal := by
+          rfl
 
 end InformationTheory

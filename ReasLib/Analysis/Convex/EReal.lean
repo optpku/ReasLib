@@ -1,8 +1,11 @@
 module
 
+public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Data.EReal.FamilySum
+import ReasLib.Analysis.Convex.ConvexHull
+import ReasLib.Analysis.Convex.Function
 import ReasLib.Analysis.Convex.Segment
 import ReasLib.Data.EReal.Supremum
 
@@ -271,5 +274,41 @@ theorem familySum_mem_gamma
       exact lowerSemicontinuous_iSup_of_gamma (J := {s : Finset I // s.Nonempty})
         (fun J x ↦ Finset.sum (J : Finset I) (fun i ↦ f i x))
         (fun J ↦ finset_sum_mem_gamma f (J : Finset I) hf)
+
+/-- The lower level sets of a Jensen-convex extended-real-valued function are convex. -/
+private theorem convex_le_of_isConvex [AddCommMonoid H] [Module ℝ H]
+    {f : H → EReal} (hf : IsConvex f) (r : EReal) :
+    Convex ℝ {x : H | f x ≤ r} := by
+  refine EReal.rec ?_ ?_ ?_ r
+  · refine (convex_iff_forall_pos).2 ?_
+    intro x hx y hy a b ha hb hab
+    have ha_one : a ≤ 1 := by linarith
+    have hb_eq : b = 1 - a := by linarith
+    have hcomb :
+        f (a • x + b • y) ≤ (a : EReal) * f x + (b : EReal) * f y := by
+      simpa [hb_eq, EReal.coe_sub, EReal.coe_one] using hf (x := x) (y := y) ha.le ha_one
+    have hx_bot : f x = ⊥ := le_bot_iff.mp hx
+    have hy_bot : f y = ⊥ := le_bot_iff.mp hy
+    have haE : 0 < (a : EReal) := EReal.coe_pos.mpr ha
+    have hbE : 0 < (b : EReal) := EReal.coe_pos.mpr hb
+    simpa [hx_bot, hy_bot, EReal.mul_bot_of_pos haE, EReal.mul_bot_of_pos hbE] using hcomb
+  · intro ξ
+    have hconv_epi : Convex ℝ (realEpigraph f) := by
+      refine (convex_epigraph_iff_jensen_on_dom f).2 ?_
+      intro x y _ _ a ha ha_lt_one
+      rw [EReal.coe_sub, EReal.coe_one]
+      exact hf ha.le ha_lt_one.le
+    change Convex ℝ (realSublevelSet f ξ)
+    exact convex_lowerLevelSet_of_convex_epigraph f hconv_epi ξ
+  · simpa using (convex_univ : Convex ℝ (Set.univ : Set H))
+
+/-- A Jensen-convex extended-real-valued function has the same supremum on a set and on
+its convex hull. -/
+theorem sSup_image_convexHull_eq_of_isConvex [AddCommMonoid H] [Module ℝ H]
+    {f : H → EReal} (hf : IsConvex f) (C : Set H) :
+    sSup (f '' convexHull ℝ C) = sSup (f '' C) := by
+  have hquasi : QuasiconvexOn ℝ Set.univ f :=
+    convex_univ.quasiconvexOn_of_convex_le (convex_le_of_isConvex hf)
+  exact hquasi.sSup_image_convexHull (Set.subset_univ C)
 
 end ERealFunction

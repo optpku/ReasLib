@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Variance
 
 import Mathlib.Tactic.FieldSimp
@@ -243,5 +244,39 @@ theorem variance_id_map_cast_poissonMeasure (r : ℝ≥0) :
   rw [show Var[id; Po(ℝ, r)] = Var[fun x : ℝ ↦ x; Po(ℝ, r)] by rfl]
   rw [variance_eq_sub hmem, hsq, integral_id_map_cast_poissonMeasure]
   ring
+
+/-- The identity function is integrable under the real Poisson law `Po(ℝ, r)`. -/
+lemma integrable_id_map_cast_poissonMeasure (r : ℝ≥0) :
+    MeasureTheory.Integrable (fun x : ℝ ↦ x) Po(ℝ, r) := by
+  have hmem : MeasureTheory.MemLp (fun x : ℝ ↦ x) 2 Po(ℝ, r) :=
+    (MeasureTheory.memLp_two_iff_integrable_sq (by fun_prop)).2
+      (integrable_sq_id_map_cast_poissonMeasure r)
+  exact hmem.integrable (by norm_num)
+
+/-- The centered identity function has mean zero under the real Poisson law `Po(ℝ, r)`. -/
+lemma integral_centered_id_map_cast_poissonMeasure_eq_zero (r : ℝ≥0) :
+    ∫ x, (x - (r : ℝ)) ∂Po(ℝ, r) = 0 := by
+  rw [MeasureTheory.integral_sub (integrable_id_map_cast_poissonMeasure r)
+    (MeasureTheory.integrable_const _), integral_id_map_cast_poissonMeasure]
+  simp
+
+/-- A real random variable with Poisson law `Po(ℝ, r)` belongs to `L²` under its sampling
+measure. -/
+lemma HasLaw.memLp_two_of_poisson {Ω : Type*} [MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} {Y : Ω → ℝ} {r : ℝ≥0} (hY : HasLaw Y Po(ℝ, r) μ) :
+    MeasureTheory.MemLp Y 2 μ := by
+  have hmem : MeasureTheory.MemLp (fun x : ℝ ↦ x) 2 Po(ℝ, r) :=
+    (MeasureTheory.memLp_two_iff_integrable_sq (by fun_prop)).2
+      (integrable_sq_id_map_cast_poissonMeasure r)
+  rw [← hY.map_eq] at hmem
+  exact hmem.comp_of_map hY.aemeasurable
+
+/-- Under a probability measure, the self-covariance of a real random variable with Poisson
+law `Po(ℝ, r)` is the rate `r`. -/
+lemma HasLaw.covariance_self_eq_poisson_rate {Ω : Type*} [MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {Y : Ω → ℝ} {r : ℝ≥0} (hY : HasLaw Y Po(ℝ, r) μ) :
+    cov[Y, Y; μ] = (r : ℝ) := by
+  rw [covariance_self hY.aemeasurable, hY.variance_eq, variance_id_map_cast_poissonMeasure]
 
 end ProbabilityTheory

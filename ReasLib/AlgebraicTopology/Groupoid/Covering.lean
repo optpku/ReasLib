@@ -1,5 +1,6 @@
 module
 
+import ReasLib.AlgebraicTopology.FundamentalGroupoid
 public import ReasLib.CategoryTheory.Groupoid.Covering
 public import ReasLib.CategoryTheory.Groupoid.FiberTranslation
 public import ReasLib.Topology.Covering.PathConnected
@@ -11,7 +12,7 @@ public section
 universe u v
 
 open CategoryTheory FundamentalGroupoid
-open scoped Cardinal unitInterval
+open scoped Cardinal FundamentalGroup unitInterval
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
@@ -348,5 +349,138 @@ theorem fiberTranslationMap_fromPath_eq_liftPath_endpoint
           γ.target⟩ := by
   rw [fiberTranslationMap_eq_monodromy]
   rfl
+
+/-- The action of `π₁(B, b)` on the ordinary fiber over `b`, obtained by transporting
+categorical fiber translation across the canonical fiber equivalence. A loop acts by
+direct translation, which agrees with monodromy. -/
+@[expose, reducible] noncomputable def fiberMonodromyMulAction
+    {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)}
+    [PathConnectedSpace E] [LocallyPathConnectedSpace E]
+    (hp : IsPathConnectedCoveringMap p) (b : B) :
+    MulAction (FundamentalGroup B b) (p ⁻¹' {b}) where
+  smul γ x := hp.fiberTranslationMap γ.toPath x
+  one_smul x := by
+    change hp.fiberTranslationMap (1 : FundamentalGroup B b).toPath x = x
+    rw [fiberTranslationMap_eq_monodromy]
+    change hp.isCoveringMap.monodromy (1 : FundamentalGroup B b) x = x
+    rw [FundamentalGroup.one_def]
+    exact congrFun (hp.isCoveringMap.monodromy_refl (x := b)) x
+  mul_smul γ₁ γ₂ x := by
+    change hp.fiberTranslationMap (γ₁ * γ₂).toPath x =
+      hp.fiberTranslationMap γ₁.toPath (hp.fiberTranslationMap γ₂.toPath x)
+    simp only [fiberTranslationMap_eq_monodromy]
+    change hp.isCoveringMap.monodromy (γ₁ * γ₂ : FundamentalGroup B b) x =
+      hp.isCoveringMap.monodromy γ₁ (hp.isCoveringMap.monodromy γ₂ x)
+    rw [FundamentalGroup.mul_def, IsCoveringMap.monodromy_trans_apply]
+
+/-- The canonical equivalence from the categorical fiber to the ordinary fiber carries
+categorical translation along a loop to ordinary fiber translation along that loop. -/
+theorem fundamentalGroupoidMapFiberEquiv_fiberTranslation
+    {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)}
+    [PathConnectedSpace E] [LocallyPathConnectedSpace E]
+    (hp : IsPathConnectedCoveringMap p) (b : B) (γ : FundamentalGroup B b)
+    (ξ : hp.fundamentalGroupoidMap.Fiber (mk b)) :
+    hp.fundamentalGroupoidMapFiberEquiv b
+        (Functor.IsCovering.fiberTranslationMap
+          hp.fundamentalGroupoidMap_isCovering γ.toPath ξ) =
+      hp.fiberTranslationMap γ.toPath (hp.fundamentalGroupoidMapFiberEquiv b ξ) := by
+  rw [fiberTranslationMap_apply, Equiv.symm_apply_apply]
+
+section
+
+variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)}
+
+/-- Membership in the ordinary image subgroup is equivalent to
+membership of the corresponding loop morphism in the image of the induced functor on vertex
+groups. -/
+private theorem mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range
+    (hp : IsPathConnectedCoveringMap p) (e : E) (γ : FundamentalGroup B (p e)) :
+    γ ∈ (FundamentalGroup.map p e).range ↔
+      γ.toPath ∈
+        (hp.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk e)).range := by
+  constructor
+  · rintro ⟨δ, rfl⟩
+    exact ⟨δ.toPath, rfl⟩
+  · rintro ⟨δ, hδ⟩
+    refine ⟨FundamentalGroup.fromPath δ, ?_⟩
+    exact hδ
+
+variable [PathConnectedSpace E] [LocallyPathConnectedSpace E]
+
+/-- The monodromy action of `π₁(B, p e)` on the fiber over `p e` is pretransitive
+when the covering's total space is path-connected and locally path-connected. -/
+theorem fiberMonodromyMulAction_isPretransitive
+    (hp : IsPathConnectedCoveringMap p) (e : E) :
+    @MulAction.IsPretransitive (FundamentalGroup B (p e)) (p ⁻¹' {p e})
+      (fiberMonodromyMulAction hp (p e)).toSMul := by
+  let b := FundamentalGroupoid.mk (p e)
+  let ξ₀ : hp.fundamentalGroupoidMap.Fiber b := ⟨FundamentalGroupoid.mk e, rfl⟩
+  let equiv := hp.fundamentalGroupoidMapFiberEquiv (p e)
+  let covering := hp.fundamentalGroupoidMap_isCovering
+  refine (@MulAction.isPretransitive_iff_base _ _ _ (fiberMonodromyMulAction hp (p e))
+    (equiv ξ₀)).2 ?_
+  intro x
+  have htrans := @Functor.IsCovering.fiberTranslationMulAction_isPretransitive _ _ _ _ _
+    (FundamentalGroupoid.instIsConnected (X := E)) covering b
+  obtain ⟨δ, hδ⟩ := (@MulAction.isPretransitive_iff_base _ _ _
+    (Functor.IsCovering.fiberTranslationMulAction covering b) ξ₀).1 htrans (equiv.symm x)
+  let δinv : b ⟶ b := δ⁻¹
+  let γ : FundamentalGroup B (p e) := FundamentalGroup.fromPath δinv
+  refine ⟨γ, ?_⟩
+  change hp.fiberTranslationMap γ.toPath (equiv ξ₀) = x
+  rw [← hp.fundamentalGroupoidMapFiberEquiv_fiberTranslation (p e) γ ξ₀]
+  have hmove : Functor.IsCovering.fiberTranslationMap covering δinv ξ₀ = equiv.symm x :=
+    (Functor.vertexGroupAction_smul_eq_map_inv
+      (Functor.IsCovering.fiberTranslationFunctor covering) b δ ξ₀).symm.trans hδ
+  exact (congrArg equiv hmove).trans (equiv.apply_symm_apply x)
+
+/-- The stabilizer of the distinguished fiber point `e` under monodromy is the image of
+`q_* : π₁(E, e) → π₁(B, p e)`. A loop fixes that point exactly when its lift based at
+`e` is a loop. -/
+theorem fiberMonodromyMulAction_stabilizer_eq_fundamentalGroupRange
+    (hp : IsPathConnectedCoveringMap p) (e : E) :
+    @MulAction.stabilizer (FundamentalGroup B (p e)) (p ⁻¹' {p e}) _
+      (fiberMonodromyMulAction hp (p e)) ⟨e, rfl⟩ = (FundamentalGroup.map p e).range := by
+  let b := FundamentalGroupoid.mk (p e)
+  let covering := hp.fundamentalGroupoidMap_isCovering
+  let ξ₀ : hp.fundamentalGroupoidMap.Fiber b := ⟨FundamentalGroupoid.mk e, rfl⟩
+  let equiv := hp.fundamentalGroupoidMapFiberEquiv (p e)
+  have hbase : equiv ξ₀ = (⟨e, rfl⟩ : p ⁻¹' {p e}) := by
+    apply Subtype.ext
+    rfl
+  ext γ
+  let δ : b ⟶ b := γ.toPath
+  have hinv : (γ⁻¹).toPath = δ⁻¹ := rfl
+  have hfixed :
+      hp.fiberTranslationMap γ.toPath (equiv ξ₀) = equiv ξ₀ ↔
+        δ⁻¹ ∈ @MulAction.stabilizer (b ⟶ b) (hp.fundamentalGroupoidMap.Fiber b) _
+          (Functor.IsCovering.fiberTranslationMulAction covering b) ξ₀ := by
+    rw [← hp.fundamentalGroupoidMapFiberEquiv_fiberTranslation (p e) γ ξ₀, equiv.injective.eq_iff]
+    have htranslation :
+        (Functor.IsCovering.fiberTranslationMulAction covering b).smul δ⁻¹ ξ₀ =
+          Functor.IsCovering.fiberTranslationMap covering δ ξ₀ := by
+      have h := Functor.vertexGroupAction_smul_eq_map_inv
+        (Functor.IsCovering.fiberTranslationFunctor covering) b δ⁻¹ ξ₀
+      rw [inv_inv] at h
+      exact h
+    change Functor.IsCovering.fiberTranslationMap covering δ ξ₀ = ξ₀ ↔
+      (Functor.IsCovering.fiberTranslationMulAction covering b).smul δ⁻¹ ξ₀ = ξ₀
+    exact (congrArg (fun x ↦ x = ξ₀) htranslation.symm).to_iff
+  change hp.fiberTranslationMap γ.toPath (⟨e, rfl⟩ : p ⁻¹' {p e}) = ⟨e, rfl⟩ ↔ _
+  have hstab :
+      @MulAction.stabilizer (b ⟶ b) (hp.fundamentalGroupoidMap.Fiber b) _
+        (Functor.IsCovering.fiberTranslationMulAction covering b) ξ₀ =
+          (hp.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk e)).range :=
+    Functor.IsCovering.fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range
+      covering (FundamentalGroupoid.mk e)
+  rw [← hbase, hfixed, hstab]
+  calc
+    δ⁻¹ ∈ (hp.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk e)).range ↔
+        γ⁻¹ ∈ (FundamentalGroup.map p e).range := by
+      rw [← hinv]
+      exact (mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range hp e γ⁻¹).symm
+    _ ↔ γ ∈ (FundamentalGroup.map p e).range := Subgroup.inv_mem_iff _
+
+end
 
 end IsPathConnectedCoveringMap

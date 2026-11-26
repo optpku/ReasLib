@@ -2,6 +2,9 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEndpointMatrixData
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalInterpolationMoments
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMoments
 import Mathlib.Tactic.FinCases
 
 public section
@@ -20,6 +23,32 @@ theorem caseOneUpper_interpolationMoment_eq_literal
   rcases i with ⟨i, a⟩
   cases b <;> fin_cases d <;> fin_cases i <;> fin_cases a <;>
     simp only [interpolationMoment, Fintype.sum_option, Fin.sum_univ_two,
+      interpolationPosition, unitVector_apply] <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+/-- Each entry of the memory-eight upper-endpoint moment table is the finite sum of
+position differences weighted by the exact rational upper-endpoint interpolation weights. -/
+theorem caseThreeUpper_interpolationMoment_eq_literal
+    (b : Block) (d : Option (Fin 8)) (i : Fin 9 × Fin 2) :
+    interpolationMoment RationalCertificates.CaseThree.Upper.MatrixBridge.literalMu b d i =
+      RationalCertificates.CaseThree.Upper.MatrixBridge.literalMoment b d i := by
+  rcases i with ⟨i, a⟩
+  cases b <;> fin_cases d <;> fin_cases i <;> fin_cases a <;>
+    simp only [interpolationMoment, Fintype.sum_option, Fin.sum_univ_succ, Fin.sum_univ_zero,
+      interpolationPosition, unitVector_apply] <;> decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+/-- Each entry of the memory-eight upper-endpoint moment table is the finite sum of
+position differences weighted by the exact rational interpolation weights. -/
+theorem caseFourUpper_interpolationMoment_eq_literal
+    (b : Block) (d : Option (Fin 8)) (i : Fin 9 × Fin 2) :
+    interpolationMoment Pilot.literalMu b d i =
+      RationalCertificates.CaseFour.Upper.MatrixBridge.literalMoment b d i := by
+  rcases i with ⟨i, a⟩
+  cases b <;> fin_cases d <;> fin_cases i <;> fin_cases a <;>
+    simp only [interpolationMoment, Fintype.sum_option, Fin.sum_univ_succ, Fin.sum_univ_zero,
       interpolationPosition, unitVector_apply] <;> decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction

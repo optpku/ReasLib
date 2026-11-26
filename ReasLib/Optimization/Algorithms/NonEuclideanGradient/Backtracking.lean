@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Normed.StrongDual
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
+public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.ProximalGradient
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 @[expose] public section
@@ -130,5 +131,141 @@ theorem uses_non_euclidean_backtracking_B4_rule_accepts
       f γ (L k) (x k) (xDagger k) := by
   rcases hrule k with ⟨i, hi, hLk⟩
   simpa [hLk] using is_backtracking_procedure_B4_index_accepts hi
+
+end
+
+section
+
+open scoped Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- The B5 acceptance test accepts a trial curvature `L` at the current iterate `xk` exactly when
+there exists an admissible non-Euclidean proximal-gradient step at `(xk, L)` whose next
+iterate satisfies the quadratic upper-model inequality for `f`. -/
+def non_euclidean_proximal_gradient_backtracking_B5_accepts
+    (f g ω : E → EReal) (L : PosReal) (xk : E) : Prop :=
+  ∃ xNext : E,
+    non_euclidean_proximal_gradient_step f g ω xk L xNext ∧
+      f xNext ≤
+        f xk +
+          ((inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (xNext - xk) +
+            ((L : ℝ) / 2) * ‖xNext - xk‖ ^ (2 : ℕ) : ℝ) : EReal)
+
+/-- The B5 acceptance predicate is exactly the displayed inequality
+for some admissible non-Euclidean proximal-gradient step at `(xk, L)`. -/
+@[simp] theorem non_euclidean_proximal_gradient_backtracking_B5_accepts_iff
+    (f g ω : E → EReal) (L : PosReal) (xk : E) :
+    non_euclidean_proximal_gradient_backtracking_B5_accepts f g ω L xk ↔
+      ∃ xNext : E,
+        non_euclidean_proximal_gradient_step f g ω xk L xNext ∧
+        f xNext ≤
+          f xk +
+            ((inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (xNext - xk) +
+              ((L : ℝ) / 2) * ‖xNext - xk‖ ^ (2 : ℕ) : ℝ) : EReal) :=
+  Iff.rfl
+
+/-- A trial index `i` is valid for B5 at `xk` when the geometric trial `LPrev η^i` is the first
+trial curvature satisfying the B5 acceptance inequality. -/
+class IsBacktrackingProcedureB5Index
+    (f g ω : E → EReal) (LPrev : PosReal)
+    (η : ProximalGradientBacktrackingGrowthFactor) (xk : E) (i : ℕ) : Prop where
+  accepts :
+    non_euclidean_proximal_gradient_backtracking_B5_accepts
+      f g ω (proximal_gradient_backtracking_trial_stepsize LPrev η i) xk
+  minimal (j : ℕ) (hj : j < i) :
+    ¬ non_euclidean_proximal_gradient_backtracking_B5_accepts
+        f g ω (proximal_gradient_backtracking_trial_stepsize LPrev η j) xk
+
+namespace IsBacktrackingProcedureB5Index
+
+/-- An accepted geometric trial and rejection of every strictly earlier trial certify that
+the given index is the first accepted index at `xk`. -/
+instance ofFacts
+    (f g ω : E → EReal) (LPrev : PosReal)
+    (η : ProximalGradientBacktrackingGrowthFactor) (xk : E) (i : ℕ)
+    [haccept : Fact (non_euclidean_proximal_gradient_backtracking_B5_accepts
+      f g ω (proximal_gradient_backtracking_trial_stepsize LPrev η i) xk)]
+    [hminimal : Fact (∀ j : ℕ, j < i →
+      ¬ non_euclidean_proximal_gradient_backtracking_B5_accepts
+        f g ω (proximal_gradient_backtracking_trial_stepsize LPrev η j) xk)] :
+    IsBacktrackingProcedureB5Index f g ω LPrev η xk i :=
+  ⟨haccept.out, hminimal.out⟩
+
+/-- A valid B5 backtracking index records that `f` is differentiable at the current iterate
+`xk`. -/
+theorem differentiableAt
+    (f g ω : E → EReal) {LPrev : PosReal} {η : ProximalGradientBacktrackingGrowthFactor}
+    {xk : E} {i : ℕ} (hi : IsBacktrackingProcedureB5Index f g ω LPrev η xk i) :
+    is_differentiable_at f xk := by
+  rcases hi.accepts with ⟨xNext, hstep, _⟩
+  exact hstep.differentiable_at
+
+/-- A valid B5 backtracking index is minimal among the accepted geometric trials based on
+`LPrev`. -/
+theorem not_accepts_of_lt
+    (f g ω : E → EReal)
+    {LPrev : PosReal} {η : ProximalGradientBacktrackingGrowthFactor} {xk : E} {i j : ℕ}
+    (hi : IsBacktrackingProcedureB5Index f g ω LPrev η xk i)
+    (hj : j < i) :
+    ¬ non_euclidean_proximal_gradient_backtracking_B5_accepts
+        f g ω (proximal_gradient_backtracking_trial_stepsize LPrev η j) xk :=
+  hi.minimal j hj
+
+end IsBacktrackingProcedureB5Index
+
+/-- A non-Euclidean proximal-gradient run uses backtracking procedure B5 with
+parameters `(s, η)` when `L_{-1} = s` and, at every iteration `k`, the accepted curvature
+estimate `L_k` is the first geometric trial `L_{k-1} η^{i_k}` for which some admissible
+non-Euclidean proximal-gradient step `x⁺` from `x^k` satisfies the quadratic upper-model inequality
+`f(x⁺) ≤ f(x^k) + ⟪∇ f(x^k), x⁺ - x^k⟫ + (L / 2) ‖x⁺ - x^k‖²`. -/
+class UsesNonEuclideanProximalGradientBacktrackingB5Rule
+    (f g ω : E → EReal) (x : ℕ → E) (L : ℕ → PosReal)
+    (s : PosReal) (η : ProximalGradientBacktrackingGrowthFactor) : Prop where
+  existsIndex (k : ℕ) :
+    ∃ i : ℕ,
+      IsBacktrackingProcedureB5Index
+        f g ω (proximal_gradient_backtracking_B2_previous_stepsize s L k) η
+        (x k) i ∧
+      L k =
+        proximal_gradient_backtracking_trial_stepsize
+          (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i
+
+/-- A trajectory satisfies B5 when, at every iteration, its curvature equals the geometric
+trial at the first accepted index based on the previous curvature. -/
+instance UsesNonEuclideanProximalGradientBacktrackingB5Rule.ofFacts
+    (f g ω : E → EReal) (x : ℕ → E) (L : ℕ → PosReal)
+    (s : PosReal) (η : ProximalGradientBacktrackingGrowthFactor)
+    [hindex : Fact (∀ k : ℕ, ∃ i : ℕ,
+      IsBacktrackingProcedureB5Index
+        f g ω (proximal_gradient_backtracking_B2_previous_stepsize s L k) η
+        (x k) i ∧
+      L k = proximal_gradient_backtracking_trial_stepsize
+        (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i)] :
+    UsesNonEuclideanProximalGradientBacktrackingB5Rule f g ω x L s η :=
+  ⟨hindex.out⟩
+
+/-- Under B5, the current iterate `x^k` is a differentiability point of `f`. -/
+theorem UsesNonEuclideanProximalGradientBacktrackingB5Rule.differentiableAt
+    (f g ω : E → EReal) {x : ℕ → E} {L : ℕ → PosReal}
+    {s : PosReal} {η : ProximalGradientBacktrackingGrowthFactor}
+    (hrule : UsesNonEuclideanProximalGradientBacktrackingB5Rule
+      f g ω x L s η)
+    (k : ℕ) :
+    is_differentiable_at f (x k) := by
+  rcases hrule.existsIndex k with ⟨i, hi, _⟩
+  exact hi.differentiableAt f g ω
+
+/-- Under B5, the chosen curvature estimate `L_k` satisfies the B5 acceptance inequality at
+iteration `k`. -/
+theorem UsesNonEuclideanProximalGradientBacktrackingB5Rule.accepts
+    (f g ω : E → EReal) {x : ℕ → E} {L : ℕ → PosReal}
+    {s : PosReal} {η : ProximalGradientBacktrackingGrowthFactor}
+    (hrule : UsesNonEuclideanProximalGradientBacktrackingB5Rule
+      f g ω x L s η)
+    (k : ℕ) :
+    non_euclidean_proximal_gradient_backtracking_B5_accepts f g ω (L k) (x k) := by
+  rcases hrule.existsIndex k with ⟨i, hi, hLk⟩
+  simpa [hLk] using hi.accepts
 
 end

@@ -6,9 +6,11 @@ Authors: Wanli Ma
 
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
@@ -16,6 +18,12 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace ReasLib
+
+/-- The partial derivative of `F` at `x` in coordinate `i` is the one-variable derivative
+obtained by replacing the `i`-th coordinate of `x` and fixing every other coordinate. -/
+noncomputable def coordinatePartialDeriv {d : ℕ}
+    (F : EuclideanSpace ℝ (Fin d) → ℝ) (i : Fin d) : EuclideanSpace ℝ (Fin d) → ℝ :=
+  fun x ↦ deriv (fun t ↦ F (x + EuclideanSpace.single i (t - x i))) (x i)
 
 /-- The coordinate-direction derivative of a real scalar function within a set, defined
 by evaluating the within Fréchet derivative on the corresponding coordinate vector. -/

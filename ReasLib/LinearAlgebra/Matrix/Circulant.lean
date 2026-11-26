@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.Data.Matrix.PEquiv
 public import Mathlib.LinearAlgebra.Matrix.Circulant
 public import ReasLib.Data.Fin.Rotate
@@ -21,6 +22,27 @@ universe u
 namespace Matrix
 
 variable {α : Type u}
+
+/-- The linear map sending a coefficient vector `c : Fin n → R` to the circulant matrix
+with entry `c (i - j)` in row `i` and column `j`. -/
+@[expose] def circulantLinearMap (R : Type u) [Semiring R] (n : ℕ) :
+    (Fin n → R) →ₗ[R] Matrix (Fin n) (Fin n) R where
+  toFun := Matrix.circulant
+  map_add' := Matrix.circulant_add
+  map_smul' := Matrix.circulant_smul
+
+/-- The submodule of circulant `n × n` matrices over the semiring `R`, given by the range
+of the circulant coefficient map. -/
+@[expose] def circulantSubmodule (R : Type u) [Semiring R] (n : ℕ) :
+    Submodule R (Matrix (Fin n) (Fin n) R) :=
+  LinearMap.range (circulantLinearMap R n)
+
+/-- A square matrix belongs to the circulant submodule exactly when it is generated
+by some coefficient vector via `Matrix.circulant`. -/
+theorem mem_circulantSubmodule_iff {R : Type u} [Semiring R] {n : ℕ}
+    {C : Matrix (Fin n) (Fin n) R} :
+    C ∈ circulantSubmodule R n ↔ ∃ c : Fin n → R, Matrix.circulant c = C := by
+  rfl
 
 /-- For nonzero dimension, the first column of `Matrix.circulant c` is the generating vector
 `c`. -/

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Logic.Equiv.Defs
@@ -13,14 +14,23 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Tactic
 public import Mathlib.Tactic.SetNotationForOrder
+public import ReasLib.Algebra.BigOperators.Triangular
 
 open scoped BigOperators
 
 public section
 
 /-- The vector in `Fin n → ℝ` with coordinates `1, 2, ..., n`. -/
-def ascending_vector (n : ℕ) : Fin n → ℝ :=
+@[expose] def ascending_vector (n : ℕ) : Fin n → ℝ :=
   fun i ↦ ((i : ℕ) + 1 : ℝ)
+
+/-- The ascending vector has pairwise distinct coordinates. -/
+lemma ascending_vector_injective (n : ℕ) : Function.Injective (ascending_vector n) := by
+  intro i j hij
+  apply Fin.ext
+  -- The coordinates differ by exactly one from the `Fin` values.
+  norm_num [ascending_vector] at hij ⊢
+  omega
 
 /-- The vertex set of the `n`th permutahedron, obtained by permuting the coordinates of
 `(1, 2, ..., n)`. -/
@@ -44,6 +54,27 @@ theorem permutahedron_eq_convexHull (n : ℕ) :
   -- This is the defining equation of `permutahedron`.
   rfl
 
+/-- Every extreme point of the permutahedron is obtained by permuting the coordinates of
+`ascending_vector n`. -/
+lemma extreme_point_eq_permuted_ascending_vector
+    {n : ℕ} {x : Fin n → ℝ} (hx : x ∈ (permutahedron n).extremePoints ℝ) :
+    ∃ σ : Equiv.Perm (Fin n), x = ascending_vector n ∘ σ := by
+  -- Extreme points of the defining convex hull come from the generating vertex set.
+  have hx_vertices : x ∈ permutahedron_vertices n := by
+    rw [permutahedron_eq_convexHull] at hx
+    exact extremePoints_convexHull_subset hx
+  exact mem_permutahedron_vertices_iff.mp hx_vertices
+
+/-- Swapping any two coordinates of a permutation vertex gives a point of the permutahedron. -/
+lemma swap_vertex_mem_permutahedron_of_mem_vertices {n : ℕ} {x : Fin n → ℝ} {i j : Fin n}
+    (hx : x ∈ permutahedron_vertices n) :
+    x ∘ Equiv.swap i j ∈ permutahedron n := by
+  rcases mem_permutahedron_vertices_iff.mp hx with ⟨σ, rfl⟩
+  -- The swapped point is again a permuted ascending vector, hence another vertex.
+  rw [permutahedron_eq_convexHull]
+  exact subset_convexHull ℝ (permutahedron_vertices n)
+    (mem_permutahedron_vertices_iff.mpr ⟨σ * Equiv.swap i j, rfl⟩)
+
 /-- The affine span of the `n`th permutahedron agrees with the affine span of its vertices. -/
 theorem affineSpan_permutahedron (n : ℕ) :
     affineSpan ℝ (permutahedron n) = affineSpan ℝ (permutahedron_vertices n) := by
@@ -55,16 +86,6 @@ the permutahedron. -/
 lemma ascending_vector_mem_permutahedron (n : ℕ) : ascending_vector n ∈ permutahedron n := by
   -- The identity permutation gives the base vertex, and vertices lie in their convex hull.
   exact subset_convexHull ℝ (permutahedron_vertices n) ⟨Equiv.refl _, rfl⟩
-
-private lemma sum_range_initial_segment_eq_choose (n : ℕ) :
-    (∑ i ∈ Finset.range n, ((i : ℝ) + 1)) = (Nat.choose (n + 1) 2 : ℝ) := by
-  induction n with
-  | zero =>
-      simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, ih]
-      norm_num [Nat.choose_succ_succ, Nat.choose_one_right]
-      ring_nf
 
 /-- the coordinate-sum functional on `ascending_vector n` evaluates to
 `\binom{n+1}{2}`. -/

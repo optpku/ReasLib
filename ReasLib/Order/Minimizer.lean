@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.Filter.Extr
 
 /-!
@@ -110,3 +111,41 @@ public theorem exists_isMaxOn_iff_exists_eq_sSup_image {β : Type w} [CompleteSe
     intro y hyC
     rw [hx]
     exact le_sSup (Set.mem_image_of_mem f hyC)
+
+/-- Two objectives have the same minimizers if a common restriction
+maps the larger feasible set to the smaller one, strictly improves both objectives at any
+point it changes, and makes the objectives differ by a constant. -/
+public theorem isMinOn_iff_of_commonRestriction {E : Type*} {A B : Set E}
+    (f g : E → ℝ) (restrict : E → E) (shift : ℝ) (hAB : A ⊆ B)
+    (hFeas : ∀ y ∈ B, restrict y ∈ A)
+    (hf : ∀ y ∈ A, y = restrict y ∨ f (restrict y) < f y)
+    (hg : ∀ y ∈ B, y = restrict y ∨ g (restrict y) < g y)
+    (hShift : ∀ y, f (restrict y) = g (restrict y) + shift) (x : E) :
+    (x ∈ A ∧ IsMinOn f A x) ↔ (x ∈ B ∧ IsMinOn g B x) := by
+  -- Fixed points inherit the constant shift, and restriction never increases either loss.
+  have shiftFixed (hFix : x = restrict x) : f x = g x + shift :=
+    (congrArg f hFix).trans ((hShift x).trans (congrArg (fun z ↦ g z + shift) hFix.symm))
+  simp only [isMinOn_iff]
+  constructor
+  · rintro ⟨hx, hMin⟩
+    -- Minimality rules out strict improvement; compare with restricted competitors in `A`.
+    have hFix := (hf x hx).resolve_right (not_lt_of_ge (hMin _ (hFeas x (hAB hx))))
+    refine ⟨hAB hx, fun y hy ↦ (add_le_add_iff_right shift).mp ?_⟩
+    have hDescent : g (restrict y) ≤ g y := (hg y hy).elim
+      (fun h ↦ (congrArg g h.symm).le) le_of_lt
+    calc
+      g x + shift = f x := (shiftFixed hFix).symm
+      _ ≤ f (restrict y) := hMin _ (hFeas y hy)
+      _ = g (restrict y) + shift := hShift y
+      _ ≤ g y + shift := add_le_add_left hDescent _
+  · rintro ⟨hx, hMin⟩
+    -- In the other direction the fixed-point property also gives feasibility in `A`.
+    have hFix := (hg x hx).resolve_right (not_lt_of_ge (hMin _ (hAB (hFeas x hx))))
+    refine ⟨hFix.symm ▸ hFeas x hx, fun y hy ↦ ?_⟩
+    have hDescent : f (restrict y) ≤ f y := (hf y hy).elim
+      (fun h ↦ (congrArg f h.symm).le) le_of_lt
+    calc
+      f x = g x + shift := shiftFixed hFix
+      _ ≤ g (restrict y) + shift := add_le_add_left (hMin _ (hAB (hFeas y (hAB hy)))) _
+      _ = f (restrict y) := (hShift y).symm
+      _ ≤ f y := hDescent

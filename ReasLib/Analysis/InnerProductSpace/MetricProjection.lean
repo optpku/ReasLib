@@ -96,6 +96,22 @@ theorem mem_projection_mapping_iff_inner_le_zero
         simpa using ciInf_le h_bdd ⟨y, hy⟩
       simpa [norm_sub_rev] using le_trans hu_eq_iInf.le h_inf_le
 
+/-- If `p` and `q` are nearest points in a convex set `C` to `x` and `y`, respectively,
+their squared distance is bounded by `inner ℝ (p - q) (x - y)`. -/
+theorem norm_sq_le_inner_of_mem_projection_mapping {C : Set E} (hC : Convex ℝ C)
+    {x y p q : E} (hp : p ∈ P[C] x) (hq : q ∈ P[C] y) :
+    ‖p - q‖ ^ 2 ≤ inner ℝ (p - q) (x - y) := by
+  have hpC := mem_of_mem_projection_mapping hp
+  have hqC := mem_of_mem_projection_mapping hq
+  have h₁ := (mem_projection_mapping_iff_inner_le_zero C hC x hpC).1 hp q hqC
+  have h₂ := (mem_projection_mapping_iff_inner_le_zero C hC y hqC).1 hq p hpC
+  have hneg : q - p = -(p - q) := by abel
+  rw [hneg, inner_neg_right, real_inner_comm (p - q) (x - p)] at h₁
+  rw [real_inner_comm (p - q) (y - q)] at h₂
+  have hdiff : x - y = (p - q) + (x - p) - (y - q) := by abel
+  rw [hdiff, inner_sub_right, inner_add_right, real_inner_self_eq_norm_sq]
+  linarith
+
 /-- For a convex set `C` and a point `u ∈ C`, the projection set `P[C] x` equals `{u}`
 if and only if `inner ℝ (x - u) (y - u) ≤ 0` for every `y ∈ C`. -/
 theorem projection_mapping_eq_singleton_iff_inner_le_zero

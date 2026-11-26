@@ -180,7 +180,23 @@ theorem nonnegative_interval_mem_iff_mem_Icc_toReal
   · intro hy
     refine ⟨hy.1, ?_⟩
     rw [← EReal.coe_ennreal_toReal hfin]
-    exact_mod_cast hy.2
+    exact EReal.coe_le_coe_iff.mpr hy.2
+
+/-- The distance from a point between two real endpoints to one endpoint is bounded
+by the distance between the endpoints. -/
+lemma Real.abs_sub_le_of_mem_Icc_min_max {x x0 y : ℝ}
+    (hy : y ∈ Set.Icc (min x x0) (max x x0)) : |y - x0| ≤ |x - x0| := by
+  rw [Set.mem_Icc] at hy
+  by_cases h : x ≤ x0
+  · have hxy : x ≤ y := by simpa [min_eq_left h] using hy.1
+    have hyx : y ≤ x0 := by simpa [max_eq_right h] using hy.2
+    rw [abs_of_nonpos (sub_nonpos.mpr hyx), abs_of_nonpos (sub_nonpos.mpr h)]
+    linarith
+  · have h' : x0 ≤ x := le_of_not_ge h
+    have hxy : x0 ≤ y := by simpa [min_eq_right h'] using hy.1
+    have hyx : y ≤ x := by simpa [max_eq_left h'] using hy.2
+    rw [abs_of_nonneg (sub_nonneg.mpr hxy), abs_of_nonneg (sub_nonneg.mpr h')]
+    linarith
 
 /-- Adjacent closed intervals in a finite chain of real cuts cover the interval from
 the first cut to the last. The intermediate cuts can occur in any order because the

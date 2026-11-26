@@ -204,7 +204,48 @@ public theorem sum_rpow_mul_rpow_le
       (∑ i ∈ t, ((v i) ^ b) ^ (1 / b)) ^ (1 / (1 / b)) at hHolder
   rwa [hsum_u, hsum_v, ha_inv, hb_inv] at hHolder
 
+/-- The geometric mean of a finite family of positive real values is the exponential
+of the sum of their logarithms divided by the cardinality of the indexing set. -/
+public theorem prod_rpow_one_div_card_eq_exp_average_log {ι : Type*}
+    (s : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ s, 0 < f i) :
+    Real.rpow (s.prod f) (1 / (s.card : ℝ)) =
+      Real.exp ((s.sum fun i ↦ Real.log (f i)) / (s.card : ℝ)) := by
+  change (s.prod f) ^ (1 / (s.card : ℝ)) = _
+  rw [Real.rpow_def_of_pos (Finset.prod_pos hf), Real.log_prod (fun i hi ↦ (hf i hi).ne')]
+  simp only [div_eq_mul_inv, one_mul]
+
 end Real
+
+universe u
+
+/-- The geometric mean of the positive values `ψ(x₀), …, ψ(x_k)`. -/
+@[expose] public noncomputable def positiveIterateGeometricMean
+    {X : Type u} (ψ : X → {r : ℝ // 0 < r}) (x : ℕ → X) (k : ℕ) : ℝ :=
+  Real.rpow
+    (Finset.prod (Finset.range (k + 1)) fun i ↦ (ψ (x i) : ℝ))
+    (1 / ((k : ℝ) + 1))
+
+/-- Expanding `positiveIterateGeometricMean ψ x k` gives the geometric mean of the first `k + 1`
+positive values along the iterate sequence. -/
+@[simp] public theorem positiveIterateGeometricMean_def
+    {X : Type u} (ψ : X → {r : ℝ // 0 < r}) (x : ℕ → X) (k : ℕ) :
+    positiveIterateGeometricMean ψ x k =
+      Real.rpow
+        (Finset.prod (Finset.range (k + 1)) fun i ↦ (ψ (x i) : ℝ))
+        (1 / ((k : ℝ) + 1)) :=
+  rfl
+
+/-- The geometric mean of the first `k + 1` positive iterate values is the exponential
+of their averaged logarithms. -/
+public theorem positiveIterateGeometricMean_eq_exp_average_log
+    {X : Type u} (ψ : X → {r : ℝ // 0 < r}) (x : ℕ → X) (k : ℕ) :
+    positiveIterateGeometricMean ψ x k =
+      Real.exp
+        ((Finset.sum (Finset.range (k + 1)) fun i ↦ Real.log (ψ (x i) : ℝ)) /
+          ((k : ℝ) + 1)) := by
+  simpa only [positiveIterateGeometricMean_def, Finset.card_range, Nat.cast_add, Nat.cast_one] using
+    Real.prod_rpow_one_div_card_eq_exp_average_log (Finset.range (k + 1))
+      (fun i ↦ (ψ (x i) : ℝ)) (fun i _ ↦ (ψ (x i)).property)
 
 /-- The negative geometric mean is `C^2` on the positive orthant. -/
 public lemma contDiffOn_negGeomMean_pos {n : Nat} :

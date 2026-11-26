@@ -16,9 +16,9 @@ universe u
 
 variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- An almost-everywhere limit of nonnegative functions is
-nonnegative almost everywhere. -/
-private lemma ae_nonneg_limit
+/-- An almost-everywhere limit of a sequence of almost-everywhere nonnegative real functions
+is nonnegative almost everywhere. -/
+public lemma ae_nonneg_limit
     {fSeq : ℕ → Ω → ℝ} {f : Ω → ℝ}
     (hfSeq_nonneg : ∀ n, 0 ≤ᵐ[μ] fSeq n)
     (h_tendsto : ∀ᵐ x ∂μ, Tendsto (fun n ↦ fSeq n x) atTop (𝓝 (f x))) :
@@ -32,9 +32,10 @@ private lemma ae_nonneg_limit
   filter_upwards [h_nonneg_all, h_tendsto] with x hx_nonneg hx_tendsto
   exact isClosed_Ici.mem_of_tendsto hx_tendsto (Filter.Eventually.of_forall hx_nonneg)
 
-/-- Fatou's lemma gives finiteness of
-`∫⁻ x, ENNReal.ofReal (f x) ∂μ` from the convergence of the nonnegative integrals of `fSeq n`. -/
-private lemma lintegral_ofReal_limit_ne_top
+/-- If almost-everywhere nonnegative integrable real functions converge almost everywhere to `f`
+and their integrals converge to a finite real limit, Fatou's lemma gives finiteness of
+`∫⁻ x, ENNReal.ofReal (f x) ∂μ`. -/
+public lemma lintegral_ofReal_limit_ne_top
     {fSeq : ℕ → Ω → ℝ} {f : Ω → ℝ} {I : ℝ}
     (hfSeq_int : ∀ n, Integrable (fSeq n) μ)
     (hfSeq_nonneg : ∀ n, 0 ≤ᵐ[μ] fSeq n)
@@ -82,9 +83,11 @@ private lemma lintegral_ofReal_limit_ne_top
     exact ne_top_of_le_ne_top (b := ENNReal.ofReal (|I| + 1)) ENNReal.ofReal_ne_top h_liminf_le
   exact ne_top_of_le_ne_top h_liminf_ne_top h_fatou
 
-/-- The integrals of the pointwise minima of a nonnegative sequence and its nonnegative
-integrable a.e. limit converge to the integral of the limit. -/
-private lemma tendsto_integral_min
+/-- For a sequence of almost-everywhere nonnegative integrable real functions converging
+almost everywhere to an almost-everywhere nonnegative integrable function `f`, the integrals
+of the pointwise minima with `f` converge to the integral of `f`. Dominated convergence
+applies because `f` bounds these minima almost everywhere. -/
+public lemma tendsto_integral_min_of_nonneg
     {fSeq : ℕ → Ω → ℝ} {f : Ω → ℝ}
     (hfSeq_int : ∀ n, Integrable (fSeq n) μ)
     (hfSeq_nonneg : ∀ n, 0 ≤ᵐ[μ] fSeq n)
@@ -114,22 +117,9 @@ private lemma tendsto_integral_min
     h_min_bound
     h_min_tendsto
 
-/-- For nonnegative real numbers, `|a - b|` can be rewritten using
-`min a b`. -/
-private lemma abs_sub_eq_add_sub_two_mul_min {a b : ℝ} (_ha : 0 ≤ a) (_hb : 0 ≤ b) :
-    |a - b| = a + b - 2 * min a b := by
-  -- Rewrite `|a - b|` as `max a b - min a b` and then replace `max a b` by `a + b - min a b`.
-  have hmax : max a b = a + b - min a b := by
-    linarith [min_add_max a b]
-  calc
-    |a - b| = max a b - min a b := by
-      simpa using (max_sub_min_eq_abs' a b).symm
-    _ = (a + b - min a b) - min a b := by rw [hmax]
-    _ = a + b - 2 * min a b := by ring
-
-/-- Scheffé’s lemma: if nonnegative integrable functions `f_n` converge almost everywhere to a
-function `f` and the integrals `∫ f_n dμ` converge to `I`, then `f` is integrable and the
-`L¹`-distance to `f` has limit `I - ∫ f dμ`. -/
+/-- If almost-everywhere nonnegative integrable real functions `fSeq n` converge almost everywhere
+to `f` and their integrals converge to `I`, then `f` is integrable and the integral of
+`‖fSeq n x - f x‖` tends to `I - ∫ x, f x ∂μ` (Scheffé's theorem). -/
 public theorem scheffe_of_nonnegative_ae_tendsto
     {fSeq : ℕ → Ω → ℝ} {f : Ω → ℝ} {I : ℝ}
     (hfSeq_int : ∀ n, Integrable (fSeq n) μ)
@@ -153,7 +143,7 @@ public theorem scheffe_of_nonnegative_ae_tendsto
   -- Dominated convergence identifies the limit of the integrals of `min (fSeq n) f`.
   have h_integral_min_tendsto :
       Tendsto (fun n ↦ ∫ x, min (fSeq n x) (f x) ∂μ) atTop (𝓝 (∫ x, f x ∂μ)) :=
-    tendsto_integral_min hfSeq_int hfSeq_nonneg hf_nonneg hf_int h_tendsto
+    tendsto_integral_min_of_nonneg hfSeq_int hfSeq_nonneg hf_nonneg hf_int h_tendsto
   -- Rewrite the `L¹`-distance using the scalar identity `|a-b| = a + b - 2 * min a b`.
   have h_integral_abs_eq :
       ∀ n, ∫ x, ‖fSeq n x - f x‖ ∂μ =
@@ -169,8 +159,10 @@ public theorem scheffe_of_nonnegative_ae_tendsto
     have h_pointwise :
         (fun x ↦ ‖fSeq n x - f x‖) =ᵐ[μ]
           fun x ↦ fSeq n x + f x - 2 * min (fSeq n x) (f x) := by
-      filter_upwards [hfSeq_nonneg n, hf_nonneg] with x hxSeq hxF
-      rw [Real.norm_eq_abs, abs_sub_eq_add_sub_two_mul_min hxSeq hxF]
+      exact Filter.Eventually.of_forall fun x ↦ by
+        change ‖fSeq n x - f x‖ = fSeq n x + f x - 2 * min (fSeq n x) (f x)
+        rw [Real.norm_eq_abs, ← max_sub_min_eq_abs' (fSeq n x) (f x)]
+        linarith [min_add_max (fSeq n x) (f x)]
     calc
       ∫ x, ‖fSeq n x - f x‖ ∂μ = ∫ x, (fSeq n x + f x - 2 * min (fSeq n x) (f x)) ∂μ := by
         exact integral_congr_ae h_pointwise

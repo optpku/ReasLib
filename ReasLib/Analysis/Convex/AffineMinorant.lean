@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.LocallyConvex.Separation
@@ -409,3 +411,36 @@ theorem exists_affineMinorant_touch_of_mem_intrinsicInterior {G : Set F}
   exact ⟨a, ha_lower, ha_eq⟩
 
 end ConvexOn
+
+namespace ERealFunction
+
+open scoped InnerProductSpace
+
+variable {H : Type u} [Inner ℝ H]
+
+/-- An extended-real-valued function `f` has a continuous affine minorant with prescribed
+slope `u` if it dominates `x ↦ ⟪x, u⟫_ℝ + η` everywhere for some real offset `η`.
+The predicate uses only the real pairing on the domain. -/
+def HasContinuousAffineMinorantWithSlope (f : H → EReal) (u : H) : Prop :=
+  ∃ η : ℝ, ∀ x : H, (((⟪x, u⟫_ℝ + η : ℝ) : EReal) ≤ f x)
+
+/-- A continuous affine minorant of `f` with prescribed slope `u` exists exactly when
+the shifted function `x ↦ f x - ⟪x, u⟫_ℝ` has a real lower bound. -/
+theorem hasContinuousAffineMinorantWithSlope_iff
+    (f : H → EReal) (u : H) :
+    HasContinuousAffineMinorantWithSlope f u ↔
+      ∃ η : ℝ, ∀ x : H, (η : EReal) ≤ f x - ((⟪x, u⟫_ℝ : ℝ) : EReal) := by
+  constructor
+  · rintro ⟨η, hη⟩
+    refine ⟨η, fun x ↦ ?_⟩
+    refine (EReal.le_sub_iff_add_le
+      (.inl (EReal.coe_ne_bot ⟪x, u⟫_ℝ)) (.inl (EReal.coe_ne_top ⟪x, u⟫_ℝ))).2 ?_
+    simpa [EReal.coe_add, add_comm] using hη x
+  · rintro ⟨η, hη⟩
+    refine ⟨η, fun x ↦ ?_⟩
+    have hx : (η : EReal) + ((⟪x, u⟫_ℝ : ℝ) : EReal) ≤ f x :=
+      (EReal.le_sub_iff_add_le
+        (.inl (EReal.coe_ne_bot ⟪x, u⟫_ℝ)) (.inl (EReal.coe_ne_top ⟪x, u⟫_ℝ))).1 (hη x)
+    simpa [EReal.coe_add, add_comm] using hx
+
+end ERealFunction

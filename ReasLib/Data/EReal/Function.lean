@@ -20,8 +20,92 @@ abbrev toEReal (ω : E → ℝ) : E → EReal :=
     ω.toEReal x = ω x :=
   rfl
 
+/-- An everywhere finite extended-real function is the canonical `toEReal` lift of its real part. -/
+theorem eq_toEReal_toReal_of_realValued
+    (g : E → EReal) (hreal : ∀ x, ∃ r : ℝ, g x = (r : EReal)) :
+    g = (fun x ↦ (g x).toReal).toEReal := by
+  -- Normalize each pointwise value by ruling out both infinite endpoints.
+  funext x
+  rcases hreal x with ⟨r, hr⟩
+  have hx_ne_top : g x ≠ ⊤ := by
+    rw [hr]
+    exact EReal.coe_ne_top r
+  have hx_ne_bot : g x ≠ ⊥ := by
+    rw [hr]
+    exact EReal.coe_ne_bot r
+  -- Finite `EReal` values are unchanged by `toReal` followed by coercion back to `EReal`.
+  simpa [Function.toEReal] using (EReal.coe_toReal hx_ne_top hx_ne_bot).symm
+
+/-- The lift of a real-valued function to `]-∞,+∞]`, where every value is finite. -/
+noncomputable def toERealIoi (f : E → ℝ) : E → Set.Ioi (⊥ : EReal) :=
+  fun x ↦ ⟨f.toEReal x, EReal.bot_lt_coe (f x)⟩
+
+/-- Coercing the value of the subtype lift to `EReal` recovers the original real value. -/
+@[simp] theorem toERealIoi_apply (f : E → ℝ) (x : E) :
+    (f.toERealIoi x : EReal) = (f x : EReal) :=
+  rfl
+
+/-- Forgetting the pointwise bottom-exclusion witness gives the underlying `EReal`-valued map. -/
+abbrev asEReal (f : E → Set.Ioi (⊥ : EReal)) : E → EReal :=
+  fun x ↦ (f x : EReal)
+
+/-- Evaluating the underlying map coerces the subtype value to `EReal`. -/
+@[simp] theorem asEReal_apply (f : E → Set.Ioi (⊥ : EReal)) (x : E) :
+    f.asEReal x = (f x : EReal) :=
+  rfl
 
 end Function
+
+namespace ERealFunction
+
+variable {H : Type u}
+
+/-- The real values attained by an `]-∞,+∞]`-valued function. -/
+def realRange (f : H → Set.Ioi (⊥ : EReal)) : Set ℝ :=
+  ((↑) : ℝ → EReal) ⁻¹' Set.range fun x ↦ (f x : EReal)
+
+/-- A real number belongs to `realRange f` exactly when `f` attains that real value. -/
+theorem mem_realRange_iff (f : H → Set.Ioi (⊥ : EReal)) (t : ℝ) :
+    t ∈ realRange f ↔ ∃ x, (f x : EReal) = t := by
+  simp only [realRange, Set.mem_preimage, Set.mem_range]
+
+/-- The `EReal`-valued extension of a function `φ : ℝ → ]-∞,+∞]` to `]-∞,+∞]` obtained by
+sending `+∞` to `+∞`. -/
+noncomputable def extendTop (φ : ℝ → Set.Ioi (⊥ : EReal))
+    (x : Set.Ioi (⊥ : EReal)) : EReal :=
+  EReal.rec (motive := fun t ↦ (⊥ : EReal) < t → EReal)
+    (fun h ↦ (lt_irrefl (⊥ : EReal) h).elim) (fun r _ ↦ (φ r : EReal))
+    (fun _ ↦ ⊤) (x : EReal) x.property
+
+/-- On finite real inputs, `extendTop φ` agrees with `φ`. -/
+@[simp] theorem extendTop_apply_coe (φ : ℝ → Set.Ioi (⊥ : EReal)) (r : ℝ) :
+    extendTop φ ⟨(r : EReal), EReal.bot_lt_coe r⟩ = φ r :=
+  rfl
+
+/-- At `+∞`, `extendTop φ` takes the value `+∞`. -/
+@[simp] theorem extendTop_apply_top (φ : ℝ → Set.Ioi (⊥ : EReal)) :
+    extendTop φ ⟨(⊤ : EReal), Set.mem_Ioi.mpr bot_lt_top⟩ = ⊤ :=
+  rfl
+
+/-- At a finite input `x`, the top extension evaluates `φ` at the real value of `x`. -/
+theorem extendTop_apply_of_lt_top (φ : ℝ → Set.Ioi (⊥ : EReal))
+    {x : Set.Ioi (⊥ : EReal)} (hx : (x : EReal) < ⊤) :
+    extendTop φ x = φ ((x : EReal).toReal) := by
+  have hreal : x = ⟨(((x : EReal).toReal : ℝ) : EReal), EReal.bot_lt_coe _⟩ :=
+    Subtype.ext (EReal.coe_toReal (ne_of_lt hx) (ne_of_gt x.property)).symm
+  exact (congrArg (extendTop φ) hreal).trans (extendTop_apply_coe φ _)
+
+/-- The `EReal`-valued top extension still takes values in `]-∞,+∞]`. -/
+theorem extendTop_mem_Ioi_bot (φ : ℝ → Set.Ioi (⊥ : EReal))
+    (x : Set.Ioi (⊥ : EReal)) : extendTop φ x ∈ Set.Ioi (⊥ : EReal) := by
+  by_cases htop : (x : EReal) = ⊤
+  · have hx : x = ⟨(⊤ : EReal), Set.mem_Ioi.mpr bot_lt_top⟩ := Subtype.ext htop
+    rw [hx, extendTop_apply_top]
+    exact Set.mem_Ioi.mpr bot_lt_top
+  · rw [extendTop_apply_of_lt_top φ (lt_top_iff_ne_top.mpr htop)]
+    exact (φ ((x : EReal).toReal)).property
+
+end ERealFunction
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Real.Basic
+public import ReasLib.Optimization.FeasibleRegion
 
 open scoped BigOperators
 
@@ -71,3 +72,181 @@ theorem mem_iff_exists_feasible_project (F : MixedIntegerLinearFormulation n P o
     exact (F.to_original hyInt hyRows).1
 
 end MixedIntegerLinearFormulation
+
+namespace MixedIntegerFormulation
+
+/-- The first mixed-integer representation is better than the second when the
+two systems represent the same mixed-integer set and the first LP relaxation is contained in the
+second. -/
+structure Better
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) : Prop where
+  sameRepresentedSet :
+    realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂
+  relaxationSubset :
+    real_mixed_polyhedron A₁ G₁ b₁ ⊆ real_mixed_polyhedron A₂ G₂ b₂
+
+/-- Construct `Better A₁ G₁ b₁ A₂ G₂ b₂` from equality of the represented
+mixed-integer sets and inclusion of the first LP relaxation in the second. -/
+def Better.ofConditions
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (hSameRepresentedSet :
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂)
+    (hRelaxationSubset :
+      real_mixed_polyhedron A₁ G₁ b₁ ⊆ real_mixed_polyhedron A₂ G₂ b₂) :
+    Better A₁ G₁ b₁ A₂ G₂ b₂ :=
+  { sameRepresentedSet := hSameRepresentedSet
+    relaxationSubset := hRelaxationSubset }
+
+/-- Unfold `Better A₁ G₁ b₁ A₂ G₂ b₂` into common represented-set equality
+and inclusion of the first LP relaxation in the second. -/
+theorem better_iff
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) :
+    Better A₁ G₁ b₁ A₂ G₂ b₂ ↔
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂ ∧
+        real_mixed_polyhedron A₁ G₁ b₁ ⊆ real_mixed_polyhedron A₂ G₂ b₂ := by
+  constructor
+  · intro h
+    -- Project the two defining fields of the structure into the target conjunction.
+    exact ⟨h.sameRepresentedSet, h.relaxationSubset⟩
+  · rintro ⟨hSameRepresentedSet, hRelaxationSubset⟩
+    -- Repackage the same data through the canonical constructor.
+    exact Better.ofConditions
+      A₁ G₁ b₁ A₂ G₂ b₂ hSameRepresentedSet hRelaxationSubset
+
+/-- Two mixed-integer representations are equivalent when they represent the
+same mixed-integer set and have the same LP relaxation. -/
+structure Equivalent
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) : Prop where
+  sameRepresentedSet :
+    realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂
+  sameRelaxation :
+    real_mixed_polyhedron A₁ G₁ b₁ = real_mixed_polyhedron A₂ G₂ b₂
+
+/-- Construct `Equivalent A₁ G₁ b₁ A₂ G₂ b₂` from equality of both the
+represented mixed-integer sets and the LP relaxations. -/
+def Equivalent.ofConditions
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (hSameRepresentedSet :
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂)
+    (hSameRelaxation :
+      real_mixed_polyhedron A₁ G₁ b₁ = real_mixed_polyhedron A₂ G₂ b₂) :
+    Equivalent A₁ G₁ b₁ A₂ G₂ b₂ :=
+  { sameRepresentedSet := hSameRepresentedSet
+    sameRelaxation := hSameRelaxation }
+
+/-- Unfold `Equivalent A₁ G₁ b₁ A₂ G₂ b₂` into common represented-set
+equality and equality of the two LP relaxations. -/
+theorem equivalent_iff
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) :
+    Equivalent A₁ G₁ b₁ A₂ G₂ b₂ ↔
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂ ∧
+        real_mixed_polyhedron A₁ G₁ b₁ = real_mixed_polyhedron A₂ G₂ b₂ := by
+  constructor
+  · intro h
+    -- Project the represented-set and relaxation equalities from the structure.
+    exact ⟨h.sameRepresentedSet, h.sameRelaxation⟩
+  · rintro ⟨hSameRepresentedSet, hSameRelaxation⟩
+    -- Reassemble the structure from those two equalities.
+    exact Equivalent.ofConditions
+      A₁ G₁ b₁ A₂ G₂ b₂ hSameRepresentedSet hSameRelaxation
+
+/-- Two mixed-integer representations are incomparable when they represent
+the same mixed-integer set, yet each LP relaxation contains a point outside the other. -/
+structure Incomparable
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) : Prop where
+  sameRepresentedSet :
+    realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂
+  firstDifferenceNonempty :
+    Set.Nonempty (real_mixed_polyhedron A₁ G₁ b₁ \ real_mixed_polyhedron A₂ G₂ b₂)
+  secondDifferenceNonempty :
+    Set.Nonempty (real_mixed_polyhedron A₂ G₂ b₂ \ real_mixed_polyhedron A₁ G₁ b₁)
+
+/-- Construct `Incomparable A₁ G₁ b₁ A₂ G₂ b₂` from equality of the
+represented mixed-integer sets together with nonempty LP-relaxation differences in both
+directions. -/
+def Incomparable.ofConditions
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (hSameRepresentedSet :
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂)
+    (hFirstDifferenceNonempty :
+      Set.Nonempty (real_mixed_polyhedron A₁ G₁ b₁ \ real_mixed_polyhedron A₂ G₂ b₂))
+    (hSecondDifferenceNonempty :
+      Set.Nonempty (real_mixed_polyhedron A₂ G₂ b₂ \ real_mixed_polyhedron A₁ G₁ b₁)) :
+    Incomparable A₁ G₁ b₁ A₂ G₂ b₂ :=
+  { sameRepresentedSet := hSameRepresentedSet
+    firstDifferenceNonempty := hFirstDifferenceNonempty
+    secondDifferenceNonempty := hSecondDifferenceNonempty }
+
+/-- Unfold `Incomparable A₁ G₁ b₁ A₂ G₂ b₂` into common represented-set
+equality together with nonempty differences in both directions between the two LP relaxations. -/
+theorem incomparable_iff
+    {m₁ m₂ n p : ℕ}
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (G₁ : Matrix (Fin m₁) (Fin p) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (G₂ : Matrix (Fin m₂) (Fin p) ℝ)
+    (b₂ : Fin m₂ → ℝ) :
+    Incomparable A₁ G₁ b₁ A₂ G₂ b₂ ↔
+      realMixedIntegerLinearSet A₁ G₁ b₁ = realMixedIntegerLinearSet A₂ G₂ b₂ ∧
+        Set.Nonempty (real_mixed_polyhedron A₁ G₁ b₁ \ real_mixed_polyhedron A₂ G₂ b₂) ∧
+          Set.Nonempty (real_mixed_polyhedron A₂ G₂ b₂ \ real_mixed_polyhedron A₁ G₁ b₁) := by
+  constructor
+  · intro h
+    -- Project the shared represented set and the two strict-difference witnesses.
+    exact ⟨h.sameRepresentedSet, h.firstDifferenceNonempty, h.secondDifferenceNonempty⟩
+  · rintro ⟨hSameRepresentedSet, hFirstDifferenceNonempty, hSecondDifferenceNonempty⟩
+    -- Repackage the same witnesses into the incomparable-formulation structure.
+    exact Incomparable.ofConditions
+      A₁ G₁ b₁ A₂ G₂ b₂ hSameRepresentedSet hFirstDifferenceNonempty
+      hSecondDifferenceNonempty
+
+end MixedIntegerFormulation

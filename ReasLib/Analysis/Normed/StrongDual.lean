@@ -27,6 +27,16 @@ theorem StrongDual.norm_eq_sSup_abs_apply_sphere (F : StrongDual ℝ E) :
     ‖F‖ = sSup ((fun v : E ↦ |F v|) '' Metric.sphere (0 : E) 1) := by
   simpa [Real.norm_eq_abs] using F.sSup_sphere_eq_norm.symm
 
+/-- For every `δ > 0`, a continuous real-linear functional `F` admits a positive radius
+`ε` such that its operator norm satisfies `‖F‖ ≤ δ / ε`. -/
+theorem StrongDual.exists_pos_opNorm_le_div (F : StrongDual ℝ E) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ ε : ℝ, 0 < ε ∧ ‖F‖ ≤ δ / ε := by
+  obtain ⟨C, hC, hC_bound⟩ := F.bound
+  refine ⟨δ / C, div_pos hδ hC, ?_⟩
+  calc
+    ‖F‖ ≤ C := F.opNorm_le_bound hC.le hC_bound
+    _ = δ / (δ / C) := (div_div_cancel₀ hδ.ne').symm
+
 /-- An affine line of continuous real-linear functionals is unbounded if its direction
 has a nonzero evaluation. -/
 lemma not_isBounded_range_add_smul_of_eval_ne_zero

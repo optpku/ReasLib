@@ -20,7 +20,7 @@ variable {ψ ω : E → EReal} {σ : ℝ}
 /-- The constrained-potential spelling
 `x ↦ (ω + δ_(effective_domain ψ))(x) + ψ(x)` agrees pointwise with the raw composite objective
 `x ↦ ψ(x) + ω(x)`. -/
-private theorem constrainedPotentialAdd_psi_eq_compositeObjective
+theorem constrainedPotentialAdd_psi_eq_compositeObjective
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ) :
     (fun x ↦ ω x + (δ_ (effective_domain ψ)) x + ψ x) = (fun x ↦ ψ x + ω x) := by
   funext x
@@ -42,7 +42,7 @@ private theorem constrainedPotentialAdd_psi_eq_compositeObjective
 
 /-- The raw composite objective inherits `σ`-strong convexity from the
 constrained potential `ω + δ_(effective_domain ψ)` and the convex perturbation `ψ`. -/
-private theorem compositeObjectiveStronglyConvex
+theorem compositeObjectiveStronglyConvex
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ)
     (hψ_proper : IsProperExtendedRealFunction ψ) (hψ_convex : is_convex_function ψ) :
     is_strongly_convex_function (fun x ↦ ψ x + ω x) σ := by
@@ -70,7 +70,7 @@ private theorem compositeObjectiveStronglyConvex
 
 /-- The composite objective is proper because `ψ` supplies one feasible
 point and `ω` is finite on `effective_domain ψ`. -/
-private theorem compositeObjectiveProper
+theorem compositeObjectiveProper
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ)
     (hψ_proper : IsProperExtendedRealFunction ψ) :
     IsProperExtendedRealFunction (fun x ↦ ψ x + ω x) := by
@@ -87,7 +87,7 @@ private theorem compositeObjectiveProper
 
 /-- Lower semicontinuity of `ψ + ω` comes from lower semicontinuity of the
 summands and the fact that neither summand ever takes the value `-∞`. -/
-private theorem compositeObjectiveClosed
+theorem compositeObjectiveClosed
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ)
     (hψ_proper : IsProperExtendedRealFunction ψ) (hψ_closed : LowerSemicontinuous ψ) :
     LowerSemicontinuous (fun x ↦ ψ x + ω x) := by
@@ -344,7 +344,7 @@ private theorem existsUnique_isMinOn_univ_of_closed_strongly_convex_normed
     hxStarMinReal hyMinReal hxStar hy_dom).symm
 
 /-- Every global minimizer of `x ↦ ψ x + ω x` belongs to `dom(ψ)`. -/
-private theorem compositeMinimizer_mem_effectiveDomain
+theorem compositeMinimizer_mem_effectiveDomain
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ)
     (hψ_proper : IsProperExtendedRealFunction ψ)
     {xStar : E} (hxStar : IsMinOn (fun x ↦ ψ x + ω x) Set.univ xStar) :
@@ -480,7 +480,7 @@ theorem composite_minimizer_mem_domains
 
 /-- The composite problem has a unique global minimizer, and that minimizer
 lies in `dom(ψ)`. -/
-private theorem existsUnique_composite_minimizer_mem_effectiveDomain
+theorem existsUnique_composite_minimizer_mem_effectiveDomain
     (hω : IsBregmanPotentialOn ω (effective_domain ψ) σ)
     (hψ_proper : IsProperExtendedRealFunction ψ) (hψ_closed : LowerSemicontinuous ψ)
     (hψ_convex : is_convex_function ψ) :

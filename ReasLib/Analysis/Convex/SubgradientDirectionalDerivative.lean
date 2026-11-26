@@ -364,3 +364,33 @@ lemma exists_dualSubgradient_eq_directionalDerivative_apply_of_subsingleton
     _ = (g d : EReal) := by simpa using congrArg (fun k : StrongDual ℝ E ↦ (k d : EReal)) hh_eq
 
 end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A proper convex extended-real function on a real normed space has an algebraic
+subgradient at every interior point of its effective domain. -/
+theorem subdifferential_nonempty_of_proper_at_interior
+    {f : E → EReal} (hproper : IsProperExtendedRealFunction f) {x : E}
+    (hconvex : is_convex_function f) (hx : x ∈ interior (effective_domain f)) :
+    Set.Nonempty (subdifferential f x) := by
+  by_cases hnonzero : ∃ d : E, d ≠ 0
+  · rcases hnonzero with ⟨d, hd⟩
+    rcases @existsDominatedLinearFunctional_eqDirectionalDerivative E _ _ f hproper x d
+        hconvex hx hd with ⟨ζ, hζ_dom, -⟩
+    exact ⟨ζ, @dominatedLinearFunctional_memSubdifferential E _ _ f hproper x
+      hconvex hx ζ hζ_dom⟩
+  · -- When all vectors are zero, the zero functional satisfies the support inequality.
+    refine ⟨0, ?_⟩
+    rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
+    refine ⟨interior_subset hx, ?_⟩
+    intro y hy
+    have hzero (v : E) : v = 0 := by
+      by_contra hv
+      exact hnonzero ⟨v, hv⟩
+    have hyx : y = x := (hzero y).trans (hzero x).symm
+    subst y
+    simp
+
+end

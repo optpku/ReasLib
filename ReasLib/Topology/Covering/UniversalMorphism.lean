@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Topology.Covering.Universal
+public import ReasLib.Topology.Covering.Regular
 public import ReasLib.Topology.Covering.Morphism
 
 public section
@@ -29,6 +30,19 @@ theorem mapOfEq_range_eq_bot
     letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
     exact Subsingleton.elim γ 1
   rw [hγ, map_one, MonoidHom.one_apply]
+
+/-- For a universal covering, the image subgroup `p_*(π₁(E, e))` is trivial,
+since the total space is simply connected. -/
+theorem fundamentalGroup_map_range_eq_bot (hp : IsUniversalCoveringMap p) (e : E) :
+    (FundamentalGroup.map p e).range = ⊥ := by
+  rw [FundamentalGroup.mapOfEq_rfl e]
+  exact hp.mapOfEq_range_eq_bot (p e) ⟨e, rfl⟩
+
+/-- A universal covering map is regular at every chosen basepoint because the trivial
+image of the fundamental group of the total space is normal. -/
+theorem isRegularCoveringMap (hp : IsUniversalCoveringMap p) (e : E) :
+    IsRegularCoveringMap p e :=
+  ⟨hp.isPathConnectedCoveringMap, hp.fundamentalGroup_map_range_eq_bot e ▸ Subgroup.normal_bot⟩
 
 variable [LocallyPathConnectedSpace E]
 

@@ -124,6 +124,24 @@ open scoped InnerProductSpace Pointwise
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The primal support function of a nonempty set is strictly above `-∞` in every direction. -/
+theorem bot_lt_support_function_primal (C : Set E) (hC : C.Nonempty) (u : E) :
+    (⊥ : EReal) < support_function_primal C u :=
+  bot_lt_support_function C hC ((innerₗ E).flip u)
+
+/-- The primal support function of a nonempty set is proper: it never takes the value `-∞`
+and its value in the zero direction is zero. -/
+theorem isProper_support_function_primal (C : Set E) (hC : C.Nonempty) :
+    IsProperExtendedRealFunction (support_function_primal C) := by
+  refine ⟨fun u ↦ ne_of_gt (bot_lt_support_function_primal C hC u), ⟨0, ?_⟩⟩
+  rw [mem_effective_domain, support_function_primal_zero_eq_zero_of_nonempty hC]
+  exact EReal.coe_lt_top 0
+
+/-- A primal support function is proper whenever the underlying set is known to be nonempty. -/
+instance instIsProperExtendedRealFunctionSupportFunctionPrimal (C : Set E) [Fact C.Nonempty] :
+    IsProperExtendedRealFunction (support_function_primal C) :=
+  isProper_support_function_primal C Fact.out
+
 /-- The extended-real inner-product image of a Minkowski sum in a fixed direction is the
 pairwise-sum image of the two inner-product images. -/
 private lemma inner_image_add_eq_image2_add (C D : Set E) (u : E) :

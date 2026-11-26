@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
-import ReasLib.Analysis.Convex.Cone
+import ReasLib.Analysis.Convex.Cone.Span
 import ReasLib.Analysis.Convex.Set
 
 @[expose] public section
