@@ -31,3 +31,27 @@ theorem IsLocalMinOn.inner_gradient_sub_nonneg (J : H → ℝ) {C : Set H} {fSta
     hmin.hasFDerivWithinAt_nonneg hJ.hasFDerivAt.hasFDerivWithinAt h_tangent
   rw [hJ.hasGradientAt.fderiv_apply] at h_nonneg
   exact h_nonneg
+
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+variable {C : Set E}
+
+/-- At a minimizer `a` on a convex set `C`, the vector representing a within-derivative
+has nonnegative inner product with every feasible displacement `u - a`. -/
+lemma mirrorDescentGradientNonnegOfIsMinOn
+    {F : E → ℝ} {a u grad : E} (hC : Convex ℝ C) (ha : a ∈ C) (hu : u ∈ C)
+    (hmin : IsMinOn F C a)
+    (hderiv : HasFDerivWithinAt F ((InnerProductSpace.toDual ℝ E) grad) C a) :
+    0 ≤ inner ℝ grad (u - a) := by
+  have hlocal : IsLocalMinOn F C a := hmin.localize
+  have hsegment : segment ℝ a u ⊆ C := hC.segment_subset ha hu
+  have hdir : u - a ∈ posTangentConeAt C a :=
+    sub_mem_posTangentConeAt_of_segment_subset hsegment
+  have hnonneg :
+      0 ≤ ((InnerProductSpace.toDual ℝ E) grad) (u - a) :=
+    hlocal.hasFDerivWithinAt_nonneg hderiv hdir
+  simpa [InnerProductSpace.toDual_apply_apply] using hnonneg
+
+end

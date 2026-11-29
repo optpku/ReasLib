@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Real.Sign
 public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -77,6 +78,59 @@ theorem sub_mul_le_abs_sub_of_abs_le_one (f0 f1 m : ℝ) (hm : |m| ≤ 1) :
     _ ≤ |f0 - f1| * 1 := mul_le_mul_of_nonneg_left hm (abs_nonneg _)
     _ = |f0 - f1| := mul_one _
     _ = |f1 - f0| := abs_sub_comm _ _
+
+/-- The right slope of absolute value, equal to `1` at zero. -/
+noncomputable def absRightSlope (z : ℝ) : ℝ := if z < 0 then -1 else 1
+
+/-- The left slope of absolute value, equal to `-1` at zero. -/
+noncomputable def absLeftSlope (z : ℝ) : ℝ := if 0 < z then 1 else -1
+
+/-- The absolute value after a nonnegative right step that does not cross zero is linear
+with slope `absRightSlope z`. -/
+lemma abs_add_eq_add_absRightSlope_mul (z t : ℝ) (ht : 0 ≤ t)
+    (htle : z < 0 → t ≤ -z) :
+    |z + t| = |z| + absRightSlope z * t := by
+  by_cases hz : z < 0
+  · have hzt : z + t ≤ 0 := by linarith [htle hz]
+    have hsign : absRightSlope z = -1 := by
+      simp [absRightSlope, hz]
+    have habs : |z| = -z := abs_of_neg hz
+    have habs2 : |z + t| = -(z + t) := abs_of_nonpos hzt
+    simp [habs, habs2, hsign, add_comm]
+  · have hz' : 0 ≤ z := le_of_not_gt hz
+    have hzt : 0 ≤ z + t := by linarith
+    have hsign : absRightSlope z = 1 := by
+      simp [absRightSlope, hz]
+    have habs : |z| = z := abs_of_nonneg hz'
+    have habs2 : |z + t| = z + t := abs_of_nonneg hzt
+    simp [habs, habs2, hsign]
+
+/-- The absolute value after a nonnegative left step that does not cross zero is linear
+with slope `absLeftSlope z`. -/
+lemma abs_sub_eq_sub_absLeftSlope_mul (z t : ℝ) (ht : 0 ≤ t)
+    (htle : 0 < z → t ≤ z) :
+    |z - t| = |z| - absLeftSlope z * t := by
+  by_cases hz : 0 < z
+  · have hzt : 0 ≤ z - t := by linarith [htle hz]
+    have hsign : absLeftSlope z = 1 := by
+      simp [absLeftSlope, hz]
+    have habs : |z| = z := abs_of_pos hz
+    have habs2 : |z - t| = z - t := abs_of_nonneg hzt
+    calc
+      |z - t| = z - t := habs2
+      _ = |z| - absLeftSlope z * t := by
+        simp [habs, hsign]
+  · have hz' : z ≤ 0 := le_of_not_gt hz
+    have hzt : z - t ≤ 0 := by linarith [ht]
+    have hsign : absLeftSlope z = -1 := by
+      simp [absLeftSlope, hz]
+    have habs : |z| = -z := abs_of_nonpos hz'
+    have habs2 : |z - t| = -(z - t) := abs_of_nonpos hzt
+    calc
+      |z - t| = -(z - t) := habs2
+      _ = -z + t := by ring
+      _ = |z| - absLeftSlope z * t := by
+        simp [habs, hsign, sub_eq_add_neg, add_comm]
 
 /-- Multiplying a real difference by its sign gives the absolute difference. -/
 theorem sub_mul_sign_eq_abs_sub (f0 f1 : ℝ) :

@@ -3,8 +3,11 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import ReasLib.LinearAlgebra.Hyperplane
+public import ReasLib.Topology.MetricSpace.BestApproximation
 
 /-!
 # Affine hyperplanes in real inner product spaces
@@ -30,6 +33,50 @@ with the normal vector `a` equals the offset `b`. -/
     x ∈ hyperplane a b ↔ ⟪a, x⟫ = b := by
   rw [hyperplane, AffineSubspace.mem_comap]
   simp
+
+@[expose] public section
+
+/-- The level set of the real inner-product functional `x ↦ ⟪x, u⟫_ℝ` at `η`. -/
+noncomputable def innerProductLevelSet (u : E) (η : ℝ) : Set E :=
+  LinearMap.levelSet (innerSLFlip ℝ u).toLinearMap η
+
+/-- The inner-product level set is the fiber of the real linear functional
+`x ↦ ⟪x, u⟫_ℝ` at `η`. -/
+theorem innerProductLevelSet_eq_levelSet (u : E) (η : ℝ) :
+    innerProductLevelSet u η = LinearMap.levelSet (innerSLFlip ℝ u).toLinearMap η :=
+  rfl
+
+/-- A point `x` lies in the inner-product level set at `η` exactly when
+`⟪x, u⟫_ℝ = η`. -/
+theorem mem_innerProductLevelSet_iff {u x : E} {η : ℝ} :
+    x ∈ innerProductLevelSet u η ↔ ⟪x, u⟫ = η := by
+  rw [innerProductLevelSet, LinearMap.mem_levelSet_iff]
+  change (innerSLFlip ℝ u) x = η ↔ _
+  rw [innerSLFlip_apply_apply]
+
+/-- Every level set of a continuous real inner-product functional is closed. -/
+theorem isClosed_innerProductLevelSet (u : E) (η : ℝ) :
+    IsClosed (innerProductLevelSet u η) := by
+  -- The defining equation gives the preimage of the closed singleton `{η}`.
+  have hlevel : innerProductLevelSet u η = (innerSLFlip ℝ u) ⁻¹' ({η} : Set ℝ) := by
+    ext x
+    rw [mem_innerProductLevelSet_iff, Set.mem_preimage, Set.mem_singleton_iff,
+      innerSLFlip_apply_apply]
+  rw [hlevel]
+  exact isClosed_singleton.preimage (innerSLFlip ℝ u).continuous
+
+/-- The hyperplane through `x` with normal vector `u`, given by the level set
+`{y | ⟪y, u⟫_ℝ = ⟪x, u⟫_ℝ}`. -/
+noncomputable def innerProductLevelSetThrough (x u : E) : Set E :=
+  innerProductLevelSet u (inner ℝ x u)
+
+/-- A point `y` lies in the hyperplane through `x` with normal vector `u` exactly when
+their inner products with `u` agree. -/
+theorem mem_innerProductLevelSetThrough_iff {x u y : E} :
+    y ∈ innerProductLevelSetThrough x u ↔ ⟪y, u⟫ = ⟪x, u⟫ := by
+  rw [innerProductLevelSetThrough, mem_innerProductLevelSet_iff]
+
+end
 
 section
 
@@ -120,5 +167,93 @@ lemma rank_one_section_norm_sq_split (a x u : E) (ha : a ≠ 0) :
   have hc_eq : rank_one_section a x (‖a‖ ^ 2) ⟪a, u⟫ - x = c := by
     simp [rank_one_section, c]
   simpa [r, hc_eq] using hsplit
+
+end
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- For a nonzero normal vector `u`, subtracting the normal correction from `x` sends it
+onto the closed hyperplane with normal `u` and offset `η`. -/
+private lemma orthogonal_foot_mem_closedHyperplane (x u : H) (η : ℝ) (hu : u ≠ 0) :
+    x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u ∈ innerProductLevelSet u η := by
+  have hscalar : (η - ⟪x, u⟫) / ‖u‖ ^ 2 = -((⟪x, u⟫ - η) / ‖u‖ ^ 2) := by
+    rw [← neg_sub (⟪x, u⟫) η, neg_div]
+  have hfoot : rank_one_section u x (‖u‖ ^ 2) η =
+      x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u := by
+    rw [rank_one_section, real_inner_comm x u, hscalar, neg_smul]
+    exact (sub_eq_add_neg x _).symm
+  rw [mem_innerProductLevelSet_iff, ← hfoot]
+  exact (real_inner_comm u _).trans (inner_rank_one_section_eq u x hu η)
+
+/-- The distance from `x` to its orthogonal foot on
+`innerProductLevelSet u η` is the normalized absolute inner-product defect. -/
+private lemma dist_to_orthogonal_foot_eq_abs_inner_sub_div_norm (x u : H) (η : ℝ) (hu : u ≠ 0) :
+    dist x (x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u) = |⟪x, u⟫ - η| / ‖u‖ := by
+  have hu_norm : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
+  -- Collapse the distance to the norm of the normal correction vector.
+  calc
+    dist x (x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u)
+        = ‖((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u‖ := by
+            rw [dist_eq_norm]
+            simp
+    _ = |(⟪x, u⟫ - η) / ‖u‖ ^ 2| * ‖u‖ := by
+            rw [norm_smul, Real.norm_eq_abs]
+    _ = (|⟪x, u⟫ - η| / (‖u‖ ^ 2)) * ‖u‖ := by
+            rw [abs_div, abs_of_nonneg (sq_nonneg ‖u‖)]
+    _ = |⟪x, u⟫ - η| / ‖u‖ := by
+            field_simp [pow_two, hu_norm]
+
+/-- For a nonzero normal vector `u`, every point of `innerProductLevelSet u η` is at least the
+normalized absolute inner-product defect away from `x`. -/
+private lemma abs_inner_sub_div_norm_le_dist_of_mem_closedHyperplane
+    (x y u : H) (η : ℝ) (hu : u ≠ 0) (hy : y ∈ innerProductLevelSet u η) :
+    |⟪x, u⟫ - η| / ‖u‖ ≤ dist x y := by
+  have hu_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  have hy_eq : ⟪y, u⟫ = η := mem_innerProductLevelSet_iff.mp hy
+  have hinner : ⟪x, u⟫ - η = ⟪x - y, u⟫ := by
+    calc
+      ⟪x, u⟫ - η = ⟪x, u⟫ - ⟪y, u⟫ := by
+        rw [hy_eq]
+      _ = ⟪x - y, u⟫ := by
+        rw [inner_sub_left]
+  have hcs : |⟪x - y, u⟫| ≤ ‖x - y‖ * ‖u‖ := abs_real_inner_le_norm (x - y) u
+  have hdiv : |⟪x - y, u⟫| / ‖u‖ ≤ ‖x - y‖ := by
+    exact (div_le_iff₀ hu_pos).2 hcs
+  -- Replace the inner-product defect by the hyperplane equation and identify distance with a norm.
+  simpa [hinner, dist_eq_norm] using hdiv
+
+/-- The distance from `x` to the closed hyperplane `innerProductLevelSet u η` with nonzero
+normal `u` is the absolute inner-product defect `⟪x, u⟫ - η` divided by `‖u‖`. -/
+public theorem Metric.infDist_innerProductLevelSet (x u : H) (η : ℝ) (hu : u ≠ 0) :
+    Metric.infDist x (innerProductLevelSet u η) = |⟪x, u⟫ - η| / ‖u‖ := by
+  let p := x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u
+  have hp : p ∈ innerProductLevelSet u η := by
+    simpa [p] using orthogonal_foot_mem_closedHyperplane x u η hu
+  have hs : (innerProductLevelSet u η).Nonempty := ⟨p, hp⟩
+  have hupper : Metric.infDist x (innerProductLevelSet u η) ≤ |⟪x, u⟫ - η| / ‖u‖ := by
+    -- The explicit projection witness gives the required upper bound.
+    calc
+      Metric.infDist x (innerProductLevelSet u η) ≤ dist x p := Metric.infDist_le_dist_of_mem hp
+      _ = |⟪x, u⟫ - η| / ‖u‖ := by
+        simpa [p] using dist_to_orthogonal_foot_eq_abs_inner_sub_div_norm x u η hu
+  have hlower : |⟪x, u⟫ - η| / ‖u‖ ≤ Metric.infDist x (innerProductLevelSet u η) := by
+    -- Every point of the hyperplane satisfies the Cauchy-Schwarz lower bound.
+    rw [Metric.le_infDist hs]
+    intro y hy
+    exact abs_inner_sub_div_norm_le_dist_of_mem_closedHyperplane x y u η hu hy
+  exact le_antisymm hupper hlower
+
+/-- In a real inner product space, correcting `x` along a nonzero normal `u`
+gives a best approximation to `x` on the level set at offset `η`. -/
+public theorem isBestApproximation_innerProductLevelSet_orthogonalFoot
+    (u : H) (η : ℝ) (hu : u ≠ 0) (x : H) :
+    IsBestApproximation x (innerProductLevelSet u η)
+      (x - ((⟪x, u⟫ - η) / ‖u‖ ^ 2) • u) := by
+  rw [isBestApproximation_iff_mem_and_dist_eq_infDist]
+  refine ⟨orthogonal_foot_mem_closedHyperplane x u η hu, ?_⟩
+  rw [dist_to_orthogonal_foot_eq_abs_inner_sub_div_norm x u η hu,
+    Metric.infDist_innerProductLevelSet x u η hu]
 
 end

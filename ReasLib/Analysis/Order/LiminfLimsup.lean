@@ -599,3 +599,19 @@ public theorem Real.liminf_limsup_eq_of_sub (u v : ℕ → ℝ)
         apply Filter.limsup_congr
         exact Filter.Eventually.of_forall fun n ↦ by ring
       _ = limsup v atTop := h_add.2
+
+/-- Adding an extended-real function that tends to zero along a nontrivial filter leaves
+the limsup unchanged. -/
+public lemma ENNReal.limsup_add_tendsto_zero_right {α : Type*} {F : Filter α} [F.NeBot]
+    (f g : α → EReal) (hg : Tendsto g F (nhds (0 : EReal))) :
+    limsup (fun x ↦ f x + g x) F = limsup f F := by
+  change limsup (f + g) F = limsup f F
+  have hlimsup_g : limsup g F = 0 := hg.limsup_eq
+  have hliminf_g : liminf g F = 0 := hg.liminf_eq
+  apply le_antisymm
+  · -- The upper bound comes from the limsup of the perturbation.
+    simpa only [hlimsup_g, add_zero] using
+      (EReal.limsup_add_le (u := f) (v := g) (f := F)
+        (Or.inr (by rw [hlimsup_g]; simp)) (Or.inr (by rw [hlimsup_g]; simp)))
+  · -- The lower bound uses the liminf of the perturbation.
+    simpa only [hliminf_g, add_zero] using (EReal.le_limsup_add (u := f) (v := g) (f := F))

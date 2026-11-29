@@ -124,3 +124,115 @@ theorem supplyConstantModes_eq_literal :
         ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual] <;> norm_num
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Upper.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+
+/-- At the upper endpoint `187/100` of the memory-six ADMM certificate, the two
+constant-mode columns of the supply matrix agree with all thirty-two exact
+rational entries of the tabulated action matrix. -/
+theorem supplyConstantModes_eq_literal :
+    supplyConstantModes caseTwo (endpointGamma caseTwo .upper) = literalAction := by
+  apply Matrix.ext
+  rintro ⟨i, a⟩ b
+  fin_cases b
+  · change supplyConstantModes caseTwo (endpointGamma caseTwo .upper) (i, a) 0 =
+      literalAction (i, a) 0
+    rw [supplyConstantModes_zero]
+    fin_cases i <;> fin_cases a <;> simp (disch := decide) <;> norm_num
+  · change supplyConstantModes caseTwo (endpointGamma caseTwo .upper) (i, a) 1 =
+      literalAction (i, a) 1
+    rw [supplyConstantModes_one]
+    fin_cases i <;> fin_cases a <;>
+      simp (disch := decide) [sum_block, Fin.sum_univ_succ, actionLag,
+        ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual] <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+
+/-- At the lower endpoint `187/100` of the memory-eight ADMM certificate, the
+supply matrix acting on the two constant modes agrees with all forty exact
+rational entries of the tabulated action matrix. -/
+theorem supplyConstantModes_eq_literal :
+    supplyConstantModes caseThree (endpointGamma caseThree .lower) = literalAction := by
+  apply Matrix.ext
+  rintro ⟨i, a⟩ b
+  fin_cases b
+  · change supplyConstantModes caseThree (endpointGamma caseThree .lower) (i, a) 0 =
+      literalAction (i, a) 0
+    rw [supplyConstantModes_zero]
+    fin_cases i <;> fin_cases a <;> simp (disch := decide) <;> norm_num
+  · change supplyConstantModes caseThree (endpointGamma caseThree .lower) (i, a) 1 =
+      literalAction (i, a) 1
+    rw [supplyConstantModes_one]
+    fin_cases i <;> fin_cases a <;>
+      simp (disch := decide) [sum_block, Fin.sum_univ_succ, actionLag,
+        ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual] <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+
+/-- At the lower endpoint `17/10` of the memory-six ADMM certificate, the
+supply matrix acting on the two constant modes agrees with all thirty-two exact
+rational entries of the tabulated action matrix. -/
+theorem supplyConstantModes_eq_literal :
+    supplyConstantModes caseTwo (endpointGamma caseTwo .lower) = literalAction := by
+  apply Matrix.ext
+  rintro ⟨i, a⟩ b
+  fin_cases b
+  · change supplyConstantModes caseTwo (endpointGamma caseTwo .lower) (i, a) 0 =
+      literalAction (i, a) 0
+    rw [supplyConstantModes_zero]
+    fin_cases i <;> fin_cases a <;> simp (disch := decide) <;> norm_num
+  · change supplyConstantModes caseTwo (endpointGamma caseTwo .lower) (i, a) 1 =
+      literalAction (i, a) 1
+    rw [supplyConstantModes_one]
+    fin_cases i <;> fin_cases a <;>
+      simp (disch := decide) [sum_block, Fin.sum_univ_succ, actionLag,
+        ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual] <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.MatrixBridge
+
+open MatrixAssembly
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 16000000 in
+
+/-- At the lower endpoint `3/2` of the memory-two ADMM certificate, the supply
+matrix acting on the two constant modes agrees with all sixteen exact rational
+entries of the tabulated action matrix. -/
+theorem supplyConstantModes_eq_literal :
+    supplyConstantModes caseOne (endpointGamma caseOne .lower) = literalAction := by
+  apply Matrix.ext
+  rintro ⟨i, a⟩ b
+  fin_cases b
+  · change supplyConstantModes caseOne (endpointGamma caseOne .lower) (i, a) 0 =
+      literalAction (i, a) 0
+    rw [supplyConstantModes_zero]
+    fin_cases i <;> fin_cases a <;> simp (disch := decide) <;> norm_num <;> decide +kernel
+  · change supplyConstantModes caseOne (endpointGamma caseOne .lower) (i, a) 1 =
+      literalAction (i, a) 1
+    rw [supplyConstantModes_one]
+    fin_cases i <;> fin_cases a <;>
+      simp (disch := decide) [sum_block, Fin.sum_univ_succ, actionLag,
+        ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual] <;> norm_num <;> decide +kernel
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.MatrixBridge

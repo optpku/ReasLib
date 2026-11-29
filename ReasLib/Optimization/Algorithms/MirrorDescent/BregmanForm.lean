@@ -1,5 +1,10 @@
 module
 
+public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
+public import ReasLib.Optimization.Problems.ConstrainedProblem
+import ReasLib.Analysis.Convex.Distance
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Iteration
 public import ReasLib.Analysis.Optimization.Bregman
 public import ReasLib.Optimization.Problems.CompositeProblem
@@ -298,5 +303,283 @@ lemma mirrorCLinearPenaltyData
     MirrorC.isConvexFunction_add_toEReal_linear (step • sn) hconvex hproper⟩
 
 end
+
+end
+
+noncomputable section
+
+open scoped Gradient
+open ReasLib.Optimization.Algorithms
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
+variable {g : ℕ → E} {t : ℕ → ℝ}
+
+/-- The finite linear cost with direction `step • grad` plus the extended-real indicator of `C`. -/
+def mirrorDescentLinearIndicator (C : Set E) (grad : E) (step : ℝ) : E → EReal :=
+  fun u ↦ (((inner ℝ (step • grad) u : ℝ) : EReal) + (δ_ C) u)
+
+/-- The linear-plus-indicator penalty of a constrained convex problem is proper and convex,
+and its effective domain is the feasible set `C`. -/
+lemma mirrorDescentLinearIndicatorData
+    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) (k : ℕ) :
+    IsProperExtendedRealFunction (mirrorDescentLinearIndicator C (g k) (t k)) ∧
+      is_convex_function (mirrorDescentLinearIndicator C (g k) (t k)) ∧
+      effective_domain (mirrorDescentLinearIndicator C (g k) (t k)) = C := by
+  have hlinearConvex :
+      ConvexOn ℝ Set.univ (fun u : E ↦ inner ℝ (t k • g k) u) := by
+    -- The real-valued linear form is affine, hence convex on all of `E`.
+    refine ⟨convex_univ, ?_⟩
+    intro x hx y hy a b ha hb hab
+    refine le_of_eq ?_
+    simp [smul_eq_mul, inner_add_right, inner_smul_right]
+  have hlinearConvexEReal :
+      is_convex_function (fun u : E ↦ (((inner ℝ (t k • g k) u : ℝ) : EReal))) :=
+    Function.toEReal_isConvexFunction hlinearConvex
+  have hlinear_ne_bot :
+      ∀ u : E, (((inner ℝ (t k • g k) u : ℝ) : EReal)) ≠ ⊥ := by
+    intro u
+    simp
+  have hindicatorConvex :
+      is_convex_function (δ_ C) :=
+    extendedIndicator_isConvexFunction_of_convex C h_problem.feasible_convex
+  have hindicator_ne_bot :
+      ∀ u : E, (δ_ C) u ≠ ⊥ := by
+    intro u
+    by_cases hu : u ∈ C <;> simp [hu]
+  constructor
+  · constructor
+    · intro u
+      by_cases hu : u ∈ C
+      · simp [mirrorDescentLinearIndicator, hu]
+      · simp [mirrorDescentLinearIndicator, hu]
+    · rcases h_problem.feasible_nonempty with ⟨u, huC⟩
+      refine ⟨u, ?_⟩
+      -- Any feasible point makes the indicator vanish, so the linear term is finite there.
+      simp [mirrorDescentLinearIndicator, huC]
+  constructor
+  · -- Combine convexity of the linear lift with convexity of the feasible-set indicator.
+    simpa [mirrorDescentLinearIndicator, Pi.add_apply] using
+      is_convex_function_pointwise_add
+        hlinearConvexEReal hindicatorConvex hlinear_ne_bot hindicator_ne_bot
+  · -- Outside `C` the indicator is `⊤`, and on `C` only the finite linear term remains.
+    ext u
+    by_cases hu : u ∈ C <;> simp [mirrorDescentLinearIndicator, hu, effective_domain]
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+variable {f ω : E → EReal} {C : Set E}
+variable {x g : ℕ → E} {t : ℕ → ℝ}
+
+/-- At a feasible point, the finite second-prox objective equals the real mirror-descent update
+objective plus an offset depending only on the potential and base point `x`. -/
+lemma mirrorDescentSecondProxObjective_eq_update_plusConst_of_mem
+    (ω : E → EReal) (C : Set E) (x grad y : E) (step : ℝ) (_hy : y ∈ C) :
+    inner ℝ (step • grad) y + B[ω] y x =
+      MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) x grad step y +
+        (inner ℝ (∇ (fun z ↦ (ω z).toReal) x) x - (ω x).toReal) := by
+  -- Expanding the Bregman term exposes the mirror-descent objective plus the fixed offset.
+  rw [MirrorDescent.mirror_descent_update_objective_apply, bregmanDistance_def]
+  rw [inner_sub_right, inner_sub_left]
+  ring
+
+/-- The next mirror-descent iterate minimizes the second-prox objective on the whole space
+when the linear cost includes the feasible-set indicator. -/
+lemma mirrorDescentSecondProxObjective_isMinOnUniv
+    (h_traj :
+      MirrorDescent.is_mirror_descent_trajectory
+        (fun y ↦ (f y).toReal) (fun y ↦ (ω y).toReal) C x g t)
+    (k : ℕ) :
+    IsMinOn (secondProxObjective (mirrorDescentLinearIndicator C (g k) (t k)) ω (x k))
+      Set.univ (x (k + 1)) := by
+  rw [isMinOn_univ_iff]
+  intro y
+  rw [SecondProxObjective.apply, SecondProxObjective.apply]
+  by_cases hy : y ∈ C
+  · -- On feasible points, both objectives differ by the same constant, so the trajectory
+    -- minimizer transfers directly.
+    let c : ℝ :=
+      inner ℝ (∇ (fun z ↦ (ω z).toReal) (x k)) (x k) - (ω (x k)).toReal
+    have hxNext : x (k + 1) ∈ C := h_traj.mem_feasible_set (k + 1)
+    have hmin :
+        MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) (x (k + 1)) ≤
+          MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) y :=
+      (isMinOn_iff.mp (h_traj.isMinOn k)) y hy
+    have hxNext_eq :
+        mirrorDescentLinearIndicator C (g k) (t k) (x (k + 1)) + B[ω] (x (k + 1)) (x k) =
+          (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k)
+              (x (k + 1)) + c : ℝ)) : EReal) := by
+      calc
+        mirrorDescentLinearIndicator C (g k) (t k) (x (k + 1)) + B[ω] (x (k + 1)) (x k)
+            = ((((inner ℝ (t k • g k) (x (k + 1)) : ℝ)) : EReal) +
+                B[ω] (x (k + 1)) (x k)) := by
+                  simp [mirrorDescentLinearIndicator, hxNext]
+        _ = (((inner ℝ (t k • g k) (x (k + 1)) +
+                B[ω] (x (k + 1)) (x k) : ℝ)) : EReal) := by
+              rw [← EReal.coe_add]
+        _ = (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k)
+                (x (k + 1)) + c : ℝ)) : EReal) := by
+              rw [mirrorDescentSecondProxObjective_eq_update_plusConst_of_mem
+                (ω := ω) (C := C) (x := x k) (grad := g k) (y := x (k + 1)) (step := t k) hxNext]
+    have hy_eq :
+        mirrorDescentLinearIndicator C (g k) (t k) y + B[ω] y (x k) =
+          (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) y +
+              c : ℝ)) : EReal) := by
+      calc
+        mirrorDescentLinearIndicator C (g k) (t k) y + B[ω] y (x k)
+            = ((((inner ℝ (t k • g k) y : ℝ)) : EReal) + B[ω] y (x k)) := by
+                  simp [mirrorDescentLinearIndicator, hy]
+        _ = (((inner ℝ (t k • g k) y + B[ω] y (x k) : ℝ)) : EReal) := by
+              rw [← EReal.coe_add]
+        _ = (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) y +
+                c : ℝ)) : EReal) := by
+              rw [mirrorDescentSecondProxObjective_eq_update_plusConst_of_mem
+                (ω := ω) (C := C) (x := x k) (grad := g k) (y := y) (step := t k) hy]
+    have hminE :
+        (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k)
+            (x (k + 1)) + c : ℝ)) : EReal) ≤
+          (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) y +
+              c : ℝ)) : EReal) := by
+      exact EReal.coe_le_coe_iff.mpr (by linarith [hmin])
+    calc
+      mirrorDescentLinearIndicator C (g k) (t k) (x (k + 1)) + B[ω] (x (k + 1)) (x k)
+          = (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k)
+                (x (k + 1)) + c : ℝ)) : EReal) := hxNext_eq
+      _ ≤ (((MirrorDescent.mirror_descent_update_objective (fun z ↦ (ω z).toReal) (x k) (g k) (t k) y +
+                c : ℝ)) : EReal) := hminE
+      _ = mirrorDescentLinearIndicator C (g k) (t k) y + B[ω] y (x k) := hy_eq.symm
+  · -- Outside `C`, the indicator is `⊤`, so the second-prox objective is automatically larger.
+    have hy_top : mirrorDescentLinearIndicator C (g k) (t k) y = ⊤ := by
+      simp [mirrorDescentLinearIndicator, hy]
+    have hright_top :
+        (mirrorDescentLinearIndicator C (g k) (t k) y + B[ω] y (x k) : EReal) = ⊤ := by
+      rw [hy_top]
+      simpa using EReal.top_add_of_ne_bot (EReal.coe_ne_bot (B[ω] y (x k)))
+    calc
+      mirrorDescentLinearIndicator C (g k) (t k) (x (k + 1)) + B[ω] (x (k + 1)) (x k) ≤ ⊤ := le_top
+      _ = mirrorDescentLinearIndicator C (g k) (t k) y + B[ω] y (x k) := hright_top.symm
+
+end
+
+end
+
+noncomputable section
+
+namespace ReasLib.Optimization.Algorithms.MirrorDescent
+
+open scoped Gradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable {ω : E → EReal} {C : Set E} {σ : ℝ} {xk xNext gradf : E} {t : ℝ}
+
+/-- Adding the constant `⟪∇ω(xk), xk⟫ - ω(xk)`, computed from the real part of `ω`,
+to the one-step mirror-descent objective gives the linear step term plus the Bregman
+distance from `xk` at every evaluation point. -/
+theorem mirror_descent_update_objective_add_constant_eq_bregman_form
+    (ω : E → EReal) (xk gradf : E) (t : ℝ) :
+    (fun x ↦
+      mirror_descent_update_objective (fun y ↦ (ω y).toReal) xk gradf t x +
+        (inner ℝ (∇ (fun y ↦ (ω y).toReal) xk) xk - (ω xk).toReal)) =
+      fun x ↦ inner ℝ (t • gradf) x + B[ω] x xk := by
+  funext x
+  rw [ReasLib.Optimization.Algorithms.MirrorDescent.mirror_descent_update_objective_apply,
+    bregmanDistance_def, inner_sub_left, inner_sub_right]
+  ring
+
+/-- The one-step mirror-descent objective and its Bregman form have the same
+feasible minimizers on `C`. -/
+theorem isMinOn_mirror_descent_update_objective_iff_isMinOn_bregman_form
+    (ω : E → EReal) (C : Set E) (xk xNext gradf : E) (t : ℝ) :
+    (xNext ∈ C ∧
+      IsMinOn (mirror_descent_update_objective (fun y ↦ (ω y).toReal) xk gradf t) C xNext) ↔
+      (xNext ∈ C ∧ IsMinOn (fun x ↦ inner ℝ (t • gradf) x + B[ω] x xk) C xNext) := by
+  rw [← mirror_descent_update_objective_add_constant_eq_bregman_form ω xk gradf t]
+  simp only [isMinOn_iff, add_le_add_iff_right]
+
+/-- At a feasible point `x`, the Bregman-form mirror objective equals the real part of
+`ω + δ_ C` minus the pairing with `∇ω(xk) - t • gradf`, up to the constant
+`⟪∇ω(xk), xk⟫ - ω(xk)` computed from the real part of `ω`. -/
+lemma bregmanObjective_eq_constrainedPotential_minus_pairing
+    {x : E} (hx : x ∈ C) :
+    inner ℝ (t • gradf) x + B[ω] x xk =
+      ((ω + δ_ C) x).toReal -
+        inner ℝ (∇ (fun y ↦ (ω y).toReal) xk - t • gradf) x +
+        (inner ℝ (∇ (fun y ↦ (ω y).toReal) xk) xk - (ω xk).toReal) := by
+  -- Expand the Bregman distance and collect the `x`-dependent terms into one pairing.
+  rw [bregmanDistance_def, toReal_addIndicator_eq_of_mem (ω := ω) (C := C) (xk := x) hx]
+  rw [inner_sub_right, inner_sub_left]
+  ring
+
+/-- For a Bregman potential and two feasible points, the extended-real support-gap
+inequality for `ω + δ_ C` is equivalent to the comparison of their Bregman-form
+mirror-descent objective values. -/
+lemma constrainedPotentialGap_iff_bregmanComparison
+    (hω : IsBregmanPotentialOn ω C σ)
+    {y : E} (hxNext : xNext ∈ C) (hy : y ∈ C) :
+    (((inner ℝ (∇ (fun z ↦ (ω z).toReal) xk - t • gradf) (y - xNext) : ℝ)) : EReal) ≤
+        (ω + δ_ C) y - (ω + δ_ C) xNext ↔
+      inner ℝ (t • gradf) xNext + B[ω] xNext xk ≤ inner ℝ (t • gradf) y + B[ω] y xk := by
+  let fTilde : E → EReal := ω + δ_ C
+  let g0 : E := ∇ (fun z ↦ (ω z).toReal) xk - t • gradf
+  have hxNext_eff : xNext ∈ effective_domain fTilde := by
+    simpa [fTilde, hω.effectiveDomain_add_indicator] using hxNext
+  have hy_eff : y ∈ effective_domain fTilde := by
+    simpa [fTilde, hω.effectiveDomain_add_indicator] using hy
+  have hneBot (z : E) : fTilde z ≠ ⊥ :=
+    add_extendedIndicator_apply_ne_bot ω C hω.toIsProperExtendedRealFunction.ne_bot z
+  have hxNext_val : fTilde xNext = ((fTilde xNext).toReal : EReal) :=
+    (EReal.coe_toReal (ne_of_lt (mem_effective_domain.mp hxNext_eff)) (hneBot xNext)).symm
+  have hy_val : fTilde y = ((fTilde y).toReal : EReal) :=
+    (EReal.coe_toReal (ne_of_lt (mem_effective_domain.mp hy_eff)) (hneBot y)).symm
+  have hgap_real :
+      inner ℝ g0 (y - xNext) ≤ (fTilde y).toReal - (fTilde xNext).toReal ↔
+        inner ℝ (t • gradf) xNext + B[ω] xNext xk ≤ inner ℝ (t • gradf) y + B[ω] y xk := by
+    have hxEq :
+        inner ℝ (t • gradf) xNext + B[ω] xNext xk =
+          (fTilde xNext).toReal - inner ℝ g0 xNext +
+            (inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) xk - (ω xk).toReal) := by
+      simpa [fTilde, g0] using
+        bregmanObjective_eq_constrainedPotential_minus_pairing
+          (ω := ω) (C := C) (xk := xk) (gradf := gradf) (t := t) hxNext
+    have hyEq :
+        inner ℝ (t • gradf) y + B[ω] y xk =
+          (fTilde y).toReal - inner ℝ g0 y +
+            (inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) xk - (ω xk).toReal) := by
+      simpa [fTilde, g0] using
+        bregmanObjective_eq_constrainedPotential_minus_pairing
+          (ω := ω) (C := C) (xk := xk) (gradf := gradf) (t := t) hy
+    have hinner_sub : inner ℝ g0 (y - xNext) = inner ℝ g0 y - inner ℝ g0 xNext := by
+      rw [inner_sub_right]
+    constructor
+    · intro hgap
+      linarith
+    · intro hcompare
+      linarith
+  have hgap_ereal :
+      (((inner ℝ g0 (y - xNext) : ℝ)) : EReal) ≤ fTilde y - fTilde xNext ↔
+        inner ℝ g0 (y - xNext) ≤ (fTilde y).toReal - (fTilde xNext).toReal := by
+    constructor
+    · intro hgap
+      have hgap' :
+          (((inner ℝ g0 (y - xNext) : ℝ)) : EReal) ≤
+            ((((fTilde y).toReal - (fTilde xNext).toReal : ℝ)) : EReal) := by
+        rw [hy_val, hxNext_val] at hgap
+        simpa [EReal.coe_sub] using hgap
+      exact EReal.coe_le_coe_iff.mp hgap'
+    · intro hgap
+      have hgap' :
+          (((inner ℝ g0 (y - xNext) : ℝ)) : EReal) ≤
+            ((((fTilde y).toReal - (fTilde xNext).toReal : ℝ)) : EReal) :=
+        EReal.coe_le_coe hgap
+      rw [hy_val, hxNext_val]
+      simpa [EReal.coe_sub] using hgap'
+  simpa [fTilde, g0] using hgap_ereal.trans hgap_real
+
+end ReasLib.Optimization.Algorithms.MirrorDescent
 
 end

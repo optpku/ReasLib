@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import ReasLib.Analysis.Convex.RecessionCone.Translation
 public import ReasLib.Analysis.Convex.RelativeInterior
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
@@ -234,6 +235,37 @@ theorem cone_union_translationRecessionCone_eq_closure
         mem_cone_of_tendsto_pos_limit_smul hC_closed hC_convex (fun n ↦ hyC (φ n))
           (fun n ↦ hα_pos (φ n)) hα_subseq ha_pos hscaled_subseq
       exact Or.inl hx_cone
+
+/-- A nonempty closed convex cone `K` in a real inner product space equals its translation
+recession cone, where conicity assumes stability under strictly positive real scaling. -/
+theorem translationRecessionCone_eq_self_of_isPositiveCone {K : Set 𝓗}
+    (hK_nonempty : K.Nonempty) (hK_closed : IsClosed K) (hK_convex : Convex ℝ K)
+    (hK_cone : IsPositiveCone K) : translationRecessionCone K = K := by
+  obtain ⟨x, hx⟩ := hK_nonempty
+  have h0 : (0 : 𝓗) ∈ K := by
+    -- Positive multiples of a point of `K` converge to zero, which belongs to `K` by closedness.
+    have hmem : ∀ n : ℕ, (1 / ((n : ℝ) + 1)) • x ∈ K := by
+      intro n
+      exact hK_cone.smul_subset (by positivity) (Set.smul_mem_smul_set hx)
+    have hcoeff : Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) atTop (𝓝 (0 : ℝ)) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat
+    have hlim : Tendsto (fun n : ℕ ↦ (1 / ((n : ℝ) + 1)) • x) atTop (𝓝 (0 : 𝓗)) := by
+      simpa only [zero_smul] using hcoeff.smul_const x
+    exact hK_closed.mem_of_tendsto hlim (Eventually.of_forall hmem)
+  have hAdd : K + K ⊆ K := hK_cone.convex_iff_add_subset.mp hK_convex
+  refine Set.Subset.antisymm ?_ ?_
+  · intro y hy
+    -- A recession direction translates zero to a point of `K`.
+    have hy0 : y + 0 ∈ ({y} : Set 𝓗) + K := Set.add_mem_add (by simp) h0
+    simpa only [add_zero] using (mem_translationRecessionCone_iff.mp hy) hy0
+  · intro y hy
+    rw [mem_translationRecessionCone_iff]
+    intro z hz
+    rcases Set.mem_add.mp hz with ⟨w, hw, v, hv, rfl⟩
+    have hwy : w = y := Set.mem_singleton_iff.mp hw
+    subst w
+    -- Additive closure keeps the translate by `y ∈ K` inside `K`.
+    exact hAdd (Set.add_mem_add hy hv)
 
 end
 

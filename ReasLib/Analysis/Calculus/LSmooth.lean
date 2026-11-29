@@ -39,6 +39,17 @@ theorem is_l_smooth_on_iff {f : E → ℝ} {D : Set E} {L : NNReal} :
         ∀ x ∈ D, ∀ y ∈ D, ‖fderiv ℝ f x - fderiv ℝ f y‖ ≤ (L : ℝ) * ‖x - y‖ := by
   rw [is_l_smooth_on, lipschitzOnWith_iff_norm_sub_le]
 
+/-- For a globally Lf-smooth objective, the derivative norm at xBar is at most the derivative
+norm at y plus Lf times the distance between y and xBar. -/
+theorem is_l_smooth_on.fderiv_norm_le_add
+    {f : E → ℝ} {Lf : NNReal} (hf : is_l_smooth_on f Set.univ Lf)
+    {xBar y : E} :
+    ‖fderiv ℝ f xBar‖ ≤
+      (Lf : ℝ) * ‖y - xBar‖ + ‖fderiv ℝ f y‖ := by
+  have hLip := (is_l_smooth_on_iff.mp hf).2 xBar (by simp) y (by simp)
+  rw [norm_sub_rev y xBar]
+  exact sub_le_iff_le_add.mp ((norm_sub_norm_le _ _).trans hLip)
+
 /-- Every affine functional on a real normed space is globally `0`-smooth. -/
 theorem is_l_smooth_affine_functional (b : E →L[ℝ] ℝ) (c : ℝ) :
     is_l_smooth_on (fun x ↦ b x + c) Set.univ 0 := by

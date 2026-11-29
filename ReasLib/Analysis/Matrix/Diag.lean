@@ -4,7 +4,12 @@ public import ReasLib.Order.Rearrangement
 public import Mathlib.Tactic.Linarith
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 /-!
 # Generalized diagonal matrices
@@ -13,7 +18,119 @@ An `m × n` real matrix is generalized diagonal when every entry outside the
 main diagonal vanishes.
 -/
 
+open scoped BigOperators Matrix
+
 namespace Matrix
+
+/-- The rectangular matrix with profile `d` on the common diagonal and zero entries elsewhere. -/
+@[expose] public def rectangularDiagonal {m n : ℕ} {R : Type*} [Zero R]
+    (d : Fin (min m n) → R) : Matrix (Fin m) (Fin n) R :=
+  fun i j ↦
+    if h : i.1 = j.1 then
+      d ⟨i.1, Nat.lt_min.mpr ⟨i.2, h ▸ j.2⟩⟩
+    else 0
+
+/-- The entry of a rectangular diagonal is the profile at the common coordinate when the row
+and column coordinates agree, and zero elsewhere. -/
+@[simp] public theorem rectangularDiagonal_apply {m n : ℕ} {R : Type*} [Zero R]
+    (d : Fin (min m n) → R) (i : Fin m) (j : Fin n) :
+    rectangularDiagonal d i j =
+      if h : i.1 = j.1 then
+        d ⟨i.1, Nat.lt_min.mpr ⟨i.2, h ▸ j.2⟩⟩
+      else 0 := rfl
+
+/-- Rectangular diagonal insertion is a real linear map. -/
+@[expose] public def rectangularDiagonalLinearMap (m n : ℕ) :
+    (Fin (min m n) → ℝ) →ₗ[ℝ] Matrix (Fin m) (Fin n) ℝ where
+  toFun := rectangularDiagonal
+  map_add' x y := by
+    ext i j
+    by_cases h : i.1 = j.1 <;> simp [rectangularDiagonal_apply, h]
+  map_smul' t x := by
+    ext i j
+    by_cases h : i.1 = j.1 <;> simp [rectangularDiagonal_apply, h]
+
+/-- Applying the rectangular diagonal linear map inserts the profile on the common diagonal. -/
+@[simp] public theorem rectangularDiagonalLinearMap_apply {m n : ℕ}
+    (x : Fin (min m n) → ℝ) :
+    rectangularDiagonalLinearMap m n x = rectangularDiagonal x := rfl
+
+/-- The Gram matrix of a real rectangular diagonal is diagonal with squared profile entries
+followed by zeros. -/
+public theorem rectangularDiagonal_gram {m n : ℕ}
+    (x : Fin (min m n) → ℝ) :
+    (rectangularDiagonal (m := m) (n := n) x)ᴴ * rectangularDiagonal x =
+      Matrix.diagonal
+        (fun j : Fin n ↦ if h : j.1 < min m n then x ⟨j.1, h⟩ ^ 2 else 0) := by
+  classical
+  -- Compute the Gram matrix entrywise by isolating the unique common diagonal term.
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    rw [Matrix.mul_apply]
+    by_cases hi : i.1 < m
+    · let ii : Fin m := ⟨i.1, hi⟩
+      rw [Fintype.sum_eq_single ii]
+      · -- On the diagonal, the surviving term is the square of the corresponding diagonal entry.
+        have hmin : i.1 < min m n := Nat.lt_min.mpr ⟨hi, i.2⟩
+        rw [Matrix.diagonal_apply, if_pos rfl]
+        simpa [hmin, pow_two, rectangularDiagonal, ii]
+      · intro k hk
+        -- Away from the matching row index, the summand is zero.
+        have hk' : k.1 ≠ i.1 := by
+          intro hki
+          apply hk
+          ext
+          exact hki
+        simp [rectangularDiagonal, hk']
+    · have hk' : ∀ k : Fin m, k.1 ≠ i.1 := by
+        intro k hki
+        exact hi (hki ▸ k.2)
+      have hsum :
+          (∑ k : Fin m,
+              (rectangularDiagonal (m := m) (n := n) x)ᴴ i k * rectangularDiagonal x k i) = 0 := by
+        -- If the row index lies past `m`, every entry in the `i`-th column is zero.
+        apply Fintype.sum_eq_zero
+        intro k
+        simp [rectangularDiagonal, hk' k]
+      have hmin : ¬ i.1 < min m n := by
+        intro h
+        exact hi (Nat.lt_of_lt_of_le h (Nat.min_le_left _ _))
+      rw [Matrix.diagonal_apply, if_pos rfl]
+      simpa [hmin] using hsum
+  · rw [Matrix.diagonal_apply]
+    have hmul : (((rectangularDiagonal (m := m) (n := n) x)ᴴ * rectangularDiagonal (m := m) (n := n) x) i j) = 0 := by
+      rw [Matrix.mul_apply]
+      by_cases hi : i.1 < m
+      · let ii : Fin m := ⟨i.1, hi⟩
+        rw [Fintype.sum_eq_single ii]
+        · -- Off the diagonal, the surviving term vanishes because the column indices differ.
+          have hij' : ii.1 ≠ j.1 := by
+            intro h
+            apply hij
+            ext
+            simpa [ii] using h
+          simp [rectangularDiagonal, hij']
+        · intro k hk
+          have hk' : k.1 ≠ i.1 := by
+            intro hki
+            apply hk
+            ext
+            exact hki
+          simp [rectangularDiagonal, hk']
+      · have hk' : ∀ k : Fin m, k.1 ≠ i.1 := by
+          intro k hki
+          exact hi (hki ▸ k.2)
+        have hsum :
+            (∑ k : Fin m,
+                (rectangularDiagonal (m := m) (n := n) x)ᴴ i k * rectangularDiagonal x k j) = 0 := by
+          -- Again, if the would-be matching row is unavailable, every summand is zero.
+          apply Fintype.sum_eq_zero
+          intro k
+          simp [rectangularDiagonal, hk' k]
+        simpa using hsum
+    rw [if_neg hij]
+    exact hmul
 
 /-- A real `m × n` matrix is generalized diagonal when every entry outside the
 main diagonal vanishes. -/
@@ -32,6 +149,31 @@ public theorem isGeneralizedDiag_iff_isDiag {n : ℕ} (X : Matrix (Fin n) (Fin n
     exact h (i := i) (j := j) (Fin.val_injective.ne_iff.mp hij)
 
 end Matrix
+
+/-- The rectangular diagonal embedding is continuous. -/
+public theorem continuous_rectangularDiagonal {m n : ℕ} :
+    Continuous (Matrix.rectangularDiagonal : (Fin (min m n) → ℝ) → Matrix (Fin m) (Fin n) ℝ) := by
+  -- Each entry of the rectangular diagonal embedding is either a fixed coordinate projection or
+  -- the constant zero function.
+  refine continuous_matrix fun i j ↦ ?_
+  by_cases h : i.1 = j.1
+  · have hji : j.1 < min m n := Nat.lt_min.mpr ⟨h.symm ▸ i.2, j.2⟩
+    let k : Fin (min m n) := ⟨j.1, hji⟩
+    simpa [Matrix.rectangularDiagonal_apply, h] using
+      (continuous_apply k : Continuous fun x : Fin (min m n) → ℝ ↦ x k)
+  · simpa [Matrix.rectangularDiagonal_apply, h] using
+      (continuous_const : Continuous fun _ : Fin (min m n) → ℝ ↦ (0 : ℝ))
+
+/-- Rectangular diagonal insertion preserves affine combinations of two profiles. -/
+public theorem rectangularDiagonal_segment {m n : ℕ}
+    (x y : Fin (min m n) → ℝ) (t : ℝ) :
+    Matrix.rectangularDiagonal (m := m) (n := n) (t • x + (1 - t) • y) =
+      t • Matrix.rectangularDiagonal (m := m) (n := n) x +
+        (1 - t) • Matrix.rectangularDiagonal (m := m) (n := n) y := by
+  simpa only [Matrix.rectangularDiagonalLinearMap_apply] using
+    ((Matrix.rectangularDiagonalLinearMap m n).map_add (t • x) ((1 - t) • y)).trans
+      (congrArg₂ (· + ·) ((Matrix.rectangularDiagonalLinearMap m n).map_smul t x)
+        ((Matrix.rectangularDiagonalLinearMap m n).map_smul (1 - t) y))
 
 section
 

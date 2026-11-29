@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
@@ -227,6 +228,14 @@ public theorem inner_eq_trace_transpose_mul (A B : Matrix (Fin m) (Fin n) ℝ) :
     simpa [dotProduct, mul_comm] using
       EuclideanSpace.inner_toLp_toLp (fun j ↦ A i j) (fun j ↦ B i j)
   simp [hrow]
+
+/-- The Frobenius Riesz functional corresponding to `Y` evaluates at `X` as `Tr(Xᵀ Y)`. -/
+public theorem frobenius_toDualMap_apply (X Y : Matrix (Fin m) (Fin n) ℝ) :
+    ((↑(InnerProductSpace.toDualMap ℝ (Matrix (Fin m) (Fin n) ℝ) Y) :
+      Module.Dual ℝ (Matrix (Fin m) (Fin n) ℝ)) X) = Matrix.trace (Xᵀ * Y) := by
+  calc
+    _ = inner ℝ Y X := InnerProductSpace.toDualMap_apply_apply ℝ
+    _ = _ := inner_eq_trace_transpose_mul Y X
 
 /-- The inner product of two real rectangular matrices in the nested `ℓ²` model is the trace
 of the transpose of the first matrix multiplied by the second. -/

@@ -37,8 +37,8 @@ variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensio
 variable {radius slope : ℝ≥0}
 
 /-- A bounded order-`r` jet section over a small Lipschitz graph.  The zeroth
-coefficient is required to recover the graph, while the higher coefficients
-are independent bounded data used in the finite-smooth induction. -/
+coefficient recovers the graph, and the higher coefficients are independent
+bounded data. -/
 structure BoundedGraphJet (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X]
     (radius slope : ℝ≥0) (r : ℕ) where
   graph : SmallLipschitzGraph X radius slope
@@ -64,22 +64,6 @@ def ofJets (graph : SmallLipschitzGraph X radius slope)
 end BoundedGraphJet
 
 namespace JetTransform
-
-/-- The constant coefficient of a finite-jet composition is the constant
-coefficient of its outer jet. -/
-private theorem finiteTaylorJet_constantCoeff_comp
-    {E : Type u} {F : Type v} {G : Type w}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {m : ℕ} (Q : FiniteTaylorJet ℝ F G m) (P : FiniteTaylorJet ℝ E F m) :
-    (FiniteTaylorJet.comp Q P).constantCoeff = Q.constantCoeff := by
-  rw [FiniteTaylorJet.constantCoeff_eq_coeff_zero,
-    FiniteTaylorJet.constantCoeff_eq_coeff_zero, FiniteTaylorJet.coeff_comp]
-  have hzero := FormalMultilinearSeries.comp_coeff_zero Q.toFormalMultilinearSeries
-    P.toFormalMultilinearSeries (fun _ : Fin 0 ↦ (0 : E)) (fun _ : Fin 0 ↦ (0 : F))
-  rw [FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le Q (Nat.zero_le m)] at hzero
-  convert hzero using 1 <;> rfl
 
 /-- Pairing two finite jets pairs their constant coefficients. -/
 private theorem finiteTaylorJet_constantCoeff_prod
@@ -582,17 +566,17 @@ theorem differentiatedJet_bddAbove (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
     have himage :
         (imageJet r χ ρ L N J u).constantCoeff =
           LocalCutoff.centerStableLinearize χ ρ L N (u, J.graph u) := by
-      rw [imageJet, FiniteTaylorJet.postcomp_def, finiteTaylorJet_constantCoeff_comp,
+      rw [imageJet, FiniteTaylorJet.postcomp_def, FiniteTaylorJet.constantCoeff_comp,
         FiniteTaylorJet.constantCoeff_ofFunction, hgraphParametrization]
     have hstable :
         (stableJet r χ ρ L N J u).constantCoeff =
           (LocalCutoff.centerStableLinearize χ ρ L N (u, J.graph u)).2 := by
-      rw [stableJet, FiniteTaylorJet.postcomp_def, finiteTaylorJet_constantCoeff_comp,
+      rw [stableJet, FiniteTaylorJet.postcomp_def, FiniteTaylorJet.constantCoeff_comp,
         FiniteTaylorJet.constantCoeff_ofFunction, himage]
     have hdifferentiated :
         (differentiatedJet r χ ρ L N J ū).constantCoeff =
           L (J.graph u) + (LocalCutoff.remainder χ ρ N (u, J.graph u)).2 := by
-      rw [differentiatedJet, finiteTaylorJet_constantCoeff_comp, hstable,
+      rw [differentiatedJet, FiniteTaylorJet.constantCoeff_comp, hstable,
         hlinearize_eq, Pi.add_apply, LocalCutoff.centerStable_apply]
       rfl
     have hgraph_norm : ‖J.graph u‖ ≤ (radius : ℝ) :=
@@ -728,14 +712,14 @@ theorem differentiatedJet_constantCoeff (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ
   have himage :
       (imageJet r χ ρ L N J u₀).constantCoeff =
         LocalCutoff.centerStableLinearize χ ρ L N (u₀, J.graph u₀) := by
-    rw [imageJet, FiniteTaylorJet.postcomp_def, finiteTaylorJet_constantCoeff_comp,
+    rw [imageJet, FiniteTaylorJet.postcomp_def, FiniteTaylorJet.constantCoeff_comp,
       FiniteTaylorJet.constantCoeff_ofFunction, hgraphParametrization]
   have hstable :
       (stableJet r χ ρ L N J u₀).constantCoeff =
         (LocalCutoff.centerStableLinearize χ ρ L N (u₀, J.graph u₀)).2 := by
-    rw [stableJet, FiniteTaylorJet.postcomp_def, finiteTaylorJet_constantCoeff_comp,
+    rw [stableJet, FiniteTaylorJet.postcomp_def, FiniteTaylorJet.constantCoeff_comp,
       FiniteTaylorJet.constantCoeff_ofFunction, himage]
-  rw [differentiatedJet, finiteTaylorJet_constantCoeff_comp, hstable,
+  rw [differentiatedJet, FiniteTaylorJet.constantCoeff_comp, hstable,
     GraphTransform.map_apply]
 
 /-- The concrete differentiated graph transform on bounded order-`r` jets. -/
@@ -809,6 +793,7 @@ theorem map_spec (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ
     rfl
 
 /-- The uniform distance between one coefficient of two bounded graph jets. -/
+@[expose]
 noncomputable def coeffDistance {r : ℕ} (n : Fin (r + 1))
     (J K : BoundedGraphJet X radius slope r) : ℝ :=
   sSup (Set.range fun u ↦ ‖(J.jet u).coeff n - (K.jet u).coeff n‖)
@@ -934,7 +919,7 @@ theorem existsUnique_fixedPoint_topSectionOperator {r : ℕ} (hr : 0 < r)
     topUpdatedGraphJet_topCoeff_dist_le_of_coeffDistance hr J a b T q
       (hcontract a b) u
 
-/-- Supporting fact: (Finite-order graph-jet contraction): when
+/-- When
 two inner jets agree below a positive top order, only the one-block term of
 their composed top coefficients can differ. -/
 private theorem finiteTaylorJet_comp_topCoeff_sub_eq_inner
@@ -1001,7 +986,7 @@ private theorem finiteTaylorJet_comp_topCoeff_sub_eq_inner
   · intro hsingle
     exact (hsingle (Finset.mem_univ _)).elim
 
-/-- Supporting fact: (Finite-order graph-jet contraction): the
+/-- The
 top coefficient variation through a fixed outer jet is controlled by its
 linear coefficient. -/
 private theorem finiteTaylorJet_norm_comp_topCoeff_sub_le_inner
@@ -1021,7 +1006,7 @@ private theorem finiteTaylorJet_norm_comp_topCoeff_sub_le_inner
   apply (ContinuousLinearMap.norm_compContinuousMultilinearMap_le _ _).trans_eq
   rw [LinearIsometryEquiv.norm_map]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): when
+/-- When
 two outer jets agree below a positive top order, only the all-one-block term
 of their composed top coefficients can differ. -/
 private theorem finiteTaylorJet_comp_topCoeff_sub_eq_outer
@@ -1172,7 +1157,7 @@ private theorem finiteTaylorJet_comp_topCoeff_sub_decompose
   -- resulting additive expression at the multilinear-map level.
   abel
 
-/-- Supporting fact: (Finite-order graph-jet contraction): inserting
+/-- Inserting
     an inner jet with the lower coefficients of `P` and the top coefficient of
     `R` separates the one-block predecessor term from the remaining composition
     residual. -/
@@ -1217,78 +1202,7 @@ private theorem finiteTaylorJet_comp_topCoeff_sub_eq_inner_through_topProjection
           (FiniteTaylorJet.comp Q R).coeff ⟨m, Nat.lt_succ_self m⟩) := by
       rw [hP'top]
 
-/-- The top coefficient of a finite composition is the finite sum indexed by
-    compositions of the target order. -/
-private theorem finiteTaylorJet_comp_topCoeff_branch_sum
-    {E : Type u} {F : Type v} {G : Type w}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {m : ℕ} (Q : FiniteTaylorJet ℝ F G m)
-    (P : FiniteTaylorJet ℝ E F m) :
-    (FiniteTaylorJet.comp Q P).coeff ⟨m, Nat.lt_succ_self m⟩ =
-      ∑ c : Composition m,
-        Q.toFormalMultilinearSeries.compAlongComposition
-          P.toFormalMultilinearSeries c := by
-  -- Unfold only the coefficient-level composition formula.
-  rw [FiniteTaylorJet.coeff_comp, FormalMultilinearSeries.comp]
-
-/-- Splitting the coefficient sum at a distinguished composition isolates the
-    all-ones branch while preserving the concrete composition terms. -/
-private theorem finiteTaylorJet_comp_topCoeff_branch_split
-    {E : Type u} {F : Type v} {G : Type w}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {m : ℕ} (Q : FiniteTaylorJet ℝ F G m)
-    (P : FiniteTaylorJet ℝ E F m) :
-    (FiniteTaylorJet.comp Q P).coeff ⟨m, Nat.lt_succ_self m⟩ =
-      Q.toFormalMultilinearSeries.compAlongComposition
-          P.toFormalMultilinearSeries (Composition.ones m) +
-        ∑ c : Composition m, if c = Composition.ones m then 0 else
-          Q.toFormalMultilinearSeries.compAlongComposition
-            P.toFormalMultilinearSeries c := by
-  classical
-  rw [finiteTaylorJet_comp_topCoeff_branch_sum]
-  have hsingle :
-      (∑ c : Composition m, if c = Composition.ones m then
-          Q.toFormalMultilinearSeries.compAlongComposition
-            P.toFormalMultilinearSeries c else 0) =
-        Q.toFormalMultilinearSeries.compAlongComposition
-          P.toFormalMultilinearSeries (Composition.ones m) := by
-    rw [Finset.sum_ite_eq']
-    simp
-  calc
-    (∑ c : Composition m,
-        Q.toFormalMultilinearSeries.compAlongComposition
-          P.toFormalMultilinearSeries c) =
-        ∑ c : Composition m,
-          ((if c = Composition.ones m then
-              Q.toFormalMultilinearSeries.compAlongComposition
-                P.toFormalMultilinearSeries c else 0) +
-            (if c = Composition.ones m then 0 else
-              Q.toFormalMultilinearSeries.compAlongComposition
-                P.toFormalMultilinearSeries c)) := by
-      apply Finset.sum_congr rfl
-      intro c hc
-      by_cases h : c = Composition.ones m
-      · simp [h]
-      · simp [h]
-    _ = (∑ c : Composition m, if c = Composition.ones m then
-          Q.toFormalMultilinearSeries.compAlongComposition
-            P.toFormalMultilinearSeries c else 0) +
-        ∑ c : Composition m, if c = Composition.ones m then 0 else
-          Q.toFormalMultilinearSeries.compAlongComposition
-            P.toFormalMultilinearSeries c := by
-      rw [Finset.sum_add_distrib]
-    _ = Q.toFormalMultilinearSeries.compAlongComposition
-          P.toFormalMultilinearSeries (Composition.ones m) +
-        ∑ c : Composition m, if c = Composition.ones m then 0 else
-          Q.toFormalMultilinearSeries.compAlongComposition
-            P.toFormalMultilinearSeries c := by
-      rw [hsingle]
-
-/-- Supporting fact: (Finite-order graph-jet contraction): the
+/-- The
 outer coefficient selected by the all-one composition is the top finite-jet
 coefficient. -/
 private theorem finiteTaylorJet_norm_formalSub_onesLength
@@ -1306,7 +1220,7 @@ private theorem finiteTaylorJet_norm_formalSub_onesLength
   rw [FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le Q le_rfl,
     FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le R le_rfl]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): the
+/-- The
 inner factors selected by the all-one composition multiply to the `m`-th
 power of the linear finite-jet coefficient norm. -/
 private theorem finiteTaylorJet_norm_formal_onesProduct
@@ -1331,7 +1245,7 @@ private theorem finiteTaylorJet_norm_formal_onesProduct
     _ = ‖P.coeff ⟨1, Nat.succ_lt_succ hm⟩‖ ^ m := by
       simp only [Finset.prod_const, Finset.card_fin, Composition.ones_length]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): the
+/-- The
 top coefficient variation through a fixed inner jet is controlled by the top
 outer variation and the `m`-th power of the inner linear coefficient. -/
 private theorem finiteTaylorJet_norm_comp_topCoeff_sub_le_outer
@@ -1362,7 +1276,7 @@ private theorem finiteTaylorJet_norm_comp_topCoeff_sub_le_outer
       rw [finiteTaylorJet_norm_formalSub_onesLength,
         finiteTaylorJet_norm_formal_onesProduct hm]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a
+/-- A
 coefficient of a finite-jet composition is unchanged when the needed outer
 coefficients and positive inner coefficients agree through that order. -/
 private theorem finiteTaylorJet_comp_coeff_eq_of_eq_below
@@ -1402,7 +1316,7 @@ private theorem finiteTaylorJet_comp_coeff_eq_of_eq_below
     hPS ⟨c.blocksFun i, hblockBound.trans_lt n.isLt⟩
       (c.one_le_blocksFun i) hblockBound]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): at a
+/-- At a
 fixed center coordinate, the stable output of the cutoff map is Lipschitz in
 the fiber with constant `linearRate + stableFiber`. -/
 private theorem stableOutput_lipschitzWith (u : ℝ) (χ : ℝ × X → ℝ) (ρ : ℝ)
@@ -1852,7 +1766,7 @@ theorem topCoeff_contraction (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ)
           (rate lower linearRate stableCenter stableFiber centerFiber slope *
             lower⁻¹ ^ r).coe_nonneg
 
-/-- Supporting fact: (Finite-order graph-jet contraction): the differentiated
+/-- The differentiated
 construction has coefficientwise lower-order congruence through its jet stages. -/
 private theorem differentiatedJet_coeff_congr_of_lower
     {m : ℕ} (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ] X)
@@ -2029,7 +1943,7 @@ private theorem hasFDerivAt_of_isLittleO_shift
       congr 1
       ring)
 
-/-- Supporting fact: a strict contraction absorbs a lower-order
+/-- A strict contraction absorbs a lower-order
 remainder in a norm inequality. -/
 private theorem isLittleO_of_norm_le_mul_self_add
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -2048,7 +1962,7 @@ private theorem isLittleO_of_norm_le_mul_self_add
     nlinarith
   nlinarith [norm_nonneg (R h), norm_nonneg h]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): an
+/-- An
 eventual scalar contraction inequality transfers convergence of its additive
 error to the nonnegative residual. -/
 private theorem tendsto_zero_of_le_mul_self_add
@@ -2067,7 +1981,7 @@ private theorem tendsto_zero_of_le_mul_self_add
   apply squeeze_zero' (Filter.Eventually.of_forall hR) hupper
   simpa only [zero_div] using he.div_const (1 - q)
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a
+/-- A
 little-o estimate against the constant unit scale is convergence to zero. -/
 private theorem tendsto_zero_of_isLittleO_const_one
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -2085,7 +1999,7 @@ private theorem tendsto_zero_of_isLittleO_const_one
       _ < ε := by simp only [norm_one]; linarith
   simpa only [dist_zero_right] using hnorm
 
-/-- Supporting fact: a differentiable map with uniformly
+/-- A differentiable map with uniformly
 continuous Fréchet derivative has a first-order Taylor remainder controlled
 uniformly over all base points. -/
 private theorem uniformFirstOrderRemainder_of_uniformContinuous_fderiv
@@ -2137,7 +2051,7 @@ private theorem uniformFirstOrderRemainder_of_uniformContinuous_fderiv
     abel
   simpa only [hg_algebra, hA_difference, hpq, q, p, A] using hmean
 
-/-- Supporting fact: a derivative-built finite-jet coefficient
+/-- A derivative-built finite-jet coefficient
 is `C¹` whenever the source map has one more derivative than that coefficient. -/
 private theorem contDiffOne_ofFunction_coeff_of_succ_le
     {E : Type v} {Y : Type w}
@@ -2166,7 +2080,7 @@ private theorem contDiffOne_ofFunction_coeff_of_succ_le
     contDiff_const
   exact hconstant.smul hderivative
 
-/-- Supporting fact: coefficientwise `C¹` scalar-source jets
+/-- Coefficientwise `C¹` scalar-source jets
 remain coefficientwise `C¹` after taking their product. -/
 private theorem contDiffOne_prod_coeff
     {E : Type v} {Y : Type w}
@@ -2188,7 +2102,7 @@ private theorem contDiffOne_prod_coeff
     (fun _ : Fin (n : ℕ) ↦ ℝ) E Y).contDiff.comp
       ((hP n).prodMk (hQ n))
 
-/-- Supporting fact: coefficientwise `C¹` scalar-source jets
+/-- Coefficientwise `C¹` scalar-source jets
 remain coefficientwise `C¹` after composition when the intermediate and
 target spaces lie in independent universes. -/
 private theorem contDiffOne_comp_coeff_universes
@@ -2344,7 +2258,7 @@ private theorem continuousScalarCompositionCoeff
     (hinner i).eval continuous_const
   exact houter.eval (continuous_pi hinner_apply)
 
-/-- Supporting fact: (Finite-order graph-jet contraction): finite
+/-- Finite
     branch estimates can be assembled before taking a supremum over the base
     parameter. -/
 private theorem finiteComposition_nonOnes_uniformBound
@@ -2482,7 +2396,7 @@ private theorem finiteFamilyNonOnesUniformVanishingOn
           dsimp only [share]
           field_simp
 
-/-- Supporting fact: a finite family of branch terms that are
+/-- A finite family of branch terms that are
     individually little-o remains little-o after removing one distinguished
     branch. -/
 private theorem finiteComposition_nonOnes_uniformLittleO
@@ -2504,7 +2418,7 @@ private theorem finiteComposition_nonOnes_uniformLittleO
     (s := (Finset.univ : Finset α)) (fun c _ ↦ hA c)
   simpa [A] using hsum
 
-/-- Supporting fact: (Finite-order graph-jet contraction): the
+/-- The
     inverse-reindexed increment is carried exactly by a bijective center map. -/
 private theorem inverseCenter_reindexedIncrement_spec
     {f : ℝ → ℝ} (hf : Function.Bijective f) (u t : ℝ) (ht : t ≠ 0) :
@@ -2532,7 +2446,7 @@ private theorem inverseCenter_reindexedIncrement_spec
         _ = f u := by rw [hinv]
     exact ht (by linarith [hsum])
 
-/-- Supporting fact: (Finite-order graph-jet contraction): an
+/-- An
     output-coordinate increment pulls back to the corresponding source
     increment under a bijective center map. -/
 private theorem outputReindexedSecant_spec
@@ -2552,7 +2466,7 @@ private theorem outputReindexedSecant_spec
     ring
   · rw [hsum, hleft_uh, hleft_u]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a
+/-- A
     nonzero source increment remains nonzero after applying an injective center
     map. -/
 private theorem outputReindexedIncrement_ne
@@ -2564,7 +2478,7 @@ private theorem outputReindexedIncrement_ne
   have hsource : u + h = u := hf.1 hforward
   exact hh (by linarith [hsource])
 
-/-- Supporting fact: the all-ones composition is the outer
+/-- The all-ones composition is the outer
    coefficient at its length applied to repeated first inner coefficients. -/
 private theorem finiteTaylorJet_comp_topCoeff_outer_ones_apply
     {E : Type u} {F : Type v} {G : Type w}
@@ -2593,7 +2507,7 @@ private theorem composition_order_one_eq_ones (c : Composition 1) :
   have hpos : 0 < c.length := c.length_pos_of_pos (by norm_num)
   exact Nat.le_antisymm c.length_le (by omega)
 
-/-- Supporting fact: the finite jet obtained by setting only
+/-- The finite jet obtained by setting only
 the top coefficient to zero. -/
 private noncomputable def truncateTopCoeff
     {E : Type u} {F : Type v}
@@ -2602,7 +2516,7 @@ private noncomputable def truncateTopCoeff
     {m : ℕ} (Q : FiniteTaylorJet ℝ E F m) : FiniteTaylorJet ℝ E F m :=
   FiniteTaylorJet.replaceTopCoeff Q 0
 
-/-- Supporting fact: top truncation identifies finite jets whose
+/-- Top truncation identifies finite jets whose
 coefficients agree below the top order. -/
 private theorem truncateTopCoeff_eq_of_coeff_eq_below
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -2625,7 +2539,7 @@ private theorem truncateTopCoeff_eq_of_coeff_eq_below
     rw [FiniteTaylorJet.replaceTopCoeff_coeff_top,
       FiniteTaylorJet.replaceTopCoeff_coeff_top]
 
-/-- Supporting fact: the full predecessor jet transported
+/-- The full predecessor jet transported
 through a stable map and a scalar inverse parametrization. -/
 private noncomputable def nestedEndpointJet
     {X Y : Type*}
@@ -2642,7 +2556,7 @@ private noncomputable def nestedEndpointJet
         (FiniteTaylorJet.ofFunction ℝ m graph (inverse y))))
     (FiniteTaylorJet.ofFunction ℝ m inverse y)
 
-/-- Supporting fact: the zero-top predecessor jet transported
+/-- The zero-top predecessor jet transported
 through a stable map and a scalar inverse parametrization. -/
 private noncomputable def truncatedNestedEndpointJet
     {X Y : Type*}
@@ -2660,7 +2574,7 @@ private noncomputable def truncatedNestedEndpointJet
           (FiniteTaylorJet.ofFunction ℝ m graph (inverse y)))))
     (FiniteTaylorJet.ofFunction ℝ m inverse y)
 
-/-- Supporting fact: every coefficient of the zero-top nested
+/-- Every coefficient of the zero-top nested
 endpoint is `C¹` when the inverse and stable map have one derivative beyond
 the predecessor order. -/
 private theorem contDiffOne_truncatedNestedEndpointJet_coeff
@@ -2747,7 +2661,7 @@ private theorem contDiffOne_truncatedNestedEndpointJet_coeff
   simpa only [truncatedNestedEndpointJet, scalarJet, flatGraphJet, graphJet,
     stableOuterJet, stableEndpointJet, inverseJet] using hfinal
 
-/-- Supporting fact: the predecessor cocycle's principal
+/-- The predecessor cocycle's principal
 operator is the stable fiber derivative scaled by the repeated first inverse
 coefficient. -/
 private noncomputable def nestedPrincipalOperator
@@ -2761,7 +2675,7 @@ private noncomputable def nestedPrincipalOperator
     (fderiv ℝ stable (inverse y, graph (inverse y))).comp
       (ContinuousLinearMap.inr ℝ ℝ X)
 
-/-- Supporting fact: the predecessor principal operator is
+/-- The predecessor principal operator is
 `C¹` when the inverse and stable map are `C²` and the graph is `C¹`. -/
 private theorem contDiffOne_nestedPrincipalOperator
     {X Y : Type*}
@@ -2819,7 +2733,7 @@ private theorem contDiffOne_nestedPrincipalOperator
   rw [hoperator_eq]
   exact (hfirst.pow m).smul hfiber
 
-/-- Supporting fact: composing a product jet twice is affine in
+/-- Composing a product jet twice is affine in
 the top coefficient of its fiber component, with the center component fixed. -/
 private theorem finiteTaylorJet_comp_prod_truncateTop_topCoeff_affine
     {X Y : Type*}
@@ -2853,7 +2767,7 @@ private theorem finiteTaylorJet_comp_prod_truncateTop_topCoeff_affine
     FiniteTaylorJet.comp_prod_comp_topCoeff_sub_eq_inner_of_zeroTop
       hm Q C P (FiniteTaylorJet.replaceTopCoeff P 0) I hlower htop
 
-/-- Supporting fact: removing the predecessor top coefficient
+/-- Removing the predecessor top coefficient
 from a nested endpoint leaves exactly the principal operator applied to that
 coefficient at the repeated-one vector. -/
 private theorem nestedEndpointJet_topCoeff_sub_truncated_apply
@@ -2901,7 +2815,7 @@ private theorem nestedEndpointJet_topCoeff_sub_truncated_apply
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply,
     houterFirstCoefficient, ContinuousLinearMap.smul_apply] using hsplit
 
-/-- Supporting fact: the lower-order forcing is the
+/-- The lower-order forcing is the
 factorial-normalized repeated-one value of the zero-top nested endpoint. -/
 private noncomputable def nestedEndpointForcing
     {X Y : Type*}
@@ -2913,7 +2827,7 @@ private noncomputable def nestedEndpointForcing
     ((truncatedNestedEndpointJet m inverse graph stable y).coeff
       ⟨m, Nat.lt_succ_self m⟩ (fun _ : Fin m ↦ (1 : ℝ)))
 
-/-- Supporting fact: the zero-top nested-endpoint forcing is
+/-- The zero-top nested-endpoint forcing is
 `C¹` under the predecessor-order regularity budget. -/
 private theorem contDiffOne_nestedEndpointForcing
     {X Y : Type*}
@@ -2940,7 +2854,7 @@ private theorem contDiffOne_nestedEndpointForcing
     ContinuousMultilinearMap.apply_apply] using
       (ContDiff.const_smul (m.factorial : ℝ) hevaluated)
 
-/-- Supporting fact: the principal predecessor operator in
+/-- The principal predecessor operator in
 source coordinates is obtained by composing its output-coordinate value with
 the forward center map. -/
 private noncomputable def sourceNestedPrincipalOperator
@@ -2951,7 +2865,7 @@ private noncomputable def sourceNestedPrincipalOperator
     (graph : ℝ → X) (stable : ℝ × X → Y) (x : ℝ) : X →L[ℝ] Y :=
   nestedPrincipalOperator m hm inverse graph stable (forward x)
 
-/-- Supporting fact: the zero-top predecessor forcing in source
+/-- The zero-top predecessor forcing in source
 coordinates is obtained by composing with the forward center map. -/
 private noncomputable def sourceNestedEndpointForcing
     {X Y : Type*}
@@ -2961,7 +2875,7 @@ private noncomputable def sourceNestedEndpointForcing
     (stable : ℝ × X → Y) (x : ℝ) : Y :=
   nestedEndpointForcing m inverse graph stable (forward x)
 
-/-- Supporting fact: the source-coordinate principal operator
+/-- The source-coordinate principal operator
 and forcing are `C¹` whenever the forward center map is `C¹`. -/
 private theorem contDiffOne_sourceNestedAffineData
     {X Y : Type*}
@@ -2982,7 +2896,7 @@ private theorem contDiffOne_sourceNestedAffineData
   · exact (contDiffOne_nestedEndpointForcing hm inverse graph stable
       hinverse hgraph hstable).comp hforward
 
-/-- Supporting fact: an exact transported endpoint identity
+/-- An exact transported endpoint identity
 turns the predecessor derivative value into its principal affine term plus the
 factorial-normalized zero-top forcing. -/
 private theorem iteratedDeriv_eq_nestedPrincipal_add_truncatedEndpoint
@@ -3018,7 +2932,7 @@ private theorem iteratedDeriv_eq_nestedPrincipal_add_truncatedEndpoint
     mul_inv_cancel₀ hfactorial_ne, one_smul] at hscaled
   simpa only [nestedEndpointForcing] using sub_eq_iff_eq_add.mp hscaled
 
-/-- Supporting fact: inverse cancellation transports the exact
+/-- Inverse cancellation transports the exact
 output-coordinate predecessor value equation into source coordinates. -/
 private theorem iteratedDeriv_sourceNestedAffineEquation
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3038,7 +2952,7 @@ private theorem iteratedDeriv_sourceNestedAffineEquation
   simpa only [sourceNestedPrincipalOperator, sourceNestedEndpointForcing,
     hinverse_forward] using hvalue
 
-/-- Supporting fact: a fixed graph equation identifies the
+/-- A fixed graph equation identifies the
 twice-composed output-coordinate endpoint jet with the graph jet itself. -/
 private theorem nestedEndpointJet_eq_of_fixedEquation
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3084,7 +2998,7 @@ private theorem nestedEndpointJet_eq_of_fixedEquation
     exact (hfixed x).symm
   rw [nestedEndpointJet, hparamJet, hstableComp, houterComp, hfunction]
 
-/-- Supporting fact: compact support is preserved by every
+/-- Compact support is preserved by every
 scalar iterated derivative. -/
 private theorem iteratedDeriv_hasCompactSupport
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3097,7 +3011,7 @@ private theorem iteratedDeriv_hasCompactSupport
       rw [iteratedDeriv_succ]
       exact ih.deriv
 
-/-- Supporting fact: a continuous compactly supported normed
+/-- A continuous compactly supported normed
 space-valued function has a nonnegative uniform norm bound. -/
 private theorem exists_nnreal_norm_bound_of_continuous_compactSupport
     {E X : Type*} [TopologicalSpace E] [NormedAddCommGroup X]
@@ -3113,7 +3027,7 @@ private theorem exists_nnreal_norm_bound_of_continuous_compactSupport
   rw [Real.coe_toNNReal Cnonneg hCnonneg]
   exact (hC x).trans (le_max_left _ _)
 
-/-- Supporting fact: the value update in the output-coordinate
+/-- The value update in the output-coordinate
 affine Picard operator. -/
 private def affinePicardValue
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3122,7 +3036,7 @@ private def affinePicardValue
     (y : ℝ) : X :=
   coefficient y (valueSection (inverse y)) + forcing y
 
-/-- Supporting fact: the weighted derivative update associated
+/-- The weighted derivative update associated
 to the output-coordinate affine Picard operator. -/
 private noncomputable def weightedAffinePicardDerivativeValue
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3134,7 +3048,7 @@ private noncomputable def weightedAffinePicardDerivativeValue
     deriv inverse y • coefficient y (weightedDerivative (inverse y)) +
     weight • deriv forcing y
 
-/-- Supporting fact: rescaling the weighted derivative update
+/-- Rescaling the weighted derivative update
 recovers the ordinary chain-rule derivative of the affine Picard value. -/
 private theorem weightedAffinePicardDerivativeValue_rescale
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3153,7 +3067,7 @@ private theorem weightedAffinePicardDerivativeValue_rescale
     inv_mul_cancel₀ hweight, one_smul, map_smul]
   rw [mul_comm weight⁻¹ (deriv inverse y)]
 
-/-- Supporting fact: two affine Picard value updates differ
+/-- Two affine Picard value updates differ
 only through their input sections. -/
 private theorem affinePicardValue_sub
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3167,7 +3081,7 @@ private theorem affinePicardValue_sub
   simp only [affinePicardValue, map_sub]
   abel
 
-/-- Supporting fact: the difference of two weighted derivative
+/-- The difference of two weighted derivative
 updates contains one value error and one weighted-derivative error. -/
 private theorem weightedAffinePicardDerivativeValue_sub
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3187,7 +3101,7 @@ private theorem weightedAffinePicardDerivativeValue_sub
   simp only [weightedAffinePicardDerivativeValue, map_sub, smul_sub]
   abel
 
-/-- Supporting fact: a bounded solution of a fiberwise affine
+/-- A bounded solution of a fiberwise affine
 fixed-point equation is `C¹` when the value and inverse-center derivative
 contractions are both strict. -/
 private theorem contDiffOne_of_affinePicard_fixedPoint
@@ -3689,7 +3603,7 @@ private theorem contDiffOne_of_affinePicard_fixedPoint
     rw [hderiv_eq]
     exact derivativeLimit.continuous
 
-/-- Supporting fact: stable output coefficients below the top
+/-- Stable output coefficients below the top
 order are invariant under a top input update. -/
 private theorem stableJet_coeff_eq_of_topUpdate_below
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3767,7 +3681,7 @@ private theorem stableJet_coeff_eq_of_topUpdate_below
   · intro j hj_pos hj_le
     exact himageCoeff j hj_le
 
-/-- Supporting fact: the top coefficient of a composition with
+/-- The top coefficient of a composition with
 a top-truncated outer jet is the sum of its non-all-ones branches. -/
 private theorem finiteTaylorJet_comp_topCoeff_nonOnes_eq_truncatedOuter
     {E : Type u} {F : Type v} {G : Type w}
@@ -3784,7 +3698,7 @@ private theorem finiteTaylorJet_comp_topCoeff_nonOnes_eq_truncatedOuter
   simpa only [truncateTopCoeff] using
     FiniteTaylorJet.comp_topCoeff_nonOnes_eq_zeroTopReplacement Q P
 
-/-- Supporting fact: the differentiated top coefficient of a
+/-- The differentiated top coefficient of a
 top-updated graph jet is the all-ones branch plus the filtered non-ones sum. -/
 private theorem differentiatedJet_topCoeff_branch_split
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -3813,7 +3727,7 @@ private theorem differentiatedJet_topCoeff_branch_split
   -- Expose only the coefficient-level composition formula; the graph update
   -- remains opaque and is used solely through its inherited graph field.
   simpa only [JetTransform.differentiatedJet] using
-    (JetTransform.finiteTaylorJet_comp_topCoeff_branch_split
+    (FiniteTaylorJet.comp_topCoeff_branch_split
       (JetTransform.stableJet r χ ρ L N
         (JetTransform.topUpdatedGraphJet r hr J b)
         (LocalCutoff.CenterProjection.inverse χ ρ L N
@@ -3822,7 +3736,7 @@ private theorem differentiatedJet_topCoeff_branch_split
         (LocalCutoff.CenterProjection.inverse χ ρ L N
           (JetTransform.topUpdatedGraphJet r hr J b).graph) v))
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a finite
+/-- A finite
 orbit iteration for an eventual affine recurrence on positive radii.
 The explicit orbit hypothesis keeps the statement valid whether the scale `c`
 shrinks or expands the radius. -/
@@ -3858,64 +3772,6 @@ private theorem scaledRecurrence_iterate_of_eventually
           rw [Finset.sum_range_succ, pow_succ]
           ring_nf
 
-/-- Iterating a weighted recurrence bounds the initial value by a geometric
-sum of transported forcing terms. -/
-private theorem weightedRecurrence_iterate
-    {α : Type*} {F E : α → ℝ} {p : ℝ} (hp : 0 ≤ p) (n : ℕ) (t : α)
-    (step : α → α) (hstep : ∀ s, F s ≤ p * F (step s) + E s) :
-    F t ≤ p ^ n * F (step^[n] t) +
-      ∑ j ∈ Finset.range n, p ^ j * E (step^[j] t) := by
-  -- Iterate one transported increment at a time and expose the finite error sum.
-  induction n with
-  | zero =>
-      simp
-  | succ n ih =>
-      calc
-        F t ≤ p ^ n * F (step^[n] t) +
-            ∑ j ∈ Finset.range n, p ^ j * E (step^[j] t) := ih
-        _ ≤ p ^ n * (p * F (step (step^[n] t)) + E (step^[n] t)) +
-            ∑ j ∈ Finset.range n, p ^ j * E (step^[j] t) := by
-          exact add_le_add_left
-            (mul_le_mul_of_nonneg_left (hstep _) (pow_nonneg hp _)) _
-        _ = p ^ (n + 1) * F (step^[n + 1] t) +
-            ∑ j ∈ Finset.range (n + 1), p ^ j * E (step^[j] t) := by
-          rw [Finset.sum_range_succ, Function.iterate_succ_apply', pow_succ]
-          ring_nf
-
-/-- Supporting fact: (Finite-order graph-jet contraction): a
-    bounded scalar recurrence with a uniform forcing term has the corresponding
-    supremum bound. -/
-private theorem norm_le_of_bounded_recurrence
-    {α : Type*} [Nonempty α] {F E : α → ℝ} {step : α → α} {p e : ℝ}
-    (hp : 0 ≤ p) (hp_lt : p < 1)
-    (hbounded : BddAbove (Set.range F))
-    (hnonempty : (Set.range F).Nonempty)
-    (hstep : ∀ s, F s ≤ p * F (step s) + E s)
-    (hE : ∀ s, E s ≤ e) :
-    ∀ s, F s ≤ e / (1 - p) := by
-  -- First replace each successor value by the global supremum of the orbit.
-  have hsuccessor (s : α) : F (step s) ≤ sSup (Set.range F) := by
-    exact le_csSup hbounded ⟨step s, rfl⟩
-  have hpointwise (s : α) :
-      F s ≤ p * sSup (Set.range F) + e := by
-    calc
-      F s ≤ p * F (step s) + E s := hstep s
-      _ ≤ p * sSup (Set.range F) + E s := by
-        linarith [mul_le_mul_of_nonneg_left (hsuccessor s) hp]
-      _ ≤ p * sSup (Set.range F) + e := by
-        linarith [hE s]
-  have hsup : sSup (Set.range F) ≤
-      p * sSup (Set.range F) + e := by
-    apply csSup_le hnonempty
-    rintro _ ⟨s, rfl⟩
-    exact hpointwise s
-  have hgap : 0 < 1 - p := sub_pos.mpr hp_lt
-  have hsup_bound : sSup (Set.range F) ≤ e / (1 - p) := by
-    apply (le_div_iff₀ hgap).mpr
-    nlinarith
-  intro s
-  exact (le_csSup hbounded ⟨s, rfl⟩).trans hsup_bound
-
 /-- A finite orbit of a weighted affine radius recurrence has a geometric
 forcing budget whose ratio is the product of the recurrence and transport
 factors. -/
@@ -3947,7 +3803,7 @@ private theorem weighted_radius_recurrence_iterate
         _ = e * x * ∑ j ∈ Finset.range n, (p * c) ^ j := by
           rw [Finset.mul_sum]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): an
+/-- An
 expanding geometric orbit starting below `δ / c` has a first point in the
 annulus from `δ / c` to `δ`. -/
 private theorem geometricOrbit_reaches_annulus
@@ -3986,7 +3842,7 @@ private theorem geometricOrbit_reaches_annulus
       mul_lt_mul_of_pos_left hk_lt (zero_lt_one.trans hc)
     _ = δ := by field_simp
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a
+/-- A
 monotone radius envelope with a locally bounded affine recurrence is sublinear
 at zero when the recurrence factor times the transport factor is below one. -/
 private theorem radiusEnvelope_sublinear_of_localRecurrence
@@ -4205,7 +4061,7 @@ private theorem finiteTaylorJet_comp_prod_comp_topCoeff_sub_eq_linear_of_lower
 
 namespace JetTransform
 
-/-- Supporting fact: the top coefficient of a stable jet
+/-- The top coefficient of a stable jet
 composition is determined by the corresponding center-stable output derivative
 and the top coefficient of the input graph jet. -/
 private theorem stableJet_comp_topCoeff_sub_apply_eq_directStableOutput
@@ -4447,9 +4303,8 @@ private theorem tendsto_bounded_multilinearSection_eval
     hsection_u
 
 /-- A factorial-normalized bounded section secant identifies the derivative of
-    a scalar-source predecessor coefficient.  The construction of the
-    sections and their convergence is deliberately left to the graph-jet
-    endpoint argument; this lemma only performs the final derivative bridge. -/
+    a scalar-source predecessor coefficient when the sections converge and
+    their evaluations agree eventually with the normalized difference quotient. -/
 private theorem hasDerivAt_of_factorial_section_secant
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {r : ℕ} (f : ℝ → Y)
@@ -4473,7 +4328,7 @@ private theorem hasDerivAt_of_factorial_section_secant
     f u (r.factorial : ℝ) (fun t : ℝ => (sections t u) oneTop)
     ((limitSection u) oneTop) heval_top (hsecant u)
 
-/-- Supporting fact: a sublinear radius envelope forces a
+/-- A sublinear radius envelope forces a
     bounded section to converge whenever its nonzero distance is controlled by
     the normalized envelope. -/
 private theorem tendsto_boundedSection_of_radiusEnvelope
@@ -4535,8 +4390,8 @@ private theorem tendsto_boundedSection_of_radiusEnvelope
               field_simp [hA_pos.ne']
         _ < ε := half_lt_self hε
 
-/-- An explicitly typed bounded-section convergence adapter for scalar-source
-    multilinear sections. -/
+/-- Bounded continuous sections converge when their distance to the limit
+    section is controlled by a normalized radius envelope with a strict recurrence. -/
 private theorem tendsto_boundedMultilinearSection_of_radiusEnvelope
     {Z : Type*} [NormedAddCommGroup Z]
     (sections : ℝ → BoundedContinuousFunction ℝ Z)
@@ -4556,8 +4411,8 @@ private theorem tendsto_boundedMultilinearSection_of_radiusEnvelope
   exact tendsto_boundedSection_of_radiusEnvelope sections limitSection F A p c hA
     hmono hp hp_lt hc hpc hbounded hrec hdist hzero
 
-/-- The radius-envelope convergence theorem specialized to multilinear section
-    codomains, with all carrier instances fixed at the declaration boundary. -/
+/-- Bounded continuous multilinear sections converge under a distance bound by
+    a normalized radius envelope with a strict recurrence. -/
 private theorem tendsto_multilinearSection_of_radiusEnvelope_explicit
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {r : ℕ}
@@ -4596,7 +4451,7 @@ private theorem finiteTaylorJet_ofFunction_coeff_zero_of_notMem_tsupport
       (tsupport_iteratedFDeriv_subset (𝕜 := ℝ) (f := f) (n : ℕ) hmem)
   rw [hderiv_zero, smul_zero]
 
-/-- Supporting fact: composing a top-truncated finite jet with
+/-- Composing a top-truncated finite jet with
 the identity has zero top coefficient. -/
 private theorem topCoeff_truncateTopCoeff_comp_identity_zero
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -4690,7 +4545,7 @@ private theorem topCoeff_truncateTopCoeff_comp_identity_zero
     apply ContinuousMultilinearMap.map_coord_zero _ i
     dsimp only [FormalMultilinearSeries.applyComposition]
     rw [hblock_zero, _root_.zero_apply]
-  rw [JetTransform.finiteTaylorJet_comp_topCoeff_branch_split]
+  rw [FiniteTaylorJet.comp_topCoeff_branch_split]
   rw [hones_zero, zero_add]
   apply Finset.sum_eq_zero
   intro c hc
@@ -4761,7 +4616,7 @@ private theorem defectEnvelope_recurrence_of_rawRecurrence
           (mul_le_mul_of_nonneg_left hΔEnvelope hp_nonneg)
           (mul_le_mul_of_nonneg_left hs hη_nonneg)
 
-/-- Supporting fact: a filtered endpoint residual gives the exact
+/-- A filtered endpoint residual gives the exact
 projected affine identity in output coordinates.  The principal operator is
 evaluated at `u`, while its recursive defect is evaluated at the inverse source
 `inverse u` with increment `inverse (u + s) - inverse u`; the filtered endpoint
@@ -4789,8 +4644,7 @@ private theorem rawDefect_eq_projectedPrincipal_add_filteredEndpointResidual
   exact hfiltered.trans (add_comm _ _)
 
 /-- The factorial-normalized secant of a scalar derivative has a direct additive
-   normal form.  This keeps nested scalar actions out of the graph-transform
-   theorem's already large elaboration context. -/
+   normal form when the secant increment is nonzero. -/
 private theorem normalized_sub_factorial_smul
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (r : ℕ) (t : ℝ) (ht : t ≠ 0) (A B C : X) :
@@ -4805,7 +4659,7 @@ private theorem normalized_sub_factorial_smul
     field_simp [ht, hfactorial]
   simp only [smul_smul, hscalar, one_smul]
 
-/-- Supporting fact: a bounded continuous scalar-source map has canonical
+/-- A bounded continuous scalar-source map has canonical
 factorial-normalized multilinear secant sections.  Away from the zero increment their
 all-ones evaluation is exactly the normalized secant, while at zero the prescribed limit
 section is used. -/

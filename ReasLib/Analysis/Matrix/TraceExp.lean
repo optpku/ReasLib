@@ -68,7 +68,7 @@ variable [DecidableEq ι]
 
 /-- The factorial-weighted trace of the (m + 1)st power along the affine line
 A + t • B has derivative Trace (B * (A + t • B)^m) / m!. -/
-private theorem hasDerivAt_trace_exp_term
+theorem hasDerivAt_trace_exp_term
     (A B : Matrix ι ι ℝ) (m : ℕ) (t : ℝ) :
     HasDerivAt
       (fun s : ℝ ↦ Matrix.trace ((A + s • B) ^ (m + 1)) / (Nat.factorial (m + 1) : ℝ))
@@ -174,7 +174,7 @@ private theorem norm_trace_exp_term_le
 
 /-- The differentiated trace-exponential series along an affine line has a summable
 uniform majorant on (−1, 1). -/
-private theorem exists_trace_exp_majorant
+theorem exists_trace_exp_majorant
     (A B : Matrix ι ι ℝ) :
     ∃ u : ℕ → ℝ, Summable u ∧
       ∀ m t, t ∈ Set.Ioo (-1 : ℝ) 1 →
@@ -207,7 +207,7 @@ private theorem exists_trace_exp_majorant
 
 /-- Along an affine line, the trace of the exponential is Trace 1 plus the series
 of factorial-weighted traces of positive powers. -/
-private theorem trace_exp_eq_trace_one_add_tsum
+theorem trace_exp_eq_trace_one_add_tsum
     (A B : Matrix ι ι ℝ) (t : ℝ) :
     Matrix.trace (exp (A + t • B)) =
       Matrix.trace (1 : Matrix ι ι ℝ) +
@@ -319,5 +319,14 @@ theorem hasDerivAt_trace_exp_line_zero
   convert hseries using 1
   ext t
   simpa [g] using trace_exp_eq_trace_one_add_tsum (ι := ι) (A := A) (B := B) t
+
+/-- The trace of the matrix exponential on finite real square matrices is twice continuously
+differentiable for the Frobenius norm. -/
+theorem contDiff_two_trace_exp :
+    ContDiff ℝ 2 (fun A : Matrix ι ι ℝ ↦ Matrix.trace (exp A)) := by
+  have hexp : AnalyticOnNhd ℝ (exp : Matrix ι ι ℝ → Matrix ι ι ℝ) Set.univ :=
+    fun A _ ↦ NormedSpace.exp_analytic (𝕂 := ℝ) (𝔸 := Matrix ι ι ℝ) A
+  change ContDiff ℝ 2 (fun A : Matrix ι ι ℝ ↦ traceCLM (exp A))
+  exact (traceCLM (ι := ι)).contDiff.comp (hexp.contDiff : ContDiff ℝ 2 _)
 
 end Matrix

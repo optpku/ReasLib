@@ -196,9 +196,11 @@ variable [CompleteSpace E]
 
 /-- The ambient-valued metric projection onto a nonempty closed convex subset of a complete real
 inner product space. -/
-noncomputable abbrev projectionPoint (C : Set E) (hC_nonempty : C.Nonempty)
+noncomputable abbrev Set.ClosedConvex.projectionPoint (C : Set E) (hC_nonempty : C.Nonempty)
     (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) : E → E :=
-  fun x ↦ (metricProjection C hC_nonempty hC_closed hC_convex x : E)
+  fun x ↦ (_root_.metricProjection C hC_nonempty hC_closed hC_convex x : E)
+
+export Set.ClosedConvex (projectionPoint)
 
 /-- The Euclidean nearest-point map onto a nonempty closed convex subset `C` of a
 complete real inner product space, valued in the ambient space. -/
@@ -420,11 +422,13 @@ variable (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)
 -- Proof sketch: `projectionPoint` is the ambient-space coercion of `metricProjection`, whose
 -- values lie in `C` by construction.
 /-- The point projection onto a nonempty closed convex set belongs to that set. -/
-theorem projectionPoint_mem (x : E) :
+theorem Set.ClosedConvex.projectionPoint_mem (x : E) :
     projectionPoint C hC_nonempty hC_closed hC_convex x ∈ C := by
   -- `projectionPoint` is just the ambient coercion of the subtype-valued metric projection.
   simpa [projectionPoint] using
-    (metricProjection C hC_nonempty hC_closed hC_convex x).property
+    (_root_.metricProjection C hC_nonempty hC_closed hC_convex x).property
+
+export Set.ClosedConvex (projectionPoint_mem)
 
 -- Proof sketch: apply `inner_sub_metricProjection_le_zero` at the feasible point `y` and the test
 -- point `w = y`; the resulting inequality is `‖y - P_C(y)‖² ≤ 0`, so the residual must vanish.

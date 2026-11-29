@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -284,5 +285,33 @@ theorem deriv_divSqrtOneAddSq_ne_zero (t : ℝ) :
     deriv divSqrtOneAddSq t ≠ 0 := by
   rw [deriv_divSqrtOneAddSq]
   positivity
+
+open scoped Gradient
+
+/-- The real function `x ↦ √(1 + x²)` is continuously differentiable, and its gradient
+is globally `1`-Lipschitz. The radicand is everywhere positive, and the gradient
+`x ↦ x / √(1 + x²)` has derivative `(√(1 + x²))⁻¹ ^ 3` with norm at most `1`. -/
+theorem contDiffOne_lipschitzWith_gradient_sqrt_one_add_sq :
+    ContDiff ℝ 1 (fun x : ℝ ↦ √(1 + x ^ 2)) ∧
+      LipschitzWith 1 (∇ (fun x : ℝ ↦ √(1 + x ^ 2))) := by
+  have hcontDiff : ContDiff ℝ 1 (fun x : ℝ ↦ √(1 + x ^ 2)) := by
+    have hpoly : ContDiff ℝ 1 (fun x : ℝ ↦ 1 + x ^ 2) := by
+      fun_prop
+    exact hpoly.sqrt (fun x ↦ by positivity)
+  have hgrad : ∇ (fun x : ℝ ↦ √(1 + x ^ 2)) = divSqrtOneAddSq := by
+    funext x
+    simpa only [gradient_eq_deriv', divSqrtOneAddSq] using (hasDerivAt_sqrtOneAddSq x).deriv
+  refine ⟨hcontDiff, ?_⟩
+  rw [hgrad]
+  refine lipschitzWith_of_nnnorm_deriv_le (fun x ↦ (hasDerivAt_divSqrtOneAddSq x).differentiableAt) ?_
+  intro x
+  rw [(hasDerivAt_divSqrtOneAddSq x).deriv, nnnorm_pow, nnnorm_inv]
+  have hsqrt : 1 ≤ √(1 + x ^ 2) := by
+    rw [Real.one_le_sqrt]
+    nlinarith [sq_nonneg x]
+  have hs : (1 : NNReal) ≤ ‖√(1 + x ^ 2)‖₊ := by
+    change (1 : ℝ) ≤ ‖√(1 + x ^ 2)‖
+    simpa only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)] using hsqrt
+  exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ hs)
 
 end Real

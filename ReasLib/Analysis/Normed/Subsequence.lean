@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -56,3 +57,51 @@ theorem exists_strictMono_norm_ge_of_unbounded
       convert hk using 1
       have hEq : (k : ℝ) + 1 + 1 = (k : ℝ) + 2 := by ring
       simpa [Nat.cast_add] using hEq
+
+/-- An unbounded set `C` contains a sequence with strictly increasing norms, with norm at
+least `n + 1` at each index `n`. -/
+theorem exists_strictMono_norm_seq_of_unbounded {E : Type*} [NormedAddCommGroup E]
+    {C : Set (E)} (hCunbdd : ¬ Bornology.IsBounded C) :
+    ∃ x : ℕ → E,
+      (∀ n, x n ∈ C) ∧ StrictMono (fun n => ‖x n‖) ∧
+        (∀ n : ℕ, (n : ℝ) + 1 ≤ ‖x n‖) := by
+  classical
+  have hforall : ∀ R : ℝ, ∃ x ∈ C, R < ‖x‖ := by
+    intro R
+    by_contra hR
+    exact hCunbdd (isBounded_iff_forall_norm_le.mpr
+      ⟨R, fun x hx => le_of_not_gt (fun hlt => hR ⟨x, hx, hlt⟩)⟩)
+  obtain ⟨x0, hx0C, hx0_gt⟩ := hforall 1
+  let x : ℕ → E :=
+    Nat.rec x0 (fun _ xn => Classical.choose (hforall (‖xn‖ + 1)))
+  have hx_mem : ∀ n, x n ∈ C := by
+    intro n
+    induction n with
+    | zero =>
+        simpa [x] using hx0C
+    | succ n _ =>
+        have hspec := Classical.choose_spec (hforall (‖x n‖ + 1))
+        simpa [x] using hspec.1
+  have hx_succ : ∀ n, ‖x n‖ + 1 < ‖x (n + 1)‖ := by
+    intro n
+    have hspec := Classical.choose_spec (hforall (‖x n‖ + 1))
+    simpa [x] using hspec.2
+  have hx_strict : StrictMono (fun n => ‖x n‖) := by
+    refine strictMono_nat_of_lt_succ ?_
+    intro n
+    have h := hx_succ n
+    linarith
+  have hx_ge : ∀ n : ℕ, (n : ℝ) + 1 ≤ ‖x n‖ := by
+    intro n
+    induction n with
+    | zero =>
+        have : (1 : ℝ) ≤ ‖x0‖ := le_of_lt hx0_gt
+        simpa [x] using this
+    | succ n ih =>
+        have hsucc : ‖x n‖ + 1 < ‖x (n + 1)‖ := hx_succ n
+        have hsucc_le : ‖x n‖ + 1 ≤ ‖x (n + 1)‖ := le_of_lt hsucc
+        have :
+            (n : ℝ) + 1 + 1 ≤ ‖x (n + 1)‖ := by
+          linarith [ih, hsucc_le]
+        simpa [Nat.cast_add, add_assoc, add_left_comm, add_comm] using this
+  exact ⟨x, hx_mem, hx_strict, hx_ge⟩

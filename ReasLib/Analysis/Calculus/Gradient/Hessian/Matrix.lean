@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Matrix.Order
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 import ReasLib.Analysis.Calculus.Gradient.Hessian.Optimality
 import ReasLib.LinearAlgebra.Matrix.PosDef.Operator
+import ReasLib.Analysis.Matrix.PosDef
 
 @[expose] public section
 
@@ -168,6 +169,53 @@ theorem hessianMatrix_toEuclideanLin :
   simpa only [Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, hessian_def] using
     congrArg (fun L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) ↦ L.toLinearMap)
       (ConvexAnalysis.toEuclideanCLM_hessian f x)
+
+section
+
+variable {f : EuclideanSpace ℝ (Fin n) → ℝ} {xStar : EuclideanSpace ℝ (Fin n)}
+
+/-- The Euclidean Hessian matrix and the intrinsic Hessian operator
+have the same quadratic form. -/
+private lemma matrix_quadratic_form_rewrite
+    (h : EuclideanSpace ℝ (Fin n)) :
+    inner ℝ (((ConvexAnalysis.hessian f xStar).toEuclideanLin) h) h = inner ℝ (_root_.hessian f xStar h) h := by
+  -- Rewrite the matrix-side action through the canonical Euclidean Hessian operator.
+  have hlin :
+      ((ConvexAnalysis.hessian f xStar).toEuclideanLin) h = _root_.hessian f xStar h := by
+    simpa using DFunLike.congr_fun (hessianMatrix_toEuclideanLin f xStar) h
+  simpa using congrArg (fun v : EuclideanSpace ℝ (Fin n) ↦ inner ℝ v h) hlin
+
+/-- A positive-definite Hessian matrix gives a uniform positive quadratic lower bound
+for the intrinsic Hessian operator. -/
+private lemma hessian_posDef_quadratic_lower_bound
+    (hH : (ConvexAnalysis.hessian f xStar).PosDef) :
+    ∃ μ : ℝ, 0 < μ ∧
+      ∀ h : EuclideanSpace ℝ (Fin n), μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (_root_.hessian f xStar h) h := by
+  obtain ⟨μ, hμ, _M, _hM, hbounds⟩ :=
+    posDef_exists_quadraticForm_bounds (ConvexAnalysis.hessian f xStar) hH
+  refine ⟨μ, hμ, ?_⟩
+  intro h
+  -- Keep only the lower matrix-side coercivity bound and rewrite it intrinsically.
+  calc
+    μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (((ConvexAnalysis.hessian f xStar).toEuclideanLin) h) h := by
+      simpa using (hbounds h).1
+    _ = inner ℝ (_root_.hessian f xStar h) h := by
+      simpa using matrix_quadratic_form_rewrite (f := f) (xStar := xStar) h
+
+/-- If `f : ℝⁿ → ℝ` is stationary at `xStar`, the gradient map `∇ f` is
+differentiable at `xStar`, and the Hessian matrix `hessian f xStar` is positive definite, then
+`xStar` is a strict local minimizer of `f`. -/
+theorem ConvexAnalysis.strict_local_minimizer_of_hessian_posDef
+    (hstationary : HasGradientAt f 0 xStar)
+    (hgradDiff : DifferentiableAt ℝ (∇ f) xStar)
+    (hH : (ConvexAnalysis.hessian f xStar).PosDef) :
+    ∃ δ : ℝ, 0 < δ ∧
+      ∀ y : EuclideanSpace ℝ (Fin n), y ≠ xStar → dist y xStar < δ → f xStar < f y := by
+  obtain ⟨μ, hμ, hμbound⟩ := hessian_posDef_quadratic_lower_bound (f := f) (xStar := xStar) hH
+  exact strict_local_minimizer_of_gradient_zero_of_hessian_lower_bound
+    hstationary hgradDiff hμ hμbound
+
+end
 
 /-- If a real-valued function on Euclidean space is twice continuously differentiable at a
 local minimizer `xStar`, then its gradient vanishes and its Hessian matrix in the standard

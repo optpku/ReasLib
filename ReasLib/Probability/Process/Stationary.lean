@@ -4,6 +4,9 @@ public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
 public import ReasLib.Probability.Independence.IID
 
+public import ReasLib.Data.Stream.Iterate
+
+import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Data.Finset.Pi
 import Mathlib.Probability.IdentDistribIndep
 
@@ -88,6 +91,88 @@ theorem isStationaryProcess_iff (X : I → Ω → E) (μ : Measure Ω := by volu
   Iff.rfl
 
 end
+
+section
+
+variable {E : Type w}
+
+/-- Shifting every coordinate by `n` is the `n`th iterate of the one-sided shift. -/
+private theorem shiftedPath_eq_iterateTail (n : ℕ) :
+    (fun (ω : ℕ → E) (t : ℕ) ↦ Function.eval (n + t) ω) =
+      (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t)^[n] := by
+  funext ω t
+  exact (Stream'.iterate_tail_apply ω n t).symm
+
+variable [MeasurableSpace E]
+
+/-- If the one-sided shift preserves the path measure, every shifted path has the original law. -/
+private theorem identDistrib_shiftedPath_of_measurePreservingTail (P : Measure (ℕ → E))
+    (hτ : MeasurePreserving (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) P P) (n : ℕ) :
+    IdentDistrib (fun ω t ↦ Function.eval (n + t) ω) (fun ω t ↦ Function.eval t ω) P P := by
+  rw [shiftedPath_eq_iterateTail]
+  have hn := hτ.iterate n
+  exact ⟨hn.measurable.aemeasurable, measurable_id.aemeasurable,
+    hn.map_eq.trans (Measure.map_id (μ := P)).symm⟩
+
+/-- On the canonical path space, the coordinate process is stationary exactly when the
+one-sided shift preserves the path measure. -/
+theorem canonical_process_stationary_iff_measurePreserving_tail (P : Measure (ℕ → E)) :
+    IsStationaryProcess Function.eval P ↔
+      MeasurePreserving (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) P P := by
+  constructor
+  · intro hstationary
+    have htailMeas : Measurable (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) :=
+      measurable_pi_lambda _ fun i ↦ measurable_pi_apply (i + 1)
+    have htailEq : (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) =
+        fun ω t ↦ Function.eval (1 + t) ω := by
+      funext ω t
+      change ω (t + 1) = ω (1 + t)
+      rw [Nat.add_comm]
+    refine ⟨htailMeas, ?_⟩
+    rw [htailEq]
+    exact (hstationary 1).map_eq.trans (Measure.map_id (μ := P))
+  · intro hτ n
+    exact identDistrib_shiftedPath_of_measurePreservingTail P hτ n
+
+end
+
+/-- The coordinate process under the path law of a stationary natural-time process is stationary. -/
+lemma IsStationaryProcess.stationary_pathLaw
+    {Ω : Type u} {E : Type w} [MeasurableSpace Ω] [MeasurableSpace E]
+    {X : ℕ → Ω → E} {P : Measure Ω} (hstationary : IsStationaryProcess X P) :
+    let ψ : Ω → (ℕ → E) := fun ω n ↦ X n ω
+    let Q : Measure (ℕ → E) := Measure.map ψ P
+    IsStationaryProcess Function.eval Q := by
+  let ψ : Ω → (ℕ → E) := fun ω n ↦ X n ω
+  let Q : Measure (ℕ → E) := Measure.map ψ P
+  let shift : (ℕ → E) → ℕ → E := fun ω j ↦ Stream'.tail ω j
+  have htailMeas : Measurable shift := by
+    -- Each shifted coordinate is a coordinate projection, so the tail map is
+    -- measurable on path space.
+    refine measurable_pi_lambda _ fun i ↦ ?_
+    exact measurable_pi_apply (i + 1 : ℕ)
+  have htailMap : Measure.map shift Q = Q := by
+    -- Stationarity identifies the shifted path map with the original path map in
+    -- distribution.
+    calc
+      Measure.map shift Q = Measure.map (shift ∘ ψ) P := by
+        simpa [Q] using
+          (AEMeasurable.map_map_of_aemeasurable
+            htailMeas.aemeasurable
+            (by simpa [ψ] using (hstationary.identDistrib 0).aemeasurable_snd))
+      _ = Measure.map (fun ω t ↦ X (1 + t) ω) P := by
+        apply congrArg (fun f : Ω → ℕ → E ↦ Measure.map f P)
+        funext ω t
+        change X (t + 1) ω = X (1 + t) ω
+        rw [Nat.add_comm]
+      _ = Measure.map ψ P := by
+        simpa [Q, ψ] using (hstationary.identDistrib 1).map_eq
+      _ = Q := by rfl
+  -- The canonical path-space characterization rewrites stationarity as
+  -- tail-invariance of the path law.
+  exact
+    (canonical_process_stationary_iff_measurePreserving_tail Q).mpr
+      ⟨htailMeas, htailMap⟩
 
 /-- A process indexed by an additive commutative semigroup is stationary if and only if
 for every `s` the whole path `t ↦ X (t + s)` and the original path have the same law under `μ`.

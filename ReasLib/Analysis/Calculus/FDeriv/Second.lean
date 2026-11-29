@@ -99,3 +99,26 @@ theorem hasSecondDerivativeData_of_contDiffAt
     (∀ᶠ y in 𝓝 f, HasFDerivAt J (fderiv ℝ J y) y) ∧
       HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) f) f :=
   hJ.hasSecondFDerivData
+
+namespace ReasLib
+
+/-- If `ξ` is `C²` at `x`, its second Fréchet derivative in directions `m 0` and `m 1`
+is the derivative at `x` in direction `m 0` of the first derivative evaluated at `m 1`. -/
+theorem iteratedFDeriv_two_apply_eq_fderiv_apply
+    {𝕜 : Type u} [NontriviallyNormedField 𝕜]
+    {E : Type v} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {F : Type w} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    {ξ : E → F} {x : E} (hξ : ContDiffAt 𝕜 2 ξ x) (m : Fin 2 → E) :
+    iteratedFDeriv 𝕜 2 ξ x m = fderiv 𝕜 (fun y ↦ fderiv 𝕜 ξ y (m 1)) x (m 0) := by
+  have hSucc : ContDiffAt 𝕜 (1 + 1) ξ x := by
+    simpa only [one_add_one_eq_two] using hξ
+  have hξ' : ContDiffAt 𝕜 1 (fderiv 𝕜 ξ) x := hSucc.fderiv_right_succ
+  have hξfderiv : HasFDerivAt (fderiv 𝕜 ξ) (fderiv 𝕜 (fderiv 𝕜 ξ) x) x :=
+    hξ'.differentiableAt_one.hasFDerivAt
+  have hfd : HasFDerivAt (fun y ↦ fderiv 𝕜 ξ y (m 1))
+      ((fderiv 𝕜 (fderiv 𝕜 ξ) x).flip (m 1)) x := by
+    simpa using hξfderiv.clm_apply (hasFDerivAt_const (m 1) x)
+  rw [hfd.fderiv]
+  exact iteratedFDeriv_two_apply ξ x m
+
+end ReasLib

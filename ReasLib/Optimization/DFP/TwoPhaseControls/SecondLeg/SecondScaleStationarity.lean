@@ -15,6 +15,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.AmplitudeS
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.SecondScaleTransverseTransport
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.ScaleComponentGerms
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.SecondScaleStationarityFromChart
+import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientScaleSubstitution
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.PublicFactors
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.LowGradientIndependentRadiusBridge
 import all ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientGermTransport
@@ -73,6 +74,24 @@ def LowGradientIndependentRadiusScaleCertificate.ofFields
     independent_germ := independent_germ
     regularity := regularity }
 
+/-- Eventual transport of the first-leg spectral and gradient factors along the
+independent-radius path with radius `ε ^ 2`, together with `C³` regularity of the
+low-gradient scale slice at zero, gives a scale certificate. The quadratic germ
+comes from the independent-radius substitution. -/
+theorem LowGradientIndependentRadiusScaleCertificate.ofTransports
+    {p h : ℝ}
+    (hSpectral : ∀ᶠ ε : ℝ in 𝓝 (0 : ℝ),
+      DFP.FirstLeg.spectralFactors ε p h =
+        independentRadiusFirstSpectral ((ε, p, h), ε ^ 2))
+    (hGradient : ∀ᶠ ε : ℝ in 𝓝 (0 : ℝ),
+      DFP.FirstLeg.gradientFactors ε p h =
+        independentRadiusFirstGradient ((ε, p, h), ε ^ 2))
+    (hregular : ContDiffAt ℝ 3
+      (fun ε : ℝ ↦ lowGradientFactor (ε, p, h)) 0) :
+    LowGradientIndependentRadiusScaleCertificate p h :=
+  LowGradientIndependentRadiusScaleCertificate.ofFields hSpectral hGradient
+    (independentRadiusSecondGradientLow_scale_quadraticGerm p h) hregular
+
 /-- The factor-transport certificate forces the pure second signed-scale jet of the
 low second-leg factor to vanish. -/
 theorem LowGradientIndependentRadiusScaleCertificate.pureSecondScaleJet
@@ -113,6 +132,35 @@ theorem
     exact hz.pureSecondScaleJet
   exact secondScaleTransverseStationarity
     hscale
+
+/-- If the first-leg factor transports and `C³` regularity of the low-gradient scale slice
+hold eventually near `(2, 1)`, the transverse Fréchet-derivative family has zero second
+signed-scale derivative at zero in every scalar direction, eventually near the same point. -/
+theorem lowGradientTransverse_scalar_secondScale_eventually_of_transports
+    (hSpectral : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
+      ∀ᶠ ε : ℝ in 𝓝 (0 : ℝ),
+        DFP.FirstLeg.spectralFactors ε z.1 z.2 =
+          independentRadiusFirstSpectral ((ε, z.1, z.2), ε ^ 2))
+    (hGradient : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
+      ∀ᶠ ε : ℝ in 𝓝 (0 : ℝ),
+        DFP.FirstLeg.gradientFactors ε z.1 z.2 =
+          independentRadiusFirstGradient ((ε, z.1, z.2), ε ^ 2))
+    (hregular : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
+      ContDiffAt ℝ 3
+        (fun ε : ℝ ↦ lowGradientFactor (ε, z.1, z.2)) 0) :
+    ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ), ∀ w : ℝ × ℝ,
+      HasDerivAt
+        (fun ε : ℝ ↦ deriv
+          (fun t : ℝ ↦ (lowGradientTransverseFDerivFamily z t) w) ε)
+        0 0 := by
+  have hcertificate : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
+      LowGradientIndependentRadiusScaleCertificate z.1 z.2 := by
+    filter_upwards [hSpectral, hGradient, hregular] with z hzSpectral hzGradient hzregular
+    exact LowGradientIndependentRadiusScaleCertificate.ofTransports
+      hzSpectral hzGradient hzregular
+  exact
+    lowGradientTransverseFDerivFamily_scalar_secondScale_eventually_of_independentRadiusCertificate
+      hcertificate
 
 /-- The pure second signed-scale iterated derivative of the low second-leg gradient factor
 vanishes throughout a neighborhood of the positive transverse base point `(2, 1)`. -/

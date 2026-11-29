@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
+import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
 
 public section
 
@@ -30,6 +31,57 @@ second-leg state. -/
 @[expose] def lowGradientTransverseDenominator (x : ℝ × ℝ × ℝ) : ℝ :=
   let metric := outputMetric x.1 x.2.1 x.2.2
   RealSymmetric2.lowDenom (metric 0 0) (metric 0 1) (metric 1 1)
+
+/-- The low-gradient transverse quotient denominator is real analytic at the canceled
+second-leg state `(0, 2, 1)`. -/
+theorem lowGradientTransverseDenominator_analyticAt :
+    AnalyticAt ℝ lowGradientTransverseDenominator (0, 2, 1) := by
+  have houter := RealSymmetric2.analyticOnNhd_lowDenom
+    ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
+  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+    DFP.SecondLeg.outputMetricTriple_analyticAt
+  have hcomp := houter.comp_of_eq hmetric metricEntriesForAnalyticity_base
+  apply hcomp.congr
+  filter_upwards [] with x
+  rfl
+
+/-- The low-gradient transverse quotient numerator is real analytic at the canceled
+second-leg state `(0, 2, 1)`. -/
+theorem lowGradientTransverseNumerator_analyticAt :
+    AnalyticAt ℝ lowGradientTransverseNumerator (0, 2, 1) := by
+  have houter := RealSymmetric2.analyticOnNhd_low
+    ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
+  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+    DFP.SecondLeg.outputMetricTriple_analyticAt
+  have hlow := houter.comp_of_eq hmetric metricEntriesForAnalyticity_base
+  have h11 := outputMetricEntry_analyticAt 1 1
+  have h01 := outputMetricEntry_analyticAt 0 1
+  have hg0 := outputGradientEntry_analyticAt 0
+  have hg1 := outputGradientEntry_analyticAt 1
+  have hnumerator := ((h11.sub hlow).mul hg0).sub (h01.mul hg1)
+  apply hnumerator.congr
+  filter_upwards [] with x
+  rfl
+
+/-- The low-gradient transverse quotient denominator equals one at the second-leg
+state `(0, 2, 1)`. -/
+theorem lowGradientTransverseDenominator_base :
+    lowGradientTransverseDenominator (0, 2, 1) = 1 := by
+  change RealSymmetric2.lowDenom
+    (metricEntriesForAnalyticity (0, 2, 1)).1
+    (metricEntriesForAnalyticity (0, 2, 1)).2.1
+    (metricEntriesForAnalyticity (0, 2, 1)).2.2 = 1
+  rw [metricEntriesForAnalyticity_base]
+  norm_num [RealSymmetric2.lowDenom, RealSymmetric2.low, RealSymmetric2.gap]
+
+/-- The low-gradient transverse quotient denominator is nonzero throughout a
+neighborhood of the canceled second-leg state `(0, 2, 1)`. -/
+theorem eventually_lowGradientTransverseDenominator_ne_zero :
+    ∀ᶠ x in 𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ),
+      lowGradientTransverseDenominator x ≠ 0 := by
+  apply lowGradientTransverseDenominator_analyticAt.continuousAt.eventually_ne
+  rw [lowGradientTransverseDenominator_base]
+  exact one_ne_zero
 
 /-- The frame-coordinate identity together with the two displayed frame-entry formulas
 implies the low gradient factor equals the explicit transverse quotient. -/

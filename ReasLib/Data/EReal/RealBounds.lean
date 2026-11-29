@@ -4,6 +4,7 @@ public import Mathlib.Data.EReal.Operations
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Order.Bounds.Image
+public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 import Mathlib.Data.EReal.Inv
 
 public section
@@ -114,3 +115,98 @@ lemma ereal_mul_le_mul_of_pos_left {t : Real} (ht : 0 < t)
     (t : EReal) * x ≤ ((t * μ : Real) : EReal) := by
   rw [EReal.coe_mul]
   exact mul_le_mul_of_nonneg_left hx (EReal.coe_nonneg.mpr ht.le)
+
+/-- Every extended real strictly above bottom exceeds some real number. -/
+lemma exists_real_not_le_of_ne_bot {x : EReal} (hx : x ≠ ⊥) :
+    ∃ α : ℝ, ¬ x ≤ (α : EReal) := by
+  by_contra! h
+  exact hx (ereal_eq_bot_of_le_all_coe h)
+
+/-- The infimum of all real coercions in `EReal` is `⊥`. -/
+lemma EReal.sInf_image_real_univ : sInf ((fun μ : ℝ => (μ : EReal)) '' Set.univ) = ⊥ := by
+  apply EReal.sInf_image_coe_eq_bot_of_not_bddBelow
+  exact not_bddBelow_iff.mpr fun r => ⟨r - 1, Set.mem_univ _, sub_lt_self _ zero_lt_one⟩
+
+/-- Multiplying extended reals by a positive real preserves order. -/
+lemma ereal_mul_le_mul_of_pos_left_general {t : ℝ} (ht : 0 < t) {x y : EReal} (h : x ≤ y) :
+    (t : EReal) * x ≤ (t : EReal) * y :=
+  mul_le_mul_of_nonneg_left h (EReal.coe_nonneg.mpr ht.le)
+
+/-- Multiplication by a positive real cancels multiplication by its inverse on `EReal`. -/
+lemma ereal_mul_inv_smul {t : ℝ} (ht : 0 < t) (x : EReal) :
+    (t : EReal) * (((t⁻¹ : ℝ) : EReal) * x) = x := by
+  rw [EReal.coe_inv t, EReal.mul_comm ((t : EReal)⁻¹) x]
+  change (t : EReal) * (x / (t : EReal)) = x
+  exact EReal.mul_div_cancel (EReal.coe_ne_bot t) (EReal.coe_ne_top t)
+    (EReal.coe_ne_zero.mpr ht.ne')
+
+open scoped Pointwise in
+/-- Positive dilation of a real set scales the infimum of its coerced image in `EReal`,
+including for empty and unbounded sets. -/
+lemma sInf_image_real_smul {S : Set ℝ} {t : ℝ} (ht : 0 < t) :
+    sInf ((fun μ : ℝ => (μ : EReal)) '' (t • S)) =
+      (t : EReal) * sInf ((fun μ : ℝ => (μ : EReal)) '' S) := by
+  apply le_antisymm
+  · have hinv : ((t⁻¹ : ℝ) : EReal) *
+        sInf ((fun μ : ℝ => (μ : EReal)) '' (t • S)) ≤
+        sInf ((fun μ : ℝ => (μ : EReal)) '' S) := by
+      apply le_sInf
+      rintro _ ⟨r, hr, rfl⟩
+      have hmem : ((t * r : ℝ) : EReal) ∈ (fun μ : ℝ => (μ : EReal)) '' (t • S) :=
+        ⟨t • r, ⟨r, hr, rfl⟩, rfl⟩
+      have h := ereal_mul_le_mul_of_pos_left_general (inv_pos.mpr ht) (sInf_le hmem)
+      simpa only [← EReal.coe_mul, inv_mul_cancel_left₀ ht.ne'] using h
+    simpa only [ereal_mul_inv_smul ht] using ereal_mul_le_mul_of_pos_left_general ht hinv
+  · apply le_sInf
+    rintro _ ⟨_, ⟨r, hr, rfl⟩, rfl⟩
+    have hmem : (r : EReal) ∈ (fun μ : ℝ => (μ : EReal)) '' S := ⟨r, hr, rfl⟩
+    exact ereal_mul_le_mul_of_pos_left ht (sInf_le hmem)
+
+/-- The `EReal` infimum of a coerced real set matches the coerced real infimum
+under nonemptiness and bounded-below hypotheses. -/
+lemma sInf_coe_image_eq_sInf_real {A : Set ℝ} (hne : A.Nonempty) (hbdd : BddBelow A) :
+    sInf ((fun μ : ℝ => (μ : EReal)) '' A) = ((sInf A : ℝ) : EReal) := by
+  classical
+  set S : Set EReal := (fun μ : ℝ => (μ : EReal)) '' A
+  have hle : ((sInf A : ℝ) : EReal) ≤ sInf S := by
+    refine le_sInf ?_
+    intro z hz
+    rcases hz with ⟨r, hr, rfl⟩
+    have hle' : sInf A ≤ r := csInf_le hbdd hr
+    exact (EReal.coe_le_coe_iff).2 hle'
+  have hge : sInf S ≤ ((sInf A : ℝ) : EReal) := by
+    have hSne : S.Nonempty := by
+      rcases hne with ⟨r, hr⟩
+      exact ⟨(r : EReal), ⟨r, hr, rfl⟩⟩
+    have hnot_top : sInf S ≠ (⊤ : EReal) := by
+      rcases hSne with ⟨z, hz⟩
+      rcases hz with ⟨r, hr, rfl⟩
+      intro htop
+      have hle' : sInf S ≤ (r : EReal) := sInf_le ⟨r, hr, rfl⟩
+      rw [htop] at hle'
+      exact (not_top_le_coe r) hle'
+    rcases hbdd with ⟨m, hm⟩
+    have hmS : (m : EReal) ≤ sInf S := by
+      refine le_sInf ?_
+      intro z hz
+      rcases hz with ⟨r, hr, rfl⟩
+      exact (EReal.coe_le_coe_iff).2 (hm hr)
+    have hnot_bot : sInf S ≠ (⊥ : EReal) := by
+      intro hbot
+      have hmS' : (m : EReal) ≤ (⊥ : EReal) := by
+        have hmS'' := hmS
+        simp [hbot] at hmS''
+      exact (not_le_of_gt (EReal.bot_lt_coe m)) hmS'
+    have hlower : ∀ r ∈ A, (sInf S).toReal ≤ r := by
+      intro r hr
+      have hle' : sInf S ≤ (r : EReal) := sInf_le ⟨r, hr, rfl⟩
+      exact EReal.toReal_le_toReal hle' hnot_bot (EReal.coe_ne_top r)
+    have hle_real : (sInf S).toReal ≤ (sInf A : ℝ) :=
+      le_csInf hne (by intro r hr; exact hlower r hr)
+    have hcoe :
+        ((sInf S).toReal : EReal) ≤ ((sInf A : ℝ) : EReal) :=
+      (EReal.coe_le_coe_iff).2 hle_real
+    have hcoe_eq : ((sInf S).toReal : EReal) = (sInf S : EReal) :=
+      EReal.coe_toReal hnot_top hnot_bot
+    simpa [hcoe_eq] using hcoe
+  exact le_antisymm hge hle

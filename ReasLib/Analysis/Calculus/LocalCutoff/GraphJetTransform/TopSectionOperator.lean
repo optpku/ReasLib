@@ -112,3 +112,47 @@ theorem HolonomicTopSectionData.contDiff_succ_and_eq_iteratedFDeriv
     data.continuous_value data.derivative
 
 end LocalCutoff.GraphTransform
+
+namespace LocalInvariantGraph
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- Order-one holonomic data consists of a continuous first section and the pointwise
+Fréchet derivative equation for the zeroth Taylor coefficient, with the section curried on the left. -/
+structure OrderOneHolonomicSectionData
+    (ζ : ℝ → X) : Type u where
+  value : ℝ → (ℝ [×1]→L[ℝ] X)
+  continuous_value : Continuous value
+  derivative : ∀ u, HasFDerivAt
+    (fun y ↦ (ftaylorSeries ℝ ζ y) 0)
+    ((value u).curryLeft) u
+
+/-- A globally `C^1` graph has a continuous first iterated Fréchet derivative section.
+At each point, the left curry of this section is the Fréchet derivative of the zeroth
+Taylor coefficient. -/
+@[expose] noncomputable def OrderOneHolonomicSectionData.of_contDiff
+    {ζ : ℝ → X} (hζ : ContDiff ℝ 1 ζ) : OrderOneHolonomicSectionData ζ where
+  value := fun u ↦ iteratedFDeriv ℝ 1 ζ u
+  continuous_value := hζ.continuous_iteratedFDeriv' (m := 1)
+  derivative := by
+    have horder : (0 : ℕ) < (1 : WithTop ℕ∞) := by norm_num
+    simpa only [ftaylorSeries] using hζ.ftaylorSeries.fderiv 0 horder
+
+/-- The section constructed from global `C^1` regularity evaluates to the first
+iterated Fréchet derivative at each point. -/
+theorem OrderOneHolonomicSectionData.of_contDiff_value_apply
+    {ζ : ℝ → X} (hζ : ContDiff ℝ 1 ζ) (u : ℝ) :
+    (of_contDiff hζ).value u = iteratedFDeriv ℝ 1 ζ u :=
+  rfl
+
+/-- The continuous first section and its derivative equation give indexed holonomic
+top-section data at order one by retaining the same fields. -/
+noncomputable def holonomicTopSectionData_of_orderOne
+    {ζ : ℝ → X}
+    (data : OrderOneHolonomicSectionData ζ) :
+    LocalCutoff.GraphTransform.HolonomicTopSectionData ζ 1 :=
+  { value := data.value
+    continuous_value := data.continuous_value
+    derivative := data.derivative }
+
+end LocalInvariantGraph

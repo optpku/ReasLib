@@ -30,6 +30,40 @@ theorem stepCorrectedPotential_apply {E : Type*} [SeminormedAddCommGroup E]
     (base : ℕ → ℝ) (step : ℕ → E) (weight : ℝ) (k : ℕ) :
     stepCorrectedPotential base step weight k = base k + weight * ‖step (k - 1)‖ ^ 2 := rfl
 
+/-- The coefficient weighting two consecutive stochastic gradient errors in
+Lyapunov descent, given the proximal coefficient, penalty, and multiplier-error constant. -/
+@[expose] noncomputable def stochasticLyapunovErrorConstant
+    (beta rho multiplierError : ℝ) : ℝ :=
+  2 / beta + multiplierError / rho
+
+/-- The stochastic Lyapunov error coefficient is twice the inverse proximal
+coefficient plus the multiplier-error constant divided by the penalty. -/
+theorem stochasticLyapunovErrorConstant_def (beta rho multiplierError : ℝ) :
+    stochasticLyapunovErrorConstant beta rho multiplierError =
+      2 / beta + multiplierError / rho := rfl
+
+/-- The initial allowance for accumulated squared stochastic primal steps,
+given a step radius and upper and lower potential values. -/
+@[expose] noncomputable def initialStepBudget
+    (delta beta initialPotential lowerPotential : ℝ) : ℝ :=
+  delta ^ 2 + 4 * (initialPotential - lowerPotential) / beta
+
+/-- The initial step budget is the squared radius plus four times the potential
+gap divided by the proximal coefficient. -/
+theorem initialStepBudget_def (delta beta initialPotential lowerPotential : ℝ) :
+    initialStepBudget delta beta initialPotential lowerPotential =
+      delta ^ 2 + 4 * (initialPotential - lowerPotential) / beta := rfl
+
+/-- The weight transferring accumulated gradient error to the bound on
+accumulated squared primal steps. -/
+@[expose] noncomputable def gradientErrorStepWeight (beta lyapunovError : ℝ) : ℝ :=
+  8 * lyapunovError / beta
+
+/-- The gradient-error step weight is eight times the Lyapunov error coefficient
+divided by the proximal coefficient. -/
+theorem gradientErrorStepWeight_def (beta lyapunovError : ℝ) :
+    gradientErrorStepWeight beta lyapunovError = 8 * lyapunovError / beta := rfl
+
 end LALM
 
 end

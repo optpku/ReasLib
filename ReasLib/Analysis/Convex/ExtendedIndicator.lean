@@ -5,6 +5,7 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.Set
 public import ReasLib.Data.Real.Positive
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 
 @[expose] public section
 
@@ -132,6 +133,12 @@ lemma add_extendedIndicator_apply_of_mem
     (f + δ_ C) x = f x := by
   -- On points of `C`, the complement indicator vanishes.
   rw [Pi.add_apply, extendedIndicator_of_mem hx, add_zero]
+
+/-- On `C`, adding its extended indicator to `ω` preserves the real part of `ω`. -/
+lemma toReal_addIndicator_eq_of_mem
+    {ω : E → EReal} {C : Set E} {xk : E} (hxC : xk ∈ C) :
+    ((ω + δ_ C) xk).toReal = (ω xk).toReal :=
+  congrArg EReal.toReal (add_extendedIndicator_apply_of_mem ω C hxC)
 
 /-- Outside `C`, the sum of `f` and the extended indicator of `C` is `⊤` if `f`
 never takes the value `⊥`. -/
@@ -333,3 +340,34 @@ theorem convex_add_extendedIndicator_iff
 end
 
 end
+
+open scoped Pointwise in
+/-- Evaluation of the extended indicator of a nonzero dilation is evaluation of the
+original indicator at the inversely scaled point. -/
+theorem extendedIndicator_smul_image {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {C : Set E} {lam : ℝ} (hlam : lam ≠ 0) (x : E) :
+    extendedIndicator ((fun y => lam • y) '' C) x =
+      extendedIndicator C (lam⁻¹ • x) := by
+  have hmem : x ∈ (fun y => lam • y) '' C ↔ lam⁻¹ • x ∈ C :=
+    Set.mem_smul_set_iff_inv_smul_mem₀ hlam C x
+  by_cases hx : lam⁻¹ • x ∈ C
+  · rw [extendedIndicator_of_mem (hmem.mpr hx), extendedIndicator_of_mem hx]
+  · rw [extendedIndicator_of_not_mem (fun h => hx (hmem.mp h)), extendedIndicator_of_not_mem hx]
+
+/-- The singleton indicator plus a real constant equals that constant at the point. -/
+lemma extendedIndicator_singleton_add_const_apply (a : α) (c : ℝ) :
+    extendedIndicator ({a} : Set α) a + (c : EReal) = (c : EReal) := by
+  rw [extendedIndicator_of_mem (Set.mem_singleton a), zero_add]
+
+/-- A bound at `a` implies a global bound by the singleton indicator shifted by a real constant. -/
+lemma le_extendedIndicator_singleton_add_const {h : α → EReal}
+    (a : α) (c : ℝ) (ha : h a ≤ (c : EReal)) :
+    h ≤ fun x => extendedIndicator ({a} : Set α) x + (c : EReal) := by
+  intro x
+  by_cases hx : x = a
+  · subst x
+    simpa only [extendedIndicator_singleton_add_const_apply] using ha
+  · have hx' : x ∉ ({a} : Set α) := by simpa only [Set.mem_singleton_iff] using hx
+    change h x ≤ extendedIndicator ({a} : Set α) x + (c : EReal)
+    rw [extendedIndicator_of_not_mem hx', EReal.top_add_of_ne_bot (EReal.coe_ne_bot c)]
+    exact le_top

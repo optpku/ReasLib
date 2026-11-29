@@ -156,6 +156,26 @@ lemma borderedMinor_self (k : Fin 96) : borderedMinor k k k = (principal k).det 
   rw [borderedMinor_apply, insertIndex_self]
   rfl
 
+/-- A bordered minor is unchanged when its two border coordinates are exchanged. -/
+lemma borderedMinor_comm (k r c : Fin 96) : borderedMinor k r c = borderedMinor k c r := by
+  rw [borderedMinor_apply, borderedMinor_apply, ← Matrix.det_transpose,
+    Matrix.transpose_submatrix, Matrix.IsSymm.eq j0_isSymm]
+
+/-- When a border index equals the pivot coordinate, the product of the bordered minor
+and the leading principal minor equals the product of the two minors with one pivot border. -/
+lemma borderedMinor_mul_self (m : ℕ) (hm : m < 96) (i j : Fin 96)
+    (h : m = i.val ∨ m = j.val) :
+    borderedMinor ⟨m, hm⟩ i j * borderedMinor ⟨m, hm⟩ ⟨m, hm⟩ ⟨m, hm⟩ =
+      borderedMinor ⟨m, hm⟩ i ⟨m, hm⟩ * borderedMinor ⟨m, hm⟩ j ⟨m, hm⟩ := by
+  rcases h with h | h
+  · have hie : i = (⟨m, hm⟩ : Fin 96) := Fin.ext h.symm
+    subst hie
+    rw [borderedMinor_comm (⟨m, hm⟩ : Fin 96) (⟨m, hm⟩ : Fin 96) j]
+    ring
+  · have hje : j = (⟨m, hm⟩ : Fin 96) := Fin.ext h.symm
+    subst hje
+    ring
+
 /-! ### Nonvanishing of the minors modulo two
 
 The integer matrix `2K - I₉₆` is congruent to the negative identity matrix modulo `2`.
@@ -820,6 +840,49 @@ lemma runFromAt_snd_add (s n k : ℕ) (M : Matrix (Fin 96) (Fin 96) ℤ) :
 
 /-- The ninety-six diagonal pivots of the fraction-free elimination of `2K - I₉₆`. -/
 def pivotsComputed : List ℤ := (pivotsRun 96).2
+
+/-- The matrix reached by the elimination after `n` steps is the `n`-th elimination stage. -/
+lemma pivotsRun_fst (n : ℕ) (hn : n < 96) : (pivotsRun n).1 = stage ⟨n, hn⟩ := by
+  -- Each step of the run is a step of the stage recursion, so one unfolding of both
+  -- recursions compares the two matrices.
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      -- Unfold one step of the run and identify its matrix with the stage reached after `n`
+      -- steps; the two recursions are then the same function of that matrix.
+      rw [show (pivotsRun (n + 1)).1 = bareissStep n (pivotsRun n).1 from rfl, ih (by omega)]
+      simp only [stage, stage.go.eq_2]
+      rfl
+
+/-- The collected pivots are exactly the pivots taken at the steps already performed, in
+the order in which they were taken. -/
+lemma pivotsRun_snd (n : ℕ) :
+    (pivotsRun n).2 =
+      (List.range n).map (fun m ↦ (pivotsRun m).1 (Fin.ofNat 96 m) (Fin.ofNat 96 m)) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [show (pivotsRun (n + 1)).2 =
+        (pivotsRun n).2 ++ [(pivotsRun n).1 (Fin.ofNat 96 n) (Fin.ofNat 96 n)] from rfl, ih]
+      simp only [List.range_succ, List.map_append, List.map_singleton]
+
+/-- The `m`-th collected pivot is the diagonal pivot of the `m`-th elimination stage. -/
+lemma pivotsRun_getElem? (m : ℕ) (hm : m < 96) :
+    (pivotsRun 96).2[m]? = some (pivot ⟨m, hm⟩) := by
+  -- Read the entry off the collected list and identify the stage reached after `m` steps.
+  rw [pivotsRun_snd, List.getElem?_map, List.getElem?_range hm, Option.map_some]
+  congr 1
+  rw [pivotsRun_fst m hm,
+    show Fin.ofNat 96 m = (⟨m, hm⟩ : Fin 96) from Fin.ext (Nat.mod_eq_of_lt hm)]
+  rfl
+
+/-- The `k`-th entry of the collected pivot list is the diagonal pivot of the
+`k`-th elimination stage. -/
+lemma pivotsComputed_getElem? (k : Fin 96) :
+    pivotsComputed[k.val]? = some (pivot k) := by
+  -- The collected list is the run's list, and the `k`-th entry of that list is the `k`-th
+  -- diagonal pivot.
+  rw [pivotsComputed, pivotsRun_getElem? k.val k.isLt]
 
 end FractionFree
 end Period48

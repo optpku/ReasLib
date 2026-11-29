@@ -155,6 +155,18 @@ theorem truncate_pair_norm_le (v : ℕ → Fin 2 → E) (T : ℕ) :
       exact norm_add_le _ _
     _ = _ := by rw [truncate_norm_norm, truncate_norm_norm]
 
+/-- A two-block sequence is square summable if each coordinate sequence is
+square summable. -/
+theorem memℓp_pair (v : ℕ → Fin 2 → E)
+    (h0 : Memℓp (fun k ↦ v k 0) 2) (h1 : Memℓp (fun k ↦ v k 1) 2) : Memℓp v 2 := by
+  apply memℓp_of_truncate_norm_le
+    (B := ‖(⟨fun k ↦ v k 0, h0⟩ : lp (fun _ : ℕ ↦ E) 2)‖ +
+      ‖(⟨fun k ↦ v k 1, h1⟩ : lp (fun _ : ℕ ↦ E) 2)‖)
+  intro T
+  exact (truncate_pair_norm_le v T).trans (add_le_add
+    (truncate_norm_le T (⟨fun k ↦ v k 0, h0⟩ : lp (fun _ : ℕ ↦ E) 2))
+    (truncate_norm_le T (⟨fun k ↦ v k 1, h1⟩ : lp (fun _ : ℕ ↦ E) 2)))
+
 section Scalar
 
 variable [NormedSpace ℝ E]

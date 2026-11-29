@@ -123,6 +123,28 @@ theorem prox_grad_operator_eq_singleton
       {T[L, f, g] x} :=
   Classical.choose_spec <| proximal_gradient_step_eq_singleton f g L (x : E)
 
+variable {f g : E → EReal} [IsProperExtendedRealFunction g]
+  [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] in
+/-- In a proper inner product space with proper lower semicontinuous convex `g`, the successor
+of a proximal-gradient trajectory is the operator at curvature `L k` applied to the current
+iterate. -/
+lemma proximal_gradient_trajectory_succ_eq_operator
+    {x : ℕ → E} {L : ℕ → PosReal}
+    (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ) :
+    x (k + 1) = T[L k, f, g] (proximal_gradient_trajectory_iterate htraj k) := by
+  have hstep :
+      x (k + 1) ∈
+        proximal_gradient_step f g (proximal_gradient_trajectory_iterate htraj k : E) (L k) := by
+    simpa [proximal_gradient_trajectory_iterate] using
+      (is_proximal_gradient_trajectory_step htraj k).2
+  rw
+    [prox_grad_operator_eq_singleton
+      f
+      g
+      (L k)
+      (proximal_gradient_trajectory_iterate htraj k)] at hstep
+  simpa using hstep
+
 /-- The scaled residual of the proximal-gradient operator on the interior effective domain. -/
 def gradient_mapping (f g : E → EReal) [IsProperExtendedRealFunction g]
     [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (L : PosReal) :

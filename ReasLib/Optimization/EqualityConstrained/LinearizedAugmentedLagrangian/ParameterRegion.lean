@@ -19,7 +19,7 @@ and membership means that the four initialization-independent NR-LALM
 admissibility inequalities hold. -/
 @[expose] def parameterRegion (h : EqualityConstrained.Regularity f c)
     (beta rho : NNRealˣ) : Set (NNRealˣ × NNRealˣ) :=
-  {values | ∃ params : Base.AdmissibleParameters h,
+  {values | ∃ params : _root_.LALM.AdmissibleParameters h,
     params.beta = beta ∧ params.rho = rho ∧
       params.delta = values.1 ∧ params.multiplierBound = values.2}
 
@@ -29,7 +29,7 @@ theorem mem_parameterRegion
     (h : EqualityConstrained.Regularity f c)
     (beta rho : NNRealˣ) (values : NNRealˣ × NNRealˣ) :
     values ∈ parameterRegion h beta rho ↔
-      ∃ params : Base.AdmissibleParameters h,
+      ∃ params : _root_.LALM.AdmissibleParameters h,
         params.beta = beta ∧ params.rho = rho ∧
           params.delta = values.1 ∧ params.multiplierBound = values.2 := Iff.rfl
 
@@ -38,7 +38,7 @@ parameters and fixed initialization. -/
 @[expose] def initializedParameterRegion (h : EqualityConstrained.Regularity f c)
     (beta rho : NNRealˣ) (x₀ : EuclideanSpace ℝ (Fin n))
     (multiplier₀ : EuclideanSpace ℝ (Fin m)) : Set (NNRealˣ × NNRealˣ) :=
-  {values | ∃ params : Base.Parameters h x₀ multiplier₀,
+  {values | ∃ params : _root_.LALM.Parameters h x₀ multiplier₀,
     params.beta = beta ∧ params.rho = rho ∧
       params.delta = values.1 ∧ params.multiplierBound = values.2}
 
@@ -50,7 +50,7 @@ theorem mem_initializedParameterRegion
     (multiplier₀ : EuclideanSpace ℝ (Fin m))
     (values : NNRealˣ × NNRealˣ) :
     values ∈ initializedParameterRegion h beta rho x₀ multiplier₀ ↔
-      ∃ params : Base.Parameters h x₀ multiplier₀,
+      ∃ params : _root_.LALM.Parameters h x₀ multiplier₀,
         params.beta = beta ∧ params.rho = rho ∧
           params.delta = values.1 ∧ params.multiplierBound = values.2 := Iff.rfl
 

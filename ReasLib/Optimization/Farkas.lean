@@ -340,6 +340,26 @@ theorem farkas_lemma_linear_inequalities
     (not_congr hfeasible).symm.trans <|
       (farkas_lemma_linear_inequalities_fin A' b').trans hcertificate
 
+namespace Matrix
+
+/-- A finite system `B *ᵥ z ≤ d` over a linearly ordered field is feasible exactly when
+each nonnegative row multiplier annihilating `B` evaluates nonnegatively on `d`. -/
+theorem exists_mulVec_le_iff_forall_multiplier_nonneg
+    {m n : Type*} [Fintype m] [Fintype n] (B : Matrix m n 𝕜) (d : m → 𝕜) :
+    (∃ z : n → 𝕜, B *ᵥ z ≤ d) ↔
+      ∀ u : m → 𝕜, 0 ≤ u → u ᵥ* B = 0 → 0 ≤ u ⬝ᵥ d := by
+  constructor
+  · intro hfeasible u hu huB
+    by_contra hneg
+    exact (farkas_lemma_linear_inequalities B d).mpr
+      ⟨u, ⟨hu, huB, lt_of_not_ge hneg⟩⟩ hfeasible
+  · intro hnonneg
+    by_contra hinfeasible
+    obtain ⟨u, hu⟩ := (farkas_lemma_linear_inequalities B d).mp hinfeasible
+    exact (not_lt_of_ge (hnonneg u hu.nonneg hu.annihilates)) hu.negative_rhs
+
+end Matrix
+
 /-- Over a linearly ordered field, the finite system `A *ᵥ x = b` has a componentwise
 nonnegative solution if and only if `u ⬝ᵥ b ≤ 0` for every row multiplier `u` satisfying
 `u ᵥ* A ≤ 0`. -/
@@ -772,29 +792,28 @@ theorem mixed_linear_system_feasible_iff_nonnegative_multiplier_evaluation
           by_contra hz
           exact (h_no_certificate.mpr h) (h_farkas.mp hz)⟩
 
-end OrderedField
-
-/-- A valid inequality `c ⬝ᵥ x ≤ δ` on a nonempty finite system `A *ᵥ x ≤ b`
-is certified by a nonnegative row multiplier `u` with `u ᵥ* A = c` and `u ⬝ᵥ b ≤ δ`. -/
-lemma exists_nonneg_row_multiplier_of_valid_inequality
+/-- On a nonempty finite system over a linearly ordered field, a linear inequality is valid
+exactly when a nonnegative row multiplier represents its coefficients with right-hand side
+at most its bound. -/
+theorem valid_iff_exists_nonneg_row_multiplier
     {m n : Type*} [Fintype m] [Fintype n]
-    (A : Matrix m n ℝ)
-    (b : m → ℝ)
-    (c : n → ℝ)
-    (δ : ℝ)
-    (hP_nonempty : Set.Nonempty {x : n → ℝ | A *ᵥ x ≤ b})
-    (hvalid : ∀ ⦃x : n → ℝ⦄, x ∈ {x : n → ℝ | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ) :
-    ∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
-  let M : Matrix (n ⊕ Unit) (m ⊕ Unit) ℝ :=
-    Matrix.fromBlocks A.transpose 0 (fun _ i ↦ b i) (1 : Matrix Unit Unit ℝ)
-  let d : (n ⊕ Unit) → ℝ := Sum.elim c fun _ ↦ δ
-  have htranspose_mulVec (u : m → ℝ) : A.transpose *ᵥ u = u ᵥ* A := by
+    (A : Matrix m n 𝕜)
+    (b : m → 𝕜)
+    (c : n → 𝕜)
+    (δ : 𝕜)
+    (hP_nonempty : Set.Nonempty {x : n → 𝕜 | A *ᵥ x ≤ b}) :
+    (∀ ⦃x : n → 𝕜⦄, x ∈ {x : n → 𝕜 | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ) ↔
+      ∃ u : m → 𝕜, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+  let M : Matrix (n ⊕ Unit) (m ⊕ Unit) 𝕜 :=
+    Matrix.fromBlocks A.transpose 0 (fun _ i ↦ b i) (1 : Matrix Unit Unit 𝕜)
+  let d : (n ⊕ Unit) → 𝕜 := Sum.elim c fun _ ↦ δ
+  have htranspose_mulVec (u : m → 𝕜) : A.transpose *ᵥ u = u ᵥ* A := by
     simpa using (Matrix.vecMul_transpose A.transpose u).symm
-  have hbottom_block_mulVec (u : m → ℝ) :
-      ((fun _ i ↦ b i : Matrix Unit m ℝ) *ᵥ u) () = u ⬝ᵥ b := by
+  have hbottom_block_mulVec (u : m → 𝕜) :
+      ((fun _ i ↦ b i : Matrix Unit m 𝕜) *ᵥ u) () = u ⬝ᵥ b := by
     change ∑ i, b i * u i = u ⬝ᵥ b
     simpa [dotProduct] using dotProduct_comm b u
-  have hrow_eval (w : (n ⊕ Unit) → ℝ) (i : m) :
+  have hrow_eval (w : (n ⊕ Unit) → 𝕜) (i : m) :
       (w ᵥ* M) (Sum.inl i) = (A *ᵥ (w ∘ Sum.inl)) i + w (Sum.inr ()) * b i := by
     have htop : ((w ∘ Sum.inl) ᵥ* A.transpose) i = (A *ᵥ (w ∘ Sum.inl)) i := by
       simpa using congrFun (Matrix.vecMul_transpose A (w ∘ Sum.inl)) i
@@ -806,10 +825,10 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
             rw [htop]
       _ = (A *ᵥ (w ∘ Sum.inl)) i + w (Sum.inr ()) * b i := by
             simp [Matrix.vecMul, dotProduct]
-  have hslack_eval (w : (n ⊕ Unit) → ℝ) :
+  have hslack_eval (w : (n ⊕ Unit) → 𝕜) :
       (w ᵥ* M) (Sum.inr ()) = w (Sum.inr ()) := by
     simp [M, Matrix.vecMul_fromBlocks]
-  have hdual_eval (w : (n ⊕ Unit) → ℝ) :
+  have hdual_eval (w : (n ⊕ Unit) → 𝕜) :
       w ⬝ᵥ d = c ⬝ᵥ (w ∘ Sum.inl) + w (Sum.inr ()) * δ := by
     have hw : w = Sum.elim (w ∘ Sum.inl) (w ∘ Sum.inr) := by
       funext s
@@ -822,16 +841,16 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
         rfl
       _ = (w ∘ Sum.inl) ⬝ᵥ c + (w ∘ Sum.inr) ⬝ᵥ (fun _ ↦ δ) := by
         simpa using
-          sumElim_dotProduct_sumElim (w ∘ Sum.inl) c ((w ∘ Sum.inr) : Unit → ℝ)
+          sumElim_dotProduct_sumElim (w ∘ Sum.inl) c ((w ∘ Sum.inr) : Unit → 𝕜)
             (fun _ : Unit ↦ δ)
       _ = c ⬝ᵥ (w ∘ Sum.inl) + w (Sum.inr ()) * δ := by
         simp [dotProduct_comm]
   have hfeasible :
-      (∃ z : m ⊕ Unit → ℝ, M *ᵥ z = d ∧ 0 ≤ z) ↔
-        ∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+      (∃ z : m ⊕ Unit → 𝕜, M *ᵥ z = d ∧ 0 ≤ z) ↔
+        ∃ u : m → 𝕜, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
     constructor
     · rintro ⟨z, hz, hz_nonneg⟩
-      let u : m → ℝ := z ∘ Sum.inl
+      let u : m → 𝕜 := z ∘ Sum.inl
       have hu_row : u ᵥ* A = c := by
         ext j
         have hj : (M *ᵥ z) (Sum.inl j) = d (Sum.inl j) :=
@@ -846,7 +865,7 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
         linarith
       exact ⟨u, fun i ↦ hz_nonneg (Sum.inl i), hu_row, hu_eval_le⟩
     · rintro ⟨u, hu_nonneg, hu_row, hu_eval_le⟩
-      let z : m ⊕ Unit → ℝ := Sum.elim u fun _ ↦ δ - u ⬝ᵥ b
+      let z : m ⊕ Unit → 𝕜 := Sum.elim u fun _ ↦ δ - u ⬝ᵥ b
       refine ⟨z, ?_, ?_⟩
       · ext s
         rcases s with j | _
@@ -859,34 +878,34 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
         · exact hu_nonneg i
         · exact sub_nonneg.mpr hu_eval_le
   have hdual :
-      (∀ w : (n ⊕ Unit) → ℝ, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0) ↔
-        ∀ ⦃x : n → ℝ⦄, x ∈ {x : n → ℝ | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ := by
+      (∀ w : (n ⊕ Unit) → 𝕜, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0) ↔
+        ∀ ⦃x : n → 𝕜⦄, x ∈ {x : n → 𝕜 | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ := by
     constructor
     · intro h x hx
-      let w : (n ⊕ Unit) → ℝ := Sum.elim x fun _ ↦ (-1 : ℝ)
+      let w : (n ⊕ Unit) → 𝕜 := Sum.elim x fun _ ↦ (-1 : 𝕜)
       have hw : w ᵥ* M ≤ 0 := by
         intro s
         rcases s with i | _
         · have hi : (A *ᵥ x) i + w (Sum.inr ()) * b i ≤ 0 := by
             simpa [w, sub_eq_add_neg] using sub_nonpos.mpr (hx i)
           simpa [hrow_eval, w] using hi
-        · have hneg : (-1 : ℝ) ≤ 0 := neg_nonpos.mpr zero_le_one
+        · have hneg : (-1 : 𝕜) ≤ 0 := neg_nonpos.mpr zero_le_one
           simp [hslack_eval, w, hneg]
       have hwd : w ⬝ᵥ d ≤ 0 := h w hw
       have hsub : c ⬝ᵥ x - δ ≤ 0 := by
         simpa [hdual_eval, w, sub_eq_add_neg] using hwd
       exact sub_nonpos.mp hsub
     · intro hvalid' w hw
-      let x : n → ℝ := w ∘ Sum.inl
-      let α : ℝ := w (Sum.inr ())
+      let x : n → 𝕜 := w ∘ Sum.inl
+      let α : 𝕜 := w (Sum.inr ())
       have hα_nonpos : α ≤ 0 := by
         simpa [α, hslack_eval] using hw (Sum.inr ())
       rcases lt_or_eq_of_le hα_nonpos with hα_neg | hα_zero
-      · let t : ℝ := -α
+      · let t : 𝕜 := -α
         have ht_pos : 0 < t := by
           simpa [t] using neg_pos.mpr hα_neg
-        let y : n → ℝ := t⁻¹ • x
-        have hy : y ∈ {x : n → ℝ | A *ᵥ x ≤ b} := by
+        let y : n → 𝕜 := t⁻¹ • x
+        have hy : y ∈ {x : n → 𝕜 | A *ᵥ x ≤ b} := by
           intro i
           have hi : (A *ᵥ x) i + α * b i ≤ 0 := by
             simpa [x, α, hrow_eval] using hw (Sum.inl i)
@@ -928,12 +947,12 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
         have hcx_nonpos : c ⬝ᵥ x ≤ 0 := by
           by_contra hcx
           have hcx_pos : 0 < c ⬝ᵥ x := lt_of_not_ge hcx
-          let t : ℝ := (δ - c ⬝ᵥ x₀ + 1) / (c ⬝ᵥ x)
+          let t : 𝕜 := (δ - c ⬝ᵥ x₀ + 1) / (c ⬝ᵥ x)
           have ht_nonneg : 0 ≤ t := by
             dsimp [t]
             refine div_nonneg ?_ hcx_pos.le
             linarith [hvalid' hx₀]
-          have hxt : x₀ + t • x ∈ {x : n → ℝ | A *ᵥ x ≤ b} := by
+          have hxt : x₀ + t • x ∈ {x : n → 𝕜 | A *ᵥ x ≤ b} := by
             intro i
             have hmuli : t * (A *ᵥ x) i ≤ 0 :=
               mul_nonpos_of_nonneg_of_nonpos ht_nonneg (hdir i)
@@ -955,10 +974,25 @@ lemma exists_nonneg_row_multiplier_of_valid_inequality
           linarith
         simpa [x, α, hα_zero, hdual_eval] using hcx_nonpos
   have hcertificate :
-      (∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ) ↔
-        ∀ w : (n ⊕ Unit) → ℝ, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0 := by
+      (∃ u : m → 𝕜, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ) ↔
+        ∀ w : (n ⊕ Unit) → 𝕜, w ᵥ* M ≤ 0 → w ⬝ᵥ d ≤ 0 := by
     exact hfeasible.symm.trans <|
       feasible_nonnegative_linear_system_iff_nonpositive_row_multipliers M d
-  exact hcertificate.2 ((hdual).2 hvalid)
+  exact hdual.symm.trans hcertificate.symm
+
+end OrderedField
+
+/-- A valid inequality `c ⬝ᵥ x ≤ δ` on a nonempty finite system `A *ᵥ x ≤ b`
+is certified by a nonnegative row multiplier `u` with `u ᵥ* A = c` and `u ⬝ᵥ b ≤ δ`. -/
+lemma exists_nonneg_row_multiplier_of_valid_inequality
+    {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℝ)
+    (b : m → ℝ)
+    (c : n → ℝ)
+    (δ : ℝ)
+    (hP_nonempty : Set.Nonempty {x : n → ℝ | A *ᵥ x ≤ b})
+    (hvalid : ∀ ⦃x : n → ℝ⦄, x ∈ {x : n → ℝ | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ) :
+    ∃ u : m → ℝ, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+  exact (valid_iff_exists_nonneg_row_multiplier A b c δ hP_nonempty).mp hvalid
 
 end

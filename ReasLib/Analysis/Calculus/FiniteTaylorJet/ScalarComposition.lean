@@ -107,3 +107,86 @@ theorem coeff_comp_ofFunction_scalar {m : ℕ} {f : ℝ → F} {G : Type w}
   rw [comp_ofFunction_scalar hf hg]
 
 end FiniteTaylorJet
+
+namespace FiniteTaylorJet
+
+variable {F : Type v} {G : Type w}
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+/-- Evaluating a scalar-source finite Taylor jet coefficient on the all-ones tuple gives
+the corresponding iterated Fréchet derivative on that tuple divided by the degree factorial. -/
+theorem coeff_ofFunction_apply_one
+    {m : ℕ} {f : ℝ → F} {x : ℝ} (n : Fin (m + 1)) :
+    (ofFunction ℝ m f x).coeff n (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) =
+      ((n : ℕ).factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ (n : ℕ) f x (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) := by
+  exact coeff_ofFunction_apply m f x n (fun _ : Fin (n : ℕ) ↦ (1 : ℝ))
+
+/-- If `f` is `C^m` at `x` and `g` is `C^m` at `f x`, evaluating a retained coefficient of
+the formal composition of their finite Taylor jets on the all-ones tuple gives the
+factorial-normalized iterated Fréchet derivative of `g ∘ f` on that tuple. -/
+theorem coeff_comp_ofFunction_apply_one
+    {m : ℕ} {f : ℝ → F} {g : F → G} {x : ℝ}
+    (hf : ContDiffAt ℝ m f x) (hg : ContDiffAt ℝ m g (f x))
+    (n : Fin (m + 1)) :
+    (comp (ofFunction ℝ m g (f x)) (ofFunction ℝ m f x)).coeff n
+        (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) =
+      ((n : ℕ).factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ (n : ℕ) (g ∘ f) x
+          (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) := by
+  rw [comp_ofFunction_scalar hf hg]
+  exact coeff_ofFunction_apply_one n
+
+/-- When two scalar-source finite Taylor jets are identified with formal compositions of
+derivative-constructed jets, their coefficient secant on the all-ones tuple splits into
+inner and outer secants through the composition of the first outer jet with the second inner
+jet. This holds at every retained degree. -/
+theorem coeff_sub_apply_one_split_of_comp_eq
+    {m : ℕ} {J₁ J₀ : FiniteTaylorJet ℝ ℝ G m}
+    {f₁ f₀ : ℝ → F} {g₁ g₀ : F → G} {x₁ x₀ : ℝ}
+    (h₁ : J₁ =
+      comp (ofFunction ℝ m g₁ (f₁ x₁)) (ofFunction ℝ m f₁ x₁))
+    (h₀ : J₀ =
+      comp (ofFunction ℝ m g₀ (f₀ x₀)) (ofFunction ℝ m f₀ x₀))
+    (n : Fin (m + 1)) :
+    (J₁.coeff n - J₀.coeff n) (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) =
+      ((comp (ofFunction ℝ m g₁ (f₁ x₁))
+          (ofFunction ℝ m f₁ x₁)).coeff n -
+        (comp (ofFunction ℝ m g₁ (f₁ x₁))
+          (ofFunction ℝ m f₀ x₀)).coeff n)
+          (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) +
+      ((comp (ofFunction ℝ m g₁ (f₁ x₁))
+          (ofFunction ℝ m f₀ x₀)).coeff n -
+        (comp (ofFunction ℝ m g₀ (f₀ x₀))
+          (ofFunction ℝ m f₀ x₀)).coeff n)
+          (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) := by
+  rw [h₁, h₀]
+  simp only [sub_apply]
+  abel
+
+/-- When two scalar-source finite Taylor jets are identified with formal compositions and each
+inner and outer function is `C^m` at its respective base point, the coefficient secant on the
+all-ones tuple equals the secant of the corresponding iterated Fréchet derivatives on that
+tuple scaled by the inverse degree factorial. -/
+theorem coeff_sub_apply_one_eq_iteratedFDeriv_sub
+    {m : ℕ} {J₁ J₀ : FiniteTaylorJet ℝ ℝ G m}
+    {f₁ f₀ : ℝ → F} {g₁ g₀ : F → G} {x₁ x₀ : ℝ}
+    (h₁ : J₁ =
+      comp (ofFunction ℝ m g₁ (f₁ x₁)) (ofFunction ℝ m f₁ x₁))
+    (h₀ : J₀ =
+      comp (ofFunction ℝ m g₀ (f₀ x₀)) (ofFunction ℝ m f₀ x₀))
+    (hf₁ : ContDiffAt ℝ m f₁ x₁) (hg₁ : ContDiffAt ℝ m g₁ (f₁ x₁))
+    (hf₀ : ContDiffAt ℝ m f₀ x₀) (hg₀ : ContDiffAt ℝ m g₀ (f₀ x₀))
+    (n : Fin (m + 1)) :
+    (J₁.coeff n - J₀.coeff n) (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) =
+      ((n : ℕ).factorial : ℝ)⁻¹ •
+        (iteratedFDeriv ℝ (n : ℕ) (g₁ ∘ f₁) x₁
+            (fun _ : Fin (n : ℕ) ↦ (1 : ℝ)) -
+          iteratedFDeriv ℝ (n : ℕ) (g₀ ∘ f₀) x₀
+            (fun _ : Fin (n : ℕ) ↦ (1 : ℝ))) := by
+  rw [h₁, h₀, sub_apply,
+    coeff_comp_ofFunction_apply_one hf₁ hg₁ n,
+    coeff_comp_ofFunction_apply_one hf₀ hg₀ n, smul_sub]
+
+end FiniteTaylorJet

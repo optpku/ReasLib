@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Probability.Martingale.Centering
+import Mathlib.Probability.Notation
+import Mathlib.Tactic.Linarith
 
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory
@@ -77,5 +79,79 @@ public theorem submartingale_iff_ae_monotone_predictablePart [IsFiniteMeasure μ
       hω (Nat.le_succ n)
     rw [predictablePart_add_one, Pi.add_apply] at hstep
     exact nonneg_of_le_add_right hstep
+
+variable [SigmaFiniteFiltration μ ℱ]
+
+/-- The predictable part in Doob's decomposition of a supermartingale
+is almost surely antitone in deterministic time. -/
+public theorem supermartingale_ae_antitone_predictablePart
+    (hX : Supermartingale X ℱ μ) :
+    ∀ᵐ ω ∂μ, Antitone (fun n ↦ predictablePart X ℱ μ n ω) := by
+  have hstep :
+      ∀ n, predictablePart X ℱ μ (n + 1) ≤ᵐ[μ] predictablePart X ℱ μ n := by
+    intro n
+    -- Each one-step increment of the predictable part is the conditional expectation of a
+    -- supermartingale increment, hence it is almost surely nonpositive.
+    have hstep_condExp : μ[X (n + 1) | ℱ n] ≤ᵐ[μ] X n :=
+      hX.condExp_ae_le (Nat.le_succ n)
+    have hstep_diff : μ[X (n + 1) - X n | ℱ n] ≤ᵐ[μ] 0 := by
+      refine (condExp_sub (hX.integrable (n + 1)) (hX.integrable n) (ℱ n)).trans_le ?_
+      filter_upwards [hstep_condExp] with ω hω
+      simpa [condExp_of_stronglyMeasurable (ℱ.le n) (hX.stronglyAdapted n) (hX.integrable n)]
+        using sub_nonpos.2 hω
+    -- Rewriting the predictable part as a range-sum isolates exactly that last increment.
+    filter_upwards [hstep_diff] with ω hω
+    simpa [predictablePart, Finset.sum_apply, Finset.sum_range_succ] using
+      add_le_add_left hω (∑ i ∈ Finset.range n, μ[X (i + 1) - X i | ℱ i] ω)
+  -- Succ-step monotonicity upgrades to an antitone deterministic-time path.
+  filter_upwards [ae_all_iff.2 hstep] with ω hω
+  exact antitone_nat_of_succ_le hω
+
+/-- Under a finite measure, the integral of a real submartingale's canonical predictable part
+at time `n` is bounded by the sum of its initial and terminal absolute integrals. -/
+public theorem Submartingale.integral_predictablePart_le [IsFiniteMeasure μ]
+    (hX : Submartingale X ℱ μ) (n : ℕ) :
+    μ[fun ω ↦ predictablePart X ℱ μ n ω] ≤
+      μ[fun ω ↦ |X 0 ω|] + μ[fun ω ↦ |X n ω|] := by
+  let M : ℕ → Ω → ℝ := martingalePart X ℱ μ
+  have hM : Martingale M ℱ μ := martingale_martingalePart hX.stronglyAdapted hX.integrable
+  have hM0 : M 0 = X 0 := by
+    -- Proof comment: at time `0`, the predictable part vanishes, so the martingale part is `X₀`.
+    exact martingalePart_zero
+  have hA_eq : (fun ω ↦ predictablePart X ℱ μ n ω) = X n - M n := by
+    -- Proof comment: solve the Doob decomposition identity for the predictable part at time `n`.
+    funext ω
+    have hω := congrFun (congrFun (martingalePart_add_predictablePart ℱ μ X) n) ω
+    exact eq_sub_iff_add_eq.mpr (by simpa [M, Pi.add_apply, add_comm] using hω)
+  have hM_integral_eq : μ[M n] = μ[X 0] := by
+    -- Proof comment: deterministic-time expectations of a martingale are constant.
+    calc
+      μ[M n] = μ[M 0] := by
+        symm
+        simpa [MeasureTheory.setIntegral_univ] using
+          hM.setIntegral_eq (Nat.zero_le n) MeasurableSet.univ
+      _ = μ[X 0] := by rw [hM0]
+  have hsum_bound :
+      |μ[X n]| + |μ[X 0]| ≤ μ[fun ω ↦ |X 0 ω|] + μ[fun ω ↦ |X n ω|] := by
+    have hXn_bound : |μ[X n]| ≤ μ[fun ω ↦ |X n ω|] := abs_integral_le_integral_abs (f := X n)
+    have hX0_bound : |μ[X 0]| ≤ μ[fun ω ↦ |X 0 ω|] := abs_integral_le_integral_abs (f := X 0)
+    linarith
+  have hsplit_integral :
+      μ[fun ω ↦ predictablePart X ℱ μ n ω] = μ[X n] - μ[M n] := by
+    rw [hA_eq]
+    change (∫ ω, X n ω - M n ω ∂μ) = _
+    exact integral_sub (hX.integrable n) (hM.integrable n)
+  have htriangle :
+      μ[X n] - μ[M n] ≤ |μ[X n]| + |μ[X 0]| := by
+    have hleft : μ[X n] ≤ |μ[X n]| := le_abs_self _
+    have hright : -μ[M n] ≤ |μ[X 0]| := by
+      rw [hM_integral_eq]
+      exact neg_le_abs (μ[X 0])
+    linarith
+  have hfirst :
+      μ[fun ω ↦ predictablePart X ℱ μ n ω] ≤ |μ[X n]| + |μ[X 0]| := by
+    rw [hsplit_integral]
+    exact htriangle
+  exact hfirst.trans hsum_bound
 
 end MeasureTheory

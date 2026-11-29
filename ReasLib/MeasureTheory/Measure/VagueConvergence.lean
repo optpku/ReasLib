@@ -39,6 +39,43 @@ theorem radonMeasureVaguelyConvergesTo_iff
           Tendsto (fun n ↦ ∫ x, f x ∂μs n) atTop (𝓝 (∫ x, f x ∂μ)) :=
   Iff.rfl
 
+namespace FiniteMeasure
+
+open scoped NNReal
+
+/-- Scaling a vaguely convergent sequence of finite measures and its limit by the same
+nonnegative real scalar preserves vague convergence. -/
+lemma radonMeasureVaguelyConvergesTo_nnreal_smul
+    (c : NNReal) {μs : ℕ → FiniteMeasure E} {μ : FiniteMeasure E}
+    (h :
+      radonMeasureVaguelyConvergesTo (fun n ↦ (μs n : Measure E)) (μ : Measure E)) :
+    radonMeasureVaguelyConvergesTo
+      (fun n ↦ ((c • μs n : FiniteMeasure E) : Measure E))
+      ((c • μ : FiniteMeasure E) : Measure E) := by
+  rw [radonMeasureVaguelyConvergesTo_iff] at h ⊢
+  refine ⟨?_, ?_, ?_⟩
+  · unfold IsRadonMeasure
+    exact ⟨inferInstance,
+      by simpa only [FiniteMeasure.toMeasure_smul] using
+        (@Measure.InnerRegular.smul_nnreal _ _ _ _ h.1.innerRegular c),
+      inferInstance⟩
+  · intro n
+    unfold IsRadonMeasure
+    exact ⟨inferInstance,
+      by simpa only [FiniteMeasure.toMeasure_smul] using
+        (@Measure.InnerRegular.smul_nnreal _ _ _ _ (h.2.1 n).innerRegular c),
+      inferInstance⟩
+  intro f
+  -- Proof comment: every compactly supported test integral scales by the same fixed scalar.
+  have hScaled :
+      Tendsto (fun n ↦ (c : ℝ) * ∫ x, f x ∂(μs n : Measure E)) atTop
+        (𝓝 ((c : ℝ) * ∫ x, f x ∂(μ : Measure E))) := by
+    exact tendsto_const_nhds.mul (h.2.2 f)
+  simpa [FiniteMeasure.toMeasure_smul, integral_smul_measure, NNReal.smul_def, smul_eq_mul,
+    mul_comm, mul_left_comm, mul_assoc] using hScaled
+
+end FiniteMeasure
+
 /-- Two vague limits of a sequence of Radon measures on a locally compact metric Borel space
 have equal integrals against every compactly supported continuous real-valued test function. -/
 theorem radonMeasureVaguelyConvergesTo.integral_eq [BorelSpace E] [LocallyCompactSpace E]

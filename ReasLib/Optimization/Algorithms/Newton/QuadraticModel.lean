@@ -27,3 +27,23 @@ theorem quadraticModel_apply (J : H → ℝ) (f_v s : H) :
   rfl
 
 end Newton
+
+open scoped Gradient
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- The second-order Taylor model of a real-valued function `f` on a real Hilbert space
+at `x`, evaluated at a trial point `y` by using the Newton step `y - x`. -/
+@[expose]
+def secondOrderTaylorModelAt (f : E → ℝ) (x : E) : E → ℝ :=
+  fun y ↦ Newton.quadraticModel f x (y - x)
+
+/-- At `y`, the second-order Taylor model adds the value at `x`, the gradient pairing
+with `y - x`, and half the Hessian quadratic form on `y - x`. -/
+@[simp] theorem secondOrderTaylorModelAt_apply (f : E → ℝ) (x y : E) :
+    secondOrderTaylorModelAt f x y =
+      f x + inner ℝ (∇ f x) (y - x) +
+        (1 / 2 : ℝ) * inner ℝ (hessian f x (y - x)) (y - x) :=
+  rfl

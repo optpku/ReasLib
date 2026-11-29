@@ -84,6 +84,30 @@ theorem isProbabilityMeasure_of_tendsto_sub_comp_neg (F : StieltjesFunction ℝ)
   rw [isProbabilityMeasure_iff]
   exact measure_univ_eq_one_of_tendsto_sub_comp_neg F h
 
+/-- The real-valued mass of `(a, x]` under the Stieltjes measure of
+`F` is `F x - F a` when `a ≤ x`. -/
+lemma measureReal_Ioc (F : StieltjesFunction ℝ) {a x : ℝ} (hax : a ≤ x) :
+    F.measure.real (Ioc a x) = F x - F a := by
+  -- Convert the interval mass formula from `ENNReal` to its real-valued version.
+  rw [MeasureTheory.measureReal_def, StieltjesFunction.measure_Ioc]
+  exact ENNReal.toReal_ofReal (sub_nonneg.mpr (F.mono hax))
+
+/-- The real-valued mass of `[x, b]` under the Stieltjes measure of
+`F` is `F b - leftLim F x` when `x ≤ b`. -/
+lemma measureReal_Icc (F : StieltjesFunction ℝ) {x b : ℝ} (hxb : x ≤ b) :
+    F.measure.real (Icc x b) = F b - Function.leftLim F x := by
+  -- Convert the closed-interval Stieltjes mass formula to `ℝ`.
+  rw [MeasureTheory.measureReal_def, StieltjesFunction.measure_Icc]
+  exact ENNReal.toReal_ofReal (sub_nonneg.mpr (F.mono.leftLim_le hxb))
+
+/-- The real-valued mass of a singleton under the Stieltjes measure
+of `F` is the jump height `F x - leftLim F x`. -/
+lemma measureReal_singleton (F : StieltjesFunction ℝ) (x : ℝ) :
+    F.measure.real {x} = F x - Function.leftLim F x := by
+  -- Convert the singleton-mass formula to `ℝ`.
+  rw [MeasureTheory.measureReal_def, StieltjesFunction.measure_singleton]
+  exact ENNReal.toReal_ofReal (sub_nonneg.mpr (F.mono.leftLim_le le_rfl))
+
 end StieltjesFunction
 
 noncomputable section

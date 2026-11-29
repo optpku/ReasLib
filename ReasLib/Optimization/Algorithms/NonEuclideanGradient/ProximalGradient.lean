@@ -724,6 +724,41 @@ lemma mirror_c_step_objective_eq_scaled_auxiliary_objective
   rw [mirror_c_update_objective_apply, Pi.smul_apply, smul_eq_mul, hInv]
 
 variable [FiniteDimensional ℝ E]
+
+/-- A real quadratic upper bound for `f.toReal` lifts to an extended-real upper bound
+with base value `f xk` when `f` is differentiable at `xk` and `xNext` lies in the
+interior of its effective domain. -/
+theorem non_euclidean_upper_model_of_toReal_le
+    {f : E → EReal}
+    {xk xNext : E} {Lk : PosReal}
+    (hfxk : is_differentiable_at f xk)
+    (hxNext : xNext ∈ interior (effective_domain f))
+    (hdescent :
+      (f xNext).toReal ≤
+        (f xk).toReal +
+          inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (xNext - xk) +
+          ((Lk : ℝ) / 2) * ‖xNext - xk‖ ^ (2 : ℕ)) :
+    f xNext ≤
+      f xk +
+        ((inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (xNext - xk) +
+          ((Lk : ℝ) / 2) * ‖xNext - xk‖ ^ (2 : ℕ) : ℝ) : EReal) := by
+  -- Split on whether `f xNext` is `⊥`; only the finite-value branch needs the real lift.
+  by_cases hxNext_bot : f xNext = ⊥
+  · simp [hxNext_bot]
+  · -- Both endpoint values are finite, so the real descent estimate can be cast back to `EReal`.
+    have hxNext_eff : xNext ∈ effective_domain f := interior_subset hxNext
+    have hxNext_val : f xNext = (((f xNext).toReal : ℝ) : EReal) := by
+      exact (EReal.coe_toReal (mem_effective_domain.mp hxNext_eff).ne hxNext_bot).symm
+    have hdescent' :
+        (f xNext).toReal ≤
+          (f xk).toReal +
+            (inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (xNext - xk) +
+              ((Lk : ℝ) / 2) * ‖xNext - xk‖ ^ (2 : ℕ)) := by
+      -- Normalize the real inequality into the parenthesized form expected by the `EReal` cast.
+      simpa [add_assoc] using hdescent
+    rw [hxNext_val, differentiable_at_value_eq_coe_toReal hfxk]
+    exact_mod_cast hdescent'
+
 variable (f g ω : E → EReal)
 variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
   [Fact (is_convex_function g)] [IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ)]
@@ -966,5 +1001,38 @@ theorem existsUnique_non_euclidean_proximal_gradient_step_mem_domains
       non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
         inferInstance hfxk hxk
     exact (hstep.mp hy.1).2
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- If the effective domains of `g` and `ω` have intersecting intrinsic interiors, a
+non-Euclidean proximal-gradient step from `dom(g) ∩ dom(∂ω)` with a unit Bregman
+potential stays in that intersection. -/
+theorem non_euclidean_proximal_gradient_step.mem_domains
+    {f g ω : E → EReal}
+    [hg_proper : IsProperExtendedRealFunction g] [hg_closed : Fact (LowerSemicontinuous g)]
+    [hg_convex : Fact (is_convex_function g)]
+    (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
+    (hqual : (intrinsicInterior ℝ (effective_domain g) ∩
+      intrinsicInterior ℝ (effective_domain ω)).Nonempty)
+    {xk xNext : E} {Lk : PosReal}
+    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω)
+    (hstep : non_euclidean_proximal_gradient_step f g ω xk Lk xNext) :
+    xNext ∈ effective_domain g ∩ subdifferential_domain ω := by
+  have hxNext_scaled :
+      xNext ∈ effective_domain g ∧
+        IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xNext := by
+    -- Convert the step owner into the canonical scaled-objective minimizer form.
+    exact
+      (non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ
+        (f := f) (g := g) (ω := ω) (xk := xk) (xNext := xNext) (Lk := Lk)
+        hω hstep.differentiable_at hxk).mp hstep
+  have hxNext_sub : xNext ∈ subdifferential_domain ω :=
+    @scaledBacktrackingAuxiliaryMinimizer_mem_subdifferentialDomain
+      E _ _ _ f g ω hg_proper hg_closed hg_convex hω xk Lk hxk hqual xNext hxNext_scaled.2
+  exact ⟨hxNext_scaled.1, hxNext_sub⟩
 
 end

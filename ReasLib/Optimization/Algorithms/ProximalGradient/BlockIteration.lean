@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
+public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 
 @[expose] public section
 
@@ -277,5 +278,92 @@ current block coordinate and its proximal-gradient point. -/
     randomized_block_gradient_mapping h x i =
       (Li i : ℝ) • (x i - h.prox_point (Li i) i x) := by
   exact h.gradient_mapping_def (Li i) x i
+
+end
+
+section
+
+universe w
+
+variable {Ω : Type w} [MeasurableSpace Ω]
+variable {ι : Type u} [Fintype ι] [MeasurableSpace ι] [DiscreteMeasurableSpace ι]
+variable {Ei : ι → Type v}
+variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
+variable [∀ i, ProperSpace (Ei i)]
+variable {Li : ι → PosReal}
+variable {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
+variable {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+variable {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+
+/-- The realized `n`-th RBPG iterate along the sample path `ω`, obtained by feeding the block
+sequence `m ↦ sampled_block m ω` into the pathwise recursion. -/
+noncomputable abbrev rbpg_pathwise_iterate
+    (hproblem : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li)
+    (x0 : effective_domain (separableSum g))
+    (sampled_block : ℕ → Ω → ι)
+    (ω : Ω) (n : ℕ) : (i : ι) → Ei i :=
+  randomized_block_proximal_gradient_method
+    hproblem.toIsBlockProximalGradientProblem
+    (hproblem.interior_effective_domain_point x0)
+    (fun m ↦ sampled_block m ω)
+    n
+
+/-- Expanding `rbpg_pathwise_iterate` recovers the deterministic RBPG recursion driven by the
+realized sample path `m ↦ sampled_block m ω`. -/
+@[simp] theorem rbpg_pathwise_iterate_def
+    (hproblem : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li)
+    (x0 : effective_domain (separableSum g))
+    (sampled_block : ℕ → Ω → ι)
+    (ω : Ω) (n : ℕ) :
+    rbpg_pathwise_iterate hproblem x0 sampled_block ω n =
+      randomized_block_proximal_gradient_method
+        hproblem.toIsBlockProximalGradientProblem
+        (hproblem.interior_effective_domain_point x0)
+        (fun m ↦ sampled_block m ω)
+        n :=
+  rfl
+
+/-- The iterate at time `n` depends only on the first `n` sampled
+blocks. -/
+lemma rbpgIterate_eq_of_prefix_eq
+    (hproblem : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li)
+    (x0 : effective_domain (separableSum g))
+    {σ τ : ℕ → ι} {n : ℕ}
+    (hprefix : ∀ m < n, σ m = τ m) :
+    randomized_block_proximal_gradient_method
+        hproblem.toIsBlockProximalGradientProblem
+        (hproblem.interior_effective_domain_point x0)
+        σ
+        n =
+      randomized_block_proximal_gradient_method
+        hproblem.toIsBlockProximalGradientProblem
+        (hproblem.interior_effective_domain_point x0)
+        τ
+        n := by
+  revert hprefix
+  induction n with
+  | zero =>
+      intro _
+      rfl
+  | succ n ih =>
+      intro hprefix
+      -- Rewrite both successors and apply the induction hypothesis to the shared prefix.
+      rw [randomized_block_proximal_gradient_method_succ,
+        randomized_block_proximal_gradient_method_succ]
+      have hprev :
+          randomized_block_proximal_gradient_method
+              hproblem.toIsBlockProximalGradientProblem
+              (hproblem.interior_effective_domain_point x0)
+              σ
+              n =
+            randomized_block_proximal_gradient_method
+              hproblem.toIsBlockProximalGradientProblem
+              (hproblem.interior_effective_domain_point x0)
+              τ
+              n := by
+        refine ih ?_
+        intro m hm
+        exact hprefix m (Nat.lt_trans hm (Nat.lt_succ_self n))
+      rw [hprefix n (Nat.lt_succ_self n), hprev]
 
 end

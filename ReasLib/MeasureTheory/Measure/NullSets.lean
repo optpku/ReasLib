@@ -33,6 +33,21 @@ theorem ae_eq_iff_mutually_absolutelyContinuous {μ ν : Measure Ω} :
     ae μ = ae ν ↔ μ ≪ ν ∧ ν ≪ μ := by
   rw [le_antisymm_iff, ae_le_iff_absolutelyContinuous, ae_le_iff_absolutelyContinuous]
 
+/-- On a countable measurable space, `μ` is absolutely continuous with respect to `ν`
+if and only if every `ν`-null singleton is also `μ`-null. -/
+theorem absolutelyContinuous_iff_forall_singleton [Countable Ω] {μ ν : Measure Ω} :
+    μ ≪ ν ↔ ∀ x : Ω, ν {x} = 0 → μ {x} = 0 := by
+  constructor
+  · -- Any absolutely continuous measure sends every `ν`-null singleton to a `μ`-null singleton.
+    intro h x hx
+    exact h hx
+  · -- On a countable space, nullity of a measurable set is equivalent to nullity of its atoms.
+    intro h
+    refine Measure.AbsolutelyContinuous.mk fun s _ hs0 ↦ ?_
+    rw [MeasureTheory.measure_null_iff_singleton (Set.to_countable s)] at hs0 ⊢
+    intro x hx
+    exact h x (hs0 x hx)
+
 end MeasureTheory.Measure
 
 namespace MeasureTheory

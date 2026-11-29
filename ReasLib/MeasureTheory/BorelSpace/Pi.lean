@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Pi
+public import Mathlib.Topology.MetricSpace.Polish
 
 open Set MeasurableSpace
 
@@ -59,3 +60,12 @@ public theorem measurable_pi_iff_preimage_Iic {Ω ι : Type*} [MeasurableSpace �
     apply measurable_generateFrom
     rintro _ ⟨a, rfl⟩
     exact hX a
+
+/-- A countable dependent product of Polish spaces is Polish in the product topology.
+If each factor carries its Borel σ-algebra, the Borel σ-algebra of the product agrees with
+the product σ-algebra. -/
+public theorem PolishSpace.pi_countable_and_borel_eq {I : Type u} {Ω : I → Type v}
+    [Countable I] [∀ i, TopologicalSpace (Ω i)] [∀ i, MeasurableSpace (Ω i)]
+    [∀ i, PolishSpace (Ω i)] [∀ i, BorelSpace (Ω i)] :
+    PolishSpace (∀ i, Ω i) ∧ borel (∀ i, Ω i) = MeasurableSpace.pi :=
+  ⟨inferInstance, (BorelSpace.measurable_eq (α := ∀ i, Ω i)).symm⟩

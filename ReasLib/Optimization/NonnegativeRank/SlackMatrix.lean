@@ -39,4 +39,23 @@ theorem nonnegative_rank_slack_matrix_eq_of_scaling_reindex
   refine Eq.trans ?_ htransport
   exact congrArg nonnegative_rank (Subtype.ext hscaled)
 
+/-- If `P` is both the convex hull of the listed vertices and the polyhedron `A x ≤ b`, then each
+listed vertex satisfies `A x ≤ b`. -/
+theorem vertices_feasible_of_polytope_description
+    {m n p : ℕ}
+    (P : Set (Fin n → ℝ))
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (vertices : Fin p → Fin n → ℝ)
+    (hP_vertices : P = convexHull ℝ (Set.range vertices))
+    (hP_system : P = primal_feasible_region A b) :
+    ∀ j, A *ᵥ vertices j ≤ b := by
+  have hvertices : ∀ j, A *ᵥ vertices j ≤ b := by
+    intro j
+    have hj : vertices j ∈ convexHull ℝ (Set.range vertices) :=
+      (subset_convexHull ℝ (Set.range vertices)) (Set.mem_range_self j)
+    rw [← hP_vertices, hP_system] at hj
+    exact (mem_primal_feasible_region_iff A b (vertices j)).mp hj
+  exact hvertices
+
 end

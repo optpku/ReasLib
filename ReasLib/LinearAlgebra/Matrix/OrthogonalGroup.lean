@@ -15,7 +15,50 @@ import ReasLib.LinearAlgebra.Matrix.Trace
 
 universe u v
 
+/-- The coordinatewise sign pattern of `x`, with value `1` at zero. -/
+noncomputable def sign_pattern {ι : Type*} (x : ι → ℝ) : ι → ℝ :=
+  fun i ↦ if x i < 0 then -1 else 1
+
+/-- The sign pattern has absolute value `1` in every coordinate. -/
+lemma abs_sign_pattern {ι : Type*} (x : ι → ℝ) (i : ι) :
+    |sign_pattern x i| = 1 := by
+  -- Each coordinate of the sign pattern is either `-1` or `1`.
+  by_cases hxi : x i < 0
+  · simp [sign_pattern, hxi]
+  · simp [sign_pattern, hxi]
+
+/-- Multiplying the sign pattern by the absolute value recovers the
+original coordinate. -/
+lemma sign_pattern_mul_abs {ι : Type*} (x : ι → ℝ) (i : ι) :
+    sign_pattern x i * |x i| = x i := by
+  -- Split by the sign of the coordinate and simplify the absolute value accordingly.
+  by_cases hxi : x i < 0
+  · simp [sign_pattern, hxi, abs_of_neg hxi]
+  · have hxi_nonneg : 0 ≤ x i := le_of_not_gt hxi
+    simp [sign_pattern, hxi, abs_of_nonneg hxi_nonneg]
+
 namespace Matrix
+
+/-- A real diagonal matrix is orthogonal when each coordinate of its diagonal squares to one. -/
+def diagonalOrthogonalOfSqEqOne {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (d : ι → ℝ) (hd : ∀ i, d i * d i = 1) : Matrix.orthogonalGroup ι ℝ := by
+  refine ⟨Matrix.diagonal d, (Matrix.mem_orthogonalGroup_iff ι ℝ).2 ?_⟩
+  calc
+    Matrix.diagonal d * (Matrix.diagonal d)ᵀ = Matrix.diagonal d * Matrix.diagonal d := by
+      simp
+    _ = Matrix.diagonal (fun i ↦ d i * d i) := by
+      rw [Matrix.diagonal_mul_diagonal]
+    _ = 1 := by
+      ext i j
+      by_cases hij : i = j
+      · subst j
+        simp [hd]
+      · simp [hij]
+
+/-- The underlying matrix of the orthogonal diagonal construction has diagonal `d`. -/
+@[simp] theorem diagonalOrthogonalOfSqEqOne_coe {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (d : ι → ℝ) (hd : ∀ i, d i * d i = 1) :
+    (diagonalOrthogonalOfSqEqOne d hd : Matrix ι ι ℝ) = Matrix.diagonal d := rfl
 
 /-- Membership in the orthogonal group is equivalent to satisfying both transpose-inverse equations. -/
 theorem mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one

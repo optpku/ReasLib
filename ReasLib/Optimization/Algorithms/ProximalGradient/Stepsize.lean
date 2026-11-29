@@ -280,6 +280,22 @@ theorem gradient_mapping_norm_monotone
   -- The shared scalar ratio lemma gives the norm monotonicity directly.
   exact (gradient_mapping_norm_ratio_bounds f g hL x).1
 
+/-- At a fixed interior-domain point `y`, if the positive curvatures satisfy
+`s ≤ L ≤ M` and the real weight `c` is nonnegative, then the squared gradient-mapping norm
+at `s` weighted by `c / M` is at most the squared norm at `L` weighted by `c / L`. -/
+theorem ProximalGradient.weighted_residual_sq_le_of_stepsize_bounds
+    (y : interior (effective_domain f)) (s L : PosReal) (M c : ℝ)
+    (hc : 0 ≤ c) (hsL : (s : ℝ) ≤ (L : ℝ)) (hLM : (L : ℝ) ≤ M) :
+    (c / M) * ‖G[s, f, g] y‖ ^ (2 : ℕ) ≤
+      (c / (L : ℝ)) * ‖G[L, f, g] y‖ ^ (2 : ℕ) := by
+  have hnorm : ‖G[s, f, g] y‖ ≤ ‖G[L, f, g] y‖ :=
+    gradient_mapping_norm_monotone f g y hsL
+  have hsq : ‖G[s, f, g] y‖ ^ (2 : ℕ) ≤ ‖G[L, f, g] y‖ ^ (2 : ℕ) :=
+    (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hnorm
+  have hcoeff : c / M ≤ c / (L : ℝ) :=
+    div_le_div_of_nonneg_left hc L.2 hLM
+  exact mul_le_mul hcoeff hsq (sq_nonneg _) (div_nonneg hc L.2.le)
+
 -- Proof sketch: start from the same quadratic inequality as in part (1), divide by the positive
 -- quantity `‖G_{L₂}(x)‖` in the nontrivial case, and identify the resulting interval for
 -- `‖G_{L₁}(x)‖ / ‖G_{L₂}(x)‖`; this gives

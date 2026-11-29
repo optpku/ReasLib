@@ -41,6 +41,17 @@ def proximal_gradient_backtracking_trial_stepsize
       (s : ℝ) * (η : ℝ) ^ i := by
   rfl
 
+/-- The next geometric backtracking trial curvature is the current trial curvature
+multiplied by the growth factor `η`. -/
+theorem ProximalGradient.Backtracking.trial_succ_coe
+    (s : PosReal) (η : ProximalGradientBacktrackingGrowthFactor)
+    (n : ℕ) :
+    (proximal_gradient_backtracking_trial_stepsize s η (n + 1) : ℝ) =
+      (η : ℝ) * (proximal_gradient_backtracking_trial_stepsize s η n : ℝ) := by
+  -- Unfold the geometric trial family and rewrite `η^(n+1)` as `η * η^n`.
+  simp [proximal_gradient_backtracking_trial_stepsize_coe, pow_succ, mul_assoc, mul_left_comm,
+    mul_comm]
+
 /-- The sufficient-decrease test used in backtracking procedure B1 accepts `L` at `x` exactly when the composite objective is decreased by the stated gradient-mapping bound. -/
 def proximal_gradient_backtracking_accepts
     (f g : E → EReal) [IsProperExtendedRealFunction g]
@@ -160,6 +171,49 @@ def uses_proximal_gradient_backtracking_B1_rule
       hg_effective_domain_subset_interior_f_effective_domain
       ⟨(proximal_gradient_trajectory_iterate htraj k : E), hxk⟩ i ∧
     L k = proximal_gradient_backtracking_trial_stepsize s η i
+
+section
+
+variable {f g : E → EReal}
+variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+variable [Fact (is_convex_function g)]
+variable
+    (hg_effective_domain_subset_interior_f_effective_domain :
+      effective_domain g ⊆ interior (effective_domain f))
+
+/-- For a proximal-gradient trajectory using B1, the objective decrease between iterates
+`k` and `k + 1` is at least `γ / L k` times the squared gradient-mapping norm at
+the accepted curvature `L k`. -/
+theorem ProximalGradient.B1.accepted_decrease_at_iterate
+    (s : PosReal) (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor)
+    {x : ℕ → E} {L : ℕ → PosReal}
+    (htraj : is_proximal_gradient_trajectory f g x L)
+    (hbacktrack :
+      uses_proximal_gradient_backtracking_B1_rule
+        f g
+        hg_effective_domain_subset_interior_f_effective_domain
+        x L htraj s γ η)
+    (k : ℕ) :
+    ((((γ : ℝ) / (L k : ℝ)) *
+        ‖G[L k, f, g] (proximal_gradient_trajectory_iterate htraj k)‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
+      (f + g) (x k) - (f + g) (x (k + 1)) := by
+  rcases hbacktrack k with ⟨hxk, i, hi, hLk⟩
+  have haccepts := is_backtracking_procedure_B1_index_accepts hi
+  let xkEff : effective_domain g :=
+    ⟨(proximal_gradient_trajectory_iterate htraj k : E), hxk⟩
+  have hxInterior :
+      (⟨(xkEff : E),
+        hg_effective_domain_subset_interior_f_effective_domain xkEff.property⟩ :
+        interior (effective_domain f)) =
+        proximal_gradient_trajectory_iterate htraj k := by
+    apply Subtype.ext
+    rfl
+  -- Unfold the accepted B1 decrease test and identify its point data with the trajectory iterate.
+  simpa [xkEff, proximal_gradient_backtracking_accepts, hLk, hxInterior,
+    proximal_gradient_trajectory_succ_eq_operator htraj k] using! haccepts
+
+end
 
 /-- The acceptance test in backtracking procedure B2 accepts `L` at `x` exactly when the prox-grad
 point `T_L(x)` satisfies the quadratic upper-model inequality
@@ -303,5 +357,129 @@ theorem uses_proximal_gradient_backtracking_B2_rule_accepts
   rcases hrule k with ⟨i, hi, hLk⟩
   rw [hLk]
   exact hi.accepts
+
+/-- The B2 acceptance test for the extended-real lift of `f` at the interior-domain lift
+of `y` is equivalent to the real quadratic upper-model inequality for `f` at `y`. -/
+theorem proximal_gradient_backtracking_B2_accepts_iff_fista_upper_model
+    (f : E → ℝ) (g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (L : PosReal) (y : E) :
+    proximal_gradient_backtracking_B2_accepts
+      f.toEReal g L (interior_effective_domain_point_of_real f y) ↔
+  let xNext := T[L; f, g] y
+  f xNext ≤
+    f y +
+      inner ℝ (∇ f y) (xNext - y) +
+      ((L : ℝ) / 2) * ‖xNext - y‖ ^ (2 : ℕ) := by
+  constructor
+  · intro haccepts
+    -- Expand the canonical B2 predicate at the real base point and drop the `EReal` coercions.
+    have haccepts' :=
+      (proximal_gradient_backtracking_B2_accepts_iff
+        f.toEReal g L (interior_effective_domain_point_of_real f y)).1 haccepts
+    exact EReal.coe_le_coe_iff.mp <| by
+      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using! haccepts'
+  · intro hmodel
+    -- Repackage the displayed real inequality as the B2 acceptance predicate.
+    refine
+      (proximal_gradient_backtracking_B2_accepts_iff
+        f.toEReal g L (interior_effective_domain_point_of_real f y)).2 ?_
+    exact EReal.coe_le_coe_iff.mpr <| by
+      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using! hmodel
+
+/-- A stepsize schedule uses backtracking procedure B3 along a point sequence `y` when, at every
+iteration `k`, the accepted curvature estimate `L_k` is the first accepted geometric trial based
+on `s` at `k = 0` and on `L_(k-1)` at later steps, evaluated at the point `y^k`. -/
+def uses_backtracking_procedure_B3_rule
+    (f : E → ℝ) (g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]
+    (y : ℕ → E) (L : ℕ → PosReal) (s : PosReal)
+    (η : ProximalGradientBacktrackingGrowthFactor) : Prop :=
+  ∀ k : ℕ, ∃ i : ℕ,
+    is_backtracking_procedure_B2_index
+      f.toEReal g
+      (proximal_gradient_backtracking_B2_previous_stepsize s L k) η
+      (interior_effective_domain_point_of_real f (y k)) i ∧
+    L k =
+      proximal_gradient_backtracking_trial_stepsize
+        (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i
+
+-- Proof sketch: specialize `uses_backtracking_procedure_B3_rule` at the iteration `k`; the chosen
+-- index `i` is accepted by `is_backtracking_procedure_B2_index_accepts` for the canonical
+-- B2 acceptance test applied to `f.toEReal` at `interior_effective_domain_point_of_real f (y k)`.
+-- The bridge theorem
+-- `proximal_gradient_backtracking_B2_accepts_iff_fista_upper_model` then rewrites this canonical
+-- acceptance predicate as the real quadratic upper-model inequality.
+/-- Under backtracking procedure B3, the chosen stepsize `L_k` satisfies the real
+quadratic upper-model inequality at the point `y^k`. -/
+theorem uses_backtracking_procedure_B3_rule_accepts
+    {f : E → ℝ} {g : E → EReal} [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] {y : ℕ → E} {L : ℕ → PosReal}
+    {s : PosReal} {η : ProximalGradientBacktrackingGrowthFactor}
+    (hrule : uses_backtracking_procedure_B3_rule f g y L s η)
+    (k : ℕ) :
+    let xNext := T[L k; f, g] (y k)
+    f xNext ≤
+      f (y k) +
+        inner ℝ (∇ f (y k)) (xNext - y k) +
+        ((L k : ℝ) / 2) * ‖xNext - y k‖ ^ (2 : ℕ) := by
+  rcases hrule k with ⟨i, hi, hLk⟩
+  -- The chosen backtracking index is accepted for the corresponding geometric trial.
+  rw [hLk]
+  exact
+    (proximal_gradient_backtracking_B2_accepts_iff_fista_upper_model
+      f g
+      (proximal_gradient_backtracking_trial_stepsize
+        (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i)
+      (y k)).1
+      (is_backtracking_procedure_B2_index_accepts hi)
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+variable {f g : E → EReal}
+variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+variable [Fact (is_convex_function g)]
+variable (hg_effective_domain_subset_interior_f_effective_domain :
+  effective_domain g ⊆ interior (effective_domain f))
+
+/-- Every iterate produced by backtracking rule `B1` is feasible for
+the nonsmooth term `g`. -/
+lemma proximal_gradient_backtracking_iterate_mem_effective_domain_g
+    {x : ℕ → E} {L : ℕ → PosReal}
+    (htraj : is_proximal_gradient_trajectory f g x L)
+    (s : PosReal) (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor)
+    (hB1 : uses_proximal_gradient_backtracking_B1_rule
+      f g hg_effective_domain_subset_interior_f_effective_domain x L htraj s γ η)
+    (k : ℕ) :
+    x k ∈ effective_domain g := by
+  rcases hB1 k with ⟨hxk, _, _, _⟩
+  simpa [proximal_gradient_trajectory_iterate] using hxk
+
+variable [FiniteDimensional ℝ E] in
+/-- Every B1-accepted stepsize is at least the initial trial
+stepsize `s`. -/
+lemma proximal_gradient_backtracking_B1_stepsize_ge_initial_at_iterate
+    {x : ℕ → E} {L : ℕ → PosReal}
+    (hg_subset : effective_domain g ⊆ interior (effective_domain f))
+    (htraj : is_proximal_gradient_trajectory f g x L)
+    (s : PosReal) (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor)
+    (hB1 : uses_proximal_gradient_backtracking_B1_rule
+      f g hg_subset x L htraj s γ η)
+    (k : ℕ) :
+    (s : ℝ) ≤ (L k : ℝ) := by
+  rcases hB1 k with ⟨_, i, _, hLk⟩
+  -- Unfold the accepted B1 trial stepsize and use `η > 1` to bound `η^i` below by `1`.
+  rw [hLk, proximal_gradient_backtracking_trial_stepsize_coe]
+  have hpow_ge_one : (1 : ℝ) ≤ (η : ℝ) ^ i :=
+    one_le_pow₀ (le_of_lt η.2)
+  have hs_nonneg : 0 ≤ (s : ℝ) := le_of_lt s.2
+  calc
+    (s : ℝ) = (s : ℝ) * 1 := by ring
+    _ ≤ (s : ℝ) * (η : ℝ) ^ i := by
+      exact mul_le_mul_of_nonneg_left hpow_ge_one hs_nonneg
 
 end

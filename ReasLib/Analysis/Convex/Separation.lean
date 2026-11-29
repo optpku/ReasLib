@@ -3,6 +3,7 @@ public import Mathlib.Analysis.Convex.Intrinsic
 import ReasLib.LinearAlgebra.AffineMap
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import ReasLib.Analysis.InnerProductSpace.OrientedHyperplane
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.MetricSpace.Sequences
 
@@ -243,6 +244,140 @@ lemma verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph
   exact hLne hLzero
 
 end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- In a nontrivial proper real inner-product space, disjoint closed convex sets `Q₁` and `Q₂`
+are strongly separable if either set is both nonempty and bounded. The separating oriented
+affine hyperplane has a nonzero normal and places `Q₁` in its open lower half-space and `Q₂`
+in its open upper half-space. -/
+theorem AreStronglySeparable.of_disjoint_of_bounded_one_side
+    [ProperSpace E] [hE : Nontrivial E]
+    (Q₁ Q₂ : Set E)
+    (hQ₁_closed : IsClosed Q₁) (hQ₂_closed : IsClosed Q₂)
+    (hQ₁_convex : Convex ℝ Q₁) (hQ₂_convex : Convex ℝ Q₂)
+    (hdisj : Disjoint Q₁ Q₂)
+    (hbounded : (Q₁.Nonempty ∧ Bornology.IsBounded Q₁) ∨
+      (Q₂.Nonempty ∧ Bornology.IsBounded Q₂)) :
+    AreStronglySeparable Q₁ Q₂ := by
+  -- With an empty opposite side, put the offset strictly beyond the bounded functional image.
+  -- Otherwise apply compact/closed Hahn–Banach separation and use the midpoint of its two
+  -- levels, with the separating functional represented by its Riesz normal vector.
+  rw [areStronglySeparable_iff]
+  rcases hbounded with ⟨hQ₁_nonempty, hQ₁_bounded⟩ | ⟨hQ₂_nonempty, hQ₂_bounded⟩
+  · have hcompact := Metric.isCompact_of_isClosed_isBounded hQ₁_closed hQ₁_bounded
+    rcases Set.eq_empty_or_nonempty Q₂ with rfl | hQ₂_nonempty
+    · obtain ⟨g, hg⟩ := exists_ne (0 : E)
+      let f : StrongDual ℝ E := (InnerProductSpace.toDual ℝ E) g
+      rcases (hcompact.image f.continuous).isBounded.bddAbove with ⟨M, hM⟩
+      refine ⟨g, hg, M + 1, ?_⟩
+      constructor
+      · intro x hx
+        have hfxle : f x ≤ M := hM ⟨x, hx, rfl⟩
+        change f x < M + 1
+        exact hfxle.trans_lt (by linarith)
+      · intro y hy
+        simp at hy
+    · obtain ⟨f, u, v, hQ₁_lt, huv, hQ₂_lt⟩ :=
+        geometric_hahn_banach_compact_closed hQ₁_convex
+          hcompact
+          hQ₂_convex hQ₂_closed hdisj
+      let g : E := (InnerProductSpace.toDual ℝ E).symm f
+      refine ⟨g, ?_, (u + v) / 2, ?_⟩
+      · intro hg
+        have hf : f = 0 := by
+          calc
+            f = (InnerProductSpace.toDual ℝ E) g := by simp [g]
+            _ = 0 := by simp [hg]
+        rcases hQ₁_nonempty with ⟨x, hx⟩
+        rcases hQ₂_nonempty with ⟨y, hy⟩
+        have hxlt : 0 < u := by simpa [hf] using hQ₁_lt x hx
+        have hygt : v < 0 := by simpa [hf] using hQ₂_lt y hy
+        linarith
+      · constructor
+        · intro x hx
+          have hxltu : f x < u := hQ₁_lt x hx
+          have hu_mid : u < (u + v) / 2 := by linarith
+          change inner ℝ g x < (u + v) / 2
+          simpa only [g, InnerProductSpace.toDual_symm_apply] using hxltu.trans hu_mid
+        · intro y hy
+          have hvlty : v < f y := hQ₂_lt y hy
+          have hmid_v : (u + v) / 2 < v := by linarith
+          change (u + v) / 2 < inner ℝ g y
+          simpa only [g, InnerProductSpace.toDual_symm_apply] using hmid_v.trans hvlty
+  · have hcompact := Metric.isCompact_of_isClosed_isBounded hQ₂_closed hQ₂_bounded
+    rcases Set.eq_empty_or_nonempty Q₁ with rfl | hQ₁_nonempty
+    · obtain ⟨g, hg⟩ := exists_ne (0 : E)
+      let f : StrongDual ℝ E := (InnerProductSpace.toDual ℝ E) g
+      rcases (hcompact.image f.continuous).isBounded.bddBelow with ⟨m, hm⟩
+      refine ⟨g, hg, m - 1, ?_⟩
+      constructor
+      · intro x hx
+        simp at hx
+      · intro y hy
+        have hmle : m ≤ f y := hm ⟨y, hy, rfl⟩
+        change m - 1 < f y
+        exact lt_of_lt_of_le (by linarith : m - 1 < m) hmle
+    · obtain ⟨f, u, v, hQ₁_lt, huv, hQ₂_lt⟩ :=
+        geometric_hahn_banach_closed_compact hQ₁_convex hQ₁_closed
+          hQ₂_convex hcompact hdisj
+      let g : E := (InnerProductSpace.toDual ℝ E).symm f
+      refine ⟨g, ?_, (u + v) / 2, ?_⟩
+      · intro hg
+        have hf : f = 0 := by
+          calc
+            f = (InnerProductSpace.toDual ℝ E) g := by simp [g]
+            _ = 0 := by simp [hg]
+        rcases hQ₁_nonempty with ⟨x, hx⟩
+        rcases hQ₂_nonempty with ⟨y, hy⟩
+        have hxlt : 0 < u := by simpa [hf] using hQ₁_lt x hx
+        have hygt : v < 0 := by simpa [hf] using hQ₂_lt y hy
+        linarith
+      · constructor
+        · intro x hx
+          have hxltu : f x < u := hQ₁_lt x hx
+          have hu_mid : u < (u + v) / 2 := by linarith
+          change inner ℝ g x < (u + v) / 2
+          simpa only [g, InnerProductSpace.toDual_symm_apply] using hxltu.trans hu_mid
+        · intro y hy
+          have hvlty : v < f y := hQ₂_lt y hy
+          have hmid_v : (u + v) / 2 < v := by linarith
+          change (u + v) / 2 < inner ℝ g y
+          simpa only [g, InnerProductSpace.toDual_symm_apply] using hmid_v.trans hvlty
+
+end
+
+/-- If `Q₁` and `Q₂` are nonempty disjoint closed convex sets in Euclidean space and at least one
+is bounded, there exist a nonzero normal `g` and a common offset `γ` such that the inner product
+with `g` is strictly below `γ` on `Q₂` and strictly above `γ` on `Q₁`. -/
+theorem EuclideanSpace.exists_strict_separator_of_one_bounded {n : ℕ}
+    (Q₁ Q₂ : Set (EuclideanSpace ℝ (Fin n))) (hQ₁_nonempty : Q₁.Nonempty) (hQ₂_nonempty : Q₂.Nonempty)
+    (hQ₁_closed : IsClosed Q₁) (hQ₂_closed : IsClosed Q₂)
+    (hQ₁_convex : Convex ℝ Q₁) (hQ₂_convex : Convex ℝ Q₂)
+    (hdisj : Disjoint Q₁ Q₂)
+    (hbounded : Bornology.IsBounded Q₁ ∨ Bornology.IsBounded Q₂) :
+    ∃ (g : EuclideanSpace ℝ (Fin n)) (_ : g ≠ 0) (γ : ℝ),
+      (∀ x ∈ Q₂, inner ℝ g x < γ) ∧
+      ∀ y ∈ Q₁, γ < inner ℝ g y := by
+  have hE_nontrivial : Nontrivial (EuclideanSpace ℝ (Fin n)) := by
+    rcases subsingleton_or_nontrivial (EuclideanSpace ℝ (Fin n)) with hE_sub | hE_nontrivial
+    · rcases hQ₁_nonempty with ⟨x, hx⟩
+      rcases hQ₂_nonempty with ⟨y, hy⟩
+      have hxy : x = y := hE_sub.elim _ _
+      exact False.elim ((Set.disjoint_left.mp hdisj hx) (hxy ▸ hy))
+    · exact hE_nontrivial
+  have hstrong : AreStronglySeparable Q₂ Q₁ := by
+    refine AreStronglySeparable.of_disjoint_of_bounded_one_side (hE := hE_nontrivial)
+      Q₂ Q₁ hQ₂_closed hQ₁_closed hQ₂_convex hQ₁_convex hdisj.symm ?_
+    rcases hbounded with hQ₁_bounded | hQ₂_bounded
+    · right
+      exact ⟨hQ₁_nonempty, hQ₁_bounded⟩
+    · left
+      exact ⟨hQ₂_nonempty, hQ₂_bounded⟩
+  rcases areStronglySeparable_iff.mp hstrong with ⟨g, hg, γ, hsep⟩
+  exact ⟨g, hg, γ, fun x hx ↦ by simpa using hsep.1 x hx, fun y hy ↦ by simpa using hsep.2 y hy⟩
 
 namespace Convex
 
@@ -833,6 +968,51 @@ theorem areStronglySeparated_of_disjoint_of_bounded_right [CompleteSpace 𝓗]
       IsClosed.add_of_convex_of_isBounded hC_closed hC_convex
         hD_closed.neg hD_convex.neg hD_bounded.neg
   · simpa using hC_convex.sub hD_convex
+
+/-- A nonempty closed convex set `C` in a real Hilbert space is strongly separated from
+the singleton `{x}` whenever `x ∉ C`, with the supremum taken over `C`. -/
+theorem areStronglySeparated_singleton_of_not_mem [CompleteSpace 𝓗] {C : Set 𝓗}
+    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) {x : 𝓗}
+    (hx : x ∉ C) : AreStronglySeparated C ({x} : Set 𝓗) :=
+  areStronglySeparated_of_disjoint_of_bounded_right hC_nonempty hC_closed hC_convex
+    (Set.singleton_nonempty x) isClosed_singleton (convex_singleton x)
+    (Set.disjoint_singleton_right.mpr hx) Bornology.isBounded_singleton
+
+/-- If `x` lies outside a nonempty closed convex set `C` in a real Hilbert space, there is a
+nonzero direction `u` in which the extended-real support value of `C` is strictly less than
+`⟪x, u⟫_ℝ`. -/
+theorem exists_nonzero_support_function_primal_lt_inner [CompleteSpace 𝓗] {C : Set 𝓗}
+    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) {x : 𝓗}
+    (hx : x ∉ C) :
+    ∃ u : 𝓗, u ≠ 0 ∧ SupportFunction.support_function_primal C u < (⟪x, u⟫_ℝ : EReal) := by
+  have hsep := (areStronglySeparated_iff_exists_nonzero C ({x} : Set 𝓗)).mp
+    (areStronglySeparated_singleton_of_not_mem hC_nonempty hC_closed hC_convex hx)
+  simpa only [innerInfimumOn_singleton] using hsep
+
+/-- The closed convex hull of a set in a real Hilbert space is the intersection of its
+support halfspaces over all directions. -/
+theorem Convex.closure_convexHull_eq_iInter_supportHalfspace [CompleteSpace 𝓗] (C : Set 𝓗) :
+    closure (convexHull ℝ C) = ⋂ u : 𝓗, SupportFunction.supportHalfspace C u := by
+  rw [← closedConvexHull_eq_closure_convexHull]
+  have hsubset : C ⊆ closedConvexHull ℝ C := fun _ hx ↦ subset_closedConvexHull hx
+  apply Set.Subset.antisymm
+  · intro x hx
+    exact Set.mem_iInter.mpr fun u ↦
+      closedConvexHull_min (SupportFunction.subset_supportHalfspace C u)
+        (SupportFunction.convex_supportHalfspace C u)
+        (SupportFunction.isClosed_supportHalfspace C u) hx
+  · intro x hx
+    rcases C.eq_empty_or_nonempty with rfl | hC
+    · have hzero := (SupportFunction.mem_supportHalfspace_iff (∅ : Set 𝓗) 0 x).mp
+        (Set.mem_iInter.mp hx 0)
+      rw [SupportFunction.support_function_primal_apply_eq_sSup, Set.image_empty, sSup_empty]
+        at hzero
+      exact (not_le_of_gt (EReal.bot_lt_coe _) hzero).elim
+    by_contra hxHull
+    obtain ⟨u, -, hu⟩ := exists_nonzero_support_function_primal_lt_inner
+      (hC.mono hsubset) isClosed_closedConvexHull convex_closedConvexHull hxHull
+    have hx_le := (SupportFunction.mem_supportHalfspace_iff C u x).mp (Set.mem_iInter.mp hx u)
+    exact (not_lt_of_ge (hx_le.trans (SupportFunction.support_function_primal_mono hsubset u))) hu
 
 /-- A point is separated from `D` when some nonzero normal vector bounds its evaluation by the
 inner-product infimum on `D`. -/

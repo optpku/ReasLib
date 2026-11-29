@@ -219,4 +219,53 @@ theorem abs_det_eq_prod_norm [FiniteDimensional ℝ E]
   simp_rw [hdiag]
   exact abs_of_nonneg (Finset.prod_nonneg fun i _ ↦ norm_nonneg _)
 
+/-- Restricting a finite family to a closed initial interval commutes with Gram–Schmidt. -/
+lemma gramSchmidt_restrict_finIic {n : ℕ} (w : Fin n → E) (j : Fin n)
+    (i : Set.Iic j) :
+    gramSchmidt ℝ (w ∘ ((↑) : Set.Iic j → Fin n)) i = gramSchmidt ℝ w i.1 := by
+  -- Strong induction on the numeric index identifies the two predecessor sums.
+  have haux : ∀ (m : ℕ) (hmn : m < n) (hmj : m ≤ j.val),
+      gramSchmidt ℝ (w ∘ ((↑) : Set.Iic j → Fin n)) ⟨⟨m, hmn⟩, hmj⟩ =
+        gramSchmidt ℝ w ⟨m, hmn⟩ := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | h m ih =>
+        intro hmn hmj
+        rw [gramSchmidt_def, gramSchmidt_def]
+        congr 1
+        apply Finset.sum_bij (fun k hk ↦ k.1)
+        · intro k hk
+          rw [Finset.mem_Iio] at hk ⊢
+          exact hk
+        · intro a ha b hb hab
+          exact Subtype.ext hab
+        · intro k hk
+          let k' : Set.Iic j := ⟨k, (Finset.mem_Iio.mp hk).le.trans hmj⟩
+          refine ⟨k', ?_, rfl⟩
+          rw [Finset.mem_Iio] at hk ⊢
+          exact hk
+        · intro k hk
+          change
+            (ℝ ∙ gramSchmidt ℝ (w ∘ ((↑) : Set.Iic j → Fin n)) k).starProjection
+                (w ⟨m, hmn⟩) =
+              (ℝ ∙ gramSchmidt ℝ w k.1).starProjection (w ⟨m, hmn⟩)
+          have hkm : k.1.val < m := by
+            rw [Finset.mem_Iio] at hk
+            exact hk
+          rw [ih k.1.val hkm k.1.isLt k.2]
+  exact haux i.1.val i.1.isLt i.2
+
+/-- Gram–Schmidt at an index depends only on the input family through that index. -/
+lemma gramSchmidt_eq_of_eqOn_Iic {n : ℕ} {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v w : Fin n → E) (i : Fin n) (h : ∀ k, k ≤ i → v k = w k) :
+    gramSchmidt ℝ v i = gramSchmidt ℝ w i := by
+  -- Restrict both families to the common finite prefix and use pointwise equality there.
+  let last : Set.Iic i := ⟨i, le_refl i⟩
+  rw [← ReasLib.GramSchmidt.gramSchmidt_restrict_finIic v i last,
+    ← ReasLib.GramSchmidt.gramSchmidt_restrict_finIic w i last]
+  congr 1
+  funext k
+  exact h k.1 k.2
+
 end ReasLib.GramSchmidt

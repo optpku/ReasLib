@@ -35,6 +35,7 @@ public import ReasLib.Optimization.Algorithms.GradientDescent.Rate
 public import ReasLib.Optimization.Algorithms.GradientDescent.StrongConvex
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Convergence
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Iteration
+public import ReasLib.Optimization.Algorithms.MirrorDescent.StepBounds
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Convergence
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Iteration

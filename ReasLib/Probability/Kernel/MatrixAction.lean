@@ -278,6 +278,22 @@ theorem discreteMatrixKernel_fixedPoint_characterizations [Countable E]
         (∑' y : E, (p x y).toReal * f y) = f x) :=
   ⟨discreteMatrixKernel_invariant_iff p μ, isHarmonic_discreteMatrixKernel_iff_tsum p hp f⟩
 
+/-- A real-valued function is harmonic for the matrix chain killed on entering `A` if,
+at each state outside `A`, it is integrable against the transition row restricted to
+`Aᶜ` and its value equals the integral against that restricted row. -/
+@[expose] def IsHarmonicForKilledChain (p : E → E → ℝ≥0∞) (A : Set E) (f : E → ℝ) : Prop :=
+  IsHarmonicOutside ((discreteMatrixKernel p).restrict (MeasurableSet.of_discrete (s := Aᶜ))) A f
+
+/-- Harmonicity for the killed chain is equivalent to restricted-row integrability
+and the restricted-row integral equation at each state outside `A`. -/
+theorem isHarmonicForKilledChain_iff
+    (p : E → E → ℝ≥0∞) (A : Set E) (f : E → ℝ) :
+    IsHarmonicForKilledChain p A f ↔
+      ∀ ⦃x : E⦄, x ∉ A →
+        Integrable f ((discreteMatrixKernel p x).restrict Aᶜ) ∧
+          f x = ∫ y, f y ∂((discreteMatrixKernel p x).restrict Aᶜ) := by
+  simp only [IsHarmonicForKilledChain, isHarmonicOutside_iff, Kernel.restrict_apply]
+
 end IntegralAction
 
 end ProbabilityTheory

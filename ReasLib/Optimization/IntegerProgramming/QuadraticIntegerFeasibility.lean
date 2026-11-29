@@ -4,6 +4,7 @@ public import ReasLib.Optimization.Problems.Decision
 public import ReasLib.Optimization.Problems.Computational
 public import ReasLib.InformationTheory.EncodingSize
 public import Mathlib.Data.Nat.Bits
+public import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.List.Basic
 
 @[expose] public section
@@ -261,5 +262,163 @@ quadratic integer inequalities. -/
 theorem decisionProblem_answer_eq_true_iff (code : Code) :
     decisionProblem.answer code = true ↔ hasSolution code := by
   simp [decisionProblem]
+
+namespace LinearTerm
+
+/-- Negating a coded linear monomial keeps its slot and flips only its
+coefficient. -/
+def negate (term : LinearTerm) : LinearTerm where
+  index := term.index
+  coefficient := -term.coefficient
+
+end LinearTerm
+
+namespace QuadraticTerm
+
+/-- Negating a coded quadratic monomial preserves its two slots and flips
+only its coefficient. -/
+def negate (term : QuadraticTerm) : QuadraticTerm where
+  leftIndex := term.leftIndex
+  rightIndex := term.rightIndex
+  coefficient := -term.coefficient
+
+end QuadraticTerm
+
+namespace Constraint
+
+/-- Negating a quadratic inequality flips every coefficient so that the new
+constraint evaluates to the opposite integer. -/
+def negate (constraint : Constraint) : Constraint where
+  constant := -constraint.constant
+  linearTerms := constraint.linearTerms.map LinearTerm.negate
+  quadraticTerms := constraint.quadraticTerms.map QuadraticTerm.negate
+
+/-- A coded equation is represented by a constraint together with its
+opposite inequality. -/
+def asEquation (constraint : Constraint) : List Constraint :=
+  [constraint, constraint.negate]
+
+end Constraint
+
+/-- Recursive evaluation of the coded linear monomials in a constraint. -/
+def evalLinearTerms (assignment : List ℤ) : List LinearTerm → ℤ
+  | [] => 0
+  | term :: terms =>
+      term.coefficient * assignment.getD term.index 0 + evalLinearTerms assignment terms
+
+/-- Recursive evaluation of the coded quadratic monomials in a
+constraint. -/
+def evalQuadraticTerms (assignment : List ℤ) : List QuadraticTerm → ℤ
+  | [] => 0
+  | term :: terms =>
+      term.coefficient * assignment.getD term.leftIndex 0 * assignment.getD term.rightIndex 0 +
+        evalQuadraticTerms assignment terms
+
+/-- The recursive linear-term evaluator agrees with the fold used by
+`evalConstraint`. -/
+private lemma evalLinearTerms_foldl (terms : List LinearTerm) (assignment : List ℤ) (acc : ℤ) :
+    terms.foldl
+        (fun current term ↦ current + term.coefficient * assignment.getD term.index 0)
+        acc =
+      acc + evalLinearTerms assignment terms := by
+  induction terms generalizing acc with
+  | nil =>
+      simp [evalLinearTerms]
+  | cons term terms ih =>
+      -- Peel off one monomial and regroup the additive accumulator before using the induction
+      -- hypothesis on the tail.
+      simpa [evalLinearTerms, add_assoc, add_left_comm, add_comm] using
+        ih (acc + term.coefficient * assignment.getD term.index 0)
+
+/-- The recursive quadratic-term evaluator agrees with the fold used by
+`evalConstraint`. -/
+private lemma evalQuadraticTerms_foldl (terms : List QuadraticTerm) (assignment : List ℤ)
+    (acc : ℤ) :
+    terms.foldl
+        (fun current term ↦
+          current + term.coefficient * assignment.getD term.leftIndex 0 *
+            assignment.getD term.rightIndex 0)
+        acc =
+      acc + evalQuadraticTerms assignment terms := by
+  induction terms generalizing acc with
+  | nil =>
+      simp [evalQuadraticTerms]
+  | cons term terms ih =>
+      -- The quadratic contribution of the head monomial can also be separated from the tail
+      -- accumulator before applying the inductive normalization.
+      simpa [evalQuadraticTerms, add_assoc, add_left_comm, add_comm] using
+        ih (acc + term.coefficient * assignment.getD term.leftIndex 0 *
+          assignment.getD term.rightIndex 0)
+
+/-- `evalConstraint` splits into the constant term plus the recursive
+linear and quadratic contributions. -/
+lemma evalConstraint_eq (constraint : Constraint) (assignment : List ℤ) :
+    evalConstraint constraint assignment =
+      constraint.constant +
+        evalLinearTerms assignment constraint.linearTerms +
+        evalQuadraticTerms assignment constraint.quadraticTerms := by
+  -- Normalize both folds so later correctness proofs can reason about one monomial at a time.
+  rw [evalConstraint_def, evalLinearTerms_foldl, evalQuadraticTerms_foldl]
+  simp [add_assoc]
+
+/-- Negating all coded linear monomials negates their total contribution. -/
+private lemma evalLinearTerms_negate (terms : List LinearTerm) (assignment : List ℤ) :
+    evalLinearTerms assignment (terms.map LinearTerm.negate) =
+      -evalLinearTerms assignment terms := by
+  induction terms with
+  | nil =>
+      simp [evalLinearTerms]
+  | cons term terms ih =>
+      -- Negation distributes over the head contribution and the already normalized tail.
+      simp [evalLinearTerms, LinearTerm.negate, ih, add_assoc, add_left_comm, add_comm]
+
+/-- Negating all coded quadratic monomials negates their total
+contribution. -/
+private lemma evalQuadraticTerms_negate (terms : List QuadraticTerm) (assignment : List ℤ) :
+    evalQuadraticTerms assignment (terms.map QuadraticTerm.negate) =
+      -evalQuadraticTerms assignment terms := by
+  induction terms with
+  | nil =>
+      simp [evalQuadraticTerms]
+  | cons term terms ih =>
+      -- The quadratic head contribution changes sign exactly once, and so does the normalized
+      -- tail contribution.
+      simp [evalQuadraticTerms, QuadraticTerm.negate, ih, add_assoc, add_left_comm, add_comm,
+        mul_assoc]
+
+/-- Negating a coded inequality negates its evaluation on every
+assignment. -/
+lemma evalConstraint_negate (constraint : Constraint) (assignment : List ℤ) :
+    evalConstraint constraint.negate assignment = -evalConstraint constraint assignment := by
+  -- Rewrite both evaluations to explicit term sums and then push negation through each summand.
+  rw [Constraint.negate, evalConstraint_eq, evalConstraint_eq, evalLinearTerms_negate,
+    evalQuadraticTerms_negate]
+  simp [add_assoc, add_left_comm, add_comm]
+
+/-- The paired inequalities of `constraint.asEquation` hold exactly when
+the underlying coded polynomial evaluates to zero. -/
+lemma equationConstraints_correct (constraint : Constraint) (assignment : List ℤ) :
+    (∀ eqConstraint ∈ constraint.asEquation, evalConstraint eqConstraint assignment ≤ 0) ↔
+      evalConstraint constraint assignment = 0 := by
+  constructor
+  · intro hEquation
+    -- Read the two inequalities as `evalConstraint constraint assignment ≤ 0` and its opposite.
+    have hNonpos :
+        evalConstraint constraint assignment ≤ 0 :=
+      hEquation constraint (by simp [Constraint.asEquation])
+    have hNegNonpos :
+        -evalConstraint constraint assignment ≤ 0 := by
+      simpa [Constraint.asEquation, evalConstraint_negate] using
+        hEquation constraint.negate (by simp [Constraint.asEquation])
+    exact le_antisymm hNonpos (neg_nonpos.mp hNegNonpos)
+  · intro hZero
+    -- Once the compiled polynomial is zero, both inequalities are immediate.
+    intro eqConstraint hMem
+    rcases List.mem_cons.1 hMem with rfl | hMem
+    · simpa [hZero]
+    · simp only [List.mem_singleton] at hMem
+      subst hMem
+      rw [evalConstraint_negate]
+      simpa [hZero]
 
 end QuadraticIntegerFeasibility

@@ -5,6 +5,10 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Data.Real.Positive
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Topology.Semicontinuity.Basic
+import ReasLib.Data.EReal.FiniteSum
 
 @[expose] public section
 
@@ -61,6 +65,244 @@ theorem instIsProperExtendedRealFunction
     (h : IsAlternatingMinimizationCompositeModel f g) :
     IsProperExtendedRealFunction f :=
   h.f_proper
+
+open Filter
+open scoped BigOperators Topology
+
+/-- The block-separable sum of the proper penalties of a composite model never attains `⊥`. -/
+private lemma alternating_minimization_separableSum_ne_bot
+    (hmodel : IsAlternatingMinimizationCompositeModel f g) :
+    ∀ z : (i : Fin p) → Ei i, separableSum g z ≠ ⊥ :=
+  (separableSum_proper g hmodel.g_proper).ne_bot
+
+/-- The objective `f + separableSum g` of a composite model never attains `⊥`. -/
+private lemma alternating_minimization_composite_objective_ne_bot
+    (hmodel : IsAlternatingMinimizationCompositeModel f g) :
+    ∀ z : (i : Fin p) → Ei i, (f + separableSum g) z ≠ ⊥ := by
+  intro z
+  -- The smooth term and the block-separable penalty both avoid `⊥`.
+  rw [Pi.add_apply, EReal.add_ne_bot_iff]
+  exact ⟨hmodel.f_ne_bot z, alternating_minimization_separableSum_ne_bot (f := f) (g := g) hmodel z⟩
+
+/-- The effective domain of a composite model objective is contained in that of its separable penalty. -/
+theorem mem_separableSum_effective_domain
+    (hmodel : IsAlternatingMinimizationCompositeModel f g)
+    {z : (i : Fin p) → Ei i} (hz : z ∈ effective_domain (f + separableSum g)) :
+    z ∈ effective_domain (separableSum g) := by
+  -- If the separable penalty were `⊤`, then the full composite objective would also be `⊤`.
+  refine mem_effective_domain.mpr <| lt_top_iff_ne_top.mpr ?_
+  intro hsep_top
+  have hF_top : (f + separableSum g) z = ⊤ := by
+    rw [Pi.add_apply, hsep_top]
+    exact EReal.add_top_of_ne_bot (hmodel.f_ne_bot z)
+  exact (lt_top_iff_ne_top.mp (mem_effective_domain.mp hz)) hF_top
+
+/-- At a feasible point of a composite model, every coordinate is in the effective domain of its
+block penalty. -/
+private lemma alternating_minimization_block_mem_effective_domain
+    (hmodel : IsAlternatingMinimizationCompositeModel f g)
+    {z : (i : Fin p) → Ei i} (hz : z ∈ effective_domain (f + separableSum g)) (i : Fin p) :
+    z i ∈ effective_domain (g i) := by
+  -- First move from the composite effective domain to the separable penalty effective domain.
+  exact
+    block_mem_effective_domain_of_mem_separableSum_effective_domain
+      g
+      hmodel.g_proper
+      (mem_separableSum_effective_domain
+        (f := f)
+        (g := g)
+        hmodel
+        hz)
+      i
+
+/-- Replacing a block of a feasible point by a point in that block penalty's effective domain
+preserves feasibility for the composite objective. -/
+theorem update_mem_effective_domain
+    (hmodel : IsAlternatingMinimizationCompositeModel f g)
+    {z : (i : Fin p) → Ei i} (i : Fin p) {yi : Ei i}
+    (hz : z ∈ effective_domain (f + separableSum g)) (hyi : yi ∈ effective_domain (g i)) :
+    Function.update z i yi ∈ effective_domain (f + separableSum g) := by
+  let y : (i : Fin p) → Ei i := Function.update z i yi
+  have hzSeparable : z ∈ effective_domain (separableSum g) :=
+    mem_separableSum_effective_domain
+      (f := f) (g := g) hmodel hz
+  have hyBlock : ∀ j : Fin p, y j ∈ effective_domain (g j) := by
+    intro j
+    by_cases hji : j = i
+    · subst hji
+      simpa [y]
+    · simpa [y, Function.update, hji] using
+        block_mem_effective_domain_of_mem_separableSum_effective_domain
+          g hmodel.g_proper hzSeparable j
+  have hySeparable : y ∈ effective_domain (separableSum g) := by
+    rw [mem_effective_domain, separableSum_apply]
+    exact
+      ereal_sum_lt_top Finset.univ (fun j ↦ g j (y j))
+        (fun j _ ↦ mem_effective_domain.mp (hyBlock j))
+  have hyF : y ∈ effective_domain f :=
+    interior_subset (hmodel.g_effective_domain_subset_interior_f_effective_domain hySeparable)
+  change y ∈ effective_domain (f + separableSum g)
+  rw [mem_effective_domain, Pi.add_apply]
+  exact
+    EReal.add_lt_top (mem_effective_domain.mp hyF).ne
+      (mem_effective_domain.mp hySeparable).ne
+
+/-- At a feasible point of a composite model, each block penalty value equals the coercion of its
+real value to `EReal`. -/
+private lemma alternating_minimization_block_value_eq_coe_toReal
+    (hmodel : IsAlternatingMinimizationCompositeModel f g)
+    {z : (i : Fin p) → Ei i} (hz : z ∈ effective_domain (f + separableSum g)) (i : Fin p) :
+    g i (z i) = ((((g i (z i)).toReal : ℝ)) : EReal) := by
+  -- On the composite effective domain, the active block penalty is finite and hence a real
+  -- coercion in `EReal`.
+  exact
+    (EReal.coe_toReal
+      (mem_effective_domain.mp
+        (alternating_minimization_block_mem_effective_domain
+          (f := f)
+          (g := g)
+          hmodel
+          hz
+          i)).ne
+      ((hmodel.g_proper i).ne_bot (z i))).symm
+
+/-- A composite model objective is lower semicontinuous everywhere and continuous on its effective
+domain. -/
+theorem objective_regular
+    (hmodel : IsAlternatingMinimizationCompositeModel f g) :
+    LowerSemicontinuous (f + separableSum g) ∧ ContinuousOn (f + separableSum g) (effective_domain (f + separableSum g)) := by
+  have hsep_ne_bot :
+      ∀ z : (i : Fin p) → Ei i, separableSum g z ≠ ⊥ :=
+    alternating_minimization_separableSum_ne_bot (f := f) (g := g) hmodel
+  have hdom_subset :
+      effective_domain (f + separableSum g) ⊆ interior (effective_domain f) := by
+    intro z hz
+    exact
+      hmodel.g_effective_domain_subset_interior_f_effective_domain
+        (mem_separableSum_effective_domain
+          (f := f)
+          (g := g)
+          hmodel
+          hz)
+  have hclosed : LowerSemicontinuous (f + separableSum g) := by
+    -- Global lower semicontinuity follows from the model assumptions on `f` and `separableSum g`.
+    refine hmodel.f_closed.add' (separableSum_closed g hmodel.g_closed) ?_
+    intro z
+    exact EReal.continuousAt_add (.inr (hsep_ne_bot z)) (.inl (hmodel.f_ne_bot z))
+  have hf_cont :
+      ContinuousOn (fun z ↦ ((f z).toReal : EReal)) (effective_domain (f + separableSum g)) := by
+    -- Differentiability on `interior (effective_domain f)` gives continuity of the finite-valued
+    -- smooth term on the composite effective domain.
+    refine
+      (continuous_coe_real_ereal.continuousOn : ContinuousOn ((↑) : ℝ → EReal) Set.univ).comp
+        ?_
+        ?_
+    · intro z hz
+      exact
+        ContinuousWithinAt.mono
+          ((
+            hmodel.f_toReal_differentiableOn_interior_effective_domain z (hdom_subset hz)
+              ).continuousWithinAt)
+          hdom_subset
+    · intro z hz
+      simp
+  have hsep_cont :
+      ContinuousOn (separableSum g) (effective_domain (f + separableSum g)) := by
+    classical
+    -- Rewrite the separable penalty as a finite real-valued sum on the composite effective domain.
+    rw [continuousOn_iff_continuous_restrict]
+    have htermReal :
+        ∀ i : Fin p, Continuous (fun z : effective_domain (f + separableSum g) ↦ (g i (z.1 i)).toReal) := by
+      intro i
+      have htermOn :
+          ContinuousOn (fun z : effective_domain (f + separableSum g) ↦ g i (z.1 i)) Set.univ := by
+        refine
+          (hmodel.g_continuousOn_effective_domain i).comp
+            (((continuous_apply i).comp continuous_subtype_val).continuousOn)
+            ?_
+        intro z hz
+        simpa using
+          alternating_minimization_block_mem_effective_domain
+            (f := f)
+            (g := g)
+            hmodel
+            z.property
+            i
+      have htoRealOn :
+          ContinuousOn (fun z : effective_domain (f + separableSum g) ↦ (g i (z.1 i)).toReal) Set.univ := by
+        refine EReal.continuousOn_toReal.comp htermOn ?_
+        intro z hz
+        have hblock :
+            z.1 i ∈ effective_domain (g i) :=
+          alternating_minimization_block_mem_effective_domain
+            (f := f)
+            (g := g)
+            hmodel
+            z.property
+            i
+        have htop : g i (z.1 i) ≠ ⊤ := (mem_effective_domain.mp hblock).ne
+        have hbot : g i (z.1 i) ≠ ⊥ := (hmodel.g_proper i).ne_bot (z.1 i)
+        simp [htop, hbot]
+      exact continuousOn_univ.mp htoRealOn
+    have hsumReal :
+        Continuous (fun z : effective_domain (f + separableSum g) ↦ ∑ i : Fin p, (g i (z.1 i)).toReal) := by
+      exact continuous_finsetSum Finset.univ (fun i _ ↦ htermReal i)
+    have hsumCoe :
+        Continuous
+          (fun z : effective_domain (f + separableSum g) ↦
+            (((∑ i : Fin p, (g i (z.1 i)).toReal : ℝ)) : EReal)) :=
+      continuous_coe_real_ereal.comp hsumReal
+    have hsumEq :
+        (fun z : effective_domain (f + separableSum g) ↦ separableSum g z.1) =
+          fun z : effective_domain (f + separableSum g) ↦
+            (((∑ i : Fin p, (g i (z.1 i)).toReal : ℝ)) : EReal) := by
+      funext z
+      rw [separableSum_apply]
+      calc
+        ∑ i : Fin p, g i (z.1 i) = ∑ i : Fin p, ((((g i (z.1 i)).toReal : ℝ)) : EReal) := by
+          refine Finset.sum_congr rfl ?_
+          intro i _
+          exact
+            alternating_minimization_block_value_eq_coe_toReal
+              (f := f)
+              (g := g)
+              hmodel
+              z.property
+              i
+        _ = (((∑ i : Fin p, (g i (z.1 i)).toReal : ℝ)) : EReal) := by
+          simpa using (ereal_coe_sum Finset.univ (fun i : Fin p ↦ (g i (z.1 i)).toReal)).symm
+    change Continuous (fun z : effective_domain (f + separableSum g) ↦ separableSum g z.1)
+    rw [hsumEq]
+    exact hsumCoe
+  have hcont : ContinuousOn (f + separableSum g) (effective_domain (f + separableSum g)) := by
+    intro z hz
+    have hsum :
+        ContinuousWithinAt
+          (fun y ↦ ((f y).toReal : EReal) + separableSum g y)
+          (effective_domain (f + separableSum g))
+          z := by
+      -- At points of `effective_domain (f + separableSum g)`, both summands are finite and the `EReal` addition map
+      -- is continuous at their value pair.
+      exact
+        ContinuousAt.comp₂_continuousWithinAt
+          (f := fun p : EReal × EReal ↦ p.1 + p.2)
+          (g := fun y ↦ ((f y).toReal : EReal))
+          (h := separableSum g)
+          (s := effective_domain (f + separableSum g))
+          (x := z)
+          (EReal.continuousAt_add (.inl (EReal.coe_ne_top _)) (.inl (EReal.coe_ne_bot _)))
+          (hf_cont z hz)
+          (hsep_cont z hz)
+    -- On `effective_domain (f + separableSum g)`, the smooth term equals its `toReal` coercion.
+    refine hsum.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with y hy
+      simp [Pi.add_apply, EReal.coe_toReal
+          (mem_effective_domain.mp (interior_subset (hdom_subset hy))).ne
+          (hmodel.f_ne_bot y)]
+    · simp [Pi.add_apply, EReal.coe_toReal
+          (mem_effective_domain.mp (interior_subset (hdom_subset hz))).ne
+          (hmodel.f_ne_bot z)]
+  exact ⟨hclosed, hcont⟩
 
 end IsAlternatingMinimizationCompositeModel
 

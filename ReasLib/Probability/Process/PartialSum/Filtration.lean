@@ -94,3 +94,54 @@ theorem partialSum_prefix_sigma_eq_increment_prefix_sigma
       (fun n ↦ measurable_partialSum_generatedFiltration Y hY (m := n + 1) (n := n) le_rfl)
   · exact (adapted_iff_generatedFiltration_le hY).1
       (fun n ↦ measurable_increment_generatedFiltration_shiftedPartialSum Y hY (n := n) le_rfl)
+
+namespace ProbabilityTheory
+
+variable {Y : ℕ → Ω → ℝ} (hY_meas : ∀ n, Measurable (Y n))
+
+/-- The natural filtration of the partial sums is trivial at time zero, when the sum is empty. -/
+lemma natural_partialSum_zero :
+    Filtration.natural (partialSum Y) (fun n ↦ (partialSum_measurable Y hY_meas n).stronglyMeasurable)
+      0 = ⊥ := by
+  rw [← generatedFiltration_eq_natural, generatedFiltration_apply]
+  change (⨆ j ≤ 0, MeasurableSpace.comap (partialSum Y j) (borel ℝ)) = ⊥
+  have hconst : MeasurableSpace.comap (partialSum Y 0) (borel ℝ) = ⊥ := by
+    change MeasurableSpace.comap (fun _ : Ω ↦ (0 : ℝ)) (borel ℝ) = ⊥
+    exact MeasurableSpace.comap_const 0
+  simp [hconst]
+
+/-- The natural filtration of the partial sums at time `n + 1` equals the natural
+filtration of the increments at time `n`. -/
+lemma natural_partialSum_succ (n : ℕ) :
+    Filtration.natural (partialSum Y) (fun j ↦ (partialSum_measurable Y hY_meas j).stronglyMeasurable)
+      (n + 1) = Filtration.natural Y (fun j ↦ (hY_meas j).stronglyMeasurable) n := by
+  let T := shiftedPartialSum Y
+  have hT_meas : ∀ j, Measurable (T j) := fun j ↦ partialSum_measurable Y hY_meas (j + 1)
+  calc
+    _ = generatedFiltration (partialSum Y) (partialSum_measurable Y hY_meas) (n + 1) := by
+      rw [← generatedFiltration_eq_natural]
+    _ = generatedFiltration T hT_meas n := by
+      rw [generatedFiltration_apply, generatedFiltration_apply]
+      change (⨆ j ≤ n + 1, MeasurableSpace.comap (partialSum Y j) (borel ℝ)) =
+        ⨆ j ≤ n, MeasurableSpace.comap (T j) (borel ℝ)
+      refine le_antisymm ?_ ?_
+      · refine iSup₂_le ?_
+        intro j hj
+        cases j with
+        | zero =>
+            have hconst : MeasurableSpace.comap (partialSum Y 0) (borel ℝ) = ⊥ := by
+              change MeasurableSpace.comap (fun _ : Ω ↦ (0 : ℝ)) (borel ℝ) = ⊥
+              exact MeasurableSpace.comap_const 0
+            rw [hconst]
+            exact bot_le
+        | succ k =>
+            exact le_iSup₂_of_le k (Nat.succ_le_succ_iff.mp hj) le_rfl
+      · refine iSup₂_le ?_
+        intro j hj
+        exact le_iSup₂_of_le (j + 1) (Nat.succ_le_succ hj) le_rfl
+    _ = generatedFiltration Y hY_meas n :=
+      congrArg (fun ℱ ↦ ℱ n) (partialSum_prefix_sigma_eq_increment_prefix_sigma Y hY_meas)
+    _ = Filtration.natural Y (fun j ↦ (hY_meas j).stronglyMeasurable) n := by
+      rw [generatedFiltration_eq_natural Y (fun j ↦ (hY_meas j).stronglyMeasurable)]
+
+end ProbabilityTheory

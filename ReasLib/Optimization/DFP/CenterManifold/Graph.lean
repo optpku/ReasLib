@@ -32,7 +32,9 @@ import all ReasLib.Geometry.Euclidean.Plane.Rotation
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.SpectralRecovery
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Taylor
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve
+import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.CoefficientEquations
 import all ReasLib.Analysis.Calculus.LocalInvariantGraph
 
 /-!
@@ -285,10 +287,10 @@ theorem invariantGraphTaylorJets (p h : ℝ → ℝ)
     DFP.TwoLeg.slowCurveInvariantGraph_secondOrderFlat p h (hsmooth.of_le htwo)
       hbase htangent hinvariant
   obtain ⟨P₃, H₃, P₄, H₄, hpJet, hhJet⟩ :=
-    DFP.TwoLeg.exists_slowCurveTaylorCoefficients p h (hsmooth.of_le hfive)
+    DFP.TwoLeg.exists_slowGraphTaylorCoefficients p h (hsmooth.of_le hfive)
       hbase hpFirst hhFirst hpSecond hhSecond
   obtain ⟨hshapeCubic, hhighCubic, hshapeQuartic, hhighQuartic⟩ :=
-    DFP.TwoLeg.slowCurveInvariantGraph_coefficientEquations p h P₃ H₃ P₄ H₄
+    DFP.TwoLeg.slowGraphCoefficientEquations p h P₃ H₃ P₄ H₄
       hinvariant hpJet hhJet
   have hH₃ : H₃ = 8 := by linarith
   have hP₃ : P₃ = 198 / 5 := by linarith

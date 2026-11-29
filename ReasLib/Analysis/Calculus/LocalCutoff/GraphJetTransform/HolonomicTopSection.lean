@@ -16,9 +16,10 @@ universe u
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Supporting fact: (Finite-order graph-jet contraction): a continuous
-top Taylor section with the predecessor derivative equation upgrades a graph from
-`C^(r - 1)` to `C^r`. -/
+/-- For a positive natural order `r`, a real curve `ζ` of class `C^(r - 1)` is
+`C^r` if it has a continuous top Taylor coefficient `a` whose left currying is
+the Fréchet derivative of the canonical order-`(r - 1)` Taylor coefficient at
+every point. -/
 theorem contDiff_succ_of_holonomic_topSection
     {r : ℕ} {ζ : ℝ → X}
     (hr : 1 ≤ r)
@@ -29,11 +30,24 @@ theorem contDiff_succ_of_holonomic_topSection
       (fun y ↦ (ftaylorSeries ℝ ζ y) (r - 1))
       ((a u).curryLeft) u) :
     ContDiff ℝ r ζ := by
-  have hseries : HasFTaylorSeriesUpTo (r - 1) ζ (ftaylorSeries ℝ ζ) :=
-    hprev.ftaylorSeries
-  have hupdated := HasFTaylorSeriesUpTo.contDiff_update_succ_top hseries a ha hderiv
+  have horder_prev : (r : WithTop ENat) - 1 = ((r - 1 : ℕ) : WithTop ENat) := by
+    calc
+      (r : WithTop ENat) - 1 = (((r : ENat) - (1 : ENat)) : WithTop ENat) :=
+        (WithTop.coe_sub (a := (r : ENat)) (b := (1 : ENat))).symm
+      _ = ((r - 1 : ℕ) : WithTop ENat) :=
+        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.coe_sub r 1).symm
+  have hprev_nat : ContDiff ℝ (r - 1 : ℕ) ζ := horder_prev ▸ hprev
+  have hupdated := HasFTaylorSeriesUpTo.contDiff_update_succ_top
+    (n := r - 1) hprev_nat.ftaylorSeries a ha hderiv
   have horder : ((r - 1 : ℕ) : WithTop ENat) + 1 = (r : WithTop ENat) := by
-    exact_mod_cast Nat.sub_add_cancel hr
+    calc
+      ((r - 1 : ℕ) : WithTop ENat) + 1 =
+          ((((r - 1 : ℕ) : ENat) + (1 : ENat)) : WithTop ENat) :=
+        (WithTop.coe_add ((r - 1 : ℕ) : ENat) 1).symm
+      _ = ((r - 1 + 1 : ℕ) : WithTop ENat) :=
+        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.coe_add (r - 1) 1).symm
+      _ = (r : WithTop ENat) :=
+        congrArg (fun n : ℕ ↦ (n : WithTop ENat)) (Nat.sub_add_cancel hr)
   simpa only [horder] using hupdated
 
 end LocalCutoff.GraphTransform

@@ -183,3 +183,68 @@ theorem one_mem_one_step_flow_set_of_mem_Icc
   rw [mem_one_step_flow_set_iff]
   refine ⟨Or.inr rfl, hlam_nonneg, ?_⟩
   simpa using hlam_le_ai
+
+namespace OneStepLifting
+
+/-- Capped one-step lifting criterion records validity and two distinct contacts on the effective
+flow interval `[0, min aᵢ b]`. -/
+@[expose] def cappedCriterion
+    (b aᵢ : ℝ) (f : ℝ → ℝ) (αᵢ βᵢ : ℝ) : Prop :=
+  (∀ y ∈ Set.Icc (0 : ℝ) (min aᵢ b), αᵢ * y + βᵢ ≤ f y) ∧
+    ∃ y' ∈ Set.Icc (0 : ℝ) (min aᵢ b),
+      ∃ y'' ∈ Set.Icc (0 : ℝ) (min aᵢ b),
+        y' ≠ y'' ∧
+          αᵢ * y' + βᵢ = f y' ∧
+            αᵢ * y'' + βᵢ = f y''
+
+/-- If `f 0 ≥ 0`, a capped affine minorant with two distinct contacts is equivalent to validity
+and two distinct tight points on the one-step flow set of capacity `min aᵢ b`. -/
+theorem cappedCriterion_iff
+    (b aᵢ : ℝ) (f : ℝ → ℝ) (αᵢ βᵢ : ℝ)
+    (hf_zero_nonneg : 0 ≤ f 0) :
+    cappedCriterion b aᵢ f αᵢ βᵢ ↔
+      one_step_lifting_valid (min aᵢ b) f αᵢ βᵢ ∧
+        ∃ y' y'',
+          y' ≠ y'' ∧
+            one_step_lifting_tight_point (min aᵢ b) f αᵢ βᵢ y' ∧
+              one_step_lifting_tight_point (min aᵢ b) f αᵢ βᵢ y'' := by
+  constructor
+  · intro hdata
+    -- Translate the interval half and the two contact witnesses through the one-step interval laws.
+    rcases hdata with ⟨hvalid, htight⟩
+    refine ⟨(one_step_lifting_valid_iff_interval hf_zero_nonneg).2 hvalid, ?_⟩
+    exact one_step_lifting_two_distinct_tight_points_iff.mpr htight
+  · rintro ⟨hvalid, htight⟩
+    -- Recover the capped interval formulation from the canonical one-step predicates.
+    refine ⟨(one_step_lifting_valid_iff_interval hf_zero_nonneg).1 hvalid, ?_⟩
+    exact one_step_lifting_two_distinct_tight_points_iff.mp htight
+
+/-- Capped one-step data only depends on the lifting profile over the feasible residual interval. -/
+theorem cappedCriterion_congr
+    {b aᵢ : ℝ} {f g : ℝ → ℝ} {αᵢ βᵢ : ℝ}
+    (hfg : Set.EqOn f g (Set.Icc (0 : ℝ) b)) :
+    cappedCriterion b aᵢ f αᵢ βᵢ ↔
+      cappedCriterion b aᵢ g αᵢ βᵢ := by
+  constructor
+  · rintro ⟨hvalid, y', hy', y'', hy'', hne, hy'Eq, hy''Eq⟩
+    refine ⟨?_, y', hy', y'', hy'', hne, ?_, ?_⟩
+    · intro y hy
+      -- Every capped point lies in `[0,b]`, where the two profiles agree.
+      rw [← hfg ⟨hy.1, hy.2.trans (min_le_right _ _)⟩]
+      exact hvalid y hy
+    · rw [← hfg ⟨hy'.1, hy'.2.trans (min_le_right _ _)⟩]
+      exact hy'Eq
+    · rw [← hfg ⟨hy''.1, hy''.2.trans (min_le_right _ _)⟩]
+      exact hy''Eq
+  · rintro ⟨hvalid, y', hy', y'', hy'', hne, hy'Eq, hy''Eq⟩
+    refine ⟨?_, y', hy', y'', hy'', hne, ?_, ?_⟩
+    · intro y hy
+      -- Rewrite in the reverse direction on the same effective interval.
+      rw [hfg ⟨hy.1, hy.2.trans (min_le_right _ _)⟩]
+      exact hvalid y hy
+    · rw [hfg ⟨hy'.1, hy'.2.trans (min_le_right _ _)⟩]
+      exact hy'Eq
+    · rw [hfg ⟨hy''.1, hy''.2.trans (min_le_right _ _)⟩]
+      exact hy''Eq
+
+end OneStepLifting

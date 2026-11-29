@@ -786,6 +786,18 @@ lemma tendstoUniformly_partialSums :
     (fun x => ∑' n, term n x) Filter.atTop
   exact tendstoUniformly_tsum_nat summable_majorant (fun n x => norm_term_le n x)
 
+/-- Each finite range partial sum of the cosine series is continuous on the real line. -/
+private lemma continuous_partialSums (N : ℕ) :
+    Continuous (fun x : ℝ => ∑ n ∈ Finset.range N, term n x) :=
+  continuous_finsetSum (Finset.range N) (fun n _ => continuous_term n)
+
+/-- The cosine series with coefficients 4⁻⁽ⁿ⁺¹⁾ and frequencies 32ⁿ⁺¹π converges uniformly
+on the real line, and its sum is continuous. -/
+theorem tendstoUniformly_partialSums_and_continuous :
+    TendstoUniformly (fun N x => ∑ n ∈ Finset.range N, term n x) function Filter.atTop ∧
+      Continuous function :=
+  ⟨tendstoUniformly_partialSums, continuous⟩
+
 /-- The increment of the nth summand across consecutive points of the 32⁻ᵐ mesh. -/
 noncomputable def meshIncrementTerm (j : ℤ) (m n : ℕ) : ℝ :=
   term n (((j + 1 : ℤ) : ℝ) / (32 : ℝ) ^ m) - term n ((j : ℝ) / (32 : ℝ) ^ m)
@@ -1069,5 +1081,205 @@ theorem mesh_increment_lower_bound
     _ = |(∑ n ∈ Finset.range (m - 1), meshIncrementTerm j m n) +
           meshIncrementTerm j m (m - 1)| := by rw [hsplit]
     _ ≥ 1 / (4 : ℝ) ^ m := habs
+
+/-- The floor of `x₀ · 32^m` determines adjacent mesh points spaced `1 / 32^m` apart
+that bracket `x₀`, with strict inequality at the upper endpoint. -/
+private lemma mesh_bracket
+    (x₀ : ℝ) (m : ℕ) :
+    let j : ℤ := Int.floor (x₀ * (32 : ℝ) ^ m)
+    let a : ℝ := (j : ℝ) / ((32 : ℝ) ^ m)
+    let b : ℝ := ((j + 1 : ℤ) : ℝ) / ((32 : ℝ) ^ m)
+    a ≤ x₀ ∧ x₀ < b ∧ b - a = 1 / ((32 : ℝ) ^ m) := by
+  dsimp
+  set p : ℝ := (32 : ℝ) ^ m
+  have hp_pos : 0 < p := by
+    dsimp [p]
+    positivity
+  have hfloor_le : ((Int.floor (x₀ * p) : ℤ) : ℝ) ≤ x₀ * p := by
+    exact Int.floor_le (x₀ * p)
+  have hlt_floor_add : x₀ * p < ((Int.floor (x₀ * p) : ℤ) : ℝ) + 1 := by
+    exact Int.lt_floor_add_one (x₀ * p)
+  have ha_le : ((Int.floor (x₀ * p) : ℤ) : ℝ) / p ≤ x₀ := by
+    exact (div_le_iff₀ hp_pos).2 (by simpa [mul_comm, mul_left_comm, mul_assoc] using hfloor_le)
+  have hx_lt_b : x₀ < (((Int.floor (x₀ * p) + 1 : ℤ) : ℝ) / p) := by
+    have hlt' : x₀ * p < (((Int.floor (x₀ * p) + 1 : ℤ) : ℝ)) := by
+      simpa [Int.cast_add, Int.cast_one, add_assoc, add_comm, add_left_comm] using hlt_floor_add
+    exact (lt_div_iff₀ hp_pos).2 hlt'
+  have hsub : (((Int.floor (x₀ * p) + 1 : ℤ) : ℝ) / p) - (((Int.floor (x₀ * p) : ℤ) : ℝ) / p) =
+      1 / p := by
+    have hcast_add :
+        (((Int.floor (x₀ * p) + 1 : ℤ) : ℝ)) = ((Int.floor (x₀ * p) : ℤ) : ℝ) + 1 := by
+      simp
+    rw [hcast_add]
+    ring
+  exact ⟨ha_le, hx_lt_b, by simpa [p] using hsub⟩
+
+/-- For every natural exponent `m`, the ratio `8^m / 32^m` is `1 / 4^m`. -/
+private lemma pow_eight_div_pow_thirty_two
+    (m : ℕ) :
+    ((8 : ℝ) ^ m) / ((32 : ℝ) ^ m) = 1 / ((4 : ℝ) ^ m) := by
+  have hdecomp : (32 : ℝ) ^ m = (8 : ℝ) ^ m * (4 : ℝ) ^ m := by
+    calc
+      (32 : ℝ) ^ m = ((8 : ℝ) * (4 : ℝ)) ^ m := by norm_num
+      _ = (8 : ℝ) ^ m * (4 : ℝ) ^ m := by rw [mul_pow]
+  have h8pow_ne : (8 : ℝ) ^ m ≠ 0 := by positivity
+  have h4pow_ne : (4 : ℝ) ^ m ≠ 0 := by positivity
+  calc
+    ((8 : ℝ) ^ m) / ((32 : ℝ) ^ m)
+        = ((8 : ℝ) ^ m) / ((8 : ℝ) ^ m * (4 : ℝ) ^ m) := by rw [hdecomp]
+    _ = 1 / ((4 : ℝ) ^ m) := by field_simp [h8pow_ne, h4pow_ne]
+
+/-- A function increment of absolute value at least `1 / (2 · 4^m)` over a positive
+distance at most `1 / 32^m` gives an absolute secant quotient at least `8^m / 2`. -/
+private lemma abs_secant_lower_bound
+    (x₀ y : ℝ) (m : ℕ)
+    (hnum : 1 / (2 * (4 : ℝ) ^ m) ≤
+      |function y - function x₀|)
+    (hdist_pos : 0 < |y - x₀|)
+    (hdist_le : |y - x₀| ≤ 1 / ((32 : ℝ) ^ m)) :
+    (8 : ℝ) ^ m / 2 ≤
+      |(function y - function x₀) / (y - x₀)| := by
+  have hcoeff_nonneg : 0 ≤ (8 : ℝ) ^ m / 2 := by positivity
+  have hmul_dist :
+      ((8 : ℝ) ^ m / 2) * |y - x₀| ≤ ((8 : ℝ) ^ m / 2) * (1 / ((32 : ℝ) ^ m)) :=
+    mul_le_mul_of_nonneg_left hdist_le hcoeff_nonneg
+  have hmul_target :
+      ((8 : ℝ) ^ m / 2) * (1 / ((32 : ℝ) ^ m)) = 1 / (2 * (4 : ℝ) ^ m) := by
+    calc
+      ((8 : ℝ) ^ m / 2) * (1 / ((32 : ℝ) ^ m))
+          = (((8 : ℝ) ^ m) / ((32 : ℝ) ^ m)) / 2 := by ring
+      _ = (1 / ((4 : ℝ) ^ m)) / 2 := by
+            rw [pow_eight_div_pow_thirty_two m]
+      _ = 1 / (2 * (4 : ℝ) ^ m) := by ring
+  have hmul_num :
+      ((8 : ℝ) ^ m / 2) * |y - x₀| ≤ |function y - function x₀| :=
+    by
+      calc
+        ((8 : ℝ) ^ m / 2) * |y - x₀| ≤ ((8 : ℝ) ^ m / 2) * (1 / ((32 : ℝ) ^ m)) := hmul_dist
+        _ = 1 / (2 * (4 : ℝ) ^ m) := hmul_target
+        _ ≤ |function y - function x₀| := hnum
+  have hquo :
+      (8 : ℝ) ^ m / 2 ≤
+        |function y - function x₀| / |y - x₀| :=
+    (le_div_iff₀ hdist_pos).2 hmul_num
+  have habs_div :
+      |(function y - function x₀) / (y - x₀)| =
+        |function y - function x₀| / |y - x₀| := by
+    rw [abs_div]
+  calc
+    (8 : ℝ) ^ m / 2 ≤
+        |function y - function x₀| / |y - x₀| := hquo
+    _ = |(function y - function x₀) / (y - x₀)| := by
+          symm
+          exact habs_div
+
+/-- At each real point `x₀` and natural scale `m ≥ 1`, the Weierstrass cosine series
+has a secant from `x₀` to a point at positive distance at most `1 / 32^m`
+whose slope has absolute value at least `8^m / 2`. -/
+theorem exists_large_local_secant
+    (x₀ : ℝ) (m : ℕ) (hm : 1 ≤ m) :
+    ∃ y : ℝ,
+      0 < |y - x₀| ∧
+      |y - x₀| ≤ 1 / ((32 : ℝ) ^ m) ∧
+      (8 : ℝ) ^ m / 2 ≤
+        |((function y - function x₀) / (y - x₀))| := by
+  let j : ℤ := Int.floor (x₀ * (32 : ℝ) ^ m)
+  let a : ℝ := (j : ℝ) / ((32 : ℝ) ^ m)
+  let b : ℝ := ((j + 1 : ℤ) : ℝ) / ((32 : ℝ) ^ m)
+  have hgrid := mesh_bracket x₀ m
+  dsimp [j, a, b] at hgrid
+  rcases hgrid with ⟨ha_le, hx_lt_b, hgap⟩
+  have hinc :
+      |function b - function a| ≥ 1 / ((4 : ℝ) ^ m) := by
+    simpa [a, b, j] using mesh_increment_lower_bound j m hm
+  have htri :
+      |function b - function a| ≤
+        |function b - function x₀| +
+          |function x₀ - function a| := by
+    have hdecomp :
+        function b - function a =
+          (function b - function x₀) +
+            (function x₀ - function a) := by ring
+    rw [hdecomp]
+    exact abs_add_le _ _
+  have hsum :
+      1 / ((4 : ℝ) ^ m) ≤
+        |function b - function x₀| +
+          |function x₀ - function a| :=
+    le_trans hinc htri
+  by_cases hb_large :
+      1 / (2 * (4 : ℝ) ^ m) ≤ |function b - function x₀|
+  · have hdist_pos : 0 < |b - x₀| := by
+      have hbx_pos : 0 < b - x₀ := sub_pos.mpr hx_lt_b
+      simpa [abs_of_pos hbx_pos] using hbx_pos
+    have hdist_le : |b - x₀| ≤ 1 / ((32 : ℝ) ^ m) := by
+      have hb_ge : x₀ ≤ b := le_of_lt hx_lt_b
+      have hbxa_le : b - x₀ ≤ b - a := by linarith [ha_le]
+      have hbx_nonneg : 0 ≤ b - x₀ := sub_nonneg.mpr hb_ge
+      calc
+        |b - x₀| = b - x₀ := abs_of_nonneg hbx_nonneg
+        _ ≤ b - a := hbxa_le
+        _ = 1 / ((32 : ℝ) ^ m) := hgap
+    have hslope :
+        (8 : ℝ) ^ m / 2 ≤
+          |((function b - function x₀) / (b - x₀))| :=
+      abs_secant_lower_bound
+        x₀ b m hb_large hdist_pos hdist_le
+    exact ⟨b, hdist_pos, hdist_le, hslope⟩
+  · have hb_lt :
+      |function b - function x₀| < 1 / (2 * (4 : ℝ) ^ m) :=
+      lt_of_not_ge hb_large
+    have ha_large :
+        1 / (2 * (4 : ℝ) ^ m) ≤ |function x₀ - function a| := by
+      set q : ℝ := 1 / ((4 : ℝ) ^ m)
+      set t : ℝ := |function b - function x₀|
+      have hsum' : q ≤ t + |function x₀ - function a| := by
+        simpa [q, t] using hsum
+      have hq_eq : 1 / (2 * (4 : ℝ) ^ m) = q / 2 := by
+        dsimp [q]
+        ring
+      have ht_lt : t < q / 2 := by
+        rw [← hq_eq]
+        exact hb_lt
+      have hqhalf_le : q / 2 ≤ |function x₀ - function a| := by
+        linarith [hsum', ht_lt]
+      simpa [hq_eq] using hqhalf_le
+    have hhalf_pos : 0 < 1 / (2 * (4 : ℝ) ^ m) := by positivity
+    have ha_pos_val : 0 < |function x₀ - function a| :=
+      lt_of_lt_of_le hhalf_pos ha_large
+    have hxa_ne : x₀ ≠ a := by
+      intro hxa
+      have hzero : |function x₀ - function a| = 0 := by
+        simp [hxa]
+      linarith [ha_pos_val, hzero]
+    have hax_ne : a ≠ x₀ := by
+      intro hax
+      exact hxa_ne hax.symm
+    have ha_lt_x : a < x₀ := lt_of_le_of_ne ha_le hax_ne
+    have hdist_pos : 0 < |a - x₀| := by
+      have hneg : a - x₀ < 0 := sub_neg.mpr ha_lt_x
+      have habs : |a - x₀| = x₀ - a := by
+        simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using abs_of_neg hneg
+      have hpos : 0 < x₀ - a := sub_pos.mpr ha_lt_x
+      simpa [habs] using hpos
+    have hdist_le : |a - x₀| ≤ 1 / ((32 : ℝ) ^ m) := by
+      have hxb_ge : x₀ ≤ b := le_of_lt hx_lt_b
+      have hxa_le : x₀ - a ≤ b - a := by linarith
+      have hneg : a - x₀ < 0 := sub_neg.mpr ha_lt_x
+      have habs : |a - x₀| = x₀ - a := by
+        simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using abs_of_neg hneg
+      calc
+        |a - x₀| = x₀ - a := habs
+        _ ≤ b - a := hxa_le
+        _ = 1 / ((32 : ℝ) ^ m) := hgap
+    have ha_large' :
+        1 / (2 * (4 : ℝ) ^ m) ≤ |function a - function x₀| := by
+      simpa [abs_sub_comm] using ha_large
+    have hslope :
+        (8 : ℝ) ^ m / 2 ≤
+          |((function a - function x₀) / (a - x₀))| :=
+      abs_secant_lower_bound
+        x₀ a m ha_large' hdist_pos hdist_le
+    exact ⟨a, hdist_pos, hdist_le, hslope⟩
 
 end Weierstrass

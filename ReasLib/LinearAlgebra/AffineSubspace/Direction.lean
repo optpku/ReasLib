@@ -9,6 +9,7 @@ public import Mathlib.Topology.Algebra.Module.Equiv
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Quotient.Defs
 
 open scoped Pointwise Matrix
 
@@ -80,6 +81,20 @@ public theorem AffineSubspace.eq_of_le_of_finrank_direction_eq
   AffineSubspace.eq_of_direction_eq_of_nonempty_of_le
     (Submodule.eq_of_le_of_finrank_eq (AffineSubspace.direction_le hle) hrank) hA hle
 
+/-- If `xtilde` is a nonzero scalar step from `xbar` toward `xhat`, then `xhat` belongs
+to the affine span of `xbar` and `xtilde`. -/
+public theorem AffineSubspace.mem_affineSpan_pair_of_nonzero_step
+    {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+    (xbar xtilde xhat : V) {ε : k}
+    (hxtilde : xtilde = xbar + ε • (xhat - xbar)) (hε : ε ≠ 0) :
+    xhat ∈ affineSpan k ({xbar, xtilde} : Set V) := by
+  have hline : ε⁻¹ • (xtilde - xbar) + xbar = xhat := by
+    rw [hxtilde, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hε, one_smul,
+      sub_add_cancel]
+  rw [← hline]
+  simpa only [vsub_eq_sub, vadd_eq_add] using
+    smul_vsub_vadd_mem_affineSpan_pair (ε⁻¹) xbar xtilde
+
 /-- If every direction from a point admits a positive step into a set, the set spans
 the entire real vector space affinely. -/
 public theorem affineSpan_eq_top_of_forall_exists_pos_add_smul_mem
@@ -132,3 +147,84 @@ public lemma affine_hull_direction_eq_matrix_kernel_of_eq_system
     rw [hAff, hSet]
   -- The direction of a point-translate is the underlying kernel submodule.
   rw [hAffSubspace, AffineSubspace.direction_mk']
+
+/-- The quotient by the direction of an affine subspace sends it to the singleton at
+the image of any point `m0` of the subspace. -/
+public theorem AffineSubspace.image_direction_mkQ_eq_singleton
+    {R V : Type*} [Ring R] [AddCommGroup V] [Module R V] (M : AffineSubspace R V)
+    {m0 : V} (hm0 : m0 ∈ M) :
+    (M.direction.mkQ '' (M : Set V)) = {M.direction.mkQ m0} := by
+  classical
+  ext q
+  constructor
+  · rintro ⟨m, hmM, rfl⟩
+    have hsub : m - m0 ∈ M.direction := by
+      simpa [vsub_eq_sub] using (AffineSubspace.vsub_mem_direction hmM hm0)
+    have hEq :
+        (Submodule.Quotient.mk m : V ⧸ M.direction) = Submodule.Quotient.mk m0 :=
+      (Submodule.Quotient.eq (p := M.direction)).2 hsub
+    have : M.direction.mkQ m = M.direction.mkQ m0 := by
+      simpa [Submodule.mkQ_apply] using hEq
+    simp [this]
+  · intro hq
+    have : q = M.direction.mkQ m0 := by simpa using hq
+    subst this
+    exact ⟨m0, hm0, rfl⟩
+
+/-- Disjointness forces the distinguished quotient point `mkQ m0` (with `m0 ∈ M`) to lie outside
+`mkQ '' C`. -/
+public theorem quotient_point_not_mem_image_of_disjoint {n : Nat} {C : Set (Fin n → ℝ)}
+    (M : AffineSubspace ℝ (Fin n → ℝ)) {m0 : Fin n → ℝ} (hm0 : m0 ∈ M)
+    (hCM : Disjoint C (M : Set (Fin n → ℝ))) :
+    M.direction.mkQ m0 ∉ (M.direction.mkQ '' C) := by
+  classical
+  intro hmem
+  rcases hmem with ⟨c, hcC, hcEq⟩
+  have hsub : c - m0 ∈ M.direction := by
+    have hcEq' :
+        (Submodule.Quotient.mk c : (Fin n → ℝ) ⧸ M.direction) = Submodule.Quotient.mk m0 := by
+      simpa [Submodule.mkQ_apply] using hcEq
+    exact (Submodule.Quotient.eq (p := M.direction)).1 hcEq'
+  have hcM : c ∈ M := by
+    -- membership in an affine subspace is characterized by `vsub` membership in the direction
+    have : c -ᵥ m0 ∈ M.direction := by simpa [vsub_eq_sub] using hsub
+    exact (AffineSubspace.vsub_right_mem_direction_iff_mem hm0 c).1 this
+  exact (Set.disjoint_left.1 hCM) hcC hcM
+
+/-- A nonempty subset of `Fin n → ℝ` is a singleton if the direction of its affine span
+has finrank zero. -/
+public lemma exists_eq_singleton_of_nonempty_finrank_direction_affineSpan_eq_zero
+    {n : ℕ}
+    {s : Set (Fin n → ℝ)}
+    (hs_nonempty : s.Nonempty)
+    (hs_dim : Module.finrank ℝ (affineSpan ℝ s).direction = 0) :
+    ∃ x, s = ({x} : Set (Fin n → ℝ)) := by
+  obtain ⟨x0, hx0s⟩ := hs_nonempty
+  -- The zero direction identifies the affine span with the singleton span through `x0`.
+  have hdir : (affineSpan ℝ s).direction = ⊥ := by
+    exact Submodule.finrank_eq_zero.mp hs_dim
+  have hspan_eq : affineSpan ℝ s = affineSpan ℝ ({x0} : Set (Fin n → ℝ)) := by
+    refine
+      (AffineSubspace.eq_iff_direction_eq_of_mem
+        (mem_affineSpan ℝ hx0s)
+        (mem_affineSpan ℝ (Set.mem_singleton x0))).2 ?_
+    simpa [direction_affineSpan, vectorSpan_singleton] using hdir
+  refine ⟨x0, ?_⟩
+  ext x
+  constructor
+  · intro hx
+    -- Every point of `s` lies in the singleton affine span, hence equals the base point.
+    have hx_span : x ∈ affineSpan ℝ s := mem_affineSpan ℝ hx
+    rw [hspan_eq, AffineSubspace.mem_affineSpan_singleton] at hx_span
+    simpa [Set.mem_singleton_iff] using hx_span
+  · intro hx
+    rcases Set.mem_singleton_iff.mp hx with rfl
+    exact hx0s
+
+/-- If a subset of a module contains zero, its affine span and its linear span have
+the same carrier. -/
+public theorem affineSpan_eq_span_of_zero_mem
+    {𝕜 E : Type*} [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E]
+    {s : Set E} (hzero : 0 ∈ s) :
+    (affineSpan 𝕜 s : Set E) = Submodule.span 𝕜 s := by
+  simpa only [Set.insert_eq_of_mem hzero] using affineSpan_insert_zero (k := 𝕜) s

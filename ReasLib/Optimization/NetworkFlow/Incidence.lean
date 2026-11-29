@@ -35,4 +35,25 @@ theorem digraphIncidence_mulVec_apply
     _ = incoming head x v - outgoing tail x v := by
       rw [Finset.sum_sub_distrib, hhead, htail]
 
+
+/-- A real arc vector on a digraph with finitely many arcs is a circulation exactly when it is
+nonnegative and lies in the kernel of the signed incidence matrix. -/
+theorem mem_circulationCone_iff_mulVec_eq_zero
+    {V A : Type} [Fintype A] (tail head : A → V) (x : A → ℝ) :
+    x ∈ circulationCone tail head ↔
+      digraph_incidence_matrix ℝ tail head *ᵥ x = 0 ∧ 0 ≤ x := by
+  rw [mem_circulationCone_iff, isCirculation_iff]
+  constructor
+  · rintro ⟨hflow, hnonneg⟩
+    refine ⟨?_, hnonneg⟩
+    funext v
+    rw [digraphIncidence_mulVec_apply]
+    exact sub_eq_zero.mpr (hflow v)
+  · rintro ⟨hker, hnonneg⟩
+    refine ⟨?_, hnonneg⟩
+    intro v
+    have hv := congrFun hker v
+    rw [digraphIncidence_mulVec_apply] at hv
+    exact sub_eq_zero.mp hv
+
 end NetworkFlow

@@ -1,8 +1,12 @@
 module
 
 public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Sequences
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -39,6 +43,238 @@ theorem mem_hyperbolicRegion_iff (x : ℝ × ℝ) :
   rw [hyperbolicRegion, Set.mem_inter_iff, Set.mem_prod]
   simp [and_assoc]
 
+/-- The epigraph in `ℝ²` of the reciprocal function `x ↦ 1 / x` on the positive real ray. -/
+@[expose] def reciprocalEpigraph : Set (ℝ × ℝ) :=
+  {x | x.1 ∈ Set.Ioi (0 : ℝ) ∧ 1 / x.1 ≤ x.2}
+
+/-- A point belongs to the reciprocal epigraph if and only if its first coordinate is positive
+and its second coordinate lies on or above the graph `x₂ = 1 / x₁`. -/
+theorem mem_reciprocalEpigraph_iff (x : ℝ × ℝ) :
+    x ∈ reciprocalEpigraph ↔ 0 < x.1 ∧ x.2 ≥ 1 / x.1 := by
+  simp [reciprocalEpigraph]
+
+/-- The second-coordinate image of the reciprocal epigraph on the positive real ray is exactly
+the positive real ray. -/
+theorem snd_image_reciprocalEpigraph :
+    Prod.snd '' reciprocalEpigraph = Set.Ioi (0 : ℝ) := by
+  apply Set.ext
+  intro x
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    rcases (mem_reciprocalEpigraph_iff p).1 hp with ⟨hp₁, hp₂⟩
+    exact lt_of_lt_of_le (one_div_pos.mpr hp₁) hp₂
+  · intro hx
+    have hmem : (1 / x, x) ∈ reciprocalEpigraph := by
+      -- At the first coordinate `1 / x`, the reciprocal lower bound is attained.
+      refine (mem_reciprocalEpigraph_iff (1 / x, x)).2 ?_
+      constructor
+      · exact one_div_pos.mpr hx
+      · simp
+    exact ⟨(1 / x, x), hmem, rfl⟩
+
+/-- The pointed conic hull of the reciprocal epigraph on the positive real ray is the open
+positive quadrant together with the origin. -/
+theorem conicHull_reciprocalEpigraph_eq_quadrant_or_origin :
+    (PointedCone.hull ℝ reciprocalEpigraph : Set (ℝ × ℝ)) =
+      (Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ)) ∪ ({0} : Set (ℝ × ℝ)) := by
+  let positiveQuadrantOrOrigin : PointedCone ℝ (ℝ × ℝ) :=
+    PointedCone.ofConeComb
+      ({x : ℝ × ℝ | x = 0 ∨ 0 < x.1 ∧ 0 < x.2})
+      ⟨0, Or.inl rfl⟩
+      (fun x hx y hy a ha b hb ↦ by
+        rcases hx with rfl | hx
+        · rcases hy with rfl | hy
+          · exact Or.inl (by simp)
+          · rcases eq_or_lt_of_le hb with rfl | hb
+            · exact Or.inl (by simp)
+            · exact Or.inr (by
+                simpa using And.intro (mul_pos hb hy.1) (mul_pos hb hy.2))
+        · rcases hy with rfl | hy
+          · rcases eq_or_lt_of_le ha with rfl | ha
+            · exact Or.inl (by simp)
+            · exact Or.inr (by
+                simpa using And.intro (mul_pos ha hx.1) (mul_pos ha hx.2))
+          · rcases eq_or_lt_of_le ha with rfl | ha
+            · rcases eq_or_lt_of_le hb with rfl | hb
+              · exact Or.inl (by simp)
+              · exact Or.inr (by
+                  simpa using And.intro (mul_pos hb hy.1) (mul_pos hb hy.2))
+            · rcases eq_or_lt_of_le hb with rfl | hb
+              · exact Or.inr (by
+                  simpa using And.intro (mul_pos ha hx.1) (mul_pos ha hx.2))
+              · exact Or.inr
+                  ⟨add_pos (mul_pos ha hx.1) (mul_pos hb hy.1),
+                    add_pos (mul_pos ha hx.2) (mul_pos hb hy.2)⟩)
+  have hHull :
+      PointedCone.hull ℝ reciprocalEpigraph ≤ positiveQuadrantOrOrigin := by
+    refine Submodule.span_le.mpr ?_
+    intro y hy
+    have hy' := (mem_reciprocalEpigraph_iff y).1 hy
+    exact Or.inr ⟨hy'.1, lt_of_lt_of_le (one_div_pos.mpr hy'.1) hy'.2⟩
+  ext x
+  constructor
+  · intro hx
+    rcases hHull hx with rfl | hx
+    · exact Or.inr (by simp)
+    · exact Or.inl (by simpa using hx)
+  · rintro (hx | rfl)
+    · have hx : 0 < x.1 ∧ 0 < x.2 := by simpa using hx
+      let r : ℝ := Real.sqrt (x.1 * x.2)
+      have hr_pos : 0 < r := by
+        dsimp [r]
+        exact Real.sqrt_pos.2 (mul_pos hx.1 hx.2)
+      let y : ℝ × ℝ := (x.1 / r, x.2 / r)
+      have hy_mem : y ∈ reciprocalEpigraph := by
+        refine (mem_reciprocalEpigraph_iff y).2 ?_
+        constructor
+        · dsimp [y]
+          exact div_pos hx.1 hr_pos
+        · dsimp [y]
+          have hr_sq : r ^ 2 = x.1 * x.2 := by
+            dsimp [r]
+            rw [Real.sq_sqrt (mul_nonneg hx.1.le hx.2.le)]
+          have hInv : 1 / (x.1 / r) = r / x.1 := by
+            field_simp [hr_pos.ne', hx.1.ne']
+          rw [hInv]
+          have hEq : r ^ 2 / x.1 = x.2 := by
+            field_simp [hx.1.ne']
+            nlinarith [hr_sq]
+          have hdiv : r / x.1 ≤ x.2 / r := by
+            rw [le_div_iff₀ hr_pos]
+            have hmul : r / x.1 * r = r ^ 2 / x.1 := by
+              field_simp [hx.1.ne']
+            rw [hmul]
+            exact hEq.le
+          exact hdiv
+      have hy_hull : y ∈ (PointedCone.hull ℝ reciprocalEpigraph : Set (ℝ × ℝ)) :=
+        PointedCone.subset_hull hy_mem
+      have hx_eq : x = r • y := by
+        ext <;> dsimp [y] <;> field_simp [hr_pos.ne']
+      rw [hx_eq]
+      exact (PointedCone.hull ℝ reciprocalEpigraph).smul_mem hr_pos.le hy_hull
+    · exact (PointedCone.hull ℝ reciprocalEpigraph).zero_mem
+
+/-- A point belongs to the pointed conic hull of the reciprocal epigraph on the positive real
+ray if and only if it is the origin or both of its coordinates are strictly positive. -/
+theorem mem_conicHull_reciprocalEpigraph_iff (x : ℝ × ℝ) :
+    x ∈ (PointedCone.hull ℝ reciprocalEpigraph : Set (ℝ × ℝ)) ↔
+      x = 0 ∨ 0 < x.1 ∧ 0 < x.2 := by
+  rw [conicHull_reciprocalEpigraph_eq_quadrant_or_origin]
+  simp [or_comm]
+
+/-- The convex hull of the reciprocal epigraph on the positive real ray together with the
+origin is the underlying set of the pointed conic hull of the epigraph. -/
+theorem convexHull_insert_zero_reciprocalEpigraph :
+    convexHull ℝ (insert (0 : ℝ × ℝ) reciprocalEpigraph) =
+      (PointedCone.hull ℝ reciprocalEpigraph : Set (ℝ × ℝ)) := by
+  refine Set.Subset.antisymm ?_ ?_
+  · exact convexHull_min
+      (Set.insert_subset (PointedCone.hull ℝ reciprocalEpigraph).zero_mem
+        PointedCone.subset_hull)
+      (PointedCone.hull ℝ reciprocalEpigraph).convex
+  · have hzero : (0 : ℝ × ℝ) ∈ convexHull ℝ (insert (0 : ℝ × ℝ) reciprocalEpigraph) :=
+      subset_convexHull ℝ _ (Set.mem_insert _ _)
+    intro x hx
+    rcases (mem_conicHull_reciprocalEpigraph_iff x).1 hx with rfl | ⟨hx₁, hx₂⟩
+    · exact hzero
+    · let t : ℝ := min 1 (Real.sqrt (x.1 * x.2))
+      have hsqrt : 0 < Real.sqrt (x.1 * x.2) := Real.sqrt_pos.2 (mul_pos hx₁ hx₂)
+      have ht : 0 < t := lt_min zero_lt_one hsqrt
+      have ht_sq : t ^ 2 ≤ x.1 * x.2 := by
+        rw [← Real.sq_sqrt (mul_pos hx₁ hx₂).le]
+        exact (sq_le_sq₀ ht.le hsqrt.le).2 (min_le_right _ _)
+      let y : ℝ × ℝ := (x.1 / t, x.2 / t)
+      have hy : y ∈ reciprocalEpigraph := by
+        refine (mem_reciprocalEpigraph_iff y).2 ⟨div_pos hx₁ ht, ?_⟩
+        change 1 / (x.1 / t) ≤ x.2 / t
+        rw [div_le_iff₀ (div_pos hx₁ ht), div_mul_div_comm]
+        exact (le_div_iff₀ (mul_pos ht ht)).2 (by
+          simpa only [one_mul, pow_two, mul_comm] using ht_sq)
+      have hx_eq : x = t • y := by
+        apply Prod.ext
+        · change x.1 = t * (x.1 / t)
+          exact (mul_div_cancel₀ x.1 ht.ne').symm
+        · change x.2 = t * (x.2 / t)
+          exact (mul_div_cancel₀ x.2 ht.ne').symm
+      rw [hx_eq]
+      exact (convex_convexHull ℝ _).smul_mem_of_zero_mem hzero
+        (subset_convexHull ℝ _ (Set.mem_insert_of_mem _ hy)) ⟨ht.le, min_le_left _ _⟩
+
+/-- The closed half-axis in `ℝ²` given by the product of the nonnegative real ray with `{0}`. -/
+@[expose] def nonnegativeHorizontalRay : Set (ℝ × ℝ) :=
+  Set.Ici (0 : ℝ) ×ˢ ({(0 : ℝ)} : Set ℝ)
+
+/-- A point belongs to the nonnegative horizontal ray if and only if its first coordinate is
+nonnegative and its second coordinate vanishes. -/
+theorem mem_nonnegativeHorizontalRay_iff (x : ℝ × ℝ) :
+    x ∈ nonnegativeHorizontalRay ↔ 0 ≤ x.1 ∧ x.2 = 0 := by
+  simp [nonnegativeHorizontalRay]
+
+/-- Subtracting the nonnegative horizontal ray from the reciprocal epigraph gives exactly
+the open upper half-plane. -/
+theorem reciprocalEpigraph_sub_nonnegativeHorizontalRay :
+    reciprocalEpigraph - nonnegativeHorizontalRay = {x : ℝ × ℝ | 0 < x.2} := by
+  apply Set.ext
+  intro y
+  change y ∈ reciprocalEpigraph - nonnegativeHorizontalRay ↔ 0 < y.2
+  constructor
+  · intro hy
+    rcases Set.mem_sub.mp hy with ⟨x, hx, r, hr, rfl⟩
+    rcases (mem_reciprocalEpigraph_iff x).mp hx with ⟨hx1, hx2⟩
+    rcases (mem_nonnegativeHorizontalRay_iff r).mp hr with ⟨_, hr2⟩
+    simpa only [Prod.snd_sub, hr2, sub_zero] using (one_div_pos.mpr hx1).trans_le hx2
+  · intro hy
+    let t : ℝ := max y.1 (1 / y.2)
+    have ht_left : y.1 ≤ t := le_max_left _ _
+    have ht_right : 1 / y.2 ≤ t := le_max_right _ _
+    have ht_pos : 0 < t := (one_div_pos.mpr hy).trans_le ht_right
+    refine Set.mem_sub.mpr ⟨(t, y.2), ?_, (t - y.1, 0), ?_, ?_⟩
+    · exact (mem_reciprocalEpigraph_iff (t, y.2)).mpr
+        ⟨ht_pos, (one_div_le ht_pos hy).mpr ht_right⟩
+    · exact (mem_nonnegativeHorizontalRay_iff (t - y.1, 0)).mpr
+        ⟨sub_nonneg.mpr ht_left, rfl⟩
+    · apply Prod.ext
+      · change t - (t - y.1) = y.1
+        ring
+      · exact sub_zero y.2
+
+/-- The reciprocal epigraph is invariant under Minkowski addition by the nonnegative
+horizontal ray. -/
+theorem reciprocalEpigraph_add_nonnegativeHorizontalRay :
+    reciprocalEpigraph + nonnegativeHorizontalRay = reciprocalEpigraph := by
+  apply Set.ext
+  intro y
+  constructor
+  · intro hy
+    rcases Set.mem_add.mp hy with ⟨x, hx, r, hr, rfl⟩
+    rcases (mem_reciprocalEpigraph_iff x).mp hx with ⟨hx1, hx2⟩
+    rcases (mem_nonnegativeHorizontalRay_iff r).mp hr with ⟨hr1, hr2⟩
+    refine (mem_reciprocalEpigraph_iff (x + r)).mpr ⟨add_pos_of_pos_of_nonneg hx1 hr1, ?_⟩
+    have hmono : 1 / (x.1 + r.1) ≤ 1 / x.1 :=
+      one_div_le_one_div_of_le hx1 (le_add_of_nonneg_right hr1)
+    simpa only [Prod.snd_add, Prod.fst_add, hr2, add_zero] using hmono.trans hx2
+  · intro hy
+    refine Set.mem_add.mpr ⟨y, hy, 0, ?_, add_zero y⟩
+    exact (mem_nonnegativeHorizontalRay_iff 0).mpr ⟨le_rfl, rfl⟩
+
+/-- The first-quadrant region with coordinate product at least `1` is the epigraph of the
+reciprocal function on the positive real ray. -/
+theorem hyperbolicRegion_eq_reciprocalEpigraph : hyperbolicRegion = reciprocalEpigraph := by
+  ext x
+  rw [mem_hyperbolicRegion_iff, mem_reciprocalEpigraph_iff]
+  constructor
+  · rintro ⟨hx₁, _, hprod⟩
+    have hxpos : 0 < x.1 := by
+      rcases hx₁.eq_or_lt with hzero | hpos
+      · rw [← hzero, zero_mul] at hprod
+        exact (not_le_of_gt zero_lt_one hprod).elim
+      · exact hpos
+    exact ⟨hxpos, (div_le_iff₀ hxpos).2 (by simpa only [mul_comm] using hprod)⟩
+  · rintro ⟨hxpos, hrecip⟩
+    have hypos : 0 < x.2 := (one_div_pos.mpr hxpos).trans_le hrecip
+    refine ⟨hxpos.le, hypos.le, ?_⟩
+    simpa only [mul_comm] using (div_le_iff₀ hxpos).1 hrecip
+
 -- Proof sketch: identify the set as the zero-level set of the continuous map
 -- `x ↦ x.2`.
 /-- The horizontal axis is a closed subset of `ℝ²`. -/
@@ -68,6 +304,16 @@ theorem isClosed_hyperbolicRegion :
     simpa using isClosed_le continuous_const (continuous_fst.mul continuous_snd)
   -- The region is the intersection of the closed first quadrant with a closed superlevel set.
   simpa [hyperbolicRegion] using hquadrant.inter hprod
+
+/-- The epigraph of the reciprocal function on the positive real ray is closed in `ℝ²`. -/
+theorem isClosed_reciprocalEpigraph : IsClosed reciprocalEpigraph := by
+  rw [← hyperbolicRegion_eq_reciprocalEpigraph]
+  exact isClosed_hyperbolicRegion
+
+/-- The epigraph of the reciprocal function on the positive real ray is sequentially closed
+in `ℝ²`. -/
+theorem isSeqClosed_reciprocalEpigraph : IsSeqClosed reciprocalEpigraph :=
+  isClosed_reciprocalEpigraph.isSeqClosed
 
 /-- Every point in the positive-product region has strictly positive
 second coordinate. -/
@@ -142,6 +388,11 @@ theorem convex_hyperbolicRegion :
         (mul_le_mul_of_nonneg_left hyprod hb_sq_nonneg)
     _ = (a * x.1 + b * y.1) * (a * x.2 + b * y.2) := by
       ring
+
+/-- The epigraph of the reciprocal function on the positive real ray is convex. -/
+theorem convex_reciprocalEpigraph : Convex ℝ reciprocalEpigraph := by
+  rw [← hyperbolicRegion_eq_reciprocalEpigraph]
+  exact convex_hyperbolicRegion
 
 /-- Every point in the open upper half-plane splits as a point on the
 horizontal axis plus a point in the positive-product region. -/

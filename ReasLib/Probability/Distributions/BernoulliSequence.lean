@@ -2,6 +2,10 @@ module
 
 public import ReasLib.Probability.Distributions.Bernoulli
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Probability.ProductMeasure
+import Mathlib.Probability.Independence.InfinitePi
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
+import ReasLib.Probability.MonteCarlo
 import Mathlib.Analysis.PSeries
 import Mathlib.Probability.BorelCantelli
 
@@ -168,5 +172,73 @@ theorem harmonicBernoulli_tendstoInMeasure_zero_and_ae_limsup_eq_one
   filter_upwards [hY_limsup_ae, hY_eq_all] with ω hω_limsup hω_eq
   have hSeq : (fun n ↦ Y n ω) = fun n ↦ X n ω := funext hω_eq
   simpa [hSeq] using hω_limsup
+
+open MeasureTheory.Measure
+
+-- Proof sketch: apply the strong law of large numbers to the coordinate projections under each
+-- Bernoulli product measure; the empirical means converge almost surely to the parameter, so the
+-- full-measure convergence sets are disjoint when `p ≠ q`.
+/-- Under the Bernoulli product law with parameter `r`, the empirical
+mean of the coordinate indicators converges almost surely to `r`. -/
+private lemma bernoulliProduct_ae_tendsto_empiricalMean (r : NNReal) (hr : r ≤ 1) :
+    ∀ᵐ ω ∂Measure.infinitePi (fun _ : ℕ ↦ (PMF.bernoulli r hr).toMeasure),
+      Tendsto (fun n : ℕ ↦ (∑ i ∈ Finset.range n, _root_.cond (ω i) (1 : ℝ) 0) / n) atTop
+        (𝓝 (r : ℝ)) := by
+  let μ : Measure (ℕ → Bool) := Measure.infinitePi (fun _ : ℕ ↦ (PMF.bernoulli r hr).toMeasure)
+  let score : Bool → ℝ := fun b ↦ _root_.cond b 1 0
+  have hscore_meas : Measurable score := Measurable.of_discrete
+  have hcoord_law (n : ℕ) : HasLaw (Function.eval n) (PMF.bernoulli r hr).toMeasure μ :=
+    (measurePreserving_eval_infinitePi (fun _ : ℕ ↦ (PMF.bernoulli r hr).toMeasure) n).hasLaw
+  have hcoord_indep : iIndepFun Function.eval μ := by
+    simpa [μ] using
+      (iIndepFun_infinitePi (fun _ ↦ measurable_id) :
+        iIndepFun Function.eval
+          (Measure.infinitePi (fun _ : ℕ ↦ (PMF.bernoulli r hr).toMeasure)))
+  have hscore_integrable : Integrable score (PMF.bernoulli r hr).toMeasure := by
+    refine Integrable.mono' (integrable_const (1 : ℝ)) hscore_meas.aestronglyMeasurable ?_
+    filter_upwards with b
+    cases b <;> norm_num [score]
+  have hscore_expectation : (∫ b, score b ∂(PMF.bernoulli r hr).toMeasure) = (r : ℝ) := by
+    simpa [score] using PMF.bernoulli_expectation (p := r) hr
+  have hlimit := tendsto_sample_average_of_hasLaw_ae μ (PMF.bernoulli r hr).toMeasure
+    Function.eval (fun _ _ hij ↦ hcoord_indep.indepFun hij) hcoord_law hscore_integrable
+  rw [hscore_expectation] at hlimit
+  simpa [μ, score] using hlimit
+
+/-- The infinite Bernoulli product measures on Boolean sequences with distinct parameters
+in `[0, 1]` are mutually singular. -/
+theorem bernoulliProduct_mutuallySingular_of_ne (p q : NNReal) (hp : p ≤ 1) (hq : q ≤ 1)
+    (hpq : p ≠ q) :
+    infinitePi (fun _ : ℕ ↦ (PMF.bernoulli p hp).toMeasure) ⟂ₘ
+      infinitePi (fun _ : ℕ ↦ (PMF.bernoulli q hq).toMeasure) := by
+  let μp : Measure (ℕ → Bool) := infinitePi (fun _ : ℕ ↦ (PMF.bernoulli p hp).toMeasure)
+  let μq : Measure (ℕ → Bool) := infinitePi (fun _ : ℕ ↦ (PMF.bernoulli q hq).toMeasure)
+  let A_p : Set (ℕ → Bool) := {ω |
+    Tendsto (fun n : ℕ ↦ (∑ i ∈ Finset.range n, _root_.cond (ω i) (1 : ℝ) 0) / n) atTop (𝓝 (p : ℝ))}
+  let A_q : Set (ℕ → Bool) := {ω |
+    Tendsto (fun n : ℕ ↦ (∑ i ∈ Finset.range n, _root_.cond (ω i) (1 : ℝ) 0) / n) atTop (𝓝 (q : ℝ))}
+  have hAp_ae : ∀ᵐ ω ∂μp, ω ∈ A_p := by
+    simpa [μp, A_p] using bernoulliProduct_ae_tendsto_empiricalMean p hp
+  have hAq_ae : ∀ᵐ ω ∂μq, ω ∈ A_q := by
+    simpa [μq, A_q] using bernoulliProduct_ae_tendsto_empiricalMean q hq
+  have hAp_compl : μp A_pᶜ = 0 := by
+    exact ae_iff.mp hAp_ae
+  have hAq_compl : μq A_qᶜ = 0 := by
+    exact ae_iff.mp hAq_ae
+  have hpq_real : (p : ℝ) ≠ (q : ℝ) := fun h_eq ↦ hpq (NNReal.coe_injective h_eq)
+  have hdisj : A_p ∩ A_q = ∅ := by
+    refine Set.eq_empty_iff_forall_notMem.2 fun ω hω ↦ ?_
+    rcases hω with ⟨hpω, hqω⟩
+    exact hpq_real (tendsto_nhds_unique hpω hqω)
+  -- Use the two full-measure convergence sets as the singularity partition.
+  refine MutuallySingular.mk hAp_compl hAq_compl ?_
+  intro ω _
+  by_cases hp_mem : ω ∈ A_p
+  · by_cases hq_mem : ω ∈ A_q
+    · exfalso
+      have hnot_mem : ω ∉ A_p ∩ A_q := by simp [hdisj]
+      exact hnot_mem ⟨hp_mem, hq_mem⟩
+    · exact Or.inr hq_mem
+  · exact Or.inl hp_mem
 
 end ProbabilityTheory

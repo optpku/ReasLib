@@ -107,4 +107,20 @@ theorem satisfied_iff {cut : MixedCut n p} {xy : MixedRealPoint n p} :
     cut.satisfied xy ↔ cut.eval xy ≤ cut.rhs :=
   Iff.rfl
 
+/-- Intersecting an LP node with a cut family keeps the parent node and imposes every cut
+halfspace in that family. -/
+@[expose] def applyCuts
+    (node : Set (MixedRealPoint n p))
+    (cuts : Set (MixedCut n p)) : Set (MixedRealPoint n p) :=
+  {xy | xy ∈ node ∧ ∀ cut ∈ cuts, cut.satisfied xy}
+
+/-- Membership in `applyCuts node cuts` means membership in the parent node together with
+satisfaction of every listed cut. -/
+theorem mem_applyCuts_iff
+    {node : Set (MixedRealPoint n p)}
+    {cuts : Set (MixedCut n p)}
+    {xy : MixedRealPoint n p} :
+    xy ∈ applyCuts node cuts ↔ xy ∈ node ∧ ∀ cut ∈ cuts, cut.satisfied xy :=
+  Iff.rfl
+
 end MixedCut

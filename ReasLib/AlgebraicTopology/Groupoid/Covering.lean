@@ -393,7 +393,7 @@ variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)}
 /-- Membership in the ordinary image subgroup is equivalent to
 membership of the corresponding loop morphism in the image of the induced functor on vertex
 groups. -/
-private theorem mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range
+theorem mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range
     (hp : IsPathConnectedCoveringMap p) (e : E) (γ : FundamentalGroup B (p e)) :
     γ ∈ (FundamentalGroup.map p e).range ↔
       γ.toPath ∈

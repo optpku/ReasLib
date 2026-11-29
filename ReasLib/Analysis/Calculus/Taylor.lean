@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -382,3 +385,64 @@ theorem taylor_with_remainder {f : ℝ → ℝ} {a b x0 x : ℝ} {n : ℕ}
     simpa [hmin, hmax] using hc
 
 end
+
+/-- The scalar left-point Taylor remainder is controlled by the
+oscillation of the second derivative on the segment between the endpoints. -/
+lemma leftpointTaylorIncrementError_le
+    (F : ℝ → ℝ) (hF : ContDiff ℝ 2 F)
+    {a b ε : ℝ} (hab : a ≤ b) (hε : 0 ≤ ε)
+    (hosc :
+      ∀ x ∈ Set.uIcc a b, ∀ y ∈ Set.uIcc a b,
+        |iteratedDeriv 2 F x - iteratedDeriv 2 F y| ≤ ε) :
+    |F b - F a - deriv F a * (b - a) -
+        ((1 : ℝ) / 2) * iteratedDeriv 2 F a * (b - a) ^ 2| ≤
+      ε * (b - a) ^ 2 := by
+  by_cases hlt : a < b
+  · obtain ⟨ξ, hξ, hTaylor⟩ :=
+      taylor_mean_remainder_lagrange_iteratedDeriv
+        (f := F) (x₀ := a) (x := b) (n := 1) hlt.ne hF.contDiffOn
+    rw [Set.uIoo_of_le hab] at hξ
+    rw [Set.uIcc_of_le hab] at hTaylor
+    have hTaylor' :
+        F b - F a - deriv F a * (b - a) =
+          iteratedDeriv 2 F ξ * (b - a) ^ 2 / 2 := by
+      -- Proof comment: rewrite the first-order Taylor polynomial at `a` through the ordinary
+      -- derivative of `F`.
+      have hTaylorEval :
+          taylorWithinEval F 1 (Set.Icc a b) a b = F a + deriv F a * (b - a) := by
+        rw [taylorWithinEval_succ, taylor_within_zero_eval]
+        have hderivWithin :
+            derivWithin F (Set.Icc a b) a = deriv F a := by
+          exact
+            (hF.differentiable (by norm_num) a).derivWithin
+              ((uniqueDiffOn_Icc hlt).uniqueDiffWithinAt ⟨le_rfl, hab⟩)
+        rw [iteratedDerivWithin_one, hderivWithin, smul_eq_mul]
+        ring_nf
+      rw [hTaylorEval] at hTaylor
+      norm_num at hTaylor ⊢
+      linarith
+    have hξ_mem : ξ ∈ Set.uIcc a b := by
+      simpa [Set.uIcc_of_le hab] using (show ξ ∈ Set.Icc a b from ⟨hξ.1.le, hξ.2.le⟩)
+    have ha_mem : a ∈ Set.uIcc a b := by
+      simpa [Set.uIcc_of_le hab] using (show a ∈ Set.Icc a b from ⟨le_rfl, hab⟩)
+    have hmain :
+        F b - F a - deriv F a * (b - a) -
+            ((1 : ℝ) / 2) * iteratedDeriv 2 F a * (b - a) ^ 2 =
+          (iteratedDeriv 2 F ξ - iteratedDeriv 2 F a) * (b - a) ^ 2 / 2 := by
+      linarith
+    calc
+      |F b - F a - deriv F a * (b - a) -
+          ((1 : ℝ) / 2) * iteratedDeriv 2 F a * (b - a) ^ 2|
+          = |(iteratedDeriv 2 F ξ - iteratedDeriv 2 F a) * (b - a) ^ 2 / 2| := by
+              rw [hmain]
+      _ = |iteratedDeriv 2 F ξ - iteratedDeriv 2 F a| * (b - a) ^ 2 / 2 := by
+            rw [div_eq_mul_inv, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg (b - a))]
+            ring_nf
+      _ ≤ ε * (b - a) ^ 2 := by
+            have hbound : |iteratedDeriv 2 F ξ - iteratedDeriv 2 F a| ≤ ε :=
+              hosc ξ hξ_mem a ha_mem
+            have hsq_nonneg : 0 ≤ (b - a) ^ 2 := sq_nonneg (b - a)
+            nlinarith
+  · have hab_eq : a = b := le_antisymm hab (not_lt.mp hlt)
+    subst hab_eq
+    simp

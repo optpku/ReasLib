@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Tactic.FieldSimp
@@ -10,6 +11,10 @@ public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+
+import ReasLib.Data.Set.Union
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.GCongr
 
 @[expose] public section
 
@@ -237,3 +242,396 @@ lemma eq_of_weighted_sum_eq_of_nonneg_of_le
     · exact False.elim (hwi hwi_zero)
     · exact hfactor_zero
   linarith
+
+/-- If a nonnegative weighted average of terms bounded above by `β`
+already equals `β`, then every positive-weight term is itself equal to `β`. -/
+lemma Fintype.eq_of_weighted_sum_eq_of_nonneg_of_le
+    {ι : Type*} [Fintype ι] (w a : ι → ℝ) {β : ℝ}
+    (hw_nonneg : ∀ i, 0 ≤ w i)
+    (ha_le : ∀ i, a i ≤ β)
+    (hw_sum : ∑ i, w i = 1)
+    (havg : ∑ i, w i * a i = β) :
+    ∀ i, w i ≠ 0 → a i = β := by
+  intro i hwi
+  exact _root_.eq_of_weighted_sum_eq_of_nonneg_of_le Finset.univ w a β
+    (fun j _ ↦ hw_nonneg j) hw_sum (fun j _ ↦ ha_le j) havg i (Finset.mem_univ i) hwi
+
+/-- A center of mass with nonnegative weights summing to one and nonzero weights only on
+two endpoints lies on their segment. -/
+lemma Finset.centerMass_mem_segment_of_nonzero_weight
+    {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+    (t : Finset ι) (w : ι → ℝ) (z : ι → E) {x y : E}
+    (hw_nonneg : ∀ i ∈ t, 0 ≤ w i)
+    (hw_sum : ∑ i ∈ t, w i = 1)
+    (hz : ∀ i ∈ t, w i ≠ 0 → z i = x ∨ z i = y) :
+    t.centerMass w z ∈ segment ℝ x y := by
+  classical
+  -- Filter away zero-weight terms so the remaining support lands in the two-point set `{x,y}`.
+  rw [← Finset.centerMass_filter_ne_zero (t := t) (w := w) (z := z)]
+  rw [← convexHull_pair]
+  refine Finset.centerMass_mem_convexHull (t := {i ∈ t | w i ≠ 0}) ?_ ?_ ?_
+  · intro i hi
+    exact hw_nonneg i (Finset.mem_filter.mp hi).1
+  · -- The filtered support still has total weight `1`, hence positive total mass.
+    have hw_sum_filter : ∑ i ∈ {i ∈ t | w i ≠ 0}, w i = 1 := by
+      rw [Finset.sum_filter_ne_zero]
+      exact hw_sum
+    simp [hw_sum_filter]
+  · intro i hi
+    rcases hz i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2 with rfl | rfl <;> simp
+
+/-- A point belongs to the convex hull of a finite indexed family exactly
+when it has nonnegative barycentric coordinates summing to `1`. -/
+lemma mem_convexHull_range_iff_exists_barycentric_weights_fintype
+    {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E] {v : ι → E} {x : E} :
+    x ∈ convexHull ℝ (Set.range v) ↔
+      ∃ lam : ι → ℝ, (∀ i : ι, 0 ≤ lam i) ∧
+        (∑ i, lam i = 1) ∧ x = ∑ i, lam i • v i := by
+  classical
+  constructor
+  · intro hx
+    -- Convert the finite-support affine-combination witness into full `ι` barycentric
+    -- coordinates by extending the weights with `0` off the support.
+    rw [convexHull_range_eq_exists_affineCombination] at hx
+    rcases hx with ⟨s, w, hw_nonneg, hw_sum, hx⟩
+    let lam : ι → ℝ := Set.indicator (↑s) w
+    have hlam_nonneg : 0 ≤ lam := by
+      intro j
+      by_cases hj : j ∈ s
+      · simp [lam, hj, hw_nonneg j hj]
+      · simp [lam, hj]
+    have hlam_sum : ∑ i : ι, lam i = 1 := by
+      have hsum' : ∑ i : ι, lam i = s.sum w := by
+        simpa [lam] using
+          (Finset.sum_indicator_subset w (by simp : s ⊆ Finset.univ))
+      rw [hsum']
+      exact hw_sum
+    have hx' : ∑ i : ι, lam i • v i = x := by
+      have hsub : s ⊆ Finset.univ := by
+        intro i hi
+        simp
+      have hs :
+          s.affineCombination ℝ v w =
+            Finset.univ.affineCombination ℝ v lam := by
+        simpa [lam] using
+          (Finset.affineCombination_indicator_subset
+            (k := ℝ) (w := w) (p := v) hsub)
+      calc
+        ∑ i : ι, lam i • v i = Finset.univ.affineCombination ℝ v lam := by
+          symm
+          exact Finset.affineCombination_eq_linear_combination Finset.univ v lam hlam_sum
+        _ = s.affineCombination ℝ v w := hs.symm
+        _ = x := hx
+    exact ⟨lam, fun i ↦ hlam_nonneg i, hlam_sum, hx'.symm⟩
+  · rintro ⟨lam, hlam_nonneg, hlam_sum, hlamx⟩
+    -- Package the full-index barycentric coordinates directly as a convex-hull witness.
+    exact
+      mem_convexHull_of_exists_fintype lam v hlam_nonneg hlam_sum
+        (fun i ↦ Set.mem_range_self i) (by simpa using hlamx.symm)
+
+namespace ReasLib.Analysis.Convex
+
+/-- A norm bound for the change in a weighted sum when a nonnegative increment `δ`
+is added to each weight and all weights are divided by `1 + (m + 1) * δ`. -/
+lemma norm_weightedSum_perturb_le {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (m : Nat)
+    (w : Fin (Nat.succ m) → Real)
+    (x_i : Fin (Nat.succ m) → E)
+    {δ : Real} (hδ : 0 ≤ δ) :
+    let c : Real := 1 + (Nat.succ m : Real) * δ
+    let w' : Fin (Nat.succ m) → Real := fun i => (w i + δ) / c
+    ‖Finset.univ.sum (fun i => w' i • x_i i) -
+        Finset.univ.sum (fun i => w i • x_i i)‖ ≤
+      (δ / c) *
+        (‖Finset.univ.sum (fun i => x_i i)‖ +
+          (Nat.succ m : Real) * ‖Finset.univ.sum (fun i => w i • x_i i)‖) := by
+  classical
+  intro c w'
+  have hcpos : 0 < c := by
+    have hm : 0 ≤ (Nat.succ m : Real) := by exact_mod_cast (Nat.zero_le _)
+    have hnonneg : 0 ≤ (Nat.succ m : Real) * δ := mul_nonneg hm hδ
+    linarith
+  have hsum :
+      Finset.univ.sum (fun i => w' i • x_i i) =
+        (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+          (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) := by
+    have hterm :
+        ∀ i, w' i • x_i i = (w i * c⁻¹) • x_i i + (δ * c⁻¹) • x_i i := by
+      intro i
+      calc
+        w' i • x_i i = ((w i + δ) * c⁻¹) • x_i i := by
+          simp [w', div_eq_mul_inv]
+        _ = (w i * c⁻¹ + δ * c⁻¹) • x_i i := by
+          simp [add_mul]
+        _ = (w i * c⁻¹) • x_i i + (δ * c⁻¹) • x_i i := by
+          simpa using (add_smul (w i * c⁻¹) (δ * c⁻¹) (x_i i))
+    calc
+      Finset.univ.sum (fun i => w' i • x_i i) =
+          Finset.univ.sum (fun i => (w i * c⁻¹) • x_i i + (δ * c⁻¹) • x_i i) := by
+        refine Finset.sum_congr rfl ?_
+        intro i hi
+        simp [hterm i]
+      _ = Finset.univ.sum (fun i => (w i * c⁻¹) • x_i i) +
+            Finset.univ.sum (fun i => (δ * c⁻¹) • x_i i) := by
+        simp [Finset.sum_add_distrib]
+      _ = (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) := by
+        have hsum_w :
+            Finset.univ.sum (fun i => (w i * c⁻¹) • x_i i) =
+              (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) := by
+          have :
+              (fun i => (w i * c⁻¹) • x_i i) =
+                (fun i => (c⁻¹) • (w i • x_i i)) := by
+            funext i
+            simp [smul_smul, mul_comm]
+          simp [this, Finset.smul_sum]
+        have hsum_x :
+            Finset.univ.sum (fun i => (δ * c⁻¹) • x_i i) =
+              (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) := by
+          simp [Finset.smul_sum]
+        simp [hsum_w, hsum_x]
+  have hdiff :
+      Finset.univ.sum (fun i => w' i • x_i i) -
+          Finset.univ.sum (fun i => w i • x_i i) =
+        (δ * c⁻¹) •
+          (Finset.univ.sum (fun i => x_i i) -
+            (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)) := by
+    have hcoeff : (c⁻¹ - 1) = -((Nat.succ m : Real) * (δ * c⁻¹)) := by
+      have : c - 1 = (Nat.succ m : Real) * δ := by
+        simp [c, add_comm, mul_comm]
+      have h1 : (c⁻¹ - 1) = (1 - c) / c := by
+        field_simp [hcpos.ne']
+      calc
+        (c⁻¹ - 1) = (1 - c) / c := h1
+        _ = -((c - 1) / c) := by ring
+        _ = -((Nat.succ m : Real) * δ / c) := by simp [this]
+        _ = -((Nat.succ m : Real) * (δ * c⁻¹)) := by
+          simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+    have hsub :
+        (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            -Finset.univ.sum (fun i => w i • x_i i) =
+          (c⁻¹ - 1) • Finset.univ.sum (fun i => w i • x_i i) := by
+      calc
+        (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            -Finset.univ.sum (fun i => w i • x_i i) =
+          (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            (-1 : Real) • Finset.univ.sum (fun i => w i • x_i i) := by
+          simp
+        _ = (c⁻¹ + -1) • Finset.univ.sum (fun i => w i • x_i i) := by
+          simpa [add_comm, add_left_comm, add_assoc] using
+            (add_smul (c⁻¹) (-1) (Finset.univ.sum (fun i => w i • x_i i))).symm
+        _ = (c⁻¹ - 1) • Finset.univ.sum (fun i => w i • x_i i) := by
+          simp [sub_eq_add_neg]
+    calc
+      Finset.univ.sum (fun i => w' i • x_i i) -
+          Finset.univ.sum (fun i => w i • x_i i) =
+          (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) -
+            Finset.univ.sum (fun i => w i • x_i i) := by
+        simp [hsum]
+      _ = (c⁻¹) • Finset.univ.sum (fun i => w i • x_i i) +
+            -Finset.univ.sum (fun i => w i • x_i i) +
+            (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) := by
+        abel
+      _ = (c⁻¹ - 1) • Finset.univ.sum (fun i => w i • x_i i) +
+            (δ * c⁻¹) • Finset.univ.sum (fun i => x_i i) := by
+        simp [hsub]
+      _ = (δ * c⁻¹) •
+            (Finset.univ.sum (fun i => x_i i) -
+              (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)) := by
+        simp [hcoeff, sub_eq_add_neg, add_comm, smul_add, smul_smul, mul_comm]
+  have hnorm :
+      ‖Finset.univ.sum (fun i => w' i • x_i i) -
+          Finset.univ.sum (fun i => w i • x_i i)‖ ≤
+        (δ * c⁻¹) *
+          (‖Finset.univ.sum (fun i => x_i i)‖ +
+            (Nat.succ m : Real) * ‖Finset.univ.sum (fun i => w i • x_i i)‖) := by
+    have hnonneg : 0 ≤ δ * c⁻¹ := by
+      have hcpos' : 0 < c := hcpos
+      exact mul_nonneg hδ (le_of_lt (inv_pos.mpr hcpos'))
+    calc
+      ‖Finset.univ.sum (fun i => w' i • x_i i) -
+          Finset.univ.sum (fun i => w i • x_i i)‖ =
+          ‖(δ * c⁻¹) •
+              (Finset.univ.sum (fun i => x_i i) -
+                (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i))‖ := by
+        simp [hdiff]
+      _ = (δ * c⁻¹) *
+            ‖Finset.univ.sum (fun i => x_i i) -
+              (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖ := by
+        have habs : ‖(δ * c⁻¹)‖ = δ * c⁻¹ := by
+          simpa [Real.norm_eq_abs] using (abs_of_nonneg hnonneg)
+        calc
+          ‖(δ * c⁻¹) •
+              (Finset.univ.sum (fun i => x_i i) -
+                (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i))‖ =
+              ‖(δ * c⁻¹)‖ *
+                ‖Finset.univ.sum (fun i => x_i i) -
+                  (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖ := by
+            simpa using
+              (norm_smul (δ * c⁻¹)
+                (Finset.univ.sum (fun i => x_i i) -
+                  (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)))
+          _ = (δ * c⁻¹) *
+                ‖Finset.univ.sum (fun i => x_i i) -
+                  (Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖ := by
+            simp [habs]
+      _ ≤ (δ * c⁻¹) *
+            (‖Finset.univ.sum (fun i => x_i i)‖ +
+              ‖(Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖) := by
+        gcongr
+        simpa using
+          (norm_sub_le (Finset.univ.sum (fun i => x_i i))
+            ((Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)))
+      _ = (δ * c⁻¹) *
+            (‖Finset.univ.sum (fun i => x_i i)‖ +
+              (Nat.succ m : Real) * ‖Finset.univ.sum (fun i => w i • x_i i)‖) := by
+        have hnorm_smul :
+            ‖(Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖ =
+              (Nat.succ m : Real) * ‖Finset.univ.sum (fun i => w i • x_i i)‖ := by
+          have hnonneg' : 0 ≤ (Nat.succ m : Real) := by
+            exact_mod_cast (Nat.zero_le _)
+          have hnorm' : ‖(Nat.succ m : Real)‖ = (Nat.succ m : Real) := by
+            simpa [Real.norm_eq_abs] using (abs_of_nonneg hnonneg')
+          calc
+            ‖(Nat.succ m : Real) • Finset.univ.sum (fun i => w i • x_i i)‖ =
+                ‖(Nat.succ m : Real)‖ * ‖Finset.univ.sum (fun i => w i • x_i i)‖ := by
+              simpa using
+                (norm_smul (Nat.succ m : Real) (Finset.univ.sum (fun i => w i • x_i i)))
+            _ = (Nat.succ m : Real) * ‖Finset.univ.sum (fun i => w i • x_i i)‖ := by
+              rw [hnorm']
+        rw [hnorm_smul]
+  have hswap' : (δ * c⁻¹) = δ / c := by
+    simp [div_eq_mul_inv]
+  simpa [hswap'] using hnorm
+
+/-- A point in the convex hull of a finite union of nonempty convex sets is a convex
+combination with one point from each set, including sets assigned weight zero. -/
+lemma exists_weights_points_of_mem_convexHull_iUnion {E : Type*} [AddCommGroup E]
+    [Module ℝ E] (m : Nat)
+    (C : Fin (Nat.succ m) → Set (E))
+    (hCne : ∀ i, (C i).Nonempty) (hCconv : ∀ i, Convex Real (C i)) :
+    ∀ x ∈ convexHull Real (⋃ i, C i),
+      ∃ (w : Fin (Nat.succ m) → Real) (x_i : Fin (Nat.succ m) → E),
+        (∀ i, 0 ≤ w i) ∧ (Finset.univ.sum (fun i => w i) = 1) ∧
+          (∀ i, x_i i ∈ C i) ∧ x = Finset.univ.sum (fun i => w i • x_i i) := by
+  classical
+  intro x hx
+  rcases (mem_convexHull_iff_exists_fintype (R := Real)
+      (s := ⋃ i, C i) (x := x)).1 hx with
+    ⟨ι, _hfin, w, y, hw0, hw1, hyUnion, hxsum⟩
+  obtain ⟨f, hyC⟩ := Set.exists_index_family_of_mem_iUnion (C := C) (x := y) hyUnion
+  choose x0 hx0 using hCne
+  let t : Fin (Nat.succ m) → Finset ι :=
+    fun j => (Finset.univ : Finset ι).filter (fun i => f i = j)
+  let wsum : Fin (Nat.succ m) → Real := fun j => Finset.sum (t j) (fun i => w i)
+  let x_i : Fin (Nat.succ m) → E :=
+    fun j =>
+      if wsum j = 0 then x0 j
+      else (1 / wsum j) • (Finset.sum (t j) (fun i => w i • y i))
+  have hw_nonneg : ∀ j, 0 ≤ wsum j := by
+    intro j
+    exact Finset.sum_nonneg (by intro i hi; exact hw0 i)
+  have hx_i_mem : ∀ j, x_i j ∈ C j := by
+    intro j
+    by_cases hzero : wsum j = 0
+    · simp [x_i, hzero, hx0]
+    · have hpos : 0 < wsum j := by
+        exact lt_of_le_of_ne (hw_nonneg j) (Ne.symm hzero)
+      have hweights_nonneg :
+          ∀ i ∈ t j, 0 ≤ (w i / wsum j) := by
+        intro i hi
+        exact div_nonneg (hw0 i) (le_of_lt hpos)
+      have hweights_sum :
+          Finset.sum (t j) (fun i => w i / wsum j) = 1 := by
+        have hsum :
+            Finset.sum (t j) (fun i => w i / wsum j) =
+              (1 / wsum j) * Finset.sum (t j) (fun i => w i) := by
+          calc
+            Finset.sum (t j) (fun i => w i / wsum j) =
+                Finset.sum (t j) (fun i => w i * (wsum j)⁻¹) := by
+              simp [div_eq_mul_inv]
+            _ = (Finset.sum (t j) (fun i => w i)) * (wsum j)⁻¹ := by
+              simpa using
+                (Finset.sum_mul (s := t j) (f := fun i => w i) (a := (wsum j)⁻¹)).symm
+            _ = (1 / wsum j) * Finset.sum (t j) (fun i => w i) := by
+              simp [div_eq_mul_inv, mul_comm]
+        have hsum' : Finset.sum (t j) (fun i => w i) = wsum j := by
+          simp [wsum]
+        calc
+          Finset.sum (t j) (fun i => w i / wsum j) =
+              (1 / wsum j) * Finset.sum (t j) (fun i => w i) := hsum
+          _ = (1 / wsum j) * wsum j := by simp [hsum']
+          _ = 1 := by
+            field_simp [hzero]
+      have hy_mem : ∀ i ∈ t j, y i ∈ C j := by
+        intro i hi
+        have hf : f i = j := (Finset.mem_filter.1 hi).2
+        simpa [hf] using hyC i
+      have hsum_mem :
+          (Finset.sum (t j) (fun i => (w i / wsum j) • y i)) ∈ C j :=
+        (hCconv j).sum_mem hweights_nonneg hweights_sum hy_mem
+      have hx_i_eq :
+          x_i j = Finset.sum (t j) (fun i => (w i / wsum j) • y i) := by
+        have :
+            (1 / wsum j) • (Finset.sum (t j) (fun i => w i • y i)) =
+              Finset.sum (t j) (fun i => (w i / wsum j) • y i) := by
+          simp [div_eq_mul_inv, Finset.smul_sum, smul_smul, mul_comm]
+        simpa [x_i, hzero] using this
+      simpa [hx_i_eq] using hsum_mem
+  have hsum_weights : Finset.univ.sum (fun j => wsum j) = 1 := by
+    have hsum' :
+        Finset.univ.sum (fun j => wsum j) =
+          Finset.univ.sum (fun i : ι => w i) := by
+      simpa [wsum, t] using
+        (Finset.sum_fiberwise (s := (Finset.univ : Finset ι))
+          (g := f) (f := fun i => w i))
+    simpa [hsum'] using hw1
+  have hterm :
+      ∀ j, wsum j • x_i j = Finset.sum (t j) (fun i => w i • y i) := by
+    intro j
+    by_cases hzero : wsum j = 0
+    · have hsum0 : Finset.sum (t j) (fun i => w i) = 0 := by
+        simpa [wsum] using hzero
+      have hzero_i : ∀ i ∈ t j, w i = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg (s := t j) (f := w)
+            (fun i hi => hw0 i)).1 hsum0
+      have hsum0' : Finset.sum (t j) (fun i => w i • y i) = 0 := by
+        refine Finset.sum_eq_zero ?_
+        intro i hi
+        simp [hzero_i i hi]
+      simp [x_i, hzero, hsum0']
+    · have hwsum : wsum j ≠ 0 := hzero
+      calc
+        wsum j • x_i j =
+            wsum j • ((1 / wsum j) • Finset.sum (t j) (fun i => w i • y i)) := by
+          simp [x_i, hzero]
+        _ = (wsum j * (1 / wsum j)) •
+              Finset.sum (t j) (fun i => w i • y i) := by
+          simp [smul_smul]
+        _ = (1 : Real) • Finset.sum (t j) (fun i => w i • y i) := by
+          field_simp [hwsum]
+        _ = Finset.sum (t j) (fun i => w i • y i) := by
+          simp
+  have hxsum' :
+      x = Finset.univ.sum (fun j => wsum j • x_i j) := by
+    have hsumfiber :
+        Finset.univ.sum (fun j => Finset.sum (t j) (fun i => w i • y i)) =
+          Finset.univ.sum (fun i : ι => w i • y i) := by
+      simpa [t] using
+        (Finset.sum_fiberwise (s := (Finset.univ : Finset ι))
+          (g := f) (f := fun i => w i • y i))
+    calc
+      x = Finset.univ.sum (fun i : ι => w i • y i) := by
+        simpa using hxsum.symm
+      _ = Finset.univ.sum (fun j => Finset.sum (t j) (fun i => w i • y i)) := by
+        symm
+        exact hsumfiber
+      _ = Finset.univ.sum (fun j => wsum j • x_i j) := by
+        refine Finset.sum_congr rfl ?_
+        intro j hj
+        symm
+        exact hterm j
+  refine ⟨wsum, x_i, hw_nonneg, hsum_weights, hx_i_mem, hxsum'⟩
+
+end ReasLib.Analysis.Convex

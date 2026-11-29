@@ -266,3 +266,70 @@ theorem directionallyDifferentiableWithinAt_univ_iff
   · intro h d
     rcases h d with ⟨f', hf'⟩
     exact ⟨f', hasDirectionalDerivWithinAt_univ_iff_hasOneSidedDirectionalDerivAt.mpr hf'⟩
+
+
+/-- The right directional difference quotient of a function on a subtype `s`, based at `x`
+in direction `v`. At times with `x + t • v ∈ s` it is the scaled difference of the two
+function values, and at all other times it is zero. -/
+def rightDirectionalQuotientWithin
+    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (s : Set X) (f : s → Y) (x : s) (v : X) : ℝ → Y := by
+  classical
+  exact fun t ↦
+    if ht : (x : X) + t • v ∈ s then
+      t⁻¹ • (f ⟨(x : X) + t • v, ht⟩ - f x)
+    else 0
+
+open scoped Topology
+
+/-- A function on a subtype `s` is right directionally differentiable at `x` in direction `v`
+if `x` is interior to `s` and the directional difference quotient has a limit as `t` tends
+to zero through positive times with `x + t • v ∈ s`. -/
+def RightDirectionallyDifferentiableWithinAt
+    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (s : Set X) (f : s → Y) (x : s) (v : X) : Prop :=
+  (x : X) ∈ interior s ∧
+    ∃ L : Y, Tendsto (rightDirectionalQuotientWithin s f x v)
+      (nhdsWithin (0 : ℝ) {t : ℝ | 0 < t ∧ (x : X) + t • v ∈ s}) (𝓝 L)
+
+/-- The right directional derivative of `f` at `x` in direction `v`, selected from the
+existence of the limit along positive times with `x + t • v ∈ s`. -/
+def rightDirectionalDerivWithin
+    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (s : Set X) (f : s → Y) (x : s) (v : X)
+    (h : RightDirectionallyDifferentiableWithinAt s f x v) : Y :=
+  Classical.choose h.2
+
+/-- The directional difference quotient tends to the selected right directional derivative
+along positive times for which the ray remains in the domain. -/
+theorem rightDirectionalDerivWithin_spec
+    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {s : Set X} {f : s → Y} {x : s} {v : X}
+    (h : RightDirectionallyDifferentiableWithinAt s f x v) :
+    Tendsto (rightDirectionalQuotientWithin s f x v)
+      (nhdsWithin (0 : ℝ) {t : ℝ | 0 < t ∧ (x : X) + t • v ∈ s})
+      (𝓝 (rightDirectionalDerivWithin s f x v h)) :=
+  Classical.choose_spec h.2
+
+/-- Any limit of the directional difference quotient along positive admissible times equals
+the selected right directional derivative at the interior base point. -/
+theorem rightDirectionalDerivWithin_eq_of_tendsto
+    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {s : Set X} {f : s → Y} {x : s} {v : X} {L : Y}
+    (h : RightDirectionallyDifferentiableWithinAt s f x v)
+    (hL : Tendsto (rightDirectionalQuotientWithin s f x v)
+      (nhdsWithin (0 : ℝ) {t : ℝ | 0 < t ∧ (x : X) + t • v ∈ s}) (𝓝 L)) :
+    rightDirectionalDerivWithin s f x v h = L := by
+  have hcont : Continuous (fun t : ℝ ↦ (x : X) + t • v) :=
+    continuous_const.add (continuous_id.smul continuous_const)
+  have hs : s ∈ 𝓝 ((x : X) + (0 : ℝ) • v) := by
+    simpa only [zero_smul, add_zero] using mem_interior_iff_mem_nhds.mp h.1
+  have htimes : {t : ℝ | (x : X) + t • v ∈ s} ∈ 𝓝 (0 : ℝ) :=
+    hcont.continuousAt.preimage_mem_nhds hs
+  have hfilter :
+      nhdsWithin (0 : ℝ) (Set.Ioi 0) =
+        nhdsWithin (0 : ℝ) {t : ℝ | 0 < t ∧ (x : X) + t • v ∈ s} :=
+    nhdsWithin_restrict' (Set.Ioi 0) htimes
+  have hspec := rightDirectionalDerivWithin_spec h
+  rw [← hfilter] at hspec hL
+  exact tendsto_nhds_unique hspec hL

@@ -43,6 +43,41 @@ theorem corner_point_def
     (coeffs : Fin k → ℝ) :
     corner_point xbar rays coeffs = xbar + ∑ j : Fin k, coeffs j • rays j := rfl
 
+/-- The corner-point map preserves affine combinations of coefficient vectors with two
+weights summing to one. -/
+lemma cornerPoint_convexCombo {k n : ℕ}
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (s q : Fin k → ℝ)
+    (c d : ℝ)
+    (hcd : c + d = 1) :
+    corner_point xbar rays (c • s + d • q) =
+      c • corner_point xbar rays s + d • corner_point xbar rays q := by
+  -- Expand the affine ray map; `c + d = 1` supplies the apex coefficient.
+  ext i
+  simp only [corner_point_def, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_apply,
+    add_mul, Finset.sum_add_distrib]
+  simp_rw [mul_assoc]
+  rw [← Finset.mul_sum, ← Finset.mul_sum]
+  have hxbar : xbar i = c * xbar i + d * xbar i := by
+    calc
+      xbar i = (c + d) * xbar i := by rw [hcd]; simp
+      _ = c * xbar i + d * xbar i := by ring
+  nth_rewrite 1 [hxbar]
+  ring
+
+/-- The affine corner-point map is continuous in its coefficient vector. -/
+lemma continuous_cornerPoint {k n : ℕ}
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ) :
+    Continuous (corner_point xbar rays) := by
+  -- Express the ray combination as a finite sum of continuous scalar multiples.
+  unfold corner_point
+  apply continuous_const.add
+  refine continuous_finsetSum Finset.univ ?_
+  intro j hj
+  exact (continuous_apply j).smul continuous_const
+
 /-- The corner polyhedron determined by apex `xbar` and rays `rays`, encoded in the
 nonnegative ray-coordinate space. -/
 @[expose] def corner_polyhedron
@@ -144,6 +179,73 @@ theorem intersection_cut_coeff_eq_inv_ray_intersection_parameter
     (j : Fin k) :
     intersection_cut_coeff C xbar rays j =
       ((ray_intersection_parameter C xbar rays j).toReal)⁻¹ := rfl
+
+/-- An inequality `γ ⬝ᵥ x ≥ δ` in corner ray coordinates is an intersection cut when `δ > 0`
+and its coefficients after normalization to right-hand side `1` are the intersection-cut
+coefficients of a closed convex `ℤ^p × ℝ^(n - p)`-free set containing the apex in its interior. -/
+@[expose] def IsIntersectionCutInequality
+    (hpn : p ≤ n)
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (γ : Fin k → ℝ)
+    (δ : ℝ) : Prop :=
+  0 < δ ∧
+    ∃ C : Set (Fin n → ℝ),
+      IsClosed C ∧
+        Convex ℝ C ∧
+          xbar ∈ interior C ∧
+            Disjoint (interior C) (mixedIntegerPrefixLattice hpn) ∧
+              γ = δ • intersection_cut_coeff C xbar rays
+
+/-- `IsIntersectionCutInequality hpn xbar rays γ δ` unfolds to a positive right-hand side and a
+closed convex lattice-free set whose intersection-cut coefficients, scaled by `δ`, give `γ`. -/
+theorem isIntersectionCutInequality_iff
+    (hpn : p ≤ n)
+    (xbar : Fin n → ℝ)
+    (rays : Fin k → Fin n → ℝ)
+    (γ : Fin k → ℝ)
+    (δ : ℝ) :
+    IsIntersectionCutInequality hpn xbar rays γ δ ↔
+      0 < δ ∧
+        ∃ C : Set (Fin n → ℝ),
+          IsClosed C ∧
+            Convex ℝ C ∧
+              xbar ∈ interior C ∧
+                Disjoint (interior C) (mixedIntegerPrefixLattice hpn) ∧
+                  γ = δ • intersection_cut_coeff C xbar rays :=
+  Iff.rfl
+
+namespace IsIntersectionCutInequality
+
+/-- An intersection cut has positive right-hand side. -/
+theorem rhs_pos
+    {hpn : p ≤ n}
+    {xbar : Fin n → ℝ}
+    {rays : Fin k → Fin n → ℝ}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsIntersectionCutInequality hpn xbar rays γ δ) :
+    0 < δ :=
+  h.1
+
+/-- An intersection cut comes from a closed convex `ℤ^p × ℝ^(n - p)`-free set containing the apex
+in its interior. Scaling its intersection-cut coefficients by `δ` recovers `γ`. -/
+theorem exists_closed_convexSet
+    {hpn : p ≤ n}
+    {xbar : Fin n → ℝ}
+    {rays : Fin k → Fin n → ℝ}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsIntersectionCutInequality hpn xbar rays γ δ) :
+    ∃ C : Set (Fin n → ℝ),
+      IsClosed C ∧
+        Convex ℝ C ∧
+          xbar ∈ interior C ∧
+            Disjoint (interior C) (mixedIntegerPrefixLattice hpn) ∧
+              γ = δ • intersection_cut_coeff C xbar rays :=
+  h.2
+
+end IsIntersectionCutInequality
 
 /-- The real supremum of the nonnegative admissible parameters along `rays j` from
 `xbar` in `C` equals the supremum of the strictly positive admissible parameters. -/

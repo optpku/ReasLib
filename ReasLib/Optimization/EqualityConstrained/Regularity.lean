@@ -9,7 +9,12 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 
 import ReasLib.Analysis.Calculus.FDeriv.Estimates
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Linarith
+
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -31,6 +36,112 @@ theorem constraintGradient_def
     (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
     (x : EuclideanSpace ℝ (Fin n)) :
     constraintGradient c x = ContinuousLinearMap.adjoint (fderiv ℝ c x) := rfl
+
+section
+
+open Filter
+
+variable {c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
+variable {xStar : EuclideanSpace ℝ (Fin n)}
+
+/-- Taking one derivative from class one leaves class zero. -/
+private lemma zero_add_one_le_one_enat : (0 : ℕ∞ω) + 1 ≤ 1 := by
+  norm_num
+
+/-- Taking adjoints preserves the differentiability class of the constraint derivative,
+giving a constraint-gradient operator of the same class. -/
+lemma contDiff_constraintGradient_of_fderiv {k : ℕ∞ω}
+    (h_cderiv : ContDiff ℝ k (fderiv ℝ c)) :
+    ContDiff ℝ k (constraintGradient c) := by
+  have h_adjoint : IsBoundedLinearMap ℝ
+      (ContinuousLinearMap.adjoint :
+        (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m)) →
+          EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin n)) := by
+    refine (⟨?_, ?_⟩ : IsLinearMap ℝ _).with_bound 1 ?_
+    · intro A B
+      exact map_add ContinuousLinearMap.adjoint A B
+    · intro r A
+      simp only [map_smul]
+    · intro A
+      simpa only [LinearIsometryEquiv.norm_map, one_mul] using
+        (le_refl (‖A‖ : ℝ))
+  simpa only [constraintGradient_def, Function.comp_def] using
+    h_adjoint.contDiff.comp h_cderiv
+
+/-- For a continuously differentiable constraint map, injectivity of the constraint gradient
+at the limit gives a uniform positive lower bound along a converging family. -/
+lemma constraintGradient_lowerBound_eventually
+    {alpha : Type*} {l : Filter alpha}
+    {x : alpha → EuclideanSpace ℝ (Fin n)}
+    (hc : ContDiff ℝ 1 c)
+    (h_injective : Function.Injective
+      (constraintGradient c xStar))
+    (h_x : Tendsto x l (nhds xStar)) :
+    ∃ kappa : ℝ, 0 < kappa ∧ ∀ᶠ a in l,
+      ∀ u : EuclideanSpace ℝ (Fin m),
+        kappa * ‖u‖ ≤ ‖constraintGradient c (x a) u‖ := by
+  -- Finite dimensionality turns injectivity into a quantitative lower bound
+  -- at the reference point.
+  obtain ⟨K, -, h_antilipschitz⟩ :=
+    (constraintGradient c xStar).toLinearMap.injective_iff_antilipschitz.mp
+      h_injective
+  obtain ⟨kappa, h_kappa, h_lower⟩ :=
+    antilipschitzWith_iff_exists_mul_le_norm.mp ⟨K, h_antilipschitz⟩
+  have h_cderiv : ContDiff ℝ 0 (fderiv ℝ c) :=
+    hc.fderiv_right zero_add_one_le_one_enat
+  have h_constraintGradient :
+      Continuous (constraintGradient c) :=
+    (contDiff_constraintGradient_of_fderiv h_cderiv).continuous
+  have h_operatorTendsto : Tendsto
+      (fun a ↦ constraintGradient c (x a)) l
+      (nhds (constraintGradient c xStar)) :=
+    h_constraintGradient.continuousAt.tendsto.comp h_x
+  have h_close : ∀ᶠ a in l,
+      ‖constraintGradient c (x a) -
+        constraintGradient c xStar‖ < kappa / 2 :=
+    h_operatorTendsto (eventually_norm_sub_lt _ (half_pos h_kappa))
+  refine ⟨kappa / 2, half_pos h_kappa, ?_⟩
+  filter_upwards [h_close] with a ha
+  intro u
+  -- Operator-norm continuity preserves half of the reference lower bound.
+  have h_difference :
+      ‖(constraintGradient c xStar -
+          constraintGradient c (x a)) u‖ ≤
+        (kappa / 2) * ‖u‖ := by
+    calc
+      ‖(constraintGradient c xStar -
+          constraintGradient c (x a)) u‖ ≤
+          ‖constraintGradient c xStar -
+            constraintGradient c (x a)‖ * ‖u‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (kappa / 2) * ‖u‖ := by
+        apply mul_le_mul_of_nonneg_right
+        · simpa only [norm_sub_rev] using ha.le
+        · exact norm_nonneg u
+  have h_triangle :
+      ‖constraintGradient c xStar u‖ ≤
+        ‖constraintGradient c (x a) u‖ +
+          ‖(constraintGradient c xStar -
+            constraintGradient c (x a)) u‖ := by
+    calc
+      ‖constraintGradient c xStar u‖ =
+          ‖constraintGradient c (x a) u +
+            (constraintGradient c xStar -
+              constraintGradient c (x a)) u‖ := by
+        congr 1
+        simp only [sub_apply]
+        abel
+      _ ≤ _ := norm_add_le _ _
+  calc
+    (kappa / 2) * ‖u‖ = kappa * ‖u‖ - (kappa / 2) * ‖u‖ := by ring
+    _ ≤ ‖constraintGradient c xStar u‖ -
+        ‖(constraintGradient c xStar -
+          constraintGradient c (x a)) u‖ :=
+      sub_le_sub (h_lower u) h_difference
+    _ ≤ ‖constraintGradient c (x a) u‖ :=
+      sub_le_iff_le_add.mpr h_triangle
+
+end
 
 /-- A nonempty open region and strictly positive uniform regularity bounds for a
 smooth equality-constrained problem. -/

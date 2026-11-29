@@ -74,9 +74,10 @@ private theorem endpointAngleIncrements_tendsto_zero (p h : ℝ → ℝ)
       hsecondErrorTendsto.add hsecondLeading
   exact ⟨hfirst, hsecond⟩
 
-/-- The initial endpoint-gradient direction tends to the zero angle along any path
-with the prescribed slow-graph jets. -/
-private theorem initialGradientAngle_tendsto_zero (p h : ℝ → ℝ)
+/-- The principal real angle from the first basis vector to the initial endpoint
+gradient direction tends to zero as the scale tends to zero for the prescribed
+fifth-order slow-graph jets. -/
+theorem slowCurveInitialGradientAngle_tendsto_zero (p h : ℝ → ℝ)
     (h_pJet :
       (fun ε : ℝ ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
         (fun ε ↦ ε ^ 5))
@@ -117,9 +118,11 @@ private theorem initialGradientAngle_tendsto_zero (p h : ℝ → ℝ)
   rw [hbasis]
   simpa using hformula.symm
 
-/-- A cubic perturbation of a vector with a uniform lower norm bound has a uniformly
-cubic oriented-angle error and remains nonzero. -/
-private theorem radialPerturbationAngleBounds
+/-- If the base vector has norm at least `2 * ρ` for positive `ρ` and the cubic
+perturbation bound is at most `ρ / 32`, the perturbed vector has norm at least
+`ρ` and the principal oriented-angle error is bounded by
+`(Real.pi * K / ρ) * ε ^ 3` and is strictly below `π / 16`. -/
+theorem radialPerturbationAngleBounds
     (g e : EuclideanSpace ℝ (Fin 2)) (ρ K ε : ℝ)
     (hρ : 0 < ρ) (hg : 2 * ρ ≤ ‖g‖)
     (he : ‖e‖ ≤ K * ε ^ 3) (hesmall : K * ε ^ 3 ≤ ρ / 32) :
@@ -306,7 +309,7 @@ private theorem slowCurvePolarGradientAngleErrorCubeBound (p h : ℝ → ℝ)
     ofSlowCurve_phaseValidity p h h_invariant h_pJet h_hJet ηGraph hηGraph
   obtain ⟨hfirstTendsto, hsecondTendsto⟩ :=
     endpointAngleIncrements_tendsto_zero p h h_pJet h_hJet
-  have hinitialTendsto := initialGradientAngle_tendsto_zero p h h_pJet h_hJet
+  have hinitialTendsto := slowCurveInitialGradientAngle_tendsto_zero p h h_pJet h_hJet
   have hpiSixteenthPos : 0 < Real.pi / 16 := by
     positivity
   have hangleBall : Metric.ball (0 : ℝ) (Real.pi / 16) ∈ 𝓝 0 :=

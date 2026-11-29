@@ -241,152 +241,6 @@ theorem loewner_bounds
       dsimp [Δ, s] at hupper_nonneg ⊢
       simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hupper_nonneg
 
-section GradientRemainder
-
-variable {M : NNReal} {f : X → ℝ}
-
-omit [CompleteSpace X] in
-/-- On a segment, the affine map `t ↦ x + t • d` has derivative `d`. -/
-private theorem line_hasDerivAt (x d : X) (t : ℝ) :
-    HasDerivAt (fun s : ℝ ↦ x + s • d) d t := by
-  -- Differentiate the scalar multiple and then translate by the base point.
-  simpa [one_smul] using ((hasDerivAt_id t).smul_const d).const_add x
-
-/-- A function in `C22[M]` has a continuous gradient field. -/
-private theorem gradient_continuous (hf : f ∈ C22[M]) : Continuous (∇ f) := by
-  have hgrad : ContDiff ℝ 1 (∇ f) := hf.contDiff.gradient_succ (n := 1)
-  exact hgrad.continuous
-
-/-- The derivative of the gradient of a function in `C22[M]` is its Hessian. -/
-private theorem gradient_hasFDerivAt (hf : f ∈ C22[M]) (x : X) :
-    HasFDerivAt (∇ f) (hessian f x) x := by
-  rw [hessian_def]
-  exact (hf.contDiff.contDiffAt (x := x)).differentiableAt_gradient_of_two.hasFDerivAt
-
-/-- Integrating the Hessian action along a segment recovers the
-gradient increment. -/
-private theorem segment_gradient_integral_eq
-    (hf : f ∈ C22[M]) (x d : X) :
-    ∇ f (x + d) - ∇ f x = ∫ t in 0..1, hessian f (x + t • d) d := by
-  have hderiv :
-      ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-        HasDerivAt (fun s : ℝ ↦ ∇ f (x + s • d)) (hessian f (x + t • d) d) t := by
-    intro t ht
-    -- Differentiate the gradient after restricting it to the affine segment.
-    exact (gradient_hasFDerivAt hf (x + t • d)).comp_hasDerivAt t (line_hasDerivAt x d t)
-  have hcont :
-      Continuous (fun t : ℝ ↦ hessian f (x + t • d) d) := by
-    have hcontH : Continuous (fun t : ℝ ↦ hessian f (x + t • d)) :=
-      (HasLipschitzContinuousHessian.lipschitz hf).continuous.comp
-        (continuous_const.add (continuous_id.smul continuous_const))
-    exact hcontH.clm_apply continuous_const
-  have hint :
-      IntervalIntegrable (fun t : ℝ ↦ hessian f (x + t • d) d) MeasureTheory.volume 0 1 :=
-    hcont.intervalIntegrable 0 1
-  -- Apply the fundamental theorem of calculus to the gradient restriction.
-  symm
-  have hgrad : Continuous (fun t : ℝ ↦ ∇ f (x + t • d)) :=
-    (gradient_continuous hf).comp (continuous_const.add (continuous_id.smul continuous_const))
-  simpa using intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-    (show (0 : ℝ) ≤ 1 by norm_num) hgrad.continuousOn hderiv hint
-
-/-- The Hessian Lipschitz estimate controls the segment action
-`(∇²f(x + t d) - ∇²f(x)) d`. -/
-private theorem segment_hessian_action_bound
-    (hf : f ∈ C22[M]) (x d : X) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    ‖(hessian f (x + t • d) - hessian f x) d‖ ≤ (M : ℝ) * t * ‖d‖ ^ (2 : ℕ) := by
-  have hnorm :
-      ‖hessian f (x + t • d) - hessian f x‖ ≤ (M : ℝ) * ‖t • d‖ := by
-    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-      HasLipschitzContinuousHessian.norm_sub_le hf (x + t • d) x
-  -- Convert the operator-norm bound into the action bound on the displacement vector.
-  calc
-    ‖(hessian f (x + t • d) - hessian f x) d‖
-      ≤ ‖hessian f (x + t • d) - hessian f x‖ * ‖d‖ := by
-          exact ContinuousLinearMap.le_opNorm _ _
-    _ ≤ ((M : ℝ) * ‖t • d‖) * ‖d‖ := by
-          gcongr
-    _ = ((M : ℝ) * (t * ‖d‖)) * ‖d‖ := by
-          rw [norm_smul, Real.norm_of_nonneg ht.1]
-    _ = (M : ℝ) * t * ‖d‖ ^ (2 : ℕ) := by
-          ring
-
-/-- The norm of the first-order Taylor remainder of the gradient of a function in `C22[M]`
-is bounded by `(M / 2) ‖y - x‖²`. -/
-theorem gradient_remainder_le
-    (hf : f ∈ C22[M]) (x y : X) :
-    ‖∇ f y - ∇ f x - hessian f x (y - x)‖ ≤
-      ((M : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) := by
-  let d : X := y - x
-  have hy : x + d = y := by
-    simp [d]
-  have hcontIntegrand :
-      Continuous (fun t : ℝ ↦ (hessian f (x + t • d) - hessian f x) d) := by
-    have hcontH : Continuous (fun t : ℝ ↦ hessian f (x + t • d) - hessian f x) :=
-      ((HasLipschitzContinuousHessian.lipschitz hf).continuous.comp
-        (continuous_const.add (continuous_id.smul continuous_const))).sub continuous_const
-    exact hcontH.clm_apply continuous_const
-  have hintIntegrand :
-      IntervalIntegrable (fun t : ℝ ↦ (hessian f (x + t • d) - hessian f x) d)
-        MeasureTheory.volume 0 1 :=
-    hcontIntegrand.intervalIntegrable 0 1
-  have hintBound :
-      IntervalIntegrable (fun t : ℝ ↦ (M : ℝ) * t * ‖d‖ ^ (2 : ℕ))
-        MeasureTheory.volume 0 1 :=
-    ((continuous_const.mul continuous_id).mul continuous_const).intervalIntegrable 0 1
-  have hmono :
-      (∫ t in 0..1, ‖(hessian f (x + t • d) - hessian f x) d‖)
-        ≤ ∫ t in 0..1, (M : ℝ) * t * ‖d‖ ^ (2 : ℕ) := by
-    -- Bound the integrand pointwise on the whole segment.
-    refine intervalIntegral.integral_mono_on (show (0 : ℝ) ≤ 1 by norm_num)
-      hintIntegrand.norm hintBound ?_
-    intro t ht
-    exact segment_hessian_action_bound (hf := hf) (x := x) (d := d) ht
-  have hrewrite :
-      ∇ f y - ∇ f x - hessian f x d =
-        ∫ t in 0..1, (hessian f (x + t • d) - hessian f x) d := by
-    -- Rewrite the remainder as an integral of Hessian differences.
-    rw [← hy, segment_gradient_integral_eq (hf := hf) (x := x) (d := d)]
-    have hconst : ∫ t in 0..1, hessian f x d = hessian f x d := by
-      simp
-    have hintSegment :
-        IntervalIntegrable (fun t : ℝ ↦ hessian f (x + t • d) d)
-          MeasureTheory.volume 0 1 :=
-      (((HasLipschitzContinuousHessian.lipschitz hf).continuous.comp
-        (continuous_const.add (continuous_id.smul continuous_const))).clm_apply
-          continuous_const).intervalIntegrable 0 1
-    have hconstInt :
-        IntervalIntegrable (fun _ : ℝ ↦ hessian f x d) MeasureTheory.volume 0 1 :=
-      continuous_const.intervalIntegrable 0 1
-    have hsub := intervalIntegral.integral_sub hintSegment hconstInt
-    simpa only [sub_apply, hconst] using hsub.symm
-  -- Integrate the pointwise Hessian bound and compute `∫₀¹ t = 1 / 2`.
-  calc
-    ‖∇ f y - ∇ f x - hessian f x d‖
-      = ‖∫ t in 0..1, (hessian f (x + t • d) - hessian f x) d‖ := by
-          rw [hrewrite]
-    _ ≤ ∫ t in 0..1, ‖(hessian f (x + t • d) - hessian f x) d‖ := by
-          exact intervalIntegral.norm_integral_le_integral_norm
-            (f := fun t : ℝ ↦ (hessian f (x + t • d) - hessian f x) d)
-            (a := (0 : ℝ)) (b := 1) (show (0 : ℝ) ≤ 1 by norm_num)
-    _ ≤ ∫ t in 0..1, (M : ℝ) * t * ‖d‖ ^ (2 : ℕ) := hmono
-    _ = ((M : ℝ) / 2) * ‖d‖ ^ (2 : ℕ) := by
-          calc
-            (∫ t in 0..1, (M : ℝ) * t * ‖d‖ ^ (2 : ℕ))
-              = ∫ t in 0..1, ((M : ℝ) * ‖d‖ ^ (2 : ℕ)) * t := by
-                  apply intervalIntegral.integral_congr
-                  intro t _
-                  ring
-            _ = ((M : ℝ) * ‖d‖ ^ (2 : ℕ)) * (1 / 2 : ℝ) := by
-                  rw [intervalIntegral.integral_const_mul, integral_id]
-                  norm_num
-            _ = ((M : ℝ) / 2) * ‖d‖ ^ (2 : ℕ) := by
-                  ring
-    _ = ((M : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) := by
-          simp [d]
-
-end GradientRemainder
-
 end HasLipschitzContinuousHessian
 
 /-- A real-valued function is twice continuously differentiable on the open convex set `𝓕`
@@ -451,6 +305,128 @@ theorem norm_sub_le
     ‖hessian f x - hessian f y‖ ≤ (L : ℝ) * ‖x - y‖ := by
   simpa only [dist_eq_norm] using hf.lipschitz.dist_le_mul x hx y hy
 
+variable {L : NNReal} {𝓕 : Set X} {f : X → ℝ}
+
+/-- The gradient of a function with Lipschitz Hessian on an open convex domain is continuous
+on that domain. -/
+theorem continuousOn_gradient (hf : HessianLipschitzOn L 𝓕 f) :
+    ContinuousOn (∇ f) 𝓕 := by
+  intro z hz
+  exact (hf.contDiffAt hz).differentiableAt_gradient_of_two.continuousAt.continuousWithinAt
+
+/-- At every point of the domain, the Fréchet derivative of the gradient is the Hessian. -/
+private theorem gradient_hasFDerivAt (hf : HessianLipschitzOn L 𝓕 f)
+    {z : X} (hz : z ∈ 𝓕) : HasFDerivAt (∇ f) (hessian f z) z := by
+  rw [hessian_def]
+  exact (hf.contDiffAt hz).differentiableAt_gradient_of_two.hasFDerivAt
+
+/-- Integrating the Hessian applied to the displacement along a feasible segment gives
+the gradient increment between its endpoints. -/
+private theorem segment_gradient_integral_eq (hf : HessianLipschitzOn L 𝓕 f)
+    (x y : X) (hx : x ∈ 𝓕) (hy : y ∈ 𝓕) :
+    ∇ f y - ∇ f x = ∫ t in 0..1, hessian f (AffineMap.lineMap x y t) (y - x) := by
+  have hmaps : Set.MapsTo (AffineMap.lineMap x y) (Set.Icc (0 : ℝ) 1) 𝓕 :=
+    fun _ ht ↦ hf.convex.lineMap_mem hx hy ht
+  have hline : Continuous (AffineMap.lineMap x y : ℝ → X) := AffineMap.lineMap_continuous
+  have hderiv : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+      HasDerivAt (fun s : ℝ ↦ ∇ f (AffineMap.lineMap x y s))
+        (hessian f (AffineMap.lineMap x y t) (y - x)) t := by
+    intro t ht
+    exact (gradient_hasFDerivAt hf (hmaps (Set.Ioo_subset_Icc_self ht))).comp_hasDerivAt t
+      AffineMap.hasDerivAt_lineMap
+  have hcont := (hf.continuousOn_hessian.comp hline.continuousOn hmaps).clm_apply
+    (continuousOn_const (c := y - x))
+  have hgrad := hf.continuousOn_gradient.comp hline.continuousOn hmaps
+  symm
+  simpa using intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+    (show (0 : ℝ) ≤ 1 by norm_num) hgrad hderiv
+    (hcont.intervalIntegrable_of_Icc (by norm_num))
+
+/-- The Hessian Lipschitz bound controls its change along a feasible segment, applied to the
+displacement `y - x`, by `L * t * ‖y - x‖²`. -/
+private theorem segment_hessian_action_bound (hf : HessianLipschitzOn L 𝓕 f)
+    (x y : X) (hx : x ∈ 𝓕) (hy : y ∈ 𝓕) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    ‖(hessian f (AffineMap.lineMap x y t) - hessian f x) (y - x)‖ ≤
+      (L : ℝ) * t * ‖y - x‖ ^ (2 : ℕ) := by
+  have hnorm : ‖hessian f (AffineMap.lineMap x y t) - hessian f x‖ ≤
+      (L : ℝ) * (t * ‖y - x‖) := by
+    simpa only [AffineMap.lineMap_apply_module', add_sub_cancel_right, norm_smul,
+      Real.norm_of_nonneg ht.1] using hf.norm_sub_le (hf.convex.lineMap_mem hx hy ht) hx
+  calc
+    ‖(hessian f (AffineMap.lineMap x y t) - hessian f x) (y - x)‖
+      ≤ ‖hessian f (AffineMap.lineMap x y t) - hessian f x‖ * ‖y - x‖ :=
+          ContinuousLinearMap.le_opNorm _ _
+    _ ≤ ((L : ℝ) * (t * ‖y - x‖)) * ‖y - x‖ :=
+          mul_le_mul_of_nonneg_right hnorm (norm_nonneg _)
+    _ = (L : ℝ) * t * ‖y - x‖ ^ (2 : ℕ) := by ring
+
+/-- For points `x, y` of a domain with `L`-Lipschitz Hessian, the norm of the first-order
+Taylor remainder of the gradient at `x` is bounded by `(L / 2) * ‖y - x‖²`. -/
+theorem gradient_deviation_le (hf : HessianLipschitzOn L 𝓕 f)
+    (x y : X) (hx : x ∈ 𝓕) (hy : y ∈ 𝓕) :
+    ‖∇ f y - ∇ f x - hessian f x (y - x)‖ ≤
+      ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) := by
+  let d : X := y - x
+  have h01 : (0 : ℝ) ≤ 1 := by norm_num
+  have hmaps : Set.MapsTo (AffineMap.lineMap x y) (Set.Icc (0 : ℝ) 1) 𝓕 :=
+    fun _ ht ↦ hf.convex.lineMap_mem hx hy ht
+  have hline : Continuous (AffineMap.lineMap x y : ℝ → X) := AffineMap.lineMap_continuous
+  have hcontH := hf.continuousOn_hessian.comp hline.continuousOn hmaps
+  have hintIntegrand :
+      IntervalIntegrable (fun t : ℝ ↦ (hessian f (AffineMap.lineMap x y t) - hessian f x) d)
+        MeasureTheory.volume 0 1 :=
+    ((hcontH.sub continuousOn_const).clm_apply continuousOn_const).intervalIntegrable_of_Icc h01
+  have hintBound : IntervalIntegrable (fun t : ℝ ↦ (L : ℝ) * t * ‖d‖ ^ (2 : ℕ))
+      MeasureTheory.volume 0 1 :=
+    ((continuous_const.mul continuous_id).mul continuous_const).intervalIntegrable 0 1
+  have hmono :
+      (∫ t in 0..1, ‖(hessian f (AffineMap.lineMap x y t) - hessian f x) d‖)
+        ≤ ∫ t in 0..1, (L : ℝ) * t * ‖d‖ ^ (2 : ℕ) :=
+    intervalIntegral.integral_mono_on h01 hintIntegrand.norm hintBound
+      (fun _ ht ↦ segment_hessian_action_bound hf x y hx hy ht)
+  have hrewrite : ∇ f y - ∇ f x - hessian f x d =
+      ∫ t in 0..1, (hessian f (AffineMap.lineMap x y t) - hessian f x) d := by
+    rw [segment_gradient_integral_eq hf x y hx hy]
+    have hconst : ∫ t in 0..1, hessian f x d = hessian f x d := by simp
+    have hintSegment : IntervalIntegrable (fun t : ℝ ↦ hessian f (AffineMap.lineMap x y t) d)
+        MeasureTheory.volume 0 1 :=
+      (hcontH.clm_apply continuousOn_const).intervalIntegrable_of_Icc h01
+    have hconstInt : IntervalIntegrable (fun _ : ℝ ↦ hessian f x d) MeasureTheory.volume 0 1 :=
+      continuous_const.intervalIntegrable 0 1
+    simpa only [sub_apply, hconst] using (intervalIntegral.integral_sub hintSegment hconstInt).symm
+  rw [hrewrite]
+  calc
+    ‖∫ t in 0..1, (hessian f (AffineMap.lineMap x y t) - hessian f x) d‖
+      ≤ ∫ t in 0..1, ‖(hessian f (AffineMap.lineMap x y t) - hessian f x) d‖ :=
+        intervalIntegral.norm_integral_le_integral_norm h01
+    _ ≤ ∫ t in 0..1, (L : ℝ) * t * ‖d‖ ^ (2 : ℕ) := hmono
+    _ = ((L : ℝ) / 2) * ‖d‖ ^ (2 : ℕ) := by
+      calc
+        (∫ t in 0..1, (L : ℝ) * t * ‖d‖ ^ (2 : ℕ))
+          = ∫ t in 0..1, ((L : ℝ) * ‖d‖ ^ (2 : ℕ)) * t := by
+            apply intervalIntegral.integral_congr
+            intro t _
+            ring
+        _ = ((L : ℝ) / 2) * ‖d‖ ^ (2 : ℕ) := by
+          rw [intervalIntegral.integral_const_mul, integral_id]
+          ring
+
 end HessianLipschitzOn
+
+namespace HasLipschitzContinuousHessian
+
+variable {M : NNReal} {f : X → ℝ}
+
+/-- The norm of the first-order Taylor remainder of the gradient of a function in `C22[M]`
+is bounded by `(M / 2) ‖y - x‖²`. -/
+theorem gradient_remainder_le
+    (hf : f ∈ C22[M]) (x y : X) :
+    ‖∇ f y - ∇ f x - hessian f x (y - x)‖ ≤
+      ((M : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) := by
+  exact HessianLipschitzOn.gradient_deviation_le
+    (HasLipschitzContinuousHessian.hessianLipschitzOn_univ (hf := hf))
+    x y (Set.mem_univ x) (Set.mem_univ y)
+
+end HasLipschitzContinuousHessian
 
 end Hilbert

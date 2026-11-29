@@ -84,6 +84,27 @@ theorem uniquelyDecodable (C : PrefixCode α E) (hε : ∀ e, C.encode e ≠ [])
             exact h₂ w (by simp [hw])
           simpa using congrArg (List.cons (C.encode e₁)) (ih _ h₁tail h₂tail htail)
 
+/-- Relabel a prefix code by applying the alphabet equivalence to each letter of each word. -/
+def mapAlphabet {β : Type*} (C : PrefixCode α E) (f : α ≃ β) : PrefixCode β E where
+  encode := fun e ↦ (C.encode e).map f
+  prefix_free := by
+    intro e₁ e₂ hne hprefix
+    obtain ⟨tail, htail⟩ := hprefix
+    apply C.prefix_free hne
+    refine ⟨tail.map f.symm, ?_⟩
+    simpa [List.map_append, List.map_map, Function.comp_def] using
+      congrArg (List.map f.symm) htail
+
+/-- Encoding after alphabet relabeling maps the equivalence over the original codeword. -/
+@[simp] theorem encode_mapAlphabet {β : Type*} (C : PrefixCode α E) (f : α ≃ β) (e : E) :
+    (C.mapAlphabet f).encode e = (C.encode e).map f := rfl
+
+/-- Relabeling the alphabet preserves the length of every codeword. -/
+@[simp] theorem length_encode_mapAlphabet {β : Type*}
+    (C : PrefixCode α E) (f : α ≃ β) (e : E) :
+    ((C.mapAlphabet f).encode e).length = (C.encode e).length := by
+  rw [encode_mapAlphabet, List.length_map]
+
 variable [Fintype E]
 
 /-- The expected code length is the `p`-weighted sum of the codeword
@@ -95,10 +116,15 @@ noncomputable def expectedLength (C : PrefixCode α E) (p : PMF E) : ℝ :=
 @[simp] theorem expectedLength_def (C : PrefixCode α E) (p : PMF E) :
     C.expectedLength p = ∑ e : E, (p e).toReal * (C.encode e).length := rfl
 
-/-- For a `b`-adic code, the logarithmic codeweight sum is the
-expected code length. -/
+/-- Relabeling the code alphabet preserves expected length for every source law. -/
+@[simp] theorem expectedLength_mapAlphabet {β : Type*}
+    (C : PrefixCode α E) (f : α ≃ β) (p : PMF E) :
+    (C.mapAlphabet f).expectedLength p = C.expectedLength p := by
+  simp only [expectedLength_def, length_encode_mapAlphabet]
+
+/-- Using weights `b^{-length}`, the base-`b` logarithmic codeweight sum equals expected length. -/
 private theorem expectedLength_eq_neg_sum_mul_logb_codeWeight (b : ℕ) (hb : 2 ≤ b)
-    (p : PMF E) (C : PrefixCode (Fin b) E) :
+    (p : PMF E) (C : PrefixCode α E) :
     C.expectedLength p =
       -∑ e : E, (p e).toReal *
         Real.logb (LogBase.ofNat b hb).val ((1 / b : ℝ) ^ (C.encode e).length) := by
@@ -124,6 +150,13 @@ private theorem expectedLength_eq_neg_sum_mul_logb_codeWeight (b : ℕ) (hb : 2 
     _ = -∑ e : E, (p e).toReal *
           Real.logb (LogBase.ofNat b hb).val ((1 / b : ℝ) ^ (C.encode e).length) := by
       rw [← Finset.sum_neg_distrib]
+
+/-- The finite binary cross-entropy sum against the code weights `2^{-length}` equals the
+expected length of a binary prefix code. -/
+theorem binary_logSum_eq_expectedLength (p : PMF E) (C : PrefixCode Bool E) :
+    (-∑ e : E, (p e).toReal * Real.logb 2 ((1 / 2 : ℝ) ^ (C.encode e).length) : ℝ) =
+      C.expectedLength p := by
+  simpa [LogBase.ofNat] using (expectedLength_eq_neg_sum_mul_logb_codeWeight 2 le_rfl p C).symm
 
 /-- For a finite source alphabet, the base-`b` entropy of `p` is at most the expected length
 of the radix-`b` prefix code `C` when `b ≥ 2` and its source-indexed Kraft sum is at most one. -/

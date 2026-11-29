@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.OrbitHistory
+public import ReasLib.Optimization.Algorithms.ADMM.ReducedOrbitBounds
 public import ReasLib.Optimization.Algorithms.ADMM.CoordinateConvergence
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Linarith
@@ -18,20 +18,6 @@ public section
 open Filter ADMM.FiniteMemory
 
 namespace ADMM.ConvergenceProof
-
-/-- If the generated pairs and the KKT origin lie in their respective
-subgradient graphs, the sum of the two generated normal-position dot
-products is nonnegative by monotonicity. -/
-theorem generated_pairing_nonneg {m : ℕ} {γ : ℝ}
-    (f : Block → (Fin m → ℝ) → EReal) (η w : ℕ → Fin m → ℝ)
-    (hzero : ∀ b, IsSubgradientAt (f b) 0 0)
-    (hgraph : ∀ b k, IsSubgradientAt (f b) (generatedNormal γ η w b k)
-      (generatedPosition η w b k)) (k : ℕ) :
-    0 ≤ dotProduct (generatedNormal γ η w .F k) (generatedPosition η w .F k) +
-      dotProduct (generatedNormal γ η w .J k) (generatedPosition η w .J k) := by
-  have hF := subgradient_monotone (hgraph .F k) (hzero .F)
-  have hJ := subgradient_monotone (hgraph .J k) (hzero .J)
-  simpa only [sub_zero] using add_nonneg hF hJ
 
 /-- For a positive step parameter and closed proper convex block objectives,
 a bounded normalized reduced ADMM orbit with square-summable multiplier
@@ -132,5 +118,25 @@ theorem reduced_converges_of_bounded_summable {m : ℕ} {γ : ℝ} (hγ : 0 < γ
   refine ⟨ηBar, wBar, ?_, ?_, hlimit⟩
   · simpa only [η', sub_add_cancel, zero_add] using hηzero.add_const ηBar
   · simpa only [w', sub_add_cancel, zero_add] using hwzero.add_const wBar
+
+/-- For a positive step parameter and closed proper convex block objectives,
+square-summable multiplier differences imply convergence of both normalized
+state sequences to a state satisfying each block's stationary subgradient
+condition. Each block's subgradient graph contains the origin and all its
+generated normal-position pairs. Compactness, closed graph limits, and the
+summable-error energy estimate give convergence without assuming convergence
+of the objective values. -/
+theorem reduced_converges_of_residual_summable {m : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    (f : Block → (Fin m → ℝ) → EReal) (η w : ℕ → Fin m → ℝ)
+    (hf : ∀ b, IsClosedProperConvex (f b))
+    (hzero : ∀ b, IsSubgradientAt (f b) 0 0)
+    (hgraph : ∀ b k, IsSubgradientAt (f b) (generatedNormal γ η w b k)
+      (generatedPosition η w b k))
+    (hres : Summable (fun k ↦ coordinateSquare (w (k + 1) - w k))) :
+    ∃ ηBar wBar, Filter.Tendsto η Filter.atTop (nhds ηBar) ∧
+      Filter.Tendsto w Filter.atTop (nhds wBar) ∧
+      (∀ b, IsSubgradientAt (f b) (stationaryNormal γ wBar b) ηBar) :=
+  reduced_converges_of_bounded_summable hγ f η w hf hzero hgraph
+    (reduced_state_bounded_of_residual_summable hγ f η w hzero hgraph hres) hres
 
 end ADMM.ConvergenceProof

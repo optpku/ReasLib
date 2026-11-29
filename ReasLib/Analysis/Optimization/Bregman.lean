@@ -11,6 +11,7 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.FunctionScaling
 public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.ExtendedIndicator
+import ReasLib.Analysis.Convex.Distance
 public import Mathlib.Analysis.Convex.Deriv
 public import ReasLib.Analysis.Calculus.LineMap
 public import ReasLib.Analysis.Convex.FirstOrder
@@ -149,7 +150,7 @@ instance scaled_backtracking_penalty_isBregmanPotentialOn
     exact hω.strongConvexOn
 
 /-- For a Bregman potential, adding the indicator of `C` has effective domain `C`. -/
-private theorem effectiveDomainAddIndicator_eq
+theorem IsBregmanPotentialOn.effectiveDomain_add_indicator
     {ω : E → EReal} {C : Set E} {σ : ℝ} (hω : IsBregmanPotentialOn ω C σ) :
     effective_domain (ω + δ_ C) = C := by
   ext x
@@ -165,13 +166,36 @@ private theorem effectiveDomainAddIndicator_eq
     have hxω : x ∈ effective_domain ω := hω.subset_effective_domain hxC
     simpa [Pi.add_apply, extendedIndicator_of_mem hxC] using hxω
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- On `C`, adding its indicator leaves the real value of a potential unchanged. -/
-private theorem toRealAddIndicator_eqOn
-    {ω : E → EReal} {C : Set E} :
-    Set.EqOn (fun x ↦ ((ω + δ_ C) x).toReal) (fun x ↦ (ω x).toReal) C := by
-  intro x hxC
-  simp [Pi.add_apply, extendedIndicator_of_mem hxC]
+/-- Adding the indicator of the feasible set to a Bregman potential gives a proper function
+whenever a feasible point `x` is available. -/
+theorem IsBregmanPotentialOn.add_indicator_proper_of_mem
+    {ω : E → EReal} {C : Set E} {σ : ℝ}
+    (hω : IsBregmanPotentialOn ω C σ) {x : E} (hx : x ∈ C) :
+    IsProperExtendedRealFunction (ω + δ_ C) :=
+  ⟨add_extendedIndicator_apply_ne_bot ω C hω.toIsProperExtendedRealFunction.ne_bot,
+    ⟨x, hω.effectiveDomain_add_indicator.symm ▸ hx⟩⟩
+
+/-- Restricting a Bregman potential `ω` to a closed feasible set `C` by adding its extended
+indicator gives a proper, lower semicontinuous, convex function when `xk` lies in `C` and in
+the subdifferential domain of `ω`. -/
+theorem IsBregmanPotentialOn.add_indicator_properClosedConvex
+    {ω : E → EReal} {C : Set E} {σ : ℝ} {xk : E}
+    (hC_closed : IsClosed C)
+    (hω : IsBregmanPotentialOn ω C σ)
+    (hxk : xk ∈ C ∩ subdifferential_domain ω) :
+    IsProperExtendedRealFunction (ω + δ_ C) ∧
+      LowerSemicontinuous (ω + δ_ C) ∧
+      is_convex_function (ω + δ_ C) := by
+  have hindicator_ne_bot (x : E) : (δ_ C) x ≠ ⊥ := by
+    by_cases hx : x ∈ C <;> simp [extendedIndicator, hx]
+  refine ⟨hω.add_indicator_proper_of_mem hxk.1, ?_, ?_⟩
+  · refine hω.closed.add' hC_closed.lowerSemicontinuous_extendedIndicator ?_
+    intro x
+    exact EReal.continuousAt_add
+      (Or.inr (hindicator_ne_bot x)) (Or.inl (hω.toIsProperExtendedRealFunction.ne_bot x))
+  · exact is_convex_function_pointwise_add hω.convex
+      (extendedIndicator_isConvexFunction_of_convex C hω.strongConvexOn.1)
+      hω.toIsProperExtendedRealFunction.ne_bot hindicator_ne_bot
 
 /-- A Bregman potential remains strongly convex after adding the indicator of its feasible set. -/
 theorem IsBregmanPotentialOn.strongConvexOn_add_indicator
@@ -180,19 +204,14 @@ theorem IsBregmanPotentialOn.strongConvexOn_add_indicator
       (fun x ↦ ((ω + δ_ C) x).toReal) := by
   rw [StrongConvexOn, UniformConvexOn]
   refine ⟨?_, ?_⟩
-  · rw [effectiveDomainAddIndicator_eq hω]
+  · rw [hω.effectiveDomain_add_indicator]
     exact hω.strongConvexOn.1
   · intro x hx y hy a b ha hb hab
-    have hxC : x ∈ C := by rwa [effectiveDomainAddIndicator_eq hω] at hx
-    have hyC : y ∈ C := by rwa [effectiveDomainAddIndicator_eq hω] at hy
+    have hxC : x ∈ C := by rwa [hω.effectiveDomain_add_indicator] at hx
+    have hyC : y ∈ C := by rwa [hω.effectiveDomain_add_indicator] at hy
     have hzC : a • x + b • y ∈ C := hω.strongConvexOn.1 hxC hyC ha hb hab
-    have hxValue : ((ω + δ_ C) x).toReal = (ω x).toReal := by
-      simpa using toRealAddIndicator_eqOn (ω := ω) (C := C) hxC
-    have hyValue : ((ω + δ_ C) y).toReal = (ω y).toReal := by
-      simpa using toRealAddIndicator_eqOn (ω := ω) (C := C) hyC
-    have hzValue : ((ω + δ_ C) (a • x + b • y)).toReal = (ω (a • x + b • y)).toReal := by
-      simpa using toRealAddIndicator_eqOn (ω := ω) (C := C) hzC
-    rw [hzValue, hxValue, hyValue]
+    rw [toReal_addIndicator_eq_of_mem hzC, toReal_addIndicator_eq_of_mem hxC,
+      toReal_addIndicator_eq_of_mem hyC]
     exact hω.strongConvexOn.2 hxC hyC ha hb hab
 
 end
@@ -288,3 +307,83 @@ theorem bregmanDistance_nonneg_and_eq_zero_iff
     bregmanDistance_eq_zero_iff_eq_of_strictConvexOn ω D hω hx hy hy_diff⟩
 
 end RealBregmanConvexity
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- The additive three-point Bregman identity with base point `x`, intermediate point `a`,
+and comparison point `u`. -/
+lemma mirrorDescentThreePointAddForm
+    (ω : E → EReal) (x a u : E) :
+    inner ℝ
+        ((∇ (fun z ↦ (ω z).toReal) x) - (∇ (fun z ↦ (ω z).toReal) a))
+        (u - a) +
+      B[ω] u x =
+    B[ω] u a + B[ω] a x := by
+  exact bregmanDistance_three_point_add ω u a x
+
+/-- Subtracting Bregman distances with common base point `x0` leaves a potential difference
+and the gradient pairing with the displacement `u - y`. -/
+lemma bregmanDifference_sub_sameBase
+    (ω : E → EReal) (u y x0 : E) :
+    B[ω] u x0 - B[ω] y x0 =
+      (ω u).toReal - (ω y).toReal -
+        inner ℝ (∇ (fun z ↦ (ω z).toReal) x0) (u - y) := by
+  -- Expand both Bregman terms at the common base `x0`; the shared base contribution cancels.
+  let grad := ∇ (fun z ↦ (ω z).toReal) x0
+  calc
+    B[ω] u x0 - B[ω] y x0 =
+        (ω u).toReal - (ω y).toReal -
+          (inner ℝ grad (u - x0) - inner ℝ grad (y - x0)) := by
+      rw [bregmanDistance_def, bregmanDistance_def]
+      dsimp [grad]
+      ring
+    _ =
+        (ω u).toReal - (ω y).toReal -
+          inner ℝ grad (u - y) := by
+      congr 1
+      calc
+        inner ℝ grad (u - x0) - inner ℝ grad (y - x0)
+            = (inner ℝ grad u - inner ℝ grad x0) - (inner ℝ grad y - inner ℝ grad x0) := by
+                rw [inner_sub_right, inner_sub_right]
+        _ = inner ℝ grad u - inner ℝ grad y := by ring
+        _ = inner ℝ grad (u - y) := by
+              rw [inner_sub_right]
+
+/-- The three-point Bregman difference equals the negative gradient-gap pairing with
+the displacement from the intermediate point `a` to the comparison point `u`. -/
+lemma mirrorDescent_targetDrop_eq_neg_threePointPairing
+    (ω : E → EReal) (x a u : E) :
+    B[ω] u x - B[ω] u a - B[ω] a x =
+      -inner ℝ
+        ((∇ (fun z ↦ (ω z).toReal) x) - (∇ (fun z ↦ (ω z).toReal) a))
+        (u - a) := by
+  -- Repackage the add-form three-point identity into the exact subtraction surface used below.
+  have hadd :
+      inner ℝ
+          ((∇ (fun z ↦ (ω z).toReal) x) - (∇ (fun z ↦ (ω z).toReal) a))
+          (u - a) +
+        B[ω] u x =
+      B[ω] u a + B[ω] a x :=
+    mirrorDescentThreePointAddForm ω x a u
+  linarith
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {ω : E → EReal} {C : Set E} {σ : ℝ}
+
+/-- At a feasible point of a Bregman potential, every subgradient of its lifted real part is
+a subgradient of the original extended-real potential. -/
+lemma mem_subdifferential_of_mem_subdifferential_toReal
+    (hω : IsBregmanPotentialOn ω C σ)
+    {y : E} (hyC : y ∈ C) {s : Module.Dual ℝ E}
+    (hs : s ∈ subdifferential (Function.toEReal (fun z ↦ (ω z).toReal)) y) :
+    s ∈ subdifferential ω y := by
+  exact mem_subdifferential_of_mem_subdifferential_toReal_of_isProper
+    hω.toIsProperExtendedRealFunction (hω.subset_effective_domain hyC) hs
+
+end

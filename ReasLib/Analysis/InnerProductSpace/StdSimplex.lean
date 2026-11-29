@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.PNat.Defs
+public import ReasLib.Analysis.Seminorm.QuadraticDistance
 
 public section
 
@@ -31,5 +33,44 @@ theorem stdSimplex_isClosed :
     IsClosed (WithLp.toLp 2 '' (stdSimplex ℝ ι) : Set (EuclideanSpace ℝ ι)) := by
   exact ((isCompact_stdSimplex ℝ ι).image
     (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : ι ↦ ℝ))).isClosed
+
+end EuclideanSpace
+
+/-- The canonical barycenter of the standard simplex with positive dimension `n`,
+transported to Euclidean space by the inverse coordinate equivalence. -/
+noncomputable abbrev EuclideanSpace.stdSimplexBarycenter (n : ℕ+) :
+    EuclideanSpace ℝ (Fin (n : ℕ)) :=
+  (EuclideanSpace.equiv (Fin (n : ℕ)) ℝ).symm
+    (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ)))
+
+namespace EuclideanSpace
+
+/-- The quadratic prox function on the standard simplex of positive dimension `n` is half
+the squared Euclidean distance to its uniform barycenter. The inverse coordinate equivalence
+views each simplex point in Euclidean space. -/
+noncomputable abbrev stdSimplexQuadraticProx (n : ℕ+) :
+    stdSimplex ℝ (Fin (n : ℕ)) → ℝ :=
+  fun x ↦ quadraticDistanceTo (stdSimplexBarycenter n)
+    ((EuclideanSpace.equiv (Fin (n : ℕ)) ℝ).symm x)
+
+/-- Each coordinate of the standard simplex barycenter transported to Euclidean space is `1 / n`. -/
+theorem stdSimplexBarycenter_apply (n : ℕ+) (i : Fin n) :
+    (stdSimplexBarycenter n).ofLp i = (1 : ℝ) / n := by
+  change (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ))).val i = (1 : ℝ) / n
+  simpa only [Fintype.card_fin, one_div] using
+    (stdSimplex.barycenter_apply (𝕜 := ℝ) i)
+
+/-- The quadratic prox function at a standard simplex point `x` is half the sum of the
+squares of the coordinate differences `x i - 1 / n`. -/
+theorem stdSimplexQuadraticProx_apply (n : ℕ+) (x : stdSimplex ℝ (Fin (n : ℕ))) :
+    stdSimplexQuadraticProx n x =
+      (1 / 2 : ℝ) * ∑ i : Fin n, (x i - (1 : ℝ) / n) ^ (2 : ℕ) := by
+  rw [stdSimplexQuadraticProx, quadraticDistanceTo_apply, EuclideanSpace.real_norm_sq_eq]
+  congr 1
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  change (x i - (stdSimplexBarycenter n).ofLp i) ^ (2 : ℕ) =
+    (x i - (1 : ℝ) / n) ^ (2 : ℕ)
+  rw [stdSimplexBarycenter_apply]
 
 end EuclideanSpace

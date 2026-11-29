@@ -6,6 +6,9 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Dual.Basis
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Seminorm
+public import ReasLib.Analysis.Seminorm.PiLp
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
 open Matrix
 open scoped BigOperators RealInnerProductSpace
@@ -17,6 +20,19 @@ public theorem euclideanSpace_norm_eq_sqrt_sum_sq (x : EuclideanSpace ℝ (Fin n
     ‖x‖ = √(∑ i, x i ^ (2 : ℕ)) := by
   simpa [Real.norm_eq_abs, sq_abs] using EuclideanSpace.norm_eq x
 
+/-- The real coordinate self-dot product is the square of the Euclidean norm. -/
+public theorem EuclideanSpace.dotProduct_self_eq_norm_toLp_sq
+    {n : ℕ}
+    (x : Fin n → ℝ) :
+    x ⬝ᵥ x = ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖ ^ 2 := by
+  -- Read the dot product as the real inner product and use its norm-square identity.
+  calc
+    x ⬝ᵥ x =
+        Inner.inner ℝ (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n)) (WithLp.toLp 2 x) := by
+          simp only [PiLp.inner_apply, Real.inner_apply, dotProduct]
+    _ = ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖ ^ 2 :=
+      real_inner_self_eq_norm_sq _
+
 /-- The standard inner product on `EuclideanSpace ℝ (Fin n)` is the textbook dot product. -/
 public theorem euclideanSpace_inner_eq_sum_mul (x y : EuclideanSpace ℝ (Fin n)) :
     ⟪x, y⟫ = ∑ i, x i * y i := by
@@ -26,7 +42,23 @@ public theorem euclideanSpace_inner_eq_sum_mul (x y : EuclideanSpace ℝ (Fin n)
 
 noncomputable section
 
+/-- The coordinate `ℓ∞` seminorm on a finite real Euclidean space is the pullback of the
+sup norm on real-valued functions along the Euclidean coordinate linear equivalence. -/
+def coordinateLinftySeminorm {ι : Type*} [Fintype ι] : Seminorm ℝ (EuclideanSpace ℝ ι) :=
+  (normSeminorm ℝ (ι → ℝ)).comp (EuclideanSpace.equiv ι ℝ).toLinearEquiv.toLinearMap
+
+/-- Evaluating the coordinate `ℓ∞` seminorm gives the sup norm of the underlying function. -/
+@[simp] lemma coordinateLinftySeminorm_apply {ι : Type*} [Fintype ι]
+    (x : EuclideanSpace ℝ ι) : coordinateLinftySeminorm x = ‖x.ofLp‖ :=
+  rfl
+
 namespace EuclideanSpace
+
+/-- The dimensions of a subspace of real Euclidean `n`-space and its orthogonal complement
+add up to `n`. -/
+theorem finrank_add_finrank_orthogonal (L : Submodule ℝ (EuclideanSpace ℝ (Fin n))) :
+    Module.finrank ℝ L + Module.finrank ℝ Lᗮ = n := by
+  simpa [finrank_euclideanSpace_fin] using L.finrank_add_finrank_orthogonal
 
 /-- The real Euclidean vector whose coordinates are all equal to `c`. -/
 def const {ι : Type*} (c : ℝ) : EuclideanSpace ℝ ι :=
@@ -49,11 +81,275 @@ abbrev l1Norm (x : EuclideanSpace ℝ ι) : ℝ :=
   · simp
   · norm_num
 
+/-- The canonical coordinate `ℓ₁` seminorm on `ℝⁿ`, obtained by pulling back
+`simplexL1Seminorm n` along the Euclidean coordinate equivalence. -/
+abbrev l1Seminorm (n : ℕ) : Seminorm ℝ (EuclideanSpace ℝ (Fin n)) :=
+  Seminorm.comp (simplexL1Seminorm n) (equiv (Fin n) ℝ).toLinearMap
+
+/-- Applying the coordinate `ℓ₁` seminorm to a Euclidean vector sums the absolute values of its
+coordinates. -/
+theorem l1Seminorm_apply (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) :
+    l1Seminorm n x = ∑ i, ‖x i‖ := by
+  change l1Norm x = _
+  simpa only [Real.norm_eq_abs] using l1Norm_eq_sum_abs x
+
+/-- The Euclidean norm of any real coordinate vector is at most its coordinate `ℓ₁`
+seminorm, the sum of its coordinate norms. -/
+theorem norm_le_l1Seminorm (v : EuclideanSpace ℝ (Fin n)) :
+    ‖v‖ ≤ l1Seminorm n v := by
+  rw [EuclideanSpace.norm_eq, l1Seminorm_apply]
+  refine Real.sqrt_le_iff.mpr ⟨Finset.sum_nonneg fun i _ ↦ norm_nonneg (v i), ?_⟩
+  exact Finset.sum_sq_le_sq_sum_of_nonneg (s := Finset.univ)
+    (f := fun i : Fin n ↦ ‖v i‖) (fun i _ ↦ norm_nonneg (v i))
+
+/-- The coordinate `ℓ₁` seminorm is a norm on `ℝⁿ`. -/
+instance l1Seminorm_isNorm (n : ℕ) : Seminorm.IsNorm (l1Seminorm n) :=
+  Seminorm.IsNorm.comp_of_injective (simplexL1Seminorm_isNorm n)
+    (equiv (Fin n) ℝ).toLinearMap (equiv (Fin n) ℝ).injective
+
+/-- The admissible exponents for finite-dimensional `ℓ_p` geometry, namely `1 ≤ p < ∞`. -/
+abbrev LpExponent := {q : ENNReal // 1 ≤ q ∧ q ≠ ⊤}
+
+namespace LpExponent
+
+/-- The underlying extended nonnegative real of an admissible exponent is at least one. -/
+instance instFactOneLE (p : LpExponent) : Fact (1 ≤ (p : ENNReal)) :=
+  ⟨p.2.1⟩
+
+/-- The real exponent attached to an admissible `ℓ_p` exponent. -/
+abbrev toReal (p : LpExponent) : ℝ :=
+  (p : ENNReal).toReal
+
+/-- The real value of an admissible exponent is strictly positive. -/
+theorem toReal_pos (p : LpExponent) : 0 < p.toReal :=
+  ENNReal.toReal_pos_iff.mpr
+    ⟨lt_of_lt_of_le zero_lt_one p.2.1, lt_of_le_of_ne le_top p.2.2⟩
+
+/-- The distinguished admissible exponent is the extended nonnegative real one. -/
+instance instOne : One LpExponent where
+  one := ⟨(1 : ENNReal), by constructor <;> simp⟩
+
+/-- The distinguished admissible exponent has real value one. -/
+@[simp] theorem one_toReal : (1 : LpExponent).toReal = 1 := by
+  change (1 : ENNReal).toReal = 1
+  exact ENNReal.toReal_one
+
+end LpExponent
+
+private abbrev coordinateLpEquiv (n : ℕ) (p : LpExponent) :
+    EuclideanSpace ℝ (Fin n) ≃ₗ[ℝ] WithLp (p : ENNReal) (Fin n → ℝ) :=
+  (EuclideanSpace.equiv (Fin n) ℝ).toLinearEquiv.trans
+    (WithLp.linearEquiv (p : ENNReal) ℝ (Fin n → ℝ)).symm
+
+/-- For `1 ≤ p < ∞`, the coordinate `ℓ_p` seminorm on `ℝⁿ` pulls back the norm on
+`WithLp (p : ENNReal) (Fin n → ℝ)` along the Euclidean coordinate map. It vanishes only at zero,
+its value on a vector is written `‖x‖_[p]`, and its closed balls are the coordinate `ℓ_p` balls. -/
+@[no_expose]
+def lpSeminorm (n : ℕ) (p : LpExponent) : Seminorm ℝ (EuclideanSpace ℝ (Fin n)) :=
+  Seminorm.comp
+    (normSeminorm ℝ (WithLp (p : ENNReal) (Fin n → ℝ)))
+    (coordinateLpEquiv n p).toLinearMap
+
+private theorem lpSeminorm_toLp (x : EuclideanSpace ℝ (Fin n)) (p : LpExponent) :
+    lpSeminorm n p x = ‖WithLp.toLp (p : ENNReal) (fun i ↦ x i)‖ := by
+  change ‖coordinateLpEquiv n p x‖ = _
+  rfl
+
+/-- The coordinate `ℓ_p` seminorm is a norm because it pulls back a norm along an injective
+coordinate map. -/
+instance lpSeminorm_isNorm (p : LpExponent) : Seminorm.IsNorm (lpSeminorm n p) :=
+  Seminorm.IsNorm.comp_of_injective Seminorm.instIsNormNormSeminorm
+    (coordinateLpEquiv n p).toLinearMap (coordinateLpEquiv n p).injective
+
+/-- The coordinate `ℓ_p` seminorm of a vector is the `1 / p` power of the sum of the `p` powers
+of the absolute values of its coordinates. -/
+theorem lpNorm_eq_sum (x : EuclideanSpace ℝ (Fin n)) (p : LpExponent) :
+    lpSeminorm n p x = (∑ i, |x i| ^ p.toReal) ^ (1 / p.toReal : ℝ) := by
+  rw [lpSeminorm_toLp x p]
+  simpa [Real.norm_eq_abs] using
+    PiLp.norm_eq_sum p.toReal_pos (WithLp.toLp (p : ENNReal) fun i ↦ x i)
+
+/-- For `1 ≤ p < ∞`, a point `x` belongs to the coordinate `ℓ_p` closed ball centered at `x₀`
+with radius `r` exactly when the `1 / p` power of the sum of the `p` powers of the absolute
+coordinate differences between `x` and `x₀` is at most `r`. -/
+theorem mem_lpClosedBall_iff_sum (n : ℕ) (p : LpExponent)
+    (x₀ x : EuclideanSpace ℝ (Fin n)) (r : ℝ) :
+    x ∈ (lpSeminorm n p).closedBall x₀ r ↔
+      (∑ i, |(x - x₀) i| ^ p.toReal) ^ (1 / p.toReal : ℝ) ≤ r := by
+  rw [(lpSeminorm n p).mem_closedBall, lpNorm_eq_sum (x - x₀) p]
+
+/-- At exponent one, the coordinate seminorm sums the absolute values of the vector's coordinates. -/
+theorem lpSeminorm_one_apply (x : EuclideanSpace ℝ (Fin n)) :
+    lpSeminorm n (1 : LpExponent) x = ∑ i, ‖x i‖ := by
+  rw [lpNorm_eq_sum x (1 : LpExponent), LpExponent.one_toReal]
+  norm_num
+
+/-- The coordinate seminorm at exponent one equals the bundled coordinate `ℓ₁` seminorm. -/
+theorem lpSeminorm_one_eq_l1Seminorm :
+    lpSeminorm n (1 : LpExponent) = l1Seminorm n := by
+  ext x
+  rw [l1Seminorm_apply]
+  exact lpSeminorm_one_apply x
+
 /-- The coordinate ℓ∞ norm of a real Euclidean vector with finitely many coordinates. -/
 def lInfNorm (x : EuclideanSpace ℝ ι) : ℝ :=
-  ‖WithLp.toLp (⊤ : ENNReal) x.ofLp‖
+  coordinateLinftySeminorm x
+
+/-- The closed `ℓ∞` ball of radius `r` centered at the origin in `ℝⁿ`. -/
+abbrev linftyClosedBall {n : ℕ} (r : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=
+  coordinateLinftySeminorm.closedBall 0 r
 
 end EuclideanSpace
+
+namespace EuclideanSpaceLp
+
+scoped notation:max "‖" x "‖_[" p "]" => EuclideanSpace.lpSeminorm _ p x
+
+end EuclideanSpaceLp
+
+/-- The coordinate `ℓ∞` norm evaluates the coordinate seminorm at the given vector. -/
+@[simp] theorem linftyNorm_eq_linftySeminorm {ι : Type*} [Fintype ι]
+    (x : EuclideanSpace ℝ ι) : EuclideanSpace.lInfNorm x = coordinateLinftySeminorm x :=
+  rfl
+
+/-- A vector belongs to the origin-centered closed `ℓ∞` ball exactly when its
+coordinate `ℓ∞` norm is at most the radius. -/
+@[simp] theorem mem_linftyClosedBall_iff {n : ℕ} {r : ℝ} {x : EuclideanSpace ℝ (Fin n)} :
+    x ∈ EuclideanSpace.linftyClosedBall r ↔ EuclideanSpace.lInfNorm x ≤ r :=
+  coordinateLinftySeminorm.mem_closedBall_zero
+
+/-- The coordinate `ℓ∞` norm equals the ordinary sup norm of the function obtained
+by applying the Euclidean coordinate equivalence. -/
+@[simp] theorem linftyNorm_eq_coordNorm {ι : Type*} [Fintype ι]
+    (x : EuclideanSpace ℝ ι) : EuclideanSpace.lInfNorm x = ‖EuclideanSpace.equiv ι ℝ x‖ :=
+  rfl
+
+/-- The coordinate `ℓ∞` norm equals the norm of the same coordinates in `WithLp ⊤`. -/
+@[simp] theorem linftyNorm_eq_toLp {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) :
+    EuclideanSpace.lInfNorm x = ‖WithLp.toLp ⊤ (fun i ↦ x i)‖ := by
+  rw [linftyNorm_eq_coordNorm]
+  exact (PiLp.norm_toLp (EuclideanSpace.equiv ι ℝ x)).symm
+
+/-- The coordinate `ℓ∞` norm is the finite supremum of the nonnegative coordinate norms. -/
+theorem linftyNorm_eq_sup {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) :
+    EuclideanSpace.lInfNorm x = ↑(Finset.univ.sup fun i ↦ ‖x i‖₊) := by
+  rw [linftyNorm_eq_coordNorm]
+  exact Pi.norm_def (EuclideanSpace.equiv ι ℝ x)
+
+/-- The canonical Euclidean realization of a subset of `ℝ^ι`. -/
+abbrev Set.toEuclidean {ι : Type*} [Fintype ι] (S : Set (ι → ℝ)) :
+    Set (EuclideanSpace ℝ ι) :=
+  (EuclideanSpace.equiv ι ℝ).symm '' S
+
+/-- The Euclidean realization of a real coordinate set is its image under `WithLp.toLp 2`. -/
+theorem Set.toEuclidean_eq_toLp_image {ι : Type*} [Fintype ι] (S : Set (ι → ℝ)) :
+    S.toEuclidean = WithLp.toLp 2 '' S :=
+  rfl
+
+/-- The canonical Euclidean realization of a subspace of `ℝ^ι`. -/
+abbrev Submodule.toEuclidean {ι : Type*} [Fintype ι] (L : Submodule ℝ (ι → ℝ)) :
+    Submodule ℝ (EuclideanSpace ℝ ι) :=
+  L.map (EuclideanSpace.equiv ι ℝ).symm.toLinearMap
+
+/-- The canonical Euclidean realization of `Fin n → ℝ` has inner product given by dot product. -/
+lemma EuclideanSpace.inner_toEuclidean_eq_dotProduct
+    {n : ℕ}
+    (x y : Fin n → ℝ) :
+    inner ℝ ((EuclideanSpace.equiv (Fin n) ℝ).symm x)
+        ((EuclideanSpace.equiv (Fin n) ℝ).symm y) =
+      x ⬝ᵥ y := by
+  simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+
+/-- In the canonical Euclidean realization of `ℝ^n`, orthogonality to a subspace is equivalent to
+vanishing dot product on each vector of that subspace. -/
+lemma Submodule.mem_toEuclidean_orthogonal_iff_dotProduct_eq_zero
+    {n : ℕ}
+    (L : Submodule ℝ (Fin n → ℝ))
+    (y : Fin n → ℝ) :
+    (EuclideanSpace.equiv (Fin n) ℝ).symm y ∈ L.toEuclideanᗮ ↔
+      ∀ z ∈ L, y ⬝ᵥ z = 0 := by
+  let e : (Fin n → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).symm.toLinearEquiv
+  constructor
+  · intro hy z hz
+    have hz' : e z ∈ L.toEuclidean := Submodule.mem_map_of_mem hz
+    have hyz : inner ℝ (e y) (e z) = 0 := (L.toEuclidean.mem_orthogonal' (e y)).1 hy _ hz'
+    rw [show inner ℝ (e y) (e z) = y ⬝ᵥ z by
+      simpa [e] using EuclideanSpace.inner_toEuclidean_eq_dotProduct y z] at hyz
+    exact hyz
+  · intro hy
+    rw [Submodule.mem_orthogonal']
+    intro z hz
+    rcases hz with ⟨w, hw, rfl⟩
+    change inner ℝ (e y) (e w) = 0
+    rw [show inner ℝ (e y) (e w) = y ⬝ᵥ w by
+      simpa [e] using EuclideanSpace.inner_toEuclidean_eq_dotProduct y w]
+    exact hy w hw
+
+/-- The direction of the affine span commutes with the canonical Euclidean realization of `ℝ^n`. -/
+lemma Set.direction_affineSpan_toEuclidean
+    {n : ℕ}
+    (S : Set (Fin n → ℝ)) :
+    (affineSpan ℝ S.toEuclidean).direction = (affineSpan ℝ S).direction.toEuclidean := by
+  let e : (Fin n → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).symm.toLinearEquiv
+  let f : (Fin n → ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin n) := e.toAffineEquiv.toAffineMap
+  have hspan :
+      affineSpan ℝ S.toEuclidean = (affineSpan ℝ S).map f := by
+    change affineSpan ℝ (((EuclideanSpace.equiv (Fin n) ℝ).symm) '' S) = _
+    simpa [e, f] using (AffineSubspace.map_span f S).symm
+  have hdir :
+      ((affineSpan ℝ S).map f).direction = (affineSpan ℝ S).direction.map f.linear :=
+    AffineSubspace.map_direction f (affineSpan ℝ S)
+  rw [hspan]
+  exact hdir.trans rfl
+
+/-- The affine-span direction of a subset of `ℝ^n` and of its Euclidean realization have the
+same dimension. -/
+lemma Set.finrank_direction_affineSpan_toEuclidean
+    {n : ℕ}
+    (S : Set (Fin n → ℝ)) :
+    Module.finrank ℝ (affineSpan ℝ S).direction =
+      Module.finrank ℝ (affineSpan ℝ S.toEuclidean).direction := by
+  let e : (Fin n → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).symm.toLinearEquiv
+  rw [Set.direction_affineSpan_toEuclidean]
+  simpa [Submodule.toEuclidean, e] using
+    (LinearEquiv.finrank_map_eq e (affineSpan ℝ S).direction).symm
+
+/-- A linear functional is constant on a nonempty set exactly when its
+Euclidean realization is orthogonal to the direction of the affine span. -/
+lemma Set.mem_orthogonal_direction_toEuclidean_iff_constant_dotProduct
+    {n : ℕ}
+    {S : Set (Fin n → ℝ)}
+    (hS : Set.Nonempty S)
+    (y : Fin n → ℝ) :
+    (EuclideanSpace.equiv (Fin n) ℝ).symm y ∈ (affineSpan ℝ S).direction.toEuclideanᗮ ↔
+      ∃ δ : ℝ, ∀ x ∈ S, y ⬝ᵥ x = δ := by
+  rcases hS with ⟨x₀, hx₀⟩
+  rw [direction_affineSpan,
+    vectorSpan_eq_span_vsub_set_right ℝ hx₀,
+    Submodule.mem_toEuclidean_orthogonal_iff_dotProduct_eq_zero]
+  constructor
+  · intro hy
+    refine ⟨y ⬝ᵥ x₀, ?_⟩
+    intro x hx
+    -- Every displacement from the base point lies in the spanned direction space.
+    have hzero : y ⬝ᵥ (x - x₀) = 0 := hy (x - x₀) (Submodule.subset_span ⟨x, hx, rfl⟩)
+    exact sub_eq_zero.mp <| by simpa [dotProduct_sub] using hzero
+  · rintro ⟨δ, hδ⟩
+    -- The constant-value hypothesis kills every generator of the direction space.
+    let φ : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductEquiv ℝ (Fin n)) y
+    have hspan : Submodule.span ℝ ((fun x : Fin n → ℝ ↦ x - x₀) '' S) ≤ LinearMap.ker φ := by
+      rw [Submodule.span_le]
+      intro z hz
+      rcases hz with ⟨x, hx, rfl⟩
+      change φ (x - x₀) = 0
+      simp [φ, dotProduct_sub, hδ x hx, hδ x₀ hx₀]
+    intro z hz
+    exact by
+      have hz' : z ∈ LinearMap.ker φ := hspan hz
+      simpa [φ] using hz'
 
 /-- The coordinate `ℓ¹` norm is convex on the whole finite-dimensional real Euclidean space. -/
 lemma convexOn_univ_euclidean_l1_norm {ι : Type*} [Fintype ι] :
@@ -93,6 +389,39 @@ lemma norm_le_sum_coords_of_nonneg
   constructor
   · exact hsum_nonneg
   · simpa [Real.norm_eq_abs, abs_of_nonneg, hnonneg] using hsum_sq_le
+
+/-- A function into a finite real Euclidean space converges to `l` along a filter exactly
+when each coordinate converges to the corresponding coordinate of `l`. -/
+theorem EuclideanSpace.tendsto_iff_coordinates {α ι : Type*} [Fintype ι]
+    {F : Filter α} {x : α → EuclideanSpace ℝ ι} {l : EuclideanSpace ℝ ι} :
+    Filter.Tendsto x F (nhds l) ↔
+      ∀ k : ι, Filter.Tendsto (fun i ↦ x i k) F (nhds (l k)) := by
+  let e := PiLp.homeomorph (p := (2 : ENNReal)) (β := fun _ : ι ↦ ℝ)
+  constructor
+  · intro hx
+    have hfun : Filter.Tendsto (fun i ↦ e (x i)) F (nhds (e l)) :=
+      e.continuous.continuousAt.tendsto.comp hx
+    intro k
+    exact (tendsto_pi_nhds.mp hfun) k
+  · intro hcoord
+    have hfun : Filter.Tendsto (fun i ↦ e (x i)) F (nhds (e l)) :=
+      tendsto_pi_nhds.mpr hcoord
+    simpa only [Function.comp_def, Homeomorph.symm_apply_apply] using
+      e.symm.continuous.continuousAt.tendsto.comp hfun
+
+/-- A continuous linear map out of a finite real Euclidean space sends a vector to the sum
+of its coordinates times the images of the corresponding standard basis vectors. -/
+theorem ContinuousLinearMap.apply_eq_sum_euclideanBasis {ι K : Type*}
+    [Fintype ι] [DecidableEq ι] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (A : EuclideanSpace ℝ ι →L[ℝ] K) (v : EuclideanSpace ℝ ι) :
+    A v = ∑ j : ι, v j • A (EuclideanSpace.single j 1) := by
+  have hv : (∑ j : ι, v j • EuclideanSpace.single j 1) = v := by
+    simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply] using
+      (EuclideanSpace.basisFun ι ℝ).sum_repr v
+  calc
+    A v = A (∑ j : ι, v j • EuclideanSpace.single j 1) := congrArg A hv.symm
+    _ = ∑ j : ι, v j • A (EuclideanSpace.single j 1) := by
+      simp only [map_sum, ContinuousLinearMap.map_smul]
 
 /-- A function into finite-dimensional real Euclidean space has a limit along
 a filter exactly when each coordinate function has a real limit along that filter. -/

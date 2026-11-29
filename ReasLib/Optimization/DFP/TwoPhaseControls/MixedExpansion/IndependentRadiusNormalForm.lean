@@ -211,7 +211,7 @@ theorem independentFirstStep_spec (z : DFP.AbstractSecantStep (Fin 2))
       <;> ring
 
 /-- The three normalized residual entries produced by the second independent-radius step. -/
-def independentSecondResiduals (b r L H Q U : ℝ) : ℝ × ℝ × ℝ :=
+@[expose] def independentSecondResiduals (b r L H Q U : ℝ) : ℝ × ℝ × ℝ :=
   let w₁ := r * L * Q - 2 * b * H * U
   let w₂ := H * U - 2 * b * r * L * Q
   let β := r * L * Q * w₁ + H * U * w₂
@@ -222,12 +222,12 @@ def independentSecondResiduals (b r L H Q U : ℝ) : ℝ × ℝ × ℝ :=
   (a, c, d)
 
 /-- The second independent-radius DFP metric after removing its common radius factors. -/
-def independentSecondMetric (b r L H Q U : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def independentSecondMetric (b r L H Q U : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   let t := independentSecondResiduals b r L H Q U
   !![r ^ 2 * t.1, r * t.2.1; r * t.2.1, t.2.2]
 
 /-- The two normalized gradient residuals produced by the second independent-radius step. -/
-def independentSecondGradientResiduals (b r L H Q U : ℝ) : ℝ × ℝ :=
+@[expose] def independentSecondGradientResiduals (b r L H Q U : ℝ) : ℝ × ℝ :=
   let w₁ := r * L * Q - 2 * b * H * U
   let w₂ := H * U - 2 * b * r * L * Q
   let β := r * L * Q * w₁ + H * U * w₂
@@ -237,7 +237,7 @@ def independentSecondGradientResiduals (b r L H Q U : ℝ) : ℝ × ℝ :=
   (q, u)
 
 /-- The second independent-radius DFP gradient after removing its common radius factor. -/
-def independentSecondGradient (b r L H Q U : ℝ) : Fin 2 → ℝ :=
+@[expose] def independentSecondGradient (b r L H Q U : ℝ) : Fin 2 → ℝ :=
   let t := independentSecondGradientResiduals b r L H Q U
   ![t.1, r * t.2]
 
@@ -343,13 +343,13 @@ def independentFirstGradientFactors (b r p h : ℝ) : ℝ × ℝ :=
     (t.2.1 * q + (t.2.2 - low) * u) / denom)
 
 /-- The normalized spectral factors of the second independent-radius step. -/
-def independentSecondSpectralFactors (b r L H Q U : ℝ) : ℝ × ℝ :=
+@[expose] def independentSecondSpectralFactors (b r L H Q U : ℝ) : ℝ × ℝ :=
   let t := independentSecondResiduals b r L H Q U
   let high := RealSymmetric2.high (r ^ 2 * t.1) (r * t.2.1) t.2.2
   ((t.1 * t.2.2 - t.2.1 ^ 2) / high, high)
 
 /-- The normalized oriented-gradient factors of the second independent-radius step. -/
-def independentSecondGradientFactors (b r L H Q U : ℝ) : ℝ × ℝ :=
+@[expose] def independentSecondGradientFactors (b r L H Q U : ℝ) : ℝ × ℝ :=
   let t := independentSecondResiduals b r L H Q U
   let q := (independentSecondGradientResiduals b r L H Q U).1
   let u := (independentSecondGradientResiduals b r L H Q U).2

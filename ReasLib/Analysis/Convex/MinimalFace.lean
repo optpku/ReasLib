@@ -48,6 +48,22 @@ theorem isMinimalFaceOf_iff {P F : Set E} :
         (F.Nonempty ∧ IsExtreme 𝕜 P F) ∧
           ∀ ⦃G : Set E⦄, (G.Nonempty ∧ IsExtreme 𝕜 P G) → G ⊆ F → F ⊆ G)
 
+/-- A singleton is a minimal face of `P` exactly when its point is an extreme point of `P`. -/
+theorem isMinimalFaceOf_singleton_iff_mem_extremePoints {P : Set E} {x : E} :
+    IsMinimalFaceOf 𝕜 P {x} ↔ x ∈ P.extremePoints 𝕜 := by
+  constructor
+  · intro h
+    exact isExtreme_singleton.mp h.isExtreme
+  · intro hx
+    rw [isMinimalFaceOf_iff]
+    refine ⟨⟨x, rfl⟩, isExtreme_singleton.mpr hx, ?_⟩
+    -- Every nonempty subset of a singleton contains its point.
+    intro G hG _ hsub y hy
+    obtain ⟨z, hz⟩ := hG
+    have hz_eq := Set.mem_singleton_iff.mp (hsub hz)
+    have hy_eq := Set.mem_singleton_iff.mp hy
+    exact (hz_eq.trans hy_eq.symm) ▸ hz
+
 /-- A minimal face of `P` is in particular a subset of `P`. -/
 theorem IsMinimalFaceOf.subset {P F : Set E} (h : IsMinimalFaceOf 𝕜 P F) : F ⊆ P :=
   h.isExtreme.subset

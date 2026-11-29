@@ -154,4 +154,28 @@ theorem pathwiseMultidimensionalItoIntegral_eq_sum_of_coordinateIntegrals
   simpa using
     (congrArg (fun I : NNReal → ℝ ↦ I T) ((hIto k).eq_pathwiseItoIntegralAlong)).symm
 
+/-- Expanding `dyadicMultidimensionalItoApproximationUpTo` gives the dyadic left-point gradient
+sum on `[0,T]`. -/
+theorem dyadicMultidimensionalItoApproximationUpTo_def
+    (F : (EuclideanSpace ℝ (Fin d)) → ℝ) (X : VectorPathSpace d) (T : NNReal) (n : ℕ) :
+    dyadicMultidimensionalItoApproximationUpTo F X T n =
+      Finset.sum (Finset.range (partitionBoundIndex dyadicPartitionSequence n T)) fun k ↦
+        ∑ i : Fin d,
+          ReasLib.coordinatePartialDeriv F i (X (dyadicPartitionSequence n k)) *
+            (X (partitionNextPointUpTo dyadicPartitionSequence n k T) i -
+              X (dyadicPartitionSequence n k) i) := rfl
+
+/-- Any concrete limit of the dyadic multidimensional Itô sums
+identifies the canonical pathwise multidimensional Itô integral at the fixed horizon `T`. -/
+theorem pathwiseMultidimensionalItoIntegral_eq_of_tendsto
+    (F : (EuclideanSpace ℝ (Fin d)) → ℝ) (X : VectorPathSpace d) (T : NNReal) {L : ℝ}
+    (hlim :
+      Tendsto
+        (fun n ↦ dyadicMultidimensionalItoApproximationUpTo F X T n)
+        atTop
+        (nhds L)) :
+    pathwiseMultidimensionalItoIntegral F X T = L := by
+  -- Unfold the canonical integral and rewrite the `limUnder` through the genuine limit `hlim`.
+  rw [pathwiseMultidimensionalItoIntegral_def, hlim.limUnder_eq]
+
 end ProbabilityTheory.PathwiseIto

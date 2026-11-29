@@ -36,3 +36,20 @@ theorem isStochasticProcess_iff (X : I → Ω → E) :
 theorem isStochasticProcess_const (x : E) :
     IsStochasticProcess (fun _ _ ↦ x : I → Ω → E) :=
   fun _ ↦ measurable_const
+
+namespace ProbabilityTheory
+
+/-- The full path of the process `X` through a sample point `ω`. -/
+@[expose]
+def processPath {I : Type u} {Ω : Type v} {E : Type w} (X : I → Ω → E) (ω : Ω) : I → E :=
+  fun t ↦ X t ω
+
+-- Proof sketch: this is immediate from the definition of `processPath` as coordinate evaluation
+-- along the sample point `ω`.
+/-- Evaluating `processPath X ω` at time `t` recovers `X t ω`. -/
+theorem processPath_apply {I : Type u} {Ω : Type v} {E : Type w}
+    (X : I → Ω → E) (ω : Ω) (t : I) :
+    processPath X ω t = X t ω :=
+  rfl
+
+end ProbabilityTheory

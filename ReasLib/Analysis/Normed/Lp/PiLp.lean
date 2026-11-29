@@ -30,6 +30,21 @@ public theorem norm_toLp_two_le_sqrt_card_mul
       Finset.sum_le_sum fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm x i) 2
     _ = (Fintype.card ι : ℝ) * ‖x‖ ^ 2 := by simp
 
+/-- The squared supremum norm of a finite real vector is at most the sum of its squared
+coordinates. -/
+public theorem norm_sq_le_sum_sq (n : ℕ) (z : Fin n → ℝ) :
+    ‖z‖ ^ (2 : ℕ) ≤ ∑ i, (z i) ^ (2 : ℕ) := by
+  have hsum : 0 ≤ ∑ i, (z i) ^ (2 : ℕ) :=
+    Finset.sum_nonneg fun i _ => sq_nonneg (z i)
+  have hnorm : ‖z‖ ≤ Real.sqrt (∑ i, (z i) ^ (2 : ℕ)) := by
+    apply (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2
+    intro i
+    apply (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).1
+    rw [Real.sq_sqrt hsum, Real.norm_eq_abs, sq_abs]
+    exact Finset.single_le_sum (fun j _ => sq_nonneg (z j)) (Finset.mem_univ i)
+  simpa only [Real.sq_sqrt hsum] using
+    (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).2 hnorm
+
 /-- Hölder's inequality for finite real families: for `1 ≤ p`, the sum of the absolute
 coordinate products is bounded by the product of the `ℓ^p` norm of `x` and the `ℓ^{p*}`
 norm of `y`, where `p* = p.conjExponent`. -/

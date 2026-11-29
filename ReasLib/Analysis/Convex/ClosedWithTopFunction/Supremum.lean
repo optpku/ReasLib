@@ -9,7 +9,7 @@ noncomputable section
 
 universe u v
 
-open scoped WithTopConvexAnalysis
+open scoped BigOperators WithTopConvexAnalysis
 
 variable {ι : Type u} {X : Type v}
 
@@ -81,6 +81,31 @@ lemma pointwiseSupremumOn_le_of_forall_le
     exact hupper y hy
 
 end ClosedConvexOn
+
+namespace WithTopConvexAnalysis
+
+/-- The effective epigraph of the pointwise supremum over a nonempty set is the intersection of
+the effective epigraphs of its slices, each taken over its own effective domain. -/
+theorem effectiveEpigraph_pointwiseSupremumOn_eq_iInter
+    {Δ : Set ι} {φ : X → ι → WithTop ℝ} (hΔ : Δ.Nonempty) :
+    effectiveEpigraph (pointwiseSupremumOn Δ φ) =
+      ⋂ y : Δ, effectiveEpigraph (fun x ↦ φ x y) := by
+  ext p
+  rw [Set.mem_iInter]
+  constructor
+  · intro hp y
+    have hle : φ p.1 y ≤ (p.2 : WithTop ℝ) :=
+      (ClosedConvexOn.slice_le_pointwiseSupremumOn (φ := φ) (x := p.1) y.2).trans
+        (mem_effectiveEpigraph_iff.mp hp).2
+    -- A real upper bound forces the slice value to be finite.
+    exact mem_effectiveEpigraph_iff.mpr ⟨lt_of_le_of_lt hle (WithTop.coe_lt_top _), hle⟩
+  · intro hp
+    have hle : pointwiseSupremumOn Δ φ p.1 ≤ (p.2 : WithTop ℝ) :=
+      ClosedConvexOn.pointwiseSupremumOn_le_of_forall_le (φ := φ) (x := p.1) hΔ fun y hy ↦
+        (mem_effectiveEpigraph_iff.mp (hp ⟨y, hy⟩)).2
+    exact mem_effectiveEpigraph_iff.mpr ⟨lt_of_le_of_lt hle (WithTop.coe_lt_top _), hle⟩
+
+end WithTopConvexAnalysis
 
 /-- For a nonempty index set `Δ`, the constrained epigraph of the pointwise supremum on its
 finite-value domain inside `Q` is the intersection of the constrained epigraphs of the slices
@@ -155,5 +180,49 @@ theorem pointwise_sSup
     exact (hφ y y.2).convex_constrainedEpigraph
 
 end ClosedConvexOn
+
+namespace ClosedConvexFunction
+
+variable [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
+
+/-- The pointwise supremum of a nonempty family of closed convex functions is closed and convex,
+with each slice considered on its own effective domain. -/
+theorem pointwise_sSup
+    {Δ : Set ι} {φ : X → ι → WithTop ℝ} (hΔ : Δ.Nonempty)
+    (hφ : ∀ y ∈ Δ, ClosedConvexFunction (fun x ↦ φ x y)) :
+    ClosedConvexFunction (pointwiseSupremumOn Δ φ) := by
+  have hepi := WithTopConvexAnalysis.effectiveEpigraph_pointwiseSupremumOn_eq_iInter
+    (φ := φ) hΔ
+  refine ⟨subset_rfl, ?_, ?_⟩
+  · change IsClosed (WithTopConvexAnalysis.effectiveEpigraph (pointwiseSupremumOn Δ φ))
+    rw [hepi]
+    exact isClosed_iInter fun y ↦ (hφ y y.2).isClosed_constrainedEpigraph
+  · change Convex ℝ (WithTopConvexAnalysis.effectiveEpigraph (pointwiseSupremumOn Δ φ))
+    rw [hepi]
+    exact convex_iInter fun y ↦ (hφ y y.2).convex_constrainedEpigraph
+
+end ClosedConvexFunction
+
+section
+
+variable {Y : Type u} {j : Type v} [Fintype j]
+  [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
+
+/-- For a nonempty set of coordinatewise nonnegative weight vectors, the pointwise supremum of
+the finite weighted sums of closed convex `WithTop ℝ`-valued functions is closed and convex. -/
+theorem ClosedConvexFunction.pointwise_sSup_nonneg_weighted
+    {Δ : Set (j → ℝ)} {f : j → Y → WithTop ℝ}
+    (hΔ_nonempty : Δ.Nonempty)
+    (hΔ_nonneg : ∀ ⦃weights⦄, weights ∈ Δ → ∀ i, 0 ≤ weights i)
+    (hf : ∀ i, ClosedConvexFunction (f i)) :
+    ClosedConvexFunction
+      (pointwiseSupremumOn Δ (fun x weights ↦ ∑ i, (weights i : WithTop ℝ) * f i x)) := by
+  -- Each weighted slice is closed and convex by finite summation.
+  apply ClosedConvexFunction.pointwise_sSup hΔ_nonempty
+  intro weights hw
+  exact ClosedConvexFunction.finset_nonneg_weighted_sum Finset.univ
+    (fun i _ ↦ hΔ_nonneg hw i) (fun i _ ↦ hf i)
+
+end
 
 end

@@ -458,6 +458,20 @@ theorem coordinateMaximum_def (u : EuclideanSpace ℝ (Fin m)) :
     coordinateMaximum u =
       Finset.univ.sup' Finset.univ_nonempty (fun j : Fin m ↦ u j) := rfl
 
+/-- Each coordinate of `u` is bounded above by its maximal coordinate. -/
+theorem le_coordinateMaximum (u : EuclideanSpace ℝ (Fin m)) (j : Fin m) :
+    u j ≤ coordinateMaximum u := by
+  rw [coordinateMaximum_def]
+  exact Finset.le_sup' (fun k : Fin m ↦ u k) (Finset.mem_univ j)
+
+/-- The finite maximum of the coordinates of `u` is attained at some index. -/
+theorem coordinateMaximum_exists_eq_apply (u : EuclideanSpace ℝ (Fin m)) :
+    ∃ j : Fin m, coordinateMaximum u = u j := by
+  rw [coordinateMaximum_def]
+  obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup' (s := Finset.univ)
+    (H := Finset.univ_nonempty) (fun j : Fin m ↦ u j)
+  exact ⟨j, hj⟩
+
 /-- The vector obtained from `u` by subtracting its maximal coordinate from every component. -/
 noncomputable def centeredByCoordinateMaximum (u : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin m) :=
@@ -469,6 +483,18 @@ noncomputable def centeredByCoordinateMaximum (u : EuclideanSpace ℝ (Fin m)) :
 -- coordinate formula.
 theorem centeredByCoordinateMaximum_apply (u : EuclideanSpace ℝ (Fin m)) (j : Fin m) :
     centeredByCoordinateMaximum u j = u j - coordinateMaximum u := rfl
+
+/-- Every coordinate of the vector centered by its maximal coordinate is nonpositive. -/
+theorem centeredByCoordinateMaximum_nonpos (u : EuclideanSpace ℝ (Fin m)) (j : Fin m) :
+    centeredByCoordinateMaximum u j ≤ 0 := by
+  rw [centeredByCoordinateMaximum_apply]
+  exact sub_nonpos.mpr (le_coordinateMaximum u j)
+
+/-- The vector centered by its maximal coordinate has at least one zero coordinate. -/
+theorem centeredByCoordinateMaximum_exists_eq_zero (u : EuclideanSpace ℝ (Fin m)) :
+    ∃ j : Fin m, centeredByCoordinateMaximum u j = 0 := by
+  obtain ⟨j, hj⟩ := coordinateMaximum_exists_eq_apply u
+  exact ⟨j, by rw [centeredByCoordinateMaximum_apply, hj, sub_self]⟩
 
 /-- The max-centered vector recovers `u` after adding back the
 constant vector with value `coordinateMaximum u`. -/

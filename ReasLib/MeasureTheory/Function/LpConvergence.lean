@@ -4,6 +4,8 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.MeasureTheory.Function.L1Space.AEEqFun
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Function.UnifTight
+public import ReasLib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Tactic.TFAE
 
 open Filter
@@ -48,6 +50,12 @@ theorem TendstoInLp.tendsto_toLp (h : TendstoInLp p μ fSeq f) :
   rcases h with ⟨h_memLpSeq, h_memLp, h_tendsto⟩
   simpa using h_tendsto
 
+/-- Every strictly increasing subsequence of a sequence converging in `L^p(μ)`
+converges in `L^p(μ)` to the same limit. -/
+theorem TendstoInLp.subsequence (h : TendstoInLp p μ fSeq f) {φ : ℕ → ℕ}
+    (hφ : StrictMono φ) : TendstoInLp p μ (fun n ↦ fSeq (φ n)) f :=
+  ⟨fun n ↦ h.memLpSeq (φ n), h.memLp, h.tendsto_toLp.comp hφ.tendsto_atTop⟩
+
 /-- If a sequence of functions converges in `L^p(μ)` to `f`, the `eLpNorm` of its pointwise
 difference from `f` tends to zero. -/
 theorem TendstoInLp.tendsto_eLpNorm (h : TendstoInLp p μ fSeq f) :
@@ -67,9 +75,77 @@ theorem tendstoInLp_iff_tendsto_eLpNorm :
     refine ⟨h_memLpSeq, h_memLp, ?_⟩
     exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' fSeq h_memLpSeq f h_memLp).2 h_tendsto
 
+/-- For `1 ≤ p`, convergence in `L^p(μ)` implies convergence in measure to the same limit. -/
+theorem TendstoInLp.tendstoInMeasure (h : TendstoInLp p μ fSeq f) :
+    TendstoInMeasure μ fSeq atTop f := by
+  have hp_ne_zero : p ≠ 0 := (lt_of_lt_of_le zero_lt_one ‹Fact (1 ≤ p)›.out).ne'
+  exact tendstoInMeasure_of_tendsto_eLpNorm hp_ne_zero
+    (fun n ↦ (h.memLpSeq n).aestronglyMeasurable) h.memLp.aestronglyMeasurable h.tendsto_eLpNorm
+
 end
 
 variable {Ω : Type u} [MeasurableSpace Ω]
+
+/-- For `1 ≤ p`, a sequence of real-valued `L^p(μ)` functions has a limit in `L^p(μ)` if and
+only if its associated sequence in the canonical space `Lp ℝ p μ` is Cauchy. Completeness of
+`Lp ℝ p μ` gives a limit class, represented by a function via the canonical coercion. -/
+public theorem exists_tendstoInLp_iff_cauchySeq {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (fSeq : ℕ → Ω → ℝ) (h_memLp : ∀ n, MemLp (fSeq n) p μ) :
+    (∃ f : Ω → ℝ, TendstoInLp p μ fSeq f) ↔
+      CauchySeq (fun n ↦ (h_memLp n).toLp (fSeq n)) := by
+  constructor
+  · rintro ⟨f, h_tendsto⟩
+    have h_toLp :
+        (fun n ↦ (h_tendsto.memLpSeq n).toLp (fSeq n)) =
+          fun n ↦ (h_memLp n).toLp (fSeq n) := by
+      funext n
+      exact MemLp.toLp_congr (h_tendsto.memLpSeq n) (h_memLp n) EventuallyEq.rfl
+    simpa only [h_toLp] using h_tendsto.tendsto_toLp.cauchySeq
+  · intro h_cauchy
+    obtain ⟨F, hF⟩ := cauchySeq_tendsto_of_complete h_cauchy
+    refine ⟨(F : Ω → ℝ), h_memLp, Lp.memLp F, ?_⟩
+    simpa only [Lp.toLp_coeFn] using hF
+
+/-- For `1 ≤ p < ∞`, the following are equivalent for a sequence of real-valued `L^p(μ)`
+functions: it has a limit in `L^p(μ)`, its associated sequence in `Lp ℝ p μ` is Cauchy, and it
+converges in measure to an `L^p(μ)` function and satisfies `UnifIntegrable` and `UnifTight`.
+The last criterion is the Vitali convergence criterion for an arbitrary measure `μ`. -/
+public theorem tfae_tendstoInLp_cauchySeq_tendstoInMeasure {μ : Measure Ω} {p : ℝ≥0∞}
+    [Fact (1 ≤ p)] (fSeq : ℕ → Ω → ℝ) (h_memLp : ∀ n, MemLp (fSeq n) p μ) (hp_top : p ≠ ∞) :
+    List.TFAE
+      [ ∃ f : Ω → ℝ, TendstoInLp p μ fSeq f
+      , CauchySeq (fun n ↦ (h_memLp n).toLp (fSeq n))
+      , ∃ f : Ω → ℝ, MemLp f p μ ∧ TendstoInMeasure μ fSeq atTop f ∧
+          UnifIntegrable fSeq p μ ∧ UnifTight fSeq p μ
+      ] := by
+  tfae_have 1 ↔ 2 := exists_tendstoInLp_iff_cauchySeq fSeq h_memLp
+  tfae_have 1 → 3 := by
+    rintro ⟨f, h_tendsto⟩
+    exact ⟨f, h_tendsto.memLp, (tendstoInMeasure_iff_tendsto_Lp ‹Fact (1 ≤ p)›.out hp_top
+      h_tendsto.memLpSeq h_tendsto.memLp).2 h_tendsto.tendsto_eLpNorm⟩
+  tfae_have 3 → 1 := by
+    rintro ⟨f, hf_memLp, h_meas, h_ui, h_tight⟩
+    exact ⟨f, tendstoInLp_iff_tendsto_eLpNorm.2
+      ⟨h_memLp, hf_memLp, (tendstoInMeasure_iff_tendsto_Lp ‹Fact (1 ≤ p)›.out hp_top
+        h_memLp hf_memLp).1 ⟨h_meas, h_ui, h_tight⟩⟩⟩
+  tfae_finish
+
+/-- For `1 ≤ p`, if a real-valued sequence converges in `L^p(μ)` to `f` and in measure to `g`,
+then the two limits agree `μ`-almost everywhere by uniqueness of limits in measure. -/
+public theorem TendstoInLp.ae_eq_of_tendstoInMeasure {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    {fSeq : ℕ → Ω → ℝ} {f g : Ω → ℝ}
+    (h_tendsto_lp : TendstoInLp p μ fSeq f) (h_tendsto_measure : TendstoInMeasure μ fSeq atTop g) :
+    f =ᵐ[μ] g :=
+  tendstoInMeasure_ae_unique h_tendsto_lp.tendstoInMeasure h_tendsto_measure
+
+/-- For `1 ≤ p`, two `L^p(μ)` limits of the same real-valued sequence agree
+`μ`-almost everywhere. -/
+public theorem TendstoInLp.ae_eq {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    {fSeq : ℕ → Ω → ℝ} {f g : Ω → ℝ}
+    (h_tendsto_f : TendstoInLp p μ fSeq f) (h_tendsto_g : TendstoInLp p μ fSeq g) :
+    f =ᵐ[μ] g :=
+  h_tendsto_f.ae_eq_of_tendstoInMeasure h_tendsto_g.tendstoInMeasure
+
 variable {E : Type v} [NormedAddCommGroup E]
 variable (μ : Measure Ω) (fSeq : ℕ → Ω → E) (f : Ω → E)
 
@@ -164,6 +240,28 @@ public theorem TendstoInMean.tendstoInMeasure
     (h : TendstoInMean μ fSeq f) : TendstoInMeasure μ fSeq atTop f :=
   tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
     (fun n ↦ (h.memLpSeq n).aestronglyMeasurable) h.memLp.aestronglyMeasurable h.tendsto_eLpNorm
+
+/-- Mean (`L¹`) convergence implies convergence in measure to the same limit on every
+restriction `μ.restrict A` with `μ A < ∞`. -/
+public theorem tendstoInMeasureOnFiniteMeasureSets_of_mean
+    (μ : Measure Ω) {fSeq : ℕ → Ω → E} {f : Ω → E}
+    (h_mean : TendstoInMean μ fSeq f) :
+    TendstoInMeasureOnFiniteMeasureSets μ fSeq f := by
+  intro A _hA_fin
+  exact h_mean.tendstoInMeasure.mono_measure (Measure.restrict_le_self (s := A))
+
+/-- For a sequence of almost everywhere strongly measurable functions into a normed additive
+commutative group with its Borel measurable space, either mean convergence or almost-everywhere
+convergence to `f` implies convergence to `f` in measure on every finite-measure restriction. -/
+public theorem tendstoInMeasureOnFiniteMeasureSets_of_mean_or_ae
+    [MeasurableSpace E] [BorelSpace E]
+    (μ : Measure Ω) {fSeq : ℕ → Ω → E} {f : Ω → E}
+    (h_meas : ∀ n, AEStronglyMeasurable (fSeq n) μ)
+    (h : TendstoInMean μ fSeq f ∨
+      ∀ᵐ ω ∂μ, Tendsto (fun n ↦ fSeq n ω) atTop (𝓝 (f ω))) :
+    TendstoInMeasureOnFiniteMeasureSets μ fSeq f :=
+  h.elim (tendstoInMeasureOnFiniteMeasureSets_of_mean μ)
+    (tendstoInMeasureOnFiniteMeasureSets_of_tendsto_ae μ h_meas)
 
 section
 

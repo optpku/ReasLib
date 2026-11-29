@@ -7,6 +7,7 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.Real.Pi.Leibniz
+public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.PSeries
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
@@ -77,5 +78,56 @@ lemma not_summable_alternating_inv_odd :
     have hden : (0 : ℝ) < (2 * n + 1 : ℝ) := by positivity
     rw [abs_div, abs_pow, abs_neg, abs_one, one_pow, abs_of_pos hden]
   exact not_summable_inv_odd hodd
+
+/-- Four times the conditional sum of the alternating odd-reciprocal series is π. -/
+theorem pi_eq_four_mul_conditional_tsum_alternating_inv_odd :
+    π = 4 * (∑'[SummationFilter.conditional ℕ] n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) := by
+  rw [hasSum_alternating_inv_odd_pi_div_four_conditional.tsum_eq]
+  ring
+
+/-- The default unconditional `tsum` of the alternating odd-reciprocal series is zero. -/
+theorem tsum_alternating_inv_odd_eq_zero :
+    (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) = 0 :=
+  tsum_eq_zero_of_not_summable not_summable_alternating_inv_odd
+
+/-- Four times the unconditional sum of the alternating odd reciprocals is zero. -/
+private lemma four_mul_tsum_alternating_inv_odd_eq_zero :
+    4 * (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) = 0 := by
+  rw [tsum_alternating_inv_odd_eq_zero, mul_zero]
+
+/-- Identifying π with four times the default unconditional sum would force π to vanish. -/
+private lemma pi_eq_zero_of_eq_four_mul_tsum_alternating_inv_odd
+    (h : π = 4 * (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ))) : π = 0 :=
+  h.trans four_mul_tsum_alternating_inv_odd_eq_zero
+
+/-- The second truncation of the Leibniz expansion of π is strictly below π. -/
+private lemma four_sub_four_div_three_lt_pi : 4 - 4 / 3 < π :=
+  lt_trans (by norm_num : (4 - 4 / 3 : ℝ) < 3) pi_gt_three
+
+/-- The first two truncations of the Leibniz expansion give strict bounds for π. -/
+private lemma leibniz_pi_bounds : 4 - 4 / 3 < π ∧ π < 4 :=
+  ⟨four_sub_four_div_three_lt_pi, pi_lt_four⟩
+
+/-- Since π is nonzero, it differs from four times the default unconditional sum. -/
+private lemma pi_ne_four_mul_tsum_alternating_inv_odd :
+    π ≠ 4 * (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) :=
+  fun h => pi_ne_zero (pi_eq_zero_of_eq_four_mul_tsum_alternating_inv_odd h)
+
+/-- The conjunction of the default-sum Leibniz identity and the two numerical bounds for π is false. -/
+private lemma not_leibniz_pi_and_bounds_of_unconditional_tsum :
+    ¬ (π = 4 * (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) ∧ 4 - 4 / 3 < π ∧ π < 4) :=
+  fun h => pi_ne_four_mul_tsum_alternating_inv_odd h.1
+
+/-- The default-sum equality and the numerical bounds for π together imply a contradiction. -/
+private lemma false_of_unconditional_leibniz_pi_and_bounds
+    (hmain : π = 4 * (∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)))
+    (hbounds : 4 - 4 / 3 < π ∧ π < 4) : False :=
+  not_leibniz_pi_and_bounds_of_unconditional_tsum ⟨hmain, hbounds⟩
+
+/-- The conditional Leibniz series evaluates to π/4, and `4 - 4 / 3 < π < 4`. -/
+theorem pi_eq_four_mul_conditional_tsum_alternating_inv_odd_and_bounds :
+    π = 4 * (∑'[SummationFilter.conditional ℕ] n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ)) ∧
+      4 - 4 / 3 < π ∧ π < 4 :=
+  ⟨pi_eq_four_mul_conditional_tsum_alternating_inv_odd, leibniz_pi_bounds⟩
 
 end Real

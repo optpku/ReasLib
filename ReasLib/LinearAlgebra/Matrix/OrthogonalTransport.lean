@@ -60,6 +60,18 @@ theorem dotProduct_mulVec_eq_of_mem_specialOrthogonalGroup
   exact dotProduct_mulVec_eq_of_mem_orthogonalGroup R
     (Matrix.mem_specialOrthogonalGroup_iff.mp hR).1 u v
 
+/-- Multiplying two real coordinate vectors by a two-dimensional special
+orthogonal matrix gives a Euclidean inner product equal to their original
+coordinate dot product. -/
+theorem inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
+    (R : Matrix (Fin 2) (Fin 2) ℝ)
+    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
+    (u v : Fin 2 → ℝ) :
+    inner ℝ (WithLp.toLp 2 (R *ᵥ u)) (WithLp.toLp 2 (R *ᵥ v)) = u ⬝ᵥ v := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simpa [dotProduct_comm] using
+    Matrix.dotProduct_mulVec_eq_of_mem_specialOrthogonalGroup R hR v u
+
 /-- A special orthogonal matrix preserves the Euclidean norm. -/
 theorem norm_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
     {n : Type*} [Fintype n] [DecidableEq n]

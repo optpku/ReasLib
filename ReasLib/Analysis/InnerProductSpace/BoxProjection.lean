@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.InnerProductSpace.ClosedBox
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneProjection
 public import ReasLib.Analysis.InnerProductSpace.Halfspace
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
@@ -35,14 +36,6 @@ lemma projIcc_sub_mul_nonpos_of_mem_Icc
 namespace EuclideanSpace
 
 variable {ι : Type*}
-
-/-- The closed coordinate box with lower bounds `lower` and upper bounds `upper`. -/
-def closedBox (lower upper : EuclideanSpace ℝ ι) : Set (EuclideanSpace ℝ ι) :=
-  {x | ∀ i, lower i ≤ x i ∧ x i ≤ upper i}
-
-/-- A vector is in the closed box exactly when each coordinate satisfies both bounds. -/
-theorem mem_closedBox_iff (lower upper x : EuclideanSpace ℝ ι) :
-    x ∈ closedBox lower upper ↔ ∀ i, lower i ≤ x i ∧ x i ≤ upper i := Iff.rfl
 
 /-- Projection onto a box with ordered bounds applies interval projection in each coordinate. -/
 def projectBox (lower upper : EuclideanSpace ℝ ι) (h_bounds : ∀ i, lower i ≤ upper i) :

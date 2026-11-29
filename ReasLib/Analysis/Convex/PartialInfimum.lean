@@ -6,6 +6,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import ReasLib.Analysis.Convex.FiberInfimum
 public import ReasLib.Analysis.Convex.FiniteEpigraph
 public import ReasLib.Analysis.Convex.Jensen
+public import ReasLib.Analysis.Convex.PositiveHomogeneous
+public import ReasLib.Data.EReal.SMul
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -464,7 +466,7 @@ variable [AddCommMonoid Y] [Module ℝ Y]
 
 /-- The real part of the constrained partial infimum satisfies the Jensen inequality when the
 infimum is finite at both endpoints and their convex combination. -/
-private lemma partialInfProjection_jensen_of_mem_dom
+lemma partialInfProjection_jensen_of_mem_dom
     {Q : Set (X × Y)} {φ : X × Y → ℝ}
     (hQ : Convex ℝ Q) (hφ : ConvexOn ℝ Q φ)
     {x y : X} {a b : ℝ}
@@ -635,3 +637,154 @@ theorem partialInfProjection_convexOn
 end RealConvex
 
 end
+
+/-- A convex set in a product with `ℝ` contains the coordinatewise convex combination
+of any two of its points. -/
+lemma Convex.prod_mk_combo_mem {X : Type*} [AddCommMonoid X] [Module ℝ X] {F : Set ((X) × Real)} (hF : Convex ℝ F)
+    {x y : X} {μ ν : Real} {a b : Real}
+    (hx : (x, μ) ∈ F) (hy : (y, ν) ∈ F)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    (a • x + b • y, a * μ + b * ν) ∈ F := by
+  have hcombo : a • (x, μ) + b • (y, ν) ∈ F := hF hx hy ha hb hab
+  simpa [smul_eq_mul] using hcombo
+
+/-- If every fiber is nonempty and bounded below, the inf-section is convex. -/
+lemma convexOn_inf_section_of_convex_of_nonempty_bddBelow {X : Type*} [AddCommMonoid X] [Module ℝ X]
+    {F : Set ((X) × Real)} (hF : Convex ℝ F)
+    (hne : ∀ x, Set.Nonempty { μ : ℝ | (x, μ) ∈ F })
+    (hbdd : ∀ x, BddBelow { μ : ℝ | (x, μ) ∈ F }) :
+    ConvexOn ℝ (Set.univ : Set (X))
+      (fun x => sInf { μ : ℝ | (x, μ) ∈ F }) := by
+  classical
+  refine (convexOn_iff_forall_pos).2 ?_
+  refine ⟨convex_univ, ?_⟩
+  intro x hx y hy a b ha hb hab
+  refine le_of_forall_pos_lt_add ?_
+  intro ε hε
+  set Fx : Set ℝ := { μ : ℝ | (x, μ) ∈ F }
+  set Fy : Set ℝ := { μ : ℝ | (y, μ) ∈ F }
+  set Fxy : Set ℝ := { μ : ℝ | (a • x + b • y, μ) ∈ F }
+  have hneFx : Fx.Nonempty := by simpa [Fx] using hne x
+  have hneFy : Fy.Nonempty := by simpa [Fy] using hne y
+  have hμexists :
+      ∃ μ, (x, μ) ∈ F ∧ μ < sInf Fx + ε := by
+    have hlt : sInf Fx < sInf Fx + ε := lt_add_of_pos_right _ hε
+    exact exists_lt_of_csInf_lt hneFx hlt
+  have hνexists :
+      ∃ ν, (y, ν) ∈ F ∧ ν < sInf Fy + ε := by
+    have hlt : sInf Fy < sInf Fy + ε := lt_add_of_pos_right _ hε
+    exact exists_lt_of_csInf_lt hneFy hlt
+  rcases hμexists with ⟨μ, hμF, hμlt⟩
+  rcases hνexists with ⟨ν, hνF, hνlt⟩
+  have hcombo' := hF.prod_mk_combo_mem hμF hνF ha.le hb.le hab
+  have hcombo'' : a * μ + b * ν ∈ Fxy := by
+    simpa [Fxy] using hcombo'
+  have hle : sInf Fxy ≤ a * μ + b * ν := by
+    have hbdd' : BddBelow Fxy := by
+      simpa [Fxy] using hbdd (a • x + b • y)
+    exact csInf_le hbdd' hcombo''
+  have hμlt' : a * μ < a * (sInf Fx + ε) := by
+    exact mul_lt_mul_of_pos_left hμlt ha
+  have hνlt' : b * ν < b * (sInf Fy + ε) := by
+    exact mul_lt_mul_of_pos_left hνlt hb
+  have hlt_sum : a * μ + b * ν < a * (sInf Fx + ε) + b * (sInf Fy + ε) := by
+    exact add_lt_add hμlt' hνlt'
+  have hlt_sum' :
+      a * (sInf Fx + ε) + b * (sInf Fy + ε) =
+        a * sInf Fx + b * sInf Fy + ε := by
+    calc
+      a * (sInf Fx + ε) + b * (sInf Fy + ε) =
+          a * sInf Fx + b * sInf Fy + (a + b) * ε := by ring
+      _ = a * sInf Fx + b * sInf Fy + ε := by simp [hab]
+  have hlt : a * μ + b * ν < a * sInf Fx + b * sInf Fy + ε := by
+    simpa [hlt_sum'] using hlt_sum
+  have hlt' : sInf Fxy < a * sInf Fx + b * sInf Fy + ε := lt_of_le_of_lt hle hlt
+  simpa [Fx, Fy, Fxy] using hlt'
+
+/-- From a strict upper bound on the `EReal`-infimum of a fiber, pick a real point below it. -/
+lemma exists_fiber_lt_of_sInf_lt_ereal {X : Type*} {F : Set ((X) × Real)}
+    {x : X} {α : Real}
+    (h :
+      sInf ((fun μ : ℝ => (μ : EReal)) '' { μ : ℝ | (x, μ) ∈ F }) < (α : EReal)) :
+    ∃ μ, (x, μ) ∈ F ∧ (μ : EReal) < (α : EReal) := by
+  obtain ⟨_, ⟨μ, hμ, rfl⟩, hlt⟩ := sInf_lt_iff.mp h
+  exact ⟨μ, hμ, hlt⟩
+
+/-- Two strict real bounds on extended-real vertical infima give their weighted strict bound
+on the intermediate fiber for a weight strictly between zero and one. -/
+lemma strict_ineq_inf_section_ereal {X : Type*} [AddCommMonoid X] [Module ℝ X] {F : Set ((X) × Real)}
+    (hF : Convex ℝ F) {x y : X} {α β t : Real}
+    (hfx :
+      sInf ((fun μ : ℝ => (μ : EReal)) '' { μ : ℝ | (x, μ) ∈ F }) < (α : EReal))
+    (hfy :
+      sInf ((fun μ : ℝ => (μ : EReal)) '' { μ : ℝ | (y, μ) ∈ F }) < (β : EReal))
+    (ht0 : 0 < t) (ht1 : t < 1) :
+    sInf ((fun μ : ℝ => (μ : EReal)) '' { μ : ℝ | ((1 - t) • x + t • y, μ) ∈ F }) <
+      ((1 - t : Real) : EReal) * (α : EReal) + ((t : Real) : EReal) * (β : EReal) := by
+  classical
+  rcases exists_fiber_lt_of_sInf_lt_ereal (F := F) (x := x) (α := α) hfx with
+    ⟨μ, hμF, hμltE⟩
+  rcases exists_fiber_lt_of_sInf_lt_ereal (F := F) (x := y) (α := β) hfy with
+    ⟨ν, hνF, hνltE⟩
+  have hcombo := hF.prod_mk_combo_mem hμF hνF (sub_nonneg.mpr ht1.le) ht0.le
+    (show 1 - t + t = 1 by ring)
+  have hle : sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ |
+      ((1 - t) • x + t • y, μ) ∈ F}) ≤ (((1 - t) * μ + t * ν : ℝ) : EReal) :=
+    sInf_le ⟨_, hcombo, rfl⟩
+  refine hle.trans_lt ?_
+  rw [EReal.coe_add, EReal.coe_mul, EReal.coe_mul]
+  exact ereal_convex_combo_lt_of_lt (EReal.coe_lt_coe_iff.mp hμltE)
+    (EReal.coe_lt_coe_iff.mp hνltE) ht0 ht1
+
+/-- The extended-real infimum of the real heights in each vertical fiber of a convex
+set has a convex real epigraph. Empty fibers contribute `⊤`. -/
+theorem is_convex_function_sInf_real_fiber {X : Type*} [AddCommMonoid X] [Module ℝ X]
+    {F : Set (X × ℝ)} (hF : Convex ℝ F) :
+    is_convex_function
+      (fun x => sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (x, μ) ∈ F})) := by
+  rw [is_convex_function_iff_convex_real_epigraph, convex_iff_add_mem]
+  rintro ⟨x, r⟩ hx ⟨y, s⟩ hy a b ha hb hab
+  change sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (x, μ) ∈ F}) ≤ (r : EReal) at hx
+  change sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (y, μ) ∈ F}) ≤ (s : EReal) at hy
+  change sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (a • x + b • y, μ) ∈ F}) ≤
+    ((a * r + b * s : ℝ) : EReal)
+  apply ereal_le_coe_of_forall_pos_add
+  intro ε hε
+  obtain ⟨μ, hμ, hμr⟩ := exists_fiber_lt_of_sInf_lt_ereal
+    (hx.trans_lt (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right r hε)))
+  obtain ⟨ν, hν, hνs⟩ := exists_fiber_lt_of_sInf_lt_ereal
+    (hy.trans_lt (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right s hε)))
+  have hle : sInf ((fun z : ℝ => (z : EReal)) '' {z : ℝ |
+      (a • x + b • y, z) ∈ F}) ≤ ((a * μ + b * ν : ℝ) : EReal) :=
+    sInf_le ⟨_, hF.prod_mk_combo_mem hμ hν ha hb hab, rfl⟩
+  refine hle.trans ?_
+  apply EReal.coe_le_coe_iff.mpr
+  have hμ' := mul_le_mul_of_nonneg_left (EReal.coe_lt_coe_iff.mp hμr).le ha
+  have hν' := mul_le_mul_of_nonneg_left (EReal.coe_lt_coe_iff.mp hνs).le hb
+  calc
+    a * μ + b * ν ≤ a * (r + ε) + b * (s + ε) := add_le_add hμ' hν'
+    _ = a * r + b * s + ε := by
+      calc
+        a * (r + ε) + b * (s + ε) = a * r + b * s + (a + b) * ε := by ring
+        _ = a * r + b * s + ε := by rw [hab, one_mul]
+
+open scoped Pointwise in
+/-- The vertical infimum of a set closed under positive real scaling is positively homogeneous. -/
+lemma posHom_of_inf_section_of_cone {X : Type*} [MulAction ℝ X] {F : Set (X × ℝ)}
+    (hcone : ∀ t : ℝ, 0 < t → Set.image (fun p : X × ℝ => t • p) F ⊆ F) :
+    PositivelyHomogeneous (fun x =>
+      sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (x, μ) ∈ F})) := by
+  intro x t ht
+  have hfiber : {μ : ℝ | (t • x, μ) ∈ F} = t • {μ : ℝ | (x, μ) ∈ F} := by
+    ext μ
+    constructor
+    · intro hμ
+      have hp := hcone t⁻¹ (inv_pos.mpr ht) ⟨(t • x, μ), hμ, rfl⟩
+      refine ⟨t⁻¹ • μ, ?_, smul_inv_smul₀ ht.ne' μ⟩
+      change (t⁻¹ • (t • x), t⁻¹ • μ) ∈ F at hp
+      rwa [inv_smul_smul₀ ht.ne'] at hp
+    · rintro ⟨ν, hν, rfl⟩
+      exact hcone t ht ⟨(x, ν), hν, rfl⟩
+  change sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (t • x, μ) ∈ F}) =
+    t • sInf ((fun μ : ℝ => (μ : EReal)) '' {μ : ℝ | (x, μ) ∈ F})
+  rw [hfiber, EReal.real_smul_def, sInf_image_real_smul ht]

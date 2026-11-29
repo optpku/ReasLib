@@ -168,3 +168,27 @@ theorem epi_lowerSemicontinuousHull_eq_closure_epi (f : X → EReal) :
       (isClosed_realEpigraph_lowerSemicontinuousEnvelope f) hp
 
 end ERealFunction
+
+section
+
+open scoped Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The closure of a real-height epigraph is upward closed in its height coordinate. -/
+theorem closure_realEpigraph_upward {f : X → EReal} {x : X} {μ ν : ℝ} (hμν : μ ≤ ν) :
+    (x, μ) ∈ closure (realEpigraph f) → (x, ν) ∈ closure (realEpigraph f) := by
+  rw [← ERealFunction.epi_lowerSemicontinuousHull_eq_closure_epi]
+  intro hx
+  exact mem_realEpigraph.mpr ((mem_realEpigraph.mp hx).trans (EReal.coe_le_coe_iff.mpr hμν))
+
+/-- A real height in the closure of an epigraph bounds the neighborhood liminf from above. -/
+theorem liminf_le_of_mem_closure_realEpigraph {f : X → EReal} {x : X} {μ : ℝ}
+    (h : (x, μ) ∈ closure (realEpigraph f)) :
+    Filter.liminf f (𝓝 x) ≤ (μ : EReal) := by
+  rw [← ERealFunction.epi_lowerSemicontinuousHull_eq_closure_epi] at h
+  have hle := mem_realEpigraph.mp h
+  rw [ERealFunction.lowerSemicontinuousHull_eq_liminfAt f x] at hle
+  exact hle
+
+end

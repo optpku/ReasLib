@@ -5,6 +5,8 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Positive definite real matrices
@@ -372,3 +374,195 @@ theorem energyNorm_eq_sqrt_energyInner (A : Matrix n n ℝ) (hA : A.PosDef)
 end NormFacts
 
 end Matrix
+
+namespace Matrix.PosDef
+
+variable {n : ℕ}
+
+/-- Real coordinate vectors with the norm and inner product induced by the positive definite
+matrix `A`. -/
+@[expose] def WeightedSpace (_A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :=
+  Fin n → ℝ
+
+/-- The normed additive group on the weighted coordinates uses the norm induced by `A`. -/
+instance instNormedAddCommGroupWeightedSpace
+    (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    NormedAddCommGroup (WeightedSpace A) :=
+  Matrix.toNormedAddCommGroup A.1 A.2
+
+/-- The weighted coordinates use the inner product induced by `A` and its associated norm. -/
+instance instInnerProductSpaceWeightedSpace
+    (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    InnerProductSpace ℝ (WeightedSpace A) :=
+  Matrix.toInnerProductSpace A.1 A.2.posSemidef
+
+/-- The linear equivalence from weighted coordinates to ordinary real coordinate vectors sends
+each vector to the same coordinates. -/
+@[expose] def weightedSpaceEquiv (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    WeightedSpace A ≃ₗ[ℝ] (Fin n → ℝ) :=
+  LinearEquiv.refl ℝ (Fin n → ℝ)
+
+/-- The weighted coordinate space is finite dimensional over the reals. -/
+instance instFiniteDimensionalWeightedSpace
+    (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    FiniteDimensional ℝ (WeightedSpace A) :=
+  FiniteDimensional.of_injective (weightedSpaceEquiv A).toLinearMap
+    (weightedSpaceEquiv A).injective
+
+/-- The metric induced by a positive definite matrix on real coordinates is complete. -/
+instance instCompleteSpaceWeightedSpace (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    CompleteSpace (WeightedSpace A) :=
+  FiniteDimensional.complete ℝ (WeightedSpace A)
+
+/-- The continuous linear equivalence from Euclidean space to the space with the inner
+product induced by a positive definite matrix `A` preserves coordinate tuples. -/
+@[expose] def weightedSpaceCoordEquiv (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    EuclideanSpace ℝ (Fin n) ≃L[ℝ] WeightedSpace A :=
+  ((EuclideanSpace.equiv (Fin n) ℝ).toLinearEquiv.trans
+    (weightedSpaceEquiv A).symm).toContinuousLinearEquiv
+
+/-- The weighted image of a Euclidean vector has the same ordinary coordinates as the vector. -/
+theorem weightedSpaceCoordEquiv_apply
+    (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) (x : EuclideanSpace ℝ (Fin n)) :
+    weightedSpaceEquiv A (weightedSpaceCoordEquiv A x) = EuclideanSpace.equiv (Fin n) ℝ x :=
+  (weightedSpaceEquiv A).apply_symm_apply _
+
+/-- The inner product induced by a positive definite real matrix on two coordinate vectors. -/
+abbrev weightedInner (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef})
+    (x y : Fin n → ℝ) : ℝ :=
+  A.1.qInner A.2 x y
+
+/-- The norm induced by a positive definite real matrix on a coordinate vector. -/
+abbrev weightedNorm (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef})
+    (x : Fin n → ℝ) : ℝ :=
+  A.1.qNorm A.2 x
+
+/-- The weighted inner product of `x` and `y` is the dot product of `A x` and `y`. -/
+theorem inner_eq_dotProduct_mulVec (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef})
+    (x y : Fin n → ℝ) :
+    weightedInner A x y = dotProduct (A.1 *ᵥ x) y := by
+  change dotProduct (A.1 *ᵥ y) x = dotProduct (A.1 *ᵥ x) y
+  rw [dotProduct_comm (A.1 *ᵥ y) x, dotProduct_mulVec, ← mulVec_transpose,
+    ← conjTranspose_eq_transpose_of_trivial A.1, A.2.isHermitian.eq]
+
+/-- The weighted norm of `x` is the square root of the dot product of `A x` and `x`. -/
+theorem norm_eq_sqrt_mulVec_dotProduct (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef})
+    (x : Fin n → ℝ) :
+    weightedNorm A x = Real.sqrt (dotProduct (A.1 *ᵥ x) x) := by
+  rw [dotProduct_comm (A.1 *ᵥ x) x]
+  exact norm_eq_sqrt_dotProduct_mulVec_of_posDef A.1 A.2 x
+
+/-- The weighted norm of the coordinates of a Euclidean vector is the square root of
+the Euclidean inner product of its image under the matrix with the vector itself. -/
+theorem norm_coordEquiv_eq_sqrt_inner_toEuclideanLin
+    (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) (x : EuclideanSpace ℝ (Fin n)) :
+    weightedNorm A (EuclideanSpace.equiv (Fin n) ℝ x) =
+      Real.sqrt (inner ℝ (A.1.toEuclideanLin x) x) := by
+  change A.1.energyNorm A.2 x = Real.sqrt (inner ℝ (A.1.toEuclideanLin x) x)
+  rw [energyNorm_eq_sqrt_energyInner, energyInner_eq]
+
+/-- The weighted norm for the identity matrix agrees with the Euclidean norm after
+transporting coordinates by `EuclideanSpace.equiv`. -/
+theorem one_norm_coordEquiv_eq (x : EuclideanSpace ℝ (Fin n)) :
+    weightedNorm ⟨(1 : Matrix (Fin n) (Fin n) ℝ), PosDef.one⟩
+      (EuclideanSpace.equiv (Fin n) ℝ x) = ‖x‖ := by
+  rw [norm_eq_sqrt_mulVec_dotProduct, EuclideanSpace.norm_eq x]
+  simp [dotProduct, pow_two]
+
+
+/-- An invertible real square matrix acts on Euclidean space with positive lower and upper
+norm bounds that hold uniformly for all vectors. -/
+private theorem isUnit_exists_euclidean_bounds
+    (B : Matrix (Fin n) (Fin n) ℝ) (hBunit : IsUnit B) :
+    ∃ c₁ > 0, ∃ c₂ > 0,
+      ∀ y : EuclideanSpace ℝ (Fin n),
+        c₁ * ‖y‖ ≤ ‖B.toEuclideanLin y‖ ∧ ‖B.toEuclideanLin y‖ ≤ c₂ * ‖y‖ := by
+  -- Bound the image from below by injectivity and from above by continuity.
+  have hBinj : Function.Injective B.toEuclideanLin := by
+    intro x y hxy
+    have hcoords : B *ᵥ x.ofLp = B *ᵥ y.ofLp :=
+      congrArg WithLp.ofLp hxy
+    have hmulVec_inj : Function.Injective B.mulVec := mulVec_injective_iff_isUnit.mpr hBunit
+    exact congrArg (WithLp.toLp 2) (hmulVec_inj hcoords)
+  obtain ⟨K, hKpos, hanti⟩ := B.toEuclideanLin.injective_iff_antilipschitz.mp hBinj
+  obtain ⟨C, hCpos, hC⟩ := (toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B).bound
+  have hKpos' : 0 < (K : ℝ) := by exact_mod_cast hKpos
+  refine ⟨(K : ℝ)⁻¹, inv_pos.mpr hKpos', C, hCpos, ?_⟩
+  intro y
+  constructor
+  · have hle : ‖y‖ ≤ (K : ℝ) * ‖B.toEuclideanLin y‖ := by
+      simpa only [dist_eq_norm, map_zero, sub_zero] using hanti.le_mul_dist y 0
+    exact (inv_mul_le_iff₀ hKpos').2 hle
+  · exact hC y
+
+/-- If `A = Bᵀ B` for real square matrices, the square root of the quadratic form of `A`
+at `x` equals the Euclidean norm of `Bx`. -/
+private theorem sqrt_inner_eq_euclidean_image_norm
+    (A B : Matrix (Fin n) (Fin n) ℝ) (hAeq : A = Bᴴ * B) (x : EuclideanSpace ℝ (Fin n)) :
+    Real.sqrt (inner ℝ (A.toEuclideanLin x) x) = ‖B.toEuclideanLin x‖ := by
+  rw [hAeq, ← star_eq_conjTranspose]
+  change Real.sqrt (inner ℝ (toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (star B * B) x) x) =
+    ‖toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B x‖
+  rw [map_mul, map_star, ContinuousLinearMap.star_eq_adjoint]
+  exact ((toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B).apply_norm_eq_sqrt_inner_adjoint_left x).symm
+
+open scoped MatrixOrder in
+/-- The weighted norm induced by a positive definite real matrix is bounded above and below
+by positive multiples of the identity-induced norm on the same coordinate space. -/
+theorem exists_weightedNorm_bounds (A : {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}) :
+    ∃ c₁ > 0, ∃ c₂ > 0,
+      ∀ x : Fin n → ℝ,
+        c₁ * weightedNorm ⟨(1 : Matrix (Fin n) (Fin n) ℝ), PosDef.one⟩ x ≤ weightedNorm A x ∧
+        weightedNorm A x ≤ c₂ * weightedNorm ⟨(1 : Matrix (Fin n) (Fin n) ℝ), PosDef.one⟩ x := by
+  -- Factor the positive definite matrix as a Gram matrix of an invertible factor.
+  obtain ⟨B, hBunit, hAeq⟩ :=
+    CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.mp A.2.isStrictlyPositive
+  obtain ⟨c₁, hc₁, c₂, hc₂, hbounds⟩ := isUnit_exists_euclidean_bounds B hBunit
+  refine ⟨c₁, hc₁, c₂, hc₂, ?_⟩
+  intro x
+  let y := (EuclideanSpace.equiv (Fin n) ℝ).symm x
+  have hy_coord : EuclideanSpace.equiv (Fin n) ℝ y = x :=
+    (EuclideanSpace.equiv (Fin n) ℝ).apply_symm_apply x
+  -- Transport the two coordinate norms to Euclidean space.
+  rw [← hy_coord, one_norm_coordEquiv_eq, norm_coordEquiv_eq_sqrt_inner_toEuclideanLin,
+    sqrt_inner_eq_euclidean_image_norm A.1 B hAeq]
+  exact hbounds y
+
+/-- For a positive definite real matrix `A`, the square root of its Euclidean quadratic
+form `⟪Ax, x⟫` is bounded above and below by positive multiples of the Euclidean norm of `x`. -/
+theorem exists_sqrt_inner_bounds (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosDef) :
+    ∃ c₁ > 0, ∃ c₂ > 0,
+      ∀ x : EuclideanSpace ℝ (Fin n),
+        c₁ * ‖x‖ ≤ Real.sqrt (inner ℝ (A.toEuclideanLin x) x) ∧
+          Real.sqrt (inner ℝ (A.toEuclideanLin x) x) ≤ c₂ * ‖x‖ := by
+  obtain ⟨c₁, hc₁, c₂, hc₂, hcoord⟩ := exists_weightedNorm_bounds ⟨A, hA⟩
+  refine ⟨c₁, hc₁, c₂, hc₂, ?_⟩
+  intro x
+  simpa only [one_norm_coordEquiv_eq x, norm_coordEquiv_eq_sqrt_inner_toEuclideanLin ⟨A, hA⟩ x]
+    using hcoord (EuclideanSpace.equiv (Fin n) ℝ x)
+
+end Matrix.PosDef
+
+/-- The Euclidean quadratic form of a positive definite real matrix is bounded above
+and below by positive multiples of the squared Euclidean norm. -/
+theorem posDef_exists_quadraticForm_bounds {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosDef) :
+    ∃ m > 0, ∃ M > 0,
+      ∀ x : EuclideanSpace ℝ (Fin n),
+        m * ‖x‖ ^ 2 ≤ inner ℝ (A.toEuclideanLin x) x ∧
+          inner ℝ (A.toEuclideanLin x) x ≤ M * ‖x‖ ^ 2 := by
+  obtain ⟨c₁, hc₁, c₂, hc₂, hbounds⟩ := Matrix.PosDef.exists_sqrt_inner_bounds A hA
+  refine ⟨c₁ ^ 2, by positivity, c₂ ^ 2, by positivity, ?_⟩
+  intro x
+  obtain ⟨hlower, hupper⟩ := hbounds x
+  -- Positive semidefiniteness gives nonnegativity, so squaring removes the square root.
+  have hq_nonneg : 0 ≤ inner ℝ (A.toEuclideanLin x) x := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    change 0 ≤ dotProduct x.ofLp (star ((toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A x).ofLp))
+    simpa only [ofLp_toEuclideanCLM, star_trivial] using
+      hA.posSemidef.dotProduct_mulVec_nonneg x.ofLp
+  have hlower_sq := pow_le_pow_left₀ (mul_nonneg hc₁.le (norm_nonneg x)) hlower 2
+  have hupper_sq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hupper 2
+  constructor
+  · simpa only [mul_pow, Real.sq_sqrt hq_nonneg] using hlower_sq
+  · simpa only [mul_pow, Real.sq_sqrt hq_nonneg] using hupper_sq

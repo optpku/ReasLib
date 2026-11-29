@@ -146,6 +146,20 @@ theorem contains_sqrt {I J : RatInterval} {x : ℝ} (hx : I.Contains x)
   · apply (Real.sqrt_le_left (by exact_mod_cast hUpperNonneg)).2
     exact hx.2.trans (by exact_mod_cast hUpperSquare)
 
+/-- Finite rational checks sufficient for an outward square-root enclosure. -/
+def SqrtCheck (I J : RatInterval) : Prop :=
+  0 ≤ J.lower ∧ 0 ≤ I.lower ∧ J.lower ^ 2 ≤ I.lower ∧
+    0 ≤ J.upper ∧ I.upper ≤ J.upper ^ 2
+
+/-- Decide the five rational square-root bounds. -/
+instance instDecidableSqrtCheck (I J : RatInterval) : Decidable (SqrtCheck I J) :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
+
+/-- A checked square-root interval contains the square root of each enclosed input. -/
+theorem sqrtCheck_sound {I J : RatInterval} {x : ℝ}
+    (hx : I.Contains x) (h : SqrtCheck I J) : J.Contains (Real.sqrt x) :=
+  RatInterval.contains_sqrt hx h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2
+
 /-- Moving both endpoints outward preserves enclosure. -/
 theorem Contains.weaken {I J : RatInterval} {x : ℝ} (hx : I.Contains x)
     (hLower : J.lower ≤ I.lower) (hUpper : I.upper ≤ J.upper) : J.Contains x :=

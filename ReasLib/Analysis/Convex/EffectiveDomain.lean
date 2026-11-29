@@ -52,6 +52,14 @@ theorem mem_effectiveDomain_iff {f : E → Set.Ioi (⊥ : EReal)} {x : E} :
     x ∈ effectiveDomain f ↔ (f x : EReal) < ⊤ :=
   mem_effective_domain
 
+/-- If the value of `f` at zero is zero, then zero belongs to its effective domain. -/
+lemma zero_mem_effectiveDomain_of_zero_value
+    {H : Type u} [NormedAddCommGroup H] (f : H → Set.Ioi (⊥ : EReal)) (hzero : (f 0 : EReal) = 0) :
+    0 ∈ effectiveDomain f := by
+  -- Rewriting the value at the origin shows directly that it is finite.
+  rw [mem_effectiveDomain_iff, hzero]
+  simp
+
 end ERealFunction
 
 /-- The lift of a real-valued function to `]-∞,+∞]` has full effective domain. -/
@@ -184,6 +192,61 @@ theorem effective_domain_add_eq_inter
     exact mem_effective_domain.mpr <|
       EReal.add_lt_top (ne_of_lt (mem_effective_domain.mp hx))
         (ne_of_lt (mem_effective_domain.mp hy))
+
+namespace ERealFunction
+
+/-- A point belongs to the effective domain of the sum of two bottom-free functions
+exactly when it belongs to both effective domains. -/
+-- Proof sketch: finiteness of the extended-real sum is equivalent to finiteness of both
+-- summands, because neither summand can take the value `⊥`.
+theorem mem_effectiveDomain_pointwiseAdd_iff
+    (f g : H → Set.Ioi (⊥ : EReal)) (x : H) :
+    x ∈ effectiveDomain (f + g) ↔
+      x ∈ effectiveDomain f ∧ x ∈ effectiveDomain g := by
+  have h := effective_domain_add_eq_inter
+    (f := fun y ↦ (f y : EReal)) (g := fun y ↦ (g y : EReal))
+    (fun y ↦ (f y).property.ne') (fun y ↦ (g y).property.ne')
+  rw [mem_effectiveDomain_iff, add_apply]
+  change x ∈ effective_domain (fun y ↦ (f y : EReal) + (g y : EReal)) ↔ _
+  rw [h]
+  rfl
+
+/-- If the effective domains of `f` and `g` meet, then the effective domain of `f + g` is
+nonempty. -/
+-- Proof sketch: pick a common point of the effective domains; both values are finite there, so
+-- their sum is finite as well.
+theorem effectiveDomain_add_nonempty_of_inter_nonempty
+    (f g : H → Set.Ioi (⊥ : EReal))
+    (hdom : (effectiveDomain f ∩ effectiveDomain g).Nonempty) :
+    (effectiveDomain (f + g)).Nonempty := by
+  rcases hdom with ⟨x, hx, hgx⟩
+  refine ⟨x, ?_⟩
+  -- A common effective-domain point is exactly a point of the effective domain of the sum.
+  exact (mem_effectiveDomain_pointwiseAdd_iff f g x).2 ⟨hx, hgx⟩
+
+section ContinuousLinear
+
+variable {H : Type u} {K : Type v}
+variable [SeminormedAddCommGroup H] [NormedSpace ℝ H]
+variable [SeminormedAddCommGroup K] [NormedSpace ℝ K]
+
+/-- If the range of `L` meets the effective domain of `g`, then the effective domain of `g ∘ L` is
+nonempty. -/
+-- Proof sketch: choose `x` with `L x` in the effective domain of `g`; then `x` lies in the
+-- effective domain of the composite.
+theorem effectiveDomain_comp_nonempty_of_range_inter_nonempty
+    (g : K → Set.Ioi (⊥ : EReal)) (L : H →L[ℝ] K)
+    (hdom : (Set.range L ∩ effectiveDomain g).Nonempty) :
+    (effectiveDomain (g ∘ L)).Nonempty := by
+  rcases hdom with ⟨y, hy_range, hy_dom⟩
+  rcases hy_range with ⟨x, rfl⟩
+  -- A range point of `L` lying in the effective domain of `g` pulls back to a domain point.
+  refine ⟨x, ?_⟩
+  exact (mem_effective_domain_comp_iff (fun z ↦ (g z : EReal)) L x).2 hy_dom
+
+end ContinuousLinear
+
+end ERealFunction
 
 /-- On the effective domain of the sum of two functions that avoid bottom, `toReal` of the sum
 equals the sum of their `toReal` values. -/
@@ -493,3 +556,16 @@ lemma exists_smallRightInterval_ray_subset_effectiveDomain
   exact interior_subset (hR_subset (by simpa [Metric.mem_ball] using hdist))
 
 end
+
+/-- The effective domain is covered by sublevel sets at natural-number thresholds. -/
+theorem effective_domain_eq_iUnion_realSublevelSet_nat {X : Type*} (g : X → EReal) :
+    effective_domain g = ⋃ n : ℕ, realSublevelSet g (n : ℝ) := by
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨r, hr, _⟩ := EReal.lt_iff_exists_real_btwn.mp (mem_effective_domain.mp hx)
+    obtain ⟨n, hn⟩ := exists_nat_ge r
+    exact Set.mem_iUnion.mpr ⟨n, hr.le.trans (EReal.coe_le_coe_iff.mpr hn)⟩
+  · intro hx
+    obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hx
+    exact hn.trans_lt (EReal.coe_lt_top (n : ℝ))

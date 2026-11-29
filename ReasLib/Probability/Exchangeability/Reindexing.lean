@@ -3,6 +3,7 @@ module
 public import ReasLib.Probability.Exchangeability
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Fintype.EquivFin
 
 public section
@@ -76,3 +77,31 @@ theorem identDistrib_permutePrefix {X : ℕ → Ω → E} [IsFiniteMeasure μ]
   hX.identDistrib_swap_reindex (ρ.extendDomain Fin.equivSubtype).toEmbedding
 
 end IsExchangeable
+
+section
+
+variable {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
+variable {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → E}
+
+/-- Under a finite measure, exchangeability is equivalent to full-law invariance under all
+injective reindexings. Finite permutations extend to permutations of the whole sequence. -/
+theorem isExchangeable_iff_identDistrib_injective_reindex :
+    IsExchangeable X μ ↔ ∀ N : ℕ ↪ ℕ,
+      IdentDistrib (Function.swap X) (Function.swap (X ∘ N)) μ μ := by
+  constructor
+  · exact fun h N => h.identDistrib_swap_reindex N
+  · intro h n u σ
+    classical
+    let π := σ.viaFintypeEmbedding u
+    have htuple := (h π.toEmbedding).symm.comp
+      (measurable_pi_lambda (fun z : ℕ → E => fun i : Fin n => z (u i))
+        (fun i => measurable_pi_apply (u i)))
+    simpa [π, Function.comp_def, Function.swap] using htuple
+
+/-- Every strictly increasing subsequence of an exchangeable sequence has the original law. -/
+theorem IsExchangeable.identDistrib_strictMono_subsequence
+    (h : IsExchangeable X μ) {N : ℕ → ℕ} (hN : StrictMono N) :
+    IdentDistrib (Function.swap X) (Function.swap (X ∘ N)) μ μ :=
+  h.identDistrib_swap_reindex ⟨N, hN.injective⟩
+
+end

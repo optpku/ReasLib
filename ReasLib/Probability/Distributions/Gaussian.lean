@@ -191,4 +191,102 @@ theorem centeredGaussianReal_Icc_lowerBound {x δ ε : ℝ}
     _ = ∫ y in Set.Icc (x - δ) (x + δ), gaussianPDFReal 0 (Real.toNNReal ε) y := by
           rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hOrder]
 
+open scoped NNReal ProbabilityTheory
+
+/-- A real Gaussian law with nonzero variance assigns mass `1 / 2` to the left half-line
+ending at its mean. -/
+theorem gaussianReal_Iic_mean {μ : ℝ} {v : ℝ≥0} (hv : v ≠ 0) :
+    gaussianReal μ v (Set.Iic μ) = (1 / 2 : ℝ≥0∞) := by
+  have hcentered :
+      gaussianReal (0 : ℝ) v (Set.Iic 0) = (1 / 2 : ℝ≥0∞) := by
+    let ν : Measure ℝ := gaussianReal (0 : ℝ) v
+    have hsymm :
+        ν.map (fun x : ℝ ↦ -x) = ν := by
+      simpa using gaussianReal_map_neg (μ := (0 : ℝ)) (v := v)
+    have hIci :
+        ν (Set.Ici 0) = ν (Set.Iic 0) := by
+      calc
+        ν (Set.Ici 0) = ν.map (fun x : ℝ ↦ -x) (Set.Ici 0) := by
+          rw [hsymm]
+        _ = ν (Set.Iic 0) := by
+              rw [Measure.map_apply measurable_neg measurableSet_Ici]
+              congr 1
+              ext x
+              simp
+    have hnull : NullSingletonClass ν := nullSingletonClass_gaussianReal hv
+    have hIci_eq_Ioi :
+        ν (Set.Ici 0) = ν (Set.Ioi 0) := by
+      have hunion : Set.Ioi (0 : ℝ) ∪ ({(0 : ℝ)} : Set ℝ) = Set.Ici 0 := by
+        ext x
+        simp
+      have hdisj : Disjoint (Set.Ioi (0 : ℝ)) ({(0 : ℝ)} : Set ℝ) := by
+        rw [Set.disjoint_singleton_right]
+        simp
+      calc
+        ν (Set.Ici 0) = ν (Set.Ioi 0 ∪ ({(0 : ℝ)} : Set ℝ)) := by
+                rw [hunion]
+        _ = ν (Set.Ioi 0) + ν ({(0 : ℝ)} : Set ℝ) := by
+              rw [measure_union hdisj (measurableSet_singleton (x := (0 : ℝ)))]
+        _ = ν (Set.Ioi 0) := by
+              rw [hnull.measure_singleton 0, add_zero]
+    have hsum :
+        ν (Set.Iic 0) + ν (Set.Ioi 0) = 1 := by
+      simpa using prob_add_prob_compl (μ := ν) measurableSet_Iic
+    have htwice :
+        ν (Set.Iic 0) + ν (Set.Iic 0) = 1 := by
+      calc
+        ν (Set.Iic 0) + ν (Set.Iic 0)
+            = ν (Set.Ici 0) + ν (Set.Iic 0) := by rw [hIci]
+        _ = ν (Set.Ioi 0) + ν (Set.Iic 0) := by rw [hIci_eq_Ioi]
+        _ = 1 := by simpa [add_comm] using hsum
+    have htwice_real :
+        2 * (ν (Set.Iic 0)).toReal = 1 := by
+      have htmp :=
+        congrArg ENNReal.toReal htwice
+      simpa [ν, ENNReal.toReal_add, measure_ne_top (ν) _, two_mul] using htmp
+    have hreal : (ν (Set.Iic 0)).toReal = 1 / 2 := by
+      linarith
+    exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top ν _) (by simp)).mp
+      <| by
+        simpa using hreal
+  -- Shift the centered half-line statement from `0` to the mean `μ`.
+  calc
+    gaussianReal μ v (Set.Iic μ)
+        = (gaussianReal μ v).map (fun x : ℝ ↦ x - μ) (Set.Iic 0) := by
+            rw [Measure.map_apply (by fun_prop) measurableSet_Iic]
+            congr 1
+            ext x
+            simp
+    _ = gaussianReal 0 v (Set.Iic 0) := by
+          simpa using congrArg (fun ν : Measure ℝ ↦ ν (Set.Iic 0))
+            (gaussianReal_map_sub_const (μ := μ) (v := v) μ)
+    _ = (1 / 2 : ℝ≥0∞) := hcentered
+
+/-- The nonnegative second moment of a real Gaussian law with mean `μ` and variance `v`
+is `μ ^ 2 + v` as an extended nonnegative real. -/
+theorem gaussianReal_lintegral_sq {μ : ℝ} {v : ℝ≥0} :
+    ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂gaussianReal μ v = ENNReal.ofReal (μ ^ 2 + v) := by
+  have hmem : MemLp id 2 (gaussianReal μ v) :=
+    memLp_id_gaussianReal' (μ := μ) (v := v) 2 (by simp)
+  have hint : Integrable (fun x : ℝ ↦ x ^ 2) (gaussianReal μ v) := hmem.integrable_sq
+  have hsecond :
+      ∫ x, x ^ 2 ∂gaussianReal μ v = μ ^ 2 + v := by
+    have hvar :
+        Var[id; gaussianReal μ v] =
+          ∫ x, x ^ 2 ∂gaussianReal μ v - (∫ x, x ∂gaussianReal μ v) ^ 2 := by
+      simpa using (variance_eq_sub (μ := gaussianReal μ v) (X := id) hmem)
+    have hrewrite :
+        ∫ x, x ^ 2 ∂gaussianReal μ v =
+          Var[id; gaussianReal μ v] + (∫ x, x ∂gaussianReal μ v) ^ 2 := by
+      linarith
+    calc
+      ∫ x, x ^ 2 ∂gaussianReal μ v
+          = Var[id; gaussianReal μ v] + (∫ x, x ∂gaussianReal μ v) ^ 2 := hrewrite
+      _ = v + μ ^ 2 := by rw [variance_id_gaussianReal, integral_id_gaussianReal]
+      _ = μ ^ 2 + v := by ring_nf
+  -- Rewrite the nonnegative real integral as a `lintegral` of `ENNReal.ofReal`.
+  rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal hint]
+  · simpa using congrArg ENNReal.ofReal hsecond
+  · exact ae_of_all _ fun x ↦ sq_nonneg x
+
 end ProbabilityTheory

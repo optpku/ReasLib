@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Pi
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
@@ -113,6 +114,111 @@ theorem flow_cover_value_eq
       (∑ j ∈ C, p.2 j) +
         ∑ j ∈ C, max (a j - flow_cover_excess a b C) 0 * (1 - p.1 j) :=
   rfl
+
+/-- For positive flow-cover excess, the flow-cover bound at `p` is equivalent to a lower
+bound of one on the sum of the capped selector slacks and the capacity slacks, both
+normalized by the excess. -/
+lemma flow_cover_value_le_iff_normalized_slack
+    (a : Fin n → ℝ) (b : ℝ) (C : Finset (Fin n))
+    (p : (Fin n → ℝ) × (Fin n → ℝ))
+    (hlam : 0 < flow_cover_excess a b C) :
+    flow_cover_value a b C p ≤ b ↔
+      1 ≤
+        (∑ j ∈ C,
+            (min (a j) (flow_cover_excess a b C) / flow_cover_excess a b C) *
+              (1 - p.1 j)) +
+          ∑ j ∈ C, (1 / flow_cover_excess a b C) * (a j * p.1 j - p.2 j) := by
+  have hmin_add_max (j : Fin n) :
+      min (a j) (flow_cover_excess a b C) +
+          max (a j - flow_cover_excess a b C) 0 =
+        a j := by
+    -- Split at the excess to identify the complementary `min` and `max` terms.
+    rcases le_total (a j) (flow_cover_excess a b C) with haj | haj
+    · rw [min_eq_left haj, max_eq_right (sub_nonpos.mpr haj)]
+      ring
+    · rw [min_eq_right haj, max_eq_left (sub_nonneg.mpr haj)]
+      ring
+  have hflow_sum :
+      flow_cover_value a b C p =
+        ∑ j ∈ C,
+          (p.2 j +
+            max (a j - flow_cover_excess a b C) 0 * (1 - p.1 j)) := by
+    -- Put both parts of the flow-cover left-hand side under one finite sum.
+    rw [flow_cover_value_eq, Finset.sum_add_distrib]
+  have hslack_sum :
+      (∑ j ∈ C,
+          min (a j) (flow_cover_excess a b C) * (1 - p.1 j)) +
+          ∑ j ∈ C, (a j * p.1 j - p.2 j) =
+        ∑ j ∈ C,
+          (min (a j) (flow_cover_excess a b C) * (1 - p.1 j) +
+            (a j * p.1 j - p.2 j)) := by
+    -- Likewise, collect the two unnormalized slack blocks pointwise.
+    rw [Finset.sum_add_distrib]
+  have hbalance :
+      flow_cover_value a b C p +
+          ((∑ j ∈ C,
+              min (a j) (flow_cover_excess a b C) * (1 - p.1 j)) +
+            ∑ j ∈ C, (a j * p.1 j - p.2 j)) =
+        ∑ j ∈ C, a j := by
+    -- At each cover index, the flow term and the two slacks add back to the capacity.
+    rw [hflow_sum, hslack_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    calc
+      p.2 j + max (a j - flow_cover_excess a b C) 0 * (1 - p.1 j) +
+            (min (a j) (flow_cover_excess a b C) * (1 - p.1 j) +
+              (a j * p.1 j - p.2 j)) =
+          (min (a j) (flow_cover_excess a b C) +
+              max (a j - flow_cover_excess a b C) 0) +
+            (a j -
+                (min (a j) (flow_cover_excess a b C) +
+                  max (a j - flow_cover_excess a b C) 0)) * p.1 j := by
+        ring
+      _ = a j := by rw [hmin_add_max j]; ring
+  have hnormalized_first :
+      (∑ j ∈ C,
+          (min (a j) (flow_cover_excess a b C) / flow_cover_excess a b C) *
+            (1 - p.1 j)) =
+        (∑ j ∈ C,
+            min (a j) (flow_cover_excess a b C) * (1 - p.1 j)) /
+          flow_cover_excess a b C := by
+    -- Division by the fixed excess commutes with the first finite sum.
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    ring
+  have hnormalized_second :
+      (∑ j ∈ C, (1 / flow_cover_excess a b C) * (a j * p.1 j - p.2 j)) =
+        (∑ j ∈ C, (a j * p.1 j - p.2 j)) / flow_cover_excess a b C := by
+    -- The continuous slack block has the same common denominator.
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    ring
+  have hnormalized :
+      (∑ j ∈ C,
+          (min (a j) (flow_cover_excess a b C) / flow_cover_excess a b C) *
+            (1 - p.1 j)) +
+          ∑ j ∈ C, (1 / flow_cover_excess a b C) * (a j * p.1 j - p.2 j) =
+        ((∑ j ∈ C,
+            min (a j) (flow_cover_excess a b C) * (1 - p.1 j)) +
+          ∑ j ∈ C, (a j * p.1 j - p.2 j)) /
+            flow_cover_excess a b C := by
+    -- Pull the common reciprocal of the positive excess outside both finite sums.
+    rw [hnormalized_first, hnormalized_second, add_div]
+  have hflow_iff :
+      flow_cover_value a b C p ≤ b ↔
+        flow_cover_excess a b C ≤
+          (∑ j ∈ C,
+              min (a j) (flow_cover_excess a b C) * (1 - p.1 j)) +
+            ∑ j ∈ C, (a j * p.1 j - p.2 j) := by
+    -- The balance identity and `lambda = sum a - b` move the inequality to total slack.
+    have hexcess : flow_cover_excess a b C = (∑ j ∈ C, a j) - b :=
+      flow_cover_excess_eq_sum_sub a b C
+    constructor <;> intro h <;> linarith [hbalance, hexcess]
+  -- Positive division converts the unnormalized lower bound by `lambda` into right-hand side one.
+  rw [hflow_iff, hnormalized, le_div_iff₀ hlam]
+  ring_nf
 
 /-- The equality locus in the convex hull of the single-node flow set where the
 flow-cover value for `C` equals the budget `b`. -/

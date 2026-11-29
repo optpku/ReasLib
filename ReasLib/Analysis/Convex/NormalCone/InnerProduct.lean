@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import ReasLib.Analysis.Convex.InnerPolarCone
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import ReasLib.Analysis.Convex.Cone.Local
 
 @[expose] public section
 
@@ -44,6 +46,31 @@ theorem mem_normalCone_iff {C : Set H} {x u : H} :
     subst y
     exact EReal.coe_nonpos.mpr (hinner z hz)
 
+/-- Two convex sets in a real inner-product space have the same normal cone at a common
+point `x` if they agree on an open ball of positive radius centered at `x`. -/
+theorem normalCone_eq_of_convex_inter_ball_eq {C D : Set H} {x : H}
+    (hC : Convex ℝ C) (hD : Convex ℝ D) (hx : x ∈ C ∩ D)
+    (hlocal : ∃ ε : ℝ, 0 < ε ∧ C ∩ Metric.ball x ε = D ∩ Metric.ball x ε) :
+    normalCone C x = normalCone D x := by
+  have hcone := hC.cone_sub_singleton_eq_of_inter_ball_eq hD hx hlocal
+  ext u
+  have mem_iff {A : Set H} (hA : Convex ℝ A) (hxA : x ∈ A) :
+      u ∈ normalCone A x ↔ ∀ v ∈ Set.cone (A - ({x} : Set H)), ⟪v, u⟫_ℝ ≤ 0 := by
+    constructor
+    · intro hu v hv
+      obtain ⟨a, ha, hv⟩ :=
+        (mem_cone_iff_exists_pos_smul_mem (hA.sub (convex_singleton x))).mp hv
+      obtain ⟨w, hw, rfl⟩ := Set.mem_smul_set.mp hv
+      obtain ⟨y, hy, z, hz, rfl⟩ := Set.mem_sub.mp hw
+      have hzx : z = x := Set.mem_singleton_iff.mp hz
+      subst z
+      rw [real_inner_smul_left]
+      exact mul_nonpos_of_nonneg_of_nonpos ha.le ((mem_normalCone_iff.mp hu).2 y hy)
+    · intro hu
+      exact mem_normalCone_iff.mpr ⟨hxA, fun y hy ↦
+        hu (y - x) (ConvexCone.subset_hull (Set.sub_mem_sub hy (Set.mem_singleton x)))⟩
+  rw [mem_iff hC hx.1, mem_iff hD hx.2, hcone]
+
 /-- At a point of `C`, the normal cone is the negative polar of `C - x`, given by the
 nonpositive sublevel set of the primal support function of `C - x`. -/
 theorem normalCone_of_mem {C : Set H} {x : H} (hx : x ∈ C) :
@@ -52,6 +79,40 @@ theorem normalCone_of_mem {C : Set H} {x : H} (hx : x ∈ C) :
   ext u
   -- At a point of `C`, the defining conjunction reduces to the inner-supremum inequality.
   simp [normalCone, hx]
+
+/-- At a point `x ∈ C`, the normal cone with zero removed is nonempty exactly when a
+nonzero direction has nonpositive primal support on the translate `C - {x}`. -/
+lemma normalCone_diff_singleton_ne_empty_iff {C : Set H} {x : H} (hx : x ∈ C) :
+    normalCone C x \ ({0} : Set H) ≠ ∅ ↔
+      ∃ u : H, u ≠ 0 ∧ SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0 := by
+  constructor
+  · intro hne
+    -- Unpack the nonempty set difference into a concrete nonzero normal vector.
+    obtain ⟨u, hu⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    have hu' := (Set.mem_sdiff u).mp hu
+    have hu_normal : SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0 := by
+      rw [normalCone_of_mem hx] at hu'
+      exact hu'.1
+    have hu_ne : u ≠ 0 := by
+      simpa using hu'.2
+    exact ⟨u, hu_ne, hu_normal⟩
+  · rintro ⟨u, hu_ne, hu_normal⟩
+    -- Repackage the witness back into nonemptiness of the punctured normal cone.
+    exact Set.nonempty_iff_ne_empty.mp <| by
+      refine ⟨u, ?_⟩
+      constructor
+      · rw [normalCone_of_mem hx]
+        exact hu_normal
+      · simp [hu_ne]
+
+/-- At a point `x` of a set `C` in a real inner product space, the normal cone is the
+negative polar cone of the translate `C - {x}`. -/
+theorem normalCone_eq_polarCone_translate_of_mem {C : Set H} {x : H} (hx : x ∈ C) :
+    normalCone C x = (C - ({x} : Set H))ᵒ⊖ := by
+  rw [normalCone_of_mem hx]
+  ext u
+  change SupportFunction.support_function_primal (C - ({x} : Set H)) u ≤ 0 ↔ _
+  rw [mem_polarCone_iff, SupportFunction.support_function_primal_apply_eq_sSup]
 
 /-- The normal cone is empty away from the set. -/
 theorem normalCone_of_not_mem {C : Set H} {x : H} (hx : x ∉ C) :
@@ -117,3 +178,33 @@ theorem normalCone_eq_innerDual_neg_inter_orthogonalSet [CompleteSpace H]
   exact support_sub_singleton_nonpos_iff_mem_polar_inter_orthogonal hK_cone hx
 
 end Set
+
+namespace AffineSubspace
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- At a point of an affine subspace, its normal cone is the orthogonal complement of its
+direction, the parallel linear subspace given by differences of points of the affine subspace. -/
+theorem normalCone_eq_orthogonal_direction
+    (C : AffineSubspace ℝ H) {x : H} (hx : x ∈ (C : Set H)) :
+    Set.normalCone (C : Set H) x = (C.directionᗮ : Set H) := by
+  have htranslate : (C : Set H) - ({x} : Set H) = (C.direction : Set H) := by
+    rw [coe_direction_eq_vsub_set_right hx]
+    ext v
+    constructor
+    · intro hv
+      obtain ⟨y, hy, z, hz, rfl⟩ := Set.mem_sub.mp hv
+      have hzx : z = x := Set.mem_singleton_iff.mp hz
+      exact ⟨y, hy, by simp [vsub_eq_sub, hzx]⟩
+    · rintro ⟨y, hy, rfl⟩
+      change y -ᵥ x ∈ (C : Set H) - ({x} : Set H)
+      rw [vsub_eq_sub]
+      exact Set.sub_mem_sub hy (Set.mem_singleton x)
+  rw [Set.normalCone_of_mem hx, htranslate]
+  rw [← Submodule.polarCone_eq_orthogonal C.direction]
+  ext u
+  rw [Set.mem_polarCone_iff]
+  change SupportFunction.support_function_primal (C.direction : Set H) u ≤ 0 ↔ _
+  rw [SupportFunction.support_function_primal_apply_eq_sSup]
+
+end AffineSubspace

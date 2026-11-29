@@ -24,49 +24,49 @@ open scoped Matrix Topology Nat ContDiff
 
 namespace DFP.SecondLeg
 
-/-- Supporting fact: the first spectral factors at the analytic base point. -/
+/-- The first-leg spectral factors at `(0, 2, 1)` are `(2, 1)`. -/
 private lemma firstSpectralFactors_base_analyticity :
     DFP.FirstLeg.spectralFactors 0 2 1 = (2, 1) := by
   simpa only [DFP.FirstLeg.factors] using
     congrArg Prod.fst DFP.FirstLeg.factorsBase
 
-/-- Supporting fact: the first gradient factors at the analytic base point. -/
+/-- The first-leg gradient factors at `(0, 2, 1)` are `(1, 1)`. -/
 private lemma firstGradientFactors_base_analyticity :
     DFP.FirstLeg.gradientFactors 0 2 1 = (1, 1) := by
   simpa only [DFP.FirstLeg.factors] using
     congrArg (fun y ↦ y.2.1) DFP.FirstLeg.factorsBase
 
-/-- Supporting fact: analyticity of the first spectral factor map. -/
+/-- The first-leg spectral factor map is real analytic at `(0, 2, 1)`. -/
 private lemma firstSpectralFactors_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ DFP.FirstLeg.spectralFactors x.1 x.2.1 x.2.2)
     (0, 2, 1) :=
   analyticAt_fst.comp DFP.FirstLeg.factorsAnalytic
 
-/-- Supporting fact: analyticity of the first gradient factor map. -/
+/-- The first-leg gradient factor map is real analytic at `(0, 2, 1)`. -/
 private lemma firstGradientFactors_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ DFP.FirstLeg.gradientFactors x.1 x.2.1 x.2.2)
     (0, 2, 1) :=
   (analyticAt_fst.comp analyticAt_snd).comp DFP.FirstLeg.factorsAnalytic
 
-/-- Supporting fact: analyticity of the first low spectral coordinate. -/
+/-- The first-leg low spectral coordinate is real analytic at `(0, 2, 1)`. -/
 private lemma firstLowSpectralFactor_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ (DFP.FirstLeg.spectralFactors x.1 x.2.1 x.2.2).1)
     (0, 2, 1) :=
   analyticAt_fst.comp firstSpectralFactors_analyticAt
 
-/-- Supporting fact: analyticity of the first high spectral coordinate. -/
+/-- The first-leg high spectral coordinate is real analytic at `(0, 2, 1)`. -/
 private lemma firstHighSpectralFactor_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ (DFP.FirstLeg.spectralFactors x.1 x.2.1 x.2.2).2)
     (0, 2, 1) :=
   analyticAt_snd.comp firstSpectralFactors_analyticAt
 
-/-- Supporting fact: analyticity of the first low gradient coordinate. -/
+/-- The first-leg low gradient coordinate is real analytic at `(0, 2, 1)`. -/
 private lemma firstLowGradientFactor_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ (DFP.FirstLeg.gradientFactors x.1 x.2.1 x.2.2).1)
     (0, 2, 1) :=
   analyticAt_fst.comp firstGradientFactors_analyticAt
 
-/-- Supporting fact: analyticity of the first high gradient coordinate. -/
+/-- The first-leg high gradient coordinate is real analytic at `(0, 2, 1)`. -/
 private lemma firstHighGradientFactor_analyticAt : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ (DFP.FirstLeg.gradientFactors x.1 x.2.1 x.2.2).2)
     (0, 2, 1) :=
@@ -120,20 +120,26 @@ theorem outputGradientEntry_analyticAt (i : Fin 2) : AnalyticAt ℝ
     fun_prop (disch := norm_num [firstSpectralFactors_base_analyticity,
       firstGradientFactors_base_analyticity]) [Prod.fst, Prod.snd]
 
-/-- Supporting fact: the three metric entries used in analytic frame assembly. -/
+/-- The upper-triangular entries of the second-leg output metric. -/
 private def metricEntriesForAnalyticity (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (outputMetric x.1 x.2.1 x.2.2 0 0,
     outputMetric x.1 x.2.1 x.2.2 0 1,
     outputMetric x.1 x.2.1 x.2.2 1 1)
 
-/-- Supporting fact: analyticity of the assembled metric entries. -/
-private lemma metricEntriesForAnalyticity_analyticAt :
-    AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) := by
+/-- The entries `(0, 0)`, `(0, 1)`, and `(1, 1)` of the canceled second-leg output
+metric are jointly real analytic at `(0, 2, 1)`. -/
+theorem outputMetricTriple_analyticAt :
+    AnalyticAt ℝ
+      (fun x : ℝ × ℝ × ℝ ↦
+        (outputMetric x.1 x.2.1 x.2.2 0 0,
+          outputMetric x.1 x.2.1 x.2.2 0 1,
+          outputMetric x.1 x.2.1 x.2.2 1 1))
+      (0, 2, 1) := by
   exact (outputMetricEntry_analyticAt 0 0).prod
     ((outputMetricEntry_analyticAt 0 1).prod
       (outputMetricEntry_analyticAt 1 1))
 
-/-- Supporting fact: the assembled metric entries at the analytic base. -/
+/-- The second-leg output metric has entry triple `(0, 0, 1)` at `(0, 2, 1)`. -/
 private lemma metricEntriesForAnalyticity_base :
     metricEntriesForAnalyticity (0, 2, 1) = ((0, 0, 1) : ℝ × ℝ × ℝ) := by
   norm_num [metricEntriesForAnalyticity, outputMetric,
@@ -146,7 +152,9 @@ theorem frameEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
   have houter := RealSymmetric2.analyticOnNhd_frame i j
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
   rw [← metricEntriesForAnalyticity_base] at houter
-  have hcomp := houter.comp metricEntriesForAnalyticity_analyticAt
+  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+    outputMetricTriple_analyticAt
+  have hcomp := houter.comp hmetric
   apply hcomp.congr
   filter_upwards [] with x
   rfl

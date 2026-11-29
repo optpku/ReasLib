@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Order.Filter.Extr
+public import ReasLib.Topology.MetricSpace.Projection
 
 public section
 
@@ -38,6 +39,25 @@ theorem isLeastSquaresSolution_iff (K : H₁ →L[𝕜] H₂) (g : H₂) (f : H�
     K.IsLeastSquaresSolution g f ↔ ∀ h : H₁, ‖K f - g‖ ≤ ‖K h - g‖ := by
   rw [IsLeastSquaresSolution, isMinOn_iff]
   simp [leastSquaresObjective_apply]
+
+/-- A candidate minimizes the residual norm exactly when its image is a best approximation
+to the datum from the range of the map. -/
+theorem isLeastSquaresSolution_iff_isBestApproximation_range
+    (T : H₁ →L[𝕜] H₂) (y : H₂) (x : H₁) :
+    T.IsLeastSquaresSolution y x ↔ IsBestApproximation y (T.range : Set H₂) (T x) := by
+  have hx : T x ∈ T.range := ⟨x, rfl⟩
+  rw [T.isLeastSquaresSolution_iff, isBestApproximation_iff_mem_and_dist_eq_infDist]
+  constructor
+  · intro h
+    refine ⟨hx, le_antisymm ((Metric.le_infDist ⟨T x, hx⟩).2 ?_)
+      (Metric.infDist_le_dist_of_mem hx)⟩
+    rintro _ ⟨z, rfl⟩
+    change dist y (T x) ≤ dist y (T z)
+    simpa only [dist_comm y, dist_eq_norm] using h z
+  · rintro ⟨_, h⟩ z
+    have hz : T z ∈ T.range := ⟨z, rfl⟩
+    rw [← dist_eq_norm, ← dist_eq_norm, dist_comm (T x), dist_comm (T z), h]
+    exact Metric.infDist_le_dist_of_mem hz
 
 /-- Minimizing the squared residual recovers the same least-squares predicate as minimizing the
 residual norm itself. -/

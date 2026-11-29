@@ -3,9 +3,14 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Order.Group.Lattice
+import Mathlib.Probability.Moments.Variance
 
 public section
 
@@ -430,5 +435,45 @@ theorem memLp_iff_bounded_measurable_pairing
         rfl
   · rintro ⟨C, hC⟩
     exact (memLp_and_lpNorm_le_of_bounded_measurable_pairing C hpq hC).1
+
+/-- Under a probability measure on Euclidean space, the square of the expected norm of a bounded
+continuous complex function is at most its expected squared norm, the square-function case of
+Jensen’s inequality. -/
+lemma sq_integral_norm_le_integral_norm_sq {d : ℕ}
+    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
+    (f : BoundedContinuousFunction (EuclideanSpace ℝ (Fin d)) ℂ) :
+    (∫ x, ‖f x‖ ∂μ) ^ 2 ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := by
+  have hnorm_mem : MemLp (fun x ↦ ‖f x‖) 2 μ :=
+    MeasureTheory.MemLp.of_bound f.continuous.norm.measurable.aestronglyMeasurable ‖f‖ <|
+      Filter.Eventually.of_forall fun x => by
+        simpa [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)] using f.norm_coe_le_norm x
+  have hvariance :
+      ProbabilityTheory.variance (fun x ↦ ‖f x‖) μ =
+        ∫ x, ‖f x‖ ^ 2 ∂μ - (∫ x, ‖f x‖ ∂μ) ^ 2 := by
+    simpa using ProbabilityTheory.variance_eq_sub (μ := μ) hnorm_mem
+  have hvariance_nonneg : 0 ≤
+      ∫ x, ‖f x‖ ^ 2 ∂μ - (∫ x, ‖f x‖ ∂μ) ^ 2 := by
+    rw [← hvariance]
+    exact ProbabilityTheory.variance_nonneg (fun x ↦ ‖f x‖) μ
+  linarith
+
+/-- For a bounded continuous complex function on Euclidean space with a probability measure,
+the squared modulus of its integral is at most the integral of its pointwise squared modulus
+by the Cauchy–Schwarz inequality. -/
+lemma normSq_integral_le_integral_normSq {d : ℕ}
+    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
+    (f : BoundedContinuousFunction (EuclideanSpace ℝ (Fin d)) ℂ) :
+    Complex.normSq (∫ x, f x ∂μ) ≤ ∫ x, Complex.normSq (f x) ∂μ := by
+  have hnorm : 0 ≤ ∫ x, ‖f x‖ ∂μ :=
+    integral_nonneg (f := fun x => ‖f x‖) (fun x => norm_nonneg (f x))
+  calc
+    Complex.normSq (∫ x, f x ∂μ) = ‖∫ x, f x ∂μ‖ ^ 2 := by
+      rw [Complex.normSq_eq_norm_sq]
+    _ ≤ (∫ x, ‖f x‖ ∂μ) ^ 2 := by
+      exact (sq_le_sq₀ (norm_nonneg _) hnorm).2 (norm_integral_le_integral_norm _)
+    _ ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := sq_integral_norm_le_integral_norm_sq μ f
+    _ = ∫ x, Complex.normSq (f x) ∂μ := by
+      refine integral_congr_ae <| Filter.Eventually.of_forall fun x => ?_
+      simp [Complex.normSq_eq_norm_sq]
 
 end MeasureTheory

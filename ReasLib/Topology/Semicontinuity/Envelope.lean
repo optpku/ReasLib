@@ -6,7 +6,7 @@ public import ReasLib.Analysis.Order.LiminfAt
 
 public section
 
-universe u
+universe u v
 
 open Filter Set
 
@@ -37,6 +37,52 @@ theorem lowerSemicontinuousEnvelope_apply (f : X → EReal) (x : X) :
     sSup ((fun g : X → EReal ↦ g x) '' lowerSemicontinuousMinorants f)
   exact sSup_apply_eq_sSup_image
 
+/-- At each point, the lower semicontinuous envelope is the indexed supremum of the values
+of all lower semicontinuous minorants of the given extended-real-valued function. -/
+theorem lowerSemicontinuousEnvelope_eq_iSup (f : X → EReal) (x : X) :
+    lowerSemicontinuousEnvelope f x =
+      ⨆ g : {g : X → EReal // LowerSemicontinuous g ∧ g ≤ f}, g.1 x := by
+  rw [lowerSemicontinuousEnvelope_apply]
+  apply le_antisymm
+  · refine sSup_le fun y hy ↦ ?_
+    rcases hy with ⟨g, hg, rfl⟩
+    exact le_iSup_of_le ⟨g, hg⟩ le_rfl
+  · refine iSup_le fun g ↦ ?_
+    exact le_sSup ⟨g.1, g.2, rfl⟩
+
+/-- The lower semicontinuous closure of an extended-real-valued function is its envelope if it
+never takes the value `-∞`, and is constantly `-∞` otherwise. -/
+noncomputable def lowerSemicontinuousClosure (f : X → EReal) : X → EReal :=
+  @ite (X → EReal) (∀ x, f x ≠ (⊥ : EReal)) (Classical.propDecidable _)
+    (lowerSemicontinuousEnvelope f) (fun _ ↦ ⊥)
+
+/-- The lower semicontinuous closure equals the envelope if the function never takes `-∞`. -/
+theorem lowerSemicontinuousClosure_eq_envelope_of_no_bot (f : X → EReal)
+    (h : ∀ x, f x ≠ ⊥) : lowerSemicontinuousClosure f = lowerSemicontinuousEnvelope f := by
+  unfold lowerSemicontinuousClosure
+  exact if_pos h
+
+/-- The lower semicontinuous closure is constantly `-∞` if the function takes `-∞` anywhere. -/
+theorem lowerSemicontinuousClosure_eq_bot_of_exists_bot (f : X → EReal)
+    (h : ∃ x, f x = ⊥) : lowerSemicontinuousClosure f = fun _ ↦ ⊥ := by
+  obtain ⟨x, hx⟩ := h
+  unfold lowerSemicontinuousClosure
+  exact if_neg fun hNoBot ↦ hNoBot x hx
+
+/-- The closure of a bifunction is the curried lower semicontinuous closure of its associated
+function on the product space. -/
+noncomputable def bifunctionClosure {U : Type v} {Y : Type u}
+    [TopologicalSpace U] [TopologicalSpace Y] (F : U → Y → EReal) : U → Y → EReal :=
+  fun a y ↦ lowerSemicontinuousClosure (fun p : U × Y ↦ F p.1 p.2) (a, y)
+
+/-- Evaluating the bifunction closure at two inputs evaluates the lower semicontinuous closure
+of the associated product-space function at the corresponding pair. -/
+theorem bifunctionClosure_apply {U : Type v} {Y : Type u}
+    [TopologicalSpace U] [TopologicalSpace Y] (F : U → Y → EReal) (a : U) (y : Y) :
+    bifunctionClosure F a y =
+      lowerSemicontinuousClosure (fun p : U × Y ↦ F p.1 p.2) (a, y) := by
+  rw [bifunctionClosure]
+
 /-- The constant-on-open-set function with value `ξ` and value `⊥`
 outside is lower semicontinuous. -/
 private lemma lowerSemicontinuous_piecewise_bot
@@ -66,15 +112,8 @@ theorem lowerSemicontinuousHull_isGreatest (f : X → EReal) :
       (lowerSemicontinuousEnvelope f) := by
   have hEnvelope_eq_iSup :
       lowerSemicontinuousEnvelope f =
-        fun x ↦ ⨆ g : {g : X → EReal // g ∈ lowerSemicontinuousMinorants f}, g.1 x := by
-    funext x
-    rw [lowerSemicontinuousEnvelope_apply]
-    apply le_antisymm
-    · refine sSup_le fun y hy ↦ ?_
-      rcases hy with ⟨g, hg, rfl⟩
-      exact le_iSup_of_le ⟨g, hg⟩ le_rfl
-    · refine iSup_le fun g ↦ ?_
-      exact le_sSup ⟨g.1, g.2, rfl⟩
+        fun x ↦ ⨆ g : {g : X → EReal // g ∈ lowerSemicontinuousMinorants f}, g.1 x :=
+    funext (lowerSemicontinuousEnvelope_eq_iSup f)
   -- The hull belongs to the class of lower semicontinuous minorants.
   refine ⟨?_, ?_⟩
   · refine ⟨?_, ?_⟩
@@ -150,3 +189,75 @@ theorem lowerSemicontinuousAt_iff_lowerSemicontinuousHull_eq (f : X → EReal) (
         rfl
 
 end ERealFunction
+
+/-- The pointwise supremum of lower semicontinuous minorants is lower semicontinuous. -/
+private lemma lscHull_candidate_lsc {n : Nat} (f : (Fin n → Real) → EReal) :
+    LowerSemicontinuous (fun x =>
+      ⨆ h :
+        {h : (Fin n → Real) → EReal // LowerSemicontinuous h ∧ h ≤ f}, h.1 x) := by
+  classical
+  refine lowerSemicontinuous_iSup ?_
+  intro h
+  exact h.property.1
+
+/-- The pointwise supremum of lower semicontinuous minorants lies below their majorant. -/
+private lemma lscHull_candidate_le {n : Nat} (f : (Fin n → Real) → EReal) :
+    (fun x =>
+        ⨆ h :
+          {h : (Fin n → Real) → EReal // LowerSemicontinuous h ∧ h ≤ f}, h.1 x) ≤ f := by
+  intro x
+  refine iSup_le ?_
+  intro h
+  exact h.property.2 x
+
+/-- Each lower semicontinuous minorant lies below the pointwise supremum of all such minorants. -/
+private lemma lscHull_candidate_max {n : Nat} {f : (Fin n → Real) → EReal}
+    {h : (Fin n → Real) → EReal} (hh : LowerSemicontinuous h) (hle : h ≤ f) :
+    h ≤
+      (fun x =>
+        ⨆ h' :
+          {h : (Fin n → Real) → EReal // LowerSemicontinuous h ∧ h ≤ f}, h'.1 x) := by
+  intro x
+  exact
+    le_iSup (fun h' :
+        {h : (Fin n → Real) → EReal // LowerSemicontinuous h ∧ h ≤ f} => h'.1 x)
+      ⟨h, hh, hle⟩
+
+/-- Every extended-real-valued coordinate function has a greatest lower semicontinuous
+minorant, witnessed by the pointwise supremum of all its lower semicontinuous minorants. -/
+theorem exists_lowerSemicontinuousHull {n : Nat} (f : (Fin n → Real) → EReal) :
+    ∃ g : (Fin n → Real) → EReal,
+      LowerSemicontinuous g ∧ g ≤ f ∧
+        ∀ h : (Fin n → Real) → EReal, LowerSemicontinuous h → h ≤ f → h ≤ g := by
+  classical
+  let g : (Fin n → Real) → EReal :=
+    fun x =>
+      ⨆ h :
+        {h : (Fin n → Real) → EReal // LowerSemicontinuous h ∧ h ≤ f}, h.1 x
+  refine ⟨g, ?_, ?_, ?_⟩
+  · simpa [g] using (lscHull_candidate_lsc (f := f))
+  · simpa [g] using (lscHull_candidate_le (f := f))
+  · intro h hh hle
+    simpa [g] using (lscHull_candidate_max (f := f) (h := h) hh hle)
+
+/-- The lower semicontinuous hull, chosen from the greatest-minorant specification. -/
+@[expose] noncomputable def lowerSemicontinuousHull {n : Nat} (f : (Fin n → Real) → EReal) :
+    (Fin n → Real) → EReal := by
+  classical
+  exact Classical.choose (exists_lowerSemicontinuousHull (n := n) f)
+
+/-- The chosen lower semicontinuous hull equals the supremum of lower semicontinuous minorants. -/
+theorem lowerSemicontinuousHull_eq_envelope {n : Nat} (f : (Fin n → ℝ) → EReal) :
+    lowerSemicontinuousHull f = ERealFunction.lowerSemicontinuousEnvelope f := by
+  have hHull := Classical.choose_spec (exists_lowerSemicontinuousHull f)
+  have hEnvelope := ERealFunction.lowerSemicontinuousHull_isGreatest f
+  exact le_antisymm (hEnvelope.2 ⟨hHull.1, hHull.2.1⟩)
+    (hHull.2.2 _ hEnvelope.1.1 hEnvelope.1.2)
+
+/-- A lower semicontinuous function equals its lower semicontinuous hull. -/
+lemma lowerSemicontinuousHull_eq_of_lsc {n : Nat} {f : (Fin n → Real) → EReal}
+    (hls : LowerSemicontinuous f) :
+    lowerSemicontinuousHull f = f := by
+  rw [lowerSemicontinuousHull_eq_envelope]
+  have hGreatest := ERealFunction.lowerSemicontinuousHull_isGreatest f
+  exact le_antisymm hGreatest.1.2 (hGreatest.2 ⟨hls, le_rfl⟩)

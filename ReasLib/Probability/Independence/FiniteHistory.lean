@@ -32,6 +32,25 @@ def randomized_block_history (sampled_block : ℕ → ι) (k : ℕ) : Fin k → 
     (sampled_block : ℕ → ι) (k : ℕ) (t : Fin k) :
     randomized_block_history sampled_block k t = sampled_block t := rfl
 
+/-- A process starting from a fixed state and updated deterministically from time, current state
+and current draw factors at each time through the finite history of preceding draws. -/
+theorem exists_history_factorization_of_update
+    {S : Type*} {Ω : Type*} {x : ℕ → Ω → S} {sampled_block : ℕ → Ω → ι}
+    (x0 : S) (step : ℕ → S → ι → S)
+    (h_zero : x 0 = fun _ ↦ x0)
+    (h_step : ∀ n ω, x (n + 1) ω = step n (x n ω) (sampled_block n ω)) :
+    ∀ n, ∃ Φn : (Fin n → ι) → S,
+      ∀ ω, x n ω = Φn (randomized_block_history (fun m ↦ sampled_block m ω) n) := by
+  intro n
+  induction n with
+  | zero =>
+      exact ⟨fun _ ↦ x0, congrFun h_zero⟩
+  | succ n ih =>
+      obtain ⟨Φn, hΦn⟩ := ih
+      refine ⟨fun ξ ↦ step n (Φn (fun j ↦ ξ j.castSucc)) (ξ (Fin.last n)), ?_⟩
+      intro ω
+      rw [h_step, hΦn] <;> rfl
+
 section
 
 variable {Ω : Type v} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -162,8 +181,9 @@ theorem randomized_block_history_current_block_jointlaw
 
 end
 
-/-- Averaging over the current sampled block after freezing the finite history `ξ_{n-1}` gives the
-uniform block average from the source proof. -/
+/-- For measurable independent uniform block samples, the expectation of a real observable
+of the finite history and current block equals the expectation of its uniform average
+over the current block at each history. -/
 theorem randomized_block_history_current_block_average
     [Fintype ι]
     (n : ℕ)
@@ -265,5 +285,61 @@ theorem randomized_block_history_observable_integrable
     exact Integrable.of_finite
   simpa [history, randomized_block_history] using! hψ_int.comp_measurable h_history_meas
 
+/-- A real observable of the preceding block history and the current draw is integrable when the
+draws are measurable into a finite discrete space. The joint variable takes values in
+`(Fin n → ι) × ι`. -/
+theorem randomized_block_history_current_observable_integrable
+    [Finite ι]
+    (n : ℕ) (ψ : (Fin n → ι) → ι → ℝ)
+    (h_sampled_block_measurable : ∀ k, Measurable (sampled_block k)) :
+    Integrable
+      (fun ω ↦
+        ψ
+          (randomized_block_history (fun m ↦ sampled_block m ω) n)
+          (sampled_block n ω))
+      μ := by
+  let history : Ω → Fin n → ι :=
+    fun ω ↦ randomized_block_history (fun m ↦ sampled_block m ω) n
+  let joint : Ω → (Fin n → ι) × ι :=
+    fun ω ↦ (history ω, sampled_block n ω)
+  have h_history_measurable : Measurable history := by
+    -- The finite sampled-block history is measurable coordinatewise.
+    refine measurable_pi_lambda _ fun t ↦ ?_
+    simpa [history, randomized_block_history] using h_sampled_block_measurable t
+  have h_joint_measurable : Measurable joint := by
+    -- The paired history/current-block map is measurable componentwise.
+    simpa [joint] using h_history_measurable.prodMk (h_sampled_block_measurable n)
+  have hψ_integrable :
+      Integrable (fun z : (Fin n → ι) × ι ↦ ψ z.1 z.2) (μ.map joint) := by
+    -- After mapping to the finite discrete joint space, every real observable is integrable.
+    exact Integrable.of_finite
+  simpa [history, joint, randomized_block_history] using!
+    hψ_integrable.comp_measurable h_joint_measurable
+
 end
 
+section
+
+variable {ι : Type u}
+
+/-- A finite block history `ξ : Fin n → ι` together with a current
+block `i` is extended to a full schedule by reusing `i` from time `n` onward. -/
+def rbpgHistoryWithCurrent
+    (n : ℕ) (ξ : Fin n → ι) (i : ι) : ℕ → ι :=
+  fun m ↦ if hm : m < n then ξ ⟨m, hm⟩ else i
+
+/-- On times strictly before `n`, `rbpgHistoryWithCurrent n ξ i`
+recovers the frozen history `ξ`. -/
+@[simp] theorem rbpgHistoryWithCurrent_apply_lt
+    (n : ℕ) (ξ : Fin n → ι) (i : ι) {m : ℕ} (hm : m < n) :
+    rbpgHistoryWithCurrent n ξ i m = ξ ⟨m, hm⟩ := by
+  simp [rbpgHistoryWithCurrent, hm]
+
+/-- At time `n`, `rbpgHistoryWithCurrent n ξ i` returns the current
+block `i`. -/
+@[simp] theorem rbpgHistoryWithCurrent_apply_self
+    (n : ℕ) (ξ : Fin n → ι) (i : ι) :
+    rbpgHistoryWithCurrent n ξ i n = i := by
+  simp [rbpgHistoryWithCurrent]
+
+end

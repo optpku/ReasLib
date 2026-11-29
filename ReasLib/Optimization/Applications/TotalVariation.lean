@@ -283,6 +283,37 @@ edges. -/
               (one_dimensional_total_variation_odd_edge i)| : ℝ) : EReal) :=
   rfl
 
+/-- The positive-weight odd-edge total-variation penalty equals the even-edge penalty
+on the tail, since dropping the first coordinate shifts each odd-start edge to an even start. -/
+theorem odd_edge_penalty_eq_even_edge_penalty_tail
+    (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 1))) :
+    one_dimensional_total_variation_odd_edge_penalty lam x =
+      one_dimensional_total_variation_even_edge_penalty lam (WithLp.toLp 2 (Fin.tail x)) := by
+  -- Expand both penalties and identify the same adjacent differences after the index shift.
+  rw [one_dimensional_total_variation_odd_edge_penalty_apply,
+    one_dimensional_total_variation_even_edge_penalty_apply]
+  congr 2
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [one_dimensional_total_variation_difference_operator_apply_edge,
+    one_dimensional_total_variation_difference_operator_apply_edge]
+  have hleft :
+      one_dimensional_total_variation_edge_left
+          (one_dimensional_total_variation_odd_edge i) =
+        (one_dimensional_total_variation_edge_left
+          (one_dimensional_total_variation_even_edge i)).succ := by
+    apply Fin.ext
+    simp [one_dimensional_total_variation_odd_edge, one_dimensional_total_variation_even_edge]
+  have hright :
+      one_dimensional_total_variation_edge_right
+          (one_dimensional_total_variation_odd_edge i) =
+        (one_dimensional_total_variation_edge_right
+          (one_dimensional_total_variation_even_edge i)).succ := by
+    apply Fin.ext
+    simp [one_dimensional_total_variation_odd_edge, one_dimensional_total_variation_even_edge]
+  rw [hleft, hright]
+  simp [Fin.tail]
+
 /-- The left endpoint of the `i`-th even-starting edge is the coordinate `2 i`. -/
 @[simp] theorem one_dimensional_total_variation_even_edge_left_val (i : Fin (n / 2)) :
     (one_dimensional_total_variation_edge_left (one_dimensional_total_variation_even_edge i)).1 =

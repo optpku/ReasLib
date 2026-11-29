@@ -187,3 +187,79 @@ public lemma AffineMap.lineMap_notMem_segment_of_linearIndependent_sub
     exact huOutside (hu_eq ▸ left_mem_segment ℝ v w)
   have hs_one : s = 1 := (AffineMap.lineMap_eq_right_iff.mp hEq).resolve_left hu_ne_v
   exact hs.2.ne hs_one
+
+/-- A point lies in the open segment from `x` to `y` exactly when it is their affine
+combination with a weight strictly between zero and one on `y`. -/
+public theorem mem_openSegment_iff_exists_param
+    {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddRightMono 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] {x y z : E} :
+    z ∈ openSegment 𝕜 x y ↔
+      ∃ t ∈ Set.Ioo (0 : 𝕜) 1, (1 - t) • x + t • y = z := by
+  rw [openSegment_eq_image, Set.mem_image]
+
+/-- A point lies in the open segment from `x` to `y` exactly when it is their
+linear combination with two positive coefficients that sum to one. -/
+public theorem mem_openSegment_iff_pos_coefficients
+    {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
+    {x y z : E} :
+    z ∈ openSegment 𝕜 x y ↔
+      ∃ a b : 𝕜, 0 < a ∧ 0 < b ∧ a + b = 1 ∧ a • x + b • y = z :=
+  Iff.rfl
+
+open scoped Pointwise in
+/-- Scaling the points of an open segment gives the open segment between the scaled
+endpoints, including when the scalar is zero or the endpoints coincide. -/
+public theorem smul_openSegment
+    {𝕜 E : Type*} [CommSemiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+    (c : 𝕜) (x y : E) : c • openSegment 𝕜 x y = openSegment 𝕜 (c • x) (c • y) := by
+  have hsmul (a : 𝕜) (v : E) : c • (a • v) = a • (c • v) := by
+    rw [smul_smul, smul_smul, mul_comm c a]
+  ext z
+  constructor
+  · rintro ⟨w, ⟨a, b, ha, hb, hab, rfl⟩, rfl⟩
+    exact ⟨a, b, ha, hb, hab, by simp only [smul_add, hsmul a x, hsmul b y]⟩
+  · rintro ⟨a, b, ha, hb, hab, rfl⟩
+    exact ⟨a • x + b • y, ⟨a, b, ha, hb, hab, rfl⟩, by
+      simp only [smul_add, hsmul a x, hsmul b y]⟩
+
+/-- Among `r` and `1 - r`, one lies across `1 / 2` from `t`, so the
+midpoint parameter `1 / 2` belongs to the scalar segment from `t` to that chosen coefficient. -/
+public lemma AffineMap.exists_lineMap_eq_half_of_complement
+    {r t : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) 1) (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    ∃ q s : ℝ, (q = r ∨ q = 1 - r) ∧ s ∈ Set.Icc (0 : ℝ) 1 ∧
+      AffineMap.lineMap t q s = (1 / 2 : ℝ) := by
+  rcases hr with ⟨hr0, hr1⟩
+  rcases ht with ⟨ht0, ht1⟩
+  -- Choose whichever of `r` or `1 - r` puts `1 / 2` in the unordered interval with `t`.
+  by_cases ht_half : t ≤ (1 / 2 : ℝ)
+  · by_cases hr_half : (1 / 2 : ℝ) ≤ r
+    · have hmid_seg : (1 / 2 : ℝ) ∈ segment ℝ t r := by
+        rw [segment_eq_uIcc]
+        exact Set.mem_uIcc_of_le ht_half hr_half
+      rw [segment_eq_image_lineMap (𝕜 := ℝ) t r] at hmid_seg
+      rcases hmid_seg with ⟨s, hs, hs_eq⟩
+      exact ⟨r, s, Or.inl rfl, hs, hs_eq⟩
+    · have hr_half' : r < (1 / 2 : ℝ) := lt_of_not_ge hr_half
+      have hhalf_one_sub : (1 / 2 : ℝ) ≤ 1 - r := by linarith
+      have hmid_seg : (1 / 2 : ℝ) ∈ segment ℝ t (1 - r) := by
+        rw [segment_eq_uIcc]
+        exact Set.mem_uIcc_of_le ht_half hhalf_one_sub
+      rw [segment_eq_image_lineMap (𝕜 := ℝ) t (1 - r)] at hmid_seg
+      rcases hmid_seg with ⟨s, hs, hs_eq⟩
+      exact ⟨1 - r, s, Or.inr rfl, hs, hs_eq⟩
+  · have ht_half' : (1 / 2 : ℝ) < t := lt_of_not_ge ht_half
+    by_cases hr_half : r ≤ (1 / 2 : ℝ)
+    · have hmid_seg : (1 / 2 : ℝ) ∈ segment ℝ t r := by
+        rw [segment_eq_uIcc]
+        exact Set.mem_uIcc_of_ge hr_half ht_half'.le
+      rw [segment_eq_image_lineMap (𝕜 := ℝ) t r] at hmid_seg
+      rcases hmid_seg with ⟨s, hs, hs_eq⟩
+      exact ⟨r, s, Or.inl rfl, hs, hs_eq⟩
+    · have hr_half' : (1 / 2 : ℝ) < r := lt_of_not_ge hr_half
+      have hone_sub_le : 1 - r ≤ (1 / 2 : ℝ) := by linarith
+      have hmid_seg : (1 / 2 : ℝ) ∈ segment ℝ t (1 - r) := by
+        rw [segment_eq_uIcc]
+        exact Set.mem_uIcc_of_ge hone_sub_le ht_half'.le
+      rw [segment_eq_image_lineMap (𝕜 := ℝ) t (1 - r)] at hmid_seg
+      rcases hmid_seg with ⟨s, hs, hs_eq⟩
+      exact ⟨1 - r, s, Or.inr rfl, hs, hs_eq⟩

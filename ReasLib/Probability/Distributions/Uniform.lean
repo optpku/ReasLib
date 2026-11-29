@@ -1,10 +1,14 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.HasLaw
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -100,5 +104,87 @@ theorem pdf_toReal_ae_eq_uniform_angle
   · have hmem' : x ∉ Set.Icc 0 (2 * Real.pi) := fun hxIcc ↦ hmem (Eq.mp hxset hxIcc)
     have hx : ¬ (0 < x ∧ x < 2 * Real.pi) := hmem
     rw [Set.indicator_of_notMem hmem', if_neg hx, ENNReal.toReal_zero]
+
+/-- For a nonzero natural radius, the normalized restriction of Lebesgue measure to `[-n,n]` is a
+probability measure. -/
+private lemma uniformSymmetricInterval_isProbabilityMeasure {n : ℕ} (hn : n ≠ 0) :
+    IsProbabilityMeasure
+      (ENNReal.ofReal (1 / (2 * n : ℝ)) • volume.restrict (Set.Icc (-(n : ℝ)) n)) := by
+  -- Compute the total mass of the normalized restriction measure on `[-n,n]`.
+  rw [isProbabilityMeasure_iff]
+  calc
+    (ENNReal.ofReal (1 / (2 * n : ℝ)) • volume.restrict (Set.Icc (-(n : ℝ)) n)) Set.univ
+        = ENNReal.ofReal (1 / (2 * n : ℝ)) * volume (Set.Icc (-(n : ℝ)) n) := by
+            simp [Measure.smul_apply]
+    _ = ENNReal.ofReal (1 / (2 * n : ℝ)) * ENNReal.ofReal ((n : ℝ) + n) := by
+          simp [Real.volume_Icc]
+    _ = ENNReal.ofReal ((1 / (2 * n : ℝ)) * ((n : ℝ) + n)) := by
+          rw [← ENNReal.ofReal_mul]
+          positivity
+    _ = 1 := by
+          have hnreal : (n : ℝ) ≠ 0 := by
+            exact_mod_cast hn
+          have hmul : (1 / (2 * n : ℝ)) * ((n : ℝ) + n) = 1 := by
+            field_simp [hnreal]
+            ring
+          rw [hmul]
+          norm_num
+
+/-- The uniform probability law on the symmetric interval `[-n,n]`, with the degenerate case
+`n = 0` realized as the Dirac law at `0`. -/
+noncomputable def uniformSymmetricInterval (n : ℕ) : ProbabilityMeasure ℝ :=
+  if h : n = 0 then
+    diracProba 0
+  else
+    ⟨ENNReal.ofReal (1 / (2 * n : ℝ)) • volume.restrict (Set.Icc (-(n : ℝ)) n),
+      uniformSymmetricInterval_isProbabilityMeasure h⟩
+
+/-- The uniform probability law of radius zero is the Dirac law at zero. -/
+theorem uniformSymmetricInterval_zero :
+    uniformSymmetricInterval 0 = diracProba (0 : ℝ) := by
+  simp [uniformSymmetricInterval]
+
+-- Proof sketch: unfold the definition and simplify the nonzero branch.
+/-- On a nondegenerate interval, the law `uniformSymmetricInterval n` has as underlying measure
+the normalized restriction of Lebesgue measure to `[-n,n]`. -/
+theorem uniformSymmetricInterval_toMeasure_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
+    (uniformSymmetricInterval n : Measure ℝ) =
+      ENNReal.ofReal (1 / (2 * n : ℝ)) •
+        volume.restrict (Set.Icc (-(n : ℝ)) n) := by
+  simp [uniformSymmetricInterval, hn]
+
+/-- For a nonzero radius `n` and `0 ≤ R ≤ n`, the symmetric uniform law assigns mass
+`ENNReal.ofReal (R / n)` to the centered interval `[-R,R]`. -/
+theorem uniformSymmetricInterval_apply_Icc_of_le {n : ℕ} (hn : n ≠ 0)
+    {R : ℝ} (_hRnonneg : 0 ≤ R) (hRle : R ≤ n) :
+    (uniformSymmetricInterval n : Measure ℝ) (Set.Icc (-R) R) =
+      ENNReal.ofReal (R / n) := by
+  -- Rewrite to the normalized restriction measure on `[-n,n]`.
+  rw [uniformSymmetricInterval_toMeasure_of_ne_zero hn]
+  have hmeas : MeasurableSet (Set.Icc (-R) R) := isClosed_Icc.measurableSet
+  have hinter :
+      Set.Icc (-R) R ∩ Set.Icc (-(n : ℝ)) (n : ℝ) = Set.Icc (-R) R := by
+    ext x
+    constructor
+    · intro hx
+      exact hx.1
+    · intro hx
+      refine ⟨hx, ?_⟩
+      constructor
+      · exact le_trans (neg_le_neg hRle) hx.1
+      · exact le_trans hx.2 hRle
+  have hnreal : (n : ℝ) ≠ 0 := by
+    exact_mod_cast hn
+  -- The restriction contributes exactly the interval length `2R`.
+  rw [Measure.smul_apply, Measure.restrict_apply hmeas, hinter, Real.volume_Icc]
+  calc
+    ENNReal.ofReal (1 / (2 * n : ℝ)) * ENNReal.ofReal (R - (-R))
+        = ENNReal.ofReal ((1 / (2 * n : ℝ)) * (R - (-R))) := by
+            rw [← ENNReal.ofReal_mul]
+            positivity
+    _ = ENNReal.ofReal (R / n) := by
+      congr 1
+      field_simp [hnreal]
+      ring
 
 end ProbabilityTheory

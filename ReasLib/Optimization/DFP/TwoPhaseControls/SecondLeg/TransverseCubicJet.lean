@@ -19,7 +19,7 @@ open scoped Topology
 namespace DFP.SecondLeg
 
 /-- The low second-leg gradient factor as a scalar function of signed scale and transverse coordinates. -/
-def lowGradientFactor (x : ℝ × ℝ × ℝ) : ℝ :=
+@[expose] def lowGradientFactor (x : ℝ × ℝ × ℝ) : ℝ :=
   (gradientFactors x.1 x.2.1 x.2.2).1
 
 /-- The low second-leg gradient factor is analytic at the canceled base point. -/
@@ -31,7 +31,7 @@ theorem lowGradientFactor_analyticAt :
   rfl
 
 /-- The transverse Fréchet derivative of the low second-leg gradient factor, viewed as a family in the signed scale. -/
-def lowGradientTransverseFDerivFamily
+@[expose] def lowGradientTransverseFDerivFamily
     (z : ℝ × ℝ) (ε : ℝ) : (ℝ × ℝ) →L[ℝ] ℝ :=
   fderiv ℝ (fun w : ℝ × ℝ ↦ (gradientFactors ε w.1 w.2).1) z
 

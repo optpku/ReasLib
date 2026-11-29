@@ -156,6 +156,54 @@ theorem postcomp_def {m : ℕ} (g : F → G) (J : FiniteTaylorJet ℝ E F m) :
   -- This equality unfolds the postcomposition construction.
   rfl
 
+/-- Postcompose every coefficient of a finite Taylor jet with a continuous
+linear map. -/
+def postcompContinuousLinearMap {m : ℕ} (L : F →L[ℝ] G)
+    (J : FiniteTaylorJet ℝ E F m) : FiniteTaylorJet ℝ E G m where
+  coeff n := L.compContinuousMultilinearMap (J.coeff n)
+
+/-- Coefficients of a continuously linear postcomposition are obtained by
+postcomposing the original coefficient maps. -/
+theorem coeff_postcompContinuousLinearMap {m : ℕ} (L : F →L[ℝ] G)
+    (J : FiniteTaylorJet ℝ E F m) (n : Fin (m + 1)) :
+    (postcompContinuousLinearMap L J).coeff n =
+      L.compContinuousMultilinearMap (J.coeff n) := by
+  rfl
+
+/-- Evaluating a continuously linear postcomposition commutes with the map. -/
+theorem eval_postcompContinuousLinearMap {m : ℕ} (L : F →L[ℝ] G)
+    (J : FiniteTaylorJet ℝ E F m) (h : E) :
+    (postcompContinuousLinearMap L J).eval h = L (J.eval h) := by
+  rw [eval_eq_sum, eval_eq_sum, map_sum]
+  simp only [coeff_postcompContinuousLinearMap,
+    ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply]
+
+/-- The remainder of a continuously linear postcomposition is the image of
+the original remainder. -/
+theorem remainder_postcompContinuousLinearMap {m : ℕ} (L : F →L[ℝ] G)
+    (J : FiniteTaylorJet ℝ E F m) (f : E → F) (a h : E) :
+    (postcompContinuousLinearMap L J).remainder (fun z => L (f z)) a h =
+      L (J.remainder f a h) := by
+  rw [remainder_def, remainder_def, eval_postcompContinuousLinearMap, map_sub]
+
+/-- Evaluation of a product jet is the pair of the two evaluations. -/
+theorem eval_prod {m : ℕ} (P : FiniteTaylorJet ℝ E F m)
+    (Q : FiniteTaylorJet ℝ E G m) (h : E) :
+    (prod P Q).eval h = (P.eval h, Q.eval h) := by
+  rw [eval_eq_sum]
+  simp only [coeff_prod, ContinuousMultilinearMap.prod_apply]
+  apply Prod.ext
+  · simp only [Prod.fst_sum, eval_eq_sum]
+  · simp only [Prod.snd_sum, eval_eq_sum]
+
+/-- The remainder of a product jet is the pair of the two component remainders. -/
+theorem remainder_prod {m : ℕ} (P : FiniteTaylorJet ℝ E F m)
+    (Q : FiniteTaylorJet ℝ E G m) (f : E → F) (g : E → G) (a h : E) :
+    (prod P Q).remainder (fun z => (f z, g z)) a h =
+      (P.remainder f a h, Q.remainder g a h) := by
+  rw [remainder_def, remainder_def, remainder_def, eval_prod]
+  rfl
+
 end RealPostcomposition
 
 section AlgebraOperations

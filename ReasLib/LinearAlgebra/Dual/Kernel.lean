@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 public section
 
@@ -66,3 +69,97 @@ theorem submodule_finrank_inf_ker_add_one_of_eval_one
         = Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) + 1 := by
             rw [hfin]
     _ = Module.finrank ℝ ↥D := hdim
+
+/-- Equality of the ambient kernel cuts `D ⊓ ker L` pulls back to
+equality of the subtype kernels of the restricted maps. -/
+lemma LinearMap.ker_domRestrict_eq_of_inf_ker_eq
+    {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (D : Submodule ℝ E)
+    (L₁ L₂ : E →ₗ[ℝ] ℝ)
+    (hinf : D ⊓ LinearMap.ker L₁ = D ⊓ LinearMap.ker L₂) :
+    LinearMap.ker (L₁.domRestrict D) = LinearMap.ker (L₂.domRestrict D) := by
+  have hmap₁ :
+      (LinearMap.ker (L₁.domRestrict D)).map D.subtype = D ⊓ LinearMap.ker L₁ := by
+    -- Rewrite the restricted kernel in the ambient module where the comparison is stable.
+    rw [LinearMap.ker_domRestrict, Submodule.map_comap_subtype]
+  have hmap₂ :
+      (LinearMap.ker (L₂.domRestrict D)).map D.subtype = D ⊓ LinearMap.ker L₂ := by
+    -- The same normalization applies to the second restricted functional.
+    rw [LinearMap.ker_domRestrict, Submodule.map_comap_subtype]
+  -- Pull the ambient equality back through the injective subtype embedding.
+  apply Submodule.map_injective_of_injective D.subtype_injective
+  calc
+    (LinearMap.ker (L₁.domRestrict D)).map D.subtype = D ⊓ LinearMap.ker L₁ := hmap₁
+    _ = D ⊓ LinearMap.ker L₂ := hinf
+    _ = (LinearMap.ker (L₂.domRestrict D)).map D.subtype := hmap₂.symm
+
+/-- A codimension-one submodule of `D` contained in the kernel of `L` equals the kernel cut
+of `D` by `L` if `L` is nonzero at some point of `D`. -/
+lemma Submodule.eq_inf_ker_of_finrank_add_one_eq
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (F D : Submodule ℝ E)
+    (L : E →ₗ[ℝ] ℝ)
+    (hFD : F ≤ D)
+    (hFker : F ≤ LinearMap.ker L)
+    (hcodim : Module.finrank ℝ F + 1 = Module.finrank ℝ D)
+    {w : E}
+    (hwD : w ∈ D)
+    (hw_ne : L w ≠ 0) :
+    F = D ⊓ LinearMap.ker L := by
+  let wOne : E := (L w)⁻¹ • w
+  have hwOneD : wOne ∈ D := by
+    exact D.smul_mem (L w)⁻¹ hwD
+  have hwOne_eval : L wOne = 1 := by
+    dsimp [wOne]
+    simp [hw_ne]
+  have hinter_codim :
+      Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1 = Module.finrank ℝ ↥D :=
+    submodule_finrank_inf_ker_add_one_of_eval_one D L hwOneD hwOne_eval
+  have hfinrank :
+      Module.finrank ℝ F = Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) := by
+    omega
+  -- Both the ambient-direction and kernel conditions hold on every direction of `F`.
+  exact Submodule.eq_of_le_of_finrank_eq (fun v hv ↦ ⟨hFD hv, hFker hv⟩) hfinrank
+
+/-- Two real linear functionals with the same kernel cut on a submodule and a common point of
+strict negativity on that submodule are positive scalar multiples there. -/
+lemma LinearMap.exists_pos_smul_on_submodule_of_inf_ker_eq
+    {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (D : Submodule ℝ E)
+    (f g : E →ₗ[ℝ] ℝ)
+    {w : E}
+    (hwD : w ∈ D)
+    (hfw : f w < 0)
+    (hgw : g w < 0)
+    (hker : D ⊓ LinearMap.ker f = D ⊓ LinearMap.ker g) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ {x : E}, x ∈ D → f x = lam * g x := by
+  let lam : ℝ := f w / g w
+  have hgw_ne : g w ≠ 0 := ne_of_lt hgw
+  have hlam_pos : 0 < lam := by
+    dsimp [lam]
+    exact div_pos_of_neg_of_neg hfw hgw
+  refine ⟨lam, hlam_pos, ?_⟩
+  intro x hxD
+  let z : E := x - (g x / g w) • w
+  have hzD : z ∈ D := by
+    dsimp [z]
+    exact D.sub_mem hxD (D.smul_mem _ hwD)
+  have hzg : g z = 0 := by
+    dsimp [z]
+    simp only [map_sub, map_smul, smul_eq_mul]
+    field_simp
+    ring
+  have hz_common : z ∈ D ⊓ LinearMap.ker g := ⟨hzD, hzg⟩
+  have hzf : f z = 0 := by
+    have hz_common' : z ∈ D ⊓ LinearMap.ker f := by
+      rw [hker]
+      exact hz_common
+    exact hz_common'.2
+  have hrelation : f x - (g x / g w) * f w = 0 := by
+    simpa only [z, map_sub, map_smul, smul_eq_mul] using hzf
+  -- Solving the one-dimensional quotient relation gives the common positive scale.
+  calc
+    f x = (g x / g w) * f w := by linarith
+    _ = lam * g x := by
+      dsimp [lam]
+      field_simp

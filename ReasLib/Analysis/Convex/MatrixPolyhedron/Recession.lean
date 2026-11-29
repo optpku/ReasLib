@@ -3,6 +3,12 @@ module
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone.Closed
 public import ReasLib.Analysis.Convex.RecessionCone.BoundedSum
+public import ReasLib.Analysis.Convex.Polyhedral
+public import ReasLib.Analysis.Convex.Polytope
+public import ReasLib.Analysis.Convex.RecessionCone.Dimension
+import ReasLib.LinearAlgebra.AffineSubspace.Direction
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Matrix.Dual
 import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 import ReasLib.Optimization.LinearProgramming.StrictFeasibility
 import Mathlib.Analysis.Normed.Module.Convex
@@ -229,3 +235,171 @@ theorem primal_feasible_region_add_neg_recessionCone_eq_restricted_rows
     · simpa using htd_rec
     · ext i
       simp
+
+/-- A real matrix feasible region with positive affine dimension is nonempty. -/
+lemma polyhedron_nonempty_of_pos_dim
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hP_dim : 0 < polyhedronDim (primal_feasible_region A b)) :
+    (primal_feasible_region A b).Nonempty := by
+  by_contra hP_empty
+  have hP_dim_zero : polyhedronDim (primal_feasible_region A b) = 0 := by
+    simp [polyhedronDim, Set.not_nonempty_iff_eq_empty.mp hP_empty]
+  rw [hP_dim_zero] at hP_dim
+  exact Nat.lt_irrefl 0 hP_dim
+
+/-- If a real matrix feasible region is a polytope of positive affine dimension,
+its recession dimension is strictly smaller than its affine dimension. -/
+lemma recessionConeDim_lt_polyhedronDim_of_polytope_pos_dim
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hP_polytope : (primal_feasible_region A b).IsPolytope ℝ)
+    (hP_dim : 0 < polyhedronDim (primal_feasible_region A b)) :
+    recessionConeDim (primal_feasible_region A b) < polyhedronDim (primal_feasible_region A b) := by
+  have hrec_zero := hP_polytope.isBounded.recessionCone_eq_singleton_zero
+    (polyhedron_nonempty_of_pos_dim A b hP_dim)
+  have hrec_dim_zero : recessionConeDim (primal_feasible_region A b) = 0 := by
+    simp [recessionConeDim, hrec_zero]
+  rwa [hrec_dim_zero]
+
+/-- The strict dimension gap rules out the empty polyhedron. -/
+lemma polyhedron_nonempty_of_dim_gt_dim_recession
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hdim : polyhedronDim (primal_feasible_region A b) > recessionConeDim (primal_feasible_region A b)) :
+    (primal_feasible_region A b).Nonempty := by
+  by_contra h_empty
+  have hpoly_dim :
+      polyhedronDim (primal_feasible_region A b) = 0 := by
+    -- The affine span of the empty set has zero-dimensional direction.
+    simp [polyhedronDim, Set.not_nonempty_iff_eq_empty.mp h_empty]
+  have hrec_dim :
+      recessionConeDim (primal_feasible_region A b) = n := by
+    -- The recession cone of the empty set is all of `ℝ^n`.
+    have hrec_univ : recessionCone ℝ (primal_feasible_region A b) = Set.univ := by
+      ext r
+      rw [mem_recessionCone_iff]
+      simp [Set.not_nonempty_iff_eq_empty.mp h_empty]
+    calc
+      recessionConeDim (primal_feasible_region A b)
+          = Module.finrank ℝ (Submodule.span ℝ (Set.univ : Set (Fin n → ℝ))) := by
+              rw [recessionConeDim, hrec_univ]
+      _ = Module.finrank ℝ (⊤ : Submodule ℝ (Fin n → ℝ)) := by
+            rw [Submodule.span_univ]
+      _ = n := by
+            simp
+  rw [hpoly_dim, hrec_dim] at hdim
+  exact (Nat.not_lt_zero n) hdim
+
+/-- Every recession direction is a difference of two points in the
+affine hull of the polyhedron. -/
+lemma recessionCone_subset_affineSpan_direction
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hP_nonempty : (primal_feasible_region A b).Nonempty) :
+    recessionCone ℝ (primal_feasible_region A b) ⊆
+      (affineSpan ℝ (primal_feasible_region A b)).direction := by
+  intro r hr
+  obtain ⟨x₀, hx₀P⟩ := hP_nonempty
+  have hx₀_aff :
+      x₀ ∈ affineSpan ℝ (primal_feasible_region A b) :=
+    mem_affineSpan ℝ hx₀P
+  have hx₀rP :
+      x₀ + r ∈ primal_feasible_region A b := by
+    -- A recession direction keeps the chosen feasible base point feasible.
+    rw [mem_recessionCone_iff] at hr
+    simpa using hr hx₀P 1 zero_le_one
+  have hx₀r_aff :
+      x₀ + r ∈ affineSpan ℝ (primal_feasible_region A b) :=
+    mem_affineSpan ℝ hx₀rP
+  -- The direction vector is the difference of two points in the affine span.
+  simpa using AffineSubspace.vsub_mem_direction hx₀r_aff hx₀_aff
+
+/-- The recession span is a proper subspace of the affine-span
+direction under the stated dimension gap. -/
+lemma recession_cone_span_lt_affineSpan_direction
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hdim : polyhedronDim (primal_feasible_region A b) > recessionConeDim (primal_feasible_region A b)) :
+    Submodule.span ℝ (recessionCone ℝ (primal_feasible_region A b)) <
+      (affineSpan ℝ (primal_feasible_region A b)).direction := by
+  have hP_nonempty :
+      (primal_feasible_region A b).Nonempty :=
+    polyhedron_nonempty_of_dim_gt_dim_recession A b hdim
+  have hle :
+      Submodule.span ℝ (recessionCone ℝ (primal_feasible_region A b)) ≤
+        (affineSpan ℝ (primal_feasible_region A b)).direction := by
+    -- Span membership reduces to the pointwise recession-direction inclusion.
+    rw [Submodule.span_le]
+    intro r hr
+    exact recessionCone_subset_affineSpan_direction A b hP_nonempty hr
+  have hfinrank_lt :
+      Module.finrank ℝ (Submodule.span ℝ (recessionCone ℝ (primal_feasible_region A b))) <
+        Module.finrank ℝ (affineSpan ℝ (primal_feasible_region A b)).direction := by
+    simpa [polyhedronDim, recessionConeDim] using hdim
+  have hne :
+      Submodule.span ℝ (recessionCone ℝ (primal_feasible_region A b)) ≠
+        (affineSpan ℝ (primal_feasible_region A b)).direction := by
+    -- Equal finite-dimensional subspaces would have equal finrank.
+    intro hEq
+    rw [hEq] at hfinrank_lt
+    exact lt_irrefl _ hfinrank_lt
+  exact lt_of_le_of_ne hle hne
+
+/-- The dimension gap yields a linear functional that vanishes on the
+recession cone but is not constant on the polyhedron. -/
+lemma exists_nonconstant_functional_vanishing_on_recession_cone
+    {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (hdim : polyhedronDim (primal_feasible_region A b) > recessionConeDim (primal_feasible_region A b)) :
+    ∃ e : Fin n → ℝ,
+      (∀ r ∈ recessionCone ℝ (primal_feasible_region A b), e ⬝ᵥ r = 0) ∧
+      ¬ ∃ δ : ℝ, ∀ x ∈ primal_feasible_region A b, e ⬝ᵥ x = δ := by
+  let P := primal_feasible_region A b
+  let L : Submodule ℝ (Fin n → ℝ) := Submodule.span ℝ (recessionCone ℝ P)
+  let D : Submodule ℝ (Fin n → ℝ) := (affineSpan ℝ P).direction
+  have hlt : L < D := by
+    -- Convert the dimension gap into a strict subspace inclusion.
+    simpa [L, D, P] using recession_cone_span_lt_affineSpan_direction A b hdim
+  obtain ⟨v, hvD, hvL⟩ := SetLike.exists_of_lt hlt
+  obtain ⟨φ, hφv, hLker⟩ := Submodule.exists_le_ker_of_notMem hvL
+  let e : Fin n → ℝ := (dotProductEquiv ℝ (Fin n)).symm φ
+  have he_apply (z : Fin n → ℝ) : e ⬝ᵥ z = φ z := by
+    -- `dotProductEquiv` identifies linear forms with row vectors.
+    have hphi : (dotProductEquiv ℝ (Fin n)) e = φ := by
+      simp [e]
+    simpa using congrArg (fun ψ => ψ z) hphi
+  refine ⟨e, ?_, ?_⟩
+  · intro r hr
+    have hrL : r ∈ L := Submodule.subset_span hr
+    have hrker : r ∈ LinearMap.ker φ := hLker hrL
+    exact (he_apply r).trans (LinearMap.mem_ker.mp hrker)
+  · rintro ⟨δ, hδ⟩
+    have hker : D ≤ LinearMap.ker φ :=
+      φ.affineSpan_direction_le_ker_of_eq_on (S := P) (b := δ)
+        (fun {x} hx ↦ (he_apply x).symm.trans (hδ x hx))
+    exact hφv (hker hvD)
+
+open scoped Pointwise BigOperators Matrix
+
+section
+
+variable {n : ℕ}
+
+/-- the recession cone of a nonempty polyhedron is polyhedral. -/
+lemma recessionCone_isPolyhedral_of_polyhedron_nonempty
+    (P : Set (Fin n → ℝ))
+    (hP_polyhedron : is_polyhedron P)
+    (hP_nonempty : P.Nonempty) :
+    is_polyhedral_cone (recessionCone ℝ P) := by
+  rcases hP_polyhedron with ⟨m, A, b, rfl⟩
+  rw [polyhedron_recessionCone_eq_homogeneous_solution_set A b hP_nonempty]
+  exact (is_polyhedral_cone_iff).2 ⟨m, A, rfl⟩
+
+end

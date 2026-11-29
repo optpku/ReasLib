@@ -11,6 +11,31 @@ universe u v
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
+/-- A continuous path in the base of a covering map has a unique continuous lift starting at
+any prescribed point over the initial value of the path. -/
+theorem IsCoveringMap.existsUnique_liftPath {p : E → B} (cov : IsCoveringMap p)
+    (γ : C(I, B)) (e : E) (h₀ : γ 0 = p e) :
+    ∃! Γ : C(I, E), p ∘ Γ = γ ∧ Γ 0 = e := by
+  refine ⟨cov.liftPath γ e h₀, ⟨cov.liftPath_lifts γ e h₀, cov.liftPath_zero γ e h₀⟩, ?_⟩
+  intro Γ hΓ
+  exact (cov.eq_liftPath_iff' h₀).2 hΓ
+
+/-- For a covering map with simply connected total space, the endpoint of the lift from a
+fixed point over `x` determines the homotopy class of a path from `x` to `y`. -/
+theorem IsCoveringMap.monodromy_injective_of_simplyConnected [SimplyConnectedSpace E]
+    {p : E → B} (cov : IsCoveringMap p) {x y : B} (e : p ⁻¹' {x}) :
+    Function.Injective (fun γ : Path.Homotopic.Quotient x y ↦ cov.monodromy γ e) := by
+  intro γ₀ γ₁ h
+  have hend : (cov.monodromy γ₀ e).1 = (cov.monodromy γ₁ e).1 :=
+    congrArg Subtype.val h
+  have hlift : cov.liftPathQuotient γ₀ e = (cov.liftPathQuotient γ₁ e).cast rfl hend :=
+    Subsingleton.elim _ _
+  have hproject := congrArg
+    (fun q : Path.Homotopic.Quotient e.1 (cov.monodromy γ₀ e).1 ↦
+      (q.map ⟨p, cov.continuous⟩).cast e.2.symm (cov.monodromy γ₀ e).2.symm) hlift
+  simpa only [Path.Homotopic.Quotient.map_cast, cov.map_liftPathQuotient,
+    Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_rfl_rfl] using hproject
+
 namespace IsPathConnectedCoveringMap
 
 variable {p : E → B}
@@ -20,10 +45,6 @@ over its initial value determine a unique continuous lift starting at that point
 theorem existsUnique_liftPath (hp : IsPathConnectedCoveringMap p) (gamma : C(I, B)) (e : E)
     (h0 : gamma 0 = p e) :
     ∃! Gamma : C(I, E), p ∘ Gamma = gamma ∧ Gamma 0 = e := by
-  -- Use the ordinary covering map's lift and characterize it by its projection and initial point.
-  refine ⟨hp.isCoveringMap.liftPath gamma e h0, ?_, ?_⟩
-  · exact ⟨hp.isCoveringMap.liftPath_lifts gamma e h0, hp.isCoveringMap.liftPath_zero gamma e h0⟩
-  · intro Gamma hGamma
-    exact (hp.isCoveringMap.eq_liftPath_iff' h0).2 hGamma
+  exact hp.isCoveringMap.existsUnique_liftPath gamma e h0
 
 end IsPathConnectedCoveringMap

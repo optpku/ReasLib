@@ -32,7 +32,7 @@ namespace ReasLib.Optimization.IntegerProgramming.BasisReduction
 @[expose] def basis_reduction_condition_i {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : Basis (Fin n) ℝ E) : Prop :=
   ∀ ⦃j k : Fin n⦄, k < j → |gram_schmidt_coefficient B j k| ≤ (1 : ℝ) / 2
 /-- Every adjacent pair of Gram-Schmidt vectors satisfies the comparison preventing another swap. -/
-def basis_reduction_condition_ii {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : Basis (Fin n) ℝ E) : Prop :=
+@[expose] def basis_reduction_condition_ii {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : Basis (Fin n) ℝ E) : Prop :=
   ∀ j : Fin (n - 1),
     let jCurrent : Fin n := ⟨j.1, Nat.lt_of_lt_pred j.2⟩
     let jNext : Fin n := ⟨j.1 + 1, Nat.succ_lt_of_lt_pred j.2⟩
@@ -50,6 +50,68 @@ end IsReducedBasis
 /-- A basis is reduced exactly when it satisfies both basis-reduction conditions. -/
 theorem isReducedBasis_iff {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : Basis (Fin n) ℝ E} :
     IsReducedBasis B ↔ basis_reduction_condition_i B ∧ basis_reduction_condition_ii B := Iff.rfl
+
+section
+
+variable {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Subtracting `q • B k` from `B j` decreases its `k`th Gram–Schmidt coefficient by `q`
+when the Gram–Schmidt basis is unchanged. -/
+lemma coefficient_sub_smul_self
+    (B B' : Basis (Fin n) ℝ E) (j k : Fin n) (q : ℝ)
+    (hgs : gramSchmidtBasis B = gramSchmidtBasis B')
+    (hvec : B' j = B j - q • B k) :
+    gram_schmidt_coefficient B' j k = gram_schmidt_coefficient B j k - q := by
+  -- Rewrite to the original Gram-Schmidt vector, then divide the diagonal identity by its norm.
+  have hgsk : gramSchmidtBasis B k = gramSchmidtBasis B' k :=
+    congrArg (fun C : Basis (Fin n) ℝ E ↦ C k) hgs
+  have hinner :
+      ⟪B k, gramSchmidtBasis B k⟫_ℝ = ‖gramSchmidtBasis B k‖ ^ 2 := by
+    rw [real_inner_comm, coe_gramSchmidtBasis]
+    exact ReasLib.GramSchmidt.inner_basis_eq_norm_sq B k
+  have hnorm : ‖gramSchmidtBasis B k‖ ^ 2 ≠ 0 := by
+    apply pow_ne_zero
+    exact norm_ne_zero_iff.mpr ((gramSchmidtBasis B).ne_zero k)
+  rw [gram_schmidt_coefficient, gram_schmidt_coefficient, hvec, ← hgsk,
+    inner_sub_left, inner_smul_left, hinner]
+  simp only [starRingEnd_apply, star_trivial]
+  rw [sub_div, mul_div_cancel_right₀ q hnorm]
+
+/-- Subtracting a multiple of an input vector earlier than `l` leaves the `l`th
+Gram–Schmidt coefficient unchanged when the Gram–Schmidt basis is unchanged. -/
+lemma coefficient_sub_smul_of_lt
+    (B B' : Basis (Fin n) ℝ E) (j k l : Fin n) (q : ℝ)
+    (hkl : k < l)
+    (hgs : gramSchmidtBasis B = gramSchmidtBasis B')
+    (hvec : B' j = B j - q • B k) :
+    gram_schmidt_coefficient B' j l = gram_schmidt_coefficient B j l := by
+  -- The later Gram-Schmidt vector is orthogonal to the earlier input vector being subtracted.
+  have hgsl : gramSchmidtBasis B l = gramSchmidtBasis B' l :=
+    congrArg (fun C : Basis (Fin n) ℝ E ↦ C l) hgs
+  have hbase : B k ∈ Submodule.span ℝ (B '' Set.Iio l) :=
+    Submodule.subset_span ⟨k, hkl, rfl⟩
+  have horth := ReasLib.GramSchmidt.gramSchmidtMemPrefixOrthogonal B l
+  rw [Submodule.mem_orthogonal'] at horth
+  have hzero : ⟪B k, gramSchmidtBasis B l⟫_ℝ = 0 := by
+    rw [real_inner_comm, coe_gramSchmidtBasis]
+    exact horth (B k) hbase
+  rw [gram_schmidt_coefficient, gram_schmidt_coefficient, hvec, ← hgsl,
+    inner_sub_left, inner_smul_left, hzero]
+  simp
+
+end
+
+/-- Equality of one input vector and of the Gram–Schmidt bases preserves every coefficient
+of that vector. -/
+lemma coefficient_eq_of_apply_eq_of_gramSchmidtBasis_eq
+    {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (C C' : Basis (Fin n) ℝ E) (j k : Fin n)
+    (hvec : C' j = C j) (hgs : gramSchmidtBasis C = gramSchmidtBasis C') :
+    gram_schmidt_coefficient C' j k = gram_schmidt_coefficient C j k := by
+  -- Rewrite the input vector and the relevant Gram-Schmidt vector to the original basis.
+  have hgsk : gramSchmidtBasis C k = gramSchmidtBasis C' k :=
+    congrArg (fun D : Basis (Fin n) ℝ E ↦ D k) hgs
+  rw [gram_schmidt_coefficient, gram_schmidt_coefficient, hvec, ← hgsk]
 
 /-- The first Gram–Schmidt vector of a plane basis `b` is `b 0`. -/
 lemma gramSchmidtBasis_zero_eq
@@ -762,7 +824,7 @@ lemma orthonormalBasis_inner_eq_coefficient_mul_norm [FiniteDimensional ℝ E]
 
 /-- In a reduced basis, the sum of the squared Gram–Schmidt norms strictly before `j`
 is at most `(2^(j.val + 1) - 2)` times the squared Gram–Schmidt norm at `j`. -/
-private lemma prefix_gramSchmidt_norm_sq_sum_le
+lemma IsReducedBasis.prefix_gramSchmidt_norm_sq_sum_le
     {m : ℕ}
     (b : Basis (Fin (m + 1)) ℝ E)
     (hb : IsReducedBasis b)
@@ -851,7 +913,8 @@ lemma IsReducedBasis.norm_sq_le_pow_two_mul_gramSchmidt_norm_sq [FiniteDimension
               Finset.sum_le_sum hoffdiag
         _ = ((1 : ℝ) / 4) * ∑ k ∈ Finset.Iio j, ‖gramSchmidtBasis b k‖ ^ 2 := by
               rw [Finset.mul_sum]
-        _ ≤ _ := mul_le_mul_of_nonneg_left (prefix_gramSchmidt_norm_sq_sum_le b hb j) (by norm_num)
+        _ ≤ _ := mul_le_mul_of_nonneg_left (hb.prefix_gramSchmidt_norm_sq_sum_le b j)
+              (by norm_num)
     have hpow : (1 : ℝ) ≤ (2 : ℝ) ^ j.val := one_le_pow₀ (by norm_num)
     calc
       ‖b j‖ ^ 2 = ∑ k, term k := (ob.sum_sq_inner_right (b j)).symm

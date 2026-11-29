@@ -43,3 +43,90 @@ theorem mem_zero_outside_iff
   Iff.rfl
 
 end SupportRestriction
+
+/-- A vector whose coordinates sum to zero on `E` decomposes into
+anchored basis differences on `E` together with the free outside coordinates. -/
+theorem Finset.eq_sum_smul_single_sub_add_sum_smul_single {n : ℕ}
+    (E : Finset (Fin n))
+    {j₀ : Fin n}
+    (hj₀ : j₀ ∈ E)
+    (x : Fin n → ℝ)
+    (hzero : E.sum x = 0) :
+    x =
+      Finset.sum (E.erase j₀) (fun i ↦ x i • (Pi.single i (1 : ℝ) - Pi.single j₀ 1)) +
+        Finset.sum (Finset.univ \ E) (fun i ↦ x i • Pi.single i 1) := by
+  let inside : Fin n → ℝ :=
+    Finset.sum (E.erase j₀) (fun i ↦ x i • (Pi.single i (1 : ℝ) - Pi.single j₀ 1))
+  let outside : Fin n → ℝ :=
+    Finset.sum (Finset.univ \ E) (fun i ↦ x i • Pi.single i 1)
+  change x = inside + outside
+  ext m
+  change x m = inside m + outside m
+  by_cases hmE : m ∈ E
+  · by_cases hmj₀ : m = j₀
+    · subst m
+      have hout : outside j₀ = 0 := by
+        dsimp [outside]
+        rw [Finset.sum_apply]
+        refine Finset.sum_eq_zero ?_
+        intro i hi
+        have hiE : i ∉ E := (Finset.mem_sdiff.mp hi).2
+        have hji : j₀ ≠ i := fun h ↦ hiE (h.symm ▸ hj₀)
+        simp [Pi.smul_apply, hji]
+      have hsum_erase : (E.erase j₀).sum x + x j₀ = 0 := by
+        simpa [hzero] using (E.sum_erase_add x hj₀)
+      have hxj₀ : x j₀ = -((E.erase j₀).sum x) :=
+        eq_neg_of_add_eq_zero_right hsum_erase
+      have hinside : inside j₀ = -((E.erase j₀).sum x) := by
+        dsimp [inside]
+        rw [Finset.sum_apply]
+        calc
+          Finset.sum (E.erase j₀) (fun i ↦ (((x i) •
+            ((Pi.single i (1 : ℝ) - Pi.single j₀ 1 : Fin n → ℝ))) j₀))
+              = Finset.sum (E.erase j₀) (fun i ↦ -x i) := by
+                  refine Finset.sum_congr rfl ?_
+                  intro i hi
+                  have hij₀ : i ≠ j₀ := (Finset.mem_erase.mp hi).1
+                  simp [Pi.smul_apply, hij₀, sub_eq_add_neg]
+          _ = -((E.erase j₀).sum x) := by
+                simp
+      rw [hout, add_zero, hinside]
+      simp [hxj₀]
+    · have hmErase : m ∈ E.erase j₀ := by
+        simp [hmE, hmj₀]
+      have hout : outside m = 0 := by
+        dsimp [outside]
+        rw [Finset.sum_apply]
+        refine Finset.sum_eq_zero ?_
+        intro i hi
+        have hiE : i ∉ E := (Finset.mem_sdiff.mp hi).2
+        have hmi : m ≠ i := fun h ↦ hiE (h ▸ hmE)
+        simp [Pi.smul_apply, hmi]
+      have hinside : inside m = x m := by
+        dsimp [inside]
+        rw [Finset.sum_apply]
+        rw [Finset.sum_eq_single_of_mem m hmErase]
+        · simp [Pi.smul_apply, Pi.sub_apply, hmj₀]
+        · intro i hi him
+          have hi_ne_j₀ : i ≠ j₀ := (Finset.mem_erase.mp hi).1
+          simp [Pi.smul_apply, Pi.sub_apply, him, hmj₀]
+      rw [hout, add_zero, hinside]
+  · have hinside : inside m = 0 := by
+      dsimp [inside]
+      rw [Finset.sum_apply]
+      refine Finset.sum_eq_zero ?_
+      intro i hi
+      have hiE : i ∈ E := (Finset.mem_erase.mp hi).2
+      have hmi : m ≠ i := fun h ↦ hmE (h ▸ hiE)
+      have hmj₀ : m ≠ j₀ := fun h ↦ hmE (h ▸ hj₀)
+      simp [Pi.smul_apply, Pi.sub_apply, hmi, hmj₀]
+    have hm_out : m ∈ Finset.univ \ E := by
+      simp [hmE]
+    have hout : outside m = x m := by
+      dsimp [outside]
+      rw [Finset.sum_apply]
+      rw [Finset.sum_eq_single_of_mem m hm_out]
+      · simp [Pi.smul_apply]
+      · intro i hi him
+        simp [Pi.smul_apply, him]
+    rw [hinside, zero_add, hout]

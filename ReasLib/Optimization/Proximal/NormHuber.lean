@@ -4,6 +4,7 @@ public import ReasLib.Analysis.SpecialFunctions.Huber
 public import ReasLib.Optimization.Proximal.Norm
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Optimization.Proximal.MoreauEnvelope
+public import ReasLib.Optimization.Proximal.SmoothApproximation
 
 @[expose] public section
 
@@ -208,6 +209,65 @@ theorem moreau_envelope_norm_penalty_toReal_eq_huber_function (μ : PosReal) :
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+
+/-- On a proper real inner-product space, for every positive parameter `μ`,
+`huber_function μ` is a convex lower approximation of the norm, with pointwise
+error at most `μ / 2` and global smoothness constant `1 / μ`. -/
+theorem norm_huber_is_smooth_approximation
+    (μ : PosReal) :
+    IsSmoothApproximation
+      (fun x : E ↦ ‖x‖)
+      (huber_function μ : E → ℝ)
+      1
+      ((1 : PosReal) / (1 + 1))
+      μ := by
+  have hMoreau :
+      EReal.toReal ∘ M[μ, norm_penalty 1] = (huber_function μ : E → ℝ) :=
+    moreau_envelope_norm_penalty_toReal_eq_huber_function μ
+  have hH :
+      (fun x : E ↦ (M[μ, (fun y : E ↦ ‖y‖).toEReal] x).toReal) = (huber_function μ : E → ℝ) := by
+    funext x
+    simpa [Function.comp, norm_penalty] using congrFun hMoreau x
+  have happrox :
+      IsSmoothApproximationNonneg
+        (fun x : E ↦ ‖x‖)
+        (fun x ↦ (M[μ, (fun y : E ↦ ‖y‖).toEReal] x).toReal)
+        1
+        ((1 : NNReal) / 2)
+        μ := by
+    have hβ : (1 : NNReal) ^ (2 : ℕ) / 2 = (1 : NNReal) / 2 := by
+      norm_num
+    simpa only [hβ] using
+      moreau_envelope_real_is_smooth_approximation
+        (fun x : E ↦ ‖x‖)
+        convexOn_univ_norm
+        (1 : NNReal)
+        (by
+          change LipschitzWith 1 norm
+          simpa using (lipschitzWith_one_norm : LipschitzWith 1 (norm : E → ℝ)))
+        μ
+  have hhalf :
+      ((((1 : NNReal) / 2 : NNReal) : ℝ)) = (((((1 : PosReal) / (1 + 1)) : PosReal) : ℝ)) := by
+    norm_num [PosReal.coe_one, PosReal.coe_add, PosReal.coe_div]
+  refine
+    { convex := ?_
+      lower_le := ?_
+      upper_le := ?_
+      smooth := ?_ }
+  · simpa only [hH] using happrox.convex
+  · intro x
+    calc
+      huber_function μ x = (M[μ, (fun y : E ↦ ‖y‖).toEReal] x).toReal := (congrFun hH x).symm
+      _ ≤ ‖x‖ := happrox.lower_le x
+  · intro x
+    calc
+      ‖x‖ ≤ (M[μ, (fun y : E ↦ ‖y‖).toEReal] x).toReal + ((((1 : NNReal) / 2 : NNReal) : ℝ) * (μ : ℝ)) :=
+        happrox.upper_le x
+      _ = huber_function μ x + ((((1 : NNReal) / 2 : NNReal) : ℝ) * (μ : ℝ)) := by
+        rw [congrFun hH x]
+      _ = huber_function μ x + ((((1 : PosReal) / (1 + 1) : PosReal) : ℝ) * (μ : ℝ)) := by
+        rw [hhalf]
+  · simpa only [hH] using! happrox.smooth
 
 /-- The proximal map of a nonnegative scaling of the Huber function is radial
 shrinkage, obtained by transporting the norm-penalty formula through the Moreau

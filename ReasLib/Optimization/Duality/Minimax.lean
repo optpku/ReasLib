@@ -1,12 +1,15 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Operations
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Order.CompleteLattice.Basic
 
 namespace ReasLib.Optimization.Duality
 
 open Module
+open scoped Pointwise
 
 universe u
 
@@ -68,5 +71,27 @@ public theorem dual_minimax_eq_neg_reverse_minimax
     (⨅ w : Q, ⨆ v : Q, ((B v (w - v) : ℝ) : EReal)) =
       -⨅ v : Q, ⨆ w : Q, ((B v (v - w) : ℝ) : EReal) := by
   exact hminimax.trans (dual_maximin_eq_neg_reverse_minimax Q B)
+
+
+/-- The real maximin of `B v (w - v)` over `Q` is the negative of the real minimax of the
+reversed payoff `B v (v - w)`. The identity holds for arbitrary feasible sets and payoff
+images by the conventions for real conditional extrema. -/
+public theorem real_maximin_eq_neg_reverse_minimax {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (Q : Set E) (B : E → Dual ℝ E) :
+    sSup ((fun v => sInf ((fun w => B v (w - v)) '' Q)) '' Q) =
+      - sInf ((fun v => sSup ((fun w => B v (v - w)) '' Q)) '' Q) := by
+  let F : E → ℝ := fun v => sInf ((fun w => B v (w - v)) '' Q)
+  let G : E → ℝ := fun v => sSup ((fun w => B v (v - w)) '' Q)
+  have hneg : ∀ v, G v = -F v := by
+    intro v
+    have hpayoff : (fun w => B v (v - w)) = fun w => -(B v (w - v)) := by
+      funext w
+      rw [← neg_sub w v, map_neg]
+    dsimp only [F, G]
+    rw [hpayoff, ← Set.image_image, Set.image_neg_eq_neg, Real.sSup_neg]
+  have himage : G '' Q = (fun t : ℝ => -t) '' (F '' Q) := by
+    rw [Set.image_image, show G = (fun v => -F v) from funext hneg]
+  change sSup (F '' Q) = -sInf (G '' Q)
+  rw [himage, Set.image_neg_eq_neg, Real.sInf_neg, neg_neg]
 
 end ReasLib.Optimization.Duality

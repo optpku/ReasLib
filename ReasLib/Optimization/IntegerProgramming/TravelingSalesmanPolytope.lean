@@ -6,6 +6,9 @@ public import ReasLib.Optimization.IntegerProgramming.HamiltonianPathPolytope
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.SplitIfs
+public import ReasLib.Analysis.Convex.Polytope
+public import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 open SimpleGraph
 open scoped BigOperators
@@ -1544,3 +1547,79 @@ theorem finrank_direction_affineSpan_travelingSalesmanPolytope
   rw [show B = AffineSubspace.mk' x₀ (LinearMap.ker (travelingSalesmanDegreeMap n)) by rfl,
     AffineSubspace.direction_mk']
   simpa using travelingSalesmanDegreeMap_ker_finrank n hn
+
+namespace TravelingSalesmanPolytope
+
+/-- The canonical `Fin`-coordinate view of `travelingSalesmanPolytope n`, obtained by reindexing
+the native edge-coordinate space along `Fintype.equivFin (complete_graph_edges n)`. -/
+noncomputable def reindexed (n : ℕ) :
+    Set (Fin (Fintype.card (complete_graph_edges n)) → ℝ) :=
+  (LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin (complete_graph_edges n))).symm ''
+    travelingSalesmanPolytope n
+
+/-- Membership in `reindexed n` means that the corresponding native
+edge-coordinate vector lies in `travelingSalesmanPolytope n`. -/
+theorem mem_reindexed_iff
+    {n : ℕ} {y : Fin (Fintype.card (complete_graph_edges n)) → ℝ} :
+    y ∈ reindexed n ↔
+      (LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin (complete_graph_edges n))) y ∈
+        travelingSalesmanPolytope n := by
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [LinearEquiv.apply_symm_apply]
+    exact hx
+  · intro hy
+    refine
+      ⟨(LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin (complete_graph_edges n))) y, hy, ?_⟩
+    exact LinearEquiv.symm_apply_apply _ y
+
+/-- Every reindexed traveling salesman polytope contains the incidence
+vector of the identity Hamiltonian tour. -/
+lemma reindexed_nonempty (n : ℕ) :
+    (reindexed n).Nonempty := by
+  let e := LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin (complete_graph_edges n))
+  let x : complete_graph_edges n → ℝ := hamiltonian_tour_incidence_vector (Equiv.refl (Fin n))
+  have hx_native : x ∈ travelingSalesmanPolytope n := by
+    -- Every Hamiltonian-tour incidence vector is a vertex of the defining convex hull.
+    rw [travelingSalesmanPolytope_eq_convexHull]
+    exact subset_convexHull ℝ _ (Set.mem_range_self _)
+  refine ⟨e.symm x, ?_⟩
+  -- Reindex the native Hamiltonian-tour vertex into the canonical `Fin` coordinates.
+  have hx_reindexed : e (e.symm x) ∈ travelingSalesmanPolytope n := by
+    rw [LinearEquiv.apply_symm_apply]
+    exact hx_native
+  exact (mem_reindexed_iff).2 hx_reindexed
+
+/-- Reindexing preserves the fact that the traveling salesman polytope is
+a polytope. -/
+lemma reindexed_isPolytope (n : ℕ) :
+    (reindexed n).IsPolytope ℝ := by
+  let e :
+      (complete_graph_edges n → ℝ) ≃L[ℝ] (Fin (Fintype.card (complete_graph_edges n)) → ℝ) :=
+    (LinearEquiv.funCongrLeft ℝ ℝ
+      (Fintype.equivFin (complete_graph_edges n))).symm.toContinuousLinearEquiv
+  have hnative : (travelingSalesmanPolytope n).IsPolytope ℝ := by
+    -- The native TSP polytope is the convex hull of finitely many Hamiltonian-tour vertices.
+    rw [travelingSalesmanPolytope_eq_convexHull]
+    exact ⟨Set.range (fun σ : Equiv.Perm (Fin n) ↦ hamiltonian_tour_incidence_vector σ),
+      Set.finite_range _, rfl⟩
+  -- Transport the finite-vertex presentation through the coordinate equivalence.
+  simpa [reindexed, e] using
+    isPolytope_image_continuousLinearEquiv e hnative
+
+end TravelingSalesmanPolytope
+
+namespace TravelingSalesmanPolytope
+
+/-- Every path edge belongs to the tour obtained by adding the closing
+edge. -/
+lemma hamiltonianPathEdge_mem_tour
+    {n : ℕ} (hn : 2 ≤ n) (τ : Equiv.Perm (Fin n)) {e : complete_graph_edges n}
+    (he : e ∈ hamiltonian_path_edge_finset τ) :
+    e ∈ hamiltonian_tour_edge_finset τ := by
+  obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hn
+  rw [Nat.add_comm] at hm
+  subst n
+  simp [hamiltonian_tour_edge_finset, he]
+
+end TravelingSalesmanPolytope

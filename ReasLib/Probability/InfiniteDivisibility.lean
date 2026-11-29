@@ -31,4 +31,25 @@ instance diracProba_isInfinitelyDivisible (x : ℝ) :
       exact_mod_cast n.ne_zero
     rw [diracProba_pow_eq_nsmul, nsmul_eq_mul, mul_comm _ (x / (n : ℝ)), div_mul_cancel₀ _ hn]
 
+/-- Convolution preserves infinite divisibility over a measurable additive commutative monoid. -/
+theorem IsInfinitelyDivisible.mul
+    {A : Type u} [AddCommMonoid A] [MeasurableSpace A] [MeasurableAdd₂ A]
+    {μ ν : ProbabilityMeasure A}
+    (hμ : IsInfinitelyDivisible μ) (hν : IsInfinitelyDivisible ν) :
+    IsInfinitelyDivisible (μ * ν) := by
+  refine ⟨fun n ↦ ?_⟩
+  obtain ⟨μroot, hμroot⟩ := hμ.exists_root n
+  obtain ⟨νroot, hνroot⟩ := hν.exists_root n
+  have hcomm : Commute μroot νroot := by
+    apply ProbabilityMeasure.toMeasure_injective
+    rw [toMeasure_mul, toMeasure_mul, Measure.conv_comm]
+  exact ⟨μroot * νroot, by rw [hcomm.mul_pow, hμroot, hνroot]⟩
+
+/-- The convolution of two infinitely divisible probability laws is infinitely divisible. -/
+instance instIsInfinitelyDivisibleMul
+    {A : Type u} [AddCommMonoid A] [MeasurableSpace A] [MeasurableAdd₂ A]
+    (μ ν : ProbabilityMeasure A) [hμ : IsInfinitelyDivisible μ] [hν : IsInfinitelyDivisible ν] :
+    IsInfinitelyDivisible (μ * ν) :=
+  hμ.mul hν
+
 end MeasureTheory.ProbabilityMeasure

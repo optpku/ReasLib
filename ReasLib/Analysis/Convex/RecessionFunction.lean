@@ -68,4 +68,96 @@ is the supremum of the translated increments `f (x + y) - f x` over that domain.
   -- Unfolding the subtype-valued definition leaves exactly the stored supremum.
   rfl
 
+/-- The recession function of a function with nonempty effective domain vanishes at zero:
+each increment `f (x + 0) - f x` on the effective domain is zero. -/
+theorem recession_zero (f : H → Set.Ioi (⊥ : EReal))
+    (hdom : (effectiveDomain f).Nonempty) : (recession f hdom 0 : EReal) = 0 := by
+  rw [recession_apply]
+  simp only [add_zero]
+  have hself (x : H) (hx : x ∈ effectiveDomain f) :
+      (f x : EReal) - (f x : EReal) = 0 :=
+    EReal.sub_self (ne_of_lt (mem_effectiveDomain_iff.mp hx)) (ne_of_gt (f x).2)
+  have himage :
+      ((fun x : H ↦ (f x : EReal) - (f x : EReal)) ''
+        effective_domain (fun x ↦ (f x : EReal))) =
+        ({0} : Set EReal) := by
+    ext a
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact Set.mem_singleton_iff.mpr (hself x hx)
+    · intro ha
+      rcases hdom with ⟨x, hx⟩
+      exact ⟨x, hx, (hself x hx).trans (Set.mem_singleton_iff.mp ha).symm⟩
+  rw [himage, sSup_singleton]
+
+
+/-- For a function with nonempty effective domain, an extended real number bounds its recession
+value at `y` exactly when it bounds every increment `f (x + y) - f x` over that domain. -/
+theorem recession_le_iff
+    {f : H → Set.Ioi (⊥ : EReal)} (hdom : (effectiveDomain f).Nonempty)
+    {y : H} {r : EReal} :
+    (recession f hdom y : EReal) ≤ r ↔
+      ∀ x ∈ effectiveDomain f, (f (x + y) : EReal) - (f x : EReal) ≤ r := by
+  rw [recession_apply, sSup_le_iff]
+  constructor
+  · intro hs x hx
+    exact hs _ ⟨x, hx, rfl⟩
+  · intro hinc z hz
+    rcases hz with ⟨x, hx, rfl⟩
+    exact hinc x hx
+
+/-- The recession value is the supremum of translated increments indexed by points
+of the effective domain. -/
+theorem recession_eq_iSup_increment
+    (f : H → Set.Ioi (⊥ : EReal))
+    (hdom : (effectiveDomain f).Nonempty) (y : H) :
+    (recession f hdom y : EReal) =
+      ⨆ x : effectiveDomain f, ((f ((x : H) + y) : EReal) - (f x : EReal)) := by
+  -- Rewrite the defining `sSup` over an image as an `iSup` over the subtype of domain points.
+  rw [recession_apply]
+  exact sSup_image'
+
 end ERealFunction
+
+/-- For an extended-real-valued function `f`, the recession function at `y` is the
+supremum of the increments `f (x + y) - f x` over its effective domain. -/
+noncomputable def recessionFunctionEReal {F : Type*} [AddCommGroup F] (f : F → EReal) :
+    F → EReal :=
+  fun y => sSup {r : EReal | ∃ x ∈ effective_domain f, r = f (x + y) - f x}
+
+/-- The recession function is bounded above by `c` at `y` exactly when each
+increment in direction `y` from the effective domain is at most `c`. -/
+theorem recessionFunctionEReal_le_iff {F : Type*} [AddCommGroup F]
+    (f : F → EReal) (y : F) (c : EReal) :
+    recessionFunctionEReal f y ≤ c ↔ ∀ x ∈ effective_domain f, f (x + y) - f x ≤ c := by
+  unfold recessionFunctionEReal
+  rw [sSup_le_iff]
+  constructor
+  · intro h x hx
+    exact h _ ⟨x, hx, rfl⟩
+  · rintro h _ ⟨x, hx, rfl⟩
+    exact h x hx
+
+/-- The recession cone associated to an extended-real-valued function is the
+zero sublevel set of its recession function. -/
+def recessionConeEReal {F : Type*} [AddCommGroup F] (f : F → EReal) : Set F :=
+  {y | recessionFunctionEReal f y ≤ (0 : EReal)}
+
+/-- A direction belongs to the recession cone exactly when all its increments
+from the effective domain are nonpositive. -/
+theorem mem_recessionConeEReal_iff {F : Type*} [AddCommGroup F] (g : F → EReal) (y : F) :
+    y ∈ recessionConeEReal g ↔ ∀ x ∈ effective_domain g, g (x + y) - g x ≤ (0 : EReal) :=
+  recessionFunctionEReal_le_iff g y 0
+
+/-- Zero always belongs to the recession cone of an extended-real-valued function. -/
+theorem recessionConeEReal_zero_mem {F : Type*} [AddCommGroup F] (f : F → EReal) :
+    (0 : F) ∈ recessionConeEReal f :=
+  (mem_recessionConeEReal_iff f 0).mpr fun x _ => EReal.sub_nonpos.mpr (by simp)
+
+/-- Translating a point of the effective domain by a recession direction preserves
+domain membership and weakly decreases the function value. -/
+theorem recessionConeEReal_step {F : Type*} [AddCommGroup F] (g : F → EReal) {x y : F}
+    (hy : y ∈ recessionConeEReal g) (hx : x ∈ effective_domain g) :
+    g (x + y) ≤ g x ∧ x + y ∈ effective_domain g := by
+  have hle := EReal.sub_nonpos.mp ((mem_recessionConeEReal_iff g y).mp hy x hx)
+  exact ⟨hle, lt_of_le_of_lt hle hx⟩

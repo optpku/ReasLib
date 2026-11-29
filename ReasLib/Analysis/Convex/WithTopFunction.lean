@@ -23,6 +23,9 @@ abbrev withTopEffectiveDomain {X : Type u} (f : X → WithTop ℝ) : Set X :=
 /-- Textbook notation for the effective domain of an `ℝ ∪ {+∞}`-valued function. -/
 scoped[WithTopConvexAnalysis] notation "dom " f:arg => withTopEffectiveDomain f
 
+/-- The topological closure of the effective domain of an `ℝ ∪ {+∞}`-valued function. -/
+scoped[WithTopConvexAnalysis] notation "Dom " f:arg => closure (withTopEffectiveDomain f)
+
 open scoped WithTopConvexAnalysis
 
 /-- The canonical embedding of `ℝ ∪ {+∞}` into `[-∞, +∞]`. -/

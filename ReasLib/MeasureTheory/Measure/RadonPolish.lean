@@ -2,6 +2,7 @@ module
 
 public import ReasLib.MeasureTheory.Measure.VagueConvergence
 public import ReasLib.MeasureTheory.Measure.WeakTopology
+import ReasLib.MeasureTheory.Measure.CompactExhaustion
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -103,47 +104,21 @@ private def compactPieceRadonEmbedding
     { μ : Measure E // IsRadonMeasure μ } → (n : ℕ) → MeasureTheory.FiniteMeasure ↥(K n) :=
   fun μ n ↦ compactPieceRadonFiniteMeasure K μ n
 
-/-- Include the `n`th compact exhaustion piece into the next one. -/
-private def compactPieceSuccInclusion [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) :
-    ↥(K n) → ↥(K (n + 1)) :=
-  fun x ↦ ⟨x, K.subset (Nat.le_succ n) x.2⟩
-
-/-- The image of a measurable subset of `K n` stays measurable in
-`K (n + 1)` under the canonical inclusion. -/
-private theorem measurableSet_compactPieceSuccInclusion_image [LocallyCompactSpace E]
-    (K : CompactExhaustion E) (n : ℕ) {s : Set ↥(K n)} (hs : MeasurableSet s) :
-    MeasurableSet (compactPieceSuccInclusion K n '' s : Set ↥(K (n + 1))) := by
-  have hs' : MeasurableSet (Subtype.val '' s : Set E) := by
-    -- Proof comment: pass measurability of the subtype set through the ambient coercion to `E`.
-    exact MeasurableSet.subtype_image ((K.isCompact n).measurableSet) hs
-  have himage :
-      (compactPieceSuccInclusion K n '' s : Set ↥(K (n + 1))) =
-        Subtype.val ⁻¹' (Subtype.val '' s : Set E) := by
-    -- Proof comment: the successor inclusion does not change the ambient point of `E`.
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨y, hy, rfl⟩
-    · rintro ⟨y, hy, hxy⟩
-      exact ⟨y, hy, Subtype.ext hxy⟩
-  rw [himage]
-  exact measurable_subtype_coe hs'
-
 /-- Restricting the `(n + 1)`st compact-piece Radon coordinate back to
 `K n` recovers the `n`th compact-piece coordinate. -/
 private theorem compactPieceRadonFiniteMeasure_restrict_succ
     [LocallyCompactSpace E] [PolishSpace E]
     (K : CompactExhaustion E) (μ : { μ : Measure E // IsRadonMeasure μ }) (n : ℕ) :
-    (compactPieceRadonFiniteMeasure K μ (n + 1)).comap (compactPieceSuccInclusion K n) =
+    (compactPieceRadonFiniteMeasure K μ (n + 1)).comap (K.succInclusion n) =
       compactPieceRadonFiniteMeasure K μ n := by
   apply FiniteMeasure.toMeasure_injective
   -- Proof comment: both sides are pullbacks of the same ambient Radon measure along nested subtype
   -- inclusions, so `Measure.comap_comap` collapses the tower.
   exact
     (Measure.comap_comap
-      (f := compactPieceSuccInclusion K n)
+      (f := K.succInclusion n)
       (g := (Subtype.val : ↥(K (n + 1)) → E))
-      (hf' := fun s hs ↦ measurableSet_compactPieceSuccInclusion_image K n hs)
+      (hf' := fun s hs ↦ K.measurableSet_image_succInclusion n hs)
       (hg := Subtype.val_injective)
       (hg' := fun s hs ↦
         MeasurableSet.subtype_image ((K.isCompact (n + 1)).measurableSet) hs)
@@ -401,146 +376,33 @@ private theorem compactPieceRadonEmbedding_injective
               simpa [compactPieceRadonEmbedding] using
                 (radonVagueIntegral_factorsThroughCompactPiece K ν g0 hgn).symm
 
-/-- The `n`th compact layer is the new part of `K n` that is not already
-inside the previous compact set. -/
-private def compactLayer [LocallyCompactSpace E] (K : CompactExhaustion E) : ℕ → Set E
-  | 0 => K 0
-  | n + 1 => K (n + 1) \ K n
-
-/-- Every compact layer is measurable. -/
-private theorem compactLayer_measurableSet [LocallyCompactSpace E] (K : CompactExhaustion E)
-    (n : ℕ) : MeasurableSet (compactLayer K n) := by
-  -- Proof comment: each layer is a measurable difference of two compact exhaustion pieces.
-  cases n with
-  | zero =>
-      simpa [compactLayer] using (K.isCompact 0).measurableSet
-  | succ n =>
-      simpa [compactLayer] using
-        (K.isCompact (n + 1)).measurableSet.diff (K.isCompact n).measurableSet
-
-/-- Each compact layer sits inside the corresponding compact piece. -/
-private theorem compactLayer_subset_piece [LocallyCompactSpace E] (K : CompactExhaustion E)
-    (n : ℕ) : compactLayer K n ⊆ K n := by
-  -- Proof comment: this is immediate from the definition of the layers.
-  cases n with
-  | zero =>
-      simpa [compactLayer]
-  | succ n =>
-      simpa [compactLayer] using inter_subset_left
-
-/-- Later compact layers are disjoint from earlier compact pieces. -/
-private theorem compactLayer_disjoint_piece [LocallyCompactSpace E] (K : CompactExhaustion E)
-    {m n : ℕ} (hmn : m < n) : Disjoint (K m) (compactLayer K n) := by
-  -- Proof comment: `K m` already sits inside the interior of `K (n - 1)`, while the `n`th layer
-  -- is defined to avoid that interior.
-  rcases n with _ | n
-  · cases hmn
-  · refine Set.disjoint_left.2 ?_
-    intro x hx hm
-    exact hm.2 (K.subset (Nat.lt_succ_iff.mp hmn) hx)
-
-/-- Distinct compact layers are disjoint. -/
-private theorem compactLayer_pairwiseDisjoint [LocallyCompactSpace E] (K : CompactExhaustion E) :
-    Pairwise fun m n ↦ Disjoint (compactLayer K m) (compactLayer K n) := by
-  -- Proof comment: if `m < n`, then the `m`th layer lies in `K m`, which is already disjoint from
-  -- the later `n`th layer.
-  intro m n hmn
-  rcases lt_or_gt_of_ne hmn with hlt | hgt
-  · exact (compactLayer_disjoint_piece K hlt).mono_left (compactLayer_subset_piece K m)
-  · exact (compactLayer_disjoint_piece K hgt).symm.mono_right (compactLayer_subset_piece K n)
-
-/-- The compact layers cover the whole space. -/
-private theorem iUnion_compactLayer_eq_univ [LocallyCompactSpace E] (K : CompactExhaustion E) :
-    ⋃ n, compactLayer K n = Set.univ := by
-  -- Proof comment: place `x` in the first compact piece that contains it; then it lies in the
-  -- corresponding new layer because it cannot belong to the previous compact piece.
-  ext x
-  constructor
-  · intro _
-    trivial
-  · intro _
-    cases hfind : K.find x with
-    | zero =>
-        refine Set.mem_iUnion.2 ⟨0, ?_⟩
-        simpa [compactLayer, hfind] using K.mem_find x
-    | succ n =>
-        refine Set.mem_iUnion.2 ⟨n + 1, ?_⟩
-        refine ⟨by simpa [compactLayer, hfind] using K.mem_find x, ?_⟩
-        intro hxPrev
-        have hle : K.find x ≤ n := (K.mem_iff_find_le).mp hxPrev
-        simpa [hfind] using hle
-
 /-- A Radon measure is finite on the compact layers. -/
 private def compactLayerRadonFiniteMeasure
     [LocallyCompactSpace E] [PolishSpace E]
     (K : CompactExhaustion E) (μ : { μ : Measure E // IsRadonMeasure μ }) (n : ℕ) :
-    MeasureTheory.FiniteMeasure ↥(compactLayer K n) :=
+    MeasureTheory.FiniteMeasure ↥(K.layer n) :=
   ⟨Measure.comap Subtype.val (μ : Measure E), by
     -- Proof comment: the layer sits inside the compact piece `K n`, so its pullback mass is
     -- bounded by the finite mass of that compact exhaustion piece.
     refine ⟨?_⟩
     rw [show (Measure.comap Subtype.val (μ : Measure E)) Set.univ =
-        (μ : Measure E) (compactLayer K n) by
+        (μ : Measure E) (K.layer n) by
           simpa using comap_subtype_coe_apply
-            (compactLayer_measurableSet K n) (μ : Measure E)
-            (Set.univ : Set ↥(compactLayer K n))]
-    exact (measure_mono (compactLayer_subset_piece K n)).trans_lt
+            (K.measurableSet_layer n) (μ : Measure E)
+            (Set.univ : Set ↥(K.layer n))]
+    exact (measure_mono (K.layer_subset n)).trans_lt
       ((K.isCompact n).measure_lt_top)
   ⟩
-
-/-- Recover a measure from arbitrary compact-layer coordinates by summing
-their pushforwards along the subtype inclusions. -/
-private def compactLayerRecoveryMeasure
-    [LocallyCompactSpace E] [PolishSpace E] (K : CompactExhaustion E)
-    (u : (n : ℕ) → MeasureTheory.FiniteMeasure ↥(compactLayer K n)) :
-    Measure E :=
-  Measure.sum fun n ↦
-    (u n : Measure ↥(compactLayer K n)).map Subtype.val
-
-/-- The compact-layer recovery measure is locally finite because every
-compact exhaustion piece meets only finitely many layers. -/
-private theorem isLocallyFiniteMeasure_compactLayerRecoveryMeasure
-    [LocallyCompactSpace E] [PolishSpace E] (K : CompactExhaustion E)
-    (u : (n : ℕ) → MeasureTheory.FiniteMeasure ↥(compactLayer K n)) :
-    IsLocallyFiniteMeasure (compactLayerRecoveryMeasure K u) := by
-  -- Proof comment: around `x`, choose one compact exhaustion piece `K N` already in the
-  -- neighborhood filter. All later layers are disjoint from `K N`, so only finitely many finite
-  -- layer measures contribute there.
-  constructor
-  intro x
-  rcases K.exists_mem_nhds x with ⟨N, hKN⟩
-  refine ⟨K N, hKN, ?_⟩
-  rw [compactLayerRecoveryMeasure, Measure.sum_apply _ (K.isCompact N).measurableSet]
-  have hzero :
-      ∀ n ∉ Finset.range (N + 1),
-        ((u n : Measure ↥(compactLayer K n)).map Subtype.val) (K N) = 0 := by
-    intro n hn
-    have hNn : N < n := by
-      exact Nat.lt_of_not_ge (by simpa [Finset.mem_range] using hn)
-    have hdisj :
-        Disjoint (K N) (compactLayer K n) :=
-      compactLayer_disjoint_piece K hNn
-    have hpre :
-        Subtype.val ⁻¹' K N = (∅ : Set ↥(compactLayer K n)) := by
-      ext y
-      constructor
-      · intro hy
-        exact False.elim (hdisj.le_bot ⟨hy, y.2⟩)
-      · intro hy
-        simp at hy
-    rw [Measure.map_apply measurable_subtype_coe (K.isCompact N).measurableSet, hpre, measure_empty]
-  rw [tsum_eq_sum hzero]
-  simp [measure_lt_top]
 
 /-- Package the compact-layer recovery measure as a Radon measure. -/
 private def compactLayerRecovery
     [LocallyCompactSpace E] [PolishSpace E] (K : CompactExhaustion E)
-    (u : (n : ℕ) → MeasureTheory.FiniteMeasure ↥(compactLayer K n)) :
+    (u : (n : ℕ) → MeasureTheory.FiniteMeasure ↥(K.layer n)) :
     { μ : Measure E // IsRadonMeasure μ } :=
-  ⟨compactLayerRecoveryMeasure K u, by
-    -- Local instance justification (proof-local temporary data): the Radon owner law uses local finiteness proved for this layer sum.
-    letI := isLocallyFiniteMeasure_compactLayerRecoveryMeasure K u
-    exact IsRadonMeasure.of_owner _⟩
+  ⟨K.layerSum u, by
+    have hloc := K.isLocallyFiniteMeasure_layerSum u
+    exact (IsRadonMeasure.iff_isFiniteMeasureOnCompacts (K.layerSum u) hloc).mpr
+      (@isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure E _ _ (K.layerSum u) hloc)⟩
 
 /-- The compact-layer recovery map is a left inverse to the layer
 restriction map on Radon measures. -/
@@ -558,41 +420,41 @@ private theorem compactLayerRecovery_leftInverse
   have hmap :
       ∀ n,
         (((compactLayerRadonFiniteMeasure K μ n : MeasureTheory.FiniteMeasure
-            ↥(compactLayer K n)) : Measure ↥(compactLayer K n)).map Subtype.val) A =
-          (μ : Measure E) (A ∩ compactLayer K n) := by
+            ↥(K.layer n)) : Measure ↥(K.layer n)).map Subtype.val) A =
+          (μ : Measure E) (A ∩ K.layer n) := by
     intro n
     simp [compactLayerRadonFiniteMeasure, map_comap_subtype_coe
-      (compactLayer_measurableSet K n), Measure.restrict_apply hA]
+      (K.measurableSet_layer n), Measure.restrict_apply hA]
   have hpair :
-      Pairwise fun i j ↦ Disjoint (A ∩ compactLayer K i) (A ∩ compactLayer K j) :=
-    (compactLayer_pairwiseDisjoint K).mono fun i j hij ↦
+      Pairwise fun i j ↦ Disjoint (A ∩ K.layer i) (A ∩ K.layer j) :=
+    (K.pairwiseDisjoint_layer).mono fun i j hij ↦
       hij.mono inf_le_right inf_le_right
   have hUnion :
-      (⋃ n, A ∩ compactLayer K n) = A := by
+      (⋃ n, A ∩ K.layer n) = A := by
     ext x
     constructor
     · intro hx
       rcases Set.mem_iUnion.1 hx with ⟨n, hxn⟩
       exact hxn.1
     · intro hx
-      rcases Set.mem_iUnion.1 (show x ∈ ⋃ n, compactLayer K n by
-        simpa [iUnion_compactLayer_eq_univ K]) with ⟨n, hxn⟩
+      rcases Set.mem_iUnion.1 (show x ∈ ⋃ n, K.layer n by
+        simpa [K.iUnion_layer]) with ⟨n, hxn⟩
       exact Set.mem_iUnion.2 ⟨n, ⟨hx, hxn⟩⟩
   calc
     ((compactLayerRecovery K
         (fun n ↦ compactLayerRadonFiniteMeasure K μ n) : { μ : Measure E // IsRadonMeasure μ })
         : Measure E) A
         = ∑' n, (((compactLayerRadonFiniteMeasure K μ n : MeasureTheory.FiniteMeasure
-            ↥(compactLayer K n)) : Measure ↥(compactLayer K n)).map Subtype.val) A := by
-          change compactLayerRecoveryMeasure K
+            ↥(K.layer n)) : Measure ↥(K.layer n)).map Subtype.val) A := by
+          change K.layerSum
               (fun n ↦ compactLayerRadonFiniteMeasure K μ n) A = _
-          rw [compactLayerRecoveryMeasure, Measure.sum_apply _ hA]
-    _ = ∑' n, (μ : Measure E) (A ∩ compactLayer K n) := by
+          rw [CompactExhaustion.layerSum, Measure.sum_apply _ hA]
+    _ = ∑' n, (μ : Measure E) (A ∩ K.layer n) := by
           congr with n
           exact hmap n
-    _ = (μ : Measure E) (⋃ n, A ∩ compactLayer K n) := by
+    _ = (μ : Measure E) (⋃ n, A ∩ K.layer n) := by
           symm
-          exact measure_iUnion hpair (fun n ↦ hA.inter (compactLayer_measurableSet K n))
+          exact measure_iUnion hpair (fun n ↦ hA.inter (K.measurableSet_layer n))
     _ = (μ : Measure E) A := by rw [hUnion]
 
 /-- The topology induced by the compact-piece coordinate map is finer

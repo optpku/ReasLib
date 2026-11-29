@@ -50,7 +50,33 @@ public theorem convex_monotone_comp [SigmaFiniteFiltration μ ℱ]
   exact hmono.trans
     (ConvexOn.map_condExp_le_of_finiteDimensional (ℱ.le i) hφ (hX.integrable j) (hint j))
 
+/-- Sampling a real-valued submartingale along a monotone time map gives a
+submartingale for the reindexed filtration and the same measure. -/
+public theorem reindex {κ : Type*} [Preorder κ] {X : ι → Ω → ℝ}
+    (hX : Submartingale X ℱ μ) (τ : κ → ι) (hτ : Monotone τ) :
+    Submartingale (X ∘ τ) (ℱ.reindex τ hτ) μ :=
+  ⟨fun j ↦ hX.stronglyAdapted (τ j), fun _ _ hij ↦ hX.ae_le_condExp (hτ hij),
+    fun j ↦ hX.integrable (τ j)⟩
+
 end MeasureTheory.Submartingale
+
+namespace MeasureTheory.Supermartingale
+
+universe u v
+
+variable {ι : Type u} {Ω : Type v} [Preorder ι]
+variable {m0 : MeasurableSpace Ω}
+variable {ℱ : Filtration ι m0} {μ : Measure Ω}
+
+/-- Sampling a real-valued supermartingale along a monotone time map gives a
+supermartingale for the reindexed filtration and the same measure. -/
+public theorem reindex {κ : Type*} [Preorder κ] {X : ι → Ω → ℝ}
+    (hX : Supermartingale X ℱ μ) (τ : κ → ι) (hτ : Monotone τ) :
+    Supermartingale (X ∘ τ) (ℱ.reindex τ hτ) μ :=
+  ⟨fun j ↦ hX.stronglyAdapted (τ j), fun _ _ hij ↦ hX.condExp_ae_le (hτ hij),
+    fun j ↦ hX.integrable (τ j)⟩
+
+end MeasureTheory.Supermartingale
 
 namespace MeasureTheory.Martingale
 

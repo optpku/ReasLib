@@ -33,6 +33,11 @@ restriction to `D` is firmly nonexpansive. -/
 def FirmlyNonexpansiveOn (D : Set H) (T : H → H) : Prop :=
   IsFirmlyNonexpansiveOn (fun x : D ↦ T x)
 
+/-- A self-map is firmly nonexpansive when it satisfies the residual inequality on the
+whole space. -/
+abbrev FirmlyNonexpansiveOn.univ (T : H → H) : Prop :=
+  FirmlyNonexpansiveOn (Set.univ : Set H) T
+
 /-- Firm nonexpansiveness on the restriction to `D` is equivalent to bounding the sum of
 the squared output distance and squared residual distance by the squared input distance. -/
 -- Proof sketch: rewrite the subtype residual inequality in ambient coordinates and rearrange.
@@ -173,6 +178,40 @@ theorem quasinonexpansiveOn_iff {D : Set H} {T : H → H} :
     have hy' : (y : H) ∈ fixedPointSetOn D T := by
       exact mem_fixedPointSetOn_iff.mpr ⟨y.2, hy⟩
     simpa using h x x.2 y hy'
+
+/-- A firmly quasinonexpansive self-map is quasinonexpansive on the whole space. -/
+theorem FirmlyQuasinonexpansive.quasinonexpansiveOn_univ
+    (S : H → H) (hS : FirmlyQuasinonexpansive S) :
+    QuasinonexpansiveOn (Set.univ : Set H) S := by
+  rw [quasinonexpansiveOn_iff]
+  intro x _ y hy
+  have hyfix := (mem_fixedPointSetOn_iff.mp hy).2
+  have hsq := (firmlyQuasinonexpansive_iff.mp hS) x y hyfix
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    (le_trans (le_add_of_nonneg_right (sq_nonneg ‖S x - x‖)) hsq)
+
+/-- The common fixed-point set of a sequence of firmly quasinonexpansive self-maps is closed. -/
+theorem FirmlyQuasinonexpansive.isClosed_iInter_fixedPoints
+    (T : ℕ → H → H) (hT : ∀ n, FirmlyQuasinonexpansive (T n)) :
+    IsClosed (⋂ n, Function.fixedPoints (T n)) := by
+  apply isClosed_iInter
+  intro n
+  have hqne := quasinonexpansiveOn_iff.mp
+    (FirmlyQuasinonexpansive.quasinonexpansiveOn_univ (T n) (hT n))
+  rw [← closure_subset_iff_isClosed]
+  intro y hy
+  rw [Function.mem_fixedPoints_iff]
+  by_contra hy_ne
+  have hpos : 0 < dist (T n y) y := dist_pos.mpr hy_ne
+  obtain ⟨z, hz, hclose⟩ :=
+    (Metric.mem_closure_iff.mp hy) (dist (T n y) y / 2) (by linarith)
+  have hzfix : z ∈ fixedPointSetOn (Set.univ : Set H) (T n) :=
+    mem_fixedPointSetOn_iff.mpr ⟨Set.mem_univ z, Function.mem_fixedPoints_iff.mp hz⟩
+  have hstep : dist (T n y) z ≤ dist y z := by
+    simpa only [dist_eq_norm] using hqne y (Set.mem_univ y) z hzfix
+  have htriangle := dist_triangle (T n y) z y
+  rw [dist_comm z y] at htriangle
+  linarith
 
 /-- A `1`-Lipschitz map on `D` is quasinonexpansive there. -/
 theorem LipschitzOnWith.quasinonexpansiveOn {D : Set H} {T : H → H}

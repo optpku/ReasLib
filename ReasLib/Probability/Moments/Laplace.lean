@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 public section
 
@@ -326,5 +327,178 @@ theorem tendsto_ofReal_signed_iteratedDeriv_laplaceTransform_right_zero
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
     exact signedIteratedDeriv_eq_laplaceMomentKernel hX_meas hX_nonneg n ht.1
   exact hsSup ▸ Filter.Tendsto.congr' h_eventually_eq.symm h_kernel_tendsto
+
+/-- If the Laplace transform of an almost-everywhere nonnegative real random variable agrees
+on the positive half-line with a function `F` analytic at zero, then every natural power is
+integrable and its moment is the corresponding signed derivative of `F` at zero. -/
+theorem integrable_pow_and_moment_eq_of_analytic_laplace_model
+    {μ : Measure Ω} [IsProbabilityMeasure μ] (X : Ω → ℝ) (F : ℝ → ℝ)
+    (hX_ae : AEMeasurable X μ) (hX_nonneg : ∀ᵐ ω ∂μ, 0 ≤ X ω)
+    (h_analytic : AnalyticAt ℝ F 0) (h_eq : Set.EqOn (mgf (-X) μ) F (Set.Ioi 0))
+    (k : ℕ) :
+    Integrable (fun ω ↦ X ω ^ k) μ ∧
+      moment X k μ = (-1 : ℝ) ^ k * iteratedDeriv k F 0 := by
+  let Xm : Ω → ℝ := hX_ae.mk X
+  have hXm_meas : Measurable Xm := hX_ae.measurable_mk
+  have hX_eq_Xm : X =ᵐ[μ] Xm := hX_ae.ae_eq_mk
+  have hXm_nonneg : ∀ᵐ ω ∂μ, 0 ≤ Xm ω := by
+    filter_upwards [hX_nonneg, hX_eq_Xm] with ω hω hω_eq
+    simpa [hω_eq] using hω
+  have h_eqOn :
+      Set.EqOn (mgf (-Xm) μ) F (Set.Ioi (0 : ℝ)) := by
+    intro r hr
+    calc
+      mgf (-Xm) μ r = mgf (-X) μ r := by
+        rw [ProbabilityTheory.mgf, ProbabilityTheory.mgf]
+        refine integral_congr_ae ?_
+        filter_upwards [hX_eq_Xm] with ω hω_eq
+        simp [hω_eq]
+      _ = F r := h_eq hr
+  have h_iterEq :
+      Set.EqOn (iteratedDeriv k (mgf (-Xm) μ))
+        (iteratedDeriv k F) (Set.Ioi (0 : ℝ)) := by
+    intro r hr
+    have h_open : IsOpen (Set.Ioi (0 : ℝ)) := isOpen_Ioi
+    have h_within :=
+      iteratedDerivWithin_congr (n := k) (s := Set.Ioi (0 : ℝ)) h_eqOn
+    -- Proof comment: on the open right half-line, the iterated derivatives agree because the
+    -- transform agrees there with the measurable-representative mgf.
+    calc
+      iteratedDeriv k (mgf (-Xm) μ) r =
+          iteratedDerivWithin k (mgf (-Xm) μ) (Set.Ioi (0 : ℝ)) r := by
+            symm
+            exact iteratedDerivWithin_of_isOpen (n := k) (f := mgf (-Xm) μ) h_open hr
+      _ =
+          iteratedDerivWithin k F (Set.Ioi (0 : ℝ))
+            r :=
+        h_within hr
+      _ = iteratedDeriv k F r := by
+            exact iteratedDerivWithin_of_isOpen
+              (n := k) (f := F) h_open hr
+  have h_limit_mgf :
+      Tendsto
+        (fun t : ℝ ↦ ENNReal.ofReal (((-1 : ℝ) ^ k) * iteratedDeriv k (mgf (-Xm) μ) t))
+        (𝓝[>] (0 : ℝ))
+        (𝓝 (∫⁻ ω, ENNReal.ofReal ((Xm ω) ^ k) ∂μ)) :=
+    tendsto_ofReal_signed_iteratedDeriv_laplaceTransform_right_zero hXm_meas hXm_nonneg k
+  have h_eventually_eq :
+      (fun t : ℝ ↦ ENNReal.ofReal (((-1 : ℝ) ^ k) * iteratedDeriv k (mgf (-Xm) μ) t)) =ᶠ[𝓝[>] 0]
+        (fun t : ℝ ↦
+          ENNReal.ofReal
+            (((-1 : ℝ) ^ k) * iteratedDeriv k F t)) := by
+    filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
+    rw [h_iterEq ht.1]
+  have h_limit_transform :
+      Tendsto
+        (fun t : ℝ ↦
+          ENNReal.ofReal
+            (((-1 : ℝ) ^ k) * iteratedDeriv k F t))
+        (𝓝[>] (0 : ℝ))
+        (𝓝 (∫⁻ ω, ENNReal.ofReal ((Xm ω) ^ k) ∂μ)) := by
+    exact Filter.Tendsto.congr' h_eventually_eq h_limit_mgf
+  have h_iterCont :
+      ContinuousAt
+        (fun r : ℝ ↦ iteratedDeriv k F r) 0 := by
+    simpa [iteratedDeriv_eq_iterate] using (h_analytic.iterated_deriv k).continuousAt
+  have h_signedCont :
+      ContinuousAt
+        (fun r : ℝ ↦
+          ((-1 : ℝ) ^ k) * iteratedDeriv k F r)
+        0 :=
+    h_iterCont.const_mul ((-1 : ℝ) ^ k)
+  have h_limit_value :
+      Tendsto
+        (fun r : ℝ ↦
+          ENNReal.ofReal
+            (((-1 : ℝ) ^ k) * iteratedDeriv k F r))
+        (𝓝[>] (0 : ℝ))
+        (𝓝
+          (ENNReal.ofReal
+            (((-1 : ℝ) ^ k) * iteratedDeriv k F 0))) := by
+    exact ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+      (h_signedCont.tendsto.mono_left nhdsWithin_le_nhds)
+  have h_lintegral :
+      ∫⁻ ω, ENNReal.ofReal ((Xm ω) ^ k) ∂μ =
+        ENNReal.ofReal
+          (((-1 : ℝ) ^ k) * iteratedDeriv k F 0) :=
+    tendsto_nhds_unique h_limit_transform h_limit_value
+  have h_signed_nonneg_pos :
+      ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ),
+        0 ≤ ((-1 : ℝ) ^ k) * iteratedDeriv k F r := by
+    filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with r hr
+    have h_sign :
+        ∀ ω,
+          ((-1 : ℝ) ^ k) * ((-(Xm ω)) ^ k * Real.exp (-(r * Xm ω))) =
+            (Xm ω) ^ k * Real.exp (-(r * Xm ω)) := by
+      intro ω
+      have hpow :
+          ((-1 : ℝ) ^ k) * (-(Xm ω)) ^ k = (Xm ω) ^ k := by
+        calc
+          ((-1 : ℝ) ^ k) * (-(Xm ω)) ^ k =
+              ((-1 : ℝ) ^ k) * (((-1 : ℝ) * Xm ω) ^ k) := by
+                congr 1
+                ring
+          _ = ((-1 : ℝ) ^ k) * (((-1 : ℝ) ^ k) * (Xm ω) ^ k) := by
+                rw [mul_pow]
+          _ = ((((-1 : ℝ) ^ k) * (-1 : ℝ) ^ k) * (Xm ω) ^ k) := by ring
+          _ = (Xm ω) ^ k := by
+                rw [← pow_add]
+                simp
+      calc
+        ((-1 : ℝ) ^ k) * ((-(Xm ω)) ^ k * Real.exp (-(r * Xm ω))) =
+            (((-1 : ℝ) ^ k) * (-(Xm ω)) ^ k) * Real.exp (-(r * Xm ω)) := by ring
+        _ = (Xm ω) ^ k * Real.exp (-(r * Xm ω)) := by rw [hpow]
+    rw [← h_iterEq hr.1, iteratedDeriv_laplaceTransform_eq hXm_meas hXm_nonneg k hr.1]
+    calc
+      ((-1 : ℝ) ^ k) * ∫ ω, (-(Xm ω)) ^ k * Real.exp (-(r * Xm ω)) ∂μ =
+          ∫ ω, ((-1 : ℝ) ^ k) * ((-(Xm ω)) ^ k * Real.exp (-(r * Xm ω))) ∂μ := by
+            rw [← integral_const_mul]
+      _ = ∫ ω, (Xm ω) ^ k * Real.exp (-(r * Xm ω)) ∂μ := by
+            refine integral_congr_ae (Eventually.of_forall h_sign)
+      _ ≥ 0 := by
+            refine integral_nonneg_of_ae ?_
+            filter_upwards [hXm_nonneg] with ω hω
+            exact mul_nonneg (pow_nonneg hω _) (Real.exp_pos _).le
+  have h_signed_nonneg :
+      0 ≤ ((-1 : ℝ) ^ k) * iteratedDeriv k F 0 := by
+    have h_tendsto_signed :
+        Tendsto
+          (fun r : ℝ ↦
+            ((-1 : ℝ) ^ k) * iteratedDeriv k F r)
+          (𝓝[>] (0 : ℝ))
+          (𝓝 (((-1 : ℝ) ^ k) * iteratedDeriv k F 0)) :=
+      h_signedCont.tendsto.mono_left nhdsWithin_le_nhds
+    have h_nonneg_mem :
+        ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ),
+          ((-1 : ℝ) ^ k) * iteratedDeriv k F r ∈
+            Set.Ici (0 : ℝ) := h_signed_nonneg_pos
+    exact IsClosed.mem_of_tendsto isClosed_Ici h_tendsto_signed h_nonneg_mem
+  have h_pow_nonneg_Xm : 0 ≤ᵐ[μ] fun ω ↦ (Xm ω) ^ k := by
+    filter_upwards [hXm_nonneg] with ω hω
+    exact pow_nonneg hω _
+  have h_pow_int_Xm :
+      Integrable (fun ω ↦ (Xm ω) ^ k) μ := by
+    have h_meas_enn :
+        AEMeasurable (fun ω ↦ ENNReal.ofReal ((Xm ω) ^ k)) μ := by
+      fun_prop
+    have h_lintegral_ne_top :
+        ∫⁻ ω, ENNReal.ofReal ((Xm ω) ^ k) ∂μ ≠ ∞ := by
+      rw [h_lintegral]
+      exact ENNReal.ofReal_ne_top
+    refine (integrable_toReal_of_lintegral_ne_top h_meas_enn h_lintegral_ne_top).congr ?_
+    filter_upwards [hXm_nonneg] with ω hω
+    simp [ENNReal.toReal_ofReal, pow_nonneg hω]
+  have h_pow_eq : (fun ω ↦ X ω ^ k) =ᵐ[μ] fun ω ↦ Xm ω ^ k := by
+    filter_upwards [hX_eq_Xm] with ω hω
+    rw [hω]
+  refine ⟨h_pow_int_Xm.congr h_pow_eq.symm, ?_⟩
+  have h_moment_eq : moment X k μ = moment Xm k μ := by
+    exact integral_congr_ae h_pow_eq
+  have h_moment_nonneg_Xm : 0 ≤ moment Xm k μ := by
+    rw [moment_def]
+    exact integral_nonneg_of_ae h_pow_nonneg_Xm
+  rw [h_moment_eq, ← ENNReal.ofReal_eq_ofReal_iff h_moment_nonneg_Xm h_signed_nonneg]
+  change ENNReal.ofReal (∫ ω, Xm ω ^ k ∂μ) = _
+  rwa [ofReal_integral_eq_lintegral_ofReal h_pow_int_Xm h_pow_nonneg_Xm]
 
 end ProbabilityTheory

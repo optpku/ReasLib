@@ -136,6 +136,23 @@ theorem scalarCoeff_ofFunction [CharZero 𝕜] (m : ℕ) (f : 𝕜 → F) (x : �
   simp only [scalarCoeff, coeff_ofFunction, _root_.smul_apply,
     iteratedDeriv_eq_iteratedFDeriv]
 
+/-- For a real scalar-input map, vanishing of the normalized Taylor coefficient at zero
+implies vanishing of the entire iterated Fréchet derivative of the same order. -/
+theorem iteratedFDeriv_eq_zero_of_scalarCoeff_eq_zero
+    {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {m : ℕ} {f : ℝ → F} {n : Fin (m + 1)}
+    (hcoeff : (ofFunction ℝ m f 0).scalarCoeff n = 0) :
+    iteratedFDeriv ℝ (n : ℕ) f 0 = 0 := by
+  rw [scalarCoeff_ofFunction] at hcoeff
+  have hfactorial : (((n : ℕ).factorial : ℝ)) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (n : ℕ))
+  have hcancel := congrArg
+    (fun y : F ↦ (((n : ℕ).factorial : ℝ)) • y) hcoeff
+  have hderiv : iteratedDeriv (n : ℕ) f 0 = 0 := by
+    simpa only [smul_smul, mul_inv_cancel₀ hfactorial, one_smul, smul_zero] using hcancel
+  apply ContinuousMultilinearMap.ext_ring
+  simpa only [iteratedDeriv_eq_iteratedFDeriv, zero_apply] using hderiv
+
 /-- The remainder is the function value at `x + h` minus the evaluated jet. -/
 theorem remainder_def {m : ℕ} (J : FiniteTaylorJet 𝕜 E F m)
     (f : E → F) (x h : E) :

@@ -44,9 +44,35 @@ structure IsBetaCompatibleWith
           (-secondDirectionalFDeriv ξ x h) -
         thirdDirectionalFDeriv ξ x h ∈ K
 
+/-- On `interior Q₁`, a cone-order upper bound on the third directional derivative of `ξ`
+by its negated second directional derivative scaled by `3 * β * ‖h‖[F; x]`, for every
+direction `h`, is equivalent to the same bound on the negated third directional derivative. -/
+theorem betaCompatibility_bound_sign_reversal_iff
+    (Q₁ : Set E₁) (K : ConvexCone ℝ E₂) (F : E₁ → ℝ) (β : ℝ) (ξ : E₁ → E₂) :
+    (∀ ⦃x : E₁⦄ (_ : x ∈ interior Q₁) (h : E₁),
+      (3 * β * ‖h‖[F; x]) • (-secondDirectionalFDeriv ξ x h) -
+        thirdDirectionalFDeriv ξ x h ∈ K) ↔
+      ∀ ⦃x : E₁⦄ (_ : x ∈ interior Q₁) (h : E₁),
+        (3 * β * ‖h‖[F; x]) • (-secondDirectionalFDeriv ξ x h) +
+          thirdDirectionalFDeriv ξ x h ∈ K := by
+  constructor <;> intro hbound x hx h <;>
+    simpa only [sub_eq_add_neg, secondDirectionalFDeriv_neg, thirdDirectionalFDeriv_neg,
+      hessianLocalNorm_neg, neg_neg] using hbound hx (-h)
+
 namespace IsBetaCompatibleWith
 
 variable {Q₁ : Set E₁} {K : ConvexCone ℝ E₂} {F : E₁ → ℝ} {β : NNReal}
+
+/-- At every `x ∈ interior Q₁` and in every direction, a `β`-compatible map satisfies the
+cone-order upper bound on the negated third directional derivative by the negated second
+directional derivative scaled by three times `β` and the Hessian local norm of `F`. -/
+theorem compatibility_bound_sign_reversal
+    {ξ : E₁ → E₂} (hξ : IsBetaCompatibleWith Q₁ K F β ξ)
+    {x : E₁} (hx : x ∈ interior Q₁) (h : E₁) :
+    (3 * (β : ℝ) * ‖h‖[F; x]) • (-secondDirectionalFDeriv ξ x h) +
+      thirdDirectionalFDeriv ξ x h ∈ K :=
+  (betaCompatibility_bound_sign_reversal_iff Q₁ K F (β : ℝ) ξ).mp
+    (fun {_} hx' h' ↦ hξ.compatibility_bound hx' h') hx h
 
 /-- A constant map is `β`-compatible with a self-concordant barrier on the interior of a
 convex set with nonempty interior if `1 ≤ β` and the cone contains zero. -/

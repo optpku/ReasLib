@@ -20,6 +20,14 @@ noncomputable def endpointPolarAngleLift (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) : ℕ → ℝ :=
   Real.Angle.liftSequence (orbit.endpointPolarAngle C)
 
+/-- The recursively unwrapped endpoint-polar angle is the canonical lift of the
+quotient-valued endpoint-polar angle sequence. -/
+theorem endpointPolarAngleLift_eq_liftSequence
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) :
+    orbit.endpointPolarAngleLift C =
+      Real.Angle.liftSequence (orbit.endpointPolarAngle C) := by
+  rfl
+
 /-- The endpoint polar-angle lift starts at the canonical representative of the zeroth angle. -/
 theorem endpointPolarAngleLift_zero (orbit : DFP.TwoPhaseOrbit)
     (C : EuclideanSpace ℝ (Fin 2)) :

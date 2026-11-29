@@ -30,3 +30,16 @@ lemma exp_series_abs_convergent (x : ℝ) :
   refine ⟨by simpa [hnorm] using hs, ?_⟩
   rw [Real.exp_eq_exp_ℝ]
   simpa using (congrArg (fun f : ℝ → ℝ => f x) (NormedSpace.exp_eq_tsum_div (𝔸 := ℝ))).symm
+
+namespace Real
+
+/-- The real exponential power series evaluated at `x` is the sum of `x^n / n!`
+over all natural numbers `n`. -/
+noncomputable def expSeriesSum (x : ℝ) : ℝ :=
+  ∑' n : ℕ, x ^ n / (n.factorial : ℝ)
+
+/-- The sum of the real exponential power series at `x` equals `Real.exp x`. -/
+theorem expSeriesSum_eq_exp (x : ℝ) : expSeriesSum x = exp x :=
+  (_root_.exp_series_abs_convergent x).2
+
+end Real

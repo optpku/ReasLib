@@ -12,11 +12,11 @@ open scoped Matrix
 
 /-- The coordinate level set `c ⬝ᵥ x = δ`. If `c = 0`, it is the whole space at level zero
 and empty at every other level. -/
-def linear_hyperplane {n : ℕ} (c : Fin n → ℝ) (δ : ℝ) : Set (Fin n → ℝ) :=
+def linear_hyperplane {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℝ) (δ : ℝ) : Set (ι → ℝ) :=
   {x | c ⬝ᵥ x = δ}
 
 /-- Membership in the coordinate level set is equivalent to the defining dot-product equation. -/
-theorem mem_linear_hyperplane_iff {n : ℕ} {c x : Fin n → ℝ} {δ : ℝ} :
+theorem mem_linear_hyperplane_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {c x : ι → ℝ} {δ : ℝ} :
     x ∈ linear_hyperplane c δ ↔ c ⬝ᵥ x = δ := by
   rfl
 
@@ -40,18 +40,28 @@ lemma affineSpan_subset_hyperplane_of_subset
 /-- The equality section of `P` at the level `c ⬝ᵥ x = δ`. For a valid inequality
 `c ⬝ᵥ x ≤ δ`, it consists of the points attaining the bound. If `c = 0`, it is `P`
 at level zero and empty at every other level. -/
-def face_set {n : ℕ} (P : Set (Fin n → ℝ)) (c : Fin n → ℝ) (δ : ℝ) : Set (Fin n → ℝ) :=
+def face_set {ι : Type*} [Fintype ι] [DecidableEq ι] (P : Set (ι → ℝ)) (c : ι → ℝ) (δ : ℝ) : Set (ι → ℝ) :=
   P ∩ linear_hyperplane c δ
 
 /-- A point belongs to the equality section of `P` exactly when it lies in `P` and satisfies
 `c ⬝ᵥ x = δ`. -/
-theorem mem_face_set_iff {n : ℕ} {P : Set (Fin n → ℝ)} {c x : Fin n → ℝ} {δ : ℝ} :
+theorem mem_face_set_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Set (ι → ℝ)} {c x : ι → ℝ} {δ : ℝ} :
     x ∈ face_set P c δ ↔ x ∈ P ∧ c ⬝ᵥ x = δ := by
   simp [face_set, linear_hyperplane]
 
+/-- The equality section of the lower inequality `δ ≤ γ ⬝ᵥ x` is the same as that of the
+upper inequality `(-γ) ⬝ᵥ x ≤ -δ`. -/
+theorem face_set_neg_eq {k : ℕ}
+    (P : Set (Fin k → ℝ))
+    (γ : Fin k → ℝ)
+    (δ : ℝ) :
+    face_set P (-γ) (-δ) = face_set P γ δ := by
+  ext x
+  simp [mem_face_set_iff]
+
 /-- If `c ⬝ᵥ x ≤ δ` is valid on `P` and attained at a point of `P`, its equality section
 is the maximizer set of `dotProductStrongDual c` on `P`. -/
-lemma face_set_eq_toExposed_of_mem {n : ℕ} {P : Set (Fin n → ℝ)} {c x₀ : Fin n → ℝ} {δ : ℝ}
+lemma face_set_eq_toExposed_of_mem {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Set (ι → ℝ)} {c x₀ : ι → ℝ} {δ : ℝ}
     (h_valid : is_valid_inequality P c δ) (hx₀ : x₀ ∈ face_set P c δ) :
     face_set P c δ = (dotProductStrongDual c).toExposed P := by
   have hx₀P : x₀ ∈ P := (mem_face_set_iff.1 hx₀).1
@@ -121,7 +131,7 @@ lemma IsExposed.exists_eq_face_set_of_nonempty {n : ℕ} {P F : Set (Fin n → �
 
 /-- The equality section of a valid coordinate inequality is exposed. When the bound is
 unattained, the equality section is empty. -/
-lemma isExposed_face_set_of_valid_inequality {n : ℕ} {P : Set (Fin n → ℝ)} {c : Fin n → ℝ}
+lemma isExposed_face_set_of_valid_inequality {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Set (ι → ℝ)} {c : ι → ℝ}
     {δ : ℝ} (h_valid : is_valid_inequality P c δ) :
     IsExposed ℝ P (face_set P c δ) := by
   by_cases h_face_nonempty : (face_set P c δ).Nonempty

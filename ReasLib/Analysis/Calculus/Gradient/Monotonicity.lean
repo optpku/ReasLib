@@ -39,3 +39,9 @@ theorem gradientStrictMonotoneOn_iff (J : H → ℝ) (C : Set H) :
       ∀ ⦃f₁ f₂ : H⦄, f₁ ∈ C → f₂ ∈ C → f₁ ≠ f₂ →
         0 < inner ℝ (gradient J f₁ - gradient J f₂) (f₁ - f₂) := by
   rfl
+
+/-- The within-set gradient of `f` is monotone on `Q` when its increment has nonnegative
+inner-product pairing with every feasible displacement. -/
+def GradientWithinMonotoneOn (Q : Set H) (f : H → ℝ) : Prop :=
+  ∀ ⦃x y : H⦄, x ∈ Q → y ∈ Q →
+    0 ≤ inner ℝ (gradientWithin f Q x - gradientWithin f Q y) (x - y)

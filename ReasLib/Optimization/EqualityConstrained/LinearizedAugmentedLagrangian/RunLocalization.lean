@@ -124,7 +124,7 @@ variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 the current index imply that the outgoing step stays within the step radius. -/
 private lemma normStep_le_of_mem_region_of_multiplier_bounds
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (k : ℕ) (hx : run.point k ∈ h.region)
     (hMultiplier : ∀ j ≤ k, ‖run.multiplier j‖ ≤ params.multiplierBound) :
@@ -137,7 +137,7 @@ private lemma normStep_le_of_mem_region_of_multiplier_bounds
 steps and the multiplier bound holds through the endpoint. -/
 private theorem prefixBounds
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N : ℕ} (hPrefix : run.IsAdmissiblePrefix h N) :
     (∀ k < N, ‖run.step k‖ ≤ params.delta) ∧
@@ -149,7 +149,7 @@ private theorem prefixBounds
 section
 
 variable (h : EqualityConstrained.Regularity f c)
-variable (params : Base.Parameters h x₀ multiplier₀)
+variable (params : _root_.LALM.Parameters h x₀ multiplier₀)
 variable (h_region : Base.DeterministicRegionCondition h params)
 variable (run : Run f c params.rho params.beta x₀ multiplier₀)
 
@@ -157,7 +157,7 @@ variable (run : Run f c params.rho params.beta x₀ multiplier₀)
 finite prefix is bounded by the deterministic initial potential. -/
 private lemma lyapunov_le_initialPotentialBound_of_prefix
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N k : ℕ} (hPrefix : run.IsAdmissiblePrefix h N)
     (hk_pos : 1 ≤ k) (hk_le : k ≤ N) :
@@ -243,16 +243,16 @@ private lemma lyapunov_le_initialPotentialBound_of_prefix
     nlinarith
   -- The nonnegative correction is bounded by its value at the step radius.
   have hconstantNonneg :
-      0 ≤ Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      0 ≤ _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
         params.multiplierBound := by
-    rw [Base.multiplierPrimalConstant_def]
+    rw [_root_.LALM.multiplierPrimalConstant_def]
     positivity
   have hstepSq : ‖run.step 0‖ ^ 2 ≤ (params.delta : ℝ) ^ 2 :=
     (sq_le_sq₀ (norm_nonneg _) (NNReal.coe_nonneg _)).2 hstep
   have hcorrection :
-      (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * ‖run.step 0‖ ^ 2 ≤
-        (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * params.delta ^ 2 :=
     mul_le_mul_of_nonneg_left hstepSq
       (div_nonneg hconstantNonneg run.rho_pos.le)
@@ -281,14 +281,14 @@ private lemma lyapunov_le_initialPotentialBound_of_prefix
 the deterministic objective bound. -/
 private lemma objective_le_deterministicBound_of_prefix
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N k : ℕ} (hPrefix : run.IsAdmissiblePrefix h N) (hk : k ≤ N) :
     f (run.point k) ≤ Base.deterministicObjectiveBound h params := by
   have hconstantNonneg :
-      0 ≤ Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      0 ≤ _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
         params.multiplierBound := by
-    rw [Base.multiplierPrimalConstant_def]
+    rw [_root_.LALM.multiplierPrimalConstant_def]
     positivity
   by_cases hkzero : k = 0
   · -- At index zero every added term in the deterministic bound is nonnegative.
@@ -299,7 +299,7 @@ private lemma objective_le_deterministicBound_of_prefix
     have hresidualTerm :
         0 ≤ 4 * (params.multiplierBound : ℝ) ^ 2 / params.rho := by positivity
     have hcorrectionTerm :
-        0 ≤ (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        0 ≤ (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * (params.delta : ℝ) ^ 2 :=
       mul_nonneg (div_nonneg hconstantNonneg run.rho_pos.le) (sq_nonneg _)
     have hmultiplierTerm :
@@ -343,7 +343,7 @@ private lemma objective_le_deterministicBound_of_prefix
       (div_le_div_iff_of_pos_right (mul_pos (by norm_num) run.rho_pos)).2
         hmultiplierSq
     have hcorrectionNonneg :
-        0 ≤ (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        0 ≤ (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound / params.rho) * ‖run.step (k - 1)‖ ^ 2 :=
       mul_nonneg (div_nonneg hconstantNonneg run.rho_pos.le) (sq_nonneg _)
     rw [run.baseLyapunov_def, augmentedLagrangian_def] at hphi
@@ -354,7 +354,7 @@ private lemma objective_le_deterministicBound_of_prefix
 prefix satisfies the feasibility bound used by the localization set. -/
 private lemma constraintNorm_le_localizationBound_of_prefix
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N k : ℕ} (hPrefix : run.IsAdmissiblePrefix h N) (hk : k ≤ N) :
     ‖c (run.point k)‖ ≤ 2 * params.multiplierBound / params.rho := by
@@ -389,7 +389,7 @@ private lemma constraintNorm_le_localizationBound_of_prefix
 outgoing step has its whole outgoing segment in the regularity region. -/
 private lemma segment_subset_region_of_point_mem_sublevel
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (k : ℕ) (hx : run.point k ∈ Base.deterministicSublevel h params)

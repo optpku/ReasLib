@@ -2,6 +2,8 @@ module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.FISTA
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Module
 
 @[expose] public section
 
@@ -216,5 +218,52 @@ abbrev IsMfistaTrajectory
     x y z L
 
 end IsFastProximalGradientProblem
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+variable {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
+variable [hproblem : IsFastProximalGradientProblem f g XStar FOpt Lf]
+variable {x y z : ℕ → E} {L : ℕ → PosReal} {xStar : E}
+
+/-- The MFISTA residual at index `n` is
+`tₙ • z n - (xStar + (tₙ - 1) • x n)`, where `tₙ` is the FISTA momentum. -/
+def mfistaResidualToOptimal
+    (x z : ℕ → E) (xStar : E) (n : ℕ) : E :=
+  fista_momentum_sequence n • z n -
+    (xStar + (fista_momentum_sequence n - 1) • x n)
+
+/-- The MFISTA extrapolation formula gives an identity between
+the pre-step vector and the previous residual. -/
+lemma mfistaPrestepVector_eq_previousResidual
+    (htraj : hproblem.IsMfistaTrajectory x y z L)
+    (n : ℕ) :
+    fista_momentum_sequence (n + 1) • y (n + 1) -
+        (xStar + (fista_momentum_sequence (n + 1) - 1) • x (n + 1)) =
+      mfistaResidualToOptimal x z xStar n :=
+  by
+  have htnNext_pos : 0 < fista_momentum_sequence (n + 1) := by
+    exact lt_of_lt_of_le zero_lt_one (mfistaMomentum_one_le (n + 1))
+  have hmul_z :
+      fista_momentum_sequence (n + 1) *
+          (fista_momentum_sequence n / fista_momentum_sequence (n + 1)) =
+        fista_momentum_sequence n := by
+    field_simp [htnNext_pos.ne']
+  have hmul_x :
+      fista_momentum_sequence (n + 1) *
+          ((fista_momentum_sequence n - 1) / fista_momentum_sequence (n + 1)) =
+        fista_momentum_sequence n - 1 := by
+    field_simp [htnNext_pos.ne']
+  -- Rewrite the MFISTA pre-step vector through the exact `y_succ` formula once,
+  -- then collapse the scaled coefficients back to the previous residual.
+  rw [@is_mfista_trajectory.y_succ E _ _ _ f g
+    hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ x y z L htraj n,
+    mfistaResidualToOptimal]
+  simp_rw [smul_add, smul_sub, smul_smul]
+  rw [hmul_z, hmul_x]
+  simp_rw [sub_eq_add_neg]
+  module
 
 end

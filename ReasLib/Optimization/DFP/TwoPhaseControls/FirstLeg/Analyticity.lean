@@ -64,20 +64,26 @@ theorem outputGradientEntry_analyticAt (i : Fin 2) : AnalyticAt ℝ
     dsimp
     fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
 
-/-- Supporting fact: the first-leg metric entries used by frame analyticity. -/
+/-- The upper-triangular entries of the first-leg output metric. -/
 private def metricEntriesForAnalyticity (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (outputMetric x.1 x.2.1 x.2.2 0 0,
     outputMetric x.1 x.2.1 x.2.2 0 1,
     outputMetric x.1 x.2.1 x.2.2 1 1)
 
-/-- Supporting fact: analyticity of the assembled first-leg metric entries. -/
-private lemma metricEntriesForAnalyticity_analyticAt :
-    AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) := by
+/-- The entries `(0, 0)`, `(0, 1)`, and `(1, 1)` of the canceled first-leg output
+metric are jointly real analytic at `(0, 2, 1)`. -/
+theorem outputMetricTriple_analyticAt :
+    AnalyticAt ℝ
+      (fun x : ℝ × ℝ × ℝ ↦
+        (outputMetric x.1 x.2.1 x.2.2 0 0,
+          outputMetric x.1 x.2.1 x.2.2 0 1,
+          outputMetric x.1 x.2.1 x.2.2 1 1))
+      (0, 2, 1) := by
   exact (outputMetricEntry_analyticAt 0 0).prod
     ((outputMetricEntry_analyticAt 0 1).prod
       (outputMetricEntry_analyticAt 1 1))
 
-/-- Supporting fact: the first-leg metric entries at the canceled base. -/
+/-- The first-leg output metric has entry triple `(0, 0, 1)` at `(0, 2, 1)`. -/
 private lemma metricEntriesForAnalyticity_base :
     metricEntriesForAnalyticity (0, 2, 1) = ((0, 0, 1) : ℝ × ℝ × ℝ) := by
   norm_num [metricEntriesForAnalyticity, outputMetric]
@@ -89,7 +95,9 @@ theorem frameEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
   have houter := RealSymmetric2.analyticOnNhd_frame i j
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
   rw [← metricEntriesForAnalyticity_base] at houter
-  have hcomp := houter.comp metricEntriesForAnalyticity_analyticAt
+  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+    outputMetricTriple_analyticAt
+  have hcomp := houter.comp hmetric
   apply hcomp.congr
   filter_upwards [] with x
   rfl

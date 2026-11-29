@@ -39,6 +39,11 @@ variable
           (2 / (k + 2 * p : ℝ)) ^ (2 : ℕ))
 variable (ha_le_b : ∀ k : ℕ, a k ≤ b k)
 
+/-- The recurrence control constant is nonnegative when the initial value is nonnegative. -/
+private lemma control_nonneg (ha0 : 0 ≤ a 0) :
+    0 ≤ max A (((p - 1 : ℕ) : ℝ) * a 0) :=
+  le_max_of_le_right (mul_nonneg (Nat.cast_nonneg (p - 1)) ha0)
+
 /-- A diminishing-step scalar recurrence has a polynomially weighted one-step increment bounded by
 twice its control constant. -/
 lemma weighted_scalar_recurrence_step
@@ -188,9 +193,7 @@ theorem le_sublinear_bound
   let M : ℝ := max A ((((p - 1 : ℕ) : ℝ) * a 0))
   let d : ℝ := ((k + 2 * p - 2 : ℕ) : ℝ)
   let e : ℝ := ((k + 2 * p - 1 : ℕ) : ℝ)
-  have hM_nonneg : 0 ≤ M := by
-    dsimp [M]
-    exact le_max_of_le_right (mul_nonneg (Nat.cast_nonneg (p - 1)) (ha_nonneg 0))
+  have hM_nonneg : 0 ≤ M := control_nonneg a A p (ha_nonneg 0)
   have hd_pos : 0 < d := by
     dsimp [d]
     have hk_pos : 0 < k := by
@@ -377,9 +380,7 @@ lemma tail_weighted_sum_le_four_control_div
       (fun m ↦ 1 / (j + m + 2 * p : ℝ) ^ (2 : ℕ))
   let U : ℝ := 1 / (j + 2 * p - 1 : ℝ) - 1 / (k + 2 * p : ℝ)
   let d : ℝ := (j + 2 * p - 2 : ℝ)
-  have hM_nonneg : 0 ≤ M := by
-    dsimp [M]
-    exact le_max_of_le_right (mul_nonneg (Nat.cast_nonneg (p - 1)) (ha_nonneg 0))
+  have hM_nonneg : 0 ≤ M := control_nonneg a A p (ha_nonneg 0)
   have hd_pos : 0 < d := by
     -- The denominator is positive because `j ≥ 1` and `p ≥ 1`.
     dsimp [d]
@@ -611,9 +612,7 @@ lemma exists_interval_index_le_tail_bound
   let N : ℕ := k + 1 - j
   let d : ℝ := (j + 2 * p - 2 : ℝ)
   let B : ℝ := (2 * M * (k + 2 * p : ℝ)) / (d * (N : ℝ))
-  have hM_nonneg : 0 ≤ M := by
-    dsimp [M]
-    exact le_max_of_le_right (mul_nonneg (Nat.cast_nonneg (p - 1)) (ha_nonneg 0))
+  have hM_nonneg : 0 ≤ M := control_nonneg a A p (ha_nonneg 0)
   have hN_pos_nat : 0 < N := by
     dsimp [N]
     omega
@@ -768,9 +767,7 @@ theorem exists_half_tail_index_le_sublinear_bound
     · dsimp [n, j]
       omega
   let M : ℝ := max A ((((p - 1 : ℕ) : ℝ) * a 0))
-  have hM_nonneg : 0 ≤ M := by
-    dsimp [M]
-    exact le_max_of_le_right (mul_nonneg (Nat.cast_nonneg (p - 1)) (ha_nonneg 0))
+  have hM_nonneg : 0 ≤ M := control_nonneg a A p (ha_nonneg 0)
   have hratio :
       ((k + 2 * p : ℕ) : ℝ) /
           ((((j + 2 * p - 2 : ℕ) : ℝ) * (((k + 1 - j : ℕ) : ℝ)))) ≤

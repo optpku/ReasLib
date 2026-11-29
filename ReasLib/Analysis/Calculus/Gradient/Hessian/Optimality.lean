@@ -13,9 +13,13 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 open scoped Gradient Topology
 open Filter
@@ -268,5 +272,201 @@ public theorem isLocalMin_gradient_eq_zero_and_hessian_isPositive
   rcases isLocalMin_gradient_eq_zero_and_hessian_quadratic_nonneg hdiff hgradDiff hmin with
     ⟨hgrad0, hquad⟩
   exact ⟨hgrad0, (ContinuousLinearMap.isPositive_iff' _).2 ⟨hessian_isSelfAdjoint hf, hquad⟩⟩
+
+section
+
+open scoped Asymptotics
+
+variable {f : E → ℝ} {xStar : E}
+
+/-- Pairing the gradient linearization remainder with the displacement
+turns the vector little-`o` term into a scalar `o(‖h‖²)` remainder. -/
+private lemma paired_gradient_remainder_isLittleO_quadratic
+    (hgradDiff : HasFDerivAt (∇ f) (hessian f xStar) xStar) :
+    (fun h : E ↦ inner ℝ (∇ f (xStar + h) - ∇ f xStar - hessian f xStar h) h) =o[nhds (0 : E)]
+      fun h ↦ ‖h‖ ^ (2 : ℕ) := by
+  let r : E → E := fun h ↦ ∇ f (xStar + h) - ∇ f xStar - hessian f xStar h
+  have hr : r =o[nhds (0 : E)] fun h ↦ h :=
+    hasFDerivAt_iff_isLittleO_nhds_zero.mp hgradDiff
+  -- Control the scalar pairing by Cauchy-Schwarz and reuse the vector little-`o` estimate.
+  refine Asymptotics.IsLittleO.of_bound ?_
+  intro c hc
+  have hr_bound : ∀ᶠ h : E in nhds (0 : E), ‖r h‖ ≤ c * ‖h‖ := by
+    rw [Asymptotics.isLittleO_iff] at hr
+    simpa using hr hc
+  filter_upwards [hr_bound] with h hh
+  calc
+    ‖inner ℝ (r h) h‖ ≤ ‖r h‖ * ‖h‖ := by
+      simpa [Real.norm_eq_abs] using (norm_inner_le_norm (𝕜 := ℝ) (r h) h)
+    _ ≤ (c * ‖h‖) * ‖h‖ := by gcongr
+    _ = c * ‖h‖ ^ (2 : ℕ) := by ring
+    _ = c * ‖‖h‖ ^ (2 : ℕ)‖ := by
+      rw [Real.norm_eq_abs, abs_of_nonneg]
+      positivity
+
+/-- A quadratic little-o remainder is
+eventually bounded by one quarter of a positive quadratic coefficient. -/
+private lemma remainder_abs_le_quarter_quadratic_eventually
+    {E : Type u} [NormedAddCommGroup E] {R : E → ℝ} {μ : ℝ}
+    (hR : R =o[nhds (0 : E)] fun h : E ↦ ‖h‖ ^ (2 : ℕ))
+    (hμ : 0 < μ) :
+    ∃ δ : ℝ, 0 < δ ∧
+      ∀ h : E, ‖h‖ < δ → |R h| ≤ (μ / 4) * ‖h‖ ^ (2 : ℕ) := by
+  have hquarter : 0 < μ / 4 := by positivity
+  rw [Asymptotics.isLittleO_iff] at hR
+  rcases Metric.mem_nhds_iff.mp (hR hquarter) with ⟨δ, hδ, hball⟩
+  refine ⟨δ, hδ, ?_⟩
+  intro h hh
+  have hmem : h ∈ Metric.ball (0 : E) δ := by
+    simpa [Metric.mem_ball, dist_eq_norm] using hh
+  have hbound := hball hmem
+  simpa [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (norm_nonneg h) _)] using hbound
+
+omit [CompleteSpace E] in
+/-- Scaling a displacement by a parameter in `[0,1]` keeps it inside
+the same radius bound. -/
+private lemma norm_smul_lt_of_mem_Icc
+    {δ : ℝ} {h : E} (hh : ‖h‖ < δ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ‖t • h‖ < δ := by
+  -- Along a segment, the displacement norm contracts by at most the scalar parameter.
+  have hle : ‖t • h‖ ≤ ‖h‖ := by
+    calc
+      ‖t • h‖ = |t| * ‖h‖ := norm_smul _ _
+      _ = t * ‖h‖ := by rw [abs_of_nonneg ht0]
+      _ ≤ 1 * ‖h‖ := by gcongr
+      _ = ‖h‖ := by ring
+  exact lt_of_le_of_lt hle hh
+
+/-- Near `xStar`, the displacement pairing with the gradient is
+strictly positive once the Hessian quadratic form has a positive lower bound. -/
+private lemma inner_gradient_displacement_pos_eventually
+    (hstationary : HasGradientAt f 0 xStar)
+    (hgradDiff : HasFDerivAt (∇ f) (hessian f xStar) xStar)
+    {μ : ℝ} (hμ : 0 < μ)
+    (hH : ∀ h : E, μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar h) h) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ h : E, h ≠ 0 → ‖h‖ < δ → 0 < inner ℝ (∇ f (xStar + h)) h := by
+  have hpair := paired_gradient_remainder_isLittleO_quadratic (f := f) (xStar := xStar) hgradDiff
+  obtain ⟨δ, hδ, hδbound⟩ :=
+    remainder_abs_le_quarter_quadratic_eventually hpair (show 0 < 2 * μ by positivity)
+  refine ⟨δ, hδ, ?_⟩
+  intro h hh_ne hh_norm
+  have hrem_abs :
+      |inner ℝ (∇ f (xStar + h) - ∇ f xStar - hessian f xStar h) h| ≤
+        ((2 * μ) / 4) * ‖h‖ ^ (2 : ℕ) :=
+    hδbound h hh_norm
+  have hquad : μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar h) h := hH h
+  have hrem_lower :
+      -(((2 * μ) / 4) * ‖h‖ ^ (2 : ℕ)) ≤
+        inner ℝ (∇ f (xStar + h) - ∇ f xStar - hessian f xStar h) h := by
+    exact (abs_le.mp hrem_abs).1
+  -- The positive Hessian term dominates the quadratic error term.
+  have hmain : (μ / 2) * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (∇ f (xStar + h)) h := by
+    calc
+      (μ / 2) * ‖h‖ ^ (2 : ℕ) ≤
+          inner ℝ (hessian f xStar h) h +
+            inner ℝ (∇ f (xStar + h) - ∇ f xStar - hessian f xStar h) h := by
+        nlinarith
+      _ = inner ℝ ((hessian f xStar h) + (∇ f (xStar + h) - ∇ f xStar - hessian f xStar h)) h := by
+        rw [inner_add_left]
+      _ = inner ℝ (∇ f (xStar + h) - ∇ f xStar) h := by
+        abel_nf
+      _ = inner ℝ (∇ f (xStar + h)) h := by
+        simp [hstationary.gradient]
+  have hsq_pos : 0 < ‖h‖ ^ (2 : ℕ) := by
+    have hnorm_pos : 0 < ‖h‖ := norm_pos_iff.mpr hh_ne
+    positivity
+  have hpos : 0 < (μ / 2) * ‖h‖ ^ (2 : ℕ) := by
+    positivity
+  exact lt_of_lt_of_le hpos hmain
+
+/-- On a complete real inner product space, if `f` is
+stationary at `xStar`, the gradient map `∇ f` is differentiable at `xStar`, and the Hessian
+quadratic form at `xStar` is bounded below by `μ ‖h‖²` for some `μ > 0`, then `xStar` is a strict
+local minimizer of `f`. -/
+public theorem strict_local_minimizer_of_gradient_zero_of_hessian_lower_bound
+    {μ : ℝ}
+    (hstationary : HasGradientAt f 0 xStar)
+    (hgradDiff : DifferentiableAt ℝ (∇ f) xStar)
+    (hμ : 0 < μ)
+    (hH : ∀ h : E, μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar h) h) :
+    ∃ δ : ℝ, 0 < δ ∧
+      ∀ y : E, y ≠ xStar → dist y xStar < δ → f xStar < f y := by
+  -- Every short segment from the stationary point has positive directional
+  -- derivative away from its starting point.
+  have hgradDiffAt : HasFDerivAt (∇ f) (hessian f xStar) xStar := by
+    simpa only [hessian_def] using hgradDiff.hasFDerivAt
+  obtain ⟨δ, hδ, hpos⟩ :=
+    inner_gradient_displacement_pos_eventually hstationary hgradDiffAt hμ hH
+  refine ⟨δ, hδ, ?_⟩
+  intro y hy_ne hy_dist
+  let h : E := y - xStar
+  have hy_eq : xStar + h = y := by
+    simp [h]
+  have hh_ne : h ≠ 0 := by
+    dsimp [h]
+    intro hzero
+    apply hy_ne
+    simpa using sub_eq_zero.mp hzero
+  have hh_norm : ‖h‖ < δ := by
+    simpa [h, dist_eq_norm] using hy_dist
+  let φ : ℝ → ℝ := fun t ↦ f (xStar + t • h)
+  -- The displacement pairing is positive along the whole short segment, hence the ray map is
+  -- strictly increasing on `[0,1]`.
+  have hφ_mono : StrictMonoOn φ (Set.Icc (0 : ℝ) 1) := by
+    apply strictMonoOn_of_deriv_pos (convex_Icc (0 : ℝ) 1)
+    · intro t ht
+      by_cases ht0 : t = 0
+      · subst t
+        have hline : DifferentiableAt ℝ (fun s : ℝ ↦ xStar + s • h) (0 : ℝ) := by
+          exact (((hasDerivAt_id 0).smul_const h).const_add xStar).differentiableAt
+        have hbase : DifferentiableAt ℝ f (xStar + (0 : ℝ) • h) := by
+          simpa [zero_smul] using hstationary.differentiableAt
+        simpa only [Function.comp_def, φ] using
+          (hbase.comp (0 : ℝ) hline).continuousAt.continuousWithinAt
+      · have ht_pos : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht0)
+        have hsmall : ‖t • h‖ < δ := norm_smul_lt_of_mem_Icc hh_norm ht.1 ht.2
+        have hth_ne : t • h ≠ 0 := smul_ne_zero ht_pos.ne' hh_ne
+        have hdisp_pos : 0 < inner ℝ (∇ f (xStar + t • h)) (t • h) :=
+          hpos (t • h) hth_ne hsmall
+        have hdiff : DifferentiableAt ℝ f (xStar + t • h) := by
+          by_contra hnot
+          have hzero : ∇ f (xStar + t • h) = 0 := gradient_eq_zero_of_not_differentiableAt hnot
+          have : ¬ 0 < inner ℝ (∇ f (xStar + t • h)) (t • h) := by
+            simp [hzero]
+          exact this hdisp_pos
+        have hline : DifferentiableAt ℝ (fun s : ℝ ↦ xStar + s • h) t := by
+          exact (((hasDerivAt_id t).smul_const h).const_add xStar).differentiableAt
+        simpa only [Function.comp_def, φ] using
+          (hdiff.comp t hline).continuousAt.continuousWithinAt
+    · intro t ht
+      have htIoo : t ∈ Set.Ioo (0 : ℝ) 1 := by
+        simpa [interior_Icc] using ht
+      have ht_pos : 0 < t := htIoo.1
+      have hsmall : ‖t • h‖ < δ :=
+        norm_smul_lt_of_mem_Icc hh_norm (le_of_lt htIoo.1) (le_of_lt htIoo.2)
+      have hth_ne : t • h ≠ 0 := smul_ne_zero ht_pos.ne' hh_ne
+      have hdisp_pos : 0 < inner ℝ (∇ f (xStar + t • h)) (t • h) :=
+        hpos (t • h) hth_ne hsmall
+      have hdiff : DifferentiableAt ℝ f (xStar + t • h) := by
+        by_contra hnot
+        have hzero : ∇ f (xStar + t • h) = 0 := gradient_eq_zero_of_not_differentiableAt hnot
+        have : ¬ 0 < inner ℝ (∇ f (xStar + t • h)) (t • h) := by
+          simp [hzero]
+        exact this hdisp_pos
+      have hline : HasDerivAt (fun s : ℝ ↦ xStar + s • h) h t := by
+        simpa [one_smul] using (((hasDerivAt_id t).smul_const h).const_add xStar)
+      have hderiv : HasDerivAt φ (inner ℝ (∇ f (xStar + t • h)) h) t := by
+        have hcomp : HasDerivAt φ (fderiv ℝ f (xStar + t • h) h) t :=
+          hdiff.hasFDerivAt.comp_hasDerivAt t hline
+        rwa [hdiff.hasGradientAt.fderiv_apply] at hcomp
+      rw [hderiv.deriv]
+      have hderiv_pos : 0 < inner ℝ (∇ f (xStar + t • h)) h := by
+        rw [inner_smul_right] at hdisp_pos
+        exact (mul_pos_iff_of_pos_left ht_pos).mp hdisp_pos
+      exact hderiv_pos
+  have hlt : φ 0 < φ 1 := hφ_mono (by simp) (by simp) zero_lt_one
+  simpa only [φ, zero_smul, add_zero, one_smul, hy_eq] using hlt
+
+end
 
 end

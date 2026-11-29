@@ -154,3 +154,73 @@ theorem hasFDerivAt_of_hasLineDerivAt_of_continuousWithinAt
           (T (x + (0 : ℝ) • h) - T x - (0 : ℝ) • DT x h)‖ ≤ ε * ‖h‖ := by
     simpa using norm_image_sub_le_of_norm_deriv_le_segment_01' hderiv hbound
   simpa using hmv
+
+
+/-- The line derivative within `s` equals `L` exactly when the directional difference quotient
+tends to `L` along nonzero times whose line points belong to `s`. -/
+theorem hasLineDerivWithinAt_iff_tendsto_directionalQuotient
+    {s : Set H} {f : H → K} {x v : H} {L : K} :
+    HasLineDerivWithinAt ℝ f L s x v ↔
+      Filter.Tendsto (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x))
+        (nhdsWithin (0 : ℝ) {t : ℝ | t ≠ 0 ∧ x + t • v ∈ s}) (𝓝 L) := by
+  have hset : ((fun t : ℝ ↦ x + t • v) ⁻¹' s) \ ({0} : Set ℝ) =
+      {t : ℝ | t ≠ 0 ∧ x + t • v ∈ s} := by
+    ext t
+    simp [and_comm]
+  have hquotient : slope (fun t : ℝ ↦ f (x + t • v)) 0 =
+      (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x)) := by
+    funext t
+    simp [slope_def_module]
+  rw [HasLineDerivWithinAt, hasDerivWithinAt_iff_tendsto_slope, hset, hquotient]
+
+/-- At an interior point `x` of `s`, a Fréchet derivative `f'` within `s` gives the limit
+`f' v` of the directional difference quotient along nonzero times with `x + t • v ∈ s`. -/
+theorem HasFDerivWithinAt.tendsto_directionalQuotientWithin_punctured
+    {s : Set H} {f : H → K} {x v : H} {f' : H →L[ℝ] K}
+    (hf : HasFDerivWithinAt f f' s x) (hx : x ∈ interior s) :
+    Filter.Tendsto (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x))
+      (nhdsWithin (0 : ℝ) {t : ℝ | t ≠ 0 ∧ x + t • v ∈ s}) (𝓝 (f' v)) := by
+  have hline := (hf.hasFDerivAt (mem_interior_iff_mem_nhds.mp hx)).hasLineDerivAt v
+  exact hline.tendsto_slope_zero.mono_left (nhdsWithin_mono _ fun _ ht ↦ ht.1)
+
+/-- If the base point `x` belongs to `s`, the directional difference quotient converges to
+`L` along admissible times including zero exactly when `L = 0` and the quotient converges to
+`L` along the nonzero admissible times. -/
+theorem tendsto_directionalQuotientWithin_iff_eq_zero_and_punctured
+    {s : Set H} {f : H → K} {x v : H} {L : K} (hx : x ∈ s) :
+    Filter.Tendsto (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x))
+      (nhdsWithin (0 : ℝ) {t : ℝ | x + t • v ∈ s}) (𝓝 L) ↔
+    L = 0 ∧
+      Filter.Tendsto (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x))
+        (nhdsWithin (0 : ℝ) {t : ℝ | t ≠ 0 ∧ x + t • v ∈ s}) (𝓝 L) := by
+  let q : ℝ → K := fun t ↦ t⁻¹ • (f (x + t • v) - f x)
+  change Filter.Tendsto q _ _ ↔ L = 0 ∧ Filter.Tendsto q _ _
+  have hq : q 0 = 0 := by simp [q]
+  have hzero : (0 : ℝ) ∈ {t : ℝ | x + t • v ∈ s} := by simpa using hx
+  have hpure : Filter.Tendsto q (pure 0) (𝓝 0) :=
+    hq ▸ tendsto_pure_nhds q 0
+  constructor
+  · intro h
+    exact ⟨tendsto_nhds_unique (h.mono_left (pure_le_nhdsWithin hzero)) hpure,
+      h.mono_left (nhdsWithin_mono _ fun _ ht ↦ ht.2)⟩
+  · rintro ⟨rfl, hpunctured⟩
+    have hinsert :
+        {t : ℝ | x + t • v ∈ s} = insert 0 {t : ℝ | t ≠ 0 ∧ x + t • v ∈ s} := by
+      ext t
+      by_cases ht : t = 0
+      · subst t
+        simpa using hzero
+      · simp [ht]
+    rw [hinsert, nhdsWithin_insert]
+    exact hpure.sup hpunctured
+
+/-- At an interior point `x` of `s` with Fréchet derivative `f'` within `s`, the
+directional quotient converges to `f' v` along admissible times including zero exactly when
+`f' v = 0`. -/
+theorem HasFDerivWithinAt.tendsto_directionalQuotientWithin_iff_eq_zero
+    {s : Set H} {f : H → K} {x v : H} {f' : H →L[ℝ] K}
+    (hf : HasFDerivWithinAt f f' s x) (hx : x ∈ interior s) :
+    Filter.Tendsto (fun t : ℝ ↦ t⁻¹ • (f (x + t • v) - f x))
+      (nhdsWithin (0 : ℝ) {t : ℝ | x + t • v ∈ s}) (𝓝 (f' v)) ↔ f' v = 0 := by
+  rw [tendsto_directionalQuotientWithin_iff_eq_zero_and_punctured (interior_subset hx)]
+  exact and_iff_left (hf.tendsto_directionalQuotientWithin_punctured hx)

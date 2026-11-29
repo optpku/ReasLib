@@ -39,6 +39,11 @@ namespace Fin
 def wordHistogram (x : Fin n → Fin m) : Fin m → ℕ :=
   multinomialCount (fun j ↦ fun y : Fin n → Fin m ↦ y j) x
 
+/-- The multiplicities of a finite word sum to its length. -/
+theorem sum_wordHistogram {m n : ℕ} (x : Fin m → Fin n) :
+    ∑ i, wordHistogram x i = m :=
+  sum_multinomialCount (fun j (y : Fin m → Fin n) ↦ y j) x
+
 /-- The deterministic histogram of a word is the multiplicity function of
 its associated list. -/
 theorem wordHistogram_eq_listCount (x : Fin n → Fin m) (i : Fin m) :
@@ -83,14 +88,24 @@ private def fintypeDomMulActPermFin : Fintype ((Equiv.Perm (Fin n))ᵈᵐᵃ) :=
 
 /-- The histogram entry `wordHistogram x i` is the cardinality of the
 fiber `{j // x j = i}`. -/
-private theorem fintypeCard_fiber_eq_tupleCount (x : Fin n → Fin m) (i : Fin m) :
-    Fintype.card {j // x j = i} = wordHistogram x i := by
+theorem wordHistogram_eq_card_fiber {m n : ℕ} (x : Fin m → Fin n) (i : Fin n) :
+    wordHistogram x i = Fintype.card {j // x j = i} := by
   -- Proof comment: identify the fiber subtype with the filtered universal finset used in the
   -- definition of `wordHistogram`.
-  rw [Fintype.card_of_subtype (s := Finset.univ.filter fun j : Fin n ↦ x j = i)]
+  rw [Fintype.card_of_subtype (s := Finset.univ.filter fun j : Fin m ↦ x j = i)]
   · simp [wordHistogram, multinomialCount]
   · intro j
     simp
+
+/-- Regrouping a tuple product by the fibers of the indexing word
+turns it into a product of powers. -/
+theorem prod_comp_eq_prod_pow_wordHistogram {R : Type*} [CommSemiring R]
+    {m n : ℕ} (u : Fin m → Fin n) (x : Fin n → R) :
+    (∏ j : Fin m, x (u j)) = ∏ i : Fin n, x i ^ wordHistogram u i := by
+  classical
+  -- Proof comment: switch once to the subtype-fiber cardinality normal form used by
+  -- `Fintype.prod_fiberwise'`, then rewrite those exponents back to `wordHistogram`.
+  simpa [wordHistogram_eq_card_fiber] using (Fintype.prod_fiberwise' u x).symm
 
 /-- If a color does not appear in a word, then its histogram entry is
 zero. -/
@@ -128,7 +143,7 @@ private theorem mem_coordinatePermutationOrbit_of_tupleCount_eq
       ∀ i : Fin m, Fintype.card {j // x j = i} = Fintype.card {j // x₀ j = i} := by
     intro i
     -- Proof comment: equal histograms mean the color fibers of `x` and `x₀` have the same size.
-    rw [fintypeCard_fiber_eq_tupleCount, fintypeCard_fiber_eq_tupleCount]
+    rw [← wordHistogram_eq_card_fiber, ← wordHistogram_eq_card_fiber]
     exact congrArg (fun f => f i) hx
   let e : ∀ i : Fin m, {j // x j = i} ≃ {j // x₀ j = i} := fun i ↦
     Classical.choice (Fintype.card_eq.mp (hcard i))
@@ -183,7 +198,7 @@ private theorem coordinatePermutationStabilizerCard_eq_prodFactorial
           (q := fun g : Equiv.Perm (Fin n) ↦ x ∘ g = x)
           (fun g ↦ DomMulAct.mem_stabilizer_iff (f := x) (g := g))),
       Nat.card_eq_fintype_card]
-    simpa [Function.comp, fintypeCard_fiber_eq_tupleCount] using
+    simpa [Function.comp, ← wordHistogram_eq_card_fiber] using
       (DomMulAct.stabilizer_card' (f := x))
   calc
     Nat.card (MulAction.stabilizer ((Equiv.Perm (Fin n))ᵈᵐᵃ) x) =

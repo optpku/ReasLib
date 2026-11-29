@@ -7,10 +7,12 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Topology.MetricSpace.Cauchy
 
 @[expose] public section
 
@@ -89,6 +91,25 @@ theorem not_tendsto_zero {f : ℕ → H} (hf : Orthonormal ℝ f) :
     simpa only [hf.norm_eq_one] using (tendsto_zero_iff_norm_tendsto_zero.1 h)
   exact one_ne_zero (tendsto_const_nhds_iff.mp hconst)
 
+/-- A real orthonormal sequence has no Cauchy subsequence along a strictly increasing
+index map, since distinct indices give terms at squared distance `2`. -/
+theorem not_exists_cauchy_subseq {f : ℕ → H} (hf : Orthonormal ℝ f) :
+    ¬ ∃ φ : ℕ → ℕ, StrictMono φ ∧ CauchySeq (f ∘ φ) := by
+  rintro ⟨φ, hφ, hcauchy⟩
+  -- A Cauchy subsequence eventually stays within distance one of a fixed term.
+  obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.1 hcauchy 1 zero_lt_one
+  have hdist : ‖f (φ (N + 1)) - f (φ N)‖ < 1 := by
+    simpa only [Function.comp_apply, dist_eq_norm] using hN (N + 1) (Nat.le_succ N)
+  -- Strict monotonicity gives orthogonal unit vectors at consecutive indices.
+  have hne : φ (N + 1) ≠ φ N := (hφ (Nat.lt_succ_self N)).ne'
+  have hsq : ‖f (φ (N + 1)) - f (φ N)‖ ^ 2 = 2 := by
+    norm_num [pow_two, norm_sub_sq_eq_norm_sq_add_norm_sq_real (hf.inner_eq_zero hne),
+      hf.norm_eq_one]
+  have hsq_lt : ‖f (φ (N + 1)) - f (φ N)‖ ^ 2 < 1 := by
+    simpa using
+      pow_lt_pow_left₀ hdist (norm_nonneg _) (by decide : (2 : ℕ) ≠ 0)
+  linarith
+
 end RealSequence
 
 section RealFiniteFamily
@@ -160,5 +181,25 @@ theorem eq_inner_of_sq_eq_minimum (e : I → H) (he : Orthonormal ℝ e) (x : H)
 end RealFiniteFamily
 
 end Orthonormal
+
+/-- Every infinite-dimensional real Hilbert space contains an orthonormal sequence indexed
+by `ℕ`. -/
+theorem exists_orthonormal_sequence_of_not_finiteDimensional
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (h_infinite : ¬ FiniteDimensional ℝ H) :
+    ∃ e : ℕ → H, Orthonormal ℝ e := by
+  obtain ⟨w, b, _⟩ := exists_hilbertBasis ℝ H
+  -- A finite Hilbert-basis index set would force finite dimensionality.
+  have hw_infinite : w.Infinite := by
+    by_contra hw_infinite
+    have hw_finite : w.Finite := (Set.finite_or_infinite w).resolve_right hw_infinite
+    let indexFintype := hw_finite.fintype
+    let orthonormalBasis := @HilbertBasis.toOrthonormalBasis ↥w ℝ _ H _ _ indexFintype b
+    let basis := @OrthonormalBasis.toBasis ↥w ℝ _ H _ _ indexFintype orthonormalBasis
+    exact h_infinite
+      (@Module.Basis.finiteDimensional_of_finite ℝ H _ _ _ ↥w hw_finite basis)
+  -- Extract a countable orthonormal subfamily from the infinite basis.
+  let f : ℕ ↪ w := Set.Infinite.natEmbedding w hw_infinite
+  exact ⟨fun n ↦ b (f n), b.orthonormal.comp f f.injective⟩
 
 end

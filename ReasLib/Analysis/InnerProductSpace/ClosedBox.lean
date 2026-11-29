@@ -1,0 +1,39 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Order.Interval.Set.Defs
+
+@[expose] public section
+
+noncomputable section
+
+namespace EuclideanSpace
+
+variable {ι : Type*}
+
+/-- The closed coordinate box with lower bounds `lower` and upper bounds `upper`. -/
+def closedBox (lower upper : EuclideanSpace ℝ ι) : Set (EuclideanSpace ℝ ι) :=
+  {x | ∀ i, lower i ≤ x i ∧ x i ≤ upper i}
+
+/-- A vector is in the closed box exactly when each coordinate satisfies both bounds. -/
+theorem mem_closedBox_iff (lower upper x : EuclideanSpace ℝ ι) :
+    x ∈ closedBox lower upper ↔ ∀ i, lower i ≤ x i ∧ x i ≤ upper i := Iff.rfl
+
+/-- The closed box `[0,1]^n` in real Euclidean space consists of vectors whose coordinates
+all lie between zero and one. -/
+abbrev zeroOneBox (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
+  closedBox 0 (WithLp.toLp 2 (fun _ : Fin n ↦ (1 : ℝ)))
+
+/-- A vector belongs to `zeroOneBox n` exactly when each coordinate lies in `Set.Icc 0 1`. -/
+@[simp] theorem mem_zeroOneBox_iff {n : ℕ} {x : EuclideanSpace ℝ (Fin n)} :
+    x ∈ zeroOneBox n ↔ ∀ i : Fin n, x i ∈ Set.Icc (0 : ℝ) 1 :=
+  Iff.rfl
+
+/-- The origin belongs to the closed box `[0,1]^n`. -/
+theorem zeroOneBox_zero_mem (n : ℕ) :
+    (0 : EuclideanSpace ℝ (Fin n)) ∈ zeroOneBox n := by
+  apply mem_zeroOneBox_iff.mpr
+  intro i
+  simp [Set.mem_Icc]
+
+end EuclideanSpace

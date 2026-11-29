@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.PowerCone
+public import ReasLib.Analysis.Convex.WithTopFunction
+public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
 
@@ -9,6 +11,39 @@ import Mathlib.Tactic.Ring
 open scoped BigOperators
 
 noncomputable section
+
+open scoped EuclideanSpaceLp
+
+/-- The finite-dimensional `ℓ_p` epigraph cone for `1 ≤ p < ∞` consists of pairs `(τ, z)`
+with `‖z‖_[p] ≤ τ`. It is the constrained epigraph over the whole Euclidean space, pulled
+back along `Prod.swap` to put the height first. -/
+def lpNormEpigraphCone (n : ℕ) (p : EuclideanSpace.LpExponent) :
+    Set (ℝ × EuclideanSpace ℝ (Fin n)) :=
+  Prod.swap ⁻¹' constrainedEpigraph Set.univ
+    (fun z : EuclideanSpace ℝ (Fin n) ↦ (‖z‖_[p] : WithTop ℝ))
+
+/-- A height-vector pair belongs to the finite-dimensional `ℓ_p` epigraph cone exactly when
+the vector's intrinsic `ℓ_p` seminorm is at most the height. -/
+@[simp] theorem mem_lpNormEpigraphCone_iff
+    (n : ℕ) {p : EuclideanSpace.LpExponent} {τ : ℝ} {z : EuclideanSpace ℝ (Fin n)} :
+    (τ, z) ∈ lpNormEpigraphCone n p ↔ ‖z‖_[p] ≤ τ := by
+  change
+    ((z, τ) : EuclideanSpace ℝ (Fin n) × ℝ) ∈
+        constrainedEpigraph Set.univ
+          (fun w : EuclideanSpace ℝ (Fin n) ↦ (‖w‖_[p] : WithTop ℝ)) ↔
+      ‖z‖_[p] ≤ τ
+  rw [mem_constrainedEpigraph_iff]
+  simp
+
+/-- A vector specified by its real coordinates belongs to the height-first `ℓ_p` epigraph
+at height `τ` exactly when the `WithLp` norm of those coordinates is at most `τ`. -/
+theorem mem_lpNormEpigraphCone_coord_iff
+    (n : ℕ) (p : EuclideanSpace.LpExponent) {τ : ℝ} {z : Fin n → ℝ} :
+    (τ, (EuclideanSpace.equiv (Fin n) ℝ).symm z) ∈ lpNormEpigraphCone n p ↔
+      ‖WithLp.toLp (p : ENNReal) z‖ ≤ τ := by
+  rw [mem_lpNormEpigraphCone_iff, EuclideanSpace.lpNorm_eq_sum]
+  rw [PiLp.norm_eq_sum p.toReal_pos (WithLp.toLp (p : ENNReal) z)]
+  simp [EuclideanSpace.equiv, Real.norm_eq_abs]
 
 namespace LpEpigraph
 

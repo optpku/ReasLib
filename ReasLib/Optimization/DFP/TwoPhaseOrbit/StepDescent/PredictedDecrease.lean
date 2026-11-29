@@ -112,8 +112,11 @@ end DFP.TwoLeg.SlowCurve
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Unbundled compatibility form of
-`DFP.TwoLeg.SlowCurve.phasePredictedDecreaseUniformBounds`. -/
+/-- If the graph of the coordinates `p` and `h` is locally forward invariant
+under the two-leg state map and the coordinates have the prescribed
+fifth-order remainders, the predicted decrease is bounded above and below by
+positive multiples of the squared endpoint radius, uniformly over both phases,
+all cycles, and all sufficiently small positive initial scales. -/
 theorem slowCurvePhasePredictedDecreaseUniformBounds (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-! # First-order characterizations of convexity
 
@@ -83,6 +85,56 @@ theorem ConvexOn.firstOrder_of_hasFDerivAt {x y : E} {f' : E →L[ℝ] ℝ}
     (by simpa [l] using hx) (by simpa [l] using hy) (by norm_num : (0 : ℝ) < 1) hg
   dsimp [l] at hle
   simp only [slope_def_field, sub_zero, div_one, Function.comp_apply,
+    AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] at hle
+  linarith
+
+/-- For a convex function differentiable at a feasible point `x`, the decrease to
+any feasible point `y` is bounded by the distance times the derivative norm at `x`. -/
+theorem ConvexOn.sub_le_dist_mul_norm_fderiv {x y : E}
+    (hf : ConvexOn ℝ s f) (hfx : DifferentiableAt ℝ f x) (hx : x ∈ s) (hy : y ∈ s) :
+    f x - f y ≤ dist x y * ‖fderiv ℝ f x‖ := by
+  have hsupport := hf.firstOrder_of_hasFDerivAt hfx.hasFDerivAt hx hy
+  have hneg : fderiv ℝ f x (y - x) = -fderiv ℝ f x (x - y) := by
+    rw [← neg_sub x y, map_neg]
+  rw [hneg] at hsupport
+  calc
+    f x - f y ≤ fderiv ℝ f x (x - y) := by linarith
+    _ ≤ ‖fderiv ℝ f x (x - y)‖ := by rw [Real.norm_eq_abs]; exact le_abs_self _
+    _ ≤ ‖fderiv ℝ f x‖ * ‖x - y‖ := (fderiv ℝ f x).le_opNorm _
+    _ = dist x y * ‖fderiv ℝ f x‖ := by rw [dist_eq_norm, mul_comm]
+
+/-- If a convex function is constant with value `v` on a nonempty subset `t` of its
+domain, its gap above `v` at a differentiable feasible point `x` is bounded by the
+distance to `t` times the derivative norm at `x`. -/
+theorem ConvexOn.sub_le_infDist_mul_norm_fderiv {x : E} {t : Set E} {v : ℝ}
+    (hf : ConvexOn ℝ s f) (hfx : DifferentiableAt ℝ f x) (hx : x ∈ s)
+    (hts : t ⊆ s) (ht : t.Nonempty) (hv : ∀ y ∈ t, f y = v) :
+    f x - v ≤ Metric.infDist x t * ‖fderiv ℝ f x‖ := by
+  have hpoint (y : E) (hy : y ∈ t) : f x - v ≤ dist x y * ‖fderiv ℝ f x‖ := by
+    rw [← hv y hy]
+    exact hf.sub_le_dist_mul_norm_fderiv hfx hx (hts hy)
+  by_cases hzero : ‖fderiv ℝ f x‖ = 0
+  · obtain ⟨y, hy⟩ := ht
+    simpa [hzero] using hpoint y hy
+  · have hpos : 0 < ‖fderiv ℝ f x‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hzero)
+    apply (div_le_iff₀ hpos).mp
+    exact (Metric.le_infDist ht).mpr fun y hy ↦ (div_le_iff₀ hpos).mpr (hpoint y hy)
+
+/-- For a convex function, a Fréchet derivative within its domain at a feasible point
+gives an affine lower support at every point of the domain. -/
+theorem ConvexOn.firstOrder_of_hasFDerivWithinAt {x y : E} {f' : E →L[ℝ] ℝ}
+    (hf : ConvexOn ℝ s f) (hfx : HasFDerivWithinAt f f' s x) (hx : x ∈ s) (hy : y ∈ s) :
+    f x + f' (y - x) ≤ f y := by
+  let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+  have hmaps : MapsTo l (Icc (0 : ℝ) 1) s := hf.1.mapsTo_lineMap hx hy
+  have hconv : ConvexOn ℝ (Icc (0 : ℝ) 1) (f ∘ l) :=
+    (hf.comp_affineMap l).subset hmaps (convex_Icc 0 1)
+  have hd : HasDerivWithinAt (f ∘ l) (f' (y - x)) (Icc (0 : ℝ) 1) 0 :=
+    hfx.comp_hasDerivWithinAt_of_eq (0 : ℝ) AffineMap.hasDerivWithinAt_lineMap hmaps
+      (AffineMap.lineMap_apply_zero x y).symm
+  have hle := hconv.le_slope_of_hasDerivWithinAt (by simp)
+    (show (1 : ℝ) ∈ Icc 0 1 by simp) zero_lt_one hd
+  simp only [l, slope_def_field, sub_zero, div_one, Function.comp_apply,
     AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] at hle
   linarith
 

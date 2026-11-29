@@ -56,6 +56,17 @@ public theorem exists_min_max {X : Type*} [PseudoMetricSpace X]
 
 end Continuous
 
+/-- A continuous real-valued function on a nonempty compact set attains both a minimum
+and a maximum on that set. -/
+public theorem IsCompact.exists_min_max_on {X : Type*} [TopologicalSpace X]
+    {s : Set X} {f : X → ℝ} (hs : IsCompact s) (hne : s.Nonempty)
+    (hf : ContinuousOn f s) :
+    (∃ c ∈ s, ∀ x ∈ s, f c ≤ f x) ∧
+      (∃ d ∈ s, ∀ x ∈ s, f x ≤ f d) := by
+  obtain ⟨c, hc, hmin⟩ := hs.exists_isMinOn hne hf
+  obtain ⟨d, hd, hmax⟩ := hs.exists_isMaxOn hne hf
+  exact ⟨⟨c, hc, isMinOn_iff.mp hmin⟩, ⟨d, hd, isMaxOn_iff.mp hmax⟩⟩
+
 namespace IsCompact
 
 /-- An open cover of the zero fiber in a compact

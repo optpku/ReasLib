@@ -40,9 +40,19 @@ theorem weightedNormalizedRadiusJet (P₃ H₃ P₄ H₄ : ℝ) :
   simpa only [graphJetPath_apply] using
     weightedNormalizedRadiusJet_via_scaleStationarity P₃ H₃ P₄ H₄
 
-/-- Along the polynomial slow graph, the normalized radius factor has
-order-four jet `1 - 3 * ε ^ 3 + (5 / 2) * ε ^ 4`. -/
-theorem slowGraphNormalizedRadiusJet :
+/-- The weighted order-four radius jet at zero for graph coefficients
+`(198 / 5, 8, -9 / 5, 0)` gives the normalized slow-graph radius jet
+`1 - 3 * ε ^ 3 + (5 / 2) * ε ^ 4`. -/
+theorem slowGraphNormalizedRadiusJet_of_weighted
+    (hjet :
+      FiniteTaylorJet.ofFunction ℝ 4
+          (fun ε : ℝ ↦
+            let x := graphJetPath (198 / 5) 8 (-9 / 5) 0 ε
+            radiusFactor x.1 x.2.1 x.2.2) 0 =
+        FiniteTaylorJet.ofFunction ℝ 4
+          (fun ε : ℝ ↦
+            1 + ((6 * 8 + 5 * (198 / 5) - 300) / 18) * ε ^ 3 +
+              ((6 * 0 + 5 * (-9 / 5) + 54) / 18) * ε ^ 4) 0) :
     FiniteTaylorJet.ofFunction ℝ 4
         (fun ε : ℝ ↦
           let x := slowGraphJetPath ε
@@ -74,7 +84,18 @@ theorem slowGraphNormalizedRadiusJet :
     funext ε
     ring
   rw [hinput, houtput]
-  exact weightedNormalizedRadiusJet (198 / 5) 8 (-9 / 5) 0
+  exact hjet
+
+/-- Along the polynomial slow graph, the normalized radius factor has
+order-four jet `1 - 3 * ε ^ 3 + (5 / 2) * ε ^ 4`. -/
+theorem slowGraphNormalizedRadiusJet :
+    FiniteTaylorJet.ofFunction ℝ 4
+        (fun ε : ℝ ↦
+          let x := slowGraphJetPath ε
+          radiusFactor x.1 x.2.1 x.2.2) 0 =
+      FiniteTaylorJet.ofFunction ℝ 4
+        (fun ε : ℝ ↦ 1 - 3 * ε ^ 3 + (5 / 2) * ε ^ 4) 0 :=
+  slowGraphNormalizedRadiusJet_of_weighted (weightedNormalizedRadiusJet (198 / 5) 8 (-9 / 5) 0)
 
 /-- A perturbation of the polynomial slow graph by `O(ε ^ 5)` yields the
 signed recurrence `ε₊ = ε - (3 / 2) * ε ^ 4 + (5 / 4) * ε ^ 5 + O(ε ^ 6)`. -/

@@ -31,6 +31,36 @@ structure CompleteTwoLegObservables where
   intermediateGradientNorm : ℝ
   finalGradientNorm : ℝ
 
+namespace CompleteTwoLegObservables
+
+/-- The thirteen real coordinates of the complete two-leg observable, ordered as the
+amplitude, frame angle, center coordinates, endpoint angles, step norms, and gradient norms. -/
+@[expose]
+def coordinates (observable : CompleteTwoLegObservables) : Fin 13 → ℝ :=
+  ![observable.amplitudeRatio, observable.frameAngleIncrement,
+    observable.halfCenterDisplacement 0, observable.halfCenterDisplacement 1,
+    observable.fullCenterDisplacement 0, observable.fullCenterDisplacement 1,
+    observable.firstEndpointAngleIncrement.toReal,
+    observable.secondEndpointAngleIncrement.toReal,
+    observable.firstStepNorm, observable.secondStepNorm,
+    observable.initialGradientNorm, observable.intermediateGradientNorm,
+    observable.finalGradientNorm]
+
+/-- Evaluation of the ordered vector of thirteen complete two-leg observables. -/
+theorem coordinates_apply (observable : CompleteTwoLegObservables) (i : Fin 13) :
+    coordinates observable i =
+      ![observable.amplitudeRatio, observable.frameAngleIncrement,
+        observable.halfCenterDisplacement 0, observable.halfCenterDisplacement 1,
+        observable.fullCenterDisplacement 0, observable.fullCenterDisplacement 1,
+        observable.firstEndpointAngleIncrement.toReal,
+        observable.secondEndpointAngleIncrement.toReal,
+        observable.firstStepNorm, observable.secondStepNorm,
+        observable.initialGradientNorm, observable.intermediateGradientNorm,
+        observable.finalGradientNorm] i := by
+  rfl
+
+end CompleteTwoLegObservables
+
 /-- Evaluate the complete normalized observable family from the signed two-leg state
 `(ε, p, h)`. The frame increment uses `EuclideanPlane.SignedAngle.coordinate`, the
 identity-centered local coordinate, while endpoint increments remain quotient-valued

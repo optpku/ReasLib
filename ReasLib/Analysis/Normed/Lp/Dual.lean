@@ -594,3 +594,62 @@ lemma l1Norm_le_one_of_dot_le_linf (x : WithLp 1 (ι → ℝ))
 
 
 end
+
+namespace CoordinatePairing
+
+variable {ι : Type*}
+
+/-- The cube vertex with coordinate `1` where `y` is nonnegative and `-1` elsewhere. -/
+def signVertex (y : ι → ℝ) : ι → ℝ :=
+  fun i => if 0 ≤ y i then 1 else -1
+
+/-- The coordinate of the sign vertex takes the value `1` at zero. -/
+theorem signVertex_apply (y : ι → ℝ) (i : ι) :
+    signVertex y i = if 0 ≤ y i then 1 else -1 :=
+  rfl
+
+variable [Fintype ι]
+
+/-- The sign vertex lies in the closed sup-norm unit ball. -/
+theorem norm_signVertex_le_one (y : ι → ℝ) : ‖signVertex y‖ ≤ 1 := by
+  refine (pi_norm_le_iff_of_nonneg zero_le_one).2 ?_
+  intro i
+  by_cases h : 0 ≤ y i <;> simp [signVertex_apply, h]
+
+/-- Pairing with the sign vertex attains the sum of absolute coordinate values
+on the sup-norm unit ball. -/
+lemma sum_signVertex_mul (y : ι → ℝ) :
+    (∑ i, signVertex y i * y i) = ∑ i, |y i| := by
+  classical
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  by_cases h : 0 ≤ y i
+  · simp [signVertex, h, abs_of_nonneg h]
+  · have hneg : y i < 0 := lt_of_not_ge h
+    simp [signVertex, h, abs_of_neg hneg]
+
+/-- The dot product is bounded by the sup norm of `u` times the sum of absolute
+coordinate values of `y`. -/
+lemma dot_le_norm_mul_sum_abs (u y : ι → ℝ) :
+    (∑ i, u i * y i) ≤ ‖u‖ * (∑ i, |y i|) := by
+  classical
+  -- bound each term and then sum
+  have hterm : ∀ i : ι, u i * y i ≤ ‖u‖ * |y i| := by
+    intro i
+    have hy : 0 ≤ |y i| := abs_nonneg _
+    have hu : |u i| ≤ ‖u‖ := by simpa only [Real.norm_eq_abs] using norm_le_pi_norm u i
+    calc
+      u i * y i ≤ |u i * y i| := le_abs_self _
+      _ = |u i| * |y i| := by simp [abs_mul]
+      _ ≤ ‖u‖ * |y i| := by
+        -- first replace `|u i|` by `‖u‖`
+        have : |u i| * |y i| ≤ ‖u‖ * |y i| := mul_le_mul_of_nonneg_right hu hy
+        simpa [mul_assoc, mul_left_comm, mul_comm] using this
+  calc
+    (∑ i, u i * y i) ≤ ∑ i, ‖u‖ * |y i| := by
+      refine Finset.sum_le_sum ?_
+      intro i hi
+      exact hterm i
+    _ = ‖u‖ * (∑ i, |y i|) := by simp [Finset.mul_sum]
+
+end CoordinatePairing

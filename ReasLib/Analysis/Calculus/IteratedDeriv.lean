@@ -324,6 +324,21 @@ theorem topSectionValue_curryLeft (m : ℕ) (v : X) :
   dsimp only [topSectionValue]
   exact ContinuousLinearMap.curry_uncurryLeft _
 
+/-- Left currying of the multilinear section value of `v` gives scalar multiplication
+by `v` followed by the multilinear embedding. -/
+theorem topSectionValue_curryLeft_eq_comp (m : ℕ) (v : X) :
+    (topSectionValue m v).curryLeft =
+      ((ContinuousMultilinearMap.piFieldEquiv ℝ (Fin m) X).toContinuousLinearEquiv :
+          X →L[ℝ] (ℝ [×m]→L[ℝ] X)).comp
+        (ContinuousLinearMap.toSpanSingleton ℝ v) := by
+  rw [topSectionValue_curryLeft]
+  apply ContinuousLinearMap.ext
+  intro t
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
+    one_apply_eq_self, ContinuousLinearMap.toSpanSingleton_apply,
+    ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    map_smul]
+
 /-- A scalar derivative of the top jet upgrades to the multilinear holonomic
 obligation.  `A u := (topSectionValue m (v u)).curryLeft` is the required Fréchet derivative of
 `y ↦ iteratedFDeriv ℝ m ζ y` at `u`. -/
@@ -353,20 +368,7 @@ theorem hasFDerivAt_iteratedFDeriv_of_hasDerivAt
     hderiv.hasFDerivAt
   have hcomp := hlin.comp u hfd_scalar
   -- Identify the composed derivative with `(topSectionValue m (v u)).curryLeft`.
-  rw [topSectionValue_curryLeft]
-  -- `piFieldEquiv.toCLE ∘L toSpanSingleton (v u) = smulRight 1 (piFieldEquiv (v u))`.
-  have hmapeq :
-      ((ContinuousMultilinearMap.piFieldEquiv ℝ (Fin m) X).toContinuousLinearEquiv
-          : X →L[ℝ] (ℝ [×m]→L[ℝ] X)) ∘L (ContinuousLinearMap.toSpanSingleton ℝ (v u))
-        = ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ)
-            ((ContinuousMultilinearMap.piFieldEquiv ℝ (Fin m) X) (v u)) := by
-    apply ContinuousLinearMap.ext
-    intro t
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-      one_apply_eq_self, ContinuousLinearMap.toSpanSingleton_apply,
-      ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
-      map_smul]
-  rw [← hmapeq]
+  rw [topSectionValue_curryLeft_eq_comp]
   exact hcomp
 
 /-- Explicit two-sided secant bounds on the scalar

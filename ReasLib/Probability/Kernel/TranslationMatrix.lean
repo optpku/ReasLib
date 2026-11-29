@@ -1,0 +1,50 @@
+module
+
+public import ReasLib.Probability.Kernel.Translation
+public import ReasLib.Probability.Kernel.Matrix
+public import ReasLib.Probability.TransitionMatrix
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+
+public section
+
+open MeasureTheory
+open scoped ENNReal MeasureTheory ProbabilityTheory
+
+namespace ProbabilityTheory.Kernel
+
+/-- The step matrix of an integer translation kernel records, in entry `(x, y)`,
+the mass of the singleton `{y}` in the row at `x`. -/
+@[expose] noncomputable def translateStepMatrix (ν : ProbabilityMeasure ℤ) : ℤ → ℤ → ℝ≥0∞ :=
+  fun x y ↦ translate (ν : Measure ℤ) x {y}
+
+/-- Reconstructing a kernel from the singleton-mass step matrix recovers the integer
+translation kernel of the step law. -/
+theorem discreteMatrixKernel_translateStepMatrix (ν : ProbabilityMeasure ℤ) :
+    discreteMatrixKernel (translateStepMatrix ν) = translate (ν : Measure ℤ) := by
+  ext x s hs
+  have hrow : discreteMatrixKernel (translateStepMatrix ν) x = translate (ν : Measure ℤ) x :=
+    Measure.ext_of_singleton fun y ↦ discreteMatrixKernel_singleton (translateStepMatrix ν) x y
+  exact congrArg (fun μ : Measure ℤ ↦ μ s) hrow
+
+/-- The singleton masses in each step-matrix row sum to one. -/
+theorem isStochasticMatrix_translateStepMatrix (ν : ProbabilityMeasure ℤ) :
+    IsStochasticMatrix (translateStepMatrix ν) := by
+  intro x
+  rw [← discreteMatrixKernel_univ, discreteMatrixKernel_translateStepMatrix]
+  exact measure_univ
+
+/-- Each entry of the integer translation step matrix equals the origin-row entry at
+the displacement `y - x`. -/
+theorem isTranslationInvariant_translateStepMatrix (ν : ProbabilityMeasure ℤ) :
+    IsTranslationInvariantStepMatrix (translateStepMatrix ν) := by
+  intro x y
+  unfold translateStepMatrix
+  rw [translate_apply_singleton, translate_apply_singleton, sub_zero]
+
+/-- The origin row of the reconstructed integer translation kernel is the step law itself. -/
+theorem discreteMatrixKernel_translateStepMatrix_zero (ν : ProbabilityMeasure ℤ) :
+    discreteMatrixKernel (translateStepMatrix ν) 0 = (ν : Measure ℤ) := by
+  rw [discreteMatrixKernel_translateStepMatrix, translate_apply, Measure.dirac_zero_conv]
+
+end ProbabilityTheory.Kernel

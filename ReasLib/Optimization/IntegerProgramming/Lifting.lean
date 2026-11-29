@@ -592,6 +592,48 @@ theorem lifting_profile_is_unique_maximal_lifting
       simp [hj]
     · simpa [hj] using liftingCoeff_le_liftingProfile_of_lifting a b C α β ha hc' hj
 
+/-- For a valid base inequality with nonnegative cover weights and off-cover weights in `[0, b]`,
+superadditivity of the sequence-independent lifting profile on `[0, b]` ensures that evaluating
+the profile at each off-cover weight gives a valid lifted inequality on the binary knapsack set. -/
+theorem lifting_profile_lift_valid
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (α : Fin n → ℝ)
+    (β : ℝ)
+    (hbase :
+      is_valid_inequality (zero_one_knapsack_set a b) (base_coefficients C α) β)
+    (hC_nonneg : ∀ ⦃j : Fin n⦄, j ∈ C → 0 ≤ a j)
+    (ha : ∀ ⦃j : Fin n⦄, j ∉ C → a j ∈ Set.Icc (0 : ℝ) b)
+    (hf_super : is_superadditive_on_Icc (lifting_profile a b C α β) b) :
+    is_valid_inequality
+      (zero_one_knapsack_set a b)
+      (lifted_coefficients C α a (lifting_profile a b C α β))
+      β :=
+  superadditive_lift_valid a b C α β (lifting_profile a b C α β)
+    hbase hC_nonneg ha hf_super (fun {_} _ ↦ le_rfl)
+
+/-- Assume the base inequality is valid on the binary knapsack set, cover weights are nonnegative,
+off-cover weights lie in `[0, b]`, and the lifting profile is superadditive on `[0, b]`. Each
+off-cover coefficient of any valid lifting is at most the profile evaluated at its weight. -/
+theorem lifting_coeff_le_profile_of_superadditive
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (α : Fin n → ℝ)
+    (β : ℝ)
+    (_hbase :
+      is_valid_inequality (zero_one_knapsack_set a b) (base_coefficients C α) β)
+    (_hC_nonneg : ∀ ⦃j : Fin n⦄, j ∈ C → 0 ≤ a j)
+    (ha : ∀ ⦃j : Fin n⦄, j ∉ C → a j ∈ Set.Icc (0 : ℝ) b)
+    (_hf_super : is_superadditive_on_Icc (lifting_profile a b C α β) b)
+    {α' : Fin n → ℝ}
+    (hα' :
+      is_lifting_of_base_inequality (zero_one_knapsack_set a b) C α β α') :
+    ∀ ⦃j : Fin n⦄, j ∉ C → α' j ≤ lifting_profile a b C α β (a j) := by
+  intro j hj
+  exact liftingCoeff_le_liftingProfile_of_lifting a b C α β ha hα' hj
+
 end Theorem77
 
 end SequenceIndependentLifting

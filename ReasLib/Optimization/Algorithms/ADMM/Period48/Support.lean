@@ -14,6 +14,12 @@ import Mathlib.Tactic.Push
 
 namespace ConsensusADMM
 namespace Period48
+
+/-- The multiplier value `γ₀ = 1887 / 1000` is nonzero. -/
+lemma gammaZero_ne_zero : gammaZero ≠ 0 := by
+  rw [gammaZero_eq]
+  norm_num
+
 namespace Coefficient
 
 noncomputable section
@@ -1153,6 +1159,89 @@ theorem support_eq_inner
   rw [← Matrix.mulVec_mulVec]
   -- Move the transposed factor across the pairing using the transpose rule.
   rw [Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+
+/-- The coefficient pairing of a block normal against its own vertex is the
+corresponding origin support. -/
+lemma support_eq_origin_pairing (b : Fin 2) (γ : ℝ) (i : ZMod 48) :
+    Coefficient.support b γ i 0 =
+      dotProduct (Coefficient.normal b γ i) (gramMatrix.mulVec (Coefficient.vertex b i)) := by
+  rw [Coefficient.support_def, Coefficient.testVector_eq_origin]
+
+/-- The coefficient pairing of a block normal against a vertex difference is the
+corresponding nonself support. -/
+lemma support_eq_diff_pairing (b : Fin 2) (γ : ℝ) (i j : ZMod 48) (hj : j ≠ i) :
+    Coefficient.support b γ i (j - i) =
+      dotProduct (Coefficient.normal b γ i)
+        (gramMatrix.mulVec (Coefficient.vertex b i - Coefficient.vertex b j)) := by
+  have hji : (j - i) ≠ 0 := sub_ne_zero.mpr hj
+  have hcancel : i + (j - i) = j := by rw [add_comm, sub_add_cancel]
+  rw [Coefficient.support_def, Coefficient.testVector_eq_diff b i (j - i) hji, hcancel]
+
+/-- Multiplying by the Gram matrix commutes with a cyclic phase shift. -/
+lemma gramMatrix_mulVec_phaseShift (m : ZMod 48) (u : (Fin 2 × Fin 48) → ℝ) :
+    gramMatrix.mulVec (fun p => u (phaseShift m p)) =
+      fun p => gramMatrix.mulVec u (phaseShift m p) := by
+  -- Simultaneously shifting both indices fixes the Gram matrix.
+  have hshift : gramMatrix.submatrix (phaseShift m) (phaseShift m) = gramMatrix := by
+    ext i j
+    exact gramMatrix_phaseShift m i j
+  -- Reindex the matrix action and cancel the inverse shift on the input vector.
+  simpa only [hshift, Function.comp_def, Equiv.apply_symm_apply] using
+    Matrix.submatrix_mulVec_equiv gramMatrix (u ∘ phaseShift m) (phaseShift m) (phaseShift m)
+
+/-- The coefficient residual at phase `i` is the difference of the second-block basis
+vectors at phases `i` and `i - 1`, scaled by `γ₀⁻¹`. -/
+lemma rho_eq_smul (i : ZMod 48) :
+    rho i = gammaZero⁻¹ • (GramCycle.standardNu i - GramCycle.standardNu (i - 1)) := by
+  -- Factor the common scale out of the difference of the two scaled basis vectors.
+  simp only [rho, w]
+  rw [← smul_sub]
+
+/-- Distinct phases give distinct second-block basis vectors. -/
+lemma standardNu_ne_of_ne {i j : ZMod 48} (h : i ≠ j) :
+    GramCycle.standardNu i ≠ GramCycle.standardNu j := by
+  -- Evaluate the assumed equality at the phase-`i` second-block coordinate.
+  intro hnu
+  have hval := congrFun hnu (Coefficient.blockCoord 1 i)
+  rw [Coefficient.nu_eq_single, Coefficient.nu_eq_single, Pi.single_eq_same,
+    Pi.single_apply] at hval
+  by_cases hcoord : Coefficient.blockCoord 1 i = Coefficient.blockCoord 1 j
+  · exact h ((Coefficient.blockCoord_eq_iff 1 i j).mp hcoord)
+  · rw [if_neg hcoord] at hval
+    exact one_ne_zero hval
+
+/-- The phase-zero coefficient residual does not vanish. -/
+lemma rho_zero_ne_zero : rho (0 : ZMod 48) ≠ 0 := by
+  rw [rho_eq_smul]
+  intro h
+  rcases smul_eq_zero.mp h with hscale | hdiff
+  · exact (inv_ne_zero gammaZero_ne_zero) hscale
+  · -- `ν₀ - ν₋₁ ≠ 0` because the two phases are distinct.
+    exact standardNu_ne_of_ne (i := 0) (j := 0 - 1)
+      (fun hc : (0 : ZMod 48) = 0 - 1 =>
+        absurd (ZMod.one_eq_zero_iff.mp (sub_eq_zero.mp hc.symm).symm) (by norm_num))
+      (sub_eq_zero.mp hdiff)
+
+/-- At the critical factor every second-block origin test and nonself test exceeds
+two. -/
+lemma two_lt_support_one_at_critical (i d : ZMod 48) :
+    (2 : ℝ) < Coefficient.support 1 criticalFactor i d := by
+  rw [Coefficient.supportCyclic 1 criticalFactor i d]
+  exact Coefficient.secondValueBound d
+
+/-- The phase-zero first-block critical support vanishes exactly at the exceptional
+displacement `-10`. -/
+lemma supportAtCritical_zero_eq_zero_iff (d : ZMod 48) :
+    Coefficient.supportAtCritical 0 d = 0 ↔ d = (-10 : ZMod 48) := by
+  constructor
+  · intro h
+    by_contra hd
+    have hpos := Coefficient.firstValueBound d hd
+    rw [h] at hpos
+    norm_num at hpos
+  · intro hd
+    rw [hd]
+    exact Coefficient.supportAtCritical_zero_active
 
 end
 

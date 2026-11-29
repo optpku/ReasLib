@@ -5,6 +5,10 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Data.Fintype.Powerset
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+import Mathlib.Tactic.DeriveFintype
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -460,5 +464,98 @@ theorem uniformBoolSignSum_zeroMass (n : ℕ) :
       · intro hb
         simp at hb
     simp [hEmpty]
+
+/-- The two-point space `Σ = {-1,1}` underlying the symmetric Rademacher law. -/
+inductive RademacherSign
+  | negOne
+  | one
+  deriving DecidableEq, Fintype, Nonempty
+
+open RademacherSign
+
+/-- The two-point sign space carries the measurable structure of all subsets. -/
+instance instMeasurableSpaceRademacherSign : MeasurableSpace RademacherSign := ⊤
+
+/-- The measurable structure on the sign space is discrete. -/
+instance instDiscreteMeasurableSpaceRademacherSign : DiscreteMeasurableSpace RademacherSign where
+  forall_measurableSet _ := MeasurableSpace.measurableSet_top
+
+/-- The uniform probability law on `Σ = {-1,1}`. -/
+@[expose]
+noncomputable def rademacherUniformLaw : ProbabilityMeasure RademacherSign :=
+  ⟨(PMF.uniformOfFintype RademacherSign).toMeasure, inferInstance⟩
+
+/-- The uniform law on the sign space is the measure associated with the uniform PMF. -/
+theorem rademacherUniformLaw_toMeasure :
+    (rademacherUniformLaw : Measure RademacherSign) =
+      (PMF.uniformOfFintype RademacherSign).toMeasure := rfl
+
+/-- The magnetization `m(ν) = ν({1}) - ν({-1})` of a probability law on `Σ = {-1,1}`. -/
+@[expose]
+noncomputable def rademacherMagnetization (ν : ProbabilityMeasure RademacherSign) : ℝ :=
+  (ν {one} : ℝ) - (ν {negOne} : ℝ)
+
+/-- The magnetization of a sign law is the real mass at `1` minus the real mass at `-1`. -/
+theorem rademacherMagnetization_def (ν : ProbabilityMeasure RademacherSign) :
+    rademacherMagnetization ν = (ν {one} : ℝ) - (ν {negOne} : ℝ) := rfl
+
+/-- The Rademacher sign type has exactly two elements. -/
+private theorem rademacherSign_card : Fintype.card RademacherSign = 2 := by
+  decide
+
+/-- On a finite discrete space, weighting counting measure by singleton masses reconstructs
+the original probability law. -/
+private theorem countWithDensity_singletonMass_eq {E : Type*}
+    [MeasurableSpace E] [MeasurableSingletonClass E] [Fintype E]
+    (μ : ProbabilityMeasure E) :
+    Measure.count.withDensity (fun a ↦ (μ : Measure E) {a}) = (μ : Measure E) := by
+  refine Measure.ext fun s hs ↦ ?_
+  rw [withDensity_apply _ hs, ← lintegral_indicator hs, lintegral_count]
+  exact Measure.tsum_indicator_apply_singleton (μ : Measure E) s hs
+
+/-- The uniform Rademacher law is counting measure weighted by `1 / 2` on each atom. -/
+private theorem rademacherUniformLaw_eq_countWithDensityHalf :
+    Measure.count.withDensity (fun _ : RademacherSign ↦ (1 / 2 : ℝ≥0∞)) =
+      (rademacherUniformLaw : Measure RademacherSign) := by
+  rw [← countWithDensity_singletonMass_eq rademacherUniformLaw]
+  congr 1
+  funext a
+  rw [rademacherUniformLaw_toMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton a),
+    PMF.uniformOfFintype_apply, rademacherSign_card]
+  simp [one_div]
+
+/-- Each singleton under the uniform Rademacher law has real mass `1 / 2`. -/
+theorem rademacherUniformLaw_singleton_toReal (a : RademacherSign) :
+    ((rademacherUniformLaw : Measure RademacherSign) {a}).toReal = (1 / 2 : ℝ) := by
+  rw [← rademacherUniformLaw_eq_countWithDensityHalf, withDensity_apply _ (measurableSet_singleton a),
+    setLIntegral_const, Measure.count_singleton, mul_one, ENNReal.toReal_div]
+  norm_num
+
+/-- A sign law of magnetization `m` has real masses `(1 + m) / 2` at `1` and
+`(1 - m) / 2` at `-1`. -/
+theorem rademacherSingletonMasses_eq_halfAffine (ν : ProbabilityMeasure RademacherSign) :
+    ((ν : Measure RademacherSign) {one}).toReal = (1 + rademacherMagnetization ν) / 2 ∧
+      ((ν : Measure RademacherSign) {negOne}).toReal = (1 - rademacherMagnetization ν) / 2 := by
+  have hdisj : Disjoint ({one} : Set RademacherSign) ({negOne} : Set RademacherSign) := by
+    simp
+  have huniv : ({one} : Set RademacherSign) ∪ ({negOne} : Set RademacherSign) = Set.univ := by
+    ext a
+    cases a <;> simp
+  have hsum : (ν : Measure RademacherSign) {one} + (ν : Measure RademacherSign) {negOne} = 1 := by
+    rw [← measure_union hdisj (measurableSet_singleton _), huniv]
+    exact ν.prop.measure_univ
+  have hsumReal :
+      ((ν : Measure RademacherSign) {one}).toReal +
+        ((ν : Measure RademacherSign) {negOne}).toReal = 1 := by
+    simpa only [ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _), ENNReal.toReal_one]
+      using congrArg ENNReal.toReal hsum
+  have hone_real :
+      ((ν : Measure RademacherSign) {one}).toReal = (ν {one} : ℝ) :=
+    ProbabilityMeasure.measureReal_eq_coe_coeFn ν {one}
+  have hneg_real :
+      ((ν : Measure RademacherSign) {negOne}).toReal = (ν {negOne} : ℝ) :=
+    ProbabilityMeasure.measureReal_eq_coe_coeFn ν {negOne}
+  rw [rademacherMagnetization_def, ← hone_real, ← hneg_real]
+  constructor <;> linarith
 
 end ProbabilityTheory

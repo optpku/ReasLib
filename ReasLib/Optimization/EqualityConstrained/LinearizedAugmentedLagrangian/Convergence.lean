@@ -33,11 +33,11 @@ variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 by the two successive squared primal step lengths. -/
 private theorem baseMultiplierIncrement_sq_le
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) (hk : 1 ≤ k) :
     ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 ≤
-      Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
         params.multiplierBound * (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by
   have hSegments := (run.isAdmissible_iff h).1 (baseAdmissible h params h_region run)
   exact run.norm_multiplier_succ_sub_sq_le_of_step_bounds h params.delta
@@ -50,7 +50,7 @@ private theorem baseMultiplierIncrement_sq_le
 controlled by the two successive squared primal step lengths. -/
 private theorem baseResidual_sq_le
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) (hk : 1 ≤ k) :
     KKT.residual f c (run.point (k + 1)) (run.multiplier (k + 1)) ^ 2 ≤
@@ -68,7 +68,7 @@ private theorem baseResidual_sq_le
 natural two-step trajectory length. -/
 private lemma liftedEnergyDescent
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (k : ℕ) (hk : 1 ≤ k) :
@@ -81,7 +81,7 @@ private lemma liftedEnergyDescent
     (fun j _ ↦ baseNormMultiplier_le h params h_region run j)
   have hchange := run.augmentedLagrangianChange_le_of_bounds h k
     (hSegments k) (baseNormStep_le h params h_region run k) heffective
-  rw [← Base.modelConstant_def h (params.delta : ℝ) (params.rho : ℝ)
+  rw [← _root_.LALM.modelConstant_def h (params.delta : ℝ) (params.rho : ℝ)
     (params.multiplierBound : ℝ)] at hchange
   have hmodelTerm :=
     mul_le_mul_of_nonneg_right params.modelConstant_le (sq_nonneg ‖run.step k‖)
@@ -98,13 +98,13 @@ private lemma liftedEnergyDescent
   have hMultiplier := baseMultiplierIncrement_sq_le h params h_region run k hk
   have hMultiplierDiv :
       ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 / params.rho ≤
-        (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) *
             (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by
     exact (div_le_div_iff_of_pos_right run.rho_pos).2 hMultiplier |>.trans_eq (by ring)
   have hCoefficient := multiplierPrimalConstant_div_rho_le_beta_div_eight h params
   have hCorrection :
-      (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) *
             (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) ≤
         (params.beta / 8) *
@@ -125,7 +125,7 @@ private lemma liftedEnergyDescent
 the lifted finite-dimensional state space. -/
 private lemma existsCompactLiftedIterateRange
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (h_compact : IsCompact (Base.deterministicSublevel h params)) :
@@ -172,7 +172,7 @@ private lemma existsCompactLiftedIterateRange
 bounded by a fixed multiple of the natural two-step length at `k`. -/
 private lemma norm_gradient_liftedEnergy_liftedIterate_succ_le
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     ∃ B : ℝ, 0 < B ∧ ∀ k, 1 ≤ k →
@@ -329,18 +329,18 @@ private lemma norm_gradient_liftedEnergy_liftedIterate_succ_le
 summability of primal steps together with multiplier increments. -/
 private lemma summableStepAndMultiplierIncrement_of_summableTwoStep
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (hTwoStep : Summable (fun k ↦ ‖run.step k‖ + ‖run.step (k - 1)‖)) :
     Summable (fun k ↦
       ‖run.step k‖ + ‖run.multiplier (k + 1) - run.multiplier k‖) := by
-  let coefficient := Base.multiplierPrimalConstant h params.delta params.beta params.rho
+  let coefficient := _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
     params.multiplierBound
   let comparison := coefficient + 1
   have hCoefficient : 0 ≤ coefficient := by
     dsimp only [coefficient]
-    rw [Base.multiplierPrimalConstant_def]
+    rw [_root_.LALM.multiplierPrimalConstant_def]
     positivity
   have hComparison : 0 ≤ comparison := by
     dsimp only [comparison]
@@ -395,7 +395,7 @@ every lifted cluster point imply summability of primal-step and
 multiplier-increment lengths. -/
 theorem summable_step_add_multiplierIncrement
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (h_compact : IsCompact (Base.deterministicSublevel h params))
@@ -662,7 +662,7 @@ every lifted cluster point imply finite total length of the consecutive point
 and multiplier increments. -/
 theorem summable_pointIncrement_add_multiplierIncrement
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (h_compact : IsCompact (Base.deterministicSublevel h params))
@@ -680,7 +680,7 @@ every lifted cluster point imply convergence of the lifted iterates to a KKT
 pair with zero stored step. -/
 theorem exists_liftedKKTLimit
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (h_compact : IsCompact (Base.deterministicSublevel h params))
@@ -810,7 +810,7 @@ every lifted cluster point imply convergence of the whole point--multiplier
 sequence to a KKT pair. -/
 theorem exists_kktLimit
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (h_compact : IsCompact (Base.deterministicSublevel h params))

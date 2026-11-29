@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
+public import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
 public import ReasLib.Optimization.Proximal.Nonexpansive
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
@@ -399,6 +400,51 @@ theorem prox_grad_step_gradient_mapping_norm_monotone
     _ = ‖G[L; f, g] x‖ := hGx.symm
 
 end
+
+section ConstantStepsize
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+variable {f : E → ℝ} {g : E → EReal} {Lf : NNReal}
+variable {x : ℕ → E} {L : ℕ → PosReal}
+
+/-- For a globally convex, `Lf`-smooth term `f` and a proper lower semicontinuous convex
+penalty `g`, the gradient-mapping norm is nonincreasing at successive iterates of a
+proximal-gradient trajectory with constant curvature `L k = Lf` and step length `1 / Lf`. -/
+theorem proximal_gradient_mapping_norm_nonincreasing_of_constant_stepsize
+    [hg_proper : IsProperExtendedRealFunction g] [hg_closed : Fact (LowerSemicontinuous g)]
+    [hg_convex : Fact (is_convex_function g)]
+    (hf_convex : ConvexOn ℝ Set.univ f)
+    (hf_smooth : is_l_smooth_on f Set.univ Lf)
+    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)
+    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L) (k : ℕ) :
+    ‖G[hLconst.stepsize; f, g] (x (k + 1))‖ ≤ ‖G[hLconst.stepsize; f, g] (x k)‖ := by
+  have hsmooth_stepsize : is_l_smooth_on f Set.univ (PosReal.toNNReal hLconst.stepsize) :=
+    hf_smooth
+  have hk_stepsize : L k = hLconst.stepsize := by
+    -- The exact constant-rule owner identifies the realized parameter `L_k` with `L_f`.
+    ext
+    simp [hLconst k]
+  have hsmooth_k : is_l_smooth_on f Set.univ (PosReal.toNNReal (L k)) := by
+    -- Re-express the global `L_f`-smoothness hypothesis at the realized parameter `L_k`.
+    rw [hk_stepsize]
+    simpa using hsmooth_stepsize
+  have hmono :
+      ‖G[L k; f, g] (T[L k; f, g] (x k))‖ ≤ ‖G[L k; f, g] (x k)‖ := by
+    -- Apply the one-step residual comparison at the current iterate.
+    exact
+      prox_grad_step_gradient_mapping_norm_monotone
+        f g (L k) hf_convex hsmooth_k (x k)
+  have hsucc : x (k + 1) = T[L k; f, g] (x k) := by
+    have hpoint : proximal_gradient_trajectory_iterate htraj k =
+        interior_effective_domain_point_of_real f (x k) := Subtype.ext rfl
+    simpa only [prox_gradient_operator_apply, hpoint] using
+      proximal_gradient_trajectory_succ_eq_operator htraj k
+  have hsucc' : x (k + 1) = T[hLconst.stepsize; f, g] (x k) := by
+    simpa [hk_stepsize] using hsucc
+  rw [hk_stepsize] at hmono
+  -- Rewrite the realized successor iterate as the prox-gradient operator at `x^k`.
+  simpa [hsucc'] using hmono
+end ConstantStepsize
 
 section RealDomain
 

@@ -8,6 +8,7 @@ public import Mathlib.Order.Filter.Extr
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Tactic.FunProp
+public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Geometry.Manifold.Instances.Real
 
@@ -17,13 +18,13 @@ universe u v
 
 section
 
-variable {E : Type u} {m : ℕ}
+variable {E : Type u} {ι : Type v}
 
 /-- The feasible set of the inequality-constrained problem cut out by the family `g`. -/
-def inequality_feasible_set (g : Fin m → E → ℝ) : Set E :=
+def inequality_feasible_set (g : ι → E → ℝ) : Set E :=
   {x | ∀ i, g i x ≤ 0}
 
-variable {g : Fin m → E → ℝ}
+variable {g : ι → E → ℝ}
 
 /-- Membership in `inequality_feasible_set g` means satisfying every inequality constraint
 `g i x ≤ 0`. -/
@@ -32,7 +33,7 @@ variable {g : Fin m → E → ℝ}
   Iff.rfl
 
 /-- The strict feasible set consists of points satisfying every inequality strictly. -/
-def strict_inequality_feasible_set (g : Fin m → E → ℝ) : Set E :=
+def strict_inequality_feasible_set (g : ι → E → ℝ) : Set E :=
   {x | ∀ i, g i x < 0}
 
 /-- Membership in the strict feasible set is pointwise strict feasibility. -/
@@ -45,6 +46,12 @@ theorem strict_inequality_feasible_set_subset_inequality_feasible_set :
     strict_inequality_feasible_set g ⊆ inequality_feasible_set g := fun _ hx i ↦
   le_of_lt (hx i)
 
+end
+
+section
+
+variable {E : Type u} {m : ℕ}
+
 /-- Slater's condition asserts nonemptiness of the strict feasible set. -/
 def slaters_condition (g : Fin m → E → ℝ) : Prop :=
   (strict_inequality_feasible_set g).Nonempty
@@ -53,6 +60,62 @@ def slaters_condition (g : Fin m → E → ℝ) : Prop :=
 @[simp] theorem slaters_condition_iff (g : Fin m → E → ℝ) :
     slaters_condition g ↔ ∃ x : E, ∀ i : Fin m, g i x < 0 :=
   Iff.rfl
+
+end
+
+section
+
+open Set
+
+variable {α : Type u} [TopologicalSpace α] {ι : Type v}
+
+/-- The feasible set cut out by continuous nonstrict inequalities is closed. -/
+theorem isClosed_inequality_feasible_set (f : ι → C(α, ℝ)) :
+    IsClosed (inequality_feasible_set (fun j x ↦ f j x)) := by
+  simpa [inequality_feasible_set, Set.setOf_forall] using
+    isClosed_iInter fun j ↦ isClosed_le (f j).continuous continuous_const
+
+variable [Finite ι]
+
+/-- Every point satisfying all constraints strictly lies in the interior of the feasible set. -/
+theorem strict_inequality_feasible_set_subset_interior
+    (f : ι → C(α, ℝ)) :
+    strict_inequality_feasible_set (fun j x ↦ f j x) ⊆
+      interior (inequality_feasible_set (fun j x ↦ f j x)) :=
+  (by
+    simpa [strict_inequality_feasible_set, Set.setOf_forall] using
+      (isOpen_iInter_of_finite fun j ↦ isOpen_lt (f j).continuous continuous_const) :
+    IsOpen (strict_inequality_feasible_set (fun j x ↦ f j x))).subset_interior_iff.mpr
+      strict_inequality_feasible_set_subset_inequality_feasible_set
+
+/-- If every interior point of the feasible set satisfies the continuous constraints strictly,
+then the strict feasible set equals the interior. -/
+theorem strict_inequality_feasible_set_eq_interior
+    (f : ι → C(α, ℝ))
+    (hinterior : interior (inequality_feasible_set (fun j x ↦ f j x)) ⊆
+      strict_inequality_feasible_set (fun j x ↦ f j x)) :
+    strict_inequality_feasible_set (fun j x ↦ f j x) =
+      interior (inequality_feasible_set (fun j x ↦ f j x)) :=
+  subset_antisymm
+    (strict_inequality_feasible_set_subset_interior f)
+    hinterior
+
+/-- On the frontier of the feasible set of a finite continuous constraint family,
+some constraint has value zero. -/
+theorem exists_eq_zero_of_mem_frontier_inequality_feasible_set
+    (f : ι → C(α, ℝ)) {x : α}
+    (hx : x ∈ frontier (inequality_feasible_set (fun j x ↦ f j x))) :
+    ∃ j : ι, f j x = 0 := by
+  have hx' : x ∈ inequality_feasible_set (fun j x ↦ f j x) \
+      interior (inequality_feasible_set (fun j x ↦ f j x)) := by
+    simpa [(isClosed_inequality_feasible_set f).frontier_eq] using hx
+  have hxle : ∀ j : ι, f j x ≤ 0 := hx'.1
+  have hxnotstrict : x ∉ strict_inequality_feasible_set (fun j x ↦ f j x) := by
+    intro hxstrict
+    exact hx'.2 (strict_inequality_feasible_set_subset_interior f hxstrict)
+  change ¬ (∀ j : ι, f j x < 0) at hxnotstrict
+  obtain ⟨j, hj⟩ := not_forall.mp hxnotstrict
+  exact ⟨j, le_antisymm (hxle j) (le_of_not_gt hj)⟩
 
 end
 

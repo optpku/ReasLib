@@ -59,6 +59,47 @@ intersections. Their unions are not required to cover the ambient space. -/
 abbrev FiniteIntersectionStage (O : ι → TopologicalSpace.Opens X) :=
   { S : Finset ι // S.Nonempty ∧ IsIntersectionClosed O S }
 
+namespace FiniteIntersectionStage
+
+/-- The open union of the members of a nonempty finite intersection-closed subfamily `S`. -/
+abbrev union (O : ι → TopologicalSpace.Opens X) (S : FiniteIntersectionStage O) :
+    TopologicalSpace.Opens X :=
+  ⨆ i : (S : Finset ι), O i
+
+/-- The carrier of a stage union is the set union indexed by membership in its finset. -/
+theorem coe_union (O : ι → TopologicalSpace.Opens X) (S : FiniteIntersectionStage O) :
+    (union O S : Set X) = ⋃ i ∈ (S : Finset ι), (O i : Set X) := by
+  simp only [union, TopologicalSpace.Opens.coe_iSup, Set.iUnion_subtype]
+
+/-- Inclusion of finite intersection-closed subfamilies induces inclusion of their open unions. -/
+theorem union_mono (O : ι → TopologicalSpace.Opens X)
+    {S T : FiniteIntersectionStage O} (hST : S ≤ T) : union O S ≤ union O T := by
+  -- Each summand of the smaller supremum also appears in the larger supremum.
+  refine iSup_le fun i ↦ ?_
+  exact le_iSup (fun j : (T : Finset ι) ↦ O j) ⟨i, hST i.2⟩
+
+/-- A point in every member of the family belongs to every nonempty stage union. -/
+theorem mem_union_of_forall (O : ι → TopologicalSpace.Opens X)
+    (x : X) (hx : ∀ i, x ∈ O i) (S : FiniteIntersectionStage O) : x ∈ union O S := by
+  -- Choose any member of the stage and use the corresponding summand.
+  obtain ⟨i, hi⟩ := S.2.1
+  exact (le_iSup (fun j : (S : Finset ι) ↦ O j) ⟨i, hi⟩) (hx i)
+
+/-- The functor from stages ordered by finset inclusion to the index category of their open
+unions. It preserves stage labels and sends each morphism to the induced inclusion of opens. -/
+def toUnionIndex (O : ι → TopologicalSpace.Opens X) :
+    FiniteIntersectionStage O ⥤ Index (union O) where
+  obj S := S
+  map hST := InducedCategory.homMk (homOfLE (union_mono O hST.le))
+  map_id S := by
+    ext
+    rfl
+  map_comp hST hTU := by
+    ext
+    rfl
+
+end FiniteIntersectionStage
+
 /-- In a family of opens closed under nonempty finite intersections, every nonempty finite
 subfamily can be enlarged to a nonempty finite subfamily internally closed under such intersections. -/
 theorem ClosedUnderNonemptyFiniteIntersections.exists_nonempty_stage

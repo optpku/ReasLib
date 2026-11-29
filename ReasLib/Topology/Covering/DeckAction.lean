@@ -2,6 +2,7 @@ module
 
 public import ReasLib.AlgebraicTopology.Groupoid.Covering.Morphisms
 public import ReasLib.Topology.Covering.Regular
+public import ReasLib.Topology.Covering.Automorphisms
 public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Topology.Homeomorph.Defs
@@ -119,7 +120,7 @@ private theorem stabilizer_eq_of_equivariant_bijective
 /-- Transporting the induced categorical fiber map of a deck
 transformation across `fundamentalGroupoidMapFiberEquiv` recovers the ordinary deck action on the
 fiber over `p e`. -/
-private theorem fundamentalGroupoidFiberEquiv_deck_smul
+theorem fundamentalGroupoidFiberEquiv_deck_smul
     (hp : IsPathConnectedCoveringMap p) (e : E) (α : Aut (Over.mk (TopCat.ofHom p)))
     (x : hp.fundamentalGroupoidMap.Fiber (mk (p e))) :
     hp.fundamentalGroupoidMapFiberEquiv (p e)
@@ -444,3 +445,157 @@ theorem regular_and_isHomeomorph_deckOrbitProjection_of_deckPretransitive
       isHomeomorph_deckOrbitProjection_of_deckPretransitive hp e htrans⟩
 
 end IsPathConnectedCoveringMap
+
+namespace IsUniversalCoveringMap
+
+variable [LocallyPathConnectedSpace E] {p : C(E, B)}
+
+/-- The fundamental group of the base acts on a universal cover through deck transformations. -/
+noncomputable abbrev universalCoverDeckMulAction
+    (hp : IsUniversalCoveringMap p) (e : E) :
+    MulAction (FundamentalGroup B (p e)) E :=
+  MulAction.compHom E
+    ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm.toMonoidHom)
+
+/-- The deck action of `π₁(B, p e)` is evaluation of the corresponding deck transformation. -/
+theorem universalCoverDeck_smul_def
+    (hp : IsUniversalCoveringMap p) (e : E) (γ : FundamentalGroup B (p e)) (x : E) :
+    -- Local instance justification (proof-local temporary data): The selected deck action determines the scalar multiplication on the left.
+    letI := universalCoverDeckMulAction hp e
+    γ • x =
+      ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ) • x := rfl
+
+/-- The projection of a universal cover is invariant under its transported deck action. -/
+theorem apply_universalCoverDeck_smul
+    (hp : IsUniversalCoveringMap p) (e : E) (γ : FundamentalGroup B (p e)) (x : E) :
+    p ((universalCoverDeckMulAction hp e).smul γ x) = p x :=
+  p.apply_deck_smul ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ) x
+
+/-- Each deck transformation of a universal cover acts by a homeomorphism, so the induced
+fundamental-group action is continuous in the space variable for each fixed group element. -/
+-- Proof sketch: transport the continuous deck-transformation action of
+-- `Aut (Over.mk (TopCat.ofHom p))` along the canonical group isomorphism with `π₁(B, p e)`.
+theorem universalCoverDeckContinuousConstSMul
+    (hp : IsUniversalCoveringMap p) (e : E) :
+    -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckContinuousConstSMul.
+    letI := universalCoverDeckMulAction hp e
+    ContinuousConstSMul (FundamentalGroup B (p e)) E := by
+  -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckContinuousConstSMul.
+  letI := universalCoverDeckMulAction hp e
+  refine ⟨?_⟩
+  intro γ
+  -- Transport continuity of the corresponding deck transformation along the universal-cover
+  -- automorphism/fundamental-group identification.
+  simpa [universalCoverDeck_smul_def] using!
+    ((((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ).hom.left.hom).continuous :
+      Continuous fun x : E =>
+        ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ) • x)
+
+/-- The transported deck action of `π₁(B, p e)` on the universal
+cover is free, so equality of two translates at one point forces equality of the deck elements. -/
+theorem universalCoverDeck_isCancelSMul
+    (hp : IsUniversalCoveringMap p) (e : E) :
+    -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_isCancelSMul.
+    letI := universalCoverDeckMulAction hp e
+    IsCancelSMul (FundamentalGroup B (p e)) E := by
+  -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_isCancelSMul.
+  letI := universalCoverDeckMulAction hp e
+  refine
+    { right_cancel' := ?_ }
+  intro γ₁ γ₂ x hγ
+  let α₁ : Aut (Over.mk (TopCat.ofHom p)) :=
+    (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ₁
+  let α₂ : Aut (Over.mk (TopCat.ofHom p)) :=
+    (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ₂
+  have hα :
+      α₁.hom.left.hom x = α₂.hom.left.hom x := by
+    simpa [α₁, α₂, universalCoverDeck_smul_def] using! hγ
+  let x₀ : p ⁻¹' {p x} := ⟨x, rfl⟩
+  let y₀ : p ⁻¹' {p x} := ⟨α₁.hom.left.hom x, by
+    have hproj : p (α₁.hom.left.hom x) = p x := by
+      have hcomm := congrArg (fun f : TopCat.of E ⟶ TopCat.of B => f.hom x) (Over.w α₁.hom)
+      simpa [ContinuousMap.comp_apply] using! hcomm
+    simpa [x₀] using hproj⟩
+  have hbot : (FundamentalGroup.mapOfEq (f := p) (x := x) (y := p x) rfl).range = ⊥ :=
+    hp.mapOfEq_range_eq_bot (p x) x₀
+  have hsub :
+      (FundamentalGroup.mapOfEq p x₀.2).range ≤
+        (FundamentalGroup.mapOfEq p y₀.2).range := by
+    change
+      (FundamentalGroup.mapOfEq (f := p) (x := x) (y := p x) rfl).range ≤
+        (FundamentalGroup.mapOfEq p y₀.2).range
+    rw [hbot]
+    exact bot_le
+  -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
+  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  rcases
+    (IsPathConnectedCoveringMap.existsUnique_coveringSpaceMorphism_iff_fundamentalGroup_range_le
+      hp.isPathConnectedCoveringMap hp.isPathConnectedCoveringMap (p x) x₀ y₀).2 hsub with
+    ⟨h₀, hh₀, huniq⟩
+  have hα₁ : α₁.hom.left.hom x = y₀.1 := rfl
+  have hα₂ : α₂.hom.left.hom x = y₀.1 := by
+    simpa [y₀] using hα.symm
+  have hEq : α₁.hom = α₂.hom := by
+    exact (huniq α₁.hom hα₁).trans (huniq α₂.hom hα₂).symm
+  have hIso : α₁ = α₂ := by
+    apply CategoryTheory.Iso.ext
+    simpa using hEq
+  have hγeq := congrArg (coveringSpaceAutMulEquivFundamentalGroup hp e) hIso
+  simpa [α₁, α₂] using hγeq
+
+/-- Around any point of the universal cover there is a single sheet of
+an evenly covered neighborhood whose nontrivial deck translates are disjoint from it. -/
+theorem universalCoverDeck_exists_nhds_disjoint_image
+    (hp : IsUniversalCoveringMap p) (e : E) (x : E) :
+    -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_exists_nhds_disjoint_image.
+    letI := universalCoverDeckMulAction hp e
+    ∃ U ∈ nhds x, ∀ γ : FundamentalGroup B (p e), γ • x ≠ x → Disjoint ((γ • ·) '' U) U := by
+  -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_exists_nhds_disjoint_image.
+  letI := universalCoverDeckMulAction hp e
+  -- Local instance justification (proof-local temporary data): Cancellation for the transported action supplies freeness at the point in universalCoverDeck_exists_nhds_disjoint_image.
+  letI : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
+  let hx := hp.isPathConnectedCoveringMap.2 (p x)
+  -- Local instance justification (proof-local temporary data): The chosen point inhabits this fiber so the evenly covered neighborhood gives a trivialization.
+  letI : Nonempty (p ⁻¹' {p x}) := ⟨⟨x, rfl⟩⟩
+  -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeck_exists_nhds_disjoint_image.
+  letI : DiscreteTopology (p ⁻¹' {p x}) := hx.isEvenlyCovered.1
+  let t : Bundle.Trivialization (p ⁻¹' {p x}) p := hx.isEvenlyCovered.toTrivialization
+  let U : Set E := t.source ∩ (Prod.snd ∘ t) ⁻¹' {⟨x, rfl⟩}
+  have hUopen : IsOpen U := by
+    exact t.continuousOn_toFun.isOpen_inter_preimage t.open_source
+      (continuous_snd.isOpen_preimage _ <| isOpen_discrete _)
+  have hxbase : p x ∈ t.baseSet := hx.isEvenlyCovered.mem_toTrivialization_baseSet
+  have hxts : x ∈ t.source := by
+    exact t.mem_source.mpr hxbase
+  have hxU : x ∈ U := by
+    refine ⟨hxts, ?_⟩
+    simpa [t, hxts] using hx.isEvenlyCovered.toTrivialization_apply (x := x)
+  refine ⟨U, hUopen.mem_nhds hxU, ?_⟩
+  intro γ hγ
+  refine Set.disjoint_left.mpr ?_
+  intro y hyγ hyU
+  rcases hyγ with ⟨z, hzU, rfl⟩
+  have hzts : z ∈ t.source := hzU.1
+  have hγzts : γ • z ∈ t.source := hyU.1
+  have hp_eq : p (γ • z) = p z := apply_universalCoverDeck_smul hp e γ z
+  have hzsnd : (t z).2 = ⟨x, rfl⟩ := by
+    simpa [U] using hzU.2
+  have hγzsnd : (t (γ • z)).2 = ⟨x, rfl⟩ := by
+    simpa [U] using hyU.2
+  have ht_eq : t z = t (γ • z) := by
+    ext
+    ·
+      have hfst_z : (t z).1 = p z := t.proj_toFun z hzts
+      have hfst_γz : (t (γ • z)).1 = p (γ • z) := t.proj_toFun (γ • z) hγzts
+      calc
+        (t z).1 = p z := hfst_z
+        _ = p (γ • z) := hp_eq.symm
+        _ = (t (γ • z)).1 := hfst_γz.symm
+    · exact (congrArg Subtype.val hzsnd).trans (congrArg Subtype.val hγzsnd).symm
+  have hfix : z = γ • z := t.injOn hzts hγzts ht_eq
+  exact hγ <| by
+    have hγeq1 : γ = 1 := IsCancelSMul.eq_one_of_smul hfix.symm
+    rw [hγeq1]
+    exact one_smul _ _
+
+end IsUniversalCoveringMap

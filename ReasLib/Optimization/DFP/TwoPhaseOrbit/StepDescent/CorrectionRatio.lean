@@ -136,8 +136,11 @@ end DFP.TwoLeg.SlowCurve
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Unbundled compatibility form of
-`DFP.TwoLeg.SlowCurve.phaseCorrectionRatioUniformBound`. -/
+/-- For locally invariant slow-curve coordinates with the prescribed fifth-order
+remainder bounds, the absolute ratio of the endpoint correction along the step
+to the predicted decrease is bounded by a positive constant times the current
+cycle scale. The bound is uniform over both phases and all sufficiently small
+positive initial scales whenever the cycle-boundary centers converge. -/
 theorem slowCurvePhaseCorrectionRatioUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]

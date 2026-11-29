@@ -22,3 +22,10 @@ the square of the least Hessian spectral value at `xk`. -/
     cubicRegularizationDelta f xk L =
       L * ‖gradient f xk‖ / (hessianLeastEigenvalue f xk) ^ 2 :=
   rfl
+
+/-- The cubic-regularization decrement is nonnegative for a nonnegative scale `L`,
+since it is `L` times a gradient norm divided by a square. -/
+theorem cubicRegularizationDelta_nonneg (L : ℝ) (f : E → ℝ) (x : E) (hL : 0 ≤ L) :
+    0 ≤ cubicRegularizationDelta f x L := by
+  rw [cubicRegularizationDelta_def]
+  exact div_nonneg (mul_nonneg hL (norm_nonneg _)) (sq_nonneg _)

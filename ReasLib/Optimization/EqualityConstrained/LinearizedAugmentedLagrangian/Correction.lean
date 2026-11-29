@@ -83,6 +83,26 @@ theorem gramInverse_comp (h : EqualityConstrained.Regularity f c)
     LinearMap.ker_eq_bot.mpr gram_injective
   exact LinearMap.leftInverse_apply_of_inj gram_ker u
 
+/-- If the constraint gradient is injective at a point, its chosen Gram inverse is a right
+inverse there. -/
+lemma comp_gramInverse_of_injective
+    (z : EuclideanSpace ℝ (Fin n))
+    (h_injective : Function.Injective
+      (EqualityConstrained.constraintGradient c z))
+    (u : EuclideanSpace ℝ (Fin m)) :
+    gram c z (gramInverse c z u) = u := by
+  -- The Gram map is injective, hence surjective in finite dimension, and its
+  -- chosen left inverse is consequently also a right inverse.
+  have h_gramInjective : Function.Injective (gram c z) := by
+    rw [gram_def, ← ContinuousLinearMap.adjoint_toLinearMap]
+    simpa only [LinearMap.coe_comp, Function.comp_apply] using
+      (LinearMap.adjoint_comp_self_injective_iff
+        (EqualityConstrained.constraintGradient c z).toLinearMap).mpr h_injective
+  obtain ⟨v, hv⟩ := LinearMap.injective_iff_surjective.mp h_gramInjective u
+  rw [← hv]
+  exact congrArg (gram c z) (LinearMap.leftInverse_apply_of_inj
+    (LinearMap.ker_eq_bot.mpr h_gramInjective) v)
+
 /-- On the regularity region, the Gram inverse is also a right inverse. -/
 theorem comp_gramInverse (h : EqualityConstrained.Regularity f c)
     (z : EuclideanSpace ℝ (Fin n)) (hz : z ∈ h.region)
@@ -134,6 +154,67 @@ theorem nextMultiplier_def
     (rho : ℝ) (x : EuclideanSpace ℝ (Fin n))
     (multiplier : EuclideanSpace ℝ (Fin m)) (p : EuclideanSpace ℝ (Fin n)) :
     nextMultiplier c rho x multiplier p = multiplier + rho • c (nextPoint c x p) := rfl
+
+/-- The uncorrected primal-multiplier update determined by a base-step map. -/
+@[expose]
+def baseUpdate
+    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (rho : ℝ)
+    (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) :=
+  fun y ↦ (trialPoint y.1 (p y), y.2 + rho • c (trialPoint y.1 (p y)))
+
+/-- The base update applies the trial-point and classical multiplier formulas. -/
+@[simp]
+theorem baseUpdate_apply
+    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (rho : ℝ)
+    (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n))
+    (y : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) :
+    baseUpdate c rho p y =
+      (trialPoint y.1 (p y), y.2 + rho • c (trialPoint y.1 (p y))) := rfl
+
+/-- The corrected primal-multiplier update determined by a base-step map. -/
+@[expose]
+noncomputable def correctedUpdate
+    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (rho : ℝ)
+    (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) :=
+  fun y ↦ (nextPoint c y.1 (p y), nextMultiplier c rho y.1 y.2 (p y))
+
+/-- The corrected update applies the corrected point and multiplier formulas. -/
+@[simp]
+theorem correctedUpdate_apply
+    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (rho : ℝ)
+    (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n))
+    (y : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) :
+    correctedUpdate c rho p y =
+      (nextPoint c y.1 (p y), nextMultiplier c rho y.1 y.2 (p y)) := rfl
+
+/-- The pointwise difference between the corrected and base updates consists of the primal
+correction and the penalty times the constraint increment from trial to corrected point. -/
+lemma correctedUpdate_sub_baseUpdate_apply
+    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (rho : ℝ)
+    (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) →
+      EuclideanSpace ℝ (Fin n))
+    (y : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) :
+    (correctedUpdate c rho p - baseUpdate c rho p) y =
+      (step c y.1 (p y),
+        rho • (c (nextPoint c y.1 (p y)) - c (trialPoint y.1 (p y)))) := by
+  -- Evaluate both update records before simplifying their two components.
+  apply Prod.ext
+  · change nextPoint c y.1 (p y) - trialPoint y.1 (p y) = step c y.1 (p y)
+    rw [nextPoint_def]
+    exact add_sub_cancel_left _ _
+  · change nextMultiplier c rho y.1 y.2 (p y) -
+      (y.2 + rho • c (trialPoint y.1 (p y))) =
+        rho • (c (nextPoint c y.1 (p y)) - c (trialPoint y.1 (p y)))
+    rw [nextMultiplier_def]
+    module
 
 /-- The constraint error remaining after the corrected primal update. -/
 @[expose] noncomputable def error
@@ -291,25 +372,36 @@ theorem errorFactor_def (h : EqualityConstrained.Regularity f c) (delta : ℝ) :
 theorem displacementFactor_def (h : EqualityConstrained.Regularity f c) (delta : ℝ) :
     displacementFactor h delta = 1 + stepConstant h * delta := rfl
 
-/-- Admissibility gives the quadratic bound for the base linearization residual. -/
-theorem residual_le (h : EqualityConstrained.Regularity f c)
-    (x p : EuclideanSpace ℝ (Fin n)) (hadm : IsAdmissible h x p) :
+/-- If the base segment lies in the regularity region, the constraint linearization
+residual is bounded by the linearization constant times the squared step norm. -/
+theorem residual_le_of_baseSegment (h : EqualityConstrained.Regularity f c)
+    (x p : EuclideanSpace ℝ (Fin n))
+    (hbase : segment ℝ x (trialPoint x p) ⊆ h.region) :
     ‖residual c x p‖ ≤ LALM.linearizationConstant h * ‖p‖ ^ 2 := by
   -- Apply the segmentwise Taylor estimate to the base and trial points.
   have hremainder := LALM.norm_sub_sub_fderiv_le c
     h.constraintGradientLipschitz h.region x (trialPoint x p)
     (fun _ hz ↦ h.differentiableAt_constraint hz)
-    h.lipschitzOn_constraintFDeriv hadm.1
+    h.lipschitzOn_constraintFDeriv hbase
   simpa only [residual_def, trialPoint_def, add_sub_cancel_left,
     LALM.linearizationConstant_def, NNReal.coe_div, NNReal.coe_ofNat] using hremainder
 
-/-- Admissibility gives the quadratic bound for the correction. -/
-theorem norm_step_le (h : EqualityConstrained.Regularity f c)
+/-- Admissibility gives the quadratic bound for the base linearization residual. -/
+theorem residual_le (h : EqualityConstrained.Regularity f c)
     (x p : EuclideanSpace ℝ (Fin n)) (hadm : IsAdmissible h x p) :
+    ‖residual c x p‖ ≤ LALM.linearizationConstant h * ‖p‖ ^ 2 :=
+  residual_le_of_baseSegment h x p hadm.1
+
+/-- If the base segment lies in the regularity region, the correction norm is bounded
+by the correction coefficient times the squared base-step norm. -/
+theorem norm_step_le_of_baseSegment (h : EqualityConstrained.Regularity f c)
+    (x p : EuclideanSpace ℝ (Fin n))
+    (hbase : segment ℝ x (trialPoint x p) ⊆ h.region) :
     ‖step c x p‖ ≤ stepConstant h * ‖p‖ ^ 2 := by
   -- Write the correction as the constraint gradient applied to the Gram preimage.
   let v := gramInverse c (trialPoint x p) (residual c x p)
-  have hz := trialPoint_mem_region h x p hadm
+  have hz : trialPoint x p ∈ h.region :=
+    hbase (right_mem_segment ℝ x (trialPoint x p))
   have hgram :
       (EqualityConstrained.constraintGradient c (trialPoint x p)).adjoint
           (EqualityConstrained.constraintGradient c (trialPoint x p) v) =
@@ -321,7 +413,7 @@ theorem norm_step_le (h : EqualityConstrained.Regularity f c)
       h.licqModulus v (NNReal.coe_pos.2 h.licqModulus_pos)
       (h.licqLowerBound (trialPoint x p) hz v)
   rw [hgram] at hgradientBound
-  have hresidual := residual_le h x p hadm
+  have hresidual := residual_le_of_baseSegment h x p hbase
   rw [step_def]
   simp only [norm_neg]
   calc
@@ -334,6 +426,12 @@ theorem norm_step_le (h : EqualityConstrained.Regularity f c)
       rw [stepConstant_def, LALM.linearizationConstant_def]
       norm_num [NNReal.coe_div]
       ring
+
+/-- Admissibility gives the quadratic bound for the correction. -/
+theorem norm_step_le (h : EqualityConstrained.Regularity f c)
+    (x p : EuclideanSpace ℝ (Fin n)) (hadm : IsAdmissible h x p) :
+    ‖step c x p‖ ≤ stepConstant h * ‖p‖ ^ 2 :=
+  norm_step_le_of_baseSegment h x p hadm.1
 
 /-- Admissibility gives the fourth-order bound for the corrected constraint error. -/
 theorem norm_error_le (h : EqualityConstrained.Regularity f c)
@@ -433,6 +531,24 @@ theorem perturbedMultiplierIdentity
   simp only [map_add, map_sub, map_smul]
   have hstationary := LALM.stepModelGradient_eq_zero_of_minimizes f c rho beta x multiplier p hp
   simp only [LALM.stepModelGradient, map_add, map_smul] at hstationary
+  linear_combination (norm := module) hstationary
+
+/-- A minimizer of the explicit-gradient step model satisfies the perturbed multiplier
+identity for the corrected update. -/
+theorem perturbedMultiplierIdentityWithGradient
+    (g : EuclideanSpace ℝ (Fin n)) (ρ β : ℝ)
+    (x : EuclideanSpace ℝ (Fin n))
+    (multiplier : EuclideanSpace ℝ (Fin m))
+    (p : EuclideanSpace ℝ (Fin n))
+    (hp : IsMinOn (LALM.stepModelWithGradient c g ρ β x multiplier) Set.univ p) :
+    g + EqualityConstrained.constraintGradient c x
+        (nextMultiplier c ρ x multiplier p) + β • p =
+      ρ • EqualityConstrained.constraintGradient c x (error c x p) := by
+  -- Expand the corrected update and eliminate its linearized part by stationarity.
+  rw [nextMultiplier_def, error_def]
+  simp only [map_add, map_sub, map_smul]
+  have hstationary := LALM.stepModelWithGradientOptimality c g ρ β x multiplier p hp
+  simp only [map_add, map_smul] at hstationary
   linear_combination (norm := module) hstationary
 
 end LALM.Correction

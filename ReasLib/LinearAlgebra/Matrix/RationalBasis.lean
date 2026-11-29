@@ -46,3 +46,113 @@ theorem encodingSize_eq_sum {n : ℕ} (B : RationalBasis n) :
   EncodingSize.rationalMatrix_eq_sum_entries B.basisMatrix
 
 end RationalBasis
+
+/-- The vectors of a rational
+basis are the Euclidean images of its matrix columns. -/
+lemma RationalBasis.inputBasis_apply_eq_col {n : ℕ} (B : RationalBasis n) (j : Fin n) :
+    B.basis j = WithLp.toLp 2 ((B.basisMatrix.map (Rat.castHom ℝ)).col j) := by
+  -- Unfold only the basis wrapper and use the established matrix-column computation rule.
+  unfold RationalBasis.basis
+  exact euclideanBasisOfMatrix_apply_eq_col
+    (B.basisMatrix.map (Rat.castHom ℝ)) _ j
+
+/-- The basis attached to a
+rational matrix spans its matrix-generated lattice. -/
+lemma RationalBasis.inputBasis_span {n : ℕ} (B : RationalBasis n) :
+    (EuclideanSpace.equiv (Fin n) ℝ).symm ''
+        matrix_generated_lattice (B.basisMatrix.map (Rat.castHom ℝ)) =
+      Submodule.span ℤ (Set.range B.basis) := by
+  -- Transport the coordinate-column span to Euclidean space.
+  rw [image_span_cols_eq_euclidean_span_cols]
+  -- Identify the transported columns with the vectors of `B.basis`.
+  have hRange :
+      Set.range ((EuclideanSpace.equiv (Fin n) ℝ).symm ∘
+          (B.basisMatrix.map (Rat.castHom ℝ)).col) =
+        Set.range B.basis := by
+    apply congrArg Set.range
+    funext j
+    exact (B.inputBasis_apply_eq_col j).symm
+  rw [hRange]
+
+/-- A unimodular integral
+right change of a rational basis matrix remains nonsingular over `ℝ`. -/
+lemma RationalBasis.unimodularChange_isUnit_det {n : ℕ} (B : RationalBasis n)
+    (U : Matrix (Fin n) (Fin n) ℤ) (hU : IsUnit U.det) :
+    IsUnit
+      (((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ)).det) := by
+  -- First preserve determinant units over `ℚ`, then transport the product determinant to `ℝ`.
+  have hUQ : IsUnit (U.map (Int.castRingHom ℚ)).det := by
+    have hdet : ((U.det : ℤ) : ℚ) = (U.map (Int.castRingHom ℚ)).det := by
+      exact Int.cast_det U
+    rw [← hdet]
+    exact hU.map (Int.castRingHom ℚ)
+  have hProduct : IsUnit (B.basisMatrix * U.map (Int.castRingHom ℚ)).det := by
+    rw [Matrix.det_mul]
+    exact B.nonsingular.mul hUQ
+  have hdet :
+      (((B.basisMatrix * U.map (Int.castRingHom ℚ)).det : ℚ) : ℝ) =
+        ((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ)).det := by
+    exact Rat.cast_det (B.basisMatrix * U.map (Int.castRingHom ℚ))
+  rw [← hdet]
+  exact hProduct.map (Rat.castHom ℝ)
+
+/-- The Euclidean basis obtained
+from a rational basis by a unimodular integral right change. -/
+noncomputable def RationalBasis.basisAfterUnimodular {n : ℕ} (B : RationalBasis n)
+    (U : Matrix (Fin n) (Fin n) ℤ) (hU : IsUnit U.det) :
+    Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) :=
+  euclideanBasisOfMatrix
+    ((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ))
+    (B.unimodularChange_isUnit_det U hU)
+
+/-- Evaluation of a
+unimodularly changed basis is evaluation of the corresponding matrix column. -/
+lemma RationalBasis.basisAfterUnimodular_apply {n : ℕ} (B : RationalBasis n)
+    (U : Matrix (Fin n) (Fin n) ℤ) (hU : IsUnit U.det) (j : Fin n) :
+    B.basisAfterUnimodular U hU j =
+      WithLp.toLp 2
+        (((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ)).col j) := by
+  -- Apply the established computation rule for a Euclidean matrix basis.
+  exact euclideanBasisOfMatrix_apply_eq_col _ _ j
+
+/-- A unimodular integral
+right change preserves the lattice spanned by a rational basis. -/
+lemma RationalBasis.basisAfterUnimodular_span {n : ℕ} (B : RationalBasis n)
+    (U : Matrix (Fin n) (Fin n) ℤ) (hU : IsUnit U.det) :
+    (EuclideanSpace.equiv (Fin n) ℝ).symm ''
+        matrix_generated_lattice (B.basisMatrix.map (Rat.castHom ℝ)) =
+      Submodule.span ℤ (Set.range (B.basisAfterUnimodular U hU)) := by
+  -- A unimodular right change preserves the coordinate lattice.
+  have hOriginal : IsUnit (B.basisMatrix.map (Rat.castHom ℝ)).det := by
+    have hdet : ((B.basisMatrix.det : ℚ) : ℝ) =
+        (B.basisMatrix.map (Rat.castHom ℝ)).det := by
+      exact Rat.cast_det B.basisMatrix
+    rw [← hdet]
+    exact B.nonsingular.map (Rat.castHom ℝ)
+  have hCast :
+      (U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ) =
+        U.map (Int.castRingHom ℝ) := by
+    ext i j
+    simp only [Matrix.map_apply]
+    exact_mod_cast rfl
+  have hMatrix :
+      (B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ) =
+        B.basisMatrix.map (Rat.castHom ℝ) * U.map (Int.castRingHom ℝ) := by
+    rw [Matrix.map_mul, hCast]
+  have hLattice :
+      matrix_generated_lattice (B.basisMatrix.map (Rat.castHom ℝ)) =
+        matrix_generated_lattice
+          ((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ)) := by
+    apply (span_cols_eq_iff_exists_unimodular_right_mul _ _ hOriginal).2
+    exact ⟨U, hU, hMatrix⟩
+  -- Transport both matrix column lattices to Euclidean space and identify the changed columns.
+  rw [hLattice, image_span_cols_eq_euclidean_span_cols]
+  have hRange :
+      Set.range
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm ∘
+            ((B.basisMatrix * U.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ)).col) =
+        Set.range (B.basisAfterUnimodular U hU) := by
+    apply congrArg Set.range
+    funext j
+    exact (B.basisAfterUnimodular_apply U hU j).symm
+  rw [hRange]

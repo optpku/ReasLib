@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 
@@ -84,3 +86,30 @@ lemma EReal.mul_finset_sum_of_nonneg_of_ne_top {I : Type v}
 lemma ereal_sum_coe {ι : Type*} (s : Finset ι) (r : ι → Real) :
     s.sum (fun i => ((r i : Real) : EReal)) = ((s.sum r : Real) : EReal) := by
   exact (ereal_coe_sum s r).symm
+
+/-- Pointwise order is preserved by finite sums with the same nonnegative real
+weights on both extended-real families. -/
+theorem EReal.sum_mul_le_sum_mul_of_nonneg {ι : Type*} (s : Finset ι)
+    (w : ι → ℝ) (f g : ι → EReal) (hw : ∀ i ∈ s, 0 ≤ w i)
+    (hfg : ∀ i ∈ s, f i ≤ g i) :
+    (∑ i ∈ s, (w i : EReal) * f i) ≤ ∑ i ∈ s, (w i : EReal) * g i :=
+  Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hfg i hi) (EReal.coe_nonneg.mpr (hw i hi))
+
+/-- A finite sum is `⊤` if one term is `⊤` and all terms are not `⊥`. -/
+lemma sum_eq_top_of_term_top {ι : Type*} (s : Finset ι) (f : ι → EReal) {i : ι}
+    (hi : i ∈ s) (htop : f i = ⊤) (hbot : ∀ j ∈ s, f j ≠ ⊥) :
+    s.sum f = ⊤ := by
+  classical
+  have hsum :=
+    (Finset.add_sum_erase (s := s) (f := f) (a := i) (h := hi))
+  have hsum_ne_bot :
+      (s.erase i).sum f ≠ ⊥ := by
+    refine EReal.finset_sum_ne_bot (s.erase i) f ?_
+    intro j hj
+    have hj' : j ∈ s := (Finset.mem_erase.mp hj).2
+    exact hbot j hj'
+  calc
+    s.sum f = f i + (s.erase i).sum f := by
+      simpa using hsum.symm
+    _ = ⊤ := by
+      simpa [htop] using (EReal.top_add_of_ne_bot hsum_ne_bot)

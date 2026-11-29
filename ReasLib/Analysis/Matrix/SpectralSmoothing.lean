@@ -47,6 +47,13 @@ theorem logSumExpMaxEigenvalueSmoothing_eq_eta [NeZero n]
   (eta_apply μ (WithLp.toLp 2
     (RealSymmetricMatrixSpace.mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues)).symm
 
+/-- The unscaled spectral smoothing potential on real symmetric matrices is the log-sum-exp
+of their Hermitian eigenvalues, counted with multiplicity. -/
+def entropySmoothing
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : ℝ :=
+  logSumExp (WithLp.toLp 2
+    (RealSymmetricMatrixSpace.mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues)
+
 open NormedSpace
 open scoped Matrix.Norms.Frobenius RealSymmetricMatrixSpace
 
@@ -220,7 +227,61 @@ private theorem hasFDerivAt_trace_exp
   -- Repackage the existing differentiability result as the precise Fréchet derivative theorem.
   exact (fderiv_trace_exp_spec μ X).1.hasFDerivAt
 
+/-- The trace of the exponential of a real symmetric matrix is the sum of the exponentials
+of its Hermitian eigenvalues, counted with multiplicity. -/
+theorem trace_exp_eq_sum_exp_eigenvalues
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    Matrix.trace (exp (X : Matrix (Fin n) (Fin n) ℝ)) =
+      ∑ i : Fin n, Real.exp ((mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues i) := by
+  simpa using trace_exp_inv_smul (1 : PosReal) X
+
+/-- For a real symmetric matrix in positive dimension, the trace of its exponential is
+strictly positive. -/
+theorem trace_exp_pos (hn : 0 < n)
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    0 < Matrix.trace (exp (X : Matrix (Fin n) (Fin n) ℝ)) := by
+  simpa using trace_exp_inv_smul_pos hn (1 : PosReal) X
+
+/-- On the real symmetric submodule with the Frobenius norm, the trace of the unscaled
+matrix exponential is twice continuously differentiable. -/
+theorem contDiff_two_trace_exp_unscaled :
+    ContDiff ℝ 2 (fun X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) ↦
+      Matrix.trace (exp (X : Matrix (Fin n) (Fin n) ℝ))) := by
+  simpa using (contDiff_two_trace_exp (n := n) (1 : PosReal))
+
+/-- In positive dimension, the trace-exponential argument of the
+logarithm never vanishes. -/
+private theorem trace_exp_ne_zero
+    {n : ℕ} (hn : 0 < n) (X : (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ))) :
+    Matrix.trace (exp (X : Matrix (Fin n) (Fin n) ℝ)) ≠ 0 := by
+  -- The positive trace estimate is exactly the nonvanishing branch condition for `Real.log`.
+  exact (trace_exp_pos hn X).ne'
+
 namespace Smoothing
+
+/-- The unscaled potential is the logarithm of the sum of the exponentials of the
+Hermitian eigenvalues, counted with multiplicity. -/
+theorem logSumExp_apply
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    entropySmoothing X =
+      Real.log (∑ i : Fin n, Real.exp ((mem_iff_isSymm.mp X.property).isHermitian_of_real.eigenvalues i)) := by
+  rw [entropySmoothing, _root_.logSumExp_apply]
+
+/-- On the symmetric view of a real Hermitian matrix, the unscaled smoothing is the logarithm
+of the sum of the exponentials of its ordered eigenvalues. -/
+theorem logSumExp_ofHermitian
+    (X : {X : Matrix (Fin n) (Fin n) ℝ // X.IsHermitian}) :
+    entropySmoothing (ofHermitian X) =
+      Real.log (∑ i : Fin n, Real.exp (X.2.eigenvalues i)) := by
+  rw [logSumExp_apply, eigenvalues_ofHermitian X]
+
+/-- In dimension `0`, the entropy smoothing is the constant zero
+map. -/
+theorem logSumExp_eq_zero_dim :
+    (entropySmoothing (n := 0)) = fun _ ↦ (0 : ℝ) := by
+  -- In dimension `0`, the spectral sum is empty, so `logSumExp` reduces to `Real.log 0 = 0`.
+  funext X
+  simp [entropySmoothing, logSumExp]
 
 /-- The spectral log-sum-exp of a real symmetric matrix lies between its largest real
 spectral value and that value plus μ log n, also in dimension zero. -/
@@ -451,5 +512,38 @@ theorem fderiv_eq_trace
 end Smoothing
 
 end RealSymmetricMatrixSpace
+
+/-- `entropySmoothing` agrees with the trace-exponential
+formula `log (Trace (exp X))`. -/
+theorem entropySmoothing_eq_log_trace_exp
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    entropySmoothing X = Real.log (Matrix.trace (exp (X : (Matrix (Fin n) (Fin n) ℝ)))) := by
+  -- Replace the eigenvalue sum by the canonical trace of the matrix exponential.
+  rw [RealSymmetricMatrixSpace.Smoothing.logSumExp_apply,
+    RealSymmetricMatrixSpace.trace_exp_eq_sum_exp_eigenvalues]
+
+/-- As functions on the real symmetric submodule, the unscaled potential equals
+the logarithm of the trace of the matrix exponential. -/
+theorem RealSymmetricMatrixSpace.Smoothing.logSumExp_eq_log_trace_exp_fun
+    {n : ℕ} :
+    (entropySmoothing (n := n)) =
+      fun X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) ↦
+        Real.log (Matrix.trace (exp (X : Matrix (Fin n) (Fin n) ℝ))) := by
+  -- Package the pointwise rewrite as a function equality so later smoothness/derivative steps
+  -- can work on a single target surface.
+  funext X
+  exact entropySmoothing_eq_log_trace_exp X
+
+/-- In positive dimension, the unscaled potential is twice continuously differentiable
+on the real symmetric submodule with its Frobenius norm. -/
+theorem RealSymmetricMatrixSpace.Smoothing.contDiff_two_logSumExp_of_pos
+    {n : ℕ} (hn : 0 < n) :
+    ContDiff ℝ 2 (entropySmoothing (n := n)) := by
+  -- Rewrite to the trace-exponential surface so the only remaining work is the `Real.log`
+  -- chain rule on a positive argument.
+  rw [RealSymmetricMatrixSpace.Smoothing.logSumExp_eq_log_trace_exp_fun]
+  refine ContDiff.log RealSymmetricMatrixSpace.contDiff_two_trace_exp_unscaled ?_
+  intro X
+  exact RealSymmetricMatrixSpace.trace_exp_ne_zero hn X
 
 end

@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Analysis.Analytic.Constructions
 
 public section
 
@@ -23,6 +24,64 @@ theorem graphJetPath_apply (P₃ H₃ P₄ H₄ ε : ℝ) :
     graphJetPath P₃ H₃ P₄ H₄ ε =
       (ε, 2 + P₃ * ε ^ 3 + P₄ * ε ^ 4, 1 + H₃ * ε ^ 3 + H₄ * ε ^ 4) := by
   rfl
+
+/-- The cubic coefficient pair followed by the quartic coefficient pair, each
+ordered by shape and high-eigenvalue coordinate. -/
+abbrev GraphJetCoeffs := (ℝ × ℝ) × (ℝ × ℝ)
+
+/-- The polynomial graph path as a function of its coefficients and signed scale. -/
+@[expose] def jointGraphJetPath (z : GraphJetCoeffs × ℝ) : ℝ × ℝ × ℝ :=
+  graphJetPath z.1.1.1 z.1.1.2 z.1.2.1 z.1.2.2 z.2
+
+/-- Evaluating the joint path applies the polynomial graph path to the four
+coefficients in order and the signed scale. -/
+theorem jointGraphJetPath_apply (z : GraphJetCoeffs × ℝ) :
+    jointGraphJetPath z = graphJetPath z.1.1.1 z.1.1.2 z.1.2.1 z.1.2.2 z.2 := by
+  rfl
+
+/-- The graph path is analytic at its zero-scale base point for every coefficient tuple. -/
+theorem jointGraphJetPath_analyticAt
+    (θ : GraphJetCoeffs) :
+    AnalyticAt ℝ jointGraphJetPath (θ, 0) := by
+  have hθ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1) (θ, 0) :=
+    analyticAt_fst
+  have hθ₁ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.1) (θ, 0) :=
+    analyticAt_fst.comp hθ
+  have hθ₂ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.2) (θ, 0) :=
+    analyticAt_snd.comp hθ
+  have hP₃ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.1.1) (θ, 0) :=
+    analyticAt_fst.comp hθ₁
+  have hH₃ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.1.2) (θ, 0) :=
+    analyticAt_snd.comp hθ₁
+  have hP₄ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.2.1) (θ, 0) :=
+    analyticAt_fst.comp hθ₂
+  have hH₄ : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.1.2.2) (θ, 0) :=
+    analyticAt_snd.comp hθ₂
+  have hε : AnalyticAt ℝ (fun z : GraphJetCoeffs × ℝ => z.2) (θ, 0) :=
+    analyticAt_snd
+  have htwo :
+      AnalyticAt ℝ (fun _ : GraphJetCoeffs × ℝ => (2 : ℝ)) (θ, 0) :=
+    analyticAt_const
+  have hone :
+      AnalyticAt ℝ (fun _ : GraphJetCoeffs × ℝ => (1 : ℝ)) (θ, 0) :=
+    analyticAt_const
+  have hp : AnalyticAt ℝ
+      (fun z : GraphJetCoeffs × ℝ =>
+        2 + z.1.1.1 * z.2 ^ 3 + z.1.2.1 * z.2 ^ 4) (θ, 0) :=
+    (htwo.add (hP₃.mul (hε.pow 3))).add (hP₄.mul (hε.pow 4))
+  have hh : AnalyticAt ℝ
+      (fun z : GraphJetCoeffs × ℝ =>
+        1 + z.1.1.2 * z.2 ^ 3 + z.1.2.2 * z.2 ^ 4) (θ, 0) :=
+    (hone.add (hH₃.mul (hε.pow 3))).add (hH₄.mul (hε.pow 4))
+  apply (hε.prod (hp.prod hh)).congr
+  exact Filter.Eventually.of_forall (fun z => by
+    simp only [jointGraphJetPath_apply, graphJetPath_apply])
+
+/-- The graph path takes the distinguished base value at zero scale. -/
+theorem jointGraphJetPath_zero
+    (θ : GraphJetCoeffs) :
+    jointGraphJetPath (θ, 0) = ((0, 2, 1) : ℝ × ℝ × ℝ) := by
+  simp [jointGraphJetPath_apply, graphJetPath_apply]
 
 /-- The polynomial approximation to the invariant slow graph through degree four. -/
 @[expose] noncomputable def slowGraphJetPath (ε : ℝ) : ℝ × ℝ × ℝ :=

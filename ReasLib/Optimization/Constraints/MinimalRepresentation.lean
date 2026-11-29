@@ -620,3 +620,74 @@ theorem minimal_representation_facet_rows_permutation_scaling_and_equalities
     hCmin.facetEquiv.apply_symm_apply (hAmin.facetEquiv j)
   exact same_facet_certificate_eq_pos_smul_add_equalities hAmin hCmin
     (congrArg Subtype.val hmatch.symm)
+
+/-- An equality certificate indexed by `Fin 0` contributes zero to both the scaled
+inequality row and its scaled bound. -/
+private lemma zero_equality_certificate_vanishes
+    {n m : ℕ}
+    (u : Fin 0 → ℝ)
+    (lam : ℝ)
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (j : Fin m) :
+    (lam • A j + u ᵥ* (0 : Matrix (Fin 0) (Fin n) ℝ),
+        lam * b j + u ⬝ᵥ (0 : Fin 0 → ℝ)) =
+      (lam • A j, lam * b j) := by
+  -- Both certificate contributions are indexed by the empty type, so they simplify to zero.
+  simp
+
+/-- In two minimal inequality-only representations of the same full-dimensional polyhedron,
+the facet rows correspond under a permutation. Each matched row and its bound are obtained
+by multiplying the first row and bound by the same positive scalar. -/
+theorem is_minimal_representation.exists_equiv_row_eq_pos_smul
+    {n mA mC : ℕ}
+    (P : Set (Fin n → ℝ))
+    (A : Matrix (Fin mA) (Fin n) ℝ)
+    (b : Fin mA → ℝ)
+    (C : Matrix (Fin mC) (Fin n) ℝ)
+    (d : Fin mC → ℝ)
+    (hAmin :
+      is_minimal_representation
+        P
+        (0 : Matrix (Fin 0) (Fin n) ℝ)
+        (0 : Fin 0 → ℝ)
+        A
+        b)
+    (hCmin :
+      is_minimal_representation
+        P
+        (0 : Matrix (Fin 0) (Fin n) ℝ)
+        (0 : Fin 0 → ℝ)
+        C
+        d) :
+    ∃ σ : Fin mA ≃ Fin mC,
+      ∀ j : Fin mA,
+        ∃ lam : ℝ,
+          0 < lam ∧
+            (C (σ j), d (σ j)) = (lam • A j, lam * b j) := by
+  -- Apply the mixed-system result with both equality systems indexed by `Fin 0`.
+  obtain ⟨σ, hσ⟩ :=
+    minimal_representation_facet_rows_permutation_scaling_and_equalities
+      P
+      (0 : Matrix (Fin 0) (Fin n) ℝ)
+      (0 : Fin 0 → ℝ)
+      A
+      b
+      (0 : Matrix (Fin 0) (Fin n) ℝ)
+      (0 : Fin 0 → ℝ)
+      C
+      d
+      hAmin
+      hCmin
+  refine ⟨σ, ?_⟩
+  intro j
+  -- Each matched inequality row comes with a positive scalar and an equality-row certificate.
+  obtain ⟨lam, hlam_pos, u, hu⟩ := hσ j
+  refine ⟨lam, hlam_pos, ?_⟩
+  -- The equality-row certificate vanishes because the pure-inequality specialization has no
+  -- equality rows at all.
+  calc
+    (C (σ j), d (σ j)) =
+        (lam • A j + u ᵥ* (0 : Matrix (Fin 0) (Fin n) ℝ),
+          lam * b j + u ⬝ᵥ (0 : Fin 0 → ℝ)) := hu
+    _ = (lam • A j, lam * b j) := zero_equality_certificate_vanishes u lam A b j

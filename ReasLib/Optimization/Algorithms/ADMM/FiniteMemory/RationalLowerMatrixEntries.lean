@@ -4351,6 +4351,1228 @@ namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Lo
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Lower
 
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Descent
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK0_0 : candidateK (0, 0) (0, 0) = (120873 / 12500000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK0_1 : candidateK (0, 0) (0, 1) = (220589 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK0_2 : candidateK (0, 0) (1, 0) = (-2128137 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK0_3 : candidateK (0, 0) (1, 1) = (-3148057 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK0_4 : candidateK (0, 0) (2, 0) = (-165777 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK0_5 : candidateK (0, 0) (2, 1) = (229719 / 250000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK0_6 : candidateK (0, 0) (3, 0) = (1022519 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK0_7 : candidateK (0, 0) (3, 1) = (2585061 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK0_8 : candidateK (0, 0) (4, 0) = (7127 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK0_9 : candidateK (0, 0) (4, 1) = (-1981327 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK0_10 : candidateK (0, 0) (5, 0) = (-24871 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK0_11 : candidateK (0, 0) (5, 1) = (-218883 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK0_12 : candidateK (0, 0) (6, 0) = (-233787 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK0_13 : candidateK (0, 0) (6, 1) = (-6936549 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK1_0 : candidateK (0, 1) (0, 0) = (220589 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK1_1 : candidateK (0, 1) (0, 1) = (605107 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK1_2 : candidateK (0, 1) (1, 0) = (-5308697 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK1_3 : candidateK (0, 1) (1, 1) = (-6719153 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK1_4 : candidateK (0, 1) (2, 0) = (-30559 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK1_5 : candidateK (0, 1) (2, 1) = (-305103 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK1_6 : candidateK (0, 1) (3, 0) = (7495007 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK1_7 : candidateK (0, 1) (3, 1) = (1611977 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK1_8 : candidateK (0, 1) (4, 0) = (10283 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK1_9 : candidateK (0, 1) (4, 1) = (1140749 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK1_10 : candidateK (0, 1) (5, 0) = (-1699 / 625000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK1_11 : candidateK (0, 1) (5, 1) = (46531 / 250000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK1_12 : candidateK (0, 1) (6, 0) = (-84467 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK1_13 : candidateK (0, 1) (6, 1) = (-175381 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK2_0 : candidateK (1, 0) (0, 0) = (-2128137 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK2_1 : candidateK (1, 0) (0, 1) = (-5308697 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK2_2 : candidateK (1, 0) (1, 0) = (1101651 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK2_3 : candidateK (1, 0) (1, 1) = (493691 / 125000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK2_4 : candidateK (1, 0) (2, 0) = (-228999 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK2_5 : candidateK (1, 0) (2, 1) = (-117661 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK2_6 : candidateK (1, 0) (3, 0) = (-1292589 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK2_7 : candidateK (1, 0) (3, 1) = (-2844159 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK2_8 : candidateK (1, 0) (4, 0) = (1468321 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK2_9 : candidateK (1, 0) (4, 1) = (587751 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK2_10 : candidateK (1, 0) (5, 0) = (-10759 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK2_11 : candidateK (1, 0) (5, 1) = (-761049 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK2_12 : candidateK (1, 0) (6, 0) = (226493 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK2_13 : candidateK (1, 0) (6, 1) = (1047477 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK3_0 : candidateK (1, 1) (0, 0) = (-3148057 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK3_1 : candidateK (1, 1) (0, 1) = (-6719153 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK3_2 : candidateK (1, 1) (1, 0) = (493691 / 125000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK3_3 : candidateK (1, 1) (1, 1) = (3342019 / 500000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK3_4 : candidateK (1, 1) (2, 0) = (-1139709 / 500000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK3_5 : candidateK (1, 1) (2, 1) = (-127681 / 80000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK3_6 : candidateK (1, 1) (3, 0) = (-8968363 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK3_7 : candidateK (1, 1) (3, 1) = (-6678959 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK3_8 : candidateK (1, 1) (4, 0) = (1605219 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK3_9 : candidateK (1, 1) (4, 1) = (565911 / 500000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK3_10 : candidateK (1, 1) (5, 0) = (185801 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK3_11 : candidateK (1, 1) (5, 1) = (-1941061 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK3_12 : candidateK (1, 1) (6, 0) = (338913 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK3_13 : candidateK (1, 1) (6, 1) = (1314307 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK4_0 : candidateK (2, 0) (0, 0) = (-165777 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK4_1 : candidateK (2, 0) (0, 1) = (-30559 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK4_2 : candidateK (2, 0) (1, 0) = (-228999 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK4_3 : candidateK (2, 0) (1, 1) = (-1139709 / 500000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK4_4 : candidateK (2, 0) (2, 0) = (633457 / 25000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK4_5 : candidateK (2, 0) (2, 1) = (7174967 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK4_6 : candidateK (2, 0) (3, 0) = (-908493 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK4_7 : candidateK (2, 0) (3, 1) = (-3548381 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK4_8 : candidateK (2, 0) (4, 0) = (-752013 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK4_9 : candidateK (2, 0) (4, 1) = (-1 / 1250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK4_10 : candidateK (2, 0) (5, 0) = (189903 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK4_11 : candidateK (2, 0) (5, 1) = (250881 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK4_12 : candidateK (2, 0) (6, 0) = (-84663 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK4_13 : candidateK (2, 0) (6, 1) = (-126593 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK5_0 : candidateK (2, 1) (0, 0) = (229719 / 250000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK5_1 : candidateK (2, 1) (0, 1) = (-305103 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK5_2 : candidateK (2, 1) (1, 0) = (-117661 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK5_3 : candidateK (2, 1) (1, 1) = (-127681 / 80000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK5_4 : candidateK (2, 1) (2, 0) = (7174967 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK5_5 : candidateK (2, 1) (2, 1) = (16316589 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK5_6 : candidateK (2, 1) (3, 0) = (-22557 / 5000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK5_7 : candidateK (2, 1) (3, 1) = (-2586697 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK5_8 : candidateK (2, 1) (4, 0) = (-650629 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK5_9 : candidateK (2, 1) (4, 1) = (-420979 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK5_10 : candidateK (2, 1) (5, 0) = (17667401 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK5_11 : candidateK (2, 1) (5, 1) = (128819 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK5_12 : candidateK (2, 1) (6, 0) = (128679 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK5_13 : candidateK (2, 1) (6, 1) = (-6623 / 2500000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK6_0 : candidateK (3, 0) (0, 0) = (1022519 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK6_1 : candidateK (3, 0) (0, 1) = (7495007 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK6_2 : candidateK (3, 0) (1, 0) = (-1292589 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK6_3 : candidateK (3, 0) (1, 1) = (-8968363 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK6_4 : candidateK (3, 0) (2, 0) = (-908493 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK6_5 : candidateK (3, 0) (2, 1) = (-22557 / 5000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK6_6 : candidateK (3, 0) (3, 0) = (3757059 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK6_7 : candidateK (3, 0) (3, 1) = (13021319 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK6_8 : candidateK (3, 0) (4, 0) = (-1867559 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK6_9 : candidateK (3, 0) (4, 1) = (-7773503 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK6_10 : candidateK (3, 0) (5, 0) = (-2185323 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK6_11 : candidateK (3, 0) (5, 1) = (90671 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK6_12 : candidateK (3, 0) (6, 0) = (218549 / 25000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK6_13 : candidateK (3, 0) (6, 1) = (44489 / 6250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK7_0 : candidateK (3, 1) (0, 0) = (2585061 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK7_1 : candidateK (3, 1) (0, 1) = (1611977 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK7_2 : candidateK (3, 1) (1, 0) = (-2844159 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK7_3 : candidateK (3, 1) (1, 1) = (-6678959 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK7_4 : candidateK (3, 1) (2, 0) = (-3548381 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK7_5 : candidateK (3, 1) (2, 1) = (-2586697 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK7_6 : candidateK (3, 1) (3, 0) = (13021319 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK7_7 : candidateK (3, 1) (3, 1) = (2359091 / 250000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK7_8 : candidateK (3, 1) (4, 0) = (-794967 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK7_9 : candidateK (3, 1) (4, 1) = (-6788769 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK7_10 : candidateK (3, 1) (5, 0) = (-155167 / 25000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK7_11 : candidateK (3, 1) (5, 1) = (-440347 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK7_12 : candidateK (3, 1) (6, 0) = (1344777 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK7_13 : candidateK (3, 1) (6, 1) = (318607 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK8_0 : candidateK (4, 0) (0, 0) = (7127 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK8_1 : candidateK (4, 0) (0, 1) = (10283 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK8_2 : candidateK (4, 0) (1, 0) = (1468321 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK8_3 : candidateK (4, 0) (1, 1) = (1605219 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK8_4 : candidateK (4, 0) (2, 0) = (-752013 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK8_5 : candidateK (4, 0) (2, 1) = (-650629 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK8_6 : candidateK (4, 0) (3, 0) = (-1867559 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK8_7 : candidateK (4, 0) (3, 1) = (-794967 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK8_8 : candidateK (4, 0) (4, 0) = (4358621 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK8_9 : candidateK (4, 0) (4, 1) = (31947 / 3125000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK8_10 : candidateK (4, 0) (5, 0) = (-1600653 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK8_11 : candidateK (4, 0) (5, 1) = (-1335989 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK8_12 : candidateK (4, 0) (6, 0) = (-3106529 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK8_13 : candidateK (4, 0) (6, 1) = (-147591 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK9_0 : candidateK (4, 1) (0, 0) = (-1981327 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK9_1 : candidateK (4, 1) (0, 1) = (1140749 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK9_2 : candidateK (4, 1) (1, 0) = (587751 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK9_3 : candidateK (4, 1) (1, 1) = (565911 / 500000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK9_4 : candidateK (4, 1) (2, 0) = (-1 / 1250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK9_5 : candidateK (4, 1) (2, 1) = (-420979 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK9_6 : candidateK (4, 1) (3, 0) = (-7773503 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK9_7 : candidateK (4, 1) (3, 1) = (-6788769 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK9_8 : candidateK (4, 1) (4, 0) = (31947 / 3125000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK9_9 : candidateK (4, 1) (4, 1) = (13623627 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK9_10 : candidateK (4, 1) (5, 0) = (-320361 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK9_11 : candidateK (4, 1) (5, 1) = (-4283709 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK9_12 : candidateK (4, 1) (6, 0) = (-1284553 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK9_13 : candidateK (4, 1) (6, 1) = (-10029 / 1250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK10_0 : candidateK (5, 0) (0, 0) = (-24871 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK10_1 : candidateK (5, 0) (0, 1) = (-1699 / 625000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK10_2 : candidateK (5, 0) (1, 0) = (-10759 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK10_3 : candidateK (5, 0) (1, 1) = (185801 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK10_4 : candidateK (5, 0) (2, 0) = (189903 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK10_5 : candidateK (5, 0) (2, 1) = (17667401 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK10_6 : candidateK (5, 0) (3, 0) = (-2185323 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK10_7 : candidateK (5, 0) (3, 1) = (-155167 / 25000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK10_8 : candidateK (5, 0) (4, 0) = (-1600653 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK10_9 : candidateK (5, 0) (4, 1) = (-320361 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK10_10 : candidateK (5, 0) (5, 0) = (902747 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK10_11 : candidateK (5, 0) (5, 1) = (637579 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK10_12 : candidateK (5, 0) (6, 0) = (359113 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK10_13 : candidateK (5, 0) (6, 1) = (173449 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK11_0 : candidateK (5, 1) (0, 0) = (-218883 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK11_1 : candidateK (5, 1) (0, 1) = (46531 / 250000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK11_2 : candidateK (5, 1) (1, 0) = (-761049 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK11_3 : candidateK (5, 1) (1, 1) = (-1941061 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK11_4 : candidateK (5, 1) (2, 0) = (250881 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK11_5 : candidateK (5, 1) (2, 1) = (128819 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK11_6 : candidateK (5, 1) (3, 0) = (90671 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK11_7 : candidateK (5, 1) (3, 1) = (-440347 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK11_8 : candidateK (5, 1) (4, 0) = (-1335989 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK11_9 : candidateK (5, 1) (4, 1) = (-4283709 / 1000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK11_10 : candidateK (5, 1) (5, 0) = (637579 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK11_11 : candidateK (5, 1) (5, 1) = (22144981 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK11_12 : candidateK (5, 1) (6, 0) = (151933 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK11_13 : candidateK (5, 1) (6, 1) = (-35429 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK12_0 : candidateK (6, 0) (0, 0) = (-233787 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK12_1 : candidateK (6, 0) (0, 1) = (-84467 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK12_2 : candidateK (6, 0) (1, 0) = (226493 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK12_3 : candidateK (6, 0) (1, 1) = (338913 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK12_4 : candidateK (6, 0) (2, 0) = (-84663 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK12_5 : candidateK (6, 0) (2, 1) = (128679 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK12_6 : candidateK (6, 0) (3, 0) = (218549 / 25000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK12_7 : candidateK (6, 0) (3, 1) = (1344777 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK12_8 : candidateK (6, 0) (4, 0) = (-3106529 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK12_9 : candidateK (6, 0) (4, 1) = (-1284553 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK12_10 : candidateK (6, 0) (5, 0) = (359113 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK12_11 : candidateK (6, 0) (5, 1) = (151933 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK12_12 : candidateK (6, 0) (6, 0) = (491771 / 10000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK12_13 : candidateK (6, 0) (6, 1) = (185561 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK13_0 : candidateK (6, 1) (0, 0) = (-6936549 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK13_1 : candidateK (6, 1) (0, 1) = (-175381 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK13_2 : candidateK (6, 1) (1, 0) = (1047477 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK13_3 : candidateK (6, 1) (1, 1) = (1314307 / 400000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK13_4 : candidateK (6, 1) (2, 0) = (-126593 / 20000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK13_5 : candidateK (6, 1) (2, 1) = (-6623 / 2500000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK13_6 : candidateK (6, 1) (3, 0) = (44489 / 6250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK13_7 : candidateK (6, 1) (3, 1) = (318607 / 100000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK13_8 : candidateK (6, 1) (4, 0) = (-147591 / 50000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK13_9 : candidateK (6, 1) (4, 1) = (-10029 / 1250000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK13_10 : candidateK (6, 1) (5, 0) = (173449 / 2000000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK13_11 : candidateK (6, 1) (5, 1) = (-35429 / 200000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK13_12 : candidateK (6, 1) (6, 0) = (185561 / 40000000) := rfl
+
+/-- Exact rational entry of the certificate matrix `candidateK` at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK13_13 : candidateK (6, 1) (6, 1) = (34664907 / 2000000000) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL0_0 : candidateL (0, 0) (0, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL0_1 : candidateL (0, 0) (0, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL0_2 : candidateL (0, 0) (1, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL0_3 : candidateL (0, 0) (1, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL0_4 : candidateL (0, 0) (2, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL0_5 : candidateL (0, 0) (2, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL0_6 : candidateL (0, 0) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL0_7 : candidateL (0, 0) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL0_8 : candidateL (0, 0) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL0_9 : candidateL (0, 0) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL0_10 : candidateL (0, 0) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL0_11 : candidateL (0, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL0_12 : candidateL (0, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL0_13 : candidateL (0, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL1_0 : candidateL (0, 1) (0, 0) = (220589 / 1933968) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL1_1 : candidateL (0, 1) (0, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL1_2 : candidateL (0, 1) (1, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL1_3 : candidateL (0, 1) (1, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL1_4 : candidateL (0, 1) (2, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL1_5 : candidateL (0, 1) (2, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL1_6 : candidateL (0, 1) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL1_7 : candidateL (0, 1) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL1_8 : candidateL (0, 1) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL1_9 : candidateL (0, 1) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL1_10 : candidateL (0, 1) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL1_11 : candidateL (0, 1) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL1_12 : candidateL (0, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL1_13 : candidateL (0, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL2_0 : candidateL (1, 0) (0, 0) = (-709379 / 644656) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL2_1 : candidateL (1, 0) (0, 1) = (-2786206996383 / 5607990338275) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL2_2 : candidateL (1, 0) (1, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL2_3 : candidateL (1, 0) (1, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL2_4 : candidateL (1, 0) (2, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL2_5 : candidateL (1, 0) (2, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL2_6 : candidateL (1, 0) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL2_7 : candidateL (1, 0) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL2_8 : candidateL (1, 0) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL2_9 : candidateL (1, 0) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL2_10 : candidateL (1, 0) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL2_11 : candidateL (1, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL2_12 : candidateL (1, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL2_13 : candidateL (1, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL3_0 : candidateL (1, 1) (0, 0) = (-3148057 / 19339680) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL3_1 : candidateL (1, 1) (0, 1) = (-12300200143531 / 11215980676550) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL3_2 : candidateL (1, 1) (1, 0) = (14301135674008992353 / 215531965730253658008) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL3_3 : candidateL (1, 1) (1, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL3_4 : candidateL (1, 1) (2, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL3_5 : candidateL (1, 1) (2, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL3_6 : candidateL (1, 1) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL3_7 : candidateL (1, 1) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL3_8 : candidateL (1, 1) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL3_9 : candidateL (1, 1) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL3_10 : candidateL (1, 1) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL3_11 : candidateL (1, 1) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL3_12 : candidateL (1, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL3_13 : candidateL (1, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL4_0 : candidateL (2, 0) (0, 0) = (-276295 / 644656) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL4_1 : candidateL (2, 0) (0, 1) = (9518675781 / 86276774435) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL4_2 : candidateL (2, 0) (1, 0) = (-37859738489430399815 / 35921994288375609668) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL4_3 : candidateL (2, 0) (1, 1) = (-8324990393133987612295433130 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL4_4 : candidateL (2, 0) (2, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL4_5 : candidateL (2, 0) (2, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL4_6 : candidateL (2, 0) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL4_7 : candidateL (2, 0) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL4_8 : candidateL (2, 0) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL4_9 : candidateL (2, 0) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL4_10 : candidateL (2, 0) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL4_11 : candidateL (2, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL4_12 : candidateL (2, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL4_13 : candidateL (2, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL5_0 : candidateL (2, 1) (0, 0) = (76573 / 805820) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL5_1 : candidateL (2, 1) (0, 1) = (-3152991131484 / 5607990338275) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL5_2 : candidateL (2, 1) (1, 0) = (-5470422846515000029 / 53882991432563414502) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL5_3 : candidateL (2, 1) (1, 1) = (-13663160739148273467621953876 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL5_4 : candidateL (2, 1) (2, 0) = (25506040415093035154385925250552521 / 289000267158555170171145052058400680) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL5_5 : candidateL (2, 1) (2, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL5_6 : candidateL (2, 1) (3, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL5_7 : candidateL (2, 1) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL5_8 : candidateL (2, 1) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL5_9 : candidateL (2, 1) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL5_10 : candidateL (2, 1) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL5_11 : candidateL (2, 1) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL5_12 : candidateL (2, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL5_13 : candidateL (2, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL6_0 : candidateL (3, 0) (0, 0) = (1022519 / 1933968) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL6_1 : candidateL (3, 0) (0, 1) = (6119769630433 / 5607990338275) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL6_2 : candidateL (3, 0) (1, 0) = (-16060868259876117976 / 26941495716281707251) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL6_3 : candidateL (3, 0) (1, 1) = (854972777716200506663262680 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL6_4 : candidateL (3, 0) (2, 0) = (-16424542008703952752118126409512189 / 14450013357927758508557252602920034) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL6_5 : candidateL (3, 0) (2, 1) = (-1400127790641345918950137062341632849013980 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL6_6 : candidateL (3, 0) (3, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL6_7 : candidateL (3, 0) (3, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL6_8 : candidateL (3, 0) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL6_9 : candidateL (3, 0) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL6_10 : candidateL (3, 0) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL6_11 : candidateL (3, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL6_12 : candidateL (3, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL6_13 : candidateL (3, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL7_0 : candidateL (3, 1) (0, 0) = (861687 / 6446560) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL7_1 : candidateL (3, 1) (0, 1) = (5664787848543 / 11215980676550) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL7_2 : candidateL (3, 1) (1, 0) = (5442367389549642597 / 71843988576751219336) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL7_3 : candidateL (3, 1) (1, 1) = (-6773114188981461732107639913 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL7_4 : candidateL (3, 1) (2, 0) = (-41519407455645119440126217836644209 / 289000267158555170171145052058400680) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL7_5 : candidateL (3, 1) (2, 1) = (-1955975489402485888829481253386756840689711 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL7_6 : candidateL (3, 1) (3, 0) = (2178337864233400520976869368682504051209359023849 / 45963959518552159528247639642306712899488725258100) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL7_7 : candidateL (3, 1) (3, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL7_8 : candidateL (3, 1) (4, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL7_9 : candidateL (3, 1) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL7_10 : candidateL (3, 1) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL7_11 : candidateL (3, 1) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL7_12 : candidateL (3, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL7_13 : candidateL (3, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL8_0 : candidateL (4, 0) (0, 0) = (7127 / 483492) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL8_1 : candidateL (4, 0) (0, 1) = (10135862012 / 59031477245) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL8_2 : candidateL (4, 0) (1, 0) = (14479499350588064405 / 17960997144187804834) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL8_3 : candidateL (4, 0) (1, 1) = (17537038450826543252790757260 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL8_4 : candidateL (4, 0) (2, 0) = (-10392121112421310686743733524549801 / 28900026715855517017114505205840068) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL8_5 : candidateL (4, 0) (2, 1) = (-368123618531256365584522338107401446091990 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL8_6 : candidateL (4, 0) (3, 0) = (-2181122623105503246476154598493955155985370242061 / 2298197975927607976412381982115335644974436262905) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL8_7 : candidateL (4, 0) (3, 1) = (-102003574888132890106526999880547656760475607778743040760 / 125002554384135184861843783318881654968811206375683399167) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL8_8 : candidateL (4, 0) (4, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL8_9 : candidateL (4, 0) (4, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL8_10 : candidateL (4, 0) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL8_11 : candidateL (4, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL8_12 : candidateL (4, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL8_13 : candidateL (4, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL9_0 : candidateL (4, 1) (0, 0) = (-1981327 / 19339680) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL9_1 : candidateL (4, 1) (0, 1) = (528646200727 / 2243196135310) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL9_2 : candidateL (4, 1) (1, 0) = (49084427523721638595 / 215531965730253658008) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL9_3 : candidateL (4, 1) (1, 1) = (6788414627496595811914086851 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL9_4 : candidateL (4, 1) (2, 0) = (17832112585204065347715979206871789 / 72250066789638792542786263014600170) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL9_5 : candidateL (4, 1) (2, 1) = (-392823603091944795044017025286197728843252 / 674060354976701827614725964713882837466333) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL9_6 : candidateL (4, 1) (3, 0) = (-1090752167452677949973040224475250653386567069094 / 11490989879638039882061909910576678224872181314525) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL9_7 : candidateL (4, 1) (3, 1) = (-407232178053877769990678121747381516902472970918804049924 / 375007663152405554585531349956644964906433619127050197501) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL9_8 : candidateL (4, 1) (4, 0) = (108117572626745683549499163562807794661294765262727626770460755 / 848949797798027282965369769492708028765775743260459171573327508) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL9_9 : candidateL (4, 1) (4, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL9_10 : candidateL (4, 1) (5, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL9_11 : candidateL (4, 1) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL9_12 : candidateL (4, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL9_13 : candidateL (4, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL10_0 : candidateL (5, 0) (0, 0) = (-124355 / 966984) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL10_1 : candidateL (5, 0) (0, 1) = (-199319406410 / 224319613531) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL10_2 : candidateL (5, 0) (1, 0) = (-16059540229057352875 / 53882991432563414502) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL10_3 : candidateL (5, 0) (1, 1) = (-4224545021227980921213356300 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL10_4 : candidateL (5, 0) (2, 0) = (6964822982784649925375900590051035 / 14450013357927758508557252602920034) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL10_5 : candidateL (5, 0) (2, 1) = (1088298938303129378584115782991663140896260 / 674060354976701827614725964713882837466333) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL10_6 : candidateL (5, 0) (3, 0) = (-395381566874099939446606805743666751898405520515 / 459639595185521595282476396423067128994887252581) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL10_7 : candidateL (5, 0) (3, 1) = (153924376805813327137929980819774844198685503004029891400 / 375007663152405554585531349956644964906433619127050197501) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL10_8 : candidateL (5, 0) (4, 0) = (-418511988661308992384344618077388041841879014230870225058111931 / 424474898899013641482684884746354014382887871630229585786663754) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL10_9 : candidateL (5, 0) (4, 1) = (995184858680915373295278838219584210956421626348218220266342270487890 / 25090872571337429160135043483916533178064517325841307114581132254283823) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL10_10 : candidateL (5, 0) (5, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL10_11 : candidateL (5, 0) (5, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL10_12 : candidateL (5, 0) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL10_13 : candidateL (5, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL11_0 : candidateL (5, 1) (0, 0) = (-72961 / 1289312) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL11_1 : candidateL (5, 1) (0, 1) = (961331630499 / 11215980676550) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL11_2 : candidateL (5, 1) (1, 0) = (-32032173525700247729 / 71843988576751219336) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL11_3 : candidateL (5, 1) (1, 1) = (-2167345942005582819595022475 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL11_4 : candidateL (5, 1) (2, 0) = (-117911742648663944742229728136983 / 14450013357927758508557252602920034) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL11_5 : candidateL (5, 1) (2, 1) = (1035557610366169671918706921727060864895700 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL11_6 : candidateL (5, 1) (3, 0) = (-373197244156934918901659812780057689580348693313 / 9192791903710431905649527928461342579897745051620) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL11_7 : candidateL (5, 1) (3, 1) = (-244773453665693624607845985765913971338141997267913060685 / 375007663152405554585531349956644964906433619127050197501) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL11_8 : candidateL (5, 1) (4, 0) = (-76684781890375570006490451043388756226762834123962591862096887 / 848949797798027282965369769492708028765775743260459171573327508) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL11_9 : candidateL (5, 1) (4, 1) = (-24562176802413934911961552334111248363768044824940777721983989912800811 / 25090872571337429160135043483916533178064517325841307114581132254283823) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL11_10 : candidateL (5, 1) (5, 0) = (-15861884854294007646924422317902824971841402335897956823467793802612326586551 / 41014374660854667878507189207915678980618086627995706154057710444821778608136) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL11_11 : candidateL (5, 1) (5, 1) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL11_12 : candidateL (5, 1) (6, 0) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL11_13 : candidateL (5, 1) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL12_0 : candidateL (6, 0) (0, 0) = (-77929 / 644656) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL12_1 : candidateL (6, 0) (0, 1) = (-58862425749 / 86276774435) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL12_2 : candidateL (6, 0) (1, 0) = (-12749519354280966595 / 107765982865126829004) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL12_3 : candidateL (6, 0) (1, 1) = (-6195060098986231368778366390 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL12_4 : candidateL (6, 0) (2, 0) = (-8207910701105842198083560899068125 / 28900026715855517017114505205840068) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL12_5 : candidateL (6, 0) (2, 1) = (101190911451968330332035639076595330157250 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL12_6 : candidateL (6, 0) (3, 0) = (1481608688443642533150239588516628929466755877079 / 2298197975927607976412381982115335644974436262905) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL12_7 : candidateL (6, 0) (3, 1) = (26125086905646644928682070581918962937636951805672443040 / 16304681006626328460240493476375868039410157353350008587) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL12_8 : candidateL (6, 0) (4, 0) = (-415923720106231540815666519137077130588611381708435939135185871 / 424474898899013641482684884746354014382887871630229585786663754) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL12_9 : candidateL (6, 0) (4, 1) = (-3229986311950197841321468040141510036929059658587265407410578212373970 / 25090872571337429160135043483916533178064517325841307114581132254283823) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL12_10 : candidateL (6, 0) (5, 0) = (-2930668166902886757249461545391970058065864983979995936471401380758273658922 / 1708932277535611161604466216996486624192420276166487756419071268534240775339) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL12_11 : candidateL (6, 0) (5, 1) = (39385514097272757424670998264473391265038841807038068906063020144257523364189220440 / 72005418652164327363395546271999275939356844299234327631692927536040549645494641653) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL12_12 : candidateL (6, 0) (6, 0) = 1 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL12_13 : candidateL (6, 0) (6, 1) = 0 := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL13_0 : candidateL (6, 1) (0, 0) = (-2312183 / 6446560) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL13_1 : candidateL (6, 1) (0, 1) = (-5253498428799 / 11215980676550) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL13_2 : candidateL (6, 1) (1, 0) = (5578811181566492429 / 71843988576751219336) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL13_3 : candidateL (6, 1) (1, 1) = (5096009233324776140834077887 / 12492540588338704518800002081) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL13_4 : candidateL (6, 1) (2, 0) = (-38053059911326675281393415452469307 / 72250066789638792542786263014600170) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL13_5 : candidateL (6, 1) (2, 1) = (-680234394819367118905830595145839557433532 / 2022181064930105482844177894141648512398999) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL13_6 : candidateL (6, 1) (3, 0) = (12369968046338931299509453089589620064393161255797 / 45963959518552159528247639642306712899488725258100) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL13_7 : candidateL (6, 1) (3, 1) = (253864059533980470464924124575486995199235045446628525253 / 375007663152405554585531349956644964906433619127050197501) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL13_8 : candidateL (6, 1) (4, 0) = (-27215609983101657847010180419097673250763090020518218082245756 / 212237449449506820741342442373177007191443935815114792893331877) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL13_9 : candidateL (6, 1) (4, 1) = (-22853054902170377862181129790312730972489803632068102088417474246784864 / 25090872571337429160135043483916533178064517325841307114581132254283823) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL13_10 : candidateL (6, 1) (5, 0) = (8584337209882713526193672175516869174655990492063149542235685087396641048587 / 10253593665213666969626797301978919745154521656998926538514427611205444652034) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL13_11 : candidateL (6, 1) (5, 1) = (-41433546746906250106807660726981473005072983385139234310030050508462053783194903404 / 72005418652164327363395546271999275939356844299234327631692927536040549645494641653) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL13_12 : candidateL (6, 1) (6, 0) = (-4808193425945510035421927306194591794952505960892421860711429747502413299887431199793927 / 14662667265873598278860238543162383562526178762622784477026400106384834829385909881452101) := rfl
+
+/-- Exact rational entry of the unit lower factor `candidateL` at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL13_13 : candidateL (6, 1) (6, 1) = 1 := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(0, 0)`. -/
+@[simp] theorem lookupD0 : candidateD (0, 0) = (120873 / 12500000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(0, 1)`. -/
+@[simp] theorem lookupD1 : candidateD (0, 1) = (224319613531 / 77358720000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(1, 0)`. -/
+@[simp] theorem lookupD2 : candidateD (1, 0) = (26941495716281707251 / 2803995169137500000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(1, 1)`. -/
+@[simp] theorem lookupD3 : candidateD (1, 1) = (12492540588338704518800002081 / 4310639314605073160160000000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(2, 0)`. -/
+@[simp] theorem lookupD4 : candidateD (2, 0) = (7225006678963879254278626301460017 / 624627029416935225940000104050000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(2, 1)`. -/
+@[simp] theorem lookupD5 : candidateD (2, 1) = (2022181064930105482844177894141648512398999 / 578000534317110340342290104116801360000000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(3, 0)`. -/
+@[simp] theorem lookupD6 : candidateD (3, 0) = (459639595185521595282476396423067128994887252581 / 40443621298602109656883557882832970247979980000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(3, 1)`. -/
+@[simp] theorem lookupD7 : candidateD (3, 1) = (375007663152405554585531349956644964906433619127050197501 / 91927919037104319056495279284613425798977450516200000000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(4, 0)`. -/
+@[simp] theorem lookupD8 : candidateD (4, 0) = (70745816483168940247114147457725669063814645271704930964443959 / 4166751812804506162061459443962721832293706879189446638900000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(4, 1)`. -/
+@[simp] theorem lookupD9 : candidateD (4, 1) = (25090872571337429160135043483916533178064517325841307114581132254283823 / 5093698786788163697792218616956248172594654459562755029439965048000000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(5, 0)`. -/
+@[simp] theorem lookupD10 : candidateD (5, 0) = (5126796832606833484813398650989459872577260828499463269257213805602722326017 / 1254543628566871458006752174195826658903225866292065355729056612714191150000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(5, 1)`. -/
+@[simp] theorem lookupD11 : candidateD (5, 1) = (72005418652164327363395546271999275939356844299234327631692927536040549645494641653 / 82028749321709335757014378415831357961236173255991412308115420889643557216272000000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(6, 0)`. -/
+@[simp] theorem lookupD12 : candidateD (6, 0) = (14662667265873598278860238543162383562526178762622784477026400106384834829385909881452101 / 7200541865216432736339554627199927593935684429923432763169292753604054964549464165300000000) := rfl
+
+/-- Exact rational diagonal pivot of `candidateD` at coordinate `(6, 1)`. -/
+@[simp] theorem lookupD13 : candidateD (6, 1) = (12837243680104586478352254018700368576485246025441578970876127661254378512029263349263701260229 / 14662667265873598278860238543162383562526178762622784477026400106384834829385909881452101000000000) := rfl
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Descent
+
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.Descent
 
 /-- Exact entry of the rational descent matrix at row `(0, 0)` and column `(0, 0)`. -/
@@ -11022,3 +12244,1225 @@ namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.
 @[simp] theorem lookupD17 : candidateD (8, 1) = (987801137540819506087508923950444700317010020393415957376491736958692801985090537092116071021006728971837130043841932516922124650869587036339631606550528583533498617 / 45829259728315976054991629399151808626411779704319032308685461910773790337702756838089746029144172019643483059117785289439052457890373749945184299737940536077500000000000) := rfl
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.Lower
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Lower
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK0_0 : candidateK (0, 0) (0, 0) = (3468003 / 20000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK0_1 : candidateK (0, 0) (0, 1) = (-8143719 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK0_2 : candidateK (0, 0) (1, 0) = (-21277323 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK0_3 : candidateK (0, 0) (1, 1) = (-410196453 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK0_4 : candidateK (0, 0) (2, 0) = (-4795463 / 50000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK0_5 : candidateK (0, 0) (2, 1) = (1854676231 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK0_6 : candidateK (0, 0) (3, 0) = (1579901 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK0_7 : candidateK (0, 0) (3, 1) = (105827483 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK0_8 : candidateK (0, 0) (4, 0) = (1759563 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK0_9 : candidateK (0, 0) (4, 1) = (-40007831 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK0_10 : candidateK (0, 0) (5, 0) = (-7223 / 781250) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK0_11 : candidateK (0, 0) (5, 1) = (84624261 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK0_12 : candidateK (0, 0) (6, 0) = (-57079 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK0_13 : candidateK (0, 0) (6, 1) = (9868089 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK1_0 : candidateK (0, 1) (0, 0) = (-8143719 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK1_1 : candidateK (0, 1) (0, 1) = (363656531 / 2000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK1_2 : candidateK (0, 1) (1, 0) = (57841979 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK1_3 : candidateK (0, 1) (1, 1) = (-165301503 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK1_4 : candidateK (0, 1) (2, 0) = (264729 / 12500000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK1_5 : candidateK (0, 1) (2, 1) = (-1140525603 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK1_6 : candidateK (0, 1) (3, 0) = (50455699 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK1_7 : candidateK (0, 1) (3, 1) = (29092897 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK1_8 : candidateK (0, 1) (4, 0) = (600417 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK1_9 : candidateK (0, 1) (4, 1) = (-25052413 / 2000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK1_10 : candidateK (0, 1) (5, 0) = (-228119 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK1_11 : candidateK (0, 1) (5, 1) = (18945469 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK1_12 : candidateK (0, 1) (6, 0) = (-159727 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK1_13 : candidateK (0, 1) (6, 1) = (-114097633 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK2_0 : candidateK (1, 0) (0, 0) = (-21277323 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK2_1 : candidateK (1, 0) (0, 1) = (57841979 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK2_2 : candidateK (1, 0) (1, 0) = (1208617 / 6250000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK2_3 : candidateK (1, 0) (1, 1) = (21563849 / 1000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK2_4 : candidateK (1, 0) (2, 0) = (-914163 / 25000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK2_5 : candidateK (1, 0) (2, 1) = (-136991793 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK2_6 : candidateK (1, 0) (3, 0) = (-9302833 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK2_7 : candidateK (1, 0) (3, 1) = (520279897 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK2_8 : candidateK (1, 0) (4, 0) = (3205349 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK2_9 : candidateK (1, 0) (4, 1) = (74194281 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK2_10 : candidateK (1, 0) (5, 0) = (779933 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK2_11 : candidateK (1, 0) (5, 1) = (-245642327 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK2_12 : candidateK (1, 0) (6, 0) = (-371733 / 50000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK2_13 : candidateK (1, 0) (6, 1) = (10257887 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK3_0 : candidateK (1, 1) (0, 0) = (-410196453 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK3_1 : candidateK (1, 1) (0, 1) = (-165301503 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK3_2 : candidateK (1, 1) (1, 0) = (21563849 / 1000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK3_3 : candidateK (1, 1) (1, 1) = (379313119 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK3_4 : candidateK (1, 1) (2, 0) = (31834041 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK3_5 : candidateK (1, 1) (2, 1) = (5004443 / 2000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK3_6 : candidateK (1, 1) (3, 0) = (-276555167 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK3_7 : candidateK (1, 1) (3, 1) = (-245077713 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK3_8 : candidateK (1, 1) (4, 0) = (394178137 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK3_9 : candidateK (1, 1) (4, 1) = (104584473 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK3_10 : candidateK (1, 1) (5, 0) = (7770109 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK3_11 : candidateK (1, 1) (5, 1) = (-85166561 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK3_12 : candidateK (1, 1) (6, 0) = (-891513 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK3_13 : candidateK (1, 1) (6, 1) = (1100947 / 400000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK4_0 : candidateK (2, 0) (0, 0) = (-4795463 / 50000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK4_1 : candidateK (2, 0) (0, 1) = (264729 / 12500000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK4_2 : candidateK (2, 0) (1, 0) = (-914163 / 25000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK4_3 : candidateK (2, 0) (1, 1) = (31834041 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK4_4 : candidateK (2, 0) (2, 0) = (22243309 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK4_5 : candidateK (2, 0) (2, 1) = (-168277911 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK4_6 : candidateK (2, 0) (3, 0) = (-4131601 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK4_7 : candidateK (2, 0) (3, 1) = (-90658601 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK4_8 : candidateK (2, 0) (4, 0) = (-7855421 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK4_9 : candidateK (2, 0) (4, 1) = (544818151 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK4_10 : candidateK (2, 0) (5, 0) = (467793 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK4_11 : candidateK (2, 0) (5, 1) = (216903 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK4_12 : candidateK (2, 0) (6, 0) = (2046503 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK4_13 : candidateK (2, 0) (6, 1) = (-24410129 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK5_0 : candidateK (2, 1) (0, 0) = (1854676231 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK5_1 : candidateK (2, 1) (0, 1) = (-1140525603 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK5_2 : candidateK (2, 1) (1, 0) = (-136991793 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK5_3 : candidateK (2, 1) (1, 1) = (5004443 / 2000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK5_4 : candidateK (2, 1) (2, 0) = (-168277911 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK5_5 : candidateK (2, 1) (2, 1) = (401033601 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK5_6 : candidateK (2, 1) (3, 0) = (-244175671 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK5_7 : candidateK (2, 1) (3, 1) = (-108765871 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK5_8 : candidateK (2, 1) (4, 0) = (-84733657 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK5_9 : candidateK (2, 1) (4, 1) = (17536891 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK5_10 : candidateK (2, 1) (5, 0) = (35478847 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK5_11 : candidateK (2, 1) (5, 1) = (36570579 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK5_12 : candidateK (2, 1) (6, 0) = (724377 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK5_13 : candidateK (2, 1) (6, 1) = (8573429 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK6_0 : candidateK (3, 0) (0, 0) = (1579901 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK6_1 : candidateK (3, 0) (0, 1) = (50455699 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK6_2 : candidateK (3, 0) (1, 0) = (-9302833 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK6_3 : candidateK (3, 0) (1, 1) = (-276555167 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK6_4 : candidateK (3, 0) (2, 0) = (-4131601 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK6_5 : candidateK (3, 0) (2, 1) = (-244175671 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK6_6 : candidateK (3, 0) (3, 0) = (190523 / 1250000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK6_7 : candidateK (3, 0) (3, 1) = (23765189 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK6_8 : candidateK (3, 0) (4, 0) = (-6969341 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK6_9 : candidateK (3, 0) (4, 1) = (-649318693 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK6_10 : candidateK (3, 0) (5, 0) = (-3684703 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK6_11 : candidateK (3, 0) (5, 1) = (116036571 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK6_12 : candidateK (3, 0) (6, 0) = (-34769 / 6250000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK6_13 : candidateK (3, 0) (6, 1) = (-19942123 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK7_0 : candidateK (3, 1) (0, 0) = (105827483 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK7_1 : candidateK (3, 1) (0, 1) = (29092897 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK7_2 : candidateK (3, 1) (1, 0) = (520279897 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK7_3 : candidateK (3, 1) (1, 1) = (-245077713 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK7_4 : candidateK (3, 1) (2, 0) = (-90658601 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK7_5 : candidateK (3, 1) (2, 1) = (-108765871 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK7_6 : candidateK (3, 1) (3, 0) = (23765189 / 2500000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK7_7 : candidateK (3, 1) (3, 1) = (390849007 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK7_8 : candidateK (3, 1) (4, 0) = (43543 / 78125000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK7_9 : candidateK (3, 1) (4, 1) = (-126609999 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK7_10 : candidateK (3, 1) (5, 0) = (-71958067 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK7_11 : candidateK (3, 1) (5, 1) = (2556079 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK7_12 : candidateK (3, 1) (6, 0) = (7677 / 25000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK7_13 : candidateK (3, 1) (6, 1) = (4483891 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK8_0 : candidateK (4, 0) (0, 0) = (1759563 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK8_1 : candidateK (4, 0) (0, 1) = (600417 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK8_2 : candidateK (4, 0) (1, 0) = (3205349 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK8_3 : candidateK (4, 0) (1, 1) = (394178137 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK8_4 : candidateK (4, 0) (2, 0) = (-7855421 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK8_5 : candidateK (4, 0) (2, 1) = (-84733657 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK8_6 : candidateK (4, 0) (3, 0) = (-6969341 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK8_7 : candidateK (4, 0) (3, 1) = (43543 / 78125000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK8_8 : candidateK (4, 0) (4, 0) = (10720579 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK8_9 : candidateK (4, 0) (4, 1) = (84307369 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK8_10 : candidateK (4, 0) (5, 0) = (-3279077 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK8_11 : candidateK (4, 0) (5, 1) = (-484647429 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK8_12 : candidateK (4, 0) (6, 0) = (-3741497 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK8_13 : candidateK (4, 0) (6, 1) = (145376833 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK9_0 : candidateK (4, 1) (0, 0) = (-40007831 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK9_1 : candidateK (4, 1) (0, 1) = (-25052413 / 2000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK9_2 : candidateK (4, 1) (1, 0) = (74194281 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK9_3 : candidateK (4, 1) (1, 1) = (104584473 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK9_4 : candidateK (4, 1) (2, 0) = (544818151 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK9_5 : candidateK (4, 1) (2, 1) = (17536891 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK9_6 : candidateK (4, 1) (3, 0) = (-649318693 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK9_7 : candidateK (4, 1) (3, 1) = (-126609999 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK9_8 : candidateK (4, 1) (4, 0) = (84307369 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK9_9 : candidateK (4, 1) (4, 1) = (271777233 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK9_10 : candidateK (4, 1) (5, 0) = (-20086091 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK9_11 : candidateK (4, 1) (5, 1) = (-137313009 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK9_12 : candidateK (4, 1) (6, 0) = (-140727 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK9_13 : candidateK (4, 1) (6, 1) = (14943071 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK10_0 : candidateK (5, 0) (0, 0) = (-7223 / 781250) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK10_1 : candidateK (5, 0) (0, 1) = (-228119 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK10_2 : candidateK (5, 0) (1, 0) = (779933 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK10_3 : candidateK (5, 0) (1, 1) = (7770109 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK10_4 : candidateK (5, 0) (2, 0) = (467793 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK10_5 : candidateK (5, 0) (2, 1) = (35478847 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK10_6 : candidateK (5, 0) (3, 0) = (-3684703 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK10_7 : candidateK (5, 0) (3, 1) = (-71958067 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK10_8 : candidateK (5, 0) (4, 0) = (-3279077 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK10_9 : candidateK (5, 0) (4, 1) = (-20086091 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK10_10 : candidateK (5, 0) (5, 0) = (869557 / 50000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK10_11 : candidateK (5, 0) (5, 1) = (44681771 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK10_12 : candidateK (5, 0) (6, 0) = (78669 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK10_13 : candidateK (5, 0) (6, 1) = (-7367613 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK11_0 : candidateK (5, 1) (0, 0) = (84624261 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK11_1 : candidateK (5, 1) (0, 1) = (18945469 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK11_2 : candidateK (5, 1) (1, 0) = (-245642327 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK11_3 : candidateK (5, 1) (1, 1) = (-85166561 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK11_4 : candidateK (5, 1) (2, 0) = (216903 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK11_5 : candidateK (5, 1) (2, 1) = (36570579 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK11_6 : candidateK (5, 1) (3, 0) = (116036571 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK11_7 : candidateK (5, 1) (3, 1) = (2556079 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK11_8 : candidateK (5, 1) (4, 0) = (-484647429 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK11_9 : candidateK (5, 1) (4, 1) = (-137313009 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK11_10 : candidateK (5, 1) (5, 0) = (44681771 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK11_11 : candidateK (5, 1) (5, 1) = (15135269 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK11_12 : candidateK (5, 1) (6, 0) = (-11863 / 12500000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK11_13 : candidateK (5, 1) (6, 1) = (-102922113 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupK12_0 : candidateK (6, 0) (0, 0) = (-57079 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupK12_1 : candidateK (6, 0) (0, 1) = (-159727 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupK12_2 : candidateK (6, 0) (1, 0) = (-371733 / 50000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupK12_3 : candidateK (6, 0) (1, 1) = (-891513 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupK12_4 : candidateK (6, 0) (2, 0) = (2046503 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupK12_5 : candidateK (6, 0) (2, 1) = (724377 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupK12_6 : candidateK (6, 0) (3, 0) = (-34769 / 6250000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupK12_7 : candidateK (6, 0) (3, 1) = (7677 / 25000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupK12_8 : candidateK (6, 0) (4, 0) = (-3741497 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupK12_9 : candidateK (6, 0) (4, 1) = (-140727 / 200000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupK12_10 : candidateK (6, 0) (5, 0) = (78669 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupK12_11 : candidateK (6, 0) (5, 1) = (-11863 / 12500000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupK12_12 : candidateK (6, 0) (6, 0) = (921947 / 100000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupK12_13 : candidateK (6, 0) (6, 1) = (-25679 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupK13_0 : candidateK (6, 1) (0, 0) = (9868089 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupK13_1 : candidateK (6, 1) (0, 1) = (-114097633 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupK13_2 : candidateK (6, 1) (1, 0) = (10257887 / 5000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupK13_3 : candidateK (6, 1) (1, 1) = (1100947 / 400000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupK13_4 : candidateK (6, 1) (2, 0) = (-24410129 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupK13_5 : candidateK (6, 1) (2, 1) = (8573429 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupK13_6 : candidateK (6, 1) (3, 0) = (-19942123 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupK13_7 : candidateK (6, 1) (3, 1) = (4483891 / 4000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupK13_8 : candidateK (6, 1) (4, 0) = (145376833 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupK13_9 : candidateK (6, 1) (4, 1) = (14943071 / 10000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupK13_10 : candidateK (6, 1) (5, 0) = (-7367613 / 1250000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupK13_11 : candidateK (6, 1) (5, 1) = (-102922113 / 20000000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupK13_12 : candidateK (6, 1) (6, 0) = (-25679 / 40000000) := rfl
+
+/-- Exact entry of the rational lower-certificate matrix at the memory-six upper endpoint at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupK13_13 : candidateK (6, 1) (6, 1) = (80980211 / 20000000000) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL0_0 : candidateL (0, 0) (0, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL0_1 : candidateL (0, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL0_2 : candidateL (0, 0) (1, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL0_3 : candidateL (0, 0) (1, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL0_4 : candidateL (0, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL0_5 : candidateL (0, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL0_6 : candidateL (0, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL0_7 : candidateL (0, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL0_8 : candidateL (0, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL0_9 : candidateL (0, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL0_10 : candidateL (0, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL0_11 : candidateL (0, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL0_12 : candidateL (0, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL0_13 : candidateL (0, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL1_0 : candidateL (0, 1) (0, 0) = (-2714573 / 5780005) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL1_1 : candidateL (0, 1) (0, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL1_2 : candidateL (0, 1) (1, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL1_3 : candidateL (0, 1) (1, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL1_4 : candidateL (0, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL1_5 : candidateL (0, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL1_6 : candidateL (0, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL1_7 : candidateL (0, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL1_8 : candidateL (0, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL1_9 : candidateL (0, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL1_10 : candidateL (0, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL1_11 : candidateL (0, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL1_12 : candidateL (0, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL1_13 : candidateL (0, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL2_0 : candidateL (1, 0) (0, 0) = (-7092441 / 11560010) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL2_1 : candidateL (1, 0) (0, 1) = (-443857694148832 / 1659802173122915) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL2_2 : candidateL (1, 0) (1, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL2_3 : candidateL (1, 0) (1, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL2_4 : candidateL (1, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL2_5 : candidateL (1, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL2_6 : candidateL (1, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL2_7 : candidateL (1, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL2_8 : candidateL (1, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL2_9 : candidateL (1, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL2_10 : candidateL (1, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL2_11 : candidateL (1, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL2_12 : candidateL (1, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL2_13 : candidateL (1, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL3_0 : candidateL (1, 1) (0, 0) = (-136732151 / 1156001000) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL3_1 : candidateL (1, 1) (0, 1) = (-4935282271399629 / 16598021731229150) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL3_2 : candidateL (1, 1) (1, 0) = (-808758072271073889421951 / 39118014008731972077721020) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL3_3 : candidateL (1, 1) (1, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL3_4 : candidateL (1, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL3_5 : candidateL (1, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL3_6 : candidateL (1, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL3_7 : candidateL (1, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL3_8 : candidateL (1, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL3_9 : candidateL (1, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL3_10 : candidateL (1, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL3_11 : candidateL (1, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL3_12 : candidateL (1, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL3_13 : candidateL (1, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL4_0 : candidateL (2, 0) (0, 0) = (-9590926 / 17340015) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL4_1 : candidateL (2, 0) (0, 1) = (-55176756861752 / 331960434624583) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL4_2 : candidateL (2, 0) (1, 0) = (-1689544838694870771475220 / 1955900700436598603886051) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL4_3 : candidateL (2, 0) (1, 1) = (-169786524931261086492978695909611300 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL4_4 : candidateL (2, 0) (2, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL4_5 : candidateL (2, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL4_6 : candidateL (2, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL4_7 : candidateL (2, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL4_8 : candidateL (2, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL4_9 : candidateL (2, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL4_10 : candidateL (2, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL4_11 : candidateL (2, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL4_12 : candidateL (2, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL4_13 : candidateL (2, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL5_0 : candidateL (2, 1) (0, 0) = (1854676231 / 3468003000) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL5_1 : candidateL (2, 1) (0, 1) = (-8149833355521667 / 16598021731229150) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL5_2 : candidateL (2, 1) (1, 0) = (-5561800248451735914231523 / 39118014008731972077721020) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL5_3 : candidateL (2, 1) (1, 1) = (-76654091392072354284051773317430221 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL5_4 : candidateL (2, 1) (2, 0) = (20430217068248627402133255523479386126366201 / 122573364563155500634768856386908170534062400) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL5_5 : candidateL (2, 1) (2, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL5_6 : candidateL (2, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL5_7 : candidateL (2, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL5_8 : candidateL (2, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL5_9 : candidateL (2, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL5_10 : candidateL (2, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL5_11 : candidateL (2, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL5_12 : candidateL (2, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL5_13 : candidateL (2, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL6_0 : candidateL (3, 0) (0, 0) = (1579901 / 6936006) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL6_1 : candidateL (3, 0) (0, 1) = (681052537861242 / 1659802173122915) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL6_2 : candidateL (3, 0) (1, 0) = (-880369509049143782263781 / 1955900700436598603886051) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL6_3 : candidateL (3, 0) (1, 1) = (-64179000678395882008254665735079700 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL6_4 : candidateL (3, 0) (2, 0) = (-2020005208090644056070366784683460517480767 / 2145033879855221261108454986770892984346092) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL6_5 : candidateL (3, 0) (2, 1) = (-777195373247772934099528684922874284268574267146000 / 1731477204071972477731078473271745316478085438324869) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL6_6 : candidateL (3, 0) (3, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL6_7 : candidateL (3, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL6_8 : candidateL (3, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL6_9 : candidateL (3, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL6_10 : candidateL (3, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL6_11 : candidateL (3, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL6_12 : candidateL (3, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL6_13 : candidateL (3, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL7_0 : candidateL (3, 1) (0, 0) = (105827483 / 3468003000) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL7_1 : candidateL (3, 1) (0, 1) = (623590608258729 / 16598021731229150) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL7_2 : candidateL (3, 1) (1, 0) = (10192170441730245643859351 / 39118014008731972077721020) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL7_3 : candidateL (3, 1) (1, 1) = (-183644777077876008378692171643026831 / 445176948328268819871770573300635846) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL7_4 : candidateL (3, 1) (2, 0) = (-679730942959568454565661681323361082997327 / 3338574132070383285771914376297109703262400) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL7_5 : candidateL (3, 1) (2, 1) = (-5656273546400598070782767148685404076783293240719169 / 22509203652935642210504020152532689114215110698223297) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL7_6 : candidateL (3, 1) (3, 0) = (932381207066643372391137556422935054229953352458212814288477 / 8401187108772843295363579757663641839379878352052398652660400) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL7_7 : candidateL (3, 1) (3, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL7_8 : candidateL (3, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL7_9 : candidateL (3, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL7_10 : candidateL (3, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL7_11 : candidateL (3, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL7_12 : candidateL (3, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL7_13 : candidateL (3, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL8_0 : candidateL (4, 0) (0, 0) = (586521 / 11560010) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL8_1 : candidateL (4, 0) (0, 1) = (16493750947368 / 331960434624583) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL8_2 : candidateL (4, 0) (1, 0) = (653281079980730250874105 / 1955900700436598603886051) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL8_3 : candidateL (4, 0) (1, 1) = (231622462065218533353940237048538450 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL8_4 : candidateL (4, 0) (2, 0) = (-2729443388470831380243822725530914764883837 / 8580135519420885044433819947083571937384368) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL8_5 : candidateL (4, 0) (2, 1) = (-12813220228790195430867824181381037711336455314549100 / 22509203652935642210504020152532689114215110698223297) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL8_6 : candidateL (4, 0) (3, 0) = (-29755533314355250162745148152347375964049871918894824780587 / 28003957029242810984545265858878806131266261173507995508868) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL8_7 : candidateL (4, 0) (3, 1) = (-4043648787008789549374708625514666926564615164826897655005168037104700 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL8_8 : candidateL (4, 0) (4, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL8_9 : candidateL (4, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL8_10 : candidateL (4, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL8_11 : candidateL (4, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL8_12 : candidateL (4, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL8_13 : candidateL (4, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL9_0 : candidateL (4, 1) (0, 0) = (-40007831 / 867000750) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL9_1 : candidateL (4, 1) (0, 1) = (-941223717652651 / 8299010865614575) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL9_2 : candidateL (4, 1) (1, 0) = (-153069477340763762944022 / 9779503502182993019430255) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL9_3 : candidateL (4, 1) (1, 1) = (-5841175134094607202821246482979441 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL9_4 : candidateL (4, 1) (2, 0) = (48238428411689182702039214436764527586369641 / 171602710388417700888676398941671438747687360) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL9_5 : candidateL (4, 1) (2, 1) = (-6889470109520846488360067286558243820670723439967645 / 22509203652935642210504020152532689114215110698223297) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL9_6 : candidateL (4, 1) (3, 0) = (-1117309214302916979770368345600163344231321259669894015546591 / 4200593554386421647681789878831820919689939176026199326330200) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL9_7 : candidateL (4, 1) (3, 1) = (-2722850266972018393151143615860476169344579790151347139781358802761346 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL9_8 : candidateL (4, 1) (4, 0) = (73040988665551384155990661532546295041768671441608400286835627053395219464637 / 302808557456631755484043447292324773428001820728604773838263334652746280777880) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL9_9 : candidateL (4, 1) (4, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL9_10 : candidateL (4, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL9_11 : candidateL (4, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL9_12 : candidateL (4, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL9_13 : candidateL (4, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL10_0 : candidateL (5, 0) (0, 0) = (-924544 / 17340015) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL10_1 : candidateL (5, 0) (0, 1) = (-12676026640038 / 331960434624583) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL10_2 : candidateL (5, 0) (1, 0) = (205147969948769679774070 / 1955900700436598603886051) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL10_3 : candidateL (5, 0) (1, 1) = (36651952138712591207466302026848050 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL10_4 : candidateL (5, 0) (2, 0) = (1627782945220210973148690125439985071292307 / 8580135519420885044433819947083571937384368) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL10_5 : candidateL (5, 0) (2, 1) = (727186197317019392421111447069840940834646209046100 / 1324070803113861306500236479560746418483241805777841) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL10_6 : candidateL (5, 0) (3, 0) = (3828417991707137239650903403509375052811920181501978216095 / 21002967771932108238408949394159104598449695880130996631651) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL10_7 : candidateL (5, 0) (3, 1) = (-3792982985225324531286822058147572319215841338560028274375142433188600 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL10_8 : candidateL (5, 0) (4, 0) = (-17639168504517579730379404171168301442288855874952562107762158708420731135105 / 30280855745663175548404344729232477342800182072860477383826333465274628077788) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL10_9 : candidateL (5, 0) (4, 1) = (72775014534878788421611019920762877089701256120813717843640088269630381945919647862 / 849501325497037188605003593015870125393966085161896683158280694730817168934476506053) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL10_10 : candidateL (5, 0) (5, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL10_11 : candidateL (5, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL10_12 : candidateL (5, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL10_13 : candidateL (5, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL11_0 : candidateL (5, 1) (0, 0) = (28208087 / 1156001000) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL11_1 : candidateL (5, 1) (0, 1) = (448728545150243 / 16598021731229150) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL11_2 : candidateL (5, 1) (1, 0) = (-2870824627919320798972283 / 39118014008731972077721020) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL11_3 : candidateL (5, 1) (1, 1) = (-54422085211868015822017487168122627 / 445176948328268819871770573300635846) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL11_4 : candidateL (5, 1) (2, 0) = (-22024330880474569174496358177313399829970243 / 214503387985522126110845498677089298434609200) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL11_5 : candidateL (5, 1) (2, 1) = (939763993495178747049654032320162609913383311717388 / 22509203652935642210504020152532689114215110698223297) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL11_6 : candidateL (5, 1) (3, 0) = (3810117570271965645825389115980267915288721970780960117885501 / 8401187108772843295363579757663641839379878352052398652660400) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL11_7 : candidateL (5, 1) (3, 1) = (-4161133744171791098303557016045131360337212345054543130974365928328597 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL11_8 : candidateL (5, 1) (4, 0) = (-31798512323532347555192514318857176605638609359445229899288660526248906091747 / 121123422982652702193617378916929909371200728291441909535305333861098512311152) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL11_9 : candidateL (5, 1) (4, 1) = (324618026719924858050243687535237787547603182603042541883746516458688455774700943505 / 1699002650994074377210007186031740250787932170323793366316561389461634337868953012106) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL11_10 : candidateL (5, 1) (5, 0) = (4541421762624892873911176990861236522832853723115725788628603179204895653092849757953308381 / 10473171174012103848034248789233745497919527249869502274348957291835059569698200344611885681) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL11_11 : candidateL (5, 1) (5, 1) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL11_12 : candidateL (5, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL11_13 : candidateL (5, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookupL12_0 : candidateL (6, 0) (0, 0) = (-5189 / 3152730) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookupL12_1 : candidateL (6, 0) (0, 1) = (-2156335941804 / 331960434624583) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookupL12_2 : candidateL (6, 0) (1, 0) = (-43482225414943575372355 / 651966900145532867962017) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookupL12_3 : candidateL (6, 0) (1, 1) = (-48224005936424713247298644423493600 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookupL12_4 : candidateL (6, 0) (2, 0) = (641179689454578169589014069906460273802035 / 4290067759710442522216909973541785968692184) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookupL12_5 : candidateL (6, 0) (2, 1) = (6183706458318422499103192515294406482611665263737000 / 22509203652935642210504020152532689114215110698223297) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookupL12_6 : candidateL (6, 0) (3, 0) = (20163477014969373938663575976225992302034302915841499083 / 7000989257310702746136316464719701532816565293376998877217) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookupL12_7 : candidateL (6, 0) (3, 1) = (6426347730962283944332900808831078956421798146445094879389581808128800 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookupL12_8 : candidateL (6, 0) (4, 0) = (-1904284025321519410531100733822622226856203937681733984650224510157701202913 / 7570213936415793887101086182308119335700045518215119345956583366318657019447) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookupL12_9 : candidateL (6, 0) (4, 1) = (-490520469157386200832590693687247425596240829877823360200539126151131094200068249560 / 849501325497037188605003593015870125393966085161896683158280694730817168934476506053) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookupL12_10 : candidateL (6, 0) (5, 0) = (-8427758534838208816658440708119457937965794961271902561760873895185453794630542196874218480 / 10473171174012103848034248789233745497919527249869502274348957291835059569698200344611885681) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookupL12_11 : candidateL (6, 0) (5, 1) = (-16492599597568194856660654837322227964668506610814064463342584534287632147579613689563410909893566 / 21292580630064116608989661419119008421431283524981957757942162091699086198440180634363723666542619) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookupL12_12 : candidateL (6, 0) (6, 0) = 1 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookupL12_13 : candidateL (6, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookupL13_0 : candidateL (6, 1) (0, 0) = (42719 / 7506500) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookupL13_1 : candidateL (6, 1) (0, 1) = (-605909593306171 / 16598021731229150) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookupL13_2 : candidateL (6, 1) (1, 0) = (69455796990208197024221 / 6519669001455328679620170) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookupL13_3 : candidateL (6, 1) (1, 1) = (13070772575486827506508787241507327 / 222588474164134409935885286650317923) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookupL13_4 : candidateL (6, 1) (2, 0) = (-57748491373782610505568884104392468031765647 / 858013551942088504443381994708357193738436800) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookupL13_5 : candidateL (6, 1) (2, 1) = (-247635411818914540409738517435816178937871025049349 / 1731477204071972477731078473271745316478085438324869) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookupL13_6 : candidateL (6, 1) (3, 0) = (-102577991082096348494627963870810578090418032584981028813727 / 525074194298302705960223734853977614961242397003274915791275) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookupL13_7 : candidateL (6, 1) (3, 1) = (2300322857196890701316237004223250320130042590522824197066880500501404 / 7941291183549049204631488701677055392987671131955609972015432886063531) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookupL13_8 : candidateL (6, 1) (4, 0) = (66024126906076780796532200372122050405611583171541730494960574057479672500451 / 302808557456631755484043447292324773428001820728604773838263334652746280777880) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookupL13_9 : candidateL (6, 1) (4, 1) = (-380851545547299431521713269681403104164897326729509520768384223974782399237839062565 / 849501325497037188605003593015870125393966085161896683158280694730817168934476506053) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookupL13_10 : candidateL (6, 1) (5, 0) = (-5430588225559941135428787160312521730319477349606535378233575080515098145301123449702889713 / 10473171174012103848034248789233745497919527249869502274348957291835059569698200344611885681) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookupL13_11 : candidateL (6, 1) (5, 1) = (-10675722046998615641937876371171923867955822412447361556775219606181851712648171617627218871408128 / 106462903150320583044948307095595042107156417624909788789710810458495430992200903171818618332713095) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookupL13_12 : candidateL (6, 1) (6, 0) = (66412390467485753272095366785296432001403543553934225446234709111570780468339258744465299220730030376 / 11851835216021610149446359777023985613800199255343812674658207496682863118980632113401756423334992387835) := rfl
+
+/-- Exact entry of the rational candidate unit lower triangular LDL factor at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookupL13_13 : candidateL (6, 1) (6, 1) = 1 := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(0, 0)`. -/
+@[simp] theorem lookupD0 : candidateD (0, 0) = (3468003 / 20000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(0, 1)`. -/
+@[simp] theorem lookupD1 : candidateD (0, 1) = (331960434624583 / 2312002000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(1, 0)`. -/
+@[simp] theorem lookupD2 : candidateD (1, 0) = (1955900700436598603886051 / 16598021731229150000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(1, 1)`. -/
+@[simp] theorem lookupD3 : candidateD (1, 1) = (222588474164134409935885286650317923 / 9779503502182993019430255000000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(2, 0)`. -/
+@[simp] theorem lookupD4 : candidateD (2, 0) = (536258469963805315277113746692723246086523 / 8347067781155040372595698249386922112500000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(2, 1)`. -/
+@[simp] theorem lookupD5 : candidateD (2, 1) = (22509203652935642210504020152532689114215110698223297 / 2451467291263110012695377127738163410681248000000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(3, 0)`. -/
+@[simp] theorem lookupD6 : candidateD (3, 0) = (21002967771932108238408949394159104598449695880130996631651 / 606017021425190367205877465645110860767329903413704150000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(3, 1)`. -/
+@[simp] theorem lookupD7 : candidateD (3, 1) = (7941291183549049204631488701677055392987671131955609972015432886063531 / 2184308648280939256794530736992546878238768371533623649691704000000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(4, 0)`. -/
+@[simp] theorem lookupD8 : candidateD (4, 0) = (7570213936415793887101086182308119335700045518215119345956583366318657019447 / 397064559177452460231574435083852769649383556597780498600771644303176550000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(4, 1)`. -/
+@[simp] theorem lookupD9 : candidateD (4, 1) = (849501325497037188605003593015870125393966085161896683158280694730817168934476506053 / 605617114913263510968086894584649546856003641457209547676526669305492561555760000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(5, 0)`. -/
+@[simp] theorem lookupD10 : candidateD (5, 0) = (10473171174012103848034248789233745497919527249869502274348957291835059569698200344611885681 / 8495013254970371886050035930158701253939660851618966831582806947308171689344765060530000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(5, 1)`. -/
+@[simp] theorem lookupD11 : candidateD (5, 1) = (21292580630064116608989661419119008421431283524981957757942162091699086198440180634363723666542619 / 41892684696048415392136995156934981991678108999478009097395829167340238278792801378447542724000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(6, 0)`. -/
+@[simp] theorem lookupD12 : candidateD (6, 0) = (7111101129612966089667815866214391368280119553206287604794924498009717871388379268041053854000995432701 / 21292580630064116608989661419119008421431283524981957757942162091699086198440180634363723666542619000000000) := rfl
+
+/-- Exact rational candidate LDL diagonal pivot at coordinate `(6, 1)`. -/
+@[simp] theorem lookupD13 : candidateD (6, 1) = (81337606175344745216026997098305939331940433151333543329469860156349162623796351944285033031084006912273277 / 632097878187819207970472521441279232736010626951670009315104399823086033012300379381427009244532927351200000000) := rfl
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Lower

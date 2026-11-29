@@ -16,9 +16,18 @@ noncomputable section
 def difference (α : ℝ) (x : TimeSequence) : TimeSequence :=
   x - (α : ℂ) • delay 1 x
 
+/-- At each time, the discounted difference subtracts the preceding value scaled by `α`. -/
+theorem difference_apply (α : ℝ) (x : TimeSequence) (k : ℤ) :
+    difference α x k = x k - (α : ℂ) * delay 1 x k := rfl
+
 /-- The multiplier-normal operator `I + (γ−1)αS`. -/
 def multiplierNormal (α γ : ℝ) (x : TimeSequence) : TimeSequence :=
   x + (((γ - 1) * α : ℝ) : ℂ) • delay 1 x
+
+/-- At each time, the multiplier adds the preceding value scaled by `(γ - 1) * α`. -/
+theorem multiplierNormal_apply (α γ : ℝ) (x : TimeSequence) (k : ℤ) :
+    multiplierNormal α γ x k = x k + (((γ - 1) * α : ℝ) : ℂ) *
+      delay 1 x k := rfl
 
 /-- Synthesis of the discounted bilateral difference is represented almost everywhere by
 multiplication by the delay symbol at the oriented circle coordinate. -/
@@ -71,10 +80,28 @@ theorem transform_multiplierNormal_ae (α γ : ℝ) (x : TimeSequence) :
 def pointSignal (α : ℝ) (s : Fin 2 → TimeSequence) (b : Fin 2) : TimeSequence :=
   if b = 0 then s 0 + difference α (s 1) else s 0
 
+/-- The first point row adds the first state value and the discounted difference of the second. -/
+theorem pointSignal_first_apply (α : ℝ) (s : Fin 2 → TimeSequence) (k : ℤ) :
+    pointSignal α s 0 k = s 0 k + difference α (s 1) k := rfl
+
+/-- The second point row evaluates the first state component at the given time. -/
+theorem pointSignal_second_apply (α : ℝ) (s : Fin 2 → TimeSequence) (k : ℤ) :
+    pointSignal α s 1 k = s 0 k := rfl
+
 /-- The corresponding two actual graph normals. -/
 def normalSignal (α γ : ℝ) (s : Fin 2 → TimeSequence) (b : Fin 2) : TimeSequence :=
   if b = 0 then -difference α (s 0) - multiplierNormal α γ (s 1)
   else multiplierNormal α γ (s 1)
+
+/-- The first normal row subtracts the multiplier on the second state from the negative
+discounted difference of the first state at the given time. -/
+theorem normalSignal_first_apply (α γ : ℝ) (s : Fin 2 → TimeSequence) (k : ℤ) :
+    normalSignal α γ s 0 k = -difference α (s 0) k -
+      multiplierNormal α γ (s 1) k := rfl
+
+/-- The second normal row evaluates the multiplier on the second state component. -/
+theorem normalSignal_second_apply (α γ : ℝ) (s : Fin 2 → TimeSequence) (k : ℤ) :
+    normalSignal α γ s 1 k = multiplierNormal α γ (s 1) k := rfl
 
 /-- The two-component frequency state evaluates the Fourier synthesis of each time sequence
 at the given circle point. -/

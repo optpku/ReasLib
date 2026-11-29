@@ -2,11 +2,14 @@ module
 
 public import Mathlib.Probability.Distributions.Exponential
 public import Mathlib.Probability.HasLaw
+public import ReasLib.Probability.SampleExtrema
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic.FieldSimp
+
+public import Mathlib.Probability.Moments.Variance
 
 public section
 
@@ -908,5 +911,152 @@ theorem IndepFun.measureReal_lt_of_hasLaw_expMeasure
       filter_upwards with x
       rw [expMeasure_real_Ioi hρ]
     _ = θ / (θ + ρ) := integral_expMeasure_survival hθ hρ
+
+/-- The second moment of `expMeasure θ` is `2 / θ ^ 2`. -/
+lemma integral_sq_expMeasure {θ : ℝ} (hθ : 0 < θ) :
+    (∫ x, x ^ 2 ∂expMeasure θ) = 2 / θ ^ 2 := by
+  have hGammaThree : Real.Gamma (3 : ℝ) = 2 := by
+    rw [show (3 : ℝ) = 2 + 1 by norm_num, Real.Gamma_add_one (by norm_num : (2 : ℝ) ≠ 0),
+      show (2 : ℝ) = 1 + 1 by norm_num, Real.Gamma_add_one (by norm_num : (1 : ℝ) ≠ 0),
+      Real.Gamma_one]
+    norm_num
+  -- The second moment is the same gamma integral with exponent parameter `3`.
+  rw [integral_expMeasure_eq_integral_density hθ]
+  have h_indicator :
+      (fun x ↦ exponentialPDFReal θ x * x ^ 2) =
+        Set.indicator (Set.Ici 0) (fun x ↦ (θ * Real.exp (-(θ * x))) * x ^ 2) := by
+    funext x
+    by_cases hx : 0 ≤ x
+    · simp [exponentialPDFReal, gammaPDFReal, hx]
+    · simp [exponentialPDFReal, gammaPDFReal, hx]
+  rw [h_indicator, integral_indicator measurableSet_Ici, integral_Ici_eq_integral_Ioi,
+    show (fun x ↦ (θ * Real.exp (-(θ * x))) * x ^ 2) =
+      fun x ↦ θ * (x ^ ((3 : ℝ) - 1) * Real.exp (-(θ * x))) by
+        funext x
+        rw [show ((3 : ℝ) - 1) = 2 by norm_num]
+        rw [Real.rpow_two]
+        ring,
+    integral_const_mul, Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 3) (r := θ)
+      (by norm_num) hθ]
+  rw [hGammaThree, Real.rpow_ofNat (1 / θ) 3, one_div, inv_pow]
+  field_simp [hθ.ne'] <;> ring
+
+/-- For positive rate `θ`, the identity function is square-integrable under `expMeasure θ`. -/
+lemma memLp_two_id_expMeasure {θ : ℝ} (hθ : 0 < θ) :
+    MemLp id 2 (expMeasure θ) := by
+  -- A nonzero second moment is enough to upgrade `x ↦ x^2` to an integrable function.
+  refine (memLp_two_iff_integrable_sq (by fun_prop)).2 <| Integrable.of_integral_ne_zero ?_
+  simpa [Pi.pow_apply] using show (∫ x, x ^ 2 ∂expMeasure θ) ≠ 0 by
+    rw [integral_sq_expMeasure hθ]
+    positivity
+
+/-- The exponential distribution with rate `θ > 0` has mean `1 / θ`
+and variance `1 / θ²`. -/
+theorem expMeasure_mean_variance (θ : ℝ) (hθ : 0 < θ) :
+    (∫ x, x ∂expMeasure θ) = 1 / θ ∧
+      Var[id; expMeasure θ] = 1 / θ ^ 2 := by
+  refine ⟨integral_id_expMeasure hθ, ?_⟩
+  -- Rewrite the variance through the first two moments and substitute the computed values.
+  have hVariance :
+      Var[id; expMeasure θ] =
+        (∫ x, x ^ 2 ∂expMeasure θ) - (∫ x, x ∂expMeasure θ) ^ 2 := by
+    simpa [Pi.pow_apply] using
+      (@variance_eq_sub ℝ _ (expMeasure θ) (isProbabilityMeasure_expMeasure hθ) id (memLp_two_id_expMeasure hθ))
+  rw [hVariance, integral_sq_expMeasure hθ, integral_id_expMeasure hθ]
+  field_simp [hθ.ne'] <;> ring
+
+/-- Every singleton has zero mass under the exponential measure, which is given by a
+Lebesgue density for every real rate. -/
+instance instNullSingletonClassExpMeasure (a : ℝ) : NullSingletonClass (expMeasure a) := by
+  unfold expMeasure gammaMeasure
+  infer_instance
+
+/-- Every singleton has zero mass under the exponential measure at any real rate. -/
+theorem expMeasure_singleton_eq_zero (a t : ℝ) : expMeasure a ({t} : Set ℝ) = 0 :=
+  measure_singleton t
+
+/-- Under a product of a past measure and two exponential heads, the
+boundary where the current black head matches a measurable past-dependent threshold has measure
+zero. -/
+lemma expProd_gapBoundary_eq_zero
+    {P : Type*} [MeasurableSpace P] {ν : Measure P} [SFinite ν]
+    {a b : ℝ} [SFinite (expMeasure a)] [SFinite (expMeasure b)] {g : P → ℝ}
+    (hg : Measurable g) :
+    (ν.prod ((expMeasure a).prod (expMeasure b)))
+      {q : P × (ℝ × ℝ) | q.2.1 = g q.1} = 0 := by
+  have hgraph :
+      MeasurableSet {q : P × (ℝ × ℝ) | q.2.1 = g q.1} := by
+    exact measurableSet_eq_fun measurable_snd.fst (hg.comp measurable_fst)
+  -- Proof comment: Fubini reduces the boundary to singleton fibers in the black-head coordinate,
+  -- and those singleton fibers have zero exponential mass.
+  rw [Measure.prod_apply hgraph]
+  refine lintegral_eq_zero_of_ae_eq_zero ?_
+  refine Filter.Eventually.of_forall fun p ↦ ?_
+  have hsection :
+      {q : ℝ × ℝ | (p, q) ∈ {q : P × (ℝ × ℝ) | q.2.1 = g q.1}} =
+        ({g p} : Set ℝ) ×ˢ (Set.univ : Set ℝ) := by
+    ext q
+    simp
+  change ((expMeasure a).prod (expMeasure b))
+      {q : ℝ × ℝ | (p, q) ∈ {q : P × (ℝ × ℝ) | q.2.1 = g q.1}} = 0
+  rw [hsection, Measure.prod_prod]
+  simp [expMeasure_singleton_eq_zero]
+
+
+section
+
+open scoped BigOperators
+
+universe v
+
+variable {Ω : Type u} {ι : Type v} [Fintype ι] [Nonempty ι] [MeasurableSpace Ω]
+variable (P : Measure Ω) (X : ι → Ω → ℝ) (θ : ι → ℝ)
+
+/-- The cumulative distribution function of the maximum of a finite nonempty independent
+family of exponential random variables with positive rates `θ i` is the product of the
+marginal exponential cumulative distribution functions. -/
+theorem cdf_map_sampleMaximum_eq_prod_exp
+    (h_indep : iIndepFun X P) (h_exp : ∀ i, HasLaw (X i) (expMeasure (θ i)) P)
+    (_hθ : ∀ i, 0 < θ i) (x : ℝ) :
+    cdf (P.map (sampleMaximum X)) x = ∏ i, cdf (expMeasure (θ i)) x :=
+  cdf_map_sampleMaximum_eq_prod h_indep h_exp x
+
+/-- The cumulative distribution function of the minimum of a finite nonempty independent
+family of exponential random variables with positive rates `θ i` agrees with the exponential
+CDF of rate `∑ i, θ i`. -/
+theorem cdf_map_sampleMinimum_eq_exp
+    (h_indep : iIndepFun X P) (h_exp : ∀ i, HasLaw (X i) (expMeasure (θ i)) P)
+    (hθ : ∀ i, 0 < θ i) (x : ℝ) :
+    cdf (P.map (sampleMinimum X)) x = cdf (expMeasure (∑ i, θ i)) x := by
+  have hMeas := aemeasurable_sampleMinimum fun i ↦ (h_exp i).aemeasurable
+  have hMap := @Measure.isProbabilityMeasure_map _ _ _ _ _ h_indep.isProbabilityMeasure _ hMeas
+  have hSumθ : 0 < ∑ i, θ i := Finset.sum_pos (fun i _ ↦ hθ i) Finset.univ_nonempty
+  -- The minimum is at most `x` precisely when the strict upper-tail event fails.
+  have hLower : (P.map (sampleMinimum X)).real (Iic x) =
+      1 - (P.map (sampleMinimum X)).real (Ioi x) := by
+    simpa using
+      (@probReal_compl_eq_one_sub ℝ _ (P.map (sampleMinimum X)) (Ioi x) hMap measurableSet_Ioi)
+  rw [@cdf_eq_real _ hMap x, hLower, measureReal_map_sampleMinimum_Ioi_eq_prod h_indep h_exp,
+    cdf_expMeasure_eq hSumθ x]
+  simp_rw [fun i ↦ expMeasure_real_Ioi (x := x) (hθ i)]
+  by_cases hx : 0 ≤ x
+  · simp only [if_pos hx]
+    rw [← Real.exp_sum, Finset.sum_neg_distrib, ← Finset.sum_mul]
+  · simp [hx]
+
+/-- The minimum of a finite nonempty independent family of exponential random variables with
+positive rates `θ i` has the exponential law of rate `∑ i, θ i`. -/
+theorem hasLaw_sampleMinimum_expMeasure_sum
+    (h_indep : iIndepFun X P) (h_exp : ∀ i, HasLaw (X i) (expMeasure (θ i)) P)
+    (hθ : ∀ i, 0 < θ i) :
+    HasLaw (sampleMinimum X) (expMeasure (∑ i, θ i)) P := by
+  have hMeas := aemeasurable_sampleMinimum fun i ↦ (h_exp i).aemeasurable
+  have hMap := @Measure.isProbabilityMeasure_map _ _ _ _ _ h_indep.isProbabilityMeasure _ hMeas
+  have hSumθ : 0 < ∑ i, θ i := Finset.sum_pos (fun i _ ↦ hθ i) Finset.univ_nonempty
+  have hExp := isProbabilityMeasure_expMeasure hSumθ
+  exact ⟨hMeas, @Measure.eq_of_cdf _ _ hMap hExp
+    (StieltjesFunction.ext (cdf_map_sampleMinimum_eq_exp P X θ h_indep h_exp hθ))⟩
+
+end
 
 end ProbabilityTheory

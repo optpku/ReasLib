@@ -440,4 +440,163 @@ lemma projectionCycleSupportFamilies_hasOrthogonalCyclicSymmetry
   exact ⟨⟨U, fun i ↦ ⟨vertex_advance i, firstNormal_advance i⟩⟩,
     ⟨U, fun i ↦ ⟨(advance i).1, secondNormal_advance i⟩⟩⟩
 
+/-- Strict support at phase zero tests the origin and every vertex at a
+nonzero cyclic displacement against the phase-zero normal. -/
+def ZeroPhaseStrictSupports {N : ℕ} {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p n : ZMod N → E) : Prop :=
+  0 < inner ℝ (n 0) (p 0) ∧
+    ∀ j, j ≠ 0 → 0 < inner ℝ (n 0) (p 0 - p j)
+
+namespace ProjectionCycle
+
+/-- An orthogonal phase shift preserves a support product at any fixed
+cyclic displacement, including displacements crossing phase zero. -/
+theorem inner_displacement_eq_zeroPhase {N : ℕ} [NeZero N] {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p n : ZMod N → E)
+    (symmetry : HasOrthogonalCyclicSymmetry p n)
+    (i j : ZMod N) :
+    inner ℝ (n i) (p i - p (i + j)) =
+      inner ℝ (n 0) (p 0 - p j) := by
+  obtain ⟨U, advance⟩ := symmetry
+  let f : ZMod N → ℝ := fun k ↦ inner ℝ (n k) (p k - p (k + j))
+  have hstep (k : ZMod N) : f (k + 1) = f k := by
+    dsimp only [f]
+    rw [← (advance k).2, ← (advance k).1,
+      add_right_comm k 1 j,
+      ← (advance (k + j)).1, ← LinearIsometryEquiv.map_sub, LinearIsometryEquiv.inner_map_map]
+  simpa only [f, zero_add] using
+    cyclic_statistic_constant f hstep i 0
+
+/-- Under orthogonal cyclic symmetry, `N` strict phase-zero comparisons
+are equivalent to all `N²` strict nonself support comparisons. -/
+theorem strictNonselfSupports_iff_atZero {N : ℕ} [NeZero N] {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p n : ZMod N → E)
+    (symmetry : HasOrthogonalCyclicSymmetry p n) :
+    StrictNonselfSupports p n ↔ ZeroPhaseStrictSupports p n := by
+  constructor
+  · intro supports
+    exact supports 0
+  · intro supports i
+    obtain ⟨U, advance⟩ := symmetry
+    refine ⟨?_, fun j hji ↦ ?_⟩
+    · rw [cyclicInner_eq_zeroPhase p n U advance i]
+      exact supports.1
+    · have hdiff : j - i ≠ 0 := sub_ne_zero.mpr hji
+      have h := inner_displacement_eq_zeroPhase p n ⟨U, advance⟩ i (j - i)
+      rw [show i + (j - i) = j by rw [add_comm i, sub_add_cancel]] at h
+      rw [h]
+      exact supports.2 (j - i) hdiff
+
+/-- Both derived vertex-normal pairs inherit the common orthogonal phase
+shift, so the two phase-zero support lists certify a strict projection cycle. -/
+theorem isStrictProjectionCycle_of_supportsAtZero {N : ℕ} [NeZero N] {E : Type u}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (γ : ℝ) (η ν : ZMod N → E)
+    (symmetry : HasOrthogonalCyclicSymmetry η ν)
+    (hfirst : ZeroPhaseStrictSupports (xVertex γ η ν)
+      (firstNormal γ η ν))
+    (hsecond : ZeroPhaseStrictSupports η (secondNormal γ ν)) :
+    IsStrictProjectionCycle γ η ν := by
+  obtain ⟨hsymFirst, hsymSecond⟩ :=
+    projectionCycleSupportFamilies_hasOrthogonalCyclicSymmetry γ η ν symmetry
+  exact isStrictProjectionCycle_iff.mpr
+    ⟨(strictNonselfSupports_iff_atZero _ _ hsymFirst).2 hfirst,
+      (strictNonselfSupports_iff_atZero _ _ hsymSecond).2 hsecond⟩
+
+end ProjectionCycle
+
+namespace RefinedEndpoint
+
+variable {N : ℕ} {E : Type u}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Fixing the scaled multiplier vertices fixes the primal residuals,
+independently of the multiplier factor. -/
+def displacement (w : ZMod N → E) (i : ZMod N) : E := w i - w (i - 1)
+
+/-- The first-block vertex at phase `i` is the second-block vertex plus the fixed
+multiplier displacement at that phase. -/
+def imageVertex (η w : ZMod N → E) (i : ZMod N) : E := η i + displacement w i
+
+/-- The first normal is affine in the factor with the primal vertices fixed. -/
+def firstSupportNormal (γ : ℝ) (η w : ZMod N → E) (i : ZMod N) : E :=
+  η (i - 1) - imageVertex η w i - γ • w (i - 1)
+
+/-- The second normal is affine in the factor with the primal vertices fixed. -/
+def secondSupportNormal (γ : ℝ) (w : ZMod N → E) (i : ZMod N) : E :=
+  displacement w i + γ • w (i - 1)
+
+end RefinedEndpoint
+
+namespace ProjectionCycle
+
+open RefinedEndpoint
+
+variable {N : ℕ} {E : Type u}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Scaling every multiplier vertex by a nonzero factor cancels the
+inverse factor in the projection-cycle residual. -/
+theorem residual_scaled (γ : ℝ) (hγ : γ ≠ 0) (w : ZMod N → E) (i : ZMod N) :
+    residual γ (fun k ↦ γ • w k) i = displacement w i := by
+  rw [residual_apply, ← smul_sub, smul_smul,
+    inv_mul_cancel₀ hγ, one_smul]
+  rfl
+
+/-- With multiplier vertices scaled by a nonzero factor, the first-block vertices
+are the fixed-data vertices and are independent of that factor. -/
+theorem xVertex_scaled (γ : ℝ) (hγ : γ ≠ 0) (η w : ZMod N → E) (i : ZMod N) :
+    xVertex γ η (fun k ↦ γ • w k) i = imageVertex η w i := by
+  rw [xVertex_apply, residual_scaled γ hγ]
+  rfl
+
+/-- For a nonzero factor, the first support normal in fixed multiplier coordinates
+agrees with the projection-cycle normal for the scaled multiplier vertices. -/
+theorem firstNormal_scaled (γ : ℝ) (hγ : γ ≠ 0) (η w : ZMod N → E)
+    (i : ZMod N) :
+    firstNormal γ η (fun k ↦ γ • w k) i =
+      firstSupportNormal γ η w i := by
+  rw [firstNormal_apply, xVertex_scaled γ hγ]
+  dsimp only [firstSupportNormal]
+  abel
+
+/-- For a nonzero factor, the second support normal in fixed multiplier coordinates
+agrees with the projection-cycle normal for the scaled multiplier vertices. -/
+theorem secondNormal_scaled (γ : ℝ) (hγ : γ ≠ 0) (w : ZMod N → E)
+    (i : ZMod N) :
+    secondNormal γ (fun k ↦ γ • w k) i =
+      secondSupportNormal γ w i := by
+  rw [secondNormal_apply, residual_scaled γ hγ]
+  dsimp only [secondSupportNormal]
+  abel
+
+/-- The inner product of the first support normal with a fixed test vector is
+affine in the multiplier factor, with slope given by the negative inner product
+of the preceding multiplier vertex with that vector. -/
+theorem firstSupportInner_affine (γ : ℝ) (η w : ZMod N → E)
+    (i : ZMod N) (z : E) :
+    inner ℝ (firstSupportNormal γ η w i) z =
+      inner ℝ (η (i - 1) - imageVertex η w i) z -
+        γ * inner ℝ (w (i - 1)) z := by
+  simp only [firstSupportNormal, inner_sub_left, real_inner_smul_left]
+
+/-- The inner product of the second support normal with a fixed test vector is
+affine in the multiplier factor, with slope given by the inner product of the
+preceding multiplier vertex with that vector. -/
+theorem secondSupportInner_affine (γ : ℝ) (w : ZMod N → E)
+    (i : ZMod N) (z : E) :
+    inner ℝ (secondSupportNormal γ w i) z =
+      inner ℝ (displacement w i) z + γ * inner ℝ (w (i - 1)) z := by
+  simp only [secondSupportNormal, inner_add_left, real_inner_smul_left]
+
+/-- The same orthogonal phase shift advances both the unchanged first family and
+any real scalar multiple of the second family. -/
+theorem HasOrthogonalCyclicSymmetry.smul_right (γ : ℝ) (η w : ZMod N → E)
+    (symmetry : HasOrthogonalCyclicSymmetry η w) :
+    HasOrthogonalCyclicSymmetry η (fun k ↦ γ • w k) := by
+  obtain ⟨U, advance⟩ := symmetry
+  refine ⟨U, fun i ↦ ⟨(advance i).1, ?_⟩⟩
+  rw [U.map_smul, (advance i).2]
+
+end ProjectionCycle
+
 end ConsensusADMM

@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import ReasLib.Analysis.SpecialFunctions.Logarithm
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.BooleanAlgebra
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
@@ -501,6 +502,65 @@ theorem absLinearLogSumExp_hessian_quadraticForm_eq
         (1 / (μ : ℝ)) *
           (∑ i, absLinearLogSumExpLambda μ a i x * inner ℝ (a i) h) ^ (2 : ℕ) :=
           absLinearLogSumExp_secondDirectionalDerivative_eq (μ := μ) (a := a) x h
+
+/-- The square of the signed mean of the directional pairings is bounded by their second
+moment with respect to the normalized symmetric exponential weights. -/
+private theorem lambda_pairing_sq_le_weighted_second_moment
+    (μ : {μ : ℝ // 0 < μ}) (a : ι → E) (hι : Nonempty ι) (x h : E) :
+    (∑ i, absLinearLogSumExpLambda μ a i x * inner ℝ (a i) h) ^ 2 ≤
+      ∑ i, (inner ℝ (a i) h ^ 2 / absLinearLogSumExpOmega μ a x) *
+        absLinearLogSumExpPairWeight μ a i x := by
+  let ω := absLinearLogSumExpOmega μ a x
+  let pair (i : ι) := absLinearLogSumExpPairWeight μ a i x
+  let b (i : ι) := inner ℝ (a i) h
+  let w (i : ι) := pair i / ω
+  have hω : 0 < ω := absLinearLogSumExpOmega_pos μ a (nonempty := hι) x
+  have hw (i : ι) : 0 < w i := by
+    apply div_pos _ hω
+    exact add_pos (Real.exp_pos _) (Real.exp_pos _)
+  have hsum_w : ∑ i, w i = 1 := by
+    calc
+      ∑ i, w i = (∑ i, pair i) / ω := (Finset.sum_div _ _ _).symm
+      _ = ω / ω := rfl
+      _ = 1 := div_self hω.ne'
+  have hterm (i : ι) : |absLinearLogSumExpLambda μ a i x * b i| ≤ w i * |b i| := by
+    let t := inner ℝ (a i) x / (μ : ℝ)
+    have hnum : |Real.exp t - Real.exp (-t)| ≤ Real.exp t + Real.exp (-t) := by
+      rw [abs_le]
+      constructor <;> linarith [Real.exp_pos t, Real.exp_pos (-t)]
+    rw [abs_mul, absLinearLogSumExpLambda_eq, abs_div, abs_of_pos hω]
+    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hnum hω.le) (abs_nonneg _)
+  have hsum : |∑ i, absLinearLogSumExpLambda μ a i x * b i| ≤ ∑ i, w i * |b i| :=
+    (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ ↦ hterm i)
+  calc
+    (∑ i, absLinearLogSumExpLambda μ a i x * b i) ^ 2 ≤ (∑ i, w i * |b i|) ^ 2 :=
+      sq_le_sq.mpr (hsum.trans (le_abs_self _))
+    _ = (∑ i, w i * |b i|) ^ 2 / ∑ i, w i := by rw [hsum_w, div_one]
+    _ ≤ ∑ i, (w i * |b i|) ^ 2 / w i :=
+      Finset.sq_sum_div_le_sum_sq_div Finset.univ _ (fun i _ ↦ hw i)
+    _ = ∑ i, (b i ^ 2 / ω) * pair i := by
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      calc
+        (w i * |b i|) ^ 2 / w i = w i * b i ^ 2 := by
+          rw [mul_pow, sq_abs]
+          field_simp [(hw i).ne']
+        _ = (b i ^ 2 / ω) * pair i := by
+          change (pair i / ω) * b i ^ 2 = _
+          ring
+
+/-- The Hessian quadratic form of the symmetric log-sum-exp smoothing is nonnegative in every
+direction. For a nonempty family it is a weighted variance scaled by the reciprocal of the
+positive smoothing parameter, and for an empty family it vanishes. -/
+theorem absLinearLogSumExp_hessian_quadraticForm_nonneg
+    (a : ι → E) (μ : {μ : ℝ // 0 < μ}) (x h : E) :
+    0 ≤ inner ℝ (hessian (absLinearLogSumExp μ a) x h) h := by
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · rw [absLinearLogSumExp_eq_zero_of_isEmpty μ a hι, hessian_def, gradient_fun_const']
+    simp
+  · rw [absLinearLogSumExp_hessian_quadraticForm_eq]
+    exact sub_nonneg.mpr (mul_le_mul_of_nonneg_left
+      (lambda_pairing_sq_le_weighted_second_moment μ a hι x h)
+      (one_div_nonneg.mpr μ.property.le))
 
 end Hessian
 

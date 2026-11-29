@@ -2,11 +2,13 @@ module
 
 public import ReasLib.Probability.Process.DyadicPartition
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.Normed.MulAction
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -142,6 +144,13 @@ end HasPVariationAlong
 /-- The pointwise square-variation relation for continuous paths along the dyadic partitions. -/
 abbrev HasSquareVariationAlong (G : ContinuousMap NNReal ℝ) (V : NNReal → ℝ) : Prop :=
   HasSquareVariationAlongPartition G TimePartition.dyadicPartitionSequence V
+
+/-- The dyadic square sums of a path converge to its square-variation witness at each fixed time. -/
+theorem HasSquareVariationAlong.tendsto_partition_sum
+    {G : ContinuousMap NNReal ℝ} {V : NNReal → ℝ}
+    (hV : HasSquareVariationAlong G V) (T : NNReal) :
+    Tendsto (dyadic_p_variation_sum 2 G T) atTop (nhds (V T)) :=
+  HasSquareVariationAlongPartition.tendsto_partition_sum hV T
 
 /-- A continuous path has continuous square variation along the dyadic partitions if it admits a
 continuous square-variation path. -/
@@ -1438,4 +1447,624 @@ theorem tendsto_dyadicSumUpTo (G : ContinuousMap NNReal ℝ) (T : NNReal) :
   -- comparison identifies that supremum with the total variation on `Set.Icc 0 T`.
   simpa [hEq] using htendstoSup
 
+/-- At each mesh level, the clipped dyadic first-variation sum is the image under
+`ENNReal.ofReal` of the real dyadic `p`-variation sum at `p = 1`. -/
+theorem dyadicSumUpTo_eq_ofReal (G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    dyadicSumUpTo G T n = ENNReal.ofReal (dyadic_p_variation_sum 1 G T n) := by
+  unfold dyadicSumUpTo
+  rw [← ENNReal.ofReal_sum_of_nonneg
+    (f := fun k ↦ |G (clippedDyadicPoint T n (k + 1)) - G (clippedDyadicPoint T n k)|)
+    (fun _ _ ↦ abs_nonneg _)]
+  congr 1
+  rw [dyadic_p_variation_sum, partitionPVariationSum, partitionBoundIndex_dyadic_eq_ceil]
+  refine Finset.sum_congr rfl ?_
+  intro k hk
+  have hk' : k < partitionBoundIndex dyadicPartitionSequence n T := by
+    rw [partitionBoundIndex_dyadic_eq_ceil]
+    exact Finset.mem_range.mp hk
+  have hleft := (lt_partitionBoundIndex_iff dyadicPartitionSequence n k T).mp hk'
+  -- An active left endpoint is already below `T`; both sums clip the right endpoint.
+  simp only [clippedDyadicPoint, partitionNextPointUpTo,
+    min_eq_right hleft.le, min_comm T (dyadicPartitionSequence n (k + 1))]
+  exact (Real.rpow_one _).symm
+
+/-- The clipped dyadic first-variation sequence is the pointwise `ENNReal.ofReal`
+image of the real dyadic `p`-variation sequence at `p = 1`. -/
+theorem dyadicSumUpTo_eq_ofReal_fun (G : ContinuousMap NNReal ℝ) (T : NNReal) :
+    (fun n ↦ dyadicSumUpTo G T n) = fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum 1 G T n) := by
+  funext n
+  exact dyadicSumUpTo_eq_ofReal G T n
+
+/-- Converting a clipped dyadic first-variation sum to a real number recovers the
+real dyadic `p`-variation sum at `p = 1`. -/
+theorem toReal_dyadicSumUpTo (G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    (dyadicSumUpTo G T n).toReal = dyadic_p_variation_sum 1 G T n := by
+  rw [dyadicSumUpTo_eq_ofReal]
+  refine ENNReal.toReal_ofReal ?_
+  rw [dyadic_p_variation_sum, partitionPVariationSum]
+  refine Finset.sum_nonneg ?_
+  intro k hk
+  simp [Real.rpow_one]
+
 end eVariationOn
+
+section
+
+open Set
+
+namespace DyadicVariation
+
+/-- The dyadic `p`-variation of a continuous real path `G` on `[0, T]` is the
+limsup of its clipped dyadic `p`-variation sums in `ℝ≥0∞`. -/
+noncomputable def upTo (p : ℝ) (G : ContinuousMap NNReal ℝ) (T : NNReal) : ℝ≥0∞ :=
+  limsup (fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum p G T n)) atTop
+
+/-- If the dyadic `p`-variation is finite, the real row sums are eventually strictly below
+its real value plus one. -/
+private lemma eventually_sum_lt_upTo_toReal_add_one
+    {p : ℝ} {G : ContinuousMap NNReal ℝ} (T : NNReal) (hfinite : upTo p G T ≠ ∞) :
+    ∀ᶠ n in atTop, dyadic_p_variation_sum p G T n < (upTo p G T).toReal + 1 := by
+  have hbound :
+      ∀ᶠ n in atTop,
+        ENNReal.ofReal (dyadic_p_variation_sum p G T n) < upTo p G T + 1 := by
+    -- Proof comment: a strict upper bound above the limsup eventually dominates the dyadic rows.
+    have hlt_lim : upTo p G T < upTo p G T + 1 :=
+      ENNReal.lt_add_right hfinite (by simp)
+    simpa [upTo] using
+      (eventually_lt_of_limsup_lt
+        (u := fun n : ℕ ↦ ENNReal.ofReal (dyadic_p_variation_sum p G T n))
+        (b := upTo p G T + 1) hlt_lim)
+  -- Proof comment: convert the eventual ENNReal strict bound back to `ℝ` with `toReal`.
+  exact hbound.mono fun n hn ↦ by
+    have hsum_nonneg : 0 ≤ dyadic_p_variation_sum p G T n := by
+      rw [dyadic_p_variation_sum, partitionPVariationSum]
+      refine Finset.sum_nonneg ?_
+      intro k hk
+      exact Real.rpow_nonneg (abs_nonneg _) _
+    have hupper_ne_top : upTo p G T + 1 ≠ ∞ :=
+      ENNReal.add_ne_top.2 ⟨hfinite, by simp⟩
+    have htoReal :
+        (ENNReal.ofReal (dyadic_p_variation_sum p G T n)).toReal <
+          (upTo p G T + 1).toReal :=
+      (ENNReal.toReal_lt_toReal ENNReal.ofReal_ne_top hupper_ne_top).2 hn
+    simpa [ENNReal.toReal_ofReal hsum_nonneg, ENNReal.toReal_add hfinite ENNReal.one_ne_top] using
+      htoReal
+
+/-- Uniform continuity of `G` on `[0, T]` makes all active clipped dyadic increments
+eventually bounded in absolute value by any positive scale `η`. -/
+lemma eventually_abs_increment_le
+    {G : ContinuousMap NNReal ℝ} (T : NNReal) {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ n in atTop,
+      ∀ k,
+        k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T →
+          |G (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) -
+              G (TimePartition.dyadicPartitionSequence n k)| ≤ η := by
+  have hUC :
+      UniformContinuousOn G (Icc 0 T) :=
+    (isCompact_Icc : IsCompact (Icc (0 : NNReal) T)).uniformContinuousOn_of_continuous
+      G.continuous.continuousOn
+  rcases (Metric.uniformContinuousOn_iff_le.mp hUC) η hη with ⟨δ, hδ, hδclose⟩
+  have hmesh :
+      ∀ᶠ n in atTop,
+        partitionMesh TimePartition.dyadicPartitionSequence n ≤ ENNReal.ofReal δ := by
+    rcases
+        (ENNReal.tendsto_atTop_zero.mp
+          TimePartition.tendsto_partitionMesh_dyadicPartitionSequence)
+          (ENNReal.ofReal δ) (ENNReal.ofReal_pos.mpr hδ) with
+      ⟨N, hN⟩
+    exact Filter.eventually_atTop.2 ⟨N, hN⟩
+  filter_upwards [hmesh] with n hn k hk
+  have hx_mem :
+      TimePartition.dyadicPartitionSequence n k ∈ Icc 0 T :=
+    TimePartition.dyadicPoint_mem_Icc_of_lt_boundIndex n k T hk
+  have hy_mem :
+      partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T ∈ Icc 0 T := by
+    constructor
+    · exact bot_le
+    · exact min_le_right _ _
+  have hdist :
+      edist (TimePartition.dyadicPartitionSequence n k)
+          (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) ≤
+        ENNReal.ofReal δ := by
+    exact le_trans (TimePartition.edist_dyadicPoint_clippedNext_le_mesh n k T hk) hn
+  have hdist' :
+      dist (TimePartition.dyadicPartitionSequence n k)
+          (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) ≤ δ := by
+    exact (ENNReal.ofReal_le_ofReal_iff hδ.le).mp <| by
+      simpa [edist_dist] using hdist
+  -- Proof comment: once the mesh is below the uniform-continuity modulus, every active increment
+  -- on the dyadic row is bounded by `η`.
+  simpa [Real.dist_eq, abs_sub_comm] using
+    hδclose (TimePartition.dyadicPartitionSequence n k) hx_mem
+      (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) hy_mem hdist'
+
+/-- If every active increment in a dyadic row has absolute value at most `η` and
+`0 ≤ p ≤ p′`, the `p′`-variation sum is at most `η ^ (p′ - p)` times the `p`-variation sum. -/
+lemma sum_le_scale_mul_sum
+    {p p' η : ℝ} (hp0 : 0 ≤ p) (hpp : p ≤ p')
+    {G : ContinuousMap NNReal ℝ} (T : NNReal) (n : ℕ)
+    (hinc : ∀ k, k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T →
+      |G (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) -
+          G (TimePartition.dyadicPartitionSequence n k)| ≤ η) :
+    dyadic_p_variation_sum p' G T n ≤ η ^ (p' - p) * dyadic_p_variation_sum p G T n := by
+  let P := TimePartition.dyadicPartitionSequence
+  let Δ : ℕ → ℝ := fun k ↦ G (partitionNextPointUpTo P n k T) - G (P n k)
+  have hterm :
+      ∀ k ∈ Finset.range (partitionBoundIndex P n T),
+        Real.rpow (|Δ k|) p' ≤ η ^ (p' - p) * Real.rpow (|Δ k|) p := by
+    intro k hk
+    have hk_lt : k < partitionBoundIndex P n T := Finset.mem_range.mp hk
+    have hΔ_le : |Δ k| ≤ η := by
+      simpa [Δ, P] using hinc k hk_lt
+    have hΔ_nonneg : 0 ≤ |Δ k| := abs_nonneg _
+    have hgap_nonneg : 0 ≤ p' - p := sub_nonneg.mpr hpp
+    have hsplit : p + (p' - p) = p' := by ring
+    calc
+      Real.rpow (|Δ k|) p' = Real.rpow (|Δ k|) (p + (p' - p)) := by rw [hsplit]
+      _ = Real.rpow (|Δ k|) p * Real.rpow (|Δ k|) (p' - p) := by
+            simpa using (Real.rpow_add_of_nonneg hΔ_nonneg hp0 hgap_nonneg)
+      _ ≤ Real.rpow (|Δ k|) p * η ^ (p' - p) := by
+            exact mul_le_mul_of_nonneg_left
+              (Real.rpow_le_rpow hΔ_nonneg hΔ_le hgap_nonneg)
+              (Real.rpow_nonneg hΔ_nonneg _)
+      _ = η ^ (p' - p) * Real.rpow (|Δ k|) p := by
+            rw [mul_comm]
+  -- Proof comment: sum the termwise exponent comparison across the active dyadic row.
+  rw [dyadic_p_variation_sum, partitionPVariationSum]
+  calc
+    Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦ Real.rpow (|Δ k|) p')
+        ≤ Finset.sum (Finset.range (partitionBoundIndex P n T))
+            (fun k ↦ η ^ (p' - p) * Real.rpow (|Δ k|) p) := by
+          refine Finset.sum_le_sum ?_
+          intro k hk
+          exact hterm k hk
+    _ = η ^ (p' - p) *
+          Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦ Real.rpow (|Δ k|) p) := by
+            rw [Finset.mul_sum]
+    _ = η ^ (p' - p) * dyadic_p_variation_sum p G T n := by
+          simp [dyadic_p_variation_sum, partitionPVariationSum, Δ, P]
+
+/-- If a continuous real path has finite dyadic `p`-variation on `[0, T]` for `p > 0`,
+its dyadic variation at every exponent `p′ > p` is zero. -/
+theorem upTo_eq_zero_of_lt_exponent
+    {p p' : ℝ} (hp : 0 < p) (hpp' : p < p') {G : ContinuousMap NNReal ℝ} (T : NNReal)
+    (hfinite : upTo p G T ≠ ∞) :
+    upTo p' G T = 0 := by
+  let L : ℝ := (upTo p G T).toReal
+  have hp0 : 0 ≤ p := hp.le
+  have hgap : 0 < p' - p := sub_pos.mpr hpp'
+  have hlower :
+      ∀ᶠ n in atTop, dyadic_p_variation_sum p G T n < L + 1 := by
+    simpa [L] using eventually_sum_lt_upTo_toReal_add_one T hfinite
+  have hlim : Tendsto (dyadic_p_variation_sum p' G T) atTop (nhds 0) := by
+    refine Metric.tendsto_atTop.2 fun ε hε ↦ ?_
+    have hscaled :
+        Tendsto (fun η : ℝ ↦ η ^ (p' - p) * (L + 1)) (𝓝[>] 0) (𝓝 0) := by
+      -- Proof comment: the scaling factor tends to `0` with the increment bound `η`.
+      apply Tendsto.mono_left ?_ nhdsWithin_le_nhds
+      have hcontinuous : Continuous (fun η : ℝ ↦ η ^ (p' - p) * (L + 1)) :=
+        (Real.continuous_rpow_const hgap.le).mul continuous_const
+      simpa only [Real.zero_rpow hgap.ne', zero_mul] using hcontinuous.tendsto 0
+    have hscaled_small :
+        ∀ᶠ η : ℝ in 𝓝[>] 0, |η ^ (p' - p) * (L + 1)| < ε := by
+      simpa [Real.dist_eq] using (Metric.tendsto_nhds.1 hscaled ε hε)
+    have hpositive_window : Ioo (0 : ℝ) 1 ∈ 𝓝[>] (0 : ℝ) :=
+      Ioo_mem_nhdsGT zero_lt_one
+    rcases (hscaled_small.and hpositive_window).exists with ⟨η, hη_small_abs, hη_mem⟩
+    have hη_pos : 0 < η := hη_mem.1
+    have hη_nonneg : 0 ≤ η := hη_pos.le
+    have hη_small :
+        η ^ (p' - p) * (L + 1) < ε := by
+      have hnonneg : 0 ≤ η ^ (p' - p) * (L + 1) := by
+        refine mul_nonneg (Real.rpow_nonneg hη_nonneg _) ?_
+        linarith [ENNReal.toReal_nonneg (a := upTo p G T)]
+      simpa [abs_of_nonneg hnonneg] using hη_small_abs
+    have hsmooth :
+        ∀ᶠ n in atTop,
+          ∀ k,
+            k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T →
+              |G (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) -
+                  G (TimePartition.dyadicPartitionSequence n k)| ≤ η :=
+      eventually_abs_increment_le T hη_pos
+    have hfinal :
+        ∀ᶠ n in atTop, dist (dyadic_p_variation_sum p' G T n) 0 < ε := by
+      filter_upwards [hsmooth, hlower] with n hninc hnlow
+      have hrow_le :
+          dyadic_p_variation_sum p' G T n ≤
+            η ^ (p' - p) * dyadic_p_variation_sum p G T n :=
+        sum_le_scale_mul_sum
+          hp0 hpp'.le T n hninc
+      have hrow_nonneg : 0 ≤ dyadic_p_variation_sum p' G T n := by
+        rw [dyadic_p_variation_sum, partitionPVariationSum]
+        refine Finset.sum_nonneg ?_
+        intro k hk
+        exact Real.rpow_nonneg (abs_nonneg _) _
+      have hlt :
+          dyadic_p_variation_sum p' G T n < ε := by
+        have hηpow_pos : 0 < η ^ (p' - p) := Real.rpow_pos_of_pos hη_pos _
+        calc
+          dyadic_p_variation_sum p' G T n ≤
+              η ^ (p' - p) * dyadic_p_variation_sum p G T n := hrow_le
+          _ < η ^ (p' - p) * (L + 1) := by
+                exact mul_lt_mul_of_pos_left hnlow hηpow_pos
+          _ < ε := hη_small
+      rw [Real.dist_eq]
+      simpa [abs_of_nonneg hrow_nonneg] using hlt
+    rcases Filter.Eventually.exists_forall_of_atTop hfinal with ⟨N, hN⟩
+    exact ⟨N, hN⟩
+  have hOfReal :
+      Tendsto (fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum p' G T n)) atTop (𝓝 0) := by
+    -- Proof comment: `ENNReal.ofReal` transports the real convergence of the dyadic sums to `0`.
+    simpa only [Function.comp_def, ENNReal.ofReal_zero] using
+      (ENNReal.continuous_ofReal.tendsto 0).comp hlim
+  -- Proof comment: the defining `limsup` of the higher-exponent dyadic sums is therefore `0`.
+  simpa [upTo] using hOfReal.limsup_eq
+
+/-- When the extended total variation on `[0, T]` is finite, its real value bounds
+each clipped dyadic first-variation sum. -/
+lemma sum_one_le_eVariationOn_toReal
+    {G : ContinuousMap NNReal ℝ} (T : NNReal) (n : ℕ)
+    (hvar_finite : eVariationOn G (Icc 0 T) ≠ ∞) :
+    dyadic_p_variation_sum 1 G T n ≤ (eVariationOn G (Icc 0 T)).toReal := by
+  -- Proof comment: convert the clipped ENNReal first-variation bound to `ℝ` using finiteness of
+  -- the total variation.
+  have hmono :=
+    ENNReal.toReal_mono hvar_finite (eVariationOn.dyadicSumUpTo_le G T n)
+  simpa [eVariationOn.toReal_dyadicSumUpTo G T n] using hmono
+
+/-- For a continuous real path of locally bounded variation on nonnegative times, the clipped
+dyadic quadratic variation sums on `[0, T]` converge to zero. -/
+theorem tendsto_sum_two_zero
+    {G : ContinuousMap NNReal ℝ} (hG : LocallyBoundedVariationOn G univ) (T : NNReal) :
+    Tendsto (dyadic_p_variation_sum 2 G T) atTop (nhds 0) := by
+  have hvar_finite : eVariationOn G (Icc 0 T) ≠ ∞ := by
+    simpa only [BoundedVariationOn, univ_inter] using hG 0 T (mem_univ _) (mem_univ _)
+  have hAbsSum_le :
+      ∀ n : ℕ, dyadic_p_variation_sum 1 G T n ≤ (eVariationOn G (Icc 0 T)).toReal := by
+    intro n
+    -- Proof comment: the `p = 1` dyadic row is one admissible first-variation approximation.
+    exact sum_one_le_eVariationOn_toReal T n hvar_finite
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  let varT : ℝ := (eVariationOn G (Icc 0 T)).toReal
+  let η : ℝ := ε / (varT + 1)
+  have hη_pos : 0 < η := by
+    dsimp [η, varT]
+    positivity
+  have hUC :
+      UniformContinuousOn G (Icc 0 T) :=
+    (isCompact_Icc : IsCompact (Icc (0 : NNReal) T)).uniformContinuousOn_of_continuous
+      G.continuous.continuousOn
+  rcases (Metric.uniformContinuousOn_iff_le.mp hUC) η hη_pos with ⟨δ, hδ, hδclose⟩
+  have hmesh :
+      ∀ᶠ n in atTop,
+        partitionMesh TimePartition.dyadicPartitionSequence n ≤ ENNReal.ofReal δ := by
+    rcases
+        (ENNReal.tendsto_atTop_zero.mp
+          TimePartition.tendsto_partitionMesh_dyadicPartitionSequence)
+          (ENNReal.ofReal δ) (ENNReal.ofReal_pos.mpr hδ) with
+      ⟨N, hN⟩
+    exact Filter.eventually_atTop.2 ⟨N, hN⟩
+  rcases Filter.Eventually.exists_forall_of_atTop hmesh with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro n hnN
+  have hn : partitionMesh TimePartition.dyadicPartitionSequence n ≤ ENNReal.ofReal δ := hN n hnN
+  let P := TimePartition.dyadicPartitionSequence
+  let Δ : ℕ → ℝ := fun k ↦
+    G (partitionNextPointUpTo P n k T) - G (P n k)
+  have hsq_repr :
+      dyadic_p_variation_sum 2 G T n =
+        Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦ (Δ k) ^ 2) := by
+    -- Proof comment: at exponent `2`, the dyadic `rpow` sum is exactly the sum of squares of the
+    -- clipped increments.
+    rw [dyadic_p_variation_sum, partitionPVariationSum]
+    refine Finset.sum_congr rfl ?_
+    intro k hk
+    rw [← Real.rpow_natCast]
+    simp [Δ, P, sq_abs]
+  have hsq_nonneg : 0 ≤ dyadic_p_variation_sum 2 G T n := by
+    rw [hsq_repr]
+    exact Finset.sum_nonneg fun k hk ↦ sq_nonneg (Δ k)
+  have hsq_lt : dyadic_p_variation_sum 2 G T n < ε := by
+    calc
+      dyadic_p_variation_sum 2 G T n =
+          Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦ (Δ k) ^ 2) := hsq_repr
+      _ ≤ Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦ η * |Δ k|) := by
+            refine Finset.sum_le_sum ?_
+            intro k hk
+            have hk_lt : k < partitionBoundIndex P n T := Finset.mem_range.mp hk
+            have hx_mem : P n k ∈ Icc 0 T :=
+              TimePartition.dyadicPoint_mem_Icc_of_lt_boundIndex n k T <| by
+                simpa [P] using hk_lt
+            have hy_mem : partitionNextPointUpTo P n k T ∈ Icc 0 T := by
+              constructor
+              · exact bot_le
+              · exact min_le_right _ _
+            have hdist :
+                edist (P n k) (partitionNextPointUpTo P n k T) ≤ ENNReal.ofReal δ := by
+              exact le_trans
+                (TimePartition.edist_dyadicPoint_clippedNext_le_mesh n k T <| by
+                  simpa [P] using hk_lt) hn
+            have hdist' : dist (P n k) (partitionNextPointUpTo P n k T) ≤ δ := by
+              exact (ENNReal.ofReal_le_ofReal_iff hδ.le).mp <| by
+                simpa [edist_dist] using hdist
+            have hΔ_le : |Δ k| ≤ η := by
+              simpa [Δ, Real.dist_eq, abs_sub_comm] using hδclose (P n k) hx_mem
+                (partitionNextPointUpTo P n k T) hy_mem hdist'
+            rw [← sq_abs]
+            nlinarith [hΔ_le, abs_nonneg (Δ k)]
+      _ = η * dyadic_p_variation_sum 1 G T n := by
+            rw [dyadic_p_variation_sum, partitionPVariationSum, Finset.mul_sum]
+            refine Finset.sum_congr rfl ?_
+            intro k hk
+            simp [Real.rpow_one, Δ, P]
+      _ ≤ η * (eVariationOn G (Icc 0 T)).toReal := by
+            exact mul_le_mul_of_nonneg_left (hAbsSum_le n) hη_pos.le
+      _ < η * (varT + 1) := by
+            have hvar_lt : (eVariationOn G (Icc 0 T)).toReal < varT + 1 := by
+              dsimp [varT]
+              linarith
+            exact mul_lt_mul_of_pos_left hvar_lt hη_pos
+      _ = ε := by
+            dsimp [η, varT]
+            field_simp [show (eVariationOn G (Icc 0 T)).toReal + 1 ≠ 0 by positivity]
+  have hdist_eq : dist (dyadic_p_variation_sum 2 G T n) 0 = dyadic_p_variation_sum 2 G T n := by
+    -- Proof comment: the dyadic quadratic sum is nonnegative, so its distance to `0` is itself.
+    rw [Real.dist_eq]
+    simpa using abs_of_nonneg hsq_nonneg
+  rw [hdist_eq]
+  exact hsq_lt
+
+/-- The extended dyadic quadratic variation of a continuous real path of locally bounded
+variation on nonnegative times vanishes at every horizon. -/
+theorem upTo_two_eq_zero_of_locallyBoundedVariationOn
+    {G : ContinuousMap NNReal ℝ} (hG : LocallyBoundedVariationOn G univ) :
+    upTo 2 G = 0 := by
+  funext T
+  have hlim :
+      Tendsto (dyadic_p_variation_sum 2 G T) atTop (nhds 0) :=
+    tendsto_sum_two_zero hG T
+  have hOfReal :
+      Tendsto (fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum 2 G T n)) atTop (𝓝 0) := by
+    -- Proof comment: `ENNReal.ofReal` preserves the real convergence to `0`.
+    simpa only [Function.comp_def, ENNReal.ofReal_zero] using
+      (ENNReal.continuous_ofReal.tendsto 0).comp hlim
+  -- Proof comment: the defining `limsup` of the dyadic square sums is therefore `0`.
+  simpa [upTo] using hOfReal.limsup_eq
+
+end DyadicVariation
+
+/-- The zero function realizes dyadic square variation for a continuous real path of locally
+bounded variation on nonnegative times. -/
+theorem HasSquareVariationAlong.zero_of_locallyBoundedVariationOn
+    {G : ContinuousMap NNReal ℝ} (hG : LocallyBoundedVariationOn G univ) :
+    HasSquareVariationAlong G 0 := by
+  intro T
+  -- Proof comment: the preceding dyadic quadratic sums already converge to `0` as real numbers.
+  simpa using DyadicVariation.tendsto_sum_two_zero hG T
+
+/-- A continuous real path of locally bounded variation on nonnegative times has zero
+dyadic square variation. -/
+theorem hasSquareVariationAlong_zero_of_locallyBoundedVariationOn
+    {G : ContinuousMap NNReal ℝ} (hG : LocallyBoundedVariationOn G Set.univ) :
+    HasSquareVariationAlong G 0 :=
+  HasSquareVariationAlong.zero_of_locallyBoundedVariationOn hG
+
+/-- Any real-valued dyadic first-variation realization equals the real value of the extended
+total variation on each initial interval `[0, T]`. -/
+theorem HasPVariationAlong.one_eq_eVariationOn_toReal
+    {G : ContinuousMap NNReal ℝ} {V : NNReal → ℝ} (hV : HasPVariationAlong 1 G V) :
+    ∀ T : NNReal, V T = (eVariationOn G (Icc 0 T)).toReal := by
+  intro T
+  have hV_ofReal :
+      Tendsto (fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum 1 G T n)) atTop
+        (𝓝 (ENNReal.ofReal (V T))) := by
+    -- Proof comment: apply `ENNReal.ofReal` to the defining `p = 1` variation convergence.
+    exact (ENNReal.continuous_ofReal.tendsto _).comp (HasPVariationAlong.tendsto_partition_sum hV T)
+  have hDyadic :
+      Tendsto (fun n ↦ ENNReal.ofReal (dyadic_p_variation_sum 1 G T n)) atTop
+        (𝓝 (eVariationOn G (Icc 0 T))) := by
+    -- Proof comment: replace the real-valued dyadic sums by the equivalent clipped `ENNReal`
+    -- variation sums and then use the canonical clipped-dyadic convergence theorem.
+    simpa [eVariationOn.dyadicSumUpTo_eq_ofReal_fun G T] using
+      (eVariationOn.tendsto_dyadicSumUpTo G T)
+  have hEq :
+      eVariationOn G (Icc 0 T) = ENNReal.ofReal (V T) := by
+    -- Proof comment: both ENNReal-valued sequences are identical, so uniqueness of limits fixes
+    -- the canonical variation value.
+    exact tendsto_nhds_unique hDyadic hV_ofReal
+  have hV_nonneg : 0 ≤ V T := by
+    -- Proof comment: each dyadic `p = 1` partition sum is nonnegative, hence so is its limit.
+    exact ge_of_tendsto' (HasPVariationAlong.tendsto_partition_sum hV T) fun n ↦ by
+      rw [← eVariationOn.toReal_dyadicSumUpTo]
+      exact ENNReal.toReal_nonneg
+  have htoReal := congrArg ENNReal.toReal hEq
+  simpa [ENNReal.toReal_ofReal hV_nonneg] using htoReal.symm
+
+/-- The increment of a continuous real path between consecutive dyadic points clipped at `T`. -/
+noncomputable def DyadicVariation.clippedIncrement
+    (G : ContinuousMap NNReal ℝ) (T : NNReal) (n k : ℕ) : ℝ :=
+  G (TimePartition.clippedDyadicPoint T n (k + 1)) - G (TimePartition.clippedDyadicPoint T n k)
+
+/-- The extended-nonnegative sum of squared dyadic increments of `G` up to time `T`. -/
+noncomputable def DyadicSquareVariation.sumUpTo
+    (G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) : ℝ≥0∞ :=
+  Finset.sum (Finset.range (TimePartition.dyadicCeilIndex n T)) fun k ↦
+    (ENNReal.ofReal |DyadicVariation.clippedIncrement G T n k|) ^ (2 : ℝ)
+
+private lemma dyadic_clippedIncrement_eq
+    (G : ContinuousMap NNReal ℝ) (T : NNReal) (n k : ℕ)
+    (hk : k ∈ Finset.range (TimePartition.dyadicCeilIndex n T)) :
+    DyadicVariation.clippedIncrement G T n k =
+      G (partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T) -
+        G (TimePartition.dyadicPartitionSequence n k) := by
+  have hk' : k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T := by
+    rw [TimePartition.partitionBoundIndex_dyadic_eq_ceil]
+    exact Finset.mem_range.mp hk
+  have hleft := (lt_partitionBoundIndex_iff TimePartition.dyadicPartitionSequence n k T).mp hk'
+  -- The left endpoint of an active interval is already below the horizon.
+  simp only [DyadicVariation.clippedIncrement, TimePartition.clippedDyadicPoint,
+    partitionNextPointUpTo, min_eq_right hleft.le,
+    min_comm T (TimePartition.dyadicPartitionSequence n (k + 1))]
+
+/-- The dyadic covariation sum is the sum of products of consecutive clipped increments. -/
+theorem DyadicVariation.covariationSum_eq_clipped
+    (F G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    dyadic_quadratic_covariation_sum F G T n =
+      Finset.sum (Finset.range (TimePartition.dyadicCeilIndex n T)) fun k ↦
+        DyadicVariation.clippedIncrement F T n k * DyadicVariation.clippedIncrement G T n k := by
+  rw [dyadic_quadratic_covariation_sum, partitionQuadraticCovariationSum,
+    TimePartition.partitionBoundIndex_dyadic_eq_ceil]
+  refine Finset.sum_congr rfl fun k hk ↦ ?_
+  rw [dyadic_clippedIncrement_eq F T n k hk, dyadic_clippedIncrement_eq G T n k hk]
+
+/-- The real value of the extended dyadic square sum is the finite sum of real squared
+clipped increments. -/
+theorem DyadicSquareVariation.toReal_sumUpTo
+    (G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    (sumUpTo G T n).toReal =
+      Finset.sum (Finset.range (TimePartition.dyadicCeilIndex n T)) fun k ↦
+        (DyadicVariation.clippedIncrement G T n k) ^ 2 := by
+  rw [sumUpTo, ENNReal.toReal_sum]
+  · refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [← ENNReal.toReal_rpow, ENNReal.toReal_ofReal (abs_nonneg _)]
+    simp only [Real.rpow_two, sq_abs]
+  · intro k _
+    exact ENNReal.rpow_ne_top_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num) ENNReal.ofReal_ne_top
+
+/-- The real value of the clipped extended square sum equals the dyadic `p`-variation
+sum at `p = 2`. -/
+theorem DyadicSquareVariation.toReal_sumUpTo_eq
+    (G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    (sumUpTo G T n).toReal = dyadic_p_variation_sum 2 G T n := by
+  rw [toReal_sumUpTo, dyadic_p_variation_sum, partitionPVariationSum,
+    TimePartition.partitionBoundIndex_dyadic_eq_ceil]
+  refine Finset.sum_congr rfl fun k hk ↦ ?_
+  rw [← dyadic_clippedIncrement_eq G T n k hk]
+  simp only [Real.rpow_eq_pow, Real.rpow_two, sq_abs]
+
+/-- Two `p`-variation realizations of the same path along the same partition sequence agree. -/
+theorem HasPVariationAlongPartition.unique
+    [IsAdmissiblePartitionSequence P] {p : ℝ} {G : ContinuousMap NNReal ℝ} {V W : NNReal → ℝ}
+    (hV : HasPVariationAlongPartition p G P V) (hW : HasPVariationAlongPartition p G P W) :
+    V = W := by
+  funext T
+  exact tendsto_nhds_unique (hV T) (hW T)
+
+/-- Two dyadic square-variation realizations of the same path agree. -/
+theorem HasSquareVariationAlong.unique
+    {G : ContinuousMap NNReal ℝ} {V W : NNReal → ℝ}
+    (hV : HasSquareVariationAlong G V) (hW : HasSquareVariationAlong G W) : V = W :=
+  HasPVariationAlongPartition.unique hV hW
+
+/-- Any dyadic square-variation realization of a path of locally bounded variation
+on nonnegative times is the zero function. -/
+theorem HasSquareVariationAlong.eq_zero_of_locallyBoundedVariationOn
+    {G : ContinuousMap NNReal ℝ} {V : NNReal → ℝ}
+    (hV : HasSquareVariationAlong G V) (hG : LocallyBoundedVariationOn G Set.univ) : V = 0 :=
+  hV.unique (HasSquareVariationAlong.zero_of_locallyBoundedVariationOn hG)
+
+/-- On one row of an admissible partition, the absolute mixed sum is bounded by the
+geometric mean of the two square sums. -/
+theorem abs_partitionQuadraticCovariationSum_le_sqrt_mul
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (F G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    |partitionQuadraticCovariationSum P F G T n| ≤
+      Real.sqrt (partitionPVariationSum P 2 F T n) * Real.sqrt (partitionPVariationSum P 2 G T n) := by
+  let s := Finset.range (partitionBoundIndex P n T)
+  let ΔF : ℕ → ℝ := fun k ↦ F (partitionNextPointUpTo P n k T) - F (P n k)
+  let ΔG : ℕ → ℝ := fun k ↦ G (partitionNextPointUpTo P n k T) - G (P n k)
+  have hAbs : |partitionQuadraticCovariationSum P F G T n| ≤
+      Finset.sum s (fun k ↦ |ΔF k| * |ΔG k|) := by
+    simpa only [partitionQuadraticCovariationSum, s, ΔF, ΔG, abs_mul] using
+      (Finset.abs_sum_le_sum_abs (s := s) (f := fun k ↦ ΔF k * ΔG k))
+  exact hAbs.trans <| by
+    simpa only [partitionPVariationSum, s, ΔF, ΔG, Real.rpow_eq_pow, Real.rpow_two] using
+      Real.sum_mul_le_sqrt_mul_sqrt s (fun k ↦ |ΔF k|) (fun k ↦ |ΔG k|)
+
+/-- The absolute dyadic covariation sum is bounded by the geometric mean of the two
+real dyadic square sums. -/
+theorem DyadicVariation.abs_covariationSum_le
+    (F G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    |dyadic_quadratic_covariation_sum F G T n| ≤
+      Real.sqrt (dyadic_p_variation_sum 2 F T n) * Real.sqrt (dyadic_p_variation_sum 2 G T n) :=
+  abs_partitionQuadraticCovariationSum_le_sqrt_mul TimePartition.dyadicPartitionSequence F G T n
+
+/-- The absolute dyadic covariation sum is bounded by the geometric mean of the real
+values of the two extended dyadic square sums. -/
+theorem DyadicSquareVariation.abs_covariationSum_le
+    (F G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    |dyadic_quadratic_covariation_sum F G T n| ≤
+      Real.sqrt ((sumUpTo F T n).toReal) * Real.sqrt ((sumUpTo G T n).toReal) := by
+  simpa only [toReal_sumUpTo_eq] using DyadicVariation.abs_covariationSum_le F G T n
+
+/-- The real value of the extended dyadic square sum of `F + G` is the sum of the
+individual real square sums and twice the mixed sum. -/
+theorem DyadicSquareVariation.toReal_sumUpTo_add
+    (F G : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
+    (sumUpTo (F + G) T n).toReal =
+      (sumUpTo F T n).toReal + 2 * dyadic_quadratic_covariation_sum F G T n +
+        (sumUpTo G T n).toReal := by
+  simpa only [toReal_sumUpTo_eq] using dyadic_p_variation_sum_two_add F G T n
+
+/-- Along an admissible partition sequence, if the left path has a square-variation
+realization and the right path has zero square variation, their covariation is zero. -/
+theorem HasQuadraticCovariationAlongPartition.zero_of_right_zero
+    [IsAdmissiblePartitionSequence P] {F G : ContinuousMap NNReal ℝ} {VF : NNReal → ℝ}
+    (hVF : HasSquareVariationAlongPartition F P VF) (hG : HasSquareVariationAlongPartition G P 0) :
+    HasQuadraticCovariationAlongPartition F G P 0 := by
+  intro T
+  have hFsqrt : Tendsto (fun n ↦ Real.sqrt (partitionPVariationSum P 2 F T n))
+      atTop (nhds (Real.sqrt (VF T))) :=
+    (Real.continuous_sqrt.tendsto (VF T)).comp (hVF T)
+  have hGsqrt : Tendsto (fun n ↦ Real.sqrt (partitionPVariationSum P 2 G T n))
+      atTop (nhds 0) := by
+    simpa only [Function.comp_def, Real.sqrt_zero] using
+      (Real.continuous_sqrt.tendsto 0).comp (hG T)
+  -- The row-wise Cauchy–Schwarz bound tends to zero because the right factor does.
+  have hBound : Tendsto
+      (fun n ↦ Real.sqrt (partitionPVariationSum P 2 F T n) *
+        Real.sqrt (partitionPVariationSum P 2 G T n)) atTop (nhds 0) := by
+    simpa only [mul_zero] using hFsqrt.mul hGsqrt
+  exact (tendsto_zero_iff_norm_tendsto_zero).2 <| by
+    simpa only [Real.norm_eq_abs] using
+      (squeeze_zero (fun n ↦ abs_nonneg (partitionQuadraticCovariationSum P F G T n))
+        (fun n ↦ abs_partitionQuadraticCovariationSum_le_sqrt_mul P F G T n) hBound)
+
+/-- If `F` has a dyadic square-variation realization of locally bounded variation and `G` has zero
+dyadic square variation, the pair has zero dyadic quadratic covariation. -/
+theorem HasQuadraticCovariationAlong.zero_of_right_zero
+    {F G : ContinuousMap NNReal ℝ} {VF : NNReal → ℝ}
+    (hVF : HasSquareVariationAlong F VF) (_hVF_var : LocallyBoundedVariationOn VF Set.univ)
+    (hG : HasSquareVariationAlong G 0) :
+    HasQuadraticCovariationAlong F G 0 :=
+  HasQuadraticCovariationAlongPartition.zero_of_right_zero hVF hG
+
+/-- If `F` has a dyadic square-variation realization of locally bounded variation `VF` and `G` has
+zero dyadic square variation, every realization for `F + G` equals `VF`. -/
+theorem HasSquareVariationAlong.add_eq_of_right_zero
+    {F G : ContinuousMap NNReal ℝ} {VF VFG : NNReal → ℝ}
+    (hVF : HasSquareVariationAlong F VF) (hVF_var : LocallyBoundedVariationOn VF Set.univ)
+    (hG : HasSquareVariationAlong G 0) (hVFG : HasSquareVariationAlong (F + G) VFG) :
+    VFG = VF := by
+  have hcov : HasQuadraticCovariationAlong F G 0 :=
+    HasQuadraticCovariationAlong.zero_of_right_zero hVF hVF_var hG
+  apply hVFG.unique
+  simpa using hVF.add_of_covariation hG hcov
+
+/-- Self quadratic covariation is exactly square variation. -/
+theorem hasSquareVariationAlong_of_hasQuadraticCovariationAlong_self
+    {Y : C(NNReal, ℝ)} {covYY : NNReal → ℝ}
+    (hYY : HasQuadraticCovariationAlong Y Y covYY) :
+    HasSquareVariationAlong Y covYY := by
+  intro T
+  -- Proof comment: on the diagonal, the mixed dyadic sum is exactly the square-variation sum.
+  convert HasQuadraticCovariationAlong.tendsto_partition_sum hYY T using 1
+  ext n
+  rw [dyadic_quadratic_covariation_sum, partitionQuadraticCovariationSum, partitionPVariationSum]
+  refine Finset.sum_congr rfl ?_
+  intro k hk
+  simp [sq_abs]
+  ring
+
+end

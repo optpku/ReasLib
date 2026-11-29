@@ -50,6 +50,12 @@ theorem diagonalAffine00_length : diagonalAffine00.length = 257 := by
 theorem diagonalExpansion00_length : diagonalExpansion00.length = 257 := by
   decide +kernel
 
+/-- The scaled affine coefficients for `t ↦ -1 + t / 4` and the scaled Bernstein
+power coefficients agree in degrees 192 through 199. -/
+theorem diagonal00Chunk24 : ∀ i : Fin 8,
+    diagonalAffine00.getD (i.val + 192) 0 = diagonalExpansion00.getD (i.val + 192) 0 := by
+  decide +kernel
+
 /-- The scaled affine and Bernstein power coefficients for the first diagonal interval agree
 in degrees 200 through 207. -/
 theorem diagonal00Chunk25 : ∀ i : Fin 8,
@@ -165,6 +171,41 @@ end ADMM.UnitCircle.LowerCertificate.Diagonal00
 
 namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
 
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 120 through 127. -/
+theorem coefficient_eq_block15 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 120) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 120) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 128 through 135. -/
+theorem coefficient_eq_block16 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 128) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 128) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 136 through 143. -/
+theorem coefficient_eq_block17 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 136) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 136) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 144 through 151. -/
+theorem coefficient_eq_block18 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 144) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 144) 0 := by
+  decide +kernel
+
+/-- For the substitution `t ↦ -1 + t / 4`, the scaled affine and Bernstein power
+coefficients agree in degrees 152 through 159. -/
+theorem coefficient_eq_block19 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 152) 0 =
+      Leaves.diagonalExpansion00.getD (i.val + 152) 0 := by
+  decide +kernel
+
 /-- The scaled affine and Bernstein expansion coefficients for the substitution
 `t ↦ -1 + t / 4` agree in degrees 160 through 167. -/
 theorem coefficient_eq_block20 : ∀ i : Fin 8,
@@ -180,6 +221,56 @@ namespace ADMM.UnitCircle.LowerCertificate.Diagonal00
 power coefficients agree in degrees 0 through 7. -/
 theorem coefficient_eq_block0 : ∀ i : Fin 8,
     Leaves.diagonalAffine00.getD i 0 = Leaves.diagonalExpansion00.getD i 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 8 through 15 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block1 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 8) 0 = Leaves.diagonalExpansion00.getD (i.val + 8) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 16 through 23 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block2 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 16) 0 = Leaves.diagonalExpansion00.getD (i.val + 16) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 24 through 31 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block3 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 24) 0 = Leaves.diagonalExpansion00.getD (i.val + 24) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 32 through 39 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block4 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 32) 0 = Leaves.diagonalExpansion00.getD (i.val + 32) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 40 through 47 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block5 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 40) 0 = Leaves.diagonalExpansion00.getD (i.val + 40) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 48 through 55 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block6 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 48) 0 = Leaves.diagonalExpansion00.getD (i.val + 48) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 56 through 63 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block7 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 56) 0 = Leaves.diagonalExpansion00.getD (i.val + 56) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 64 through 71 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block8 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 64) 0 = Leaves.diagonalExpansion00.getD (i.val + 64) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 72 through 79 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block9 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 72) 0 = Leaves.diagonalExpansion00.getD (i.val + 72) 0 := by
+  decide +kernel
+
+/-- The scaled affine and Bernstein coefficients agree in degrees 80 through 87 on the interval from −1 to −3/4. -/
+theorem coefficient_eq_block10 : ∀ i : Fin 8,
+    Leaves.diagonalAffine00.getD (i.val + 80) 0 = Leaves.diagonalExpansion00.getD (i.val + 80) 0 := by
   decide +kernel
 
 end ADMM.UnitCircle.LowerCertificate.Diagonal00

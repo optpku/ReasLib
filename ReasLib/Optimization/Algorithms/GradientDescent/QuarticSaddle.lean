@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa
 module
 
 public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
+public import ReasLib.Analysis.Calculus.Gradient.Hessian.Matrix
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Order.LocalExtr
 import Mathlib.Analysis.Calculus.FDeriv.Pow
@@ -249,5 +250,277 @@ theorem unit_step_tendsto_nonminimizing_stationary_point :
   exact ⟨unit_step_tendsto_origin,
     origin_hasGradientAt_zero,
     origin_not_isLocalMin⟩
+
+/-- The quartic objective has gradient `(x₁, x₂^3 - x₂)`. -/
+theorem gradient_objective_eq (x : EuclideanSpace ℝ (Fin 2)) :
+    ∇ objective x =
+      EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1 ^ 3 - x 1) := by
+  exact (hasGradientAt_objective x).gradient
+
+/-- The coordinate map `(x₁, x₂) ↦ (x₁, x₂^3 - x₂)` has derivative given by the
+diagonal matrix `diag(1, 3 x₂² - 1)`. -/
+private lemma hasFDerivAt_explicit_gradient (x : EuclideanSpace ℝ (Fin 2)) :
+    HasFDerivAt
+      (fun y : EuclideanSpace ℝ (Fin 2) ↦
+        EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1))
+      (LinearMap.toContinuousLinearMap
+        ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin))
+      x := by
+  let proj0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 ↦ ℝ) 0
+  let proj1 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 ↦ ℝ) 1
+  have h0 : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 2) ↦ y 0) proj0 x := by
+    simpa [proj0] using (PiLp.hasFDerivAt_apply 2 x 0)
+  have h1 : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 2) ↦ y 1) proj1 x := by
+    simpa [proj1] using (PiLp.hasFDerivAt_apply 2 x 1)
+  -- The second coordinate differentiates to `3 x₂² - 1`.
+  have hcube :
+      HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 2) ↦ y 1 ^ 3) (((3 : ℝ) * x 1 ^ 2) • proj1) x := by
+    simpa [pow_succ, pow_succ', mul_comm, mul_left_comm, mul_assoc] using (h1.pow 3)
+  have hcoord1 :
+      HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 2) ↦ y 1 ^ 3 - y 1)
+        (((3 : ℝ) * x 1 ^ 2 - 1) • proj1) x := by
+    simpa [sub_eq_add_neg, proj1, smul_add, add_smul, mul_smul, mul_assoc, mul_comm,
+      mul_left_comm, add_comm, add_left_comm, add_assoc] using hcube.fun_sub h1
+  rw [← hasFDerivWithinAt_univ, hasFDerivWithinAt_piLp]
+  intro i
+  fin_cases i
+  · change HasFDerivWithinAt
+        (fun y : EuclideanSpace ℝ (Fin 2) ↦
+          (EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1)).ofLp 0)
+        ((PiLp.proj 2 (fun _ : Fin 2 ↦ ℝ) 0).comp
+          (LinearMap.toContinuousLinearMap
+            ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin)))
+        Set.univ x
+    have hfun0 :
+        (fun y : EuclideanSpace ℝ (Fin 2) ↦
+          (EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1)).ofLp 0) =
+          fun y : EuclideanSpace ℝ (Fin 2) ↦ y 0 := by
+      funext y
+      simp
+    rw [hfun0]
+    have hcomp0 :
+        proj0.comp
+          (LinearMap.toContinuousLinearMap
+            ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin)) =
+          proj0 := by
+      ext y
+      simp [proj0, Matrix.toEuclideanLin, dotProduct, Fin.sum_univ_two]
+    exact (h0.hasFDerivWithinAt).congr_fderiv hcomp0.symm
+  · change HasFDerivWithinAt
+        (fun y : EuclideanSpace ℝ (Fin 2) ↦
+          (EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1)).ofLp 1)
+        ((PiLp.proj 2 (fun _ : Fin 2 ↦ ℝ) 1).comp
+          (LinearMap.toContinuousLinearMap
+            ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin)))
+        Set.univ x
+    have hfun1 :
+        (fun y : EuclideanSpace ℝ (Fin 2) ↦
+          (EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1)).ofLp 1) =
+          fun y : EuclideanSpace ℝ (Fin 2) ↦ y 1 ^ 3 - y 1 := by
+      funext y
+      simp
+    rw [hfun1]
+    have hcomp1 :
+        proj1.comp
+          (LinearMap.toContinuousLinearMap
+            ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin)) =
+          ((3 : ℝ) * x 1 ^ 2 - 1) • proj1 := by
+      ext y
+      simp [proj1, Matrix.toEuclideanLin, dotProduct, Fin.sum_univ_two]
+    exact (hcoord1.hasFDerivWithinAt).congr_fderiv hcomp1.symm
+
+/-- The derivative of the quartic gradient at `x` is represented by
+`diag(1, 3 x₂² - 1)` in the standard basis. -/
+private lemma hasFDerivAt_gradient_objective (x : EuclideanSpace ℝ (Fin 2)) :
+    HasFDerivAt (∇ objective)
+      (LinearMap.toContinuousLinearMap
+        ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin))
+      x := by
+  have hfun :
+      (∇ objective) =
+        (fun y : EuclideanSpace ℝ (Fin 2) ↦
+          EuclideanSpace.single 0 (y 0) + EuclideanSpace.single 1 (y 1 ^ 3 - y 1)) := by
+    funext y
+    exact gradient_objective_eq y
+  -- Rewrite to the explicit gradient map and differentiate that polynomial map directly.
+  rw [hfun]
+  exact hasFDerivAt_explicit_gradient x
+
+/-- The Hessian of the quartic objective is the diagonal matrix
+`diag(1, 3 x₂² - 1)`. -/
+theorem hessian_objective_eq (x : EuclideanSpace ℝ (Fin 2)) :
+    ConvexAnalysis.hessian objective x =
+      !![1, 0; 0, 3 * x 1 ^ 2 - 1] := by
+  apply Matrix.toEuclideanLin.injective
+  have hgrad :
+      fderiv ℝ (∇ objective) x =
+        LinearMap.toContinuousLinearMap
+          ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin) := by
+    exact (hasFDerivAt_gradient_objective x).fderiv
+  -- Compare the Hessian operator with the derivative of the explicit gradient map.
+  calc
+    (ConvexAnalysis.hessian objective x).toEuclideanLin =
+        (hessian objective x).toLinearMap :=
+      hessianMatrix_toEuclideanLin objective x
+    _ = ((!![1, 0; 0, 3 * x 1 ^ 2 - 1] : Matrix (Fin 2) (Fin 2) ℝ).toEuclideanLin) := by
+      rw [hessian_def]
+      exact (ContinuousLinearMap.toLinearMap_eq_iff_eq_toContinuousLinearMap _ _).2 hgrad
+
+/-- Stationarity of the quartic forces the scalar equations
+`x₁ = 0` and `x₂^3 - x₂ = 0`. -/
+private lemma stationary_coordinates {x : EuclideanSpace ℝ (Fin 2)}
+    (h : HasGradientAt objective 0 x) :
+    x 0 = 0 ∧ x 1 ^ 3 - x 1 = 0 := by
+  have hgrad : ∇ objective x = 0 := h.gradient
+  -- Read off the two scalar equations from the explicit gradient formula.
+  have hcoord0 : x 0 = 0 := by
+    have hexp0 : (∇ objective x) 0 = x 0 := by
+      simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0)
+        (gradient_objective_eq x)
+    have hzero0 : (∇ objective x) 0 = 0 := by
+      simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hgrad
+    exact hexp0.symm.trans hzero0
+  have hcoord1 : x 1 ^ 3 - x 1 = 0 := by
+    have hexp1 : (∇ objective x) 1 = x 1 ^ 3 - x 1 := by
+      simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1)
+        (gradient_objective_eq x)
+    have hzero1 : (∇ objective x) 1 = 0 := by
+      simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1) hgrad
+    exact hexp1.symm.trans hzero1
+  exact ⟨hcoord0, hcoord1⟩
+
+-- Proof sketch: the quartic polynomial is differentiable everywhere, so the stationary
+-- condition `HasGradientAt objective 0 x` is equivalent to
+-- `∇ objective x = 0`. Combine this with
+-- `gradient_objective_eq`, solve
+-- `x₁ = 0` and `x₂^3 - x₂ = x₂ (x₂^2 - 1) = 0`, and identify the resulting three points with the
+-- points `(0, 0)`, `(0, -1)`, and `(0, 1)`.
+/-- The stationary points of the quartic objective are exactly `(0, 0)`, `(0, -1)`, and
+`(0, 1)`. -/
+theorem stationary_iff (x : EuclideanSpace ℝ (Fin 2)) :
+    HasGradientAt objective 0 x ↔
+      x = 0 ∨ x = EuclideanSpace.single (1 : Fin 2) (-1 : ℝ) ∨
+        x = EuclideanSpace.single (1 : Fin 2) (1 : ℝ) := by
+  constructor
+  · intro h
+    obtain ⟨hx0, hx1⟩ := stationary_coordinates h
+    have hfactor : x 1 * (x 1 ^ 2 - 1) = 0 := by
+      nlinarith [hx1]
+    rcases mul_eq_zero.mp hfactor with hx1zero | hsq
+    · -- The vanishing second coordinate identifies the origin.
+      left
+      ext i
+      fin_cases i <;> simp [hx0, hx1zero]
+    · have hsquare : x 1 ^ 2 = 1 := by
+        linarith
+      have hsign : x 1 = 1 ∨ x 1 = -1 := by
+        have hsquare' : x 1 ^ 2 = (1 : ℝ) ^ 2 := by
+          simpa using hsquare
+        simpa using (sq_eq_sq_iff_eq_or_eq_neg.mp hsquare')
+      rcases hsign with hx1one | hx1neg
+      · right
+        right
+        ext i
+        fin_cases i <;> simp [hx0, hx1one]
+      · right
+        left
+        ext i
+        fin_cases i <;> simp [hx0, hx1neg]
+  · intro hx
+    rcases hx with rfl | rfl | rfl
+    · -- The explicit gradient formula vanishes at the origin.
+      convert hasGradientAt_objective (0 : EuclideanSpace ℝ (Fin 2)) using 1
+      ext i
+      fin_cases i <;> simp
+    · -- The explicit gradient formula vanishes at `(0, -1)`.
+      convert hasGradientAt_objective (EuclideanSpace.single (1 : Fin 2) (-1 : ℝ)) using 1
+      ext i
+      fin_cases i <;> norm_num
+    · -- The explicit gradient formula vanishes at `(0, 1)`.
+      convert hasGradientAt_objective (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) using 1
+      ext i
+      fin_cases i <;> norm_num
+
+/-- The real diagonal matrix with entries `1` and `2` is positive definite. -/
+private lemma side_hessian_posDef :
+    ((!![1, 0; 0, 2] : Matrix (Fin 2) (Fin 2) ℝ).PosDef) := by
+  -- The matrix is diagonal with strictly positive diagonal entries.
+  have hdiag :
+      (!![1, 0; 0, 2] : Matrix (Fin 2) (Fin 2) ℝ) = Matrix.diagonal ![1, 2] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  rw [hdiag]
+  exact Matrix.PosDef.diagonal (n := Fin 2) (R := ℝ) (d := ![1, 2]) (by
+    intro i
+    fin_cases i <;> norm_num)
+
+/-- If `s² = 1`, there is a positive radius within which the quartic has strictly larger
+value at every point distinct from `(0, s)`. -/
+private lemma side_strict_local_min (s : ℝ) (hs : s ^ 2 = 1) :
+    let a := EuclideanSpace.single (1 : Fin 2) s
+    ∃ ε > 0, ∀ ⦃y : EuclideanSpace ℝ (Fin 2)⦄, y ≠ a → dist y a < ε →
+      objective a < objective y := by
+  let a := EuclideanSpace.single (1 : Fin 2) s
+  have hs' : s ^ 2 = (1 : ℝ) ^ 2 := by simpa using hs
+  have hstationary : HasGradientAt objective 0 a := by
+    apply (stationary_iff a).2
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hs' with h | h
+    · exact Or.inr (Or.inr (by simp [a, h]))
+    · exact Or.inr (Or.inl (by simp [a, h]))
+  have hgradDiff := (hasFDerivAt_gradient_objective a).differentiableAt
+  have hessian_eq : ConvexAnalysis.hessian objective a = !![1, 0; 0, 2] := by
+    have ha : a 1 = s := by simp [a]
+    rw [hessian_objective_eq, ha, hs]
+    norm_num
+  have hpos : (ConvexAnalysis.hessian objective a).PosDef := by
+    rw [hessian_eq]
+    exact side_hessian_posDef
+  obtain ⟨ε, hε, hmin⟩ :=
+    ConvexAnalysis.strict_local_minimizer_of_hessian_posDef hstationary hgradDiff hpos
+  exact ⟨ε, hε, fun y ↦ hmin y⟩
+
+/-- The point `(0, -1)` is a strict local minimum of the quartic objective. -/
+theorem neg_side_strict_local_min :
+    ∃ ε > 0, ∀ ⦃y : EuclideanSpace ℝ (Fin 2)⦄,
+      y ≠ EuclideanSpace.single (1 : Fin 2) (-1 : ℝ) →
+      dist y (EuclideanSpace.single (1 : Fin 2) (-1 : ℝ)) < ε →
+      objective (EuclideanSpace.single (1 : Fin 2) (-1 : ℝ)) < objective y := by
+  exact side_strict_local_min (-1) (by norm_num)
+
+/-- The point `(0, 1)` is a strict local minimum of the quartic objective. -/
+theorem pos_side_strict_local_min :
+    ∃ ε > 0, ∀ ⦃y : EuclideanSpace ℝ (Fin 2)⦄,
+      y ≠ EuclideanSpace.single (1 : Fin 2) (1 : ℝ) →
+      dist y (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) < ε →
+      objective (EuclideanSpace.single (1 : Fin 2) (1 : ℝ)) < objective y := by
+  exact side_strict_local_min 1 (by norm_num)
+
+/-- For any real step schedule, the quartic gradient method started at `(1, 0)` stays
+on the horizontal axis `x₂ = 0`. -/
+theorem gradient_method_axis_invariant
+    (stepSize : ℕ → ℝ) (k : ℕ) :
+    (gradient_method objective stepSize
+      (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) k) 1 = 0 := by
+  induction k with
+  | zero =>
+      -- The prescribed initial point is `(1, 0)`.
+      rw [gradient_method_zero]
+      norm_num
+  | succ k hk =>
+      let xk := gradient_method objective stepSize (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) k
+      have hgradcoord : (∇ objective xk) 1 = 0 := by
+        -- On the axis `x₂ = 0`, the second gradient component vanishes as well.
+        have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1) (gradient_objective_eq xk)
+        have hexp1 : (∇ objective xk) 1 = xk 1 ^ 3 - xk 1 := by
+          simpa using this
+        have hxk1 : xk 1 = 0 := hk
+        have hcoord_rhs : xk 1 ^ 3 - xk 1 = 0 := by
+          simp [hxk1]
+        exact hexp1.trans hcoord_rhs
+      rw [gradient_method_succ]
+      -- The update subtracts a multiple of the zero second gradient component.
+      change xk 1 - stepSize k * (∇ objective xk) 1 = 0
+      rw [show xk 1 = 0 from hk, hgradcoord]
+      ring
 
 end QuarticSaddle

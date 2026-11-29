@@ -158,7 +158,7 @@ theorem mem_parts_halfPartition_iff
 
 /-- Label the two half-partition atoms by `Bool`, with `true` for the
 right half and `false` for the left half. -/
-private noncomputable def unitAddCircleHalfPartitionAtomToBool
+noncomputable def halfPartitionAtomToBool
     (A : halfPartition.parts) : Bool :=
   if (A : Subtype (MeasurableSet : Set UnitAddCircle → Prop)) = unitAddCircleRightHalfSet
     then true
@@ -166,49 +166,70 @@ private noncomputable def unitAddCircleHalfPartitionAtomToBool
 
 /-- The right-half atom is labeled by `true`. -/
 private theorem unitAddCircleHalfPartitionAtomToBool_right :
-    unitAddCircleHalfPartitionAtomToBool
+    halfPartitionAtomToBool
         ⟨unitAddCircleRightHalfSet, unitAddCircleRightHalf_mem_parts⟩ = true := by
   -- Proof comment: the defining `if` takes the right-half branch on the right-half atom itself.
-  simp [unitAddCircleHalfPartitionAtomToBool]
+  simp [halfPartitionAtomToBool]
 
 /-- The left-half atom is labeled by `false`. -/
 private theorem unitAddCircleHalfPartitionAtomToBool_left :
-    unitAddCircleHalfPartitionAtomToBool
+    halfPartitionAtomToBool
         ⟨unitAddCircleLeftHalfSet, unitAddCircleLeftHalf_mem_parts⟩ = false := by
   -- Proof comment: the left-half atom is distinct from the right-half atom.
-  simp [unitAddCircleHalfPartitionAtomToBool, unitAddCircleLeftHalfSet_ne_rightHalfSet]
+  simp [halfPartitionAtomToBool, unitAddCircleLeftHalfSet_ne_rightHalfSet]
 
 /-- The Boolean atom label is injective on the two-half partition. -/
-private theorem unitAddCircleHalfPartitionAtomToBool_injective :
-    Function.Injective unitAddCircleHalfPartitionAtomToBool := by
+theorem halfPartitionAtomToBool_injective :
+    Function.Injective halfPartitionAtomToBool := by
   intro A B hAB
   rcases eq_right_or_left_of_mem_unitAddCircleHalfPartition_parts A.2 with hA | hA
   · rcases eq_right_or_left_of_mem_unitAddCircleHalfPartition_parts B.2 with hB | hB
     · exact Subtype.ext (hA.trans hB.symm)
     · have : true = false := by
-        simpa [hA, hB, unitAddCircleHalfPartitionAtomToBool,
+        simpa [hA, hB, halfPartitionAtomToBool,
           unitAddCircleLeftHalfSet_ne_rightHalfSet] using hAB
       cases this
   · rcases eq_right_or_left_of_mem_unitAddCircleHalfPartition_parts B.2 with hB | hB
     · have : false = true := by
-        simpa [hA, hB, unitAddCircleHalfPartitionAtomToBool,
+        simpa [hA, hB, halfPartitionAtomToBool,
           unitAddCircleLeftHalfSet_ne_rightHalfSet] using hAB
       cases this
     · exact Subtype.ext (hA.trans hB.symm)
 
+/-- The Boolean label of the atom containing a circle point is true exactly on the right half. -/
+theorem halfPartitionAtomToBool_toSimpleFunc_eq_true_iff (z : UnitAddCircle) :
+    halfPartitionAtomToBool (halfPartition.toSimpleFunc z) = true ↔ z ∈ rightHalf := by
+  classical
+  have hiff :
+      z ∈ rightHalf ↔
+        ↑(halfPartition.toSimpleFunc z) = unitAddCircleRightHalfSet := by
+    constructor
+    · intro hy
+      exact congrArg Subtype.val <|
+        (mem_atom_iff_toSimpleFunc_eq halfPartition
+          (A := ⟨unitAddCircleRightHalfSet, unitAddCircleRightHalf_mem_parts⟩) (ω := z)).mp <|
+          by simpa [unitAddCircleRightHalfSet] using hy
+    · intro hEq
+      exact (mem_atom_iff_toSimpleFunc_eq halfPartition
+        (A := ⟨unitAddCircleRightHalfSet, unitAddCircleRightHalf_mem_parts⟩) (ω := z)).mpr <|
+          by
+            apply Subtype.ext
+            exact hEq
+  simpa [halfPartitionAtomToBool] using hiff.symm
+
 /-- Relabel a block word over half-partition atoms coordinatewise by
 the corresponding Boolean word. -/
-private def unitAddCircleHalfPartitionWordLabel (n : ℕ+) :
+@[expose] def halfPartitionWordLabel (n : ℕ+) :
     (Fin n → halfPartition.parts) → (Fin n → Bool) :=
-  fun w i ↦ unitAddCircleHalfPartitionAtomToBool (w i)
+  fun w i ↦ halfPartitionAtomToBool (w i)
 
 /-- Coordinatewise Boolean relabeling of half-partition words is
 injective. -/
-private theorem unitAddCircleHalfPartitionWordLabel_injective (n : ℕ+) :
-    Function.Injective (unitAddCircleHalfPartitionWordLabel n) := by
+theorem halfPartitionWordLabel_injective (n : ℕ+) :
+    Function.Injective (halfPartitionWordLabel n) := by
   intro u v huv
   funext i
-  exact unitAddCircleHalfPartitionAtomToBool_injective (congrFun huv i)
+  exact halfPartitionAtomToBool_injective (congrFun huv i)
 
 /-- The finite Boolean itinerary records visits to the right half-circle. -/
 private noncomputable def unitAddCircleHalfBlockCode
@@ -283,33 +304,18 @@ the transparent block code of the canonical half partition. -/
 private theorem unitAddCircleHalfBlockCode_eq_labelPrefixBlockCode (r : ℝ) (n : ℕ+) :
     (unitAddCircleHalfBlockCode r n : UnitAddCircle → Fin n → Bool) =
       fun x ↦
-        unitAddCircleHalfPartitionWordLabel n
+        halfPartitionWordLabel n
           (blockCode ((· + (r : UnitAddCircle)))
             (measurePreserving_add_right volume (r : UnitAddCircle)).measurable
             halfPartition n x) := by
   classical
-  funext x
-  ext i
-  -- Proof comment: each coordinate is just the Boolean label of the half-partition atom visited
-  -- at time `i`, so we reduce to the two explicit atoms of `halfPartition`.
+  funext x i
   let y : UnitAddCircle := (((· + (r : UnitAddCircle)))^[i]) x
-  simp only [unitAddCircleHalfBlockCode, unitAddCircleHalfPartitionWordLabel, blockCode, y]
-  have hiff :
-      y ∈ rightHalf ↔
-        ↑(halfPartition.toSimpleFunc y) = unitAddCircleRightHalfSet := by
-    constructor
-    · intro hy
-      exact congrArg Subtype.val <|
-        (mem_atom_iff_toSimpleFunc_eq halfPartition
-          (A := ⟨unitAddCircleRightHalfSet, unitAddCircleRightHalf_mem_parts⟩) (ω := y)).mp <|
-          by simpa [unitAddCircleRightHalfSet] using hy
-    · intro hEq
-      exact (mem_atom_iff_toSimpleFunc_eq halfPartition
-        (A := ⟨unitAddCircleRightHalfSet, unitAddCircleRightHalf_mem_parts⟩) (ω := y)).mpr <|
-          by
-            apply Subtype.ext
-            exact hEq
-  simpa [y, unitAddCircleHalfPartitionAtomToBool] using hiff
+  change (if y ∈ rightHalf then true else false) =
+    halfPartitionAtomToBool (halfPartition.toSimpleFunc y)
+  exact Bool.eq_iff_iff.mpr (by
+    rw [halfPartitionAtomToBool_toSimpleFunc_eq_true_iff]
+    by_cases hy : y ∈ rightHalf <;> simp [hy])
 
 /-- The canonical block partition of the half-circle partition has exactly the same distinct
 length-`n` words as the textbook binary coding. -/
@@ -338,7 +344,7 @@ private theorem unitAddCircleHalfPartition_block_proj (r : ℝ) (n : ℕ+) :
                   halfPartition n)).symm)
     _ = Nat.card ↥(Set.range
           (fun x ↦
-            unitAddCircleHalfPartitionWordLabel n
+            halfPartitionWordLabel n
               (blockCode ((· + (r : UnitAddCircle)))
                 (measurePreserving_add_right volume (r : UnitAddCircle)).measurable
                 halfPartition n x))) := by
@@ -347,8 +353,8 @@ private theorem unitAddCircleHalfPartition_block_proj (r : ℝ) (n : ℕ+) :
                 (blockCode ((· + (r : UnitAddCircle)))
                   (measurePreserving_add_right volume (r : UnitAddCircle)).measurable
                   halfPartition n)
-                (unitAddCircleHalfPartitionWordLabel n)
-                (unitAddCircleHalfPartitionWordLabel_injective n)
+                (halfPartitionWordLabel n)
+                (halfPartitionWordLabel_injective n)
     _ = Nat.card ↥(Set.range (unitAddCircleHalfBlockCode r n)) := by
           rw [unitAddCircleHalfBlockCode_eq_labelPrefixBlockCode]
 

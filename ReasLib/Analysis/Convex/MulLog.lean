@@ -10,6 +10,7 @@ public import ReasLib.Algebra.Ring.Identities
 public import ReasLib.Analysis.Convex.WithTopFunction
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -183,3 +184,26 @@ theorem Real.sq_sub_le_sub_mul_log_sub
       linarith
     have hmul := mul_le_mul_of_nonpos_left hlog_le_gap hgap_nonpos
     simpa [pow_two, mul_comm, mul_left_comm, mul_assoc] using hmul
+
+/-- For a nonzero denominator `u`, the weighted log ratio satisfies
+`v * log (v / u) = v * log v - v * log u`, including at `v = 0`. -/
+theorem Real.mul_log_div_eq_sub (u v : ℝ) (hu : u ≠ 0) :
+    v * Real.log (v / u) = v * Real.log v - v * Real.log u := by
+  by_cases hv : v = 0
+  · simp [hv]
+  · rw [Real.log_div hv hu, mul_sub]
+
+/-- Scalar inequality underlying KL nonnegativity: `v * log(v/u) ≥ v - u` for `u > 0`, `v ≥ 0`. -/
+theorem Real.sub_le_mul_log_div {u v : ℝ} (hu : 0 < u) (hv : 0 ≤ v) :
+    v * Real.log (v / u) ≥ v - u := by
+  rw [Real.mul_log_div_eq_sub u v hu.ne', ← mul_sub]
+  exact Real.sub_le_mul_log_sub_log hv hu.le (fun _ => hu)
+
+/-- Nonnegativity of the KL divergence `∑ v_j log(v_j/u_j)` on the simplex against a positive `u`. -/
+theorem Real.sum_mul_log_div_nonneg_of_mem_stdSimplex {m : ℕ} {v u : Fin m → ℝ}
+    (hv : v ∈ stdSimplex ℝ (Fin m)) (hu_pos : ∀ j, 0 < u j) (hu_sum : ∑ j, u j = (1 : ℝ)) :
+    0 ≤ ∑ j : Fin m, v j * Real.log (v j / u j) := by
+  have hsum : (∑ j : Fin m, (v j - u j)) ≤ ∑ j : Fin m, v j * Real.log (v j / u j) :=
+    Finset.sum_le_sum fun j _ => Real.sub_le_mul_log_div (hu_pos j) (hv.1 j)
+  rw [Finset.sum_sub_distrib, hv.2, hu_sum, sub_self] at hsum
+  exact hsum

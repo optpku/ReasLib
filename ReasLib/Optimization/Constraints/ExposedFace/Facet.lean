@@ -3,6 +3,9 @@ module
 public import Mathlib.Order.Preorder.Finite
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.Constraints.ExposedFace.ActiveConstraints
+public import ReasLib.Optimization.Constraints.ValidInequality.Normalization
+
+open scoped Matrix
 
 public section
 
@@ -127,3 +130,99 @@ theorem facet_defining_inequality_is_facet {n : ℕ} {P : Set (Fin n → ℝ)}
     {c : Fin n → ℝ} {δ : ℝ} (h : facet_defining_inequality P c δ) :
     is_facet P (face_set P c δ) :=
   h.facet
+
+section
+
+variable {k : ℕ}
+
+/-- A lower inequality `δ ≤ γ ⬝ᵥ x` is a nontrivial facet-defining inequality for `P` when
+`(-γ) ⬝ᵥ x ≤ -δ` is facet-defining and the lower inequality fails at some point of the
+nonnegative orthant. -/
+@[expose] def IsNontrivialFacetDefiningGeInequality
+    (P : Set (Fin k → ℝ))
+    (γ : Fin k → ℝ)
+    (δ : ℝ) : Prop :=
+  facet_defining_inequality P (-γ) (-δ) ∧
+    ¬ ∀ x : Fin k → ℝ, (∀ j : Fin k, 0 ≤ x j) → δ ≤ γ ⬝ᵥ x
+
+/-- A nontrivial facet-defining lower inequality is characterized by the facet condition for
+`(-γ) ⬝ᵥ x ≤ -δ` and failure of `δ ≤ γ ⬝ᵥ x` on the nonnegative orthant. -/
+theorem isNontrivialFacetDefiningGeInequality_iff
+    (P : Set (Fin k → ℝ))
+    (γ : Fin k → ℝ)
+    (δ : ℝ) :
+    IsNontrivialFacetDefiningGeInequality P γ δ ↔
+      facet_defining_inequality P (-γ) (-δ) ∧
+        ¬ ∀ x : Fin k → ℝ, (∀ j : Fin k, 0 ≤ x j) → δ ≤ γ ⬝ᵥ x :=
+  Iff.rfl
+
+/-- A nontrivial facet-defining lower inequality is equivalently a nontrivial valid lower
+inequality together with the facet condition for `(-γ) ⬝ᵥ x ≤ -δ`. -/
+theorem isNontrivialFacetDefiningGeInequality_iff_isNontrivialValidGeInequality
+    (P : Set (Fin k → ℝ))
+    (γ : Fin k → ℝ)
+    (δ : ℝ) :
+    IsNontrivialFacetDefiningGeInequality P γ δ ↔
+      facet_defining_inequality P (-γ) (-δ) ∧
+        IsNontrivialValidGeInequality P γ δ := by
+  rw [isNontrivialFacetDefiningGeInequality_iff,
+    isNontrivialValidGeInequality_iff_is_valid_inequality_neg]
+  constructor
+  · rintro ⟨hfacet, hnontrivial⟩
+    exact ⟨hfacet, facet_defining_inequality_valid hfacet, hnontrivial⟩
+  · rintro ⟨hfacet, hvalid, hnontrivial⟩
+    exact ⟨hfacet, hnontrivial⟩
+
+namespace IsNontrivialFacetDefiningGeInequality
+
+/-- A nontrivial facet-defining lower inequality is, in particular, nontrivially valid. -/
+theorem nontrivialValid
+    {P : Set (Fin k → ℝ)}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
+    IsNontrivialValidGeInequality P γ δ :=
+  (isNontrivialFacetDefiningGeInequality_iff_isNontrivialValidGeInequality P γ δ).mp h |>.2
+
+/-- Negating the coefficients and bound of a nontrivial facet-defining lower inequality
+gives a facet-defining upper inequality. -/
+theorem facetDefiningNeg
+    {P : Set (Fin k → ℝ)}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
+    facet_defining_inequality P (-γ) (-δ) :=
+  h.1
+
+/-- A nontrivial facet-defining lower inequality does not already hold on the whole nonnegative
+orthant. -/
+theorem not_validOnNonnegativeOrthant
+    {P : Set (Fin k → ℝ)}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
+    ¬ ∀ x : Fin k → ℝ, (∀ j : Fin k, 0 ≤ x j) → δ ≤ γ ⬝ᵥ x :=
+  h.2
+
+/-- For a nontrivial facet-defining lower inequality `δ ≤ γ ⬝ᵥ x`, the upper inequality
+`(-γ) ⬝ᵥ x ≤ -δ` is valid on `P`. -/
+theorem isValidInequalityNeg
+    {P : Set (Fin k → ℝ)}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
+    is_valid_inequality P (-γ) (-δ) :=
+  facet_defining_inequality_valid h.facetDefiningNeg
+
+/-- The equality section of a nontrivial facet-defining lower inequality is a facet of `P`. -/
+theorem isFacet
+    {P : Set (Fin k → ℝ)}
+    {γ : Fin k → ℝ}
+    {δ : ℝ}
+    (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
+    is_facet P (face_set P γ δ) := by
+  simpa [face_set_neg_eq] using facet_defining_inequality_is_facet h.facetDefiningNeg
+
+end IsNontrivialFacetDefiningGeInequality
+
+end

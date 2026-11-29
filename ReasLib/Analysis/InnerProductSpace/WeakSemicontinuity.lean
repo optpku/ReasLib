@@ -137,6 +137,17 @@ theorem weakLowerSemicontinuous_norm_sub_sq (d : H) :
       hcont.lowerSemicontinuous hconvex
   exact @hWeak
 
+/-- If `F : Q → Y` is continuous for the weak topologies of real inner product spaces,
+then for any `d : Y` the squared residual `q ↦ ‖F q - d‖ ^ 2` is sequentially weakly
+lower semicontinuous. -/
+theorem weakLowerSemicontinuous_residual_sq {Q : Type u} {Y : Type v}
+    [NormedAddCommGroup Q] [InnerProductSpace ℝ Q]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (F : Q → Y) (d : Y) (hF : Continuous (WeakSpace.mapFun F)) :
+    weakLowerSemicontinuous (fun q : Q ↦ ‖F q - d‖ ^ 2) :=
+  weakLowerSemicontinuous.comp_continuous_mapFun (J := fun y : Y ↦ ‖y - d‖ ^ 2)
+    (F := F) (weakLowerSemicontinuous_norm_sub_sq d) hF
+
 open scoped InnerProductSpace
 
 /-- The distance to a fixed point in a real Hilbert space is lower semicontinuous

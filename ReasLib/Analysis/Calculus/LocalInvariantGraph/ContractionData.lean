@@ -11,7 +11,7 @@ public import ReasLib.Analysis.Calculus.LocalCutoff.GraphTransform
 
 public section
 
-open scoped NNReal
+open scoped NNReal Topology
 
 universe u
 
@@ -140,5 +140,28 @@ theorem GraphTransformContractionData.fixedGraph_invariant
     exact Function.leftInverse_invFun hbij.1 u
   rw [hinverse] at hfixed_apply
   exact hfixed_apply.symm
+
+/-- A graph fixed by the explicit cutoff graph transform is forward invariant near the
+origin: the stable coordinate of the cutoff map equals the graph at the forward center
+coordinate. -/
+theorem GraphTransformContractionData.fixedGraph_eventually_invariant
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : GraphTransformContractionData (X := X) (radius := radius) (slope := slope))
+    (ζ : SmallLipschitzGraph X radius slope)
+    (hζ_fixed :
+      LocalCutoff.GraphTransform.map d.ν d.χ d.ρ d.L d.N d.lower d.linearRate
+        d.stableBound d.stableCenter d.stableFiber d.hν d.h_center_smooth
+        d.h_lower_pos d.h_lower d.hN_zero d.hL d.h_stable_bound
+        d.h_stable_lipschitz d.h_radius d.h_slope ζ = ζ) :
+    (fun u ↦ (LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N
+      (u, ζ u)).2) =ᶠ[𝓝 0] fun u ↦ ζ
+        (LocalCutoff.centerStableLinearize d.χ d.ρ d.L d.N (u, ζ u)).1 := by
+  have hζ : d.transform ζ = ζ := by
+    rw [GraphTransformContractionData.transform_apply]
+    exact hζ_fixed
+  filter_upwards [] with u
+  have hpoint := d.fixedGraph_invariant ζ hζ u
+  rw [LocalCutoff.CenterProjection.map_apply] at hpoint
+  exact hpoint.symm
 
 end LocalInvariantGraph

@@ -34,6 +34,37 @@ public theorem mem_halfSpace_iff {a x : E} {b : ℝ} :
     x ∈ halfSpace a b ↔ ⟪a, x⟫ ≤ b := by
   simp [halfSpace]
 
+/-- The closed half-space with normal `u` and offset `η` is the closed sublevel set
+of the real inner-product functional `x ↦ ⟪x, u⟫_ℝ` at `η`. -/
+public theorem halfSpace_eq_preimage_innerSLFlip (u : E) (η : ℝ) :
+    halfSpace u η = (innerSLFlip ℝ u) ⁻¹' Set.Iic η := by
+  ext x
+  change (innerSL ℝ u) x ≤ η ↔ (innerSLFlip ℝ u) x ≤ η
+  rw [innerSL_apply_apply, innerSLFlip_apply_apply, real_inner_comm x u]
+
+/-- A point `x` lies in the closed half-space with normal `u` and offset `η`
+exactly when `⟪x, u⟫_ℝ ≤ η`. -/
+public theorem mem_halfSpace_iff_inner_right {u x : E} {η : ℝ} :
+    x ∈ halfSpace u η ↔ ⟪x, u⟫ ≤ η := by
+  rw [mem_halfSpace_iff, real_inner_comm x u]
+
+@[expose] public section
+
+/-- The open half-space with normal `u` and offset `η` is the strict sublevel set
+of the real inner-product functional `x ↦ ⟪x, u⟫_ℝ` at `η`. -/
+noncomputable def openHalfSpace (u : E) (η : ℝ) : Set E :=
+  (innerSLFlip ℝ u) ⁻¹' Set.Iio η
+
+/-- A point `x` lies in the open half-space with normal `u` and offset `η`
+exactly when `⟪x, u⟫_ℝ < η`. -/
+theorem mem_openHalfSpace_iff {u x : E} {η : ℝ} :
+    x ∈ openHalfSpace u η ↔ ⟪x, u⟫ < η := by
+  rw [openHalfSpace]
+  change (innerSLFlip ℝ u) x < η ↔ _
+  rw [innerSLFlip_apply_apply]
+
+end
+
 /-- The inner-product sublevel half-space is convex: its defining inequality is preserved
 under convex combinations. -/
 public lemma convex_halfSpace_owner (a : E) (α : ℝ) : Convex ℝ (halfSpace a α) := by

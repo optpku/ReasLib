@@ -14,6 +14,7 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 import all ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionCoreAssembly
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricRawDefectEnvelope
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineCocycle
+import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformRemainder
 public section
 
 noncomputable section
@@ -1408,7 +1409,7 @@ theorem metricCenterMapRemainder_uniform
       IsCompact (Metric.closedBall (0 : ℝ) (R + 1)) :=
     isCompact_closedBall (0 : ℝ) (R + 1)
   obtain ⟨deltaTaylor, hdeltaTaylor, hTaylor⟩ :=
-    LocalCutoff.GraphTransform.uniformTranslatedFirstOrderRemainderOn
+    FiniteTaylorJet.uniformTranslatedFirstOrderRemainderOn
       hcenterMap hsourceCompact he
   let delta := min deltaTaylor 1
   have hdelta : 0 < delta := lt_min hdeltaTaylor zero_lt_one

@@ -135,3 +135,97 @@ lemma pi_fin_withDensity {n : ℕ}
                   hprod_meas
 
 end MeasureTheory.Measure
+
+namespace MeasurableEquiv
+
+/-- Splitting off the last coordinate from a finite tuple leaves
+the `Fin.castSucc` prefix in the second component. -/
+lemma piFinSuccAbove_last_snd {α : Type*} [MeasurableSpace α] {n : ℕ} :
+    Prod.snd ∘ MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ α) (Fin.last n) =
+      fun z : Fin (n + 1) → α ↦ fun i : Fin n ↦ z i.castSucc := by
+  funext z i
+  -- Proof comment: for `Fin.last`, `succAbove` is exactly `Fin.castSucc`, so the tail component is
+  -- the usual prefix of the finite tuple.
+  simp [MeasurableEquiv.piFinSuccAbove_apply, Fin.init_def]
+
+end MeasurableEquiv
+
+namespace MeasureTheory.Measure
+
+/-- Splitting the last two coordinates off a finite product law
+gives the terminal marginal, the penultimate marginal, and the `Fin.castSucc.castSucc` prefix
+product law. -/
+lemma pi_map_lastTwoPrefix
+    {α : Type*} [MeasurableSpace α] {k : ℕ} (μ : Fin (k + 2) → Measure α) [∀ i : Fin (k + 2), SigmaFinite (μ i)] :
+    Measure.map
+      (fun z : Fin (k + 2) → α ↦
+        (z (Fin.last (k + 1)),
+          (z (Fin.castSucc (Fin.last k)), fun i : Fin k ↦ z i.castSucc.castSucc)))
+      (Measure.pi μ) =
+        (μ (Fin.last (k + 1))).prod
+          ((μ (Fin.castSucc (Fin.last k))).prod
+            (Measure.pi fun i : Fin k ↦ μ i.castSucc.castSucc)) := by
+  let eLast : (Fin (k + 2) → α) ≃ᵐ α × (Fin (k + 1) → α) :=
+    MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 2) ↦ α) (Fin.last (k + 1))
+  let eHead : (Fin (k + 1) → α) ≃ᵐ α × (Fin k → α) :=
+    MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 1) ↦ α) (Fin.last k)
+  let μPrefix : Fin (k + 1) → Measure α := fun i ↦ μ i.castSucc
+  have hsplit :
+      (fun z : Fin (k + 2) → α ↦
+        (z (Fin.last (k + 1)),
+          (z (Fin.castSucc (Fin.last k)), fun i : Fin k ↦ z i.castSucc.castSucc))) =
+        (fun q : α × (Fin (k + 1) → α) ↦ (q.1, eHead q.2)) ∘ eLast := by
+    funext z
+    apply Prod.ext
+    · simp [eLast, MeasurableEquiv.piFinSuccAbove_apply, Fin.init_def]
+    · apply Prod.ext
+      · simp [eLast, eHead, MeasurableEquiv.piFinSuccAbove_apply, Fin.init_def]
+      · ext i
+        simp [eLast, eHead, MeasurableEquiv.piFinSuccAbove_apply, Fin.init_def]
+  have hLast :
+      Measure.map eLast (Measure.pi μ) =
+        (μ (Fin.last (k + 1))).prod (Measure.pi μPrefix) := by
+    -- Proof comment: the first split isolates the terminal coordinate and leaves the cast-succ
+    -- prefix under the finite product law.
+    simpa [eLast, μPrefix, Fin.succAbove_last] using
+      (measurePreserving_piFinSuccAbove μ (Fin.last (k + 1))).map_eq
+  have hHead :
+      Measure.map eHead (Measure.pi μPrefix) =
+        (μ (Fin.castSucc (Fin.last k))).prod
+          (Measure.pi fun i : Fin k ↦ μ i.castSucc.castSucc) := by
+    -- Proof comment: the second split repeats the same `Fin.last` factorization on the remaining
+    -- prefix product law.
+    simpa [eHead, μPrefix, Fin.succAbove_last] using
+      (measurePreserving_piFinSuccAbove μPrefix (Fin.last k)).map_eq
+  calc
+    Measure.map
+        (fun z : Fin (k + 2) → α ↦
+          (z (Fin.last (k + 1)),
+          (z (Fin.castSucc (Fin.last k)), fun i : Fin k ↦ z i.castSucc.castSucc)))
+        (Measure.pi μ)
+        =
+      Measure.map (fun q : α × (Fin (k + 1) → α) ↦ (q.1, eHead q.2))
+        (Measure.map eLast (Measure.pi μ)) := by
+          rw [hsplit, Measure.map_map
+            (show Measurable (fun q : α × (Fin (k + 1) → α) ↦ (q.1, eHead q.2)) by
+              exact measurable_fst.prodMk (eHead.measurable.comp measurable_snd))
+            eLast.measurable]
+    _ = Measure.map (fun q : α × (Fin (k + 1) → α) ↦ (q.1, eHead q.2))
+          ((μ (Fin.last (k + 1))).prod (Measure.pi μPrefix)) := by
+            rw [hLast]
+    _ = (μ (Fin.last (k + 1))).prod (Measure.map eHead (Measure.pi μPrefix)) := by
+          have hmap :=
+            (Measure.map_prod_map
+              (μa := μ (Fin.last (k + 1)))
+              (μc := Measure.pi μPrefix)
+              (f := fun x : α ↦ x)
+              (g := eHead)
+              measurable_id eHead.measurable).symm
+          rw [Measure.map_id'] at hmap
+          exact hmap
+    _ = (μ (Fin.last (k + 1))).prod
+          ((μ (Fin.castSucc (Fin.last k))).prod
+            (Measure.pi fun i : Fin k ↦ μ i.castSucc.castSucc)) := by
+          rw [hHead]
+
+end MeasureTheory.Measure

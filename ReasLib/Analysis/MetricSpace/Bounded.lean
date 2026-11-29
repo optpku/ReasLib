@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Group.Bounded
+import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.Bounded
 
@@ -64,5 +66,34 @@ theorem Metric.isBounded_range_of_norm_sub_sq_le {E : Type*} [SeminormedAddCommG
     (hv : ∀ k, ‖v k - xStar‖ ^ 2 ≤ 2 * D) :
     Bornology.IsBounded (Set.range v) :=
   Metric.isBounded_closedBall.subset (Metric.range_subset_closedBall_of_norm_sub_sq_le xStar D v hv)
+
+open Filter
+open scoped Topology
+
+universe u
+
+variable {H : Type u}
+
+/-- A sequence in a normed additive commutative group has bounded range if its distances
+to one fixed point converge. -/
+lemma bounded_range_of_convergent_distance_to_point [NormedAddCommGroup H] {x : ℕ → H} {z : H}
+    (hz : ∃ l : ℝ, Tendsto (fun n ↦ ‖x n - z‖) atTop (𝓝 l)) :
+    Bornology.IsBounded (Set.range x) := by
+  rcases hz with ⟨l, hl⟩
+  have hdist_bounded :
+      Bornology.IsBounded (Set.range fun n ↦ ‖x n - z‖) :=
+    Metric.isBounded_range_of_tendsto _ hl
+  rcases (isBounded_iff_forall_norm_le (s := Set.range fun n ↦ ‖x n - z‖)).mp
+      hdist_bounded with ⟨R, hR⟩
+  rw [isBounded_iff_forall_norm_le]
+  refine ⟨R + ‖z‖, ?_⟩
+  rintro y ⟨n, rfl⟩
+  have hRn : ‖x n - z‖ ≤ R := by
+    simpa using hR _ (Set.mem_range_self n)
+  -- Compare `x n` with the translated point `(x n - z) + z`.
+  calc
+    ‖x n‖ = ‖(x n - z) + z‖ := by rw [sub_add_cancel]
+    _ ≤ ‖x n - z‖ + ‖z‖ := norm_add_le _ _
+    _ ≤ R + ‖z‖ := by simpa [add_comm] using add_le_add_right hRn ‖z‖
 
 end

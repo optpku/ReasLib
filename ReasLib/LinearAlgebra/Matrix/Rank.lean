@@ -1,5 +1,7 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
@@ -53,3 +55,67 @@ theorem Submodule.finrank_of_eq_mulVec_zero_set
     simp only [Set.mem_setOf_eq, Matrix.mulVecLin_apply]
   rw [hker]
   simpa using finrank_matrix_kernel_eq_ambient_sub_rank A
+
+namespace Matrix
+
+/-- A full-row-rank matrix contains an invertible square submatrix on
+some choice of columns. -/
+lemma exists_isUnit_column_submatrix_of_row_independent
+    {r : ℕ} {c : Type*} [Fintype c]
+    (N : Matrix (Fin r) c ℝ)
+    (hrows : LinearIndependent ℝ N.row) :
+    ∃ J : Fin r ↪ c, IsUnit (N.submatrix id J) := by
+  let colSpace : Submodule ℝ (Fin r → ℝ) := Submodule.span ℝ (Set.range N.col)
+  have hrank : N.rank = r := by
+    simpa using LinearIndependent.rank_matrix hrows
+  have hcol_finrank : Module.finrank ℝ colSpace = r := by
+    calc
+      Module.finrank ℝ colSpace = N.rank := by
+        simpa [colSpace] using (Matrix.rank_eq_finrank_span_cols (A := N)).symm
+      _ = r := hrank
+  obtain ⟨cols, hcols_mem, hcols_span, hcols_linear⟩ :=
+    Submodule.exists_fun_fin_finrank_span_eq ℝ (Set.range N.col)
+  let e : Fin (Module.finrank ℝ colSpace) ≃ Fin r :=
+    Fintype.equivOfCardEq (by simp [hcol_finrank])
+  let picked : Fin r → c := fun i ↦ Classical.choose (hcols_mem (e.symm i))
+  have hpicked_eq : ∀ i : Fin r, N.col (picked i) = cols (e.symm i) := by
+    intro i
+    exact Classical.choose_spec (hcols_mem (e.symm i))
+  have hpicked_linear : LinearIndependent ℝ (fun i : Fin r ↦ N.col (picked i)) := by
+    -- Reindex the selected spanning columns to `Fin r`, then rewrite them back to actual columns
+    -- of `N`.
+    have hcols_reindexed : LinearIndependent ℝ (fun i : Fin r ↦ cols (e.symm i)) := by
+      exact (linearIndependent_equiv e.symm).2 hcols_linear
+    have hEq :
+        (fun i : Fin r ↦ N.col (picked i)) = fun i : Fin r ↦ cols (e.symm i) := by
+      funext i
+      exact hpicked_eq i
+    exact hEq ▸ hcols_reindexed
+  have hpicked_injective : Function.Injective picked := by
+    intro i j hij
+    apply hpicked_linear.injective
+    simp [hij]
+  let J : Fin r ↪ c := ⟨picked, hpicked_injective⟩
+  have hsub_cols : LinearIndependent ℝ (N.submatrix id J).col := by
+    -- The chosen square submatrix has exactly the selected independent columns.
+    change LinearIndependent ℝ (fun i : Fin r ↦ N.col (picked i))
+    exact hpicked_linear
+  exact ⟨J, (Matrix.linearIndependent_cols_iff_isUnit).1 hsub_cols⟩
+
+/-- `n` linearly independent rows of `ℝ^n` annihilate only the zero
+vector. -/
+lemma eq_zero_of_independent_rows_annihilate
+    {n : ℕ}
+    {rows : Fin n → Fin n → ℝ}
+    {x : Fin n → ℝ}
+    (hrows : LinearIndependent ℝ rows)
+    (hann : ∀ i : Fin n, rows i ⬝ᵥ x = 0) :
+    x = 0 := by
+  let A : Matrix (Fin n) (Fin n) ℝ := rows
+  have hunit : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.mp hrows
+  apply Matrix.mulVec_injective_iff_isUnit.mpr hunit
+  rw [Matrix.mulVec_zero]
+  funext i
+  exact hann i
+
+end Matrix

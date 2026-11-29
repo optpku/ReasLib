@@ -64,6 +64,68 @@ theorem directional_derivative_eq_of_has_directional_derivative_at
     directional_derivative f x d = ℓ := by
   simpa [directional_derivative] using h.limUnder_eq
 
+/-- An extended-real-valued function has finite directional derivative `d` at `x` in
+direction `p` when its value at `x` is finite, its values along the ray `x + α • p`
+are finite for sufficiently small positive `α`, and the real part of the ray restriction
+has derivative `d` at `0` within `Set.Ici 0`. This includes the constant ray in direction
+`0`, whose derivative is `0`. -/
+def HasDirectionalDerivAt (f : E → EReal) (x p : E) (d : ℝ) : Prop :=
+  (f x ≠ ⊤ ∧ f x ≠ ⊥) ∧
+    (∀ᶠ α : ℝ in 𝓝[>] (0 : ℝ), f (x + α • p) ≠ ⊤ ∧ f (x + α • p) ≠ ⊥) ∧
+    HasDerivWithinAt (fun α ↦ extendedRealRealPart f (x + α • p)) d (Set.Ici (0 : ℝ)) 0
+
+variable {f : E → EReal} {x p : E} {d : ℝ}
+
+/-- A finite directional derivative requires that the function value at the base point
+be neither `⊤` nor `⊥`. -/
+theorem HasDirectionalDerivAt.mem_dom
+    (h : HasDirectionalDerivAt f x p d) : f x ≠ ⊤ ∧ f x ≠ ⊥ := by
+  exact h.1
+
+/-- A finite directional derivative forces the ray to stay in the finite-value domain for
+sufficiently small positive steps. -/
+theorem HasDirectionalDerivAt.eventually_mem_dom
+    (h : HasDirectionalDerivAt f x p d) :
+    ∀ᶠ α : ℝ in 𝓝[>] (0 : ℝ), f (x + α • p) ≠ ⊤ ∧ f (x + α • p) ≠ ⊥ := by
+  exact h.2.1
+
+/-- The real part of the ray restriction has the given right derivative at zero. -/
+theorem HasDirectionalDerivAt.hasDerivWithinAt
+    (h : HasDirectionalDerivAt f x p d) :
+    HasDerivWithinAt (fun α ↦ extendedRealRealPart f (x + α • p)) d (Set.Ici (0 : ℝ)) 0 := by
+  exact h.2.2
+
+/-- An extended-real-valued function is directionally differentiable at `x` along `p` if
+it has some finite one-sided directional derivative there. -/
+def DirectionallyDifferentiableAt (f : E → EReal) (x p : E) : Prop :=
+  ∃ d : ℝ, HasDirectionalDerivAt f x p d
+
+/-- Directional differentiability is equivalent to existence of a finite directional
+derivative at the same point and direction. -/
+theorem directionallyDifferentiableAt_iff_exists_hasDirectionalDerivAt
+    {f : E → EReal} {x p : E} :
+    DirectionallyDifferentiableAt f x p ↔ ∃ d : ℝ, HasDirectionalDerivAt f x p d :=
+  Iff.rfl
+
+/-- The finite directional derivative at a fixed point and direction is unique when it exists. -/
+theorem HasDirectionalDerivAt.unique
+    {d₁ d₂ : ℝ}
+    (h₁ : HasDirectionalDerivAt f x p d₁) (h₂ : HasDirectionalDerivAt f x p d₂) :
+    d₁ = d₂ := by
+  exact UniqueDiffWithinAt.eq_deriv (Set.Ici (0 : ℝ)) (uniqueDiffWithinAt_Ici 0)
+    h₁.hasDerivWithinAt h₂.hasDerivWithinAt
+
+/-- The zero direction is the constant ray, so every finite base point has directional derivative
+`0` along `0`. -/
+theorem HasDirectionalDerivAt.zero
+    {x : E} (hx : f x ≠ ⊤ ∧ f x ≠ ⊥) :
+    HasDirectionalDerivAt f x 0 0 := by
+  refine ⟨hx, ?_, ?_⟩
+  · exact .of_forall fun α ↦ by simpa only [smul_zero, add_zero] using hx
+  · simpa only [smul_zero, add_zero] using
+      (hasDerivWithinAt_const (c := extendedRealRealPart f x) (s := Set.Ici (0 : ℝ))
+        (x := (0 : ℝ)))
+
 end
 
 namespace ERealFunction

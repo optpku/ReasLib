@@ -8,6 +8,8 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Algebra.Order.Ring.Basic
 
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
 open scoped Matrix
 
 public section
@@ -40,6 +42,25 @@ theorem convex_primal_feasible_region {m n : ℕ}
         (mul_le_mul_of_nonneg_left (hx i) ha)
         (mul_le_mul_of_nonneg_left (hy i) hc)
     _ = b i := by rw [← add_mul, hac, one_mul]
+
+/-- The slack vector `b - A *ᵥ x` of a finite real matrix system is affine along a line. -/
+theorem primal_slack_lineMap {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (x y : Fin n → ℝ)
+    (t : ℝ) :
+    b - A *ᵥ (AffineMap.lineMap x y t) =
+      (1 - t) • (b - A *ᵥ x) + t • (b - A *ᵥ y) := by
+  -- Push the matrix action through the affine combination, then collect the rowwise slacks.
+  calc
+    b - A *ᵥ (AffineMap.lineMap x y t)
+        = b - ((1 - t) • (A *ᵥ x) + t • (A *ᵥ y)) := by
+            rw [AffineMap.lineMap_apply_module, Matrix.mulVec_add, Matrix.mulVec_smul,
+              Matrix.mulVec_smul]
+    _ = (1 - t) • (b - A *ᵥ x) + t • (b - A *ᵥ y) := by
+          ext i
+          simp
+          ring
 
 namespace primal_feasible_region
 

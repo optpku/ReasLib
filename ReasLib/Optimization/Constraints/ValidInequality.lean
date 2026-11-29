@@ -1,10 +1,14 @@
 module
 
+public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Interval.Set.Defs
 
-open scoped Matrix
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+open scoped BigOperators Matrix
 
 public section
 
@@ -17,6 +21,49 @@ theorem is_valid_inequality_iff
     {ι : Type*} [Fintype ι] {P : Set (ι → ℝ)} {c : ι → ℝ} {δ : ℝ} :
     is_valid_inequality P c δ ↔ ∀ ⦃x : ι → ℝ⦄, x ∈ P → c ⬝ᵥ x ≤ δ := by
   rfl
+
+/-- A linear inequality `α ⬝ᵥ x ≤ β` is valid on the convex hull of `S` if and only if it is
+valid on `S`. -/
+lemma is_valid_inequality_convexHull_iff
+    {n : ℕ}
+    {S : Set (Fin n → ℝ)}
+    {α : Fin n → ℝ}
+    {β : ℝ} :
+    is_valid_inequality (convexHull ℝ S) α β ↔ is_valid_inequality S α β := by
+  constructor
+  · -- Any inequality valid on the convex hull is valid on the original set by inclusion.
+    intro hvalid
+    rw [is_valid_inequality_iff] at hvalid ⊢
+    intro x hx
+    exact hvalid (subset_convexHull ℝ S hx)
+  · -- Conversely, the feasible halfspace is convex, so it contains the whole convex hull.
+    intro hvalid
+    rw [is_valid_inequality_iff] at hvalid ⊢
+    intro x hx
+    have hsubset : S ⊆ {y : Fin n → ℝ | α ⬝ᵥ y ≤ β} := by
+      intro y hy
+      exact hvalid hy
+    have hhalfspace :
+        Convex ℝ {y : Fin n → ℝ | α ⬝ᵥ y ≤ β} := by
+      intro u hu v hv a c ha hc hac
+      have hu' : α ⬝ᵥ u ≤ β := by
+        simpa using hu
+      have hv' : α ⬝ᵥ v ≤ β := by
+        simpa using hv
+      calc
+        α ⬝ᵥ (a • u + c • v) = a * (α ⬝ᵥ u) + c * (α ⬝ᵥ v) := by
+          simp [dotProduct, Finset.mul_sum, Finset.sum_add_distrib, mul_add, mul_left_comm]
+        _ ≤ a * β + c * β := by
+          have hau : a * (α ⬝ᵥ u) ≤ a * β := by
+            nlinarith [hu', ha]
+          have hcv : c * (α ⬝ᵥ v) ≤ c * β := by
+            nlinarith [hv', hc]
+          linarith
+        _ = β := by
+          calc
+            a * β + c * β = (a + c) * β := by ring
+            _ = β := by rw [hac, one_mul]
+    exact convexHull_min hsubset hhalfspace hx
 
 /-- The lower bound `β ≤ α ⬝ᵥ x` holds throughout `P` if and only if the upper bound
 `(-α) ⬝ᵥ x ≤ -β` is valid on `P`. -/

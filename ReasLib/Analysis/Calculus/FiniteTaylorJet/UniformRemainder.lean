@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.Asymptotics.UniformRemainder
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet
+public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Operations
 public import ReasLib.Analysis.Normed.CompactFiber
 public import ReasLib.Analysis.Calculus.ContDiff.CompactFiber
 public import ReasLib.Analysis.Calculus.IteratedDeriv
@@ -19,7 +20,7 @@ public section
 open Filter
 open scoped Topology
 
-universe u v w
+universe u v w x
 
 namespace FiniteTaylorJet
 
@@ -326,6 +327,91 @@ theorem along {m : ℕ} {f : Θ → E → F} {J : Θ → FiniteTaylorJet ℝ E F
       _ ≤ C * |ε| ^ q := mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow (norm_nonneg _) hnorm hq) hC
   simpa only [Real.norm_of_nonneg (Real.rpow_nonneg (abs_nonneg ε) q)] using hscalar
+
+omit [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] in
+/-- A uniform finite-jet remainder remains uniform after restricting the
+parameter set. -/
+theorem mono {m : ℕ} {f : Θ → E → F}
+    {J : Θ → FiniteTaylorJet ℝ E F m} {a : E} {K L : Set Θ} {C q : ℝ}
+    (hJ : FiniteTaylorJet.IsUniformRemainderOn f J a K C q)
+    (hLK : L ⊆ K) :
+    FiniteTaylorJet.IsUniformRemainderOn f J a L C q := by
+  obtain ⟨δ, hδ, hbound⟩ := bound hJ
+  exact (spec f J a L C q).mpr
+    ⟨δ, hδ, fun θ hθ h hh => hbound θ (hLK hθ) h hh⟩
+
+omit [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] in
+/-- Uniform finite-jet remainders are invariant under pointwise replacement
+of the function and jet families on the parameter set. -/
+theorem congr {m : ℕ} {f g : Θ → E → F}
+    {P Q : Θ → FiniteTaylorJet ℝ E F m} {a : E} {K : Set Θ} {C q : ℝ}
+    (hP : FiniteTaylorJet.IsUniformRemainderOn f P a K C q)
+    (hfun : ∀ θ ∈ K, f θ = g θ) (hjet : ∀ θ ∈ K, P θ = Q θ) :
+    FiniteTaylorJet.IsUniformRemainderOn g Q a K C q := by
+  obtain ⟨δ, hδ, hbound⟩ := bound hP
+  refine (spec g Q a K C q).mpr ⟨δ, hδ, ?_⟩
+  intro θ hθ h hh
+  rw [← hfun θ hθ, ← hjet θ hθ]
+  exact hbound θ hθ h hh
+
+variable {G : Type x} [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+omit [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] in
+/-- Postcomposition by a continuous linear map preserves a uniform remainder,
+with the coefficient scaled by the operator norm. -/
+theorem postcompContinuousLinearMap {m : ℕ} {f : Θ → E → F}
+    {J : Θ → FiniteTaylorJet ℝ E F m} {a : E} {K : Set Θ} {C q : ℝ}
+    (hJ : FiniteTaylorJet.IsUniformRemainderOn f J a K C q)
+    (L : F →L[ℝ] G) :
+    FiniteTaylorJet.IsUniformRemainderOn
+      (fun θ z => L (f θ z))
+      (fun θ => FiniteTaylorJet.postcompContinuousLinearMap L (J θ))
+      a K (‖L‖ * C) q := by
+  obtain ⟨δ, hδ, hbound⟩ := bound hJ
+  refine (spec
+    (fun θ z => L (f θ z))
+    (fun θ => FiniteTaylorJet.postcompContinuousLinearMap L (J θ))
+    a K (‖L‖ * C) q).mpr ⟨δ, hδ, ?_⟩
+  intro θ hθ h hh
+  rw [remainder_postcompContinuousLinearMap]
+  calc
+    ‖L ((J θ).remainder (f θ) a h)‖ ≤
+        ‖L‖ * ‖(J θ).remainder (f θ) a h‖ := L.le_opNorm _
+    _ ≤ ‖L‖ * (C * ‖h‖ ^ q) :=
+      mul_le_mul_of_nonneg_left (hbound θ hθ h hh) (norm_nonneg L)
+    _ = (‖L‖ * C) * ‖h‖ ^ q := by ring
+
+omit [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] in
+/-- Pairing two uniform finite-jet remainders of the same order gives a
+uniform product-valued remainder with the sum of their coefficients. -/
+theorem prod {m : ℕ} {f : Θ → E → F} {g : Θ → E → G}
+    {P : Θ → FiniteTaylorJet ℝ E F m}
+    {Q : Θ → FiniteTaylorJet ℝ E G m}
+    {a : E} {K : Set Θ} {C D q : ℝ}
+    (hP : FiniteTaylorJet.IsUniformRemainderOn f P a K C q)
+    (hQ : FiniteTaylorJet.IsUniformRemainderOn g Q a K D q) :
+    FiniteTaylorJet.IsUniformRemainderOn
+      (fun θ z => (f θ z, g θ z))
+      (fun θ => FiniteTaylorJet.prod (P θ) (Q θ))
+      a K (C + D) q := by
+  obtain ⟨δP, hδP, hPbound⟩ := bound hP
+  obtain ⟨δQ, hδQ, hQbound⟩ := bound hQ
+  refine (spec
+    (fun θ z => (f θ z, g θ z))
+    (fun θ => FiniteTaylorJet.prod (P θ) (Q θ))
+    a K (C + D) q).mpr
+      ⟨min δP δQ, lt_min hδP hδQ, ?_⟩
+  intro θ hθ h hh
+  rw [remainder_prod, Prod.norm_def]
+  calc
+    max ‖(P θ).remainder (f θ) a h‖ ‖(Q θ).remainder (g θ) a h‖ ≤
+        ‖(P θ).remainder (f θ) a h‖ + ‖(Q θ).remainder (g θ) a h‖ :=
+      max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)
+    _ ≤ C * ‖h‖ ^ q + D * ‖h‖ ^ q :=
+      add_le_add
+        (hPbound θ hθ h (hh.trans_le (min_le_left _ _)))
+        (hQbound θ hθ h (hh.trans_le (min_le_right _ _)))
+    _ = (C + D) * ‖h‖ ^ q := by ring
 
 end IsUniformRemainderOn
 

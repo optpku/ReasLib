@@ -208,6 +208,32 @@ private lemma finiteMeasureLimsup_le_of_measureLimsup_le
     simpa [hAux] using h''
   exact ENNReal.coe_le_coe.mp h'
 
+/-- If finite measures converge to `μ` on every measurable set with `μ`-null frontier,
+then the liminf of their total masses is at least `μ.mass`, and the limsup of their
+measures of each closed set `F` is at most `μ F`. -/
+theorem closedCondition_of_tendsto_on_null_frontier
+    (μs : ℕ → FiniteMeasure E) (μ : FiniteMeasure E)
+    (h :
+      ∀ A : Set E, MeasurableSet A → μ (frontier A) = 0 →
+        Tendsto (fun n ↦ μs n A) atTop (𝓝 (μ A))) :
+    μ.mass ≤ liminf (fun n ↦ (μs n).mass) atTop ∧
+      ∀ F : Set E, IsClosed F → limsup (fun n ↦ μs n F) atTop ≤ μ F := by
+  have hmass : Tendsto (fun n ↦ (μs n).mass) atTop (𝓝 μ.mass) := by
+    simpa [FiniteMeasure.mass] using h univ MeasurableSet.univ (by simp)
+  refine ⟨(hmass.liminf_eq).symm.le, ?_⟩
+  have h' : ∀ {A : Set E}, MeasurableSet A → (μ : Measure E) (frontier A) = 0 →
+      Tendsto (fun n ↦ ((μs n : Measure E) A)) atTop (𝓝 ((μ : Measure E) A)) := by
+    intro A hA hA0
+    have hA0' : μ (frontier A) = 0 := by
+      exact ENNReal.coe_eq_zero.mp (by simpa using hA0)
+    have hA' : Tendsto (fun n ↦ ENNReal.ofNNReal ((μs n) A)) atTop
+        (𝓝 (ENNReal.ofNNReal (μ A))) :=
+      (ENNReal.continuous_coe.tendsto (μ A)).comp (h A hA hA0')
+    simpa [FiniteMeasure.ennreal_coeFn_eq_coeFn_toMeasure] using hA'
+  intro F hF
+  exact finiteMeasureLimsup_le_of_measureLimsup_le hmass
+    (limsup_measure_closed_le_of_forall_tendsto_measure h' F hF)
+
 /-- Bounded `NNReal` sequences satisfy the expected limsup product upper
 bound after transport to `ENNReal`. -/
 private lemma nnrealLimsupMulLe {u v : ℕ → NNReal}

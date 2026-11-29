@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
@@ -90,6 +90,22 @@ theorem orthogonal_sup_eq_inf (K₁ K₂ : Submodule ℝ H) :
 
 end Submodule
 
+namespace Set
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- A linear subspace of a complete real inner product space is closed if and only if
+it equals its double orthogonal complement. -/
+theorem isClosed_iff_orthogonal_orthogonal_eq (K : Submodule ℝ H) :
+    IsClosed (K : Set H) ↔ Kᗮᗮ = K := by
+  rw [Submodule.orthogonal_orthogonal_eq_closure]
+  constructor
+  · exact IsClosed.submodule_topologicalClosure_eq
+  · intro hclosure
+    simpa only [hclosure] using Submodule.isClosed_topologicalClosure K
+
+end Set
+
 namespace ClosedSubmodule
 
 variable {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
@@ -144,3 +160,47 @@ lemma norm_sum_smul_sq_of_orthogonal
   simpa using haux Finset.univ
 
 end Module.Basis
+
+section BasisOrthogonality
+
+variable {𝕜 : Type*} [RCLike 𝕜]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+variable {ι : Type*}
+
+/-- If a vector is orthogonal to every vector of a finite basis of a submodule, it is
+orthogonal to every vector in the submodule. -/
+theorem Module.Basis.inner_eq_zero_of_forall_inner_eq_zero [Finite ι]
+    {L : Submodule 𝕜 E} (b : Module.Basis ι 𝕜 L) {x : E}
+    (hx : ∀ i, inner 𝕜 (b i : E) x = 0) : ∀ y : L, inner 𝕜 (y : E) x = 0 := by
+  have h : (innerSL 𝕜 x).toLinearMap.comp L.subtype = 0 := by
+    apply b.ext
+    intro i
+    change inner 𝕜 x (b i : E) = 0
+    exact inner_eq_zero_symm.mp (hx i)
+  intro y
+  apply inner_eq_zero_symm.mp
+  exact LinearMap.congr_fun h y
+
+/-- A vector belongs to the orthogonal complement of a submodule exactly when its inner
+product against each vector of the given finite basis vanishes. -/
+theorem Submodule.mem_orthogonal_iff_inner_basis_eq_zero [Finite ι]
+    (L : Submodule 𝕜 E) (b : Module.Basis ι 𝕜 L) (x : E) :
+    x ∈ Lᗮ ↔ ∀ i, inner 𝕜 (b i : E) x = 0 := by
+  constructor
+  · intro hx i
+    exact (L.mem_orthogonal x).mp hx _ (b i).property
+  · intro hx
+    rw [Submodule.mem_orthogonal]
+    intro y hy
+    exact b.inner_eq_zero_of_forall_inner_eq_zero hx ⟨y, hy⟩
+
+/-- The orthogonal complement of a submodule is the intersection of the kernels of the
+linear forms taking the inner product against each vector of the given finite basis. -/
+theorem Submodule.orthogonal_eq_iInf_ker_inner_basis [Finite ι]
+    (L : Submodule 𝕜 E) (b : Module.Basis ι 𝕜 L) :
+    Lᗮ = ⨅ i, LinearMap.ker (innerSL 𝕜 (b i : E)).toLinearMap := by
+  ext x
+  rw [L.mem_orthogonal_iff_inner_basis_eq_zero b]
+  simp [LinearMap.mem_ker]
+
+end BasisOrthogonality

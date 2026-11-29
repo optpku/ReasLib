@@ -133,6 +133,22 @@ public theorem symmetricRankOneDualPairing_sub_eq
 
 namespace RealSymmetricMatrixSpace
 
+/-- A real Hermitian matrix belongs to the real symmetric submodule for the identity form,
+with the same underlying matrix. -/
+public abbrev ofHermitian
+    (X : {X : Matrix (Fin n) (Fin n) ℝ // X.IsHermitian}) :
+    selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=
+  ⟨X.1, mem_iff_isSymm.mpr (Matrix.isHermitian_iff_isSymm.mp X.2)⟩
+
+/-- Viewing a real Hermitian matrix as an element of the identity-form symmetric submodule
+preserves its ordered eigenvalue function. -/
+public theorem eigenvalues_ofHermitian
+    (X : {X : Matrix (Fin n) (Fin n) ℝ // X.IsHermitian}) :
+    (mem_iff_isSymm.mp (ofHermitian X).property).isHermitian_of_real.eigenvalues =
+      X.2.eigenvalues := by
+  have h := (mem_iff_isSymm.mp (ofHermitian X).property).isHermitian_of_real
+  exact (h.eigenvalues_eq_eigenvalues_iff X.2).2 rfl
+
 /-- The identity matrix as an element of the real symmetric submodule. -/
 @[expose] public def identity :
     selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) :=

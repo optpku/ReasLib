@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 
@@ -10,7 +12,7 @@ public section
 
 universe u
 
-open scoped InnerProductSpace
+open scoped InnerProductSpace Matrix
 
 namespace Set
 
@@ -71,6 +73,21 @@ theorem polarSet_eq_setOf_forall_inner_le_one (C : Set 𝓗) :
   ext u
   change u ∈ Cᵒ⊙ ↔ ∀ x ∈ C, ⟪x, u⟫_ℝ ≤ 1
   exact mem_polarSet_iff_forall_inner_le_one
+
+/-- The polar set of `C` consists of the vectors `u` with `⟪u, x⟫_ℝ ≤ 1` for every
+`x ∈ C`. -/
+theorem polarSet_eq_setOf_forall_inner_left_le_one (C : Set 𝓗) :
+    Cᵒ⊙ = {u : 𝓗 | ∀ x ∈ C, ⟪u, x⟫_ℝ ≤ 1} := by
+  ext u
+  exact mem_polarSet_iff_forall_inner_left_le_one
+
+/-- In real Euclidean space, a vector `y` belongs to the polar of `C` exactly when
+`y ⬝ᵥ x ≤ 1` for every `x ∈ C`. -/
+theorem mem_polarSet_iff_dotProduct {n : ℕ} (C : Set (EuclideanSpace ℝ (Fin n)))
+    (y : EuclideanSpace ℝ (Fin n)) :
+    y ∈ Cᵒ⊙ ↔ ∀ x ∈ C, y ⬝ᵥ x ≤ 1 := by
+  simp [mem_polarSet_iff_forall_inner_left_le_one, EuclideanSpace.inner_eq_star_dotProduct,
+    dotProduct_comm]
 
 /-- The origin belongs to the polar set of every subset of a real inner product space. -/
 theorem zero_mem_polarSet (C : Set 𝓗) : (0 : 𝓗) ∈ Cᵒ⊙ := by
@@ -291,3 +308,36 @@ theorem mem_polarSetAt_iff {Q : Set E} {xBar s : E} :
   simp only [Set.vsub_singleton, Set.forall_mem_image, vsub_eq_sub]
 
 end
+
+namespace Submodule
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A vector belongs to the height-one polar set of a real submodule exactly when it belongs
+to the orthogonal complement of the submodule. -/
+theorem mem_polarSet_iff_mem_orthogonal (L : Submodule ℝ E) (x : E) :
+    x ∈ Set.polarSet (L : Set E) ↔ x ∈ Lᗮ := by
+  rw [Set.mem_polarSet_iff_forall_inner_left_le_one, Submodule.mem_orthogonal]
+  constructor
+  · intro hx y hy
+    apply inner_eq_zero_symm.mp
+    by_contra hzero
+    let t : ℝ := 2 / inner ℝ x y
+    have ht : inner ℝ x (t • y) ≤ 1 := hx (t • y) (L.smul_mem t hy)
+    have htwo : inner ℝ x (t • y) = 2 := by
+      rw [inner_smul_right]
+      exact div_mul_cancel₀ 2 hzero
+    rw [htwo] at ht
+    exact (not_le_of_gt one_lt_two) ht
+  · intro hx y hy
+    have hzero : inner ℝ x y = 0 := inner_eq_zero_symm.mp (hx y hy)
+    simp [hzero]
+
+/-- The height-one polar set of the carrier of a real submodule is the carrier of its
+orthogonal complement. -/
+theorem polarSet_eq_orthogonal (L : Submodule ℝ E) :
+    Set.polarSet (L : Set E) = (Lᗮ : Set E) := by
+  ext x
+  exact L.mem_polarSet_iff_mem_orthogonal x
+
+end Submodule

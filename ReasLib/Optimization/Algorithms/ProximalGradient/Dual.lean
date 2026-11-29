@@ -2,12 +2,15 @@ module
 
 public import ReasLib.Analysis.Convex.Conjugate.Smooth
 public import ReasLib.Analysis.Convex.Conjugate.Primal
+public import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
+import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 public import ReasLib.Analysis.Convex.Conjugate.Proper
 public import ReasLib.Optimization.Proximal.Affine
 public import ReasLib.Optimization.Proximal.Moreau
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
+public import ReasLib.Optimization.Problems.DualProximalGradient
 public import ReasLib.Analysis.Normed.Lp.PiLp
 public import ReasLib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Operator.Basic
@@ -486,6 +489,183 @@ term at the adjoint image minus the conjugate of the second term at the negative
     (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Y) :
     dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
       -conjugate_function_primal f (A.adjoint y) - conjugate_function_primal g (-y) := rfl
+
+end
+
+section
+
+open InnerProductSpace (toDualMap)
+
+variable {E : Type u} {V : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+variable (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
+
+/-- The primal-coordinate Lagrange dual objective equals the algebraic-dual objective
+evaluated at the Riesz image of the coordinate. -/
+lemma primalDualObjective_eq_dualOwner
+    (y : V) :
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
+      dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V y) := by
+  -- Express the primal formula through the two algebraic-dual terms.
+  calc
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
+        -dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V y) -
+          dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V y) := by
+          rw [dual_based_proximal_gradient_lagrange_dual_objective_primal_apply,
+            ← dual_based_proximal_gradient_dual_F_primal_apply (f := f) (A := A) (y := y),
+            ← dual_based_proximal_gradient_dual_G_primal_apply (g := g) (y := y)]
+    _ =
+        dual_based_proximal_gradient_lagrange_dual_objective
+          f g A (toDualMap ℝ V y) := by
+          rw [dual_based_proximal_gradient_lagrange_dual_objective_apply,
+            dual_based_proximal_gradient_dual_F_term_apply,
+            dual_based_proximal_gradient_dual_G_term_apply]
+
+/-- Every primal-coordinate Lagrange dual objective value is bounded above by the
+supremum over the algebraic dual. -/
+lemma dualObjective_le_dualProblemValue
+    (y : V) :
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y ≤
+      dual_based_proximal_gradient_lagrange_dual_problem_value f g A := by
+  -- Bound the value at the Riesz image by the supremum.
+  rw [dual_based_proximal_gradient_lagrange_dual_problem_value_eq_sSup]
+  calc
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
+        dual_based_proximal_gradient_lagrange_dual_objective
+          f g A (toDualMap ℝ V y) :=
+      primalDualObjective_eq_dualOwner (f := f) (g := g) (A := A) y
+    _ ≤
+        sSup
+          (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A)) := by
+          exact le_sSup ⟨toDualMap ℝ V y, rfl⟩
+
+/-- For proper lower-semicontinuous `f` whose real part is strongly convex on its effective
+domain, and proper convex `g`, the sum of the Riesz-pulled-back terms equals the negative
+Lagrange dual objective at each coordinate. -/
+lemma dualCompositeObjective_eq_negDualObjective
+    (σ : PosReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal))
+    (hg_proper : IsProperExtendedRealFunction g)
+    (hg_convex : is_convex_function g)
+    (y : V) :
+    ((fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)) +
+      (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) y =
+      -(dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y) := by
+  have hF_ne_bot :
+      dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V y) ≠ ⊥ := by
+    rw [dual_based_proximal_gradient_dual_F_primal_apply (f := f) (A := A) (y := y)]
+    exact
+      (dual_based_proximal_gradient_dual_F_primal_finite_valued
+        (σ := σ)
+        (f := f)
+        (A := A)
+        hf_proper
+        hf_closed
+        hf_strong
+        y).1
+  have hG_ne_bot :
+      dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V y) ≠ ⊥ := by
+    let hGproper :=
+      dual_based_proximal_gradient_dual_G_primal_proper
+        (g := g)
+        hg_proper
+        hg_convex
+    rw [dual_based_proximal_gradient_dual_G_primal_apply (g := g) (y := y)]
+    exact hGproper.ne_bot y
+  -- Apply the sign identity at the Riesz image.
+  calc
+    ((fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)) +
+      (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) y =
+        -dual_based_proximal_gradient_lagrange_dual_objective
+          f g A (toDualMap ℝ V y) := by
+          exact
+            DualBasedProximalGradient.sum_eq_neg_lagrange_dual_objective
+              f
+              g
+              A
+              (toDualMap ℝ V y)
+              hF_ne_bot
+              hG_ne_bot
+    _ = -(dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y) := by
+          rw [← primalDualObjective_eq_dualOwner (f := f) (g := g) (A := A) y]
+
+/-- The primal-coordinate Lagrange dual objective never takes the value `⊤` when `f` is proper
+and lower semicontinuous with strongly convex real part on its effective domain, and `g` is
+proper and convex. -/
+lemma dualObjective_ne_top
+    (σ : PosReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal))
+    (hg_proper : IsProperExtendedRealFunction g)
+    (hg_convex : is_convex_function g)
+    (y : V) :
+    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y ≠ ⊤ := by
+  have hF_finite :=
+    dual_based_proximal_gradient_dual_F_primal_finite_valued
+      (σ := σ)
+      (f := f)
+      (A := A)
+      hf_proper
+      hf_closed
+      hf_strong
+      y
+  let hGproper :=
+    dual_based_proximal_gradient_dual_G_primal_proper
+      (g := g)
+      hg_proper
+      hg_convex
+  have hnegF_ne_top : -(conjugate_function_primal f (A.adjoint y)) ≠ ⊤ := by
+    intro htop
+    exact hF_finite.1 (by simpa using congrArg Neg.neg htop)
+  have hnegG_ne_top : -(conjugate_function_primal g (-y)) ≠ ⊤ := by
+    intro htop
+    exact hGproper.ne_bot y (by simpa using congrArg Neg.neg htop)
+  -- Rewrite `q y` as a sum of two non-`⊤` terms.
+  rw [dual_based_proximal_gradient_lagrange_dual_objective_primal_apply, sub_eq_add_neg]
+  simpa using EReal.add_ne_top hnegF_ne_top hnegG_ne_top
+
+/-- The primal-coordinate Lagrange dual objective takes a value above `⊥` when `f` is proper
+and lower semicontinuous with strongly convex real part on its effective domain, and `g` is
+proper and convex. -/
+lemma exists_dualObjective_ne_bot
+    (σ : PosReal)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hf_strong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal))
+    (hg_proper : IsProperExtendedRealFunction g)
+    (hg_convex : is_convex_function g) :
+    ∃ y : V, dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y ≠ ⊥ := by
+  let hGproper :=
+    dual_based_proximal_gradient_dual_G_primal_proper
+      (g := g)
+      hg_proper
+      hg_convex
+  rcases hGproper.effective_domain_nonempty with ⟨y, hy⟩
+  refine ⟨y, ?_⟩
+  have hF_finite :=
+    dual_based_proximal_gradient_dual_F_primal_finite_valued
+      (σ := σ)
+      (f := f)
+      (A := A)
+      hf_proper
+      hf_closed
+      hf_strong
+      y
+  have hnegF_ne_bot : -(conjugate_function_primal f (A.adjoint y)) ≠ ⊥ := by
+    intro hbot
+    exact hF_finite.2.ne (by simpa using congrArg Neg.neg hbot)
+  have hGy_ne_top : conjugate_function_primal g (-y) ≠ ⊤ := by
+    simpa [effective_domain] using (mem_effective_domain.mp hy).ne
+  have hnegG_ne_bot : -(conjugate_function_primal g (-y)) ≠ ⊥ := by
+    intro hbot
+    exact hGy_ne_top (by simpa using congrArg Neg.neg hbot)
+  -- A sum of two non-`⊥` summands stays above `⊥`.
+  rw [dual_based_proximal_gradient_lagrange_dual_objective_primal_apply, sub_eq_add_neg]
+  exact EReal.add_ne_bot_iff.mpr ⟨hnegF_ne_bot, hnegG_ne_bot⟩
 
 end
 
@@ -1087,5 +1267,225 @@ theorem mem_dual_primal_x_argmax_duplication_iff
     simpa using
       dual_block_duplication_linear_adjoint_apply (E := E) (p := n) (WithLp.toLp 2 v)
   constructor <;> intro hx <;> simpa [dual_block_duplication, hadj] using hx
+
+end
+
+section
+
+open InnerProductSpace (toDualMap)
+
+variable {E : Type u} {V : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+variable (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
+
+/-- For a dual proximal-gradient problem, a primal argmax point gives the bidual evaluation
+subgradient of the conjugate at the Riesz image of A.adjoint yBar. -/
+lemma evalMemConjugateSubdifferential_of_memDualPrimalArgmax
+    {σ : PosReal}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    {yBar : V} {xBar : E}
+    (hxBar : xBar ∈ dual_proximal_gradient_primal_x_argmax f A yBar) :
+    Module.Dual.eval ℝ E xBar ∈
+      subdifferential
+        (conjugate_function f)
+        (InnerProductSpace.toDualMap ℝ E (A.adjoint yBar)) := by
+  have hf_convex : is_convex_function f :=
+    (is_convex_function_iff_convexOn_toReal (fun x _ ↦ h_problem.ne_bot x)).2
+      (h_problem.f_strongly_convex.strictConvexOn σ.2).convexOn
+  apply (eval_mem_subdifferential_conjugate_iff_isMaxOn_affine_minus
+    f h_problem.toIsProperExtendedRealFunction h_problem.f_closed hf_convex
+    (toDualMap ℝ E (A.adjoint yBar)) xBar).2
+  simpa [mem_dual_proximal_gradient_primal_x_argmax_iff,
+    InnerProductSpace.toDualMap_apply_apply, real_inner_comm] using hxBar
+
+/-- A bidual evaluation subgradient of the conjugate at the Riesz image of A.adjoint yBar
+identifies its primal point with the gradient of the real part of the primal conjugate there. -/
+lemma conjugateSubgradientEval_eqGradientPoint
+    {σ : PosReal}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    {yBar : V} {xBar : E}
+    (hx :
+      Module.Dual.eval ℝ E xBar ∈
+        subdifferential (conjugate_function f) (InnerProductSpace.toDualMap ℝ E (A.adjoint yBar))) :
+    xBar = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint yBar) := by
+  have hf_convex : is_convex_function f :=
+    (is_convex_function_iff_convexOn_toReal (fun x _ ↦ h_problem.ne_bot x)).2
+      (h_problem.f_strongly_convex.strictConvexOn σ.2).convexOn
+  have hfinite : ∀ z : E,
+      conjugate_function_primal f z ≠ ⊥ ∧ conjugate_function_primal f z < ⊤ := by
+    intro z
+    simpa using dual_based_proximal_gradient_dual_F_primal_finite_valued
+      σ f (LinearMap.id : E →ₗ[ℝ] E)
+      h_problem.toIsProperExtendedRealFunction h_problem.f_closed h_problem.f_strongly_convex z
+  have hdomain : effective_domain (conjugate_function_primal f) = Set.univ := by
+    ext z
+    simp [mem_effective_domain, (hfinite z).2]
+  have hconvex : ConvexOn ℝ Set.univ (fun z : E ↦ (conjugate_function_primal f z).toReal) := by
+    rw [← hdomain]
+    exact (is_convex_function_iff_convexOn_toReal (fun z _ ↦ (hfinite z).1)).1
+      (conjugate_function_closed_and_convex f).2
+  have hdiff := (conjugate_function_primal.isLSmoothOn_of_strongConvexOn
+    σ f h_problem.toIsProperExtendedRealFunction h_problem.f_closed h_problem.f_strongly_convex).1
+    (A.adjoint yBar) (by simp)
+  have hmem := (conjugate_function_primal.eval_mem_iff_euclideanSubdifferentialAt
+    h_problem.toIsProperExtendedRealFunction h_problem.f_closed hf_convex hfinite).1 hx
+  rw [euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt hconvex hdiff,
+    Set.mem_singleton_iff] at hmem
+  exact hmem
+
+/-- Every primal argmax point at yBar equals the gradient of the real part of the primal
+conjugate at A.adjoint yBar in a dual proximal-gradient problem. -/
+lemma dualPrimalArgmax_eqConjugateGradient
+    {σ : PosReal}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    {yBar : V} {xBar : E}
+    (hxBar : xBar ∈ dual_proximal_gradient_primal_x_argmax f A yBar) :
+    xBar = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint yBar) := by
+  exact
+    conjugateSubgradientEval_eqGradientPoint
+      (f := f)
+      (g := g)
+      (A := A)
+      h_problem
+      (evalMemConjugateSubdifferential_of_memDualPrimalArgmax
+        (f := f)
+        (g := g)
+        (A := A)
+        h_problem
+        hxBar)
+
+/-- The primal conjugate of g scaled by the reciprocal of the positive parameter L. -/
+def scaledDualConjugate (L : PosReal) : V → EReal :=
+  (((1 / L : PosReal) : EReal) • conjugate_function_primal g)
+
+/-- The primal conjugate of g evaluated at the negated argument and scaled by 1 / L. -/
+def scaledNegatedDualConjugate (L : PosReal) : V → EReal :=
+  (((1 / L : PosReal) : EReal) • fun z : V ↦ conjugate_function_primal g (-z))
+
+/-- The zero-shift dual proximal-gradient update is equivalent to the primal y-step using
+the conjugate gradient at A.adjoint v, with the same positive parameter L. -/
+lemma dualBasedDualStep_iff_memDualPrimalYStepZeroShift
+    {σ : PosReal}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    (yNext v : V) (L : PosReal) :
+    yNext ∈ dual_based_proximal_gradient_dual_step
+          (fun z : V ↦ conjugate_function_primal g (-z))
+          (fun w ↦ ∇ (fun z : V ↦ ((conjugate_function_primal f (A.adjoint z)).toReal)) w)
+          L
+          v ↔
+    yNext ∈ dual_proximal_gradient_primal_y_step
+        g
+        A
+        (∇ (fun x : E ↦ ((conjugate_function_primal f x).toReal)) (A.adjoint v))
+        v
+        L := by
+  simpa only [add_zero] using DualProximalGradient.mem_primalYStep_iff
+    σ f g A 0 h_problem.toIsProperExtendedRealFunction h_problem.f_closed h_problem.f_strongly_convex
+    h_problem.g_proper h_problem.g_closed h_problem.g_convex yNext v L
+
+/-- The dual coordinates of a primal-representation proximal-gradient trajectory form
+a dual trajectory for the Riesz pullbacks of the two split dual terms, with the same
+initial point and stepsize parameter. -/
+theorem is_dual_proximal_gradient_primal_trajectory.toDualTrajectory
+    {σ : PosReal}
+    {L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ}
+    {y0 : V} {x : ℕ → E} {y : ℕ → V}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    (htraj : is_dual_proximal_gradient_primal_trajectory f g A L y0 x y) :
+    is_dual_based_proximal_gradient_dual_trajectory
+      (fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z))
+      (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) L y y0 := by
+  let Fexp : V → EReal := fun z ↦ conjugate_function_primal f (A.adjoint z)
+  let Gexp : V → EReal := fun z ↦ conjugate_function_primal g (-z)
+  have hF_eq :
+      (fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)) = Fexp := by
+    funext z
+    exact dual_based_proximal_gradient_dual_F_primal_apply f A z
+  have hG_eq :
+      (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) = Gexp := by
+    funext z
+    exact dual_based_proximal_gradient_dual_G_primal_apply g z
+  have hFexp_eff_univ : effective_domain Fexp = Set.univ := by
+    ext z
+    constructor
+    · intro _
+      simp
+    · intro _
+      exact
+        mem_effective_domain.mpr
+          (by
+            simpa [Fexp] using
+              (dual_based_proximal_gradient_dual_F_primal_finite_valued
+                (σ := σ)
+                (f := f)
+                (A := A)
+                h_problem.toIsProperExtendedRealFunction
+                h_problem.f_closed
+                h_problem.f_strongly_convex
+                z).2)
+  refine
+    { zero_eq := htraj.zero
+      trajectory := ?_ }
+  intro k
+  constructor
+  · -- The dual smooth term is finite everywhere, so the interior-domain condition is automatic.
+    have hyk_int : y k ∈ interior (effective_domain Fexp) := by
+      rw [hFexp_eff_univ]
+      simp
+    rw [hF_eq]
+    exact hyk_int
+  · have hxk_eq :
+        x k = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint (y k)) := by
+      exact
+        dualPrimalArgmax_eqConjugateGradient
+          (f := f)
+          (g := g)
+          (A := A)
+          h_problem
+          (htraj.primal_step k)
+    have hy_step :
+        y (k + 1) ∈
+          dual_proximal_gradient_primal_y_step
+            g
+            A
+            (∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint (y k)))
+            (y k)
+            (L : PosReal) := by
+      simpa [hxk_eq] using htraj.dual_step k
+    have hy_dual :
+        y (k + 1) ∈
+          dual_based_proximal_gradient_dual_step
+            (fun z : V ↦ conjugate_function_primal g (-z))
+            (fun w ↦ ∇ (fun z : V ↦ ((conjugate_function_primal f (A.adjoint z)).toReal)) w)
+            (L : PosReal)
+            (y k) := by
+      exact
+        (dualBasedDualStep_iff_memDualPrimalYStepZeroShift
+          (f := f)
+          (g := g)
+          (A := A)
+          h_problem
+          (y (k + 1))
+          (y k)
+          (L : PosReal)).2 hy_step
+    have hy_prox :
+        y (k + 1) ∈ proximal_gradient_step Fexp Gexp (y k) (L : PosReal) := by
+      have hy_dual_exp :
+          y (k + 1) ∈
+            dual_based_proximal_gradient_dual_step
+              Gexp
+              (fun w ↦ ∇ (fun z : V ↦ (Fexp z).toReal) w)
+              (L : PosReal)
+              (y k) := by
+        simpa [Fexp, Gexp] using hy_dual
+      rw [dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step
+        Fexp
+        Gexp
+        (L : PosReal)
+        (y k)] at hy_dual_exp
+      exact hy_dual_exp
+    rw [hF_eq, hG_eq]
+    exact hy_prox
 
 end

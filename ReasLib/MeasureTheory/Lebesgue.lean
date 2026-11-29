@@ -7,6 +7,8 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+import ReasLib.MeasureTheory.Measure.NullSets
 
 /-!
 # Lebesgue measure on Euclidean space
@@ -593,5 +595,33 @@ public theorem existsUnique_measure_pi_Ioc (n : ℕ) :
     calc
       μ = Measure.pi (fun _ : Fin n ↦ (volume : Measure ℝ)) := hpi.symm
       _ = volume := volume_pi.symm
+
+/-- An almost-everywhere measurable density that is positive almost everywhere induces
+the same almost-everywhere filter as real Lebesgue measure. -/
+public theorem ae_withDensity_eq_of_ae_pos (f : ℝ → ENNReal)
+    (hf : AEMeasurable f volume) (hpos : ∀ᵐ x ∂volume, 0 < f x) :
+    ae (volume.withDensity f) = ae volume := by
+  refine Measure.ae_eq_iff_mutually_absolutelyContinuous.mpr
+    ⟨withDensity_absolutelyContinuous volume f, withDensity_absolutelyContinuous' hf ?_⟩
+  filter_upwards [hpos] with x hx
+  exact ne_of_gt hx
+
+-- Proof sketch: the set where `f = 0` has zero mass for `volume.withDensity f`; if that set has
+-- positive Lebesgue measure, then `volume` cannot be absolutely continuous with respect to the
+-- density measure.
+/-- Real Lebesgue measure is not absolutely continuous with respect to the measure induced by
+an almost-everywhere measurable density whose zero set has positive Lebesgue measure. -/
+public theorem not_absolutelyContinuous_withDensity_of_zero_set (f : ℝ → ENNReal)
+    (hf : AEMeasurable f volume) (hzero : 0 < volume {x | f x = 0}) :
+    ¬ volume ≪ volume.withDensity f := by
+  intro h
+  have hdisj : {x | f x ≠ 0} ∩ {x | f x = 0} = ∅ := by
+    ext x
+    simp
+  have h_withDensity_zero : volume.withDensity f {x | f x = 0} = 0 := by
+    rw [withDensity_apply_eq_zero' hf]
+    simp [hdisj]
+  have h_volume_zero : volume {x | f x = 0} = 0 := h h_withDensity_zero
+  exact (not_lt_of_ge (le_of_eq h_volume_zero)) hzero
 
 end MeasureTheory.Lebesgue

@@ -148,4 +148,40 @@ theorem slowCurveAmplitudeDrift (p h : ℝ → ℝ)
     ring
   exact hsum'.congr_left hcombine
 
+/-- Along the polynomial slow-graph path, the normalized amplitude has
+order-seven jet
+`1 - (13 / 2) * ε ^ 4 + (116 / 5) * ε ^ 6 - (976 / 5) * ε ^ 7`. -/
+theorem slowGraphAmplitudeJet :
+    FiniteTaylorJet.ofFunction ℝ 7
+        (fun ε : ℝ ↦
+          (observableMap (slowGraphJetPath ε)).amplitudeRatio) 0 =
+      FiniteTaylorJet.ofFunction ℝ 7
+        (fun ε : ℝ ↦
+          1 - (13 / 2) * ε ^ 4 + (116 / 5) * ε ^ 6 - (976 / 5) * ε ^ 7) 0 := by
+  have hpolynomialPath : ContDiffAt ℝ 7
+      (fun ε : ℝ ↦
+        (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4, 1 + 8 * ε ^ 3)) 0 := by
+    fun_prop
+  have hpathEq : slowGraphJetPath =
+      (fun ε : ℝ ↦
+        (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4, 1 + 8 * ε ^ 3)) := by
+    funext ε
+    exact slowGraphJetPath_apply ε
+  have hpath : ContDiffAt ℝ 7 slowGraphJetPath 0 := by
+    simpa only [hpathEq] using hpolynomialPath
+  have hpathBase : slowGraphJetPath 0 = ((0, 2, 1) : ℝ × ℝ × ℝ) := by
+    rw [slowGraphJetPath_apply]
+    norm_num
+  have hamplitudeBase := amplitudeRatio_contDiffAt 7
+  rw [← hpathBase] at hamplitudeBase
+  have hamplitude : ContDiffAt ℝ 7
+      (fun ε : ℝ ↦ (observableMap (slowGraphJetPath ε)).amplitudeRatio) 0 := by
+    exact hamplitudeBase.comp 0 hpath
+  have hpolynomial : ContDiffAt ℝ 7
+      (fun ε : ℝ ↦
+        1 - (13 / 2) * ε ^ 4 + (116 / 5) * ε ^ 6 - (976 / 5) * ε ^ 7) 0 := by
+    fun_prop
+  apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ hamplitude hpolynomial
+  simpa only [zero_add, Nat.reduceAdd] using slowGraphAmplitudeRemainderDirect
+
 end DFP.TwoLeg

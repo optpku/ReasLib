@@ -13,6 +13,36 @@ namespace ProbabilityTheory
 
 universe u
 
+/-- The matrix `p` satisfies detailed balance with respect to `π` when the weighted
+entries `p x y * π {x}` and `p y x * π {y}` agree for every pair of states. -/
+def MatrixDetailedBalance {E : Type u} [MeasurableSpace E]
+    (p : E → E → ℝ≥0∞) (π : Measure E) : Prop :=
+  ∀ x y : E, p x y * π {x} = p y x * π {y}
+
+/-- The matrix `p` is reversible if there exists a measure satisfying singleton detailed
+balance. The witnessing measure is unrestricted and may be the zero measure. -/
+def IsReversibleMatrix {E : Type u} [MeasurableSpace E]
+    (p : E → E → ℝ≥0∞) : Prop :=
+  ∃ π : Measure E, MatrixDetailedBalance p π
+
+/-- On a discrete measurable space, detailed balance is equivalent to equality of the two
+weighted singleton entries for every pair of states. -/
+theorem matrixDetailedBalance_iff
+    {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]
+    {p : E → E → ℝ≥0∞} {π : Measure E} :
+    MatrixDetailedBalance p π ↔
+      ∀ x y : E, p x y * π {x} = p y x * π {y} := by
+  rfl
+
+/-- A matrix on a discrete measurable space is reversible exactly when some measure
+satisfies singleton detailed balance for it. -/
+theorem isReversibleMatrix_iff_exists_measure
+    {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]
+    {p : E → E → ℝ≥0∞} :
+    IsReversibleMatrix p ↔
+      ∃ π : Measure E, MatrixDetailedBalance p π := by
+  rfl
+
 variable {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]
 
 open scoped Classical

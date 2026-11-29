@@ -26,21 +26,21 @@ variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 /-- The augmented-Lagrangian sequence corrected by the squared preceding step,
 weighted by the multiplier-primal constant divided by the penalty. -/
 @[expose] noncomputable def baseLyapunov (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) : ℝ :=
   stepCorrectedPotential
     (fun i ↦ ℒ[f, c; params.rho](run.point i, run.multiplier i)) run.step
-    (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+    (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
       params.multiplierBound / params.rho) k
 
 /-- The corrected potential is the augmented Lagrangian plus the weighted squared
 norm of the step at the natural-number predecessor of the index. -/
 theorem baseLyapunov_def (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) :
     run.baseLyapunov h params k =
       ℒ[f, c; params.rho](run.point k, run.multiplier k) +
-        (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * ‖run.step (k - 1)‖ ^ 2 := rfl
 
 /-- A multiplier update increases the augmented Lagrangian by the squared
@@ -64,13 +64,13 @@ theorem augmentedLagrangian_multiplier_succ_eq
 by the penalty is at most one eighth of the proximal parameter. -/
 theorem multiplierPrimalConstant_div_rho_le_beta_div_eight
     (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀) :
-    Base.multiplierPrimalConstant h params.delta params.beta params.rho
+    (params : _root_.LALM.Parameters h x₀ multiplier₀) :
+    _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho ≤
       params.beta / 8 := by
   -- Clear the positive proximal denominator in the admissibility certificate.
   have hscaled :
-      8 * Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      8 * _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound ≤ params.rho * params.beta :=
     (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.1).1
       params.multiplierPrimalConstant_le
@@ -81,7 +81,7 @@ theorem multiplierPrimalConstant_div_rho_le_beta_div_eight
 /-- On an admissible prefix, each positive-index Lyapunov step
 decreases by at least `(params.beta / 4) * ‖run.step k‖ ^ 2`. -/
 theorem baseLyapunovDescent (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N k : ℕ} (h_admissible : run.IsAdmissiblePrefix h N)
     (hk_pos : 1 ≤ k) (hk : k < N) :
@@ -97,7 +97,7 @@ theorem baseLyapunovDescent (h : EqualityConstrained.Regularity f c)
     (fun j hj ↦ hbounds.2 j (hj.trans hk.le))
   have hchange := run.augmentedLagrangianChange_le_of_bounds h k
     (hsegments k hk) (hbounds.1 k hk) heffective
-  rw [← Base.modelConstant_def h (params.delta : ℝ) (params.rho : ℝ)
+  rw [← _root_.LALM.modelConstant_def h (params.delta : ℝ) (params.rho : ℝ)
     (params.multiplierBound : ℝ)] at hchange
   have hmodelTerm :=
     mul_le_mul_of_nonneg_right params.modelConstant_le (sq_nonneg ‖run.step k‖)
@@ -117,27 +117,27 @@ theorem baseLyapunovDescent (h : EqualityConstrained.Regularity f c)
     (hsegments (k - 1) hkPrevious) (hbounds.1 k hk)
     (hbounds.1 (k - 1) hkPrevious) (hbounds.2 k hk.le)
   change ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 ≤
-    Base.multiplierPrimalConstant h params.delta params.beta params.rho
+    _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
       params.multiplierBound *
         (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) at hmultiplier
   have hmultiplierDiv :
       ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 / params.rho ≤
-        (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+        (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) *
             (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by
     have hdivided := (div_le_div_iff_of_pos_right run.rho_pos).2 hmultiplier
     calc
       ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 / params.rho ≤
-          (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+          (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound *
               (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2)) / params.rho := hdivided
-      _ = (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      _ = (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound / params.rho) *
               (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by ring
   -- Parameter admissibility makes each current-step correction cost at most `beta / 8`.
   have hcoefficient := multiplierPrimalConstant_div_rho_le_beta_div_eight h params
   have hcurrent :
-      (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * ‖run.step k‖ ^ 2 ≤
         (params.beta / 8) * ‖run.step k‖ ^ 2 :=
     mul_le_mul_of_nonneg_right hcoefficient (sq_nonneg _)
@@ -149,7 +149,7 @@ theorem baseLyapunovDescent (h : EqualityConstrained.Regularity f c)
 /-- Every positive-index Lyapunov value in an admissible prefix
 is at least the uniform Lyapunov lower bound. -/
 theorem lyapunovLowerBoundValue_le_baseLyapunov (h : EqualityConstrained.Regularity f c)
-    (params : Base.Parameters h x₀ multiplier₀)
+    (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     {N k : ℕ} (h_admissible : run.IsAdmissiblePrefix h N)
     (hk_pos : 1 ≤ k) (hk : k ≤ N) :
@@ -172,12 +172,12 @@ theorem lyapunovLowerBoundValue_le_baseLyapunov (h : EqualityConstrained.Regular
     (run.point k) (run.multiplier k) params.multiplierBound run.rho_pos hx
     hmultiplier hboundNonneg
   have hconstantNonneg :
-      0 ≤ Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      0 ≤ _root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
         params.multiplierBound := by
-    rw [Base.multiplierPrimalConstant_def]
+    rw [_root_.LALM.multiplierPrimalConstant_def]
     positivity
   have hcorrectionNonneg :
-      0 ≤ (Base.multiplierPrimalConstant h params.delta params.beta params.rho
+      0 ≤ (_root_.LALM.multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * ‖run.step (k - 1)‖ ^ 2 :=
     mul_nonneg (div_nonneg hconstantNonneg run.rho_pos.le) (sq_nonneg _)
   -- Adding the nonnegative Lyapunov correction preserves the uniform bound.

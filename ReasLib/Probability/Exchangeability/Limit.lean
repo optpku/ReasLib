@@ -866,6 +866,108 @@ theorem exchangeableAverage_limit_of_isExchangeable (hX : IsExchangeable X μ)
     G =ᵐ[μ] μ[G | tailRandomVariableMeasurableSpace X] := hG_tail.symm
     _ =ᵐ[μ] μ[Y | tailRandomVariableMeasurableSpace X] := htail_tower
 
+/-- For a coordinatewise measurable exchangeable real sequence under a probability measure,
+with integrable zeroth coordinate, conditioning that coordinate on the tail sigma-algebra
+agrees almost surely with conditioning it on the exchangeable sigma-algebra. -/
+theorem IsExchangeable.condExp_zero_tail_ae_eq_exchangeable
+    {ν : Measure Ω} {X : ℕ → Ω → ℝ} [IsProbabilityMeasure ν]
+    (hX_exchangeable : IsExchangeable X ν) (hX_meas : ∀ n, Measurable (X n))
+    (hX0_integrable : Integrable (X 0) ν) :
+    ν[X 0 | tailRandomVariableMeasurableSpace X] =ᵐ[ν]
+      ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)] := by
+  let φ : (Fin 1 → ℝ) → ℝ := fun y ↦ y 0
+  have hφ_meas : Measurable φ := by
+    simpa [φ] using measurable_pi_apply 0
+  have hφ_int : Integrable (fun ω ↦ φ (fun i ↦ X i ω)) ν := by
+    simpa [φ] using hX0_integrable
+  simpa using
+    (exchangeableAverage_limit_of_isExchangeable hX_exchangeable hX_meas hφ_meas hφ_int).1.symm
+
+/-- For a coordinatewise measurable exchangeable real sequence under a probability measure,
+with integrable zeroth coordinate, its Cesàro prefix averages converge almost surely to the
+conditional expectation of that coordinate given the exchangeable sigma-algebra. -/
+theorem IsExchangeable.tendsto_ae_prefixAverage_condExp_zero
+    {ν : Measure Ω} {X : ℕ → Ω → ℝ} [IsProbabilityMeasure ν]
+    (hX_exchangeable : IsExchangeable X ν) (hX_meas : ∀ n, Measurable (X n))
+    (hX0_integrable : Integrable (X 0) ν) :
+    ∀ᵐ ω ∂ν, Tendsto (fun n ↦ Cesaro.prefixAverage X n ω) atTop
+      (nhds (ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)] ω)) := by
+  let φ : (Fin 1 → ℝ) → ℝ := fun y ↦ y 0
+  have hφ_meas : Measurable φ := by
+    simpa [φ] using measurable_pi_apply 0
+  have hφ_int : Integrable (fun ω ↦ φ (fun i ↦ X i ω)) ν := by
+    simpa [φ] using hX0_integrable
+  have h_owner :
+      ∀ᵐ ω ∂ν,
+        Tendsto
+          (fun n ↦ exchangeableAverage n (fun y ↦ y 0) (Function.swap X ω))
+          atTop (nhds (ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)] ω)) := by
+    simpa using
+      (exchangeableAverage_limit_of_isExchangeable hX_exchangeable hX_meas hφ_meas hφ_int).2.1
+  have h_owner_shift :
+      ∀ᵐ ω ∂ν,
+        Tendsto
+          (fun n ↦ exchangeableAverage (n + 1) (fun y ↦ y 0) (Function.swap X ω))
+          atTop
+          (nhds (ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)] ω)) := by
+    filter_upwards [h_owner] with ω hω
+    exact hω.comp (tendsto_add_atTop_nat 1)
+  have h_bridge :
+      ∀ᵐ ω ∂ν, ∀ n,
+        exchangeableAverage (n + 1) (fun y ↦ y 0) (Function.swap X ω) =
+          Cesaro.prefixAverage X n ω := by
+    rw [ae_all_iff]
+    intro n
+    exact Filter.EventuallyEq.of_eq
+      (exchangeableAverage_zero_comp_swap_eq_prefixAverage X n)
+  filter_upwards [h_owner_shift, h_bridge] with ω hω hω_bridge
+  convert hω using 1
+  funext n
+  exact (hω_bridge n).symm
+
+/-- For a coordinatewise measurable exchangeable real sequence under a probability measure,
+with integrable zeroth coordinate, its Cesàro prefix averages converge in the exponent-one
+seminorm to the conditional expectation of that coordinate given the exchangeable sigma-algebra. -/
+theorem IsExchangeable.tendsto_eLpNorm_prefixAverage_condExp_zero
+    {ν : Measure Ω} {X : ℕ → Ω → ℝ} [IsProbabilityMeasure ν]
+    (hX_exchangeable : IsExchangeable X ν) (hX_meas : ∀ n, Measurable (X n))
+    (hX0_integrable : Integrable (X 0) ν) :
+    Tendsto
+      (fun n ↦
+        eLpNorm
+          (Cesaro.prefixAverage X n -
+            ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)])
+          1 ν)
+      atTop (nhds 0) := by
+  let φ : (Fin 1 → ℝ) → ℝ := fun y ↦ y 0
+  have hφ_meas : Measurable φ := by
+    simpa [φ] using measurable_pi_apply 0
+  have hφ_int : Integrable (fun ω ↦ φ (fun i ↦ X i ω)) ν := by
+    simpa [φ] using hX0_integrable
+  let G : Ω → ℝ := ν[X 0 | exchangeableSigmaAlgebra (Function.swap X)]
+  change Tendsto (fun n ↦ eLpNorm (Cesaro.prefixAverage X n - G) 1 ν) atTop (nhds 0)
+  have h_owner :
+      Tendsto
+        (fun n ↦
+          eLpNorm (exchangeableAverage n (fun y ↦ y 0) ∘ Function.swap X - G) 1 ν)
+        atTop (nhds 0) := by
+    simpa [G] using
+      (exchangeableAverage_limit_of_isExchangeable
+        hX_exchangeable hX_meas hφ_meas hφ_int).2.2.tendsto_eLpNorm
+  have h_owner_shift :
+      Tendsto
+        (fun n ↦
+          eLpNorm (exchangeableAverage (n + 1) (fun y ↦ y 0) ∘ Function.swap X - G) 1 ν)
+        atTop (nhds 0) := h_owner.comp (tendsto_add_atTop_nat 1)
+  have h_eq :
+      (fun n ↦ eLpNorm (Cesaro.prefixAverage X n - G) 1 ν) =
+        fun n ↦
+          eLpNorm (exchangeableAverage (n + 1) (fun y ↦ y 0) ∘ Function.swap X - G) 1 ν := by
+    funext n
+    rw [← exchangeableAverage_zero_comp_swap_eq_prefixAverage X n]
+  rw [h_eq]
+  exact h_owner_shift
+
 /-- For a measurable exchangeable sequence under a finite measure, the integral of the absolute
 error of the prefix permutation average of a measurable integrable finite-coordinate test
 converges to zero relative to its exchangeable conditional expectation. -/

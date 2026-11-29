@@ -6,6 +6,8 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Finset.Fin
+public import ReasLib.Analysis.Convex.Subdifferential.WithTop
+public import ReasLib.Analysis.Seminorm.DualNorm
 
 @[expose] public section
 
@@ -14,6 +16,8 @@ open scoped BigOperators Gradient
 noncomputable section
 
 universe u
+
+section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
@@ -226,3 +230,73 @@ theorem step_isMaxOn
   method.step_isMax k
 
 end FiniteBarrierSubgradientMethod
+
+end
+
+section
+
+open scoped WithTopConvexAnalysis
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- For a feasible set `P ⊆ E`, a distinguished subset `P₀`, and a norm `‖·‖ₓ`
+on `E` for each `x ∈ P₀`, `barrierSubgradientClass P P₀ pointNorm hpointNorm M` is the set
+`𝓑_M(P)` of real-valued functions on `E` whose constrained subdifferential over `P` is
+nonempty at every `x ∈ P₀` with some subgradient having `‖·‖ₓ*`-norm at most `M`. -/
+def barrierSubgradientClass
+    (P P0 : Set E) (pointNorm : P0 → Seminorm ℝ E)
+    (hpointNorm : ∀ x : P0, Seminorm.IsNorm (pointNorm x)) (M : NNReal) :
+    Set (E → ℝ) :=
+  {f | ∀ x : P0,
+      ∃ g : E,
+        g ∈ ∂[P] (fun y ↦ (f y : WithTop ℝ)) (x) ∧
+          @Seminorm.dualNorm E _ _ (pointNorm x) _ (hpointNorm x) g ≤ (M : ℝ)}
+
+-- Proof sketch: unfold `barrierSubgradientClass`; membership is exactly the pointwise bounded
+-- constrained-subgradient condition over the distinguished subset `P₀`.
+/-- Membership in `barrierSubgradientClass P P₀ pointNorm hpointNorm M` means that each
+`x ∈ P₀` admits a constrained subgradient over `P` whose dual `‖·‖ₓ*`-norm is at most `M`; the
+constrained subdifferential includes the feasibility condition `x ∈ P`. -/
+theorem mem_barrierSubgradientClass_iff
+    {P P0 : Set E} {pointNorm : P0 → Seminorm ℝ E}
+    {hpointNorm : ∀ x : P0, Seminorm.IsNorm (pointNorm x)} {M : NNReal} {f : E → ℝ} :
+    f ∈ barrierSubgradientClass P P0 pointNorm hpointNorm M ↔
+      ∀ x : P0,
+        ∃ g : E,
+          g ∈ ∂[P] (fun y ↦ (f y : WithTop ℝ)) (x) ∧
+            @Seminorm.dualNorm E _ _ (pointNorm x) _ (hpointNorm x) g ≤ (M : ℝ) := by
+  rfl
+
+end
+
+/-- The sequence `λₖ` attached to the barrier subgradient scheme is constantly equal to `1`. -/
+def barrierSubgradientLambda : ℕ → ℝ :=
+  fun _ ↦ 1
+
+-- Proof sketch: unfold `barrierSubgradientLambda`; the sequence is defined to be constant.
+/-- The sequence `barrierSubgradientLambda` satisfies `λₖ = 1` for every `k ≥ 0`. -/
+theorem barrierSubgradientLambda_apply (k : ℕ) :
+    barrierSubgradientLambda k = 1 := by
+  rfl
+
+/-- The barrier subgradient schedule `βₖ` satisfies `β₀ = β₁` and, for `k ≥ 1`,
+`βₖ = M (1 + √(k / ν))`. -/
+def barrierSubgradientBeta (M : NNReal) (ν : {ν : ℝ // 0 < ν}) : ℕ → ℝ :=
+  fun k ↦ (M : ℝ) * (1 + Real.sqrt (((max k 1 : ℕ) : ℝ) / (ν : ℝ)))
+
+-- Proof sketch: unfold `barrierSubgradientBeta` and simplify `max 0 1 = 1`.
+/-- The sequence `barrierSubgradientBeta` satisfies `β₀ = β₁`. -/
+theorem barrierSubgradientBeta_zero_eq_one
+    (M : NNReal) (ν : {ν : ℝ // 0 < ν}) :
+    barrierSubgradientBeta M ν 0 = barrierSubgradientBeta M ν 1 := by
+  simp [barrierSubgradientBeta]
+
+-- Proof sketch: unfold `barrierSubgradientBeta`; for `k ≥ 1`, the identity `max k 1 = k`
+-- gives the positive-index formula.
+/-- For `k ≥ 1`, `barrierSubgradientBeta M ν k` is exactly
+`M (1 + √(k / ν))`. -/
+theorem barrierSubgradientBeta_of_one_le
+    (M : NNReal) (ν : {ν : ℝ // 0 < ν}) {k : ℕ} (hk : 1 ≤ k) :
+    barrierSubgradientBeta M ν k =
+      (M : ℝ) * (1 + Real.sqrt ((k : ℝ) / (ν : ℝ))) := by
+  simp [barrierSubgradientBeta, max_eq_left hk]

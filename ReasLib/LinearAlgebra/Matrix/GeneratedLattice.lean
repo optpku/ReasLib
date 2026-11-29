@@ -275,3 +275,46 @@ theorem span_cols_eq_iff_exists_unimodular_right_mul
 
 end Theorem91
 end
+
+@[expose] public section
+
+/-- The coordinate matrix of a Euclidean basis in the standard orthonormal basis. -/
+noncomputable def Module.Basis.euclideanCoordinateMatrix
+    {n : ℕ}
+    (b : Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) : Matrix (Fin n) (Fin n) ℝ :=
+  (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.toMatrix b
+
+/-- The column at `j` of the standard coordinate matrix represents the basis vector `b j`. -/
+lemma Module.Basis.euclideanCoordinateMatrix_col_toLp
+    {n : ℕ}
+    (b : Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)))
+    (j : Fin n) :
+    WithLp.toLp 2 ((Module.Basis.euclideanCoordinateMatrix b).col j) = b j := by
+  -- The standard Euclidean basis representation evaluates coordinatewise.
+  ext i
+  simp [Module.Basis.euclideanCoordinateMatrix, Basis.toMatrix_apply]
+
+/-- The determinant of a Euclidean basis’s standard coordinate matrix is a unit. -/
+lemma Module.Basis.isUnit_det_euclideanCoordinateMatrix
+    {n : ℕ}
+    (b : Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) :
+    IsUnit (Module.Basis.euclideanCoordinateMatrix b).det := by
+  -- This is exactly the change-of-basis determinant, which is a unit for any two bases.
+  simpa [Module.Basis.euclideanCoordinateMatrix, Module.Basis.det_apply] using
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.isUnit_det b
+
+/-- Under the Euclidean coordinate equivalence, the column lattice of the standard coordinate
+matrix maps to the integer span of the basis. -/
+lemma Module.Basis.image_euclideanCoordinateMatrix_lattice
+    {n : ℕ}
+    (b : Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) :
+    (EuclideanSpace.equiv (Fin n) ℝ).symm '' matrix_generated_lattice (Module.Basis.euclideanCoordinateMatrix b) =
+      Submodule.span ℤ (Set.range b) := by
+  rw [image_span_cols_eq_euclidean_span_cols]
+  have hcolumns :
+      (EuclideanSpace.equiv (Fin n) ℝ).symm ∘ (Module.Basis.euclideanCoordinateMatrix b).col = b := by
+    funext j
+    simpa using Module.Basis.euclideanCoordinateMatrix_col_toLp b j
+  rw [hcolumns]
+
+end

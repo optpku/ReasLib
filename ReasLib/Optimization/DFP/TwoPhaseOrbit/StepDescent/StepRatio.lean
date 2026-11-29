@@ -153,8 +153,12 @@ end DFP.TwoLeg.SlowCurve
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Unbundled compatibility form of
-`DFP.TwoLeg.SlowCurve.phaseStepRatioUniformBound`. -/
+/-- For coordinates whose graph is locally forward invariant under the two-leg
+DFP state map and satisfies the prescribed fifth-order remainder bounds, the
+squared step norm divided by predicted decrease differs from the prescribed
+phase ratio by at most a positive constant times the current cycle scale.
+The bound is uniform over sufficiently small positive initial scales, all
+cycles, and both phases. -/
 theorem slowCurvePhaseStepRatioUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]

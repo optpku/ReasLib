@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.SupportFunction.ExtendedReal
 public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Convex.Body
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.Compact
@@ -79,5 +80,63 @@ lemma support_function_primal_active_face_convex
   simpa [Set.setOf_and, Set.inter_comm] using hK_convex.inter hhyperplane
 
 end SupportFunction
+
+end
+
+@[expose] public section
+
+namespace ConvexBody
+
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The real-valued support function of `Q₂` is the `toReal` projection of its extended-real
+primal support function. At `v`, this is the maximum of the pairing with `v` over `Q₂`. -/
+noncomputable abbrev supportFunctionReal (Q2 : ConvexBody E) : E → ℝ :=
+  fun v ↦ (SupportFunction.support_function_primal (Q2 : Set E) v).toReal
+
+/-- The real support value of `Q₂` at `v` is the real projection of its primal support value. -/
+@[simp] theorem supportFunctionReal_apply (Q2 : ConvexBody E) (v : E) :
+    Q2.supportFunctionReal v = (SupportFunction.support_function_primal (Q2 : Set E) v).toReal :=
+  rfl
+
+/-- The linear functional `s ↦ ⟪s, x⟫` attains its maximum on the convex body `C`. -/
+theorem exists_isMaxOn_inner (C : ConvexBody E) (x : E) :
+    ∃ s ∈ (C : Set E), IsMaxOn (fun t : E ↦ inner ℝ t x) (C : Set E) s := by
+  have hcont : Continuous (fun t : E ↦ inner ℝ t x) := continuous_id.inner continuous_const
+  exact C.isCompact.exists_isMaxOn C.nonempty hcont.continuousOn
+
+/-- The real support value of a convex body `C` at `x` is the supremum of the inner products
+`⟪s, x⟫` over `s ∈ C`. -/
+theorem supportFunctionReal_eq_sSup_inner (C : ConvexBody E) (x : E) :
+    C.supportFunctionReal x = sSup ((fun s : E ↦ inner ℝ s x) '' (C : Set E)) := by
+  obtain ⟨s, hsC, hsMax⟩ := C.exists_isMaxOn_inner x
+  have hsGreatestReal :
+      IsGreatest ((fun t : E ↦ inner ℝ t x) '' (C : Set E)) (inner ℝ s x) := by
+    refine ⟨⟨s, hsC, rfl⟩, ?_⟩
+    rintro _ ⟨t, htC, rfl⟩
+    exact hsMax htC
+  have hsSupReal :
+      sSup ((fun t : E ↦ inner ℝ t x) '' (C : Set E)) = inner ℝ s x :=
+    hsGreatestReal.csSup_eq
+  have hsGreatestEReal :
+      IsGreatest ((fun t : E ↦ (inner ℝ t x : EReal)) '' (C : Set E)) (inner ℝ s x : EReal) := by
+    simpa only [Set.image_image] using
+      (EReal.coe_strictMono.map_isGreatest).2 hsGreatestReal
+  have hsSupEReal :
+      sSup ((fun t : E ↦ (inner ℝ t x : EReal)) '' (C : Set E)) = (inner ℝ s x : EReal) :=
+    hsGreatestEReal.csSup_eq
+  calc
+    C.supportFunctionReal x = (SupportFunction.support_function_primal (C : Set E) x).toReal :=
+      C.supportFunctionReal_apply x
+    _ = (sSup ((fun t : E ↦ (inner ℝ t x : EReal)) '' (C : Set E))).toReal := by
+      rw [SupportFunction.support_function_primal_apply_eq_sSup]
+    _ = inner ℝ s x := by
+      rw [hsSupEReal, EReal.toReal_coe]
+    _ = sSup ((fun t : E ↦ inner ℝ t x) '' (C : Set E)) := hsSupReal.symm
+
+
+end ConvexBody
 
 end

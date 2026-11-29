@@ -1,0 +1,35 @@
+module
+
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Topology.ContinuousMap.Basic
+
+@[expose] public section
+
+noncomputable section
+
+open Metric
+open scoped ContinuousMap
+
+namespace Circle
+
+/-- Every point of the unit circle lies in the closed unit disk of `ℂ`, since its norm is one. -/
+theorem mem_closedUnitDisk (z : Circle) : (z : ℂ) ∈ closedBall (0 : ℂ) 1 := by
+  change dist (z : ℂ) 0 ≤ 1
+  simp [Circle.norm_coe z]
+
+/-- The continuous boundary inclusion of the unit circle into the closed unit disk. -/
+def toClosedUnitDisk : C(Circle, closedBall (0 : ℂ) 1) where
+  toFun z := ⟨z, mem_closedUnitDisk z⟩
+  continuous_toFun := continuous_subtype_val.subtype_mk mem_closedUnitDisk
+
+/-- The boundary inclusion preserves the underlying complex coordinate. -/
+@[simp] theorem toClosedUnitDisk_apply (z : Circle) : ((toClosedUnitDisk z : _) : ℂ) = z :=
+  rfl
+
+/-- A retraction of the closed unit disk onto its boundary fixes each boundary point. -/
+theorem retraction_apply_eq (z : Circle) (r : C(closedBall (0 : ℂ) 1, Circle))
+    (hret : r.comp toClosedUnitDisk = ContinuousMap.id Circle) :
+    r (toClosedUnitDisk z) = z :=
+  ContinuousMap.congr_fun hret z
+
+end Circle

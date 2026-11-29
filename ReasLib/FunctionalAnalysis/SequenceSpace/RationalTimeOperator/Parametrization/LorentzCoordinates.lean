@@ -184,14 +184,20 @@ theorem negativeCoordinate_apply (d : C0Seq) (hd : d ≠ 0) (a : L1Seq) (t : ℝ
     field_simp [hq]
     ring
 
+/-- The point represented by `a` with prescribed positive Lorentz coordinate `s`,
+obtained by adjusting the scalar parameter by the pairing with `d`. -/
+@[expose]
+noncomputable def fixedPositivePoint {d : C0Seq} (a : L1Seq) (s : ℝ) :
+    parametrizedSubspace d :=
+  parametrizedPoint d a (2 * s - C0Seq.pairingL d a)
+
 /-- Choosing `t = 2 * p - C0Seq.pairingL d a` makes the positive Lorentz
 coordinate of `parametrizedPoint d a t` equal to `p`. -/
 theorem positiveCoordinate_fixedPositive (d : C0Seq) (hd : d ≠ 0)
     (a : L1Seq) (p : ℝ) :
-    positiveCoordinate d hd
-        (parametrizedPoint d a (2 * p - C0Seq.pairingL d a)) = p := by
+    positiveCoordinate d hd (fixedPositivePoint a p) = p := by
   -- Evaluate the positive coordinate, then cancel the pairing terms.
-  rw [positiveCoordinate_apply]
+  rw [fixedPositivePoint, positiveCoordinate_apply]
   ring
 
 /-- At the parameter `2 * p - C0Seq.pairingL d a` prescribing positive coordinate `p`,
@@ -199,12 +205,11 @@ the negative Lorentz coordinate has interval component `L1Seq.intervalCoordinate
 and scalar component `p - C0Seq.pairingL d a`. -/
 theorem negativeCoordinate_fixedPositive (d : C0Seq) (hd : d ≠ 0)
     (a : L1Seq) (p : ℝ) :
-    negativeCoordinate d hd
-        (parametrizedPoint d a (2 * p - C0Seq.pairingL d a)) =
+    negativeCoordinate d hd (fixedPositivePoint a p) =
       HilbertProd2.mk (L1Seq.intervalCoordinateOperator a)
         (p - C0Seq.pairingL d a) := by
   -- Evaluate the negative coordinate and normalize its scalar component.
-  rw [negativeCoordinate_apply]
+  rw [fixedPositivePoint, negativeCoordinate_apply]
   apply congrArg (HilbertProd2.mk (L1Seq.intervalCoordinateOperator a))
   ring
 

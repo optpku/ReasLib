@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricHigherOrderHolonomicity
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionHolonomicBridge
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.HolonomicTopSection
+public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.HolonomicTopSectionCertificate
 import all ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricPicardCertificate
 public section
 
@@ -26,90 +27,9 @@ namespace LocalInvariantGraph
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Supporting fact: a fixed metric graph has compactly supported stable
-components. -/
-theorem metricFixedGraph_hasCompactSupport
-    [CompleteSpace X]
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope)
-    (hfixed : d.transform ζ = ζ) :
-    HasCompactSupport (ζ : ℝ → X) := by
-  have hinverse_def : d.inverseCenter ζ = Function.invFun (d.centerMap ζ) := by
-    exact d.inverseCenter_eq ζ
-  have hcenter_def : d.centerMap ζ =
-      fun u ↦ u + (d.R (u, ζ u)).1 := by
-    exact d.centerMap_eq ζ
-  -- Evaluate the fixed-point equation at the inverse center and cancel the center map.
-  have hfixed_apply (u : ℝ) :
-      ζ u = d.L (ζ (d.inverseCenter ζ u)) +
-        (d.R (d.inverseCenter ζ u, ζ (d.inverseCenter ζ u))).2 := by
-    have hpoint := d.fixedGraph_equation ζ hfixed (d.inverseCenter ζ u)
-    have hright : d.centerMap ζ (Function.invFun (d.centerMap ζ) u) = u :=
-      Function.rightInverse_invFun (d.centerMap_bijective ζ).2 u
-    rw [hinverse_def] at hpoint
-    rw [hright] at hpoint
-    simpa only [hinverse_def] using hpoint
-  obtain ⟨Rr, hRr_nonneg, hRr⟩ := d.hR_support.isBounded.subset_ball_lt
-    0 (0 : ℝ × X)
-  let R : ℝ := Rr
-  have hR_nonneg : 0 ≤ R := by
-    dsimp only [R]
-    exact hRr_nonneg.le
-  -- Outside the support ball, the remainder vanishes and the center coordinate is the identity.
-  apply HasCompactSupport.intro (isCompact_closedBall (0 : ℝ) R)
-  intro u hu
-  have hR_le : R ≤ |u| := by
-    have hR_lt : R < |u| := by
-      simpa only [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs, not_le] using hu
-    exact hR_lt.le
-  have hR_point : R ≤ ‖(u, ζ u)‖ := by
-    calc
-      R ≤ |u| := hR_le
-      _ = ‖u‖ := (Real.norm_eq_abs u).symm
-      _ ≤ ‖(u, ζ u)‖ := by
-        simpa only [Prod.fst] using (norm_fst_le (u, ζ u))
-  have hR_zero_at_u : d.R (u, ζ u) = 0 := by
-    apply image_eq_zero_of_notMem_tsupport
-    intro hmem
-    have hmem_ball := hRr hmem
-    have hpoint_lt : ‖(u, ζ u)‖ < Rr := by
-      simpa only [Metric.mem_ball, dist_zero_right] using hmem_ball
-    have hpoint_lt_R : ‖(u, ζ u)‖ < R := by
-      simpa only [R] using hpoint_lt
-    exact (not_lt_of_ge hR_point) hpoint_lt_R
-  have hcenter_id : d.centerMap ζ u = u := by
-    rw [hcenter_def]
-    dsimp only
-    rw [hR_zero_at_u]
-    simp only [Prod.fst_zero, add_zero]
-  have hinverse : d.inverseCenter ζ u = u := by
-    apply (d.centerMap_bijective ζ).1
-    have hright : d.centerMap ζ (Function.invFun (d.centerMap ζ) u) = u :=
-      Function.rightInverse_invFun (d.centerMap_bijective ζ).2 u
-    rw [hinverse_def, hright, hcenter_id]
-  have hR_zero : d.R (d.inverseCenter ζ u, ζ (d.inverseCenter ζ u)) = 0 := by
-    rw [hinverse]
-    exact hR_zero_at_u
-  have hnorm : ‖ζ u‖ ≤ (d.linearRate : ℝ) * ‖ζ u‖ := by
-    have hfixed_u := hfixed_apply u
-    rw [hinverse] at hfixed_u
-    calc
-      ‖ζ u‖ = ‖d.L (ζ u) + (d.R (u, ζ u)).2‖ := by
-        exact congrArg norm hfixed_u
-      _ = ‖d.L (ζ u)‖ := by rw [hR_zero_at_u, Prod.snd_zero, add_zero]
-      _ ≤ ‖d.L‖ * ‖ζ u‖ := d.L.le_opNorm _
-      _ ≤ (d.linearRate : ℝ) * ‖ζ u‖ :=
-        mul_le_mul_of_nonneg_right d.hL (norm_nonneg _)
-  -- Strict contraction of the stable linear block forces the exterior graph value to be zero.
-  have hlinearRate_real : (d.linearRate : ℝ) < 1 := by
-    exact_mod_cast d.hlinearRate
-  have hnorm_zero : ‖ζ u‖ = 0 := by
-    nlinarith [hlinearRate_real, norm_nonneg (ζ u)]
-  exact norm_eq_zero.mp hnorm_zero
-
-/-- Supporting fact: a holonomic certificate supplies, at every positive
-order, a continuous top section whose predecessor Taylor coefficient has the required
-derivative.  This is the precise regularity datum missing from a metric fixed-point equation. -/
+/-- A graph has a holonomic certificate if at every positive order `r ≤ d.nu` it has a
+continuous multilinear top section whose left currying is the Fréchet derivative of the
+order-`(r - 1)` Taylor coefficient at every real center. -/
 structure MetricFixedGraphHolonomicCertificate
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope) : Prop where
@@ -119,6 +39,38 @@ structure MetricFixedGraphHolonomicCertificate
         ∀ u, HasFDerivAt
           (fun y ↦ (ftaylorSeries ℝ (ζ : ℝ → X) y) (r - 1))
           ((a u).curryLeft) u
+
+/-- For a small Lipschitz graph in a complete real normed space, holonomic fixed top-section
+certificates at every order `1 ≤ r ≤ d.nu` give a metric fixed-graph holonomicity certificate.
+At each order the bounded continuous fixed section supplies the continuous witness, and its
+derivative law identifies the Fréchet derivative of the order-`(r - 1)` Taylor coefficient. -/
+theorem MetricFixedGraphHolonomicCertificate.ofFixedTopSections
+    [CompleteSpace X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (certificates : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      LocalCutoff.GraphTransform.HolonomicFixedTopSectionCertificate r (ζ : ℝ → X)) :
+    MetricFixedGraphHolonomicCertificate d ζ := by
+  refine ⟨fun r hr hrν ↦ ?_⟩
+  let certificate := certificates r hr hrν
+  exact ⟨fun u ↦ certificate.fixedSection u,
+    certificate.fixedSection.continuous, certificate.fixedSection_derivative⟩
+
+/-- In a complete real normed space, a family of fixed-graph jet contexts at orders `m + 1`
+for `m < d.nu`, available whenever the graph is `C^m`, supplies a holonomic certificate.
+Its continuous multilinear top sections witness the derivative of the preceding Taylor
+coefficient at every positive order through `d.nu`. -/
+theorem MetricFixedGraphHolonomicCertificate.of_fixedGraphJetContexts
+    [CompleteSpace X]
+    (d : MetricGraphTransformData X)
+    (ζ : SmallLipschitzGraph X d.radius d.slope)
+    (contexts : ∀ m : ℕ, m < d.nu →
+      ContDiff ℝ m (ζ : ℝ → X) →
+        LocalCutoff.GraphTransform.FixedGraphJetContext (m + 1) (ζ : ℝ → X)) :
+    MetricFixedGraphHolonomicCertificate d ζ := by
+  have hcore : MetricTopSectionCore d ζ :=
+    metricTopSectionCore_of_fixedGraphJetContexts d ζ contexts
+  exact ⟨fun r hr hrν ↦ topSectionWitness_at_of_core d ζ hcore hr hrν⟩
 
 /-- The top-section witness supplied by a holonomic certificate at a specified
 positive order within the declared smoothness range. -/
@@ -134,9 +86,9 @@ def metricFixedGraphHolonomicCertificate_topSection
           ((a u).curryLeft) u :=
   certificate.topSection r hr hrν
 
-/-- Supporting fact: a holonomic top-section certificate upgrades a metric fixed
-graph to the declared finite smoothness order.  The proof uses the scalar successor criterion at
-each order and does not infer holonomicity from metric contraction alone. -/
+/-- A small Lipschitz graph in a complete finite-dimensional real normed space is globally
+`C^d.nu` if it has a holonomic certificate. The continuous top sections give the derivative
+data for the smoothness successor criterion at each positive order. -/
 theorem metricFixedGraph_contDiff_of_holonomicCertificate
     [CompleteSpace X] [FiniteDimensional ℝ X]
     (d : MetricGraphTransformData X)
@@ -162,10 +114,24 @@ theorem metricFixedGraph_contDiff_of_holonomicCertificate
           hr_pos hprev a ha hderiv
   exact hall d.nu le_rfl
 
-/-- Supporting infrastructure (Finite-smooth invariant graph under an explicit stable contraction):
-for every finite order satisfying the metric bunching inequalities, the
-fixed graph has the continuous holonomic top sections required by the finite-jet successor
-argument. -/
+/-- A small Lipschitz graph in a complete finite-dimensional real normed space is globally
+`C^d.nu` when its `C^m` regularity supplies a fixed-graph jet context at order `m + 1`
+for every `m < d.nu`. These contexts carry the predecessor derivative and contraction data. -/
+theorem metricFixedGraph_contDiff_of_jetContexts
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : MetricGraphTransformData X)
+    (ζ : SmallLipschitzGraph X d.radius d.slope)
+    (contexts : ∀ m : ℕ, m < d.nu →
+      ContDiff ℝ m (ζ : ℝ → X) →
+        LocalCutoff.GraphTransform.FixedGraphJetContext (m + 1) (ζ : ℝ → X)) :
+    ContDiff ℝ d.nu (ζ : ℝ → X) := by
+  exact metricFixedGraph_contDiff_of_holonomicCertificate d ζ
+    (MetricFixedGraphHolonomicCertificate.of_fixedGraphJetContexts d ζ contexts)
+
+/-- In a complete finite-dimensional real normed space, a graph fixed by the metric
+transform admits a holonomic certificate if the metric bunching inequality holds at every
+positive order through `d.nu`. Its continuous top sections supply the derivative data for
+the finite-jet smoothness successor criterion. -/
 theorem metricFixedGraph_holonomicCertificate_of_bunching
     [CompleteSpace X] [FiniteDimensional ℝ X]
     (d : MetricGraphTransformData X)
@@ -273,8 +239,9 @@ theorem metricFixedGraph_holonomicCertificate_of_bunching
   intro r hr hrν
   exact (hregular r hrν).2 hr
 
-/-- Supporting fact: a fixed metric graph is finite-smooth when the metric
-transform satisfies finite-order bunching at every order through its declared smoothness. -/
+/-- In a complete finite-dimensional real normed space, a graph fixed by the metric
+transform is globally `C^d.nu` if the metric bunching inequality holds at every positive
+order through `d.nu`. -/
 theorem metricFixedGraph_contDiff_of_bunching
     [CompleteSpace X] [FiniteDimensional ℝ X]
     (d : MetricGraphTransformData X)

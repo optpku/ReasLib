@@ -4,11 +4,11 @@ public import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 public import ReasLib.Optimization.Problems.DualProximalGradient
 import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 import ReasLib.Data.EReal.Operations
-import ReasLib.Optimization.Duality.ADMMStrongDuality
+public import ReasLib.Optimization.Duality.ADMMStrongDuality
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import ReasLib.Optimization.Duality.FenchelRockafellar
+public import ReasLib.Optimization.Duality.FenchelRockafellar
 import ReasLib.Optimization.Problems.ADMM.LinearComposite
 
 public section
@@ -29,7 +29,7 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ
 
 /-- The set-theoretic graph agrees with the carrier of the linear-map
 graph submodule. -/
-private theorem graphOn_eq_linearMap_graph
+theorem graphOn_eq_linearMap_graph
     (A : E →ₗ[ℝ] V) :
     Set.univ.graphOn A = (LinearMap.graph A : Set (E × V)) := by
   ext xz
@@ -38,7 +38,7 @@ private theorem graphOn_eq_linearMap_graph
   simp [Set.mem_graphOn, LinearMap.mem_graph_iff, eq_comm]
 
 /-- The graph of a linear map is convex in the product space. -/
-private theorem graphOn_convex
+theorem graphOn_convex
     (A : E →ₗ[ℝ] V) :
     Convex ℝ (Set.univ.graphOn A) := by
   rw [graphOn_eq_linearMap_graph]
@@ -51,7 +51,7 @@ private theorem zero_mem_graphOn
   simp [Set.mem_graphOn]
 
 /-- The indicator of the graph constraint is proper. -/
-private theorem graphIndicator_proper
+theorem graphIndicator_proper
     (A : E →ₗ[ℝ] V) :
     IsProperExtendedRealFunction (extendedIndicator (Set.univ.graphOn A)) := by
   refine
@@ -64,7 +64,7 @@ private theorem graphIndicator_proper
   · exact ⟨0, by simpa [effective_domain_extendedIndicator] using zero_mem_graphOn A⟩
 
 /-- The graph indicator is convex because the graph of `A` is convex. -/
-private theorem graphIndicator_convex
+theorem graphIndicator_convex
     (A : E →ₗ[ℝ] V) :
     is_convex_function (extendedIndicator (Set.univ.graphOn A)) := by
   have h_zero_convex : is_convex_function (0 : E × V → EReal) := by
@@ -87,7 +87,7 @@ private theorem graphIndicator_convex
   simpa [Pi.add_apply] using h_constrained_convex
 
 /-- The graph of a linear map is a cone. -/
-private theorem graphOn_isCone
+theorem graphOn_isCone
     (A : E →ₗ[ℝ] V) :
     IsCone (Set.univ.graphOn A) := by
   rw [isCone_iff_smul_mem]
@@ -100,7 +100,7 @@ private theorem graphOn_isCone
 
 /-- Every graph-feasible pair lies in the intrinsic interior of the
 graph constraint set. -/
-private theorem memIntrinsicInterior_graphOn
+theorem memIntrinsicInterior_graphOn
     (A : E →ₗ[ℝ] V) {xz : E × V} (hxz : xz ∈ Set.univ.graphOn A) :
     xz ∈ intrinsicInterior ℝ (Set.univ.graphOn A) := by
   have hgraph_set :
@@ -119,7 +119,7 @@ private theorem memIntrinsicInterior_graphOn
 
 /-- The relative-interior qualification gives a graph-feasible pair in the relative
 interiors of the two effective domains. -/
-private theorem splitGraphQualificationWitness
+theorem splitGraphQualificationWitness
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ) :
     ∃ xHat zHat,
@@ -134,7 +134,7 @@ private theorem splitGraphQualificationWitness
 
 /-- The block objective and graph indicator have intersecting relative interiors of
 their effective domains under the linear-composite qualification. -/
-private theorem splitGraphFenchelQualification_nonempty
+theorem splitGraphFenchelQualification_nonempty
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ) :
     (intrinsicInterior ℝ
@@ -181,7 +181,7 @@ private theorem splitZeroCaseOrigin_memIntrinsicInterior
 
 /-- The linear-composite infimum equals the infimum of the separable block objective
 plus the indicator of the coupling graph when both summands are proper. -/
-private theorem splitPrimalValue_eqFenchelPrimalInfimum
+theorem splitPrimalValue_eqFenchelPrimalInfimum
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ) :
     sInf (Set.range (f + (g ∘ A))) =
@@ -193,7 +193,7 @@ private theorem splitPrimalValue_eqFenchelPrimalInfimum
 
 /-- The graph-compatible dual vector attached to `y` annihilates
 graph-feasible pairs `(x, A x)`. -/
-private def graphDual
+@[expose] def graphDual
     (A : E →ₗ[ℝ] V) (y : Module.Dual ℝ V) :
     Module.Dual ℝ (E × V) :=
   (A.dualMap y).comp (LinearMap.fst ℝ E V) -
@@ -201,14 +201,14 @@ private def graphDual
 
 /-- Evaluating the graph-compatible dual vector gives
 `⟨Aᵀ y, x⟩ - ⟨y, z⟩`. -/
-@[simp] private theorem graphDual_apply
+@[simp] theorem graphDual_apply
     (A : E →ₗ[ℝ] V) (y : Module.Dual ℝ V) (xz : E × V) :
     graphDual A y xz = ((A.dualMap y) xz.1 : ℝ) - y xz.2 := by
   -- Expand the product projections once so later graph identities simplify deterministically.
   simp [graphDual, sub_eq_add_neg]
 
 /-- The graph-compatible dual vector vanishes on the graph of `A`. -/
-private theorem graphDual_graph_eq_zero
+theorem graphDual_graph_eq_zero
     (A : E →ₗ[ℝ] V) (y : Module.Dual ℝ V) (x : E) :
     graphDual A y (x, A x) = 0 := by
   -- On a feasible split pair `(x, A x)`, the two pairing terms cancel exactly.
@@ -216,7 +216,7 @@ private theorem graphDual_graph_eq_zero
 
 /-- The polar cone of the graph consists exactly of graph-compatible
 dual vectors. -/
-private theorem memPolarCone_graphOn_iff_exists_graphDual
+theorem memPolarCone_graphOn_iff_exists_graphDual
     (A : E →ₗ[ℝ] V) (ψ : Module.Dual ℝ (E × V)) :
     ψ ∈ polar_cone (Set.univ.graphOn A) ↔ ∃ y : Module.Dual ℝ V, ψ = graphDual A y := by
   constructor
@@ -269,7 +269,7 @@ private theorem memPolarCone_graphOn_iff_exists_graphDual
 
 /-- Negating the graph-compatible dual vector corresponds to negating the
 underlying dual variable. -/
-@[simp] private theorem graphDual_neg
+@[simp] theorem graphDual_neg
     (A : E →ₗ[ℝ] V) (y : Module.Dual ℝ V) :
     graphDual A (-y) = -graphDual A y := by
   apply LinearMap.ext
@@ -279,7 +279,7 @@ underlying dual variable. -/
 
 /-- The support function of the graph constraint is exactly the indicator
 of the graph-dual range. -/
-private theorem supportFunction_graphOn_eqIndicator_graphDualRange
+theorem supportFunction_graphOn_eqIndicator_graphDualRange
     (A : E →ₗ[ℝ] V) :
     SupportFunction.support_function (Set.univ.graphOn A) =
       extendedIndicator (Set.range (graphDual A)) := by
@@ -309,7 +309,7 @@ private theorem supportFunction_graphOn_eqIndicator_graphDualRange
     simpa [extendedIndicator, hψ, hpolar_not_mem] using hsupport
 
 /-- Membership in the graph-dual range is invariant under negation. -/
-private theorem neg_mem_graphDualRange_iff
+theorem neg_mem_graphDualRange_iff
     (A : E →ₗ[ℝ] V) (ψ : Module.Dual ℝ (E × V)) :
     -ψ ∈ Set.range (graphDual A) ↔ ψ ∈ Set.range (graphDual A) := by
   constructor
@@ -326,7 +326,7 @@ private theorem neg_mem_graphDualRange_iff
 
 /-- Subtracting the graph functional from the block objective gives the split
 Lagrangian at the corresponding multiplier. -/
-private theorem splitObjective_sub_graphDual_eq_lagrangian
+theorem splitObjective_sub_graphDual_eq_lagrangian
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (_h_problem : IsDualBasedProximalGradientProblem f g A σ)
     (y : Module.Dual ℝ V) (xz : E × V) :
@@ -338,7 +338,7 @@ private theorem splitObjective_sub_graphDual_eq_lagrangian
 
 /-- The negative conjugate of the split objective on `graphDual A y`
 matches the Lagrange dual objective. -/
-private theorem negConjugate_splitObjective_graphDual_eqDualObjective
+theorem negConjugate_splitObjective_graphDual_eqDualObjective
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ)
     (y : Module.Dual ℝ V) :
@@ -377,7 +377,7 @@ private theorem negConjugate_splitObjective_graphDual_eqDualObjective
 
 /-- On the graph-dual range, the unrestricted Fenchel dual objective
 agrees with the linear-composite Lagrange dual objective. -/
-private theorem splitGraphFenchelDualObjective_onGraphDual
+theorem splitGraphFenchelDualObjective_onGraphDual
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ)
     (y : Module.Dual ℝ V) :
@@ -397,7 +397,7 @@ private theorem splitGraphFenchelDualObjective_onGraphDual
 
 /-- Away from the graph-dual range, the unrestricted Fenchel dual
 objective collapses to `-∞`. -/
-private theorem splitGraphFenchelDualObjective_eqBot_of_notMemGraphDualRange
+theorem splitGraphFenchelDualObjective_eqBot_of_notMemGraphDualRange
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
     (ψ : Module.Dual ℝ (E × V))
     (hψ : ψ ∉ Set.range (graphDual A)) :
@@ -414,7 +414,7 @@ private theorem splitGraphFenchelDualObjective_eqBot_of_notMemGraphDualRange
 
 /-- The unrestricted Fenchel dual value of the split graph formulation
 is exactly the linear-composite Lagrange dual supremum. -/
-private theorem splitGraphFenchelDualProblemValue_eqLagrangeDualProblemValue
+theorem splitGraphFenchelDualProblemValue_eqLagrangeDualProblemValue
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) {σ : PosReal}
     (h_problem : IsDualBasedProximalGradientProblem f g A σ) :
     fenchel_dual_problem_value

@@ -5,10 +5,12 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 public import ReasLib.Analysis.Normed.LinearMap
+public import ReasLib.Analysis.Normed.StrongDual
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Normed.Module.HahnBanach
 
 universe u v
 
@@ -189,3 +191,97 @@ functionals. -/
   simp [piDualPairing]
 
 end
+
+namespace Module.Dual
+
+/-- The supremum of the signed values of an algebraic functional on the unit sphere of a
+finite-dimensional real seminormed space. An empty unit sphere gives supremum zero. -/
+@[expose] public noncomputable def unitSphereSup {F : Type*} [SeminormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (s : Module.Dual ℝ F) : ℝ :=
+  sSup {r : ℝ | ∃ x : F, ‖x‖ = 1 ∧ r = s x}
+
+/-- The supremum of the signed evaluations of a linear functional on the unit sphere of a
+finite-dimensional real seminormed space is nonnegative. An empty sphere gives zero. -/
+public theorem unitSphereSup_nonneg {F : Type*} [SeminormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (s : Module.Dual ℝ F) :
+    0 ≤ unitSphereSup s := by
+  let S : Set ℝ := {r | ∃ x : F, ‖x‖ = 1 ∧ r = s x}
+  change 0 ≤ sSup S
+  rcases S.eq_empty_or_nonempty with hS | ⟨r, hr⟩
+  · rw [hS, Real.sSup_empty]
+  · apply Real.sSup_nonneg'
+    rcases hr with ⟨x, hx, rfl⟩
+    by_cases h : 0 ≤ s x
+    · exact ⟨s x, ⟨x, hx, rfl⟩, h⟩
+    · exact ⟨-(s x), ⟨-x, by simpa using hx, by simp⟩, neg_nonneg.mpr (le_of_not_ge h)⟩
+
+/-- On a finite-dimensional real normed space the signed unit-sphere supremum of a
+functional equals its dual norm. -/
+public theorem unitSphereSup_eq_dualNorm (s : Module.Dual ℝ E) :
+    unitSphereSup s = dualNorm s := by
+  rw [dualNorm_eq_toContinuousLinearMap_norm, StrongDual.norm_eq_sSup_eval_unitSphere]
+  unfold unitSphereSup
+  congr 1
+  apply Set.ext
+  intro r
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨x, mem_sphere_zero_iff_norm.mpr hx, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨x, mem_sphere_zero_iff_norm.mp hx, rfl⟩
+
+/-- On a finite-dimensional real normed space, the signed evaluation `s x` is bounded above
+by the signed unit-sphere supremum of `s` times the norm of `x`. -/
+public theorem apply_le_unitSphereSup_mul_norm (s : Module.Dual ℝ E) (x : E) :
+    s x ≤ unitSphereSup s * ‖x‖ := by
+  rw [unitSphereSup_eq_dualNorm]
+  exact (le_abs_self (s x)).trans (abs_apply_le_dual_norm_mul_norm s x)
+
+/-- The signed values of an algebraic functional on the unit sphere of a finite-dimensional
+real normed space are bounded above. -/
+public theorem bddAbove_unitSphereValues (s : Module.Dual ℝ E) :
+    BddAbove {r : ℝ | ∃ x : E, ‖x‖ = 1 ∧ r = s x} := by
+  refine ⟨unitSphereSup s, ?_⟩
+  rintro r ⟨x, hx, rfl⟩
+  simpa only [hx, mul_one] using apply_le_unitSphereSup_mul_norm s x
+
+/-- Scaling a functional by a nonnegative real scalar bounds its signed unit-sphere supremum
+by the same scalar times the original supremum. -/
+public theorem unitSphereSup_smul_le_of_nonneg {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (a : ℝ) (ha : 0 ≤ a) (s : Module.Dual ℝ F) :
+    unitSphereSup (a • s) ≤ a * unitSphereSup s := by
+  have hsmul : (a • s).toContinuousLinearMap = a • s.toContinuousLinearMap := by
+    ext x
+    rfl
+  rw [unitSphereSup_eq_dualNorm, unitSphereSup_eq_dualNorm,
+    dualNorm_eq_toContinuousLinearMap_norm, dualNorm_eq_toContinuousLinearMap_norm, hsmul,
+    norm_smul, Real.norm_eq_abs, abs_of_nonneg ha]
+
+/-- Every nonzero vector in a finite-dimensional real normed space has a norming algebraic
+functional whose signed unit-sphere supremum is at most one. -/
+public theorem exists_unitSphereSup_le_one_apply_eq_norm {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] (h : F) (hh : h ≠ 0) :
+    ∃ s₀ : Module.Dual ℝ F, unitSphereSup s₀ ≤ 1 ∧ s₀ h = ‖h‖ := by
+  obtain ⟨g, hg, heval⟩ := exists_dual_vector ℝ h (norm_ne_zero_iff.mpr hh)
+  refine ⟨(g : Module.Dual ℝ F), ?_, heval⟩
+  rw [unitSphereSup_eq_dualNorm, dualNorm_coeStrongDual_eq_norm, hg]
+
+/-- The signed unit-sphere supremum of the zero functional is zero, including when the
+unit sphere of the seminormed space is empty. -/
+public theorem unitSphereSup_zero {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] : unitSphereSup (0 : Module.Dual ℝ F) = 0 := by
+  classical
+  unfold unitSphereSup
+  let S : Set ℝ := {r | ∃ x : F, ‖x‖ = 1 ∧ r = (0 : Module.Dual ℝ F) x}
+  change sSup S = 0
+  by_cases hS : S.Nonempty
+  · have hzero : ∀ r ∈ S, r = 0 := by
+      rintro r ⟨x, _, rfl⟩
+      simp
+    apply le_antisymm (Real.sSup_le (fun r hr => (hzero r hr).le) le_rfl)
+    obtain ⟨r, hr⟩ := hS
+    have hbdd : BddAbove S := ⟨0, fun y hy => (hzero y hy).le⟩
+    simpa only [hzero r hr] using le_csSup hbdd hr
+  · rw [Set.not_nonempty_iff_eq_empty.mp hS, Real.sSup_empty]
+
+end Module.Dual

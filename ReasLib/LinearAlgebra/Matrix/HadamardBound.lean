@@ -4,10 +4,13 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Orientation
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 
 public section
 
-open scoped BigOperators
+open scoped BigOperators EuclideanSpace
 open Matrix
 
 namespace Matrix
@@ -33,11 +36,104 @@ theorem abs_basisFun_det_le_prod_norm {n : ℕ} (v : Fin n → EuclideanSpace �
     |(EuclideanSpace.basisFun (Fin n) ℝ).toBasis.det v| ≤ ∏ i, ‖v i‖ := by
   let o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n) :=
     (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.orientation
-  -- Local instance justification (proof-local temporary data): the volume-form inequality requires this finrank fact.
-  haveI : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) = n) := ⟨by
-    simp⟩
   simpa [o.volumeForm_robust' (EuclideanSpace.basisFun (Fin n) ℝ) v] using
     o.abs_volumeForm_apply_le v
+
+/-- Applying the total inverse transpose to the standard vector at `i` gives row `i` of the
+inverse. -/
+theorem inv_transpose_mulVec_single_apply
+    {n : ℕ}
+    (B : Matrix (Fin n) (Fin n) ℝ)
+    (i j : Fin n) :
+    ((B.transpose)⁻¹ *ᵥ Pi.single i 1) j = B⁻¹ i j := by
+  simp only [← Matrix.transpose_nonsing_inv, Matrix.mulVec_single_one, Matrix.col_apply,
+    Matrix.transpose_apply]
+
+/-- Hadamard’s inequality bounds the absolute determinant by the product of the Euclidean column
+norms. -/
+theorem abs_det_le_prod_column_norm
+    {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    |A.det| ≤ ∏ j : Fin n, ‖WithLp.toLp 2 (A.col j)‖ := by
+  rw [← Matrix.basisFun_det_matrix_cols_eq_det A]
+  exact Matrix.abs_basisFun_det_le_prod_norm (fun j ↦ WithLp.toLp 2 (A.col j))
+
+/-- For a nonsingular real matrix, the norm of an inverse-transpose column times the
+absolute determinant is bounded by the product of the complementary column norms. -/
+theorem inv_transpose_column_norm_mul_abs_det_le_prod_erase
+    {n : ℕ}
+    (B : Matrix (Fin n) (Fin n) ℝ)
+    (hB : IsUnit B.det)
+    (i : Fin n) :
+    ‖(WithLp.toLp 2 ((B.transpose)⁻¹ *ᵥ Pi.single i 1) :
+        EuclideanSpace ℝ (Fin n))‖ * |B.det| ≤
+      ∏ j ∈ Finset.univ.erase i, ‖WithLp.toLp 2 (B.col j)‖ := by
+  classical
+  let q : Fin n → ℝ := (B.transpose)⁻¹ *ᵥ Pi.single i 1
+  have htranspose : IsUnit B.transpose.det := Matrix.isUnit_det_transpose B hB
+  have hrecover : B.transpose *ᵥ q = Pi.single i 1 := by
+    -- Multiplying the inverse-transpose column by `Bᵀ` recovers the standard basis vector.
+    calc
+      B.transpose *ᵥ q =
+          (B.transpose * (B.transpose)⁻¹) *ᵥ Pi.single i 1 := by
+            rw [← Matrix.mulVec_mulVec]
+      _ = (1 : Matrix (Fin n) (Fin n) ℝ) *ᵥ Pi.single i 1 := by
+            rw [Matrix.mul_nonsing_inv _ htranspose]
+      _ = Pi.single i 1 := Matrix.one_mulVec _
+  have hq_ne : q ≠ 0 := by
+    intro hq
+    have hi := congrFun hrecover i
+    simp [hq] at hi
+  have hq_pos : 0 < ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ := by
+    exact norm_pos_iff.mpr (by simpa using hq_ne)
+  have hq_coord (j : Fin n) : q j = B⁻¹ i j := by
+    exact Matrix.inv_transpose_mulVec_single_apply B i j
+  have hq_dot : (B⁻¹ *ᵥ q) i = q ⬝ᵥ q := by
+    -- The `i`th row of `B⁻¹` is exactly the coordinate vector `q`.
+    simp only [Matrix.mulVec, dotProduct]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    rw [hq_coord j]
+  have hdet_update : (B.updateCol i q).det = B.det * (q ⬝ᵥ q) := by
+    -- Cramer's rule computes the determinant after replacing column `i` by `q`.
+    have hcramer := congrFun (B.det_smul_inv_mulVec_eq_cramer q hB) i
+    simpa only [Pi.smul_apply, smul_eq_mul, Matrix.cramer_apply, hq_dot] using hcramer.symm
+  have habs_det_update :
+      |(B.updateCol i q).det| =
+        |B.det| * ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ ^ 2 := by
+    calc
+      |(B.updateCol i q).det| = |B.det * (q ⬝ᵥ q)| := by rw [hdet_update]
+      _ = |B.det| * |‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ ^ 2| := by
+        rw [abs_mul, EuclideanSpace.dotProduct_self_eq_norm_toLp_sq]
+      _ = |B.det| * ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ ^ 2 :=
+        congrArg (fun t : ℝ ↦ |B.det| * t) (abs_of_nonneg (sq_nonneg _))
+  have hprod_update :
+      (∏ j : Fin n, ‖WithLp.toLp 2 ((B.updateCol i q).col j)‖) =
+        ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ *
+          ∏ j ∈ Finset.univ.erase i, ‖WithLp.toLp 2 (B.col j)‖ := by
+    -- Split off the replaced column; every complementary column is unchanged.
+    rw [← Finset.mul_prod_erase Finset.univ
+      (fun j ↦ ‖WithLp.toLp 2 ((B.updateCol i q).col j)‖) (Finset.mem_univ i)]
+    congr 1
+    · congr 1
+      ext k
+      simp [Matrix.col_apply]
+    · refine Finset.prod_congr rfl ?_
+      intro j hj
+      have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+      congr 1
+      ext k
+      simp [Matrix.col_apply, hji]
+  have hhadamard := Matrix.abs_det_le_prod_column_norm (B.updateCol i q)
+  rw [habs_det_update, hprod_update] at hhadamard
+  -- Cancel the positive norm of the dual column from Hadamard's inequality.
+  refine le_of_mul_le_mul_left ?_ hq_pos
+  calc
+    ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ *
+          (‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ * |B.det|) =
+        |B.det| * ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ ^ 2 := by ring
+    _ ≤ ‖(WithLp.toLp 2 q : EuclideanSpace ℝ (Fin n))‖ *
+          ∏ j ∈ Finset.univ.erase i, ‖WithLp.toLp 2 (B.col j)‖ := hhadamard
 
 /-- An entrywise bound gives an upper bound on each Euclidean column norm. -/
 theorem matrix_col_norm_le_sqrt_card_mul {n : ℕ} (B : Matrix (Fin n) (Fin n) ℝ) {M : ℝ}

@@ -185,6 +185,27 @@ double tail. -/
     · intro j
       simp [prepend_pair, Fin.tail]
 
+/-- The squared distance between two real Euclidean vectors on `Fin (n + 1)`
+is the sum of the squared head-coordinate difference and the squared distance between their tails. -/
+theorem EuclideanSpace.norm_sub_sq_eq_head_add_tail
+    (x u : EuclideanSpace ℝ (Fin (n + 1))) :
+    ‖u - x‖ ^ (2 : ℕ) =
+      (u 0 - x 0) ^ (2 : ℕ) +
+        ‖(toLp 2 (Fin.tail u)) - (toLp 2 (Fin.tail x))‖ ^ (2 : ℕ) := by
+  -- Expand the squared norm as the sum of squared coordinates and separate the head term.
+  have hfull := EuclideanSpace.real_norm_sq_eq (u - x)
+  have htail := EuclideanSpace.real_norm_sq_eq ((toLp 2 (Fin.tail u)) - (toLp 2 (Fin.tail x)))
+  rw [Fin.sum_univ_succ] at hfull
+  calc
+    ‖u - x‖ ^ (2 : ℕ) = (u - x) 0 ^ (2 : ℕ) + ∑ i : Fin n, (u - x) i.succ ^ (2 : ℕ) := by
+      simpa using hfull
+    _ = (u 0 - x 0) ^ (2 : ℕ) +
+          ∑ i : Fin n, ((toLp 2 (Fin.tail u)) - (toLp 2 (Fin.tail x))) i ^ (2 : ℕ) := by
+      simp [Fin.tail, sub_eq_add_neg, pow_two, add_comm]
+    _ = (u 0 - x 0) ^ (2 : ℕ) +
+          ‖(toLp 2 (Fin.tail u)) - (toLp 2 (Fin.tail x))‖ ^ (2 : ℕ) := by
+      rw [← htail]
+
 /-- In `ℝ^(n+2)`, the squared Euclidean distance splits into the
 two head-coordinate contributions and the squared norm of the double-tail difference. -/
 theorem one_dimensional_total_variation_double_tail_norm_sq_split

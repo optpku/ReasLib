@@ -9,6 +9,8 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion
 public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedMap
+public import ReasLib.Optimization.DFP.TwoPhaseControls.MixedExpansion.IndependentRadiusSecondGradientGermTransport
+public import ReasLib.Optimization.DFP.TwoPhaseControls.PhysicalDrift.RawObservable
 
 public section
 
@@ -72,5 +74,28 @@ theorem pairedObservableGerms_of_uncurry_eventuallyEq
   constructor
   · exact amplitudeGerm_of_uncurry_eventuallyEq hamplitude hamplitudeGerm
   · exact frameAngleGerm_of_uncurry_eventuallyEq hangle hangleGerm
+
+/-- If the raw amplitude agrees jointly with the normalized second-gradient low
+coordinate near `(θ, 0)` for each `θ ∈ K`, the physical amplitude ratio at the mixed
+input has an order-three truncated radius germ with coefficients `1`, `0`, and
+`(θ.1 ^ 2 * (24 * θ.2.2 - 4 * θ.2.1 + 384) - 117) / 18`. -/
+theorem amplitudeRatio_truncatedGerm_of_raw_secondGradientLow
+    {K : Set (ℝ × ℝ × ℝ)}
+    (hraw : ∀ θ, θ ∈ K →
+      Function.uncurry
+          (fun η r ↦ mixedIndependentRawAmplitude η.1 r
+            (2 + η.2.1 * η.1 * r) (1 + η.2.2 * η.1 * r)) =ᶠ[𝓝 (θ, 0)]
+        Function.uncurry
+          (fun η r ↦ (independentRadiusSecondGradient (η, r)).1)) :
+    IndependentRadiusTruncatedGerm
+        (fun θ r ↦ (observableMap θ.1 (input θ r)).amplitudeRatio) K 3
+        (fun n θ ↦
+          (![1, 0,
+            (θ.1 ^ 2 * (24 * θ.2.2 - 4 * θ.2.1 + 384) - 117) / 18] : Fin 3 → ℝ) n) := by
+  have hphysical :=
+    amplitudeRatio_uncurry_eventuallyEq_secondGradientLow_of_raw hraw
+  have hlow := independentRadiusSecondGradientLow_truncatedGerm_generic (K := K)
+  simpa only using
+    (amplitudeGerm_of_uncurry_eventuallyEq hphysical hlow)
 
 end DFP.TwoLeg.Mixed

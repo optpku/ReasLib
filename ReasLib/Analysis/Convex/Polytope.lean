@@ -5,7 +5,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Defs.Filter
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Analysis.Convex.Topology
 
 @[expose] public section
 
@@ -17,6 +19,12 @@ variable {E : Type*} [AddCommMonoid E] [Module 𝕜 E]
 /-- A subset `Q` of a `𝕜`-module is a polytope if `Q` is the convex hull of a finite set of vectors. -/
 def IsPolytope (Q : Set E) : Prop :=
   ∃ V : Set E, V.Finite ∧ Q = convexHull 𝕜 V
+
+/-- A polytope in `ℝ^n` is bounded because the convex hull of a finite set is bounded. -/
+theorem IsPolytope.isBounded {n : ℕ} {Q : Set (Fin n → ℝ)} (hQ : Q.IsPolytope ℝ) :
+    Bornology.IsBounded Q := by
+  rcases hQ with ⟨V, hV, rfl⟩
+  exact isBounded_convexHull.2 hV.isBounded
 
 /-- A compact convex polytope presented as the convex hull of finitely many vertices. -/
 def IsCompactConvexPolytope {E : Type u} [AddCommMonoid E] [Module ℝ E]
@@ -46,6 +54,17 @@ theorem isCompactConvexPolytope_iff_isCompact_and_isPolytope {E : Type u}
     · exact hX.symm ▸ convex_convexHull ℝ vertices
     · rwa [hfinite.coe_toFinset]
 
+/-- The convex hull of a finite set in a topological real vector space is a compact
+convex polytope. -/
+theorem Finite.isCompactConvexPolytope {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+    {s : Set E} (hs : s.Finite) :
+    Set.IsCompactConvexPolytope (convexHull ℝ s) := by
+  -- Compactness and convexity are the standard finite-hull facts, and the finset of
+  -- the finite set presents the hull as a finite convex hull.
+  refine ⟨hs.isCompact_convexHull ℝ, convex_convexHull ℝ s, hs.toFinset, ?_⟩
+  rw [hs.coe_toFinset]
+
 end Set
 
 universe u
@@ -66,3 +85,34 @@ theorem isPolytope_image_continuousLinearEquiv
     e '' Q = e '' convexHull ℝ V := by rw [hVQ]
     _ = convexHull ℝ (e '' V) := by
           simpa using (LinearMap.image_convexHull e.toLinearMap V)
+
+open scoped Pointwise BigOperators Matrix
+
+section
+
+variable {n : ℕ}
+
+/-- a polytope admits a `Fin`-indexed vertex family whose convex hull is
+exactly that polytope. -/
+lemma Set.IsPolytope.exists_fin_convexHull
+    (Q : Set (Fin n → ℝ))
+    (hQ_polytope : Q.IsPolytope ℝ) :
+    ∃ p : ℕ, ∃ vertices : Fin p → Fin n → ℝ, Q = convexHull ℝ (Set.range vertices) := by
+  rcases hQ_polytope with ⟨V, hV_finite, hQ_eq⟩
+  let s : Finset (Fin n → ℝ) := hV_finite.toFinset
+  let vertices : Fin s.card → Fin n → ℝ := fun i ↦ ((Finset.equivFin s).symm i).1
+  have hV_range : Set.range vertices = V := by
+    ext x
+    constructor
+    · rintro ⟨i, rfl⟩
+      have hi_mem : (((Finset.equivFin s).symm i).1) ∈ (s : Set (Fin n → ℝ)) :=
+        ((Finset.equivFin s).symm i).2
+      simpa [vertices, s] using hi_mem
+    · intro hx
+      have hx' : x ∈ (s : Set (Fin n → ℝ)) := by simpa [s] using hx
+      refine ⟨(Finset.equivFin s) ⟨x, hx'⟩, ?_⟩
+      simp [vertices]
+  -- Reindexing does not change the finite convex hull.
+  exact ⟨s.card, vertices, by rw [hQ_eq, ← hV_range]⟩
+
+end

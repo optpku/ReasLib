@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.InformationTheory.Coding.PrefixCode
+import Batteries.Data.Nat.Lemmas
 import Mathlib.Data.Nat.Digits.Lemmas
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Tactic.GCongr
@@ -55,6 +56,11 @@ theorem kraft_sum_le_one [Fintype E]
     -- Reindex the Kraft sum from distinct codewords back to the source alphabet.
     rw [Finset.sum_image C.injective.injOn] at hk
     simpa [Fintype.card_fin] using hk
+
+/-- The source-indexed Kraft sum of a finite binary prefix code is at most one. -/
+theorem binary_kraft_sum_le_one [Fintype E] (C : PrefixCode Bool E) :
+    ∑ e : E, ((1 / 2 : ℝ) ^ (C.encode e).length) ≤ 1 := by
+  simpa using kraft_sum_le_one 2 le_rfl (C.mapAlphabet finTwoEquiv.symm)
 
 /-- `digitString b l n` is the fixed-length big-endian base-`b`
 expansion of `n`, padded with leading zeros up to length `l`. -/
@@ -438,5 +444,75 @@ theorem exists_of_kraft_sum_le_one [Fintype E]
         exact (lt_irrefl _) (hstart_eq ▸ hstrict)
   · intro e
     simp [encode, hencodeNat_length e]
+
+/-- `bitString n x` is the fixed-length big-endian binary expansion of
+`x`, truncated to `n` bits. -/
+private def bitString (n x : ℕ) : List Bool :=
+  List.ofFn fun i : Fin n ↦ x.testBit (n - 1 - i)
+
+/-- `bitString n x` always has length `n`. -/
+private theorem bitString_length (n x : ℕ) : (bitString n x).length = n := by
+  simp [bitString]
+
+/-- splitting a fixed-length big-endian word into a high-bit prefix and a
+low-bit suffix corresponds to shifting right by the suffix length. -/
+private theorem bitString_add (n m x : ℕ) :
+    bitString (n + m) x = bitString n (x >>> m) ++ bitString m x := by
+  -- Rewrite the `n + m` bits as the first `n` high bits followed by the last `m` low bits.
+  unfold bitString
+  rw [List.ofFn_add]
+  congr 1
+  · apply List.ext_getElem
+    · simp
+    · intro i hi₁ hi₂
+      have hi : i < n := by simpa using hi₂
+      have hidx : n + m - 1 - i = m + (n - 1 - i) := by omega
+      simp [List.getElem_ofFn, Nat.testBit_shiftRight, hidx]
+  · apply List.ext_getElem
+    · simp
+    · intro i hi₁ hi₂
+      have hi : i < m := by simpa using hi₂
+      have hidx : n + m - 1 - (n + i) = m - 1 - i := by omega
+      simp [List.getElem_ofFn, hidx]
+
+/-- `decodeBitString n l` reads the first `n` bits of `l` as a
+big-endian binary number. -/
+private def decodeBitString (n : ℕ) (l : List Bool) : ℕ :=
+  Nat.ofBits fun i : Fin n ↦ (l[n - 1 - i]? ).getD false
+
+/-- decoding the fixed-length binary expansion recovers the represented
+number modulo `2 ^ n`. -/
+private theorem decodeBitString_bitString (n x : ℕ) :
+    decodeBitString n (bitString n x) = x % 2 ^ n := by
+  -- Reversing the big-endian indexing recovers the usual little-endian `Nat.ofBits` input.
+  unfold decodeBitString bitString
+  have hbits :
+      (fun i : Fin n ↦ ((List.ofFn fun j : Fin n ↦ x.testBit (n - 1 - j))[n - 1 - i]? ).getD false) =
+        fun i : Fin n ↦ x.testBit i := by
+    funext i
+    have hi : n - 1 - i < n := by omega
+    rw [List.getElem?_eq_getElem (by simpa using hi), List.getElem_ofFn]
+    have hidx : n - 1 - (n - 1 - ↑i) = ↑i := by omega
+    simp [hidx]
+  rw [hbits]
+  simpa using (Nat.ofBits_testBit x n)
+
+/-- the fixed-length big-endian representation is injective on numbers
+strictly below `2 ^ n`. -/
+private theorem bitString_injective {n x y : ℕ} (hx : x < 2 ^ n) (hy : y < 2 ^ n)
+    (hxy : bitString n x = bitString n y) : x = y := by
+  -- Decode both equal bitstrings back to naturals and use the size bounds to remove the modulus.
+  have hdecode := congrArg (decodeBitString n) hxy
+  rw [decodeBitString_bitString, decodeBitString_bitString, Nat.mod_eq_of_lt hx,
+    Nat.mod_eq_of_lt hy] at hdecode
+  exact hdecode
+
+/-- Every finite binary length family satisfying Kraft's inequality is realized by a binary
+prefix code with exactly those lengths. -/
+theorem exists_of_binary_kraft_sum_le_one [Fintype E] (ℓ : E → ℕ)
+    (hKraft : ∑ e : E, ((1 / 2 : ℝ) ^ ℓ e) ≤ 1) :
+    ∃ C : PrefixCode Bool E, ∀ e, (C.encode e).length = ℓ e := by
+  obtain ⟨C, hC⟩ := exists_of_kraft_sum_le_one 2 le_rfl ℓ (by simpa using hKraft)
+  exact ⟨C.mapAlphabet finTwoEquiv, fun e ↦ (length_encode_mapAlphabet C finTwoEquiv e).trans (hC e)⟩
 
 end InformationTheory.PrefixCode

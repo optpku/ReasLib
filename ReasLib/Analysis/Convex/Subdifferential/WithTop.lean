@@ -86,6 +86,22 @@ theorem subgradient_nonneg_on_sublevelSet_of_mem_subdifferential
     0 ≤ inner ℝ g (x0 - x) :=
   (mem_subdifferential_iff.mp hg).nonneg_inner_sub_of_le hx
 
+/-
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Released under Apache 2.0 license as described in the file LICENSE.
+Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
+-/
+
+/-- Every subgradient `g ∈ ∂ f(x0)` of a `WithTop ℝ`-valued function is a supporting vector
+to the sublevel set `{x | f x ≤ f x0}` at `x0`: its inner product with `x - x0` is
+nonpositive for every `x` in that set. -/
+theorem WithTopConvexAnalysis.inner_sub_nonpos_of_mem_subdifferential
+    {f : V → WithTop ℝ} {x0 g : V}
+    (hg : g ∈ ∂ f(x0)) {x : V} (hx : f x ≤ f x0) :
+    inner ℝ g (x - x0) ≤ 0 := by
+  simpa only [inner_sub_right, sub_nonneg, sub_nonpos] using
+    subgradient_nonneg_on_sublevelSet_of_mem_subdifferential hg hx
+
 /-- If `x0 ∈ Q`, `xStar` minimizes the `WithTop ℝ`-valued function `f` on `Q`, and
 `g` is a subgradient of `f` at `x0`, then `g` has nonnegative inner product with
 `x0 - xStar`. Minimization gives `f xStar ≤ f x0`, so the sublevel-set inequality
@@ -159,6 +175,44 @@ theorem mem_constrainedSubdifferential_iff
         ∀ ⦃y : V⦄, y ∈ Q →
           f y ≥ f x0 + (inner ℝ g (y - x0) : WithTop ℝ) :=
   Iff.rfl
+
+/-- The subdifferential of a real-valued function `f` at `x` relative to `Q` is the constrained
+subdifferential of its pointwise lift to `WithTop ℝ`. -/
+abbrev subdifferentialWithin (Q : Set V) (f : V → ℝ) (x : V) : Set V :=
+  constrainedSubdifferential Q (fun y ↦ (f y : WithTop ℝ)) x
+
+/-- A vector `g` is a subgradient of a real-valued function `f` at `x` relative to `Q` exactly
+when `x ∈ Q` and the affine function `y ↦ f x + ⟪g, y - x⟫` supports `f` from below on `Q`. -/
+@[simp]
+theorem mem_subdifferentialWithin_iff
+    {Q : Set V} {f : V → ℝ} {x g : V} :
+    g ∈ subdifferentialWithin Q f x ↔
+      x ∈ Q ∧ ∀ ⦃y : V⦄, y ∈ Q → f y ≥ f x + inner ℝ g (y - x) := by
+  change g ∈ constrainedSubdifferential Q (fun y ↦ (f y : WithTop ℝ)) x ↔ _
+  rw [mem_constrainedSubdifferential_iff]
+  constructor
+  · rintro ⟨hxQ, -, hminorant⟩
+    refine ⟨hxQ, ?_⟩
+    intro y hy
+    exact_mod_cast hminorant hy
+  · rintro ⟨hxQ, hminorant⟩
+    refine ⟨hxQ, by simp [withTopEffectiveDomain], ?_⟩
+    intro y hy
+    exact_mod_cast hminorant hy
+
+/-- A vector `g` belongs to the whole-space subdifferential of a real-valued function `f` at
+`x` exactly when `y ↦ f x + ⟪g, y - x⟫` supports `f` from below at every point. -/
+theorem mem_subdifferentialWithin_univ_iff
+    {f : V → ℝ} {x g : V} :
+    g ∈ subdifferentialWithin Set.univ f x ↔
+      ∀ y : V, f y ≥ f x + inner ℝ g (y - x) := by
+  constructor
+  · intro hg y
+    exact (mem_subdifferentialWithin_iff.mp hg).2 (Set.mem_univ y)
+  · intro h
+    refine mem_subdifferentialWithin_iff.mpr ⟨Set.mem_univ x, ?_⟩
+    intro y _
+    exact h y
 
 /-- For any constraint set `Q` and base point `x`, the constrained subdifferential of an
 extended-real-valued function `f : V → WithTop ℝ` is convex in the subgradient variable. -/

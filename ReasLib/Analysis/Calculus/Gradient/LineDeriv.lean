@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Tactic.NormNum
-import ReasLib.Analysis.InnerProductSpace.ClosedBall
+import ReasLib.Analysis.InnerProductSpace.StrongDual
 import ReasLib.Analysis.Normed.Normalize
 
 public section
@@ -98,8 +98,11 @@ theorem lineDeriv_neg_normalize_gradient
   have hf : DifferentiableAt ℝ f xBar := by
     by_contra hnot_diff
     exact hgrad (gradient_eq_zero_of_not_differentiableAt hnot_diff)
-  rw [DifferentiableAt.lineDeriv_eq_inner_gradient f xBar _ hf, inner_neg_right,
-    real_inner_normalize_right]
+  have hnormalized :
+      inner ℝ (∇ f xBar) (NormedSpace.normalize (∇ f xBar)) = ‖∇ f xBar‖ := by
+    simpa only [NormedSpace.normalize] using
+      (ReasLib.Analysis.InnerProductSpace.inner_gradient_normalized_eq_norm (f := f) (x := xBar))
+  rw [DifferentiableAt.lineDeriv_eq_inner_gradient f xBar _ hf, inner_neg_right, hnormalized]
 
 /-- At a point with nonzero gradient, the negative normalized gradient lies on the unit
 sphere and minimizes the line derivative over all unit directions. -/

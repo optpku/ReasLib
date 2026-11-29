@@ -56,6 +56,17 @@ theorem IsRandomWalkWithWeights.conductance_lt_top
   rw [hsum_zero] at hstochastic
   simp at hstochastic
 
+/-- In a weighted random walk, the total conductance at every state is nonzero. -/
+theorem IsRandomWalkWithWeights.conductance_ne_zero
+    {p C : E → E → ℝ≥0∞} (h : IsRandomWalkWithWeights p C) (x : E) :
+    conductance C x ≠ 0 := by
+  intro hx
+  have hC_zero : ∀ y, C x y = 0 := ENNReal.tsum_eq_zero.mp hx
+  have hp_zero (y : E) : p x y = 0 := by
+    rw [h.transition_eq x y, hC_zero y, ENNReal.zero_div]
+  have hrow := h.isStochastic x
+  simp [hp_zero] at hrow
+
 /-- The unit conductance family attached to a simple graph: adjacent vertices carry weight `1`,
 and nonadjacent vertices carry weight `0`. -/
 @[expose] noncomputable def simpleGraphWeights (G : SimpleGraph E) : E → E → ℝ≥0∞ :=

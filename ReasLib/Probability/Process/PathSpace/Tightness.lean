@@ -1,11 +1,14 @@
 module
 
+public import ReasLib.Probability.Process.PathSpace.Borel
 public import ReasLib.Probability.Process.PathSpace.Oscillation
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
+import ReasLib.MeasureTheory.Measure.ProbabilityTight
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -21,16 +24,6 @@ open scoped ENNReal NNReal Topology
 noncomputable section
 
 universe u
-
-namespace BrownianPathSpace
-
-/-- The Borel measurable structure of the compact-open topology on continuous paths. -/
-scoped instance instMeasurableSpace : MeasurableSpace BrownianPathSpace := borel _
-
-/-- On opening this scope, the measurable sets of path space are its Borel sets. -/
-scoped instance instBorelSpace : BorelSpace BrownianPathSpace := ⟨rfl⟩
-
-end BrownianPathSpace
 
 open scoped BrownianPathSpace
 
@@ -654,3 +647,83 @@ theorem BrownianPathSpace.isCompact_closure_range_iff {ι : Type u}
   · exact BrownianPathSpace.controls_of_compact P
   · rintro ⟨hInit, hOsc⟩
     exact isCompact_closure_path_measure_family_of_controls P hInit hOsc
+
+namespace BrownianPathSpace
+
+/-- A cluster point of a sequence of path laws equals any law whose tuple marginals are the weak
+limits of the corresponding sequence of marginals. -/
+private theorem eq_of_mapClusterPt_of_marginal_tendsto
+    (P : ProbabilityMeasure BrownianPathSpace) (Pn : ℕ → ProbabilityMeasure BrownianPathSpace)
+    (hfd :
+      ∀ n : ℕ, ∀ times : Fin (n + 1) → NNReal,
+        Tendsto (fun k ↦ marginal (Pn k) times) atTop
+          (𝓝 (marginal P times)))
+    {Q : ProbabilityMeasure BrownianPathSpace} (hQ : MapClusterPt Q atTop Pn) :
+    Q = P := by
+  obtain ⟨ψ, hψmono, hψtendsto⟩ :=
+    hQ.tendsto_subseq
+  -- Compare the finite-dimensional marginals along the convergent subsequence and use uniqueness
+  -- of limits in the finite-dimensional target space.
+  refine ext_probabilityMeasure ?_
+  intro n times
+  have hQmarg :
+      Tendsto
+        (fun k ↦ marginal (Pn (ψ k)) times)
+        atTop
+        (𝓝 (marginal Q times)) :=
+    tendsto_marginal hψtendsto n times
+  have hPmarg :
+      Tendsto
+        (fun k ↦ marginal (Pn (ψ k)) times)
+        atTop
+        (𝓝 (marginal P times)) :=
+    (hfd n times).comp hψmono.tendsto_atTop
+  exact tendsto_nhds_unique hQmarg hPmarg
+
+-- Proof sketch: weak convergence on `C([0, ∞), ℝ)` implies weak convergence of every finite-time
+-- projection by continuity of the projection map, and Prokhorov yields tightness. Conversely,
+-- tightness gives relative compactness, and the finite-dimensional marginals identify each
+-- subsequential weak limit with the prescribed law.
+/-- A sequence of probability laws on `C([0, ∞), ℝ)` converges weakly to `P` if and only if it
+is tight and each finite-dimensional marginal converges weakly to the corresponding marginal
+of `P`. -/
+theorem tendsto_iff_marginal_tendsto_and_isTight
+    (P : ProbabilityMeasure BrownianPathSpace) (Pn : ℕ → ProbabilityMeasure BrownianPathSpace) :
+    ((∀ n : ℕ, ∀ times : Fin (n + 1) → NNReal,
+        Tendsto (fun k ↦ marginal (Pn k) times) atTop
+          (𝓝 (marginal P times))) ∧
+      IsTightMeasureSet (Set.range fun n ↦ (Pn n : Measure BrownianPathSpace))) ↔
+        Tendsto Pn atTop (𝓝 P) := by
+  constructor
+  · rintro ⟨hfd, htight⟩
+    have htightRange :
+        IsTightMeasureSet (((↑) : ProbabilityMeasure BrownianPathSpace → Measure BrownianPathSpace) '' Set.range Pn) := by
+      convert htight using 1
+      ext μ
+      constructor
+      · rintro ⟨ν, ⟨n, rfl⟩, rfl⟩
+        exact ⟨n, rfl⟩
+      · rintro ⟨n, rfl⟩
+        exact ⟨Pn n, ⟨n, rfl⟩, rfl⟩
+    have hcomp : IsCompact (closure (Set.range Pn)) :=
+      isCompact_closure_of_isTightMeasureSet (S := Set.range Pn) htightRange
+    -- Tightness gives compact closure of the sequence, and the marginal hypothesis identifies all
+    -- cluster points with `P`.
+    refine hcomp.tendsto_nhds_of_unique_mapClusterPt ?_ ?_
+    · exact Filter.Eventually.of_forall fun n ↦ subset_closure ⟨n, rfl⟩
+    · intro Q _hQmem hQcluster
+      exact eq_of_mapClusterPt_of_marginal_tendsto P Pn hfd hQcluster
+  · intro hweak
+    refine ⟨?_, ?_⟩
+    · -- Weak convergence passes to every finite-time projection by continuity.
+      intro n times
+      exact tendsto_marginal hweak n times
+    · have hcompInsert : IsCompact (insert P (Set.range Pn)) := hweak.isCompact_insert_range
+      have htightInsert := ProbabilityMeasure.isTightMeasureSet_of_isCompact hcompInsert
+      -- Tightness is inherited by subsets, so we may drop the extra limit point `P`.
+      refine htightInsert.subset ?_
+      intro μ hμ
+      rcases hμ with ⟨n, rfl⟩
+      exact ⟨Pn n, Or.inr ⟨n, rfl⟩, rfl⟩
+
+end BrownianPathSpace

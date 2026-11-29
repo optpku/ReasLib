@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Topology.Instances.EReal.Function
 public import ReasLib.Analysis.Convex.Subgradient
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.ExtendedIndicator
@@ -50,6 +51,30 @@ notation:100 "∂" f "(" x ")" => subdifferential f x
 @[simp] lemma mem_subdifferential {f : E → EReal} {x : E} {g : Module.Dual ℝ E} :
     g ∈ ∂ f(x) ↔ is_subgradient_at f x g :=
   Iff.rfl
+
+/-- At an effective-domain point of a proper extended-real function, every subgradient of
+the lifted real part is a subgradient of the original function. -/
+lemma mem_subdifferential_of_mem_subdifferential_toReal_of_isProper
+    {ω : E → EReal} (hproper : IsProperExtendedRealFunction ω)
+    {y : E} (hy : y ∈ effective_domain ω) {s : Module.Dual ℝ E}
+    (hs : s ∈ subdifferential (Function.toEReal (fun z ↦ (ω z).toReal)) y) :
+    s ∈ subdifferential ω y := by
+  -- Rewrite the lifted certificate into a real inequality, then lift it back through `ω.toReal`.
+  change s ∈ subdifferential (fun z ↦ (((ω z).toReal : ℝ) : EReal)) y at hs
+  rw [mem_subdifferential, is_subgradient_at_coe_iff] at hs
+  rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
+  refine ⟨hy, ?_⟩
+  intro z hz
+  have hy_top : ω y ≠ ⊤ := ne_of_lt hy
+  have hz_top : ω z ≠ ⊤ := ne_of_lt hz
+  have hy_bot : ω y ≠ ⊥ := hproper.ne_bot y
+  have hz_bot : ω z ≠ ⊥ := hproper.ne_bot z
+  have hsz : (ω z).toReal ≥ (ω y).toReal + s (z - y) := hs z
+  have hszE :
+      (((ω y).toReal + s (z - y) : ℝ) : EReal) ≤ ((((ω z).toReal : ℝ) : EReal) : EReal) := by
+    exact EReal.coe_le_coe (by simpa [ge_iff_le] using hsz)
+  simpa [EReal.coe_toReal hy_top hy_bot, EReal.coe_toReal hz_top hz_bot,
+    EReal.coe_add, ge_iff_le] using hszE
 
 /-- Outside the effective domain, the subdifferential is empty. -/
 @[simp] theorem subdifferential_eq_empty_of_not_mem_effective_domain

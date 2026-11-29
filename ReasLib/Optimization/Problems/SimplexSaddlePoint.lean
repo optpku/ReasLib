@@ -5,6 +5,12 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.Optimization.Problems.StructuredObjective
+import Mathlib.Algebra.Order.Group.OrderIso
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Convex.StdSimplex
+import ReasLib.Analysis.Convex.StdSimplexMax
 
 /-
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
@@ -194,5 +200,378 @@ theorem dualObjective_eq_min_columns (problem : SimplexSaddlePointProblem n m)
   rfl
 
 end SimplexSaddlePointProblem
+
+namespace SimplexMatrixGame
+
+open ReasLib.Analysis.Convex
+open scoped BigOperators
+
+/-- The infimum over primal simplex vectors of the supremum of the affine bilinear
+payoff over dual simplex vectors. -/
+noncomputable def value (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ) : ℝ :=
+  sInf
+    ((fun x =>
+        sSup
+          ((fun u =>
+              (∑ i, (A x) i * u i) + (∑ i, c i * x i) + (∑ i, b i * u i)) ''
+            stdSimplex ℝ (Fin m))) ''
+      stdSimplex ℝ (Fin n))
+
+/-- The primal linear term plus the supremum of the row payoffs,
+including each row’s dual affine coefficient. -/
+noncomputable def primalObjective (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ) :
+    (Fin n → ℝ) → ℝ :=
+  fun x =>
+    (∑ i, c i * x i) +
+      sSup ((fun j => (A x) j + b j) '' (Set.univ : Set (Fin m)))
+
+/-- The dual linear term plus the infimum of the column payoffs,
+including each column’s primal affine coefficient. -/
+noncomputable def dualObjective (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ) :
+    (Fin m → ℝ) → ℝ :=
+  fun u =>
+    (∑ j, b j * u j) +
+      sInf
+        ((fun i =>
+            (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) + c i) ''
+          (Set.univ : Set (Fin n)))
+
+/-- Expanding the bilinear form `x ↦ ∑ j, (A x) j * u j` on the standard basis. -/
+private lemma sum_Ax_mul_eq_sum_basis {n m : ℕ} (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ))
+    (u : Fin m → ℝ) (x : Fin n → ℝ) :
+    ∑ j, (A x) j * u j =
+      ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i := by
+  classical
+  have hAx :
+      A x =
+        ∑ i, x i • A (fun k => if k = i then (1 : ℝ) else 0) := by
+    simpa [eq_comm] using (LinearMap.pi_apply_eq_sum_univ (f := A) x)
+  calc
+    ∑ j, (A x) j * u j =
+        ∑ j, (∑ i, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j) * u j := by
+          refine Finset.sum_congr rfl ?_
+          intro j hj
+          simp [hAx, Pi.smul_apply, smul_eq_mul]
+    _ = ∑ j, ∑ i, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j := by
+          refine Finset.sum_congr rfl ?_
+          intro j hj
+          calc
+            (∑ i, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j) * u j
+                = u j * ∑ i, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j := by
+                    ring
+            _ =
+                ∑ i, u j * (x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j) := by
+                    simpa using
+                      (Finset.mul_sum (s := (Finset.univ : Finset (Fin n))) (a := u j)
+                        (f := fun i => x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j))
+            _ =
+                ∑ i, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j := by
+                    refine Finset.sum_congr rfl ?_
+                    intro i hi
+                    ring
+    _ = ∑ i, ∑ j, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j := by
+          simpa using (Finset.sum_comm)
+    _ = ∑ i, x i * ∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j := by
+          refine Finset.sum_congr rfl ?_
+          intro i hi
+          calc
+            ∑ j, x i * (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j
+                = ∑ j, x i * ((A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) := by
+                    refine Finset.sum_congr rfl ?_
+                    intro j hj
+                    ring
+            _ =
+                x i * ∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j := by
+                    symm
+                    simpa using
+                      (Finset.mul_sum (s := (Finset.univ : Finset (Fin m))) (a := x i)
+                        (f := fun j => (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j))
+    _ = ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i := by
+          refine Finset.sum_congr rfl ?_
+          intro i hi
+          ring
+
+/-- Rewriting the dual objective as an infimum over the standard simplex. -/
+lemma dualObjective_eq_sInf (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ)
+    (u : Fin m → ℝ) (hne : (stdSimplex ℝ (Fin n)).Nonempty) :
+    dualObjective n m A c b u =
+      sInf
+        ((fun x : Fin n → ℝ =>
+              (∑ j, (A x) j * u j) + (∑ i, c i * x i) + (∑ j, b j * u j)) ''
+          stdSimplex ℝ (Fin n)) := by
+  classical
+  set r : Fin n → ℝ := fun i =>
+      (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) + c i
+  have hlin :
+      (fun x : Fin n → ℝ => ∑ i, r i * x i) =
+        fun x => (∑ j, (A x) j * u j) + (∑ i, c i * x i) := by
+    funext x
+    have hAx : ∑ j, (A x) j * u j =
+        ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i :=
+      sum_Ax_mul_eq_sum_basis (A := A) (u := u) (x := x)
+    calc
+      ∑ i, r i * x i
+          = ∑ i, ((∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) + c i) * x i := by
+              simp [r]
+      _ =
+          ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i +
+            ∑ i, c i * x i := by
+              simp [add_mul, Finset.sum_add_distrib]
+      _ = (∑ j, (A x) j * u j) + (∑ i, c i * x i) := by
+              simp [hAx.symm]
+  set S : Set ℝ := (fun x : Fin n → ℝ => ∑ i, r i * x i) '' stdSimplex ℝ (Fin n) with hS
+  have hS_bdd : BddBelow S := by
+    set T : Set ℝ := (fun i : Fin n => r i) '' (Set.univ : Set (Fin n)) with hT
+    refine ⟨sInf T, ?_⟩
+    intro y hy
+    rcases hy with ⟨x, hx, rfl⟩
+    have h := sInf_range_le_weighted_sum (r := r) x hx
+    simpa [hT, Set.image_univ] using h
+  have hconst :
+      sInf ((fun x => (∑ j, b j * u j) + ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) =
+        (∑ j, b j * u j) + sInf S := by
+    have hS_nonempty : S.Nonempty := by
+      rcases hne with ⟨x, hx⟩
+      exact ⟨_, ⟨x, hx, rfl⟩⟩
+    simpa [S, Set.image_image, Function.comp_def] using
+      (((OrderIso.addLeft (∑ j, b j * u j)).map_csInf' hS_nonempty hS_bdd).symm)
+  have hInf : sInf (Set.range fun i : Fin n => r i) = sInf S := by
+    simpa [S, Set.image_univ] using (sInf_stdSimplex_weighted_sum (r := r)).symm
+  calc
+    dualObjective n m A c b u =
+        (∑ j, b j * u j) +
+          sInf ((fun i : Fin n => r i) '' (Set.univ : Set (Fin n))) := by
+          simp [dualObjective, r]
+    _ = (∑ j, b j * u j) + sInf S := by
+          simp [Set.image_univ, hInf]
+    _ =
+        sInf
+          ((fun x => (∑ j, b j * u j) + ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := by
+          symm
+          exact hconst
+    _ =
+        sInf
+          ((fun x : Fin n → ℝ =>
+              (∑ j, (A x) j * u j) + (∑ i, c i * x i) + (∑ j, b j * u j)) ''
+            stdSimplex ℝ (Fin n)) := by
+          refine congrArg sInf ?_
+          refine Set.image_congr ?_
+          intro x hx
+          have hlinx := congrArg (fun f => f x) hlin
+          simp [hlinx, add_left_comm, add_comm]
+
+/-- Pointwise weak duality for a fixed dual vector in the simplex. -/
+lemma dualObjective_le_value (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ)
+    (u : Fin m → ℝ) (hu : u ∈ stdSimplex ℝ (Fin m)) (hne : (stdSimplex ℝ (Fin n)).Nonempty) :
+    dualObjective n m A c b u ≤ value n m A c b := by
+  classical
+  have hne_img :
+      ((fun x =>
+          sSup
+            ((fun u' =>
+                (∑ i, (A x) i * u' i) + (∑ i, c i * x i) + (∑ i, b i * u' i)) ''
+              stdSimplex ℝ (Fin m))) '' stdSimplex ℝ (Fin n)).Nonempty := by
+    rcases hne with ⟨x, hx⟩
+    exact ⟨_, ⟨x, hx, rfl⟩⟩
+  refine le_csInf hne_img ?_
+  intro y hy
+  rcases hy with ⟨x, hx, rfl⟩
+  set r : Fin n → ℝ := fun i =>
+      (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) + c i
+  have hsum :
+      ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i =
+        ∑ j, (A x) j * u j := by
+    symm
+    exact sum_Ax_mul_eq_sum_basis (A := A) (u := u) (x := x)
+  have hAx :
+      ∑ i, r i * x i = (∑ j, (A x) j * u j) + (∑ i, c i * x i) := by
+    calc
+      ∑ i, r i * x i
+          = ∑ i, ((∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) + c i) * x i := by
+              simp [r]
+      _ =
+          ∑ i, (∑ j, (A (fun k => if k = i then (1 : ℝ) else 0)) j * u j) * x i +
+            ∑ i, c i * x i := by
+              simp [add_mul, Finset.sum_add_distrib]
+      _ = (∑ j, (A x) j * u j) + ∑ i, c i * x i := by
+              simp [hsum, add_comm]
+  have hcoeff :
+      sInf ((fun i : Fin n => r i) '' (Set.univ : Set (Fin n))) ≤
+        (∑ j, (A x) j * u j) + (∑ i, c i * x i) := by
+    have h := sInf_range_le_weighted_sum (r := r) x hx
+    simpa [hAx, Set.image_univ] using h
+  have hle_payoff :
+      dualObjective n m A c b u ≤
+        (∑ j, (A x) j * u j) + (∑ i, c i * x i) + (∑ j, b j * u j) := by
+    calc
+      dualObjective n m A c b u
+          = (∑ j, b j * u j) +
+              sInf ((fun i : Fin n => r i) '' (Set.univ : Set (Fin n))) := by
+                simp [dualObjective, r]
+      _ ≤ (∑ j, b j * u j) + ((∑ j, (A x) j * u j) + (∑ i, c i * x i)) := by
+            have h := add_le_add_left hcoeff (∑ j, b j * u j)
+            simpa [add_comm, add_left_comm, add_assoc] using h
+      _ = (∑ j, (A x) j * u j) + (∑ i, c i * x i) + (∑ j, b j * u j) := by
+            ring
+  set r' : Fin m → ℝ := fun j => (A x) j + b j
+  have hbdd :
+      BddAbove
+        ((fun u' =>
+            (∑ j, (A x) j * u' j) + (∑ i, c i * x i) + (∑ j, b j * u' j)) ''
+          stdSimplex ℝ (Fin m)) := by
+    refine ⟨(∑ i, c i * x i) + sSup ((fun j : Fin m => r' j) '' (Set.univ : Set (Fin m))), ?_⟩
+    intro y hy
+    rcases hy with ⟨u', hu', rfl⟩
+    have hlin :
+        (∑ j, (A x) j * u' j) + (∑ j, b j * u' j) = ∑ j, r' j * u' j := by
+      calc
+        (∑ j, (A x) j * u' j) + (∑ j, b j * u' j)
+            = ∑ j, (A x) j * u' j + ∑ j, b j * u' j := rfl
+        _ = ∑ j, ((A x) j * u' j + b j * u' j) := by
+              symm
+              simpa using
+                (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin m)))
+                  (f := fun j => (A x) j * u' j) (g := fun j => b j * u' j))
+        _ = ∑ j, ((A x) j + b j) * u' j := by
+              refine Finset.sum_congr rfl ?_
+              intro j hj
+              simp [add_mul]
+        _ = ∑ j, r' j * u' j := by simp [r']
+    have hle_lin :
+        ∑ j, r' j * u' j ≤ sSup ((fun j : Fin m => r' j) '' (Set.univ : Set (Fin m))) := by
+      simpa [Set.image_univ] using (weighted_sum_le_sSup_range (r := r') u' hu')
+    have hrewrite :
+        (∑ j, (A x) j * u' j) + (∑ i, c i * x i) + (∑ j, b j * u' j) =
+          (∑ i, c i * x i) + ∑ j, r' j * u' j := by
+      calc
+        (∑ j, (A x) j * u' j) + (∑ i, c i * x i) + (∑ j, b j * u' j)
+            = (∑ i, c i * x i) + ((∑ j, (A x) j * u' j) + (∑ j, b j * u' j)) := by
+                ring
+        _ = (∑ i, c i * x i) + ∑ j, r' j * u' j := by simp [hlin]
+    calc
+      (∑ j, (A x) j * u' j) + (∑ i, c i * x i) + (∑ j, b j * u' j)
+          = (∑ i, c i * x i) + ∑ j, r' j * u' j := hrewrite
+      _ ≤ (∑ i, c i * x i) + sSup ((fun j : Fin m => r' j) '' (Set.univ : Set (Fin m))) :=
+            by
+              have h := add_le_add_left hle_lin (∑ i, c i * x i)
+              simpa [add_comm, add_left_comm, add_assoc] using h
+  have hle_sup :
+      (∑ j, (A x) j * u j) + (∑ i, c i * x i) + (∑ j, b j * u j) ≤
+        sSup
+          ((fun u' =>
+              (∑ j, (A x) j * u' j) + (∑ i, c i * x i) + (∑ j, b j * u' j)) ''
+            stdSimplex ℝ (Fin m)) := by
+    exact le_csSup hbdd ⟨u, hu, rfl⟩
+  exact hle_payoff.trans hle_sup
+
+/-- Weak duality: the dual value is bounded above by the saddle-point value. -/
+lemma sSup_dualObjective_le_value (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ)
+    (hm : 0 < m) (hne : (stdSimplex ℝ (Fin n)).Nonempty) :
+    sSup ((dualObjective n m A c b) '' stdSimplex ℝ (Fin m)) ≤
+      value n m A c b := by
+  classical
+  have hne_m : (stdSimplex ℝ (Fin m)).Nonempty := stdSimplex_nonempty_of_pos hm
+  have hne_img :
+      ((dualObjective n m A c b) '' stdSimplex ℝ (Fin m)).Nonempty := by
+    rcases hne_m with ⟨u, hu⟩
+    exact ⟨_, ⟨u, hu, rfl⟩⟩
+  refine csSup_le hne_img ?_
+  intro y hy
+  rcases hy with ⟨u, hu, rfl⟩
+  exact
+    dualObjective_le_value (n := n) (m := m) (A := A) (c := c) (b := b)
+      (u := u) hu hne
+
+/-- For positive primal and dual dimensions, the simplex matrix-game value equals the
+infimum of the primal objective and bounds the supremum of the dual objective from above. -/
+theorem value_eq_primal_and_dual_le (n m : ℕ)
+    (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (c : Fin n → ℝ) (b : Fin m → ℝ) (hn : 0 < n)
+    (hm : 0 < m) :
+    value n m A c b =
+        sInf ((primalObjective n m A c b) '' stdSimplex ℝ (Fin n)) ∧
+      sSup ((dualObjective n m A c b) '' stdSimplex ℝ (Fin m)) ≤
+        value n m A c b := by
+  classical
+  constructor
+  · have hprimal :
+        (fun x =>
+            sSup
+              ((fun u =>
+                    (∑ i, (A x) i * u i) + (∑ i, c i * x i) + (∑ i, b i * u i)) ''
+                stdSimplex ℝ (Fin m))) =
+          primalObjective n m A c b := by
+        funext x
+        set r : Fin m → ℝ := fun i => (A x) i + b i
+        have hfun :
+            (fun u : Fin m → ℝ =>
+                (∑ i, (A x) i * u i) + (∑ i, c i * x i) + (∑ i, b i * u i)) =
+              fun u => (∑ i, c i * x i) + ∑ i, r i * u i := by
+          funext u
+          have hsum :
+              (∑ i, (A x) i * u i) + (∑ i, b i * u i) = ∑ i, r i * u i := by
+            calc
+              (∑ i, (A x) i * u i) + (∑ i, b i * u i)
+                  = ∑ i, (A x) i * u i + ∑ i, b i * u i := rfl
+              _ = ∑ i, ((A x) i * u i + b i * u i) := by
+                symm
+                simpa using
+                  (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin m)))
+                    (f := fun i => (A x) i * u i) (g := fun i => b i * u i))
+              _ = ∑ i, ((A x) i + b i) * u i := by
+                refine Finset.sum_congr rfl ?_
+                intro i hi
+                simp [add_mul]
+              _ = ∑ i, r i * u i := by simp [r]
+          calc
+            (∑ i, (A x) i * u i) + (∑ i, c i * x i) + (∑ i, b i * u i)
+                = (∑ i, c i * x i) + ((∑ i, (A x) i * u i) + (∑ i, b i * u i)) := by ring
+            _ = (∑ i, c i * x i) + ∑ i, r i * u i := by simp [hsum]
+        have hconst :
+            sSup ((fun u => (∑ i, c i * x i) + ∑ i, r i * u i) '' stdSimplex ℝ (Fin m)) =
+              (∑ i, c i * x i) + sSup ((fun u => ∑ i, r i * u i) '' stdSimplex ℝ (Fin m)) := by
+          set s : Set ℝ := ((fun u : Fin m → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ (Fin m))
+          have hs : BddAbove s := by
+            refine ⟨sSup ((fun i : Fin m => r i) '' (Set.univ : Set (Fin m))), ?_⟩
+            intro y hy
+            rcases hy with ⟨u, hu, rfl⟩
+            simpa [Set.image_univ] using (weighted_sum_le_sSup_range (r := r) u hu)
+          have hS_nonempty : s.Nonempty := by
+            rcases stdSimplex_nonempty_of_pos (n := m) hm with ⟨u, hu⟩
+            exact ⟨_, ⟨u, hu, rfl⟩⟩
+          simpa [s, Set.image_image, Function.comp_def] using
+            (((OrderIso.addLeft (∑ i, c i * x i)).map_csSup' hS_nonempty hs).symm)
+        have hsup :
+            sSup ((fun u : Fin m → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ (Fin m)) =
+              sSup ((fun i : Fin m => r i) '' (Set.univ : Set (Fin m))) := by
+          simpa [Set.image_univ] using (sSup_stdSimplex_weighted_sum (r := r))
+        calc
+          sSup
+              ((fun u =>
+                    (∑ i, (A x) i * u i) + (∑ i, c i * x i) + (∑ i, b i * u i)) ''
+                stdSimplex ℝ (Fin m))
+              =
+              sSup ((fun u => (∑ i, c i * x i) + ∑ i, r i * u i) '' stdSimplex ℝ (Fin m)) := by
+                simp [hfun]
+          _ =
+              (∑ i, c i * x i) + sSup ((fun u : Fin m → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ (Fin m)) :=
+                hconst
+          _ =
+              (∑ i, c i * x i) + sSup ((fun i : Fin m => r i) '' (Set.univ : Set (Fin m))) :=
+                by simp [hsup]
+          _ = primalObjective n m A c b x := by
+                simp [primalObjective, r]
+    simp [value, hprimal]
+  ·
+    have hne : (stdSimplex ℝ (Fin n)).Nonempty := stdSimplex_nonempty_of_pos hn
+    simpa using
+      (sSup_dualObjective_le_value (n := n) (m := m) (A := A) (c := c) (b := b) hm hne)
+
+end SimplexMatrixGame
 
 end

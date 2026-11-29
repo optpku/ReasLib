@@ -24,10 +24,33 @@ variable {f : EuclideanSpace ℝ (Fin n) → ℝ}
 variable {region : Set (EuclideanSpace ℝ (Fin n))}
 variable {Ω : Type v}
 
+/-- An inner SPIDER batch size `b` absorbs the accumulated gradient-error contribution
+when it is at least twice the error-step weight times the refresh period `Q` times
+the square of the mean-square Lipschitz constant. -/
+@[expose] def SufficientInnerBatchSize (errorStepWeight : ℝ)
+    (meanSquareLipschitz : ℝ≥0) (Q b : ℕ+) : Prop :=
+  (b : ℝ) ≥ 2 * errorStepWeight * (Q : ℝ) * (meanSquareLipschitz : ℝ) ^ 2
+
+/-- An inner batch size is sufficient exactly when it meets the real-valued threshold
+for the given error-step weight, refresh period, and mean-square Lipschitz constant. -/
+theorem sufficientInnerBatchSize_iff (errorStepWeight : ℝ)
+    (meanSquareLipschitz : ℝ≥0) (Q b : ℕ+) :
+    SufficientInnerBatchSize errorStepWeight meanSquareLipschitz Q b ↔
+      (b : ℝ) ≥ 2 * errorStepWeight * (Q : ℝ) * (meanSquareLipschitz : ℝ) ^ 2 := Iff.rfl
+
 /-- Radial projection of a Euclidean vector onto the closed ball of radius `G`. -/
 @[expose] noncomputable def clip (G : ℝ≥0) (z : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) :=
   if ‖z‖ ≤ G then z else ((G : ℝ) / ‖z‖) • z
+
+/-- Radial clipping to the closed ball of radius `G` is measurable. -/
+theorem measurable_clip (G : ℝ≥0) :
+    Measurable (clip G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) := by
+  unfold clip
+  apply Measurable.ite
+  · exact measurableSet_le continuous_norm.measurable measurable_const
+  · exact measurable_id
+  · exact (measurable_const.div continuous_norm.measurable).smul measurable_id
 
 /-- Clipping fixes every vector already in the closed ball of radius `G`. -/
 theorem clip_eq_self (G : ℝ≥0) (z : EuclideanSpace ℝ (Fin n))

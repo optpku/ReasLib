@@ -16,3 +16,9 @@ def LookupTree.get {α : Type} : LookupTree α → ℕ → α
   | .leaf value, _ => value
   | .node split left right, k =>
       if k < split then left.get k else right.get (k - split)
+
+/-- Count the leaves by summing the counts of the two subtrees at each node.
+The stored values and split indices do not affect the count. -/
+def LookupTree.leafCount {α : Type} : LookupTree α → ℕ
+  | .leaf _ => 1
+  | .node _ left right => left.leafCount + right.leafCount

@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Algebra.Group.Action.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ReasLib.Data.Real.Positive
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -324,6 +325,70 @@ noncomputable def pointwiseAdd (f g : H → Set.Ioi (⊥ : EReal)) : H → Set.I
     (pointwiseAdd f g x : EReal) = (f x : EReal) + (g x : EReal) := by
   -- Unfold the subtype-valued definition to expose ordinary extended-real addition.
   rfl
+
+/-- Functions into `]-∞,+∞]` form an additive commutative monoid under pointwise
+addition with constant zero. -/
+noncomputable instance instAddCommMonoidIoiBotFun : AddCommMonoid (H → Set.Ioi (⊥ : EReal)) where
+  zero := fun _ ↦ ⟨0, EReal.bot_lt_zero⟩
+  add := pointwiseAdd
+  add_assoc f g h := by
+    funext x
+    apply Subtype.ext
+    change ((f x : EReal) + (g x : EReal)) + (h x : EReal) =
+      (f x : EReal) + ((g x : EReal) + (h x : EReal))
+    exact add_assoc _ _ _
+  zero_add f := by
+    funext x
+    apply Subtype.ext
+    change (0 : EReal) + (f x : EReal) = (f x : EReal)
+    simp
+  add_zero f := by
+    funext x
+    apply Subtype.ext
+    change (f x : EReal) + (0 : EReal) = (f x : EReal)
+    simp
+  nsmul := @nsmulRec _ ⟨fun _ ↦ ⟨0, EReal.bot_lt_zero⟩⟩ ⟨pointwiseAdd⟩
+  nsmul_zero := by
+    intro f
+    rfl
+  nsmul_succ := by
+    intro n f
+    rfl
+  add_comm f g := by
+    funext x
+    apply Subtype.ext
+    change (f x : EReal) + (g x : EReal) = (g x : EReal) + (f x : EReal)
+    exact add_comm _ _
+
+/-- Coercing the additive identity of `]-∞,+∞]`-valued functions to `EReal` recovers the constant
+zero function. -/
+@[simp] theorem zero_apply (x : H) :
+    ((0 : H → Set.Ioi (⊥ : EReal)) x : EReal) = 0 :=
+  rfl
+
+/-- Coercing `f + g` to `EReal` recovers ordinary pointwise addition. -/
+@[simp] theorem add_apply
+    (f g : H → Set.Ioi (⊥ : EReal)) (x : H) :
+    ((f + g) x : EReal) = (f x : EReal) + (g x : EReal) :=
+  rfl
+
+/-- Coercing a finite pointwise sum of `]-∞,+∞]`-valued functions to `EReal` recovers the ordinary
+finite sum of the coerced values. -/
+@[simp] theorem sum_apply {ι : Type v} (s : Finset ι)
+    (f : ι → H → Set.Ioi (⊥ : EReal)) (x : H) :
+    ((∑ i ∈ s, f i) x : EReal) = ∑ i ∈ s, (f i x : EReal) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert i s hi ih =>
+      simp [Finset.sum_insert, hi, ih, add_apply]
+
+/-- The separable sum of two functions on the binary product evaluates to the sum of
+their values on the two coordinates. -/
+@[simp] theorem separableSum_apply
+    (f g : H → Set.Ioi (⊥ : EReal)) (p : H × H) :
+    (pointwiseAdd (f ∘ Prod.fst) (g ∘ Prod.snd) p : EReal) = (f p.1 : EReal) + (g p.2 : EReal) := rfl
 
 /-- Positive-real scaling defines a multiplicative action on `]-∞,+∞]`. -/
 noncomputable instance instMulActionPosReal : MulAction PosReal (Set.Ioi (⊥ : EReal)) where

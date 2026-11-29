@@ -19,6 +19,9 @@ import ReasLib.Analysis.Calculus.Gradient.Comp
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.NormNum
 
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+
 public section
 
 /-!
@@ -183,6 +186,32 @@ theorem hessian_isSelfAdjoint {E : Type u} [NormedAddCommGroup E]
       exact (hf.isSymmSndFDerivAt hSmooth).eq u v
     _ = inner ℝ (hessian f x v) u := (hessian_apply_inner f x v u).symm
     _ = inner ℝ u (hessian f x v) := real_inner_comm _ _
+
+/-- At an interior point of a set on whose interior `f` is `C²`, the Loewner lower
+bound by `μ • id` for `μ > 0` is equivalent to the quadratic-form lower bound
+`μ * ‖h‖ ^ 2` in every direction `h`. -/
+lemma hessian_loewner_lower_bound_iff_quadratic_form_lower_bound
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {μ : ℝ} {Q : Set E} {f : E → ℝ}
+    (hμ : 0 < μ) (hf_C2 : ContDiffOn ℝ 2 f (interior Q))
+    {x : E} (hx : x ∈ interior Q) :
+    μ • (1 : E →L[ℝ] E) ≤ hessian f x ↔
+      ∀ h : E, μ * ‖h‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f x h) h := by
+  -- The Loewner order compares the shifted Hessian with zero.
+  rw [ContinuousLinearMap.le_def, ContinuousLinearMap.isPositive_iff']
+  constructor
+  · intro hshift h
+    simpa only [sub_apply, smul_apply,
+      one_apply_eq_self, inner_sub_left, real_inner_smul_left,
+      real_inner_self_eq_norm_sq, sub_nonneg] using hshift.2 h
+  · intro hquad
+    have hself : IsSelfAdjoint (hessian f x) :=
+      hessian_isSelfAdjoint (hf_C2.contDiffAt (isOpen_interior.mem_nhds hx))
+    refine ⟨hself.sub ?_, ?_⟩
+    · exact (ContinuousLinearMap.isPositive_one.smul_of_nonneg hμ.le).isSelfAdjoint
+    · intro h
+      simpa only [sub_apply, smul_apply, one_apply_eq_self,
+        inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq, sub_nonneg] using hquad h
 
 /-- Pointwise lower and upper Loewner bounds on a Hessian. -/
 structure HasHessianBoundsAt {E : Type u} [NormedAddCommGroup E]
@@ -386,5 +415,95 @@ theorem HasHessianBounds.comp_linearIsometryEquiv
   have hfun : f ∘ L = f ∘ Q := by rfl
   rw [hfun] at htransport
   simpa only [mul_one] using htransport
+
+end
+
+section
+
+open Filter
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- The Hessian map is Fréchet differentiable at a point of `C³` regularity. -/
+lemma hessian_hasFDerivAt_of_contDiffAt
+    {f : E → ℝ} {x : E} (hcontAt : ContDiffAt ℝ 3 f x) :
+    HasFDerivAt (hessian f) (fderiv ℝ (hessian f) x) x := by
+  have hgrad_C2 : ContDiffAt ℝ 2 (gradient f) x := by
+    apply ContDiffAt.gradient_succ (n := 2)
+    rwa [show ((2 : ℕ∞) : WithTop ℕ∞) + 1 = 3 by decide]
+  have hhessian_C1 : ContDiffAt ℝ 1 (hessian f) x := by
+    rw [show hessian f = fderiv ℝ (gradient f) from funext (hessian_def f)]
+    exact hgrad_C2.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)
+  exact (hhessian_C1.differentiableAt one_ne_zero).hasFDerivAt
+
+/-- The affine line `s ↦ x + s • d` has derivative `d`. -/
+private lemma affine_segment_hasDerivAt
+    {x d : E} (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ x + s • d) d t := by
+  simpa [one_smul] using ((hasDerivAt_id t).smul_const d).const_add x
+
+/-- For a function that is `C³` at `x`, pairing the Hessian derivative in direction `d` applied
+to `w` with `v` evaluates the third Fréchet derivative on `(d, w, v)`. -/
+theorem fderiv_hessian_apply_inner
+    {f : E → ℝ} {x d w v : E}
+    (hcontAt : ContDiffAt ℝ 3 f x) :
+    inner ℝ ((fderiv ℝ (hessian f) x d) w) v = iteratedFDeriv ℝ 3 f x ![d, w, v] := by
+  let line : ℝ → E := fun s ↦ x + s • d
+  let φ : ℝ → ℝ := fun s ↦ inner ℝ v (hessian f (line s) w)
+  let ψ : ℝ → ℝ := fun s ↦ iteratedFDeriv ℝ 2 f (line s) ![w, v]
+  have hEq : ψ =ᶠ[nhds (0 : ℝ)] φ := by
+    apply Filter.Eventually.of_forall
+    intro s
+    exact (hessian_apply_inner f (line s) w v).symm.trans (real_inner_comm _ _)
+  have hφ :
+      HasDerivAt φ (inner ℝ v ((fderiv ℝ (hessian f) x d) w)) 0 := by
+    have hxLine : HasDerivAt line d 0 := by
+      simpa [line] using affine_segment_hasDerivAt (x := x) (d := d) 0
+    have hhessianDeriv :
+        HasFDerivAt (hessian f) (fderiv ℝ (hessian f) (line 0)) (line 0) := by
+      simpa [line] using hessian_hasFDerivAt_of_contDiffAt (f := f) (x := x) hcontAt
+    have happly :
+        HasDerivAt (fun t : ℝ ↦ hessian f (line t) w)
+          ((fderiv ℝ (hessian f) (line 0) d) w) 0 := by
+      -- Differentiate the Hessian map along the affine line and then evaluate it on `w`.
+      have happlyF :
+          HasFDerivAt (fun y : E ↦ hessian f y w)
+            ((ContinuousLinearMap.apply ℝ E w).comp (fderiv ℝ (hessian f) (line 0))) (line 0) := by
+        exact (ContinuousLinearMap.apply ℝ E w).hasFDerivAt.comp (line 0) hhessianDeriv
+      exact happlyF.comp_hasDerivAt 0 hxLine
+    have hinnerF :
+        HasFDerivAt (fun y : E ↦ inner ℝ v y) ((innerSL ℝ) v) (hessian f (line 0) w) := by
+      simpa using ((innerSL ℝ) v).hasFDerivAt
+    -- The scalar pairing is the composition of the Hessian line with the fixed inner-product
+    -- functional against `v`.
+    have hzero : line 0 = x := by simp [line]
+    have h := hinnerF.comp_hasDerivAt 0 happly
+    change HasDerivAt φ (inner ℝ v ((fderiv ℝ (hessian f) (line 0) d) w)) 0 at h
+    rwa [hzero] at h
+  have hiter2_C1 : ContDiffAt ℝ 1 (iteratedFDeriv ℝ 2 f) x := by
+    exact hcontAt.iteratedFDeriv_right (m := 1) (i := 2)
+      (by norm_num : (1 : WithTop ℕ∞) + 2 ≤ 3)
+  have hiter2_deriv :
+      HasFDerivAt (iteratedFDeriv ℝ 2 f) (fderiv ℝ (iteratedFDeriv ℝ 2 f) x) x := by
+    exact (hiter2_C1.differentiableAt one_ne_zero).hasFDerivAt
+  have hψ :
+      HasDerivAt ψ (((fderiv ℝ (iteratedFDeriv ℝ 2 f) x) d) ![w, v]) 0 := by
+    have hline0 : HasDerivAt line d 0 := by
+      simpa [line] using affine_segment_hasDerivAt (x := x) (d := d) 0
+    have hcomp :
+        HasDerivAt (fun t : ℝ ↦ iteratedFDeriv ℝ 2 f (line t))
+          ((fderiv ℝ (iteratedFDeriv ℝ 2 f) x) d) 0 := by
+      exact hiter2_deriv.comp_hasDerivAt_of_eq 0 hline0 (by simp [line])
+    -- Evaluate the derivative of the bilinear iterated derivative on the ordered pair `(w, v)`.
+    exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => E) ℝ ![w, v]).hasFDerivAt
+      |>.comp_hasDerivAt 0 hcomp
+  have hψ_from_φ : HasDerivAt ψ (inner ℝ v ((fderiv ℝ (hessian f) x d) w)) 0 :=
+    hφ.congr_of_eventuallyEq hEq
+  have hsame :
+      inner ℝ v ((fderiv ℝ (hessian f) x d) w) =
+        ((fderiv ℝ (iteratedFDeriv ℝ 2 f) x) d) ![w, v] :=
+    hψ_from_φ.unique hψ
+  rw [real_inner_comm, iteratedFDeriv_succ_apply_left (n := 2)]
+  exact hsame
 
 end

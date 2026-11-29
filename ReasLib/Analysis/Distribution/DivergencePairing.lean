@@ -3,8 +3,9 @@ module
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import ReasLib.Analysis.Distribution.AdmissibleTestField
-public import ReasLib.MeasureTheory.Measure.EuclideanDomain
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Semicontinuity.Basic
+public import ReasLib.Analysis.Distribution.AdmissibleDivergence
 
 public section
 
@@ -30,34 +31,6 @@ theorem admissibleDivergencePairing_def
     admissibleDivergencePairing f v =
       ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω := rfl
 
-open scoped BigOperators
-
-private theorem admissibleDivergence_memLp_top
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) :
-    MeasureTheory.MemLp (admissibleDivergence v) ⊤ (domainMeasure Ω) := by
-  let φ (i : Fin d) (x : EuclideanSpace ℝ (Fin d)) :=
-    (fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ))).ofLp i
-  have hcontinuous : Continuous (admissibleDivergence v) := by
-    change Continuous (fun x ↦ ∑ i : Fin d, φ i x)
-    refine continuous_finsetSum Finset.univ fun i _ ↦ ?_
-    have happly :
-        Continuous (fun p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
-          fderiv ℝ v.toTestFunction p.1 p.2) :=
-      v.toTestFunction.contDiff.continuous_fderiv_apply (by simp)
-    exact (PiLp.continuous_apply (p := 2) (β := fun _ : Fin d => ℝ) i).comp
-      (happly.comp (continuous_id.prodMk continuous_const))
-  have hsupport : HasCompactSupport (admissibleDivergence v) := by
-    have hsum : (∑ i : Fin d, φ i) = admissibleDivergence v := by
-      funext x
-      simp [φ, admissibleDivergence_def]
-    rw [← hsum]
-    refine HasCompactSupport.finset_sum (s := Finset.univ) fun i _ ↦ ?_
-    exact (v.toTestFunction.hasCompactSupport.fderiv_apply ℝ
-      (EuclideanSpace.single i (1 : ℝ))).comp_left
-      (g := fun y : EuclideanSpace ℝ (Fin d) ↦ y.ofLp i) rfl
-  exact hcontinuous.memLp_top_of_hasCompactSupport hsupport (domainMeasure Ω)
-
 /-- The product of an `L¹(Ω)` representative and the divergence of an admissible test field
 is integrable on `Ω`. -/
 lemma integrable_mul_admissibleDivergence
@@ -68,7 +41,7 @@ lemma integrable_mul_admissibleDivergence
   -- The `L¹` representative of `f` pairs integrably with the `L∞` divergence factor.
   have hf : MeasureTheory.MemLp (fun x ↦ f x) 1 (domainMeasure Ω) := by
     simpa using MeasureTheory.Lp.memLp f
-  exact hf.integrable_mul (admissibleDivergence_memLp_top v)
+  exact hf.integrable_mul (admissibleDivergenceMemLpTop v)
 
 /-- Negating the scalar function in the divergence integral gives the pairing against
 the negated admissible test field. -/
@@ -82,13 +55,25 @@ lemma integral_neg_mul_admissibleDivergence
   rw [admissibleDivergencePairing_def]
   simp [admissibleDivergence_negate, mul_comm]
 
+/-- Pairing a negated `L¹(Ω)` input against an admissible field equals pairing the
+original input against the negated field. -/
+theorem admissibleDivergencePairing_neg_left
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+    (v : AdmissibleTestField Ω) :
+    admissibleDivergencePairing (-f) v = admissibleDivergencePairing f v.negate := by
+  rw [admissibleDivergencePairing_def (-f) v, ← integral_neg_mul_admissibleDivergence f v]
+  refine MeasureTheory.integral_congr_ae ?_
+  filter_upwards [MeasureTheory.Lp.coeFn_neg f] with x hx
+  rw [hx, Pi.neg_apply]
+
 /-- Pairing an `L¹(Ω)` function with the divergence of a fixed admissible test field
 defines a continuous real linear functional on `L¹(Ω)`. -/
 def admissibleDivergencePairingL1CLM
     {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
     (v : AdmissibleTestField Ω) :
     MeasureTheory.Lp ℝ 1 (domainMeasure Ω) →L[ℝ] ℝ :=
-  let divLp := (admissibleDivergence_memLp_top v).toLp (admissibleDivergence v)
+  let divLp := (admissibleDivergenceMemLpTop v).toLp (admissibleDivergence v)
   ((ContinuousLinearMap.apply ℝ ℝ) divLp).comp
     (ContinuousLinearMap.lpPairing (μ := domainMeasure Ω) (p := (1 : ENNReal))
       (q := (⊤ : ENNReal)) (ContinuousLinearMap.mul ℝ ℝ))
@@ -102,7 +87,20 @@ theorem admissibleDivergencePairingL1CLM_apply
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
   rw [ContinuousLinearMap.lpPairing_eq_integral]
   refine MeasureTheory.integral_congr_ae ?_
-  filter_upwards [MeasureTheory.MemLp.coeFn_toLp (admissibleDivergence_memLp_top v)] with x hx
+  filter_upwards [MeasureTheory.MemLp.coeFn_toLp (admissibleDivergenceMemLpTop v)] with x hx
   simp [hx]
+
+/-- For a fixed admissible test field, the signed divergence pairing cast to `EReal`
+is lower semicontinuous in the strong `L¹(Ω)` topology. -/
+theorem admissibleDivergencePairingL1CLM_lowerSemicontinuous
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (v : AdmissibleTestField Ω) :
+    LowerSemicontinuous
+      (fun f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) ↦
+        (admissibleDivergencePairingL1CLM v f : EReal)) := by
+  -- A continuous real-valued pairing remains lower semicontinuous after the `EReal` cast.
+  exact continuous_coe_real_ereal.comp_lowerSemicontinuous
+    (admissibleDivergencePairingL1CLM v).continuous.lowerSemicontinuous
+    EReal.coe_strictMono.monotone
 
 end VariationalRegularization

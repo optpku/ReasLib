@@ -14,6 +14,8 @@ open scoped BigOperators
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {f : E → ℝ} {L : NNReal}
 
+/-- For a globally `L`-smooth function, the value after a gradient step from `x` with any
+real stepsize `a` is bounded above by `f x - a * (1 - L * a / 2) * ‖gradient f x‖ ^ 2`. -/
 theorem is_l_smooth_on.gradient_step_upper_bound (hf : is_l_smooth_on f univ L)
     (a : ℝ) (x : E) :
     f (x - a • gradient f x) ≤
@@ -25,6 +27,41 @@ theorem is_l_smooth_on.gradient_step_upper_bound (hf : is_l_smooth_on f univ L)
   convert hu using 1
   ring
 
+/-- For a C¹ function with globally `L`-Lipschitz gradient, the quadratic upper Taylor bound
+at `x` bounds the value at `x - h • gradient f x` by
+`f x - h * (1 - L * h / 2) * ‖gradient f x‖ ^ 2` for every real stepsize `h`. -/
+theorem gradient_step_value_decrease_of_contDiffOne_withLipschitzGradient
+    {L : NNReal} {f : E → ℝ} (hf : ContDiff ℝ 1 f)
+    (hgrad : LipschitzWith L (gradient f)) (x : E) (h : ℝ) :
+    f (x - h • gradient f x) ≤
+      f x - (h * (1 - ((L : ℝ) * h) / 2)) * ‖gradient f x‖ ^ (2 : ℕ) := by
+  have hsmooth : is_l_smooth_on f Set.univ L :=
+    is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
+      ⟨fun z _ ↦ hf.differentiable_one z, hgrad.lipschitzOnWith⟩
+  exact hsmooth.gradient_step_upper_bound h x
+
+/-- For a differentiable objective `f` on a real Hilbert space with `L`-Lipschitz gradient
+and `0 < L`, a gradient step of size `1 / L` from any point `x` decreases the objective
+by at least `(1 / (2 * L)) * ‖gradient f x‖ ^ 2`. -/
+theorem gradient_step_value_descent_of_lipschitzGradient
+    (f : E → ℝ) {L : ℝ} (hL : 0 < L)
+    (hf : Differentiable ℝ f)
+    (hgrad : LipschitzWith ⟨L, le_of_lt hL⟩ (gradient f))
+    (x : E) :
+    f (x - (1 / L) • gradient f x) ≤
+      f x - (1 / (2 * L)) * ‖gradient f x‖ ^ (2 : ℕ) := by
+  have hsmooth : is_l_smooth_on f Set.univ ⟨L, le_of_lt hL⟩ :=
+    is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
+      ⟨fun y _ ↦ hf y, hgrad.lipschitzOnWith⟩
+  have hcoeff : (1 / L) * (1 - L * (1 / L) / 2) = 1 / (2 * L) := by
+    field_simp [ne_of_gt hL]
+    ring
+  calc
+    f (x - (1 / L) • gradient f x) ≤
+        f x - ((1 / L) * (1 - L * (1 / L) / 2)) * ‖gradient f x‖ ^ (2 : ℕ) :=
+      hsmooth.gradient_step_upper_bound (1 / L) x
+    _ = f x - (1 / (2 * L)) * ‖gradient f x‖ ^ (2 : ℕ) := by rw [hcoeff]
+
 private lemma gradient_step_le_half (hf : is_l_smooth_on f univ L)
     {a : ℝ} (ha : 0 ≤ a) (hstep : (L : ℝ) * a ≤ 1) (x : E) :
     f (x - a • gradient f x) ≤ f x - a / 2 * ‖gradient f x‖ ^ 2 := by
@@ -33,9 +70,9 @@ private lemma gradient_step_le_half (hf : is_l_smooth_on f univ L)
   exact (hf.gradient_step_upper_bound a x).trans
     (by nlinarith [mul_le_mul_of_nonneg_right hc (sq_nonneg ‖gradient f x‖)])
 
-/- A gradient step controls the squared-distance potential to any comparison point.
-The multiplied form includes a zero stepsize. -/
-
+/-- For a convex, globally `L`-smooth function and a stepsize `a` with `0 ≤ a` and `L * a ≤ 1`,
+the drop in squared distance to any comparison point `z` bounds `2 * a` times the objective
+gap between the new iterate and `z`. The bound includes a zero stepsize. -/
 theorem is_l_smooth_on.gradient_step_potential (hf : is_l_smooth_on f univ L)
     (hc : ConvexOn ℝ univ f) {a : ℝ} (ha : 0 ≤ a) (hstep : (L : ℝ) * a ≤ 1)
     (x z : E) :

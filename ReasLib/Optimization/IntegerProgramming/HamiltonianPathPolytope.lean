@@ -10,6 +10,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Tauto
 
 open scoped BigOperators
 
@@ -17,27 +18,41 @@ open scoped BigOperators
 
 noncomputable section
 
-private def path_position_left {n : ℕ} (k : Fin (n - 1)) : Fin n :=
-  ⟨k.1, by
-    have hk : k.1 < n - 1 := k.2
-    omega⟩
+namespace HamiltonianPathPolytope
 
-private def path_position_right {n : ℕ} (k : Fin (n - 1)) : Fin n :=
-  ⟨k.1 + 1, by
-    have hk : k.1 < n - 1 := k.2
-    omega⟩
+/-- A path index is also a valid left endpoint position in the tour. -/
+private lemma pathEdgeLeftPosition_lt
+    {n : ℕ} (k : Fin (n - 1)) : k.1 < n := by
+  omega
+
+/-- The successor of a path index is a valid right endpoint position. -/
+private lemma pathEdgeRightPosition_lt
+    {n : ℕ} (k : Fin (n - 1)) : k.1 + 1 < n := by
+  omega
+
+/-- The first position of the `k`-th path edge, with value `k.val`. -/
+def leftPosition {n : ℕ} (k : Fin (n - 1)) : Fin n :=
+  ⟨k.1, by exact pathEdgeLeftPosition_lt k⟩
+
+/-- The second position of the `k`-th path edge, with value `k.val + 1`. -/
+def rightPosition {n : ℕ} (k : Fin (n - 1)) : Fin n :=
+  ⟨k.1 + 1, by exact pathEdgeRightPosition_lt k⟩
+
+end HamiltonianPathPolytope
+
+open HamiltonianPathPolytope
 
 /-- Consecutive positions in a permutation always determine a non-diagonal
 edge of the complete graph. -/
 private theorem path_edge_not_isDiag {n : ℕ} (σ : Equiv.Perm (Fin n)) (k : Fin (n - 1)) :
-    ¬ (s(σ (path_position_left k), σ (path_position_right k)) : Sym2 (Fin n)).IsDiag := by
+    ¬ (s(σ (leftPosition k), σ (rightPosition k)) : Sym2 (Fin n)).IsDiag := by
   -- Consecutive positions are distinct, and a permutation preserves that distinction.
   rw [Sym2.mk_isDiag_iff]
   intro hdiag
-  have hpos : path_position_left k = path_position_right k := σ.injective hdiag
+  have hpos : leftPosition k = rightPosition k := σ.injective hdiag
   have hval := congrArg Fin.val hpos
   have hk : k.1 < n - 1 := k.2
-  simp [path_position_left, path_position_right] at hval
+  simp [leftPosition, rightPosition] at hval
 
 /-- The `k`-th edge of the path encoded by `σ`. -/
 def path_edge_of_index {n : ℕ} (σ : Equiv.Perm (Fin n)) (k : Fin (n - 1)) :
@@ -88,27 +103,27 @@ theorem path_edge_of_index_injective {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     Function.Injective (path_edge_of_index σ) := by
   intro i j hij
   have hval :
-      s(σ (path_position_left i), σ (path_position_right i)) =
-        s(σ (path_position_left j), σ (path_position_right j)) := by
+      s(σ (leftPosition i), σ (rightPosition i)) =
+        s(σ (leftPosition j), σ (rightPosition j)) := by
     exact congrArg Subtype.val hij
   rw [Sym2.eq_iff] at hval
   rcases hval with hpair | hpair
   · -- If the ordered pairs agree, then the left endpoints already determine the index.
     have hleft :
-        path_position_left i = path_position_left j := σ.injective hpair.1
+        leftPosition i = leftPosition j := σ.injective hpair.1
     have hleft_val : i.1 = j.1 := by
-      simpa [path_position_left] using congrArg Fin.val hleft
+      simpa [leftPosition] using congrArg Fin.val hleft
     exact Fin.ext hleft_val
   · -- The swapped case would force two consecutive positions to overlap inconsistently.
     have hleft :
-        path_position_left i = path_position_right j := σ.injective hpair.1
+        leftPosition i = rightPosition j := σ.injective hpair.1
     have hright :
-        path_position_right i = path_position_left j := σ.injective hpair.2
+        rightPosition i = leftPosition j := σ.injective hpair.2
     have hleft_val := congrArg Fin.val hleft
     have hright_val := congrArg Fin.val hright
     have hi : i.1 < n - 1 := i.2
     have hj : j.1 < n - 1 := j.2
-    simp [path_position_left, path_position_right] at hleft_val hright_val
+    simp [leftPosition, rightPosition] at hleft_val hright_val
     omega
 
 /-- The path-edge finset has exactly `n - 1` elements. -/
@@ -1109,3 +1124,71 @@ theorem affineSpan_hamiltonianPathPolytope_eq_constantSumSlice
           simpa [Set.mem_setOf_eq, sumCoords] using hx
         rw [LinearMap.map_sub, hx₀_sum]
         rw [hxsum, sub_self]
+
+namespace HamiltonianPathPolytope
+
+/-- The endpoints of a path edge are its two consecutive tour positions. -/
+lemma mem_pathEdgeOfIndex_iff
+    {n : ℕ} (v : Fin n) (σ : Equiv.Perm (Fin n)) (k : Fin (n - 1)) :
+    v ∈ ((path_edge_of_index σ k : complete_graph_edges n) : Sym2 (Fin n)) ↔
+      v = σ (leftPosition k) ∨ v = σ (rightPosition k) := by
+  -- Expose the two consecutive positions while keeping their bound proofs behind named helpers.
+  change
+    v ∈ (s(σ (leftPosition k), σ (rightPosition k)) : Sym2 (Fin n)) ↔
+      v = σ (leftPosition k) ∨ v = σ (rightPosition k)
+  simp [Sym2.mem_iff]
+
+/-- Reversing the position order of a Hamiltonian path preserves its
+edge-incidence vector. -/
+lemma hamiltonianPathIncidence_reverse
+    {n : ℕ} (hn : 2 ≤ n) (ρ : Equiv.Perm (Fin n)) :
+    hamiltonian_path_incidence_vector (Fin.revPerm.trans ρ) =
+      hamiltonian_path_incidence_vector ρ := by
+  have hedge (k : Fin (n - 1)) :
+      path_edge_of_index (Fin.revPerm.trans ρ) k.rev = path_edge_of_index ρ k := by
+    -- Compare endpoint membership, using the public path-edge interface to avoid unfolding its
+    -- private position wrappers.
+    apply Subtype.ext
+    apply Sym2.ext
+    intro v
+    rw [mem_pathEdgeOfIndex_iff, mem_pathEdgeOfIndex_iff]
+    have hleft :
+        (Fin.revPerm.trans ρ) (leftPosition k.rev) =
+          ρ (rightPosition k) := by
+      apply congrArg ρ
+      apply Fin.ext
+      simp only [Fin.revPerm_apply, Fin.val_rev,
+        leftPosition, rightPosition]
+      omega
+    have hright :
+        (Fin.revPerm.trans ρ) (rightPosition k.rev) =
+          ρ (leftPosition k) := by
+      apply congrArg ρ
+      apply Fin.ext
+      simp only [Fin.revPerm_apply, Fin.val_rev,
+        leftPosition, rightPosition]
+      omega
+    rw [hleft, hright]
+    tauto
+  funext e
+  simp only [hamiltonian_path_incidence_vector]
+  congr 1
+  apply propext
+  simp only [hamiltonian_path_edge_finset, Finset.mem_image, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨k, hk⟩
+    refine ⟨k.rev, ?_⟩
+    -- Normalize the double reversal before composing with the membership witness.
+    calc
+      path_edge_of_index ρ k.rev =
+          path_edge_of_index (Fin.revPerm.trans ρ) k := by
+            simpa using (hedge k.rev).symm
+      _ = e := hk
+  · rintro ⟨k, hk⟩
+    refine ⟨k.rev, ?_⟩
+    calc
+      path_edge_of_index (Fin.revPerm.trans ρ) k.rev =
+          path_edge_of_index ρ k := hedge k
+      _ = e := hk
+
+end HamiltonianPathPolytope

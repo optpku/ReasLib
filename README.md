@@ -19,10 +19,10 @@ shared place for definitions and results that can be used across projects.
 
 | Lean source inventory | Count |
 | --- | ---: |
-| Modules | 29,356 |
-| Lean source lines | 2,403,402 |
-| Definitions and abbreviations | 32,418 |
-| Theorems and lemmas | 62,207 |
+| Modules | 30,557 |
+| Lean source lines | 3,175,065 |
+| Definitions and abbreviations | 47,061 |
+| Theorems and lemmas | 93,939 |
 
 Counts cover `ReasLib.lean` and `ReasLib/`, including private declarations.
 Source lines include blank lines and comments.

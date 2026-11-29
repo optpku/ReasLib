@@ -181,4 +181,141 @@ theorem Adapted.stoppedProcess_stoppedFiltration
   simpa [min_comm] using
     measurable_stoppedValue (hX.stronglyAdapted.isStronglyProgressive_of_discrete) (hτ.min_const n)
 
+/-- If a finite random time `τ : Ω → ι` is coerced pointwise to `WithTop ι`, the stopped
+value of `X` is the pointwise evaluation `ω ↦ X (τ ω) ω`. -/
+theorem stoppedValue_coe_eq_eval
+    {Ω : Type u} {ι : Type v} {β : Type w} [Nonempty ι]
+    (X : ι → Ω → β) (τ : Ω → ι) :
+    stoppedValue X (fun ω ↦ (τ ω : WithTop ι)) = fun ω ↦ X (τ ω) ω := rfl
+
+/-- An increasing sequence of stopping times induces a filtration whose stage `n` is the
+stopping-time σ-algebra associated with the `n`th stopping time. -/
+@[expose]
+def Filtration.ofStoppingTimes {Ω : Type u} {mΩ : MeasurableSpace Ω}
+    (ℱ : Filtration ℕ mΩ) (τ : ℕ → Ω → ℕ∞)
+    (hτ : ∀ n, IsStoppingTime ℱ (τ n)) (hmono : Monotone τ) : Filtration ℕ mΩ where
+  seq := fun n ↦ (hτ n).measurableSpace
+  mono' := fun i j hij ↦ (hτ i).measurableSpace_mono (hτ j) (hmono hij)
+  le' := fun n ↦ (hτ n).measurableSpace_le
+
+/-- At stage `n`, the filtration induced by an increasing sequence `τ` of stopping times
+agrees with the stopping-time σ-algebra of `τ n`. -/
+@[simp]
+theorem Filtration.ofStoppingTimes_apply {Ω : Type u} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℕ mΩ} (τ : ℕ → Ω → ℕ∞)
+    (hτ : ∀ n, IsStoppingTime ℱ (τ n)) (hmono : Monotone τ) (n : ℕ) :
+    ℱ.ofStoppingTimes τ hτ hmono n = (hτ n).measurableSpace :=
+  rfl
+
+/-- Sampling a real-valued strongly adapted process along an increasing sequence of stopping
+times preserves strong adaptedness for the filtration of their stopping-time σ-algebras. -/
+theorem StronglyAdapted.stoppedValue_of_monotone {Ω : Type u} {mΩ : MeasurableSpace Ω}
+    {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → ℝ} (hX : StronglyAdapted ℱ X)
+    {τ : ℕ → Ω → ℕ∞} (hτ : ∀ n, IsStoppingTime ℱ (τ n)) (hmono : Monotone τ) :
+    StronglyAdapted (ℱ.ofStoppingTimes τ hτ hmono) (fun n ↦ stoppedValue X (τ n)) := by
+  intro n
+  rw [Filtration.ofStoppingTimes_apply]
+  exact (measurable_stoppedValue hX.isStronglyProgressive_of_discrete (hτ n)).stronglyMeasurable
+
+variable {Ω : Type u} {τ σ : Ω → ℕ∞}
+
+/-- Along a fixed path where `τ ω` is finite, the bounded truncations
+eventually stop at the same index as `τ`. -/
+theorem stoppedValue_truncation_eventuallyEq_of_ne_top {X : ℕ → Ω → ℝ} (ω : Ω)
+    (hω : τ ω ≠ ⊤) :
+    ∀ᶠ n : ℕ in Filter.atTop,
+      stoppedValue X (fun x ↦ min (τ x) (n : ℕ∞)) ω = stoppedValue X τ ω := by
+  -- Once the deterministic cutoff `n` reaches `τ ω`, the minimum `min (τ ω) n` is exactly `τ ω`.
+  refine Filter.eventually_atTop.2 ?_
+  refine ⟨(τ ω).untop hω, fun n hn ↦ ?_⟩
+  have hτ_le_n : τ ω ≤ (n : ℕ∞) := by
+    exact (WithTop.untop_le_iff hω).1 (by simpa [ge_iff_le] using hn)
+  unfold stoppedValue
+  apply congrArg (fun t : WithTop ℕ ↦ X t.untopA ω)
+  exact min_eq_left hτ_le_n
+
+variable [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
+
+/-- If a stopping time is almost surely finite, then the bounded
+truncations `ω ↦ min (τ ω) n` eventually stop at exactly the same value as `τ`. -/
+theorem stoppedValue_truncation_ae_eventuallyEq {X : ℕ → Ω → ℝ}
+    (hτ_ae_ne_top : ∀ᵐ ω ∂μ, τ ω ≠ ⊤) :
+    ∀ᵐ ω ∂μ, ∀ᶠ n : ℕ in Filter.atTop,
+      stoppedValue X (fun x ↦ min (τ x) (n : ℕ∞)) ω = stoppedValue X τ ω := by
+  -- Lift the pointwise stabilization lemma to an almost-sure statement using the a.s.-finite
+  -- hypothesis on `τ`.
+  filter_upwards [hτ_ae_ne_top] with ω hω
+  exact stoppedValue_truncation_eventuallyEq_of_ne_top (X := X) ω hω
+
+omit mΩ in
+/-- On the event `{σ ≤ n}`, truncating `σ` by `n` does not change the
+stopped value. -/
+theorem stoppedValue_min_const_eqOn_le_const {X : ℕ → Ω → ℝ} (n : ℕ) :
+    Set.EqOn (stoppedValue X (fun ω ↦ min (σ ω) (n : ℕ∞))) (stoppedValue X σ)
+      {ω | σ ω ≤ n} := by
+  intro ω hω
+  -- On `{σ ≤ n}`, the minimum selects the original stopping time.
+  have hω_le : σ ω ≤ n := by
+    simpa using hω
+  unfold stoppedValue
+  apply congrArg (fun t : WithTop ℕ ↦ X t.untopA ω)
+  exact min_eq_left hω_le
+
 end MeasureTheory
+
+namespace ProbabilityTheory
+
+open MeasureTheory
+
+variable {I : Type u} {Ω : Type v} {E : Type w} [AddMonoid I]
+
+/-- The post-`τ` future path `t ↦ X_{τ+t}` of the process `X`, viewed through the canonical
+`WithTop I`-valued stopping-time API. On the event `{τ = ⊤}` this uses the default value built
+into `stoppedValue`; under an almost-sure finiteness hypothesis, that exceptional set is
+irrelevant. -/
+@[expose]
+noncomputable def futurePathAfterStoppingTime (X : I → Ω → E) (τ : Ω → WithTop I) : Ω → I → E :=
+  fun ω t ↦ stoppedValue (fun s ω' ↦ X (s + t) ω') τ ω
+
+-- Proof sketch: unfold `futurePathAfterStoppingTime` and `stoppedValue`; away from `τ ω = ⊤`,
+-- `WithTop.untopA` recovers the actual stopping time value.
+/-- On the event `{τ ≠ ⊤}`, evaluating the future path after `τ` at time `t` gives the process
+value at the shifted time `τ + t`. -/
+theorem futurePathAfterStoppingTime_apply_of_ne_top
+    (X : I → Ω → E) (τ : Ω → WithTop I) (ω : Ω) (t : I) (hτω : τ ω ≠ ⊤) :
+    futurePathAfterStoppingTime X τ ω t = X ((τ ω).untop hτω + t) ω := by
+  -- Unfold the stopped future path to the underlying `stoppedValue` evaluation.
+  simp only [futurePathAfterStoppingTime, stoppedValue]
+  -- Replace the default-valued `untopA` by the genuine finite stopping-time value.
+  rw [WithTop.untopA_eq_untop hτω]
+
+open scoped ENNReal
+
+/-- The truncation `H^(τ)` of a process `H` at a possibly infinite random time `τ` preserves
+`H t ω` up to and including `τ ω` and is zero afterward. -/
+@[expose]
+noncomputable def processBeforeStoppingTime (H : NNReal → Ω → ℝ) (τ : Ω → ENNReal) :
+    NNReal → Ω → ℝ :=
+  fun t ↦ Set.indicator {ω | (t : ENNReal) ≤ τ ω} (H t)
+
+/-- Evaluating `processBeforeStoppingTime H τ` gives the pointwise truncation formula
+`H_t 1_{ {t ≤ τ} }`. -/
+theorem processBeforeStoppingTime_apply (H : NNReal → Ω → ℝ) (τ : Ω → ENNReal)
+    (t : NNReal) (ω : Ω) :
+    processBeforeStoppingTime H τ t ω = if (t : ENNReal) ≤ τ ω then H t ω else 0 := by
+  by_cases h : (t : ENNReal) ≤ τ ω
+  · simp [processBeforeStoppingTime, h]
+  · simp [processBeforeStoppingTime, h]
+
+/-- If two processes agree at all times up to the stopping time `τ`, then their cutoff
+integrands before `τ` coincide. -/
+theorem processBeforeStoppingTime_congr
+    {H G : NNReal → Ω → ℝ} {τ : Ω → ENNReal}
+    (hEq : ∀ (t : NNReal) ω, (t : ENNReal) ≤ τ ω → H t ω = G t ω) :
+    processBeforeStoppingTime H τ = processBeforeStoppingTime G τ := by
+  funext t ω
+  by_cases h : (t : ENNReal) ≤ τ ω
+  · simp [processBeforeStoppingTime, h, hEq t ω h]
+  · simp [processBeforeStoppingTime, h]
+
+end ProbabilityTheory

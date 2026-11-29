@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Algebra.Order.Monovary
+public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Covariance
 public import ReasLib.Probability.Moments.Variance
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -373,5 +376,88 @@ theorem covariance_sq_eq_variance_mul_variance_iff_ae_affine_relation
         ⟨a, b, hab, (ae_centered_relation_iff_ae_affine_relation a b).2 hAffine⟩
 
 end
+
+/-- For two independent draws from the same probability law, the covariance of the
+first-minus-second differences of two square-integrable functions is twice their original
+covariance. -/
+theorem covariance_prod_sub_sub [IsProbabilityMeasure μ] {f g : Ω → ℝ}
+    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+    cov[fun p : Ω × Ω ↦ f p.1 - f p.2, fun p : Ω × Ω ↦ g p.1 - g p.2; μ.prod μ] =
+      2 * cov[f, g; μ] := by
+  have hfst : HasLaw (Prod.fst : Ω × Ω → Ω) μ (μ.prod μ) :=
+    ⟨measurable_fst.aemeasurable, (measurePreserving_fst (μ := μ) (ν := μ)).map_eq⟩
+  have hsnd : HasLaw (Prod.snd : Ω × Ω → Ω) μ (μ.prod μ) :=
+    ⟨measurable_snd.aemeasurable, (measurePreserving_snd (μ := μ) (ν := μ)).map_eq⟩
+  have hfst_fst :
+      cov[fun p : Ω × Ω ↦ f p.1, fun p : Ω × Ω ↦ g p.1; μ.prod μ] = cov[f, g; μ] :=
+    hfst.covariance_fun_comp hf.aemeasurable hg.aemeasurable
+  have hsnd_snd :
+      cov[fun p : Ω × Ω ↦ f p.2, fun p : Ω × Ω ↦ g p.2; μ.prod μ] = cov[f, g; μ] :=
+    hsnd.covariance_fun_comp hf.aemeasurable hg.aemeasurable
+  have hfst_snd :
+      cov[fun p : Ω × Ω ↦ f p.1, fun p : Ω × Ω ↦ g p.2; μ.prod μ] = 0 :=
+    covariance_fst_snd_prod hf hg
+  have hsnd_fst :
+      cov[fun p : Ω × Ω ↦ f p.2, fun p : Ω × Ω ↦ g p.1; μ.prod μ] = 0 := by
+    rw [covariance_comm]
+    exact covariance_fst_snd_prod hg hf
+  rw [covariance_fun_sub_fun_sub (hf.comp_fst μ) (hf.comp_snd μ) (hg.comp_fst μ)
+    (hg.comp_snd μ), hfst_fst, hfst_snd, hsnd_fst, hsnd_snd]
+  ring
+
+/-- Two square-integrable real functions that monovary have nonnegative covariance under a
+probability measure. Their pairwise differences have nonnegative product, whose expectation
+under the product law equals twice the covariance. -/
+theorem covariance_nonneg_of_monovary [IsProbabilityMeasure μ] {f g : Ω → ℝ}
+    (hfg : Monovary f g) (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+    0 ≤ cov[f, g; μ] := by
+  have hfst : HasLaw (Prod.fst : Ω × Ω → Ω) μ (μ.prod μ) :=
+    ⟨measurable_fst.aemeasurable, (measurePreserving_fst (μ := μ) (ν := μ)).map_eq⟩
+  have hsnd : HasLaw (Prod.snd : Ω × Ω → Ω) μ (μ.prod μ) :=
+    ⟨measurable_snd.aemeasurable, (measurePreserving_snd (μ := μ) (ν := μ)).map_eq⟩
+  have hmean {k : Ω → ℝ} (hk : MemLp k 2 μ) :
+      (μ.prod μ)[fun p : Ω × Ω ↦ k p.1 - k p.2] = 0 := by
+    -- Both coordinates have law `μ`, so the expectations cancel.
+    rw [integral_sub ((hk.comp_fst μ).integrable (by norm_num))
+      ((hk.comp_snd μ).integrable (by norm_num))]
+    exact sub_eq_zero.mpr
+      ((hfst.integral_comp hk.aestronglyMeasurable).trans
+        (hsnd.integral_comp hk.aestronglyMeasurable).symm)
+  have hF : MemLp (fun p : Ω × Ω ↦ f p.1 - f p.2) 2 (μ.prod μ) :=
+    (hf.comp_fst μ).sub (hf.comp_snd μ)
+  have hG : MemLp (fun p : Ω × Ω ↦ g p.1 - g p.2) 2 (μ.prod μ) :=
+    (hg.comp_fst μ).sub (hg.comp_snd μ)
+  have hcov :
+      0 ≤ cov[fun p : Ω × Ω ↦ f p.1 - f p.2, fun p : Ω × Ω ↦ g p.1 - g p.2; μ.prod μ] := by
+    rw [covariance_eq_sub hF hG, hmean hf, hmean hg, zero_mul, sub_zero]
+    exact integral_nonneg fun p ↦ hfg.sub_mul_sub_nonneg p.2 p.1
+  rw [covariance_prod_sub_sub hf hg] at hcov
+  linarith only [hcov]
+
+/-- The covariance of two nondecreasing real functions under a probability law on `ℝ`
+is nonnegative when both functions are square-integrable. -/
+theorem covariance_nonneg_of_monotone {ν : Measure ℝ} [IsProbabilityMeasure ν] {f g : ℝ → ℝ}
+    (hf : Monotone f) (hg : Monotone g) (hf_sq : MemLp f 2 ν) (hg_sq : MemLp g 2 ν) :
+    0 ≤ cov[f, g; ν] :=
+  covariance_nonneg_of_monovary (hf.monovary hg) hf_sq hg_sq
+
+/-- Two nondecreasing transforms of the same almost-everywhere measurable real random variable
+have nonnegative covariance when both transforms are square-integrable under the ambient
+probability measure. -/
+theorem covariance_monotone_comp_nonneg [IsProbabilityMeasure μ] {X : Ω → ℝ} {f g : ℝ → ℝ}
+    (_hX : AEMeasurable X μ) (hf : Monotone f) (hg : Monotone g)
+    (hf_sq : MemLp (fun ω ↦ f (X ω)) 2 μ) (hg_sq : MemLp (fun ω ↦ g (X ω)) 2 μ) :
+    0 ≤ cov[fun ω ↦ f (X ω), fun ω ↦ g (X ω); μ] :=
+  covariance_nonneg_of_monovary ((hf.monovary hg).comp_right X) hf_sq hg_sq
+
+/-- Two nondecreasing transforms of a real random variable have nonnegative covariance if both
+transforms are square-integrable under the law of the variable. -/
+theorem HasLaw.covariance_nonneg_of_monotone_comp [IsProbabilityMeasure μ]
+    {ν : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X ν μ) {f g : ℝ → ℝ}
+    (hf : Monotone f) (hg : Monotone g) (hf_sq : MemLp f 2 ν) (hg_sq : MemLp g 2 ν) :
+    0 ≤ cov[fun ω ↦ f (X ω), fun ω ↦ g (X ω); μ] := by
+  rw [← hX.map_eq] at hf_sq hg_sq
+  exact covariance_monotone_comp_nonneg hX.aemeasurable hf hg
+    (hf_sq.comp_of_map hX.aemeasurable) (hg_sq.comp_of_map hX.aemeasurable)
 
 end ProbabilityTheory

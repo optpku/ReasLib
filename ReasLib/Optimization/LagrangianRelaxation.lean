@@ -103,6 +103,24 @@ theorem lagrangian_objective_le_lagrangian_relaxation_value
   rw [lagrangian_relaxation_value_eq_sSup]
   exact le_sSup ⟨x, hx, rfl⟩
 
+namespace LagrangianRelaxation
+
+/-- At a point `x ∈ Q` with zero slack `b - A *ᵥ x`, the unpenalized objective is at most
+the Lagrangian relaxation value for every multiplier `lam`. -/
+theorem objective_le_relaxationValue_of_slack_eq_zero
+    (A : Matrix (Fin m₁) (Fin n) ℝ)
+    (b : Fin m₁ → ℝ)
+    (c : Fin n → ℝ)
+    (Q : Set (Fin n → ℝ))
+    (lam : Fin m₁ → ℝ)
+    {x : Fin n → ℝ}
+    (hx : x ∈ Q)
+    (hslack : b - A *ᵥ x = 0) :
+    ((c ⬝ᵥ x : ℝ) : EReal) ≤ lagrangian_relaxation_value A b c Q lam := by
+  simpa [hslack] using lagrangian_objective_le_lagrangian_relaxation_value A b c Q lam hx
+
+end LagrangianRelaxation
+
 /-- A feasible point has nonnegative Lagrangian penalty whenever the multiplier vector is
 componentwise nonnegative. -/
 theorem objective_le_lagrangian_objective_of_mem_feasible

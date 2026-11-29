@@ -2,6 +2,7 @@ module
 
 public import ReasLib.AlgebraicTopology.FundamentalGroup
 public import ReasLib.Topology.Covering.PathConnected
+public import ReasLib.Topology.Covering.PathLifting
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 @[expose] public section
@@ -31,8 +32,48 @@ theorem surjective (hp : IsUniversalCoveringMap p) : Function.Surjective p :=
 theorem isCoveringMap (hp : IsUniversalCoveringMap p) : IsCoveringMap p :=
   hp.1.isCoveringMap
 
+/-- Local path connectedness descends from the total space of a universal cover to its base
+because the covering projection is a surjective quotient map. -/
+theorem locallyPathConnectedSpace_base [LocallyPathConnectedSpace E]
+    (hp : IsUniversalCoveringMap p) : LocallyPathConnectedSpace X := by
+  -- The universal covering projection is a surjective quotient map from a locally
+  -- path-connected space, so local path connectedness descends to the base.
+  exact (hp.isCoveringMap.isQuotientMap hp.surjective).locallyPathConnectedSpace
+
 /-- The total space of a universal covering map is simply connected. -/
 theorem simplyConnectedSpace (hp : IsUniversalCoveringMap p) : SimplyConnectedSpace E := hp.2
+
+/-- Every point in the fiber over `p e` occurs as the endpoint of a lift from `e` of a
+based loop. -/
+private theorem fundamentalGroupToFiber_surjective (hp : IsUniversalCoveringMap p) (e : E) :
+    Function.Surjective (fun γ : FundamentalGroup X (p e) ↦
+      hp.isCoveringMap.monodromy γ.toPath ⟨e, rfl⟩) := by
+  intro z
+  have hpath := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let Γ : Path.Homotopic.Quotient e z.1 :=
+    Path.Homotopic.Quotient.mk (@PathConnectedSpace.somePath E _ hpath e z.1)
+  let γ := Γ.map ⟨p, hp.isCoveringMap.continuous⟩
+  refine ⟨FundamentalGroup.fromPath (γ.cast rfl z.2.symm), ?_⟩
+  -- Casting the projected loop back to the projected endpoints recovers the projected path.
+  apply hp.isCoveringMap.monodromy_eq_of_map_eq (ex := ⟨e, rfl⟩) (ey := z) Γ
+  change γ = (γ.cast rfl z.2.symm).cast rfl z.2
+  simp
+
+/-- Monodromy from a chosen lift `e` in a universal cover identifies the fundamental group at
+`p e` with the fiber over `p e`. -/
+@[no_expose] noncomputable def fundamentalGroupFiberEquiv (hp : IsUniversalCoveringMap p)
+    (e : E) : FundamentalGroup X (p e) ≃ p ⁻¹' {p e} :=
+  Equiv.ofBijective (fun γ ↦ hp.isCoveringMap.monodromy γ.toPath ⟨e, rfl⟩)
+    ⟨@IsCoveringMap.monodromy_injective_of_simplyConnected E X _ _ hp.simplyConnectedSpace
+        p hp.isCoveringMap (p e) (p e) ⟨e, rfl⟩,
+      fundamentalGroupToFiber_surjective hp e⟩
+
+/-- The universal-cover fiber equivalence sends a loop class to the endpoint of its lift
+starting at `e`. -/
+theorem fundamentalGroupFiberEquiv_apply (hp : IsUniversalCoveringMap p) (e : E)
+    (γ : FundamentalGroup X (p e)) :
+    hp.fundamentalGroupFiberEquiv e γ = hp.isCoveringMap.monodromy γ.toPath ⟨e, rfl⟩ := by
+  simp [fundamentalGroupFiberEquiv, Equiv.ofBijective]
 
 end IsUniversalCoveringMap
 

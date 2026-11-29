@@ -274,4 +274,196 @@ lemma vfista_prox_gap_real_of_finite_values
 
 end
 
+namespace ProximalGradient
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+variable {f : E → EReal} {Lf : NNReal} {σ : PosReal}
+
+/-- If the real restriction of `f` is strongly convex on its effective domain and smooth
+on its interior, its real linearization defect at an interior base point `y` is at least
+`σ ‖x - y‖² / 2` for each `x` in the effective domain. -/
+lemma strongConvex_realDefect_lowerBound
+    (hstrong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun z ↦ (f z).toReal))
+    (hsmooth :
+      is_l_smooth_on (fun z ↦ (f z).toReal) (interior (effective_domain f)) Lf)
+    {x : E} (hx : x ∈ effective_domain f)
+    (y : interior (effective_domain f)) :
+    ((σ : ℝ) / 2) * ‖x - (y : E)‖ ^ (2 : ℕ) ≤
+      (f x).toReal - (f (y : E)).toReal -
+        inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (x - (y : E)) := by
+  have hy_diff : DifferentiableAt ℝ (fun z ↦ (f z).toReal) (y : E) :=
+    (is_l_smooth_on_iff.mp hsmooth).1 _ y.2
+  have hsupport :=
+    hstrong.firstOrder_of_hasFDerivAt hy_diff.hasFDerivAt (interior_subset y.2) hx
+  rw [HasGradientAt.fderiv_apply hy_diff.hasGradientAt] at hsupport
+  linarith
+
+/-- If `f` is nowhere bottom and its real restriction is strongly convex on its effective
+domain and smooth on the interior, the extended-real defect at an interior base point `y`
+is at least `σ ‖x - y‖² / 2` at each point `x` in the effective domain. -/
+lemma strongConvex_defect_lowerBound
+    (hstrong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun z ↦ (f z).toReal))
+    (hf_ne_bot : ∀ z, f z ≠ ⊥)
+    (hsmooth :
+      is_l_smooth_on (fun z ↦ (f z).toReal) (interior (effective_domain f)) Lf)
+    {x : E} (hx : x ∈ effective_domain f)
+    (y : interior (effective_domain f)) :
+    ((((σ : ℝ) / 2) * ‖x - (y : E)‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
+      ℓ[f, x, y] := by
+  have hreal :
+      ((σ : ℝ) / 2) * ‖x - (y : E)‖ ^ (2 : ℕ) ≤
+        (f x).toReal - (f (y : E)).toReal -
+          inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (x - (y : E)) :=
+    ProximalGradient.strongConvex_realDefect_lowerBound
+      hstrong hsmooth hx y
+  have hfx_val :
+      f x = ((((f x).toReal : ℝ)) : EReal) := by
+    exact (EReal.coe_toReal (mem_effective_domain.mp hx).ne (hf_ne_bot x)).symm
+  have hfy_val :
+      f (y : E) = ((((f (y : E)).toReal : ℝ)) : EReal) := by
+    exact
+      (EReal.coe_toReal (mem_effective_domain.mp (interior_subset y.2)).ne
+        (hf_ne_bot (y : E))).symm
+  -- Rewrite the extended-real defect once, then coerce the real inequality into `EReal`.
+  rw [prox_gradient_linearization_defect_eq, hfx_val, hfy_val]
+  simpa [EReal.coe_sub] using (EReal.coe_le_coe_iff.mpr hreal)
+
+variable {g : E → EReal} {XStar : Set E} {FOpt : ℝ}
+variable [hproblem : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf]
+variable {α : ℝ} {x : ℕ → E} {L : ℕ → PosReal} {xStar : E}
+
+/-- For a composite proximal-gradient trajectory with a constant or B2 stepsize rule and
+strongly convex real smooth summand on its effective domain, the accepted upper model bounds
+the optimum minus the successor objective using the actual step curvature and squared
+distances to the minimizer. -/
+lemma strongConvex_stepGap
+    (hstrong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun z ↦ (f z).toReal))
+    (htraj : is_proximal_gradient_trajectory f g x L)
+    (hrule : hproblem.SublinearRateStepsizeRule x L htraj α)
+    (hxStar : xStar ∈ XStar)
+    (k : ℕ) :
+    (f + g) xStar - (f + g) (x (k + 1)) ≥
+      (((((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+          (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) := by
+  let xk := proximal_gradient_trajectory_iterate htraj k
+  have hrule_base :
+      hproblem.ConstantOrBacktrackingB2StepsizeRule x L htraj :=
+    hproblem.sublinearRateStepsizeRule_constantOrBacktrackingB2 hrule
+  have haccepts :
+      @proximal_gradient_backtracking_B2_accepts E _ _ _ f g
+        hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ (L k) xk := by
+    -- The constant-or-B2 rule supplies the accepted upper model.
+    exact
+      @proximal_gradient_constant_or_backtracking_B2_stepsize_accepts E _ _ _ f g Lf
+        hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩
+        hproblem.f_ne_bot
+        hproblem.f_effective_domain_convex
+        hproblem.g_effective_domain_subset_interior_f_effective_domain
+        hproblem.f_toReal_smooth_on_interior_effective_domain
+        x L
+        htraj
+        hrule_base
+        k
+  have hFxStar :
+      (f + g) xStar = (FOpt : EReal) :=
+    IsCompositeSmoothMinimizationProblem.objective_eq_optimalValue_of_mem_optimalSet hproblem hxStar
+  have hFxStar_ne_top : (f + g) xStar ≠ ⊤ := by
+    rw [hFxStar]
+    simp
+  have hfxStar_ne_top : f xStar ≠ ⊤ := by
+    intro hfxStar_top
+    have htop : (f + g) xStar = ⊤ := by
+      rw [Pi.add_apply, hfxStar_top]
+      exact EReal.top_add_of_ne_bot (hproblem.g_proper.ne_bot xStar)
+    exact hFxStar_ne_top htop
+  have hxStar_eff : xStar ∈ effective_domain f := by
+    exact lt_of_le_of_ne le_top hfxStar_ne_top
+  have hfund :
+      (f + g) xStar - (f + g) (x (k + 1)) ≥
+        (((((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+            ((L k : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) +
+          ℓ[f, xStar, xk] := by
+    -- Apply the fundamental proximal-gradient inequality at the optimizer.
+    have hsucc := @proximal_gradient_trajectory_succ_eq_operator E _ _ _ f g
+      hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ x L htraj k
+    simpa [xk, hsucc] using!
+      (@fundamental_prox_grad_inequality E _ _ _ f g
+        hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩
+        xStar
+        xk
+        (L k)
+        haccepts)
+  have hlin :
+      ((((σ : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
+        ℓ[f, xStar, xk] := by
+    -- Insert the strong-convexity lower bound for the linearization defect.
+    simpa [xk] using!
+      (ProximalGradient.strongConvex_defect_lowerBound
+        (hstrong := hstrong)
+        (hf_ne_bot := hproblem.f_ne_bot)
+        (hsmooth := hproblem.f_toReal_smooth_on_interior_effective_domain)
+        hxStar_eff
+        xk)
+  let q0 : ℝ :=
+    ((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+      ((L k : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ)
+  have hinsert :
+      (((((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+          (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) ≤
+        (((q0 : ℝ)) : EReal) + ℓ[f, xStar, xk] := by
+    have hadd :
+        ((((σ : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ) : EReal) + (((q0 : ℝ)) : EReal) ≤
+          ℓ[f, xStar, xk] + (((q0 : ℝ)) : EReal) := by
+      simpa [add_comm] using add_le_add_right hlin ((((q0 : ℝ)) : EReal))
+    have hadd' :
+        (((q0 : ℝ)) : EReal) +
+            ((((σ : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
+          (((q0 : ℝ)) : EReal) + ℓ[f, xStar, xk] := by
+      simpa [add_comm, add_left_comm, add_assoc] using hadd
+    have hq :
+        (((((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+            (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) =
+          (((q0 : ℝ)) : EReal) +
+            ((((σ : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ) : EReal) := by
+      rw [← EReal.coe_add]
+      congr 1
+      dsimp [q0]
+      ring_nf
+    simpa [hq] using hadd'
+  exact le_trans hinsert hfund
+
+/-- For a composite proximal-gradient trajectory with a constant or B2 stepsize rule and
+strongly convex real smooth summand on its effective domain, the real successor objective
+gap is bounded by the difference of weighted squared distances to an optimizer. -/
+lemma strongConvex_stepGap_real
+    (hstrong : StrongConvexOn (effective_domain f) (σ : ℝ) (fun z ↦ (f z).toReal))
+    (htraj : is_proximal_gradient_trajectory f g x L)
+    (hrule : hproblem.SublinearRateStepsizeRule x L htraj α)
+    (hxStar : xStar ∈ XStar)
+    (k : ℕ) :
+    ((f + g) (x (k + 1))).toReal - FOpt ≤
+      (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) -
+        ((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) := by
+  have hgapE :
+      (((((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+          (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) ≤
+        (f + g) xStar - (f + g) (x (k + 1)) := by
+    exact ProximalGradient.strongConvex_stepGap hstrong htraj hrule hxStar k
+  have hxStar_value :
+      (f + g) xStar = (FOpt : EReal) :=
+    IsCompositeSmoothMinimizationProblem.objective_eq_optimalValue_of_mem_optimalSet hproblem hxStar
+  have hxsucc_value :
+      (f + g) (x (k + 1)) = (((((f + g) (x (k + 1))).toReal : ℝ)) : EReal) :=
+    IsCompositeSmoothMinimizationProblem.nextObjective_eq_coe_toReal hproblem htraj k
+  have hgap_real :
+      (((L k : ℝ) / 2) * ‖xStar - x (k + 1)‖ ^ (2 : ℕ) -
+          (((L k : ℝ) - (σ : ℝ)) / 2) * ‖xStar - x k‖ ^ (2 : ℕ)) ≤
+        FOpt - ((f + g) (x (k + 1))).toReal := by
+    rw [hxStar_value, hxsucc_value] at hgapE
+    exact EReal.coe_le_coe_iff.mp (by simpa [EReal.coe_sub] using hgapE)
+  -- Move the real successor objective gap to the left.
+  nlinarith
+
+end ProximalGradient
+
 end

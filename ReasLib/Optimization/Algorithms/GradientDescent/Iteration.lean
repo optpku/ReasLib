@@ -43,6 +43,14 @@ theorem gradient_method_const_eq_iterate (f : E → ℝ) (α : ℝ) (x0 : E) (k 
   | succ k hk =>
       simp only [gradient_method_succ, hk, Function.iterate_succ_apply']
 
+/-- Restarting constant-step gradient descent at iterate `k` gives the original iterate
+`k + j` after `j` more steps. -/
+theorem gradient_method_const_restart (f : E → ℝ) (α : ℝ) (x0 : E) (k j : ℕ) :
+    gradient_method f (fun _ ↦ α) (gradient_method f (fun _ ↦ α) x0 k) j =
+      gradient_method f (fun _ ↦ α) x0 (k + j) := by
+  simp only [gradient_method_const_eq_iterate]
+  rw [Nat.add_comm k j, Function.iterate_add_apply]
+
 end
 
 namespace GradientDescent

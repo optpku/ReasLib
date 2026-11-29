@@ -6,7 +6,7 @@ public section
 
 open scoped NNReal
 
-namespace LALM.Base
+namespace LALM
 
 variable {n m : ℕ}
 variable {f : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -223,6 +223,6 @@ theorem spec {h : EqualityConstrained.Regularity f c}
 
 end Parameters
 
-end LALM.Base
+end LALM
 
 end

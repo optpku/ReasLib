@@ -1,10 +1,13 @@
 module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Kernel.Composition.Prod
 
 public section
 
 noncomputable section
+
+open scoped MeasureTheory
 
 namespace ProbabilityTheory.Kernel
 
@@ -35,5 +38,16 @@ theorem mapWithInput_apply
   rw [mapWithInput, Kernel.map_apply' _ hg x hs]
   rw [Kernel.id_prod_apply' (κ := κ) x (s := Function.uncurry g ⁻¹' s) (hs := hg hs)]
   exact (MeasureTheory.Measure.map_apply hg.of_uncurry_left hs).symm
+
+/-- Integrating a measurable real-valued function against the input-dependent pushforward
+of an s-finite kernel at `x` is the same as integrating its composition with `g x`
+against the original kernel row. -/
+theorem integral_mapWithInput
+    (κ : Kernel α β) [IsSFiniteKernel κ] {g : α → β → γ}
+    (hg : Measurable (Function.uncurry g)) (x : α) {f : γ → ℝ} (hf : Measurable f) :
+    ∫ y, f y ∂ mapWithInput κ g x = ∫ z, f (g x z) ∂ κ x := by
+  rw [mapWithInput_apply κ hg x]
+  exact MeasureTheory.integral_map hg.of_uncurry_left.aemeasurable
+    hf.stronglyMeasurable.aestronglyMeasurable
 
 end ProbabilityTheory.Kernel

@@ -1,11 +1,14 @@
 module
 
+public import ReasLib.Topology.Circle.Covering
 public import ReasLib.Topology.Circle.StandardLoop
 public import ReasLib.AlgebraicTopology.FundamentalGroup
+public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Path
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic
 
 public section
@@ -13,6 +16,7 @@ public section
 noncomputable section
 
 open FundamentalGroup
+open scoped ContinuousMap unitInterval
 
 /-- The homotopy class of the standard loop with winding number `n` in `π₁(S¹, 1)`. -/
 abbrev standardLoopClass (n : ℤ) : FundamentalGroup Circle 1 :=
@@ -129,3 +133,78 @@ theorem standardLoopClass_one_zpow (n : ℤ) :
   have happly := MonoidHom.apply_mint (α := FundamentalGroup Circle 1)
     standardLoopClass_hom (Multiplicative.ofAdd n)
   simpa [standardLoopClass_hom] using happly.symm
+
+/-- The lift index of the standard loop class with winding number `n` is `n`:
+its lift through the normalized Fourier character starting at `0` ends at `n`. -/
+theorem circleFundamentalGroupLiftIndex_standardLoop (n : ℤ) :
+    circleFundamentalGroupLiftIndex (standardLoopClass n) = n := by
+  have hlift :
+      (standardLoopLift n).toContinuousMap =
+        real_fourierChar_isCoveringMap.liftPath (standardLoop n).toContinuousMap 0
+          (circle_path_start_eq_fourierChar_zero (standardLoop n)) := by
+    apply (real_fourierChar_isCoveringMap.eq_liftPath_iff'
+      (circle_path_start_eq_fourierChar_zero (standardLoop n))).2
+    exact ⟨funext fun s ↦ (standardLoop_factors_through_fourierChar n s).symm,
+      (standardLoopLift n).source⟩
+  apply Int.cast_injective (α := ℝ)
+  calc
+    ((circleFundamentalGroupLiftIndex (standardLoopClass n) : ℤ) : ℝ) =
+        real_fourierChar_isCoveringMap.liftPath (standardLoop n).toContinuousMap 0
+          (circle_path_start_eq_fourierChar_zero (standardLoop n)) 1 :=
+      circleFundamentalGroupLiftIndex_spec (standardLoop n)
+    _ = standardLoopLift n 1 := DFunLike.congr_fun hlift.symm 1
+    _ = (n : ℝ) := (standardLoopLift n).target
+
+/-- The standard loop class `standardLoopClass 1` generates `π₁(S¹, 1)`. -/
+theorem standardLoopClass_one_zpowers_eq_top :
+    Subgroup.zpowers (standardLoopClass 1 : FundamentalGroup Circle 1) = ⊤ := by
+  refine (Subgroup.eq_top_iff' _).2 fun γ ↦ ?_
+  rw [Subgroup.mem_zpowers_iff]
+  refine ⟨circleFundamentalGroupLiftIndex γ, ?_⟩
+  apply circleFundamentalGroupLiftIndex_injective
+  rw [standardLoopClass_one_zpow, circleFundamentalGroupLiftIndex_standardLoop]
+
+namespace Circle
+
+/-- The fundamental group of the circle based at `1` is infinite because the lift index
+recovers the winding number of each standard loop class. -/
+instance instInfiniteFundamentalGroupOne : Infinite (FundamentalGroup Circle (1 : Circle)) := by
+  have hleft : Function.LeftInverse circleFundamentalGroupLiftIndex standardLoopClass :=
+    circleFundamentalGroupLiftIndex_standardLoop
+  exact Infinite.of_injective standardLoopClass hleft.injective
+
+/-- The multiplicative integers are isomorphic to the fundamental group of the circle based at
+`1`, with the class of the positive once-around loop as the image of the generator. -/
+def intMulEquivFundamentalGroup : Multiplicative ℤ ≃* FundamentalGroup Circle (1 : Circle) :=
+  intEquivOfZPowersEqTop (standardLoopClass 1) standardLoopClass_one_zpowers_eq_top
+
+/-- The circle fundamental group equivalence sends each integer to the standard loop class with
+that winding number. -/
+theorem intMulEquivFundamentalGroup_apply (a : Multiplicative ℤ) :
+    intMulEquivFundamentalGroup a = standardLoopClass (Multiplicative.toAdd a) := by
+  rw [intMulEquivFundamentalGroup, intEquivOfZPowersEqTop_apply, standardLoopClass_one_zpow]
+
+/-- The circle power map `z ↦ z ^ n` fixes `1` and sends the positive generator of
+`π₁(S¹, 1)` to the standard loop class of winding number `n`. -/
+theorem mapOfEq_id_zpow_standardLoopClass_one (n : ℤ) :
+    FundamentalGroup.mapOfEq ((ContinuousMap.id Circle : C(Circle, Circle)) ^ n) (by simp)
+      (standardLoopClass 1) = standardLoopClass n := by
+  let f : C(Circle, Circle) := ContinuousMap.id Circle ^ n
+  have hbase : f 1 = (1 : Circle) := by simp [f]
+  have hpath :
+      ((standardLoop 1).map f.continuous).cast hbase.symm hbase.symm = standardLoop n := by
+    apply Path.ext
+    funext s
+    change (ContinuousMap.id Circle ^ n) (standardLoop 1 s) = standardLoop n s
+    simp only [ContinuousMap.zpow_apply, ContinuousMap.id_apply, standardLoop_apply,
+      Int.cast_one, mul_one]
+    rw [← Circle.exp_intCast_mul]
+    congr 1
+    ring
+  change FundamentalGroup.mapOfEq f hbase (standardLoopClass 1) = standardLoopClass n
+  rw [FundamentalGroup.mapOfEq_apply]
+  change ((Path.Homotopic.Quotient.mk (standardLoop 1)).map f).cast hbase.symm hbase.symm =
+    Path.Homotopic.Quotient.mk (standardLoop n)
+  rw [← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast, hpath]
+
+end Circle

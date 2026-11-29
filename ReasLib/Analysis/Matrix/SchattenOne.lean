@@ -682,4 +682,18 @@ theorem exists_mem_schattenOneUnitBall_trace_mul_eq_spectralRadius
         ⟨hU, htrace⟩
       exact ⟨-eigenProjector (n := n) X i, hU, htrace⟩
 
+/-- The greatest value of the trace pairing `U ↦ trace (X * U)` on the symmetric
+Schatten one unit ball is the real spectral radius of `X`. -/
+theorem isGreatest_traceImage_schattenOneUnitBall
+    (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    IsGreatest
+      ((fun U : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) ↦
+        Matrix.trace (X.val * U.val)) '' symmetricSchattenOneUnitBall n)
+      (spectralRadius ℝ X.val).toReal := by
+  constructor
+  · obtain ⟨U, hU, htrace⟩ := exists_mem_schattenOneUnitBall_trace_mul_eq_spectralRadius X
+    exact ⟨U, hU, htrace⟩
+  · rintro _ ⟨U, hU, rfl⟩
+    exact trace_mul_le_spectralRadius_of_mem_schattenOneUnitBall X hU
+
 end RealSymmetricMatrixSpace

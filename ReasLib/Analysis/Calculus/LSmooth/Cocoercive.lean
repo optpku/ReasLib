@@ -8,6 +8,7 @@ public import ReasLib.Data.Real.Positive
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Tactic.TFAE
 public import Mathlib.Topology.MetricSpace.ProperSpace
+import ReasLib.Analysis.Calculus.Gradient.Optimality
 
 @[expose] public section
 
@@ -231,6 +232,89 @@ lemma gradientCocoercive_of_gradientQuadraticLowerBound
   rw [hlinear] at hsum
   nlinarith
 
+namespace ReasLib.Analysis.Calculus
+
+variable {L : NNReal} {f : E → ℝ}
+
+/-- An everywhere differentiable function with an `L`-Lipschitz gradient lies below its
+first-order Taylor model plus `L / 2` times the squared displacement. -/
+private theorem upper_tangent_quadratic_of_hasGradientAt_lipschitz
+    (hgrad : ∀ x : E, HasGradientAt f (∇ f x) x)
+    (hgrad_lipschitz : LipschitzWith L (∇ f))
+    (x y : E) :
+    f y ≤ f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ) := by
+  have hfC1 := contDiff_one_of_hasGradientAt_lipschitz hgrad hgrad_lipschitz
+  have hsmooth : is_l_smooth_on f univ L :=
+    is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
+      ⟨fun z _ ↦ hfC1.differentiable_one z, hgrad_lipschitz.lipschitzOnWith⟩
+  simpa only [norm_sub_rev x y] using is_l_smooth_on_univ_descent_lemma hsmooth x y
+
+/-- For a convex function with an everywhere witnessed gradient and positive Lipschitz
+constant `L`, the first-order objective gap bounds the squared gradient difference
+from below with coefficient `1 / (2 * L)`. -/
+private theorem gradient_quadratic_lower_bound_of_convex_hasGradientAt_lipschitz
+    (hconv : ConvexOn ℝ Set.univ f)
+    (hgrad : ∀ x : E, HasGradientAt f (∇ f x) x)
+    (hgrad_lipschitz : LipschitzWith L (∇ f))
+    (hL : 0 < L)
+    (x y : E) :
+    f y + inner ℝ (∇ f y) (x - y) +
+        (1 / (2 * (L : ℝ))) * ‖∇ f x - ∇ f y‖ ^ (2 : ℕ) ≤
+      f x := by
+  let F := fun z : E ↦ f z - inner ℝ (∇ f y) z
+  let G := fun z : E ↦ ∇ f z - ∇ f y
+  have hmodel (z w : E) :
+      F w ≤ F z + inner ℝ (G z) (w - z) + ((L : ℝ) / 2) * ‖w - z‖ ^ 2 := by
+    have h := upper_tangent_quadratic_of_hasGradientAt_lipschitz hgrad hgrad_lipschitz z w
+    dsimp [F, G]
+    simp only [inner_sub_left, inner_sub_right] at h ⊢
+    linarith
+  have hmin : IsMinOn F univ y := by
+    intro z _
+    have h := hconv.firstOrder_of_hasFDerivAt (hgrad y).hasFDerivAt
+      (mem_univ y) (mem_univ z)
+    simp only [toDual_apply_apply, inner_sub_right] at h
+    dsimp [F]
+    linarith
+  have hLreal : 0 < (L : ℝ) := NNReal.coe_pos.mpr hL
+  have hgap := inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model hLreal hmodel hmin x
+  dsimp [F, G] at hgap
+  rw [inner_sub_right]
+  linarith
+
+end ReasLib.Analysis.Calculus
+
+/-- For a convex function on a real Hilbert space with an everywhere witnessed,
+`L`-Lipschitz gradient, the gradient paired with the displacement from a global
+minimizer bounds the squared gradient norm from below with coefficient `1 / L`.
+When `L = 0`, the gradient is constant and vanishes by stationarity at the minimizer. -/
+theorem ConvexOn.inv_mul_gradient_norm_sq_le_inner_of_isMinOn
+    {L : NNReal} {f : E → ℝ}
+    (hconv : ConvexOn ℝ Set.univ f)
+    (hgrad : ∀ x : E, HasGradientAt f (∇ f x) x)
+    (hgrad_lipschitz : LipschitzWith L (∇ f))
+    {xStar : E} (hxStar : IsMinOn f Set.univ xStar)
+    (x : E) :
+    (1 / (L : ℝ)) * ‖∇ f x‖ ^ (2 : ℕ) ≤ inner ℝ (∇ f x) (x - xStar) := by
+  have hgrad0 : ∇ f xStar = 0 := hxStar.gradient_eq_zero
+  by_cases hL : 0 < L
+  · have hquad : gradient_quadratic_lower_bound f L := by
+      intro a b
+      rw [norm_sub_rev (∇ f a) (∇ f b)]
+      exact ReasLib.Analysis.Calculus.gradient_quadratic_lower_bound_of_convex_hasGradientAt_lipschitz
+        hconv hgrad hgrad_lipschitz hL b a
+    simpa only [hgrad0, sub_zero] using
+      (gradientCocoercive_of_gradientQuadraticLowerBound hquad).apply x xStar
+  · have hL0 : L = 0 := le_antisymm (le_of_not_gt hL) bot_le
+    have hgrad_eq : ∇ f x = ∇ f xStar := by
+      have hdist := hgrad_lipschitz.dist_le_mul x xStar
+      have hdist0 : dist (∇ f x) (∇ f xStar) = 0 := by
+        apply le_antisymm
+        · simpa [hL0] using hdist
+        · exact dist_nonneg
+      exact eq_of_dist_eq_zero hdist0
+    simp [hL0, hgrad_eq, hgrad0]
+
 /-- For a differentiable function and positive `L`, gradient cocoercivity implies
 global `L`-smoothness through the gradient Lipschitz estimate. -/
 lemma lSmooth_of_gradientCocoercive
@@ -395,5 +479,53 @@ theorem gradient_cocoercive_of_convex_l_smooth_posReal
   have hL : 0 < PosReal.toNNReal L := NNReal.coe_pos.mp (by
     simpa only [PosReal.coe_toNNReal] using PosReal.coe_pos L)
   exact ((is_l_smooth_on_univ_iff_gradient_cocoercive hf_convex hL).mp hf_smooth).2
+
+end
+
+
+section
+
+open scoped Gradient
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- A convex real-valued function that is globally `0`-smooth is affine, with
+continuous linear part and intercept `ω 0`. -/
+lemma convexOn_eq_affine_of_is_l_smooth_on_zero
+    {ω : E → ℝ}
+    (hω_convex : ConvexOn ℝ Set.univ ω)
+    (hω_smooth : is_l_smooth_on ω Set.univ 0) :
+    ∃ b : E →L[ℝ] ℝ, ∀ x, ω x = b x + ω 0 := by
+  -- Zero smoothness forces a constant gradient field, and convexity turns that into an affine law.
+  have hω_diff : Differentiable ℝ ω := fun x ↦ hω_smooth.1 x (by simp)
+  have hgrad_eq : ∀ x y : E, ∇ ω x = ∇ ω y := by
+    have hnorm := (is_l_smooth_on_iff_forall_norm_sub_le.mp hω_smooth).2
+    intro x y
+    have hxy : ‖∇ ω x - ∇ ω y‖ = 0 := by
+      refine le_antisymm ?_ (norm_nonneg _)
+      simpa using hnorm x (by simp) y (by simp)
+    exact sub_eq_zero.mp (norm_eq_zero.mp hxy)
+  have hsupport : ∀ x y : E, ω y ≥ ω x + inner ℝ (∇ ω x) (y - x) := by
+    intro x y
+    simpa only [InnerProductSpace.toDual_apply_apply] using
+      hω_convex.firstOrder_of_hasFDerivAt (hω_diff x).hasGradientAt.hasFDerivAt
+        (Set.mem_univ x) (Set.mem_univ y)
+  have haffine : ∀ x y : E, ω y = ω x + inner ℝ (∇ ω 0) (y - x) := by
+    intro x y
+    have hxy : ω y ≥ ω x + inner ℝ (∇ ω 0) (y - x) := by
+      simpa [hgrad_eq x 0] using hsupport x y
+    have hyx : ω x ≥ ω y + inner ℝ (∇ ω 0) (x - y) := by
+      simpa [hgrad_eq y 0] using hsupport y x
+    refine le_antisymm ?_ hxy
+    have hyx' : ω y ≤ ω x + inner ℝ (∇ ω 0) (y - x) := by
+      have hyx'' : ω x ≥ ω y - inner ℝ (∇ ω 0) (y - x) := by
+        simpa [sub_eq_add_neg, inner_add_right, inner_neg_right, add_assoc, add_left_comm,
+          add_comm] using hyx
+      linarith
+    exact hyx'
+  refine ⟨InnerProductSpace.toDual ℝ E (∇ ω 0), ?_⟩
+  intro x
+  -- Specialize the affine formula at the base point `0`.
+  simpa [add_comm] using haffine 0 x
 
 end

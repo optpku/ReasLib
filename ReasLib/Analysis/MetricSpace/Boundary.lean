@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.Homeomorph.Lemmas
 
 @[expose] public section
 
@@ -29,5 +31,27 @@ theorem mem_frontier_iff_ball_intersects {X : Type*} [PseudoMetricSpace X]
       intro δ hδ
       rcases (h δ hδ).2 with ⟨y, hy, hyA⟩
       exact ⟨y, hyA, mem_ball'.1 hy⟩
+
+variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- In a real seminormed space, the frontier of the open ball with center `x` and
+positive radius `r` is the sphere with center `x` and radius `|r|`. -/
+theorem frontier_ball_eq_sphere_abs (x : E) (r : ℝ) (hr : 0 < r) :
+    frontier (ball x r) = sphere x |r| := by
+  simpa [abs_of_pos hr] using frontier_ball x hr.ne'
+
+/-- For `0 < r`, the equality of the open ball frontier and the sphere of radius `|r|`
+at center `x` induces a homeomorphism by transport along that equality. -/
+def frontierBallHomeomorphAbs (x : E) (r : ℝ) (hr : 0 < r) :
+    frontier (ball x r) ≃ₜ sphere x |r| :=
+  Homeomorph.setCongr (frontier_ball_eq_sphere_abs x r hr)
+
+/-- On each point of the open ball frontier, the homeomorphism for `0 < r` acts by
+`Homeomorph.setCongr` for the frontier equality with the sphere of radius `|r|`. -/
+@[simp] theorem frontierBallHomeomorphAbs_apply {x : E} (r : ℝ) (hr : 0 < r)
+    (z : frontier (ball x r)) :
+    frontierBallHomeomorphAbs x r hr z =
+      Homeomorph.setCongr (frontier_ball_eq_sphere_abs x r hr) z := by
+  rfl
 
 end Metric

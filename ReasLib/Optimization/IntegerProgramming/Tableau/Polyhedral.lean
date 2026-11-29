@@ -1,0 +1,126 @@
+module
+
+public import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
+public import ReasLib.Geometry.Convex.Conic
+public import ReasLib.LinearAlgebra.FiniteCoordinate
+public import ReasLib.Optimization.IntegerProgramming.Tableau
+public import Mathlib.Data.Fintype.Sum
+import ReasLib.Geometry.Convex.Cone.Hull
+
+public section
+
+open scoped BigOperators Pointwise
+
+namespace ReasLib.Tableau
+
+variable {B N : Type} [Fintype N] [Fintype B]
+
+/-- Reindexing the image rays by `Fintype.equivFin` does not change the cone
+membership criterion, so cone membership can be read with `N`-indexed coefficients. -/
+theorem mem_reindexed_rayCone_iff
+    (abar : B → N → ℝ)
+    (y : Fin (Fintype.card (Sum B N)) → ℝ) :
+    y ∈ Conic.finitelyGeneratedCone (R := ℝ)
+          (fun k : Fin (Fintype.card N) ↦
+            finCoordinateEquiv (ray abar ((Fintype.equivFin N).symm k))) ↔
+      ∃ μ : N → ℝ, (∀ j : N, 0 ≤ μ j) ∧
+        y = ∑ j : N, μ j • finCoordinateEquiv (ray abar j) := by
+  let imageRay : N → Fin (Fintype.card (Sum B N)) → ℝ := fun j ↦
+    finCoordinateEquiv (ray abar j)
+  let reindexedRay : Fin (Fintype.card N) → Fin (Fintype.card (Sum B N)) → ℝ := fun k ↦
+    imageRay ((Fintype.equivFin N).symm k)
+  let e : N ≃ Fin (Fintype.card N) := Fintype.equivFin N
+  constructor
+  · intro hy
+    rcases (PointedCone.mem_hull_range_iff_exists_nonneg_sum (rays := reindexedRay) (y := y)).1 hy with
+      ⟨ν, hν, hyrepr⟩
+    refine ⟨fun j ↦ ν (e j), ?_, ?_⟩
+    · intro j
+      exact hν (e j)
+    · calc
+        y = ∑ k : Fin (Fintype.card N), ν k • reindexedRay k := hyrepr
+        _ = ∑ j : N, ν (e j) • reindexedRay (e j) := by
+              symm
+              simpa using e.sum_comp (fun k : Fin (Fintype.card N) ↦ ν k • reindexedRay k)
+        _ = ∑ j : N, (ν (e j)) • finCoordinateEquiv (ray abar j) := by
+              simp [reindexedRay, imageRay, e]
+  · rintro ⟨μ, hμ, hyrepr⟩
+    refine (PointedCone.mem_hull_range_iff_exists_nonneg_sum (rays := reindexedRay) (y := y)).2 ?_
+    refine ⟨fun k ↦ μ (e.symm k), ?_, ?_⟩
+    · intro k
+      exact hμ (e.symm k)
+    · calc
+        y = ∑ j : N, μ j • finCoordinateEquiv (ray abar j) := hyrepr
+        _ = ∑ j : N, μ j • reindexedRay (e j) := by
+              simp [reindexedRay, imageRay, e]
+        _ = ∑ k : Fin (Fintype.card N), μ (e.symm k) • reindexedRay k := by
+              simpa using (e.symm.sum_comp (fun j : N ↦ μ j • reindexedRay (e j))).symm
+
+/-- The canonical `Fin`-coordinate view of the tableau relaxation `P(B)` is a
+polyhedron. -/
+theorem is_polyhedron_finCoordinateSet_relaxation
+    (abar : B → N → ℝ)
+    (bbar : B → ℝ) :
+    is_polyhedron (finCoordinateSet (relaxation abar bbar)) := by
+  let apex : Fin (Fintype.card (Sum B N)) → ℝ := finCoordinateEquiv (basePoint bbar)
+  let rays : Fin (Fintype.card N) → Fin (Fintype.card (Sum B N)) → ℝ := fun k ↦
+    finCoordinateEquiv (ray abar ((Fintype.equivFin N).symm k))
+  have hapexPolytope :
+      ({apex} : Set (Fin (Fintype.card (Sum B N)) → ℝ)).IsPolytope ℝ := by
+    -- A singleton is the convex hull of its unique point.
+    refine ⟨{apex}, Set.finite_singleton apex, ?_⟩
+    simp [convexHull_singleton]
+  -- Apply Minkowski-Weyl after identifying the coordinate image with a singleton translated by
+  -- the cone spanned by the image rays.
+  refine (is_polyhedron_iff_eq_polytope_add_finitely_generated_cone).2 ?_
+  refine ⟨{apex}, hapexPolytope, Fintype.card N, rays, ?_⟩
+  ext x
+  constructor
+  · intro hx
+    rw [mem_finCoordinateSet_iff,
+      mem_relaxation_iff_exists_nonneg_rayCombination] at hx
+    rcases hx with ⟨μ, hμ, hrepr⟩
+    have himage :
+        x = apex + ∑ j : N, μ j • finCoordinateEquiv (ray abar j) := by
+      -- Apply the coordinate equivalence once to the source-side apex-plus-rays description.
+      calc
+        x = finCoordinateEquiv (finCoordinateEquiv.symm x) := by
+              simpa using (finCoordinateEquiv.apply_symm_apply x).symm
+        _ = finCoordinateEquiv (basePoint bbar + ∑ j : N, μ j • ray abar j) := by
+              exact congrArg finCoordinateEquiv hrepr
+        _ = apex + ∑ j : N, μ j • finCoordinateEquiv (ray abar j) := by
+              rw [map_add, map_sum]
+              simp only [map_smul, apex]
+    have hcone :
+        (∑ j : N, μ j • finCoordinateEquiv (ray abar j)) ∈
+          Conic.finitelyGeneratedCone (R := ℝ) rays := by
+      -- Reindex the `N`-indexed coefficients through `equivFin` once.
+      exact
+        (mem_reindexed_rayCone_iff (abar := abar)
+          (y := ∑ j : N, μ j • finCoordinateEquiv (ray abar j))).2
+          ⟨μ, hμ, rfl⟩
+    exact ⟨apex, Set.mem_singleton apex, _, hcone, himage.symm⟩
+  · rintro ⟨z, hz, y, hy, hxy⟩
+    have hz' : z = apex := Set.mem_singleton_iff.mp hz
+    rcases (mem_reindexed_rayCone_iff (abar := abar) (y := y)).1
+        hy with ⟨μ, hμ, hyrepr⟩
+    rw [mem_finCoordinateSet_iff,
+      mem_relaxation_iff_exists_nonneg_rayCombination]
+    refine ⟨μ, hμ, ?_⟩
+    -- Pull the singleton-plus-cone decomposition back through `finCoordinateEquiv`.
+    exact finCoordinateEquiv.injective <| by
+      calc
+        finCoordinateEquiv (finCoordinateEquiv.symm x) = x := by
+              simpa using finCoordinateEquiv.apply_symm_apply x
+        _ = z + y := hxy.symm
+        _ = apex + y := by simp [hz']
+        _ = finCoordinateEquiv (basePoint bbar) +
+              ∑ j : N, μ j • finCoordinateEquiv (ray abar j) := by
+                simp [apex, hyrepr]
+        _ = finCoordinateEquiv
+              (basePoint bbar + ∑ j : N, μ j • ray abar j) := by
+                symm
+                rw [map_add, map_sum]
+                simp_rw [map_smul]
+
+end ReasLib.Tableau

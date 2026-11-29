@@ -8,12 +8,17 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
+public import ReasLib.Data.EReal.Infimum
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Optimization.Proximal.Existence
 public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Proximal.Affine
 public import ReasLib.Analysis.Convex.FunctionScaling
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Analysis.Calculus.LSmooth
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import ReasLib.Analysis.Convex.InfimalConvolution.Smooth
 
 @[expose] public section
 
@@ -47,25 +52,6 @@ def outer_moreau_penalty (x : E) : E → EReal :=
       f y + (((1 / (2 * ((μ + 1 : PosReal) : ℝ)) * ‖x - y‖ ^ (2 : ℕ) : ℝ) : EReal)) := by
   rfl
 
-/-- adding a finite real constant commutes with the infimum defining a
-Moreau envelope. -/
-lemma iInf_add_real_eq (g : E → EReal) (c : ℝ) :
-    (⨅ y, g y) + (c : EReal) = ⨅ y, g y + c := by
-  let F : EReal → EReal × EReal := fun z ↦ (z, c)
-  have hF : ContinuousAt F (⨅ y, g y) := by
-    exact continuousAt_id.prodMk continuousAt_const
-  have hAdd : ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2) (F (⨅ y, g y)) := by
-    simpa [F] using
-      EReal.continuousAt_add (p := (⨅ y, g y, (c : EReal)))
-        (Or.inr (EReal.coe_ne_bot _))
-        (Or.inr (EReal.coe_ne_top _))
-  have hmono : Monotone (fun z : EReal ↦ z + c) := by
-    intro a b hab
-    simpa [add_comm] using add_le_add_left hab ((c : ℝ) : EReal)
-  -- Pull the finite additive term through the infimum by monotone continuity of `z ↦ z + c`.
-  simpa [F] using
-    Monotone.map_ciInf_of_continuousAt (ContinuousAt.comp hAdd hF) hmono
-
 /-- the affine point minimizing the inner quadratic subproblem lies on the
 segment from `x` to `y`, and its displacement from `y` is the expected scaled copy of `x - y`. -/
 lemma lineMap_sub_right_for_moreau (x y : E) :
@@ -87,8 +73,8 @@ lemma lineMap_sub_right_for_moreau (x y : E) :
     _ = ((μ : ℝ) / (((μ + 1 : PosReal) : ℝ))) • (x - y) := by
         rw [hcoeff]
 
-/-- the same affine interpolation point has displacement from `x`
-equal to the textbook weight `1 / (μ + 1)` times `y - x`. -/
+/-- The affine interpolation point at parameter `1 / (μ + 1)` has displacement
+from `x` equal to `(1 / (μ + 1)) • (y - x)`. -/
 lemma lineMap_sub_left_for_moreau (x y : E) :
     lineMap x y (1 / (((μ + 1 : PosReal) : ℝ))) - x =
       (1 / (((μ + 1 : PosReal) : ℝ))) • (y - x) := by
@@ -130,8 +116,8 @@ lemma residual_factor_for_moreau (n : ℝ) :
   field_simp [hμ.ne']
   simp [add_comm]
 
-/-- the affine transport sends the textbook candidate
-`lineMap x y (1 / (μ + 1))` back to `y`. -/
+/-- The affine transport `v ↦ x + (μ + 1) • (v - x)` sends the interpolation
+point `lineMap x y (1 / (μ + 1))` to `y`. -/
 lemma transport_lineMap_eq_of_moreau (x y : E) :
     x + (((μ + 1 : PosReal) : ℝ)) •
         (lineMap x y (1 / (((μ + 1 : PosReal) : ℝ))) - x) = y := by
@@ -188,8 +174,8 @@ lemma transported_square_factor_for_moreau (n : ℝ) :
     simpa using add_pos μ.2 zero_lt_one
   field_simp [hμ.ne', hmu1.ne']
 
-/-- the two-stage quadratic objective in the Moreau-envelope proof is a
-completed square centered at `lineMap x y (1 / (μ + 1))`. -/
+/-- The weighted sum of squared distances from `v` to `x` and `y` equals a constant
+plus a weighted squared distance from `v` to `lineMap x y (1 / (μ + 1))`. -/
 lemma moreau_two_stage_quadratic_eq_completed_square (x v y : E) :
     (1 / (2 * (μ : ℝ))) * ‖v - y‖ ^ (2 : ℕ) + (1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ) =
       (1 / (2 * (((μ + 1 : PosReal) : ℝ)))) * ‖x - y‖ ^ (2 : ℕ) +
@@ -1410,6 +1396,92 @@ theorem prox_scaled_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton
   simpa [ν, g, moreau_weight_div_eq (μ := μ) (lam := lam)] using
     prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton
       (E := E) (f := g) (μ := ν) hg_proper hg_closed hg_convex hscaled_prox
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+
+/-- For positive `μ`, the quadratic kernel `y ↦ (1 / (2 * μ)) ‖y‖²` has gradient
+`(1 / μ) • x` at `x`. -/
+lemma moreau_quadratic_kernel_hasGradientAt (μ : PosReal) (x : E) :
+    HasGradientAt (fun y : E ↦ (1 / (2 * μ : ℝ)) * ‖y‖ ^ (2 : ℕ)) ((1 / μ : ℝ) • x) x := by
+  -- Differentiate the squared norm, then scale by the Moreau quadratic coefficient.
+  have hsq : HasFDerivAt (fun y : E ↦ ‖y‖ ^ (2 : ℕ)) (2 • innerSL ℝ x) x :=
+    (hasStrictFDerivAt_norm_sq x).hasFDerivAt
+  have hscaled :
+      HasFDerivAt (fun y : E ↦ (1 / (2 * μ : ℝ)) * ‖y‖ ^ (2 : ℕ))
+        ((1 / (2 * μ : ℝ)) • (2 • innerSL ℝ x)) x :=
+    hsq.const_mul (1 / (2 * μ : ℝ))
+  -- Re-express the Fréchet derivative through the Riesz map to read off the gradient vector.
+  have hfrechet :
+      ((1 / (2 * μ : ℝ)) • (2 • innerSL ℝ x)) =
+        (InnerProductSpace.toDual ℝ E) ((1 / μ : ℝ) • x) := by
+    ext y
+    have hμ : (μ : ℝ) ≠ 0 := ne_of_gt μ.2
+    simp
+    field_simp [hμ]
+  rw [hfrechet] at hscaled
+  simpa using hscaled.hasGradientAt
+
+/-- For positive `μ`, the Moreau quadratic kernel `x ↦ (1 / (2 * μ)) ‖x‖²`
+is globally `(1 / μ)`-smooth. -/
+lemma moreau_quadratic_kernel_is_inv_mu_smooth (μ : PosReal) :
+    is_l_smooth_on (fun y : E ↦ (1 / (2 * μ : ℝ)) * ‖y‖ ^ (2 : ℕ))
+      Set.univ (Real.toNNReal (1 / μ)) := by
+  rw [is_l_smooth_on_iff_lipschitzOnWith_gradient]
+  refine ⟨?_, ?_⟩
+  · intro x _
+    -- The pointwise gradient formula gives differentiability everywhere.
+    exact (moreau_quadratic_kernel_hasGradientAt (E := E) μ x).differentiableAt
+  · rw [lipschitzOnWith_iff_norm_sub_le]
+    intro x _ y _
+    -- The gradient field is the linear map `x ↦ (1 / μ) • x` with Lipschitz bound `1 / μ`.
+    have hxgrad :
+        ∇ (fun z : E ↦ (1 / (2 * μ : ℝ)) * ‖z‖ ^ (2 : ℕ)) x = (1 / μ : ℝ) • x :=
+      (moreau_quadratic_kernel_hasGradientAt (E := E) μ x).gradient
+    have hygrad :
+        ∇ (fun z : E ↦ (1 / (2 * μ : ℝ)) * ‖z‖ ^ (2 : ℕ)) y = (1 / μ : ℝ) • y :=
+      (moreau_quadratic_kernel_hasGradientAt (E := E) μ y).gradient
+    rw [hxgrad, hygrad]
+    have hμ_nonneg : 0 ≤ (1 / μ : ℝ) := by
+      exact le_of_lt (one_div_pos.mpr μ.2)
+    calc
+      ‖(1 / μ : ℝ) • x - (1 / μ : ℝ) • y‖ = ‖(1 / μ : ℝ) • (x - y)‖ := by
+        rw [smul_sub]
+      _ = |(1 / μ : ℝ)| * ‖x - y‖ := norm_smul _ _
+      _ = max (1 / μ : ℝ) 0 * ‖x - y‖ := by
+        rw [abs_of_nonneg hμ_nonneg, max_eq_left hμ_nonneg]
+      _ = (↑(Real.toNNReal (1 / μ)) : ℝ) * ‖x - y‖ := by
+        rw [Real.coe_toNNReal']
+      _ ≤ (↑(Real.toNNReal (1 / μ)) : ℝ) * ‖x - y‖ := le_rfl
+
+/-- On a proper real inner-product space, the real-valued Moreau envelope
+`x ↦ (M[μ, f] x).toReal` of a proper lower semicontinuous convex extended-real-valued
+function `f` is globally `(1 / μ)`-smooth for each positive `μ`. -/
+theorem moreau_envelope_toReal_is_inv_mu_smooth
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    (μ : PosReal) :
+    is_l_smooth_on (fun x ↦ (M[μ, f] x).toReal) Set.univ (Real.toNNReal (1 / μ)) := by
+  let ωμ : E → ℝ := fun x ↦ (1 / (2 * μ : ℝ)) * ‖x‖ ^ (2 : ℕ)
+  have hnorm_sq : ConvexOn ℝ Set.univ (fun x : E ↦ ‖x‖ ^ (2 : ℕ)) :=
+    convexOn_univ_norm.pow (fun x _ ↦ norm_nonneg x) 2
+  have hcoeff : 0 ≤ 1 / (2 * (μ : ℝ)) := by
+    have hμ : 0 < (μ : ℝ) := μ.2
+    positivity
+  have hω_convex : ConvexOn ℝ Set.univ ωμ := by
+    simpa [ωμ] using hnorm_sq.smul hcoeff
+  have hω_real : ∀ x, ∃ r : ℝ, (f □ ωμ.toEReal) x = (r : EReal) :=
+    moreau_envelope_eq_real_of_proper_convex f μ hf_proper hf_closed hf_convex
+  -- Use the defining infimal-convolution equation and the finite dimensionality
+  -- of a locally compact real normed space.
+  change is_l_smooth_on (fun x ↦ ((f □ ωμ.toEReal) x).toReal) Set.univ (Real.toNNReal (1 / μ))
+  exact
+    @infimal_convolution_toReal_is_l_smooth E _ _ (FiniteDimensional.of_locallyCompactSpace ℝ)
+      f ωμ (Real.toNNReal (1 / μ)) hf_proper hf_closed hf_convex hω_convex
+      (moreau_quadratic_kernel_is_inv_mu_smooth (E := E) μ) hω_real
 
 end
 

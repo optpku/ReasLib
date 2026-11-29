@@ -215,20 +215,20 @@ def BracketCertificate.bracket {b r : ℝ} {state : ℝ × ℝ × ℝ}
 
 end CenterRaw
 
-/-- With a raw-frame certificate, the first coordinate of the full-center displacement equals
-the normalized weighted bracket coordinate scaled by the control times the radius. -/
-theorem CenterRaw.BracketCertificate.fullCenterDisplacement_coord_zero_eq_mul_bracket
+/-- A raw bracket certificate determines the full physical center displacement as the
+normalized weighted bracket scaled by the product of the control and the radius. -/
+theorem CenterRaw.BracketCertificate.fullCenterDisplacement_eq_smul_bracket
     {b r : ℝ} {state : ℝ × ℝ × ℝ}
     (certificate : CenterRaw.BracketCertificate b r state) :
-    (observableMap b state).fullCenterDisplacement 0 =
-      (b * r) * certificate.bracket 0 := by
+    (observableMap b state).fullCenterDisplacement =
+      (b * r) • certificate.bracket := by
   let H₀ := CenterRaw.initialMetric state
   let g₀ := CenterRaw.initialGradient state
   let F := CenterRaw.firstFrame b state
   let H₁ := CenterRaw.secondMetric b state
   let firstStep := CenterRaw.firstStep b state
   let secondStep := CenterRaw.secondStep b state
-  have hobs := observableMap_fullCenterDisplacement_coord_zero_eq_rawSteps b state
+  have hobs := observableMap_fullCenterDisplacement_eq_rawSteps b state
   have hfirst :
       (rawObservableStep H₀ g₀ (TwoPhaseControls.first b)).2.2 =
         r • certificate.firstNormalized := by
@@ -242,12 +242,23 @@ theorem CenterRaw.BracketCertificate.fullCenterDisplacement_coord_zero_eq_mul_br
     simpa [CenterRaw.secondStep, CenterRaw.secondMetric, CenterRaw.secondGradient,
       CenterRaw.firstStep, CenterRaw.initialMetric, CenterRaw.initialGradient,
       H₀, g₀, F, H₁, firstStep, secondStep] using certificate.second_displacement
-  have hraw := rawObservableStep_centerDisplacement_coord_zero_eq_mul_scaledBracket
+  have hraw := rawObservableStep_centerDisplacement_eq_scaledBracket
     b r F H₀ H₁ g₀ certificate.firstNormalized certificate.secondNormalized
     certificate.frame_orthogonal hfirst hsecond
   simpa [CenterRaw.BracketCertificate.bracket, CenterRaw.firstFrame,
     CenterRaw.secondMetric, CenterRaw.secondGradient, CenterRaw.firstStep,
     CenterRaw.secondStep, CenterRaw.initialMetric, CenterRaw.initialGradient,
     H₀, g₀, F, H₁, firstStep, secondStep] using hobs.trans hraw
+
+/-- With a raw-frame certificate, the first coordinate of the full-center displacement equals
+the normalized weighted bracket coordinate scaled by the control times the radius. -/
+theorem CenterRaw.BracketCertificate.fullCenterDisplacement_coord_zero_eq_mul_bracket
+    {b r : ℝ} {state : ℝ × ℝ × ℝ}
+    (certificate : CenterRaw.BracketCertificate b r state) :
+    (observableMap b state).fullCenterDisplacement 0 =
+      (b * r) * certificate.bracket 0 := by
+  simpa only [PiLp.smul_apply, smul_eq_mul] using
+    congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0)
+      certificate.fullCenterDisplacement_eq_smul_bracket
 
 end DFP.TwoLeg.Mixed

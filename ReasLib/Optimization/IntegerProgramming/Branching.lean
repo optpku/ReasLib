@@ -1,8 +1,10 @@
 module
 
 public import ReasLib.Optimization.MixedInteger
+public import ReasLib.Optimization.LinearProgramming
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 public section
 
@@ -91,6 +93,46 @@ theorem mem_rightChildObjectiveValues_iff
     exact ⟨xy, (mem_rightChild_iff.mp hxy).1, (mem_rightChild_iff.mp hxy).2, rfl⟩
   · rintro ⟨xy, hP, hj, rfl⟩
     exact ⟨xy, (mem_rightChild_iff.mpr ⟨hP, hj⟩), rfl⟩
+
+variable {p : ℕ}
+
+/-- A child set is obtained from its parent by imposing a finite system of linear inequalities
+on the concatenation of the two real coordinate blocks. -/
+@[expose] def linearConstraintChild
+    (node child : Set (MixedRealPoint n p)) : Prop :=
+  ∃ q : ℕ,
+    ∃ A : Matrix (Fin q) (Fin (n + p)) ℝ,
+      ∃ b : Fin q → ℝ,
+        child = node ∩ ((Fin.appendEquiv n p).symm '' primal_feasible_region A b)
+
+/-- A child satisfies the linear-constraint relation exactly when a finite matrix and right-hand
+side witness its equality with the parent intersected with the corresponding feasible region
+in mixed coordinates. -/
+theorem linearConstraintChild_iff
+    (node child : Set (MixedRealPoint n p)) :
+    linearConstraintChild node child ↔
+      ∃ q : ℕ,
+        ∃ A : Matrix (Fin q) (Fin (n + p)) ℝ,
+          ∃ b : Fin q → ℝ,
+            child = node ∩ ((Fin.appendEquiv n p).symm '' primal_feasible_region A b) := by
+  exact Iff.rfl
+
+/-- Every member of a list is a linear-constraint child of the same parent exactly when each
+member has a finite matrix and right-hand side witnessing its added inequalities. -/
+theorem forall_mem_linearConstraintChild_iff_exists
+    (node : Set (MixedRealPoint n p))
+    (children : List (Set (MixedRealPoint n p))) :
+    (∀ child ∈ children, linearConstraintChild node child) ↔
+      (∀ child ∈ children,
+        ∃ q : ℕ,
+          ∃ A : Matrix (Fin q) (Fin (n + p)) ℝ,
+            ∃ b : Fin q → ℝ,
+              child = node ∩ ((Fin.appendEquiv n p).symm '' primal_feasible_region A b)) := by
+  constructor
+  · intro hchild child hmem
+    exact (linearConstraintChild_iff node child).1 (hchild child hmem)
+  · intro hchild child hmem
+    exact (linearConstraintChild_iff node child).2 (hchild child hmem)
 
 namespace BranchFeasibleSet
 

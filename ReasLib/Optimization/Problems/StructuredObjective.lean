@@ -216,3 +216,32 @@ theorem toStructuredObjectiveModel_ofStructuredObjectiveModel
 end PrimalDualObjectiveModel
 
 end
+
+/-- An explicit max structure represents `f` on `Q1` as a continuous convex offset
+plus the supremum of a continuous linear coupling minus a continuous convex penalty over a
+closed, convex, bounded set in a finite-dimensional real normed space. -/
+def AdmitsExplicitMaxStructure.{u, v} {E1 : Type u} [NormedAddCommGroup E1] [NormedSpace ℝ E1]
+    [FiniteDimensional ℝ E1]
+    (Q1 : Set E1) (f : E1 → ℝ) : Prop :=
+  ∃ (E2 : Type v) (_ : NormedAddCommGroup E2) (_ : NormedSpace ℝ E2)
+    (_ : FiniteDimensional ℝ E2),
+    ∃ (Q2 : Set E2), IsClosed Q2 ∧ Convex ℝ Q2 ∧ Bornology.IsBounded Q2 ∧
+    ∃ (A : E1 →L[ℝ] (E2 →L[ℝ] ℝ)),
+    ∃ (fhat : E1 → ℝ), ContinuousOn fhat Q1 ∧ ConvexOn ℝ Q1 fhat ∧
+    ∃ (phihat : E2 → ℝ), ContinuousOn phihat Q2 ∧ ConvexOn ℝ Q2 phihat ∧
+      ∀ x ∈ Q1, f x = fhat x + sSup ((fun u => A x u - phihat u) '' Q2)
+
+/-- The adjoint potential at a feasible dual point `u : Q2` is the infimum over `Q1` of
+the coupling `A x u` plus the primal offset `fhat x`, minus the dual penalty `phihat u`. -/
+noncomputable def AdjointFormPotential {E1 E2 : Type*} [NormedAddCommGroup E1]
+    [NormedSpace ℝ E1] [FiniteDimensional ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2]
+    [FiniteDimensional ℝ E2] (Q1 : Set E1) (Q2 : Set E2) (A : E1 →L[ℝ] (E2 →L[ℝ] ℝ))
+    (fhat : E1 → ℝ) (phihat : E2 → ℝ) : Q2 → ℝ :=
+  fun u => -phihat u + sInf ((fun x => A x u + fhat x) '' Q1)
+
+/-- The adjoint optimal value is the real supremum of the adjoint potential over `Q2`. -/
+noncomputable def adjointSupremumValue {E1 E2 : Type*} [NormedAddCommGroup E1]
+    [NormedSpace ℝ E1] [FiniteDimensional ℝ E1] [NormedAddCommGroup E2] [NormedSpace ℝ E2]
+    [FiniteDimensional ℝ E2] (Q1 : Set E1) (Q2 : Set E2) (A : E1 →L[ℝ] (E2 →L[ℝ] ℝ))
+    (fhat : E1 → ℝ) (phihat : E2 → ℝ) : ℝ :=
+  sSup (Set.range (AdjointFormPotential Q1 Q2 A fhat phihat))

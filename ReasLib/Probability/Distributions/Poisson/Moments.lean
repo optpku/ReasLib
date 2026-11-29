@@ -3,7 +3,9 @@ module
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Probability.Moments.Basic
 
+import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -278,5 +280,60 @@ lemma HasLaw.covariance_self_eq_poisson_rate {Ω : Type*} [MeasurableSpace Ω]
     {Y : Ω → ℝ} {r : ℝ≥0} (hY : HasLaw Y Po(ℝ, r) μ) :
     cov[Y, Y; μ] = (r : ℝ) := by
   rw [covariance_self hY.aemeasurable, hY.variance_eq, variance_id_map_cast_poissonMeasure]
+
+section
+
+open MeasureTheory
+
+/-- A real function on the naturals is integrable under a finite measure when the series
+of its norms weighted by singleton masses is summable. -/
+private theorem integrable_natMeasure_of_summableNorm (μ : Measure ℕ) [IsFiniteMeasure μ]
+    (f : ℕ → ℝ) (hf : Summable (fun n : ℕ ↦ (μ {n}).toReal * ‖f n‖)) :
+    Integrable f μ := by
+  -- Expand the finite measure into singleton atoms.
+  rw [← Measure.sum_smul_dirac μ]
+  exact (integrable_sum_dirac_iff (fun n : ℕ ↦ measure_ne_top μ {n})).2 hf
+
+/-- At every real argument `u`, the moment-generating function of a Poisson count of rate
+`lam` cast to the reals is `exp (lam * (exp u - 1))`. -/
+theorem mgf_cast_poissonMeasure (lam : ℝ≥0) (u : ℝ) :
+    mgf (fun n : ℕ ↦ (n : ℝ)) (poissonMeasure lam) u =
+      Real.exp ((lam : ℝ) * (Real.exp u - 1)) := by
+  have hseries :
+      HasSum
+        (fun n : ℕ ↦
+          Real.exp (-(lam : ℝ)) * (((lam : ℝ) * Real.exp u) ^ n / ↑n.factorial))
+        (Real.exp (-(lam : ℝ)) * Real.exp ((lam : ℝ) * Real.exp u)) := by
+    simpa [Real.exp_eq_exp_ℝ] using
+      (NormedSpace.expSeries_div_hasSum_exp ((lam : ℝ) * Real.exp u)).mul_left
+        (Real.exp (-(lam : ℝ)))
+  have hterm (n : ℕ) :
+      (Real.exp (-(lam : ℝ)) * (lam : ℝ) ^ n / ↑n.factorial) * Real.exp (u * (n : ℝ)) =
+        Real.exp (-(lam : ℝ)) * (((lam : ℝ) * Real.exp u) ^ n / ↑n.factorial) := by
+    rw [mul_comm u (n : ℝ), Real.exp_nat_mul, mul_pow]
+    have hfac : (↑n.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+    field_simp [hfac]
+  have hsummable :
+      Summable (fun n : ℕ ↦ (poissonMeasure lam {n}).toReal * ‖Real.exp (u * (n : ℝ))‖) := by
+    refine hseries.summable.congr ?_
+    intro n
+    change _ = (poissonMeasure lam).real {n} * ‖Real.exp (u * (n : ℝ))‖
+    rw [poissonMeasure_real_singleton, Real.norm_of_nonneg (Real.exp_nonneg _)]
+    exact (hterm n).symm
+  have hint := integrable_natMeasure_of_summableNorm (poissonMeasure lam) _ hsummable
+  -- Expand the expectation as a singleton series and apply the exponential power series.
+  calc
+    mgf (fun n : ℕ ↦ (n : ℝ)) (poissonMeasure lam) u
+      = ∫ n, Real.exp (u * (n : ℝ)) ∂poissonMeasure lam := rfl
+    _ = ∑' n : ℕ, Real.exp (-(lam : ℝ)) * (((lam : ℝ) * Real.exp u) ^ n / ↑n.factorial) := by
+      rw [integral_poissonMeasure' hint]
+      exact tsum_congr fun n ↦ by simpa only [smul_eq_mul] using hterm n
+    _ = Real.exp (-(lam : ℝ)) * Real.exp ((lam : ℝ) * Real.exp u) := hseries.tsum_eq
+    _ = Real.exp ((lam : ℝ) * (Real.exp u - 1)) := by
+      rw [← Real.exp_add]
+      congr 1
+      ring
+
+end
 
 end ProbabilityTheory

@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Probability.Process.Filtration
 
+public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Probability.Process.Predictable
 public import ReasLib.MeasureTheory.MeasurableSpace.FactorsThrough
 
@@ -96,6 +97,7 @@ lemma finiteHistoryEvent_eq_preimage_historyTuple {n : ℕ} (X : T → Ω → E)
   ext ω
   simp [finiteHistoryEvent, funext_iff]
 
+omit [MeasurableSpace Ω] in
 /-- The finite-history tuple is measurable with respect to the generated
 filtration at its terminal time. -/
 lemma historyTuple_comap_le_generatedFiltrationSpace {n : ℕ} (X : T → Ω → E)
@@ -112,7 +114,7 @@ lemma historyTuple_comap_le_generatedFiltrationSpace {n : ℕ} (X : T → Ω →
     refine measurable_iff_comap_le.mpr ?_
     exact le_iSup_of_le (times k) <| le_iSup_of_le
       (htimes.monotone (Fin.le_last k)) le_rfl
-  simpa using hmeas.comap_le
+  exact hmeas.comap_le
 
 /-- A finite-history atom is measurable once every process coordinate is
 measurable. -/
@@ -172,6 +174,111 @@ lemma finiteHistoryEvent_eq_iUnion_presentSlices {n : ℕ} (X : T → Ω → E)
   · intro hω
     rcases Set.mem_iUnion.1 hω with ⟨j, hj⟩
     exact hj.1
+
+end ProbabilityTheory
+
+end
+
+public section
+
+namespace ProbabilityTheory
+
+variable {E : Type*} [MeasurableSpace E]
+variable {Ω : Type*}
+
+section
+
+variable [MeasurableSpace Ω]
+
+/-- A finite history tuple is measurable once each sampled coordinate is
+measurable. -/
+lemma measurable_historyTuple {n : ℕ}
+    (X : ℕ → Ω → E) (times : Fin (n + 1) → ℕ)
+    (hX : ∀ t : ℕ, Measurable (X t)) :
+    Measurable (fun ω k ↦ X (times k) ω) := by
+  -- Proof comment: measurability on a finite product space is coordinatewise.
+  refine measurable_pi_lambda _ fun k ↦ ?_
+  exact hX (times k)
+
+end
+
+/-- Splitting a successor tuple at its last coordinate is a measurable
+equivalence with the prefix tuple and the terminal state. -/
+@[expose] noncomputable def succTupleEquiv (m : ℕ) :
+    (Fin (m + 2) → E) ≃ᵐ (Fin (m + 1) → E) × E :=
+  (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) ↦ E) (Fin.last (m + 1))).trans
+    MeasurableEquiv.prodComm
+
+/-- The measurable split `succTupleEquiv` records a successor tuple by its prefix and last
+coordinate. -/
+@[simp] lemma succTupleEquiv_apply
+    (m : ℕ) (z : Fin (m + 2) → E) :
+    succTupleEquiv (E := E) m z =
+      ((fun i ↦ z i.castSucc), z (Fin.last (m + 1))) := by
+  refine Prod.ext ?_ ?_
+  · funext i
+    change
+      (MeasurableEquiv.prodComm
+        ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) ↦ E) (Fin.last (m + 1))) z)).1 i =
+        z i.castSucc
+    rw [MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv_last]
+    rfl
+  · change
+      (MeasurableEquiv.prodComm
+        ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) ↦ E) (Fin.last (m + 1))) z)).2 =
+        z (Fin.last (m + 1))
+    rw [MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv_last]
+    rfl
+
+/-- The inverse of `succTupleEquiv` glues a prefix tuple and a last
+state into the full successor tuple. -/
+@[simp] lemma succTupleEquiv_symm_apply
+    (m : ℕ) (z : (Fin (m + 1) → E) × E) :
+    (succTupleEquiv (E := E) m).symm z = Fin.snoc z.1 z.2 := by
+  have hsplit :
+      z =
+        ((fun i ↦ (succTupleEquiv (E := E) m).symm z i.castSucc),
+          (succTupleEquiv (E := E) m).symm z (Fin.last (m + 1))) := by
+    simpa using
+      (succTupleEquiv_apply (E := E) m ((succTupleEquiv (E := E) m).symm z))
+  have hcastSucc :
+      ∀ j : Fin (m + 1), (succTupleEquiv (E := E) m).symm z j.castSucc = z.1 j := by
+    intro j
+    exact congrFun (congrArg Prod.fst hsplit.symm) j
+  have hlast :
+      (succTupleEquiv (E := E) m).symm z (Fin.last (m + 1)) = z.2 := by
+    exact congrArg Prod.snd hsplit.symm
+  ext i
+  rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
+  · simpa using hcastSucc j
+  · simpa using hlast
+
+/-- A measurable event in the prefix tuple is measurable with respect
+to the generated filtration at the predecessor time. -/
+lemma prefixTuple_preimage_measurable_generatedFiltration
+    {X : ℕ → Ω → E} {m : ℕ} (times : Fin (m + 2) → ℕ) (htimes : StrictMono times)
+    {B : Set (Fin (m + 1) → E)} (hB : MeasurableSet B) :
+    let prefixTimes : Fin (m + 1) → ℕ := fun i ↦ times i.castSucc
+    let prefixTuple : Ω → Fin (m + 1) → E := fun ω i ↦ X (prefixTimes i) ω
+    let sPrev : ℕ := prefixTimes (Fin.last m)
+    MeasurableSet[generatedFiltrationSpace X sPrev] (prefixTuple ⁻¹' B) := by
+  let prefixTimes : Fin (m + 1) → ℕ := fun i ↦ times i.castSucc
+  let prefixTuple : Ω → Fin (m + 1) → E := fun ω i ↦ X (prefixTimes i) ω
+  let sPrev : ℕ := prefixTimes (Fin.last m)
+  have hprefixTimes : StrictMono prefixTimes := by
+    intro i j hij
+    exact htimes (by simpa using hij)
+  have hprefixMeas :
+      Measurable[generatedFiltrationSpace X sPrev] prefixTuple := by
+    -- Proof comment: the prefix tuple is a finite history tuple, so the earlier
+    -- `historyTuple_comap_le_generatedFiltrationSpace` bridge makes it measurable for the
+    -- generated filtration at the predecessor time.
+    refine Measurable.of_comap_le ?_
+    simpa [prefixTimes, prefixTuple, sPrev] using
+      (historyTuple_comap_le_generatedFiltrationSpace X prefixTimes hprefixTimes)
+  -- Proof comment: measurability of the tuple map transfers measurable events on the tuple
+  -- space back to measurable history events.
+  simpa [prefixTuple] using hprefixMeas hB
 
 end ProbabilityTheory
 

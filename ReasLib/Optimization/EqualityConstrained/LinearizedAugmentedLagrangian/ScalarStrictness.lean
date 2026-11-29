@@ -149,7 +149,9 @@ theorem lipschitz_constraintGradient :
     LipschitzWith 1 (EqualityConstrained.constraintGradient constraint) := by
   apply LipschitzWith.mk_one
   intro x y
-  rw [constraintGradient_eq, constraintGradient_eq, dist_eq_norm, ← sub_smul,
+  rw [constraintGradient_eq, constraintGradient_eq, dist_eq_norm,
+    ← sub_smul (2 + Real.sin (equiv x)) (2 + Real.sin (equiv y))
+      (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))),
     norm_smul, ContinuousLinearMap.norm_id, mul_one, Real.norm_eq_abs]
   have htrig := Real.abs_sin_sub_sin_le (equiv x) (equiv y)
   have hdistance : |equiv x - equiv y| = dist x y := by
@@ -488,7 +490,7 @@ theorem witness_spec :
 
 /-- Every base certificate for the fixed initialization has multiplier bound at least four. -/
 private lemma baseMultiplierBound_ge_four
-    (base : Base.Parameters regularity initialPoint initialMultiplier) :
+    (base : _root_.LALM.Parameters regularity initialPoint initialMultiplier) :
     (4 : ℝ) ≤ base.multiplierBound := by
   rw [← norm_initialMultiplier]
   exact base.norm_multiplier₀_le
@@ -496,7 +498,7 @@ private lemma baseMultiplierBound_ge_four
 /-- Any base certificate at `β = 50` and `ρ = 2200` would have
 `Δ_base ≥ 9 / 250`. -/
 private lemma baseDelta_ge_nine_div_twoFifty
-    (base : Base.Parameters regularity initialPoint initialMultiplier)
+    (base : _root_.LALM.Parameters regularity initialPoint initialMultiplier)
     (hbeta : base.beta = beta) (hrho : base.rho = rho) :
     (9 : ℝ) / 250 ≤ base.delta := by
   have hcomparison := base.comparisonBound_le
@@ -510,27 +512,27 @@ private lemma baseDelta_ge_nine_div_twoFifty
 /-- No base initialized certificate exists at the fixed scalar values
 `β = 50` and `ρ = 2200`. -/
 theorem noBaseParameters
-    (base : Base.Parameters regularity initialPoint initialMultiplier)
+    (base : _root_.LALM.Parameters regularity initialPoint initialMultiplier)
     (hbeta : base.beta = beta) (hrho : base.rho = rho) : False := by
   have hdelta := baseDelta_ge_nine_div_twoFifty base hbeta hrho
   have hbetaReal : (base.beta : ℝ) = 50 := by rw [hbeta, beta_eq]
   have hrhoReal : (base.rho : ℝ) = 2200 := by rw [hrho, rho_eq]
   have hprimal :
-      LALM.Base.primalConstant regularity base.delta base.beta base.rho =
+      _root_.LALM.primalConstant regularity base.delta base.beta base.rho =
         50 + 3300 * (base.delta : ℝ) := by
-    rw [LALM.Base.primalConstant_def, hbetaReal, hrhoReal,
+    rw [_root_.LALM.primalConstant_def, hbetaReal, hrhoReal,
       LALM.linearizationConstant_def]
     norm_num [regularity]
   have hmaxLower :
       (50 + 3300 * (base.delta : ℝ)) ^ 2 ≤
-        max ((LALM.Base.primalConstant regularity base.delta base.beta base.rho) ^ 2)
-          ((LALM.Base.primalComparisonConstant regularity base.delta base.beta base.rho
+        max ((_root_.LALM.primalConstant regularity base.delta base.beta base.rho) ^ 2)
+          ((_root_.LALM.primalComparisonConstant regularity base.delta base.beta base.rho
             base.multiplierBound) ^ 2) := by
     rw [hprimal]
     exact le_max_left _ _
   rw [hbetaReal, hrhoReal] at hmaxLower
   have hpenalty := base.multiplierPrimalConstant_le
-  rw [LALM.Base.multiplierPrimalConstant_def, hbetaReal, hrhoReal] at hpenalty
+  rw [_root_.LALM.multiplierPrimalConstant_def, hbetaReal, hrhoReal] at hpenalty
   have hlicqReal : (regularity.licqModulus : ℝ) = 1 := rfl
   rw [hlicqReal] at hpenalty
   norm_num at hpenalty

@@ -468,3 +468,120 @@ public theorem ERealFunction.sSup_image_closure_eq_of_lowerSemicontinuous
     fun x hx ↦ le_sSup (Set.mem_image_of_mem f hx)
   rintro _ ⟨x, hx, rfl⟩
   exact closure_minimal hsubset (hf.isClosed_preimage _) hx
+
+
+section
+
+open scoped Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- Closedness of all real sublevels implies closedness of the bottom sublevel. -/
+public lemma isClosed_sublevel_bot_of_closed_sublevels {f : X → EReal}
+    (h : ∀ α : ℝ, IsClosed {x | f x ≤ (α : EReal)}) :
+    IsClosed {x | f x ≤ (⊥ : EReal)} :=
+  isClosed_erealSublevelSet_of_isClosed_realSublevelSets h ⊥
+
+/-- A lower semicontinuous minorant lies below the neighborhood liminf of its majorant. -/
+public lemma lowerSemicontinuous_le_liminf_of_le
+    {f g : X → EReal}
+    (hg : LowerSemicontinuous g) (hle : g ≤ f) :
+    ∀ x, g x ≤ Filter.liminf (fun y : X => f y) (𝓝 x) := by
+  intro x
+  have hle_liminf_g :
+      g x ≤ Filter.liminf (fun y : X => g y) (𝓝 x) := by
+    simpa using (hg.le_liminf x)
+  have h_eventually :
+      ∀ᶠ y in 𝓝 x, g y ≤ f y :=
+    Filter.Eventually.of_forall (fun y => hle y)
+  have hle_liminf :
+      Filter.liminf (fun y : X => g y) (𝓝 x) ≤
+        Filter.liminf (fun y : X => f y) (𝓝 x) :=
+    Filter.liminf_le_liminf h_eventually
+  exact le_trans hle_liminf_g hle_liminf
+
+/-- A real bound on the neighborhood liminf puts the point in the closure of every
+real sublevel set whose threshold is strictly higher. -/
+public lemma liminf_le_mem_iInter_closure_sublevel
+    {f : X → EReal} {α : Real} {x : X} :
+    Filter.liminf (fun y : X => f y) (𝓝 x) ≤ (α : EReal) →
+      x ∈ ⋂ (μ : {μ : Real // μ > α}),
+        closure {y | f y ≤ ((μ : Real) : EReal)} := by
+  intro hlim
+  simp
+  intro μ hμ
+  have hlt : (α : EReal) < ((μ : Real) : EReal) := by
+    exact (EReal.coe_lt_coe_iff).2 hμ
+  have hfreq :
+      ∃ᶠ y in 𝓝 x, f y < ((μ : Real) : EReal) := by
+    have hlim' :=
+      (Filter.liminf_le_iff (f := 𝓝 x) (u := fun y : X => f y)
+        (x := (α : EReal))).1 hlim
+    exact hlim' _ hlt
+  have hfreq_le :
+      ∃ᶠ y in 𝓝 x, f y ≤ ((μ : Real) : EReal) :=
+    hfreq.mono (fun y hy => le_of_lt hy)
+  refine (mem_closure_iff_frequently).2 ?_
+  simpa using hfreq_le
+
+/-- Membership in the closures of all real sublevel sets strictly above a threshold
+bounds the neighborhood liminf by that threshold. -/
+public lemma liminf_le_of_mem_iInter_closure_sublevel
+    {f : X → EReal} {α : Real} {x : X} :
+    x ∈ ⋂ (μ : {μ : Real // μ > α}),
+        closure {y | f y ≤ ((μ : Real) : EReal)} →
+      Filter.liminf (fun y : X => f y) (𝓝 x) ≤ (α : EReal) := by
+  classical
+  intro hx
+  by_contra hgt
+  have hlt : (α : EReal) < Filter.liminf (fun y : X => f y) (𝓝 x) :=
+    lt_of_not_ge hgt
+  obtain ⟨μ, hαμ, hμlt⟩ := EReal.exists_between_coe_real hlt
+  have hμ : μ > α := (EReal.coe_lt_coe_iff).1 hαμ
+  have hxμ :
+      x ∈ closure {y | f y ≤ ((μ : Real) : EReal)} := by
+    have hx' :
+        ∀ μ : {μ : Real // μ > α},
+          x ∈ closure {y | f y ≤ ((μ : Real) : EReal)} := by
+      simpa using hx
+    exact hx' ⟨μ, hμ⟩
+  have hfreq :
+      ∃ᶠ y in 𝓝 x, f y ≤ ((μ : Real) : EReal) := by
+    have := (mem_closure_iff_frequently).1 hxμ
+    simpa using this
+  have hlim :
+      Filter.liminf (fun y : X => f y) (𝓝 x) ≤ ((μ : Real) : EReal) :=
+    Filter.liminf_le_of_frequently_le' hfreq
+  exact (not_lt_of_ge hlim) hμlt
+
+/-- The real `α`-sublevel set of the neighborhood liminf is the intersection of the
+closures of the weak sublevel sets at all real thresholds strictly above `α`. -/
+public lemma sublevel_liminf_eq_iInter_closure_sublevel (f : X → EReal) (α : ℝ) :
+    {x | Filter.liminf f (𝓝 x) ≤ (α : EReal)} =
+      ⋂ (μ : {μ : ℝ // μ > α}), closure {x | f x ≤ ((μ : ℝ) : EReal)} := by
+  ext x
+  exact ⟨liminf_le_mem_iInter_closure_sublevel, liminf_le_of_mem_iInter_closure_sublevel⟩
+
+/-- If `f` equals its global lower bound `c` on a set `s`, then its neighborhood liminf
+equals `c` at every point of the closure of `s`. -/
+public lemma ERealFunction.liminf_eq_const_of_mem_closure (f : X → EReal)
+    {s : Set X} {c : EReal} (heq : ∀ y ∈ s, f y = c) (hle : ∀ y, c ≤ f y)
+    {x : X} (hx : x ∈ closure s) : Filter.liminf f (𝓝 x) = c := by
+  apply le_antisymm
+  · exact Filter.liminf_le_of_frequently_le'
+      ((mem_closure_iff_frequently.mp hx).mono fun y hy ↦ (heq y hy).le)
+  · exact Filter.le_liminf_of_le (h := Filter.Eventually.of_forall hle)
+
+/-- If `f` is constant with value `c` off the closure of `s`, its neighborhood liminf
+equals `c` at each point outside that closure. -/
+public lemma ERealFunction.liminf_eq_const_outside_closure (f : X → EReal)
+    {s : Set X} {c : EReal} (heq : ∀ y ∉ closure s, f y = c)
+    {x : X} (hx : x ∉ closure s) : Filter.liminf f (𝓝 x) = c := by
+  have houtside : ∀ᶠ y in 𝓝 x, y ∉ closure s :=
+    isClosed_closure.isOpen_compl.mem_nhds hx
+  calc
+    Filter.liminf f (𝓝 x) = Filter.liminf (fun _ : X ↦ c) (𝓝 x) :=
+      Filter.liminf_congr (houtside.mono heq)
+    _ = c := Filter.liminf_const c
+
+end

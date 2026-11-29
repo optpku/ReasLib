@@ -902,4 +902,137 @@ lemma BlockProximalGradientAssumptions.mapping_dist_le_of_eq_coord
     _ = ‖block_gradient j x - block_gradient j y‖ := by
       field_simp [hM_ne]
 
+/-- For a positive parameter M and two points in the interior of the smooth effective
+domain, the difference of the coordinate i block residuals is bounded by 2 M + Lf times the
+distance between the two points in the transported ℓ² norm. -/
+lemma cbpg_partial_gradient_mapping_difference_le_textbook_rhs
+    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)
+    (M : PosReal) (i : Fin p)
+    {x y : (j : Fin p) → Ei j}
+    (hx : x ∈ interior (effective_domain f))
+    (hy : y ∈ interior (effective_domain f)) :
+    let core := hproblem.toIsBlockProximalGradientProblem
+    let toPiLp := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm
+    ‖core.gradient_mapping M i x - core.gradient_mapping M i y‖ ≤
+      (((2 : ℝ) * (M : ℝ)) + (Lf : ℝ)) * ‖toPiLp x - toPiLp y‖ := by
+  intro core toPiLp
+  let zx : Ei i := x i - (1 / (M : ℝ)) • block_gradient i x
+  let zy : Ei i := y i - (1 / (M : ℝ)) • block_gradient i y
+  let ux : Ei i := IsBlockProximalGradientProblem.prox_point core M i x
+  let uy : Ei i := IsBlockProximalGradientProblem.prox_point core M i y
+  have hscaled :=
+    scaled_function_proper_closed_convex_of_pos
+      (g i)
+      (hproblem.block_g_proper i)
+      (hproblem.block_g_closed i)
+      (hproblem.block_g_convex i)
+      (1 / M)
+  have hprox_x :
+      prox[((((1 / M : PosReal) : EReal) • g i))] zx = {ux} := by
+    -- Expand the owner-level prox point at `x` back to the singleton prox set.
+    simpa [zx, ux] using
+      IsBlockProximalGradientProblem.prox_point_eq_singleton core M i x
+  have hprox_y :
+      prox[((((1 / M : PosReal) : EReal) • g i))] zy = {uy} := by
+    -- The same singleton prox description holds at `y`.
+    simpa [zy, uy] using
+      IsBlockProximalGradientProblem.prox_point_eq_singleton core M i y
+  have hprox_nonexp :
+      ‖ux - uy‖ ≤ ‖zx - zy‖ := by
+    -- Proximal nonexpansiveness controls the prox-point drift by the forward-point drift.
+    exact
+      prox_eq_singleton_nonexpansive
+        (f := ((((1 / M : PosReal) : EReal) • g i)))
+        zx
+        zy
+        ux
+        uy
+        hscaled.1
+        hscaled.2.1
+        hscaled.2.2
+        hprox_x
+        hprox_y
+  have hcoord :
+      ‖x i - y i‖ ≤ ‖toPiLp x - toPiLp y‖ := by
+    -- Each block coordinate is dominated by the transported `PiLp` norm.
+    simpa [toPiLp, map_sub, PiLp.coe_symm_continuousLinearEquiv] using
+      (PiLp.norm_apply_le (toPiLp x - toPiLp y) i)
+  have hblock :
+      ‖block_gradient i x - block_gradient i y‖ ≤
+        (Lf : ℝ) * ‖toPiLp x - toPiLp y‖ :=
+    cbpg_block_gradient_difference_le_lf_mul_toPiLp_norm
+      hproblem
+      i
+      x
+      y
+      hx
+      hy
+  have hforward :
+      ‖zx - zy‖ ≤
+        ‖x i - y i‖ + (1 / (M : ℝ)) * ‖block_gradient i x - block_gradient i y‖ := by
+    have hrepr :
+        zx - zy =
+          (x i - y i) -
+            (1 / (M : ℝ)) • (block_gradient i x - block_gradient i y) := by
+      dsimp [zx, zy]
+      rw [smul_sub]
+      abel
+    rw [hrepr]
+    calc
+      ‖(x i - y i) - (1 / (M : ℝ)) • (block_gradient i x - block_gradient i y)‖
+          ≤ ‖x i - y i‖ + ‖(1 / (M : ℝ)) • (block_gradient i x - block_gradient i y)‖ := by
+            exact norm_sub_le _ _
+      _ = ‖x i - y i‖ + (1 / (M : ℝ)) * ‖block_gradient i x - block_gradient i y‖ := by
+            have hMinv_nonneg : 0 ≤ (1 / (M : ℝ)) := by
+              exact le_of_lt (one_div_pos.mpr M.2)
+            rw [norm_smul, Real.norm_of_nonneg hMinv_nonneg]
+  have hgrad_map :
+      core.gradient_mapping M i x - core.gradient_mapping M i y =
+        (M : ℝ) • ((x i - y i) - (ux - uy)) := by
+    -- Rewrite both residuals by their defining prox-point formulas and collect terms.
+    calc
+      core.gradient_mapping M i x - core.gradient_mapping M i y =
+          (M : ℝ) • (x i - ux) - (M : ℝ) • (y i - uy) := by
+        rw [IsBlockProximalGradientProblem.gradient_mapping_def core M x i,
+          IsBlockProximalGradientProblem.gradient_mapping_def core M y i]
+      _ = (M : ℝ) • ((x i - ux) - (y i - uy)) := by
+        rw [← smul_sub]
+      _ = (M : ℝ) • ((x i - y i) - (ux - uy)) := by
+        congr 1
+        abel
+  have hM_nonneg : 0 ≤ (M : ℝ) := le_of_lt M.2
+  have hM_ne : (M : ℝ) ≠ 0 := ne_of_gt M.2
+  have hfirst :
+      ‖core.gradient_mapping M i x - core.gradient_mapping M i y‖ ≤
+        (M : ℝ) * (‖x i - y i‖ + ‖ux - uy‖) := by
+    calc
+      ‖core.gradient_mapping M i x - core.gradient_mapping M i y‖ =
+          ‖(M : ℝ) • ((x i - y i) - (ux - uy))‖ := by
+        rw [hgrad_map]
+      _ = (M : ℝ) * ‖(x i - y i) - (ux - uy)‖ := by
+        rw [norm_smul, Real.norm_of_nonneg hM_nonneg]
+      _ ≤ (M : ℝ) * (‖x i - y i‖ + ‖ux - uy‖) := by
+        gcongr
+        exact norm_sub_le _ _
+  have hsecond :
+      ‖core.gradient_mapping M i x - core.gradient_mapping M i y‖ ≤
+        (M : ℝ) *
+          (‖x i - y i‖ +
+            (‖x i - y i‖ + (1 / (M : ℝ)) * ‖block_gradient i x - block_gradient i y‖)) := by
+    refine hfirst.trans ?_
+    gcongr
+    exact hprox_nonexp.trans hforward
+  calc
+    ‖core.gradient_mapping M i x - core.gradient_mapping M i y‖ ≤
+        (M : ℝ) *
+          (‖x i - y i‖ +
+            (‖x i - y i‖ + (1 / (M : ℝ)) * ‖block_gradient i x - block_gradient i y‖)) := hsecond
+    _ = ((2 : ℝ) * (M : ℝ)) * ‖x i - y i‖ + ‖block_gradient i x - block_gradient i y‖ := by
+      field_simp [hM_ne]
+      ring
+    _ ≤ ((2 : ℝ) * (M : ℝ)) * ‖toPiLp x - toPiLp y‖ + (Lf : ℝ) * ‖toPiLp x - toPiLp y‖ := by
+      gcongr
+    _ = (((2 : ℝ) * (M : ℝ)) + (Lf : ℝ)) * ‖toPiLp x - toPiLp y‖ := by
+      ring
+
 end

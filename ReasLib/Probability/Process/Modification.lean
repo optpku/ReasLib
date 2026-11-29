@@ -37,4 +37,23 @@ theorem areModifications_of_areIndistinguishable
   rw [Filter.EventuallyEq, ae_iff]
   exact measure_mono_null (hNsub t) hN
 
+/-- Modifications indexed by a countable type are indistinguishable. Their timewise
+disagreement sets are contained in a single measurable null set. -/
+theorem areIndistinguishable_of_modifications_of_countable
+    (μ : Measure Ω) (X Y : I → Ω → E)
+    (hXY : AreModifications μ X Y) [Countable I] :
+    AreIndistinguishable μ X Y := by
+  classical
+  let N₀ : Set Ω := ⋃ t : I, {ω | X t ω ≠ Y t ω}
+  -- Each single-time disagreement event is null, so the countable union is null.
+  have hN₀_zero : μ N₀ = 0 := by
+    refine measure_iUnion_null ?_
+    intro t
+    simpa [Filter.EventuallyEq, ae_iff] using hXY t
+  -- Replace the raw union by a measurable null superset to match `AreIndistinguishable`.
+  rcases exists_measurable_superset_of_null hN₀_zero with ⟨N, hN₀_subset, hN_meas, hN_zero⟩
+  refine ⟨N, hN_meas, hN_zero, ?_⟩
+  intro t ω hω
+  exact hN₀_subset (Set.mem_iUnion.2 ⟨t, hω⟩)
+
 end ProbabilityTheory

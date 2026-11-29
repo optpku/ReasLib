@@ -464,4 +464,190 @@ theorem volumeReal_positiveSimplex_shift
   rw [positiveSimplex_shift_preimage]
   rw [measureReal_def]
 
+open Set
+
+/-- The finite coordinate sum is measurable on `ι → ℝ`. -/
+private theorem prefixSum_measurable_fintype (ι : Type*) [Fintype ι] :
+    Measurable (fun z : ι → ℝ ↦ ∑ i, z i) := by
+  -- a finite sum of measurable coordinate projections is measurable.
+  refine Finset.measurable_sum Finset.univ ?_
+  intro i hi
+  exact measurable_pi_apply i
+
+/-- The nonnegative simplex sublevel is measurable on every finite
+function space. -/
+theorem measurableSet_positiveSimplex_fintype (ι : Type*) [Fintype ι] (a : ℝ) :
+    MeasurableSet {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} := by
+  have hnonneg : MeasurableSet {z : ι → ℝ | ∀ i, 0 ≤ z i} := by
+    rw [show {z : ι → ℝ | ∀ i, 0 ≤ z i} = ⋂ i, {z : ι → ℝ | 0 ≤ z i} by
+      ext z
+      simp]
+    exact MeasurableSet.iInter fun i ↦ measurable_pi_apply i measurableSet_Ici
+  have hsum : MeasurableSet {z : ι → ℝ | ∑ i, z i ≤ a} := by
+    exact (prefixSum_measurable_fintype ι) measurableSet_Iic
+  -- the simplex is an intersection of the nonnegative orthant with a sum sublevel.
+  simpa [Set.setOf_and] using hnonneg.inter hsum
+
+/-- Reindexing a positive simplex along a finite equivalence preserves
+its real volume formula. -/
+theorem volumeReal_positiveSimplex_fintype
+    (ι : Type*) [Fintype ι] (a : ℝ) (ha : 0 ≤ a) :
+    volume.real {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} =
+      a ^ Fintype.card ι / (Nat.factorial (Fintype.card ι) : ℝ) := by
+  let e : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm
+  let E : (Fin (Fintype.card ι) → ℝ) ≃ᵐ (ι → ℝ) := MeasurableEquiv.piCongrLeft (fun _ : ι ↦ ℝ) e
+  have hmap : (volume.map E) = (volume : Measure (ι → ℝ)) := by
+    -- reindexing a finite product by `equivFin` is volume preserving.
+    simpa [E, e] using
+      (MeasureTheory.volume_measurePreserving_piCongrLeft (fun _ : ι ↦ ℝ) e).map_eq
+  have hmeas :
+      MeasurableSet {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} :=
+    measurableSet_positiveSimplex_fintype ι a
+  have hpreimageE :
+      E ⁻¹' {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} =
+        {z : Fin (Fintype.card ι) → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} := by
+    -- after reindexing, the coordinate inequalities and total sum are identical.
+    ext z
+    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨hz_nonneg, hz_sum⟩
+      constructor
+      · intro i
+        have hzi : 0 ≤ E z (e i) := hz_nonneg (e i)
+        simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast] using hzi
+      · have hsum :
+            ∑ i : ι, E z i = ∑ j : Fin (Fintype.card ι), z j := by
+          calc
+            ∑ i : ι, E z i = ∑ i : ι, z (e.symm i) := by
+                refine Finset.sum_congr rfl ?_
+                intro i hi
+                simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
+            _ = ∑ j : Fin (Fintype.card ι), z j := by
+                simpa using (e.sum_comp fun i : ι ↦ z (e.symm i)).symm
+        simpa [hsum] using hz_sum
+    · rintro ⟨hz_nonneg, hz_sum⟩
+      constructor
+      · intro i
+        have hzi : 0 ≤ z (e.symm i) := hz_nonneg (e.symm i)
+        simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast] using hzi
+      · have hsum :
+            ∑ i : ι, E z i = ∑ j : Fin (Fintype.card ι), z j := by
+          calc
+            ∑ i : ι, E z i = ∑ i : ι, z (e.symm i) := by
+                refine Finset.sum_congr rfl ?_
+                intro i hi
+                simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
+            _ = ∑ j : Fin (Fintype.card ι), z j := by
+                simpa using (e.sum_comp fun i : ι ↦ z (e.symm i)).symm
+        simpa [hsum] using hz_sum
+  calc
+    volume.real {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a}
+        = (volume.map E).real {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} := by
+            simp [hmap]
+    _ = volume.real (E ⁻¹' {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a}) := by
+          rw [MeasureTheory.map_measureReal_apply E.measurable hmeas]
+    _ = volume.real {z : Fin (Fintype.card ι) → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} := by
+          rw [hpreimageE]
+    _ = a ^ Fintype.card ι / (Nat.factorial (Fintype.card ι) : ℝ) := by
+          simpa using volumeReal_positiveSimplex_eq_pow_div_factorial (Fintype.card ι) a ha
+
+/-- Shifting every coordinate by `ε` turns a translated simplex into a
+standard nonnegative simplex with smaller threshold. -/
+theorem shiftedPositiveSimplex_preimage
+    (ι : Type*) [Fintype ι] (ε t : ℝ) :
+    (fun z : ι → ℝ ↦ z + fun _ ↦ ε) ⁻¹'
+        {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t} =
+      {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t - (Fintype.card ι : ℝ) * ε} := by
+  ext z
+  simp only [Set.mem_preimage, Set.mem_setOf_eq, Pi.add_apply]
+  have hsum_shift :
+      ∑ i, (z i + ε) = ∑ i, z i + (Fintype.card ι : ℝ) * ε := by
+    -- adding the same shift in every coordinate raises the simplex sum by
+    -- `card(ι) * ε`.
+    rw [Finset.sum_add_distrib]
+    simp [Finset.card_univ, mul_comm]
+  constructor
+  · rintro ⟨hz_lower, hz_sum⟩
+    constructor
+    · intro i
+      linarith [hz_lower i]
+    · rw [hsum_shift] at hz_sum
+      linarith
+  · rintro ⟨hz_nonneg, hz_sum⟩
+    constructor
+    · intro i
+      linarith [hz_nonneg i]
+    · rw [hsum_shift]
+      linarith
+
+/-- Shifted positive simplices are measurable on every finite
+function space. -/
+theorem measurableSet_shiftedPositiveSimplex
+    (ι : Type*) [Fintype ι] (ε t : ℝ) :
+    MeasurableSet {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t} := by
+  have hlower : MeasurableSet {z : ι → ℝ | ∀ i, ε ≤ z i} := by
+    -- the coordinate lower bounds form a finite intersection of measurable
+    -- half-spaces.
+    rw [show {z : ι → ℝ | ∀ i, ε ≤ z i} = ⋂ i, {z : ι → ℝ | ε ≤ z i} by
+      ext z
+      simp]
+    exact MeasurableSet.iInter fun i ↦ measurable_pi_apply i measurableSet_Ici
+  have hsum : MeasurableSet {z : ι → ℝ | ∑ i, z i ≤ t} := by
+    -- the total coordinate sum is measurable on every finite function space.
+    exact (prefixSum_measurable_fintype ι) measurableSet_Iic
+  simpa [Set.setOf_and] using hlower.inter hsum
+
+/-- A shifted positive simplex has the translated positive-simplex
+volume predicted by the simplex threshold. -/
+theorem volumeReal_shiftedPositiveSimplex
+    (ι : Type*) [Fintype ι] (ε t : ℝ) (hε : 0 ≤ ε) (ht : (Fintype.card ι : ℝ) * ε ≤ t) :
+    volume.real {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t} =
+      (t - (Fintype.card ι : ℝ) * ε) ^ Fintype.card ι /
+        (Nat.factorial (Fintype.card ι) : ℝ) := by
+  have hε_nonneg : 0 ≤ ε := hε
+  have hthreshold : 0 ≤ t - (Fintype.card ι : ℝ) * ε := by
+    linarith [hε_nonneg, ht]
+  calc
+    volume.real {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t}
+        = volume.real
+            ((fun z : ι → ℝ ↦ z + fun _ ↦ ε) ⁻¹'
+              {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t}) := by
+              -- translation by the constant vector `ε` preserves Lebesgue volume.
+              rw [measureReal_def]
+              rw [← measure_preimage_add_right
+                (volume : Measure (ι → ℝ))
+                (fun _ ↦ ε)
+                {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t}]
+              rw [measureReal_def]
+    _ = volume.real {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t - (Fintype.card ι : ℝ) * ε} := by
+          rw [shiftedPositiveSimplex_preimage]
+    _ = (t - (Fintype.card ι : ℝ) * ε) ^ Fintype.card ι /
+          (Nat.factorial (Fintype.card ι) : ℝ) := by
+          exact volumeReal_positiveSimplex_fintype ι _ hthreshold
+
+/-- Negating every coordinate preserves the volume of a shifted
+positive simplex. -/
+theorem volumeReal_negShiftedPositiveSimplex
+    (ι : Type*) [Fintype ι] (ε t : ℝ) :
+    volume.real {z : ι → ℝ | (∀ i, ε ≤ -z i) ∧ ∑ i, -z i ≤ t} =
+      volume.real {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t} := by
+  let A : Set (ι → ℝ) := {z : ι → ℝ | (∀ i, ε ≤ -z i) ∧ ∑ i, -z i ≤ t}
+  let B : Set (ι → ℝ) := {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t}
+  have hmeasB : MeasurableSet B := measurableSet_shiftedPositiveSimplex ι ε t
+  have hpreimage : (fun z : ι → ℝ ↦ -z) ⁻¹' B = A := by
+    -- negating the coordinates swaps the two shifted simplex descriptions exactly.
+    ext z
+    simp [A, B]
+  have hmap : (volume.map (fun z : ι → ℝ ↦ -z)) = (volume : Measure (ι → ℝ)) := by
+    -- coordinatewise negation is a measure-preserving linear isometry.
+    have hneg : MeasurePreserving (fun x : ℝ ↦ -x) := by
+      refine ⟨measurable_neg, ?_⟩
+      simpa using Real.map_volume_mul_left (a := -1) (by norm_num)
+    exact (volume_preserving_pi (fun _ : ι ↦ hneg)).map_eq
+  calc
+    volume.real A = (volume.map (fun z : ι → ℝ ↦ -z)).real B := by
+      rw [MeasureTheory.map_measureReal_apply measurable_neg hmeasB, hpreimage]
+    _ = volume.real B := by
+      simp [hmap]
+
 end MeasureTheory

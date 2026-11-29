@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FrameAngleJet
+public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.Smoothness
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
@@ -781,6 +782,29 @@ theorem frameAngleExpansionOfGraphJets (p h : ℝ → ℝ)
   have h_stability := frameAngleIncrementStabilityUnderGraphJets p h h_pJet h_hJet
   have h_expansion := h_stability.add slowGraphFrameAngleRemainder
   simpa only [sub_eq_add_neg, add_assoc, neg_add_cancel_left] using h_expansion
+
+/-- On a graph invariant near zero under the two-leg state map, the prescribed cubic
+and quartic shape jets give the local real frame-angle increment
+`-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6 + O(ε ^ 7)`.
+Fifth-order errors in the graph coordinates preserve the expansion on
+`slowGraphJetPath` to seventh order. -/
+theorem frameAngleExpansionOfInvariantGraph (p h : ℝ → ℝ)
+    (h_invariant :
+      (fun ε ↦ stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
+        (fun ε ↦
+          let ε' := (stateMap (ε, p ε, h ε)).1
+          (ε', p ε', h ε')))
+    (h_pJet :
+      (fun ε ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
+        (fun ε ↦ ε ^ 5))
+    (h_hJet :
+      (fun ε ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
+        (fun ε ↦ ε ^ 5)) :
+    (fun ε : ℝ ↦
+      (observableMap (ε, p ε, h ε)).frameAngleIncrement -
+        (-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6)) =O[𝓝 0]
+      (fun ε : ℝ ↦ ε ^ 7) := by
+  exact frameAngleExpansionOfGraphJets p h h_pJet h_hJet
 
 end
 

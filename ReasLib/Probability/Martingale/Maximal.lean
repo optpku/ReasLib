@@ -6,9 +6,14 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Order.Group.Lattice
+import Mathlib.Probability.Notation
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Martingale.Basic
+import ReasLib.Probability.Martingale.DoobDecomposition
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal MeasureTheory ProbabilityTheory
@@ -108,6 +113,12 @@ public theorem absRunningMax_apply (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) 
     absRunningMax X n ω = (range (n + 1)).sup' nonempty_range_add_one (fun k ↦ |X k ω|) :=
   rfl
 
+/-- Negating a real process preserves its absolute running maximum at every time and sample. -/
+public theorem absRunningMax_neg (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    absRunningMax (-X) n ω = absRunningMax X n ω := by
+  -- Each term of the finite supremum is unchanged because `|-(X k ω)| = |X k ω|`.
+  simp only [absRunningMax_apply, Pi.neg_apply, abs_neg]
+
 /-- At each time `k ≤ n`, the absolute value is bounded by the absolute running maximum. -/
 public theorem abs_le_absRunningMax (X : ℕ → Ω → ℝ) (ω : Ω) {k n : ℕ} (hk : k ≤ n) :
     |X k ω| ≤ absRunningMax X n ω := by
@@ -133,6 +144,183 @@ public theorem measurable_absRunningMax {X : ℕ → Ω → ℝ} {n : ℕ}
 
 variable {ℱ : Filtration ℕ m0} {μ : Measure Ω} [IsFiniteMeasure μ]
 variable {X : ℕ → Ω → ℝ}
+
+/-- Almost surely, the absolute running maximum of a real submartingale is at most the
+absolute running maximum of its martingale part plus its terminal predictable part. -/
+private lemma absRunningMax_le_martingalePart_add_predictablePart
+    (hX : Submartingale X ℱ μ) (n : ℕ) :
+    ∀ᵐ ω ∂μ, absRunningMax X n ω ≤
+      absRunningMax (martingalePart X ℱ μ) n ω + predictablePart X ℱ μ n ω := by
+  -- Apply the Doob decomposition pointwise and use monotonicity of the predictable part.
+  filter_upwards [hX.monotone_predictablePart] with ω hω
+  rw [absRunningMax_apply X]
+  refine Finset.sup'_le nonempty_range_add_one (fun k ↦ |X k ω|) fun k hk ↦ ?_
+  have hk_le : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  have hA_nonneg : 0 ≤ predictablePart X ℱ μ k ω := by
+    simpa [predictablePart_zero] using hω (Nat.zero_le k)
+  have hdecomp : X k ω = martingalePart X ℱ μ k ω + predictablePart X ℱ μ k ω := by
+    simpa only [Pi.add_apply] using
+      (congrFun (congrFun (martingalePart_add_predictablePart ℱ μ X) k) ω).symm
+  calc
+    |X k ω| = |martingalePart X ℱ μ k ω + predictablePart X ℱ μ k ω| := by rw [hdecomp]
+    _ ≤ |martingalePart X ℱ μ k ω| + predictablePart X ℱ μ k ω := by
+      simpa only [abs_of_nonneg hA_nonneg] using
+        (abs_add_le (martingalePart X ℱ μ k ω) (predictablePart X ℱ μ k ω))
+    _ ≤ absRunningMax (martingalePart X ℱ μ) n ω + predictablePart X ℱ μ n ω :=
+      add_le_add (abs_le_absRunningMax (martingalePart X ℱ μ) ω hk_le) (hω hk_le)
+
+/-- For a real submartingale under a finite measure and a positive threshold `c`, the product
+of `c` and the real measure of the absolute running-maximum event through time `n` is bounded by
+four times the initial absolute integral plus six times the terminal absolute integral. -/
+public theorem Submartingale.absRunningMax_tail_bound_real
+    (hX : Submartingale X ℱ μ) (n : ℕ) (c : NNReal) (hc : 0 < c) :
+    (c : ℝ) * μ.real {ω | (c : ℝ) ≤ absRunningMax X n ω} ≤
+      4 * μ[fun ω ↦ |X 0 ω|] + 6 * μ[fun ω ↦ |X n ω|] := by
+  let M : ℕ → Ω → ℝ := martingalePart X ℱ μ
+  let A : ℕ → Ω → ℝ := predictablePart X ℱ μ
+  let E : Set Ω := {ω | (c : ℝ) ≤ absRunningMax X n ω}
+  let EM : Set Ω := {ω | (c : ℝ) / 2 ≤ absRunningMax M n ω}
+  let EA : Set Ω := {ω | (c : ℝ) / 2 ≤ A n ω}
+  have hc_real : 0 < (c : ℝ) := by exact_mod_cast hc
+  have hhalf_pos : 0 < (c : ℝ) / 2 := by positivity
+  have hM : Martingale M ℱ μ := martingale_martingalePart hX.stronglyAdapted hX.integrable
+  have hM_abs : Submartingale (fun i ω ↦ |M i ω|) ℱ μ := hM.submartingale_abs
+  have hA_nonneg : 0 ≤ᵐ[μ] fun ω ↦ A n ω := by
+    filter_upwards [hX.predictablePart_nonneg] with ω hω
+    exact hω n
+  have hA_eq : (fun ω ↦ A n ω) = X n - M n := by
+    -- Proof comment: rewrite the terminal predictable part through the Doob decomposition.
+    funext ω
+    have hω := congrFun (congrFun (martingalePart_add_predictablePart ℱ μ X) n) ω
+    exact eq_sub_iff_add_eq.mpr (by simpa [M, A, Pi.add_apply, add_comm] using hω)
+  have hA_int : Integrable (fun ω ↦ A n ω) μ := by
+    -- Proof comment: integrability of the predictable part follows from the integrability of `X_n`
+    -- and the martingale part.
+    rw [hA_eq]
+    simpa [Pi.sub_apply] using (hX.integrable n).sub (hM.integrable n)
+  have hM_abs_int : Integrable (fun ω ↦ |M n ω|) μ := by
+    simpa [Real.norm_eq_abs] using (hM.integrable n).norm
+  have hX_abs_int : Integrable (fun ω ↦ |X n ω|) μ := by
+    simpa [Real.norm_eq_abs] using (hX.integrable n).norm
+  have hmartingale_event :
+      ((c : ℝ) / 2) * μ.real EM ≤ μ[fun ω ↦ |M n ω|] := by
+    -- Proof comment: apply the maximal event bound to the nonnegative submartingale `|M|`.
+    have hbase :
+        ((c : ℝ) / 2) * μ.real EM ≤ ∫ ω in EM, |M n ω| ∂μ := by
+      simpa only [EM, absRunningMax_apply] using
+        (submartingale_maximal_event_expectation_bounds
+          (X := fun i ω ↦ |M i ω|) hM_abs n hhalf_pos).1
+    exact hbase.trans <|
+      integral_mono_measure μ.restrict_le_self (ae_of_all _ fun ω ↦ abs_nonneg (M n ω))
+        hM_abs_int
+  have hpredictable_event :
+      ((c : ℝ) / 2) * μ.real EA ≤ μ[fun ω ↦ A n ω] := by
+    -- Proof comment: Markov's inequality controls the predictable terminal contribution.
+    simpa [EA, A] using
+      (MeasureTheory.mul_meas_ge_le_integral_of_nonneg (μ := μ) hA_nonneg hA_int ((c : ℝ) / 2))
+  have hsplit_ae : E ≤ᵐ[μ] Set.union EM EA := by
+    -- Proof comment: if neither half-threshold event occurs, the pathwise decomposition bound
+    -- contradicts membership in the full-threshold event.
+    filter_upwards [absRunningMax_le_martingalePart_add_predictablePart hX n] with ω hω
+    change absRunningMax X n ω ≤ absRunningMax M n ω + A n ω at hω
+    intro hE
+    by_cases hEM : (c : ℝ) / 2 ≤ absRunningMax M n ω
+    · show ω ∈ Set.union EM EA
+      exact Or.inl hEM
+    · have hEM' : absRunningMax M n ω < (c : ℝ) / 2 := lt_of_not_ge hEM
+      show ω ∈ Set.union EM EA
+      right
+      have hE' : (c : ℝ) ≤ absRunningMax X n ω := hE
+      have hEA : (c : ℝ) / 2 ≤ A n ω := by
+        linarith
+      exact hEA
+  have hmeasure_split : μ.real E ≤ μ.real EM + μ.real EA := by
+    calc
+      μ.real E ≤ μ.real (Set.union EM EA) := by
+        exact ENNReal.toReal_mono (measure_ne_top μ (Set.union EM EA)) (measure_mono_ae hsplit_ae)
+      _ ≤ μ.real EM + μ.real EA := MeasureTheory.measureReal_union_le EM EA
+  have hscaled_split :
+      (c : ℝ) * μ.real E ≤ (c : ℝ) * μ.real EM + (c : ℝ) * μ.real EA := by
+    nlinarith
+  have hmartingale_scaled : (c : ℝ) * μ.real EM ≤ 2 * μ[fun ω ↦ |M n ω|] := by
+    linarith
+  have hpredictable_scaled : (c : ℝ) * μ.real EA ≤ 2 * μ[fun ω ↦ A n ω] := by
+    linarith
+  have hM_pointwise : ∀ᵐ ω ∂μ, |M n ω| ≤ |X n ω| + A n ω := by
+    -- Proof comment: rearrange the Doob decomposition and use the nonnegativity of `A_n`.
+    filter_upwards [hA_nonneg] with ω hAω
+    have hω : M n ω + A n ω = X n ω := by
+      simpa [M, A, Pi.add_apply] using congrFun (congrFun (martingalePart_add_predictablePart ℱ μ X) n) ω
+    have hsplit : M n ω = X n ω - A n ω := by linarith
+    calc
+      |M n ω| = |X n ω - A n ω| := by rw [hsplit]
+      _ ≤ |X n ω| + |A n ω| := by
+        simpa using (_root_.abs_sub_le (X n ω) 0 (A n ω))
+      _ = |X n ω| + A n ω := by rw [abs_of_nonneg hAω]
+  have hM_expectation :
+      μ[fun ω ↦ |M n ω|] ≤ μ[fun ω ↦ |X n ω|] + μ[fun ω ↦ A n ω] := by
+    -- Proof comment: integrate the pointwise comparison between `|M_n|` and `|X_n| + A_n`.
+    calc
+      μ[fun ω ↦ |M n ω|] ≤ μ[fun ω ↦ |X n ω| + A n ω] := by
+        exact integral_mono_ae hM_abs_int (hX_abs_int.add hA_int) hM_pointwise
+      _ = μ[fun ω ↦ |X n ω|] + μ[fun ω ↦ A n ω] := by
+        simpa using integral_add hX_abs_int hA_int
+  have hA_expectation :
+      μ[fun ω ↦ A n ω] ≤ μ[fun ω ↦ |X 0 ω|] + μ[fun ω ↦ |X n ω|] := by
+    exact hX.integral_predictablePart_le n
+  calc
+    (c : ℝ) * μ.real E ≤ 2 * μ[fun ω ↦ |M n ω|] + 2 * μ[fun ω ↦ A n ω] := by
+      linarith
+    _ ≤ 2 * (μ[fun ω ↦ |X n ω|] + μ[fun ω ↦ A n ω]) + 2 * μ[fun ω ↦ A n ω] := by
+      gcongr
+    _ = 2 * μ[fun ω ↦ |X n ω|] + 4 * μ[fun ω ↦ A n ω] := by ring
+    _ ≤ 2 * μ[fun ω ↦ |X n ω|] +
+          4 * (μ[fun ω ↦ |X 0 ω|] + μ[fun ω ↦ |X n ω|]) := by
+      gcongr
+    _ = 4 * μ[fun ω ↦ |X 0 ω|] + 6 * μ[fun ω ↦ |X n ω|] := by ring
+
+-- Proof sketch: if `X` is a submartingale, combine Doob's decomposition with the maximal-event
+-- estimate applied to the absolute martingale part and predictable monotonicity for the
+-- finite-variation part.
+-- If `X` is a supermartingale, apply the same argument to `-X`, noting that the running maxima of
+-- `|-X|` and `|X|` agree pointwise and that `|(-X) n| = |X n|`.
+/-- For a real submartingale or supermartingale under a finite measure and a positive threshold
+`c`, the product of `c` and the measure of the absolute running-maximum event through time `n`
+is bounded by `ENNReal.ofReal` applied to the real weighted sum of the endpoint absolute
+integrals, with coefficients twelve at time zero and nine at time `n`. -/
+public theorem submartingale_or_supermartingale_absRunningMax_tail_bound
+    (hX : Submartingale X ℱ μ ∨ Supermartingale X ℱ μ) (n : ℕ) (c : NNReal) (hc : 0 < c) :
+    c * μ {ω | (c : ℝ) ≤ absRunningMax X n ω} ≤
+      ENNReal.ofReal (12 * μ[fun ω ↦ |X 0 ω|] + 9 * μ[fun ω ↦ |X n ω|]) := by
+  let E : Set Ω := {ω | (c : ℝ) ≤ absRunningMax X n ω}
+  have hX0_nonneg : 0 ≤ μ[fun ω ↦ |X 0 ω|] := by
+    -- Proof comment: integrals of nonnegative functions are nonnegative.
+    exact integral_nonneg fun ω ↦ abs_nonneg (X 0 ω)
+  have hXn_nonneg : 0 ≤ μ[fun ω ↦ |X n ω|] := by
+    -- Proof comment: the same positivity applies to the terminal absolute value.
+    exact integral_nonneg fun ω ↦ abs_nonneg (X n ω)
+  rcases hX with hsub | hsuper
+  · -- Proof comment: use the stronger real-valued submartingale estimate and relax the constants.
+    have hreal :
+        (c : ℝ) * μ.real E ≤ 12 * μ[fun ω ↦ |X 0 ω|] + 9 * μ[fun ω ↦ |X n ω|] := by
+      refine (hsub.absRunningMax_tail_bound_real n c hc).trans ?_
+      linarith
+    have h := ENNReal.ofReal_le_ofReal hreal
+    rw [ENNReal.ofReal_mul c.coe_nonneg, ENNReal.ofReal_coe_nnreal,
+      ofReal_measureReal (measure_ne_top μ E)] at h
+    exact h
+  · -- Apply the submartingale estimate to `-X` and simplify the absolute quantities.
+    have hneg :
+        (c : ℝ) * μ.real E ≤ 4 * μ[fun ω ↦ |X 0 ω|] + 6 * μ[fun ω ↦ |X n ω|] := by
+      simpa only [E, absRunningMax_neg, Pi.neg_apply, abs_neg] using
+        hsuper.neg.absRunningMax_tail_bound_real n c hc
+    have hreal :
+        (c : ℝ) * μ.real E ≤ 12 * μ[fun ω ↦ |X 0 ω|] + 9 * μ[fun ω ↦ |X n ω|] := by
+      exact hneg.trans <| by linarith
+    have h := ENNReal.ofReal_le_ofReal hreal
+    rw [ENNReal.ofReal_mul c.coe_nonneg, ENNReal.ofReal_coe_nnreal,
+      ofReal_measureReal (measure_ne_top μ E)] at h
+    exact h
 
 /-- if `X` is pointwise nonnegative, then the absolute running maximum
 up to time `n` is the usual running maximum. -/
@@ -556,8 +744,8 @@ private lemma lintegral_absRunningMax_cutoff_rpow_le_weighted
             ENNReal.ofReal (Real.rpow (min (absRunningMax X n ω) (N : ℝ)) (p - 1)) ∂μ := by
               simp [cutoff, weight]
 
-/-- rewriting the ENNReal cutoff power back to the original real-valued
-cutoff moment removes the repeated `ofReal`/`rpow` transport from the Hölder step. -/
+/-- Applying `ENNReal.ofReal` commutes with taking a nonnegative real power of the
+absolute running maximum truncated at a natural cutoff. -/
 private lemma ofReal_absRunningMax_cutoff_rpow (n N : ℕ) {r : ℝ} (hr : 0 ≤ r) (ω : Ω) :
     (ENNReal.ofReal (min (absRunningMax X n ω) (N : ℝ))) ^ r =
       ENNReal.ofReal (Real.rpow (min (absRunningMax X n ω) (N : ℝ)) r) := by
@@ -571,8 +759,8 @@ private lemma ofReal_absRunningMax_cutoff_rpow (n N : ℕ) {r : ℝ} (hr : 0 ≤
     exact le_min hmax_nonneg (Nat.cast_nonneg N)
   simpa using ENNReal.ofReal_rpow_of_nonneg hcut_nonneg hr
 
-/-- every natural cutoff moment is finite because the cutoff is bounded by
-the deterministic constant `N`. -/
+/-- Under a finite measure, the moment of the absolute running maximum truncated at a
+natural cutoff is finite for every nonnegative real exponent. -/
 private lemma lintegral_absRunningMax_cutoff_rpow_ne_top {p : ℝ} (hp : 0 ≤ p) (n N : ℕ) :
     (∫⁻ ω, ENNReal.ofReal (Real.rpow (min (absRunningMax X n ω) (N : ℝ)) p) ∂μ) ≠ ∞ := by
   -- Proof comment: compare the cutoff integrand with the constant bound `N^p` and use finiteness

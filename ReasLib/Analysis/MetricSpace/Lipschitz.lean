@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.ThickenedIndicator
+public import Mathlib.Topology.UnitInterval
 
 universe u v
 
@@ -129,3 +131,35 @@ public theorem LipschitzWith.convex_sum
           exact mul_le_mul_of_nonneg_left hi (hβ i)
     _ = (∑ i, β i) * dist x y := by rw [Finset.sum_mul]
     _ = (↑(1 : NNReal) : ℝ) * dist x y := by rw [hβ_sum, NNReal.coe_one]
+
+/-- For every positive radius `ε`, the thickened indicator gives a real-valued
+`ε⁻¹`-Lipschitz cutoff with values in `[0, 1]`. It equals one on `A` and vanishes
+wherever the distance to `A` is at least `ε`. -/
+public theorem Metric.exists_lipschitzWith_cutoff {E : Type u} [PseudoMetricSpace E]
+    (A : Set E) {ε : ℝ} (hε : 0 < ε) :
+    ∃ ρ : E → ℝ,
+      LipschitzWith ε.toNNReal⁻¹ ρ ∧
+      Set.MapsTo ρ Set.univ unitInterval ∧
+      (∀ ⦃x : E⦄, x ∈ A → ρ x = 1) ∧
+      ∀ ⦃x : E⦄, ε ≤ Metric.infDist x A → ρ x = 0 := by
+  let ρ : BoundedContinuousFunction E NNReal := thickenedIndicator hε A
+  refine ⟨fun x ↦ (ρ x : ℝ), ?_, ?_, ?_, ?_⟩
+  · change LipschitzWith ε.toNNReal⁻¹ (NNReal.toReal ∘ ⇑(thickenedIndicator hε A))
+    simpa only [one_mul] using
+      (NNReal.isometry_coe.lipschitz.comp (lipschitzWith_thickenedIndicator hε A))
+  · intro x _
+    constructor
+    · exact_mod_cast (show (0 : NNReal) ≤ ρ x from bot_le)
+    · exact_mod_cast (show ρ x ≤ (1 : NNReal) by simpa [ρ] using thickenedIndicator_le_one hε A x)
+  · intro x hx
+    have hρ : ρ x = (1 : NNReal) := by
+      simpa [ρ] using thickenedIndicator_one hε A hx
+    simpa using congrArg (fun r : NNReal ↦ (r : ℝ)) hρ
+  · intro x hx
+    have hx' : x ∉ Metric.thickening ε A := by
+      rw [Metric.mem_thickening_iff]
+      rintro ⟨z, hzA, hzx⟩
+      exact not_lt_of_ge hx ((Metric.infDist_le_dist_of_mem hzA).trans_lt hzx)
+    have hρ : ρ x = (0 : NNReal) := by
+      simpa [ρ] using thickenedIndicator_zero hε A hx'
+    simpa using congrArg (fun r : NNReal ↦ (r : ℝ)) hρ

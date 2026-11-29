@@ -449,4 +449,39 @@ theorem exists_nonconvergent_sin_nat_mul (a b : ℝ) (h : a < b) :
   obtain ⟨x, hx, hirr⟩ := exists_irrational_div_two_pi_in_Icc (a := a) (b := b) h
   exact ⟨x, hx, not_tendsto_sin_nat_mul_of_irrational hirr⟩
 
+/-- Shifting by half of π before division by π adds one half to the quotient. -/
+private lemma add_pi_div_two_div_pi (x : ℝ) :
+    (x + π / 2) / π = x / π + 1 / 2 := by
+  rw [add_div]
+  congr 1
+  apply (div_eq_iff pi_ne_zero).2
+  ring
+
+/-- The shifted quotient is an integer exactly when the original quotient is a half-integer. -/
+private lemma exists_int_shifted_div_pi_eq_iff (x : ℝ) :
+    (∃ n : ℤ, (x + π / 2) / π = (n : ℝ)) ↔
+      (∃ n : ℤ, x / π = (n : ℝ) + 1 / 2) := by
+  simp only [add_pi_div_two_div_pi]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n - 1, ?_⟩
+    rw [Int.cast_sub, Int.cast_one]
+    linarith
+  · rintro ⟨n, hn⟩
+    refine ⟨n + 1, ?_⟩
+    rw [Int.cast_add, Int.cast_one]
+    linarith
+
+/-- Cosine vanishes exactly when sine vanishes at the phase shifted by π/2. -/
+private lemma cos_zero_iff_sin_add_pi_div_two_zero (x : ℝ) :
+    cos x = 0 ↔ sin (x + π / 2) = 0 := by
+  rw [sin_add_pi_div_two]
+
+/-- The cosine of a real phase vanishes exactly when its quotient by π is an integer plus one half. -/
+theorem cos_eq_zero_iff_div_pi_eq_int_add_half (x : ℝ) :
+    cos x = 0 ↔ ∃ n : ℤ, x / π = (n : ℝ) + 1 / 2 := by
+  rw [cos_zero_iff_sin_add_pi_div_two_zero, sin_eq_zero_iff,
+    ← exists_int_shifted_div_pi_eq_iff]
+  simp only [div_eq_iff pi_ne_zero, eq_comm]
+
 end Real

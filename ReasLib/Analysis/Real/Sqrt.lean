@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Real.Sqrt
+public import ReasLib.Data.Real.Positive
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.MetricSpace.Lipschitz
@@ -552,3 +553,12 @@ theorem not_lipschitzWith_sqrt_Icc :
   linarith
 
 end Real
+
+/-- For positive reals `α` and `β`, the product `√(α / β) * √(αβ)` equals `α`. -/
+theorem PosReal.sqrt_div_mul_sqrt_mul (α β : PosReal) :
+    Real.sqrt ((α : ℝ) / (β : ℝ)) * Real.sqrt ((α : ℝ) * (β : ℝ)) = (α : ℝ) := by
+  have hα : 0 ≤ (α : ℝ) := (PosReal.coe_pos α).le
+  have hβ := PosReal.coe_pos β
+  rw [← Real.sqrt_div_mul_eq_sqrt_mul (b := (β : ℝ)) hα, ← mul_assoc,
+    Real.mul_self_sqrt (div_nonneg hα hβ.le)]
+  exact div_mul_cancel₀ _ hβ.ne'

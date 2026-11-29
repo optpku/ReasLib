@@ -74,4 +74,68 @@ theorem lintegral_tsum_ofReal_eq_tsum_ofReal_integral {X : ℕ → Ω → ℝ}
   rw [lintegral_tsum fun n ↦ (hX_int n).1.aemeasurable.ennreal_ofReal]
   simp_rw [← ofReal_integral_eq_lintegral_ofReal (hX_int _) (hX_nonneg _)]
 
+/-- An extended natural is the sum of the indicators
+of all strict natural lower bounds. -/
+private lemma enatToENNReal_eq_tsum_lt (a : ℕ∞) :
+    (a : ℝ≥0∞) = ∑' t : ℕ, if (t : ℕ∞) < a then 1 else 0 := by
+  cases a using ENat.recTopCoe with
+  | top =>
+      simp only [ENat.toENNReal_top, ENat.coe_lt_top, if_true]
+      exact (ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero).symm
+  | coe a =>
+      simp only [ENat.toENNReal_coe, ENat.coe_lt_coe]
+      calc
+        (a : ℝ≥0∞) = ∑ t ∈ Finset.range a, (1 : ℝ≥0∞) := by
+          rw [Finset.sum_const, nsmul_one, Finset.card_range]
+        _ = ∑' t : ℕ, if t < a then 1 else 0 := by
+          rw [tsum_eq_sum (s := Finset.range a)]
+          · apply Finset.sum_congr rfl
+            intro t ht
+            rw [if_pos (Finset.mem_range.mp ht)]
+          · intro t ht
+            rw [if_neg]
+            simpa only [Finset.mem_range] using ht
+
+/-- For any measure and any extended-natural-valued function, the lower integral of the
+function is bounded by the sum of the outer measures of its strict natural tails. -/
+theorem lintegral_enat_le_tsum_measure_lt (count : Ω → ℕ∞) :
+    ∫⁻ ω, (count ω : ℝ≥0∞) ∂μ ≤
+      ∑' t : ℕ, μ {ω | (t : ℕ∞) < count ω} := by
+  have hpoint (ω : Ω) : (count ω : ℝ≥0∞) ≤
+      ∑' t : ℕ,
+        (toMeasurable μ {ω | (t : ℕ∞) < count ω}).indicator
+          (fun _ ↦ 1) ω := by
+    rw [enatToENNReal_eq_tsum_lt]
+    apply ENNReal.tsum_le_tsum
+    intro t
+    by_cases ht : (t : ℕ∞) < count ω
+    · have hmem : ω ∈
+          toMeasurable μ {ω | (t : ℕ∞) < count ω} :=
+        subset_toMeasurable μ _ ht
+      simp only [ht, if_true, Set.indicator_of_mem hmem]
+      exact le_rfl
+    · simp only [ht, if_false, zero_le]
+  calc
+    (∫⁻ ω, (count ω : ℝ≥0∞) ∂μ) ≤
+        ∫⁻ ω, ∑' t : ℕ,
+          (toMeasurable μ {ω | (t : ℕ∞) < count ω}).indicator
+            (fun _ ↦ 1) ω ∂μ := lintegral_mono hpoint
+    _ = ∑' t : ℕ, ∫⁻ ω,
+        (toMeasurable μ {ω | (t : ℕ∞) < count ω}).indicator
+          (fun _ ↦ 1) ω ∂μ := by
+      rw [lintegral_tsum]
+      intro t
+      exact (measurable_const.indicator
+        (measurableSet_toMeasurable μ _)).aemeasurable
+    _ = ∑' t : ℕ, μ {ω | (t : ℕ∞) < count ω} := by
+      apply tsum_congr
+      intro t
+      calc
+        (∫⁻ ω,
+            (toMeasurable μ {ω | (t : ℕ∞) < count ω}).indicator
+              (fun _ ↦ 1) ω ∂μ) =
+            μ (toMeasurable μ {ω | (t : ℕ∞) < count ω}) :=
+          lintegral_indicator_one (measurableSet_toMeasurable μ _)
+        _ = μ {ω | (t : ℕ∞) < count ω} := measure_toMeasurable _
+
 end MeasureTheory

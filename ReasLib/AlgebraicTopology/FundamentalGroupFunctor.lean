@@ -11,26 +11,28 @@ import ReasLib.AlgebraicTopology.FundamentalGroup
 
 open CategoryTheory Limits ContinuousMap
 
+universe u
+
 noncomputable section
 
-/-- The chosen basepoint of a based space in `Under (⊤_ TopCat)` is the value of its
+/-- The chosen basepoint of a based space in `Under (⊤_ TopCat.{u})` is the value of its
 structure map at the unique point of the terminal space. -/
-noncomputable def underTopBasepoint (X : Under (⊤_ TopCat)) : X.right :=
-  X.hom (TopCat.terminalIsoPUnit.inv PUnit.unit)
+noncomputable def underTopBasepoint (X : Under (⊤_ TopCat.{u})) : X.right :=
+  X.hom (TopCat.terminalIsoPUnit.{u}.inv PUnit.unit)
 
 /-- A morphism of based spaces sends the chosen basepoint to the chosen basepoint. -/
 -- Evaluate the commuting triangle at the unique point of the terminal space.
-theorem fundamentalGroupFunctorMap_basepoint {X Y : Under (⊤_ TopCat)} (f : X ⟶ Y) :
+theorem fundamentalGroupFunctorMap_basepoint {X Y : Under (⊤_ TopCat.{u})} (f : X ⟶ Y) :
     f.right.hom (underTopBasepoint X) = underTopBasepoint Y := by
   change
-    (X.hom ≫ f.right) (TopCat.terminalIsoPUnit.inv PUnit.unit) =
-      Y.hom (TopCat.terminalIsoPUnit.inv PUnit.unit)
+    (X.hom ≫ f.right) (TopCat.terminalIsoPUnit.{u}.inv PUnit.unit) =
+      Y.hom (TopCat.terminalIsoPUnit.{u}.inv PUnit.unit)
   rw [CategoryTheory.Under.w f]
 
 /-- The identity morphism of a based space induces the identity homomorphism on its
 fundamental group. -/
 -- The induced map fixes each loop class in the vertex group, with trivial endpoint transport.
-theorem fundamentalGroupFunctor_map_id (X : Under (⊤_ TopCat)) :
+theorem fundamentalGroupFunctor_map_id (X : Under (⊤_ TopCat.{u})) :
     GrpCat.ofHom
         (FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
           (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))) =
@@ -60,7 +62,7 @@ theorem fundamentalGroupFunctor_map_id (X : Under (⊤_ TopCat)) :
 /-- The homomorphism induced by a composite of based-space morphisms is the composite
 of their induced homomorphisms on fundamental groups. -/
 -- Composition of quotient maps agrees with the successive endpoint transports in `mapOfEq`.
-theorem fundamentalGroupFunctor_map_comp {X Y Z : Under (⊤_ TopCat)} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem fundamentalGroupFunctor_map_comp {X Y Z : Under (⊤_ TopCat.{u})} (f : X ⟶ Y) (g : Y ⟶ Z) :
     GrpCat.ofHom
         (FundamentalGroup.mapOfEq (f ≫ g).right.hom
           (fundamentalGroupFunctorMap_basepoint (f ≫ g))) =
@@ -92,9 +94,9 @@ theorem fundamentalGroupFunctor_map_comp {X Y Z : Under (⊤_ TopCat)} (f : X �
   -- Convert the equality of underlying homomorphisms into equality in `GrpCat`.
   simpa using congrArg GrpCat.ofHom hhom
 
-/-- The fundamental group defines a functor from based spaces in `Under (⊤_ TopCat)`
+/-- The fundamental group defines a functor from based spaces in `Under (⊤_ TopCat.{u})`
 to groups. -/
-noncomputable def fundamentalGroupFunctor : Under (⊤_ TopCat) ⥤ GrpCat where
+noncomputable def fundamentalGroupFunctor : Under (⊤_ TopCat.{u}) ⥤ GrpCat.{u} where
   obj X := GrpCat.of (FundamentalGroup X.right (underTopBasepoint X))
   map f :=
     GrpCat.ofHom (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f))
@@ -103,7 +105,7 @@ noncomputable def fundamentalGroupFunctor : Under (⊤_ TopCat) ⥤ GrpCat where
 
 /-- The fundamental group functor maps a based-space morphism to its induced homomorphism
 on fundamental groups, with endpoints transported along basepoint preservation. -/
-theorem fundamentalGroupFunctor_map_eq {X Y : Under (⊤_ TopCat)} (f : X ⟶ Y) :
+theorem fundamentalGroupFunctor_map_eq {X Y : Under (⊤_ TopCat.{u})} (f : X ⟶ Y) :
     fundamentalGroupFunctor.map f =
       GrpCat.ofHom
         (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)) :=
@@ -111,13 +113,13 @@ theorem fundamentalGroupFunctor_map_eq {X Y : Under (⊤_ TopCat)} (f : X ⟶ Y)
 
 /-- Based homotopy relation on morphisms of based spaces, i.e. homotopy relative to the chosen
 basepoint. -/
-def basedHomotopyRel : HomRel (Under (⊤_ TopCat)) := fun X _ f g ↦
+def basedHomotopyRel : HomRel (Under (⊤_ TopCat.{u})) := fun X _ f g ↦
   Nonempty (HomotopyRel f.right.hom g.right.hom ({underTopBasepoint X} : Set X.right))
 
 /-- Based-homotopic morphisms induce equal fundamental-group homomorphisms after transporting
 their endpoints along the chosen basepoint equalities. -/
 theorem fundamentalGroupFunctor_mapOfEq_eq_of_based_homotopy
-    {X Y : Under (⊤_ TopCat)} {f g : X ⟶ Y} (H : basedHomotopyRel f g) :
+    {X Y : Under (⊤_ TopCat.{u})} {f g : X ⟶ Y} (H : basedHomotopyRel f g) :
     FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f) =
       FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g) := by
   -- Unpack the based homotopy and specialize the singleton-relative statement at the chosen
@@ -130,7 +132,7 @@ theorem fundamentalGroupFunctor_mapOfEq_eq_of_based_homotopy
 -- The homotopy fixes the chosen basepoint, so its track there is constant and the
 -- corresponding basepoint change is the identity.
 theorem fundamentalGroupFunctor_map_eq_of_based_homotopy
-    {X Y : Under (⊤_ TopCat)} {f g : X ⟶ Y} (H : basedHomotopyRel f g) :
+    {X Y : Under (⊤_ TopCat.{u})} {f g : X ⟶ Y} (H : basedHomotopyRel f g) :
     fundamentalGroupFunctor.map f = fundamentalGroupFunctor.map g := by
   -- Rewrite the functorial morphisms into their `mapOfEq` descriptions and use the based-homotopy
   -- equality proved above.
@@ -139,14 +141,14 @@ theorem fundamentalGroupFunctor_map_eq_of_based_homotopy
 
 /-- The fundamental-group functor descends to the homotopy category of based spaces,
 realized as the categorical quotient by based homotopy. -/
-def fundamentalGroupFunctorQuotient : CategoryTheory.Quotient basedHomotopyRel ⥤ GrpCat :=
+def fundamentalGroupFunctorQuotient : CategoryTheory.Quotient basedHomotopyRel.{u} ⥤ GrpCat.{u} :=
   CategoryTheory.Quotient.lift basedHomotopyRel fundamentalGroupFunctor
     (fun _ _ _ _ h ↦ fundamentalGroupFunctor_map_eq_of_based_homotopy h)
 
 /-- Precomposing the descended fundamental-group functor with the projection to the
 based homotopy category recovers the fundamental-group functor on based spaces. -/
 theorem fundamentalGroupFunctorQuotient_spec :
-    CategoryTheory.Quotient.functor basedHomotopyRel ⋙ fundamentalGroupFunctorQuotient =
+    CategoryTheory.Quotient.functor basedHomotopyRel.{u} ⋙ fundamentalGroupFunctorQuotient =
       fundamentalGroupFunctor :=
   CategoryTheory.Quotient.lift_spec basedHomotopyRel fundamentalGroupFunctor
     (fun _ _ _ _ h ↦ fundamentalGroupFunctor_map_eq_of_based_homotopy h)

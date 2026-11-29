@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 public section
 
@@ -482,3 +485,543 @@ theorem centralSymmetryRoundingObjective_alphaStar_value
     field_simp [hcoeff]
     ring_nf
   rw [centralSymmetryRoundingObjective, harg₁, harg₂]
+
+/-- On `0 ≤ α < 1`, the singular logarithmic term is bounded by
+`α / (1 - α)`. -/
+lemma Real.neg_log_one_sub_le_div
+    {α : ℝ} (hα : α ∈ Set.Ico (0 : ℝ) 1) :
+    -Real.log (1 - α) ≤ α / (1 - α) := by
+  have hone_sub_pos : 0 < 1 - α := by
+    linarith [hα.2]
+  have hlog_aux :
+      -Real.log (1 - α) ≤ (1 - α)⁻¹ - 1 := by
+    -- Rewrite the bound through `log ((1 - α)⁻¹)` so that `log_le_sub_one_of_pos` applies.
+    simpa [Real.log_inv] using
+      (Real.log_le_sub_one_of_pos (x := (1 - α)⁻¹) (inv_pos.mpr hone_sub_pos))
+  have hrewrite : (1 - α)⁻¹ - 1 = α / (1 - α) := by
+    field_simp [hone_sub_pos.ne']
+    ring
+  rwa [hrewrite] at hlog_aux
+
+/-- The scalar gap
+`log (1 + σ) - σ / (1 + σ)` dominates the rational lower bound
+`σ² / ((1 + σ) (2 + σ))` for `σ ≥ 0`. -/
+lemma Real.log_one_add_sub_div_ge_sq_div
+    {σ : ℝ} (hσ : 0 ≤ σ) :
+    σ ^ (2 : ℕ) / ((1 + σ) * (2 + σ)) ≤
+      Real.log (1 + σ) - σ / (1 + σ) := by
+  have hlog : 2 * σ / (σ + 2) ≤ Real.log (1 + σ) :=
+    Real.le_log_one_add_of_nonneg hσ
+  have hden1 : 0 < 1 + σ := by
+    linarith
+  have hden2 : 0 < 2 + σ := by
+    linarith
+  have hrewrite :
+      σ / (1 + σ) + σ ^ (2 : ℕ) / ((1 + σ) * (2 + σ)) =
+        2 * σ / (σ + 2) := by
+    -- Clear denominators once to normalize the rational identity.
+    field_simp [hden1.ne', hden2.ne']
+    ring
+  have hsum :
+      σ / (1 + σ) + σ ^ (2 : ℕ) / ((1 + σ) * (2 + σ)) ≤
+        Real.log (1 + σ) := by
+    rw [hrewrite]
+    simpa [add_comm] using hlog
+  linarith
+
+namespace OneSidedRounding
+
+/-- The one-sided rounding potential in dimension `n` at radius `r` and step `α`, with logarithmic
+weights `2` and `n - 1`. -/
+@[expose] def potential (n : ℕ) (r : ℝ) (α : ℝ) : ℝ :=
+  2 * Real.log (1 + α * ((r - 1) / 2)) +
+    ((n : ℝ) - 1) * Real.log (1 - α)
+
+/-- The excess of radius `r` above dimension `n`, normalized by `n + 1`. -/
+@[expose] def sigma (n : ℕ) (r : ℝ) : ℝ :=
+  (r - (n : ℝ)) / ((n : ℝ) + 1)
+
+/-- The explicit candidate maximizing step `(2 / (n + 1)) ((r - n) / (r - 1))` for dimension `n` and
+radius `r`. -/
+@[expose] def alphaStar (n : ℕ) (r : ℝ) : ℝ :=
+  ((2 : ℝ) / ((n : ℝ) + 1)) *
+    ((r - (n : ℝ)) / (r - 1))
+
+/-- Both logarithmic arguments are positive on `[0, 1)` when `2 ≤ n ≤ r`. -/
+private lemma logArgumentsPos (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) {α : ℝ}
+    (hα : α ∈ Set.Ico (0 : ℝ) 1) :
+    0 < 1 - α ∧ 0 < 1 + α * ((r - 1) / 2) := by
+  rcases hα with ⟨hα0, hα1⟩
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hr2 : (2 : ℝ) ≤ r := le_trans hn' hr
+  have hcoeff_nonneg : 0 ≤ (r - 1) / 2 := by
+    nlinarith
+  constructor
+  · -- The interval assumption directly yields positivity of the second logarithmic argument.
+    linarith
+  · -- The coefficient is nonnegative because `r ≥ n ≥ 2`.
+    have hterm_nonneg : 0 ≤ α * ((r - 1) / 2) :=
+      mul_nonneg hα0 hcoeff_nonneg
+    linarith
+
+/-- The derivative is the difference of the two logarithmic derivatives when `α ∈ [0, 1)` and the
+first logarithmic argument is positive. -/
+lemma hasDerivAt_potential (n : ℕ) (r : ℝ) {α : ℝ}
+    (hα : α ∈ Set.Ico (0 : ℝ) 1)
+    (hlog : 0 < 1 + α * ((r - 1) / 2)) :
+    HasDerivAt (potential n r)
+      (((r - 1) / (1 + α * ((r - 1) / 2))) -
+        (((n : ℝ) - 1) / (1 - α))) α := by
+  let c : ℝ := (r - 1) / 2
+  have hone_sub_pos : 0 < 1 - α := by
+    linarith [hα.2]
+  have hlog₁ : HasDerivAt (fun x : ℝ ↦ Real.log (1 + x * c)) (c / (1 + α * c)) α := by
+    have hinner : HasDerivAt (fun x : ℝ ↦ 1 + x * c) c α := by
+      simpa [c, mul_comm, mul_left_comm, mul_assoc] using
+        ((hasDerivAt_id α).mul_const c).const_add 1
+    exact hinner.log hlog.ne'
+  have hscaled₁ :
+      HasDerivAt (fun x : ℝ ↦ 2 * Real.log (1 + x * c))
+        (2 * (c / (1 + α * c))) α := by
+    simpa [two_mul, mul_comm, mul_left_comm, mul_assoc] using hlog₁.const_mul (2 : ℝ)
+  have hlog₂ : HasDerivAt (fun x : ℝ ↦ Real.log (1 - x)) ((-1) / (1 - α)) α := by
+    have hinner : HasDerivAt (fun x : ℝ ↦ 1 - x) (-1) α := by
+      simpa using (hasDerivAt_id α).const_sub 1
+    exact hinner.log hone_sub_pos.ne'
+  have hscaled₂ :
+      HasDerivAt (fun x : ℝ ↦ ((n : ℝ) - 1) * Real.log (1 - x))
+        (((n : ℝ) - 1) * (((-1) / (1 - α)))) α := by
+    exact hlog₂.const_mul ((n : ℝ) - 1)
+  have hsum :
+      HasDerivAt
+        (fun x : ℝ ↦ 2 * Real.log (1 + x * c) + ((n : ℝ) - 1) * Real.log (1 - x))
+        (2 * (c / (1 + α * c)) + ((n : ℝ) - 1) * (((-1) / (1 - α)))) α := by
+    exact hscaled₁.fun_add hscaled₂
+  -- Present the potential in the same affine-logarithmic normal form as `hsum`.
+  change HasDerivAt
+    (fun x : ℝ ↦ 2 * Real.log (1 + x * c) + ((n : ℝ) - 1) * Real.log (1 - x))
+    (((r - 1) / (1 + α * ((r - 1) / 2))) -
+      (((n : ℝ) - 1) / (1 - α))) α
+  simpa [potential, c, sub_eq_add_neg, div_eq_mul_inv,
+    mul_comm, mul_left_comm, mul_assoc] using hsum
+
+/-- The derivative of the one-sided potential has the explicit rational formula on `(0, 1)` when `2
+≤ n ≤ r`. -/
+lemma deriv_potential (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) {α : ℝ}
+    (hα : α ∈ Set.Ioo (0 : ℝ) 1) :
+    deriv (potential n r) α =
+      ((r - 1) / (1 + α * ((r - 1) / 2)) -
+        (((n : ℝ) - 1) / (1 - α))) := by
+  -- Rewrite the derivative through the explicit `HasDerivAt` computation above.
+  have hlog :=
+    (logArgumentsPos n r hn hr ⟨le_of_lt hα.1, hα.2⟩).2
+  simpa using
+    (hasDerivAt_potential n r ⟨le_of_lt hα.1, hα.2⟩ hlog).deriv
+
+/-- When `2 ≤ n ≤ r`, the step times the half-gap `(r - 1) / 2` equals the normalized excess `sigma
+n r`. -/
+lemma alphaStar_mul_halfGap (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    alphaStar n r * ((r - 1) / 2) =
+      sigma n r := by
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := by
+      simpa using le_trans hn' hr
+    linarith
+  have hgap_ne : -1 + r ≠ 0 := by
+    linarith
+  have hgap_ne' : r - 1 ≠ 0 := sub_ne_zero.mpr hr1.ne'
+  -- Clear the single nontrivial denominator `r - 1` in the closed form for `α*`.
+  change
+    ((2 : ℝ) / ((n : ℝ) + 1) * ((r - (n : ℝ)) / (r - 1))) * ((r - 1) / 2) =
+      (r - (n : ℝ)) / ((n : ℝ) + 1)
+  field_simp [hgap_ne, hgap_ne']
+
+/-- When `2 ≤ n ≤ r`, the first logarithmic argument at the explicit step is `1 + sigma n r`. -/
+private lemma alphaStar_logArgument (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    1 + alphaStar n r * ((r - 1) / 2) =
+      1 + sigma n r := by
+  -- The half-gap product identity is the exact normalization.
+  rw [alphaStar_mul_halfGap n r hn hr]
+
+/-- When `2 ≤ n ≤ r`, the remaining weight equals `(n - 1) (r + 1) / ((n + 1) (r - 1))`. -/
+lemma one_sub_alphaStar (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    1 - alphaStar n r =
+      (((n : ℝ) - 1) * (r + 1)) /
+        (((n : ℝ) + 1) * (r - 1)) := by
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := by
+      simpa using le_trans hn' hr
+    linarith
+  have hgap_ne : -1 + r ≠ 0 := by
+    linarith
+  have hgap_ne' : r - 1 ≠ 0 := sub_ne_zero.mpr hr1.ne'
+  -- After rewriting `α*` in terms of `r`, the complement `1 - α*` is one rational identity.
+  change
+    1 - (((2 : ℝ) / ((n : ℝ) + 1)) * ((r - (n : ℝ)) / (r - 1))) =
+      (((n : ℝ) - 1) * (r + 1)) / (((n : ℝ) + 1) * (r - 1))
+  field_simp [hgap_ne, hgap_ne']
+  ring
+
+/-- The explicit step lies in `[0, 1)` when `2 ≤ n ≤ r`. -/
+lemma alphaStar_mem_Ico (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    alphaStar n r ∈ Set.Ico (0 : ℝ) 1 := by
+  have hα :
+      alphaStar n r =
+        ((2 : ℝ) / ((n : ℝ) + 1)) * ((r - (n : ℝ)) / (r - 1)) := by
+    simp [alphaStar]
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := by
+      simpa using le_trans hn' hr
+    linarith
+  have hden_pos : 0 < ((n : ℝ) + 1) * (r - 1) := by
+    exact mul_pos (by positivity) (sub_pos.mpr hr1)
+  have hlt :
+      2 * (r - (n : ℝ)) < ((n : ℝ) + 1) * (r - 1) := by
+    nlinarith [show (2 : ℝ) ≤ r by simpa using le_trans hn' hr]
+  constructor
+  · -- Both factors in the closed form for `α*` are nonnegative.
+    rw [hα]
+    refine mul_nonneg ?_ ?_
+    · positivity
+    · exact div_nonneg (sub_nonneg.mpr (by simpa using hr)) (sub_nonneg.mpr hr1.le)
+  · -- Clearing denominators reduces the upper bound to the linear inequality
+    -- `2 (r - n) < (n + 1) (r - 1)`.
+    rw [hα]
+    have hrewrite :
+        ((2 : ℝ) / ((n : ℝ) + 1)) * ((r - (n : ℝ)) / (r - 1)) =
+          (2 * (r - (n : ℝ))) / (((n : ℝ) + 1) * (r - 1)) := by
+      field_simp [hr1.ne']
+    rw [hrewrite]
+    exact (div_lt_one hden_pos).2 hlt
+
+/-- When `2 ≤ n ≤ r`, the ratio `(n - 1) α* / (1 - α*)` equals `2σ / (1 + σ)` for `σ = sigma n r`.
+-/
+private lemma alphaStar_ratio (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    ((n : ℝ) - 1) *
+        (alphaStar n r / (1 - alphaStar n r)) =
+      2 * sigma n r / (1 + sigma n r) := by
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hn1_ne : (n : ℝ) - 1 ≠ 0 := by
+    linarith
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := by
+      simpa using le_trans hn' hr
+    linarith
+  have hgap_ne : r - 1 ≠ 0 := sub_ne_zero.mpr hr1.ne'
+  have hsum_ne : r + 1 ≠ 0 := by
+    linarith
+  have hnplus_ne : (n : ℝ) + 1 ≠ 0 := by
+    positivity
+  have hσarg :
+      1 + sigma n r = (r + 1) / ((n : ℝ) + 1) := by
+    rw [sigma]
+    field_simp [hnplus_ne]
+    ring
+  -- Substitute the closed forms for `α*`, `1 - α*`, and `1 + σ`, then clear denominators.
+  rw [one_sub_alphaStar n r hn hr, alphaStar, hσarg,
+    sigma]
+  change
+    ((n : ℝ) - 1) *
+        ((((2 : ℝ) / ((n : ℝ) + 1)) * ((r - (n : ℝ)) / (r - 1))) /
+          ((((n : ℝ) - 1) * (r + 1)) / (((n : ℝ) + 1) * (r - 1)))) =
+      2 * ((r - (n : ℝ)) / ((n : ℝ) + 1)) / ((r + 1) / ((n : ℝ) + 1))
+  field_simp [hgap_ne, hsum_ne, hn1_ne, hnplus_ne]
+
+/-- The derivative of the one-sided potential is strictly antitone on `(0, 1)` when `2 ≤ n ≤ r`. -/
+lemma strictAntiOn_deriv_potential (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    StrictAntiOn (deriv (potential n r)) (Set.Ioo (0 : ℝ) 1) := by
+  intro x hx y hy hxy
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hn1_pos : 0 < (n : ℝ) - 1 := by
+    linarith
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := le_trans hn' hr
+    linarith
+  have hgap_pos : 0 < r - 1 := by
+    linarith
+  have hcoeff_pos : 0 < (r - 1) / 2 := by
+    nlinarith
+  have hxlog :=
+    (logArgumentsPos n r hn hr ⟨le_of_lt hx.1, hx.2⟩).2
+  have hylog :=
+    (logArgumentsPos n r hn hr ⟨le_of_lt hy.1, hy.2⟩).2
+  have hxone : 0 < 1 - x := by
+    linarith [hx.2]
+  have hyone : 0 < 1 - y := by
+    linarith [hy.2]
+  have hfirst :
+      (r - 1) / (1 + y * ((r - 1) / 2)) <
+        (r - 1) / (1 + x * ((r - 1) / 2)) := by
+    have hden_lt :
+        1 + x * ((r - 1) / 2) <
+          1 + y * ((r - 1) / 2) := by
+      nlinarith
+    exact div_lt_div_of_pos_left hgap_pos hxlog hden_lt
+  have hsecond :
+      -(((n : ℝ) - 1) / (1 - y)) < -(((n : ℝ) - 1) / (1 - x)) := by
+    have hbase :
+        ((n : ℝ) - 1) / (1 - x) < ((n : ℝ) - 1) / (1 - y) := by
+      have hden_lt : 1 - y < 1 - x := by
+        linarith
+      exact div_lt_div_of_pos_left hn1_pos hyone hden_lt
+    linarith
+  -- Each rational summand is strictly decreasing, so their sum is strictly decreasing as well.
+  rw [deriv_potential n r hn hr hx,
+    deriv_potential n r hn hr hy]
+  exact add_lt_add hfirst hsecond
+
+/-- The derivative vanishes at the explicit step when `2 ≤ n ≤ r`. -/
+lemma deriv_potential_alphaStar (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    deriv (potential n r) (alphaStar n r) = 0 := by
+  have hαstar := alphaStar_mem_Ico n r hn hr
+  have hlog :=
+    (logArgumentsPos n r hn hr hαstar).2
+  have hformula :
+      deriv (potential n r) (alphaStar n r) =
+        ((r - 1) /
+            (1 + alphaStar n r * ((r - 1) / 2)) -
+          (((n : ℝ) - 1) / (1 - alphaStar n r))) := by
+    simpa using
+      (hasDerivAt_potential n r hαstar hlog).deriv
+  have hn' : (2 : ℝ) ≤ n := by
+    exact_mod_cast hn
+  have hn1_pos : 0 < (n : ℝ) - 1 := by
+    linarith
+  have hr1 : 1 < r := by
+    have hr2 : (2 : ℝ) ≤ r := le_trans hn' hr
+    linarith
+  have harg₁ :
+      1 + alphaStar n r * ((r - 1) / 2) =
+        1 + sigma n r :=
+    alphaStar_logArgument n r hn hr
+  have harg₂ :=
+    one_sub_alphaStar n r hn hr
+  have hσarg :
+      1 + sigma n r =
+        (r + 1) / ((n : ℝ) + 1) := by
+    rw [sigma]
+    field_simp
+    ring
+  -- Substitute the closed forms for both denominators and clear the resulting fractions.
+  rw [hformula, harg₁, harg₂, hσarg]
+  field_simp [hr1.ne', hn1_pos.ne']
+  ring
+
+/-- When `2 ≤ n ≤ r`, the first logarithm at the explicit step is `log (1 + σ)`, with `σ = sigma n
+r`. -/
+lemma potential_alphaStar_sigmaExpansion (n : ℕ) (r : ℝ) (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    potential n r (alphaStar n r) =
+      2 * Real.log (1 + sigma n r) +
+        ((n : ℝ) - 1) *
+          Real.log (1 - alphaStar n r) := by
+  -- Rewrite the first logarithmic argument using the identity `α* ((r - 1) / 2) = σ`.
+  rw [potential, alphaStar_logArgument n r hn hr]
+
+/-- When `2 ≤ n ≤ r`, the explicit step maximizes the one-sided potential on `[0, 1)`. -/
+theorem isMaxOn_alphaStar (n : ℕ) (r : ℝ)
+    (hn : 2 ≤ n) (hr : (n : ℝ) ≤ r) :
+    IsMaxOn (potential n r) (Set.Ico (0 : ℝ) 1)
+      (alphaStar n r) := by
+  have hαstar :
+      alphaStar n r ∈ Set.Ico (0 : ℝ) 1 :=
+    alphaStar_mem_Ico n r hn hr
+  have hlog :
+      0 < 1 + alphaStar n r * ((r - 1) / 2) :=
+    (logArgumentsPos n r hn hr hαstar).2
+  have hderivAtRaw :
+      HasDerivAt (potential n r)
+        (((r - 1) /
+              (1 + alphaStar n r * ((r - 1) / 2)) -
+            (((n : ℝ) - 1) / (1 - alphaStar n r))))
+        (alphaStar n r) :=
+    hasDerivAt_potential n r hαstar hlog
+  have hexpr_zero :
+      ((r - 1) /
+            (1 + alphaStar n r * ((r - 1) / 2)) -
+          (((n : ℝ) - 1) / (1 - alphaStar n r))) = 0 := by
+    -- Match the explicit derivative with the previously normalized vanishing statement.
+    rw [← hderivAtRaw.deriv, deriv_potential_alphaStar n r hn hr]
+  have hderivAtStar :
+      HasDerivAt (potential n r) 0 (alphaStar n r) := by
+    simpa [hexpr_zero] using hderivAtRaw
+  have hcont :
+      ContinuousOn (potential n r) (Set.Ico (0 : ℝ) 1) := by
+    intro α hα
+    have hlogα := (logArgumentsPos n r hn hr hα).2
+    exact
+      (hasDerivAt_potential n r hα hlogα).continuousAt.continuousWithinAt
+  have hstrictConcave :
+      StrictConcaveOn ℝ (Set.Ico (0 : ℝ) 1) (potential n r) := by
+    have hanti :
+        StrictAntiOn (deriv (potential n r))
+          (interior (Set.Ico (0 : ℝ) 1)) := by
+      simpa using strictAntiOn_deriv_potential n r hn hr
+    exact hanti.strictConcaveOn_of_deriv (convex_Ico (0 : ℝ) 1) hcont
+  have hconcave : ConcaveOn ℝ (Set.Ico (0 : ℝ) 1) (potential n r) :=
+    hstrictConcave.concaveOn
+  intro β hβ
+  rcases lt_trichotomy β (alphaStar n r) with hlt | heq | hgt
+  · -- On the left of `α*`, the secant slope into `α*` is nonnegative.
+    have hslope :
+        0 ≤
+          slope (potential n r) β
+            (alphaStar n r) := by
+      simpa using hconcave.le_slope_of_hasDerivAt hβ hαstar hlt hderivAtStar
+    have hden : 0 < alphaStar n r - β := sub_pos.mpr hlt
+    have hnum :
+        0 ≤
+          potential n r (alphaStar n r) -
+            potential n r β := by
+      rw [slope_def_field] at hslope
+      rcases (div_nonneg_iff.mp hslope) with hcase | hcase
+      · exact hcase.1
+      · linarith [hden, hcase.2]
+    exact sub_nonneg.mp hnum
+  · -- Equality is the middle case of the trichotomy.
+    simp [heq]
+  · -- On the right of `α*`, the secant slope out of `α*` is nonpositive.
+    have hslope :
+        slope (potential n r)
+            (alphaStar n r) β ≤
+          0 := by
+      simpa using hconcave.slope_le_of_hasDerivAt hαstar hβ hgt hderivAtStar
+    have hden : 0 < β - alphaStar n r := sub_pos.mpr hgt
+    have hnum :
+        potential n r β -
+            potential n r (alphaStar n r) ≤
+          0 := by
+      rw [slope_def_field] at hslope
+      rcases (div_nonpos_iff.mp hslope) with hcase | hcase
+      · linarith [hden, hcase.2]
+      · exact hcase.1
+    exact sub_nonpos.mp hnum
+
+/-- When `2 ≤ n ≤ r`, the potential at the explicit step is the sum of the two logarithms with
+arguments `(r + 1) / (n + 1)` and `(n - 1) (r + 1) / ((n + 1) (r - 1))` and weights `2` and `n - 1`.
+-/
+theorem potential_alphaStar_value (n : ℕ) (r : ℝ)
+    (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    potential n r (alphaStar n r) =
+      2 * Real.log
+          ((r + 1) / ((n : ℝ) + 1)) +
+        ((n : ℝ) - 1) *
+          Real.log
+            ((((n : ℝ) - 1) * (r + 1)) /
+              (((n : ℝ) + 1) * (r - 1))) := by
+  have hσarg :
+      1 + sigma n r =
+        (r + 1) / ((n : ℝ) + 1) := by
+    rw [sigma]
+    field_simp
+    ring
+  -- Rewrite the two logarithmic arguments at `α*` into their closed forms.
+  rw [potential_alphaStar_sigmaExpansion n r hn hr, hσarg,
+    one_sub_alphaStar n r hn hr]
+
+/-- When `2 ≤ n ≤ r`, the optimal potential is at least `2 (log (1 + σ) - σ / (1 + σ))` for `σ =
+sigma n r`. -/
+theorem potential_alphaStar_lower_bound_log (n : ℕ) (r : ℝ)
+    (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    2 *
+        (Real.log (1 + sigma n r) -
+          sigma n r / (1 + sigma n r)) ≤
+      potential n r (alphaStar n r) := by
+  have hαmem :
+      alphaStar n r ∈ Set.Ico (0 : ℝ) 1 :=
+    alphaStar_mem_Ico n r hn hr
+  have hn1_nonneg : 0 ≤ (n : ℝ) - 1 := by
+    have hn' : (2 : ℝ) ≤ n := by
+      exact_mod_cast hn
+    linarith
+  have hbound_raw :
+      -(((n : ℝ) - 1) * Real.log (1 - alphaStar n r)) ≤
+        ((n : ℝ) - 1) *
+          (alphaStar n r /
+            (1 - alphaStar n r)) := by
+    have hbase := Real.neg_log_one_sub_le_div hαmem
+    have hmul := mul_le_mul_of_nonneg_left hbase hn1_nonneg
+    simpa [neg_mul, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hmul
+  have hbound :
+      -(2 * sigma n r / (1 + sigma n r)) ≤
+        ((n : ℝ) - 1) * Real.log (1 - alphaStar n r) := by
+    rw [alphaStar_ratio n r hn hr] at hbound_raw
+    linarith
+  have hvalue :
+      potential n r (alphaStar n r) =
+        2 * Real.log (1 + sigma n r) +
+          ((n : ℝ) - 1) * Real.log (1 - alphaStar n r) :=
+    potential_alphaStar_sigmaExpansion n r hn hr
+  -- Insert the logarithmic lower bound into the explicit value formula at `α*`.
+  calc
+    2 *
+        (Real.log (1 + sigma n r) -
+          sigma n r / (1 + sigma n r)) =
+        2 * Real.log (1 + sigma n r) +
+          (-(2 * sigma n r / (1 + sigma n r))) := by
+            ring
+    _ ≤ 2 * Real.log (1 + sigma n r) +
+          (((n : ℝ) - 1) * Real.log (1 - alphaStar n r)) := by
+            simpa [add_comm, add_left_comm, add_assoc] using
+              add_le_add_left hbound (2 * Real.log (1 + sigma n r))
+    _ = potential n r (alphaStar n r) := by
+          rw [← hvalue]
+
+/-- When `2 ≤ n ≤ r`, the optimal potential is at least `2 σ² / ((1 + σ) (2 + σ))` for `σ = sigma n
+r`. -/
+theorem potential_alphaStar_lower_bound_rational (n : ℕ) (r : ℝ)
+    (hn : 2 ≤ n)
+    (hr : (n : ℝ) ≤ r) :
+    2 * (sigma n r ^ (2 : ℕ)) /
+        ((1 + sigma n r) * (2 + sigma n r)) ≤
+      potential n r (alphaStar n r) := by
+  have hσ_nonneg : 0 ≤ sigma n r := by
+    -- The radius hypothesis `r ≥ n` makes the numerator of `σ = (r - n) / (n + 1)` nonnegative.
+    rw [sigma]
+    exact div_nonneg (sub_nonneg.mpr hr) (by positivity)
+  have hgap :
+      sigma n r ^ (2 : ℕ) /
+          ((1 + sigma n r) * (2 + sigma n r)) ≤
+        Real.log (1 + sigma n r) -
+          sigma n r / (1 + sigma n r) :=
+    Real.log_one_add_sub_div_ge_sq_div hσ_nonneg
+  have hgap₂ :
+      2 * (sigma n r ^ (2 : ℕ)) /
+          ((1 + sigma n r) * (2 + sigma n r)) ≤
+        2 *
+          (Real.log (1 + sigma n r) -
+            sigma n r / (1 + sigma n r)) := by
+    have htwo : 0 ≤ (2 : ℝ) := by
+      norm_num
+    simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
+      (mul_le_mul_of_nonneg_left hgap htwo)
+  have hlog :
+      2 *
+          (Real.log (1 + sigma n r) -
+            sigma n r / (1 + sigma n r)) ≤
+        potential n r (alphaStar n r) :=
+    potential_alphaStar_lower_bound_log n r hn hr
+  -- Chain the scalar gap estimate with the logarithmic lower bound at `α*`.
+  exact le_trans hgap₂ hlog
+
+end OneSidedRounding

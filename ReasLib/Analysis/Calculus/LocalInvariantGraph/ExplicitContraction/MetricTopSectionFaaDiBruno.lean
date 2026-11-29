@@ -16,7 +16,7 @@ universe u
 namespace LocalInvariantGraph
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-! ## K1: the master differentiated identity via Faà-di-Bruno atomic isolation.
+/-! ## The atomic term in the center-map Faà-di-Bruno formula
 
 We apply Mathlib's scalar Faà-di-Bruno formula to the composition `ζ ∘ Φ`, where
 `Φ := d.centerMap ζ : ℝ → ℝ` and `ζ : ℝ → X`.  The Faà-di-Bruno sum ranges over ordered
@@ -34,9 +34,8 @@ whose entries are `iteratedDeriv (c.partSize j) Φ` with `c.partSize j ≤ m` (c
 is `Cᵐ`).  No `C¹` control on the remainder itself is assumed.
 -/
 
-/-- Supporting fact: among ordered finpartitions of `m`, the only one whose `length`
-equals `m` is the atomic partition (each part a singleton).  This is the combinatorial core
-that lets us isolate the single "top" term in the Faà-di-Bruno expansion. -/
+/-- An ordered finpartition of `m` has length `m` exactly when it is the atomic
+partition into singletons. -/
 private theorem orderedFinpartition_length_eq_iff_atomic
     {m : ℕ} (c : OrderedFinpartition m) :
     c.length = m ↔ c = OrderedFinpartition.atomic m := by
@@ -84,7 +83,7 @@ private theorem orderedFinpartition_length_eq_iff_atomic
     subst h
     simp [OrderedFinpartition.atomic]
 
-/-- Supporting infrastructure: the order-`m` iterated derivative of the
+/-- The order-`m` iterated derivative of the
 composition `ζ ∘ (centerMap ζ)` splits into the isolated atomic top term
 `(deriv Φ u)^m • iteratedDeriv m ζ (Φ u)` plus the Faà-di-Bruno remainder over all
 non-atomic ordered finpartitions (`c.length ≠ m`). -/
@@ -149,8 +148,9 @@ theorem iteratedDeriv_zeta_comp_centerMap_atomic_split
   simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and,
     ne_eq, orderedFinpartition_length_eq_iff_atomic]
 
-/-- Supporting fact: when the center-map derivative is nonzero, the atomic
-Faà-di-Bruno split can be solved for the top iterated derivative of the graph. -/
+/-- At a point where the center-map derivative is nonzero, the order-`m` graph derivative
+at the image point is the composition derivative minus the non-atomic Faà-di-Bruno sum,
+scaled by the inverse center derivative to the power `m`. -/
 theorem iteratedDeriv_zeta_comp_centerMap_solved_atomic
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -185,8 +185,10 @@ theorem iteratedDeriv_zeta_comp_centerMap_solved_atomic
       rw [hsplit]
       abel
 
-/-- Supporting fact: the solved atomic split can be transported through the
-fixed-graph equation, replacing `ζ ∘ centerMap` by the metric right-hand side. -/
+/-- For a fixed graph in a complete space, differentiating the right-hand side of the
+fixed-graph equation and subtracting the non-atomic Faà-di-Bruno sum gives the order-`m`
+graph derivative at the image point after scaling by the inverse center derivative
+at the input point to the power `m`, provided that derivative is nonzero. -/
 theorem iteratedDeriv_fixedGraph_equation_solved_atomic
     [CompleteSpace X]
     (d : MetricGraphTransformData X)
@@ -212,7 +214,7 @@ theorem iteratedDeriv_fixedGraph_equation_solved_atomic
   rw [htransport] at hsolved
   exact hsolved
 
-/-- Supporting fact: the Faà-di-Bruno remainder (sum over non-atomic
+/-- The Faà-di-Bruno remainder (sum over non-atomic
 ordered finpartitions) is a continuous function of `u`.  Uses only that `ζ` and `Φ = centerMap ζ`
 are `Cᵐ`: each summand is a continuous order-`c.length` (`< m`) multilinear jet of `ζ` composed
 with the continuous `Φ`, evaluated at a continuously varying tuple of iterated `Φ`-derivatives of
@@ -251,7 +253,7 @@ theorem iteratedDeriv_zeta_comp_centerMap_remainder_continuous
   -- The evaluation of a continuous multilinear map on a continuously varying vector is continuous.
   exact hjet.eval hvec
 
-/-- Supporting fact: every part of a non-singleton ordered finpartition has
+/-- Every indexed part of an ordered finpartition with length different from one has
 size strictly below the size of the partitioned finite set. -/
 private theorem orderedFinpartition_partSize_lt_of_length_ne_one
     {m : ℕ} (c : OrderedFinpartition m) (hlen : c.length ≠ 1) (j : Fin c.length) :
@@ -281,9 +283,9 @@ private theorem orderedFinpartition_partSize_lt_of_length_ne_one
   have hk_pos : 0 < c.partSize k := c.partSize_pos k
   omega
 
-/-- Supporting fact: a retained doubled-filter Faà-di-Bruno summand is
-`C¹` when the outer map and inner curve are `C^m`.  Excluding the atomic and single-block
-branches leaves one derivative for the outer jet and every inner jet. -/
+/-- If `m ≥ 2` and the outer map and inner curve are `Cᵐ`, the Faà-di-Bruno summand
+of a partition of length different from `m` and `1` is `C¹`. Both the outer jet
+and every inner derivative in the summand have order strictly below `m`. -/
 private theorem orderedFinpartition_evaluation_contDiff_one
     {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -333,8 +335,9 @@ private theorem orderedFinpartition_evaluation_contDiff_one
     exact heval.contDiff
   simpa only [Function.comp_def] using hevaluation.comp (hjet.prodMk hvec)
 
-/-- Supporting fact: under exactly `C^r` regularity and `r ≥ 2`, the doubled-filter
-residual from `ζ ∘ centerMap` in the reserved-top affine forcing is `C¹`. -/
+/-- If the graph is `Cʳ` and `2 ≤ r ≤ d.nu`, the order-`r` center-map Faà-di-Bruno
+sum over partitions of length different from `r` and `1` is `C¹`. These exclusions
+leave one derivative for the outer jet and each inner derivative. -/
 theorem iteratedDeriv_zeta_comp_centerMap_length_one_residual_contDiff
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -354,9 +357,9 @@ theorem iteratedDeriv_zeta_comp_centerMap_length_one_residual_contDiff
   exact orderedFinpartition_evaluation_contDiff_one
     (ζ : ℝ → X) (d.centerMap ζ) hr hprev hcenter c hc.2.1 hc.2.2
 
-/-- Supporting fact: the Faà-di-Bruno remainder has a uniform norm bound on
-every compact set of center coordinates.  This is the boundedness interface needed before a
-remainder term can be inserted into a bounded top-section operator. -/
+/-- If the graph is `Cᵐ` and `m ≤ d.nu`, the non-atomic order-`m` Faà-di-Bruno
+sum for the center-map composition has a uniform norm bound on every compact
+set of center coordinates. -/
 theorem iteratedDeriv_zeta_comp_centerMap_remainder_norm_bound_on_compact
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -381,8 +384,9 @@ theorem iteratedDeriv_zeta_comp_centerMap_remainder_norm_bound_on_compact
   have hbound := hC ⟨u, hu, rfl⟩
   simpa only [remainder] using hbound
 
-/-- Supporting fact: the fixed-graph invariance equation transports the
-Faà-di-Bruno atomic split from `ζ ∘ centerMap` to the differentiated metric right-hand side. -/
+/-- For a fixed graph in a complete space, the order-`m` derivative of the right-hand
+side of the fixed-graph equation is the atomic center-map term plus the sum over
+non-atomic ordered finpartitions. -/
 theorem iteratedDeriv_fixedGraph_equation_atomic_split
     [CompleteSpace X]
     (d : MetricGraphTransformData X)

@@ -6,6 +6,8 @@ import Mathlib.Algebra.BigOperators.Sym
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Sym.Card
 import Mathlib.Tactic.Ring
+public import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Group.Pi.Basic
 
 @[expose] public section
 
@@ -116,6 +118,66 @@ def relabel_edge {n : ℕ} (π : Equiv.Perm (Fin n)) :
       _ = e.1 := by
         simp
 
+namespace CompleteGraphEdge
+
+/-- The unordered pair joining `i.castSucc` to the last vertex of `Fin (n + 1)` is not diagonal.
+-/
+theorem toLast_not_isDiag (n : ℕ) (i : Fin n) :
+    ¬ (s(i.castSucc, Fin.last n) : Sym2 (Fin (n + 1))).IsDiag := by
+  -- The last vertex is never in the image of `Fin.castSucc`.
+  simp [Sym2.mk_isDiag_iff]
+
+/-- The edge of the complete graph on `Fin (n + 1)` joining `i.castSucc` to `Fin.last n`. -/
+def toLast (n : ℕ) (i : Fin n) : complete_graph_edges (n + 1) :=
+  ⟨s(i.castSucc, Fin.last n), toLast_not_isDiag n i⟩
+
+/-- Distinct vertices of `Fin n` determine a non-diagonal edge in the complete graph on
+`Fin (n + 1)`. -/
+theorem castSuccPair_not_isDiag {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    ¬ (s(i.castSucc, j.castSucc) : Sym2 (Fin (n + 1))).IsDiag := by
+  -- Injectivity of `Fin.castSucc` transports non-equality to the larger complete graph.
+  simpa [Sym2.mk_isDiag_iff] using hij
+
+/-- The edge of the complete graph on `Fin (n + 1)` joining the distinct vertices `i.castSucc`
+and `j.castSucc`. -/
+def castSuccPair {n : ℕ} (i j : Fin n) (hij : i ≠ j) : complete_graph_edges (n + 1) :=
+  ⟨s(i.castSucc, j.castSucc), castSuccPair_not_isDiag hij⟩
+
+/-- Swapping the two endpoints of an internal edge does not change the
+edge coordinate. -/
+theorem castSuccPair_swap {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    castSuccPair i j hij = castSuccPair j i hij.symm := by
+  -- The two subtype values agree because `Sym2` forgets endpoint order.
+  apply Subtype.ext
+  exact Sym2.eq_swap
+
+/-- Every non-diagonal edge of `K_{n+1}` is either incident to the last
+vertex or lies entirely inside the first `n` vertices. -/
+theorem lastCases {n : ℕ} (e : complete_graph_edges (n + 1)) :
+    (∃ i : Fin n, e = toLast n i) ∨
+      ∃ i j : Fin n, ∃ hij : i ≠ j, e = castSuccPair i j hij := by
+  rcases e with ⟨e, he⟩
+  induction e using Sym2.ind with
+  | h u v =>
+      rcases Fin.eq_castSucc_or_eq_last u with ⟨i, rfl⟩ | rfl
+      · rcases Fin.eq_castSucc_or_eq_last v with ⟨j, rfl⟩ | rfl
+        · by_cases hij : i = j
+          · exfalso
+            exact he (by simp [Sym2.mk_isDiag_iff, hij])
+          · right
+            exact ⟨i, j, hij, by rfl⟩
+        · left
+          exact ⟨i, by rfl⟩
+      · rcases Fin.eq_castSucc_or_eq_last v with ⟨j, rfl⟩ | rfl
+        · left
+          exact ⟨j, by
+            apply Subtype.ext
+            exact Sym2.eq_swap⟩
+        · exfalso
+          exact he (by simp [Sym2.mk_isDiag_iff])
+
+end CompleteGraphEdge
+
 namespace SimpleGraph
 
 /-- Summing a real function over all edges of a finite complete graph gives half the sum over
@@ -135,3 +197,110 @@ theorem sum_edgeFinset_top_eq_half_sum_offDiag {V : Type*} [Fintype V] [LinearOr
   ring
 
 end SimpleGraph
+
+namespace CompleteGraphEdges
+
+open SimpleGraph
+
+/-- Summing a single-edge basis vector over the incident complete-graph
+edge coordinates at `i` just tests whether the chosen edge is incident to `i`. -/
+lemma incident_sum_single
+    {n : ℕ} (i : Fin n) (e : complete_graph_edges n) (a : ℝ) :
+    ((incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) i).map
+        completeGraphEdgeEquiv.symm.toEmbedding).sum (Pi.single e a) =
+      if i ∈ (e : Sym2 (Fin n)) then a else 0 := by
+  have hfilter :
+      ((incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) i).map
+          completeGraphEdgeEquiv.symm.toEmbedding) =
+        Finset.univ.filter fun e' : complete_graph_edges n ↦ i ∈ (e' : Sym2 (Fin n)) := by
+    -- Normalize the graph-level incident-edge owner to the coordinate filter.
+    ext e'
+    constructor
+    · intro he
+      have hmem : i ∈ (e' : Sym2 (Fin n)) :=
+        mem_completeGraph_incidentEdgeFinset_iff.1 he
+      simpa [Finset.mem_filter] using hmem
+    · intro he
+      exact mem_completeGraph_incidentEdgeFinset_iff.2
+        (by simpa [Finset.mem_filter] using he)
+  rw [hfilter, Finset.sum_filter]
+  by_cases hi : i ∈ (e : Sym2 (Fin n))
+  · -- The chosen coordinate is the unique nonzero term of the filtered basis vector.
+    rw [Finset.sum_eq_single_of_mem e (Finset.mem_univ e)]
+    · simp [hi]
+    · intro e' _ he'
+      by_cases hie' : i ∈ (e' : Sym2 (Fin n))
+      · simp [he', hie']
+      · simp [hie']
+  · -- Off the chosen endpoint pair every filtered basis contribution vanishes.
+    rw [if_neg hi]
+    refine Finset.sum_eq_zero ?_
+    intro e' he'
+    by_cases hie' : i ∈ (e' : Sym2 (Fin n))
+    · have he'ne : e' ≠ e := by
+        intro heq
+        apply hi
+        simpa [heq] using hie'
+      simp [hie', he'ne]
+    · simp [hie']
+
+/-- The complete-graph incident-edge finset at a vertex has cardinality
+`n - 1`. -/
+lemma card_incident_finset
+    (n : ℕ) (v : Fin n) :
+    ((incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v).map
+      completeGraphEdgeEquiv.symm.toEmbedding).card = n - 1 := by
+  let incidentFinsetEquiv :
+      {e : (SimpleGraph.completeGraph (Fin n)).edgeSet //
+        e ∈ incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v} ≃
+      {e : (SimpleGraph.completeGraph (Fin n)).edgeSet // v ∈ (e : Sym2 (Fin n))} :=
+    { toFun := fun e ↦ ⟨e.1, mem_incidentEdgeFinset_iff.mp e.2⟩
+      invFun := fun e ↦ ⟨e.1, mem_incidentEdgeFinset_iff.mpr e.2⟩
+      left_inv := by
+        intro e
+        cases e
+        rfl
+      right_inv := by
+        intro e
+        cases e
+        rfl }
+  let incidentEquiv :
+      {e : (SimpleGraph.completeGraph (Fin n)).edgeSet // v ∈ (e : Sym2 (Fin n))} ≃
+        (SimpleGraph.completeGraph (Fin n)).incidenceSet v :=
+    { toFun := fun e ↦ ⟨e.1, e.1.2, e.2⟩
+      invFun := fun e ↦ ⟨⟨e.1, e.2.1⟩, e.2.2⟩
+      left_inv := by
+        intro e
+        cases e
+        rfl
+      right_inv := by
+        intro e
+        cases e
+        rfl }
+  -- Count incident edges by transporting the finset filter to the graph's incidence-set owner.
+  calc
+    ((incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v).map
+        completeGraphEdgeEquiv.symm.toEmbedding).card
+        = (incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v).card := by
+            simp
+    _ = Fintype.card
+          {e : (SimpleGraph.completeGraph (Fin n)).edgeSet //
+            e ∈ incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v} := by
+          symm
+          exact Fintype.card_ofFinset
+            (incidentEdgeFinset (SimpleGraph.completeGraph (Fin n)) v) (by intro e; rfl)
+    _ =
+        Fintype.card
+          {e : (SimpleGraph.completeGraph (Fin n)).edgeSet // v ∈ (e : Sym2 (Fin n))} := by
+          exact Fintype.card_congr incidentFinsetEquiv
+    _ = (SimpleGraph.completeGraph (Fin n)).degree v := by
+          calc
+            Fintype.card {e : (SimpleGraph.completeGraph (Fin n)).edgeSet // v ∈ (e : Sym2 (Fin n))}
+                = Fintype.card ((SimpleGraph.completeGraph (Fin n)).incidenceSet v) := by
+                    exact Fintype.card_congr incidentEquiv
+            _ = (SimpleGraph.completeGraph (Fin n)).degree v := by
+                  exact (SimpleGraph.completeGraph (Fin n)).card_incidenceSet_eq_degree v
+    _ = n - 1 := by
+          simp
+
+end CompleteGraphEdges

@@ -15,6 +15,31 @@ and the current Euclidean matrix action on `y`. -/
     (H : Matrix ι ι ℝ) (y s : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   s - Matrix.toEuclideanLin H y
 
+private theorem inner_eq_dotProduct [Fintype ι] (r y : EuclideanSpace ℝ ι) :
+    inner ℝ r y = dotProduct r y := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm]
+
+/-- The inverse SR1 correction is the standard-basis matrix of the rank-one operator
+formed from the residual `r = s - H y` and scaled by the reciprocal of `inner ℝ r y`.
+It is zero when that inner product vanishes. -/
+@[expose] noncomputable def inverseCorrection [Fintype ι] [DecidableEq ι]
+    (H : Matrix ι ι ℝ) (y s : EuclideanSpace ℝ ι) : Matrix ι ι ℝ :=
+  let r := residual H y s
+  Matrix.toEuclideanLin.symm
+    (((inner ℝ r y)⁻¹ • InnerProductSpace.rankOne ℝ r r).toLinearMap)
+
+/-- In standard coordinates, the inverse SR1 correction is the residual's self outer
+product scaled by the reciprocal of its dot product with `y`. This holds also when the
+dot product is zero. -/
+theorem inverseCorrection_eq_outerProduct [Fintype ι] [DecidableEq ι]
+    (H : Matrix ι ι ℝ) (y s : EuclideanSpace ℝ ι) :
+    inverseCorrection H y s =
+      (dotProduct (residual H y s) y)⁻¹ •
+        Matrix.vecMulVec (residual H y s) (residual H y s) := by
+  dsimp only [inverseCorrection]
+  simp only [ContinuousLinearMap.toLinearMap_smul, map_smul,
+    InnerProductSpace.symm_toEuclideanLin_rankOne, inner_eq_dotProduct, star_trivial]
+
 /-- The symmetric rank-one (SR1) inverse-Hessian update adds the self outer product
 of the residual scaled by the reciprocal of its dot product with `y`.
 The correction is zero when the dot product is zero. -/
@@ -39,6 +64,16 @@ private lemma correction_apply [Fintype ι] [DecidableEq ι]
     Matrix.smul_mulVec, Matrix.vecMulVec_mulVec, op_smul_eq_smul, smul_smul,
     inv_mul_cancel₀ hdenom, one_smul]
 
+/-- The inverse SR1 correction sends `y` to the residual `s - H y` when their
+inner product is nonzero. -/
+theorem inverseCorrection_apply [Fintype ι] [DecidableEq ι]
+    {H : Matrix ι ι ℝ} {y s : EuclideanSpace ℝ ι}
+    (hdenom : inner ℝ (s - H.toEuclideanLin y) y ≠ 0) :
+    (inverseCorrection H y s).toEuclideanLin y = s - H.toEuclideanLin y := by
+  rw [inverseCorrection_eq_outerProduct]
+  exact correction_apply (residual H y s) y (by
+    simpa only [residual, inner_eq_dotProduct] using hdenom)
+
 /-- The self outer product `r rᵀ` is symmetric. -/
 private lemma isSymm_vecMulVec_self (r : EuclideanSpace ℝ ι) :
     (Matrix.vecMulVec r r).IsSymm :=
@@ -52,6 +87,16 @@ theorem update_secant [Fintype ι] [DecidableEq ι]
     (update H s y).toEuclideanLin y = s := by
   rw [update_def, map_add, LinearMap.add_apply, correction_apply _ _ hdenom, residual]
   rw [add_comm, sub_add_cancel]
+
+/-- Adding the inverse SR1 correction to `H` enforces the secant equation
+`(H + inverseCorrection H y s) y = s` when the residual's inner product with `y`
+is nonzero. -/
+theorem add_inverseCorrection_secant [Fintype ι] [DecidableEq ι]
+    (H : Matrix ι ι ℝ) (y s : EuclideanSpace ℝ ι)
+    (hdenom : inner ℝ (s - H.toEuclideanLin y) y ≠ 0) :
+    (H + inverseCorrection H y s).toEuclideanLin y = s := by
+  rw [inverseCorrection_eq_outerProduct, ← update_def]
+  exact update_secant H s y (by simpa only [residual, inner_eq_dotProduct] using hdenom)
 
 /-- The SR1 update of a symmetric inverse-Hessian approximation is symmetric. -/
 theorem update_isSymm [Fintype ι] [DecidableEq ι]

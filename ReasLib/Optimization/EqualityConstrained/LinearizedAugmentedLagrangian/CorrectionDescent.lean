@@ -8,9 +8,11 @@ module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionParameters
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -360,6 +362,88 @@ lemma augmentedLagrangianChangeAlongCorrectedStep_le
   rw [augmentedLagrangianChangeAlongCorrectedStep_eq params x lambda p,
     modelConstant_def]
   nlinarith
+
+/-- An admissible corrected transition whose base step minimizes the supplied-gradient
+model satisfies fixed-multiplier augmented-Lagrangian descent when the base step and
+effective multiplier obey their bounds. The squared gradient error contributes with
+coefficient `2 / beta`, where `beta` is the proximal coefficient. -/
+theorem augmentedLagrangianDescent_of_transitionBounds
+    (h : EqualityConstrained.Regularity f c)
+    (params : Parameters h x₀ multiplier₀)
+    (x : EuclideanSpace ℝ (Fin n))
+    (multiplier : EuclideanSpace ℝ (Fin m))
+    (g p : EuclideanSpace ℝ (Fin n))
+    (hminimizes : IsMinOn
+      (LALM.stepModelWithGradient c g params.rho params.beta x multiplier)
+        Set.univ p)
+    (hadmissible : IsAdmissible h x p)
+    (hstep : ‖p‖ ≤ params.delta)
+    (heffective :
+      ‖multiplier + (params.rho : ℝ) • c x‖ ≤
+        3 * (params.multiplierBound : ℝ)) :
+    ℒ[f, c; params.rho](nextPoint c x p, multiplier) ≤
+      ℒ[f, c; params.rho](x, multiplier) -
+        (params.beta / 2) * ‖p‖ ^ 2 +
+          (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+  have hchange := augmentedLagrangianChangeAlongCorrectedStep_le h params
+    x multiplier p hadmissible hstep heffective
+  have hlinearized :=
+    LALM.stepModelCoreChange_eq_of_minimizes
+      g params.rho params.beta x multiplier p hminimizes
+  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
+  -- A weighted Young estimate bounds the gradient-error pairing.
+  have hquarterBeta : 0 < (params.beta : ℝ) / 4 := by
+    positivity
+  have hinverseQuarterBeta : ((params.beta : ℝ) / 4)⁻¹ = 4 / params.beta := by
+    field_simp [hbeta.ne']
+  have htwoProduct := two_mul_le_add_mul_sq
+    (a := ‖p‖) (b := ‖g - gradient f x‖) hquarterBeta
+  rw [hinverseQuarterBeta] at htwoProduct
+  have htwoNonneg : (0 : ℝ) ≤ 2 := by
+    norm_num
+  have hyoung :
+      ‖p‖ * ‖g - gradient f x‖ ≤
+        (params.beta / 8) * ‖p‖ ^ 2 +
+          (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+    calc
+      ‖p‖ * ‖g - gradient f x‖ =
+          (2 * ‖p‖ * ‖g - gradient f x‖) / 2 := by
+        ring
+      _ ≤ ((params.beta / 4) * ‖p‖ ^ 2 +
+          (4 / params.beta) * ‖g - gradient f x‖ ^ 2) / 2 :=
+        div_le_div_of_nonneg_right htwoProduct htwoNonneg
+      _ = (params.beta / 8) * ‖p‖ ^ 2 +
+          (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+        ring
+  have hinnerNorm := real_inner_le_norm (-(g - gradient f x)) p
+  simp only [inner_neg_left, norm_neg] at hinnerNorm
+  have hinner :
+      -⟪g - gradient f x, p⟫_ℝ ≤
+        (params.beta / 8) * ‖p‖ ^ 2 +
+          (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+    have hyoungCommuted :
+        ‖g - gradient f x‖ * ‖p‖ ≤
+          (params.beta / 8) * ‖p‖ ^ 2 +
+            (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+      simpa only [mul_comm] using hyoung
+    exact hinnerNorm.trans hyoungCommuted
+  have hmodelTerm :
+      modelConstant h params.delta params.rho params.multiplierBound * ‖p‖ ^ 2 ≤
+        (3 * (params.beta : ℝ) / 8) * ‖p‖ ^ 2 :=
+    mul_le_mul_of_nonneg_right params.modelConstant_le (sq_nonneg _)
+  have hpenaltyNonneg :
+      (0 : ℝ) ≤ (params.rho / 2) * ‖fderiv ℝ c x p‖ ^ 2 := by
+    positivity
+  have hgradientIdentity : gradient f x = g - (g - gradient f x) := by
+    module
+  rw [hgradientIdentity, inner_sub_left] at hchange
+  have hchangeFinal :
+      ℒ[f, c; params.rho](nextPoint c x p, multiplier) -
+          ℒ[f, c; params.rho](x, multiplier) ≤
+        -(params.beta / 2) * ‖p‖ ^ 2 +
+          (2 / params.beta) * ‖g - gradient f x‖ ^ 2 := by
+    nlinarith
+  linarith
 
 end LALM.Correction
 

@@ -1,6 +1,8 @@
 module
 
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentMatrixEntries
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Data.Fin.Tuple.Reflection
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -86,3 +88,74 @@ theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
     finSevenMkSix]
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Descent
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.Descent
+
+/-- Each diagonal pivot for the memory-eight ADMM descent matrix at parameter `47 / 25` equals
+the matrix diagonal entry minus the sum of squared lower entries weighted by pivots at
+strictly earlier ranks. -/
+theorem pivotRecurrence (i : Fin 9 × Fin 2) :
+    candidateD i = candidateK i i - ∑ r : Fin 9 × Fin 2,
+      if coordinateRank r < coordinateRank i then
+        candidateL i r ^ 2 * candidateD r else 0 := by
+  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+  all_goals norm_num [coordinateRank]
+
+/-- For a row strictly later than the column in the memory-eight ADMM descent matrix at
+parameter `47 / 25`, the lower factor entry equals the matrix entry minus the sum of
+products of row and column lower entries weighted by strictly earlier pivots, divided by
+the column pivot. -/
+theorem lowerRecurrence (i j : Fin 9 × Fin 2) (h : coordinateRank i < coordinateRank j) :
+    candidateL j i =
+      (candidateK j i - ∑ r : Fin 9 × Fin 2,
+        if coordinateRank r < coordinateRank i then
+          candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
+  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
+  all_goals
+    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+    norm_num [coordinateRank]
+
+/-- Every computed rational LDL pivot of the memory-eight ADMM descent matrix at parameter
+`47 / 25` strictly exceeds `1 / 10000000`. -/
+theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
+  refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
+    pivotRecurrence lowerRecurrence ?_
+  intro i
+  fin_cases i <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.Descent
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Upper.Descent
+
+/-- Each diagonal pivot in the memory-eight upper-endpoint ADMM descent table equals
+the matrix diagonal entry minus the sum of squared lower entries weighted by pivots at
+strictly earlier ranks. -/
+theorem pivotRecurrence (i : Fin 9 × Fin 2) :
+    candidateD i = candidateK i i - ∑ r : Fin 9 × Fin 2,
+      if coordinateRank r < coordinateRank i then
+        candidateL i r ^ 2 * candidateD r else 0 := by
+  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+  all_goals norm_num [coordinateRank]
+
+/-- For a row of strictly higher rank than the column in the memory-eight upper-endpoint
+ADMM descent table, the lower entry equals the matrix entry minus the contributions of
+earlier pivots, divided by the column pivot. -/
+theorem lowerRecurrence (i j : Fin 9 × Fin 2) (h : coordinateRank i < coordinateRank j) :
+    candidateL j i =
+      (candidateK j i - ∑ r : Fin 9 × Fin 2,
+        if coordinateRank r < coordinateRank i then
+          candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
+  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
+  all_goals
+    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
+    norm_num [coordinateRank]
+
+/-- Every computed rational LDL pivot of the memory-eight upper-endpoint ADMM descent
+matrix strictly exceeds `1 / 10000000`. -/
+theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
+  refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
+    pivotRecurrence lowerRecurrence ?_
+  intro i
+  fin_cases i <;> norm_num
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Upper.Descent

@@ -8,6 +8,10 @@ module
 
 public import Mathlib.Analysis.Matrix.Order
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Sylvester
+public import ReasLib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -45,6 +49,74 @@ theorem posDef_of_quadraticForm_lowerBound
   apply PosDef.of_dotProduct_mulVec_pos hA
   intro x hx
   exact (mul_pos hm (dotProduct_star_self_pos_iff.mpr hx)).trans_le (hquad x)
+
+/-- A positive-definite real matrix bounds the square of the finite-product norm
+by its quadratic form, up to a uniform positive factor. -/
+theorem exists_pos_quadraticForm_lowerBound {n : ℕ} {Q : positiveDefiniteMatrices n} :
+    ∃ γ > 0, ∀ d : Fin n → ℝ, γ * ‖d‖ ^ (2 : ℕ) ≤ dotProduct d (Q *ᵥ d) := by
+  -- Normalizing any nonzero direction gives a point on the unit sphere.
+  have normalize_mem_sphere (d : Fin n → ℝ) (hd : d ≠ 0) :
+      (‖d‖)⁻¹ • d ∈ Metric.sphere (0 : Fin n → ℝ) 1 := by
+    have hnorm : ‖d‖ ≠ 0 := norm_ne_zero_iff.mpr hd
+    simp [norm_smul, hnorm]
+  by_cases hsphere_nonempty : (Metric.sphere (0 : Fin n → ℝ) 1).Nonempty
+  · let φ : (Fin n → ℝ) → ℝ := fun d ↦ dotProduct d (Q *ᵥ d)
+    have hφ_cont : Continuous φ := by
+      -- The quadratic form is continuous because it is bilinear in the vector argument.
+      dsimp [φ]
+      exact continuous_id.dotProduct (continuous_const.matrix_mulVec continuous_id)
+    obtain ⟨u, hu_sphere, hu_min⟩ :=
+      (isCompact_sphere (0 : Fin n → ℝ) 1).exists_isMinOn hsphere_nonempty hφ_cont.continuousOn
+    let γ : ℝ := φ u
+    have hu_ne : u ≠ 0 := by
+      -- A point on the unit sphere cannot be the zero vector.
+      rw [Metric.mem_sphere, dist_eq_norm] at hu_sphere
+      have hu_norm : ‖u‖ = 1 := by simpa using hu_sphere
+      exact norm_ne_zero_iff.mp (hu_norm.symm ▸ one_ne_zero)
+    have hγ_pos : 0 < γ := by
+      -- Positive definiteness makes the quadratic form strictly positive on the unit sphere.
+      dsimp [γ, φ]
+      simpa using Q.2.dotProduct_mulVec_pos hu_ne
+    refine ⟨γ, hγ_pos, ?_⟩
+    intro d
+    by_cases hd : d = 0
+    · -- The zero direction satisfies the coercive lower bound trivially.
+      simp [hd]
+    · have hd_norm_pos : 0 < ‖d‖ := norm_pos_iff.mpr hd
+      let u' : Fin n → ℝ := (‖d‖)⁻¹ • d
+      have hu'_sphere : u' ∈ Metric.sphere (0 : Fin n → ℝ) 1 :=
+        normalize_mem_sphere d hd
+      have hmin :
+          γ ≤ φ u' := by
+        -- The unit-sphere minimum bounds the normalized direction from below.
+        exact (isMinOn_iff.mp hu_min) u' hu'_sphere
+      have hscale :
+          φ u' = (‖d‖)⁻¹ * (‖d‖)⁻¹ * φ d := by
+        -- Normalization factors out two copies of `‖d‖⁻¹` from the quadratic form.
+        dsimp [φ, u']
+        simp [Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, mul_assoc]
+      have hbound :
+          γ ≤ (‖d‖)⁻¹ * (‖d‖)⁻¹ * φ d := by
+        rw [hscale] at hmin
+        exact hmin
+      have hbound' :
+          γ * ‖d‖ ^ (2 : ℕ) ≤ φ d := by
+        have hd_norm_ne : ‖d‖ ≠ 0 := ne_of_gt hd_norm_pos
+        rw [show ‖d‖ ^ (2 : ℕ) = ‖d‖ * ‖d‖ by ring]
+        have hmul :
+            γ * (‖d‖ * ‖d‖) ≤ ((‖d‖)⁻¹ * (‖d‖)⁻¹ * φ d) * (‖d‖ * ‖d‖) := by
+          exact mul_le_mul_of_nonneg_right hbound (by positivity)
+        have hright :
+            ((‖d‖)⁻¹ * (‖d‖)⁻¹ * φ d) * (‖d‖ * ‖d‖) = φ d := by
+          field_simp [hd_norm_ne]
+        simpa [φ, hright] using hmul
+      simpa [γ, φ] using hbound'
+  · refine ⟨1, zero_lt_one, ?_⟩
+    intro d
+    have hd : d = 0 := by
+      by_contra hne
+      exact hsphere_nonempty ⟨(‖d‖)⁻¹ • d, normalize_mem_sphere d hne⟩
+    simp [hd]
 
 section
 

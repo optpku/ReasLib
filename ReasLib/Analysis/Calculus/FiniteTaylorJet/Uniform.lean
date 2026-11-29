@@ -65,6 +65,68 @@ theorem remainder {m : ℕ} {f : Θ → E → F}
   -- Specialize the every-positive-coefficient remainder clause.
   exact hJ.2 C hC
 
+/-- Continuous-linear postcomposition transports a uniform finite-jet family, including
+its coefficient bounds and every-positive-coefficient Peano remainders. -/
+theorem postcompContinuousLinearMap
+    {Θ E F G : Type*}
+    [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {m : ℕ} {f : Θ → E → F}
+    {J : Θ → FiniteTaylorJet ℝ E F m} {a : E} {K : Set Θ}
+    (hJ : FiniteTaylorJet.IsUniformOn f J a K)
+    (L : F →L[ℝ] G) :
+    FiniteTaylorJet.IsUniformOn
+      (fun θ z ↦ L (f θ z))
+      (fun θ ↦ FiniteTaylorJet.postcompContinuousLinearMap L (J θ)) a K := by
+  rw [FiniteTaylorJet.IsUniformOn.spec]
+  constructor
+  · intro n
+    obtain ⟨B, hB, hbound⟩ := hJ.boundedCoeff n
+    refine ⟨‖L‖ * B, mul_nonneg (norm_nonneg L) hB, ?_⟩
+    intro θ hθ
+    rw [FiniteTaylorJet.coeff_postcompContinuousLinearMap]
+    calc
+      ‖L.compContinuousMultilinearMap ((J θ).coeff n)‖ ≤
+          ‖L‖ * ‖(J θ).coeff n‖ := by
+            exact L.norm_compContinuousMultilinearMap_le _
+      _ ≤ ‖L‖ * B :=
+        mul_le_mul_of_nonneg_left (hbound θ hθ) (norm_nonneg L)
+  · intro C hC
+    let C' := C / (‖L‖ + 1)
+    have hC' : 0 < C' := by
+      dsimp only [C']
+      have hdenPos : 0 < ‖L‖ + 1 := by
+        positivity
+      exact div_pos hC hdenPos
+    have hrem := hJ.remainder C' hC'
+    have hpost := FiniteTaylorJet.IsUniformRemainderOn.postcompContinuousLinearMap hrem L
+    have hscale : ‖L‖ * C' ≤ C := by
+      dsimp only [C']
+      have hden : 0 < ‖L‖ + 1 := by positivity
+      have hfrac : ‖L‖ / (‖L‖ + 1) ≤ 1 := by
+        apply (div_le_iff₀ hden).2
+        linarith
+      calc
+        ‖L‖ * (C / (‖L‖ + 1)) = C * (‖L‖ / (‖L‖ + 1)) := by ring
+        _ ≤ C * 1 := mul_le_mul_of_nonneg_left hfrac hC.le
+        _ = C := by ring
+    obtain ⟨δ, hδ, hbound⟩ :=
+      FiniteTaylorJet.IsUniformRemainderOn.bound hpost
+    refine (FiniteTaylorJet.IsUniformRemainderOn.spec
+      (fun θ z ↦ L (f θ z))
+      (fun θ ↦ FiniteTaylorJet.postcompContinuousLinearMap L (J θ))
+      a K C (m : ℝ)).mpr ⟨δ, hδ, ?_⟩
+    intro θ hθ h hh
+    calc
+      ‖((FiniteTaylorJet.postcompContinuousLinearMap L (J θ)).remainder
+          (fun z ↦ L (f θ z)) a h)‖ ≤
+          (‖L‖ * C') * ‖h‖ ^ (m : ℝ) := hbound θ hθ h hh
+      _ ≤ C * ‖h‖ ^ (m : ℝ) :=
+        mul_le_mul_of_nonneg_right hscale
+          (Real.rpow_nonneg (norm_nonneg h) (m : ℝ))
+
 /-- At every parameter in the uniformity set, the function value at the base
 equals the constant coefficient of its jet. -/
 theorem value_eq_constantCoeff {m : ℕ} {f : Θ → E → F}
@@ -598,7 +660,7 @@ private lemma norm_mulPowerSeries_le {A : Type*} [NormedRing A] [NormedAlgebra �
           | succ n =>
               rw [ContinuousLinearMap.fpowerSeriesBilinear_apply_add_three]
               have hnonneg : (0 : ℝ) ≤ B ^ 2 + 2 * B + 1 := by positivity
-              simpa only [norm_zero] using hnonneg
+              rw [ContinuousMultilinearMap.opNorm_zero]; exact hnonneg
 
 /-- The iterated derivative of multiplication is bounded by the factorial
 times the corresponding explicit power-series coefficient. -/

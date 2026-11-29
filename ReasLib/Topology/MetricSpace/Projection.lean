@@ -1,35 +1,13 @@
 module
 
 public import Mathlib.Logic.ExistsUnique
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import ReasLib.Set.Graph
+public import ReasLib.Topology.MetricSpace.BestApproximation
 
 @[expose] public section
 
 universe u
 
 variable {X : Type u} [PseudoMetricSpace X]
-
-/-- A point `p` is a best approximation to `x` from `C` when it lies in `C` and
-realizes the distance from `x` to `C`. -/
-abbrev IsBestApproximation (x : X) (C : Set X) (p : X) : Prop :=
-  p ∈ C ∧ dist x p = Metric.infDist x C
-
-/-- The set-valued projector onto `C` sends `x` to the set of best
-approximations to `x` from `C`. -/
-def setValuedProjector (C : Set X) : SetValuedOperator X X :=
-  fun x ↦ {p | IsBestApproximation x C p}
-
-/-- Membership in the set-valued projector is exactly the best-approximation property. -/
-@[simp] theorem mem_setValuedProjector_iff {C : Set X} {x p : X} :
-    p ∈ setValuedProjector C x ↔ IsBestApproximation x C p :=
-  Iff.rfl
-
-/-- A best approximation is exactly a point of `C` whose distance to `x`
-equals `Metric.infDist x C`. -/
-@[simp] theorem isBestApproximation_iff_mem_and_dist_eq_infDist (x : X) (C : Set X) (p : X) :
-    IsBestApproximation x C p ↔ p ∈ C ∧ dist x p = Metric.infDist x C :=
-  Iff.rfl
 
 /-- A set is proximinal when every point of the ambient space has at least one
 best approximation in that set. -/
@@ -131,6 +109,38 @@ theorem projectionPoint_isBestApproximation (C : Set X) (hC : IsChebyshev C) (x 
 theorem eq_projectionPoint_of_isBestApproximation (C : Set X) (hC : IsChebyshev C) {x p : X}
     (hp : IsBestApproximation x C p) : p = projectionPoint C hC x :=
   (hC x).unique hp (projectionPoint_isBestApproximation C hC x)
+
+/-- Every member of a Chebyshev set is fixed by its projection, since it realizes distance zero
+to the set. -/
+theorem IsChebyshev.projectionPoint_eq_self_of_mem {C : Set X} (hC : IsChebyshev C)
+    {x : X} (hx : x ∈ C) : projectionPoint C hC x = x := by
+  have hbest : IsBestApproximation x C x := ⟨hx, (dist_self x).trans
+    (Metric.infDist_zero_of_mem hx).symm⟩
+  exact (eq_projectionPoint_of_isBestApproximation C hC hbest).symm
+
+/-- In a Chebyshev set `C`, every member distinct from the projection of `x` onto `C`
+is strictly farther from `x` than the projection is. -/
+theorem IsChebyshev.dist_projectionPoint_lt_dist_of_mem_ne {C : Set X} (hC : IsChebyshev C) {x y : X}
+    (hy : y ∈ C) (hy_ne : y ≠ projectionPoint C hC x) :
+    dist x (projectionPoint C hC x) < dist x y := by
+  -- The projection realizes the infimum distance, so it is never farther than another point of `C`.
+  have hle : dist x (projectionPoint C hC x) ≤ dist x y := by
+    calc
+      dist x (projectionPoint C hC x) = Metric.infDist x C := by
+        exact (projectionPoint_isBestApproximation C hC x).2
+      _ ≤ dist x y := Metric.infDist_le_dist_of_mem hy
+  -- Equality would make `y` another best approximation, contradicting uniqueness.
+  refine lt_of_le_of_ne hle ?_
+  intro hdist_eq
+  have hy_best : IsBestApproximation x C y := by
+    refine ⟨hy, ?_⟩
+    calc
+      dist x y = dist x (projectionPoint C hC x) := hdist_eq.symm
+      _ = Metric.infDist x C := by
+        exact (projectionPoint_isBestApproximation C hC x).2
+  have hy_proj : y = projectionPoint C hC x :=
+    eq_projectionPoint_of_isBestApproximation C hC hy_best
+  exact hy_ne hy_proj
 
 /-- For a Chebyshev set, each value of the set-valued projector is the singleton consisting of the
 chosen projection point. -/

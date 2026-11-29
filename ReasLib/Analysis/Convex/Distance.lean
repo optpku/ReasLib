@@ -140,3 +140,84 @@ theorem convexOn_infDist (C : Set E) (hC : Convex ℝ C) :
 end
 
 end
+
+section
+
+variable {X : Type*} [SeminormedAddCommGroup X]
+
+/-- The extended indicator plus the norm of the displacement is the norm on
+the set and `⊤` outside it. -/
+lemma extendedIndicator_add_norm_eq_if {C : Set X} (x z : X) :
+    extendedIndicator C z + (‖x - z‖ : EReal) =
+      (by
+        classical
+        exact if z ∈ C then (‖x - z‖ : EReal) else ⊤) := by
+  classical
+  by_cases hz : z ∈ C
+  · simp [hz]
+  · rw [extendedIndicator_of_not_mem hz, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+    rw [if_neg hz]
+
+/-- The infimal convolution of the norm with an extended indicator is the
+extended-real infimum of the norms of displacements to points of the set. -/
+lemma infimal_convolution_norm_extendedIndicator_eq_sInf_range {C : Set X}
+    (x : X) :
+    ((fun y : X => (‖y‖ : EReal)) □ extendedIndicator C) x =
+      sInf (Set.range (fun z : C => (‖x - z‖ : EReal))) := by
+  rw [infimal_convolution_eq_sInf_param]
+  apply le_antisymm
+  · refine le_sInf ?_
+    rintro _ ⟨z, rfl⟩
+    exact sInf_le ⟨z, by rw [extendedIndicator_of_mem z.property, zero_add]⟩
+  · refine le_sInf ?_
+    rintro _ ⟨z, rfl⟩
+    by_cases hz : z ∈ C
+    · rw [extendedIndicator_of_mem hz, zero_add]
+      exact sInf_le (Set.mem_range_self (⟨z, hz⟩ : C))
+    · rw [extendedIndicator_of_not_mem hz, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+      exact le_top
+
+
+/-- The extended-real infimum of the norms of displacements to a nonempty set
+equals the point-to-set distance. -/
+lemma sInf_range_norm_eq_infDist {C : Set X} (hCne : C.Nonempty) :
+    ∀ x : X,
+      sInf (Set.range (fun z : C => ((‖x - z‖ : Real) : EReal))) =
+        ((Metric.infDist x C : Real) : EReal) := by
+  classical
+  intro x
+  set S : Set EReal := Set.range (fun z : C => ((‖x - z‖ : Real) : EReal))
+  have hle : ((Metric.infDist x C : Real) : EReal) ≤ sInf S := by
+    refine le_sInf ?_
+    intro r hr
+    rcases hr with ⟨z, rfl⟩
+    have hle' : Metric.infDist x C ≤ dist x z :=
+      Metric.infDist_le_dist_of_mem z.property
+    have hle'' :
+        ((Metric.infDist x C : Real) : EReal) ≤ ((dist x z : Real) : EReal) :=
+      (EReal.coe_le_coe_iff).2 hle'
+    simpa [dist_eq_norm, S] using hle''
+  have hle' : sInf S ≤ ((Metric.infDist x C : Real) : EReal) := by
+    refine (EReal.le_of_forall_lt_iff_le).1 ?_
+    intro z hz
+    have hz' : Metric.infDist x C < z := (EReal.coe_lt_coe_iff).1 (by simpa using hz)
+    rcases (Metric.infDist_lt_iff (x := x) (s := C) hCne).1 hz' with ⟨y, hyC, hdist⟩
+    have hmem : ((‖x - y‖ : Real) : EReal) ∈ S := by
+      exact ⟨⟨y, hyC⟩, rfl⟩
+    have hle_s : sInf S ≤ ((‖x - y‖ : Real) : EReal) := sInf_le hmem
+    have hlt : ((‖x - y‖ : Real) : EReal) < (z : EReal) := by
+      have hdist' : ‖x - y‖ < z := by
+        simpa [dist_eq_norm] using hdist
+      exact (EReal.coe_lt_coe_iff).2 hdist'
+    exact hle_s.trans hlt.le
+  exact le_antisymm hle' hle
+
+/-- For a nonempty set, the infimal convolution of the norm with its extended
+indicator equals the real point-to-set distance coerced to `EReal`. -/
+lemma infimal_convolution_norm_extendedIndicator_eq_infDist {C : Set X}
+    (hCne : C.Nonempty) (x : X) :
+    ((fun y : X => (‖y‖ : EReal)) □ extendedIndicator C) x =
+      (Metric.infDist x C : EReal) := by
+  rw [infimal_convolution_norm_extendedIndicator_eq_sInf_range, sInf_range_norm_eq_infDist hCne]
+
+end

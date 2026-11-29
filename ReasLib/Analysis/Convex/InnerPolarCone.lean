@@ -124,6 +124,31 @@ theorem mem_polarCone_iff_forall_inner_nonpos {C : Set 𝓗} {u : 𝓗} :
     rw [← EReal.coe_zero, EReal.coe_le_coe_iff]
     exact hu x hx
 
+/-- The negative polar cone of the whole real inner product space is the singleton `{0}`. -/
+theorem polarCone_univ_eq_singleton_zero :
+    (univ : Set 𝓗)ᵒ⊖ = ({0} : Set 𝓗) := by
+  ext u
+  rw [mem_polarCone_iff_forall_inner_nonpos, Set.mem_singleton_iff]
+  constructor
+  · intro hu
+    -- Testing at `u` forces its squared norm to vanish.
+    have huu : ⟪u, u⟫_ℝ ≤ 0 := hu u (Set.mem_univ u)
+    exact inner_self_eq_zero.mp (le_antisymm huu (real_inner_self_nonneg (x := u)))
+  · rintro rfl
+    intro y _
+    simp
+
+/-- The negative polar cone of the singleton `{0}` is the whole real inner product space. -/
+theorem polarCone_singleton_zero_eq_univ :
+    ({0} : Set 𝓗)ᵒ⊖ = (univ : Set 𝓗) := by
+  ext u
+  rw [mem_polarCone_iff_forall_inner_nonpos]
+  constructor
+  · intro _
+    exact Set.mem_univ u
+  · intro _ y hy
+    rw [Set.mem_singleton_iff.mp hy, inner_zero_left]
+
 /-- The orthogonal set of `C` is contained in its polar cone, since vanishing inner products
 are nonpositive. -/
 theorem orthogonalSet_subset_polarCone (C : Set 𝓗) : orthogonalSet C ⊆ polarCone C := by

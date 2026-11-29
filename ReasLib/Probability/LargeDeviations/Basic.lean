@@ -36,6 +36,15 @@ instance positiveParameterFilter_neBot : NeBot positiveParameterFilter := by
     simpa only [PositiveParameter, Subtype.range_coe] using
       (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ)))
 
+/-- Coercion to the reals sends the positive-parameter filter to the right-neighborhood
+filter at zero. -/
+theorem positiveParameterFilter_map_coe :
+    Filter.map ((↑) : PositiveParameter → ℝ) positiveParameterFilter = 𝓝[>] (0 : ℝ) := by
+  rw [positiveParameterFilter]
+  refine Filter.map_comap_of_mem ?_
+  simpa only [PositiveParameter, Subtype.range_coe] using
+    (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
+
 variable {E : Type u} [MeasurableSpace E]
 
 /-- The scaled logarithmic mass `εᵢ log μᵢ(s)` associated with a reindexing `i ↦ εᵢ > 0`. -/

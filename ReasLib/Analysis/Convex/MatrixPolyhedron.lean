@@ -32,6 +32,18 @@ theorem is_polyhedron_iff {P : Set (Fin n → ℝ)} :
         P = primal_feasible_region A b := by
   rfl
 
+/-- The empty set in `ℝ^n` is a polyhedron, cut out by the infeasible inequality `0 ≤ -1`. -/
+lemma is_polyhedron.empty : is_polyhedron (∅ : Set (Fin n → ℝ)) := by
+  refine is_polyhedron_iff.mpr ⟨1, 0, fun _ ↦ -1, ?_⟩
+  ext x
+  rw [mem_primal_feasible_region_iff]
+  constructor
+  · exact False.elim
+  · intro hx
+    have h := hx (0 : Fin 1)
+    simp at h
+    exact (by linarith : False).elim
+
 /-- Every polyhedron defined by a finite system of real linear inequalities is convex. -/
 lemma is_polyhedron.convex
     {n : ℕ} {P : Set (Fin n → ℝ)} (hP : is_polyhedron P) :
@@ -159,6 +171,33 @@ lemma smul_mem_matrix_cone
   have hscaled : a • (A *ᵥ x) ≤ a • (0 : Fin _ → ℝ) :=
     smul_le_smul_of_nonneg_left hx ha
   simpa [Matrix.mulVec_smul] using hscaled
+
+/-- The origin belongs to the feasible region of a homogeneous matrix system. -/
+lemma matrix_polyhedral_cone_zero_mem {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+    (0 : Fin n → ℝ) ∈ primal_feasible_region A 0 :=
+  zero_mem_matrix_cone (A := A) rfl
+
+/-- The feasible region of a homogeneous matrix system is closed under addition. -/
+lemma Matrix.add_mem_homogeneous_region {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+    {x y : Fin n → ℝ}
+    (hx : x ∈ primal_feasible_region A 0) (hy : y ∈ primal_feasible_region A 0) :
+    x + y ∈ primal_feasible_region A 0 := by
+  intro i
+  simpa [Matrix.mulVec_add] using add_le_add (hx i) (hy i)
+
+/-- The feasible region of a homogeneous matrix system is closed under nonnegative scaling. -/
+lemma matrix_polyhedral_cone_nonneg_smul_mem {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+    {x : Fin n → ℝ} (hx : x ∈ primal_feasible_region A 0) {a : ℝ} (ha : 0 ≤ a) :
+    a • x ∈ primal_feasible_region A 0 :=
+  smul_mem_matrix_cone (A := A) rfl hx ha
+
+/-- The cone with carrier given by the homogeneous matrix inequalities `A *ᵥ x ≤ 0`. -/
+@[expose] def matrix_polyhedral_cone_pointedCone {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℝ) : PointedCone ℝ (Fin n → ℝ) where
+  carrier := primal_feasible_region A 0
+  zero_mem' := matrix_polyhedral_cone_zero_mem A
+  add_mem' := Matrix.add_mem_homogeneous_region A
+  smul_mem' := fun a _ hx ↦ matrix_polyhedral_cone_nonneg_smul_mem A hx a.2
 
 /-- The lineality space of a nonempty polyhedron is the kernel of its
 defining matrix. -/

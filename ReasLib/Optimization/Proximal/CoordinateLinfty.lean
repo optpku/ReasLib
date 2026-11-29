@@ -16,20 +16,6 @@ section
 
 variable {ι : Type*} [Fintype ι]
 
-
-/-- The auxiliary seminorm whose value at `x` is the coordinate
-`ℓ∞` norm `‖x.ofLp‖`. -/
-def coordinateLinftySeminorm : Seminorm ℝ (EuclideanSpace ℝ ι) :=
-  (normSeminorm ℝ (WithLp (⊤ : ENNReal) (ι → ℝ))).comp
-    (((WithLp.linearEquiv (p := (⊤ : ENNReal)) (K := ℝ) (V := ι → ℝ)).symm.toLinearMap).comp
-      ((WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := ι → ℝ)).toLinearMap))
-
-/-- Evaluating `coordinateLinftySeminorm` recovers the coordinate
-`ℓ∞` norm. -/
-@[simp] lemma coordinateLinftySeminorm_apply (x : EuclideanSpace ℝ ι) :
-    coordinateLinftySeminorm x = ‖x.ofLp‖ := by
-  simp [coordinateLinftySeminorm]
-
 /-- The real sign always has norm at most `1`. -/
 lemma real_sign_norm_le_one (r : ℝ) : ‖Real.sign r‖ ≤ 1 := by
   rcases lt_trichotomy r 0 with hneg | rfl | hpos

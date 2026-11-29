@@ -74,4 +74,40 @@ theorem is_randomized_generalized_block_conditional_gradient_trajectory_step
         ((t k : ℝ) • (point k - x k (sampled_block k))) :=
   h.2.2 k
 
+/-- A randomized block conditional-gradient process satisfies the realized trajectory laws on
+every sample path, and a deterministic block point rule selects its minimizers from the current
+iterate and sampled block. -/
+structure IsGeneratedByRandomizedBlockConditionalGradient
+    {Ξ : Type*}
+    (g : (i : ι) → Ei i → EReal)
+    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)
+    (x : ℕ → Ξ → PiLp 2 Ei)
+    (sampled_block : ℕ → Ξ → ι)
+    (point : (k : ℕ) → (ω : Ξ) → Ei (sampled_block k ω))
+    (t : ℕ → Set.Icc (0 : ℝ) 1) : Prop where
+  /-- Every sample path is a realized block conditional-gradient trajectory. -/
+  trajectory :
+    ∀ ω, is_randomized_generalized_block_conditional_gradient_trajectory
+      g block_gradient (fun n ↦ x n ω) (fun n ↦ sampled_block n ω) (fun n ↦ point n ω) t
+  /-- A deterministic block point rule selects the realized minimizer. -/
+  point_rule :
+    ∃ pointRule : (i : ι) → PiLp 2 Ei → Ei i,
+      ∀ n ω, point n ω = pointRule (sampled_block n ω) (x n ω)
+
+/-- Construct a generated process from the trajectory law on each sample path and a deterministic
+rule for selecting the sampled block's minimizer. -/
+def IsGeneratedByRandomizedBlockConditionalGradient.of_clauses
+    {Ξ : Type*}
+    {g : (i : ι) → Ei i → EReal}
+    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+    {x : ℕ → Ξ → PiLp 2 Ei} {sampled_block : ℕ → Ξ → ι}
+    {point : (k : ℕ) → (ω : Ξ) → Ei (sampled_block k ω)}
+    {t : ℕ → Set.Icc (0 : ℝ) 1}
+    (trajectory : ∀ ω, is_randomized_generalized_block_conditional_gradient_trajectory
+      g block_gradient (fun n ↦ x n ω) (fun n ↦ sampled_block n ω) (fun n ↦ point n ω) t)
+    (point_rule : ∃ pointRule : (i : ι) → PiLp 2 Ei → Ei i,
+      ∀ n ω, point n ω = pointRule (sampled_block n ω) (x n ω)) :
+    IsGeneratedByRandomizedBlockConditionalGradient g block_gradient x sampled_block point t :=
+  ⟨trajectory, point_rule⟩
+
 end

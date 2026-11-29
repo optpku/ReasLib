@@ -289,4 +289,31 @@ theorem coverPresentation
   · -- The aggregated right-hand side floors to `|C| - 1` by the normalized excess bound.
     exact floor_aggregateRhs_eq a b C hC h hhC
 
+
+/-- If a coefficient vector already has a knapsack Chvatal
+presentation, then lowering it coordinatewise preserves the same right-hand side by increasing
+only the lower-bound multipliers. -/
+theorem presentation_of_le
+    (a : Fin n → ℕ)
+    (b : ℕ)
+    (coeff coeff' : Fin n → ℝ)
+    (rhs : ℕ)
+    (hcoeff : IsKnapsackChvatalPresentation a b coeff rhs)
+    (hle : ∀ j, coeff' j ≤ coeff j) :
+    IsKnapsackChvatalPresentation a b coeff' rhs := by
+  rcases hcoeff with ⟨u₀, u, v, hu₀, hu, hv, hcoeff_eq, hrhs⟩
+  let w : Fin n → ℝ := fun j ↦ coeff j - coeff' j
+  have hw_nonneg : ∀ j, 0 ≤ w j := by
+    intro j
+    exact sub_nonneg.mpr (hle j)
+  refine ⟨u₀, u, fun j ↦ v j + w j, hu₀, hu, ?_, ?_, hrhs⟩
+  · -- The new lower-bound multipliers stay nonnegative because we only add slack.
+    intro j
+    exact add_nonneg (hv j) (hw_nonneg j)
+  · -- Subtracting the added slack lowers the coefficient vector to `coeff'`.
+    funext j
+    have hcoeff_j := congrFun hcoeff_eq j
+    dsimp [w]
+    linarith
+
 end KnapsackChvatal

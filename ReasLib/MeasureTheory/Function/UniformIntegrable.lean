@@ -499,6 +499,35 @@ theorem comp (hf : UniformIntegrable f p μ) (k : κ → ι) :
   obtain ⟨δ, hδ, hbound⟩ := hsmall hε
   exact ⟨δ, hδ, fun j s hs hμs ↦ hbound (k j) s hs hμs⟩
 
+/-- If a family is uniformly integrable at a positive real exponent, the pointwise powers of
+its norms at that exponent form a uniformly integrable family at exponent `1`. -/
+theorem norm_rpow {r : ℝ} (hf : UniformIntegrable f (ENNReal.ofReal r) μ) (hr : 0 < r) :
+    UniformIntegrable (fun i x ↦ ‖f i x‖ ^ r) 1 μ := by
+  have hcont : Continuous (fun x : β ↦ ‖x‖ ^ r) :=
+    continuous_norm.rpow_const fun _ ↦ Or.inr hr.le
+  have hnorm (g : α → β) :
+      eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ = eLpNorm g (ENNReal.ofReal r) μ ^ r := by
+    simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := μ) g hr
+  obtain ⟨C, hC⟩ := hf.2.2
+  refine ⟨fun i ↦ hcont.comp_aestronglyMeasurable (hf.aestronglyMeasurable i),
+    ?_, C ^ r, fun i ↦ ?_⟩
+  · intro ε hε
+    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable (Real.rpow_pos_of_pos hε r⁻¹)
+    refine ⟨δ, hδ, fun i s hs hμs ↦ ?_⟩
+    have hindicator :
+        s.indicator (fun x ↦ ‖f i x‖ ^ r) = fun x ↦ ‖s.indicator (f i) x‖ ^ r := by
+      funext x
+      by_cases hx : x ∈ s <;> simp [hx, Real.zero_rpow hr.ne']
+    rw [hindicator, hnorm]
+    calc
+      _ ≤ (ENNReal.ofReal (ε ^ r⁻¹)) ^ r :=
+        ENNReal.rpow_le_rpow (hbound i s hs hμs) hr.le
+      _ = ENNReal.ofReal ε := by
+        rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg hε.le _) hr.le,
+          ← Real.rpow_mul hε.le, inv_mul_cancel₀ hr.ne', Real.rpow_one]
+  · rw [hnorm, ENNReal.coe_rpow_of_nonneg C hr.le]
+    exact ENNReal.rpow_le_rpow (hC i) hr.le
+
 /-- The pointwise sum of two uniformly integrable families with the same index is uniformly
 integrable for `1 ≤ p`. Minkowski's inequality combines their small-set and global bounds. -/
 theorem add (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :

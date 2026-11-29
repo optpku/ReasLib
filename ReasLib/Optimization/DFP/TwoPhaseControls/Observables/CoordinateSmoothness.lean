@@ -22,16 +22,8 @@ open scoped EuclideanSpace Nat ContDiff
 namespace DFP.TwoLeg
 
 /-- The explicitly ordered vector of the thirteen real observable coordinates. -/
-def observableCoordinates (x : ℝ × ℝ × ℝ) : Fin 13 → ℝ :=
-  let observable := observableMap x
-  ![observable.amplitudeRatio, observable.frameAngleIncrement,
-    observable.halfCenterDisplacement 0, observable.halfCenterDisplacement 1,
-    observable.fullCenterDisplacement 0, observable.fullCenterDisplacement 1,
-    observable.firstEndpointAngleIncrement.toReal,
-    observable.secondEndpointAngleIncrement.toReal,
-    observable.firstStepNorm, observable.secondStepNorm,
-    observable.initialGradientNorm, observable.intermediateGradientNorm,
-    observable.finalGradientNorm]
+@[expose] def observableCoordinates (x : ℝ × ℝ × ℝ) : Fin 13 → ℝ :=
+  (observableMap x).coordinates
 
 /-- The explicitly ordered vector of all thirteen real observable coordinates is smooth to every
 order at the common canceled base state. -/

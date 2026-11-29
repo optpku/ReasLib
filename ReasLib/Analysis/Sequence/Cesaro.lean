@@ -24,6 +24,16 @@ variable {Ω : Type*}
 theorem Cesaro.average_apply (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
     Cesaro.average X n ω = (∑ i ∈ Finset.Icc 1 (n + 1), X i ω) / (n + 1 : ℝ) := rfl
 
+/-- The zero-based Cesàro average of the first `n + 1` coordinates of a real-valued process. -/
+@[expose] noncomputable def Cesaro.prefixAverage (X : ℕ → Ω → ℝ) (n : ℕ) : Ω → ℝ :=
+  fun ω ↦ ((n + 1 : ℕ) : ℝ)⁻¹ * ∑ i ∈ Finset.range (n + 1), X i ω
+
+/-- The zero-based Cesàro average is the sum over coordinates `0` through `n` multiplied by
+the inverse of `n + 1`. -/
+theorem Cesaro.prefixAverage_def (X : ℕ → Ω → ℝ) (n : ℕ) :
+    Cesaro.prefixAverage X n =
+      fun ω ↦ ((n + 1 : ℕ) : ℝ)⁻¹ * ∑ i ∈ Finset.range (n + 1), X i ω := rfl
+
 /-- The Cesàro average obtained by deleting the first `N` summands but
 keeping the original denominator `n + 1`. -/
 @[expose] noncomputable def Cesaro.tailAverage (X : ℕ → Ω → ℝ) (N n : ℕ) (ω : Ω) : ℝ :=

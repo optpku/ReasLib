@@ -4,9 +4,12 @@ public import ReasLib.Analysis.Normed.Lp.CausalResolvent
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 @[expose] public section
+
+open scoped ENNReal
 
 namespace ADMM.UnitCircle.Causal
 
@@ -103,5 +106,96 @@ theorem feedbackOperator_prefix_norm_le {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α 
   have h := (truncate_pair_norm_le (feedbackOperator α γ y) T).trans
     (add_le_add hF hJ)
   convert! h using 1 <;> dsimp [A] <;> ring
+
+/-- The zero-state multiplier memory from the two output blocks. -/
+def zeroStateMemory (α : ℝ) (y : ℕ → Fin 2 → E) : ℕ → E :=
+  (fun k ↦ y k 0 - y k 1) + causalResolvent α (fun k ↦ y k 0 - y k 1)
+
+/-- Scaling the one-step delay of the zero-state memory by `α` recovers the
+strictly causal resolvent of the two-block difference. -/
+theorem zeroStateMemory_delay (α : ℝ) (y : ℕ → Fin 2 → E) (k : ℕ) :
+    α • delay (zeroStateMemory α y) k =
+      causalResolvent α (fun j ↦ y j 0 - y j 1) k := by
+  cases k with
+  | zero => simp
+  | succ k => rfl
+
+/-- The memory minus its scaled delay recovers the current difference between
+the first and second input blocks. -/
+theorem zeroStateMemory_difference (α : ℝ) (y : ℕ → Fin 2 → E) (k : ℕ) :
+    zeroStateMemory α y k - α • delay (zeroStateMemory α y) k = y k 0 - y k 1 := by
+  rw [zeroStateMemory_delay]
+  change (y k 0 - y k 1) + _ - _ = _
+  module
+
+/-- The memory plus its delay scaled by `(γ - 1) * α` equals the second
+coordinate of the feedback residual. -/
+theorem zeroStateMemory_multiplier (α γ : ℝ) (y : ℕ → Fin 2 → E) (k : ℕ) :
+    zeroStateMemory α y k + ((γ - 1) * α) • delay (zeroStateMemory α y) k =
+      feedbackOperator α γ y k 1 - y k 1 := by
+  rw [mul_smul, zeroStateMemory_delay, feedbackOperator_second]
+  change (y k 0 - y k 1) + _ + _ = _
+  module
+
+/-- The negative discounted difference of the second input block, minus the
+multiplier combination, equals the first coordinate of the feedback residual. -/
+theorem zeroStateMemory_normal_first (α γ : ℝ) (y : ℕ → Fin 2 → E) (k : ℕ) :
+    -(y k 1 - α • delay (fun j ↦ y j 1) k) -
+      (zeroStateMemory α y k + ((γ - 1) * α) • delay (zeroStateMemory α y) k) =
+      feedbackOperator α γ y k 0 - y k 0 := by
+  rw [zeroStateMemory_multiplier, feedbackOperator_second, feedbackOperator_first]
+  module
+
+/-- For `0 ≤ α < 1`, the zero-state multiplier memory of a square-summable
+two-block sequence is square summable. -/
+theorem zeroStateMemory_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (y : ℕ → Fin 2 → E) (hy : Memℓp y 2) : Memℓp (zeroStateMemory α y) 2 := by
+  have hq : Memℓp (fun k ↦ y k 0) 2 := hy.mono' (fun k ↦ norm_le_pi_norm (y k) 0)
+  have hη : Memℓp (fun k ↦ y k 1) 2 := hy.mono' (fun k ↦ norm_le_pi_norm (y k) 1)
+  have hd : Memℓp (fun k ↦ y k 0 - y k 1) 2 := hq.sub hη
+  exact hd.add (causalResolvent_memℓp hα0 hα1 _ hd)
+
+/-- State order is `(eta,w)`, matching the supply symbol's two columns. -/
+def zeroState (α : ℝ) (y : ℕ → Fin 2 → E) (k : ℕ) : Fin 2 → E :=
+  fun i ↦ if i = 0 then y k 1 else zeroStateMemory α y k
+
+/-- For `0 ≤ α < 1`, the ordered zero-state sequence of a square-summable
+two-block input is square summable. -/
+theorem zeroState_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (y : ℕ → Fin 2 → E) (hy : Memℓp y 2) : Memℓp (zeroState α y) 2 := by
+  apply memℓp_pair
+  · simpa [zeroState] using
+      hy.mono' (fun k ↦ norm_le_pi_norm (y k) 1)
+  · simpa [zeroState] using
+      zeroStateMemory_memℓp hα0 hα1 y hy
+
+/-- For `0 ≤ α < 1`, the linear feedback preserves square summability.
+The uniform finite-prefix bound uses gain `1 + α + 4 * |γ| * (α / (1 - α))`. -/
+theorem feedbackOperator_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (γ : ℝ) (y : ℕ → Fin 2 → E) (hy : Memℓp y 2) :
+    Memℓp (feedbackOperator α γ y) 2 := by
+  let L := 1 + α + 4 * |γ| * (α / (1 - α))
+  have hL : 0 ≤ L := by dsimp [L]; positivity
+  apply memℓp_of_truncate_norm_le
+    (B := L * ‖(⟨y, hy⟩ : lp (fun _ : ℕ ↦ Fin 2 → E) 2)‖)
+  intro T
+  exact (feedbackOperator_prefix_norm_le hα0 hα1 γ y T).trans
+    (mul_le_mul_of_nonneg_left
+      (truncate_norm_le T (⟨y, hy⟩ : lp (fun _ : ℕ ↦ Fin 2 → E) 2)) hL)
+
+/-- For `0 ≤ α < 1`, the full ℓ₂ norm of the feedback output is bounded by
+`1 + α + 4 * |γ| * (α / (1 - α))` times the input norm. -/
+theorem feedbackOperator_norm_le {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (γ : ℝ) (y : ℕ → Fin 2 → E) (hy : Memℓp y 2) :
+    ‖(⟨feedbackOperator α γ y, feedbackOperator_memℓp hα0 hα1 γ y hy⟩ :
+      lp (fun _ : ℕ ↦ Fin 2 → E) 2)‖ ≤
+      (1 + α + 4 * |γ| * (α / (1 - α))) *
+        ‖(⟨y, hy⟩ : lp (fun _ : ℕ ↦ Fin 2 → E) 2)‖ := by
+  apply norm_le_of_truncate_norm_le
+  intro T
+  have hL : 0 ≤ 1 + α + 4 * |γ| * (α / (1 - α)) := by positivity
+  exact (feedbackOperator_prefix_norm_le hα0 hα1 γ y T).trans
+    (mul_le_mul_of_nonneg_left
+      (truncate_norm_le T (⟨y, hy⟩ : lp (fun _ : ℕ ↦ Fin 2 → E) 2)) hL)
 
 end ADMM.UnitCircle.Causal

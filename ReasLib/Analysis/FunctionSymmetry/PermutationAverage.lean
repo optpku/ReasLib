@@ -5,6 +5,7 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Data.Real.Basic
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
+public import ReasLib.Analysis.Sequence.Cesaro
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Tactic.FieldSimp
@@ -165,6 +166,21 @@ theorem exchangeableAverage_apply_zero (n : ℕ+) :
             rw [hfactorial]
     _ = (∑ i : Fin (n : ℕ), x i) / (n : ℝ) := by
           field_simp [hn_ne_zero, hfactorial_ne_zero]
+
+/-- Pulling back the permutation average of the first-coordinate functional along the
+sample-sequence map gives the zero-based Cesàro average of the first `n + 1` coordinates. -/
+theorem exchangeableAverage_zero_comp_swap_eq_prefixAverage
+    {Ω : Type*} (X : ℕ → Ω → ℝ) (n : ℕ) :
+    exchangeableAverage (n + 1) (fun x ↦ x 0) ∘ Function.swap X = Cesaro.prefixAverage X n := by
+  funext ω
+  have h := congrArg (fun f ↦ f (Function.swap X ω))
+    (exchangeableAverage_apply_zero ⟨n + 1, Nat.succ_pos n⟩)
+  calc
+    (exchangeableAverage (n + 1) (fun x ↦ x 0) ∘ Function.swap X) ω =
+        (∑ i : Fin (n + 1), X i ω) / ((n + 1 : ℕ) : ℝ) := h
+    _ = Cesaro.prefixAverage X n ω := by
+      rw [Cesaro.prefixAverage_def, Fin.sum_univ_eq_sum_range (fun i : ℕ ↦ X i ω),
+        div_eq_mul_inv, mul_comm]
 
 -- Proof sketch: composing the permutation average with another permutation of the first `n`
 -- coordinates just reindexes the finite sum over `Equiv.Perm (Fin n)`.

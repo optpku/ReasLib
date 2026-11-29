@@ -34,7 +34,7 @@ namespace Run
 /-- The deterministic residual-complexity constant `C_det`, independent of the
 iteration budget and target tolerance. -/
 @[expose] noncomputable def residualComplexityConstant
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) : ℝ :=
   Residual.deterministicComplexityConstant
     (residualComparisonConstant h params.delta params.beta params.rho params.multiplierBound)
@@ -43,7 +43,7 @@ iteration budget and target tolerance. -/
 /-- The deterministic complexity constant is the residual comparison coefficient
 times the squared radius plus the scaled Lyapunov gap inside the same factor. -/
 theorem residualComplexityConstant_def
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     residualComplexityConstant h params run =
       residualComparisonConstant h params.delta params.beta params.rho
@@ -54,7 +54,7 @@ theorem residualComplexityConstant_def
 /-- Under the deterministic-region condition, the deterministic complexity
 constant is nonnegative. -/
 theorem residualComplexityConstant_nonneg
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     0 ≤ residualComplexityConstant h params run := by
@@ -78,14 +78,14 @@ theorem residualComplexityConstant_nonneg
 /-- A concrete deterministic iteration budget satisfying the residual threshold,
 with two initial iterations included so that the sampled interval is nonempty. -/
 @[expose] noncomputable def residualIterationBudget
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (ε : ℝ≥0) : ℕ :=
   Nat.ceil (residualComplexityConstant h params run * (ε : ℝ)⁻¹ ^ 2) + 2
 
 /-- The deterministic iteration budget is the ceiling of the exact residual
 threshold, followed by two iterations ensuring a nonempty output range. -/
 theorem residualIterationBudget_def
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (ε : ℝ≥0) :
     residualIterationBudget h params run ε =
       Nat.ceil (residualComplexityConstant h params run * (ε : ℝ)⁻¹ ^ 2) + 2 := rfl
@@ -93,7 +93,7 @@ theorem residualIterationBudget_def
 /-- The concrete budget is at least two and meets the exact residual threshold
 against the budget minus one. -/
 theorem residualIterationBudget_spec
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (ε : ℝ≥0) :
     2 ≤ residualIterationBudget h params run ε ∧
       residualComplexityConstant h params run * (ε : ℝ)⁻¹ ^ 2 ≤
@@ -194,7 +194,7 @@ namespace Run
 /-- Lyapunov descent telescopes to a bound on all
 sampled squared primal steps. -/
 private lemma summedStepSq_le_lyapunovGap
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (K : ℕ) (hK : 2 ≤ K) (h_prefix : run.IsAdmissiblePrefix h K) :
     (∑ k ∈ Finset.Icc 1 (K - 1), ‖run.step k‖ ^ 2) ≤
@@ -265,7 +265,7 @@ theorem min_residual_sq_le_expect
 /-- The sampled squared residuals are bounded by the
 deterministic complexity constant before normalization by the sample count. -/
 private lemma sumResidualSq_le_residualComplexityConstant
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (K : ℕ) (hK : 2 ≤ K) (h_prefix : run.IsAdmissiblePrefix h K) :
     (∑ k ∈ Finset.Icc 1 (K - 1),
@@ -332,7 +332,7 @@ private lemma sumResidualSq_le_residualComplexityConstant
 /-- On an admissible prefix of length `K`, the uniform expected squared KKT residual
 at the sampled successor iterates is at most `C_det / (K - 1)`. -/
 theorem expect_residual_sq_le_of_isAdmissiblePrefix
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (K : ℕ) (hK : 2 ≤ K) (h_prefix : run.IsAdmissiblePrefix h K) :
     (𝔼 k ∈ Finset.Icc 1 (K - 1),
@@ -355,7 +355,7 @@ theorem expect_residual_sq_le_of_isAdmissiblePrefix
 /-- Under the deterministic region condition, the uniform expected squared KKT
 residual at the sampled successor iterates is at most `C_det / (K - 1)`. -/
 theorem expect_residual_sq_le_of_deterministicRegion
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (K : ℕ) (hK : 2 ≤ K) :
@@ -368,7 +368,7 @@ theorem expect_residual_sq_le_of_deterministicRegion
 /-- Once the exact iteration threshold is met, a squared-residual
 minimizer in the sampled range is an `ε`-KKT pair. -/
 theorem exists_approximatePair_of_residualIterationBound
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (h_region : Base.DeterministicRegionCondition h params)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
     (K : ℕ) (hK : 2 ≤ K) (ε : ℝ≥0) (ε_pos : 0 < ε)
@@ -430,7 +430,7 @@ theorem exists_approximatePair_of_residualIterationBound
 classical multiplier update, the concrete number of LALM iterations is
 `O(ε⁻²)` as `ε → 0⁺`. -/
 theorem iterationCount_at_residualIterationBudget_isBigO
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     (fun ε : ℝ≥0 ↦
       (run.iterationCount (residualIterationBudget h params run ε) : ℝ))
@@ -443,7 +443,7 @@ theorem iterationCount_at_residualIterationBudget_isBigO
 classical multiplier update, the exact-gradient first-order oracle evaluation
 count is `O(ε⁻²)` as `ε → 0⁺`. -/
 theorem firstOrderOracleEvaluationCount_at_residualIterationBudget_isBigO
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     (fun ε : ℝ≥0 ↦
       (run.firstOrderOracleEvaluationCount (residualIterationBudget h params run ε) : ℝ))
@@ -456,7 +456,7 @@ theorem firstOrderOracleEvaluationCount_at_residualIterationBudget_isBigO
 classical multiplier update, the exact Jacobian-induced linear-system solve
 count is `O(ε⁻²)` as `ε → 0⁺`. -/
 theorem jacobianLinearSystemSolveCount_at_residualIterationBudget_isBigO
-    (h : EqualityConstrained.Regularity f c) (params : Base.Parameters h x₀ multiplier₀)
+    (h : EqualityConstrained.Regularity f c) (params : _root_.LALM.Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) :
     (fun ε : ℝ≥0 ↦
       (run.jacobianLinearSystemSolveCount (residualIterationBudget h params run ε) : ℝ))

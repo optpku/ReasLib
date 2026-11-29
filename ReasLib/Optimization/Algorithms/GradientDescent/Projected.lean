@@ -104,10 +104,26 @@ theorem profileDirection_apply_eq_update
       J (update P J τ f) := by
   simp only [LineSearch.profile_apply, Function.comp_apply, update]
 
+/-- The projected line-search profile at step `α` is the objective evaluated at
+the projection of `x - α • gradient J x`. -/
+theorem profile_apply_eq_projector_sub_smul_gradient
+    (P : H → H) (J : H → ℝ) (x : H) (α : ℝ) :
+    LineSearch.profile (J ∘ P) x (direction J x) α =
+      J (P (x - α • gradient J x)) := by
+  rw [profileDirection_apply_eq_update, update_eq_projector_sub_smul_gradient]
+
 /-- The successor iterate is obtained by one projected-gradient update with
 step size `τ v`. -/
 @[simp] theorem iterates_succ (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (f0 : H) (v : ℕ) :
     iterates P J τ f0 (v + 1) = update P J (τ v) (iterates P J τ f0 v) := rfl
+
+/-- Every successor projected-gradient iterate belongs to any set containing
+the range of the projection map `P`. -/
+theorem iterates_succ_mem (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (f0 : H)
+    (C : Set H) (hP : ∀ x, P x ∈ C) (v : ℕ) :
+    iterates P J τ f0 (v + 1) ∈ C := by
+  rw [iterates_succ, update_eq_projector_sub_smul_gradient]
+  exact hP _
 
 /-- Characterization of exact projected line search as the pointwise minimizer
 condition on the positive projected-search ray. -/
@@ -119,6 +135,19 @@ theorem isExactLineSearch_iff (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (
             (direction J (iterates P J τ f0 v)))
           (Set.Ioi (0 : ℝ))
           (τ v) := Iff.rfl
+
+/-- With exact line search, the objective at a successor iterate is at most
+the objective at the projected step from the current iterate for any positive
+trial step `α`. -/
+theorem IsExactLineSearch.le_projectedStep
+    {P : H → H} {J : H → ℝ} {τ : ℕ → ℝ} {f0 : H}
+    (hLineSearch : IsExactLineSearch P J τ f0) (v : ℕ) {α : ℝ} (hα : 0 < α) :
+    J (iterates P J τ f0 (v + 1)) ≤
+      J (P (iterates P J τ f0 v - α • gradient J (iterates P J τ f0 v))) := by
+  have hmin := (isExactLineSearch_iff P J τ f0).1 hLineSearch v
+  rw [isMinOn_iff] at hmin
+  simpa only [profile_apply_eq_projector_sub_smul_gradient, iterates_succ,
+    update_eq_projector_sub_smul_gradient] using hmin α hα
 
 end GradientProjection
 

@@ -217,6 +217,40 @@ lemma mirrorCRestrictedSteps_eq_fixedIterationUniformSteps
 
 end
 
+/-- For positive `Lf` and `σ`, if the first `N + 1` steps follow the uniform schedule
+with coefficient `Lf ^ 2 / (2 * σ)` and the first step is positive, then `Theta0` is positive. -/
+lemma theta0_pos_of_prefix_eq_fixedIterationUniformSteps
+    {Theta0 Lf σ : ℝ} {N : ℕ} {t : ℕ → ℝ}
+    (hLf : 0 < Lf) (hσ : 0 < σ) (ht0 : 0 < t 0)
+    (h_stepsize :
+      (fun n : Fin (N + 1) ↦ t n) =
+        fixed_iteration_uniform_steps (Fin (N + 1)) Theta0 (Lf ^ 2 / (2 * σ))) :
+    0 < Theta0 := by
+  -- Read the prefix equality at the first iteration to identify `t 0` with the uniform constant.
+  have h_zero :
+      t 0 =
+        Real.sqrt (Theta0 / ((Lf ^ 2 / (2 * σ)) * (N + 1 : ℝ))) := by
+    simpa [fixed_iteration_uniform_steps_apply, Fintype.card_fin] using
+      congrArg (fun s : Fin (N + 1) → ℝ => s 0) h_stepsize
+  have hsqrt_pos :
+      0 <
+        Real.sqrt (Theta0 / ((Lf ^ 2 / (2 * σ)) * (N + 1 : ℝ))) := by
+    rw [← h_zero]
+    exact ht0
+  have hden_pos : 0 < (Lf ^ 2 / (2 * σ)) * (N + 1 : ℝ) := by
+    positivity
+  have harg_pos :
+      0 < Theta0 / ((Lf ^ 2 / (2 * σ)) * (N + 1 : ℝ)) := by
+    exact Real.sqrt_pos.1 hsqrt_pos
+  -- A positive quotient with positive denominator forces `Theta0` itself to be positive.
+  by_contra hTheta0_nonpos
+  have hsqrt_eq_zero :
+      Real.sqrt (Theta0 / ((Lf ^ 2 / (2 * σ)) * (N + 1 : ℝ))) = 0 := by
+    apply Real.sqrt_eq_zero_of_nonpos
+    exact div_nonpos_of_nonpos_of_nonneg (le_of_not_gt hTheta0_nonpos) hden_pos.le
+  rw [hsqrt_eq_zero] at hsqrt_pos
+  exact lt_irrefl 0 hsqrt_pos
+
 /-- The optimal constant mirror-descent stepsize is positive at every iteration index when
 `Theta0`, `Lf`, and `σ` are positive. -/
 theorem mirror_descent_optimal_constant_stepsize_pos

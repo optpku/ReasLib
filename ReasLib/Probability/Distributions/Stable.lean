@@ -140,4 +140,62 @@ theorem IsStableInBroadSense.isInfinitelyDivisible
   simpa [ν] using
     map_affine_inv_pow_eq_self (n := n) (a := a n) (d := d n) (ha_pos n) (hscale n)
 
+/-- A real probability law is strictly stable with positive index `α` if it is not a
+Dirac law and its `n`th convolution power is its dilation by `n^(1 / α)` for every
+positive integer `n`. -/
+def IsStrictlyStableWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Prop :=
+  0 < α ∧
+    (∀ x : ℝ, μ ≠ diracProba x) ∧
+      ∀ n : ℕ+,
+        μ ^ (n : ℕ) =
+          map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable
+
+/-- A real probability law is broadly stable with positive index `α` if it is not
+a Dirac law and one sequence of shifts realizes every positive convolution power as
+a dilation by `n^(1 / α)` followed by the corresponding shift. -/
+def IsBroadlyStableWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Prop :=
+  0 < α ∧
+    (∀ x : ℝ, μ ≠ diracProba x) ∧
+      ∃ d : ℕ+ → ℝ,
+        ∀ n : ℕ+,
+          μ ^ (n : ℕ) =
+            map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable
+
+variable {μ : ProbabilityMeasure ℝ} {α : ℝ}
+
+namespace IsStrictlyStableWithIndex
+
+/-- The `n`th convolution power of a strictly stable law of index `α` is its dilation
+by `n^(1 / α)`. -/
+theorem scaling (hμ : IsStrictlyStableWithIndex μ α) (n : ℕ+) :
+    μ ^ (n : ℕ) = map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable :=
+  hμ.2.2 n
+
+/-- A strictly stable law with index at most two satisfies the bounded-index stability
+predicate. -/
+theorem toIsStableWithIndex
+    (hμ : IsStrictlyStableWithIndex μ α) (hα : α ≤ 2) :
+    IsStableWithIndex μ α :=
+  ⟨hμ.2.1, ⟨hμ.1, hα⟩, hμ.2.2⟩
+
+end IsStrictlyStableWithIndex
+
+namespace IsBroadlyStableWithIndex
+
+/-- For a broadly stable law of index `α`, one centering sequence realizes all positive
+convolution powers as affine images with scale `n^(1 / α)`. -/
+theorem exists_centering (hμ : IsBroadlyStableWithIndex μ α) :
+    ∃ d : ℕ+ → ℝ, ∀ n : ℕ+,
+      μ ^ (n : ℕ) = map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable :=
+  hμ.2.2
+
+/-- A broadly stable law with index at most two satisfies the bounded-index broad
+stability predicate. -/
+theorem toIsStableInBroadSenseWithIndex
+    (hμ : IsBroadlyStableWithIndex μ α) (hα : α ≤ 2) :
+    IsStableInBroadSenseWithIndex μ α :=
+  ⟨hμ.2.1, ⟨hμ.1, hα⟩, hμ.2.2⟩
+
+end IsBroadlyStableWithIndex
+
 end MeasureTheory.ProbabilityMeasure

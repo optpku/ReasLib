@@ -698,6 +698,22 @@ lemma effectiveDomain_eq {n : Nat} (S : Set (Fin n -> Real)) (f : (Fin n -> Real
     refine And.intro hxS ?_
     simpa using (EReal.le_coe_toReal (x := f x) hne)
 
+/-- Points outside the effective domain on `univ` must take value `⊤`. -/
+lemma not_mem_effectiveDomain_univ_imp_eq_top {n : Nat}
+    {f : (Fin n → Real) → EReal} {x : Fin n → Real}
+    (hx : x ∉ effectiveDomain (Set.univ : Set (Fin n → Real)) f) :
+    f x = (⊤ : EReal) := by
+  classical
+  by_contra hne
+  have hlt : f x < (⊤ : EReal) := (lt_top_iff_ne_top).2 hne
+  have hxmem :
+      x ∈ effectiveDomain (Set.univ : Set (Fin n → Real)) f := by
+    have hx' :
+        x ∈ {x | x ∈ (Set.univ : Set (Fin n → Real)) ∧ f x < (⊤ : EReal)} :=
+      ⟨by simp, hlt⟩
+    simpa [effectiveDomain_eq] using hx'
+  exact hx hxmem
+
 /-- The effective domain is the projection of the epigraph onto the first coordinate. -/
 lemma effectiveDomain_eq_image_fst {n : Nat} (S : Set (Fin n -> Real))
     (f : (Fin n -> Real) -> EReal) :
@@ -845,3 +861,34 @@ lemma mem_epigraph_univ_iff {n : Nat} {f : (Fin n → Real) → EReal}
     {x : Fin n → Real} {μ : Real} :
     ((x, μ) ∈ epigraph (Set.univ) f) ↔ f x ≤ (μ : EReal) := by
   exact ⟨And.right, fun h => ⟨Set.mem_univ x, h⟩⟩
+
+/-- A convex extended-real-valued function on `S` has a convex real-height epigraph. -/
+lemma convex_epigraph_of_convexFunctionOn {n : Nat} {S : Set (Fin n → ℝ)}
+    {f : (Fin n → ℝ) → EReal} (hf : ConvexFunctionOn S f) :
+    Convex ℝ (epigraph S f) :=
+  hf
+
+/-- The intersection of the real-height epigraphs of convex functions on a common domain
+is convex. -/
+lemma convex_iInter_epigraph {n : Nat} {ι : Sort _} {S : Set (Fin n → ℝ)}
+    {f : ι → (Fin n → ℝ) → EReal} (hf : ∀ i, ConvexFunctionOn S (f i)) :
+    Convex ℝ (⋂ i, epigraph S (f i)) :=
+  convex_iInter fun i => convex_epigraph_of_convexFunctionOn (hf i)
+
+/-- On the whole coordinate space, the real-height epigraph of a pointwise supremum
+is the intersection of the epigraphs of the functions. -/
+lemma epigraph_iSup_eq_iInter_univ {n : Nat} {ι : Sort _}
+    {f : ι → (Fin n → ℝ) → EReal} :
+    epigraph Set.univ (fun x => ⨆ i, f i x) = ⋂ i, epigraph Set.univ (f i) := by
+  ext ⟨x, μ⟩
+  simp only [mem_epigraph_univ_iff, Set.mem_iInter, iSup_le_iff]
+
+/-- The pointwise supremum of any family of extended-real-valued convex functions on
+the whole coordinate space is convex. -/
+theorem convexFunctionOn_iSup {n : Nat} {ι : Sort _}
+    {f : ι → (Fin n → ℝ) → EReal}
+    (hf : ∀ i, ConvexFunctionOn (S := Set.univ) (f i)) :
+    ConvexFunctionOn (S := Set.univ) (fun x => ⨆ i, f i x) := by
+  unfold ConvexFunctionOn
+  rw [epigraph_iSup_eq_iInter_univ]
+  exact convex_iInter_epigraph hf

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.Order.Compact
@@ -10,6 +11,10 @@ import Mathlib.Tactic.Ring
 public section
 
 open Set
+
+/-- The normalized degree-`p` modulus `r ↦ (1 / p) * σp * r^p` for uniform convexity. -/
+noncomputable abbrev uniformConvexPowerModulus (σp p : ℝ) : ℝ → ℝ :=
+  fun r ↦ (1 / p) * σp * Real.rpow r p
 
 /-- A convex function with midpoint Jensen gap at least half of a nonnegative modulus
 is uniformly convex with that modulus. -/
@@ -197,5 +202,67 @@ theorem StrongConvexOn.sup
   have hf₂' : StrongConvexOn Q (min μ₁ μ₂) f₂ := hf₂.mono (min_le_right _ _)
   unfold StrongConvexOn at hf₁' hf₂' ⊢
   exact UniformConvexOn.sup hf₁' hf₂'
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A function admits a finite degree-`p` uniform-convexity parameter when the positive whole-space
+degree-`p` uniform-convexity witnesses form a nonempty set that is bounded above in `ℝ`. The
+supremum of this set is then a finite real parameter. -/
+class HasUniformConvexityParameterOfDegree (p : ℕ) (f : E → ℝ) : Prop where
+  /-- Existence of a positive whole-space degree-`p` uniform-convexity witness. -/
+  exists_mem : ∃ σ > 0,
+    UniformConvexOn Set.univ (uniformConvexPowerModulus σ (p : ℝ)) f
+  /-- The positive witness set defining `σ_p(f)` is bounded above in `ℝ`. -/
+  bddAbove : BddAbove
+    {σ : ℝ | 0 < σ ∧ UniformConvexOn Set.univ (uniformConvexPowerModulus σ (p : ℝ)) f}
+
+namespace HasUniformConvexityParameterOfDegree
+
+/-- Under the finite degree-`p` uniform-convexity certificate, the set of positive
+coefficients for global uniform convexity with the degree-`p` power modulus is nonempty. -/
+theorem nonempty
+    {p : ℕ} {f : E → ℝ}
+    [hf : HasUniformConvexityParameterOfDegree p f] :
+    Set.Nonempty
+      {σ : ℝ | 0 < σ ∧ UniformConvexOn Set.univ (uniformConvexPowerModulus σ (p : ℝ)) f} := by
+  rcases hf.exists_mem with ⟨σ, hσ, huniform⟩
+  exact ⟨σ, hσ, huniform⟩
+
+end HasUniformConvexityParameterOfDegree
+
+/-- The canonical degree-`p` uniform-convexity parameter `σ_p(f)`, defined as the supremum of all
+positive coefficients whose degree-`p` power modulus makes `f` uniformly convex on the
+whole space, assuming that this witness set is nonempty and bounded above. -/
+@[expose] noncomputable def uniformConvexityParameterOfDegree
+    (f : E → ℝ) (p : ℕ) [HasUniformConvexityParameterOfDegree p f] : ℝ :=
+  sSup
+    {σ : ℝ |
+      0 < σ ∧ UniformConvexOn Set.univ (uniformConvexPowerModulus σ (p : ℝ)) f}
+
+namespace HasUniformConvexityParameterOfDegree
+
+/-- Every positive coefficient giving global uniform convexity with the degree-`p` power
+modulus is at most the degree-`p` uniform-convexity supremum. -/
+theorem le_uniformConvexityParameterOfDegree
+    {p : ℕ} {f : E → ℝ} [hf : HasUniformConvexityParameterOfDegree p f]
+    {σ : ℝ}
+    (hσ : 0 < σ)
+    (huniform : UniformConvexOn Set.univ (uniformConvexPowerModulus σ (p : ℝ)) f) :
+    σ ≤ uniformConvexityParameterOfDegree f p :=
+  le_csSup hf.bddAbove ⟨hσ, huniform⟩
+
+/-- The degree-`p` uniform-convexity supremum is strictly positive when the positive
+witness set is nonempty and bounded above. -/
+theorem uniformConvexityParameterOfDegree_pos
+    {p : ℕ} {f : E → ℝ} [hf : HasUniformConvexityParameterOfDegree p f] :
+    0 < uniformConvexityParameterOfDegree f p := by
+  rcases hf.exists_mem with ⟨σ, hσ, huniform⟩
+  exact lt_of_lt_of_le hσ <| le_uniformConvexityParameterOfDegree hσ huniform
+
+end HasUniformConvexityParameterOfDegree
 
 end

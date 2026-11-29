@@ -5,6 +5,9 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import ReasLib.Analysis.Convex.WithTopFunction.WeightedAdd
+import Mathlib.Tactic.Continuity
+import Mathlib.Topology.Semicontinuity.Basic
 
 @[expose] public section
 
@@ -419,5 +422,222 @@ theorem closedConvexFunction_coe_of_convexOn_continuous
       IsClosed.epigraph isClosed_univ hf_cont.continuousOn
   · rw [hconstrained]
     simpa [withTopEffectiveDomain, withTopRealPart, g] using hf_convex.convex_epigraph
+
+end
+
+section
+
+open Filter WithTopConvexAnalysis
+open scoped BigOperators Pointwise Topology
+
+variable {X : Type u} [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
+  {α₁ α₂ : ℝ}
+
+/-- Strictly positive scalar multiplication preserves the closedness and convexity of the
+epigraph of a closed convex function. -/
+lemma ClosedConvexFunction.pos_smul
+    (f : X → WithTop ℝ) (hf : ClosedConvexFunction f) {α : ℝ} (hα : 0 < α) :
+    ClosedConvexFunction ((α : WithTop ℝ) • f) := by
+  let g : X → WithTop ℝ := ((α : WithTop ℝ) • f)
+  have hdom : dom g = dom f := by
+    ext x
+    exact mem_dom_smul_iff_of_pos f hα
+  have hdomSubset : dom f ⊆ dom g := by
+    intro x hx
+    rwa [hdom]
+  have hConvBase : ConvexOn ℝ (dom f) (fun x ↦ α * withTopRealPart f x) :=
+    hf.convexOn_withTopRealPart.smul hα.le
+  have hConvScaled : ConvexOn ℝ (dom f) (withTopRealPart g) := by
+    refine hConvBase.congr fun x _ ↦ ?_
+    exact (ClosedConvexOn.withTopRealPart_smul_of_mem_feasible
+      (f := f) (β := α) (x := x)).symm
+  let rescale : X × ℝ → X × ℝ := fun p ↦ (p.1, p.2 / α)
+  have hRescale : Continuous rescale := by
+    continuity
+  have hClosedScaled : IsClosed (constrainedEpigraph (dom f) g) := by
+    -- Positive vertical scaling turns the new epigraph into a continuous preimage of the original
+    -- constrained epigraph.
+    convert hf.isClosed_constrainedEpigraph.preimage hRescale using 1
+    ext p
+    constructor
+    · rintro ⟨hpDom, hp⟩
+      have hpDomScaled : p.1 ∈ dom g := by
+        rwa [hdom]
+      have hscaled : α * withTopRealPart f p.1 ≤ p.2 := by
+        have hreal : withTopRealPart g p.1 ≤ p.2 :=
+          (withTopRealPart_le_iff hpDomScaled).2 hp
+        simpa only [g, ClosedConvexOn.withTopRealPart_smul_of_mem_feasible] using hreal
+      have hbase : withTopRealPart f p.1 ≤ p.2 / α := by
+        exact (le_div_iff₀ hα).2 (by simpa [mul_comm] using hscaled)
+      change rescale p ∈ constrainedEpigraph (dom f) f
+      exact mem_constrainedEpigraph_iff.mpr ⟨hpDom, (withTopRealPart_le_iff hpDom).1 hbase⟩
+    · intro hp
+      change rescale p ∈ constrainedEpigraph (dom f) f at hp
+      obtain ⟨hpDom, hpIneq⟩ := mem_constrainedEpigraph_iff.mp hp
+      have hpDomScaled : p.1 ∈ dom g := by
+        rwa [hdom]
+      have hbase : withTopRealPart f p.1 ≤ p.2 / α :=
+        (withTopRealPart_le_iff hpDom).2 hpIneq
+      have hscaled : α * withTopRealPart f p.1 ≤ p.2 := by
+        simpa [mul_comm] using (le_div_iff₀ hα).1 hbase
+      refine ⟨hpDom, ?_⟩
+      apply (withTopRealPart_le_iff hpDomScaled).1
+      simpa only [g, ClosedConvexOn.withTopRealPart_smul_of_mem_feasible] using hscaled
+  have hConvEpi : Convex ℝ (constrainedEpigraph (dom f) g) := by
+      -- Once the scaled finite real part is normalized, convexity is exactly the usual epigraph
+      -- reformulation on `dom f`.
+    simpa [constrainedEpigraph_eq_epigraph_withTopRealPart hdomSubset] using
+      (convexOn_iff_convex_epigraph).1 hConvScaled
+  refine ⟨fun x hx ↦ hx, ?_, ?_⟩
+  · change IsClosed (constrainedEpigraph (dom g) g)
+    simpa only [hdom] using hClosedScaled
+  · change Convex ℝ (constrainedEpigraph (dom g) g)
+    simpa only [hdom] using hConvEpi
+
+/-- The constant zero `WithTop ℝ`-valued function is closed and convex. -/
+theorem ClosedConvexFunction.zero : ClosedConvexFunction (fun _ : X ↦ (0 : WithTop ℝ)) := by
+  -- The zero function is the coercion of a continuous convex real-valued function.
+  simpa only [WithTop.coe_zero] using
+    (closedConvexFunction_coe_of_convexOn_continuous
+      (f := fun _ : X ↦ (0 : ℝ)) (convexOn_const 0 convex_univ) continuous_const)
+
+/-- The nonnegative weighted pointwise sum of two closed convex functions is again a closed convex
+function. -/
+theorem ClosedConvexFunction.nonneg_weighted_add
+    {f₁ f₂ : X → WithTop ℝ}
+    (hf₁ : ClosedConvexFunction f₁)
+    (hf₂ : ClosedConvexFunction f₂)
+    (hα₁ : 0 ≤ α₁)
+    (hα₂ : 0 ≤ α₂) :
+    ClosedConvexFunction ((α₁ : WithTop ℝ) • f₁ + (α₂ : WithTop ℝ) • f₂) := by
+  rcases eq_or_lt_of_le hα₁ with rfl | hα₁_pos
+  · rcases eq_or_lt_of_le hα₂ with rfl | hα₂_pos
+    · -- When both weights vanish, the canonical pointwise sum is the constant zero function.
+      simp only [WithTop.coe_zero, zero_smul, add_zero]
+      change ClosedConvexFunction (fun _ : X ↦ (0 : WithTop ℝ))
+      exact ClosedConvexFunction.zero
+    · -- With one vanishing weight, only the positive-scalar transport of the surviving summand
+      -- remains.
+      simpa using ClosedConvexFunction.pos_smul f₂ hf₂ hα₂_pos
+  · rcases eq_or_lt_of_le hα₂ with rfl | hα₂_pos
+    · -- The symmetric one-weight-zero branch reduces to the same positive-scalar transport.
+      simpa using ClosedConvexFunction.pos_smul f₁ hf₁ hα₁_pos
+    · have hscaled₁ : ClosedConvexFunction ((α₁ : WithTop ℝ) • f₁) :=
+        ClosedConvexFunction.pos_smul f₁ hf₁ hα₁_pos
+      have hscaled₂ : ClosedConvexFunction ((α₂ : WithTop ℝ) • f₂) :=
+        ClosedConvexFunction.pos_smul f₂ hf₂ hα₂_pos
+      have hdom₁ : dom ((α₁ : WithTop ℝ) • f₁) = dom f₁ := by
+        ext x
+        simpa using (mem_dom_smul_iff_of_pos f₁ hα₁_pos : x ∈ dom ((α₁ : WithTop ℝ) • f₁) ↔ x ∈ dom f₁)
+      have hdom₂ : dom ((α₂ : WithTop ℝ) • f₂) = dom f₂ := by
+        ext x
+        simpa using (mem_dom_smul_iff_of_pos f₂ hα₂_pos : x ∈ dom ((α₂ : WithTop ℝ) • f₂) ↔ x ∈ dom f₂)
+      have hdomAdd :
+          dom (((α₁ : WithTop ℝ) • f₁) + ((α₂ : WithTop ℝ) • f₂)) = dom f₁ ∩ dom f₂ := by
+        exact withTopEffectiveDomain_nonneg_weighted_add_eq_inter_of_pos hα₁_pos hα₂_pos
+      -- The positive branch is exactly the addition theorem on the common effective domain.
+      change
+        ClosedConvexOn
+          (dom (((α₁ : WithTop ℝ) • f₁) + ((α₂ : WithTop ℝ) • f₂)))
+          (((α₁ : WithTop ℝ) • f₁) + ((α₂ : WithTop ℝ) • f₂))
+      simpa [hdom₁, hdom₂, hdomAdd] using ClosedConvexOn.add_inter hscaled₁ hscaled₂
+
+/-- A finite pointwise weighted sum is closed and convex if the weights on its index set are
+nonnegative and the corresponding summands are closed and convex. -/
+theorem ClosedConvexFunction.finset_nonneg_weighted_sum
+    {ι : Type*} (s : Finset ι) {weights : ι → ℝ} {f : ι → X → WithTop ℝ}
+    (hweights : ∀ i ∈ s, 0 ≤ weights i)
+    (hf : ∀ i ∈ s, ClosedConvexFunction (f i)) :
+    ClosedConvexFunction (fun x ↦ ∑ i ∈ s, (weights i : WithTop ℝ) * f i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa only [Finset.sum_empty] using (ClosedConvexFunction.zero (X := X))
+  | insert a s ha ih =>
+    have hs := ih
+      (fun i hi ↦ hweights i (Finset.mem_insert_of_mem hi))
+      (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
+    -- Give the tail coefficient one in the binary weighted-add law.
+    have hsum := ClosedConvexFunction.nonneg_weighted_add
+      (hf a (Finset.mem_insert_self a s)) hs
+      (hweights a (Finset.mem_insert_self a s)) zero_le_one
+    change ClosedConvexFunction (fun x ↦
+      (weights a : WithTop ℝ) * f a x +
+        ((1 : ℝ) : WithTop ℝ) * ∑ i ∈ s, (weights i : WithTop ℝ) * f i x) at hsum
+    simpa only [Finset.sum_insert ha, WithTop.coe_one, one_mul] using hsum
+
+namespace WithTopConvexAnalysis
+
+/-- With nonnegative weights, the finite real part of the restricted weighted sum is convex
+and lower semicontinuous on the common effective domain `dom f₁ ∩ dom f₂`. -/
+theorem weightedAdd_nonneg_convexOn_lowerSemicontinuousOn
+    (f₁ f₂ : X → WithTop ℝ)
+    (hf₁ : ClosedConvexFunction f₁)
+    (hf₂ : ClosedConvexFunction f₂)
+    (hα₁ : 0 ≤ α₁)
+    (hα₂ : 0 ≤ α₂) :
+    ConvexOn ℝ (dom f₁ ∩ dom f₂) (withTopRealPart (weightedAdd α₁ α₂ f₁ f₂)) ∧
+      LowerSemicontinuousOn (withTopRealPart (weightedAdd α₁ α₂ f₁ f₂)) (dom f₁ ∩ dom f₂) := by
+  have hScaled₁ := ClosedConvexOn.nonneg_smul_convexOn_lowerSemicontinuousOn
+    (hf := hf₁) hα₁
+  have hScaled₂ := ClosedConvexOn.nonneg_smul_convexOn_lowerSemicontinuousOn
+    (hf := hf₂) hα₂
+  have hConv₁ :
+      ConvexOn ℝ (dom f₁ ∩ dom f₂) (withTopRealPart (((α₁ : WithTop ℝ) • f₁))) := by
+    -- Restrict the first scaled summand from `dom f₁` to the common effective domain.
+    refine ⟨hf₁.convex.inter hf₂.convex, ?_⟩
+    intro x hx y hy a b ha hb hab
+    exact hScaled₁.1.2 hx.1 hy.1 ha hb hab
+  have hConv₂ :
+      ConvexOn ℝ (dom f₁ ∩ dom f₂) (withTopRealPart (((α₂ : WithTop ℝ) • f₂))) := by
+    -- Restrict the second scaled summand from `dom f₂` to the same common domain.
+    refine ⟨hf₁.convex.inter hf₂.convex, ?_⟩
+    intro x hx y hy a b ha hb hab
+    exact hScaled₂.1.2 hx.2 hy.2 ha hb hab
+  have hLsc₁ :
+      LowerSemicontinuousOn (withTopRealPart (((α₁ : WithTop ℝ) • f₁))) (dom f₁ ∩ dom f₂) := by
+    -- Lower semicontinuity restricts along the smaller common-domain filter.
+    intro x hx
+    exact (hScaled₁.2 x hx.1).mono fun _ hy ↦ hy.1
+  have hLsc₂ :
+      LowerSemicontinuousOn (withTopRealPart (((α₂ : WithTop ℝ) • f₂))) (dom f₁ ∩ dom f₂) := by
+    -- The same restriction argument applies to the second scaled summand.
+    intro x hx
+    exact (hScaled₂.2 x hx.2).mono fun _ hy ↦ hy.2
+  refine ⟨?_, ?_⟩
+  · -- First prove convexity for the canonical scaled sum, then rewrite it back to `weightedAdd`.
+    refine (hConv₁.add hConv₂).congr ?_
+    intro x hx
+    calc
+      withTopRealPart (((α₁ : WithTop ℝ) • f₁)) x +
+          withTopRealPart (((α₂ : WithTop ℝ) • f₂)) x
+          = α₁ * withTopRealPart f₁ x + α₂ * withTopRealPart f₂ x := by
+              rw [ClosedConvexOn.withTopRealPart_smul_of_mem_feasible,
+                ClosedConvexOn.withTopRealPart_smul_of_mem_feasible]
+      _ = withTopRealPart (weightedAdd α₁ α₂ f₁ f₂) x := by
+            symm
+            exact realPart_weightedAdd f₁ f₂ hx
+  · intro x hx
+    apply LowerSemicontinuousWithinAt.congr_of_eventuallyEq ((hLsc₁.add hLsc₂) x hx) hx
+    filter_upwards [eventually_mem_nhdsWithin] with y hy
+    change withTopRealPart ((α₁ : WithTop ℝ) • f₁) y +
+      withTopRealPart ((α₂ : WithTop ℝ) • f₂) y =
+        withTopRealPart (weightedAdd α₁ α₂ f₁ f₂) y
+    rw [ClosedConvexOn.withTopRealPart_smul_of_mem_feasible,
+      ClosedConvexOn.withTopRealPart_smul_of_mem_feasible, realPart_weightedAdd f₁ f₂ hy]
+
+end WithTopConvexAnalysis
+
+/-- The restricted weighted sum on `dom f₁ ∩ dom f₂` has a closed convex epigraph when both
+functions are closed convex and both weights are strictly positive. -/
+theorem ClosedConvexFunction.weightedAdd
+    (f₁ f₂ : X → WithTop ℝ)
+    (hf₁ : ClosedConvexFunction f₁)
+    (hf₂ : ClosedConvexFunction f₂)
+    (hα₁ : 0 < α₁)
+    (hα₂ : 0 < α₂) :
+    ClosedConvexFunction (WithTopConvexAnalysis.weightedAdd α₁ α₂ f₁ f₂) := by
+  simpa [weightedAdd_eq_pointwise_of_pos f₁ f₂ hα₁ hα₂] using
+    ClosedConvexFunction.nonneg_weighted_add hf₁ hf₂ hα₁.le hα₂.le
 
 end

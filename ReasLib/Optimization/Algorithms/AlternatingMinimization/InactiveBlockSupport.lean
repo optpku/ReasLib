@@ -54,12 +54,11 @@ lemma twoBlockCurrentX2ObjectiveIsMinOn
   | succ n =>
       simpa [Nat.succ_eq_add_one] using htraj.step_x2 n
 
+omit [NormedAddCommGroup E1] [NormedAddCommGroup E2] in
 /-- every outer iterate of the two-block
 trajectory remains in `effective_domain F`, and the full objective never exceeds its initial
 value. -/
 lemma twoBlockIteratesMemEffectiveDomainAndInitialSublevel
-    [IsProperExtendedRealFunction g1]
-    [IsProperExtendedRealFunction g2]
     (htraj : is_two_block_alternating_minimization_trajectory f.toEReal g1 g2 x1 x2)
     (hx0 : x[0] ∈ effective_domain F) :
     ∀ n : ℕ, x[n] ∈ effective_domain F ∧ F x[n] ≤ F x[0] := by
@@ -100,11 +99,10 @@ lemma twoBlockIteratesMemEffectiveDomainAndInitialSublevel
           lt_of_le_of_lt hnext_le (mem_effective_domain.mp hhalf_mem)
       exact ⟨hnext_mem, le_trans hnext_le (le_trans hhalf_le hxn_le)⟩
 
+omit [NormedAddCommGroup E1] [NormedAddCommGroup E2] in
 /-- the intermediate half-step
 `x^{k+1/2} = (x₁^{k+1}, x₂^k)` is finite and lies below the initial objective level. -/
 lemma twoBlockHalfStepMemEffectiveDomainAndInitialSublevel
-    [IsProperExtendedRealFunction g1]
-    [IsProperExtendedRealFunction g2]
     (htraj : is_two_block_alternating_minimization_trajectory f.toEReal g1 g2 x1 x2)
     (hx0 : x[0] ∈ effective_domain F)
     (n : ℕ) :
@@ -402,6 +400,7 @@ lemma twoBlockX1PartialInfimumEqCurrentObjective
     rintro _ ⟨z2, rfl⟩
     simpa using (isMinOn_iff.mp hmin) z2 (by simp)
 
+omit [InnerProductSpace ℝ E1] [ProperSpace E1] [NormedSpace ℝ E2] in
 /-- global optimality of `xStar` identifies the
 fiber infimum `φ₁(xStar.1)` with the full objective value `F xStar`. -/
 lemma twoBlockX1PartialInfimumEqOptimalObjective
@@ -422,6 +421,7 @@ lemma twoBlockX1PartialInfimumEqOptimalObjective
     have hmin := (isMinOn_iff.mp hxStar) (xStar.1, z2) (by simp)
     simpa using hmin
 
+omit [InnerProductSpace ℝ E1] [ProperSpace E1] [NormedSpace ℝ E2] in
 /-- once the current iterate is finite, the
 inactive marginal `η₁(y₁) = inf_z₂ (f(y₁, z₂) + g₂(z₂))` is attained at the current second
 block. -/
@@ -462,6 +462,7 @@ lemma twoBlockX1InactiveMarginalEqCurrentValue
     exact
       (EReal.addLECancellable_coe ((g1 (x1 k)).toReal)).add_le_add_iff_right.mp hcancel
 
+omit [InnerProductSpace ℝ E1] [ProperSpace E1] [NormedSpace ℝ E2] in
 /-- the optimizer's second block is one witness
 for the inactive marginal at `xStar.1`. -/
 lemma twoBlockX1InactiveMarginalLeOptimalWitness
@@ -470,6 +471,7 @@ lemma twoBlockX1InactiveMarginalLeOptimalWitness
   -- Insert the optimizer's second block as one candidate in the defining fiber.
   exact sInf_le ⟨xStar.2, by simp⟩
 
+omit [InnerProductSpace ℝ E1] [ProperSpace E1] [NormedSpace ℝ E2] in
 /-- reattaching the active penalty to the
 current inactive marginal recovers the full current objective value. -/
 lemma twoBlockX1InactiveMarginalAddActivePenaltyEqCurrentObjective
@@ -491,6 +493,7 @@ lemma twoBlockX1InactiveMarginalAddActivePenaltyEqCurrentObjective
     _ = F xk := by
       simp [two_block_alternating_minimization_objective_apply, add_left_comm, add_comm]
 
+omit [InnerProductSpace ℝ E1] [ProperSpace E1] [NormedSpace ℝ E2] in
 /-- reattaching the active penalty to the
 optimizer witness bounds the inactive marginal by the full objective at `xStar`. -/
 lemma twoBlockX1InactiveMarginalAddActivePenaltyLeObjectiveAtStar
@@ -995,6 +998,7 @@ lemma twoBlockX2PartialInfimumEqCurrentObjective
     simpa [two_block_alternating_minimization_half_step] using
       (isMinOn_iff.mp hmin) z1 (by simp)
 
+omit [InnerProductSpace ℝ E2] [ProperSpace E2] [NormedSpace ℝ E1] in
 /-- global optimality of `xStar` identifies the
 fiber infimum `φ₂(xStar.2)` with the full objective value `F xStar`. -/
 lemma twoBlockX2PartialInfimumEqOptimalObjective
@@ -1014,6 +1018,7 @@ lemma twoBlockX2PartialInfimumEqOptimalObjective
     have hmin := (isMinOn_iff.mp hxStar) (z1, xStar.2) (by simp)
     simpa using hmin
 
+omit [InnerProductSpace ℝ E2] [ProperSpace E2] [NormedSpace ℝ E1] in
 /-- once the half-step is finite, the inactive
 marginal `η₂(y₂) = inf_z₁ (f(z₁, y₂) + g₁(z₁))` is attained at the updated first block. -/
 lemma twoBlockX2InactiveMarginalEqCurrentValue
@@ -1056,6 +1061,7 @@ lemma twoBlockX2InactiveMarginalEqCurrentValue
     exact
       (EReal.addLECancellable_coe ((g2 (x2 k)).toReal)).add_le_add_iff_right.mp hcancel
 
+omit [InnerProductSpace ℝ E2] [ProperSpace E2] [NormedSpace ℝ E1] in
 /-- the optimizer's first block is one witness
 for the inactive marginal at `xStar.2`. -/
 lemma twoBlockX2InactiveMarginalLeOptimalWitness
@@ -1064,6 +1070,7 @@ lemma twoBlockX2InactiveMarginalLeOptimalWitness
   -- Insert the optimizer's first block as one candidate in the defining fiber.
   exact sInf_le ⟨xStar.1, by simp⟩
 
+omit [InnerProductSpace ℝ E2] [ProperSpace E2] [NormedSpace ℝ E1] in
 /-- reattaching the inactive penalty to the
 current second marginal recovers the half-step objective value. -/
 lemma twoBlockX2InactiveMarginalAddInactivePenaltyEqHalfStepObjective
@@ -1086,6 +1093,7 @@ lemma twoBlockX2InactiveMarginalAddInactivePenaltyEqHalfStepObjective
       simp [two_block_alternating_minimization_objective_apply,
         two_block_alternating_minimization_half_step, add_comm]
 
+omit [InnerProductSpace ℝ E2] [ProperSpace E2] [NormedSpace ℝ E1] in
 /-- reattaching the inactive penalty to the
 optimizer witness bounds the second inactive marginal by the full objective at `xStar`. -/
 lemma twoBlockX2InactiveMarginalAddInactivePenaltyLeObjectiveAtStar

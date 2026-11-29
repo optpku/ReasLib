@@ -6,11 +6,12 @@ import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Cast.Order.Field
 import Mathlib.Tactic
+import ReasLib.Probability.Convolution
 
 public section
 
 open Filter
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 namespace MeasureTheory.ProbabilityMeasure
 
@@ -126,5 +127,131 @@ theorem map_affine_inv_pow_eq_self
             ring
           rw [hcomp]
           exact Measure.map_id (μ := (μ : Measure ℝ))
+
+/-- Weak convergence of real probability laws is preserved by a fixed positive convolution
+power. -/
+theorem tendsto_pow_of_tendsto
+    {ρ : ℕ+ → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
+    (hρ : Tendsto ρ atTop (𝓝 μ)) (k : ℕ+) :
+    Tendsto (fun n : ℕ+ ↦ ρ n ^ (k : ℕ)) atTop (𝓝 (μ ^ (k : ℕ))) := by
+  suffices h : ∀ j : ℕ, Tendsto (fun n : ℕ+ ↦ ρ n ^ j) atTop (𝓝 (μ ^ j)) from h k
+  intro j
+  induction j with
+  | zero => simpa only [pow_zero] using tendsto_const_nhds (x := (1 : ProbabilityMeasure ℝ))
+  | succ j ih =>
+      have hmul := (ProbabilityMeasure.continuous_mul (α := ℝ)).continuousAt.tendsto.comp
+        (ih.prodMk_nhds hρ)
+      simpa only [Function.comp_def, pow_succ] using hmul
+
+/-- A non-Dirac law cannot acquire a Dirac convolution power. -/
+lemma pow_ne_diracProba
+    {σ : ProbabilityMeasure ℝ} (hσ_nontrivial : ∀ x : ℝ, σ ≠ diracProba x) (k : ℕ+) :
+    ∀ x : ℝ, σ ^ (k : ℕ) ≠ diracProba x := by
+  intro x hx
+  -- pull the Dirac identity for the convolution power back to the original law.
+  rcases eq_diracProba_of_convPow_eq_diracProba hx with ⟨y, hy⟩
+  exact hσ_nontrivial y hy
+
+/-- Reflect a real probability law across the origin. -/
+@[expose] noncomputable def reflectedLaw (ν : ProbabilityMeasure ℝ) : ProbabilityMeasure ℝ :=
+  ν.map ((measurable_const.mul measurable_id).aemeasurable :
+    AEMeasurable (fun x : ℝ ↦ (-1 : ℝ) * x) (ν : Measure ℝ))
+
+/-- Symmetrize a real probability law by convolving it with its
+reflection. -/
+@[expose] noncomputable def symmetrizedLaw (ν : ProbabilityMeasure ℝ) : ProbabilityMeasure ℝ :=
+  ν * reflectedLaw ν
+
+/-- Reflecting a law conjugates its characteristic function. -/
+lemma charFun_reflectedLaw
+    (ν : ProbabilityMeasure ℝ) (t : ℝ) :
+    charFun (reflectedLaw ν : Measure ℝ) t =
+      conj (charFun (ν : Measure ℝ) t) := by
+  -- Proof comment: reflection sends `t` to `-t`, and real characteristic functions conjugate
+  -- under sign reversal.
+  calc
+    charFun (reflectedLaw ν : Measure ℝ) t
+        = charFun (ν : Measure ℝ) ((-1 : ℝ) * t) := by
+            exact
+              (MeasureTheory.charFun_map_mul (μ := (ν : Measure ℝ)) (-1) t)
+    _ = charFun (ν : Measure ℝ) (-t) := by simp
+    _ = conj (charFun (ν : Measure ℝ) t) := MeasureTheory.charFun_neg t
+
+/-- The symmetrized characteristic function is the product of the
+original one with its complex conjugate. -/
+lemma charFun_symmetrizedLaw
+    (ν : ProbabilityMeasure ℝ) (t : ℝ) :
+    charFun (symmetrizedLaw ν : Measure ℝ) t =
+      charFun (ν : Measure ℝ) t * conj (charFun (ν : Measure ℝ) t) := by
+  -- Proof comment: convolution multiplies characteristic functions, and the reflected factor is
+  -- the conjugate one.
+  calc
+    charFun (symmetrizedLaw ν : Measure ℝ) t
+        = charFun (ν : Measure ℝ) t * charFun (reflectedLaw ν : Measure ℝ) t := by
+            simpa [symmetrizedLaw] using
+              (MeasureTheory.charFun_conv
+                (μ := (ν : Measure ℝ))
+                (ν := (reflectedLaw ν : Measure ℝ))
+                t)
+    _ = charFun (ν : Measure ℝ) t * conj (charFun (ν : Measure ℝ) t) := by
+          rw [charFun_reflectedLaw]
+
+/-- If the symmetrized law `μ * μ⁻` is Dirac, then `μ` itself is
+already Dirac. -/
+lemma eq_diracProba_of_symmetrizedLaw_eq_diracProba
+    {μ : ProbabilityMeasure ℝ} {x : ℝ} (hσ : symmetrizedLaw μ = diracProba x) :
+    ∃ y : ℝ, μ = diracProba y := by
+  let t : ℕ → ℝ := fun k ↦ 1 / ((k : ℝ) + 1)
+  have ht_antitone : Antitone fun k ↦ |t k| := by
+    -- Proof comment: the reciprocal test sequence decreases monotonically to `0`.
+    intro m n hmn
+    simp only [t]
+    rw [abs_of_nonneg (by positivity), abs_of_nonneg (by positivity)]
+    simpa [Nat.cast_add, Nat.cast_one, add_assoc, add_left_comm, add_comm] using
+      (Nat.one_div_le_one_div (α := ℝ) hmn)
+  have ht : Tendsto t atTop (𝓝 0) := by
+    -- Proof comment: the same reciprocal sequence tends to `0`.
+    have hone :
+        Tendsto (fun k : ℕ ↦ (1 / ((k : ℝ) + 1) : ℝ)) atTop (𝓝 0) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat
+    simpa [t] using hone
+  have ht_zero : Tendsto (fun k ↦ |t k|) atTop (𝓝 0) := by
+    convert ht using 1
+    ext k
+    have hk : 0 ≤ t k := by
+      dsimp [t]
+      positivity
+    exact abs_of_nonneg hk
+  have ht_nonzero : ∀ k, t k ≠ 0 := by
+    intro k
+    have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
+    simp [t, hk]
+  have hφ_unit : ∀ k, ‖charFun (μ : Measure ℝ) (t k)‖ = 1 := by
+    intro k
+    have hσ_unit : ‖charFun (symmetrizedLaw μ : Measure ℝ) (t k)‖ = 1 := by
+      -- Proof comment: a Dirac law has characteristic function of unit modulus everywhere.
+      calc
+        ‖charFun (symmetrizedLaw μ : Measure ℝ) (t k)‖
+            = ‖charFun (diracProba x : Measure ℝ) (t k)‖ := by
+                rw [hσ]
+        _ = 1 := by
+              simp [MeasureTheory.diracProba, Complex.norm_exp, Complex.mul_re, Complex.mul_im]
+    have hsq : ‖charFun (μ : Measure ℝ) (t k)‖ ^ 2 = 1 := by
+      calc
+        ‖charFun (μ : Measure ℝ) (t k)‖ ^ 2
+            = ‖charFun (μ : Measure ℝ) (t k) *
+                conj (charFun (μ : Measure ℝ) (t k))‖ := by
+                  rw [norm_mul, Complex.norm_conj, sq]
+        _ = ‖charFun (symmetrizedLaw μ : Measure ℝ) (t k)‖ := by
+              rw [← charFun_symmetrizedLaw]
+        _ = 1 := hσ_unit
+    have hnonneg : 0 ≤ ‖charFun (μ : Measure ℝ) (t k)‖ := norm_nonneg _
+    exact (pow_eq_one_iff_of_nonneg hnonneg (by decide : (2 : ℕ) ≠ 0)).1 hsq
+  obtain ⟨y, hy⟩ :=
+    Measure.eq_dirac_of_norm_charFun_eq_one_along_zero ht_antitone ht_zero ht_nonzero hφ_unit
+  refine ⟨y, ?_⟩
+  -- Proof comment: upgrade the measure-level Dirac conclusion back to the probability-law owner.
+  apply ProbabilityMeasure.toMeasure_injective
+  simpa [MeasureTheory.diracProba] using hy
 
 end MeasureTheory.ProbabilityMeasure

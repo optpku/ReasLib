@@ -93,4 +93,91 @@ theorem sum_univ_two_mul {α : Type u} [AddCommMonoid α] (m : ℕ) (g : Fin (2 
     _ = ∑ i : Fin m, (g (evenIndex m i) + g (oddIndex m i)) := by
       simp [Fin.sum_univ_two, e, evenIndex, oddIndex]
 
+/-- Extending permutations on two consecutive `Fin` blocks gives a
+permutation of the concatenated block. -/
+@[expose] def splitBlockPerm {m n : ℕ}
+    (ρ₁ : Equiv.Perm (Fin m))
+    (ρ₂ : Equiv.Perm (Fin n)) :
+    Equiv.Perm (Fin (m + n)) :=
+  (finSumFinEquiv.symm.trans (Equiv.sumCongr ρ₁ ρ₂)).trans finSumFinEquiv
+
+/-- `splitBlockPerm` acts by `ρ₁` on the left block. -/
+theorem splitBlockPerm_apply_castAdd
+    {m n : ℕ}
+    (ρ₁ : Equiv.Perm (Fin m))
+    (ρ₂ : Equiv.Perm (Fin n))
+    (i : Fin m) :
+    splitBlockPerm ρ₁ ρ₂ (Fin.castAdd n i) = Fin.castAdd n (ρ₁ i) := by
+  -- The sum equivalence preserves the left summand.
+  simp [splitBlockPerm]
+
+/-- `splitBlockPerm` acts by `ρ₂` on the right block. -/
+theorem splitBlockPerm_apply_natAdd
+    {m n : ℕ}
+    (ρ₁ : Equiv.Perm (Fin m))
+    (ρ₂ : Equiv.Perm (Fin n))
+    (i : Fin n) :
+    splitBlockPerm ρ₁ ρ₂ (Fin.natAdd m i) = Fin.natAdd m (ρ₂ i) := by
+  -- The sum equivalence preserves the right summand.
+  simp [splitBlockPerm]
+
+/-- Embed subsets of `Fin n` into subsets of `Fin (n + 1)` by shifting every element to its
+successor and adjoining the root `0`. -/
+@[expose] def rootedSubsetEmbedding (n : ℕ) :
+    Finset (Fin (n)) ↪ Finset (Fin (n + 1)) where
+  toFun := fun U ↦ insert 0 (U.map (Fin.succEmb n))
+  inj' := by
+    intro U V hUV
+    have hzeroU : (0 : Fin (n + 1)) ∉ U.map (Fin.succEmb n) := by
+      intro h
+      rcases Finset.mem_map.mp h with ⟨u, -, hu⟩
+      exact Fin.succ_ne_zero u hu
+    have hzeroV : (0 : Fin (n + 1)) ∉ V.map (Fin.succEmb n) := by
+      intro h
+      rcases Finset.mem_map.mp h with ⟨v, -, hv⟩
+      exact Fin.succ_ne_zero v hv
+    have hErase :
+        (insert 0 (U.map (Fin.succEmb n))).erase 0 =
+          (insert 0 (V.map (Fin.succEmb n))).erase 0 := by
+      exact congrArg (fun W : Finset (Fin (n + 1)) ↦ W.erase 0) hUV
+    rw [Finset.erase_insert hzeroU, Finset.erase_insert hzeroV] at hErase
+    exact (Finset.map_injective (Fin.succEmb n)) hErase
+
+/-- The rooted embedding always inserts the root and raises the cardinality
+by exactly one. -/
+lemma rootedSubsetEmbedding_card
+    (n : ℕ) (U : Finset (Fin (n))) :
+    (rootedSubsetEmbedding n U).card = U.card + 1 := by
+  -- The shifted image misses `0`, so inserting the root contributes exactly one new element.
+  have hzero :
+      (0 : Fin (n + 1)) ∉ U.map (Fin.succEmb n) := by
+    intro h
+    rcases Finset.mem_map.mp h with ⟨u, -, hu⟩
+    exact Fin.succ_ne_zero u hu
+  calc
+    (rootedSubsetEmbedding n U).card
+        = (insert 0 (U.map (Fin.succEmb n))).card := by
+            rfl
+    _ = (U.map (Fin.succEmb n)).card + 1 := by simp [hzero]
+    _ = U.card + 1 := by simp
+
+/-- Away from the root `0`, membership in the rooted embedding is exactly
+source membership after applying `Fin.succ`. -/
+lemma succ_mem_rootedSubsetEmbedding_iff
+    (n : ℕ) (U : Finset (Fin (n))) (u : Fin (n)) :
+    u.succ ∈ rootedSubsetEmbedding n U ↔ u ∈ U := by
+  constructor
+  · intro hu
+    rw [rootedSubsetEmbedding] at hu
+    rcases Finset.mem_insert.mp hu with hzero | hmap
+    · exact False.elim (Fin.succ_ne_zero u hzero)
+    · rcases Finset.mem_map.mp hmap with ⟨v, hv, hvu⟩
+      have hvu' : v = u := by
+        simpa using hvu
+      exact hvu' ▸ hv
+  · intro hu
+    rw [rootedSubsetEmbedding]
+    exact Finset.mem_insert.mpr <|
+      Or.inr (Finset.mem_map.mpr ⟨u, hu, rfl⟩)
+
 end Fin

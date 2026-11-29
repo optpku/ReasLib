@@ -60,6 +60,17 @@ public theorem iterate_succ (f : E → ℝ) (counterpart : ℕ → E → E) (L :
           counterpart k (iterate f counterpart L x0 k) :=
   rfl
 
+/-- If the Fréchet derivative vanishes at an iterate of the non-Euclidean gradient method with a
+positive curvature schedule, the next iterate coincides with the current one. -/
+public theorem iterate_succ_eq_self_of_fderiv_eq_zero
+    {f : E → ℝ} {counterpart : ℕ → E → E} {L : ℕ → PosReal} {x0 : E}
+    (k : ℕ)
+    (hk : fderiv ℝ f (iterate f counterpart (fun n ↦ (L n : ℝ)) x0 k) = 0) :
+    iterate f counterpart (fun n ↦ (L n : ℝ)) x0 (k + 1) = iterate f counterpart (fun n ↦ (L n : ℝ)) x0 k := by
+  -- The update factor is zero when the derivative norm vanishes.
+  rw [iterate_succ]
+  simp [hk]
+
 /-- Evaluating the counterpart sequence at `k` recovers the counterpart chosen at the `k`th
 iterate of the non-Euclidean gradient method. -/
 @[simp] public theorem counterpartSequence_apply (f : E → ℝ) (counterpart : ℕ → E → E) (L : ℕ → ℝ)
@@ -146,6 +157,26 @@ public theorem is_non_euclidean_proximal_gradient_trajectory_isMinOn
         (fderiv ℝ (fun y ↦ (f y).toReal) (x k)) ((L k : ℝ)⁻¹))
       (finite_domain ω) (x (k + 1)) :=
   (is_non_euclidean_proximal_gradient_trajectory_mem_step h k).isMinOn
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Every iterate of a non-Euclidean proximal-gradient trajectory lies in the interior of
+the effective domain of `f` if the effective domain of `g` is contained there. -/
+public theorem trajectory_mem_interior_effective_domain
+    {f g ω : E → EReal}
+    (hg_effective_domain_subset_interior_f_effective_domain :
+      effective_domain g ⊆ interior (effective_domain f))
+    {x : ℕ → E} {L : ℕ → PosReal}
+    (htraj : is_non_euclidean_proximal_gradient_trajectory f g ω x L)
+    (k : ℕ) :
+    x k ∈ interior (effective_domain f) := by
+  exact
+    hg_effective_domain_subset_interior_f_effective_domain
+      (is_non_euclidean_proximal_gradient_trajectory_mem_domains htraj k).1
 
 end
 

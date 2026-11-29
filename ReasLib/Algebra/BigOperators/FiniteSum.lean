@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Order.Filter.Extr
@@ -44,3 +46,12 @@ public theorem isMinOn_finite_sum_objective_iff {f : ι → E → α} {C : Set E
   rfl
 
 end
+
+/-- Summing pointwise affine combinations in a real module gives the same affine
+combination of the two sums, for any real coefficient `t`. -/
+public theorem sum_components_convex_combo {E : Type*} [AddCommMonoid E] [Module ℝ E]
+    {m : Nat} (x' y' : Fin m → E) (t : Real) :
+    Finset.univ.sum (fun i => (1 - t) • x' i + t • y' i) =
+      (1 - t) • Finset.univ.sum (fun i => x' i) +
+        t • Finset.univ.sum (fun i => y' i) := by
+  rw [Finset.sum_add_distrib, Finset.smul_sum, Finset.smul_sum]

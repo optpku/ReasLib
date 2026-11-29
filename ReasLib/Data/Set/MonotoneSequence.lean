@@ -63,4 +63,44 @@ theorem Finite.subset_exhaustion_stage {J : ℕ → Set α} {s : Set α} (hs : s
     have hT_empty : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hT
     simp [hT_empty] at hx_mem
 
+/-- A decreasing sequence of sets with empty intersection is eventually empty if some stage is
+finite. -/
+theorem eventually_eq_empty_of_antitone_iInter_eq_empty_of_finite
+    {s : ℕ → Set α} (hanti : Antitone s) (hInter : (⋂ n, s n) = (∅ : Set α))
+    {N : ℕ} (hfinite : (s N).Finite) :
+    ∃ M, ∀ n ≥ M, s n = ∅ := by
+  have hmono : Monotone (fun n ↦ (s n)ᶜ) := fun _ _ hmn ↦ compl_subset_compl.mpr (hanti hmn)
+  have hUnion : (⋃ n, (s n)ᶜ) = (univ : Set α) := by
+    rw [← compl_iInter, hInter, compl_empty]
+  -- The increasing complements cover the finite stage at some common index.
+  obtain ⟨M, hcover⟩ := hfinite.subset_exhaustion_stage hmono hUnion
+  refine ⟨max N M, fun n hn ↦ subset_empty_iff.mp ?_⟩
+  intro x hx
+  have hxN := hanti (le_trans (le_max_left N M) hn) hx
+  have hxM := hanti (le_trans (le_max_right N M) hn) hx
+  exact (hcover hxN hxM).elim
+
+/-- A decreasing exhaustion of the empty set eventually lies inside any set with finite
+complement. -/
+theorem DecreasesTo.exists_subset_of_cofinite
+    {s : ℕ → Set α} (hs : DecreasesTo s (∅ : Set α))
+    {B : Set α} (hBfinite : Bᶜ.Finite) :
+    ∃ n, s n ⊆ B := by
+  classical
+  let t : ℕ → Set α := fun n ↦ s n ∩ Bᶜ
+  -- Intersect with the finite complement and use eventual emptiness.
+  have hanti : Antitone t := fun _ _ hmn _ hx ↦ ⟨hs.antitone hmn hx.1, hx.2⟩
+  have hInter : (⋂ n, t n) = (∅ : Set α) := by
+    apply subset_empty_iff.mp
+    intro x hx
+    have hxInter : x ∈ ⋂ n, s n := mem_iInter.mpr fun n ↦ (mem_iInter.mp hx n).1
+    rwa [hs.iInter_eq] at hxInter
+  have hfinite : (t 0).Finite := hBfinite.subset fun _ hx ↦ hx.2
+  obtain ⟨n, hn⟩ := eventually_eq_empty_of_antitone_iInter_eq_empty_of_finite hanti hInter hfinite
+  refine ⟨n, ?_⟩
+  intro x hx
+  by_contra hxB
+  have hxT : x ∈ t n := ⟨hx, hxB⟩
+  simp [hn n le_rfl] at hxT
+
 end Set

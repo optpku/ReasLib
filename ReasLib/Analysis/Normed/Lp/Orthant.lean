@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Geometry.Convex.Cone.Basic
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Topology.Algebra.Order.Field
@@ -465,3 +466,71 @@ theorem nonpositiveOrthant_inter_neg_eq_zero :
     (nonnegativeOrthant_inter_neg_eq_zero (I := I))
 
 end PiLp
+
+namespace lp
+
+variable {I : Type u}
+
+/-- The coordinatewise nonnegative cone in `ℓ²(I, ℝ)`. -/
+def nonnegativeOrthant (I : Type u) : Set (lp (fun _ : I ↦ ℝ) 2) :=
+  {y | ∀ i, 0 ≤ y i}
+
+/-- A vector in `ℓ²(I, ℝ)` belongs to the nonnegative orthant exactly when all its
+coordinates are nonnegative. -/
+theorem mem_nonnegativeOrthant_iff (x : lp (fun _ : I ↦ ℝ) 2) :
+    x ∈ nonnegativeOrthant I ↔ ∀ i, 0 ≤ x i :=
+  Iff.rfl
+
+/-- The coordinatewise positive part of a square-summable real family is again square-summable. -/
+theorem memℓp_max_zero (x : lp (fun _ : I ↦ ℝ) 2) :
+    Memℓp (fun i ↦ max (x i) 0) 2 := by
+  -- The positive part is dominated in norm by the original family at every coordinate.
+  have hx : Memℓp (fun i ↦ x i) 2 := x.2
+  refine hx.mono' ?_
+  intro i
+  change ‖max (x i) 0‖ ≤ ‖x i‖
+  by_cases hi : 0 ≤ x i
+  · exact (congrArg (fun r : ℝ ↦ ‖r‖) (max_eq_left hi)).le
+  · calc
+      ‖max (x i) 0‖ = ‖(0 : ℝ)‖ :=
+        congrArg (fun r : ℝ ↦ ‖r‖) (max_eq_right (le_of_lt (lt_of_not_ge hi)))
+      _ = 0 := _root_.norm_zero
+      _ ≤ ‖x i‖ := norm_nonneg _
+
+/-- The coordinatewise positive part of an `ℓ²` vector. -/
+def posPart (x : lp (fun _ : I ↦ ℝ) 2) : lp (fun _ : I ↦ ℝ) 2 :=
+  ⟨fun i ↦ max (x i) 0, memℓp_max_zero x⟩
+
+/-- The coordinates of the positive-part vector are the positive parts of the original
+coordinates. -/
+theorem posPart_apply (x : lp (fun _ : I ↦ ℝ) 2) (i : I) :
+    posPart x i = max (x i) 0 :=
+  rfl
+
+/-- The coordinatewise nonnegative cone in `ℓ²(I, ℝ)` is nonempty. -/
+theorem nonnegativeOrthant_nonempty : (nonnegativeOrthant I).Nonempty := by
+  -- The zero vector lies in the orthant coordinatewise.
+  refine ⟨(0 : lp (fun _ : I ↦ ℝ) 2), ?_⟩
+  intro i
+  change (0 : ℝ) ≤ (0 : ℝ)
+  exact le_rfl
+
+/-- The coordinatewise nonnegative cone in `ℓ²(I, ℝ)` is closed. -/
+theorem isClosed_nonnegativeOrthant : IsClosed (nonnegativeOrthant I) := by
+  -- Each coordinate half-space is closed by continuity of coordinate evaluation.
+  have hclosed : IsClosed (⋂ i : I, {y : lp (fun _ : I ↦ ℝ) 2 | 0 ≤ y i}) := by
+    refine isClosed_iInter fun i ↦ ?_
+    have hcont : Continuous fun y : lp (fun _ : I ↦ ℝ) 2 ↦ y i :=
+      (continuous_apply i).comp (uniformContinuous_coe (p := (2 : ENNReal))).continuous
+    exact isClosed_le continuous_const hcont
+  convert hclosed using 1
+  ext y
+  simp [mem_nonnegativeOrthant_iff]
+
+/-- The coordinatewise nonnegative cone in `ℓ²(I, ℝ)` is convex. -/
+theorem convex_nonnegativeOrthant : Convex ℝ (nonnegativeOrthant I) := by
+  -- Convex combinations preserve nonnegativity at each coordinate.
+  intro x hx y hy a b ha hb _ i
+  exact add_nonneg (mul_nonneg ha (hx i)) (mul_nonneg hb (hy i))
+
+end lp

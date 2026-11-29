@@ -14,6 +14,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 public section
 
+open scoped BigOperators
 open ADMM.FiniteMemory
 
 namespace ADMM.ConvergenceProof
@@ -95,6 +96,76 @@ theorem classical_residual_summable_bounded {m : ℕ} {γ : ℝ}
     have hb := hEb k
     dsimp [E] at hb
     nlinarith [mul_nonneg hγ.le (coordinateSquare_nonneg (η k))]
+  exact add_le_add hη hw
+
+/-- If the generated pairs and the KKT origin lie in their respective
+subgradient graphs, the sum of the two generated normal-position dot
+products is nonnegative by monotonicity. -/
+theorem generated_pairing_nonneg {m : ℕ} {γ : ℝ}
+    (f : Block → (Fin m → ℝ) → EReal) (η w : ℕ → Fin m → ℝ)
+    (hzero : ∀ b, IsSubgradientAt (f b) 0 0)
+    (hgraph : ∀ b k, IsSubgradientAt (f b) (generatedNormal γ η w b k)
+      (generatedPosition η w b k)) (k : ℕ) :
+    0 ≤ dotProduct (generatedNormal γ η w .F k) (generatedPosition η w .F k) +
+      dotProduct (generatedNormal γ η w .J k) (generatedPosition η w .J k) := by
+  have hF := subgradient_monotone (hgraph .F k) (hzero .F)
+  have hJ := subgradient_monotone (hgraph .J k) (hzero .J)
+  simpa only [sub_zero] using add_nonneg hF hJ
+
+/-- For a positive step parameter, square summability of the true multiplier
+differences gives a uniform bound on the sum of the coordinate squares of the
+two normalized states. Each block's subgradient graph contains the origin and
+all its generated normal-position pairs. The estimate uses the reduced energy
+identity and graph monotonicity at the KKT origin. -/
+theorem reduced_state_bounded_of_residual_summable {m : ℕ} {γ : ℝ} (hγ : 0 < γ)
+    (f : Block → (Fin m → ℝ) → EReal) (η w : ℕ → Fin m → ℝ)
+    (hzero : ∀ b, IsSubgradientAt (f b) 0 0)
+    (hgraph : ∀ b k, IsSubgradientAt (f b) (generatedNormal γ η w b k)
+      (generatedPosition η w b k))
+    (hres : Summable (fun k ↦ coordinateSquare (w (k + 1) - w k))) :
+    ∃ C : ℝ, ∀ k, coordinateSquare (η k) + coordinateSquare (w k) ≤ C := by
+  let E : ℕ → ℝ := fun k ↦ γ ^ 2 * coordinateSquare (w k) + γ * coordinateSquare (η k)
+  let R : ℕ → ℝ := fun k ↦ γ ^ 2 * coordinateSquare (w (k + 1) - w k)
+  have hR : ∀ k, 0 ≤ R k := fun k ↦
+    mul_nonneg (sq_nonneg _) (coordinateSquare_nonneg _)
+  have hsR : Summable R := hres.mul_left (γ ^ 2)
+  have hpair := generated_pairing_nonneg f η w hzero hgraph
+  have hstep : ∀ k, E (k + 1) ≤ E k + R k := by
+    intro k
+    have he := reduced_energy_descent hγ.le (η k) (η (k + 1)) (w k) (w (k + 1))
+    have hp := mul_nonneg (show 0 ≤ 2 * γ from mul_nonneg (by norm_num) hγ.le) (hpair k)
+    have hd := mul_nonneg (show 0 ≤ γ / 2 from div_nonneg hγ.le (by norm_num))
+      (coordinateSquare_nonneg (η (k + 1) - η k))
+    change 0 ≤ 2 * γ * _ at hp
+    dsimp only [generatedNormal, generatedPosition] at hp
+    dsimp only [E, R]
+    linarith
+  have hfinite : ∀ k, E k ≤ E 0 + ∑ j ∈ Finset.range k, R j := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ]
+      linarith [hstep k]
+  let C : ℝ := E 0 + ∑' k, R k
+  have hbound : ∀ k, E k ≤ C := by
+    intro k
+    exact (hfinite k).trans (add_le_add le_rfl
+      (hsR.sum_le_tsum (Finset.range k) (fun i _ ↦ hR i)))
+  refine ⟨C / γ + C / γ ^ 2, ?_⟩
+  intro k
+  have hη : coordinateSquare (η k) ≤ C / γ := by
+    apply (le_div_iff₀ hγ).mpr
+    have hw := mul_nonneg (sq_nonneg γ) (coordinateSquare_nonneg (w k))
+    have hb := hbound k
+    dsimp only [E] at hb
+    nlinarith
+  have hw : coordinateSquare (w k) ≤ C / γ ^ 2 := by
+    apply (le_div_iff₀ (sq_pos_of_pos hγ)).mpr
+    have hη := mul_nonneg hγ.le (coordinateSquare_nonneg (η k))
+    have hb := hbound k
+    dsimp only [E] at hb
+    nlinarith
   exact add_le_add hη hw
 
 end ADMM.ConvergenceProof

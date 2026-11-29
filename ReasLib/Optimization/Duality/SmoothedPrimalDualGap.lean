@@ -23,15 +23,55 @@ noncomputable section
 
 open scoped BigOperators
 
+/-- The sum of the real numbers `1, …, N + 1` is `(N + 1) (N + 2) / 2`. -/
+public lemma sum_range_add_one_cast (N : ℕ) :
+    Finset.sum (Finset.range (N + 1)) (fun i => ((i : ℝ) + 1)) =
+      ((N : ℝ) + 1) * ((N : ℝ) + 2) / 2 := by
+  classical
+  have hNat :
+      (Finset.sum (Finset.range (N + 1)) (fun i => i)) * 2 = (N + 1) * N := by
+    simpa using (Finset.sum_range_id_mul_two (N + 1))
+  have hCast := congrArg (fun t : ℕ => (t : ℝ)) hNat
+  have hsum_i :
+      Finset.sum (Finset.range (N + 1)) (fun i => (i : ℝ)) =
+        ((N : ℝ) + 1) * (N : ℝ) / 2 := by
+    refine (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).2 ?_
+    have :
+        Finset.sum (Finset.range (N + 1)) (fun i => (i : ℝ)) * 2 =
+          ((N : ℝ) + 1) * (N : ℝ) := by
+      simpa [Nat.cast_sum, Nat.cast_mul, Nat.cast_add, Nat.cast_one, add_assoc, add_comm,
+        add_left_comm, mul_assoc, mul_comm, mul_left_comm] using hCast
+    simpa [mul_assoc] using this
+  calc
+    Finset.sum (Finset.range (N + 1)) (fun i => ((i : ℝ) + 1)) =
+        Finset.sum (Finset.range (N + 1)) (fun i => (i : ℝ)) +
+          Finset.sum (Finset.range (N + 1)) (fun _ => (1 : ℝ)) := by
+        simpa using
+          (Finset.sum_add_distrib (s := Finset.range (N + 1))
+            (f := fun i => (i : ℝ)) (g := fun _ => (1 : ℝ)))
+    _ = ((N : ℝ) + 1) * (N : ℝ) / 2 + ((N : ℝ) + 1) := by
+        simp [hsum_i]
+    _ = ((N : ℝ) + 1) * ((N : ℝ) + 2) / 2 := by ring
+
 namespace ReasLib.Optimization.Duality
 
 universe u v
 
 variable {E₁ : Type u} {E₂ : Type v}
 
+/-- The linearly increasing weight with normalization for the prefix of length `N + 1`,
+defined for every natural index `i`. -/
+@[expose] public def linearAverageWeight (N i : ℕ) : ℝ :=
+  2 * ((i : ℝ) + 1) / (((N : ℝ) + 1) * ((N : ℝ) + 2))
+
+/-- The linear averaging weight is nonnegative at every natural index. -/
+public theorem linearAverageWeight_nonneg (N i : ℕ) : 0 ≤ linearAverageWeight N i := by
+  unfold linearAverageWeight
+  positivity
+
 /-- The increasing weights on `Fin (N + 1)` are `2 (i + 1) / ((N + 1) (N + 2))`. -/
 @[expose] public def linearAverageWeights (N : ℕ) : Fin (N + 1) → ℝ :=
-  fun i ↦ (2 * (((i : ℕ) : ℝ) + 1)) / (((N : ℝ) + 1) * ((N : ℝ) + 2))
+  fun i ↦ linearAverageWeight N i
 
 /-- At index `i`, the linear averaging weight is `2 (i + 1) / ((N + 1) (N + 2))`. -/
 public theorem linearAverageWeights_apply (N : ℕ) (i : Fin (N + 1)) :
@@ -48,39 +88,7 @@ public theorem sum_linearAverageWeights (N : ℕ) :
     positivity
   -- Rewrite the `Fin`-indexed weights as an arithmetic progression over `range`.
   change ∑ i : Fin (N + 1), (2 * (((i : ℕ) : ℝ) + 1)) / den = 1
-  have hsum_nat :
-      Finset.sum (Finset.range (N + 1)) (fun i ↦ i + 1) =
-        ((N + 1) * (N + 2)) / 2 := by
-    have hshift :
-        Finset.sum (Finset.range (N + 2)) (fun i ↦ i) =
-          Finset.sum (Finset.range (N + 1)) (fun i ↦ i + 1) := by
-      simpa using (Finset.sum_range_succ' (fun i : ℕ ↦ i) (N + 1))
-    calc
-      Finset.sum (Finset.range (N + 1)) (fun i ↦ i + 1)
-          = Finset.sum (Finset.range (N + 2)) (fun i ↦ i) := by
-              rw [hshift]
-      _ = ((N + 2) * ((N + 2) - 1)) / 2 := by
-            simpa using (Finset.sum_range_id (N + 2))
-      _ = ((N + 1) * (N + 2)) / 2 := by
-            simp [Nat.mul_comm]
-  have hsum :
-      Finset.sum (Finset.range (N + 1)) (fun i ↦ (((i : ℕ) : ℝ) + 1)) =
-        (((N : ℝ) + 1) * ((N : ℝ) + 2)) / 2 := by
-    -- Cast the natural arithmetic-series identity to `ℝ` only after the finite sum is settled.
-    have hsum_cast :
-        ((Finset.sum (Finset.range (N + 1)) (fun i ↦ i + 1) : ℕ) : ℝ) =
-          ((((N + 1) * (N + 2)) / 2 : ℕ) : ℝ) := by
-      exact congrArg (fun t : ℕ ↦ (t : ℝ)) hsum_nat
-    calc
-      Finset.sum (Finset.range (N + 1)) (fun i ↦ (((i : ℕ) : ℝ) + 1))
-          = ((((N + 1) * (N + 2)) / 2 : ℕ) : ℝ) := by
-              simpa using hsum_cast
-      _ = (((N : ℝ) + 1) * ((N : ℝ) + 2)) / 2 := by
-            have htwo_dvd : 2 ∣ (N + 1) * (N + 2) := by
-              simpa [Nat.add_assoc] using (Nat.even_mul_succ_self (N + 1)).two_dvd
-            have htwo_ne : ((2 : ℕ) : ℝ) ≠ 0 := by norm_num
-            rw [Nat.cast_div htwo_dvd htwo_ne]
-            norm_num
+  have hsum := sum_range_add_one_cast N
   -- Pull out the common denominator and simplify the arithmetic-series value.
   calc
     (∑ i : Fin (N + 1), (2 * (((i : ℕ) : ℝ) + 1)) / den)
@@ -103,6 +111,12 @@ public theorem sum_linearAverageWeights (N : ℕ) :
     _ = 1 := by
           dsimp [den] at hden ⊢
           field_simp [hden]
+
+/-- The linear averaging weights on the natural indices `0, …, N` sum to one. -/
+public theorem sum_range_linearAverageWeight (N : ℕ) :
+    ∑ i ∈ Finset.range (N + 1), linearAverageWeight N i = 1 := by
+  rw [← Fin.sum_univ_eq_sum_range]
+  exact sum_linearAverageWeights N
 
 /-- The center of mass with linear averaging weights is the finite sum of the points
 scaled by `2 (i + 1) / ((N + 1) (N + 2))`. -/
@@ -488,5 +502,225 @@ public theorem gap_le_of_iteration_bound
     smoothing_gap_endpoint_le_of_iteration_bound A N D₁ D₂ M ε hε hiter
 
 end BalancedSmoothing
+
+/-- At the linear smoothing parameter, multiplying `μ²` by the budget, convexity
+parameters, and squared iteration factor gives `4 Aop² D1` when `D2 ≠ 0`. -/
+public theorem linearSmoothingParameter_sq_mul (D1 D2 σ1 σ2 μ Aop : ℝ) (N : ℕ)
+    (hμ_def : μ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2)))
+    (hσ1 : 0 < σ1) (hσ2 : 0 < σ2) (hD1 : 0 ≤ D1) (hD2 : 0 ≤ D2)
+    (hD2ne : D2 ≠ 0) :
+    μ ^ 2 * (σ1 * σ2 * D2) * ((N : ℝ) + 1) ^ 2 = 4 * Aop ^ 2 * D1 := by
+  have hdenom_nonneg : 0 ≤ σ1 * σ2 * D2 := by
+    have hσ1_nonneg : 0 ≤ σ1 := le_of_lt hσ1
+    have hσ2_nonneg : 0 ≤ σ2 := le_of_lt hσ2
+    have hσ12_nonneg : 0 ≤ σ1 * σ2 := mul_nonneg hσ1_nonneg hσ2_nonneg
+    exact mul_nonneg hσ12_nonneg hD2
+  have hnonneg : 0 ≤ D1 / (σ1 * σ2 * D2) := by
+    exact div_nonneg hD1 hdenom_nonneg
+  have hμ_sq : μ ^ 2 = (2 * Aop / ((N : ℝ) + 1)) ^ 2 * (D1 / (σ1 * σ2 * D2)) := by
+    calc
+      μ ^ 2 = ((2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2))) ^ 2 := by
+        simp [hμ_def]
+      _ = (2 * Aop / ((N : ℝ) + 1)) ^ 2 * (Real.sqrt (D1 / (σ1 * σ2 * D2))) ^ 2 := by
+        ring
+      _ = (2 * Aop / ((N : ℝ) + 1)) ^ 2 * (D1 / (σ1 * σ2 * D2)) := by
+        simp [Real.sq_sqrt hnonneg]
+  have hσ1ne : σ1 ≠ 0 := ne_of_gt hσ1
+  have hσ2ne : σ2 ≠ 0 := ne_of_gt hσ2
+  have hN1ne : ((N : ℝ) + 1) ≠ 0 := by nlinarith
+  field_simp [hσ1ne, hσ2ne, hD2ne, hN1ne] at hμ_sq
+  nlinarith [hμ_sq]
+
+/-- For a nonnegative dual budget `D2` and positive convexity parameters, the linear
+smoothing bias `μ * D2` is `2 Aop / (N + 1)` times `√(D1 * D2 / (σ1 * σ2))`. -/
+public theorem linearSmoothingParameter_mul_budget (D1 D2 σ1 σ2 μ Aop : ℝ) (N : ℕ)
+    (hμ_def : μ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2)))
+    (hD2 : 0 ≤ D2) (hσ1 : 0 < σ1) (hσ2 : 0 < σ2) :
+    μ * D2 = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+  by_cases hD2zero : D2 = 0
+  · simp [hμ_def, hD2zero]
+  · have hσ1ne : σ1 ≠ 0 := ne_of_gt hσ1
+    have hσ2ne : σ2 ≠ 0 := ne_of_gt hσ2
+    have hD2ne : D2 ≠ 0 := hD2zero
+    have hsqrt : Real.sqrt (D2 * D2) = D2 := by
+      simpa using (Real.sqrt_mul_self hD2)
+    have hmul : D1 / (σ1 * σ2 * D2) * (D2 * D2) = D1 * D2 / (σ1 * σ2) := by
+      field_simp [hD2ne, hσ1ne, hσ2ne]
+    have hmul_sqrt :
+        Real.sqrt (D1 / (σ1 * σ2 * D2)) * Real.sqrt (D2 * D2) =
+          Real.sqrt (D1 / (σ1 * σ2 * D2) * (D2 * D2)) := by
+      have hnonneg : 0 ≤ D2 * D2 := mul_nonneg hD2 hD2
+      exact (Real.sqrt_mul' (D1 / (σ1 * σ2 * D2)) hnonneg).symm
+    have hcalc :
+        Real.sqrt (D1 / (σ1 * σ2 * D2)) * D2 =
+          Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+      calc
+        Real.sqrt (D1 / (σ1 * σ2 * D2)) * D2
+            = Real.sqrt (D1 / (σ1 * σ2 * D2)) * Real.sqrt (D2 * D2) := by
+                simp [hsqrt]
+        _ = Real.sqrt (D1 / (σ1 * σ2 * D2) * (D2 * D2)) := by
+                simpa using hmul_sqrt
+        _ = Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+                simp [hmul]
+    calc
+      μ * D2 = (2 * Aop / ((N : ℝ) + 1)) * (Real.sqrt (D1 / (σ1 * σ2 * D2)) * D2) := by
+        rw [hμ_def, mul_assoc]
+      _ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+        simp [hcalc]
+
+/-- The inverse-`μ` term equals `μ * D2` scaled by `(N+1)/(N+2)`. -/
+public theorem reciprocal_linearSmoothing_eq (D1 D2 σ1 σ2 μ Aop : ℝ) (N : ℕ)
+    (hμ_def : μ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2)))
+    (hσ1 : 0 < σ1) (hσ2 : 0 < σ2) (hD1 : 0 ≤ D1) (hD2 : 0 ≤ D2)
+    (hμ : μ ≠ 0) :
+    (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+        (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) =
+      μ * D2 * ((N : ℝ) + 1) / ((N : ℝ) + 2) := by
+  have hD2ne : D2 ≠ 0 := by
+    intro hD2zero
+    apply hμ
+    simp [hμ_def, hD2zero]
+  have hμ_sq' := linearSmoothingParameter_sq_mul (D1 := D1) (D2 := D2) (σ1 := σ1) (σ2 := σ2) (μ := μ)
+    (Aop := Aop) (N := N) hμ_def hσ1 hσ2 hD1 hD2 hD2ne
+  have hσ1ne : σ1 ≠ 0 := ne_of_gt hσ1
+  have hσ2ne : σ2 ≠ 0 := ne_of_gt hσ2
+  have hN1ne : ((N : ℝ) + 1) ≠ 0 := by nlinarith
+  have hN2ne : ((N : ℝ) + 2) ≠ 0 := by nlinarith
+  field_simp [hμ, hσ1ne, hσ2ne, hN1ne, hN2ne]
+  convert hμ_sq'.symm using 1
+  ring
+
+/-- For nonnegative budgets and coupling norm, the reciprocal term at the linear
+smoothing parameter is at most the direct smoothing bias, including when `μ = 0`. -/
+public theorem reciprocal_linearSmoothing_le (D1 D2 σ1 σ2 μ Aop : ℝ) (N : ℕ)
+    (hμ_def : μ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2)))
+    (hσ1 : 0 < σ1) (hσ2 : 0 < σ2) (hD1 : 0 ≤ D1) (hD2 : 0 ≤ D2)
+    (hAop : 0 ≤ Aop) :
+    (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+        (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) ≤
+      (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+  by_cases hμ : μ = 0
+  · have hNpos : 0 < (N : ℝ) + 1 := by nlinarith
+    have hfrac_nonneg : 0 ≤ (2 * Aop) / ((N : ℝ) + 1) := by
+      exact div_nonneg (by nlinarith [hAop]) (le_of_lt hNpos)
+    have hsqrt_nonneg : 0 ≤ Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+      exact Real.sqrt_nonneg _
+    have hRHS_nonneg : 0 ≤ (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+      exact mul_nonneg hfrac_nonneg hsqrt_nonneg
+    simpa [hμ] using hRHS_nonneg
+  · have hμterm_eq :=
+        reciprocal_linearSmoothing_eq (D1 := D1) (D2 := D2) (σ1 := σ1) (σ2 := σ2) (μ := μ) (Aop := Aop)
+          (N := N) hμ_def hσ1 hσ2 hD1 hD2 hμ
+    have hratio_le : ((N : ℝ) + 1) / ((N : ℝ) + 2) ≤ (1 : ℝ) := by
+      have hN2pos : 0 < (N : ℝ) + 2 := by nlinarith
+      exact (div_le_one hN2pos).2 (by nlinarith)
+    have hμ_nonneg : 0 ≤ μ := by
+      have hNpos : 0 < (N : ℝ) + 1 := by nlinarith
+      have hsqrt_nonneg : 0 ≤ Real.sqrt (D1 / (σ1 * σ2 * D2)) := by
+        exact Real.sqrt_nonneg _
+      have hfrac_nonneg : 0 ≤ (2 * Aop) / ((N : ℝ) + 1) := by
+        exact div_nonneg (by nlinarith [hAop]) (le_of_lt hNpos)
+      simpa [hμ_def] using mul_nonneg hfrac_nonneg hsqrt_nonneg
+    have hμD2_nonneg : 0 ≤ μ * D2 := by
+      exact mul_nonneg hμ_nonneg hD2
+    have hscale_le : μ * D2 * (((N : ℝ) + 1) / ((N : ℝ) + 2)) ≤ μ * D2 := by
+      have hle := mul_le_mul_of_nonneg_left hratio_le hμD2_nonneg
+      simpa [mul_assoc] using hle
+    have hμD2 :=
+      linearSmoothingParameter_mul_budget (D1 := D1) (D2 := D2) (σ1 := σ1) (σ2 := σ2) (μ := μ) (Aop := Aop)
+        (N := N) hμ_def hD2 hσ1 hσ2
+    calc
+      (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+          (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) =
+          μ * D2 * (((N : ℝ) + 1) / ((N : ℝ) + 2)) := by
+            simpa [div_eq_mul_inv, mul_assoc] using hμterm_eq
+      _ ≤ μ * D2 := hscale_le
+      _ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+            simpa using hμD2
+
+/-- At the linear smoothing parameter, the sum of the direct bias and reciprocal term
+is bounded by `4 Aop / (N + 1)` times `√(D1 * D2 / (σ1 * σ2))`. -/
+public theorem linearSmoothingGap_le (D1 D2 σ1 σ2 μ : ℝ) (N : ℕ) (Aop : ℝ)
+    (hμ_def : μ = (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 / (σ1 * σ2 * D2)))
+    (hD1 : 0 ≤ D1) (hD2 : 0 ≤ D2) (hσ1 : 0 < σ1) (hσ2 : 0 < σ2) (hAop : 0 ≤ Aop) :
+    μ * D2 +
+        (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+          (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) ≤
+      (4 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+  have hμD2 :=
+    linearSmoothingParameter_mul_budget (D1 := D1) (D2 := D2) (σ1 := σ1) (σ2 := σ2) (μ := μ) (Aop := Aop)
+      (N := N) hμ_def hD2 hσ1 hσ2
+  have hμinv :=
+    reciprocal_linearSmoothing_le (D1 := D1) (D2 := D2) (σ1 := σ1) (σ2 := σ2) (μ := μ) (Aop := Aop)
+      (N := N) hμ_def hσ1 hσ2 hD1 hD2 hAop
+  have hsum :
+      μ * D2 +
+          (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+            (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) ≤
+        (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) +
+          (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+    linarith [hμD2, hμinv]
+  calc
+    μ * D2 +
+        (4 * (1 / (μ * σ2)) * Aop ^ 2 * D1) /
+          (σ1 * ((N : ℝ) + 1) * ((N : ℝ) + 2)) ≤
+        (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) +
+          (2 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := hsum
+    _ = (4 * Aop / ((N : ℝ) + 1)) * Real.sqrt (D1 * D2 / (σ1 * σ2)) := by
+        ring
+
+/-- For nonnegative `a` and `b` and positive `ε`, an iteration factor of at least
+`a / ε + √(b / ε)` makes the sum of the inverse-linear and inverse-quadratic rates at most `ε`. -/
+public theorem inverseRate_le_of_iteration_bound {a b ε : ℝ} {N : ℕ} (hε : 0 < ε) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hN : (N : ℝ) + 1 ≥ a / ε + Real.sqrt (b / ε)) :
+    a / ((N : ℝ) + 1) + b / ((N : ℝ) + 1) ^ (2 : ℕ) ≤ ε := by
+  set t : ℝ := (N : ℝ) + 1 with ht_def
+  have htpos : 0 < t := by
+    have htpos' : 0 < (N : ℝ) + 1 := by
+      exact_mod_cast (Nat.succ_pos N)
+    simpa [ht_def] using htpos'
+  have htne : t ≠ 0 := ne_of_gt htpos
+  set s : ℝ := t - a / ε with hs_def
+  have hs : Real.sqrt (b / ε) ≤ s := by
+    have hN' : a / ε + Real.sqrt (b / ε) ≤ t := by simpa [ht_def] using hN
+    linarith [hN']
+  have hs_nonneg : 0 ≤ s := le_trans (Real.sqrt_nonneg _) hs
+  have hbε_nonneg : 0 ≤ b / ε := div_nonneg hb (le_of_lt hε)
+  have hb_le : b ≤ ε * s ^ (2 : ℕ) := by
+    have hsq : (Real.sqrt (b / ε)) ^ (2 : ℕ) ≤ s ^ (2 : ℕ) := by
+      have hsqrt_nonneg : 0 ≤ Real.sqrt (b / ε) := Real.sqrt_nonneg _
+      have hmul := mul_le_mul hs hs hsqrt_nonneg hs_nonneg
+      simpa [pow_two] using hmul
+    have hsq' : b / ε ≤ s ^ (2 : ℕ) := by
+      simpa [Real.sq_sqrt hbε_nonneg] using hsq
+    have hmul := mul_le_mul_of_nonneg_left hsq' (le_of_lt hε)
+    rwa [mul_div_cancel₀ b hε.ne'] at hmul
+  have hb_le' : b ≤ a * s + ε * s ^ (2 : ℕ) := by
+    have has_nonneg : 0 ≤ a * s := mul_nonneg ha hs_nonneg
+    linarith [hb_le, has_nonneg]
+  have ht_as : t = a / ε + s := by simp [hs_def]
+  have hineq : a * t + b ≤ ε * t ^ (2 : ℕ) := by
+    have hεne : ε ≠ 0 := ne_of_gt hε
+    calc
+      a * t + b ≤ a * t + (a * s + ε * s ^ (2 : ℕ)) := by
+        have h := add_le_add_left hb_le' (a * t)
+        simpa [add_assoc, add_left_comm, add_comm] using h
+      _ = a * (a / ε + s) + (a * s + ε * s ^ (2 : ℕ)) := by simp [ht_as]
+      _ = ε * (a / ε + s) ^ (2 : ℕ) := by
+        -- clear the single denominator `ε` and expand
+        field_simp [hεne, pow_two]
+      _ = ε * t ^ (2 : ℕ) := by simp [ht_as]
+  have ht2pos : 0 < t ^ (2 : ℕ) := by
+    simpa using (pow_pos htpos 2)
+  have hcalc : a / t + b / t ^ (2 : ℕ) = (a * t + b) / t ^ (2 : ℕ) := by
+    field_simp [htne, pow_two]
+  have hineq' : (a * t + b) / t ^ (2 : ℕ) ≤ ε := by
+    exact (div_le_iff₀ ht2pos).2 hineq
+  have hfinal : a / t + b / t ^ (2 : ℕ) ≤ ε := by
+    calc
+      a / t + b / t ^ (2 : ℕ) = (a * t + b) / t ^ (2 : ℕ) := hcalc
+      _ ≤ ε := hineq'
+  -- rewrite in terms of `t = (N:ℝ) + 1`
+  simpa [ht_def] using hfinal
 
 end ReasLib.Optimization.Duality

@@ -108,3 +108,17 @@ theorem recessionCone_add_eq_of_isBounded_of_isClosed
     rcases Set.mem_add.mp hx with ⟨y, hy, z, hz, rfl⟩
     exact Set.mem_add.mpr ⟨y, hy, z + a • r, C.add_mem hz (C.smul_mem ha hr),
       (add_assoc y z (a • r)).symm⟩
+
+/-- A nonempty bounded set in a real normed space has only the zero recession direction. -/
+theorem Bornology.IsBounded.recessionCone_eq_singleton_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
+    (hK_bounded : Bornology.IsBounded K) (hK_nonempty : K.Nonempty) :
+    recessionCone ℝ K = {0} := by
+  let C : PointedCone ℝ E := PointedCone.ofSubmodule (⊥ : Submodule ℝ E)
+  have hC : (C : Set E) = (0 : Set E) := rfl
+  have hC_closed : IsClosed (C : Set E) := by
+    change IsClosed ({0} : Set E)
+    exact isClosed_singleton
+  have h := recessionCone_add_eq_of_isBounded_of_isClosed K C hK_bounded hK_nonempty hC_closed
+  rw [hC, add_zero] at h
+  exact h

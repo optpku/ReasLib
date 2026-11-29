@@ -5,6 +5,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.LevyConvergence
 
+import ReasLib.Analysis.SpecialFunctions.Logarithm
+import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -138,214 +140,6 @@ private theorem sliceCharFunPow_eq
     _ = charFun ((σ t : ProbabilityMeasure ℝ) : Measure ℝ) u := by
           simp [pow_div_eq (ν := σ) (t := t) (n := n)]
 
-/-- Eventual exact convolution roots give eventual whole-function
-power identities for characteristic functions. -/
-private theorem exactRootCharPow_eventuallyEq
-    {μ : ProbabilityMeasure ℝ} {ρs : ℕ → ProbabilityMeasure ℝ}
-    (hpowρ : ∀ᶠ n : ℕ in atTop, ρs n ^ n = μ) :
-    ∀ᶠ n : ℕ in atTop,
-      (fun s : ℝ ↦ charFun (ρs n : Measure ℝ) s ^ n) = charFun (μ : Measure ℝ) := by
-  filter_upwards [eventually_gt_atTop 0, hpowρ] with n hnpos hn
-  funext s
-  have hchar :
-      charFun (ρs n : Measure ℝ) s ^ n =
-        charFun (((ρs n ^ n : ProbabilityMeasure ℝ) : Measure ℝ)) s := by
-    -- Proof comment: for positive indices, the `ℕ`-power identity is the existing `ℕ+` formula
-    -- after rewriting `n` as `Nat.toPNat' n`.
-    simpa [PNat.toPNat'_coe hnpos] using
-      (charFun_posPow_eq_pow (μ := ρs n) s (Nat.toPNat' n)).symm
-  rw [hchar, hn]
-
-/-- Eventual exact convolution roots make the powered characteristic
-functions eventually constant at the target characteristic function. -/
-private theorem exactRootCharPow_tendsto
-    {μ : ProbabilityMeasure ℝ} {ρs : ℕ → ProbabilityMeasure ℝ}
-    (hpowρ : ∀ᶠ n : ℕ in atTop, ρs n ^ n = μ) :
-    ∀ t : ℝ,
-      Tendsto (fun n : ℕ ↦ charFun (ρs n : Measure ℝ) t ^ n) atTop
-        (𝓝 (charFun (μ : Measure ℝ) t)) := by
-  intro t
-  have hEventuallyEq := exactRootCharPow_eventuallyEq (μ := μ) (ρs := ρs) hpowρ
-  have hEventually :
-      (fun n : ℕ ↦ charFun (ρs n : Measure ℝ) t ^ n) =ᶠ[atTop]
-        fun _ : ℕ ↦ charFun (μ : Measure ℝ) t := by
-    filter_upwards [hEventuallyEq] with n hn
-    -- Proof comment: evaluate the eventual whole-function identity at the fixed frequency `t`.
-    simpa using congrArg (fun f : ℝ → ℂ ↦ f t) hn
-  -- Proof comment: once the sequence is eventually constant, its limit is immediate.
-  exact Tendsto.congr' hEventually.symm tendsto_const_nhds
-
-/-- A positive lower bound on `r^n` bounds the logarithmic defect
-`n * (1 - r)`. -/
-private theorem natMulOneSub_le_negLog_of_pow_ge {r c : ℝ} {n : ℕ}
-    (hr_nonneg : 0 ≤ r) (hc_pos : 0 < c) (hc_le : c ≤ r ^ n) :
-    (n : ℝ) * (1 - r) ≤ -Real.log c := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · have hc_le_one : c ≤ 1 := by simpa using hc_le
-    have hlog_nonpos : Real.log c ≤ 0 := Real.log_nonpos hc_pos.le hc_le_one
-    -- Proof comment: when `n = 0`, the left-hand side vanishes.
-    have hneg_nonneg : 0 ≤ -Real.log c := by linarith
-    simpa using hneg_nonneg
-  · have hr_pow_pos : 0 < r ^ n := lt_of_lt_of_le hc_pos hc_le
-    have hr_ne_zero : r ≠ 0 := by
-      intro hr_zero
-      rw [hr_zero, zero_pow hn.ne'] at hr_pow_pos
-      exact lt_irrefl _ hr_pow_pos
-    have hr_pos : 0 < r := lt_of_le_of_ne hr_nonneg (Ne.symm hr_ne_zero)
-    have hlog_le :
-        Real.log c ≤ (n : ℝ) * (r - 1) := by
-      calc
-        Real.log c ≤ Real.log (r ^ n) := Real.log_le_log hc_pos hc_le
-        _ = (n : ℝ) * Real.log r := by
-          rw [← Real.rpow_natCast, Real.log_rpow hr_pos]
-        _ ≤ (n : ℝ) * (r - 1) := by
-          exact mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hr_pos) (by positivity)
-    -- Proof comment: compare `log c` with `n * log r`, then use `log r ≤ r - 1`.
-    linarith
-
-/-- Every real probability characteristic function satisfies the
-doubling-defect bound `1 - Re φ(2t) ≤ 4 (1 - Re φ(t))`. -/
-private theorem oneSubReCharFun_double_le_four_mul {μ : Measure ℝ} [IsProbabilityMeasure μ]
-    (t : ℝ) :
-    1 - Complex.re (charFun μ (2 * t)) ≤ 4 * (1 - Complex.re (charFun μ t)) := by
-  have hint₂ : Integrable (BoundedContinuousFunction.innerProbChar (2 * t)) μ :=
-    BoundedContinuousFunction.integrable μ _
-  have hint₁ : Integrable (BoundedContinuousFunction.innerProbChar t) μ :=
-    BoundedContinuousFunction.integrable μ _
-  have hcos₂ : Integrable (fun x ↦ Real.cos (inner ℝ x (2 * t))) μ := by
-    convert hint₂.re using 1
-    funext x
-    rw [BoundedContinuousFunction.innerProbChar_apply]
-    simpa [mul_comm] using (Complex.exp_ofReal_mul_I_re (inner ℝ x (2 * t))).symm
-  have hcos₁ : Integrable (fun x ↦ Real.cos (inner ℝ x t)) μ := by
-    convert hint₁.re using 1
-    funext x
-    rw [BoundedContinuousFunction.innerProbChar_apply]
-    simpa [mul_comm] using (Complex.exp_ofReal_mul_I_re (inner ℝ x t)).symm
-  have hre₂ :
-      Complex.re (charFun μ (2 * t)) = ∫ x, Real.cos (inner ℝ x (2 * t)) ∂μ := by
-    rw [charFun_eq_integral_innerProbChar]
-    calc
-      Complex.re (∫ x, BoundedContinuousFunction.innerProbChar (2 * t) x ∂μ)
-        = ∫ x, Complex.re (BoundedContinuousFunction.innerProbChar (2 * t) x) ∂μ := by
-            simpa using (integral_re hint₂).symm
-      _ = ∫ x, Real.cos (inner ℝ x (2 * t)) ∂μ := by
-            refine integral_congr_ae ?_
-            filter_upwards with x
-            rw [BoundedContinuousFunction.innerProbChar_apply]
-            simpa [mul_comm] using Complex.exp_ofReal_mul_I_re (inner ℝ x (2 * t))
-  have hre₁ : Complex.re (charFun μ t) = ∫ x, Real.cos (inner ℝ x t) ∂μ := by
-    rw [charFun_eq_integral_innerProbChar]
-    calc
-      Complex.re (∫ x, BoundedContinuousFunction.innerProbChar t x ∂μ)
-        = ∫ x, Complex.re (BoundedContinuousFunction.innerProbChar t x) ∂μ := by
-            simpa using (integral_re hint₁).symm
-      _ = ∫ x, Real.cos (inner ℝ x t) ∂μ := by
-            refine integral_congr_ae ?_
-            filter_upwards with x
-            rw [BoundedContinuousFunction.innerProbChar_apply]
-            simpa [mul_comm] using Complex.exp_ofReal_mul_I_re (inner ℝ x t)
-  have hleft :
-      1 - Complex.re (charFun μ (2 * t)) =
-        ∫ x, 1 - Real.cos (inner ℝ x (2 * t)) ∂μ := by
-    -- Proof comment: rewrite the defect as the integral of the pointwise cosine defect.
-    calc
-      1 - Complex.re (charFun μ (2 * t))
-        = ∫ x, (1 : ℝ) ∂μ - ∫ x, Real.cos (inner ℝ x (2 * t)) ∂μ := by rw [hre₂]; simp
-      _ = ∫ x, 1 - Real.cos (inner ℝ x (2 * t)) ∂μ := by
-        rw [← integral_sub (integrable_const 1) hcos₂]
-  have hright :
-      1 - Complex.re (charFun μ t) =
-        ∫ x, 1 - Real.cos (inner ℝ x t) ∂μ := by
-    -- Proof comment: the same rewrite at frequency `t` gives the right-hand comparison target.
-    calc
-      1 - Complex.re (charFun μ t)
-        = ∫ x, (1 : ℝ) ∂μ - ∫ x, Real.cos (inner ℝ x t) ∂μ := by rw [hre₁]; simp
-      _ = ∫ x, 1 - Real.cos (inner ℝ x t) ∂μ := by
-        rw [← integral_sub (integrable_const 1) hcos₁]
-  have hpoint :
-      ∀ x, 1 - Real.cos (inner ℝ x (2 * t)) ≤ 4 * (1 - Real.cos (inner ℝ x t)) := by
-    intro x
-    have hinner_eq : inner ℝ x (2 * t) = 2 * inner ℝ x t := by
-      rw [show (2 * t : ℝ) = (2 : ℝ) • t by simp, real_inner_smul_right]
-    rw [hinner_eq, Real.cos_two_mul]
-    nlinarith [sq_nonneg (Real.cos (inner ℝ x t) - 1)]
-  rw [hleft]
-  calc
-    ∫ x, 1 - Real.cos (inner ℝ x (2 * t)) ∂μ
-      ≤ ∫ x, 4 * (1 - Real.cos (inner ℝ x t)) ∂μ := by
-          refine integral_mono ((integrable_const 1).sub hcos₂)
-            (((integrable_const 1).sub hcos₁).const_mul 4) hpoint
-    _ = 4 * ∫ x, 1 - Real.cos (inner ℝ x t) ∂μ := by rw [integral_const_mul]
-    _ = 4 * (1 - Complex.re (charFun μ t)) := by rw [← hright]
-
-/-- The doubled-frequency defect inequality also controls the squared
-modulus defect of a real characteristic function. -/
-private theorem oneSubNormSqCharFun_double_le_four_mul
-    (μ : ProbabilityMeasure ℝ) (t : ℝ) :
-    1 - ‖charFun ((μ : ProbabilityMeasure ℝ) : Measure ℝ) (2 * t)‖ ^ 2 ≤
-      4 * (1 - ‖charFun ((μ : ProbabilityMeasure ℝ) : Measure ℝ) t‖ ^ 2) := by
-  let ν : ProbabilityMeasure ℝ :=
-    μ.map (f := fun x : ℝ ↦ (-1 : ℝ) * x) (by fun_prop)
-  have hν :
-      ∀ s : ℝ, charFun (ν : Measure ℝ) s = conj (charFun (μ : Measure ℝ) s) := by
-    intro s
-    -- Proof comment: reflecting the law replaces `s` by `-s`, which conjugates the
-    -- characteristic function.
-    calc
-      charFun (ν : Measure ℝ) s = charFun (μ : Measure ℝ) ((-1 : ℝ) * s) := by
-        simpa only [ν, ProbabilityMeasure.toMeasure_map] using (MeasureTheory.charFun_map_mul (μ := (μ : Measure ℝ)) (-1) s)
-      _ = charFun (μ : Measure ℝ) (-s) := by simp
-      _ = conj (charFun (μ : Measure ℝ) s) := MeasureTheory.charFun_neg s
-  have hraw :
-      1 - Complex.re (charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) (2 * t)) ≤
-        4 * (1 - Complex.re (charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) t)) := by
-    -- Proof comment: apply the real-line doubled-frequency estimate to the convolution with the
-    -- reflected law.
-    simpa using
-      (oneSubReCharFun_double_le_four_mul
-        (μ := (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ))) t)
-  have htwo :
-      charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) (2 * t) =
-        charFun (μ : Measure ℝ) (2 * t) * conj (charFun (μ : Measure ℝ) (2 * t)) := by
-    calc
-      charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) (2 * t)
-          = charFun (μ : Measure ℝ) (2 * t) * charFun (ν : Measure ℝ) (2 * t) := by
-              simpa using
-                (MeasureTheory.charFun_conv
-                  (μ := (μ : Measure ℝ))
-                  (ν := (ν : Measure ℝ))
-                  (2 * t))
-      _ = charFun (μ : Measure ℝ) (2 * t) * conj (charFun (μ : Measure ℝ) (2 * t)) := by
-            rw [hν]
-  have hone :
-      charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) t =
-        charFun (μ : Measure ℝ) t * conj (charFun (μ : Measure ℝ) t) := by
-    calc
-      charFun (((μ * ν : ProbabilityMeasure ℝ) : Measure ℝ)) t
-          = charFun (μ : Measure ℝ) t * charFun (ν : Measure ℝ) t := by
-              simpa using
-                (MeasureTheory.charFun_conv
-                  (μ := (μ : Measure ℝ))
-                  (ν := (ν : Measure ℝ))
-                  t)
-      _ = charFun (μ : Measure ℝ) t * conj (charFun (μ : Measure ℝ) t) := by
-            rw [hν]
-  -- Proof comment: after rewriting the reflected convolution characteristic function, its real
-  -- part becomes the squared modulus.
-  rw [htwo, hone] at hraw
-  have htwoRe :
-      Complex.re
-          (charFun (μ : Measure ℝ) (2 * t) * conj (charFun (μ : Measure ℝ) (2 * t))) =
-        ‖charFun (μ : Measure ℝ) (2 * t)‖ ^ 2 := by
-    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
-  have honeRe :
-      Complex.re (charFun (μ : Measure ℝ) t * conj (charFun (μ : Measure ℝ) t)) =
-        ‖charFun (μ : Measure ℝ) t‖ ^ 2 := by
-    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
-  rw [htwoRe, honeRe] at hraw
-  exact hraw
-
 /-- An eventual bound on `n * (1 - rₙ)` keeps the powers `rₙ^n`
 uniformly away from `0`. -/
 private theorem eventuallyPosLowerBoundOfEventuallyNatMulOneSubLe
@@ -449,7 +243,7 @@ private theorem sliceCharFunLocalModulusDefectBoundNat
     have hclose' : ‖1 - charFun (μ : Measure ℝ) s‖ < (1 / 2 : ℝ) := by
       simpa [norm_sub_rev] using hclose
     nlinarith
-  have hpowEq := exactRootCharPow_eventuallyEq (μ := μ) (ρs := ρs) hpowρ
+  have hpowEq := ProbabilityMeasure.eventuallyEq_charFun_pow_of_eventually_pow_eq hpowρ
   refine ⟨ε, hεpos, -Real.log (1 / 16 : ℝ), ?_, ?_⟩
   · exact neg_pos.mpr (Real.log_neg (by norm_num) (by norm_num))
   · filter_upwards [hpowEq] with n hn
@@ -486,7 +280,7 @@ private theorem sliceCharFunLocalModulusDefectBoundNat
               _ = (‖charFun (ρs n : Measure ℝ) s‖ ^ 2) ^ n := by rw [pow_mul]
     -- Proof comment: the exact power identity turns the target lower bound into a logarithmic
     -- defect estimate for the exact roots.
-    exact natMulOneSub_le_negLog_of_pow_ge
+    exact Real.nat_mul_one_sub_le_neg_log_of_le_pow
       (by positivity) (by norm_num) hpowSq_ge
 
 /-- The fixed-time target characteristic function of a convolution
@@ -553,9 +347,9 @@ private theorem sliceTargetCharFun_nonzero
                         v‖ ^ 2) := by
           -- Proof comment: apply the doubled-frequency squared-modulus inequality to the `n`th
           -- semigroup slice.
-          simpa [v, hs_two] using
-            (oneSubNormSqCharFun_double_le_four_mul
-              (μ := σ (t / (Nat.toPNat' n : NNReal))) v)
+          simpa only [hs_two] using
+            (ProbabilityMeasure.isCFP_charFun
+              (σ (t / (Nat.toPNat' n : NNReal)))).one_sub_norm_sq_double_le v
         calc
           (n : ℝ) *
               (1 -
@@ -617,7 +411,7 @@ private theorem sliceTargetCharFun_nonzero
                 ((σ (t / (Nat.toPNat' n : NNReal)) : ProbabilityMeasure ℝ) : Measure ℝ) u ^ n‖)
           atTop
           (𝓝 ‖charFun (μ : Measure ℝ) u‖) :=
-      Tendsto.norm (exactRootCharPow_tendsto (μ := μ) (ρs := ρs) hpowρ u)
+      Tendsto.norm (ProbabilityMeasure.tendsto_charFun_pow_of_eventually_pow_eq hpowρ u)
     have hsq :
         Tendsto
           (fun n : ℕ ↦

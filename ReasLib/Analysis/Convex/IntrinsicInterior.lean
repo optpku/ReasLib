@@ -371,3 +371,27 @@ theorem intrinsicInterior_iInter_eq_iInter_intrinsicInterior_of_finite [FiniteDi
       (fun x hx ↦ exists_lineMap_mem_iInter_of_mem_intrinsicInterior C hC hx hy)
 
 end IntrinsicInterior
+
+/-- A continuous linear equivalence carries the intrinsic interior of a set onto the intrinsic
+interior of its image. -/
+public theorem ContinuousLinearEquiv.image_intrinsicInterior {𝕜 E F : Type*}
+    [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] (e : E ≃L[𝕜] F) (s : Set E) :
+    intrinsicInterior 𝕜 (e '' s) = e '' intrinsicInterior 𝕜 s :=
+  e.toContinuousAffineEquiv.intrinsicInterior_image s
+
+/-- The intrinsic interior of a set in a topological affine torsor is the intersection of an
+ambient open set with the affine span of the set. -/
+public theorem exists_isOpen_intrinsicInterior_eq_inter_affineSpan
+    (𝕜 : Type*) {V P : Type*} [Ring 𝕜] [AddCommGroup V] [Module 𝕜 V]
+    [TopologicalSpace P] [AddTorsor V P] (s : Set P) :
+    ∃ U : Set P, IsOpen U ∧ intrinsicInterior 𝕜 s = U ∩ (affineSpan 𝕜 s : Set P) := by
+  let A := affineSpan 𝕜 s
+  let f : A → P := Subtype.val
+  have hopen : IsOpen[(‹TopologicalSpace P›).induced f] (interior (f ⁻¹' s)) :=
+    isOpen_interior
+  obtain ⟨U, hU, hpre⟩ := isOpen_induced_iff.mp hopen
+  refine ⟨U, hU, ?_⟩
+  have hrange : Set.range f = (A : Set P) := Subtype.range_coe
+  change f '' interior (f ⁻¹' s) = U ∩ (A : Set P)
+  rw [← hpre, Set.image_preimage_eq_inter_range, hrange]

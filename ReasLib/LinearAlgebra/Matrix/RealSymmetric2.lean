@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Analytic.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
+import ReasLib.Analysis.Analytic.Sqrt
 
 public section
 
@@ -69,6 +70,22 @@ theorem high_apply (a b d : ℝ) :
 theorem lowDenom_apply (a b d : ℝ) :
     lowDenom a b d = √((d - low a b d) ^ 2 + b ^ 2) := by
   rfl
+
+/-- The high eigenvalue expression is continuous in the three independent symmetric-matrix
+entries. -/
+theorem continuous_high :
+    Continuous (fun x : ℝ × ℝ × ℝ =>
+      high x.1 x.2.1 x.2.2) := by
+  simp only [high_apply, gap_apply]
+  fun_prop
+
+/-- The low-eigenvector normalization denominator is continuous in the three independent symmetric-matrix
+entries. -/
+theorem continuous_lowDenom :
+    Continuous (fun x : ℝ × ℝ × ℝ =>
+      lowDenom x.1 x.2.1 x.2.2) := by
+  simp only [lowDenom_apply, low_apply, gap_apply]
+  fun_prop
 
 /-- The normalization denominator of the fixed low-eigenvector branch is
 nonnegative. -/
@@ -582,10 +599,10 @@ theorem analyticOnNhd_high :
     ring
   simpa only [high] using hresult
 
-/-- The normalized low-eigenvector branch is analytic throughout the chart `a < d`. -/
-theorem analyticOnNhd_lowVector :
-    AnalyticOnNhd ℝ (fun p : ℝ × ℝ × ℝ ↦ lowVector p.1 p.2.1 p.2.2) lowChart := by
-  -- The raw coordinates and the reciprocal positive normalization are analytic on the chart.
+/-- The normalization denominator of the low eigenvector is real analytic throughout
+the chart `a < d`. -/
+theorem analyticOnNhd_lowDenom :
+    AnalyticOnNhd ℝ (fun p : ℝ × ℝ × ℝ ↦ lowDenom p.1 p.2.1 p.2.2) lowChart := by
   intro p hp
   have hb : AnalyticAt ℝ (fun q : ℝ × ℝ × ℝ ↦ q.2.1) p :=
     analyticAt_fst.comp analyticAt_snd
@@ -620,24 +637,32 @@ theorem analyticOnNhd_lowVector :
   have hradicand_pos :
       0 < (p.2.2 - low p.1 p.2.1 p.2.2) ^ 2 + p.2.1 ^ 2 := by
     nlinarith [sq_pos_of_pos hfirst_pos, sq_nonneg p.2.1]
-  have hsqrt : AnalyticAt ℝ Real.sqrt
-      ((p.2.2 - low p.1 p.2.1 p.2.2) ^ 2 + p.2.1 ^ 2) := by
-    have hformula : AnalyticAt ℝ
-        (fun x : ℝ ↦ NormedSpace.exp (Real.log x * (1 / 2 : ℝ)))
-        ((p.2.2 - low p.1 p.2.1 p.2.2) ^ 2 + p.2.1 ^ 2) :=
-      (NormedSpace.exp_analytic _).comp
-        ((analyticAt_log hradicand_pos).mul analyticAt_const)
-    apply hformula.congr
-    filter_upwards [eventually_gt_nhds hradicand_pos] with x hx
-    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hx, Real.exp_eq_exp_ℝ]
-  have hdenom : AnalyticAt ℝ
-      (fun q : ℝ × ℝ × ℝ ↦ lowDenom q.1 q.2.1 q.2.2) p := by
-    have hcomposition : AnalyticAt ℝ
-        (fun q : ℝ × ℝ × ℝ ↦
-          √((q.2.2 - low q.1 q.2.1 q.2.2) ^ 2 + q.2.1 ^ 2)) p :=
-      hsqrt.comp (f := fun q : ℝ × ℝ × ℝ ↦
-        (q.2.2 - low q.1 q.2.1 q.2.2) ^ 2 + q.2.1 ^ 2) hradicand
-    simpa only [lowDenom] using hcomposition
+  simpa only [lowDenom_apply] using AnalyticAt.sqrt hradicand hradicand_pos.ne'
+
+/-- The normalized low-eigenvector branch is analytic throughout the chart `a < d`. -/
+theorem analyticOnNhd_lowVector :
+    AnalyticOnNhd ℝ (fun p : ℝ × ℝ × ℝ ↦ lowVector p.1 p.2.1 p.2.2) lowChart := by
+  -- The raw coordinates and the reciprocal positive normalization are analytic on the chart.
+  intro p hp
+  have hb : AnalyticAt ℝ (fun q : ℝ × ℝ × ℝ ↦ q.2.1) p :=
+    analyticAt_fst.comp analyticAt_snd
+  have hd : AnalyticAt ℝ (fun q : ℝ × ℝ × ℝ ↦ q.2.2) p :=
+    analyticAt_snd.comp analyticAt_snd
+  have hlow := analyticOnNhd_low p hp
+  have hfirst : AnalyticAt ℝ
+      (fun q : ℝ × ℝ × ℝ ↦ q.2.2 - low q.1 q.2.1 q.2.2) p := by
+    apply (hd.sub hlow).congr
+    filter_upwards [] with q
+    rfl
+  have hfirst_pos : 0 < p.2.2 - low p.1 p.2.1 p.2.2 := by
+    have hgap_nonneg : 0 ≤ gap p.1 p.2.1 p.2.2 := Real.sqrt_nonneg _
+    have hchart := (mem_lowChart p).1 hp
+    rw [low]
+    nlinarith [gap_sq p.1 p.2.1 p.2.2, sq_nonneg p.2.1]
+  have hradicand_pos :
+      0 < (p.2.2 - low p.1 p.2.1 p.2.2) ^ 2 + p.2.1 ^ 2 := by
+    nlinarith [sq_pos_of_pos hfirst_pos, sq_nonneg p.2.1]
+  have hdenom := analyticOnNhd_lowDenom p hp
   have hdenom_pos : 0 < lowDenom p.1 p.2.1 p.2.2 := by
     rw [lowDenom]
     exact Real.sqrt_pos.2 hradicand_pos

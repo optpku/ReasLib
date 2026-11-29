@@ -19,6 +19,18 @@ public theorem countable_discrete_iff (Ω : Type u) [MeasurableSpace Ω] :
 
 end MeasurableSpace
 
+/-- Every map from a space with the full σ-algebra or into a space with the trivial
+σ-algebra is measurable. -/
+public theorem measurable_of_source_top_or_target_bot
+    {Ω Ω' : Type*} [mΩ : MeasurableSpace Ω] [mΩ' : MeasurableSpace Ω'] (X : Ω → Ω')
+    (h : mΩ = ⊤ ∨ mΩ' = ⊥) : Measurable X := by
+  rcases h with hΩ | hΩ'
+  · subst mΩ
+    exact measurable_from_top
+  · subst mΩ'
+    intro s hs
+    rcases MeasurableSpace.measurableSet_bot_iff.mp hs with rfl | rfl <;> simp
+
 /-- A map into a countable discrete measurable space is measurable if and only if every
 singleton fiber is measurable. -/
 public theorem measurable_iff_preimage_singleton_of_countable

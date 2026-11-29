@@ -28,6 +28,40 @@ variable {α : Type*}
       ∀ S : Finset α, (∑ j ∈ S, x j) ≤ f S :=
   Iff.rfl
 
+/-- If two subset inequalities of a submodular function are tight at a feasible point,
+then the intersection and union inequalities are also tight. -/
+lemma SubmodularPolyhedron.tight_inter_union {α : Type} [DecidableEq α]
+    (f : Finset α → ℝ)
+    (hf_submodular : Submodular f) {xbar : α → ℝ}
+    (hxbar_mem : xbar ∈ submodularPolyhedron f) (S T : Finset α)
+    (hS : S.sum xbar = f S) (hT : T.sum xbar = f T) :
+    (S ∩ T).sum xbar = f (S ∩ T) ∧ (S ∪ T).sum xbar = f (S ∪ T) := by
+  -- The point `xbar` satisfies the intersection and union inequalities.
+  have hle_inter : (S ∩ T).sum xbar ≤ f (S ∩ T) := mem_submodularPolyhedron_iff.mp hxbar_mem (S ∩ T)
+  have hle_union : (S ∪ T).sum xbar ≤ f (S ∪ T) := mem_submodularPolyhedron_iff.mp hxbar_mem (S ∪ T)
+  have hsum_sets : (S ∩ T).sum xbar + (S ∪ T).sum xbar = f S + f T := by
+    calc
+      (S ∩ T).sum xbar + (S ∪ T).sum xbar = S.sum xbar + T.sum xbar := by
+        rw [add_comm ((S ∩ T).sum xbar)]
+        exact Finset.sum_union_inter
+      _ = f S + f T := by rw [hS, hT]
+  have hge_total :
+      f (S ∩ T) + f (S ∪ T) ≤ (S ∩ T).sum xbar + (S ∪ T).sum xbar := by
+    calc
+      f (S ∩ T) + f (S ∪ T) ≤ f S + f T := hf_submodular S T
+      _ = (S ∩ T).sum xbar + (S ∪ T).sum xbar := hsum_sets.symm
+  have hle_total :
+      (S ∩ T).sum xbar + (S ∪ T).sum xbar ≤ f (S ∩ T) + f (S ∪ T) := by
+    exact add_le_add hle_inter hle_union
+  have htotal :
+      (S ∩ T).sum xbar + (S ∪ T).sum xbar = f (S ∩ T) + f (S ∪ T) := by
+    exact le_antisymm hle_total hge_total
+  have h_inter : (S ∩ T).sum xbar = f (S ∩ T) := by
+    linarith
+  have h_union : (S ∪ T).sum xbar = f (S ∪ T) := by
+    linarith
+  exact ⟨h_inter, h_union⟩
+
 end Polyhedron
 
 section Greedy

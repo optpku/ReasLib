@@ -2,7 +2,11 @@ module
 
 public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+
 import Mathlib.MeasureTheory.Measure.Map
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 public section
 
@@ -73,6 +77,74 @@ lemma map_withDensity_of_volumePreserving {α β : Type*}
   rw [Measure.map_apply e.measurable hs, withDensity_apply _ hs,
     withDensity_apply _ (e.measurable hs)]
   simpa using hpres.setLIntegral_comp_preimage hs (hg.comp e.symm.measurable)
+
+/-- The measure with density `ENNReal.ofReal ∘ H` with respect to `μ`, for a real weight `H`. -/
+@[expose] noncomputable def withRealDensity (μ : Measure Ω) (H : Ω → ℝ) : Measure Ω :=
+  μ.withDensity (fun ω ↦ ENNReal.ofReal (H ω))
+
+/-- Replacing `H` by the measurable representative supplied by
+integrability does not change `withRealDensity μ H`. -/
+theorem withRealDensity_eq_aeStronglyMeasurable_mk
+    (μ : Measure Ω) {H : Ω → ℝ} (hH_int : Integrable H μ) :
+    withRealDensity μ H =
+      withRealDensity μ (hH_int.aestronglyMeasurable.mk H) := by
+  -- `withDensity` depends on the density only up to `μ`-almost-everywhere equality.
+  simp only [withRealDensity]
+  refine withDensity_congr_ae ?_
+  filter_upwards [hH_int.aestronglyMeasurable.ae_eq_mk] with ω hω
+  simp [hω]
+
+/-- On a null-measurable set where the density is bounded below by
+`(N + 1)⁻¹`, the ambient measure is controlled by the weighted measure. -/
+theorem le_nat_mul_withRealDensity_of_lowerBound
+    (μ : Measure Ω) {Hm : Ω → ℝ} {s : Set Ω}
+    (hs : NullMeasurableSet s μ) (N : ℕ)
+    (h_lower : ∀ ω ∈ s, (1 : ℝ) / (N + 1) ≤ Hm ω) :
+    μ s ≤ (N + 1 : ℝ≥0∞) * withRealDensity μ Hm s := by
+  -- On `s`, the pointwise inequality `1 ≤ (N + 1) * Hm` integrates to the
+  -- desired measure comparison.
+  rw [withRealDensity, withDensity_apply₀ (μ := μ) (f := fun ω ↦ ENNReal.ofReal (Hm ω)) hs]
+  calc
+    μ s = ∫⁻ ω in s, (1 : ℝ≥0∞) ∂μ := by simp
+    _ ≤ ∫⁻ ω in s, (N + 1 : ℝ≥0∞) * ENNReal.ofReal (Hm ω) ∂μ := by
+          refine lintegral_mono_ae ?_
+          refine (ae_restrict_iff'₀ hs).2 <| Filter.Eventually.of_forall fun ω hω ↦ ?_
+          have hω_lower : (1 : ℝ) / (N + 1) ≤ Hm ω := h_lower ω hω
+          have hω_nonneg : 0 ≤ Hm ω := le_trans (by positivity) hω_lower
+          have hN_pos : (0 : ℝ) < N + 1 := by positivity
+          have hmul : (1 : ℝ) ≤ Hm ω * (N + 1) := (div_le_iff₀ hN_pos).mp hω_lower
+          calc
+            (1 : ℝ≥0∞) = ENNReal.ofReal (1 : ℝ) := by norm_num
+            _ ≤ ENNReal.ofReal (Hm ω * (N + 1 : ℝ)) := by
+                  exact ENNReal.ofReal_le_ofReal hmul
+            _ = (N + 1 : ℝ≥0∞) * ENNReal.ofReal (Hm ω) := by
+                  rw [ENNReal.ofReal_mul hω_nonneg]
+                  have hcast : ENNReal.ofReal (N + 1 : ℝ) = (N + 1 : ℝ≥0∞) := by
+                    simpa using (ENNReal.ofReal_natCast (N + 1))
+                  rw [hcast, mul_comm]
+    _ = (N + 1 : ℝ≥0∞) * ∫⁻ ω in s, ENNReal.ofReal (Hm ω) ∂μ := by
+          simpa using
+            (lintegral_const_mul' (μ := μ.restrict s) (r := (N + 1 : ℝ≥0∞))
+              (f := fun ω ↦ ENNReal.ofReal (Hm ω)) (by simp))
+
+/-- On a null-measurable set where the density is bounded above by
+`N + 1`, the weighted measure is controlled by the ambient measure. -/
+theorem withRealDensity_le_nat_mul_of_upperBound
+    (μ : Measure Ω) {Hm : Ω → ℝ} {s : Set Ω}
+    (hs : NullMeasurableSet s μ) (N : ℕ)
+    (h_upper : ∀ ω ∈ s, Hm ω < N + 1) :
+    withRealDensity μ Hm s ≤ (N + 1 : ℝ≥0∞) * μ s := by
+  -- On `s`, the density itself is pointwise bounded by `N + 1`.
+  rw [withRealDensity, withDensity_apply₀ (μ := μ) (f := fun ω ↦ ENNReal.ofReal (Hm ω)) hs]
+  calc
+    ∫⁻ ω in s, ENNReal.ofReal (Hm ω) ∂μ ≤ ∫⁻ ω in s, (N + 1 : ℝ≥0∞) ∂μ := by
+          refine lintegral_mono_ae ?_
+          refine (ae_restrict_iff'₀ hs).2 <| Filter.Eventually.of_forall fun ω hω ↦ ?_
+          calc
+            ENNReal.ofReal (Hm ω) ≤ ENNReal.ofReal (N + 1 : ℝ) := by
+              exact ENNReal.ofReal_le_ofReal (le_of_lt (h_upper ω hω))
+            _ = (N + 1 : ℝ≥0∞) := by simpa using (ENNReal.ofReal_natCast (N + 1))
+    _ = (N + 1 : ℝ≥0∞) * μ s := by simp
 
 end MeasureTheory.Measure
 

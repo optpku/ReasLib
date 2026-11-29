@@ -13,11 +13,10 @@ import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
 /-!
 # Parameterized Wolfe endpoint certificates
 
-The Armijo estimate below uses the existing uniform error bounds with a scale
-chosen from the positive margin `2 / 3 - c₁`; it therefore retains the
-two-thirds asymptotic limit rather than reducing to the old fixed coefficient.
-The curvature transport is exact because each phase ratio is exactly `1 / 3`
-or `2 / 3`.
+The Armijo estimate uses uniform error bounds at a scale chosen from the
+positive margin `2 / 3 - c₁`. This gives a uniform lower bound on the realized
+decrease ratio for every `0 < c₁ < 2 / 3`. The curvature transport is exact
+because each phase ratio is exactly `1 / 3` or `2 / 3`.
 -/
 
 public section
@@ -30,9 +29,10 @@ open scoped Asymptotics Topology
 
 namespace DFP.TwoLeg.SlowCurve
 
-/-- Supporting infrastructure: the realized decrease ratio approaches the two-phase
-limit from below uniformly for every first Wolfe coefficient strictly below
-`2 / 3`. -/
+/-- For every `0 < c₁ < 2 / 3`, sufficiently small initial scales on the slow
+curve give positive predicted decrease and a realized-to-predicted decrease
+ratio at least `c₁` uniformly across both phases, under center convergence
+and the interpolation hypotheses. -/
 theorem phaseDecreaseRatioLowerBound_of_lt_two_thirds
     (curve : DFP.TwoLeg.SlowCurve) {c₁ : ℝ}
     (hc₁_pos : 0 < c₁) (hc₁_lt_two_thirds : c₁ < 2 / 3) :
@@ -201,19 +201,8 @@ end DFP.TwoLeg.SlowCurve
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Supporting fact: special-orthogonal phase transport preserves
-the Euclidean pairings used by the endpoint Wolfe certificates. -/
-theorem inner_toLp_mulVec_eq_of_specialOrthogonal
-    (R : Matrix (Fin 2) (Fin 2) ℝ)
-    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
-    (u v : Fin 2 → ℝ) :
-    inner ℝ (WithLp.toLp 2 (R *ᵥ u)) (WithLp.toLp 2 (R *ᵥ v)) = u ⬝ᵥ v := by
-  rw [EuclideanSpace.inner_eq_star_dotProduct]
-  simpa [dotProduct_comm] using
-    Matrix.dotProduct_mulVec_eq_of_mem_specialOrthogonalGroup R hR v u
-
-/-- Supporting fact: the two physical endpoint pairings of a
-phase are the slope and next-slope of its abstract secant step. -/
+/-- In an exact phase, the initial and final endpoint gradients pair with the
+forward displacement to give the slope and next slope of the abstract secant step. -/
 theorem endpointPhaseSlope_transport
     (orbit : DFP.TwoPhaseOrbit) (j : ℕ) (i : Fin 2)
     (h : State.ExactCycle (orbit.state j)) :
@@ -226,18 +215,18 @@ theorem endpointPhaseSlope_transport
   · rw [endpointGradient_eq_exactStepTransport orbit j i h,
       endpointStep_eq_exactStepTransport orbit j i h]
     rw [DFP.AbstractSecantStep.slope_def]
-    exact inner_toLp_mulVec_eq_of_specialOrthogonal
+    exact Matrix.inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
       ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
       (h.step i).gradient (h.step i).displacement
   · rw [endpointGradient_succ_eq_exactStepTransport orbit j i h,
       endpointStep_eq_exactStepTransport orbit j i h]
     rw [DFP.AbstractSecantStep.nextSlope_def]
-    exact inner_toLp_mulVec_eq_of_specialOrthogonal
+    exact Matrix.inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
       ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
       (h.step i).nextGradient (h.step i).displacement
 
-/-- Supporting infrastructure: every exact phase has strong-Wolfe curvature for any
-`c₂` with `2 / 3 ≤ c₂`, using the exact phase ratios. -/
+/-- An exact phase satisfies strong-Wolfe curvature for every `c₂ ≥ 2 / 3`,
+by the exact phase ratios. -/
 theorem endpointPhaseStrongCurvature_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit) (j : ℕ) (i : Fin 2)
     (h : State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -253,8 +242,8 @@ theorem endpointPhaseStrongCurvature_of_ge_two_thirds
   exact DFP.AbstractSecantStep.strongCurvature_of_tau_values
     (h.step i) (h.step_tau_mem i) hc₂
 
-/-- Supporting infrastructure: every exact phase has weak-Wolfe curvature for any
-`c₂` in the paper's range, again using the exact phase ratios. -/
+/-- An exact phase satisfies weak-Wolfe curvature for every `c₂ ≥ 2 / 3`,
+by the exact phase ratios. -/
 theorem endpointPhaseWeakCurvature_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit) (j : ℕ) (i : Fin 2)
     (h : State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -274,8 +263,8 @@ theorem endpointPhaseWeakCurvature_of_ge_two_thirds
   · rw [hτ]
     linarith
 
-/-- Supporting infrastructure: every flattened exact-cycle endpoint has strong-Wolfe
-curvature for all coefficients `c₂ ≥ 2 / 3`. -/
+/-- If every cycle is exact, each endpoint step satisfies strong-Wolfe
+curvature for every `c₂ ≥ 2 / 3`. -/
 theorem endpointStrongCurvature_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit)
     (h_exact : ∀ j, State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -292,8 +281,8 @@ theorem endpointStrongCurvature_of_ge_two_thirds
       endpointPhaseStrongCurvature_of_ge_two_thirds orbit j (1 : Fin 2)
         (h_exact j) hc₂
 
-/-- Supporting infrastructure: every flattened exact-cycle endpoint has weak-Wolfe
-curvature for all coefficients `c₂ ≥ 2 / 3`. -/
+/-- If every cycle is exact, each endpoint step satisfies weak-Wolfe
+curvature for every `c₂ ≥ 2 / 3`. -/
 theorem endpointWeakCurvature_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit)
     (h_exact : ∀ j, State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -310,8 +299,8 @@ theorem endpointWeakCurvature_of_ge_two_thirds
       endpointPhaseWeakCurvature_of_ge_two_thirds orbit j (1 : Fin 2)
         (h_exact j) hc₂
 
-/-- Supporting infrastructure: the endpoint strong/weak curvature certificates are
-available together for every `c₂ ≥ 2 / 3`. -/
+/-- If every cycle is exact, each endpoint step satisfies both strong- and
+weak-Wolfe curvature for every `c₂ ≥ 2 / 3`. -/
 theorem endpointCurvatureCertificates_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit)
     (h_exact : ∀ j, State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -327,8 +316,8 @@ theorem endpointCurvatureCertificates_of_ge_two_thirds
   · exact endpointStrongCurvature_of_ge_two_thirds orbit h_exact hc₂ k
   · exact endpointWeakCurvature_of_ge_two_thirds orbit h_exact hc₂ k
 
-/-- Supporting fact: the flattened strong-curvature theorem in
-the absolute-inequality form consumed by gradient-facing strong-Wolfe APIs. -/
+/-- If every cycle is exact and `c₂ ≥ 2 / 3`, the absolute final slope along
+each endpoint displacement is bounded by `c₂` times the absolute initial slope. -/
 theorem endpointStrongCurvature_inequality_of_ge_two_thirds
     (orbit : DFP.TwoPhaseOrbit)
     (h_exact : ∀ j, State.ExactCycle (orbit.state j)) {c₂ : ℝ}
@@ -339,29 +328,9 @@ theorem endpointStrongCurvature_inequality_of_ge_two_thirds
   exact LineSearch.Wolfe.isStrongCurvature_iff.mp
     (endpointStrongCurvature_of_ge_two_thirds orbit h_exact hc₂ k)
 
-/-- Supporting fact: the endpoint gradient certificate of the
-realized objective can be expressed with the orbit's prescribed gradient. -/
-theorem realizedObjective_hasEndpointGradientAt
-    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (G : ℝ)
-    (h_radius : ∀ n : ℕ, 0 < orbit.interpolationRadius C G n)
-    (h_disjoint : Set.univ.PairwiseDisjoint (fun n : ℕ ↦
-      Metric.closedBall (orbit.endpoint n)
-        (orbit.interpolationRadius C G n))) (k : ℕ) :
-    HasGradientAt (orbit.realizedObjective C G) (orbit.endpointGradient k)
-      (orbit.endpoint k) := by
-  have hraw := realizedObjective_hasGradientAt_endpoint orbit C G
-    h_radius h_disjoint k
-  have hvector :
-      orbit.endpoint k - C + orbit.endpointCorrection C k =
-        orbit.endpointGradient k := by
-    rw [endpointCorrection_def]
-    abel
-  rw [hvector] at hraw
-  exact hraw
-
-/-- Supporting infrastructure: an endpoint Armijo inequality together with the
-parameterized exact-cycle curvature certificate constructs the gradient-facing
-weak-Wolfe predicate used by downstream iteration consumers. -/
+/-- For an exact-cycle orbit with positive radii and disjoint closed
+interpolation balls, endpoint Armijo inequalities give weak-Wolfe steps for
+`0 < c₁ < c₂ < 1` and `2 / 3 ≤ c₂`. -/
 theorem endpointWeakWolfe_of_endpointData
     (orbit : DFP.TwoPhaseOrbit)
     (h_exact : ∀ j, State.ExactCycle (orbit.state j))
@@ -407,8 +376,9 @@ end DFP.TwoPhaseOrbit
 
 namespace DFP.TwoLeg.SlowCurve
 
-/-- Supporting infrastructure: the endpoint Armijo inequality inherits any coefficient
-`c₁` in the open interval `(0, 2 / 3)` from the uniform phase estimate. -/
+/-- For every `0 < c₁ < 2 / 3`, the uniform phase decrease estimate gives the
+Armijo inequality at each endpoint for sufficiently small initial scales on
+the slow curve, under center convergence and the interpolation hypotheses. -/
 theorem endpointArmijo_of_lt_two_thirds
     (curve : DFP.TwoLeg.SlowCurve) {c₁ : ℝ}
     (hc₁_pos : 0 < c₁) (hc₁_lt_two_thirds : c₁ < 2 / 3) :

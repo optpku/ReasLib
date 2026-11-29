@@ -6,6 +6,7 @@ public import ReasLib.Analysis.Convex.Square
 public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Algebra.Order.Field
+public import ReasLib.Analysis.Convex.FunctionClosure
 import Mathlib.Tactic.NormNum
 
 @[expose] public section
@@ -221,3 +222,81 @@ theorem positive_reciprocal_barrier_jensen (ξ₁ ξ₂ α : ℝ) (hα₀ : 0 �
   simpa only [smul_eq_mul] using! hconv (x := ξ₁) (y := ξ₂) hα₀ hα₁
 
 end
+
+/-- The reciprocal barrier pulled back by coordinate evaluation has a convex real epigraph. -/
+private lemma convexFunctionOn_inv_pos_aux :
+    ConvexFunctionOn Set.univ (fun x : Fin 1 → ℝ =>
+      if 0 < x 0 then ((1 / x 0 : ℝ) : EReal) else ⊤) := by
+  let L : ((Fin 1 → ℝ) × ℝ) →ₗ[ℝ] (ℝ × ℝ) :=
+    ((LinearMap.proj (R := ℝ) (0 : Fin 1)).comp
+      (LinearMap.fst ℝ (Fin 1 → ℝ) ℝ)).prod (LinearMap.snd ℝ (Fin 1 → ℝ) ℝ)
+  rw [ConvexFunctionOn, epigraph_univ_eq_realEpigraph]
+  exact convex_realEpigraph_positive_reciprocal_barrier.linear_preimage L
+
+/-- The reciprocal on the positive coordinate ray, extended by top, is lower semicontinuous. -/
+private lemma lowerSemicontinuous_inv_pos_aux :
+    LowerSemicontinuous (fun x : Fin 1 → ℝ =>
+      if 0 < x 0 then ((1 / x 0 : ℝ) : EReal) else ⊤) :=
+  positive_reciprocal_barrier_lowerSemicontinuous.comp (continuous_apply (0 : Fin 1))
+
+/-- The reciprocal barrier has effective domain given by positivity of the evaluated coordinate. -/
+private lemma effectiveDomain_inv_pos_eq :
+    effectiveDomain (Set.univ : Set (Fin 1 → ℝ))
+        (fun x : Fin 1 → ℝ => if 0 < x 0 then ((1 / x 0 : ℝ) : EReal) else ⊤) =
+      {x : Fin 1 → ℝ | 0 < x 0} := by
+  rw [effectiveDomain_eq]
+  ext x
+  change (x ∈ Set.univ ∧ positive_reciprocal_barrier (x 0) < ⊤) ↔ 0 < x 0
+  exact ⟨fun h => (mem_effective_domain_positive_reciprocal_barrier (x 0)).mp h.2,
+    fun h => ⟨Set.mem_univ _, (mem_effective_domain_positive_reciprocal_barrier (x 0)).mpr h⟩⟩
+
+/-- The positive coordinate half-line is not closed, as seen by pulling it back along the
+continuous map sending each real to the corresponding constant coordinate function. -/
+private lemma not_isClosed_effectiveDomain_inv_pos :
+    ¬ IsClosed {x : Fin 1 → ℝ | 0 < x 0} := by
+  intro hclosed
+  have hcont : Continuous (fun r : ℝ => fun _ : Fin 1 => r) :=
+    continuous_pi fun _ => continuous_id
+  apply positive_reciprocal_barrier_effective_domain_not_closed
+  rw [positive_reciprocal_barrier_effective_domain_eq]
+  exact hclosed.preimage hcont
+
+/-- The reciprocal of coordinate zero on its positive ray, extended by top elsewhere,
+is closed convex. -/
+theorem closedConvexFunction_inv_pos :
+    ERealFunction.ClosedConvexFunction (fun x : (Fin 1 → Real) =>
+      if 0 < x 0 then ((1 / (x 0) : Real) : EReal) else (⊤ : EReal)) := by
+  exact ⟨convexFunctionOn_inv_pos_aux, lowerSemicontinuous_inv_pos_aux⟩
+
+/-- There is a closed proper convex coordinate function with nonclosed effective domain,
+witnessed in dimension one by the reciprocal barrier. -/
+theorem exists_closed_proper_convexFunction_domain_not_closed :
+    ∃ n : Nat, ∃ f : (Fin n → ℝ) → EReal,
+      ERealFunction.ClosedConvexFunction f ∧
+        ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f ∧
+          ¬ IsClosed (effectiveDomain (S := (Set.univ : Set (Fin n → ℝ))) f) := by
+  let f : (Fin 1 → ℝ) → EReal := fun x =>
+    if 0 < x 0 then ((1 / x 0 : ℝ) : EReal) else ⊤
+  refine ⟨1, f, closedConvexFunction_inv_pos, ?_, ?_⟩
+  · have hconv_on : ConvexFunctionOn Set.univ f := by
+      simpa [f] using convexFunctionOn_inv_pos_aux
+    have hnonempty :
+        Set.Nonempty (epigraph (Set.univ : Set (Fin 1 → Real)) f) := by
+      refine ⟨((fun _ : Fin 1 => (1 : Real)), (1 : Real)), ?_⟩
+      have hpos : 0 < (1 : Real) := by norm_num
+      have hle : f (fun _ : Fin 1 => (1 : Real)) ≤ (1 : EReal) := by
+        simp [f, hpos]
+      have hmem :
+          (fun _ : Fin 1 => (1 : Real)) ∈ (Set.univ : Set (Fin 1 → Real)) := by
+        simp
+      exact ⟨hmem, hle⟩
+    have hbot : ∀ x ∈ (Set.univ : Set (Fin 1 → Real)), f x ≠ (⊥ : EReal) := by
+      intro x _
+      exact (positive_reciprocal_barrier_value_mem_Ioi_bot (x 0)).ne'
+    exact ⟨hconv_on, hnonempty, hbot⟩
+  · have hdom :
+        effectiveDomain (S := (Set.univ : Set (Fin 1 → Real))) f =
+          {x : Fin 1 → Real | 0 < x 0} := by
+      simpa [f] using effectiveDomain_inv_pos_eq
+    rw [hdom]
+    exact not_isClosed_effectiveDomain_inv_pos

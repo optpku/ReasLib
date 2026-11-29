@@ -1,11 +1,16 @@
 module
 
 public import ReasLib.Probability.Independence.LargeJumps
+public import ReasLib.Probability.HasLaw
+public import ReasLib.Probability.Process.PartialSum
+public import Mathlib.Data.PNat.Defs
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import ReasLib.Analysis.Sequence.Cesaro
 import Mathlib.Probability.BorelCantelli
 import Mathlib.Probability.StrongLaw
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 public section
@@ -254,5 +259,216 @@ theorem strong_law_ae_real_of_isIID
     intro n
     simpa using hZ_iid.identDistrib n 0
   simpa using strong_law_ae_real (fun n ↦ Z (n + 1)) hZ_int hZ_pairwise hZ_ident
+
+/-- After applying `ENNReal.ofReal`, truncating `id` at level `n`
+simply keeps the nonnegative window `(0, n]`. -/
+private lemma ofReal_truncation_id_eq_indicator (n : ℕ) :
+    (fun x : ℝ ↦ ENNReal.ofReal (ProbabilityTheory.truncation id n x)) =
+      Set.indicator (Set.Ioc (0 : ℝ) (n : ℝ)) (fun x : ℝ ↦ ENNReal.ofReal x) := by
+  funext x
+  by_cases hx_pos : 0 < x
+  · by_cases hx_le : x ≤ n
+    · have hmem : x ∈ Set.Ioc (-(n : ℝ)) (n : ℝ) := by
+        constructor
+        · linarith
+        · exact_mod_cast hx_le
+      have hmem' : x ∈ Set.Ioc (0 : ℝ) (n : ℝ) := ⟨hx_pos, by exact_mod_cast hx_le⟩
+      simp [ProbabilityTheory.truncation, hmem, hmem']
+    · have hnotmem : x ∉ Set.Ioc (-(n : ℝ)) (n : ℝ) := by
+        simp [hx_le]
+      have hnotmem' : x ∉ Set.Ioc (0 : ℝ) (n : ℝ) := by
+        simp [hx_le]
+      simp [ProbabilityTheory.truncation, hnotmem, hnotmem']
+  · have hx_nonpos : x ≤ 0 := le_of_not_gt hx_pos
+    have hnotmem' : x ∉ Set.Ioc (0 : ℝ) (n : ℝ) := by
+      simp [hx_pos]
+    by_cases hmem : x ∈ Set.Ioc (-(n : ℝ)) (n : ℝ)
+    · simp [ProbabilityTheory.truncation, hmem, hnotmem', hx_nonpos]
+    · simp [ProbabilityTheory.truncation, hmem, hnotmem']
+
+/-- The `ENNReal.ofReal` truncation sequence is monotone in the cutoff
+level. -/
+private lemma monotone_ofReal_truncation_id :
+    Monotone (fun n : ℕ ↦ fun x : ℝ ↦ ENNReal.ofReal (ProbabilityTheory.truncation id n x)) := by
+  intro n k hnk x
+  change
+    ENNReal.ofReal (ProbabilityTheory.truncation id n x) ≤
+      ENNReal.ofReal (ProbabilityTheory.truncation id k x)
+  have hleft := congrArg (fun f : ℝ → ENNReal ↦ f x) (ofReal_truncation_id_eq_indicator n)
+  have hright := congrArg (fun f : ℝ → ENNReal ↦ f x) (ofReal_truncation_id_eq_indicator k)
+  have hleft' :
+      ENNReal.ofReal (ProbabilityTheory.truncation id n x) =
+        Set.indicator (Set.Ioc (0 : ℝ) (n : ℝ)) (fun x : ℝ ↦ ENNReal.ofReal x) x := by
+    simpa using hleft
+  have hright' :
+      ENNReal.ofReal (ProbabilityTheory.truncation id k x) =
+        Set.indicator (Set.Ioc (0 : ℝ) (k : ℝ)) (fun x : ℝ ↦ ENNReal.ofReal x) x := by
+    simpa using hright
+  rw [hleft', hright']
+  by_cases hx : x ∈ Set.Ioc (0 : ℝ) (n : ℝ)
+  · have hx' : x ∈ Set.Ioc (0 : ℝ) (k : ℝ) := by
+      refine ⟨hx.1, ?_⟩
+      exact le_trans hx.2 (by exact_mod_cast hnk)
+    simp [hx, hx']
+  · by_cases hx' : x ∈ Set.Ioc (0 : ℝ) (k : ℝ)
+    · simp [hx, hx']
+    · simp [hx, hx']
+
+/-- For `x ≥ 0`, the nonnegative truncations
+`ENNReal.ofReal (ProbabilityTheory.truncation id n x)` increase to `ENNReal.ofReal x`. -/
+private lemma iSup_ofReal_truncation_id_nat_eq {x : ℝ} (hx : 0 ≤ x) :
+    (⨆ n : ℕ, ENNReal.ofReal (ProbabilityTheory.truncation id n x)) = ENNReal.ofReal x := by
+  refine le_antisymm ?_ ?_
+  · -- Proof comment: every truncation is bounded above by the original nonnegative value.
+    refine iSup_le fun n ↦ ?_
+    apply ENNReal.ofReal_le_ofReal
+    calc
+      ProbabilityTheory.truncation id n x ≤ |ProbabilityTheory.truncation id n x| := le_abs_self _
+      _ ≤ |x| := ProbabilityTheory.abs_truncation_le_abs_self _ _ _
+      _ = x := abs_of_nonneg hx
+  · -- Proof comment: once the cutoff exceeds `x`, the truncation agrees exactly with `x`.
+    refine le_iSup_of_le (Nat.ceil x + 1) ?_
+    have hx_lt : |x| < ((Nat.ceil x + 1 : ℕ) : ℝ) := by
+      rw [abs_of_nonneg hx]
+      exact lt_of_le_of_lt (Nat.le_ceil x) (by exact_mod_cast Nat.lt_succ_self (Nat.ceil x))
+    rw [ProbabilityTheory.truncation_eq_self hx_lt]
+    simp
+
+/-- If a nonnegative law has uniformly bounded truncation
+expectations, then its first moment is finite. -/
+private lemma integrable_id_of_nonneg_of_boundedTruncationIntegrals
+    {μ : Measure ℝ} [IsProbabilityMeasure μ]
+    (hnonneg : ∀ᵐ x ∂μ, 0 ≤ x) (m : ℝ)
+    (hbound : ∀ n : ℕ, ∫ x, ProbabilityTheory.truncation id n x ∂μ ≤ m) :
+    Integrable id μ := by
+  have hm_nonneg : 0 ≤ m := by
+    have hzero := hbound 0
+    simpa [ProbabilityTheory.truncation_zero] using hzero
+  let f : ℕ → ℝ → ENNReal := fun n x ↦ ENNReal.ofReal (ProbabilityTheory.truncation id n x)
+  have hf_meas (n : ℕ) : AEMeasurable (f n) μ := by
+    exact (aestronglyMeasurable_id.truncation.aemeasurable.ennreal_ofReal)
+  have hf_mono : ∀ᵐ x ∂μ, Monotone (fun n ↦ f n x) := by
+    filter_upwards [hnonneg] with x hx
+    intro n k hnk
+    exact monotone_ofReal_truncation_id hnk x
+  have hlin_bound (n : ℕ) : ∫⁻ x, f n x ∂μ ≤ ENNReal.ofReal m := by
+    have htrunc_nonneg : 0 ≤ᵐ[μ] fun x ↦ ProbabilityTheory.truncation id n x := by
+      filter_upwards [hnonneg] with x hx
+      exact ProbabilityTheory.truncation_nonneg (n : ℝ) hx
+    rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal
+      (aestronglyMeasurable_id.integrable_truncation) htrunc_nonneg]
+    exact ENNReal.ofReal_le_ofReal (hbound n)
+  have hlin_top :
+      ∫⁻ x, ENNReal.ofReal x ∂μ ≤ ENNReal.ofReal m := by
+    have hiSup_eq :
+        (fun x ↦ ENNReal.ofReal x) =ᵐ[μ] fun x ↦ ⨆ n : ℕ, f n x := by
+      filter_upwards [hnonneg] with x hx
+      simpa [f] using (iSup_ofReal_truncation_id_nat_eq hx).symm
+    calc
+      ∫⁻ x, ENNReal.ofReal x ∂μ = ∫⁻ x, ⨆ n : ℕ, f n x ∂μ := by
+        exact lintegral_congr_ae hiSup_eq
+      _ = ⨆ n : ℕ, ∫⁻ x, f n x ∂μ := by
+        rw [MeasureTheory.lintegral_iSup' hf_meas hf_mono]
+      _ ≤ ENNReal.ofReal m := by
+        exact iSup_le hlin_bound
+  have hne_top : ∫⁻ x, ENNReal.ofReal (id x) ∂μ ≠ (⊤ : ENNReal) := by
+    exact ne_of_lt (lt_of_le_of_lt hlin_top ENNReal.ofReal_lt_top)
+  exact (MeasureTheory.lintegral_ofReal_ne_top_iff_integrable
+    aestronglyMeasurable_id hnonneg).1 hne_top
+
+/-- For pairwise independent real random variables with a common almost surely nonnegative
+probability law of infinite first moment, the positive-index empirical averages tend to
+`atTop` almost surely. -/
+theorem ae_tendsto_average_atTop_of_nonneg_of_not_integrable
+    (P : Measure Ω) [IsProbabilityMeasure P] (μ : ProbabilityMeasure ℝ)
+    (X : ℕ → Ω → ℝ) (h_indep : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
+    (h_law : ∀ n : ℕ, HasLaw (X n) (μ : Measure ℝ) P)
+    (hμ_nonneg : ∀ᵐ x ∂(μ : Measure ℝ), 0 ≤ x)
+    (hμ_notInt : ¬ Integrable id (μ : Measure ℝ)) :
+    ∀ᵐ ω ∂P, Tendsto (fun n : ℕ+ ↦ partialSum X (n : ℕ) ω / (n : ℝ)) atTop atTop := by
+  have hX_nonneg : ∀ᵐ ω ∂P, ∀ n, 0 ≤ X n ω := by
+    rw [ae_all_iff]
+    intro n
+    exact ((h_law n).ae_iff (p := fun x : ℝ ↦ 0 ≤ x) (by fun_prop)).2 hμ_nonneg
+  have htrunc_slln :
+      ∀ m : ℕ, ∀ᵐ ω ∂P,
+        Tendsto
+          (fun n : ℕ+ ↦
+            (∑ i ∈ Finset.range (n : ℕ), ProbabilityTheory.truncation (X i) m ω) / (n : ℝ))
+          atTop
+          (𝓝 (∫ x, ProbabilityTheory.truncation id m x ∂(μ : Measure ℝ))) := by
+    intro m
+    have htrunc_int :
+        Integrable (ProbabilityTheory.truncation (X 0) m) P :=
+      (h_law 0).aemeasurable.aestronglyMeasurable.integrable_truncation
+    have htrunc_pairwise :
+        Pairwise
+          (fun i j ↦
+            ProbabilityTheory.truncation (X i) m ⟂ᵢ[P] ProbabilityTheory.truncation (X j) m) := by
+      intro i j hij
+      exact
+        (h_indep hij).comp
+          (measurable_id.indicator measurableSet_Ioc)
+          (measurable_id.indicator measurableSet_Ioc)
+    have htrunc_ident :
+        ∀ i, IdentDistrib (ProbabilityTheory.truncation (X i) m)
+          (ProbabilityTheory.truncation (X 0) m) P P := by
+      intro i
+      exact (HasLaw.identDistrib (h_law i) (h_law 0)).truncation
+    have htrunc_integral_eq :
+        ∫ ω, ProbabilityTheory.truncation (X 0) m ω ∂P =
+          ∫ x, ProbabilityTheory.truncation id m x ∂(μ : Measure ℝ) := by
+      simpa [ProbabilityTheory.truncation, Function.comp_def] using
+        (h_law 0).integral_comp
+          (f := ProbabilityTheory.truncation id m)
+          (aestronglyMeasurable_id.truncation)
+    have hnat :
+        ∀ᵐ ω ∂P,
+          Tendsto
+            (fun n : ℕ ↦
+              (∑ i ∈ Finset.range n, ProbabilityTheory.truncation (X i) m ω) / n)
+            atTop
+            (𝓝 (∫ x, ProbabilityTheory.truncation id m x ∂(μ : Measure ℝ))) := by
+      -- Proof comment: bounded truncations are integrable, so the strong law applies to them.
+      simpa [htrunc_integral_eq] using
+        ProbabilityTheory.strong_law_ae_real
+          (fun i ↦ ProbabilityTheory.truncation (X i) m) htrunc_int htrunc_pairwise htrunc_ident
+    filter_upwards [hnat] with ω hω
+    exact (PNat.tendsto_comp_val_iff).2 hω
+  have hall_trunc :
+      ∀ᵐ ω ∂P, ∀ m : ℕ,
+        Tendsto
+          (fun n : ℕ+ ↦
+            (∑ i ∈ Finset.range (n : ℕ), ProbabilityTheory.truncation (X i) m ω) / (n : ℝ))
+          atTop
+          (𝓝 (∫ x, ProbabilityTheory.truncation id m x ∂(μ : Measure ℝ))) := by
+    rw [ae_all_iff]
+    intro m
+    exact htrunc_slln m
+  filter_upwards [hall_trunc, hX_nonneg] with ω hωtrunc hωnonneg
+  refine tendsto_atTop.2 fun b ↦ ?_
+  have h_unbounded : ∃ m : ℕ, b < ∫ y, truncation id m y ∂(μ : Measure ℝ) := by
+    by_contra! hbound
+    exact hμ_notInt (integrable_id_of_nonneg_of_boundedTruncationIntegrals hμ_nonneg b hbound)
+  obtain ⟨m, hm⟩ := h_unbounded
+  have hpointwise :
+      ∀ n : ℕ+,
+        (∑ i ∈ Finset.range (n : ℕ), ProbabilityTheory.truncation (X i) m ω) / (n : ℝ) ≤
+          partialSum X (n : ℕ) ω / (n : ℝ) := by
+    intro n
+    have hsum_le :
+        ∑ i ∈ Finset.range (n : ℕ), ProbabilityTheory.truncation (X i) m ω ≤
+          partialSum X (n : ℕ) ω := by
+      unfold partialSum
+      refine Finset.sum_le_sum fun i hi ↦ ?_
+      have hXi_nonneg : 0 ≤ X i ω := hωnonneg i
+      calc
+        ProbabilityTheory.truncation (X i) m ω ≤
+            |ProbabilityTheory.truncation (X i) m ω| := le_abs_self _
+        _ ≤ |X i ω| := ProbabilityTheory.abs_truncation_le_abs_self _ _ _
+        _ = X i ω := abs_of_nonneg hXi_nonneg
+    exact div_le_div_of_nonneg_right hsum_le (by positivity : 0 ≤ (n : ℝ))
+  filter_upwards [(hωtrunc m).eventually (eventually_gt_nhds hm)] with n hn
+  exact hn.le.trans (hpointwise n)
 
 end ProbabilityTheory

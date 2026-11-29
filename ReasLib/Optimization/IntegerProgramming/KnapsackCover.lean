@@ -251,3 +251,38 @@ theorem exists_erase_cover_of_not_minimal
     exact hno ⟨i, hi, hcover_erase⟩
   -- Reassembling the cover and all erase-feasibility inequalities gives minimality.
   exact hnot_min <| (isMinimalKnapsackCover_iff weights capacity C).2 ⟨hC_cover, h_all_feasible⟩
+
+/-- The indicator of a support lies in the binary knapsack polytope if its total
+weight is at most the capacity. -/
+theorem ZeroOneKnapsack.coverIndicator_mem_polytope_of_sum_le
+    (a : Fin n → ℕ)
+    (b : ℕ)
+    (D : Finset (Fin n))
+    (hDsum : D.sum a ≤ b) :
+    cover_indicator D ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) := by
+  rw [zero_one_knapsack_polytope_eq_convexHull]
+  refine subset_convexHull ℝ _ ?_
+  rw [mem_zero_one_knapsack_set_iff]
+  constructor
+  · -- The indicator of a finite set is binary on every coordinate.
+    intro i
+    by_cases hi : i ∈ D
+    · right
+      simp [cover_indicator, hi]
+    · left
+      simp [cover_indicator, hi]
+  · -- The weight of the indicator vector is exactly the support sum.
+    calc
+      ∑ i, (a i : ℝ) * cover_indicator D i
+          = ∑ i, cover_indicator D i * (a i : ℝ) := by
+              refine Finset.sum_congr rfl ?_
+              intro i hi
+              rw [mul_comm]
+      _ = cover_indicator D ⬝ᵥ (fun i ↦ (a i : ℝ)) := by
+            rfl
+      _ = D.sum (fun i ↦ (a i : ℝ)) := by
+            simpa using coverIndicator_dot_eq_sum D (fun i ↦ (a i : ℝ))
+      _ = ((D.sum a : ℕ) : ℝ) := by
+            rw [Nat.cast_sum]
+      _ ≤ (b : ℝ) := by
+            exact_mod_cast hDsum

@@ -9,7 +9,7 @@ import ReasLib.Analysis.Calculus.LineDeriv.FDeriv
 
 @[expose] public section
 
-universe u v
+universe u v w
 
 open scoped Topology
 
@@ -101,6 +101,46 @@ theorem HasFDerivAt.hasGateauxDerivativeAt
     HasGateauxDerivativeAt T A x := by
   simpa [HasGateauxDerivativeAt] using
     hT.hasFDerivWithinAt.hasGateauxDerivativeWithinAt Filter.univ_mem
+
+/-- If `R` has Fréchet derivative `B` at `T x` and `T` has Gâteaux derivative `A` within `U`
+at `x`, then `R ∘ T` has Gâteaux derivative `B.comp A` within `U` at `x`. -/
+theorem HasFDerivAt.comp_hasGateauxDerivativeWithinAt
+    {H : Type u} {G : Type v} {K : Type w}
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    {U : Set H} {x : H} {T : H → G} {R : G → K}
+    {A : H →L[ℝ] G} {B : G →L[ℝ] K}
+    (hR : HasFDerivAt R B (T x))
+    (hTg : HasGateauxDerivativeWithinAt T A U x) :
+    HasGateauxDerivativeWithinAt (R ∘ T) (B.comp A) U x := by
+  rcases hTg with ⟨hSegments, hdir⟩
+  refine ⟨hSegments, ?_⟩
+  intro y
+  let path : ℝ → G := fun α ↦ T (x + α • y)
+  have hpath : HasDerivWithinAt path (A y) (Set.Ioi 0) 0 := hdir y
+  have hRpath : HasFDerivAt R B (path 0) := by
+    simpa [path] using hR
+  change HasDerivWithinAt (R ∘ path) (B (A y)) (Set.Ioi 0) 0
+  exact hRpath.comp_hasDerivWithinAt 0 hpath
+
+/-- If `R` has Fréchet derivative `B` at `T x` and `T` has Gâteaux derivative `A` within `U`
+at `x`, then `R ∘ T` has Gâteaux derivative `B.comp A` within `U` at `x`. If `T` also has
+Fréchet derivative `A` at `x`, then `R ∘ T` has Fréchet derivative `B.comp A` at `x`. -/
+theorem HasFDerivAt.comp_gateaux_and_fderiv
+    {H : Type u} {G : Type v} {K : Type w}
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    {U : Set H} {x : H} {T : H → G} {R : G → K}
+    {A : H →L[ℝ] G} {B : G →L[ℝ] K}
+    (hR : HasFDerivAt R B (T x))
+    (hTg : HasGateauxDerivativeWithinAt T A U x) :
+    HasGateauxDerivativeWithinAt (R ∘ T) (B.comp A) U x ∧
+      (HasFDerivAt T A x → HasFDerivAt (R ∘ T) (B.comp A) x) := by
+  refine ⟨hR.comp_hasGateauxDerivativeWithinAt hTg, ?_⟩
+  intro hT
+  simpa [Function.comp] using hR.comp x hT
 
 /-- A Gâteaux derivative within `C` yields the corresponding two-sided line derivative. -/
 theorem HasGateauxDerivativeWithinAt.hasLineDerivAt

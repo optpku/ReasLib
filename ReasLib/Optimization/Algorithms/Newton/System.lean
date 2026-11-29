@@ -34,6 +34,15 @@ theorem step_def (F : E → E) (x : AdmissiblePoint F) :
         (F x)) :=
   rfl
 
+/-- At an admissible point `p`, the Newton displacement solves the linearized equation
+`F'(p) (step F p - p) = -F(p)`. -/
+theorem step_linearization (F : E → E) (p : AdmissiblePoint F) :
+    (fderiv ℝ F (p : E)) (step F p - (p : E)) = -F p := by
+  rw [step_def, sub_right_comm, sub_self, zero_sub, map_neg]
+  congr 1
+  rw [← toContinuousLinearEquivOfDetNeZero_apply _ p.property]
+  exact ContinuousLinearEquiv.apply_symm_apply _ _
+
 /-- The admissible Newton domain is preserved by taking one Newton step. This is the extra
 well-definedness hypothesis needed to build the canonical recursive orbit. -/
 @[expose] def StepPreservesAdmissibility (F : E → E) : Prop :=

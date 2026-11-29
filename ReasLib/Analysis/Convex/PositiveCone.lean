@@ -5,7 +5,10 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 
@@ -182,6 +185,20 @@ theorem closedConicalHull_min {C K : Set X} (hKcone : IsPositiveCone K) (hKclose
   simpa [closedConicalHull] using
     (Set.sInter_subset_of_mem hmem :
       sInter {K : Set X | IsPositiveCone K ∧ IsClosed K ∧ C ⊆ K} ⊆ K)
+
+/-- A nonempty closed strictly positive cone contains the origin: positive scalar multiples of
+any of its points converge to zero as the scalar tends to zero. -/
+theorem zero_mem_of_nonempty_of_isClosed_of_isPositiveCone [ContinuousSMul ℝ X]
+    {C : Set X} (hne : C.Nonempty) (hclosed : IsClosed C) (hcone : IsPositiveCone C) :
+    (0 : X) ∈ C := by
+  obtain ⟨x, hx⟩ := hne
+  have hlimit :
+      Filter.Tendsto (fun n : ℕ ↦ ((1 : ℝ) / n) • x) Filter.atTop (nhds (0 : X)) := by
+    simpa only [zero_smul] using (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).smul_const x
+  apply hclosed.mem_of_tendsto hlimit
+  filter_upwards [Filter.eventually_ge_atTop (1 : ℕ)] with n hn
+  have hn_pos : 0 < (n : ℝ) := Nat.cast_pos.mpr (Nat.zero_lt_one.trans_le hn)
+  exact hcone.smul_subset (one_div_pos.mpr hn_pos) (Set.smul_mem_smul_set hx)
 
 variable [ContinuousConstSMul ℝ X]
 

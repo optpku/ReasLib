@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.Convex.FirstOrder.Gradient
 public import ReasLib.Data.EReal.Function
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -199,5 +200,35 @@ theorem linearModelTotalVariation_le_optimalityGap_add_holderError
           Gv * Real.rpow D (1 + ν) / (1 + ν) : ℝ) : EReal) := by
   rw [linearModelTotalVariation_eq_compositeLinearizationGap]
   exact compositeLinearizationGap_le_optimalityGap_add_holderError hmodel hxStar hGv hν hdiam
+
+/-- If `f` is convex on `Q` and its gradient at a feasible point `x` is also a gradient
+within `Q`, the extended-real total variation of the linear model at `x` bounds the
+composite objective gap to any feasible minimizer `xStar` of `f + Ψ`. This gap is
+nonnegative in `ℝ`. -/
+theorem linearModelTotalVariation_ge_objectiveGap_and_nonneg
+    {Q : Set E} {f Ψ : E → ℝ}
+    (hf_conv : ConvexOn ℝ Q f) (x xStar : Q)
+    (hf_grad : HasGradientWithinAt f (∇ f x) Q x)
+    (hxMin : IsMinOn (fun y : Q ↦ f y + Ψ y) Set.univ xStar) :
+    δ[Q, f, Ψ](x) ≥ (((f x + Ψ x) - (f xStar + Ψ xStar) : ℝ) : EReal) ∧
+      0 ≤ (f x + Ψ x) - (f xStar + Ψ xStar) := by
+  constructor
+  · have hgap_real :
+        (f x + Ψ x) - (f xStar + Ψ xStar) ≤
+          inner ℝ (∇ f x) ((x : E) - xStar) + Ψ x - Ψ xStar := by
+      have htangent :=
+        hf_conv.lower_tangent_plane_of_hasGradientWithinAt (x : E) x.property (∇ f x) hf_grad
+          (xStar : E) xStar.property
+      have hsub : ((xStar : E) - x) = -((x : E) - xStar) := by
+        rw [neg_sub]
+      rw [hsub, inner_neg_right] at htangent
+      linarith
+    have hcomparison :
+        ((inner ℝ (∇ f x) ((x : E) - xStar) + Ψ x - Ψ xStar : ℝ) : EReal) ≤
+          δ[Q, f, Ψ](x) := by
+      rw [linearModelTotalVariation_def Q f Ψ x]
+      exact le_sSup ⟨(xStar : E), xStar.property, rfl⟩
+    exact (EReal.coe_le_coe_iff.mpr hgap_real).trans hcomparison
+  · exact sub_nonneg.mpr (isMinOn_univ_iff.mp hxMin x)
 
 end ReasLib.Optimization.Optimality

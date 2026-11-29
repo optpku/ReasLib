@@ -405,3 +405,132 @@ theorem dynamicalEntropy_le_blockTerm
   exact sInf_le (Set.mem_range.mpr ⟨n, rfl⟩)
 
 end MeasurableFinpartition
+
+namespace MeasurableFinpartition
+
+/-- On a finite measurable probability space with measurable singletons, the Shannon entropy
+of any finite measurable partition is bounded by the Shannon entropy of the state law. -/
+theorem partitionEntropy_le_entropy_toPMF
+    [MeasurableSingletonClass Ω] [Finite Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (part : MeasurableFinpartition Ω) :
+    part.partitionEntropy P ≤ entropy P.toPMF := by
+  have htoPMF : part.toPMF P = PMF.map part.toSimpleFunc P.toPMF := by
+    apply PMF.toMeasure_injective
+    unfold toPMF
+    rw [Measure.toPMF_toMeasure,
+      ← PMF.toMeasure_map (f := part.toSimpleFunc) (p := P.toPMF) part.toSimpleFunc.measurable,
+      Measure.toPMF_toMeasure]
+  rw [partitionEntropy_def, htoPMF]
+  exact PMF.entropy_map_le P.toPMF part.toSimpleFunc
+
+/-- On a finite probability space with measurable singletons, the dynamical entropy of any
+finite measurable partition under a measurable self-map is zero. The block entropies are
+uniformly bounded and the reciprocal block length tends to zero. -/
+theorem dynamicalEntropy_eq_zero_of_finite
+    [MeasurableSingletonClass Ω] [Finite Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (τ : Ω → Ω) (hτ : Measurable τ)
+    (part : MeasurableFinpartition Ω) :
+    h(P, τ, hτ; part) = 0 := by
+  let S : Set EReal :=
+    Set.range fun n : ℕ+ ↦
+      (part.block τ hτ n).partitionEntropy P * (((n : ℕ) : EReal)⁻¹)
+  rw [MeasurableFinpartition.dynamicalEntropy_def]
+  change sInf S = 0
+  let C : ℝ := max 1 (Real.log (Nat.card Ω))
+  have hC_pos : 0 < C := by
+    dsimp [C]
+    exact lt_of_lt_of_le zero_lt_one (le_max_left 1 (Real.log (Nat.card Ω)))
+  have hterm_nonneg :
+      ∀ a ∈ S, 0 ≤ a := by
+    rintro _ ⟨n, rfl⟩
+    -- Both the block entropy and the normalization factor are nonnegative.
+    refine mul_nonneg ?_ ?_
+    · simpa [MeasurableFinpartition.partitionEntropy_def] using
+        entropy_nonneg ((part.block τ hτ n).toPMF P)
+    · positivity
+  have hstate_upper : entropy P.toPMF ≤ (C : EReal) := by
+    -- Local instance justification (proof-local temporary data): entropy_le_log_card requires a Fintype enumeration of the finite state space.
+    letI : Fintype Ω := Fintype.ofFinite Ω
+    rw [show C = max 1 (Real.log (Fintype.card Ω)) by simp [C, Nat.card_eq_fintype_card]]
+    exact (entropy_le_log_card P.toPMF).trans (by
+      exact_mod_cast (le_max_right 1 (Real.log (Fintype.card Ω))))
+  have hterm_upper (n : ℕ+) :
+      (part.block τ hτ n).partitionEntropy P * (((n : ℕ) : EReal)⁻¹) ≤
+        (C : EReal) * (((n : ℕ) : EReal)⁻¹) := by
+    have hpart_upper : (part.block τ hτ n).partitionEntropy P ≤ (C : EReal) := by
+      exact (partitionEntropy_le_entropy_toPMF P (part.block τ hτ n)).trans
+        hstate_upper
+    -- Multiply the uniform entropy bound by the nonnegative factor `1 / n`.
+    exact mul_le_mul_of_nonneg_right hpart_upper (by positivity)
+  have hsmall_term :
+      ∀ w, 0 < w → ∃ a ∈ S, a < w := by
+    intro w hw
+    by_cases hw_top : w = ⊤
+    · refine ⟨(part.block τ hτ (1 : ℕ+)).partitionEntropy P * (((1 : ℕ) : EReal)⁻¹), ?_, ?_⟩
+      · exact Set.mem_range.mpr ⟨(1 : ℕ+), rfl⟩
+      · have hfinite : (C : EReal) * (((1 : ℕ) : EReal)⁻¹) < ⊤ := by
+          simp
+        simpa [hw_top] using lt_of_le_of_lt (hterm_upper (1 : ℕ+)) hfinite
+    · have hw_bot : w ≠ ⊥ := by
+        exact ne_of_gt (lt_of_lt_of_le (by simp : (⊥ : EReal) < 0) hw.le)
+      have hw_real_pos : 0 < w.toReal := EReal.toReal_pos hw hw_top
+      obtain ⟨m, hm⟩ := exists_nat_one_div_lt (show 0 < w.toReal / C by
+        exact div_pos hw_real_pos hC_pos)
+      let n : ℕ+ := ⟨m + 1, Nat.succ_pos _⟩
+      refine ⟨(part.block τ hτ n).partitionEntropy P * (((n : ℕ) : EReal)⁻¹),
+        Set.mem_range.mpr ⟨n, rfl⟩, ?_⟩
+      have hreal_bound : C * (1 / (n : ℝ)) < w.toReal := by
+        have hm' : C * (1 / (m + 1 : ℝ)) < w.toReal := by
+          calc
+            C * (1 / (m + 1 : ℝ)) < C * (w.toReal / C) := by
+              exact mul_lt_mul_of_pos_left hm hC_pos
+            _ = w.toReal := by
+              field_simp [hC_pos.ne']
+        simpa [n] using hm'
+      have hbound_eq :
+          (C : EReal) * (((n : ℕ) : EReal)⁻¹) =
+            ((C * (1 / (n : ℝ)) : ℝ) : EReal) := by
+        have hnat_inv :
+            (((n : ℕ) : EReal)⁻¹) = ((((n : ℝ))⁻¹ : ℝ) : EReal) := by
+          rw [show ((n : ℕ) : EReal) = ((n : ℝ) : EReal) by norm_num]
+          rw [← EReal.coe_inv (n : ℝ)]
+        calc
+          (C : EReal) * (((n : ℕ) : EReal)⁻¹) =
+              (C : EReal) * ((((n : ℝ))⁻¹ : ℝ) : EReal) := by
+                rw [hnat_inv]
+          _ = ((C * ((n : ℝ)⁻¹) : ℝ) : EReal) := by
+                rw [← EReal.coe_mul]
+          _ = ((C * (1 / (n : ℝ)) : ℝ) : EReal) := by
+                simp [one_div]
+      have hbound_lt_w :
+          (C : EReal) * (((n : ℕ) : EReal)⁻¹) < w := by
+        rw [hbound_eq, ← EReal.coe_toReal hw_top hw_bot]
+        exact_mod_cast hreal_bound
+      exact lt_of_le_of_lt (hterm_upper n) hbound_lt_w
+  -- The normalized block-entropy range has infimum `0` by the standard `sInf` criterion.
+  exact sInf_eq_of_forall_ge_of_forall_gt_exists_lt hterm_nonneg hsmall_term
+
+end MeasurableFinpartition
+
+/-- Every measurable self-map of a finite probability space with measurable singletons
+has zero Kolmogorov–Sinai entropy. -/
+theorem kolmogorovSinaiEntropy_eq_zero_of_finite
+    [MeasurableSingletonClass Ω] [Finite Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (τ : Ω → Ω) (hτ : Measurable τ) :
+    h(P, τ, hτ) = 0 := by
+  rw [kolmogorov_sinai_entropy_def]
+  refine le_antisymm ?_ ?_
+  · -- Every competing partition has zero dynamical entropy by the finite-state lemma above.
+    refine sSup_le ?_
+    rintro _ ⟨part, rfl⟩
+    simpa using (MeasurableFinpartition.dynamicalEntropy_eq_zero_of_finite P τ hτ part).le
+  · let trivialPart : MeasurableFinpartition Ω :=
+        MeasurableFinpartition.ofSimpleFunc (SimpleFunc.const Ω ())
+    have htrivial :
+        h(P, τ, hτ; trivialPart) = 0 :=
+      MeasurableFinpartition.dynamicalEntropy_eq_zero_of_finite P τ hτ trivialPart
+    -- The one-atom partition supplies an explicit `0` in the defining supremum range.
+    simpa [htrivial] using
+      (le_sSup (Set.mem_range.mpr ⟨trivialPart, rfl⟩) :
+        h(P, τ, hτ; trivialPart) ≤
+          sSup (Set.range fun part : MeasurableFinpartition Ω ↦ h(P, τ, hτ; part)))

@@ -9,7 +9,6 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarAngleLift
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.FrameAngle
-import all ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarAngleLift
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -29,13 +28,106 @@ open scoped EuclideanSpace
 
 namespace DFP.TwoPhaseOrbit
 
-/-- The recursively unwrapped endpoint-polar angle is the canonical lift of the
-quotient-valued endpoint-polar angle sequence. -/
-private theorem endpointPolarAngleLift_eq_liftSequence
-    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) :
-    orbit.endpointPolarAngleLift C =
-      Real.Angle.liftSequence (orbit.endpointPolarAngle C) := by
-  rfl
+/-- If the initial low vector is the first standard basis vector, the initial
+polar lift minus the initial frame angle is the principal angle from that low
+vector to the radial displacement. -/
+theorem endpointPolarLift_sub_frameAngle_zero
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
+    (hinitial : (orbit.state 0).lowVector =
+      EuclideanSpace.basisFun (Fin 2) ℝ 0) :
+    orbit.endpointPolarAngleLift C 0 - orbit.frameAngle 0 =
+      (EuclideanPlane.orientation.oangle (orbit.state 0).lowVector
+        (orbit.endpoint 0 - C)).toReal := by
+  -- At index zero, the recursive lift and frame angle are their principal values.
+  rw [endpointPolarAngleLift_zero, frameAngle_zero, sub_zero]
+  rw [endpointPolarAngle_def, hinitial]
+
+/-- If the frame angle represents the direction of the nonzero low vector,
+then at an even endpoint with nonzero radial displacement the polar lift minus
+the frame angle represents the oriented angle from the low vector to that displacement. -/
+theorem endpointPolarLift_sub_frameAngle_coe
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (j : ℕ)
+    (hlow : (orbit.state j).lowVector ≠ 0)
+    (hangle : EuclideanPlane.orientation.oangle
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) (orbit.state j).lowVector =
+        (orbit.frameAngle j : Real.Angle))
+    (hradial : orbit.endpoint (2 * j) - C ≠ 0) :
+    ((orbit.endpointPolarAngleLift C (2 * j) - orbit.frameAngle j : ℝ) :
+        Real.Angle) =
+      EuclideanPlane.orientation.oangle (orbit.state j).lowVector
+        (orbit.endpoint (2 * j) - C) := by
+  -- Establish the nonzero standard basis required by the oriented-angle subtraction law.
+  have hbasis : (EuclideanSpace.basisFun (Fin 2) ℝ 0) ≠ 0 := by
+    intro hzero
+    have hcoordinate := congrArg
+      (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hzero
+    simp [EuclideanSpace.basisFun_apply] at hcoordinate
+  change (orbit.endpointPolarAngleLift C (2 * j) : Real.Angle) -
+    (orbit.frameAngle j : Real.Angle) = _
+  -- Rewrite the lift quotient and substitute the frame angle representation.
+  rw [endpointPolarAngleLift_coe, endpointPolarAngle_def, ← hangle]
+  exact EuclideanPlane.orientation.oangle_sub_left hbasis hlow hradial
+
+/-- The initial
+lift/frame difference is the physical initial correction angle. -/
+private theorem endpointPolarLiftFrameBase
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
+    (hinitial : (orbit.state 0).lowVector =
+      EuclideanSpace.basisFun (Fin 2) ℝ 0) :
+    orbit.endpointPolarAngleLift C 0 - orbit.frameAngle 0 =
+      (EuclideanPlane.orientation.oangle (orbit.state 0).lowVector
+        (orbit.endpoint 0 - C)).toReal := by
+  rw [DFP.TwoPhaseOrbit.endpointPolarAngleLift_zero,
+    DFP.TwoPhaseOrbit.frameAngle_zero, sub_zero,
+    DFP.TwoPhaseOrbit.endpointPolarAngle_def, hinitial]
+
+/-- An even
+lift/frame quotient equals the oriented angle from the low vector to the endpoint. -/
+private theorem endpointPolarLiftFrameQuotientAt
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (j : ℕ)
+    (hlow : (orbit.state j).lowVector ≠ 0)
+    (hangle : EuclideanPlane.orientation.oangle
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) (orbit.state j).lowVector =
+        (orbit.frameAngle j : Real.Angle))
+    (hradial : orbit.endpoint (2 * j) - C ≠ 0) :
+    ((orbit.endpointPolarAngleLift C (2 * j) - orbit.frameAngle j : ℝ) :
+        Real.Angle) =
+      EuclideanPlane.orientation.oangle (orbit.state j).lowVector
+        (orbit.endpoint (2 * j) - C) := by
+  have hbasis : (EuclideanSpace.basisFun (Fin 2) ℝ 0) ≠ 0 := by
+    intro hzero
+    have hcoordinate := congrArg
+      (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hzero
+    simp [EuclideanSpace.basisFun_apply] at hcoordinate
+  rw [Real.Angle.coe_sub, DFP.TwoPhaseOrbit.endpointPolarAngleLift_coe,
+    DFP.TwoPhaseOrbit.endpointPolarAngle_def, ← hangle]
+  exact EuclideanPlane.orientation.oangle_sub_left hbasis hlow hradial
+
+/-- If the initial low vector is the first basis vector and the frame angles
+represent the nonzero low vectors, the polar lift minus the frame angle equals
+the physical correction at zero and equals it modulo `2π` at every even
+endpoint with nonzero radial displacement. -/
+theorem endpointPolarLiftFrameQuotient
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
+    (hinitial : (orbit.state 0).lowVector =
+      EuclideanSpace.basisFun (Fin 2) ℝ 0)
+    (hlow : ∀ j : ℕ, (orbit.state j).lowVector ≠ 0)
+    (hangle : ∀ j : ℕ, EuclideanPlane.orientation.oangle
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) (orbit.state j).lowVector =
+        (orbit.frameAngle j : Real.Angle))
+    (hradial : ∀ k : ℕ, orbit.endpoint k - C ≠ 0) :
+    (orbit.endpointPolarAngleLift C 0 - orbit.frameAngle 0 =
+        (EuclideanPlane.orientation.oangle (orbit.state 0).lowVector
+          (orbit.endpoint 0 - C)).toReal) ∧
+      (∀ j : ℕ,
+        ((orbit.endpointPolarAngleLift C (2 * j) - orbit.frameAngle j : ℝ) :
+            Real.Angle) =
+          EuclideanPlane.orientation.oangle (orbit.state j).lowVector
+            (orbit.endpoint (2 * j) - C)) := by
+  refine ⟨endpointPolarLiftFrameBase orbit C hinitial, ?_⟩
+  intro j
+  exact endpointPolarLiftFrameQuotientAt orbit C j (hlow j) (hangle j)
+    (hradial (2 * j))
 
 /-- At each even endpoint, the polar lift minus the accumulated frame angle is the
 canonical real representative of the oriented angle from the low vector to the

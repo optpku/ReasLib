@@ -18,58 +18,26 @@ universe u
 namespace LocalInvariantGraph
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-! ## Metric fiber Faà-di-Bruno: atomic split of the `∂₂R · iteratedDeriv m ζ` term.
+/-! ## Faà di Bruno expansion of the metric fiber remainder
 
-This is the *fiber* analogue of the top-section leaf
-`MetricTopSectionFaaDiBruno.lean`.  We differentiate the **fiber remainder**
-`g u := (R (u, ζ u)).2`, via Mathlib's vector-valued Faà-di-Bruno formula
-`iteratedDeriv_vcomp_eq_sum_orderedFinpartition` (outer function `Prod.snd ∘ R :
-ℝ × X → X` is vector-codomain; inner function `pair : ℝ → ℝ × X` has scalar domain).
+For a graph `ζ`, let `pair u = (u, ζ u)` and `G = Prod.snd ∘ d.R`. The fiber
+remainder is the composition `G ∘ pair`. The vector-valued Faà di Bruno formula
+for a scalar-domain curve expands its order-`m` derivative into a sum over ordered
+finpartitions of `m`.
 
-The Faà-di-Bruno sum ranges over ordered finpartitions `c : OrderedFinpartition m`;
-the single term with `c.length = m` (the *atomic* partition, all part sizes `= 1`) is
-isolated and collapsed.  The result is the **cocycle term** the metric top-section
-recurrence needs: the fiber derivative `derivFiber d ζ u` (the `∂₂R` slot) applied to
-`iteratedDeriv m ζ u`, plus a sum of strictly-lower-order terms in `ζ`
-(factorizing through `iteratedFDeriv ℝ c.length (Prod.snd ∘ R ∘ pair) u` with
-`c.length ≠ m`).
+The atomic partition consists entirely of singletons. Its summand is the order-`m`
+Fréchet derivative of `G` at `pair u` with the first derivative of `pair` in each
+slot. The complementary sum runs over partitions of length different from `m`.
+At orders `m ≥ 2`, the length-one partition in this sum supplies the term involving
+the highest inner derivative. That term is the fiber derivative applied to the
+order-`m` derivative of the graph.
 
-### ⚠️ One correction to the original task spec (mathematically necessary)
-
-The original spec asked for `iteratedDeriv m g u = derivFiber d ζ u (iteratedDeriv m
-pair u) + …` for all `u`.  Rigorous type-checking shows this is ill-typed:
-`derivFiber d ζ u : X →L[ℝ] X` expects an `X`, but
-`iteratedDeriv m pair u : ℝ × X` (codomain of `pair` is `ℝ × X`).  The correct
-second-slot input is `iteratedDeriv m ζ u : X` (the `X`-component of
-`iteratedDeriv m pair u`), and this is what the atomic term reduces to.
-
-The chain rule also shows the atomic term carries a `∂₁R` slot in general:
-`(fderiv ℝ g u) (iteratedDeriv m pair u) = (∂₁R(u,ζu)) • 1 + derivFiber d ζ u
-(iteratedDeriv m ζ u)`.  The `∂₁R` slot **does not vanish for general `u`**; it
-vanishes only at `u = 0`, because `R 0 = 0` gives `fderiv ℝ R (0,0) (1,0) = 0` (the
-*whole* output vector is zero, not merely its first component), so the `∂₁R` slot is
-zero at the origin for every `m ≥ 1`.
-
-We therefore prove the **honest** statements:
-
-* `iteratedDeriv_fiber_remainder_atomic_split` — the general-`u` identity with the full
-  chain-rule atomic term written as `iteratedFDeriv ℝ m (Prod.snd ∘ d.R) (pair u)` on
-  the diagonal `fun _ ↦ 1` (no `∂₁R` slot dropped).  Hypotheses: `m + 1 ≤ d.nu`,
-  `ContDiff ℝ (m + 1) ζ`.
-* `iteratedDeriv_fiber_remainder_atomic_at_origin` — the **origin specialization**,
-  obtained by direct evaluation of the general split at `u = 0`.  The atomic term is
-  kept in its honest form `iteratedFDeriv ℝ m (Prod.snd ∘ d.R) (0, ζ 0)` on the diagonal
-  `fun _ ↦ 1`.  Reducing this to the pure cocycle form `derivFiber d ζ 0
-  (iteratedDeriv m ζ 0)` is **not** valid for `m ≥ 2`: the atomic term is the order-`m`
-  derivative of `Prod.snd ∘ d.R`, and Mathlib's `iteratedDeriv_comp_two` shows it carries
-  a transverse piece `∂₂R(0,0) · (deriv pair 0)^2` that does not vanish (it is
-  `O(‖ζ 0‖²)`; only the base point, not `ζ`'s first derivative, is killed by `ζ 0 = 0`).
-  The pure cocycle form holds for `m = 1` and is intentionally a separate consequence.
-  Hypotheses: `m + 1 ≤ d.nu`, `ContDiff ℝ (m + 1) ζ`.
-* `iteratedDeriv_fiber_remainder_remainder_continuous` — continuity of the non-atomic
-  remainder sum.  Hypotheses: `m ≤ d.nu`, `ContDiff ℝ m ζ`.
-
-All three declarations are fully proved and use no project-specific axioms.
+The split holds with `m ≤ d.nu` and a `C^m` graph, which also suffice for continuity
+of the complementary sum. Under the successor-order bounds, the origin split
+evaluates the same expansion at zero. At first order the derivative splits into
+center and fiber contributions. If the graph is differentiable at zero and
+`HasFDerivAt d.R (LocalCutoff.centerStable d.L) (0, 0)` holds, the center contribution
+vanishes at zero.
 -/
 
 /-- Among ordered finpartitions of `m`, the only one whose `length` equals `m` is the
@@ -115,9 +83,9 @@ private theorem orderedFinpartition_length_eq_iff_atomic
       Fin.forall_fin_one] using hemb
   · intro h; subst h; simp [OrderedFinpartition.atomic]
 
-/-- Under `C^m` regularity, the order-`m` derivative of the metric fiber remainder
-splits into its atomic branch and the non-atomic Faà-di-Bruno sum. This requires no
-`C^(m+1)` regularity of the graph. -/
+/-- If `m ≤ d.nu` and the graph is `C^m`, the order-`m` derivative of the fiber
+remainder is the outer order-`m` derivative applied to the repeated graph-curve
+tangent, plus the Faà di Bruno sum over partitions of length different from `m`. -/
 theorem iteratedDeriv_fiber_remainder_atomic_split_of_contDiff
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -173,17 +141,10 @@ theorem iteratedDeriv_fiber_remainder_atomic_split_of_contDiff
   simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and,
     ne_eq, orderedFinpartition_length_eq_iff_atomic]
 
-/-- **Metric fiber Faà-di-Bruno, general-`u` atomic split.**  The order-`m` iterated
-derivative of the fiber remainder `g u = (R (u, ζ u)).2` splits into the atomic top term
-plus the Faà-di-Bruno remainder over all non-atomic ordered finpartitions (`c.length ≠ m`).
-
-The atomic term is the FULL chain-rule value `iteratedFDeriv ℝ m (Prod.snd ∘ d.R) (pair u)`
-on the diagonal `fun _ ↦ 1` (equivalently `(fderiv ℝ g u) (iteratedDeriv m pair u)`,
-which expands to `(∂₁R(u,ζu)) • 1 + derivFiber d ζ u (iteratedDeriv m ζ u)`).  The `∂₁R`
-slot is retained because it does **not** vanish for general `u`; use
-`iteratedDeriv_fiber_remainder_atomic_at_origin` for the spec's `derivFiber`-only form at
-the origin.  This compatibility form retains the successor-order regularity budget used by
-existing callers and delegates to `iteratedDeriv_fiber_remainder_atomic_split_of_contDiff`. -/
+/-- If `m + 1 ≤ d.nu` and the graph is `C^(m+1)`, the order-`m` derivative of the
+fiber remainder at `u` splits into the all-singleton summand and the sum over
+partitions of length different from `m`. The all-singleton summand evaluates the
+outer order-`m` derivative on the repeated first derivative of the graph curve. -/
 theorem iteratedDeriv_fiber_remainder_atomic_split
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -202,10 +163,9 @@ theorem iteratedDeriv_fiber_remainder_atomic_split
     exact_mod_cast Nat.le_succ m
   have hprev : ContDiff ℝ m (ζ : ℝ → X) := hprev1.of_le hm_le
   exact iteratedDeriv_fiber_remainder_atomic_split_of_contDiff d ζ m hmν hprev u
-/-- **Metric fiber Faà-di-Bruno, origin specialization.**  At the origin, the general
-atomic split is obtained by direct evaluation.  The statement keeps the full outer
-`iteratedFDeriv` atomic term; reducing it to `derivFiber` requires an additional germ
-hypothesis and is intentionally a separate consequence. -/
+/-- If `m + 1 ≤ d.nu` and the graph is `C^(m+1)`, the Faà di Bruno split at zero
+is the outer order-`m` derivative at `(0, ζ 0)` applied to the repeated first
+derivative of the graph curve at zero, plus the complementary sum at zero. -/
 theorem iteratedDeriv_fiber_remainder_atomic_at_origin
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -222,8 +182,9 @@ theorem iteratedDeriv_fiber_remainder_atomic_at_origin
                 (fun y : ℝ ↦ (y, (ζ : ℝ → X) y)) 0) := by
   exact iteratedDeriv_fiber_remainder_atomic_split d ζ m hmν1 hprev1 0
 
-/-- The first derivative of the fiber remainder along a graph splits into the center-slot
-contribution and the fiber derivative applied to the graph derivative. -/
+/-- At a point where the graph is differentiable, the first derivative of the fiber
+remainder is the projected Fréchet derivative on the center vector `(1, 0)` plus
+the fiber derivative applied to the graph derivative. -/
 theorem deriv_fiber_remainder_eq_first_slot_add_fiber
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ)
@@ -277,8 +238,9 @@ theorem deriv_fiber_remainder_eq_first_slot_add_fiber
   rw [hderiv]
   exact hsplit
 
-/-- At the origin, the center-slot term vanishes under the center-stable derivative
-certificate, leaving the pure fiber derivative contribution. -/
+/-- If the graph is differentiable at zero and the Fréchet derivative of `d.R` at
+`(0, 0)` is `LocalCutoff.centerStable d.L`, the first derivative of the fiber
+remainder at zero is the fiber derivative applied to the graph derivative at zero. -/
 theorem deriv_fiber_remainder_at_origin_eq_fiber
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -312,12 +274,10 @@ theorem deriv_fiber_remainder_at_origin_eq_fiber
   rw [hslot, zero_add] at hsplit
   exact hsplit
 
-/-- The Faà-di-Bruno remainder (sum over non-atomic ordered finpartitions) is a continuous
-function of `u`. It uses only that the
-fiber slice is `Cᵐ` (from `m ≤ d.nu`): each summand is a continuous order-`c.length`
-(`< m`) multilinear jet composed with the continuous `pair`, evaluated at a continuously
-varying tuple of iterated `pair`-derivatives of orders `c.partSize j ≤ m`.  No `C¹` control
-on the remainder itself is assumed. -/
+/-- If `m ≤ d.nu` and the graph is `C^m`, the sum over non-atomic ordered
+finpartitions is continuous. Each summand evaluates a continuous outer derivative
+of order `c.length < m` on a continuously varying tuple of graph-curve derivatives
+of orders `c.partSize j ≤ m`. -/
 theorem iteratedDeriv_fiber_remainder_remainder_continuous
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -370,20 +330,19 @@ theorem iteratedDeriv_fiber_remainder_remainder_continuous
   -- The evaluation of a continuous multilinear map on a continuously varying vector is continuous.
   exact hjet.eval hvec
 
-/-! ## Exterior triviality of the fiber remainder — localizing the recurrence to a compact set.
+/-! ## Exterior vanishing of the fiber remainder
 
-The fiber remainder `g u = (R (u, ζ u)).2` vanishes on a whole neighbourhood of any point whose
-graph point `(u, ζ u)` lies off `tsupport R`.  Since `pair u = (u, ζ u)` is continuous and
-`tsupport R` is closed, off-support points have an off-support neighbourhood, on which `R ∘ pair`
-— hence `g` — is identically `0`.  Every iterated derivative of `g` is therefore `0` there.
+The graph curve of a continuous graph pulls the complement of the closed set
+`tsupport d.R` back to an open set. On this set the fiber remainder vanishes
+locally, so each iterated derivative vanishes there as well. For a compactly
+supported graph and a compactly supported remainder, these vanishing properties
+localize the graph and fiber terms to the union of the graph support and the
+preimage of the remainder support under the graph curve. The graph curve has
+first coordinate `u`, so the latter preimage is closed and bounded.
+-/
 
-Combined with `hasDerivAt_iteratedDeriv_of_notMem_tsupport` (exterior triviality of
-`iteratedDeriv m ζ` itself), this confirms the entire Faà-di-Bruno atomic split degenerates off the
-compact support: the metric top-section recurrence carries analytic content only on the compact set
-`tsupport ζ ∪ (pair ⁻¹' tsupport R)`. -/
-
-/-- On a neighbourhood of any `u` whose graph point `(u, ζ u)` is off `tsupport R`, the fiber
-remainder `g` agrees with the zero function. -/
+/-- For a continuous graph, if `(u, ζ u)` lies outside `tsupport d.R`, the fiber
+remainder agrees with zero on a neighbourhood of `u`. -/
 theorem fiber_remainder_eventuallyEq_zero_of_pair_notMem_tsupport
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)
@@ -401,7 +360,8 @@ theorem fiber_remainder_eventuallyEq_zero_of_pair_notMem_tsupport
     image_eq_zero_of_notMem_tsupport (by simpa using hy)
   simp only [hRzero, Prod.snd_zero]
 
-/-- Off the graph-support, every iterated derivative of the fiber remainder vanishes. -/
+/-- For a continuous graph, if `(u, ζ u)` lies outside `tsupport d.R`, the
+iterated derivative of the fiber remainder at `u` vanishes at every natural order. -/
 theorem iteratedDeriv_fiber_remainder_eq_zero_of_pair_notMem_tsupport
     (d : MetricGraphTransformData X)
     (ζ : SmallLipschitzGraph X d.radius d.slope)

@@ -221,6 +221,14 @@ lemma omegaIntermediateLowerBoundRaw
     simpa only [hzero] using hmono'
   exact sub_nonneg.mp hgap
 
+/-- On the nonnegative half-line, `ω(t)` dominates the cubic polynomial `t²/2 - t³/3`. -/
+theorem selfConcordantOmega_quadratic_sub_cubic_le
+    (t : Set.Ioi (-1 : ℝ)) (ht : 0 ≤ (t : ℝ)) :
+    (t : ℝ) ^ 2 / 2 - (t : ℝ) ^ 3 / 3 ≤ ω t := by
+  refine le_trans ?_ (omegaIntermediateLowerBoundRaw ht)
+  apply (le_div_iff₀ (by positivity)).2
+  nlinarith [sq_nonneg ((t : ℝ) ^ 2)]
+
 /-- The scalar upper bound
 `t - log (1 + t) ≤ t ^ 2 / (2 + t)` on `[0, ∞)`. -/
 lemma selfConcordantOmega_upperBound_formula

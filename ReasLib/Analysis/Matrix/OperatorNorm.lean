@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -283,3 +284,104 @@ end Matrix
 /-- The induced `(a,b)`-norm of a real matrix bounds the `b`-norm of its image by the
 `a`-norm of the input vector, for exponents `a` and `b` at least one. -/
 alias norm_mulVec_le_opNorm_toLpLin_mul_norm := Matrix.norm_mulVec_le_opNorm_toLpLin_mul_norm
+
+namespace Matrix
+
+section L2Operator
+
+open scoped Matrix.Norms.L2Operator
+
+/-- The squared Euclidean norm of each column is bounded by the
+squared ambient Euclidean operator norm. -/
+theorem sum_sq_col_le_l2_opNorm_sq
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (K : Matrix ι κ ℝ) (i : κ) :
+    ∑ j : ι, (K j i) ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
+  let x : EuclideanSpace ℝ κ := WithLp.toLp 2 (Pi.single i (1 : ℝ))
+  have hxnorm : ‖x‖ = 1 := by
+    -- The basis vector `e_i` has Euclidean norm `1`.
+    simp [x]
+  have hbound :
+      ‖(EuclideanSpace.equiv ι ℝ).symm <| Matrix.mulVec K x‖ ≤ ‖K‖ := by
+    -- Applying the matrix to `e_i` turns the operator norm bound into a column bound.
+    simpa [hxnorm, x] using K.l2_opNorm_mulVec x
+  have hsquare :
+      ‖(EuclideanSpace.equiv ι ℝ).symm <| Matrix.mulVec K x‖ ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
+    -- Squaring both sides identifies the squared output norm with the column energy.
+    simpa [pow_two] using
+      (mul_le_mul hbound hbound (norm_nonneg _) (norm_nonneg _))
+  have hcolumn_norm :
+      ‖WithLp.toLp 2 (K.col i)‖ ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
+    simpa [x] using hsquare
+  -- `K.mulVec e_i` is exactly the `i`th column, whose Euclidean squared norm is the column energy.
+  calc
+    ∑ j : ι, (K j i) ^ (2 : ℕ) = ‖WithLp.toLp 2 (K.col i)‖ ^ (2 : ℕ) := by
+      symm
+      simpa using EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 (K.col i))
+    _ ≤ ‖K‖ ^ (2 : ℕ) := hcolumn_norm
+
+/-- For nonnegative weights summing to one, the weighted average of squared column norms
+is bounded by the squared Euclidean operator norm. -/
+theorem sum_weighted_sq_col_le_l2_opNorm_sq
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (p : κ → ℝ) (K : Matrix ι κ ℝ)
+    (hp_nonneg : ∀ i, 0 ≤ p i) (hp_sum : ∑ i : κ, p i = 1) :
+    ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
+  have hweighted_le :
+      ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ) ≤
+        ∑ i : κ, p i * (‖K‖ ^ (2 : ℕ)) := by
+    -- Apply the column estimate entrywise before taking the weighted sum.
+    refine Finset.sum_le_sum ?_
+    intro i hi
+    exact mul_le_mul_of_nonneg_left
+      (sum_sq_col_le_l2_opNorm_sq K i)
+      (hp_nonneg i)
+  calc
+    ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ)
+        ≤ ∑ i : κ, p i * (‖K‖ ^ (2 : ℕ)) := hweighted_le
+    _ = (∑ i : κ, p i) * (‖K‖ ^ (2 : ℕ)) := by
+      rw [Finset.sum_mul]
+    _ = ‖K‖ ^ (2 : ℕ) := by
+      rw [hp_sum, one_mul]
+
+/-- Every diagonal entry of a real matrix is bounded in absolute value
+by the ambient Euclidean operator norm. -/
+private theorem sq_diag_le_l2_opNorm_sq
+    {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ) (i : Fin n) :
+    |K i i| ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
+  -- The diagonal term is one summand in the squared norm of the `i`th column.
+  have hdiag_le_column :
+      (K i i) ^ (2 : ℕ) ≤ ∑ j : Fin n, (K j i) ^ (2 : ℕ) := by
+    simpa using
+      (Finset.single_le_sum
+        (fun j _ ↦ sq_nonneg (K j i))
+        (Finset.mem_univ i))
+  have habs_sq :
+      |K i i| ^ (2 : ℕ) = (K i i) ^ (2 : ℕ) := by
+    simp [pow_two]
+  -- The stronger column estimate closes the entrywise bound immediately.
+  calc
+    |K i i| ^ (2 : ℕ) = (K i i) ^ (2 : ℕ) := habs_sq
+    _ ≤ ∑ j : Fin n, (K j i) ^ (2 : ℕ) := hdiag_le_column
+    _ ≤ ‖K‖ ^ (2 : ℕ) := sum_sq_col_le_l2_opNorm_sq K i
+
+/-- Unitary conjugation preserves the ambient Euclidean operator
+norm. -/
+theorem l2_opNorm_star_mul_mul_unitary
+    {n : ℕ} [Nonempty (Fin n)]
+    (U : Matrix.unitaryGroup (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ) :
+    ‖star (U : Matrix (Fin n) (Fin n) ℝ) * A * (U : Matrix (Fin n) (Fin n) ℝ)‖ = ‖A‖ := by
+  calc
+    ‖star (U : Matrix (Fin n) (Fin n) ℝ) * A * (U : Matrix (Fin n) (Fin n) ℝ)‖
+        = ‖star (U : Matrix (Fin n) (Fin n) ℝ) * A‖ := by
+            simpa [Matrix.mul_assoc] using
+              (CStarRing.norm_mul_coe_unitary
+                (A := star (U : Matrix (Fin n) (Fin n) ℝ) * A) (U := U))
+    _ = ‖A‖ := by
+          simpa using
+            (CStarRing.norm_coe_unitary_mul
+              (U := star U) (A := A))
+
+end L2Operator
+
+end Matrix

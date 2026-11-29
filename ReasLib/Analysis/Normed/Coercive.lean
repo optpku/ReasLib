@@ -8,12 +8,19 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Convex.MinimizingSequence
 public import ReasLib.Analysis.Convex.ProperFunction
+
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -250,5 +257,216 @@ theorem coercive_of_supercoercive {f : H → EReal} (hf : Supercoercive f) :
     have hpos : (0 : EReal) < f x := by
       simpa using hpos'
     exact lt_trans (by exact_mod_cast not_le.mp hξ) hpos
+
+end ERealFunction
+
+namespace ERealFunction
+
+section Ray
+
+variable {H : Type u} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+/-- Along a positive ray, the norm ratio
+`‖x + α • y‖ / α` converges to `‖y‖`. -/
+private theorem ray_norm_div_tendsto_norm
+    (x y : H) :
+    Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ‖x + (α : ℝ) • y‖ / (α : ℝ))
+      Filter.atTop (nhds ‖y‖) := by
+  -- Rewrite the ratio as the norm of the perturbation `(α⁻¹ • x) + y`.
+  have hcoe :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ (α : ℝ)) Filter.atTop Filter.atTop := by
+    simpa [Filter.Tendsto] using (Filter.map_val_Ioi_atTop (0 : ℝ))
+  have hinv :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ((α : ℝ))⁻¹) Filter.atTop (nhds (0 : ℝ)) := by
+    simpa only [Function.comp_def] using (tendsto_inv_atTop_zero.comp hcoe)
+  have hxconst : Filter.Tendsto (fun _ : Set.Ioi (0 : ℝ) ↦ x) Filter.atTop (nhds x) :=
+    tendsto_const_nhds
+  have hyconst : Filter.Tendsto (fun _ : Set.Ioi (0 : ℝ) ↦ y) Filter.atTop (nhds y) :=
+    tendsto_const_nhds
+  have hsum :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ((α : ℝ)⁻¹) • x + y)
+        Filter.atTop (nhds (((0 : ℝ) • x) + y)) := by
+    -- The reciprocal scalar tends to `0`, so the perturbation collapses to `y`.
+    exact (hinv.smul hxconst).add hyconst
+  have hnorm :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ‖((α : ℝ)⁻¹) • x + y‖)
+        Filter.atTop (nhds ‖((0 : ℝ) • x) + y‖) :=
+    (continuous_norm.tendsto _).comp hsum
+  have hEq :
+      (fun α : Set.Ioi (0 : ℝ) ↦ ‖x + (α : ℝ) • y‖ / (α : ℝ)) =
+        fun α : Set.Ioi (0 : ℝ) ↦ ‖((α : ℝ)⁻¹) • x + y‖ := by
+    funext α
+    have hα : (0 : ℝ) < (α : ℝ) := α.2
+    have hαne : (α : ℝ) ≠ 0 := ne_of_gt hα
+    calc
+      ‖x + (α : ℝ) • y‖ / (α : ℝ)
+          = ‖(α : ℝ) • (((α : ℝ)⁻¹) • x + y)‖ / (α : ℝ) := by
+              congr 1
+              simpa [smul_add, smul_smul, hαne]
+      _ = (|(α : ℝ)| * ‖((α : ℝ)⁻¹) • x + y‖) / (α : ℝ) := by
+            rw [norm_smul, Real.norm_eq_abs]
+      _ = ‖((α : ℝ)⁻¹) • x + y‖ := by
+            simp [abs_of_pos hα, hαne]
+  rw [hEq]
+  simpa using hnorm
+
+/-- If `y ≠ 0`, then the norm of the ray `x + α • y` tends to `+∞`. -/
+private theorem ray_norm_tendsto_atTop_of_ne_zero
+    (x y : H) (hy : y ≠ 0) :
+    Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ‖x + (α : ℝ) • y‖)
+      Filter.atTop Filter.atTop := by
+  -- A positive lower bound for the norm ratio turns the linear growth of `α` into norm growth.
+  have hratio := ray_norm_div_tendsto_norm x y
+  have hy_norm_pos : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  let c : ℝ := ‖y‖ / 2
+  have hc_pos : 0 < c := by
+    dsimp [c]
+    positivity
+  have hratio_ge :
+      ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, c ≤ ‖x + (α : ℝ) • y‖ / (α : ℝ) := by
+    have hgt :
+        ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, c < ‖x + (α : ℝ) • y‖ / (α : ℝ) := by
+      -- The limit `‖y‖` is strictly above `‖y‖ / 2`.
+      apply hratio.eventually
+      apply Ioi_mem_nhds
+      dsimp [c]
+      nlinarith
+    filter_upwards [hgt] with α hα
+    exact le_of_lt hα
+  have hcoe :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ (α : ℝ)) Filter.atTop Filter.atTop := by
+    simpa [Filter.Tendsto] using (Filter.map_val_Ioi_atTop (0 : ℝ))
+  refine Filter.tendsto_atTop.mpr ?_
+  intro b
+  have hαlarge : ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, b / c ≤ (α : ℝ) :=
+    hcoe.eventually_ge_atTop (b / c)
+  filter_upwards [hαlarge, hratio_ge] with α hα hratioα
+  have hα_pos : 0 < (α : ℝ) := α.2
+  -- Compare `‖x + α • y‖` with the positive multiple `α * c`.
+  calc
+    b = (b / c) * c := by field_simp [hc_pos.ne']
+    _ ≤ (α : ℝ) * c := by gcongr
+    _ ≤ (α : ℝ) * (‖x + (α : ℝ) • y‖ / (α : ℝ)) := by gcongr
+    _ = ‖x + (α : ℝ) • y‖ := by field_simp [ne_of_gt hα_pos]
+
+/-- Once the ray norm is nonzero, the scaled ray value factors into the
+supercoercive quotient times the norm ratio. -/
+private theorem scaled_ray_value_eq_supercoercive_factor_of_norm_ne_zero
+    {f : H → EReal} (x y : H) (α : Set.Ioi (0 : ℝ))
+    (hnorm : ‖x + (α : ℝ) • y‖ ≠ 0) :
+    f (x + (α : ℝ) • y) / (α : ℝ) =
+      (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖) *
+        (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)) := by
+  -- Factor the reciprocal of the ray parameter through the nonzero ray norm.
+  calc
+    f (x + (α : ℝ) • y) / (α : ℝ)
+        = f (x + (α : ℝ) • y) * (((1 / (α : ℝ) : ℝ)) : EReal) := by
+            rw [div_eq_mul_inv, one_div, EReal.coe_inv]
+    _ = f (x + (α : ℝ) • y) *
+          ((((‖x + (α : ℝ) • y‖)⁻¹) *
+            (‖x + (α : ℝ) • y‖ / (α : ℝ)) : ℝ) : EReal) := by
+          congr 1
+          field_simp [hnorm]
+    _ = f (x + (α : ℝ) • y) *
+          ((((‖x + (α : ℝ) • y‖)⁻¹ : ℝ) : EReal) *
+            (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal))) := by
+          rw [EReal.coe_mul]
+    _ = (f (x + (α : ℝ) • y) *
+          (((‖x + (α : ℝ) • y‖)⁻¹ : ℝ) : EReal)) *
+            (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)) := by
+          rw [mul_assoc]
+    _ = (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖) *
+          (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)) := by
+          rfl
+
+/-- For a supercoercive extended-real-valued function, the scaled ray values
+`f (x + α • y) / α` tend to `+∞` as `α → +∞` in every nonzero direction `y`. -/
+theorem Supercoercive.tendsto_scaled_ray
+    {f : H → EReal}
+    (hsuper : Supercoercive f)
+    (x : H) {y : H} (hy : y ≠ 0) :
+    Filter.Tendsto
+      (fun α : Set.Ioi (0 : ℝ) ↦ f (x + (α : ℝ) • y) / (α : ℝ))
+      Filter.atTop (nhds (⊤ : EReal)) := by
+  have hy_norm_pos : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  have hratio :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ‖x + (α : ℝ) • y‖ / (α : ℝ))
+        Filter.atTop (nhds ‖y‖) :=
+    ray_norm_div_tendsto_norm x y
+  have hray_norm :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ‖x + (α : ℝ) • y‖)
+        Filter.atTop Filter.atTop :=
+    ray_norm_tendsto_atTop_of_ne_zero x y hy
+  have hray_cobounded :
+      Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ x + (α : ℝ) • y)
+        Filter.atTop (Bornology.cobounded H) :=
+    (tendsto_norm_atTop_iff_cobounded).1 hray_norm
+  have hquot :
+      Filter.Tendsto
+        (fun α : Set.Ioi (0 : ℝ) ↦ f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖)
+        Filter.atTop (nhds (⊤ : EReal)) := by
+    -- Compose the supercoercive hypothesis with the ray once the ray norm itself goes to `+∞`.
+    exact hsuper.comp hray_cobounded
+  have hratio_ereal :
+      Filter.Tendsto
+        (fun α : Set.Ioi (0 : ℝ) ↦ (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)))
+        Filter.atTop (nhds ((‖y‖ : ℝ) : EReal)) :=
+    EReal.tendsto_coe.2 hratio
+  have hmul_cont :
+      ContinuousAt (fun p : EReal × EReal ↦ p.1 * p.2)
+        ((⊤ : EReal), ((‖y‖ : ℝ) : EReal)) := by
+    -- Multiplication is continuous at `(⊤, ‖y‖)` because the second factor is a positive finite
+    -- real cast.
+    refine EReal.continuousAt_mul ?_ ?_ ?_ ?_
+    · exact Or.inl (by simp)
+    · exact Or.inl (by simp)
+    · exact Or.inl (by simp)
+    · refine Or.inr ?_
+      exact EReal.coe_ne_zero.2 (ne_of_gt hy_norm_pos)
+  have hfactor :
+      Filter.Tendsto
+        (fun α : Set.Ioi (0 : ℝ) ↦
+          (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖) *
+            (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)))
+        Filter.atTop (nhds (⊤ : EReal)) := by
+    have hprod :
+        Filter.Tendsto
+          (fun α : Set.Ioi (0 : ℝ) ↦
+            (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖,
+              (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal))))
+          Filter.atTop (nhds ((⊤ : EReal), ((‖y‖ : ℝ) : EReal))) :=
+      hquot.prodMk_nhds hratio_ereal
+    have htop : (⊤ : EReal) * ((‖y‖ : ℝ) : EReal) = ⊤ := by
+      exact EReal.top_mul_of_pos (by exact_mod_cast hy_norm_pos)
+    have hmul :
+        Filter.Tendsto
+          (fun α : Set.Ioi (0 : ℝ) ↦
+            (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖) *
+              (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal)))
+          Filter.atTop (nhds ((⊤ : EReal) * ((‖y‖ : ℝ) : EReal))) :=
+      hmul_cont.tendsto.comp hprod
+    simpa [htop] using hmul
+  have hnorm_nonzero :
+      ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, ‖x + (α : ℝ) • y‖ ≠ 0 := by
+    have hratio_pos :
+        ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, 0 < ‖x + (α : ℝ) • y‖ / (α : ℝ) := by
+      -- A positive limit implies the norm ratio is eventually strictly positive.
+      apply hratio.eventually
+      apply Ioi_mem_nhds
+      simpa using hy_norm_pos
+    filter_upwards [hratio_pos] with α hα hzero
+    simp [hzero] at hα
+  have heq :
+      (fun α : Set.Ioi (0 : ℝ) ↦
+        (f (x + (α : ℝ) • y) / ‖x + (α : ℝ) • y‖) *
+          (((‖x + (α : ℝ) • y‖ / (α : ℝ) : ℝ) : EReal))) =ᶠ[Filter.atTop]
+      (fun α : Set.Ioi (0 : ℝ) ↦ f (x + (α : ℝ) • y) / (α : ℝ)) := by
+    filter_upwards [hnorm_nonzero] with α hα
+    -- The factorization holds on the tail where the ray norm is nonzero.
+    symm
+    exact scaled_ray_value_eq_supercoercive_factor_of_norm_ne_zero x y α hα
+  exact hfactor.congr' heq
+
+end Ray
 
 end ERealFunction

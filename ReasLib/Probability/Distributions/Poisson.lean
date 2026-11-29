@@ -10,6 +10,7 @@ import Mathlib.Tactic.Ring
 public section
 
 open Filter MeasureTheory
+open MeasureTheory.Measure
 open scoped BigOperators
 
 namespace ProbabilityTheory
@@ -330,5 +331,54 @@ theorem iIndepFun.hasLaw_sum_range_poissonMeasure
       -- Rewrite the successor-range sum on both the random-variable side and the
       -- rate side.
       simpa [Finset.sum_range_succ] using hstep
+
+/-- A positive-rate Poisson law has no nonempty null sets. -/
+private lemma poissonMeasure_nullSet_eq_empty_of_pos (β : NNReal) (hβ : 0 < β) {s : Set ℕ}
+    (hs : poissonMeasure β s = 0) :
+    s = ∅ := by
+  refine Set.eq_empty_iff_forall_notMem.2 fun n hn ↦ ?_
+  -- Every singleton has strictly positive mass when the Poisson rate is positive.
+  have hsingle_zero : poissonMeasure β ({n} : Set ℕ) = 0 := by
+    exact measure_mono_null (Set.singleton_subset_iff.mpr hn) hs
+  have hsingle_pos : 0 < poissonMeasure β ({n} : Set ℕ) := by
+    exact (ENNReal.toReal_pos_iff.mp (ProbabilityTheory.poissonMeasure_real_singleton_pos n hβ)).1
+  exact (ne_of_gt hsingle_pos hsingle_zero).elim
+
+/-- `Poi_α` is absolutely continuous with respect to `Poi_β` exactly when the reference rate
+`β` is positive or the source rate `α` is zero. -/
+theorem poissonMeasure_absolutelyContinuous_iff (α β : NNReal) :
+    poissonMeasure α ≪ poissonMeasure β ↔ 0 < β ∨ α = 0 := by
+  constructor
+  · intro h
+    by_cases hβ : 0 < β
+    · exact Or.inl hβ
+    · have hβ_zero : β = 0 := le_antisymm (le_of_not_gt hβ) bot_le
+      right
+      by_contra hα_zero
+      have hα_pos : 0 < α := pos_iff_ne_zero.mpr hα_zero
+      -- When `β = 0`, the singleton `{1}` is `Poi_β`-null but not `Poi_α`-null unless `α = 0`.
+      have hβ_singleton_zero : poissonMeasure β ({1} : Set ℕ) = 0 := by
+        rw [hβ_zero, poissonMeasure_singleton]
+        simp
+      have hα_singleton_zero : poissonMeasure α ({1} : Set ℕ) = 0 := h hβ_singleton_zero
+      have hα_singleton_pos : 0 < poissonMeasure α ({1} : Set ℕ) := by
+        exact (ENNReal.toReal_pos_iff.mp
+          (ProbabilityTheory.poissonMeasure_real_singleton_pos 1 hα_pos)).1
+      exact (ne_of_gt hα_singleton_pos hα_singleton_zero).elim
+  · rintro (hβ | hα_zero)
+    · refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
+      -- Positive-rate Poisson laws have only the empty set as a null set.
+      have hs_empty := poissonMeasure_nullSet_eq_empty_of_pos β hβ hs
+      simpa [hs_empty]
+    · subst hα_zero
+      by_cases hβ : 0 < β
+      · refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
+        -- Positive-rate Poisson laws have only the empty set as a null set.
+        have hs_empty := poissonMeasure_nullSet_eq_empty_of_pos β hβ hs
+        simpa [hs_empty]
+      · have hβ_zero : β = 0 := le_antisymm (le_of_not_gt hβ) bot_le
+        subst hβ_zero
+        -- Equal measures are absolutely continuous.
+        exact AbsolutelyContinuous.rfl
 
 end ProbabilityTheory

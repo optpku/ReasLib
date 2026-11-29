@@ -4,6 +4,8 @@ public import ReasLib.MeasureTheory.VectorMeasure.TotalVariation
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub
+import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -326,6 +328,148 @@ public theorem totalVariationDistance_eq_sSup_bounded_measurable
     linarith
   exact le_antisymm hlower hupper'
 
+/-- For a measurable event, the mass under `Q` minus the mass under `P` is bounded above
+by the total variation distance between the two probability measures. -/
+public theorem measureReal_sub_le_totalVariationDistance
+    (P Q : ProbabilityMeasure E) {A : Set E} (hA : MeasurableSet A) :
+    (Q : Measure E).real A - (P : Measure E).real A ≤ totalVariationDistance P Q := by
+  obtain ⟨B, hB⟩ := exists_isHahnDecomposition (Q : Measure E) (P : Measure E)
+  have htv := totalVariationDistance_eq_hahnExcess P Q hB.measurableSet hB.le_on hB.ge_on_compl
+  let f : E → ℝ := fun x ↦
+    Aᶜ.indicator (fun _ ↦ (1 : ℝ)) x - (Aᶜ)ᶜ.indicator (fun _ ↦ (1 : ℝ)) x
+  have hf : Measurable f :=
+    (measurable_const.indicator hA.compl).sub (measurable_const.indicator hA.compl.compl)
+  have hf_bound (x : E) : ‖f x‖ ≤ 1 := by
+    by_cases hx : x ∈ A <;> simp [f, hx]
+  have htest :
+      2 * ((Q : Measure E).real A - (P : Measure E).real A) =
+        (∫ x, f x ∂(P : Measure E)) - ∫ x, f x ∂(Q : Measure E) := by
+    rw [show _ = 2 * ((P : Measure E).real Aᶜ - (Q : Measure E).real Aᶜ) from
+      hahnSignIntegral_eq_doubleExcess P Q hA.compl]
+    rw [measureReal_compl (μ := (P : Measure E)) hA, measureReal_compl (μ := (Q : Measure E)) hA]
+    simp only [probReal_univ]
+    ring
+  rw [totalVariationDistance_eq_sSup_bounded_measurable]
+  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+  rw [mul_comm, htest]
+  refine le_csSup ⟨2 * totalVariationDistance P Q, ?_⟩ ⟨f, hf, hf_bound, rfl⟩
+  rintro _ ⟨g, hg, hg_bound, rfl⟩
+  rw [htv]
+  exact integral_sub_le_doubleHahnExcess P Q hB.measurableSet hB.le_on hB.ge_on_compl hg hg_bound
+
+/-- The signed-measure total variation norm of the difference of two probability measures equals
+twice their total variation distance. -/
+public theorem totalVariationNorm_eq_two_mul_totalVariationDistance
+    (P Q : ProbabilityMeasure E) :
+    SignedMeasure.totalVariationNorm E
+        ((P : Measure E).toSignedMeasure - (Q : Measure E).toSignedMeasure) =
+      2 * totalVariationDistance P Q := by
+  rw [totalVariationDistance_eq_half_totalVariationNorm]
+  ring
+
+/-- For probability measures on a Polish space with its Borel measurable structure, the total
+variation norm of their signed difference equals the supremum of the signed integral difference
+over measurable real tests bounded in absolute value by one. -/
+public theorem totalVariationNorm_eq_sSup_bounded_measurable
+    [TopologicalSpace E] [BorelSpace E] [PolishSpace E]
+    (P Q : ProbabilityMeasure E) :
+    SignedMeasure.totalVariationNorm E
+        ((P : Measure E).toSignedMeasure - (Q : Measure E).toSignedMeasure) =
+      sSup {r : ℝ | ∃ f : E → ℝ,
+        Measurable f ∧
+          (∀ x, ‖f x‖ ≤ 1) ∧
+          r = ∫ x, f x ∂(P : Measure E) - ∫ x, f x ∂(Q : Measure E)} := by
+  rw [totalVariationNorm_eq_two_mul_totalVariationDistance,
+    ProbabilityTheory.totalVariationDistance_eq_sSup_bounded_measurable]
+  ring
+
 end TotalVariation
+
+/-- On a finite discrete state space, the difference of two bounded
+expectations is the singleton-wise weighted sum of the measure gaps. -/
+private theorem integralDiff_eq_singletonSum
+    {E : Type*} [Fintype E] [MeasurableSpace E] [DiscreteMeasurableSpace E]
+    (ρ π : ProbabilityMeasure E) {f : E → ℝ}
+    (hρ_int : Integrable f (ρ : Measure E)) (hπ_int : Integrable f (π : Measure E)) :
+    (∫ x, f x ∂(ρ : Measure E)) - ∫ x, f x ∂(π : Measure E) =
+      ∑ y : E, (((ρ : Measure E).real {y} - (π : Measure E).real {y}) * f y) := by
+  -- Proof comment: on a finite discrete space, both expectations are finite singleton sums, so
+  -- their difference is the termwise difference of those sums.
+  rw [MeasureTheory.integral_fintype (μ := (ρ : Measure E)) (f := f) hρ_int,
+    MeasureTheory.integral_fintype (μ := (π : Measure E)) (f := f) hπ_int]
+  simp_rw [smul_eq_mul]
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl ?_
+  intro y hy
+  ring
+
+/-- Every bounded measurable test function is controlled by a uniform
+singleton-gap estimate on a finite discrete state space. -/
+private theorem boundedTestFunction_gap_le
+    {E : Type*} [Fintype E] [MeasurableSpace E] [DiscreteMeasurableSpace E]
+    (ρ π : ProbabilityMeasure E) (A : ℝ)
+    (hsingleton :
+      ∀ y : E, |((ρ : Measure E).real {y} - (π : Measure E).real {y})| ≤ A)
+    {f : E → ℝ} (hf_meas : Measurable f) (hf_bound : ∀ x, ‖f x‖ ≤ 1) :
+    (∫ x, f x ∂(ρ : Measure E)) - ∫ x, f x ∂(π : Measure E) ≤ (Fintype.card E : ℝ) * A := by
+  have hρ_int : Integrable f (ρ : Measure E) :=
+    integrable_of_bound_one hf_meas hf_bound
+  have hπ_int : Integrable f (π : Measure E) :=
+    integrable_of_bound_one hf_meas hf_bound
+  -- Proof comment: expand the integral difference into a singleton sum, then use `‖f‖ ≤ 1` and
+  -- the uniform singleton-gap bound on each summand.
+  calc
+    (∫ x, f x ∂(ρ : Measure E)) - ∫ x, f x ∂(π : Measure E)
+      = ∑ y : E, (((ρ : Measure E).real {y} - (π : Measure E).real {y}) * f y) := by
+          rw [integralDiff_eq_singletonSum (ρ := ρ) (π := π) hρ_int hπ_int]
+    _ ≤ ∑ y : E, |(((ρ : Measure E).real {y} - (π : Measure E).real {y}) * f y)| := by
+          refine le_trans (le_abs_self _) ?_
+          simpa using
+            (Finset.abs_sum_le_sum_abs
+              (s := (Finset.univ : Finset E))
+              (f := fun y : E ↦ ((ρ : Measure E).real {y} - (π : Measure E).real {y}) * f y))
+    _ = ∑ y : E, |((ρ : Measure E).real {y} - (π : Measure E).real {y})| * ‖f y‖ := by
+          refine Finset.sum_congr rfl ?_
+          intro y hy
+          rw [abs_mul, Real.norm_eq_abs]
+    _ ≤ ∑ y : E, |((ρ : Measure E).real {y} - (π : Measure E).real {y})| * 1 := by
+          refine Finset.sum_le_sum ?_
+          intro y hy
+          gcongr
+          exact hf_bound y
+    _ ≤ ∑ y : E, A * 1 := by
+          refine Finset.sum_le_sum ?_
+          intro y hy
+          gcongr
+          exact hsingleton y
+    _ = (Fintype.card E : ℝ) * A := by
+          simp [mul_comm]
+
+/-- On a finite discrete state space, a uniform singleton-gap
+estimate yields a total-variation estimate through the bounded-test dual formula. -/
+public theorem totalVariationDistance_le_of_singletonGap
+    {E : Type*} [Fintype E] [MeasurableSpace E] [DiscreteMeasurableSpace E]
+    (ρ π : ProbabilityMeasure E) (A : ℝ)
+    (hsingleton :
+      ∀ y : E, |((ρ : Measure E).real {y} - (π : Measure E).real {y})| ≤ A) :
+    totalVariationDistance ρ π ≤ (Fintype.card E : ℝ) * A / 2 := by
+  let S : Set ℝ := {r : ℝ | ∃ f : E → ℝ,
+    Measurable f ∧ (∀ x, ‖f x‖ ≤ 1) ∧
+      r = (∫ x, f x ∂(ρ : Measure E)) - ∫ x, f x ∂(π : Measure E)}
+  have hzero_mem : 0 ∈ S := by
+    -- Proof comment: the zero test function is always admissible in the dual description.
+    exact ⟨fun _ : E ↦ 0, measurable_const, by intro x; simp, by simp⟩
+  have hupper : ∀ r ∈ S, r ≤ (Fintype.card E : ℝ) * A := by
+    intro r hr
+    rcases hr with ⟨f, hf_meas, hf_bound, rfl⟩
+    exact boundedTestFunction_gap_le
+      (ρ := ρ) (π := π) (A := A) hsingleton hf_meas hf_bound
+  have hS_nonempty : S.Nonempty := ⟨0, hzero_mem⟩
+  have hsSup_le : sSup S ≤ (Fintype.card E : ℝ) * A := by
+    exact csSup_le hS_nonempty fun r hr ↦ hupper r hr
+  -- Proof comment: the bounded-test dual formula divides the admissible supremum by `2`.
+  rw [totalVariationDistance_eq_sSup_bounded_measurable]
+  change sSup S / 2 ≤ (Fintype.card E : ℝ) * A / 2
+  nlinarith
 
 end ProbabilityTheory

@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.CrossPolytope
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import ReasLib.Analysis.Convex.StdSimplexFaces
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.LinearAlgebra.Pi
@@ -1376,3 +1378,156 @@ theorem ncard_facets
       exact hnot_mem hmem_self
 
 end CrossPolytope.Lift
+
+namespace CrossPolytope
+
+/-- For a nonempty finite coordinate set, the supremum of the absolute scores equals
+the supremum of their dot product with coefficients in the `ℓ¹` unit ball. -/
+theorem sSup_abs_eq_sSup_dotProduct {m : ℕ} (t : Fin (Nat.succ m) → ℝ) :
+    sSup (Set.range (fun j => |t j|)) =
+      sSup {r : ℝ | ∃ u : Fin (Nat.succ m) → ℝ,
+        u ∈ octahedron (Nat.succ m) ∧
+        r = Finset.univ.sum (fun j => u j * t j)} := by
+  classical
+  set S : Set ℝ := Set.range (fun j : Fin (Nat.succ m) => |t j|)
+  set T : Set ℝ := {r : ℝ | ∃ u : Fin (Nat.succ m) → ℝ,
+    u ∈ octahedron (Nat.succ m) ∧
+    r = Finset.univ.sum (fun j => u j * t j)}
+  have hS_finite : S.Finite := by
+    simpa [S] using (Set.finite_range (fun j : Fin (Nat.succ m) => |t j|))
+  have hS_nonempty : S.Nonempty := by
+    simpa [S] using (Set.range_nonempty (fun j : Fin (Nat.succ m) => |t j|))
+  have hS_bdd : BddAbove S := hS_finite.bddAbove
+  have hT_upper : ∀ r ∈ T, r ≤ sSup S := by
+    intro r hr
+    rcases hr with ⟨u, hu, rfl⟩
+    have huSum := mem_octahedron_iff.mp hu
+    have hsup_nonneg : 0 ≤ sSup S := by
+      have h0 : |t (0 : Fin (Nat.succ m))| ≤ sSup S :=
+        le_csSup hS_bdd ⟨0, rfl⟩
+      exact (abs_nonneg _).trans h0
+    calc
+      Finset.univ.sum (fun j => u j * t j)
+          ≤ Finset.univ.sum (fun j => |u j * t j|) := by
+            refine Finset.sum_le_sum ?_
+            intro j hj
+            exact le_abs_self _
+      _ = Finset.univ.sum (fun j => |u j| * |t j|) := by
+            simp [abs_mul]
+      _ ≤ Finset.univ.sum (fun j => |u j| * sSup S) := by
+            refine Finset.sum_le_sum ?_
+            intro j hj
+            have htj : |t j| ≤ sSup S := le_csSup hS_bdd ⟨j, rfl⟩
+            exact mul_le_mul_of_nonneg_left htj (abs_nonneg _)
+      _ = (Finset.univ.sum (fun j => |u j|)) * sSup S := by
+            simpa using
+              (Finset.sum_mul (s := Finset.univ) (f := fun j => |u j|) (a := sSup S)).symm
+      _ ≤ 1 * sSup S := by
+            exact mul_le_mul_of_nonneg_right huSum hsup_nonneg
+      _ = sSup S := by simp
+  have hT_bdd : BddAbove T := ⟨sSup S, hT_upper⟩
+  have hT_nonempty : T.Nonempty := by
+    refine ⟨0, ?_⟩
+    refine ⟨0, ?_, ?_⟩ <;> simp [mem_octahedron_iff]
+  have h_le : sSup T ≤ sSup S :=
+    (csSup_le_iff hT_bdd hT_nonempty).2 hT_upper
+  have hSsup_mem : sSup S ∈ S := Set.Nonempty.csSup_mem hS_nonempty hS_finite
+  have h_mem_T : sSup S ∈ T := by
+    change sSup S ∈ Set.range (fun j : Fin (Nat.succ m) => |t j|) at hSsup_mem
+    obtain ⟨j, hj⟩ := hSsup_mem
+    change |t j| = sSup S at hj
+    by_cases hneg : t j < 0
+    · refine ⟨-Pi.single j 1, neg_single_mem j, ?_⟩
+      rw [← hj, abs_of_neg hneg]
+      have hfun : (fun i => (-(Pi.single j 1 : Fin (Nat.succ m) → ℝ)) i * t i) =
+          Pi.single j (-t j) := by
+        funext i
+        by_cases hi : i = j
+        · subst i
+          simp
+        · simp [Pi.single_eq_of_ne hi]
+      rw [hfun]
+      simp
+    · refine ⟨Pi.single j 1, single_mem j, ?_⟩
+      rw [← hj, abs_of_nonneg (le_of_not_gt hneg)]
+      have hfun : (fun i => (Pi.single j 1 : Fin (Nat.succ m) → ℝ) i * t i) =
+          Pi.single j (t j) := by
+        funext i
+        by_cases hi : i = j
+        · subst i
+          simp
+        · simp [Pi.single_eq_of_ne hi]
+      rw [hfun]
+      simp
+  have h_ge : sSup S ≤ sSup T := le_csSup hT_bdd h_mem_T
+  exact le_antisymm h_ge h_le
+
+/-- The `ℓ¹` unit ball in `Fin n → ℝ` is closed, convex, and bounded in the usual Pi norm. -/
+theorem closed_convex_bounded (n : ℕ) :
+    IsClosed (octahedron n) ∧ Convex ℝ (octahedron n) ∧
+      Bornology.IsBounded (octahedron n) := by
+  have hcont : Continuous (fun u : Fin n → ℝ => ∑ j, |u j|) :=
+    continuous_finsetSum _ (fun j _ => continuous_abs.comp (continuous_apply j))
+  have hclosed : IsClosed (octahedron n) := isClosed_Iic.preimage hcont
+  refine ⟨hclosed, CrossPolytope.convex n,
+    (Metric.isBounded_closedBall (x := (0 : Fin n → ℝ)) (r := 1)).subset ?_⟩
+  intro u hu
+  rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
+  intro j
+  rw [Real.norm_eq_abs]
+  exact (Finset.single_le_sum (fun i _ => abs_nonneg (u i)) (Finset.mem_univ j)).trans
+    (mem_octahedron_iff.mp hu)
+
+/-- A vector in a positive-dimensional `ℓ¹` unit ball is the difference of two
+nonnegative blocks of combined mass one. -/
+private theorem exists_signed_simplex_split {m : ℕ} {u : Fin (Nat.succ m) → ℝ}
+    (hu : u ∈ octahedron (Nat.succ m)) :
+    ∃ u1 u2 : Fin (Nat.succ m) → ℝ,
+      (∀ j, 0 ≤ u1 j) ∧ (∀ j, 0 ≤ u2 j) ∧
+      (∑ j, (u1 j + u2 j)) = 1 ∧ ∀ j, u j = u1 j - u2 j := by
+  obtain ⟨z, hz⟩ := exists_mem_octahedron_extension_of_sum_abs_le_one
+    (Nat.succ_pos m) (mem_octahedron_iff.mp hu)
+  obtain ⟨hdiff, hsum, hpos, hneg⟩ := mem_octahedron_extension_iff.mp hz
+  exact ⟨octahedron_extension_pos z, octahedron_extension_neg z, hpos, hneg, hsum,
+    congrFun hdiff⟩
+
+/-- The difference of two nonnegative blocks of combined mass one lies in the
+`ℓ¹` unit ball. -/
+private theorem sum_abs_sub_le_one_of_simplex_split {m : ℕ}
+    {u1 u2 : Fin (Nat.succ m) → ℝ}
+    (hu1 : ∀ j, 0 ≤ u1 j) (hu2 : ∀ j, 0 ≤ u2 j)
+    (hsum : (∑ j, (u1 j + u2 j)) = 1) :
+    (fun j => u1 j - u2 j) ∈ octahedron (Nat.succ m) := by
+  apply mem_octahedron_of_extension (z := Fin.addCases u1 u2)
+  · simp only [octahedron_extension_pos_addCases, octahedron_extension_neg_addCases]
+    rfl
+  · simpa using hsum
+  · simpa using hu1
+  · simpa using hu2
+
+/-- In positive dimension, dot products with coefficients in the `ℓ¹` unit ball give
+the same values as dot products with the differences of two nonnegative simplex blocks. -/
+theorem dotProduct_valueSet_eq_signedSimplex {m : ℕ} (t : Fin (Nat.succ m) → ℝ) :
+    {r : ℝ | ∃ u : Fin (Nat.succ m) → ℝ,
+        u ∈ octahedron (Nat.succ m) ∧
+        r = Finset.univ.sum (fun j => u j * t j)} =
+      {r : ℝ | ∃ u1 u2 : Fin (Nat.succ m) → ℝ,
+        (∀ j, 0 ≤ u1 j) ∧
+        (∀ j, 0 ≤ u2 j) ∧
+        (Finset.univ.sum (fun j => (u1 j + u2 j)) = 1) ∧
+        r = Finset.univ.sum (fun j => (u1 j - u2 j) * t j)} := by
+  ext r
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    rcases exists_signed_simplex_split (u := u) hu with
+      ⟨u1, u2, hu1, hu2, hsum, hdiff⟩
+    refine ⟨u1, u2, hu1, hu2, hsum, ?_⟩
+    have hfun : (fun j => u j * t j) = fun j => (u1 j - u2 j) * t j := by
+      funext j
+      simp [hdiff j]
+    simp [hfun]
+  · rintro ⟨u1, u2, hu1, hu2, hsum, rfl⟩
+    refine ⟨fun j => u1 j - u2 j, ?_, rfl⟩
+    exact sum_abs_sub_le_one_of_simplex_split hu1 hu2 hsum
+
+end CrossPolytope

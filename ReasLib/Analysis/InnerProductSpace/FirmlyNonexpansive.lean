@@ -72,6 +72,64 @@ theorem firmlyNonexpansive_iff_norm_sq_le_inner {T : H → H} :
       ∀ x y : H, ‖T x - T y‖ ^ (2 : ℕ) ≤ inner ℝ (T x - T y) (x - y) := by
   exact firmlyNonexpansiveOn_univ_iff_norm_sq_le_inner
 
+/-- Firmly nonexpansive self-maps of a real inner product space are `1`-Lipschitz. -/
+theorem _root_.lipschitzWith_one_of_firmlyNonexpansive {T : H → H} (hT : FirmlyNonexpansive T) :
+    LipschitzWith 1 T := by
+  -- Use the firm inequality and Cauchy--Schwarz, then cancel the common norm factor.
+  refine LipschitzWith.of_dist_le_mul ?_
+  intro x y
+  simp only [dist_eq_norm, NNReal.coe_one, one_mul]
+  by_cases hxy : T x = T y
+  · simp [hxy]
+  · have hfirm :
+        ‖T x - T y‖ ^ 2 ≤ inner ℝ (T x - T y) (x - y) :=
+      (firmlyNonexpansive_iff_norm_sq_le_inner.mp hT) x y
+    have hmul :
+        ‖T x - T y‖ * ‖T x - T y‖ ≤ ‖T x - T y‖ * ‖x - y‖ := by
+      simpa [pow_two] using le_trans hfirm (real_inner_le_norm (T x - T y) (x - y))
+    have hnorm_pos : 0 < ‖T x - T y‖ := by
+      refine norm_pos_iff.mpr ?_
+      exact sub_ne_zero.mpr hxy
+    exact le_of_mul_le_mul_left hmul hnorm_pos
+
+/-- For a firmly nonexpansive map, the squared distance to a fixed point decreases by at least
+the squared norm of the residual in one step. -/
+theorem FirmlyNonexpansive.norm_sq_add_residual_le
+    {T : H → H} (hT : FirmlyNonexpansive T) {x z : H} (hz : T z = z) :
+    ‖T x - z‖ ^ 2 + ‖T x - x‖ ^ 2 ≤ ‖x - z‖ ^ 2 := by
+  -- Rewrite the firm inequality against the fixed point `z` into a nonnegative cross term.
+  have hfirm : ‖T x - z‖ ^ 2 ≤ inner ℝ (T x - z) (x - z) := by
+    simpa [hz] using (firmlyNonexpansive_iff_norm_sq_le_inner.mp hT) x z
+  have hcross_nonneg : 0 ≤ inner ℝ (T x - z) (x - T x) := by
+    have hsplit :
+        inner ℝ (T x - z) (x - z) =
+          ‖T x - z‖ ^ 2 + inner ℝ (T x - z) (x - T x) := by
+      calc
+        inner ℝ (T x - z) (x - z) =
+            inner ℝ (T x - z) ((T x - z) + (x - T x)) := by
+              congr 2
+              abel_nf
+        _ = inner ℝ (T x - z) (T x - z) + inner ℝ (T x - z) (x - T x) := by
+              rw [inner_add_right]
+        _ = ‖T x - z‖ ^ 2 + inner ℝ (T x - z) (x - T x) := by
+              rw [real_inner_self_eq_norm_sq]
+    nlinarith [hfirm, hsplit]
+  -- Expanding `x - z = (x - T x) + (T x - z)` turns the cross-term sign into the distance drop.
+  have hexpand :
+      ‖x - z‖ ^ 2 =
+        ‖x - T x‖ ^ 2 + 2 * inner ℝ (x - T x) (T x - z) + ‖T x - z‖ ^ 2 := by
+    calc
+      ‖x - z‖ ^ 2 = ‖(x - T x) + (T x - z)‖ ^ 2 := by
+        congr 1
+        abel_nf
+      _ = ‖x - T x‖ ^ 2 + 2 * inner ℝ (x - T x) (T x - z) + ‖T x - z‖ ^ 2 := by
+        exact norm_add_sq_real (x - T x) (T x - z)
+  have hres : ‖x - T x‖ ^ 2 = ‖T x - x‖ ^ 2 := by
+    rw [norm_sub_rev]
+  have hcross_nonneg' : 0 ≤ inner ℝ (x - T x) (T x - z) := by
+    simpa [real_inner_comm] using hcross_nonneg
+  nlinarith [hcross_nonneg', hexpand, hres]
+
 /-- The orthogonal projector onto a submodule admitting orthogonal projection in a real
 inner product space is firmly nonexpansive. -/
 theorem firmlyNonexpansive_starProjection (K : Submodule ℝ H) [K.HasOrthogonalProjection] :

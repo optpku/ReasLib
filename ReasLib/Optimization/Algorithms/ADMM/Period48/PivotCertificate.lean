@@ -2,6 +2,8 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.FractionFree
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.PivotData
+public import ReasLib.Optimization.Algorithms.ADMM.Period48.TrailingMidpointCertificate
+public import ReasLib.Optimization.Algorithms.ADMM.Period48.MidpointElimination
 
 @[expose] public section
 
@@ -19,5 +21,42 @@ lemma pivotsFirstHalf_eq : (runFromAt 0 j0 48).2 = (List.ofFn pivotTable).take 4
   -- call-by-value evaluation shares repeated entries of the elimination.
   rw [← keyedPivots_eq_runFromAt]
   decide_cbv
+
+/-- The diagonal pivots of the elimination are the recorded ones. -/
+lemma pivotsComputed_eq : pivotsComputed = List.ofFn pivotTable := by
+  -- The run of ninety-six steps splits after forty-eight steps, and each half is identified
+  -- with the corresponding half of the recorded pivots by the kernel checks above.
+  have hsplit : (runFromAt 0 j0 96).2 =
+      (runFromAt 0 j0 48).2 ++ (runFromAt 48 (runFromAt 0 j0 48).1 48).2 :=
+    runFromAt_snd_add 0 48 48 j0
+  rw [pivotsComputed, pivotsRun, hsplit, pivotsFirstHalf_eq, stageMid_eq,
+    pivotsSecondHalf_eq, List.take_append_drop]
+
+/-- The `k`-th pivot of the fraction-free elimination is the `k`-th recorded pivot. -/
+lemma pivot_eq_table (k : Fin 96) : pivot k = pivotTable k := by
+  -- Compare the recorded literals with the collected pivots through the closed kernel
+  -- check and read off the entry at the index `k`.
+  have h := pivotsComputed_getElem? k
+  rw [pivotsComputed_eq] at h
+  simp only [List.getElem?_ofFn, dif_pos k.isLt] at h
+  have h' : pivotTable ⟨k.val, k.isLt⟩ = pivot k := Option.some.inj h
+  exact h'.symm
+
+/-- Every leading principal determinant of the integer matrix `2K - I₉₆` is strictly
+positive. The identity `pivot_eq_det` transfers positivity from the fraction-free pivots,
+whose values agree with the recorded pivot table. -/
+lemma principal_det_pos (k : Fin 96) : 0 < (principal k).det := by
+  -- The pivot is the determinant of the leading principal submatrix, and the recorded
+  -- literals show that every pivot is positive.
+  rw [← pivot_eq_det, pivot_eq_table k]
+  fin_cases k <;> decide
+
+/-- Every pivot of the fraction-free elimination of `2K - I₉₆` is at least `1`. -/
+theorem one_le_pivot (k : Fin 96) : 1 ≤ pivot k := by
+  -- The pivot is the determinant of the leading principal submatrix, which the
+  -- certificate shows to be a strictly positive integer.
+  rw [pivot_eq_det]
+  have h := principal_det_pos k
+  omega
 
 end ConsensusADMM.Period48.FractionFree

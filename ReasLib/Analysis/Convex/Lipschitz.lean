@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.Jensen
+public import ReasLib.Analysis.Convex.RelativeInterior.Comparison
 public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Data.List.TFAE
@@ -30,6 +31,55 @@ theorem ConvexOn.exists_lipschitzOnWith_ball
   refine ⟨min r₁ r₂, lt_min hr₁ hr₂, hball.trans interior_subset, K, hK.mono ?_⟩
   intro y hy
   exact hr₁sub ⟨Metric.ball_subset_ball (min_le_left r₁ r₂) hy, hball hy⟩
+
+/-- A real-valued convex function on `C` in a finite-dimensional real normed space is locally
+Lipschitz on the interior of `C` relative to its affine span. -/
+theorem ConvexOn.locallyLipschitzOn_intrinsicInterior
+    {C : Set E} {g : E → ℝ} (hg : ConvexOn ℝ C g) :
+    LocallyLipschitzOn (intrinsicInterior ℝ C) g := by
+  intro x hx
+  obtain ⟨hxA, ε, hε, hεC⟩ :=
+    mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.mp hx
+  let V : Submodule ℝ E := (affineSpan ℝ C).direction
+  let chart : V →ᵃ[ℝ] E :=
+    { toFun := fun v ↦ (v : E) + x
+      linear := V.subtype
+      map_vadd' := by
+        intro p v
+        change (((v + p : V) : E) + x) = (v : E) + (((p : V) : E) + x)
+        simp [add_assoc] }
+  -- A relative closed ball about the base point gives a neighborhood in the chart.
+  have hzero : (0 : V) ∈ interior (chart ⁻¹' C) := by
+    apply mem_interior_iff_mem_nhds.mpr
+    refine Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : V) hε) ?_
+    intro v hv
+    apply hεC
+    refine ⟨?_, AffineSubspace.vadd_mem_of_mem_direction v.property hxA⟩
+    change dist ((v : E) + x) x ≤ ε
+    rw [dist_eq_norm, add_sub_cancel_right]
+    change dist (v : E) 0 ≤ ε at hv
+    simpa only [dist_eq_norm, sub_zero] using hv
+  obtain ⟨r, hr, _, K, hK⟩ := (hg.comp_affineMap chart).exists_lipschitzOnWith_ball hzero
+  refine ⟨K, Metric.ball x r ∩ intrinsicInterior ℝ C,
+    Metric.mem_nhdsWithin_iff.mpr ⟨r, hr, Set.Subset.rfl⟩, ?_⟩
+  -- Lift the endpoints by subtracting the base point. This preserves pairwise distances.
+  let lift (y : E) (hy : y ∈ intrinsicInterior ℝ C) : V :=
+    ⟨y - x, AffineSubspace.vsub_mem_direction
+      (subset_affineSpan ℝ C (intrinsicInterior_subset hy)) hxA⟩
+  have hlift (y : E) (hy : y ∈ Metric.ball x r ∩ intrinsicInterior ℝ C) :
+      lift y hy.2 ∈ Metric.ball (0 : V) r := by
+    change dist (y - x) 0 < r
+    simpa [dist_eq_norm] using (Metric.mem_ball.mp hy.1)
+  have hchart (y : E) (hy : y ∈ intrinsicInterior ℝ C) : chart (lift y hy) = y := by
+    change y - x + x = y
+    exact sub_add_cancel y x
+  apply LipschitzOnWith.of_dist_le_mul
+  intro y hy z hz
+  have hdist : dist (lift y hy.2) (lift z hz.2) = dist y z := by
+    change dist (y - x) (z - x) = dist y z
+    exact dist_vsub_cancel_right y z x
+  simpa only [Function.comp_apply, hchart, hdist] using
+    hK.dist_le_mul _ (hlift y hy) _ (hlift z hz)
 
 /-- If a real-valued function is convex on `C` in a finite-dimensional real normed space, each
 interior point of `C` admits a positive-radius open ball contained in `C` whose image is
@@ -126,6 +176,27 @@ theorem exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior
   · exact le_add_of_nonneg_right zero_le_one
 
 end ConvexFunction
+
+namespace ERealFunction
+
+open Set
+
+/-- If `f : E → ]-∞,+∞]` is Jensen convex on its effective domain in a finite-dimensional
+real normed space, then its real-valued representative is Lipschitz with a strictly positive
+constant on every closed bounded subset `C` of the relative interior of that domain. -/
+theorem exists_pos_lipschitzOnWith_toReal_of_closed_bounded_subset_ri
+    (f : E → Set.Ioi (⊥ : EReal)) (hconv : IsConvexOn f (effectiveDomain f))
+    {C : Set E} (hC_subset : C ⊆ ri (effectiveDomain f))
+    (hC_closed : IsClosed C) (hC_bounded : Bornology.IsBounded C) :
+    ∃ β : NNReal, 0 < β ∧ LipschitzOnWith β (fun x ↦ (f x : EReal).toReal) C := by
+  rw [hconv.convex_effectiveDomain.relativeInterior_eq_intrinsicInterior] at hC_subset
+  have hlocal :=
+    hconv.toReal_convexOn_effectiveDomain.locallyLipschitzOn_intrinsicInterior.mono hC_subset
+  have hcompact := Metric.isCompact_of_isClosed_isBounded hC_closed hC_bounded
+  obtain ⟨K, hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hcompact hlocal
+  exact ⟨max K 1, zero_lt_one.trans_le (le_max_right _ _), hK.weaken (le_max_left _ _)⟩
+
+end ERealFunction
 
 notation "convex_function_exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior" =>
   ConvexFunction.exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior

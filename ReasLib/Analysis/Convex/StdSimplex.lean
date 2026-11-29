@@ -224,4 +224,9 @@ theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
     exact (neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar).mpr
       ⟨μ, hμ⟩
 
+/-- The real standard simplex on `Fin n` is nonempty when `n > 0`. -/
+theorem stdSimplex_nonempty_of_pos {n : ℕ} (hn : 0 < n) :
+    (stdSimplex ℝ (Fin n)).Nonempty :=
+  ⟨_, single_mem_stdSimplex ℝ (⟨0, hn⟩ : Fin n)⟩
+
 end

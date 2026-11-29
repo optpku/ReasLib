@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.EReal.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
 public import ReasLib.Algebra.Order.Ring.Abs
 public import ReasLib.Analysis.Distribution.DivergencePairing
 
@@ -35,6 +36,44 @@ theorem totalVariation_def
         (admissibleDivergencePairing f v : EReal)) := by
   -- Unfold the definition to expose the defining supremum.
   simp [totalVariation]
+
+/-- On `L¹(Ω)`, total variation is the pointwise extended-real supremum of the continuous
+linear functionals given by signed divergence pairings with admissible test fields. -/
+theorem totalVariation_eq_iSup
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} :
+    (fun f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) ↦ totalVariation f) =
+      fun f ↦ ⨆ v : AdmissibleTestField Ω, (admissibleDivergencePairingL1CLM v f : EReal) := by
+  -- Expand the defining supremum and evaluate each continuous linear pairing.
+  funext f
+  rw [totalVariation_def, sSup_range]
+  simp [admissibleDivergencePairingL1CLM_apply]
+
+/-- Extended-real total variation is lower semicontinuous for the strong `L¹(Ω)` topology. -/
+theorem totalVariation_lowerSemicontinuous
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} :
+    LowerSemicontinuous (fun f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) ↦ totalVariation f) := by
+  -- Lower semicontinuity is preserved by the supremum of the fixed-field pairings.
+  rw [totalVariation_eq_iSup]
+  exact lowerSemicontinuous_iSup fun v ↦ admissibleDivergencePairingL1CLM_lowerSemicontinuous v
+
+/-- If a sequence converges strongly in `L¹(Ω)`, the total variation of the limit is at most
+the liminf of the total variations of its terms. -/
+theorem lpTotalVariation_le_liminf_of_tendstoL1
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {u : ℕ → MeasureTheory.Lp ℝ 1 (domainMeasure Ω)}
+    {g : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)}
+    (hu : Filter.Tendsto u Filter.atTop (nhds g)) :
+    totalVariation g ≤ Filter.liminf (fun n ↦ totalVariation (u n)) Filter.atTop := by
+  let Φ : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) → EReal := fun f ↦ totalVariation f
+  -- Lower semicontinuity controls the neighborhood liminf at the strong limit point.
+  have hsc :
+      Φ g ≤ Filter.liminf Φ (nhds g) :=
+    (totalVariation_lowerSemicontinuous (Ω := Ω)).le_liminf g
+  -- The sequence liminf dominates the neighborhood liminf along the convergent trajectory.
+  have hcomp :
+      Filter.liminf Φ (nhds g) ≤ Filter.liminf (fun n ↦ Φ (u n)) Filter.atTop :=
+    hu.liminf_le_liminf_comp
+  simpa [Φ] using le_trans hsc hcomp
 
 /-- Every admissible divergence pairing is bounded above by `totalVariation`. -/
 theorem admissibleDivergencePairing_le_totalVariation
@@ -238,6 +277,113 @@ lemma totalVariation_nonneg
   refine le_sSup ?_
   refine ⟨AdmissibleTestField.zero Ω, by
     simp [admissibleDivergencePairing_def, AdmissibleTestField.divergence_zero]⟩
+
+/-- The raw total variation of the zero function is zero. -/
+theorem totalVariation_zero
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} :
+    VariationalRegularization.totalVariation (0 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) = 0 := by
+  -- Bound the supremum above by `0`, then combine with nonnegativity.
+  apply le_antisymm
+  · refine totalVariation_le_of_forall_admissibleDivergencePairing_le (0 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) ?_
+    intro v
+    have hpair : admissibleDivergencePairing (0 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) v = 0 := by
+      rw [admissibleDivergencePairing_def]
+      calc
+        ∫ x, ((0 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) x) * admissibleDivergence v x ∂domainMeasure Ω
+            = ∫ x, (0 : ℝ) ∂domainMeasure Ω := by
+                refine MeasureTheory.integral_congr_ae ?_
+                filter_upwards
+                  [MeasureTheory.Lp.coeFn_zero (E := ℝ) (p := (1 : ENNReal))
+                    (μ := domainMeasure Ω)] with x hx
+                rw [hx, Pi.zero_apply]
+                simp
+        _ = 0 := by simp
+    simp [hpair]
+  · exact totalVariation_nonneg (0 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+
+/-- The raw total variation is subadditive on `L¹(Ω)`. -/
+theorem totalVariation_add_le
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f g : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+    VariationalRegularization.totalVariation (f + g) ≤
+      VariationalRegularization.totalVariation f + VariationalRegularization.totalVariation g := by
+  -- Compare each admissible pairing with the sum of its two raw total-variation bounds.
+  refine totalVariation_le_of_forall_admissibleDivergencePairing_le (f + g) ?_
+  intro v
+  calc
+    (admissibleDivergencePairing (f + g) v : EReal)
+        = (admissibleDivergencePairing f v : EReal) +
+            (admissibleDivergencePairing g v : EReal) := by
+              rw [← admissibleDivergencePairingL1CLM_apply (Ω := Ω) v (f + g), map_add,
+                admissibleDivergencePairingL1CLM_apply, admissibleDivergencePairingL1CLM_apply,
+                EReal.coe_add]
+    _ ≤ VariationalRegularization.totalVariation f + VariationalRegularization.totalVariation g :=
+      add_le_add
+        (admissibleDivergencePairing_le_totalVariation f v)
+        (admissibleDivergencePairing_le_totalVariation g v)
+
+/-- The raw total variation is invariant under negation. -/
+theorem totalVariation_neg
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+    VariationalRegularization.totalVariation (-f) = VariationalRegularization.totalVariation f := by
+  apply le_antisymm
+  · refine totalVariation_le_of_forall_admissibleDivergencePairing_le (-f) ?_
+    intro v
+    rw [admissibleDivergencePairing_neg_left]
+    exact admissibleDivergencePairing_le_totalVariation f v.negate
+  · refine totalVariation_le_of_forall_admissibleDivergencePairing_le f ?_
+    intro v
+    calc
+      (admissibleDivergencePairing f v : EReal) =
+          (admissibleDivergencePairing (-f) v.negate : EReal) := by
+        rw [← admissibleDivergencePairing_neg_left (-f) v, neg_neg]
+      _ ≤ totalVariation (-f) :=
+        admissibleDivergencePairing_le_totalVariation (-f) v.negate
+
+/-- Real scaling increases the raw total variation by at most
+the scalar norm. -/
+theorem totalVariation_smul_le
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (a : ℝ)
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+    VariationalRegularization.totalVariation (a • f) ≤
+      (((‖a‖ : ℝ) : EReal) * VariationalRegularization.totalVariation f) := by
+  by_cases ha_zero : a = 0
+  · -- The zero scalar collapses the raw total variation to zero.
+    subst ha_zero
+    simp [totalVariation_zero]
+  by_cases ha_nonneg : 0 ≤ a
+  · -- In the nonnegative case, factor the scalar directly through the pairing CLM.
+    refine totalVariation_le_of_forall_admissibleDivergencePairing_le (a • f) ?_
+    intro v
+    calc
+      (admissibleDivergencePairing (a • f) v : EReal)
+          = (a : EReal) * (admissibleDivergencePairing f v : EReal) := by
+              rw [← admissibleDivergencePairingL1CLM_apply (Ω := Ω) v (a • f), map_smul,
+                admissibleDivergencePairingL1CLM_apply, smul_eq_mul, EReal.coe_mul]
+      _ ≤ (a : EReal) * VariationalRegularization.totalVariation f := by
+            exact mul_le_mul_of_nonneg_left
+              (admissibleDivergencePairing_le_totalVariation f v) (by exact_mod_cast ha_nonneg)
+      _ = (((‖a‖ : ℝ) : EReal) * VariationalRegularization.totalVariation f) := by
+            simp [Real.norm_of_nonneg ha_nonneg]
+  · -- For negative scalars, move the sign into the admissible field and reuse the positive case.
+    have ha_lt : a < 0 := lt_of_not_ge ha_nonneg
+    refine totalVariation_le_of_forall_admissibleDivergencePairing_le (a • f) ?_
+    intro v
+    calc
+      (admissibleDivergencePairing (a • f) v : EReal)
+          = ((-a : ℝ) : EReal) * (admissibleDivergencePairing f v.negate : EReal) := by
+              rw [show a • f = (-a) • (-f) by simp]
+              rw [← admissibleDivergencePairingL1CLM_apply (Ω := Ω) v ((-a) • (-f)), map_smul,
+                admissibleDivergencePairingL1CLM_apply, smul_eq_mul, EReal.coe_mul,
+                admissibleDivergencePairing_neg_left]
+      _ ≤ ((-a : ℝ) : EReal) * VariationalRegularization.totalVariation f := by
+            exact mul_le_mul_of_nonneg_left
+              (admissibleDivergencePairing_le_totalVariation f v.negate)
+              (by exact_mod_cast le_of_lt (neg_pos.mpr ha_lt))
+      _ = (((‖a‖ : ℝ) : EReal) * VariationalRegularization.totalVariation f) := by
+            simp [Real.norm_of_nonpos (le_of_lt ha_lt)]
 
 /-- The Huber approximation to total variation is nonnegative for every real parameter. -/
 lemma huberApproxTotalVariation_nonneg

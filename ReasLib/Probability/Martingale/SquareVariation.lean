@@ -320,6 +320,43 @@ theorem squareVariation_eq_sum_condExp_sq_increment
 
 namespace ProbabilityTheory
 
+/-- Every deterministic slice of the square variation of a square-integrable martingale is
+integrable. -/
+theorem integrable_squareVariation
+    (hX : Martingale X ℱ μ) (hXsq : ∀ n, Integrable (fun ω ↦ X n ω ^ 2) μ) (n : ℕ) :
+    Integrable (squareVariation X ℱ μ n) μ := by
+  have hSum : Integrable (fun ω ↦ ∑ i ∈ Finset.range n,
+      μ[(fun ω ↦ (X (i + 1) ω - X i ω) ^ 2) | ℱ i] ω) μ :=
+    integrable_finsetSum (Finset.range n) fun i _ ↦ integrable_condExp
+  exact hSum.congr (squareVariation_eq_sum_condExp_sq_increment hX hXsq n).symm
+
+/-- The square variation of a square-integrable martingale is increasing in time on a common
+event of full measure. -/
+theorem squareVariation_ae_monotone
+    (hX : Martingale X ℱ μ) (hXsq : ∀ n, Integrable (fun ω ↦ X n ω ^ 2) μ) :
+    ∀ᵐ ω ∂μ, Monotone (fun n ↦ squareVariation X ℱ μ n ω) := by
+  have hSum : ∀ᵐ ω ∂μ, ∀ n : ℕ, squareVariation X ℱ μ n ω =
+      ∑ i ∈ Finset.range n, μ[(fun ω ↦ (X (i + 1) ω - X i ω) ^ 2) | ℱ i] ω :=
+    ae_all_iff.2 fun n ↦ squareVariation_eq_sum_condExp_sq_increment hX hXsq n
+  have hNonneg : ∀ᵐ ω ∂μ, ∀ i : ℕ,
+      0 ≤ μ[(fun ω ↦ (X (i + 1) ω - X i ω) ^ 2) | ℱ i] ω :=
+    ae_all_iff.2 fun i ↦ condExp_nonneg (Filter.Eventually.of_forall fun ω ↦ sq_nonneg _)
+  filter_upwards [hSum, hNonneg] with ω hSumω hNonnegω
+  intro n m hnm
+  change squareVariation X ℱ μ n ω ≤ squareVariation X ℱ μ m ω
+  rw [hSumω n, hSumω m]
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hnm)
+    (fun i _ _ ↦ hNonnegω i)
+
+/-- The square variation of a square-integrable martingale is nonnegative at every time on a
+common event of full measure. -/
+theorem squareVariation_nonneg_ae
+    (hX : Martingale X ℱ μ) (hXsq : ∀ n, Integrable (fun ω ↦ X n ω ^ 2) μ) :
+    ∀ᵐ ω ∂μ, ∀ n, 0 ≤ squareVariation X ℱ μ n ω := by
+  filter_upwards [squareVariation_ae_monotone hX hXsq] with ω hω
+  intro n
+  simpa only [squareVariation_zero, Pi.zero_apply] using hω (Nat.zero_le n)
+
 /-- For a square-integrable discrete-time martingale on a probability space, the expectation of the
 square variation at time `n` equals the variance of `X n - X 0`. -/
 theorem integral_squareVariation_eq_variance [IsProbabilityMeasure μ]

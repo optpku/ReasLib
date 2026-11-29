@@ -98,3 +98,17 @@ lemma FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_apply
           rw [FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_coeff_one c k n]
     _ = c (n + k) * ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) * y ^ n := by
           ring
+
+/-- Differentiating a scalar formal power series shifts the coefficients
+and multiplies by the expected linear factor. -/
+theorem FormalMultilinearSeries.ofScalars_derivSeries
+    (c : ℕ → ℝ) :
+    (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)).compFormalMultilinearSeries
+        ((FormalMultilinearSeries.ofScalars ℝ c).derivSeries) =
+      FormalMultilinearSeries.ofScalars ℝ (fun m : ℕ ↦ c (m + 1) * (m + 1 : ℝ)) := by
+  -- Evaluate the derivative-series coefficient at `1`; for scalar series this is exactly
+  -- `(m + 1) * c (m + 1)`.
+  ext m
+  simp [ContinuousLinearMap.compFormalMultilinearSeries_apply,
+    FormalMultilinearSeries.derivSeries_coeff_one,
+    FormalMultilinearSeries.coeff_ofScalars, smul_eq_mul, mul_comm]

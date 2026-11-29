@@ -550,3 +550,35 @@ public theorem tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs
   obtain ⟨k, hk, hmk⟩ :=
     (tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs ha hε).exists_gt m
   exact ⟨k, hmk, hk⟩
+
+/-- If the square of each term of `s` is at most the corresponding decrement of a
+nonnegative sequence `g`, the extended-real square tail starting at `k` is at most `g k`. -/
+public theorem tsum_ofReal_sq_le_ofReal_of_sq_le_drop
+    {s g : ℕ → ℝ} (hg : ∀ k, 0 ≤ g k)
+    (hdrop : ∀ k, (s k) ^ (2 : ℕ) ≤ g k - g (k + 1)) (k : ℕ) :
+    (∑' n : ℕ, ENNReal.ofReal ((s (n + k)) ^ (2 : ℕ))) ≤ ENNReal.ofReal (g k) := by
+  have hnonneg : ∀ n : ℕ, 0 ≤ (s (n + k)) ^ (2 : ℕ) := fun n ↦ sq_nonneg _
+  have hpartial : ∀ m : ℕ, (∑ n ∈ Finset.range m, (s (n + k)) ^ (2 : ℕ)) ≤ g k := by
+    intro m
+    calc
+      (∑ n ∈ Finset.range m, (s (n + k)) ^ (2 : ℕ)) ≤
+          ∑ n ∈ Finset.range m, (g (n + k) - g ((n + 1) + k)) :=
+        Finset.sum_le_sum fun n _ ↦ by simpa only [Nat.add_right_comm] using hdrop (n + k)
+      _ = g k - g (m + k) := by
+        simpa only [Nat.zero_add] using Finset.sum_range_sub' (fun n ↦ g (n + k)) m
+      _ ≤ g k := sub_le_self _ (hg _)
+  rw [← ENNReal.ofReal_tsum_of_nonneg hnonneg (summable_of_sum_range_le hnonneg hpartial)]
+  exact ENNReal.ofReal_le_ofReal (Real.tsum_le_of_sum_range_le hnonneg hpartial)
+
+/-- If a nonnegative sequence `g` decreases at each step by at least the square of the
+corresponding term of a real sequence that is not absolutely summable, then for every
+positive `ε` there are infinitely many positive indices `k` with `k ^ (-(1 + ε)) ≤ g k`. -/
+public theorem gap_ge_rpow_neg_infinitely_often_of_sq_le_drop
+    {s g : ℕ → ℝ} (hg : ∀ k, 0 ≤ g k)
+    (hdrop : ∀ k, (s k) ^ (2 : ℕ) ≤ g k - g (k + 1))
+    (hs : ¬ Summable (fun n ↦ |s n|)) {ε : ℝ} (hε : 0 < ε) :
+    Set.Infinite {k : ℕ | 0 < k ∧ ((k : ℝ) ^ (-(1 + ε))) ≤ g k} := by
+  refine (tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs hs hε).mono ?_
+  intro k hk
+  exact ⟨hk.1, (ENNReal.ofReal_le_ofReal_iff (hg k)).mp
+    (hk.2.trans (tsum_ofReal_sq_le_ofReal_of_sq_le_drop hg hdrop k))⟩

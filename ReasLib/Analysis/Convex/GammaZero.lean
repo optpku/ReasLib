@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import ReasLib.Analysis.Convex.Jensen
 public import ReasLib.Analysis.Convex.ProperFunction
+import ReasLib.Topology.Semicontinuity.EReal
 
 @[expose] public section
 
@@ -94,5 +96,99 @@ theorem convex_lowerLevelSet_asEReal_of_mem_gammaZero
     Convex ℝ (realSublevelSet f.asEReal ξ) :=
   convex_lowerLevelSet_of_convex_epigraph f.asEReal
     (convex_epigraph_asEReal_of_mem_gammaZero hf) ξ
+
+/-- The pointwise sum of two members of `Γ₀(H)` again belongs to `Γ₀(H)` as soon as their
+effective domains meet. -/
+-- Proof sketch: lower semicontinuity is preserved by pointwise addition, and Jensen convexity of
+-- the sum is obtained by adding the Jensen inequalities for the two summands after rewriting the
+-- effective-domain condition componentwise.
+theorem pointwiseAdd_mem_gammaZero
+    (f g : H → Set.Ioi (⊥ : EReal))
+    (hf : f ∈ Γ₀(H)) (hg : g ∈ Γ₀(H))
+    (hdom : (effectiveDomain f ∩ effectiveDomain g).Nonempty) :
+    f + g ∈ Γ₀(H) := by
+  rw [mem_gammaZero_iff]
+  refine ⟨?_, ?_⟩
+  · -- Lower semicontinuity is preserved by pointwise addition of the extended-real representatives.
+    simpa only [add_apply] using hf.1.ereal_add hg.1
+  · -- Apply the two Jensen inequalities at common effective-domain points.
+    refine ⟨effectiveDomain_add_nonempty_of_inter_nonempty f g hdom, subset_rfl, ?_⟩
+    intro x hx y hy α hα hα_lt_one
+    rcases (mem_effectiveDomain_pointwiseAdd_iff f g x).1 hx with ⟨hx_f, hx_g⟩
+    rcases (mem_effectiveDomain_pointwiseAdd_iff f g y).1 hy with ⟨hy_f, hy_g⟩
+    calc
+      (pointwiseAdd f g (α • x + (1 - α) • y) : EReal)
+          = (f (α • x + (1 - α) • y) : EReal) +
+              (g (α • x + (1 - α) • y) : EReal) :=
+            pointwiseAdd_apply f g (α • x + (1 - α) • y)
+      _ ≤ ((α : EReal) * (f x : EReal) + (((1 - α : ℝ) : EReal) * (f y : EReal))) +
+            ((α : EReal) * (g x : EReal) + (((1 - α : ℝ) : EReal) * (g y : EReal))) := by
+            exact add_le_add (hf.2.ineq hx_f hy_f hα hα_lt_one) (hg.2.ineq hx_g hy_g hα hα_lt_one)
+      _ = (α : EReal) * ((f x : EReal) + (g x : EReal)) +
+            (((1 - α : ℝ) : EReal) * ((f y : EReal) + (g y : EReal))) := by
+            have hα_nonneg : (0 : EReal) ≤ (α : EReal) := EReal.coe_nonneg.mpr hα.le
+            have hβ_nonneg : (0 : EReal) ≤ (((1 - α : ℝ) : EReal)) :=
+              EReal.coe_nonneg.mpr (sub_nonneg.mpr hα_lt_one.le)
+            have hα_ne_top : (α : EReal) ≠ ⊤ := EReal.coe_ne_top α
+            have hβ_ne_top : (((1 - α : ℝ) : EReal)) ≠ ⊤ := EReal.coe_ne_top (1 - α)
+            rw [EReal.left_distrib_of_nonneg_of_ne_top hα_nonneg hα_ne_top,
+              EReal.left_distrib_of_nonneg_of_ne_top hβ_nonneg hβ_ne_top]
+            ac_rfl
+      _ = (α : EReal) * (pointwiseAdd f g x : EReal) +
+            (((1 - α : ℝ) : EReal) * (pointwiseAdd f g y : EReal)) := by
+            simp [pointwiseAdd_apply]
+
+/-- Precomposing a member of `Γ₀(K)` with a continuous affine map preserves
+membership in `Γ₀(H)` when the map's range meets the effective domain. -/
+theorem comp_continuousAffineMap_mem_gammaZero
+    {K : Type v} [TopologicalSpace K] [AddCommGroup K] [Module ℝ K]
+    (f : K → Set.Ioi (⊥ : EReal)) (hf : f ∈ Γ₀(K))
+    (A : H →ᴬ[ℝ] K) (hdom : (Set.range A ∩ effectiveDomain f).Nonempty) :
+    f ∘ A ∈ Γ₀(H) := by
+  rw [mem_gammaZero_iff]
+  refine ⟨hf.1.comp A.continuous, ?_⟩
+  have hmem (x : H) : x ∈ effectiveDomain (f ∘ A) ↔ A x ∈ effectiveDomain f :=
+    mem_effective_domain_comp_iff (fun z ↦ (f z : EReal)) A x
+  refine ⟨?_, subset_rfl, ?_⟩
+  · rcases hdom with ⟨_, ⟨x, rfl⟩, hx⟩
+    exact ⟨x, (hmem x).mpr hx⟩
+  · intro x hx y hy α hα hα_lt_one
+    have hmap : A (α • x + (1 - α) • y) = α • A x + (1 - α) • A y := by
+      simpa only [AffineMap.lineMap_apply_module, ContinuousAffineMap.coe_toAffineMap,
+        add_comm] using A.toAffineMap.apply_lineMap y x α
+    simpa only [Function.comp_apply, hmap] using
+      hf.2.ineq ((hmem x).mp hx) ((hmem y).mp hy) hα hα_lt_one
+
+section ContinuousLinear
+
+variable {X : Type u} {K : Type v}
+variable [SeminormedAddCommGroup X] [NormedSpace ℝ X]
+variable [SeminormedAddCommGroup K] [NormedSpace ℝ K]
+
+/-- Precomposing a member of `Γ₀(K)` with a continuous linear map preserves
+membership in `Γ₀(X)` when the map's range meets the effective domain. -/
+-- Proof sketch: lower semicontinuity is preserved by composition with the continuous map `L`, and
+-- Jensen convexity is preserved because `L` respects affine combinations.
+theorem comp_continuousLinearMap_mem_gammaZero
+    (g : K → Set.Ioi (⊥ : EReal)) (hg : g ∈ Γ₀(K))
+    (L : X →L[ℝ] K) (hdom : (Set.range L ∩ effectiveDomain g).Nonempty) :
+    g ∘ L ∈ Γ₀(X) := by
+  rw [mem_gammaZero_iff]
+  refine ⟨?_, ?_⟩
+  · -- Lower semicontinuity is stable under composition with the continuous linear map.
+    change LowerSemicontinuous ((fun x : K ↦ (g x : EReal)) ∘ (L : X → K))
+    exact hg.1.comp L.continuous
+  · -- The effective domain is nonempty by the range-intersection hypothesis, and Jensen's
+    -- inequality transports through linearity of `L`.
+    refine ⟨effectiveDomain_comp_nonempty_of_range_inter_nonempty g L hdom, subset_rfl, ?_⟩
+    intro x hx y hy α hα hα_lt_one
+    have hx' : L x ∈ effectiveDomain g := by
+      simpa [mem_effectiveDomain_iff] using hx
+    have hy' : L y ∈ effectiveDomain g := by
+      simpa [mem_effectiveDomain_iff] using hy
+    simpa only [Function.comp, map_add, map_smul]
+      using hg.2.ineq hx' hy' hα hα_lt_one
+
+end ContinuousLinear
 
 end ERealFunction

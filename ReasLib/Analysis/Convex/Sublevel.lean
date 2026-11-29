@@ -2,12 +2,15 @@ module
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
+import ReasLib.Analysis.Convex.Continuous
 import ReasLib.Analysis.Convex.Topology
 import ReasLib.Data.EReal.Operations
 import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 public section
 
@@ -174,5 +177,51 @@ theorem IsConvexOn.strictRealSublevelSet_eq_interior
   · obtain ⟨x₀, hx₀⟩ := hne
     exact hconv.interior_realSublevelSet_subset_strictRealSublevelSet
       (x₀ := x₀) (mem_strictRealSublevelSet.mp hx₀)
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- A function with values above bottom that is Jensen convex on its open effective domain
+is ambiently upper semicontinuous at every point of a strict real sublevel if the function
+is lower semicontinuous or the complete real inner product space is finite-dimensional. -/
+theorem IsConvexOn.upperSemicontinuousAt_on_strictRealSublevelSet
+    {f : E → Set.Ioi (⊥ : EReal)} {r : ℝ}
+    (hconv : IsConvexOn f (effectiveDomain f))
+    (hopen : IsOpen (effectiveDomain f))
+    (hreg : LowerSemicontinuous f.asEReal ∨ FiniteDimensional ℝ E) :
+    ∀ x ∈ strictRealSublevelSet f.asEReal r, UpperSemicontinuousAt f.asEReal x := by
+  intro x hx
+  have hx_dom : x ∈ effectiveDomain f :=
+    mem_effectiveDomain_iff.mpr ((mem_strictRealSublevelSet.mp hx).trans (EReal.coe_lt_top r))
+  have hx_cont :
+      x ∈ {y : E | ∃ ρ : ℝ, 0 < ρ ∧ Metric.ball y ρ ⊆ effectiveDomain f ∧
+        ContinuousAt (fun z ↦ (f z : EReal).toReal) y} := by
+    rw [hconv.continuityPoints_toReal_eq_interior_effectiveDomain (Or.inr hreg),
+      hopen.interior_eq]
+    exact hx_dom
+  obtain ⟨ρ, hρ, hball, hcont⟩ := hx_cont
+  exact (continuousAt_asEReal_of_continuousAt_toReal f hopen hx_dom hcont).upperSemicontinuousAt
+
+/-- A nonempty strict real sublevel of a function with values above bottom that is Jensen
+convex on its effective domain is open if the function is ambiently upper semicontinuous
+at every point of that sublevel, or if the effective domain is open and either the function
+is lower semicontinuous or the complete real inner product space is finite-dimensional. -/
+theorem IsConvexOn.isOpen_strictRealSublevelSet
+    {f : E → Set.Ioi (⊥ : EReal)} {r : ℝ}
+    (hconv : IsConvexOn f (effectiveDomain f))
+    (hne : (strictRealSublevelSet f.asEReal r).Nonempty)
+    (h :
+      (∀ x ∈ strictRealSublevelSet f.asEReal r, UpperSemicontinuousAt f.asEReal x) ∨
+      (IsOpen (effectiveDomain f) ∧ (LowerSemicontinuous f.asEReal ∨ FiniteDimensional ℝ E))) :
+    IsOpen (strictRealSublevelSet f.asEReal r) := by
+  rcases h with husc | ⟨hopen, hreg⟩
+  · rw [hconv.strictRealSublevelSet_eq_interior hne husc]
+    exact isOpen_interior
+  · rw [hconv.strictRealSublevelSet_eq_interior hne
+      (hconv.upperSemicontinuousAt_on_strictRealSublevelSet hopen hreg)]
+    exact isOpen_interior
+
+end
 
 end ERealFunction

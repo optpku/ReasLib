@@ -194,4 +194,36 @@ theorem Convex.zero_mem_strongRelativeInterior_of_eq_neg_of_span_closed {C : Set
   exact (ConvexCone.coe_hull_eq_span_of_eq_neg hC_nonempty hC_convex hC_symmetric).trans
     (congrArg (fun S : Submodule ℝ E => (S : Set E)) hclosure.symm)
 
+/-- A convex set contains the origin if it contains a point whose negative lies in its
+convex-cone hull. -/
+private theorem zero_mem_of_mem_and_neg_mem_cone {S : Set E} (hS : Convex ℝ S) {y : E}
+    (hy : y ∈ S) (hneg : -y ∈ Set.cone S) : (0 : E) ∈ S := by
+  obtain ⟨a, ha, ha_mem⟩ := (ConvexCone.mem_hull_of_convex hS).mp hneg
+  obtain ⟨z, hz, hzy⟩ := Set.mem_smul_set.mp ha_mem
+  obtain ⟨w, hw, hw_eq⟩ :=
+    hS.exists_mem_add_smul_eq (p := 1) (q := a) hy hz zero_le_one ha.le
+  have hsum : 0 < 1 + a := add_pos zero_lt_one ha
+  have hw_zero : (1 + a) • w = 0 := by
+    rw [hw_eq, one_smul, hzy, add_neg_cancel]
+  have : w = 0 := by
+    simpa only [inv_smul_smul₀ hsum.ne', smul_zero] using
+      congrArg (fun x : E => (1 + a)⁻¹ • x) hw_zero
+  exact this ▸ hw
+
+/-- If the convex-cone hull of a nonempty convex set equals its closed linear span, then
+the origin belongs to its strong relative interior. -/
+theorem Convex.zero_mem_strongRelativeInterior_of_cone_eq_closedSpan {S : Set E}
+    (hS_nonempty : S.Nonempty) (hS_convex : Convex ℝ S)
+    (hcone_eq : Set.cone S = ((Submodule.span ℝ S).topologicalClosure : Set E)) :
+    (0 : E) ∈ Set.strongRelativeInterior S := by
+  obtain ⟨y, hy⟩ := hS_nonempty
+  have hy_closed : y ∈ (Submodule.span ℝ S).topologicalClosure :=
+    Submodule.le_topologicalClosure (Submodule.span ℝ S) (Submodule.subset_span hy)
+  have hneg : -y ∈ Set.cone S := by
+    rw [hcone_eq]
+    exact Submodule.neg_mem _ hy_closed
+  refine Set.mem_strongRelativeInterior_iff.mpr
+    ⟨zero_mem_of_mem_and_neg_mem_cone hS_convex hy hneg, ?_⟩
+  simpa only [Set.singleton_zero, sub_zero] using hcone_eq
+
 end

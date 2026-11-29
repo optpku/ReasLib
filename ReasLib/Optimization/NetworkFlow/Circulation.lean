@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.NetworkFlow
+import ReasLib.Optimization.NetworkFlow.Walk
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -97,6 +98,17 @@ public theorem incoming_circuitCharacteristicVector_eq_arcCount
       simp [circuitCharacteristicVector_apply, (Finset.mem_filter.mp ha).1]
     _ = _ := by simp
 
+/-- The characteristic vector of a simple circuit is nonzero because it takes value one on
+each arc of the nonempty circuit. -/
+public theorem IsSimpleCircuit.characteristicVector_ne_zero
+    {V A : Type*} {tail head : A → V} {C : Finset A} (hC : IsSimpleCircuit tail head C) :
+    circuitCharacteristicVector C ≠ 0 := by
+  classical
+  rcases hC.nonempty with ⟨a, ha⟩
+  intro hzero
+  have hva := congrFun hzero a
+  simp [circuitCharacteristicVector_apply, ha] at hva
+
 /-- The characteristic vector of a simple circuit lies in the circulation cone. -/
 public theorem circuitCharacteristicVector_mem_circulationCone
     {V A : Type*} [Fintype A] {tail head : A → V} {C : Finset A}
@@ -144,6 +156,68 @@ public theorem circuitCharacteristicVector_mem_circulationCone
     · simp [circuitCharacteristicVector_apply, ha]
     · simp [circuitCharacteristicVector_apply, ha]
 
+/-- On a digraph with finitely many arcs, a real circulation that vanishes outside the arc set
+of a simple circuit is a nonnegative scalar multiple of the circuit's characteristic vector. -/
+public theorem eq_nonneg_smul_circuitCharacteristicVector_of_support
+    {V A : Type*} [Fintype A] {tail head : A → V} {C : Finset A}
+    (hC : IsSimpleCircuit tail head C) {x : A → ℝ}
+    (hx : x ∈ circulationCone tail head) (hsupp : ∀ a, a ∉ C → x a = 0) :
+    ∃ μ : ℝ, 0 ≤ μ ∧ x = μ • circuitCharacteristicVector C := by
+  classical
+  rw [mem_circulationCone_iff, isCirculation_iff] at hx
+  rcases hx with ⟨hflow, hnonneg⟩
+  have hout {v : V} (hv : v ∈ circuitVertexSet tail head C) {a : A}
+      (ha : a ∈ C) (htail : tail a = v) : outgoing tail x v = x a := by
+    rcases hC.existsUnique_outgoingArc v hv with ⟨b, _, hb⟩
+    have hfiber : C.filter (fun e ↦ tail e = v) = {a} := by
+      ext e
+      rw [Finset.mem_filter, Finset.mem_singleton]
+      exact ⟨fun he ↦ (hb e he).trans (hb a ⟨ha, htail⟩).symm,
+        fun he ↦ he.symm ▸ ⟨ha, htail⟩⟩
+    rw [outgoing_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
+  have hin {v : V} (hv : v ∈ circuitVertexSet tail head C) {a : A}
+      (ha : a ∈ C) (hhead : head a = v) : incoming head x v = x a := by
+    rcases hC.existsUnique_incomingArc v hv with ⟨b, _, hb⟩
+    have hfiber : C.filter (fun e ↦ head e = v) = {a} := by
+      ext e
+      rw [Finset.mem_filter, Finset.mem_singleton]
+      exact ⟨fun he ↦ (hb e he).trans (hb a ⟨ha, hhead⟩).symm,
+        fun he ↦ he.symm ▸ ⟨ha, hhead⟩⟩
+    rw [incoming_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
+  let G := (arcInducedDigraph tail head C).toSimpleGraphInclusive.induce
+    (circuitVertexSet tail head C)
+  -- Conservation makes outgoing flow agree at the endpoints of each circuit arc.
+  have hstep {u v : circuitVertexSet tail head C} {a : A}
+      (ha : a ∈ C) (htail : tail a = u.1) (hhead : head a = v.1) :
+      outgoing tail x u.1 = outgoing tail x v.1 :=
+    (hout u.2 ha htail).trans ((hin v.2 ha hhead).symm.trans (hflow v.1))
+  have hadj {u v : circuitVertexSet tail head C} (huv : G.Adj u v) :
+      outgoing tail x u.1 = outgoing tail x v.1 := by
+    dsimp only [G] at huv
+    rw [SimpleGraph.induce_adj, Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj] at huv
+    rcases huv with ⟨_, huv | huv⟩
+    · rcases (arcInducedDigraph_adj_iff tail head C u.1 v.1).mp huv with ⟨a, ha, ht, hh⟩
+      exact hstep (u := u) (v := v) ha ht hh
+    · rcases (arcInducedDigraph_adj_iff tail head C v.1 u.1).mp huv with ⟨a, ha, ht, hh⟩
+      exact (hstep (u := v) (v := u) ha ht hh).symm
+  have hwalk {u v : circuitVertexSet tail head C} (p : G.Walk u v) :
+      outgoing tail x u.1 = outgoing tail x v.1 := by
+    induction p with
+    | nil => rfl
+    | cons h _ ih => exact (hadj h).trans ih
+  rcases hC.nonempty with ⟨a₀, ha₀⟩
+  let tailVertex (a : A) (ha : a ∈ C) : circuitVertexSet tail head C :=
+    ⟨tail a, (mem_circuitVertexSet_iff tail head C (tail a)).mpr ⟨a, ha, Or.inl rfl⟩⟩
+  refine ⟨x a₀, hnonneg a₀, ?_⟩
+  funext a
+  by_cases ha : a ∈ C
+  · let u := tailVertex a ha
+    let v := tailVertex a₀ ha₀
+    obtain ⟨p⟩ := hC.connected.preconnected u v
+    have hconst := (hout u.2 ha rfl).symm.trans ((hwalk p).trans (hout v.2 ha₀ rfl))
+    simpa [Pi.smul_apply, circuitCharacteristicVector_apply, ha] using hconst
+  · simp [Pi.smul_apply, circuitCharacteristicVector_apply, ha, hsupp a ha]
+
 /-- Nonnegative scalar multiples preserve circulation-cone membership. -/
 public theorem smul_mem_circulationCone
     {V A : Type*} [Fintype A] {tail head : A → V} {x : A → ℝ} {μ : ℝ}
@@ -166,28 +240,6 @@ public theorem smul_mem_circulationCone
 section
 
 variable {V A : Type*}
-
-/-- A list of arcs is a directed walk from `u` to `v` when consecutive arc endpoints match,
-starting at `u` and ending at `v`. -/
-private def IsDirectedWalkFromTo (tail head : A → V) : V → V → List A → Prop
-  | u, v, [] => u = v
-  | u, v, a :: p => tail a = u ∧ IsDirectedWalkFromTo tail head (head a) v p
-
-/-- The ordered vertex list visited by a directed walk. -/
-private def walkVerticesFrom (head : A → V) (u : V) : List A → List V
-  | [] => [u]
-  | a :: p => u :: walkVerticesFrom head (head a) p
-
-/-- The visited vertices of a walk are the start vertex followed by the heads of the traversed
-arcs. -/
-private theorem walkVerticesFrom_eq_start_cons_map_head
-    {head : A → V} (u : V) (p : List A) :
-    walkVerticesFrom head u p = u :: p.map head := by
-  induction p generalizing u with
-  | nil =>
-      simp [walkVerticesFrom]
-  | cons a p ih =>
-      simp [walkVerticesFrom, ih]
 
 /-- The tail of the visited-vertex list is exactly the head list of the walk arcs. -/
 private theorem walkVerticesFrom_tail_eq_map_head

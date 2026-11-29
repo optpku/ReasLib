@@ -6,8 +6,10 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import ReasLib.Analysis.Calculus.ContDiff.AffineCutoffBump
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.SlowCurve
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointClusterSet.Basic
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointClusterSet.SlowCurve
 public import ReasLib.Topology.MetricSpace.SupportDistance
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointDistance
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.ScaleAsymptotics
@@ -138,30 +140,6 @@ theorem interpolationRadiusTendstoZero (curve : DFP.TwoLeg.SlowCurve) :
   exact ⟨εbar, hεbar, fun ε₀ hε₀ Clim hClim Glim hGlim hGlimTendsto ↦
     (hboth ε₀ hε₀ Clim hClim Glim hGlim hGlimTendsto).1⟩
 
-/-- Every cluster point of the endpoints of a sufficiently small invariant
-slow-curve orbit belongs to its limiting circle. -/
-theorem endpointClusterPt_mem_limitCircle (curve : DFP.TwoLeg.SlowCurve) :
-    ∃ εbar ∈ Set.Ioo (0 : ℝ) (1 / 4), ∀ ε₀ ∈ Set.Ioc 0 εbar,
-      let orbit := DFP.TwoPhaseOrbit.ofSlowCurve curve.shape curve.high ε₀
-      ∀ Clim : EuclideanSpace ℝ (Fin 2),
-        Tendsto (fun j : ℕ ↦ (orbit.state j).center) atTop (𝓝 Clim) →
-          ∀ Glim > 0,
-            Tendsto (fun j : ℕ ↦ (orbit.state j).amplitude) atTop (𝓝 Glim) →
-              ∀ x, MapClusterPt x atTop orbit.endpoint →
-                x ∈ DFP.TwoPhaseOrbit.limitCircle Clim Glim := by
-  obtain ⟨εbar, hεbar, hboth⟩ :=
-    interpolationRadiusAndLimitCircleDistanceTendstoZero curve
-  refine ⟨εbar, hεbar, ?_⟩
-  intro ε₀ hε₀
-  dsimp only
-  intro Clim hClim Glim hGlim hGlimTendsto x hx
-  have hDistanceZero :=
-    (hboth ε₀ hε₀ Clim hClim Glim hGlim hGlimTendsto).2
-  exact DFP.TwoPhaseOrbit.mapClusterPt_mem_of_tendsto_infDist
-    (DFP.TwoPhaseOrbit.isClosed_limitCircle Clim Glim hGlim)
-    (DFP.TwoPhaseOrbit.limitCircle_nonempty Clim Glim hGlim)
-    hx hDistanceZero
-
 /-- Along a sufficiently small invariant slow curve, every interpolation
 radius is strictly positive. -/
 theorem interpolationRadius_pos (curve : DFP.TwoLeg.SlowCurve) :
@@ -211,6 +189,34 @@ theorem interpolationRadius_pos (curve : DFP.TwoLeg.SlowCurve) :
   exact (mul_pos hcLower (by
     rw [DFP.TwoPhaseOrbit.endpointRadius_def]
     exact pow_pos (hscalePos (k / 2)) 2)).trans_le hLower
+
+/-- For sufficiently small initial scales on an invariant slow curve, if the
+orbit's centers converge and its amplitudes converge to a positive limit, then
+the scaled linear bump at each endpoint has topological support in its closed
+interpolation ball, provided the cutoff has topological support in the open
+unit ball. -/
+theorem scaledLinearBump_tsupport_subset_interpolationClosedBall
+    (curve : DFP.TwoLeg.SlowCurve) (χ : EuclideanSpace ℝ (Fin 2) → ℝ)
+    (a : ℕ → EuclideanSpace ℝ (Fin 2))
+    (hχ_support : tsupport χ ⊆ Metric.ball 0 1) :
+    ∃ εbar ∈ Set.Ioo (0 : ℝ) (1 / 4), ∀ ε₀ ∈ Set.Ioc 0 εbar,
+      let orbit := DFP.TwoPhaseOrbit.ofSlowCurve curve.shape curve.high ε₀
+      ∀ Clim : EuclideanSpace ℝ (Fin 2),
+        Tendsto (fun j : ℕ ↦ (orbit.state j).center) atTop (𝓝 Clim) →
+          ∀ Glim > 0,
+            Tendsto (fun j : ℕ ↦ (orbit.state j).amplitude) atTop (𝓝 Glim) →
+              ∀ k : ℕ, tsupport
+                (AffineBump.scaledLinearBump χ (orbit.endpoint k)
+                  (orbit.interpolationRadius Clim Glim k) (a k)) ⊆
+                Metric.closedBall (orbit.endpoint k)
+                  (orbit.interpolationRadius Clim Glim k) := by
+  obtain ⟨εbar, hεbar, hRadiusPos⟩ := curve.interpolationRadius_pos
+  refine ⟨εbar, hεbar, ?_⟩
+  intro ε₀ hε₀
+  dsimp only
+  intro Clim hClim Glim hGlim hGlimTendsto k
+  exact AffineBump.tsupport_scaledLinearBump_subset_closedBall χ hχ_support _ _ _
+    (hRadiusPos ε₀ hε₀ Clim hClim Glim hGlim hGlimTendsto k)
 
 /-- Along a sufficiently small invariant slow curve, every positive closed
 thickening of the limiting circle eventually contains every interpolation
@@ -277,3 +283,59 @@ theorem interpolationRadius_isBigO_endpointRadius
   exact hBounds.2
 
 end DFP.TwoLeg.SlowCurve
+
+namespace DFP.TwoPhaseOrbit
+
+/-- On an invariant slow curve with the stated fifth-order remainders, for sufficiently
+small initial scales, convergence of the centers and convergence of the amplitudes
+to a positive limit imply that the interpolation radius is big-O of the squared
+cycle scale. -/
+theorem slowCurveInterpolationRadius_isBigO_cycleScaleSq (p h : ℝ → ℝ)
+    (h_invariant :
+      (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
+        (fun ε ↦
+          let ε' := (DFP.TwoLeg.stateMap (ε, p ε, h ε)).1
+          (ε', p ε', h ε')))
+    (h_pJet :
+      (fun ε : ℝ ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
+        (fun ε : ℝ ↦ ε ^ 5))
+    (h_hJet : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
+      (fun ε : ℝ ↦ ε ^ 5)) :
+    ∃ εbar ∈ Set.Ioo (0 : ℝ) (1 / 4), ∀ ε₀ ∈ Set.Ioc 0 εbar,
+      let orbit := DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀
+      ∀ Clim : EuclideanSpace ℝ (Fin 2),
+        Tendsto (fun j : ℕ ↦ (orbit.state j).center) atTop (𝓝 Clim) →
+          ∀ Glim > 0,
+            Tendsto (fun j : ℕ ↦ (orbit.state j).amplitude) atTop (𝓝 Glim) →
+              (fun k : ℕ ↦ orbit.interpolationRadius Clim Glim k) =O[atTop]
+                (fun k : ℕ ↦ (orbit.state (k / 2)).ε ^ 2) := by
+  let curve := DFP.TwoLeg.SlowCurve.ofAsymptotics
+    p h h_pJet h_hJet h_invariant
+  obtain ⟨εbar, hεbar, hCore⟩ := curve.interpolationRadius_isBigO_endpointRadius
+  refine ⟨εbar, hεbar, ?_⟩
+  intro ε₀ hε₀
+  dsimp only
+  let orbit := DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀
+  intro Clim hClim Glim hGlim hGlimTendsto
+  have hClim' : Tendsto
+      (fun j : ℕ ↦
+        ((DFP.TwoPhaseOrbit.ofSlowCurve curve.shape curve.high ε₀).state j).center)
+      atTop (nhds Clim) := by
+    simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
+      DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hClim
+  have hGlimTendsto' : Tendsto
+      (fun j : ℕ ↦
+        ((DFP.TwoPhaseOrbit.ofSlowCurve curve.shape curve.high ε₀).state j).amplitude)
+      atTop (nhds Glim) := by
+    simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
+      DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hGlimTendsto
+  have hBig := hCore ε₀ hε₀ Clim hClim' Glim hGlim hGlimTendsto'
+  have hBig' : (fun k : ℕ ↦ orbit.interpolationRadius Clim Glim k) =O[atTop]
+      orbit.endpointRadius := by
+    simpa only [orbit, curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
+      DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hBig
+  refine hBig'.congr' Filter.EventuallyEq.rfl (Eventually.of_forall ?_)
+  intro k
+  exact DFP.TwoPhaseOrbit.endpointRadius_def orbit k
+
+end DFP.TwoPhaseOrbit

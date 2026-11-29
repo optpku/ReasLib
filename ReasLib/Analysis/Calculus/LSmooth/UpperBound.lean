@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import ReasLib.Analysis.Calculus.Gradient.Optimality
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! # Quadratic upper bounds for smooth functions on convex domains -/
@@ -115,6 +116,39 @@ theorem is_l_smooth_on_univ_descent_lemma {L : NNReal} {f : E → ℝ}
     f y ≤
       f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ) := by
   simpa using is_l_smooth_on_descent_lemma convex_univ hf (by simp) (by simp)
+
+namespace ReasLib.Analysis.Calculus
+
+variable {L : NNReal} {f : E → ℝ}
+
+/-- Everywhere gradient witnesses and a Lipschitz gradient imply continuous differentiability. -/
+theorem contDiff_one_of_hasGradientAt_lipschitz
+    (hgrad : ∀ x : E, HasGradientAt f (∇ f x) x)
+    (hgrad_lipschitz : LipschitzWith L (∇ f)) :
+    ContDiff ℝ 1 f := by
+  rw [contDiff_one_iff_fderiv]
+  refine ⟨fun x ↦ (hgrad x).differentiableAt, ?_⟩
+  have hEq : fderiv ℝ f = fun x ↦ InnerProductSpace.toDual ℝ E (∇ f x) := by
+    funext x
+    exact (hgrad x).hasFDerivAt.fderiv
+  rw [hEq]
+  exact (InnerProductSpace.toDual ℝ E).continuous.comp hgrad_lipschitz.continuous
+
+/-- At a global minimizer of an objective with an everywhere witnessed Lipschitz gradient,
+the quadratic upper model bounds the objective gap by half the Lipschitz constant times
+the squared distance to the minimizer. -/
+theorem gap_le_half_mul_sqdist_of_isMinOn
+    (hgrad : ∀ x : E, HasGradientAt f (∇ f x) x)
+    (hgrad_lipschitz : LipschitzWith L (∇ f))
+    (xStar : E) (hxStar : IsMinOn f Set.univ xStar) (x0 : E) :
+    f x0 - f xStar ≤ ((L : ℝ) / 2) * ‖x0 - xStar‖ ^ (2 : ℕ) := by
+  have hsmooth : is_l_smooth_on f Set.univ L :=
+    is_l_smooth_on_iff_lipschitzOnWith_gradient.mpr
+      ⟨fun x _ ↦ (hgrad x).differentiableAt, hgrad_lipschitz.lipschitzOnWith⟩
+  have h := is_l_smooth_on_univ_descent_lemma hsmooth xStar x0
+  simpa [sub_le_iff_le_add, hxStar.gradient_eq_zero, norm_sub_rev xStar x0, add_comm] using h
+
+end ReasLib.Analysis.Calculus
 
 end
 

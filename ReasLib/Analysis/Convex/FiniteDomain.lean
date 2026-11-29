@@ -251,4 +251,28 @@ theorem memInterior_finiteDomain_finset_sumOn
 
 end
 
+/-- A point in the interiors of the finite domains of both summands lies in the interior of the
+finite domain of their pointwise sum. -/
+lemma mem_interior_finite_domain_add_of_mem_interiors
+    {E : Type*} [TopologicalSpace E]
+    (f₁ f₂ : E → EReal) {x : E}
+    (hx₁ : x ∈ interior (finite_domain f₁))
+    (hx₂ : x ∈ interior (finite_domain f₂)) :
+    x ∈ interior (finite_domain (f₁ + f₂)) := by
+  -- First place `x` in the interior of the intersection of the two finite domains.
+  have hx_inter : x ∈ interior (finite_domain f₁ ∩ finite_domain f₂) := by
+    rw [interior_inter]
+    exact ⟨hx₁, hx₂⟩
+  -- Then show that any point where both summands are finite is also a finite point of the sum.
+  have hsubset : finite_domain f₁ ∩ finite_domain f₂ ⊆ finite_domain (f₁ + f₂) := by
+    intro y hy
+    rcases hy with ⟨hy₁, hy₂⟩
+    rcases hy₁ with ⟨hy₁_top, hy₁_bot⟩
+    rcases hy₂ with ⟨hy₂_top, hy₂_bot⟩
+    refine ⟨?_, ?_⟩
+    · exact EReal.add_lt_top (ne_of_lt hy₁_top) (ne_of_lt hy₂_top)
+    · exact (EReal.add_ne_bot_iff).2 ⟨hy₁_bot, hy₂_bot⟩
+  -- Monotonicity of interior finishes the propagation step for the sum rule.
+  exact interior_mono hsubset hx_inter
+
 end

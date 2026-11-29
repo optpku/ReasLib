@@ -90,6 +90,85 @@ theorem support_function_primal_apply_eq_sSup (C : Set E) (x : E) :
     support_function_primal C x = sSup ((fun g : E ↦ (inner ℝ g x : EReal)) '' C) :=
   rfl
 
+/-- An extended-real threshold bounds the primal support in direction `u` exactly when it
+bounds the inner product with `u` of every point in `C`. -/
+theorem support_function_primal_le_iff {C : Set E} {u : E} {a : EReal} :
+    support_function_primal C u ≤ a ↔ ∀ x ∈ C, (inner ℝ x u : EReal) ≤ a := by
+  rw [support_function_primal_apply_eq_sSup, sSup_le_iff]
+  constructor
+  · intro h x hx
+    exact h _ ⟨x, hx, rfl⟩
+  · rintro h _ ⟨x, hx, rfl⟩
+    exact h x hx
+
+/-- The primal support function is pointwise monotone under inclusion of sets. -/
+theorem support_function_primal_mono {C D : Set E} (hCD : C ⊆ D) (u : E) :
+    support_function_primal C u ≤ support_function_primal D u :=
+  support_function_primal_le_iff.mpr fun _ hx ↦
+    le_support_function_of_mem (hCD hx) ((innerₗ E).flip u)
+
+/-- The support halfspace of `C` in direction `u` consists of the points whose inner product
+with `u` is at most the extended-real support value of `C` in that direction. -/
+def supportHalfspace (C : Set E) (u : E) : Set E :=
+  {x | (inner ℝ x u : EReal) ≤ support_function_primal C u}
+
+/-- Membership in a support halfspace is the defining inner-product inequality. -/
+theorem mem_supportHalfspace_iff (C : Set E) (u x : E) :
+    x ∈ supportHalfspace C u ↔ (inner ℝ x u : EReal) ≤ support_function_primal C u :=
+  Iff.rfl
+
+/-- Every point of `C` belongs to its support halfspace in every direction. -/
+theorem subset_supportHalfspace (C : Set E) (u : E) : C ⊆ supportHalfspace C u :=
+  fun _ hx ↦ (mem_supportHalfspace_iff C u _).mpr
+    (le_support_function_of_mem hx ((innerₗ E).flip u))
+
+/-- When `C` is nonempty and its support value in direction `u` is below `⊤`, its support
+halfspace is the real sublevel set at the real value of that support. -/
+private theorem supportHalfspace_eq_real_of_nonempty_of_ne_top {C : Set E}
+    (hC : C.Nonempty) {u : E} (ht : support_function_primal C u ≠ ⊤) :
+    supportHalfspace C u = {x | inner ℝ x u ≤ (support_function_primal C u).toReal} := by
+  obtain ⟨y, hy⟩ := hC
+  have hy_le := (mem_supportHalfspace_iff C u y).mp (subset_supportHalfspace C u hy)
+  have hb : support_function_primal C u ≠ ⊥ :=
+    ((EReal.bot_lt_coe _).trans_le hy_le).ne'
+  ext x
+  change x ∈ supportHalfspace C u ↔ inner ℝ x u ≤ (support_function_primal C u).toReal
+  rw [mem_supportHalfspace_iff, ← EReal.coe_le_coe_iff, EReal.coe_toReal ht hb]
+
+/-- Every support halfspace is closed, including the empty and whole-space cases. -/
+theorem isClosed_supportHalfspace (C : Set E) (u : E) : IsClosed (supportHalfspace C u) := by
+  rcases C.eq_empty_or_nonempty with rfl | hC
+  · have hempty : supportHalfspace (∅ : Set E) u = ∅ := by
+      ext x
+      simp [mem_supportHalfspace_iff, EReal.coe_ne_bot]
+    rw [hempty]
+    exact isClosed_empty
+  by_cases ht : support_function_primal C u = ⊤
+  · have huniv : supportHalfspace C u = Set.univ := by
+      ext x
+      simp only [mem_supportHalfspace_iff, ht, le_top, Set.mem_univ]
+    rw [huniv]
+    exact isClosed_univ
+  rw [supportHalfspace_eq_real_of_nonempty_of_ne_top hC ht]
+  exact isClosed_le (continuous_id.inner continuous_const) continuous_const
+
+/-- Every support halfspace is convex, including the empty and whole-space cases. -/
+theorem convex_supportHalfspace (C : Set E) (u : E) : Convex ℝ (supportHalfspace C u) := by
+  rcases C.eq_empty_or_nonempty with rfl | hC
+  · have hempty : supportHalfspace (∅ : Set E) u = ∅ := by
+      ext x
+      simp [mem_supportHalfspace_iff, EReal.coe_ne_bot]
+    rw [hempty]
+    exact convex_empty
+  by_cases ht : support_function_primal C u = ⊤
+  · have huniv : supportHalfspace C u = Set.univ := by
+      ext x
+      simp only [mem_supportHalfspace_iff, ht, le_top, Set.mem_univ]
+    rw [huniv]
+    exact convex_univ
+  rw [supportHalfspace_eq_real_of_nonempty_of_ne_top hC ht]
+  exact convex_halfSpace_le ((innerₗ E).flip u).isLinear (support_function_primal C u).toReal
+
 /-- The primal support function of a singleton is the extended-real inner product of its
 point with the given direction. -/
 @[simp]
@@ -117,6 +196,16 @@ theorem support_function_primal_sub_singleton_le_zero_iff {C : Set E} {u p : E} 
     have hqp : q = p := Set.mem_singleton_iff.mp hq
     subst q
     exact EReal.coe_nonpos.mpr (hinner z hz)
+
+open scoped Pointwise in
+/-- The primal support of `C` in direction `u` is bounded by the inner product of `x` with
+`u` exactly when the primal support of the translate `C - {x}` in direction `u` is nonpositive. -/
+theorem support_function_primal_le_inner_iff_sub_singleton_nonpos
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {C : Set H} {x u : H} :
+    support_function_primal C u ≤ (inner ℝ x u : EReal) ↔
+      support_function_primal (C - ({x} : Set H)) u ≤ 0 := by
+  rw [support_function_primal_sub_singleton_le_zero_iff, support_function_primal_le_iff]
+  simp only [EReal.coe_le_coe_iff, inner_sub_left, sub_nonpos]
 
 /-- The extended-real primal support function of a nonempty set in a real inner-product space
 is positively homogeneous for every bundled nonnegative scalar. -/
@@ -189,7 +278,74 @@ theorem support_function_primal_convexHull_union_apply (Q₁ Q₂ : Set E) (x : 
     _ = max (support_function_primal Q₁ x) (support_function_primal Q₂ x) :=
       le_antisymm (sup_le (le_max_left _ _) (le_max_right _ _)) (max_le le_sup_left le_sup_right)
 
+/-- The support function of the symmetric pair `{g, -g}` is `|⟪g, x⟫|`. -/
+lemma primal_pair_neg_eq_abs_inner
+    (g x : E) :
+    SupportFunction.support_function_primal ({g, -g} : Set E) x = (((|inner ℝ g x| : ℝ)) : EReal) := by
+  rw [SupportFunction.support_function_primal_apply_eq_sSup, Set.image_pair, sSup_pair]
+  have hinner_neg : inner ℝ (-g) x = - inner ℝ g x := by
+    simp
+  -- Rewrite the `-g` contribution to the support function in the same scalar normal form.
+  rw [hinner_neg, EReal.coe_neg]
+  by_cases h : 0 ≤ inner ℝ g x
+  · have hneg : -(inner ℝ g x) ≤ inner ℝ g x := by
+      linarith
+    have hneg' : (-((inner ℝ g x : ℝ) : EReal)) ≤ ((inner ℝ g x : ℝ) : EReal) := by
+      exact_mod_cast hneg
+    calc
+      max (((inner ℝ g x : ℝ)) : EReal) (-(((inner ℝ g x : ℝ)) : EReal))
+          = (((inner ℝ g x : ℝ)) : EReal) := max_eq_left hneg'
+      _ = (((|inner ℝ g x| : ℝ)) : EReal) := by rw [abs_of_nonneg h]
+  · have hle : inner ℝ g x ≤ 0 := le_of_not_ge h
+    have hneg : inner ℝ g x ≤ -(inner ℝ g x) := by
+      linarith
+    have hneg' : (((inner ℝ g x : ℝ)) : EReal) ≤ -(((inner ℝ g x : ℝ)) : EReal) := by
+      exact_mod_cast hneg
+    calc
+      max (((inner ℝ g x : ℝ)) : EReal) (-(((inner ℝ g x : ℝ)) : EReal))
+          = -(((inner ℝ g x : ℝ)) : EReal) := max_eq_right hneg'
+      _ = (((-(inner ℝ g x) : ℝ)) : EReal) := by rw [← EReal.coe_neg]
+      _ = (((|inner ℝ g x| : ℝ)) : EReal) := by
+            rw [(abs_of_nonpos hle).symm]
+
 end Primal
+
+section
+
+open scoped InnerProductSpace Pointwise
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The primal support function of a nonempty set is strictly above `-∞` in every direction. -/
+theorem bot_lt_support_function_primal (C : Set E) (hC : C.Nonempty) (u : E) :
+    (⊥ : EReal) < support_function_primal C u := by
+  obtain ⟨x, hx⟩ := hC
+  exact (EReal.bot_lt_coe _).trans_le (le_support_function_of_mem hx ((innerₗ E).flip u))
+
+/-- Scaling the direction of a real inner-product image is equivalent to taking the image of
+the scaled set in the original direction. -/
+private lemma inner_image_right_smul_eq_image_smul_set (C : Set E) (ρ : ℝ) (u : E) :
+    ((fun x : E ↦ (⟪x, ρ • u⟫_ℝ : EReal)) '' C) =
+      ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' (ρ • C)) := by
+  ext t
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨ρ • x, ⟨x, hx, rfl⟩, ?_⟩
+    simp only [real_inner_smul_left, real_inner_smul_right]
+  · rintro ⟨y, hy, rfl⟩
+    rcases hy with ⟨x, hx, rfl⟩
+    refine ⟨x, hx, ?_⟩
+    simp only [real_inner_smul_left, real_inner_smul_right]
+
+/-- Precomposing the primal support function of `C` with multiplication by `ρ` gives the
+primal support function of the dilated set `ρ • C` for every real scalar `ρ`. -/
+theorem support_function_primal_comp_smul (C : Set E) (ρ : ℝ) :
+    support_function_primal C ∘ (fun u : E ↦ ρ • u) = support_function_primal (ρ • C) := by
+  funext u
+  simp only [Function.comp_apply, support_function_primal_apply_eq_sSup]
+  exact congrArg sSup (inner_image_right_smul_eq_image_smul_set C ρ u)
+
+end
 
 /-- The primal support function of a nonempty set vanishes at direction zero. -/
 lemma support_function_primal_zero_eq_zero_of_nonempty
@@ -241,6 +397,24 @@ lemma support_function_primal_range_toReal_eq_sup_inner
   have hξ : support_function_primal (Set.range a) x = (M : EReal) := le_antisymm hupper hlower
   -- Passing to `toReal` recovers the finite attained maximum.
   simpa [M] using congrArg EReal.toReal hξ
+
+/-- The real value of the primal support function of a finite range is the supremum of the
+corresponding inner products. For an empty family, both real values are zero. -/
+lemma support_function_primal_range_toReal_eq_sSup_inner
+    {ι : Type v} [Fintype ι]
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a : ι → E) (x : E) :
+    (support_function_primal (Set.range a) x).toReal =
+      sSup (Set.range fun i : ι ↦ inner ℝ (a i) x) := by
+  classical
+  by_cases h : Nonempty ι
+  · rw [support_function_primal_range_toReal_eq_sup_inner]
+    simpa only [Finset.coe_univ, Set.image_univ] using
+      (Finset.sup'_eq_csSup_image Finset.univ Finset.univ_nonempty
+        (fun i : ι ↦ inner ℝ (a i) x))
+  · have hEmpty : IsEmpty ι := not_nonempty_iff.mp h
+    rw [Set.range_eq_empty a, support_function_primal_apply_eq_sSup, Set.image_empty,
+      sSup_empty, EReal.toReal_bot, Set.range_eq_empty, Real.sSup_empty]
 
 /-- If `s ⊆ t ⊆ closure s`, `s` is nonempty, and `t` is bounded above,
 then the two `sSup` values coincide. -/

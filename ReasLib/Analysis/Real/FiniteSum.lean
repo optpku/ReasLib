@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -153,6 +155,56 @@ theorem sqrt_sum_add_sq_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
   refine And.intro ?_ ?_
   · exact add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   · exact sum_add_sq_le_rhs_sq s a b
+
+/-- The square of a sum of two weighted terms and two error terms is bounded by
+four times the sum of their squares, with the two weighted squares bounded using the
+larger squared weight. -/
+theorem sq_weighted_four_sum_le
+    (A B x y e₀ e₁ : ℝ) :
+    (A * x + B * y + e₀ + e₁) ^ 2 ≤
+      4 * (max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) + (e₀ ^ 2 + e₁ ^ 2)) := by
+  -- Group the weighted terms and error terms, then apply the two-term square bound twice.
+  let a := A * x
+  let b := B * y
+  have hab : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) := by
+    nlinarith [sq_nonneg (a - b)]
+  have he : (e₀ + e₁) ^ 2 ≤ 2 * (e₀ ^ 2 + e₁ ^ 2) := by
+    nlinarith [sq_nonneg (e₀ - e₁)]
+  have hfour :
+      (a + b + e₀ + e₁) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2 + e₀ ^ 2 + e₁ ^ 2) := by
+    calc
+      (a + b + e₀ + e₁) ^ 2 = ((a + b) + (e₀ + e₁)) ^ 2 := by ring
+      _ ≤ 2 * ((a + b) ^ 2 + (e₀ + e₁) ^ 2) := by
+        nlinarith [sq_nonneg ((a + b) - (e₀ + e₁))]
+      _ ≤ 2 * (2 * (a ^ 2 + b ^ 2) + 2 * (e₀ ^ 2 + e₁ ^ 2)) :=
+        mul_le_mul_of_nonneg_left (add_le_add hab he) (by norm_num)
+      _ = 4 * (a ^ 2 + b ^ 2 + e₀ ^ 2 + e₁ ^ 2) := by ring
+  -- Dominate each weighted square by the shared maximum coefficient.
+  have ha : a ^ 2 ≤ max (A ^ 2) (B ^ 2) * x ^ 2 := by
+    dsimp only [a]
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
+  have hb : b ^ 2 ≤ max (A ^ 2) (B ^ 2) * y ^ 2 := by
+    dsimp only [b]
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
+  have hsquares :
+      a ^ 2 + b ^ 2 + e₀ ^ 2 + e₁ ^ 2 ≤
+        max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) + (e₀ ^ 2 + e₁ ^ 2) := by
+    calc
+      a ^ 2 + b ^ 2 + e₀ ^ 2 + e₁ ^ 2 ≤
+          (max (A ^ 2) (B ^ 2) * x ^ 2 +
+            max (A ^ 2) (B ^ 2) * y ^ 2) + e₀ ^ 2 + e₁ ^ 2 :=
+        add_le_add (add_le_add (add_le_add ha hb) (le_refl _)) (le_refl _)
+      _ = max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) +
+          (e₀ ^ 2 + e₁ ^ 2) := by ring
+  calc
+    (A * x + B * y + e₀ + e₁) ^ 2 = (a + b + e₀ + e₁) ^ 2 := by
+      simp only [a, b]
+    _ ≤ 4 * (a ^ 2 + b ^ 2 + e₀ ^ 2 + e₁ ^ 2) := hfour
+    _ ≤ 4 *
+        (max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) + (e₀ ^ 2 + e₁ ^ 2)) := by
+      exact mul_le_mul_of_nonneg_left hsquares (by norm_num)
 
 end Real
 

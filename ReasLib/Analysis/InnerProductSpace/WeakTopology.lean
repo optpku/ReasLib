@@ -5,6 +5,7 @@ import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Analysis.LocallyConvex.WeakDual
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
@@ -12,8 +13,10 @@ public import Mathlib.Data.List.TFAE
 import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.Defs.Sequences
 public import Mathlib.Topology.Metrizable.Basic
-import ReasLib.Analysis.InnerProductSpace.ClosedBall
+import ReasLib.Analysis.InnerProductSpace.Orthonormal
+import ReasLib.Analysis.InnerProductSpace.WeakConvergence
 public import ReasLib.Topology.Algebra.Module.WeakSpace
 
 public section
@@ -255,6 +258,56 @@ theorem finiteDimensional_tfae_compact_closedUnitBall
       exact weak_symm_continuous_of_finiteDimensional
         (hfd := FiniteDimensional.of_isCompact_closedBall ℝ zero_lt_one hball)
   · exact finiteDimensional_of_metrizableSpace
+
+open scoped Topology
+
+/-- Every term of a real orthonormal sequence belongs to the image of the unit sphere
+in the weak topology. -/
+private lemma orthonormal_sequence_mem_weak_unitSphere
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (e : ℕ → H) (he : Orthonormal ℝ e) :
+    ∀ n, toWeakSpace ℝ H (e n) ∈
+      ((toWeakSpace ℝ H) '' Metric.sphere (0 : H) 1 : Set (WeakSpace ℝ H)) := by
+  intro n
+  refine ⟨e n, ?_, rfl⟩
+  -- Each term of an orthonormal family has norm one.
+  simpa only [Metric.mem_sphere, dist_zero_right] using he.norm_eq_one n
+
+/-- The origin is outside the image of the norm unit sphere in the weak topology
+of a real Hilbert space. -/
+private lemma zero_not_mem_weak_unitSphere
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] :
+    (0 : WeakSpace ℝ H) ∉
+      ((toWeakSpace ℝ H) '' Metric.sphere (0 : H) 1 : Set (WeakSpace ℝ H)) := by
+  rintro ⟨x, hx, hx0⟩
+  have hzero : x = 0 := (toWeakSpace ℝ H).injective (hx0.trans (map_zero _).symm)
+  subst x
+  -- The origin has norm zero.
+  simp at hx
+
+/-- In an infinite-dimensional real Hilbert space, the image of the norm unit sphere
+in the weak topology is not sequentially closed. -/
+theorem not_isSeqClosed_image_unitSphere
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (h_infinite : ¬ FiniteDimensional ℝ H) :
+    ¬ IsSeqClosed ((toWeakSpace ℝ H) '' Metric.sphere (0 : H) 1 : Set (WeakSpace ℝ H)) := by
+  -- An orthonormal sequence lies on the unit sphere and converges weakly to zero.
+  intro h_seqClosed
+  obtain ⟨e, he⟩ := exists_orthonormal_sequence_of_not_finiteDimensional h_infinite
+  have hmem := orthonormal_sequence_mem_weak_unitSphere e he
+  have hweak : Tendsto (fun n ↦ toWeakSpace ℝ H (e n)) atTop (𝓝 (0 : WeakSpace ℝ H)) := by
+    simpa only [map_zero] using weakSeqTendsto_iff.mp (Orthonormal.weakSeqTendsto_zero he)
+  -- Sequential closedness would put the weak limit back on the unit sphere.
+  exact zero_not_mem_weak_unitSphere (h_seqClosed hmem hweak)
+
+/-- In an infinite-dimensional real Hilbert space, the unit sphere is closed in the norm
+topology and its image in the weak topology is not sequentially closed. -/
+theorem isClosed_unitSphere_and_not_isSeqClosed_image
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (h_infinite : ¬ FiniteDimensional ℝ H) :
+    IsClosed (Metric.sphere (0 : H) 1) ∧
+      ¬ IsSeqClosed ((toWeakSpace ℝ H) '' Metric.sphere (0 : H) 1 : Set (WeakSpace ℝ H)) :=
+  ⟨Metric.isClosed_sphere, not_isSeqClosed_image_unitSphere h_infinite⟩
 
 end
 
@@ -527,7 +580,8 @@ theorem evalOnWeakClosedUnitBall_norm_eq (x : H) : ‖evalOnWeakClosedUnitBall H
       rw [evalOnWeakClosedUnitBall_apply]
       change inner ℝ ((toWeakSpace ℝ H).symm (toWeakSpace ℝ H (NormedSpace.normalize x))) x = ‖x‖
       rw [LinearEquiv.symm_apply_apply, real_inner_comm]
-      exact real_inner_normalize_right x
+      rw [NormedSpace.normalize, real_inner_smul_right, real_inner_self_eq_norm_sq, pow_two,
+        ← mul_assoc, inv_mul_mul_self]
     simpa [hu] using ContinuousMap.norm_coe_le_norm (evalOnWeakClosedUnitBall H x) u
 
 /-- Evaluation embeds a real Hilbert space isometrically into the continuous functions on its

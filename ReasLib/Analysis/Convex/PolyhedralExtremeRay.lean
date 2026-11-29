@@ -2,6 +2,8 @@ module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
+public import ReasLib.Analysis.Convex.ExtremeRay.FiniteGeneration
+import ReasLib.Analysis.Convex.MinkowskiWeyl
 
 public section
 
@@ -122,3 +124,20 @@ theorem isExtremeRayOfPointedPolyhedron_of_sameRay
   -- Preserve the ambient pointed-polyhedron data and transport the recession-cone edge witness.
   exact ⟨hr.nonempty, hr.polyhedral, hr.pointed,
     isExtremeRayOfCone_of_sameRay hr.isExtremeRay hsame hr'_ne⟩
+
+/-- Every pointed polyhedral cone has a finite generating family made of
+extreme-ray generators. -/
+lemma existsExtremeRayGeneratingFamilyOfPointedPolyhedralCone
+    (C : Set (Fin n → ℝ))
+    (hC_polyhedral : is_polyhedral_cone C)
+    (hC_pointed : is_pointed ℝ C) :
+    ∃ k : ℕ, ∃ gen : Fin k → Fin n → ℝ,
+      C = Conic.finitelyGeneratedCone (R := ℝ) gen ∧
+        ∀ s : Fin k, IsExtremeRayOfCone C (gen s) := by
+  rcases finitely_generated_cone_iff_polyhedral_cone.mpr hC_polyhedral with ⟨q, R, hR⟩
+  let rays : Fin q → Fin n → ℝ := fun j i ↦ R i j
+  have hC_eq : C = Conic.finitelyGeneratedCone (R := ℝ) rays := by
+    calc
+      C = (matrix_cone R : Set (Fin n → ℝ)) := hR
+      _ = Conic.finitelyGeneratedCone (R := ℝ) rays := (Matrix.coe_columnCone_eq_hull_range rays).symm
+  exact existsExtremeRayGeneratingFamilyOfPointedFiniteCone C hC_pointed rays hC_eq

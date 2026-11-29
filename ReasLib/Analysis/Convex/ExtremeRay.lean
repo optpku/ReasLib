@@ -8,6 +8,8 @@ import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
+import Mathlib.Analysis.Convex.Extreme
+import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 
 public section
 
@@ -451,3 +453,137 @@ theorem isExtremeRayOfPolyhedron_iff {P : Set E} {r : E} :
     IsExtremeRayOfPolyhedron P r ↔ IsExtremeRayOfCone (recessionCone ℝ P) r := by
   -- This is the definitional expansion through the recession-cone wrapper.
   rfl
+
+/-- An extreme-ray generator of a polyhedron is a recession direction. -/
+theorem isExtremeRayOfPolyhedron_mem_recessionCone
+    {n : ℕ} {P : Set (Fin n → ℝ)} {r : Fin n → ℝ}
+    (hr : IsExtremeRayOfPolyhedron P r) :
+    r ∈ recessionCone ℝ P := by
+  exact IsExtremeRayOfCone.mem (isExtremeRayOfPolyhedron_iff.mp hr)
+
+variable {n : ℕ}
+
+/-- A finite family `rays` represents the extreme rays of `C` when each listed vector generates an
+extreme ray of `C`, different indices represent different rays, and every extreme ray of `C` is
+same-ray equivalent to one of the listed vectors. -/
+@[expose] def IsExtremeRayRepresentativeFamily
+    (C : Set (Fin n → ℝ))
+    {q : ℕ}
+    (rays : Fin q → Fin n → ℝ) : Prop :=
+  (∀ t : Fin q, IsExtremeRayOfCone C (rays t)) ∧
+  Pairwise (fun s t ↦ ¬ SameRay ℝ (rays s) (rays t)) ∧
+    ∀ r : Fin n → ℝ, IsExtremeRayOfCone C r → ∃ t : Fin q, SameRay ℝ r (rays t)
+
+/-- A family represents the extreme rays exactly when its members generate extreme rays,
+have pairwise distinct rays, and cover every extreme ray up to `SameRay`. -/
+theorem isExtremeRayRepresentativeFamily_iff
+    (C : Set (Fin n → ℝ))
+    {q : ℕ}
+    (rays : Fin q → Fin n → ℝ) :
+    IsExtremeRayRepresentativeFamily C rays ↔
+      (∀ t : Fin q, IsExtremeRayOfCone C (rays t)) ∧
+        Pairwise (fun s t ↦ ¬ SameRay ℝ (rays s) (rays t)) ∧
+          ∀ r : Fin n → ℝ, IsExtremeRayOfCone C r → ∃ t : Fin q, SameRay ℝ r (rays t) :=
+  Iff.rfl
+
+/-- Each member of an extreme-ray representative family generates an extreme ray. -/
+theorem IsExtremeRayRepresentativeFamily.isExtremeRay
+    {C : Set (Fin n → ℝ)}
+    {q : ℕ}
+    {rays : Fin q → Fin n → ℝ}
+    (hrays : IsExtremeRayRepresentativeFamily C rays)
+    (t : Fin q) :
+    IsExtremeRayOfCone C (rays t) :=
+  hrays.1 t
+
+/-- Members at distinct indices of an extreme-ray representative family lie on distinct rays. -/
+theorem IsExtremeRayRepresentativeFamily.not_sameRay
+    {C : Set (Fin n → ℝ)}
+    {q : ℕ}
+    {rays : Fin q → Fin n → ℝ}
+    (hrays : IsExtremeRayRepresentativeFamily C rays)
+    {s t : Fin q}
+    (hst : s ≠ t) :
+    ¬ SameRay ℝ (rays s) (rays t) :=
+  hrays.2.1 hst
+
+/-- Every extreme-ray generator lies on the same ray as a member of the representative family. -/
+theorem IsExtremeRayRepresentativeFamily.exists_sameRay
+    {C : Set (Fin n → ℝ)}
+    {q : ℕ}
+    {rays : Fin q → Fin n → ℝ}
+    (hrays : IsExtremeRayRepresentativeFamily C rays)
+    {r : Fin n → ℝ}
+    (hr : IsExtremeRayOfCone C r) :
+    ∃ t : Fin q, SameRay ℝ r (rays t) :=
+  hrays.2.2 r hr
+
+open scoped Pointwise in
+/-- If `r ≠ 0`, a convex set with affine-span direction `ℝ ∙ r`, recession cone
+`cone(r)`, and an extreme point `xbar` is exactly the translated ray through `xbar`. -/
+lemma eq_singleton_add_ray_of_extremePoint
+    {F : Set E} {r xbar : E}
+    (hF_convex : Convex ℝ F)
+    (hxbar : xbar ∈ F.extremePoints ℝ)
+    (hr_ne_zero : r ≠ 0)
+    (hF_recession :
+      recessionCone ℝ F = Conic.ray ℝ r)
+    (hF_direction : (affineSpan ℝ F).direction = ℝ ∙ r) :
+    F = {xbar} + Conic.ray ℝ r := by
+  have hxbar_mem : xbar ∈ F := hxbar.1
+  ext x
+  constructor
+  · intro hx
+    have hx_dir : x - xbar ∈ (affineSpan ℝ F).direction := by
+      simpa using
+        AffineSubspace.vsub_mem_direction (mem_affineSpan ℝ hx) (mem_affineSpan ℝ hxbar_mem)
+    have hx_span : x - xbar ∈ ℝ ∙ r := hF_direction ▸ hx_dir
+    rcases Submodule.mem_span_singleton.mp hx_span with ⟨μ, hμ⟩
+    have hx_eq : x = xbar + μ • r := by
+      calc
+        x = xbar + (x - xbar) := by abel
+        _ = xbar + μ • r := by rw [hμ]
+    have hμ_nonneg : 0 ≤ μ := by
+      by_contra hμ_neg
+      have hμ_lt : μ < 0 := lt_of_not_ge hμ_neg
+      let z : E := xbar + (-μ) • r
+      have hz_mem : z ∈ F := by
+        have hr_rec : r ∈ recessionCone ℝ F := by
+          simpa [hF_recession] using Conic.ray_self_mem (R := ℝ) r
+        -- Moving forward from the extreme point stays inside `F`.
+        exact (mem_recessionCone_iff.mp hr_rec) hxbar_mem (-μ) (neg_nonneg.mpr hμ_lt.le)
+      have hx_ne : x ≠ xbar := by
+        intro hxx
+        have hμr_zero : μ • r = 0 := by
+          simpa [hxx] using hμ
+        exact hr_ne_zero ((smul_eq_zero.mp hμr_zero).resolve_left hμ_lt.ne)
+      have hz_ne : z ≠ xbar := by
+        intro hzx
+        have hμr_zero : (-μ) • r = 0 := by
+          apply add_left_cancel (a := xbar)
+          simpa only [z, add_zero] using hzx
+        exact hr_ne_zero ((smul_eq_zero.mp hμr_zero).resolve_left (neg_ne_zero.mpr hμ_lt.ne))
+      have hmid : midpoint ℝ x z = xbar := by
+        -- The negative coefficient makes `xbar` the midpoint of `x` and the forward translate `z`.
+        rw [hx_eq]
+        dsimp [z]
+        simpa [sub_eq_add_neg] using midpoint_add_sub ℝ xbar (μ • r)
+      have hseg : xbar ∈ segment ℝ x z := by
+        rw [← hmid]
+        exact midpoint_mem_segment x z
+      have hcontra :=
+        (mem_extremePoints_iff_forall_segment.mp hxbar).2 x hx z hz_mem hseg
+      rcases hcontra with hxx | hzx
+      · exact hx_ne hxx
+      · exact hz_ne hzx
+    -- Once the coefficient is nonnegative, `x` lies on the translated singleton ray.
+    refine Set.mem_add.mpr ?_
+    refine ⟨xbar, by simp, μ • r, ?_, hx_eq.symm⟩
+    exact Conic.mem_ray_iff.mpr ⟨μ, hμ_nonneg, rfl⟩
+  · intro hx
+    rcases Set.mem_add.mp hx with ⟨y, hy, z, hz, rfl⟩
+    rcases Set.mem_singleton_iff.mp hy with rfl
+    have hz_rec : z ∈ recessionCone ℝ F := by
+      simpa [hF_recession] using hz
+    -- Any point of the translated ray is obtained by a recession step from `xbar`.
+    simpa using (mem_recessionCone_iff.mp hz_rec) hxbar_mem 1 zero_le_one

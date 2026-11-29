@@ -366,3 +366,27 @@ theorem radial_ball_clip_eq_sub_shrinkage (μ : PosReal) (x : E) :
       rw [sub_smul, one_smul]
 
 end
+
+/-- A translated dilate of a subset of `closedBall 0 R` lies in `closedBall x (r * R)`
+for every nonnegative scale `r`. -/
+theorem Metric.singleton_add_smul_subset_closedBall
+    {d : ℕ} {C : Set (Fin d → ℝ)} {R r : ℝ}
+    (hC : C ⊆ Metric.closedBall (0 : Fin d → ℝ) R) (hr : 0 ≤ r)
+    (x : Fin d → ℝ) :
+    ({x} : Set (Fin d → ℝ)) + r • C ⊆ Metric.closedBall x (r * R) := by
+  -- Rewrite points in the translated dilate as `x + r • y` and bound the displacement from `x`.
+  intro z hz
+  rcases hz with ⟨u, hu, w, hw, rfl⟩
+  simp only [Set.mem_singleton_iff] at hu
+  subst u
+  simp only [Set.mem_smul_set] at hw
+  rcases hw with ⟨v, hv, rfl⟩
+  rw [Metric.mem_closedBall, dist_eq_norm]
+  have hvR : ‖v‖ ≤ R := by
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hC hv
+  calc
+    ‖x + r • v - x‖ = ‖r • v‖ := by simp
+    _ = |r| * ‖v‖ := norm_smul _ _
+    _ ≤ r * R := by
+      rw [abs_of_nonneg hr]
+      gcongr

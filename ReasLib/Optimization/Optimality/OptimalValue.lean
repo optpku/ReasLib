@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Image
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Order.Bounds.Defs
 
 public section
@@ -35,3 +37,9 @@ theorem optimalValue_union_eq_max
     {α : Type u} (f : α → ℝ) (S₁ S₂ : Set α) :
     optimalValue f (S₁ ∪ S₂) = max (optimalValue f S₁) (optimalValue f S₂) := by
   rw [optimalValue_eq_sSup, optimalValue_eq_sSup, optimalValue_eq_sSup, Set.image_union, sSup_union]
+
+/-- The real infimum of the objective values `f x` with `x ∈ Q1` in a finite-dimensional
+real normed space. If a minimum is attained, this infimum is its value. -/
+@[expose] noncomputable def primalInfimumValue {E1 : Type*} [NormedAddCommGroup E1]
+    [NormedSpace ℝ E1] [FiniteDimensional ℝ E1] (Q1 : Set E1) (f : E1 → ℝ) : ℝ :=
+  sInf (f '' Q1)

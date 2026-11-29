@@ -121,4 +121,38 @@ theorem norm_sq_sub_norm_sq_reflection_eq_two_mul_norm_sub
       rw [norm_sub_sq_real]
       ring
 
+/-- In a real inner product space, the crossed sum of squared distances minus the uncrossed
+sum equals twice the inner product of `x - y` and `u - v`. -/
+theorem four_point_sq_norm_sub_eq_two_mul_inner (x u y v : H) :
+    ‖y - u‖ ^ 2 + ‖x - v‖ ^ 2 - (‖x - u‖ ^ 2 + ‖y - v‖ ^ 2) =
+      2 * ⟪x - y, u - v⟫_ℝ := by
+  have hinner :
+      ⟪x - y, u - v⟫_ℝ = ⟪x, u⟫_ℝ - ⟪x, v⟫_ℝ - ⟪y, u⟫_ℝ + ⟪y, v⟫_ℝ := by
+    calc
+      ⟪x - y, u - v⟫_ℝ = ⟪x, u - v⟫_ℝ - ⟪y, u - v⟫_ℝ := by
+        rw [inner_sub_left]
+      _ = (⟪x, u⟫_ℝ - ⟪x, v⟫_ℝ) - (⟪y, u⟫_ℝ - ⟪y, v⟫_ℝ) := by
+        rw [inner_sub_right, inner_sub_right]
+      _ = ⟪x, u⟫_ℝ - ⟪x, v⟫_ℝ - ⟪y, u⟫_ℝ + ⟪y, v⟫_ℝ := by ring
+  nlinarith [norm_sub_sq_real y u, norm_sub_sq_real x v, norm_sub_sq_real x u,
+    norm_sub_sq_real y v, hinner]
+
 end InnerProductSpace
+
+namespace SetValuedOperator
+
+open scoped InnerProductSpace
+
+universe u
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The four-point squared-norm inequality holds exactly when the real inner product
+of `x - y` and `u - v` is nonnegative. -/
+theorem four_point_sq_norm_inequality_iff_inner_nonneg (x u y v : H) :
+    0 ≤ ⟪x - y, u - v⟫_ℝ ↔
+      ‖y - u‖ ^ 2 + ‖x - v‖ ^ 2 ≥ ‖x - u‖ ^ 2 + ‖y - v‖ ^ 2 := by
+  have hnorm := InnerProductSpace.four_point_sq_norm_sub_eq_two_mul_inner x u y v
+  constructor <;> intro h <;> linarith only [hnorm, h]
+
+end SetValuedOperator

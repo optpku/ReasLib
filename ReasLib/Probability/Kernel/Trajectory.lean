@@ -136,4 +136,46 @@ instance isProbabilityMeasure_finiteTrajectoryMeasure (μ : Measure (X 0)) [IsPr
     Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   exact ⟨(Measure.comp_apply_univ (κ := partialTraj κ 0 n)).trans hμ₀.measure_univ⟩
 
+/-- An initial probability measure `μ₀` and history-dependent Markov kernels `κ n`
+determine a unique probability measure on the infinite trajectory space whose prefix
+marginals are obtained by transporting `μ₀` to the time-zero history and iterating the
+kernels. The Ionescu–Tulcea trajectory measure has these marginals, and uniqueness
+follows from uniqueness of the projective limit of the induced finite-dimensional laws. -/
+theorem existsUnique_probabilityMeasure_map_frestrictLe
+    (μ₀ : Measure (X 0)) [IsProbabilityMeasure μ₀]
+    (κ : (n : ℕ) → Kernel (Π i : Iic n, X i) (X (n + 1))) [∀ n, IsMarkovKernel (κ n)] :
+    ∃! μ : Measure (Π n, X n),
+      IsProbabilityMeasure μ ∧
+        ∀ n : ℕ,
+          μ.map (frestrictLe n) =
+            partialTraj κ 0 n ∘ₘ μ₀.map (piUnique (fun i : Iic 0 ↦ X i)).symm := by
+  have hμfin (a b : ℕ) (hab : a ≤ b) :
+      (finiteTrajectoryMeasure μ₀ κ b).map (frestrictLe₂ hab) =
+        finiteTrajectoryMeasure μ₀ κ a := by
+    rw [finiteTrajectoryMeasure_eq μ₀ κ b, finiteTrajectoryMeasure_eq μ₀ κ a,
+      Measure.map_comp _ _ (measurable_frestrictLe₂ hab), partialTraj_map_frestrictLe₂ 0 hab]
+  have hP := isProjectiveMeasureFamily_inducedFamily (finiteTrajectoryMeasure μ₀ κ) hμfin
+  have hlimit {ν : Measure (Π n, X n)}
+      (hν : ∀ n : ℕ, ν.map (frestrictLe n) =
+        partialTraj κ 0 n ∘ₘ μ₀.map (piUnique (fun i : Iic 0 ↦ X i)).symm) :
+      IsProjectiveLimit ν (inducedFamily (finiteTrajectoryMeasure μ₀ κ)) := by
+    refine (isProjectiveLimit_nat_iff hP ν).2 fun n ↦ ?_
+    rw [inducedFamily_Iic, finiteTrajectoryMeasure_eq]
+    exact hν n
+  refine ⟨trajMeasure μ₀ κ, ⟨inferInstance, trajMeasure_map_frestrictLe μ₀ κ⟩, ?_⟩
+  rintro ν ⟨_, hν⟩
+  exact IsProjectiveLimit.unique (hlimit hν) (hlimit (trajMeasure_map_frestrictLe μ₀ κ))
+
+/-- With initial probability measure `μ₀` and history-dependent Markov kernels `κ n`,
+the Ionescu–Tulcea trajectory measure of a cylinder over a measurable set `s` on
+coordinates `0` through `n` equals the iterated finite-dimensional law of `s`. -/
+theorem trajMeasure_apply_cylinder
+    (μ₀ : Measure (X 0)) [IsProbabilityMeasure μ₀]
+    (κ : (n : ℕ) → Kernel (Π i : Iic n, X i) (X (n + 1))) [∀ n, IsMarkovKernel (κ n)]
+    (n : ℕ) {s : Set (Π i : Iic n, X i)} (hs : MeasurableSet s) :
+    trajMeasure μ₀ κ (cylinder (Iic n) s) =
+      (partialTraj κ 0 n ∘ₘ μ₀.map (piUnique (fun i : Iic 0 ↦ X i)).symm) s := by
+  change trajMeasure μ₀ κ (frestrictLe n ⁻¹' s) = _
+  rw [← trajMeasure_map_frestrictLe μ₀ κ n, Measure.map_apply (measurable_frestrictLe n) hs]
+
 end ProbabilityTheory.Kernel

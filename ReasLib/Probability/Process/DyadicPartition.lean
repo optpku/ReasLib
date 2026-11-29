@@ -2,7 +2,11 @@ module
 
 public import ReasLib.Probability.Process.TimePartition
 public import Mathlib.Algebra.Order.Floor.Semiring
+public import ReasLib.Topology.NNReal
+import Mathlib.Algebra.Order.Group.MinMax
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -166,6 +170,23 @@ def clippedDyadicPoint (T : NNReal) (n k : ℕ) : NNReal :=
 def dyadicCeilIndex (n : ℕ) (x : NNReal) : ℕ :=
   Nat.ceil ((x : ℝ) * (2 : ℝ) ^ n)
 
+/-- The first point in the level `n` dyadic row to reach `T` has index
+`⌈(T : ℝ) * 2^n⌉₊`. -/
+theorem partitionBoundIndex_dyadic_eq_ceil (n : ℕ) (T : NNReal) :
+    partitionBoundIndex dyadicPartitionSequence n T = dyadicCeilIndex n T := by
+  unfold dyadicCeilIndex
+  apply le_antisymm
+  · have hpow : 0 < (2 : ℝ) ^ n := by positivity
+    have hdiv : (T : ℝ) ≤ (Nat.ceil ((T : ℝ) * (2 : ℝ) ^ n) : ℝ) / (2 : ℝ) ^ n :=
+      (le_div_iff₀ hpow).2 (Nat.le_ceil _)
+    apply Nat.find_min' (exists_partition_index_le_time dyadicPartitionSequence n T)
+    rw [dyadicPartitionSequence]
+    exact_mod_cast hdiv
+  · have hle := le_partitionBoundIndex_time dyadicPartitionSequence n T
+    rw [dyadicPartitionSequence] at hle
+    have hpow : 0 < (2 : NNReal) ^ n := by positivity
+    exact Nat.ceil_le.mpr (by exact_mod_cast (le_div_iff₀ hpow).mp hle)
+
 /-- The rounded-up clipped dyadic sample point attached to `x` at level
 `n`. -/
 def clippedDyadicCeilPoint (T : NNReal) (n : ℕ) (x : NNReal) : NNReal :=
@@ -301,4 +322,408 @@ lemma tendsto_clippedDyadicCeilPoint (T : NNReal) {x : NNReal} (hx : x ∈ Set.I
     (Filter.Eventually.of_forall fun n ↦ le_clippedDyadicCeilPoint T n hx)
     (Filter.Eventually.of_forall fun n ↦ clippedDyadicCeilPoint_le_add_mesh T n)
 
+/-- A dyadic grid point whose index precedes the first one reaching `T` belongs to `[0, T]`. -/
+lemma dyadicPoint_mem_Icc_of_lt_boundIndex
+    (n k : ℕ) (T : NNReal)
+    (hk : k < partitionBoundIndex dyadicPartitionSequence n T) :
+    dyadicPartitionSequence n k ∈ Set.Icc 0 T := by
+  -- Proof comment: the dyadic row starts at `0`, and every active point lies strictly before `T`.
+  constructor
+  · exact bot_le
+  · exact ((lt_partitionBoundIndex_iff dyadicPartitionSequence n k T).mp hk).le
+
+/-- The extended distance from an active dyadic grid point to its successor clipped at `T`
+is at most the mesh of the dyadic row. -/
+lemma edist_dyadicPoint_clippedNext_le_mesh
+    (n k : ℕ) (T : NNReal)
+    (hk : k < partitionBoundIndex dyadicPartitionSequence n T) :
+    edist (dyadicPartitionSequence n k)
+        (partitionNextPointUpTo dyadicPartitionSequence n k T) ≤
+      partitionMesh dyadicPartitionSequence n := by
+  let P := dyadicPartitionSequence
+  have hleft : P n k ≤ partitionNextPointUpTo P n k T := by
+    rw [partitionNextPointUpTo]
+    refine le_min ?_ ?_
+    · exact le_of_lt ((instStrictMono_of_isAdmissiblePartitionSequence P n)
+        (Nat.lt_succ_self k))
+    · exact ((lt_partitionBoundIndex_iff dyadicPartitionSequence n k T).mp hk).le
+  have hright : partitionNextPointUpTo P n k T ≤ P n (k + 1) := by
+    -- Proof comment: truncation by `min T` can only move the successor point to the left.
+    rw [partitionNextPointUpTo]
+    exact min_le_left _ _
+  have hdist :
+      edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := by
+    have hsucc : P n k < P n (k + 1) := by
+      exact (instStrictMono_of_isAdmissiblePartitionSequence P n) (Nat.lt_succ_self k)
+    rw [edist_nndist, edist_nndist, NNReal.nndist_eq, NNReal.nndist_eq,
+      tsub_eq_zero_of_le hleft, tsub_eq_zero_of_le (le_of_lt hsucc), max_eq_right, max_eq_right]
+    · exact_mod_cast tsub_le_tsub_right hright _
+    · simp
+    · simp
+  calc
+    edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := hdist
+    _ ≤ partitionMesh P n := by
+      rw [partitionMesh]
+      exact le_iSup (fun j ↦ edist (P n j) (P n (j + 1))) k
+
+/-- If the horizon is itself a dyadic partition point, then the dyadic
+truncation index is exactly that point's index. -/
+lemma partitionBoundIndex_eq_of_dyadicPartitionPoint
+    (n k : ℕ) :
+    partitionBoundIndex dyadicPartitionSequence n
+        (dyadicPartitionSequence n k) = k := by
+  have hstrict : StrictMono (dyadicPartitionSequence n) :=
+    dyadicPartitionSequence_isAdmissible.strictMono n
+  apply Nat.le_antisymm
+  · -- Proof comment: the `k`-th dyadic partition point already reaches the horizon.
+    simpa [partitionBoundIndex] using
+      (Nat.find_min'
+        (exists_partition_index_le_time dyadicPartitionSequence n
+          (dyadicPartitionSequence n k))
+        (show
+          dyadicPartitionSequence n k ≤
+            dyadicPartitionSequence n k from le_rfl))
+  · -- Proof comment: every smaller index stays strictly before the `k`-th dyadic partition point.
+    exact Nat.le_of_not_gt fun hklt ↦
+      (not_lt_of_ge
+        (le_partitionBoundIndex_time dyadicPartitionSequence n
+          (dyadicPartitionSequence n k)))
+        (hstrict hklt)
+
+/-- A coarse dyadic endpoint reappears in every finer dyadic row at the
+explicit refinement index `2 ^ (n - m) * i`. -/
+lemma dyadicRefinementIndex_spec
+    (m i n : ℕ) (hmn : m ≤ n) :
+    dyadicPartitionSequence n (2 ^ (n - m) * i) =
+      dyadicPartitionSequence m i := by
+  induction hmn with
+  | refl =>
+      -- Proof comment: on the same dyadic row, the refinement index is the original index.
+      simp
+  | @step n hmn ih =>
+      have hindex :
+          2 ^ ((n + 1) - m) * i = 2 * (2 ^ (n - m) * i) := by
+        simp [Nat.succ_sub hmn, pow_succ, Nat.mul_left_comm, Nat.mul_comm]
+      have hstep :
+          dyadicPartitionSequence (n + 1)
+              (2 * (2 ^ (n - m) * i)) =
+            dyadicPartitionSequence n (2 ^ (n - m) * i) := by
+        rw [dyadicPartitionSequence, dyadicPartitionSequence]
+        rw [pow_succ, Nat.cast_mul, div_eq_mul_inv, div_eq_mul_inv, mul_inv_rev]
+        calc
+          ((2 : NNReal) * ↑(2 ^ (n - m) * i)) * ((2 : NNReal)⁻¹ * ((2 : NNReal) ^ n)⁻¹)
+              = ↑(2 ^ (n - m) * i) *
+                  ((2 : NNReal) * (2 : NNReal)⁻¹ * ((2 : NNReal) ^ n)⁻¹) := by
+                    ac_rfl
+          _ = ↑(2 ^ (n - m) * i) * ((2 : NNReal) ^ n)⁻¹ := by
+                simp
+          _ = ↑(2 ^ (n - m) * i) / (2 : NNReal) ^ n := by
+                rw [div_eq_mul_inv]
+      -- Proof comment: each refinement step doubles the index while preserving the endpoint.
+      rw [hindex]
+      exact hstep.trans ih
+
+/-- After reindexing a coarse dyadic endpoint into a finer row, the next
+clipped successor still lies within one dyadic mesh width of that coarse endpoint. -/
+lemma edist_coarseDyadicEndpoint_clippedNext_le_mesh
+    (m i n : ℕ) (T : NNReal) (hmn : m ≤ n)
+    (hiT : dyadicPartitionSequence m i < T) :
+    edist (dyadicPartitionSequence m i)
+        (partitionNextPointUpTo dyadicPartitionSequence n
+          (2 ^ (n - m) * i) T) ≤
+      partitionMesh dyadicPartitionSequence n := by
+  let P := dyadicPartitionSequence
+  let j := 2 ^ (n - m) * i
+  have hjEq : P n j = P m i :=
+    dyadicRefinementIndex_spec m i n hmn
+  have hjT : P n j < T := by
+    simpa [j, hjEq] using hiT
+  have hjBound : j < partitionBoundIndex P n T :=
+    (lt_partitionBoundIndex_iff dyadicPartitionSequence n j T).mpr hjT
+  -- Proof comment: rewrite the coarse endpoint through its explicit refinement index and use the
+  -- one-mesh control for a single dyadic partition point.
+  simpa [P, j, hjEq] using
+    edist_dyadicPoint_clippedNext_le_mesh n j T hjBound
+
+/-- The terminal row index for a dyadic mesh of level `n` on `[0, T]` is
+`⌈T⌉ · 2^n`. -/
+def dyadicCutoff (T : NNReal) (n : ℕ) : ℕ :=
+  Nat.ceil (T : ℝ) * 2 ^ n
+
+/-- The right-dyadic index of `t ≤ T` is bounded by the terminal row index
+`⌈T⌉ · 2^n`. -/
+lemma dyadicCeilIndex_le_cutoff {t T : NNReal} (htT : t ≤ T) (n : ℕ) :
+    dyadicCeilIndex n t ≤ dyadicCutoff T n := by
+  -- Proof comment: `t ≤ T ≤ ⌈T⌉`, so after scaling by `2^n` the ceil-index for `t` is bounded by
+  -- the terminal cutoff index.
+  unfold dyadicCutoff dyadicCeilIndex
+  refine Nat.ceil_le.mpr ?_
+  have hpow_nonneg : 0 ≤ (2 : ℝ) ^ n := by positivity
+  calc
+    (t : ℝ) * (2 : ℝ) ^ n ≤ (T : ℝ) * (2 : ℝ) ^ n := by
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast htT) hpow_nonneg
+    _ ≤ (Nat.ceil (T : ℝ) : ℝ) * (2 : ℝ) ^ n := by
+      exact mul_le_mul_of_nonneg_right (Nat.le_ceil (T : ℝ)) hpow_nonneg
+    _ = ((Nat.ceil (T : ℝ) * 2 ^ n : ℕ) : ℝ) := by
+      simp [Nat.cast_mul, Nat.cast_pow]
+
+/-- The clipped dyadic row point at the cutoff equals the terminal time `T`. -/
+lemma clippedDyadicPoint_cutoff (T : NNReal) (n : ℕ) :
+    clippedDyadicPoint T n (dyadicCutoff T n) = T := by
+  exact clippedDyadicPoint_eq_time_of_le_ceil T n _ (dyadicCeilIndex_le_cutoff le_rfl n)
+
+/-- A clipped dyadic row point at level `m` is preserved at level `m + r` when
+its index is multiplied by `2^r`. -/
+lemma clippedDyadicPoint_refine
+    (T : NNReal) (m r k : ℕ) :
+    clippedDyadicPoint T (m + r) (k * 2 ^ r) = clippedDyadicPoint T m k := by
+  induction r generalizing k with
+  | zero =>
+      -- Proof comment: no refinement means no change in the row or the index.
+      simp
+  | succ r ihr =>
+      -- Proof comment: peel off one refinement step, rewrite the rescaled index as an even
+      -- index, and then invoke the one-step compatibility lemma.
+      calc
+        clippedDyadicPoint T (m + r.succ) (k * 2 ^ r.succ)
+            = clippedDyadicPoint T ((m + r) + 1) (2 * (k * 2 ^ r)) := by
+                have hk :
+                    k * 2 ^ r.succ = 2 * (k * 2 ^ r) := by
+                  simp [pow_succ, Nat.mul_left_comm, Nat.mul_comm]
+                rw [hk, Nat.add_succ]
+        _ = clippedDyadicPoint T (m + r) (k * 2 ^ r) := by
+              exact (clippedDyadicPoint_refine_even T (m + r) (k * 2 ^ r)).symm
+        _ = clippedDyadicPoint T m k := ihr k
+
+/-- Every clipped right-dyadic approximation belongs to `[0, T]`. -/
+lemma clippedDyadicCeilPoint_mem_Icc (T : NNReal) (n : ℕ) (t : NNReal) :
+    clippedDyadicCeilPoint T n t ∈ Set.Icc 0 T :=
+  clippedDyadicPoint_mem_Icc T n (dyadicCeilIndex n t)
+
+/-- A clipped right-dyadic approximation is the minimum of the horizon
+and the scalar right-dyadic approximation. -/
+lemma clippedDyadicCeilPoint_eq_min (T : NNReal) (n : ℕ) (t : NNReal) :
+    clippedDyadicCeilPoint T n t = min T (NNReal.dyadicRightApprox t n) :=
+  rfl
+
+/-- For `t ≤ T`, the clipped right-dyadic sample of `t` at level `m ≤ N`
+occurs on row `N` at the index obtained by scaling the coarse index by `2^(N - m)`.
+This index is at most the cutoff of row `N`. -/
+lemma clippedDyadicCeilPoint_embed
+    {t T : NNReal} (htT : t ≤ T) {m N : ℕ} (hmN : m ≤ N) :
+    let k := dyadicCeilIndex m t * 2 ^ (N - m)
+    k ≤ dyadicCutoff T N ∧
+      clippedDyadicPoint T N k = clippedDyadicCeilPoint T m t := by
+  let j : ℕ := dyadicCeilIndex m t
+  let k : ℕ := j * 2 ^ (N - m)
+  have hj_le : j ≤ dyadicCutoff T m := by
+    -- Proof comment: the coarse right-dyadic approximant index already lies below the clipped row
+    -- cutoff on the finite horizon.
+    exact dyadicCeilIndex_le_cutoff htT m
+  have hk_le : k ≤ dyadicCutoff T N := by
+    have hk_le' : j * 2 ^ (N - m) ≤ dyadicCutoff T m * 2 ^ (N - m) :=
+      Nat.mul_le_mul_right (2 ^ (N - m)) hj_le
+    have hcutoff_refine :
+        dyadicCutoff T m * 2 ^ (N - m) = dyadicCutoff T N := by
+      unfold dyadicCutoff
+      calc
+        Nat.ceil ↑T * 2 ^ m * 2 ^ (N - m)
+            = Nat.ceil ↑T * (2 ^ m * 2 ^ (N - m)) := by rw [Nat.mul_assoc]
+        _ = Nat.ceil ↑T * 2 ^ (m + (N - m)) := by rw [← pow_add]
+        _ = Nat.ceil ↑T * 2 ^ N := by rw [Nat.add_sub_of_le hmN]
+    exact hk_le'.trans_eq hcutoff_refine
+  have hk_eq : clippedDyadicPoint T N k = clippedDyadicCeilPoint T m t := by
+    -- Proof comment: the fine-row sample at the rescaled index collapses back to the coarse
+    -- clipped approximant via the refinement lemma.
+    calc
+      clippedDyadicPoint T N k = clippedDyadicPoint T m j := by
+        simpa only [k, Nat.add_sub_of_le hmN] using clippedDyadicPoint_refine T m (N - m) j
+      _ = clippedDyadicCeilPoint T m t := by
+        rfl
+  exact ⟨hk_le, hk_eq⟩
+
+/-- Two successive clipped dyadic row points are separated by at most one mesh
+length `2^{-n}`, at every row index. -/
+lemma dist_clippedDyadicPoint_succ_le_mesh (T : NNReal) (n k : ℕ) :
+    dist (clippedDyadicPoint T n (k + 1)) (clippedDyadicPoint T n k) ≤ (1 : ℝ) / (2 : ℝ) ^ n := by
+  have hmin :
+      |min (T : ℝ) ((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+          min (T : ℝ) ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)| ≤
+        |((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+          ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)| := by
+    calc
+      |min (T : ℝ) ((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+          min (T : ℝ) ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)|
+          ≤ max
+              |(T : ℝ) - (T : ℝ)|
+              |((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+                ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)| := by
+              simpa using
+                abs_min_sub_min_le_max
+                  (T : ℝ)
+                  ((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)
+                  (T : ℝ)
+                  ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)
+      _ = |((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+            ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ)| := by
+            simp
+  have hraw_eq :
+      ((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+          ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) =
+        (1 : ℝ) / (2 : ℝ) ^ n := by
+    push_cast
+    ring
+  have hraw_nonneg :
+      0 ≤
+        ((((k + 1 : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) -
+          ((((k : ℕ) : NNReal) / (2 : NNReal) ^ n : NNReal) : ℝ) := by
+    rw [hraw_eq]
+    positivity
+  -- Proof comment: clipping by `min T` is 1-Lipschitz, so the row increment cannot exceed the
+  -- mesh size of the unclipped dyadic grid.
+  rw [NNReal.dist_eq]
+  simp only [clippedDyadicPoint, dyadicPartitionSequence, NNReal.coe_min]
+  exact (hmin.trans_eq <| by rw [abs_of_nonneg hraw_nonneg, hraw_eq])
+
+/-- The rounded-up dyadic index at level `n + 1` is either twice the index at
+level `n` or its immediate predecessor. -/
+lemma dyadicCeilIndex_refine_bounds (t : NNReal) (n : ℕ) :
+    dyadicCeilIndex (n + 1) t ≤ 2 * dyadicCeilIndex n t ∧
+      2 * dyadicCeilIndex n t ≤ dyadicCeilIndex (n + 1) t + 1 := by
+  refine ⟨dyadicCeilIndex_succ_le_double t n, ?_⟩
+  unfold dyadicCeilIndex
+  let x : ℝ := (t : ℝ) * (2 : ℝ) ^ n
+  have hx_nonneg : 0 ≤ x := by
+    dsimp [x]
+    positivity
+  have hrefine :
+      ((t : ℝ) * (2 : ℝ) ^ (n + 1)) = 2 * x := by
+    -- Proof comment: the refined dyadic scale is just the coarse scale multiplied by `2`.
+    dsimp [x]
+    rw [pow_succ]
+    ring
+  -- Proof comment: the strict upper bound `⌈x⌉ < x + 1` implies
+  -- `2⌈x⌉ < ⌈2x⌉ + 2`, which is the same as `2⌈x⌉ ≤ ⌈2x⌉ + 1` for naturals.
+  rw [hrefine]
+  have hceil_lt : ((Nat.ceil x : ℝ)) < x + 1 := Nat.ceil_lt_add_one hx_nonneg
+  have hdouble_lt :
+      (2 * (Nat.ceil x : ℝ)) < (Nat.ceil (2 * x) : ℝ) + 2 := by
+    have hleft : (2 * (Nat.ceil x : ℝ)) < 2 * x + 2 := by
+      linarith
+    have hright : 2 * x + 2 ≤ (Nat.ceil (2 * x) : ℝ) + 2 :=
+      add_le_add_left (Nat.le_ceil (2 * x)) 2
+    exact lt_of_lt_of_le hleft hright
+  have hdouble_nat : 2 * Nat.ceil x < Nat.ceil (2 * x) + 2 := by
+    exact_mod_cast hdouble_lt
+  have hsucc : 2 * Nat.ceil x < (Nat.ceil (2 * x) + 1).succ := by
+    exact hdouble_nat
+  exact Nat.lt_succ_iff.mp hsucc
+
+/-- For ordered times separated by at most one mesh length, their rounded-up
+dyadic indices at that level differ by at most one. -/
+lemma dyadicCeilIndex_le_succ_of_dist_le
+    {s t : NNReal} {n : ℕ}
+    (hst : s ≤ t)
+    (hclose : dist s t ≤ (1 : ℝ) / (2 : ℝ) ^ n) :
+    dyadicCeilIndex n t ≤ dyadicCeilIndex n s + 1 := by
+  unfold dyadicCeilIndex
+  have hpow_nonneg : 0 ≤ (2 : ℝ) ^ n := by
+    positivity
+  have hst_real : (s : ℝ) ≤ t := by
+    exact_mod_cast hst
+  have hdist_eq : dist s t = (t : ℝ) - s := by
+    rw [NNReal.dist_eq, abs_of_nonpos]
+    · ring
+    · exact sub_nonpos.mpr hst_real
+  have hsub_le : (t : ℝ) - s ≤ (1 : ℝ) / (2 : ℝ) ^ n := by
+    simpa [hdist_eq] using hclose
+  have hmul_le : (t : ℝ) * (2 : ℝ) ^ n ≤ (s : ℝ) * (2 : ℝ) ^ n + 1 := by
+    have hscaled := mul_le_mul_of_nonneg_right hsub_le hpow_nonneg
+    have hpow_pos : 0 < (2 : ℝ) ^ n := by
+      positivity
+    have hpow_ne : (2 : ℝ) ^ n ≠ 0 := hpow_pos.ne'
+    have hunit : ((1 : ℝ) / (2 : ℝ) ^ n) * (2 : ℝ) ^ n = 1 := by
+      field_simp [hpow_ne]
+    have hscaled' : ((t : ℝ) - s) * (2 : ℝ) ^ n ≤ 1 := by
+      simpa [hunit] using hscaled
+    nlinarith
+  -- Proof comment: after scaling by `2^n`, a one-mesh time gap becomes a difference of at most
+  -- `1`, so the ceiling indices can differ by at most one.
+  have hs_nonneg : 0 ≤ (s : ℝ) * (2 : ℝ) ^ n := by
+    positivity
+  exact le_trans (Nat.ceil_mono hmul_le) <|
+    by simpa using (Nat.ceil_add_natCast hs_nonneg 1).le
+
 end TimePartition
+
+/-- The predecessor dyadic partition point lies in `[0,T]`. -/
+lemma dyadicPartitionPredecessorPoint_le_time
+    (n : ℕ) (T : NNReal) :
+    TimePartition.dyadicBoundaryPoint T n ≤ T := by
+  rcases Nat.eq_zero_or_pos (partitionBoundIndex TimePartition.dyadicPartitionSequence n T) with
+    hidx | hidx
+  · -- Proof comment: if the truncation index is `0`, admissibility forces `T = 0`, so the
+    -- predecessor point is the initial point.
+    have hT0 : T = 0 := by
+      have hle0 : T ≤ TimePartition.dyadicPartitionSequence n 0 := by
+        simpa [hidx] using
+          le_partitionBoundIndex_time TimePartition.dyadicPartitionSequence n T
+      have hle0' : T ≤ 0 := by
+        simpa [TimePartition.dyadicPartitionSequence] using hle0
+      exact le_antisymm hle0' bot_le
+    have hidx0 : partitionBoundIndex TimePartition.dyadicPartitionSequence n 0 = 0 := by
+      simpa [hT0] using hidx
+    simp [TimePartition.dyadicBoundaryPoint, hidx0, hT0, TimePartition.dyadicPartitionSequence]
+  · -- Proof comment: otherwise the predecessor is exactly the partition point just before the
+    -- first dyadic endpoint that reaches `T`.
+    obtain ⟨k, hk⟩ :
+        ∃ k : ℕ, partitionBoundIndex TimePartition.dyadicPartitionSequence n T = k + 1 :=
+      ⟨partitionBoundIndex TimePartition.dyadicPartitionSequence n T - 1,
+        (Nat.sub_add_cancel hidx).symm⟩
+    have hk_lt : k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T := by
+      rw [hk]
+      exact Nat.lt_succ_self k
+    have hk_time : TimePartition.dyadicPartitionSequence n k < T :=
+      (lt_partitionBoundIndex_iff TimePartition.dyadicPartitionSequence n _ _).mp hk_lt
+    have hpred : TimePartition.dyadicBoundaryPoint T n = TimePartition.dyadicPartitionSequence n k := by
+      simp [TimePartition.dyadicBoundaryPoint, hk]
+    simpa [hpred] using le_of_lt hk_time
+
+/-- The predecessor dyadic partition point lies within one dyadic mesh
+width of the horizon. -/
+lemma dyadicPartitionPredecessorPointWithinMesh
+    (n : ℕ) (T : NNReal) :
+    edist (TimePartition.dyadicBoundaryPoint T n) T ≤
+      partitionMesh TimePartition.dyadicPartitionSequence n := by
+  rcases Nat.eq_zero_or_pos (partitionBoundIndex TimePartition.dyadicPartitionSequence n T) with
+    hidx | hidx
+  · -- Proof comment: if the truncation index is `0`, then `T = 0`, so the distance vanishes.
+    have hT0 : T = 0 := by
+      have hle0 : T ≤ TimePartition.dyadicPartitionSequence n 0 := by
+        simpa [hidx] using
+          le_partitionBoundIndex_time TimePartition.dyadicPartitionSequence n T
+      have hle0' : T ≤ 0 := by
+        simpa [TimePartition.dyadicPartitionSequence] using hle0
+      exact le_antisymm hle0' bot_le
+    have hidx0 : partitionBoundIndex TimePartition.dyadicPartitionSequence n 0 = 0 := by
+      simpa [hT0] using hidx
+    simp [TimePartition.dyadicBoundaryPoint, hidx0, hT0, TimePartition.dyadicPartitionSequence]
+  · -- Proof comment: identify the predecessor with the dyadic endpoint just before the first
+    -- endpoint beyond `T`, so the one-mesh interval estimate applies directly.
+    obtain ⟨k, hk⟩ :
+        ∃ k : ℕ, partitionBoundIndex TimePartition.dyadicPartitionSequence n T = k + 1 :=
+      ⟨partitionBoundIndex TimePartition.dyadicPartitionSequence n T - 1,
+        (Nat.sub_add_cancel hidx).symm⟩
+    have hk_lt : k < partitionBoundIndex TimePartition.dyadicPartitionSequence n T := by
+      rw [hk]
+      exact Nat.lt_succ_self k
+    have hT_le_next : T ≤ TimePartition.dyadicPartitionSequence n (k + 1) := by
+      simpa [hk] using
+        le_partitionBoundIndex_time TimePartition.dyadicPartitionSequence n T
+    have hpred : TimePartition.dyadicBoundaryPoint T n = TimePartition.dyadicPartitionSequence n k := by
+      simp [TimePartition.dyadicBoundaryPoint, hk]
+    have hnext :
+        partitionNextPointUpTo TimePartition.dyadicPartitionSequence n k T = T := by
+      rw [partitionNextPointUpTo, min_eq_right hT_le_next]
+    simpa [hpred, hnext] using
+      TimePartition.edist_dyadicPoint_clippedNext_le_mesh n k T hk_lt

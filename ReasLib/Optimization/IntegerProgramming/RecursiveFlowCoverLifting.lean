@@ -209,3 +209,152 @@ theorem flow_cover_recursive_lifting_eq_lifting_function
   exact
     flowCoverRecursiveLiftingFunction_eq_of_le
       b coverCapacity liftCapacity α β hsuper hvalid hi hz
+
+/-- Agreement with a superadditive reference function is preserved by a one-step update whose
+affine cost is valid on the effective interval `[0, min aᵢ b]`. -/
+theorem flowCoverRecursiveStep_eq_of_cappedValid
+    {b aᵢ : ℝ} {f g : ℝ → ℝ} {αᵢ βᵢ z : ℝ}
+    (hsuper : SequenceIndependentLifting.is_superadditive_on_Icc f b)
+    (heq : Set.EqOn g f (Set.Icc (0 : ℝ) b))
+    (hvalid : ∀ y ∈ Set.Icc (0 : ℝ) (min aᵢ b), αᵢ * y + βᵢ ≤ g y)
+    (hz : z ∈ Set.Icc (0 : ℝ) b) :
+    flow_cover_recursive_lifting_step b aᵢ g αᵢ βᵢ z = f z := by
+  have hlower :
+      ∀ v ∈ flow_cover_recursive_lifting_step_values b aᵢ g αᵢ βᵢ z, f z ≤ v := by
+    intro v hv
+    rcases mem_flow_cover_recursive_lifting_step_values_iff.mp hv with
+      ⟨p, hp, hz_add, rfl⟩
+    rcases mem_one_step_flow_set_iff.mp hp with ⟨hx, hy_nonneg, hy_capacity⟩
+    rcases hx with hx | hx
+    · have hy_zero : p.2 0 = 0 := by
+        apply le_antisymm
+        · simpa [hx] using hy_capacity
+        · exact hy_nonneg
+      -- On the zero selector branch the candidate is exactly the current profile value.
+      simp [hx, hy_zero, (heq hz).symm]
+    · have hy_le_capacity : p.2 0 ≤ aᵢ := by
+        simpa [hx] using hy_capacity
+      have hy_le_rhs : p.2 0 ≤ b := by
+        linarith [hz.1, hz_add.2]
+      have hy : p.2 0 ∈ Set.Icc (0 : ℝ) (min aᵢ b) :=
+        ⟨hy_nonneg, le_min hy_le_capacity hy_le_rhs⟩
+      have hseparate : f z ≤ f (z + p.2 0) - f (p.2 0) := by
+        linarith [hsuper hz ⟨hy_nonneg, hy_le_rhs⟩ hz_add]
+      -- Agreement transports both profile values, and capped validity removes the affine cost.
+      calc
+        f z ≤ f (z + p.2 0) - f (p.2 0) := hseparate
+        _ = g (z + p.2 0) - g (p.2 0) := by rw [heq hz_add, heq ⟨hy_nonneg, hy_le_rhs⟩]
+        _ ≤ g (z + p.2 0) - (αᵢ * p.2 0 + βᵢ * p.1 0) := by
+          rw [hx]
+          simpa using sub_le_sub_left (hvalid (p.2 0) hy) (g (z + p.2 0))
+  have hbdd : BddBelow (flow_cover_recursive_lifting_step_values b aᵢ g αᵢ βᵢ z) :=
+    ⟨f z, hlower⟩
+  have hf_mem : f z ∈ flow_cover_recursive_lifting_step_values b aᵢ g αᵢ βᵢ z := by
+    refine mem_flow_cover_recursive_lifting_step_values_iff.mpr ?_
+    refine ⟨((fun _ : Fin 1 ↦ (0 : ℝ)), fun _ : Fin 1 ↦ (0 : ℝ)),
+      zero_mem_one_step_flow_set aᵢ, ?_, ?_⟩
+    · simpa using hz
+    · simpa using (heq hz).symm
+  have hnonempty :
+      (flow_cover_recursive_lifting_step_values b aᵢ g αᵢ βᵢ z).Nonempty :=
+    ⟨f z, hf_mem⟩
+  -- The zero candidate attains the lower bound established for every feasible candidate.
+  rw [flow_cover_recursive_lifting_step_eq]
+  exact le_antisymm (csInf_le hbdd hf_mem) (le_csInf hnonempty hlower)
+
+/-- Capped one-step validity preserves agreement of every bounded recursive stage with a
+superadditive reference profile. -/
+theorem flowCoverRecursive_eq_of_cappedValid
+    {t m : ℕ} (b : ℝ) (coverCapacity : Fin t → ℝ)
+    (liftCapacity α β : Fin m → ℝ)
+    (hsuper :
+      SequenceIndependentLifting.is_superadditive_on_Icc
+        (flow_cover_lifting_function
+          b
+          (flow_cover_excess coverCapacity b Finset.univ)
+          coverCapacity)
+        b)
+    (hvalid :
+      ∀ i : Fin m,
+        OneStepLifting.cappedCriterion
+          b
+          (liftCapacity i)
+          (flow_cover_recursive_lifting_function b coverCapacity liftCapacity α β i)
+          (α i)
+          (β i))
+    {k : ℕ} (hk : k ≤ m) :
+    Set.EqOn
+      (flow_cover_recursive_lifting_function b coverCapacity liftCapacity α β k)
+      (flow_cover_lifting_function
+        b
+        (flow_cover_excess coverCapacity b Finset.univ)
+        coverCapacity)
+      (Set.Icc (0 : ℝ) b) := by
+  induction k with
+  | zero =>
+      -- The recursive family starts at the canonical lifting profile.
+      intro z hz
+      simp only [flow_cover_recursive_lifting_function_zero]
+  | succ k ih =>
+      have hklt : k < m := Nat.lt_of_succ_le hk
+      have hk_le : k ≤ m := Nat.le_of_lt hklt
+      intro z hz
+      rw [flow_cover_recursive_lifting_function_succ b coverCapacity liftCapacity α β hklt]
+      -- The capped step lemma closes the successor using the induction hypothesis on `[0,b]`.
+      exact
+        flowCoverRecursiveStep_eq_of_cappedValid
+          hsuper (ih hk_le) (hvalid ⟨k, hklt⟩).1 hz
+
+/-- Capped validity against one common superadditive profile keeps every sequential recursive
+stage equal to that profile. -/
+theorem flowCoverRecursive_eq_of_commonCappedValid
+    {t m : ℕ} (b : ℝ) (coverCapacity : Fin t → ℝ)
+    (liftCapacity α β : Fin m → ℝ)
+    (hsuper :
+      SequenceIndependentLifting.is_superadditive_on_Icc
+        (flow_cover_lifting_function
+          b
+          (flow_cover_excess coverCapacity b Finset.univ)
+          coverCapacity)
+        b)
+    (hcommon :
+      ∀ i : Fin m,
+        OneStepLifting.cappedCriterion
+          b
+          (liftCapacity i)
+          (flow_cover_lifting_function
+            b
+            (flow_cover_excess coverCapacity b Finset.univ)
+            coverCapacity)
+          (α i)
+          (β i))
+    {k : ℕ} (hk : k ≤ m) :
+    Set.EqOn
+      (flow_cover_recursive_lifting_function b coverCapacity liftCapacity α β k)
+      (flow_cover_lifting_function
+        b
+        (flow_cover_excess coverCapacity b Finset.univ)
+        coverCapacity)
+      (Set.Icc (0 : ℝ) b) := by
+  induction k with
+  | zero =>
+      -- The recursive construction starts at the common profile.
+      intro z hz
+      simp only [flow_cover_recursive_lifting_function_zero]
+  | succ k ih =>
+      have hklt : k < m := Nat.lt_of_succ_le hk
+      have hk_le : k ≤ m := Nat.le_of_lt hklt
+      have heq := ih hk_le
+      have hstage :
+          OneStepLifting.cappedCriterion
+            b
+            (liftCapacity ⟨k, hklt⟩)
+            (flow_cover_recursive_lifting_function b coverCapacity liftCapacity α β k)
+            (α ⟨k, hklt⟩)
+            (β ⟨k, hklt⟩) := by
+        -- Transport the common criterion to the current recursive profile.
+        exact (OneStepLifting.cappedCriterion_congr heq).mpr (hcommon ⟨k, hklt⟩)
+      intro z hz
+      rw [flow_cover_recursive_lifting_function_succ b coverCapacity liftCapacity α β hklt]
+      -- Capped validity and superadditivity identify the next recursive update pointwise.
+      exact flowCoverRecursiveStep_eq_of_cappedValid hsuper heq hstage.1 hz

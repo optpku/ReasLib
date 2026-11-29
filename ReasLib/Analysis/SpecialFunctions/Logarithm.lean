@@ -134,6 +134,93 @@ lemma iteratedDeriv_two_log_comp_of_pos {F : ℝ → ℝ} {α : ℝ}
           field_simp [hF_pos.ne']
           ring
 
+/-- For a sequence `Δ` positive through index `N + 1`, summing the logarithms of the
+consecutive ratios `Δ k / Δ (k + 1)` from `0` through `N` gives the logarithm of
+the endpoint ratio `Δ 0 / Δ (N + 1)`. -/
+theorem sum_range_log_div_eq_log_div
+    (N : ℕ) (Δ : ℕ → ℝ) (hΔ_pos : ∀ k ≤ N + 1, 0 < Δ k) :
+    Finset.sum (Finset.range (N + 1)) (fun k ↦ Real.log (Δ k / Δ (k + 1))) =
+      Real.log (Δ 0 / Δ (N + 1)) := by
+  calc
+    Finset.sum (Finset.range (N + 1)) (fun k ↦ Real.log (Δ k / Δ (k + 1))) =
+        Finset.sum (Finset.range (N + 1)) (fun k ↦ Real.log (Δ k) - Real.log (Δ (k + 1))) := by
+          refine Finset.sum_congr rfl ?_
+          intro k hk
+          simpa using
+            (Real.log_div
+              (hΔ_pos k (Nat.le_trans (Nat.le_of_lt_succ <| Finset.mem_range.mp hk) <|
+                Nat.le_succ N)).ne'
+              (hΔ_pos (k + 1) (Nat.succ_le_succ <| Nat.le_of_lt_succ <|
+                Finset.mem_range.mp hk)).ne')
+    _ = Real.log (Δ 0) - Real.log (Δ (N + 1)) := by
+          simpa using Finset.sum_range_sub' (fun k ↦ Real.log (Δ k)) (N + 1)
+    _ = Real.log (Δ 0 / Δ (N + 1)) := by
+          symm
+          simpa using
+            (Real.log_div (hΔ_pos 0 <| Nat.zero_le (N + 1)).ne' (hΔ_pos (N + 1) <|
+              Nat.le_refl _).ne')
+
+/-- If `Δ` is positive through index `N + 1` and each cost `j k` through index `N`
+is at most `c + a * Real.log (Δ k / Δ (k + 1))`, the total cost is at most
+`(N + 1) * c + a * Real.log (Δ 0 / Δ (N + 1))`. -/
+theorem sum_range_le_const_add_mul_log_ratio
+    (N : ℕ) (j Δ : ℕ → ℝ) (c a : ℝ)
+    (hΔ_pos : ∀ k ≤ N + 1, 0 < Δ k)
+    (hj_bound : ∀ k ≤ N, j k ≤ c + a * Real.log (Δ k / Δ (k + 1))) :
+    Finset.sum (Finset.range (N + 1)) j ≤
+      (N + 1 : ℝ) * c + a * Real.log (Δ 0 / Δ (N + 1)) := by
+  calc
+    Finset.sum (Finset.range (N + 1)) j ≤
+        Finset.sum (Finset.range (N + 1)) (fun k ↦ c + a * Real.log (Δ k / Δ (k + 1))) := by
+      refine Finset.sum_le_sum ?_
+      intro k hk
+      exact hj_bound k (Nat.le_of_lt_succ (Finset.mem_range.mp hk))
+    _ = (N + 1 : ℝ) * c + a * Real.log (Δ 0 / Δ (N + 1)) := by
+      simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+        Nat.cast_add, Nat.cast_one, ← Finset.mul_sum, sum_range_log_div_eq_log_div N Δ hΔ_pos]
+
+/-- For positive stage values through index `N + 1`, a step bound on `j k` with constant
+term `1 + Real.sqrt Qf * Real.log (2 * (L - μ) / (κ * μ))` and logarithmic coefficient
+`Real.sqrt Qf` bounds the total cost by `N + 1` times the constant term plus that coefficient
+times the logarithm of the endpoint ratio. -/
+theorem sum_range_le_log_ratio_bound
+    (N : ℕ) (j Δ : ℕ → ℝ) (Qf L μ κ : ℝ)
+    (hΔ_pos : ∀ k ≤ N + 1, 0 < Δ k)
+    (hj_bound : ∀ k ≤ N,
+      j k ≤ 1 + Real.sqrt Qf * Real.log (2 * (L - μ) / (κ * μ)) +
+        Real.sqrt Qf * Real.log (Δ k / Δ (k + 1))) :
+    Finset.sum (Finset.range (N + 1)) j ≤
+      (N + 1 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (L - μ) / (κ * μ))) +
+        Real.sqrt Qf * Real.log (Δ 0 / Δ (N + 1)) := by
+  exact sum_range_le_const_add_mul_log_ratio N j Δ
+    (1 + Real.sqrt Qf * Real.log (2 * (L - μ) / (κ * μ))) (Real.sqrt Qf) hΔ_pos hj_bound
+
+/-- A positive lower bound on `r^n` controls the logarithmic defect
+`n * (1 - r)`. -/
+lemma nat_mul_one_sub_le_neg_log_of_le_pow {r c : ℝ} {n : ℕ}
+    (hr_nonneg : 0 ≤ r) (hc_pos : 0 < c) (hc_le : c ≤ r ^ n) :
+    (n : ℝ) * (1 - r) ≤ -Real.log c := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · have hc_le_one : c ≤ 1 := by simpa using hc_le
+    have hlog_nonpos : Real.log c ≤ 0 := Real.log_nonpos hc_pos.le hc_le_one
+    have hneg_nonneg : 0 ≤ -Real.log c := by linarith
+    simpa using hneg_nonneg
+  · have hr_pow_pos : 0 < r ^ n := lt_of_lt_of_le hc_pos hc_le
+    have hr_ne_zero : r ≠ 0 := by
+      intro hr_zero
+      rw [hr_zero, zero_pow hn.ne'] at hr_pow_pos
+      exact lt_irrefl _ hr_pow_pos
+    have hr_pos : 0 < r := lt_of_le_of_ne hr_nonneg (Ne.symm hr_ne_zero)
+    have hlog_le :
+        Real.log c ≤ (n : ℝ) * (r - 1) := by
+      calc
+        Real.log c ≤ Real.log (r ^ n) := Real.log_le_log hc_pos hc_le
+        _ = (n : ℝ) * Real.log r := by
+          rw [← Real.rpow_natCast, Real.log_rpow hr_pos]
+        _ ≤ (n : ℝ) * (r - 1) := by
+          exact mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hr_pos) (by positivity)
+    linarith
+
 end Real
 
 universe u
@@ -152,3 +239,132 @@ theorem logarithmicTransform_def {X : Type u} (ψ : X → ℝ) :
 @[simp] theorem logarithmicTransform_apply {X : Type u} (ψ : X → ℝ) (x : X) :
     logarithmicTransform ψ x = Real.log (ψ x) :=
   rfl
+
+/-- For positive endpoints `Δ0`, `Δfinal`, and `ε` and a positive common ratio
+`2 * (Qf - 1) / x`, combining the terminal and accumulated cost bounds adds their
+constant terms and replaces the two logarithms of endpoint ratios by `Real.log (Δ0 / ε)`. -/
+private theorem combine_terminal_and_accumulated_log_bounds
+    (N : ℕ) (jStar accumulatedCost Δfinal Δ0 Qf x ε : ℝ)
+    (hconst_pos : 0 < 2 * (Qf - 1) / x)
+    (hΔ0 : 0 < Δ0) (hΔfinal : 0 < Δfinal) (hε : 0 < ε)
+    (hjStar_bound :
+      jStar ≤
+        1 + Real.sqrt Qf * Real.log ((2 * (Qf - 1) * Δfinal) / (x * ε)))
+    (hsum_bound :
+      accumulatedCost ≤
+        (N + 1 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)) +
+          Real.sqrt Qf * Real.log (Δ0 / Δfinal)) :
+    jStar + accumulatedCost ≤
+      (N + 2 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)) +
+        Real.sqrt Qf * Real.log (Δ0 / ε) := by
+  let c : ℝ := 1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)
+  have hx_ne : x ≠ 0 := by
+    intro hx
+    simp [hx] at hconst_pos
+  have hinitial_ratio_pos : 0 < Δ0 / Δfinal := div_pos hΔ0 hΔfinal
+  have hterminal_ratio_pos : 0 < Δfinal / ε := div_pos hΔfinal hε
+  -- Split the terminal logarithm into the common constant part and the final endpoint ratio.
+  have hlog_jStar :
+      Real.log ((2 * (Qf - 1) * Δfinal) / (x * ε)) =
+        Real.log (2 * (Qf - 1) / x) + Real.log (Δfinal / ε) := by
+    calc
+      Real.log ((2 * (Qf - 1) * Δfinal) / (x * ε)) =
+          Real.log ((2 * (Qf - 1) / x) * (Δfinal / ε)) := by
+            congr 1
+            field_simp [hx_ne, hε.ne']
+      _ = Real.log (2 * (Qf - 1) / x) + Real.log (Δfinal / ε) := by
+            rw [Real.log_mul hconst_pos.ne' hterminal_ratio_pos.ne']
+  -- Recombine the initial and terminal endpoint ratios into the endpoint ratio `Δ0 / ε`.
+  have hlog_total :
+      Real.log (Δ0 / Δfinal) + Real.log (Δfinal / ε) =
+        Real.log (Δ0 / ε) := by
+    calc
+      Real.log (Δ0 / Δfinal) + Real.log (Δfinal / ε) =
+          Real.log ((Δ0 / Δfinal) * (Δfinal / ε)) := by
+            symm
+            rw [Real.log_mul hinitial_ratio_pos.ne' hterminal_ratio_pos.ne']
+      _ = Real.log (Δ0 / ε) := by
+            congr 1
+            field_simp [hΔfinal.ne', hε.ne']
+  have hjStar_bound' :
+      jStar ≤ c + Real.sqrt Qf * Real.log (Δfinal / ε) := by
+    calc
+      jStar ≤
+          1 +
+            Real.sqrt Qf *
+              (Real.log (2 * (Qf - 1) / x) + Real.log (Δfinal / ε)) := by
+                simpa [hlog_jStar] using hjStar_bound
+      _ = c + Real.sqrt Qf * Real.log (Δfinal / ε) := by
+            simp [c]
+            ring
+  calc
+    jStar + accumulatedCost ≤
+        (c + Real.sqrt Qf * Real.log (Δfinal / ε)) +
+          ((N + 1 : ℝ) * c + Real.sqrt Qf * Real.log (Δ0 / Δfinal)) := by
+            exact add_le_add hjStar_bound' (by simpa [c] using hsum_bound)
+    _ = (N + 2 : ℝ) * c +
+          (Real.sqrt Qf * Real.log (Δ0 / Δfinal) +
+            Real.sqrt Qf * Real.log (Δfinal / ε)) := by
+          ring
+    _ = (N + 2 : ℝ) * c +
+          Real.sqrt Qf *
+            (Real.log (Δ0 / Δfinal) + Real.log (Δfinal / ε)) := by
+          ring
+    _ = (N + 2 : ℝ) * c + Real.sqrt Qf * Real.log (Δ0 / ε) := by
+          rw [hlog_total]
+    _ = (N + 2 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)) +
+          Real.sqrt Qf * Real.log (Δ0 / ε) := by
+          simp [c]
+
+/-- Suppose `x ∈ (0, 2 * (Qf - 1))`, the tolerance `ε` is positive, and `Δ` is
+positive through index `N + 1`. If the stage costs `j k` obey the consecutive
+log-ratio bounds and `jStar` obeys the terminal bound with `Δ (N + 1)`, then
+their total is at most `(N + 2) * (1 + √Qf * log (2 * (Qf - 1) / x))` plus
+`√Qf * log (Δ 0 / ε)`. -/
+-- Proof sketch: first specialize `Real.sum_range_le_log_ratio_bound` with `L = Q_f`,
+-- `μ = 1`, and `κ = x` to obtain the accumulated bound for `∑_{k=0}^N j(k)`.
+-- Then combine that estimate with the assumed terminal bound for `j^*` and use `Real.log_mul`
+-- to eliminate the intermediate quantity `Δ_{N+1}` from the final logarithm.
+theorem constrainedMinimization_totalIterationCount_le_logarithmic_bound
+    (N : ℕ) (j : ℕ → ℝ) (jStar : ℝ) (Δ : ℕ → ℝ) (Qf x ε : ℝ)
+    (hx : x ∈ Set.Ioo (0 : ℝ) (2 * (Qf - 1)))
+    (hε : 0 < ε)
+    (hΔ_pos : ∀ ⦃k : ℕ⦄, k ≤ N + 1 → 0 < Δ k)
+    (hjStar_bound :
+      jStar ≤
+        1 + Real.sqrt Qf * Real.log ((2 * (Qf - 1) * Δ (N + 1)) / (x * ε)))
+    (hj_bound :
+      ∀ ⦃k : ℕ⦄, k ≤ N →
+        j k ≤
+          1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x) +
+            Real.sqrt Qf * Real.log (Δ k / Δ (k + 1))) :
+    jStar + Finset.sum (Finset.range (N + 1)) j ≤
+      (N + 2 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)) +
+        Real.sqrt Qf * Real.log (Δ 0 / ε) := by
+  have hsum_bound :
+      Finset.sum (Finset.range (N + 1)) j ≤
+        (N + 1 : ℝ) * (1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / x)) +
+          Real.sqrt Qf * Real.log (Δ 0 / Δ (N + 1)) := by
+    have hΔ_pos' : ∀ k ≤ N + 1, 0 < Δ k := fun k hk ↦ hΔ_pos hk
+    have hj_bound' :
+        ∀ k ≤ N,
+          j k ≤
+            1 + Real.sqrt Qf * Real.log (2 * (Qf - 1) / (x * 1)) +
+              Real.sqrt Qf * Real.log (Δ k / Δ (k + 1)) := by
+      intro k hk
+      simpa [mul_one] using hj_bound hk
+    simpa [mul_one] using Real.sum_range_le_log_ratio_bound N j Δ Qf Qf 1 x hΔ_pos' hj_bound'
+  -- The interval hypothesis provides the positive logarithm domain needed by the helper theorem.
+  have hQf_sub_pos : 0 < Qf - 1 := by
+    nlinarith [hx.1, hx.2]
+  have hconst_pos : 0 < 2 * (Qf - 1) / x := by
+    exact div_pos (mul_pos two_pos hQf_sub_pos) hx.1
+  have hDelta0 : 0 < Δ 0 := by
+    exact hΔ_pos (show 0 ≤ N + 1 by simp)
+  have hdeltaFinal : 0 < Δ (N + 1) := by
+    exact hΔ_pos (Nat.le_refl _)
+  -- Finish by combining the accumulated sum estimate with the assumed terminal bound.
+  exact
+    combine_terminal_and_accumulated_log_bounds
+      N jStar (Finset.sum (Finset.range (N + 1)) j) (Δ (N + 1)) (Δ 0) Qf x ε
+      hconst_pos hDelta0 hdeltaFinal hε hjStar_bound hsum_bound

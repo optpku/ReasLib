@@ -111,6 +111,18 @@ theorem natCast_ite_zero_one_eq_of_zeroOne
   -- The reconstructed entry is exactly the unique binary value already carried by `x`.
   rcases hx with rfl | rfl <;> norm_num
 
+/-- A binary real vector is the coordinatewise real cast of a natural vector whose
+coordinates are at most one. -/
+theorem exists_natCast_eq_of_binaryCoords {n : ℕ} {x : Fin n → ℝ}
+    (hbin : ∀ i, x i = 0 ∨ x i = 1) :
+    ∃ y : Fin n → ℕ, (∀ i, y i ≤ 1) ∧ x = fun i ↦ (y i : ℝ) := by
+  classical
+  refine ⟨fun i ↦ if x i = 0 then 0 else 1, ?_, ?_⟩
+  · intro i
+    by_cases hi : x i = 0 <;> simp [hi]
+  · funext i
+    exact (natCast_ite_zero_one_eq_of_zeroOne (hbin i)).symm
+
 end ReasLib.Optimization.IntegerProgramming
 
 end

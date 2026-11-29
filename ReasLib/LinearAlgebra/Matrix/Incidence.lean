@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Data.Int.Cast.Lemmas
 
 open scoped BigOperators Matrix
 
@@ -12,10 +13,10 @@ namespace Matrix
 
 section IncidenceMatrix
 
-variable {row col R : Type} [DecidableEq col] [Semiring R]
+variable {row col : Type} {R : Type*} [DecidableEq col] [Semiring R]
 
 /-- The incidence matrix of a finite-set family, with entries one on membership and zero otherwise. -/
-def incidenceMatrix (family : row → Finset col) : Matrix row col R :=
+@[expose] def incidenceMatrix (family : row → Finset col) : Matrix row col R :=
   fun i j ↦ if j ∈ family i then 1 else 0
 
 /-- An incidence matrix entry is one exactly on membership in the corresponding finite set. -/
@@ -32,5 +33,29 @@ theorem incidenceMatrix_mulVec_apply
   simp [mulVec, dotProduct, incidenceMatrix, Finset.sum_ite_mem]
 
 end IncidenceMatrix
+
+/-- The integer incidence matrix with one row for each member of the finite support family `S`. -/
+@[expose] def ofRowSupports {n : Type} [DecidableEq n]
+    (S : Finset (Finset n)) : Matrix S n ℤ :=
+  incidenceMatrix (fun s : S ↦ (s : Finset n))
+
+/-- The entry in row `s` and column `j` is the integer indicator of membership in `s`. -/
+theorem ofRowSupports_apply {n : Type} [DecidableEq n]
+    (S : Finset (Finset n)) (s : S) (j : n) :
+    ofRowSupports S s j = if j ∈ (s : Finset n) then 1 else 0 :=
+  rfl
+
+/-- Multiplying an integer support matrix cast to a ring by a vector evaluates the subset sum
+indexed by each row. -/
+theorem ofRowSupports_mulVec_apply {n : Type} [Fintype n] [DecidableEq n]
+    {R : Type*} [Ring R] (S : Finset (Finset n)) (x : n → R) (s : S) :
+    (((ofRowSupports S).map (Int.castRingHom R)) *ᵥ x) s = (s : Finset n).sum x := by
+  have hmap : (ofRowSupports S).map (Int.castRingHom R) =
+      (incidenceMatrix (fun t : S ↦ (t : Finset n)) : Matrix S n R) := by
+    ext t j
+    by_cases h : j ∈ (t : Finset n) <;>
+      simp [map_apply, ofRowSupports_apply, incidenceMatrix, h]
+  rw [hmap]
+  exact incidenceMatrix_mulVec_apply (fun t : S ↦ (t : Finset n)) x s
 
 end Matrix

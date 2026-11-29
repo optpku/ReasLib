@@ -6,6 +6,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
@@ -145,6 +146,68 @@ admissible for `K` and its forward coordinates sum to the same mass as `d`. -/
       f ∈ admissibleSet K ∧
         ∑ i : Fin m, Matrix.mulVec K f i = ∑ i : Fin m, d i :=
   Iff.rfl
+
+/-- A point belongs to the Poisson log-likelihood constraint set exactly when it is
+nonnegative, its forward coordinates under `K` are strictly positive, and their sum
+equals the sum of the data coordinates. -/
+theorem mem_logLikelihoodConstraintSet
+    {m n : ℕ}
+    (K : Matrix (Fin m) (Fin n) ℝ)
+    (d : EuclideanSpace ℝ (Fin m))
+    (f : EuclideanSpace ℝ (Fin n)) :
+    f ∈ logLikelihoodConstraintSet K d ↔
+      f ∈ dual_problem_feasible_set n ∧
+        (∀ i : Fin m, 0 < Matrix.mulVec K f i) ∧
+          ∑ i : Fin m, Matrix.mulVec K f i = ∑ i : Fin m, d i := by
+  rw [PoissonInverse.mem_logLikelihoodConstraintSet_iff, PoissonInverse.mem_admissibleSet_iff]
+  constructor
+  · rintro ⟨hfeasible, hmass⟩
+    exact ⟨hfeasible.1, hfeasible.2, hmass⟩
+  · rintro ⟨hfeasible, hforward, hmass⟩
+    exact ⟨⟨hfeasible, hforward⟩, hmass⟩
+
+/-- The Poisson log-likelihood constraint set is convex. It intersects the nonnegative
+orthant with strict linear forward-positivity inequalities and an affine mass constraint. -/
+theorem convex_logLikelihoodConstraintSet
+    {m n : ℕ}
+    (K : Matrix (Fin m) (Fin n) ℝ)
+    (d : EuclideanSpace ℝ (Fin m)) :
+    Convex ℝ (logLikelihoodConstraintSet K d) := by
+  intro x hx y hy a b ha hb hab
+  rw [mem_logLikelihoodConstraintSet K d] at hx hy ⊢
+  rcases hx with ⟨hx_feasible, hx_forward, hx_mass⟩
+  rcases hy with ⟨hy_feasible, hy_forward, hy_mass⟩
+  refine ⟨?_, ?_, ?_⟩
+  · rw [mem_dual_problem_feasible_set] at hx_feasible hy_feasible ⊢
+    intro k
+    have hxk := hx_feasible k
+    have hyk := hy_feasible k
+    change 0 ≤ a * x k + b * y k
+    nlinarith
+  · intro i
+    have hx_pos : 0 < Matrix.mulVec K x i := hx_forward i
+    have hy_pos : 0 < Matrix.mulVec K y i := hy_forward i
+    calc
+      0 < a * Matrix.mulVec K x i + b * Matrix.mulVec K y i := by
+            by_cases ha0 : a = 0
+            · have hb1 : b = 1 := by nlinarith [hab, ha0]
+              simpa [ha0, hb1] using hy_pos
+            · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+              by_cases hb0 : b = 0
+              · have ha1 : a = 1 := by nlinarith [hab, hb0]
+                simpa [hb0, ha1] using hx_pos
+              · have hbpos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
+                exact add_pos (mul_pos hapos hx_pos) (mul_pos hbpos hy_pos)
+      _ = Matrix.mulVec K (a • x + b • y) i := by
+            simp [Matrix.mulVec_add, Matrix.mulVec_smul]
+  · calc
+      ∑ i : Fin m, Matrix.mulVec K (a • x + b • y) i
+          = a * ∑ i : Fin m, Matrix.mulVec K x i + b * ∑ i : Fin m, Matrix.mulVec K y i := by
+              simp [Matrix.mulVec_add, Matrix.mulVec_smul, Finset.sum_add_distrib, Finset.mul_sum]
+      _ = a * ∑ i : Fin m, d i + b * ∑ i : Fin m, d i := by
+            rw [hx_mass, hy_mass]
+      _ = ∑ i : Fin m, d i := by
+            rw [← add_mul, hab, one_mul]
 
 /-- Every point in the log-likelihood constraint set is admissible for `K`. -/
 theorem admissible_of_mem_logLikelihoodConstraintSet

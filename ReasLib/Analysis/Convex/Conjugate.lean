@@ -183,6 +183,13 @@ public theorem conjugate_function_primal_apply (f : E → EReal) (x : E) :
     conjugate_function_primal f x = conjugate_function f (toDualMap ℝ E x) :=
   rfl
 
+/-- On the real line, the Fenchel conjugate of an extended-real-valued function is the
+supremum of the affine summands formed by ordinary real multiplication. -/
+public theorem conjugate_function_primal_real_apply (f : ℝ → EReal) (x : ℝ) :
+    conjugate_function_primal f x = sSup (Set.range fun t : ℝ ↦ ((t * x : ℝ) : EReal) - f t) := by
+  rw [conjugate_function_primal_apply, conjugate_function_apply]
+  rfl
+
 /-- The inner-product Fenchel conjugate of an extended-real-valued function agrees with
 its algebraic-dual conjugate evaluated along the functionals induced by the inner product. -/
 public theorem ERealFunction.conjugate_eq_conjugate_function_primal (f : E → EReal) :

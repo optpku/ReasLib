@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.Convex.Slope
+public import ReasLib.Analysis.Convex.Lipschitz
+import ReasLib.Topology.Baire
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Affine
@@ -706,3 +708,114 @@ theorem lowerSemicontinuous_of_isConvex_realValued
   exact Function.toEReal_lowerSemicontinuous_of_continuous hgReal_cont
 
 end
+
+namespace ERealFunction
+open Set
+
+/-- A lower semicontinuous function with interior finite domain is bounded above on some ball. -/
+theorem exists_ball_sSup_lt_top_of_lowerSemicontinuous {H : Type*} [PseudoMetricSpace H] [BaireSpace H]
+    (f : H → Set.Ioi (⊥ : EReal))
+    (hlsc : LowerSemicontinuous (fun x : H ↦ (f x : EReal)))
+    {x : H} (hx : x ∈ interior (effectiveDomain f)) :
+    ∃ x₀ : H, ∃ ρ : ℝ, 0 < ρ ∧
+      sSup ((fun y : H ↦ (f y : EReal)) '' Metric.ball x₀ ρ) < ⊤ := by
+  let C : ℕ → Set H := fun n ↦ {y : H | (f y : EReal) ≤ ((n : ℝ) : EReal)}
+  have hclosed : ∀ n, IsClosed (C n) := by
+    -- Lower semicontinuity makes each lower level set closed.
+    intro n
+    simpa [C] using! hlsc.isClosed_preimage (((n : ℝ) : EReal))
+  have hcover : effectiveDomain f = ⋃ n, C n := effective_domain_eq_iUnion_realSublevelSet_nat (fun x => (f x : EReal))
+  have hx_closure : x ∈ closure (⋃ n : ℕ, interior (C n)) := by
+    -- Ursescu's lemma transfers nonempty interior from the domain to one lower level set.
+    rw [closure_iUnion_interior_eq_closure_interior_iUnion_of_isClosed C hclosed, ← hcover]
+    exact subset_closure hx
+  have hnonempty : (⋃ n : ℕ, interior (C n)).Nonempty := by
+    by_contra hempty
+    have hempty_eq : (⋃ n : ℕ, interior (C n)) = ∅ := Set.not_nonempty_iff_eq_empty.mp hempty
+    have : x ∈ closure (∅ : Set H) := by
+      simpa [hempty_eq] using hx_closure
+    have : False := by
+      simpa using this
+    exact this.elim
+  rcases hnonempty with ⟨x₀, hx₀⟩
+  rcases mem_iUnion.mp hx₀ with ⟨n, hn⟩
+  rcases Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hn) with ⟨ρ, hρ, hball⟩
+  refine ⟨x₀, ρ, hρ, ?_⟩
+  -- A ball contained in `C n` has all values bounded above by the finite level `n`.
+  refine lt_of_le_of_lt ?_ (EReal.coe_lt_top (n : ℝ))
+  refine sSup_le ?_
+  rintro _ ⟨y, hy, rfl⟩
+  exact hball hy
+
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+private theorem exists_local_domain_continuity_of_finiteSupBall
+    (f : H → Set.Ioi (⊥ : EReal))
+    (hconv : IsConvexOn f (effectiveDomain f))
+    {x₀ : H}
+    (hfinite : ∃ ρ > 0, sSup ((fun y : H ↦ (f y : EReal)) '' Metric.ball x₀ ρ) < ⊤)
+    {x : H} (hx : x ∈ interior (effectiveDomain f)) :
+    ∃ ρ : ℝ, 0 < ρ ∧ Metric.ball x ρ ⊆ effectiveDomain f ∧
+      ContinuousAt (fun y ↦ (f y : EReal).toReal) x := by
+  -- Theorem 8.38 upgrades a finite-sup ball to a local Lipschitz estimate on the full interior of
+  -- the effective domain.
+  rcases exists_lipschitzOnWith_toReal_ball_of_sSup_lt_top (x₀ := x₀) f hconv hfinite x hx
+    with ⟨β, ρ, hρ, hball, hLip⟩
+  refine ⟨ρ, hρ, hball, ?_⟩
+  exact hLip.continuousOn.continuousAt (Metric.ball_mem_nhds x hρ)
+
+
+/-- For a convex function, continuity on a finite-domain neighborhood characterizes interior points under a local upper bound, lower semicontinuity, or finite dimensionality. -/
+theorem IsConvexOn.continuityPoints_toReal_eq_interior_effectiveDomain
+    [BaireSpace H] {f : H → Set.Ioi (⊥ : EReal)}
+    (hconv : IsConvexOn f (effectiveDomain f))
+    (h :
+      (∃ x : H, ∃ ρ : ℝ, 0 < ρ ∧
+        sSup ((fun y : H ↦ (f y : EReal)) '' Metric.ball x ρ) < ⊤) ∨
+      LowerSemicontinuous (fun x : H ↦ (f x : EReal)) ∨
+      FiniteDimensional ℝ H) :
+    {x : H | ∃ ρ : ℝ, 0 < ρ ∧ Metric.ball x ρ ⊆ effectiveDomain f ∧
+      ContinuousAt (fun y : H ↦ (f y : EReal).toReal) x} = interior (effectiveDomain f) := by
+  ext x
+  constructor
+  · intro hx
+    rcases hx with ⟨ρ, hρ, hball, hcont⟩
+    -- A neighborhood ball contained in the effective domain is exactly the interior witness.
+    rw [mem_interior_iff_mem_nhds]
+    exact Filter.mem_of_superset (Metric.ball_mem_nhds x hρ) hball
+  · intro hx
+    rcases h with hfinite | hlsc | hfd
+    · rcases hfinite with ⟨x₀, ρ₀, hρ₀, hsup₀⟩
+      -- Branch (i): invoke Theorem 8.38 directly from the given finite-sup ball.
+      exact exists_local_domain_continuity_of_finiteSupBall f hconv ⟨ρ₀, hρ₀, hsup₀⟩ hx
+    · rcases exists_ball_sSup_lt_top_of_lowerSemicontinuous f hlsc hx with ⟨x₀, ρ₀, hρ₀, hsup₀⟩
+      -- Branch (ii): reduce lower semicontinuity to branch (i) through a lower level set.
+      exact exists_local_domain_continuity_of_finiteSupBall f hconv ⟨ρ₀, hρ₀, hsup₀⟩ hx
+    · rcases Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hx) with ⟨ρ, hρ, hball⟩
+      refine ⟨ρ, hρ, hball, ?_⟩
+      -- Branch (iii): finite-dimensional convex real functions are continuous on the interior of
+      -- their convex domain, so the repaired local-domain continuity statement follows directly.
+      have hcontOn : ContinuousOn (fun y ↦ (f y : EReal).toReal) (interior (effectiveDomain f)) := by
+        exact (_root_.ConvexOn.continuousOn_interior hconv.toReal_convexOn_effectiveDomain)
+      exact hcontOn.continuousAt (isOpen_interior.mem_nhds hx)
+
+/-- At a point of an open effective domain, continuity of the finite real representative
+implies continuity of the original extended-real-valued function. -/
+theorem continuousAt_asEReal_of_continuousAt_toReal
+    {X : Type*} [NormedAddCommGroup X] (f : X → Set.Ioi (⊥ : EReal))
+    (hopen : IsOpen (effectiveDomain f))
+    {x : X} (hx : x ∈ effectiveDomain f)
+    (hcont : ContinuousAt (fun y : X ↦ (f y : EReal).toReal) x) :
+    ContinuousAt f.asEReal x := by
+  let G : X → EReal := ((↑) : ℝ → EReal) ∘ fun y ↦ (f y : EReal).toReal
+  have hGcont : ContinuousAt G x := continuous_coe_real_ereal.continuousAt.comp hcont
+  have hEq : G =ᶠ[𝓝 x] f.asEReal := by
+    -- Inside the open effective domain, coercing `toReal` back to `EReal` is exact.
+    filter_upwards [hopen.mem_nhds hx] with y hy
+    have hy_top : (f y : EReal) ≠ ⊤ := ne_of_lt (mem_effectiveDomain_iff.mp hy)
+    have hy_bot : (f y : EReal) ≠ ⊥ := ne_of_gt (f y).2
+    exact EReal.coe_toReal hy_top hy_bot
+  exact hGcont.congr hEq
+
+end ERealFunction

@@ -6,6 +6,8 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.EquivFin
 
@@ -40,3 +42,12 @@ theorem exists_pos_le {ι : Type u} [Finite ι] {α : Type v} [LinearOrder α] [
   · exact ⟨bound, hbound, le_rfl, fun i ↦ (hι ⟨i⟩).elim⟩
 
 end Finite
+
+/-- In a complete linear order, the supremum of a positive-length finite family lies
+strictly below `r` if each member lies strictly below `r`. -/
+theorem iSup_lt_of_forall_lt_fin {α : Type*} [CompleteLinearOrder α]
+    {m : Nat} {a : Fin m → α} {r : α} (hm : 0 < m) (h : ∀ i, a i < r) : iSup a < r := by
+  have hn : (Set.range a).Nonempty := ⟨a ⟨0, hm⟩, ⟨⟨0, hm⟩, rfl⟩⟩
+  obtain ⟨i, hi⟩ := hn.csSup_mem (Set.finite_range a)
+  rw [← sSup_range, ← hi]
+  exact h i

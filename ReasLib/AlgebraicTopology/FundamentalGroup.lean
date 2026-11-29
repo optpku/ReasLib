@@ -12,9 +12,11 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.GroupTheory.EckmannHilton
+public import Mathlib.Topology.Category.TopCat.Opens
 import ReasLib.Topology.Homotopy.Relative
 public import ReasLib.CategoryTheory.Conj
 
@@ -202,6 +204,19 @@ open scoped ContinuousMap FundamentalGroupoid
 theorem subsingleton_of_contractible [ContractibleSpace X] (x : X) :
     Subsingleton (FundamentalGroup X x) := by
   infer_instance
+
+/-- The inclusion of a contractible open subset sends each element of its fundamental group
+to the identity in the ambient fundamental group. -/
+theorem _root_.fundamentalGroup_map_from_contractible_open_eq_one
+    {X : Type u} [TopologicalSpace X]
+    (V : TopologicalSpace.Opens (TopCat.of X))
+    [ContractibleSpace V]
+    (x : V)
+    (γ : FundamentalGroup V x) :
+    FundamentalGroup.map (TopologicalSpace.Opens.inclusion' V).hom x γ = 1 := by
+  have hγ : γ = 1 := (FundamentalGroup.subsingleton_of_contractible x).elim _ _
+  rw [hγ]
+  exact map_one _
 
 /-- The multiplicative equivalence between the fundamental groups at corresponding
 basepoints induced by an unbased homotopy equivalence. -/
@@ -492,6 +507,34 @@ theorem iff_pathConnected_subsingleton :
     exact Quotient.exact (@Subsingleton.elim (Path.Homotopic.Quotient x x) hsub ⟦γ⟧ ⟦Path.refl x⟧)
 
 end SimplyConnectedSpace
+
+section ClosedBall
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A closed ball of nonnegative radius in a real normed space is contractible,
+hence simply connected. -/
+theorem simplyConnectedClosedBall (c : E) (r : ℝ) (hr : 0 ≤ r) :
+    SimplyConnectedSpace (Metric.closedBall c r) :=
+  @SimplyConnectedSpace.ofContractible (Metric.closedBall c r) _
+    (Metric.contractibleSpace_closedBall hr)
+
+/-- The fundamental group of a closed ball of nonnegative radius in a real normed
+space is a subsingleton at every basepoint. Contractibility gives simple connectedness,
+so the based loops all represent the same homotopy class. -/
+theorem fundamentalGroupClosedBallSubsingleton (c : E) (r : ℝ) (hr : 0 ≤ r)
+    (b : Metric.closedBall c r) : Subsingleton (FundamentalGroup (Metric.closedBall c r) b) :=
+  (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp
+    (simplyConnectedClosedBall c r hr)).2 b
+
+/-- At any basepoint of a closed ball of nonnegative radius in a real normed space,
+every element of the fundamental group equals the identity because the group is a
+subsingleton. -/
+theorem fundamentalGroupClosedBallEqOne (c : E) (r : ℝ) (hr : 0 ≤ r)
+    (b : Metric.closedBall c r) (γ : FundamentalGroup (Metric.closedBall c r) b) : γ = 1 :=
+  (fundamentalGroupClosedBallSubsingleton c r hr b).elim γ 1
+
+end ClosedBall
 
 noncomputable section
 
@@ -804,6 +847,30 @@ theorem mapOfEq_comp (f : C(X, Y)) (g : C(Y, Z)) {x : X} {y : Y} {z : Z}
   rw [← mapOfEq_rfl (f := g.comp f) x, ← mapOfEq_rfl (f := g) (f x),
     ← mapOfEq_rfl (f := f) x]
   exact fundamentalGroupMap_comp f g x
+
+/-- If `r` retracts `i`, the homomorphism induced by `r`, transported back to `x`,
+is a left inverse to the homomorphism induced by `i` at `x`. -/
+theorem mapOfEq_comp_eq_id_of_retraction (i : C(X, Y)) (x : X) (r : C(Y, X))
+    (hbase : r (i x) = x) (hret : r.comp i = ContinuousMap.id X) :
+    (mapOfEq r hbase).comp (map i x) = MonoidHom.id (FundamentalGroup X x) := by
+  have map_id (k : C(X, X)) (hk : k = ContinuousMap.id X) (hx : k x = x) :
+      mapOfEq k hx = MonoidHom.id (FundamentalGroup X x) := by
+    subst k
+    exact (mapOfEq_rfl (f := ContinuousMap.id X) x).symm.trans (fundamentalGroupMap_id x)
+  rw [mapOfEq_rfl (f := i) x, ← mapOfEq_comp i r (rfl : i x = i x) hbase]
+  exact map_id (r.comp i) hret hbase
+
+/-- If `r` retracts `i` and the fundamental group at `i x` is trivial, then the
+fundamental group at `x` is trivial: its identity factors through the group at `i x`. -/
+theorem subsingleton_of_retraction (i : C(X, Y)) (x : X) (r : C(Y, X))
+    (hret : r.comp i = ContinuousMap.id X) (hsub : Subsingleton (FundamentalGroup Y (i x))) :
+    Subsingleton (FundamentalGroup X x) := by
+  have hbase : r (i x) = x := ContinuousMap.congr_fun hret x
+  have hcomp := mapOfEq_comp_eq_id_of_retraction i x r hbase hret
+  refine ⟨fun γ δ ↦ ?_⟩
+  have himage : map i x γ = map i x δ := hsub.elim _ _
+  simpa only [← MonoidHom.comp_apply, hcomp, MonoidHom.id_apply] using
+    congrArg (mapOfEq r hbase) himage
 
 section TopologicalGroup
 

@@ -105,6 +105,29 @@ theorem isRadonMeasure_of_polish [BorelSpace α] [PolishSpace α]
     (μ : FiniteMeasure α) : IsRadonMeasure (μ : Measure α) :=
   IsRadonMeasure.of_isFiniteMeasure_of_polishSpace (μ : Measure α)
 
+/-- Every finite measure on a locally compact separable metric space with its Borel
+σ-algebra is Radon. -/
+theorem isRadonMeasure {E : Type u} [MetricSpace E] [TopologicalSpace.SeparableSpace E]
+    [LocallyCompactSpace E] [MeasurableSpace E] [BorelSpace E]
+    (μ : FiniteMeasure E) : IsRadonMeasure (μ : Measure E) :=
+  IsRadonMeasure.of_owner (μ : Measure E)
+
+section
+
+variable {E : Type u} [MetricSpace E] [TopologicalSpace.SeparableSpace E]
+  [LocallyCompactSpace E] [MeasurableSpace E] [BorelSpace E]
+
+/-- View a finite measure on a locally compact separable metric Borel space as a Radon measure. -/
+def toRadonMeasure (μ : FiniteMeasure E) : {ν : Measure E // IsRadonMeasure ν} :=
+  ⟨μ, μ.isRadonMeasure⟩
+
+/-- Passage from a finite measure to a Radon measure preserves the underlying measure. -/
+@[simp] theorem toRadonMeasure_coe (μ : FiniteMeasure E) :
+    (μ.toRadonMeasure : Measure E) = (μ : Measure E) :=
+  rfl
+
+end
+
 end MeasureTheory.FiniteMeasure
 
 namespace MeasureTheory.Measure

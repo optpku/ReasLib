@@ -219,24 +219,29 @@ private theorem dirichletGridBoundaryDiagonal_apply_self (n_x n_y : ℕ) (ji : F
   rw [Matrix.diagonal_apply_eq]
   simpa using dirichletGridBoundaryWeight_apply n_x n_y j i
 
+/-- The diagonal entry of the rectangular grid graph Laplacian at a vertex equals its degree. -/
+private theorem gridGraph_lapMatrix_apply_self (n_x n_y : ℕ) (ji : Fin n_y × Fin n_x) :
+    (gridGraph n_x n_y).lapMatrix ℝ ji ji = (gridGraph n_x n_y).degree ji := by
+  -- The diagonal adjacency entry vanishes by irreflexivity.
+  simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix_apply]
+  simpa using
+    SimpleGraph.degree_eq_of_neighborFintype
+      (G := gridGraph n_x n_y)
+      (v := ji)
+      (Subtype.fintype (Membership.mem ((gridGraph n_x n_y).neighborSet ji)))
+      (SimpleGraph.boxProdFintypeNeighborSet
+        (G := SimpleGraph.pathGraph n_y)
+        (H := SimpleGraph.pathGraph n_x)
+        (x := ji))
+
 /-- On the diagonal, the grid Laplacian and boundary correction sum to
 the stencil value `4`. -/
 private theorem gridLapMatrix_add_dirichletBoundaryDiagonal_apply_self (n_x n_y : ℕ) (ji : Fin n_y × Fin n_x) :
     ((gridGraph n_x n_y).lapMatrix ℝ +
         Matrix.diagonal (dirichletGridBoundaryWeight n_x n_y)) ji ji = 4 := by
   -- Combine the diagonal Laplacian contribution with the diagonal boundary correction.
-  have hself : (gridGraph n_x n_y).lapMatrix ℝ ji ji = (gridGraph n_x n_y).degree ji := by
-    simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix_apply]
-    simpa using
-      SimpleGraph.degree_eq_of_neighborFintype
-        (G := gridGraph n_x n_y)
-        (v := ji)
-        (Subtype.fintype (Membership.mem ((gridGraph n_x n_y).neighborSet ji)))
-        (SimpleGraph.boxProdFintypeNeighborSet
-          (G := SimpleGraph.pathGraph n_y)
-          (H := SimpleGraph.pathGraph n_x)
-          (x := ji))
-  rw [Matrix.add_apply, hself, dirichletGridBoundaryDiagonal_apply_self]
+  rw [Matrix.add_apply, gridGraph_lapMatrix_apply_self,
+    dirichletGridBoundaryDiagonal_apply_self]
   nlinarith
 
 /-- `Matrix.dirichletGridLaplacian` is the product-grid graph Laplacian

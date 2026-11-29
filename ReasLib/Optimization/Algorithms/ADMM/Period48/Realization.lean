@@ -1,8 +1,10 @@
 module
 
+public import ReasLib.Analysis.Convex.Polytope
 public import ReasLib.Optimization.Algorithms.ADMM.Period48.Support
 public import ReasLib.Optimization.Algorithms.ADMM.ProjectionCycle
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
@@ -173,6 +175,215 @@ theorem secondNormal_eq (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (γ
   -- Expand the normal, evaluate `ν = γ w` at the predecessor phase, and identify the
   -- generic residual with the realized residual.
   rw [ProjectionCycle.secondNormal_apply, nu_apply, residual_eq S γ gamma_ne_zero i]
+
+/-- For any matrix `S`, the convex hulls of the origin together with the respective
+realized vertex families are compact convex polytopes. -/
+theorem xSet_ySet_isCompactConvexPolytope
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) :
+    Set.IsCompactConvexPolytope (xSet S) ∧ Set.IsCompactConvexPolytope (ySet S) := by
+  -- Both hulls are convex hulls of finite sets, namely the origin together with one
+  -- of the two realized vertex families.
+  rw [Realization.xSet_def, Realization.ySet_def]
+  exact ⟨Set.Finite.isCompactConvexPolytope ((Set.finite_range (xi S)).insert 0),
+    Set.Finite.isCompactConvexPolytope ((Set.finite_range (eta S)).insert 0)⟩
+
+/-- On the critical half-line the generic projection-cycle hulls of the realized data
+coincide with the two multiplier-independent realized hulls. -/
+theorem xSet_ySet_eq
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (γ : ℝ)
+    (lowerBound : criticalFactor ≤ γ) :
+    ProjectionCycle.xSet γ (eta S) (nu S γ) = xSet S ∧
+      ProjectionCycle.ySet (eta S) = ySet S := by
+  have hγ : γ ≠ 0 := (criticalFactor_pos.trans_le lowerBound).ne'
+  constructor
+  -- The generic vertices are the realized vertices, so the two ranges agree.
+  · rw [ProjectionCycle.xSet_def, Realization.xSet_def]
+    -- The two ranges agree because the generic vertex at every phase is the realized
+    -- vertex of the same phase.
+    have hrange : Set.range (fun i => ProjectionCycle.xVertex γ (eta S) (nu S γ) i) =
+        Set.range (xi S) := by
+      ext z
+      constructor
+      · rintro ⟨i, rfl⟩
+        exact ⟨i, (Realization.xVertex_eq S γ hγ i).symm⟩
+      · rintro ⟨i, rfl⟩
+        exact ⟨i, Realization.xVertex_eq S γ hγ i⟩
+    rw [hrange]
+  -- The second hull is definitionally the same convex hull.
+  · rfl
+
+/-- For a nonzero multiplier, the realized first-block supporting normal is the `S`-image of the coefficient
+first normal. -/
+lemma firstNormal_mulVec
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (γ : ℝ) (hγ : γ ≠ 0)
+    (i : ZMod 48) :
+    ProjectionCycle.firstNormal γ (eta S) (nu S γ) i =
+      WithLp.toLp 2 (S.mulVec (Coefficient.firstNormal γ i)) := by
+  -- Expand the realized normal and push the matrix action and the embedding through
+  -- the affine combination defining `Coefficient.firstNormal`.
+  rw [Realization.firstNormal_eq S γ hγ i, Realization.eta_apply, Realization.w_mulVec,
+    Realization.xi_mulVec, Coefficient.firstNormal]
+  simp only [Matrix.mulVec_sub, Matrix.mulVec_smul, WithLp.toLp_sub, WithLp.toLp_smul]
+
+/-- For a nonzero multiplier, the realized second-block supporting normal is the `S`-image of the coefficient
+second normal. -/
+lemma secondNormal_mulVec
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (γ : ℝ) (hγ : γ ≠ 0)
+    (i : ZMod 48) :
+    ProjectionCycle.secondNormal γ (nu S γ) i =
+      WithLp.toLp 2 (S.mulVec (Coefficient.secondNormal γ i)) := by
+  -- Expand the realized normal and push the matrix action and the embedding through
+  -- the affine combination defining `Coefficient.secondNormal`.
+  rw [Realization.secondNormal_eq S γ hγ i, Realization.w_mulVec, Realization.rho_mulVec,
+    Coefficient.secondNormal]
+  simp only [Matrix.mulVec_add, Matrix.mulVec_smul, WithLp.toLp_add, WithLp.toLp_smul]
+
+/-- The realized first-block vertex difference is the `S`-image of the coefficient
+vertex difference. -/
+lemma xi_sub_eq (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (i j : ZMod 48) :
+    xi S i - xi S j = WithLp.toLp 2 (S.mulVec (Coefficient.xi i - Coefficient.xi j)) := by
+  -- Distribute the matrix action and the embedding over both differences.
+  rw [Realization.xi_mulVec S, Realization.xi_mulVec S, ← WithLp.toLp_sub,
+    ← Matrix.mulVec_sub]
+
+/-- The realized first-block family difference is the `S`-image of the coefficient
+family difference. -/
+lemma eta_sub_eq (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ) (i j : ZMod 48) :
+    eta S i - eta S j = WithLp.toLp 2 (S.mulVec (GramCycle.standardEta i - GramCycle.standardEta j)) := by
+  -- Distribute the matrix action and the embedding over both differences.
+  rw [Realization.eta_apply S, Realization.eta_apply S, ← WithLp.toLp_sub,
+    ← Matrix.mulVec_sub]
+
+/-- For a Gram factor and a nonzero multiplier, the realized first-block origin support is the coefficient pairing of the
+first-block normal against its vertex. -/
+lemma inner_firstNormal_xi
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) (γ : ℝ) (hγ : γ ≠ 0) (i : ZMod 48) :
+    inner ℝ (ProjectionCycle.firstNormal γ (eta S) (nu S γ) i) (xi S i) =
+      dotProduct (Coefficient.normal 0 γ i) (gramMatrix.mulVec (Coefficient.vertex 0 i)) := by
+  rw [firstNormal_mulVec S γ hγ i, Realization.xi_mulVec,
+    Realization.inner_mulVec S factor, Coefficient.normal_zero, Coefficient.vertex_zero]
+
+/-- For a Gram factor and a nonzero multiplier, the realized first-block edge pairing is the coefficient pairing of the
+first-block normal against a vertex difference. -/
+lemma inner_firstNormal_xi_sub
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) (γ : ℝ) (hγ : γ ≠ 0) (i j : ZMod 48) :
+    inner ℝ (ProjectionCycle.firstNormal γ (eta S) (nu S γ) i) (xi S i - xi S j) =
+      dotProduct (Coefficient.normal 0 γ i)
+        (gramMatrix.mulVec (Coefficient.vertex 0 i - Coefficient.vertex 0 j)) := by
+  rw [firstNormal_mulVec S γ hγ i, xi_sub_eq S i j,
+    Realization.inner_mulVec S factor, Coefficient.normal_zero]
+  simp only [Coefficient.vertex_zero]
+
+/-- For a Gram factor and a nonzero multiplier, the realized second-block origin support is the coefficient pairing of the
+second-block normal against its vertex. -/
+lemma inner_secondNormal_eta
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) (γ : ℝ) (hγ : γ ≠ 0) (i : ZMod 48) :
+    inner ℝ (ProjectionCycle.secondNormal γ (nu S γ) i) (eta S i) =
+      dotProduct (Coefficient.normal 1 γ i) (gramMatrix.mulVec (Coefficient.vertex 1 i)) := by
+  rw [secondNormal_mulVec S γ hγ i, Realization.eta_apply,
+    Realization.inner_mulVec S factor, Coefficient.normal_one, Coefficient.vertex_one]
+
+/-- For a Gram factor and a nonzero multiplier, the realized second-block edge pairing is the coefficient pairing of the
+second-block normal against a vertex difference. -/
+lemma inner_secondNormal_eta_sub
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) (γ : ℝ) (hγ : γ ≠ 0) (i j : ZMod 48) :
+    inner ℝ (ProjectionCycle.secondNormal γ (nu S γ) i) (eta S i - eta S j) =
+      dotProduct (Coefficient.normal 1 γ i)
+        (gramMatrix.mulVec (Coefficient.vertex 1 i - Coefficient.vertex 1 j)) := by
+  rw [secondNormal_mulVec S γ hγ i, eta_sub_eq S i j,
+    Realization.inner_mulVec S factor, Coefficient.normal_one]
+  simp only [Coefficient.vertex_one]
+
+/-- For every Gram factor `S` with `Sᵀ S = H` and every multiplier factor on the critical
+half-line, the realized families form a projection cycle. -/
+theorem isProjectionCycle
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) (γ : ℝ)
+    (lowerBound : criticalFactor ≤ γ) :
+    ConsensusADMM.IsProjectionCycle γ (eta S) (nu S γ) := by
+  have hγ : γ ≠ 0 := (criticalFactor_pos.trans_le lowerBound).ne'
+  -- The coefficient-level nonnegativity table, repackaged as the pairing form.
+  have h0 := (Coefficient.support_nonneg_iff_pairing γ 0).mp
+    (Coefficient.allSupportsNonneg γ lowerBound 0)
+  have h1 := (Coefficient.support_nonneg_iff_pairing γ 1).mp
+    (Coefficient.allSupportsNonneg γ lowerBound 1)
+  refine ⟨?_, ?_⟩
+  · intro i
+    refine ⟨?_, ?_⟩
+    · rw [Realization.xVertex_eq S γ hγ, inner_firstNormal_xi S factor γ hγ i]
+      exact h0.1 i
+    · intro j hj
+      rw [Realization.xVertex_eq S γ hγ, Realization.xVertex_eq S γ hγ,
+        inner_firstNormal_xi_sub S factor γ hγ i j]
+      exact h0.2 i j hj
+  · intro i
+    refine ⟨?_, ?_⟩
+    · rw [inner_secondNormal_eta S factor γ hγ i]
+      exact h1.1 i
+    · intro j hj
+      rw [inner_secondNormal_eta_sub S factor γ hγ i j]
+      exact h1.2 i j hj
+
+/-- For a Gram factor `S`, at the critical multiplier factor every second-block support
+against the origin and every nonself phase is strictly positive. -/
+theorem secondSupports_strict
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) :
+    ∀ i, 0 < inner ℝ (ProjectionCycle.secondNormal criticalFactor
+          (nu S criticalFactor) i) (eta S i) ∧
+      ∀ j, j ≠ i →
+        0 < inner ℝ (ProjectionCycle.secondNormal criticalFactor
+          (nu S criticalFactor) i) (eta S i - eta S j) := by
+  have hγ : criticalFactor ≠ 0 := criticalFactor_pos.ne'
+  intro i
+  refine ⟨?_, ?_⟩
+  · rw [inner_secondNormal_eta S factor criticalFactor hγ i,
+      ← Coefficient.support_eq_origin_pairing 1 criticalFactor i]
+    exact lt_trans (by norm_num : (0 : ℝ) < 2) (Coefficient.two_lt_support_one_at_critical i 0)
+  · intro j hj
+    rw [inner_secondNormal_eta_sub S factor criticalFactor hγ i j,
+      ← Coefficient.support_eq_diff_pairing 1 criticalFactor i j hj]
+    exact lt_trans (by norm_num : (0 : ℝ) < 2) (Coefficient.two_lt_support_one_at_critical i (j - i))
+
+/-- For a Gram factor `S`, at the critical multiplier factor every first-block support
+against the origin is strictly positive. The only nonself support vanishing at phase
+`i` is the one against phase `i - 10`. -/
+theorem firstSupports_zero_iff
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) :
+    ∀ i, 0 < inner ℝ (ProjectionCycle.firstNormal criticalFactor
+          (eta S) (nu S criticalFactor) i) (xi S i) ∧
+      ∀ j, j ≠ i →
+        (inner ℝ (ProjectionCycle.firstNormal criticalFactor
+            (eta S) (nu S criticalFactor) i) (xi S i - xi S j) = 0 ↔
+          j = i - 10) := by
+  have hγ : criticalFactor ≠ 0 := criticalFactor_pos.ne'
+  intro i
+  refine ⟨?_, ?_⟩
+  · -- The origin test is a critical support at displacement zero, which exceeds `1/10`.
+    rw [inner_firstNormal_xi S factor criticalFactor hγ i,
+      ← Coefficient.support_eq_origin_pairing 0 criticalFactor i, Coefficient.supportCyclic 0 criticalFactor i 0]
+    exact lt_trans (by norm_num : (0 : ℝ) < 1 / 10)
+      (Coefficient.firstValueBound (0 : ZMod 48) (by decide))
+  · intro j hj
+    -- The nonself test is the `-10` displacement, the unique vanishing critical support.
+    rw [inner_firstNormal_xi_sub S factor criticalFactor hγ i j,
+      ← Coefficient.support_eq_diff_pairing 0 criticalFactor i j hj, Coefficient.supportCyclic 0 criticalFactor i (j - i)]
+    change (Coefficient.supportAtCritical 0 (j - i) = 0 ↔ j = i - 10)
+    rw [Coefficient.supportAtCritical_zero_eq_zero_iff]
+    constructor
+    · intro h
+      rw [sub_eq_iff_eq_add] at h
+      rw [sub_eq_add_neg, add_comm]
+      exact h
+    · intro h
+      rw [sub_eq_iff_eq_add]
+      rw [sub_eq_add_neg, add_comm] at h
+      exact h
 
 end
 

@@ -63,3 +63,13 @@ theorem intervalIntegral.integral_const_mul_deriv_add_integral_const_mul_deriv
   rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     hleft, hright, hva, hvb]
   ring
+
+/-- The interval-integral primitive based at zero of a locally volume-integrable real function
+is continuous on all of `ℝ`. -/
+theorem intervalIntegral.continuous_primitive_of_locallyIntegrable {f : ℝ → ℝ}
+    (hf : LocallyIntegrable f volume) :
+    Continuous (fun t : ℝ ↦ ∫ s in (0 : ℝ)..t, f s) := by
+  -- Local integrability upgrades to interval integrability on each compact interval.
+  refine intervalIntegral.continuous_primitive ?_ 0
+  intro a b
+  exact (hf.integrableOn_isCompact isCompact_uIcc).intervalIntegrable

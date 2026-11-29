@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.Data.Matrix.Mul
+public import ReasLib.Analysis.Convex.PolarCone.Topology
 
 @[expose] public section
 
@@ -114,3 +115,86 @@ theorem Set.isConvexCone_coordinateNormalCone (n : Nat) (C : Set (Fin n → Real
     exact Set.coordinateNormalCone_add_mem n C a hx hy
   · intro x hx t ht
     exact Set.coordinateNormalCone_smul_mem n C a hx ht
+
+section
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+
+/-- The normal cone to a set `C` at the origin, modeled in the dual space: `N(0 | C)`. -/
+def normalConeAtOrigin (C : Set E) : Set (Module.Dual ℝ E) :=
+  {φ : Module.Dual ℝ E | ∀ x ∈ C, φ x ≤ 0}
+
+
+/-- The normal cone to a set `C` in the dual space at the origin, modeled in the primal space:
+`N(0 | C)`. -/
+def normalConeAtOriginDual (C : Set (Module.Dual ℝ E)) : Set E :=
+  {x : E | ∀ φ ∈ C, φ x ≤ 0}
+
+
+/-- The polar cone agrees with the normal cone to the set at the origin (in the dual space). -/
+lemma polarCone_eq_normalConeAtOrigin (K : Set E) :
+    (↑(polar_cone (E := E) K) : Set (Module.Dual ℝ E)) = normalConeAtOrigin (E := E) K := by
+  ext φ
+  simp [normalConeAtOrigin, mem_polarCone_iff]
+
+
+/-- The normal cone at the origin in the primal agrees with the dual cone defined via evaluation. -/
+lemma normalConeAtOriginDual_eq_pointedCone_dual_flip (C : Set (Module.Dual ℝ E)) :
+    normalConeAtOriginDual (E := E) C =
+      PointedCone.dual (R := ℝ)
+        ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip C := by
+  ext x
+  constructor
+  · intro hx
+    refine
+      (PointedCone.mem_dual (p :=
+        ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip) (s := C) (y := x)).2 ?_
+    intro φ hφ
+    have hxle : φ x ≤ 0 := by
+      have : ∀ ψ ∈ C, ψ x ≤ 0 := by
+        simpa [normalConeAtOriginDual] using hx
+      exact this φ hφ
+    have : 0 ≤ -(φ x) := (neg_nonneg).2 hxle
+    simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+  · intro hx
+    -- Unfold the normal cone and rewrite the `PointedCone` inequality.
+    have hx' :
+        ∀ ⦃φ : Module.Dual ℝ E⦄,
+          φ ∈ C →
+            0 ≤ ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip φ x := by
+      simpa [PointedCone.mem_dual] using hx
+    refine (by
+      simp [normalConeAtOriginDual]
+      intro φ hφ
+      have h0 := hx' (φ := φ) hφ
+      have : 0 ≤ -(φ x) := by
+        simpa [LinearMap.neg_apply, LinearMap.applyₗ] using h0
+      exact (neg_nonneg).1 this)
+
+/-- For a nonempty closed convex cone in a finite-dimensional Hausdorff locally convex real
+module, its algebraic polar is its origin normal cone, and the primal origin normal cone
+of the polar recovers the original cone. -/
+theorem polarCone_eq_normalConeAtOrigin_and_normalConeAtOriginDual_polarCone_eq
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+    [T2Space E] [FiniteDimensional ℝ E] [LocallyConvexSpace ℝ E]
+    (K : ConvexCone ℝ E) (hKne : (K : Set E).Nonempty) (hKclosed : IsClosed (K : Set E)) :
+    (↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E)) = normalConeAtOrigin (E := E) (K : Set E) ∧
+      (K : Set E) = normalConeAtOriginDual (E := E) ((↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E))) := by
+  refine ⟨?_, ?_⟩
+  · simpa using polarCone_eq_normalConeAtOrigin (E := E) (K := (K : Set E))
+  ·
+    have hdual :
+        normalConeAtOriginDual (E := E) ((↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E))) =
+          closure (K : Set E) := by
+      calc
+        normalConeAtOriginDual (E := E) ((↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E))) =
+            PointedCone.dual (R := ℝ)
+              ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip
+              ((↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E))) := by
+            simpa using
+              (normalConeAtOriginDual_eq_pointedCone_dual_flip (E := E)
+                (C := (↑(polar_cone (E := E) (K : Set E)) : Set (Module.Dual ℝ E))))
+        _ = closure (K : Set E) := polarCone_polar_eq_closure (E := E) (K := K) hKne
+    exact (hKclosed.closure_eq).symm.trans hdual.symm
+
+end

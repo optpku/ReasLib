@@ -79,6 +79,15 @@ theorem uniformConvergenceAt_iff {γ : ℝ} :
   -- Unfolding `UniformConvergenceAt` preserves the displayed binders and implications.
   rfl
 
+/-- If uniform ADMM convergence fails at a positive relaxation factor `t`, then `t`
+bounds all positive initial prefixes of uniform convergence from above. -/
+theorem prefix_bddAbove_of_not_uniformConvergenceAt {t : ℝ} (ht : 0 < t)
+    (hfail : ¬ UniformConvergenceAt t) :
+    BddAbove {c : ℝ | 0 < c ∧ ∀ s, 0 < s → s < c → UniformConvergenceAt s} := by
+  refine ⟨t, ?_⟩
+  intro c hc
+  exact le_of_not_gt (fun htc ↦ hfail (hc.2 t ht htc))
+
 /-- The endpoint of the initial interval of relaxation factors with uniform convergence. -/
 noncomputable def uniformConvergenceEndpoint : ℝ :=
   sSup {c : ℝ | 0 < c ∧ ∀ γ, 0 < γ → γ < c → UniformConvergenceAt γ}

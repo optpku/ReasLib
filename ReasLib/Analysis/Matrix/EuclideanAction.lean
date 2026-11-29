@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
@@ -34,6 +35,18 @@ theorem dotProduct_toEuclideanLin_eq_transpose
   change dotProduct x.ofLp (A *ᵥ y.ofLp) = dotProduct (Aᵀ *ᵥ x.ofLp) y.ofLp
   rw [dotProduct_comm (Aᵀ *ᵥ x.ofLp) y.ofLp]
   exact (dotProduct_transpose_mulVec A y.ofLp x.ofLp).symm
+
+/-- For a real matrix with finite row and column index types, moving its action from the
+left input of the standard Euclidean inner product to the right replaces it by its transpose. -/
+theorem inner_toEuclideanLin_eq_inner_transpose
+    {m : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (x : EuclideanSpace ℝ n) (y : EuclideanSpace ℝ m) :
+    inner ℝ (A.toEuclideanLin x) y = inner ℝ x ((Aᵀ).toEuclideanLin y) := by
+  have hAdj : A.toEuclideanLin.adjoint = (Aᵀ).toEuclideanLin := by
+    simpa only [conjTranspose_eq_transpose_of_trivial] using
+      (toEuclideanLin_conjTranspose_eq_adjoint A).symm
+  rw [← hAdj]
+  exact (A.toEuclideanLin.adjoint_inner_right x y).symm
 
 /-- The Euclidean quadratic form of a real matrix action is the coordinate quadratic
 form `xᵀ A x`. -/
@@ -197,5 +210,27 @@ theorem toEuclideanLin_transpose_apply_of_orthogonal
     _ = x := by
       rw [hVtV]
       simp [Matrix.toEuclideanLin]
+
+/-- The rank-one matrix `ggᵀ` contributes exactly the square
+of `⟪g, z⟫`. -/
+protected lemma vecMulVec_quadratic {n : ℕ}
+    (g z : EuclideanSpace ℝ (Fin n)) :
+    inner ℝ ((Matrix.vecMulVec g g).toEuclideanLin z) z = (inner ℝ g z) ^ (2 : ℕ) := by
+  have hmul : ((Matrix.vecMulVec g g).toEuclideanLin z).ofLp = (inner ℝ g z) • g.ofLp := by
+    have hinner : inner ℝ g z = g.ofLp ⬝ᵥ z.ofLp := by
+      have hraw := EuclideanSpace.inner_eq_star_dotProduct g z
+      simpa [dotProduct_comm] using hraw
+    simp [Matrix.ofLp_toLpLin, Matrix.vecMulVec_mulVec, hinner]
+  have hin : ((Matrix.vecMulVec g g).toEuclideanLin z) = (inner ℝ g z) • g := by
+    ext i
+    simpa using congrArg (fun v : Fin n → ℝ ↦ v i) hmul
+  -- Rewrite the rank-one action as a scalar multiple of `g` and collapse the pairing.
+  calc
+    inner ℝ ((Matrix.vecMulVec g g).toEuclideanLin z) z = inner ℝ ((inner ℝ g z) • g) z := by
+      rw [hin]
+    _ = (inner ℝ g z) * inner ℝ g z := by
+      simp [real_inner_smul_left]
+    _ = (inner ℝ g z) ^ (2 : ℕ) := by
+      ring
 
 end Matrix

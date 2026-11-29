@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Dual.Defs
 
 @[expose] public section
 
@@ -49,3 +50,20 @@ theorem Set.isConvexCone_coordinateBarrierCone (n : Nat) (C : Set (Fin n → Rea
     exact Set.coordinateBarrierCone_add_mem n C hx hy
   · intro x hx t ht
     exact Set.coordinateBarrierCone_smul_mem n C hx ht
+
+section
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+
+/-- The barrier cone of a set `C` is the set of all linear functionals `φ` that are bounded above
+on `C`, i.e. there exists `β` with `φ x ≤ β` for every `x ∈ C`. -/
+def Set.barrierCone (C : Set E) : Set (Module.Dual ℝ E) :=
+  {φ : Module.Dual ℝ E | ∃ β : ℝ, ∀ x ∈ C, φ x ≤ β}
+
+/-- A linear functional belongs to the barrier cone of `C` exactly when its values on
+`C` have a common real upper bound. -/
+theorem Set.mem_barrierCone_iff (C : Set E) (φ : Module.Dual ℝ E) :
+    φ ∈ C.barrierCone ↔ ∃ β : ℝ, ∀ x ∈ C, φ x ≤ β :=
+  Iff.rfl
+
+end

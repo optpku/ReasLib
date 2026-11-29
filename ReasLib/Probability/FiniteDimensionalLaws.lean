@@ -1,9 +1,12 @@
 module
 
+public import Mathlib.Data.NNReal.Defs
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import ReasLib.Probability.HasLaw
+
+import Mathlib.MeasureTheory.Measure.AEMeasurable
 
 public section
 
@@ -57,5 +60,48 @@ theorem map_finset_restrict_real_Iic_mem_Icc (P : Measure Ω) [IsProbabilityMeas
     (P.map (fun ω ↦ J.restrict (X · ω))).real (Set.Iic x) ∈ Set.Icc (0 : ℝ) 1 := by
   rw [map_finset_restrict_real_Iic P X hX J x]
   exact ⟨measureReal_nonneg, measureReal_le_one⟩
+
+section Evaluation
+
+universe w
+
+variable {E : Type w}
+
+/-- The finite-dimensional evaluation map of a process at the time tuple `times`. -/
+@[expose] def finiteDimensionalEvaluation {Ω : Type*} (X : NNReal → Ω → E) {k : ℕ}
+    (times : Fin k → NNReal) : Ω → Fin k → E :=
+  fun ω i ↦ X (times i) ω
+
+/-- The ordered evaluation along `times` factors through restriction
+to the finite set of times appearing in the tuple. -/
+theorem finiteDimensionalEvaluation_eq_restrict_comp {Ω : Type*}
+    (X : NNReal → Ω → E) {k : ℕ} (times : Fin k → NNReal) :
+    finiteDimensionalEvaluation X times =
+      (fun x : (Finset.univ.image times) → E ↦
+        fun i ↦ x ⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩) ∘
+        fun ω ↦ (Finset.univ.image times).restrict (X · ω) := by
+  funext ω i
+  simp [finiteDimensionalEvaluation]
+
+/-- For a coordinatewise almost everywhere measurable process, the ordered tuple law along
+`times` is the pushforward of the restriction law by the map that restores tuple order and
+repetitions. -/
+theorem map_finiteDimensionalEvaluation_eq_map_map_restrict {Ω : Type*}
+    [MeasurableSpace E] [MeasurableSpace Ω] (μ : Measure Ω) (X : NNReal → Ω → E)
+    (hX : ∀ t, AEMeasurable (X t) μ) {k : ℕ} (times : Fin k → NNReal) :
+    μ.map (finiteDimensionalEvaluation X times) =
+      (μ.map (fun ω ↦ (Finset.univ.image times).restrict (X · ω))).map
+        (fun x : (Finset.univ.image times) → E ↦
+          fun i ↦ x ⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩) := by
+  rw [finiteDimensionalEvaluation_eq_restrict_comp]
+  symm
+  refine AEMeasurable.map_map_of_aemeasurable ?_ ?_
+  · have hreadout : Measurable (fun (x : (Finset.univ.image times) → E) (i : Fin k) ↦
+        x ⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩) :=
+      measurable_pi_lambda _ fun i ↦ measurable_pi_apply _
+    exact hreadout.aemeasurable
+  · exact aemeasurable_pi_lambda _ fun t ↦ hX t
+
+end Evaluation
 
 end ProbabilityTheory

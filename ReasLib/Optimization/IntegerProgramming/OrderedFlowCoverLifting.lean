@@ -8,6 +8,7 @@ import all ReasLib.Optimization.IntegerProgramming.Lifting
 import ReasLib.Algebra.BigOperators.BoundedSum
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Find
+import Mathlib.Tactic.Convert
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -1832,3 +1833,990 @@ theorem flow_cover_lifting_function_is_superadditive_on_Icc
         (flow_cover_excess a b Finset.univ) (u + v) a
 
 end
+
+public section
+
+open scoped BigOperators
+
+namespace OrderedFlowCover
+
+variable {n : ℕ}
+
+/-- Summation along an enumerating order is summation over the cover. -/
+theorem sum_comp_order
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hcoverOrder : enumerates C coverOrder)
+    (g : Fin n → ℝ) :
+    ∑ i : Fin C.card, g (coverOrder i) = ∑ j ∈ C, g j := by
+  classical
+  have himage : Finset.univ.map coverOrder = C := by
+    apply Finset.ext
+    intro j
+    constructor
+    · intro hj
+      rcases Finset.mem_map.mp hj with ⟨i, -, rfl⟩
+      exact enumerates_mem C coverOrder hcoverOrder i
+    · intro hj
+      have hjSet : j ∈ (↑C : Set (Fin n)) := by simpa using hj
+      rw [← hcoverOrder] at hjSet
+      rcases hjSet with ⟨i, rfl⟩
+      exact Finset.mem_map.mpr ⟨i, Finset.mem_univ i, rfl⟩
+  calc
+    ∑ i : Fin C.card, g (coverOrder i) =
+        ∑ j ∈ Finset.univ.map coverOrder, g j := by rw [Finset.sum_map]
+    _ = ∑ j ∈ C, g j := by rw [himage]
+
+/-- A valid cut index forces the cover to be nonempty. -/
+theorem cutIndex_nonempty
+    (a : Fin n → ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    {lam : ℝ} {r : ℕ}
+    (hr : isCutIndex a C coverOrder lam r) :
+    C.Nonempty := by
+  -- Unpack the source cut-index bounds to see that the ordered cover has positive cardinality.
+  rcases hr with ⟨hr_pos, hr_le, _, _⟩
+  have hcard_pos : 0 < C.card := lt_of_lt_of_le hr_pos hr_le
+  exact Finset.card_pos.mp hcard_pos
+
+/-- A valid cut index exhibits a cover coefficient strictly above the excess parameter `λ`. -/
+theorem exists_gt_of_cutIndex
+    (a : Fin n → ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    {lam : ℝ} {r : ℕ}
+    (hcoverOrder : enumerates C coverOrder)
+    (hr : isCutIndex a C coverOrder lam r) :
+    ∃ j ∈ C, lam < a j := by
+  rcases hr with ⟨hr_pos, hr_le, hlt, _⟩
+  have hpred_lt_r : r - 1 < r := Nat.pred_lt (Nat.ne_of_gt hr_pos)
+  have hpred_lt_card : r - 1 < C.card := lt_of_lt_of_le hpred_lt_r hr_le
+  have hweight :
+      weight C a coverOrder r = a (coverOrder ⟨r - 1, hpred_lt_card⟩) := by
+    -- Specialize `weight_succ` before rewriting the dependent index bound.
+    have hweightPred := weight_succ C a coverOrder hpred_lt_card
+    rw [Nat.sub_add_cancel hr_pos] at hweightPred
+    exact hweightPred
+  refine ⟨coverOrder ⟨r - 1, hpred_lt_card⟩, ?_, ?_⟩
+  · -- The cut position lies in the enumerated cover.
+    exact enumerates_mem C coverOrder hcoverOrder ⟨r - 1, hpred_lt_card⟩
+  · -- The strict source inequality `λ < a_{j_r}` is exactly the required witness.
+    simpa [hweight] using hlt
+
+/-- Enumerating the cover does not change the flow-cover excess after reindexing the cover
+capacities by `coverOrder`. -/
+theorem excess_comp_order
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hcoverOrder : enumerates C coverOrder) :
+    flow_cover_excess (a ∘ coverOrder) b Finset.univ = flow_cover_excess a b C := by
+  simp only [flow_cover_excess_eq_sum_sub, Function.comp_apply]
+  rw [sum_comp_order C coverOrder hcoverOrder a]
+
+/-- Reindexing a flow cover by an enumerating order gives a full-support flow cover. -/
+theorem isFlowCover_comp_order
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder) :
+    IsFlowCover (a ∘ coverOrder) b Finset.univ := by
+  have hexcess := excess_comp_order a b C coverOrder hcoverOrder
+  rw [flow_cover_excess_eq_sum_sub, flow_cover_excess_eq_sum_sub] at hexcess
+  simp only [Function.comp_apply] at hexcess
+  -- The reindexed sum is the original cover sum, so strict cover excess is preserved.
+  rw [isFlowCover_iff]
+  change b < ∑ j : Fin C.card, a (coverOrder j)
+  linarith [IsFlowCover.sum_gt_budget hC]
+
+/-- The excess parameter `λ` lies below the first ordered cover coefficient. -/
+theorem excess_lt_first_weight
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r) :
+    flow_cover_excess a b C < weight C a coverOrder 1 := by
+  exact coverWeight_gt_excess_before_cutIndex
+    (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r)
+    hordered hr (h := 0) (Nat.lt_of_lt_of_le Nat.zero_lt_one hr.1)
+
+/-- The excess parameter `λ` lies strictly below the full cover sum. -/
+theorem excess_lt_cover_sum
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r) :
+    flow_cover_excess a b C < ∑ j ∈ C, a j := by
+  have hzero_lt_card : 0 < C.card := by
+    rcases hr with ⟨hr_pos, hr_le, _, _⟩
+    exact lt_of_lt_of_le hr_pos hr_le
+  have hfirst_mem : coverOrder ⟨0, hzero_lt_card⟩ ∈ C :=
+    enumerates_mem C coverOrder hcoverOrder ⟨0, hzero_lt_card⟩
+  have hfirst_le_sum :
+      a (coverOrder ⟨0, hzero_lt_card⟩) ≤ ∑ j ∈ C, a j := by
+    -- A single nonnegative cover coefficient is bounded by the whole nonnegative cover sum.
+    exact Finset.single_le_sum (fun j hj ↦ ha_nonneg j) hfirst_mem
+  have hlt_first :
+      flow_cover_excess a b C < weight C a coverOrder 1 :=
+    excess_lt_first_weight a b C coverOrder r hordered hr
+  have hfirstWeight :
+      weight C a coverOrder 1 = a (coverOrder ⟨0, hzero_lt_card⟩) := by
+    -- Normalize the first ordered weight before comparing it to the cover sum.
+    simpa using weight_succ C a coverOrder hzero_lt_card
+  rw [hfirstWeight] at hlt_first
+  exact lt_of_lt_of_le hlt_first hfirst_le_sum
+
+/-- The common lifting function takes the value `0` at the origin. -/
+theorem liftingFunction_zero
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r) :
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        0 = 0 := by
+  have hb_pos : 0 < b := by
+    -- The cut-index coefficient bound forces the excess to stay strictly below the cover sum.
+    have hlt_sum :
+        flow_cover_excess a b C < ∑ j ∈ C, a j :=
+      excess_lt_cover_sum a b C coverOrder r ha_nonneg hcoverOrder hordered hr
+    rw [flow_cover_excess_eq_sum_sub] at hlt_sum
+    linarith
+  have hz : (0 : ℝ) ∈ Set.Icc (0 : ℝ) b := ⟨le_rfl, hb_pos.le⟩
+  have hzero_lt_r : 0 < r := by
+    rcases hr with ⟨hr_pos, _, _, _⟩
+    exact Nat.succ_le_iff.mp hr_pos
+  have hlt_first :
+      flow_cover_excess a b C < weight C a coverOrder 1 :=
+    excess_lt_first_weight a b C coverOrder r hordered hr
+  have hzpiece :
+      (0 : ℝ) ∈
+        Set.Ico
+          (partialSum C a coverOrder 0)
+          (partialSum C a coverOrder (0 + 1) - flow_cover_excess a b C) := by
+    constructor
+    · -- The origin is the left endpoint of the first cover interval.
+      simp [partialSum]
+    · -- The first cover interval is nontrivial because the first ordered weight exceeds `λ`.
+      have hlt_partial :
+          flow_cover_excess a b C < partialSum C a coverOrder 1 := by
+        simpa [partialSum_succ, partialSum] using hlt_first
+      linarith
+  have hzeroEval :=
+    flow_cover_lifting_function_eq_constant_on_cover_intervals
+      a
+      b
+      C
+      coverOrder
+      r
+      0
+      ha_nonneg
+      hC
+      hcoverOrder
+      hordered
+      hr
+      hz
+      hzero_lt_r
+      hzpiece
+  -- The origin belongs to the first constant piece, so the constant-piece formula gives zero.
+  simpa using hzeroEval
+
+/-- The ordered flow-cover lifting profile is nonnegative throughout its feasible residual
+interval. -/
+theorem liftingFunction_nonneg
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) b) :
+    0 ≤
+      flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        z := by
+  have hmono :=
+    flowCoverLiftingFunction_mono
+      b
+      (flow_cover_excess a b C)
+      (a ∘ coverOrder)
+      (fun i ↦ ha_nonneg (coverOrder i))
+      hz.1
+      hz.2
+  -- Monotonicity from the normalized origin gives the desired lower bound.
+  rw [liftingFunction_zero a b C coverOrder r
+    ha_nonneg hC hcoverOrder hordered hr] at hmono
+  exact hmono
+
+/-- The ordered-cover lifting profile is superadditive on the feasible residual interval. -/
+theorem liftingFunction_superadditive
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder) :
+    SequenceIndependentLifting.is_superadditive_on_Icc
+      (flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder))
+      b := by
+  have hsuper :=
+    flow_cover_lifting_function_is_superadditive_on_Icc
+      b
+      (a ∘ coverOrder)
+      (fun i ↦ ha_nonneg (coverOrder i))
+      (isFlowCover_comp_order a b C coverOrder hC hcoverOrder)
+  -- Normalize the reindexed excess in the profile in the full-support superadditivity theorem.
+  rw [excess_comp_order a b C coverOrder hcoverOrder] at hsuper
+  exact hsuper
+
+/-- At the cover breakpoint `μ_h`, the common lifting function takes the value `h λ`. -/
+theorem liftingFunction_at_prefix
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {h : ℕ} (hh : h < r)
+    (hz : partialSum C a coverOrder h ∈ Set.Icc (0 : ℝ) b) :
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        (partialSum C a coverOrder h) =
+      (h : ℝ) * flow_cover_excess a b C := by
+  have hlt_weight :
+      flow_cover_excess a b C < weight C a coverOrder (h + 1) :=
+    coverWeight_gt_excess_before_cutIndex
+      (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r) hordered hr hh
+  have hzpiece :
+      partialSum C a coverOrder h ∈
+        Set.Ico
+          (partialSum C a coverOrder h)
+          (partialSum C a coverOrder (h + 1) - flow_cover_excess a b C) := by
+    constructor
+    · -- The breakpoint is the left endpoint of the next constant interval.
+      exact le_rfl
+    · -- The next ordered cover weight still exceeds `λ`, so the interval is nontrivial.
+      rw [partialSum_succ]
+      linarith
+  -- Apply the constant-piece formula exactly at the left endpoint `μ_h`.
+  simpa using
+    flow_cover_lifting_function_eq_constant_on_cover_intervals
+      a
+      b
+      C
+      coverOrder
+      r
+      (partialSum C a coverOrder h)
+      ha_nonneg
+      hC
+      hcoverOrder
+      hordered
+      hr
+      hz
+      hh
+      hzpiece
+
+/-- At the left endpoint `μ_h - λ` of a gap interval, the common lifting function takes the value
+`(h - 1) λ`. -/
+private theorem liftingFunction_at_gap_left'
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    (hlam_pos : 0 < flow_cover_excess a b C)
+    {h : ℕ} (hh₁ : 1 ≤ h) (hh₂ : h < r)
+    (hz : partialSum C a coverOrder h - flow_cover_excess a b C ∈ Set.Icc (0 : ℝ) b) :
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        (partialSum C a coverOrder h - flow_cover_excess a b C) =
+      ((h : ℝ) - 1) * flow_cover_excess a b C := by
+  have hzpiece :
+      partialSum C a coverOrder h - flow_cover_excess a b C ∈
+        Set.Ico
+          (partialSum C a coverOrder h - flow_cover_excess a b C)
+          (partialSum C a coverOrder h) := by
+    constructor
+    · -- The left breakpoint belongs to the corresponding gap interval.
+      exact le_rfl
+    · -- Positive excess makes the gap interval nontrivial.
+      linarith
+  have hEval :=
+    flow_cover_lifting_function_eq_affine_on_gap_intervals
+      a
+      b
+      C
+      coverOrder
+      r
+      (partialSum C a coverOrder h - flow_cover_excess a b C)
+      ha_nonneg
+      hC
+      hcoverOrder
+      hordered
+      hr
+      hz
+      hh₁
+      hh₂
+      hzpiece
+  -- Evaluate the affine formula at the left endpoint of the gap.
+  calc
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        (partialSum C a coverOrder h - flow_cover_excess a b C)
+      = (partialSum C a coverOrder h - flow_cover_excess a b C) -
+          partialSum C a coverOrder h +
+          (h : ℝ) * flow_cover_excess a b C := by
+            exact hEval
+    _ = ((h : ℝ) - 1) * flow_cover_excess a b C := by
+          ring
+
+/-- At the final breakpoint `μ_r - λ`, the common lifting function takes the value `(r - 1) λ`. -/
+private theorem liftingFunction_at_final_left
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    (hz : partialSum C a coverOrder r - flow_cover_excess a b C ∈ Set.Icc (0 : ℝ) b) :
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        (partialSum C a coverOrder r - flow_cover_excess a b C) =
+      ((r : ℝ) - 1) * flow_cover_excess a b C := by
+  have hzpiece :
+      partialSum C a coverOrder r - flow_cover_excess a b C ∈
+        Set.Icc
+          (partialSum C a coverOrder r - flow_cover_excess a b C)
+          b := by
+    -- The final breakpoint is the left endpoint of the terminal affine interval.
+    exact ⟨le_rfl, hz.2⟩
+  have hEval :=
+    flow_cover_lifting_function_eq_affine_on_final_interval
+      a
+      b
+      C
+      coverOrder
+      r
+      (partialSum C a coverOrder r - flow_cover_excess a b C)
+      ha_nonneg
+      hC
+      hcoverOrder
+      hordered
+      hr
+      hz
+      hzpiece
+  -- Evaluate the final affine formula at its left endpoint.
+  calc
+    flow_cover_lifting_function
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        (partialSum C a coverOrder r - flow_cover_excess a b C)
+      = (partialSum C a coverOrder r - flow_cover_excess a b C) -
+          partialSum C a coverOrder r +
+          (r : ℝ) * flow_cover_excess a b C := by
+            exact hEval
+    _ = ((r : ℝ) - 1) * flow_cover_excess a b C := by
+          ring
+
+/-- Every feasible residual lies in a pre-cut affine gap, the following constant interval, or the
+final affine interval. -/
+theorem profile_interval_cases
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) b) :
+    z ∈ Set.Icc
+        (partialSum C a coverOrder r - flow_cover_excess a b C)
+        b ∨
+      ∃ h, h < r ∧
+        (z ∈ Set.Ico
+            (partialSum C a coverOrder h - flow_cover_excess a b C)
+            (partialSum C a coverOrder h) ∨
+          z ∈ Set.Ico
+            (partialSum C a coverOrder h)
+            (partialSum C a coverOrder (h + 1) - flow_cover_excess a b C)) := by
+  have hprofile :=
+    flowCoverLiftingFunction_stageProfile
+      a b C coverOrder r ha_nonneg hC hcoverOrder hordered hr hz
+  rcases hprofile with hfinal | ⟨h, hh, hlower, hupper, -⟩
+  · -- The terminal profile branch already records both endpoints of the final interval.
+    exact Or.inl ⟨hfinal.1, hz.2⟩
+  · refine Or.inr ⟨h, hh, ?_⟩
+    by_cases hz_mu : z < partialSum C a coverOrder h
+    · -- Before `μ h` the point lies in the affine gap.
+      exact Or.inl ⟨hlower, hz_mu⟩
+    · -- At or after `μ h` it lies in the following constant interval.
+      exact Or.inr ⟨le_of_not_gt hz_mu, hupper⟩
+
+/-- The cover part of every feasible single-node point is a feasible value in the residual lifting
+optimization problem. -/
+theorem coverValue_mem_objectiveValues
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hcoverOrder : enumerates C coverOrder)
+    {p : (Fin n → ℝ) × (Fin n → ℝ)}
+    (hp : p ∈ single_node_flow_set a b) :
+    flow_cover_value a b C p ∈
+      flow_cover_lifting_objective_values
+        b
+        (flow_cover_excess a b C)
+        (a ∘ coverOrder)
+        ((Finset.univ \ C).sum p.2) := by
+  classical
+  rcases (mem_single_node_flow_set_iff a b p).mp hp with
+    ⟨hx_binary, hy_nonneg, hy_sum, hy_capacity⟩
+  let x : Fin C.card → Bool := fun i ↦ decide (p.1 (coverOrder i) = 1)
+  let y : Fin C.card → ℝ := fun i ↦ p.2 (coverOrder i)
+  have hx_real (i : Fin C.card) :
+      (if x i then (1 : ℝ) else 0) = p.1 (coverOrder i) := by
+    rcases hx_binary (coverOrder i) with hzero | hone
+    · simp [x, hzero]
+    · simp [x, hone]
+  have hcover_sum :
+      ∑ i : Fin C.card, y i = ∑ j ∈ C, p.2 j := by
+    simpa [y] using sum_comp_order C coverOrder hcoverOrder p.2
+  have hsum_split :
+      (Finset.univ \ C).sum p.2 + C.sum p.2 = Finset.univ.sum p.2 := by
+    exact Finset.sum_sdiff (Finset.subset_univ C) (f := p.2)
+  refine (mem_flow_cover_lifting_objective_values_iff
+    b (flow_cover_excess a b C) (a ∘ coverOrder)
+    ((Finset.univ \ C).sum p.2) (flow_cover_value a b C p)).2 ?_
+  refine ⟨x, y, ?_, ?_, ?_, ?_⟩
+  · intro i
+    exact hy_nonneg (coverOrder i)
+  · rw [hcover_sum]
+    have hall_sum : Finset.univ.sum p.2 = ∑ j : Fin n, p.2 j := by rfl
+    rw [hall_sum] at hsum_split
+    linarith
+  · intro i
+    rw [hx_real]
+    exact hy_capacity (coverOrder i)
+  · rw [flow_cover_value_eq, ← hcover_sum]
+    rw [Finset.sum_add_distrib]
+    apply congrArg₂ (· + ·)
+    · rfl
+    · rw [← sum_comp_order C coverOrder hcoverOrder]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hx_real]
+      rfl
+
+/-- Every feasible residual has an ordered-cover optimizer attaining the complementary value of
+the lifting profile. -/
+theorem complement_mem_objectiveValues
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) b) :
+    b - flow_cover_lifting_function
+          b (flow_cover_excess a b C) (a ∘ coverOrder) z ∈
+      flow_cover_lifting_objective_values
+        b (flow_cover_excess a b C) (a ∘ coverOrder) z := by
+  have hdemand_nonneg : 0 ≤ b - z := by
+    linarith [hz.2]
+  rcases profile_interval_cases
+      a b C coverOrder r ha_nonneg hC hcoverOrder hordered hr hz with
+    hfinal | ⟨h, hh, hgap | hconstant⟩
+  · have hvalue :=
+      flow_cover_lifting_function_eq_affine_on_final_interval
+        a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz hfinal
+    have hcard :
+        partialSum C a coverOrder C.card = b + flow_cover_excess a b C := by
+      simpa using
+        partialSum_card_eq_rhs_add_excess
+          (a := a) (b := b) (C := C) (coverOrder := coverOrder) hcoverOrder
+    have htail :
+        b - z ≤ partialSum C a coverOrder C.card - partialSum C a coverOrder r := by
+      rw [hcard]
+      linarith [hfinal.1]
+    have hobjective :=
+      thresholdSelector_objective_eq
+        (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r) (z := z)
+        hordered hr le_rfl
+    rw [min_eq_left htail] at hobjective
+    have hmem :=
+      selectorObjective_mem
+        (lam := flow_cover_excess a b C)
+        (fun i ↦ ha_nonneg (coverOrder i)) hdemand_nonneg
+        (thresholdSelector (t := C.card) r)
+    -- The terminal optimizer and the terminal profile formula are complementary around `b`.
+    change
+      selectorObjective b (flow_cover_excess a b C) (a ∘ coverOrder) z
+          (thresholdSelector r) ∈
+        flow_cover_lifting_objective_values
+          b (flow_cover_excess a b C) (a ∘ coverOrder) z at hmem
+    rw [hobjective] at hmem
+    convert hmem using 1
+    rw [hvalue]
+    ring
+  · have hh_pos : 1 ≤ h := by
+      by_contra hnot
+      have hzero : h = 0 := by omega
+      subst h
+      simp [partialSum] at hgap
+      linarith [hz.1]
+    have hvalue :=
+      flow_cover_lifting_function_eq_affine_on_gap_intervals
+        a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz
+        hh_pos hh hgap
+    have hobjective :=
+      gapInterval_thresholdSelector_objective_eq
+        (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r) (z := z)
+        hcoverOrder hordered hr hh hgap
+    have hmem :=
+      selectorObjective_mem
+        (lam := flow_cover_excess a b C)
+        (fun i ↦ ha_nonneg (coverOrder i)) hdemand_nonneg
+        (thresholdSelector (t := C.card) h)
+    -- The gap optimizer realizes `b` minus the affine-piece value.
+    change
+      selectorObjective b (flow_cover_excess a b C) (a ∘ coverOrder) z
+          (thresholdSelector h) ∈
+        flow_cover_lifting_objective_values
+          b (flow_cover_excess a b C) (a ∘ coverOrder) z at hmem
+    rw [hobjective] at hmem
+    convert hmem using 1
+    rw [hvalue]
+    ring
+  · have hvalue :=
+      flow_cover_lifting_function_eq_constant_on_cover_intervals
+        a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz hh hconstant
+    have hobjective :=
+      constantInterval_thresholdSelector_objective_eq
+        (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r) (z := z)
+        hcoverOrder hordered hr hh hconstant
+    have hmem :=
+      selectorObjective_mem
+        (lam := flow_cover_excess a b C)
+        (fun i ↦ ha_nonneg (coverOrder i)) hdemand_nonneg
+        (thresholdSelector (t := C.card) (h + 1))
+    -- The constant-piece optimizer realizes `b` minus the plateau value.
+    change
+      selectorObjective b (flow_cover_excess a b C) (a ∘ coverOrder) z
+          (thresholdSelector (h + 1)) ∈
+        flow_cover_lifting_objective_values
+          b (flow_cover_excess a b C) (a ∘ coverOrder) z at hmem
+    rw [hobjective] at hmem
+    simpa [hvalue] using hmem
+
+/-- An attained ordered-cover objective extends by one outside flow coordinate to a feasible
+single-node point. -/
+theorem exists_extension_of_objective
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hcoverOrder : enumerates C coverOrder)
+    (hCnonempty : C.Nonempty)
+    (i : Fin n)
+    (hiC : i ∉ C)
+    {z v : ℝ}
+    (hz : z ∈ Set.Icc (0 : ℝ) (min (a i) b))
+    (hv : v ∈
+      flow_cover_lifting_objective_values
+        b (flow_cover_excess a b C) (a ∘ coverOrder) z) :
+    ∃ p : (Fin n → ℝ) × (Fin n → ℝ),
+      p ∈ single_node_flow_set a b ∧
+        p.1 i = 1 ∧
+          p.2 i = z ∧
+            flow_cover_value a b C p = v ∧
+              ∀ j, j ∉ C → j ≠ i → p.1 j = 0 ∧ p.2 j = 0 := by
+  classical
+  rcases (mem_flow_cover_lifting_objective_values_iff
+    b (flow_cover_excess a b C) (a ∘ coverOrder) z v).mp hv with
+    ⟨xCover, yCover, hy_nonneg, hy_sum, hy_capacity, hv_eq⟩
+  have hIndexNonempty : Nonempty (Fin C.card) :=
+    Fin.pos_iff_nonempty.mp (Finset.card_pos.mpr hCnonempty)
+  let coverIndex : Fin n → Fin C.card := @Function.invFun _ _ hIndexNonempty coverOrder
+  let x : Fin n → ℝ := fun j ↦
+    if hj : j ∈ C then
+      if xCover (coverIndex j) then 1 else 0
+    else if j = i then 1 else 0
+  let y : Fin n → ℝ := fun j ↦
+    if hj : j ∈ C then yCover (coverIndex j)
+    else if j = i then z else 0
+  let p : (Fin n → ℝ) × (Fin n → ℝ) := (x, y)
+  have hinv (k : Fin C.card) : coverIndex (coverOrder k) = k :=
+    @Function.leftInverse_invFun _ _ hIndexNonempty coverOrder coverOrder.injective k
+  have hcoverY : C.sum y = ∑ k : Fin C.card, yCover k := by
+    rw [← sum_comp_order C coverOrder hcoverOrder y]
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp [y, enumerates_mem C coverOrder hcoverOrder k, hinv]
+  have houtsideY : (Finset.univ \ C).sum y = z := by
+    have hiOutside : i ∈ Finset.univ \ C := by simp [hiC]
+    rw [Finset.sum_eq_single_of_mem i hiOutside]
+    · simp [hiC]
+    · intro j hj hji
+      have hjC : j ∉ C := (Finset.mem_sdiff.mp hj).2
+      simp only [dif_neg hjC, if_neg hji]
+  have htotalY : (∑ j : Fin n, y j) = C.sum y + (Finset.univ \ C).sum y := by
+    have hsplit := Finset.sum_sdiff (Finset.subset_univ C) (f := y)
+    linarith
+  have hpenalty :
+      C.sum (fun j ↦
+          max (a j - flow_cover_excess a b C) 0 * (1 - x j)) =
+        ∑ k : Fin C.card,
+          max (a (coverOrder k) - flow_cover_excess a b C) 0 *
+            (1 - if xCover k then (1 : ℝ) else 0) := by
+    rw [← sum_comp_order C coverOrder hcoverOrder]
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp [x, enumerates_mem C coverOrder hcoverOrder k, hinv]
+  have hp_mem : p ∈ single_node_flow_set a b := by
+    rw [mem_single_node_flow_set_iff]
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro j
+      by_cases hjC : j ∈ C
+      · cases hxc : xCover (coverIndex j)
+        · left
+          simp [p, x, hjC, hxc]
+        · right
+          simp [p, x, hjC, hxc]
+      · by_cases hji : j = i
+        · subst j
+          right
+          simp [p, x, hiC]
+        · left
+          simp [p, x, hjC, hji]
+    · intro j
+      by_cases hjC : j ∈ C
+      · have hjRange : j ∈ Set.range coverOrder := by
+          rw [hcoverOrder]
+          exact hjC
+        rcases hjRange with ⟨k, rfl⟩
+        simpa [p, y, enumerates_mem C coverOrder hcoverOrder k, hinv] using hy_nonneg k
+      · by_cases hji : j = i
+        · subst j
+          simpa [p, y, hiC] using hz.1
+        · simp [p, y, hjC, hji]
+    · change ∑ j : Fin n, y j ≤ b
+      rw [htotalY, hcoverY, houtsideY]
+      linarith
+    · intro j
+      by_cases hjC : j ∈ C
+      · have hjRange : j ∈ Set.range coverOrder := by
+          rw [hcoverOrder]
+          exact hjC
+        rcases hjRange with ⟨k, rfl⟩
+        simpa [p, x, y, enumerates_mem C coverOrder hcoverOrder k, hinv,
+          Function.comp_apply] using hy_capacity k
+      · by_cases hji : j = i
+        · subst j
+          simpa [p, x, y, hiC] using hz.2.trans (min_le_left _ _)
+        · simp [p, x, y, hjC, hji]
+  refine ⟨p, hp_mem, ?_, ?_, ?_, ?_⟩
+  · simp [p, x, hiC]
+  · simp [p, y, hiC]
+  · rw [flow_cover_value_eq]
+    change C.sum y +
+        C.sum (fun j ↦ max (a j - flow_cover_excess a b C) 0 * (1 - x j)) = v
+    rw [hcoverY, hpenalty, ← Finset.sum_add_distrib]
+    exact hv_eq.symm
+  · intro j hjC hji
+    simp [p, x, y, hjC, hji]
+
+/-- Ordered cover weights are antitone at positive positions. -/
+lemma weight_antitone_between
+    (a : Fin n → ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    {h k : ℕ} (hh_pos : 1 ≤ h) (hhk : h ≤ k) (hk_card : k ≤ C.card) :
+    weight C a coverOrder k ≤ weight C a coverOrder h := by
+  have hh_pred : h - 1 < C.card := by omega
+  have hk_pred : k - 1 < C.card := by omega
+  have hindices :
+      (⟨h - 1, hh_pred⟩ : Fin C.card) ≤ ⟨k - 1, hk_pred⟩ := by
+    exact_mod_cast Nat.sub_le_sub_right hhk 1
+  have hmono := hordered hindices
+  have hh_succ : h - 1 + 1 = h := Nat.sub_add_cancel hh_pos
+  have hk_succ : k - 1 + 1 = k := Nat.sub_add_cancel (hh_pos.trans hhk)
+  rw [← hh_succ, ← hk_succ]
+  simpa only [weight_succ C a coverOrder hh_pred,
+    weight_succ C a coverOrder hk_pred] using hmono
+
+/-- An ordered prefix difference dominates its length times the last weight. -/
+lemma mul_weight_le_prefix_sub
+    (a : Fin n → ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    {k h : ℕ} (hk_pos : 1 ≤ k) (hkh : k ≤ h) (hh_card : h ≤ C.card) :
+    ((h - k : ℕ) : ℝ) * weight C a coverOrder h ≤
+      partialSum C a coverOrder h - partialSum C a coverOrder k := by
+  induction h, hkh using Nat.le_induction with
+  | base => simp
+  | @succ h hkh ih =>
+      have hh_pos : 1 ≤ h := hk_pos.trans hkh
+      have hh_card' : h ≤ C.card := by omega
+      have hsucc_card : h + 1 ≤ C.card := hh_card
+      have hweight_le :
+          weight C a coverOrder (h + 1) ≤ weight C a coverOrder h :=
+        weight_antitone_between a C coverOrder hordered hh_pos
+          (Nat.le_succ h) hsucc_card
+      have hcast : (((h + 1 - k : ℕ) : ℝ)) = (h - k : ℕ) + 1 := by
+        norm_cast
+        omega
+      rw [partialSum_succ, hcast]
+      have hcount_nonneg : 0 ≤ ((h - k : ℕ) : ℝ) := Nat.cast_nonneg _
+      have ih' := ih hh_card'
+      nlinarith
+
+/-- An ordered suffix difference is bounded by its length times the first weight. -/
+lemma prefix_sub_le_mul_weight
+    (a : Fin n → ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    {h k : ℕ} (hh_pos : 1 ≤ h) (hhk : h ≤ k) (hk_card : k ≤ C.card) :
+    partialSum C a coverOrder k - partialSum C a coverOrder h ≤
+      ((k - h : ℕ) : ℝ) * weight C a coverOrder h := by
+  induction k, hhk using Nat.le_induction with
+  | base => simp
+  | @succ k hhk ih =>
+      have hk_pos : 1 ≤ k := hh_pos.trans hhk
+      have hk_card' : k ≤ C.card := by omega
+      have hsucc_card : k + 1 ≤ C.card := hk_card
+      have hweight_le :
+          weight C a coverOrder (k + 1) ≤ weight C a coverOrder h :=
+        weight_antitone_between a C coverOrder hordered hh_pos
+          (hhk.trans (Nat.le_succ k)) hsucc_card
+      have hcast : (((k + 1 - h : ℕ) : ℝ)) = (k - h : ℕ) + 1 := by
+        norm_cast
+        omega
+      rw [partialSum_succ, hcast]
+      have ih' := ih hk_card'
+      nlinarith
+
+/-- The adjusted prefix values `μ_h - h λ` are monotone through the cut index. -/
+lemma adjustedPrefix_mono_through_cut
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {k h : ℕ} (hkh : k ≤ h) (hh : h ≤ r) :
+    partialSum C a coverOrder k - (k : ℝ) * flow_cover_excess a b C ≤
+      partialSum C a coverOrder h - (h : ℝ) * flow_cover_excess a b C := by
+  induction h, hkh using Nat.le_induction with
+  | base => exact le_rfl
+  | @succ h hkh ih =>
+      have hh_cut : h < r := by omega
+      have hweight_gt :
+          flow_cover_excess a b C < weight C a coverOrder (h + 1) :=
+        coverWeight_gt_excess_before_cutIndex
+          (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r)
+          hordered hr hh_cut
+      have ih' := ih (Nat.le_of_succ_le hh)
+      rw [partialSum_succ]
+      push_cast
+      nlinarith
+
+/-- Every positive gap-left breakpoint through the cut index lies in the feasible interval. -/
+lemma gapLeft_mem_Icc
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {h : ℕ} (hh_pos : 1 ≤ h) (hh_cut : h ≤ r) :
+    partialSum C a coverOrder h - flow_cover_excess a b C ∈ Set.Icc (0 : ℝ) b := by
+  have hfirst_lt :
+      flow_cover_excess a b C < weight C a coverOrder 1 :=
+    excess_lt_first_weight a b C coverOrder r hordered hr
+  have hfirst_sum :
+      partialSum C a coverOrder 1 = weight C a coverOrder 1 := by
+    simp [partialSum]
+  have hprefix_lower :
+      partialSum C a coverOrder 1 ≤ partialSum C a coverOrder h :=
+    partialSum_mono_of_nonneg
+      (a := a) (C := C) (coverOrder := coverOrder)
+      ha_nonneg hh_pos (hh_cut.trans hr.2.1)
+  have hfull :
+      partialSum C a coverOrder C.card = b + flow_cover_excess a b C :=
+    partialSum_card_eq_rhs_add_excess
+      (a := a) (b := b) (C := C) (coverOrder := coverOrder) hcoverOrder
+  have hprefix_upper :
+      partialSum C a coverOrder h ≤ partialSum C a coverOrder C.card :=
+    partialSum_mono_of_nonneg
+      (a := a) (C := C) (coverOrder := coverOrder)
+      ha_nonneg (hh_cut.trans hr.2.1) le_rfl
+  rw [hfirst_sum] at hprefix_lower
+  rw [hfull] at hprefix_upper
+  constructor <;> linarith
+
+/-- The lifting profile takes value `(h - 1) λ` at every positive gap-left breakpoint through the
+cut index. -/
+lemma liftingFunction_at_gap_left
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun h : Fin C.card ↦ a (coverOrder h))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    {h : ℕ} (hh_pos : 1 ≤ h) (hh_cut : h ≤ r) :
+    flow_cover_lifting_function
+        b (flow_cover_excess a b C) (a ∘ coverOrder)
+        (partialSum C a coverOrder h - flow_cover_excess a b C) =
+      ((h : ℝ) - 1) * flow_cover_excess a b C := by
+  have hmem :=
+    gapLeft_mem_Icc a b C coverOrder r ha_nonneg hcoverOrder hordered hr
+      hh_pos hh_cut
+  rcases Nat.lt_or_eq_of_le hh_cut with hh_lt | rfl
+  · -- Before the cut, use the ordinary affine-gap breakpoint formula.
+    exact liftingFunction_at_gap_left'
+      a b C coverOrder r ha_nonneg hC hcoverOrder hordered hr
+      (flow_cover_excess_pos a b C hC) hh_pos hh_lt hmem
+  · -- At the cut, use the terminal affine-piece breakpoint formula.
+    exact liftingFunction_at_final_left
+      a b C coverOrder h ha_nonneg hC hcoverOrder hordered hr hmem
+
+/-- The affine gap formula remains valid at the closed right endpoint. -/
+lemma liftingFunction_on_closed_gap
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r h : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun j : Fin C.card ↦ a (coverOrder j))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    (hh_pos : 1 ≤ h) (hh : h < r)
+    {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) b)
+    (hz_gap : z ∈ Set.Icc
+      (partialSum C a coverOrder h - flow_cover_excess a b C)
+      (partialSum C a coverOrder h)) :
+    flow_cover_lifting_function b (flow_cover_excess a b C) (a ∘ coverOrder) z =
+      z - partialSum C a coverOrder h + (h : ℝ) * flow_cover_excess a b C := by
+  by_cases hz_lt : z < partialSum C a coverOrder h
+  · exact flow_cover_lifting_function_eq_affine_on_gap_intervals
+      a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz hh_pos hh
+        ⟨hz_gap.1, hz_lt⟩
+  · have hz_eq : z = partialSum C a coverOrder h :=
+      le_antisymm hz_gap.2 (le_of_not_gt hz_lt)
+    have hweight_gt := coverWeight_gt_excess_before_cutIndex
+      (a := a) (b := b) (C := C) (coverOrder := coverOrder) (r := r)
+      hordered hr hh
+    have hz_piece : z ∈ Set.Ico
+        (partialSum C a coverOrder h)
+        (partialSum C a coverOrder (h + 1) - flow_cover_excess a b C) := by
+      rw [hz_eq, partialSum_succ]
+      exact ⟨le_rfl, by linarith⟩
+    have hvalue := flow_cover_lifting_function_eq_constant_on_cover_intervals
+      a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz hh hz_piece
+    rw [hz_eq] at hvalue ⊢
+    simpa using hvalue
+
+/-- The constant-piece formula remains valid at its gap-left right endpoint. -/
+lemma liftingFunction_on_closed_plateau
+    (a : Fin n → ℝ)
+    (b : ℝ)
+    (C : Finset (Fin n))
+    (coverOrder : Fin C.card ↪ Fin n)
+    (r h : ℕ)
+    (ha_nonneg : ∀ j, 0 ≤ a j)
+    (hC : IsFlowCover a b C)
+    (hcoverOrder : enumerates C coverOrder)
+    (hordered : Antitone fun j : Fin C.card ↦ a (coverOrder j))
+    (hr : isCutIndex a C coverOrder (flow_cover_excess a b C) r)
+    (hh : h < r)
+    {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) b)
+    (hz_constant : z ∈ Set.Icc
+      (partialSum C a coverOrder h)
+      (partialSum C a coverOrder (h + 1) - flow_cover_excess a b C)) :
+    flow_cover_lifting_function b (flow_cover_excess a b C) (a ∘ coverOrder) z =
+      (h : ℝ) * flow_cover_excess a b C := by
+  by_cases hz_lt : z < partialSum C a coverOrder (h + 1) - flow_cover_excess a b C
+  · exact flow_cover_lifting_function_eq_constant_on_cover_intervals
+      a b C coverOrder r z ha_nonneg hC hcoverOrder hordered hr hz hh
+        ⟨hz_constant.1, hz_lt⟩
+  · have hz_eq : z = partialSum C a coverOrder (h + 1) - flow_cover_excess a b C :=
+      le_antisymm hz_constant.2 (le_of_not_gt hz_lt)
+    have hnext_value := liftingFunction_at_gap_left
+      a b C coverOrder r ha_nonneg hC hcoverOrder hordered hr
+        (Nat.succ_le_succ (Nat.zero_le h)) (Nat.succ_le_of_lt hh)
+    rw [hz_eq]
+    simpa using hnext_value
+
+end OrderedFlowCover

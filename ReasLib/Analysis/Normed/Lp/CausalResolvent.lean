@@ -14,6 +14,8 @@ import Mathlib.Tactic.Module
 
 @[expose] public section
 
+open scoped ENNReal
+
 namespace ADMM.UnitCircle.Causal
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -108,6 +110,18 @@ theorem causalResolvent_prefix_norm_le {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α <
   rw [div_mul_eq_mul_div]
   apply (le_div_iff₀ (sub_pos.mpr hα1)).mpr
   nlinarith
+
+/-- For `0 ≤ α < 1`, the zero-initialized causal resolvent preserves square
+summability in any real normed space, by its uniform finite-prefix bound. -/
+theorem causalResolvent_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (v : ℕ → E) (hv : Memℓp v 2) : Memℓp (causalResolvent α v) 2 := by
+  apply memℓp_of_truncate_norm_le
+    (B := α / (1 - α) * ‖(⟨v, hv⟩ : lp (fun _ : ℕ ↦ E) 2)‖)
+  intro T
+  exact (causalResolvent_prefix_norm_le hα0 hα1 v T).trans
+    (mul_le_mul_of_nonneg_left
+      (truncate_norm_le T (⟨v, hv⟩ : lp (fun _ : ℕ ↦ E) 2))
+      (div_nonneg hα0 (sub_pos.mpr hα1).le))
 
 /-- The scalar causal resolvent commutes with real scalar multiplication of the input. -/
 @[simp] theorem causalResolvent_smul (α a : ℝ) (v : ℕ → E) :

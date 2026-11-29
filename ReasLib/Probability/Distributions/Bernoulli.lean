@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Probability.Distributions.Binomial
 public import Mathlib.Probability.Moments.Basic
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import Mathlib.MeasureTheory.Measure.MutuallySingular
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Ring
 
@@ -130,5 +132,183 @@ lemma HasLaw.mgf_of_binomial_one {Y : Ω → ℝ} {q : I} (t : ℝ)
     _ = 1 + (q : ℝ) * (Real.exp t - 1) := by
       rw [HasLaw.integral_of_binomial_one (P := P) hY]
       ring
+
+open MeasureTheory.Measure
+
+-- Proof sketch: when `0 < p < 1`, both atoms of `Bool` have positive `Ber_p`-mass, so every
+-- `Ber_p`-null measurable set is empty and hence also `Ber_q`-null.
+/-- A Bernoulli law with parameter in `(0,1)` has no nonempty null
+sets. -/
+private lemma bernoulliNullSet_eq_empty_of_zero_lt_one (p : NNReal) (hp_pos : 0 < p)
+    (hp_lt_one : p < 1) {s : Set Bool}
+    (hs : (PMF.bernoulli p hp_lt_one.le).toMeasure s = 0) :
+    s = ∅ := by
+  -- Rewrite null sets as sets disjoint from the PMF support, then show the support is all of
+  -- `Bool` when both Bernoulli atoms have positive mass.
+  have hs_disjoint :
+      Disjoint (PMF.bernoulli p hp_lt_one.le).support s := by
+    exact
+      (PMF.toMeasure_apply_eq_zero_iff (p := PMF.bernoulli p hp_lt_one.le)
+        (hs := MeasurableSet.of_discrete)).mp hs
+  have hsupport : (PMF.bernoulli p hp_lt_one.le).support = Set.univ := by
+    ext b
+    cases b <;> simp [PMF.support_bernoulli, hp_pos.ne', hp_lt_one.ne]
+  rw [hsupport] at hs_disjoint
+  exact Set.eq_empty_iff_forall_notMem.2 fun b hb ↦
+    Set.disjoint_left.mp hs_disjoint (Set.mem_univ b) hb
+
+/-- If `p ∈ (0,1)`, then every Bernoulli law `Ber_q` is absolutely
+continuous with respect to `Ber_p`. -/
+theorem bernoulli_absolutelyContinuous_of_mem_Ioo (p q : NNReal) (hq : q ≤ 1)
+    (hp_pos : 0 < p) (hp_lt_one : p < 1) :
+    (PMF.bernoulli q hq).toMeasure ≪ (PMF.bernoulli p hp_lt_one.le).toMeasure := by
+  refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
+  -- A `Ber_p`-null set is empty, so its `Ber_q`-mass vanishes as well.
+  have hs_empty := bernoulliNullSet_eq_empty_of_zero_lt_one p hp_pos hp_lt_one hs
+  simpa [hs_empty]
+
+-- Proof sketch: if `p` is `0` or `1`, then `Ber_p` is a Dirac mass; absolute continuity of
+-- `Ber_q` with respect to this Dirac measure forces `Ber_q` to be the same Dirac mass.
+/-- If `p ∈ {0,1}`, then `Ber_q ≪ Ber_p` holds exactly when `q = p`. -/
+theorem bernoulli_absolutelyContinuous_iff_of_endpoint (p q : NNReal) (hq : q ≤ 1)
+    (hp_extreme : p = 0 ∨ p = 1) :
+    (PMF.bernoulli q hq).toMeasure ≪
+      (PMF.bernoulli p (by rcases hp_extreme with rfl | rfl <;> simp)).toMeasure ↔ q = p := by
+  rcases hp_extreme with rfl | rfl
+  · constructor
+    · intro h
+      -- Test absolute continuity on the atom `{true}`, which has zero mass for `Ber_0`.
+      have htrue_zero : (PMF.bernoulli q hq).toMeasure ({true} : Set Bool) = 0 := by
+        refine h ?_
+        simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 0 (by simp)) true
+            (measurableSet_singleton true))
+      rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)] at htrue_zero
+      simpa [PMF.bernoulli_apply] using htrue_zero
+    · intro hq_zero
+      subst hq_zero
+      -- Once the parameters agree, the measures are identical.
+      exact AbsolutelyContinuous.rfl
+  · constructor
+    · intro h
+      -- Test absolute continuity on the atom `{false}`, which has zero mass for `Ber_1`.
+      have hfalse_zero : (PMF.bernoulli q hq).toMeasure ({false} : Set Bool) = 0 := by
+        refine h ?_
+        simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 1 (by simp)) false
+            (measurableSet_singleton false))
+      have hq_ge_one : (1 : NNReal) ≤ q := by
+        by_contra hq_lt_one
+        have hmass_pos : 0 < (PMF.bernoulli q hq).toMeasure ({false} : Set Bool) := by
+          have : 0 < ((1 : NNReal) - q : NNReal) := tsub_pos_iff_lt.mpr (lt_of_not_ge hq_lt_one)
+          rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+          simpa [PMF.bernoulli_apply] using this
+        exact (ne_of_gt hmass_pos) hfalse_zero
+      exact le_antisymm hq hq_ge_one
+    · intro hq_one
+      subst hq_one
+      -- Once the parameters agree, the measures are identical.
+      exact AbsolutelyContinuous.rfl
+
+-- Proof sketch: for degenerate `Ber_p`, the only way for `Ber_q` and `Ber_p` to be supported on
+-- disjoint atoms is for `Ber_q` to be the complementary Dirac measure, i.e. `q = 1 - p`.
+/-- If `p ∈ {0,1}`, then `Ber_q` and `Ber_p` are singular exactly when
+`q = 1 - p`. -/
+theorem bernoulli_mutuallySingular_iff_of_endpoint (p q : NNReal) (hq : q ≤ 1)
+    (hp_extreme : p = 0 ∨ p = 1) :
+    (PMF.bernoulli q hq).toMeasure ⟂ₘ
+      (PMF.bernoulli p (by rcases hp_extreme with rfl | rfl <;> simp)).toMeasure ↔ q = 1 - p := by
+  rcases hp_extreme with rfl | rfl
+  · constructor
+    · intro h
+      -- The `Ber_0` null-set witness must contain `false`, so `Ber_q` gives zero mass to
+      -- `{false}` and therefore `q = 1`.
+      have hfalse_mem : false ∈ h.nullSet := by
+        by_contra hfalse_mem
+        have hsubset : ({false} : Set Bool) ⊆ h.nullSetᶜ := by
+          intro b hb
+          have hb' : b = false := by simpa using hb
+          simpa [hb'] using hfalse_mem
+        have hfalse_zero :
+            (PMF.bernoulli 0 (by simp)).toMeasure ({false} : Set Bool) = 0 := by
+          exact measure_mono_null hsubset h.measure_compl_nullSet
+        have hfalse_mass :
+            (PMF.bernoulli 0 (by simp)).toMeasure ({false} : Set Bool) = 1 := by
+          simpa [PMF.bernoulli_apply] using
+            (PMF.toMeasure_apply_singleton (PMF.bernoulli 0 (by simp)) false
+              (measurableSet_singleton false))
+        have hfalse_pos :
+            0 < (PMF.bernoulli 0 (by simp)).toMeasure ({false} : Set Bool) := by
+          rw [hfalse_mass]
+          simp
+        exact (ne_of_gt hfalse_pos) hfalse_zero
+      have hfalse_zero :
+          (PMF.bernoulli q hq).toMeasure ({false} : Set Bool) = 0 := by
+        exact measure_mono_null (Set.singleton_subset_iff.mpr hfalse_mem) h.measure_nullSet
+      have hq_ge_one : (1 : NNReal) ≤ q := by
+        by_contra hq_lt_one
+        have hmass_pos : 0 < (PMF.bernoulli q hq).toMeasure ({false} : Set Bool) := by
+          have : 0 < ((1 : NNReal) - q : NNReal) := tsub_pos_iff_lt.mpr (lt_of_not_ge hq_lt_one)
+          rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+          simpa [PMF.bernoulli_apply] using this
+        exact (ne_of_gt hmass_pos) hfalse_zero
+      have hq_eq_one : q = 1 := le_antisymm hq hq_ge_one
+      simpa using hq_eq_one
+    · intro hq_one
+      have hq_eq_one : q = 1 := by simpa using hq_one
+      subst hq_eq_one
+      -- The two Dirac masses live on complementary atoms, so use those atoms as the singularity
+      -- partition.
+      refine MutuallySingular.mk (s := ({false} : Set Bool)) (t := ({true} : Set Bool)) ?_ ?_ ?_
+      · simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 1 (by simp)) false
+            (measurableSet_singleton false))
+      · simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 0 (by simp)) true
+            (measurableSet_singleton true))
+      · intro b _
+        cases b <;> simp
+  · constructor
+    · intro h
+      -- The `Ber_1` null-set witness must contain `true`, so `Ber_q` gives zero mass to
+      -- `{true}` and therefore `q = 0`.
+      have htrue_mem : true ∈ h.nullSet := by
+        by_contra htrue_mem
+        have hsubset : ({true} : Set Bool) ⊆ h.nullSetᶜ := by
+          intro b hb
+          have hb' : b = true := by simpa using hb
+          simpa [hb'] using htrue_mem
+        have htrue_zero :
+            (PMF.bernoulli 1 (by simp)).toMeasure ({true} : Set Bool) = 0 := by
+          exact measure_mono_null hsubset h.measure_compl_nullSet
+        have htrue_mass :
+            (PMF.bernoulli 1 (by simp)).toMeasure ({true} : Set Bool) = 1 := by
+          simpa [PMF.bernoulli_apply] using
+            (PMF.toMeasure_apply_singleton (PMF.bernoulli 1 (by simp)) true
+              (measurableSet_singleton true))
+        have htrue_pos :
+            0 < (PMF.bernoulli 1 (by simp)).toMeasure ({true} : Set Bool) := by
+          rw [htrue_mass]
+          simp
+        exact (ne_of_gt htrue_pos) htrue_zero
+      have htrue_zero :
+          (PMF.bernoulli q hq).toMeasure ({true} : Set Bool) = 0 := by
+        exact measure_mono_null (Set.singleton_subset_iff.mpr htrue_mem) h.measure_nullSet
+      rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)] at htrue_zero
+      simpa [PMF.bernoulli_apply] using htrue_zero
+    · intro hq_zero
+      have hq_eq_zero : q = 0 := by simpa using hq_zero
+      subst hq_eq_zero
+      -- The two Dirac masses live on complementary atoms, so use those atoms as the singularity
+      -- partition.
+      refine MutuallySingular.mk (s := ({true} : Set Bool)) (t := ({false} : Set Bool)) ?_ ?_ ?_
+      · simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 0 (by simp)) true
+            (measurableSet_singleton true))
+      · simpa [PMF.bernoulli_apply] using
+          (PMF.toMeasure_apply_singleton (PMF.bernoulli 1 (by simp)) false
+            (measurableSet_singleton false))
+      · intro b _
+        cases b <;> simp
 
 end ProbabilityTheory

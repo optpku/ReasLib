@@ -5,7 +5,7 @@ public import Mathlib.Probability.Distributions.Uniform
 import ReasLib.Probability.CrossEntropy
 import ReasLib.InformationTheory.Entropy
 
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -362,5 +362,137 @@ theorem entropy_map_le
     _ = ∑ a : α, Real.negMulLog ((p a).toReal) := hfiberwise
     _ = (-∑ a : α, (p a).toReal * Real.log ((p a).toReal) : ℝ) := by
       simp [Real.negMulLog_def]
+
+/-- The Shannon entropy of a PMF on `Option β` is bounded by the binary entropy of
+presence plus the probability of presence times the logarithm of the cardinality of `β`. -/
+theorem entropy_option_le {β : Type*} [Fintype β] (p : PMF (Option β)) :
+    entropy p ≤
+      ((Real.negMulLog ((p none).toReal) + Real.negMulLog (1 - (p none).toReal) +
+          (1 - (p none).toReal) * Real.log (Fintype.card β)) : ℝ) := by
+  classical
+  have hnone_le_one : (p none).toReal ≤ 1 := by
+    exact ENNReal.toReal_mono ENNReal.one_ne_top (p.coe_le_one none)
+  have hsome_sum_real : ∑ b : β, (p (some b)).toReal = 1 - (p none).toReal := by
+    have htotal :
+        (p none).toReal + ∑ b : β, (p (some b)).toReal = 1 := by
+      simpa [Fintype.sum_option, add_comm, add_left_comm, add_assoc] using PMF.sum_toReal_eq_one p
+    linarith
+  have hentropy_expand :
+      entropy p =
+        ((Real.negMulLog ((p none).toReal) +
+            ∑ b : β, Real.negMulLog ((p (some b)).toReal) : ℝ) : EReal) := by
+    -- Proof comment: split the finite entropy sum into the `none` atom and the `some` atoms.
+    rw [entropy_eq_sum]
+    congr 1
+    simp [Fintype.sum_option, Real.negMulLog_def, add_comm, add_left_comm, add_assoc]
+  by_cases hq : 1 - (p none).toReal = 0
+  · have hpnone : (p none).toReal = 1 := by
+      linarith
+    have hsome_zero :
+        ∀ b : β, (p (some b)).toReal = 0 := by
+      intro b
+      have hsum_zero : ∑ b : β, (p (some b)).toReal = 0 := by
+        simpa [hq] using hsome_sum_real
+      exact
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun b _ ↦ ENNReal.toReal_nonneg)).mp hsum_zero b (by simp)
+    calc
+      entropy p =
+          ((Real.negMulLog ((p none).toReal) +
+              ∑ b : β, Real.negMulLog ((p (some b)).toReal) : ℝ) : EReal) :=
+        hentropy_expand
+      _ ≤
+          ((Real.negMulLog ((p none).toReal) + Real.negMulLog (1 - (p none).toReal) +
+              (1 - (p none).toReal) * Real.log (Fintype.card β) : ℝ) : EReal) := by
+        rw [hpnone]
+        simp [hsome_zero]
+  · set q : ℝ := 1 - (p none).toReal with hq_def
+    have hq_pos : 0 < q := by
+      have hq_nonneg' : 0 ≤ q := by
+        dsimp [q]
+        linarith
+      exact lt_of_le_of_ne hq_nonneg' (by simpa [eq_comm] using hq)
+    have hq_nonneg : 0 ≤ q := le_of_lt hq_pos
+    let w : β → ENNReal := fun b ↦ ENNReal.ofReal ((p (some b)).toReal / q)
+    have hw_sum_real : ∑ b : β, (p (some b)).toReal / q = 1 := by
+      calc
+        ∑ b : β, (p (some b)).toReal / q = (∑ b : β, (p (some b)).toReal) / q := by
+          rw [Finset.sum_div]
+        _ = q / q := by rw [hsome_sum_real, hq_def]
+        _ = 1 := by
+          field_simp [hq_pos.ne']
+    have hw_sum : ∑ b : β, w b = 1 := by
+      rw [show (∑ b : β, w b) =
+          ENNReal.ofReal (∑ b : β, (p (some b)).toReal / q) by
+        simpa [w] using
+          (ENNReal.ofReal_sum_of_nonneg
+            (s := Finset.univ)
+            (f := fun b : β ↦ (p (some b)).toReal / q)
+            (fun b _ ↦ by positivity)).symm]
+      rw [hw_sum_real]
+      simp
+    let r : PMF β := PMF.ofFintype w hw_sum
+    have hr_apply (b : β) : (r b).toReal = (p (some b)).toReal / q := by
+      have hw_nonneg : 0 ≤ (p (some b)).toReal / q := by
+        positivity
+      simp [r, w, PMF.ofFintype_apply, hw_nonneg]
+    have hsome_negMulLog :
+        ∑ b : β, Real.negMulLog ((p (some b)).toReal) =
+          Real.negMulLog q + q * ∑ b : β, Real.negMulLog ((r b).toReal) := by
+      -- Proof comment: normalize the `some` masses by their total mass `q` and factor each
+      -- Shannon contribution through `Real.negMulLog_mul`.
+      calc
+        ∑ b : β, Real.negMulLog ((p (some b)).toReal) =
+            ∑ b : β, Real.negMulLog (q * (r b).toReal) := by
+          refine Finset.sum_congr rfl ?_
+          intro b hb
+          have hmul : q * (r b).toReal = (p (some b)).toReal := by
+            rw [hr_apply b]
+            field_simp [hq_pos.ne']
+          rw [← hmul]
+        _ =
+            ∑ b : β,
+              ((r b).toReal * Real.negMulLog q + q * Real.negMulLog ((r b).toReal)) := by
+          refine Finset.sum_congr rfl ?_
+          intro b hb
+          rw [Real.negMulLog_mul]
+        _ =
+            (∑ b : β, (r b).toReal) * Real.negMulLog q +
+              q * ∑ b : β, Real.negMulLog ((r b).toReal) := by
+          rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.mul_sum]
+        _ = Real.negMulLog q + q * ∑ b : β, Real.negMulLog ((r b).toReal) := by
+          simp [PMF.sum_toReal_eq_one r]
+    have hr_entropy :
+        entropy r = ((∑ b : β, Real.negMulLog ((r b).toReal) : ℝ) : EReal) := by
+      rw [entropy_eq_sum]
+      simp [Real.negMulLog_def]
+    have hr_bound :
+        ∑ b : β, Real.negMulLog ((r b).toReal) ≤ Real.log (Fintype.card β) := by
+      exact EReal.coe_le_coe_iff.mp <| by
+        rw [← hr_entropy]
+        exact entropy_le_log_card r
+    have hsome_bound :
+        ∑ b : β, Real.negMulLog ((p (some b)).toReal) ≤
+          Real.negMulLog q + q * Real.log (Fintype.card β) := by
+      calc
+        ∑ b : β, Real.negMulLog ((p (some b)).toReal) =
+            Real.negMulLog q + q * ∑ b : β, Real.negMulLog ((r b).toReal) :=
+          hsome_negMulLog
+        _ ≤ Real.negMulLog q + q * Real.log (Fintype.card β) := by
+          gcongr
+    calc
+      entropy p =
+          ((Real.negMulLog ((p none).toReal) +
+              ∑ b : β, Real.negMulLog ((p (some b)).toReal) : ℝ) : EReal) :=
+        hentropy_expand
+      _ ≤
+          ((Real.negMulLog ((p none).toReal) + (Real.negMulLog q +
+              q * Real.log (Fintype.card β)) : ℝ) : EReal) := by
+        apply EReal.coe_le_coe
+        linarith [hsome_bound]
+      _ =
+          ((Real.negMulLog ((p none).toReal) + Real.negMulLog (1 - (p none).toReal) +
+              (1 - (p none).toReal) * Real.log (Fintype.card β) : ℝ) : EReal) := by
+        simp [q, add_assoc]
 
 end PMF

@@ -17,9 +17,11 @@ theorem tsum_toReal_eq_one (p : PMF ℕ) : ∑' k : ℕ, (p k).toReal = 1 := by
     (ENNReal.tsum_toReal_eq (fun k => p.apply_ne_top k) :
       (∑' k : ℕ, p k).toReal = ∑' k : ℕ, (p k).toReal).symm
 
-/-- The probability of a set is the real series of its singleton masses. -/
-theorem toMeasure_toReal_eq_tsum_indicator (p : PMF ℕ) (A : Set ℕ) :
-    (p.toMeasure A).toReal = ∑' k : ℕ, A.indicator (fun j => (p j).toReal) k := by
+/-- For a probability mass function on a space with measurable singletons, the real probability
+of a set is the sum of the real point masses in that set. -/
+theorem toMeasure_toReal_eq_tsum_indicator {α : Type*} [MeasurableSpace α]
+    [MeasurableSingletonClass α] (p : PMF α) (A : Set α) :
+    (p.toMeasure A).toReal = ∑' k : α, A.indicator (fun j => (p j).toReal) k := by
   -- Rewrite the measure as the `ENNReal` sum over singletons and then pass to `toReal`.
   rw [PMF.toMeasure_apply_eq_tsum, ENNReal.tsum_toReal_eq]
   · refine tsum_congr ?_

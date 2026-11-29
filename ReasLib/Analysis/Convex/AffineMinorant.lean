@@ -15,6 +15,16 @@ public import Mathlib.Topology.Semicontinuity.Lindelof
 import Mathlib.Data.Set.Countable
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.GammaZero
+import ReasLib.Analysis.Convex.EpigraphProjection
+import ReasLib.Analysis.Convex.Continuous
+import ReasLib.Analysis.Convex.SupportProjection
+import all ReasLib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Topology.Baire.CompleteMetrizable
+public import ReasLib.Topology.Semicontinuity.EReal
+import ReasLib.Data.Real.Positive
+import Mathlib.Analysis.Normed.Operator.Basic
 
 @[expose] public section
 
@@ -442,5 +452,317 @@ theorem hasContinuousAffineMinorantWithSlope_iff
       (EReal.le_sub_iff_add_le
         (.inl (EReal.coe_ne_bot ⟪x, u⟫_ℝ)) (.inl (EReal.coe_ne_top ⟪x, u⟫_ℝ))).1 (hη x)
     simpa [EReal.coe_add, add_comm] using hx
+
+end ERealFunction
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A proper lower semicontinuous convex extended-real-valued function on a real normed
+space dominates a continuous linear functional plus a real constant. -/
+lemma exists_affine_minorant_of_proper_closed_convex
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
+    ∃ l : E →L[ℝ] ℝ, ∃ c : ℝ, ∀ y, ((l y + c : ℝ) : EReal) ≤ f y := by
+  -- Separate a point strictly below the epigraph from the closed convex real epigraph.
+  rcases hf_proper.effective_domain_nonempty with ⟨x0, hx0_eff⟩
+  have hx0_top : f x0 ≠ ⊤ := (mem_effective_domain.mp hx0_eff).ne
+  have hx0_bot : f x0 ≠ ⊥ := hf_proper.ne_bot x0
+  let a : ℝ := (f x0).toReal - 1
+  have hx0_val : f x0 = (((f x0).toReal : ℝ) : EReal) := by
+    exact (EReal.coe_toReal hx0_top hx0_bot).symm
+  have hax : (a : EReal) < f x0 := by
+    rw [hx0_val]
+    dsimp [a]
+    exact_mod_cast sub_lt_self ((f x0).toReal) zero_lt_one
+  have hconv : Convex ℝ (realEpigraph f) := by
+    simpa [realEpigraph, is_convex_function] using hf_convex
+  have hclosed : IsClosed (realEpigraph f) :=
+    (lowerSemicontinuous_iff_isClosed_real_epigraph f).1 hf_closed
+  have hpoint_out : (x0, a) ∉ realEpigraph f := by
+    simpa [realEpigraph, not_le] using hax
+  obtain ⟨L, u, hLu, hLepi⟩ :=
+    geometric_hahn_banach_point_closed hconv hclosed hpoint_out
+  let l0 : E →L[ℝ] ℝ := L.comp (ContinuousLinearMap.inl ℝ E ℝ)
+  let k : ℝ := L (((0 : E), (1 : ℝ)))
+  have hk_eval (y : E) (t : ℝ) : L (y, t) = l0 y + k * t := by
+    have hk : (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t = k * t := by
+      calc
+        (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t = L (((0 : E), t)) := rfl
+        _ = L (t • (((0 : E), (1 : ℝ)))) := by simp
+        _ = t * L (((0 : E), (1 : ℝ))) := by
+          rw [ContinuousLinearMap.map_smul]
+          simp [smul_eq_mul]
+        _ = k * t := by simp [k, mul_comm]
+    calc
+      L (y, t) = (L.comp (ContinuousLinearMap.inl ℝ E ℝ)) y +
+          (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t := by
+            simpa using (ContinuousLinearMap.comp_inl_add_comp_inr L (y, t)).symm
+      _ = l0 y + k * t := by rw [hk]
+  have hx0_mem : (x0, (f x0).toReal) ∈ realEpigraph f := by
+    rw [realEpigraph]
+    change f x0 ≤ (((f x0).toReal : ℝ) : EReal)
+    rw [EReal.coe_toReal hx0_top hx0_bot]
+  have hk_pos : 0 < k := by
+    -- Evaluating the separator at the two points above `x0` forces a positive vertical coefficient.
+    have hsep : L (x0, a) < L (x0, (f x0).toReal) := hLu.trans (hLepi _ hx0_mem)
+    rw [hk_eval, hk_eval] at hsep
+    dsimp [a] at hsep
+    linarith
+  let l : E →L[ℝ] ℝ := -((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) • l0
+  let c : ℝ := (((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0 + a)
+  refine ⟨l, c, ?_⟩
+  intro y
+  by_cases hy_top : f y = ⊤
+  · simp [hy_top]
+  · have hy_bot : f y ≠ ⊥ := hf_proper.ne_bot y
+    have hy_mem : (y, (f y).toReal) ∈ realEpigraph f := by
+      rw [realEpigraph]
+      change f y ≤ (((f y).toReal : ℝ) : EReal)
+      rw [EReal.coe_toReal hy_top hy_bot]
+    have hsep : L (x0, a) < L (y, (f y).toReal) := hLu.trans (hLepi _ hy_mem)
+    rw [hk_eval, hk_eval] at hsep
+    have hreal : -(((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 y) +
+        ((((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0) + a) ≤ (f y).toReal := by
+      have hmul := mul_le_mul_of_nonneg_left hsep.le (inv_nonneg.mpr hk_pos.le)
+      have hk_ne : k ≠ 0 := by linarith
+      dsimp only
+      field_simp [hk_ne] at hmul ⊢
+      linarith
+    have hcoe : (((-(((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 y) +
+        ((((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0) + a) : ℝ)) : EReal) ≤
+        (((f y).toReal : ℝ) : EReal) :=
+      EReal.coe_le_coe hreal
+    have hy_val : f y = (((f y).toReal : ℝ) : EReal) := by
+      exact (EReal.coe_toReal hy_top hy_bot).symm
+    rw [hy_val]
+    simpa [l, c, EReal.coe_add] using hcoe
+
+end
+
+namespace ERealFunction
+
+open scoped InnerProductSpace
+
+/-- Every function in `Γ₀(H)` on a complete real inner product space admits a continuous
+affine minorant that touches it at a point `p` of its effective domain. The minorant has
+the form `y ↦ ⟪y - p, u⟫_ℝ + (f p).toReal` and bounds `f` from below on all of `H`. -/
+theorem exists_touching_affine_minorant_of_mem_gammaZero
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) :
+    ∃ p ∈ effectiveDomain f, ∃ u : H, ∀ y : H,
+      ((⟪y - p, u⟫_ℝ + (f p : EReal).toReal : ℝ) : EReal) ≤ (f y : EReal) := by
+  obtain ⟨x, hx⟩ := hf.2.nonempty
+  let ξ : ℝ := (f x : EReal).toReal - 1
+  have hξ : ξ < (f x : EReal).toReal := sub_lt_self _ zero_lt_one
+  let z : H × ℝ :=
+    @projectionPoint (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
+      (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (x, ξ)
+  let p : H := z.1
+  let π : ℝ := z.2
+  have hproj : (p, π) = z := rfl
+  have hz : (p, π) ∈ realEpigraph f.asEReal := by
+    rw [hproj]
+    exact @projectionPoint_mem (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
+      (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (x, ξ)
+  have hp : p ∈ effectiveDomain f := mem_effective_domain_of_mem_realEpigraph hz
+  refine ⟨p, hp, (π - ξ)⁻¹ • (x - p), ?_⟩
+  intro y
+  by_cases hy : y ∈ effectiveDomain f
+  · exact affine_minorant_on_domain_of_epigraphProjection hf hx hξ hproj y hy
+  · have htop : (f y : EReal) = ⊤ := (not_mem_effective_domain_iff (f := f.asEReal)).mp hy
+    rw [htop]
+    exact le_top
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- The real-height epigraph of a function in `Γ₀(H)` has nonempty interior if its
+effective domain contains an interior point. -/
+private theorem realEpigraph_interior_nonempty
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {x : H}
+    (hx : x ∈ interior (effectiveDomain f)) : (interior (realEpigraph f.asEReal)).Nonempty := by
+  obtain ⟨x₀, r, hr, hsup⟩ := exists_ball_sSup_lt_top_of_lowerSemicontinuous f hf.1 hx
+  obtain ⟨a, ha⟩ : ∃ a : ℝ,
+      sSup ((fun y : H ↦ (f y : EReal)) '' Metric.ball x₀ r) ≤ (a : EReal) :=
+    ⟨_, EReal.le_coe_toReal hsup.ne⟩
+  let U : Set (H × ℝ) := Metric.ball x₀ r ×ˢ Ioi a
+  have hU : IsOpen U := Metric.isOpen_ball.prod isOpen_Ioi
+  have hsub : U ⊆ realEpigraph f.asEReal := by
+    rintro ⟨y, η⟩ ⟨hy, hη⟩
+    rw [mem_realEpigraph]
+    exact (le_sSup (mem_image_of_mem (fun y : H ↦ (f y : EReal)) hy)).trans
+      (ha.trans (EReal.coe_le_coe (le_of_lt hη)))
+  exact ⟨(x₀, a + 1), interior_maximal hsub hU
+    ⟨Metric.mem_ball_self hr, lt_add_of_pos_right a zero_lt_one⟩⟩
+
+/-- The graph point above an interior effective-domain point of a `Γ₀(H)` function is
+the ℓ² projection of a point below the graph whose base is also interior. -/
+private theorem exists_exterior_epigraphProjection
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {x : H}
+    (hx : x ∈ interior (effectiveDomain f)) :
+    ∃ z : H, ∃ ζ : ℝ,
+      z ∈ interior (effectiveDomain f) ∧
+      ζ < (f z : EReal).toReal ∧
+      (z, ζ) ∉ realEpigraph f.asEReal ∧
+      (x, (f x : EReal).toReal) =
+        @projectionPoint (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
+          (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (z, ζ) := by
+  let C := realEpigraph f.asEReal
+  let p : H × ℝ := (x, (f x : EReal).toReal)
+  have hheight {w : H × ℝ} :
+      w ∈ C ↔ w.1 ∈ effectiveDomain f ∧ (f w.1 : EReal).toReal ≤ w.2 := by
+    change w ∈ {q : H × ℝ | f.asEReal q.1 ≤ (q.2 : EReal)} ↔ _
+    rw [realEpigraph_eq_toRealEpigraphOnEffectiveDomain (fun y _ ↦ ne_of_gt (f y).2)]
+    rfl
+  have hpC : p ∈ C := hheight.mpr ⟨interior_subset hx, le_rfl⟩
+  have hpfrontier : p ∈ frontier C := by
+    rw [mem_frontier_iff_notMem_interior hpC]
+    intro hpint
+    let γ : ℝ → H × ℝ := fun η ↦ (x, η)
+    have hopen : IsOpen (γ ⁻¹' interior C) :=
+      isOpen_interior.preimage (continuous_const.prodMk continuous_id)
+    have hmem : p.2 ∈ γ ⁻¹' interior C := hpint
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hopen.mem_nhds hmem)
+    have hbelow : p.2 - ε / 2 ∈ Metric.ball p.2 ε := by
+      rw [Metric.mem_ball, Real.dist_eq, show p.2 - ε / 2 - p.2 = -(ε / 2) by ring,
+        abs_neg, abs_of_pos (half_pos hε)]
+      exact half_lt_self hε
+    have hbelowC : (x, p.2 - ε / 2) ∈ C := interior_subset (hball hbelow)
+    have hle : p.2 ≤ p.2 - ε / 2 := (hheight.mp hbelowC).2
+    linarith
+  have hclosed : IsClosed C :=
+    (lowerSemicontinuous_iff_isClosed_real_epigraph f.asEReal).mp hf.1
+  have hconvex : Convex ℝ C := convex_epigraph_asEReal_of_mem_gammaZero hf
+  have hnonempty : C.Nonempty := ⟨p, hpC⟩
+  have hsupport : p ∈ @Set.supportPoints (H × ℝ) (L2Prod.normedAddCommGroupToProd H ℝ)
+      (L2Prod.innerProductSpaceToProd H ℝ) C := by
+    rw [@Set.supportPoints_eq_frontier_of_closed_convex_nonempty_interior (H × ℝ)
+      (L2Prod.normedAddCommGroupToProd H ℝ) (L2Prod.innerProductSpaceToProd H ℝ)
+      (L2Prod.completeSpaceToProd H ℝ) C hclosed hconvex (realEpigraph_interior_nonempty hf hx)]
+    exact hpfrontier
+  rw [@Set.supportPoints_eq_projectionPoint_image_compl (H × ℝ)
+    (L2Prod.normedAddCommGroupToProd H ℝ) (L2Prod.innerProductSpaceToProd H ℝ)
+    (L2Prod.completeSpaceToProd H ℝ) C hnonempty hclosed hconvex] at hsupport
+  obtain ⟨w₀, hw₀out, hw₀proj⟩ := hsupport
+  let γ : ℝ → H := fun t ↦ x + t • (w₀.1 - x)
+  have hγopen : IsOpen (γ ⁻¹' interior (effectiveDomain f)) :=
+    isOpen_interior.preimage (continuous_const.add (continuous_id.smul continuous_const))
+  have hγzero : (0 : ℝ) ∈ γ ⁻¹' interior (effectiveDomain f) := by
+    change x + (0 : ℝ) • (w₀.1 - x) ∈ interior (effectiveDomain f)
+    simpa using hx
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hγopen.mem_nhds hγzero)
+  let t := ε / 2
+  have ht : 0 < t := half_pos hε
+  let w : H × ℝ := p + t • (w₀ - p)
+  have hwint : w.1 ∈ interior (effectiveDomain f) := by
+    change γ t ∈ interior (effectiveDomain f)
+    apply hball
+    rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos ht]
+    exact half_lt_self hε
+  let hcheb := isChebyshev_epigraph_of_mem_gammaZero hf
+  let proj : H × ℝ → H × ℝ :=
+    @projectionPoint (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ) C hcheb
+  have hproj₀ : proj w₀ = p := hw₀proj
+  have hwproj : proj w = p := by
+    have hray : proj (proj w₀ + t • (w₀ - proj w₀)) = proj w₀ :=
+      @projectionPoint_ray_fixed_of_nonempty_isClosed_convex (H × ℝ)
+        (L2Prod.normedAddCommGroupToProd H ℝ) (L2Prod.innerProductSpaceToProd H ℝ)
+        (L2Prod.completeSpaceToProd H ℝ) C hnonempty hclosed hconvex w₀ t ht.le
+    rwa [hproj₀] at hray
+  have hwout : w ∉ C := by
+    intro hwC
+    have hself : proj w = w :=
+      @IsChebyshev.projectionPoint_eq_self_of_mem (H × ℝ)
+        (WithLp.pseudoMetricSpaceToProd 2 H ℝ) C hcheb w hwC
+    have hzero : t • (w₀ - p) = 0 :=
+      add_left_cancel (show p + t • (w₀ - p) = p + 0 by
+        rw [add_zero]
+        exact hself.symm.trans hwproj)
+    have heq : w₀ = p := sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left ht.ne')
+    exact hw₀out (heq.symm ▸ hpC)
+  have hwbelow : w.2 < (f w.1 : EReal).toReal :=
+    lt_of_not_ge fun hle ↦ hwout (hheight.mpr ⟨interior_subset hwint, hle⟩)
+  exact ⟨w.1, w.2, hwint, hwbelow, hwout, hwproj.symm⟩
+
+/-- A projection from below the graph onto a graph point of a `Γ₀(H)` function gives
+a continuous affine minorant that touches the function at that graph point. -/
+private theorem supporting_affine_minorant_of_projection_contact
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {x z : H} {ζ : ℝ}
+    (hz : z ∈ effectiveDomain f) (hζ : ζ < (f z : EReal).toReal)
+    (hproj :
+      (x, (f x : EReal).toReal) =
+        @projectionPoint (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
+          (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (z, ζ)) :
+    ∃ g : H →ᴬ[ℝ] ℝ,
+      g x = (f x : EReal).toReal ∧ ∀ y : H, (g y : EReal) ≤ (f y : EReal) := by
+  let p := (f x : EReal).toReal
+  let u : H := (p - ζ)⁻¹ • (z - x)
+  let L := InnerProductSpace.toDual ℝ H u
+  let g := L.toContinuousAffineMap + ContinuousAffineMap.const ℝ H (p - L x)
+  have hg (y : H) : g y = ⟪y - x, u⟫_ℝ + p := by
+    change L y + (p - L x) = _
+    dsimp only [L]
+    rw [InnerProductSpace.toDual_apply_apply, InnerProductSpace.toDual_apply_apply,
+      real_inner_comm y u, real_inner_comm x u, inner_sub_left]
+    ring
+  refine ⟨g, by simp [hg, p], fun y ↦ ?_⟩
+  by_cases hy : y ∈ effectiveDomain f
+  · rw [hg]
+    exact affine_minorant_on_domain_of_epigraphProjection hf hz hζ hproj y hy
+  · have htop : (f y : EReal) = ⊤ := (not_mem_effective_domain_iff (f := f.asEReal)).mp hy
+    rw [htop]
+    exact le_top
+
+/-- At each point `x` in the interior of the effective domain of a `Γ₀(H)` function on a
+complete real inner product space, a continuous affine minorant touches the function
+at `x` and bounds it from below on the whole space. In coordinates the minorant has
+the form `y ↦ ⟪y - x, u⟫_ℝ + (f x).toReal` for some `u : H`. -/
+theorem exists_supporting_affine_minorant
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {x : H}
+    (hx : x ∈ interior (effectiveDomain f)) :
+    ∃ g : H →ᴬ[ℝ] ℝ,
+      g x = (f x : EReal).toReal ∧ ∀ y : H, (g y : EReal) ≤ (f y : EReal) := by
+  obtain ⟨z, ζ, hz, hζ, _, hproj⟩ := exists_exterior_epigraphProjection hf hx
+  exact supporting_affine_minorant_of_projection_contact hf (interior_subset hz) hζ hproj
+
+end
+
+/-- A proper lower semicontinuous convex extended-real-valued function on a real normed
+space has a finite real lower bound on every bounded set. The operator norm of a
+continuous affine minorant's linear part bounds its variation from the origin. -/
+theorem exists_real_lower_bound_on_bounded
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+    {C : Set E} (hC_bounded : Bornology.IsBounded C) :
+    ∃ m : ℝ, ∀ x ∈ C, (m : EReal) ≤ f x := by
+  obtain ⟨l, c, hminor⟩ := exists_affine_minorant_of_proper_closed_convex
+    f hf_proper hf_closed hf_convex
+  obtain ⟨R, hR⟩ := hC_bounded.subset_closedBall (0 : E)
+  refine ⟨c - ‖l‖ * R, fun x hx ↦ ?_⟩
+  have hx_norm : ‖x‖ ≤ R := by
+    simpa only [Metric.mem_closedBall, dist_zero_right] using hR hx
+  have hl_abs : |l x| ≤ ‖l‖ * R := by
+    simpa only [Real.norm_eq_abs] using l.le_opNorm_of_le hx_norm
+  have hl_lower : -(‖l‖ * R) ≤ l x := (abs_le.mp hl_abs).1
+  have hreal : c - ‖l‖ * R ≤ l x + c := by linarith
+  exact (EReal.coe_le_coe hreal).trans (hminor x)
+
+/-- The values of a `Γ₀(H)` function on any bounded subset of a real Hilbert space
+are bounded below by a finite real number, as follows from a continuous affine minorant. -/
+theorem bddBelow_on_bounded_of_mem_gammaZero
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {C : Set H}
+    (hC_bounded : Bornology.IsBounded C) :
+    BddBelow (Set.range fun x : C ↦ (f x : EReal)) := by
+  obtain ⟨m, hm⟩ := exists_real_lower_bound_on_bounded
+    (fun x : H ↦ (f x : EReal)) (isProper_of_mem_gammaZero hf) (mem_gammaZero_iff.mp hf).1
+    (convex_epigraph_asEReal_of_mem_gammaZero hf) hC_bounded
+  refine ⟨(m : EReal), ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hm x x.property
 
 end ERealFunction

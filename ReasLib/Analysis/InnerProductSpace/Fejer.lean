@@ -1,12 +1,18 @@
 module
 
 public import ReasLib.Analysis.MetricSpace.Fejer
+public import ReasLib.Analysis.InnerProductSpace.Chebyshev
+import ReasLib.Analysis.InnerProductSpace.Opial
 import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
 public import ReasLib.Analysis.InnerProductSpace.WeakTopology
+public import ReasLib.Analysis.Normed.Fejer
 public import ReasLib.Topology.Sequences
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -19,6 +25,22 @@ open Filter
 open scoped BigOperators Topology
 
 universe u
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- An orthonormal sequence in a real inner-product space is Fejér monotone with respect to
+`{0}`: every term has distance one from zero, so each one-step inequality is an equality. -/
+theorem Orthonormal.fejerMonotone_singleton_zero
+    (x : ℕ → H) (hx : Orthonormal ℝ x) :
+    IsFejerMonotoneWithRespectTo x ({0} : Set H) := by
+  intro z hz n
+  rw [Set.mem_singleton_iff] at hz
+  subst z
+  simp [dist_eq_norm, hx.norm_eq_one]
+
+end
 
 section
 
@@ -272,5 +294,127 @@ theorem IsFejerMonotoneWithRespectTo.exists_tendsto_weakly_of_cluster_mem
     rw [← real_inner_self_eq_norm_sq, inner_sub_left, hcoordinate y hy, hcoordinate z hz, sub_self]
   have hyz : y = z := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hsq))
   rw [← hy_image, hyz]
+
+end
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+variable {C : Set H}
+variable (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
+
+/-- The squared distance between two projection shadows of a Fejér-monotone sequence
+is bounded by the intervening drop in squared distance to the set. -/
+private theorem shadow_gap_sq_le_infDist_sq_sub
+    (xₙ : ℕ → H) (hxₙ : IsFejerMonotoneWithRespectTo xₙ C) (n m : ℕ) :
+    let P := projectionPoint C
+      (isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed hC_convex)
+    ‖P (xₙ n) - P (xₙ (n + m))‖ ^ 2 ≤
+      Metric.infDist (xₙ n) C ^ 2 - Metric.infDist (xₙ (n + m)) C ^ 2 := by
+  let hC := isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed hC_convex
+  let pn := projectionPoint C hC (xₙ n)
+  let pm := projectionPoint C hC (xₙ (n + m))
+  change ‖pn - pm‖ ^ 2 ≤ Metric.infDist (xₙ n) C ^ 2 - Metric.infDist (xₙ (n + m)) C ^ 2
+  have hpn := projectionPoint_isBestApproximation C hC (xₙ n)
+  have hpm := projectionPoint_isBestApproximation C hC (xₙ (n + m))
+  have hfejer : ‖xₙ (n + m) - pn‖ ≤ ‖xₙ n - pn‖ := by
+    simpa only [dist_eq_norm] using (hxₙ.dist_antitone_of_mem hpn.1) (Nat.le_add_right n m)
+  have hfejer_sq := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hfejer
+  have hpyth := hpm.norm_sq_add_le hC_convex hpn.1
+  have hdist_n : ‖xₙ n - pn‖ = Metric.infDist (xₙ n) C := by
+    simpa only [dist_eq_norm] using hpn.2
+  have hdist_m : ‖xₙ (n + m) - pm‖ = Metric.infDist (xₙ (n + m)) C := by
+    simpa only [dist_eq_norm] using hpm.2
+  rw [norm_sub_rev pn pm, ← hdist_n, ← hdist_m]
+  linarith
+
+/-- If `xₙ` is Fejér monotone with respect to a nonempty closed convex subset `C` of a
+real Hilbert space, its sequence of nearest points in `C` converges strongly to a point
+of `C`. -/
+theorem exists_shadowLimit_of_fejerMonotone
+    (xₙ : ℕ → H) (hxₙ : IsFejerMonotoneWithRespectTo xₙ C) :
+    ∃ z ∈ C, Tendsto (fun n ↦ projectionPoint C
+      (isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed hC_convex) (xₙ n))
+      atTop (𝓝 z) := by
+  let P := projectionPoint C
+    (isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed hC_convex)
+  change ∃ z ∈ C, Tendsto (fun n ↦ P (xₙ n)) atTop (𝓝 z)
+  obtain ⟨l, hl⟩ := hxₙ.infDist_tendsto
+  let L := l ^ 2
+  have hL := hl.pow 2
+  let s : ℕ → ℝ := fun n ↦ Metric.infDist (xₙ n) C ^ 2
+  have hs_antitone : Antitone s := by
+    intro n m hnm
+    dsimp [s]
+    exact (sq_le_sq₀ Metric.infDist_nonneg Metric.infDist_nonneg).2 (hxₙ.infDist_antitone hnm)
+  have hs_lim : Tendsto s atTop (𝓝 L) := by
+    exact hL
+  have hL_le_s : ∀ N : ℕ, L ≤ s N := by
+    intro N
+    exact le_of_tendsto_of_tendsto hs_lim tendsto_const_nhds <|
+      Filter.eventually_atTop.2 ⟨N, fun m hm ↦ hs_antitone hm⟩
+  have hsqrt_lim : Tendsto (fun N ↦ Real.sqrt (s N - L)) atTop (𝓝 0) := by
+    have hsub_lim : Tendsto (fun N ↦ s N - L) atTop (𝓝 0) := by
+      simpa using hs_lim.sub (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ L) atTop (𝓝 L))
+    simpa only [Real.sqrt_zero] using hsub_lim.sqrt
+  have hcauchy : CauchySeq (fun n ↦ P (xₙ n)) := by
+    refine cauchySeq_of_le_tendsto_0 (fun N ↦ Real.sqrt (s N - L)) ?_ hsqrt_lim
+    intro n m N hNn hNm
+    by_cases hnm : n ≤ m
+    · rcases Nat.exists_eq_add_of_le hnm with ⟨k, rfl⟩
+      have hgap :
+          ‖P (xₙ n) - P (xₙ (n + k))‖ ^ 2 ≤ s n - s (n + k) := by
+        simpa [s] using
+          shadow_gap_sq_le_infDist_sq_sub hC_nonempty hC_closed hC_convex xₙ hxₙ n k
+      have htail_nonneg : 0 ≤ s N - L := sub_nonneg.mpr (hL_le_s N)
+      have htail_sq :
+          ‖P (xₙ n) - P (xₙ (n + k))‖ ^ 2 ≤ s N - L := by
+        have hsNn : s n ≤ s N := hs_antitone hNn
+        have hLsm : L ≤ s (n + k) := hL_le_s (n + k)
+        nlinarith
+      -- Compare the shadow distance with the square root of the tail energy.
+      rw [dist_eq_norm]
+      nlinarith [htail_sq, Real.sq_sqrt htail_nonneg,
+        norm_nonneg (P (xₙ n) - P (xₙ (n + k))), Real.sqrt_nonneg (s N - L)]
+    · have hmn : m ≤ n := le_of_not_ge hnm
+      rcases Nat.exists_eq_add_of_le hmn with ⟨k, rfl⟩
+      have hgap :
+          ‖P (xₙ m) - P (xₙ (m + k))‖ ^ 2 ≤ s m - s (m + k) := by
+        simpa [s] using
+          shadow_gap_sq_le_infDist_sq_sub hC_nonempty hC_closed hC_convex xₙ hxₙ m k
+      have htail_nonneg : 0 ≤ s N - L := sub_nonneg.mpr (hL_le_s N)
+      have htail_sq :
+          ‖P (xₙ m) - P (xₙ (m + k))‖ ^ 2 ≤ s N - L := by
+        have hsNm : s m ≤ s N := hs_antitone hNm
+        have hLsn : L ≤ s (m + k) := hL_le_s (m + k)
+        nlinarith
+      -- The symmetric tail estimate yields the same Cauchy bound.
+      rw [dist_eq_norm, norm_sub_rev]
+      nlinarith [htail_sq, Real.sq_sqrt htail_nonneg,
+        norm_nonneg (P (xₙ m) - P (xₙ (m + k))), Real.sqrt_nonneg (s N - L)]
+  rcases cauchySeq_tendsto_of_complete hcauchy with ⟨z, hz⟩
+  have hzC : z ∈ C := by
+    exact hC_closed.mem_of_tendsto hz <|
+      Filter.Eventually.of_forall fun n ↦
+        projectionPoint_mem C
+          (isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed hC_convex) (xₙ n)
+  exact ⟨z, hzC, hz⟩
+
+end
+
+section
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+variable {C : Set H} {x : ℕ → H}
+
+/-- A sequence in a real Hilbert space that is uniformly quasi-Fejér monotone with
+respect to a nonempty set `C` converges weakly to a point of `C` if every weak
+subsequential limit belongs to `C`. -/
+theorem UniformQuasiFejerMonotone.exists_tendsto_weakly_of_cluster_mem
+    (hquasi : UniformQuasiFejerMonotone C x) (hC : C.Nonempty)
+    (hcluster : ∀ z : H,
+      HasSubsequenceTendstoTo (fun n ↦ toWeakSpace ℝ H (x n)) (toWeakSpace ℝ H z) → z ∈ C) :
+    ∃ z ∈ C, Tendsto (fun n ↦ toWeakSpace ℝ H (x n)) atTop (𝓝 (toWeakSpace ℝ H z)) :=
+  opial_lemma hC x (fun _ hz ↦ hquasi.norm_tendsto hz) hcluster
 
 end

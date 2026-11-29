@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
+public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
@@ -42,5 +43,28 @@ theorem mem_transport_mapVertexGroup_range_iff {p : E ⥤ B} {e : E} {b : B}
   simp
 
 end CategoryTheory.Functor
+
+namespace CategoryTheory
+
+variable {B : Type u₃} [Groupoid.{v₃} B]
+
+/-- A subgroup of the vertex group at `b` determines a subgroup of the reversed
+endomorphism group `End b` on the same carrier. -/
+@[expose] def loopSubgroupToEndSubgroup (b : B) (K : Subgroup (b ⟶ b)) : Subgroup (End b) where
+  carrier := K.carrier
+  one_mem' := K.one_mem
+  mul_mem' ha hb := K.mul_mem hb ha
+  inv_mem' := K.inv_mem
+
+/-- The carrier-preserving passage from loop subgroups to `End`
+subgroups is injective. -/
+theorem loopSubgroupToEndSubgroup_injective
+    (b : B) :
+    Function.Injective (loopSubgroupToEndSubgroup b) := by
+  intro A C hAC
+  ext γ
+  exact Iff.of_eq (congrArg (fun K : Subgroup (End b) ↦ γ ∈ K) hAC)
+
+end CategoryTheory
 
 end

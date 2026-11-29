@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
+public import ReasLib.Probability.DiscreteLaw
+public import ReasLib.Probability.PMF.Real
 
 public section
 
@@ -89,5 +91,48 @@ theorem iIndepFun.jointCdf_eq_prod
     fun i ↦ MeasureTheory.Measure.isProbabilityMeasure_map (hXm i)
   simpa using
     (@jointCdf_pi ι _ (fun i ↦ MeasureTheory.Measure.map (X i) μ) hProb x)
+
+end ProbabilityTheory
+
+namespace PMF
+
+open ProbabilityTheory
+
+/-- The real mass assigned by `p` to the closed lower orthant at `x` is the sum of its real
+point masses at vectors whose coordinates are all at or below those of `x`. -/
+theorem toMeasure_real_lowerOrthant_eq_tsum
+    {ι : Type v} [MeasurableSingletonClass (ι → ℝ)] (p : PMF (ι → ℝ)) (x : ι → ℝ) :
+    p.toMeasure.real (Set.univ.pi fun i ↦ Set.Iic (x i)) =
+      ∑' y, {y | ∀ i, y i ≤ x i}.indicator (fun y ↦ (p y).toReal) y := by
+  have hOrthant :
+      (Set.univ.pi fun i ↦ Set.Iic (x i)) = {y : ι → ℝ | ∀ i, y i ≤ x i} := by
+    ext y
+    simp only [Set.mem_univ_pi, Set.mem_Iic, Set.mem_setOf_eq]
+  rw [MeasureTheory.Measure.real_def, hOrthant]
+  exact p.toMeasure_toReal_eq_tsum_indicator _
+
+/-- The joint cumulative distribution function of a probability mass function on a finite real
+product sums its real point masses in the closed lower orthant at `x`. -/
+theorem jointCdf_toMeasure_eq_tsum
+    {ι : Type v} [Fintype ι] (p : PMF (ι → ℝ)) (x : ι → ℝ) :
+    jointCdf p.toMeasure x =
+      ∑' y, {y | ∀ i, y i ≤ x i}.indicator (fun y ↦ (p y).toReal) y := by
+  rw [jointCdf_apply]
+  exact p.toMeasure_real_lowerOrthant_eq_tsum x
+
+end PMF
+
+namespace ProbabilityTheory
+
+/-- The joint cumulative distribution function of a discrete finite real random vector under
+`μ` at `x` sums the recovered real point masses at vectors `y` with `y i ≤ x i` for every
+coordinate. -/
+theorem HasDiscreteLaw.jointCdf_map_eq_tsum
+    {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+    {ι : Type v} [Fintype ι] {Y : Ω → ι → ℝ} (hY : HasDiscreteLaw μ Y) (x : ι → ℝ) :
+    jointCdf (MeasureTheory.Measure.map Y μ) x =
+      ∑' y, {y | ∀ i, y i ≤ x i}.indicator (fun y ↦ (hY.pmf y).toReal) y := by
+  rw [hY.map_eq_pmf]
+  exact hY.pmf.jointCdf_toMeasure_eq_tsum x
 
 end ProbabilityTheory

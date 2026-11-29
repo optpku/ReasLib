@@ -207,7 +207,34 @@ variable [DecidableEq ι]
   rw [quadratic_affine_function_on_lp_apply, quadratic_affine_function_apply, hAx, hbx]
   simp [dotProduct_comm]
 
+/-- On a finite real Euclidean space, the quadratic-affine function with coefficients
+`A`, `b`, and `c` evaluates to `c + ⟪b, x⟫ + (1 / 2) * ⟪A.toEuclideanLin x, x⟫`. -/
+theorem Matrix.quadraticAffine_apply
+    (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (x : EuclideanSpace ℝ ι) :
+    quadratic_affine_function_on_lp 2 A b.ofLp c x =
+      c + ⟪b, x⟫ + (1 / 2 : ℝ) * ⟪A.toEuclideanLin x, x⟫ := by
+  calc
+    _ = quadratic_affine_function_on_lp 2 A b.ofLp 0 x + c := by
+      simp only [quadratic_affine_function_on_lp_apply, quadratic_affine_function_apply, add_zero]
+    _ = _ := by
+      rw [quadratic_affine_function_on_lp_two_apply_eq]
+      ring
+
 end
+
+/-- A function on a finite real Euclidean space is quadratic-affine if it is represented
+by a constant, a linear coefficient vector, and a symmetric quadratic coefficient matrix. -/
+def Matrix.IsQuadraticAffine (J : EuclideanSpace ℝ ι → ℝ) : Prop :=
+  ∃ (c : ℝ) (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ),
+    A.IsSymm ∧ J = quadratic_affine_function_on_lp 2 A b.ofLp c
+
+/-- Quadratic-affine representability is equivalent to the existence of a constant, a
+Euclidean linear coefficient vector, and a symmetric matrix giving the function. -/
+theorem Matrix.isQuadraticAffine_iff (J : EuclideanSpace ℝ ι → ℝ) :
+    Matrix.IsQuadraticAffine J ↔
+      ∃ (c : ℝ) (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ),
+        A.IsSymm ∧ J = quadratic_affine_function_on_lp 2 A b.ofLp c :=
+  Iff.rfl
 
 section
 

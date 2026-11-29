@@ -133,6 +133,24 @@ theorem condProb_tuple_singleton_ae {Ω : Type u} {ι : Type v}
     simp only [Finset.prod_apply, hω]
   exact hfactor.trans hprod
 
+/-- For a conditionally i.i.d. Bernoulli family with parameter `Y` under a finite measure `μ`,
+the `n`th raw moment of `Y` is the real mass of the event that all `n` coordinates
+selected by `e` are true. -/
+theorem integral_pow_eq_measure_all_true (hX : IsConditionallyBernoulliIID Y X μ)
+    {n : ℕ} (e : Fin n ↪ ι) :
+    (∫ ω, (Y ω : ℝ) ^ n ∂μ) = μ.real {ω | ∀ i : Fin n, X (e i) ω = true} := by
+  have hEvent : {ω | ∀ i : Fin n, X (e i) ω = true} =
+      ⋂ i ∈ Finset.univ, X (e i) ⁻¹' ({true} : Set Bool) := by
+    ext ω
+    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_univ, forall_true_left,
+      Set.mem_preimage, Set.mem_singleton_iff]
+  rw [hEvent]
+  have hMeas : MeasurableSet (⋂ i ∈ Finset.univ, X (e i) ⁻¹' ({true} : Set Bool)) :=
+    (Finset.univ : Finset (Fin n)).measurableSet_biInter fun i _ ↦
+      hX.isConditionallyIID.measurable (e i) (measurableSet_singleton true)
+  refine Eq.trans (integral_congr_ae ?_) (integral_condExp_indicator hX.measurable hMeas)
+  simpa using (hX.condProb_tuple_singleton_ae e (fun _ ↦ true)).symm
+
 /-- A Boolean family that is conditionally i.i.d. Bernoulli with a common measurable
 parameter `Y` in the unit interval is exchangeable under the finite measure `μ`. -/
 theorem isExchangeable {Ω : Type u} {ι : Type v}

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Data.EReal.Basic
+public import ReasLib.Analysis.Convex.Conjugate.Indicator
 
 @[expose] public section
 
@@ -59,3 +60,54 @@ theorem innerPolar_smul_eq_inv_smul
   exact mem_innerPolar_smul_iff C γ
 
 end Set
+
+section
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+
+/-- The algebraic unit polar of `C` is the sublevel at one of the Fenchel conjugate
+of its extended indicator under evaluation. -/
+noncomputable def polar (C : Set E) : Set (Module.Dual ℝ E) :=
+  {φ : Module.Dual ℝ E |
+    fenchelConjugateBilin (LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ)) (extendedIndicator C) φ ≤
+      (1 : EReal)}
+
+/-- An algebraic functional belongs to the polar of `C` iff its value at each point
+of `C` is at most one. -/
+theorem mem_polar_iff {C : Set E} {φ : Module.Dual ℝ E} :
+    φ ∈ polar (E := E) C ↔ ∀ x ∈ C, φ x ≤ 1 := by
+  change fenchelConjugateBilin _ (extendedIndicator C) φ ≤ (1 : EReal) ↔ _
+  rw [fenchelConjugateBilin_indicator_apply, sSup_le_iff]
+  constructor
+  · intro h x hx
+    have hxle := h _ ⟨x, hx, rfl⟩
+    exact EReal.coe_le_coe_iff.mp (show (φ x : EReal) ≤ ((1 : ℝ) : EReal) from hxle)
+  · rintro h _ ⟨x, hx, rfl⟩
+    exact EReal.coe_le_coe (h x hx)
+
+/-- If `C₁ ⊆ C₂`, then the algebraic unit polar of `C₂` is contained in that of `C₁`. -/
+theorem polar_antitone_of_subset {C₁ C₂ : Set E}
+    (hC : C₁ ⊆ C₂) :
+    polar (E := E) C₂ ⊆ polar (E := E) C₁ := by
+  intro φ hφ
+  have hφ' : ∀ x ∈ C₂, φ x ≤ 1 :=
+    (mem_polar_iff (E := E) (C := C₂) (φ := φ)).1 hφ
+  refine (mem_polar_iff (E := E) (C := C₁) (φ := φ)).2 ?_
+  intro x hx
+  exact hφ' x (hC hx)
+
+/-- The polar of any set is convex (as a subset of the dual). -/
+theorem convex_polar (C : Set E) : Convex ℝ (polar (E := E) C) := by
+  intro φ₁ hφ₁ φ₂ hφ₂ a b ha hb hab
+  refine (mem_polar_iff (E := E) (C := C) (φ := a • φ₁ + b • φ₂)).2 ?_
+  intro x hx
+  have h₁ := (mem_polar_iff (E := E) (C := C) (φ := φ₁)).1 hφ₁ x hx
+  have h₂ := (mem_polar_iff (E := E) (C := C) (φ := φ₂)).1 hφ₂ x hx
+  calc
+    (a • φ₁ + b • φ₂) x = a * φ₁ x + b * φ₂ x := by
+      simp [LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
+    _ ≤ a * 1 + b * 1 :=
+      add_le_add (mul_le_mul_of_nonneg_left h₁ ha) (mul_le_mul_of_nonneg_left h₂ hb)
+    _ = 1 := by simpa only [mul_one] using hab
+
+end

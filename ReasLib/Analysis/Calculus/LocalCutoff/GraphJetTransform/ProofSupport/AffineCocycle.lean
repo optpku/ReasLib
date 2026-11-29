@@ -17,19 +17,9 @@ universe u
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- First-order Taylor remainders of translated `C¹` functions are uniform
-when their translation centers range over a compact set. -/
-theorem uniformTranslatedFirstOrderRemainderOn
-    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {f : ℝ → Y} (hf : ContDiff ℝ 1 f) {K : Set ℝ} (hK : IsCompact K)
-    {C : ℝ} (hC : 0 < C) :
-    ∃ δ > 0, ∀ u ∈ K, ∀ h : ℝ, ‖h‖ < δ →
-      ‖(FiniteTaylorJet.ofFunction ℝ 1 (fun z : ℝ ↦ f (u + z)) 0).remainder
-        (fun z : ℝ ↦ f (u + z)) 0 h‖ ≤ C * ‖h‖ := by
-  exact FiniteTaylorJet.uniformTranslatedFirstOrderRemainderOn hf hK hC
-
-/-- The two-point defect of an affine cocycle splits into its contracted
-predecessor defect, the coefficient remainders, and the base-map remainder. -/
+/-- Under the differentiated cocycle identity, the two-point defect splits into
+the successor coefficient applied to the predecessor defect, plus the linear
+coefficient, translation, and base-map remainder terms. -/
 theorem affineCocycle_defect_decomposition
     (A₀ A₁ A' : X →L[ℝ] X) (b₀ b₁ b' w₀ w₁ d₀ d₁ : X)
     (f' Δ s : ℝ)
@@ -50,8 +40,10 @@ theorem affineCocycle_defect_decomposition
   simp only [smul_add, smul_sub]
   abel
 
-/-- A forcing estimate for the affine-cocycle decomposition yields the raw
-defect recurrence with the operator norm of the successor coefficient. -/
+/-- Under the differentiated cocycle identity, if the successor coefficient has
+operator norm at most `p` and the forcing norm is at most `η * ‖s‖`, the
+successor defect norm is at most `p` times the predecessor defect norm plus
+`η * ‖s‖`. -/
 theorem affineCocycle_defect_norm_le
     (A₀ A₁ A' : X →L[ℝ] X) (b₀ b₁ b' w₀ w₁ d₀ d₁ : X)
     (f' Δ s p η : ℝ)

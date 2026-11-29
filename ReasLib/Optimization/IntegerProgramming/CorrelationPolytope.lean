@@ -55,8 +55,45 @@ in the symmetric space, with the zero matrix for the empty subset. -/
 
 /-- The ambient matrix of the correlation vertex attached to a finite subset is its
 indicator-coordinate matrix. -/
-theorem vertex_toMatrix {n : ℕ} (S : Finset (Fin n)) :
+@[simp] theorem vertex_toMatrix {n : ℕ} (S : Finset (Fin n)) :
     (vertex S).toMatrix = vertexMatrix S :=
+  rfl
+
+/-- Every correlation-space point has a symmetric underlying real matrix. -/
+theorem Space.isSymm {n : ℕ} (x : Space n) : x.1.IsSymm :=
+  RealSymmetricMatrixSpace.mem_iff_isSymm.mp x.property
+
+/-- The ambient matrix projection preserves addition of correlation-space points. -/
+@[simp] theorem Space.toMatrix_add {n : ℕ} (x y : Space n) :
+    (x + y).toMatrix = x.toMatrix + y.toMatrix :=
+  rfl
+
+/-- The ambient matrix projection preserves real scalar multiplication. -/
+@[simp] theorem Space.toMatrix_smul {n : ℕ} (a : ℝ) (x : Space n) :
+    (a • x).toMatrix = a • x.toMatrix :=
+  rfl
+
+/-- An entry of the ambient vertex matrix is the product of two subset indicators. -/
+@[simp] theorem vertexMatrix_apply {n : ℕ} (S : Finset (Fin n)) (i j : Fin n) :
+    vertexMatrix S i j =
+      (if i ∈ S then (1 : ℝ) else 0) * (if j ∈ S then (1 : ℝ) else 0) :=
+  rfl
+
+/-- The diagonal entries of a correlation vertex are its membership
+indicators. -/
+theorem vertex_apply_diag {n : ℕ} (S : Finset (Fin n)) (i : Fin n) :
+    vertex S i i = if i ∈ S then (1 : ℝ) else 0 := by
+  -- On the diagonal, the rank-one matrix is the square of a `0/1` indicator, hence unchanged.
+  by_cases hi : i ∈ S
+  · simp [vertex, vertexMatrix, hi]
+  · simp [vertex, vertexMatrix, hi]
+
+/-- The entries of a correlation vertex are products of the
+two endpoint indicators. -/
+theorem vertex_apply {n : ℕ} (S : Finset (Fin n)) (i j : Fin n) :
+    vertex S i j =
+      (if i ∈ S then (1 : ℝ) else 0) * (if j ∈ S then (1 : ℝ) else 0) := by
+  -- This is the definition of the ambient rank-one correlation vertex matrix.
   rfl
 
 /-- The correlation vertices on `Fin n` range over the indicator self-outer products of all

@@ -1,11 +1,20 @@
 module
 
 public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Instances.Matrix
 public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Convex.ConstrainedFunction
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Order.Minimizer
 public import ReasLib.Analysis.Matrix.PosDef
+public import ReasLib.Optimization.Algorithms.ConditionalGradient.Stepsize
+public import ReasLib.Optimization.Optimality.BoundarySolution
+public import ReasLib.Optimization.Optimality.StrictVertexSublevel
+import ReasLib.LinearAlgebra.Matrix.PosDef.LowerBound
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Order.OrderClosed
+import ReasLib.Topology.Sequences
 
 @[expose] public section
 
@@ -217,5 +226,318 @@ lemma clipped_quadratic_ratio_isMinOn_unit_interval
         ring
       rwa [← hEq]
     nlinarith [hκ]
+
+namespace PolytopeQuadratic
+
+/-- On the segment from `x` to `p`, positive directional curvature and a nonpositive
+directional derivative at `x` ensure that the quadratic minimizer clipped above at one
+is an exact line-search stepsize. -/
+theorem clippedRatio_mem_exactLineSearch
+    {Q : positiveDefiniteMatrices n} {b x p : Fin n → ℝ}
+    (hcurv : 0 < dotProduct (p - x) (Q *ᵥ (p - x)))
+    (hderiv : dotProduct (p - x) (Q *ᵥ x + b) ≤ 0) :
+    min (-dotProduct (p - x) (Q *ᵥ x + b) / dotProduct (p - x) (Q *ᵥ (p - x))) 1 ∈
+      conditional_gradient_exact_line_search_stepsizes
+        (polytope_quadratic_objective Q b).toEReal x p := by
+  have hratio := div_nonneg (neg_nonneg.mpr hderiv) hcurv.le
+  have hscalar := clipped_quadratic_ratio_isMinOn_unit_interval hcurv hratio
+  rw [mem_conditional_gradient_exact_line_search_stepsizes_iff]
+  refine ⟨⟨le_min hratio zero_le_one, min_le_right _ _⟩, ?_⟩
+  rw [isMinOn_iff] at hscalar ⊢
+  intro t ht
+  simp only [Function.toEReal_apply, EReal.coe_le_coe_iff,
+    polytope_quadratic_objective_add_smul_direction_eq (Q := Q) (b := b)]
+  simpa only [add_assoc] using add_le_add_right (hscalar t ht)
+    (polytope_quadratic_objective Q b x)
+
+open Filter
+open scoped Topology
+
+/-- Every cluster point of a sequence in the feasible subtype lies in the finite convex hull
+of the vertices. -/
+theorem clusterPoint_mem_feasibleSet
+    {a : Fin l → Fin n → ℝ} {x : ℕ → polytope_quadratic_feasible_set a}
+    {xBar : Fin n → ℝ}
+    (hxBar : MapClusterPt xBar atTop (fun k ↦ (x k : Fin n → ℝ))) :
+    xBar ∈ convexHull ℝ (Set.range a) := by
+  have hclosed : IsClosed (convexHull ℝ (Set.range a)) :=
+    (Set.finite_range a).isClosed_convexHull ℝ
+  exact hclosed.mem_of_mapClusterPt hxBar (Eventually.of_forall fun k ↦ (x k).property)
+
+/-- If the same vertex minimizes the linearized quadratic objective at every point of a
+convergent sequence, it also minimizes the linearization at the limit. -/
+theorem mem_vertexArgmin_of_tendsto
+    {Q : Matrix (Fin n) (Fin n) ℝ} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
+    {u : ℕ → Fin n → ℝ} {xBar : Fin n → ℝ} {j : Fin l}
+    (hlim : Tendsto u atTop (nhds xBar))
+    (hmin : ∀ m, j ∈ unconstrained_problem_solutions
+      (fun q ↦ dotProduct (a q) (Q *ᵥ u m + b))) :
+    j ∈ unconstrained_problem_solutions (fun q ↦ dotProduct (a q) (Q *ᵥ xBar + b)) := by
+  refine mem_unconstrained_problem_solutions_iff_forall_le.mpr fun q ↦ ?_
+  have hcont (r : Fin l) : Continuous (fun y : Fin n → ℝ ↦ dotProduct (a r) (Q *ᵥ y + b)) :=
+    continuous_const.dotProduct
+      ((continuous_const.matrix_mulVec continuous_id).add continuous_const)
+  exact le_of_tendsto_of_tendsto' (((hcont j).tendsto xBar).comp hlim)
+    (((hcont q).tendsto xBar).comp hlim)
+    (fun m ↦ mem_unconstrained_problem_solutions_iff_forall_le.mp (hmin m) q)
+
+/-- Along a subsequence converging to a point with negative directional derivative toward
+`a j`, the exact quadratic step law in that vertex direction forces an eventual uniform
+decrease of the objective at the sampled steps. -/
+theorem exists_uniform_drop_of_neg_derivative
+    {Q : positiveDefiniteMatrices n} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
+    {x : ℕ → Fin n → ℝ} {xBar : Fin n → ℝ} {ψ : ℕ → ℕ} {j : Fin l}
+    (hlim : Tendsto (fun m ↦ x (ψ m)) atTop (nhds xBar))
+    (hdescent : ∀ m, dotProduct (a j - x (ψ m)) (Q *ᵥ x (ψ m) + b) < 0)
+    (hstep : ∀ m,
+      let d := a j - x (ψ m)
+      let κ := dotProduct d (Q *ᵥ d)
+      polytope_quadratic_objective Q b (x (ψ m + 1)) =
+        polytope_quadratic_objective Q b (x (ψ m)) -
+          (1 / 2 : ℝ) * κ * (-dotProduct d (Q *ᵥ x (ψ m) + b) / κ) ^ 2)
+    (hneg : dotProduct (a j - xBar) (Q *ᵥ xBar + b) < 0) :
+    ∃ c > 0, ∃ N, ∀ m ≥ N,
+      polytope_quadratic_objective Q b (x (ψ m + 1)) ≤
+        polytope_quadratic_objective Q b (x (ψ m)) - c := by
+  let g (y : Fin n → ℝ) := dotProduct (a j - y) (Q *ᵥ y + b)
+  let curv (y : Fin n → ℝ) := dotProduct (a j - y) (Q *ᵥ (a j - y))
+  have hg_cont : Continuous g :=
+    (continuous_const.sub continuous_id).dotProduct
+      ((continuous_const.matrix_mulVec continuous_id).add continuous_const)
+  have hcurv_cont : Continuous curv :=
+    (continuous_const.sub continuous_id).dotProduct
+      (continuous_const.matrix_mulVec (continuous_const.sub continuous_id))
+  -- Use half the negative limiting derivative as a positive descent margin.
+  change g xBar < 0 at hneg
+  let ε : ℝ := -(g xBar) / 2
+  have hε_pos : 0 < ε := by dsimp [ε]; linarith
+  have hg_lt : g xBar < -ε := by dsimp [ε]; linarith
+  have hg_eventually : ∀ᶠ m in atTop, g (x (ψ m)) < -ε :=
+    ((hg_cont.tendsto xBar).comp hlim).eventually (Iio_mem_nhds hg_lt)
+  have hcurv_nonneg : 0 ≤ curv xBar :=
+    Q.2.posSemidef.dotProduct_mulVec_nonneg (a j - xBar)
+  let C : ℝ := curv xBar + 1
+  have hC_pos : 0 < C := by dsimp [C]; linarith
+  have hcurv_lt : curv xBar < C := by dsimp [C]; linarith
+  have hcurv_eventually : ∀ᶠ m in atTop, curv (x (ψ m)) < C :=
+    ((hcurv_cont.tendsto xBar).comp hlim).eventually (Iio_mem_nhds hcurv_lt)
+  let c : ℝ := ε ^ 2 / (2 * C)
+  have hc_pos : 0 < c := by dsimp [c]; positivity
+  have hdrop_eventually : ∀ᶠ m in atTop,
+      polytope_quadratic_objective Q b (x (ψ m + 1)) ≤
+        polytope_quadratic_objective Q b (x (ψ m)) - c := by
+    filter_upwards [hg_eventually, hcurv_eventually] with m hm_g hm_curv
+    have hd_ne : a j - x (ψ m) ≠ 0 := by
+      intro hd
+      simpa [hd] using hdescent m
+    have hcurv_pos : 0 < curv (x (ψ m)) := Q.2.dotProduct_mulVec_pos hd_ne
+    have hnum_lower : ε ≤ -g (x (ψ m)) := by linarith
+    have hnum_sq : ε ^ 2 ≤ (-g (x (ψ m))) ^ 2 := by nlinarith
+    have hdrop_lower : c ≤ (1 / 2 : ℝ) * curv (x (ψ m)) *
+        (-g (x (ψ m)) / curv (x (ψ m))) ^ 2 := by
+      have hrewrite :
+          (1 / 2 : ℝ) * curv (x (ψ m)) * (-g (x (ψ m)) / curv (x (ψ m))) ^ 2 =
+            (-g (x (ψ m))) ^ 2 / (2 * curv (x (ψ m))) := by
+        field_simp [hcurv_pos.ne']
+      rw [hrewrite]
+      dsimp [c]
+      apply (div_le_div_iff₀ (by positivity : 0 < 2 * C)
+        (by positivity : 0 < 2 * curv (x (ψ m)))).2
+      exact (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hm_curv.le (by positivity : (0 : ℝ) ≤ 2))
+          (sq_nonneg ε)).trans
+        (mul_le_mul_of_nonneg_right hnum_sq (by positivity : (0 : ℝ) ≤ 2 * C))
+    have hstep_eq := hstep m
+    change polytope_quadratic_objective Q b (x (ψ m + 1)) =
+      polytope_quadratic_objective Q b (x (ψ m)) - (1 / 2 : ℝ) * curv (x (ψ m)) *
+        (-g (x (ψ m)) / curv (x (ψ m))) ^ 2 at hstep_eq
+    rw [hstep_eq]
+    exact sub_le_sub_left hdrop_lower _
+  rcases eventually_atTop.mp hdrop_eventually with ⟨N, hN⟩
+  exact ⟨c, hc_pos, N, hN⟩
+
+/-- For an antitone, lower-bounded sequence of quadratic objective values satisfying the exact
+step law toward `a j` on a strictly increasing subsequence, the directional derivative
+toward `a j` at the subsequential limit is nonnegative. -/
+theorem derivative_nonneg_of_bddBelow
+    {Q : positiveDefiniteMatrices n} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
+    {x : ℕ → Fin n → ℝ} {xBar : Fin n → ℝ} {ψ : ℕ → ℕ} {j : Fin l}
+    (hmono : StrictMono ψ)
+    (hlim : Tendsto (fun m ↦ x (ψ m)) atTop (nhds xBar))
+    (hdescent : ∀ m, dotProduct (a j - x (ψ m)) (Q *ᵥ x (ψ m) + b) < 0)
+    (hstep : ∀ m,
+      let d := a j - x (ψ m)
+      let κ := dotProduct d (Q *ᵥ d)
+      polytope_quadratic_objective Q b (x (ψ m + 1)) =
+        polytope_quadratic_objective Q b (x (ψ m)) -
+          (1 / 2 : ℝ) * κ * (-dotProduct d (Q *ᵥ x (ψ m) + b) / κ) ^ 2)
+    (hantitone : Antitone (fun k ↦ polytope_quadratic_objective Q b (x k)))
+    (hbounded : BddBelow (Set.range fun k ↦ polytope_quadratic_objective Q b (x k))) :
+    0 ≤ dotProduct (a j - xBar) (Q *ᵥ xBar + b) := by
+  by_contra hneg
+  obtain ⟨c, hc_pos, N, hdrop⟩ :=
+    exists_uniform_drop_of_neg_derivative hlim hdescent hstep (lt_of_not_ge hneg)
+  let f (k : ℕ) := polytope_quadratic_objective Q b (x k)
+  have hiter (m : ℕ) : f (ψ (N + m)) ≤ f (ψ N) - (m : ℝ) * c := by
+    induction m with
+    | zero => simp
+    | succ m hm =>
+        have hdrop_m : f (ψ (N + m) + 1) ≤ f (ψ (N + m)) - c :=
+          hdrop (N + m) (Nat.le_add_right N m)
+        have hψ_step : ψ (N + m) + 1 ≤ ψ (N + m + 1) :=
+          Nat.succ_le_of_lt (hmono (Nat.lt_succ_self (N + m)))
+        -- Antitonicity propagates each fixed drop to the next sampled index.
+        have hnext : f (ψ (N + m + 1)) ≤ f (ψ N) - (m : ℝ) * c - c :=
+          (hantitone hψ_step).trans (hdrop_m.trans (sub_le_sub_right hm c))
+        rw [Nat.cast_succ, add_mul, one_mul, ← sub_sub]
+        exact hnext
+  obtain ⟨L, hL⟩ := hbounded
+  obtain ⟨m, hm⟩ := exists_nat_gt ((f (ψ N) - L) / c)
+  have hlower : L ≤ f (ψ (N + m)) := hL (Set.mem_range_self (ψ (N + m)))
+  have hupper : f (ψ N) - (m : ℝ) * c < L := by
+    have := (div_lt_iff₀ hc_pos).mp hm
+    linarith
+  exact (not_lt_of_ge hlower) ((hiter m).trans_lt hupper)
+
+/-- A cluster point of feasible iterates with antitone, lower-bounded quadratic objective
+values lies in the hull and admits a minimizing vertex with nonnegative directional derivative
+if each step chooses a minimizing vertex with negative derivative and satisfies the exact
+quadratic objective step law. -/
+theorem exists_stationary_vertex_of_mapClusterPt
+    {Q : positiveDefiniteMatrices n} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
+    {x : ℕ → polytope_quadratic_feasible_set a} {i : ℕ → Fin l} {xBar : Fin n → ℝ}
+    (hxBar : MapClusterPt xBar atTop (fun k ↦ (x k : Fin n → ℝ)))
+    (hmin : ∀ k, i k ∈ unconstrained_problem_solutions
+      (fun q ↦ dotProduct (a q) (Q *ᵥ (x k : Fin n → ℝ) + b)))
+    (hdescent : ∀ k, dotProduct (a (i k) - (x k : Fin n → ℝ)) (Q *ᵥ (x k : Fin n → ℝ) + b) < 0)
+    (hstep : ∀ k,
+      let d := a (i k) - (x k : Fin n → ℝ)
+      let κ := dotProduct d (Q *ᵥ d)
+      polytope_quadratic_objective Q b (x (k + 1)) =
+        polytope_quadratic_objective Q b (x k) -
+          (1 / 2 : ℝ) * κ * (-dotProduct d (Q *ᵥ (x k : Fin n → ℝ) + b) / κ) ^ 2)
+    (hantitone : Antitone (fun k ↦ polytope_quadratic_objective Q b (x k)))
+    (hbounded : BddBelow (Set.range fun k ↦ polytope_quadratic_objective Q b (x k))) :
+    xBar ∈ convexHull ℝ (Set.range a) ∧
+      ∃ j, j ∈ unconstrained_problem_solutions (fun q ↦ dotProduct (a q) (Q *ᵥ xBar + b)) ∧
+        0 ≤ dotProduct (a j - xBar) (Q *ᵥ xBar + b) := by
+  obtain ⟨ψ, j, hψmono, hψlim, hconst⟩ := hxBar.exists_const_subseq i
+  refine ⟨clusterPoint_mem_feasibleSet hxBar, j, ?_, ?_⟩
+  · exact mem_vertexArgmin_of_tendsto hψlim (fun m ↦ hconst m ▸ hmin (ψ m))
+  · refine derivative_nonneg_of_bddBelow hψmono hψlim ?_ ?_ hantitone hbounded
+    · intro m
+      simpa only [hconst m] using hdescent (ψ m)
+    · intro m
+      simpa only [hconst m] using hstep (ψ m)
+
+section
+
+variable {Q : positiveDefiniteMatrices n} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
+variable {x : ℕ → polytope_quadratic_feasible_set a}
+variable {v0 : stdSimplex ℝ (Fin l)} {xStar : Fin n → ℝ}
+
+/-- A boundary optimizer differs from every vertex when the initial feasible iterate
+has strictly lower objective value than every vertex. -/
+theorem vertex_ne_boundaryOptimizer
+    (hboundary :
+      IsBoundaryNonExtremeOptimalSolution
+        (polytope_quadratic_problem Q b a)
+        (convexHull ℝ (Set.range a)) xStar)
+    (hinit :
+      IsStrictVertexSublevelInitialPoint
+        (polytope_quadratic_objective Q b) a (x 0 : Fin n → ℝ) v0)
+    (j : Fin l) :
+    a j ≠ xStar := by
+  intro hj
+  have hxStar_data :
+      xStar ∈ (convexHull ℝ (Set.range a)) ∧
+        IsMinOn (polytope_quadratic_problem Q b a) (convexHull ℝ (Set.range a)) xStar := by
+    simpa using hboundary.mem_constrained_problem_solutions
+  have hxStar_le_x0 :
+      polytope_quadratic_objective Q b xStar ≤
+        polytope_quadratic_objective Q b (x 0 : Fin n → ℝ) := by
+    -- Compare the optimal boundary point with the initial feasible iterate.
+    have hle := hxStar_data.2 (x 0).property
+    change polytope_quadratic_problem Q b a xStar ≤
+      polytope_quadratic_problem Q b a (x 0 : Fin n → ℝ) at hle
+    rw [polytope_quadratic_problem_of_mem Q b a hxStar_data.1,
+      polytope_quadratic_problem_of_mem Q b a (x 0).property] at hle
+    exact EReal.coe_le_coe_iff.mp hle
+  have hx0_lt_xStar :
+      polytope_quadratic_objective Q b (x 0 : Fin n → ℝ) < polytope_quadratic_objective Q b xStar := by
+    -- The strict-vertex-sublevel hypothesis transfers to `xStar` through the assumed equality.
+    simpa [hj] using hinit.objective_lt_vertex j
+  exact (not_lt_of_ge hxStar_le_x0) hx0_lt_xStar
+
+/-- If the initial feasible iterate has strictly lower objective value than every vertex,
+all distances from the boundary optimizer to the finite vertex family have a common positive
+lower bound. -/
+theorem exists_pos_vertex_dist_lowerBound
+    (hboundary :
+      IsBoundaryNonExtremeOptimalSolution
+        (polytope_quadratic_problem Q b a)
+        (convexHull ℝ (Set.range a)) xStar)
+    (hinit :
+      IsStrictVertexSublevelInitialPoint
+        (polytope_quadratic_objective Q b) a (x 0 : Fin n → ℝ) v0) :
+    ∃ ε > 0, ∀ j : Fin l, ε ≤ ‖a j - xStar‖ := by
+  classical
+  by_cases hvertices : (Finset.univ : Finset (Fin l)).Nonempty
+  · let ε : ℝ := Finset.univ.inf' hvertices (fun j : Fin l ↦ ‖a j - xStar‖)
+    have hε_pos : 0 < ε := by
+      -- Every individual vertex distance is positive, so their finite minimum is positive.
+      refine (Finset.lt_inf'_iff hvertices).2 ?_
+      intro j _
+      exact norm_pos_iff.mpr
+        (sub_ne_zero.mpr (vertex_ne_boundaryOptimizer (x := x) hboundary hinit j))
+    refine ⟨ε, hε_pos, ?_⟩
+    intro j
+    exact Finset.inf'_le _ (Finset.mem_univ j)
+  · refine ⟨1, zero_lt_one, ?_⟩
+    intro j
+    exact (hvertices ⟨j, Finset.mem_univ j⟩).elim
+
+end
+
+/-- If the iterates converge to `z` and the selected targets stay uniformly separated from `z`,
+then the positive-definite quadratic forms of the nonzero target-minus-iterate differences
+have a common positive lower bound at every iteration. -/
+theorem exists_pos_directional_curvature_lowerBound_of_tendsto
+    (Q : positiveDefiniteMatrices n) {x y : ℕ → Fin n → ℝ} {z : Fin n → ℝ}
+    (hx : Tendsto x atTop (nhds z))
+    (hsep : ∃ ε > 0, ∀ k : ℕ, ε ≤ ‖y k - z‖)
+    (hne : ∀ k : ℕ, y k - x k ≠ 0) :
+    ∃ β > 0, ∀ k : ℕ, β ≤ dotProduct (y k - x k) (Q *ᵥ (y k - x k)) := by
+  obtain ⟨γ, hγ_pos, hγ_bound⟩ := Matrix.exists_pos_quadraticForm_lowerBound (Q := Q)
+  obtain ⟨ε, hε_pos, hε_le⟩ := hsep
+  have hdist_tendsto : Tendsto (fun k ↦ ‖x k - z‖) atTop (nhds 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.mp hx
+  have htail : ∀ᶠ k : ℕ in atTop, ‖x k - z‖ < ε / 2 := by
+    -- Convergence to `z` makes the entire tail stay within the `ε / 2` ball.
+    have hε_half_pos : 0 < ε / 2 := by positivity
+    exact hdist_tendsto.eventually (Iio_mem_nhds hε_half_pos)
+  rcases Filter.eventually_atTop.mp htail with ⟨N, hN⟩
+  let η : ℝ :=
+    min (ε / 2) (Finset.inf' (Finset.range (N + 1)) (by simp) fun k ↦ ‖y k - x k‖)
+  have hη_pos : 0 < η := by
+    -- Combine the positive tail separation with the finitely many initial positive norms.
+    refine lt_min (by positivity) ?_
+    exact (Finset.lt_inf'_iff (by simp)).2 fun k _ ↦ norm_pos_iff.mpr (hne k)
+  refine ⟨γ * η ^ (2 : ℕ), by positivity, ?_⟩
+  intro k
+  have hη_le_norm : η ≤ ‖y k - x k‖ := by
+    by_cases hk : k ≤ N
+    · exact le_trans (min_le_right _ _) (Finset.inf'_le _ (by simpa using hk))
+    · have htailk : ‖x k - z‖ < ε / 2 := hN k (Nat.le_of_not_ge hk)
+      have htriangle : ‖y k - z‖ ≤ ‖y k - x k‖ + ‖x k - z‖ := by
+        simpa only [dist_eq_norm] using dist_triangle (y k) (x k) z
+      have htailnorm : ε / 2 ≤ ‖y k - x k‖ := by
+        linarith [hε_le k, htriangle]
+      exact le_trans (min_le_left _ _) htailnorm
+  have hη_sq : η ^ (2 : ℕ) ≤ ‖y k - x k‖ ^ (2 : ℕ) := by
+    nlinarith [hη_le_norm, norm_nonneg (y k - x k)]
+  exact (mul_le_mul_of_nonneg_left hη_sq hγ_pos.le).trans (hγ_bound (y k - x k))
+
+end PolytopeQuadratic
 
 end

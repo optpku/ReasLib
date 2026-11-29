@@ -918,6 +918,20 @@ theorem conjugate_function_finite_of_proper_closed_strongConvexOn
   refine ⟨?_, htop⟩
   exact conjugateFunctionNeBot_ofProper f hf_proper y
 
+/-- The algebraic Fenchel conjugate of a proper lower semicontinuous function with
+positive strong convexity modulus `σ` on its effective domain is finite at every dual point. -/
+lemma conjugate_function.finite_of_strongConvexOn
+    {σ : ℝ} {f : E → EReal}
+    (hσ : 0 < σ)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hstrong : StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal)) :
+    ∀ y : Module.Dual ℝ E, conjugate_function f y ≠ ⊥ ∧ conjugate_function f y < ⊤ := by
+  intro y
+  simpa only [conjugate_function_strongDual_apply, LinearMap.coe_toContinuousLinearMap] using
+    conjugate_function_finite_of_proper_closed_strongConvexOn
+      σ hσ f hf_proper hf_closed hstrong (LinearMap.toContinuousLinearMap y)
+
 end
 
 namespace conjugate_function_primal
@@ -941,6 +955,19 @@ theorem isLSmoothOn_of_strongConvexOn
       (InnerProductSpace.toDualMap ℝ E)
       (fun y ↦ (conjugate_function_strongDual f y).toReal)
       (Real.toNNReal (1 / (σ : ℝ)))
+
+/-- The real part of the primal conjugate of a proper lower semicontinuous function
+with positive strong convexity modulus `σ` on its effective domain is differentiable at
+every point `g`. -/
+theorem differentiableAt_of_proper_closed_strongConvexOn
+    {σ : ℝ} {f : E → EReal}
+    (hσ : 0 < σ)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f)
+    (hstrong : StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal))
+    (g : E) :
+    DifferentiableAt ℝ (fun y : E ↦ (conjugate_function_primal f y).toReal) g := by
+  exact (isLSmoothOn_of_strongConvexOn ⟨σ, hσ⟩ f hf_proper hf_closed hstrong).1 g (by simp)
 
 end conjugate_function_primal
 

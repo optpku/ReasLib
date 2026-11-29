@@ -209,3 +209,22 @@ theorem exists_inner_right_eq
       _ = c.inner x (outCLM ℝ V f) := inner_mk_mk x (outCLM ℝ V f)
 
 end ReasLib.Analysis.InnerProductSpace
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- Pulling algebraic bidual evaluation at `x` back along the real Riesz map gives
+the Riesz functional of `x`. -/
+lemma InnerProductSpace.dualMap_riesz_eval_eq_riesz (x : E) :
+    (((ContinuousLinearMap.coeLM ℝ).comp
+        (InnerProductSpace.toDual ℝ E).toLinearEquiv.toLinearMap).dualMap
+        (Module.Dual.eval ℝ E x)) =
+      (toDualMap ℝ E x : Module.Dual ℝ E) := by
+  ext u
+  change ((InnerProductSpace.toDual ℝ E u : StrongDual ℝ E) : Module.Dual ℝ E) x =
+      (toDualMap ℝ E x : Module.Dual ℝ E) u
+  change inner ℝ u x = inner ℝ x u
+  rw [real_inner_comm]
+
+end

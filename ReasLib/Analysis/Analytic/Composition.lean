@@ -23,3 +23,38 @@ lemma comp_on_lift {X E F G : Type*}
   exact ⟨(ht x hx).comp_of_eq ha he, congrArg test he⟩
 
 end AnalyticAt
+
+namespace FormalMultilinearSeries
+
+universe u v
+
+variable {F : Type u} {G : Type v}
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+/-- If the inner series coefficient for block `i` vanishes, then the entire formal
+composition branch along `c` is zero. -/
+theorem compAlongComposition_eq_zero_of_inner_coeff_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {n : ℕ} (q : FormalMultilinearSeries ℝ F G)
+    (p : FormalMultilinearSeries ℝ E F) (c : Composition n)
+    (i : Fin c.length) (h : p (c.blocksFun i) = 0) :
+    q.compAlongComposition p c = 0 := by
+  ext v
+  rw [compAlongComposition_apply, _root_.zero_apply]
+  apply ContinuousMultilinearMap.map_coord_zero _ i
+  dsimp [FormalMultilinearSeries.applyComposition]
+  rw [h, _root_.zero_apply]
+
+/-- If the outer series coefficient at the length of `c` vanishes, then the formal
+composition branch along `c` is zero. -/
+theorem compAlongComposition_eq_zero_of_outer_coeff_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {n : ℕ} (q : FormalMultilinearSeries ℝ F G)
+    (p : FormalMultilinearSeries ℝ E F) (c : Composition n)
+    (h : q c.length = 0) :
+    q.compAlongComposition p c = 0 := by
+  ext v
+  simp only [compAlongComposition_apply, h, _root_.zero_apply]
+
+end FormalMultilinearSeries

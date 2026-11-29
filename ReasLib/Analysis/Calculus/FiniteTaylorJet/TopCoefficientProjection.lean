@@ -23,7 +23,7 @@ variable [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 /- The degree-zero composition identity is useful independently of the positive-order
    top-coefficient estimates below. -/
 
-/-- Supporting fact: composing finite Taylor jets preserves the constant
+/-- Composing finite Taylor jets preserves the constant
 coefficient of the outer jet. -/
 theorem constantCoeff_comp {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
     (P : FiniteTaylorJet 𝕜 E F m) :
@@ -34,7 +34,7 @@ theorem constantCoeff_comp {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
   rw [toFormalMultilinearSeries_coeff_of_le Q (Nat.zero_le m)] at hzero
   exact hzero
 
-/-- Supporting fact: the top coefficient of a finite jet composition is the
+/-- The top coefficient of a finite jet composition is the
 finite sum of its formal-series composition branches. -/
 theorem comp_topCoeff_branch_sum
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
@@ -45,7 +45,7 @@ theorem comp_topCoeff_branch_sum
           P.toFormalMultilinearSeries c := by
   rw [FiniteTaylorJet.coeff_comp, FormalMultilinearSeries.comp]
 
-/-- Supporting fact: if every outer coefficient of a finite
+/-- If every outer coefficient of a finite
     Taylor jet vanishes, every coefficient of its composition vanishes. -/
 theorem comp_coeff_eq_zero_of_outer_coeff_eq_zero
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
@@ -67,7 +67,7 @@ theorem comp_coeff_eq_zero_of_outer_coeff_eq_zero
 /- Vanishing only through the requested order is the form needed when a finite
    composition is truncated before its ambient top degree. -/
 
-/-- Supporting fact: vanishing outer coefficients through a target order
+/-- Vanishing outer coefficients through a target order
     forces the corresponding composition coefficient to vanish. -/
 theorem comp_coeff_eq_zero_of_outer_coeff_eq_zero_below
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
@@ -89,8 +89,8 @@ theorem comp_coeff_eq_zero_of_outer_coeff_eq_zero_below
 /- Vanishing positive inner coefficients is the dual support form of the
    outer-coefficient zero criterion above. -/
 
-/-- Supporting fact: if every positive inner coefficient through a retained
-    order vanishes, the corresponding coefficient of any finite-jet composition vanishes. -/
+/-- At a positive retained degree, the composition coefficient vanishes if
+all positive inner coefficients through that degree vanish. -/
 theorem comp_coeff_eq_zero_of_inner_coeff_eq_zero
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
     (P : FiniteTaylorJet 𝕜 E F m)
@@ -119,8 +119,8 @@ theorem comp_coeff_eq_zero_of_inner_coeff_eq_zero
   dsimp [FormalMultilinearSeries.applyComposition]
   rw [hblock_zero, _root_.zero_apply]
 
-/-- Supporting fact: the top coefficient branch sum splits into a chosen
-    composition branch and the finite sum of all remaining branches. -/
+/-- The top coefficient of a finite-jet composition is the all-ones branch
+plus the sum of the remaining branches. -/
 theorem comp_topCoeff_branch_split
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
     (P : FiniteTaylorJet 𝕜 E F m) :
@@ -173,7 +173,7 @@ theorem comp_topCoeff_branch_split
 /- The same branch decomposition is useful at an arbitrary retained coefficient,
    where the selected composition need not be the all-ones branch. -/
 
-/-- Supporting fact: a finite-jet composition coefficient splits into a chosen
+/-- A finite-jet composition coefficient splits into a chosen
     composition branch and the finite sum of all remaining branches. -/
 theorem comp_coeff_branch_split
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
@@ -225,7 +225,7 @@ theorem comp_coeff_branch_split
             P.toFormalMultilinearSeries c := by
       rw [hsingle]
 
-/-- Supporting fact: a finite-jet composition coefficient is unchanged when
+/-- A finite-jet composition coefficient is unchanged when
 the outer coefficients and positive inner coefficients agree through that order. -/
 theorem comp_coeff_eq_of_eq_below
     {m : ℕ} (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -259,9 +259,9 @@ theorem comp_coeff_eq_of_eq_below
     hPS ⟨c.blocksFun i, hblockBound.trans_lt n.isLt⟩
       (c.one_le_blocksFun i) hblockBound]
 
-/-- Supporting fact: if two inner jets agree below a positive top order,
-the top coefficient of their common outer composition is the outer linear map
-applied to the difference of their top coefficients. -/
+/-- If two inner jets agree below a positive top order, the top coefficients of
+their compositions with a fixed outer jet differ by the outer linear map applied
+to the difference of their top coefficients. -/
 theorem comp_topCoeff_sub_eq_inner
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
     (P R : FiniteTaylorJet 𝕜 E F m)
@@ -325,7 +325,7 @@ theorem comp_topCoeff_sub_eq_inner
 /- The same one-block isolation works at every positive retained coefficient,
    not only at the ambient top order. -/
 
-/-- Supporting fact: at a positive retained order, agreement of two inner jets
+/-- At a positive retained order, agreement of two inner jets
     below that order leaves only the one-block composition branch. -/
 theorem comp_coeff_sub_eq_inner
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -395,7 +395,7 @@ theorem comp_coeff_sub_eq_inner
 /- The projected-inner form retains a lower-order agreement certificate while
    replacing only the inner top coefficient by a second endpoint. -/
 
-/-- Supporting fact: replacing an inner jet by a projected jet
+/-- Replacing an inner jet by a projected jet
     isolates the outer linear top-order term and the remaining projected composition. -/
 theorem comp_topCoeff_sub_eq_inner_through_topProjection
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -437,7 +437,7 @@ theorem comp_topCoeff_sub_eq_inner_through_topProjection
 
 /- The projected identity is also useful after evaluating all arguments on one direction. -/
 
-/-- Supporting fact: evaluating the projected top-coefficient identity on a
+/-- Evaluating the projected top-coefficient identity on a
     repeated direction preserves the outer linear term and the projected residual term. -/
 theorem comp_topCoeff_sub_apply_eq_inner_through_topProjection
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -462,7 +462,7 @@ theorem comp_topCoeff_sub_apply_eq_inner_through_topProjection
     (fun A : E [×m]→L[𝕜] G => A (fun _ : Fin m ↦ x)) hidentity
   simpa only [add_apply] using hvalue
 
-/-- Supporting fact: the projected-inner top-coefficient identity
+/-- The projected-inner top-coefficient identity
     gives a norm estimate with the outer linear coefficient and projected remainder. -/
 theorem norm_comp_topCoeff_sub_le_inner_through_topProjection
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -509,7 +509,7 @@ theorem norm_comp_topCoeff_sub_le_inner_through_topProjection
         rw [LinearIsometryEquiv.norm_map]
       exact add_le_add hlinear le_rfl
 
-/-- Supporting fact: the inner top-coefficient variation is bounded by
+/-- The inner top-coefficient variation is bounded by
 the norm of the outer linear coefficient times the inner top-coefficient gap. -/
 theorem norm_comp_topCoeff_sub_le_inner
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -524,7 +524,7 @@ theorem norm_comp_topCoeff_sub_le_inner
   apply (ContinuousLinearMap.norm_compContinuousMultilinearMap_le _ _).trans_eq
   rw [LinearIsometryEquiv.norm_map]
 
-/-- Supporting fact: a top-coefficient secant of two finite
+/-- A top-coefficient secant of two finite
 compositions splits through the mixed composition obtained by changing the
 inner jet first and the outer jet second. -/
 theorem comp_topCoeff_sub_decompose
@@ -538,9 +538,9 @@ theorem comp_topCoeff_sub_decompose
           (FiniteTaylorJet.comp R S).coeff ⟨m, Nat.lt_succ_self m⟩) := by
   abel
 
-/-- Supporting fact: if two outer jets agree below the top order, the top
-coefficient of their common inner composition is exactly the all-ones branch
-of the outer formal-series difference. -/
+/-- If two outer jets agree below the top order, the top coefficients of their
+compositions with a fixed inner jet differ by the all-ones branch of the outer
+formal-series difference. -/
 theorem comp_topCoeff_sub_eq_outer
     {m : ℕ} (Q R : FiniteTaylorJet 𝕜 F G m)
     (P : FiniteTaylorJet 𝕜 E F m)
@@ -573,11 +573,12 @@ theorem comp_topCoeff_sub_eq_outer
   · intro hsingle
     exact (hsingle (Finset.mem_univ _)).elim
 
-/- The same outer all-ones projection is available at every positive retained
-   coefficient, which is useful when a composition is truncated below its ambient order. -/
+/- The outer all-ones projection also applies when a composition is truncated
+   below its ambient order, including at degree zero. -/
 
-/-- Supporting fact: at a positive retained order, agreement of two outer jets
-    below that order leaves only the all-ones composition branch. -/
+/-- At any retained degree, if two outer jets agree at all lower degrees, their
+composition coefficients with a fixed inner jet differ by the all-ones branch
+of the outer formal-series difference. -/
 theorem comp_coeff_sub_eq_outer
     {m : ℕ} (n : Fin (m + 1))
     (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -615,7 +616,7 @@ theorem comp_coeff_sub_eq_outer
 /- The outer top-coefficient route also needs a stable projection interface:
    the distinguished branch depends only on the top outer coefficient. -/
 
-/-- Supporting fact: the all-ones outer branch vanishes when two
+/-- The all-ones outer branch vanishes when two
 outer finite jets have the same top coefficient. -/
 theorem comp_topCoeff_outer_ones_eq_zero_of_topCoeff_eq
     {m : ℕ} (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -635,7 +636,7 @@ theorem comp_topCoeff_outer_ones_eq_zero_of_topCoeff_eq
       sub_self]
   simp only [hcoeff, zero_apply]
 
-/-- Supporting fact: evaluating the all-ones outer branch on a
+/-- Evaluating the all-ones outer branch on a
 constant direction exposes the outer coefficient at the branch length and the
 repeated inner linear coefficient. -/
 theorem comp_topCoeff_outer_ones_apply
@@ -653,7 +654,7 @@ theorem comp_topCoeff_outer_ones_apply
 
 /- The same evaluation identity is independent of the ambient truncation order. -/
 
-/-- Supporting fact: evaluating an all-ones outer branch at an arbitrary
+/-- Evaluating an all-ones outer branch at an arbitrary
 retained coefficient exposes the outer coefficient at that branch length and the repeated
 inner linear coefficient. -/
 theorem comp_coeff_outer_ones_apply
@@ -673,7 +674,7 @@ theorem comp_coeff_outer_ones_apply
 
 /- The coefficient-level form removes the formal-series wrappers from the same branch. -/
 
-/-- Supporting fact: an arbitrary all-ones branch evaluated on a repeated input
+/-- An arbitrary all-ones branch evaluated on a repeated input
 is exactly the outer coefficient gap applied to repeated inner linear coefficients. -/
 theorem comp_coeff_outer_ones_apply_eq_coeff
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -699,8 +700,8 @@ theorem comp_coeff_outer_ones_apply_eq_coeff
 
 /- The corresponding arbitrary-order branch estimate keeps the retained degree explicit. -/
 
-/-- Supporting fact: the all-ones blocks at an arbitrary retained degree select
-the inner linear coefficient, so their norms multiply to the retained-degree power. -/
+/-- At a positive retained degree, the all-ones blocks select the inner linear
+coefficient, so the product of their norms is its norm to the retained-degree power. -/
 theorem norm_formal_onesProduct_general
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
     (P : FiniteTaylorJet 𝕜 E F m) :
@@ -723,7 +724,7 @@ theorem norm_formal_onesProduct_general
     _ = ‖P.coeff ⟨1, Nat.succ_lt_succ (lt_of_lt_of_le hn hn_le)⟩‖ ^ (n : ℕ) := by
       simp only [Finset.prod_const, Finset.card_fin, Composition.ones_length]
 
-/-- Supporting fact: the norm of an arbitrary retained all-ones branch is bounded
+/-- The norm of an arbitrary retained all-ones branch is bounded
 by the outer coefficient gap times the corresponding power of the inner linear coefficient. -/
 theorem norm_comp_coeff_outer_ones_le
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -764,7 +765,7 @@ theorem norm_comp_coeff_outer_ones_le
 
 /- Product-valued inner jets can be threaded through both projections at any retained order. -/
 
-/-- Supporting fact: a lower-equal product-valued inner variation passes through
+/-- A lower-equal product-valued inner variation passes through
 an outer jet and a scalar reindexing jet at an arbitrary positive retained coefficient. -/
 theorem comp_prod_comp_coeff_sub_eq_inner_of_lower
     {X Y : Type*}
@@ -829,7 +830,7 @@ theorem comp_prod_comp_coeff_sub_eq_inner_of_lower
   simpa only [smul_eq_mul, mul_one, Finset.prod_const, Finset.card_fin,
     continuousMultilinearCurryFin1_apply] using hscale
 
-/-- Supporting fact: the arbitrary-order product-composition projection has a
+/-- The arbitrary-order product-composition projection has a
 repeated-input norm bound separating the scalar reindexing factor, the outer linear coefficient,
 and the retained inner coefficient gap. -/
 theorem norm_comp_prod_comp_coeff_sub_apply_le_inner_of_lower
@@ -881,7 +882,7 @@ theorem norm_comp_prod_comp_coeff_sub_apply_le_inner_of_lower
           ‖hdiff‖ := by
       ring
 
-/-- Supporting fact: replacing an outer jet through an arbitrary retained
+/-- Replacing an outer jet through an arbitrary retained
 coefficient isolates its all-ones branch from the residual with the projected outer jet. -/
 theorem comp_coeff_sub_eq_outer_through_topProjection
     {m : ℕ} (n : Fin (m + 1))
@@ -940,7 +941,7 @@ theorem comp_coeff_sub_eq_outer_through_topProjection
           (FiniteTaylorJet.comp R P).coeff n) := by
       rw [houter, hbranch]
 
-/-- Supporting fact: the arbitrary-order outer projection decomposition has a norm
+/-- The arbitrary-order outer projection decomposition has a norm
 bound given by the all-ones coefficient gap and the projected composition residual. -/
 theorem norm_comp_coeff_sub_le_outer_through_topProjection
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -973,7 +974,7 @@ theorem norm_comp_coeff_sub_le_outer_through_topProjection
           (FiniteTaylorJet.comp R P).coeff n‖ := by
       exact add_le_add (norm_comp_coeff_outer_ones_le n hn Q R P) le_rfl
 
-/-- Supporting fact: evaluating the arbitrary-order outer projection estimate on a
+/-- Evaluating the arbitrary-order outer projection estimate on a
 repeated input contributes exactly the retained-degree power of the input norm. -/
 theorem norm_comp_coeff_sub_apply_le_outer_through_topProjection
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1020,7 +1021,7 @@ theorem norm_comp_coeff_sub_apply_le_outer_through_topProjection
 /- A scalar reindexing jet can be placed outside an outer variation whose
    lower coefficients already agree. -/
 
-/-- Supporting fact: positivity of a retained coefficient implies positivity
+/-- Positivity of a retained coefficient implies positivity
 of the ambient finite-jet order. -/
 theorem ambientOrder_pos_of_index_pos
     {m : ℕ} {n : Fin (m + 1)} (hn : 0 < (n : ℕ)) : 0 < m := by
@@ -1028,7 +1029,7 @@ theorem ambientOrder_pos_of_index_pos
 
 /- A scalar reindexing jet can be evaluated after the inner all-ones branch. -/
 
-/-- Supporting fact: a nested scalar composition evaluates the outer
+/-- A nested scalar composition evaluates the outer
 coefficient gap on the inner linear coefficient after the scalar reindexing linear coefficient. -/
 theorem comp_comp_coeff_sub_apply_eq_outer_of_lower
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1106,8 +1107,9 @@ theorem comp_comp_coeff_sub_apply_eq_outer_of_lower
                   (fun _ : Fin 1 ↦ x))) := by
       rfl
 
-/-- Supporting fact: a nested scalar composition transports a lower-equal
-outer top-coefficient bound to repeated inputs with explicit inner and reindexing factors. -/
+/-- At a positive retained degree, lower-degree agreement of the outer jets gives
+a repeated-input bound for nested composition with explicit inner and scalar
+reindexing factors. -/
 theorem norm_comp_comp_coeff_sub_apply_le_outer_of_lower
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
     (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -1143,7 +1145,7 @@ theorem norm_comp_comp_coeff_sub_apply_le_outer_of_lower
   rw [houter, comp_coeff_outer_ones_apply_eq_coeff n hn]
   simpa [sub_self, add_zero, mul_assoc] using hinner_bound
 
-/-- Supporting fact: simultaneous inner and outer coefficient changes split into
+/-- Simultaneous inner and outer coefficient changes split into
 the inner one-block term, the projected inner residual, the outer all-ones branch, and the
 projected outer residual at any positive retained order. -/
 theorem comp_coeff_sub_decompose_through_projections
@@ -1208,7 +1210,7 @@ theorem comp_coeff_sub_decompose_through_projections
           (FiniteTaylorJet.comp R S).coeff n) := by
       abel
 
-/-- Supporting fact: the simultaneous arbitrary-order projection decomposition has
+/-- The simultaneous arbitrary-order projection decomposition has
 a four-term norm estimate, with the two distinguished branches isolated explicitly. -/
 theorem norm_comp_coeff_sub_le_decompose_through_projections
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1330,7 +1332,7 @@ theorem norm_comp_coeff_sub_le_decompose_through_projections
 /- The four-term operator estimate is often consumed on a repeated direction,
    as in an all-ones composition branch. -/
 
-/-- Supporting fact: evaluating the simultaneous projection estimate on a
+/-- Evaluating the simultaneous projection estimate on a
 repeated direction multiplies the four coefficient bounds by the corresponding direction power. -/
 theorem norm_comp_coeff_sub_apply_le_decompose_through_projections
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1391,7 +1393,7 @@ theorem norm_comp_coeff_sub_apply_le_decompose_through_projections
 /- A common inner linear coefficient cancels the distinguished branch at every positive
    retained coefficient, not only at the ambient top degree. -/
 
-/-- Supporting fact: when two inner jets have the same linear coefficient, an
+/-- When two inner jets have the same linear coefficient, an
 arbitrary positive composition coefficient difference is exactly the sum of its non-all-ones
 branches. -/
 theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq
@@ -1470,7 +1472,7 @@ theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq
       · simp [hones']
       · simp only [if_neg hones']
 
-/-- Supporting fact: evaluating the arbitrary positive non-all-ones
+/-- Evaluating the arbitrary positive non-all-ones
 composition difference on a repeated input commutes with the finite branch sum. -/
 theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1516,7 +1518,7 @@ theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply
       · simp [hones']
       · simp only [if_neg hones', sub_apply]
 
-/-- Supporting fact: branchwise bounds on arbitrary retained non-all-ones
+/-- Branchwise bounds on arbitrary retained non-all-ones
 composition terms give a direct norm bound for the coefficient difference. -/
 theorem norm_comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply_le
     {m : ℕ} (n : Fin (m + 1)) (hn : 0 < (n : ℕ))
@@ -1559,7 +1561,7 @@ theorem norm_comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply_le
       · simp only [if_neg hones']
         exact hbranch c hones'
 
-/-- Supporting fact: replacing only the top outer coefficient
+/-- Replacing only the top outer coefficient
 isolates the all-ones branch from the remaining equal-top composition residual. -/
 theorem comp_topCoeff_sub_eq_outer_through_topProjection
     {m : ℕ}
@@ -1619,7 +1621,7 @@ theorem comp_topCoeff_sub_eq_outer_through_topProjection
 
 /- The two projection routes combine into a single four-endpoint normal form. -/
 
-/-- Supporting fact: a two-sided top-coefficient secant splits into
+/-- A two-sided top-coefficient secant splits into
     the inner linear term, the projected inner residual, the outer all-ones term,
     and the projected outer residual. -/
 theorem comp_topCoeff_sub_decompose_through_projections
@@ -1679,9 +1681,11 @@ theorem comp_topCoeff_sub_decompose_through_projections
           (FiniteTaylorJet.comp R S).coeff ⟨m, Nat.lt_succ_self m⟩) := by
       abel
 
-/-- Supporting fact: the four projected top-coefficient branches
-    have a norm estimate in which the inner and outer one-block terms are
-    controlled by their respective coefficient gaps. -/
+/-- At positive top order, the norm of the two-sided composition coefficient
+difference is bounded by the two projected residual norms and bounds for the
+inner one-block and outer all-ones terms. The inner gap is weighted by the outer
+linear coefficient norm, and the outer gap by the inner linear coefficient norm
+raised to the top degree. -/
 theorem norm_comp_topCoeff_sub_le_decompose_through_projections
     {m : ℕ} (hm : 0 < m)
     (Q R Qsharp : FiniteTaylorJet 𝕜 F G m)
@@ -1811,7 +1815,7 @@ theorem norm_comp_topCoeff_sub_le_decompose_through_projections
           (FiniteTaylorJet.comp R S).coeff ⟨m, Nat.lt_succ_self m⟩‖ := by
       ring
 
-/-- Supporting fact: the all-ones composition selects the top finite-jet
+/-- The all-ones composition selects the top finite-jet
 coefficient of a formal-series difference after taking norms. -/
 theorem norm_formalSub_onesLength
     {m : ℕ} (Q R : FiniteTaylorJet 𝕜 E F m) :
@@ -1825,7 +1829,7 @@ theorem norm_formalSub_onesLength
   rw [FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le Q le_rfl,
     FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le R le_rfl]
 
-/-- Supporting fact: the norms of the inner factors selected by an
+/-- The norms of the inner factors selected by an
 all-ones composition multiply to the power of the inner linear coefficient. -/
 theorem norm_formal_onesProduct
     {m : ℕ} (hm : 0 < m) (P : FiniteTaylorJet 𝕜 E F m) :
@@ -1850,7 +1854,7 @@ theorem norm_formal_onesProduct
    distinguished branch on a repeated input.  The following pointwise form
    keeps that evaluation and its input scale visible. -/
 
-/-- Supporting fact: evaluating the all-ones composition branch on a repeated
+/-- Evaluating the all-ones composition branch on a repeated
 input is bounded by the outer top-coefficient gap and the scaled inner linear coefficient. -/
 theorem norm_comp_topCoeff_outer_ones_apply_le
     {m : ℕ} (hm : 0 < m)
@@ -1906,7 +1910,7 @@ theorem norm_comp_topCoeff_outer_ones_apply_le
         (‖P.coeff ⟨1, Nat.succ_lt_succ hm⟩‖ * ‖x‖) ^ m := by
       rw [houter]
 
-/-- Supporting fact: the outer projected top-coefficient identity
+/-- The outer projected top-coefficient identity
     admits a norm bound by the outer top gap and the projected residual. -/
 theorem norm_comp_topCoeff_sub_le_outer_through_topProjection
     {m : ℕ} (hm : 0 < m)
@@ -1950,7 +1954,7 @@ theorem norm_comp_topCoeff_sub_le_outer_through_topProjection
 /- The operator-norm projection estimate is often consumed on the repeated
    input supplied by an all-ones composition branch. -/
 
-/-- Supporting fact: the projected inner top-coefficient estimate remains valid
+/-- The projected inner top-coefficient estimate remains valid
     after evaluation on a repeated input, with the expected power of its norm. -/
 theorem norm_comp_topCoeff_sub_apply_le_inner_through_topProjection
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -2001,7 +2005,7 @@ theorem norm_comp_topCoeff_sub_apply_le_inner_through_topProjection
 
 /- The same evaluation bridge applies to the outer projection route. -/
 
-/-- Supporting fact: the projected outer top-coefficient estimate remains valid
+/-- The projected outer top-coefficient estimate remains valid
     after evaluation on a repeated input, with the expected power of its norm. -/
 theorem norm_comp_topCoeff_sub_apply_le_outer_through_topProjection
     {m : ℕ} (hm : 0 < m)
@@ -2052,7 +2056,7 @@ theorem norm_comp_topCoeff_sub_apply_le_outer_through_topProjection
           ‖x‖ ^ m := by
       simp
 
-/-- Supporting fact: with a fixed inner jet, the top-coefficient variation
+/-- With a fixed inner jet, the top-coefficient variation
 is bounded by the outer top-coefficient gap times the `m`-th power of the
 inner linear coefficient norm. -/
 theorem norm_comp_topCoeff_sub_le_outer
@@ -2081,14 +2085,14 @@ theorem norm_comp_topCoeff_sub_le_outer
 /- A top-coefficient replacement is the canonical way to choose the projected
    inner jet used by the mixed composition identities above. -/
 
-/-- Supporting fact: replace one finite jet's top coefficient
+/-- Replace one finite jet's top coefficient
     while retaining all lower coefficients. -/
 noncomputable def replaceTopCoeff
     {m : ℕ} (P : FiniteTaylorJet 𝕜 E F m)
     (a : E [×m]→L[𝕜] F) : FiniteTaylorJet 𝕜 E F m :=
   { coeff := Function.update P.coeff ⟨m, Nat.lt_succ_self m⟩ a }
 
-/-- Supporting fact: the replacement jet agrees with the source
+/-- The replacement jet agrees with the source
     jet at every degree strictly below the top order. -/
 theorem replaceTopCoeff_coeff_of_lt
     {m : ℕ} (P : FiniteTaylorJet 𝕜 E F m)
@@ -2100,7 +2104,7 @@ theorem replaceTopCoeff_coeff_of_lt
     exact (Nat.ne_of_lt hn) (congrArg Fin.val htop)
   rw [Function.update_of_ne hne]
 
-/-- Supporting fact: the replacement jet has exactly the
+/-- The replacement jet has exactly the
     requested coefficient at its top order. -/
 theorem replaceTopCoeff_coeff_top
     {m : ℕ} (P : FiniteTaylorJet 𝕜 E F m)
@@ -2109,7 +2113,7 @@ theorem replaceTopCoeff_coeff_top
   dsimp only [replaceTopCoeff]
   rw [Function.update_self]
 
-/-- Supporting fact: a jet with the prescribed lower
+/-- A jet with the prescribed lower
     coefficients and top coefficient is the corresponding top replacement. -/
 theorem eq_replaceTopCoeff_of_coeff_eq
     {m : ℕ} (P Q : FiniteTaylorJet 𝕜 E F m)
@@ -2124,7 +2128,7 @@ theorem eq_replaceTopCoeff_of_coeff_eq
   · exact (hbelow i.castSucc i.isLt).trans
       (replaceTopCoeff_coeff_of_lt P a i.castSucc i.isLt).symm
 
-/-- Supporting fact: the top-coefficient secant identity can
+/-- The top-coefficient secant identity can
     use the canonical jet obtained by replacing the source top coefficient. -/
 theorem comp_topCoeff_sub_eq_inner_through_replacedTopCoeff
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -2146,7 +2150,7 @@ theorem comp_topCoeff_sub_eq_inner_through_replacedTopCoeff
     exact (replaceTopCoeff_coeff_of_lt P _ k hk).symm
   · exact replaceTopCoeff_coeff_top P _
 
-/-- Supporting fact: the canonical inner top-coefficient replacement gives
+/-- The canonical inner top-coefficient replacement gives
     the projected secant estimate after evaluation on a repeated input. -/
 theorem norm_comp_topCoeff_sub_apply_le_inner_through_replacedTopCoeff
     {m : ℕ} (hm : 0 < m) (Q : FiniteTaylorJet 𝕜 F G m)
@@ -2170,7 +2174,7 @@ theorem norm_comp_topCoeff_sub_apply_le_inner_through_replacedTopCoeff
     exact (replaceTopCoeff_coeff_of_lt P _ k hk).symm
   · exact replaceTopCoeff_coeff_top P _
 
-/-- Supporting fact: the outer top-coefficient secant identity
+/-- The outer top-coefficient secant identity
     uses the canonical jet obtained by replacing the outer source top coefficient. -/
 theorem comp_topCoeff_sub_eq_outer_through_replacedTopCoeff
     {m : ℕ} (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -2190,8 +2194,10 @@ theorem comp_topCoeff_sub_eq_outer_through_replacedTopCoeff
     exact replaceTopCoeff_coeff_of_lt Q _ k hk
   · exact replaceTopCoeff_coeff_top Q _
 
-/-- Supporting fact: the canonical outer replacement gives the
-    outer one-block norm bound together with its projected composition residual. -/
+/-- At positive top order, replacing the first outer jet's top coefficient by the
+second's bounds the composition coefficient difference by the projected residual
+norm plus the outer top-coefficient gap times the inner linear coefficient norm
+raised to the top degree, which bounds the all-ones term. -/
 theorem norm_comp_topCoeff_sub_le_outer_through_replacedTopCoeff
     {m : ℕ} (hm : 0 < m) (Q R : FiniteTaylorJet 𝕜 F G m)
     (P : FiniteTaylorJet 𝕜 E F m) :
@@ -2211,7 +2217,7 @@ theorem norm_comp_topCoeff_sub_le_outer_through_replacedTopCoeff
     exact replaceTopCoeff_coeff_of_lt Q _ k hk
   · exact replaceTopCoeff_coeff_top Q _
 
-/-- Supporting fact: the canonical outer top-coefficient replacement gives
+/-- The canonical outer top-coefficient replacement gives
     the outer secant estimate after evaluation on a repeated input. -/
 theorem norm_comp_topCoeff_sub_apply_le_outer_through_replacedTopCoeff
     {m : ℕ} (hm : 0 < m) (Q R : FiniteTaylorJet 𝕜 F G m)
@@ -2242,7 +2248,7 @@ theorem norm_comp_topCoeff_sub_apply_le_outer_through_replacedTopCoeff
 /- The same calculation is useful before the fiber top coefficient is normalized to
    zero, so expose the lower-coefficient version separately. -/
 
-/-- Supporting fact: a lower-equal fiber-jet variation passes
+/-- A lower-equal fiber-jet variation passes
    through a product-valued inner jet and a scalar reindexing jet at the repeated-one
    top coefficient. -/
 theorem comp_prod_comp_topCoeff_sub_eq_inner_of_lower
@@ -2311,7 +2317,7 @@ theorem comp_prod_comp_topCoeff_sub_eq_inner_of_lower
   simpa only [smul_eq_mul, mul_one, Finset.prod_const, Finset.card_fin,
     continuousMultilinearCurryFin1_apply] using hscale
 
-/-- Supporting fact: a one-variable curry of a multilinear map
+/-- A one-variable curry of a multilinear map
     is bounded on a pair with zero first component by the map norm times the
     second-component norm. -/
 theorem norm_continuousMultilinearCurryFin1_apply_zero_pair_le
@@ -2329,7 +2335,7 @@ theorem norm_continuousMultilinearCurryFin1_apply_zero_pair_le
       rw [LinearIsometryEquiv.norm_map]
       simp only [Prod.norm_mk, norm_zero, max_eq_right (norm_nonneg _)]
 
-/-- Supporting fact: the lower-equal product-composition
+/-- The lower-equal product-composition
     identity has a repeated-input norm bound separating the reindexing factor,
     the inner linear coefficient, and the fiber top-coefficient gap. -/
 theorem norm_comp_prod_comp_topCoeff_sub_apply_le_inner_of_lower
@@ -2386,7 +2392,7 @@ theorem norm_comp_prod_comp_topCoeff_sub_apply_le_inner_of_lower
               R.coeff ⟨m, Nat.lt_succ_self m⟩) (fun _ : Fin m ↦ 1)‖ := by
       ring
 
-/-- Supporting fact: a product inner jet with a zero-top projection
+/-- A product inner jet with a zero-top projection
 isolates the fiber top coefficient through two nested finite-jet compositions. -/
 theorem comp_prod_comp_topCoeff_sub_eq_inner_of_zeroTop
     {X Y : Type*}
@@ -2462,7 +2468,7 @@ theorem comp_prod_comp_topCoeff_sub_eq_inner_of_zeroTop
 /- The zero-top identity also has a direct operator-norm estimate, which is the
    form used when the projected residual is inserted into a compact bound. -/
 
-/-- Supporting fact: the zero-top projected nested composition is bounded
+/-- The zero-top projected nested composition is bounded
     by the repeated scalar coefficient, the outer linear coefficient, and the fiber top gap. -/
 theorem norm_comp_prod_comp_topCoeff_sub_apply_le_inner_of_zeroTop
     {X Y : Type*}
@@ -2526,7 +2532,7 @@ theorem norm_comp_prod_comp_topCoeff_sub_apply_le_inner_of_zeroTop
 /- A zeroed outer top coefficient removes exactly the distinguished all-ones
    branch from a finite-jet top coefficient. -/
 
-/-- Supporting fact: replacing an outer jet's top coefficient by zero
+/-- Replacing an outer jet's top coefficient by zero
 isolates the non-all-ones branches of its top composition coefficient. -/
 theorem comp_topCoeff_nonOnes_eq_zeroTopReplacement
     {m : ℕ} (Q : FiniteTaylorJet 𝕜 F G m)
@@ -2574,7 +2580,7 @@ theorem comp_topCoeff_nonOnes_eq_zeroTopReplacement
 /- A common inner linear coefficient makes the distinguished all-ones branch
    cancel in a top-coefficient difference. -/
 
-/-- Supporting fact: when two inner jets have the same linear
+/-- When two inner jets have the same linear
     coefficient, their top-composition difference is exactly the sum of the
     non-all-ones branch differences. -/
 theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq
@@ -2617,7 +2623,7 @@ theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq
 /- The pointwise form is the one used by endpoint estimates, where the top
    coefficient is evaluated on a repeated direction. -/
 
-/-- Supporting fact: evaluating the all-ones-cancelled top
+/-- Evaluating the all-ones-cancelled top
     coefficient difference on a repeated input commutes with the non-ones sum. -/
 theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq_apply
     {m : ℕ} (hm : 0 < m)
@@ -2662,7 +2668,7 @@ theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq_apply
 
 /- The norm form packages the pointwise cancellation with independent branchwise bounds. -/
 
-/-- Supporting fact: a branchwise norm bound for the repeated-input
+/-- A branchwise norm bound for the repeated-input
     top-coefficient difference after the all-ones branch has been cancelled. -/
 theorem norm_comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq_apply_le
     {m : ℕ} (hm : 0 < m)

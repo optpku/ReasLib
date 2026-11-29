@@ -53,6 +53,37 @@ theorem gauge_eq_sInf_nonneg {E : Type*} [AddCommGroup E] [Module ℝ E]
       intro hr0
       exact hx (heq.trans (hr0 ▸ zero_smul ℝ y))
 
+/-- If every point belongs to a nonnegative scaling of `C`, the extended-real infimum
+of the nonnegative scales whose scaled image of `C` contains `x` is the real gauge
+at `x` coerced to `EReal`. -/
+theorem sInf_nonnegScales_eq_coe_gauge {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {C : Set E} (hCabs : ∀ x : E, ∃ lam : ℝ, 0 ≤ lam ∧ x ∈ (fun y => lam • y) '' C) :
+    ∀ x : E,
+      sInf ((fun r : ℝ => (r : EReal)) ''
+        {r : ℝ | 0 ≤ r ∧ x ∈ (fun y => r • y) '' C}) = (gauge C x : EReal) := by
+  intro x
+  let scales : Set ℝ := {r : ℝ | 0 ≤ r ∧ x ∈ (fun y => r • y) '' C}
+  have hgauge : gauge C x = sInf scales := by
+    rw [gauge_eq_sInf_nonneg]
+    congr 1
+    ext r
+    change (0 ≤ r ∧ ∃ y ∈ C, x = r • y) ↔ (0 ≤ r ∧ ∃ y ∈ C, r • y = x)
+    exact and_congr_right (fun _ => exists_congr (fun _ =>
+      and_congr_right (fun _ => eq_comm)))
+  have hnonempty : scales.Nonempty := hCabs x
+  have hbounded : BddBelow scales := ⟨0, fun _ hr => hr.1⟩
+  change sInf ((fun r : ℝ => (r : EReal)) '' scales) = (gauge C x : EReal)
+  rw [hgauge]
+  refine le_antisymm (le_of_not_gt ?_) (le_sInf ?_)
+  · intro hlt
+    obtain ⟨r, hr₁, hr₂⟩ := EReal.lt_iff_exists_real_btwn.mp hlt
+    obtain ⟨t, ht, htr⟩ := exists_lt_of_csInf_lt hnonempty (EReal.coe_lt_coe_iff.mp hr₁)
+    have hInf : sInf ((fun r : ℝ => (r : EReal)) '' scales) ≤ (t : EReal) :=
+      sInf_le ⟨t, ht, rfl⟩
+    exact (not_lt_of_ge hInf) ((EReal.coe_lt_coe_iff.mpr htr).trans hr₂)
+  · rintro _ ⟨r, hr, rfl⟩
+    exact EReal.coe_le_coe_iff.mpr (csInf_le hbounded hr)
+
 variable {p : ℕ}
 
 /-- If a set in `Fin p → ℝ` contains the origin in its interior, every point is

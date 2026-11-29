@@ -45,6 +45,45 @@ theorem supportFunction_apply {ι : Type u} [Fintype ι] (C : Set (ι → ℝ)) 
     supportFunction C x = sSup {r : ℝ | ∃ y ∈ C, r = dotProduct x y} :=
   rfl
 
+/-- The real support function of a set of finite coordinate vectors is convex when its
+dot products are bounded above in every direction. For the empty set it is constant zero. -/
+lemma convexOn_supportFunction {ι : Type*} [Fintype ι] (C : Set (ι → Real))
+    (hCbd : ∀ x : ι → Real,
+      BddAbove { r : ℝ | ∃ y ∈ C, r = dotProduct x y }) :
+    ConvexOn ℝ (Set.univ : Set (ι → Real)) (supportFunction C) := by
+  classical
+  unfold ConvexOn
+  refine And.intro ?_ ?_
+  · simpa using (convex_univ : Convex ℝ (Set.univ : Set (ι → Real)))
+  · intro x _ y _ a b ha hb hab
+    by_cases hCne : C.Nonempty
+    · have hne :
+          Set.Nonempty { r : ℝ | ∃ z ∈ C, r = dotProduct (a • x + b • y) z } := by
+          rcases hCne with ⟨z, hz⟩
+          exact ⟨dotProduct (a • x + b • y) z, ⟨z, hz, rfl⟩⟩
+      refine csSup_le hne ?_
+      intro r hr
+      rcases hr with ⟨z, hzC, rfl⟩
+      have hxle : dotProduct x z ≤ supportFunction C x := by
+        exact le_csSup (hCbd x) ⟨z, hzC, rfl⟩
+      have hyle : dotProduct y z ≤ supportFunction C y := by
+        exact le_csSup (hCbd y) ⟨z, hzC, rfl⟩
+      have hdot :
+          dotProduct (a • x + b • y) z = a * dotProduct x z + b * dotProduct y z := by
+        simp only [add_dotProduct, smul_dotProduct, smul_eq_mul]
+      calc
+        dotProduct (a • x + b • y) z
+            = a * dotProduct x z + b * dotProduct y z := hdot
+        _ ≤ a * supportFunction C x + b * supportFunction C y := by
+            exact add_le_add (mul_le_mul_of_nonneg_left hxle ha)
+              (mul_le_mul_of_nonneg_left hyle hb)
+    · have hCempty : C = (∅ : Set (ι → Real)) := by
+        ext z
+        by_cases hz : z ∈ C
+        · exact (hCne ⟨z, hz⟩).elim
+        · simp [hz]
+      simp [supportFunction, hCempty]
+
 namespace SupportFunction
 
 section Dual
@@ -123,11 +162,6 @@ section Primal
 open scoped InnerProductSpace Pointwise
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- The primal support function of a nonempty set is strictly above `-∞` in every direction. -/
-theorem bot_lt_support_function_primal (C : Set E) (hC : C.Nonempty) (u : E) :
-    (⊥ : EReal) < support_function_primal C u :=
-  bot_lt_support_function C hC ((innerₗ E).flip u)
 
 /-- The primal support function of a nonempty set is proper: it never takes the value `-∞`
 and its value in the zero direction is zero. -/
@@ -210,21 +244,6 @@ theorem support_function_isConvexFunction (C : Set E) :
     is_convex_function (support_function_primal C) :=
   (support_function_closed_and_convex C).2
 
-/-- Scaling the direction of a real inner-product image is equivalent to taking the image of
-the scaled set in the original direction. -/
-private lemma inner_image_right_smul_eq_image_smul_set (C : Set E) (ρ : ℝ) (u : E) :
-    ((fun x : E ↦ (⟪x, ρ • u⟫_ℝ : EReal)) '' C) =
-      ((fun x : E ↦ (⟪x, u⟫_ℝ : EReal)) '' (ρ • C)) := by
-  ext t
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    refine ⟨ρ • x, ⟨x, hx, rfl⟩, ?_⟩
-    simp only [real_inner_smul_left, real_inner_smul_right]
-  · rintro ⟨y, hy, rfl⟩
-    rcases hy with ⟨x, hx, rfl⟩
-    refine ⟨x, hx, ?_⟩
-    simp only [real_inner_smul_left, real_inner_smul_right]
-
 /-- Dilating a set by a real scalar multiplies each value in its extended-real inner-product
 image by that scalar. -/
 private lemma inner_image_smul_set_eq_ereal_mul_image (C : Set E) (γ : ℝ) (u : E) :
@@ -276,15 +295,6 @@ private lemma support_function_primal_Icc_neg_one_one_at_one :
     simpa only [Real.inner_apply, one_mul] using
       (show (x : EReal) ≤ (1 : EReal) by exact_mod_cast hx₁)
   · exact le_sSup ⟨1, by simp, by simp⟩
-
-/-- Precomposing the primal support function of `C` with multiplication by `ρ` gives the
-primal support function of the dilated set `ρ • C` for every real scalar `ρ`. -/
-theorem support_function_primal_comp_smul (C : Set E) (ρ : ℝ) :
-    support_function_primal C ∘ (fun u : E ↦ ρ • u) = support_function_primal (ρ • C) := by
-  funext u
-  simp only [Function.comp_apply, support_function_eq_sSup,
-    ← real_inner_comm (ρ • u), ← real_inner_comm u]
-  exact congrArg sSup (inner_image_right_smul_eq_image_smul_set C ρ u)
 
 /-- Precomposing the primal support function of any set `C` with multiplication by a strictly
 positive real scalar `γ` is the same as multiplying its extended-real values by `γ`. -/

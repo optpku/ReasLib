@@ -13,7 +13,7 @@ namespace MeasureTheory.Measure
 product of the coordinate densities with respect to product Lebesgue measure. -/
 private lemma piMarginalDensitiesFin_eq_withDensity_prodDensity {n : ℕ}
     (g : Fin n → ℝ → ENNReal) (hg : ∀ i, Measurable (g i))
-    [∀ i, IsFiniteMeasure (volume.withDensity (g i))] :
+    [∀ i, SigmaFinite (volume.withDensity (g i))] :
     Measure.pi (fun i ↦ volume.withDensity (g i)) =
       volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i, g i (x i)) := by
   induction n with
@@ -43,6 +43,10 @@ private lemma piMarginalDensitiesFin_eq_withDensity_prodDensity {n : ℕ}
           Measurable (fun x : Fin (n + 1) → ℝ ↦ ∏ i : Fin (n + 1), g i (x i)) := by
         exact Finset.measurable_prod Finset.univ fun i _ ↦
           (hg i).comp (continuous_apply i).measurable
+      have htail :
+          Measure.pi (fun i : Fin n ↦ volume.withDensity (g i.succ)) =
+            volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i, g i.succ (x i)) :=
+        ih (g := fun i : Fin n ↦ g i.succ) (hg := fun i ↦ hg i.succ)
       -- Split off the first coordinate and transport the product density.
       apply (MeasurableEmbedding.map_injective e.measurableEmbedding)
       calc
@@ -54,9 +58,14 @@ private lemma piMarginalDensitiesFin_eq_withDensity_prodDensity {n : ℕ}
                   (fun i : Fin (n + 1) => volume.withDensity (g i)) 0).map_eq
         _ = (volume.withDensity (g 0)).prod
               (volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i : Fin n, g i.succ (x i))) := by
-              rw [ih (g := fun i : Fin n => g i.succ) (hg := fun i ↦ hg i.succ)]
+              rw [htail]
         _ = ((volume : Measure ℝ).prod (volume : Measure (Fin n → ℝ))).withDensity
               (fun z : ℝ × (Fin n → ℝ) => g 0 z.1 * ∏ i : Fin n, g i.succ (z.2 i)) := by
+              -- Local instance justification (proof-local temporary data): the binary density formula needs SFinite for the weighted tail, inherited from its product measure.
+              haveI : SFinite
+                  (volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i, g i.succ (x i))) := by
+                rw [← htail]
+                infer_instance
               rw [prod_withDensity (hg 0) htail_meas]
         _ = Measure.map e
               (volume.withDensity (fun x : Fin (n + 1) → ℝ ↦ ∏ i : Fin (n + 1), g i (x i))) := by
@@ -80,10 +89,10 @@ private lemma piMarginalDensitiesFin_eq_withDensity_prodDensity {n : ℕ}
 
 /-- The finite product of measures with measurable coordinate densities relative to Lebesgue
 measure has density given by the product of those densities relative to product Lebesgue measure,
-provided each coordinate measure is finite. -/
+provided each coordinate measure is sigma-finite. -/
 theorem pi_withDensity_volume {α : Type*} [Fintype α]
     (g : α → ℝ → ENNReal) (hg : ∀ i, Measurable (g i))
-    [∀ i, IsFiniteMeasure (volume.withDensity (g i))] :
+    [∀ i, SigmaFinite (volume.withDensity (g i))] :
     Measure.pi (fun i ↦ volume.withDensity (g i)) =
       volume.withDensity (fun x : α → ℝ ↦ ∏ i, g i (x i)) := by
   let e : Fin (Fintype.card α) ≃ α := (Fintype.equivFin α).symm

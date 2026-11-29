@@ -1,9 +1,12 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import ReasLib.Analysis.Convex.PositiveCone.Convexity
 public import ReasLib.Analysis.Convex.RelativeInterior
 import Mathlib.Analysis.Convex.Basic
+import ReasLib.Analysis.Convex.Cone.Local
 
 @[expose] public section
 
@@ -34,6 +37,15 @@ theorem tangentCone_of_mem {C : Set E} {x : E} (hx : x ∈ C) :
   -- At a point of `C`, the defining conjunction reduces to the closure membership condition.
   simp [tangentCone, hx]
 
+/-- Two convex sets in a real normed space have the same tangent cone at a common point
+`x` if they agree on an open ball of positive radius centered at `x`. -/
+theorem tangentCone_eq_of_convex_inter_ball_eq {C D : Set E} {x : E}
+    (hC : Convex ℝ C) (hD : Convex ℝ D) (hx : x ∈ C ∩ D)
+    (hlocal : ∃ ε : ℝ, 0 < ε ∧ C ∩ Metric.ball x ε = D ∩ Metric.ball x ε) :
+    tangentCone C x = tangentCone D x := by
+  rw [tangentCone_of_mem hx.1, tangentCone_of_mem hx.2,
+    hC.cone_sub_singleton_eq_of_inter_ball_eq hD hx hlocal]
+
 /-- The tangent cone is empty away from the set. -/
 theorem tangentCone_of_not_mem {C : Set E} {x : E} (hx : x ∉ C) :
     tangentCone C x = ∅ := by
@@ -55,3 +67,32 @@ theorem tangentCone_eq_closure_add_line {K : Set E} (hK_cone : IsPositiveCone K)
   rw [tangentCone_of_mem hx, hcone]
 
 end Set
+
+namespace AffineSubspace
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- At a point of an affine subspace, its tangent cone is the closure of its direction, the
+parallel linear subspace given by differences of points of the affine subspace. -/
+theorem tangentCone_eq_closure_direction
+    (C : AffineSubspace ℝ H) {x : H} (hx : x ∈ (C : Set H)) :
+    Set.tangentCone (C : Set H) x = closure (C.direction : Set H) := by
+  have htranslate : (C : Set H) - ({x} : Set H) = (C.direction : Set H) := by
+    rw [coe_direction_eq_vsub_set_right hx]
+    ext v
+    constructor
+    · intro hv
+      obtain ⟨y, hy, z, hz, rfl⟩ := Set.mem_sub.mp hv
+      have hzx : z = x := Set.mem_singleton_iff.mp hz
+      exact ⟨y, hy, by simp [vsub_eq_sub, hzx]⟩
+    · rintro ⟨y, hy, rfl⟩
+      change y -ᵥ x ∈ (C : Set H) - ({x} : Set H)
+      rw [vsub_eq_sub]
+      exact Set.sub_mem_sub hy (Set.mem_singleton x)
+  have hcone : Set.cone (C.direction : Set H) = (C.direction : Set H) := by
+    simpa only [Set.cone_def, Submodule.coe_toConvexCone] using
+      congrArg (fun K : ConvexCone ℝ H ↦ (K : Set H))
+        ((ConvexCone.gi (R := ℝ) (M := H)).l_u_eq C.direction.toConvexCone)
+  rw [Set.tangentCone_of_mem hx, htranslate, hcone]
+
+end AffineSubspace

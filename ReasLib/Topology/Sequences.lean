@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Data.Fintype.Pigeonhole
 
 public section
 
@@ -43,6 +44,25 @@ theorem HasSubsequenceTendstoTo.exists_subseq_tendsto {X : Type u} [TopologicalS
     {u : ℕ → X} {x : X} (hx : HasSubsequenceTendstoTo u x) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (nhds x) :=
   (hasSubsequenceTendstoTo_iff u x).mp hx
+
+/-- A cluster point of a sequence in a first-countable space is the limit of a strictly
+increasing subsequence on which the finite-valued labels `i` are constant. -/
+theorem MapClusterPt.exists_const_subseq {X ι : Type*} [TopologicalSpace X]
+    [FirstCountableTopology X] [Finite ι] {u : ℕ → X} {p : X}
+    (hp : MapClusterPt p atTop u) (i : ℕ → ι) :
+    ∃ ψ : ℕ → ℕ, ∃ j : ι,
+      StrictMono ψ ∧ Tendsto (u ∘ ψ) atTop (nhds p) ∧ ∀ m, i (ψ m) = j := by
+  obtain ⟨ψ₀, hψ₀mono, hψ₀tendsto⟩ := hp.tendsto_subseq
+  obtain ⟨j, hjInf⟩ := Finite.exists_infinite_fiber (fun m : ℕ ↦ i (ψ₀ m))
+  have hjOften : ∀ N, ∃ m > N, i (ψ₀ m) = j := by
+    intro N
+    have hjSetInf : (((fun m : ℕ ↦ i (ψ₀ m)) ⁻¹' {j}) : Set ℕ).Infinite :=
+      Set.infinite_coe_iff.mp hjInf
+    rcases hjSetInf.exists_gt N with ⟨m, hm_mem, hm_gt⟩
+    exact ⟨m, hm_gt, hm_mem⟩
+  obtain ⟨φ, hφmono, hφconst⟩ := Nat.exists_strictMono_subsequence hjOften
+  -- Refining through the infinite fiber preserves convergence and fixes the label.
+  exact ⟨ψ₀ ∘ φ, j, hψ₀mono.comp hφmono, hψ₀tendsto.comp hφmono.tendsto_atTop, hφconst⟩
 
 /-- A point lies in the closure of a sequence's range exactly when it is attained or is an
 `atTop` cluster point of the sequence. -/

@@ -107,6 +107,49 @@ public theorem fenchelDual_lower_bound_of_mem_dom {s y : E} (hy : y ∈ dom f) :
   rw [fenchelDual_apply_eq_sSup_image_dom]
   exact le_sSup ⟨y, hy, rfl⟩
 
+/-- A maximizer of the real support functional on the primal effective domain
+realizes the Fenchel dual value as that support value embedded in `EReal`. -/
+lemma fenchelDual_eq_support_value_of_isMaxOn
+    {s x : E}
+    (hx : x ∈ dom f)
+    (hmax : IsMaxOn (fun y : E ↦ inner ℝ s y - withTopRealPart f y) (dom f) x) :
+    (f⋆) s = ((inner ℝ s x - withTopRealPart f x : ℝ) : EReal) := by
+  -- Rewrite the dual value as the supremum over `dom f` and compare every support term with the
+  -- maximizing value at `x`.
+  rw [fenchelDual_apply_eq_sSup_image_dom]
+  apply le_antisymm
+  · refine sSup_le ?_
+    intro z hz
+    rcases hz with ⟨y, hy, rfl⟩
+    have hsupport : inner ℝ s y - withTopRealPart f y ≤ inner ℝ s x - withTopRealPart f x :=
+      hmax hy
+    change (inner ℝ s y : EReal) - withTopToEReal (f y) ≤ _
+    rw [withTopToEReal_eq_coe_withTopRealPart_of_mem_dom hy, ← EReal.coe_sub]
+    exact EReal.coe_le_coe_iff.mpr hsupport
+  · rw [← fenchelDual_apply_eq_sSup_image_dom]
+    simpa only [withTopToEReal_eq_coe_withTopRealPart_of_mem_dom hx, ← EReal.coe_sub] using
+      (fenchelDual_lower_bound_of_mem_dom (s := s) hx)
+
+/-- Attainment of the Fenchel support value at a point in the primal effective
+domain makes the dual value finite. -/
+lemma mem_finite_domain_fenchelDual_of_isMaxOn
+    {s x : E}
+    (hx : x ∈ dom f)
+    (hmax : IsMaxOn (fun y : E ↦ inner ℝ s y - withTopRealPart f y) (dom f) x) :
+    s ∈ finite_domain (f⋆) := by
+  rw [mem_finite_domain_iff, fenchelDual_eq_support_value_of_isMaxOn hx hmax]
+  exact ⟨EReal.coe_ne_top _, EReal.coe_ne_bot _⟩
+
+/-- At a primal effective-domain maximizer, the real part of the Fenchel dual
+is the corresponding real support value. -/
+lemma extendedRealRealPart_fenchelDual_eq_support_value_of_isMaxOn
+    {s x : E}
+    (hx : x ∈ dom f)
+    (hmax : IsMaxOn (fun y : E ↦ inner ℝ s y - withTopRealPart f y) (dom f) x) :
+    extendedRealRealPart (f⋆) s = inner ℝ s x - withTopRealPart f x := by
+  rw [extendedRealRealPart_eq_toReal, fenchelDual_eq_support_value_of_isMaxOn hx hmax,
+    EReal.toReal_coe]
+
 /-- A finite primal point prevents the Fenchel dual from taking the
 value `⊥`. -/
 public theorem fenchelDual_ne_bot_of_mem_dom {s y : E} (hy : y ∈ dom f) :

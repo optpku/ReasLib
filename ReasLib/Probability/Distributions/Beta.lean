@@ -16,6 +16,37 @@ open scoped BigOperators ProbabilityTheory
 
 namespace ProbabilityTheory
 
+/-- For any real shapes `a` and `b`, the measure `betaMeasure a b` is concentrated on `[0, 1]`. -/
+theorem ae_mem_Icc_betaMeasure (a b : ℝ) :
+    ∀ᵐ x ∂betaMeasure a b, x ∈ Set.Icc (0 : ℝ) 1 := by
+  have hDensity : Measurable (betaPDF a b) :=
+    ENNReal.measurable_ofReal.comp (measurable_betaPDFReal a b)
+  rw [betaMeasure, ae_withDensity_iff hDensity]
+  filter_upwards with x hx
+  -- The Beta density vanishes outside the unit interval.
+  constructor
+  · by_contra hx_neg
+    exact hx (betaPDF_eq_zero_of_nonpos (le_of_not_ge hx_neg))
+  · by_contra hx_gt
+    exact hx (betaPDF_eq_zero_of_one_le (le_of_lt (not_le.mp hx_gt)))
+
+/-- For positive Beta shapes `a` and `b`, every absolute natural power is integrable
+under `betaMeasure a b`. -/
+theorem integrable_abs_pow_betaMeasure {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n : ℕ) :
+    Integrable (fun x : ℝ ↦ |x| ^ n) (betaMeasure a b) := by
+  have hMass : betaMeasure a b Set.univ < ⊤ := by
+    rw [(isProbabilityMeasureBeta ha hb).measure_univ]
+    exact ENNReal.one_lt_top
+  apply integrableOn_univ.mp
+  refine IntegrableOn.of_bound hMass ((continuous_id.abs.pow n).aestronglyMeasurable) 1 ?_
+  rw [Measure.restrict_univ]
+  filter_upwards [ae_mem_Icc_betaMeasure a b] with x hx
+  have hAbs : |x| ≤ 1 := by
+    simpa [abs_of_nonneg hx.1] using hx.2
+  have hPow : |x| ^ n ≤ 1 := by
+    simpa using pow_le_pow_left₀ (abs_nonneg x) hAbs n
+  simpa [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (abs_nonneg x) n)] using hPow
+
 /-- For positive shape parameters, the real-valued Beta density integrates to `1`. -/
 lemma integral_betaPDF_toReal_eq_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     ∫ x, (betaPDF a b x).toReal = 1 := by

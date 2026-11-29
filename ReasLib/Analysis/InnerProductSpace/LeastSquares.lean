@@ -1,10 +1,13 @@
 module
 
 public import ReasLib.Analysis.Normed.LeastSquares
+public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import Mathlib.Data.List.TFAE
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
 public section
@@ -114,6 +117,56 @@ end
 
 section
 
+variable [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [complete₁ : CompleteSpace H₁]
+variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [complete₂ : CompleteSpace H₂]
+
+include complete₁ complete₂
+
+-- The completeness assumptions are part of the statement and are unnecessary in the proof.
+set_option linter.unusedSectionVars false in
+/-- For a chosen least-squares solution `f_ls`, a vector `f` is a
+least-squares minimum-norm solution of `K f = g` exactly when it is a least-squares solution and
+its norm is minimal on `AffineSubspace.mk' f_ls K.ker`, expressed by `IsMinOn`. -/
+theorem isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace
+    (K : H₁ →L[𝕜] H₂) (g : H₂) {f_ls f : H₁}
+    (hls : K.IsLeastSquaresSolution g f_ls) :
+    K.IsLeastSquaresMinimumNormSolution g f ↔
+      K.IsLeastSquaresSolution g f ∧
+        IsMinOn (fun h : H₁ ↦ ‖h‖) (AffineSubspace.mk' f_ls K.ker) f := by
+  -- Rewrite the bundled minimum-norm predicate into its least-squares and pointwise norm parts.
+  rw [K.isLeastSquaresMinimumNormSolution_iff]
+  have hmemiff (h : H₁) :
+      K.IsLeastSquaresSolution g h ↔ h ∈ AffineSubspace.mk' f_ls K.ker :=
+    K.isLeastSquaresSolution_iff_mem_affineSubspace (g := g) (f_ls := f_ls) (f := h) hls
+  constructor
+  · rintro ⟨hf, hnorm⟩
+    refine ⟨hf, ?_⟩
+    -- Restrict the global norm comparison to the affine subspace of least-squares solutions.
+    rw [isMinOn_iff]
+    intro h hh
+    exact hnorm h ((hmemiff h).mpr hh)
+  · rintro ⟨hf, hmin⟩
+    refine ⟨hf, ?_⟩
+    -- Move each least-squares competitor into the affine subspace and apply minimality there.
+    rw [isMinOn_iff] at hmin
+    intro h hh
+    exact hmin h ((hmemiff h).mp hh)
+
+/-- Given a least-squares solution `f_ls`, a least-squares solution has minimum norm exactly
+when its norm is at most the norm of every point of `AffineSubspace.mk' f_ls K.ker`. -/
+theorem isLeastSquaresMinimumNormSolution_iff_norm_le_on_affineSubspace
+    (K : H₁ →L[𝕜] H₂) (g : H₂) {f_ls f : H₁}
+    (hls : K.IsLeastSquaresSolution g f_ls) :
+    K.IsLeastSquaresMinimumNormSolution g f ↔
+      K.IsLeastSquaresSolution g f ∧
+        ∀ h ∈ AffineSubspace.mk' f_ls K.ker, ‖f‖ ≤ ‖h‖ := by
+  simpa [isMinOn_iff] using
+    K.isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace g hls
+
+end
+
+section
+
 variable [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
 variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂]
 
@@ -208,6 +261,126 @@ theorem isMinOn_residualNormSq_iff_normalEquation
       ((T†) (T f) = (T†) d) := by
   exact (T.isMinOn_residualNormSq_iff_isLeastSquaresSolution d f).trans
     (T.isLeastSquaresSolution_iff_normalEquation d f)
+
+end
+
+section
+
+variable [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁]
+variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
+
+/-- The orthogonal projection of the complete codomain onto the closed range of `T`,
+as a continuous linear endomorphism. -/
+noncomputable abbrev closedRangeProjection (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) : H₂ →L[𝕜] H₂ :=
+  @Submodule.starProjection 𝕜 H₂ _ _ _ T.range
+    (@Submodule.HasOrthogonalProjection.ofCompleteSpace 𝕜 H₂ _ _ _ T.range
+      hclosed.completeSpace_coe)
+
+/-- The orthogonal projection onto the closed range of `T` takes values in `T.range`. -/
+theorem closedRangeProjection_mem_range (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) (y : H₂) :
+    T.closedRangeProjection hclosed y ∈ T.range :=
+  @Submodule.starProjection_apply_mem 𝕜 H₂ _ _ _ T.range
+    (@Submodule.HasOrthogonalProjection.ofCompleteSpace 𝕜 H₂ _ _ _ T.range
+      hclosed.completeSpace_coe) y
+
+/-- The orthogonal projection onto the closed range fixes every point in the range. -/
+theorem closedRangeProjection_eq_self_of_mem_range (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) {y : H₂} (hy : y ∈ T.range) :
+    T.closedRangeProjection hclosed y = y :=
+  (@Submodule.starProjection_eq_self_iff 𝕜 H₂ _ _ _ T.range
+    (@Submodule.HasOrthogonalProjection.ofCompleteSpace 𝕜 H₂ _ _ _ T.range
+      hclosed.completeSpace_coe) y).2 hy
+
+/-- The orthogonal projection onto the closed range vanishes on its orthogonal complement. -/
+theorem closedRangeProjection_eq_zero_of_mem_orthogonalRange (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) {y : H₂} (hy : y ∈ T.rangeᗮ) :
+    T.closedRangeProjection hclosed y = 0 :=
+  (@Submodule.starProjection_apply_eq_zero_iff 𝕜 H₂ _ _ _ T.range
+    (@Submodule.HasOrthogonalProjection.ofCompleteSpace 𝕜 H₂ _ _ _ T.range
+      hclosed.completeSpace_coe) y).2 hy
+
+/-- For a continuous linear map with closed range in a complete inner product space, a candidate
+minimizes the residual norm exactly when its image is the orthogonal projection of the datum
+onto the range. -/
+theorem isLeastSquaresSolution_iff_eq_closedRangeProjection (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) (y : H₂) (x : H₁) :
+    T.IsLeastSquaresSolution y x ↔ T x = T.closedRangeProjection hclosed y := by
+  have hproj := @Submodule.HasOrthogonalProjection.ofCompleteSpace 𝕜 H₂ _ _ _ T.range
+    hclosed.completeSpace_coe
+  rw [T.isLeastSquaresSolution_iff_residual_mem_rangeOrthogonal]
+  constructor
+  · intro horth
+    exact (@Submodule.eq_starProjection_of_mem_orthogonal 𝕜 H₂ _ _ _ T.range hproj
+      y (T x) ⟨x, rfl⟩ horth).symm
+  · intro hx
+    rw [hx]
+    exact @Submodule.sub_starProjection_mem_orthogonal 𝕜 H₂ _ _ _ T.range hproj y
+
+variable [CompleteSpace H₁]
+
+/-- For a continuous linear map with closed range between complete inner product spaces, the
+image of a candidate equals the orthogonal projection of the datum onto the range exactly when
+the candidate satisfies the normal equation. -/
+theorem eq_closedRangeProjection_iff_normal_equation (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) (y : H₂) (x : H₁) :
+    T x = T.closedRangeProjection hclosed y ↔ adjoint T (T x) = adjoint T y :=
+  (T.isLeastSquaresSolution_iff_eq_closedRangeProjection hclosed y x).symm.trans
+    (T.isLeastSquaresSolution_iff_normalEquation y x)
+
+/-- For a continuous linear map with closed range between complete inner product spaces, every
+datum admits a least-squares solution. For each candidate, minimizing the residual norm,
+mapping to the orthogonal projection of the datum onto the range, and satisfying the normal
+equation are equivalent. -/
+theorem leastSquares_tfae_and_exists_of_closed_range (T : H₁ →L[𝕜] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) (y : H₂) :
+    (∃ x : H₁, T.IsLeastSquaresSolution y x) ∧
+      ∀ x : H₁, List.TFAE
+        [T.IsLeastSquaresSolution y x,
+          T x = T.closedRangeProjection hclosed y,
+          adjoint T (T x) = adjoint T y] := by
+  refine ⟨?_, ?_⟩
+  · obtain ⟨x, hx⟩ := T.closedRangeProjection_mem_range hclosed y
+    exact ⟨x, (T.isLeastSquaresSolution_iff_eq_closedRangeProjection hclosed y x).2 hx⟩
+  · intro x
+    apply List.tfae_of_forall (T.IsLeastSquaresSolution y x)
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl | rfl | rfl
+    · exact Iff.rfl
+    · exact (T.isLeastSquaresSolution_iff_eq_closedRangeProjection hclosed y x).symm
+    · exact (T.eq_closedRangeProjection_iff_normal_equation hclosed y x).symm.trans
+        (T.isLeastSquaresSolution_iff_eq_closedRangeProjection hclosed y x).symm
+
+end
+
+section
+
+variable [NormedAddCommGroup H₁] [InnerProductSpace ℝ H₁]
+variable [NormedAddCommGroup H₂] [InnerProductSpace ℝ H₂] [CompleteSpace H₂]
+
+/-- In a complete real inner product space, the orthogonal projection onto the closed range
+of a continuous linear map agrees with the metric projection onto that range. -/
+theorem closedRangeProjection_eq_projectionPoint (T : H₁ →L[ℝ] H₂)
+    (hclosed : IsClosed (T.range : Set H₂)) (y : H₂) :
+    T.closedRangeProjection hclosed y =
+      projectionPoint (T.range : Set H₂)
+        (isChebyshev_of_nonempty_isClosed_convex ⟨0, T.range.zero_mem⟩
+          hclosed T.range.convex) y := by
+  have hp_mem := T.closedRangeProjection_mem_range hclosed y
+  have horth : y - T.closedRangeProjection hclosed y ∈ T.rangeᗮ :=
+    @Submodule.sub_starProjection_mem_orthogonal ℝ H₂ _ _ _ T.range
+      (@Submodule.HasOrthogonalProjection.ofCompleteSpace ℝ H₂ _ _ _ T.range
+        hclosed.completeSpace_coe) y
+  refine (eq_projectionPoint_iff_mem_and_inner_sub_right_nonpos
+    (isChebyshev_of_nonempty_isClosed_convex ⟨0, T.range.zero_mem⟩
+      hclosed T.range.convex) T.range.convex).2 ⟨hp_mem, ?_⟩
+  intro r hr
+  have hr_sub : r - T.closedRangeProjection hclosed y ∈ T.range :=
+    T.range.sub_mem hr hp_mem
+  have hzero := (Submodule.mem_orthogonal' T.range _).1 horth _ hr_sub
+  simpa only [real_inner_comm] using le_of_eq hzero
 
 end
 

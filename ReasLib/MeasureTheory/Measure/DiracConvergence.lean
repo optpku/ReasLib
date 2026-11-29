@@ -4,6 +4,8 @@ public import ReasLib.MeasureTheory.Measure.VagueConvergence
 public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import ReasLib.Analysis.Real.Sequence
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Order.Compact
@@ -109,5 +111,149 @@ theorem dirac_natCast_vague_zero_and_dirac_real_no_weakLimit :
         Tendsto (fun x : ℝ ↦ (diracProba x).toFiniteMeasure) atTop (𝓝 μ) :=
   ⟨radonMeasureVaguelyConvergesTo_dirac_natCast_zero,
     not_exists_tendsto_diracProba_toFiniteMeasure_real⟩
+
+namespace ProbabilityMeasure
+
+/-- If the masses of all strict tails `{x | ε < |x|}` with `ε > 0` tend to zero,
+the integrals of a bounded continuous complex-valued function tend to its value at zero. -/
+private lemma tendsto_integral_of_abs_tail
+    {ν : ℕ → ProbabilityMeasure ℝ}
+    (hTail : ∀ ⦃ε : ℝ⦄, 0 < ε →
+      Tendsto (fun n ↦ (ν n : Measure ℝ).real {x | ε < |x|}) atTop (𝓝 0))
+    (f : BoundedContinuousFunction ℝ ℂ) :
+    Tendsto (fun n ↦ ∫ x, f x ∂(ν n : Measure ℝ)) atTop (𝓝 (f 0)) := by
+  let g : BoundedContinuousFunction ℝ ℂ := f - BoundedContinuousFunction.const ℝ (f 0)
+  have hg0 : g 0 = 0 := by
+    -- Proof comment: subtracting the constant `f 0` centers the test function at the limiting
+    -- point `0`.
+    simp [g]
+  have hIntegralEq :
+      (fun n ↦ ∫ x, f x ∂(ν n : Measure ℝ)) =
+        fun n ↦ ∫ x, g x ∂(ν n : Measure ℝ) + f 0 := by
+    funext n
+    have hgInt : Integrable g (ν n : Measure ℝ) :=
+      BoundedContinuousFunction.integrable (μ := (ν n : Measure ℝ)) g
+    have hConstInt : Integrable (fun _ : ℝ ↦ (f 0 : ℂ)) (ν n : Measure ℝ) :=
+      integrable_const _
+    -- Proof comment: decompose `f` into its centered part plus the constant value at `0`.
+    calc
+      ∫ x, f x ∂(ν n : Measure ℝ) = ∫ x, (g x + f 0) ∂(ν n : Measure ℝ) := by
+        congr 1 with x
+        simp [g]
+      _ = ∫ x, g x ∂(ν n : Measure ℝ) + ∫ x, (f 0 : ℂ) ∂(ν n : Measure ℝ) := by
+        rw [integral_add hgInt hConstInt]
+      _ = ∫ x, g x ∂(ν n : Measure ℝ) + f 0 := by
+        simp
+  rw [hIntegralEq]
+  have hCentered :
+      Tendsto (fun n ↦ ∫ x, g x ∂(ν n : Measure ℝ)) atTop (𝓝 0) := by
+    refine Metric.tendsto_nhds.2 ?_
+    intro ε hε
+    obtain ⟨δ, hδpos, hδ⟩ :=
+      Metric.continuousAt_iff.1 g.continuous.continuousAt (ε / 4) (by positivity)
+    let r : ℝ := δ / 2
+    let s : Set ℝ := {x | r < |x|}
+    have hrpos : 0 < r := by
+      -- Proof comment: choose a smaller radius so points outside the tail set stay in the
+      -- continuity-control ball around `0`.
+      dsimp [r]
+      exact half_pos hδpos
+    have hs : MeasurableSet s := by
+      exact measurableSet_lt measurable_const (continuous_id.abs.measurable)
+    let C : ℝ := ‖g‖ + 1
+    have hCpos : 0 < C := by
+      dsimp [C]
+      positivity
+    have hTailSmall : ∀ᶠ n in atTop, (ν n : Measure ℝ).real s < ε / (4 * C) := by
+      have hTail' : Tendsto (fun n ↦ (ν n : Measure ℝ).real s) atTop (𝓝 0) := by
+        simpa [s, r] using hTail hrpos
+      exact hTail' (Iio_mem_nhds (by positivity : 0 < ε / (4 * C)))
+    filter_upwards [hTailSmall] with n hn
+    have hgInt : Integrable g (ν n : Measure ℝ) :=
+      BoundedContinuousFunction.integrable (μ := (ν n : Measure ℝ)) g
+    have hs_lt_top : (ν n : Measure ℝ) s < ⊤ := by
+      simp [s]
+    have hscompl_lt_top : (ν n : Measure ℝ) sᶜ < ⊤ := by
+      simp [s]
+    have hSmallOnCompl : ∀ x ∈ sᶜ, ‖g x‖ ≤ ε / 4 := by
+      intro x hx
+      have hxle : |x| ≤ r := by
+        dsimp [s] at hx
+        exact le_of_not_gt hx
+      have hrlt : r < δ := by
+        dsimp [r]
+        linarith
+      have hxdist : dist x 0 < δ := by
+        simpa [Real.dist_eq, abs_sub_comm] using lt_of_le_of_lt hxle hrlt
+      have hxcont : dist (g x) (g 0) < ε / 4 := hδ hxdist
+      -- Proof comment: outside the tail set, the centered test function is uniformly small.
+      simpa [hg0, dist_eq_norm] using le_of_lt hxcont
+    have hTailIntegral :
+        ‖∫ x in s, g x ∂(ν n : Measure ℝ)‖ < ε / 4 := by
+      have hBase :
+          ‖∫ x in s, g x ∂(ν n : Measure ℝ)‖ ≤ ‖g‖ * (ν n : Measure ℝ).real s :=
+        MeasureTheory.norm_setIntegral_le_of_norm_le_const hs_lt_top
+          (fun x _ ↦ BoundedContinuousFunction.norm_coe_le_norm g x)
+      have hCmul :
+          ‖g‖ * (ν n : Measure ℝ).real s ≤ C * (ν n : Measure ℝ).real s := by
+        dsimp [C]
+        gcongr
+        linarith
+      have hScaled :
+          C * (ν n : Measure ℝ).real s < C * (ε / (4 * C)) := by
+        gcongr
+      have hRewrite : C * (ε / (4 * C)) = ε / 4 := by
+        field_simp [hCpos.ne']
+      exact lt_of_le_of_lt (hBase.trans hCmul) (hScaled.trans_eq hRewrite)
+    have hComplIntegral :
+        ‖∫ x in sᶜ, g x ∂(ν n : Measure ℝ)‖ ≤ ε / 4 := by
+      have hBase :
+          ‖∫ x in sᶜ, g x ∂(ν n : Measure ℝ)‖ ≤
+            (ε / 4) * (ν n : Measure ℝ).real sᶜ :=
+        MeasureTheory.norm_setIntegral_le_of_norm_le_const hscompl_lt_top hSmallOnCompl
+      have hMassLeOne : (ν n : Measure ℝ).real sᶜ ≤ 1 := by
+        calc
+          (ν n : Measure ℝ).real sᶜ ≤ (ν n : Measure ℝ).real Set.univ := by
+            exact MeasureTheory.measureReal_mono (by intro x _; simp)
+          _ = 1 := by
+            simp
+      calc
+        ‖∫ x in sᶜ, g x ∂(ν n : Measure ℝ)‖ ≤ (ε / 4) * (ν n : Measure ℝ).real sᶜ := hBase
+        _ ≤ (ε / 4) * 1 := by
+          gcongr
+        _ = ε / 4 := by ring
+    have hSplit := (integral_add_compl hs hgInt).symm
+    -- Proof comment: split the centered integral into its tail part and near-zero part, each of
+    -- which is small for large `n`.
+    calc
+      dist (∫ x, g x ∂(ν n : Measure ℝ)) 0 = ‖∫ x, g x ∂(ν n : Measure ℝ)‖ := by
+        simp [dist_eq_norm]
+      _ = ‖∫ x in s, g x ∂(ν n : Measure ℝ) + ∫ x in sᶜ, g x ∂(ν n : Measure ℝ)‖ := by
+        rw [← hSplit]
+      _ ≤ ‖∫ x in s, g x ∂(ν n : Measure ℝ)‖ + ‖∫ x in sᶜ, g x ∂(ν n : Measure ℝ)‖ := by
+        exact norm_add_le _ _
+      _ ≤ ε / 4 + ε / 4 := by
+        linarith [le_of_lt hTailIntegral, hComplIntegral]
+      _ = ε / 2 := by ring
+      _ < ε := by linarith
+  simpa [zero_add] using hCentered.add tendsto_const_nhds
+
+/-- A sequence of real probability measures converges weakly to the Dirac probability
+at zero if the masses of all strict tails `{x | ε < |x|}` with `ε > 0` tend to zero. -/
+theorem tendsto_diracProba_zero_of_tail
+    {ν : ℕ → ProbabilityMeasure ℝ}
+    (hTail : ∀ ⦃ε : ℝ⦄, 0 < ε →
+      Tendsto (fun n ↦ (ν n : Measure ℝ).real {x | ε < |x|}) atTop (𝓝 0)) :
+    Tendsto ν atTop (𝓝 (diracProba (0 : ℝ))) := by
+  rw [ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ]
+  intro f
+  have hDirac :
+      (∫ x, f x ∂((diracProba (0 : ℝ) : ProbabilityMeasure ℝ) : Measure ℝ)) = f 0 := by
+    change (∫ x, f x ∂Measure.dirac (0 : ℝ)) = f 0
+    rw [integral_dirac]
+  rw [hDirac]
+  exact tendsto_integral_of_abs_tail hTail f
+
+end ProbabilityMeasure
 
 end MeasureTheory

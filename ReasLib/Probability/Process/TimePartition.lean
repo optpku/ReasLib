@@ -5,6 +5,10 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Filter.AtTopBot.Field
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -91,6 +95,227 @@ theorem lt_partitionBoundIndex_iff (n k : ℕ) (T : NNReal) :
     exact (not_le_of_gt hk) ((le_partitionBoundIndex_time P n T).trans
       ((hP.strictMono n).monotone hindex))
 
+/-- The truncation index at the horizon `0` is the initial index
+`0`. -/
+lemma TimePartition.boundIndex_zero
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P] (n : ℕ) :
+    partitionBoundIndex P n 0 = 0 := by
+  -- Proof comment: admissibility gives `P n 0 = 0`, so the least row index reaching `0` is
+  -- already the initial one.
+  apply Nat.le_antisymm
+  · change Nat.find (exists_partition_index_le_time P n 0) ≤ 0
+    refine Nat.find_min' (exists_partition_index_le_time P n 0) ?_
+    rw [IsAdmissiblePartitionSequence.zero_eq (P := P) n]
+  · exact Nat.zero_le _
+
+/-- Every left endpoint that appears before
+`partitionBoundIndex P n T` lies strictly below `T`. -/
+lemma TimePartition.point_lt_time_of_lt_boundIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    P n k < T := by
+  exact (lt_partitionBoundIndex_iff P n k T).1 hk
+
+/-- Every left endpoint that contributes to the truncated weighted
+quadratic sum up to `T` belongs to `Set.Icc 0 T`. -/
+lemma TimePartition.point_mem_Icc_of_lt_boundIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    P n k ∈ Set.Icc 0 T := by
+  -- Combine nonnegativity in `NNReal` with the strict upper bound from the previous lemma.
+  constructor
+  · exact bot_le
+  · exact le_of_lt (TimePartition.point_lt_time_of_lt_boundIndex P n k T hk)
+
+/-- Every coarse endpoint from the `m`-th partition row reappears in
+every finer row. -/
+lemma TimePartition.exists_refinementIndex
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (m i n : ℕ) (hmn : m ≤ n) :
+    ∃ j : ℕ, P n j = P m i := by
+  -- Move the coarse endpoint through the nested partition-point sets until row `n`.
+  induction hmn with
+  | refl =>
+      exact ⟨i, rfl⟩
+  | @step n hmn ih =>
+      rcases ih with ⟨j, hj⟩
+      have hmem : P m i ∈ partitionPointSet P (n + 1) := by
+        exact hP.nested n ⟨j, hj⟩
+      rcases hmem with ⟨j', hj'⟩
+      exact ⟨j', hj'⟩
+
+/-- The index of the coarse endpoint `P m i` in row `n` when `m ≤ n`, and `0` otherwise. -/
+def TimePartition.refinementIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (m i n : ℕ) : ℕ :=
+  if hmn : m ≤ n then Classical.choose (TimePartition.exists_refinementIndex P m i n hmn) else 0
+
+/-- The chosen refinement index really evaluates to the original
+coarse endpoint. -/
+lemma TimePartition.refinementIndex_spec
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (m i n : ℕ) (hmn : m ≤ n) :
+    P n (TimePartition.refinementIndex P m i n) = P m i := by
+  -- Unfold the choice and read off the witness equation.
+  rw [TimePartition.refinementIndex, dif_pos hmn]
+  exact Classical.choose_spec (TimePartition.exists_refinementIndex P m i n hmn)
+
+/-- Any partition point strictly before `T` occurs strictly before
+the truncation index `partitionBoundIndex P n T`. -/
+lemma lt_partitionBoundIndex_of_partitionPoint_lt_time
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (n j : ℕ) (T : NNReal) (hjT : P n j < T) :
+    j < partitionBoundIndex P n T := by
+  exact (lt_partitionBoundIndex_iff P n j T).2 hjT
+
+/-- If the horizon is itself the partition point `P n k`, then the
+truncation index is exactly `k`. -/
+lemma partitionBoundIndex_eq_of_partitionPoint
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (n k : ℕ) :
+    partitionBoundIndex P n (P n k) = k := by
+  apply Nat.le_antisymm
+  · -- Proof comment: `k` itself reaches the horizon `P n k`.
+    simpa [partitionBoundIndex] using
+      (Nat.find_min' (exists_partition_index_le_time P n (P n k))
+        (show P n k ≤ P n k from le_rfl))
+  · -- Proof comment: any smaller index still lies strictly before `P n k`.
+    exact Nat.le_of_not_gt fun hklt ↦
+      (not_lt_of_ge (le_partitionBoundIndex_time P n (P n k)))
+        ((hP.strictMono n) hklt)
+
+/-- The truncation index is monotone in the time horizon. -/
+lemma TimePartition.boundIndex_monotone
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n : ℕ) {S T : NNReal} (hST : S ≤ T) :
+    partitionBoundIndex P n S ≤ partitionBoundIndex P n T := by
+  -- Proof comment: the index that already reaches `T` also reaches every smaller horizon `S`.
+  refine Nat.find_min' (exists_partition_index_le_time P n S) ?_
+  exact le_trans hST (le_partitionBoundIndex_time P n T)
+
+/-- The predecessor partition point immediately before the truncation
+time `T` in the `n`-th row. When `partitionBoundIndex P n T = 0`, this defaults to the initial
+point `P n 0 = 0`. -/
+def partitionPredecessorPoint
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n : ℕ) (T : NNReal) : NNReal :=
+  P n (partitionBoundIndex P n T - 1)
+
+/-- The predecessor partition point lies in `[0,T]`. -/
+lemma partitionPredecessorPoint_le_time
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (n : ℕ) (T : NNReal) :
+    partitionPredecessorPoint P n T ≤ T := by
+  rcases Nat.eq_zero_or_pos (partitionBoundIndex P n T) with hidx | hidx
+  · -- Proof comment: if the truncation index is `0`, then `T` is already the initial time.
+    have hzero : P n 0 = 0 := hP.zero_eq n
+    have hT0 : T = 0 := by
+      have hle0 : T ≤ P n 0 := by
+        simpa [hidx] using le_partitionBoundIndex_time P n T
+      have hle0' : T ≤ 0 := by simpa [hzero] using hle0
+      exact le_antisymm hle0' bot_le
+    have hidx0 : partitionBoundIndex P n 0 = 0 := by
+      simpa [hT0] using hidx
+    simp [partitionPredecessorPoint, hidx0, hT0, hzero]
+  · -- Proof comment: otherwise the predecessor is the row entry immediately before the first
+    -- point that reaches `T`.
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, partitionBoundIndex P n T = k + 1 :=
+      ⟨partitionBoundIndex P n T - 1, (Nat.sub_add_cancel hidx).symm⟩
+    have hk_lt : k < partitionBoundIndex P n T := by
+      rw [hk]
+      exact Nat.lt_succ_self k
+    have hk_time : P n k < T :=
+      TimePartition.point_lt_time_of_lt_boundIndex P n k T hk_lt
+    have hpred : partitionPredecessorPoint P n T = P n k := by
+      simp [partitionPredecessorPoint, hk]
+    simpa [hpred] using le_of_lt hk_time
+
+/-- A clipped successor interval in the `n`-th row has size at most
+one mesh width whenever its left endpoint lies before `T`. -/
+lemma TimePartition.edist_nextPointUpTo_le_mesh
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    edist (P n k) (partitionNextPointUpTo P n k T) ≤ partitionMesh P n := by
+  have hleft :
+      P n k ≤ partitionNextPointUpTo P n k T := by
+    rw [partitionNextPointUpTo]
+    refine le_min ?_ ?_
+    · exact le_of_lt ((hP.strictMono n) (Nat.lt_succ_self k))
+    · exact le_of_lt (TimePartition.point_lt_time_of_lt_boundIndex P n k T hk)
+  have hright :
+      partitionNextPointUpTo P n k T ≤ P n (k + 1) := by
+    rw [partitionNextPointUpTo]
+    exact min_le_left _ _
+  have hdist :
+      edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := by
+    have hsucc :
+        P n k < P n (k + 1) := by
+      exact (hP.strictMono n) (Nat.lt_succ_self k)
+    rw [edist_nndist, edist_nndist, NNReal.nndist_eq, NNReal.nndist_eq,
+      tsub_eq_zero_of_le hleft, tsub_eq_zero_of_le (le_of_lt hsucc), max_eq_right, max_eq_right]
+    · exact_mod_cast tsub_le_tsub_right hright _
+    · simp
+    · simp
+  calc
+    edist (P n k) (partitionNextPointUpTo P n k T)
+        ≤ edist (P n k) (P n (k + 1)) := hdist
+    _ ≤ partitionMesh P n := by
+      rw [partitionMesh]
+      exact le_iSup (fun j ↦ edist (P n j) (P n (j + 1))) k
+
+/-- The predecessor partition point lies within one mesh width of the
+horizon. -/
+lemma partitionPredecessorPointWithinMesh
+    (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
+    (n : ℕ) (T : NNReal) :
+    edist (partitionPredecessorPoint P n T) T ≤ partitionMesh P n := by
+  rcases Nat.eq_zero_or_pos (partitionBoundIndex P n T) with hidx | hidx
+  · -- Proof comment: when the truncation index is `0`, admissibility again forces `T = 0`.
+    have hzero : P n 0 = 0 := hP.zero_eq n
+    have hT0 : T = 0 := by
+      have hle0 : T ≤ P n 0 := by
+        simpa [hidx] using le_partitionBoundIndex_time P n T
+      have hle0' : T ≤ 0 := by simpa [hzero] using hle0
+      exact le_antisymm hle0' bot_le
+    have hidx0 : partitionBoundIndex P n 0 = 0 := by
+      simpa [hT0] using hidx
+    simp [partitionPredecessorPoint, hidx0, hT0, hzero]
+  · -- Proof comment: identify the predecessor with a partition point and rewrite the clipped
+    -- successor to `T`, so the one-mesh interval estimate applies directly.
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, partitionBoundIndex P n T = k + 1 :=
+      ⟨partitionBoundIndex P n T - 1, (Nat.sub_add_cancel hidx).symm⟩
+    have hk_lt : k < partitionBoundIndex P n T := by
+      rw [hk]
+      exact Nat.lt_succ_self k
+    have hT_le_next : T ≤ P n (k + 1) := by
+      simpa [hk] using le_partitionBoundIndex_time P n T
+    have hpred : partitionPredecessorPoint P n T = P n k := by
+      simp [partitionPredecessorPoint, hk]
+    have hnext : partitionNextPointUpTo P n k T = T := by
+      rw [partitionNextPointUpTo, min_eq_right hT_le_next]
+    simpa [hpred, hnext] using
+      TimePartition.edist_nextPointUpTo_le_mesh P n k T hk_lt
+
+/-- After reindexing a coarse endpoint inside a finer row, the next
+clipped successor still lies within one mesh width of that coarse endpoint. -/
+lemma TimePartition.edist_refinementNext_le_mesh
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (m i n : ℕ) (T : NNReal) (hmn : m ≤ n) (hiT : P m i < T) :
+    edist (P m i)
+        (partitionNextPointUpTo P n (TimePartition.refinementIndex P m i n) T) ≤
+      partitionMesh P n := by
+  let j := TimePartition.refinementIndex P m i n
+  have hjEq : P n j = P m i :=
+    TimePartition.refinementIndex_spec P m i n hmn
+  have hjT : P n j < T := by
+    simpa [hjEq] using hiT
+  have hjBound : j < partitionBoundIndex P n T :=
+    lt_partitionBoundIndex_of_partitionPoint_lt_time P n j T hjT
+  -- Rewrite the coarse endpoint through the chosen refinement index and apply the one-mesh bound.
+  simpa [j, hjEq] using
+    TimePartition.edist_nextPointUpTo_le_mesh P n
+      (TimePartition.refinementIndex P m i n) T hjBound
+
 /-- The dyadic time partition sequence on `[0, ∞)`, whose `n`-th row consists of the times
 `k 2^{-n}` for natural indices `k`. -/
 def dyadicTimePartition (n k : ℕ) : NNReal :=
@@ -156,3 +381,127 @@ instance instIsAdmissiblePartitionSequenceDyadicTimePartition :
     have hpow : 0 < (2 : NNReal) ^ n := by positivity
     exact (tendsto_natCast_atTop_atTop (R := NNReal)).atTop_div_const hpow
   mesh_tendsto_zero := tendsto_partitionMesh_dyadicTimePartition
+
+namespace TimePartition
+
+/-- Every partition point that contributes to the truncated sum up to
+`T` lies strictly before `T`. -/
+lemma partitionPoint_lt_time_of_lt_truncationBoundIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    P n k < T :=
+  (lt_partitionBoundIndex_iff P n k T).mp hk
+
+/-- Every partition point that contributes to the truncated sum up to
+`T` belongs to `Set.Icc 0 T`. -/
+lemma partitionPoint_mem_Icc_of_lt_truncationBoundIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    P n k ∈ Set.Icc 0 T := by
+  constructor
+  · exact bot_le
+  · exact le_of_lt (partitionPoint_lt_time_of_lt_truncationBoundIndex P n k T hk)
+
+/-- Every clipped interval from `P n k` to
+`partitionNextPointUpTo P n k T` still lies in `Set.Icc 0 T`. -/
+theorem partitionNextPointUpTo_mem_Icc_of_lt_partitionBoundIndex
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (_hk : k < partitionBoundIndex P n T) :
+    partitionNextPointUpTo P n k T ∈ Set.Icc 0 T := by
+  -- The clipped successor is the minimum of the next partition point and `T`.
+  constructor
+  · exact bot_le
+  · simp [partitionNextPointUpTo]
+
+/-- Every clipped interval from `P n k` to
+`partitionNextPointUpTo P n k T` has size at most one mesh width. -/
+lemma edist_partitionPoint_partitionNextPointUpTo_le_truncationMesh
+    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
+    edist (P n k) (partitionNextPointUpTo P n k T) ≤ partitionMesh P n := by
+  have hleft : P n k ≤ partitionNextPointUpTo P n k T := by
+    rw [partitionNextPointUpTo]
+    refine le_min ?_ ?_
+    · exact le_of_lt ((instStrictMono_of_isAdmissiblePartitionSequence (P := P) n)
+        (Nat.lt_succ_self k))
+    · exact (partitionPoint_mem_Icc_of_lt_truncationBoundIndex P n k T hk).2
+  have hright : partitionNextPointUpTo P n k T ≤ P n (k + 1) := by
+    rw [partitionNextPointUpTo]
+    exact min_le_left _ _
+  have hdist :
+      edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := by
+    have hsucc : P n k < P n (k + 1) := by
+      exact (instStrictMono_of_isAdmissiblePartitionSequence (P := P) n) (Nat.lt_succ_self k)
+    rw [edist_nndist, edist_nndist, NNReal.nndist_eq, NNReal.nndist_eq,
+      tsub_eq_zero_of_le hleft, tsub_eq_zero_of_le (le_of_lt hsucc), max_eq_right, max_eq_right]
+    · exact_mod_cast tsub_le_tsub_right hright _
+    · simp
+    · simp
+  calc
+    edist (P n k) (partitionNextPointUpTo P n k T)
+        ≤ edist (P n k) (P n (k + 1)) := hdist
+    _ ≤ partitionMesh P n := by
+      rw [partitionMesh]
+      exact le_iSup (fun j ↦ edist (P n j) (P n (j + 1))) k
+
+/-- Summing the clipped increments of a continuous path along one
+partition row telescopes to the endpoint increment on `[0,T]`. -/
+theorem partitionIncrementSum_eq_endpointIncrement
+    (G : C(NNReal, ℝ)) (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
+    (T : NNReal) (n : ℕ) :
+    Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦
+        G (partitionNextPointUpTo P n k T) - G (P n k)) =
+      G T - G 0 := by
+  let m := partitionBoundIndex P n T
+  -- Proof comment: split off the final clipped increment; before that index the row telescopes,
+  -- and the final clipped successor is exactly `T`.
+  by_cases hm : m = 0
+  · have hT0 : T = 0 := by
+      have hle : T ≤ P n 0 := by
+        simpa [m, hm] using le_partitionBoundIndex_time P n T
+      simpa [IsAdmissiblePartitionSequence.zero_eq (P := P) n] using hle
+    have hm0 : partitionBoundIndex P n T = 0 := by
+      simpa [m] using hm
+    rw [hm0, Finset.sum_range_zero, hT0]
+    ring
+  · obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hm
+    have hkm : partitionBoundIndex P n T = k.succ := by
+      simpa [m] using hk
+    have hsum :
+        ∀ r : ℕ,
+          Finset.sum (Finset.range r) (fun j ↦ G (P n (j + 1)) - G (P n j)) =
+            G (P n r) - G (P n 0) := by
+      intro r
+      induction r with
+      | zero =>
+          simp
+      | succ r ihr =>
+          rw [Finset.sum_range_succ, ihr]
+          abel
+    rw [hkm, Finset.sum_range_succ]
+    have hprefix :
+        Finset.sum (Finset.range k) (fun j ↦ G (partitionNextPointUpTo P n j T) - G (P n j)) =
+          G (P n k) - G (P n 0) := by
+      -- Before the final contributing index, truncation is inactive.
+      have hraw :
+          Finset.sum (Finset.range k) (fun j ↦ G (partitionNextPointUpTo P n j T) - G (P n j)) =
+            Finset.sum (Finset.range k) (fun j ↦ G (P n (j + 1)) - G (P n j)) := by
+        refine Finset.sum_congr rfl ?_
+        intro j hj
+        have hj_lt : j + 1 < partitionBoundIndex P n T := by
+          simpa [m, hk] using Nat.succ_lt_succ (Finset.mem_range.mp hj)
+        have hnext : partitionNextPointUpTo P n j T = P n (j + 1) := by
+          rw [partitionNextPointUpTo, min_eq_left]
+          exact le_of_lt (partitionPoint_lt_time_of_lt_truncationBoundIndex P n (j + 1) T hj_lt)
+        rw [hnext]
+      exact hraw.trans (hsum k)
+    have hlast : G (partitionNextPointUpTo P n k T) - G (P n k) = G T - G (P n k) := by
+      -- The last clipped successor is exactly `T`.
+      have hnext : partitionNextPointUpTo P n k T = T := by
+        rw [partitionNextPointUpTo, min_eq_right]
+        simpa [m, hk] using le_partitionBoundIndex_time P n T
+      rw [hnext]
+    rw [hprefix, hlast]
+    simp [IsAdmissiblePartitionSequence.zero_eq (P := P) n]
+
+end TimePartition

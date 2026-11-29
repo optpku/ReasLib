@@ -47,6 +47,38 @@ theorem pgf_natLawPMF_eq_integral (P : Measure Ω)
     _ = ∫ ω, (z : ℝ) ^ X ω ∂P := by
           rw [integral_map hX.aemeasurable h_pow_meas.aestronglyMeasurable]
 
+/-- Under a probability measure, the probability generating function of the sum of finitely
+many measurable, jointly independent `ℕ`-valued random variables equals the product of their
+marginal probability generating functions at every `z ∈ [0, 1]`. -/
+theorem pgf_sum_eq_prod {n : ℕ} (P : Measure Ω) [IsProbabilityMeasure P]
+    (X : Fin n → Ω → ℕ) (hX_meas : ∀ i, Measurable (X i))
+    (hX_indep : iIndepFun X P) (z : Set.Icc (0 : ℝ) 1) :
+    (probabilityGeneratingFunction
+        (natLawPMF P (fun ω ↦ ∑ i : Fin n, X i ω)
+          (Finset.measurable_fun_sum Finset.univ (fun i _ ↦ hX_meas i))) z : ℝ) =
+      ∏ i : Fin n, (probabilityGeneratingFunction (natLawPMF P (X i) (hX_meas i)) z : ℝ) := by
+  have h_pow_indep : iIndepFun (fun i : Fin n ↦ fun ω ↦ (z : ℝ) ^ X i ω) P := by
+    exact hX_indep.comp (fun _ : Fin n ↦ fun m : ℕ ↦ (z : ℝ) ^ m)
+      (fun _ ↦ measurable_of_countable _)
+  have h_pow_aestrong : ∀ i : Fin n, AEStronglyMeasurable (fun ω ↦ (z : ℝ) ^ X i ω) P := by
+    intro i
+    exact ((hX_meas i).const_pow (z : ℝ)).aestronglyMeasurable
+  have h_pow_sum_eq_prod :
+      (fun ω ↦ (z : ℝ) ^ ∑ i : Fin n, X i ω) =
+        fun ω ↦ ∏ i : Fin n, (z : ℝ) ^ X i ω := by
+    funext ω
+    exact (Finset.prod_pow_eq_pow_sum Finset.univ (fun i : Fin n ↦ X i ω) (z : ℝ)).symm
+  rw [pgf_natLawPMF_eq_integral, h_pow_sum_eq_prod]
+  calc
+    ∫ ω, ∏ i : Fin n, (z : ℝ) ^ X i ω ∂P
+        = ∏ i : Fin n, ∫ ω, (z : ℝ) ^ X i ω ∂P := by
+            simpa using h_pow_indep.integral_fun_prod_eq_prod_integral h_pow_aestrong
+    _ = ∏ i : Fin n,
+          (probabilityGeneratingFunction (natLawPMF P (X i) (hX_meas i)) z : ℝ) := by
+            refine Finset.prod_congr rfl ?_
+            intro i _
+            exact (pgf_natLawPMF_eq_integral P (X i) (hX_meas i) z).symm
+
 /-- The pgf of a finite partial sum of iid `ℕ`-valued random variables
 is the corresponding power of the common pgf. -/
 theorem integral_pow_partialSum_eq_pgf_pow (P : Measure Ω) [IsProbabilityMeasure P]

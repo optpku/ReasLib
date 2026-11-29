@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Range
+public import ReasLib.Optimization.EstimatingWeight
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -13,12 +14,6 @@ open scoped BigOperators Gradient
 noncomputable section
 
 namespace ReasLib.Optimization
-
-/-- The estimating-sequence weight of interpolation coefficients `alpha` starts at one and
-multiplies by `1 - alpha k` at step `k`. -/
-def estimatingWeight (alpha : ℕ → ℝ) : ℕ → ℝ
-  | 0 => 1
-  | k + 1 => (1 - alpha k) * estimatingWeight alpha k
 
 universe u
 

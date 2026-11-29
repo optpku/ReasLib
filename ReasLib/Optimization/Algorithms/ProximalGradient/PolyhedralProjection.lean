@@ -8,6 +8,7 @@ public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Applications.Denoising
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic
+public import ReasLib.Optimization.Algorithms.ProximalGradient.AcceleratedDual
 
 open WithLp (toLp)
 
@@ -526,6 +527,191 @@ theorem polyhedral_projection_dpg_is_dual_proximal_gradient_primal_trajectory
     exact polyhedral_projection_dpg_primal_iterates_mem_argmax A b d L y0 k
   · intro k
     exact polyhedral_projection_dpg_dual_iterates_mem_y_step A b d L y0 k
+
+end
+
+section
+
+/-- The current dual iterate, extrapolated dual iterate, and momentum at each
+index of the fast dual proximal-gradient iteration for polyhedral projection. -/
+private def polyhedral_projection_fdpg_state
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    ℕ → EuclideanSpace ℝ (Fin p) × EuclideanSpace ℝ (Fin p) × ℝ
+  | 0 => (y0, y0, 1)
+  | k + 1 =>
+      let state := polyhedral_projection_fdpg_state A b d L y0 k
+      let u := polyhedral_projection_primal_point A d state.2.1
+      let yNext := polyhedral_projection_dual_update A b L u state.2.1
+      let tNext := fista_momentum_update state.2.2
+      (yNext, fista_extrapolated_point ⟨state.1, yNext, state.2.2⟩, tNext)
+
+/-- The dual iterates of fast dual proximal gradient for minimizing
+`(1 / 2) ‖x - d‖^2` subject to `A x ≤ b`. Given a positive stepsize parameter
+`L ≥ ‖A‖₂,₂²`, the iteration starts at `y⁰ = w⁰ = y0` and `t₀ = 1`. It uses
+`u^k = Aᵀ w^k + d` and the clipped update
+`y^(k+1) = w^k - (1 / L) A u^k + (1 / L) min {A u^k - L w^k, b}`, where the
+minimum is coordinatewise. The momentum update is `t_(k+1) = (1 + √(1 + 4 t_k^2)) / 2`
+and the extrapolation is `w^(k+1) = y^(k+1) + ((t_k - 1) / t_(k+1)) (y^(k+1) - y^k)`.
+In particular, `w¹ = y¹` and the same extrapolation at index `k + 1` gives
+`w^(k+2) = y^(k+2) + ((t_(k+1) - 1) / t_(k+2)) (y^(k+2) - y^(k+1))`. -/
+@[no_expose]
+def polyhedral_projection_fdpg_y
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    ℕ → EuclideanSpace ℝ (Fin p) :=
+  fun k ↦ (polyhedral_projection_fdpg_state A b d L y0 k).1
+
+/-- The extrapolated dual iterates `w^k` drive the affine primal step and the
+clipped dual step of fast dual proximal gradient for polyhedral projection. -/
+@[no_expose]
+def polyhedral_projection_fdpg_w
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    ℕ → EuclideanSpace ℝ (Fin p) :=
+  fun k ↦ (polyhedral_projection_fdpg_state A b d L y0 k).2.1
+
+/-- The auxiliary primal sequence `u^k = Aᵀ w^k + d` derived from the FDPG iterates. -/
+def polyhedral_projection_fdpg_u
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    ℕ → EuclideanSpace ℝ (Fin n) :=
+  fun k ↦ polyhedral_projection_primal_point A d (polyhedral_projection_fdpg_w A b d L y0 k)
+
+private theorem polyhedral_projection_fdpg_state_momentum_eq
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
+    (polyhedral_projection_fdpg_state A b d L y0 k).2.2 = fista_momentum_sequence k := by
+  induction k with
+  | zero =>
+      rfl
+  | succ k ih =>
+      simp [polyhedral_projection_fdpg_state, fista_momentum_sequence_succ, ih]
+
+/-- The FDPG dual sequence starts at the prescribed initial point `y⁰ = y0`. -/
+theorem polyhedral_projection_fdpg_y_zero
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    polyhedral_projection_fdpg_y A b d L y0 0 = y0 := by
+  rfl
+
+/-- The extrapolated FDPG sequence satisfies `w⁰ = y0`. -/
+theorem polyhedral_projection_fdpg_w_zero
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    polyhedral_projection_fdpg_w A b d L y0 0 = y0 := by
+  rfl
+
+/-- At every iteration `k`, the auxiliary primal point is `u^k = Aᵀ w^k + d`. -/
+theorem polyhedral_projection_fdpg_u_eq
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
+    polyhedral_projection_fdpg_u A b d L y0 k =
+      A.transpose.toEuclideanLin (polyhedral_projection_fdpg_w A b d L y0 k) + d :=
+  rfl
+
+/-- At every iteration `k`, the next dual iterate is the clipped dual update
+applied to the auxiliary primal point `u^k` and extrapolated dual iterate `w^k`. -/
+theorem polyhedral_projection_fdpg_y_succ
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
+    polyhedral_projection_fdpg_y A b d L y0 (k + 1) =
+      polyhedral_projection_dual_update A b L
+        (polyhedral_projection_fdpg_u A b d L y0 k)
+        (polyhedral_projection_fdpg_w A b d L y0 k) := by
+  rfl
+
+/-- The extrapolated dual iterates satisfy
+`w^(k+1) = y^(k+1) + ((t_k - 1) / t_(k+1)) (y^(k+1) - y^k)`,
+where `t_k` is the FISTA momentum sequence. -/
+theorem polyhedral_projection_fdpg_w_succ
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
+    polyhedral_projection_fdpg_w A b d L y0 (k + 1) =
+      polyhedral_projection_fdpg_y A b d L y0 (k + 1) +
+        ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) •
+          (polyhedral_projection_fdpg_y A b d L y0 (k + 1) -
+            polyhedral_projection_fdpg_y A b d L y0 k) := by
+  simp only [polyhedral_projection_fdpg_w, polyhedral_projection_fdpg_y,
+    polyhedral_projection_fdpg_state, fista_extrapolated_point_eq]
+  rw [polyhedral_projection_fdpg_state_momentum_eq A b d L y0 k, ← fista_momentum_sequence_succ]
+
+/-- The first extrapolated iterate satisfies `w¹ = y¹`. -/
+theorem polyhedral_projection_fdpg_w_one
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    polyhedral_projection_fdpg_w A b d L y0 1 =
+      polyhedral_projection_fdpg_y A b d L y0 1 :=
+  by
+    simpa using polyhedral_projection_fdpg_w_succ A b d L y0 0
+
+/-- The extrapolated dual iterates satisfy the shifted recursion
+`w^(k+2) = y^(k+2) + ((t_(k+1) - 1) / t_(k+2)) (y^(k+2) - y^(k+1))`,
+where `t_k` is the FISTA momentum sequence. -/
+theorem polyhedral_projection_fdpg_w_succ_succ
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) (k : ℕ) :
+    polyhedral_projection_fdpg_w A b d L y0 (k + 2) =
+      polyhedral_projection_fdpg_y A b d L y0 (k + 2) +
+        ((fista_momentum_sequence (k + 1) - 1) / fista_momentum_sequence (k + 2)) •
+          (polyhedral_projection_fdpg_y A b d L y0 (k + 2) -
+            polyhedral_projection_fdpg_y A b d L y0 (k + 1)) :=
+  by
+    simpa [Nat.add_assoc] using polyhedral_projection_fdpg_w_succ A b d L y0 (k + 1)
+
+/-- The explicit sequence for polyhedral projection satisfies the fast dual
+proximal-gradient primal trajectory laws for quadratic fidelity, the upper-box indicator,
+strong-convexity modulus one, and the FISTA momentum sequence. -/
+theorem polyhedral_projection_fdpg_isFastDualProximalGradientPrimalTrajectory
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    IsFastDualProximalGradientPrimalTrajectory
+      (denoising_data_fidelity d)
+      (δ_ {z : EuclideanSpace ℝ (Fin p) | ∀ i : Fin p, z i ≤ b i})
+      A.toEuclideanLin
+      (1 : PosReal)
+      L
+      y0
+      (polyhedral_projection_fdpg_u A b d L y0)
+      (polyhedral_projection_fdpg_y A b d L y0)
+      (polyhedral_projection_fdpg_w A b d L y0)
+      fista_momentum_sequence := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact polyhedral_projection_fdpg_y_zero A b d L y0
+  · exact polyhedral_projection_fdpg_w_zero A b d L y0
+  · exact fista_momentum_sequence_zero
+  · intro k
+    simpa [polyhedral_projection_fdpg_u] using
+      polyhedral_projection_primal_point_mem_argmax
+        A d (polyhedral_projection_fdpg_w A b d L y0 k)
+  · intro k
+    simpa [polyhedral_projection_fdpg_y_succ] using
+      polyhedral_projection_dual_update_mem_y_step
+        A b L
+        (polyhedral_projection_fdpg_u A b d L y0 k)
+        (polyhedral_projection_fdpg_w A b d L y0 k)
+  · intro k
+    exact fista_momentum_sequence_succ k
+  · intro k
+    exact polyhedral_projection_fdpg_w_succ A b d L y0 k
+
+/-- The constructed polyhedral projection iterates form a fast dual proximal-gradient
+primal trajectory for quadratic fidelity and the upper-box indicator. -/
+instance instPolyhedralProjectionFDPGIsFastDualProximalGradientPrimalTrajectory
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
+    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
+    IsFastDualProximalGradientPrimalTrajectory
+      (denoising_data_fidelity d)
+      (δ_ {z : EuclideanSpace ℝ (Fin p) | ∀ i : Fin p, z i ≤ b i})
+      A.toEuclideanLin
+      (1 : PosReal)
+      L
+      y0
+      (polyhedral_projection_fdpg_u A b d L y0)
+      (polyhedral_projection_fdpg_y A b d L y0)
+      (polyhedral_projection_fdpg_w A b d L y0)
+      fista_momentum_sequence :=
+  polyhedral_projection_fdpg_isFastDualProximalGradientPrimalTrajectory A b d L y0
 
 end
 

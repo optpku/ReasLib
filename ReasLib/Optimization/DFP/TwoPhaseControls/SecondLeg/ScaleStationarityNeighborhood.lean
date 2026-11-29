@@ -25,9 +25,9 @@ point.  The positivity assumptions are exactly the domain on which the zero-scal
 stationarity formula is available.
 -/
 
-/-- Supporting fact: and Supporting Lemma: an analytic scalar family whose
-scale derivative vanishes on the positive transverse slice has zero scale/transverse
-Hessian at every positive transverse base point. -/
+/-- If the scale derivative of an analytic scalar family vanishes along the positive
+zero-scale slice, its Hessian at a positive transverse base point vanishes on the
+scale direction followed by any transverse direction. -/
 theorem iteratedFDeriv_scale_transverse_eq_zero_at_positive
     (f : (ℝ × ℝ × ℝ) → ℝ) (p h : ℝ)
     (hp : 0 < p) (hh : 0 < h)
@@ -104,9 +104,9 @@ theorem iteratedFDeriv_scale_transverse_eq_zero_at_positive
 with the corresponding mixed Hessian.  Keeping this interface separate avoids
 unfolding the concrete gradient-factor construction in downstream estimates. -/
 
-/-- Supporting fact: and Supporting Lemma: a zero scale/transverse
-Hessian forces every fixed transverse direction of the partial transverse
-derivative to have zero scale derivative. -/
+/-- For a scalar family analytic at `(0, p, h)`, vanishing of the mixed Hessian in
+the scale direction followed by a fixed transverse direction `w` gives zero scale
+derivative at zero for the transverse partial derivative evaluated at `w`. -/
 theorem partialFDeriv_apply_hasDerivAt_of_scaleTransverseHessian
     (f : ℝ × (ℝ × ℝ) → ℝ) (p h : ℝ) (w : ℝ × ℝ)
     (hf : AnalyticAt ℝ f (0, p, h))
@@ -198,9 +198,9 @@ theorem partialFDeriv_apply_hasDerivAt_of_scaleTransverseHessian
       htransverseFDeriv, ContinuousLinearMap.comp_apply] using hcompositionApplied
   exact hpartialZero.congr_of_eventuallyEq heventuallyEq
 
-/-- Supporting fact: and Supporting Lemma: pointwise zero scale
-derivatives after evaluation imply that the first iterated derivative of a
-continuous-linear-map-valued scale family is the zero multilinear map. -/
+/-- A family of continuous linear maps that is C¹ at scale zero has zero first
+iterated derivative there if its evaluation at every vector has zero scale
+derivative there. -/
 theorem iteratedFDeriv_one_eq_zero_of_apply_scale_hasDerivAt
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (family : ℝ → Y →L[ℝ] ℝ)
@@ -232,9 +232,9 @@ theorem iteratedFDeriv_one_eq_zero_of_apply_scale_hasDerivAt
   rw [hdirection, map_smul]
   simp only [smul_apply, hmapOne, smul_zero, zero_apply]
 
-/-- Supporting fact: and Supporting Lemma: under analytic positive-slice
-data, every fixed transverse direction of the low-gradient derivative family has
-zero scale derivative at scale zero. -/
+/-- At positive transverse coordinates where the low gradient factor is analytic,
+the low gradient transverse derivative family evaluated at any fixed transverse
+direction has zero scale derivative at scale zero. -/
 theorem lowGradientTransverseFDerivFamily_apply_scale_hasDerivAt_of_analytic
     (p h : ℝ) (hp : 0 < p) (hh : 0 < h)
     (hf : AnalyticAt ℝ lowGradientFactor (0, p, h)) (w : ℝ × ℝ) :
@@ -249,9 +249,8 @@ theorem lowGradientTransverseFDerivFamily_apply_scale_hasDerivAt_of_analytic
     partialFDeriv_apply_hasDerivAt_of_scaleTransverseHessian
       lowGradientFactor p h w hf hzero
 
-/-- Supporting fact: and Supporting Lemma: the first scale jet of the
-low-gradient transverse derivative family vanishes throughout a neighborhood of
-the positive transverse base point. -/
+/-- The first scale jet at scale zero of the low gradient transverse derivative
+family vanishes for transverse parameters in a neighborhood of `(2, 1)`. -/
 theorem lowGradientTransverseFDerivFamily_firstScaleJet_eventually_zero :
     ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
       iteratedFDeriv ℝ 1 (lowGradientTransverseFDerivFamily z) 0 = 0 := by
@@ -303,9 +302,10 @@ theorem lowGradientTransverseFDerivFamily_firstScaleJet_eventually_zero :
   exact iteratedFDeriv_one_eq_zero_of_apply_scale_hasDerivAt
     (lowGradientTransverseFDerivFamily z) hregular happly
 
-/-- Supporting fact: after the neighborhood first scale jet is supplied by
-the stationarity bridge, the cubic transverse derivative estimate only needs
-the corresponding second scale jet. -/
+/-- If the second scale jet of the low gradient transverse derivative family vanishes
+near `(2, 1)`, then near `(0, 2, 1)` the norm of the transverse derivative of the
+low gradient factor is bounded by a uniform positive constant times the absolute
+cube of the scale. The first scale jet already vanishes on a neighborhood. -/
 theorem lowGradientFactorTransverseFDeriv_norm_bound_of_secondScaleJet
     (hsecondZero : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
       iteratedFDeriv ℝ 2 (lowGradientTransverseFDerivFamily z) 0 = 0) :

@@ -36,6 +36,13 @@ theorem stableSetIndicator_of_notMem {s : Finset V} {v : V} (hv : v ∉ s) :
   classical
   simp [stableSetIndicator, hv]
 
+/-- Dotting `stableSetIndicator S` with `x` recovers the coordinate sum over `S`. -/
+theorem stableSetIndicator_dotProduct [Fintype V]
+    (S : Finset V) (x : V → ℝ) :
+    stableSetIndicator S ⬝ᵥ x = S.sum x := by
+  classical
+  simp [dotProduct, stableSetIndicator, Finset.sum_ite_mem]
+
 /-- The stable-set vertices are the characteristic vectors of the stable sets of `G`. -/
 noncomputable def stableSetVertices : Set (V → ℝ) :=
   {x | ∃ s : Finset V, G.IsIndepSet s ∧ x = stableSetIndicator s}

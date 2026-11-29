@@ -5,7 +5,12 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Order.Defs.Unbundled
 public import ReasLib.Analysis.SetValuedOperator
+public import ReasLib.Topology.MetricSpace.Projection
+public import Mathlib.Data.List.TFAE
 import Mathlib.Algebra.Order.Monovary
+import Mathlib.Tactic.TFAE
+import ReasLib.Analysis.InnerProductSpace.NormAlongLine
+import ReasLib.Analysis.InnerProductSpace.NormSquare
 import Mathlib.Analysis.InnerProductSpace.Continuous
 
 @[expose] public section
@@ -197,5 +202,75 @@ theorem ofFunction_isMonotone_of_monotone (D : Set ℝ) (A : D → ℝ) (hA : Mo
   rw [show ⟪(x : ℝ) - y, A x - A y⟫_ℝ = ((x : ℝ) - y) * (A x - A y) by
     simpa [conj_trivial] using (RCLike.inner_apply' ((x : ℝ) - y) (A x - A y))]
   exact hMonovary.sub_mul_sub_nonneg y x
+
+/-- A set-valued operator is monotone exactly when every graph pair satisfies the accretive
+norm inequality `‖x - y + α • (u - v)‖ ≥ ‖x - y‖` for all `α ∈ [0,1]`. -/
+theorem isMonotone_iff_accretive (A : SetValuedOperator H H) :
+    A.IsMonotone ↔
+      ∀ ⦃x u y v : H⦄, u ∈ A x → v ∈ A y →
+        ∀ α : Set.Icc (0 : ℝ) 1, ‖x - y + (α : ℝ) • (u - v)‖ ≥ ‖x - y‖ := by
+  rw [isMonotone_iff]
+  have hline (x u y v : H) :
+      0 ≤ ⟪x - y, u - v⟫_ℝ ↔
+        ∀ α : Set.Icc (0 : ℝ) 1, ‖x - y‖ ≤ ‖x - y + (α : ℝ) • (u - v)‖ := by
+    simpa only [← neg_sub u v, inner_neg_right, neg_nonpos, smul_neg, sub_neg_eq_add] using
+      InnerProductSpace.inner_nonpos_iff_norm_le_sub_smul_unitInterval (x - y) (v - u)
+  constructor
+  · intro h x u y v hu hv
+    exact (hline x u y v).mp (h hu hv)
+  · intro h x u y v hu hv
+    exact (hline x u y v).mpr (h hu hv)
+
+/-- A set-valued operator is monotone exactly when every two graph points satisfy the four-point
+squared-norm inequality, with the crossed sum at least the uncrossed sum. -/
+theorem isMonotone_iff_four_point_sq_norm (A : SetValuedOperator H H) :
+    A.IsMonotone ↔
+      ∀ ⦃x u y v : H⦄, u ∈ A x → v ∈ A y →
+        ‖y - u‖ ^ 2 + ‖x - v‖ ^ 2 ≥ ‖x - u‖ ^ 2 + ‖y - v‖ ^ 2 := by
+  rw [isMonotone_iff]
+  constructor
+  · intro h x u y v hu hv
+    exact (four_point_sq_norm_inequality_iff_inner_nonneg x u y v).mp (h hu hv)
+  · intro h x u y v hu hv
+    exact (four_point_sq_norm_inequality_iff_inner_nonneg x u y v).mpr (h hu hv)
+
+/-- The set-valued nearest-point projector onto any subset of a real inner product space
+is monotone. -/
+theorem isMonotone_setValuedProjector (C : Set H) :
+    (setValuedProjector C).IsMonotone := by
+  rw [isMonotone_iff_four_point_sq_norm]
+  intro x u y v hu hv
+  rcases mem_setValuedProjector_iff.mp hu with ⟨huC, hu_dist⟩
+  rcases mem_setValuedProjector_iff.mp hv with ⟨hvC, hv_dist⟩
+  have hxu : ‖x - u‖ ≤ ‖x - v‖ := by
+    have hdist : dist x u ≤ dist x v := by
+      rw [hu_dist]
+      exact Metric.infDist_le_dist_of_mem hvC
+    simpa [dist_eq_norm] using hdist
+  have hyv : ‖y - v‖ ≤ ‖y - u‖ := by
+    have hdist : dist y v ≤ dist y u := by
+      rw [hv_dist]
+      exact Metric.infDist_le_dist_of_mem huC
+    simpa [dist_eq_norm] using hdist
+  have hxu_sq : ‖x - u‖ ^ 2 ≤ ‖x - v‖ ^ 2 := by
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hxu
+  have hyv_sq : ‖y - v‖ ^ 2 ≤ ‖y - u‖ ^ 2 := by
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hyv
+  simpa [add_comm, add_left_comm, add_assoc] using add_le_add hxu_sq hyv_sq
+
+/-- For a set-valued operator on a real inner product space, the following are equivalent:
+the graph satisfies the inner-product monotonicity inequality, every graph pair satisfies the
+accretive norm inequality for all scalars in `[0,1]`, and every graph pair satisfies the
+four-point squared-norm inequality. -/
+theorem monotone_accretive_four_point_tfae (A : SetValuedOperator H H) :
+    List.TFAE
+      [A.IsMonotone,
+        (∀ ⦃x u y v : H⦄, u ∈ A x → v ∈ A y →
+          ∀ α : Set.Icc (0 : ℝ) 1, ‖x - y + (α : ℝ) • (u - v)‖ ≥ ‖x - y‖),
+        (∀ ⦃x u y v : H⦄, u ∈ A x → v ∈ A y →
+          ‖y - u‖ ^ 2 + ‖x - v‖ ^ 2 ≥ ‖x - u‖ ^ 2 + ‖y - v‖ ^ 2)] := by
+  tfae_have 1 ↔ 2 := isMonotone_iff_accretive A
+  tfae_have 1 ↔ 3 := isMonotone_iff_four_point_sq_norm A
+  tfae_finish
 
 end SetValuedOperator

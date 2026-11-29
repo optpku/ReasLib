@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 
 open scoped BigOperators
 
@@ -44,6 +46,83 @@ theorem mem_fractional_stable_set_polytope_iff
       (∀ v : V, 0 ≤ x v ∧ x v ≤ 1) ∧
         ∀ ⦃u v : V⦄, G.Adj u v → x u + x v ≤ 1 :=
   Iff.rfl
+
+/-- The homogenized cone over `FRAC(G)` consists of the vectors `(x₀, x)` with
+`0 ≤ x₀`, `0 ≤ x_v ≤ x₀` for every vertex and `x_u + x_v ≤ x₀` on every graph edge. -/
+def fractional_stable_set_cone : Set (Option V → ℝ) :=
+  {z |
+    0 ≤ z none ∧
+      (∀ v : V, 0 ≤ z (some v) ∧ z (some v) ≤ z none) ∧
+        ∀ ⦃u v : V⦄, G.Adj u v → z (some u) + z (some v) ≤ z none}
+
+/-- Membership in `fractional_stable_set_cone G` is exactly the homogenized
+`FRAC(G)` inequality system. -/
+theorem mem_fractional_stable_set_cone_iff
+    (z : Option V → ℝ) :
+    z ∈ fractional_stable_set_cone G ↔
+      0 ≤ z none ∧
+        (∀ v : V, 0 ≤ z (some v) ∧ z (some v) ≤ z none) ∧
+          ∀ ⦃u v : V⦄, G.Adj u v → z (some u) + z (some v) ≤ z none :=
+  Iff.rfl
+
+/-- A point of `FRAC(G)` gives the normalized homogenized vector `(1, x)` in
+`fractional_stable_set_cone G`. -/
+theorem homogenized_point_mem_fractional_stable_set_cone
+    {x : V → ℝ}
+    (hx : x ∈ FRAC(G)) :
+    (fun i ↦ match i with
+      | none => 1
+      | some v => x v) ∈ fractional_stable_set_cone G := by
+  rw [mem_fractional_stable_set_polytope_iff] at hx
+  rcases hx with ⟨hx_box, hx_edge⟩
+  rw [mem_fractional_stable_set_cone_iff]
+  refine ⟨zero_le_one, ?_⟩
+  refine ⟨?_, ?_⟩
+  · intro v
+    simpa using hx_box v
+  · intro u v huv
+    simpa using hx_edge huv
+
+/-- A normalized point of `fractional_stable_set_cone G` dehomogenizes to a point of `FRAC(G)`.
+-/
+theorem mem_fractional_stable_set_polytope_of_mem_fractional_stable_set_cone
+    {z : Option V → ℝ}
+    (hz : z ∈ fractional_stable_set_cone G)
+    (hz₀ : z none = 1) :
+    (fun v ↦ z (some v)) ∈ FRAC(G) := by
+  rw [mem_fractional_stable_set_cone_iff] at hz
+  rcases hz with ⟨-, hz_box, hz_edge⟩
+  rw [mem_fractional_stable_set_polytope_iff]
+  refine ⟨?_, ?_⟩
+  · intro v
+    constructor
+    · exact (hz_box v).1
+    · -- Normalization turns the cone's scaled upper bound into the unit bound.
+      simpa [hz₀] using (hz_box v).2
+  · intro u v huv
+    simpa [hz₀] using hz_edge huv
+
+/-- The fractional stable-set relaxation is convex because its coordinate and edge bounds are
+preserved by convex combinations. -/
+theorem convex_fractional_stable_set_polytope :
+    Convex ℝ (FRAC(G)) := by
+  intro x hx y hy a b ha hb hab
+  rw [mem_fractional_stable_set_polytope_iff] at hx hy ⊢
+  rcases hx with ⟨hxBox, hxEdge⟩
+  rcases hy with ⟨hyBox, hyEdge⟩
+  refine ⟨?_, ?_⟩
+  · intro v
+    constructor
+    · -- Convex combinations preserve coordinate nonnegativity.
+      change 0 ≤ a * x v + b * y v
+      nlinarith [(hxBox v).1, (hyBox v).1]
+    · -- The equation `a + b = 1` preserves the unit upper bound.
+      change a * x v + b * y v ≤ 1
+      nlinarith [(hxBox v).2, (hyBox v).2, hab]
+  · intro u v huv
+    -- The edge inequalities are affine and hence survive the same combination.
+    change a * x u + b * y u + (a * x v + b * y v) ≤ 1
+    nlinarith [hxEdge huv, hyEdge huv, hab]
 
 /-- The clique relaxation `K(G)` consists of the nonnegative vectors satisfying every clique
 inequality of `G`. -/

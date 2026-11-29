@@ -118,4 +118,26 @@ theorem uniformRemainder_of_cubic_residual_transport
       mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hθ θ hθK) hCQ.le) (Real.rpow_nonneg (abs_nonneg r) _)
 
+/-- A local cubic factorization and a bounded quotient imply the corresponding
+    estimate on the same radius tube. -/
+lemma localScalarCubicBound
+    {R Q : (ℝ × ℝ × ℝ) → ℝ → ℝ} {K : Set (ℝ × ℝ × ℝ)}
+    (δ : ℝ)
+    (hfactor : ∀ θ r, |r| < δ → R θ r = (θ.1 * r ^ (3 : ℕ)) • Q θ r)
+    (hQ : ∃ C > 0, ∀ θ ∈ K, ∀ r : ℝ, |r| < δ → ‖Q θ r‖ ≤ C) :
+    ∃ C > 0, ∀ θ ∈ K, ∀ r : ℝ, |r| < δ →
+      ‖R θ r‖ ≤ C * |θ.1| * |r| ^ (3 : ℝ) := by
+  obtain ⟨C, hC, hQ⟩ := hQ
+  refine ⟨C, hC, ?_⟩
+  intro θ hθ r hr
+  rw [hfactor θ r hr, norm_smul, Real.norm_eq_abs, abs_mul, abs_pow]
+  have hnonneg : 0 ≤ |θ.1| * |r| ^ (3 : ℕ) := by positivity
+  calc
+    |θ.1| * |r| ^ (3 : ℕ) * ‖Q θ r‖ ≤
+        |θ.1| * |r| ^ (3 : ℕ) * C :=
+      mul_le_mul_of_nonneg_left (hQ θ hθ r hr) hnonneg
+    _ = C * |θ.1| * |r| ^ (3 : ℕ) := by ring
+    _ = C * |θ.1| * |r| ^ (3 : ℝ) := by
+      norm_num [Real.rpow_natCast]
+
 end DFP.TwoLeg.Mixed

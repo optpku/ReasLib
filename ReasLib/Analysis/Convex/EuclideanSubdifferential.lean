@@ -3,6 +3,9 @@ module
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Tactic.Linarith
+public import ReasLib.Analysis.InnerProductSpace.AlgebraicDual
+public import ReasLib.Analysis.Convex.SubdifferentialAffine
+public import ReasLib.Analysis.Convex.SubdifferentialSum
 
 @[expose] public section
 
@@ -73,6 +76,39 @@ theorem toDualMap_sub_mem_strongDualSubdifferential_firmly_nonexpansive
   linarith
 
 namespace Euclidean
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- At an effective-domain point of an extended-real function that avoids bottom, the Riesz
+functional of a subgradient of its real restriction is an algebraic subgradient of the original
+function. -/
+lemma toDualMap_mem_subdifferential_of_toReal
+    {f : E → EReal} (h_ne_bot : ∀ y, f y ≠ ⊥)
+    {x v : E} (hx : x ∈ effective_domain f)
+    (hv : v ∈ euclideanSubdifferentialAt (fun y ↦ (f y).toReal) x) :
+    (toDualMap ℝ E v : Module.Dual ℝ E) ∈ subdifferential f x := by
+  -- Rewrite the Euclidean membership into the real-valued subgradient inequality.
+  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    mem_subdifferential, is_subgradient_at_coe_iff] at hv
+  rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
+  refine ⟨hx, ?_⟩
+  intro y hy
+  -- Finite values on the effective domain let the real inequality lift back to `EReal`.
+  have hx_top : f x ≠ ⊤ := ne_of_lt hx
+  have hy_top : f y ≠ ⊤ := ne_of_lt hy
+  have hx_bot : f x ≠ ⊥ := h_ne_bot x
+  have hy_bot : f y ≠ ⊥ := h_ne_bot y
+  have hvy : (f y).toReal ≥ (f x).toReal + inner ℝ v (y - x) := hv y
+  have hvyE :
+      (((f x).toReal + inner ℝ v (y - x) : ℝ) : EReal) ≤
+        (((f y).toReal : ℝ) : EReal) := by
+    exact EReal.coe_le_coe (by simpa [ge_iff_le] using hvy)
+  simpa [InnerProductSpace.toDualMap_apply_apply, EReal.coe_toReal hx_top hx_bot,
+    EReal.coe_toReal hy_top hy_bot, EReal.coe_add, ge_iff_le] using hvyE
+
+end
 
 section StrongMonotonicity
 
@@ -211,5 +247,145 @@ lemma strongMonotone_of_quadraticLowerBound
 end StrongMonotonicity
 
 end Euclidean
+
+section
+
+open InnerProductSpace (toDualMap)
+open scoped Pointwise
+
+universe v
+
+/-- The Riesz representing vector of an algebraic subgradient lies in the Euclidean
+subdifferential at the same point. -/
+lemma dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → EReal} {x : E} {g : Module.Dual ℝ E}
+    (hg : g ∈ subdifferential f x) :
+    dual_to_vector g ∈ euclideanSubdifferential f x := by
+  -- Rewrite Euclidean membership to owner-side membership and recover the original dual witness.
+  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  simpa [toDualMap_dual_to_vector] using hg
+
+/-- Zero belongs to the Euclidean subdifferential exactly when zero belongs to the algebraic
+subdifferential. -/
+lemma zero_mem_euclideanSubdifferential_iff_zero_mem_subdifferential
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → EReal) (x : E) :
+    0 ∈ euclideanSubdifferential f x ↔ (0 : Module.Dual ℝ E) ∈ subdifferential f x := by
+  -- Rewrite Euclidean membership through the Riesz map and the strong-dual bridge.
+  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  simp
+
+/-- In a finite-dimensional real inner-product space, the Euclidean subdifferential is the
+image of the algebraic subdifferential under the inverse Fréchet–Riesz identification. -/
+theorem Euclidean.subdifferential_eq_image_dual
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (f : E → EReal) (x : E) :
+    euclideanSubdifferential f x = dual_to_vector '' subdifferential f x := by
+  ext z
+  constructor
+  · intro hz
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hz
+    refine ⟨(toDualMap ℝ E z : Module.Dual ℝ E), hz, ?_⟩
+    apply (toDualMap ℝ E).injective
+    ext w
+    exact LinearMap.congr_fun (toDualMap_dual_to_vector (toDualMap ℝ E z)) w
+  · rintro ⟨g, hg, rfl⟩
+    exact dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential hg
+
+variable {X : Type u} {Y : Type v}
+variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+
+/-- At an interior finite-domain point of a convex function, precomposition by the negative
+adjoint of `L` maps the Euclidean subdifferential by `-L`. -/
+lemma euclideanSubdifferential_precompose_neg_adjoint_eq_image
+    (f : X → EReal) (L : X →ₗ[ℝ] Y) (y : Y)
+    (hconvex : is_convex_function f)
+    (hy : -L.adjoint y ∈ interior (finite_domain f)) :
+    euclideanSubdifferential (fun y' : Y ↦ f (-L.adjoint y')) y =
+      (-L) '' euclideanSubdifferential f (-L.adjoint y) := by
+  -- Apply the owner affine rule first, then transport its witnesses through the Riesz map.
+  have hprecompose :
+      subdifferential (fun y' : Y ↦ f (-L.adjoint y')) y =
+        (-L.adjoint).dualMap '' subdifferential f (-L.adjoint y) := by
+    simpa using
+      (subdifferential_precompose_affineMap_eq
+        (f := f) (φ := (-L.adjoint).toAffineMap) (x := y) hconvex hy)
+  ext z
+  constructor
+  · intro hz
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hprecompose] at hz
+    rcases hz with ⟨g, hg, hgz⟩
+    refine ⟨dual_to_vector g, ?_, ?_⟩
+    · -- The owner witness becomes a Euclidean subgradient at the pulled-back point.
+      exact dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential hg
+    · -- Compare both vectors after applying `toDualMap`, where the affine pullback identity is
+      -- already owner-side.
+      apply (toDualMap ℝ Y).injective
+      ext w
+      exact congrArg (fun φ : Module.Dual ℝ Y ↦ φ w) <| calc
+        (toDualMap ℝ Y ((-L) (dual_to_vector g)) : Module.Dual ℝ Y) =
+            (-L.adjoint).dualMap (toDualMap ℝ X (dual_to_vector g)) := by
+              symm
+              simpa using
+                (dualMap_toDualMap_eq_toDualMap_adjoint
+                  (L := -L.adjoint) (y := dual_to_vector g))
+        _ = (-L.adjoint).dualMap g := by rw [toDualMap_dual_to_vector]
+        _ = (toDualMap ℝ Y z : Module.Dual ℝ Y) := hgz
+  · rintro ⟨x, hx, rfl⟩
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hprecompose]
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hx
+    refine ⟨(toDualMap ℝ X x : Module.Dual ℝ X), hx, ?_⟩
+    simpa using
+      (dualMap_toDualMap_eq_toDualMap_adjoint (L := -L.adjoint) (y := x))
+
+/-- The Euclidean subdifferential of the sum of two convex functions is the Minkowski sum of
+their Euclidean subdifferentials at a point in both finite-domain interiors. -/
+lemma euclideanSubdifferential_add_eq_sum_of_mem_interiors
+    (f₁ f₂ : Y → EReal) (x : Y)
+    (hconvex₁ : is_convex_function f₁)
+    (hconvex₂ : is_convex_function f₂)
+    (hx₁ : x ∈ interior (finite_domain f₁))
+    (hx₂ : x ∈ interior (finite_domain f₂)) :
+    euclideanSubdifferential (f₁ + f₂) x =
+      euclideanSubdifferential f₁ x + euclideanSubdifferential f₂ x := by
+  -- Transport the owner two-term sum rule through the Riesz representation on each witness.
+  have hsum :
+      subdifferential (f₁ + f₂) x =
+        subdifferential f₁ x + subdifferential f₂ x := by
+    simpa using
+      (subdifferential_add_eq_sum_subdifferential_of_mem_interiors
+        f₁ f₂ x hconvex₁ hconvex₂ hx₁ hx₂)
+  ext z
+  constructor
+  · intro hz
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add] at hz
+    rcases hz with ⟨g₁, hg₁, g₂, hg₂, hgz⟩
+    refine ⟨dual_to_vector g₁, ?_, dual_to_vector g₂, ?_, ?_⟩
+    · -- Each owner witness becomes a Euclidean witness for the corresponding summand.
+      exact dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential hg₁
+    · exact dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential hg₂
+    · -- Compare sums after applying `toDualMap`, where addition is linear.
+      apply (toDualMap ℝ Y).injective
+      ext w
+      exact congrArg (fun φ : Module.Dual ℝ Y ↦ φ w) <| calc
+        ((toDualMap ℝ Y (dual_to_vector g₁ + dual_to_vector g₂) : StrongDual ℝ Y) :
+            Module.Dual ℝ Y) =
+            (toDualMap ℝ Y (dual_to_vector g₁) : Module.Dual ℝ Y) +
+              (toDualMap ℝ Y (dual_to_vector g₂) : Module.Dual ℝ Y) := by
+                simp
+        _ = g₁ + g₂ := by rw [toDualMap_dual_to_vector, toDualMap_dual_to_vector]
+        _ = (toDualMap ℝ Y z : Module.Dual ℝ Y) := hgz
+  · rw [Set.mem_add]
+    rintro ⟨z₁, hz₁, z₂, hz₂, rfl⟩
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add]
+    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hz₁ hz₂
+    refine ⟨(toDualMap ℝ Y z₁ : Module.Dual ℝ Y), hz₁,
+      (toDualMap ℝ Y z₂ : Module.Dual ℝ Y), hz₂, ?_⟩
+    ext w
+    simp
+
+end
 
 end

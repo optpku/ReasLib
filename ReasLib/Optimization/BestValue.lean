@@ -29,6 +29,19 @@ objective values `f (x^n)` over all indices `n = 0, 1, …, k`. -/
 def best_achieved_function_value (f : E → α) (x : ℕ → E) (k : ℕ) : α :=
   ((Finset.range (k + 1)).image fun n ↦ f (x n)).min' (objective_value_prefix_nonempty f x k)
 
+/-- Extending the prefix by one iterate takes the minimum of the previous best objective
+value and the objective at the new iterate. -/
+theorem best_achieved_function_value_succ (f : E → α) (x : ℕ → E) (k : ℕ) :
+    best_achieved_function_value f x (k + 1) =
+      min (best_achieved_function_value f x k) (f (x (k + 1))) := by
+  have hprefix :
+      (Finset.range (k + 1 + 1)).image (fun n ↦ f (x n)) =
+        insert (f (x (k + 1))) ((Finset.range (k + 1)).image fun n ↦ f (x n)) := by
+    rw [Finset.range_add_one, Finset.image_insert]
+  simpa only [best_achieved_function_value, hprefix, min_comm] using
+    Finset.min'_insert (f (x (k + 1))) ((Finset.range (k + 1)).image fun n ↦ f (x n))
+      (objective_value_prefix_nonempty f x k)
+
 /-- The best achieved function value through iteration `k` is the infimum over the
 indices from zero through `k`, inclusive. -/
 theorem best_achieved_function_value_eq_inf'
@@ -63,6 +76,25 @@ theorem best_achieved_function_value_le_objective_value
 theorem best_achieved_function_value_le_current (f : E → α) (x : ℕ → E) (k : ℕ) :
     best_achieved_function_value f x k ≤ f (x k) :=
   best_achieved_function_value_le_objective_value f x k k (by simp)
+
+/-- If the objective values along `x` are antitone, the current objective value is
+a lower bound for their minimum over indices `0, …, k`. -/
+lemma current_le_best_achieved_function_value_of_antitone
+    {φ : E → α} {x : ℕ → E} (hanti : Antitone (fun n ↦ φ (x n))) (k : ℕ) :
+    φ (x k) ≤ best_achieved_function_value φ x k := by
+  unfold best_achieved_function_value
+  apply Finset.le_min'
+  intro y hy
+  rcases Finset.mem_image.mp hy with ⟨n, hn, rfl⟩
+  exact hanti (Nat.lt_succ_iff.mp (Finset.mem_range.mp hn))
+
+/-- If the objective values along `x` are antitone, the current objective value
+equals their minimum over indices `0, …, k`. -/
+lemma current_eq_best_achieved_function_value_of_antitone
+    {φ : E → α} {x : ℕ → E} (hanti : Antitone (fun n ↦ φ (x n))) (k : ℕ) :
+    φ (x k) = best_achieved_function_value φ x k :=
+  le_antisymm (current_le_best_achieved_function_value_of_antitone hanti k)
+    (best_achieved_function_value_le_current φ x k)
 
 /-- Extending the prefix of iterates from `k` to `k + 1` cannot increase the minimum
 objective value attained in the prefix. -/

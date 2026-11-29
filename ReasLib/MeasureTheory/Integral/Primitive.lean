@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Convex.Function
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -263,3 +266,14 @@ lemma strictConvexOn_univ_primitive (ψ : ℝ → ℝ) (hψstrict : StrictMono �
     primitive_jensen_lt ψ x y a hψstrict hxy ha (by nlinarith)
 
 end intervalIntegral
+
+namespace MeasureTheory
+
+/-- The oriented primitive `x ↦ ∫ t in 0..x, f t` has derivative `f x` Lebesgue-almost everywhere
+for locally Lebesgue-integrable `f`. -/
+theorem LocallyIntegrable.ae_deriv_integral_from_zero {f : ℝ → ℝ} (hf : LocallyIntegrable f volume) :
+    ∀ᵐ x ∂volume, deriv (fun x ↦ ∫ t in (0 : ℝ)..x, f t) x = f x := by
+  filter_upwards [LocallyIntegrable.ae_hasDerivAt_integral hf] with x hx
+  exact (hx 0).deriv
+
+end MeasureTheory

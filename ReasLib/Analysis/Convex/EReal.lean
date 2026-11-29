@@ -8,6 +8,8 @@ import ReasLib.Analysis.Convex.ConvexHull
 import ReasLib.Analysis.Convex.Function
 import ReasLib.Analysis.Convex.Segment
 import ReasLib.Data.EReal.Supremum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -23,6 +25,21 @@ variable {H : Type u}
 def IsConvex [AddCommMonoid H] [Module ℝ H] (f : H → EReal) : Prop :=
   ∀ ⦃x y : H⦄ ⦃a : ℝ⦄, 0 ≤ a → a ≤ 1 →
     f (a • x + (1 - a) • y) ≤ (a : EReal) * f x + (1 - a : EReal) * f y
+
+/-- Jensen convexity on a real module is equivalent to the inequality for two
+nonnegative weights whose sum is one. -/
+theorem isConvex_iff_two_weights [AddCommMonoid H] [Module ℝ H] (f : H → EReal) :
+    IsConvex f ↔ ∀ ⦃x y : H⦄ ⦃a b : ℝ⦄,
+      0 ≤ a → 0 ≤ b → a + b = 1 →
+        f (a • x + b • y) ≤ (a : EReal) * f x + (b : EReal) * f y := by
+  constructor
+  · intro hf x y a b ha hb hab
+    have hb' : b = 1 - a := by linarith
+    have ha₁ : a ≤ 1 := by linarith
+    rw [hb']
+    exact hf (x := x) (y := y) ha ha₁
+  · intro hf x y a ha ha₁
+    exact hf (x := x) (y := y) ha (sub_nonneg.mpr ha₁) (by ring)
 
 /-- Precomposition with a real linear map preserves Jensen convexity of an
 extended-real-valued function. -/
@@ -301,6 +318,11 @@ private theorem convex_le_of_isConvex [AddCommMonoid H] [Module ℝ H]
     change Convex ℝ (realSublevelSet f ξ)
     exact convex_lowerLevelSet_of_convex_epigraph f hconv_epi ξ
   · simpa using (convex_univ : Convex ℝ (Set.univ : Set H))
+
+/-- Every real sublevel set of a Jensen-convex extended-real-valued function is convex. -/
+theorem IsConvex.convex_realSublevelSet [AddCommMonoid H] [Module ℝ H]
+    {f : H → EReal} (hf : IsConvex f) (α : ℝ) : Convex ℝ (realSublevelSet f α) :=
+  convex_le_of_isConvex hf α
 
 /-- A Jensen-convex extended-real-valued function has the same supremum on a set and on
 its convex hull. -/

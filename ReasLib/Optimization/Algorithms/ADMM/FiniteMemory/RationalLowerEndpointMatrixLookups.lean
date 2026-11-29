@@ -2,10 +2,12 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointMatrixData
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEndpointMatrixLookups
 
 /-! Exact rational entries of the matrix and interpolation weight candidates for
-the memory-eight ADMM certificate at the lower endpoint `47/25`, including the
-descent candidate and the two zero-padded embeddings of the storage candidate. -/
+the memory-eight ADMM certificates at the lower endpoints `187/100` and `47/25`,
+including the descent candidates and the two zero-padded embeddings of each
+storage candidate. -/
 
 public section
 
@@ -9833,3 +9835,9181 @@ at row `(9, 1)` and column `(9, 1)`. -/
 @[simp] theorem lookup_current_19_19 : currentPadding literalP (9, 1) (9, 1) = 0 := rfl
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge
+
+namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
+
+/-- The interpolation weights at the two endpoints agree for every block and ordered index pair. -/
+@[simp] theorem literalMu_eq_upper (b : Block) (i j : Option (Fin 8)) :
+    literalMu b i j = _root_.ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.MatrixBridge.literalMu b i j := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_0_0 : literalQ (0, 0) (0, 0) = (-1318570641 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_0_1 : literalQ (0, 0) (0, 1) = (-151687961 / 60000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_0_2 : literalQ (0, 0) (1, 0) = (329642687 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_0_3 : literalQ (0, 0) (1, 1) = (-353760691003 / 3000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_0_4 : literalQ (0, 0) (2, 0) = (2115751507 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_0_5 : literalQ (0, 0) (2, 1) = (-102148626547 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_0_6 : literalQ (0, 0) (3, 0) = (-879786787 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_0_7 : literalQ (0, 0) (3, 1) = (-2831590373 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_0_8 : literalQ (0, 0) (4, 0) = (14475517 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_0_9 : literalQ (0, 0) (4, 1) = (18026141939 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_0_10 : literalQ (0, 0) (5, 0) = (-3946811 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_0_11 : literalQ (0, 0) (5, 1) = (-5173656769 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_0_12 : literalQ (0, 0) (6, 0) = (-6718783 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_0_13 : literalQ (0, 0) (6, 1) = (4265468439 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_0_14 : literalQ (0, 0) (7, 0) = (4605209 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_0_15 : literalQ (0, 0) (7, 1) = (-2795222367 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_0_16 : literalQ (0, 0) (8, 0) = (2926571 / 2500000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_0_17 : literalQ (0, 0) (8, 1) = (-160919473 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_0_18 : literalQ (0, 0) (9, 0) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_0_19 : literalQ (0, 0) (9, 1) = (158403463 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_1_0 : literalQ (0, 1) (0, 0) = (-151687961 / 60000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_1_1 : literalQ (0, 1) (0, 1) = (-1316570641 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_1_2 : literalQ (0, 1) (1, 0) = (263709857 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_1_3 : literalQ (0, 1) (1, 1) = (16741429033 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_1_4 : literalQ (0, 1) (2, 0) = (-1325198677 / 60000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_1_5 : literalQ (0, 1) (2, 1) = (8463006461 / 80000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_1_6 : literalQ (0, 1) (3, 0) = (-439893531 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_1_7 : literalQ (0, 1) (3, 1) = (-2831435519 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_1_8 : literalQ (0, 1) (4, 0) = (1130897 / 312500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_1_9 : literalQ (0, 1) (4, 1) = (7210485103 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_1_10 : literalQ (0, 1) (5, 0) = (-9867079 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_1_11 : literalQ (0, 1) (5, 1) = (-5173475151 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_1_12 : literalQ (0, 1) (6, 0) = (-13437647 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_1_13 : literalQ (0, 1) (6, 1) = (16663563 / 7812500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_1_14 : literalQ (0, 1) (7, 0) = (1842069 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_1_15 : literalQ (0, 1) (7, 1) = (-733903059 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_1_16 : literalQ (0, 1) (8, 0) = (23412401 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_1_17 : literalQ (0, 1) (8, 1) = (4064294333 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_1_18 : literalQ (0, 1) (9, 0) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(0, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_1_19 : literalQ (0, 1) (9, 1) = (79248581 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_2_0 : literalQ (1, 0) (0, 0) = (329642687 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_2_1 : literalQ (1, 0) (0, 1) = (263709857 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_2_2 : literalQ (1, 0) (1, 0) = (-107 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_2_3 : literalQ (1, 0) (1, 1) = (1038465828209 / 6000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_2_4 : literalQ (1, 0) (2, 0) = (-135234443 / 2500000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_2_5 : literalQ (1, 0) (2, 1) = (153842411347 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_2_6 : literalQ (1, 0) (3, 0) = (-31 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_2_7 : literalQ (1, 0) (3, 1) = (270468897 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_2_8 : literalQ (1, 0) (4, 0) = (-11045911 / 1250000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_2_9 : literalQ (1, 0) (4, 1) = (-35346909 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_2_10 : literalQ (1, 0) (5, 0) = (-11 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_2_11 : literalQ (1, 0) (5, 1) = (176734521 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_2_12 : literalQ (1, 0) (6, 0) = (-3311327 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_2_13 : literalQ (1, 0) (6, 1) = (-827829 / 1000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_2_14 : literalQ (1, 0) (7, 0) = (-51 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_2_15 : literalQ (1, 0) (7, 1) = (16556533 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_2_16 : literalQ (1, 0) (8, 0) = (-14331701 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_2_17 : literalQ (1, 0) (8, 1) = (-14331599 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_2_18 : literalQ (1, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_2_19 : literalQ (1, 0) (9, 1) = (14331701 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_3_0 : literalQ (1, 1) (0, 0) = (-353760691003 / 3000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_3_1 : literalQ (1, 1) (0, 1) = (16741429033 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_3_2 : literalQ (1, 1) (1, 0) = (1038465828209 / 6000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_3_3 : literalQ (1, 1) (1, 1) = (114915633551 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_3_4 : literalQ (1, 1) (2, 0) = (-231765545189 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_3_5 : literalQ (1, 1) (2, 1) = (-9264425781 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_3_6 : literalQ (1, 1) (3, 0) = (21994665143 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_3_7 : literalQ (1, 1) (3, 1) = (-199479299437 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_3_8 : literalQ (1, 1) (4, 0) = (25811591813 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_3_9 : literalQ (1, 1) (4, 1) = (-469229 / 312500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_3_10 : literalQ (1, 1) (5, 0) = (246675853 / 250000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_3_11 : literalQ (1, 1) (5, 1) = (-181619241 / 16000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_3_12 : literalQ (1, 1) (6, 0) = (2219920149 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_3_13 : literalQ (1, 1) (6, 1) = (-292447917 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_3_14 : literalQ (1, 1) (7, 0) = (-921029077 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_3_15 : literalQ (1, 1) (7, 1) = (-590542153 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_3_16 : literalQ (1, 1) (8, 0) = (169378379 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_3_17 : literalQ (1, 1) (8, 1) = (-34607133 / 50000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_3_18 : literalQ (1, 1) (9, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(1, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_3_19 : literalQ (1, 1) (9, 1) = (-2838525249 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_4_0 : literalQ (2, 0) (0, 0) = (2115751507 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_4_1 : literalQ (2, 0) (0, 1) = (-1325198677 / 60000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_4_2 : literalQ (2, 0) (1, 0) = (-135234443 / 2500000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_4_3 : literalQ (2, 0) (1, 1) = (-231765545189 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_4_4 : literalQ (2, 0) (2, 0) = (-1033875963 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_4_5 : literalQ (2, 0) (2, 1) = (-2067751659 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_4_6 : literalQ (2, 0) (3, 0) = (1033875963 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_4_7 : literalQ (2, 0) (3, 1) = (13440417273 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_4_8 : literalQ (2, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_4_9 : literalQ (2, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_4_10 : literalQ (2, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_4_11 : literalQ (2, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_4_12 : literalQ (2, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_4_13 : literalQ (2, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_4_14 : literalQ (2, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_4_15 : literalQ (2, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_4_16 : literalQ (2, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_4_17 : literalQ (2, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_4_18 : literalQ (2, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_4_19 : literalQ (2, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_5_0 : literalQ (2, 1) (0, 0) = (-102148626547 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_5_1 : literalQ (2, 1) (0, 1) = (8463006461 / 80000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_5_2 : literalQ (2, 1) (1, 0) = (153842411347 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_5_3 : literalQ (2, 1) (1, 1) = (-9264425781 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_5_4 : literalQ (2, 1) (2, 0) = (-2067751659 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_5_5 : literalQ (2, 1) (2, 1) = (-4135503591 / 40000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_5_6 : literalQ (2, 1) (3, 0) = (1033875963 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_5_7 : literalQ (2, 1) (3, 1) = (13440387519 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_5_8 : literalQ (2, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_5_9 : literalQ (2, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_5_10 : literalQ (2, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_5_11 : literalQ (2, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_5_12 : literalQ (2, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_5_13 : literalQ (2, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_5_14 : literalQ (2, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_5_15 : literalQ (2, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_5_16 : literalQ (2, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_5_17 : literalQ (2, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_5_18 : literalQ (2, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(2, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_5_19 : literalQ (2, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_6_0 : literalQ (3, 0) (0, 0) = (-879786787 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_6_1 : literalQ (3, 0) (0, 1) = (-439893531 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_6_2 : literalQ (3, 0) (1, 0) = (-31 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_6_3 : literalQ (3, 0) (1, 1) = (21994665143 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_6_4 : literalQ (3, 0) (2, 0) = (1033875963 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_6_5 : literalQ (3, 0) (2, 1) = (1033875963 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_6_6 : literalQ (3, 0) (3, 0) = (-30817829 / 2000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_6_7 : literalQ (3, 0) (3, 1) = (-671026501 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_6_8 : literalQ (3, 0) (4, 0) = (30817829 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_6_9 : literalQ (3, 0) (4, 1) = (1001633861 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_6_10 : literalQ (3, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_6_11 : literalQ (3, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_6_12 : literalQ (3, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_6_13 : literalQ (3, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_6_14 : literalQ (3, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_6_15 : literalQ (3, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_6_16 : literalQ (3, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_6_17 : literalQ (3, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_6_18 : literalQ (3, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_6_19 : literalQ (3, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_7_0 : literalQ (3, 1) (0, 0) = (-2831590373 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_7_1 : literalQ (3, 1) (0, 1) = (-2831435519 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_7_2 : literalQ (3, 1) (1, 0) = (270468897 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_7_3 : literalQ (3, 1) (1, 1) = (-199479299437 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_7_4 : literalQ (3, 1) (2, 0) = (13440417273 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_7_5 : literalQ (3, 1) (2, 1) = (13440387519 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_7_6 : literalQ (3, 1) (3, 0) = (-671026501 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_7_7 : literalQ (3, 1) (3, 1) = (74538294281 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_7_8 : literalQ (3, 1) (4, 0) = (30817829 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_7_9 : literalQ (3, 1) (4, 1) = (400631777 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_7_10 : literalQ (3, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_7_11 : literalQ (3, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_7_12 : literalQ (3, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_7_13 : literalQ (3, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_7_14 : literalQ (3, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_7_15 : literalQ (3, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_7_16 : literalQ (3, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_7_17 : literalQ (3, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_7_18 : literalQ (3, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(3, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_7_19 : literalQ (3, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_8_0 : literalQ (4, 0) (0, 0) = (14475517 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_8_1 : literalQ (4, 0) (0, 1) = (1130897 / 312500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_8_2 : literalQ (4, 0) (1, 0) = (-11045911 / 1250000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_8_3 : literalQ (4, 0) (1, 1) = (25811591813 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_8_4 : literalQ (4, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_8_5 : literalQ (4, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_8_6 : literalQ (4, 0) (3, 0) = (30817829 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_8_7 : literalQ (4, 0) (3, 1) = (30817829 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_8_8 : literalQ (4, 0) (4, 0) = (-24866077 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_8_9 : literalQ (4, 0) (4, 1) = (-81137 / 6400000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_8_10 : literalQ (4, 0) (5, 0) = (24866077 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_8_11 : literalQ (4, 0) (5, 1) = (323273269 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_8_12 : literalQ (4, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_8_13 : literalQ (4, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_8_14 : literalQ (4, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_8_15 : literalQ (4, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_8_16 : literalQ (4, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_8_17 : literalQ (4, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_8_18 : literalQ (4, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_8_19 : literalQ (4, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_9_0 : literalQ (4, 1) (0, 0) = (18026141939 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_9_1 : literalQ (4, 1) (0, 1) = (7210485103 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_9_2 : literalQ (4, 1) (1, 0) = (-35346909 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_9_3 : literalQ (4, 1) (1, 1) = (-469229 / 312500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_9_4 : literalQ (4, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_9_5 : literalQ (4, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_9_6 : literalQ (4, 1) (3, 0) = (1001633861 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_9_7 : literalQ (4, 1) (3, 1) = (400631777 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_9_8 : literalQ (4, 1) (4, 0) = (-81137 / 6400000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_9_9 : literalQ (4, 1) (4, 1) = (1686508043 / 200000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_9_10 : literalQ (4, 1) (5, 0) = (24866077 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_9_11 : literalQ (4, 1) (5, 1) = (323259001 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_9_12 : literalQ (4, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_9_13 : literalQ (4, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_9_14 : literalQ (4, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_9_15 : literalQ (4, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_9_16 : literalQ (4, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_9_17 : literalQ (4, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_9_18 : literalQ (4, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(4, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_9_19 : literalQ (4, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_10_0 : literalQ (5, 0) (0, 0) = (-3946811 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_10_1 : literalQ (5, 0) (0, 1) = (-9867079 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_10_2 : literalQ (5, 0) (1, 0) = (-11 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_10_3 : literalQ (5, 0) (1, 1) = (246675853 / 250000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_10_4 : literalQ (5, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_10_5 : literalQ (5, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_10_6 : literalQ (5, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_10_7 : literalQ (5, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_10_8 : literalQ (5, 0) (4, 0) = (24866077 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_10_9 : literalQ (5, 0) (4, 1) = (24866077 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_10_10 : literalQ (5, 0) (5, 0) = (-7499511 / 2500000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_10_11 : literalQ (5, 0) (5, 1) = (-21944979 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_10_12 : literalQ (5, 0) (6, 0) = (7499511 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_10_13 : literalQ (5, 0) (6, 1) = (390265761 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_10_14 : literalQ (5, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_10_15 : literalQ (5, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_10_16 : literalQ (5, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_10_17 : literalQ (5, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_10_18 : literalQ (5, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_10_19 : literalQ (5, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_11_0 : literalQ (5, 1) (0, 0) = (-5173656769 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_11_1 : literalQ (5, 1) (0, 1) = (-5173475151 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_11_2 : literalQ (5, 1) (1, 0) = (176734521 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_11_3 : literalQ (5, 1) (1, 1) = (-181619241 / 16000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_11_4 : literalQ (5, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_11_5 : literalQ (5, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_11_6 : literalQ (5, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_11_7 : literalQ (5, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_11_8 : literalQ (5, 1) (4, 0) = (323273269 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_11_9 : literalQ (5, 1) (4, 1) = (323259001 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_11_10 : literalQ (5, 1) (5, 0) = (-21944979 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_11_11 : literalQ (5, 1) (5, 1) = (663446499 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_11_12 : literalQ (5, 1) (6, 0) = (7499511 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_11_13 : literalQ (5, 1) (6, 1) = (97493643 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_11_14 : literalQ (5, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_11_15 : literalQ (5, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_11_16 : literalQ (5, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_11_17 : literalQ (5, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_11_18 : literalQ (5, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(5, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_11_19 : literalQ (5, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_12_0 : literalQ (6, 0) (0, 0) = (-6718783 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_12_1 : literalQ (6, 0) (0, 1) = (-13437647 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_12_2 : literalQ (6, 0) (1, 0) = (-3311327 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_12_3 : literalQ (6, 0) (1, 1) = (2219920149 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_12_4 : literalQ (6, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_12_5 : literalQ (6, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_12_6 : literalQ (6, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_12_7 : literalQ (6, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_12_8 : literalQ (6, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_12_9 : literalQ (6, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_12_10 : literalQ (6, 0) (5, 0) = (7499511 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_12_11 : literalQ (6, 0) (5, 1) = (7499511 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_12_12 : literalQ (6, 0) (6, 0) = (-3843 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_12_13 : literalQ (6, 0) (6, 1) = (-6000921 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_12_14 : literalQ (6, 0) (7, 0) = (3843 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_12_15 : literalQ (6, 0) (7, 1) = (73917 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_12_16 : literalQ (6, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_12_17 : literalQ (6, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_12_18 : literalQ (6, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_12_19 : literalQ (6, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_13_0 : literalQ (6, 1) (0, 0) = (4265468439 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_13_1 : literalQ (6, 1) (0, 1) = (16663563 / 7812500000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_13_2 : literalQ (6, 1) (1, 0) = (-827829 / 1000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_13_3 : literalQ (6, 1) (1, 1) = (-292447917 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_13_4 : literalQ (6, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_13_5 : literalQ (6, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_13_6 : literalQ (6, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_13_7 : literalQ (6, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_13_8 : literalQ (6, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_13_9 : literalQ (6, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_13_10 : literalQ (6, 1) (5, 0) = (390265761 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_13_11 : literalQ (6, 1) (5, 1) = (97493643 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_13_12 : literalQ (6, 1) (6, 0) = (-6000921 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_13_13 : literalQ (6, 1) (6, 1) = (326180691 / 125000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_13_14 : literalQ (6, 1) (7, 0) = (3843 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_13_15 : literalQ (6, 1) (7, 1) = (49959 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_13_16 : literalQ (6, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_13_17 : literalQ (6, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_13_18 : literalQ (6, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(6, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_13_19 : literalQ (6, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_14_0 : literalQ (7, 0) (0, 0) = (4605209 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_14_1 : literalQ (7, 0) (0, 1) = (1842069 / 4000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_14_2 : literalQ (7, 0) (1, 0) = (-51 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_14_3 : literalQ (7, 0) (1, 1) = (-921029077 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_14_4 : literalQ (7, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_14_5 : literalQ (7, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_14_6 : literalQ (7, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_14_7 : literalQ (7, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_14_8 : literalQ (7, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_14_9 : literalQ (7, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_14_10 : literalQ (7, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_14_11 : literalQ (7, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_14_12 : literalQ (7, 0) (6, 0) = (3843 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_14_13 : literalQ (7, 0) (6, 1) = (3843 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_14_14 : literalQ (7, 0) (7, 0) = (-9214159 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_14_15 : literalQ (7, 0) (7, 1) = (30132277 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_14_16 : literalQ (7, 0) (8, 0) = (9214159 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_14_17 : literalQ (7, 0) (8, 1) = (4344890173 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_14_18 : literalQ (7, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_14_19 : literalQ (7, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_15_0 : literalQ (7, 1) (0, 0) = (-2795222367 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_15_1 : literalQ (7, 1) (0, 1) = (-733903059 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_15_2 : literalQ (7, 1) (1, 0) = (16556533 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_15_3 : literalQ (7, 1) (1, 1) = (-590542153 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_15_4 : literalQ (7, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_15_5 : literalQ (7, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_15_6 : literalQ (7, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_15_7 : literalQ (7, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_15_8 : literalQ (7, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_15_9 : literalQ (7, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_15_10 : literalQ (7, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_15_11 : literalQ (7, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_15_12 : literalQ (7, 1) (6, 0) = (73917 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_15_13 : literalQ (7, 1) (6, 1) = (49959 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_15_14 : literalQ (7, 1) (7, 0) = (30132277 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_15_15 : literalQ (7, 1) (7, 1) = (-921081559 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_15_16 : literalQ (7, 1) (8, 0) = (9214159 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_15_17 : literalQ (7, 1) (8, 1) = (119784067 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_15_18 : literalQ (7, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(7, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_15_19 : literalQ (7, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_16_0 : literalQ (8, 0) (0, 0) = (2926571 / 2500000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_16_1 : literalQ (8, 0) (0, 1) = (23412401 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_16_2 : literalQ (8, 0) (1, 0) = (-14331701 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_16_3 : literalQ (8, 0) (1, 1) = (169378379 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_16_4 : literalQ (8, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_16_5 : literalQ (8, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_16_6 : literalQ (8, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_16_7 : literalQ (8, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_16_8 : literalQ (8, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_16_9 : literalQ (8, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_16_10 : literalQ (8, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_16_11 : literalQ (8, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_16_12 : literalQ (8, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_16_13 : literalQ (8, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_16_14 : literalQ (8, 0) (7, 0) = (9214159 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_16_15 : literalQ (8, 0) (7, 1) = (9214159 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_16_16 : literalQ (8, 0) (8, 0) = (-9147513 / 5000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_16_17 : literalQ (8, 0) (8, 1) = (-22901567 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_16_18 : literalQ (8, 0) (9, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_16_19 : literalQ (8, 0) (9, 1) = (237929037 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_17_0 : literalQ (8, 1) (0, 0) = (-160919473 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_17_1 : literalQ (8, 1) (0, 1) = (4064294333 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_17_2 : literalQ (8, 1) (1, 0) = (-14331599 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_17_3 : literalQ (8, 1) (1, 1) = (-34607133 / 50000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_17_4 : literalQ (8, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_17_5 : literalQ (8, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_17_6 : literalQ (8, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_17_7 : literalQ (8, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_17_8 : literalQ (8, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_17_9 : literalQ (8, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_17_10 : literalQ (8, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_17_11 : literalQ (8, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_17_12 : literalQ (8, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_17_13 : literalQ (8, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_17_14 : literalQ (8, 1) (7, 0) = (4344890173 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_17_15 : literalQ (8, 1) (7, 1) = (119784067 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_17_16 : literalQ (8, 1) (8, 0) = (-22901567 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_17_17 : literalQ (8, 1) (8, 1) = (-1027870767 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_17_18 : literalQ (8, 1) (9, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(8, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_17_19 : literalQ (8, 1) (9, 1) = (118917669 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_18_0 : literalQ (9, 0) (0, 0) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_18_1 : literalQ (9, 0) (0, 1) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_18_2 : literalQ (9, 0) (1, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_18_3 : literalQ (9, 0) (1, 1) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_18_4 : literalQ (9, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_18_5 : literalQ (9, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_18_6 : literalQ (9, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_18_7 : literalQ (9, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_18_8 : literalQ (9, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_18_9 : literalQ (9, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_18_10 : literalQ (9, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_18_11 : literalQ (9, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_18_12 : literalQ (9, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_18_13 : literalQ (9, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_18_14 : literalQ (9, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_18_15 : literalQ (9, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_18_16 : literalQ (9, 0) (8, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_18_17 : literalQ (9, 0) (8, 1) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_18_18 : literalQ (9, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_18_19 : literalQ (9, 0) (9, 1) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalQ_19_0 : literalQ (9, 1) (0, 0) = (158403463 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalQ_19_1 : literalQ (9, 1) (0, 1) = (79248581 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalQ_19_2 : literalQ (9, 1) (1, 0) = (14331701 / 20000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalQ_19_3 : literalQ (9, 1) (1, 1) = (-2838525249 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalQ_19_4 : literalQ (9, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalQ_19_5 : literalQ (9, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalQ_19_6 : literalQ (9, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalQ_19_7 : literalQ (9, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalQ_19_8 : literalQ (9, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalQ_19_9 : literalQ (9, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalQ_19_10 : literalQ (9, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalQ_19_11 : literalQ (9, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalQ_19_12 : literalQ (9, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalQ_19_13 : literalQ (9, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalQ_19_14 : literalQ (9, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalQ_19_15 : literalQ (9, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalQ_19_16 : literalQ (9, 1) (8, 0) = (237929037 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalQ_19_17 : literalQ (9, 1) (8, 1) = (118917669 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_literalQ_19_18 : literalQ (9, 1) (9, 0) = (-9147513 / 10000000000) := rfl
+
+/-- Exact entry of the candidate supply matrix
+at row `(9, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_literalQ_19_19 : literalQ (9, 1) (9, 1) = (795833631 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(0, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_0_0 : literalAction (0, 0) 0 = (-2907189 / 2000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(0, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_0_1 : literalAction (0, 0) 1 = (-635472137201 / 3000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(0, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_1_0 : literalAction (0, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(0, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_1_1 : literalAction (0, 1) 1 = (-546092173 / 250000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(1, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_2_0 : literalAction (1, 0) 0 = (2907189 / 2000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(1, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_2_1 : literalAction (1, 0) 1 = (2681647767491 / 6000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(1, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_3_0 : literalAction (1, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(1, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_3_1 : literalAction (1, 1) 1 = (4368729343 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(2, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_4_0 : literalAction (2, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(2, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_4_1 : literalAction (2, 0) 1 = (-351955187287 / 1500000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(2, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_5_0 : literalAction (2, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(2, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_5_1 : literalAction (2, 1) 1 = (8975943713 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(3, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_6_0 : literalAction (3, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(3, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_6_1 : literalAction (3, 0) 1 = (-14407240903 / 1000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(3, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_7_0 : literalAction (3, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(3, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_7_1 : literalAction (3, 1) 1 = (-3779059999 / 200000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(4, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_8_0 : literalAction (4, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(4, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_8_1 : literalAction (4, 0) 1 = (23749481151 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(4, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_9_0 : literalAction (4, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(4, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_9_1 : literalAction (4, 1) 1 = (3285257327 / 125000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(5, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_10_0 : literalAction (5, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(5, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_10_1 : literalAction (5, 0) 1 = (-1121803463 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(5, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_11_0 : literalAction (5, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(5, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_11_1 : literalAction (5, 1) 1 = (-29359076857 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(6, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_12_0 : literalAction (6, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(6, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_12_1 : literalAction (6, 0) 1 = (773891833 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(6, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_13_0 : literalAction (6, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(6, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_13_1 : literalAction (6, 1) 1 = (8704996047 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(7, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_14_0 : literalAction (7, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(7, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_14_1 : literalAction (7, 0) 1 = (1839626899 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(7, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_15_0 : literalAction (7, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(7, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_15_1 : literalAction (7, 1) 1 = (-4818400763 / 2000000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(8, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_16_0 : literalAction (8, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(8, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_16_1 : literalAction (8, 0) 1 = (-148194321 / 400000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(8, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_17_0 : literalAction (8, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(8, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_17_1 : literalAction (8, 1) 1 = (245471721 / 500000000000) := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(9, 0)` and column `0`. -/
+@[simp] theorem lookup_literalAction_18_0 : literalAction (9, 0) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(9, 0)` and column `1`. -/
+@[simp] theorem lookup_literalAction_18_1 : literalAction (9, 0) 1 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(9, 1)` and column `0`. -/
+@[simp] theorem lookup_literalAction_19_0 : literalAction (9, 1) 0 = 0 := rfl
+
+/-- Exact entry of the candidate supply action on the constant modes
+at row `(9, 1)` and column `1`. -/
+@[simp] theorem lookup_literalAction_19_1 : literalAction (9, 1) 1 = (29645671 / 80000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(0, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_0_0 : literalPrefix (0, 0) 0 = (2907189 / 2000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(0, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_0_1 : literalPrefix (0, 0) 1 = (635472137201 / 3000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(0, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_1_0 : literalPrefix (0, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(0, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_1_1 : literalPrefix (0, 1) 1 = (546092173 / 250000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(1, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_2_0 : literalPrefix (1, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(1, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_2_1 : literalPrefix (1, 0) 1 = (-1410703493089 / 6000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(1, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_3_0 : literalPrefix (1, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(1, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_3_1 : literalPrefix (1, 1) 1 = (8041 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(2, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_4_0 : literalPrefix (2, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(2, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_4_1 : literalPrefix (2, 0) 1 = (-960914647 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(2, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_5_0 : literalPrefix (2, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(2, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_5_1 : literalPrefix (2, 1) 1 = (-1121991959 / 250000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(3, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_6_0 : literalPrefix (3, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(3, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_6_1 : literalPrefix (3, 0) 1 = (27853567159 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(3, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_7_0 : literalPrefix (3, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(3, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_7_1 : literalPrefix (3, 1) 1 = (14407332159 / 1000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(4, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_8_0 : literalPrefix (4, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(4, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_8_1 : literalPrefix (4, 0) 1 = (513010751 / 250000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(4, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_9_0 : literalPrefix (4, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(4, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_9_1 : literalPrefix (4, 1) 1 = (-11874726457 / 1000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(5, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_10_0 : literalPrefix (5, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(5, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_10_1 : literalPrefix (5, 0) 1 = (9713103323 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(5, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_11_0 : literalPrefix (5, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(5, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_11_1 : literalPrefix (5, 1) 1 = (5609623943 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(6, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_12_0 : literalPrefix (6, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(6, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_12_1 : literalPrefix (6, 0) 1 = (6617535991 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(6, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_13_0 : literalPrefix (6, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(6, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_13_1 : literalPrefix (6, 1) 1 = (-386921513 / 250000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(7, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_14_0 : literalPrefix (7, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(7, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_14_1 : literalPrefix (7, 0) 1 = (-148194321 / 400000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(7, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_15_0 : literalPrefix (7, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(7, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_15_1 : literalPrefix (7, 1) 1 = (1723028659 / 2000000000000) := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(8, 0)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_16_0 : literalPrefix (8, 0) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(8, 0)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_16_1 : literalPrefix (8, 0) 1 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(8, 1)` and column `0`. -/
+@[simp] theorem lookup_literalPrefix_17_0 : literalPrefix (8, 1) 0 = 0 := rfl
+
+/-- Exact entry of the signed cumulative action prefix
+at row `(8, 1)` and column `1`. -/
+@[simp] theorem lookup_literalPrefix_17_1 : literalPrefix (8, 1) 1 = (29645671 / 80000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_0_0 : literalA (0, 0) (0, 0) = (1287159129 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_0_1 : literalA (0, 0) (0, 1) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_0_2 : literalA (0, 0) (1, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_0_3 : literalA (0, 0) (1, 1) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_0_4 : literalA (0, 0) (2, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_0_5 : literalA (0, 0) (2, 1) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_0_6 : literalA (0, 0) (3, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_0_7 : literalA (0, 0) (3, 1) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_0_8 : literalA (0, 0) (4, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_0_9 : literalA (0, 0) (4, 1) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_0_10 : literalA (0, 0) (5, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_0_11 : literalA (0, 0) (5, 1) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_0_12 : literalA (0, 0) (6, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_0_13 : literalA (0, 0) (6, 1) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_0_14 : literalA (0, 0) (7, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_0_15 : literalA (0, 0) (7, 1) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_1_0 : literalA (0, 1) (0, 0) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_1_1 : literalA (0, 1) (0, 1) = (16366166449 / 125000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_1_2 : literalA (0, 1) (1, 0) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_1_3 : literalA (0, 1) (1, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_1_4 : literalA (0, 1) (2, 0) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_1_5 : literalA (0, 1) (2, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_1_6 : literalA (0, 1) (3, 0) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_1_7 : literalA (0, 1) (3, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_1_8 : literalA (0, 1) (4, 0) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_1_9 : literalA (0, 1) (4, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_1_10 : literalA (0, 1) (5, 0) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_1_11 : literalA (0, 1) (5, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_1_12 : literalA (0, 1) (6, 0) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_1_13 : literalA (0, 1) (6, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_1_14 : literalA (0, 1) (7, 0) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_1_15 : literalA (0, 1) (7, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_2_0 : literalA (1, 0) (0, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_2_1 : literalA (1, 0) (0, 1) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_2_2 : literalA (1, 0) (1, 0) = (1127659707 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_2_3 : literalA (1, 0) (1, 1) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_2_4 : literalA (1, 0) (2, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_2_5 : literalA (1, 0) (2, 1) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_2_6 : literalA (1, 0) (3, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_2_7 : literalA (1, 0) (3, 1) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_2_8 : literalA (1, 0) (4, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_2_9 : literalA (1, 0) (4, 1) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_2_10 : literalA (1, 0) (5, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_2_11 : literalA (1, 0) (5, 1) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_2_12 : literalA (1, 0) (6, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_2_13 : literalA (1, 0) (6, 1) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_2_14 : literalA (1, 0) (7, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_2_15 : literalA (1, 0) (7, 1) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_3_0 : literalA (1, 1) (0, 0) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_3_1 : literalA (1, 1) (0, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_3_2 : literalA (1, 1) (1, 0) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_3_3 : literalA (1, 1) (1, 1) = (28888183441 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_3_4 : literalA (1, 1) (2, 0) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_3_5 : literalA (1, 1) (2, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_3_6 : literalA (1, 1) (3, 0) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_3_7 : literalA (1, 1) (3, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_3_8 : literalA (1, 1) (4, 0) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_3_9 : literalA (1, 1) (4, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_3_10 : literalA (1, 1) (5, 0) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_3_11 : literalA (1, 1) (5, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_3_12 : literalA (1, 1) (6, 0) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_3_13 : literalA (1, 1) (6, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_3_14 : literalA (1, 1) (7, 0) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_3_15 : literalA (1, 1) (7, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_4_0 : literalA (2, 0) (0, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_4_1 : literalA (2, 0) (0, 1) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_4_2 : literalA (2, 0) (1, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_4_3 : literalA (2, 0) (1, 1) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_4_4 : literalA (2, 0) (2, 0) = (1989020577 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_4_5 : literalA (2, 0) (2, 1) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_4_6 : literalA (2, 0) (3, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_4_7 : literalA (2, 0) (3, 1) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_4_8 : literalA (2, 0) (4, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_4_9 : literalA (2, 0) (4, 1) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_4_10 : literalA (2, 0) (5, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_4_11 : literalA (2, 0) (5, 1) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_4_12 : literalA (2, 0) (6, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_4_13 : literalA (2, 0) (6, 1) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_4_14 : literalA (2, 0) (7, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_4_15 : literalA (2, 0) (7, 1) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_5_0 : literalA (2, 1) (0, 0) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_5_1 : literalA (2, 1) (0, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_5_2 : literalA (2, 1) (1, 0) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_5_3 : literalA (2, 1) (1, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_5_4 : literalA (2, 1) (2, 0) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_5_5 : literalA (2, 1) (2, 1) = (3609063927 / 31250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_5_6 : literalA (2, 1) (3, 0) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_5_7 : literalA (2, 1) (3, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_5_8 : literalA (2, 1) (4, 0) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_5_9 : literalA (2, 1) (4, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_5_10 : literalA (2, 1) (5, 0) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_5_11 : literalA (2, 1) (5, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_5_12 : literalA (2, 1) (6, 0) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_5_13 : literalA (2, 1) (6, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_5_14 : literalA (2, 1) (7, 0) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_5_15 : literalA (2, 1) (7, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_6_0 : literalA (3, 0) (0, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_6_1 : literalA (3, 0) (0, 1) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_6_2 : literalA (3, 0) (1, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_6_3 : literalA (3, 0) (1, 1) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_6_4 : literalA (3, 0) (2, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_6_5 : literalA (3, 0) (2, 1) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_6_6 : literalA (3, 0) (3, 0) = (90087279 / 500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_6_7 : literalA (3, 0) (3, 1) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_6_8 : literalA (3, 0) (4, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_6_9 : literalA (3, 0) (4, 1) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_6_10 : literalA (3, 0) (5, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_6_11 : literalA (3, 0) (5, 1) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_6_12 : literalA (3, 0) (6, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_6_13 : literalA (3, 0) (6, 1) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_6_14 : literalA (3, 0) (7, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_6_15 : literalA (3, 0) (7, 1) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_7_0 : literalA (3, 1) (0, 0) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_7_1 : literalA (3, 1) (0, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_7_2 : literalA (3, 1) (1, 0) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_7_3 : literalA (3, 1) (1, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_7_4 : literalA (3, 1) (2, 0) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_7_5 : literalA (3, 1) (2, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_7_6 : literalA (3, 1) (3, 0) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_7_7 : literalA (3, 1) (3, 1) = (38301231359 / 1000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_7_8 : literalA (3, 1) (4, 0) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_7_9 : literalA (3, 1) (4, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_7_10 : literalA (3, 1) (5, 0) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_7_11 : literalA (3, 1) (5, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_7_12 : literalA (3, 1) (6, 0) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_7_13 : literalA (3, 1) (6, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_7_14 : literalA (3, 1) (7, 0) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_7_15 : literalA (3, 1) (7, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_8_0 : literalA (4, 0) (0, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_8_1 : literalA (4, 0) (0, 1) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_8_2 : literalA (4, 0) (1, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_8_3 : literalA (4, 0) (1, 1) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_8_4 : literalA (4, 0) (2, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_8_5 : literalA (4, 0) (2, 1) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_8_6 : literalA (4, 0) (3, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_8_7 : literalA (4, 0) (3, 1) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_8_8 : literalA (4, 0) (4, 0) = (369017661 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_8_9 : literalA (4, 0) (4, 1) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_8_10 : literalA (4, 0) (5, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_8_11 : literalA (4, 0) (5, 1) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_8_12 : literalA (4, 0) (6, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_8_13 : literalA (4, 0) (6, 1) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_8_14 : literalA (4, 0) (7, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_8_15 : literalA (4, 0) (7, 1) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_9_0 : literalA (4, 1) (0, 0) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_9_1 : literalA (4, 1) (0, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_9_2 : literalA (4, 1) (1, 0) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_9_3 : literalA (4, 1) (1, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_9_4 : literalA (4, 1) (2, 0) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_9_5 : literalA (4, 1) (2, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_9_6 : literalA (4, 1) (3, 0) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_9_7 : literalA (4, 1) (3, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_9_8 : literalA (4, 1) (4, 0) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_9_9 : literalA (4, 1) (4, 1) = (25992959943 / 1000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_9_10 : literalA (4, 1) (5, 0) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_9_11 : literalA (4, 1) (5, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_9_12 : literalA (4, 1) (6, 0) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_9_13 : literalA (4, 1) (6, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_9_14 : literalA (4, 1) (7, 0) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_9_15 : literalA (4, 1) (7, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_10_0 : literalA (5, 0) (0, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_10_1 : literalA (5, 0) (0, 1) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_10_2 : literalA (5, 0) (1, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_10_3 : literalA (5, 0) (1, 1) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_10_4 : literalA (5, 0) (2, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_10_5 : literalA (5, 0) (2, 1) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_10_6 : literalA (5, 0) (3, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_10_7 : literalA (5, 0) (3, 1) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_10_8 : literalA (5, 0) (4, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_10_9 : literalA (5, 0) (4, 1) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_10_10 : literalA (5, 0) (5, 0) = (534772043 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_10_11 : literalA (5, 0) (5, 1) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_10_12 : literalA (5, 0) (6, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_10_13 : literalA (5, 0) (6, 1) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_10_14 : literalA (5, 0) (7, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_10_15 : literalA (5, 0) (7, 1) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_11_0 : literalA (5, 1) (0, 0) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_11_1 : literalA (5, 1) (0, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_11_2 : literalA (5, 1) (1, 0) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_11_3 : literalA (5, 1) (1, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_11_4 : literalA (5, 1) (2, 0) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_11_5 : literalA (5, 1) (2, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_11_6 : literalA (5, 1) (3, 0) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_11_7 : literalA (5, 1) (3, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_11_8 : literalA (5, 1) (4, 0) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_11_9 : literalA (5, 1) (4, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_11_10 : literalA (5, 1) (5, 0) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_11_11 : literalA (5, 1) (5, 1) = (41513320343 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_11_12 : literalA (5, 1) (6, 0) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_11_13 : literalA (5, 1) (6, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_11_14 : literalA (5, 1) (7, 0) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_11_15 : literalA (5, 1) (7, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_12_0 : literalA (6, 0) (0, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_12_1 : literalA (6, 0) (0, 1) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_12_2 : literalA (6, 0) (1, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_12_3 : literalA (6, 0) (1, 1) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_12_4 : literalA (6, 0) (2, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_12_5 : literalA (6, 0) (2, 1) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_12_6 : literalA (6, 0) (3, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_12_7 : literalA (6, 0) (3, 1) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_12_8 : literalA (6, 0) (4, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_12_9 : literalA (6, 0) (4, 1) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_12_10 : literalA (6, 0) (5, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_12_11 : literalA (6, 0) (5, 1) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_12_12 : literalA (6, 0) (6, 0) = (174515517 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_12_13 : literalA (6, 0) (6, 1) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_12_14 : literalA (6, 0) (7, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_12_15 : literalA (6, 0) (7, 1) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_13_0 : literalA (6, 1) (0, 0) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_13_1 : literalA (6, 1) (0, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_13_2 : literalA (6, 1) (1, 0) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_13_3 : literalA (6, 1) (1, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_13_4 : literalA (6, 1) (2, 0) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_13_5 : literalA (6, 1) (2, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_13_6 : literalA (6, 1) (3, 0) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_13_7 : literalA (6, 1) (3, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_13_8 : literalA (6, 1) (4, 0) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_13_9 : literalA (6, 1) (4, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_13_10 : literalA (6, 1) (5, 0) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_13_11 : literalA (6, 1) (5, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_13_12 : literalA (6, 1) (6, 0) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_13_13 : literalA (6, 1) (6, 1) = (3322380087 / 250000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_13_14 : literalA (6, 1) (7, 0) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_13_15 : literalA (6, 1) (7, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_14_0 : literalA (7, 0) (0, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_14_1 : literalA (7, 0) (0, 1) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_14_2 : literalA (7, 0) (1, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_14_3 : literalA (7, 0) (1, 1) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_14_4 : literalA (7, 0) (2, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_14_5 : literalA (7, 0) (2, 1) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_14_6 : literalA (7, 0) (3, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_14_7 : literalA (7, 0) (3, 1) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_14_8 : literalA (7, 0) (4, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_14_9 : literalA (7, 0) (4, 1) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_14_10 : literalA (7, 0) (5, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_14_11 : literalA (7, 0) (5, 1) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_14_12 : literalA (7, 0) (6, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_14_13 : literalA (7, 0) (6, 1) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_14_14 : literalA (7, 0) (7, 0) = (116338777 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_14_15 : literalA (7, 0) (7, 1) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalA_15_0 : literalA (7, 1) (0, 0) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalA_15_1 : literalA (7, 1) (0, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalA_15_2 : literalA (7, 1) (1, 0) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalA_15_3 : literalA (7, 1) (1, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalA_15_4 : literalA (7, 1) (2, 0) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalA_15_5 : literalA (7, 1) (2, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalA_15_6 : literalA (7, 1) (3, 0) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalA_15_7 : literalA (7, 1) (3, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalA_15_8 : literalA (7, 1) (4, 0) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalA_15_9 : literalA (7, 1) (4, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalA_15_10 : literalA (7, 1) (5, 0) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalA_15_11 : literalA (7, 1) (5, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalA_15_12 : literalA (7, 1) (6, 0) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalA_15_13 : literalA (7, 1) (6, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalA_15_14 : literalA (7, 1) (7, 0) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the leading block of the candidate storage matrix
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalA_15_15 : literalA (7, 1) (7, 1) = (19989060459 / 2000000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(0, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_0_0 : literalT (0, 0) 0 = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(0, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_0_1 : literalT (0, 0) 1 = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(0, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_1_0 : literalT (0, 1) 0 = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(0, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_1_1 : literalT (0, 1) 1 = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(1, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_2_0 : literalT (1, 0) 0 = (16303 / 200000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(1, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_2_1 : literalT (1, 0) 1 = (17296 / 9765625) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(1, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_3_0 : literalT (1, 1) 0 = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(1, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_3_1 : literalT (1, 1) 1 = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(2, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_4_0 : literalT (2, 0) 0 = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(2, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_4_1 : literalT (2, 0) 1 = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(2, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_5_0 : literalT (2, 1) 0 = (31189 / 100000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(2, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_5_1 : literalT (2, 1) 1 = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(3, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_6_0 : literalT (3, 0) 0 = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(3, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_6_1 : literalT (3, 0) 1 = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(3, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_7_0 : literalT (3, 1) 0 = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(3, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_7_1 : literalT (3, 1) 1 = (132547 / 80000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(4, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_8_0 : literalT (4, 0) 0 = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(4, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_8_1 : literalT (4, 0) 1 = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(4, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_9_0 : literalT (4, 1) 0 = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(4, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_9_1 : literalT (4, 1) 1 = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(5, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_10_0 : literalT (5, 0) 0 = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(5, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_10_1 : literalT (5, 0) 1 = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(5, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_11_0 : literalT (5, 1) 0 = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(5, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_11_1 : literalT (5, 1) 1 = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(6, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_12_0 : literalT (6, 0) 0 = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(6, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_12_1 : literalT (6, 0) 1 = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(6, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_13_0 : literalT (6, 1) 0 = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(6, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_13_1 : literalT (6, 1) 1 = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(7, 0)` and column `0`. -/
+@[simp] theorem lookup_literalT_14_0 : literalT (7, 0) 0 = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(7, 0)` and column `1`. -/
+@[simp] theorem lookup_literalT_14_1 : literalT (7, 0) 1 = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(7, 1)` and column `0`. -/
+@[simp] theorem lookup_literalT_15_0 : literalT (7, 1) 0 = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the off-diagonal block of the candidate storage matrix
+at row `(7, 1)` and column `1`. -/
+@[simp] theorem lookup_literalT_15_1 : literalT (7, 1) 1 = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the terminal block of the candidate storage matrix
+at row `0` and column `0`. -/
+@[simp] theorem lookup_literalW_0_0 : literalW 0 0 = (59665867 / 5000000000) := rfl
+
+/-- Exact entry of the terminal block of the candidate storage matrix
+at row `0` and column `1`. -/
+@[simp] theorem lookup_literalW_0_1 : literalW 0 1 = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the terminal block of the candidate storage matrix
+at row `1` and column `0`. -/
+@[simp] theorem lookup_literalW_1_0 : literalW 1 0 = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the terminal block of the candidate storage matrix
+at row `1` and column `1`. -/
+@[simp] theorem lookup_literalW_1_1 : literalW 1 1 = (318579063 / 80000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_0_0 : literalP (0, 0) (0, 0) = (1287159129 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_0_1 : literalP (0, 0) (0, 1) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_0_2 : literalP (0, 0) (1, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_0_3 : literalP (0, 0) (1, 1) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_0_4 : literalP (0, 0) (2, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_0_5 : literalP (0, 0) (2, 1) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_0_6 : literalP (0, 0) (3, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_0_7 : literalP (0, 0) (3, 1) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_0_8 : literalP (0, 0) (4, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_0_9 : literalP (0, 0) (4, 1) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_0_10 : literalP (0, 0) (5, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_0_11 : literalP (0, 0) (5, 1) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_0_12 : literalP (0, 0) (6, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_0_13 : literalP (0, 0) (6, 1) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_0_14 : literalP (0, 0) (7, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_0_15 : literalP (0, 0) (7, 1) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_0_16 : literalP (0, 0) (8, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_0_17 : literalP (0, 0) (8, 1) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_1_0 : literalP (0, 1) (0, 0) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_1_1 : literalP (0, 1) (0, 1) = (16366166449 / 125000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_1_2 : literalP (0, 1) (1, 0) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_1_3 : literalP (0, 1) (1, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_1_4 : literalP (0, 1) (2, 0) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_1_5 : literalP (0, 1) (2, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_1_6 : literalP (0, 1) (3, 0) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_1_7 : literalP (0, 1) (3, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_1_8 : literalP (0, 1) (4, 0) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_1_9 : literalP (0, 1) (4, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_1_10 : literalP (0, 1) (5, 0) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_1_11 : literalP (0, 1) (5, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_1_12 : literalP (0, 1) (6, 0) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_1_13 : literalP (0, 1) (6, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_1_14 : literalP (0, 1) (7, 0) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_1_15 : literalP (0, 1) (7, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_1_16 : literalP (0, 1) (8, 0) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(0, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_1_17 : literalP (0, 1) (8, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_2_0 : literalP (1, 0) (0, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_2_1 : literalP (1, 0) (0, 1) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_2_2 : literalP (1, 0) (1, 0) = (1127659707 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_2_3 : literalP (1, 0) (1, 1) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_2_4 : literalP (1, 0) (2, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_2_5 : literalP (1, 0) (2, 1) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_2_6 : literalP (1, 0) (3, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_2_7 : literalP (1, 0) (3, 1) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_2_8 : literalP (1, 0) (4, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_2_9 : literalP (1, 0) (4, 1) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_2_10 : literalP (1, 0) (5, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_2_11 : literalP (1, 0) (5, 1) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_2_12 : literalP (1, 0) (6, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_2_13 : literalP (1, 0) (6, 1) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_2_14 : literalP (1, 0) (7, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_2_15 : literalP (1, 0) (7, 1) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_2_16 : literalP (1, 0) (8, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_2_17 : literalP (1, 0) (8, 1) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_3_0 : literalP (1, 1) (0, 0) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_3_1 : literalP (1, 1) (0, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_3_2 : literalP (1, 1) (1, 0) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_3_3 : literalP (1, 1) (1, 1) = (28888183441 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_3_4 : literalP (1, 1) (2, 0) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_3_5 : literalP (1, 1) (2, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_3_6 : literalP (1, 1) (3, 0) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_3_7 : literalP (1, 1) (3, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_3_8 : literalP (1, 1) (4, 0) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_3_9 : literalP (1, 1) (4, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_3_10 : literalP (1, 1) (5, 0) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_3_11 : literalP (1, 1) (5, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_3_12 : literalP (1, 1) (6, 0) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_3_13 : literalP (1, 1) (6, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_3_14 : literalP (1, 1) (7, 0) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_3_15 : literalP (1, 1) (7, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_3_16 : literalP (1, 1) (8, 0) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(1, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_3_17 : literalP (1, 1) (8, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_4_0 : literalP (2, 0) (0, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_4_1 : literalP (2, 0) (0, 1) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_4_2 : literalP (2, 0) (1, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_4_3 : literalP (2, 0) (1, 1) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_4_4 : literalP (2, 0) (2, 0) = (1989020577 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_4_5 : literalP (2, 0) (2, 1) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_4_6 : literalP (2, 0) (3, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_4_7 : literalP (2, 0) (3, 1) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_4_8 : literalP (2, 0) (4, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_4_9 : literalP (2, 0) (4, 1) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_4_10 : literalP (2, 0) (5, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_4_11 : literalP (2, 0) (5, 1) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_4_12 : literalP (2, 0) (6, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_4_13 : literalP (2, 0) (6, 1) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_4_14 : literalP (2, 0) (7, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_4_15 : literalP (2, 0) (7, 1) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_4_16 : literalP (2, 0) (8, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_4_17 : literalP (2, 0) (8, 1) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_5_0 : literalP (2, 1) (0, 0) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_5_1 : literalP (2, 1) (0, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_5_2 : literalP (2, 1) (1, 0) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_5_3 : literalP (2, 1) (1, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_5_4 : literalP (2, 1) (2, 0) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_5_5 : literalP (2, 1) (2, 1) = (3609063927 / 31250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_5_6 : literalP (2, 1) (3, 0) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_5_7 : literalP (2, 1) (3, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_5_8 : literalP (2, 1) (4, 0) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_5_9 : literalP (2, 1) (4, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_5_10 : literalP (2, 1) (5, 0) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_5_11 : literalP (2, 1) (5, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_5_12 : literalP (2, 1) (6, 0) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_5_13 : literalP (2, 1) (6, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_5_14 : literalP (2, 1) (7, 0) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_5_15 : literalP (2, 1) (7, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_5_16 : literalP (2, 1) (8, 0) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(2, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_5_17 : literalP (2, 1) (8, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_6_0 : literalP (3, 0) (0, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_6_1 : literalP (3, 0) (0, 1) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_6_2 : literalP (3, 0) (1, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_6_3 : literalP (3, 0) (1, 1) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_6_4 : literalP (3, 0) (2, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_6_5 : literalP (3, 0) (2, 1) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_6_6 : literalP (3, 0) (3, 0) = (90087279 / 500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_6_7 : literalP (3, 0) (3, 1) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_6_8 : literalP (3, 0) (4, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_6_9 : literalP (3, 0) (4, 1) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_6_10 : literalP (3, 0) (5, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_6_11 : literalP (3, 0) (5, 1) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_6_12 : literalP (3, 0) (6, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_6_13 : literalP (3, 0) (6, 1) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_6_14 : literalP (3, 0) (7, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_6_15 : literalP (3, 0) (7, 1) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_6_16 : literalP (3, 0) (8, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_6_17 : literalP (3, 0) (8, 1) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_7_0 : literalP (3, 1) (0, 0) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_7_1 : literalP (3, 1) (0, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_7_2 : literalP (3, 1) (1, 0) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_7_3 : literalP (3, 1) (1, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_7_4 : literalP (3, 1) (2, 0) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_7_5 : literalP (3, 1) (2, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_7_6 : literalP (3, 1) (3, 0) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_7_7 : literalP (3, 1) (3, 1) = (38301231359 / 1000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_7_8 : literalP (3, 1) (4, 0) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_7_9 : literalP (3, 1) (4, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_7_10 : literalP (3, 1) (5, 0) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_7_11 : literalP (3, 1) (5, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_7_12 : literalP (3, 1) (6, 0) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_7_13 : literalP (3, 1) (6, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_7_14 : literalP (3, 1) (7, 0) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_7_15 : literalP (3, 1) (7, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_7_16 : literalP (3, 1) (8, 0) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(3, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_7_17 : literalP (3, 1) (8, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_8_0 : literalP (4, 0) (0, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_8_1 : literalP (4, 0) (0, 1) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_8_2 : literalP (4, 0) (1, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_8_3 : literalP (4, 0) (1, 1) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_8_4 : literalP (4, 0) (2, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_8_5 : literalP (4, 0) (2, 1) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_8_6 : literalP (4, 0) (3, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_8_7 : literalP (4, 0) (3, 1) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_8_8 : literalP (4, 0) (4, 0) = (369017661 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_8_9 : literalP (4, 0) (4, 1) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_8_10 : literalP (4, 0) (5, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_8_11 : literalP (4, 0) (5, 1) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_8_12 : literalP (4, 0) (6, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_8_13 : literalP (4, 0) (6, 1) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_8_14 : literalP (4, 0) (7, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_8_15 : literalP (4, 0) (7, 1) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_8_16 : literalP (4, 0) (8, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_8_17 : literalP (4, 0) (8, 1) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_9_0 : literalP (4, 1) (0, 0) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_9_1 : literalP (4, 1) (0, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_9_2 : literalP (4, 1) (1, 0) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_9_3 : literalP (4, 1) (1, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_9_4 : literalP (4, 1) (2, 0) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_9_5 : literalP (4, 1) (2, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_9_6 : literalP (4, 1) (3, 0) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_9_7 : literalP (4, 1) (3, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_9_8 : literalP (4, 1) (4, 0) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_9_9 : literalP (4, 1) (4, 1) = (25992959943 / 1000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_9_10 : literalP (4, 1) (5, 0) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_9_11 : literalP (4, 1) (5, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_9_12 : literalP (4, 1) (6, 0) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_9_13 : literalP (4, 1) (6, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_9_14 : literalP (4, 1) (7, 0) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_9_15 : literalP (4, 1) (7, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_9_16 : literalP (4, 1) (8, 0) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(4, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_9_17 : literalP (4, 1) (8, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_10_0 : literalP (5, 0) (0, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_10_1 : literalP (5, 0) (0, 1) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_10_2 : literalP (5, 0) (1, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_10_3 : literalP (5, 0) (1, 1) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_10_4 : literalP (5, 0) (2, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_10_5 : literalP (5, 0) (2, 1) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_10_6 : literalP (5, 0) (3, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_10_7 : literalP (5, 0) (3, 1) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_10_8 : literalP (5, 0) (4, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_10_9 : literalP (5, 0) (4, 1) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_10_10 : literalP (5, 0) (5, 0) = (534772043 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_10_11 : literalP (5, 0) (5, 1) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_10_12 : literalP (5, 0) (6, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_10_13 : literalP (5, 0) (6, 1) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_10_14 : literalP (5, 0) (7, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_10_15 : literalP (5, 0) (7, 1) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_10_16 : literalP (5, 0) (8, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_10_17 : literalP (5, 0) (8, 1) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_11_0 : literalP (5, 1) (0, 0) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_11_1 : literalP (5, 1) (0, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_11_2 : literalP (5, 1) (1, 0) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_11_3 : literalP (5, 1) (1, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_11_4 : literalP (5, 1) (2, 0) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_11_5 : literalP (5, 1) (2, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_11_6 : literalP (5, 1) (3, 0) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_11_7 : literalP (5, 1) (3, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_11_8 : literalP (5, 1) (4, 0) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_11_9 : literalP (5, 1) (4, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_11_10 : literalP (5, 1) (5, 0) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_11_11 : literalP (5, 1) (5, 1) = (41513320343 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_11_12 : literalP (5, 1) (6, 0) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_11_13 : literalP (5, 1) (6, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_11_14 : literalP (5, 1) (7, 0) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_11_15 : literalP (5, 1) (7, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_11_16 : literalP (5, 1) (8, 0) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(5, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_11_17 : literalP (5, 1) (8, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_12_0 : literalP (6, 0) (0, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_12_1 : literalP (6, 0) (0, 1) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_12_2 : literalP (6, 0) (1, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_12_3 : literalP (6, 0) (1, 1) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_12_4 : literalP (6, 0) (2, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_12_5 : literalP (6, 0) (2, 1) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_12_6 : literalP (6, 0) (3, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_12_7 : literalP (6, 0) (3, 1) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_12_8 : literalP (6, 0) (4, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_12_9 : literalP (6, 0) (4, 1) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_12_10 : literalP (6, 0) (5, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_12_11 : literalP (6, 0) (5, 1) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_12_12 : literalP (6, 0) (6, 0) = (174515517 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_12_13 : literalP (6, 0) (6, 1) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_12_14 : literalP (6, 0) (7, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_12_15 : literalP (6, 0) (7, 1) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_12_16 : literalP (6, 0) (8, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_12_17 : literalP (6, 0) (8, 1) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_13_0 : literalP (6, 1) (0, 0) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_13_1 : literalP (6, 1) (0, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_13_2 : literalP (6, 1) (1, 0) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_13_3 : literalP (6, 1) (1, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_13_4 : literalP (6, 1) (2, 0) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_13_5 : literalP (6, 1) (2, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_13_6 : literalP (6, 1) (3, 0) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_13_7 : literalP (6, 1) (3, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_13_8 : literalP (6, 1) (4, 0) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_13_9 : literalP (6, 1) (4, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_13_10 : literalP (6, 1) (5, 0) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_13_11 : literalP (6, 1) (5, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_13_12 : literalP (6, 1) (6, 0) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_13_13 : literalP (6, 1) (6, 1) = (3322380087 / 250000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_13_14 : literalP (6, 1) (7, 0) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_13_15 : literalP (6, 1) (7, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_13_16 : literalP (6, 1) (8, 0) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(6, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_13_17 : literalP (6, 1) (8, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_14_0 : literalP (7, 0) (0, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_14_1 : literalP (7, 0) (0, 1) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_14_2 : literalP (7, 0) (1, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_14_3 : literalP (7, 0) (1, 1) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_14_4 : literalP (7, 0) (2, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_14_5 : literalP (7, 0) (2, 1) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_14_6 : literalP (7, 0) (3, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_14_7 : literalP (7, 0) (3, 1) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_14_8 : literalP (7, 0) (4, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_14_9 : literalP (7, 0) (4, 1) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_14_10 : literalP (7, 0) (5, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_14_11 : literalP (7, 0) (5, 1) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_14_12 : literalP (7, 0) (6, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_14_13 : literalP (7, 0) (6, 1) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_14_14 : literalP (7, 0) (7, 0) = (116338777 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_14_15 : literalP (7, 0) (7, 1) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_14_16 : literalP (7, 0) (8, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_14_17 : literalP (7, 0) (8, 1) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_15_0 : literalP (7, 1) (0, 0) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_15_1 : literalP (7, 1) (0, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_15_2 : literalP (7, 1) (1, 0) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_15_3 : literalP (7, 1) (1, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_15_4 : literalP (7, 1) (2, 0) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_15_5 : literalP (7, 1) (2, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_15_6 : literalP (7, 1) (3, 0) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_15_7 : literalP (7, 1) (3, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_15_8 : literalP (7, 1) (4, 0) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_15_9 : literalP (7, 1) (4, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_15_10 : literalP (7, 1) (5, 0) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_15_11 : literalP (7, 1) (5, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_15_12 : literalP (7, 1) (6, 0) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_15_13 : literalP (7, 1) (6, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_15_14 : literalP (7, 1) (7, 0) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_15_15 : literalP (7, 1) (7, 1) = (19989060459 / 2000000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_15_16 : literalP (7, 1) (8, 0) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(7, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_15_17 : literalP (7, 1) (8, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_16_0 : literalP (8, 0) (0, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_16_1 : literalP (8, 0) (0, 1) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_16_2 : literalP (8, 0) (1, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_16_3 : literalP (8, 0) (1, 1) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_16_4 : literalP (8, 0) (2, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_16_5 : literalP (8, 0) (2, 1) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_16_6 : literalP (8, 0) (3, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_16_7 : literalP (8, 0) (3, 1) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_16_8 : literalP (8, 0) (4, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_16_9 : literalP (8, 0) (4, 1) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_16_10 : literalP (8, 0) (5, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_16_11 : literalP (8, 0) (5, 1) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_16_12 : literalP (8, 0) (6, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_16_13 : literalP (8, 0) (6, 1) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_16_14 : literalP (8, 0) (7, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_16_15 : literalP (8, 0) (7, 1) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_16_16 : literalP (8, 0) (8, 0) = (59665867 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_16_17 : literalP (8, 0) (8, 1) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_literalP_17_0 : literalP (8, 1) (0, 0) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_literalP_17_1 : literalP (8, 1) (0, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_literalP_17_2 : literalP (8, 1) (1, 0) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_literalP_17_3 : literalP (8, 1) (1, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_literalP_17_4 : literalP (8, 1) (2, 0) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_literalP_17_5 : literalP (8, 1) (2, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_literalP_17_6 : literalP (8, 1) (3, 0) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_literalP_17_7 : literalP (8, 1) (3, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_literalP_17_8 : literalP (8, 1) (4, 0) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_literalP_17_9 : literalP (8, 1) (4, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_literalP_17_10 : literalP (8, 1) (5, 0) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_literalP_17_11 : literalP (8, 1) (5, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_literalP_17_12 : literalP (8, 1) (6, 0) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_literalP_17_13 : literalP (8, 1) (6, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_literalP_17_14 : literalP (8, 1) (7, 0) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_literalP_17_15 : literalP (8, 1) (7, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_literalP_17_16 : literalP (8, 1) (8, 0) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the assembled candidate storage matrix
+at row `(8, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_literalP_17_17 : literalP (8, 1) (8, 1) = (318579063 / 80000000000) := rfl
+
+open MatrixAssembly
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_0_0 : literalDescent (0, 0) (0, 0) = (3926439 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_0_0 : previousPadding literalP (0, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_0_0 : currentPadding literalP (0, 0) (0, 0) = (1287159129 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_0_1 : literalDescent (0, 0) (0, 1) = (989663 / 2400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_0_1 : previousPadding literalP (0, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_0_1 : currentPadding literalP (0, 0) (0, 1) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_0_2 : literalDescent (0, 0) (1, 0) = (-10855219 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_0_2 : previousPadding literalP (0, 0) (1, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_0_2 : currentPadding literalP (0, 0) (1, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_0_3 : literalDescent (0, 0) (1, 1) = (-7054425209 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_0_3 : previousPadding literalP (0, 0) (1, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_0_3 : currentPadding literalP (0, 0) (1, 1) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_0_4 : literalDescent (0, 0) (2, 0) = (-3795193 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_0_4 : previousPadding literalP (0, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_0_4 : currentPadding literalP (0, 0) (2, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_0_5 : literalDescent (0, 0) (2, 1) = (542438513 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_0_5 : previousPadding literalP (0, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_0_5 : currentPadding literalP (0, 0) (2, 1) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_0_6 : literalDescent (0, 0) (3, 0) = (92536843 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_0_6 : previousPadding literalP (0, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_0_6 : currentPadding literalP (0, 0) (3, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_0_7 : literalDescent (0, 0) (3, 1) = (-1116259227 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_0_7 : previousPadding literalP (0, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_0_7 : currentPadding literalP (0, 0) (3, 1) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_0_8 : literalDescent (0, 0) (4, 0) = (-26536701 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_0_8 : previousPadding literalP (0, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_0_8 : currentPadding literalP (0, 0) (4, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_0_9 : literalDescent (0, 0) (4, 1) = (-1211312239 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_0_9 : previousPadding literalP (0, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_0_9 : currentPadding literalP (0, 0) (4, 1) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_0_10 : literalDescent (0, 0) (5, 0) = (175693 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_0_10 : previousPadding literalP (0, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_0_10 : currentPadding literalP (0, 0) (5, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_0_11 : literalDescent (0, 0) (5, 1) = (1339159969 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_0_11 : previousPadding literalP (0, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_0_11 : currentPadding literalP (0, 0) (5, 1) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_0_12 : literalDescent (0, 0) (6, 0) = (-12650727 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_0_12 : previousPadding literalP (0, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_0_12 : currentPadding literalP (0, 0) (6, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_0_13 : literalDescent (0, 0) (6, 1) = (150821561 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_0_13 : previousPadding literalP (0, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_0_13 : currentPadding literalP (0, 0) (6, 1) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_0_14 : literalDescent (0, 0) (7, 0) = (-2502637 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_0_14 : previousPadding literalP (0, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_0_14 : currentPadding literalP (0, 0) (7, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_0_15 : literalDescent (0, 0) (7, 1) = (200012567 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_0_15 : previousPadding literalP (0, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_0_15 : currentPadding literalP (0, 0) (7, 1) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_0_16 : literalDescent (0, 0) (8, 0) = (769927 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_0_16 : previousPadding literalP (0, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_0_16 : currentPadding literalP (0, 0) (8, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_0_17 : literalDescent (0, 0) (8, 1) = (-717316127 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_0_17 : previousPadding literalP (0, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_0_17 : currentPadding literalP (0, 0) (8, 1) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_0_18 : literalDescent (0, 0) (9, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_0_18 : previousPadding literalP (0, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_0_18 : currentPadding literalP (0, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_0_19 : literalDescent (0, 0) (9, 1) = (-158403463 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_0_19 : previousPadding literalP (0, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_0_19 : currentPadding literalP (0, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_1_0 : literalDescent (0, 1) (0, 0) = (989663 / 2400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_1_0 : previousPadding literalP (0, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_1_0 : currentPadding literalP (0, 1) (0, 0) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_1_1 : literalDescent (0, 1) (0, 1) = (181933127 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_1_1 : previousPadding literalP (0, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_1_1 : currentPadding literalP (0, 1) (0, 1) = (16366166449 / 125000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_1_2 : literalDescent (0, 1) (1, 0) = (-4338513333 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_1_2 : previousPadding literalP (0, 1) (1, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_1_2 : currentPadding literalP (0, 1) (1, 0) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_1_3 : literalDescent (0, 1) (1, 1) = (-1318771633 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_1_3 : previousPadding literalP (0, 1) (1, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_1_3 : currentPadding literalP (0, 1) (1, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_1_4 : literalDescent (0, 1) (2, 0) = (15563653 / 60000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_1_4 : previousPadding literalP (0, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_1_4 : currentPadding literalP (0, 1) (2, 0) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_1_5 : literalDescent (0, 1) (2, 1) = (-20618837 / 80000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_1_5 : previousPadding literalP (0, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_1_5 : currentPadding literalP (0, 1) (2, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_1_6 : literalDescent (0, 1) (3, 0) = (6472026433 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_1_6 : previousPadding literalP (0, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_1_6 : currentPadding literalP (0, 1) (3, 0) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_1_7 : literalDescent (0, 1) (3, 1) = (-250996881 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_1_7 : previousPadding literalP (0, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_1_7 : currentPadding literalP (0, 1) (3, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_1_8 : literalDescent (0, 1) (4, 0) = (-2587887 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_1_8 : previousPadding literalP (0, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_1_8 : currentPadding literalP (0, 1) (4, 0) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_1_9 : literalDescent (0, 1) (4, 1) = (-198640463 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_1_9 : previousPadding literalP (0, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_1_9 : currentPadding literalP (0, 1) (4, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_1_10 : literalDescent (0, 1) (5, 0) = (-46089 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_1_10 : previousPadding literalP (0, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_1_10 : currentPadding literalP (0, 1) (5, 0) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_1_11 : literalDescent (0, 1) (5, 1) = (774265751 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_1_11 : previousPadding literalP (0, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_1_11 : currentPadding literalP (0, 1) (5, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_1_12 : literalDescent (0, 1) (6, 0) = (2078807 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_1_12 : previousPadding literalP (0, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_1_12 : currentPadding literalP (0, 1) (6, 0) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_1_13 : literalDescent (0, 1) (6, 1) = (25877267 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_1_13 : previousPadding literalP (0, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_1_13 : currentPadding literalP (0, 1) (6, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_1_14 : literalDescent (0, 1) (7, 0) = (-18622063 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_1_14 : previousPadding literalP (0, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_1_14 : currentPadding literalP (0, 1) (7, 0) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_1_15 : literalDescent (0, 1) (7, 1) = (348008459 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_1_15 : previousPadding literalP (0, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_1_15 : currentPadding literalP (0, 1) (7, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_1_16 : literalDescent (0, 1) (8, 0) = (-15357991 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_1_16 : previousPadding literalP (0, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_1_16 : currentPadding literalP (0, 1) (8, 0) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_1_17 : literalDescent (0, 1) (8, 1) = (-529102333 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_1_17 : previousPadding literalP (0, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_1_17 : currentPadding literalP (0, 1) (8, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_1_18 : literalDescent (0, 1) (9, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_1_18 : previousPadding literalP (0, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_1_18 : currentPadding literalP (0, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(0, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_1_19 : literalDescent (0, 1) (9, 1) = (-79248581 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(0, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_1_19 : previousPadding literalP (0, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(0, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_1_19 : currentPadding literalP (0, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_2_0 : literalDescent (1, 0) (0, 0) = (-10855219 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_2_0 : previousPadding literalP (1, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_2_0 : currentPadding literalP (1, 0) (0, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_2_1 : literalDescent (1, 0) (0, 1) = (-4338513333 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_2_1 : previousPadding literalP (1, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_2_1 : currentPadding literalP (1, 0) (0, 1) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_2_2 : literalDescent (1, 0) (1, 0) = (159499529 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_2_2 : previousPadding literalP (1, 0) (1, 0) = (1287159129 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_2_2 : currentPadding literalP (1, 0) (1, 0) = (1127659707 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_2_3 : literalDescent (1, 0) (1, 1) = (10400633803 / 3000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_2_3 : previousPadding literalP (1, 0) (1, 1) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_2_3 : currentPadding literalP (1, 0) (1, 1) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_2_4 : literalDescent (1, 0) (2, 0) = (-59184843 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_2_4 : previousPadding literalP (1, 0) (2, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_2_4 : currentPadding literalP (1, 0) (2, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_2_5 : literalDescent (1, 0) (2, 1) = (-15623772467 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_2_5 : previousPadding literalP (1, 0) (2, 1) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_2_5 : currentPadding literalP (1, 0) (2, 1) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_2_6 : literalDescent (1, 0) (3, 0) = (-55597171 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_2_6 : previousPadding literalP (1, 0) (3, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_2_6 : currentPadding literalP (1, 0) (3, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_2_7 : literalDescent (1, 0) (3, 1) = (133225913 / 50000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_2_7 : previousPadding literalP (1, 0) (3, 1) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_2_7 : currentPadding literalP (1, 0) (3, 1) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_2_8 : literalDescent (1, 0) (4, 0) = (82427149 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_2_8 : previousPadding literalP (1, 0) (4, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_2_8 : currentPadding literalP (1, 0) (4, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_2_9 : literalDescent (1, 0) (4, 1) = (39839541 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_2_9 : previousPadding literalP (1, 0) (4, 1) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_2_9 : currentPadding literalP (1, 0) (4, 1) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_2_10 : literalDescent (1, 0) (5, 0) = (-423479 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_2_10 : previousPadding literalP (1, 0) (5, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_2_10 : currentPadding literalP (1, 0) (5, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_2_11 : literalDescent (1, 0) (5, 1) = (-728569 / 160000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_2_11 : previousPadding literalP (1, 0) (5, 1) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_2_11 : currentPadding literalP (1, 0) (5, 1) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_2_12 : literalDescent (1, 0) (6, 0) = (327849 / 160000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_2_12 : previousPadding literalP (1, 0) (6, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_2_12 : currentPadding literalP (1, 0) (6, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_2_13 : literalDescent (1, 0) (6, 1) = (8410359 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_2_13 : previousPadding literalP (1, 0) (6, 1) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_2_13 : currentPadding literalP (1, 0) (6, 1) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_2_14 : literalDescent (1, 0) (7, 0) = (-327987 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_2_14 : previousPadding literalP (1, 0) (7, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_2_14 : currentPadding literalP (1, 0) (7, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_2_15 : literalDescent (1, 0) (7, 1) = (-720677 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_2_15 : previousPadding literalP (1, 0) (7, 1) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_2_15 : currentPadding literalP (1, 0) (7, 1) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_2_16 : literalDescent (1, 0) (8, 0) = (23512079 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_2_16 : previousPadding literalP (1, 0) (8, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_2_16 : currentPadding literalP (1, 0) (8, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_2_17 : literalDescent (1, 0) (8, 1) = (30813587 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_2_17 : previousPadding literalP (1, 0) (8, 1) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_2_17 : currentPadding literalP (1, 0) (8, 1) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_2_18 : literalDescent (1, 0) (9, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_2_18 : previousPadding literalP (1, 0) (9, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_2_18 : currentPadding literalP (1, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_2_19 : literalDescent (1, 0) (9, 1) = (-1109869 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_2_19 : previousPadding literalP (1, 0) (9, 1) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_2_19 : currentPadding literalP (1, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_3_0 : literalDescent (1, 1) (0, 0) = (-7054425209 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_3_0 : previousPadding literalP (1, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_3_0 : currentPadding literalP (1, 1) (0, 0) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_3_1 : literalDescent (1, 1) (0, 1) = (-1318771633 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_3_1 : previousPadding literalP (1, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_3_1 : currentPadding literalP (1, 1) (0, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_3_2 : literalDescent (1, 1) (1, 0) = (10400633803 / 3000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_3_2 : previousPadding literalP (1, 1) (1, 0) = (21157731 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_3_2 : currentPadding literalP (1, 1) (1, 0) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_3_3 : literalDescent (1, 1) (1, 1) = (3139212641 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_3_3 : previousPadding literalP (1, 1) (1, 1) = (16366166449 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_3_3 : currentPadding literalP (1, 1) (1, 1) = (28888183441 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_3_4 : literalDescent (1, 1) (2, 0) = (-2505824989 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_3_4 : previousPadding literalP (1, 1) (2, 0) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_3_4 : currentPadding literalP (1, 1) (2, 0) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_3_5 : literalDescent (1, 1) (2, 1) = (-1518912019 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_3_5 : previousPadding literalP (1, 1) (2, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_3_5 : currentPadding literalP (1, 1) (2, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_3_6 : literalDescent (1, 1) (3, 0) = (-1711904193 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_3_6 : previousPadding literalP (1, 1) (3, 0) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_3_6 : currentPadding literalP (1, 1) (3, 0) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_3_7 : literalDescent (1, 1) (3, 1) = (115896837 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_3_7 : previousPadding literalP (1, 1) (3, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_3_7 : currentPadding literalP (1, 1) (3, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_3_8 : literalDescent (1, 1) (4, 0) = (4172755977 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_3_8 : previousPadding literalP (1, 1) (4, 0) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_3_8 : currentPadding literalP (1, 1) (4, 0) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_3_9 : literalDescent (1, 1) (4, 1) = (3517497 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_3_9 : previousPadding literalP (1, 1) (4, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_3_9 : currentPadding literalP (1, 1) (4, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_3_10 : literalDescent (1, 1) (5, 0) = (-87087103 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_3_10 : previousPadding literalP (1, 1) (5, 0) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_3_10 : currentPadding literalP (1, 1) (5, 0) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_3_11 : literalDescent (1, 1) (5, 1) = (-104732131 / 80000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_3_11 : previousPadding literalP (1, 1) (5, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_3_11 : currentPadding literalP (1, 1) (5, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_3_12 : literalDescent (1, 1) (6, 0) = (159508751 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_3_12 : previousPadding literalP (1, 1) (6, 0) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_3_12 : currentPadding literalP (1, 1) (6, 0) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_3_13 : literalDescent (1, 1) (6, 1) = (220195267 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_3_13 : previousPadding literalP (1, 1) (6, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_3_13 : currentPadding literalP (1, 1) (6, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_3_14 : literalDescent (1, 1) (7, 0) = (14165477 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_3_14 : previousPadding literalP (1, 1) (7, 0) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_3_14 : currentPadding literalP (1, 1) (7, 0) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_3_15 : literalDescent (1, 1) (7, 1) = (-66169397 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_3_15 : previousPadding literalP (1, 1) (7, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_3_15 : currentPadding literalP (1, 1) (7, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_3_16 : literalDescent (1, 1) (8, 0) = (964965721 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_3_16 : previousPadding literalP (1, 1) (8, 0) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_3_16 : currentPadding literalP (1, 1) (8, 0) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_3_17 : literalDescent (1, 1) (8, 1) = (39448533 / 50000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_3_17 : previousPadding literalP (1, 1) (8, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_3_17 : currentPadding literalP (1, 1) (8, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_3_18 : literalDescent (1, 1) (9, 0) = (-6587359 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_3_18 : previousPadding literalP (1, 1) (9, 0) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_3_18 : currentPadding literalP (1, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(1, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_3_19 : literalDescent (1, 1) (9, 1) = (-696666751 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(1, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_3_19 : previousPadding literalP (1, 1) (9, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(1, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_3_19 : currentPadding literalP (1, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_4_0 : literalDescent (2, 0) (0, 0) = (-3795193 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_4_0 : previousPadding literalP (2, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_4_0 : currentPadding literalP (2, 0) (0, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_4_1 : literalDescent (2, 0) (0, 1) = (15563653 / 60000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_4_1 : previousPadding literalP (2, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_4_1 : currentPadding literalP (2, 0) (0, 1) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_4_2 : literalDescent (2, 0) (1, 0) = (-59184843 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_4_2 : previousPadding literalP (2, 0) (1, 0) = (-605009279 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_4_2 : currentPadding literalP (2, 0) (1, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_4_3 : literalDescent (2, 0) (1, 1) = (-2505824989 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_4_3 : previousPadding literalP (2, 0) (1, 1) = (-127516415167 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_4_3 : currentPadding literalP (2, 0) (1, 1) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_4_4 : literalDescent (2, 0) (2, 0) = (172515093 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_4_4 : previousPadding literalP (2, 0) (2, 0) = (1127659707 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_4_4 : currentPadding literalP (2, 0) (2, 0) = (1989020577 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_4_5 : literalDescent (2, 0) (2, 1) = (18866212241 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_4_5 : previousPadding literalP (2, 0) (2, 1) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_4_5 : currentPadding literalP (2, 0) (2, 1) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_4_6 : literalDescent (2, 0) (3, 0) = (-99130827 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_4_6 : previousPadding literalP (2, 0) (3, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_4_6 : currentPadding literalP (2, 0) (3, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_4_7 : literalDescent (2, 0) (3, 1) = (-5868336873 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_4_7 : previousPadding literalP (2, 0) (3, 1) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_4_7 : currentPadding literalP (2, 0) (3, 1) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_4_8 : literalDescent (2, 0) (4, 0) = (-13748689 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_4_8 : previousPadding literalP (2, 0) (4, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_4_8 : currentPadding literalP (2, 0) (4, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_4_9 : literalDescent (2, 0) (4, 1) = (1720134901 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_4_9 : previousPadding literalP (2, 0) (4, 1) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_4_9 : currentPadding literalP (2, 0) (4, 1) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_4_10 : literalDescent (2, 0) (5, 0) = (15288967 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_4_10 : previousPadding literalP (2, 0) (5, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_4_10 : currentPadding literalP (2, 0) (5, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_4_11 : literalDescent (2, 0) (5, 1) = (22425197 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_4_11 : previousPadding literalP (2, 0) (5, 1) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_4_11 : currentPadding literalP (2, 0) (5, 1) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_4_12 : literalDescent (2, 0) (6, 0) = (-21767951 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_4_12 : previousPadding literalP (2, 0) (6, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_4_12 : currentPadding literalP (2, 0) (6, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_4_13 : literalDescent (2, 0) (6, 1) = (-8698681 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_4_13 : previousPadding literalP (2, 0) (6, 1) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_4_13 : currentPadding literalP (2, 0) (6, 1) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_4_14 : literalDescent (2, 0) (7, 0) = (26578337 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_4_14 : previousPadding literalP (2, 0) (7, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_4_14 : currentPadding literalP (2, 0) (7, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_4_15 : literalDescent (2, 0) (7, 1) = (6125423 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_4_15 : previousPadding literalP (2, 0) (7, 1) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_4_15 : currentPadding literalP (2, 0) (7, 1) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_4_16 : literalDescent (2, 0) (8, 0) = (-17740091 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_4_16 : previousPadding literalP (2, 0) (8, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_4_16 : currentPadding literalP (2, 0) (8, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_4_17 : literalDescent (2, 0) (8, 1) = (-4586827 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_4_17 : previousPadding literalP (2, 0) (8, 1) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_4_17 : currentPadding literalP (2, 0) (8, 1) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_4_18 : literalDescent (2, 0) (9, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_4_18 : previousPadding literalP (2, 0) (9, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_4_18 : currentPadding literalP (2, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_4_19 : literalDescent (2, 0) (9, 1) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_4_19 : previousPadding literalP (2, 0) (9, 1) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_4_19 : currentPadding literalP (2, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_5_0 : literalDescent (2, 1) (0, 0) = (542438513 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_5_0 : previousPadding literalP (2, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_5_0 : currentPadding literalP (2, 1) (0, 0) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_5_1 : literalDescent (2, 1) (0, 1) = (-20618837 / 80000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_5_1 : previousPadding literalP (2, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_5_1 : currentPadding literalP (2, 1) (0, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_5_2 : literalDescent (2, 1) (1, 0) = (-15623772467 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_5_2 : previousPadding literalP (2, 1) (1, 0) = (142915161443 / 1200000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_5_2 : currentPadding literalP (2, 1) (1, 0) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_5_3 : literalDescent (2, 1) (1, 1) = (-1518912019 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_5_3 : previousPadding literalP (2, 1) (1, 1) = (-77113287 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_5_3 : currentPadding literalP (2, 1) (1, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_5_4 : literalDescent (2, 1) (2, 0) = (18866212241 / 6000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_5_4 : previousPadding literalP (2, 1) (2, 0) = (-209314491443 / 1200000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_5_4 : currentPadding literalP (2, 1) (2, 0) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_5_5 : literalDescent (2, 1) (2, 1) = (4683271663 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_5_5 : previousPadding literalP (2, 1) (2, 1) = (28888183441 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_5_5 : currentPadding literalP (2, 1) (2, 1) = (3609063927 / 31250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_5_6 : literalDescent (2, 1) (3, 0) = (-41833657 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_5_6 : previousPadding literalP (2, 1) (3, 0) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_5_6 : currentPadding literalP (2, 1) (3, 0) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_5_7 : literalDescent (2, 1) (3, 1) = (-2223985719 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_5_7 : previousPadding literalP (2, 1) (3, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_5_7 : currentPadding literalP (2, 1) (3, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_5_8 : literalDescent (2, 1) (4, 0) = (-29068501 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_5_8 : previousPadding literalP (2, 1) (4, 0) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_5_8 : currentPadding literalP (2, 1) (4, 0) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_5_9 : literalDescent (2, 1) (4, 1) = (-2616127 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_5_9 : previousPadding literalP (2, 1) (4, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_5_9 : currentPadding literalP (2, 1) (4, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_5_10 : literalDescent (2, 1) (5, 0) = (8871209677 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_5_10 : previousPadding literalP (2, 1) (5, 0) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_5_10 : currentPadding literalP (2, 1) (5, 0) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_5_11 : literalDescent (2, 1) (5, 1) = (2631679 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_5_11 : previousPadding literalP (2, 1) (5, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_5_11 : currentPadding literalP (2, 1) (5, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_5_12 : literalDescent (2, 1) (6, 0) = (-1245337 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_5_12 : previousPadding literalP (2, 1) (6, 0) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_5_12 : currentPadding literalP (2, 1) (6, 0) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_5_13 : literalDescent (2, 1) (6, 1) = (-13300741 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_5_13 : previousPadding literalP (2, 1) (6, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_5_13 : currentPadding literalP (2, 1) (6, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_5_14 : literalDescent (2, 1) (7, 0) = (1533097 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_5_14 : previousPadding literalP (2, 1) (7, 0) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_5_14 : currentPadding literalP (2, 1) (7, 0) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_5_15 : literalDescent (2, 1) (7, 1) = (354779 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_5_15 : previousPadding literalP (2, 1) (7, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_5_15 : currentPadding literalP (2, 1) (7, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_5_16 : literalDescent (2, 1) (8, 0) = (3547419 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_5_16 : previousPadding literalP (2, 1) (8, 0) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_5_16 : currentPadding literalP (2, 1) (8, 0) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_5_17 : literalDescent (2, 1) (8, 1) = (-1892563 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_5_17 : previousPadding literalP (2, 1) (8, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_5_17 : currentPadding literalP (2, 1) (8, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_5_18 : literalDescent (2, 1) (9, 0) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_5_18 : previousPadding literalP (2, 1) (9, 0) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_5_18 : currentPadding literalP (2, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(2, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_5_19 : literalDescent (2, 1) (9, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(2, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_5_19 : previousPadding literalP (2, 1) (9, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(2, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_5_19 : currentPadding literalP (2, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_6_0 : literalDescent (3, 0) (0, 0) = (92536843 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_6_0 : previousPadding literalP (3, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_6_0 : currentPadding literalP (3, 0) (0, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_6_1 : literalDescent (3, 0) (0, 1) = (6472026433 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_6_1 : previousPadding literalP (3, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_6_1 : currentPadding literalP (3, 0) (0, 1) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_6_2 : literalDescent (3, 0) (1, 0) = (-55597171 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_6_2 : previousPadding literalP (3, 0) (1, 0) = (-1055978157 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_6_2 : currentPadding literalP (3, 0) (1, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_6_3 : literalDescent (3, 0) (1, 1) = (-1711904193 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_6_3 : previousPadding literalP (3, 0) (1, 1) = (27284063 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_6_3 : currentPadding literalP (3, 0) (1, 1) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_6_4 : literalDescent (3, 0) (2, 0) = (-99130827 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_6_4 : previousPadding literalP (3, 0) (2, 0) = (-610833 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_6_4 : currentPadding literalP (3, 0) (2, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_6_5 : literalDescent (3, 0) (2, 1) = (-41833657 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_6_5 : previousPadding literalP (3, 0) (2, 1) = (5463039 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_6_5 : currentPadding literalP (3, 0) (2, 1) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_6_6 : literalDescent (3, 0) (3, 0) = (170682071 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_6_6 : previousPadding literalP (3, 0) (3, 0) = (1989020577 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_6_6 : currentPadding literalP (3, 0) (3, 0) = (90087279 / 500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_6_7 : literalDescent (3, 0) (3, 1) = (1113087187 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_6_7 : previousPadding literalP (3, 0) (3, 1) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_6_7 : currentPadding literalP (3, 0) (3, 1) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_6_8 : literalDescent (3, 0) (4, 0) = (-219171183 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_6_8 : previousPadding literalP (3, 0) (4, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_6_8 : currentPadding literalP (3, 0) (4, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_6_9 : literalDescent (3, 0) (4, 1) = (-5553811961 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_6_9 : previousPadding literalP (3, 0) (4, 1) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_6_9 : currentPadding literalP (3, 0) (4, 1) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_6_10 : literalDescent (3, 0) (5, 0) = (-6814203 / 400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_6_10 : previousPadding literalP (3, 0) (5, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_6_10 : currentPadding literalP (3, 0) (5, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_6_11 : literalDescent (3, 0) (5, 1) = (13599221613 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_6_11 : previousPadding literalP (3, 0) (5, 1) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_6_11 : currentPadding literalP (3, 0) (5, 1) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_6_12 : literalDescent (3, 0) (6, 0) = (104202629 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_6_12 : previousPadding literalP (3, 0) (6, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_6_12 : currentPadding literalP (3, 0) (6, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_6_13 : literalDescent (3, 0) (6, 1) = (3210901 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_6_13 : previousPadding literalP (3, 0) (6, 1) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_6_13 : currentPadding literalP (3, 0) (6, 1) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_6_14 : literalDescent (3, 0) (7, 0) = (-26563309 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_6_14 : previousPadding literalP (3, 0) (7, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_6_14 : currentPadding literalP (3, 0) (7, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_6_15 : literalDescent (3, 0) (7, 1) = (-49239659 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_6_15 : previousPadding literalP (3, 0) (7, 1) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_6_15 : currentPadding literalP (3, 0) (7, 1) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_6_16 : literalDescent (3, 0) (8, 0) = (-35522463 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_6_16 : previousPadding literalP (3, 0) (8, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_6_16 : currentPadding literalP (3, 0) (8, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_6_17 : literalDescent (3, 0) (8, 1) = (113213 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_6_17 : previousPadding literalP (3, 0) (8, 1) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_6_17 : currentPadding literalP (3, 0) (8, 1) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_6_18 : literalDescent (3, 0) (9, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_6_18 : previousPadding literalP (3, 0) (9, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_6_18 : currentPadding literalP (3, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_6_19 : literalDescent (3, 0) (9, 1) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_6_19 : previousPadding literalP (3, 0) (9, 1) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_6_19 : currentPadding literalP (3, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_7_0 : literalDescent (3, 1) (0, 0) = (-1116259227 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_7_0 : previousPadding literalP (3, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_7_0 : currentPadding literalP (3, 1) (0, 0) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_7_1 : literalDescent (3, 1) (0, 1) = (-250996881 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_7_1 : previousPadding literalP (3, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_7_1 : currentPadding literalP (3, 1) (0, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_7_2 : literalDescent (3, 1) (1, 0) = (133225913 / 50000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_7_2 : previousPadding literalP (3, 1) (1, 0) = (201585060529 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_7_2 : currentPadding literalP (3, 1) (1, 0) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_7_3 : literalDescent (3, 1) (1, 1) = (115896837 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_7_3 : previousPadding literalP (3, 1) (1, 1) = (-1055298453 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_7_3 : currentPadding literalP (3, 1) (1, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_7_4 : literalDescent (3, 1) (2, 0) = (-5868336873 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_7_4 : previousPadding literalP (3, 1) (2, 0) = (-160712407 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_7_4 : currentPadding literalP (3, 1) (2, 0) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_7_5 : literalDescent (3, 1) (2, 1) = (-2223985719 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_7_5 : previousPadding literalP (3, 1) (2, 1) = (-11598299 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_7_5 : currentPadding literalP (3, 1) (2, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_7_6 : literalDescent (3, 1) (3, 0) = (1113087187 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_7_6 : previousPadding literalP (3, 1) (3, 0) = (-37092764313 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_7_6 : currentPadding literalP (3, 1) (3, 0) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_7_7 : literalDescent (3, 1) (3, 1) = (331315003 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_7_7 : previousPadding literalP (3, 1) (3, 1) = (3609063927 / 31250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_7_7 : currentPadding literalP (3, 1) (3, 1) = (38301231359 / 1000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_7_8 : literalDescent (3, 1) (4, 0) = (-43014771 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_7_8 : previousPadding literalP (3, 1) (4, 0) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_7_8 : currentPadding literalP (3, 1) (4, 0) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_7_9 : literalDescent (3, 1) (4, 1) = (-419044057 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_7_9 : previousPadding literalP (3, 1) (4, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_7_9 : currentPadding literalP (3, 1) (4, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_7_10 : literalDescent (3, 1) (5, 0) = (-27690857 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_7_10 : previousPadding literalP (3, 1) (5, 0) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_7_10 : currentPadding literalP (3, 1) (5, 0) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_7_11 : literalDescent (3, 1) (5, 1) = (-880241 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_7_11 : previousPadding literalP (3, 1) (5, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_7_11 : currentPadding literalP (3, 1) (5, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_7_12 : literalDescent (3, 1) (6, 0) = (3029583733 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_7_12 : previousPadding literalP (3, 1) (6, 0) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_7_12 : currentPadding literalP (3, 1) (6, 0) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_7_13 : literalDescent (3, 1) (6, 1) = (1032661 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_7_13 : previousPadding literalP (3, 1) (6, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_7_13 : currentPadding literalP (3, 1) (6, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_7_14 : literalDescent (3, 1) (7, 0) = (-13040791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_7_14 : previousPadding literalP (3, 1) (7, 0) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_7_14 : currentPadding literalP (3, 1) (7, 0) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_7_15 : literalDescent (3, 1) (7, 1) = (-6695353 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_7_15 : previousPadding literalP (3, 1) (7, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_7_15 : currentPadding literalP (3, 1) (7, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_7_16 : literalDescent (3, 1) (8, 0) = (-301837 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_7_16 : previousPadding literalP (3, 1) (8, 0) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_7_16 : currentPadding literalP (3, 1) (8, 0) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_7_17 : literalDescent (3, 1) (8, 1) = (4378961 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_7_17 : previousPadding literalP (3, 1) (8, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_7_17 : currentPadding literalP (3, 1) (8, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_7_18 : literalDescent (3, 1) (9, 0) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_7_18 : previousPadding literalP (3, 1) (9, 0) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_7_18 : currentPadding literalP (3, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(3, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_7_19 : literalDescent (3, 1) (9, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(3, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_7_19 : previousPadding literalP (3, 1) (9, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(3, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_7_19 : currentPadding literalP (3, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_8_0 : literalDescent (4, 0) (0, 0) = (-26536701 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_8_0 : previousPadding literalP (4, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_8_0 : currentPadding literalP (4, 0) (0, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_8_1 : literalDescent (4, 0) (0, 1) = (-2587887 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_8_1 : previousPadding literalP (4, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_8_1 : currentPadding literalP (4, 0) (0, 1) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_8_2 : literalDescent (4, 0) (1, 0) = (82427149 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_8_2 : previousPadding literalP (4, 0) (1, 0) = (98406243 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_8_2 : currentPadding literalP (4, 0) (1, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_8_3 : literalDescent (4, 0) (1, 1) = (4172755977 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_8_3 : previousPadding literalP (4, 0) (1, 1) = (81506679767 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_8_3 : currentPadding literalP (4, 0) (1, 1) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_8_4 : literalDescent (4, 0) (2, 0) = (-13748689 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_8_4 : previousPadding literalP (4, 0) (2, 0) = (-458492607 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_8_4 : currentPadding literalP (4, 0) (2, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_8_5 : literalDescent (4, 0) (2, 1) = (-29068501 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_8_5 : previousPadding literalP (4, 0) (2, 1) = (-37476543 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_8_5 : currentPadding literalP (4, 0) (2, 1) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_8_6 : literalDescent (4, 0) (3, 0) = (-219171183 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_8_6 : previousPadding literalP (4, 0) (3, 0) = (-14758101 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_8_6 : currentPadding literalP (4, 0) (3, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_8_7 : literalDescent (4, 0) (3, 1) = (-43014771 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_8_7 : previousPadding literalP (4, 0) (3, 1) = (50282747 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_8_7 : currentPadding literalP (4, 0) (3, 1) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_8_8 : literalDescent (4, 0) (4, 0) = (37540709 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_8_8 : previousPadding literalP (4, 0) (4, 0) = (90087279 / 500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_8_8 : currentPadding literalP (4, 0) (4, 0) = (369017661 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_8_9 : literalDescent (4, 0) (4, 1) = (70453329 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_8_9 : previousPadding literalP (4, 0) (4, 1) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_8_9 : currentPadding literalP (4, 0) (4, 1) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_8_10 : literalDescent (4, 0) (5, 0) = (-116427657 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_8_10 : previousPadding literalP (4, 0) (5, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_8_10 : currentPadding literalP (4, 0) (5, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_8_11 : literalDescent (4, 0) (5, 1) = (-6846210273 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_8_11 : previousPadding literalP (4, 0) (5, 1) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_8_11 : currentPadding literalP (4, 0) (5, 1) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_8_12 : literalDescent (4, 0) (6, 0) = (-51368313 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_8_12 : previousPadding literalP (4, 0) (6, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_8_12 : currentPadding literalP (4, 0) (6, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_8_13 : literalDescent (4, 0) (6, 1) = (855749037 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_8_13 : previousPadding literalP (4, 0) (6, 1) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_8_13 : currentPadding literalP (4, 0) (6, 1) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_8_14 : literalDescent (4, 0) (7, 0) = (5544039 / 400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_8_14 : previousPadding literalP (4, 0) (7, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_8_14 : currentPadding literalP (4, 0) (7, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_8_15 : literalDescent (4, 0) (7, 1) = (4515853 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_8_15 : previousPadding literalP (4, 0) (7, 1) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_8_15 : currentPadding literalP (4, 0) (7, 1) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_8_16 : literalDescent (4, 0) (8, 0) = (3991059 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_8_16 : previousPadding literalP (4, 0) (8, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_8_16 : currentPadding literalP (4, 0) (8, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_8_17 : literalDescent (4, 0) (8, 1) = (-7617889 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_8_17 : previousPadding literalP (4, 0) (8, 1) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_8_17 : currentPadding literalP (4, 0) (8, 1) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_8_18 : literalDescent (4, 0) (9, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_8_18 : previousPadding literalP (4, 0) (9, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_8_18 : currentPadding literalP (4, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_8_19 : literalDescent (4, 0) (9, 1) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_8_19 : previousPadding literalP (4, 0) (9, 1) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_8_19 : currentPadding literalP (4, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_9_0 : literalDescent (4, 1) (0, 0) = (-1211312239 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_9_0 : previousPadding literalP (4, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_9_0 : currentPadding literalP (4, 1) (0, 0) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_9_1 : literalDescent (4, 1) (0, 1) = (-198640463 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_9_1 : previousPadding literalP (4, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_9_1 : currentPadding literalP (4, 1) (0, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_9_2 : literalDescent (4, 1) (1, 0) = (39839541 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_9_2 : previousPadding literalP (4, 1) (1, 0) = (1233703 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_9_2 : currentPadding literalP (4, 1) (1, 0) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_9_3 : literalDescent (4, 1) (1, 1) = (3517497 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_9_3 : previousPadding literalP (4, 1) (1, 1) = (7706081 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_9_3 : currentPadding literalP (4, 1) (1, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_9_4 : literalDescent (4, 1) (2, 0) = (1720134901 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_9_4 : previousPadding literalP (4, 1) (2, 0) = (88068465209 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_9_4 : currentPadding literalP (4, 1) (2, 0) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_9_5 : literalDescent (4, 1) (2, 1) = (-2616127 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_9_5 : previousPadding literalP (4, 1) (2, 1) = (-365509 / 62500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_9_5 : currentPadding literalP (4, 1) (2, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_9_6 : literalDescent (4, 1) (3, 0) = (-5553811961 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_9_6 : previousPadding literalP (4, 1) (3, 0) = (-11227663 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_9_6 : currentPadding literalP (4, 1) (3, 0) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_9_7 : literalDescent (4, 1) (3, 1) = (-419044057 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_9_7 : previousPadding literalP (4, 1) (3, 1) = (-79278607 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_9_7 : currentPadding literalP (4, 1) (3, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_9_8 : literalDescent (4, 1) (4, 0) = (70453329 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_9_8 : previousPadding literalP (4, 1) (4, 0) = (-93090529 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_9_8 : currentPadding literalP (4, 1) (4, 0) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_9_9 : literalDescent (4, 1) (4, 1) = (3875731201 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_9_9 : previousPadding literalP (4, 1) (4, 1) = (38301231359 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_9_9 : currentPadding literalP (4, 1) (4, 1) = (25992959943 / 1000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_9_10 : literalDescent (4, 1) (5, 0) = (-34440669 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_9_10 : previousPadding literalP (4, 1) (5, 0) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_9_10 : currentPadding literalP (4, 1) (5, 0) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_9_11 : literalDescent (4, 1) (5, 1) = (-1327019601 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_9_11 : previousPadding literalP (4, 1) (5, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_9_11 : currentPadding literalP (4, 1) (5, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_9_12 : literalDescent (4, 1) (6, 0) = (-28279929 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_9_12 : previousPadding literalP (4, 1) (6, 0) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_9_12 : currentPadding literalP (4, 1) (6, 0) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_9_13 : literalDescent (4, 1) (6, 1) = (-9500077 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_9_13 : previousPadding literalP (4, 1) (6, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_9_13 : currentPadding literalP (4, 1) (6, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_9_14 : literalDescent (4, 1) (7, 0) = (4338496799 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_9_14 : previousPadding literalP (4, 1) (7, 0) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_9_14 : currentPadding literalP (4, 1) (7, 0) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_9_15 : literalDescent (4, 1) (7, 1) = (3489649 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_9_15 : previousPadding literalP (4, 1) (7, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_9_15 : currentPadding literalP (4, 1) (7, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_9_16 : literalDescent (4, 1) (8, 0) = (-252843 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_9_16 : previousPadding literalP (4, 1) (8, 0) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_9_16 : currentPadding literalP (4, 1) (8, 0) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_9_17 : literalDescent (4, 1) (8, 1) = (-67201 / 31250000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_9_17 : previousPadding literalP (4, 1) (8, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_9_17 : currentPadding literalP (4, 1) (8, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_9_18 : literalDescent (4, 1) (9, 0) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_9_18 : previousPadding literalP (4, 1) (9, 0) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_9_18 : currentPadding literalP (4, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(4, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_9_19 : literalDescent (4, 1) (9, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(4, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_9_19 : previousPadding literalP (4, 1) (9, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(4, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_9_19 : currentPadding literalP (4, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_10_0 : literalDescent (5, 0) (0, 0) = (175693 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_10_0 : previousPadding literalP (5, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_10_0 : currentPadding literalP (5, 0) (0, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_10_1 : literalDescent (5, 0) (0, 1) = (-46089 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_10_1 : previousPadding literalP (5, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_10_1 : currentPadding literalP (5, 0) (0, 1) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_10_2 : literalDescent (5, 0) (1, 0) = (-423479 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_10_2 : previousPadding literalP (5, 0) (1, 0) = (-11460221 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_10_2 : currentPadding literalP (5, 0) (1, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_10_3 : literalDescent (5, 0) (1, 1) = (-87087103 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_10_3 : previousPadding literalP (5, 0) (1, 1) = (-6459289 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_10_3 : currentPadding literalP (5, 0) (1, 1) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_10_4 : literalDescent (5, 0) (2, 0) = (15288967 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_10_4 : previousPadding literalP (5, 0) (2, 0) = (399565111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_10_4 : currentPadding literalP (5, 0) (2, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_10_5 : literalDescent (5, 0) (2, 1) = (8871209677 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_10_5 : previousPadding literalP (5, 0) (2, 1) = (5918697 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_10_5 : currentPadding literalP (5, 0) (2, 1) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_10_6 : literalDescent (5, 0) (3, 0) = (-6814203 / 400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_10_6 : previousPadding literalP (5, 0) (3, 0) = (-194874581 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_10_6 : currentPadding literalP (5, 0) (3, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_10_7 : literalDescent (5, 0) (3, 1) = (-27690857 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_10_7 : previousPadding literalP (5, 0) (3, 1) = (-79157107 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_10_7 : currentPadding literalP (5, 0) (3, 1) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_10_8 : literalDescent (5, 0) (4, 0) = (-116427657 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_10_8 : previousPadding literalP (5, 0) (4, 0) = (-439718213 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_10_8 : currentPadding literalP (5, 0) (4, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_10_9 : literalDescent (5, 0) (4, 1) = (-34440669 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_10_9 : previousPadding literalP (5, 0) (4, 1) = (-131361 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_10_9 : currentPadding literalP (5, 0) (4, 1) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_10_10 : literalDescent (5, 0) (5, 0) = (218262301 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_10_10 : previousPadding literalP (5, 0) (5, 0) = (369017661 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_10_10 : currentPadding literalP (5, 0) (5, 0) = (534772043 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_10_11 : literalDescent (5, 0) (5, 1) = (29346099 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_10_11 : previousPadding literalP (5, 0) (5, 1) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_10_11 : currentPadding literalP (5, 0) (5, 1) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_10_12 : literalDescent (5, 0) (6, 0) = (-7252517 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_10_12 : previousPadding literalP (5, 0) (6, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_10_12 : currentPadding literalP (5, 0) (6, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_10_13 : literalDescent (5, 0) (6, 1) = (-14595691353 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_10_13 : previousPadding literalP (5, 0) (6, 1) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_10_13 : currentPadding literalP (5, 0) (6, 1) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_10_14 : literalDescent (5, 0) (7, 0) = (-51686991 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_10_14 : previousPadding literalP (5, 0) (7, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_10_14 : currentPadding literalP (5, 0) (7, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_10_15 : literalDescent (5, 0) (7, 1) = (16292303 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_10_15 : previousPadding literalP (5, 0) (7, 1) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_10_15 : currentPadding literalP (5, 0) (7, 1) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_10_16 : literalDescent (5, 0) (8, 0) = (11384479 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_10_16 : previousPadding literalP (5, 0) (8, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_10_16 : currentPadding literalP (5, 0) (8, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_10_17 : literalDescent (5, 0) (8, 1) = (27818559 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_10_17 : previousPadding literalP (5, 0) (8, 1) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_10_17 : currentPadding literalP (5, 0) (8, 1) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_10_18 : literalDescent (5, 0) (9, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_10_18 : previousPadding literalP (5, 0) (9, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_10_18 : currentPadding literalP (5, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_10_19 : literalDescent (5, 0) (9, 1) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_10_19 : previousPadding literalP (5, 0) (9, 1) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_10_19 : currentPadding literalP (5, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_11_0 : literalDescent (5, 1) (0, 0) = (1339159969 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_11_0 : previousPadding literalP (5, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_11_0 : currentPadding literalP (5, 1) (0, 0) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_11_1 : literalDescent (5, 1) (0, 1) = (774265751 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_11_1 : previousPadding literalP (5, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_11_1 : currentPadding literalP (5, 1) (0, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_11_2 : literalDescent (5, 1) (1, 0) = (-728569 / 160000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_11_2 : previousPadding literalP (5, 1) (1, 0) = (-168148297 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_11_2 : currentPadding literalP (5, 1) (1, 0) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_11_3 : literalDescent (5, 1) (1, 1) = (-104732131 / 80000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_11_3 : previousPadding literalP (5, 1) (1, 1) = (-43824029 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_11_3 : currentPadding literalP (5, 1) (1, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_11_4 : literalDescent (5, 1) (2, 0) = (22425197 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_11_4 : previousPadding literalP (5, 1) (2, 0) = (352747 / 40000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_11_4 : currentPadding literalP (5, 1) (2, 0) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_11_5 : literalDescent (5, 1) (2, 1) = (2631679 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_11_5 : previousPadding literalP (5, 1) (2, 1) = (26909993 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_11_5 : currentPadding literalP (5, 1) (2, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_11_6 : literalDescent (5, 1) (3, 0) = (13599221613 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_11_6 : previousPadding literalP (5, 1) (3, 0) = (16237585121 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_11_6 : currentPadding literalP (5, 1) (3, 0) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_11_7 : literalDescent (5, 1) (3, 1) = (-880241 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_11_7 : previousPadding literalP (5, 1) (3, 1) = (-55865313 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_11_7 : currentPadding literalP (5, 1) (3, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_11_8 : literalDescent (5, 1) (4, 0) = (-6846210273 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_11_8 : previousPadding literalP (5, 1) (4, 0) = (-62752687 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_11_8 : currentPadding literalP (5, 1) (4, 0) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_11_9 : literalDescent (5, 1) (4, 1) = (-1327019601 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_11_9 : previousPadding literalP (5, 1) (4, 1) = (-788183 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_11_9 : currentPadding literalP (5, 1) (4, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_11_10 : literalDescent (5, 1) (5, 0) = (29346099 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_11_10 : previousPadding literalP (5, 1) (5, 0) = (-1540631 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_11_10 : currentPadding literalP (5, 1) (5, 0) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_11_11 : literalDescent (5, 1) (5, 1) = (7818813547 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_11_11 : previousPadding literalP (5, 1) (5, 1) = (25992959943 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_11_11 : currentPadding literalP (5, 1) (5, 1) = (41513320343 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_11_12 : literalDescent (5, 1) (6, 0) = (7311217 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_11_12 : previousPadding literalP (5, 1) (6, 0) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_11_12 : currentPadding literalP (5, 1) (6, 0) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_11_13 : literalDescent (5, 1) (6, 1) = (-472229993 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_11_13 : previousPadding literalP (5, 1) (6, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_11_13 : currentPadding literalP (5, 1) (6, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_11_14 : literalDescent (5, 1) (7, 0) = (-16816941 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_11_14 : previousPadding literalP (5, 1) (7, 0) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_11_14 : currentPadding literalP (5, 1) (7, 0) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_11_15 : literalDescent (5, 1) (7, 1) = (-12269171 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_11_15 : previousPadding literalP (5, 1) (7, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_11_15 : currentPadding literalP (5, 1) (7, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_11_16 : literalDescent (5, 1) (8, 0) = (311810599 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_11_16 : previousPadding literalP (5, 1) (8, 0) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_11_16 : currentPadding literalP (5, 1) (8, 0) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_11_17 : literalDescent (5, 1) (8, 1) = (702827 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_11_17 : previousPadding literalP (5, 1) (8, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_11_17 : currentPadding literalP (5, 1) (8, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_11_18 : literalDescent (5, 1) (9, 0) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_11_18 : previousPadding literalP (5, 1) (9, 0) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_11_18 : currentPadding literalP (5, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(5, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_11_19 : literalDescent (5, 1) (9, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(5, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_11_19 : previousPadding literalP (5, 1) (9, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(5, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_11_19 : currentPadding literalP (5, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_12_0 : literalDescent (6, 0) (0, 0) = (-12650727 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_12_0 : previousPadding literalP (6, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_12_0 : currentPadding literalP (6, 0) (0, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_12_1 : literalDescent (6, 0) (0, 1) = (2078807 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_12_1 : previousPadding literalP (6, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_12_1 : currentPadding literalP (6, 0) (0, 1) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_12_2 : literalDescent (6, 0) (1, 0) = (327849 / 160000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_12_2 : previousPadding literalP (6, 0) (1, 0) = (1534173 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_12_2 : currentPadding literalP (6, 0) (1, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_12_3 : literalDescent (6, 0) (1, 1) = (159508751 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_12_3 : previousPadding literalP (6, 0) (1, 1) = (2524381 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_12_3 : currentPadding literalP (6, 0) (1, 1) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_12_4 : literalDescent (6, 0) (2, 0) = (-21767951 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_12_4 : previousPadding literalP (6, 0) (2, 0) = (-17626927 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_12_4 : currentPadding literalP (6, 0) (2, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_12_5 : literalDescent (6, 0) (2, 1) = (-1245337 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_12_5 : previousPadding literalP (6, 0) (2, 1) = (-16110353 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_12_5 : currentPadding literalP (6, 0) (2, 1) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_12_6 : literalDescent (6, 0) (3, 0) = (104202629 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_12_6 : previousPadding literalP (6, 0) (3, 0) = (338409243 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_12_6 : currentPadding literalP (6, 0) (3, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_12_7 : literalDescent (6, 0) (3, 1) = (3029583733 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_12_7 : previousPadding literalP (6, 0) (3, 1) = (38478366323 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_12_7 : currentPadding literalP (6, 0) (3, 1) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_12_8 : literalDescent (6, 0) (4, 0) = (-51368313 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_12_8 : previousPadding literalP (6, 0) (4, 0) = (-609143249 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_12_8 : currentPadding literalP (6, 0) (4, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_12_9 : literalDescent (6, 0) (4, 1) = (-28279929 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_12_9 : previousPadding literalP (6, 0) (4, 1) = (-130623357 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_12_9 : currentPadding literalP (6, 0) (4, 1) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_12_10 : literalDescent (6, 0) (5, 0) = (-7252517 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_12_10 : previousPadding literalP (6, 0) (5, 0) = (-348156633 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_12_10 : currentPadding literalP (6, 0) (5, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_12_11 : literalDescent (6, 0) (5, 1) = (7311217 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_12_11 : previousPadding literalP (6, 0) (5, 1) = (540019 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_12_11 : currentPadding literalP (6, 0) (5, 1) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_12_12 : literalDescent (6, 0) (6, 0) = (371485861 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_12_12 : previousPadding literalP (6, 0) (6, 0) = (534772043 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_12_12 : currentPadding literalP (6, 0) (6, 0) = (174515517 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_12_13 : literalDescent (6, 0) (6, 1) = (20979931 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_12_13 : previousPadding literalP (6, 0) (6, 1) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_12_13 : currentPadding literalP (6, 0) (6, 1) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_12_14 : literalDescent (6, 0) (7, 0) = (-455743847 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_12_14 : previousPadding literalP (6, 0) (7, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_12_14 : currentPadding literalP (6, 0) (7, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_12_15 : literalDescent (6, 0) (7, 1) = (-6405985717 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_12_15 : previousPadding literalP (6, 0) (7, 1) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_12_15 : currentPadding literalP (6, 0) (7, 1) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_12_16 : literalDescent (6, 0) (8, 0) = (-304707 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_12_16 : previousPadding literalP (6, 0) (8, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_12_16 : currentPadding literalP (6, 0) (8, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_12_17 : literalDescent (6, 0) (8, 1) = (104081599 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_12_17 : previousPadding literalP (6, 0) (8, 1) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_12_17 : currentPadding literalP (6, 0) (8, 1) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_12_18 : literalDescent (6, 0) (9, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_12_18 : previousPadding literalP (6, 0) (9, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_12_18 : currentPadding literalP (6, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_12_19 : literalDescent (6, 0) (9, 1) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_12_19 : previousPadding literalP (6, 0) (9, 1) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_12_19 : currentPadding literalP (6, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_13_0 : literalDescent (6, 1) (0, 0) = (150821561 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_13_0 : previousPadding literalP (6, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_13_0 : currentPadding literalP (6, 1) (0, 0) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_13_1 : literalDescent (6, 1) (0, 1) = (25877267 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_13_1 : previousPadding literalP (6, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_13_1 : currentPadding literalP (6, 1) (0, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_13_2 : literalDescent (6, 1) (1, 0) = (8410359 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_13_2 : previousPadding literalP (6, 1) (1, 0) = (4793121 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_13_2 : currentPadding literalP (6, 1) (1, 0) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_13_3 : literalDescent (6, 1) (1, 1) = (220195267 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_13_3 : previousPadding literalP (6, 1) (1, 1) = (21996047 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_13_3 : currentPadding literalP (6, 1) (1, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_13_4 : literalDescent (6, 1) (2, 0) = (-8698681 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_13_4 : previousPadding literalP (6, 1) (2, 0) = (-42195999 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_13_4 : currentPadding literalP (6, 1) (2, 0) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_13_5 : literalDescent (6, 1) (2, 1) = (-13300741 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_13_5 : previousPadding literalP (6, 1) (2, 1) = (-24346287 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_13_5 : currentPadding literalP (6, 1) (2, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_13_6 : literalDescent (6, 1) (3, 0) = (3210901 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_13_6 : previousPadding literalP (6, 1) (3, 0) = (65761553 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_13_6 : currentPadding literalP (6, 1) (3, 0) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_13_7 : literalDescent (6, 1) (3, 1) = (1032661 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_13_7 : previousPadding literalP (6, 1) (3, 1) = (4329327 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_13_7 : currentPadding literalP (6, 1) (3, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_13_8 : literalDescent (6, 1) (4, 0) = (855749037 / 125000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_13_8 : previousPadding literalP (6, 1) (4, 0) = (8448587999 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_13_8 : currentPadding literalP (6, 1) (4, 0) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_13_9 : literalDescent (6, 1) (4, 1) = (-9500077 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_13_9 : previousPadding literalP (6, 1) (4, 1) = (-9764677 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_13_9 : currentPadding literalP (6, 1) (4, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_13_10 : literalDescent (6, 1) (5, 0) = (-14595691353 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_13_10 : previousPadding literalP (6, 1) (5, 0) = (-776668953 / 31250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_13_10 : currentPadding literalP (6, 1) (5, 0) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_13_11 : literalDescent (6, 1) (5, 1) = (-472229993 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_13_11 : previousPadding literalP (6, 1) (5, 1) = (-34390347 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_13_11 : currentPadding literalP (6, 1) (5, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_13_12 : literalDescent (6, 1) (6, 0) = (20979931 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_13_12 : previousPadding literalP (6, 1) (6, 0) = (38648767 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_13_12 : currentPadding literalP (6, 1) (6, 0) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_13_13 : literalDescent (6, 1) (6, 1) = (9715388591 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_13_13 : previousPadding literalP (6, 1) (6, 1) = (41513320343 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_13_13 : currentPadding literalP (6, 1) (6, 1) = (3322380087 / 250000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_13_14 : literalDescent (6, 1) (7, 0) = (-6211379 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_13_14 : previousPadding literalP (6, 1) (7, 0) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_13_14 : currentPadding literalP (6, 1) (7, 0) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_13_15 : literalDescent (6, 1) (7, 1) = (-2913642159 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_13_15 : previousPadding literalP (6, 1) (7, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_13_15 : currentPadding literalP (6, 1) (7, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_13_16 : literalDescent (6, 1) (8, 0) = (-3788077 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_13_16 : previousPadding literalP (6, 1) (8, 0) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_13_16 : currentPadding literalP (6, 1) (8, 0) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_13_17 : literalDescent (6, 1) (8, 1) = (-5720063 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_13_17 : previousPadding literalP (6, 1) (8, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_13_17 : currentPadding literalP (6, 1) (8, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_13_18 : literalDescent (6, 1) (9, 0) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_13_18 : previousPadding literalP (6, 1) (9, 0) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_13_18 : currentPadding literalP (6, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(6, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_13_19 : literalDescent (6, 1) (9, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(6, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_13_19 : previousPadding literalP (6, 1) (9, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(6, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_13_19 : currentPadding literalP (6, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_14_0 : literalDescent (7, 0) (0, 0) = (-2502637 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_14_0 : previousPadding literalP (7, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_14_0 : currentPadding literalP (7, 0) (0, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_14_1 : literalDescent (7, 0) (0, 1) = (-18622063 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_14_1 : previousPadding literalP (7, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_14_1 : currentPadding literalP (7, 0) (0, 1) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_14_2 : literalDescent (7, 0) (1, 0) = (-327987 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_14_2 : previousPadding literalP (7, 0) (1, 0) = (1936951 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_14_2 : currentPadding literalP (7, 0) (1, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_14_3 : literalDescent (7, 0) (1, 1) = (14165477 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_14_3 : previousPadding literalP (7, 0) (1, 1) = (283971 / 500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_14_3 : currentPadding literalP (7, 0) (1, 1) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_14_4 : literalDescent (7, 0) (2, 0) = (26578337 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_14_4 : previousPadding literalP (7, 0) (2, 0) = (-227069 / 500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_14_4 : currentPadding literalP (7, 0) (2, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_14_5 : literalDescent (7, 0) (2, 1) = (1533097 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_14_5 : previousPadding literalP (7, 0) (2, 1) = (-2739353 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_14_5 : currentPadding literalP (7, 0) (2, 1) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_14_6 : literalDescent (7, 0) (3, 0) = (-26563309 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_14_6 : previousPadding literalP (7, 0) (3, 0) = (129407 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_14_6 : currentPadding literalP (7, 0) (3, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_14_7 : literalDescent (7, 0) (3, 1) = (-13040791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_14_7 : previousPadding literalP (7, 0) (3, 1) = (-6147657 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_14_7 : currentPadding literalP (7, 0) (3, 1) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_14_8 : literalDescent (7, 0) (4, 0) = (5544039 / 400000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_14_8 : previousPadding literalP (7, 0) (4, 0) = (117103307 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_14_8 : currentPadding literalP (7, 0) (4, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_14_9 : literalDescent (7, 0) (4, 1) = (4338496799 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_14_9 : previousPadding literalP (7, 0) (4, 1) = (26360031391 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_14_9 : currentPadding literalP (7, 0) (4, 1) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_14_10 : literalDescent (7, 0) (5, 0) = (-51686991 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_14_10 : previousPadding literalP (7, 0) (5, 0) = (-403669997 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_14_10 : currentPadding literalP (7, 0) (5, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_14_11 : literalDescent (7, 0) (5, 1) = (-16816941 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_14_11 : previousPadding literalP (7, 0) (5, 1) = (-74063499 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_14_11 : currentPadding literalP (7, 0) (5, 1) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_14_12 : literalDescent (7, 0) (6, 0) = (-455743847 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_14_12 : previousPadding literalP (7, 0) (6, 0) = (-334145587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_14_12 : currentPadding literalP (7, 0) (6, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_14_13 : literalDescent (7, 0) (6, 1) = (-6211379 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_14_13 : previousPadding literalP (7, 0) (6, 1) = (-17990087 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_14_13 : currentPadding literalP (7, 0) (6, 1) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_14_14 : literalDescent (7, 0) (7, 0) = (474598673 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_14_14 : previousPadding literalP (7, 0) (7, 0) = (174515517 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_14_14 : currentPadding literalP (7, 0) (7, 0) = (116338777 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_14_15 : literalDescent (7, 0) (7, 1) = (21332463 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_14_15 : previousPadding literalP (7, 0) (7, 1) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_14_15 : currentPadding literalP (7, 0) (7, 1) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_14_16 : literalDescent (7, 0) (8, 0) = (-69377969 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_14_16 : previousPadding literalP (7, 0) (8, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_14_16 : currentPadding literalP (7, 0) (8, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_14_17 : literalDescent (7, 0) (8, 1) = (-23089536173 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_14_17 : previousPadding literalP (7, 0) (8, 1) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_14_17 : currentPadding literalP (7, 0) (8, 1) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_14_18 : literalDescent (7, 0) (9, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_14_18 : previousPadding literalP (7, 0) (9, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_14_18 : currentPadding literalP (7, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_14_19 : literalDescent (7, 0) (9, 1) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_14_19 : previousPadding literalP (7, 0) (9, 1) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_14_19 : currentPadding literalP (7, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_15_0 : literalDescent (7, 1) (0, 0) = (200012567 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_15_0 : previousPadding literalP (7, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_15_0 : currentPadding literalP (7, 1) (0, 0) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_15_1 : literalDescent (7, 1) (0, 1) = (348008459 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_15_1 : previousPadding literalP (7, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_15_1 : currentPadding literalP (7, 1) (0, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_15_2 : literalDescent (7, 1) (1, 0) = (-720677 / 800000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_15_2 : previousPadding literalP (7, 1) (1, 0) = (-441629 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_15_2 : currentPadding literalP (7, 1) (1, 0) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_15_3 : literalDescent (7, 1) (1, 1) = (-66169397 / 500000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_15_3 : previousPadding literalP (7, 1) (1, 1) = (-11699771 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_15_3 : currentPadding literalP (7, 1) (1, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_15_4 : literalDescent (7, 1) (2, 0) = (6125423 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_15_4 : previousPadding literalP (7, 1) (2, 0) = (38212899 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_15_4 : currentPadding literalP (7, 1) (2, 0) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_15_5 : literalDescent (7, 1) (2, 1) = (354779 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_15_5 : previousPadding literalP (7, 1) (2, 1) = (45437147 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_15_5 : currentPadding literalP (7, 1) (2, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_15_6 : literalDescent (7, 1) (3, 0) = (-49239659 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_15_6 : previousPadding literalP (7, 1) (3, 0) = (-16748659 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_15_6 : currentPadding literalP (7, 1) (3, 0) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_15_7 : literalDescent (7, 1) (3, 1) = (-6695353 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_15_7 : previousPadding literalP (7, 1) (3, 1) = (-35391833 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_15_7 : currentPadding literalP (7, 1) (3, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_15_8 : literalDescent (7, 1) (4, 0) = (4515853 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_15_8 : previousPadding literalP (7, 1) (4, 0) = (33652543 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_15_8 : currentPadding literalP (7, 1) (4, 0) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_15_9 : literalDescent (7, 1) (4, 1) = (3489649 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_15_9 : previousPadding literalP (7, 1) (4, 1) = (1648333 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_15_9 : currentPadding literalP (7, 1) (4, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_15_10 : literalDescent (7, 1) (5, 0) = (16292303 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_15_10 : previousPadding literalP (7, 1) (5, 0) = (269483597 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_15_10 : currentPadding literalP (7, 1) (5, 0) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_15_11 : literalDescent (7, 1) (5, 1) = (-12269171 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_15_11 : previousPadding literalP (7, 1) (5, 1) = (-9830827 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_15_11 : currentPadding literalP (7, 1) (5, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_15_12 : literalDescent (7, 1) (6, 0) = (-6405985717 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_15_12 : previousPadding literalP (7, 1) (6, 0) = (-177506937 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_15_12 : currentPadding literalP (7, 1) (6, 0) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_15_13 : literalDescent (7, 1) (6, 1) = (-2913642159 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_15_13 : previousPadding literalP (7, 1) (6, 1) = (-61285967 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_15_13 : currentPadding literalP (7, 1) (6, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_15_14 : literalDescent (7, 1) (7, 0) = (21332463 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_15_14 : previousPadding literalP (7, 1) (7, 0) = (2697569 / 625000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_15_14 : currentPadding literalP (7, 1) (7, 0) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_15_15 : literalDescent (7, 1) (7, 1) = (1686428671 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_15_15 : previousPadding literalP (7, 1) (7, 1) = (3322380087 / 250000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_15_15 : currentPadding literalP (7, 1) (7, 1) = (19989060459 / 2000000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_15_16 : literalDescent (7, 1) (8, 0) = (-1640463 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_15_16 : previousPadding literalP (7, 1) (8, 0) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_15_16 : currentPadding literalP (7, 1) (8, 0) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_15_17 : literalDescent (7, 1) (8, 1) = (-2603595067 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_15_17 : previousPadding literalP (7, 1) (8, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_15_17 : currentPadding literalP (7, 1) (8, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_15_18 : literalDescent (7, 1) (9, 0) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_15_18 : previousPadding literalP (7, 1) (9, 0) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_15_18 : currentPadding literalP (7, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(7, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_15_19 : literalDescent (7, 1) (9, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(7, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_15_19 : previousPadding literalP (7, 1) (9, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(7, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_15_19 : currentPadding literalP (7, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_16_0 : literalDescent (8, 0) (0, 0) = (769927 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_16_0 : previousPadding literalP (8, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_16_0 : currentPadding literalP (8, 0) (0, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_16_1 : literalDescent (8, 0) (0, 1) = (-15357991 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_16_1 : previousPadding literalP (8, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_16_1 : currentPadding literalP (8, 0) (0, 1) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_16_2 : literalDescent (8, 0) (1, 0) = (23512079 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_16_2 : previousPadding literalP (8, 0) (1, 0) = (5405339 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_16_2 : currentPadding literalP (8, 0) (1, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_16_3 : literalDescent (8, 0) (1, 1) = (964965721 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_16_3 : previousPadding literalP (8, 0) (1, 1) = (4705859 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_16_3 : currentPadding literalP (8, 0) (1, 1) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_16_4 : literalDescent (8, 0) (2, 0) = (-17740091 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_16_4 : previousPadding literalP (8, 0) (2, 0) = (2626187 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_16_4 : currentPadding literalP (8, 0) (2, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_16_5 : literalDescent (8, 0) (2, 1) = (3547419 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_16_5 : previousPadding literalP (8, 0) (2, 1) = (5106869 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_16_5 : currentPadding literalP (8, 0) (2, 1) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_16_6 : literalDescent (8, 0) (3, 0) = (-35522463 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_16_6 : previousPadding literalP (8, 0) (3, 0) = (-28849027 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_16_6 : currentPadding literalP (8, 0) (3, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_16_7 : literalDescent (8, 0) (3, 1) = (-301837 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_16_7 : previousPadding literalP (8, 0) (3, 1) = (-19829153 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_16_7 : currentPadding literalP (8, 0) (3, 1) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_16_8 : literalDescent (8, 0) (4, 0) = (3991059 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_16_8 : previousPadding literalP (8, 0) (4, 0) = (30704333 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_16_8 : currentPadding literalP (8, 0) (4, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_16_9 : literalDescent (8, 0) (4, 1) = (-252843 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_16_9 : previousPadding literalP (8, 0) (4, 1) = (3446567 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_16_9 : currentPadding literalP (8, 0) (4, 1) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_16_10 : literalDescent (8, 0) (5, 0) = (11384479 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_16_10 : previousPadding literalP (8, 0) (5, 0) = (95605639 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_16_10 : currentPadding literalP (8, 0) (5, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_16_11 : literalDescent (8, 0) (5, 1) = (311810599 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_16_11 : previousPadding literalP (8, 0) (5, 1) = (1801208839 / 400000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_16_11 : currentPadding literalP (8, 0) (5, 1) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_16_12 : literalDescent (8, 0) (6, 0) = (-304707 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_16_12 : previousPadding literalP (8, 0) (6, 0) = (-72617521 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_16_12 : currentPadding literalP (8, 0) (6, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_16_13 : literalDescent (8, 0) (6, 1) = (-3788077 / 1000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_16_13 : previousPadding literalP (8, 0) (6, 1) = (-40429617 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_16_13 : currentPadding literalP (8, 0) (6, 1) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_16_14 : literalDescent (8, 0) (7, 0) = (-69377969 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_16_14 : previousPadding literalP (8, 0) (7, 0) = (-21255117 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_16_14 : currentPadding literalP (8, 0) (7, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_16_15 : literalDescent (8, 0) (7, 1) = (-1640463 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_16_15 : previousPadding literalP (8, 0) (7, 1) = (-14886319 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_16_15 : currentPadding literalP (8, 0) (7, 1) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_16_16 : literalDescent (8, 0) (8, 0) = (65820423 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_16_16 : previousPadding literalP (8, 0) (8, 0) = (116338777 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_16_16 : currentPadding literalP (8, 0) (8, 0) = (59665867 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_16_17 : literalDescent (8, 0) (8, 1) = (6087867 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_16_17 : previousPadding literalP (8, 0) (8, 1) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_16_17 : currentPadding literalP (8, 0) (8, 1) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_16_18 : literalDescent (8, 0) (9, 0) = (-85341193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_16_18 : previousPadding literalP (8, 0) (9, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_16_18 : currentPadding literalP (8, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_16_19 : literalDescent (8, 0) (9, 1) = (-4182846837 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_16_19 : previousPadding literalP (8, 0) (9, 1) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_16_19 : currentPadding literalP (8, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_17_0 : literalDescent (8, 1) (0, 0) = (-717316127 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_17_0 : previousPadding literalP (8, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_17_0 : currentPadding literalP (8, 1) (0, 0) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_17_1 : literalDescent (8, 1) (0, 1) = (-529102333 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_17_1 : previousPadding literalP (8, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_17_1 : currentPadding literalP (8, 1) (0, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_17_2 : literalDescent (8, 1) (1, 0) = (30813587 / 20000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_17_2 : previousPadding literalP (8, 1) (1, 0) = (12976049 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_17_2 : currentPadding literalP (8, 1) (1, 0) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_17_3 : literalDescent (8, 1) (1, 1) = (39448533 / 50000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_17_3 : previousPadding literalP (8, 1) (1, 1) = (1929473 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_17_3 : currentPadding literalP (8, 1) (1, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_17_4 : literalDescent (8, 1) (2, 0) = (-4586827 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_17_4 : previousPadding literalP (8, 1) (2, 0) = (-10675627 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_17_4 : currentPadding literalP (8, 1) (2, 0) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_17_5 : literalDescent (8, 1) (2, 1) = (-1892563 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_17_5 : previousPadding literalP (8, 1) (2, 1) = (-10265311 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_17_5 : currentPadding literalP (8, 1) (2, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_17_6 : literalDescent (8, 1) (3, 0) = (113213 / 312500000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_17_6 : previousPadding literalP (8, 1) (3, 0) = (25962053 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_17_6 : currentPadding literalP (8, 1) (3, 0) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_17_7 : literalDescent (8, 1) (3, 1) = (4378961 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_17_7 : previousPadding literalP (8, 1) (3, 1) = (34084219 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_17_7 : currentPadding literalP (8, 1) (3, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_17_8 : literalDescent (8, 1) (4, 0) = (-7617889 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_17_8 : previousPadding literalP (8, 1) (4, 0) = (-118246931 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_17_8 : currentPadding literalP (8, 1) (4, 0) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_17_9 : literalDescent (8, 1) (4, 1) = (-67201 / 31250000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_17_9 : previousPadding literalP (8, 1) (4, 1) = (-22001127 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_17_9 : currentPadding literalP (8, 1) (4, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_17_10 : literalDescent (8, 1) (5, 0) = (27818559 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_17_10 : previousPadding literalP (8, 1) (5, 0) = (5536639 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_17_10 : currentPadding literalP (8, 1) (5, 0) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_17_11 : literalDescent (8, 1) (5, 1) = (702827 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_17_11 : previousPadding literalP (8, 1) (5, 1) = (12993681 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_17_11 : currentPadding literalP (8, 1) (5, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_17_12 : literalDescent (8, 1) (6, 0) = (104081599 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_17_12 : previousPadding literalP (8, 1) (6, 0) = (94011041 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_17_12 : currentPadding literalP (8, 1) (6, 0) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_17_13 : literalDescent (8, 1) (6, 1) = (-5720063 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_17_13 : previousPadding literalP (8, 1) (6, 1) = (-27054137 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_17_13 : currentPadding literalP (8, 1) (6, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_17_14 : literalDescent (8, 1) (7, 0) = (-23089536173 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_17_14 : previousPadding literalP (8, 1) (7, 0) = (-113447819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_17_14 : currentPadding literalP (8, 1) (7, 0) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_17_15 : literalDescent (8, 1) (7, 1) = (-2603595067 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_17_15 : previousPadding literalP (8, 1) (7, 1) = (-23359003 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_17_15 : currentPadding literalP (8, 1) (7, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_17_16 : literalDescent (8, 1) (8, 0) = (6087867 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_17_16 : previousPadding literalP (8, 1) (8, 0) = (8714367 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_17_16 : currentPadding literalP (8, 1) (8, 0) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_17_17 : literalDescent (8, 1) (8, 1) = (7040162709 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_17_17 : previousPadding literalP (8, 1) (8, 1) = (19989060459 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_17_17 : currentPadding literalP (8, 1) (8, 1) = (318579063 / 80000000000) := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_17_18 : literalDescent (8, 1) (9, 0) = (-12269877 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_17_18 : previousPadding literalP (8, 1) (9, 0) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_17_18 : currentPadding literalP (8, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(8, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_17_19 : literalDescent (8, 1) (9, 1) = (-3548812769 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(8, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_17_19 : previousPadding literalP (8, 1) (9, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(8, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_17_19 : currentPadding literalP (8, 1) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_18_0 : literalDescent (9, 0) (0, 0) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_18_0 : previousPadding literalP (9, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_18_0 : currentPadding literalP (9, 0) (0, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_18_1 : literalDescent (9, 0) (0, 1) = (9147513 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_18_1 : previousPadding literalP (9, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_18_1 : currentPadding literalP (9, 0) (0, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_18_2 : literalDescent (9, 0) (1, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_18_2 : previousPadding literalP (9, 0) (1, 0) = (-1848249 / 1250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_18_2 : currentPadding literalP (9, 0) (1, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_18_3 : literalDescent (9, 0) (1, 1) = (-6587359 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_18_3 : previousPadding literalP (9, 0) (1, 1) = (-805441 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_18_3 : currentPadding literalP (9, 0) (1, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_18_4 : literalDescent (9, 0) (2, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_18_4 : previousPadding literalP (9, 0) (2, 0) = (16303 / 200000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_18_4 : currentPadding literalP (9, 0) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_18_5 : literalDescent (9, 0) (2, 1) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_18_5 : previousPadding literalP (9, 0) (2, 1) = (-3318791 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_18_5 : currentPadding literalP (9, 0) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_18_6 : literalDescent (9, 0) (3, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_18_6 : previousPadding literalP (9, 0) (3, 0) = (38749587 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_18_6 : currentPadding literalP (9, 0) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_18_7 : literalDescent (9, 0) (3, 1) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_18_7 : previousPadding literalP (9, 0) (3, 1) = (31189 / 100000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_18_7 : currentPadding literalP (9, 0) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_18_8 : literalDescent (9, 0) (4, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_18_8 : previousPadding literalP (9, 0) (4, 0) = (-22175591 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_18_8 : currentPadding literalP (9, 0) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_18_9 : literalDescent (9, 0) (4, 1) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_18_9 : previousPadding literalP (9, 0) (4, 1) = (-17414457 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_18_9 : currentPadding literalP (9, 0) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_18_10 : literalDescent (9, 0) (5, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_18_10 : previousPadding literalP (9, 0) (5, 0) = (4544443 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_18_10 : currentPadding literalP (9, 0) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_18_11 : literalDescent (9, 0) (5, 1) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_18_11 : previousPadding literalP (9, 0) (5, 1) = (14039111 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_18_11 : currentPadding literalP (9, 0) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_18_12 : literalDescent (9, 0) (6, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_18_12 : previousPadding literalP (9, 0) (6, 0) = (9670811 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_18_12 : currentPadding literalP (9, 0) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_18_13 : literalDescent (9, 0) (6, 1) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_18_13 : previousPadding literalP (9, 0) (6, 1) = (9308739 / 2500000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_18_13 : currentPadding literalP (9, 0) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_18_14 : literalDescent (9, 0) (7, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_18_14 : previousPadding literalP (9, 0) (7, 0) = (-107146667 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_18_14 : currentPadding literalP (9, 0) (7, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_18_15 : literalDescent (9, 0) (7, 1) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_18_15 : previousPadding literalP (9, 0) (7, 1) = (-2548847 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_18_15 : currentPadding literalP (9, 0) (7, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_18_16 : literalDescent (9, 0) (8, 0) = (-85341193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_18_16 : previousPadding literalP (9, 0) (8, 0) = (-952421 / 125000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_18_16 : currentPadding literalP (9, 0) (8, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_18_17 : literalDescent (9, 0) (8, 1) = (-12269877 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_18_17 : previousPadding literalP (9, 0) (8, 1) = (-15392241 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_18_17 : currentPadding literalP (9, 0) (8, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_18_18 : literalDescent (9, 0) (9, 0) = (59665867 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_18_18 : previousPadding literalP (9, 0) (9, 0) = (59665867 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_18_18 : currentPadding literalP (9, 0) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_18_19 : literalDescent (9, 0) (9, 1) = (387439 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_18_19 : previousPadding literalP (9, 0) (9, 1) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 0)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_18_19 : currentPadding literalP (9, 0) (9, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_descent_19_0 : literalDescent (9, 1) (0, 0) = (-158403463 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_previous_19_0 : previousPadding literalP (9, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(0, 0)`. -/
+@[simp] theorem lookup_current_19_0 : currentPadding literalP (9, 1) (0, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_descent_19_1 : literalDescent (9, 1) (0, 1) = (-79248581 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_previous_19_1 : previousPadding literalP (9, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(0, 1)`. -/
+@[simp] theorem lookup_current_19_1 : currentPadding literalP (9, 1) (0, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_descent_19_2 : literalDescent (9, 1) (1, 0) = (-1109869 / 4000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_previous_19_2 : previousPadding literalP (9, 1) (1, 0) = (2195589 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(1, 0)`. -/
+@[simp] theorem lookup_current_19_2 : currentPadding literalP (9, 1) (1, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_descent_19_3 : literalDescent (9, 1) (1, 1) = (-696666751 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_previous_19_3 : previousPadding literalP (9, 1) (1, 1) = (-441899 / 250000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(1, 1)`. -/
+@[simp] theorem lookup_current_19_3 : currentPadding literalP (9, 1) (1, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_descent_19_4 : literalDescent (9, 1) (2, 0) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_previous_19_4 : previousPadding literalP (9, 1) (2, 0) = (17296 / 9765625) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(2, 0)`. -/
+@[simp] theorem lookup_current_19_4 : currentPadding literalP (9, 1) (2, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_descent_19_5 : literalDescent (9, 1) (2, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_previous_19_5 : previousPadding literalP (9, 1) (2, 1) = (961193 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(2, 1)`. -/
+@[simp] theorem lookup_current_19_5 : currentPadding literalP (9, 1) (2, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_descent_19_6 : literalDescent (9, 1) (3, 0) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_previous_19_6 : previousPadding literalP (9, 1) (3, 0) = (1582881 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(3, 0)`. -/
+@[simp] theorem lookup_current_19_6 : currentPadding literalP (9, 1) (3, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_descent_19_7 : literalDescent (9, 1) (3, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_previous_19_7 : previousPadding literalP (9, 1) (3, 1) = (-1296037 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(3, 1)`. -/
+@[simp] theorem lookup_current_19_7 : currentPadding literalP (9, 1) (3, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_descent_19_8 : literalDescent (9, 1) (4, 0) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_previous_19_8 : previousPadding literalP (9, 1) (4, 0) = (22339237 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(4, 0)`. -/
+@[simp] theorem lookup_current_19_8 : currentPadding literalP (9, 1) (4, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_descent_19_9 : literalDescent (9, 1) (4, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_previous_19_9 : previousPadding literalP (9, 1) (4, 1) = (132547 / 80000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(4, 1)`. -/
+@[simp] theorem lookup_current_19_9 : currentPadding literalP (9, 1) (4, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_descent_19_10 : literalDescent (9, 1) (5, 0) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_previous_19_10 : previousPadding literalP (9, 1) (5, 0) = (-57303819 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(5, 0)`. -/
+@[simp] theorem lookup_current_19_10 : currentPadding literalP (9, 1) (5, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_descent_19_11 : literalDescent (9, 1) (5, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_previous_19_11 : previousPadding literalP (9, 1) (5, 1) = (-496807 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(5, 1)`. -/
+@[simp] theorem lookup_current_19_11 : currentPadding literalP (9, 1) (5, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_descent_19_12 : literalDescent (9, 1) (6, 0) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_previous_19_12 : previousPadding literalP (9, 1) (6, 0) = (-69631 / 15625000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(6, 0)`. -/
+@[simp] theorem lookup_current_19_12 : currentPadding literalP (9, 1) (6, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_descent_19_13 : literalDescent (9, 1) (6, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_previous_19_13 : previousPadding literalP (9, 1) (6, 1) = (4739773 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(6, 1)`. -/
+@[simp] theorem lookup_current_19_13 : currentPadding literalP (9, 1) (6, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_descent_19_14 : literalDescent (9, 1) (7, 0) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_previous_19_14 : previousPadding literalP (9, 1) (7, 0) = (83940483 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(7, 0)`. -/
+@[simp] theorem lookup_current_19_14 : currentPadding literalP (9, 1) (7, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_descent_19_15 : literalDescent (9, 1) (7, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_previous_19_15 : previousPadding literalP (9, 1) (7, 1) = (-834777 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(7, 1)`. -/
+@[simp] theorem lookup_current_19_15 : currentPadding literalP (9, 1) (7, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_descent_19_16 : literalDescent (9, 1) (8, 0) = (-4182846837 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_previous_19_16 : previousPadding literalP (9, 1) (8, 0) = (-19724589 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(8, 0)`. -/
+@[simp] theorem lookup_current_19_16 : currentPadding literalP (9, 1) (8, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_descent_19_17 : literalDescent (9, 1) (8, 1) = (-3548812769 / 1000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_previous_19_17 : previousPadding literalP (9, 1) (8, 1) = (-34298951 / 10000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(8, 1)`. -/
+@[simp] theorem lookup_current_19_17 : currentPadding literalP (9, 1) (8, 1) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_descent_19_18 : literalDescent (9, 1) (9, 0) = (387439 / 5000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_previous_19_18 : previousPadding literalP (9, 1) (9, 0) = (-1674527 / 2000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(9, 0)`. -/
+@[simp] theorem lookup_current_19_18 : currentPadding literalP (9, 1) (9, 0) = 0 := rfl
+
+/-- Exact entry of the rational descent candidate
+at row `(9, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_descent_19_19 : literalDescent (9, 1) (9, 1) = (4781142051 / 2000000000000) := rfl
+
+/-- Exact entry of the storage candidate with an initial zero pair
+at row `(9, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_previous_19_19 : previousPadding literalP (9, 1) (9, 1) = (318579063 / 80000000000) := rfl
+
+/-- Exact entry of the storage candidate with a terminal zero pair
+at row `(9, 1)` and column `(9, 1)`. -/
+@[simp] theorem lookup_current_19_19 : currentPadding literalP (9, 1) (9, 1) = 0 := rfl
+
+end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge

@@ -3,7 +3,8 @@ module
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
-import ReasLib.Analysis.Convex.AffineMinorant
+public import ReasLib.Analysis.Convex.AffineMinorant
+public import ReasLib.MeasureTheory.Integral.Affine
 import ReasLib.Analysis.Convex.Separation
 
 public section
@@ -305,3 +306,66 @@ theorem ereal_le_lintegral_sub_lintegral {P : Measure Ω} [IsProbabilityMeasure 
   exact ereal_jensen_ge_of_affine_lower_bound hXK ha_lower ha_eq ha_int ha_expect
 
 end ConvexOn
+
+namespace ERealFunction
+
+universe u
+
+variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-- If a real-valued continuous affine map is a pointwise minorant of `φ` after casting to
+`EReal`, then it bounds the real representative of `φ` along any function taking values
+in its effective domain almost everywhere. -/
+lemma ae_minorant_le_toReal
+    (φ : ℝ → Set.Ioi (⊥ : EReal)) (g : ℝ →ᴬ[ℝ] ℝ) {x : Ω → ℝ}
+    (hminorant : ∀ y : ℝ, ((g y : ℝ) : EReal) ≤ (φ y : EReal))
+    (hφx_mem : ∀ᵐ ω ∂μ, x ω ∈ effectiveDomain φ) :
+    ∀ᵐ ω ∂μ, g (x ω) ≤ (φ (x ω) : EReal).toReal := by
+  -- On the effective domain, `φ (x ω)` is finite, so the EReal inequality can be converted back
+  -- to an inequality in `ℝ`.
+  filter_upwards [hφx_mem] with ω hω
+  have htop : (φ (x ω) : EReal) ≠ ⊤ := ne_of_lt (mem_effectiveDomain_iff.mp hω)
+  have hbot : (φ (x ω) : EReal) ≠ ⊥ := by
+    exact ne_of_gt (show (⊥ : EReal) < (φ (x ω) : EReal) from (φ (x ω)).2)
+  have hcast : ((g (x ω) : ℝ) : EReal) ≤ (((φ (x ω) : EReal).toReal : ℝ) : EReal) := by
+    simpa [EReal.coe_toReal htop hbot] using hminorant (x ω)
+  exact EReal.coe_le_coe_iff.mp hcast
+
+/-- Jensen's inequality for a `Γ₀(ℝ)` function over a finite nonzero measure
+space. If `x` is integrable, `x` takes values in `effectiveDomain φ` almost everywhere,
+`EReal.toReal ∘ φ ∘ x` is integrable, and the average value of `x` lies in
+`interior (effectiveDomain φ)`, then the real-valued representative of `φ` at that average is
+bounded above by the average of the real-valued representative along `x`. -/
+theorem jensen_average_le [IsFiniteMeasure μ] [NeZero μ]
+    (φ : ℝ → Set.Ioi (⊥ : EReal)) (hφ : φ ∈ Γ₀(ℝ)) (x : Ω → ℝ) (hx : Integrable x μ)
+    (hφx_mem : ∀ᵐ ω ∂μ, x ω ∈ effectiveDomain φ)
+    (hφx_toReal : Integrable (fun ω ↦ (φ (x ω) : EReal).toReal) μ)
+    (h_average_mem : (⨍ ω, x ω ∂μ) ∈ interior (effectiveDomain φ)) :
+    (φ (⨍ ω, x ω ∂μ) : EReal).toReal ≤ ⨍ ω, (φ (x ω) : EReal).toReal ∂μ := by
+  -- Take a supporting affine minorant at the average point.
+  obtain ⟨g, hg_average, hminorant⟩ :=
+    exists_supporting_affine_minorant
+      (f := φ) hφ h_average_mem
+  -- Compose the supporting affine map with `x` and convert the EReal support inequality to `ℝ`.
+  have hgx_int : Integrable (fun ω ↦ g (x ω)) μ :=
+    g.integrable_comp_real hx
+  have hpointwise :
+      ∀ᵐ ω ∂μ, g (x ω) ≤ (φ (x ω) : EReal).toReal :=
+    ae_minorant_le_toReal (μ := μ) φ g hminorant hφx_mem
+  -- Integrating the pointwise inequality gives the average comparison after rewriting the affine
+  -- average.
+  have hintegral_le :
+      ∫ ω, g (x ω) ∂μ ≤ ∫ ω, (φ (x ω) : EReal).toReal ∂μ :=
+    integral_mono_ae hgx_int hφx_toReal hpointwise
+  have haverage_le :
+      ⨍ ω, g (x ω) ∂μ ≤ ⨍ ω, (φ (x ω) : EReal).toReal ∂μ := by
+    rw [MeasureTheory.average_eq, MeasureTheory.average_eq, smul_eq_mul, smul_eq_mul]
+    exact mul_le_mul_of_nonneg_left hintegral_le (inv_nonneg.mpr ENNReal.toReal_nonneg)
+  calc
+    (φ (⨍ ω, x ω ∂μ) : EReal).toReal = g (⨍ ω, x ω ∂μ) := by
+      simpa using hg_average.symm
+    _ = ⨍ ω, g (x ω) ∂μ := by
+      simpa using (g.average_comp_real hx).symm
+    _ ≤ ⨍ ω, (φ (x ω) : EReal).toReal ∂μ := haverage_le
+
+end ERealFunction

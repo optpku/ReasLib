@@ -292,6 +292,16 @@ public theorem lowerDeterminantCoefficientCheck248To255 : ∀ i : Fin 8,
 
 set_option maxRecDepth 16384 in
 /-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant at indices 256 through 263 agree with the direct determinant convolution of the
+fixed diagonal, lower second-diagonal, and lower cross coefficient lookups. -/
+public theorem lowerDeterminantCoefficientCheck256To263 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (256 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (256 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
 determinant agree with the direct determinant convolution at indices 264 through 271. -/
 public theorem lowerDeterminantCoefficientCheck264To271 : ∀ i : Fin 8,
     (lowerDeterminantNumerators.getD (264 + i.val) 0 ==
@@ -315,6 +325,24 @@ public theorem lowerDeterminantCoefficientCheck280To287 : ∀ i : Fin 8,
     (lowerDeterminantNumerators.getD (280 + i.val) 0 ==
       directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
         (280 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators of the lower-endpoint determinant agree with the
+direct determinant convolution at indices 288 through 295. -/
+public theorem lowerDeterminantCoefficientCheck288To295 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (288 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (288 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 296 through 303. -/
+public theorem lowerDeterminantCoefficientCheck296To303 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (296 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (296 + i.val)) = true := by
   decide +kernel
 
 set_option maxRecDepth 16384 in
@@ -511,6 +539,15 @@ public theorem lowerDeterminantCoefficientCheck480To487 : ∀ i : Fin 8,
 
 set_option maxRecDepth 16384 in
 /-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 488 through 495. -/
+public theorem lowerDeterminantCoefficientCheck488To495 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (488 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (488 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
 determinant agree with the direct convolution of the diagonal, lower second-diagonal, and lower
 cross coefficient lookups at indices 496 through 503. -/
 public theorem lowerDeterminantCoefficientCheck496To503 : ∀ i : Fin 8,
@@ -526,6 +563,15 @@ public theorem lowerDeterminantCoefficientCheck504To511 : ∀ i : Fin 8,
     (lowerDeterminantNumerators.getD (504 + i.val) 0 ==
       directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
         (504 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 512 through 519. -/
+public theorem lowerDeterminantCoefficientCheck512To519 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (512 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (512 + i.val)) = true := by
   decide +kernel
 
 set_option maxRecDepth 16384 in
@@ -664,6 +710,439 @@ public theorem lowerDeterminantCoefficientCheck632To639 : ∀ i : Fin 8,
     (lowerDeterminantNumerators.getD (632 + i.val) 0 ==
       directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
         (632 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 640 through 647. -/
+public theorem lowerDeterminantCoefficientCheck640To647 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (640 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (640 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored lower-endpoint integer Laurent determinant numerators
+agree with the direct convolution of the fixed diagonal, lower second-diagonal, and lower
+cross coefficient lookups at indices 648 through 655. -/
+public theorem lowerDeterminantCoefficientCheck648To655 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (648 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (648 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 656 through 663. -/
+public theorem lowerDeterminantCoefficientCheck656To663 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (656 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (656 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel computation verifies that the stored integer Laurent numerators of the
+lower-endpoint determinant agree with the direct shifted determinant convolution at indices
+664 through 671. -/
+public theorem lowerDeterminantCoefficientCheck664To671 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (664 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (664 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators of the lower-endpoint determinant at indices
+672 through 679 agree with the direct determinant convolution of the fixed coefficient lookups. -/
+public theorem lowerDeterminantCoefficientCheck672To679 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (672 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (672 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 680 through 687. -/
+public theorem lowerDeterminantCoefficientCheck680To687 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (680 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (680 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 688 through 695. -/
+public theorem lowerDeterminantCoefficientCheck688To695 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (688 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (688 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 696 through 703. -/
+public theorem lowerDeterminantCoefficientCheck696To703 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (696 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (696 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 704 through 711. -/
+public theorem lowerDeterminantCoefficientCheck704To711 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (704 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (704 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded pure-kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 712 through 719. -/
+public theorem lowerDeterminantCoefficientCheck712To719 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (712 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (712 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored lower-endpoint integer Laurent numerators agree with the direct shifted
+determinant convolution at indices 720 through 727. -/
+public theorem lowerDeterminantCoefficientCheck720To727 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (720 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (720 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 728 through 735. -/
+public theorem lowerDeterminantCoefficientCheck728To735 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (728 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (728 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored lower-endpoint integer Laurent numerators
+agree with the direct shifted determinant convolution at indices 736 through 743. -/
+public theorem lowerDeterminantCoefficientCheck736To743 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (736 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (736 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 744 through 751. -/
+public theorem lowerDeterminantCoefficientCheck744To751 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (744 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (744 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators at indices 752 through 759 agree with
+the direct determinant convolution of the fixed lower-endpoint coefficient lookups. -/
+public theorem lowerDeterminantCoefficientCheck752To759 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (752 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (752 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded pure-kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution of the fixed diagonal, lower
+second-diagonal, and lower cross coefficient lookups at indices 760 through 767. -/
+public theorem lowerDeterminantCoefficientCheck760To767 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (760 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (760 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored lower-endpoint integer Laurent determinant
+numerators agree with the direct determinant convolution of the fixed diagonal, lower
+second-diagonal, and lower cross coefficient lookups at indices 776 through 783. -/
+public theorem lowerDeterminantCoefficientCheck776To783 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (776 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (776 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution of the fixed coefficient lookups
+at indices 784 through 791. -/
+public theorem lowerDeterminantCoefficientCheck784To791 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (784 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (784 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 792 through 799. -/
+public theorem lowerDeterminantCoefficientCheck792To799 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (792 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (792 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators of the lower-endpoint determinant agree with the exact
+direct determinant convolution at indices 800 through 807. -/
+public theorem lowerDeterminantCoefficientCheck800To807 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (800 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (800 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators of the lower-endpoint determinant agree with
+the exact direct determinant convolution at indices 808 through 815. -/
+public theorem lowerDeterminantCoefficientCheck808To815 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (808 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (808 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 816 through 823. -/
+public theorem lowerDeterminantCoefficientCheck816To823 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (816 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (816 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 824 through 831. -/
+public theorem lowerDeterminantCoefficientCheck824To831 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (824 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (824 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 832 through 839. -/
+public theorem lowerDeterminantCoefficientCheck832To839 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (832 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (832 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree exactly with the direct determinant convolution at indices 840 through 847. -/
+public theorem lowerDeterminantCoefficientCheck840To847 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (840 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (840 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 848 through 855. -/
+public theorem lowerDeterminantCoefficientCheck848To855 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (848 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (848 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the exact direct determinant convolution at indices 856 through 863. -/
+public theorem lowerDeterminantCoefficientCheck856To863 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (856 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (856 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 864 through 871. -/
+public theorem lowerDeterminantCoefficientCheck864To871 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (864 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (864 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 872 through 879. -/
+public theorem lowerDeterminantCoefficientCheck872To879 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (872 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (872 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at zero-based indices
+880 through 887. -/
+public theorem lowerDeterminantCoefficientCheck880To887 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (880 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (880 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 888 through 895. -/
+public theorem lowerDeterminantCoefficientCheck888To895 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (888 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (888 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored integer Laurent numerators of the lower-endpoint determinant agree with the
+direct determinant convolution at indices 896 through 903. -/
+public theorem lowerDeterminantCoefficientCheck896To903 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (896 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (896 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 912 through 919. -/
+public theorem lowerDeterminantCoefficientCheck912To919 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (912 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (912 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 920 through 927. -/
+public theorem lowerDeterminantCoefficientCheck920To927 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (920 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (920 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 928 through 935. -/
+public theorem lowerDeterminantCoefficientCheck928To935 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (928 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (928 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 936 through 943. -/
+public theorem lowerDeterminantCoefficientCheck936To943 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (936 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (936 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 944 through 951. -/
+public theorem lowerDeterminantCoefficientCheck944To951 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (944 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (944 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel computation verifies that the stored integer Laurent numerators of the
+lower-endpoint determinant agree with the exact direct shifted determinant convolution at
+indices 952 through 959. -/
+public theorem lowerDeterminantCoefficientCheck952To959 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (952 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (952 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded pure-kernel check that the stored integer Laurent numerators of the
+lower-endpoint determinant agree with the direct determinant convolution at indices
+960 through 967. -/
+public theorem lowerDeterminantCoefficientCheck960To967 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (960 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (960 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 968 through 975. -/
+public theorem lowerDeterminantCoefficientCheck968To975 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (968 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (968 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct shifted determinant convolution at indices 976 through 983. -/
+public theorem lowerDeterminantCoefficientCheck976To983 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (976 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (976 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored lower-endpoint integer Laurent determinant numerators
+agree with the direct shifted determinant convolution at indices 984 through 991. -/
+public theorem lowerDeterminantCoefficientCheck984To991 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (984 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (984 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant at indices 992 through 999 agree with the direct determinant convolution of
+the fixed diagonal, second-diagonal, and cross coefficient lookups. -/
+public theorem lowerDeterminantCoefficientCheck992To999 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (992 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (992 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The stored lower-endpoint integer Laurent numerators at indices 1008 through 1015
+agree with the direct determinant convolution of the diagonal, lower second-diagonal,
+and lower cross coefficient lookups. -/
+public theorem lowerDeterminantCoefficientCheck1008To1015 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (1008 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (1008 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel check that the stored integer Laurent numerators of the lower-endpoint
+determinant agree with the direct determinant convolution at indices 1016 through 1023. -/
+public theorem lowerDeterminantCoefficientCheck1016To1023 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (1016 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (1016 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- A bounded kernel computation checks that the stored integer Laurent numerator
+of the lower-endpoint determinant agrees with the direct determinant convolution
+at index 1024. -/
+public theorem lowerDeterminantCoefficientCheck1024 : ∀ i : Fin 1,
+    (lowerDeterminantNumerators.getD (1024 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (1024 + i.val)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+/-- The lower determinant numerators agree with the direct convolution at indices 904 through 911. -/
+public theorem lowerDeterminantCoefficientCheck904To911 : ∀ i : Fin 8,
+    (lowerDeterminantNumerators.getD (904 + i.val) 0 ==
+      directDeterminantCoefficient diagonalCoefficient lowerSecondCoefficient lowerCrossCoefficient
+        (904 + i.val)) = true := by
   decide +kernel
 
 end ADMM.UnitCircle.LowerCertificate.Determinant

@@ -13,7 +13,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 open Filter
-open scoped Pointwise
+open scoped Pointwise Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -235,3 +235,126 @@ public theorem mem_posTangentConeAt_iff_exists_seq_pos
     exact exists_seq_pos_of_mem_posTangentConeAt
   · -- The converse is the canonical sequential criterion for tangent-cone membership.
     exact mem_posTangentConeAt_of_exists_seq_pos
+
+
+/-- A vector is a unit direction in the positive tangent cone to `X` at `x` exactly when it
+is a limit of normalized secants from `x` to points of `X` distinct from `x` and tending to
+`x`. -/
+public theorem mem_posTangentConeAt_inter_unitSphere_iff_exists_secants
+    {X : Set E} {x s : E} :
+    s ∈ posTangentConeAt X x ∩ Metric.sphere (0 : E) 1 ↔
+      ∃ y : ℕ → E,
+        Tendsto y atTop (𝓝 x) ∧
+        (∀ k : ℕ, y k ≠ x) ∧
+        (∀ k : ℕ, y k ∈ X) ∧
+        Tendsto (fun k ↦ ‖y k - x‖⁻¹ • (y k - x)) atTop (𝓝 s) := by
+  simp only [Set.mem_inter_iff, mem_sphere_zero_iff_norm]
+  constructor
+  · rintro ⟨hs, hnorm⟩
+    have hs_ne : s ≠ 0 := norm_ne_zero_iff.mp (hnorm.symm ▸ one_ne_zero)
+    rcases mem_tangentConeAt_iff_exists_seq.mp hs with ⟨c, d, hd₀, hlevel, hcd⟩
+    have hcd_ne : ∀ᶠ n in atTop, c n • d n ≠ 0 := hcd.eventually_ne hs_ne
+    obtain ⟨N, hN⟩ :
+        ∃ N, ∀ n : ℕ,
+          x + d (n + N) ∈ X ∧ c (n + N) • d (n + N) ≠ 0 := by
+      obtain ⟨N, hN⟩ := (hlevel.and hcd_ne).exists_forall_of_atTop
+      exact ⟨N, fun n ↦ hN (n + N) (Nat.le_add_left N n)⟩
+    refine ⟨fun n ↦ x + d (n + N), ?_, ?_, ?_, ?_⟩
+    · have hd₀' : Tendsto (fun n ↦ d (n + N)) atTop (𝓝 (0 : E)) := by
+        exact hd₀.comp (tendsto_add_atTop_nat N)
+      simpa using tendsto_const_nhds.add hd₀'
+    · intro n hEq
+      have hd_ne : d (n + N) ≠ 0 := right_ne_zero_of_smul (hN n).2
+      exact hd_ne (by simpa using congrArg (fun z ↦ z - x) hEq)
+    · exact fun n ↦ (hN n).1
+    · have hcd' : Tendsto (fun n ↦ c (n + N) • d (n + N)) atTop (𝓝 s) := by
+        exact hcd.comp (tendsto_add_atTop_nat N)
+      have hnormalize :
+          ContinuousAt (fun z : E ↦ ‖z‖⁻¹ • z) s :=
+        (continuous_norm.continuousAt.inv₀ (norm_ne_zero_iff.mpr hs_ne)).smul continuousAt_id
+      have hnormalized :
+          Tendsto (fun n ↦ ‖c (n + N) • d (n + N)‖⁻¹ • (c (n + N) • d (n + N))) atTop (𝓝 s) := by
+        have hs_normalized : ‖s‖⁻¹ • s = s := by simp [hnorm]
+        rw [← hs_normalized]
+        exact hnormalize.tendsto.comp hcd'
+      have hnormalized_eq :
+          (fun n ↦ ‖c (n + N) • d (n + N)‖⁻¹ • (c (n + N) • d (n + N))) =ᶠ[atTop]
+            fun n ↦ ‖d (n + N)‖⁻¹ • d (n + N) := by
+        exact Eventually.of_forall fun n ↦ by
+          set cn : NNReal := c (n + N)
+          set dn : E := d (n + N)
+          have hprod_ne : cn • dn ≠ 0 := by
+            exact (hN n).2
+          have hc_ne : (cn : ℝ) ≠ 0 := by
+            intro hc
+            have hc0 : cn = 0 := NNReal.coe_eq_zero.mp hc
+            exact hprod_ne (by simp [hc0])
+          have hd_ne : dn ≠ 0 := right_ne_zero_of_smul hprod_ne
+          have hnorm_d_ne : ‖dn‖ ≠ 0 := norm_ne_zero_iff.mpr hd_ne
+          have hnorm_cn : ‖(cn : ℝ)‖ = (cn : ℝ) := by
+            rw [Real.norm_eq_abs]
+            exact abs_of_nonneg cn.2
+          change ‖(cn : ℝ) • dn‖⁻¹ • ((cn : ℝ) • dn) = ‖dn‖⁻¹ • dn
+          rw [norm_smul, smul_smul, hnorm_cn]
+          congr 1
+          field_simp [hc_ne, hnorm_d_ne, mul_comm, mul_left_comm, mul_assoc]
+      have hsecant :
+          Tendsto (fun n ↦ ‖d (n + N)‖⁻¹ • d (n + N)) atTop (𝓝 s) :=
+        Tendsto.congr' hnormalized_eq hnormalized
+      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hsecant
+  · rintro ⟨y, hy, hy_ne, hy_level, hy_secant⟩
+    refine ⟨?_, ?_⟩
+    · change s ∈ tangentConeAt NNReal X x
+      have hy_sub : Tendsto (fun k ↦ y k - x) atTop (𝓝 (0 : E)) := by
+        have hy_const : Tendsto (fun _ : ℕ ↦ x) atTop (𝓝 x) := tendsto_const_nhds
+        simpa using hy.sub hy_const
+      have hy_level' : ∀ᶠ k in atTop, x + (y k - x) ∈ X :=
+        .of_forall fun k ↦ by
+          simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hy_level k
+      have hy_secant' :
+          Tendsto
+            (fun k ↦ (Real.toNNReal ‖y k - x‖⁻¹ : NNReal) • (y k - x))
+            atTop (𝓝 s) := by
+        refine Tendsto.congr' ?_ hy_secant
+        exact .of_forall fun k ↦ by
+          change ‖y k - x‖⁻¹ • (y k - x) =
+            ((Real.toNNReal ‖y k - x‖⁻¹ : ℝ) • (y k - x))
+          have hnonneg : 0 ≤ ‖y k - x‖⁻¹ := by positivity
+          simp [Real.toNNReal_of_nonneg hnonneg]
+      exact mem_tangentConeAt_of_seq atTop
+        (fun k ↦ (Real.toNNReal ‖y k - x‖⁻¹ : NNReal))
+        (fun k ↦ y k - x) hy_sub hy_level' hy_secant'
+    · have hnorm_t :
+          Tendsto (fun k ↦ ‖‖y k - x‖⁻¹ • (y k - x)‖) atTop (𝓝 ‖s‖) :=
+        Tendsto.comp continuous_norm.continuousAt hy_secant
+      have hnorm_eq :
+          (fun k ↦ ‖‖y k - x‖⁻¹ • (y k - x)‖) =ᶠ[atTop] fun _ : ℕ ↦ (1 : ℝ) :=
+        .of_forall fun k ↦ by
+          have hnorm_ne : ‖y k - x‖ ≠ 0 := by
+            exact norm_ne_zero_iff.mpr (sub_ne_zero.mpr (hy_ne k))
+          simp [norm_smul, hnorm_ne]
+      exact tendsto_nhds_unique (Tendsto.congr' hnorm_eq hnorm_t) tendsto_const_nhds
+
+/-- The directions tangent to the level set of `f` through `xbar` are the unit vectors in
+the positive tangent cone to the equality fiber `f ⁻¹' {f xbar}` at `xbar`. -/
+@[expose] public def levelSetTangentDirections (f : E → ℝ) (xbar : E) : Set E :=
+  posTangentConeAt (f ⁻¹' {f xbar}) xbar ∩ Metric.sphere (0 : E) 1
+
+/-- A level-set tangent direction belongs to the positive tangent cone to the equality fiber
+through `xbar` and has unit norm. -/
+@[simp] public theorem mem_levelSetTangentDirections_iff {f : E → ℝ} {xbar s : E} :
+    s ∈ levelSetTangentDirections f xbar ↔
+      s ∈ posTangentConeAt (f ⁻¹' {f xbar}) xbar ∧ ‖s‖ = 1 := by
+  simp [levelSetTangentDirections]
+
+/-- A vector is tangent to the level set of `f` through `xbar` exactly when it is a limit of
+normalized secants to points on that level set distinct from `xbar` and tending to `xbar`. -/
+public theorem mem_levelSetTangentDirections_iff_exists_secants
+    {f : E → ℝ} {xbar s : E} :
+    s ∈ levelSetTangentDirections f xbar ↔
+      ∃ y : ℕ → E,
+        Tendsto y atTop (𝓝 xbar) ∧
+        (∀ k : ℕ, y k ≠ xbar) ∧
+        (∀ k : ℕ, y k ∈ f ⁻¹' {f xbar}) ∧
+        Tendsto (fun k ↦ ‖y k - xbar‖⁻¹ • (y k - xbar)) atTop (𝓝 s) :=
+  mem_posTangentConeAt_inter_unitSphere_iff_exists_secants

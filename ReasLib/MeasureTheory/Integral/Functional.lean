@@ -43,6 +43,25 @@ theorem pointwiseIntegralFunctional.ne_bot (φ : H → Set.Ioi (⊥ : EReal))
   · simp [pointwiseIntegralFunctional, h]
   · simp [pointwiseIntegralFunctional, h]
 
+namespace ERealFunction
+
+/-- The `]-∞,+∞]`-valued integral functional on `L²` induced by `φ`. Its value is the real
+Bochner integral if `φ` along the field is finite almost everywhere and its real projection
+is integrable. Otherwise its value is `⊤`. -/
+@[expose] noncomputable def integralFunctional (μ : Measure Ω) (φ : H → Set.Ioi (⊥ : EReal)) :
+    (Ω →₂[μ] H) → Set.Ioi (⊥ : EReal) :=
+  fun x ↦ ⟨pointwiseIntegralFunctional φ x, bot_lt_iff_ne_bot.mpr
+    (pointwiseIntegralFunctional.ne_bot φ x)⟩
+
+/-- Coercing the subtype-valued integral functional to `EReal` gives the pointwise integral
+functional. -/
+@[simp] theorem integralFunctional_coe (μ : Measure Ω) (φ : H → Set.Ioi (⊥ : EReal))
+    (x : Ω →₂[μ] H) :
+    (integralFunctional μ φ x : EReal) = pointwiseIntegralFunctional φ x :=
+  rfl
+
+end ERealFunction
+
 -- Proof sketch: unfold `effective_domain` and the definition of
 -- `pointwiseIntegralFunctional`. The only way the value is strictly below `⊤` is when the
 -- integrability-and-a.e.-finiteness condition selecting the integral branch holds.

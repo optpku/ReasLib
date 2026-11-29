@@ -4,6 +4,8 @@ public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Normed.Dual
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import ReasLib.Algebra.Order.Ring.Quadratic
+import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
@@ -110,3 +112,109 @@ theorem conjugate_function_primal_half_squared_norm_eq_half_norm_sq
       ((toDualMap ℝ E x : StrongDual ℝ E) : Module.Dual ℝ E)
 
 end
+
+namespace Module.Dual
+
+/-- For positive `L`, every dual evaluation at `h` penalized by the squared signed
+unit-sphere supremum of `s - g` is bounded above by `g h + (1 / 2) * L * ‖h‖²`. -/
+private lemma quadraticPayoff_le {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Module.Dual ℝ E) (h : E) (L : ℝ)
+    (hL : 0 < L) (s : Module.Dual ℝ E) :
+    s h - (1 / (2 * L)) * (Module.Dual.unitSphereSup (s - g)) ^ (2 : ℕ) ≤
+      g h + (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ) := by
+  have hpair := apply_le_unitSphereSup_mul_norm (s - g) h
+  have hquad := Real.mul_sub_scaled_sq_le (unitSphereSup (s - g)) ‖h‖ L hL
+  rw [LinearMap.sub_apply] at hpair
+  linarith
+
+/-- Some dual functional achieves at least the completed-square value of the shifted
+quadratic payoff. -/
+private lemma exists_quadraticPayoff_ge {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Module.Dual ℝ E) (h : E) (L : ℝ)
+    (hL : 0 < L) :
+    ∃ s : Module.Dual ℝ E,
+      g h + (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ) ≤
+        s h - (1 / (2 * L)) * (Module.Dual.unitSphereSup (s - g)) ^ (2 : ℕ) := by
+  classical
+  by_cases hzero : h = 0
+  · refine ⟨g, ?_⟩
+    simp [hzero, unitSphereSup_zero]
+  · obtain ⟨s0, hs0_le, hs0_pair⟩ :=
+      exists_unitSphereSup_le_one_apply_eq_norm (h := h) hzero
+    let a : ℝ := L * ‖h‖
+    have ha_nonneg : 0 ≤ a := by
+      exact mul_nonneg (le_of_lt hL) (norm_nonneg h)
+    let sstar : Module.Dual ℝ E := g + a • s0
+    refine ⟨sstar, ?_⟩
+    have hsstar_sub : sstar - g = a • s0 := by
+      simp [sstar]
+    have hpair : sstar h = g h + a * s0 h := by
+      simp [sstar, smul_eq_mul]
+    have hpair' : sstar h = g h + a * ‖h‖ := by
+      simpa [hs0_pair] using hpair
+    have hnorm_le : Module.Dual.unitSphereSup (sstar - g) ≤ a := by
+      have hle1 : Module.Dual.unitSphereSup (a • s0) ≤ a * Module.Dual.unitSphereSup s0 :=
+        unitSphereSup_smul_le_of_nonneg (a := a) ha_nonneg (s := s0)
+      have hle2 : a * Module.Dual.unitSphereSup s0 ≤ a := by
+        have hle2' := mul_le_mul_of_nonneg_left hs0_le ha_nonneg
+        simpa using hle2'
+      simpa [hsstar_sub] using (hle1.trans hle2)
+    have hpow : (Module.Dual.unitSphereSup (sstar - g)) ^ (2 : ℕ) ≤ a ^ (2 : ℕ) := by
+      have hnonneg : 0 ≤ Module.Dual.unitSphereSup (sstar - g) :=
+        unitSphereSup_nonneg (sstar - g)
+      have hmul : Module.Dual.unitSphereSup (sstar - g) * Module.Dual.unitSphereSup (sstar - g) ≤ a * a :=
+        mul_self_le_mul_self hnonneg hnorm_le
+      simpa [pow_two] using hmul
+    have hnonpos : -(1 / (2 * L)) ≤ 0 := by
+      have hpos : 0 < (1 / (2 * L)) := by
+        have : 0 < 2 * L := by linarith
+        exact one_div_pos.mpr this
+      linarith
+    have hneg_le : -(1 / (2 * L)) * a ^ (2 : ℕ) ≤
+        -(1 / (2 * L)) * (Module.Dual.unitSphereSup (sstar - g)) ^ (2 : ℕ) := by
+      exact mul_le_mul_of_nonpos_left hpow hnonpos
+    have haux : (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ) =
+        a * ‖h‖ - (1 / (2 * L)) * a ^ (2 : ℕ) := by
+      have hL' : L ≠ 0 := by linarith
+      field_simp [a, hL']
+      ring
+    have hineq : (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ) ≤
+        a * ‖h‖ - (1 / (2 * L)) * (Module.Dual.unitSphereSup (sstar - g)) ^ (2 : ℕ) := by
+      nlinarith [haux, hneg_le]
+    calc
+      g h + (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ)
+          ≤ g h +
+              (a * ‖h‖ - (1 / (2 * L)) * (Module.Dual.unitSphereSup (sstar - g)) ^ (2 : ℕ)) := by
+                simpa [add_comm, add_left_comm, add_assoc] using
+                  (add_le_add_left hineq (g h))
+      _ = sstar h - (1 / (2 * L)) * (Module.Dual.unitSphereSup (sstar - g)) ^ (2 : ℕ) := by
+            simp [hpair', sub_eq_add_neg, add_assoc]
+
+/-- For positive `L`, the shifted quadratic dual payoff has an attained maximum equal to
+`g h + (1 / 2) * L * ‖h‖²` on a finite-dimensional real normed space. -/
+theorem quadraticPayoff_isGreatest {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Module.Dual ℝ E) (h : E) (L : ℝ)
+    (hL : 0 < L) :
+    IsGreatest
+      ((fun s : Module.Dual ℝ E =>
+          s h - (1 / (2 * L)) * unitSphereSup (s - g) ^ (2 : ℕ)) '' Set.univ)
+      (g h + (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ)) := by
+  obtain ⟨s, hs⟩ := exists_quadraticPayoff_ge g h L hL
+  refine ⟨⟨s, Set.mem_univ _, le_antisymm (quadraticPayoff_le g h L hL s) hs⟩, ?_⟩
+  rintro _ ⟨s', -, rfl⟩
+  exact quadraticPayoff_le g h L hL s'
+
+/-- For positive `L`, the supremum of the shifted quadratic dual payoff is
+`g h + (1 / 2) * L * ‖h‖²`. -/
+theorem quadraticPayoff_sSup {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Module.Dual ℝ E) (h : E) (L : ℝ)
+    (hL : 0 < L) :
+    g h + (1 / 2 : ℝ) * L * ‖h‖ ^ (2 : ℕ) =
+      sSup
+        ((fun s : Module.Dual ℝ E =>
+            s h -
+              (1 / (2 * L)) * (unitSphereSup (s - g)) ^ (2 : ℕ)) ''
+          (Set.univ : Set (Module.Dual ℝ E))) := by
+  exact (quadraticPayoff_isGreatest g h L hL).csSup_eq.symm
+
+end Module.Dual

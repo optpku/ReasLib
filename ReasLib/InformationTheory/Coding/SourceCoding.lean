@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.InformationTheory.Coding.Kraft
+public import ReasLib.Probability.Entropy
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -31,7 +32,7 @@ theorem entropyInBase_le_expectedLength [Fintype E]
 /-- A strictly positive sub-probability on a finite alphabet yields
 base-`b` Shannon lengths satisfying both the Kraft inequality and the usual pointwise `+1`
 ceiling bound. -/
-private theorem existsNatBaseLengthsOfSubprobability [Fintype E]
+theorem existsNatBaseLengthsOfSubprobability [Fintype E]
     (b : ℕ) (hb : 2 ≤ b) (q : E → ℝ) (hq_pos : ∀ e, 0 < q e) (hq_sum : ∑ e : E, q e ≤ 1) :
     ∃ ℓ : E → ℕ,
       (∀ e, ((1 / b : ℝ) ^ ℓ e) ≤ q e) ∧
@@ -82,7 +83,7 @@ private theorem existsNatBaseLengthsOfSubprobability [Fintype E]
 
 /-- Any finite family can be assigned a uniform base-`b` tail depth
 whose Kraft sum still fits inside a single `b`-ary subtree. -/
-private theorem existsNatBaseTailLengths (b : ℕ) (hb : 2 ≤ b) {Z : Type*} [Fintype Z] :
+theorem existsNatBaseTailLengths (b : ℕ) (hb : 2 ≤ b) {Z : Type*} [Fintype Z] :
     ∃ τ : Z → ℕ, ∑ z : Z, ((1 / b : ℝ) ^ τ z) ≤ 1 := by
   classical
   let n : ℕ := Fintype.card Z
@@ -104,11 +105,16 @@ private theorem existsNatBaseTailLengths (b : ℕ) (hb : 2 ≤ b) {Z : Type*} [F
       simp [τ, n]
     _ ≤ 1 := hreal
 
-/-- The Shannon ceiling length attached to a source symbol in base
-`b`. -/
-private noncomputable def shannonLengthInNatBase
+/-- The base-`b` Shannon length is zero at zero mass and otherwise the natural ceiling of
+the negated logarithm of the source mass. -/
+@[expose] noncomputable def shannonLengthInNatBase
     (b : ℕ) (hb : 2 ≤ b) (p : PMF E) (e : E) : ℕ :=
   if p e = 0 then 0 else ⌈-Real.logb (LogBase.ofNat b hb).val (p e).toReal⌉₊
+
+/-- The Shannon length is the ceiling of the ideal length on the support and zero elsewhere. -/
+theorem shannonLengthInNatBase_def (b : ℕ) (hb : 2 ≤ b) (p : PMF E) (e : E) :
+    shannonLengthInNatBase b hb p e =
+      if p e = 0 then 0 else ⌈-Real.logb (LogBase.ofNat b hb).val (p e).toReal⌉₊ := rfl
 
 /-- On the support of `p`, the base-`b` Shannon ceiling length
 satisfies the usual pointwise `+1` bound. -/
@@ -183,7 +189,7 @@ private theorem sumToRealPmfOnSupport [Fintype E] (p : PMF E) :
 
 /-- If the support Shannon `b`-adic masses already saturate the full
 tree, then they agree termwise with the source masses. -/
-private theorem supportShannonLengthsInNatBase_eq_p_of_kraft_eq_one [Fintype E]
+theorem supportShannonLengthsInNatBase_eq_p_of_kraft_eq_one [Fintype E]
     (b : ℕ) (hb : 2 ≤ b) (p : PMF E)
     (hKraft :
       (∑ e ∈ Finset.univ.filter (fun e ↦ p e ≠ 0),
@@ -577,5 +583,296 @@ theorem exists_expectedLength_le_entropyInBase_add_one [Fintype E]
       intro e he
       rw [hlen e]
     _ ≤ (p.entropyInBase (LogBase.ofNat b hb)).toReal + 1 := hExp
+
+private theorem binaryEntropy_toReal_eq_entropyInBase_two [Fintype E] (p : PMF E) :
+    (_root_.binaryEntropy p).toReal = (p.entropyInBase (LogBase.ofNat 2 le_rfl)).toReal := by
+  simp only [_root_.binaryEntropy_toReal_eq_sum, PMF.entropyInBase_toReal_eq_sum, LogBase.ofNat,
+    Nat.cast_ofNat]
+
+/-- For any finite source law, the expected length of a binary prefix code is at least
+the real value of the binary entropy. -/
+theorem binaryEntropy_le_expectedLength [Fintype E] (p : PMF E) (C : PrefixCode Bool E) :
+    (_root_.binaryEntropy p).toReal ≤ C.expectedLength p := by
+  rw [binaryEntropy_toReal_eq_entropyInBase_two]
+  simpa only [expectedLength_mapAlphabet] using
+    entropyInBase_le_expectedLength 2 le_rfl p (C.mapAlphabet finTwoEquiv.symm)
+
+/-- For any finite source law, some binary prefix code on the whole alphabet has expected
+length at most the real value of the binary entropy plus one bit. -/
+theorem exists_expectedLength_le_binaryEntropy_add_one [Fintype E] (p : PMF E) :
+    ∃ C : PrefixCode Bool E, C.expectedLength p ≤ (_root_.binaryEntropy p).toReal + 1 := by
+  rw [binaryEntropy_toReal_eq_entropyInBase_two]
+  obtain ⟨C, hC⟩ := exists_expectedLength_le_entropyInBase_add_one 2 le_rfl p
+  exact ⟨C.mapAlphabet finTwoEquiv, by simpa only [expectedLength_mapAlphabet] using hC⟩
+
+/-- Each base-`2` logarithmic ratio controls the corresponding linear
+mass deficit from below. -/
+private theorem binaryLogRatio_term_lower_bound (a q : ℝ) (ha : 0 ≤ a) (hq : 0 < q) :
+    ((Real.log 2)⁻¹) * (a - q) ≤ a * (Real.logb 2 a - Real.logb 2 q) := by
+  by_cases ha0 : a = 0
+  · subst ha0
+    -- When the source mass vanishes, the right-hand side is zero and the left-hand side is
+    -- nonpositive because the comparison mass is strictly positive.
+    have hcoef_nonneg : 0 ≤ (Real.log 2)⁻¹ := by positivity
+    have hleft : ((Real.log 2)⁻¹) * (0 - q) ≤ 0 := by
+      nlinarith
+    simpa using hleft
+  · have ha_pos : 0 < a := lt_of_le_of_ne ha (by simpa [eq_comm] using ha0)
+    have hratio_pos : 0 < q / a := div_pos hq ha_pos
+    have hlog_bound : Real.log (q / a) ≤ q / a - 1 :=
+      Real.log_le_sub_one_of_pos hratio_pos
+    have hneglog_bound : 1 - q / a ≤ -Real.log (q / a) := by
+      linarith
+    have hscaled :
+        (a * (Real.log 2)⁻¹) * (1 - q / a) ≤
+          (a * (Real.log 2)⁻¹) * (-Real.log (q / a)) := by
+      exact mul_le_mul_of_nonneg_left hneglog_bound (by positivity)
+    have hdiv : a * (q / a) = q := by
+      field_simp [ha_pos.ne']
+    have hratio : a * (1 - q / a) = a - q := by
+      rw [mul_sub, hdiv]
+      ring
+    -- Rewrite the linear and logarithmic sides into the same ratio normal form.
+    calc
+      ((Real.log 2)⁻¹) * (a - q) = (a * (Real.log 2)⁻¹) * (1 - q / a) := by
+        calc
+          ((Real.log 2)⁻¹) * (a - q) = (Real.log 2)⁻¹ * (a * (1 - q / a)) := by
+            rw [hratio]
+          _ = (a * (Real.log 2)⁻¹) * (1 - q / a) := by ring
+      _ ≤ (a * (Real.log 2)⁻¹) * (-Real.log (q / a)) := hscaled
+      _ = a * (-Real.logb 2 (q / a)) := by
+        rw [Real.logb]
+        ring
+      _ = a * (Real.logb 2 a - Real.logb 2 q) := by
+        rw [Real.logb_div hq.ne' ha_pos.ne']
+        ring
+
+/-- Dividing a positive mass by two subtracts one from its base-two logarithm. -/
+private theorem logb_half (x : ℝ) (hx : 0 < x) :
+    Real.logb 2 (x / 2) = Real.logb 2 x - 1 := by
+  -- The base-`2` logarithm turns division by `2` into subtraction of `1`.
+  rw [Real.logb_div hx.ne' two_ne_zero]
+  simp
+
+/-- If a positive atom `x` is split in half, then the corresponding
+cross-entropy contribution increases by exactly `x`. -/
+private theorem neg_mul_logb_half (x : ℝ) (hx : 0 < x) :
+    -x * Real.logb 2 (x / 2) = -x * Real.logb 2 x + x := by
+  -- Substitute the logarithmic identity for halving and simplify the resulting linear term.
+  rw [logb_half x hx]
+  ring
+
+/-- There is a strictly positive comparison mass function `q` on the full
+alphabet whose total mass is at most `1` and whose binary cross-entropy exceeds the source entropy
+by at most one bit. -/
+theorem exists_pos_subprobability_logSum_le [Fintype E] (p : PMF E) :
+    ∃ q : E → ℝ, (∀ e, 0 < q e) ∧ (∑ e : E, q e ≤ 1) ∧
+      (-∑ e : E, (p e).toReal * Real.logb 2 (q e) ≤ (_root_.binaryEntropy p).toReal + 1) := by
+  classical
+  by_cases hfull : ∀ e, p e ≠ 0
+  · let q : E → ℝ := fun e ↦ (p e).toReal
+    refine ⟨q, ?_, ?_, ?_⟩
+    · -- On the full-support branch, the source itself is already a strictly positive comparison law.
+      intro e
+      exact ENNReal.toReal_pos (hfull e) (p.apply_ne_top e)
+    · -- The real masses of `p` sum to `1`.
+      exact le_of_eq (by simpa [q] using p.sum_toReal_eq_one)
+    · -- With `q = p`, the binary cross-entropy is exactly the binary entropy.
+      have hEq : -∑ e : E, (p e).toReal * Real.logb 2 (q e) = (_root_.binaryEntropy p).toReal := by
+        simpa [q] using (_root_.binaryEntropy_toReal_eq_sum p).symm
+      linarith
+  · have hpos_atom : ∃ e₀, 0 < (p e₀).toReal := by
+      by_contra hnone
+      have hsum_zero : (∑ e : E, (p e).toReal) = 0 := by
+        apply Finset.sum_eq_zero
+        intro e _
+        exact le_antisymm (le_of_not_gt fun he ↦ hnone ⟨e, he⟩) ENNReal.toReal_nonneg
+      have hsum_one : (∑ e : E, (p e).toReal) = 1 := p.sum_toReal_eq_one
+      linarith
+    rcases hpos_atom with ⟨e₀, he₀⟩
+    let Z : Finset E := Finset.univ.filter fun e ↦ p e = 0
+    let NZ : Finset E := Finset.univ.filter fun e ↦ p e ≠ 0
+    let x : ℝ := (p e₀).toReal
+    let δ : ℝ := x / (2 * (Z.card + 1))
+    let q : E → ℝ := fun e ↦
+      if p e = 0 then δ else if e = e₀ then x / 2 else (p e).toReal
+    have hx_nonneg : 0 ≤ x := le_of_lt he₀
+    have he₀_ne_zero : p e₀ ≠ 0 := by
+      intro hp
+      simp [hp] at he₀
+    have he₀_mem_NZ : e₀ ∈ NZ := by
+      simp [NZ, he₀_ne_zero]
+    refine ⟨q, ?_, ?_, ?_⟩
+    · -- Zero-mass symbols receive a tiny uniform reserve, while one positive atom is halved.
+      intro e
+      by_cases hp : p e = 0
+      · simpa [q, hp, δ] using
+          (div_pos he₀ (by positivity : (0 : ℝ) < 2 * (Z.card + 1)))
+      · by_cases he : e = e₀
+        · subst he
+          simpa [q, he₀_ne_zero, x] using (half_pos he₀)
+        · simpa [q, hp, he] using ENNReal.toReal_pos hp (p.apply_ne_top e)
+    · -- Splitting over zero and nonzero symbols shows that the total mass stays at most `1`.
+      have hsum_zero_part : Finset.sum Z q = (Z.card : ℝ) * δ := by
+        calc
+          Finset.sum Z q = Finset.sum Z (fun _ ↦ δ) := by
+            apply Finset.sum_congr rfl
+            intro e he
+            have hp : p e = 0 := by simpa [Z] using he
+            simp [q, hp]
+          _ = (Z.card : ℝ) * δ := by simp
+      have hsum_nonzero_p : Finset.sum NZ (fun e ↦ (p e).toReal) = 1 := by
+        have hsplit :
+            Finset.sum Z (fun e ↦ (p e).toReal) + Finset.sum NZ (fun e ↦ (p e).toReal) = 1 := by
+          calc
+            Finset.sum Z (fun e ↦ (p e).toReal) + Finset.sum NZ (fun e ↦ (p e).toReal) =
+                ∑ e : E, (p e).toReal := by
+              simpa [Z, NZ] using
+                (Finset.sum_filter_add_sum_filter_not Finset.univ (fun e ↦ p e = 0)
+                  (fun e ↦ (p e).toReal))
+            _ = 1 := p.sum_toReal_eq_one
+        have hzero_mass : Finset.sum Z (fun e ↦ (p e).toReal) = 0 := by
+          calc
+            Finset.sum Z (fun e ↦ (p e).toReal) = Finset.sum Z (fun _ ↦ (0 : ℝ)) := by
+              apply Finset.sum_congr rfl
+              intro e he
+              have hp : p e = 0 := by simpa [Z] using he
+              simp [hp]
+            _ = 0 := by simp
+        linarith
+      have hsum_nonzero_part :
+          Finset.sum NZ q = x / 2 + Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) := by
+        calc
+          Finset.sum NZ q = Finset.sum NZ (fun e ↦ if e = e₀ then x / 2 else (p e).toReal) := by
+            apply Finset.sum_congr rfl
+            intro e he
+            have hp : p e ≠ 0 := by simpa [NZ] using he
+            by_cases he : e = e₀
+            · subst he
+              simp [q, he₀_ne_zero, x]
+            · simp [q, hp, he, x]
+          _ = x / 2 + Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) := by
+            have herase :
+                Finset.sum (NZ.erase e₀) (fun e ↦ if e = e₀ then x / 2 else (p e).toReal) =
+                  Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) := by
+              apply Finset.sum_congr rfl
+              intro e he
+              have he' : e ≠ e₀ := (Finset.mem_erase.mp he).1
+              simp [he']
+            rw [← Finset.sum_erase_add NZ
+              (fun e ↦ if e = e₀ then x / 2 else (p e).toReal) he₀_mem_NZ]
+            rw [herase]
+            simp [add_comm]
+      have hsum_nonzero_split :
+          Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) + x = 1 := by
+        calc
+          Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) + x =
+              Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal) + (p e₀).toReal := by
+            rfl
+          _ = Finset.sum NZ (fun e ↦ (p e).toReal) := by
+            rw [Finset.sum_erase_add NZ (fun e ↦ (p e).toReal) he₀_mem_NZ]
+          _ = 1 := hsum_nonzero_p
+      have hreserve_le : (Z.card : ℝ) * δ ≤ x / 2 := by
+        have hden_pos : 0 < (2 : ℝ) * (Z.card + 1) := by positivity
+        dsimp [δ]
+        rw [show ((Z.card : ℝ) * (x / (2 * (Z.card + 1 : ℝ))) : ℝ) =
+            ((Z.card : ℝ) * x) / (2 * (Z.card + 1 : ℝ)) by ring]
+        rw [div_le_iff₀ hden_pos]
+        nlinarith
+      calc
+        ∑ e : E, q e = Finset.sum Z q + Finset.sum NZ q := by
+          symm
+          simpa [Z, NZ] using
+            (Finset.sum_filter_add_sum_filter_not Finset.univ (fun e ↦ p e = 0) q)
+        _ = (Z.card : ℝ) * δ + (x / 2 + Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal)) := by
+          rw [hsum_zero_part, hsum_nonzero_part]
+        _ ≤ x / 2 + (x / 2 + Finset.sum (NZ.erase e₀) (fun e ↦ (p e).toReal)) := by
+          gcongr
+        _ = 1 := by
+          linarith [hsum_nonzero_split]
+    · -- Only the chosen atom changes its cross-entropy contribution; zero-mass symbols stay silent.
+      let f : E → ℝ := fun e ↦ -(p e).toReal * Real.logb 2 (q e)
+      let g : E → ℝ := fun e ↦ -(p e).toReal * Real.logb 2 ((p e).toReal)
+      have hzero_f : Finset.sum Z f = 0 := by
+        calc
+          Finset.sum Z f = Finset.sum Z (fun _ ↦ (0 : ℝ)) := by
+            apply Finset.sum_congr rfl
+            intro e he
+            have hp : p e = 0 := by simpa [Z] using he
+            simp [f, q, hp]
+          _ = 0 := by simp
+      have hzero_g : Finset.sum Z g = 0 := by
+        calc
+          Finset.sum Z g = Finset.sum Z (fun _ ↦ (0 : ℝ)) := by
+            apply Finset.sum_congr rfl
+            intro e he
+            have hp : p e = 0 := by simpa [Z] using he
+            simp [g, hp]
+          _ = 0 := by simp
+      have hsum_f_nonzero :
+          Finset.sum NZ f = Finset.sum NZ g + x := by
+        calc
+          Finset.sum NZ f =
+              (-x * Real.logb 2 (x / 2)) + Finset.sum (NZ.erase e₀) g := by
+            calc
+              Finset.sum NZ f =
+                  Finset.sum NZ (fun e ↦ if e = e₀ then -x * Real.logb 2 (x / 2) else g e) := by
+                apply Finset.sum_congr rfl
+                intro e he
+                have hp : p e ≠ 0 := by simpa [NZ] using he
+                by_cases he : e = e₀
+                · subst he
+                  simp [f, g, q, he₀_ne_zero, x]
+                · simp [f, g, q, hp, he, x]
+              _ = (-x * Real.logb 2 (x / 2)) + Finset.sum (NZ.erase e₀) g := by
+                have herase :
+                    Finset.sum (NZ.erase e₀)
+                        (fun e ↦ if e = e₀ then -x * Real.logb 2 (x / 2) else g e) =
+                      Finset.sum (NZ.erase e₀) g := by
+                  apply Finset.sum_congr rfl
+                  intro e he
+                  have he' : e ≠ e₀ := (Finset.mem_erase.mp he).1
+                  simp [he']
+                rw [← Finset.sum_erase_add NZ
+                  (fun e ↦ if e = e₀ then -x * Real.logb 2 (x / 2) else g e) he₀_mem_NZ]
+                rw [herase]
+                simp [add_comm]
+          _ = (-x * Real.logb 2 x + x) + Finset.sum (NZ.erase e₀) g := by
+            rw [neg_mul_logb_half x he₀]
+          _ = Finset.sum NZ g + x := by
+            rw [← Finset.sum_erase_add NZ g he₀_mem_NZ]
+            simp [g, x]
+            ring
+      have hsum_f_all : (∑ e : E, f e) = Finset.sum NZ f := by
+        calc
+          ∑ e : E, f e = Finset.sum Z f + Finset.sum NZ f := by
+            symm
+            simpa [Z, NZ, f] using
+              (Finset.sum_filter_add_sum_filter_not Finset.univ (fun e ↦ p e = 0) f)
+          _ = Finset.sum NZ f := by simp [hzero_f]
+      have hsum_g_all : (∑ e : E, g e) = Finset.sum NZ g := by
+        calc
+          ∑ e : E, g e = Finset.sum Z g + Finset.sum NZ g := by
+            symm
+            simpa [Z, NZ, g] using
+              (Finset.sum_filter_add_sum_filter_not Finset.univ (fun e ↦ p e = 0) g)
+          _ = Finset.sum NZ g := by simp [hzero_g]
+      have hcross_eq : -∑ e : E, (p e).toReal * Real.logb 2 (q e) = (_root_.binaryEntropy p).toReal + x := by
+        have hsum_g_eq : ∑ e : E, g e = (_root_.binaryEntropy p).toReal := by
+          simpa [g] using (_root_.binaryEntropy_toReal_eq_sum p).symm
+        calc
+          -∑ e : E, (p e).toReal * Real.logb 2 (q e) = ∑ e : E, f e := by simp [f]
+          _ = Finset.sum NZ f := hsum_f_all
+          _ = Finset.sum NZ g + x := hsum_f_nonzero
+          _ = ∑ e : E, g e + x := by rw [← hsum_g_all]
+          _ = (_root_.binaryEntropy p).toReal + x := by rw [hsum_g_eq]
+      have hx_le_one : x ≤ 1 := by
+        calc
+          x = (p e₀).toReal := rfl
+          _ ≤ ∑ e : E, (p e).toReal := by
+            simpa using
+              Finset.single_le_sum (fun e _ ↦ ENNReal.toReal_nonneg) (Finset.mem_univ e₀)
+          _ = 1 := p.sum_toReal_eq_one
+      linarith [hcross_eq, hx_le_one]
 
 end InformationTheory.PrefixCode

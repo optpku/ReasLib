@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Normed.StrongDual
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
 public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.ProximalGradient
+public import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Descent
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 @[expose] public section
@@ -131,6 +132,195 @@ theorem uses_non_euclidean_backtracking_B4_rule_accepts
       f γ (L k) (x k) (xDagger k) := by
   rcases hrule k with ⟨i, hi, hLk⟩
   simpa [hLk] using is_backtracking_procedure_B4_index_accepts hi
+
+namespace NonEuclideanGradient.B4
+
+/-- For a globally `L_f`-smooth objective and a primal-counterpart direction, any trial
+curvature at least `L_f / (2 * (1 - γ))` satisfies the B4 acceptance test. -/
+theorem accepts_of_threshold_le
+    {f : E → ℝ} {Lf : NNReal} (hf : is_l_smooth_on f Set.univ Lf)
+    (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (L : PosReal) {x xDagger : E}
+    (hDagger : xDagger ∈ primalCounterparts (fderiv ℝ f x))
+    (hthreshold : (Lf : ℝ) / (2 * (1 - (γ : ℝ))) ≤ (L : ℝ)) :
+    non_euclidean_gradient_backtracking_B4_accepts f γ L x xDagger := by
+  let residual : ℝ := ‖fderiv ℝ f x‖ ^ (2 : ℕ)
+  -- The one-step descent estimate supplies the one-step decrease with the trial curvature `L`.
+  have hdecrease :
+      f (x - (‖fderiv ℝ f x‖ / (L : ℝ)) • xDagger) ≤
+        f x - (((L : ℝ) - (Lf : ℝ) / 2) / (L : ℝ) ^ (2 : ℕ)) * residual := by
+    simpa [residual] using
+      non_euclidean_gradient_method_sufficient_decrease hf x L xDagger hDagger
+  have hresidual_nonneg : 0 ≤ residual := by
+    -- The squared dual norm is nonnegative.
+    dsimp [residual]
+    positivity
+  have hL_pos : 0 < (L : ℝ) := L.2
+  have hL_sq_nonneg : 0 ≤ (L : ℝ) ^ (2 : ℕ) := by
+    positivity
+  have hdenom_pos : 0 < 2 * (1 - (γ : ℝ)) := by
+    nlinarith [γ.2]
+  have hlinear :
+      (γ : ℝ) * (L : ℝ) ≤ (L : ℝ) - (Lf : ℝ) / 2 := by
+    have hthreshold_mul : (Lf : ℝ) ≤ (L : ℝ) * (2 * (1 - (γ : ℝ))) := by
+      exact (div_le_iff₀ hdenom_pos).1 hthreshold
+    -- This is the B4 threshold inequality rewritten into linear form.
+    nlinarith
+  have hdiv :
+      ((γ : ℝ) * (L : ℝ)) / (L : ℝ) ^ (2 : ℕ) ≤
+        ((L : ℝ) - (Lf : ℝ) / 2) / (L : ℝ) ^ (2 : ℕ) := by
+    exact div_le_div_of_nonneg_right hlinear hL_sq_nonneg
+  have hL_ne : (L : ℝ) ≠ 0 := ne_of_gt hL_pos
+  have hleft :
+      ((γ : ℝ) * (L : ℝ)) / (L : ℝ) ^ (2 : ℕ) = (γ : ℝ) / (L : ℝ) := by
+    field_simp [pow_two, hL_ne]
+  have hcoeff :
+      (γ : ℝ) / (L : ℝ) ≤
+        ((L : ℝ) - (Lf : ℝ) / 2) / (L : ℝ) ^ (2 : ℕ) := by
+    -- Rewriting the left side through the common denominator `L^2` exposes monotonicity.
+    rw [← hleft]
+    exact hdiv
+  have hscaled :
+      ((γ : ℝ) / (L : ℝ)) * residual ≤
+        (((L : ℝ) - (Lf : ℝ) / 2) / (L : ℝ) ^ (2 : ℕ)) * residual := by
+    exact mul_le_mul_of_nonneg_right hcoeff hresidual_nonneg
+  have hdrop :
+      (((L : ℝ) - (Lf : ℝ) / 2) / (L : ℝ) ^ (2 : ℕ)) * residual ≤
+        f x - f (x - (‖fderiv ℝ f x‖ / (L : ℝ)) • xDagger) := by
+    linarith
+  -- Combining the coefficient comparison with the one-step decrease yields the B4 acceptance inequality.
+  simpa [non_euclidean_gradient_backtracking_B4_accepts, residual] using
+    le_trans hscaled hdrop
+
+-- If the initial trial is accepted, its curvature equals `s`. Otherwise minimality forces
+-- the preceding trial below the acceptance threshold `L_f / (2 (1 - γ))`. Its successor
+-- is obtained by multiplying by `η`.
+/-- Under global `L_f`-smoothness, the trial curvature accepted by backtracking procedure B4 is
+bounded by `max {s, η L_f / (2 (1 - γ))}`. -/
+theorem trial_le_max
+    {f : E → ℝ} {Lf : NNReal} (hf : is_l_smooth_on f Set.univ Lf)
+    (s : PosReal) (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor)
+    {x xDagger : E} {i : ℕ}
+    (hi : is_backtracking_procedure_B4_index f s γ η x xDagger i) :
+    (proximal_gradient_backtracking_trial_stepsize s η i : ℝ) ≤
+      max (s : ℝ)
+        (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))) := by
+  cases i with
+  | zero =>
+      -- The initial accepted trial is exactly the starting curvature `s`.
+      simpa [proximal_gradient_backtracking_trial_stepsize_coe] using
+        (le_max_left (s : ℝ)
+          (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))
+  | succ n =>
+      -- Minimality forces the previous geometric trial to be rejected.
+      have hreject :
+          ¬ non_euclidean_gradient_backtracking_B4_accepts
+            f γ (proximal_gradient_backtracking_trial_stepsize s η n) x xDagger :=
+        is_backtracking_procedure_B4_index_minimal hi (Nat.lt_succ_self n)
+      have htrial_lt_threshold :
+          (proximal_gradient_backtracking_trial_stepsize s η n : ℝ) <
+            (Lf : ℝ) / (2 * (1 - (γ : ℝ))) := by
+        refine lt_of_not_ge fun hge ↦ ?_
+        exact hreject <|
+          accepts_of_threshold_le
+            hf γ (proximal_gradient_backtracking_trial_stepsize s η n)
+            (is_backtracking_procedure_B4_index_counterpart_mem hi) hge
+      have hη_pos : 0 < (η : ℝ) := lt_trans zero_lt_one η.2
+      have hmul_lt :
+          (η : ℝ) * (proximal_gradient_backtracking_trial_stepsize s η n : ℝ) <
+            (η : ℝ) * ((Lf : ℝ) / (2 * (1 - (γ : ℝ)))) := by
+        exact mul_lt_mul_of_pos_left htrial_lt_threshold hη_pos
+      have hbound :
+          (proximal_gradient_backtracking_trial_stepsize s η (n + 1) : ℝ) <
+            (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))) := by
+        -- Consecutive trial curvatures differ by the geometric growth factor `η`.
+        rw [ProximalGradient.Backtracking.trial_succ_coe]
+        simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hmul_lt
+      exact le_trans (le_of_lt hbound) (le_max_right (s : ℝ)
+        (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))
+
+/-- The uniform B4 decrease coefficient obtained by dividing `γ` by the upper bound on
+the first accepted trial curvature. -/
+private abbrev backtracking_B4_sufficient_decrease_coeff
+    (Lf : NNReal) (s : PosReal)
+    (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor) : ℝ :=
+  (γ : ℝ) / max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ))))
+
+variable {f : E → ℝ} {Lf : NNReal}
+variable (hf : is_l_smooth_on f Set.univ Lf)
+variable {x : ℕ → E} {L : ℕ → PosReal} {xDagger : ℕ → E}
+
+-- Proof sketch: use the inequality at the accepted trial and its uniform curvature bound.
+/-- For a globally `L_f`-smooth objective, non-Euclidean gradient steps with curvature
+chosen by B4 backtracking satisfy sufficient decrease with coefficient
+`γ / max {s, η L_f / (2 (1 - γ))}` multiplying the squared dual norm. -/
+theorem sufficient_decrease
+    (hf : is_l_smooth_on f Set.univ Lf)
+    (hstep :
+      ∀ k : ℕ,
+        x (k + 1) =
+          x k -
+            (‖fderiv ℝ f (x k)‖ / (L k : ℝ)) • xDagger k)
+    (s : PosReal) (γ : ProximalGradientBacktrackingDecreaseFraction)
+    (η : ProximalGradientBacktrackingGrowthFactor)
+    (hB4 : uses_non_euclidean_backtracking_B4_rule f x L xDagger s γ η)
+    (k : ℕ) :
+    f (x k) - f (x (k + 1)) ≥
+      ((γ : ℝ) / max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ))))) *
+        ‖fderiv ℝ f (x k)‖ ^ (2 : ℕ) := by
+  rcases hB4 k with ⟨i, hi, hLk⟩
+  let residual : ℝ := ‖fderiv ℝ f (x k)‖ ^ (2 : ℕ)
+  have hstepk :
+      x (k + 1) =
+        x k -
+          (‖fderiv ℝ f (x k)‖ /
+            (proximal_gradient_backtracking_trial_stepsize s η i : ℝ)) • xDagger k := by
+    -- Rewriting the update with the accepted trial identifies the concrete B4 step.
+    simpa [hLk] using hstep k
+  have haccept :
+      (γ : ℝ) / (L k : ℝ) * residual ≤ f (x k) - f (x (k + 1)) := by
+    -- The accepted B4 trial gives the raw sufficient-decrease inequality at iteration `k`.
+    simpa [non_euclidean_gradient_backtracking_B4_accepts, hLk, hstepk, residual] using
+      is_backtracking_procedure_B4_index_accepts hi
+  have hL_upper :
+      (L k : ℝ) ≤
+        max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))) := by
+    -- The accepted trial curvature is uniformly bounded by the maximum of the initial and scaled threshold curvatures.
+    simpa [hLk] using
+      trial_le_max
+        hf s γ η hi
+  have hγ_nonneg : 0 ≤ (γ : ℝ) := le_of_lt γ.1.2
+  have hmax_pos :
+      0 < max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))) := by
+    exact lt_of_lt_of_le s.2 (le_max_left (s : ℝ)
+      (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))
+  have hcoeff :
+      backtracking_B4_sufficient_decrease_coeff Lf s γ η ≤ (γ : ℝ) / (L k : ℝ) := by
+    -- Replacing `L_k` by its uniform upper bound yields the branch coefficient.
+    dsimp [backtracking_B4_sufficient_decrease_coeff]
+    have hinv :
+        (max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))⁻¹ ≤
+          ((L k : ℝ))⁻¹ := by
+      exact (inv_le_inv₀ hmax_pos (L k).2).2 hL_upper
+    have hmul :
+        (γ : ℝ) * (max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))⁻¹ ≤
+          (γ : ℝ) * ((L k : ℝ))⁻¹ := by
+      exact mul_le_mul_of_nonneg_left hinv hγ_nonneg
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hmul
+  have hresidual_nonneg : 0 ≤ residual := by
+    -- The squared dual norm is nonnegative.
+    dsimp [residual]
+    positivity
+  have hscaled :
+      backtracking_B4_sufficient_decrease_coeff Lf s γ η * residual ≤
+        (γ : ℝ) / (L k : ℝ) * residual := by
+    exact mul_le_mul_of_nonneg_right hcoeff hresidual_nonneg
+  -- Chain the coefficient comparison with the accepted-trial decrease estimate.
+  exact le_trans hscaled haccept
+
+end NonEuclideanGradient.B4
 
 end
 

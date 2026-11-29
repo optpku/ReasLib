@@ -13,6 +13,8 @@ import Mathlib.Tactic.Module
 
 @[expose] public section
 
+open scoped ENNReal
+
 namespace ADMM.UnitCircle.Causal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -67,6 +69,25 @@ theorem initializedInputs_feedback (α γ : ℝ) (q η w : ℕ → E)
       initialized_resolvent_identity α q η w hrec]
     simp only [discountedOutputs, Fin.isValue, if_true]
     module
+
+/-- Reconstruct discounted multiplier memory by adding the difference of the two output
+blocks, its zero-initialized causal resolvent, and the discounted initial multiplier state. -/
+def reconstructedMemory (α : ℝ) (y : ℕ → Fin 2 → E) (w₀ : E) : ℕ → E :=
+  (fun k ↦ y k 0 - y k 1) + causalResolvent α (fun k ↦ y k 0 - y k 1) +
+    ReasLib.geometricTail α w₀
+
+/-- For `0 ≤ α < 1`, reconstruction from square-summable two-block outputs and
+any initial multiplier gives a square-summable memory sequence. -/
+theorem reconstructedMemory_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
+    (y : ℕ → Fin 2 → E) (hy : Memℓp y 2) (w₀ : E) :
+    Memℓp (reconstructedMemory α y w₀) 2 := by
+  have hq : Memℓp (fun k ↦ y k 0) 2 :=
+    hy.mono' (fun k ↦ norm_le_pi_norm (y k) 0)
+  have hη : Memℓp (fun k ↦ y k 1) 2 :=
+    hy.mono' (fun k ↦ norm_le_pi_norm (y k) 1)
+  have hd : Memℓp (fun k ↦ y k 0 - y k 1) 2 := hq.sub hη
+  exact (hd.add (causalResolvent_memℓp hα0 hα1 _ hd)).add
+    (ReasLib.geometricTail_memℓp hα0 hα1 w₀)
 
 /-- The reconstructed memory is precisely the actual discounted multiplier
 state at every time; no bound on the state is used in this identity. -/

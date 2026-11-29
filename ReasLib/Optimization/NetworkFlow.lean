@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.Digraph.Basic
 public import Mathlib.Combinatorics.Digraph.Orientation
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Finset.Dedup
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.MkIffOfInductiveProp
@@ -169,6 +170,13 @@ theorem circuitCharacteristicVector_apply [DecidableEq A] (C : Finset A) (a : A)
     circuitCharacteristicVector C a = if a ∈ C then 1 else 0 := by
   classical
   by_cases ha : a ∈ C <;> simp [circuitCharacteristicVector, ha]
+
+open scoped Classical in
+/-- The characteristic vector of the arcs in a list is one at each arc that occurs in the
+list and zero elsewhere. -/
+@[simp] theorem circuitCharacteristicVector_toFinset_apply (p : List A) (a : A) :
+    circuitCharacteristicVector p.toFinset a = if a ∈ p then 1 else 0 := by
+  simp only [circuitCharacteristicVector_apply, List.mem_toFinset]
 
 variable [Fintype A]
 

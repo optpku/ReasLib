@@ -18,7 +18,11 @@ public import ReasLib.Analysis.Convex.Subdifferential.Bounded
 
 @[expose] public section
 
-universe u
+universe u v
+
+/-- The composite objective formed by adding two functions pointwise. -/
+abbrev CompositeMinimization.objective {E : Type u} {α : Type v} [Add α]
+    (f g : E → α) : E → α := f + g
 
 section
 
@@ -148,6 +152,21 @@ theorem instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (is_convex_function g) :=
   ⟨h.g_convex⟩
+
+/-- Every minimizer in `XStar` of a smooth composite minimization problem attains the
+recorded finite optimal value `FOpt` of `f + g`. -/
+lemma objective_eq_optimalValue_of_mem_optimalSet
+    (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf)
+    {x : E} (hx : x ∈ XStar) :
+    (f + g) x = (FOpt : EReal) := by
+  -- The optimizer-set field identifies `x` as a global minimizer of the composite objective.
+  apply le_antisymm
+  · exact h.optimal_value_isGLB.2 <| by
+      rintro _ ⟨y, rfl⟩
+      have hx_opt : x ∈ unconstrained_problem_solutions (f + g) := by
+        simpa [h.optimal_set_eq] using hx
+      exact (mem_unconstrained_problem_solutions_iff_forall_le.mp hx_opt) y
+  · exact h.optimal_value_isGLB.1 ⟨x, rfl⟩
 
 end IsCompositeSmoothMinimizationProblem
 

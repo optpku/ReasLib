@@ -32,7 +32,7 @@ theorem observableCoordinates_contDiffAt (k : ℕ∞ω) :
   exact observableCoordinateVector_contDiffAt k
 
 /-- All thirteen observables evaluated along the polynomial graph-jet family. -/
-def graphObservableFamily (θ : (ℝ × ℝ) × (ℝ × ℝ)) (ε : ℝ) : Fin 13 → ℝ :=
+@[expose] def graphObservableFamily (θ : (ℝ × ℝ) × (ℝ × ℝ)) (ε : ℝ) : Fin 13 → ℝ :=
   observableCoordinates (graphJetPath θ.1.1 θ.1.2 θ.2.1 θ.2.2 ε)
 
 /-- The complete graph-observable family is jointly smooth to every order at each point of the

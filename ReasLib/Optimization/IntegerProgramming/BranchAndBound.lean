@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Optimization.MixedInteger
+public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.IntegerProgramming.Branching
 public import Mathlib.Order.WithBot
 import Mathlib.Tactic
@@ -332,5 +333,222 @@ theorem isAlgorithm_iff
   · rintro ⟨h_subsetLattice, h_subsetRoot, h_initialRun, h_incumbentInvariant, h_stagewiseStep⟩
     exact IsAlgorithm.ofClauses h_subsetLattice h_subsetRoot h_initialRun h_incumbentInvariant
       h_stagewiseStep
+
+section LPBounding
+
+variable {m n p : ℕ}
+
+/-- A child list is admissible for `P`, parent `node`, and point `xy` if it has at least two
+entries, each child is obtained from the parent by adding linear constraints and excludes `xy`,
+and the list covers every MILP-feasible point of the parent. -/
+@[expose] def admissibleChildren
+    (P : MixedIntegerLinearProgram m n p)
+    (node : Set (MixedRealPoint n p))
+    (xy : MixedRealPoint n p)
+    (children : List (Set (MixedRealPoint n p))) : Prop :=
+  2 ≤ children.length ∧
+    (∀ child ∈ children, linearConstraintChild node child) ∧
+    (∀ child ∈ children, xy ∉ child) ∧
+    ∀ z, z ∈ P.feasibleSet → z ∈ node → ∃ child ∈ children, z ∈ child
+
+/-- Admissibility is equivalent to the list-length requirement, the linear-constraint child
+condition for each member, exclusion of the given point, and coverage of the feasible parent points. -/
+@[simp] theorem admissibleChildren_iff_linearConstraintChild
+    (P : MixedIntegerLinearProgram m n p)
+    (node : Set (MixedRealPoint n p))
+    (xy : MixedRealPoint n p)
+    (children : List (Set (MixedRealPoint n p))) :
+    admissibleChildren P node xy children ↔
+      2 ≤ children.length ∧
+        (∀ child ∈ children, linearConstraintChild node child) ∧
+        (∀ child ∈ children, xy ∉ child) ∧
+        (∀ z, z ∈ P.feasibleSet → z ∈ node → ∃ child ∈ children, z ∈ child) := by
+  exact Iff.rfl
+
+/-- Admissibility can be expressed using a separate finite real matrix inequality system for
+each child, whose feasible region in mixed coordinates is intersected with the parent node. -/
+theorem admissibleChildren_iff
+    (P : MixedIntegerLinearProgram m n p)
+    (node : Set (MixedRealPoint n p))
+    (xy : MixedRealPoint n p)
+    (children : List (Set (MixedRealPoint n p))) :
+    admissibleChildren P node xy children ↔
+      2 ≤ children.length ∧
+        (∀ child ∈ children,
+          ∃ q : ℕ,
+            ∃ A : Matrix (Fin q) (Fin (n + p)) ℝ,
+              ∃ b : Fin q → ℝ,
+                child = node ∩ ((Fin.appendEquiv n p).symm '' primal_feasible_region A b)) ∧
+        (∀ child ∈ children, xy ∉ child) ∧
+        (∀ z, z ∈ P.feasibleSet → z ∈ node → ∃ child ∈ children, z ∈ child) := by
+  rw [admissibleChildren_iff_linearConstraintChild, forall_mem_linearConstraintChild_iff_exists]
+
+/-- LP-bound pruning removes the selected node when its attained LP optimum is at most the
+stored lower bound and preserves both the lower bound and the optional incumbent point. -/
+@[expose] def pruneByLpBound
+    (P : MixedIntegerLinearProgram m n p)
+    (σ τ : State n p) : Prop :=
+  ∃ pre node suffix xy z,
+    σ.activeNodes = pre ++ node :: suffix ∧
+      xy ∈ node ∧
+      IsGreatest (P.objectiveValue '' node) z ∧
+      P.objectiveValue xy = z ∧
+      z ≤ σ.lowerBound ∧
+      τ.activeNodes = pre ++ suffix ∧
+      τ.lowerBound = σ.lowerBound ∧
+      τ.incumbent = σ.incumbent
+
+/-- An incumbent update removes the selected node when a MILP-feasible LP maximizer strictly
+improves the stored lower bound. It records that maximizer and its objective value. -/
+@[expose] def updateIncumbent
+    (P : MixedIntegerLinearProgram m n p)
+    (σ τ : State n p) : Prop :=
+  ∃ pre node suffix xy z,
+    σ.activeNodes = pre ++ node :: suffix ∧
+      xy ∈ node ∧
+      IsGreatest (P.objectiveValue '' node) z ∧
+      P.objectiveValue xy = z ∧
+      xy ∈ P.feasibleSet ∧
+      σ.lowerBound < z ∧
+      τ.activeNodes = pre ++ suffix ∧
+      τ.lowerBound = z ∧
+      τ.incumbent = some xy
+
+/-- Branching by added linear constraints replaces the selected node with an admissible child
+list excluding the selected LP maximizer, which is MILP-infeasible and strictly improves the stored
+lower bound. The new active list may be permuted, and the lower bound and incumbent are preserved. -/
+@[expose] def branchByAdditionalConstraints
+    (P : MixedIntegerLinearProgram m n p)
+    (σ τ : State n p) : Prop :=
+  ∃ pre node suffix xy z children,
+    σ.activeNodes = pre ++ node :: suffix ∧
+      xy ∈ node ∧
+      IsGreatest (P.objectiveValue '' node) z ∧
+      P.objectiveValue xy = z ∧
+      xy ∉ P.feasibleSet ∧
+      σ.lowerBound < z ∧
+      admissibleChildren P node xy children ∧
+      List.Perm τ.activeNodes (children ++ pre ++ suffix) ∧
+      τ.lowerBound = σ.lowerBound ∧
+      τ.incumbent = σ.incumbent
+
+/-- An LP-bounding transition is infeasibility pruning, LP-bound pruning, an incumbent update,
+or branching by added linear constraints. -/
+@[expose] def lpBoundingClause
+    (P : MixedIntegerLinearProgram m n p)
+    (σ τ : State n p) : Prop :=
+  pruneByInfeasibility σ τ ∨
+    pruneByLpBound P σ τ ∨
+    updateIncumbent P σ τ ∨
+    branchByAdditionalConstraints P σ τ
+
+/-- The LP-bounding clause unfolds to the four branch-and-bound transition cases. -/
+@[simp] theorem lpBoundingClause_iff
+    (P : MixedIntegerLinearProgram m n p)
+    (σ τ : State n p) :
+    lpBoundingClause P σ τ ↔
+      pruneByInfeasibility σ τ ∨
+        pruneByLpBound P σ τ ∨
+        updateIncumbent P σ τ ∨
+        branchByAdditionalConstraints P σ τ :=
+  Iff.rfl
+
+/-- `IsLpBoundingAlgorithm P run` certifies a stage-indexed branch-and-bound run with
+linear-programming bounding for the MILP `P`. The run starts from the root LP relaxation with
+lower bound `⊥` and no incumbent, satisfies the incumbent invariant at every stage, and follows
+one of the four LP-bounding transitions whenever the active-node list is nonempty. -/
+structure IsLpBoundingAlgorithm
+    (P : MixedIntegerLinearProgram m n p)
+    (run : ℕ → State n p) : Prop where
+  initialRun : run 0 = initial P.lpRelaxation ⊥ none
+  incumbentInvariant :
+    ∀ k,
+      incumbentSpec P.feasibleSet P.integerObjective P.continuousObjective
+        (run k).lowerBound (run k).incumbent
+  stagewiseStep :
+    ∀ k, (run k).activeNodes ≠ [] → lpBoundingClause P (run k) (run (k + 1))
+
+namespace IsLpBoundingAlgorithm
+
+/-- The initial active-node list of a certified LP-bounding run is the singleton list containing the
+root LP relaxation. -/
+@[simp] theorem initialActiveNodes
+    {P : MixedIntegerLinearProgram m n p}
+    {run : ℕ → State n p}
+    (hAlgorithm : IsLpBoundingAlgorithm P run) :
+    (run 0).activeNodes = [P.lpRelaxation] := by
+  -- Project the initialization equality onto the active-node field.
+  have h := congrArg State.activeNodes hAlgorithm.initialRun
+  simpa using h
+
+/-- The initial lower bound of a certified LP-bounding run is `⊥`. -/
+@[simp] theorem initialLowerBound
+    {P : MixedIntegerLinearProgram m n p}
+    {run : ℕ → State n p}
+    (hAlgorithm : IsLpBoundingAlgorithm P run) :
+    (run 0).lowerBound = ⊥ := by
+  -- Project the initialization equality onto the stored lower bound.
+  have h := congrArg State.lowerBound hAlgorithm.initialRun
+  simpa using h
+
+/-- The initial incumbent stored by a certified LP-bounding run is `none`. -/
+@[simp] theorem initialIncumbent_eq
+    {P : MixedIntegerLinearProgram m n p}
+    {run : ℕ → State n p}
+    (hAlgorithm : IsLpBoundingAlgorithm P run) :
+    (run 0).incumbent = none := by
+  -- Project the initialization equality onto the incumbent field.
+  have h := congrArg State.incumbent hAlgorithm.initialRun
+  simpa using h
+
+/-- The incumbent invariant at stage zero, together with the initial lower bound and incumbent
+laws, gives the incumbent specification at bound `⊥` with no incumbent. -/
+theorem initialIncumbent
+    {P : MixedIntegerLinearProgram m n p}
+    {run : ℕ → State n p}
+    (hAlgorithm : IsLpBoundingAlgorithm P run) :
+    incumbentSpec P.feasibleSet P.integerObjective P.continuousObjective ⊥ none := by
+  -- Re-express the stage-`0` invariant using the initial state's projections.
+  have hInvariant := hAlgorithm.incumbentInvariant 0
+  rw [hAlgorithm.initialLowerBound, hAlgorithm.initialIncumbent_eq] at hInvariant
+  exact hInvariant
+
+end IsLpBoundingAlgorithm
+
+/-- Certify an LP-bounding run from its root initialization, incumbent invariant at every
+stage, and transition law at stages with active nodes. -/
+def IsLpBoundingAlgorithm.ofClauses
+    {P : MixedIntegerLinearProgram m n p}
+    {run : ℕ → State n p}
+    (h_initialRun : run 0 = initial P.lpRelaxation ⊥ none)
+    (h_incumbentInvariant :
+      ∀ k,
+        incumbentSpec P.feasibleSet P.integerObjective P.continuousObjective
+          (run k).lowerBound (run k).incumbent)
+    (h_stagewiseStep :
+      ∀ k, (run k).activeNodes ≠ [] → lpBoundingClause P (run k) (run (k + 1))) :
+    IsLpBoundingAlgorithm P run where
+  initialRun := h_initialRun
+  incumbentInvariant := h_incumbentInvariant
+  stagewiseStep := h_stagewiseStep
+
+/-- The execution-specification predicate expands to initialization at the root LP relaxation, the
+incumbent invariant, and the nonterminal LP-bounding transition clause. -/
+theorem isLpBoundingAlgorithm_iff
+    (P : MixedIntegerLinearProgram m n p)
+    (run : ℕ → State n p) :
+    IsLpBoundingAlgorithm P run ↔
+      run 0 = initial P.lpRelaxation ⊥ none ∧
+        (∀ k,
+          incumbentSpec P.feasibleSet P.integerObjective P.continuousObjective
+            (run k).lowerBound (run k).incumbent) ∧
+        (∀ k, (run k).activeNodes ≠ [] → lpBoundingClause P (run k) (run (k + 1))) := by
+  constructor
+  · intro hAlgorithm
+    exact ⟨hAlgorithm.initialRun, hAlgorithm.incumbentInvariant, hAlgorithm.stagewiseStep⟩
+  · rintro ⟨h_initialRun, h_incumbentInvariant, h_stagewiseStep⟩
+    exact IsLpBoundingAlgorithm.ofClauses h_initialRun h_incumbentInvariant h_stagewiseStep
+
+end LPBounding
 
 end MilpBranchAndBound

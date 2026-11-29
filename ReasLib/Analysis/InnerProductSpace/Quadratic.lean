@@ -97,3 +97,18 @@ public noncomputable def quadraticPenaltyOfLinearMap
     quadraticPenaltyOfLinearMap P (t • u) = t ^ (2 : ℕ) * quadraticPenaltyOfLinearMap P u := by
   simp [quadraticPenaltyOfLinearMap_apply, real_inner_smul_left, real_inner_smul_right]
   ring
+
+/-- A real multiple of half the squared distance to `c` expands about `y` into its value at
+`y`, the real inner-product cross term, and the scaled squared displacement from `y`. -/
+theorem centered_quadratic_expand_about_point
+    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (γ : ℝ)
+    (x y c : E) :
+    (γ / 2) * ‖x - c‖ ^ (2 : ℕ) =
+      (γ / 2) * ‖y - c‖ ^ (2 : ℕ) +
+        γ * inner ℝ (x - y) (y - c) +
+        (γ / 2) * ‖x - y‖ ^ (2 : ℕ) := by
+  have h := congrArg (fun t : ℝ ↦ γ * t)
+    (InnerProductSpace.half_norm_sub_sq_translate c y x)
+  rw [real_inner_comm (x - y) (y - c)] at h
+  nlinarith only [h]

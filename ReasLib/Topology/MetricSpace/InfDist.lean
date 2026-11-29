@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.ENNReal.Inv
 
@@ -30,6 +31,37 @@ open scoped Topology
 
 variable {X : Type u} [PseudoMetricSpace X]
 variable {C : Set X} {xₙ : ℕ → X} {κ : ℝ}
+
+/-- The squared infimum distance to a nonempty set is the infimum of the squared
+distances to its points. -/
+theorem infDist_sq_eq_iInf_dist_sq (x : X) (C : Set X) (hC : C.Nonempty) :
+    Metric.infDist x C ^ 2 = ⨅ z : C, dist x z ^ 2 := by
+  let distances : Set ℝ := Set.range (fun z : C ↦ dist x z ^ 2)
+  change Metric.infDist x C ^ 2 = sInf distances
+  have hdistances : distances.Nonempty := by
+    obtain ⟨z, hz⟩ := hC
+    exact ⟨_, ⟨⟨z, hz⟩, rfl⟩⟩
+  have hbelow : BddBelow distances := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨z, rfl⟩
+    exact sq_nonneg _
+  apply le_antisymm
+  · apply le_csInf hdistances
+    rintro _ ⟨z, rfl⟩
+    exact (sq_le_sq₀ Metric.infDist_nonneg dist_nonneg).mpr (Metric.infDist_le_dist_of_mem z.2)
+  · have hinf : 0 ≤ sInf distances := le_csInf hdistances (by
+      rintro _ ⟨z, rfl⟩
+      exact sq_nonneg _)
+    have hsqrt : Real.sqrt (sInf distances) ≤ Metric.infDist x C := by
+      apply (Metric.le_infDist hC).mpr
+      intro z hz
+      apply (sq_le_sq₀ (Real.sqrt_nonneg _) dist_nonneg).mp
+      rw [Real.sq_sqrt hinf]
+      exact csInf_le hbelow ⟨⟨z, hz⟩, rfl⟩
+    calc
+      sInf distances = Real.sqrt (sInf distances) ^ 2 := (Real.sq_sqrt hinf).symm
+      _ ≤ Metric.infDist x C ^ 2 :=
+        (sq_le_sq₀ (Real.sqrt_nonneg _) Metric.infDist_nonneg).mpr hsqrt
 
 /-- If the infimum distances from a sequence to a fixed set contract at each step by a
 nonnegative factor `κ`, the distance at index `n` is at most `κ ^ n` times the initial distance. -/

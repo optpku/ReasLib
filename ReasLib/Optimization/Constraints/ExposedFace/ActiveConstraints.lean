@@ -6,6 +6,12 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Tactic.Linarith
 import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
+public import ReasLib.Optimization.LinearProgramming.ImplicitEquality
+import ReasLib.Optimization.LinearProgramming.StrictFeasibility
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 open scoped BigOperators Matrix
 
@@ -487,3 +493,374 @@ lemma exists_ambient_activeConstraintFace_of_face_of_activeConstraintFace
             rw [activeConstraintFaceMatrix_mulVec_natAdd_of_not_mem A I x i hiI]
             rw [activeConstraintFaceRhs_natAdd_of_not_mem b I i hiI]
           simpa [A', b'] using haux_le
+
+variable {m n : ℕ}
+
+/-- If every activated row is already an implicit equality, then the
+corresponding active-constraint face is the whole polyhedron. -/
+lemma MatrixPolyhedron.activeConstraintFace_eq_polyhedron_of_forall_implicit
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (I : Set (Fin m))
+    (hI :
+      ∀ i : Fin m, i ∈ I → is_implicit_equality A b i) :
+    active_constraint_face A b I = primal_feasible_region A b := by
+  ext x
+  constructor
+  · intro hx
+    -- Every active-constraint point is feasible for the ambient polyhedron.
+    exact mem_polyhedron_of_mem_active_constraint_face hx
+  · intro hx
+    -- Implicit rows contribute no extra restriction beyond feasibility.
+    refine (mem_active_constraint_face_iff).2 ?_
+    constructor
+    · intro i hi
+      exact hI i hi hx
+    · intro i _hi
+      exact hx i
+
+/-- An equality valid on a nonempty finite real feasible region has a nonnegative row
+multiplier supported on the implicit equalities. -/
+lemma MatrixPolyhedron.implicitMultiplier_of_eq_on_polyhedron
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (c : Fin n → ℝ)
+    (δ : ℝ)
+    (hP_nonempty : (primal_feasible_region A b).Nonempty)
+    (heq :
+      ∀ {x : Fin n → ℝ}, x ∈ primal_feasible_region A b → c ⬝ᵥ x = δ) :
+    ∃ uImp : Fin m → ℝ,
+      (∀ r : Fin m, 0 ≤ uImp r) ∧
+        (∀ r : Fin m, ¬ is_implicit_equality A b r → uImp r = 0) ∧
+          uImp ᵥ* A = c ∧
+          uImp ⬝ᵥ b = δ := by
+  let P : Set (Fin n → ℝ) := primal_feasible_region A b
+  have hvalid : is_valid_inequality P c δ := by
+    rw [is_valid_inequality_iff]
+    intro x hx
+    exact le_of_eq (heq hx)
+  have hattained : (face_set P c δ).Nonempty := by
+    rcases hP_nonempty with ⟨x, hxP⟩
+    exact ⟨x, (mem_face_set_iff).2 ⟨hxP, heq hxP⟩⟩
+  obtain ⟨uImp, hu_nonneg, hrow, hδ⟩ :=
+    exists_nonneg_multiplier_of_attained_valid_inequality A b c δ hvalid hattained
+  refine ⟨uImp, hu_nonneg, ?_, hrow, hδ⟩
+  intro r hr_not_implicit
+  by_cases hr_pos : 0 < uImp r
+  · have hr_implicit : is_implicit_equality A b r := by
+      intro x hxP
+      have hxFace : x ∈ face_set P c δ := (mem_face_set_iff).2 ⟨hxP, heq hxP⟩
+      have hxSupport :
+          x ∈ active_constraint_face A b {s : Fin m | 0 < uImp s} :=
+        (mem_face_set_iff_mem_active_constraint_face_of_support hu_nonneg hrow hδ).1 hxFace
+      exact (mem_active_constraint_face_iff.mp hxSupport).1 r hr_pos
+    exact False.elim (hr_not_implicit hr_implicit)
+  · linarith [hu_nonneg r]
+
+/-- If a row is not universally active on an active-constraint
+description of `F`, then some point of `F` is strict on that row. -/
+private lemma exists_strict_point_of_not_universally_active_row
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F : Set (Fin n → ℝ))
+    (I : Set (Fin m))
+    (j : Fin m)
+    (hF_eq : F = active_constraint_face A b I)
+    (hj_not_universal : ¬ ∀ y ∈ F, (A *ᵥ y) j = b j) :
+    ∃ y ∈ F, (A *ᵥ y) j < b j := by
+  by_contra hno
+  have hno' : ∀ y ∈ F, ¬ (A *ᵥ y) j < b j := by
+    intro y hyF hy_lt
+    exact hno ⟨y, hyF, hy_lt⟩
+  have hj_universal : ∀ y ∈ F, (A *ᵥ y) j = b j := by
+    intro y hyF
+    have hy_face : y ∈ active_constraint_face A b I := by
+      simpa [hF_eq] using hyF
+    by_cases hjI : j ∈ I
+    · -- Active rows are equalities by definition of `active_constraint_face`.
+      exact (mem_active_constraint_face_iff.mp hy_face).1 j hjI
+    · -- On inactive rows, feasibility plus the absence of strict witnesses forces equality.
+      have hy_le : (A *ᵥ y) j ≤ b j :=
+        (mem_active_constraint_face_iff.mp hy_face).2 j hjI
+      exact le_antisymm hy_le (le_of_not_gt (hno' y hyF))
+  exact hj_not_universal hj_universal
+
+/-- Inserting a row that is not universally active on an active-constraint face cuts out
+a strict subset of that face. -/
+lemma active_constraint_face_insert_ssubset_of_not_universally_active
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F : Set (Fin n → ℝ))
+    (I : Set (Fin m))
+    (j : Fin m)
+    (hF_eq : F = active_constraint_face A b I)
+    (hj_not_universal : ¬ ∀ y ∈ F, (A *ᵥ y) j = b j) :
+    active_constraint_face A b (insert j I) ⊂ F := by
+  refine Set.ssubset_iff_subset_ne.mpr ?_
+  constructor
+  · intro x hx
+    have hx_face : x ∈ active_constraint_face A b I := by
+      rcases mem_active_constraint_face_iff.mp hx with ⟨hEq, hLe⟩
+      refine (mem_active_constraint_face_iff).2 ?_
+      constructor
+      · intro i hiI
+        exact hEq i (by simp [hiI])
+      · intro i hiI
+        by_cases hij : i = j
+        · exact le_of_eq (hEq i (by simp [hij]))
+        · have hi_insert : i ∉ insert j I := by
+            simp [hiI, hij]
+          exact hLe i hi_insert
+    simpa [hF_eq] using hx_face
+  · rcases
+      exists_strict_point_of_not_universally_active_row
+        A b F I j hF_eq hj_not_universal with ⟨y, hyF, hy_lt⟩
+    intro hEq
+    have hy_insert : y ∈ active_constraint_face A b (insert j I) := by
+      simpa [hEq] using hyF
+    have hy_eq : (A *ᵥ y) j = b j :=
+      (mem_active_constraint_face_iff.mp hy_insert).1 j (by simp)
+    exact (ne_of_lt hy_lt) hy_eq
+
+/-- In a nonempty active-constraint face, a finite family of rows that are not universally
+active admits one common point that is strict on all of them. -/
+lemma exists_strict_point_on_finset_of_active_constraint_face
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F : Set (Fin n → ℝ))
+    (I : Set (Fin m))
+    (J : Finset (Fin m))
+    (hF_nonempty : F.Nonempty)
+    (hF_eq : F = active_constraint_face A b I)
+    (hJ : ∀ j ∈ J, ¬ ∀ y ∈ F, (A *ᵥ y) j = b j) :
+    ∃ y ∈ F, ∀ j ∈ J, (A *ᵥ y) j < b j := by
+  classical
+  let A' : Matrix (Fin (m + m)) (Fin n) ℝ := activeConstraintFaceMatrix A I
+  let b' : Fin (m + m) → ℝ := activeConstraintFaceRhs b I
+  let JAux : Finset (Fin (m + m)) := J.image (Fin.castAdd m)
+  have hAux_nonempty : (primal_feasible_region A' b').Nonempty := by
+    obtain ⟨x, hxF⟩ := hF_nonempty
+    refine ⟨x, ?_⟩
+    simpa [A', b', hF_eq, active_constraint_face_eq_polyhedronAux] using hxF
+  have hAux_strict :
+      ∀ j' ∈ JAux, ∃ x ∈ primal_feasible_region A' b', (A' *ᵥ x) j' < b' j' := by
+    intro j' hj'
+    rcases Finset.mem_image.mp hj' with ⟨j, hjJ, rfl⟩
+    rcases
+        exists_strict_point_of_not_universally_active_row
+          A b F I j hF_eq (hJ j hjJ) with
+      ⟨x, hxF, hx_strict⟩
+    refine ⟨x, ?_, ?_⟩
+    · -- The strict witness for the original face is also feasible for its auxiliary polyhedron.
+      simpa [A', b', hF_eq, active_constraint_face_eq_polyhedronAux] using hxF
+    · -- The copied upper-half auxiliary row is exactly the original row `j`.
+      simpa [A', b', Matrix.mulVec, activeConstraintFaceMatrix_castAdd,
+        activeConstraintFaceRhs_castAdd] using hx_strict
+  rcases exists_mem_polyhedron_le_set_strict_on_finset A' b' JAux hAux_nonempty hAux_strict with
+    ⟨y0, hy0Aux, hy0_strict⟩
+  refine ⟨y0, ?_, ?_⟩
+  · -- Transport the auxiliary witness back to the original active-constraint face.
+    simpa [A', b', hF_eq, active_constraint_face_eq_polyhedronAux] using hy0Aux
+  · intro j hjJ
+    have hjAux : Fin.castAdd m j ∈ JAux := Finset.mem_image.mpr ⟨j, hjJ, rfl⟩
+    -- Reading the strict auxiliary inequality on the copied row recovers the original row.
+    simpa [A', b', Matrix.mulVec, activeConstraintFaceMatrix_castAdd,
+      activeConstraintFaceRhs_castAdd] using hy0_strict (Fin.castAdd m j) hjAux
+
+/-- A nonempty active-constraint face contains one point that is strict
+on every row that is not universally active on that face. -/
+lemma exists_strict_point_on_all_nonuniversal_rows
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F : Set (Fin n → ℝ))
+    (I : Set (Fin m))
+    (hF_nonempty : F.Nonempty)
+    (hF_eq : F = active_constraint_face A b I) :
+    ∃ y0 ∈ F, ∀ j : Fin m,
+      j ∉ {i : Fin m | ∀ y ∈ F, (A *ᵥ y) i = b i} → (A *ᵥ y0) j < b j := by
+  classical
+  let J : Finset (Fin m) := Finset.univ.filter (fun j ↦ ¬ ∀ y ∈ F, (A *ᵥ y) j = b j)
+  have hJ : ∀ j ∈ J, ¬ ∀ y ∈ F, (A *ᵥ y) j = b j := by
+    intro j hjJ
+    simpa [J] using hjJ
+  rcases
+      exists_strict_point_on_finset_of_active_constraint_face
+        A b F I J hF_nonempty hF_eq hJ with
+    ⟨y0, hy0F, hy0_strict⟩
+  refine ⟨y0, hy0F, ?_⟩
+  intro j hj_not_universal
+  have hj_not_all : ¬ ∀ y ∈ F, (A *ᵥ y) j = b j := by
+    simpa using hj_not_universal
+  have hjJ : j ∈ J := by
+    refine Finset.mem_filter.mpr ?_
+    exact ⟨by simp, hj_not_all⟩
+  -- The finite strictness witness specializes to each non-universally-active row.
+  exact hy0_strict j hjJ
+
+/-- From a point strict on every non-universal row of an active-constraint face, a small
+backward step away from any other point of the face stays in the face. -/
+private lemma exists_backward_step_mem_active_constraint_face_of_strict_point
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F : Set (Fin n → ℝ))
+    (I0 U : Set (Fin m))
+    (hF_eq : F = active_constraint_face A b I0)
+    (hU_def : U = {i : Fin m | ∀ y ∈ F, (A *ᵥ y) i = b i})
+    {x y : Fin n → ℝ}
+    (hxF : x ∈ F)
+    (hyF : y ∈ F)
+    (hx_strict : ∀ j : Fin m, j ∉ U → (A *ᵥ x) j < b j) :
+    ∃ ε : ℝ, 0 < ε ∧ x - ε • (y - x) ∈ F := by
+  classical
+  let V : Finset (Fin m) :=
+    Finset.univ.filter (fun r : Fin m ↦ r ∉ U ∧ (A *ᵥ y) r < (A *ᵥ x) r)
+  have hx_face : x ∈ active_constraint_face A b I0 := by
+    simpa [hF_eq] using hxF
+  have hy_face : y ∈ active_constraint_face A b I0 := by
+    simpa [hF_eq] using hyF
+  have hI0_subset_U : I0 ⊆ U := by
+    intro i hiI
+    have hi_universal : ∀ z ∈ F, (A *ᵥ z) i = b i := by
+      intro z hzF
+      have hz_face : z ∈ active_constraint_face A b I0 := by
+        simpa [hF_eq] using hzF
+      exact (mem_active_constraint_face_iff.mp hz_face).1 i hiI
+    simpa [hU_def] using hi_universal
+  have hx_eq_U (i : Fin m) (hiU : i ∈ U) : (A *ᵥ x) i = b i := by
+    have hi_universal : ∀ z ∈ F, (A *ᵥ z) i = b i := by
+      simpa [hU_def] using hiU
+    exact hi_universal x hxF
+  have hy_eq_U (i : Fin m) (hiU : i ∈ U) : (A *ᵥ y) i = b i := by
+    have hi_universal : ∀ z ∈ F, (A *ᵥ z) i = b i := by
+      simpa [hU_def] using hiU
+    exact hi_universal y hyF
+  by_cases hV : V.Nonempty
+  · let τ : Fin m → ℝ := fun r ↦ (b r - (A *ᵥ x) r) / ((A *ᵥ x) r - (A *ᵥ y) r)
+    obtain ⟨j, hjV, hjmin⟩ := V.exists_min_image τ hV
+    let ε : ℝ := τ j / 2
+    have hj_notU : j ∉ U := (Finset.mem_filter.mp hjV).2.1
+    have hj_lt : (A *ᵥ y) j < (A *ᵥ x) j := (Finset.mem_filter.mp hjV).2.2
+    have hnum_pos : 0 < b j - (A *ᵥ x) j := by
+      linarith [hx_strict j hj_notU]
+    have hden_pos : 0 < (A *ᵥ x) j - (A *ᵥ y) j := by
+      linarith
+    have hε_pos : 0 < ε := by
+      dsimp [ε, τ]
+      positivity
+    have hw_row (i : Fin m) :
+        (A *ᵥ (x - ε • (y - x))) i =
+          (A *ᵥ x) i + ε * ((A *ᵥ x) i - (A *ᵥ y) i) := by
+      -- Expand the backward step rowwise so each row can be handled by one scalar inequality.
+      rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_sub]
+      simp [Pi.sub_apply]
+      ring
+    have hε_le (i : Fin m) (hiV : i ∈ V) : ε ≤ τ i := by
+      have hmin : τ j ≤ τ i := hjmin i hiV
+      have hτ_nonneg : 0 ≤ τ j := le_of_lt <| by
+        have hi_notU : i ∉ U := (Finset.mem_filter.mp hiV).2.1
+        have hi_lt : (A *ᵥ y) i < (A *ᵥ x) i := (Finset.mem_filter.mp hiV).2.2
+        have hnum_pos_i : 0 < b i - (A *ᵥ x) i := by
+          linarith [hx_strict i hi_notU]
+        have hden_pos_i : 0 < (A *ᵥ x) i - (A *ᵥ y) i := by
+          linarith
+        dsimp [τ]
+        positivity
+      dsimp [ε]
+      nlinarith
+    refine ⟨ε, hε_pos, ?_⟩
+    have hw_face : x - ε • (y - x) ∈ active_constraint_face A b I0 := by
+      refine (mem_active_constraint_face_iff).2 ?_
+      constructor
+      · intro i hiI
+        have hiU : i ∈ U := hI0_subset_U hiI
+        have hx_eq : (A *ᵥ x) i = b i := (mem_active_constraint_face_iff.mp hx_face).1 i hiI
+        have hy_eq : (A *ᵥ y) i = b i := (mem_active_constraint_face_iff.mp hy_face).1 i hiI
+        rw [hw_row i, hx_eq, hy_eq]
+        ring
+      · intro i hiI
+        by_cases hiU : i ∈ U
+        · have hx_eq : (A *ᵥ x) i = b i := hx_eq_U i hiU
+          have hy_eq : (A *ᵥ y) i = b i := hy_eq_U i hiU
+          rw [hw_row i, hx_eq, hy_eq]
+          ring_nf
+          linarith
+        · by_cases hiV : i ∈ V
+          · have hi_lt : (A *ᵥ y) i < (A *ᵥ x) i := (Finset.mem_filter.mp hiV).2.2
+            have hden_pos_i : 0 < (A *ᵥ x) i - (A *ᵥ y) i := by
+              linarith
+            have hmul :
+                ε * ((A *ᵥ x) i - (A *ᵥ y) i) ≤ b i - (A *ᵥ x) i := by
+              exact (le_div_iff₀ hden_pos_i).mp (hε_le i hiV)
+            rw [hw_row i]
+            linarith
+          · have hnot_lt : ¬ (A *ᵥ y) i < (A *ᵥ x) i := by
+              intro hi_lt
+              exact hiV (Finset.mem_filter.mpr ⟨by simp, hiU, hi_lt⟩)
+            have hxy_le : (A *ᵥ x) i ≤ (A *ᵥ y) i := le_of_not_gt hnot_lt
+            rw [hw_row i]
+            nlinarith [hxy_le, hx_strict i hiU, le_of_lt hε_pos]
+    simpa [hF_eq] using hw_face
+  · refine ⟨1, by norm_num, ?_⟩
+    have hw_row (i : Fin m) :
+        (A *ᵥ (x - (1 : ℝ) • (y - x))) i =
+          2 * (A *ᵥ x) i - (A *ᵥ y) i := by
+      -- The unit backward step is the simplest point to test once every problematic row is absent.
+      rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_sub]
+      simp [Pi.sub_apply]
+      ring
+    have hw_face : x - (1 : ℝ) • (y - x) ∈ active_constraint_face A b I0 := by
+      refine (mem_active_constraint_face_iff).2 ?_
+      constructor
+      · intro i hiI
+        have hx_eq : (A *ᵥ x) i = b i := (mem_active_constraint_face_iff.mp hx_face).1 i hiI
+        have hy_eq : (A *ᵥ y) i = b i := (mem_active_constraint_face_iff.mp hy_face).1 i hiI
+        rw [hw_row i, hx_eq, hy_eq]
+        ring
+      · intro i hiI
+        by_cases hiU : i ∈ U
+        · have hx_eq : (A *ᵥ x) i = b i := hx_eq_U i hiU
+          have hy_eq : (A *ᵥ y) i = b i := hy_eq_U i hiU
+          rw [hw_row i, hx_eq, hy_eq]
+          linarith
+        -- With no decreasing non-universal row, the unit backward step cannot increase any slack.
+        · have hnot_lt : ¬ (A *ᵥ y) i < (A *ᵥ x) i := by
+            intro hi_lt
+            exact hV ⟨i, Finset.mem_filter.mpr ⟨by simp, hiU, hi_lt⟩⟩
+          have hxy_le : (A *ᵥ x) i ≤ (A *ᵥ y) i := le_of_not_gt hnot_lt
+          rw [hw_row i]
+          linarith [hx_strict i hiU]
+    simpa [hF_eq] using hw_face
+
+/-- If an extreme subset of an active-constraint face contains a point
+that is strict on every non-universal row, then that extreme subset already equals the whole
+active-constraint face. -/
+lemma active_constraint_face_subset_of_extreme_mem_strict_point
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (F H : Set (Fin n → ℝ))
+    (I0 U : Set (Fin m))
+    (hF_eq : F = active_constraint_face A b I0)
+    (hU_def : U = {i : Fin m | ∀ y ∈ F, (A *ᵥ y) i = b i})
+    (hH_extreme : IsExtreme ℝ F H)
+    {x : Fin n → ℝ}
+    (hxH : x ∈ H)
+    (hx_strict : ∀ j : Fin m, j ∉ U → (A *ᵥ x) j < b j) :
+    F ⊆ H := by
+  intro y hyF
+  have hxF : x ∈ F := hH_extreme.subset hxH
+  rcases
+      exists_backward_step_mem_active_constraint_face_of_strict_point
+        A b F I0 U hF_eq hU_def hxF hyF hx_strict with
+    ⟨ε, hε_pos, hwF⟩
+  have hx_open :
+      x ∈ openSegment ℝ (x - ε • (y - x)) y := by
+    -- Writing `x` as a strict convex combination of the backward step and `y` lets extremality
+    -- recover `y` from the known point `x ∈ H`.
+    refine (mem_openSegment_iff_div).2 ?_
+    refine ⟨1, ε, by norm_num, hε_pos, ?_⟩
+    ext i
+    have hε_ne : (1 + ε : ℝ) ≠ 0 := by linarith
+    simp [sub_eq_add_neg]
+    field_simp [hε_ne]
+    ring
+  exact hH_extreme.right_mem_of_mem_openSegment hwF hyF hxH hx_open

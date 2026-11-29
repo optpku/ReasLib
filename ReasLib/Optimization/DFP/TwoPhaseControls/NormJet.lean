@@ -12,6 +12,8 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.GermCongru
 public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.GraphJetSmoothness
+import ReasLib.Optimization.DFP.TwoPhaseControls.AmplitudeJet.SlowGraphRemainder
+import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterSmoothness
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
@@ -107,28 +109,11 @@ private theorem finalGradientNorm_eq_sqrt_of_lowChart (ε p h : ℝ)
   let M := DFP.FirstLeg.outputMetric ε p h
   have hframe : DFP.FirstLeg.frame ε p h ∈
       Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-    change EuclideanPlane.frame
-      (RealSymmetric2.lowVector (M 0 0) (M 0 1) (M 1 1)) ∈
-        Matrix.specialOrthogonalGroup (Fin 2) ℝ
+    rw [DFP.FirstLeg.frame_eq_lowEigenframe]
     exact RealSymmetric2.frame_mem_specialOrthogonalGroup
       (M 0 0) (M 0 1) (M 1 1) hchart
   rw [hnorms, Matrix.norm_toLp_mulVec_eq_of_mem_specialOrthogonalGroup _ hframe]
   simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]
-
-/-- The canceled second-step displacement factor in the first output eigenframe. -/
-private def secondStepDisplacementFactor (ε p h : ℝ) : Fin 2 → ℝ :=
-  let spectral := DFP.FirstLeg.spectralFactors ε p h
-  let gradient := DFP.FirstLeg.gradientFactors ε p h
-  let L := spectral.1
-  let H := spectral.2
-  let Q := gradient.1
-  let U := gradient.2
-  let w₁ := ε * L * Q - 2 * H * U
-  let w₂ := H * U - 2 * ε ^ 3 * L * Q
-  let beta := ε ^ 3 * L * Q * w₁ + H * U * w₂
-  let delta := L * Q ^ 2 + H * U ^ 2
-  ![-(delta * ε ^ 2 * L * Q / (3 * beta)),
-    -(delta * H * U / (3 * beta))]
 
 /-- On the first-leg low chart, the second step norm is `ε ^ 2` times the norm
 of its canceled displacement factor. -/
@@ -138,8 +123,8 @@ private theorem secondStepNorm_eq_scale_sqrt_of_lowChart (ε p h : ℝ)
       M 0 0 < M 1 1) :
     (DFP.TwoLeg.observableMap (ε, p, h)).secondStepNorm =
       ε ^ 2 * Real.sqrt
-        ((secondStepDisplacementFactor ε p h 0) ^ 2 +
-          (secondStepDisplacementFactor ε p h 1) ^ 2) := by
+        ((CenterCancellation.secondDisplacementFactor ε p h 0) ^ 2 +
+          (CenterCancellation.secondDisplacementFactor ε p h 1) ^ 2) := by
   let spectral := DFP.FirstLeg.spectralFactors ε p h
   let gradient := DFP.FirstLeg.gradientFactors ε p h
   let H : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -156,11 +141,11 @@ private theorem secondStepNorm_eq_scale_sqrt_of_lowChart (ε p h : ℝ)
       (DFP.TwoLeg.observableMap (ε, p, h)).secondStepNorm =
         ‖WithLp.toLp 2 ((DFP.FirstLeg.frame ε p h).mulVec raw)‖ := by
     simpa only [spectral, gradient, H, g, Hg, A, alpha, raw] using hnorms
-  have hraw : raw = ε ^ 2 • secondStepDisplacementFactor ε p h := by
+  have hraw : raw = ε ^ 2 • CenterCancellation.secondDisplacementFactor ε p h := by
     ext i
     fin_cases i
     · simp [raw, alpha, Hg, A, H, g, spectral, gradient,
-        secondStepDisplacementFactor,
+        CenterCancellation.secondDisplacementFactor, CenterCancellation.secondEnergyFactor,
         TwoPhaseControls.second_tau, TwoPhaseControls.second_matrix,
         Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       by_cases hε : ε = 0
@@ -168,7 +153,7 @@ private theorem secondStepNorm_eq_scale_sqrt_of_lowChart (ε p h : ℝ)
       · field_simp [hε]
         ring
     · simp [raw, alpha, Hg, A, H, g, spectral, gradient,
-        secondStepDisplacementFactor,
+        CenterCancellation.secondDisplacementFactor, CenterCancellation.secondEnergyFactor,
         TwoPhaseControls.second_tau, TwoPhaseControls.second_matrix,
         Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       by_cases hε : ε = 0
@@ -178,16 +163,14 @@ private theorem secondStepNorm_eq_scale_sqrt_of_lowChart (ε p h : ℝ)
   let M := DFP.FirstLeg.outputMetric ε p h
   have hframe : DFP.FirstLeg.frame ε p h ∈
       Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-    change EuclideanPlane.frame
-      (RealSymmetric2.lowVector (M 0 0) (M 0 1) (M 1 1)) ∈
-        Matrix.specialOrthogonalGroup (Fin 2) ℝ
+    rw [DFP.FirstLeg.frame_eq_lowEigenframe]
     exact RealSymmetric2.frame_mem_specialOrthogonalGroup
       (M 0 0) (M 0 1) (M 1 1) hchart
   rw [hnorms', Matrix.norm_toLp_mulVec_eq_of_mem_specialOrthogonalGroup _ hframe]
   rw [hraw]
   have htoLp :
-      WithLp.toLp 2 (ε ^ 2 • secondStepDisplacementFactor ε p h) =
-        ε ^ 2 • WithLp.toLp 2 (secondStepDisplacementFactor ε p h) := rfl
+      WithLp.toLp 2 (ε ^ 2 • CenterCancellation.secondDisplacementFactor ε p h) =
+        ε ^ 2 • WithLp.toLp 2 (CenterCancellation.secondDisplacementFactor ε p h) := rfl
   rw [htoLp, norm_smul]
   have hnormPower : ‖ε ^ 2‖ = ε ^ 2 := by
     rw [Real.norm_eq_abs, abs_of_nonneg]
@@ -195,656 +178,6 @@ private theorem secondStepNorm_eq_scale_sqrt_of_lowChart (ε p h : ℝ)
   rw [hnormPower]
   congr 1
   simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]
-
-/-- Multiplying congruent germs by `ε ^ k` raises their congruence order by
-`k`. -/
-private theorem eqModPow_mul_pow_left {n k : ℕ} {f g : ℝ → ℝ}
-    (hfg : EqModPow n f g) :
-    EqModPow (n + k) (fun ε ↦ ε ^ k * f ε) (fun ε ↦ ε ^ k * g ε) := by
-  have hproduct :=
-    (Asymptotics.isBigO_refl (fun ε : ℝ ↦ ε ^ k) (𝓝 0)).mul
-      (EqModPow.to_isBigO hfg)
-  have hleft (ε : ℝ) :
-      ε ^ k * (f ε - g ε) = ε ^ k * f ε - ε ^ k * g ε := by
-    ring
-  have hproduct' := hproduct.congr_left hleft
-  apply EqModPow.of_isBigO
-  simpa only [← pow_add, Nat.add_comm] using hproduct'
-
-/-- Scalar multiplication preserves the order of a real germ congruence. -/
-private theorem eqModPow_const_mul_left {n : ℕ} {f g : ℝ → ℝ}
-    (c : ℝ) (hfg : EqModPow n f g) :
-    EqModPow n (fun ε ↦ c * f ε) (fun ε ↦ c * g ε) := by
-  have hscaled := (EqModPow.to_isBigO hfg).const_mul_left c
-  have hidentity (ε : ℝ) : c * (f ε - g ε) = c * f ε - c * g ε := by
-    ring
-  exact EqModPow.of_isBigO (hscaled.congr_left hidentity)
-
-/-- A germ congruence known to order `m` remains valid at every lower order `n`. -/
-private theorem eqModPow_mono {n m : ℕ} {f g : ℝ → ℝ}
-    (hfg : EqModPow m f g) (hnm : n ≤ m) : EqModPow n f g := by
-  obtain rfl | hlt := hnm.eq_or_lt
-  · exact hfg
-  · apply EqModPow.of_isBigO
-    exact (EqModPow.to_isBigO hfg).trans
-      (Asymptotics.isLittleO_pow_pow hlt).isBigO
-
-/-- Positive-order congruent real germs take the same value at the origin. -/
-private theorem eqModPow_apply_zero {n : ℕ} {f g : ℝ → ℝ}
-    (hn : 0 < n) (hfg : EqModPow n f g) : f 0 = g 0 := by
-  have hzeroRule := mem_of_mem_nhds (EqModPow.to_isBigO hfg).eq_zero_imp
-  have hzeroPower : (0 : ℝ) ^ n = 0 := zero_pow (Nat.ne_of_gt hn)
-  exact sub_eq_zero.mp (hzeroRule hzeroPower)
-
-/-- Pointwise equal real-valued functions determine the same finite-order germ. -/
-private theorem eqModPow_of_eq (n : ℕ) {f g : ℝ → ℝ}
-    (h : ∀ ε, f ε = g ε) : EqModPow n f g := by
-  apply EqModPow.congr (EqModPow.refl n f)
-  · intro ε
-    rfl
-  · intro ε
-    exact (h ε).symm
-
-/-- Compatible finite-order numerator and denominator germs yield the corresponding
-quotient approximation. -/
-private theorem eqModPow_div_approx {n : ℕ}
-    {num den numP denP q : ℝ → ℝ}
-    (hnum : EqModPow n num numP) (hden : EqModPow n den denP)
-    (hpoly : EqModPow n numP (fun ε ↦ denP ε * q ε))
-    (hdenP : ContinuousAt denP 0) (hq : ContinuousAt q 0)
-    (hdenCont : ContinuousAt den 0) (hden0 : den 0 ≠ 0) :
-    EqModPow n (fun ε ↦ num ε / den ε) q := by
-  have hqRefl : EqModPow n q q := EqModPow.refl n q
-  have hdenMul : EqModPow n (fun ε ↦ den ε * q ε)
-      (fun ε ↦ denP ε * q ε) :=
-    hden.mul hqRefl hdenP hq
-  exact EqModPow.div_of_eq_mul
-    (hnum.trans (hpoly.trans hdenMul.symm)) hdenCont hden0
-
-set_option maxHeartbeats 1000000 in
--- The explicit first-leg rational and square-root normalization has a large elaboration term.
-/-- The four first-leg spectral and gradient factors have their stated order-seven
-germs on the polynomial slow graph. -/
-private theorem slowGraphFirstLegFactorGerms :
-    EqModPow 8
-        (fun ε : ℝ ↦
-          (DFP.FirstLeg.spectralFactors ε
-            (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
-            (1 + 8 * ε ^ 3)).1)
-        (fun ε : ℝ ↦
-          2 + (298 / 5) * ε ^ 3 + (1 / 5) * ε ^ 4 +
-            418 * ε ^ 6 + (128 / 5) * ε ^ 7) ∧
-    EqModPow 8
-        (fun ε : ℝ ↦
-          (DFP.FirstLeg.spectralFactors ε
-            (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
-            (1 + 8 * ε ^ 3)).2)
-        (fun ε : ℝ ↦ 1 - 2 * ε ^ 3 + 6 * ε ^ 6 + 2 * ε ^ 7) ∧
-    EqModPow 8
-        (fun ε : ℝ ↦
-          (DFP.FirstLeg.gradientFactors ε
-            (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
-            (1 + 8 * ε ^ 3)).1)
-        (fun ε : ℝ ↦
-          1 - 2 * ε ^ 3 - (5 / 2) * ε ^ 4 - (112 / 5) * ε ^ 6 -
-            (157 / 5) * ε ^ 7) ∧
-    EqModPow 8
-        (fun ε : ℝ ↦
-          (DFP.FirstLeg.gradientFactors ε
-            (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
-            (1 + 8 * ε ^ 3)).2)
-        (fun ε : ℝ ↦
-          1 + (56 / 5) * ε ^ 3 - (11 / 10) * ε ^ 4 - (278 / 5) * ε ^ 6 -
-            (9 / 5) * ε ^ 7) := by
-  let p : ℝ → ℝ := fun ε ↦ 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  let one : ℝ → ℝ := fun _ ↦ 1
-  let B : ℝ → ℝ := fun ε ↦ 1 + 2 * ε ^ 3 + ε ^ 4
-  let C : ℝ → ℝ := fun ε ↦
-    (1 + ε ^ 3) ^ 2 + p ε * ε ^ 6 * (1 + ε) ^ 2
-  let CP : ℝ → ℝ := fun ε ↦ 1 + 2 * ε ^ 3 + 3 * ε ^ 6 + 4 * ε ^ 7
-  let invBP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - ε ^ 4 + 4 * ε ^ 6 + 4 * ε ^ 7
-  let invCP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 + ε ^ 6 - 4 * ε ^ 7
-  have hBcont : ContinuousAt B 0 := by
-    dsimp only [B]
-    fun_prop
-  have hCcont : ContinuousAt C 0 := by
-    dsimp only [C, p]
-    fun_prop
-  have hCPcont : ContinuousAt CP 0 := by
-    dsimp only [CP]
-    fun_prop
-  have hinvBPcont : ContinuousAt invBP 0 := by
-    dsimp only [invBP]
-    fun_prop
-  have hinvCPcont : ContinuousAt invCP 0 := by
-    dsimp only [invCP]
-    fun_prop
-  have hBzero : B 0 ≠ 0 := by
-    norm_num [B]
-  have hCzero : C 0 ≠ 0 := by
-    norm_num [C, p]
-  have hC : EqModPow 8 C CP := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        -(9 * ε ^ 4 - 180 * ε ^ 3 - 387 * ε ^ 2 - 198 * ε - 10) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [C, CP, p]
-      ring
-  have hInvBPoly : EqModPow 8 one (fun ε ↦ B ε * invBP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ -4 * ε ^ 3 - 12 * ε ^ 2 - 8 * ε + 1)
-    · fun_prop
-    · intro ε
-      dsimp only [one, B, invBP]
-      ring
-  have hInvB : EqModPow 8 (fun ε ↦ 1 / B ε) invBP := by
-    have honeRefl : EqModPow 8 one one := EqModPow.refl 8 one
-    have hBRefl : EqModPow 8 B B := EqModPow.refl 8 B
-    exact eqModPow_div_approx honeRefl hBRefl hInvBPoly hBcont hinvBPcont
-      hBcont hBzero
-  have hInvCPoly : EqModPow 8 one (fun ε ↦ CP ε * invCP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        ε * (16 * ε ^ 5 + 8 * ε ^ 4 - 3 * ε ^ 3 + 16 * ε + 4))
-    · fun_prop
-    · intro ε
-      dsimp only [one, CP, invCP]
-      ring
-  have hInvC : EqModPow 8 (fun ε ↦ 1 / C ε) invCP := by
-    have honeRefl : EqModPow 8 one one := EqModPow.refl 8 one
-    exact eqModPow_div_approx honeRefl hC hInvCPoly hCPcont hinvCPcont
-      hCcont hCzero
-  let numA : ℝ → ℝ := fun ε ↦ h ε * (p ε) ^ 2 * ε ^ 6 * (1 + ε) ^ 2
-  let termAP : ℝ → ℝ := fun ε ↦ 4 * ε ^ 6 * (2 * ε + 1)
-  have hnumAcont : ContinuousAt numA 0 := by
-    dsimp only [numA, p, h]
-    fun_prop
-  have htermAPcont : ContinuousAt termAP 0 := by
-    dsimp only [termAP]
-    fun_prop
-  have htermAPoly : EqModPow 8 numA (fun ε ↦ CP ε * termAP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        (2 * ε + 1) *
-          (324 * ε ^ 10 - 13770 * ε ^ 9 + 135513 * ε ^ 8 +
-            231660 * ε ^ 7 + 38565 * ε ^ 6 + 10796 * ε ^ 5 +
-            62484 * ε ^ 4 + 3960 * ε ^ 3 + 220 * ε ^ 2 +
-            4360 * ε + 100) / 25)
-    · fun_prop
-    · intro ε
-      dsimp only [numA, termAP, CP, p, h]
-      ring
-  have htermA : EqModPow 8 (fun ε ↦ numA ε / C ε) termAP := by
-    have hnumARefl : EqModPow 8 numA numA := EqModPow.refl 8 numA
-    exact eqModPow_div_approx hnumARefl hC htermAPoly hCPcont
-      htermAPcont hCcont hCzero
-  let numB : ℝ → ℝ := fun ε ↦
-    h ε * p ε * ε ^ 3 * (1 + ε) * (1 + ε ^ 3)
-  let termBP : ℝ → ℝ := fun ε ↦
-    ε ^ 3 * (259 * ε ^ 4 + 268 * ε ^ 3 + 10 * ε + 10) / 5
-  have htermBPcont : ContinuousAt termBP 0 := by
-    dsimp only [termBP]
-    fun_prop
-  have htermBPoly : EqModPow 8 numB (fun ε ↦ CP ε * termBP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        -(1108 * ε ^ 6 + 337 * ε ^ 5 - 780 * ε ^ 4 + 121 * ε ^ 3 -
-          1193 * ε ^ 2 - 1296 * ε + 9) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [numB, termBP, CP, p, h]
-      ring
-  have htermB : EqModPow 8 (fun ε ↦ numB ε / C ε) termBP := by
-    have hnumBRefl : EqModPow 8 numB numB := EqModPow.refl 8 numB
-    exact eqModPow_div_approx hnumBRefl hC htermBPoly hCPcont
-      htermBPcont hCcont hCzero
-  let numD : ℝ → ℝ := fun ε ↦ h ε * (1 + ε ^ 3) ^ 2
-  let termDP : ℝ → ℝ := fun ε ↦
-    -(2 * ε + 1) * (2 * ε ^ 6 - 4 * ε ^ 2 + 2 * ε - 1)
-  have htermDPcont : ContinuousAt termDP 0 := by
-    dsimp only [termDP]
-    fun_prop
-  have htermDPoly : EqModPow 8 numD (fun ε ↦ CP ε * termDP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ 2 * ε * (2 * ε + 1) *
-        (4 * ε ^ 4 + 3 * ε ^ 3 - 6))
-    · fun_prop
-    · intro ε
-      dsimp only [numD, termDP, CP, h]
-      ring
-  have htermD : EqModPow 8 (fun ε ↦ numD ε / C ε) termDP := by
-    have hnumDRefl : EqModPow 8 numD numD := EqModPow.refl 8 numD
-    exact eqModPow_div_approx hnumDRefl hC htermDPoly hCPcont
-      htermDPcont hCcont hCzero
-  let a : ℝ → ℝ := fun ε ↦
-    h ε * p ε - numA ε / C ε + 1 / B ε
-  let b : ℝ → ℝ := fun ε ↦ 1 / B ε - numB ε / C ε
-  let d : ℝ → ℝ := fun ε ↦ h ε - numD ε / C ε + 1 / B ε
-  let aP : ℝ → ℝ := fun ε ↦
-    3 + (268 / 5) * ε ^ 3 - (14 / 5) * ε ^ 4 + (1584 / 5) * ε ^ 6 -
-      (92 / 5) * ε ^ 7
-  let bP : ℝ → ℝ := fun ε ↦
-    1 - 4 * ε ^ 3 - 3 * ε ^ 4 - (248 / 5) * ε ^ 6 - (239 / 5) * ε ^ 7
-  let dP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - ε ^ 4 + 6 * ε ^ 6 + 8 * ε ^ 7
-  have hpMulCont : ContinuousAt (fun ε ↦ h ε * p ε) 0 := by
-    dsimp only [p, h]
-    fun_prop
-  have hpMulRefl : EqModPow 8 (fun ε ↦ h ε * p ε)
-      (fun ε ↦ h ε * p ε) := EqModPow.refl 8 _
-  have haRaw := (hpMulRefl.sub htermA).add hInvB
-  have ha : EqModPow 8 a aP := by
-    apply EqModPow.congr haRaw
-    · intro ε
-      rfl
-    · intro ε
-      dsimp only [a, aP, p, h, termAP, invBP]
-      ring
-  have hbRaw := hInvB.sub htermB
-  have hb : EqModPow 8 b bP := by
-    apply EqModPow.congr hbRaw
-    · intro ε
-      rfl
-    · intro ε
-      dsimp only [b, bP, termBP, invBP]
-      ring
-  have hhRefl : EqModPow 8 h h := EqModPow.refl 8 h
-  have hdRaw := (hhRefl.sub htermD).add hInvB
-  have hd : EqModPow 8 d dP := by
-    apply EqModPow.congr hdRaw
-    · intro ε
-      rfl
-    · intro ε
-      dsimp only [d, dP, h, termDP, invBP]
-      ring
-  have haPcont : ContinuousAt aP 0 := by
-    dsimp only [aP]
-    fun_prop
-  have hbPcont : ContinuousAt bP 0 := by
-    dsimp only [bP]
-    fun_prop
-  have hdPcont : ContinuousAt dP 0 := by
-    dsimp only [dP]
-    fun_prop
-  have haCont : ContinuousAt a 0 := by
-    dsimp only [a, numA, C, B, p, h]
-    fun_prop
-  have hbCont : ContinuousAt b 0 := by
-    dsimp only [b, numB, C, B, p, h]
-    fun_prop
-  have hdCont : ContinuousAt d 0 := by
-    dsimp only [d, numD, C, B, p, h]
-    fun_prop
-  let A : ℝ → ℝ := fun ε ↦ ε ^ 4 * a ε
-  let E : ℝ → ℝ := fun ε ↦ ε ^ 2 * b ε
-  let AP : ℝ → ℝ := fun ε ↦ ε ^ 4 * aP ε
-  let EP : ℝ → ℝ := fun ε ↦ ε ^ 2 * bP ε
-  have hpowFourCont : ContinuousAt (fun ε : ℝ ↦ ε ^ 4) 0 := by fun_prop
-  have hpowTwoCont : ContinuousAt (fun ε : ℝ ↦ ε ^ 2) 0 := by fun_prop
-  have hA : EqModPow 8 A AP := by
-    simpa only [A, AP] using
-      (EqModPow.refl 8 (fun ε : ℝ ↦ ε ^ 4)).mul ha hpowFourCont haCont
-  have hE : EqModPow 8 E EP := by
-    simpa only [E, EP] using
-      (EqModPow.refl 8 (fun ε : ℝ ↦ ε ^ 2)).mul hb hpowTwoCont hbCont
-  have hACont : ContinuousAt A 0 := hpowFourCont.mul haCont
-  have hECont : ContinuousAt E 0 := hpowTwoCont.mul hbCont
-  let rad : ℝ → ℝ := fun ε ↦ (d ε - A ε) ^ 2 + 4 * (E ε) ^ 2
-  let radP : ℝ → ℝ := fun ε ↦ (dP ε - AP ε) ^ 2 + 4 * (EP ε) ^ 2
-  have hAdPcont : ContinuousAt (fun ε ↦ dP ε - AP ε) 0 := by fun_prop
-  have hEdPcont : ContinuousAt EP 0 := by
-    dsimp only [EP, bP]
-    fun_prop
-  have hrad : EqModPow 8 rad radP := by
-    have hAd := hd.sub hA
-    have hAdCont : ContinuousAt (fun ε ↦ d ε - A ε) 0 := hdCont.sub hACont
-    have hAdSq := hAd.mul hAd hAdPcont hAdCont
-    have hESq := hE.mul hE hEdPcont hECont
-    have hFour : EqModPow 8 (fun _ : ℝ ↦ (4 : ℝ)) (fun _ : ℝ ↦ (4 : ℝ)) :=
-      EqModPow.refl 8 _
-    have hFourCont : ContinuousAt (fun _ : ℝ ↦ (4 : ℝ)) 0 := continuousAt_const
-    have hESqCont : ContinuousAt (fun ε ↦ E ε * E ε) 0 := hECont.mul hECont
-    have hFourESq := hFour.mul hESq hFourCont hESqCont
-    apply EqModPow.congr (hAdSq.add hFourESq)
-    · intro ε
-      dsimp only [rad]
-      ring
-    · intro ε
-      dsimp only [radP]
-      ring
-  let gapP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - 2 * ε ^ 4 + 6 * ε ^ 6 - (288 / 5) * ε ^ 7
-  have hgapSquare : EqModPow 8 radP (fun ε ↦ (gapP ε) ^ 2) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        4 * (2116 * ε ^ 14 - 72864 * ε ^ 13 + 627264 * ε ^ 12 +
-          644 * ε ^ 11 + 35545 * ε ^ 10 + 300500 * ε ^ 9 +
-          37793 * ε ^ 8 + 4654 * ε ^ 7 + 24850 * ε ^ 6 +
-          18740 * ε ^ 5 + 85 * ε ^ 4 - 790 * ε ^ 3 - 6490 * ε ^ 2 -
-          40) / 25)
-    · fun_prop
-    · intro ε
-      dsimp only [radP, AP, EP, aP, bP, dP, gapP]
-      ring
-  have hradCont : ContinuousAt rad 0 := by
-    exact ((hdCont.sub hACont).pow 2).add ((hECont.pow 2).const_mul 4)
-  have hradPcont : ContinuousAt radP 0 := by
-    dsimp only [radP, AP, EP, aP, bP, dP]
-    fun_prop
-  have hgapPcont : ContinuousAt gapP 0 := by
-    dsimp only [gapP]
-    fun_prop
-  have hradZero : 0 < rad 0 := by
-    norm_num [rad, A, E, a, d, numA, numD, C, B, p, h]
-  have hgapPZero : 0 < gapP 0 := by
-    norm_num [gapP]
-  have hgap : EqModPow 8 (fun ε ↦ Real.sqrt (rad ε)) gapP := by
-    exact EqModPow.sqrt_of_sq (hrad.trans hgapSquare) hradCont hgapPcont
-      hradZero hgapPZero
-  let low : ℝ → ℝ := fun ε ↦ (A ε + d ε - Real.sqrt (rad ε)) / 2
-  let high : ℝ → ℝ := fun ε ↦ (A ε + d ε + Real.sqrt (rad ε)) / 2
-  let lowP : ℝ → ℝ := fun ε ↦ 2 * ε ^ 4 + (298 / 5) * ε ^ 7
-  let highP : ℝ → ℝ := fun ε ↦ 1 - 2 * ε ^ 3 + 6 * ε ^ 6 + 2 * ε ^ 7
-  have htwoRefl : EqModPow 8 (fun _ : ℝ ↦ (2 : ℝ)) (fun _ : ℝ ↦ (2 : ℝ)) :=
-    EqModPow.refl 8 _
-  have htwoCont : ContinuousAt (fun _ : ℝ ↦ (2 : ℝ)) 0 := continuousAt_const
-  have htwoZero : (fun _ : ℝ ↦ (2 : ℝ)) 0 ≠ 0 := by norm_num
-  have hlowNumerator := (hA.add hd).sub hgap
-  have hhighNumerator := (hA.add hd).add hgap
-  let lowRawP : ℝ → ℝ := fun ε ↦ (AP ε + dP ε - gapP ε) / 2
-  let highRawP : ℝ → ℝ := fun ε ↦ (AP ε + dP ε + gapP ε) / 2
-  have hlowRaw : EqModPow 8 low lowRawP := by
-    have hpolyRefl : EqModPow 8
-        (fun ε ↦ AP ε + dP ε - gapP ε)
-        (fun ε ↦ AP ε + dP ε - gapP ε) := EqModPow.refl 8 _
-    have hrawCont : ContinuousAt lowRawP 0 := by
-      dsimp only [lowRawP, AP, aP, dP, gapP]
-      fun_prop
-    have hdenPoly : EqModPow 8
-        (fun ε ↦ AP ε + dP ε - gapP ε)
-        (fun ε ↦ 2 * lowRawP ε) := by
-      apply eqModPow_of_eq
-      intro ε
-      dsimp only [lowRawP]
-      ring
-    exact eqModPow_div_approx hlowNumerator htwoRefl hdenPoly htwoCont
-      hrawCont htwoCont htwoZero
-  have hhighRaw : EqModPow 8 high highRawP := by
-    have hrawCont : ContinuousAt highRawP 0 := by
-      dsimp only [highRawP, AP, aP, dP, gapP]
-      fun_prop
-    have hdenPoly : EqModPow 8
-        (fun ε ↦ AP ε + dP ε + gapP ε)
-        (fun ε ↦ 2 * highRawP ε) := by
-      apply eqModPow_of_eq
-      intro ε
-      dsimp only [highRawP]
-      ring
-    exact eqModPow_div_approx hhighNumerator htwoRefl hdenPoly htwoCont
-      hrawCont htwoCont htwoZero
-  have hlowPoly : EqModPow 8 lowRawP lowP := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ -(46 * ε ^ 3 - 792 * ε ^ 2 + 7) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [lowRawP, lowP, AP, aP, dP, gapP]
-      ring
-  have hhighPoly : EqModPow 8 highRawP highP := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ -(46 * ε ^ 3 - 792 * ε ^ 2 + 7) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [highRawP, highP, AP, aP, dP, gapP]
-      ring
-  have hlow : EqModPow 8 low lowP := hlowRaw.trans hlowPoly
-  have hhigh : EqModPow 8 high highP := hhighRaw.trans hhighPoly
-  let denRad : ℝ → ℝ := fun ε ↦ (d ε - low ε) ^ 2 + (E ε) ^ 2
-  let denRadP : ℝ → ℝ := fun ε ↦ (dP ε - lowP ε) ^ 2 + (EP ε) ^ 2
-  have hlowPcont : ContinuousAt lowP 0 := by
-    dsimp only [lowP]
-    fun_prop
-  have hdenRad : EqModPow 8 denRad denRadP := by
-    have hdiff := hd.sub hlow
-    have hdiffPcont : ContinuousAt (fun ε ↦ dP ε - lowP ε) 0 :=
-      hdPcont.sub hlowPcont
-    have hlowCont : ContinuousAt low 0 :=
-      ((hACont.add hdCont).sub hradCont.sqrt).div_const 2
-    have hdiffCont : ContinuousAt (fun ε ↦ d ε - low ε) 0 :=
-      hdCont.sub hlowCont
-    have hdiffSq := hdiff.mul hdiff hdiffPcont hdiffCont
-    have hESq := hE.mul hE hEdPcont hECont
-    apply EqModPow.congr (hdiffSq.add hESq)
-    · intro ε
-      dsimp only [denRad]
-      ring
-    · intro ε
-      dsimp only [denRadP]
-      ring
-  let denP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - (5 / 2) * ε ^ 4 + 6 * ε ^ 6 - (273 / 5) * ε ^ 7
-  have hdenSquare : EqModPow 8 denRadP (fun ε ↦ (denP ε) ^ 2) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        (228484 * ε ^ 10 + 474176 * ε ^ 9 + 246016 * ε ^ 8 +
-          28680 * ε ^ 7 + 36140 * ε ^ 6 + 43280 * ε ^ 5 +
-          900 * ε ^ 4 - 3500 * ε ^ 3 - 10120 * ε ^ 2 - 325) / 100)
-    · fun_prop
-    · intro ε
-      dsimp only [denRadP, denP, dP, lowP, EP, bP]
-      ring
-  have hdenRadCont : ContinuousAt denRad 0 := by
-    have hlowCont : ContinuousAt low 0 := by
-      exact ((hACont.add hdCont).sub hradCont.sqrt).div_const 2
-    exact ((hdCont.sub hlowCont).pow 2).add (hECont.pow 2)
-  have hdenPcont : ContinuousAt denP 0 := by
-    dsimp only [denP]
-    fun_prop
-  have hdenRadZero : 0 < denRad 0 := by
-    norm_num [denRad, d, low, A, E, rad, a, b, numA, numB, numD, C, B, p, h]
-  have hdenPZero : 0 < denP 0 := by norm_num [denP]
-  have hden : EqModPow 8 (fun ε ↦ Real.sqrt (denRad ε)) denP := by
-    exact EqModPow.sqrt_of_sq (hdenRad.trans hdenSquare) hdenRadCont hdenPcont
-      hdenRadZero hdenPZero
-  let q : ℝ → ℝ := fun ε ↦
-    1 - 2 * (p ε + 1) * ε ^ 3 * (1 + ε) / (3 * B ε)
-  let v : ℝ → ℝ := fun ε ↦
-    p ε - 2 * (p ε + 1) * (1 + ε ^ 3) / (3 * B ε)
-  let threeB : ℝ → ℝ := fun ε ↦ 3 * B ε
-  let numQ : ℝ → ℝ := fun ε ↦ 2 * (p ε + 1) * ε ^ 3 * (1 + ε)
-  let numV : ℝ → ℝ := fun ε ↦ 2 * (p ε + 1) * (1 + ε ^ 3)
-  let termQP : ℝ → ℝ := fun ε ↦
-    2 * ε ^ 3 * (48 * ε ^ 4 + 56 * ε ^ 3 + 5 * ε + 5) / 5
-  let termVP : ℝ → ℝ := fun ε ↦
-    -2 * (48 * ε ^ 7 + 56 * ε ^ 6 + 8 * ε ^ 4 - 61 * ε ^ 3 - 5) / 5
-  have htermQPcont : ContinuousAt termQP 0 := by fun_prop
-  have htermVPcont : ContinuousAt termVP 0 := by fun_prop
-  have hthreeBcont : ContinuousAt threeB 0 := by
-    dsimp only [threeB]
-    exact hBcont.const_mul 3
-  have hthreeBzero : threeB 0 ≠ 0 := by norm_num [threeB, B]
-  have htermQPoly : EqModPow 8 numQ (fun ε ↦ threeB ε * termQP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ -48 * (ε + 1) * (6 * ε ^ 2 + 13 * ε + 1) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [numQ, termQP, threeB, B, p]
-      ring
-  have htermVPoly : EqModPow 8 numV (fun ε ↦ threeB ε * termVP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦ 48 * (ε + 1) * (6 * ε ^ 2 + 13 * ε + 1) / 5)
-    · fun_prop
-    · intro ε
-      dsimp only [numV, termVP, threeB, B, p]
-      ring
-  have htermQ : EqModPow 8 (fun ε ↦ numQ ε / threeB ε) termQP := by
-    have hnumQRefl : EqModPow 8 numQ numQ := EqModPow.refl 8 numQ
-    have hthreeBRefl : EqModPow 8 threeB threeB := EqModPow.refl 8 threeB
-    exact eqModPow_div_approx hnumQRefl hthreeBRefl htermQPoly hthreeBcont
-      htermQPcont hthreeBcont hthreeBzero
-  have htermV : EqModPow 8 (fun ε ↦ numV ε / threeB ε) termVP := by
-    have hnumVRefl : EqModPow 8 numV numV := EqModPow.refl 8 numV
-    have hthreeBRefl : EqModPow 8 threeB threeB := EqModPow.refl 8 threeB
-    exact eqModPow_div_approx hnumVRefl hthreeBRefl htermVPoly hthreeBcont
-      htermVPcont hthreeBcont hthreeBzero
-  let qP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - 2 * ε ^ 4 - (112 / 5) * ε ^ 6 - (96 / 5) * ε ^ 7
-  let vP : ℝ → ℝ := fun ε ↦
-    (76 / 5) * ε ^ 3 + (7 / 5) * ε ^ 4 + (112 / 5) * ε ^ 6 +
-      (96 / 5) * ε ^ 7
-  have hq : EqModPow 8 q qP := by
-    have honeRefl : EqModPow 8 one one := EqModPow.refl 8 one
-    apply EqModPow.congr (honeRefl.sub htermQ)
-    · intro ε
-      dsimp only [q, numQ, threeB]
-    · intro ε
-      dsimp only [one, qP, termQP]
-      ring
-  have hv : EqModPow 8 v vP := by
-    have hpRefl : EqModPow 8 p p := EqModPow.refl 8 p
-    apply EqModPow.congr (hpRefl.sub htermV)
-    · intro ε
-      dsimp only [v, numV, threeB]
-    · intro ε
-      dsimp only [p, vP, termVP]
-      ring
-  have hqPcont : ContinuousAt qP 0 := by fun_prop
-  have hvPcont : ContinuousAt vP 0 := by fun_prop
-  have hqCont : ContinuousAt q 0 := by
-    dsimp only [q, p, B]
-    fun_prop
-  have hvCont : ContinuousAt v 0 := by
-    dsimp only [v, p, B]
-    fun_prop
-  let numeratorL : ℝ → ℝ := fun ε ↦ a ε * d ε - (b ε) ^ 2
-  let numeratorLP : ℝ → ℝ := fun ε ↦ aP ε * dP ε - (bP ε) ^ 2
-  let LP : ℝ → ℝ := fun ε ↦
-    2 + (298 / 5) * ε ^ 3 + (1 / 5) * ε ^ 4 + 418 * ε ^ 6 +
-      (128 / 5) * ε ^ 7
-  have hnumL : EqModPow 8 numeratorL numeratorLP := by
-    have hproduct := ha.mul hd haPcont hdCont
-    have hsquare := hb.mul hb hbPcont hbCont
-    apply EqModPow.congr (hproduct.sub hsquare)
-    · intro ε
-      dsimp only [numeratorL]
-      ring
-    · intro ε
-      dsimp only [numeratorLP]
-      ring
-  have hLPcont : ContinuousAt LP 0 := by fun_prop
-  have hhighPcont : ContinuousAt highP 0 := by fun_prop
-  have hhighCont : ContinuousAt high 0 := by
-    dsimp only [high, A, rad]
-    fun_prop
-  have hhighZero : high 0 ≠ 0 := by
-    norm_num [high, A, rad, a, b, d, E, numA, numB, numD, C, B, p, h]
-  have hLPoly : EqModPow 8 numeratorLP (fun ε ↦ highP ε * LP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        -(62081 * ε ^ 6 + 82684 * ε ^ 5 + 76684 * ε ^ 4 +
-          7280 * ε ^ 3 + 15430 * ε ^ 2 + 5760 * ε + 155) / 25)
-    · fun_prop
-    · intro ε
-      dsimp only [numeratorLP, highP, LP, aP, bP, dP]
-      ring
-  have hL : EqModPow 8 (fun ε ↦ numeratorL ε / high ε) LP := by
-    exact eqModPow_div_approx hnumL hhigh hLPoly hhighPcont hLPcont
-      hhighCont hhighZero
-  let numeratorQ : ℝ → ℝ := fun ε ↦
-    (d ε - low ε) * q ε - ε ^ 4 * b ε * v ε
-  let numeratorQP : ℝ → ℝ := fun ε ↦
-    (dP ε - lowP ε) * qP ε - ε ^ 4 * bP ε * vP ε
-  let QP : ℝ → ℝ := fun ε ↦
-    1 - 2 * ε ^ 3 - (5 / 2) * ε ^ 4 - (112 / 5) * ε ^ 6 -
-      (157 / 5) * ε ^ 7
-  have hnumQFinal : EqModPow 8 numeratorQ numeratorQP := by
-    have hleft := (hd.sub hlow).mul hq (hdPcont.sub hlowPcont) hqCont
-    have hpowFourRefl : EqModPow 8 (fun ε : ℝ ↦ ε ^ 4)
-        (fun ε : ℝ ↦ ε ^ 4) := EqModPow.refl 8 _
-    have hrightFirst := hpowFourRefl.mul hb hpowFourCont hbCont
-    have hrightApproxCont := hpowFourCont.mul hbPcont
-    have hright := hrightFirst.mul hv hrightApproxCont hvCont
-    simpa only [numeratorQ, numeratorQP] using hleft.sub hright
-  have hQPcont : ContinuousAt QP 0 := by fun_prop
-  have hdenCont : ContinuousAt (fun ε ↦ Real.sqrt (denRad ε)) 0 :=
-    hdenRadCont.sqrt
-  have hdenZero : Real.sqrt (denRad 0) ≠ 0 := by
-    positivity
-  have hQPoly : EqModPow 8 numeratorQP (fun ε ↦ denP ε * QP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        (91776 * ε ^ 10 + 202304 * ε ^ 9 + 111104 * ε ^ 8 +
-          12452 * ε ^ 7 + 21628 * ε ^ 6 + 84952 * ε ^ 5 +
-          420 * ε ^ 4 - 2220 * ε ^ 3 + 2220 * ε ^ 2 - 165) / 100)
-    · fun_prop
-    · intro ε
-      dsimp only [numeratorQP, denP, QP, dP, lowP, qP, bP, vP]
-      ring
-  have hQ : EqModPow 8
-      (fun ε ↦ numeratorQ ε / Real.sqrt (denRad ε)) QP := by
-    exact eqModPow_div_approx hnumQFinal hden hQPoly hdenPcont hQPcont
-      hdenCont hdenZero
-  let numeratorU : ℝ → ℝ := fun ε ↦
-    b ε * q ε + (d ε - low ε) * v ε
-  let numeratorUP : ℝ → ℝ := fun ε ↦
-    bP ε * qP ε + (dP ε - lowP ε) * vP ε
-  let UP : ℝ → ℝ := fun ε ↦
-    1 + (56 / 5) * ε ^ 3 - (11 / 10) * ε ^ 4 - (278 / 5) * ε ^ 6 -
-      (9 / 5) * ε ^ 7
-  have hnumU : EqModPow 8 numeratorU numeratorUP := by
-    have hleft := hb.mul hq hbPcont hqCont
-    have hright := (hd.sub hlow).mul hv (hdPcont.sub hlowPcont) hvCont
-    simpa only [numeratorU, numeratorUP] using hleft.add hright
-  have hUPcont : ContinuousAt UP 0 := by fun_prop
-  have hUPoly : EqModPow 8 numeratorUP (fun ε ↦ denP ε * UP ε) := by
-    apply EqModPow.of_factor
-      (q := fun ε : ℝ ↦
-        -(17124 * ε ^ 6 + 204256 * ε ^ 5 - 157904 * ε ^ 4 +
-          4120 * ε ^ 3 + 6720 * ε ^ 2 - 5680 * ε + 95) / 100)
-    · fun_prop
-    · intro ε
-      dsimp only [numeratorUP, denP, UP, bP, qP, dP, lowP, vP]
-      ring
-  have hU : EqModPow 8
-      (fun ε ↦ numeratorU ε / Real.sqrt (denRad ε)) UP := by
-    exact eqModPow_div_approx hnumU hden hUPoly hdenPcont hUPcont
-      hdenCont hdenZero
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · apply EqModPow.congr hL
-    · intro ε
-      dsimp only [numeratorL, high, A, E, rad, a, b, d, numA, numB, numD,
-        C, B, p, h]
-      simp only [DFP.FirstLeg.spectralFactors, RealSymmetric2.high,
-        RealSymmetric2.gap]
-    · intro ε
-      rfl
-  · apply EqModPow.congr hhigh
-    · intro ε
-      dsimp only [high, A, E, rad, a, b, d, numA, numB, numD, C, B, p, h]
-      simp only [DFP.FirstLeg.spectralFactors, RealSymmetric2.high,
-        RealSymmetric2.gap]
-    · intro ε
-      rfl
-  · apply EqModPow.congr hQ
-    · intro ε
-      dsimp only [numeratorQ, denRad, low, high, A, E, rad, q, v, a, b, d,
-        numA, numB, numD, C, B, p, h]
-      simp only [DFP.FirstLeg.gradientFactors, RealSymmetric2.lowDenom,
-        RealSymmetric2.low, RealSymmetric2.gap]
-    · intro ε
-      rfl
-  · apply EqModPow.congr hU
-    · intro ε
-      dsimp only [numeratorU, denRad, low, high, A, E, rad, q, v, a, b, d,
-        numA, numB, numD, C, B, p, h]
-      simp only [DFP.FirstLeg.gradientFactors, RealSymmetric2.lowDenom,
-        RealSymmetric2.low, RealSymmetric2.gap]
-    · intro ε
-      rfl
-
 
 set_option maxHeartbeats 2000000 in
 -- The exact canceled second-step factor inherits the explicit first-leg germ computation.
@@ -854,10 +187,10 @@ private theorem slowGraphSecondStepFactorNormGerm :
     EqModPow 5
       (fun ε : ℝ ↦
         Real.sqrt
-          ((secondStepDisplacementFactor ε
+          ((CenterCancellation.secondDisplacementFactor ε
                 (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
                 (1 + 8 * ε ^ 3) 0) ^ 2 +
-            (secondStepDisplacementFactor ε
+            (CenterCancellation.secondDisplacementFactor ε
                 (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)
                 (1 + 8 * ε ^ 3) 1) ^ 2))
       (fun ε : ℝ ↦
@@ -879,7 +212,7 @@ private theorem slowGraphSecondStepFactorNormGerm :
   let UP : ℝ → ℝ := fun ε ↦
     1 + (56 / 5) * ε ^ 3 - (11 / 10) * ε ^ 4 - (278 / 5) * ε ^ 6 -
       (9 / 5) * ε ^ 7
-  rcases slowGraphFirstLegFactorGerms with ⟨hLRaw, hHRaw, hQRaw, hURaw⟩
+  rcases DFP.TwoLeg.slowGraphFirstLegFactorGerms with ⟨hLRaw, hHRaw, hQRaw, hURaw⟩
   have hL : EqModPow 8 L LP := by simpa only [L, LP, p, h] using hLRaw
   have hH : EqModPow 8 H HP := by simpa only [H, HP, p, h] using hHRaw
   have hQ : EqModPow 8 Q QP := by simpa only [Q, QP, p, h] using hQRaw
@@ -1140,12 +473,12 @@ private theorem slowGraphSecondStepFactorNormGerm :
     3 + 72 * ε ^ 3 - 12 * ε ^ 4
   have hFiveEight : 5 ≤ 8 := by
     norm_num
-  have hLRawFive : EqModPow 5 L LP := eqModPow_mono hL hFiveEight
-  have hHRawFive : EqModPow 5 H HP := eqModPow_mono hH hFiveEight
-  have hQRawFive : EqModPow 5 Q QP := eqModPow_mono hQ hFiveEight
-  have hURawFive : EqModPow 5 U UP := eqModPow_mono hU hFiveEight
-  have hbetaRawFive : EqModPow 5 beta betaP := eqModPow_mono hbeta hFiveEight
-  have hdeltaRawFive : EqModPow 5 delta deltaP := eqModPow_mono hdelta hFiveEight
+  have hLRawFive : EqModPow 5 L LP := EqModPow.mono hL hFiveEight
+  have hHRawFive : EqModPow 5 H HP := EqModPow.mono hH hFiveEight
+  have hQRawFive : EqModPow 5 Q QP := EqModPow.mono hQ hFiveEight
+  have hURawFive : EqModPow 5 U UP := EqModPow.mono hU hFiveEight
+  have hbetaRawFive : EqModPow 5 beta betaP := EqModPow.mono hbeta hFiveEight
+  have hdeltaRawFive : EqModPow 5 delta deltaP := EqModPow.mono hdelta hFiveEight
   have hLPFive : EqModPow 5 LP L5 := by
     apply EqModPow.of_factor
       (q := fun ε ↦ 418 * ε + (128 / 5) * ε ^ 2)
@@ -1232,7 +565,7 @@ private theorem slowGraphSecondStepFactorNormGerm :
     have hproduct := hdeltaFive.mul hHUFive hdelta5Cont hHUCont
     simpa only [numeratorY, numeratorY5] using hproduct
   have hDenominator : EqModPow 5 denominator denominator5 := by
-    have hscaled := eqModPow_const_mul_left 3 hbetaFive
+    have hscaled := EqModPow.const_mul_left 3 hbetaFive
     simpa only [denominator, denominator5] using hscaled
   have hNumeratorYPolynomial : EqModPow 5 numeratorY5
       (fun ε ↦ denominator5 ε * yModel ε) := by
@@ -1259,22 +592,25 @@ private theorem slowGraphSecondStepFactorNormGerm :
     have hthreeNe : (3 : ℝ) ≠ 0 := by
       norm_num
     exact mul_ne_zero hthreeNe hbetaZero
+  have hdenominatorMul := EqModPow.mul hDenominator (EqModPow.refl 5 yModel)
+    hdenominator5Cont hyModelCont
   have hratioY : EqModPow 5
       (fun ε ↦ numeratorY ε / denominator ε) yModel :=
-    eqModPow_div_approx hNumeratorY hDenominator hNumeratorYPolynomial
-      hdenominator5Cont hyModelCont hdenominatorCont hdenominatorZero
+    EqModPow.div_of_eq_mul
+      (hNumeratorY.trans (hNumeratorYPolynomial.trans hdenominatorMul.symm))
+      hdenominatorCont hdenominatorZero
   have hThreeFive : 3 ≤ 5 := by
     norm_num
   let one : ℝ → ℝ := fun _ ↦ 1
   let two : ℝ → ℝ := fun _ ↦ 2
   let three : ℝ → ℝ := fun _ ↦ 3
   let six : ℝ → ℝ := fun _ ↦ 6
-  have hLThreeRaw : EqModPow 3 L L5 := eqModPow_mono hLFive hThreeFive
-  have hQThreeRaw : EqModPow 3 Q Q5 := eqModPow_mono hQFive hThreeFive
+  have hLThreeRaw : EqModPow 3 L L5 := EqModPow.mono hLFive hThreeFive
+  have hQThreeRaw : EqModPow 3 Q Q5 := EqModPow.mono hQFive hThreeFive
   have hdeltaThreeRaw : EqModPow 3 delta delta5 :=
-    eqModPow_mono hdeltaFive hThreeFive
+    EqModPow.mono hdeltaFive hThreeFive
   have hbetaThreeRaw : EqModPow 3 beta beta5 :=
-    eqModPow_mono hbetaFive hThreeFive
+    EqModPow.mono hbetaFive hThreeFive
   have hL5Three : EqModPow 3 L5 two := by
     apply EqModPow.of_factor
       (q := fun ε ↦ (298 / 5) + (1 / 5) * ε)
@@ -1340,7 +676,7 @@ private theorem slowGraphSecondStepFactorNormGerm :
       ring
   have hDenominatorThreeRaw : EqModPow 3 denominator
       (fun ε ↦ 3 * one ε) := by
-    have hscaled := eqModPow_const_mul_left 3 hbetaThree
+    have hscaled := EqModPow.const_mul_left 3 hbetaThree
     simpa only [denominator] using hscaled
   have hDenominatorThree : EqModPow 3 denominator three := by
     apply hDenominatorThreeRaw.congr
@@ -1368,7 +704,7 @@ private theorem slowGraphSecondStepFactorNormGerm :
   have hratioXLift : EqModPow 5
       (fun ε ↦ ε ^ 2 * (numeratorX ε / denominator ε))
       (fun ε ↦ ε ^ 2 * two ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 3) (k := 2) hratioX
+    have hlift := EqModPow.mul_pow_left (n := 3) (k := 2) hratioX
     simpa only [Nat.reduceAdd] using hlift
   let xFactor : ℝ → ℝ := fun ε ↦
     -(delta ε * ε ^ 2 * L ε * Q ε / (3 * beta ε))
@@ -1434,11 +770,11 @@ private theorem slowGraphSecondStepFactorNormGerm :
   have hzeroFive : 0 < 5 := by
     norm_num
   have hxZero : xFactor 0 = 0 := by
-    have hzero := eqModPow_apply_zero hzeroFive hxFactor
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroFive hxFactor
     norm_num [xModel] at hzero ⊢
     exact hzero
   have hyZero : yFactor 0 = -1 := by
-    have hzero := eqModPow_apply_zero hzeroFive hyFactor
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroFive hyFactor
     norm_num [yNegativeModel, yModel] at hzero ⊢
     exact hzero
   have hradicandCont : ContinuousAt radicand 0 := by
@@ -1458,7 +794,8 @@ private theorem slowGraphSecondStepFactorNormGerm :
   · intro ε
     dsimp only [radicand, xFactor, yFactor, numeratorX, numeratorY,
       denominator, delta, beta, w₁, w₂, L, H, Q, U, p, h]
-    simp only [secondStepDisplacementFactor, Matrix.cons_val_zero,
+    simp only [CenterCancellation.secondDisplacementFactor, CenterCancellation.secondEnergyFactor,
+      Matrix.cons_val_zero,
       Matrix.cons_val_one]
   · intro _
     rfl
@@ -2206,7 +1543,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   let dExtra : ℝ → ℝ := fun ε ↦ ε ^ 6 * dCoeff ε
   have hdExtra : EqModPow 7 dExtra (fun ε ↦ ε ^ 6 * two ε) := by
     simpa only [Nat.reduceAdd] using
-      (eqModPow_mul_pow_left (n := 1) (k := 6) hdCoeff)
+      (EqModPow.mul_pow_left (n := 1) (k := 6) hdCoeff)
   let dP : ℝ → ℝ := fun ε ↦
     1 - 2 * ε ^ 3 - ε ^ 4 + 6 * ε ^ 6
   have hdIdentity : ∀ᶠ ε in 𝓝 0, d ε = 1 / B ε + dExtra ε := by
@@ -2350,7 +1687,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   let bTerm : ℝ → ℝ := fun ε ↦ ε ^ 3 * bCoeff ε
   have hbTerm : EqModPow 4 bTerm (fun ε ↦ ε ^ 3 * two ε) := by
     simpa only [Nat.reduceAdd] using
-      (eqModPow_mul_pow_left (n := 1) (k := 3) hbCoeff)
+      (EqModPow.mul_pow_left (n := 1) (k := 3) hbCoeff)
   let bP : ℝ → ℝ := fun ε ↦ 1 - 4 * ε ^ 3
   have hbComponents : EqModPow 4 (fun ε ↦ 1 / B ε - bTerm ε)
       (fun ε ↦ iB4 ε - ε ^ 3 * two ε) :=
@@ -2381,7 +1718,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     norm_num [d, B, C, hpZero, hhZero]
   let AP : ℝ → ℝ := fun ε ↦ 3 * ε ^ 4
   have hALift : EqModPow 8 A (fun ε ↦ ε ^ 4 * aP ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 4) (k := 4) ha
+    have hlift := EqModPow.mul_pow_left (n := 4) (k := 4) ha
     simpa only [Nat.reduceAdd, A] using hlift
   have heightSeven' : (fun ε : ℝ ↦ ε ^ 8) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 7) := heightSeven
@@ -2404,7 +1741,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     simpa only [pow_two] using hsquare
   have hESquareLift : EqModPow 8 (fun ε ↦ ε ^ 4 * (b ε) ^ 2)
       (fun ε ↦ ε ^ 4 * (bP ε) ^ 2) := by
-    have hlift := eqModPow_mul_pow_left (n := 4) (k := 4) hbSquare
+    have hlift := EqModPow.mul_pow_left (n := 4) (k := 4) hbSquare
     simpa only [Nat.reduceAdd] using hlift
   have hESquareApprox : EqModPow 7 (fun ε ↦ (E ε) ^ 2)
       (fun ε ↦ ε ^ 4 * (bP ε) ^ 2) := by
@@ -2443,7 +1780,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     simpa only [pow_two] using hsquare
   have hfourESquare : EqModPow 7 (fun ε ↦ 4 * (E ε) ^ 2)
       (fun ε ↦ 4 * ε ^ 4) :=
-    eqModPow_const_mul_left 4 hESquare
+    EqModPow.const_mul_left 4 hESquare
   have hdiscRaw : EqModPow 7 disc
       (fun ε ↦ (dMinusAP ε) ^ 2 + 4 * ε ^ 4) := by
     have hsum := hdMinusASquare.add hfourESquare
@@ -2487,7 +1824,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hlowScaled : EqModPow 7
       (fun ε ↦ (1 / 2 : ℝ) * (A ε + d ε - gap ε))
       (fun ε ↦ (1 / 2 : ℝ) * (AP ε + dP ε - gapP ε)) :=
-    eqModPow_const_mul_left (1 / 2) hlowNumerator
+    EqModPow.const_mul_left (1 / 2) hlowNumerator
   have hlow : EqModPow 7 low lowP := by
     apply hlowScaled.congr
     · intro ε
@@ -2555,7 +1892,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hhighScaled : EqModPow 7
       (fun ε ↦ (1 / 2 : ℝ) * (A ε + d ε + gap ε))
       (fun ε ↦ (1 / 2 : ℝ) * (AP ε + dP ε + gapP ε)) :=
-    eqModPow_const_mul_left (1 / 2) hhighNumerator
+    EqModPow.const_mul_left (1 / 2) hhighNumerator
   have hhigh : EqModPow 7 high highP := by
     apply hhighScaled.congr
     · intro ε
@@ -2570,7 +1907,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hzeroSeven : 0 < 7 := by
     norm_num
   have hhighZero : high 0 = 1 := by
-    have hzero := eqModPow_apply_zero hzeroSeven hhigh
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroSeven hhigh
     norm_num [highP] at hzero ⊢
     exact hzero
   have hhighZeroNe : high 0 ≠ 0 := by
@@ -2586,9 +1923,9 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     dsimp only [highP]
     fun_prop
   have hdFour : EqModPow 4 d dP :=
-    eqModPow_mono hd hfourSeven.le
+    EqModPow.mono hd hfourSeven.le
   have hhighFour : EqModPow 4 high highP :=
-    eqModPow_mono hhigh hfourSeven.le
+    EqModPow.mono hhigh hfourSeven.le
   have had : EqModPow 4 (fun ε ↦ a ε * d ε)
       (fun ε ↦ aP ε * dP ε) :=
     ha.mul hdFour haPContinuous hdContinuous
@@ -2622,7 +1959,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     dsimp only [denom]
     exact hdenomRadContinuous.sqrt
   have hdenomZero : denom 0 = 1 := by
-    have hzero := eqModPow_apply_zero hzeroSeven hdenom
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroSeven hdenom
     norm_num [denomP] at hzero ⊢
     exact hzero
   have hdenomZeroNe : denom 0 ≠ 0 := by
@@ -2650,12 +1987,12 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hQSecondLift : EqModPow 8
       (fun ε ↦ ε ^ 4 * (b ε * v₁ ε))
       (fun ε ↦ ε ^ 4 * (bP ε * v₁P ε)) := by
-    have hlift := eqModPow_mul_pow_left (n := 4) (k := 4) hbV₁
+    have hlift := EqModPow.mul_pow_left (n := 4) (k := 4) hbV₁
     simpa only [Nat.reduceAdd] using hlift
   have hQSecondApprox : EqModPow 7
       (fun ε ↦ ε ^ 4 * b ε * v₁ ε)
       (fun ε ↦ ε ^ 4 * bP ε * v₁P ε) := by
-    have hlower := eqModPow_mono hQSecondLift hsevenEight.le
+    have hlower := EqModPow.mono hQSecondLift hsevenEight.le
     apply hlower.congr
     · intro ε
       ring
@@ -2700,9 +2037,9 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     have hquotient := EqModPow.div_of_eq_mul hQProduct hdenomContinuous hdenomZeroNe
     simpa only [Q] using hquotient
   have hq₁Four : EqModPow 4 q₁ q₁P :=
-    eqModPow_mono hq₁ hfourSeven.le
+    EqModPow.mono hq₁ hfourSeven.le
   have hdMinusLowFour : EqModPow 4 (fun ε ↦ d ε - low ε) dMinusLowP :=
-    eqModPow_mono hdMinusLow hfourSeven.le
+    EqModPow.mono hdMinusLow hfourSeven.le
   have hUFirstTerm : EqModPow 4 (fun ε ↦ b ε * q₁ ε)
       (fun ε ↦ bP ε * q₁P ε) :=
     hb.mul hq₁Four hbPContinuous hq₁Continuous
@@ -2727,7 +2064,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     dsimp only [UP]
     fun_prop
   have hdenomFour : EqModPow 4 denom denomP :=
-    eqModPow_mono hdenom hfourSeven.le
+    EqModPow.mono hdenom hfourSeven.le
   have hdenomTimesUP : EqModPow 4 (fun ε ↦ denom ε * UP ε)
       (fun ε ↦ denomP ε * UP ε) := by
     have hrefl := EqModPow.refl 4 UP
@@ -2755,7 +2092,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hHCubic : EqModPow 4 H H4 := hH.trans hhighPToH4
   let Q4 : ℝ → ℝ := fun ε ↦ 1 - 2 * ε ^ 3
   have hQFourRaw : EqModPow 4 Q QP :=
-    eqModPow_mono hQ hfourSeven.le
+    EqModPow.mono hQ hfourSeven.le
   have hQPToQ4 : EqModPow 4 QP Q4 := by
     apply EqModPow.of_factor
       (q := fun ε ↦ -(5 / 2 : ℝ) - (112 / 5) * ε ^ 2)
@@ -2799,7 +2136,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     hHCubic.mul hU hH4Continuous hUContinuous
   have htwoHU : EqModPow 4 (fun ε ↦ 2 * (H ε * U ε))
       (fun ε ↦ 2 * (H4 ε * UP ε)) :=
-    eqModPow_const_mul_left 2 hHU
+    EqModPow.const_mul_left 2 hHU
   have hw₁Raw : EqModPow 4
       (fun ε ↦ ε * L ε * Q ε - 2 * (H ε * U ε))
       (fun ε ↦ ε * LP ε * Q4 ε - 2 * (H4 ε * UP ε)) :=
@@ -2837,7 +2174,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have htwoPowThreeLQ : EqModPow 4
       (fun ε ↦ 2 * (ε ^ 3 * (L ε * Q ε)))
       (fun ε ↦ 2 * (ε ^ 3 * (LP ε * Q4 ε))) :=
-    eqModPow_const_mul_left 2 hpowThreeLQ
+    EqModPow.const_mul_left 2 hpowThreeLQ
   have hw₂Raw : EqModPow 4
       (fun ε ↦ H ε * U ε - 2 * (ε ^ 3 * (L ε * Q ε)))
       (fun ε ↦ H4 ε * UP ε - 2 * (ε ^ 3 * (LP ε * Q4 ε))) :=
@@ -2869,7 +2206,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     norm_num
   have honeFour : 1 ≤ 4 := by
     norm_num
-  have hLOneRaw : EqModPow 1 L LP := eqModPow_mono hL honeFour
+  have hLOneRaw : EqModPow 1 L LP := EqModPow.mono hL honeFour
   have hLPOne : EqModPow 1 LP two := by
     apply EqModPow.of_factor (q := fun ε ↦ (298 / 5) * ε ^ 2)
     · fun_prop
@@ -2877,7 +2214,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       dsimp only [LP, two]
       ring
   have hLOne : EqModPow 1 L two := hLOneRaw.trans hLPOne
-  have hQOneRaw : EqModPow 1 Q Q4 := eqModPow_mono hQFour honeFour
+  have hQOneRaw : EqModPow 1 Q Q4 := EqModPow.mono hQFour honeFour
   have hQ4One : EqModPow 1 Q4 one := by
     apply EqModPow.of_factor (q := fun ε ↦ -2 * ε ^ 2)
     · fun_prop
@@ -2886,7 +2223,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       ring
   have hQOne : EqModPow 1 Q one := hQOneRaw.trans hQ4One
   let negTwo : ℝ → ℝ := fun _ ↦ -2
-  have hw₁OneRaw : EqModPow 1 w₁ w₁P := eqModPow_mono hw₁ honeFour
+  have hw₁OneRaw : EqModPow 1 w₁ w₁P := EqModPow.mono hw₁ honeFour
   have hw₁POne : EqModPow 1 w₁P negTwo := by
     apply EqModPow.of_factor (q := fun ε ↦ 2 - (92 / 5) * ε ^ 2)
     · fun_prop
@@ -2922,7 +2259,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hbetaFirstLift : EqModPow 4
       (fun ε ↦ ε ^ 3 * (L ε * Q ε * w₁ ε))
       (fun ε ↦ ε ^ 3 * negFour ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 1) (k := 3) hcoreOne
+    have hlift := EqModPow.mul_pow_left (n := 1) (k := 3) hcoreOne
     simpa only [Nat.reduceAdd] using hlift
   have hbetaFirst : EqModPow 4
       (fun ε ↦ ε ^ 3 * L ε * Q ε * w₁ ε)
@@ -3020,13 +2357,13 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hzeroFour : 0 < 4 := by
     norm_num
   have hbetaZero : beta 0 = 1 := by
-    have hzero := eqModPow_apply_zero hzeroFour hbeta
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroFour hbeta
     norm_num [betaP] at hzero ⊢
     exact hzero
   let threeBeta : ℝ → ℝ := fun ε ↦ 3 * beta ε
   let threeBetaP : ℝ → ℝ := fun ε ↦ 3 * betaP ε
   have hthreeBeta : EqModPow 4 threeBeta threeBetaP := by
-    have hscaled := eqModPow_const_mul_left 3 hbeta
+    have hscaled := EqModPow.const_mul_left 3 hbeta
     simpa only [threeBeta, threeBetaP] using hscaled
   have hthreeBetaContinuous : ContinuousAt threeBeta 0 := by
     dsimp only [threeBeta]
@@ -3069,7 +2406,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hq₂CorrectionLift : EqModPow 7
       (fun ε ↦ ε ^ 3 * ratio₁ ε)
       (fun ε ↦ ε ^ 3 * ratio₁P ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 4) (k := 3) hratio₁
+    have hlift := EqModPow.mul_pow_left (n := 4) (k := 3) hratio₁
     simpa only [Nat.reduceAdd] using hlift
   have hq₂Raw : EqModPow 7
       (fun ε ↦ Q ε - ε ^ 3 * ratio₁ ε)
@@ -3087,7 +2424,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
     norm_num
   let three : ℝ → ℝ := fun _ ↦ 3
   have hdeltaThreeRaw : EqModPow 3 delta deltaP :=
-    eqModPow_mono hdelta hthreeFourLe
+    EqModPow.mono hdelta hthreeFourLe
   have hdeltaPThree : EqModPow 3 deltaP three := by
     apply EqModPow.of_factor (q := fun _ ↦ 72)
     · fun_prop
@@ -3097,7 +2434,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
   have hdeltaThree : EqModPow 3 delta three :=
     hdeltaThreeRaw.trans hdeltaPThree
   have hw₂ThreeRaw : EqModPow 3 w₂ w₂P :=
-    eqModPow_mono hw₂ hthreeFourLe
+    EqModPow.mono hw₂ hthreeFourLe
   have hw₂PThree : EqModPow 3 w₂P one := by
     apply EqModPow.of_factor (q := fun _ ↦ (26 / 5 : ℝ))
     · fun_prop
@@ -3106,7 +2443,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       ring
   have hw₂Three : EqModPow 3 w₂ one := hw₂ThreeRaw.trans hw₂PThree
   have hbetaThreeRaw : EqModPow 3 beta betaP :=
-    eqModPow_mono hbeta hthreeFourLe
+    EqModPow.mono hbeta hthreeFourLe
   have hbetaPThree : EqModPow 3 betaP one := by
     apply EqModPow.of_factor (q := fun _ ↦ (52 / 5 : ℝ))
     · fun_prop
@@ -3114,7 +2451,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       dsimp only [betaP, one]
       ring
   have hbetaThree : EqModPow 3 beta one := hbetaThreeRaw.trans hbetaPThree
-  have hUThreeRaw : EqModPow 3 U UP := eqModPow_mono hU hthreeFourLe
+  have hUThreeRaw : EqModPow 3 U UP := EqModPow.mono hU hthreeFourLe
   have hUPThree : EqModPow 3 UP one := by
     apply EqModPow.of_factor (q := fun _ ↦ (56 / 5 : ℝ))
     · fun_prop
@@ -3137,7 +2474,7 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       ring
   have hthreeBetaThreeRaw : EqModPow 3 beta one := hbetaThree
   have hthreeBetaThree : EqModPow 3 threeBeta three := by
-    have hscaled := eqModPow_const_mul_left 3 hthreeBetaThreeRaw
+    have hscaled := EqModPow.const_mul_left 3 hthreeBetaThreeRaw
     apply hscaled.congr
     · intro ε
       dsimp only [threeBeta]
@@ -3214,13 +2551,13 @@ theorem slowFinalGradientRemainder (p h : ℝ → ℝ)
       abel
     exact EqModPow.of_isBigO (hsum.congr_left hidentity)
   have hq₂Zero : q₂ 0 = 1 := by
-    have hzero := eqModPow_apply_zero hzeroSeven hq₂
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroSeven hq₂
     norm_num [model] at hzero ⊢
     exact hzero
   have hv₂Zero : v₂ 0 = 0 := by
     have hzeroThree : 0 < 3 := by
       norm_num
-    have hzero := eqModPow_apply_zero hzeroThree hv₂
+    have hzero := EqModPow.eq_at_zero_of_pos hzeroThree hv₂
     simpa only using hzero
   have hradicandContinuous : ContinuousAt radicand 0 := by
     dsimp only [radicand]
@@ -3452,7 +2789,7 @@ theorem slowCurveFirstStepRemainder (p h : ℝ → ℝ)
   have hscaled : EqModPow 7
       (fun ε ↦ ε ^ 2 * factorNorm (x ε))
       (fun ε ↦ ε ^ 2 * model ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 5) (k := 2) hfactorModel
+    have hlift := EqModPow.mul_pow_left (n := 5) (k := 2) hfactorModel
     simpa only [Nat.reduceAdd] using hlift
   have hfirstStepScale (ε pValue hValue : ℝ)
       (hpValue : pValue ≠ 0) (hhValue : hValue ≠ 0)
@@ -3548,7 +2885,7 @@ theorem slowCurveSecondStepRemainder (p h : ℝ → ℝ)
   let x : ℝ → ℝ × ℝ × ℝ := fun ε ↦ (ε, p ε, h ε)
   let x₀ : ℝ → ℝ × ℝ × ℝ := fun ε ↦ (ε, p₀ ε, h₀ ε)
   let factorMap : ℝ × ℝ × ℝ → Fin 2 → ℝ := fun z ↦
-    secondStepDisplacementFactor z.1 z.2.1 z.2.2
+    CenterCancellation.secondDisplacementFactor z.1 z.2.1 z.2.2
   let factorNorm : ℝ × ℝ × ℝ → ℝ := fun z ↦
     ‖WithLp.toLp 2 (factorMap z)‖
   let model : ℝ → ℝ := fun ε ↦
@@ -3596,43 +2933,21 @@ theorem slowCurveSecondStepRemainder (p h : ℝ → ℝ)
         (fun ε : ℝ ↦ ε ^ 5) :=
       Asymptotics.isBigO_zero (fun ε : ℝ ↦ ε ^ 5) (𝓝 0)
     simpa [x, x₀] using hzero.prod_left (hpDiff.prod_left hhDiff)
-  have hfirstFactors : ContDiffAt ℝ 1
-      (fun z : ℝ × ℝ × ℝ ↦
-        DFP.FirstLeg.factors z.1 z.2.1 z.2.2) (0, 2, 1) :=
-    DFP.FirstLeg.factorsAnalytic.contDiffAt
-  have hspectral : ContDiffAt ℝ 1
-      (fun z : ℝ × ℝ × ℝ ↦
-        DFP.FirstLeg.spectralFactors z.1 z.2.1 z.2.2) (0, 2, 1) := by
-    simpa only [DFP.FirstLeg.factors] using hfirstFactors.fst
-  have hgradient : ContDiffAt ℝ 1
-      (fun z : ℝ × ℝ × ℝ ↦
-        DFP.FirstLeg.gradientFactors z.1 z.2.1 z.2.2) (0, 2, 1) := by
-    simpa only [DFP.FirstLeg.factors] using hfirstFactors.snd.fst
-  have hL := contDiffAt_fst.comp (0, 2, 1) hspectral
-  have hH := contDiffAt_snd.comp (0, 2, 1) hspectral
-  have hQ := contDiffAt_fst.comp (0, 2, 1) hgradient
-  have hU := contDiffAt_snd.comp (0, 2, 1) hgradient
+  have hfactorMap : ContDiffAt ℝ 1 factorMap (0, 2, 1) :=
+    CenterCancellation.secondDisplacementFactor_contDiffAt 1
   have hspectralBase : DFP.FirstLeg.spectralFactors 0 2 1 = (2, 1) := by
     simpa only [DFP.FirstLeg.factors] using
       congrArg Prod.fst DFP.FirstLeg.factorsBase
   have hgradientBase : DFP.FirstLeg.gradientFactors 0 2 1 = (1, 1) := by
     simpa only [DFP.FirstLeg.factors] using
       congrArg (fun y ↦ y.2.1) DFP.FirstLeg.factorsBase
-  have hfactorMap : ContDiffAt ℝ 1 factorMap (0, 2, 1) := by
-    rw [contDiffAt_pi]
-    intro i
-    fin_cases i
-    · dsimp only [factorMap, secondStepDisplacementFactor]
-      fun_prop (disch := norm_num [hspectralBase, hgradientBase])
-    · dsimp only [factorMap, secondStepDisplacementFactor]
-      fun_prop (disch := norm_num [hspectralBase, hgradientBase])
   have hfactorBaseNe : WithLp.toLp 2 (factorMap (0, 2, 1)) ≠
       (0 : EuclideanSpace ℝ (Fin 2)) := by
     intro hzero
     have hcoord := congrArg
       (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1) hzero
-    norm_num [factorMap, secondStepDisplacementFactor, hspectralBase,
-      hgradientBase] at hcoord
+    norm_num [factorMap, CenterCancellation.secondDisplacementFactor,
+      CenterCancellation.secondEnergyFactor_base, hspectralBase, hgradientBase] at hcoord
   have hfactorLp : ContDiffAt ℝ 1
       (fun z ↦ WithLp.toLp 2 (factorMap z)) (0, 2, 1) := by
     fun_prop
@@ -3672,7 +2987,7 @@ theorem slowCurveSecondStepRemainder (p h : ℝ → ℝ)
   have hscaled : EqModPow 7
       (fun ε ↦ ε ^ 2 * factorNorm (x ε))
       (fun ε ↦ ε ^ 2 * model ε) := by
-    have hlift := eqModPow_mul_pow_left (n := 5) (k := 2) hfactorModel
+    have hlift := EqModPow.mul_pow_left (n := 5) (k := 2) hfactorModel
     simpa only [Nat.reduceAdd] using hlift
   have hmetric00 : ContinuousAt
       (fun z : ℝ × ℝ × ℝ ↦
@@ -3698,8 +3013,8 @@ theorem slowCurveSecondStepRemainder (p h : ℝ → ℝ)
     simpa only [x] using hpullback
   have hfactorNormSqrt (ε : ℝ) : factorNorm (x ε) =
       Real.sqrt
-        ((secondStepDisplacementFactor ε (p ε) (h ε) 0) ^ 2 +
-          (secondStepDisplacementFactor ε (p ε) (h ε) 1) ^ 2) := by
+        ((CenterCancellation.secondDisplacementFactor ε (p ε) (h ε) 0) ^ 2 +
+          (CenterCancellation.secondDisplacementFactor ε (p ε) (h ε) 1) ^ 2) := by
     dsimp only [factorNorm, factorMap, x]
     simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]
   have hremainder := EqModPow.to_isBigO hscaled

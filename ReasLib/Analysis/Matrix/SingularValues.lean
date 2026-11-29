@@ -7,6 +7,7 @@ Authors: Wanli Ma
 module
 
 public import ReasLib.Analysis.InnerProductSpace.SingularValues
+public import ReasLib.Analysis.Matrix.Diag
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.InnerProductSpace.Trace
@@ -94,6 +95,8 @@ theorem l2_induced_matrix_norm_eq_sqrt_max_gram_eigenvalue
 end Matrix
 
 section
+
+open Matrix
 
 variable {m n : ℕ}
 
@@ -258,5 +261,171 @@ lemma sum_sq_singular_values_eq_trace_transpose_mul
     -- domain dimension.
     rw [Nat.min_eq_right hnm]
     exact htrace_n.symm
+
+noncomputable section
+
+/-- The rectangular diagonal matrix whose diagonal entries are the ordered singular values of a
+real `m × n` matrix. -/
+def singular_value_diagonal_matrix (X : Matrix (Fin m) (Fin n) ℝ) :
+    Matrix (Fin m) (Fin n) ℝ :=
+  Matrix.rectangularDiagonal (singular_value_function X)
+
+/-- The entries of `singular_value_diagonal_matrix X` are the ordered singular values of `X` on the
+common diagonal and `0` away from that diagonal. -/
+theorem singular_value_diagonal_matrix_apply (X : Matrix (Fin m) (Fin n) ℝ) (i : Fin m)
+    (j : Fin n) :
+    singular_value_diagonal_matrix X i j =
+      if h : i.1 = j.1 then
+        singular_value_function X ⟨i.1, Nat.lt_min.mpr ⟨i.2, h ▸ j.2⟩⟩
+      else 0 := by
+  -- This is the defining evaluation rule for the rectangular diagonal singular-value matrix.
+  rfl
+
+/-- Multiplying the transpose of the rectangular singular-value diagonal
+matrix of `X` with that of `Y` yields the diagonal matrix of pointwise singular-value products,
+followed by a zero tail when `n > min m n`. -/
+lemma singular_value_diagonal_matrix_transpose_mul
+    (X Y : Matrix (Fin m) (Fin n) ℝ) :
+    (singular_value_diagonal_matrix X)ᵀ * singular_value_diagonal_matrix Y =
+      Matrix.diagonal
+        (fun j : Fin n ↦
+          if h : j.1 < min m n then
+            singular_value_function X ⟨j.1, h⟩ * singular_value_function Y ⟨j.1, h⟩
+          else 0) := by
+  -- Compute the product entrywise and isolate the unique common diagonal contribution.
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    rw [Matrix.mul_apply]
+    by_cases hi : i.1 < m
+    · let ii : Fin m := ⟨i.1, hi⟩
+      rw [Fintype.sum_eq_single ii]
+      · -- On the diagonal, the unique surviving term is the matching singular-value product.
+        have hmin : i.1 < min m n := Nat.lt_min.mpr ⟨hi, i.2⟩
+        rw [Matrix.diagonal_apply, if_pos rfl]
+        simp [singular_value_diagonal_matrix, hmin, ii]
+      · intro k hk
+        -- Every nonmatching row index forces one of the rectangular diagonal entries to vanish.
+        have hk' : k.1 ≠ i.1 := by
+          intro hki
+          apply hk
+          ext
+          exact hki
+        simp [singular_value_diagonal_matrix, hk']
+    · have hk' : ∀ k : Fin m, k.1 ≠ i.1 := by
+        intro k hki
+        exact hi (hki ▸ k.2)
+      have hsum :
+          (∑ k : Fin m,
+              ((singular_value_diagonal_matrix X)ᵀ i k) *
+                singular_value_diagonal_matrix Y k i) = 0 := by
+        -- If the ambient column index lies past `m`, there is no matching row index at all.
+        apply Fintype.sum_eq_zero
+        intro k
+        simp [singular_value_diagonal_matrix, hk' k]
+      have hmin : ¬ i.1 < min m n := by
+        intro h
+        exact hi (Nat.lt_of_lt_of_le h (Nat.min_le_left _ _))
+      rw [Matrix.diagonal_apply, if_pos rfl]
+      simpa [hmin] using hsum
+  · rw [Matrix.diagonal_apply]
+    have hmul :
+        (((singular_value_diagonal_matrix X)ᵀ * singular_value_diagonal_matrix Y) i j) = 0 := by
+      rw [Matrix.mul_apply]
+      by_cases hi : i.1 < m
+      · let ii : Fin m := ⟨i.1, hi⟩
+        rw [Fintype.sum_eq_single ii]
+        · -- Off the diagonal, the candidate surviving term still vanishes because `i ≠ j`.
+          have hij' : ii.1 ≠ j.1 := by
+            intro h
+            apply hij
+            ext
+            simpa [ii] using h
+          simp [singular_value_diagonal_matrix, hij']
+        · intro k hk
+          have hk' : k.1 ≠ i.1 := by
+            intro hki
+            apply hk
+            ext
+            exact hki
+          simp [singular_value_diagonal_matrix, hk']
+      · have hk' : ∀ k : Fin m, k.1 ≠ i.1 := by
+          intro k hki
+          exact hi (hki ▸ k.2)
+        have hsum :
+            (∑ k : Fin m,
+                ((singular_value_diagonal_matrix X)ᵀ i k) *
+                  singular_value_diagonal_matrix Y k j) = 0 := by
+          -- Again, if the would-be matching row is unavailable, every term is forced to zero.
+          apply Fintype.sum_eq_zero
+          intro k
+          simp [singular_value_diagonal_matrix, hk' k]
+        simpa using hsum
+    rw [if_neg hij]
+    exact hmul
+
+/-- The trace pairing of two rectangular singular-value diagonal matrices
+is exactly the Euclidean dot product of their singular-value vectors. -/
+lemma trace_singular_value_diagonal_matrix_transpose_mul
+    (X Y : Matrix (Fin m) (Fin n) ℝ) :
+    Matrix.trace ((singular_value_diagonal_matrix X)ᵀ * singular_value_diagonal_matrix Y) =
+      dotProduct (singular_value_function X) (singular_value_function Y) := by
+  -- Rewrite the product as a diagonal matrix, then split off the zero tail beyond `min m n`.
+  let f : ℕ → ℝ := fun j ↦
+    if h : j < min m n then
+      singular_value_function X ⟨j, h⟩ * singular_value_function Y ⟨j, h⟩
+    else 0
+  rw [singular_value_diagonal_matrix_transpose_mul, Matrix.trace_diagonal, dotProduct]
+  have hmin : min m n ≤ n := Nat.min_le_right _ _
+  have hhead :
+      (∑ j ∈ Finset.range (min m n), f j) =
+        ∑ i : Fin (min m n), singular_value_function X i * singular_value_function Y i := by
+    -- On the genuine diagonal range, every `if` branch is the singular-value product.
+    have hfin :
+        (∑ i : Fin (min m n), f i) =
+          ∑ i : Fin (min m n), singular_value_function X i * singular_value_function Y i := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      show f i = singular_value_function X i * singular_value_function Y i
+      dsimp [f]
+      rw [if_pos i.2]
+    calc
+      (∑ j ∈ Finset.range (min m n), f j) = ∑ i : Fin (min m n), f i := by
+        exact (Fin.sum_univ_eq_sum_range f (min m n)).symm
+      _ = ∑ i : Fin (min m n), singular_value_function X i * singular_value_function Y i := hfin
+  have htail :
+      (∑ j ∈ Finset.Ico (min m n) n, f j) = 0 := by
+    -- Past `min m n`, the diagonal tail is identically zero.
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hj' : ¬ j < min m n := by
+      exact not_lt_of_ge (Finset.mem_Ico.mp hj).1
+    show f j = 0
+    simpa [f] using (dif_neg hj' : (if h : j < min m n then
+      singular_value_function X ⟨j, h⟩ * singular_value_function Y ⟨j, h⟩ else 0) = 0)
+  calc
+    (∑ i : Fin n, f i)
+      = ∑ j ∈ Finset.range n, f j := by
+          exact Fin.sum_univ_eq_sum_range f n
+    _ = (∑ j ∈ Finset.range (min m n), f j) +
+          (∑ j ∈ Finset.Ico (min m n) n, f j) := by
+              symm
+              exact Finset.sum_range_add_sum_Ico _ hmin
+    _ = ∑ i : Fin (min m n), singular_value_function X i * singular_value_function Y i := by
+          rw [hhead, htail, add_zero]
+
+/-- The Frobenius self-pairing `Tr(Xᵀ X)` is the self-dot-product of the
+ordered singular-value vector. -/
+lemma trace_transpose_mul_eq_dotProduct_singular_value_function
+    (X : Matrix (Fin m) (Fin n) ℝ) :
+    Matrix.trace (Xᵀ * X) =
+      dotProduct (singular_value_function X) (singular_value_function X) := by
+  -- Rewrite the singular-value square sum as a Euclidean self-pairing.
+  rw [dotProduct]
+  symm
+  simpa [pow_two, singular_value_function_apply] using
+    sum_sq_singular_values_eq_trace_transpose_mul X
+
+end
 
 end

@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Probability.Kernel.MeasureComp
 public import ReasLib.Probability.Kernel.SubMarkov
 public import Mathlib.Probability.Kernel.Invariance
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
@@ -7,7 +8,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public section
 
 open MeasureTheory
-open scoped ENNReal
+open scoped ENNReal ProbabilityTheory
 
 namespace ProbabilityTheory
 
@@ -61,6 +62,26 @@ variable {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]
   discreteMatrixKernel_singleton p y x
 
 end Singleton
+
+section Iteration
+
+variable {E : Type u} [MeasurableSpace E] [DiscreteMeasurableSpace E]
+
+/-- The `n`-step law obtained by evolving the initial distribution `μ` under the transition
+matrix `p`. -/
+@[expose] noncomputable def nStepLaw (p : E → E → ℝ≥0∞)
+    [IsMarkovKernel (discreteMatrixKernel p)] (μ : ProbabilityMeasure E) (n : ℕ) :
+    ProbabilityMeasure E :=
+  let κn := discreteMatrixKernel p ^ n
+  ⟨κn ∘ₘ (μ : Measure E), (κn.compProbabilityMeasure μ).property⟩
+
+/-- The underlying measure of the `n`-step law is the composition of the `n`th kernel power
+with the initial law. -/
+@[simp] theorem nStepLaw_toMeasure (p : E → E → ℝ≥0∞)
+    [IsMarkovKernel (discreteMatrixKernel p)] (μ : ProbabilityMeasure E) (n : ℕ) :
+    (nStepLaw p μ n : Measure E) = (discreteMatrixKernel p ^ n) ∘ₘ (μ : Measure E) := rfl
+
+end Iteration
 
 /-- A measure on a countable discrete measurable space is invariant under a matrix kernel
 exactly when the measure's singleton masses satisfy the column-balance equations. -/

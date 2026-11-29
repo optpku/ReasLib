@@ -2,10 +2,16 @@ module
 
 public import Mathlib.Computability.Reduce
 public import Mathlib.Computability.RE
+import Mathlib.Computability.Primrec.List
 
 @[expose] public section
 
 namespace Hilbert10
+
+/-- Pulling back a recursively enumerable predicate on `ℕ` along the computable projection
+from one-element tuples to their sole coordinate preserves recursive enumerability. -/
+theorem REPred.fin_one {R : ℕ → Prop} (hR : REPred R) : REPred fun v : Fin 1 → ℕ => R (v 0) :=
+  Partrec.comp hR ((Primrec.fin_app.comp Primrec.id (Primrec.const 0)).to_comp)
 
 /-- Recursive enumerability transfers backwards along a many-one reduction. -/
 theorem REPred.of_manyOneReducible {α β : Type*} [Primcodable α] [Primcodable β] {p : α → Prop}

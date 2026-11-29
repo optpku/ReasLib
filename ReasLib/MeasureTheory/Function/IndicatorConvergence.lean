@@ -325,6 +325,16 @@ public theorem typewriterSequence_tendstoInMean_not_ae :
       ¬ ∀ᵐ ω ∂typewriterMeasure, Tendsto (fun n ↦ typewriterSequence n ω) atTop (𝓝 (0 : ℝ)) :=
   ⟨typewriterSequence_tendstoInMean, typewriterSequence_not_tendstoAlmostEverywhere⟩
 
+/-- For Lebesgue measure restricted to `(0, 1]`, the typewriter sequence converges to zero
+in mean and hence on every finite-measure restriction in measure, but fails to converge to
+zero almost everywhere. -/
+public theorem typewriterSequence_tendstoInLocalMeasure_not_ae :
+    TendstoInMeasureOnFiniteMeasureSets typewriterMeasure typewriterSequence 0 ∧
+      ¬ ∀ᵐ ω ∂typewriterMeasure, Tendsto (fun n ↦ typewriterSequence n ω) atTop (𝓝 (0 : ℝ)) :=
+  ⟨tendstoInMeasureOnFiniteMeasureSets_of_mean typewriterMeasure
+      typewriterSequence_tendstoInMean_not_ae.1,
+    typewriterSequence_tendstoInMean_not_ae.2⟩
+
 /-- The sequence of indicator functions of the closed unit intervals `[n, n + 1]` on the real line. -/
 @[expose] public def escapingIndicatorSequence (n : ℕ) : ℝ → ℝ :=
   (Set.Icc (n : ℝ) (n + 1)).indicator (fun _ ↦ (1 : ℝ))
@@ -393,6 +403,23 @@ public theorem escapingIndicatorSequence_tendsto_ae_not_tendstoInMean :
       ¬ TendstoInMean volume escapingIndicatorSequence 0 :=
   ⟨escapingIndicatorSequence_tendstoAlmostEverywhere,
     escapingIndicatorSequence_not_tendstoInMean⟩
+
+/-- Each translated unit-interval indicator is almost everywhere strongly measurable for
+Lebesgue measure. -/
+private theorem escapingIndicatorSequence_aestronglyMeasurable (n : ℕ) :
+    AEStronglyMeasurable (escapingIndicatorSequence n) (volume : Measure ℝ) :=
+  (escapingIndicatorSequence_integrable n).aestronglyMeasurable
+
+/-- The translated unit-interval indicators converge to zero almost everywhere and hence in
+measure on every finite-measure restriction of Lebesgue measure, but fail to converge to zero
+in mean for Lebesgue measure on the whole real line. -/
+public theorem escapingIndicatorSequence_tendstoInLocalMeasure_not_mean :
+    TendstoInMeasureOnFiniteMeasureSets volume escapingIndicatorSequence 0 ∧
+      ¬ TendstoInMean volume escapingIndicatorSequence 0 :=
+  ⟨tendstoInMeasureOnFiniteMeasureSets_of_tendsto_ae volume
+      escapingIndicatorSequence_aestronglyMeasurable
+      escapingIndicatorSequence_tendsto_ae_not_tendstoInMean.1,
+    escapingIndicatorSequence_tendsto_ae_not_tendstoInMean.2⟩
 
 end
 

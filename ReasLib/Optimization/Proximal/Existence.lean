@@ -5,6 +5,7 @@ public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Analysis.Normed.Coercive
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Convex.Subdifferential.Existence
+public import ReasLib.Analysis.Convex.AffineMinorant
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
@@ -313,85 +314,6 @@ end
 section
 universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- A proper lower-semicontinuous convex extended-real-valued function admits a global affine minorant. -/
-lemma exists_affine_minorant_of_proper_closed_convex
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
-    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
-    ∃ l : E →L[ℝ] ℝ, ∃ c : ℝ, ∀ y, ((l y + c : ℝ) : EReal) ≤ f y := by
-  -- Separate a point strictly below the epigraph from the closed convex real epigraph.
-  rcases hf_proper.effective_domain_nonempty with ⟨x0, hx0_eff⟩
-  have hx0_top : f x0 ≠ ⊤ := (mem_effective_domain.mp hx0_eff).ne
-  have hx0_bot : f x0 ≠ ⊥ := hf_proper.ne_bot x0
-  let a : ℝ := (f x0).toReal - 1
-  have hx0_val : f x0 = (((f x0).toReal : ℝ) : EReal) := by
-    exact (EReal.coe_toReal hx0_top hx0_bot).symm
-  have hax : (a : EReal) < f x0 := by
-    rw [hx0_val]
-    dsimp [a]
-    exact_mod_cast sub_lt_self ((f x0).toReal) zero_lt_one
-  have hconv : Convex ℝ (realEpigraph f) := by
-    simpa [realEpigraph, is_convex_function] using hf_convex
-  have hclosed : IsClosed (realEpigraph f) :=
-    (lowerSemicontinuous_iff_isClosed_real_epigraph f).1 hf_closed
-  have hpoint_out : (x0, a) ∉ realEpigraph f := by
-    simpa [realEpigraph, not_le] using hax
-  obtain ⟨L, u, hLu, hLepi⟩ :=
-    geometric_hahn_banach_point_closed hconv hclosed hpoint_out
-  let l0 : E →L[ℝ] ℝ := L.comp (ContinuousLinearMap.inl ℝ E ℝ)
-  let k : ℝ := L (((0 : E), (1 : ℝ)))
-  have hk_eval (y : E) (t : ℝ) : L (y, t) = l0 y + k * t := by
-    have hk : (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t = k * t := by
-      calc
-        (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t = L (((0 : E), t)) := rfl
-        _ = L (t • (((0 : E), (1 : ℝ)))) := by simp
-        _ = t * L (((0 : E), (1 : ℝ))) := by
-          rw [ContinuousLinearMap.map_smul]
-          simp [smul_eq_mul]
-        _ = k * t := by simp [k, mul_comm]
-    calc
-      L (y, t) = (L.comp (ContinuousLinearMap.inl ℝ E ℝ)) y +
-          (L.comp (ContinuousLinearMap.inr ℝ E ℝ)) t := by
-            simpa using (ContinuousLinearMap.comp_inl_add_comp_inr L (y, t)).symm
-      _ = l0 y + k * t := by rw [hk]
-  have hx0_mem : (x0, (f x0).toReal) ∈ realEpigraph f := by
-    rw [realEpigraph]
-    change f x0 ≤ (((f x0).toReal : ℝ) : EReal)
-    rw [EReal.coe_toReal hx0_top hx0_bot]
-  have hk_pos : 0 < k := by
-    -- Evaluating the separator at the two points above `x0` forces a positive vertical coefficient.
-    have hsep : L (x0, a) < L (x0, (f x0).toReal) := hLu.trans (hLepi _ hx0_mem)
-    rw [hk_eval, hk_eval] at hsep
-    dsimp [a] at hsep
-    linarith
-  let l : E →L[ℝ] ℝ := -((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) • l0
-  let c : ℝ := (((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0 + a)
-  refine ⟨l, c, ?_⟩
-  intro y
-  by_cases hy_top : f y = ⊤
-  · simp [hy_top]
-  · have hy_bot : f y ≠ ⊥ := hf_proper.ne_bot y
-    have hy_mem : (y, (f y).toReal) ∈ realEpigraph f := by
-      rw [realEpigraph]
-      change f y ≤ (((f y).toReal : ℝ) : EReal)
-      rw [EReal.coe_toReal hy_top hy_bot]
-    have hsep : L (x0, a) < L (y, (f y).toReal) := hLu.trans (hLepi _ hy_mem)
-    rw [hk_eval, hk_eval] at hsep
-    have hreal : -(((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 y) +
-        ((((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0) + a) ≤ (f y).toReal := by
-      have hmul := mul_le_mul_of_nonneg_left hsep.le (inv_nonneg.mpr hk_pos.le)
-      have hk_ne : k ≠ 0 := by linarith
-      dsimp only
-      field_simp [hk_ne] at hmul ⊢
-      linarith
-    have hcoe : (((-(((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 y) +
-        ((((⟨k, hk_pos⟩ : PosReal)⁻¹ : ℝ) * l0 x0) + a) : ℝ)) : EReal) ≤
-        (((f y).toReal : ℝ) : EReal) :=
-      EReal.coe_le_coe hreal
-    have hy_val : f y = (((f y).toReal : ℝ) : EReal) := by
-      exact (EReal.coe_toReal hy_top hy_bot).symm
-    rw [hy_val]
-    simpa [l, c, EReal.coe_add] using hcoe
 
 /-- A global affine minorant yields a uniform lower bound for the Moreau penalized objective. -/
 

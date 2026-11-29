@@ -36,6 +36,26 @@ theorem realizedObjective_hasGradientAt_endpoint (orbit : DFP.TwoPhaseOrbit)
   exact HessianPerturbation.hasGradientAt_halfNormSq_sub_add C
     (bumpCorrection_hasGradientAt_endpoint orbit C G h_radius h_disjoint k)
 
+/-- For positive interpolation radii and pairwise disjoint closed interpolation
+balls, the realized objective has the prescribed gradient at each endpoint. -/
+theorem realizedObjective_hasEndpointGradientAt
+    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (G : ℝ)
+    (h_radius : ∀ n : ℕ, 0 < orbit.interpolationRadius C G n)
+    (h_disjoint : Set.univ.PairwiseDisjoint (fun n : ℕ ↦
+      Metric.closedBall (orbit.endpoint n)
+        (orbit.interpolationRadius C G n))) (k : ℕ) :
+    HasGradientAt (orbit.realizedObjective C G) (orbit.endpointGradient k)
+      (orbit.endpoint k) := by
+  have hraw := realizedObjective_hasGradientAt_endpoint orbit C G
+    h_radius h_disjoint k
+  have hvector :
+      orbit.endpoint k - C + orbit.endpointCorrection C k =
+        orbit.endpointGradient k := by
+    rw [endpointCorrection_def]
+    abel
+  rw [hvector] at hraw
+  exact hraw
+
 /-- The realized objective agrees with its translated quadratic part at every
 interpolation endpoint. -/
 theorem realizedObjective_endpoint (orbit : DFP.TwoPhaseOrbit)

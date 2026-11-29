@@ -58,10 +58,31 @@ theorem hasLaw_pmf (hX : HasDiscreteLaw μ X) : HasLaw X hX.pmf.toMeasure μ := 
   rw [heq]
   exact hp
 
+/-- Applying a measurable map `g` to a variable `X` with a discrete law pushes its canonical
+probability mass function forward by `PMF.map g`. -/
+theorem hasLaw_pmf_map {β : Type*} [MeasurableSpace β]
+    (hX : HasDiscreteLaw μ X) {g : α → β} (hg : Measurable g) :
+    HasLaw (g ∘ X) (PMF.map g hX.pmf).toMeasure μ :=
+  (HasLaw.mk hg.aemeasurable (PMF.toMeasure_map g hX.pmf hg)).comp hX.hasLaw_pmf
+
 /-- The recovered probability mass at `x` is the probability of the event `X = x` under `μ`. -/
 theorem pmf_apply (hX : HasDiscreteLaw μ X) (x : α) :
     hX.pmf x = μ {ω | X ω = x} :=
   rfl
+
+/-- If `X` has a discrete law in a countable dependent product with measurable coordinate
+singletons, its recovered mass at `x` is the probability that all coordinates equal those of
+`x`. -/
+theorem pmf_apply_pi {ι : Type*} [Countable ι] {β : ι → Type*}
+    [∀ i, MeasurableSpace (β i)] [∀ i, MeasurableSingletonClass (β i)]
+    {Y : Ω → ∀ i, β i} (hY : HasDiscreteLaw μ Y) (x : ∀ i, β i) :
+    hY.pmf x = μ {ω | ∀ i, Y ω i = x i} := by
+  simp only [pmf_apply, funext_iff]
+
+/-- The pushforward of `μ` by a variable `X` with a discrete law on a space with measurable
+singletons is the measure of its recovered probability mass function. -/
+theorem map_eq_pmf (hX : HasDiscreteLaw μ X) : Measure.map X μ = hX.pmf.toMeasure :=
+  hX.hasLaw_pmf.map_eq
 
 /-- If `X` has a discrete law under `μ` and its codomain has measurable singletons, the measures
 of the fibers of `X` sum to `1`. -/
@@ -80,6 +101,37 @@ theorem integral_eq_tsum {Y : Ω → ℝ} (hY : HasDiscreteLaw μ Y) (h_int : In
   simpa [smul_eq_mul, mul_comm] using PMF.integral_eq_tsum hY.pmf id h_int_pmf
 
 end HasDiscreteLaw
+
+section Pi
+
+variable {ι : Type*} [Fintype ι] {β : ι → Type*}
+    [∀ i, MeasurableSpace (β i)] [∀ i, MeasurableSingletonClass (β i)]
+    {μ : Measure Ω} {X : ∀ i, Ω → β i}
+
+/-- The canonical joint probability mass function of a finite independent family with a
+discrete joint law induces the product of the measures of its coordinate marginal PMFs. -/
+theorem iIndepFun.pmf_toMeasure_eq_pi_map (h : iIndepFun X μ)
+    (hX : HasDiscreteLaw μ (fun ω i ↦ X i ω)) :
+    hX.pmf.toMeasure = Measure.pi (fun i ↦ (PMF.map (Function.eval i) hX.pmf).toMeasure) :=
+  hX.map_eq_pmf.symm.trans
+    (h.hasLaw_pi (fun i ↦ hX.hasLaw_pmf_map (measurable_pi_apply i))).map_eq
+
+/-- At every tuple `x`, the canonical joint mass of a finite independent family with discrete
+joint law is the product of the coordinate marginal masses at `x i`. -/
+theorem iIndepFun.pmf_apply_eq_prod_map_eval (h : iIndepFun X μ)
+    (hX : HasDiscreteLaw μ (fun ω i ↦ X i ω)) (x : ∀ i, β i) :
+    hX.pmf x = ∏ i, PMF.map (Function.eval i) hX.pmf (x i) := by
+  calc
+    hX.pmf x = hX.pmf.toMeasure {x} :=
+      (hX.pmf.toMeasure_apply_singleton x (measurableSet_singleton x)).symm
+    _ = ∏ i, (PMF.map (Function.eval i) hX.pmf).toMeasure {x i} := by
+      rw [h.pmf_toMeasure_eq_pi_map hX, Measure.pi_singleton]
+    _ = ∏ i, PMF.map (Function.eval i) hX.pmf (x i) :=
+      Finset.prod_congr rfl fun i _ ↦
+        (PMF.map (Function.eval i) hX.pmf).toMeasure_apply_singleton (x i)
+          (measurableSet_singleton (x i))
+
+end Pi
 
 universe u
 

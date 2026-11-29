@@ -3,17 +3,111 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.RegularizedMax
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Real.Pointwise
+import Mathlib.Tactic.Continuity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 @[expose] public section
 
 noncomputable section
 
-open scoped BigOperators
+open scoped BigOperators Pointwise
 
 namespace ReasLib.Analysis.Convex.BoxSmoothing
 
 universe u v
+
+/-- For positive `c`, the supremum of `t * τ - (1 / 2) * μ * c * t ^ 2` on `[-1, 1]`
+equals `c` times the supremum of the quadratic on `[0, 1]` with linear coefficient
+`|τ| / c` and quadratic coefficient `-μ / 2`. -/
+lemma sSup_quadratic_Icc_eq_scaled (μ τ c : ℝ) (hc : 0 < c) :
+    sSup
+        ((fun t => t * τ - (1 / 2 : ℝ) * μ * c * t ^ (2 : ℕ)) '' Set.Icc (-1 : ℝ) 1) =
+      c *
+        sSup
+          ((fun γ => γ * (|τ| / c) - (1 / 2 : ℝ) * μ * γ ^ (2 : ℕ)) '' Set.Icc (0 : ℝ) 1) := by
+  classical
+  set g : ℝ → ℝ :=
+    fun t => t * τ - (1 / 2 : ℝ) * μ * c * t ^ (2 : ℕ)
+  set h : ℝ → ℝ :=
+    fun t => t * |τ| - (1 / 2 : ℝ) * μ * c * t ^ (2 : ℕ)
+  have hBdd_g : BddAbove (g '' Set.Icc (-1 : ℝ) 1) := by
+    have hcont : Continuous g := by
+      continuity
+    simpa using (isCompact_Icc.image hcont).bddAbove
+  have hBdd_h : BddAbove (h '' Set.Icc (0 : ℝ) 1) := by
+    have hcont : Continuous h := by
+      continuity
+    simpa using (isCompact_Icc.image hcont).bddAbove
+  have hne_g : (g '' Set.Icc (-1 : ℝ) 1).Nonempty := by
+    refine ⟨g 0, ?_⟩
+    exact ⟨0, by simp, rfl⟩
+  have hne_h : (h '' Set.Icc (0 : ℝ) 1).Nonempty := by
+    refine ⟨h 0, ?_⟩
+    exact ⟨0, by simp, rfl⟩
+  have hupper : sSup (g '' Set.Icc (-1 : ℝ) 1) ≤ sSup (h '' Set.Icc (0 : ℝ) 1) := by
+    refine csSup_le hne_g ?_
+    intro y hy
+    rcases hy with ⟨t, ht, rfl⟩
+    have ht' : -1 ≤ t ∧ t ≤ 1 := ht
+    have habs : |t| ≤ 1 := (abs_le).2 ht'
+    have htabs : |t| ∈ Set.Icc (0 : ℝ) 1 := ⟨abs_nonneg _, habs⟩
+    have h1 : t * τ ≤ |t| * |τ| := by
+      calc
+        t * τ ≤ |t * τ| := le_abs_self _
+        _ = |t| * |τ| := by simp [abs_mul]
+    have h2 : t ^ (2 : ℕ) = |t| ^ (2 : ℕ) := by
+      exact (sq_abs t).symm
+    have hle : g t ≤ h (|t|) := by
+      calc
+        g t = t * τ - (1 / 2 : ℝ) * μ * c * t ^ (2 : ℕ) := rfl
+        _ = t * τ - (1 / 2 : ℝ) * μ * c * |t| ^ (2 : ℕ) := by
+          rw [h2]
+        _ ≤ |t| * |τ| - (1 / 2 : ℝ) * μ * c * |t| ^ (2 : ℕ) := by
+          exact sub_le_sub_right h1 _
+        _ = h (|t|) := rfl
+    have hmem : h (|t|) ∈ (h '' Set.Icc (0 : ℝ) 1) := ⟨|t|, htabs, rfl⟩
+    exact le_trans hle (le_csSup hBdd_h hmem)
+  have hlower : sSup (h '' Set.Icc (0 : ℝ) 1) ≤ sSup (g '' Set.Icc (-1 : ℝ) 1) := by
+    refine csSup_le hne_h ?_
+    intro y hy
+    rcases hy with ⟨s, hs, rfl⟩
+    by_cases hτ : 0 ≤ τ
+    · have ht : s ∈ Set.Icc (-1 : ℝ) 1 := by
+        exact ⟨by linarith [hs.1], hs.2⟩
+      have hval : h s = g s := by
+        have hτ' : |τ| = τ := abs_of_nonneg hτ
+        simp [h, g, hτ', pow_two]
+      have hmem : g s ∈ (g '' Set.Icc (-1 : ℝ) 1) := ⟨s, ht, rfl⟩
+      exact hval ▸ le_csSup hBdd_g hmem
+    · have hτ' : |τ| = -τ := by
+        exact abs_of_neg (lt_of_not_ge hτ)
+      have ht : (-s) ∈ Set.Icc (-1 : ℝ) 1 := by
+        have hs0 : 0 ≤ s := hs.1
+        have hs1 : s ≤ 1 := hs.2
+        exact ⟨by linarith, by linarith⟩
+      have hval : h s = g (-s) := by
+        simp [h, g, hτ', pow_two]
+      have hmem : g (-s) ∈ (g '' Set.Icc (-1 : ℝ) 1) := ⟨-s, ht, rfl⟩
+      exact hval ▸ le_csSup hBdd_g hmem
+  have hsup : sSup (g '' Set.Icc (-1 : ℝ) 1) = sSup (h '' Set.Icc (0 : ℝ) 1) :=
+    le_antisymm hupper hlower
+  -- scale out `c`
+  set h' : ℝ → ℝ :=
+    fun γ => γ * (|τ| / c) - (1 / 2 : ℝ) * μ * γ ^ (2 : ℕ)
+  have hrewrite : h = fun γ => c * h' γ := by
+    funext γ
+    have hc' : c ≠ 0 := ne_of_gt hc
+    dsimp [h, h']
+    field_simp [hc']
+  change sSup (g '' Set.Icc (-1 : ℝ) 1) = c * sSup (h' '' Set.Icc (0 : ℝ) 1)
+  rw [hsup, hrewrite]
+  change sSup ((fun γ => c • h' γ) '' Set.Icc (0 : ℝ) 1) = _
+  rw [← Set.image_image, Set.image_smul]
+  simpa only [smul_eq_mul] using
+    (Real.sSup_smul_of_nonneg (a := c) hc.le (h' '' Set.Icc (0 : ℝ) 1))
 
 variable {ι : Type v}
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]

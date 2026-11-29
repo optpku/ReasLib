@@ -14,45 +14,62 @@ namespace ReasLib.Optimization.Duality
 
 universe u v
 
-/-- If `D₂` is positive and `μ₁ = lambda₁ * opNorm12 * √(D₂ / D₁)`, the first
-smoothing contribution `μ₁ * D₁` equals `lambda₁ * opNorm12 * √(D₁ * D₂)`. -/
+
+/-- At a feasible pair `(x, y)`, the infimum of the primal slice at `y` is bounded
+above by the supremum of the dual slice at `x`, provided the respective slices
+are bounded below and above. -/
+public theorem sInf_slice_le_sSup_slice {X : Type u} {Y : Type v}
+    {Q : Set X} {R : Set Y} (F : X → Y → ℝ) {x : X} {y : Y}
+    (hx : x ∈ Q) (hy : y ∈ R)
+    (hbelow : BddBelow ((fun z => F z y) '' Q))
+    (habove : BddAbove (F x '' R)) :
+    sInf ((fun z => F z y) '' Q) ≤ sSup (F x '' R) :=
+  (csInf_le hbelow ⟨x, hx, rfl⟩).trans (le_csSup habove ⟨y, hy, rfl⟩)
+
+/-- For positive `D₁` and `D₂`, scaling the first weighted ratio term by `D₁`
+replaces its square-root factor `√(D₂ / D₁)` with `√(D₁ * D₂)`. -/
 private lemma first_smoothing_contribution_eq
-    {D₁ D₂ lambda₁ μ₁ opNorm12 : ℝ}
-    (hD₂ : 0 < D₂)
-    (hμ₁ : μ₁ = lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) :
-    μ₁ * D₁ = lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) := by
-  -- Substitute the parametrization of `μ₁` and normalize the square root factor.
+    {D₁ D₂ lambda₁ opNorm12 : ℝ}
+    (_hD₁ : 0 < D₁) (hD₂ : 0 < D₂) :
+    (lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) * D₁ =
+      lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) := by
   calc
-    μ₁ * D₁ = (lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) * D₁ := by
-      rw [hμ₁]
-    _ = lambda₁ * opNorm12 * (Real.sqrt (D₂ / D₁) * D₁) := by
-      ring
+    (lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁)) * D₁ =
+        lambda₁ * opNorm12 * (Real.sqrt (D₂ / D₁) * D₁) := by
+      rw [mul_assoc]
     _ = lambda₁ * opNorm12 * Real.sqrt (D₂ * D₁) := by
       rw [Real.sqrt_div_mul_eq_sqrt_mul hD₂.le]
     _ = lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) := by
       rw [mul_comm D₂ D₁]
 
-/-- If `D₁` is positive and `μ₂ = lambda₂ * opNorm12 * √(D₁ / D₂)`, the second
-smoothing contribution `μ₂ * D₂` equals `lambda₂ * opNorm12 * √(D₁ * D₂)`. -/
+/-- For positive `D₁` and `D₂`, scaling the second weighted ratio term by `D₂`
+replaces its square-root factor `√(D₁ / D₂)` with `√(D₁ * D₂)`. -/
 private lemma second_smoothing_contribution_eq
-    {D₁ D₂ lambda₂ μ₂ opNorm12 : ℝ}
-    (hD₁ : 0 < D₁)
-    (hμ₂ : μ₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) :
-    μ₂ * D₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := by
-  -- Substitute the parametrization of `μ₂` and normalize the symmetric square root factor.
+    {D₁ D₂ lambda₂ opNorm12 : ℝ}
+    (hD₁ : 0 < D₁) (_hD₂ : 0 < D₂) :
+    (lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) * D₂ =
+      lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := by
   calc
-    μ₂ * D₂ = (lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) * D₂ := by
-      rw [hμ₂]
-    _ = lambda₂ * opNorm12 * (Real.sqrt (D₁ / D₂) * D₂) := by
-      ring
+    (lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) * D₂ =
+        lambda₂ * opNorm12 * (Real.sqrt (D₁ / D₂) * D₂) := by
+      rw [mul_assoc]
     _ = lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := by
       rw [Real.sqrt_div_mul_eq_sqrt_mul hD₁.le]
 
--- Proof sketch: substitute the defining formulas for `μ₁` and `μ₂` into the assumed duality-gap
--- bound, use `D₁ > 0` and `D₂ > 0` to simplify
--- `Real.sqrt (D₂ / D₁) * D₁ = Real.sqrt (D₁ * D₂)` and
--- `Real.sqrt (D₁ / D₂) * D₂ = Real.sqrt (D₁ * D₂)`, and then factor the common term
--- `opNorm12 * Real.sqrt (D₁ * D₂)`.
+/-- For positive `D₁` and `D₂`, the smoothing parameters
+`μ₁ = lambda₁ * opNorm12 * √(D₂ / D₁)` and `μ₂ = lambda₂ * opNorm12 * √(D₁ / D₂)`
+give the budget `μ₁ * D₁ + μ₂ * D₂ = (lambda₁ + lambda₂) * opNorm12 * √(D₁ * D₂)`. -/
+public theorem smoothing_budget_eq_geometric_mean
+    {D₁ D₂ lambda₁ lambda₂ μ₁ μ₂ opNorm12 : ℝ}
+    (hD₁ : 0 < D₁) (hD₂ : 0 < D₂)
+    (hμ₁ : μ₁ = lambda₁ * opNorm12 * Real.sqrt (D₂ / D₁))
+    (hμ₂ : μ₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂)) :
+    μ₁ * D₁ + μ₂ * D₂ = (lambda₁ + lambda₂) * opNorm12 * Real.sqrt (D₁ * D₂) := by
+  -- Normalize both contributions to the same geometric-mean scale and factor it out.
+  rw [hμ₁, hμ₂, first_smoothing_contribution_eq hD₁ hD₂,
+    second_smoothing_contribution_eq hD₁ hD₂]
+  ring
+
 /-- For positive `D₁` and `D₂`, suppose the smoothing parameters are
 `μ₁ = lambda₁ * opNorm12 * √(D₂ / D₁)` and
 `μ₂ = lambda₂ * opNorm12 * √(D₁ / D₂)`. If the pointwise primal-dual gap
@@ -67,16 +84,8 @@ public theorem gap_le_symmetric_smoothing_bound
     (hμ₂ : μ₂ = lambda₂ * opNorm12 * Real.sqrt (D₁ / D₂))
     (hgap : f xBar - φ uBar ≤ μ₁ * D₁ + μ₂ * D₂) :
     f xBar - φ uBar ≤ (lambda₁ + lambda₂) * opNorm12 * Real.sqrt (D₁ * D₂) := by
-  -- Rewrite both smoothing contributions to the same geometric-mean scale.
-  rw [first_smoothing_contribution_eq hD₂ hμ₁,
-    second_smoothing_contribution_eq hD₁ hμ₂] at hgap
-  -- Factor the common term `opNorm12 * √(D₁ D₂)` from the budget.
-  calc
-    f xBar - φ uBar
-        ≤ lambda₁ * opNorm12 * Real.sqrt (D₁ * D₂) +
-            lambda₂ * opNorm12 * Real.sqrt (D₁ * D₂) := hgap
-    _ = (lambda₁ + lambda₂) * opNorm12 * Real.sqrt (D₁ * D₂) := by
-      ring
+  rw [smoothing_budget_eq_geometric_mean hD₁ hD₂ hμ₁ hμ₂] at hgap
+  exact hgap
 
 variable {E : Type u} {U : Type v} {α : Type*} [AddCommGroup α] [Preorder α]
   [AddLeftMono α] [AddRightMono α]

@@ -57,4 +57,15 @@ theorem trace_diagonal_mul_mul_eq_sum_sq_of_isSymm
       ∑ i, ∑ j, v i * (K i j) ^ (2 : ℕ) * w j := by
   simpa only [hK.eq] using trace_diagonal_mul_mul_transpose_eq_sum_sq v w K
 
+/-- Reindexing a square matrix along an equivalence preserves its trace. -/
+lemma trace_reindex
+    {α β R : Type*} [Fintype α] [Fintype β] [AddCommMonoid R]
+    (e : α ≃ β) (M : Matrix α α R) :
+    Matrix.trace (Matrix.reindex e e M) = Matrix.trace M := by
+  -- Expand the trace and transport the finite sum across the index equivalence.
+  unfold Matrix.trace
+  classical
+  rw [Fintype.sum_equiv e]
+  simp [Matrix.reindex_apply]
+
 end Matrix

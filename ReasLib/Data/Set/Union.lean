@@ -1,0 +1,31 @@
+module
+
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Data.Set.Lattice
+
+public section
+
+/-- If every `x i` belongs to the union of the sets `C j`, there is a family of indices
+selecting a set containing each `x i`. -/
+lemma Set.exists_index_family_of_mem_iUnion {α ι I : Type*} {C : I → Set α}
+    {x : ι → α} (hx : ∀ i, x i ∈ ⋃ j, C j) :
+    ∃ f : ι → I, ∀ i, x i ∈ C (f i) :=
+  Classical.skolem.mp fun i => Set.mem_iUnion.1 (hx i)
+
+/-- Removing empty members from a finite family of sets preserves its union. -/
+lemma Set.iUnion_filter_nonempty_eq_iUnion
+    {α ι : Type*} (s : Finset ι)
+    (P : ι → Set α)
+    [DecidablePred fun i ↦ (P i).Nonempty] :
+    (⋃ i ∈ s.filter (fun i ↦ (P i).Nonempty), P i) = ⋃ i ∈ s, P i := by
+  ext x
+  constructor
+  · intro hx
+    rcases Set.mem_iUnion.1 hx with ⟨i, hx⟩
+    rcases Set.mem_iUnion.1 hx with ⟨hi, hxi⟩
+    exact Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨(Finset.mem_filter.1 hi).1, hxi⟩⟩
+  · intro hx
+    rcases Set.mem_iUnion.1 hx with ⟨i, hx⟩
+    rcases Set.mem_iUnion.1 hx with ⟨hi, hxi⟩
+    have hnonempty : (P i).Nonempty := ⟨x, hxi⟩
+    exact Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨Finset.mem_filter.2 ⟨hi, hnonempty⟩, hxi⟩⟩

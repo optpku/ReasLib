@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Calculus.LineDeriv.Iterated
 public import ReasLib.Analysis.Calculus.Gradient.LineDeriv
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
+import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.FinCases
@@ -22,7 +23,7 @@ public section
 
 noncomputable section
 
-universe u
+universe u v
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -53,6 +54,16 @@ private theorem secondDirectionalDerivative_eq_deriv_lineDerivProfile
   congr 1
   funext t
   exact deriv_directionalSlice_eq_lineDeriv_shift f x u t
+
+/-- At an interior point of `Q`, the affine line in any fixed direction stays in
+`interior Q` for all parameters sufficiently close to zero. -/
+theorem lineMap_eventually_mem_interior
+    {Q : Set H} {x : H} (hx : x ∈ interior Q) (u : H) :
+    ∀ᶠ t : ℝ in nhds (0 : ℝ), x + t • u ∈ interior Q := by
+  have hline : Continuous (fun t : ℝ ↦ x + t • u) :=
+    continuous_const.add (continuous_id.smul continuous_const)
+  exact hline.continuousAt.eventually_mem
+    (isOpen_interior.mem_nhds (by simpa only [zero_smul, add_zero] using hx))
 
 variable [CompleteSpace H]
 
@@ -108,6 +119,38 @@ theorem secondDirectionalDerivative_eq_hessian_quadratic_form
       simpa only [zero_smul, add_zero] using
         (ReasLib.iteratedDeriv_comp_add_smul (n := 2) (t := 0) hcont₀)
     _ = inner ℝ u (hessian f x u) := iteratedFDerivTwo_eq_hessian_quadratic_form hcont
+
+/-- At a `C³` point of a real scalar field, the first three derivatives of its
+directional slice at zero are the gradient pairing, the Hessian quadratic form, and the
+third directional derivative. -/
+theorem directionalSliceDerivativesAtZero_eq_ambientOwners
+    {F : H → ℝ} {x u : H} (hFx : ContDiffAt ℝ 3 F x) :
+    deriv (directionalSlice F x u) 0 = inner ℝ (∇ F x) u ∧
+      iteratedDeriv 2 (directionalSlice F x u) 0 = inner ℝ u (hessian F x u) ∧
+      iteratedDeriv 3 (directionalSlice F x u) 0 = thirdDirectionalDerivative F x u := by
+  have hdiff : DifferentiableAt ℝ F x := hFx.differentiableAt (by norm_num)
+  refine ⟨?_, ?_, rfl⟩
+  · rw [← lineDeriv_eq_deriv_directionalSlice]
+    exact DifferentiableAt.lineDeriv_eq_inner_gradient F x u hdiff
+  · exact secondDirectionalDerivative_eq_hessian_quadratic_form (hFx.of_le (by norm_num))
+
+/-- If `f` is `C²` at `g x`, then the Hessian quadratic form of its continuous affine
+pullback `f ∘ g` at `x` along `u` equals that of `f` at `g x` along `g.contLinear u`. -/
+theorem hessianQuadraticForm_comp_affine
+    {E : Type u} {E₁ : Type v}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁] [CompleteSpace E₁]
+    (f : E₁ → ℝ) (g : E →ᴬ[ℝ] E₁) (x u : E) (hf : ContDiffAt ℝ 2 f (g x)) :
+    inner ℝ u (hessian (f ∘ g) x u) =
+      inner ℝ (g.contLinear u) (hessian f (g x) (g.contLinear u)) := by
+  have hcomp : ContDiffAt ℝ 2 (f ∘ g) x := hf.comp x g.contDiff.contDiffAt
+  calc
+    inner ℝ u (hessian (f ∘ g) x u) = secondDirectionalDerivative (f ∘ g) x u :=
+      (secondDirectionalDerivative_eq_hessian_quadratic_form hcomp).symm
+    _ = secondDirectionalDerivative f (g x) (g.contLinear u) := by
+      simp only [secondDirectionalDerivative, directionalSlice_comp_affine]
+    _ = inner ℝ (g.contLinear u) (hessian f (g x) (g.contLinear u)) :=
+      secondDirectionalDerivative_eq_hessian_quadratic_form hf
 
 /-- On an open domain where `f` is `C³`, the first directional
 derivative at `x ∈ dom` is the gradient pairing `⟪∇ f(x), u⟫`. -/

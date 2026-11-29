@@ -94,6 +94,56 @@ theorem IsColumnHermiteNormalForm.trailing_zero
   rcases hA with ⟨r, h, hzero, _⟩
   exact ⟨r, h, hzero⟩
 
+/-- Positive scalar rescaling preserves column Hermite normal form. -/
+theorem IsColumnHermiteNormalForm.smul_pos
+    {A : Matrix (Fin m) (Fin n) ℚ} {q : ℚ}
+    (hq : 0 < q)
+    (hA : A.IsColumnHermiteNormalForm) :
+    (q • A).IsColumnHermiteNormalForm := by
+  rw [Matrix.isColumnHermiteNormalForm_iff_exists_block] at hA ⊢
+  rcases hA with ⟨r, h, D, hblock, htri, hdiag, hsub⟩
+  refine ⟨r, h, q • D, ?_, ?_, ?_, ?_⟩
+  · -- The same block decomposition works after scaling every entry by `q`.
+    change q • (Matrix.reindex (Equiv.refl (Fin m)) ((finCongr h).trans finSumFinEquiv.symm) A) =
+      Matrix.fromCols (q • D) 0
+    rw [hblock]
+    ext i j
+    cases j with
+    | inl j =>
+        simp
+    | inr j =>
+        simp
+  · -- Positive scaling preserves lower triangularity because zero entries stay zero.
+    intro i j hij
+    simp [htri hij]
+  · -- The diagonal stays positive after multiplying by a positive scalar.
+    intro i
+    exact mul_pos hq (hdiag i)
+  · -- The reduced subdiagonal inequalities scale by the same positive factor.
+    intro i j hij
+    rcases hsub i j hij with ⟨hij_nonneg, hij_lt⟩
+    exact ⟨mul_nonneg hq.le hij_nonneg, mul_lt_mul_of_pos_left hij_lt hq⟩
+
+/-- A matrix with no rows is already in column Hermite normal form. -/
+lemma isColumnHermiteNormalForm_finZero
+    (A : Matrix (Fin 0) (Fin n) ℚ) :
+    A.IsColumnHermiteNormalForm := by
+  -- Expanding the predicate leaves only empty-index obligations.
+  rw [Matrix.isColumnHermiteNormalForm_iff_exists_block]
+  refine ⟨n, by simp, 0, ?_, ?_, ?_, ?_⟩
+  · -- There are no rows, so the reindexed matrix is forced.
+    ext i
+    exact Fin.elim0 i
+  · -- Lower triangularity is vacuous on the empty index type.
+    intro i j hij
+    exact Fin.elim0 i
+  · -- There is no diagonal to check.
+    intro i
+    exact Fin.elim0 i
+  · -- The reduced subdiagonal condition is also vacuous.
+    intro i j hij
+    exact Fin.elim0 i
+
 end ColumnHermite
 
 end Matrix

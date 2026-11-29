@@ -24,7 +24,7 @@ lemma Set.mem_metricProjection_iff_norm (X : Set E) (u v : E) :
 def projection_mapping (C : Set E) : E → Set E :=
   fun x ↦ {y | y ∈ C ∧ IsMinOn (fun z ↦ ‖z - x‖) C y}
 
-notation "P[" C "]" => projection_mapping C
+notation (name := reasLibNormedProjectionTerm) (priority := low) "P[" C "]" => projection_mapping C
 
 -- Proof sketch: unfold `projection_mapping`; membership in `P[C] x` is definitionally the
 -- conjunction that `y ∈ C` and that `y` minimizes the distance from `x` over `C`.

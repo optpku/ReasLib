@@ -207,3 +207,23 @@ theorem sInf_image_coe_ennreal (S : Set ENNReal) :
   exact hImage.sInf_eq
 
 end EReal
+
+/-- Adding a finite real constant commutes with an indexed infimum in `EReal`,
+including over an empty index. -/
+lemma iInf_add_real_eq {E : Sort*} (g : E → EReal) (c : ℝ) :
+    (⨅ y, g y) + (c : EReal) = ⨅ y, g y + c := by
+  -- Pull the finite additive term through the infimum using continuity of `z ↦ z + c`.
+  let F : EReal → EReal × EReal := fun z ↦ (z, c)
+  have hF : ContinuousAt F (⨅ y, g y) := by
+    exact continuousAt_id.prodMk continuousAt_const
+  have hAdd : ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2) (F (⨅ y, g y)) := by
+    simpa [F] using
+      EReal.continuousAt_add (p := (⨅ y, g y, (c : EReal)))
+        (Or.inr (EReal.coe_ne_bot _))
+        (Or.inr (EReal.coe_ne_top _))
+  have hmono : Monotone (fun z : EReal ↦ z + c) := by
+    intro a b hab
+    simpa [add_comm] using add_le_add_left hab ((c : ℝ) : EReal)
+  simpa only [Function.comp_def] using
+    Monotone.map_iInf_of_continuousAt (g := g) (ContinuousAt.comp hAdd hF) hmono
+      (EReal.top_add_of_ne_bot (EReal.coe_ne_bot c))

@@ -30,6 +30,10 @@ namespace ADMM.FiniteMemory.Reconstruction
 @[simp] theorem caseOne_zeta :
     caseOne.zeta = (1 / 1000) := rfl
 
+/-- Selecting the lower endpoint of the memory-two certificate gives `3 / 2`. -/
+@[simp] theorem caseOne_endpointGamma_lower :
+    endpointGamma caseOne .lower = (3 / 2) := rfl
+
 /-- Selecting the upper endpoint of the memory-two certificate gives `17 / 10`. -/
 @[simp] theorem caseOne_endpointGamma_upper :
     endpointGamma caseOne .upper = (17 / 10) := rfl
@@ -177,6 +181,70 @@ namespace ADMM.FiniteMemory.Reconstruction
 /-- The upper-endpoint principal block of `caseOne` at row `(1, 1)` and column `(1, 1)`. -/
 @[simp] theorem caseOne_upperTriangleMatrix_upper_3_3 :
     upperTriangleMatrix caseOne .upper (1, 1) (1, 1) = (99700954 / 1000000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 0)` and column `(0, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_0_0 :
+    upperTriangleMatrix caseOne .lower (0, 0) (0, 0) = (8350767 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 0)` and column `(0, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_0_1 :
+    upperTriangleMatrix caseOne .lower (0, 0) (0, 1) = (-8831839 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 0)` and column `(1, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_0_2 :
+    upperTriangleMatrix caseOne .lower (0, 0) (1, 0) = (-5429368 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 0)` and column `(1, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_0_3 :
+    upperTriangleMatrix caseOne .lower (0, 0) (1, 1) = (7013879 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 1)` and column `(0, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_1_0 :
+    upperTriangleMatrix caseOne .lower (0, 1) (0, 0) = (-8831839 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 1)` and column `(0, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_1_1 :
+    upperTriangleMatrix caseOne .lower (0, 1) (0, 1) = (8422643 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 1)` and column `(1, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_1_2 :
+    upperTriangleMatrix caseOne .lower (0, 1) (1, 0) = (8469609 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(0, 1)` and column `(1, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_1_3 :
+    upperTriangleMatrix caseOne .lower (0, 1) (1, 1) = (-2429443 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 0)` and column `(0, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_2_0 :
+    upperTriangleMatrix caseOne .lower (1, 0) (0, 0) = (-5429368 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 0)` and column `(0, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_2_1 :
+    upperTriangleMatrix caseOne .lower (1, 0) (0, 1) = (8469609 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 0)` and column `(1, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_2_2 :
+    upperTriangleMatrix caseOne .lower (1, 0) (1, 0) = (9089044 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 0)` and column `(1, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_2_3 :
+    upperTriangleMatrix caseOne .lower (1, 0) (1, 1) = (-6820664 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 1)` and column `(0, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_3_0 :
+    upperTriangleMatrix caseOne .lower (1, 1) (0, 0) = (7013879 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 1)` and column `(0, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_3_1 :
+    upperTriangleMatrix caseOne .lower (1, 1) (0, 1) = (-2429443 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 1)` and column `(1, 0)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_3_2 :
+    upperTriangleMatrix caseOne .lower (1, 1) (1, 0) = (-6820664 / 100000000) := rfl
+
+/-- The lower-endpoint principal block of `caseOne` at row `(1, 1)` and column `(1, 1)`. -/
+@[simp] theorem caseOne_upperTriangleMatrix_lower_3_3 :
+    upperTriangleMatrix caseOne .lower (1, 1) (1, 1) = (10436193 / 100000000) := rfl
 
 /-- The lower parameter endpoint of the memory-six certificate is `17 / 10`. -/
 @[simp] theorem caseTwo_gammaLower :

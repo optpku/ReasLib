@@ -2,6 +2,10 @@ module
 
 public import ReasLib.Probability.ConvergenceInDistribution
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Probability.Moments.Basic
+public import ReasLib.MeasureTheory.Measure.UniformIntegrable
+import Mathlib.MeasureTheory.Measure.Portmanteau
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -399,5 +403,279 @@ theorem TendstoInDistribution.tendsto_lintegral_abs_rpow_of_bounded_moment
 
 
 end
+
+open ProbabilityTheory
+
+/-- Lower absolute powers are pointwise dominated by
+`1 + |x| ^ r` when `0 ≤ s ≤ r`. -/
+private lemma absRpow_le_one_add_absRpow {s r x : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r) :
+    |x| ^ s ≤ 1 + |x| ^ r := by
+  rcases le_or_gt |x| 1 with hx | hx
+  · calc
+      |x| ^ s ≤ 1 := Real.rpow_le_one (abs_nonneg x) hx hs
+      _ ≤ 1 + |x| ^ r := by
+        exact le_add_of_nonneg_right (Real.rpow_nonneg (abs_nonneg x) r)
+  · calc
+      |x| ^ s ≤ |x| ^ r := Real.rpow_le_rpow_of_exponent_le hx.le hsr
+      _ ≤ 1 + |x| ^ r := le_add_of_nonneg_left zero_le_one
+
+namespace ProbabilityMeasure
+
+/-- For a probability law on `ℝ` and `0 ≤ s ≤ r`, the extended `s`th absolute
+moment is at most one plus the extended `r`th absolute moment. -/
+theorem lintegral_abs_rpow_le_one_add
+    {s r : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r) (η : ProbabilityMeasure ℝ) :
+    ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(η : Measure ℝ) ≤
+      1 + ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(η : Measure ℝ) := by
+  -- Proof comment: dominate pointwise by `1 + |x| ^ r` and then integrate that explicit sum.
+  refine le_trans (lintegral_mono fun x ↦ ENNReal.ofReal_le_ofReal <|
+    absRpow_le_one_add_absRpow hs hsr) ?_
+  have hsplit :
+      (fun x : ℝ ↦ ENNReal.ofReal (1 + |x| ^ r)) =
+        fun x ↦ (1 : ℝ≥0∞) + ENNReal.ofReal (|x| ^ r) := by
+    funext x
+    have hnonneg : 0 ≤ |x| ^ r := Real.rpow_nonneg (abs_nonneg x) r
+    calc
+      ENNReal.ofReal (1 + |x| ^ r) = ENNReal.ofReal (|x| ^ r + 1) := by ring_nf
+      _ = ENNReal.ofReal (|x| ^ r) + 1 := by
+            simpa using ENNReal.ofReal_add hnonneg zero_le_one
+      _ = 1 + ENNReal.ofReal (|x| ^ r) := by rw [add_comm]
+  have hmeas :
+      Measurable (fun x : ℝ ↦ ENNReal.ofReal (|x| ^ r)) :=
+    (continuous_abs.rpow_const fun _ ↦ Or.inr (hs.trans hsr)).measurable.ennreal_ofReal
+  rw [hsplit, lintegral_add_right _ hmeas]
+  simp
+
+/-- A uniform `r`th absolute-moment bound for a sequence of real probability laws
+implies uniform integrability of `x ↦ |x| ^ s` for every `0 < s < r`. -/
+theorem uniformIntegrableWrt_abs_rpow_of_bounded_moment
+    {s r : ℝ} {μs : ℕ → ProbabilityMeasure ℝ} (hs : 0 < s) (hsr : s < r)
+    (hbound :
+      sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ)) < ⊤) :
+    UniformIntegrableWrt (fun x : ℝ ↦ |x| ^ s) μs := by
+  let B : ℝ≥0∞ :=
+    sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ))
+  refine (uniformIntegrableWrt_iff).2 ?_
+  intro ε hε
+  let A : ℝ := ((B.toReal + 1) / ε) ^ (1 / (r - s))
+  have hA_pos : 0 < A := by
+    dsimp [A]
+    positivity
+  let a : {a : ℝ // 0 < a} := ⟨A ^ s, by positivity⟩
+  refine ⟨a, ?_⟩
+  have hmeas_r (n : ℕ) :
+      AEMeasurable (fun x : ℝ ↦ ENNReal.ofReal (|x| ^ r)) (μs n : Measure ℝ) :=
+    Measurable.aemeasurable
+      (continuous_abs.rpow_const fun _ ↦ Or.inr (hs.le.trans hsr.le)).measurable.ennreal_ofReal
+  have hA_pow :
+      A ^ (s - r) = ε / (B.toReal + 1) := by
+    dsimp [A]
+    have hbase : 0 < (B.toReal + 1) / ε := by positivity
+    have hsub_eq_neg : s - r = -(r - s) := by ring
+    have hexp : (1 / (r - s)) * (s - r) = (-1 : ℝ) := by
+      rw [hsub_eq_neg]
+      field_simp [show r - s ≠ 0 by linarith]
+    calc
+      (((B.toReal + 1) / ε) ^ (1 / (r - s))) ^ (s - r)
+          = ((B.toReal + 1) / ε) ^ ((1 / (r - s)) * (s - r)) := by
+              rw [Real.rpow_mul hbase.le]
+      _ = ((B.toReal + 1) / ε) ^ (-1 : ℝ) := by
+            rw [hexp]
+      _ = ε / (B.toReal + 1) := by
+            rw [Real.rpow_neg hbase.le, Real.rpow_one]
+            field_simp [show (B.toReal + 1) ≠ 0 by positivity, hε.ne']
+  have hA_tail :
+      A ^ (s - r) * (B.toReal + 1) ≤ ε := by
+    calc
+      A ^ (s - r) * (B.toReal + 1) = (ε / (B.toReal + 1)) * (B.toReal + 1) := by
+        rw [hA_pow]
+      _ = ε := by
+        field_simp [show (B.toReal + 1) ≠ 0 by positivity]
+      _ ≤ ε := le_rfl
+  intro n
+  have hBmem :
+      ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ) ≤ B := by
+    exact le_csSup ⟨⊤, fun _ _ ↦ le_top⟩ (Set.mem_range_self n)
+  have htail_pointwise :
+      ∀ x : ℝ,
+        ENNReal.ofReal |(|x| ^ s)| ≤
+          ENNReal.ofReal (A ^ (s - r)) * ENNReal.ofReal (|x| ^ r)
+            ∨ |x| ^ s ≤ A ^ s := by
+    intro x
+    by_cases hxA : A ≤ |x|
+    · left
+      have hle : |x| ^ s ≤ A ^ (s - r) * |x| ^ r :=
+        rpow_le_cutoff_mul_rpow hA_pos hsr hxA
+      have hnonneg : 0 ≤ |x| ^ s := Real.rpow_nonneg (abs_nonneg x) s
+      rw [abs_of_nonneg hnonneg]
+      calc
+        ENNReal.ofReal (|x| ^ s) ≤ ENNReal.ofReal (A ^ (s - r) * |x| ^ r) :=
+          ENNReal.ofReal_le_ofReal hle
+        _ = ENNReal.ofReal (A ^ (s - r)) * ENNReal.ofReal (|x| ^ r) := by
+          rw [ENNReal.ofReal_mul (by positivity)]
+    · right
+      exact Real.rpow_le_rpow (abs_nonneg x) (le_of_not_ge hxA) hs.le
+  have htail_meas :
+      MeasurableSet {x : ℝ | a.1 < |(|x| ^ s)|} := by
+    exact
+      measurableSet_lt measurable_const
+        (continuous_abs.rpow_const fun _ ↦ Or.inr hs.le).measurable.norm
+  calc
+    ∫⁻ x in {x | a.1 < |(|x| ^ s)|}, ENNReal.ofReal |(|x| ^ s)| ∂(μs n : Measure ℝ)
+      ≤ ∫⁻ x in {x | a.1 < |(|x| ^ s)|},
+          ENNReal.ofReal (A ^ (s - r)) * ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ) := by
+            refine lintegral_mono_ae ?_
+            rw [ae_restrict_iff' htail_meas]
+            refine Filter.Eventually.of_forall ?_
+            intro x hx
+            rcases htail_pointwise x with hdom | hsmall
+            · exact hdom
+            ·
+              have hnonneg : 0 ≤ |x| ^ s := Real.rpow_nonneg (abs_nonneg x) s
+              have hx' : A ^ s < |x| ^ s := by
+                simpa [a, abs_of_nonneg hnonneg] using hx
+              exact (not_lt_of_ge hsmall hx').elim
+    _ ≤ ∫⁻ x,
+          ENNReal.ofReal (A ^ (s - r)) * ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ) := by
+            exact lintegral_mono' Measure.restrict_le_self le_rfl
+    _ = ENNReal.ofReal (A ^ (s - r)) *
+          ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(μs n : Measure ℝ) := by
+            rw [lintegral_const_mul'' _ (hmeas_r n)]
+    _ ≤ ENNReal.ofReal (A ^ (s - r)) * B := by
+          gcongr
+    _ ≤ ENNReal.ofReal (A ^ (s - r)) * ENNReal.ofReal (B.toReal + 1) := by
+          gcongr
+          calc
+            B = ENNReal.ofReal B.toReal := by
+              symm
+              exact ENNReal.ofReal_toReal hbound.ne
+            _ ≤ ENNReal.ofReal (B.toReal + 1) := by
+              exact ENNReal.ofReal_le_ofReal (by linarith)
+    _ = ENNReal.ofReal (A ^ (s - r) * (B.toReal + 1)) := by
+          rw [← ENNReal.ofReal_mul (by positivity)]
+    _ ≤ ENNReal.ofReal ε := ENNReal.ofReal_le_ofReal hA_tail
+
+variable {ν : ℕ → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ} {r : ℝ}
+variable (φ : ℕ ↪o ℕ)
+
+/-- If a subsequence of probability laws on `ℝ` converges weakly and the whole
+sequence has uniformly bounded `r`th absolute moments, the weak limit has a finite `s`th
+absolute moment for every `0 < s < r`. -/
+theorem integrable_abs_rpow_of_subseq_of_bounded_moment
+    (h_tendsto : Tendsto (fun l ↦ ν (φ l)) atTop (𝓝 μ))
+    (hbound :
+      sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(ν n : Measure ℝ)) < ⊤)
+    {s : ℝ} (hs : 0 < s) (hsr : s < r) :
+    Integrable (fun x : ℝ ↦ |x| ^ s) (μ : Measure ℝ) := by
+  -- Proof comment: portmanteau gives the lower-semicontinuity inequality for the continuous
+  -- nonnegative test function `x ↦ |x| ^ s`; the higher moment bound then forces the liminf to be
+  -- finite.
+  let B : ℝ≥0∞ :=
+    sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(ν n : Measure ℝ))
+  have hopen :
+      ∀ G : Set ℝ, IsOpen G →
+        (μ : Measure ℝ) G ≤ atTop.liminf (fun l ↦ (ν (φ l) : Measure ℝ) G) := by
+    intro G hG
+    exact ProbabilityMeasure.le_liminf_measure_open_of_tendsto h_tendsto hG
+  have hlin_le :
+      ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(μ : Measure ℝ) ≤
+        atTop.liminf (fun l ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ)) := by
+    exact lintegral_le_liminf_lintegral_of_forall_isOpen_measure_le_liminf_measure
+      (continuous_abs.rpow_const fun _ ↦ Or.inr hs.le)
+      (fun x ↦ Real.rpow_nonneg (abs_nonneg x) _) hopen
+  have hpointwise :
+      ∀ l : ℕ,
+        ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ) ≤ 1 + B := by
+    intro l
+    calc
+      ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ)
+        ≤ 1 + ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(ν (φ l) : Measure ℝ) :=
+          lintegral_abs_rpow_le_one_add hs.le hsr.le _
+      _ ≤ 1 + B := by
+        gcongr
+        exact le_csSup ⟨⊤, fun _ _ ↦ le_top⟩ (Set.mem_range_self (φ l))
+  have hliminf_le :
+      atTop.liminf (fun l ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ)) ≤ 1 + B := by
+    refine liminf_le_of_le
+      (u := fun l ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ))
+      (a := (1 + B : ℝ≥0∞)) (by isBoundedDefault) ?_
+    intro (b : ℝ≥0∞)
+      (hb :
+        ∀ᶠ l in atTop,
+          b ≤ ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(ν (φ l) : Measure ℝ))
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hb
+    exact (hN N le_rfl).trans (hpointwise N)
+  have hlin_ne_top :
+      ∫⁻ x, ENNReal.ofReal (|x| ^ s) ∂(μ : Measure ℝ) ≠ ⊤ := by
+    exact ne_of_lt <| lt_of_le_of_lt (hlin_le.trans hliminf_le) <|
+      ENNReal.add_lt_top.2 ⟨by simp, hbound⟩
+  have hsm : AEStronglyMeasurable (fun x : ℝ ↦ |x| ^ s) (μ : Measure ℝ) :=
+    (continuous_abs.rpow_const fun _ ↦ Or.inr hs.le).aestronglyMeasurable
+  exact (lintegral_ofReal_ne_top_iff_integrable hsm (Eventually.of_forall fun _ ↦
+    Real.rpow_nonneg (abs_nonneg _) _)).1 hlin_ne_top
+
+/-- The real `s`th absolute moments converge along a weakly convergent subsequence
+of laws on `ℝ` when the whole sequence has uniformly bounded `r`th absolute moments and
+`0 < s < r`. -/
+theorem tendsto_integral_abs_rpow_of_subseq_of_bounded_moment
+    (h_tendsto : Tendsto (fun l ↦ ν (φ l)) atTop (𝓝 μ))
+    (hbound :
+      sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(ν n : Measure ℝ)) < ⊤)
+    {s : ℝ} (hs : 0 < s) (hsr : s < r) :
+    Tendsto (fun l ↦ ∫ x, |x| ^ s ∂(ν (φ l) : Measure ℝ)) atTop
+      (𝓝 (∫ x, |x| ^ s ∂(μ : Measure ℝ))) := by
+  let νs : ℕ → ProbabilityMeasure ℝ := fun l ↦ ν (φ l)
+  have hbound_sub :
+      sSup (Set.range fun l : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(νs l : Measure ℝ)) < ⊤ := by
+    refine lt_of_le_of_lt (csSup_le (Set.range_nonempty _) ?_) hbound
+    intro b hb
+    rcases hb with ⟨l, rfl⟩
+    exact le_csSup ⟨⊤, fun _ _ ↦ le_top⟩ (Set.mem_range_self (φ l))
+  have hUI :
+      UniformIntegrableWrt (fun x : ℝ ↦ |x| ^ s) νs :=
+    uniformIntegrableWrt_abs_rpow_of_bounded_moment hs hsr
+      hbound_sub
+  -- Proof comment: the lower-order power is continuous, and the higher-moment bound gives exactly
+  -- the law-level uniform integrability needed by weak integral convergence.
+  simpa [νs] using
+    (integrable_and_tendsto_integral_of_uniformIntegrable
+      (μs := νs) (μ := μ) (f := fun x : ℝ ↦ |x| ^ s)
+      (continuous_abs.rpow_const fun _ ↦ Or.inr hs.le) hUI h_tendsto).2
+
+/-- The signed raw moments of natural order `0 < k < r` converge along a weakly
+convergent subsequence of laws on `ℝ` when the whole sequence has uniformly bounded `r`th
+absolute moments. -/
+theorem tendsto_moment_of_subseq_of_bounded_moment
+    (h_tendsto : Tendsto (fun l ↦ ν (φ l)) atTop (𝓝 μ))
+    (hbound :
+      sSup (Set.range fun n : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(ν n : Measure ℝ)) < ⊤)
+    {k : ℕ} (hk0 : 0 < k) (hkr : (k : ℝ) < r) :
+    Tendsto (fun l ↦ moment id k (ν (φ l) : Measure ℝ)) atTop
+      (𝓝 (moment id k (μ : Measure ℝ))) := by
+  let νs : ℕ → ProbabilityMeasure ℝ := fun l ↦ ν (φ l)
+  have hbound_sub :
+      sSup (Set.range fun l : ℕ ↦ ∫⁻ x, ENNReal.ofReal (|x| ^ r) ∂(νs l : Measure ℝ)) < ⊤ := by
+    refine lt_of_le_of_lt (csSup_le (Set.range_nonempty _) ?_) hbound
+    intro b hb
+    rcases hb with ⟨l, rfl⟩
+    exact le_csSup ⟨⊤, fun _ _ ↦ le_top⟩ (Set.mem_range_self (φ l))
+  have hUIabs :
+      UniformIntegrableWrt
+        (fun x : ℝ ↦ |x| ^ (k : ℝ)) νs :=
+    uniformIntegrableWrt_abs_rpow_of_bounded_moment
+      (s := (k : ℝ)) (r := r) (μs := νs) (by exact_mod_cast hk0) hkr hbound_sub
+  have hUIpow :
+      UniformIntegrableWrt (fun x : ℝ ↦ x ^ k) νs := by
+    -- Proof comment: for natural powers, the law-level tail criterion only sees
+    -- `|x ^ k| = |x| ^ k`, so the absolute-power uniform integrability transfers verbatim.
+    simpa [UniformIntegrableWrt, Real.rpow_natCast, abs_pow]
+      using hUIabs
+  -- Proof comment: once uniform integrability is available for `x ↦ x ^ k`, the ordinary moment
+  -- convergence follows from weak integral convergence for continuous test functions.
+  simpa [νs, ProbabilityTheory.moment_def] using
+    (integrable_and_tendsto_integral_of_uniformIntegrable
+      (μs := νs) (μ := μ) (f := fun x : ℝ ↦ x ^ k) (continuous_pow k) hUIpow h_tendsto).2
+
+end ProbabilityMeasure
 
 end MeasureTheory

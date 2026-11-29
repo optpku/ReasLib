@@ -362,3 +362,568 @@ lemma closure_directSumSetEuclidean_eq (m p : Nat)
           simp [hclC1, hclC2]
     _ = directSumSetEuclidean m p (closure C1) (closure C2) := by
           rfl
+
+/-- The append affine equivalence fixes the origin, hence equals its linear part. -/
+lemma appendAffineEquiv_eq_linear_toAffineEquiv (m p : Nat) :
+    (appendAffineEquiv m p :
+        (EuclideanSpace Real (Fin m) × EuclideanSpace Real (Fin p)) →ᵃ[Real]
+          EuclideanSpace Real (Fin (m + p))) =
+      (appendAffineEquiv m p).linear.toAffineEquiv := by
+  apply (AffineMap.ext_linear_iff).2
+  refine ⟨rfl, ?_⟩
+  refine ⟨0, ?_⟩
+  have happend : (Fin.appendIsometry m p) (0, 0) = (0 : Fin (m + p) → ℝ) := by
+    funext i
+    refine Fin.addCases (m := m) (n := p) ?_ ?_ i <;> intro i
+    · simp [Fin.appendIsometry, Fin.appendEquiv, Fin.append_left]
+    · simp [Fin.appendIsometry, Fin.appendEquiv, Fin.append_right]
+  have h0 : appendAffineEquiv m p (0, 0) = 0 := by
+    simp [appendAffineEquiv_apply, happend]
+  change appendAffineEquiv m p 0 = (appendAffineEquiv m p).linear 0
+  exact h0.trans (map_zero (appendAffineEquiv m p).linear).symm
+
+/-- The addition linear map sends the direct-sum set to the Minkowski sum. -/
+lemma image_directSumSet_add (n : Nat)
+    (C1 C2 : Set (EuclideanSpace Real (Fin n))) :
+    let A : EuclideanSpace Real (Fin (n + n)) →ₗ[Real] EuclideanSpace Real (Fin n) :=
+      ((LinearMap.fst (R := Real) (M := EuclideanSpace Real (Fin n))
+            (M₂ := EuclideanSpace Real (Fin n))) +
+        (LinearMap.snd (R := Real) (M := EuclideanSpace Real (Fin n))
+            (M₂ := EuclideanSpace Real (Fin n)))).comp
+        (appendAffineEquiv n n).symm.linear.toLinearMap
+    A '' directSumSetEuclidean n n C1 C2 = C1 + C2 := by
+  classical
+  intro A
+  let e : (EuclideanSpace Real (Fin n) × EuclideanSpace Real (Fin n)) ≃ₗ[Real]
+      EuclideanSpace Real (Fin (n + n)) := (appendAffineEquiv n n).linear
+  let B : (EuclideanSpace Real (Fin n) × EuclideanSpace Real (Fin n)) →ₗ[Real]
+      EuclideanSpace Real (Fin n) :=
+    (LinearMap.fst (R := Real) (M := EuclideanSpace Real (Fin n))
+          (M₂ := EuclideanSpace Real (Fin n))) +
+      (LinearMap.snd (R := Real) (M := EuclideanSpace Real (Fin n))
+          (M₂ := EuclideanSpace Real (Fin n)))
+  have hfun : ∀ x, appendAffineEquiv n n x = e x := by
+    intro x
+    simpa [e] using
+      congrArg (fun f => f x) (appendAffineEquiv_eq_linear_toAffineEquiv n n)
+  have hdirect :
+      directSumSetEuclidean n n C1 C2 = e '' Set.prod C1 C2 := by
+    have hdirect' :=
+      directSumSetEuclidean_eq_image_appendAffineEquiv (m := n) (p := n) (C1 := C1) (C2 := C2)
+    refine hdirect'.trans ?_
+    refine Set.image_congr' ?_
+    intro x
+    exact hfun x
+  have himage : A '' directSumSetEuclidean n n C1 C2 = B '' Set.prod C1 C2 := by
+    have hAe : ∀ x, A (e x) = B x := by
+      intro x
+      simp [A, B, e, LinearMap.comp_apply, AffineEquiv.linear_symm]
+    calc
+      A '' directSumSetEuclidean n n C1 C2 =
+          A '' (e '' Set.prod C1 C2) := by simp [hdirect]
+      _ = (fun x => A (e x)) '' Set.prod C1 C2 := by
+          simp [Set.image_image]
+      _ = B '' Set.prod C1 C2 := by
+          refine Set.image_congr' ?_
+          intro x
+          exact hAe x
+  have hB : B '' Set.prod C1 C2 = C1 + C2 := by
+    exact Set.add_image_prod (s := C1) (t := C2)
+  exact himage.trans hB
+
+/-- Projection of a graph intersected with a direct-sum set recovers the preimage. -/
+lemma preimage_eq_proj_graph_inter_directSum (n m : Nat)
+    (A : EuclideanSpace Real (Fin n) →ₗ[Real] EuclideanSpace Real (Fin m))
+    (S : Set (EuclideanSpace Real (Fin m))) :
+    let e := appendAffineEquiv n m
+    let P : EuclideanSpace Real (Fin (n + m)) →ₗ[Real] EuclideanSpace Real (Fin n) :=
+      (LinearMap.fst (R := Real) (M := EuclideanSpace Real (Fin n))
+          (M₂ := EuclideanSpace Real (Fin m))).comp e.symm.linear.toLinearMap
+    let M : AffineSubspace Real (EuclideanSpace Real (Fin (n + m))) :=
+      (A.graph).toAffineSubspace.map e.toAffineMap
+    let D_S : Set (EuclideanSpace Real (Fin (n + m))) :=
+      directSumSetEuclidean n m Set.univ S
+    P '' ((M : Set _) ∩ D_S) = A ⁻¹' S := by
+  classical
+  intro e P M D_S
+  have hP : ∀ x, P (e x) = x.1 := by
+    intro x
+    have hfun : e x = e.linear x := by
+      simpa using
+        congrArg (fun f => f x) (appendAffineEquiv_eq_linear_toAffineEquiv n m)
+    simp [P, LinearMap.comp_apply, hfun, AffineEquiv.linear_symm]
+  ext x; constructor
+  · rintro ⟨z, ⟨hzM, hzD⟩, rfl⟩
+    have hzD' : z ∈ e '' Set.prod Set.univ S := by
+      simpa [D_S, directSumSetEuclidean_eq_image_appendAffineEquiv] using hzD
+    rcases hzD' with ⟨xy, hxy, rfl⟩
+    rcases hxy with ⟨-, hxyS⟩
+    have hzM' : ∃ uv ∈ (A.graph : Set _), e uv = e xy := by
+      simpa [M, AffineSubspace.coe_map] using hzM
+    rcases hzM' with ⟨uv, huv, huvEq⟩
+    have huv_eq : uv = xy := e.injective huvEq
+    have hgraph : xy.2 = A xy.1 := by
+      have huv' : uv.2 = A uv.1 := by
+        exact (LinearMap.mem_graph_iff (f := A) (x := uv)).1 huv
+      simpa [huv_eq] using huv'
+    have hA : A (P (e xy)) = xy.2 := by
+      simpa [hP] using hgraph.symm
+    simpa [hA] using hxyS
+  · intro hx
+    have hxS : A x ∈ S := hx
+    let z : EuclideanSpace Real (Fin (n + m)) := e (x, A x)
+    have hxgraph : (x, A x) ∈ (A.graph : Set _) := by
+      simp [LinearMap.mem_graph_iff]
+    have hzM : z ∈ (M : Set _) := by
+      have hzM' : z ∈ e '' ((A.graph).toAffineSubspace : Set _) := by
+        refine ⟨(x, A x), ?_, rfl⟩
+        simp
+      simpa [M, AffineSubspace.coe_map] using hzM'
+    have hzD : z ∈ D_S := by
+      have hzD' : z ∈ e '' Set.prod Set.univ S := by
+        refine ⟨(x, A x), ⟨by simp, hxS⟩, rfl⟩
+      simpa [D_S, directSumSetEuclidean_eq_image_appendAffineEquiv] using hzD'
+    refine ⟨z, ⟨hzM, hzD⟩, ?_⟩
+    simp [z, hP]
+
+/-- The domain of nonempty coordinate sections is the image under first-block projection,
+which recovers the first block of each appended pair. -/
+lemma section_D_eq_image_projection (m p : Nat)
+    (C : Set (EuclideanSpace Real (Fin (m + p))))
+    (y : EuclideanSpace Real (Fin m)) (z : EuclideanSpace Real (Fin p)) :
+    let e := appendAffineEquiv m p
+    let P : EuclideanSpace Real (Fin (m + p)) →ₗ[Real] EuclideanSpace Real (Fin m) :=
+      (LinearMap.fst (R := Real) (M := EuclideanSpace Real (Fin m))
+          (M₂ := EuclideanSpace Real (Fin p))).comp e.symm.linear.toLinearMap
+    let Cy : EuclideanSpace Real (Fin m) → Set (EuclideanSpace Real (Fin p)) :=
+      fun y => {z | e (y, z) ∈ C}
+    let D : Set (EuclideanSpace Real (Fin m)) := {y | (Cy y).Nonempty}
+    D = P '' C ∧ P (e (y, z)) = y := by
+  classical
+  intro e P Cy D
+  have hP : ∀ x, P (e x) = x.1 := by
+    intro x
+    have hfun : e x = e.linear x := by
+      simpa using
+        congrArg (fun f => f x) (appendAffineEquiv_eq_linear_toAffineEquiv m p)
+    simp [P, LinearMap.comp_apply, hfun, AffineEquiv.linear_symm]
+  have hCy : ∀ y z, z ∈ Cy y ↔ e (y, z) ∈ C := by
+    intro y z
+    simp [Cy]
+  have hD : ∀ y, y ∈ D ↔ ∃ z, e (y, z) ∈ C := by
+    intro y
+    constructor
+    · intro hy
+      rcases hy with ⟨z, hz⟩
+      exact ⟨z, (hCy y z).1 hz⟩
+    · rintro ⟨z, hz⟩
+      exact ⟨z, (hCy y z).2 hz⟩
+  have hD_image : D = P '' C := by
+    ext y; constructor
+    · intro hy
+      rcases (hD y).1 hy with ⟨z, hz⟩
+      refine ⟨e (y, z), hz, ?_⟩
+      simpa using (hP (y, z))
+    · rintro ⟨x, hxC, rfl⟩
+      have : ∃ z, e (P x, z) ∈ C := by
+        let yz := e.symm x
+        have hx' : x = e yz := by
+          simp [yz]
+        have hPx : P x = yz.1 := by
+          simp [hx', hP]
+        refine ⟨yz.2, ?_⟩
+        have hxeq : e (P x, yz.2) = x := by
+          calc
+            e (P x, yz.2) = e (yz.1, yz.2) := by simp [hPx]
+            _ = e yz := rfl
+            _ = x := by simp [yz]
+        simpa [hxeq] using hxC
+      exact (hD (P x)).2 this
+  exact ⟨hD_image, by simpa using (hP (y, z))⟩
+
+/-- A first-block projection fiber is the affine subspace through the appended pair
+`(y, 0)` with direction the projection kernel. Its intersection with a set is the image of
+the corresponding coordinate section. -/
+lemma section_fiber_affineSubspace_eq (m p : Nat)
+    (C : Set (EuclideanSpace Real (Fin (m + p))))
+    (y : EuclideanSpace Real (Fin m)) :
+    let e := appendAffineEquiv m p
+    let P : EuclideanSpace Real (Fin (m + p)) →ₗ[Real] EuclideanSpace Real (Fin m) :=
+      (LinearMap.fst (R := Real) (M := EuclideanSpace Real (Fin m))
+          (M₂ := EuclideanSpace Real (Fin p))).comp e.symm.linear.toLinearMap
+    let Cy : EuclideanSpace Real (Fin m) → Set (EuclideanSpace Real (Fin p)) :=
+      fun y => {z | e (y, z) ∈ C}
+    let M : AffineSubspace Real (EuclideanSpace Real (Fin (m + p))) :=
+      AffineSubspace.mk' (e (y, 0)) (LinearMap.ker P)
+    (M : Set _) = {w | P w = y} ∧
+      (M : Set _) ∩ C = (fun z => e (y, z)) '' (Cy y) := by
+  classical
+  intro e P Cy M
+  have hP : ∀ x, P (e x) = x.1 := by
+    intro x
+    have hfun : e x = e.linear x := by
+      simpa using
+        congrArg (fun f => f x) (appendAffineEquiv_eq_linear_toAffineEquiv m p)
+    simp [P, LinearMap.comp_apply, hfun, AffineEquiv.linear_symm]
+  have hP0 : P (e (y, 0)) = y := by
+    simpa using (hP (y, 0))
+  have hmap_sub : ∀ u v, P (u - v) = P u - P v := by
+    intro u v
+    simp [sub_eq_add_neg, map_add, map_neg]
+  have hM : (M : Set _) = {w | P w = y} := by
+    ext w; constructor
+    · intro hw
+      have hw' : w -ᵥ e (y, 0) ∈ LinearMap.ker P :=
+        (AffineSubspace.mem_mk').1 hw
+      have hw'' : P (w -ᵥ e (y, 0)) = 0 := by
+        simpa using hw'
+      have hw''' : P (w - e (y, 0)) = 0 := by
+        simpa [vsub_eq_sub] using hw''
+      have hw'''' : P w - P (e (y, 0)) = 0 := by
+        simpa [hmap_sub] using hw'''
+      have hw''''' : P w = P (e (y, 0)) := sub_eq_zero.mp hw''''
+      have : P w = y := by
+        simpa [hP0] using hw'''''
+      simpa [Set.mem_setOf_eq] using this
+    · intro hw
+      have hw' : P w = y := by
+        simpa [Set.mem_setOf_eq] using hw
+      have hw'' : P w - P (e (y, 0)) = 0 := by
+        simp [hw', hP0]
+      have hw''' : P (w - e (y, 0)) = 0 := by
+        simpa [hmap_sub] using hw''
+      have hw'''' : P (w -ᵥ e (y, 0)) = 0 := by
+        simpa [vsub_eq_sub] using hw'''
+      have hw''''' : w -ᵥ e (y, 0) ∈ LinearMap.ker P := by
+        simpa using hw''''
+      exact (AffineSubspace.mem_mk').2 hw'''''
+  have hCy : ∀ z, z ∈ Cy y ↔ e (y, z) ∈ C := by
+    intro z
+    simp [Cy]
+  have hMC : (M : Set _) ∩ C = (fun z => e (y, z)) '' (Cy y) := by
+    ext w; constructor
+    · rintro ⟨hwM, hwC⟩
+      have hwP : P w = y := by
+        have : w ∈ {w | P w = y} := by
+          simpa [hM] using hwM
+        simpa [Set.mem_setOf_eq] using this
+      let yz := e.symm w
+      have hw_eq : w = e yz := by
+        simp [yz]
+      have hyz1 : yz.1 = y := by
+        have : P (e yz) = y := by
+          simpa [hw_eq] using hwP
+        simpa [hP yz] using this
+      have hw' : e (y, yz.2) = w := by
+        calc
+          e (y, yz.2) = e (yz.1, yz.2) := by simp [hyz1]
+          _ = e yz := rfl
+          _ = w := by simp [yz]
+      have hzC : e (y, yz.2) ∈ C := by
+        simpa [hw'] using hwC
+      refine ⟨yz.2, (hCy yz.2).2 hzC, hw'⟩
+    · rintro ⟨z, hz, rfl⟩
+      have hC' : e (y, z) ∈ C := (hCy z).1 hz
+      have hM' : e (y, z) ∈ (M : Set _) := by
+        have : e (y, z) ∈ {w | P w = y} := by
+          simpa [Set.mem_setOf_eq] using (hP (y, z))
+        simpa [hM] using this
+      exact ⟨hM', hC'⟩
+  exact ⟨hM, hMC⟩
+
+/-- First and tail coordinates of the append map for `m = 1`. -/
+lemma first_tail_append (n : Nat) (y : EuclideanSpace Real (Fin 1))
+    (z : EuclideanSpace Real (Fin n)) :
+    let coords : EuclideanSpace Real (Fin (1 + n)) → (Fin (1 + n) → Real) :=
+      EuclideanSpace.equiv (𝕜 := Real) (ι := Fin (1 + n))
+    let first : EuclideanSpace Real (Fin (1 + n)) → Real := fun v => coords v 0
+    let tail : EuclideanSpace Real (Fin (1 + n)) → EuclideanSpace Real (Fin n) :=
+      fun v =>
+        (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm
+          (fun i => coords v (Fin.natAdd 1 i))
+    let append :
+        EuclideanSpace Real (Fin 1) → EuclideanSpace Real (Fin n) →
+          EuclideanSpace Real (Fin (1 + n)) :=
+      fun y z =>
+        (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin (1 + n))).symm
+          ((Fin.appendIsometry 1 n)
+            ((EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)) y,
+             (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)) z))
+    first (append y z) = (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1) y) 0 ∧
+      tail (append y z) = z := by
+  classical
+  intro coords first tail append
+  have hcoords :
+      coords (append y z) =
+        (Fin.appendIsometry 1 n)
+          ((EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)) y,
+           (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)) z) := by
+    dsimp [coords, append]
+    simpa using
+      (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin (1 + n))).apply_symm_apply
+        ((Fin.appendIsometry 1 n)
+          ((EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)) y,
+           (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)) z))
+  have hfirst :
+      first (append y z) = (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1) y) 0 := by
+    exact (congrFun hcoords (Fin.castAdd n (0 : Fin 1))).trans
+      (Fin.append_left ((EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)) y)
+        ((EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)) z) 0)
+  have htail : tail (append y z) = z := by
+    apply (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).injective
+    funext i
+    have := congrArg (fun f => f (Fin.natAdd 1 i)) hcoords
+    simpa [tail] using this
+  exact ⟨hfirst, htail⟩
+
+namespace EuclideanSpace
+
+/-- The first coordinate of a vector in `ℝ^(1 + n)`. -/
+def headCoord {n : ℕ} (v : EuclideanSpace ℝ (Fin (1 + n))) : ℝ :=
+  (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin (1 + n)) v) 0
+
+/-- The last `n` coordinates of a vector in `ℝ^(1 + n)`. -/
+def tailCoords {n : ℕ} (v : EuclideanSpace ℝ (Fin (1 + n))) :
+    EuclideanSpace ℝ (Fin n) :=
+  (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin n)).symm
+    (fun i => (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin (1 + n)) v) (Fin.natAdd 1 i))
+
+/-- The linear map that projects onto the last `n` coordinates in `ℝ^(1 + n)`. -/
+def tailLinearMap (n : ℕ) :
+    EuclideanSpace ℝ (Fin (1 + n)) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+  (LinearMap.snd (R := ℝ) (M := EuclideanSpace ℝ (Fin 1))
+      (M₂ := EuclideanSpace ℝ (Fin n))).comp
+    (appendAffineEquiv 1 n).symm.linear.toLinearMap
+
+/-- Embed a Euclidean vector at height one by prepending a coordinate of value `1`. -/
+def liftHeightOne {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℝ (Fin (1 + n)) :=
+  appendAffineEquiv 1 n
+    ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 1)).symm (fun _ => 1), x)
+
+/-- The first coordinate of the height-one lift is `1`. -/
+lemma headCoord_liftHeightOne {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
+    headCoord (liftHeightOne x) = 1 := by
+  simpa [headCoord, liftHeightOne, appendAffineEquiv_apply] using
+    (first_tail_append n ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 1)).symm (fun _ => 1)) x).1
+
+/-- The tail coordinates of the height-one lift recover the original vector. -/
+lemma tailCoords_liftHeightOne {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
+    tailCoords (liftHeightOne x) = x := by
+  simpa [tailCoords, liftHeightOne, appendAffineEquiv_apply] using
+    (first_tail_append n ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 1)).symm (fun _ => 1)) x).2
+
+/-- A vector in `R^{n+1}` is determined by its first and tail coordinates. -/
+lemma eq_of_headCoord_tailCoords_eq (n : ℕ) (u v : EuclideanSpace ℝ (Fin (1 + n)))
+    (hfirst : headCoord u = headCoord v) (htail : tailCoords u = tailCoords v) : u = v := by
+  classical
+  let coords : EuclideanSpace ℝ (Fin (1 + n)) → (Fin (1 + n) → ℝ) :=
+    EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin (1 + n))
+  apply (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin (1 + n))).injective
+  let e : Fin (1 + n) ≃ Fin (n + 1) :=
+    (Fin.castOrderIso (Nat.add_comm 1 n)).toEquiv
+  have hcoords :
+      ∀ i : Fin (n + 1), coords u (e.symm i) = coords v (e.symm i) := by
+    intro i
+    refine Fin.cases ?h0 ?hrest i
+    · have h0 : e.symm (0 : Fin (n + 1)) = 0 := by
+        simp [e]
+      simpa [h0, headCoord, coords] using hfirst
+    · intro j
+      have htail' :
+          (fun i => coords u (Fin.natAdd 1 i)) =
+            (fun i => coords v (Fin.natAdd 1 i)) := by
+        have := congrArg (fun z =>
+          (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)) z) htail
+        simpa [tailCoords, coords] using this
+      have := congrArg (fun f => f j) htail'
+      have hsucc : e.symm (Fin.succ j) = Fin.natAdd 1 j := by
+        apply Fin.ext
+        simp [e, Fin.natAdd, Nat.add_comm]
+      simpa [hsucc] using this
+  funext i
+  change coords u i = coords v i
+  simpa only [Equiv.symm_apply_apply] using hcoords (e i)
+
+/-- The first coordinate scales linearly under real scalar multiplication. -/
+lemma headCoord_smul (n : ℕ) (a : ℝ)
+    (v : EuclideanSpace ℝ (Fin (1 + n))) : headCoord (a • v) = a * headCoord v := by
+  simp [headCoord]
+
+/-- The tail coordinates scale linearly under real scalar multiplication. -/
+lemma tailCoords_smul (n : ℕ) (a : ℝ)
+    (v : EuclideanSpace ℝ (Fin (1 + n))) : tailCoords (a • v) = a • tailCoords v := by
+  apply (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin n)).injective
+  funext j
+  simp [tailCoords]
+
+/-- Prepending a coordinate of value `1` preserves Euclidean distances. -/
+lemma dist_liftHeightOne (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)) :
+    dist (liftHeightOne x) (liftHeightOne y) = dist x y := by
+  classical
+  let lift := liftHeightOne (n := n)
+  have hcoord0_x : (lift x) 0 = 1 := headCoord_liftHeightOne x
+  have hcoord0_y : (lift y) 0 = 1 := headCoord_liftHeightOne y
+  have htail_coord (z : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
+      lift z (Fin.natAdd 1 i) = z i := by
+    simpa [tailCoords] using
+      congrArg (fun t : EuclideanSpace ℝ (Fin n) => t i) (tailCoords_liftHeightOne z)
+  have hsum :
+      (∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) =
+        dist ((lift x) 0) ((lift y) 0) ^ 2 +
+          ∑ i : Fin n, dist ((lift x) (Fin.natAdd 1 i)) ((lift y) (Fin.natAdd 1 i)) ^ 2 := by
+    classical
+    -- Reindex `Fin (1+n)` to `Fin (n+1)` to use `Fin.sum_univ_succ`.
+    let e : Fin (1 + n) ≃ Fin (n + 1) :=
+      (Fin.castOrderIso (Nat.add_comm 1 n)).toEquiv
+    let f' : Fin (n + 1) → Real :=
+      fun i => dist ((lift x) (e.symm i)) ((lift y) (e.symm i)) ^ 2
+    have hsum' :
+        (∑ i : Fin (n + 1), f' i) =
+          f' 0 + ∑ i : Fin n, f' (Fin.succ i) := by
+      simpa using (Fin.sum_univ_succ (f := f') (n := n))
+    have hcast0 : e.symm (0 : Fin (n + 1)) = 0 := by
+      simp [e]
+    have hcast_succ : ∀ i, e.symm (Fin.succ i) = Fin.natAdd 1 i := by
+      intro i
+      apply Fin.ext
+      simp [e, Fin.natAdd, Nat.add_comm]
+    have hsum_cast :
+        (∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) =
+          ∑ i : Fin (n + 1), f' i := by
+      classical
+      refine
+        Fintype.sum_equiv e (fun i => dist ((lift x) i) ((lift y) i) ^ 2) f' ?_
+      intro i
+      simp [f']
+    calc
+      (∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) =
+          ∑ i : Fin (n + 1), f' i := hsum_cast
+      _ = f' 0 + ∑ i : Fin n, f' (Fin.succ i) := hsum'
+      _ = dist ((lift x) 0) ((lift y) 0) ^ 2 +
+            ∑ i : Fin n,
+              dist ((lift x) (Fin.natAdd 1 i)) ((lift y) (Fin.natAdd 1 i)) ^ 2 := by
+        simp [f', hcast0, hcast_succ]
+  have hdist_lift :
+      dist (lift x) (lift y) =
+        √(∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) := by
+    simpa using (EuclideanSpace.dist_eq (x := lift x) (y := lift y))
+  have hdist_xy :
+      dist x y = √(∑ i : Fin n, dist (x i) (y i) ^ 2) := by
+    simpa using (EuclideanSpace.dist_eq (x := x) (y := y))
+  have hsum' :
+      (∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) =
+        ∑ i : Fin n, dist (x i) (y i) ^ 2 := by
+    have hzero : dist ((lift x) 0) ((lift y) 0) ^ 2 = 0 := by
+      have : dist ((lift x) 0) ((lift y) 0) = 0 := by
+        simp [hcoord0_x, hcoord0_y]
+      simp [this]
+    calc
+      (∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) =
+          dist ((lift x) 0) ((lift y) 0) ^ 2 +
+            ∑ i : Fin n, dist ((lift x) (Fin.natAdd 1 i)) ((lift y) (Fin.natAdd 1 i)) ^ 2 := hsum
+      _ = ∑ i : Fin n, dist ((lift x) (Fin.natAdd 1 i)) ((lift y) (Fin.natAdd 1 i)) ^ 2 := by
+        simp [hzero]
+      _ = ∑ i : Fin n, dist (x i) (y i) ^ 2 := by
+        refine Finset.sum_congr rfl ?_
+        intro i hi
+        simp [htail_coord x i, htail_coord y i]
+  calc
+    dist (lift x) (lift y) =
+        √(∑ i : Fin (1 + n), dist ((lift x) i) ((lift y) i) ^ 2) := hdist_lift
+    _ = √(∑ i : Fin n, dist (x i) (y i) ^ 2) := by simp [hsum']
+    _ = dist x y := by simp [hdist_xy]
+
+/-- The height-one lift preserves finite weighted sums whose weights sum to `1`. -/
+lemma sum_smul_liftHeightOne (n m : Nat)
+    (w : Fin (Nat.succ m) → Real)
+    (x_i : Fin (Nat.succ m) → EuclideanSpace Real (Fin n))
+    (hsum : Finset.univ.sum (fun i => w i) = 1) :
+    ∑ i, w i • liftHeightOne (x_i i) = liftHeightOne (∑ i, w i • x_i i) := by
+  apply eq_of_headCoord_tailCoords_eq n
+  · rw [headCoord_liftHeightOne]
+    have hcoord (i : Fin (Nat.succ m)) : liftHeightOne (x_i i) 0 = 1 := headCoord_liftHeightOne (x_i i)
+    simpa [headCoord, hcoord] using hsum
+  · rw [tailCoords_liftHeightOne]
+    apply (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin n)).injective
+    funext j
+    have hcoord (i : Fin (Nat.succ m)) :
+        liftHeightOne (x_i i) (Fin.natAdd 1 j) = x_i i j := by
+      simpa [tailCoords] using congrArg (fun z : EuclideanSpace ℝ (Fin n) => z j) (tailCoords_liftHeightOne (x_i i))
+    simp [tailCoords, hcoord]
+
+end EuclideanSpace
+
+/-- The linear tail projection obtained from the append equivalence gives the last
+`n` coordinates of a Euclidean vector. -/
+lemma tail_linearMap_apply (n : Nat) :
+    let coords : EuclideanSpace Real (Fin (1 + n)) → (Fin (1 + n) → Real) :=
+      EuclideanSpace.equiv (𝕜 := Real) (ι := Fin (1 + n))
+    let tail : EuclideanSpace Real (Fin (1 + n)) → EuclideanSpace Real (Fin n) :=
+      fun v =>
+        (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm
+          (fun i => coords v (Fin.natAdd 1 i))
+    let A : EuclideanSpace Real (Fin (1 + n)) →ₗ[Real] EuclideanSpace Real (Fin n) :=
+      (LinearMap.snd (R := Real) (M := EuclideanSpace Real (Fin 1))
+          (M₂ := EuclideanSpace Real (Fin n))).comp
+        (appendAffineEquiv 1 n).symm.linear.toLinearMap
+    ∀ v, A v = tail v := by
+  change ∀ v, EuclideanSpace.tailLinearMap n v = EuclideanSpace.tailCoords v
+  intro v
+  let e := (appendAffineEquiv 1 n).linear
+  let yz := e.symm v
+  have hAppend : appendAffineEquiv 1 n yz = v := by
+    have h : appendAffineEquiv 1 n yz = e yz := by
+      simpa [e] using congrArg (fun f => f yz) (appendAffineEquiv_eq_linear_toAffineEquiv 1 n)
+    exact h.trans (e.apply_symm_apply v)
+  have hTail : EuclideanSpace.tailCoords v = yz.2 := by
+    rw [← hAppend]
+    change EuclideanSpace.tailCoords (appendAffineEquiv 1 n (yz.1, yz.2)) = yz.2
+    simpa only [EuclideanSpace.tailCoords, appendAffineEquiv_apply] using
+      (first_tail_append n yz.1 yz.2).2
+  calc
+    EuclideanSpace.tailLinearMap n v = yz.2 := by
+      simp [EuclideanSpace.tailLinearMap, yz, e, AffineEquiv.linear_symm]
+    _ = EuclideanSpace.tailCoords v := hTail.symm
+
+/-- A linear functional on `ℝ^n` is determined by its values on the coordinate vectors. -/
+lemma EuclideanSpace.dual_apply_eq_sum_mul_single {n : ℕ}
+    (φ : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) (x : EuclideanSpace ℝ (Fin n)) :
+    φ x =
+      Finset.univ.sum (fun i : Fin n => x i * φ (EuclideanSpace.single i (1 : ℝ))) := by
+  classical
+  have hx :
+      (Finset.univ.sum fun i : Fin n => (x i) • EuclideanSpace.single i (1 : ℝ)) = x := by
+    ext j
+    simp [smul_eq_mul, Pi.single_apply, Finset.sum_ite_eq, mul_ite]
+  calc
+    φ x = φ (Finset.univ.sum fun i : Fin n => (x i) • EuclideanSpace.single i (1 : ℝ)) := by
+      simp [hx]
+    _ =
+        Finset.univ.sum fun i : Fin n => φ ((x i) • EuclideanSpace.single i (1 : ℝ)) := by
+      simp [map_sum]
+    _ = Finset.univ.sum (fun i : Fin n => x i * φ (EuclideanSpace.single i (1 : ℝ))) := by
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      simp [smul_eq_mul]
+
+/-- The coefficient vector of a linear functional on `ℝ^n` is the sum of
+the coordinate vectors weighted by the functional's values on them. -/
+def EuclideanSpace.dualCoeffVector {n : ℕ}
+    (φ : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) : EuclideanSpace ℝ (Fin n) :=
+  Finset.univ.sum fun i : Fin n =>
+    (φ (EuclideanSpace.single i (1 : ℝ))) • EuclideanSpace.single i (1 : ℝ)
+
+/-- A linear functional on finite-dimensional Euclidean space acts by inner
+product with its coefficient vector. -/
+theorem EuclideanSpace.dual_apply_eq_inner_dualCoeffVector {n : ℕ}
+    (φ : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) (x : EuclideanSpace ℝ (Fin n)) :
+    φ x = inner ℝ x (EuclideanSpace.dualCoeffVector φ) := by
+  rw [EuclideanSpace.dualCoeffVector, inner_sum]
+  calc
+    φ x = Finset.univ.sum (fun i => x i * φ (EuclideanSpace.single i (1 : ℝ))) :=
+      EuclideanSpace.dual_apply_eq_sum_mul_single φ x
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      simp [inner_smul_right, EuclideanSpace.inner_single_right, mul_comm]

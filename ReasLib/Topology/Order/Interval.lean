@@ -7,7 +7,10 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Data.Set.Monotone
+public import Mathlib.Data.Set.Countable
+import Mathlib.Data.Rat.Encodable
 public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 public section
 
@@ -360,3 +363,95 @@ lemma leftEndpoint_le_of_forall_mem_Ioc_of_continuousOn
       ((hL 0 (by simp)).mono Set.Ioc_subset_Icc_self)
       ((hR 0 (by simp)).mono Set.Ioc_subset_Icc_self)
       hle
+
+namespace Set
+
+/-- The rational times of a real interval together with its greatest time, if it exists. -/
+private def rationalOrTopIndices (I : Set ℝ) : Set I :=
+  {t | ∃ q : ℚ, (t : ℝ) = q} ∪ {t | IsTop t}
+
+variable {I : Set ℝ}
+
+/-- The rational times of a real interval together with its greatest time form a countable set. -/
+private lemma countableRationalOrTopIndices :
+    (rationalOrTopIndices I).Countable := by
+  -- Rational times are the pullback of the countable set `Set.range Rat.cast`.
+  have hRat :
+      ({t : I | ∃ q : ℚ, (t : ℝ) = q} : Set I).Countable := by
+    have hRange : (Set.range (Rat.cast : ℚ → ℝ)).Countable := Set.countable_range _
+    -- Pull the countable ambient rational set back along the subtype coercion.
+    have hPre : ((fun t : I ↦ (t : ℝ)) ⁻¹' Set.range (Rat.cast : ℚ → ℝ)).Countable := by
+      refine hRange.preimage ?_
+      intro a b hab
+      exact Subtype.ext hab
+    -- Normalize the pullback set to the existential description used in `rationalOrTopIndices`.
+    convert hPre using 1
+    ext t
+    simp [Set.mem_range, eq_comm]
+  -- A top element is unique when it exists, so the top part is countable as well.
+  have hTop : ({t : I | IsTop t} : Set I).Countable := Set.countable_isTop I
+  simpa [rationalOrTopIndices] using hRat.union hTop
+
+/-- A greatest time of the interval belongs to the set of rational or greatest times. -/
+private lemma memRationalOrTopIndices_of_isTop {t : I} (ht : IsTop t) :
+    t ∈ rationalOrTopIndices I := by
+  exact Or.inr ht
+
+/-- Every time of a real interval lies in the closure of the rational or greatest times
+at or above it. -/
+private lemma memClosure_rationalOrTopIndices_Ici
+    (hI : I.OrdConnected) (t : I) :
+    t ∈ closure (Set.Ici t ∩ rationalOrTopIndices I) := by
+  classical
+  by_cases ht : IsTop t
+  · -- A maximal endpoint already belongs to the distinguished index set.
+    exact subset_closure ⟨Set.mem_Ici.2 le_rfl, memRationalOrTopIndices_of_isTop ht⟩
+  · -- Otherwise the upper slice is nontrivial, and rational points are dense in it.
+    have hz : ∃ z : I, ¬ z ≤ t := by
+      by_contra hNo
+      apply ht
+      intro z
+      by_contra hzt
+      exact hNo ⟨z, hzt⟩
+    rcases hz with ⟨z, hz⟩
+    have htz : t < z := lt_of_not_ge hz
+    let s : Set ℝ := (I : Set ℝ) ∩ Set.Ici (t : ℝ)
+    have hsConn : s.OrdConnected := hI.inter Set.ordConnected_Ici
+    have hsNontrivial : s.Nontrivial := by
+      refine ⟨(t : ℝ), ⟨t.2, Set.mem_Ici.2 le_rfl⟩, (z : ℝ), ⟨z.2, htz.le⟩, ne_of_lt htz⟩
+    have htClosureRat : (t : ℝ) ∈ closure (s ∩ Set.range (Rat.cast : ℚ → ℝ)) := by
+      rw [closure_ordConnected_inter_rat hsConn hsNontrivial]
+      exact subset_closure ⟨t.2, Set.mem_Ici.2 le_rfl⟩
+    have hsubset :
+        s ∩ Set.range (Rat.cast : ℚ → ℝ) ⊆
+          ((↑) : I → ℝ) '' (Set.Ici t ∩ rationalOrTopIndices I) := by
+      intro x hx
+      rcases hx with ⟨⟨hxI, hxt⟩, hxRat⟩
+      rcases hxRat with ⟨q, rfl⟩
+      refine ⟨⟨(q : ℝ), hxI⟩, ⟨hxt, Or.inl ⟨q, rfl⟩⟩, rfl⟩
+    have htClosure :
+        (t : ℝ) ∈ closure (((↑) : I → ℝ) '' (Set.Ici t ∩ rationalOrTopIndices I)) :=
+      closure_mono hsubset htClosureRat
+    simpa using
+      (closure_subtype (x := t) (s := Set.Ici t ∩ rationalOrTopIndices I)).2 htClosure
+
+/-- An order-connected subset of the reals admits a countable set of times such that each
+time lies in the closure of the chosen times at or above it, in the subtype topology. -/
+theorem OrdConnected.exists_countable_right_dense (hI : I.OrdConnected) :
+    ∃ S : Set I, S.Countable ∧ ∀ t : I, t ∈ closure (Set.Ici t ∩ S) :=
+  ⟨rationalOrTopIndices I, countableRationalOrTopIndices, memClosure_rationalOrTopIndices_Ici hI⟩
+
+end Set
+
+/-- If `a + (1 - t) * c ≤ b` for all `t ∈ (0,1)`, then `a + c ≤ b`. -/
+lemma le_of_forall_one_sub_mul_le {a b c : ℝ}
+    (h : ∀ t ∈ Set.Ioo (0 : ℝ) 1, a + (1 - t) * c ≤ b) :
+    a + c ≤ b := by
+  have hzero : (0 : ℝ) ∈ closure (Set.Ioo (0 : ℝ) 1) := by
+    rw [closure_Ioo (show (0 : ℝ) ≠ 1 by norm_num)]
+    simp
+  have hL : Continuous (fun t : ℝ => a + (1 - t) * c) :=
+    continuous_const.add ((continuous_const.sub continuous_id).mul continuous_const)
+  simpa only [sub_zero, one_mul] using
+    ContinuousWithinAt.closure_le hzero hL.continuousWithinAt
+      (continuous_const (y := b)).continuousWithinAt h

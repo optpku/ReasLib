@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.LConvolution
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
@@ -47,7 +48,28 @@ theorem convPow_smul (ν : Measure E) [SFinite ν] (c : ℝ≥0∞) (n : ℕ) :
       rw [convPow_succ, convPow_succ, ih, pow_succ, conv_smul_right, conv_smul_left]
       simp [smul_smul, mul_comm]
 
+/-- On an additive monoid with measurable addition, the total mass of the convolution is the
+product of the total masses whenever the right-hand measure is s-finite. -/
+theorem conv_apply_univ [MeasurableAdd₂ E] {μ ν : Measure E} [SFinite ν] :
+    (μ ∗ ν) Set.univ = μ Set.univ * ν Set.univ := by
+  rw [Measure.conv, Measure.map_apply measurable_add MeasurableSet.univ, Set.preimage_univ,
+    ← Set.univ_prod_univ, Measure.prod_prod]
+
 end Measure
+
+/-- For an s-finite left-invariant measure on an additive group with measurable addition and
+negation, the lintegral of the convolution of two measurable nonnegative functions equals
+the product of their lintegrals. -/
+theorem lintegral_lconvolution {G : Type u} [AddGroup G] [MeasurableSpace G] [MeasurableAdd₂ G]
+    [MeasurableNeg G] {μ : Measure G} [SFinite μ] [Measure.IsAddLeftInvariant μ]
+    {f g : G → ℝ≥0∞} (hf : Measurable f) (hg : Measurable g) :
+    ∫⁻ x, (f ⋆ₗ[μ] g) x ∂μ = (∫⁻ x, f x ∂μ) * ∫⁻ x, g x ∂μ := by
+  have h := congrArg (fun ν : Measure G ↦ ν Set.univ) (conv_withDensity_eq_lconvolution
+    (μ := μ) hf hg)
+  change (μ.withDensity f ∗ μ.withDensity g) Set.univ =
+    μ.withDensity (f ⋆ₗ[μ] g) Set.univ at h
+  rw [Measure.conv_apply_univ] at h
+  simpa only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] using h.symm
 
 namespace ProbabilityMeasure
 

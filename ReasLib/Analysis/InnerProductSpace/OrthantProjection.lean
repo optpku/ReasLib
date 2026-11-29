@@ -113,6 +113,27 @@ theorem projector_eq_self_of_mem (n : ℕ) {f : EuclideanSpace ℝ (Fin n)}
   Set.closedConvexProjection_eq_self_of_mem (dual_problem_feasible_set n)
     (feasibleSet_nonempty n) (closedConvex_feasibleSet n) hf
 
+/-- The Euclidean projector onto the nonnegative orthant is continuous. -/
+theorem continuous_projector (n : ℕ) : Continuous (projector n) := by
+  unfold projector
+  exact EuclideanProjection.continuous_proj
+    (dual_problem_feasible_set n) (feasibleSet_nonempty n) (closedConvex_feasibleSet n)
+
+/-- For a feasible point `x` and a fixed direction `d`, the projection of
+`x - α • d` tends to `x` as `α` tends to zero through positive steps. -/
+theorem tendsto_projector_sub_smul_at_zero
+    (n : ℕ) (d : EuclideanSpace ℝ (Fin n)) {x : EuclideanSpace ℝ (Fin n)}
+    (hx : x ∈ dual_problem_feasible_set n) :
+    Filter.Tendsto (fun α : ℝ ↦ projector n (x - α • d))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds x) := by
+  have hcont : Continuous (fun α : ℝ ↦ projector n (x - α • d)) :=
+    (continuous_projector n).comp (continuous_const.sub (continuous_id.smul continuous_const))
+  have hzero : projector n (x - (0 : ℝ) • d) = x := by
+    simpa only [zero_smul, sub_zero] using projector_eq_self_of_mem n hx
+  have hlim : ContinuousWithinAt (fun α : ℝ ↦ projector n (x - α • d))
+      (Set.Ioi 0) 0 := hcont.continuousAt.continuousWithinAt
+  simpa only [hzero] using hlim.tendsto
+
 /-- Each coordinate of the Euclidean projection onto the nonnegative orthant is the
 maximum of the corresponding input coordinate and zero. -/
 theorem projector_apply_eq_max (n : ℕ) (f : EuclideanSpace ℝ (Fin n)) (i : Fin n) :

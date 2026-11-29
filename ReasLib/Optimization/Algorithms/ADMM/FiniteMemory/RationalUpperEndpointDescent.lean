@@ -7,9 +7,12 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseData
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentMatrixEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrixEntries
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentPivots
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperSupplyEntries
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -1037,5 +1040,33 @@ theorem literalDescent_castSucc_apply (i j : Fin 3 × Fin 2) :
   rcases i with ⟨i, a⟩
   rcases j with ⟨j, b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+
+/-- If the reconstructed storage matrix for the memory-two ADMM certificate at its upper
+endpoint equals the literal storage matrix, the reconstructed descent matrix equals the
+literal descent matrix. -/
+theorem descentMatrix_eq_literalDescent
+    (hP : storageMatrix caseOne .upper = literalP) :
+    descentMatrix caseOne .upper = literalDescent := by
+  ext i j
+  rw [descentMatrix_factored, hP, supplyMatrix_eq]
+  exact padded_sub_supply_eq_literalDescent i j
+
+/-- If the reconstructed storage matrix for the memory-two ADMM certificate at its upper
+endpoint equals the literal storage matrix, the reconstructed descent matrix annihilates
+both stacked constant modes, and every unpivoted LDL pivot of its leading principal block
+strictly exceeds `1 / 10000000`. -/
+theorem descentMatrix_kernel_and_positivePivots
+    (hP : storageMatrix caseOne .upper = literalP) :
+    descentMatrix caseOne .upper * constantModes 4 = 0 ∧
+      PositivePivots (1 / 10000000) (descentPrincipal caseOne .upper) := by
+  constructor
+  · rw [descentMatrix_eq_literalDescent hP]
+    exact literalDescent_mul_constantModes
+  · have hPrincipal : descentPrincipal caseOne .upper = Upper.Descent.candidateK := by
+      ext i j
+      rw [descentPrincipal_apply, descentMatrix_eq_literalDescent hP]
+      exact literalDescent_castSucc_apply i j
+    rw [hPrincipal]
+    exact Upper.Descent.positivePivots
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.MatrixBridge

@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.Star.Unitary
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 @[expose] public section
 
@@ -37,5 +39,20 @@ theorem phaseFactor_mul_norm (z : ℂ) :
     have hnorm : (‖z‖ : ℂ) ≠ 0 := by
       exact_mod_cast (norm_ne_zero_iff.mpr hz)
     rw [phaseFactor, if_neg hz, div_mul_cancel₀ _ hnorm]
+
+/-- If `u ≠ 0` and the phases of `u * x` and `θ` agree, then `x` lies in the affine
+integer lattice with offset `θ / u` and spacing `2 * π / u`. -/
+lemma mem_affineIntLattice_of_exp_eq_phase {u x θ : ℝ} (hu : u ≠ 0)
+    (h : Complex.exp (u * x * Complex.I) = Complex.exp (θ * Complex.I)) :
+    x ∈ Set.range fun n : ℤ ↦ θ / u + (n : ℝ) * (2 * Real.pi / u) := by
+  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
+  -- Taking imaginary parts isolates the real phase relation.
+  have him : u * x = θ + (n : ℝ) * (2 * Real.pi) := by
+    simpa [mul_assoc, mul_left_comm, mul_comm] using congrArg Complex.im hn
+  refine ⟨n, ?_⟩
+  calc
+    θ / u + (n : ℝ) * (2 * Real.pi / u) = (θ + (n : ℝ) * (2 * Real.pi)) / u := by
+      rw [add_div, mul_div_assoc (n : ℝ)]
+    _ = x := (eq_div_iff hu).2 ((mul_comm x u).trans him) |>.symm
 
 end Complex

@@ -106,6 +106,24 @@ theorem topSectionWitness_at_of_core
   obtain ⟨v, hv, hderiv⟩ := hcore (r - 1) hr_lt hprev
   exact topSectionWitness_of_core (ζ : ℝ → X) hr v hv hderiv
 
+/-- A metric top-section core gives `C^r` regularity for every `r ≤ d.nu`. At each positive
+order in this range it also gives a continuous multilinear section whose left currying is the
+Fréchet derivative of the order-`(r - 1)` Taylor coefficient. -/
+theorem contDiff_and_topSection_of_core
+    (d : MetricGraphTransformData X)
+    (ζ : SmallLipschitzGraph X d.radius d.slope)
+    (hcore : MetricTopSectionCore d ζ) :
+    ∀ r : ℕ, r ≤ d.nu →
+      ContDiff ℝ r (ζ : ℝ → X) ∧
+        (1 ≤ r → ∃ a : ℝ → (ℝ [×(r - 1 + 1)]→L[ℝ] X),
+          Continuous a ∧
+            ∀ u, HasFDerivAt
+              (fun y ↦ (ftaylorSeries ℝ (ζ : ℝ → X) y) (r - 1))
+              ((a u).curryLeft) u) := by
+  intro r hrν
+  exact ⟨contDiff_le_of_core d ζ hcore r hrν,
+    fun hr ↦ topSectionWitness_at_of_core d ζ hcore hr hrν⟩
+
 /-- An orderwise family of fixed-graph jet contexts supplies the continuous derivative-value
 sections required by `MetricTopSectionCore`. -/
 theorem metricTopSectionCore_of_fixedGraphJetContexts

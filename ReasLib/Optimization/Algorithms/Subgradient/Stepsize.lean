@@ -32,12 +32,14 @@ def projectedSubgradientUsesAdaptiveHalfSquaredDiameterStepsize {E : Type*}
     [NormedAddCommGroup E] (Θ L : ℝ) (v : ℕ → E) (t : ℕ → ℝ) : Prop :=
   ∀ k, t k = projectedSubgradientAdaptiveHalfSquaredDiameterStepsize Θ L k (v k)
 
+/-- At a zero vector, the adaptive half-squared-diameter rule uses the constant-rule stepsize. -/
 @[simp] theorem projectedSubgradientAdaptiveHalfSquaredDiameterStepsize_zero
     {E : Type*} [NormedAddCommGroup E] (Θ L : ℝ) (k : ℕ) :
     projectedSubgradientAdaptiveHalfSquaredDiameterStepsize Θ L k (0 : E) =
       projectedSubgradientHalfSquaredDiameterStepsize Θ L k := by
   simp [projectedSubgradientAdaptiveHalfSquaredDiameterStepsize]
 
+/-- At a nonzero vector, the adaptive half-squared-diameter rule uses its norm in the denominator. -/
 theorem projectedSubgradientAdaptiveHalfSquaredDiameterStepsize_of_ne_zero
     {E : Type*} [NormedAddCommGroup E] {Θ L : ℝ} {k : ℕ} {v : E} (hv : v ≠ 0) :
     projectedSubgradientAdaptiveHalfSquaredDiameterStepsize Θ L k v =
@@ -46,17 +48,48 @@ theorem projectedSubgradientAdaptiveHalfSquaredDiameterStepsize_of_ne_zero
     simpa [norm_eq_zero] using hv
   simp [projectedSubgradientAdaptiveHalfSquaredDiameterStepsize, hnorm]
 
+/-- Each term of a sequence using the constant rule equals its half-squared-diameter stepsize. -/
 theorem projectedSubgradientUsesHalfSquaredDiameterStepsize_apply
     {Θ L : ℝ} {t : ℕ → ℝ}
     (h : projectedSubgradientUsesHalfSquaredDiameterStepsize Θ L t) (k : ℕ) :
     t k = projectedSubgradientHalfSquaredDiameterStepsize Θ L k :=
   h k
 
+/-- Each term of an adaptive sequence is the half-squared-diameter stepsize at its selected vector. -/
 theorem projectedSubgradientUsesAdaptiveHalfSquaredDiameterStepsize_apply
     {E : Type*} [NormedAddCommGroup E] {Θ L : ℝ} {v : ℕ → E} {t : ℕ → ℝ}
     (h : projectedSubgradientUsesAdaptiveHalfSquaredDiameterStepsize Θ L v t) (k : ℕ) :
     t k = projectedSubgradientAdaptiveHalfSquaredDiameterStepsize Θ L k (v k) :=
   h k
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- The dynamic projected-subgradient stepsize is `1 / L` at a zero selected vector
+and `1 / (‖v‖ √(k + 1))` at a nonzero selected vector. -/
+def projectedSubgradientDynamicStepsize (L : ℝ) (k : ℕ) (v : E) : ℝ :=
+  if ‖v‖ = 0 then
+    1 / L
+  else
+    1 / (‖v‖ * Real.sqrt ((k : ℝ) + 1))
+
+/-- At a zero selected vector, the dynamic stepsize is the fallback `1 / L`. -/
+@[simp] theorem projectedSubgradientDynamicStepsize_zero
+    (L : ℝ) (k : ℕ) :
+    projectedSubgradientDynamicStepsize L k (0 : E) = 1 / L := by
+  simp [projectedSubgradientDynamicStepsize]
+
+/-- At a nonzero selected vector, the dynamic stepsize is `1 / (‖v‖ √(k + 1))`. -/
+theorem projectedSubgradientDynamicStepsize_of_ne_zero
+    {L : ℝ} {k : ℕ} {v : E} (hv : v ≠ 0) :
+    projectedSubgradientDynamicStepsize L k v =
+      1 / (‖v‖ * Real.sqrt ((k : ℝ) + 1)) := by
+  have hnorm : ‖v‖ ≠ 0 := by
+    simpa [norm_eq_zero] using hv
+  simp [projectedSubgradientDynamicStepsize, hnorm]
+
+end
 
 namespace ReasLib.Optimization.Subgradient
 

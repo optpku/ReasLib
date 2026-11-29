@@ -322,4 +322,192 @@ theorem lowerCrossCoefficient_eq (i : ℕ) :
   · rw [lowerCrossCoefficient, if_neg hi, List.getD_eq_default _ _
       (by rw [lowerCross_length]; omega)]
 
+/-- Chunk tree for the start endpoint determinant’s integer Laurent numerators,
+in increasing exponent order from −512 through 512. -/
+def startDeterminantTree : LookupTree (List ℤ) :=
+  (.node 16
+    (.node 8
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk0)
+            (.leaf startDeterminantNumeratorsChunk1))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk2)
+            (.leaf startDeterminantNumeratorsChunk3)))
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk4)
+            (.leaf startDeterminantNumeratorsChunk5))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk6)
+            (.leaf startDeterminantNumeratorsChunk7))))
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk8)
+            (.leaf startDeterminantNumeratorsChunk9))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk10)
+            (.leaf startDeterminantNumeratorsChunk11)))
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk12)
+            (.leaf startDeterminantNumeratorsChunk13))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk14)
+            (.leaf startDeterminantNumeratorsChunk15)))))
+    (.node 8
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk16)
+            (.leaf startDeterminantNumeratorsChunk17))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk18)
+            (.leaf startDeterminantNumeratorsChunk19)))
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk20)
+            (.leaf startDeterminantNumeratorsChunk21))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk22)
+            (.leaf startDeterminantNumeratorsChunk23))))
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk24)
+            (.leaf startDeterminantNumeratorsChunk25))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk26)
+            (.leaf startDeterminantNumeratorsChunk27)))
+        (.node 2
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk28)
+            (.leaf startDeterminantNumeratorsChunk29))
+          (.node 1
+            (.leaf startDeterminantNumeratorsChunk30)
+            (.node 1
+              (.leaf startDeterminantNumeratorsChunk31)
+              (.leaf startDeterminantNumeratorsChunk32)))))))
+
+/-- Concatenating the leaves of the start determinant tree recovers its Laurent numerator list. -/
+theorem startDeterminantTree_flat :
+    LookupTree.flattenChunks startDeterminantTree = startDeterminantNumerators := by
+  simp only [startDeterminantTree, LookupTree.flattenChunks, startDeterminantNumerators, List.append_assoc]
+
+/-- The start determinant tree has leaves of length at most 32, and each left subtree
+has length 32 times its node’s split. -/
+theorem startDeterminantTree_valid : LookupTree.validChunks startDeterminantTree := by
+  decide +kernel
+
+/-- The flattened start determinant tree has 1025 entries. -/
+theorem startDeterminantTree_length : (LookupTree.flattenChunks startDeterminantTree).length = 1025 := by
+  rw [startDeterminantTree_flat, startDeterminant_length]
+
+/-- Read the start determinant’s Laurent numerator at index `i` by chunk lookup with fallback zero. -/
+def startDeterminantCoefficient (i : ℕ) : ℤ :=
+  LookupTree.chunkLookup startDeterminantTree i 0
+
+/-- For `i < 1025`, chunk lookup agrees with list lookup of the start determinant’s Laurent numerator. -/
+theorem startDeterminantCoefficient_getD (i : ℕ) (hi : i < 1025) :
+    startDeterminantCoefficient i = startDeterminantNumerators.getD i 0 := by
+  rw [startDeterminantCoefficient, LookupTree.chunkLookup_eq_getD
+    startDeterminantTree startDeterminantTree_valid i
+    (by rw [startDeterminantTree_length]; exact hi) 0, startDeterminantTree_flat]
+
+/-- Chunk tree for the lower endpoint determinant’s integer Laurent numerators,
+in increasing exponent order from −512 through 512. -/
+def lowerDeterminantTree : LookupTree (List ℤ) :=
+  (.node 16
+    (.node 8
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk0)
+            (.leaf lowerDeterminantNumeratorsChunk1))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk2)
+            (.leaf lowerDeterminantNumeratorsChunk3)))
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk4)
+            (.leaf lowerDeterminantNumeratorsChunk5))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk6)
+            (.leaf lowerDeterminantNumeratorsChunk7))))
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk8)
+            (.leaf lowerDeterminantNumeratorsChunk9))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk10)
+            (.leaf lowerDeterminantNumeratorsChunk11)))
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk12)
+            (.leaf lowerDeterminantNumeratorsChunk13))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk14)
+            (.leaf lowerDeterminantNumeratorsChunk15)))))
+    (.node 8
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk16)
+            (.leaf lowerDeterminantNumeratorsChunk17))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk18)
+            (.leaf lowerDeterminantNumeratorsChunk19)))
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk20)
+            (.leaf lowerDeterminantNumeratorsChunk21))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk22)
+            (.leaf lowerDeterminantNumeratorsChunk23))))
+      (.node 4
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk24)
+            (.leaf lowerDeterminantNumeratorsChunk25))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk26)
+            (.leaf lowerDeterminantNumeratorsChunk27)))
+        (.node 2
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk28)
+            (.leaf lowerDeterminantNumeratorsChunk29))
+          (.node 1
+            (.leaf lowerDeterminantNumeratorsChunk30)
+            (.node 1
+              (.leaf lowerDeterminantNumeratorsChunk31)
+              (.leaf lowerDeterminantNumeratorsChunk32)))))))
+
+/-- Concatenating the leaves of the lower determinant tree recovers its Laurent numerator list. -/
+theorem lowerDeterminantTree_flat :
+    LookupTree.flattenChunks lowerDeterminantTree = lowerDeterminantNumerators := by
+  simp only [lowerDeterminantTree, LookupTree.flattenChunks, lowerDeterminantNumerators, List.append_assoc]
+
+/-- The lower determinant tree has leaves of length at most 32, and each left subtree
+has length 32 times its node’s split. -/
+theorem lowerDeterminantTree_valid : LookupTree.validChunks lowerDeterminantTree := by
+  decide +kernel
+
+/-- The flattened lower determinant tree has 1025 entries. -/
+theorem lowerDeterminantTree_length : (LookupTree.flattenChunks lowerDeterminantTree).length = 1025 := by
+  rw [lowerDeterminantTree_flat, lowerDeterminant_length]
+
+/-- Read the lower determinant’s Laurent numerator at index `i` by chunk lookup with fallback zero. -/
+def lowerDeterminantCoefficient (i : ℕ) : ℤ :=
+  LookupTree.chunkLookup lowerDeterminantTree i 0
+
+/-- For `i < 1025`, chunk lookup agrees with list lookup of the lower determinant’s Laurent numerator. -/
+theorem lowerDeterminantCoefficient_getD (i : ℕ) (hi : i < 1025) :
+    lowerDeterminantCoefficient i = lowerDeterminantNumerators.getD i 0 := by
+  rw [lowerDeterminantCoefficient, LookupTree.chunkLookup_eq_getD
+    lowerDeterminantTree lowerDeterminantTree_valid i
+    (by rw [lowerDeterminantTree_length]; exact hi) 0, lowerDeterminantTree_flat]
+
 end ADMM.UnitCircle.LowerCertificate.Determinant

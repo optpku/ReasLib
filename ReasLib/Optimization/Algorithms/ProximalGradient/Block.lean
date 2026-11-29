@@ -299,6 +299,32 @@ theorem ofIsBlockProximalGradientProblem
   f_convex := hf_convex
   f_toReal_differentiableOn_interior_effective_domain := hfdiff
 
+/-- A block proximal-gradient problem for a continuous linear pullback inherits the randomized
+assumptions when the original function is convex and its real representative is differentiable
+on its open effective domain. -/
+theorem ofPullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → EReal} {g : (i : ι) → Ei i → EReal}
+    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
+    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
+    {Li : (i : ι) → PosReal}
+    (L : ((i : ι) → Ei i) →L[ℝ] E)
+    (h : IsBlockProximalGradientProblem (fun y ↦ f (L y)) g block_gradient XStar FOpt Li)
+    (hf_convex : is_convex_function f)
+    (hf_open : IsOpen (effective_domain f))
+    (hf_diff : DifferentiableOn ℝ (fun z ↦ (f z).toReal) (effective_domain f)) :
+    RandomizedBlockProximalGradientAssumptions
+      (fun y ↦ f (L y)) g block_gradient XStar FOpt Li := by
+  refine ofIsBlockProximalGradientProblem h ?_ ?_
+  · simpa only [is_convex_function, Convex, StarConvex, add_zero, ContinuousLinearMap.coe_coe]
+      using!
+      is_convex_function_precompose_linearMap_add hf_convex L.toLinearMap 0
+  · have hdom : effective_domain (fun y ↦ f (L y)) = L ⁻¹' effective_domain f := by
+      ext y
+      simp only [mem_effective_domain, Set.mem_preimage]
+    rw [hdom, (hf_open.preimage L.continuous).interior_eq]
+    exact hf_diff.comp L.differentiable.differentiableOn (fun _ hy ↦ hy)
+
 end RandomizedBlockProximalGradientAssumptions
 
 namespace BlockProximalGradientAssumptions

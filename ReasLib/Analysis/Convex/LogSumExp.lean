@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
 public import ReasLib.Data.Real.Positive
@@ -121,6 +123,66 @@ def logSumExp : EuclideanSpace ℝ ι → ℝ :=
 @[simp] theorem logSumExp_apply (x : EuclideanSpace ℝ ι) :
     logSumExp x = Real.log (∑ i : ι, Real.exp (x i)) :=
   rfl
+
+/-- The finite-family log-sum-exp function is twice continuously differentiable when the
+index type is nonempty. -/
+theorem contDiff_two_logSumExp [Nonempty ι] :
+    ContDiff ℝ 2 (logSumExp : EuclideanSpace ℝ ι → ℝ) := by
+  refine ContDiff.log ?_ ?_
+  · refine ContDiff.sum ?_
+    intro i hi
+    have h := Real.contDiff_exp.comp (n := 2) (EuclideanSpace.proj i).contDiff
+    simpa only [Function.comp_def] using! h
+  · intro x
+    exact (ReasLib.Analysis.Convex.sum_exp_pos Finset.univ_nonempty
+      (fun i (y : EuclideanSpace ℝ ι) ↦ y i) x).ne'
+
+/-- For nonnegative weights summing to one, the weighted variance is bounded by the square
+of the largest absolute coordinate of the vector. -/
+theorem weighted_variance_le_sup_sq
+    [Nonempty ι]
+    (p : ι → ℝ) (h : EuclideanSpace ℝ (ι))
+    (hp_nonneg : ∀ i, 0 ≤ p i) (hp_sum : ∑ i : ι, p i = 1) :
+    (∑ i : ι, p i * (h i) ^ (2 : ℕ)) - (∑ i : ι, p i * h i) ^ (2 : ℕ) ≤
+      (Finset.univ.sup' Finset.univ_nonempty fun i : ι ↦ |h i|) ^ (2 : ℕ) := by
+  -- The variance term is controlled by the second moment, and each squared coordinate is
+  -- bounded by the squared maximal absolute coordinate.
+  let M : ℝ := Finset.univ.sup' Finset.univ_nonempty fun i : ι ↦ |h i|
+  have hvar_le :
+      (∑ i : ι, p i * (h i) ^ (2 : ℕ)) - (∑ i : ι, p i * h i) ^ (2 : ℕ) ≤
+        ∑ i : ι, p i * (h i) ^ (2 : ℕ) := by
+    nlinarith
+  have hmoment_le :
+      ∑ i : ι, p i * (h i) ^ (2 : ℕ) ≤ ∑ i : ι, p i * M ^ (2 : ℕ) := by
+    refine Finset.sum_le_sum ?_
+    intro i hi
+    have hi_le : |h i| ≤ M := by
+      exact Finset.le_sup' (fun j : ι ↦ |h j|) (Finset.mem_univ i)
+    have hM_nonneg : 0 ≤ M := by
+      exact le_trans (abs_nonneg (h i)) hi_le
+    have habs_sq_le : |h i| ^ (2 : ℕ) ≤ M ^ (2 : ℕ) := by
+      have hmul :
+          |h i| * |h i| ≤ M * M := by
+        exact mul_le_mul hi_le hi_le (abs_nonneg (h i)) hM_nonneg
+      simpa [pow_two] using hmul
+    have hsquare_eq : (h i) ^ (2 : ℕ) = |h i| ^ (2 : ℕ) := by
+      simp [pow_two]
+    have hsquare_le : (h i) ^ (2 : ℕ) ≤ M ^ (2 : ℕ) := by
+      rw [hsquare_eq]
+      exact habs_sq_le
+    exact mul_le_mul_of_nonneg_left hsquare_le (hp_nonneg i)
+  have hmoment_eq :
+      ∑ i : ι, p i * M ^ (2 : ℕ) = M ^ (2 : ℕ) := by
+    calc
+      ∑ i : ι, p i * M ^ (2 : ℕ) = (∑ i : ι, p i) * M ^ (2 : ℕ) := by
+        rw [Finset.sum_mul]
+      _ = M ^ (2 : ℕ) := by
+        rw [hp_sum, one_mul]
+  calc
+    (∑ i : ι, p i * (h i) ^ (2 : ℕ)) - (∑ i : ι, p i * h i) ^ (2 : ℕ)
+        ≤ ∑ i : ι, p i * (h i) ^ (2 : ℕ) := hvar_le
+    _ ≤ ∑ i : ι, p i * M ^ (2 : ℕ) := hmoment_le
+    _ = M ^ (2 : ℕ) := hmoment_eq
 
 /-- The log-sum-exp smoothing potential
 `η_μ(u) = μ log (∑ⱼ exp (uⱼ / μ))` on a finite score family for a positive smoothing parameter
@@ -286,3 +348,38 @@ lemma eta_centeredByCoordinateMaximum_bounds
   exact ⟨hlower, hupper⟩
 
 end
+
+/-- The finite exponential sum `∑ exp(s j / μ)` is positive for a positive index count
+and any real temperature `μ`. -/
+public theorem sum_exp_div_pos (m : ℕ) (μ : ℝ) (s : Fin m → ℝ) (hm : 0 < m) :
+    0 < ∑ j : Fin m, Real.exp (s j / μ) := by
+  classical
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  have hne : (Finset.univ : Finset (Fin m)).Nonempty := by
+    simp
+  have hpos : 0 < (Finset.univ.sum fun j : Fin m => Real.exp (s j / μ)) := by
+    refine
+      Finset.sum_pos (s := (Finset.univ : Finset (Fin m))) (f := fun j => Real.exp (s j / μ))
+        (by
+          intro j hj
+          simpa using (Real.exp_pos (s j / μ)))
+        hne
+  simpa using hpos
+
+namespace ReasLib.Analysis.Convex
+
+/-- Rewrite the log-sum-exp shift
+`∑ exp((t_j - μ log m)/μ) = (1/m) * ∑ exp(t_j/μ)` for `m > 0` and `μ ≠ 0`. -/
+theorem sum_exp_div_sub_log_card (m : ℕ) (μ : ℝ) (t : Fin m → ℝ)
+    (hm : 0 < m) (hμ : μ ≠ 0) :
+    (∑ j : Fin m, Real.exp ((t j - μ * Real.log (m : ℝ)) / μ)) =
+      (1 / (m : ℝ)) * ∑ j : Fin m, Real.exp (t j / μ) := by
+  have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  calc
+    (∑ j : Fin m, Real.exp ((t j - μ * Real.log (m : ℝ)) / μ)) =
+        ∑ j : Fin m, Real.exp (t j / μ) / (m : ℝ) := by
+      simp only [sub_div, mul_div_cancel_left₀ _ hμ, Real.exp_sub, Real.exp_log hmR]
+    _ = (1 / (m : ℝ)) * ∑ j : Fin m, Real.exp (t j / μ) := by
+      rw [← Finset.sum_div, one_div, div_eq_mul_inv, mul_comm]
+
+end ReasLib.Analysis.Convex

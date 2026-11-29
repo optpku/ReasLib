@@ -8,6 +8,47 @@ public section
 open Set Filter
 open scoped Topology
 
+/-- Two functions of bounded variation on the same set give a pair-valued function of bounded
+variation for the product extended metric. -/
+theorem BoundedVariationOn.prod {α E F : Type*} [LinearOrder α] [PseudoEMetricSpace E]
+    [PseudoEMetricSpace F] {f : α → E} {g : α → F} {s : Set α}
+    (hf : BoundedVariationOn f s) (hg : BoundedVariationOn g s) :
+    BoundedVariationOn (fun x ↦ (f x, g x)) s := by
+  rw [BoundedVariationOn] at hf hg ⊢
+  refine ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hf, hg⟩) ?_
+  unfold eVariationOn
+  apply iSup_le
+  rintro ⟨n, u, hu, hus⟩
+  calc
+    ∑ i ∈ Finset.range n, edist (f (u (i + 1)), g (u (i + 1))) (f (u i), g (u i))
+        ≤ ∑ i ∈ Finset.range n,
+            (edist (f (u (i + 1))) (f (u i)) + edist (g (u (i + 1))) (g (u i))) := by
+          apply Finset.sum_le_sum
+          intro i _
+          rw [Prod.edist_eq]
+          exact max_le_iff.mpr ⟨le_add_of_nonneg_right bot_le, le_add_of_nonneg_left bot_le⟩
+    _ = (∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i))) +
+          ∑ i ∈ Finset.range n, edist (g (u (i + 1))) (g (u i)) :=
+          Finset.sum_add_distrib
+    _ ≤ eVariationOn f s + eVariationOn g s :=
+          add_le_add (eVariationOn.sum_le hu hus) (eVariationOn.sum_le hu hus)
+
+/-- For a continuous function of locally bounded variation on a set in a linear order, its signed
+variation from a fixed point of that set is continuous on the set. -/
+theorem LocallyBoundedVariationOn.continuousOn_variationOnFromTo {α E : Type*}
+    [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [PseudoMetricSpace E]
+    {f : α → E} {s : Set α} {a : α} (hf : LocallyBoundedVariationOn f s)
+    (hcont : ContinuousOn f s) (ha : a ∈ s) : ContinuousOn (variationOnFromTo f s a) s := by
+  intro b hb
+  rw [continuousWithinAt_iff_continuous_left'_right']
+  have hleft : ContinuousWithinAt f (s ∩ Iio b) b := (hcont b hb).mono inter_subset_left
+  have hright : ContinuousWithinAt f (s ∩ Ioi b) b := (hcont b hb).mono inter_subset_left
+  constructor
+  · simpa only [ContinuousWithinAt, dist_self, sub_zero] using
+      variationOnFromTo.tendsto_left ha hb hf hleft
+  · simpa only [ContinuousWithinAt, dist_self, add_zero] using
+      variationOnFromTo.tendsto_right ha hb hf hright
+
 /-- A real step that takes value `f0` up to and including the cut `c` and value
 `f1` thereafter has extended variation equal to the absolute jump on `[a, b]`
 when `a ≤ c < b`. -/

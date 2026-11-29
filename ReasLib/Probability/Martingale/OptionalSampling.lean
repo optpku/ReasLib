@@ -84,3 +84,38 @@ public theorem uniformIntegrable_stoppedValue
   simpa [p] using hp_univ
 
 end MeasureTheory.Martingale
+
+namespace MeasureTheory
+
+universe u
+
+variable {Ω : Type u} {mΩ : MeasurableSpace Ω}
+variable {μ : Measure Ω} [IsFiniteMeasure μ] [NeZero μ]
+variable {ℱ : Filtration ℕ mΩ}
+
+-- Proof sketch: since `stoppedValue X τ_b` is almost surely the constant `b`, its conditional
+-- expectation with respect to `ℱ 0` is also almost surely the constant `b` by `condExp_const`.
+-- The strict inequality `X 0 < b` almost surely then rules out almost-sure equality between
+-- `X 0` and that conditional expectation.
+/-- On a nonzero finite measure space, if the stopped value of a real process is almost
+everywhere equal to a constant and its initial value is almost everywhere strictly below that
+constant, then the conditional expectation of the stopped value given the initial filtration
+is not almost everywhere equal to the initial value. -/
+public theorem not_ae_eq_condExp_stoppedValue_initial_of_ae_eq_const {X : ℕ → Ω → ℝ}
+    {τ_b : Ω → ℕ∞} {b : ℝ}
+    (hXτb : stoppedValue X τ_b =ᵐ[μ] fun _ ↦ b)
+    (hX0_lt : ∀ᵐ ω ∂μ, X 0 ω < b) :
+    ¬ (μ[stoppedValue X τ_b | ℱ 0] =ᵐ[μ] X 0) := by
+  intro hEq
+  have hX0_eq : X 0 =ᵐ[μ] fun _ ↦ b := hEq.symm.trans <| by
+    simpa [condExp_const (ℱ.le 0) b] using
+      (condExp_congr_ae hXτb :
+        μ[stoppedValue X τ_b | ℱ 0] =ᵐ[μ] μ[fun _ : Ω ↦ b | ℱ 0])
+  have hFalse : ∀ᵐ ω ∂μ, False := by
+    filter_upwards [hX0_eq, hX0_lt] with ω hω_eq hω_lt
+    simp [hω_eq] at hω_lt
+  have hμ0 : μ Set.univ = 0 := by
+    simpa [ae_iff] using hFalse
+  exact (Measure.measure_univ_ne_zero.2 <| NeZero.ne μ) hμ0
+
+end MeasureTheory

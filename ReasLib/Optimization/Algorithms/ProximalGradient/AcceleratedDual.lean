@@ -270,3 +270,93 @@ theorem momentumStepSource
 end IsFastDualProximalGradientDualTrajectory
 
 end
+
+open scoped Gradient
+open InnerProductSpace (toDualMap)
+
+section
+
+variable {E : Type u} {V : Type v}
+variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+variable (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
+
+/-- The dual coordinates of a fast dual proximal-gradient primal trajectory follow the
+fast dual trajectory for the Riesz pullbacks of the smooth and nonsmooth split terms.
+The initial point, extrapolated iterates and admissible parameter are preserved. -/
+theorem IsFastDualProximalGradientPrimalTrajectory.toDualTrajectory
+    {σ : PosReal}
+    {L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ}
+    {y0 : V} {u : ℕ → E} {y w : ℕ → V} {t : ℕ → ℝ}
+    (h_problem : IsDualBasedProximalGradientProblem f g A σ)
+    (htraj : IsFastDualProximalGradientPrimalTrajectory f g A σ L y0 u y w t) :
+    IsFastDualProximalGradientDualTrajectory
+      A.toContinuousLinearMap σ
+        (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))
+        (fun z : V ↦ ∇
+          (fun x : V ↦ (dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V x)).toReal) z) L y0 y w := by
+  let Fexp : V → EReal := fun z ↦ conjugate_function_primal f (A.adjoint z)
+  let Gexp : V → EReal := fun z ↦ conjugate_function_primal g (-z)
+  let gradFexp : V → V := fun z ↦ ∇ (fun z' : V ↦ (Fexp z').toReal) z
+  have hF_eq : (fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)) = Fexp := by
+    funext z
+    exact dual_based_proximal_gradient_dual_F_primal_apply f A z
+  have hG_eq : (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) = Gexp := by
+    funext z
+    exact dual_based_proximal_gradient_dual_G_primal_apply g z
+  have hFreal_eq :
+      (fun z : V ↦ (dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)).toReal) = fun z ↦ (Fexp z).toReal := by
+    funext z
+    simpa [Fexp] using
+      congrArg EReal.toReal (dual_based_proximal_gradient_dual_F_primal_apply f A z)
+  have hgradF_eq : (fun z : V ↦ ∇
+      (fun x : V ↦ (dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V x)).toReal) z) = gradFexp := by
+    funext z
+    exact congrArg (fun φ : V → ℝ ↦ ∇ φ z) hFreal_eq
+  refine
+    IsFastDualProximalGradientDualTrajectory.ofSourceMomentum
+      htraj.y_zero
+      htraj.w_zero
+      ?_
+      ?_
+  · intro k
+    have huk_eq :
+        u k = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint (w k)) :=
+      dualPrimalArgmax_eqConjugateGradient
+        f
+        g
+        A
+        h_problem
+        (htraj.primal_step k)
+    have hy_step :
+        y (k + 1) ∈
+          dual_proximal_gradient_primal_y_step
+            g
+            A
+            (∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (A.adjoint (w k)))
+            (w k)
+            (L : PosReal) := by
+      simpa [huk_eq] using htraj.dual_step k
+    have hy_dual :
+        y (k + 1) ∈
+          dual_based_proximal_gradient_dual_step
+            Gexp
+            gradFexp
+            (L : PosReal)
+            (w k) := by
+      simpa [Gexp, gradFexp, Fexp] using
+        (dualBasedDualStep_iff_memDualPrimalYStepZeroShift
+          f
+          g
+          A
+          h_problem
+          (y (k + 1))
+          (w k)
+          (L : PosReal)).2 hy_step
+    rw [hG_eq, hgradF_eq]
+    exact hy_dual
+  · intro k
+    simpa [htraj.momentum_eqFistaSequence k, htraj.momentum_eqFistaSequence (k + 1)] using
+      htraj.momentum_step k
+
+end

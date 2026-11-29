@@ -8,6 +8,13 @@ module
 
 public import ReasLib.Analysis.Convex.Subdifferential.WithTop
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import ReasLib.Analysis.Convex.ClosedWithTopFunction
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import ReasLib.Analysis.Convex.FirstOrder
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
@@ -17,6 +24,8 @@ open scoped Gradient Topology WithTopConvexAnalysis
 open Filter
 
 universe u
+
+section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
@@ -162,3 +171,82 @@ theorem subdifferential_eq_singleton_gradient
     (hfd : DifferentiableAt ℝ (withTopRealPart f) x) :
     ∂ f(x) = {∇ (withTopRealPart f) x} := by
   exact subdifferential_eq_singleton_of_hasGradientAt hf hx hfd.hasGradientAt
+
+end
+
+section FenchelSupport
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+variable {f : E → WithTop ℝ}
+
+/-- At an interior Fenchel-support maximizer for a primal function whose real part
+is `C²` on the interior, the primal gradient equals the dual slope. -/
+lemma gradient_eq_of_fenchelSupport_isMaxOn_interior
+    (hf_contDiff : ContDiffOn ℝ 2 (withTopRealPart f) (interior (dom f)))
+    {s x : E}
+    (hx : x ∈ interior (dom f))
+    (hmax : IsMaxOn (fun y : E ↦ inner ℝ s y - withTopRealPart f y) (dom f) x) :
+    ∇ (withTopRealPart f) x = s := by
+  let φ : E → ℝ := fun y ↦ inner ℝ s y - withTopRealPart f y
+  have hdom_nhds : dom f ∈ nhds x := by
+    exact Filter.mem_of_superset (IsOpen.mem_nhds isOpen_interior hx) interior_subset
+  have hlocalMax : IsLocalMax φ x := by
+    -- Global maximality on `dom f` becomes local maximality because `x` is interior to `dom f`.
+    simpa [φ] using hmax.isLocalMax hdom_nhds
+  have hcontDiffAt :
+      ContDiffAt ℝ 1 (withTopRealPart f) x := by
+    -- Restrict the `C²` hypothesis to the interior point `x`.
+    exact (hf_contDiff.of_le (by norm_num)).contDiffAt (IsOpen.mem_nhds isOpen_interior hx)
+  have hdiff :
+      DifferentiableAt ℝ (withTopRealPart f) x := by
+    -- The `C²` hypothesis gives differentiability of the primal finite real part at interior
+    -- points.
+    exact hcontDiffAt.differentiableAt (by norm_num)
+  have hlin :
+      HasFDerivAt (fun y : E ↦ inner ℝ s y) (innerSL ℝ s) x := by
+    -- The support functional is linear, so its derivative is the same linear map everywhere.
+    simpa using (innerSL ℝ s).hasFDerivAt
+  have hφ :
+      HasFDerivAt φ ((innerSL ℝ s) - fderiv ℝ (withTopRealPart f) x) x := by
+    -- Differentiate the support functional minus the primal finite real part.
+    exact hlin.fun_sub hdiff.hasFDerivAt
+  have hfrechet_zero :
+      (innerSL ℝ s) - fderiv ℝ (withTopRealPart f) x = 0 :=
+    hlocalMax.hasFDerivAt_eq_zero hφ
+  have hs_eq_grad : s = ∇ (withTopRealPart f) x := by
+    -- Equality of the Fréchet derivatives gives equality of all inner products against test
+    -- vectors, hence equality of the representing vectors.
+    apply ext_inner_right ℝ
+    intro y
+    have hzero_apply :
+        ((innerSL ℝ s) - fderiv ℝ (withTopRealPart f) x) y = 0 := by
+      exact congrArg (fun L : StrongDual ℝ E ↦ L y) hfrechet_zero
+    change inner ℝ s y - fderiv ℝ (withTopRealPart f) x y = 0 at hzero_apply
+    rw [hdiff.hasGradientAt.fderiv_apply] at hzero_apply
+    exact sub_eq_zero.mp hzero_apply
+  exact hs_eq_grad.symm
+
+/-- For a closed convex primal function whose real part is `C²` on the interior,
+an interior point maximizes the Fenchel support functional at its gradient slope. -/
+lemma fenchelSupport_isMaxOn_of_gradient_eq_interior
+    (hf_closedConvex : ClosedConvexFunction f)
+    (hf_contDiff : ContDiffOn ℝ 2 (withTopRealPart f) (interior (dom f)))
+    {t y : E}
+    (hy : y ∈ interior (dom f))
+    (hgrad : ∇ (withTopRealPart f) y = t) :
+    IsMaxOn (fun z : E ↦ inner ℝ t z - withTopRealPart f z) (dom f) y := by
+  have hgradAt :
+      HasGradientAt (withTopRealPart f) (∇ (withTopRealPart f) y) y := by
+    -- Restrict the `C²` regularity to the interior point `y` to obtain the gradient witness.
+    exact
+      (((hf_contDiff.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)).contDiffAt
+        (IsOpen.mem_nhds isOpen_interior hy)).differentiableAt (by norm_num)).hasGradientAt
+  have hgradAt' : HasGradientAt (withTopRealPart f) t y := hgrad ▸ hgradAt
+  intro z hz
+  have hminorant := gradient_support_inequality_of_hasGradientAt
+    hf_closedConvex.convexOn_withTopRealPart hy hgradAt' hz
+  rw [inner_sub_right] at hminorant
+  change inner ℝ t z - withTopRealPart f z ≤ inner ℝ t y - withTopRealPart f y
+  linarith
+
+end FenchelSupport

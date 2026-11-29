@@ -183,3 +183,31 @@ theorem comap_toBoundedlyFiniteMeasure_eq_comap_toMeasure :
         (fun A hA ↦ measurable_apply_comap_toBoundedlyFiniteMeasure (E := E) hA)).comap_le
 
 end MeasureTheory.ProbabilityMeasure
+
+namespace MeasureTheory.Measure
+
+variable [PseudoMetricSpace E] [MeasurableSpace E]
+
+/-- A locally finite measure restricted to a compact set assigns finite mass to every
+measurable set. -/
+lemma restrict_apply_lt_top_of_isCompact
+    {μ : Measure E} [IsLocallyFiniteMeasure μ] {K A : Set E}
+    (hK : IsCompact K) (hA : MeasurableSet A) :
+    (μ.restrict K) A < ∞ := by
+  -- Proof comment: the restricted mass is bounded by the mass of the compact carrier `K`.
+  rw [Measure.restrict_apply hA]
+  exact lt_of_le_of_lt (measure_mono Set.inter_subset_right) hK.measure_lt_top
+
+/-- Restricting a locally finite measure to a compact set gives a boundedly finite measure. -/
+noncomputable def restrictToBoundedlyFinite
+    (μ : Measure E) [IsLocallyFiniteMeasure μ] (K : Set E) (hK : IsCompact K) :
+    BoundedlyFiniteMeasure E :=
+  ⟨μ.restrict K, fun _ hA _hA_bdd ↦ restrict_apply_lt_top_of_isCompact (μ := μ) (K := K) hK hA⟩
+
+/-- The underlying measure of the boundedly finite compact restriction is the usual restriction. -/
+@[simp] theorem toMeasure_restrictToBoundedlyFinite
+    (μ : Measure E) [IsLocallyFiniteMeasure μ] (K : Set E) (hK : IsCompact K) :
+    (μ.restrictToBoundedlyFinite K hK : Measure E) = μ.restrict K :=
+  rfl
+
+end MeasureTheory.Measure

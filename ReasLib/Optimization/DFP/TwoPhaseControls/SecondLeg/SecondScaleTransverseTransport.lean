@@ -21,9 +21,10 @@ open scoped Topology
 
 namespace DFP.SecondLeg
 
-/-- Supporting infrastructure: a source proof of the pure second scale-jet
-cancellation for the low second-leg factor supplies the scalar second-scale
-stationarity required by the transverse cubic estimate. -/
+/-- If the pure second scale jet of the low gradient factor vanishes at scale zero
+for parameters near `(2, 1)`, then for parameters near the same point and every
+transverse direction, the scalar scale derivative of the evaluated transverse
+partial derivative has derivative zero at scale zero. -/
 theorem secondScaleTransverseStationarity
     (hscale : ∀ᶠ z : ℝ × ℝ in 𝓝 ((2, 1) : ℝ × ℝ),
       iteratedFDeriv ℝ 2

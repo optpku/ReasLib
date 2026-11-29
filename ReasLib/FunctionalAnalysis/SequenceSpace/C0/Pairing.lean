@@ -114,8 +114,9 @@ theorem norm_pairingL_le : ‖pairingL‖ ≤ 1 := by
   intro x a
   simpa only [pairingL_apply, Real.norm_eq_abs, one_mul] using abs_tsum_mul_le x a
 
-/-- Pairing against an `L1Seq` singleton reads the corresponding `C0Seq` coordinate. -/
-private theorem pairingL_lpSingle_apply (x : C0Seq) (n : ℕ) (r : ℝ) :
+/-- Pairing against an `L1Seq` singleton multiplies the corresponding `C0Seq`
+coordinate by the singleton amplitude. -/
+theorem pairingL_lpSingle_apply (x : C0Seq) (n : ℕ) (r : ℝ) :
     pairingL x (lp.single 1 n r) = x n * r := by
   -- Collapse the pairing sum to the sole coordinate supported by the singleton.
   rw [pairingL_apply, tsum_eq_single n]

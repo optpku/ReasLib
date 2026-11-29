@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import ReasLib.Topology.Algebra.Support
@@ -403,5 +404,17 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
       exact hLower ha
     · intro b hb
       exact hUpper hb
+
+/-- At exponent one, the extended seminorm of a real function indicated on a measurable
+set is the restricted lower integral of its absolute value. -/
+lemma eLpNorm_indicator_one_eq_setLIntegral_abs (f : α → ℝ) {s : Set α} (hs : MeasurableSet s) :
+    eLpNorm (s.indicator f) 1 μ = ∫⁻ x in s, ENNReal.ofReal |f x| ∂μ := by
+  -- Convert the `L¹` seminorm into the restricted `lintegral` of `|f|`.
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+  simp_rw [enorm_indicator_eq_indicator_enorm]
+  rw [MeasureTheory.lintegral_indicator hs]
+  refine lintegral_congr_ae ?_
+  filter_upwards with x
+  simp [Real.enorm_eq_ofReal_abs]
 
 end MeasureTheory

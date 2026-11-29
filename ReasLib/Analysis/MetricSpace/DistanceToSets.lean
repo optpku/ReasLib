@@ -16,6 +16,14 @@ open Filter
 open scoped Topology
 
 variable {X : Type u} [PseudoMetricSpace X]
+/-- A function into a pseudometric space tends to `x` along `l` if and only if its
+infimum distance to the singleton `{x}` tends to zero along `l`. -/
+theorem Metric.tendsto_iff_infDist_singleton_tendsto_zero
+    {ι : Type v} {l : Filter ι} {f : ι → X} {x : X} :
+    Tendsto f l (𝓝 x) ↔ Tendsto (fun i ↦ Metric.infDist (f i) ({x} : Set X)) l (𝓝 0) := by
+  simpa only [Metric.infDist_singleton] using
+    (tendsto_iff_dist_tendsto_zero : Tendsto f l (𝓝 x) ↔ _)
+
 variable {C : Set X} {xₙ : ℕ → X}
 
 /-- If a sequence converges and its infimum distances to a nonempty closed set tend to zero,
