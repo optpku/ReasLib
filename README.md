@@ -4,6 +4,16 @@ ReasLib is a reusable Lean 4 mathematics library built on mathlib. It brings
 definitions, lemmas, and theorems from formalized textbooks and research papers
 into subject-based modules that other Lean projects can import.
 
+## Lean versions
+
+ReasLib is available for two Lean versions. Use the branch that matches your
+project's Lean toolchain.
+
+| Lean version | Branch |
+| --- | --- |
+| 4.32.0 | [`main`](https://github.com/optpku/ReasLib/tree/main) (default) |
+| 4.35.0 | [`lean-4.35`](https://github.com/optpku/ReasLib/tree/lean-4.35) |
+
 ## Motivation
 
 ReasBook organizes formalizations around the books and papers they follow, so
@@ -109,9 +119,9 @@ to search and verify declarations against a local checkout.
 
 ## Build and import
 
-The repository pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
+Each branch pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
 [lakefile.lean](lakefile.lean), and [lake-manifest.json](lake-manifest.json).
-From the repository root, run:
+From the repository root on your chosen branch, run:
 
 ```sh
 lake exe cache get
@@ -126,6 +136,13 @@ import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 ```
 
 The library also provides the [top-level entry point](ReasLib.lean).
+
+## Sources and license
+
+ReasLib includes material from textbook and paper formalizations and from the
+Stacks Project. The Lean code is distributed under Apache License 2.0.
+Attribution and source-specific license terms are documented separately.
+[Attribution](ATTRIBUTION.md) · [License](LICENSE)
 
 ## Contributors
 
@@ -143,4 +160,3 @@ The library also provides the [top-level entry point](ReasLib.lean).
 ## Copyright
 
 Copyright © 2026 Chenyi Li, Zichen Wang, Zaiwen Wen. All rights reserved.
-
