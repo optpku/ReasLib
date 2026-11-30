@@ -127,9 +127,20 @@ import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 
 The library also provides the [top-level entry point](ReasLib.lean).
 
-## Sources and license
+## Contributors
 
-ReasLib includes material from textbook and paper formalizations and from the
-Stacks Project. The Lean code is distributed under Apache License 2.0.
-Attribution and source-specific license terms are documented separately.
-[Attribution](ATTRIBUTION.md) · [License](LICENSE)
+### Main Contributors
+
+- Chenyi Li, School of Mathematical Sciences, Peking University, CHINA (lichenyi@stu.pku.edu.cn)
+- Zichen Wang, School of Mathematical Sciences, Peking University, CHINA (princhernwang@gmail.com)
+- Zaiwen Wen, Beijing International Center for Mathematical Research, Peking University, CHINA (wenzw@pku.edu.cn)
+
+### Formalization
+
+- Wanli Ma, Ziyu Wang, Shu Miao, Min Cui
+
+
+## Copyright
+
+Copyright © 2026 Chenyi Li, Zichen Wang, Zaiwen Wen. All rights reserved.
+
