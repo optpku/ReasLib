@@ -56,23 +56,13 @@ theorem map_coevaluation_evaluation
           p.evaluation' ▷ Y) ≫
         (Functor.Monoidal.μIso F (𝟙_ C) Y).inv ≫
         (Functor.Monoidal.εIso F).inv ▷ F.obj Y := by
-      dsimp [mapCoevaluation, mapEvaluation]
-      simp only [MonoidalCategory.whiskerLeft_comp,
-        MonoidalCategory.comp_whiskerRight, Category.assoc]
-      rw [cancel_epi (F.obj Y ◁ (Functor.Monoidal.εIso F).hom)]
-      simp only [← Category.assoc]
-      rw [cancel_mono ((Functor.Monoidal.εIso F).inv ▷ F.obj Y)]
-      simp only [Category.assoc]
-      rw [← cancel_epi (Functor.Monoidal.μIso F Y (𝟙_ C)).inv]
-      rw [← cancel_mono (Functor.Monoidal.μIso F (𝟙_ C) Y).hom]
-      simp only [Iso.inv_hom_id_assoc]
-      rw [F.map_comp, F.map_comp,
-        Functor.Monoidal.map_whiskerLeft,
-        Functor.Monoidal.map_associator_inv,
-        Functor.Monoidal.map_whiskerRight]
-      simp only [Functor.Monoidal.μIso_inv,
-        Functor.Monoidal.μIso_hom, Category.assoc,
-        Functor.Monoidal.μ_δ_assoc]
+      simp only [mapCoevaluation, mapEvaluation,
+        Functor.Monoidal.εIso_hom, Functor.Monoidal.εIso_inv,
+        Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv,
+        MonoidalCategory.whiskerLeft_comp, MonoidalCategory.comp_whiskerRight,
+        Functor.map_comp, Functor.Monoidal.map_whiskerLeft,
+        Functor.Monoidal.map_associator_inv, Functor.Monoidal.map_whiskerRight,
+        Category.assoc, Functor.Monoidal.μ_δ_assoc]
     _ = F.obj Y ◁ (Functor.Monoidal.εIso F).hom ≫
         (Functor.Monoidal.μIso F Y (𝟙_ C)).hom ≫
         F.map ((ρ_ Y).hom ≫ (λ_ Y).inv) ≫
@@ -98,23 +88,13 @@ theorem map_evaluation_coevaluation
           X ◁ p.evaluation') ≫
         (Functor.Monoidal.μIso F X (𝟙_ C)).inv ≫
         F.obj X ◁ (Functor.Monoidal.εIso F).inv := by
-      dsimp [mapCoevaluation, mapEvaluation]
-      simp only [MonoidalCategory.whiskerLeft_comp,
-        MonoidalCategory.comp_whiskerRight, Category.assoc]
-      rw [cancel_epi ((Functor.Monoidal.εIso F).hom ▷ F.obj X)]
-      simp only [← Category.assoc]
-      rw [cancel_mono (F.obj X ◁ (Functor.Monoidal.εIso F).inv)]
-      simp only [Category.assoc]
-      rw [← cancel_epi (Functor.Monoidal.μIso F (𝟙_ C) X).inv]
-      rw [← cancel_mono (Functor.Monoidal.μIso F X (𝟙_ C)).hom]
-      simp only [Iso.inv_hom_id_assoc]
-      rw [F.map_comp, F.map_comp,
-        Functor.Monoidal.map_whiskerRight,
-        Functor.Monoidal.map_associator,
-        Functor.Monoidal.map_whiskerLeft]
-      simp only [Functor.Monoidal.μIso_inv,
-        Functor.Monoidal.μIso_hom, Category.assoc,
-        Functor.Monoidal.μ_δ_assoc]
+      simp only [mapCoevaluation, mapEvaluation,
+        Functor.Monoidal.εIso_hom, Functor.Monoidal.εIso_inv,
+        Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv,
+        MonoidalCategory.whiskerLeft_comp, MonoidalCategory.comp_whiskerRight,
+        Functor.map_comp, Functor.Monoidal.map_whiskerRight,
+        Functor.Monoidal.map_associator, Functor.Monoidal.map_whiskerLeft,
+        Category.assoc, Functor.Monoidal.μ_δ_assoc]
     _ = (Functor.Monoidal.εIso F).hom ▷ F.obj X ≫
         (Functor.Monoidal.μIso F (𝟙_ C) X).hom ≫
         F.map ((λ_ X).hom ≫ (ρ_ X).inv) ≫

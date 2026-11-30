@@ -22,7 +22,24 @@ inductive Vertex
   | v
   | w
   | t
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+protected abbrev Vertex.enumList : List Vertex := [Vertex.s, Vertex.v, Vertex.w, Vertex.t]
+
+protected theorem Vertex.enumList_getElem?_ctorIdx_eq (x : Vertex) :
+    Vertex.enumList[Vertex.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Vertex.enumList_nodup : Vertex.enumList.Nodup := by
+  apply List.Nodup.of_map Vertex.ctorIdx
+  have h : List.map Vertex.ctorIdx Vertex.enumList = List.range 4 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypeVertex : Fintype Vertex where
+  elems := Finset.mk Vertex.enumList (Multiset.coe_nodup.mpr Vertex.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Vertex.ctorIdx x, Vertex.enumList_getElem?_ctorIdx_eq x⟩))
 
 /-- The five forward arcs of the fixed network. -/
 inductive Arc
@@ -31,7 +48,24 @@ inductive Arc
   | vw
   | vt
   | wt
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+protected abbrev Arc.enumList : List Arc := [Arc.sv, Arc.sw, Arc.vw, Arc.vt, Arc.wt]
+
+protected theorem Arc.enumList_getElem?_ctorIdx_eq (x : Arc) :
+    Arc.enumList[Arc.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Arc.enumList_nodup : Arc.enumList.Nodup := by
+  apply List.Nodup.of_map Arc.ctorIdx
+  have h : List.map Arc.ctorIdx Arc.enumList = List.range 5 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypeArc : Fintype Arc where
+  elems := Finset.mk Arc.enumList (Multiset.coe_nodup.mpr Arc.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Arc.ctorIdx x, Arc.enumList_getElem?_ctorIdx_eq x⟩))
 
 /-- The four simple residual `s,t`-paths that can appear in the fixed counterexample network. The
 paths `zig` and `zag` have length `3`, while `upper` and `lower` have length `2`. -/
@@ -40,7 +74,24 @@ inductive Path
   | lower
   | zig
   | zag
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+protected abbrev Path.enumList : List Path := [Path.upper, Path.lower, Path.zig, Path.zag]
+
+protected theorem Path.enumList_getElem?_ctorIdx_eq (x : Path) :
+    Path.enumList[Path.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Path.enumList_nodup : Path.enumList.Nodup := by
+  apply List.Nodup.of_map Path.ctorIdx
+  have h : List.map Path.ctorIdx Path.enumList = List.range 4 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypePath : Fintype Path where
+  elems := Finset.mk Path.enumList (Multiset.coe_nodup.mpr Path.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Path.ctorIdx x, Path.enumList_getElem?_ctorIdx_eq x⟩))
 
 open Arc Path Vertex
 
@@ -738,7 +789,7 @@ private lemma simple_residual_path_length_eq_two_or_three
         Fintype.card Vertex :=
     List.Nodup.length_le_card hP.2
   have hupper : P.length ≤ 3 := by
-    have hcard : Fintype.card Vertex = 4 := by decide
+    have hcard : Fintype.card Vertex = 4 := by rfl
     omega
   have hnot_one : P.length ≠ 1 := by
     intro hlen

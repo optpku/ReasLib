@@ -38,13 +38,14 @@ variable {X : TopCat.{u}} (𝒪 : X.Sheaf RingCat.{u}) (Z : Closeds X)
 
 /-- The unbounded derived category of module sheaves on a bundled closed subspace. -/
 @[stacks 0A3B "closed-subset module derived category"]
-abbrev ModuleDerived [HasDerivedCategory (Modules 𝒪 Z)] :=
-  DerivedCategory (Modules 𝒪 Z)
+abbrev ModuleDerived
+    [HasDerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)))] :=
+  DerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)))
 
 namespace Derived
 
-variable [HasDerivedCategory (SheafOfModules 𝒪)]
-variable [HasDerivedCategory (Modules 𝒪 Z)]
+variable [HasDerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪))]
+variable [HasDerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)))]
 
 end Derived
 

@@ -118,13 +118,29 @@ private theorem ratSqrtNegOne_eq_smul_one_add_smul_root (x : ratSqrtNegOne) :
     exact Polynomial.natDegree_X_pow_add_C
   let b : Module.Basis (Fin 2) ℚ ratSqrtNegOne :=
     (AdjoinRoot.powerBasis' hm).basis.reindex (finCongr hd)
+  have hb (i : Fin 2) : b i = AdjoinRoot.root ratSqrtNegOnePolynomial ^ (i : ℕ) := by
+    calc
+      b i = AdjoinRoot.root ratSqrtNegOnePolynomial ^ ((finCongr hd).symm i : ℕ) := by
+        change ((AdjoinRoot.powerBasis' hm).basis.reindex (finCongr hd)) i = _
+        rw [Module.Basis.reindex_apply]
+        exact (AdjoinRoot.powerBasis' hm).basis_eq_pow ((finCongr hd).symm i)
+      _ = AdjoinRoot.root ratSqrtNegOnePolynomial ^ (i : ℕ) :=
+        congrArg (fun n : ℕ => AdjoinRoot.root ratSqrtNegOnePolynomial ^ n)
+          (finCongr_symm_apply_coe hd i)
   refine ⟨b.repr x 0, b.repr x 1, ?_⟩
-  simpa [Fin.sum_univ_two, b, Module.Basis.reindex_apply, PowerBasis.basis_eq_pow] using
+  simpa only [Fin.sum_univ_two, hb, Fin.val_zero, Fin.val_one, pow_zero, pow_one] using
     (b.sum_repr x).symm
 
 /-- The conjugation automorphism of `ℚ(i)` sending the adjoined root to its negative. -/
 noncomputable def ratSqrtNegOneConj : ratSqrtNegOne →ₐ[ℚ] ratSqrtNegOne :=
   AdjoinRoot.liftAlgHom ratSqrtNegOnePolynomial (Algebra.ofId ℚ ratSqrtNegOne)
+    (-AdjoinRoot.root ratSqrtNegOnePolynomial) ratSqrtNegOnePolynomial_aeval_negRoot
+
+private theorem ratSqrtNegOneConj_root :
+    ratSqrtNegOneConj (AdjoinRoot.root ratSqrtNegOnePolynomial) =
+      -AdjoinRoot.root ratSqrtNegOnePolynomial := by
+  unfold ratSqrtNegOneConj
+  exact AdjoinRoot.liftAlgHom_root ratSqrtNegOnePolynomial (Algebra.ofId ℚ ratSqrtNegOne)
     (-AdjoinRoot.root ratSqrtNegOnePolynomial) ratSqrtNegOnePolynomial_aeval_negRoot
 
 /-- The diagonal `ℚ`-algebra map `ℚ(i) ⟶ ℚ(i) × ℚ(i)`. -/
@@ -199,11 +215,11 @@ noncomputable def ratSqrtNegOneTensorSelfEquivProd :
         module
       simpa [ratSqrtNegOneProdToTensorSelf, ratSqrtNegOneTensorSelfToProd,
         Algebra.TensorProduct.productMap_apply_tmul, ratSqrtNegOneToProdDiagonal,
-        ratSqrtNegOneToProdPair, ratSqrtNegOneConj] using congrArg
+        ratSqrtNegOneToProdPair, ratSqrtNegOneConj_root, mul_neg, smul_neg,
+        add_neg_cancel] using congrArg
           (fun z : ratSqrtNegOne => z ⊗ₜ[ℚ] AdjoinRoot.root ratSqrtNegOnePolynomial) h
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp [ratSqrtNegOneProdToTensorSelf]
+    induction t using TensorProduct.inductionOn with
     | tmul a b =>
       obtain ⟨q, r, rfl⟩ := ratSqrtNegOne_eq_smul_one_add_smul_root b
       simp only [TensorProduct.tmul_add, TensorProduct.tmul_smul, map_add, map_smul,
@@ -212,11 +228,13 @@ noncomputable def ratSqrtNegOneTensorSelfEquivProd :
       rw [map_add, ratSqrtNegOneProdToTensorSelf_add, hx, hy]
   right_inv := by
     intro z
-    ext <;>
-      simp [ratSqrtNegOneProdToTensorSelf, ratSqrtNegOneTensorSelfToProd,
-        Algebra.TensorProduct.productMap_apply_tmul, ratSqrtNegOneToProdDiagonal,
-        ratSqrtNegOneToProdPair, ratSqrtNegOneConj,
-        mul_assoc, ← sq, ratSqrtNegOne_root_sq] <;>
+    apply Prod.ext <;>
+      simp only [ratSqrtNegOneProdToTensorSelf, ratSqrtNegOneTensorSelfToProd, map_add,
+        Algebra.TensorProduct.productMap_left_apply, Algebra.TensorProduct.productMap_apply_tmul,
+        ratSqrtNegOneToProdDiagonal, ratSqrtNegOneToProdPair, AlgHom.coe_prod,
+        Function.prod_apply, AlgHom.id_apply, ratSqrtNegOneConj_root,
+        Prod.mk_mul_mk, Prod.mk_add_mk, map_one, mul_one, smul_mul_assoc, mul_neg,
+        mul_assoc, ← pow_two, ratSqrtNegOne_root_sq, neg_neg] <;>
       module
   map_mul' := ratSqrtNegOneTensorSelfToProd.map_mul
   map_add' := ratSqrtNegOneTensorSelfToProd.map_add

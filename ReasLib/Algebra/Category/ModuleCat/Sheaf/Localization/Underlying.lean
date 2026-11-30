@@ -68,6 +68,6 @@ noncomputable def underlyingLowerShriekComparison :
       (lowerShriekRestrictionAdj R U)
       ((Over.forget U).sheafAdjunctionContinuous
         AddCommGrpCat.{z} (J.over U) J)).symm
-    (underlyingRestrictionIso R U).hom).natTrans
+    (underlyingRestrictionIso R U).hom)
 
 end SheafOfModules.Localization

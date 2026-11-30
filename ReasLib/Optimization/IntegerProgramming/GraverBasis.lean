@@ -219,8 +219,8 @@ theorem existsFiniteAugmentingSet
     {e | ∃ z : Fin n → ℤ, z ≠ 0 ∧ A *ᵥ z = 0 ∧ splitVector z = e}
   have hpwo : Encoded.IsPWO := Set.isPWO_of_wellQuasiOrderedLE Encoded
   have hminimalFinite : {e | Minimal (· ∈ Encoded) e}.Finite :=
-    (setOf_minimal_antichain (fun e ↦ e ∈ Encoded)).finite_of_partiallyWellOrderedOn
-      (hpwo.mono (setOf_minimal_subset _))
+    (setOfPred_minimal_antichain (fun e ↦ e ∈ Encoded)).finite_of_partiallyWellOrderedOn
+      (hpwo.mono (setOfPred_minimal_subset _))
   obtain ⟨t, a, _, haRange⟩ := hminimalFinite.fin_param
   have haEncoded : ∀ k, a k ∈ Encoded := by
     intro k
@@ -254,8 +254,8 @@ theorem existsFiniteAugmentingSet
           (∀ k ∈ L, splitVector (v k) ≤ e) ∧
           (L.map v).sum = d' := by
     intro e
-    refine ((inferInstance : WellFoundedLT (Fin n → ℕ × ℕ)).wf).induction
-      (C := fun e ↦ ∀ d' : Fin n → ℤ,
+    refine WellFoundedLT.induction
+      (motive := fun e ↦ ∀ d' : Fin n → ℤ,
         splitVector d' = e →
         A *ᵥ d' = 0 →
         ∃ L : List (Fin t),

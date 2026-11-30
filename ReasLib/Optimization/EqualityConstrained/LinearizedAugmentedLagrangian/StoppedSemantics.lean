@@ -187,7 +187,7 @@ theorem activeAtNat_of_le
     attempt.activeAtNat k omega ↔
       attempt.activeAt ⟨k, Nat.lt_succ_iff.mpr hk⟩ omega := by
   unfold activeAtNat
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
 
 /-- Natural-index activity is false beyond the
 finite horizon. -/
@@ -196,7 +196,7 @@ theorem not_activeAtNat_of_horizon_lt
     (omega : Ω) (k : ℕ) (hk : K < k) :
     ¬ attempt.activeAtNat k omega := by
   unfold activeAtNat
-  rw [dif_neg (Nat.not_le_of_lt hk)]
+  rw [dite_eq_right (Nat.not_le_of_lt hk)]
   simp
 
 /-- The finite point at a bounded natural endpoint.
@@ -261,10 +261,10 @@ theorem firstExitEndpoint_le_succ
     (omega : Ω) : firstExitEndpoint attempt omega ≤ K + 1 := by
   classical
   by_cases hExit : ∃ j : ℕ, 1 ≤ j ∧ j ≤ K ∧ ¬ attempt.activeAtNat j omega
-  · rw [firstExitEndpoint, dif_pos hExit]
+  · rw [firstExitEndpoint, dite_eq_left hExit]
     exact Nat.le_trans (leastExitEndpointOf_spec attempt omega hExit).2.1
       (Nat.le_succ K)
-  · rw [firstExitEndpoint, dif_neg hExit]
+  · rw [firstExitEndpoint, dite_eq_right hExit]
 
 /-- Every positive natural endpoint strictly before
 the first exit is active. -/
@@ -278,17 +278,17 @@ theorem activeAtNat_of_lt_firstExitEndpoint
   by_cases hExit : ∃ q : ℕ, 1 ≤ q ∧ q ≤ K ∧ ¬ attempt.activeAtNat q omega
   · have hjBound : j ≤ K := by
       have hfirstBound := (leastExitEndpointOf_spec attempt omega hExit).2.1
-      rw [firstExitEndpoint, dif_pos hExit] at hjExit
+      rw [firstExitEndpoint, dite_eq_left hExit] at hjExit
       omega
     have hleast := leastExitEndpointOf_le attempt omega hExit (j := j)
       ⟨hjPositive, hjBound, hjInactive⟩
     have hEq : firstExitEndpoint attempt omega =
         leastExitEndpointOf attempt omega hExit := by
-      rw [firstExitEndpoint, dif_pos hExit]
+      rw [firstExitEndpoint, dite_eq_left hExit]
     rw [← hEq] at hleast
     exact (Nat.not_le_of_gt hjExit) hleast
   · have hjBound : j ≤ K := by
-      rw [firstExitEndpoint, dif_neg hExit] at hjExit
+      rw [firstExitEndpoint, dite_eq_right hExit] at hjExit
       omega
     exact hExit ⟨j, hjPositive, hjBound, hjInactive⟩
 
@@ -324,7 +324,7 @@ theorem firstExitEndpoint_spec_of_failure
   have hExit := exists_inactiveEndpoint_of_not_mem_successEvent attempt omega hfailure
   have hEq : firstExitEndpoint attempt omega =
       leastExitEndpointOf attempt omega hExit := by
-    rw [firstExitEndpoint, dif_pos hExit]
+    rw [firstExitEndpoint, dite_eq_left hExit]
   rw [hEq]
   exact leastExitEndpointOf_spec attempt omega hExit
 
@@ -346,10 +346,10 @@ theorem activeAt_iff_lt_firstExitEndpoint
             ∃ j : ℕ, 1 ≤ j ∧ j ≤ K ∧ ¬ attempt.activeAtNat j omega
         · have hEq : firstExitEndpoint attempt omega =
               leastExitEndpointOf attempt omega hExit := by
-            rw [firstExitEndpoint, dif_pos hExit]
+            rw [firstExitEndpoint, dite_eq_left hExit]
           rw [hEq]
           exact (leastExitEndpointOf_spec attempt omega hExit).1
-        · rw [firstExitEndpoint, dif_neg hExit]
+        · rw [firstExitEndpoint, dite_eq_right hExit]
           omega
       omega
     · by_contra hnot
@@ -360,7 +360,7 @@ theorem activeAt_iff_lt_firstExitEndpoint
       · have hspec := leastExitEndpointOf_spec attempt omega hExit
         have hτeq : firstExitEndpoint attempt omega =
             leastExitEndpointOf attempt omega hExit := by
-          rw [firstExitEndpoint, dif_pos hExit]
+          rw [firstExitEndpoint, dite_eq_left hExit]
         have hτbound : firstExitEndpoint attempt omega ≤ K := by
           rw [hτeq]
           exact hspec.2.1
@@ -375,7 +375,7 @@ theorem activeAt_iff_lt_firstExitEndpoint
           attempt.activeAt_of_le omega (firstExitEndpoint attempt omega) k.1
             hτle hk hactive
         exact hτinactive ((activeAtNat_of_le attempt omega _ hτbound).mpr hτactiveFin)
-      · rw [firstExitEndpoint, dif_neg hExit] at hτle
+      · rw [firstExitEndpoint, dite_eq_right hExit] at hτle
         omega
   · intro hbefore
     by_cases hkzero : k.1 = 0
@@ -430,7 +430,7 @@ theorem not_mem_successEvent_iff_firstExitEndpoint_le
   constructor
   · intro hfailure
     have hExit := exists_inactiveEndpoint_of_not_mem_successEvent attempt omega hfailure
-    rw [firstExitEndpoint, dif_pos hExit]
+    rw [firstExitEndpoint, dite_eq_left hExit]
     exact (leastExitEndpointOf_spec attempt omega hExit).2.1
   · intro hle hsuccess
     have hsentinel :=

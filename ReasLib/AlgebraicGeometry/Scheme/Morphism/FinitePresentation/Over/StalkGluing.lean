@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.Bicategory.Grothendieck
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import Mathlib.CategoryTheory.Localization.Construction
+public import Mathlib.AlgebraicGeometry.Stalk
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation.Yoneda
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Over

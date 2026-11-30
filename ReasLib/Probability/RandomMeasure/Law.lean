@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.IdentDistrib
 public import ReasLib.Probability.RandomMeasure
 public import ReasLib.Probability.RandomMeasure.IndependentIncrements
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Probability.IdentDistribIndep
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import Mathlib.Topology.Compactness.SigmaCompact
@@ -73,7 +74,7 @@ private def measureBoundedSetEvaluationFamily :
 private theorem measurable_measureBoundedSetEvaluationFamily :
     Measurable (measureBoundedSetEvaluationFamily (E := E)) := by
   -- Proof comment: each coordinate is an ordinary measurable-set evaluation map on `Measure E`.
-  exact measurable_pi_lambda _ fun A ↦ Measure.measurable_coe A.2.1
+  exact Measurable.of_eval fun A ↦ Measure.measurable_coe A.2.1
 
 /-- A probability measure on a pullback product sigma-algebra is
 determined by its pushforward along the full coordinate family. -/
@@ -344,7 +345,7 @@ private theorem boundedSetTuple_factorsThroughPatternCells {m : ℕ}
     Finset.sum (supportIndices i) fun j ↦ z j
   have hcollapse_meas : Measurable collapse := by
     -- Proof comment: each coordinate is a finite sum of measurable coordinate projections.
-    exact measurable_pi_lambda _ fun i ↦
+    exact Measurable.of_eval fun i ↦
       Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j
   have hfactor :
       ∀ μ : Measure E,
@@ -532,12 +533,12 @@ private theorem map_boundedSetEvaluationFamily_eq_of_boundedEvalIdentDistrib
   have hproc_measX :
       AEMeasurable (fun ω ↦ (evalProcessX · ω)) (P : Measure Ω) := by
     exact
-      (measurable_pi_lambda _ fun A ↦
+      (Measurable.of_eval fun A ↦
         (Measure.measurable_coe A.2.1).comp hX_random.measurable).aemeasurable
   have hproc_measY :
       AEMeasurable (fun ω ↦ (evalProcessY · ω)) (Q : Measure Ω') := by
     exact
-      (measurable_pi_lambda _ fun A ↦
+      (Measurable.of_eval fun A ↦
         (Measure.measurable_coe A.2.1).comp hY_random.measurable).aemeasurable
   have hprojP :
       IsProjectiveLimit
@@ -573,8 +574,8 @@ theorem identDistrib_of_bounded_eval_identDistrib_of_independentIncrements
           (fun ω ↦ Y ω A)
           (P : Measure Ω) (Q : Measure Ω')) :
     IdentDistrib X Y (P : Measure Ω) (Q : Measure Ω') := by
-  let lawX : ProbabilityMeasure (Measure E) := P.map hX_random.aemeasurable
-  let lawY : ProbabilityMeasure (Measure E) := Q.map hY_random.aemeasurable
+  let lawX : ProbabilityMeasure (Measure E) := P.mapAEMeasurable hX_random.aemeasurable
+  let lawY : ProbabilityMeasure (Measure E) := Q.mapAEMeasurable hY_random.aemeasurable
   let evalFamily : Measure E → BoundedMeasurableSet (E := E) → ENNReal :=
     measureBoundedSetEvaluationFamily (E := E)
   have hmap_family :

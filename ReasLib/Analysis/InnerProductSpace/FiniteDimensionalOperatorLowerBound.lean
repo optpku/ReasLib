@@ -35,7 +35,7 @@ theorem exists_sqrtEquiv_of_finiteDimensional_lowerBound
     Matrix.toEuclideanCLM
   let A : Matrix n n ℝ := e.symm H
   have hdiff : (H - m • (1 : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n)).IsPositive :=
-    (ContinuousLinearMap.le_def _ _).mp lower
+    ContinuousLinearMap.le_def.mp lower
   have hdiffA : (A - m • (1 : Matrix n n ℝ)).PosSemidef := by
     rw [← Matrix.isPositive_toEuclideanCLM_iff]
     change (e (A - m • (1 : Matrix n n ℝ))).IsPositive

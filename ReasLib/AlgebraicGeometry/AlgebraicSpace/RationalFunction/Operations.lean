@@ -99,7 +99,10 @@ def homAdd {X : AlgebraicSpace S} (f g : X ⟶ affineLine S) : X ⟶ affineLine 
       f.naturality_apply k x
     have hg : g.app U (X.functorOfPoints.map k x) = k.unop ≫ g.app T x :=
       g.naturality_apply k x
-    rw [hf, hg, comp_homOfCoord, coordHom_comp, coordHom_comp, map_add]
+    rw [hf, hg, comp_homOfCoord]
+    refine congrArg (homOfCoord U.unop) ?_
+    exact (congrArg₂ (· + ·) (coordHom_comp k.unop (f.app T x))
+      (coordHom_comp k.unop (g.app T x))).trans (map_add k.unop.left.appTop.hom _ _).symm
 
 /-- Pointwise multiplication of morphisms into the affine line, induced by multiplication of
 coordinates. -/
@@ -117,7 +120,10 @@ def homMul {X : AlgebraicSpace S} (f g : X ⟶ affineLine S) : X ⟶ affineLine 
       f.naturality_apply k x
     have hg : g.app U (X.functorOfPoints.map k x) = k.unop ≫ g.app T x :=
       g.naturality_apply k x
-    rw [hf, hg, comp_homOfCoord, coordHom_comp, coordHom_comp, map_mul]
+    rw [hf, hg, comp_homOfCoord]
+    refine congrArg (homOfCoord U.unop) ?_
+    exact (congrArg₂ (· * ·) (coordHom_comp k.unop (f.app T x))
+      (coordHom_comp k.unop (g.app T x))).trans (map_mul k.unop.left.appTop.hom _ _).symm
 
 /-- The zero morphism into the affine line, classified by the zero section. -/
 def homZero (X : AlgebraicSpace S) : X ⟶ affineLine S where
@@ -147,7 +153,10 @@ def homNeg {X : AlgebraicSpace S} (f : X ⟶ affineLine S) : X ⟶ affineLine S 
       k.unop ≫ homOfCoord T.unop (-coordHom (f.app T x))
     have hf : f.app U (X.functorOfPoints.map k x) = k.unop ≫ f.app T x :=
       f.naturality_apply k x
-    rw [hf, comp_homOfCoord, coordHom_comp, map_neg]
+    rw [hf, comp_homOfCoord]
+    refine congrArg (homOfCoord U.unop) ?_
+    exact (congrArg (fun a ↦ -a) (coordHom_comp k.unop (f.app T x))).trans
+      (map_neg k.unop.left.appTop.hom _).symm
 
 /-- The component of `homAdd` is the morphism classified by the sum of coordinates. -/
 theorem homAdd_app {X : AlgebraicSpace S} (f g : X ⟶ affineLine S) (T : (Over S)ᵒᵖ)
@@ -217,8 +226,11 @@ private theorem domainInfSite_exists_hom {X : AlgebraicSpace S}
     ReasLibPullback.pullbackLift_snd _ _ _ _ _
   refine ⟨MorphismProperty.Over.homMk k ?_, hk₁, hk₂⟩
   change k ≫ (domainInfFst U.hom V.hom ≫ U.hom) = W.hom
-  rw [← Category.assoc, hk₁]
-  exact MorphismProperty.Over.w a
+  calc
+    _ = (k ≫ domainInfFst U.hom V.hom) ≫ U.hom :=
+      (Category.assoc k (domainInfFst U.hom V.hom) U.hom).symm
+    _ = a.left ≫ U.hom := congrArg (· ≫ U.hom) hk₁
+    _ = W.hom := MorphismProperty.Over.w a
 
 /-- Negation of partial maps into the affine line respects equivalence. -/
 theorem neg_equiv {X : AlgebraicSpace S} {f g : PartialMap X (affineLine S)} (hf : f.equiv g) :

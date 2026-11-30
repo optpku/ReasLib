@@ -126,7 +126,7 @@ private lemma centralizer_bot_ne_top_of_nontrivial
   have hlt : K < Subalgebra.centralizer k (K : Set D) := by
     exact lt_of_le_of_ne
       (self_le_centralizer_of_isField (k := k) (D := D) K hKfield) hCK.symm
-  rcases SetLike.exists_of_lt hlt with ⟨x, hxC, hxK⟩
+  rcases IsConcreteLE.exists_of_lt hlt with ⟨x, hxC, hxK⟩
   intro hbot
   have hxbot :
       (⟨x, hxC⟩ : Subalgebra.centralizer k (K : Set D)) ∈

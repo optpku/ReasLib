@@ -78,7 +78,7 @@ theorem posTangentConeAt_eq_closure_pointedConeHull_vsub_singleton
     exact hsmul_mem hr.le (hS_subset hy)
   have hclosed : IsClosed (posTangentConeAt Q xBar) := by
     rw [posTangentConeAt, tangentConeAt_def]
-    exact isClosed_setOf_clusterPt
+    exact isClosed_setOfPred_clusterPt
   apply Set.Subset.antisymm
   · intro v hv
     -- Tangent-cone witnesses provide scaled feasible increments converging to `v`.

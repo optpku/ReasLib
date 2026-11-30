@@ -54,10 +54,10 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 local instance sourcePresheafMonoidal :
     MonoidalCategory (PresheafOfModules.{w} (sourceRing (R := R)).obj) :=
-  PresheafOfModules.monoidalCategory (R := R.obj)
+  PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
 
 local instance targetPresheafMonoidal :
     MonoidalCategory (PresheafOfModules.{w} (targetRing (R' := R')).obj) :=
-  PresheafOfModules.monoidalCategory (R := R'.obj)
+  PresheafOfModulesOfCommRing.monoidalCategory (R := R'.obj)
 
 end SheafOfModules.TensorScalarExtension.Commutative

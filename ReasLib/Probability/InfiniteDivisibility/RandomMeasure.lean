@@ -4,6 +4,7 @@ public import ReasLib.Probability.RandomMeasure
 public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.InfiniteDivisibility
 public import ReasLib.Probability.Convolution.IndependentSum
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -45,12 +46,12 @@ theorem IsInfinitelyDivisibleRandomMeasure.law_isInfinitelyDivisible
     {P : ProbabilityMeasure Ω} {X : Ω → Measure E}
     (hX : IsInfinitelyDivisibleRandomMeasure P X) :
     MeasureTheory.ProbabilityMeasure.IsInfinitelyDivisible
-      (ProbabilityMeasure.map P hX.isRandomMeasure.measurable.aemeasurable) where
+      (ProbabilityMeasure.mapAEMeasurable P hX.isRandomMeasure.measurable.aemeasurable) where
   exists_root n := by
     rcases hX n with ⟨Y, hYrm, hYiid, hsum⟩
-    let ν := ProbabilityMeasure.map P (hYrm 0).measurable.aemeasurable
+    let ν := ProbabilityMeasure.mapAEMeasurable P (hYrm 0).measurable.aemeasurable
     have hLaw0 : HasLaw (Y 0) (ν : Measure (Measure E)) P :=
-      ⟨(hYrm 0).measurable.aemeasurable, ProbabilityMeasure.toMeasure_map _ _ |>.symm⟩
+      ⟨(hYrm 0).measurable.aemeasurable, rfl⟩
     have hLaw : ∀ i, HasLaw (Y i) (ν : Measure (Measure E)) P :=
       fun i ↦ (hYiid.identDistrib 0 i).hasLaw hLaw0
     have hSumLaw :

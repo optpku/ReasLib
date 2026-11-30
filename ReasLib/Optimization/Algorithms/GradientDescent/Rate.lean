@@ -591,7 +591,7 @@ variable [FiniteDimensional ℝ E]
 /-- For a finite-dimensional smooth convex objective in the norm seminorm class,
 the explicit objective-gap bound holds for every constant step 0 ≤ h ≤ 2 / L. -/
 theorem gradientMethod_objective_gap_le_explicit_rate_of_mem_F11
-    (hf : f ∈ 𝓕[L, normSeminorm ℝ E]¹¹)
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth (normSeminorm ℝ E) L))
     (xStar : E) (hxStar : IsMinOn f Set.univ xStar)
     (h : ℝ) (hh_nonneg : 0 ≤ h) (hh_le : h ≤ 2 / (L : ℝ))
     (x0 : E) (k : ℕ) :
@@ -606,7 +606,7 @@ theorem gradientMethod_objective_gap_le_explicit_rate_of_mem_F11
 /-- For a smooth convex objective with `L > 0` and global minimizer `xStar`, gradient descent
 with step `1 / L` has objective gap at iterate `k` at most `2 L ‖x0 - xStar‖² / (k + 4)`. -/
 theorem gradient_method_inv_step_gap_le
-    (hf : f ∈ 𝓕[L, normSeminorm ℝ E]¹¹) (xStar x0 : E)
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth (normSeminorm ℝ E) L)) (xStar x0 : E)
     (hxStar : IsMinOn f Set.univ xStar)
     (hL : 0 < (L : ℝ)) (k : ℕ) :
     f (gradient_method f (fun _ ↦ 1 / (L : ℝ)) x0 k) - f xStar ≤

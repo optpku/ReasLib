@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 
 public section

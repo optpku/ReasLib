@@ -148,7 +148,7 @@ private lemma closedAbsConvexHull_subset_dyadic_inner_slab (e : ℕ → 𝓗)
       {x : 𝓗 | |⟪x, e m⟫_ℝ| ≤ ((2 : ℝ)⁻¹) ^ m} := by
     ext x
     simp only [mem_preimage, Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs,
-      mem_setOf_eq, coord, innerSLFlip_apply_apply, r]
+      mem_ofPred_eq, coord, innerSLFlip_apply_apply, r]
   rw [← hslab]
   refine closedAbsConvexHull_min ?_ ⟨?_, ?_⟩
     (Metric.isClosed_closedBall.preimage coord.continuous)

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Operator.NNNorm
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 
@@ -114,7 +114,7 @@ lemma weightedRowPairing_eq_inner
     simp [weightedRowScale_apply, normalizedRowMap_apply_eq_zero_of_rowNorm_eq_zero a x j h0, haj]
   · -- On a nonzero row, the square-root factor cancels against its inverse.
     have hsqrt_ne : Real.sqrt ‖a j‖ ≠ 0 := (Real.sqrt_ne_zero (norm_nonneg (a j))).2 h0
-    rw [weightedRowScale_apply, normalizedRowMap_apply, if_neg h0, Real.inner_apply]
+    rw [weightedRowScale_apply, normalizedRowMap_apply, ite_eq_right h0, Real.inner_apply]
     calc
       u j * a j x = (1 : ℝ) * (u j * a j x) := by ring
       _ = (Real.sqrt ‖a j‖ * (Real.sqrt ‖a j‖)⁻¹) * (u j * a j x) := by
@@ -199,7 +199,7 @@ private lemma sq_norm_normalizedRowMap_apply_le
         ‖normalizedRowMap a x j‖ ≤ Real.sqrt ‖a j‖ * ‖x‖ := by
       calc
         ‖normalizedRowMap a x j‖ = ‖(Real.sqrt ‖a j‖)⁻¹ * a j x‖ := by
-          rw [normalizedRowMap_apply, if_neg h0]
+          rw [normalizedRowMap_apply, ite_eq_right h0]
         _ = ‖(Real.sqrt ‖a j‖)⁻¹‖ * ‖a j x‖ := by rw [norm_mul]
         _ = (Real.sqrt ‖a j‖)⁻¹ * ‖a j x‖ := by
           rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))]

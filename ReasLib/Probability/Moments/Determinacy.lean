@@ -9,6 +9,8 @@ public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Probability.IdentDistrib
 import Mathlib.Probability.Moments.ComplexMGF
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Taylor
+public import ReasLib.MeasureTheory.Measure.Measurability
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 
 public section
 
@@ -290,7 +292,7 @@ private theorem coshEvenPartialSum_integral_eq_of_sameMoments
           ∫ x, (t ^ (2 * k) / (2 * k).factorial) * |x| ^ (2 * k) ∂ν := by
     unfold coshEvenPartialSum
     exact
-      integral_finset_sum _ fun k hk ↦
+      integral_finsetSum _ fun k hk ↦
         (hν_moments (2 * k)).const_mul (t ^ (2 * k) / (2 * k).factorial)
   have hμ_sum :
       ∫ x, coshEvenPartialSum t N x ∂μ =
@@ -298,7 +300,7 @@ private theorem coshEvenPartialSum_integral_eq_of_sameMoments
           ∫ x, (t ^ (2 * k) / (2 * k).factorial) * |x| ^ (2 * k) ∂μ := by
     unfold coshEvenPartialSum
     exact
-      integral_finset_sum _ fun k hk ↦
+      integral_finsetSum _ fun k hk ↦
         (hμ_moments (2 * k)).const_mul (t ^ (2 * k) / (2 * k).factorial)
   rw [hν_sum, hμ_sum]
   refine Finset.sum_congr rfl ?_
@@ -435,13 +437,13 @@ private theorem lintegral_cosh_lt_top_of_sameMoments
     have hpartial_int_ν :
         Integrable (fun x : ℝ ↦ coshEvenPartialSum t N x) ν := by
       unfold coshEvenPartialSum
-      refine integrable_finset_sum (Finset.range N) ?_
+      refine integrable_finsetSum (Finset.range N) ?_
       intro k hk
       exact (hν_moments (2 * k)).const_mul (t ^ (2 * k) / (2 * k).factorial)
     have hpartial_int_μ :
         Integrable (fun x : ℝ ↦ coshEvenPartialSum t N x) μ := by
       unfold coshEvenPartialSum
-      refine integrable_finset_sum (Finset.range N) ?_
+      refine integrable_finsetSum (Finset.range N) ?_
       intro k hk
       exact (hμ_moments (2 * k)).const_mul (t ^ (2 * k) / (2 * k).factorial)
     have hle_pointwise :
@@ -786,8 +788,12 @@ private theorem integrable_exp_mul_abs_of_isBounded_range
   let b : ℝ := sSup (Set.range X)
   have hX_mem : ∀ ω, X ω ∈ Set.Icc a b := fun ω ↦
     hX_bdd.subset_Icc_sInf_sSup ⟨ω, rfl⟩
+  have hX_abs : Measurable (fun ω ↦ |X ω|) := by
+    rw [show (fun ω ↦ |X ω|) = (fun ω ↦ ‖X ω‖) from
+      funext fun ω ↦ (Real.norm_eq_abs (X ω)).symm]
+    exact hX.norm
   refine Integrable.of_bound
-    (((measurable_abs.comp hX).const_mul t).exp.aestronglyMeasurable)
+    (hX_abs.const_mul t).exp.aestronglyMeasurable
     (Real.exp (t * max |a| |b|)) <|
     Filter.Eventually.of_forall fun ω ↦ ?_
   have h_abs : |X ω| ≤ max |a| |b| := abs_le_max_abs_abs (hX_mem ω).1 (hX_mem ω).2

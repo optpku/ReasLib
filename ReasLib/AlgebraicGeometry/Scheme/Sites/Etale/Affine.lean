@@ -29,8 +29,11 @@ namespace AlgebraicGeometry.Scheme
 /-- The pretopology of finite etale covering families on affine schemes over
 `S`. -/
 noncomputable abbrev bigAffineEtalePretopology (S : Scheme.{u}) : Pretopology S.AffineOver :=
-  ((Scheme.precoverage @Etale).comap (AffineOver.toScheme S)).toPretopology ⊓
-    Pretopology.finite S.AffineOver
+  let comapPretopology (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+      [P.IsMultiplicative] (F : S.AffineOver ⥤ Scheme.{u})
+      [Limits.PreservesLimitsOfShape Limits.WalkingCospan F] : Pretopology S.AffineOver :=
+    ((Scheme.precoverage P).comap F).toPretopology
+  comapPretopology @Etale (AffineOver.toScheme S) ⊓ Pretopology.finite S.AffineOver
 
 /-- The precoverage of families on affine schemes over `S` that are both
 etale-covering after forgetting to schemes and finite. -/

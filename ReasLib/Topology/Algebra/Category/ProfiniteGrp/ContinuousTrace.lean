@@ -44,7 +44,7 @@ variable (M : DiscreteModuleCat Λ S.middle) [Module.Finite Λ M.obj.V]
 
 /-- Concrete coefficient endomorphism of an arithmetic group element. -/
 def smulEnd {A : Type v} [Ring A] (N : DiscreteModuleCat A S.middle) (γ : S.middle) :
-    Module.End A N.obj.V := (N.obj.ρ γ).hom
+    Module.End A N.obj.V := (N.obj.ρ γ).asHom.hom
 
 /-- The conjugacy class of the nth power, using the existing quotient representative. -/
 def powClass (c : ConjClasses S.middle) (n : ℕ) : ConjClasses S.middle :=

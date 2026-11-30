@@ -168,7 +168,7 @@ private lemma conjugate_gauge_eq_top_of_not_mem_polar {C : Set E} {φ : Module.D
       refine ⟨(p ((n : ℝ) • x₀) φ : EReal) - (gauge C ((n : ℝ) • x₀) : EReal), ?_, ?_⟩
       · exact ⟨(n : ℝ) • x₀, rfl⟩
       ·
-        simpa [p, LinearMap.applyₗ, EReal.coe_sub, hphi] using hlt
+        simpa [p, LinearMap.applyₗ_apply_apply, EReal.coe_sub, hphi] using hlt
   | top =>
       cases (lt_irrefl (⊤ : EReal) hb)
 

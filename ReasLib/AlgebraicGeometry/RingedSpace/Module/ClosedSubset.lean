@@ -111,7 +111,7 @@ abbrev ringCatSheaf (X : RingedSpace.{u}) (Z : Set X) :
 
 /-- The category of `𝒪_X|_Z`-modules on a closed subset. -/
 abbrev Modules (X : RingedSpace.{u}) (Z : Set X) :=
-  SheafOfModules.Subset.Modules X.ringCatSheaf Z
+  SheafOfModules.{u} (SheafOfModules.OpenSubset.Restriction.onSite (ringCatSheaf X Z))
 
 /-- The underlying ring sheaf of the intrinsic closed ringed subspace is canonically the
 RingCat-valued pullback used by the legacy closed-subset module model. -/

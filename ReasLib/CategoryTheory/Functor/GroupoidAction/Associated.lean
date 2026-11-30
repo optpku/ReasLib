@@ -31,7 +31,7 @@ abbrev associatedActionObj (x : B) : Type v :=
     rcases hp with ⟨g, rfl⟩
     refine ⟨g, ?_⟩
     ext
-    · change g⁻¹ ≫ (q.1 ≫ f) = (g⁻¹ ≫ q.1) ≫ f
+    · change (g⁻¹).asHom ≫ (q.1 ≫ f) = ((g⁻¹).asHom ≫ q.1) ≫ f
       simp [Category.assoc]
     · rfl
 
@@ -75,7 +75,7 @@ variable {S}
 /-- Evaluation sends a pair `(γ, s)` over the base object to `γ • s`. -/
 private abbrev associatedAction_base_eval
     (b : B) (S : Type v) [MulAction (End b) S] (p : (b ⟶ b) × S) : S :=
-  (show End b from p.1) • p.2
+  End.of p.1 • p.2
 
 /-- Evaluation is constant on diagonal orbits over the base object. -/
 private theorem associatedAction_base_map_wellDefined
@@ -87,9 +87,8 @@ private theorem associatedAction_base_map_wellDefined
   rw [MulAction.orbitRel_apply] at hp
   rcases hp with ⟨g, rfl⟩
   -- The diagonal orbit relation exactly preserves the evaluated point `γ • s`.
-  change (show End b from g⁻¹ ≫ q.1) • (g • q.2) = (show End b from q.1) • q.2
-  simpa [orbitCoveringHomMulAction_smul, CategoryTheory.End.mul_def, Category.assoc] using
-    (smul_smul (show End b from g⁻¹ ≫ q.1) g q.2)
+  change (End.of q.1 * g⁻¹) • (g • q.2) = End.of q.1 • q.2
+  rw [mul_smul, inv_smul_smul]
 
 /-- The base fiber of the associated action maps to the original
 `π(B,b)`-set by evaluation. -/
@@ -114,11 +113,11 @@ noncomputable def associatedActionBaseEquiv
     apply _root_.Quotient.sound
     change MulAction.orbitRel (End b) ((b ⟶ b) × S) (𝟙 b, associatedAction_base_eval b S p) p
     rw [MulAction.orbitRel_apply, MulAction.mem_orbit_symm]
-    refine ⟨p.1⁻¹, ?_⟩
+    refine ⟨(End.of p.1)⁻¹, ?_⟩
     ext
-    · change (p.1⁻¹)⁻¹ ≫ 𝟙 b = p.1
-      simp
-    · simp
+    · change (((End.of p.1)⁻¹)⁻¹).asHom ≫ 𝟙 b = p.1
+      simp only [inv_inv, Category.comp_id]
+    · exact inv_smul_smul (End.of p.1) p.2
   right_inv s := by
     change (1 : End b) • s = s
     exact one_smul (End b) s
@@ -126,7 +125,7 @@ noncomputable def associatedActionBaseEquiv
 /-- Evaluating a base-fiber representative `(γ, s)` gives `γ • s`. -/
 @[simp] theorem associatedActionBaseEquiv_mk
     (b : B) (S : Type v) [MulAction (End b) S] (γ : End b) (s : S) :
-    associatedActionBaseEquiv b S (Quotient.mk'' (γ, s)) = γ • s := by
+    associatedActionBaseEquiv b S (Quotient.mk'' (γ.asHom, s)) = γ • s := by
   unfold associatedActionBaseEquiv
   rfl
 
@@ -135,16 +134,13 @@ the associated action with the original action on `S`. -/
 theorem associatedActionBaseEquiv_map
     (b : B) (S : Type v) [MulAction (End b) S] (g : End b)
     (q : associatedActionObj b S b) :
-    associatedActionBaseEquiv b S ((associatedAction b S).map g q) =
+    associatedActionBaseEquiv b S ((associatedAction b S).map g.asHom q) =
       g • associatedActionBaseEquiv b S q := by
   -- Compare both sides on representatives of the quotient.
   refine Quotient.inductionOn' q ?_
   intro p
-  change associatedActionBaseEquiv b S (Quotient.mk'' (p.1 ≫ g, p.2)) =
-    g • associatedActionBaseEquiv b S (Quotient.mk'' p)
-  rcases p with ⟨f, s⟩
-  rw [associatedActionBaseEquiv_mk, associatedActionBaseEquiv_mk]
-  exact (smul_smul g (show End b from f) s).symm
+  change End.of (p.1 ≫ g.asHom) • p.2 = g • (End.of p.1 • p.2)
+  exact (smul_smul g (End.of p.1) p.2).symm
 
 /-- The inverse base-fiber equivalence sends a point of the base fiber
 to the identity-arrow class representing it. -/
@@ -183,7 +179,7 @@ theorem associatedAction_isTransitive [IsConnected B]
     (MulEquiv.refl _) (associatedActionBaseEquiv b S).symm
     (fun g s => (associatedActionBaseEquiv b S).injective (by
       change associatedActionBaseEquiv b S ((associatedActionBaseEquiv b S).symm (g • s)) =
-        associatedActionBaseEquiv b S ((associatedAction b S).map g
+        associatedActionBaseEquiv b S ((associatedAction b S).map g.asHom
           ((associatedActionBaseEquiv b S).symm s))
       rw [associatedActionBaseEquiv_map, Equiv.apply_symm_apply, Equiv.apply_symm_apply])) hS
 
@@ -201,10 +197,12 @@ private theorem associatedAction_chosen_path_class_eq
   change @MulAction.orbitRel (End b) ((b ⟶ x) × T.obj b) _ diagonal
     (a x, T.map (inv (a x)) (T.map f s)) (f, s)
   rw [@MulAction.orbitRel_apply (End b) _ _ diagonal]
-  refine ⟨show End b from f ≫ inv (a x), ?_⟩
+  refine ⟨End.of (f ≫ inv (a x)), ?_⟩
   ext
-  · simp [Category.assoc]
-  · simp
+  · change Groupoid.inv (f ≫ inv (a x)) ≫ f = a x
+    rw [Groupoid.inv_eq_inv, IsIso.inv_comp, IsIso.inv_inv, Category.assoc,
+      IsIso.inv_hom_id, Category.comp_id]
+  · exact T.map_comp_apply f (inv (a x)) s
 
 /-- Over a connected base groupoid, an action is reconstructed from its
 base fiber and the corresponding `π(B,b)`-action. -/
@@ -227,10 +225,10 @@ noncomputable def associatedActionVertexGroupIso
             rw [@MulAction.orbitRel_apply (End b) _ _ diagonal] at hp
             rcases hp with ⟨g, rfl⟩
             -- Orbit-related representatives map to the same point after functorial transport.
-            have hg :
-                inv (T.map g) (T.map g q.2) = q.2 := by
-              simp
-            simp [hg, Functor.vertexGroupMulAction_smul_eq_map])
+            change T.map ((g⁻¹).asHom ≫ q.1) (T.map g.asHom q.2) = T.map q.1 q.2
+            rw [← T.map_comp_apply, ← Category.assoc]
+            change T.map ((g.asHom ≫ Groupoid.inv g.asHom) ≫ q.1) q.2 = _
+            rw [Groupoid.comp_inv, Category.id_comp])
       naturality := by
         intro x y f
         apply ConcreteCategory.hom_ext
@@ -247,18 +245,13 @@ noncomputable def associatedActionVertexGroupIso
         apply ConcreteCategory.hom_ext
         intro t
         -- Normalize the orbit class using the chosen paths.
-        calc
-          Quotient.mk'' (a y, T.map (inv (a y)) (T.map f t)) =
-              Quotient.mk'' (a x ≫ f, T.map (inv (a x)) t) := by
-                have hx : T.map (a x) (inv (T.map (a x)) t) = t := by
-                  simp
-                have hx' : T.map f (T.map (a x) (inv (T.map (a x)) t)) = T.map f t := by
-                  exact congrArg (T.map f) hx
-                simpa [hx'] using
-                  associatedAction_chosen_path_class_eq (b := b) (T := T) a
-                    (f := a x ≫ f) (s := T.map (inv (a x)) t)
-          _ = source.map f (Quotient.mk'' (a x, T.map (inv (a x)) t)) := by
-                rfl }
+        change (Quotient.mk'' (a y, T.map (inv (a y)) (T.map f t)) : source.obj y) =
+          Quotient.mk'' (a x ≫ f, T.map (inv (a x)) t)
+        have hx : T.map (a x) (T.map (inv (a x)) t) = t := by
+          rw [← T.map_comp_apply, IsIso.inv_hom_id, T.map_id, types_id_apply]
+        simpa only [T.map_comp_apply, hx] using
+          associatedAction_chosen_path_class_eq (b := b) (T := T) a
+            (f := a x ≫ f) (s := T.map (inv (a x)) t) }
   refine
     { hom := forward
       inv := inverse
@@ -271,7 +264,8 @@ noncomputable def associatedActionVertexGroupIso
       inv_hom_id := by
         ext x t
         -- The chosen inverse path cancels immediately under `T.map`.
-        simp [forward, inverse] }
+        change T.map (a x) (T.map (inv (a x)) t) = t
+        rw [← T.map_comp_apply, IsIso.inv_hom_id, T.map_id, types_id_apply] }
 
 /-- The reconstruction isomorphism sends the class of `(f, s)` to `T.map f s`. -/
 @[simp] theorem associatedActionVertexGroupIso_hom_app_mk

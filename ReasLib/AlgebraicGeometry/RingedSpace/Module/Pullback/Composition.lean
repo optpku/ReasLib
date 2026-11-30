@@ -36,6 +36,7 @@ noncomputable abbrev pullbackIdIso (X : RingedSpace.{u}) :
     pullback (𝟙 X) ≅ 𝟭 X.Modules :=
   SheafOfModules.pullbackId X.ringCatSheaf
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Pullback of module sheaves along a composite of ringed-space morphisms is canonically
 iterated pullback. -/
 @[stacks 01UW "composition of module pullbacks"]

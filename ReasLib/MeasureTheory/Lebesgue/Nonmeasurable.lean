@@ -307,7 +307,7 @@ lemma MeasureTheory.Lebesgue.IccFullOuterMeasureExtension_properties
       μ ((MeasureTheory.toMeasurable μ A) ∩ Set.Icc (0 : ℝ) 1) =
           μ (A ∩ Set.Icc (0 : ℝ) 1) := by
             simpa using
-              (MeasureTheory.Measure.measure_toMeasurable_inter_of_sFinite
+              (Measure.measure_toMeasurable_inter_of_sfinite
                 (μ := μ) (s := Set.Icc (0 : ℝ) 1) measurableSet_Icc A)
       _ = μ A := by
             congr
@@ -351,7 +351,7 @@ lemma MeasureTheory.Lebesgue.IccFullOuterMeasureExtension_properties
     have hIcc_inter_B : Set.Icc (0 : ℝ) 1 ∩ B = B := Set.inter_eq_right.2 hB_subset_Icc
     have hInterAddDiff :
         μ (Set.Icc (0 : ℝ) 1 ∩ B) + μ (Set.Icc (0 : ℝ) 1 \ B) = μ (Set.Icc (0 : ℝ) 1) :=
-      MeasureTheory.measure_inter_add_diff (μ := μ) (s := Set.Icc (0 : ℝ) 1) hB_meas
+      measure_inter_add_sdiff (μ := μ) (s := Set.Icc (0 : ℝ) 1) hB_meas
     simpa [hIcc_inter_B] using hInterAddDiff
   have hE_full : m E = m (Set.Icc (0 : ℝ) 1) := by
     calc
@@ -413,7 +413,7 @@ lemma MeasureTheory.Lebesgue.outerMeasure_compl_IccFullOuterMeasureExtension_pos
       have hAaeB : A =ᵐ[μ] B := by
         refine (MeasureTheory.ae_eq_set).2 ?_
         constructor
-        · have hAB_empty : A \ B = ∅ := Set.diff_eq_empty.2 hA_subset_B
+        · have hAB_empty : A \ B = ∅ := Set.sdiff_eq_empty.2 hA_subset_B
           simpa [hAB_empty]
         · simpa using hZero
       have hA_null : MeasureTheory.NullMeasurableSet A μ :=

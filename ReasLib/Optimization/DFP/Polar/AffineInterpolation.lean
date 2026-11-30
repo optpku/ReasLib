@@ -515,23 +515,35 @@ theorem hessian_scaledPullback (C : E) {G : ℝ} (hG : G ≠ 0)
   simp only [smul_apply, ContinuousLinearMap.comp_apply, one_apply_eq_self,
     map_smul, smul_smul, mul_inv_cancel₀ hG, one_smul]
 
+/-- The inverse Riesz equivalence regarded as a real-linear isometry. -/
+abbrev realRieszEquiv : StrongDual ℝ E ≃ₗᵢ[ℝ] E :=
+  let riesz := (InnerProductSpace.toDual ℝ E).symm
+  { toAddEquiv := riesz.toLinearEquiv.toAddEquiv
+    map_smul' := by
+      intro c y
+      change riesz (c • y) = c • riesz y
+      simpa only [starRingEnd_apply, star_id_of_comm, RingHom.id_apply] using
+        (map_smulₛₗ riesz c y)
+    norm_map' := riesz.norm_map }
+
 /-- the Hessian is the fixed Riesz isometry
 applied on the left to the ordinary second derivative. -/
 theorem hessian_rieszComp (f : E → ℝ) (x : E) :
-    hessian f x = ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E) ∘L
+    hessian f x = (realRieszEquiv (E := E)).toLinearIsometry.toContinuousLinearMap ∘L
       fderiv ℝ (fderiv ℝ f) x := by
-  have hfun : gradient f = (InnerProductSpace.toDual ℝ E).symm ∘ fderiv ℝ f := rfl
-  rw [hessian_def, hfun]
-  exact LinearIsometryEquiv.comp_fderiv (InnerProductSpace.toDual ℝ E).symm
+  rw [hessian_def]
+  change fderiv ℝ (realRieszEquiv (E := E) ∘ fderiv ℝ f) x = _
+  exact LinearIsometryEquiv.comp_fderiv (realRieszEquiv (E := E))
+    (f := fderiv ℝ f) (x := x)
 
 /-- canonical Hessian difference norms equal
 ordinary second-derivative difference norms, so the χ estimates transfer exactly. -/
 theorem norm_hessianDifference_eq (f : E → ℝ) (x y : E) :
     ‖hessian f x - hessian f y‖ =
       ‖fderiv ℝ (fderiv ℝ f) x - fderiv ℝ (fderiv ℝ f) y‖ := by
-  rw [hessian_rieszComp, hessian_rieszComp, ← ContinuousLinearMap.comp_sub]
-  exact LinearIsometry.norm_toContinuousLinearMap_comp
-    (InnerProductSpace.toDual ℝ E).symm.toLinearIsometry
+  rw [hessian_rieszComp f x, hessian_rieszComp f y, ← ContinuousLinearMap.comp_sub]
+  exact (realRieszEquiv (E := E)).toLinearIsometry.norm_toContinuousLinearMap_comp
+    (g := fderiv ℝ (fderiv ℝ f) x - fderiv ℝ (fderiv ℝ f) y)
 
 /-- canonical Hessian norms equal ordinary
 second-derivative norms under the fixed Riesz isometry. -/

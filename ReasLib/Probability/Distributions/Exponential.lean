@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic.FieldSimp
 
 public import Mathlib.Probability.Moments.Variance
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -101,7 +102,7 @@ theorem expMeasure_Ioi_eq_exp_of_nonneg {θ t : ℝ} (hθ : 0 < θ) (ht : 0 ≤ 
   have hExpProb := isProbabilityMeasure_expMeasure hθ
   have hIic :
       (expMeasure θ).real (Iic t) = 1 - Real.exp (-(θ * t)) := by
-    rw [← @cdf_eq_real (expMeasure θ) hExpProb t, cdf_expMeasure_eq hθ t, if_pos ht]
+    rw [← @cdf_eq_real (expMeasure θ) hExpProb t, cdf_expMeasure_eq hθ t, ite_eq_left ht]
   have hTailReal :
       (expMeasure θ).real (Ioi t) = Real.exp (-(θ * t)) := by
     calc
@@ -331,7 +332,7 @@ private lemma hasLaw_expMeasure_of_tail_eq_on_nonneg
         (cdf μ) x = μ.real (Iic x) := by rw [@cdf_eq_real μ hMapProb]
         _ = 1 - Real.exp (-(θ * x)) := hIicReal
         _ = (cdf (expMeasure θ)) x := by
-          rw [cdf_expMeasure_eq hθ x, if_pos hx]
+          rw [cdf_expMeasure_eq hθ x, ite_eq_left hx]
     · -- Proof comment: on `x < 0`, strict positivity of `X` forces the cdf to vanish.
       have hx' : x < 0 := lt_of_not_ge hx
       have hIic_zero_zero : μ (Iic (0 : ℝ)) = 0 := by
@@ -349,7 +350,7 @@ private lemma hasLaw_expMeasure_of_tail_eq_on_nonneg
         (cdf μ) x = μ.real (Iic x) := by rw [@cdf_eq_real μ hMapProb]
         _ = 0 := by rw [MeasureTheory.Measure.real_def, hIic_zero, ENNReal.toReal_zero]
         _ = (cdf (expMeasure θ)) x := by
-          rw [cdf_expMeasure_eq hθ x, if_neg hx]
+          rw [cdf_expMeasure_eq hθ x, ite_eq_right hx]
   have hMapEq : μ = expMeasure θ :=
     (@Measure.cdf_eq_iff μ (expMeasure θ) hMapProb hExpProb).1 hCdfEq
   simpa [μ] using hMapEq
@@ -1040,7 +1041,7 @@ theorem cdf_map_sampleMinimum_eq_exp
     cdf_expMeasure_eq hSumθ x]
   simp_rw [fun i ↦ expMeasure_real_Ioi (x := x) (hθ i)]
   by_cases hx : 0 ≤ x
-  · simp only [if_pos hx]
+  · simp only [ite_eq_left hx]
     rw [← Real.exp_sum, Finset.sum_neg_distrib, ← Finset.sum_mul]
   · simp [hx]
 

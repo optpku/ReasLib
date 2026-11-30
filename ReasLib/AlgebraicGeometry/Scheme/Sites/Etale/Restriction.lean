@@ -22,10 +22,11 @@ namespace AlgebraicGeometry.Scheme
 
 variable {U X : Scheme.{u}}
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Composition with an étale morphism `j : U ⟶ X` sends the small étale site of
 `U` to the small étale site of `X`. -/
 abbrev etaleRestriction (j : U ⟶ X) [Etale j] : U.Etale ⥤ X.Etale :=
-  MorphismProperty.Over.map (P := @Etale) (Q := (⊤ : MorphismProperty Scheme))
+  MorphismProperty.Over.map (T := Scheme.{u}) (P := @AlgebraicGeometry.Etale) ⊤
     (f := j) (inferInstance : Etale j)
 
 end AlgebraicGeometry.Scheme

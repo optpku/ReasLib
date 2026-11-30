@@ -5,6 +5,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Data.EReal.FiniteSum
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open Set

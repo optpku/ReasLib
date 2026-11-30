@@ -19,14 +19,14 @@ abbrev gSetAut (G : Type u) (S : Type v) [Group G] [MulAction G S] : Subgroup (E
 -- these scoped options export their reduction rules while retaining their private names.
 set_option backward.privateInPublic true in
 private noncomputable def autToPerm (f : CategoryTheory.Aut (Action.ofMulAction G S)) : Equiv.Perm S where
-  toFun := f.hom.hom
-  invFun := f.inv.hom
+  toFun := f.asIso.hom.hom
+  invFun := f.asIso.inv.hom
   left_inv x := by
-    change (f.hom.hom ≫ f.inv.hom) x = x
+    change (f.asIso.hom.hom ≫ f.asIso.inv.hom) x = x
     rw [Action.hom_inv_hom]
     rfl
   right_inv x := by
-    change (f.inv.hom ≫ f.hom.hom) x = x
+    change (f.asIso.inv.hom ≫ f.asIso.hom.hom) x = x
     rw [Action.inv_hom_hom]
     rfl
 
@@ -36,11 +36,11 @@ private noncomputable def autToGSetAut (f : CategoryTheory.Aut (Action.ofMulActi
     intro τ hτ
     rcases hτ with ⟨g, rfl⟩
     ext x
-    exact (congrArg (fun k : S ⟶ S ↦ k x) (f.hom.comm g)).symm⟩
+    exact (congrArg (fun k : S ⟶ S ↦ k x) (f.asIso.hom.comm g)).symm⟩
 
 set_option backward.privateInPublic true in
 private noncomputable def gSetAutToAut (σ : gSetAut G S) : CategoryTheory.Aut (Action.ofMulAction G S) :=
-  Action.mkIso σ.1.toIso fun g ↦ by
+  Aut.of <| Action.mkIso σ.1.toIso fun g ↦ by
     ext x
     have hσ : (MulAction.toPermHom G S) g * σ.1 = σ.1 * (MulAction.toPermHom G S) g :=
       (show σ.1 ∈ centralizer ((MulAction.toPermHom G S).range : Set (Equiv.Perm S)) from σ.2)
@@ -57,14 +57,11 @@ noncomputable def autMulEquivGSetAut (G : Type u) (S : Type v) [Group G] [MulAct
   toFun := autToGSetAut
   invFun := gSetAutToAut
   left_inv f := by
-    ext x
-    rfl
+    ext x <;> rfl
   right_inv σ := by
-    ext x
-    rfl
+    ext x <;> rfl
   map_mul' f g := by
-    ext x
-    rfl
+    ext x <;> rfl
 
 /-- A permutation centralizing the action is `G`-equivariant. -/
 theorem gSetAut_apply_smul (σ : gSetAut G S) (g : G) (x : S) :

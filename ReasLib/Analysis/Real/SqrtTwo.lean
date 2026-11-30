@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.CompleteField
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section SqrtTwo
 

@@ -7,6 +7,7 @@ public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Topology.Instances.ZMod
 public import ReasLib.Probability.Process.RandomMapping
 public import ReasLib.Probability.Martingale.Basic
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Probability.BorelCantelli
 import Mathlib.Probability.ConditionalExpectation
@@ -47,7 +48,7 @@ abbrev Trajectory (d : ℕ+) (L : ℕ+) := ℕ → UpdateChoice d L
 /-- The i.i.d. driving measure of the finite voter model: at each time step, the update choice is
 uniform on the finite set of all site-direction pairs. -/
 noncomputable abbrev trajectoryMeasure (d : ℕ+) (L : ℕ+) : Measure (Trajectory d L) :=
-  Measure.infinitePi fun _ : ℕ ↦ (PMF.uniformOfFintype (UpdateChoice d L)).toMeasure
+  Measure.infinitePi fun _ : ℕ ↦ (PMF.uniformOnFintype (UpdateChoice d L)).toMeasure
 
 /-- The unanimous voter configuration with common opinion `b` at every site. -/
 @[expose] def unanimous (d : ℕ+) (L : ℕ+) (b : Bool) : Config d L :=
@@ -371,7 +372,7 @@ theorem iIndepSet_updateChoice {d : ℕ+} {L : ℕ+} (c : UpdateChoice d L) :
   -- each cylinder event `{ω | ω n = c}` is the preimage of a singleton under the `n`th
   -- coordinate map.
   exact iIndepSet_eval_preimage_infinitePi_toMeasure
-    (PMF.uniformOfFintype (UpdateChoice d L)) (fun _ ↦ {c})
+    (PMF.uniformOnFintype (UpdateChoice d L)) (fun _ ↦ {c})
 
 /-- The uniform product law gives each single update choice the same
 one-step `ENNReal`-mass. -/
@@ -394,19 +395,19 @@ theorem measure_updateChoice {d : ℕ+} {L : ℕ+} (c : UpdateChoice d L)
   let μ : Measure (Trajectory d L) := trajectoryMeasure d L
   have h :
       MeasurePreserving (Function.eval n) μ
-        ((PMF.uniformOfFintype (UpdateChoice d L)).toMeasure) := by
+        ((PMF.uniformOnFintype (UpdateChoice d L)).toMeasure) := by
     simpa [μ, trajectoryMeasure] using
       measurePreserving_eval_infinitePi
-        (fun _ : ℕ ↦ (PMF.uniformOfFintype (UpdateChoice d L)).toMeasure) n
+        (fun _ : ℕ ↦ (PMF.uniformOnFintype (UpdateChoice d L)).toMeasure) n
   calc
     μ {ω : Trajectory d L | ω n = c}
-        = ((PMF.uniformOfFintype (UpdateChoice d L)).toMeasure) {c} := by
+        = ((PMF.uniformOnFintype (UpdateChoice d L)).toMeasure) {c} := by
             rw [← h.map_eq]
             symm
             exact Measure.map_apply h.measurable (measurableSet_singleton c)
     _ = updateChoiceMass d L := by
           rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton c)]
-          simp [PMF.uniformOfFintype_apply, updateChoiceMass]
+          simp [PMF.uniformOnFintype_apply, updateChoiceMass]
 
 /-- The indicator of a fixed update choice has mean
 `(card (UpdateChoice d L))⁻¹`. -/
@@ -492,7 +493,7 @@ private theorem condExp_updateChoiceIndicator_raw {d : ℕ+} {L : ℕ+} (n : ℕ
         simpa [Filtration.natural, iSup_singleton] using this
       exact indep_iSup_of_disjoint
         (fun k ↦ (measurable_pi_apply k).comap_le)
-        (iIndep_eval_infinitePi_toMeasure (PMF.uniformOfFintype (UpdateChoice d L)))
+        (iIndep_eval_infinitePi_toMeasure (PMF.uniformOnFintype (UpdateChoice d L)))
         (by simp)
     exact MeasureTheory.condExp_indep_eq
       (hle₁ := (measurable_pi_apply (n + 1)).comap_le)
@@ -1125,8 +1126,9 @@ theorem ae_eventuallyConsensus {d : ℕ+} {L : ℕ+} (x0 : Config d L) :
   have hBound :
       ∀ n, eLpNorm (opinionCountProcess x0 n) 1 μ ≤ Fintype.card (Site d L) := by
     intro n
-    refine (eLpNorm_le_of_ae_bound (μ := μ)
-      (f := opinionCountProcess x0 n) (C := Fintype.card (Site d L)) ?_).trans ?_
+    refine (eLpNorm_le_of_ae_bound (μ := μ) (p := 1)
+      (C := Fintype.card (Site d L))
+      (integrable_opinionCountProcess x0 n).aestronglyMeasurable ?_).trans ?_
     · filter_upwards [Filter.Eventually.of_forall fun ω ↦
         opinionCount_nonneg_le_card (process x0 n ω)] with ω hω
       have hnonneg :
@@ -1134,7 +1136,7 @@ theorem ae_eventuallyConsensus {d : ℕ+} {L : ℕ+} (x0 : Config d L) :
         simpa [opinionCountProcess] using hω.1
       change ‖opinionCount (process x0 n ω)‖ ≤ Fintype.card (Site d L)
       simpa [Real.norm_of_nonneg hnonneg] using hω.2
-    · simp [μ, measure_univ]
+    · simp [μ, measure_univ, ENNReal.ofReal_natCast]
   have hEventuallyConstCount :
       ∀ᵐ ω ∂ μ,
         Filter.EventuallyConst (fun n ↦ opinionCountProcess x0 n ω) Filter.atTop := by

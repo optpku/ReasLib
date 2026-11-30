@@ -80,7 +80,8 @@ lemma greenFunctionFrom_one_pos_of_posStepMass
     rw [← Measure.map_apply (hReal.measurable_process n) (MeasurableSet.singleton y)]
     rw [hReal.transition_eq x n]
     simpa using hstep
-  exact lt_of_lt_of_le hterm (ENNReal.le_tsum n)
+  exact lt_of_lt_of_le hterm
+    (ENNReal.le_tsum (f := fun m : ℕ ↦ (P x : Measure Ω) {ω | 0 < m ∧ X m ω = y}) n)
 
 /-- In a Markov-process realization, positive Green mass at cutoff `1` between all distinct
 states implies positive Green mass for returns to each state. -/

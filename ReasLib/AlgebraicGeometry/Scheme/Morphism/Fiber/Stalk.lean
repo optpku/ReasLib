@@ -70,7 +70,8 @@ noncomputable def fiberStalkToSourceResidueField
       fiberStalkAt f x ⟶
         (f.fiber (f x)).presheaf.stalk
           ((f.asFiberHom x) (IsLocalRing.closedPoint (X.residueField x))) :=
-    ((f.fiber (f x)).presheaf.stalkCongr (.of_eq (by simp))).inv
+    ((f.fiber (f x)).presheaf.stalkCongr
+      (.of_eq (f.asFiberHom_apply x (IsLocalRing.closedPoint (X.residueField x))))).inv
   exact e ≫ Scheme.stalkClosedPointTo (f.asFiberHom x)
 
 /-- The fibre inclusion induces a morphism from the source stalk at `x` to

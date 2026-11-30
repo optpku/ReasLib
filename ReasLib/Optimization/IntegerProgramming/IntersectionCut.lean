@@ -3,12 +3,12 @@ module
 public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.CornerPolyhedron
 import Mathlib.Analysis.Convex.Combination
-import Mathlib.Data.ENNReal.Operations
+import Mathlib.Basic.ENNReal.Operations
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -365,12 +365,12 @@ theorem intersection_cut_coeff_eq_gauge_translated_set
         Inv.inv '' {t : ℝ | 0 < t ∧ xbar + t • rays j ∈ C} := by
     rw [(inv_involutive : Function.Involutive (Inv.inv : ℝ → ℝ)).image_eq_preimage_symm]
     ext u
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, inv_pos]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, inv_pos]
   have hPos : ∀ ⦃t : ℝ⦄, t ∈ {t : ℝ | 0 < t ∧ xbar + t • rays j ∈ C} → 0 < t := by
     intro t ht
     exact ht.1
   -- Both descriptions of the coefficient give the reciprocal of the same real supremum.
-  simp only [gauge_def', Set.mem_Ioi, Set.mem_setOf_eq]
+  simp only [gauge_def', Set.mem_Ioi, Set.mem_ofPred_eq]
   rw [hImage, Real.sInf_inv_image_eq_inv_sSup_of_pos hPos]
   exact intersection_cut_coeff_eq_inv_sSup_positive_ray_parameters C xbar rays j
 

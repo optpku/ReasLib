@@ -85,7 +85,7 @@ private theorem precomp_of_source_local
 private theorem sourceLocus_preimage_of_precoverage
     (P Q : MorphismProperty Scheme.{u})
     [P.IsLocalAtSource (Scheme.precoverage Q)]
-    [IsZariskiLocalAtSource Q] [Q.IsStableUnderBaseChange]
+    [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange]
     (hQ : @IsOpenImmersion ≤ Q)
     (hopen : ∀ {A B : Scheme.{u}} (a : A ⟶ B), Q a → IsOpenMap a)
     {X Y X' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ X) (hg : Q g) :
@@ -103,7 +103,7 @@ private theorem sourceLocus_preimage_of_precoverage
   · intro x hx
     obtain ⟨V, hxV, hV⟩ := (P.mem_sourceLocus (g ≫ f) x).mp hx
     let a := V.ι ≫ g
-    have ha : Q a := IsZariskiLocalAtSource.comp hg V.ι
+    have ha : Q a := Q.comp_mem V.ι g (hQ V.ι inferInstance) hg
     let W : X.Opens := ⟨Set.range a, (hopen a ha).isOpen_range⟩
     let i := IsOpenImmersion.lift W.ι a (by simp only [Scheme.Opens.range_ι]; rfl)
     have hi : Q i := Q.of_postcomp (W' := @IsOpenImmersion) i W.ι inferInstance (by
@@ -131,6 +131,15 @@ theorem sourceLocus_preimage_fppf
   letI : P.IsLocalAtSource
       (Scheme.precoverage ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation)) :=
     ‹P.IsLocalAtSource Scheme.fppfPrecoverage›
+  letI : MorphismProperty.IsStableUnderComposition
+      ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) :=
+    { comp_mem := fun a b ha hb ↦
+        ⟨Flat.comp a b (hf := ha.1) (hg := hb.1),
+          locallyOfFinitePresentation_comp a b (hf := ha.2) (hg := hb.2)⟩ }
+  letI : MorphismProperty.IsStableUnderBaseChange
+      ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) :=
+    @MorphismProperty.IsStableUnderBaseChange.inf Scheme.{u} _ @Flat @LocallyOfFinitePresentation
+      Flat.isStableUnderBaseChange locallyOfFinitePresentation_isStableUnderBaseChange
   refine sourceLocus_preimage_of_precoverage P
     ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation)
     (fun {_ _} a ha ↦ ?_) (fun {_ _} a ha ↦ ?_) f g ⟨inferInstance, inferInstance⟩
@@ -165,6 +174,9 @@ theorem sourceLocus_preimage_etale
     g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := by
   letI : P.IsLocalAtSource (Scheme.precoverage (@Etale : MorphismProperty Scheme.{u})) :=
     ‹P.IsLocalAtSource Scheme.etalePrecoverage›
+  letI : MorphismProperty.IsStableUnderComposition
+      (@Etale : MorphismProperty Scheme.{u}) :=
+    { comp_mem := fun a b ha hb ↦ @Etale.etale_comp _ _ a _ b ha hb }
   refine sourceLocus_preimage_of_precoverage P (@Etale : MorphismProperty Scheme.{u})
     (fun {_ _} a ha ↦ ?_) (fun {_ _} a ha ↦ ?_) f g inferInstance
   · letI : IsOpenImmersion a := ha

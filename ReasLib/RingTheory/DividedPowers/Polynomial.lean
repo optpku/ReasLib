@@ -85,7 +85,7 @@ polynomial by `1`, and retain the positive generators with their positive degree
 noncomputable def normalize :
     MvPolynomial (ℕ × (ι →₀ A)) A →ₐ[A]
       MvPolynomial (ℕ+ × (ι →₀ A)) A :=
-  MvPolynomial.eval₂AlgHom A fun nm ↦
+  MvPolynomial.aeval fun nm ↦
     if h : 0 < nm.1 then
       MvPolynomial.X ((⟨nm.1, h⟩ : ℕ+), nm.2)
     else 1

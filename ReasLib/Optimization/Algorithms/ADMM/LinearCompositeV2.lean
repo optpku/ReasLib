@@ -58,7 +58,7 @@ public lemma admmLinearCompositeV2_xUpdate_normalEquationZero
     exact hInv.self_apply_inverse (A.adjoint c + xk)
   have hu' :
       u + A.adjoint (A u) = A.adjoint c + xk := by
-    simpa [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply] using hu_apply
+    simpa [add_apply, ContinuousLinearMap.comp_apply] using hu_apply
   calc
     u - xk + A.adjoint (A u - c)
         = u - xk + (A.adjoint (A u) - A.adjoint c) := by

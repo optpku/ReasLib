@@ -119,16 +119,16 @@ theorem expDioph_pair (a b c : ExpTerm α) :
       (ExpDioph.of_eq (s := c) (t := .add (.mul b b) a)))
     (ExpDioph.and (ExpDioph.of_le (s := b) (t := a))
       (ExpDioph.of_eq (s := c) (t := .add (.add (.mul a a) a) b)))).congr fun v => ?_
-  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq, ExpTerm.eval, Nat.pair]
+  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq, ExpTerm.eval, Nat.pair]
   by_cases h : a.eval v < b.eval v
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     constructor
     · rintro (⟨-, hc⟩ | ⟨hle, -⟩)
       · exact hc.symm
       · omega
     · intro hc
       exact Or.inl ⟨h, hc.symm⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     constructor
     · rintro (⟨hlt, -⟩ | ⟨-, hc⟩)
       · omega
@@ -142,7 +142,7 @@ theorem expDioph_tupleCode_graph :
       tupleCode (fun i => u (.inl i)) = u (.inr ())}
   | 0 => by
     refine (ExpDioph.of_eq (s := .const 0) (t := .var (.inr ()))).congr fun u => ?_
-    simp [Set.mem_setOf_eq, ExpTerm.eval]
+    simp [Set.mem_ofPred_eq, ExpTerm.eval]
   | n + 1 => by
     -- `f` places the induction hypothesis' variables inside the larger block
     let f : Fin n ⊕ Unit → (Fin (n + 1) ⊕ Unit) ⊕ Unit :=
@@ -151,7 +151,7 @@ theorem expDioph_tupleCode_graph :
       (ExpDioph.reindex (expDioph_tupleCode_graph n) f)
       (expDioph_pair (.var (.inl (.inl 0))) (.var (.inr ())) (.var (.inl (.inr ()))))))
       fun u => ?_)
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Function.comp, ExpTerm.eval, f,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Function.comp, ExpTerm.eval, f,
       Sum.elim_inl, Sum.elim_inr, tupleCode_succ]
     constructor
     · rintro ⟨w, h1, h2⟩

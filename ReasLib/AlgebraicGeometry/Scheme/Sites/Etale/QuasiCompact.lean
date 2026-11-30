@@ -29,10 +29,12 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Quasi-compact objects of the locally finite type étale slice of `S`. -/
 def quasiCompact (S : Scheme.{u}) : ObjectProperty (locallyOfFiniteTypeOver S) :=
   fun V ↦ CompactSpace V.left
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Étale coverings of `V` whose members are quasi-compact. -/
 def coveringSystem (S : Scheme.{u}) (V : locallyOfFiniteTypeOver S) :
     Set (FormalCoproduct.{u} (Over V)) :=

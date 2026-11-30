@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Algebra.Order.Ring.Basic

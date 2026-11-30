@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 namespace ReasLib.Optimization.IntegerProgramming
 

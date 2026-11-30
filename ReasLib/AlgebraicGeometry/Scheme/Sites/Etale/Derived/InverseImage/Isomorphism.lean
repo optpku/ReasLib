@@ -21,12 +21,14 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The small-étale pullback functor of an identity, using the adjunction of over categories. -/
 def smallEtaleIdentityIso (S : Scheme.{u}) : smallEtalePullback (𝟙 S) ≅ 𝟭 S.Etale :=
   conjugateIsoEquiv
-    (MorphismProperty.Over.mapPullbackAdj @Etale ⊤ (𝟙 S)
-      (inferInstance : Etale (𝟙 S)) trivial)
-    Adjunction.id (MorphismProperty.Over.mapId (P := @Etale) (Q := ⊤) S).symm
+    (MorphismProperty.Over.mapPullbackAdj (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤
+      (𝟙 S) (inferInstance : AlgebraicGeometry.Etale (𝟙 S)) trivial)
+    (Adjunction.id (C := S.Etale))
+    (MorphismProperty.Over.mapId (T := Scheme.{u}) (P := @AlgebraicGeometry.Etale) ⊤ S).symm
 
 /-- Pullback along the identity has the explicit identity-site equivalence. -/
 instance smallEtaleIdentity_isEquivalence (S : Scheme.{u}) :

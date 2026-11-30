@@ -173,7 +173,8 @@ private lemma value_augmented_row_balance
     -- Split the sum over `A ⊕ Unit` into the original arcs and the single extra value arc.
     simp only [incoming_def, incomingArcs]
     rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_sum_type]
-    simp [value_augmented_head, value_augmented_vector, eq_comm, add_comm]
+    simp [value_augmented_head, value_augmented_vector, eq_comm, add_comm] <;>
+      by_cases hs : s = w <;> simp [hs]
   have hout :
       outgoing (value_augmented_tail tail t) (value_augmented_vector x v) w =
         outgoing tail x w + if w = t then v else 0 := by
@@ -181,7 +182,8 @@ private lemma value_augmented_row_balance
     -- the sink-side endpoint `t`.
     simp only [outgoing_def, outgoingArcs]
     rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_sum_type]
-    simp [value_augmented_tail, value_augmented_vector, eq_comm, add_comm]
+    simp [value_augmented_tail, value_augmented_vector, eq_comm, add_comm] <;>
+      by_cases ht : t = w <;> simp [ht]
   calc
     incoming (value_augmented_head head s) (value_augmented_vector x v) w -
         outgoing (value_augmented_tail tail t) (value_augmented_vector x v) w

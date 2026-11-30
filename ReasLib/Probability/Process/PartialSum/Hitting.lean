@@ -146,7 +146,7 @@ lemma nullMeasurableSet_firstHitEvent [MeasurableSpace Ω] {μ : Measure Ω}
     (Y : ℕ → Ω → ℝ) (a : ℝ) (k : ℕ) (hY : ∀ i : Fin k, AEMeasurable (Y i) μ) :
     NullMeasurableSet (firstHitEvent Y a k) μ := by
   let prefixTuple : Ω → Fin k → ℝ := fun ω i ↦ Y i ω
-  have hPrefixAe : AEMeasurable prefixTuple μ := aemeasurable_pi_lambda _ hY
+  have hPrefixAe : AEMeasurable prefixTuple μ := AEMeasurable.of_eval hY
   have hPreimage :
       NullMeasurableSet (prefixTuple ⁻¹' firstHitPrefixSet k a) μ :=
     hPrefixAe.nullMeasurableSet_preimage (measurableSet_firstHitPrefixSet k a)

@@ -4,7 +4,7 @@ public import ReasLib.Analysis.Fourier.Bilateral
 public import ReasLib.Analysis.Series.ZeroExtension
 public import ReasLib.Optimization.Algorithms.ADMM.DiscountedSequence
 import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -29,7 +29,7 @@ lemma weighted_delay_pair_term {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → ℝ
         complexSequence α x a ((k : ℤ) - j)) := by
   rw [complexSequence_nat, complexSequence_delay_nat]
   by_cases hj : j ≤ k
-  · simp only [zeroDelay, if_pos hj, Complex.conj_ofReal]
+  · simp only [zeroDelay, ite_eq_left hj, Complex.conj_ofReal]
     have hp : α ^ j * α ^ (k - j) = α ^ k := by
       rw [← pow_add, Nat.add_sub_of_le hj]
     have heq : timeWeight α k * g k a * x (k - j) a =
@@ -38,7 +38,7 @@ lemma weighted_delay_pair_term {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → ℝ
       rw [show 2 * k = k + k by omega, pow_add]
       nlinarith [congrArg (fun r : ℝ ↦ α ^ k * g k a * x (k - j) a * r) hp]
     exact_mod_cast heq
-  · simp only [zeroDelay, if_neg hj, Pi.zero_apply, mul_zero, Complex.ofReal_zero]
+  · simp only [zeroDelay, ite_eq_right hj, Pi.zero_apply, mul_zero, Complex.ofReal_zero]
 
 /-- Exact cancellation of the time weights when the normal is delayed. -/
 lemma weighted_reverse_pair_term {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → ℝ)
@@ -48,7 +48,7 @@ lemma weighted_reverse_pair_term {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → �
         complexSequence α x a k) := by
   rw [complexSequence_nat, complexSequence_delay_nat]
   by_cases hj : j ≤ k
-  · simp only [zeroDelay, if_pos hj, Complex.conj_ofReal]
+  · simp only [zeroDelay, ite_eq_left hj, Complex.conj_ofReal]
     have hp : α ^ j * α ^ (k - j) = α ^ k := by
       rw [← pow_add, Nat.add_sub_of_le hj]
     have heq : timeWeight α k * g (k - j) a * x k a =
@@ -57,7 +57,7 @@ lemma weighted_reverse_pair_term {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → �
       rw [show 2 * k = k + k by omega, pow_add]
       nlinarith [congrArg (fun r : ℝ ↦ α ^ k * g (k - j) a * x k a * r) hp]
     exact_mod_cast heq
-  · simp only [zeroDelay, if_neg hj, Pi.zero_apply, mul_zero,
+  · simp only [zeroDelay, ite_eq_right hj, Pi.zero_apply, mul_zero,
       map_zero, zero_mul, Complex.ofReal_zero]
 
 /-- Weighted square summability gives summability of the bilateral complex coordinate
@@ -95,7 +95,7 @@ theorem weighted_origin_pairing {m : ℕ} (α : ℝ) (x g : ℕ → Fin m → �
     (a : Fin m) :
     ((∑' k, timeWeight α k * g k a * x k a : ℝ) : ℂ) =
       ∑' k : ℤ, conj (complexSequence α g a k) * complexSequence α x a k := by
-  simpa only [zeroDelay, Nat.zero_le, if_true, Nat.sub_zero, pow_zero, one_mul,
+  simpa only [zeroDelay, Nat.zero_le, ite_true, Nat.sub_zero, pow_zero, one_mul,
     Int.natCast_zero, sub_zero] using weighted_delay_pairing α x g hx hg a 0
 
 /-- Weighted square summability gives summability of the bilateral complex coordinate

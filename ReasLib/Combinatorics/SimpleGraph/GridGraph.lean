@@ -97,6 +97,6 @@ theorem gridGraph_connected {n_x n_y : ℕ} (h_x : 0 < n_x) (h_y : 0 < n_y) :
   rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt h_x) with ⟨m, rfl⟩
   rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt h_y) with ⟨n, rfl⟩
   exact (SimpleGraph.connected_boxProd).2
-    ⟨SimpleGraph.pathGraph_connected n, SimpleGraph.pathGraph_connected m⟩
+    ⟨SimpleGraph.connected_pathGraph_add_one n, SimpleGraph.connected_pathGraph_add_one m⟩
 
 end Matrix

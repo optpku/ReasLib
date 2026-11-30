@@ -135,14 +135,14 @@ private noncomputable def positiveIndexEquiv
   left_inv := by
     intro i
     change (S.positiveIndex h_length i : ℕ∞).toNat.succPNat = i
-    rw [positiveIndex_apply, coe_natIndex, ENat.toNat_coe, PNat.succPNat_natPred]
+    rw [positiveIndex_apply, coe_natIndex, ENat.toNat_natCast, PNat.succPNat_natPred]
   right_inv := by
     intro j
     have hj_lt : (j : ℕ∞) < ⊤ := by
       simpa [h_length] using j.2
     apply Subtype.ext
     have hj_ne_top : (j : ℕ∞) ≠ ⊤ := ne_of_lt hj_lt
-    rw [positiveIndex_succPNat, coe_natIndex, ENat.coe_toNat hj_ne_top]
+    rw [positiveIndex_succPNat, coe_natIndex, ENat.natCast_toNat hj_ne_top]
 
 /-- The weighted source term of the adjoint image of a vector in the range
 closure is the squared coefficient of that vector in the left singular basis. -/

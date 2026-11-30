@@ -9,7 +9,7 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

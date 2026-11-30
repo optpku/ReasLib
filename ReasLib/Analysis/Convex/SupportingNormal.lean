@@ -28,8 +28,8 @@ theorem supporting_normal_at_origin_eq_zero {f : E → ℝ} {q : E}
   have hzero := hmin.hasFDerivAt_eq_zero hd
   have hq := DFunLike.congr_fun hzero q
   have hnorm : ‖q‖ ^ 2 = 0 := by
-    simpa only [ContinuousLinearMap.neg_apply, innerSL_apply_apply,
-      ContinuousLinearMap.zero_apply, real_inner_self_eq_norm_sq, neg_eq_zero] using hq
+    simpa only [neg_apply, innerSL_apply_apply,
+      zero_apply, real_inner_self_eq_norm_sq, neg_eq_zero] using hq
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm)
 
 end ConsensusADMM.SmoothRealization

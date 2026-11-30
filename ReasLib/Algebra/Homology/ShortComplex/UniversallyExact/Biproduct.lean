@@ -83,37 +83,37 @@ set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₁Iso_hom_fst (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₁Iso S T).hom ≫ biprod.fst = (biprod.fst : S ⊞ T ⟶ S).τ₁ := by
-  simp [biprodX₁Iso]
+  exact biprod.lift_fst (biprod.fst : S ⊞ T ⟶ S).τ₁ (biprod.snd : S ⊞ T ⟶ T).τ₁
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₁Iso_hom_snd (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₁Iso S T).hom ≫ biprod.snd = (biprod.snd : S ⊞ T ⟶ T).τ₁ := by
-  simp [biprodX₁Iso]
+  exact biprod.lift_snd (biprod.fst : S ⊞ T ⟶ S).τ₁ (biprod.snd : S ⊞ T ⟶ T).τ₁
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₂Iso_hom_fst (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₂Iso S T).hom ≫ biprod.fst = (biprod.fst : S ⊞ T ⟶ S).τ₂ := by
-  simp [biprodX₂Iso]
+  exact biprod.lift_fst (biprod.fst : S ⊞ T ⟶ S).τ₂ (biprod.snd : S ⊞ T ⟶ T).τ₂
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₂Iso_hom_snd (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₂Iso S T).hom ≫ biprod.snd = (biprod.snd : S ⊞ T ⟶ T).τ₂ := by
-  simp [biprodX₂Iso]
+  exact biprod.lift_snd (biprod.fst : S ⊞ T ⟶ S).τ₂ (biprod.snd : S ⊞ T ⟶ T).τ₂
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₃Iso_hom_fst (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₃Iso S T).hom ≫ biprod.fst = (biprod.fst : S ⊞ T ⟶ S).τ₃ := by
-  simp [biprodX₃Iso]
+  exact biprod.lift_fst (biprod.fst : S ⊞ T ⟶ S).τ₃ (biprod.snd : S ⊞ T ⟶ T).τ₃
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem biprodX₃Iso_hom_snd (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₃Iso S T).hom ≫ biprod.snd = (biprod.snd : S ⊞ T ⟶ T).τ₃ := by
-  simp [biprodX₃Iso]
+  exact biprod.lift_snd (biprod.fst : S ⊞ T ⟶ S).τ₃ (biprod.snd : S ⊞ T ⟶ T).τ₃
 
 private theorem biprodProductIso_f (S T : ShortComplex (ModuleCat.{v} R)) :
     (biprodX₁Iso S T ≪≫

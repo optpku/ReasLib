@@ -40,7 +40,7 @@ abbrev ConvexC1SeminormSmoothOn
       ‖∇ f x - ∇ f y‖[p,*] ≤ (L : ℝ) * p (x - y)
 
 scoped[SmoothConvex] notation "𝓕[" L ", " p "]¹¹(" Q ")" =>
-  setOf (ConvexC1SeminormSmoothOn p L Q)
+  Set.ofPred (ConvexC1SeminormSmoothOn p L Q)
 
 open scoped SmoothConvex
 
@@ -82,7 +82,7 @@ abbrev ConvexC1SeminormSmooth
   ConvexC1SeminormSmoothOn p L Set.univ f
 
 scoped[SmoothConvex] notation "𝓕[" L ", " p "]¹¹" =>
-  setOf (ConvexC1SeminormSmooth p L)
+  Set.ofPred (ConvexC1SeminormSmooth p L)
 
 /-- The set-based notation `𝓕[L, p]¹¹(Q)` is the set of functions satisfying
 `ConvexC1SeminormSmoothOn p L Q`. -/
@@ -101,7 +101,7 @@ abbrev ConvexC2SeminormSmooth
   f ∈ 𝓕[L, p]¹¹ ∧ ContDiff ℝ 2 f
 
 scoped[SmoothConvex] notation "𝓕[" L ", " p "]²¹" =>
-  setOf (ConvexC2SeminormSmooth p L)
+  Set.ofPred (ConvexC2SeminormSmooth p L)
 
 /-- The set `𝓕[L, p]²¹` consists of functions satisfying `ConvexC2SeminormSmooth p L`. -/
 theorem mem_F21_iff : f ∈ 𝓕[L, p]²¹ ↔ ConvexC2SeminormSmooth p L f :=

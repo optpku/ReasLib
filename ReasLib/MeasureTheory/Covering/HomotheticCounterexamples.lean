@@ -672,7 +672,7 @@ private lemma standardOpenSimplexFiveSpec :
   refine ⟨⟨?_, hbounded, hconvex⟩, ?_⟩
   · -- the open simplex is the intersection of the open positivity region with the
     -- open sum half-space.
-    simpa [standardOpenSimplexFive, Set.setOf_and] using hcoord_open.inter hsum_open
+    simpa [standardOpenSimplexFive, ofPred_and] using hcoord_open.inter hsum_open
   · -- the constant vector `1/10` belongs to the simplex, but its negation fails the
     -- positivity condition, so the model is not origin-symmetric.
     intro hsymm
@@ -862,10 +862,10 @@ private lemma simplexShrunkSignCell_subset_sUnion_family
     intro i
     by_cases hi : i ∈ S
     · dsimp [u]
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       linarith [hz_pos i hi, hδ_pos]
     · dsimp [u]
-      rw [if_neg hi]
+      rw [ite_eq_right hi]
       exact hδ_pos
   have hv_pos : ∀ i, 0 < v i := by
     -- on the negative block, the cell gives a lower bound on `-z i`, and on the
@@ -873,10 +873,10 @@ private lemma simplexShrunkSignCell_subset_sUnion_family
     intro i
     by_cases hi : i ∈ S
     · dsimp [v]
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       exact hδ_pos
     · dsimp [v]
-      rw [if_neg hi]
+      rw [ite_eq_right hi]
       linarith [hz_neg i hi, hδ_pos]
   have hu_sum : (∑ i, u i) = (Finset.sum S fun i ↦ z i) + (5 : ℝ) * δ := by
     -- `u` contributes the `S`-sum of `z` plus one copy of `δ` in every coordinate.

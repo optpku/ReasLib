@@ -47,6 +47,7 @@ def IsAnnihilated
     (I : Subobject (unitModule J O))
     (F : ringedSiteModuleCategory J O) : Prop :=
   ∃ n : ℕ, ∀ U : Cᵒᵖ,
+    letI : Module (O.obj.obj U) (F.val.obj U) := (F.val.obj U).isModule
     IdealSheaf.sections I U ^ n ≤
       Module.annihilator (O.obj.obj U) (F.val.obj U)
 

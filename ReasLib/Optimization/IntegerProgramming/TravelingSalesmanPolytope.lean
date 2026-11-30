@@ -723,7 +723,8 @@ private theorem hamiltonianPathIncidenceVector_incidentSum
       (completeGraphIncidentEdgeFinset m v).sum (hamiltonian_path_incidence_vector σ) =
           ((((completeGraphIncidentEdgeFinset m v ∩ hamiltonian_path_edge_finset σ).card : ℕ) :
             ℝ)) := by
-            simp [hamiltonian_path_incidence_vector]
+            unfold hamiltonian_path_incidence_vector
+            rw [Finset.sum_boole, Finset.filter_mem_eq_inter]
       _ =
           ((((hamiltonian_path_edge_finset σ).filter
               fun e ↦ e ∈ completeGraphIncidentEdgeFinset m v).card : ℕ) : ℝ) := by
@@ -786,7 +787,7 @@ private theorem hamiltonianPathIncidenceVector_incidentSum
           1 := by
       rw [hfilter]
       norm_num
-    rw [hsum, if_pos]
+    rw [hsum, ite_eq_left]
     · exact hcard
     · left
       simpa [first, hp0] using hpv.symm
@@ -817,7 +818,7 @@ private theorem hamiltonianPathIncidenceVector_incidentSum
             1 := by
         rw [hfilter]
         norm_num
-      rw [hsum, if_pos]
+      rw [hsum, ite_eq_left]
       · exact hcard
       · right
         simpa [last, hplast] using hpv.symm
@@ -872,7 +873,7 @@ private theorem hamiltonianPathIncidenceVector_incidentSum
         rcases hend with hv0 | hvlast
         · exact hp0 (σ.injective (hpv.trans hv0))
         · exact hplast (σ.injective (hpv.trans hvlast))
-      rw [hsum, if_neg hend_false, hfilter]
+      rw [hsum, ite_eq_right hend_false, hfilter]
       simp [hne]
 
 /-- Completing a path incidence vector puts `1` exactly on the two star
@@ -1286,10 +1287,10 @@ private theorem hamiltonianTourIncidenceVector_incidentSum
         if v = σ first ∨ v = σ last then 1 else 2 := by
     have hpath := hamiltonianPathIncidenceVector_incidentSum (m := m + 3) (by omega) σ v
     by_cases h : v = σ first ∨ v = σ last
-    · rw [if_pos h]
-      exact hpath.trans (if_pos h)
-    · rw [if_neg h]
-      exact hpath.trans (if_neg h)
+    · rw [ite_eq_left h]
+      exact hpath.trans (ite_eq_left h)
+    · rw [ite_eq_right h]
+      exact hpath.trans (ite_eq_right h)
   have hclosing_incident :
       hamiltonian_tour_closing_edge (n := m + 1) σ ∈ completeGraphIncidentEdgeFinset (m + 3) v ↔
         v = σ first ∨ v = σ last := by

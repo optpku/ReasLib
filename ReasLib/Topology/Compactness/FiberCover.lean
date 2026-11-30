@@ -18,7 +18,7 @@ lemma exists_finset_cover_near_fiber {X Y ι : Type*} [TopologicalSpace X]
   classical
   -- Take the fiber in the compact subtype, where it is closed by continuity.
   have hClosedFiber : IsClosed ((fun x : K ↦ f x) ⁻¹' ({a} : Set Y)) :=
-    isClosed_singleton.preimage hf.restrict
+    isClosed_singleton.preimage hf.domRestrict
   have hFiber : IsCompact (K ∩ f ⁻¹' {a}) := by
     have hImage : Subtype.val '' ((fun x : K ↦ f x) ⁻¹' ({a} : Set Y)) = K ∩ f ⁻¹' {a} := by
       ext x

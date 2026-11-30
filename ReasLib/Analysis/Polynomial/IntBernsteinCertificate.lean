@@ -137,14 +137,14 @@ theorem directExpansion_polynomial_identity (choose : ℕ → ℕ → ℕ)
   rw [coeff_ofFn, bernsteinExpansion, finsetSum_coeff]
   simp only [coeff_C_mul, coeff_bernsteinPolynomial]
   by_cases hj : j < n + 1
-  · rw [dif_pos hj]
+  · rw [dite_eq_left hj]
     simp only [directCoefficient, _root_.Int.cast_sum, apply_ite, _root_.Int.cast_mul,
       _root_.Int.cast_natCast, _root_.Int.cast_pow, _root_.Int.cast_neg, _root_.Int.cast_one, _root_.Int.cast_zero,
       hchoose, hsign, ← Nat.choose_eq_fast_choose]
     apply Finset.sum_congr rfl
     intro k _
     split_ifs <;> simp_all [mul_assoc]
-  · rw [dif_neg hj]
+  · rw [dite_eq_right hj]
     symm
     apply Finset.sum_eq_zero
     intro k _
@@ -298,11 +298,11 @@ theorem abs_directCoefficient_le (choose : ℕ → ℕ → ℕ) (sign : ℕ → 
       calc
         |f k| = |c k| * |(choose n k : ℤ)| *
             |(choose (n - k) (j - k) : ℤ)| := by
-          simp only [f, if_pos hk, abs_mul, hs, mul_one]
+          simp only [f, ite_eq_left hk, abs_mul, hs, mul_one]
         _ ≤ C * 2 ^ n * 2 ^ n :=
           mul_le_mul hfirst hck (abs_nonneg _) (by positivity)
         _ = C * 4 ^ n := by rw [mul_assoc, ← mul_pow]; norm_num
-    · simp only [f, if_neg hk, abs_zero]
+    · simp only [f, ite_eq_right hk, abs_zero]
       positivity
   calc
     _ = |∑ k, f k| := rfl

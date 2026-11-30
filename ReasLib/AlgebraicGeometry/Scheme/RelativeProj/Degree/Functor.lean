@@ -41,7 +41,7 @@ quasicoherence. -/
 def RelativeProjDegreeFunctor
     (S : Scheme.{u}) (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf) (d : ℕ) :=
   { F : CategoryTheory.Over (yoneda.obj S) //
-    1 ≤ d ∧ ∀ n : ℤ, (𝒜 n).IsQuasicoherent }
+    1 ≤ d ∧ ∀ n : ℤ, (𝒜.obj n).IsQuasicoherent }
 
 namespace RelativeProjDegreeFunctor
 
@@ -61,7 +61,7 @@ abbrev degree_pos (F_d : RelativeProjDegreeFunctor S 𝒜 d) : 1 ≤ d :=
 
 /-- Every graded piece of the underlying algebra sheaf is quasicoherent. -/
 abbrev algebra_isQuasicoherent
-    (F_d : RelativeProjDegreeFunctor S 𝒜 d) (n : ℤ) : (𝒜 n).IsQuasicoherent :=
+    (F_d : RelativeProjDegreeFunctor S 𝒜 d) (n : ℤ) : (𝒜.obj n).IsQuasicoherent :=
   F_d.2.2 n
 
 /-- Construct a degreewise relative projective-spectrum functor from a functor,
@@ -70,7 +70,7 @@ def ofFunctor
     (toFunctor : Schemeᵒᵖ ⥤ Type u)
     (baseMap : toFunctor ⟶ yoneda.obj S)
     (degree_pos : 1 ≤ d)
-    (algebra_isQuasicoherent : ∀ n : ℤ, (𝒜 n).IsQuasicoherent) :
+    (algebra_isQuasicoherent : ∀ n : ℤ, (𝒜.obj n).IsQuasicoherent) :
     RelativeProjDegreeFunctor S 𝒜 d :=
   ⟨CategoryTheory.Over.mk baseMap, degree_pos, algebra_isQuasicoherent⟩
 

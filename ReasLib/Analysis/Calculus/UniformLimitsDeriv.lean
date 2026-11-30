@@ -91,7 +91,7 @@ theorem uniformLimit_of_uniformlyConvergentDerivatives
         (Filter.eventually_atTop.2 ⟨1, fun n hn => h_diff_cont n hn⟩).frequently
     let gIcc : Set.Icc a b → ℝ := fun x => g x
     have h_gIcc_cont : Continuous gIcc := by
-      rw [continuousOn_iff_continuous_restrict] at h_cont_g
+      rw [continuousOn_iff_continuous_domRestrict] at h_cont_g
       simpa [gIcc] using! h_cont_g
     let gExt : ℝ → ℝ := Set.IccExtend ha gIcc
     have h_gExt_cont : Continuous gExt :=

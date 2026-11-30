@@ -86,7 +86,7 @@ theorem measurable_activeRawGradientErrorIntegrand
             (attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega,
               attempt.batch k omega) := by
       funext omega
-      rw [activeRawGradientErrorIntegrand, dif_pos hk]
+      rw [activeRawGradientErrorIntegrand, dite_eq_left hk]
       rfl
     rw [heq]
     exact (measurable_localizedRawGradientErrorObservable
@@ -96,7 +96,7 @@ theorem measurable_activeRawGradientErrorIntegrand
   · have heq : activeRawGradientErrorIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeRawGradientErrorIntegrand, dif_neg hk]
+      rw [activeRawGradientErrorIntegrand, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -115,7 +115,7 @@ theorem activeRawGradientErrorIntegrand_eq_rawEstimate
     attempt k omega hk a ha
   have hpoint := StoppedAttempt.activeState_current_eq_point
     attempt k omega (Nat.le_of_lt hk) a ha
-  rw [activeRawGradientErrorIntegrand, dif_pos hk,
+  rw [activeRawGradientErrorIntegrand, dite_eq_left hk,
     localizedRawGradientErrorObservable_apply, ha]
   dsimp
   rw [h.objectiveGradientExtension_eq hx, ← hraw, hpoint]
@@ -178,7 +178,7 @@ theorem activeRawGradientErrorMeanSquare_le_of_sectionBounds
           attempt.batch k omega)) =ᵐ[P]
       activeRawGradientErrorIntegrand attempt k :=
     Filter.Eventually.of_forall fun omega ↦ by
-      rw [activeRawGradientErrorIntegrand, dif_pos hk]
+      rw [activeRawGradientErrorIntegrand, dite_eq_left hk]
   refine ⟨hpair.1.congr hidentify, ?_⟩
   rw [activeRawGradientErrorMeanSquare, ← integral_congr_ae hidentify]
   exact hpair.2
@@ -299,8 +299,8 @@ theorem localizedUpdateConditionalBound_state_le
     have hpredSucc : k - 1 + 1 = k := by omega
     rw [ha, localizedUpdateConditionalBound_apply]
     dsimp
-    rw [hstored, if_neg hkne, hpointPrev, hpointCurrent]
-    rw [hrawPrev, activeDisplacementIntegrand, dif_pos hkPrev, hpredSucc]
+    rw [hstored, ite_eq_right hkne, hpointPrev, hpointCurrent]
+    rw [hrawPrev, activeDisplacementIntegrand, dite_eq_left hkPrev, hpredSucc]
   · have hrightNonneg :
         0 ≤ activeRawGradientErrorIntegrand attempt (k - 1) omega +
           (oracle.meanSquareLipschitz : ℝ) ^ 2 / (b : ℝ) *
@@ -606,7 +606,7 @@ theorem integrable_activeRawGradientErrorIntegrand
   · have heq : activeRawGradientErrorIntegrand attempt k = fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
       simp only [LALM.Correction.StoppedAttemptAnalysis.activeRawGradientErrorIntegrand,
-        dif_neg hk]
+        dite_eq_right hk]
     rw [heq]
     exact integrable_const _
 
@@ -620,7 +620,7 @@ theorem activeGradientErrorIntegrand_le_raw
   by_cases hk : k < K
   · simp only [LALM.Correction.StoppedAttemptAnalysis.activeGradientErrorIntegrand,
       LALM.Correction.StoppedAttemptAnalysis.activeRawGradientErrorIntegrand,
-      dif_pos hk]
+      dite_eq_left hk]
     cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega with
     | inl inactive =>
         simp [localizedRawGradientErrorObservable_apply]
@@ -640,7 +640,7 @@ theorem activeGradientErrorIntegrand_le_raw
         exact pow_le_pow_left₀ (norm_nonneg _) hclip 2
   · simp only [LALM.Correction.StoppedAttemptAnalysis.activeGradientErrorIntegrand,
       LALM.Correction.StoppedAttemptAnalysis.activeRawGradientErrorIntegrand,
-      dif_neg hk]
+      dite_eq_right hk]
     exact le_rfl
 
 /-- The clipped stopped gradient-error mean square is bounded by the raw

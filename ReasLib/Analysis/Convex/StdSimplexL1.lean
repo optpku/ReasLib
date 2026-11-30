@@ -6,6 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic.NormNum
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -17,10 +18,10 @@ variable {n : ℕ}
 
 /-- Every point of the standard simplex has norm one in the canonical `WithLp 1` model. -/
 @[simp] theorem l1_norm_eq_one_of_mem_stdSimplex {x : WithLp 1 (Fin n → ℝ)} (hx : x ∈ Set.preimage
-      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) :
+      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) :
     ‖x‖ = 1 := by
   rw [PiLp.norm_eq_of_L1]
-  have hxSimplex : WithLp.ofLp x ∈ (stdSimplex ℝ (Fin n)) := hx
+  have hxSimplex : WithLp.ofLp x ∈ (standardSimplex ℝ (Fin n)) := hx
   calc
     ∑ i : Fin n, ‖WithLp.ofLp x i‖ = ∑ i : Fin n, |WithLp.ofLp x i| := by
       simp [Real.norm_eq_abs]
@@ -28,13 +29,13 @@ variable {n : ℕ}
       refine Finset.sum_congr rfl ?_
       intro i hi
       rw [abs_of_nonneg]
-      exact (mem_Icc_of_mem_stdSimplex hxSimplex i).1
+      exact (mem_Icc_of_mem_standardSimplex hxSimplex i).1
     _ = 1 := by
       simpa using hxSimplex.2
 
 /-- Every point of the standard simplex has squared norm one in the canonical `WithLp 1` model. -/
 @[simp] theorem l1_norm_sq_eq_one_of_mem_stdSimplex {x : WithLp 1 (Fin n → ℝ)} (hx : x ∈ Set.preimage
-      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) :
+      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) :
     ‖x‖ ^ (2 : ℕ) = 1 := by
   rw [l1_norm_eq_one_of_mem_stdSimplex hx]
   norm_num
@@ -99,22 +100,22 @@ lemma l1Norm_twoVertexDifference
     have hj0 : j ≠ i0 := (Finset.mem_erase.mp hj).1
     have hj : d j = 0 := by
       have hcoord := twoVertexDifference_apply (n := n) i0 i1 h01 j
-      rw [if_neg hj0, if_neg hjne] at hcoord
+      rw [ite_eq_right hj0, ite_eq_right hjne] at hcoord
       exact hcoord
     simp [hj]
 
 /-- If two coordinates of standard simplex points sum to zero, both coordinates vanish. -/
 lemma simplexCoords_eq_zero_of_add_eq_zero
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {i : Fin n}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {i : Fin n}
     (hxy : x i + y i = 0) : x i = 0 ∧ y i = 0 := by
   -- Each simplex coordinate is nonnegative, so a zero sum forces both summands to vanish.
-  have hx_nonneg : 0 ≤ x i := (mem_Icc_of_mem_stdSimplex hx i).1
-  have hy_nonneg : 0 ≤ y i := (mem_Icc_of_mem_stdSimplex hy i).1
+  have hx_nonneg : 0 ≤ x i := (mem_Icc_of_mem_standardSimplex hx i).1
+  have hy_nonneg : 0 ≤ y i := (mem_Icc_of_mem_standardSimplex hy i).1
   constructor <;> linarith
 
 /-- The active support of a segment between standard simplex points has total affine coordinate mass one for every real parameter. -/
 lemma segmentSupportSum_eq_one
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) (t : ℝ) :
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) (t : ℝ) :
     Finset.sum (Finset.univ.filter (fun i ↦ x i + y i ≠ 0))
       (fun i ↦ (1 - t) * x i + t * y i) = 1 := by
   -- Split `Finset.univ` into the active support and its zero complement.
@@ -144,12 +145,12 @@ lemma segmentSupportSum_eq_one
 
 /-- Every coordinate in the active support of a segment between standard simplex points is positive at interior parameters. -/
 lemma segmentCoordinate_pos_of_mem_support
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {t : ℝ}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {t : ℝ}
     (ht : t ∈ Set.Ioo (0 : ℝ) 1) {i : Fin n}
     (hi : i ∈ Finset.univ.filter (fun j ↦ x j + y j ≠ 0)) :
     0 < (1 - t) * x i + t * y i := by
-  have hx_nonneg : 0 ≤ x i := (mem_Icc_of_mem_stdSimplex hx i).1
-  have hy_nonneg : 0 ≤ y i := (mem_Icc_of_mem_stdSimplex hy i).1
+  have hx_nonneg : 0 ≤ x i := (mem_Icc_of_mem_standardSimplex hx i).1
+  have hy_nonneg : 0 ≤ y i := (mem_Icc_of_mem_standardSimplex hy i).1
   have hti : 0 < t := ht.1
   have hone_sub_t : 0 < 1 - t := by linarith [ht.2]
   have hsum_ne : x i + y i ≠ 0 := by
@@ -169,7 +170,7 @@ lemma segmentCoordinate_pos_of_mem_support
 
 /-- The squared L1 displacement between standard simplex points is bounded by the reciprocal-coordinate quadratic form along their segment. -/
 lemma weightedL1Square_le_segmentReciprocalForm
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {t : ℝ}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {t : ℝ}
     (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
     (∑ i : Fin n, |y i - x i|) ^ (2 : ℕ) ≤
       Finset.sum (Finset.univ.filter (fun i ↦ x i + y i ≠ 0))

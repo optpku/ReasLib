@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Cover.Open
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Affine morphisms and affine diagonals
 

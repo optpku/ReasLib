@@ -146,7 +146,8 @@ theorem restrict_w {g : Z ⟶ B} {h : X ⟶ B} {T T' : Over S}
         BaseChangeMorphism.toMap p.b) ≫ h =
       pullback.fst (C := AlgebraicSpace S) (X := ofOver T') ((yoneda.map φ : ofOver T' ⟶ ofOver T) ≫ p.a) g ≫ ((yoneda.map φ : ofOver T' ⟶ ofOver T) ≫ p.a) := by
   rw [Category.assoc, BaseChangeMorphism.toMap_comm, ← Category.assoc,
-    pullback.lift_fst, Category.assoc]
+    pullback.lift_fst]
+  exact Category.assoc (X := ofOver T') (Y := ofOver T) _ (yoneda.map φ) p.a
 
 /-- Restrict a relative morphism by the canonical map between the base changes. -/
 def restrict {g : Z ⟶ B} {h : X ⟶ B} {T T' : Over S}

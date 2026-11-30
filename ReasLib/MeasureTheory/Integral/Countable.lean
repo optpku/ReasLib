@@ -80,10 +80,10 @@ private lemma enatToENNReal_eq_tsum_lt (a : ℕ∞) :
     (a : ℝ≥0∞) = ∑' t : ℕ, if (t : ℕ∞) < a then 1 else 0 := by
   cases a using ENat.recTopCoe with
   | top =>
-      simp only [ENat.toENNReal_top, ENat.coe_lt_top, if_true]
+      simp only [ENat.toENNReal_top, ENat.natCast_lt_top, ite_true]
       exact (ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero).symm
   | coe a =>
-      simp only [ENat.toENNReal_coe, ENat.coe_lt_coe]
+      simp only [ENat.toENNReal_coe, ENat.natCast_lt_natCast]
       calc
         (a : ℝ≥0∞) = ∑ t ∈ Finset.range a, (1 : ℝ≥0∞) := by
           rw [Finset.sum_const, nsmul_one, Finset.card_range]
@@ -91,9 +91,9 @@ private lemma enatToENNReal_eq_tsum_lt (a : ℕ∞) :
           rw [tsum_eq_sum (s := Finset.range a)]
           · apply Finset.sum_congr rfl
             intro t ht
-            rw [if_pos (Finset.mem_range.mp ht)]
+            rw [ite_eq_left (Finset.mem_range.mp ht)]
           · intro t ht
-            rw [if_neg]
+            rw [ite_eq_right]
             simpa only [Finset.mem_range] using ht
 
 /-- For any measure and any extended-natural-valued function, the lower integral of the
@@ -112,9 +112,9 @@ theorem lintegral_enat_le_tsum_measure_lt (count : Ω → ℕ∞) :
     · have hmem : ω ∈
           toMeasurable μ {ω | (t : ℕ∞) < count ω} :=
         subset_toMeasurable μ _ ht
-      simp only [ht, if_true, Set.indicator_of_mem hmem]
+      simp only [ht, ite_true, Set.indicator_of_mem hmem]
       exact le_rfl
-    · simp only [ht, if_false, zero_le]
+    · simp only [ht, ite_false, zero_le]
   calc
     (∫⁻ ω, (count ω : ℝ≥0∞) ∂μ) ≤
         ∫⁻ ω, ∑' t : ℕ,

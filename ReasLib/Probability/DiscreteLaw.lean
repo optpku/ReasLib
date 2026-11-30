@@ -6,6 +6,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Probability.HasLawExists
 import Mathlib.Probability.IdentDistrib
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 

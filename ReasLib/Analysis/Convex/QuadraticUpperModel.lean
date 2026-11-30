@@ -36,7 +36,7 @@ theorem convexOn_quadratic_sub_iff_fderiv_upper_model
   have hn := norm_sub_sq_real y x
   have hi : inner ℝ x (y - x) = inner ℝ y x - ‖x‖ ^ 2 := by
     rw [inner_sub_right, real_inner_comm x y, real_inner_self_eq_norm_sq]
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [sub_apply, add_apply, smul_apply,
     smul_eq_mul, innerSL_apply_apply, two_smul]
   rw [hn, hi]
   constructor <;> intro h <;> nlinarith

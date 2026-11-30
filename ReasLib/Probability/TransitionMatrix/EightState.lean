@@ -20,7 +20,26 @@ namespace ProbabilityTheory.EightStateExample
 /-- The eight states of the transition matrix. -/
 inductive State
   | s1 | s2 | s3 | s4 | s5 | s6 | s7 | s8
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- All eight states in constructor order. -/
+protected abbrev State.enumList : List State := [.s1, .s2, .s3, .s4, .s5, .s6, .s7, .s8]
+
+protected theorem State.enumList_getElem?_ctorIdx_eq (x : State) :
+    State.enumList[State.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem State.enumList_nodup : State.enumList.Nodup := by
+  apply List.Nodup.of_map State.ctorIdx
+  have h : List.map State.ctorIdx State.enumList = List.range 8 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypeState : Fintype State where
+  elems := Finset.mk (State.enumList : Multiset State)
+    (Multiset.coe_nodup.mpr State.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨State.ctorIdx x, State.enumList_getElem?_ctorIdx_eq x⟩))
 
 open State
 
@@ -64,7 +83,7 @@ theorem invariantWeights_sum (t : Set.Icc (0 : ℝ≥0∞) 1) :
   have huniv : (Finset.univ : Finset State) = {s1, s2, s3, s4, s5, s6, s7, s8} := by
     -- Enumerate the eight states once so the normalization reduces to explicit ENNReal arithmetic.
     ext x
-    fin_cases x <;> simp
+    cases x <;> simp
   have ht : t.1 ≤ 1 := t.2.2
   have hs : (((4 : ℝ≥0∞) / 17) + (5 / 17)) + (8 / 17) = 1 := by
     have h17 : (17 : ℝ≥0∞) ≠ 0 := by
@@ -118,47 +137,47 @@ theorem invariantWeights_column_balance (t : Set.Icc (0 : ℝ≥0∞) 1)
     ∑' y : State, invariantWeights t y * transitionMatrix y x =
       invariantWeights t x := by
   -- Check the eight target states explicitly; only the displayed incoming edges contribute.
-  fin_cases x
+  cases x
   · have hsupport :
         ∀ y ∉ (∅ : Finset State),
           invariantWeights t y * transitionMatrix y s1 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix]
+      cases y <;> simp [invariantWeights, transitionMatrix]
     rw [tsum_eq_sum hsupport]
     simp [invariantWeights]
   · have hsupport :
         ∀ y ∉ ({s2} : Finset State),
           invariantWeights t y * transitionMatrix y s2 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
+      cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport]
     simp [invariantWeights, transitionMatrix]
   · have hsupport :
         ∀ y ∉ (∅ : Finset State),
           invariantWeights t y * transitionMatrix y s3 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix]
+      cases y <;> simp [invariantWeights, transitionMatrix]
     rw [tsum_eq_sum hsupport]
     simp [invariantWeights]
   · have hsupport :
         ∀ y ∉ (∅ : Finset State),
           invariantWeights t y * transitionMatrix y s4 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix]
+      cases y <;> simp [invariantWeights, transitionMatrix]
     rw [tsum_eq_sum hsupport]
     simp [invariantWeights]
   · have hsupport :
         ∀ y ∉ (∅ : Finset State),
           invariantWeights t y * transitionMatrix y s5 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix]
+      cases y <;> simp [invariantWeights, transitionMatrix]
     rw [tsum_eq_sum hsupport]
     simp [invariantWeights]
   · have hsupport :
         ∀ y ∉ ({s8} : Finset State),
           invariantWeights t y * transitionMatrix y s6 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
+      cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport]
     calc
       ∑ y ∈ ({s8} : Finset State),
@@ -186,7 +205,7 @@ theorem invariantWeights_column_balance (t : Set.Icc (0 : ℝ≥0∞) 1)
         ∀ y ∉ ({s6, s8} : Finset State),
           invariantWeights t y * transitionMatrix y s7 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
+      cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport]
     calc
       ∑ y ∈ ({s6, s8} : Finset State),
@@ -229,7 +248,7 @@ theorem invariantWeights_column_balance (t : Set.Icc (0 : ℝ≥0∞) 1)
         ∀ y ∉ ({s6, s7} : Finset State),
           invariantWeights t y * transitionMatrix y s8 = 0 := by
       intro y hy
-      fin_cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
+      cases y <;> simp [invariantWeights, transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport]
     calc
       ∑ y ∈ ({s6, s7} : Finset State),
@@ -293,7 +312,7 @@ theorem invariantMass_transientStates_eq_zero (μ : ProbabilityMeasure State)
         ∀ y ∉ (∅ : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s1 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix]
+      cases y <;> simp [transitionMatrix]
     rw [tsum_eq_sum hsupport] at hs1balance
     simpa [transitionMatrix] using hs1balance.symm
   have hs1r : ((μ : Measure State) {s1}).toReal = 0 := by
@@ -309,7 +328,7 @@ theorem invariantMass_transientStates_eq_zero (μ : ProbabilityMeasure State)
         ∀ y ∉ ({s1, s4, s5} : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s3 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix] at hy ⊢
+      cases y <;> simp [transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport] at hs3balance
     simpa [Finset.sum_insert, transitionMatrix, add_assoc, add_left_comm, add_comm] using
       hs3balance
@@ -323,7 +342,7 @@ theorem invariantMass_transientStates_eq_zero (μ : ProbabilityMeasure State)
         ∀ y ∉ ({s1, s3} : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s4 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix] at hy ⊢
+      cases y <;> simp [transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport] at hs4balance
     simpa [Finset.sum_insert, transitionMatrix, add_assoc, add_left_comm, add_comm] using
       hs4balance
@@ -337,7 +356,7 @@ theorem invariantMass_transientStates_eq_zero (μ : ProbabilityMeasure State)
         ∀ y ∉ ({s3, s4} : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s5 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix] at hy ⊢
+      cases y <;> simp [transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport] at hs5balance
     simpa [Finset.sum_insert, transitionMatrix, add_assoc, add_left_comm, add_comm] using
       hs5balance
@@ -422,7 +441,7 @@ theorem invariantMass_closedClass_formula (μ : ProbabilityMeasure State)
         ∀ y ∉ ({s5, s8} : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s6 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix] at hy ⊢
+      cases y <;> simp [transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport] at hs6balance
     simpa [Finset.sum_insert, transitionMatrix, add_assoc, add_left_comm, add_comm] using
       hs6balance
@@ -436,7 +455,7 @@ theorem invariantMass_closedClass_formula (μ : ProbabilityMeasure State)
         ∀ y ∉ ({s6, s8} : Finset State),
           (μ : Measure State) {y} * transitionMatrix y s7 = 0 := by
       intro y hy
-      fin_cases y <;> simp [transitionMatrix] at hy ⊢
+      cases y <;> simp [transitionMatrix] at hy ⊢
     rw [tsum_eq_sum hsupport] at hs7balance
     simpa [Finset.sum_insert, transitionMatrix, add_assoc, add_left_comm, add_comm] using
       hs7balance
@@ -475,7 +494,7 @@ theorem invariantMass_closedClass_formula (μ : ProbabilityMeasure State)
           ((μ : Measure State) {s8}).toReal = 1 := by
     have huniv : (Finset.univ : Finset State) = {s1, s2, s3, s4, s5, s6, s7, s8} := by
       ext x
-      fin_cases x <;> simp
+      cases x <;> simp
     rw [huniv] at hsumr
     simpa [hs1, hs3, hs4, hs5, add_assoc, add_left_comm, add_comm] using hsumr
   have hs6target_ne_top :
@@ -578,7 +597,7 @@ theorem invariantDistributions_eq_range :
       apply ProbabilityMeasure.toMeasure_injective
       refine Measure.ext_of_singleton fun x ↦ ?_
       -- The invariant law is determined by its singleton masses on the finite discrete state space.
-      fin_cases x
+      cases x
       · rw [invariantDistribution_apply_singleton]
         simp [invariantWeights, hs1]
       · rw [invariantDistribution_apply_singleton]

@@ -142,7 +142,7 @@ equivalence. -/
 @[stacks 0FFM "left-right tensor equivalence"]
 theorem iff_tensorRight (X : C) :
     (tensorLeft X).IsEquivalence ↔ (tensorRight X).IsEquivalence :=
-  (tfae X).out 0 1
+  (tfae X).out 1 2
 
 /-- Left tensoring by `X` is an equivalence if and only if `X` admits a two-sided tensor
 inverse. -/
@@ -150,7 +150,7 @@ inverse. -/
 theorem iff_exists_tensorInverse (X : C) :
     (tensorLeft X).IsEquivalence ↔
       ∃ X' : C, Nonempty (X ⊗ X' ≅ 𝟙_ C) ∧ Nonempty (X' ⊗ X ≅ 𝟙_ C) :=
-  (tfae X).out 0 2
+  (tfae X).out 1 3
 
 /-- Right tensoring by `X` is an equivalence if and only if `X` admits a two-sided tensor
 inverse. -/
@@ -158,7 +158,7 @@ inverse. -/
 theorem tensorRight_iff_exists_tensorInverse (X : C) :
     (tensorRight X).IsEquivalence ↔
       ∃ X' : C, Nonempty (X ⊗ X' ≅ 𝟙_ C) ∧ Nonempty (X' ⊗ X ≅ 𝟙_ C) :=
-  (tfae X).out 1 2
+  (tfae X).out 2 3
 
 /-- In a braided monoidal category, right tensoring by `X` is an equivalence exactly when `X`
 admits a right tensor inverse; the braiding supplies the inverse in the other order. -/

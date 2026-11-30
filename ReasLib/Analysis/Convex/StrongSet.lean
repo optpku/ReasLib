@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Tactic.Linarith

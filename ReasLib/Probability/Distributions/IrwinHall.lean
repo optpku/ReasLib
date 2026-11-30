@@ -77,7 +77,7 @@ private theorem positiveSimplex_shift_preimage
   ext z
   constructor
   · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter] at hz ⊢
+    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
     rcases hz with ⟨hz_simplex, hz_lower⟩
     constructor
     · intro i
@@ -99,7 +99,7 @@ private theorem positiveSimplex_shift_preimage
       rw [hsum_split, indicatorFinsetOne_sum] at hsum_le
       linarith
   · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter] at hz ⊢
+    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
     rcases hz with ⟨hz_nonneg, hz_sum⟩
     constructor
     · constructor
@@ -194,7 +194,7 @@ private theorem positiveSimplexClosedUpperCube_real (m : ℕ) (a : ℝ) :
       (Set.inter simplex (Set.univ.pi (fun _ : Fin m ↦ Set.Iio (1 : ℝ)))) =ᵐ[
           (volume : Measure (Fin m → ℝ))]
         (Set.inter simplex (Set.Iic (fun _ : Fin m ↦ (1 : ℝ)))) :=
-    (ae_eq_refl simplex).inter hcube_ae
+    ae_eq_set_inter .rfl hcube_ae
   -- Proof comment: after intersecting with the simplex, the closed and open upper-cube spellings
   -- are almost everywhere equal, so their real volumes coincide.
   calc
@@ -484,7 +484,7 @@ private theorem cutoffAlternatingSimplexSum_eq_floorRange
                 intro k hkbig hksmall
                 have hfloor_lt_k : Nat.floor (t : ℝ) < k := by
                   exact Nat.lt_of_succ_le (Nat.not_lt.1 (by simpa using hksmall))
-                simp [if_neg (Nat.not_le_of_lt hfloor_lt_k)]
+                simp [ite_eq_right (Nat.not_le_of_lt hfloor_lt_k)]
       _ =
           ∑ k ∈ Finset.range (Nat.floor (t : ℝ) + 1),
             (-1 : ℝ) ^ k * (Nat.choose m k : ℝ) * ((t : ℝ) - k) ^ m /

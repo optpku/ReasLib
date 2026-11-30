@@ -20,9 +20,15 @@ variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Fixed vectors form a LEFT R-submodule even for noncommutative R. -/
 def submodule (M : DiscreteModuleCat R G) : Submodule R M.obj.V where
-  carrier := {m | ∀ g : G, (M.obj.ρ g).hom m = m}
-  zero_mem' := by intro g; exact map_zero _
-  add_mem' := by intro x y hx hy g; simp [map_add, hx g, hy g]
-  smul_mem' := by intro r x hx g; simp [map_smul, hx g]
+  carrier := {m | ∀ g : G, (M.obj.ρ g).asHom.hom m = m}
+  zero_mem' := by
+    intro g
+    exact (M.obj.ρ g).asHom.hom.map_zero
+  add_mem' := by
+    intro x y hx hy g
+    rw [(M.obj.ρ g).asHom.hom.map_add, hx g, hy g]
+  smul_mem' := by
+    intro r x hx g
+    rw [(M.obj.ρ g).asHom.hom.map_smul, hx g]
 
 end NoncommInvariants

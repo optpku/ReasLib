@@ -44,12 +44,16 @@ instance (priority := 40) tensor
       ((U ⊗ V).obj Delta) (Σ _ : U.obj Delta, V.obj Delta) C _
       (fun _ : Σ _ : U.obj Delta, V.obj Delta ↦ X.obj Delta)
       (fun _ : (U ⊗ V).obj Delta ↦ X.obj Delta)
-      (@instHasCoproductSigmaFstSndOfSigmaObj C _ (U.obj Delta)
-        (fun _ : U.obj Delta ↦ V.obj Delta)
-        (fun _ _ ↦ X.obj Delta)
-        (fun _ ↦ HasIndexedCoprod.hasCoproduct (U := V) (V := X) Delta)
-        (HasIndexedCoprod.hasCoproduct
-          (U := U) (V := indexedCoprod V X) Delta))
+      (by
+        have hasSigma (f : U.obj Delta → Type w) (g : (i : U.obj Delta) → f i → C)
+            [∀ i, HasCoproduct (g i)] [HasCoproduct (fun i ↦ ∐ g i)] :
+            HasCoproduct (fun p : Σ i, f i ↦ g p.1 p.2) := inferInstance
+        exact @hasSigma
+          (fun _ : U.obj Delta ↦ V.obj Delta)
+          (fun _ _ ↦ X.obj Delta)
+          (fun _ ↦ HasIndexedCoprod.hasCoproduct (U := V) (V := X) Delta)
+          (HasIndexedCoprod.hasCoproduct
+            (U := U) (V := indexedCoprod V X) Delta))
       (Equiv.sigmaEquivProd (U.obj Delta) (V.obj Delta)).symm
       (fun _ ↦ Iso.refl _)⟩
 

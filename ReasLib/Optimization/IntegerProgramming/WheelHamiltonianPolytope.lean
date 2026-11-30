@@ -17,6 +17,7 @@ import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 /-! # Wheel Hamiltonian polytopes in rim and spoke coordinates -/
 
@@ -764,7 +765,7 @@ lemma barycentricMap_apply_rim
 /-- On the standard simplex, the `i`-th rim coordinate equals
 `1 - z i`. -/
 lemma barycentricMap_apply_rim_of_mem_stdSimplex
-    {n : ℕ} {z : Fin n → ℝ} (hz : z ∈ stdSimplex ℝ (Fin n)) (i : Fin n) :
+    {n : ℕ} {z : Fin n → ℝ} (hz : z ∈ standardSimplex ℝ (Fin n)) (i : Fin n) :
     barycentricMap n z (rimEdge i) = 1 - z i := by
   -- The simplex normalization turns the total barycentric weight into `1`.
   rw [barycentricMap_apply_rim]
@@ -831,12 +832,12 @@ standard simplex. -/
 lemma polytope_eq_image_stdSimplex
     (n : ℕ) :
     polytope n =
-      barycentricMap n '' stdSimplex ℝ (Fin n) := by
+      barycentricMap n '' standardSimplex ℝ (Fin n) := by
   -- Replace the simplex by the convex hull of its basis vertices and push that hull through the
   -- barycentric map.
   rw [polytope_eq_convexHull,
     cycleVectors_eq_image_basisRange]
-  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := Fin n)]
+  rw [← convexHull_range_single_eq_standardSimplex (R := ℝ) (ι := Fin n)]
   rw [← LinearMap.image_convexHull]
 
 /-- The equality face `x_(rim i) = 1` is the barycentric image of the
@@ -845,7 +846,7 @@ lemma rimUpperFace_eq_image_coordinateFace
     (n : ℕ) (i : Fin n) :
     rimUpperFace n i =
       barycentricMap n ''
-        {z : Fin n → ℝ | z ∈ stdSimplex ℝ (Fin n) ∧ z i = 0} := by
+        {z : Fin n → ℝ | z ∈ standardSimplex ℝ (Fin n) ∧ z i = 0} := by
   -- The rim coordinate is one precisely when its barycentric weight vanishes.
   ext x
   constructor
@@ -993,8 +994,8 @@ lemma facets_eq_range_rimUpperFace
     obtain ⟨l, hF_eq⟩ := hF'.2.1 hF'.1
     let L := barycentricMap n
     let Fz : Set (Fin n → ℝ) :=
-      {z | z ∈ stdSimplex ℝ (Fin n) ∧
-        ∀ w ∈ stdSimplex ℝ (Fin n), l (L w) ≤ l (L z)}
+      {z | z ∈ standardSimplex ℝ (Fin n) ∧
+        ∀ w ∈ standardSimplex ℝ (Fin n), l (L w) ≤ l (L z)}
     have hF_image : F = L '' Fz := by
       -- Pull the exposed wheel facet back along the barycentric simplex parametrization.
       ext x
@@ -1006,7 +1007,7 @@ lemma facets_eq_range_rimUpperFace
         refine ⟨z, ?_, rfl⟩
         refine ⟨hz, ?_⟩
         intro w hw
-        have hLw : L w ∈ L '' stdSimplex ℝ (Fin n) := ⟨w, hw, rfl⟩
+        have hLw : L w ∈ L '' standardSimplex ℝ (Fin n) := ⟨w, hw, rfl⟩
         exact hx.2 (L w) hLw
       · rintro ⟨z, hz, rfl⟩
         rw [hF_eq]
@@ -1024,30 +1025,30 @@ lemma facets_eq_range_rimUpperFace
       exact ⟨z, hz⟩
     let Lclm : (Fin n → ℝ) →L[ℝ] EdgeCoords n := L.toContinuousLinearMap
     have hFz_exposed :
-        IsExposed ℝ (stdSimplex ℝ (Fin n)) Fz := by
+        IsExposed ℝ (standardSimplex ℝ (Fin n)) Fz := by
       -- The pulled-back maximizer set is exposed by the composed supporting functional.
-      change IsExposed ℝ (stdSimplex ℝ (Fin n))
-        ((l.comp Lclm).toExposed (stdSimplex ℝ (Fin n)))
+      change IsExposed ℝ (standardSimplex ℝ (Fin n))
+        ((l.comp Lclm).toExposed (standardSimplex ℝ (Fin n)))
       exact ContinuousLinearMap.toExposed.isExposed
     have hFz_dim :
         Module.finrank ℝ (affineSpan ℝ Fz).direction + 1 =
-          Module.finrank ℝ (affineSpan ℝ (stdSimplex ℝ (Fin n))).direction := by
+          Module.finrank ℝ (affineSpan ℝ (standardSimplex ℝ (Fin n))).direction := by
       -- Injectivity of the barycentric map transports the codimension-one equation to the simplex.
       have hdim := hF'.2.2
       rw [hF_image, polytope_eq_image_stdSimplex,
         finrank_direction_affineSpan_barycentricImage n htwo (s := Fz),
         finrank_direction_affineSpan_barycentricImage n htwo
-          (s := stdSimplex ℝ (Fin n))] at hdim
+          (s := standardSimplex ℝ (Fin n))] at hdim
       exact hdim
     have hFz_facet :
-        IsFacetOf (stdSimplex ℝ (Fin n)) Fz := by
+        IsFacetOf (standardSimplex ℝ (Fin n)) Fz := by
       exact ⟨hFz_nonempty, hFz_exposed, hFz_dim⟩
     rcases StdSimplex.facet_eq_coordinateFace (m := n) hpos hFz_facet with ⟨i, hi⟩
     refine ⟨i, ?_⟩
     symm
     calc
       F = L '' Fz := hF_image
-      _ = L '' {z : Fin n → ℝ | z ∈ stdSimplex ℝ (Fin n) ∧ z i = 0} := by rw [hi]
+      _ = L '' {z : Fin n → ℝ | z ∈ standardSimplex ℝ (Fin n) ∧ z i = 0} := by rw [hi]
       _ = rimUpperFace n i := by
             simpa [L] using (rimUpperFace_eq_image_coordinateFace n i).symm
   · rintro ⟨i, rfl⟩

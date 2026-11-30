@@ -267,7 +267,7 @@ variable {M : NNReal} {f : E → ℝ}
 /-- For `f ∈ C22[M]`, the absolute error at `y` of the second-order Taylor model based at
 `x` is at most `(M / 6) ‖y - x‖³`. -/
 theorem secondOrderTaylorModel_error_le
-    (hf : f ∈ C22[M])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian M))
     (x y : E) :
     |f y - secondOrderTaylorModelAt f x y| ≤
       ((M : ℝ) / 6) * ‖y - x‖ ^ (3 : ℕ) := by

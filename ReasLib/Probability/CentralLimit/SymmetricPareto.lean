@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import ReasLib.Probability.ConvergenceInDistribution
 public import ReasLib.Probability.Distributions.Pareto
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -848,7 +849,7 @@ private lemma scaledTruncationTailSquare_eq_shell
                       (B⁻¹ * Set.indicator {z : ℝ | |z| ≤ R} (fun z ↦ z) x) ^ (2 : ℕ)
                     else 0) =
                     (B⁻¹ * Set.indicator {z : ℝ | |z| ≤ R} (fun z ↦ z) x) ^ (2 : ℕ)
-                rw [if_pos hleft]
+                rw [ite_eq_left hleft]
         _ = (B⁻¹) ^ (2 : ℕ) * x ^ (2 : ℕ) := hsq
         _ =
             (B⁻¹) ^ (2 : ℕ) *
@@ -881,7 +882,7 @@ private lemma scaledTruncationTailSquare_eq_shell
                 (if ε < |B⁻¹ * Set.indicator {z : ℝ | |z| ≤ R} (fun z ↦ z) x| then
                     (B⁻¹ * Set.indicator {z : ℝ | |z| ≤ R} (fun z ↦ z) x) ^ (2 : ℕ)
                   else 0) = 0
-              rw [if_neg hleft]
+              rw [ite_eq_right hleft]
         _ =
             (B⁻¹) ^ (2 : ℕ) *
               Set.indicator
@@ -2092,7 +2093,7 @@ theorem tendstoInDistribution_sum_invCubeTail
     simpa [target, rawTerm] using (hsumAe.aestronglyMeasurable.const_mul _).aemeasurable
   have hShiftedLaw :
       Tendsto
-        (fun n ↦ ProbabilityMeasure.map ⟨P, hP⟩ (hTargetAemeas (n + 1)))
+        (fun n ↦ ProbabilityMeasure.mapAEMeasurable ⟨P, hP⟩ (hTargetAemeas (n + 1)))
         atTop
         (𝓝 gaussianProb) := by
     exact
@@ -2101,7 +2102,7 @@ theorem tendstoInDistribution_sum_invCubeTail
         (Z := id) (μ' := gaussianReal 0 1) (ν := gaussianProb)
         (hX := fun n ↦ hTargetAemeas (n + 1)) HasLaw.id).1 hShiftedDist
   have hTargetLaw :
-      Tendsto (fun n ↦ ProbabilityMeasure.map ⟨P, hP⟩ (hTargetAemeas n)) atTop
+      Tendsto (fun n ↦ ProbabilityMeasure.mapAEMeasurable ⟨P, hP⟩ (hTargetAemeas n)) atTop
         (𝓝 gaussianProb) := by
     refine (Filter.tendsto_add_atTop_iff_nat 1).1 ?_
     simpa [Function.comp] using hShiftedLaw

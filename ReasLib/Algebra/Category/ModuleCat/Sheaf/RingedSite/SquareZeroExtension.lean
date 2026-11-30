@@ -125,11 +125,18 @@ theorem additiveDifference_comp_kernelMap (l l' : B ⟶ A) (π : A ⟶ Q)
     additiveDifference l l' ≫
         (SheafOfModules.toSheaf (ringSheaf J A)).map (KernelIdeal.map π) = 0 := by
   ext U x
-  change π.hom.app U ((additiveDifference l l').hom.app U x) = 0
-  rw [additiveDifference_app_apply, map_sub]
-  have hx := congrArg (fun g : B ⟶ Q ↦ g.hom.app U x) h
-  change π.hom.app U (l.hom.app U x) = π.hom.app U (l'.hom.app U x) at hx
-  rw [hx, sub_self]
+  let xB : B.obj.obj U := x
+  change π.hom.app U ((additiveDifference l l').hom.app U xB) = 0
+  have hx := congrArg (fun g : B ⟶ Q ↦ g.hom.app U xB) h
+  change π.hom.app U (l.hom.app U xB) = π.hom.app U (l'.hom.app U xB) at hx
+  calc
+    π.hom.app U ((additiveDifference l l').hom.app U xB) =
+        π.hom.app U (l'.hom.app U xB - l.hom.app U xB) :=
+      congrArg (fun a : A.obj.obj U ↦ π.hom.app U a)
+        (additiveDifference_app_apply l l' U xB)
+    _ = π.hom.app U (l'.hom.app U xB) - π.hom.app U (l.hom.app U xB) :=
+      (π.hom.app U).hom.map_sub _ _
+    _ = 0 := sub_eq_zero.mpr hx.symm
 
 /-- The local function `x ↦ l(x) + ι(Dx)` underlying perturbation of a lift. -/
 abbrev perturbApply (α : R ⟶ B) (π : A ⟶ Q) (l : B ⟶ A)

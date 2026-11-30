@@ -542,7 +542,7 @@ lemma isConvexFunctionAddRealLift
   intro p hp q hq a b ha hb hab
   rcases p with ⟨x, r⟩
   rcases q with ⟨y, s⟩
-  simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_setOf_eq] at hp hq ⊢
+  simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_ofPred_eq] at hp hq ⊢
   have hx_shifted : h₁ x ≤ ((r - h₂ x : ℝ) : EReal) := by
     have hp_cancel := add_le_add_right hp (((-h₂ x : ℝ) : EReal))
     simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, ← EReal.coe_neg,

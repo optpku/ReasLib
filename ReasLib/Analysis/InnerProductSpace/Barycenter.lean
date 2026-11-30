@@ -178,7 +178,7 @@ public theorem SubtypeFirmness.FirmlyNonexpansiveOn.barycenter_defect_sq_le
   have hresidual :
       ∀ a b : D, 0 ≤ ⟪T a - T b,
         residualMap D (fun z : D ↦ T z) a - residualMap D (fun z : D ↦ T z) b⟫_ℝ :=
-    ((SubtypeFirmness.firmlyNonexpansiveOn_tfae D (fun z : D ↦ T z)).out 0 4).mp hT
+    ((SubtypeFirmness.firmlyNonexpansiveOn_tfae D (fun z : D ↦ T z)).out 1 5).mp hT
   have hcorrection_nonneg :
       0 ≤ ∑ i ∈ s, α i * ⟪T y - T (x i), (y - T y) - (x i - T (x i))⟫_ℝ := by
     -- Each correction term is nonnegative by firm nonexpansiveness, and each weight is nonnegative.

@@ -49,7 +49,9 @@ def IsExtensionRow {middle quotient : Sheaf J CommRingCat.{w}}
         ((sheafCompose J (forget₂ RingCat.{w} AddCommGrpCat.{w})).map
           (Sheaf.ringSheafOfCommMap proj)) hzero).ShortExact) ∧
     ∀ (U : Cᵒᵖ) (a : middle.obj.obj U) (m : M.val.obj U),
-      inclusion.hom.app U ((proj.hom.app U a) • m) =
+      let r : ↑((Sheaf.ringSheafOfComm quotient).obj.obj U) :=
+        (Sheaf.ringSheafOfCommMap proj).hom.app U a
+      inclusion.hom.app U (r • m) =
         Mul.mul (α := middle.obj.obj U) a (inclusion.hom.app U m)
 
 /-- Two explicit square-zero extension rows form a compatible diagram when the vertical

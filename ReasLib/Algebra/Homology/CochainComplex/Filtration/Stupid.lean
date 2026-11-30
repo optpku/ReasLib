@@ -125,7 +125,7 @@ noncomputable def stageActiveIso
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hpn : p ≤ n) :
     ((K.stupidFiltration).stage p).X n ≅ K.X n := by
   change (stupidFiltrationSubobject K p n : 𝒜) ≅ K.X n
-  rw [stupidFiltrationSubobject, if_pos hpn, Subobject.top_eq_id]
+  rw [stupidFiltrationSubobject, ite_eq_left hpn, Subobject.top_eq_id]
   exact Subobject.underlyingIso (𝟙 (K.X n))
 
 /-- A stupid-filtration stage vanishes below its cutoff. -/
@@ -133,7 +133,7 @@ theorem termIsZero_of_lt
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hnp : n < p) :
     IsZero (((K.stupidFiltration).stage p).X n) := by
   change IsZero ((stupidFiltrationSubobject K p n : 𝒜))
-  rw [stupidFiltrationSubobject, if_neg (not_le_of_gt hnp)]
+  rw [stupidFiltrationSubobject, ite_eq_right (not_le_of_gt hnp)]
   exact (isZero_zero _).of_iso Subobject.botCoeIsoZero
 
 end StupidFiltration

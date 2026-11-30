@@ -54,7 +54,7 @@ lemma adaptive_stepsize_upper_model_value_le_of_mem_Icc
       rcases hdeg with hnorm | hLf
       · simp [hnorm]
       · simp [hLf]
-    rw [hs, conditional_gradient_adaptive_stepsize_eq, if_pos hdeg, hquad_zero 1, hquad_zero alpha]
+    rw [hs, conditional_gradient_adaptive_stepsize_eq, ite_eq_left hdeg, hquad_zero 1, hquad_zero alpha]
     nlinarith [hSx, halpha.2]
   · -- On the nondegenerate branch, complete the square around the unclipped minimizer
     -- `r = Sx / (L_f ‖q - y‖²)` and compare squared distances to that center.

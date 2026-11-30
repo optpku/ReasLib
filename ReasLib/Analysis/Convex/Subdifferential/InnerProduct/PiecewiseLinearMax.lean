@@ -127,14 +127,14 @@ theorem PiecewiseLinearMax.subdifferential
         ((fun coeff : Fin m → ℝ ↦ (∑ i : Fin m, coeff i • a i : Fin n → ℝ)) ''
           activeCoordinateFace (fun i : Fin m ↦ a i ⬝ᵥ x + b i)) := by
   let τ : (EuclideanSpace ℝ (Fin n)) → StrongDual ℝ (Fin n → ℝ) :=
-    fun z ↦ ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z)
+    EuclideanSpace.coordinateDual
   have htransport :
       subdifferentialAt (piecewiseLinearMax a b) x =
         τ ''
           euclideanSubdifferentialAt (fun y : (EuclideanSpace ℝ (Fin n)) ↦ piecewiseLinearMax a b (ofLp y))
             (toLp 2 x) := by
     -- Route correction: transport the whole subgradient predicate across `toLp 2`.
-    simpa [τ, EuclideanSpace.coordinateDual, WithLp.ofLp_toLp] using
+    simpa only [τ, WithLp.ofLp_toLp] using
       (EuclideanSpace.subdifferential_precompose_toLp
         (h := fun y : (EuclideanSpace ℝ (Fin n)) ↦ piecewiseLinearMax a b (ofLp y)) (x := x))
   have heuclidean :
@@ -148,7 +148,7 @@ theorem PiecewiseLinearMax.subdifferential
         (toLp 2 x))
   -- Route correction: combine the generic `toLp 2` transport with the Euclidean active-face
   -- formula, then normalize the outer image map.
-  rw [htransport, heuclidean, Set.image_image]
+  simp only [htransport, heuclidean, Set.image_image, τ, EuclideanSpace.coordinateDual_toLp]
 
 /-- For a positive number of affine pieces, a point `x` minimizes their maximum globally if
 and only if there are simplex weights in the active coordinate face of the affine-value vector

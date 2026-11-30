@@ -53,9 +53,9 @@ theorem reverseCoefficient_eq {p : List ℤ} (hp : p.length = 513) {f : ℕ → 
     (hf : ∀ k, f k = p.getD k 0) (k : ℕ) :
     reverseCoefficient f k = p.reverse.getD k 0 := by
   by_cases hk : k < 513
-  · rw [reverseCoefficient, if_pos hk, hf]
+  · rw [reverseCoefficient, ite_eq_left hk, hf]
     rw [List.getD_reverse k (by rw [hp]; exact hk), hp]
-  · rw [reverseCoefficient, if_neg hk, List.getD_eq_default _ _
+  · rw [reverseCoefficient, ite_eq_right hk, List.getD_eq_default _ _
       (by simpa only [List.length_reverse, hp] using Nat.le_of_not_gt hk)]
 
 /-- Subtracting the margin numerator preserves the stored length of a length-513 list. -/
@@ -79,9 +79,9 @@ theorem directDeterminantCoefficient_eq {a b c : List ℤ}
   apply Finset.sum_congr rfl
   intro i _
   by_cases hi : i ≤ k
-  · simp only [if_pos hi, ← shiftCoefficient_eq hA, ← shiftCoefficient_eq hB,
+  · simp only [ite_eq_left hi, ← shiftCoefficient_eq hA, ← shiftCoefficient_eq hB,
       ← reverseCoefficient_eq hc hC, ← hC]
-  · simp only [if_neg hi, sub_self]
+  · simp only [ite_eq_right hi, sub_self]
 
 /-- The determinant convolution of three length-513 lists has stored length 1025,
 including when trailing coefficients vanish. -/

@@ -160,7 +160,7 @@ lemma mellinTransform_map_inv_eq_neg (μ : Measure NNReal) (hμ0 : μ {0} = 0) {
   rw [mellinTransform_map (μ := μ) (X := fun x : NNReal ↦ x⁻¹)]
   · refine lintegral_congr_ae ?_
     have hμ_ae : ∀ᵐ x ∂μ, x ≠ 0 := by
-      simpa only [ae_iff, not_not, Set.setOf_eq_eq_singleton] using hμ0
+      simpa only [ae_iff, not_not, Set.ofPred_eq_eq_singleton] using hμ0
     filter_upwards [hμ_ae] with x hx
     rw [ENNReal.coe_inv hx, ENNReal.inv_rpow, ENNReal.rpow_neg]
   · exact measurable_id.inv.aemeasurable

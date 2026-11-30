@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.LocalRing
 public import Mathlib.RingTheory.AdicCompletion.RingHom
@@ -54,7 +54,12 @@ theorem residueFieldHom_productMap_rightInverse (R S : CompleteLocalAlgCat Λ k)
   change R.residueFieldIso
       (Ideal.Quotient.mk R.maximalIdeal (Quotient.out (R.residueFieldIso.symm x))) *
     residueFieldHom S 1 = x
-  simp only [Ideal.Quotient.mk_out, AlgEquiv.apply_symm_apply, map_one, mul_one]
+  simp only [map_one, mul_one]
+  calc
+    _ = R.residueFieldIso (R.residueFieldIso.symm x) :=
+      congrArg (fun y => R.residueFieldIso y)
+        (Ideal.Quotient.mk_out (I := R.maximalIdeal) (R.residueFieldIso.symm x))
+    _ = x := R.residueFieldIso.apply_symm_apply x
 
 /-- The canonical map `R.carrier ⊗[Λ] S.carrier →ₐ[Λ] k` is surjective. -/
 theorem residueFieldHom_productMap_surjective (R S : CompleteLocalAlgCat Λ k) :

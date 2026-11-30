@@ -8,6 +8,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -24,14 +25,14 @@ variable {l : ℕ}
 value and equals the weighted sum of those vertices with strictly positive simplex coordinates. -/
 structure IsStrictVertexSublevelInitialPoint
     (f_q : E → ℝ) (a : Fin l → E) (x0 : E)
-    (v0 : stdSimplex ℝ (Fin l)) : Prop where
+    (v0 : standardSimplex ℝ (Fin l)) : Prop where
   objective_lt_vertex (i : Fin l) : f_q x0 < f_q (a i)
   eq_weighted_sum : x0 = ∑ i, v0 i • a i
   weights_mem_positiveOrthant : (v0 : Fin l → ℝ) ∈ positiveOrthant l
 
 /-- A strict-vertex-sublevel initial point has strictly positive simplex coordinates. -/
 theorem IsStrictVertexSublevelInitialPoint.weight_pos
-    {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : stdSimplex ℝ (Fin l)}
+    {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : standardSimplex ℝ (Fin l)}
     (h : IsStrictVertexSublevelInitialPoint f_q a x0 v0) (i : Fin l) :
     0 < v0 i := by
   exact ((mem_positiveOrthant_iff l).1 h.weights_mem_positiveOrthant) i
@@ -39,7 +40,7 @@ theorem IsStrictVertexSublevelInitialPoint.weight_pos
 /-- Positive simplex coordinates whose weighted sum has objective value strictly below every
 vertex value define a strict-vertex-sublevel initial point at that weighted sum. -/
 def IsStrictVertexSublevelInitialPoint.of_weighted_sum
-    {f_q : E → ℝ} {a : Fin l → E} (v0 : stdSimplex ℝ (Fin l))
+    {f_q : E → ℝ} {a : Fin l → E} (v0 : standardSimplex ℝ (Fin l))
     (hobjective : ∀ i, f_q (∑ j, v0 j • a j) < f_q (a i))
     (hpos : ∀ i, 0 < v0 i) :
     IsStrictVertexSublevelInitialPoint f_q a (∑ i, v0 i • a i) v0 where
@@ -49,17 +50,17 @@ def IsStrictVertexSublevelInitialPoint.of_weighted_sum
 
 section FeasibleSet
 
-variable {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : stdSimplex ℝ (Fin l)}
+variable {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : standardSimplex ℝ (Fin l)}
 
 /-- A strict-vertex-sublevel initial point belongs to the convex hull of its vertex family. -/
 theorem IsStrictVertexSublevelInitialPoint.mem_feasible_set
     (h : IsStrictVertexSublevelInitialPoint f_q a x0 v0) :
     x0 ∈ convexHull ℝ (Set.range a) := by
   -- The simplex coordinates of `v0` already provide the required convex-hull witness.
-  refine weighted_sum_mem_convexHull_range (a := a) (w := v0) ?_ (stdSimplex.sum_eq_one v0)
+  refine weighted_sum_mem_convexHull_range (a := a) (w := v0) ?_ (standardSimplex.sum_eq_one v0)
     h.eq_weighted_sum
   intro i
-  exact stdSimplex.zero_le _ i
+  exact standardSimplex.zero_le _ i
 
 end FeasibleSet
 
@@ -69,7 +70,7 @@ section InteriorFeasibleSet
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {l : ℕ}
-variable {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : stdSimplex ℝ (Fin l)}
+variable {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : standardSimplex ℝ (Fin l)}
 
 /-- In a finite-dimensional real normed space, a strict-vertex-sublevel initial point belongs
 to the interior of its vertex convex hull whenever that interior is nonempty. -/
@@ -81,8 +82,8 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
     exact (interior_convexHull_nonempty_iff_affineSpan_eq_top).mp hΩ
   obtain ⟨s, hs, b, hb⟩ := AffineBasis.exists_affine_subbasis hspan
   classical
-  -- Local instance justification (proof-local temporary data): the extracted affine basis supplies finiteness of its fresh index type, required to enumerate its vertices in the centroid and finite sums.
-  haveI : Finite s := b.finite
+  -- Local instance justification (proof-local temporary data): the basis index set is contained in the finite vertex range, so its vertices can be enumerated for the centroid and finite sums.
+  haveI : Finite s := Set.finite_coe_iff.mpr ((Set.finite_range a).subset hs)
   -- Local instance justification (proof-local temporary data): Fintype.ofFinite enumerates the extracted finite affine-basis index for the centroid and finite minimum used only in this proof.
   letI : Fintype s := Fintype.ofFinite s
   -- Local instance justification (proof-local temporary data): the extracted affine basis has a nonempty index, required for the finite minimum and positive cardinality in this proof.
@@ -140,8 +141,8 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
       _ ≤ ∑ i, v0 i := by
         exact Finset.sum_le_sum_of_subset_of_nonneg
           (by intro i hi; exact Finset.mem_univ i)
-          (fun i _ _ ↦ stdSimplex.zero_le _ i)
-      _ = 1 := stdSimplex.sum_eq_one v0
+          (fun i _ _ ↦ standardSimplex.zero_le _ i)
+      _ = 1 := standardSimplex.sum_eq_one v0
   have hcentroid : β • y = ∑ p : s, m • a (σ p) := by
     -- The peeled uniform mass is exactly the centroid contribution from the affine subbasis.
     calc
@@ -202,7 +203,7 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
       (∑ i, ρ i) = ∑ i, v0 i - ∑ i, if i ∈ t then m else 0 := by
         simp [ρ, Finset.sum_sub_distrib]
       _ = 1 - β := by
-        rw [stdSimplex.sum_eq_one, hindicator_sum]
+        rw [standardSimplex.sum_eq_one, hindicator_sum]
   have hsplit : x0 = ∑ i, ρ i • a i + β • y := by
     -- Split the original barycentric sum into the residual part and the centroid part.
     calc

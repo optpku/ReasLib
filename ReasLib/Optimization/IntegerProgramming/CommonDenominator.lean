@@ -64,7 +64,8 @@ private lemma commonDenominatorSize_le_sumDenSizes {n : ℕ} (v : Fin n → ℚ)
     unfold rational_vector_common_denominator
     exact Finset.lcm_dvd fun j hj ↦ Finset.dvd_prod_of_mem (fun k ↦ (v k).den) hj
   have hProdPos : 0 < ∏ j : Fin n, (v j).den :=
-    Finset.prod_pos fun j _ ↦ (v j).den_pos
+    Finset.prod_induction (fun j : Fin n ↦ (v j).den) (fun d ↦ 0 < d)
+      (fun _ _ ha hb ↦ Nat.mul_pos ha hb) (by decide) (fun j _ ↦ (v j).den_pos)
   have hCommonLe : rational_vector_common_denominator v ≤ ∏ j : Fin n, (v j).den :=
     Nat.le_of_dvd hProdPos hDvd
   have hUnivNonempty : (Finset.univ : Finset (Fin n)).Nonempty :=

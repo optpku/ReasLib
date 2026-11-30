@@ -40,7 +40,7 @@ theorem sectionPreimage_of_not_mem (U : Cᵒᵖ) (y : N.val.obj U)
     (hy : ¬ ∃ x : M.val.obj U, (φ.val.app U).hom x = y) :
     sectionPreimage φ U y = 0 := by
   classical
-  simp only [sectionPreimage, dif_neg hy]
+  simp only [sectionPreimage, dite_eq_right hy]
 
 /-- On an inhabited fiber, the specified preimage function recovers its image. -/
 theorem app_sectionPreimage (U : Cᵒᵖ) (y : N.val.obj U)
@@ -48,7 +48,7 @@ theorem app_sectionPreimage (U : Cᵒᵖ) (y : N.val.obj U)
     (φ.val.app U).hom (sectionPreimage φ U y) = y := by
   classical
   dsimp [sectionPreimage]
-  rw [dif_pos hy]
+  rw [dite_eq_left hy]
   exact hy.choose_spec
 
 /-- Injectivity makes the selected preimage of an actual image the original section. -/

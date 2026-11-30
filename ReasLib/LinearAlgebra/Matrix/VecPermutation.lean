@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

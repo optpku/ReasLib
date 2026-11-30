@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.Algebra.Homology.QuasiIso
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A displayed cell replacement, with its original augmentation
 

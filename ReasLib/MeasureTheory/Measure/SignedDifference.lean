@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.MeasureTheory.VectorMeasure.Operations
 
 public section
 

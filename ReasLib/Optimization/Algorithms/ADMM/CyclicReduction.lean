@@ -615,12 +615,12 @@ private lemma convexEpigraphSegmentBound {E : Type u}
     f ((1 - t) • p + t • z) ≤
       (((1 - t) * (f p).toReal + t * (f z).toReal : ℝ) : EReal) := by
   have hp : (p, (f p).toReal) ∈ {q : E × ℝ | f q.1 ≤ (q.2 : EReal)} := by
-    simp only [Set.mem_setOf_eq, EReal.coe_toReal hp_top hp_bot, le_refl]
+    simp only [Set.mem_ofPred_eq, EReal.coe_toReal hp_top hp_bot, le_refl]
   have hz : (z, (f z).toReal) ∈ {q : E × ℝ | f q.1 ≤ (q.2 : EReal)} := by
-    simp only [Set.mem_setOf_eq, EReal.coe_toReal hz_top hz_bot, le_refl]
+    simp only [Set.mem_ofPred_eq, EReal.coe_toReal hz_top hz_bot, le_refl]
   have hconv := hf.epigraph_convex hp hz (sub_nonneg.mpr ht1) ht0
     (by linarith)
-  simpa only [Set.mem_setOf_eq, Prod.fst_add, Prod.snd_add, Prod.smul_mk,
+  simpa only [Set.mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_mk,
     smul_eq_mul, one_mul, EReal.coe_toReal hp_top hp_bot,
     EReal.coe_toReal hz_top hz_bot] using hconv
 

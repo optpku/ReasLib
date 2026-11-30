@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Ring.WithTop
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Prod
 public import Mathlib.Logic.Equiv.Fin.Basic

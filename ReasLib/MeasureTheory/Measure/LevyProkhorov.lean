@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
@@ -26,14 +27,14 @@ theorem levyProkhorov_dist_map_le_of_close
     (hsmall : (P : Measure E) s ≤ ENNReal.ofReal δ) :
     dist
         (LevyProkhorov.ofMeasure
-          (ProbabilityMeasure.map P hq.aemeasurable))
+          (ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable))
         (LevyProkhorov.ofMeasure P) ≤ δ := by
   have hdist :
       levyProkhorovDist
-          (((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure E) : Measure E))
+          (((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure E) : Measure E))
           (P : Measure E) ≤ δ := by
     refine levyProkhorovDist_le_of_forall_le
-      (μ := ((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure E) : Measure E))
+      (μ := ((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure E) : Measure E))
       (ν := (P : Measure E)) hδ ?_
     intro ε B hεδ hB
     have hsle : (P : Measure E) s ≤ ENNReal.ofReal ε := by
@@ -51,7 +52,7 @@ theorem levyProkhorov_dist_map_le_of_close
     -- compare the pushed-forward mass of `B` with the original mass of the
     -- `ε`-thickening plus the exceptional-set mass.
     calc
-      (((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure E) : Measure E)) B
+      (((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure E) : Measure E)) B
           = (P : Measure E) (q ⁻¹' B) := by
               rw [ProbabilityMeasure.map_apply' _ hq.aemeasurable hB]
       _ ≤ (P : Measure E) (Metric.thickening ε B ∪ s) := measure_mono hsubset
@@ -84,7 +85,7 @@ private noncomputable def finiteRangeImage (F : MeasureTheory.SimpleFunc E E) :
     ProbabilityMeasure (Set.range F) → LevyProkhorov (ProbabilityMeasure E) :=
   fun ν ↦
     LevyProkhorov.ofMeasure
-      (ProbabilityMeasure.map ν continuous_subtype_val.measurable.aemeasurable)
+      (ProbabilityMeasure.mapAEMeasurable ν continuous_subtype_val.measurable.aemeasurable)
 
 /-- The probability measures supported on the finite range of a
 simple-function quantizer admit countable `ε`-nets after passing to the Lévy-Prokhorov model. -/
@@ -96,7 +97,7 @@ private theorem exists_countable_net_map_simpleFunc (F : MeasureTheory.SimpleFun
           ∃ y ∈ s,
             dist
               (LevyProkhorov.ofMeasure
-                (ProbabilityMeasure.map P F.measurable.aemeasurable))
+                (ProbabilityMeasure.mapAEMeasurable P F.measurable.aemeasurable))
               y ≤ ε := by
   classical
   -- Local instance justification (noncanonical choice): enumerate the finite range by a discrete Fin type.
@@ -107,7 +108,7 @@ private theorem exists_countable_net_map_simpleFunc (F : MeasureTheory.SimpleFun
   let finiteRangeImage :
       ProbabilityMeasure (Fin (Fintype.card (Set.range F))) →
         LevyProkhorov (ProbabilityMeasure E) :=
-    fun ν ↦ LevyProkhorov.ofMeasure (ProbabilityMeasure.map ν htoAmbient.measurable.aemeasurable)
+    fun ν ↦ LevyProkhorov.ofMeasure (ProbabilityMeasure.mapAEMeasurable ν htoAmbient.measurable.aemeasurable)
   -- The probability measures on the finite discrete range form a compact space.
   have hcont : Continuous finiteRangeImage :=
     LevyProkhorov.continuous_ofMeasure_probabilityMeasure.comp
@@ -124,13 +125,13 @@ private theorem exists_countable_net_map_simpleFunc (F : MeasureTheory.SimpleFun
     convert F.measurableSet_fiber (toAmbient y) using 1
     ext x
     simp only [Set.mem_preimage, Set.mem_singleton_iff, liftToRange, toAmbient]
-    rw [Equiv.apply_eq_iff_eq_symm_apply]
+    rw [← Equiv.eq_symm_apply]
     exact Subtype.ext_iff
   have hmem :
       LevyProkhorov.ofMeasure
-          (ProbabilityMeasure.map P F.measurable.aemeasurable) ∈
+          (ProbabilityMeasure.mapAEMeasurable P F.measurable.aemeasurable) ∈
         Set.range finiteRangeImage := by
-    refine ⟨ProbabilityMeasure.map P hliftToRange.aemeasurable, ?_⟩
+    refine ⟨ProbabilityMeasure.mapAEMeasurable P hliftToRange.aemeasurable, ?_⟩
     -- Mapping into the finite range and then into E gives the simple-function pushforward.
     apply congrArg LevyProkhorov.ofMeasure
     apply ProbabilityMeasure.toMeasure_injective
@@ -152,7 +153,7 @@ private theorem exists_nearestPt_approximation [Nonempty E] {ε : ℝ} (hε : 0 
     ∃ N : ℕ,
       dist
           (LevyProkhorov.ofMeasure
-            (ProbabilityMeasure.map P
+            (ProbabilityMeasure.mapAEMeasurable P
               ((SimpleFunc.nearestPt (TopologicalSpace.denseSeq E) N).measurable.aemeasurable)))
           (LevyProkhorov.ofMeasure P) < ε := by
   let δ : ℝ := ε / 2
@@ -176,7 +177,7 @@ private theorem exists_nearestPt_approximation [Nonempty E] {ε : ℝ} (hε : 0 
   obtain ⟨N, hN⟩ :=
     exists_measure_iInter_lt
       (μ := (P : Measure E))
-      (f := bad)
+      (s := bad)
       (hm := fun n ↦ (hbadMeas n).nullMeasurableSet)
       (hε := ENNReal.ofReal_pos.mpr hδ)
       (hfin := ⟨0, measure_ne_top (P : Measure E) _⟩)
@@ -204,7 +205,7 @@ private theorem exists_nearestPt_approximation [Nonempty E] {ε : ℝ} (hε : 0 
   have hdist :
       dist
           (LevyProkhorov.ofMeasure
-            (ProbabilityMeasure.map P q.measurable.aemeasurable))
+            (ProbabilityMeasure.mapAEMeasurable P q.measurable.aemeasurable))
           (LevyProkhorov.ofMeasure P) ≤ δ :=
     levyProkhorov_dist_map_le_of_close
       (E := E) P q.measurable hδ.le hclose hN.le
@@ -248,10 +249,10 @@ instance instSecondCountableTopology :
               ≤ dist
                   (LevyProkhorov.ofMeasure P)
                   (LevyProkhorov.ofMeasure
-                    (ProbabilityMeasure.map P (q N).measurable.aemeasurable)) +
+                    (ProbabilityMeasure.mapAEMeasurable P (q N).measurable.aemeasurable)) +
                 dist
                   (LevyProkhorov.ofMeasure
-                    (ProbabilityMeasure.map P (q N).measurable.aemeasurable))
+                    (ProbabilityMeasure.mapAEMeasurable P (q N).measurable.aemeasurable))
                   y := dist_triangle _ _ _
           _ < δ + δ := by
             exact add_lt_add_of_lt_of_le (by simpa [dist_comm] using hN) hyDist

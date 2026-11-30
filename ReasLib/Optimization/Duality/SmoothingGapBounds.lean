@@ -61,7 +61,7 @@ theorem gap_le_sqrt_of_proxBounds_le_one {gap op lambdaMax D1 D2 : ℝ} (N : ℕ
     (hgap : gap ≤ (4 * op) / ((N : ℝ) + 1) * Real.sqrt (D1 * D2)) :
     gap ≤ (4 * Real.sqrt lambdaMax) / ((N : ℝ) + 1) := by
   have hsqrt : Real.sqrt (D1 * D2) ≤ 1 :=
-    Real.sqrt_le_one.2 (mul_le_one₀ hD1_1 hD2_0 hD2_1)
+    Real.sqrt_le_one.2 ((mul_le_of_le_one_left hD2_0 hD1_1).trans hD2_1)
   have hfac : 0 ≤ (4 * op) / ((N : ℝ) + 1) := by positivity
   calc
     gap ≤ (4 * op) / ((N : ℝ) + 1) * Real.sqrt (D1 * D2) := hgap

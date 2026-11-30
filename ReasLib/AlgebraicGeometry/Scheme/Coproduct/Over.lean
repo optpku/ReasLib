@@ -45,7 +45,7 @@ theorem overMk_hom {I : Type v} [small : Small.{u} I] (U : I → Over S) :
 /-- The coproduct inclusion of a summand commutes with the structure morphisms to `S`. -/
 theorem overι_w {I : Type v} [small : Small.{u} I] (U : I → Over S) (i : I) :
     Sigma.ι (fun j ↦ (U j).left) i ≫ (overMk U).hom = (U i).hom :=
-  Sigma.ι_desc (fun j ↦ (U j).hom) i
+  Sigma.ι_comp_desc (fun j ↦ (U j).hom) i
 
 /-- The inclusion of the `i`-th summand into the scheme coproduct, as a morphism over `S`. -/
 def overι {I : Type v} [small : Small.{u} I] (U : I → Over S) (i : I) : U i ⟶ overMk U :=

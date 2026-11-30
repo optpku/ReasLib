@@ -189,10 +189,11 @@ Gaussian coefficient is the convolution of its drift-adjusted Gaussian and compo
 @[expose]
 def finiteCanonicalLaw (τ : LevyKhinchinTriple) [IsFiniteMeasure τ.ν] (hσ : 0 ≤ τ.sigma2) :
     ProbabilityMeasure ℝ :=
+  let gaussianDrift : ℝ := τ.b - ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂τ.ν
+  let σ2NN : NNReal := ⟨τ.sigma2, hσ⟩
   let γ : ProbabilityMeasure ℝ :=
-    ⟨gaussianReal
-      (τ.b - ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂τ.ν)
-      ⟨τ.sigma2, hσ⟩, inferInstance⟩
+    ⟨gaussianReal gaussianDrift σ2NN,
+      ProbabilityTheory.instIsProbabilityMeasureGaussianReal gaussianDrift σ2NN⟩
   γ * compoundPoissonMeasure τ.ν
 
 /-- For a canonical triple with finite jump measure, the explicit finite-jump law realizes

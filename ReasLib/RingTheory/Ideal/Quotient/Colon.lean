@@ -91,17 +91,32 @@ theorem factorSupSpan_mk (I : Ideal A) (a x : A) :
 theorem colonMul_injective (I : Ideal A) (a : A) :
     Function.Injective (colonMul I a) := by
   apply LinearMap.ker_eq_bot.mp
-  rw [colonMul, Submodule.ker_mapQ, ← colon_span_singleton_eq_comap_mulRight,
-    Submodule.mkQ_map_self]
+  calc
+    (colonMul I a).ker =
+        (Submodule.comap (LinearMap.mulRight A a) I).map (I.colon (Ideal.span {a})).mkQ :=
+      Submodule.ker_mapQ (I.colon (Ideal.span {a})) I (LinearMap.mulRight A a)
+        (colon_span_singleton_eq_comap_mulRight I a).le
+    _ = ⊥ := by
+      rw [← colon_span_singleton_eq_comap_mulRight, Submodule.mkQ_map_self]
 
 /-- Multiplication by `a` followed by the quotient projection is exact.  The two ideal equalities
 above transport `LinearMap.QuotientSequence.exact` to the literal colon sequence. -/
 @[stacks 0G1N "colon quotient exactness"]
 theorem exact_colonMul_factorSupSpan (I : Ideal A) (a : A) :
     Function.Exact (colonMul I a) (factorSupSpan I a) := by
-  rw [LinearMap.exact_iff, colonMul, Submodule.range_mapQ,
-    range_mulRight_eq_span_singleton, factorSupSpan, Submodule.ker_mapQ,
-    Submodule.comap_id, Submodule.map_sup, Submodule.mkQ_map_self, bot_sup_eq]
+  apply LinearMap.exact_iff.mpr
+  calc
+    (factorSupSpan I a).ker =
+        (Submodule.comap (LinearMap.id : A →ₗ[A] A) (I ⊔ Ideal.span {a})).map I.mkQ :=
+      Submodule.ker_mapQ I (I ⊔ Ideal.span {a}) (LinearMap.id : A →ₗ[A] A) (by
+        rw [Submodule.comap_id]
+        exact le_sup_left)
+    _ = (LinearMap.mulRight A a).range.map I.mkQ := by
+      rw [Submodule.comap_id, Submodule.map_sup, Submodule.mkQ_map_self, bot_sup_eq,
+        range_mulRight_eq_span_singleton]
+    _ = (colonMul I a).range :=
+      (Submodule.range_mapQ (I.colon (Ideal.span {a})) I (LinearMap.mulRight A a)
+        (colon_span_singleton_eq_comap_mulRight I a).le).symm
 
 /-- The terminal projection in the colon sequence is surjective.  This is the specialization of
 `LinearMap.QuotientSequence.projection_surjective` along

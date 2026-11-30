@@ -31,6 +31,19 @@ theorem mono_left {X : Scheme.{u}} {Y Z : FiniteEtale X}
         letI : IsFinite (f ≫ g) := hfg.1
         exact ⟨IsFinite.of_comp f g,
           MorphismProperty.of_postcomp (W := @Etale) f g hg.2 hfg.2⟩ }
+  letI : finiteEtaleMorphism.IsStableUnderComposition :=
+    { comp_mem := by
+        intro Y Z W f g hf hg
+        exact ⟨MorphismProperty.comp_mem (@IsFinite) f g hf.1 hg.1,
+          @Etale.etale_comp _ _ f _ g hf.2 hg.2⟩ }
+  letI : finiteEtaleMorphism.IsStableUnderBaseChange :=
+    MorphismProperty.IsStableUnderBaseChange.inf (P := @IsFinite) (Q := @Etale)
+  letI : CreatesLimitsOfShape WalkingCospan
+      (MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X) :=
+    MorphismProperty.Over.createsLimitsOfShape_walkingCospan finiteEtaleMorphism X
+  haveI : PreservesLimitsOfShape WalkingCospan
+      (MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X) :=
+    preservesLimitOfShape_of_createsLimitsOfShape_and_hasLimitsOfShape _
   haveI : Mono ((MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X).map i) :=
     Functor.map_mono _ i
   exact CategoryTheory.Over.mono_left_of_mono
@@ -71,7 +84,9 @@ theorem monoComplementOpen_finiteEtale :
     apply IsClosedImmersion.of_isPreimmersion
     rw [Scheme.Opens.range_ι]
     exact i.left.isOpenEmbedding.isOpen_range.isClosed_compl
-  exact finiteEtaleMorphism.comp_mem _ _ ⟨inferInstance, inferInstance⟩ Z.prop
+  exact ⟨MorphismProperty.comp_mem (@IsFinite) (monoComplementOpen i).ι Z.hom
+      inferInstance Z.prop.1,
+    @Etale.etale_comp _ _ (monoComplementOpen i).ι _ Z.hom inferInstance Z.prop.2⟩
 
 /-- The actual complementary finite étale cover. -/
 def monoComplement : FiniteEtale X where
@@ -155,11 +170,15 @@ theorem monoComplementDescLeft_over {T : FiniteEtale X}
     monoComplementDescLeft i f g ≫ T.hom = Z.hom := by
   apply (monoComplementCover i).hom_ext
   intro b
-  dsimp only [monoComplementDescLeft]
-  rw [← Category.assoc, Cover.ι_glueMorphisms]
-  cases b
-  · exact MorphismProperty.Over.w g
-  · exact (MorphismProperty.Over.w f).trans (MorphismProperty.Over.w i).symm
+  calc
+    (monoComplementCover i).f b ≫ (monoComplementDescLeft i f g ≫ T.hom) =
+        monoComplementCoverMap i f g b ≫ T.hom :=
+      (monoComplementCover i).ι_glueMorphisms_assoc (monoComplementCoverMap i f g)
+        (monoComplementCover_compatible i f g) b T.hom
+    _ = (monoComplementCover i).f b ≫ Z.hom := by
+      cases b
+      · exact MorphismProperty.Over.w g
+      · exact (MorphismProperty.Over.w f).trans (MorphismProperty.Over.w i).symm
 
 /-- The coproduct descent morphism has the actual scheme-gluing map as its underlying map. -/
 noncomputable def monoComplementDesc {T : FiniteEtale X}

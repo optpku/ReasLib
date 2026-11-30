@@ -44,7 +44,7 @@ theorem cdf_cond_volume_Icc {a b : ℝ} (h : a < b) (x : ℝ) :
     · have hinter : Set.Icc a b ∩ Set.Iic x = Set.Icc a x := by
         ext y
         exact ⟨fun hy ↦ ⟨hy.1.1, hy.2⟩, fun hy ↦ ⟨⟨hy.1, hy.2.trans hxb.le⟩, hy.2⟩⟩
-      rw [if_neg hxa, if_pos hxb, hinter, Real.volume_Icc, Real.volume_Icc,
+      rw [ite_eq_right hxa, ite_eq_left hxb, hinter, Real.volume_Icc, Real.volume_Icc,
         ENNReal.toReal_mul, ENNReal.toReal_inv,
         ENNReal.toReal_ofReal (sub_nonneg.mpr h.le),
         ENNReal.toReal_ofReal (sub_nonneg.mpr (le_of_not_gt hxa))]
@@ -52,7 +52,7 @@ theorem cdf_cond_volume_Icc {a b : ℝ} (h : a < b) (x : ℝ) :
     · have hinter : Set.Icc a b ∩ Set.Iic x = Set.Icc a b := by
         ext y
         exact ⟨fun hy ↦ hy.1, fun hy ↦ ⟨hy, hy.2.trans (le_of_not_gt hxb)⟩⟩
-      rw [if_neg hxa, if_neg hxb, hinter, ENNReal.inv_mul_cancel hIcc_ne_zero hIcc_ne_top,
+      rw [ite_eq_right hxa, ite_eq_right hxb, hinter, ENNReal.inv_mul_cancel hIcc_ne_zero hIcc_ne_top,
         ENNReal.toReal_one]
 
 /-- A real-valued angle uniformly distributed on `[0, 2π]` has law given by Lebesgue measure
@@ -61,14 +61,7 @@ theorem hasLaw_uniform_angle
     {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
     (hX : pdf.IsUniform X (Set.Icc 0 (2 * Real.pi)) P) :
     HasLaw X (cond volume (Set.Icc 0 (2 * Real.pi))) P := by
-  refine ⟨?_, hX⟩
-  have hIcc_ne_zero : volume (Set.Icc 0 (2 * Real.pi)) ≠ 0 := by
-    rw [Real.volume_Icc, sub_zero]
-    exact ENNReal.ofReal_ne_zero_iff.mpr (by positivity)
-  have hIcc_ne_top : volume (Set.Icc 0 (2 * Real.pi)) ≠ ⊤ := by
-    rw [Real.volume_Icc]
-    exact ENNReal.ofReal_ne_top
-  exact pdf.IsUniform.aemeasurable hIcc_ne_zero hIcc_ne_top hX
+  exact hX
 
 /-- For an angle uniformly distributed on `[0, 2π]`, the CDF of its pushforward law is zero
 below zero, `x / (2 * Real.pi)` for `0 ≤ x < 2 * Real.pi`, and one at and above `2π`. -/
@@ -77,7 +70,7 @@ theorem cdf_uniform_angle
     (hX : pdf.IsUniform X (Set.Icc 0 (2 * Real.pi)) P) (x : ℝ) :
     cdf (Measure.map X P) x =
       if x < 0 then 0 else if x < 2 * Real.pi then x / (2 * Real.pi) else 1 := by
-  rw [show Measure.map X P = cond volume (Set.Icc 0 (2 * Real.pi)) from hX]
+  rw [pdf.IsUniform.map_eq hX]
   have h : 0 < 2 * Real.pi := by positivity
   simpa only [sub_zero] using cdf_cond_volume_Icc h x
 
@@ -99,11 +92,11 @@ theorem pdf_toReal_ae_eq_uniform_angle
   by_cases hmem : x ∈ Set.Ioo 0 (2 * Real.pi)
   · have hmem' : x ∈ Set.Icc 0 (2 * Real.pi) := Eq.mpr hxset hmem
     have hx : 0 < x ∧ x < 2 * Real.pi := hmem
-    rw [Set.indicator_of_mem hmem', if_pos hx]
+    rw [Set.indicator_of_mem hmem', ite_eq_left hx]
     simpa only [Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one] using hconst
   · have hmem' : x ∉ Set.Icc 0 (2 * Real.pi) := fun hxIcc ↦ hmem (Eq.mp hxset hxIcc)
     have hx : ¬ (0 < x ∧ x < 2 * Real.pi) := hmem
-    rw [Set.indicator_of_notMem hmem', if_neg hx, ENNReal.toReal_zero]
+    rw [Set.indicator_of_notMem hmem', ite_eq_right hx, ENNReal.toReal_zero]
 
 /-- For a nonzero natural radius, the normalized restriction of Lebesgue measure to `[-n,n]` is a
 probability measure. -/

@@ -10,7 +10,7 @@ public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Ring.Aut
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Pullbacks

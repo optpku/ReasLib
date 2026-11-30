@@ -9,7 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Data.Fintype.Basic
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Def
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.MeasureTheory.Measure.FiniteMeasure
 import Mathlib.Order.SetAccumulate
 import Mathlib.Tactic.Push
@@ -318,8 +319,8 @@ private theorem countableSetwiseLimit_restrictFiniteMeasure_mass
     (νNat : ℕ → Measure ℕ) [∀ n, IsFiniteMeasure (νNat n)] (A : Set ℕ) (n : ℕ) :
     (((countableSetwiseLimitRestrictFiniteMeasure νNat A n).mass : ℝ≥0∞)) = νNat n A := by
   -- Proof comment: the mass of the restriction is the value of the original measure on `A`.
-  simp [countableSetwiseLimitRestrictFiniteMeasure, FiniteMeasure.ennreal_mass,
-    Measure.restrict_apply]
+  rw [FiniteMeasure.ennreal_mass]
+  exact Measure.restrict_apply_univ (μ := νNat n) A
 
 /-- The atomic finite measure has total mass equal to the singleton
 series on `A`. -/

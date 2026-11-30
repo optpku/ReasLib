@@ -7,7 +7,7 @@ module
 
 public import ReasLib.MeasureTheory.BoxOuterMeasure
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Linarith

@@ -47,7 +47,7 @@ lemma funMap_analytic_of_mem {arity : ℕ} (symbol : Symbol arity)
     Structure.funMap (L := language) (.analytic symbol) point = symbol.val ⟨point, inside⟩ := by
   -- Select the inside branch without exposing the coefficients.
   change (if h : ‖point‖ ≤ 1 then symbol.val ⟨point, h⟩ else 0) = _
-  exact dif_pos (show ‖point‖ ≤ 1 from inside)
+  exact dite_eq_left (show ‖point‖ ≤ 1 from inside)
 
 /-- Outside the closed cube the interpretation is zero. -/
 lemma funMap_analytic_of_notMem {arity : ℕ} (symbol : Symbol arity)
@@ -55,7 +55,7 @@ lemma funMap_analytic_of_notMem {arity : ℕ} (symbol : Symbol arity)
     Structure.funMap (L := language) (.analytic symbol) point = 0 := by
   -- Select the zero branch independently of the particular analytic symbol.
   change (if h : ‖point‖ ≤ 1 then symbol.val ⟨point, h⟩ else 0) = _
-  exact dif_neg (show ¬ ‖point‖ ≤ 1 from outside)
+  exact dite_eq_right (show ¬ ‖point‖ ≤ 1 from outside)
 
 /-- The tuple of in-scope variables in a formula without free variables. -/
 def boundVariables (arity : ℕ) : Fin arity → language.Term (Empty ⊕ Fin arity) :=

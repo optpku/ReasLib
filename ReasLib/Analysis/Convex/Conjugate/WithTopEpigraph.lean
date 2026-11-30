@@ -129,7 +129,7 @@ lemma effectiveEpigraph_fenchelDual_eq_iInter_support_halfspaces
   ext p
   -- Unpack epigraph membership into the family of support inequalities, then rewrite as `iInter`.
   rw [mem_effectiveEpigraph_fenchelDual_iff_forall_support_le (f := f) hdom]
-  simp [Set.mem_setOf_eq]
+  simp [Set.mem_ofPred_eq]
 
 /-- The Fenchel dual of any `WithTop ℝ`-valued function has a closed and convex
 effective epigraph. -/

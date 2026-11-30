@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.CharP.Invertible
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Tactic.Ring

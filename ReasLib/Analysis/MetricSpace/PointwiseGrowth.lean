@@ -35,7 +35,7 @@ at that radius. -/
 theorem sub_le_pointwiseGrowthFunction_of_mem_closedBall
     {f : X → ℝ} {xBar y : X} {t : ℝ} (hy : y ∈ Metric.closedBall xBar t) :
     ((f y - f xBar : ℝ) : WithTop ℝ) ≤ pointwiseGrowthFunction f xBar t := by
-  rw [pointwiseGrowthFunction, if_pos (Metric.nonneg_of_mem_closedBall hy)]
+  rw [pointwiseGrowthFunction, ite_eq_left (Metric.nonneg_of_mem_closedBall hy)]
   exact le_csSup ⟨⊤, fun _ _ ↦ le_top⟩
     (Set.mem_image_of_mem (fun z : X ↦ ((f z - f xBar : ℝ) : WithTop ℝ)) hy)
 
@@ -60,7 +60,7 @@ theorem pointwiseGrowthFunction_monotone
   intro t₁ t₂ ht
   by_cases ht₁_nonneg : 0 ≤ t₁
   · have ht₂_nonneg : 0 ≤ t₂ := le_trans ht₁_nonneg ht
-    rw [pointwiseGrowthFunction, if_pos ht₁_nonneg, pointwiseGrowthFunction, if_pos ht₂_nonneg]
+    rw [pointwiseGrowthFunction, ite_eq_left ht₁_nonneg, pointwiseGrowthFunction, ite_eq_left ht₂_nonneg]
     change sSup (S t₁) ≤ sSup (S t₂)
     refine csSup_le_csSup ⟨⊤, fun _ _ ↦ le_top⟩ ?_ ?_
     · exact ⟨_, Set.mem_image_of_mem _ (Metric.mem_closedBall_self ht₁_nonneg)⟩
@@ -87,7 +87,7 @@ theorem pointwiseGrowthFunction_le_lipschitz_mul
     (hLip : LipschitzOnWith M f (Metric.closedBall xStar R))
     (hr_nonneg : 0 ≤ r) (hrR : r ≤ R) :
     pointwiseGrowthFunction f xStar r ≤ (((M : ℝ) * r : ℝ) : WithTop ℝ) := by
-  rw [pointwiseGrowthFunction, if_pos hr_nonneg]
+  rw [pointwiseGrowthFunction, ite_eq_left hr_nonneg]
   refine csSup_le ?_ ?_
   · refine ⟨0, ?_⟩
     simpa using Set.mem_image_of_mem

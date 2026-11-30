@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.GroupTheory.PushoutI.Relators
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 universe u
 

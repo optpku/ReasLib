@@ -27,6 +27,11 @@ namespace AlgebraicGeometry.RelativeCycle
 abbrev LocallyOfFiniteTypeOver (S : Scheme.{u}) :=
   MorphismProperty.Over (@LocallyOfFiniteType) ⊤ S
 
+instance instCategoryLocallyOfFiniteTypeOver (S : Scheme.{u}) :
+    Category.{u, u + 1} (LocallyOfFiniteTypeOver S) :=
+  MorphismProperty.Comma.instCategory (Functor.id Scheme.{u}) (Functor.fromPUnit.{0} S)
+    (@LocallyOfFiniteType) ⊤ ⊤
+
 /-- The structure morphism of an object of `LocallyOfFiniteTypeOver S` is
 locally of finite type. -/
 instance instLocallyOfFiniteType_hom {S : Scheme.{u}} (X : LocallyOfFiniteTypeOver S) :

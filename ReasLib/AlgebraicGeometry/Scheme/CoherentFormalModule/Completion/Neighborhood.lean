@@ -46,7 +46,8 @@ def compactSupport (I : X.IdealSheafData) : Compacts X :=
 ordered by reverse inclusion. -/
 abbrev neighborhoodSectionsDiagram (I : X.IdealSheafData) (M : X.Modules) :
     (compactSupport I).openNhdsᵒᵖ ⥤ Type u :=
-  (OrderHom.Subtype.val (compactSupport I).openNhds).toFunctor.op ⋙
-    M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat
+  let inclusion : (compactSupport I).openNhds →o Opens X :=
+    ⟨Subtype.val, fun _ _ h ↦ h⟩
+  inclusion.toFunctor.op ⋙ M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat
 
 end AlgebraicGeometry.Scheme.CoherentCompletion

@@ -2,7 +2,11 @@ module
 
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Data.Set.Function
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Order.CountableSupClosed
 public import Mathlib.Order.Disjointed

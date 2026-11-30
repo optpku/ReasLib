@@ -48,8 +48,9 @@ theorem asFiber_mem_closedPoints_iff_moduleFinite_residueField
     haveI : LocallyOfFiniteType (f.asFiberHom x) := inferInstance
     -- Local instance justification (proof-local temporary data): register the pullback-derived
     -- finite-type property only for the adjacent comparison step.
-    haveI : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
-      MorphismProperty.pullback_snd _ _ inferInstance
+    haveI : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+      change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
+      infer_instance
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from the comparison equality only for the adjacent ring-map step.
     haveI : LocallyOfFiniteType (Spec.map (f.residueFieldMap x)) := by
@@ -79,8 +80,11 @@ theorem asFiber_mem_closedPoints_iff_moduleFinite_residueField
     haveI : LocallyOfFiniteType (f.asFiberHom x) :=
       locallyOfFiniteType_of_comp (f.asFiberHom x)
         (f.fiberToSpecResidueField (f x))
-    have h := (f.asFiberHom x).closePoints_subset_preimage_closedPoints
+    have h := (f.asFiberHom x).closedPoints_subset_preimage_closedPoints
       (IsLocalRing.isClosed_singleton_closedPoint (X.residueField x))
-    simpa using h
+    change f.asFiberHom x (IsLocalRing.closedPoint (X.residueField x)) ∈
+      closedPoints (f.fiber (f x)) at h
+    exact Eq.subst (motive := fun p => p ∈ closedPoints (f.fiber (f x)))
+      (f.asFiberHom_apply x (IsLocalRing.closedPoint (X.residueField x))) h
 
 end AlgebraicGeometry

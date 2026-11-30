@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-! # Extended-real indicator of a set -/
 

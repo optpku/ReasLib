@@ -68,7 +68,7 @@ theorem Maximal.mem_iff
       intro y v hv
       by_cases hy : y = x
       · subst y
-        simpa only [B, if_pos rfl] using Set.mem_insert_of_mem u hv
+        simpa only [B, ite_eq_left rfl] using Set.mem_insert_of_mem u hv
       · simp [B, hy, hv]
     have hBmono : B.IsMonotone := by
       rw [isMonotone_iff]
@@ -104,7 +104,7 @@ theorem Maximal.mem_iff
             simpa [B, hz] using hw
           exact (isMonotone_iff A).1 hA.1 hv' hw'
     have huB : u ∈ B x := by
-      simpa only [B, if_pos rfl] using Set.mem_insert u (A x)
+      simpa only [B, ite_eq_left rfl] using Set.mem_insert u (A x)
     exact (hA.2 hBmono hAB x) huB
 
 /-- The value of a maximally monotone operator at `x` is the intersection of the affine
@@ -114,7 +114,7 @@ private theorem value_eq_iInter_halfspaces
     {A : SetValuedOperator H H} (hA : Maximal IsMonotone A) (x : H) :
     A x = ⋂ y : H, ⋂ v : H, ⋂ _ : v ∈ A y, {w : H | 0 ≤ ⟪x - y, w - v⟫_ℝ} := by
   ext u
-  simp only [Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter, Set.mem_ofPred_eq]
   constructor
   · intro hu y v hv
     exact (Maximal.mem_iff hA x u).1 hu (y := y) (v := v) hv

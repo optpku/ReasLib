@@ -53,11 +53,12 @@ theorem FiniteType.QuasiFiniteAt.iff_exists_affineNeighborhood (x : X) :
   · rintro ⟨U, hxU, V, e, hft, hqf⟩
     refine ⟨⟨U, hxU, V, e, hft⟩, ?_⟩
     change (f.stalkMap x).hom.QuasiFinite
+    have hxV : f x ∈ (V : S.Opens) := f.mem_preimage.mp (e hxU)
     refine RingHom.QuasiFinite.of_comp
-      (g := (S.presheaf.germ V (f x) (e hxU)).hom) ?_
-    rw [← CommRingCat.hom_comp, f.germ_stalkMap,
-      ← X.presheaf.germ_res (homOfLE e) _ hxU,
-      Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map_assoc, CommRingCat.hom_comp]
+      (g := (S.presheaf.germ V (f x) hxV).hom) ?_
+    rw [← CommRingCat.hom_comp, f.germ_stalkMap V x hxV]
+    erw [← X.presheaf.germ_res (homOfLE e) x hxU]
+    rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map_assoc, CommRingCat.hom_comp]
     algebraize [(f.appLE V U e).hom, (X.presheaf.germ U x hxU).hom,
       (X.presheaf.germ U x hxU).hom.comp (f.appLE V U e).hom]
     have := U.2.isLocalization_stalk ⟨x, hxU⟩

@@ -56,7 +56,7 @@ theorem movingAverageProcess_isMovingAverageOf
 is a finite linear combination of input coordinates. -/
 theorem measurable_movingAveragePathTransform (c : ℕ → ℝ) (k : ℕ) :
     Measurable (movingAveragePathTransform c k) := by
-  refine measurable_pi_lambda _ fun n ↦ ?_
+  refine Measurable.of_eval fun n ↦ ?_
   change Measurable (fun x : ℤ → ℝ ↦
     Finset.sum (Finset.range (k + 1)) fun i ↦ c i * x (n - i))
   -- Proof comment: the `n`-th output coordinate is a finite linear combination of evaluations of

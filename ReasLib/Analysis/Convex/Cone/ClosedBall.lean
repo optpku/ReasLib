@@ -25,7 +25,7 @@ theorem hull_closedBall_eq_halfspace_or_zero {E : Type*}
     constructor <;> intro h <;> linarith
   ext y
   rw [mem_hull_of_convex_iff (convex_closedBall c ‖c‖)]
-  simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   constructor
   · rintro (rfl | ⟨r, hr, hy⟩)
     · exact Or.inr rfl

@@ -52,9 +52,9 @@ private theorem signTypeSignCoe_eq_realSign (x : ℝ) :
     (((SignType.sign x : SignType) : ℝ)) = Real.sign x := by
   -- Compare the three scalar sign regimes directly.
   obtain hxneg | hzero | hxpos := lt_trichotomy x 0
-  · simp [Real.sign_of_neg hxneg, SignType.sign, hxneg, not_lt.mpr hxneg.le]
+  · rw [_root_.sign_neg hxneg, SignType.coe_neg_one, Real.sign_of_neg hxneg]
   · simp [hzero, Real.sign_zero]
-  · simp [Real.sign_of_pos hxpos, SignType.sign, hxpos]
+  · rw [_root_.sign_pos hxpos, SignType.coe_one, Real.sign_of_pos hxpos]
 
 private theorem absSoftThresholding_eq_posPart_sub
     (lam : NNReal) (x : ℝ) :

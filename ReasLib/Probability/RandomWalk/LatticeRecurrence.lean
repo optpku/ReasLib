@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Probability.Process.Markov.Recurrence
 public import ReasLib.Probability.RandomWalk.Lattice
+public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Probability.Distributions.Rademacher
 import Mathlib.Analysis.PSeries
 import ReasLib.Analysis.SpecialFunctions.CentralBinomial
@@ -119,29 +120,29 @@ private lemma latticeMapConv_eq_mapProdSum {D : ℕ} {α : Type*} {β : Type*}
 private lemma symmetricSimpleRandomWalkStepMeasure_eq_signedCoordinateStepMap
     [NeZero D] :
     (symmetricSimpleRandomWalkStepPMF D).toMeasure =
-      Measure.map (signedCoordinateStep D) ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure) := by
-  change ((PMF.uniformOfFintype (Bool × Fin D)).map (signedCoordinateStep D)).toMeasure = _
+      Measure.map (signedCoordinateStep D) ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure) := by
+  change ((PMF.uniformOnFintype (Bool × Fin D)).map (signedCoordinateStep D)).toMeasure = _
   exact (PMF.toMeasure_map (signedCoordinateStep D)
-    (PMF.uniformOfFintype (Bool × Fin D)) (measurable_of_countable _)).symm
+    (PMF.uniformOnFintype (Bool × Fin D)) (measurable_of_countable _)).symm
 
 private lemma uniformSignedWordPi_eq_uniformMeasure (D m : ℕ) [NeZero D] :
-    Measure.pi (fun _ : Fin m ↦ ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure)) =
-      (PMF.uniformOfFintype (Fin m → Bool × Fin D)).toMeasure := by
+    Measure.pi (fun _ : Fin m ↦ ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure)) =
+      (PMF.uniformOnFintype (Fin m → Bool × Fin D)).toMeasure := by
   refine Measure.ext_of_singleton ?_
   intro w
   rw [Measure.pi_singleton]
   simp_rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-  simp [PMF.uniformOfFintype_apply, ENNReal.inv_pow]
+  simp [PMF.uniformOnFintype_apply, ENNReal.inv_pow]
 
 private lemma symmetricSimpleRandomWalkOriginLaw_eq_signedWordPiMap [NeZero D] :
     ∀ m : ℕ,
       ((Kernel.translate (symmetricSimpleRandomWalkStepPMF D).toMeasure ^ m)
         (0 : LatticePoint D)) =
         Measure.map (signedStepWordSum D)
-          (Measure.pi fun _ : Fin m ↦ ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure))
+          (Measure.pi fun _ : Fin m ↦ ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure))
   | 0 => by
       let cube0 : Measure (Fin 0 → Bool × Fin D) :=
-        Measure.pi fun _ : Fin 0 ↦ ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure)
+        Measure.pi fun _ : Fin 0 ↦ ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure)
       have hcube0 :
           cube0 = Measure.dirac (Fin.elim0 : Fin 0 → Bool × Fin D) := by
         refine Measure.ext_of_singleton ?_
@@ -158,7 +159,7 @@ private lemma symmetricSimpleRandomWalkOriginLaw_eq_signedWordPiMap [NeZero D] :
       simp [signedStepWordSum]
   | n + 1 => by
       let stepMeasure : Measure (Bool × Fin D) :=
-        ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure)
+        ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure)
       let cube : (m : ℕ) → Measure (Fin m → Bool × Fin D) :=
         fun m ↦ Measure.pi fun _ : Fin m ↦ stepMeasure
       let κ : Kernel (LatticePoint D) (LatticePoint D) :=
@@ -219,7 +220,7 @@ private lemma symmetricSimpleRandomWalkOriginLaw_eq_signedWordUniformMeasure [Ne
     ((Kernel.translate (symmetricSimpleRandomWalkStepPMF D).toMeasure ^ m)
       (0 : LatticePoint D)) =
       Measure.map (signedStepWordSum D)
-        ((PMF.uniformOfFintype (Fin m → Bool × Fin D)).toMeasure) := by
+        ((PMF.uniformOnFintype (Fin m → Bool × Fin D)).toMeasure) := by
   rw [symmetricSimpleRandomWalkOriginLaw_eq_signedWordPiMap D m]
   congr 1
   exact uniformSignedWordPi_eq_uniformMeasure D m
@@ -278,19 +279,20 @@ private theorem planarWordSum_eq_zero_iff {m : ℕ} (w : Fin m → Bool × Fin 2
     · exact h₁.trans hb
 
 private theorem planarWordSigns_map (m : ℕ) :
-    ((PMF.uniformOfFintype (Fin m → Bool × Fin 2)).toMeasure).map (planarWordSigns m) =
-      ((PMF.uniformOfFintype (Fin m → Bool)).toMeasure).prod
-        ((PMF.uniformOfFintype (Fin m → Bool)).toMeasure) := by
+    ((PMF.uniformOnFintype (Fin m → Bool × Fin 2)).toMeasure).map (planarWordSigns m) =
+      ((PMF.uniformOnFintype (Fin m → Bool)).toMeasure).prod
+        ((PMF.uniformOnFintype (Fin m → Bool)).toMeasure) := by
   apply Measure.ext_of_singleton
   intro w
   rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton _),
     show (planarWordSigns m) ⁻¹' {w} = {(planarWordSigns m).symm w} by
       ext v
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Equiv.apply_eq_iff_eq_symm_apply],
+      simp only [Set.mem_preimage, Set.mem_singleton_iff]
+      exact (Equiv.eq_symm_apply (planarWordSigns m)).symm,
     show ({w} : Set ((Fin m → Bool) × (Fin m → Bool))) = {w.1} ×ˢ {w.2} by simp,
     Measure.prod_prod]
   simp_rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
-    PMF.uniformOfFintype_apply]
+    PMF.uniformOnFintype_apply]
   rw [Fintype.card_congr (planarWordSigns m), Fintype.card_prod, Nat.cast_mul,
     ENNReal.mul_inv (Or.inr (ENNReal.natCast_ne_top _)) (Or.inl (ENNReal.natCast_ne_top _))]
 
@@ -301,7 +303,7 @@ theorem symmetricSimpleRandomWalk_evenReturnMass_dimTwo (n : ℕ) :
       ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n) ^ 2 := by
   let m := 2 * n
   let Z : Set (Fin m → Bool) := {b | ∑ i, stepSign (b i) = 0}
-  let μ := (PMF.uniformOfFintype (Fin m → Bool)).toMeasure
+  let μ := (PMF.uniformOnFintype (Fin m → Bool)).toMeasure
   have hPreimage :
       (signedStepWordSum 2 : (Fin m → Bool × Fin 2) → LatticePoint 2) ⁻¹' {0} =
         (planarWordSigns m) ⁻¹' (Z ×ˢ Z) := by

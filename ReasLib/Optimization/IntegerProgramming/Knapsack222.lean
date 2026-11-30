@@ -80,7 +80,7 @@ theorem set_eq_redundant_system :
     Knapsack252.set = zero_one_knapsack_set (![2, 1, 1, 1] : Fin 4 → ℝ) 3 := set_eq_single_inequality
     _ = {x : Fin 4 → ℝ | is_zero_one_vector x ∧ system x} := by
       ext x
-      rw [mem_zero_one_knapsack_set_iff, Set.mem_setOf_eq]
+      rw [mem_zero_one_knapsack_set_iff, Set.mem_ofPred_eq]
       constructor
       · intro hx
         have hbin : is_zero_one_vector x := (is_zero_one_vector_iff).2 hx.1

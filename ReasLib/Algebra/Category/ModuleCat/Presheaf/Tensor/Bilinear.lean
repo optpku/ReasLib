@@ -50,11 +50,12 @@ variable {F G H : PresheafOfModules.{w} (ringPresheaf R)}
 
 /-- The objectwise tensor-product morphism represented by a compatible bilinear map. -/
 noncomputable def toHomApp (b : BilinearMap R F G H) (U : Cᵒᵖ) :
-    (Monoidal.tensorObj F G).obj U ⟶ H.obj U :=
+    (PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := R) F G).obj U ⟶ H.obj U :=
   ModuleCat.ofHom (TensorProduct.lift (b.app U))
 
 /-- The objectwise bilinear map obtained by evaluating a tensor morphism on pure tensors. -/
-noncomputable def ofHomApp (f : Monoidal.tensorObj F G ⟶ H) (U : Cᵒᵖ) :
+noncomputable def ofHomApp
+    (f : PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := R) F G ⟶ H) (U : Cᵒᵖ) :
     F.obj U →ₗ[R.obj U] G.obj U →ₗ[R.obj U] H.obj U :=
   (TensorProduct.mk (R.obj U) (F.obj U) (G.obj U)).compr₂ (f.app U).hom
 

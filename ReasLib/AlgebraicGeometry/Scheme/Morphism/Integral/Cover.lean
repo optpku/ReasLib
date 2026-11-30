@@ -8,6 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open CategoryTheory

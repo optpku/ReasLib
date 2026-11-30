@@ -31,7 +31,7 @@ namespace CategoryOfElements.Section
 base.  Accepting the based owner preserves its native category instance. -/
 def basedFunctor (X : BasedCategory.{vD, uD} C) (F : Cᵒᵖ ⥤ Type w)
     (σ : (X.p.op ⋙ F).sections) :
-    X ⥤ᵇ BasedCategory.ofFunctor (CategoryOfElements.π F).leftOp where
+    X ⥤ᵇ BasedCategory.ofFunctor (Functor.Elements.π F).leftOp where
   toFunctor := functor X.p F σ
   w := functor_comp_projection X.p F σ
 

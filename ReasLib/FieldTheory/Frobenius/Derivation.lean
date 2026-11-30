@@ -36,7 +36,7 @@ theorem Derivation.eq_zero_of_mem_compositum (theta : Derivation k K M) {a : K}
   change a ∈ IntermediateField.adjoin k (subfield p K : Set K) at ha
   refine IntermediateField.adjoin_induction
     (F := k) (s := (subfield p K : Set K))
-    (p := fun x _ ↦ theta x = 0) ?_ ?_ ?_ ?_ ?_ ha
+    (motive := fun x _ ↦ theta x = 0) ?_ ?_ ?_ ?_ ?_ ha
   · intro x hx
     obtain ⟨y, rfl⟩ := (mem_subfield_iff p K).mp hx
     rw [theta.leibniz_pow, ← Nat.cast_smul_eq_nsmul K,

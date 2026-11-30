@@ -15,6 +15,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.RingTheory.MvPowerSeries.Noetherian
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 

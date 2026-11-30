@@ -105,7 +105,7 @@ def cohomologySMulπ (F : ZEllSheaf X ℓ) (i : ℕ) (a : ℤ_[ℓ]) :
   app n := (PadicInt.toZModPow (n.unop + 1) a).val • limit.π (F.cohomologySystem i) n
   naturality {m n} f := by
     haveI : NeZero ℓ := ⟨(Fact.out : Nat.Prime ℓ).ne_zero⟩
-    change (𝟙 (F.cohomology i)) ≫
+    change (𝟙 (limit (F.cohomologySystem i))) ≫
         ((PadicInt.toZModPow (n.unop + 1) a).val • limit.π (F.cohomologySystem i) n) =
       ((PadicInt.toZModPow (m.unop + 1) a).val • limit.π (F.cohomologySystem i) m) ≫
         (F.cohomologySystem i).map f

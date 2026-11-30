@@ -348,7 +348,7 @@ private lemma continuous_coordinateSectionAmbient
         simpa using continuous_fst.snd
       · by_cases hk' : k = j
         · subst hk'
-          simp only [hij.symm, if_false, if_true]
+          simp only [hij.symm, ite_false, ite_true]
           exact (continuous_snd.sub continuous_fst.snd).sub
             (continuous_const : Continuous fun _ : ((ℝ × ℝ) × ℝ) ↦ rest)
         · simp [hk, hk']
@@ -651,7 +651,7 @@ region `closure relativeDomain`, obtained by restricting the hyperplane bridge
 once more to the intrinsic interior. -/
 abbrev relativeBarrierMap :
     C(interior (closure (relativeDomain (ι := ι))), ℝ) where
-  toFun := (interior (closure (relativeDomain (ι := ι)))).restrict
+  toFun := (interior (closure (relativeDomain (ι := ι)))).domRestrict
     hyperplaneBarrier
   -- Strict coordinate membership gives continuity of each scalar summand.
   continuous_toFun := by
@@ -817,7 +817,7 @@ private lemma exists_eventual_lower_bound_coordinate
     let wBar : interior ExponentialCone.domain := ⟨zBar, hInt⟩
     have hw : Tendsto wSeq atTop (nhds wBar) := tendsto_subtype_rng.2 hz
     have hcont : Continuous (fun w : interior ExponentialCone.domain ↦ ExponentialCone.barrier w.1) :=
-      continuousOn_iff_continuous_restrict.1 ExponentialCone.continuousOn_barrier_interior
+      continuousOn_iff_continuous_domRestrict.1 ExponentialCone.continuousOn_barrier_interior
     have hlim := (hcont.tendsto wBar).comp hw
     refine ⟨ExponentialCone.barrier zBar - 1, ?_⟩
     have hlt : ExponentialCone.barrier zBar - 1 < ExponentialCone.barrier zBar := by linarith

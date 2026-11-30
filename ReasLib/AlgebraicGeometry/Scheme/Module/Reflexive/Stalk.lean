@@ -12,6 +12,7 @@ public import ReasLib.AlgebraicGeometry.Noetherian.ClosedPoints
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Reflexive
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -29,7 +30,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 variable (ℱ : X.Modules) [ℱ.IsCoherent]
 
 end AlgebraicGeometry.Scheme.Modules

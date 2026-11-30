@@ -338,10 +338,10 @@ lemma sqrtOneAddNormSqFunction_conjugate_eq
       else ⊤ := by
   by_cases hy : dualNorm y ≤ 1
   · -- The closed-ball branch is the exact scalar optimizer formula.
-    rw [if_pos hy]
+    rw [ite_eq_left hy]
     exact sqrtOneAddNormSqFunction_conjugate_eq_of_dualNorm_le_one (E := E) y hy
   · -- Outside the dual unit ball, the conjugate is unbounded along a dual-norm witness ray.
-    rw [if_neg hy]
+    rw [ite_eq_right hy]
     exact sqrtOneAddNormSqFunction_conjugate_eq_top_of_one_lt_dualNorm (E := E) y (lt_of_not_ge hy)
 
 -- Proof sketch: rewrite `g_α` as the positive scalar multiple
@@ -384,10 +384,10 @@ theorem sqrt_alpha_sq_add_norm_sq_function_conjugate_eq
         else ⊤ := by
           by_cases hy : dualNorm y ≤ 1
           · -- On the finite branch, multiplication by the positive scalar `α` stays in `ℝ`.
-            rw [if_pos hy, if_pos hy, ← EReal.coe_mul]
+            rw [ite_eq_left hy, ite_eq_left hy, ← EReal.coe_mul]
             congr 1
             ring
           · -- Outside the dual unit ball, positive `EReal` multiplication preserves `⊤`.
-            rw [if_neg hy, if_neg hy, EReal.coe_mul_top_of_pos hα]
+            rw [ite_eq_right hy, ite_eq_right hy, EReal.coe_mul_top_of_pos hα]
 
 end

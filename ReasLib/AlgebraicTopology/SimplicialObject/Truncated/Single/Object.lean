@@ -56,7 +56,7 @@ def map (B : A) (k : ℕ) {X Y : (SimplexCategory.Truncated k)ᵒᵖ}
   if hX : X.unop.1.len = k then
     if hY : Y.unop.1.len = k then
       if topEndomorphism f hX hY = 𝟙 ⦋k⦌ then
-        eqToHom (if_pos hX) ≫ eqToHom (if_pos hY).symm
+        eqToHom (ite_eq_left hX) ≫ eqToHom (ite_eq_left hY).symm
       else 0
     else 0
   else 0

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Module.SpanRank
 public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 
 @[expose] public section

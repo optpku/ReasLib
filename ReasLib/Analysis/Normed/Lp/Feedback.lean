@@ -53,7 +53,7 @@ theorem stableAt_step
     · intro k hk
       have h := hsolve τ (e : ℕ → E) k
       change v k = eT k + τ₀ • F v k
-      simp only [eT, truncate_apply, if_pos hk, Pi.add_apply, Pi.smul_apply]
+      simp only [eT, truncate_apply, ite_eq_left hk, Pi.add_apply, Pi.smul_apply]
       change v k = e k + (τ - τ₀) • F v k + τ₀ • F v k
       change v k = e k + τ • F v k at h
       rw [h]

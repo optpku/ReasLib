@@ -4,6 +4,7 @@ public import Mathlib.MeasureTheory.Constructions.Projective
 public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 public import ReasLib.MeasureTheory.MeasurableSpace.Cylinders
 public import ReasLib.Probability.Kernel.Trajectory
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -80,16 +81,18 @@ lemma IsAmbientMarginal.map_restrict_eq_of_subset
     (hJU : J ⊆ U)
     (hνJ : IsAmbientMarginal (Ω := Ω) P J νJ)
     (hνU : IsAmbientMarginal (Ω := Ω) P U νU) :
-    νJ.map J.restrict = νU.map J.restrict := by
-  let μJ : Measure ((j : J) → Ω j) := νJ.map J.restrict
-  let μU : Measure ((j : J) → Ω j) := νU.map J.restrict
+    νJ.map J.domRestrict = νU.map J.domRestrict := by
+  let μJ : Measure ((j : J) → Ω j) := νJ.map J.domRestrict
+  let μU : Measure ((j : J) → Ω j) := νU.map J.domRestrict
+  have hRestrict : Measurable (J.domRestrict : ((i : I) → Ω i) → ((j : J) → Ω j)) :=
+    Set.measurable_restrict J
   have hμJ : μJ Set.univ = 1 := by
-    change νJ.map J.restrict Set.univ = 1
-    rw [Measure.map_apply (Set.measurable_restrict J) MeasurableSet.univ, Set.preimage_univ]
+    change νJ.map J.domRestrict Set.univ = 1
+    rw [Measure.map_apply hRestrict MeasurableSet.univ, Set.preimage_univ]
     exact hνJ.1.measure_univ
   have hμU : μU Set.univ = 1 := by
-    change νU.map J.restrict Set.univ = 1
-    rw [Measure.map_apply (Set.measurable_restrict J) MeasurableSet.univ, Set.preimage_univ]
+    change νU.map J.domRestrict Set.univ = 1
+    rw [Measure.map_apply hRestrict MeasurableSet.univ, Set.preimage_univ]
     exact hνU.1.measure_univ
   -- Local instance justification (proof-local temporary data): finite-measure extensionality needs finiteness of the projected measure μJ, whose total mass is one by the marginal hypothesis.
   haveI : IsFiniteMeasure μJ := ⟨by rw [hμJ]; exact ENNReal.one_lt_top⟩
@@ -110,15 +113,15 @@ lemma IsAmbientMarginal.map_restrict_eq_of_subset
       exact j.2
     calc
       μJ (cylinder L S) = νJ (cylinder K T) := by
-        rw [Measure.map_apply (Set.measurable_restrict J) hS.cylinder,
-          preimage_restrict_cylinder_eq]
+        change νJ.map J.domRestrict (cylinder L S) = νJ (cylinder K T)
+        rw [Measure.map_apply hRestrict hS.cylinder, preimage_restrict_cylinder_eq]
       _ = P K T := hνJ.measure_cylinder hKJ hT
       _ = νU (cylinder K T) := by
         symm
         exact hνU.measure_cylinder (Set.Subset.trans hKJ hJU) hT
       _ = μU (cylinder L S) := by
-        rw [Measure.map_apply (Set.measurable_restrict J) hS.cylinder,
-          preimage_restrict_cylinder_eq]
+        change νU (cylinder K T) = νU.map J.domRestrict (cylinder L S)
+        rw [Measure.map_apply hRestrict hS.cylinder, preimage_restrict_cylinder_eq]
   · exact hμJ.trans hμU.symm
 
 /-- Two ambient realizations of the same marginals on nested supports agree on every event
@@ -133,13 +136,15 @@ lemma IsAmbientMarginal.eq_on_cylinderEvents_of_subset
     νJ A = νU A := by
   rcases (show A ∈
       {s : Set ((i : I) → Ω i) | ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧
-        s = J.restrict ⁻¹' B} from by
+        s = J.domRestrict ⁻¹' B} from by
       rw [← measurableSets_cylinderEvents_eq_restrict_preimages J]
       exact hA) with ⟨B, hB, hEq⟩
   -- Proof comment: evaluate both ambient measures through the same restricted product event, then
   -- use equality of the restricted pushforwards.
-  rw [hEq, ← Measure.map_apply (Set.measurable_restrict J) hB,
-    ← Measure.map_apply (Set.measurable_restrict J) hB,
+  have hRestrict : Measurable (J.domRestrict : ((i : I) → Ω i) → ((j : J) → Ω j)) :=
+    Set.measurable_restrict J
+  rw [hEq, ← Measure.map_apply (μ := νJ) hRestrict hB,
+    ← Measure.map_apply (μ := νU) hRestrict hB,
     hνJ.map_restrict_eq_of_subset hJU hνU]
 
 /-- A projective family of probability measures admits an ambient realization on any finite
@@ -198,7 +203,7 @@ private noncomputable def prefixSupportEquiv
     exact Finset.mem_map.2 ⟨i, Finset.mem_univ _, rfl⟩⟩
   invFun j := ⟨e.symm j.1, by
     rcases Finset.mem_map.1 j.2 with ⟨i, -, hji⟩
-    have hEq : e i = j.1 := by simpa using hji
+    have hEq : e i = j.1 := hji
     have hi : e.symm j.1 = i := by
       apply e.injective
       simpa [hEq]
@@ -241,7 +246,7 @@ private lemma prefixSupportRestrict_comp_reindex_symm
   have hj :
       (⟨e i, Finset.mem_map.2 ⟨i, Finset.mem_univ _, rfl⟩⟩ : prefixSupport e n) = j := by
     apply Subtype.ext
-    simpa using hij
+    exact hij
   cases hj
   have hwhole :
       ((MeasurableEquiv.piCongrLeft (fun j : J ↦ Ω j.1) e) x) (e i) = x i := by
@@ -660,7 +665,9 @@ private lemma subset_prefixSupport_sup_image_symm
     exact Finset.mem_image.mpr ⟨j, hj, rfl⟩
   exact Finset.mem_map.2
     ⟨⟨e.symm j, Finset.mem_Iic.2 (Finset.le_sup (f := fun m : ℕ ↦ m) hmem)⟩,
-      Finset.mem_univ _, by simpa using e.apply_symm_apply j⟩
+      Finset.mem_univ _, by
+        change e (e.symm j) = j
+        exact e.apply_symm_apply j⟩
 
 /-- Ambient probability measures realizing the prescribed finite marginals on each
 countable support give a projective limit on the full product. -/
@@ -926,6 +933,7 @@ lemma exists_ambientMarginal_of_countable
     haveI : IsProbabilityMeasure μJ :=
       Measure.isProbabilityMeasure_map
         (((MeasurableEquiv.piCongrLeft (fun j : J ↦ Ω j.1) e).measurable).aemeasurable)
+    letI : DecidablePred J := fun i ↦ Classical.propDecidable (J i)
     let ν : Measure ((i : I) → Ω i) :=
       μJ.map (extendCoordinates (Ω := Ω) J)
     refine ⟨ν, ⟨?_, ?_⟩⟩

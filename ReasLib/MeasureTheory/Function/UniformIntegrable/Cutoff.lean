@@ -139,7 +139,7 @@ lemma uniformIntegrable_iff_constantCutoffTailCriterion [IsFiniteMeasure μ]
     rw [MeasureTheory.uniformIntegrable_iff le_rfl ENNReal.one_ne_top] at hUI
     -- The owner theorem gives small non-strict tails; strict tails are smaller.
     intro ε hε
-    obtain ⟨C, hC⟩ := hUI.2 (ε / 2) (half_pos hε)
+    obtain ⟨C, hC⟩ := hUI.2 (ENNReal.ofReal (ε / 2)) (ENNReal.ofReal_pos.mpr (half_pos hε))
     refine ⟨C, ?_⟩
     have hbound :
         iSup (fun f : F ↦
@@ -152,9 +152,10 @@ lemma uniformIntegrable_iff_constantCutoffTailCriterion [IsFiniteMeasure μ]
       calc
         ∫⁻ x in {x | ((C : ℝ) < |(f.1 : Ω → ℝ) x|)}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ
             = eLpNorm ({x | ((C : ℝ) < |(f.1 : Ω → ℝ) x|)}.indicator ((f.1 : Ω → ℝ))) 1 μ := by
-                rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs]
+                rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs (Lp.aestronglyMeasurable f.1)]
         _ ≤ eLpNorm ({x | C ≤ ‖(f.1 : Ω → ℝ) x‖₊}.indicator ((f.1 : Ω → ℝ))) 1 μ := by
-              refine eLpNorm_mono fun x ↦ ?_
+              refine eLpNorm_mono
+                ((Lp.stronglyMeasurable f.1).indicator hs).aestronglyMeasurable fun x ↦ ?_
               by_cases hx : (C : ℝ) < |(f.1 : Ω → ℝ) x|
               · have hx' : C ≤ ‖(f.1 : Ω → ℝ) x‖₊ := by
                   apply NNReal.coe_le_coe.mp
@@ -169,7 +170,10 @@ lemma uniformIntegrable_iff_constantCutoffTailCriterion [IsFiniteMeasure μ]
     refine ⟨fun f ↦ (Lp.stronglyMeasurable f.1).aestronglyMeasurable, ?_⟩
     -- Shift the strict cutoff by `1` to recover the owner non-strict threshold set.
     intro ε hε
-    obtain ⟨a, ha⟩ := hTail ε hε
+    by_cases hε_top : ε = ⊤
+    · subst ε
+      exact ⟨0, fun _ ↦ le_top⟩
+    obtain ⟨a, ha⟩ := hTail ε.toReal (ENNReal.toReal_pos hε.ne' hε_top)
     refine ⟨a + 1, fun f ↦ ?_⟩
     have hs :
         MeasurableSet {x | ((a : ℝ) < |(f.1 : Ω → ℝ) x|)} :=
@@ -177,7 +181,10 @@ lemma uniformIntegrable_iff_constantCutoffTailCriterion [IsFiniteMeasure μ]
     calc
       eLpNorm ({x | a + 1 ≤ ‖(f.1 : Ω → ℝ) x‖₊}.indicator ((f.1 : Ω → ℝ))) 1 μ
           ≤ eLpNorm ({x | ((a : ℝ) < |(f.1 : Ω → ℝ) x|)}.indicator ((f.1 : Ω → ℝ))) 1 μ := by
-              refine eLpNorm_mono fun x ↦ ?_
+              have hs' : MeasurableSet {x | a + 1 ≤ ‖(f.1 : Ω → ℝ) x‖₊} :=
+                measurableSet_le measurable_const (Lp.stronglyMeasurable f.1).measurable.nnnorm
+              refine eLpNorm_mono
+                ((Lp.stronglyMeasurable f.1).indicator hs').aestronglyMeasurable fun x ↦ ?_
               by_cases hx : a + 1 ≤ ‖(f.1 : Ω → ℝ) x‖₊
               · have hx' : (a : ℝ) < |(f.1 : Ω → ℝ) x| := by
                   have hx'' : ((a : ℝ) + 1) ≤ |(f.1 : Ω → ℝ) x| := by
@@ -187,12 +194,12 @@ lemma uniformIntegrable_iff_constantCutoffTailCriterion [IsFiniteMeasure μ]
                 simp [hx, hx']
               · simp [hx]
       _ = ∫⁻ x in {x | ((a : ℝ) < |(f.1 : Ω → ℝ) x|)}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ := by
-            rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs]
+            rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs (Lp.aestronglyMeasurable f.1)]
       _ ≤ iSup (fun f : F ↦
             ∫⁻ x in {x | ((a : ℝ) < |(f.1 : Ω → ℝ) x|)}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) := by
             exact le_iSup (fun f : F ↦
               ∫⁻ x in {x | ((a : ℝ) < |(f.1 : Ω → ℝ) x|)}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) f
-      _ ≤ ENNReal.ofReal ε := ha.le
+      _ ≤ ε := by simpa only [ENNReal.ofReal_toReal hε_top] using ha.le
 
 /-- On a finite measure space, the constant-cutoff positive-part excess criterion is
 equivalent to the strict-tail criterion. -/
@@ -259,7 +266,7 @@ lemma constantCutoffExcessCriterion_iff_tailCriterion [IsFiniteMeasure μ]
         (2 : ℝ≥0∞) * iSup (fun f : F ↦
             ∫⁻ x, ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - (a : ℝ)) 0) ∂μ)
             ≤ (2 : ℝ≥0∞) * ENNReal.ofReal (ε / 4) := by
-              exact mul_le_mul_left' ha.le (2 : ℝ≥0∞)
+              exact mul_le_mul_right ha.le (2 : ℝ≥0∞)
         _ = ENNReal.ofReal (ε / 2) := by
               simpa using
                 (show (2 : ℝ≥0∞) * ENNReal.ofReal (ε / 4) = ENNReal.ofReal (ε / 2) by
@@ -377,7 +384,7 @@ lemma integrableCutoffTailCriterion_of_excessCriterion (F : Set (Lp ℝ 1 μ)) :
       (2 : ℝ≥0∞) * iSup (fun f : F ↦
           ∫⁻ x, ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) ∂μ)
           ≤ (2 : ℝ≥0∞) * ENNReal.ofReal (ε / 4) := by
-            exact mul_le_mul_left' hg.le (2 : ℝ≥0∞)
+            exact mul_le_mul_right hg.le (2 : ℝ≥0∞)
       _ = ENNReal.ofReal (ε / 2) := by
             simpa using
               (show (2 : ℝ≥0∞) * ENNReal.ofReal (ε / 4) = ENNReal.ofReal (ε / 2) by
@@ -437,22 +444,25 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
   -- decomposition instead of routing through the excess criterion again.
   rw [HasIntegrableCutoffTailCriterion, sInfRange_eq_zero_iff_forall_epsilon] at hTail
   obtain ⟨gBound, hgBound⟩ := hTail 1 zero_lt_one
-  refine ⟨fun f ↦ (Lp.stronglyMeasurable f.1).aestronglyMeasurable, ?_, ?_⟩
+  refine ⟨unifIntegrable_iff'.2 ?_, ?_⟩
   · -- Use one cutoff for the small-set estimate and split each function into tail and bounded
     -- pieces on that cutoff.
-    intro ε hε
+    intro η hη
+    by_cases hη_top : η = ⊤
+    · subst η
+      exact ⟨1, zero_lt_one, fun _ _ _ _ ↦ le_top⟩
+    let ε : ℝ := η.toReal
+    have hε : 0 < ε := ENNReal.toReal_pos hη.ne' hη_top
     obtain ⟨gSmall, hgSmall⟩ := hTail (ε / 2) (half_pos hε)
     obtain ⟨δ, hδpos, hδ⟩ :=
-      MeasureTheory.Lp.memLp gSmall.toLp |>.eLpNorm_indicator_le le_rfl ENNReal.one_ne_top
-        (half_pos hε)
+      (Lp.memLp gSmall.toLp).eLpNorm_indicator_le le_rfl ENNReal.one_ne_top
+        (ENNReal.ofReal_pos.mpr (half_pos hε))
     refine ⟨δ, hδpos, fun f s hs hμs ↦ ?_⟩
+    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
     let tailSet : Set Ω := {x | gSmall.toLp x < |(f.1 : Ω → ℝ) x|}
     have htailSet_meas : MeasurableSet tailSet :=
       measurableSet_lt (Lp.stronglyMeasurable gSmall.toLp).measurable
         (Lp.stronglyMeasurable f.1).norm.measurable
-    have hTailPieceMeas :
-        AEStronglyMeasurable (s.indicator (tailSet.indicator ((f.1 : Ω → ℝ)))) μ :=
-      (((Lp.stronglyMeasurable f.1).indicator htailSet_meas).indicator hs).aestronglyMeasurable
     have hBoundedPieceMeas :
         AEStronglyMeasurable (s.indicator (tailSetᶜ.indicator ((f.1 : Ω → ℝ)))) μ :=
       (((Lp.stronglyMeasurable f.1).indicator htailSet_meas.compl).indicator hs).aestronglyMeasurable
@@ -477,15 +487,15 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
           ≤ eLpNorm (s.indicator (tailSet.indicator ((f.1 : Ω → ℝ)))) 1 μ +
               eLpNorm (s.indicator (tailSetᶜ.indicator ((f.1 : Ω → ℝ)))) 1 μ := by
               rw [hsplit]
-              exact eLpNorm_add_le hTailPieceMeas hBoundedPieceMeas le_rfl
+              exact eLpNorm_add_le le_rfl
       _ ≤ ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) := by
             refine add_le_add ?_ ?_
             · -- The restricted tail piece is controlled by the tail criterion itself.
-              refine le_trans (eLpNorm_indicator_le _) ?_
+              refine le_trans (eLpNorm_indicator_le _ hs.nullMeasurableSet) ?_
               calc
                 eLpNorm (tailSet.indicator ((f.1 : Ω → ℝ))) 1 μ
                     = ∫⁻ x in tailSet, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ := by
-                        rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ htailSet_meas]
+                        rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ htailSet_meas (Lp.aestronglyMeasurable f.1)]
                 _ ≤ iSup (fun f : F ↦
                       ∫⁻ x in {x | gSmall.toLp x < |(f.1 : Ω → ℝ) x|},
                         ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) := by
@@ -494,7 +504,8 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
                           ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) f
                 _ ≤ ENNReal.ofReal (ε / 2) := hgSmall.le
             · -- On the complement of the tail set, `|f|` is dominated by the chosen cutoff.
-              refine le_trans (eLpNorm_mono fun x ↦ ?_) (hδ s hs hμs)
+              refine le_trans (eLpNorm_mono hBoundedPieceMeas fun x ↦ ?_)
+                (hδ s hs.nullMeasurableSet hμs)
               by_cases hx : x ∈ s
               · by_cases htail : x ∈ tailSet
                 · simp [tailSet, hx, htail]
@@ -505,10 +516,10 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
                       have habs_nonneg : 0 ≤ |(f.1 : Ω → ℝ) x| := abs_nonneg _
                       linarith
                     exact htail this
-                  simp [tailSet, hx, htail, abs_of_nonneg hnonneg, hle]
+                  simp [tailSet, hx, htail, Real.norm_eq_abs, abs_of_nonneg hnonneg, hle]
               · simp [hx]
-      _ ≤ ENNReal.ofReal ε := by
-            rw [hεSplit]
+      _ ≤ η := by
+            rw [hεSplit, ENNReal.ofReal_toReal hη_top]
   · -- A second cutoff at `ε = 1` provides the global `L¹` bound needed by
     -- `UniformIntegrable`.
     refine ⟨(eLpNorm (gBound.toLp : Ω → ℝ) 1 μ).toNNReal + 1, fun f ↦ ?_⟩
@@ -516,9 +527,6 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
     have htailSet_meas : MeasurableSet tailSet :=
       measurableSet_lt (Lp.stronglyMeasurable gBound.toLp).measurable
         (Lp.stronglyMeasurable f.1).norm.measurable
-    have hTailMeas :
-        AEStronglyMeasurable (tailSet.indicator ((f.1 : Ω → ℝ))) μ :=
-      ((Lp.stronglyMeasurable f.1).indicator htailSet_meas).aestronglyMeasurable
     have hBoundedMeas :
         AEStronglyMeasurable (tailSetᶜ.indicator ((f.1 : Ω → ℝ))) μ :=
       ((Lp.stronglyMeasurable f.1).indicator htailSet_meas.compl).aestronglyMeasurable
@@ -536,8 +544,7 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
       have hcoe :
           ↑((eLpNorm (gBound.toLp : Ω → ℝ) 1 μ).toNNReal + 1 : ℝ≥0) =
             eLpNorm (gBound.toLp : Ω → ℝ) 1 μ + 1 := by
-        simp [NNReal.coe_add]
-        exact ENNReal.coe_toNNReal (MeasureTheory.Lp.eLpNorm_ne_top gBound.toLp)
+        simp [NNReal.coe_add, ENNReal.coe_toNNReal (MeasureTheory.Lp.eLpNorm_ne_top gBound.toLp)]
       rw [hcoe]
       simpa [add_comm] using
         (le_rfl : ENNReal.ofReal 1 + eLpNorm (gBound.toLp : Ω → ℝ) 1 μ ≤
@@ -547,14 +554,14 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
           ≤ eLpNorm (tailSet.indicator ((f.1 : Ω → ℝ))) 1 μ +
               eLpNorm (tailSetᶜ.indicator ((f.1 : Ω → ℝ))) 1 μ := by
               nth_rewrite 1 [hsplit]
-              exact eLpNorm_add_le hTailMeas hBoundedMeas le_rfl
+              exact eLpNorm_add_le le_rfl
       _ ≤ ENNReal.ofReal 1 + eLpNorm (gBound.toLp : Ω → ℝ) 1 μ := by
             refine add_le_add ?_ ?_
             · -- The tail contribution is uniformly bounded by the witness at `ε = 1`.
               calc
                 eLpNorm (tailSet.indicator ((f.1 : Ω → ℝ))) 1 μ
                     = ∫⁻ x in tailSet, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ := by
-                        rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ htailSet_meas]
+                        rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ htailSet_meas (Lp.aestronglyMeasurable f.1)]
                 _ ≤ iSup (fun f : F ↦
                       ∫⁻ x in {x | gBound.toLp x < |(f.1 : Ω → ℝ) x|},
                         ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) := by
@@ -563,7 +570,7 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
                           ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ) f
                 _ ≤ ENNReal.ofReal 1 := hgBound.le
             · -- Outside the tail set the function is pointwise dominated by the cutoff.
-              refine eLpNorm_mono fun x ↦ ?_
+              refine eLpNorm_mono hBoundedMeas fun x ↦ ?_
               by_cases htail : x ∈ tailSet
               · simp [tailSet, htail]
               · have hle : |(f.1 : Ω → ℝ) x| ≤ gBound.toLp x := le_of_not_gt htail
@@ -573,7 +580,7 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
                     have habs_nonneg : 0 ≤ |(f.1 : Ω → ℝ) x| := abs_nonneg _
                     linarith
                   exact htail this
-                simp [tailSet, htail, abs_of_nonneg hnonneg, hle]
+                simp [tailSet, htail, Real.norm_eq_abs, abs_of_nonneg hnonneg, hle]
       _ ≤ ↑((eLpNorm (gBound.toLp : Ω → ℝ) 1 μ).toNNReal + 1 : ℝ≥0) := by
             exact hBoundedTarget
 
@@ -680,7 +687,7 @@ private lemma eLpNorm_indicator_eq_ofReal_setIntegral_abs (f : Lp ℝ 1 μ) {s :
   calc
     eLpNorm (s.indicator (f : Ω → ℝ)) 1 μ
         = ∫⁻ x in s, ENNReal.ofReal |(f : Ω → ℝ) x| ∂μ := by
-            rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs]
+            rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs (Lp.aestronglyMeasurable f)]
     _ = ENNReal.ofReal (∫ x in s, |(f : Ω → ℝ) x| ∂μ) := by
           symm
           simpa [Real.enorm_eq_ofReal_abs] using
@@ -830,7 +837,7 @@ private lemma integrableCutoffTailCriterion_of_weightControlAux (F : Set (Lp ℝ
     calc
       ∫⁻ x in {x | g.toLp x < |(f.1 : Ω → ℝ) x|}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ
           = ENNReal.ofReal (∫ x in s, |(f.1 : Ω → ℝ) x| ∂μ) := by
-              rw [← eLpNorm_indicator_one_eq_setLIntegral_abs _ hs,
+              rw [← eLpNorm_indicator_one_eq_setLIntegral_abs _ hs (Lp.aestronglyMeasurable f.1),
                 eLpNorm_indicator_eq_ofReal_setIntegral_abs (μ := μ) f.1 hs]
       _ ≤ ENNReal.ofReal (ε / 2) := ENNReal.ofReal_le_ofReal htail_real
   exact lt_of_le_of_lt hsmall <|
@@ -847,7 +854,8 @@ private lemma uniformIntegrableToConstantTailCriterionAux (F : Set (Lp ℝ 1 μ)
   intro hUI ε hε
   have hone_ne_zero : (1 : ℝ≥0∞) ≠ 0 := by simp
   obtain ⟨C, hC⟩ :=
-    hUI.spec hone_ne_zero ENNReal.one_ne_top (ε := ε / 2) (half_pos hε)
+    hUI.spec hone_ne_zero ENNReal.one_ne_top (ε := ENNReal.ofReal (ε / 2))
+      (ENNReal.ofReal_pos.mpr (half_pos hε))
   refine ⟨C, ?_⟩
   have hbound :
       iSup (fun f : F ↦
@@ -861,9 +869,10 @@ private lemma uniformIntegrableToConstantTailCriterionAux (F : Set (Lp ℝ 1 μ)
     calc
       ∫⁻ x in {x | (C : ℝ) < |(f.1 : Ω → ℝ) x|}, ENNReal.ofReal |(f.1 : Ω → ℝ) x| ∂μ
           = eLpNorm ({x | (C : ℝ) < |(f.1 : Ω → ℝ) x|}.indicator ((f.1 : Ω → ℝ))) 1 μ := by
-              rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs]
+              rw [eLpNorm_indicator_one_eq_setLIntegral_abs _ hs (Lp.aestronglyMeasurable f.1)]
       _ ≤ eLpNorm ({x | C ≤ ‖(f.1 : Ω → ℝ) x‖₊}.indicator ((f.1 : Ω → ℝ))) 1 μ := by
-            refine eLpNorm_mono fun x ↦ ?_
+            refine eLpNorm_mono
+              ((Lp.stronglyMeasurable f.1).indicator hs).aestronglyMeasurable fun x ↦ ?_
             by_cases hx : (C : ℝ) < |(f.1 : Ω → ℝ) x|
             · have hx' : C ≤ ‖(f.1 : Ω → ℝ) x‖₊ := by
                 apply NNReal.coe_le_coe.mp
@@ -906,13 +915,17 @@ private lemma setIntegralAbs_small_of_uniformIntegrable (F : Set (Lp ℝ 1 μ))
       ∀ s : Set Ω, MeasurableSet s → μ s ≤ ENNReal.ofReal δ →
         ∀ ⦃f : Lp ℝ 1 μ⦄, f ∈ F → (∫ x in s, |(f : Ω → ℝ) x| ∂μ) ≤ ε := by
   intro ε hε
-  obtain ⟨δ, hδ_pos, hδ⟩ := hUI.2.1 hε
-  refine ⟨δ, hδ_pos, fun s hs hμs f hf ↦ ?_⟩
-  have hIndicator :
-      eLpNorm (s.indicator (f : Ω → ℝ)) 1 μ ≤ ENNReal.ofReal ε :=
-    hδ ⟨f, hf⟩ s hs hμs
-  -- Convert the owner restricted `L¹` bound into the real-valued set integral used in the file.
-  rw [eLpNorm_indicator_eq_ofReal_setIntegral_abs (μ := μ) f hs] at hIndicator
+  obtain ⟨δ, hδ_pos, hδ⟩ :=
+    unifIntegrable_iff.1 hUI.1 (ENNReal.ofReal ε) (ENNReal.ofReal_pos.mpr hε)
+  let δ' : ℝ≥0∞ := min δ 1
+  have hδ'_pos : 0 < δ' := lt_min hδ_pos zero_lt_one
+  have hδ'_top : δ' ≠ ⊤ := ((min_le_right δ 1).trans_lt ENNReal.one_lt_top).ne
+  refine ⟨δ'.toReal, ENNReal.toReal_pos hδ'_pos.ne' hδ'_top, fun s hs hμs f hf ↦ ?_⟩
+  rw [ENNReal.ofReal_toReal hδ'_top] at hμs
+  have hIndicator := hδ ⟨f, hf⟩ s (hμs.trans (min_le_left δ 1))
+  -- Convert the restricted seminorm into the real-valued set integral.
+  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
+    eLpNorm_indicator_eq_ofReal_setIntegral_abs (μ := μ) f hs] at hIndicator
   exact (ENNReal.ofReal_le_ofReal_iff hε.le).mp hIndicator
 
 /-- The family measures `lpAbsMeasure f` inherit a uniform total-mass
@@ -920,7 +933,7 @@ bound from the `UniformIntegrable` definition. -/
 private lemma lpAbsMeasure_univ_le_of_uniformIntegrable (F : Set (Lp ℝ 1 μ))
     (hUI : UniformIntegrable ((↑) : F → Ω → ℝ) 1 μ) :
     ∃ C : ℝ≥0, ∀ ⦃f : Lp ℝ 1 μ⦄, f ∈ F → lpAbsMeasure (μ := μ) f Set.univ ≤ C := by
-  rcases hUI.2.2 with ⟨C, hC⟩
+  rcases hUI.2 with ⟨C, hC⟩
   refine ⟨C, fun f hf ↦ ?_⟩
   -- Evaluate the packaged family measure on `univ` and compare it with the owner `L¹` bound.
   calc
@@ -991,7 +1004,7 @@ private lemma geometricCutoffSeries_isIntegrableCutoff (u : ℕ → Ω → ℝ)
   let weight : Ω → ℝ := fun x ↦ (weightInf x).toReal
   have hweightInf_aemeas : AEMeasurable weightInf μ := by
     -- The `ENNReal` series is measurable termwise, so its pointwise sum is measurable as well.
-    simpa [weightInf] using (AEMeasurable.ennreal_tsum hu_aemeas)
+    simpa [weightInf] using (AEMeasurable.tsum hu_aemeas)
   have hweight_int : Integrable weight μ := by
     -- Finite total `lintegral` lets us pass from the `ENNReal` series to an integrable real
     -- representative by taking `toReal`.

@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger

@@ -120,7 +120,7 @@ lemma edge_sum_toPath_le_of_nonneg {G : SimpleGraph V} [DecidableEq V]
   -- `toPath` keeps a nodup subpermutation of the original edge list, so the nonnegative sum
   -- can only decrease.
   have hsubperm : List.Subperm ((p.toPath : G.Walk u v).edges) p.edges := by
-    exact List.Nodup.subperm (p.toPath.2.1.edges_nodup) p.edges_toPath_subset
+    exact List.Nodup.subperm (p.toPath.2.1.edges_nodup) p.edges_toPath_subset_edges
   refine List.sum_le_sum_of_subperm_of_nonneg ℓ hsubperm ?_
   intro e he
   exact hℓ e (p.edges_subset_edgeSet he)
@@ -154,7 +154,10 @@ lemma addWeightOfEPs_toSimpleGraphWalk_eq {G : SimpleGraph V} (ℓ : Sym2 V → 
   | cons p h ih =>
       rw [Quiver.Path.addWeightOfEPs_cons]
       rw [ih]
-      simp [toSimpleGraphWalk, SimpleGraph.Walk.edges_concat, bidirectedArcLength]
+      have hadj : G.Adj _ _ := h.down
+      change _ = (((toSimpleGraphWalk (G := G) p).concat hadj).edges.map ℓ).sum
+      rw [SimpleGraph.Walk.edges_concat]
+      simp [List.concat_eq_append, List.map_append, List.sum_append, bidirectedArcLength]
 
 /-- a bidirected walk shortens to an undirected path of no larger
 length when all edges have nonnegative length. -/
@@ -206,8 +209,9 @@ private lemma alternatingEdgePath_addWeightOfEPs {G : SimpleGraph V} (ℓ : Sym2
   letI := (bidirectedDigraph G).toQuiver
   induction n with
   | zero =>
-      rw [alternatingEdgePath, digraphEdgePath, Quiver.Path.addWeightOfEPs_cons,
-        Quiver.Path.addWeightOfEPs_nil]
+      rw [alternatingEdgePath]
+      delta digraphEdgePath
+      rw [Quiver.Path.addWeightOfEPs_cons, Quiver.Path.addWeightOfEPs_nil]
       simp [bidirectedArcLength]
   | succ n ih =>
       rw [alternatingEdgePath, Quiver.Path.addWeightOfEPs_cons, Quiver.Path.addWeightOfEPs_cons]

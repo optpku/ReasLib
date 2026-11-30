@@ -60,8 +60,8 @@ private lemma existsHalfspaceConeGenerators {E I : Type*} [AddCommGroup E] [Modu
         ⟨Pi.single i 1, (hSingle i 1 zero_le_one).1,
           (hSingle i 1 zero_le_one).2.trans (one_smul ℝ _)⟩
       by_cases hi : 0 ≤ ℓ (v i)
-      · simpa only [u, z, if_pos hi] using And.intro hRay hZero
-      · simpa only [u, z, if_neg hi] using And.intro hZero hRay
+      · simpa only [u, z, ite_eq_left hi] using And.intro hRay hZero
+      · simpa only [u, z, ite_eq_right hi] using And.intro hZero hRay
     intro j
     cases j with
     | inl i => exact (hPart i).1
@@ -221,9 +221,9 @@ private lemma existsOrthantSignCones {ι A : Type*} [Fintype ι] [Fintype A]
     intro L hL
     obtain ⟨a, _, rfl⟩ := List.mem_map.mp hL
     by_cases ha : 0 ≤ forms a x
-    · simpa only [oriented, b, decide_eq_true_eq, if_pos ha] using ha
+    · simpa only [oriented, b, decide_eq_true_eq, ite_eq_left ha] using ha
     · have hWall : oriented b a = -forms a := by
-        simp only [oriented, b, decide_eq_true_eq, if_neg ha]
+        simp only [oriented, b, decide_eq_true_eq, ite_eq_right ha]
       rw [hWall, LinearMap.neg_apply]
       exact neg_nonneg.mpr (lt_of_not_ge ha).le
 
@@ -494,7 +494,7 @@ lemma exists_monomial_cover_with_least {n : ℕ} {support : Set (Fin n → ℝ)}
   -- The minimal support elements form a finite coinitial family.
   let minima := {r | Minimal (· ∈ support) r}
   have hFinite : minima.Finite :=
-    (setOf_minimal_antichain (· ∈ support)).finite_of_partiallyWellOrderedOn
+    (setOfPred_minimal_antichain (· ∈ support)).finite_of_partiallyWellOrderedOn
       (hSupport.mono fun _ h ↦ h.1)
   obtain ⟨B, hB, rays, hPos, hInjective, hOrder, hCover⟩ :=
     existsMonomialComparisonCover (fun m : hFinite.toFinset ↦ m.val)
@@ -552,7 +552,7 @@ lemma monomial_mem_unitInterval {n : ℕ} {row y : Fin n → ℝ}
     (∏ j, y j ^ row j) ∈ Set.Icc (0 : ℝ) 1 := by
   -- Bound the factors separately, including at zero parameters.
   exact ⟨Finset.prod_nonneg fun j _ ↦ Real.rpow_nonneg (hy.1 j) _,
-    Finset.prod_le_one (fun j _ ↦ Real.rpow_nonneg (hy.1 j) _)
+    Finset.prod_le_one₀ (fun j _ ↦ Real.rpow_nonneg (hy.1 j) _)
       (fun j _ ↦ Real.rpow_le_one (hy.1 j) (hy.2 j) (hRow j))⟩
 
 /-- Two nonnegative rows admit finitely many compact comparison
@@ -611,7 +611,7 @@ private lemma existsStrictRatioComparisonParents {n k : ℕ} {numerator denomina
             (∏ i, x.1 i ^ row i) = ∏ j, z j ^ pull a row j := by
           simpa only [hEval] using monomial_cone_substitution (hRays a) hz.1 hRow
         rw [hSub denominator hDen, hSub numerator hNum]
-        exact Finset.prod_le_prod (fun j _ ↦ Real.rpow_nonneg (hz.1 j) _)
+        exact Finset.prod_le_prod₀ (fun j _ ↦ Real.rpow_nonneg (hz.1 j) _)
           (fun j _ ↦ Real.rpow_le_rpow_of_exponent_ge' (hz.1 j) (hz.2 j)
             (Finset.sum_nonneg fun i _ ↦ mul_nonneg (hNum i) (hRays a j i)) (h j))
       exact ((not_lt_of_ge (hReverse.trans hStrict)) (mul_lt_of_lt_one_left hPositive hδ)).elim

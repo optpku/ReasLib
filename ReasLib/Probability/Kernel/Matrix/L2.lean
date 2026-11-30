@@ -45,7 +45,7 @@ private theorem innerSingletonTransition_eq_weightedKernelMass
     simpa [e, g, MeasureTheory.indicatorConstLp] using
       hT
         (MeasureTheory.memLp_indicator_const (2 : ℝ≥0∞)
-          (measurableSet_singleton y) (1 : ℝ) (Or.inr ((hπ_finite y).ne)))
+          (measurableSet_singleton y).nullMeasurableSet (1 : ℝ) (Or.inr ((hπ_finite y).ne)))
   have hsingleton :
       ({x} : Set E).EqOn g (fun _ ↦ g x) := by
     -- Proof comment: restricting to the singleton `{x}` turns the row-average into a constant.

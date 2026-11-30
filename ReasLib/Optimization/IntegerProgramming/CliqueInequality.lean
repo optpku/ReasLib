@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.IntegerProgramming.BinaryLiteral
 public import ReasLib.Optimization.IntegerProgramming.ConflictGraph
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
@@ -91,7 +91,7 @@ private lemma sumLiteralValue_eq_cardFilterIsOne
           _ = 1 + Finset.sum C (binaryLiteralValue x) := by rw [hone]
           _ = 1 + ((C.filter fun l ↦ binaryLiteralIsOne x l).card : ℝ) := by rw [ih]
           _ = ((insert l C).filter fun l ↦ binaryLiteralIsOne x l).card := by
-                rw [Finset.filter_insert, if_pos hone', Finset.card_insert_of_notMem]
+                rw [Finset.filter_insert, ite_eq_left hone', Finset.card_insert_of_notMem]
                 · rw [Nat.cast_add, Nat.cast_one]
                   linarith
                 · simp [hl]

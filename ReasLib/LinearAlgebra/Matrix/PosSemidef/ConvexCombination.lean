@@ -85,7 +85,7 @@ private lemma goodParameterSet_convex (C D : Matrix ι ι ℝ) (x : ι → ℝ) 
   rw [hEq]
   refine (convex_Icc (0 : ℝ) 1).inter ?_
   intro a ha b hb u v hu hv huv
-  simp only [Set.mem_setOf_eq, smul_eq_mul] at ha hb ⊢
+  simp only [Set.mem_ofPred_eq, smul_eq_mul] at ha hb ⊢
   -- The defining inequality is affine in the parameter, so it is preserved by convex mixtures.
   have h_affine :
       (u * a + v * b) * qC + (1 - (u * a + v * b)) * qD =
@@ -234,7 +234,8 @@ private lemma existsParameter_nonnegOn_pair
           0 ≤ quadraticEval (P.transpose * D * P) u := by
     intro u
     -- Push the ambient disjunction hypothesis through the conjugation identity.
-    simpa [quadraticEval_mulVec_eq, P] using h_nonneg (P.mulVec u)
+    rw [← quadraticEval_mulVec_eq C P u, ← quadraticEval_mulVec_eq D P u]
+    exact h_nonneg (P.mulVec u)
   rcases existsParameter_nonnegOnFinTwo (P.transpose * C * P) (P.transpose * D * P)
       h_nonneg_finTwo with ⟨t, ht, ht_nonneg⟩
   have hmul_basisLeft : P.mulVec ![1, 0] = x := by

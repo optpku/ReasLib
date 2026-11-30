@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.Sequences
+import Mathlib.Topology.MetricSpace.Equicontinuity
 
 public section
 

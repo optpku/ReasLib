@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 public import ReasLib.FieldTheory.Discriminant
 public import ReasLib.FieldTheory.IntermediateField.SimpleExtension
 
+import Mathlib.RingTheory.Norm.Basic
+
 @[expose] public section
 
 open scoped IntermediateField

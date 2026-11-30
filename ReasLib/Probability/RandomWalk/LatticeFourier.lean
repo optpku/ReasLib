@@ -3,6 +3,7 @@ module
 public import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Lattice
 public import ReasLib.Probability.Kernel.MeasureComp
 public import ReasLib.Probability.RandomWalk.Lattice
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
@@ -190,13 +191,13 @@ lemma symmetricSimpleRandomWalkStep_charFun_eq_cosineAverage
     fun s ↦ if s.1 then Pi.single s.2 (1 : ℤ) else Pi.single s.2 (-1)
   have hmap :
       (((symmetricSimpleRandomWalkStepPMF D).toMeasure).map latticeEmbedding) =
-        ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure).map
+        ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure).map
           (fun s ↦ latticeEmbedding (step s)) := by
     change Measure.map latticeEmbedding
-        ((PMF.map step (PMF.uniformOfFintype (Bool × Fin D))).toMeasure) =
-      ((PMF.uniformOfFintype (Bool × Fin D)).toMeasure).map
+        ((PMF.map step (PMF.uniformOnFintype (Bool × Fin D))).toMeasure) =
+      ((PMF.uniformOnFintype (Bool × Fin D)).toMeasure).map
         (fun s ↦ latticeEmbedding (step s))
-    rw [← PMF.toMeasure_map (p := PMF.uniformOfFintype (Bool × Fin D))
+    rw [← PMF.toMeasure_map (p := PMF.uniformOnFintype (Bool × Fin D))
       (f := step) (hf := measurable_of_finite step)]
     rw [Measure.map_map]
     · rfl
@@ -215,12 +216,12 @@ lemma symmetricSimpleRandomWalkStep_charFun_eq_cosineAverage
   -- the earlier signed-step lemma, and simplify the uniform weight `1 / (2D)`.
   calc
     ∑ s : Bool × Fin D,
-        ((((PMF.uniformOfFintype (Bool × Fin D)) s).toReal : ℂ) *
+        ((((PMF.uniformOnFintype (Bool × Fin D)) s).toReal : ℂ) *
           Complex.exp (((inner ℝ (latticeEmbedding (step s)) t : ℝ) * Complex.I)))
       = ((((Fintype.card (Bool × Fin D) : ℕ) : ℝ)⁻¹ : ℂ) *
           ∑ s : Bool × Fin D,
             Complex.exp (((inner ℝ (latticeEmbedding (step s)) t : ℝ) * Complex.I))) := by
-            simp [PMF.uniformOfFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast,
+            simp [PMF.uniformOnFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast,
               ← Finset.mul_sum]
     _ = ((((2 * D : ℕ) : ℝ)⁻¹ : ℂ) *
           (((2 : ℝ) : ℂ) * ∑ i : Fin D, (Real.cos (t i) : ℂ))) := by

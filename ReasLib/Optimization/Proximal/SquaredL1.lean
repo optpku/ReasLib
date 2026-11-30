@@ -54,7 +54,7 @@ theorem soft_thresholding_support_bound_real
     {τ : ℝ} (hτ : 0 ≤ τ) (x t : ℝ) :
     (x - soft_thresholding τ x) * (t - soft_thresholding τ x) ≤ τ * (|t| - |soft_thresholding τ x|) := by
   by_cases hτx : τ ≤ x
-  · rw [soft_thresholding_eq_piecewise hτ x, if_pos hτx]
+  · rw [soft_thresholding_eq_piecewise hτ x, ite_eq_left hτx]
     have hsoft_nonneg : 0 ≤ x - τ := sub_nonneg.mpr hτx
     have hsoft_abs : |x - τ| = x - τ := abs_of_nonneg hsoft_nonneg
     have hbound : t - (x - τ) ≤ |t| - |x - τ| := by
@@ -62,7 +62,7 @@ theorem soft_thresholding_support_bound_real
       linarith [le_abs_self t]
     nlinarith
   · by_cases habs : |x| < τ
-    · rw [soft_thresholding_eq_piecewise hτ x, if_neg hτx, if_pos habs]
+    · rw [soft_thresholding_eq_piecewise hτ x, ite_eq_right hτx, ite_eq_left habs]
       have hbound : x * t ≤ τ * |t| := by
         calc
           x * t ≤ |x * t| := le_abs_self _
@@ -70,7 +70,7 @@ theorem soft_thresholding_support_bound_real
           _ ≤ τ * |t| := by
             gcongr
       simpa using hbound
-    · rw [soft_thresholding_eq_piecewise hτ x, if_neg hτx, if_neg habs]
+    · rw [soft_thresholding_eq_piecewise hτ x, ite_eq_right hτx, ite_eq_right habs]
       have hxneg : x < 0 := by
         by_contra hxnonneg
         exact hτx (by simpa [abs_of_nonneg (le_of_not_gt hxnonneg)] using le_of_not_gt habs)

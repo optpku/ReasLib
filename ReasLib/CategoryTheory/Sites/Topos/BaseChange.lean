@@ -53,6 +53,6 @@ noncomputable def baseChange
     (l : MorphismOfTopoiIn JC JC')
     (square : TwoSquare (l⁻¹) (f⁻¹) (f'⁻¹) (k⁻¹)) :
     f.pushforward ⋙ l⁻¹ ⟶ k⁻¹ ⋙ f'.pushforward :=
-  (mateEquiv f.adjunction f'.adjunction square).natTrans
+  (mateEquiv f.adjunction f'.adjunction square)
 
 end CategoryTheory.MorphismOfTopoiIn

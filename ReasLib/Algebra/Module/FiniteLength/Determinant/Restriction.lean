@@ -175,7 +175,7 @@ theorem sequence_isAdmissible
     · rintro ⟨j, hj, rfl⟩
       refine ⟨(finCongr (length_eq f hκ M hM)).symm j, ?_, ?_⟩
       · exact hj
-      · simp [sequence]
+      · rw [sequence_apply, Equiv.apply_symm_apply]
     · rintro ⟨j, hj, rfl⟩
       exact ⟨finCongr (length_eq f hκ M hM) j, hj, rfl⟩
   unfold prefixSpan
@@ -236,7 +236,7 @@ private theorem prefixSpan_sequence
     exact ⟨finCongr (length_eq f hκ M hM) j, hj, rfl⟩
   · rintro ⟨j, hj, rfl⟩
     refine ⟨(finCongr (length_eq f hκ M hM)).symm j, hj, ?_⟩
-    simp [sequence]
+    rw [sequence_apply, Equiv.apply_symm_apply]
 
 private theorem mem_prefixSpan_symbol
     (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
@@ -391,14 +391,23 @@ private theorem exactSequence_restrict
   have hl₁ := length_eq f hκ S.X₁ h₁
   have hl₃ := length_eq f hκ S.X₃ h₃
   dsimp only [exactSequence, ShortComplex.map]
-  simp only [hl₁, hl₃, finCongr_apply_coe]
-  split_ifs
-  · rfl
-  · rfl
-  · apply congrArg (Function.invFun (⇑S.g.hom))
-    apply congrArg e₃.1
-    apply Fin.ext
-    simp [hl₃]
+  have hleft :
+      (i.val < length R' ((ModuleCat.restrictScalars f).obj S.X₁)
+        (isFiniteLength f hκ S.X₁ h₁)) ↔
+      (finCongr (length_eq f hκ S.X₂ h₂) i).val < length R S.X₁ h₁ := by
+    rw [hl₁, finCongr_apply_coe]
+  have hright :
+      (length R' ((ModuleCat.restrictScalars f).obj S.X₃)
+        (isFiniteLength f hκ S.X₃ h₃) = 0) ↔ length R S.X₃ h₃ = 0 := by
+    rw [hl₃]
+  by_cases hi : (finCongr (length_eq f hκ S.X₂ h₂) i).val < length R S.X₁ h₁
+  · rw [dite_eq_left hi, dite_eq_left (hleft.mpr hi), symbol_coe, sequence_apply] <;> rfl
+  · rw [dite_eq_right hi, dite_eq_right (mt hleft.mp hi)]
+    by_cases hzero : length R S.X₃ h₃ = 0
+    · rw [dite_eq_left hzero, dite_eq_left (hright.mpr hzero)] <;> rfl
+    · rw [dite_eq_right hzero, dite_eq_right (mt hright.mp hzero), symbol_coe, sequence_apply]
+      refine congrArg (fun j ↦ Function.invFun (⇑S.g.hom) (e₃.1 j)) (Fin.ext ?_)
+      simp only [finCongr_apply_coe, Fin.val_ofNat, hl₁, hl₃]
 
 private theorem hom_ext_semilinear (M : ModuleCat.{v} R) (hM : IsFiniteLength R M)
     {K : Type*} [Ring K] {P : Type*} [AddCommGroup P] [Module K P]

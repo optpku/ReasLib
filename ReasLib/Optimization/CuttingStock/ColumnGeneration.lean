@@ -3,7 +3,7 @@ module
 public import ReasLib.Optimization.CuttingStock
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Basic
 

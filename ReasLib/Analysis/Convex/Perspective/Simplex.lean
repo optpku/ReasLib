@@ -14,6 +14,7 @@ import ReasLib.Algebra.BigOperators.FiniteSum
 import ReasLib.Analysis.Convex.ExtendedIndicator
 import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Order.FiniteFamily
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -38,11 +39,11 @@ private theorem convexFunctionOn_perspective_coord {n m : Nat}
 /-- The indicator of the vectors whose scale block belongs to the standard simplex is convex. -/
 private theorem convexFunctionOn_indicator_simplex_precomp {n m : Nat} :
     ConvexFunctionOn Set.univ
-      (fun z => extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z)) := by
+      (fun z => extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z)) := by
   apply convexFunctionOn_precomp_linearMap (projLamLinearMap (n := n))
-    (extendedIndicator (stdSimplex ℝ (Fin m)))
+    (extendedIndicator (standardSimplex ℝ (Fin m)))
   rw [ConvexFunctionOn, epigraph_univ_eq_realEpigraph]
-  exact (extendedIndicator_convex_real_epigraph_iff_convex _).2 (convex_stdSimplex ℝ (Fin m))
+  exact (extendedIndicator_convex_real_epigraph_iff_convex _).2 (convex_standardSimplex ℝ (Fin m))
 
 /-- Adding the simplex indicator to a convex packed objective that avoids `⊥`
 preserves convexity. -/
@@ -50,27 +51,27 @@ private theorem convexFunctionOn_add_simplex_indicator {n m : Nat}
     {g : (Fin (n + m) → ℝ) → EReal} (hg : ConvexFunctionOn Set.univ g)
     (hg_ne_bot : ∀ z, g z ≠ ⊥) :
     ConvexFunctionOn Set.univ
-      (fun z => extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + g z) := by
+      (fun z => extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + g z) := by
   apply (convexFunctionOn_univ_iff_is_convex_function _).2
   exact is_convex_function_pointwise_add
     ((convexFunctionOn_univ_iff_is_convex_function _).1
       (convexFunctionOn_indicator_simplex_precomp (n := n) (m := m)))
     ((convexFunctionOn_univ_iff_is_convex_function _).1 hg)
     (fun z => by
-      by_cases hz : projLamLinearMap (n := n) (m := m) z ∈ stdSimplex ℝ (Fin m) <;> simp [hz])
+      by_cases hz : projLamLinearMap (n := n) (m := m) z ∈ standardSimplex ℝ (Fin m) <;> simp [hz])
     hg_ne_bot
 
 /-- For an objective that avoids `⊥`, minimizing along a prefix fiber after adding
 the simplex indicator is equivalent to minimizing over appended simplex weights. -/
 private theorem simplexInf_eq_fiberInf {n m : Nat}
     (g : (Fin (n + m) → ℝ) → EReal) (hg_ne_bot : ∀ z, g z ≠ ⊥) (x : Fin n → ℝ) :
-    sInf {v : EReal | ∃ lam ∈ stdSimplex ℝ (Fin m), v = g (Fin.append x lam)} =
+    sInf {v : EReal | ∃ lam ∈ standardSimplex ℝ (Fin m), v = g (Fin.append x lam)} =
       sInf {v : EReal | ∃ z : Fin (n + m) → ℝ, projXLinearMap z = x ∧
-        v = extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + g z} := by
+        v = extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + g z} := by
   apply le_antisymm
   · apply le_sInf
     rintro v ⟨z, hx, rfl⟩
-    by_cases hlam : projLamLinearMap (n := n) (m := m) z ∈ stdSimplex ℝ (Fin m)
+    by_cases hlam : projLamLinearMap (n := n) (m := m) z ∈ standardSimplex ℝ (Fin m)
     · rw [extendedIndicator_of_mem hlam, zero_add]
       apply sInf_le
       refine ⟨projLamLinearMap z, hlam, ?_⟩
@@ -99,7 +100,7 @@ theorem convexFunctionOn_inf_sum_perspectives {n m : Nat}
     {f : Fin m → (Fin n → ℝ) → EReal}
     (hf : ∀ i, ProperConvexFunctionOn Set.univ (f i)) :
     ConvexFunctionOn Set.univ (fun x =>
-      sInf {v : EReal | ∃ lam ∈ stdSimplex ℝ (Fin m),
+      sInf {v : EReal | ∃ lam ∈ standardSimplex ℝ (Fin m),
         v = ∑ i, rightScalarMultiple (f i) (lam i) x}) := by
   let gsum : (Fin (n + m) → ℝ) → EReal :=
     fun z => ∑ i, rightScalarPerspective (f i) (lamXLinearMap i z)
@@ -115,7 +116,7 @@ theorem convexFunctionOn_inf_sum_perspectives {n m : Nat}
   have hsum_ne_bot (z : Fin (n + m) → ℝ) : gsum z ≠ ⊥ :=
     EReal.finset_sum_ne_bot _ _ (fun i _ => hterm_ne_bot i z)
   have hfiber := convexFunctionOn_inf_fiber_linearMap (projXLinearMap (n := n) (m := m))
-    (fun z => extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + gsum z)
+    (fun z => extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + gsum z)
     (convexFunctionOn_add_simplex_indicator hsum hsum_ne_bot)
   convert hfiber using 1
   funext x
@@ -152,7 +153,7 @@ private theorem convexFunctionOn_gind_add_gsup {n m : Nat}
     {f : Fin m → (Fin n → ℝ) → EReal}
     (hf : ∀ i, ProperConvexFunctionOn Set.univ (f i)) (hm : 0 < m) :
     ConvexFunctionOn Set.univ (fun z =>
-      extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) +
+      extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) +
         ⨆ i, rightScalarPerspective (f i) (lamXLinearMap i z)) :=
   convexFunctionOn_add_simplex_indicator (convexFunctionOn_gsup hf) (gsup_ne_bot hf hm)
 
@@ -163,16 +164,16 @@ theorem convexFunctionOn_inf_iSup_perspectives {n m : Nat}
     {f : Fin m → (Fin n → ℝ) → EReal}
     (hf : ∀ i, ProperConvexFunctionOn Set.univ (f i)) :
     ConvexFunctionOn Set.univ (fun x =>
-      sInf {v : EReal | ∃ lam ∈ stdSimplex ℝ (Fin m),
+      sInf {v : EReal | ∃ lam ∈ standardSimplex ℝ (Fin m),
         v = ⨆ i, rightScalarMultiple (f i) (lam i) x}) := by
   by_cases hm : m = 0
   · subst m
-    simpa [stdSimplex] using (convexFunctionOn_const_top (Set.univ : Set (Fin n → ℝ)))
+    simpa [standardSimplex] using (convexFunctionOn_const_top (Set.univ : Set (Fin n → ℝ)))
   · have hm' := Nat.pos_of_ne_zero hm
     let gsup : (Fin (n + m) → ℝ) → EReal :=
       fun z => ⨆ i, rightScalarPerspective (f i) (lamXLinearMap i z)
     have hfiber := convexFunctionOn_inf_fiber_linearMap (projXLinearMap (n := n) (m := m))
-      (fun z => extendedIndicator (stdSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + gsup z)
+      (fun z => extendedIndicator (standardSimplex ℝ (Fin m)) (projLamLinearMap (n := n) z) + gsup z)
       (convexFunctionOn_gind_add_gsup hf hm')
     convert hfiber using 1
     funext x
@@ -186,10 +187,10 @@ theorem convexFunctionOn_inf_iSup_perspectives {n m : Nat}
 
 /-- Interpolating two simplex weights coordinatewise preserves simplex membership. -/
 private theorem lam_combo_in_simplex {m : Nat} {lamx lamy : Fin m → ℝ} {t : ℝ}
-    (hx : lamx ∈ stdSimplex ℝ (Fin m)) (hy : lamy ∈ stdSimplex ℝ (Fin m))
+    (hx : lamx ∈ standardSimplex ℝ (Fin m)) (hy : lamy ∈ standardSimplex ℝ (Fin m))
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    (fun i => (1 - t) * lamx i + t * lamy i) ∈ stdSimplex ℝ (Fin m) := by
-  exact convex_stdSimplex ℝ (Fin m) hx hy (sub_nonneg.mpr ht1) ht0 (sub_add_cancel 1 t)
+    (fun i => (1 - t) * lamx i + t * lamy i) ∈ standardSimplex ℝ (Fin m) := by
+  exact convex_standardSimplex ℝ (Fin m) hx hy (sub_nonneg.mpr ht1) ht0 (sub_add_cancel 1 t)
 
 /-- Strict real upper bounds on two scaled values of a proper convex function
 interpolate to a strict upper bound along the corresponding perspective segment. -/
@@ -222,11 +223,11 @@ theorem convexFunctionOn_inf_iSup_perspectives_split {n m : Nat}
     (hf : ∀ i, ProperConvexFunctionOn Set.univ (f i)) :
     ConvexFunctionOn Set.univ (fun x =>
       sInf {v : EReal | ∃ (lam : Fin m → ℝ) (p : Fin m → (Fin n → ℝ)),
-        lam ∈ stdSimplex ℝ (Fin m) ∧ (∑ i, p i) = x ∧
+        lam ∈ standardSimplex ℝ (Fin m) ∧ (∑ i, p i) = x ∧
         v = ⨆ i, rightScalarMultiple (f i) (lam i) (p i)}) := by
   by_cases hm : m = 0
   · subst m
-    simpa [stdSimplex] using (convexFunctionOn_const_top (Set.univ : Set (Fin n → ℝ)))
+    simpa [standardSimplex] using (convexFunctionOn_const_top (Set.univ : Set (Fin n → ℝ)))
   · apply (convexFunctionOn_univ_iff_strict_inequality).2
     intro x y α β t hx hy ht0 ht1
     obtain ⟨vx, hvx, hvx_lt⟩ := sInf_lt_iff.mp hx
@@ -235,7 +236,7 @@ theorem convexFunctionOn_inf_iSup_perspectives_split {n m : Nat}
     rcases hvy with ⟨lamy, py, hlamy, hpy, rfl⟩
     let lam : Fin m → ℝ := fun i => (1 - t) * lamx i + t * lamy i
     let p : Fin m → (Fin n → ℝ) := fun i => (1 - t) • px i + t • py i
-    have hlam : lam ∈ stdSimplex ℝ (Fin m) := lam_combo_in_simplex hlamx hlamy ht0.le ht1.le
+    have hlam : lam ∈ standardSimplex ℝ (Fin m) := lam_combo_in_simplex hlamx hlamy ht0.le ht1.le
     have hp : (∑ i, p i) = (1 - t) • x + t • y := by
       rw [show (∑ i, p i) = _ from sum_components_convex_combo px py t, hpx, hpy]
     refine sInf_lt_iff.mpr ⟨_, ⟨lam, p, hlam, hp, rfl⟩, ?_⟩

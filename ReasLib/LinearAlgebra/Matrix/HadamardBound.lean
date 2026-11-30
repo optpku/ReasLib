@@ -188,7 +188,7 @@ theorem abs_det_le_rpow_card_div_two_mul_pow_fin {n : ℕ} (B : Matrix (Fin n) (
               rw [basisFun_det_matrix_cols_eq_det]
         _ ≤ ∏ j, ‖WithLp.toLp 2 (B.col j)‖ := abs_basisFun_det_le_prod_norm _
         _ ≤ ∏ _j : Fin n.succ, Real.sqrt n.succ * M := by
-              apply Finset.prod_le_prod
+              apply Finset.prod_le_prod₀
               · intro j hj
                 exact norm_nonneg _
               · intro j hj

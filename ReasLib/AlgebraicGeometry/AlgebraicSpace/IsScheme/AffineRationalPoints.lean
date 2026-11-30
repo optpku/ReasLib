@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase

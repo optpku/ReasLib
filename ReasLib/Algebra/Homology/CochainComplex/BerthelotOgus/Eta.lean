@@ -340,14 +340,15 @@ theorem homologyMap_naturality
   have hc : cyclesMap f K n ≫ HomologicalComplex.cyclesMap (map f φ) n =
       HomologicalComplex.cyclesMap φ n ≫ cyclesMap f L n := by
     apply (cancel_mono ((eta f L).iCycles n)).1
-    simp only [Category.assoc, HomologicalComplex.cyclesMap_i, cyclesMap,
-      HomologicalComplex.liftCycles_i_assoc, HomologicalComplex.liftCycles_i]
+    simp only [Category.assoc, HomologicalComplex.cyclesMap_i, map_f]
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x
     apply Subtype.ext
-    change φ.f n ((f ^ n) • (K.iCycles n) x) =
-      (f ^ n) • (L.iCycles n) (HomologicalComplex.cyclesMap φ n x)
+    change φ.f n ((eta f K).iCycles n (cyclesMap f K n x)).1 =
+      ((eta f L).iCycles n (cyclesMap f L n (HomologicalComplex.cyclesMap φ n x))).1
+    rw [cyclesMap_i_apply f K n x,
+      cyclesMap_i_apply f L n (HomologicalComplex.cyclesMap φ n x)]
     have hx : (L.iCycles n) (HomologicalComplex.cyclesMap φ n x) =
         φ.f n ((K.iCycles n) x) :=
       congrArg (fun g : K.cycles n ⟶ L.X n ↦ g x)

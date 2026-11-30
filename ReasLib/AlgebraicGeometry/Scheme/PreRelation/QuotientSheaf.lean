@@ -65,54 +65,7 @@ sheaf of `P`. -/
 noncomputable def quotientMap {S : Scheme.{u}} {U : Over S}
     (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) :
     J.uliftYoneda.{u + 1}.obj U ⟶ P.quotientSheaf J :=
-  J.uliftYonedaEquiv.symm (P.quotientClass J (𝟙 U))
-
-/-- Evaluation of the quotient map sends a represented point to its quotient class. -/
-theorem quotientMap_app {S : Scheme.{u}} {U T : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical]
-    (P : PreRelation U) (a : T ⟶ U) :
-    (P.quotientMap J).hom.app (op T) (ULift.up a) = P.quotientClass J a := by
-  have hrepr :
-      (P.quotientMap J).hom.app (op T) (ULift.up a) =
-        (P.quotientSheaf J).obj.map a.op (P.quotientClass J (𝟙 U)) := by
-    simpa [quotientMap] using
-      (J.uliftYonedaEquiv_symm_app_apply
-        (x := P.quotientClass J (𝟙 U)) (Y := op T) (f := a))
-  rw [hrepr, quotientClass_def]
-  have hnat :
-      (P.quotientSheaf J).obj.map a.op
-        ((CategoryTheory.toSheafify J
-          (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op U)
-          (ULift.up (Quot.mk (P.pointRel U) (𝟙 U)))) =
-        (CategoryTheory.toSheafify J
-          (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op T)
-          (((P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u}).map a.op)
-            (ULift.up (Quot.mk (P.pointRel U) (𝟙 U)))) := by
-    change (CategoryTheory.sheafify J
-        (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).map a.op
-        ((CategoryTheory.toSheafify J
-          (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op U)
-          (ULift.up (Quot.mk (P.pointRel U) (𝟙 U)))) =
-      (CategoryTheory.toSheafify J
-        (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op T)
-        (((P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u}).map a.op)
-          (ULift.up (Quot.mk (P.pointRel U) (𝟙 U))))
-    have hnat := congrArg (fun k => k (ULift.up (Quot.mk (P.pointRel U) (𝟙 U))))
-      (((CategoryTheory.toSheafify J
-        (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).naturality a.op).symm)
-    simpa [Category.assoc] using hnat
-  rw [hnat]
-  have hmap :
-      ((P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u}).map a.op)
-        (ULift.up (Quot.mk (P.pointRel U) (𝟙 U))) =
-      ULift.up (Quot.mk (P.pointRel T) a) := by
-    change ULift.up (P.quotientPresheaf.map a.op (Quot.mk (P.pointRel U) (𝟙 U))) = _
-    rw [P.quotientPresheaf_map_mk]
-    rfl
-  exact congrArg
-    ((CategoryTheory.toSheafify J
-      (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op T))
-    hmap
+  J.uliftYonedaEquiv.{u + 1}.symm (P.quotientClass J (𝟙 U))
 
 /-- The sheafification unit commutes with restriction of quotient-presheaf sections. -/
 private lemma quotientSheafMap_apply_toSheafify {S : Scheme.{u}} {U T T' : Over S}
@@ -131,28 +84,40 @@ private lemma quotientSheafMap_apply_toSheafify {S : Scheme.{u}} {U T T' : Over 
     (CategoryTheory.toSheafify J (P.quotientPresheaf ⋙
       CategoryTheory.uliftFunctor.{u + 1, u})).app (op T')
       (((P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u}).map f.op) x)
-  have hnat := congrArg (fun k => k x)
-    (((CategoryTheory.toSheafify J (P.quotientPresheaf ⋙
-      CategoryTheory.uliftFunctor.{u + 1, u})).naturality f.op).symm)
-  simpa [Category.assoc] using hnat
+  exact (NatTrans.naturality_apply
+    (CategoryTheory.toSheafify J (P.quotientPresheaf ⋙
+      CategoryTheory.uliftFunctor.{u + 1, u})) f.op x).symm
 
 /-- Restricting a quotient class along a morphism gives the quotient class of the restricted
 point. -/
 theorem quotientClass_map {S : Scheme.{u}} {U T T' : Over S}
     (J : GrothendieckTopology (Over S)) (P : PreRelation U) (f : T' ⟶ T) (a : T ⟶ U) :
     (P.quotientSheaf J).1.map f.op (P.quotientClass J a) = P.quotientClass J (f ≫ a) := by
-  rw [quotientClass_def, quotientClass_def]
-  rw [quotientSheafMap_apply_toSheafify J P f]
   have hmap :
       ((P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u}).map f.op)
           (ULift.up (Quot.mk (P.pointRel T) a)) =
         ULift.up (Quot.mk (P.pointRel T') (f ≫ a)) := by
     change ULift.up (P.quotientPresheaf.map f.op (Quot.mk (P.pointRel T) a)) = _
-    rw [P.quotientPresheaf_map_mk]
-    rfl
-  exact congrArg
-    ((CategoryTheory.toSheafify J (P.quotientPresheaf ⋙
-      CategoryTheory.uliftFunctor.{u + 1, u})).app (op T'))
-    hmap
+    exact congrArg (fun q => (ULift.up q : ULift.{u + 1} (Quot (P.pointRel T'))))
+      (P.quotientPresheaf_map_mk f a)
+  exact (quotientSheafMap_apply_toSheafify J P f
+      (ULift.up (Quot.mk (P.pointRel T) a))).trans
+    (congrArg
+      ((CategoryTheory.toSheafify J (P.quotientPresheaf ⋙
+        CategoryTheory.uliftFunctor.{u + 1, u})).app (op T'))
+      hmap)
+
+/-- Evaluation of the quotient map sends a represented point to its quotient class. -/
+theorem quotientMap_app {S : Scheme.{u}} {U T : Over S}
+    (J : GrothendieckTopology (Over S)) [J.Subcanonical]
+    (P : PreRelation U) (a : T ⟶ U) :
+    (P.quotientMap J).hom.app (op T) (ULift.up a) = P.quotientClass J a := by
+  have hrepr :
+      (P.quotientMap J).hom.app (op T) (ULift.up a) =
+        (P.quotientSheaf J).obj.map a.op (P.quotientClass J (𝟙 U)) :=
+    J.uliftYonedaEquiv_symm_app_apply.{u + 1}
+      (F := P.quotientSheaf J) (P.quotientClass J (𝟙 U)) (op T) a
+  exact hrepr.trans (by
+    simpa only [Category.comp_id] using P.quotientClass_map J a (𝟙 U))
 
 end AlgebraicGeometry.Scheme.PreRelation

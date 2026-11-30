@@ -5,6 +5,7 @@ public import ReasLib.Probability.Process.LocalTime
 public import ReasLib.Probability.RandomWalk.PartialSum
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.NormNum
 
 public section
@@ -207,7 +208,7 @@ theorem hasLaw_incrementPrefix
   clear hX_zero
   refine ⟨?_, ?_⟩
   · -- Proof comment: package the coordinatewise increment measurability into the finite vector map.
-    exact aemeasurable_pi_lambda _ fun i : Fin n ↦ (hX_law i).aemeasurable
+    exact AEMeasurable.of_eval fun i : Fin n ↦ (hX_law i).aemeasurable
   · have hPrefixIndep : iIndepFun (fun i : Fin n ↦ fun ω ↦ X (i.1 + 1) ω - X i.1 ω) P := by
       -- Proof comment: restrict the independent increment family along `Fin.val`.
       simpa using hX_indep.precomp Fin.val_injective
@@ -290,8 +291,8 @@ theorem hasLaw_position_boolSum
     (n : ℕ) :
     HasLaw (X n)
       (Measure.map (fun b : Fin n → Bool ↦ ∑ i, (if b i then (1 : ℤ) else -1))
-        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure))) P := by
-  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))) P := by
+  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signVec : (Fin n → Bool) → Fin n → ℤ := fun b i ↦ if b i then (1 : ℤ) else -1
   let sumVec : (Fin n → ℤ) → ℤ := fun z ↦ ∑ i, z i
   have hsignVec_meas : Measurable signVec := measurable_of_countable signVec
@@ -322,8 +323,8 @@ private theorem integral_abs_eq_boolSum
     (n : ℕ) :
     ∫ ω, |(X n ω : ℝ)| ∂P =
       ∫ b : Fin n → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-        ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
-  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+        ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
+  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signSum : (Fin n → Bool) → ℤ := fun b ↦ ∑ i, (if b i then (1 : ℤ) else -1)
   have hsignSum_meas : Measurable signSum := measurable_of_countable signSum
   have habs_meas : AEStronglyMeasurable (fun z : ℤ ↦ |(z : ℝ)|) (Measure.map signSum cube) := by
@@ -342,7 +343,7 @@ private theorem integral_abs_eq_boolSum
             (integral_map (μ := cube) (φ := signSum) (f := fun z : ℤ ↦ |(z : ℝ)|)
               hsignSum_meas.aemeasurable habs_meas)
     _ = ∫ b : Fin n → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-          ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
+          ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
           rfl
 
 /-- The return event `{X n = 0}` can be rewritten as the zero-sum event
@@ -353,9 +354,9 @@ theorem returnProbability_eq_boolSum_zero
     (hX_law : ∀ n, HasLaw (fun ω ↦ X (n + 1) ω - X n ω) rademacherMeasure P)
     (n : ℕ) :
     P.real {ω | X n ω = 0} =
-      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
         {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} := by
-  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+  let cube : Measure (Fin n → Bool) := Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signSum : (Fin n → Bool) → ℤ := fun b ↦ ∑ i, (if b i then (1 : ℤ) else -1)
   have hsignSum_meas : Measurable signSum := measurable_of_countable signSum
   have hpreX : {ω | X n ω = 0} = X n ⁻¹' ({0} : Set ℤ) := by
@@ -380,7 +381,7 @@ theorem returnProbability_eq_boolSum_zero
     _ = cube.real {b : Fin n → Bool | signSum b = 0} := by
           -- Proof comment: evaluate the pushed-forward Boolean-cube law on the singleton `{0}`.
           simp [Measure.real, hpreSign]
-    _ = (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+    _ = (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
           {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} := by
           rfl
 
@@ -403,14 +404,14 @@ theorem integral_abs_eq_sum_returns
         ∫ ω, |(X (n + 1) ω : ℝ)| ∂P
             =
               ∫ b : Fin (n + 1) → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-                ∂(Measure.pi fun _ : Fin (n + 1) ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
+                ∂(Measure.pi fun _ : Fin (n + 1) ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
                   exact integral_abs_eq_boolSum
                     (P := P) (X := X) (hX_zero := hX_zero) (hX_indep := hX_indep)
                     (hX_law := hX_law) (n + 1)
         _ =
               ∫ b : Fin n → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-                ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) +
-              (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+                ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) +
+              (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
                 {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} := by
                   exact integral_abs_boolSignSum_succ n
         _ = ∫ ω, |(X n ω : ℝ)| ∂P + P.real {ω | X n ω = 0} := by
@@ -459,7 +460,7 @@ private theorem sum_evenChooseHalf_eq_centralBinomialPartial (n : ℕ) :
               (Nat.choose (2 * j) j : ℝ) / (4 : ℝ) ^ j := by
           have hHalf : (j + j) / 2 = j := by
             omega
-          rw [if_pos hEvenSelf, hHalf]
+          rw [ite_eq_left hEvenSelf, hHalf]
           simpa [two_mul] using evenChooseHalf_term_as_centralBinomial j
         rw [hHalfPrev] at ih
         rw [hEvenTerm, ih, hHalfNext, Finset.sum_range_succ]
@@ -471,7 +472,7 @@ private theorem sum_evenChooseHalf_eq_centralBinomialPartial (n : ℕ) :
         have hNotEven : ¬ Even (2 * j + 1) := by
           simp
         rw [hHalfPrev] at ih
-        rw [if_neg hNotEven, add_zero, hHalfNext]
+        rw [ite_eq_right hNotEven, add_zero, hHalfNext]
         exact ih
 
 /-- For a symmetric simple random walk, the expectation of the absolute position equals the

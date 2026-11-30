@@ -39,26 +39,26 @@ noncomputable def infinitesimalAut (p : S ⥤ C)
     {x' : p.Fiber A'} {x : p.Fiber A}
     (φ : fiberInclusion.obj x' ⟶ fiberInclusion.obj x) [p.IsHomLift f φ] :
     Subgroup (Aut x') where
-  carrier := {α | fiberInclusion.map α.hom ≫ φ = φ}
+  carrier := {α | fiberInclusion.map α.asIso.hom ≫ φ = φ}
   mul_mem' := by
     intro α β hα hβ
-    change fiberInclusion.map α.hom ≫ φ = φ at hα
-    change fiberInclusion.map β.hom ≫ φ = φ at hβ
-    change fiberInclusion.map (β.hom ≫ α.hom) ≫ φ = φ
+    change fiberInclusion.map α.asIso.hom ≫ φ = φ at hα
+    change fiberInclusion.map β.asIso.hom ≫ φ = φ at hβ
+    change fiberInclusion.map (β.asIso.hom ≫ α.asIso.hom) ≫ φ = φ
     rw [Functor.map_comp, Category.assoc, hα, hβ]
   one_mem' := by
     change fiberInclusion.map (𝟙 x') ≫ φ = φ
     simp
   inv_mem' := by
     intro α hα
-    change fiberInclusion.map α.hom ≫ φ = φ at hα
-    change fiberInclusion.map α.inv ≫ φ = φ
+    change fiberInclusion.map α.asIso.hom ≫ φ = φ at hα
+    change fiberInclusion.map α.asIso.inv ≫ φ = φ
     calc
-      fiberInclusion.map α.inv ≫ φ =
-          fiberInclusion.map α.inv ≫ (fiberInclusion.map α.hom ≫ φ) :=
-        congrArg (fiberInclusion.map α.inv ≫ ·) hα.symm
+      fiberInclusion.map α.asIso.inv ≫ φ =
+          fiberInclusion.map α.asIso.inv ≫ (fiberInclusion.map α.asIso.hom ≫ φ) :=
+        congrArg (fiberInclusion.map α.asIso.inv ≫ ·) hα.symm
       _ = φ := by
-        rw [← Category.assoc, ← Functor.map_comp, α.inv_hom_id, Functor.map_id,
+        rw [← Category.assoc, ← Functor.map_comp, α.asIso.inv_hom_id, Functor.map_id,
           Category.id_comp]
 
 /-- Membership in `infinitesimalAut` is the equation obtained by composing with `φ`. -/
@@ -67,6 +67,6 @@ theorem mem_infinitesimalAut (p : S ⥤ C)
     {x' : p.Fiber A'} {x : p.Fiber A}
     (φ : fiberInclusion.obj x' ⟶ fiberInclusion.obj x) [p.IsHomLift f φ]
     (α : Aut x') :
-    α ∈ infinitesimalAut p f φ ↔ fiberInclusion.map α.hom ≫ φ = φ := Iff.rfl
+    α ∈ infinitesimalAut p f φ ↔ fiberInclusion.map α.asIso.hom ≫ φ = φ := Iff.rfl
 
 end CategoryTheory.Functor

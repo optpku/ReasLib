@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import ReasLib.LinearAlgebra.Matrix.ColumnHermite

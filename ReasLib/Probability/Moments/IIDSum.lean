@@ -530,7 +530,7 @@ private theorem integrable_tupleWordProduct_of_positive
   have hsum_int : Integrable (fun ω ↦ ∑ i : Fin n, |X i ω| ^ m) P := by
     -- Proof comment: the dominating sum has finitely many summands, each with the common
     -- integrable `m`th absolute moment.
-    exact MeasureTheory.integrable_finset_sum _ fun i _ ↦ hcoord_int i
+    exact integrable_finsetSum _ fun i _ ↦ hcoord_int i
   have hprod_meas :
       AEStronglyMeasurable (fun ω ↦ ∏ j : Fin m, X (u j) ω) P := by
     -- Proof comment: finite products of a.e.-strongly measurable coordinates are again
@@ -648,7 +648,7 @@ theorem exists_odd_moment_bounds_of_iid_centered
                             (f := fun i ↦ X i ω) m)
                 _ = ∑ u : Fin m → Fin n, ∫ ω, ∏ j : Fin m, X (u j) ω ∂P := by
                       simpa using
-                        (MeasureTheory.integral_finset_sum
+                        (integral_finsetSum
                           (μ := P)
                           (s := (Finset.univ : Finset (Fin m → Fin n)))
                           (f := fun u ω ↦ ∏ j : Fin m, X (u j) ω)
@@ -690,7 +690,7 @@ private theorem integrable_profileProduct_of_positive
     exact (hAbsIdent.integrable_iff).2 (h_moments m)
   have hsum_int : Integrable (fun ω ↦ ∑ i : Fin n, |X i ω| ^ m) P := by
     -- Proof comment: finite sums preserve integrability once each coordinate term is integrable.
-    exact MeasureTheory.integrable_finset_sum _ fun i _ ↦ hcoord_int i
+    exact integrable_finsetSum _ fun i _ ↦ hcoord_int i
   have hprod_meas :
       AEStronglyMeasurable (fun ω ↦ ∏ i : Fin n, X i ω ^ a i) P := by
     -- Proof comment: each powered coordinate is a.e.-strongly measurable, so their finite
@@ -920,7 +920,7 @@ theorem exists_even_moment_expansion_bounds_of_iid_centered
               (Nat.multinomial (Finset.univ : Finset (Fin n)) a : ℝ) *
                 (∏ i : Fin n, X i ω ^ a i) ∂P) := by
             simpa using
-              (MeasureTheory.integral_finset_sum
+              (integral_finsetSum
                 (μ := P)
                 (s := A)
                 (f := fun a ω ↦

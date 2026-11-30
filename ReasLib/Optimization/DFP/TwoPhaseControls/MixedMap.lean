@@ -118,7 +118,7 @@ theorem orientedEigenframe_zeroRadius_frame :
         (WithLp.toLp 2 (!₂[(1 : ℝ), 0])) := by
     rw [RealSymmetric2.lowVector_diag]
     norm_num [PiLp.inner_apply]
-  rw [if_pos hinner]
+  rw [ite_eq_left hinner]
   exact RealSymmetric2.frame_diag
 
 /-- The frame oriented by the gradient after a raw DFP step from the zero-radius
@@ -758,7 +758,7 @@ theorem map_fixedScale :
   unfold map
   dsimp
   have hsqne : x.1 ^ 2 ≠ 0 := pow_ne_zero 2 hx
-  rw [if_neg hsqne]
+  rw [ite_eq_right hsqne]
   rw [hfirstRaw, hframe₁]
   rw [hrawSecond, hframe₂]
   have hrec : DFP.SecondLeg.recovered x.1 x.2.1 x.2.2 =

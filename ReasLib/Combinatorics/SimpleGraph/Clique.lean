@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 public section
 
@@ -33,8 +33,8 @@ private lemma oneLtCastDivCastPred (n : ℕ) (hn : 1 < n) :
 private lemma ite_mem_Icc_zero_one (p : Prop) [Decidable p] {c : ℝ}
     (hc : c ∈ Set.Icc (0 : ℝ) 1) : (if p then c else 0) ∈ Set.Icc (0 : ℝ) 1 := by
   by_cases hp : p
-  · simpa only [hp, if_pos] using hc
-  · simp only [hp, if_false, Set.mem_Icc, le_refl, zero_le_one, and_self]
+  · simpa only [hp, ite_eq_left] using hc
+  · simp only [hp, ite_false, Set.mem_Icc, le_refl, zero_le_one, and_self]
 
 open scoped Classical in
 private lemma sumIteMem_eq_card_nsmul {α M : Type*} [AddCommMonoid M]

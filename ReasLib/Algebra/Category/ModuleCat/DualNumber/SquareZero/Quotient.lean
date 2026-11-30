@@ -55,9 +55,9 @@ theorem map_restrictedEpsSubmodule (e : Module.End R X) (he : e.comp e = 0) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [restrictEquiv] using
-      (mem_epsSubmodule_iff e he y).mp
-        ((mem_restrictedEpsSubmodule_iff (ofSquareZero e he) y).mp hy)
+    change y ∈ LinearMap.range e
+    exact (mem_epsSubmodule_iff e he y).mp
+      ((mem_restrictedEpsSubmodule_iff (ofSquareZero e he) y).mp hy)
   · intro hx
     refine ⟨x, ?_, rfl⟩
     exact (mem_restrictedEpsSubmodule_iff (ofSquareZero e he) x).mpr

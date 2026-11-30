@@ -62,7 +62,7 @@ private lemma exists_nat_eval_ne_zero (s : integerFiberRing) (hs : s ≠ 0) :
     ∃ n : ℕ, Polynomial.eval (n : ULift.{u} ℚ) s ≠ 0 := by
   classical
   let roots : Set (ULift.{u} ℚ) := {q | s.IsRoot q}
-  have hrootsFinite : roots.Finite := Polynomial.finite_setOf_isRoot hs
+  have hrootsFinite : roots.Finite := Polynomial.finite_setOfPred_isRoot hs
   have hnatInfinite : (Set.range fun n : ℕ ↦ (n : ULift.{u} ℚ)).Infinite :=
     Set.infinite_range_of_injective (fun m n hmn ↦ by
       exact_mod_cast congrArg ULift.down hmn)

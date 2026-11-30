@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.RingTheory.Ideal.Height
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import ReasLib.RingTheory.DiscreteValuationRing.Characterization
 public import ReasLib.RingTheory.Normal.Ring

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Analytic.Polynomial
-public import Mathlib.Data.Sign.Defs
+public import Mathlib.Basic.Sign.Defs
 
 public section
 

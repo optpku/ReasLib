@@ -30,11 +30,12 @@ def points (d : ℕ+) :=
 
 /-- The canonical geometric point at x comes from its own residue field. -/
 def pointOver (x : closedPoints (overField k).left) : GeometricPoint (space k) :=
-  GeometricPoint.of (AlgebraicClosure ((space k).residueField x.val))
-    (Spec.map (CommRingCat.ofHom
-      (algebraMap ((space k).residueField x.val)
-        (AlgebraicClosure ((space k).residueField x.val)))) ≫
-      (space k).fromSpecResidueField x.val)
+  let fromResidueField (X : Scheme.{u}) (y : X) : GeometricPoint X :=
+    GeometricPoint.of (AlgebraicClosure (X.residueField y))
+      (Spec.map (CommRingCat.ofHom
+        (algebraMap (X.residueField y) (AlgebraicClosure (X.residueField y)))) ≫
+        X.fromSpecResidueField y)
+  fromResidueField (space k) x.val
 
 variable [Finite k]
 

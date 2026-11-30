@@ -60,7 +60,7 @@ theorem predecessorIndependentSet_isFreeGroupBasis
     let g' : G := ⟨g, hg⟩
     let P : G → Prop := fun h ↦ (h : FreeGroup X) ∈ Subgroup.closure U
     change P g'
-    have hwf : WellFounded r := IsWellFounded.wf
+    have hwf : WellFounded r := IsWellOrder.wf
     refine hwf.induction g' ?_
     intro g ih
     by_cases hgA : g ∈ predecessorIndependentSet G r

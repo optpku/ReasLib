@@ -1,8 +1,8 @@
 module
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Normed.Operator.NNNorm
-public import Mathlib.Data.Real.Sign
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp

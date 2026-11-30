@@ -5,6 +5,7 @@ public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.NumberTheory.Real.Irrational
 public import ReasLib.Dynamics.Ergodic.StrongMixing
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
+import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

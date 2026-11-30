@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Choose
 
 open scoped BigOperators

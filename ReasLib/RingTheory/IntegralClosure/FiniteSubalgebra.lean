@@ -38,8 +38,7 @@ theorem finite_adjoin_iff_of_finite {s : Set S} (hs : s.Finite) :
     have hxIntegral :
         IsIntegral R (⟨x, Algebra.subset_adjoin hx⟩ : Algebra.adjoin R s) :=
       @_root_.IsIntegral.of_finite R (Algebra.adjoin R s) _ _ _ h _
-    exact (isIntegral_algebraMap_iff (R := R) (A := Algebra.adjoin R s) (B := S)
-      Subtype.coe_injective).mpr hxIntegral
+    exact hxIntegral.algebraMap (B := S)
   · exact Algebra.finite_adjoin_of_finite_of_isIntegral hs
 
 /-- Lemma 10.36.4 (Tag 00GM): a finite set consists of integral elements exactly when it is
@@ -56,8 +55,7 @@ theorem forall_isIntegral_iff_exists_finite_subalgebra {s : Set S} (hs : s.Finit
   · rintro ⟨T, hT, hsT⟩ x hx
     have hxIntegral : IsIntegral R (⟨x, hsT hx⟩ : T) :=
       @_root_.IsIntegral.of_finite R T _ _ _ hT _
-    exact (isIntegral_algebraMap_iff (R := R) (A := T) (B := S)
-      Subtype.coe_injective).mpr hxIntegral
+    exact hxIntegral.algebraMap (B := S)
 
 /-- Lemma 10.36.5 (Tag 02JJ): an algebra is finite precisely when it has a finite set of
 integral algebra generators. -/

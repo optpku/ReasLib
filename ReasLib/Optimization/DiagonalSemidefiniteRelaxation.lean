@@ -27,7 +27,7 @@ public theorem mem_feasibleSet_iff
     {A : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)}
     {y : EuclideanSpace ℝ (Fin n)} :
     y ∈ feasibleSet A ↔ (A : Matrix (Fin n) (Fin n) ℝ) ≤ Matrix.diagonal (fun i : Fin n ↦ y i) := by
-  rw [feasibleSet, Set.mem_setOf_eq, mem_positiveSemidefiniteCone_iff]
+  rw [feasibleSet, Set.mem_ofPred_eq, mem_positiveSemidefiniteCone_iff]
   change (Matrix.diagonal (fun i : Fin n ↦ y i) - (A : Matrix (Fin n) (Fin n) ℝ)).PosSemidef ↔ _
   exact Matrix.le_iff.symm
 

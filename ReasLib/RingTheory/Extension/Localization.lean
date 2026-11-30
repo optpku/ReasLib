@@ -8,6 +8,7 @@ module
 
 public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.LocalProperties.Basic
+import Mathlib.RingTheory.Localization.Algebra
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Ideal.Map
 
@@ -139,15 +140,8 @@ theorem cotangentMap_isLocalizedModule :
   letI : IsLocalizedModule U canonical := by
     dsimp only [canonical]
     exact IsLocalizedModule.of_linearEquiv U qmap eTarget
-  have hK : K = P.ker.map (algebraMap P.Ring A') := by
-    dsimp only [K, locMap]
-    exact IsLocalization.ker_map
-      (S := A') (Q := S') (g := algebraMap P.Ring S) hT
-  have hQker : K = (P.localization T : Extension R S').ker :=
-    hK.trans (ker_eq_map P T).symm
-  let eQ : K.Cotangent ≃ₗ[A'] (P.localization T : Extension R S').Cotangent :=
-    (Ideal.Cotangent.equivOfEq _ _ hQker).trans
-      (P.localization T : Extension R S').cotangentEquivCotangentKer.symm
+  let eQ : K.Cotangent ≃ₗ[A'] (P.localization T : Extension R S').Cotangent := by
+    exact (P.localization T : Extension R S').cotangentEquivCotangentKer.symm
   let canonicalQ : P.Cotangent →ₗ[P.Ring]
       (P.localization T : Extension R S').Cotangent :=
     (eQ.restrictScalars P.Ring).toLinearMap ∘ₗ canonical ∘ₗ
@@ -167,13 +161,6 @@ theorem cotangentMap_isLocalizedModule :
   have eTarget_mk (x : K) :
       eTarget (Submodule.Quotient.mk x) = K.toCotangent x := by
     exact Submodule.quotEquivOfEq_mk _ _ hsq x
-  have eQ_toCotangent (x : K) :
-      (eQ (K.toCotangent x)).val =
-        (P.localization T : Extension R S').ker.toCotangent
-          (LinearEquiv.ofEq K _ hQker x) := by
-    simp only [eQ, LinearEquiv.trans_apply,
-      Ideal.Cotangent.equivOfEq_toCotangent]
-    rfl
   have hcanonicalQ :
       canonicalQ = (cotangentMap (S' := S') P T).restrictScalars P.Ring := by
     ext x
@@ -181,9 +168,8 @@ theorem cotangentMap_isLocalizedModule :
     apply Extension.Cotangent.ext
     change (eQ (eTarget (qmap (P.ker.toCotangent x)))).val =
       (Extension.Cotangent.map (hom P T) (Extension.Cotangent.mk x)).val
-    rw [qmap_toCotangent, eTarget_mk, eQ_toCotangent,
-      Extension.Cotangent.map_mk]
-    rfl
+    rw [qmap_toCotangent, eTarget_mk, Extension.Cotangent.map_mk,
+      Extension.Cotangent.val_mk] <;> rfl
   have hU : IsLocalizedModule U
       ((cotangentMap (S' := S') P T).restrictScalars P.Ring) := by
     rw [← hcanonicalQ]

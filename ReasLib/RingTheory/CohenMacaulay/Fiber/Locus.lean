@@ -40,14 +40,17 @@ variable [Algebra.FiniteType R S]
 Cohen--Macaulay. -/
 @[stacks 00RH "Cohen-Macaulay fiber locus"]
 def cohenMacaulayFiberLocus : Set (PrimeSpectrum S) :=
-  {q | Module.CohenMacaulay (fiberLocalRingAt R S q) (fiberLocalRingAt R S q)}
+  {q |
+    @Module.CohenMacaulay (fiberLocalRingAt R S q) _ _ _
+      (fiberLocalRingAt R S q) _ Semiring.toModule}
 
 /-- Membership in `cohenMacaulayFiberLocus R S` is Cohen--Macaulayness of the corresponding
 local fiber ring. -/
 @[stacks 00RH "membership in the Cohen-Macaulay fiber locus"]
 lemma mem_cohenMacaulayFiberLocus (q : PrimeSpectrum S) :
     q ∈ cohenMacaulayFiberLocus R S ↔
-      Module.CohenMacaulay (fiberLocalRingAt R S q) (fiberLocalRingAt R S q) :=
+      @Module.CohenMacaulay (fiberLocalRingAt R S q) _ _ _
+        (fiberLocalRingAt R S q) _ Semiring.toModule :=
   Iff.rfl
 
 attribute [simp] mem_cohenMacaulayFiberLocus

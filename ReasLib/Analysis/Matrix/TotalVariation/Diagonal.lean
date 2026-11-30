@@ -30,7 +30,8 @@ private def diagonalOffset (ij : (Fin m × Fin n)) : ℤ :=
 /-- Membership in a diagonal fiber is equivalent to its column-minus-row offset equation. -/
 @[simp] theorem mem_D (k : ℤ) (ij : Fin m × Fin n) :
     ij ∈ D m n k ↔ (ij.2 : ℤ) - (ij.1 : ℤ) = k := by
-  simp [D, diagonalOffset]
+  unfold D
+  exact Finset.mem_filter_univ (p := fun a => diagonalOffset a = k) ij
 
 /-- The block of diagonal offsets in the inclusive interval `[1 - m, n - 1]`
 congruent to the representative `i : Fin 3` modulo `3`. -/

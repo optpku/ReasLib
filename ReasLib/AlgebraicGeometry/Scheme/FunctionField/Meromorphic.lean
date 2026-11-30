@@ -50,26 +50,22 @@ private theorem stalk_unitToSkyscraper_comp_stalkIso
   apply TopCat.Presheaf.stalk_hom_ext F.1
   intro U hxU
   erw [TopCat.Presheaf.stalkFunctor_map_germ_assoc]
-  simp only [TopCat.Sheaf.Skyscraper.stalkAdjunction,
-    stalkSkyscraperSheafAdjunction,
-    StalkSkyscraperPresheafAdjunctionAuxs.unit_app,
-    StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf_app]
-  erw [dif_pos (h.mem_open U.isOpen hxU)]
-  simp only [Functor.id_obj]
-  erw [Category.id_comp]
-  change (F.presheaf.germ U y _ ≫ eqToHom _) ≫
-      (TopCat.Sheaf.Skyscraper.atPoint y
-        (F.presheaf.stalk y)).presheaf.germ U x hxU ≫
-        (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes y
-          (F.presheaf.stalk y) h).hom =
+  change (StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf y
+      (𝟙 (F.presheaf.stalk y))).app (op U) ≫
+      (skyscraperPresheaf y (F.presheaf.stalk y)).germ U x hxU ≫
+        (skyscraperPresheafStalkOfSpecializes y (F.presheaf.stalk y) h).hom =
     F.presheaf.germ U x hxU ≫ F.presheaf.stalkSpecializes h
-  rw [F.presheaf.germ_stalkSpecializes]
-  dsimp only [TopCat.Sheaf.Skyscraper.atPoint,
-    TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes, skyscraperSheaf,
-    TopCat.Sheaf.presheaf]
-  simp only [Category.assoc, germ_skyscraperPresheafStalkOfSpecializes_hom]
-  erw [eqToHom_trans]
-  rw [eqToHom_refl, Category.comp_id]
+  have hy : y ∈ U := h.mem_open U.isOpen hxU
+  calc
+    _ = F.presheaf.germ U y hy ≫
+        StalkSkyscraperPresheafAdjunctionAuxs.fromStalk y
+          (StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf y
+            (𝟙 (F.presheaf.stalk y))) := by
+      rw [germ_skyscraperPresheafStalkOfSpecializes_hom]
+      exact (StalkSkyscraperPresheafAdjunctionAuxs.germ_fromStalk y _ U hy).symm
+    _ = F.presheaf.germ U y hy := by
+      rw [StalkSkyscraperPresheafAdjunctionAuxs.fromStalk_to_skyscraper, Category.comp_id]
+    _ = _ := (F.presheaf.germ_stalkSpecializes hxU h).symm
 
 /-- The stalk of the presheaf-to-skyscraper adjunction unit becomes the specialization map under
 the canonical skyscraper-stalk identification. -/
@@ -85,24 +81,22 @@ private theorem stalk_presheafUnitToSkyscraper_comp_stalkIso
   apply TopCat.Presheaf.stalk_hom_ext P
   intro U hxU
   erw [TopCat.Presheaf.stalkFunctor_map_germ_assoc]
-  simp only [TopCat.Sheaf.Skyscraper.presheafStalkAdjunction,
-    skyscraperSheafForgetAdjunction, skyscraperPresheafStalkAdjunction,
-    StalkSkyscraperPresheafAdjunctionAuxs.unit_app,
-    StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf_app]
-  erw [dif_pos (h.mem_open U.isOpen hxU)]
-  simp only [Functor.id_obj]
-  erw [Category.id_comp]
-  change (P.germ U y _ ≫ eqToHom _) ≫
-      (TopCat.Sheaf.Skyscraper.atPoint y (P.stalk y)).presheaf.germ U x hxU ≫
-        (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes y (P.stalk y) h).hom =
+  change (StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf y
+      (𝟙 (P.stalk y))).app (op U) ≫
+      (skyscraperPresheaf y (P.stalk y)).germ U x hxU ≫
+        (skyscraperPresheafStalkOfSpecializes y (P.stalk y) h).hom =
     P.germ U x hxU ≫ P.stalkSpecializes h
-  rw [P.germ_stalkSpecializes]
-  dsimp only [TopCat.Sheaf.Skyscraper.atPoint,
-    TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes, skyscraperSheaf,
-    TopCat.Sheaf.presheaf]
-  simp only [Category.assoc, germ_skyscraperPresheafStalkOfSpecializes_hom]
-  erw [eqToHom_trans]
-  rw [eqToHom_refl, Category.comp_id]
+  have hy : y ∈ U := h.mem_open U.isOpen hxU
+  calc
+    _ = P.germ U y hy ≫
+        StalkSkyscraperPresheafAdjunctionAuxs.fromStalk y
+          (StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf y
+            (𝟙 (P.stalk y))) := by
+      rw [germ_skyscraperPresheafStalkOfSpecializes_hom]
+      exact (StalkSkyscraperPresheafAdjunctionAuxs.germ_fromStalk y _ U hy).symm
+    _ = P.germ U y hy := by
+      rw [StalkSkyscraperPresheafAdjunctionAuxs.fromStalk_to_skyscraper, Category.comp_id]
+    _ = _ := (P.germ_stalkSpecializes hxU h).symm
 
 /-- The canonical stalk identification for a skyscraper sheaf is natural in its value. -/
 private theorem stalk_skyscraper_map_comp_stalkIso
@@ -121,15 +115,15 @@ private theorem stalk_skyscraper_map_comp_stalkIso
   dsimp only [TopCat.Sheaf.Skyscraper.functor, skyscraperSheafFunctor,
     skyscraperPresheafFunctor, ObjectProperty.homMk,
     SkyscraperPresheafFunctor.map', SkyscraperPresheafFunctor.map'_app]
-  erw [dif_pos (h.mem_open U.isOpen hxU)]
+  erw [dite_eq_left (h.mem_open U.isOpen hxU)]
   dsimp only [TopCat.Sheaf.Skyscraper.atPoint,
     TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes, skyscraperSheaf,
     TopCat.Sheaf.presheaf]
   erw [germ_skyscraperPresheafStalkOfSpecializes_hom_assoc,
     germ_skyscraperPresheafStalkOfSpecializes_hom]
   let hy : y ∈ U := h.mem_open U.isOpen hxU
-  let hA : (skyscraperPresheaf y A).obj (op U) = A := if_pos hy
-  let hB : (skyscraperPresheaf y B).obj (op U) = B := if_pos hy
+  let hA : (skyscraperPresheaf y A).obj (op U) = A := ite_eq_left hy
+  let hB : (skyscraperPresheaf y B).obj (op U) = B := ite_eq_left hy
   change (eqToHom hA ≫ f ≫ eqToHom hB.symm) ≫ eqToHom hB =
     eqToHom hA ≫ f
   simp
@@ -291,13 +285,8 @@ private theorem skyscraper_isIsomorphic_constantSheaf_of_specializes
         x C ((Functor.const (Opens Y)ᵒᵖ).obj A)
     -- Local instance justification (proof-local temporary data): use the canonical skyscraper
     -- stalk isomorphism at a specialization of its support.
-    letI : IsIso s := by
-      dsimp only [s]
-      infer_instance
-    -- Local instance justification (proof-local temporary data): use the explicit constant
-    -- presheaf stalk isomorphism.
-    letI : IsIso (constantPresheafStalkIso Y C A x).hom := by
-      infer_instance
+    have hs : IsIso s :=
+      (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes y A (hy x)).isIso_hom
     have habs : a ≫ b ≫ s = (constantPresheafStalkIso Y C A x).hom := by
       exact stalk_constantSheafToSkyscraper_comp_stalkIso
         Y C A y x (hy x)
@@ -305,11 +294,10 @@ private theorem skyscraper_isIsomorphic_constantSheaf_of_specializes
     -- proved comparison with the constant-presheaf stalk isomorphism.
     letI : IsIso (a ≫ b ≫ s) := by
       rw [habs]
-      infer_instance
-    -- Local instance justification (proof-local temporary data): cancel the sheafification
-    -- comparison from the left.
-    letI : IsIso (b ≫ s) := IsIso.of_isIso_comp_left a (b ≫ s)
-    exact IsIso.of_isIso_comp_right b s
+      exact (constantPresheafStalkIso Y C A x).isIso_hom
+    -- Cancel the sheafification comparison from the left.
+    have hbs : IsIso (b ≫ s) := IsIso.of_isIso_comp_left a (b ≫ s)
+    exact @IsIso.of_isIso_comp_right _ _ _ _ _ b s hs hbs
   -- Local instance justification (proof-local temporary data): register the proved stalkwise
   -- isomorphisms solely to apply the stalkwise isomorphism criterion.
   letI (x : Y) : IsIso ((TopCat.Presheaf.stalkFunctor C x).map c.hom) :=
@@ -417,9 +405,8 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
       (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes η X.functionField h).hom
     -- Local instance justification (proof-local temporary data): use the canonical skyscraper
     -- stalk isomorphism.
-    letI : IsIso s := by
-      dsimp only [s]
-      infer_instance
+    have hs : IsIso s :=
+      (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes η X.functionField h).isIso_hom
     have hcomp :
         (TopCat.Presheaf.stalkFunctor CommRingCat x).map φ.hom ≫ s = g := by
       dsimp only [φ, g]
@@ -427,13 +414,11 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
         stalk_skyscraper_map_comp_stalkIso, ← Category.assoc,
         stalk_unitToSkyscraper_comp_stalkIso]
       rfl
-    -- Local instance justification (proof-local temporary data): transport isomorphy across
-    -- the computed stalk comparison.
-    letI : IsIso
+    have hφs : IsIso
         ((TopCat.Presheaf.stalkFunctor CommRingCat x).map φ.hom ≫ s) := by
       rw [hcomp]
       exact hg
-    exact IsIso.of_isIso_comp_right _ s
+    exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ s hs hφs
   -- Local instance justification (proof-local temporary data): register the stalkwise
   -- isomorphisms solely for the stalkwise sheaf-isomorphism criterion.
   letI (x : X.toTopCat) : IsIso

@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Group.Action.Prod
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
 namespace ReasLib.Optimization.Duality

@@ -178,7 +178,7 @@ theorem positiveSemidefiniteCone_isClosed (n : ℕ) : IsClosed (𝕊^n₊) := by
         {X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ) |
           0 ≤ x ⬝ᵥ ((X : Matrix (Fin n) (Fin n) ℝ) *ᵥ x)} by
     ext X
-    simpa only [Set.mem_iInter, Set.mem_setOf_eq] using
+    simpa only [Set.mem_iInter, Set.mem_ofPred_eq] using
       mem_positiveSemidefiniteCone_iff_dotProduct_nonneg X]
   refine isClosed_iInter fun x ↦ isClosed_le continuous_const ?_
   exact continuous_const.dotProduct (continuous_subtype_val.matrix_mulVec continuous_const)

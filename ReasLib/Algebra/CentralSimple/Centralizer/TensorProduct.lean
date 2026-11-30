@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Algebra.CentralSimple.Centralizer.DoubleCentralizer
 public import Mathlib.Tactic.CrossRefAttribute
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # Tensor Product Decomposition via Centralizer
 
@@ -97,7 +98,7 @@ private theorem tensorProduct_isSimple_of_finite_central_left_factor
   letI : FiniteDimensional k K := inferInstance
   letI : Algebra.IsCentral k (Matrix (Fin n) (Fin n) K) := Algebra.IsCentral.of_algEquiv k A₁ _ e
   letI : Algebra.IsCentral k K := isCentral_of_matrix (k := k) n K
-  have hTensor : IsSimpleRing (K ⊗[k] A') :=
+  letI : IsSimpleRing (K ⊗[k] A') :=
     tensorProduct_isSimple_of_simple_right_division (k := k) (A' := A')
   letI : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩⟩
   have hMatrix : IsSimpleRing (Matrix (Fin n) (Fin n) (K ⊗[k] A')) :=

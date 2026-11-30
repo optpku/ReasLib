@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Module.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
 @[expose] public section

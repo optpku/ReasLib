@@ -15,6 +15,8 @@ public import Mathlib.Algebra.Algebra.Shrink
 public import Mathlib.FieldTheory.Tower
 public import Mathlib.Algebra.Field.Shrink
 public import Mathlib.RingTheory.SimpleRing.Basic
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # Splitting Criterion for Central Simple Algebras
 
@@ -297,8 +299,10 @@ private theorem restrictEndCommutesScalars {n : Type*} [Fintype n] [DecidableEq 
   change
     moduleEndRestrictScalarsAlgHom (k := k) (K := K) f * Algebra.lsmul k k (n → K) x =
       Algebra.lsmul k k (n → K) x * moduleEndRestrictScalarsAlgHom (k := k) (K := K) f
-  ext v i
-  simp [moduleEndRestrictScalarsAlgHom, Algebra.lsmul_coe, map_smul]
+  apply LinearMap.ext
+  intro v
+  change f (x • v) = x • f v
+  exact f.map_smul x v
 
 private noncomputable def splitModelAction {n : ℕ+}
     (e : A.baseChange K ≃ₐ[K] Matrix (Fin n) (Fin n) K) :

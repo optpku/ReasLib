@@ -117,7 +117,11 @@ the finite domain of the conjugate. -/
     fenchelSmoothing B f 0 x =
       sSup ((fun s : Dual ℝ E ↦ (s x : EReal) - conjugate_function f s) ''
         finite_domain (conjugate_function f)) := by
-  simp [fenchelSmoothing, fenchelSmoothingMaximand]
+  rw [fenchelSmoothing_apply]
+  apply congrArg sSup
+  apply Set.image_congr'
+  intro s
+  simp [fenchelSmoothingMaximand]
 
 /-- A nonnegative quadratic dual-norm penalty can only decrease the Fenchel smoothing
 maximand. -/

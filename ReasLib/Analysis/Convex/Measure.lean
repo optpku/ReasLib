@@ -22,7 +22,7 @@ structure on that interval. -/
 -- two boundary points of an interval to obtain measurability on the whole subtype `I`.
 theorem measurable_restrict
     (hφ : ConvexOn ℝ I φ) :
-    Measurable (Set.restrict I φ) := by
+    Measurable (domRestrict I φ) := by
   classical
   let bad : Set I := {z | (z : ℝ) ∉ interior I}
   let ψ : ℝ → ℝ := Set.piecewise (interior I) φ (fun _ ↦ 0)
@@ -48,6 +48,7 @@ theorem measurable_restrict
   have hzInterior : ((z : I) : ℝ) ∈ interior I := by
     have hzNotBad : (z : I) ∉ bad := z.2
     simpa [bad] using hzNotBad
+  change φ ((z : I) : ℝ) = ψ ((z : I) : ℝ)
   simp [ψ, hzInterior]
 
 /-- A convex function on an interval is differentiable almost everywhere on that interval. -/
@@ -92,7 +93,7 @@ is measurable for the subspace Borel structure on its domain. -/
 theorem measurable_restrict_of_isOpen {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {G : Set E} {φ : E → ℝ}
     (hG_open : IsOpen G) (hφ : ConvexOn ℝ G φ) :
-    Measurable (Set.restrict G φ) :=
-  (hφ.continuousOn hG_open).restrict.measurable
+    Measurable (domRestrict G φ) :=
+  (hφ.continuousOn hG_open).domRestrict.measurable
 
 end ConvexOn

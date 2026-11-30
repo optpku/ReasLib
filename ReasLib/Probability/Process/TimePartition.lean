@@ -157,7 +157,7 @@ lemma TimePartition.refinementIndex_spec
     (m i n : ℕ) (hmn : m ≤ n) :
     P n (TimePartition.refinementIndex P m i n) = P m i := by
   -- Unfold the choice and read off the witness equation.
-  rw [TimePartition.refinementIndex, dif_pos hmn]
+  rw [TimePartition.refinementIndex, dite_eq_left hmn]
   exact Classical.choose_spec (TimePartition.exists_refinementIndex P m i n hmn)
 
 /-- Any partition point strictly before `T` occurs strictly before

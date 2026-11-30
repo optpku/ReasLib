@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 

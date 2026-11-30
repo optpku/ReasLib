@@ -5,6 +5,7 @@ public import ReasLib.Probability.Distributions.PoissonDifference.Transforms
 public import ReasLib.Probability.LargeDeviations.Basic
 public import ReasLib.Probability.LargeDeviations.RateFunction
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
@@ -58,8 +59,7 @@ def rescaledLaw
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X) :
     PositiveProbabilityFamily ℝ :=
-  fun ε ↦ hX.probabilityMeasure.map
-    (measurable_rescaledPosition X hX.measurable ε).aemeasurable
+  fun ε ↦ hX.probabilityMeasure.map (rescaledPosition X ε)
 
 /-- The symmetric-walk rate function
 `x ↦ 1 + x arsinh(x) - sqrt (1 + x^2)`, viewed as an `ℝ≥0∞`-valued map. -/
@@ -72,7 +72,7 @@ theorem rescaledLaw_apply
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X) (ε : PositiveParameter) :
     rescaledLaw μ X hX ε =
-      ProbabilityMeasure.map ⟨μ, hX.isProbabilityMeasure⟩
+      ProbabilityMeasure.mapAEMeasurable ⟨μ, hX.isProbabilityMeasure⟩
         (measurable_rescaledPosition X hX.measurable ε).aemeasurable := rfl
 
 /-- Expanding `rate` gives the explicit formula
@@ -289,7 +289,7 @@ theorem toMeasure_rescaledLaw_eq_map
     -- map on `ℤ`.
     exact hscaleLaw.comp (hX.hasLaw_position (rescaledTime ε))
   -- Proof comment: compare the two pushforward descriptions of the same rescaled random variable.
-  rw [rescaledLaw_apply, ProbabilityMeasure.toMeasure_map]
+  change Measure.map (rescaledPosition X ε) μ = _
   exact hrescaledLaw.map_eq
 
 /-- The moment-generating function of the rescaled law can be computed

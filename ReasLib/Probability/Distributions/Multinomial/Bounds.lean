@@ -282,7 +282,7 @@ private theorem binomialSelfMass_adjacent_le {n r j : ℕ}
           simp [binomialSelfMass, a, b, hsplit, pow_add, mul_assoc, mul_left_comm, mul_comm]
     _ ≤ (a ^ j * b ^ (n - (j + 1))) * ((n.choose (j + 1) : ENNReal) * a) := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (mul_le_mul_right' hinner (a ^ j * b ^ (n - (j + 1))))
+            (mul_le_mul_left hinner (a ^ j * b ^ (n - (j + 1))))
     _ = binomialSelfMass n r (j + 1) := by
           simp [binomialSelfMass, a, b, pow_succ, mul_assoc, mul_left_comm, mul_comm]
 
@@ -338,7 +338,7 @@ private theorem binomialSelfMass_adjacent_ge {n r j : ℕ}
           simp [binomialSelfMass, a, b, pow_succ, mul_assoc, mul_left_comm, mul_comm]
     _ ≤ (a ^ j * b ^ (n - (j + 1))) * ((n.choose j : ENNReal) * b) := by
           simpa [mul_assoc, mul_left_comm, mul_comm] using
-            (mul_le_mul_right' hinner (a ^ j * b ^ (n - (j + 1))))
+            (mul_le_mul_left hinner (a ^ j * b ^ (n - (j + 1))))
     _ = binomialSelfMass n r j := by
           simp [binomialSelfMass, a, b, hsplit, pow_add, mul_assoc, mul_left_comm, mul_comm]
 
@@ -395,13 +395,17 @@ private theorem binomialSelfMass_isMode {n r j : ℕ}
       omega
     simpa [d, hEq] using hright d hd
 
-/-- `binomialSelfMass` is the owner `PMF.binomial` atom at the same
-coordinate. -/
+/-- The self-binomial parameter as an element of the unit interval. -/
+private def selfBinomialUnitParameter {n r : ℕ} (hn : n ≠ 0) (hr : r ≤ n) :
+    unitInterval := by
+  let p : NNReal := (r : NNReal) / (n : NNReal)
+  have hp : p ≤ 1 := selfBinomialParameter_le_one hn hr
+  exact ⟨(p : ℝ), p.2, by exact_mod_cast hp⟩
+
+/-- `binomialSelfMass` is the mass of the corresponding binomial singleton. -/
 private theorem binomialSelfMass_eq_binomial_apply {n r j : ℕ}
-    (hn : n ≠ 0) (hr : r ≤ n) (hj : j ≤ n) :
-    binomialSelfMass n r j =
-      PMF.binomial (((r : NNReal) / (n : NNReal) : NNReal))
-        (selfBinomialParameter_le_one hn hr) n (Fin.ofNat (n + 1) j) := by
+    (hn : n ≠ 0) (hr : r ≤ n) (_hj : j ≤ n) :
+    binomialSelfMass n r j = binomial n (selfBinomialUnitParameter hn hr) {j} := by
   have hhead :
       ((((r : NNReal) / (n : NNReal) : NNReal) : ENNReal)) =
         (((r : ℕ) : ENNReal) / (n : ENNReal)) :=
@@ -412,55 +416,46 @@ private theorem binomialSelfMass_eq_binomial_apply {n r j : ℕ}
     -- Proof comment: the owner complement parameter is the same normalized tail count.
     simpa [selfBinomialParameter_compl (n := n) (r := r) hn hr] using
       (selfBinomialOwnerRatio_eq_countRatio (n := n) (r := n - r) hn)
-  -- The binomial atom formula uses the natural head and tail exponents `j` and `n - j`.
-  calc
-    binomialSelfMass n r j
-      = ((((r : NNReal) / (n : NNReal) : NNReal) : ENNReal)) ^ j *
-          ((((1 - ((r : NNReal) / (n : NNReal) : NNReal)) : NNReal) : ENNReal) ^ (n - j)) *
-            (n.choose j : ℕ) := by
-              rw [binomialSelfMass, hhead, htail]
-              ac_rfl
-    _ = PMF.binomial (((r : NNReal) / (n : NNReal) : NNReal))
-          (selfBinomialParameter_le_one hn hr) n (Fin.ofNat (n + 1) j) := by
-            let p : NNReal := (r : NNReal) / (n : NNReal)
-            have hp : p ≤ 1 := selfBinomialParameter_le_one hn hr
-            have hcompl : 0 ≤ 1 - (p : ℝ) := sub_nonneg.mpr (by exact_mod_cast hp)
-            have hcast : ((1 - p : NNReal) : ℝ) = 1 - (p : ℝ) := by
-              simpa only [NNReal.coe_one] using NNReal.coe_sub hp
-            rw [← PMF.binomial_apply_of_le hj hp, ENNReal.ofReal_mul (by positivity),
-              ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast,
-              ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_pow hcompl,
-              ← hcast, ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_coe_nnreal]
-            ac_rfl
+  let p : NNReal := (r : NNReal) / (n : NNReal)
+  have hp : p ≤ 1 := selfBinomialParameter_le_one hn hr
+  have hcompl : 0 ≤ 1 - (p : ℝ) := sub_nonneg.mpr (by exact_mod_cast hp)
+  have hcast : ((1 - p : NNReal) : ℝ) = 1 - (p : ℝ) := by
+    simpa only [NNReal.coe_one] using NNReal.coe_sub hp
+  rw [binomial_singleton]
+  change binomialSelfMass n r j =
+    ENNReal.ofReal ((n.choose j : ℝ) * (p : ℝ) ^ j * (1 - (p : ℝ)) ^ (n - j))
+  rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity)]
+  simp only [ENNReal.ofReal_natCast, ENNReal.ofReal_pow (p := (p : ℝ)) p.2 j,
+    ENNReal.ofReal_pow hcompl (n - j)]
+  simp only [← hcast, ENNReal.ofReal_coe_nnreal]
+  simp only [p, binomialSelfMass, hhead, htail]
 
 /-- The realized self-binomial atom is at least the reciprocal of the
 support size `n + 1`. -/
 private theorem binomialSelfMass_ge_inv_succ {n r : ℕ}
     (hn : n ≠ 0) (hr : r ≤ n) :
     ((n + 1 : ℕ) : ENNReal)⁻¹ ≤ binomialSelfMass n r r := by
-  let p : PMF (Fin (n + 1)) :=
-    PMF.binomial (((r : NNReal) / (n : NNReal) : NNReal)) (selfBinomialParameter_le_one hn hr) n
-  have hmax : ∀ b : Fin (n + 1), p b ≤ p (Fin.ofNat (n + 1) r) := by
-    intro b
-    have hb : (b : ℕ) ≤ n := Nat.le_of_lt_succ b.2
-    -- Proof comment: transport the mode estimate for the custom self-binomial formula to the
-    -- owner PMF coordinates via `binomialSelfMass_eq_binomial_apply`.
+  let q := selfBinomialUnitParameter hn hr
+  have hsum : ∑ j ∈ Finset.Iic n, binomialSelfMass n r j = 1 := by
     calc
-      p b = binomialSelfMass n r b := by
-        simpa [p] using
-          (binomialSelfMass_eq_binomial_apply (n := n) (r := r) (j := b) hn hr hb).symm
-      _ ≤ binomialSelfMass n r r := binomialSelfMass_isMode hn hr hb
-      _ = p (Fin.ofNat (n + 1) r) := by
-        simpa [p] using
-          (binomialSelfMass_eq_binomial_apply (n := n) (r := r) (j := r) hn hr hr)
-  -- Proof comment: a maximal atom of a finite PMF is at least the reciprocal of the support
-  -- size, here `n + 1`.
-  calc
-    ((n + 1 : ℕ) : ENNReal)⁻¹ = ((Fintype.card (Fin (n + 1)) : ℕ) : ENNReal)⁻¹ := by simp
-    _ ≤ p (Fin.ofNat (n + 1) r) := pmfValue_ge_inv_card_of_ge_all p (Fin.ofNat (n + 1) r) hmax
-    _ = binomialSelfMass n r r := by
-      simpa [p] using
-        (binomialSelfMass_eq_binomial_apply (n := n) (r := r) (j := r) hn hr hr).symm
+      _ = ∑ j ∈ Finset.Iic n, binomial n q {j} := by
+        refine Finset.sum_congr rfl ?_
+        intro j hj
+        exact binomialSelfMass_eq_binomial_apply hn hr (Finset.mem_Iic.mp hj)
+      _ = binomial n q Set.univ := by
+        simp only [binomial_singleton]
+        rw [binomial_eq_sum_dirac n q, MeasureTheory.Measure.finsetSum_apply]
+        simp only [MeasureTheory.Measure.smul_apply, MeasureTheory.Measure.dirac_apply_of_mem,
+          Set.mem_univ, smul_eq_mul, mul_one]
+      _ = 1 := MeasureTheory.measure_univ
+  have hmul : (1 : ENNReal) ≤ ((n + 1 : ℕ) : ENNReal) * binomialSelfMass n r r := by
+    calc
+      1 = ∑ j ∈ Finset.Iic n, binomialSelfMass n r j := hsum.symm
+      _ ≤ ∑ _j ∈ Finset.Iic n, binomialSelfMass n r r :=
+        Finset.sum_le_sum fun j hj ↦ binomialSelfMass_isMode hn hr (Finset.mem_Iic.mp hj)
+      _ = ((n + 1 : ℕ) : ENNReal) * binomialSelfMass n r r := by
+        rw [Finset.sum_const, Nat.card_Iic, nsmul_eq_mul]
+  exact (ENNReal.inv_le_iff_le_mul (fun _ ↦ by positivity) (by simp)).2 hmul
 
 /-- The lower prefactor is antitone in the sample size parameter. -/
 private theorem empiricalLowerPrefactor_antitone (m a b : ℕ) (hab : a ≤ b) :
@@ -667,13 +662,13 @@ theorem multinomial_selfMass_ge_lowerPrefactor :
             = ((n + 1 : ℕ) : ENNReal)⁻¹ * empiricalLowerPrefactor (Fin m) n := by
                 rw [empiricalLowerPrefactor_finSucc]
           _ ≤ ((n + 1 : ℕ) : ENNReal)⁻¹ * empiricalLowerPrefactor (Fin m) (n - r) := by
-                exact mul_le_mul_left' (empiricalLowerPrefactor_antitone m (n - r) n (Nat.sub_le _ _)) _
+                exact mul_le_mul_right (empiricalLowerPrefactor_antitone m (n - r) n (Nat.sub_le _ _)) _
           _ ≤ binomialSelfMass n r r * empiricalLowerPrefactor (Fin m) (n - r) := by
-                exact mul_le_mul_right' (binomialSelfMass_ge_inv_succ hn hr) _
+                exact mul_le_mul_left (binomialSelfMass_ge_inv_succ hn hr) _
           _ ≤ binomialSelfMass n r r *
                 ((Nat.multinomial Finset.univ kTail : ENNReal) *
                   ∏ i : Fin m, (((kTail i : ℕ) : ENNReal) / ((n - r : ℕ) : ENNReal)) ^ kTail i) := by
-                exact mul_le_mul_left' htailLower _
+                exact mul_le_mul_right htailLower _
           _ = (Nat.multinomial Finset.univ k : ENNReal) *
                 ∏ i : Fin (m + 1), (((k i : ℕ) : ENNReal) / (n : ENNReal)) ^ k i := by
                 rw [hsplit]

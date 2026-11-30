@@ -22,7 +22,7 @@ interior, a pointwise modulus at the grid mesh gives a strict Lebesgue `eLpNorm`
 the modulus bound times the interval factor is below `ENNReal.ofReal ε`. -/
 lemma eLpNorm_sub_sampledStepApprox_lt_of_uniformBound
     {p R c ε : ℝ} (hR : 0 < R) (hc : 0 ≤ c) {g : ℝ → ℝ} {n : ℕ}
-    (hsub : tsupport g ⊆ Set.Ioo (-R) R)
+    (hsub : tsupport g ⊆ Set.Ioo (-R) R) (hg : AEStronglyMeasurable g volume)
     (hmod : ∀ ⦃x y⦄, x ∈ Set.Icc (-R) R → y ∈ Set.Icc (-R) R →
       dist x y ≤ 2 * R / (n + 1 : ℝ) → dist (g x) (g y) ≤ c)
     (hcε : ENNReal.ofReal c * volume (Set.Icc (-R) R) ^ (1 / (ENNReal.ofReal p).toReal) <
@@ -53,8 +53,11 @@ lemma eLpNorm_sub_sampledStepApprox_lt_of_uniformBound
       eLpNorm (g - sampledStepApprox g R ρ (n + 1)) (ENNReal.ofReal p) volume ≤
         ENNReal.ofReal c * volume (Set.Icc (-R) R) ^ (1 / (ENNReal.ofReal p).toReal) := by
     -- Once both supports are inside `[-R, R]`, the standard `eLpNorm` estimate applies directly.
+    have hstep : AEStronglyMeasurable (sampledStepApprox g R ρ (n + 1)) volume :=
+      (IsCompactStepFunction.sampled (g := g) (R := R) (ρ := ρ) (N := n + 1) hρ).measurable.aestronglyMeasurable
     exact MeasureTheory.eLpNorm_sub_le_of_dist_bdd (μ := volume) ENNReal.ofReal_ne_top
-      measurableSet_Icc hc hdist hsupp_g hsupp_step
+      (measurableSet_Icc : MeasurableSet (Set.Icc (-R) R)).nullMeasurableSet
+      hc (hg.sub hstep) hdist hsupp_g hsupp_step
   simpa [ρ] using lt_of_le_of_lt hnorm_le hcε
 
 /-- For `p ≥ 1` and `ε > 0`, there is a positive error bound whose product with the Lebesgue
@@ -148,7 +151,7 @@ theorem IsCompactStepFunction.approx_continuous
     -- The fixed-interval closing lemma packages the sampled-grid support and norm bookkeeping.
     simpa [h] using
       eLpNorm_sub_sampledStepApprox_lt_of_uniformBound (p := p) (R := R) (c := c) (ε := ε)
-        hR hcpos.le (g := g) (n := n) hsub hmod_mesh hcε
+        hR hcpos.le (g := g) (n := n) hsub hg_cont.aestronglyMeasurable hmod_mesh hcε
   exact ⟨h, hh_step, hnorm⟩
 
 /-- For `p ≥ 1`, a compactly supported continuous real function admits a step-function
@@ -167,8 +170,8 @@ of the distances through any almost everywhere strongly measurable intermediate 
 when both endpoints are also almost everywhere strongly measurable. -/
 private lemma eLpNorm_sub_le_of_intermediate
     {p : ℝ} {f g h : ℝ → ℝ} (hp : 1 ≤ ENNReal.ofReal p)
-    (hf : AEStronglyMeasurable f volume) (hg : AEStronglyMeasurable g volume)
-    (hh : AEStronglyMeasurable h volume) :
+    (_hf : AEStronglyMeasurable f volume) (_hg : AEStronglyMeasurable g volume)
+    (_hh : AEStronglyMeasurable h volume) :
     eLpNorm (f - h) (ENNReal.ofReal p) volume ≤
       eLpNorm (f - g) (ENNReal.ofReal p) volume +
         eLpNorm (g - h) (ENNReal.ofReal p) volume := by
@@ -182,7 +185,7 @@ private lemma eLpNorm_sub_le_of_intermediate
     _ ≤
         eLpNorm (f - g) (ENNReal.ofReal p) volume +
           eLpNorm (g - h) (ENNReal.ofReal p) volume := by
-          exact MeasureTheory.eLpNorm_add_le (hf.sub hg) (hg.sub hh) hp
+          exact MeasureTheory.eLpNorm_add_le hp
 
 /-- For real `p ≥ 1`, every real-valued Lebesgue `L^p` function on `ℝ` can be approximated
 to any positive tolerance in `eLpNorm` by a compact real step function. -/

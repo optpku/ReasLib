@@ -196,18 +196,24 @@ source. -/
 theorem ofQuotientIso_hom_inv_id [Congruence r]
     (e : (Quotient.functor r).obj X ≅ (Quotient.functor r).obj Y) :
     r (Quot.out e.hom ≫ Quot.out e.inv) (𝟙 X) := by
-  apply (Quotient.functor_map_eq_iff r _ _).mp
-  simpa only [Functor.map_comp, Functor.map_id, Quotient.functor, Quot.out_eq] using
-    e.hom_inv_id
+  apply (Quotient.functor_map_eq_iff r (Quot.out e.hom ≫ Quot.out e.inv) (𝟙 X)).mp
+  have hhom : (Quotient.functor r).map (Quot.out e.hom) = e.hom := Quot.out_eq e.hom
+  have hinv : (Quotient.functor r).map (Quot.out e.inv) = e.inv := Quot.out_eq e.inv
+  rw [(Quotient.functor r).map_comp (Quot.out e.hom) (Quot.out e.inv), hhom, hinv,
+    (Quotient.functor r).map_id X]
+  exact e.hom_inv_id
 
 /-- Representatives of inverse quotient morphisms are inverse modulo the congruence at the
 target. -/
 theorem ofQuotientIso_inv_hom_id [Congruence r]
     (e : (Quotient.functor r).obj X ≅ (Quotient.functor r).obj Y) :
     r (Quot.out e.inv ≫ Quot.out e.hom) (𝟙 Y) := by
-  apply (Quotient.functor_map_eq_iff r _ _).mp
-  simpa only [Functor.map_comp, Functor.map_id, Quotient.functor, Quot.out_eq] using
-    e.inv_hom_id
+  apply (Quotient.functor_map_eq_iff r (Quot.out e.inv ≫ Quot.out e.hom) (𝟙 Y)).mp
+  have hhom : (Quotient.functor r).map (Quot.out e.hom) = e.hom := Quot.out_eq e.hom
+  have hinv : (Quotient.functor r).map (Quot.out e.inv) = e.inv := Quot.out_eq e.inv
+  rw [(Quotient.functor r).map_comp (Quot.out e.inv) (Quot.out e.hom), hinv, hhom,
+    (Quotient.functor r).map_id Y]
+  exact e.inv_hom_id
 
 /-- An isomorphism between images in the quotient determines an equivalence modulo the
 congruence. The representative choices are exposed through the accompanying map lemmas. -/
@@ -250,13 +256,15 @@ theorem equivalences_iff (r : HomRel C) [Congruence r] {X Y : C} (f : X ⟶ Y) :
   · intro hf
     change IsIso ((Quotient.functor r).map f) at hf
     obtain ⟨g, hfg, hgf⟩ := hf.out
+    have hg : (Quotient.functor r).map (Quot.out g) = g := Quot.out_eq g
     refine ⟨⟨f, Quot.out g, ?_, ?_⟩, rfl⟩
     · change r (f ≫ Quot.out g) (𝟙 X)
       apply (Quotient.functor_map_eq_iff r _ _).mp
-      simpa only [Functor.map_comp, Functor.map_id, Quotient.functor, Quot.out_eq] using hfg
+      simpa only [Functor.map_comp, Functor.map_id, hg] using hfg
     · change r (Quot.out g ≫ f) (𝟙 Y)
-      apply (Quotient.functor_map_eq_iff r _ _).mp
-      simpa only [Functor.map_comp, Functor.map_id, Quotient.functor, Quot.out_eq] using hgf
+      apply (Quotient.functor_map_eq_iff r (Quot.out g ≫ f) (𝟙 Y)).mp
+      rw [(Quotient.functor r).map_comp (Quot.out g) f, hg, (Quotient.functor r).map_id Y]
+      exact hgf
   · rintro ⟨e, rfl⟩
     exact e.mem_equivalences
 
@@ -328,18 +336,18 @@ namespace IsHomotopyEquivalence
 theorem isIso_map {X Y : C} {f : X ⟶ Y} (hf : IsHomotopyEquivalence r f) :
     IsIso ((Quotient.functor r).map f) := by
   rcases hf with ⟨g, hgf, hfg⟩
-  refine IsIso.mk' ⟨(Quotient.functor r).map g, ?_, ?_⟩
-  · calc
-      (Quotient.functor r).map g ≫ (Quotient.functor r).map f
-          = (Quotient.functor r).map (g ≫ f) := by simp
-      _ = (Quotient.functor r).map (𝟙 Y) := by
-        simpa using CategoryTheory.Quotient.sound r hgf
-      _ = 𝟙 _ := by simp
+  refine IsIso.mk ⟨(Quotient.functor r).map g, ?_, ?_⟩
   · calc
       (Quotient.functor r).map f ≫ (Quotient.functor r).map g
           = (Quotient.functor r).map (f ≫ g) := by simp
       _ = (Quotient.functor r).map (𝟙 X) := by
         simpa using CategoryTheory.Quotient.sound r hfg
+      _ = 𝟙 _ := by simp
+  · calc
+      (Quotient.functor r).map g ≫ (Quotient.functor r).map f
+          = (Quotient.functor r).map (g ≫ f) := by simp
+      _ = (Quotient.functor r).map (𝟙 Y) := by
+        simpa using CategoryTheory.Quotient.sound r hgf
       _ = 𝟙 _ := by simp
 
 /-- If a relation is a congruence, invertibility in its quotient gives a homotopy equivalence. -/

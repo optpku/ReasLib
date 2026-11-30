@@ -36,7 +36,7 @@ theorem fromComponents_range : Set.range (fromComponents Y) = Set.univ := by
   intro y
   refine ⟨Sigma.ι (fun z : Y.left ↦ Spec (Y.left.residueField z)) y default, ?_⟩
   change (Sigma.ι (fun z : Y.left ↦ Spec (Y.left.residueField z)) y ≫ fromComponents Y) default = y
-  rw [fromComponents, Sigma.ι_desc]
+  rw [fromComponents, Sigma.ι_comp_desc]
   exact Y.left.fromSpecResidueField_apply y default
 
 end AlgebraicGeometry.Scheme.Etale.OverField

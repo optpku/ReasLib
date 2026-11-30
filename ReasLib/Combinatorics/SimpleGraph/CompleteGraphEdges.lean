@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Sym
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Sym.Card
 import Mathlib.Tactic.Ring
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.Pi.Basic
 
 @[expose] public section
@@ -233,7 +233,7 @@ lemma incident_sum_single
       · simp [he', hie']
       · simp [hie']
   · -- Off the chosen endpoint pair every filtered basis contribution vanishes.
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
     refine Finset.sum_eq_zero ?_
     intro e' he'
     by_cases hie' : i ∈ (e' : Sym2 (Fin n))

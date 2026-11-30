@@ -62,8 +62,12 @@ private theorem homDescLocalFamily_compatible {S : Scheme.{u}} {X : AlgebraicSpa
   by
     intro V₁ V₂ W a b f₁ f₂ hf₁ hf₂ hab
     dsimp only [homDescLocalFamily]
-    rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
-    apply homDesc_eq_of_atlas_eq P g h
+    let g' : yoneda.obj P.U ⟶ Y.functorOfPoints := g
+    refine (NatTrans.naturality_apply g' a.op
+      (Presheaf.localPreimage P.atlas x f₁ hf₁)).symm.trans ?_
+    refine Eq.trans ?_ (NatTrans.naturality_apply g' b.op
+      (Presheaf.localPreimage P.atlas x f₂ hf₂))
+    refine homDesc_eq_of_atlas_eq P g h _ _ ?_
     change P.atlas.app (op W)
         ((yoneda.obj P.U).map a.op (Presheaf.localPreimage P.atlas x f₁ hf₁)) =
       P.atlas.app (op W)

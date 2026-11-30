@@ -91,7 +91,7 @@ lemma randomizedBlockHistoryIndepCurrent
     exact Finset.notMem_range_self
   have h_historyFromRangeTuple_meas : Measurable (historyFromRangeTuple (ι := ι) n) := by
     -- Each coordinate of the reindexed tuple is just an evaluation map.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [historyFromRangeTuple] using
       (measurable_pi_apply
         (a := (⟨(t : ℕ), Finset.mem_range.mpr t.2⟩ : (Finset.range n : Finset ℕ))) :
@@ -172,7 +172,7 @@ theorem randomized_block_history_current_block_jointlaw
   have h_history_meas :
       Measurable history := by
     -- The history map is measurable because each coordinate is one sampled block.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_meas t
   simpa using
     (indepFun_iff_map_prod_eq_prod_map_map h_history_meas.aemeasurable
@@ -202,7 +202,7 @@ theorem randomized_block_history_current_block_average
     fun ω ↦ (history ω, sampled_block n ω)
   have h_history_meas : Measurable history := by
     -- The history is the tuple of the first `n` sampled blocks.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_meas t
   have h_joint_meas : AEMeasurable joint μ := by
     -- The joint pair `(ξ_{n-1}, i_n)` is measurable componentwise.
@@ -278,7 +278,7 @@ theorem randomized_block_history_observable_integrable
     fun ω ↦ randomized_block_history (fun n ↦ sampled_block n ω) k
   have h_history_meas : Measurable history := by
     -- The finite history is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_meas t
   have hψ_int : Integrable ψ (μ.map history) := by
     -- After mapping to the finite history space, every real observable is integrable.
@@ -304,7 +304,7 @@ theorem randomized_block_history_current_observable_integrable
     fun ω ↦ (history ω, sampled_block n ω)
   have h_history_measurable : Measurable history := by
     -- The finite sampled-block history is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_measurable t
   have h_joint_measurable : Measurable joint := by
     -- The paired history/current-block map is measurable componentwise.

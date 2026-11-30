@@ -41,10 +41,11 @@ theorem rTensor_comp_distribBaseChange (f : M →ₗ[R] N) :
         ((f.rTensor Q).baseChange S) := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro s mq
-  induction mq using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
-  | tmul m q => simp
+  refine TensorProduct.inductionOn mq ?_ ?_
+  · intro m q
+    simp
+  · intro x y hx hy
+    simp only [TensorProduct.tmul_add, map_add, hx, hy]
 
 end TensorProduct.AlgebraTensorModule
 
@@ -82,26 +83,28 @@ theorem baseChange {f : P →ₗ[R] N} {g : P →ₗ[R] Q}
       (f.rTensor T).comp eP.toLinearMap := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul sp t =>
-      induction sp using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
-      | tmul s p => simp [eP, eN]
+    refine TensorProduct.inductionOn z ?_ ?_
+    · intro sp t
+      refine TensorProduct.inductionOn sp ?_ ?_
+      · intro s p
+        simp [eP, eN]
+      · intro x y hx hy
+        simp only [TensorProduct.add_tmul, map_add, hx, hy]
+    · intro x y hx hy
+      simp only [map_add, hx, hy]
   have hg : eQ.toLinearMap.comp (((g.baseChange S).rTensor T).restrictScalars R) =
       (g.rTensor T).comp eP.toLinearMap := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul sp t =>
-      induction sp using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
-      | tmul s p => simp [eP, eQ]
+    refine TensorProduct.inductionOn z ?_ ?_
+    · intro sp t
+      refine TensorProduct.inductionOn sp ?_ ?_
+      · intro s p
+        simp [eP, eQ]
+      · intro x y hx hy
+        simp only [TensorProduct.add_tmul, map_add, hx, hy]
+    · intro x y hx hy
+      simp only [map_add, hx, hy]
   intro z hz
   rw [LinearMap.mem_ker] at hz ⊢
   have hfz : f.rTensor T (eP z) = 0 := by

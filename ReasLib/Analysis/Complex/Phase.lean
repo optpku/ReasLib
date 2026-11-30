@@ -24,7 +24,7 @@ theorem phaseFactor_mem_unitary (z : ℂ) :
   · -- In the nonzero case `phaseFactor z = z / ‖z‖`, so the norm factors cancel.
     have hnorm : (‖z‖ : ℂ) ≠ 0 := by
       exact_mod_cast (norm_ne_zero_iff.mpr hz)
-    rw [Unitary.mem_iff_star_mul_self, phaseFactor, if_neg hz]
+    rw [Unitary.mem_iff_star_mul_self, phaseFactor, ite_eq_right hz]
     change conj (z / (‖z‖ : ℂ)) * (z / (‖z‖ : ℂ)) = 1
     rw [map_div₀, Complex.conj_ofReal, div_mul_div_comm, Complex.conj_mul', pow_two,
       div_self (mul_ne_zero hnorm hnorm)]
@@ -38,7 +38,7 @@ theorem phaseFactor_mul_norm (z : ℂ) :
   · -- In the nonzero branch the denominator `‖z‖` cancels against the modulus factor.
     have hnorm : (‖z‖ : ℂ) ≠ 0 := by
       exact_mod_cast (norm_ne_zero_iff.mpr hz)
-    rw [phaseFactor, if_neg hz, div_mul_cancel₀ _ hnorm]
+    rw [phaseFactor, ite_eq_right hz, div_mul_cancel₀ _ hnorm]
 
 /-- If `u ≠ 0` and the phases of `u * x` and `θ` agree, then `x` lies in the affine
 integer lattice with offset `θ / u` and spacing `2 * π / u`. -/

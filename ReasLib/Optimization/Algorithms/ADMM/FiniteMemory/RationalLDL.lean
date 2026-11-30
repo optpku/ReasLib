@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.List.Nodup
-public import Mathlib.Data.Rat.Star
+public import Mathlib.Algebra.Order.Star.Rat
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -434,9 +434,9 @@ theorem ldl_pivot {k : ℕ}
   apply Finset.sum_congr rfl
   intro h hh
   by_cases hrank : coordinateRank h < coordinateRank i
-  · simp only [hrank, if_true]
+  · simp only [hrank, ite_true]
     rw [(invariant.2 h hrank).1, (invariant.2 h hrank).2 i]
-  · simp only [hrank, if_false]
+  · simp only [hrank, ite_false]
 
 /-- A strict lower entry created by one LDL step is its Schur-complement quotient. -/
 private lemma ldlStep_lower_of_rank_lt {k : ℕ}
@@ -485,10 +485,10 @@ theorem ldl_lower {k : ℕ} (K : Matrix (Fin k × Fin 2) (Fin k × Fin 2) ℚ)
   apply Finset.sum_congr rfl
   intro r hr
   by_cases hrank : coordinateRank r < coordinateRank i
-  · simp only [hrank, if_true]
+  · simp only [hrank, ite_true]
     rw [(invariant.2 r hrank).1, (invariant.2 r hrank).2 i,
       (invariant.2 r hrank).2 j]
-  · simp only [hrank, if_false]
+  · simp only [hrank, ite_false]
 
 /-- A candidate LDL table satisfying the local rational recurrences has exactly
 the pivots and strict lower entries produced by the existing fold evaluator.
@@ -518,9 +518,9 @@ theorem ldl_eq_of_recurrences {k : ℕ}
         apply Finset.sum_congr rfl
         intro r _
         by_cases hr : coordinateRank r < coordinateRank i
-        · simp only [hr, if_true]
+        · simp only [hr, ite_true]
           rw [(previous r hr).1, (previous r hr).2 i hr]
-        · simp only [hr, if_false]
+        · simp only [hr, ite_false]
       refine ⟨pivot, ?_⟩
       intro j hij
       rw [ldl_lower K i j hij, pivot, hL i j hij]
@@ -528,10 +528,10 @@ theorem ldl_eq_of_recurrences {k : ℕ}
       apply Finset.sum_congr rfl
       intro r _
       by_cases hr : coordinateRank r < coordinateRank i
-      · simp only [hr, if_true]
+      · simp only [hr, ite_true]
         rw [(previous r hr).1, (previous r hr).2 i hr,
           (previous r hr).2 j (hr.trans hij)]
-      · simp only [hr, if_false]
+      · simp only [hr, ite_false]
   exact ⟨fun i ↦ (exactAt _ i rfl).1, fun i ↦ (exactAt _ i rfl).2⟩
 
 /-- Entries of the computed lower factor above its row-major diagonal are zero. -/
@@ -619,9 +619,9 @@ private lemma ldl_factorization_entry_of_lower_rank {k : ℕ}
     apply Finset.sum_congr rfl
     intro h hh
     by_cases hrank : coordinateRank h < coordinateRank i
-    · simp only [hrank, if_true]
+    · simp only [hrank, ite_true]
       ring
-    · simp only [hrank, if_false]
+    · simp only [hrank, ite_false]
   rw [ldl_sum_eq_rankPrefix_add_diagonal K i j]
   rw [← prefixOrder]
   linarith
@@ -640,9 +640,9 @@ private lemma ldl_factorization_entry_self {k : ℕ}
     apply Finset.sum_congr rfl
     intro h hh
     by_cases hrank : coordinateRank h < coordinateRank i
-    · simp only [hrank, if_true]
+    · simp only [hrank, ite_true]
       ring
-    · simp only [hrank, if_false]
+    · simp only [hrank, ite_false]
   rw [ldl_sum_eq_rankPrefix_add_diagonal K i i]
   rw [ldl_unitDiagonal, one_mul, ← prefixOrder]
   linarith

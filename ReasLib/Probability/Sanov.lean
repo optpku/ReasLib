@@ -5,6 +5,7 @@ public import ReasLib.Probability.Entropy.Topology
 public import ReasLib.Probability.EmpiricalType
 import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -34,7 +35,7 @@ private theorem mem_empiricalDistributionEvent_succ_iff [Fintype S] [DecidableEq
     {n : ℕ} {ν : ProbabilityMeasure S} {x : Fin (n + 1) → S} :
     x ∈ empiricalDistributionEvent (n + 1) ν ↔
       empiricalDistributionTuple (n := Nat.succPNat n) x = ν := by
-  simp only [empiricalDistributionEvent, dif_neg (Nat.succ_ne_zero n), Set.mem_setOf_eq]
+  simp only [empiricalDistributionEvent, dite_eq_right (Nat.succ_ne_zero n), Set.mem_ofPred_eq]
   rfl
 
 
@@ -104,7 +105,7 @@ private theorem finiteRealizedEmpiricalDistributions [Fintype S]
         rw [hCountEq]
       simpa [Measure.toPMF_toMeasure] using congrArg PMF.toMeasure hPmf
     calc
-      ν₁.1 = empiricalDistributionTuple (witness ν₁) := by
+      ν₁.1 = empiricalDistributionTuple (n := Nat.succPNat n) (witness ν₁) := by
         simpa using (mem_empiricalDistributionEvent_succ_iff.mp hx₁).symm
       _ = empiricalDistributionTuple (n := Nat.succPNat n) (witness ν₂) := hTuple
       _ = ν₂.1 := mem_empiricalDistributionEvent_succ_iff.mp hx₂
@@ -194,7 +195,7 @@ private theorem empiricalDistributionsCard_le [Fintype S]
         rw [hCountEq]
       simpa [Measure.toPMF_toMeasure] using congrArg PMF.toMeasure hPmf
     calc
-      ν₁.1 = empiricalDistributionTuple (witness ν₁) := by
+      ν₁.1 = empiricalDistributionTuple (n := Nat.succPNat n) (witness ν₁) := by
         simpa using (mem_empiricalDistributionEvent_succ_iff.mp hx₁).symm
       _ = empiricalDistributionTuple (n := Nat.succPNat n) (witness ν₂) := hTuple
       _ = ν₂.1 := mem_empiricalDistributionEvent_succ_iff.mp hx₂
@@ -227,7 +228,7 @@ private theorem empiricalDistributionProbability_le_empiricalMeasureLaw_of_mem
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (s : Set (ProbabilityMeasure S)) (hs : MeasurableSet s)
     {ν : ProbabilityMeasure S} (hνs : ν ∈ s) (n : ℕ) :
     empiricalDistributionProbability μ (n + 1) ν ≤
@@ -340,7 +341,7 @@ private theorem empiricalMeasureLaw_apply_le_histogramUpper
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (s : Set (ProbabilityMeasure S)) (hs : MeasurableSet s) (n : ℕ) :
     ((empiricalMeasureLaw P X hX n : Measure (ProbabilityMeasure S)) s) ≤
       (((n + 2) ^ Fintype.card S : ℕ) : ENNReal) *
@@ -375,7 +376,7 @@ private theorem empiricalMeasureLaw_apply_le_histogramUpper
       rcases Set.mem_iUnion.1 hx with ⟨ν, hx⟩
       rcases Set.mem_iUnion.1 hx with ⟨hν, hxν⟩
       have hTuple := mem_empiricalDistributionEvent_succ_iff.mp hxν
-      simpa only [targetSet, Set.mem_setOf_eq, hTuple] using ((hLaws ν).1 hν).2
+      simpa only [targetSet, Set.mem_ofPred_eq, hTuple] using ((hLaws ν).1 hν).2
   have hTermBound (ν : ProbabilityMeasure S) (hν : ν ∈ laws) :
       productLaw (empiricalDistributionEvent (n + 1) ν) ≤ bound := by
     obtain ⟨hνemp, hνs⟩ := (hLaws ν).1 hν
@@ -431,7 +432,7 @@ private theorem scaledLog_empiricalMeasureLaw_le_histogramUpper
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (s : Set (ProbabilityMeasure S)) (hs : MeasurableSet s) (n : ℕ) :
     ((n + 1 : ℝ) : EReal)⁻¹ *
         (((empiricalMeasureLaw P X hX n : Measure (ProbabilityMeasure S)) s).log) ≤
@@ -835,7 +836,7 @@ private theorem scaledLog_empiricalMeasureLaw_ge_openWitness
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (s : Set (ProbabilityMeasure S)) (hs : MeasurableSet s) (n : ℕ)
     {ν : ProbabilityMeasure S} (hνs : ν ∈ s) (hνemp : ν ∈ empiricalDistributions (n + 1))
     (_h_ac : (ν : Measure S) ≪ (μ : Measure S)) :
@@ -933,7 +934,7 @@ theorem sanov_empiricalMeasure_largeDeviations
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ) :
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ) :
     (∀ s : Set (ProbabilityMeasure S), IsClosed s →
       Filter.limsup
           (fun n : ℕ ↦

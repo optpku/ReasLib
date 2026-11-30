@@ -10,7 +10,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.RegularMeromorphicSection
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

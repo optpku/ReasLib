@@ -28,7 +28,6 @@ Compatible lifts form the automorphism-section sheaf of a cartesian diagram.
 
 open CategoryTheory Opposite AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open CategoryTheory.Limits CategoryTheory.ConcreteCategory TypeCat
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

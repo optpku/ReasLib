@@ -117,11 +117,11 @@ private lemma tendsto_leading_grouped_coefficient {grouped : ℝ → ℝ} {leadi
       Tendsto (fun input : ℝ ↦ grouped exponent * input ^ (leading - exponent))
         atTop (𝓝 (limit exponent)) := by
     rcases lt_trichotomy exponent leading with below | same | above
-    · simpa only [vanish exponent below, zero_mul, limit, if_neg below.ne] using tendsto_const_nhds
+    · simpa only [vanish exponent below, zero_mul, limit, ite_eq_right below.ne] using tendsto_const_nhds
     · subst exponent
-      simpa only [sub_self, rpow_zero, mul_one, limit, if_pos rfl] using tendsto_const_nhds
+      simpa only [sub_self, rpow_zero, mul_one, limit, ite_eq_left rfl] using tendsto_const_nhds
     · have heat := (tendsto_rpow_neg_atTop (sub_pos.mpr above)).const_mul (grouped exponent)
-      simpa only [neg_sub, mul_zero, limit, if_neg above.ne'] using heat
+      simpa only [neg_sub, mul_zero, limit, ite_eq_right above.ne'] using heat
   -- Once the input is past the reference base, all surviving powers are nonincreasing.
   have boundSum : Summable fun exponent ↦ base ^ leading * ‖grouped exponent * base ^ (-exponent)‖ :=
     absolutely.mul_left _
@@ -140,8 +140,8 @@ private lemma tendsto_leading_grouped_coefficient {grouped : ℝ → ℝ} {leadi
         (norm_nonneg _)
   have sumLimit : (∑' exponent, limit exponent) = grouped leading := by
     calc
-      _ = limit leading := tsum_eq_single leading fun exponent different ↦ if_neg different
-      _ = _ := if_pos rfl
+      _ = limit leading := tsum_eq_single leading fun exponent different ↦ ite_eq_right different
+      _ = _ := ite_eq_left rfl
   -- Tannery's theorem interchanges the limit with the absolutely dominated series.
   rw [← sumLimit]
   exact tendsto_tsum_of_dominated_convergence boundSum atEach boundEach

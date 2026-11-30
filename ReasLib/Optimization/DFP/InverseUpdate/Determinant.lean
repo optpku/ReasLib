@@ -28,7 +28,8 @@ private theorem det_add_two_vecMulVec {n : Type u} [Fintype n] [DecidableEq n]
   -- Package the two outer products as the single product `U * V`.
   have hUV : U * V = vecMulVec (u 0) (v 0) + vecMulVec (u 1) (v 1) := by
     ext i j
-    simp [U, V, Matrix.mul_apply, Fin.sum_univ_two, vecMulVec_apply]
+    rewrite [Matrix.mul_apply (M := U) (N := V), Fin.sum_univ_two]
+    rfl
   -- Identify the small correction matrix entrywise with its dot-product form.
   have hVAU : V * A⁻¹ * U = W := by
     ext i j

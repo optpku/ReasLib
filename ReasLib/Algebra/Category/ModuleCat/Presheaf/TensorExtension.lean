@@ -90,15 +90,14 @@ theorem restriction_smul {U V : Cᵒᵖ} (i : U ⟶ V) (r : R'.obj U) (m : value
   letI := (α.app U).hom.toAlgebra
   letI := (α.app V).hom.toAlgebra
   change R'.obj U ⊗[R.obj U] M.obj U at m
-  induction m using TensorProduct.induction_on with
-  | zero => simp
+  induction m using TensorProduct.inductionOn with
   | tmul s n =>
     calc
       restrictionAdd α M i (r • (s ⊗ₜ[R.obj U] n)) =
-          (R'.map i).hom (r * s) ⊗ₜ[R.obj V] (M.map i n : M.obj V) :=
+          (R'.map i).hom (r * s) ⊗ₜ[R.obj V] (show M.obj V from M.map i n) :=
         restriction_tmul α M i (r * s) n
       _ = ((R'.map i).hom r * (R'.map i).hom s) ⊗ₜ[R.obj V]
-          (M.map i n : M.obj V) := by rw [map_mul]
+          (show M.obj V from M.map i n) := by rw [map_mul]
       _ = (R'.map i).hom r • restrictionAdd α M i (s ⊗ₜ[R.obj U] n) :=
         (congrArg (fun x : value α M V ↦ (R'.map i).hom r • x)
           (restriction_tmul α M i s n)).symm
@@ -126,8 +125,7 @@ def presheaf : PresheafOfModules.{max w z} (ringPresheafOfComm R') where
     intro x
     change restrictionAdd α M (𝟙 U) x = x
     change R'.obj U ⊗[R.obj U] M.obj U at x
-    induction x using TensorProduct.induction_on with
-    | zero => exact map_zero _
+    induction x using TensorProduct.inductionOn with
     | tmul r m =>
       exact (restriction_tmul α M (𝟙 U) r m).trans
         (congrArg₂ (fun (s : R'.obj U) (n : M.obj U) ↦ s ⊗ₜ[R.obj U] n)
@@ -145,15 +143,14 @@ def presheaf : PresheafOfModules.{max w z} (ringPresheafOfComm R') where
     change restrictionAdd α M (i ≫ j) x =
       restrictionAdd α M j (restrictionAdd α M i x)
     change R'.obj U ⊗[R.obj U] M.obj U at x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul r m =>
       calc
         restrictionAdd α M (i ≫ j) (r ⊗ₜ[R.obj U] m) =
-            (R'.map (i ≫ j)).hom r ⊗ₜ[R.obj W] (M.map (i ≫ j) m : M.obj W) :=
+            (R'.map (i ≫ j)).hom r ⊗ₜ[R.obj W] (show M.obj W from M.map (i ≫ j) m) :=
           restriction_tmul α M (i ≫ j) r m
         _ = (R'.map j).hom ((R'.map i).hom r) ⊗ₜ[R.obj W]
-            (M.map j (M.map i m) : M.obj W) :=
+            (show M.obj W from M.map j (M.map i m)) :=
           congrArg₂ (fun (s : R'.obj W) (n : M.obj W) ↦ s ⊗ₜ[R.obj W] n)
             (CategoryTheory.congr_fun (R'.map_comp i j) r) (M.map_comp_apply i j m)
         _ = restrictionAdd α M j
@@ -182,15 +179,14 @@ def map {M N : PresheafOfModules.{max w z} (ringPresheafOfComm R)} (f : M ⟶ N)
     change mapApp α f V (restrictionAdd α M i x) =
       restrictionAdd α N i (mapApp α f U x)
     change R'.obj U ⊗[R.obj U] M.obj U at x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul r m =>
       calc
         mapApp α f V (restrictionAdd α M i (r ⊗ₜ[R.obj U] m)) =
             mapApp α f V ((R'.map i).hom r ⊗ₜ[R.obj V] (M.map i m : M.obj V)) :=
           congrArg (mapApp α f V) (restriction_tmul α M i r m)
         _ = (R'.map i).hom r ⊗ₜ[R.obj V] f.app V (M.map i m) := rfl
-        _ = (R'.map i).hom r ⊗ₜ[R.obj V] (N.map i (f.app U m) : N.obj V) :=
+        _ = (R'.map i).hom r ⊗ₜ[R.obj V] (show N.obj V from N.map i (f.app U m)) :=
           congrArg (fun n : N.obj V ↦ (R'.map i).hom r ⊗ₜ[R.obj V] n)
             (PresheafOfModules.naturality_apply f i m)
         _ = restrictionAdd α N i (r ⊗ₜ[R.obj U] f.app U m) :=
@@ -282,8 +278,7 @@ def fromRestriction {M : PresheafOfModules.{max w z} (ringPresheafOfComm R)}
     change fromRestrictionApp α f V (restrictionAdd α M i x) =
       N.map i (fromRestrictionApp α f U x)
     change R'.obj U ⊗[R.obj U] M.obj U at x
-    induction x using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
+    induction x using TensorProduct.inductionOn with
     | tmul r m =>
       rw [restriction_tmul, fromRestrictionApp_tmul, fromRestrictionApp_tmul, N.map_smul]
       congr 1

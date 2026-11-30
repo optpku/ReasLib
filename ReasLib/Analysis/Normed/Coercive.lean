@@ -159,7 +159,7 @@ theorem EReal.tendsto_top_cobounded_iff_isBounded_realSublevelSet
   have hcompl (ξ : ℝ) :
       (realSublevelSet f ξ)ᶜ = {x : X | (ξ : EReal) < f x} := by
     ext x
-    simp only [Set.mem_compl_iff, mem_realSublevelSet, Set.mem_setOf_eq, not_le]
+    simp only [Set.mem_compl_iff, mem_realSublevelSet, mem_ofPred_eq, not_le]
   rw [EReal.tendsto_nhds_top_iff_real]
   constructor
   · intro hf ξ

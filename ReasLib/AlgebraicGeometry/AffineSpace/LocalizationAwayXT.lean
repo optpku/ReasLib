@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-!

@@ -45,7 +45,7 @@ theorem exists_offAxisCoordinate_eq (i : ℕ) (hi : i ≠ 1) :
     simp [offAxisCoordinate, hz]
   · refine ⟨i - 1, ?_⟩
     have hne : i - 1 ≠ 0 := by omega
-    simp only [offAxisCoordinate, if_neg hne]
+    simp only [offAxisCoordinate, ite_eq_right hne]
     omega
 
 /-- The scheduled sign is one for a true Boolean label and minus one otherwise. -/

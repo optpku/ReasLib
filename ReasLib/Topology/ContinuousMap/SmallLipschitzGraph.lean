@@ -87,14 +87,14 @@ theorem isClosed_supNorm (radius : ℝ≥0) :
 theorem isClosed_lipschitzWith (slope : ℝ≥0) :
     IsClosed { ζ : BoundedContinuousFunction ℝ E | LipschitzWith slope ζ } := by
   -- Pull back the closed Lipschitz cone along the continuous coercion to functions.
-  exact (isClosed_setOf_lipschitzWith slope).preimage continuous_coeFun
+  exact (isClosed_setOfPred_lipschitzWith slope).preimage continuous_coeFun
 
 /-- The ambient carrier cut out by all three small-graph constraints is closed. -/
 theorem isClosed_carrier (radius slope : ℝ≥0) :
     IsClosed { ζ : BoundedContinuousFunction ℝ E |
       ζ 0 = 0 ∧ ‖ζ‖ ≤ (radius : ℝ) ∧ LipschitzWith slope ζ } := by
   -- Intersect the three closed defining constraints.
-  simpa only [Set.setOf_and] using
+  simpa only [Set.ofPred_and] using
     isClosed_valueAtZero.inter (isClosed_supNorm radius |>.inter (isClosed_lipschitzWith slope))
 
 /-- The zero bounded continuous graph satisfies every nonnegative radius and slope bound. -/

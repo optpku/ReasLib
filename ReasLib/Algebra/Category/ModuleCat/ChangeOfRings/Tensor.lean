@@ -183,8 +183,7 @@ theorem restrictTensorIso_naturality {M N : ModuleCat R} (f : M ⟶ N) :
   change α = β
   apply ModuleCat.hom_ext
   ext x
-  induction x using TensorProduct.induction_on with
-  | zero => rfl
+  induction x using TensorProduct.inductionOn with
   | tmul s m => rfl
   | add x y hx hy =>
       exact (α.hom.map_add x y).trans <|

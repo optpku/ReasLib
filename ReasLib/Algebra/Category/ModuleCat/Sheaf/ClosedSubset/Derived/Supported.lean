@@ -32,22 +32,24 @@ universe u
 namespace SheafOfModules.ClosedSubset
 
 variable {X : TopCat.{u}} (𝒪 : X.Sheaf RingCat.{u}) (Z : Closeds X)
-variable [HasDerivedCategory (SheafOfModules 𝒪)] [HasDerivedCategory (Modules 𝒪 Z)]
+variable [HasDerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪))]
+variable [HasDerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)))]
 
 /-- The full subcategory of ambient derived modules whose cohomology is supported on `Z`. -/
 @[stacks 0AEF "derived modules supported on a closed subset"]
 abbrev SupportedDerived :=
   DerivedCategory.CohomologyIn
-    (SheafOfModules.supportedOn (𝒪 := 𝒪) (Z : Set X))
+    (SheafOfModules.supportedOn (𝒪 := OpenSubset.Restriction.onSite 𝒪) (Z : Set X))
 
 namespace SupportedDerived
 
 /-- The inclusion of derived modules supported on `Z` into the ambient derived category. -/
 @[stacks 0AEF "inclusion of supported derived modules"]
 abbrev inclusion :
-    SupportedDerived 𝒪 Z ⥤ DerivedCategory (SheafOfModules 𝒪) :=
+    SupportedDerived 𝒪 Z ⥤
+      DerivedCategory (SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :=
   (DerivedCategory.cohomologyIn
-    (SheafOfModules.supportedOn (𝒪 := 𝒪) (Z : Set X))).ι
+    (SheafOfModules.supportedOn (𝒪 := OpenSubset.Restriction.onSite 𝒪) (Z : Set X))).ι
 
 end SupportedDerived
 

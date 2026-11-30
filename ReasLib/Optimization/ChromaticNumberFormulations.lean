@@ -32,7 +32,7 @@ lemma chromaticNumber_le_indicatorSum_of_independentCover
     Coloring.mk (fun v ↦ ⟨c v, hc_selected v⟩) hproper
   have hchromatic :
       ENat.toNat G.chromaticNumber ≤ Fintype.card {i : I // z i = 1} :=
-    ENat.toNat_le_of_le_coe κ.colorable.chromaticNumber_le
+    ENat.toNat_le_of_le_natCast κ.colorable.chromaticNumber_le
   have hsum :
       Finset.sum Finset.univ z = (Fintype.card {i : I // z i = 1} : ℤ) := by
     -- Binaryness identifies the objective sum with the selected-index cardinality.
@@ -94,9 +94,9 @@ lemma exists_feasible_objective_le_ofColoring
     · intro T
       by_cases hT : T ∈ selected
       · right
-        simp only [x, if_pos hT]
+        simp only [x, ite_eq_left hT]
       · left
-        simp only [x, if_neg hT]
+        simp only [x, ite_eq_right hT]
     · intro v
       have hvS : v ∈ (S (κ v) : Finset V) := hS (κ v) (κ.mem_colorClass v)
       have hcontaining : S (κ v) ∈ maximalStableSetsContaining G v :=
@@ -182,12 +182,12 @@ lemma exists_feasible_objective_le_ofRecoloring
           intro hvc
           have hκ_eq : κ u = κ v := e.injective (huc.trans hvc.symm)
           exact κ.valid huv hκ_eq
-        simp only [x, if_pos huc, if_neg hvc]
+        simp only [x, ite_eq_left huc, ite_eq_right hvc]
         omega
       · by_cases hvc : e (κ v) = c
-        · simp only [x, if_neg huc, if_pos hvc]
+        · simp only [x, ite_eq_right huc, ite_eq_left hvc]
           omega
-        · simp only [x, if_neg huc, if_neg hvc]
+        · simp only [x, ite_eq_right huc, ite_eq_right hvc]
           omega
     · intro v c
       by_cases hvc : e (κ v) = c
@@ -195,32 +195,32 @@ lemma exists_feasible_objective_le_ofRecoloring
           rw [← hvc]
           simp only [selected, Finset.mem_image, Finset.mem_univ, true_and]
           exact ⟨κ v, rfl⟩
-        simp only [x, y, if_pos hvc, if_pos hc_selected]
+        simp only [x, y, ite_eq_left hvc, ite_eq_left hc_selected]
         exact le_rfl
       · by_cases hc_selected : c ∈ selected
-        · simp only [x, y, if_neg hvc, if_pos hc_selected]
+        · simp only [x, y, ite_eq_right hvc, ite_eq_left hc_selected]
           omega
-        · simp only [x, y, if_neg hvc, if_neg hc_selected]
+        · simp only [x, y, ite_eq_right hvc, ite_eq_right hc_selected]
           exact le_rfl
     · intro v
       rw [Finset.sum_eq_single (e (κ v))]
-      · simp only [x, if_pos]
+      · simp only [x, ite_eq_left]
       · intro c hc hne
-        simp only [x, if_neg hne.symm]
+        simp only [x, ite_eq_right hne.symm]
       · intro hnot
         exact (hnot (Finset.mem_univ _)).elim
     · intro v c
       by_cases hvc : e (κ v) = c
       · right
-        simp only [x, if_pos hvc]
+        simp only [x, ite_eq_left hvc]
       · left
-        simp only [x, if_neg hvc]
+        simp only [x, ite_eq_right hvc]
     · intro c
       by_cases hc : c ∈ selected
       · right
-        simp only [y, if_pos hc]
+        simp only [y, ite_eq_left hc]
       · left
-        simp only [y, if_neg hc]
+        simp only [y, ite_eq_right hc]
   have hobjective : objective y = (selected.card : ℤ) := by
     -- The objective counts the image of the source palette embedding.
     rw [objective_def]
@@ -242,7 +242,7 @@ lemma chromaticNumber_le_objective_of_feasible
   rw [feasible_iff] at hxy
   have hindependent : ∀ c : C, G.IsIndepSet {v : V | x v c = 1} := by
     intro c u hu v hv huv hadj
-    simp only [Set.mem_setOf_eq] at hu hv
+    simp only [Set.mem_ofPred_eq] at hu hv
     have hadjacent := hxy.1 u v hadj c
     rw [hu, hv] at hadjacent
     omega
@@ -306,7 +306,7 @@ theorem nodeColoring_optimalValue_eq_chromaticNumber
   classical
   -- Embed an optimal palette into the vertex-sized palette used by the formulation.
   have hcard : ENat.toNat G.chromaticNumber ≤ Fintype.card V :=
-    ENat.toNat_le_of_le_coe G.chromaticNumber_le_card
+    ENat.toNat_le_of_le_natCast G.chromaticNumber_le_card
   have hfin_card :
       Fintype.card (Fin (ENat.toNat G.chromaticNumber)) ≤
         Fintype.card (Fin (Fintype.card V)) := by

@@ -21,7 +21,6 @@ morphism from the canonical first principal-parts sequence to the restricted tar
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

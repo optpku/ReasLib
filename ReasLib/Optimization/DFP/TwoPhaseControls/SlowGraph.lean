@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
 public import Mathlib.Analysis.Asymptotics.Lemmas
+import Mathlib.Analysis.Asymptotics.Prod
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 
@@ -151,7 +152,7 @@ theorem path_sub_jet_isBigO (graph : SlowGraph) :
     Asymptotics.isBigO_zero (fun ε : ℝ ↦ ε ^ 5) (𝓝 0)
   have hcoordinates :=
     hscale.prod_left (graph.shapeRemainder.prod_left graph.highRemainder)
-  simpa [path_apply, slowGraphJetPath_apply] using hcoordinates
+  simpa only [path_apply, slowGraphJetPath_apply, Prod.mk_sub_mk, sub_self] using hcoordinates
 
 end SlowGraph
 

@@ -50,7 +50,9 @@ instance instIsClosedImmersionSpecialFiber
   letI : IsClosedImmersion
       ((Spec (CommRingCat.of R)).fromSpecResidueField (IsLocalRing.closedPoint R)) :=
     isClosed_singleton_iff_isClosedImmersion.mp (IsLocalRing.isClosed_singleton_closedPoint R)
-  exact MorphismProperty.pullback_fst _ _ inferInstance
+  change IsClosedImmersion (Limits.pullback.fst f
+    ((Spec (CommRingCat.of R)).fromSpecResidueField (IsLocalRing.closedPoint R)))
+  infer_instance
 
 /-- The subscheme cut out by the special-fibre ideal is canonically isomorphic to the fibre. -/
 noncomputable def specialFiberIso

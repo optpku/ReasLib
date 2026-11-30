@@ -173,7 +173,7 @@ theorem statePeriod_eq_setGcd [DiscreteMeasurableSpace E]
       · intro _
         simp
       · intro _
-        simp only [T, Set.mem_setOf_eq]
+        simp only [T, Set.mem_ofPred_eq]
         intro n hn
         simp [Set.mem_singleton_iff.mp (hS_zero hn)]
     have hT_not_bddAbove : ¬ BddAbove T := by

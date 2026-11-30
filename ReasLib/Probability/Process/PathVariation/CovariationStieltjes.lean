@@ -338,7 +338,7 @@ private theorem setIntegral_dyadicPrefixStaircase_eq_massSum
                 (Set.Icc (0 : ℝ) (dyadicPartitionSequence n (i + 1) : ℝ))
                 (fun _ ↦ (1 : ℝ)) s)
         ν := by
-    exact integrable_finset_sum _ htermInt
+    exact integrable_finsetSum _ htermInt
   have hτ :
       ∀ i ∈ Finset.range (N - 1),
         (dyadicPartitionSequence n (i + 1) : ℝ) ≤ T := by
@@ -427,7 +427,7 @@ private theorem setIntegral_dyadicPrefixStaircase_eq_massSum
                 Set.indicator
                   (Set.Icc (0 : ℝ) (dyadicPartitionSequence n (i + 1) : ℝ))
                   (fun _ ↦ (1 : ℝ)) s ∂ν := by
-            rw [integral_finset_sum _ htermInt]
+            rw [integral_finsetSum _ htermInt]
     _ = cLast * μ.real (Set.Icc (0 : ℝ) T) +
           Finset.sum (Finset.range (N - 1)) fun i ↦
             coeff i * μ.real (Set.Icc (0 : ℝ) (dyadicPartitionSequence n (i + 1) : ℝ)) := by

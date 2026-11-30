@@ -57,25 +57,36 @@ theorem wrightFrequency_nonneg (i : Fin (N + 1)) :
 
 /-- In the finite Wright–Fisher model with population size `N`, the next generation count
 from a state with type-`A` frequency `x = i / N` has the binomial law
-`PMF.binomial x N`. This gives the one-step transition matrix on the finite state space
-`Fin (N + 1)`. -/
+`binomial N x`. Its singleton masses give the one-step transition matrix on the finite state
+space `Fin (N + 1)`. -/
 @[expose] def wrightTransitionMatrix : Fin (N + 1) → Fin (N + 1) → ℝ≥0∞ :=
   fun i j ↦
-    PMF.binomial (Real.toNNReal (wrightFrequency N i)) (wrightFrequency_le_one N i) N j
+    binomial (N : ℕ)
+      ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
+        Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩ {(j : ℕ)}
 
 /-- Expanding `wrightTransitionMatrix` gives the canonical binomial row law of Wright's model. -/
 theorem wrightTransitionMatrix_apply (i j : Fin (N + 1)) :
     wrightTransitionMatrix N i j =
-      PMF.binomial (Real.toNNReal (wrightFrequency N i)) (wrightFrequency_le_one N i) N j :=
+      binomial (N : ℕ)
+        ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
+          Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩ {(j : ℕ)} :=
   rfl
 
 /-- The Wright transition matrix is stochastic. -/
 theorem wrightTransitionMatrix_isStochasticMatrix :
     IsStochasticMatrix (wrightTransitionMatrix N) := by
   intro i
-  simpa [wrightTransitionMatrix_apply] using
-    (PMF.tsum_coe
-      (PMF.binomial (Real.toNNReal (wrightFrequency N i)) (wrightFrequency_le_one N i) N))
+  let p : I :=
+    ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
+      Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩
+  change (∑' j : Fin (N + 1), binomial (N : ℕ) p {(j : ℕ)}) = 1
+  rw [tsum_fintype,
+    Fin.sum_univ_eq_sum_range (fun k : ℕ ↦ binomial (N : ℕ) p {k}) (N + 1),
+    Nat.range_succ_eq_Iic]
+  have h : binomial (N : ℕ) p Set.univ = 1 := measure_univ
+  rw [binomial_eq_sum_dirac, Measure.finsetSum_apply] at h
+  simpa only [binomial_singleton, Measure.smul_apply, smul_eq_mul, measure_univ, mul_one] using h
 
 /-- The binomial transition rows of the Wright–Fisher model define a Markov kernel. -/
 instance instIsMarkovKernelWrightTransitionMatrix :
@@ -122,7 +133,6 @@ lemma wrightFrequencyMeanStep (i : Fin (N + 1)) :
             ((b : ℝ) / N) := by
     refine Finset.sum_congr rfl ?_
     intro b hb
-    have hb_le : (b : ℕ) ≤ N := Nat.le_of_lt_succ b.2
     have hprob :
         (wrightTransitionMatrix N i b).toReal =
           (Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ)) := by
@@ -130,8 +140,7 @@ lemma wrightFrequencyMeanStep (i : Fin (N + 1)) :
           wrightTransitionMatrix N i b =
             ENNReal.ofReal
               ((Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ))) := by
-        simpa [wrightTransitionMatrix_apply, mul_comm, mul_left_comm, mul_assoc] using
-          (PMF.binomial_apply_of_le (b := N) (k := (b : ℕ)) (x := x) hb_le hx).symm
+        rw [wrightTransitionMatrix_apply, binomial_singleton, hx_real]
       have hbin_nonneg :
           0 ≤ (Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ)) := by
         -- Proof comment: rewrite the pmf mass through `ENNReal.toReal_ofReal` using the shared
@@ -202,7 +211,6 @@ lemma wrightEndpointDefectStep (i : Fin (N + 1)) :
             (((b : ℝ) / N) * (1 - (b : ℝ) / N)) := by
     refine Finset.sum_congr rfl ?_
     intro b hb
-    have hb_le : (b : ℕ) ≤ N := Nat.le_of_lt_succ b.2
     have hprob :
         (wrightTransitionMatrix N i b).toReal =
           (Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ)) := by
@@ -210,8 +218,7 @@ lemma wrightEndpointDefectStep (i : Fin (N + 1)) :
           wrightTransitionMatrix N i b =
             ENNReal.ofReal
               ((Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ))) := by
-        simpa [wrightTransitionMatrix_apply, mul_comm, mul_left_comm, mul_assoc] using
-          (PMF.binomial_apply_of_le (b := N) (k := (b : ℕ)) (x := x) hb_le hx).symm
+        rw [wrightTransitionMatrix_apply, binomial_singleton, hx_real]
       have hbin_nonneg :
           0 ≤ (Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ)) := by
         -- Proof comment: the same nonnegativity bridge handles the second-moment normalization.
@@ -550,7 +557,9 @@ theorem wrightFrequency_ae_tendsto_limitProcess
   have hLp :
       eLpNorm (M n) 1 (P i : Measure Ω) ≤
         (P i : Measure Ω) Set.univ ^ ((1 : ℝ≥0∞).toReal)⁻¹ * ENNReal.ofReal 1 :=
-    eLpNorm_le_of_ae_bound (f := M n) (μ := (P i : Measure Ω)) (p := 1) (C := 1) hbound
+    eLpNorm_le_of_ae_bound (f := M n) (μ := (P i : Measure Ω)) (p := 1) (C := 1)
+      (integrableWrightFrequencyProcess (N := N) (P := P) (X := X) i n).aestronglyMeasurable
+      hbound
   simpa using hLp
 
 /-- The `n`-time expectation of the defect polynomial is the geometric

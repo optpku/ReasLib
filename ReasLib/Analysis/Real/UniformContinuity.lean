@@ -257,11 +257,11 @@ lemma uniformContinuousOn_extend_to_Icc {a b : ℝ} {f : ℝ → ℝ}
   let g : ℝ → ℝ :=
     fun x => if hx : x ∈ Set.Icc a b then ψ ⟨x, hx⟩ else f x
   have hrestrict :
-      (Set.Icc a b).restrict g = ψ := by
+      (Set.Icc a b).domRestrict g = ψ := by
     classical
     funext x
     have hx : (x : ℝ) ∈ Set.Icc a b := x.property
-    dsimp [Set.restrict, g]
+    dsimp [Set.domRestrict, g]
     by_cases hx_mem : (x : ℝ) ∈ Set.Icc a b
     · have hx_eq :
           (⟨(x : ℝ), hx_mem⟩ : Set.Icc a b) = x := by
@@ -271,8 +271,9 @@ lemma uniformContinuousOn_extend_to_Icc {a b : ℝ} {f : ℝ → ℝ}
     · exact (hx_mem hx).elim
   have hg_cont :
       ContinuousOn g (Set.Icc a b) := by
-    refine (continuousOn_iff_continuous_restrict).2 ?_
-    simpa [hrestrict] using hψ_uniform.continuous
+    refine (continuousOn_iff_continuous_domRestrict).2 ?_
+    rw [hrestrict]
+    exact hψ_uniform.continuous
   have hg_eq :
       Set.EqOn g f (Set.Ioo a b) := by
     intro x hx

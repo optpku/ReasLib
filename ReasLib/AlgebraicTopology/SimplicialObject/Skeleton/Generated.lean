@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Subobject.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.Data.Finite.Sigma
+public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

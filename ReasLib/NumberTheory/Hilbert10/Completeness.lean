@@ -12,6 +12,7 @@ public import ReasLib.NumberTheory.Hilbert10.SolvabilityReduction
 import ReasLib.NumberTheory.Diophantine.PartialRecursive
 import ReasLib.NumberTheory.Hilbert10.NormalForm
 import ReasLib.NumberTheory.Hilbert10.RepresentationReduction
+import Mathlib.Computability.Halting
 
 public section
 

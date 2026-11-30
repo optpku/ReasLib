@@ -268,7 +268,7 @@ by
           rw [hmapX]
     have hcond :
         condDistrib Y (X ∘ Prod.fst) ρ =ᵐ[ρ.map (X ∘ Prod.fst)] Kernel.signedBernoulli :=
-      condDistrib_ae_eq_of_measure_eq_compProd (X ∘ Prod.fst) hY_meas.aemeasurable hpair
+      condDistrib_ae_eq_of_measure_eq_compProd hXfst_meas.aemeasurable hY_meas.aemeasurable hpair
     have hX_bdd_map : ∀ᵐ x ∂ρ.map (X ∘ Prod.fst), |x| ≤ 1 := by
       rw [hmapX]
       have habs_meas : MeasurableSet {x : ℝ | |x| ≤ 1} := by

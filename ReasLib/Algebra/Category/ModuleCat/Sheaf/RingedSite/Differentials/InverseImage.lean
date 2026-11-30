@@ -68,6 +68,11 @@ theorem comparisonSection_add (phi : O₁ ⟶ O₂) {U : Cᵒᵖ}
 /-- The pulled universal differential satisfies the Leibniz rule. -/
 theorem comparisonSection_mul (phi : O₁ ⟶ O₂) {U : Cᵒᵖ}
     (x y : O₂.obj.obj U) :
+    let P := ((SheafOfModules.pushforward
+      (InverseImage.structureMap (J := J) (K := K) F O₂)).obj
+      (relativeDifferentials
+        ((InverseImage.ringPullback (J := J) (K := K) F).map phi))).val.obj U
+    letI : Module (O₂.obj.obj U) P := P.isModule
     comparisonSection (J := J) (K := K) F phi (x * y) =
       x • comparisonSection (J := J) (K := K) F phi y +
         y • comparisonSection (J := J) (K := K) F phi x :=

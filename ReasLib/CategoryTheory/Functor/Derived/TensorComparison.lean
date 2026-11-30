@@ -127,7 +127,6 @@ theorem targetCounit_app
       TX.map (Prod.mkHom (εP.app X.1) (εP.app X.2)) ≫
         εTX.app ((P.prod P).obj X) := by
   rw [targetCounit, LeftDerived.Composition.iteratedCounit_app, pairCounit_app]
-  rfl
 
 /-- A natural transformation between the two iterated derived models is a tensor comparison
 when it identifies their counits through the inverse raw tensorator.  This predicate is the

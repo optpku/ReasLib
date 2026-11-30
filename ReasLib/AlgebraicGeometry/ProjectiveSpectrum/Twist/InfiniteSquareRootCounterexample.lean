@@ -312,7 +312,8 @@ theorem degreeZeroAlgebraMap_bijective :
     have h := congrArg (fun a : DegreeZeroRing k ↦ augmentation a.1) hxy
     change augmentation (Ideal.Quotient.mk (ideal k) (C x)) =
       augmentation (Ideal.Quotient.mk (ideal k) (C y)) at h
-    simpa [augmentation] using h
+    change constantCoeff (C x : PolynomialRing k) = constantCoeff (C y) at h
+    simpa using h
   · intro x
     obtain ⟨⟨p, hp⟩, hx⟩ := GradedAlgebra.Quotient.exists_rep_of_mem_grading
       (polynomialGrading k) (ideal k) x
@@ -321,7 +322,7 @@ theorem degreeZeroAlgebraMap_bijective :
       intro d
       by_cases hd : d = 0
       · subst d
-        simpa using (congrFun MvPolynomial.constantCoeff_eq p).symm
+        simpa using (MvPolynomial.constantCoeff_eq p).symm
       · have hw : Finsupp.weight weight d ≠ 0 := by
           intro hw
           apply hd
@@ -403,6 +404,9 @@ noncomputable def vChartAwayMap : VChartRing k →ₐ[k] VChartAwayRing k :=
       exact RingHom.mem_ker.2
         (vChartPolynomialMap_relation_eq_zero k n))) ha)
 
+private theorem vChartAwayMap_quotientMap (p : VChartPolynomialRing k) :
+    vChartAwayMap k (vChartQuotientMap k p) = vChartPolynomialMap k p := rfl
+
 /-- Dehomogenizing at `v` gives an explicit algebra homomorphism from the homogeneous
 localization to the affine-chart presentation. -/
 noncomputable def vChartAwayInverseMap :
@@ -470,14 +474,18 @@ mutually inverse. -/
 theorem vChartAwayMaps_inverse :
     Function.LeftInverse (vChartAwayInverseMap k) (vChartAwayMap k) ∧
       Function.LeftInverse (vChartAwayMap k) (vChartAwayInverseMap k) := by
+  let D : PolynomialRing k →ₐ[k] VChartRing k := MvPolynomial.aeval (fun i ↦
+    match i with
+    | .u => vChartQuotientMap k (vChartT k)
+    | .v => 1
+    | .z n => vChartQuotientMap k (vChartZ k n))
   have hleft : (vChartAwayInverseMap k).comp (vChartAwayMap k) =
       AlgHom.id k (VChartRing k) := by
     apply Ideal.Quotient.algHom_ext
     ext i
-    simp only [AlgHom.comp_apply, AlgHom.id_apply, vChartAwayMap,
-      Ideal.Quotient.liftₐ_apply, Ideal.Quotient.mkₐ_eq_mk,
-      Ideal.Quotient.lift_mk, AlgHom.coe_toRingHom,
-      vChartPolynomialMap, MvPolynomial.aeval_X]
+    change vChartAwayInverseMap k (vChartAwayMap k (vChartQuotientMap k (X i))) =
+      vChartQuotientMap k (X i)
+    rw [vChartAwayMap_quotientMap, vChartPolynomialMap, MvPolynomial.aeval_X]
     cases i with
     | t =>
       change vChartAwayInverseMap k (vChartAwayT k) = vChartQuotientMap k (vChartT k)
@@ -485,21 +493,20 @@ theorem vChartAwayMaps_inverse :
       change IsLocalization.lift _ (vChartAwayT k).val = _
       rw [vChartAwayT, HomogeneousLocalization.Away.val_mk,
         Localization.mk_eq_mk', IsLocalization.lift_mk'_spec]
-      simp [quotientU, quotientV, quotientMap, u, v]
+      simp only [Subtype.coe_mk, map_pow]
+      change D (u k) = D (v k) ^ 1 * vChartQuotientMap k (vChartT k)
+      simp [D, u, v]
     | z n =>
       change vChartAwayInverseMap k (vChartAwayZ k n) = vChartQuotientMap k (vChartZ k n)
       dsimp only [vChartAwayInverseMap, IsLocalization.Away.liftAlgHom]
       change IsLocalization.lift _ (vChartAwayZ k n).val = _
       rw [vChartAwayZ, HomogeneousLocalization.Away.val_mk,
         Localization.mk_eq_mk', IsLocalization.lift_mk'_spec]
-      simp [quotientZ, quotientV, quotientMap, z, v]
+      simp only [Subtype.coe_mk, map_pow]
+      change D (z k n) = D (v k) ^ (n + 1) * vChartQuotientMap k (vChartZ k n)
+      simp [D, z, v]
   have hsurj : Function.Surjective (vChartAwayMap k) := by
     let S := Localization.Away (quotientV k)
-    let D : PolynomialRing k →ₐ[k] VChartRing k := MvPolynomial.aeval (fun i ↦
-      match i with
-      | .u => vChartQuotientMap k (vChartT k)
-      | .v => 1
-      | .z n => vChartQuotientMap k (vChartZ k n))
     let α : PolynomialRing k →+* S :=
       (algebraMap (Ring k) S).comp (quotientMap k).toRingHom
     let β : PolynomialRing k →+* S :=
@@ -527,12 +534,12 @@ theorem vChartAwayMaps_inverse :
       rw [← Localization.mk_one_eq_algebraMap, Localization.mk_eq_mk_iff]
       exact Localization.r_of_eq (by simp)
     have hβu : β (u k) = (vChartAwayT k).val := by
-      simp [S, β, D, u, vChartAwayMap, vChartQuotientMap, vChartPolynomialMap,
-        vChartT, vChartAwayGenerator, HomogeneousLocalization.algebraMap_apply]
+      change (vChartAwayMap k (D (u k))).val = (vChartAwayT k).val
+      simp [D, u, vChartAwayMap_quotientMap, vChartPolynomialMap, vChartT, vChartAwayGenerator]
     have hβv : β (v k) = 1 := by simp [β, D, v]
     have hβz (n : ℕ) : β (z k n) = (vChartAwayZ k n).val := by
-      simp [S, β, D, z, vChartAwayMap, vChartQuotientMap, vChartPolynomialMap,
-        vChartZ, vChartAwayGenerator, HomogeneousLocalization.algebraMap_apply]
+      change (vChartAwayMap k (D (z k n))).val = (vChartAwayZ k n).val
+      simp [D, z, vChartAwayMap_quotientMap, vChartPolynomialMap, vChartZ, vChartAwayGenerator]
     have hX (i : Variable) : α (X i) = β (X i) * b ^ weight i := by
       cases i with
       | u =>
@@ -685,7 +692,9 @@ theorem vChartRing_not_finiteType :
     simp [g, hine]
   have heps : (DualNumber.eps : DualNumber k) = 0 := by
     have he := AlgHom.congr_fun heq (vChartQuotientMap k (vChartZ k n))
-    simpa [φ, ψ, vChartQuotientMap, vChartZ, g] using he
+    change MvPolynomial.aeval g (X (VChartVariable.z n)) =
+      MvPolynomial.aeval (fun _ : VChartVariable ↦ (0 : DualNumber k)) (X (VChartVariable.z n)) at he
+    simpa [g] using he
   have he := congrArg TrivSqZeroExt.snd heps
   simpa using he
 

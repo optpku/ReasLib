@@ -79,10 +79,12 @@ theorem extension_ker (I : Ideal R) :
 canonically `I / I²`. -/
 @[stacks 04ED "kernel of the canonical quotient extension"]
 noncomputable def kernelEquiv (I : Ideal R) :
-    (extension I).ker ≃ₗ[R] I.Cotangent :=
-  ((LinearEquiv.ofEq (extension I).ker I.cotangentIdeal
-      (extension_ker I)).restrictScalars R).trans
-    I.cotangentEquivIdeal.symm
+    (extension I).ker ≃ₗ[R] I.Cotangent := by
+  let K : Ideal (R ⧸ I ^ 2) := RingHom.ker (factor I).toRingHom
+  change K ≃ₗ[R] I.Cotangent
+  let e : K ≃ₗ[R ⧸ I ^ 2] I.cotangentIdeal :=
+    LinearEquiv.ofEq K I.cotangentIdeal (factor_ker I)
+  exact (e.restrictScalars R).trans I.cotangentEquivIdeal.symm
 
 private theorem algebraMap_eq_zero_of_mem_sq
     (I : Ideal R) {A : Type*} [CommRing A] [Algebra R A]
@@ -145,17 +147,12 @@ square-zero kernel equivalence; it does not choose a presentation or a basis. -/
 @[stacks 04ED "cotangent module of the canonical quotient extension"]
 noncomputable def cotangentEquiv (I : Ideal R) :
     (extension I).Cotangent ≃ₗ[R ⧸ I] I.Cotangent := by
-  let P : Algebra.Extension R (R ⧸ I) := extension I
-  have hker : P.ker = I.cotangentIdeal := by
-    simpa [P] using extension_ker I
-  have hsq : P.ker ^ 2 = ⊥ := by
-    rw [hker]
+  have hsq : (extension I).ker ^ 2 = ⊥ := by
+    rw [extension_ker]
     exact I.cotangentIdeal_square
-  let e : I.Cotangent ≃ₗ[R] P.Cotangent :=
-    I.cotangentEquivIdeal |>.trans
-      ((LinearEquiv.ofEq I.cotangentIdeal P.ker hker.symm).restrictScalars R) |>.trans
-      ((P.kerCotangentEquiv hsq).restrictScalars R)
-  exact (e.extendScalarsOfSurjective Ideal.Quotient.mk_surjective).symm
+  let e : (extension I).Cotangent ≃ₗ[R] (extension I).ker :=
+    ((extension I).kerCotangentEquiv hsq).symm.restrictScalars R
+  exact (e.trans (kernelEquiv I)).extendScalarsOfSurjective Ideal.Quotient.mk_surjective
 
 /-- The cotangent comparison sends a kernel generator to its canonical class
 in `I / I²`. -/
@@ -165,9 +162,10 @@ theorem cotangentEquiv_mk (I : Ideal R) (x : (extension I).ker) :
   have hsq : (extension I).ker ^ 2 = ⊥ := by
     rw [extension_ker]
     exact I.cotangentIdeal_square
-  simp [cotangentEquiv, kernelEquiv]
-  congr 2
-  exact (extension I).kerCotangentEquiv_symm_mk hsq x
+  change kernelEquiv I
+    (((extension I).kerCotangentEquiv hsq).symm (Algebra.Extension.Cotangent.mk x)) =
+      kernelEquiv I x
+  exact congrArg (kernelEquiv I) ((extension I).kerCotangentEquiv_symm_mk hsq x)
 
 /-- The inverse cotangent comparison represents a class in `I / I²` by the
 corresponding kernel generator. -/

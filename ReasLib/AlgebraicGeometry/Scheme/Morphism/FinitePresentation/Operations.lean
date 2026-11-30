@@ -31,7 +31,8 @@ theorem locallyOfFinitePresentation_pullback_snd
     {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (hf : LocallyOfFinitePresentation f) :
     LocallyOfFinitePresentation (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
+    (IsPullback.of_hasPullback f g) hf
 
 /-- Finite-presentation scheme morphisms form a morphism property stable under composition. -/
 instance finitePresentation_isStableUnderComposition :
@@ -78,7 +79,8 @@ theorem FinitePresentation.pullback_fst
     {X S S' : Scheme.{u}} (f : X ⟶ S) {g : S' ⟶ S}
     (hg : FinitePresentation g) :
     FinitePresentation (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g hg
+  MorphismProperty.of_isPullback (P := @FinitePresentation)
+    (IsPullback.of_hasPullback f g).flip hg
 
 /-- Pulling a finite-presentation right morphism back along an arbitrary morphism gives a
 finite-presentation left projection. -/
@@ -93,7 +95,8 @@ theorem FinitePresentation.pullback_snd
     {X S S' : Scheme.{u}} {f : X ⟶ S}
     (hf : FinitePresentation f) (g : S' ⟶ S) :
     FinitePresentation (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  MorphismProperty.of_isPullback (P := @FinitePresentation)
+    (IsPullback.of_hasPullback f g) hf
 
 /-- every base change of a finite-presentation scheme morphism is of finite
 presentation. -/

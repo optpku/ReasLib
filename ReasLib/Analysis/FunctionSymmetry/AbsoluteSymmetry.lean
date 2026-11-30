@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Data.EReal.Basic
 public import ReasLib.Data.Fin.Rearrangement
 public import ReasLib.Analysis.Convex.ProperFunction

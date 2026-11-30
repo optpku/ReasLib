@@ -335,13 +335,13 @@ theorem callState_state1 (n a : ℕ) :
   by_cases hrng : ∃ i, r = embedF k k' i
   · obtain ⟨i, rfl⟩ := hrng
     rw [callState_apply embedF_injective]
-    simp only [state2, if_neg (Ne.symm (zero_ne_embedF i))]
+    simp only [state2, ite_eq_right (Ne.symm (zero_ne_embedF i))]
     by_cases hi : i = 0
     · subst hi; simp
-    · rw [if_neg fun h => hi (embedF_injective h), unaryConfig_of_ne hi]
+    · rw [ite_eq_right fun h => hi (embedF_injective h), unaryConfig_of_ne hi]
   · push Not at hrng
     rw [callState_of_not_mem _ _ hrng]
-    simp only [state1, state2, if_neg (hrng 0)]
+    simp only [state1, state2, ite_eq_right (hrng 0)]
 
 /-- Calling the second embedded machine transforms the second interface state. -/
 theorem callState_state3 (n a b : ℕ) :
@@ -351,14 +351,14 @@ theorem callState_state3 (n a b : ℕ) :
   by_cases hrng : ∃ j, r = embedG k k' j
   · obtain ⟨j, rfl⟩ := hrng
     rw [callState_apply embedG_injective]
-    simp only [state4, if_neg (Ne.symm (zero_ne_embedG j)),
-      if_neg (embedP_ne_embedG 0 j).symm]
+    simp only [state4, ite_eq_right (Ne.symm (zero_ne_embedG j)),
+      ite_eq_right (embedP_ne_embedG 0 j).symm]
     by_cases hj : j = 0
     · subst hj; simp
-    · rw [if_neg fun h => hj (embedG_injective h), unaryConfig_of_ne hj]
+    · rw [ite_eq_right fun h => hj (embedG_injective h), unaryConfig_of_ne hj]
   · push Not at hrng
     rw [callState_of_not_mem _ _ hrng]
-    simp only [state3, state4, if_neg (hrng 0)]
+    simp only [state3, state4, ite_eq_right (hrng 0)]
 
 
 /-! ### Pairing and cleanup phases

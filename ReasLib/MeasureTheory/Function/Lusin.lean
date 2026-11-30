@@ -419,7 +419,7 @@ lemma MeasureTheory.aemeasurable_of_forall_exists_isCompact_continuousOn_compl_l
       exact (hKcont n).measurable_piecewise continuousOn_const (hKmeas n)
     have hg_eq : g =ᵐ[μ.restrict (K n)] f := by
       simpa [g] using
-        (piecewise_ae_eq_restrict (hKmeas n) :
+        (piecewise_ae_eq_restrict (hKmeas n).nullMeasurableSet :
           Set.piecewise (K n) f (fun _ ↦ (0 : ℝ)) =ᵐ[μ.restrict (K n)] f)
     exact ⟨g, hg_meas, hg_eq.symm⟩
   have hAcompl_zero : μ Aᶜ = 0 := by
@@ -494,7 +494,7 @@ lemma MeasureTheory.aemeasurable_of_forall_exists_isClosed_continuousOn_compl_lt
       exact (hFcont n).measurable_piecewise continuousOn_const (hFmeas n)
     have hg_eq : g =ᵐ[μ.restrict (F n)] f := by
       simpa [g] using
-        (piecewise_ae_eq_restrict (hFmeas n) :
+        (piecewise_ae_eq_restrict (hFmeas n).nullMeasurableSet :
           Set.piecewise (F n) f (fun _ ↦ (0 : ℝ)) =ᵐ[μ.restrict (F n)] f)
     exact ⟨g, hg_meas, hg_eq.symm⟩
   have hAcompl_ne_top : μ Aᶜ ≠ ⊤ := by

@@ -1124,7 +1124,7 @@ theorem euclideanRelativeInterior_mem_iff_relativeInterior_section (m p : Nat)
       simpa [hriD] using this
     have hMmem : e (y, z) ∈ (M : Set _) := by
       have : e (y, z) ∈ {w | P w = y} := by
-        simpa [Set.mem_setOf_eq] using hP
+        simpa [Set.mem_ofPred_eq] using hP
       simpa [hMset] using this
     have hM_nonempty :
         ((M : Set _) ∩ euclideanRelativeInterior (m + p) C).Nonempty := by
@@ -1158,7 +1158,7 @@ theorem euclideanRelativeInterior_mem_iff_relativeInterior_section (m p : Nat)
     rcases hyD' with ⟨x, hxC, hxP⟩
     have hxM : x ∈ (M : Set _) := by
       have : x ∈ {w | P w = y} := by
-        simpa [Set.mem_setOf_eq] using hxP
+        simpa [Set.mem_ofPred_eq] using hxP
       simpa [hMset] using this
     have hM_nonempty :
         ((M : Set _) ∩ euclideanRelativeInterior (m + p) C).Nonempty := by

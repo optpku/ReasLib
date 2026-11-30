@@ -63,10 +63,11 @@ noncomputable abbrev ringSheafOfCommPullbackIso
     let hP :
         P ⋙ forget₂ CommRingCat RingCat.{u} ≅
           (TopCat.Presheaf.pullback RingCat.{u} f).obj RO.1 := by
-      simpa [P, RO, TopCat.Presheaf.pullback] using
-        ((Functor.lanCompIsoOfPreserves
-          (L := (Opens.map f).op)
-          (G := forget₂ CommRingCat RingCat.{u})).app O.1)
+      change P ⋙ forget₂ CommRingCat RingCat.{u} ≅
+        (TopCat.Presheaf.pullback RingCat.{u} f).obj (O.1 ⋙ forget₂ CommRingCat RingCat.{u})
+      exact (Functor.lanCompIsoOfPreserves
+        (L := (Opens.map f).op)
+        (G := forget₂ CommRingCat RingCat.{u})).app O.1
     exact (presheafToSheaf (Opens.grothendieckTopology Y) RingCat.{u}).mapIso hP
   (sheafCompose (Opens.grothendieckTopology Y) (forget₂ CommRingCat RingCat.{u})).mapIso
       ((TopCat.Sheaf.pullbackIso CommRingCat.{u} f).app O) ≪≫

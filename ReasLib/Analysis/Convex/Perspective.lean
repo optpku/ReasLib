@@ -564,7 +564,6 @@ theorem perspectiveTransform_convexOn
       have hmap :=
         (perspectiveTransform_isPositivelyHomogeneousOn (f := f)).map_smul hx
           ⟨a, ha⟩
-      rw [NNReal.smul_def] at hmap
       change perspectiveTransform f (a • x) = Real.rpow a 1 • perspectiveTransform f x at hmap
       exact le_of_eq <| by
         simpa [Real.rpow_one, smul_eq_mul, perspectiveTransform_zero] using hmap
@@ -574,7 +573,6 @@ theorem perspectiveTransform_convexOn
     have hmap :=
       (perspectiveTransform_isPositivelyHomogeneousOn (f := f)).map_smul hy
         ⟨b, hb⟩
-    rw [NNReal.smul_def] at hmap
     change perspectiveTransform f (b • y) = Real.rpow b 1 • perspectiveTransform f y at hmap
     exact le_of_eq <| by
       simpa [Real.rpow_one, smul_eq_mul, perspectiveTransform_zero] using hmap

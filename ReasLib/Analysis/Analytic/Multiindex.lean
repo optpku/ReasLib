@@ -43,7 +43,7 @@ private lemma exists_multilinear_monomial {I : Type*} [Fintype I] {m : I → ℕ
     simp only [M, ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousMultilinearMap.mkPiAlgebra_apply, ContinuousLinearMap.proj_apply,
       norm_prod, one_mul]
-    exact Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _) (fun k _ ↦ norm_le_pi_norm (input k) _)
+    exact Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun k _ ↦ norm_le_pi_norm (input k) _)
   · -- Reindex the diagonal product by coordinates and their multiplicities.
     simp only [M, ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousMultilinearMap.mkPiAlgebra_apply, ContinuousLinearMap.proj_apply]
@@ -89,7 +89,7 @@ private lemma hasFPowerSeriesOnUnitPolydisc {I : Type*} [Fintype I] (a : (I → 
     have hTerm : Summable fun m ↦ ‖a m * ∏ i, x i ^ m i‖ := by
       refine ha.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun m ↦ ?_)
       rw [norm_mul, Real.norm_eq_abs (a m), norm_prod]
-      refine mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one (fun _ _ ↦ norm_nonneg _) ?_)
+      refine mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) ?_)
       exact fun i _ ↦ norm_pow_le _ _ |>.trans (pow_le_one₀ (norm_nonneg _)
         ((norm_le_pi_norm x i).trans hSmall.le))
     -- Absolute convergence permits regrouping the evaluation by degree.
@@ -137,7 +137,7 @@ lemma summable_norm_eval {I : Type*} [Fintype I] {radius x : I → ℝ}
   -- Compare powers in each coordinate before taking the product.
   refine hs.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun m ↦ ?_)
   rw [norm_mul, Real.norm_eq_abs (coeff m), norm_prod]
-  refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _) ?_) (abs_nonneg _)
+  refine mul_le_mul_of_nonneg_left (Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) ?_) (abs_nonneg _)
   exact fun i _ ↦ (norm_pow_le _ _).trans (pow_le_pow_left₀ (abs_nonneg _) (hx i) _)
 
 /-- Translating a summable multiindex subseries supported on
@@ -175,7 +175,7 @@ lemma exists_finite_orthant_expansion {I : Type*} [Fintype I] {radius : I → �
   -- Assign an admissible index to just one witnessing orthant, so overlaps do not double count.
   let select (m : I → ℕ) := if hm : m ∈ admissible then (hCover m hm).choose else 0
   have hSelect (m : I → ℕ) (hm : m ∈ admissible) : select m ∈ shifts ∧ select m ≤ m := by
-    simpa only [select, dif_pos hm] using (hCover m hm).choose_spec
+    simpa only [select, dite_eq_left hm] using (hCover m hm).choose_spec
   let assigned (s : I → ℕ) := {m | m ∈ admissible ∧ select m = s}
   let shifted (s n : I → ℕ) := (assigned s).indicator coeff (n + s)
   let quotient (s : I → ℕ) (x : I → ℝ) := ∑' n, shifted s n * ∏ i, x i ^ n i
@@ -277,7 +277,7 @@ lemma exists_summable_expansion {I : Type*} [Fintype I]
     rw [norm_mul, hProd, norm_prod]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
     calc
-      _ ≤ ∏ _ : Fin a.1, r := Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _)
+      _ ≤ ∏ _ : Fin a.1, r := Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _)
         (fun k _ ↦ hx (a.2 k))
       _ = r ^ a.1 := by simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   refine ⟨r, grouped, hr, ?_, fun x hx ↦ ?_⟩

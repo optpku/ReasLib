@@ -6,6 +6,7 @@ public import Mathlib.Probability.Martingale.Basic
 
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Probability.BorelCantelli
+import Mathlib.Probability.ConditionalExpectation
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith

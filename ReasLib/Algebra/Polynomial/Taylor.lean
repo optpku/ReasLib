@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 public import Mathlib.Algebra.Polynomial.Taylor
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 public section
 

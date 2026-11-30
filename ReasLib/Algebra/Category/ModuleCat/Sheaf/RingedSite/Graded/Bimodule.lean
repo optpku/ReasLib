@@ -47,8 +47,11 @@ structure GradedBimodule
   /-- The left graded `A`-action on local sections. -/
   leftMul :
     ∀ n m (U : Cᵒᵖ),
-      A.sections U n →ₗ[𝒪.obj.obj U]
-        toRightModule.sections U m →ₗ[𝒪.obj.obj U] toRightModule.sections U (n + m)
+      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+        inferInstanceAs (CommRing (𝒪.obj.obj U))
+      (A.obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+        (toRightModule.obj m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+          (toRightModule.obj (n + m)).val.obj U
   /-- The left action commutes with restriction. -/
   map_leftMul :
     ∀ {n m : ι} {U V : Cᵒᵖ} (f : U ⟶ V)

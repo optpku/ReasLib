@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.PNatToNat
-public import Mathlib.Data.Setoid.Partition
+public import Mathlib.Order.Setoid.Partition
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 
@@ -134,7 +134,7 @@ theorem mem_parts_ofSimpleFunc_iff {α : Type*} (f : SimpleFunc Ω α)
 private theorem measurable_blockCode (τ : Ω → Ω) (hτ : Measurable τ)
     (part : MeasurableFinpartition Ω) (n : ℕ+) :
     Measurable (fun ω : Ω ↦ fun i : Fin n ↦ (toSimpleFunc part) ((τ^[i]) ω)) := by
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact (toSimpleFunc part).measurable.comp (Measurable.iterate hτ i)
 
 set_option backward.privateInPublic true in

@@ -37,7 +37,9 @@ structure StageMap (g : K ⟶ K') (s : Stage K) (t : Stage K') where
 /-- The zero seed stage carries the zero map to the corresponding zero seed. -/
 def seedMap (g : K ⟶ K') : StageMap g (seed K) (seed K') where
   hom := 0
-  comm := by simp [seed]
+  comm := by
+    exact (HasZeroMorphisms.comp_zero (0 : (seed K).complex ⟶ (seed K').complex) K').trans
+      (HasZeroMorphisms.zero_comp (seed K).complex g).symm
 
 end PresheafOfModules.CellReplacement
 

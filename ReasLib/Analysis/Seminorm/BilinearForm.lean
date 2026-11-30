@@ -327,7 +327,7 @@ theorem dualNorm_nonneg [FiniteDimensional ℝ E]
   have hball : {x : E | B.primalSeminorm hPos x ≤ 1} =
       {x : E | A.primalSeminorm hA_pos x ≤ 1} := by
     ext x
-    simp only [Set.mem_setOf_eq, primalSeminorm_apply, hA_diag x]
+    simp only [Set.mem_ofPred_eq, primalSeminorm_apply, hA_diag x]
   have hdual_eq : B.dualNorm hPos s = A.dualNorm hA_pos s := by
     rw [B.dualNorm_eq_sSup_primalUnitBall, A.dualNorm_eq_sSup_primalUnitBall, hball]
   -- Switch to the symmetric associated form, where the inverse-pairing formula gives

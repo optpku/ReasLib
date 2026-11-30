@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Finite
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
@@ -386,8 +386,9 @@ public lemma liftedBridgeMatrix_apply
       | none => 1
       | some u' => if u' = u then -2 else 0
     (B * Z * B.conjTranspose) u v = 1 - 2 * χ u - 2 * χ v + 4 * Z (some u) (some v) := by
-  classical
-  simp [Matrix.mul_apply, Fintype.sum_option]
+  intro B
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial, Fintype.sum_option]
+  simp only [B, one_mul, mul_one, ite_mul, mul_ite, zero_mul, mul_zero, Fintype.sum_ite_eq']
   rw [max_cut_sdp'_feasible.apply_none_none hZ, max_cut_sdp'_feasible.apply_some_none hZ u,
     max_cut_sdp'_feasible.apply_none_some hZ v]
   ring
@@ -422,8 +423,13 @@ public lemma goemansWilliamsonLiftedDecomposition_apply
       | some _, none => (1 / 2 : ℝ)
       | some u, some v => (1 + X u v) / 4
     Z i j = (Matrix.vecMulVec a a + (1 / 4 : ℝ) • (E * X * E.conjTranspose)) i j := by
-  cases i <;> cases j <;> simp [Matrix.vecMulVec_apply, Matrix.mul_apply, Fintype.sum_option]
-  ring_nf
+  intro a E Z
+  cases i <;> cases j <;>
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, star_trivial, smul_eq_mul] <;>
+    simp only [a, E, Z, ite_mul, mul_ite, one_mul, mul_one, zero_mul, mul_zero,
+      Finset.sum_const_zero, Fintype.sum_ite_eq, Fintype.sum_ite_eq', add_zero] <;>
+    ring
 
 /-- the lifted witness reconstructed from a Goemans-Williamson matrix
 preserves each edge term. -/

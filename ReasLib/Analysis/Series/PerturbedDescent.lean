@@ -48,7 +48,7 @@ private lemma perturbed_descent_gronwall_bound
         exact_mod_cast hstep_nn
       have hprod_ge_one :
           1 ≤ (∏ i ∈ Finset.range (n + 1), (1 + (γ i : ℝ))) := by
-        refine Finset.one_le_prod ?_
+        refine Finset.one_le_prod₀ ?_
         intro i hi
         have hγi_nonneg : 0 ≤ (γ i : ℝ) := by positivity
         linarith

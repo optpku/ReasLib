@@ -63,7 +63,7 @@ theorem is_l_smooth_on.strongConvex_gradient_pairing (hf : is_l_smooth_on f univ
       nlinarith [hmul]
     · have hs := (strongConvexOn_iff_monotone_fderiv convex_univ
         (fun z _ ↦ (hd z).hasGradientAt.hasFDerivAt)).mp hsc x (mem_univ x) y (mem_univ y)
-      simp only [ContinuousLinearMap.sub_apply, toDual_apply_apply, ← inner_sub_left] at hs
+      simp only [sub_apply, toDual_apply_apply, ← inner_sub_left] at hs
       have hco := (is_l_smooth_on_univ_iff_gradient_cocoercive hc hL).mp hf
       have hdiv : ‖gradient f x-gradient f y‖^2 / (L : ℝ) ≤
           inner ℝ (gradient f x-gradient f y) (x-y) := by

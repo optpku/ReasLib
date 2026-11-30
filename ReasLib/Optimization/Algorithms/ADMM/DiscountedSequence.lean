@@ -94,7 +94,7 @@ theorem complexLp_add {m : ℕ} (α : ℝ) (x y : ℕ → Fin m → ℝ)
     simp only [complexSequence_nat, Pi.add_apply, mul_add, Complex.ofReal_add]
   | negSucc k =>
     have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
-    simp only [complexSequence, extendZero, if_neg hneg, add_zero]
+    simp only [complexSequence, extendZero, ite_eq_right hneg, add_zero]
 
 /-- The discounted bilateral embedding of a coordinate preserves pointwise subtraction. -/
 theorem complexLp_sub {m : ℕ} (α : ℝ) (x y : ℕ → Fin m → ℝ)
@@ -111,7 +111,7 @@ theorem complexLp_sub {m : ℕ} (α : ℝ) (x y : ℕ → Fin m → ℝ)
     simp only [complexSequence_nat, Pi.sub_apply, mul_sub, Complex.ofReal_sub]
   | negSucc k =>
     have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
-    simp only [complexSequence, extendZero, if_neg hneg, sub_zero]
+    simp only [complexSequence, extendZero, ite_eq_right hneg, sub_zero]
 
 /-- Real scaling of a signal becomes complex scaling by the same scalar in the discounted coordinate embedding. -/
 theorem complexLp_smul {m : ℕ} (α c : ℝ) (x : ℕ → Fin m → ℝ)
@@ -128,7 +128,7 @@ theorem complexLp_smul {m : ℕ} (α c : ℝ) (x : ℕ → Fin m → ℝ)
     ring
   | negSucc k =>
     have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
-    simp only [complexSequence, extendZero, if_neg hneg, mul_zero]
+    simp only [complexSequence, extendZero, ite_eq_right hneg, mul_zero]
 
 /-- The discounted bilateral embedding of a coordinate preserves pointwise negation. -/
 theorem complexLp_neg {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
@@ -157,7 +157,7 @@ theorem complexLp_norm_sq {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
       rw [← pow_mul, ← pow_mul, Nat.mul_comm k 2]
     | negSucc k =>
       have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
-      simp only [complexLp_apply, complexSequence, extendZero, if_neg hneg, norm_zero]
+      simp only [complexLp_apply, complexSequence, extendZero, ite_eq_right hneg, norm_zero]
       norm_num
   rw [heq, tsum_extendZero (summable_weighted_coordinate hx a)]
 

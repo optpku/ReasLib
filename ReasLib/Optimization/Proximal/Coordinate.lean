@@ -264,7 +264,7 @@ private lemma isProxPoint_eq {n : ℕ} {φ : (Fin n → ℝ) → EReal}
       (show (2 : ℝ)⁻¹ + (2 : ℝ)⁻¹ = 1 by norm_num)
   have hφmid :
       φ xm ≤ (((2 : ℝ)⁻¹ * (rx - qx) + (2 : ℝ)⁻¹ * (ry - qy) : ℝ) : EReal) := by
-    simpa only [Set.mem_setOf_eq, Prod.smul_mk, Prod.fst_add, Prod.snd_add,
+    simpa only [Set.mem_ofPred_eq, Prod.smul_mk, Prod.fst_add, Prod.snd_add,
       Prod.fst, Prod.snd, smul_eq_mul, invOf_eq_inv, div_eq_mul_inv, xm,
       add_mul] using hmepi
   -- The positive midpoint defect makes the midpoint objective strictly smaller.
@@ -323,7 +323,7 @@ theorem existsUnique_isProxPoint {n : ℕ} {φ : (Fin n → ℝ) → EReal}
   have hx₀_mem :
       x₀ ∈ {x | φ x + ((dotProduct (x - z) (x - z) / 2 : ℝ) : EReal) ≤
         (M : EReal)} := by
-    rw [Set.mem_setOf_eq, hx₀_value]
+    rw [Set.mem_ofPred_eq, hx₀_value]
   obtain ⟨x, hxsublevel, hxminSublevel⟩ :=
     LowerSemicontinuousOn.exists_isMinOn
       ⟨x₀, hx₀_mem⟩ (regularizedSublevel_isCompact hφ z M)
@@ -392,15 +392,15 @@ private lemma convexObjective_segmentBound {n : ℕ}
   -- Realize both finite values as points of the closed convex epigraph.
   have hx : (x, (φ x).toReal) ∈
       {p : (Fin n → ℝ) × ℝ | φ p.1 ≤ (p.2 : EReal)} := by
-    simp only [Set.mem_setOf_eq, EReal.coe_toReal hx_top (hφ.ne_bot x), le_refl]
+    simp only [Set.mem_ofPred_eq, EReal.coe_toReal hx_top (hφ.ne_bot x), le_refl]
   have hy : (y, (φ y).toReal) ∈
       {p : (Fin n → ℝ) × ℝ | φ p.1 ≤ (p.2 : EReal)} := by
-    simp only [Set.mem_setOf_eq, EReal.coe_toReal hy_top (hφ.ne_bot y), le_refl]
+    simp only [Set.mem_ofPred_eq, EReal.coe_toReal hy_top (hφ.ne_bot y), le_refl]
   have hweights : 1 - t + t = 1 := by
     ring
   have hconvex := hφ.epigraph_convex hx hy (sub_nonneg.mpr ht_one) ht_zero hweights
   -- Project the epigraph segment inequality to its objective coordinate.
-  simpa only [Set.mem_setOf_eq, Prod.fst_add, Prod.snd_add, Prod.smul_mk,
+  simpa only [Set.mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_mk,
     smul_eq_mul, one_mul, EReal.coe_toReal hx_top (hφ.ne_bot x),
     EReal.coe_toReal hy_top (hφ.ne_bot y)] using hconvex
 

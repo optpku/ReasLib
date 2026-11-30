@@ -45,12 +45,12 @@ public def quadratic_over_linear : ℝ × ℝ → EReal :=
 quadratic branch. -/
 public theorem quadratic_over_linear_of_pos {s t : ℝ} (ht : 0 < t) :
     quadratic_over_linear (s, t) = ((s ^ (2 : ℕ) / t : ℝ) : EReal) := by
-  rw [quadratic_over_linear, if_pos ht]
+  rw [quadratic_over_linear, ite_eq_left ht]
 
 /-- At the origin, the quadratic-over-linear function takes the value `0`. -/
 @[simp] public theorem quadratic_over_linear_zero_zero :
     quadratic_over_linear (0, 0) = 0 := by
-  rw [quadratic_over_linear, if_neg (by norm_num : ¬ 0 < (0 : ℝ)), if_pos ⟨rfl, rfl⟩]
+  rw [quadratic_over_linear, ite_eq_right (by norm_num : ¬ 0 < (0 : ℝ)), ite_eq_left ⟨rfl, rfl⟩]
 
 /-- When `t ≤ 0` and `(s, t)` is not the origin, the quadratic-over-linear function
 takes the value `⊤`. -/
@@ -60,7 +60,7 @@ public theorem quadratic_over_linear_of_nonpos_of_ne_origin {s t : ℝ} (ht : t 
   have hst' : ¬ (s = 0 ∧ t = 0) := by
     rintro ⟨rfl, rfl⟩
     exact hst rfl
-  rw [quadratic_over_linear, if_neg (not_lt_of_ge ht), if_neg hst']
+  rw [quadratic_over_linear, ite_eq_right (not_lt_of_ge ht), ite_eq_right hst']
 
 /-- The quadratic-over-linear function never takes the value `⊥`. -/
 public theorem quadratic_over_linear_ne_bot (s t : ℝ) : quadratic_over_linear (s, t) ≠ ⊥ := by

@@ -141,10 +141,10 @@ lemma RationalBasis.basisAfterUnimodular_mulTransvection_apply {n : ℕ}
   rw [B.changedMatrix_mulTransvection]
   by_cases hl : l = j
   · subst l
-    rw [if_pos rfl, B.basisAfterUnimodular_apply, B.basisAfterUnimodular_apply]
+    rw [ite_eq_left rfl, B.basisAfterUnimodular_apply, B.basisAfterUnimodular_apply]
     ext i
     simp [Matrix.col_apply, Matrix.mul_transvection_apply_same]
-  · rw [if_neg hl, B.basisAfterUnimodular_apply]
+  · rw [ite_eq_right hl, B.basisAfterUnimodular_apply]
     ext i
     simp [Matrix.col_apply, Matrix.mul_transvection_apply_of_ne, hl]
 
@@ -159,7 +159,7 @@ private lemma RationalBasis.basisAfterUnimodular_mulTransvection_sub_apply_same 
       (-q : ℝ) • B.basisAfterUnimodular U hU k := by
   -- Specialize the column-update formula and cancel the unchanged column.
   rw [B.basisAfterUnimodular_mulTransvection_apply U hU hkj (-q) j,
-    if_pos rfl, add_sub_cancel_left]
+    ite_eq_left rfl, add_sub_cancel_left]
   simp
 
 /-- Away from the changed
@@ -172,7 +172,7 @@ private lemma RationalBasis.basisAfterUnimodular_mulTransvection_sub_apply_of_ne
         B.basisAfterUnimodular U hU l = 0 := by
   -- Specialize the unchanged-column branch and subtract the common vector.
   rw [B.basisAfterUnimodular_mulTransvection_apply U hU hkj (-q) l,
-    if_neg hl, sub_self]
+    ite_eq_right hl, sub_self]
 
 /-- The changed vector under a
 negative column transvection is the old vector minus the selected integral multiple. -/
@@ -184,7 +184,7 @@ private lemma RationalBasis.basisAfterUnimodular_mulTransvection_apply_same_sub 
       B.basisAfterUnimodular U hU j -
         (q : ℝ) • B.basisAfterUnimodular U hU k := by
   -- Specialize the update formula and normalize the cast of the negative integer coefficient.
-  rw [B.basisAfterUnimodular_mulTransvection_apply U hU hkj (-q) j, if_pos rfl]
+  rw [B.basisAfterUnimodular_mulTransvection_apply U hU hkj (-q) j, ite_eq_left rfl]
   simp [sub_eq_add_neg]
 
 /-- Subtracting an integral
@@ -311,7 +311,7 @@ lemma RationalBasis.exists_columnSizeReducedUnimodularForSteps {n : ℕ}
               B.basisAfterUnimodular U₁ hU₁ l := by
             dsimp [U₂, hU₂]
             rw [B.basisAfterUnimodular_mulTransvection_apply U₁ hU₁
-              (ne_of_lt hkj) (-q) l, if_neg hlj]
+              (ne_of_lt hkj) (-q) l, ite_eq_right hlj]
           _ = B.basisAfterUnimodular U hU l := hcols₁ l hlj
       · -- The new endpoint is bounded by rounding; later processed indices retain their bounds.
         intro l hinterval hlj
@@ -788,7 +788,7 @@ lemma RationalBasis.prefixGramDet_mulSwap_lt {n : ℕ} (B : RationalBasis n)
   have hprod :
       (∏ i : Set.Iic k, ‖gramSchmidt ℝ D i.1‖ ^ 2) <
         ∏ i : Set.Iic k, ‖gramSchmidt ℝ C i.1‖ ^ 2 := by
-    apply Finset.prod_lt_prod
+    apply Finset.prod_lt_prod₀
     · intro i hi
       exact sq_pos_of_pos (norm_pos_iff.mpr (gramSchmidt_ne_zero i.1 D.linearIndependent))
     · intro i hi

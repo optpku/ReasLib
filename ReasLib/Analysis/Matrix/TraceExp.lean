@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -95,8 +96,9 @@ theorem hasDerivAt_trace_exp_term
         t := by
     -- Apply the bundled trace map to the differentiated power slice.
     have hcomp := (traceCLM (ι := ι)).hasFDerivAt.comp_hasDerivAt t hpowLine
-    simp only [Function.comp_def, map_sum, traceCLM_apply] at hcomp
-    exact hcomp
+    refine hcomp.congr_deriv ?_
+    change Matrix.trace (∑ i ∈ Finset.range (m + 1), line t ^ (m - i) * B * line t ^ i) = _
+    exact Matrix.trace_sum _ _
   have hcollapse :
       ((Finset.range (m + 1)).sum fun i ↦ Matrix.trace ((line t) ^ (m - i) * B * (line t) ^ i)) =
         (m + 1 : ℝ) * Matrix.trace (B * (line t) ^ m) := by

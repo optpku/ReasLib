@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Operations
 
 public section
@@ -25,7 +25,7 @@ theorem mem_mixedIntegerStrip_iff
       p.1 ∈ Set.range (Int.cast : ℤ → ℝ) ∧
         0 ≤ p.2 ∧
         p.1 - p.2 ≤ β := by
-  simp only [mixedIntegerStrip, Set.mem_inter_iff, Set.mem_setOf_eq, and_assoc]
+  simp only [mixedIntegerStrip, Set.mem_inter_iff, Set.mem_ofPred_eq, and_assoc]
 
 /-- An integer-real pair belongs to `mixedIntegerStrip β` exactly when its real
 second coordinate is nonnegative and the defining inequality holds. -/
@@ -76,7 +76,7 @@ theorem mixedIntegerStrip_cut_validOn
     (β : ℝ) {p : ℝ × ℝ}
     (hp : p ∈ mixedIntegerStrip β) :
     p.1 - p.2 / (1 - Int.fract β) ≤ (⌊ β ⌋ : ℝ) := by
-  simp only [mixedIntegerStrip, Set.mem_inter_iff, Set.mem_setOf_eq, and_assoc] at hp
+  simp only [mixedIntegerStrip, Set.mem_inter_iff, Set.mem_ofPred_eq, and_assoc] at hp
   rcases hp with ⟨⟨z, hz⟩, hy, hzy⟩
   rw [← hz] at hzy ⊢
   have hden_pos : 0 < 1 - Int.fract β := by

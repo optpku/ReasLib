@@ -11,6 +11,7 @@ public import ReasLib.Analysis.Convex.Separation
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -402,7 +403,7 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
   letI : Fintype active := Fintype.ofFinite active
   let A : active → Set (StrongDual ℝ E) := fun i ↦ ∂ₛ (f i.1)(x)
   let C : Set (StrongDual ℝ E) :=
-    {g | ∃ l : stdSimplex ℝ active, ∃ z : active → StrongDual ℝ E,
+    {g | ∃ l : standardSimplex ℝ active, ∃ z : active → StrongDual ℝ E,
         (∀ i, z i ∈ A i) ∧ ∑ i, (l : active → ℝ) i • z i = g}
   -- Each active branch contributes a compact strong-dual subdifferential.
   have hbranch_compact : ∀ i : active, IsCompact (A i) := by
@@ -429,10 +430,10 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
   let weightedSum : (active → ℝ) × (active → StrongDual ℝ E) → StrongDual ℝ E :=
     fun p ↦ ∑ i, p.1 i • p.2 i
   let D : Set ((active → ℝ) × (active → StrongDual ℝ E)) :=
-    stdSimplex ℝ active ×ˢ Set.univ.pi A
+    standardSimplex ℝ active ×ˢ Set.univ.pi A
   have hD_compact : IsCompact D := by
     -- The simplex factor and the finite product of branch compact sets are both compact.
-    exact (isCompact_stdSimplex ℝ active).prod <| isCompact_univ_pi hbranch_compact
+    exact (isCompact_standardSimplex ℝ active).prod <| isCompact_univ_pi hbranch_compact
   have hweightedSum_cont : Continuous weightedSum := by
     -- The weighted sum map is continuous because it is a finite sum of coordinatewise smul maps.
     unfold weightedSum
@@ -461,8 +462,8 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
     -- Any simplex-weighted active selection is a convex combination of points in the active union.
     refine mem_convexHull_of_exists_fintype (w := fun i ↦ (l : active → ℝ) i) (z := z) ?_ ?_ ?_ rfl
     · intro i
-      exact stdSimplex.zero_le l i
-    · exact stdSimplex.sum_eq_one l
+      exact standardSimplex.zero_le l i
+    · exact standardSimplex.sum_eq_one l
     · intro i
       exact Set.mem_iUnion.2 ⟨i, hz i⟩
   have hunion_subset :
@@ -471,23 +472,23 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
     rcases Set.mem_iUnion.1 hg with ⟨i, hgi⟩
     let z : active → StrongDual ℝ E := fun j ↦ if j = i then g else base j
     -- Embed an active branch element using the simplex vertex concentrated at that branch.
-    refine ⟨stdSimplex.vertex i, z, ?_, ?_⟩
+    refine ⟨standardSimplex.vertex i, z, ?_, ?_⟩
     · intro j
       by_cases hji : j = i
       · simpa [z, hji] using hgi
       · simpa [z, hji] using hbase j
     · calc
-        ∑ j, ((stdSimplex.vertex i : active → ℝ) j) • z j = z i := by
-          simp [stdSimplex.vertex]
+        ∑ j, ((standardSimplex.vertex i : active → ℝ) j) • z j = z i := by
+          simp [standardSimplex.vertex]
         _ = g := by
           simp [z]
   have hC_convex : Convex ℝ C := by
     intro g hg h hh a b ha hb hab
     rcases hg with ⟨l, z, hz, rfl⟩
     rcases hh with ⟨μ, w, hw, rfl⟩
-    let ν : stdSimplex ℝ active :=
+    let ν : standardSimplex ℝ active :=
       ⟨a • (l : active → ℝ) + b • (μ : active → ℝ),
-        (convex_stdSimplex ℝ active) l.2 μ.2 ha hb hab⟩
+        (convex_standardSimplex ℝ active) l.2 μ.2 ha hb hab⟩
     have hu :
         ∀ i : active,
           ∃ u ∈ A i,
@@ -496,8 +497,8 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
       intro i
       refine
         (hbranch_convex i).exists_mem_add_smul_eq (hz i) (hw i)
-          (mul_nonneg ha <| stdSimplex.zero_le l i)
-          (mul_nonneg hb <| stdSimplex.zero_le μ i)
+          (mul_nonneg ha <| standardSimplex.zero_le l i)
+          (mul_nonneg hb <| standardSimplex.zero_le μ i)
     choose u hu_mem hu_eq using hu
     refine ⟨ν, u, hu_mem, ?_⟩
     -- Combine the branchwise convexity identities into one global convexity witness for `C`.

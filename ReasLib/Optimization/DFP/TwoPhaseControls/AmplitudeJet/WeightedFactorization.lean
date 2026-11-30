@@ -174,7 +174,7 @@ theorem secondLegAmplitude_coordinateEquality (p h : ℝ → ℝ)
             δ * dh / (ε ^ 3 * (dp ^ 2 + dh ^ 2)) * dh) := by
         field_simp [hε, hsum]
       simpa only [secondLegAmplitudeShapeCoefficient,
-        secondLegAmplitudeHighCoefficient, if_neg hε, dp, dh, δ] using hformula
+        secondLegAmplitudeHighCoefficient, ite_eq_right hε, dp, dh, δ] using hformula
 
 /-- The product norm times the shape defect is controlled by the quadratic defect energy. -/
 private lemma max_abs_mul_left_le_sq_add_sq (a b : ℝ) :

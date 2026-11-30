@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.Data.PNat.Order
+public import Mathlib.Order.SuccPred.PNat
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler.Epi
 import Mathlib.Tactic.CrossRefAttribute

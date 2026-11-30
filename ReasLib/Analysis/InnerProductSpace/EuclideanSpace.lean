@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Dual.Basis
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import ReasLib.Analysis.Seminorm.PiLp
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
@@ -482,14 +482,14 @@ public theorem Module.Basis.dualBasis_equivFun_apply_euclideanSpace {E : Type*} 
 Euclidean inner product of the dual-basis and primal-basis coordinate vectors. -/
 public theorem Module.dualPairing_eq_basis_inner {E : Type*} [AddCommGroup E] [Module ℝ E]
     {n : ℕ} (B : Basis (Fin n) ℝ E) (s : Dual ℝ E) (x : E) :
-    Module.dualPairing ℝ E s x =
+    s x =
       inner ℝ ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.dualBasis.equivFun s))
         ((EuclideanSpace.equiv (Fin n) ℝ).symm (B.equivFun x)) := by
   have hdual : (fun i : Fin n ↦ s (B i)) = B.dualBasis.equivFun s := by
     ext i
     rw [Basis.dualBasis_equivFun]
   calc
-    Module.dualPairing ℝ E s x = (fun i : Fin n ↦ s (B i)) ⬝ᵥ B.equivFun x :=
+    s x = (fun i : Fin n ↦ s (B i)) ⬝ᵥ B.equivFun x :=
       Module.dualPairing_eq_basis_dotProduct B s x
     _ = B.dualBasis.equivFun s ⬝ᵥ B.equivFun x := by
       rw [hdual]

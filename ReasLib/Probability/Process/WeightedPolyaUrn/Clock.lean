@@ -8,6 +8,7 @@ import ReasLib.MeasureTheory.Measure.Pi
 import ReasLib.MeasureTheory.Measure.Prod
 import ReasLib.MeasureTheory.Integral.Countable
 import Mathlib.Tactic.Linarith
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -225,7 +226,7 @@ lemma clockFiniteRealFamily_hasLaw_pi
     exact clockCoordinateReal_hasLaw w hw (f i).1 (f i).2
   -- Proof comment: finite independence identifies the joint pushforward with the product of the
   -- marginal exponential laws of the selected coordinates.
-  refine ⟨aemeasurable_pi_lambda _ fun i ↦ (hfamilyLaw i).aemeasurable, ?_⟩
+  refine ⟨AEMeasurable.of_eval fun i ↦ (hfamilyLaw i).aemeasurable, ?_⟩
   rw [(iIndepFun_iff_map_fun_eq_pi_map fun i ↦ (hfamilyLaw i).aemeasurable).1 hfamilyIndep]
   congr 1
   funext i
@@ -269,7 +270,7 @@ lemma clockFiniteRealFamily_lastTwoPrefix_hasLaw
     · exact
         ((measurable_pi_apply _).prodMk <|
           (measurable_pi_apply _).prodMk <|
-            measurable_pi_lambda _ fun i ↦ measurable_pi_apply _).aemeasurable
+            Measurable.of_eval fun i ↦ measurable_pi_apply _).aemeasurable
     · simpa using
         Measure.pi_map_lastTwoPrefix (μ := fun i : Fin (k + 2) ↦ expMeasure (w (f i).2))
   -- Proof comment: first identify the finite joint law of the selected coordinates, then apply
@@ -400,7 +401,7 @@ lemma colorTotalTime_ae_lt_top
   have h_meas :
       AEMeasurable (colorTotalTime color) (clockLaw w) := by
     -- Proof comment: the total time is the `ℝ≥0∞` series of the coordinate waiting times.
-    have hmeas := AEMeasurable.ennreal_tsum fun n ↦
+    have hmeas := AEMeasurable.tsum (L := SummationFilter.unconditional ℕ) fun n ↦
       (clockCoordinateReal_hasLaw w hw color n).aemeasurable.ennreal_ofReal
     simp only [ENNReal.ofReal_coe_nnreal] at hmeas
     exact hmeas
@@ -579,7 +580,7 @@ lemma measurable_rowTotalTimeToReal :
   -- Proof comment: the row total time is the composition of the measurable nonnegative series map
   -- with `ENNReal.toReal`.
   refine ENNReal.measurable_toReal.comp ?_
-  exact Measurable.ennreal_tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
+  exact Measurable.tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
 
 /-- If the head is nonnegative and the shifted tail sum is finite, the real row total
 is the head plus the shifted tail total. -/
@@ -653,7 +654,7 @@ private lemma shiftedRowTotal_ae_lt_top
       Measurable (fun y : ℕ → ℝ ↦ (∑' n : ℕ, ENNReal.ofReal (y n)) < ∞) := by
     have hsumMeas :
         Measurable (fun y : ℕ → ℝ ↦ ∑' n : ℕ, ENNReal.ofReal (y n)) := by
-      exact Measurable.ennreal_tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
+      exact Measurable.tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
     simpa using hsumMeas.lt measurable_const
   -- Proof comment: transport the already-proved almost-sure finiteness of one color total time
   -- through the shifted row law.
@@ -672,7 +673,7 @@ lemma measurable_colorTotalTime_toReal (color : Bool) :
   -- by `ENNReal.toReal`.
   refine ENNReal.measurable_toReal.comp ?_
   exact
-    (Measurable.ennreal_tsum fun n ↦ (measurable_pi_apply (color, n)).coe_nnreal_ennreal)
+    (Measurable.tsum fun n ↦ (measurable_pi_apply (color, n)).coe_nnreal_ennreal)
 
 /-- After selecting one color row, the first coordinate and the shifted
 tail row have the product law of an exponential head and an independent exponential tail family. -/
@@ -686,7 +687,7 @@ lemma colorRowHeadTail_map_eq_prod
   let row : ClockTrajectory → (ℕ → ℝ) :=
     fun ω n ↦ (ω (color, n) : ℝ)
   have hrowMeas : Measurable row := by
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine Measurable.of_eval fun n ↦ ?_
     exact measurable_coe_nnreal_real.comp (measurable_pi_apply (color, n))
   have hsplit :
       (fun ω : ClockTrajectory ↦
@@ -737,14 +738,14 @@ lemma colorTotalTime_toReal_singleton_eq_zero
   let graph : Set (ℝ × (ℕ → ℝ)) := {p | p.1 = t - rowTotalTimeToReal p.2}
   have hsplitMeas : Measurable split := by
     refine (measurable_coe_nnreal_real.comp (measurable_pi_apply (color, 0))).prodMk ?_
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine Measurable.of_eval fun n ↦ ?_
     exact measurable_coe_nnreal_real.comp (measurable_pi_apply (color, n + 1))
   have htotalOnPairMeas : Measurable totalOnPair := by
     exact measurable_rowTotalTimeToReal.comp MeasurableEquiv.natHeadTail.measurable
   have htailFiniteMeas : MeasurableSet tailFinite := by
     have hsumMeas :
         Measurable (fun y : ℕ → ℝ ↦ ∑' n : ℕ, ENNReal.ofReal (y n)) := by
-      exact Measurable.ennreal_tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
+      exact Measurable.tsum fun n ↦ (measurable_pi_apply n).ennreal_ofReal
     exact
       (measurableSet_Iio : MeasurableSet (Set.Iio (∞ : ℝ≥0∞))).preimage hsumMeas
   -- Local instance justification (proof-local temporary data): the rectangle-product formula needs a finite-measure certificate for the exponential head at the supplied rate.

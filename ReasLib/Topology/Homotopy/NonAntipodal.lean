@@ -13,6 +13,8 @@ public import Mathlib.Analysis.Normed.Module.Ball.Action
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open scoped unitInterval ContinuousMap TopCat

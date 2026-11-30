@@ -126,7 +126,7 @@ theorem exists_uniformConvexOn_radialIntegral_of_strictMono
           (fun x : H ↦ ∫ t in 0..‖x‖, (φ (Real.toNNReal t) : ℝ)) := by
   let e (t : ℝ) : ℝ := if t < 0 then (φ 0 : ℝ) + t else (φ (Real.toNNReal t) : ℝ)
   have he_nonneg (t : ℝ) (ht : 0 ≤ t) : e t = (φ (Real.toNNReal t) : ℝ) :=
-    if_neg ht.not_gt
+    ite_eq_right ht.not_gt
   have he_strict : StrictMono e := by
     intro a b hab
     by_cases hb : b < 0
@@ -134,7 +134,7 @@ theorem exists_uniformConvexOn_radialIntegral_of_strictMono
     · have hb0 : 0 ≤ b := le_of_not_gt hb
       rw [he_nonneg b hb0]
       by_cases ha : a < 0
-      · rw [show e a = (φ 0 : ℝ) + a from if_pos ha]
+      · rw [show e a = (φ 0 : ℝ) + a from ite_eq_left ha]
         have hφb : φ 0 ≤ φ (Real.toNNReal b) := hφ_strict.monotone zero_le
         exact (add_lt_of_neg_right _ ha).trans_le (NNReal.coe_le_coe.mpr hφb)
       · have ha0 : 0 ≤ a := le_of_not_gt ha

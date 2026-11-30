@@ -150,7 +150,7 @@ theorem frame_eq_of_pos_coord
   have hinnerPos : 0 < inner ℝ (RealSymmetric2.lowVector a b d)
       (WithLp.toLp 2 v) := by
     rwa [hinner]
-  rw [frame, lowVector, if_pos hinnerPos]
+  rw [frame, lowVector, ite_eq_left hinnerPos]
 
 /-- If a vector has fixed low-eigenframe coordinates `![q, u]` with `0 < q`, then its
 negation has first coordinate `q` in the low eigenframe oriented by that negation. -/
@@ -168,7 +168,7 @@ theorem lowCoord_neg_eq_of_pos
       (WithLp.toLp 2 (-v)) := by
     rw [WithLp.toLp_neg, inner_neg_right, hinner]
     exact not_lt.mpr (neg_nonpos.mpr hq.le)
-  rw [frame, lowVector, if_neg hneg, frame_transpose_mulVec_zero, WithLp.toLp_neg,
+  rw [frame, lowVector, ite_eq_right hneg, frame_transpose_mulVec_zero, WithLp.toLp_neg,
     inner_neg_left, inner_neg_right, neg_neg, hinner]
 
 end OrientedEigenframe

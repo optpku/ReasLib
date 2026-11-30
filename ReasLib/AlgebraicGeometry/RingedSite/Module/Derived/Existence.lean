@@ -58,7 +58,7 @@ private def dualWitness {C : Type c₁} {D : Type c₂} {H : Type c₃}
   apply StructuredArrow.hom_ext
   have hm : Functor.whiskerLeft L.op (NatTrans.op m.right) ≫ c = (NatTrans.op E.hom) := by
     ext A
-    exact congrArg (fun t ↦ (t.app A.unop).op) (StructuredArrow.w m)
+    exact congrArg (fun t ↦ t.app A.unop) (StructuredArrow.w m)
   have h := w.hom_ext (hm.trans (w.fac
     (Functor.RightExtension.mk E.right.op (NatTrans.op E.hom))).symm)
   ext A

@@ -62,7 +62,7 @@ private lemma amplitude_mem_uniform_interval_of_ratio_deviation
   have hupper_prod :
       (∏ i ∈ Finset.range n, (a (i + 1) / a i)) ≤
         ∏ i ∈ Finset.range n, (1 + d i) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i hi
       exact (hratio_pos i).le
     · intro i hi
@@ -78,7 +78,7 @@ private lemma amplitude_mem_uniform_interval_of_ratio_deviation
   have hlower_prod :
       (∏ i ∈ Finset.range n, (1 - d i)) ≤
         ∏ i ∈ Finset.range n, (a (i + 1) / a i) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i hi
       exact sub_nonneg.mpr (hd_le_one i)
     · intro i hi

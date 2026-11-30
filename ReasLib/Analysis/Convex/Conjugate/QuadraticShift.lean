@@ -39,7 +39,7 @@ theorem hasFDerivAt_shift (μ : ℝ) (x : E) :
   have hlin : innerSL ℝ (hH.gradient x + μ • x) =
       innerSL ℝ (hH.gradient x) + (μ/2) • (2 • innerSL ℝ x) := by
     ext t
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    simp only [add_apply, smul_apply,
       innerSL_apply_apply, inner_add_left, real_inner_smul_left, smul_eq_mul]
     ring
   rw [hlin]

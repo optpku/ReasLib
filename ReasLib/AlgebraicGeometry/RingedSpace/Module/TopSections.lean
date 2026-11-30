@@ -44,8 +44,9 @@ theorem sectionFromTop_naturality
       M.val.map f (M.val.map (topOpenRestriction U) m) =
         M.val.map (topOpenRestriction V) m := by
   intro U V f
-  rw [← M.val.map_comp_apply]
-  exact M.val.congr_map_apply (Subsingleton.elim _ _) m
+  have h : topOpenRestriction U ≫ f = topOpenRestriction V := Subsingleton.elim _ _
+  exact (M.val.map_comp_apply (topOpenRestriction U) f m).symm.trans
+    (M.val.congr_map_apply h m)
 
 /-- The compatible global section determined by a value of a module sheaf on the top open. -/
 noncomputable def sectionFromTop

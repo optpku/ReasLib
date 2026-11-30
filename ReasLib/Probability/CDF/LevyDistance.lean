@@ -488,7 +488,7 @@ private theorem exists_continuityIoc_mem_nhds_subset
     let D : Set ℝ := {y | ¬ ContinuousAt F y}
     have hD_countable : D.Countable := F.mono.countable_not_continuousAt
     have hD_dense : Dense Dᶜ := hD_countable.dense_compl ℝ
-    simpa [C, D, Set.compl_setOf] using hD_dense
+    simpa [C, D, Set.compl_ofPred] using hD_dense
   -- Proof comment: shrink to an open interval around `x`, then choose continuity points on the
   -- left and right using density of the continuity set.
   rcases mem_nhds_iff_exists_Ioo_subset.1 (hG.mem_nhds hx) with ⟨l, r, hxIoo, hsubset⟩

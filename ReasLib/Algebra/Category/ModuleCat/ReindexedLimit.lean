@@ -35,7 +35,6 @@ theorem underlyingMap_projection (e : K) :
       limit.π F (k.obj e) ≫ α.app e := by
   simp only [underlyingMap, Category.assoc, preservesLimitIso_inv_π]
   erw [limMap_π, ← Category.assoc, limit.pre_π]
-  rfl
 
 /-- The actual reindexed limit comparison, exposed as an f-semilinear
 map. No inverse or comparison of unrelated module carriers is chosen. -/

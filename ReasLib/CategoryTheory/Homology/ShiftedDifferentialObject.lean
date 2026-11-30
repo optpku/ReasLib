@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.ExtremalEpi
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
 
@@ -249,7 +249,6 @@ theorem comm₁₂ (X : ShiftedDifferentialObject T) :
         T.asEquivalence.counit.app X.obj
   erw [Differential.map, Category.assoc, Category.assoc,
     T.asEquivalence.counitIso_inv_hom_id_app, Category.comp_id]
-  rfl
 
 /-- The second differential in the mapped previous-page short
 complex matches the original differential through the counit comparisons. -/
@@ -262,7 +261,6 @@ theorem comm₂₃ (X : ShiftedDifferentialObject T) :
       T.map (T.asEquivalence.counit.app X.obj)
   erw [T.map_comp, Differential.map, Category.assoc, Category.assoc, ← T.map_comp,
     T.asEquivalence.counitIso_inv_hom_id_app, T.map_id, Category.comp_id]
-  rfl
 
 end Map
 

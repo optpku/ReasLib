@@ -33,7 +33,7 @@ namespace TameSymbol.Total
 prime. -/
 def mapNonzeroAt {A : Type u} [CommRing A] (p : PrimeSpectrum.HeightOne A) :
     A⁰ →* (Localization.AtPrime p.asIdeal)⁰ :=
-  ((algebraMap A (Localization.AtPrime p.asIdeal)).toMonoidHom.restrict A⁰).codRestrict
+  ((algebraMap A (Localization.AtPrime p.asIdeal)).toMonoidHom.domRestrict A⁰).codRestrict
     (Localization.AtPrime p.asIdeal)⁰ fun a ↦
       IsLocalization.nonZeroDivisors_le_comap p.asIdeal.primeCompl
         (Localization.AtPrime p.asIdeal) a.property

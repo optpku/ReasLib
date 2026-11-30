@@ -27,13 +27,14 @@ namespace EtaleRelativeMayerVietoris
 
 variable {X Y : Scheme.{u}}
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The site-level comparison
 `smallEtalePullback (W.ι ≫ f) ⋙ etaleRestriction W.ι ⟶ smallEtalePullback f`. -/
 noncomputable def siteToAlong (f : X ⟶ Y) (W : X.Opens) :
     Scheme.smallEtalePullback (W.ι ≫ f) ⋙ Scheme.etaleRestriction W.ι ⟶
       Scheme.smallEtalePullback f :=
-  MorphismProperty.Over.pullbackMapHomPullback
-    (P := @Etale) (Q := (⊤ : MorphismProperty Scheme))
+  MorphismProperty.Over.pullbackMapHomPullback (T := Scheme.{u})
+    (P := @AlgebraicGeometry.Etale.{u}) (Q := (⊤ : MorphismProperty Scheme.{u}))
     W.ι (inferInstance : Etale W.ι) (MorphismProperty.top_apply W.ι) f
 
 /-- The small-etale site object over `X` obtained by pulling `W ⟶ Y` back along

@@ -99,7 +99,7 @@ private theorem weightedIterates_bounded (L : Module.End ℝ E) (q : NNReal)
       rw [hT]
       exact AlgEquiv.spectrum_eq (Module.End.toContinuousLinearMap V) (L.baseChange ℂ)
     unfold complexSpectralRadius at hρ
-    unfold spectralRadius at hρ ⊢
+    rw [spectralRadius_eq_of_unital] at hρ ⊢
     rwa [hspectrum]
   -- Local instance justification (completeness): the operator space is finite-dimensional over
   -- ℂ, hence complete for its operator norm.

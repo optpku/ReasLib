@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Join
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 import Mathlib.Tactic.NormNum
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Geometry.Convex.Cone.Dual
@@ -232,8 +232,8 @@ theorem IsConvexCone.span_eq_differences_and_exists_greatest_submodule (n : Nat)
         Submodule.sub_mem _ (Submodule.subset_span hx) (Submodule.subset_span hy)
   have hspan_affine :
       (Submodule.span Real K : Set (Fin n → Real)) = (affineSpan Real K : Set (Fin n → Real)) := by
-    simpa [Set.insert_eq_of_mem h0] using
-      (affineSpan_insert_zero (k := Real) K).symm
+    exact congrArg (fun A : AffineSubspace ℝ (Fin n → ℝ) ↦ (A : Set (Fin n → ℝ)))
+      (affineSpan_eq_span_of_zero_mem (mem_affineSpan ℝ h0)).symm
   let P := hK.toConvexCone.toPointedCone h0
   refine ⟨hspan_eq, hspan_affine, P.lineal, ?_, ?_, ?_⟩
   · exact P.lineal_le

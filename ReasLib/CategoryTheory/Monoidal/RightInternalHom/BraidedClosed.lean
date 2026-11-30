@@ -108,10 +108,8 @@ theorem ofBraidedClosed.uncurry {X W Y : C}
     (f : W ⟶ (X ⟶[ofBraidedClosed (C := C)]ᵣ Y)) :
     (ofBraidedClosed (C := C)).uncurry f =
       (β_ X W).inv ≫ MonoidalClosed.uncurry f := by
-  change (((((MonoidalClosed.internalHomAdjunction₂ (C := C)).adj X).ofNatIsoLeft
-    (BraidedCategory.tensorLeftIsoTensorRight X)).homEquiv W Y).symm) f = _
-  rw [Adjunction.homEquiv_ofNatIsoLeft_symm_apply]
-  rfl
+  exact Adjunction.homEquiv_ofNatIsoLeft_symm_apply (ihom.adjunction X)
+    (BraidedCategory.tensorLeftIsoTensorRight X) (X := W) (Y := Y) f
 
 /-- Evaluation for `ofBraidedClosed` is the standard internal-Hom evaluation preceded by the
 inverse braiding. -/

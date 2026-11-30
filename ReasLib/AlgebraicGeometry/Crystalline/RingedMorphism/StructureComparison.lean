@@ -90,7 +90,7 @@ private def representableColimitMap
   (@isColimitOfPreserves _ _ _ _ _ _ _ F _
     (Presheaf.colimitOfRepresentable.{u + 1} P) hF).desc
     { pt := G.obj P
-      ι := Functor.whiskerLeft (CategoryOfElements.π P).leftOp e ≫
+      ι := Functor.whiskerLeft (Functor.Elements.π P).leftOp e ≫
         (G.mapCocone (Presheaf.coconeOfRepresentable.{u + 1} P)).ι }
 
 end CrystallineRingedGeometry

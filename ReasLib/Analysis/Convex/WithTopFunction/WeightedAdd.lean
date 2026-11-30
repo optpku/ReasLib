@@ -153,17 +153,17 @@ lemma weightedAdd_zero_left
   · by_cases hy₂ : y ∈ dom f₂
     · have hy : y ∈ dom f₁ ∩ dom f₂ := ⟨hy₁, hy₂⟩
       -- On the common domain, both descriptions reduce to the same real scalar multiple.
-      rw [weightedAdd, fenchelPrimalExtension_apply_of_mem hy, if_pos hy₁, Pi.smul_apply, smul_eq_mul,
+      rw [weightedAdd, fenchelPrimalExtension_apply_of_mem hy, ite_eq_left hy₁, Pi.smul_apply, smul_eq_mul,
         ← coe_withTopRealPart hy₂, ← WithTop.coe_mul]
       norm_num
     · have hytop : f₂ y = ⊤ := top_unique (le_of_not_gt hy₂)
       -- Off `dom f₂`, positivity keeps the scaled second summand at `⊤`.
       rw [weightedAdd, fenchelPrimalExtension_apply_of_not_mem
-        (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₂ hy.2), if_pos hy₁]
+        (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₂ hy.2), ite_eq_left hy₁]
       simp [hytop, Pi.smul_apply, smul_eq_mul, hα₂.ne']
   · -- Off `dom f₁`, the weighted sum is `⊤` by definition.
     rw [weightedAdd, fenchelPrimalExtension_apply_of_not_mem
-      (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₁ hy.1), if_neg hy₁]
+      (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₁ hy.1), ite_eq_right hy₁]
 
 open Classical in
 /-- With a positive surviving weight, the zero-right weighted sum is exactly the `⊤`-extension of the scaled first summand off `dom f₂`. -/
@@ -177,17 +177,17 @@ lemma weightedAdd_zero_right
   · by_cases hy₁ : y ∈ dom f₁
     · have hy : y ∈ dom f₁ ∩ dom f₂ := ⟨hy₁, hy₂⟩
       -- On the common domain, both descriptions reduce to the same real scalar multiple.
-      rw [weightedAdd, fenchelPrimalExtension_apply_of_mem hy, if_pos hy₂, Pi.smul_apply, smul_eq_mul,
+      rw [weightedAdd, fenchelPrimalExtension_apply_of_mem hy, ite_eq_left hy₂, Pi.smul_apply, smul_eq_mul,
         ← coe_withTopRealPart hy₁, ← WithTop.coe_mul]
       norm_num
     · have hytop : f₁ y = ⊤ := top_unique (le_of_not_gt hy₁)
       -- Off `dom f₁`, positivity keeps the scaled first summand at `⊤`.
       rw [weightedAdd, fenchelPrimalExtension_apply_of_not_mem
-        (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₁ hy.1), if_pos hy₂]
+        (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₁ hy.1), ite_eq_left hy₂]
       simp [hytop, Pi.smul_apply, smul_eq_mul, hα₁.ne']
   · -- Off `dom f₂`, the weighted sum is `⊤` by definition.
     rw [weightedAdd, fenchelPrimalExtension_apply_of_not_mem
-      (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₂ hy.2), if_neg hy₂]
+      (show y ∉ dom f₁ ∩ dom f₂ from fun hy ↦ hy₂ hy.2), ite_eq_right hy₂]
 
 open Classical in
 /-- When both weights vanish, the weighted sum is the

@@ -6,11 +6,14 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Data.Fintype.Powerset
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -56,7 +59,7 @@ theorem rademacherMeasure_apply_singleton_one :
 `Bool` along the map sending `true` to `1` and `false` to `-1`. -/
 theorem map_uniformBool_sign_eq_rademacherMeasure :
     Measure.map (fun b : Bool ↦ if b then (1 : ℤ) else -1)
-      ((PMF.uniformOfFintype Bool).toMeasure) = rademacherMeasure := by
+      ((PMF.uniformOnFintype Bool).toMeasure) = rademacherMeasure := by
   -- Proof comment: compare the two measures on singleton atoms `z : ℤ`; only `1` and `-1`
   -- receive positive mass.
   refine Measure.ext_of_singleton ?_
@@ -68,14 +71,14 @@ theorem map_uniformBool_sign_eq_rademacherMeasure :
       ext b
       cases b <;> simp
     rw [hpre, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    simp [rademacherMeasure, PMF.uniformOfFintype_apply]
+    simp [rademacherMeasure, PMF.uniformOnFintype_apply]
   · by_cases hzneg : z = -1
     · subst z
       have hpre : (fun b : Bool ↦ if b then (1 : ℤ) else -1) ⁻¹' {-1} = {false} := by
         ext b
         cases b <;> simp
       rw [hpre, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-      simp [rademacherMeasure, PMF.uniformOfFintype_apply]
+      simp [rademacherMeasure, PMF.uniformOnFintype_apply]
     · have hpre : (fun b : Bool ↦ if b then (1 : ℤ) else -1) ⁻¹' {z} = ∅ := by
         ext b
         cases b <;> simp [Ne.symm hz1, Ne.symm hzneg]
@@ -86,20 +89,20 @@ pushforward of the uniform Boolean cube under the coordinatewise sign map. -/
 theorem pi_rademacherMeasure_eq_map_uniformBool (n : ℕ) :
     Measure.pi (fun _ : Fin n ↦ rademacherMeasure) =
       Measure.map (fun b : Fin n → Bool ↦ fun i : Fin n ↦ if b i then (1 : ℤ) else -1)
-        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
+        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
   -- Proof comment: push the finite Boolean cube coordinatewise through the sign map and identify
   -- the resulting marginals with `rademacherMeasure`.
   calc
     Measure.pi (fun _ : Fin n ↦ rademacherMeasure)
         = Measure.pi (fun _ : Fin n ↦
             Measure.map (fun b : Bool ↦ if b then (1 : ℤ) else -1)
-              ((PMF.uniformOfFintype Bool).toMeasure)) := by
+              ((PMF.uniformOnFintype Bool).toMeasure)) := by
               congr 1
               funext i
               symm
               exact map_uniformBool_sign_eq_rademacherMeasure
     _ = Measure.map (fun b : Fin n → Bool ↦ fun i : Fin n ↦ if b i then (1 : ℤ) else -1)
-          (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
+          (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
             symm
             refine Measure.pi_map_pi (hμ := ?_) (fun _ ↦
               (measurable_of_countable (fun b : Bool ↦ if b then (1 : ℤ) else -1)).aemeasurable)
@@ -110,15 +113,15 @@ theorem pi_rademacherMeasure_eq_map_uniformBool (n : ℕ) :
 /-- The Boolean-cube product measure is the uniform measure on the
 finite type `Fin n → Bool`. -/
 theorem pi_uniformBool_eq_uniformOfFintype (n : ℕ) :
-    Measure.pi (fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) =
-      (PMF.uniformOfFintype (Fin n → Bool)).toMeasure := by
+    Measure.pi (fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) =
+      (PMF.uniformOnFintype (Fin n → Bool)).toMeasure := by
   -- Proof comment: identify both measures by their singleton masses; each Boolean word has
   -- weight `2^{-n}` under the product law and under the uniform PMF on the finite cube.
   refine Measure.ext_of_singleton ?_
   intro b
   rw [Measure.pi_singleton]
   simp_rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-  simp [PMF.uniformOfFintype_apply, ENNReal.inv_pow]
+  simp [PMF.uniformOnFintype_apply, ENNReal.inv_pow]
 
 /-- The `true` coordinates of a Boolean word. -/
 private def trueCoordinates {n : ℕ} (b : Fin n → Bool) : Finset (Fin n) :=
@@ -151,7 +154,7 @@ private theorem absStepAverage_eq_abs_add_zeroIndicator (s : ℤ) :
       have hs_sub_nonneg : 0 ≤ ((s - 1 : ℤ) : ℝ) := by
         have : 0 ≤ s - 1 := by omega
         exact_mod_cast this
-      rw [if_neg hs0, abs_of_nonneg hs_add_nonneg, abs_of_nonneg hs_sub_nonneg,
+      rw [ite_eq_right hs0, abs_of_nonneg hs_add_nonneg, abs_of_nonneg hs_sub_nonneg,
         abs_of_nonneg hs_nonneg]
       norm_num
     · -- Proof comment: on the negative side both `s + 1` and `s - 1` stay nonpositive, so the
@@ -164,7 +167,7 @@ private theorem absStepAverage_eq_abs_add_zeroIndicator (s : ℤ) :
       have hs_sub_nonpos : (((s - 1 : ℤ) : ℝ)) ≤ 0 := by
         have : s - 1 ≤ 0 := by omega
         exact_mod_cast this
-      rw [if_neg hs0, abs_of_nonpos hs_add_nonpos, abs_of_nonpos hs_sub_nonpos,
+      rw [ite_eq_right hs0, abs_of_nonpos hs_add_nonpos, abs_of_nonpos hs_sub_nonpos,
         abs_of_nonpos hs_nonpos]
       have hsCast1 : ((s + 1 : ℤ) : ℝ) = (s : ℝ) + 1 := by norm_num
       have hsCast2 : ((s - 1 : ℤ) : ℝ) = (s : ℝ) - 1 := by norm_num
@@ -175,13 +178,13 @@ private theorem absStepAverage_eq_abs_add_zeroIndicator (s : ℤ) :
 recursion `E |S_{n+1}| = E |S_n| + P[S_n = 0]`. -/
 theorem integral_abs_boolSignSum_succ (n : ℕ) :
     ∫ b : Fin (n + 1) → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-      ∂(Measure.pi fun _ : Fin (n + 1) ↦ ((PMF.uniformOfFintype Bool).toMeasure)) =
+      ∂(Measure.pi fun _ : Fin (n + 1) ↦ ((PMF.uniformOnFintype Bool).toMeasure)) =
       ∫ b : Fin n → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-        ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) +
-      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+        ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) +
+      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
         {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} := by
   let cube : (m : ℕ) → Measure (Fin m → Bool) :=
-    fun m ↦ Measure.pi fun _ : Fin m ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+    fun m ↦ Measure.pi fun _ : Fin m ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signSum : {m : ℕ} → (Fin m → Bool) → ℤ :=
     fun {_} b ↦ ∑ i, (if b i then (1 : ℤ) else -1)
   let absSum : {m : ℕ} → (Fin m → Bool) → ℝ :=
@@ -191,14 +194,14 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
       Integrable
         (fun p : Bool × (Fin n → Bool) ↦ absSum
           ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm p))
-        (((PMF.uniformOfFintype Bool).toMeasure).prod (cube n)) := by
+        (((PMF.uniformOnFintype Bool).toMeasure).prod (cube n)) := by
     -- Proof comment: the domain is finite, so every real-valued function is integrable.
     exact Integrable.of_finite
   have hInner :
       ∀ tail : Fin n → Bool,
         ∫ head : Bool, absSum
             ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm (head, tail))
-          ∂((PMF.uniformOfFintype Bool).toMeasure) =
+          ∂((PMF.uniformOnFintype Bool).toMeasure) =
           absSum tail + if signSum tail = 0 then 1 else 0 := by
     intro tail
     -- Proof comment: averaging over the new Boolean coordinate is exactly the two-point
@@ -219,24 +222,24 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
     calc
       ∫ head : Bool, absSum
           ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm (head, tail))
-          ∂((PMF.uniformOfFintype Bool).toMeasure)
+          ∂((PMF.uniformOnFintype Bool).toMeasure)
           =
             ∑ head : Bool,
-              ((PMF.uniformOfFintype Bool) head).toReal *
+              ((PMF.uniformOnFintype Bool) head).toReal *
                 absSum
                   ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm
                     (head, tail)) := by
               simpa [smul_eq_mul] using
-                (PMF.integral_eq_sum (PMF.uniformOfFintype Bool)
+                (PMF.integral_eq_sum (PMF.uniformOnFintype Bool)
                   (fun head : Bool ↦ absSum
                     ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm
                       (head, tail))))
       _ =
-            ((PMF.uniformOfFintype Bool) true).toReal *
+            ((PMF.uniformOnFintype Bool) true).toReal *
                 absSum
                   ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm
                     (true, tail)) +
-              ((PMF.uniformOfFintype Bool) false).toReal *
+              ((PMF.uniformOnFintype Bool) false).toReal *
                 absSum
                   ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm
                     (false, tail)) := by
@@ -248,7 +251,7 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
                 2⁻¹ * |((↑(signSum tail) + 1 : ℝ))| +
                     2⁻¹ * |(((-1 + signSum tail : ℤ) : ℝ))| =
                   absSum tail + if signSum tail = 0 then 1 else 0 := by
-              simpa [hAdd, absSum, signSum, PMF.uniformOfFintype_apply, div_eq_mul_inv,
+              simpa [hAdd, absSum, signSum, PMF.uniformOnFintype_apply, div_eq_mul_inv,
                 sub_eq_add_neg, mul_add, mul_comm, add_comm, add_left_comm, add_assoc] using hStep
             simpa using hStep'
   have hZeroEventMeas :
@@ -274,7 +277,7 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
     exact Integrable.of_finite
   have hSplitPres :=
     (measurePreserving_piFinSuccAbove
-      (fun _ : Fin (n + 1) ↦ ((PMF.uniformOfFintype Bool).toMeasure)) 0).symm
+      (fun _ : Fin (n + 1) ↦ ((PMF.uniformOnFintype Bool).toMeasure)) 0).symm
   -- Proof comment: split off the first coordinate, evaluate the inner Boolean average, and then
   -- separate the remaining integral into the old expectation plus the zero-mass term.
   calc
@@ -282,12 +285,12 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
         =
           ∫ p : Bool × (Fin n → Bool), absSum
               ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm p)
-            ∂(((PMF.uniformOfFintype Bool).toMeasure).prod (cube n)) := by
+            ∂(((PMF.uniformOnFintype Bool).toMeasure).prod (cube n)) := by
               rw [← hSplitPres.integral_comp']
     _ = ∫ tail : Fin n → Bool,
           ∫ head : Bool, absSum
               ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ Bool) 0).symm (head, tail))
-            ∂((PMF.uniformOfFintype Bool).toMeasure)
+            ∂((PMF.uniformOnFintype Bool).toMeasure)
           ∂cube n := by
             simpa [cube] using integral_prod_symm
               (fun p : Bool × (Fin n → Bool) ↦ absSum
@@ -305,8 +308,8 @@ theorem integral_abs_boolSignSum_succ (n : ℕ) :
           rfl
     _ =
           ∫ b : Fin n → Bool, |((∑ i, (if b i then (1 : ℤ) else -1) : ℤ) : ℝ)|
-            ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) +
-          (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+            ∂(Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) +
+          (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
             {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} := by
           rfl
 
@@ -403,7 +406,7 @@ private theorem zeroSumWords_card_eq_powersetCard (m : ℕ) :
 /-- The zero-sign-sum event on the Boolean cube has the central-binomial
 mass in even dimension and vanishes in odd dimension. -/
 theorem uniformBoolSignSum_zeroMass (n : ℕ) :
-    (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)).real
+    (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)).real
       {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} =
         if Even n then (Nat.choose n (n / 2) : ℝ) / (2 : ℝ) ^ n else 0 := by
   classical
@@ -442,12 +445,12 @@ theorem uniformBoolSignSum_zeroMass (n : ℕ) :
           Nat.choose (2 * m) m := by
       rw [← Nat.card_eq_fintype_card] at hCardZero ⊢
       exact hCardZero
-    rw [if_pos hEvenDouble, hHalf]
+    rw [ite_eq_left hEvenDouble, hHalf]
     rw [pi_uniformBool_eq_uniformOfFintype, Measure.real]
-    rw [PMF.toMeasure_uniformOfFintype_apply _ hZeroEventMeas]
+    rw [PMF.toMeasure_uniformOnFintype_apply _ hZeroEventMeas]
     rw [ENNReal.toReal_div, hCardZeroSet]
     simp
-  · rw [if_neg hEven]
+  · rw [ite_eq_right hEven]
     have hEmpty :
         {b : Fin n → Bool | ∑ i, (if b i then (1 : ℤ) else -1) = 0} = ∅ := by
       -- Proof comment: in odd dimension the zero-sum equation would force an impossible parity
@@ -483,12 +486,12 @@ instance instDiscreteMeasurableSpaceRademacherSign : DiscreteMeasurableSpace Rad
 /-- The uniform probability law on `Σ = {-1,1}`. -/
 @[expose]
 noncomputable def rademacherUniformLaw : ProbabilityMeasure RademacherSign :=
-  ⟨(PMF.uniformOfFintype RademacherSign).toMeasure, inferInstance⟩
+  ⟨(PMF.uniformOnFintype RademacherSign).toMeasure, inferInstance⟩
 
 /-- The uniform law on the sign space is the measure associated with the uniform PMF. -/
 theorem rademacherUniformLaw_toMeasure :
     (rademacherUniformLaw : Measure RademacherSign) =
-      (PMF.uniformOfFintype RademacherSign).toMeasure := rfl
+      (PMF.uniformOnFintype RademacherSign).toMeasure := rfl
 
 /-- The magnetization `m(ν) = ν({1}) - ν({-1})` of a probability law on `Σ = {-1,1}`. -/
 @[expose]
@@ -521,7 +524,7 @@ private theorem rademacherUniformLaw_eq_countWithDensityHalf :
   congr 1
   funext a
   rw [rademacherUniformLaw_toMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton a),
-    PMF.uniformOfFintype_apply, rademacherSign_card]
+    PMF.uniformOnFintype_apply, rademacherSign_card]
   simp [one_div]
 
 /-- Each singleton under the uniform Rademacher law has real mass `1 / 2`. -/

@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Category
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections

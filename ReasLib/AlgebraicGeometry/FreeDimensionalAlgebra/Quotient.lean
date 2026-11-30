@@ -46,20 +46,21 @@ theorem baseScheme_eq (d : ℕ) [NeZero d] :
 
 /-- The universe-`u` model of the universal finite free family. -/
 def familyScheme (d : ℕ) [NeZero d] : Scheme.{u} :=
-  Spec (CommRingCat.of (ULift.{u} (UniversalFiniteFreeAlgebra.UniversalAlgebra ⟨d, Nat.pos_of_neZero d⟩)))
+  Spec (@CommRingCat.of
+    (ULift.{u} (UniversalFiniteFreeAlgebra.UniversalAlgebra ⟨d, Nat.pos_of_neZero d⟩))
+    (@ULift.commRing _ (UniversalFiniteFreeAlgebra.instCommRing ⟨d, Nat.pos_of_neZero d⟩)))
 
 /-- The ring homomorphism underlying the universal projection, lifted to universe `u`. -/
-def structureMapULift (d : ℕ) [NeZero d] :
-    ULift.{u} (UniversalFiniteFreeAlgebra.CoefficientRing ⟨d, Nat.pos_of_neZero d⟩) →+*
-      ULift.{u} (UniversalFiniteFreeAlgebra.UniversalAlgebra ⟨d, Nat.pos_of_neZero d⟩) :=
-  ULift.ringEquiv.symm.toRingHom.comp
-    ((CommRingCat.Hom.hom
-        (UniversalFiniteFreeAlgebra.structureMap ⟨d, Nat.pos_of_neZero d⟩)).comp
-      ULift.ringEquiv.toRingHom)
+def structureMapULift (d : ℕ) [NeZero d] :=
+  @RingHom.ulift.{u, u} _ _ inferInstance
+    (UniversalFiniteFreeAlgebra.instCommRing ⟨d, Nat.pos_of_neZero d⟩)
+    (UniversalFiniteFreeAlgebra.structureMap ⟨d, Nat.pos_of_neZero d⟩).hom
 
 /-- The universal finite free projection in universe `u`. -/
 def projection (d : ℕ) [NeZero d] : familyScheme d ⟶ baseScheme d :=
-  Spec.map (CommRingCat.ofHom (structureMapULift d))
+  Spec.map (@CommRingCat.ofHom _ _ inferInstance
+    (@ULift.commRing _ (UniversalFiniteFreeAlgebra.instCommRing ⟨d, Nat.pos_of_neZero d⟩))
+    (structureMapULift d))
 
 /-- The universal free-algebra scheme as an object over `specZ`. -/
 def baseOver (d : ℕ) [NeZero d] : Over specZ :=

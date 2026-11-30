@@ -301,7 +301,7 @@ private theorem sum_singleBallMove {K N : ℕ} {η : State K N} {i j : Fin K}
   classical
   by_cases hi : 0 < η.1 i
   · obtain ⟨η₀, hη₀⟩ := singleBallMove_exists (i := i) (j := j) hi
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
     calc
       ∑ η' : State K N, (if IsSingleBallMove η η' i j then a else 0)
           = if IsSingleBallMove η η₀ i j then a else 0 := by
@@ -314,7 +314,7 @@ private theorem sum_singleBallMove {K N : ℕ} {η : State K N} {i j : Fin K}
             · intro hη₀_mem
               exact False.elim (hη₀_mem (Finset.mem_univ η₀))
       _ = a := by simp [hη₀]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     refine Finset.sum_eq_zero ?_
     intro η' _
     by_cases hmove : IsSingleBallMove η η' i j

@@ -199,7 +199,7 @@ theorem norm_charFun_sub_taylor_sum_le (t h : ℝ) (n : ℕ)
         Complex.exp (t * x * Complex.I) *
           ∑ k ∈ Finset.range n, (((((h * x : ℝ) : ℂ) * Complex.I) ^ k) / (k.factorial : ℂ))) μ := by
     -- Proof comment: each finite Taylor coefficient is integrable, hence so is the truncated sum.
-    refine (integrable_finset_sum (Finset.range n) fun k hk ↦ hOscillatoryTermIntegrable k).congr ?_
+    refine (integrable_finsetSum (Finset.range n) fun k hk ↦ hOscillatoryTermIntegrable k).congr ?_
     filter_upwards with x
     rw [Finset.mul_sum]
   have hExpSplitIntegrable :
@@ -304,7 +304,7 @@ theorem norm_charFun_sub_taylor_sum_le (t h : ℝ) (n : ℕ)
               Complex.exp (t * x * Complex.I) *
                 (((((h * x : ℝ) : ℂ) * Complex.I) ^ k) / (k.factorial : ℂ)) ∂μ := by
             symm
-            exact integral_finset_sum (Finset.range n) fun k hk ↦ hOscillatoryTermIntegrable k
+            exact integral_finsetSum (Finset.range n) fun k hk ↦ hOscillatoryTermIntegrable k
       _ =
           ∫ x,
             Complex.exp (t * x * Complex.I) *

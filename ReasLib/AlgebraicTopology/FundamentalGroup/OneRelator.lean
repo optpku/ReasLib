@@ -111,9 +111,13 @@ theorem equivPresentedGroupOfOneRelator_apply_left (g : FundamentalGroup ↥U �
     (QuotientGroup.quotientKerEquivOfSurjective π hπ_surj).symm_apply_eq.mpr rfl
   change equivPresentedGroupOfOneRelator U V hcover x hxU hxV pi1_U_equiv pi1_inter_equiv
     r attaching_map_eq (π g) = _
-  simp only [equivPresentedGroupOfOneRelator, MulEquiv.trans_apply]
-  rw [hleft]
-  exact QuotientGroup.congr_mk' π.ker (Subgroup.normalClosure ({r} : Set (FreeGroup α)))
-    pi1_U_equiv _ g
+  let first := (QuotientGroup.quotientKerEquivOfSurjective π hπ_surj).symm
+  have htrans (second : (FundamentalGroup ↥U ⟨x, hxU⟩ ⧸ π.ker) ≃*
+      (FreeGroup α ⧸ Subgroup.normalClosure ({r} : Set (FreeGroup α)))) :
+      first.trans second (π g) = second (first (π g)) :=
+    MulEquiv.trans_apply first second (π g)
+  simp only [equivPresentedGroupOfOneRelator]
+  rewrite (config := { transparency := .default }) [htrans, hleft]
+  exact rfl
 
 end FundamentalGroup

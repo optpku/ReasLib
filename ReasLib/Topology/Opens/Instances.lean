@@ -37,7 +37,7 @@ namespace TopologicalSpace
 instance Opens.map_preservesFiniteLimits {X Y : TopCat.{u}} (f : X ⟶ Y) :
     PreservesFiniteLimits (Opens.map f) :=
   inferInstanceAs
-    (PreservesFiniteLimits (OrderHomClass.toOrderHom f.frameHom).toFunctor)
+    (PreservesFiniteLimits (OrderHom.ofClass f.frameHom).toFunctor)
 
 /-- The slice over an open has a terminal object, represented by the identity of that open. -/
 instance Opens.instHasTerminalOver

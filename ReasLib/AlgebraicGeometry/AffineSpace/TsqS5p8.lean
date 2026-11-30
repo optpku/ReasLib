@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AffineSpace.RegularFunctions
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 

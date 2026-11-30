@@ -8,6 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Leray
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
@@ -25,8 +26,16 @@ namespace AlgebraicGeometry.Scheme.Etale
 /-- Base change carries the chosen terminal étale object to the terminal étale object. -/
 def smallEtalePullback_obj_terminal {X Z : Scheme.{u}} (i : Z ⟶ X)
     [HasTerminal X.Etale] [HasTerminal Z.Etale] :
-    (smallEtalePullback i).obj (terminal X.Etale) ≅ terminal Z.Etale :=
-  PreservesTerminal.iso (MorphismProperty.Over.pullback @Etale ⊤ i)
+    (smallEtalePullback i).obj (terminal X.Etale) ≅ terminal Z.Etale := by
+  letI : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale :
+      MorphismProperty Scheme.{u}) :=
+    ⟨fun Y => (inferInstance : AlgebraicGeometry.Etale (𝟙 Y))⟩
+  let identityIsTerminal (Y : Scheme.{u}) : IsTerminal (globalEtale Y) :=
+    MorphismProperty.Over.mkIdTerminal (@AlgebraicGeometry.Etale) Y
+  exact (smallEtalePullback i).mapIso
+      ((terminalIsTerminal (C := X.Etale)).uniqueUpToIso (identityIsTerminal X)) ≪≫
+    globalEtalePullbackIso i ≪≫
+    (identityIsTerminal Z).uniqueUpToIso (terminalIsTerminal (C := Z.Etale))
 
 /-- Restriction of abelian étale sheaves preserves finite colimits. -/
 instance etaleAbelianRestriction_preservesFiniteColimits {X Z : Scheme.{u}} (i : Z ⟶ X)

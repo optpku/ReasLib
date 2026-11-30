@@ -56,7 +56,7 @@ private lemma mu_le_L_of_nonzero_displacement
 /-- For a Lipschitz Hessian with quadratic bounds `0 < μ ≤ L`, the linearized step of size
 `2 / (L + μ)` has operator norm at most `(L - μ) / (L + μ)`. -/
 private lemma shifted_hessian_norm_le
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hμ : 0 < μ) (hμL : μ ≤ L) :
@@ -75,7 +75,7 @@ private lemma shifted_hessian_norm_le
       simp
     have hstep_hessian_symm : ((2 / (L + μ)) • hessian f xStar).IsSymmetric := by
       intro z w
-      simpa [ContinuousLinearMap.smul_apply, inner_smul_left, inner_smul_right] using
+      simpa [smul_apply, inner_smul_left, inner_smul_right] using
         congrArg (fun t : ℝ ↦ (2 / (L + μ)) * t) (hH_symm z w)
     -- The identity and the Hessian are symmetric, so their affine combination is symmetric.
     exact hId_symm.sub hstep_hessian_symm
@@ -153,7 +153,7 @@ private lemma shifted_hessian_norm_le
 stationary point, a gradient step of size `2 / (L + μ)` maps distance `r` to a distance
 at most `((L - μ + M * r) / (L + μ)) * r`. -/
 theorem step_distance_le_of_lipschitz_hessian
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -176,7 +176,7 @@ theorem step_distance_le_of_lipschitz_hessian
     -- Expand the one-step map around `xStar` into the linearized part plus the Hessian remainder.
     dsimp [d]
     rw [hgradStar]
-    simp [ContinuousLinearMap.sub_apply, smul_sub] <;> abel
+    simp [sub_apply, smul_sub] <;> abel
   calc
     ‖(x - (2 / (L + μ) : ℝ) • ∇ f x) - xStar‖
         = ‖(((1 : E →L[ℝ] E) - (2 / (L + μ) : ℝ) • hessian f xStar) d) -
@@ -208,7 +208,7 @@ theorem step_distance_le_of_lipschitz_hessian
 /-- The trajectory distances satisfy a quadratic recurrence
 with coefficient `((L - μ) + M r_k) / (L + μ)`. -/
 private lemma gradient_traj_distance_recurrence
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -225,7 +225,7 @@ private lemma gradient_traj_distance_recurrence
 /-- Starting inside the local radius `2 * μ / M` keeps every
 subsequent gradient iterate strictly inside the same radius. -/
 private lemma gradient_traj_strict_radius_invariant
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -315,7 +315,7 @@ private lemma gradient_traj_gap_eq_scaled_div_q_sub_scaled
 /-- The scaled radius recurrence is exactly
 `a_{k+1} ≤ (1 - q + a_k) a_k`. -/
 private lemma gradient_traj_scaled_recurrence
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -371,7 +371,7 @@ private lemma local_gap_rate_eq_rate
 /-- The gap ratio contracts by the factor `1 / (1 + q)` at each
 gradient step. -/
 private lemma gradient_traj_gap_step_bound
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -415,7 +415,7 @@ private lemma gradient_traj_gap_step_bound
 /-- The ratio of distance to the remaining radius has geometric rate
 `q / (1 + q)` with initial constant `gap 0`. -/
 private lemma gradient_traj_gap_geometric_rate
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)
@@ -456,7 +456,7 @@ coefficient is `R * ‖x0 - xStar‖ / (R - ‖x0 - xStar‖)`. -/
 -- The strict radius bound and M > 0 give μ > 0. For a nonzero initial displacement
 -- the quadratic bounds give μ ≤ L, and the scalar gap recurrence yields geometric decay.
 theorem local_linear_rate_of_lipschitz_hessian
-    (hf : f ∈ C22[(M : NNReal)])
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian (M : NNReal)))
     (hess_lower : ∀ z : E, μ * ‖z‖ ^ (2 : ℕ) ≤ inner ℝ (hessian f xStar z) z)
     (hess_upper : ∀ z : E, inner ℝ (hessian f xStar z) z ≤ L * ‖z‖ ^ (2 : ℕ))
     (hgradStar : ∇ f xStar = 0)

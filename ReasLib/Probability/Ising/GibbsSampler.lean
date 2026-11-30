@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.Distributions.Uniform
 public import ReasLib.Probability.GibbsSampler
 public import ReasLib.Probability.Ising
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -111,7 +112,7 @@ theorem gibbsCoordinateTransitionWeight_eq_conditional
   classical
   rw [gibbsCoordinateTransitionWeight]
   by_cases hy : y = Function.update x i (y i)
-  · simp only [if_pos hy]
+  · simp only [ite_eq_left hy]
     let σ : Spin := y i
     have hyσ : y = Function.update x i σ := by
       simpa [σ] using hy
@@ -203,9 +204,9 @@ theorem gibbsCoordinateTransitionWeight_eq_conditional
       exact congrArg ENNReal.ofReal hratio
     rw [← hyσ] at hcore
     simpa [σ] using hcore
-  · simp only [if_neg hy]
+  · simp only [ite_eq_right hy]
 
--- Proof sketch: rewrite with `gibbsSamplerMatrix_apply`, use that `PMF.uniformOfFintype Λ` gives
+-- Proof sketch: rewrite with `gibbsSamplerMatrix_apply`, use that `PMF.uniformOnFintype Λ` gives
 -- mass `(card Λ)⁻¹` to each site, and simplify the resulting single-site Gibbs ratio to the
 -- logistic conditional law using positivity of the Ising Boltzmann weights.
 /-- The uniform-site Gibbs sampler matrix on a finite nonempty Ising site space
@@ -214,7 +215,7 @@ theorem gibbsSamplerMatrix_apply
     [Nonempty Λ]
     (x y : Configuration Λ) :
     gibbsSamplerMatrix
-        (PMF.uniformOfFintype Λ)
+        (PMF.uniformOnFintype Λ)
         (boltzmannPMF G β)
         x y =
       (Fintype.card Λ : ℝ≥0∞)⁻¹ *
@@ -225,7 +226,7 @@ theorem gibbsSamplerMatrix_apply
             0 := by
   -- Reduce the Gibbs-sampler matrix to its pointwise single-site transition weights.
   rw [ProbabilityTheory.gibbsSamplerMatrix_apply, tsum_fintype]
-  simp_rw [PMF.uniformOfFintype_apply, gibbsCoordinateTransitionWeight_eq_conditional]
+  simp_rw [PMF.uniformOnFintype_apply, gibbsCoordinateTransitionWeight_eq_conditional]
   -- The uniform site mass factors out of the finite sum.
   rw [← Finset.mul_sum]
 

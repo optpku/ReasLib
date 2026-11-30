@@ -95,7 +95,7 @@ instance oddFamilyModule (d : ℕ) : Module R (A.oddFamily d) :=
 
 /-- The additive structure on the even direct sum. -/
 instance evenPartAddCommMonoid : AddCommMonoid A.evenPart :=
-  instAddCommMonoidDirectSum ℕ (fun d ↦ A.piece (2 * d))
+  DirectSum.instAddCommMonoid ℕ (fun d ↦ A.piece (2 * d))
 
 /-- The module structure on the even direct sum. -/
 instance evenPartModule : Module R A.evenPart :=
@@ -103,7 +103,7 @@ instance evenPartModule : Module R A.evenPart :=
 
 /-- The additive structure on the odd direct sum. -/
 instance oddPartAddCommMonoid : AddCommMonoid A.oddPart :=
-  instAddCommMonoidDirectSum ℕ (fun d ↦ A.piece (2 * d + 1))
+  DirectSum.instAddCommMonoid ℕ (fun d ↦ A.piece (2 * d + 1))
 
 /-- The module structure on the odd direct sum. -/
 instance oddPartModule : Module R A.oddPart :=
@@ -111,7 +111,7 @@ instance oddPartModule : Module R A.oddPart :=
 
 /-- The additive structure on the positive-even direct sum. -/
 instance evenPositivePartAddCommMonoid : AddCommMonoid A.evenPositivePart :=
-  instAddCommMonoidDirectSum ℕ (fun d ↦ A.piece (2 * (d + 1)))
+  DirectSum.instAddCommMonoid ℕ (fun d ↦ A.piece (2 * (d + 1)))
 
 /-- The module structure on the positive-even direct sum. -/
 instance evenPositivePartModule : Module R A.evenPositivePart :=

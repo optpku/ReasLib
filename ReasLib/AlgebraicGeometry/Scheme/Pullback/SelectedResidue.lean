@@ -29,10 +29,12 @@ namespace AlgebraicGeometry.Scheme.SelectedResidue
 
 /-- The native residue equivalence for the unique point of a field spectrum. -/
 def fieldSpecResidueEquiv (K : Type u) [Field K] :
-    (Spec (CommRingCat.of K)).residueField default ≃+* K :=
-  (Scheme.Spec.residueFieldIso (CommRingCat.of K) default).commRingCatIsoToRingEquiv.trans
-    (Ideal.algEquivResidueFieldOfField
-      ((default : Spec (CommRingCat.of K)).asIdeal)).toRingEquiv.symm
+    (Spec (CommRingCat.of K)).residueField default ≃+* K := by
+  letI := (default : Spec (CommRingCat.of K)).isPrime
+  exact
+    (Scheme.Spec.residueFieldIso (CommRingCat.of K) default).commRingCatIsoToRingEquiv.trans
+      (Ideal.algEquivResidueFieldOfField
+        ((default : Spec (CommRingCat.of K)).asIdeal)).toRingEquiv.symm
 
 /-- Residue-map composition with explicit transport to a common endpoint. -/
 theorem residueFieldMap_of_comp_eq {A B C : Scheme.{u}}
@@ -41,8 +43,8 @@ theorem residueFieldMap_of_comp_eq {A B C : Scheme.{u}}
     (C.residueFieldCongr hr).inv ≫ q.residueFieldMap (r a) ≫ r.residueFieldMap a =
       (C.residueFieldCongr ht).inv ≫ t.residueFieldMap a := by
   subst t
-  rw [Scheme.residueFieldMap_comp]
-  simp
+  exact congrArg (fun m => (C.residueFieldCongr ht).inv ≫ m)
+    (Scheme.residueFieldMap_comp r q a).symm
 
 variable {X S U : Scheme.{u}} (f : X ⟶ S) (g : U ⟶ S)
   (x : X) (n : U) (η : U.residueField n →+* X.residueField x)

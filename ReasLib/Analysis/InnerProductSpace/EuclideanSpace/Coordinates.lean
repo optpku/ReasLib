@@ -584,10 +584,10 @@ lemma section_fiber_affineSubspace_eq (m p : Nat)
       have hw''''' : P w = P (e (y, 0)) := sub_eq_zero.mp hw''''
       have : P w = y := by
         simpa [hP0] using hw'''''
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     · intro hw
       have hw' : P w = y := by
-        simpa [Set.mem_setOf_eq] using hw
+        simpa [Set.mem_ofPred_eq] using hw
       have hw'' : P w - P (e (y, 0)) = 0 := by
         simp [hw', hP0]
       have hw''' : P (w - e (y, 0)) = 0 := by
@@ -606,7 +606,7 @@ lemma section_fiber_affineSubspace_eq (m p : Nat)
       have hwP : P w = y := by
         have : w ∈ {w | P w = y} := by
           simpa [hM] using hwM
-        simpa [Set.mem_setOf_eq] using this
+        simpa [Set.mem_ofPred_eq] using this
       let yz := e.symm w
       have hw_eq : w = e yz := by
         simp [yz]
@@ -626,7 +626,7 @@ lemma section_fiber_affineSubspace_eq (m p : Nat)
       have hC' : e (y, z) ∈ C := (hCy z).1 hz
       have hM' : e (y, z) ∈ (M : Set _) := by
         have : e (y, z) ∈ {w | P w = y} := by
-          simpa [Set.mem_setOf_eq] using (hP (y, z))
+          simpa [Set.mem_ofPred_eq] using (hP (y, z))
         simpa [hM] using this
       exact ⟨hM', hC'⟩
   exact ⟨hM, hMC⟩

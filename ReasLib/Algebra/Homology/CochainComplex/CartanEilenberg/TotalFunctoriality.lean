@@ -51,17 +51,17 @@ private theorem MappedTotal.hasCoproduct_of_finite_support
     change (if h : ¬ IsZero (X i) then (Sigma.ι Y ⟨i, h⟩ : X i ⟶ ∐ Y) else 0) ≫
       Sigma.desc (fun j : S => s.inj j.1) = s.inj i
     by_cases hi : ¬ IsZero (X i)
-    · simp only [dif_pos hi, Sigma.ι_desc]
+    · simp only [dite_eq_left hi, Sigma.ι_comp_desc]
     · exact (not_not.mp hi).eq_of_src _ _
   · intro s m hm
     change (m : (∐ Y) ⟶ s.pt) = Sigma.desc (fun i : S => s.inj i.1)
     apply Sigma.hom_ext (f := Y)
     rintro ⟨i, hi⟩
-    rw [Sigma.ι_desc]
+    rw [Sigma.ι_comp_desc]
     have h := hm i
     change (if h : ¬ IsZero (X i) then
       (Sigma.ι Y ⟨i, h⟩ : X i ⟶ ∐ Y) else 0) ≫ m = s.inj i at h
-    rw [dif_pos hi] at h
+    rw [dite_eq_left hi] at h
     exact h
 
 /-- Applying an additive functor termwise preserves the finite antidiagonal support of a

@@ -131,7 +131,7 @@ theorem measurableSet_successRecord
     MeasurableSet (successRecord (Ξ := Ξ) (n := n) (m := m) K X) := by
   change MeasurableSet {z : stoppedAttemptFiniteObservableType Ξ n m K |
     ∀ k : Fin K, z.2.1 k.succ ∈ X}
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun k ↦
     hX.preimage ((measurable_pi_apply k.succ).comp measurable_snd.fst)
 
@@ -143,26 +143,26 @@ theorem measurable_stoppedAttemptFiniteObservable
     Measurable (stoppedAttemptFiniteObservable attempt) := by
   have hsample : Measurable
       (fun (ω : Ω) (k : Fin K) (i : ℕ) ↦ attempt.sample k.1 i ω) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact attempt.measurable_sample k.1 i
   have hpoint : Measurable
       (fun (ω : Ω) (k : Fin (K + 1)) ↦
         StoppedAttempt.point attempt k.1 ω) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     exact StoppedAttempt.measurable_point attempt k.1
   have hmultiplier : Measurable
       (fun (ω : Ω) (k : Fin (K + 1)) ↦
         StoppedAttempt.multiplier attempt k.1 ω) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     exact StoppedAttempt.measurable_multiplier attempt k.1
   have hbaseStep : Measurable
       (fun (ω : Ω) (k : Fin K) ↦ StoppedAttempt.baseStep attempt k.1 ω) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     exact StoppedAttempt.measurable_baseStep attempt k.1
   change Measurable (fun ω ↦

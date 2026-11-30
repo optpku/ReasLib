@@ -270,13 +270,9 @@ theorem candidateWatchdogIndexAt_eq_ite
         k + 1
       else
         method.watchdogIndex k := by
-  by_cases hpenalty :
-      method.penaltyFunction (method.trialPointAt k) ≤
-        method.penaltyFunction (method.iterate (method.watchdogIndex k))
-  · simp only [method.candidateWatchdogIndexAt_eq k hk, Watchdog.candidateIndex_eq,
-      WatchdogMethod.storedIterateAt, if_pos hpenalty]
-  · simp only [method.candidateWatchdogIndexAt_eq k hk, Watchdog.candidateIndex_eq,
-      WatchdogMethod.storedIterateAt, if_neg hpenalty]
+  exact (method.candidateWatchdogIndexAt_eq k hk).trans
+    (Watchdog.candidateIndex_eq method.penaltyFunction method.iterate
+      (method.watchdogIndex k) k (method.trialPointAt k))
 
 /-- If `k ≥ 1` and the penalty test succeeds, then the candidate watchdog index is
 updated to `k + 1`. -/

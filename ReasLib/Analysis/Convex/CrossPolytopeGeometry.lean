@@ -14,6 +14,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 /-! # Faces and vertices of the cross-polytope and its simplex lift -/
 
@@ -412,7 +413,7 @@ theorem negLinearMap_single_castAdd {n : ℕ} (j k : Fin n) :
   have hneq' : ¬k.addNat n = Fin.castAdd n j := by
     simpa using hneq
   simpa [negLinearMap, Pi.single_apply] using
-    (if_neg hneq' : (if k.addNat n = Fin.castAdd n j then (1 : ℝ) else 0) = 0)
+    (ite_eq_right hneq' : (if k.addNat n = Fin.castAdd n j then (1 : ℝ) else 0) = 0)
 
 /-- The positive projection kills a negative-block basis vector. -/
 theorem posLinearMap_single_natAdd {n : ℕ} (j k : Fin n) :
@@ -426,7 +427,7 @@ theorem posLinearMap_single_natAdd {n : ℕ} (j k : Fin n) :
   have hneq' : ¬Fin.castAdd n k = j.addNat n := by
     simpa using hneq
   simpa [posLinearMap, Pi.single_apply] using
-    (if_neg hneq' : (if Fin.castAdd n k = j.addNat n then (1 : ℝ) else 0) = 0)
+    (ite_eq_right hneq' : (if Fin.castAdd n k = j.addNat n then (1 : ℝ) else 0) = 0)
 
 /-- The negative projection sends a negative-block basis vector to the
 matching unit vector. -/
@@ -972,7 +973,7 @@ theorem exists_other_index {n : ℕ} (i : Fin (n + n)) :
 `Fin (n + n)`. -/
 theorem eq_graphImage_stdSimplex {n : ℕ} :
     octahedron_extension n =
-      graphMap n '' stdSimplex ℝ (Fin (n + n)) := by
+      graphMap n '' standardSimplex ℝ (Fin (n + n)) := by
   ext xz
   constructor
   · intro hxz
@@ -1035,7 +1036,7 @@ theorem graphVertex_mem_coordinateFace {n : ℕ}
   rw [mem_coordinateFace_iff]
   refine ⟨?_, ?_⟩
   · rw [eq_graphImage_stdSimplex]
-    exact ⟨Pi.single j.1 (1 : ℝ), single_mem_stdSimplex ℝ j.1, rfl⟩
+    exact ⟨Pi.single j.1 (1 : ℝ), single_mem_standardSimplex ℝ j.1, rfl⟩
   · simp [graphVertex, graphMap, j.2]
 
 /-- The extension coordinate face is exactly the graph image of the
@@ -1044,7 +1045,7 @@ theorem coordinateFace_eq_graphImage
     {n : ℕ} (i : Fin (n + n)) :
     coordinateFace n i =
       graphMap n ''
-        {z : Fin (n + n) → ℝ | z ∈ stdSimplex ℝ (Fin (n + n)) ∧ z i = 0} := by
+        {z : Fin (n + n) → ℝ | z ∈ standardSimplex ℝ (Fin (n + n)) ∧ z i = 0} := by
   -- Transport the coordinate face through the graph map.
   ext xz
   constructor
@@ -1095,7 +1096,7 @@ theorem eq_convexHull_graphVertices {n : ℕ} :
   -- Replace the simplex by the convex hull of its basis vertices, then push forward through the
   -- graph linear map.
   rw [eq_graphImage_stdSimplex]
-  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := Fin (n + n))]
+  rw [← convexHull_range_single_eq_standardSimplex (R := ℝ) (ι := Fin (n + n))]
   rw [LinearMap.image_convexHull]
   congr 1
   ext p
@@ -1290,8 +1291,8 @@ theorem facets_eq_range
       obtain ⟨l, hF_eq⟩ := hF'.2.1 hF'.1
       let G := graphMap n
       let Fz : Set (Fin (n + n) → ℝ) :=
-        {z | z ∈ stdSimplex ℝ (Fin (n + n)) ∧
-          ∀ w ∈ stdSimplex ℝ (Fin (n + n)), l (G w) ≤ l (G z)}
+        {z | z ∈ standardSimplex ℝ (Fin (n + n)) ∧
+          ∀ w ∈ standardSimplex ℝ (Fin (n + n)), l (G w) ≤ l (G z)}
       have hF_image : F = G '' Fz := by
         ext xz
         constructor
@@ -1302,7 +1303,7 @@ theorem facets_eq_range
           refine ⟨z, ?_, rfl⟩
           refine ⟨hz, ?_⟩
           intro w hw
-          have hGw : G w ∈ G '' stdSimplex ℝ (Fin (n + n)) := by
+          have hGw : G w ∈ G '' standardSimplex ℝ (Fin (n + n)) := by
             exact ⟨w, hw, rfl⟩
           exact hxz.2 (G w) hGw
         · rintro ⟨z, hz, rfl⟩
@@ -1322,21 +1323,21 @@ theorem facets_eq_range
       let Gclm : (Fin (n + n) → ℝ) →L[ℝ] ((Fin n → ℝ) × (Fin (n + n) → ℝ)) :=
         G.toContinuousLinearMap
       have hFz_exposed :
-          IsExposed ℝ (stdSimplex ℝ (Fin (n + n))) Fz := by
-        change IsExposed ℝ (stdSimplex ℝ (Fin (n + n)))
-          ((l.comp Gclm).toExposed (stdSimplex ℝ (Fin (n + n))))
+          IsExposed ℝ (standardSimplex ℝ (Fin (n + n))) Fz := by
+        change IsExposed ℝ (standardSimplex ℝ (Fin (n + n)))
+          ((l.comp Gclm).toExposed (standardSimplex ℝ (Fin (n + n))))
         exact ContinuousLinearMap.toExposed.isExposed
       have hFz_dim :
           Module.finrank ℝ (affineSpan ℝ Fz).direction + 1 =
-            Module.finrank ℝ (affineSpan ℝ (stdSimplex ℝ (Fin (n + n)))).direction := by
+            Module.finrank ℝ (affineSpan ℝ (standardSimplex ℝ (Fin (n + n)))).direction := by
         have hdim := hF'.2.2
         rw [hF_image, eq_graphImage_stdSimplex,
           finrank_affineSpan_graphImage (n := n) (s := Fz),
           finrank_affineSpan_graphImage (n := n)
-            (s := stdSimplex ℝ (Fin (n + n)))] at hdim
+            (s := standardSimplex ℝ (Fin (n + n)))] at hdim
         exact hdim
       have hFz_facet :
-          IsFacetOf (stdSimplex ℝ (Fin (n + n))) Fz := by
+          IsFacetOf (standardSimplex ℝ (Fin (n + n))) Fz := by
         exact isFacetOf_iff.mpr ⟨hFz_nonempty, hFz_exposed, hFz_dim⟩
       have hnn : 0 < n + n := by omega
       rcases StdSimplex.facet_eq_coordinateFace (m := n + n) hnn hFz_facet with ⟨i, hi⟩
@@ -1344,7 +1345,7 @@ theorem facets_eq_range
       symm
       calc
         F = G '' Fz := hF_image
-        _ = G '' {z : Fin (n + n) → ℝ | z ∈ stdSimplex ℝ (Fin (n + n)) ∧ z i = 0} := by
+        _ = G '' {z : Fin (n + n) → ℝ | z ∈ standardSimplex ℝ (Fin (n + n)) ∧ z i = 0} := by
               rw [hi]
         _ = coordinateFace n i := by
               simpa [G] using

@@ -270,7 +270,8 @@ theorem exists_subseq_of_tendsto_moments
             Tendsto (fun n ↦ moment id j (νj n : Measure ℝ)) atTop
               (𝓝 (moment id j (μ : Measure ℝ))) := by
           -- The even-order bound and weak convergence give convergence of the `j`th moments.
-          simpa [νj, idEmb] using
+          have hidEmb (n : ℕ) : idEmb n = n := rfl
+          simpa only [hidEmb] using
             (tendsto_moment_of_subseq_of_bounded_moment
               (ν := νj) (μ := μ) (r := (2 * j : ℝ)) (φ := idEmb)
               hνjtendsto hNjBound (k := j) hjPosNat hjLt)

@@ -33,7 +33,7 @@ class HasLipschitzContinuousHessian (L3 : NNReal) (f : E → ℝ) : Prop where
 
 /-- The set of twice continuously differentiable functions whose second Fréchet derivative
 is globally Lipschitz with constant `M`. -/
-notation "C22[" M "]" => _root_.setOf (HasLipschitzContinuousHessian M)
+notation "C22[" M "]" => _root_.Set.ofPred (HasLipschitzContinuousHessian M)
 
 /-- Global twice continuous differentiability and a global Lipschitz bound on the second Fréchet
 derivative give a Lipschitz-continuous Hessian. -/
@@ -233,11 +233,11 @@ theorem loewner_bounds
       linarith
   constructor
   · rw [ContinuousLinearMap.le_def]
-    exact (ContinuousLinearMap.nonneg_iff_isPositive _).mp <| by
+    exact ContinuousLinearMap.nonneg_iff_isPositive.mp <| by
       dsimp [Δ, s] at hlower_nonneg ⊢
       simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hlower_nonneg
   · rw [ContinuousLinearMap.le_def]
-    exact (ContinuousLinearMap.nonneg_iff_isPositive _).mp <| by
+    exact ContinuousLinearMap.nonneg_iff_isPositive.mp <| by
       dsimp [Δ, s] at hupper_nonneg ⊢
       simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hupper_nonneg
 

@@ -61,8 +61,8 @@ theorem freeEvaluationIso_freeSection (I : Type w) [Finite I] (U : Cᵒᵖ) (i :
         (biproduct.isoProduct (fun _ : I ↦ unit R)).hom ≫
         Pi.π (fun _ : I ↦ unit R) j = _
     rw [biproduct.isoCoproduct_inv, biproduct.isoProduct_hom,
-      ← Category.assoc, ← Category.assoc, Sigma.ι_desc, Category.assoc, Pi.lift_π,
-      biproduct.ι_π]
+      ← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc, Category.assoc,
+      Pi.lift_comp_π, biproduct.ι_π]
   have hc (j : I) :
       (evaluation R U).map (ιFree (R := R) i) ≫ (freeEvaluationIso R I U).hom ≫
           ModuleCat.ofHom (LinearMap.proj j) =
@@ -98,13 +98,11 @@ def basis (U : Cᵒᵖ) : Module.Basis s.I (R.obj.obj U) (M.val.obj U) := by
 theorem basis_apply (U : Cᵒᵖ) (i : s.I) :
     s.basis U i = (s.s i).val U := by
   classical
-  rw [basis, Module.Basis.map_apply,
-    ← freeEvaluationIso_freeSection R s.I U i]
   change s.π.val.app U
-      ((freeEvaluationIso R s.I U).inv
-        ((freeEvaluationIso R s.I U).hom ((freeSection (R := R) i).val U))) = _
-  rw [← ModuleCat.comp_apply, Iso.hom_inv_id]
-  exact congrArg (fun t ↦ t.val U)
+      ((freeEvaluationIso R s.I U).inv (Pi.basisFun (R.obj.obj U) s.I i)) = _
+  rw [← freeEvaluationIso_freeSection R s.I U i]
+  rw [ModuleCat.inv_hom_apply (freeEvaluationIso R s.I U) ((freeSection (R := R) i).val U)]
+  exact congrArg (fun t : M.sections ↦ t.val U)
     (sectionsMap_freeHomEquiv_symm_freeSection s.s i)
 
 /-- The evaluated bases commute with restriction, with the coefficient map supplied by

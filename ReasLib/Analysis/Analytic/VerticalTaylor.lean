@@ -282,7 +282,7 @@ private lemma norm_verticalDifferenceCoeff_le {E : Type*}
       ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
     _ ≤ ‖coeff‖ := by
       have hProd : (∏ j, ‖input slot j‖) ≤ 1 :=
-        Finset.prod_le_one (fun j _ ↦ norm_nonneg _) (fun j _ ↦ hInput slot j)
+        Finset.prod_le_one₀ (fun j _ ↦ norm_nonneg _) (fun j _ ↦ hInput slot j)
       exact (mul_le_mul_of_nonneg_left hProd (norm_nonneg _)).trans
         ((mul_one _).le.trans (hPartial slot))
   unfold verticalDifferenceCoeff
@@ -338,8 +338,8 @@ private lemma verticalDifferenceCoeff_mul {E : Type*}
     · rfl
     · rfl
   -- Sum successive differences from the all-projected to the all-original tuple.
-  have hEnd : stage (n + 1) = fun _ ↦ point := funext fun j ↦ if_pos j.isLt
-  have hStart : stage 0 = fun _ ↦ base := funext fun _ ↦ if_neg (Nat.not_lt_zero _)
+  have hEnd : stage (n + 1) = fun _ ↦ point := funext fun j ↦ ite_eq_left j.isLt
+  have hStart : stage 0 = fun _ ↦ base := funext fun _ ↦ ite_eq_right (Nat.not_lt_zero _)
   simp only [verticalDifferenceCoeff, sum_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply, Finset.mul_sum, hTerm, hDiff]
   rw [Fin.sum_univ_eq_sum_range (fun k ↦ coeff (stage (k + 1)) - coeff (stage k)),
@@ -436,7 +436,7 @@ private lemma taylorCoeffOfVerticalDivision {f g : ℝ → ℝ} {c : ℝ}
     · simp only [Nat.choose_one_right, iteratedDeriv_fun_id_zero, ite_true, mul_one,
         Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
     · intro i _ hi
-      simp only [iteratedDeriv_fun_id_zero, if_neg hi, mul_zero, zero_mul]
+      simp only [iteratedDeriv_fun_id_zero, ite_eq_right hi, mul_zero, zero_mul]
     · intro hNot
       have hIndex : 1 ∈ Finset.range (n + 1 + 1) := Finset.mem_range.mpr (Nat.succ_lt_succ (Nat.succ_pos _))
       exact (hNot hIndex).elim

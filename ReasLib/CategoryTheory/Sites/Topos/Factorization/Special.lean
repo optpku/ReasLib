@@ -157,7 +157,7 @@ noncomputable def cocontinuousComparison :
       f.inverseImageFunctor.obj ⋙ source.sheafPushforwardCocontinuous (Type w) J J' :=
   (mateEquiv (target.sheafAdjunctionCocontinuous (Type w) K J')
     (source.sheafAdjunctionCocontinuous (Type w) J J')
-    (CatCommSq.iso (self := sq) _ _ _ _).inv).natTrans
+    (CatCommSq.iso (self := sq) _ _ _ _).inv)
 
 end Comparison
 

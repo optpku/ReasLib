@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Analysis.Normed.Group.Defs
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Topology.MetricSpace.Thickening
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 public import ReasLib.Probability.Process.Survival

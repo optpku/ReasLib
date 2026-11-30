@@ -263,7 +263,7 @@ theorem directionValue_eq_piecewise
     · have hnormal_j :
           normal hpn a i b j = Int.floor (a j) := by
         simp [normal, hj, hlt, hle]
-      rw [hnormal_j, if_pos hlt, if_pos hle]
+      rw [hnormal_j, ite_eq_left hlt, ite_eq_left hle]
       linarith [Int.floor_add_fract (a j)]
     · have hfract_ne : Int.fract (a j) ≠ 0 := by
         intro hzero
@@ -276,12 +276,12 @@ theorem directionValue_eq_piecewise
       have hnormal_j :
           normal hpn a i b j = Int.ceil (a j) := by
         simp [normal, hj, hlt, hle]
-      rw [hnormal_j, if_pos hlt, if_neg hle]
+      rw [hnormal_j, ite_eq_left hlt, ite_eq_right hle]
       rw [hceil, Int.cast_add, Int.cast_one]
       linarith [Int.floor_add_fract (a j)]
   · have hnormal_j : normal hpn a i b j = 0 := by
       simp [normal, hj, hlt]
-    rw [hnormal_j, Int.cast_zero, zero_add, if_neg hlt]
+    rw [hnormal_j, Int.cast_zero, zero_add, ite_eq_right hlt]
 
 /-- Along a tableau ray, the split normal has affine value `b + t * π r^j`. -/
 private theorem normalEval_add_smul
@@ -362,7 +362,7 @@ theorem rayAdmissibleParameters_eq_piecewise
     (directionValue hpn a i b j)
     hfrac]
   ext t
-  rw [mem_ray_admissible_parameters_iff, Set.mem_setOf_eq,
+  rw [mem_ray_admissible_parameters_iff, Set.mem_ofPred_eq,
     mem_slab_iff]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [normalEval_add_smul]
@@ -439,9 +439,9 @@ theorem intersectionCoefficient_eq_prefixGomoryCoefficient
   by_cases hj_int : j.1.1 < p
   · have hj_mem : j.1 ∈ Finset.univ.filter (fun h : Fin n ↦ h.1 < p) :=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj_int⟩
-    simp only [if_pos hj_mem, if_pos hj_int]
+    simp only [ite_eq_left hj_mem, ite_eq_left hj_int]
     by_cases hle : Int.fract (a j) ≤ Int.fract b
-    · simp only [if_pos hle]
+    · simp only [ite_eq_left hle]
       by_cases hzero : Int.fract (a j) = 0
       · simp [hzero]
       · have hfract_pos : 0 < Int.fract (a j) :=
@@ -455,7 +455,7 @@ theorem intersectionCoefficient_eq_prefixGomoryCoefficient
   · have hj_notmem : j.1 ∉ Finset.univ.filter (fun h : Fin n ↦ h.1 < p) := by
       intro hj_mem
       exact hj_int (Finset.mem_filter.mp hj_mem).2
-    simp only [if_neg hj_notmem, if_neg hj_int]
+    simp only [ite_eq_right hj_notmem, ite_eq_right hj_int]
     by_cases ha_nonneg : 0 ≤ a j
     · by_cases ha_zero : a j = 0
       · simp [ha_zero]

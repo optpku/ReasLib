@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -14,7 +15,7 @@ open scoped BigOperators
 namespace ReasLib.DiagonalSimplex
 
 /-- A point of the real standard simplex on coordinates indexed by `Fin n`. -/
-abbrev Point (n : ℕ+) := ↥(stdSimplex ℝ (Fin (n : ℕ)))
+abbrev Point (n : ℕ+) := ↥(standardSimplex ℝ (Fin (n : ℕ)))
 
 /-- A real diagonal positive-definite matrix indexed by `Fin n`. -/
 abbrev Metric (n : ℕ+) :=
@@ -70,7 +71,7 @@ theorem reciprocalDiagonalSum_pos
 /-- The normalized reciprocal-diagonal vector belongs to the standard simplex. -/
 theorem reciprocalDiagonalVector_mem_stdSimplex
     (D : Metric n) :
-    reciprocalDiagonalVector D ∈ stdSimplex ℝ (Fin (n : ℕ)) :=
+    reciprocalDiagonalVector D ∈ standardSimplex ℝ (Fin (n : ℕ)) :=
   by
     let s : ℝ := ∑ j : Fin (n : ℕ), (D.1 j j)⁻¹
     have hsum_pos : 0 < s := by

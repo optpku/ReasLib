@@ -168,7 +168,7 @@ theorem iterate.map.succ {Y Z : C ⥤ C} (α : Y ⟶ Z) (n : ℕ) :
 theorem iterate.map.succ_app {Y Z : C ⥤ C} (α : Y ⟶ Z) (n : ℕ) (X : C) :
     (iterate.map α (n + 1)).app X =
       α.app ((iterate Y n).obj X) ≫ Z.map ((iterate.map α n).app X) := by
-  rfl
+  rw [iterate.map.succ, NatTrans.hcomp_app]
 
 /-- Iterating an identity natural transformation gives the identity at every degree. -/
 @[simp, stacks 0G5M "identity map between endofunctor iterates"]
@@ -205,9 +205,12 @@ endofunctor. -/
 @[stacks 0G5N "naturality of the first endofunctor iterate"]
 theorem iterate.oneIso.hom.naturality {Y Z : C ⥤ C} (α : Y ⟶ Z) :
     iterate.map α 1 ≫ (iterate.oneIso Z).hom = (iterate.oneIso Y).hom ≫ α := by
+  rw [iterate.map.succ α 0, iterate.map.zero]
   ext X
-  change (α.app X ≫ Z.map (𝟙 X)) ≫ 𝟙 (Z.obj X) = 𝟙 (Y.obj X) ≫ α.app X
-  simp
+  change (𝟙 (𝟭 C) ◫ α).app X ≫ 𝟙 (Z.obj X) = 𝟙 (Y.obj X) ≫ α.app X
+  rw [NatTrans.id_hcomp_app]
+  change α.app X ≫ 𝟙 (Z.obj X) = 𝟙 (Y.obj X) ≫ α.app X
+  rw [Category.comp_id, Category.id_comp]
 
 /-- The inverse of the first-iterate comparison is natural in the endofunctor. -/
 @[stacks 0G5N "inverse naturality of the first endofunctor iterate"]
@@ -246,7 +249,8 @@ theorem iterate.compositeFunctor.obj (n m : ℕ) (Y : C ⥤ C) :
 @[simp, stacks 0G5M "map formula for composite iterates"]
 theorem iterate.compositeFunctor.map {Y Z : C ⥤ C} (α : Y ⟶ Z) (n m : ℕ) :
     (iterate.compositeFunctor n m).map α = iterate.map α n ◫ iterate.map α m := by
-  rfl
+  ext X
+  exact (NatTrans.hcomp_app (iterate.map α n) (iterate.map α m) X).symm
 
 /-- The canonical factorization of an endofunctor iterate into two consecutive iterates. -/
 @[stacks 0G5M "endofunctor iterate factorization"]
@@ -292,7 +296,6 @@ theorem iterate.addIso.zero_left (Y : C ⥤ C) (n : ℕ) :
       rw [iterate.addIso.succ, ih]
       ext X
       simp [iterate.indexIso, iterate, eqToHom_map]
-      exact Category.comp_id _
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Factoring an iterate into three consecutive blocks is associative. -/
@@ -307,7 +310,6 @@ theorem iterate.addIso.assoc (Y : C ⥤ C) (n m k : ℕ) :
   | zero =>
       ext X
       simp [iterate.addIso, iterate.indexIso, iterate]
-      exact (Category.comp_id _).symm
   | succ k ih =>
       ext X
       have ihX := congrArg (fun e => e.hom.app X) ih
@@ -315,9 +317,7 @@ theorem iterate.addIso.assoc (Y : C ⥤ C) (n m k : ℕ) :
       simp [iterate.addIso, iterate.indexIso, iterate]
       have h := congrArg (fun f => Y.map f) ihX
       simp only [Y.map_comp, eqToHom_map] at h
-      rw [← Category.comp_id
-        (Y.map ((iterate.addIso Y m k).hom.app ((iterate Y n).obj X)))] at h
-      exact h
+      simpa only [Category.comp_id] using h
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Iterate factorization is natural in the endofunctor. -/
@@ -333,11 +333,8 @@ theorem iterate.addIso.hom.naturality {Y Z : C ⥤ C} (α : Y ⟶ Z) (n m : ℕ)
       ext X
       simp [iterate.addIso, iterate.map, iterate, Category.assoc]
       have ihX := NatTrans.congr_app ih X
-      dsimp only [NatTrans.comp_app, NatTrans.hcomp] at ihX
-      rw [← Z.map_comp, ihX]
-      rw [Z.map_comp, Z.map_comp, ← Category.assoc, ← α.naturality]
-      simp only [Category.assoc]
-      rfl
+      simp only [NatTrans.comp_app, NatTrans.hcomp_app] at ihX
+      rw [← Z.map_comp, ihX, Z.map_comp, Z.map_comp]
 
 /-- The inverse iterate factorization is natural in the endofunctor. -/
 @[stacks 0G5N "inverse naturality of endofunctor iterate factorization"]
@@ -353,7 +350,11 @@ theorem iterate.addIso.inv.naturality {Y Z : C ⥤ C} (α : Y ⟶ Z) (n m : ℕ)
 def iterate.addNatIso (n m : ℕ) :
     iterate.functor (C := C) (n + m) ≅ iterate.compositeFunctor (C := C) n m :=
   NatIso.ofComponents (fun Y ↦ iterate.addIso Y n m)
-    (fun α ↦ iterate.addIso.hom.naturality α n m)
+    (fun {Y Z} α ↦ by
+      change iterate.map α (n + m) ≫ (iterate.addIso Z n m).hom =
+        (iterate.addIso Y n m).hom ≫ (iterate.compositeFunctor n m).map α
+      rw [iterate.compositeFunctor.map]
+      exact iterate.addIso.hom.naturality α n m)
 
 /-- The component of the natural iterate factorization is the canonical pointwise
 factorization. -/

@@ -367,7 +367,7 @@ lemma exists_nonconstant_functional_vanishing_on_recession_cone
   have hlt : L < D := by
     -- Convert the dimension gap into a strict subspace inclusion.
     simpa [L, D, P] using recession_cone_span_lt_affineSpan_direction A b hdim
-  obtain ⟨v, hvD, hvL⟩ := SetLike.exists_of_lt hlt
+  obtain ⟨v, hvD, hvL⟩ := IsConcreteLE.exists_of_lt hlt
   obtain ⟨φ, hφv, hLker⟩ := Submodule.exists_le_ker_of_notMem hvL
   let e : Fin n → ℝ := (dotProductEquiv ℝ (Fin n)).symm φ
   have he_apply (z : Fin n → ℝ) : e ⬝ᵥ z = φ z := by

@@ -40,7 +40,7 @@ theorem Set.rationalPowerGraph_eq (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
       Set.pi Set.univ (fun _ : Option Unit ↦ Set.Ioi (0 : ℝ)) := by
   -- The orthant supplies exactly the two signs needed for root uniqueness.
   ext point
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, mem_positivePlane_iff, sub_eq_zero]
+  simp only [mem_ofPred_eq, Set.mem_inter_iff, mem_positivePlane_iff, sub_eq_zero]
   constructor
   · rintro ⟨hs, ht, h⟩
     exact ⟨(natPow_eq_iff_rpow hb hs.le ht.le).mpr h, ht, hs⟩
@@ -58,7 +58,7 @@ theorem Set.isSemialgebraic_rationalPowerGraph (a b : ℕ) (ha : 0 < a) (hb : 0 
     fun _ _ ↦ .X none ^ b - .X (some ()) ^ a,
     fun _ ↦ ![-MvPolynomial.X none, -MvPolynomial.X (some ())], ?_⟩
   intro point
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, mem_positivePlane_iff,
+  simp only [Set.mem_inter_iff, mem_ofPred_eq, mem_positivePlane_iff,
     Fin.exists_fin_one, Fin.forall_fin_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, map_sub, map_pow, map_neg,
     MvPolynomial.eval_X, neg_lt_zero]
@@ -266,7 +266,7 @@ theorem Function.not_isSemialgebraic_lpGauge_rpow {d : ℕ} (hd : 0 < d) (p : �
     funext j
     by_cases hj : j = i
     · simp only [hj, P, Option.elim'_some, ite_true, MvPolynomial.eval_X, Pi.single_eq_same]
-    · simp only [P, Option.elim'_some, if_neg hj, map_zero, Pi.single_eq_of_ne hj]
+    · simp only [P, Option.elim'_some, ite_eq_right hj, map_zero, Pi.single_eq_of_ne hj]
   have hPullback : (fun x ↦ fun j ↦ MvPolynomial.eval x (P j)) ⁻¹'
       Function.finiteGraph (fun x : Fin d → ℝ ↦
         (Real.rpow ‖WithLp.toLp (ENNReal.ofReal p) x‖ p : WithTop ℝ)) =
@@ -274,7 +274,7 @@ theorem Function.not_isSemialgebraic_lpGauge_rpow {d : ℕ} (hd : 0 < d) (p : �
     ext x
     simp only [Set.mem_preimage, Function.mem_finiteGraph, Function.comp_def, hInput,
       lpNormPowSingle hp, P, Option.elim'_none, MvPolynomial.eval_X, WithTop.coe_eq_coe,
-      Set.mem_setOf_eq, eq_comm]
+      Set.mem_ofPred_eq, eq_comm]
   have hGraph := Set.isSemialgebraic_preimage_eval P (Function.isSemialgebraic_iff.mp h)
   rw [hPullback] at hGraph
   -- A nonzero polynomial must vanish on this empty-interior graph, including its positive branch.
@@ -283,5 +283,5 @@ theorem Function.not_isSemialgebraic_lpGauge_rpow {d : ℕ} (hd : 0 < d) (p : �
   obtain ⟨s, hs, hNonvan⟩ := notVanishingOnIrrationalPowerGraph hIrrational hQ
   have hsGraph : Option.elim' (s ^ p) (fun _ ↦ s) ∈
       {x : Option Unit → ℝ | x none = |x (some ())| ^ p} := by
-    simp only [Set.mem_setOf_eq, Option.elim'_none, Option.elim'_some, abs_of_pos hs]
+    simp only [Set.mem_ofPred_eq, Option.elim'_none, Option.elim'_some, abs_of_pos hs]
   exact hNonvan (hVan _ hsGraph)

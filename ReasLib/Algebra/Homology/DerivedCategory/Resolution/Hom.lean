@@ -42,17 +42,15 @@ noncomputable def projectiveHomEquiv
     ((HomotopyCategory.quotient C (up ℤ)).obj P ⟶
         (HomotopyCategory.quotient C (up ℤ)).obj N) ≃
       (DerivedCategory.Q.obj M ⟶ DerivedCategory.Q.obj N) :=
-  (Equiv.ofBijective
-      (DerivedCategory.Qh.map :
-        ((HomotopyCategory.quotient C (up ℤ)).obj P ⟶
-            (HomotopyCategory.quotient C (up ℤ)).obj N) →
-          (DerivedCategory.Q.obj P ⟶ DerivedCategory.Q.obj N))
-      (IsKProjective.Qh_map_bijective P
-        ((HomotopyCategory.quotient C (up ℤ)).obj N))).trans
-    (Iso.homCongr
-      (asIso (DerivedCategory.Q.map q) :
-        DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj M)
-      (Iso.refl _))
+  by
+    refine (Equiv.ofBijective
+      ((DerivedCategory.Qh (C := C)).map
+        (X := (HomotopyCategory.quotient C (up ℤ)).obj P)
+        (Y := (HomotopyCategory.quotient C (up ℤ)).obj N)) ?_).trans ?_
+    · exact IsKProjective.Qh_map_bijective P ((HomotopyCategory.quotient C (up ℤ)).obj N)
+    · exact Iso.homCongr
+        ((quotientCompQhIso C).app P ≪≫ asIso (DerivedCategory.Q.map q))
+        ((quotientCompQhIso C).app N)
 
 /-- Lemma 22.22.3 (2): a quasi-isomorphic K-injective target computes morphisms in the derived
 category. -/
@@ -63,14 +61,15 @@ noncomputable def injectiveHomEquiv
     ((HomotopyCategory.quotient C (up ℤ)).obj M ⟶
         (HomotopyCategory.quotient C (up ℤ)).obj I) ≃
       (DerivedCategory.Q.obj M ⟶ DerivedCategory.Q.obj N) :=
-  (Equiv.ofBijective
-      (DerivedCategory.Qh.map :
-        ((HomotopyCategory.quotient C (up ℤ)).obj M ⟶
-            (HomotopyCategory.quotient C (up ℤ)).obj I) →
-          (DerivedCategory.Q.obj M ⟶ DerivedCategory.Q.obj I))
-      (IsKInjective.Qh_map_bijective
-        ((HomotopyCategory.quotient C (up ℤ)).obj M) I)).trans
-    (Iso.homCongr (Iso.refl _) (asIso (DerivedCategory.Q.map i)).symm)
+  by
+    refine (Equiv.ofBijective
+      ((DerivedCategory.Qh (C := C)).map
+        (X := (HomotopyCategory.quotient C (up ℤ)).obj M)
+        (Y := (HomotopyCategory.quotient C (up ℤ)).obj I)) ?_).trans ?_
+    · exact IsKInjective.Qh_map_bijective ((HomotopyCategory.quotient C (up ℤ)).obj M) I
+    · exact Iso.homCongr
+        ((quotientCompQhIso C).app M)
+        ((quotientCompQhIso C).app I ≪≫ (asIso (DerivedCategory.Q.map i)).symm)
 
 /- The additive equivalence is the primary downstream surface.  Keep its two variablewise
 naturalities explicit so clients do not need to unfold the localization composite. -/

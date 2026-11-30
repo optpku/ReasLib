@@ -132,7 +132,7 @@ theorem factorCommutators_isFreeGroupBasis :
   have eval (z w : FreeGroup (factorCommutators A B)) :
       (ρ z).unop (1, 1, w) = (1, 1, w * z) := by
     induction z using FreeGroup.induction_on generalizing w with
-    | C1 => simp [Equiv.Perm.one_apply]
+    | one => simp [Equiv.Perm.one_apply]
     | of s =>
       simpa [ρ, φ] using commutatorAction_generator A B s w
     | inv_of s ih =>

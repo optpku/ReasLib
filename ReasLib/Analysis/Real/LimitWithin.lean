@@ -171,7 +171,7 @@ private lemma abs_sub_lt_of_add {a b c ε : ℝ} (h₁ : |a - b| < ε / 2)
 /-- Membership in `S \ {c}` means membership in `S` and inequality to `c`. -/
 lemma mem_diff_singleton_iff {S : Set ℝ} {x c : ℝ} :
     x ∈ S \ {c} ↔ x ∈ S ∧ x ≠ c := by
-  simp [Set.mem_diff, Set.mem_singleton_iff]
+  simp [Set.mem_sdiff, Set.mem_singleton_iff]
 
 /-- Convert `LimitWithin` to a `Tendsto` statement on `S \ {c}`. -/
 lemma limitWithin_to_tendsto {S : Set ℝ} {f : ℝ → ℝ} {c L : ℝ} :

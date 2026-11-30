@@ -59,22 +59,26 @@ variable (f : T ⟶ S)
 `MorphismProperty.Over.pullbackCompForgetIso` and identity reindexing on slices. -/
 noncomputable def smallBigRelocalizationSiteIso :
     smallEtalePullback f ⋙ relocalizationFunctor (𝟙 T) ≅
-      relocalizationFunctor (𝟙 S) ⋙ Over.pullback f :=
-  (Functor.associator (smallEtalePullback f)
-      (MorphismProperty.Over.forget (@Etale) ⊤ T) (Over.map (𝟙 T))).symm ≪≫
-    Functor.isoWhiskerRight
-      (MorphismProperty.Over.pullbackCompForgetIso (P := @Etale) (Q := ⊤) f)
-      (Over.map (𝟙 T)) ≪≫
-    Functor.associator
-      (MorphismProperty.Over.forget (@Etale) ⊤ S) (Over.pullback f) (Over.map (𝟙 T)) ≪≫
-    Functor.isoWhiskerLeft (MorphismProperty.Over.forget (@Etale) ⊤ S)
+      relocalizationFunctor (𝟙 S) ⋙ Over.pullback f := by
+  let forget (X : Scheme.{u}) : X.Etale ⥤ Over X :=
+    MorphismProperty.Over.forget (T := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) ⊤ X
+  let stableAlong : MorphismProperty.IsStableUnderBaseChangeAlong
+      (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+    ⟨fun pb hg ↦ AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hg⟩
+  let pullbackForgetIso : smallEtalePullback f ⋙ forget T ≅ forget S ⋙ Over.pullback f :=
+    @MorphismProperty.Over.pullbackCompForgetIso Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) T S f
+      (by infer_instance) stableAlong (by infer_instance)
+  exact (Functor.associator (smallEtalePullback f) (forget T) (Over.map (𝟙 T))).symm ≪≫
+    Functor.isoWhiskerRight pullbackForgetIso (Over.map (𝟙 T)) ≪≫
+    Functor.associator (forget S) (Over.pullback f) (Over.map (𝟙 T)) ≪≫
+    Functor.isoWhiskerLeft (forget S)
       (Functor.isoWhiskerLeft (Over.pullback f) (Over.mapId T) ≪≫
         Functor.rightUnitor (Over.pullback f)) ≪≫
-    Functor.isoWhiskerLeft (MorphismProperty.Over.forget (@Etale) ⊤ S)
+    Functor.isoWhiskerLeft (forget S)
       ((Functor.leftUnitor (Over.pullback f)).symm ≪≫
         Functor.isoWhiskerRight (Over.mapId S).symm (Over.pullback f)) ≪≫
-    (Functor.associator (MorphismProperty.Over.forget (@Etale) ⊤ S)
-      (Over.map (𝟙 S)) (Over.pullback f)).symm
+    (Functor.associator (forget S) (Over.map (𝟙 S)) (Over.pullback f)).symm
 
 section TypeSheaves
 

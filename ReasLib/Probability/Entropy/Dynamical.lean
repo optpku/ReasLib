@@ -6,6 +6,7 @@ import ReasLib.Probability.Entropy.Finite
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 @[expose] public section
 
@@ -154,7 +155,7 @@ theorem blockPartitionEntropy_ofSimpleFunc_eq_entropy_valueBlockLaw
     let f := fun ω : Ω ↦ fun i : Fin n ↦ g ((τ^[i]) ω)
     ((ofSimpleFunc g).block τ hτ n).partitionEntropy μ =
       entropy (Measure.toPMF (Measure.map f μ) (h := Measure.isProbabilityMeasure_map
-        (measurable_pi_lambda f fun i ↦
+        (Measurable.of_eval (f := f) fun i ↦
           g.measurable.comp (hτ.iterate i)).aemeasurable)) := by
   let part := ofSimpleFunc g
   let code := blockCode τ hτ part n

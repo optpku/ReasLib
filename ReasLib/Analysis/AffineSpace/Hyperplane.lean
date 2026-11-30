@@ -254,7 +254,7 @@ lemma Module.Dual.exists_ne_zero_smul_of_ker_eq (n : Nat)
   classical
   have hx0 : ∃ x0 : Fin n → Real, f x0 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hf
     apply LinearMap.ext
     intro x

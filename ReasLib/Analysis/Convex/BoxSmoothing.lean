@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import ReasLib.Analysis.Convex.RegularizedMax
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.Linearization
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import ReasLib.Analysis.Calculus.FiniteTaylorJet.Ext
@@ -128,7 +129,7 @@ theorem stateMap_transverse_secondDeriv_tangentGraph (p h : ℝ → ℝ)
     have hgraphDeriv : HasDerivAt (fun ε ↦ (p ε, h ε))
         (0 : ℝ × ℝ) 0 := h_tangent.hasDerivAt
     have hpathHasDeriv : HasDerivAt path (1, 0, 0) 0 := by
-      have hraw := (hasDerivAt_id 0).prodMk hgraphDeriv
+      have hraw := HasDerivAt.prodMk (hasDerivAt_id (0 : ℝ)) hgraphDeriv
       apply hraw.congr_deriv
       apply Prod.ext
       · rfl
@@ -145,7 +146,7 @@ theorem stateMap_transverse_secondDeriv_tangentGraph (p h : ℝ → ℝ)
       hasDerivAt_const 0 2
     have hone : HasDerivAt (fun _ : ℝ ↦ (1 : ℝ)) 0 0 :=
       hasDerivAt_const 0 1
-    have hderiv := (hasDerivAt_id 0).prodMk (htwo.prodMk hone)
+    have hderiv := HasDerivAt.prodMk (hasDerivAt_id (0 : ℝ)) (HasDerivAt.prodMk htwo hone)
     simpa only [scalePath, id_eq] using hderiv.deriv
   have hconstantGraph : ContDiffAt ℝ 2
       (fun _ : ℝ ↦ ((2, 1) : ℝ × ℝ)) 0 := by

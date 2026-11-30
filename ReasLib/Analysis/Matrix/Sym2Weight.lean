@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.NormNum

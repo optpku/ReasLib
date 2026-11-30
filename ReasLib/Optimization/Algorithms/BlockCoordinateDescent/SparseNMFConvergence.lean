@@ -121,12 +121,12 @@ private lemma sparseBlockPenaltySpec {ι κ : Type*} [Fintype ι] [Fintype κ]
       norm_entry_le_frobenius (e.symm (p - q)) ij.1 ij.2
   have hS : IsClosed S := by
     have hcone : IsClosed {p | ∀ i j, 0 ≤ (e.symm p) i j} := by
-      simpa only [setOf_forall] using (isClosed_iInter fun i : ι ↦ isClosed_iInter fun j : κ ↦
+      simpa only [ofPred_forall] using (isClosed_iInter fun i : ι ↦ isClosed_iInter fun j : κ ↦
         isClosed_le continuous_const (hentry (i, j)))
     exact hcone.inter (isClosed_hammingNormLe _ hentry budget)
   have hzero : (0 : Matrix ι κ ℝ) ∈ sparseFeasible budget := by
     refine ⟨fun i j ↦ (show (0 : ℝ) ≤ 0 from le_rfl), ?_⟩
-    simpa only [mem_setOf_eq, Matrix.zero_apply, ← Pi.zero_def, hammingNorm_zero, Nat.cast_zero]
+    simpa only [mem_ofPred_eq, Matrix.zero_apply, ← Pi.zero_def, hammingNorm_zero, Nat.cast_zero]
       using hb
   have h0 : 0 ∈ S := by
     simpa only [S, mem_preimage, map_zero] using hzero
@@ -549,7 +549,7 @@ private lemma mem_sparseFeasible_iff {ι κ : Type*} [Fintype ι] [Fintype κ]
     X ∈ sparseFeasible budget ↔ ∃ T : Finset (ι × κ), (T.card : ℝ) ≤ budget ∧
       (∀ ij ∈ T, 0 < X ij.1 ij.2) ∧ (∀ ij ∉ T, X ij.1 ij.2 = 0) := by
   classical
-  simp only [sparseFeasible, mem_inter_iff, Set.mem_matrix, mem_Ici, mem_setOf_eq]
+  simp only [sparseFeasible, mem_inter_iff, Set.mem_matrix, mem_Ici, mem_ofPred_eq]
   constructor
   · -- Use the actual nonzero support; nonnegative entries there are strictly positive.
     rintro ⟨hNonneg, hCount⟩
@@ -621,9 +621,9 @@ private lemma blockPenaltyIsSemialgebraic {ι κ : Type*} [Fintype ι] [Fintype 
         neg_lt_zero, zero_lt_one, and_true] using hValue
     | some ij =>
       by_cases h : ij ∈ T
-      · simpa only [eqPoly, ltPoly, if_pos h, map_zero, map_neg, MvPolynomial.eval_X,
+      · simpa only [eqPoly, ltPoly, ite_eq_left h, map_zero, map_neg, MvPolynomial.eval_X,
           neg_lt_zero, true_and, coord] using hPos ij h
-      · simpa only [eqPoly, ltPoly, if_neg h, MvPolynomial.eval_X, MvPolynomial.eval_C,
+      · simpa only [eqPoly, ltPoly, ite_eq_right h, MvPolynomial.eval_X, MvPolynomial.eval_C,
           neg_lt_zero, zero_lt_one, and_true, coord] using hZero ij h
   · rintro ⟨piece, hTests⟩
     let T := pieces.symm piece
@@ -633,10 +633,10 @@ private lemma blockPenaltyIsSemialgebraic {ι κ : Type*} [Fintype ι] [Fintype 
     refine ⟨?_, T.val, T.property, ?_, ?_⟩
     · simpa only [eqPoly, MvPolynomial.eval_X] using (hEval none).1
     · intro ij h
-      simpa only [ltPoly, if_pos h, map_neg, MvPolynomial.eval_X, neg_lt_zero, coord]
+      simpa only [ltPoly, ite_eq_left h, map_neg, MvPolynomial.eval_X, neg_lt_zero, coord]
         using (hEval (some ij)).2
     · intro ij h
-      simpa only [eqPoly, if_neg h, MvPolynomial.eval_X, coord] using (hEval (some ij)).1
+      simpa only [eqPoly, ite_eq_right h, MvPolynomial.eval_X, coord] using (hEval (some ij)).1
 
 /-- The loss in the two native PALM blocks is semialgebraic
 by relabeling the graph in entry coordinates. -/

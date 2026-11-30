@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.Geometry.Convex.Cone.Hull
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp

@@ -88,7 +88,8 @@ theorem antilipschitzWith_centerProjection
       ContinuousLinearMap.nnnorm_id, inv_one] using hepsilon
   -- Normalize the approximation theorem's rate `(‖id⁻¹‖⁻¹ - epsilon)⁻¹`
   -- to the named lower bound.
-  have hanti := (centerProjection_approximatesId R hR zeta hslope).antilipschitz hsmall
+  have hanti := ApproximatesLinearOn.antilipschitzWith
+    (centerProjection_approximatesId R hR zeta hslope) hsmall
   have hnorm : ‖((ContinuousLinearEquiv.refl ℝ ℝ).symm : ℝ →L[ℝ] ℝ)‖₊ =
       (1 : ℝ≥0) := by
     rw [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
@@ -103,7 +104,7 @@ theorem antilipschitzWith_centerProjection
     rw [antilipschitzWith_iff_le_mul_dist]
     intro x y
     have hxy := hanti.le_mul_dist (⟨x, Set.mem_univ x⟩) (⟨y, Set.mem_univ y⟩)
-    simpa only [Set.restrict_apply, Set.mem_univ, Subtype.dist_eq] using hxy
+    simpa only [domRestrict_apply, Set.mem_univ, Subtype.dist_eq] using hxy
   exact hrestrict
 
 /-- The inverse of the center coordinate along a graph has Lipschitz constant

@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 open scoped BigOperators
 

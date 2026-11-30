@@ -188,7 +188,7 @@ theorem affineIndependent_iff_not_mem_affineSpan_image_others [Finite ι] (p : �
     have hdiff : (Set.univ \ ({i} : Set ι)) = {x | x ≠ i} := by
       ext x
       simp
-    simpa [hdiff] using ha.notMem_affineSpan_diff i Set.univ
+    simpa [hdiff] using ha.notMem_affineSpan_sdiff i Set.univ
   · intro h_not_mem
     let _ : Fintype ι := Fintype.ofFinite ι
     exact

@@ -7,7 +7,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 -/
 
 public import ReasLib.Probability.RandomWalk.Dirichlet
-public import Mathlib.Data.ENNReal.Inv
+public import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.DeriveFintype

@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Probability.Distributions.GEM
 public import ReasLib.Probability.Distributions.Dirichlet.SizeBiased
+public import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.Probability.Distributions.Beta
 import ReasLib.Probability.Moments.Determinacy
 import ReasLib.Probability.Moments.FrechetShohat
@@ -444,7 +445,7 @@ private theorem tendsto_shiftedSelectedBetaMoment
         (ProbabilityTheory.HasLaw.id (μ := betaMeasure 1 θ))
         p)
   rw [hmoment_expand, htarget]
-  refine tendsto_finset_prod _ ?_
+  refine tendsto_finsetProd _ ?_
   intro j hj
   have hnum :
       Tendsto
@@ -571,8 +572,8 @@ restricted embedded input law at time `m + N` is exactly the product of the shif
 private theorem windowInputLaw_eq_shiftedSelectedBetaFactorPi
     (θ : ℝ) (hθ : 0 < θ) (I : Finset ℕ) {N : ℕ}
     (hI : ∀ i : I, (i : ℕ) < N) (m : ℕ) :
-    ProbabilityMeasure.map
-      (ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
+      (ProbabilityMeasure.mapAEMeasurable
         (⟨finiteSizeBiasedDirichletInputMeasure θ (m + N),
           isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ (m + N)⟩ :
             ProbabilityMeasure (Fin (m + N) → ℝ))
@@ -582,10 +583,11 @@ private theorem windowInputLaw_eq_shiftedSelectedBetaFactorPi
       ProbabilityMeasure.pi (fun i : I ↦
         shiftedSelectedBetaFactorProbabilityMeasure θ hθ (i : ℕ) N m (hI i)) := by
   apply ProbabilityMeasure.toMeasure_injective
-  rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map]
-  rw [AEMeasurable.map_map_of_aemeasurable
-      (Finset.measurable_restrict I).aemeasurable
-      (measurable_padStickBreakingInput (m + N)).aemeasurable]
+  change Measure.map I.restrict
+    (Measure.map (padStickBreakingInput (m + N))
+      (finiteSizeBiasedDirichletInputMeasure θ (m + N))) = _
+  rw [Measure.map_map (Finset.measurable_restrict I)
+    (measurable_padStickBreakingInput (m + N))]
   have hI' : ∀ i : I, (i : ℕ) < m + N := by
     intro i
     exact lt_of_lt_of_le (hI i) (Nat.le_add_left N m)
@@ -601,8 +603,8 @@ private theorem tendsto_finiteWindow_inputEmbeddingLaw
     (θ : ℝ) (hθ : 0 < θ) (I : Finset ℕ) :
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map
-          (ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable
             (⟨finiteSizeBiasedDirichletInputMeasure θ n,
               isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
                 ProbabilityMeasure (Fin n → ℝ))
@@ -630,12 +632,11 @@ private theorem tendsto_finiteWindow_inputEmbeddingLaw
           (fun _ : I ↦
             (⟨betaMeasure 1 θ, isProbabilityMeasureBeta zero_lt_one hθ⟩ :
               ProbabilityMeasure ℝ))) := by
-    rw [tendsto_pi_nhds]
+    refine (tendsto_pi_nhds (A := fun _ : I ↦ ProbabilityMeasure ℝ)).2 ?_
     intro i
     -- Each fixed coordinate of the finite window converges by the one-dimensional
     -- weak convergence theorem for the shifted Beta factors.
-    simpa using
-      (tendsto_shiftedSelectedBetaFactor θ hθ (k := (i : ℕ)) (N := N) (hI i))
+    exact tendsto_shiftedSelectedBetaFactor θ hθ (k := (i : ℕ)) (N := N) (hI i)
   have hpi :
       Tendsto
         (fun m : ℕ ↦
@@ -651,8 +652,8 @@ private theorem tendsto_finiteWindow_inputEmbeddingLaw
     exact (ProbabilityMeasure.continuous_pi.tendsto _).comp hcoords
   have hrewrite :
       (fun m : ℕ ↦
-        ProbabilityMeasure.map
-          (ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable
             (⟨finiteSizeBiasedDirichletInputMeasure θ (m + N),
               isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ (m + N)⟩ :
                 ProbabilityMeasure (Fin (m + N) → ℝ))
@@ -675,7 +676,7 @@ private theorem inputEmbeddingLawClusterPt_eq_of_finiteWindow_tendsto
     {Q : ProbabilityMeasure (ℕ → ℝ)}
     (hQ : MapClusterPt Q atTop
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (⟨finiteSizeBiasedDirichletInputMeasure θ n,
             isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
               ProbabilityMeasure (Fin n → ℝ))
@@ -684,8 +685,8 @@ private theorem inputEmbeddingLawClusterPt_eq_of_finiteWindow_tendsto
       ∀ I : Finset ℕ,
         Tendsto
           (fun n ↦
-            ProbabilityMeasure.map
-              (ProbabilityMeasure.map
+            ProbabilityMeasure.mapAEMeasurable
+              (ProbabilityMeasure.mapAEMeasurable
                 (⟨finiteSizeBiasedDirichletInputMeasure θ n,
                   isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
                     ProbabilityMeasure (Fin n → ℝ))
@@ -704,7 +705,7 @@ private theorem inputEmbeddingLawClusterPt_eq_of_finiteWindow_tendsto
           exact (inferInstance :
             IsProbabilityMeasure (Measure.infinitePi fun _ : ℕ ↦ (factor : Measure ℝ)))⟩ : ProbabilityMeasure (ℕ → ℝ)) := by
   let nu : ℕ → ProbabilityMeasure (ℕ → ℝ) := fun n ↦
-    ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
       (⟨finiteSizeBiasedDirichletInputMeasure θ n,
         isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
           ProbabilityMeasure (Fin n → ℝ))
@@ -716,25 +717,24 @@ private theorem inputEmbeddingLawClusterPt_eq_of_finiteWindow_tendsto
           ⟨betaMeasure 1 θ, isProbabilityMeasureBeta zero_lt_one hθ⟩
         exact (inferInstance :
           IsProbabilityMeasure (Measure.infinitePi fun _ : ℕ ↦ (factor : Measure ℝ)))⟩
-  obtain ⟨ψ, hψmono, hψtendsto⟩ :=
-    TopologicalSpace.FirstCountableTopology.tendsto_subseq hQ
+  obtain ⟨ψ, hψmono, hψtendsto⟩ := MapClusterPt.tendsto_subseq hQ
   have hrestrictQ :
       ∀ I : Finset ℕ,
-        ProbabilityMeasure.map Q (Finset.measurable_restrict I).aemeasurable =
+        ProbabilityMeasure.mapAEMeasurable Q (Finset.measurable_restrict I).aemeasurable =
           ProbabilityMeasure.pi fun _ : I ↦
             (⟨betaMeasure 1 θ, isProbabilityMeasureBeta zero_lt_one hθ⟩ :
               ProbabilityMeasure ℝ) := by
     intro I
     have hQI :
         Tendsto
-          (fun k ↦ ProbabilityMeasure.map (nu (ψ k)) (Finset.measurable_restrict I).aemeasurable)
+          (fun k ↦ ProbabilityMeasure.mapAEMeasurable (nu (ψ k)) (Finset.measurable_restrict I).aemeasurable)
           atTop
-          (nhds (ProbabilityMeasure.map Q (Finset.measurable_restrict I).aemeasurable)) :=
+          (nhds (ProbabilityMeasure.mapAEMeasurable Q (Finset.measurable_restrict I).aemeasurable)) :=
       ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
         (fun k ↦ nu (ψ k)) Q hψtendsto (Finset.continuous_restrict I)
     have hPI :
         Tendsto
-          (fun k ↦ ProbabilityMeasure.map (nu (ψ k)) (Finset.measurable_restrict I).aemeasurable)
+          (fun k ↦ ProbabilityMeasure.mapAEMeasurable (nu (ψ k)) (Finset.measurable_restrict I).aemeasurable)
           atTop
           (nhds
             (ProbabilityMeasure.pi fun _ : I ↦
@@ -752,19 +752,16 @@ private theorem inputEmbeddingLawClusterPt_eq_of_finiteWindow_tendsto
     have hQI :
         Measure.map (fun ω : ℕ → ℝ ↦ I.restrict ω) (Q : Measure (ℕ → ℝ)) =
           Measure.pi (fun _ : I ↦ betaMeasure 1 θ) := by
-      simpa [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_pi] using
-        congrArg (fun μ : ProbabilityMeasure (I → ℝ) => (μ : Measure (I → ℝ))) (hrestrictQ I)
+      exact congrArg (fun μ : ProbabilityMeasure (I → ℝ) => (μ : Measure (I → ℝ)))
+        (hrestrictQ I)
     have hnuLimitI :
         Measure.map (fun ω : ℕ → ℝ ↦ I.restrict ω) (nuLimit : Measure (ℕ → ℝ)) =
           Measure.pi (fun _ : I ↦ betaMeasure 1 θ) := by
       let betaPM : ℕ → ProbabilityMeasure ℝ := fun _ ↦
         ⟨betaMeasure 1 θ, isProbabilityMeasureBeta zero_lt_one hθ⟩
-      have hmap :
-          Measure.map (fun ω : ℕ → ℝ ↦ I.restrict ω) (nuLimit : Measure (ℕ → ℝ)) =
-            Measure.pi (fun i : I ↦ (betaPM i : Measure ℝ)) := by
-        simpa only [nuLimit, betaPM, ProbabilityMeasure.coe_mk] using
-          (Measure.infinitePi_map_restrict (μ := fun i : ℕ ↦ (betaPM i : Measure ℝ)) (I := I))
-      simpa [betaPM] using hmap
+      change Measure.map I.restrict (Measure.infinitePi fun i : ℕ ↦ (betaPM i : Measure ℝ)) =
+        Measure.pi (fun i : I ↦ (betaPM i : Measure ℝ))
+      exact Measure.infinitePi_map_restrict (μ := fun i : ℕ ↦ (betaPM i : Measure ℝ)) (I := I)
     exact hQI.trans hnuLimitI.symm
   have hprojQ :
       IsProjectiveLimit
@@ -801,7 +798,7 @@ theorem tendsto_paddedSizeBiasedDirichletInputLaw
     (θ : ℝ) (hθ : 0 < θ) :
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (⟨finiteSizeBiasedDirichletInputMeasure θ n,
             isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
               ProbabilityMeasure (Fin n → ℝ))
@@ -815,7 +812,7 @@ theorem tendsto_paddedSizeBiasedDirichletInputLaw
             exact (inferInstance :
               IsProbabilityMeasure (Measure.infinitePi fun _ : ℕ ↦ (factor : Measure ℝ)))⟩ : ProbabilityMeasure (ℕ → ℝ))) := by
   let nu : ℕ → ProbabilityMeasure (ℕ → ℝ) := fun n ↦
-    ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
       (⟨finiteSizeBiasedDirichletInputMeasure θ n,
         isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
           ProbabilityMeasure (Fin n → ℝ))
@@ -830,7 +827,7 @@ theorem tendsto_paddedSizeBiasedDirichletInputLaw
   have hfd :
       ∀ I : Finset ℕ,
         Tendsto
-          (fun n ↦ ProbabilityMeasure.map (nu n) (Finset.measurable_restrict I).aemeasurable)
+          (fun n ↦ ProbabilityMeasure.mapAEMeasurable (nu n) (Finset.measurable_restrict I).aemeasurable)
           atTop
           (nhds
             (ProbabilityMeasure.pi fun _ : I ↦
@@ -850,8 +847,7 @@ theorem tendsto_paddedSizeBiasedDirichletInputLaw
     · intro μ hμ
       rcases hμ with ⟨ρ, ⟨n, rfl⟩, rfl⟩
       have hzero : (nu n : Measure (ℕ → ℝ)) Kᶜ = 0 := by
-        simpa [nu, K, ProbabilityMeasure.toMeasure_map] using
-          map_paddedDirichletInput_compl_unitCube θ hθ n
+        exact map_paddedDirichletInput_compl_unitCube θ hθ n
       rw [hzero]
       exact bot_le
   have hcompact : IsCompact (closure (Set.range nu)) :=
@@ -886,7 +882,7 @@ theorem tendsto_finiteSizeBiasedDirichletProbabilityMeasure
   have hν :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
             (⟨finiteSizeBiasedDirichletInputMeasure θ n,
               isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
                 ProbabilityMeasure (Fin n → ℝ))
@@ -897,8 +893,8 @@ theorem tendsto_finiteSizeBiasedDirichletProbabilityMeasure
   have hmap :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
-            (ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
+            (ProbabilityMeasure.mapAEMeasurable
               (⟨finiteSizeBiasedDirichletInputMeasure θ n,
                 isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
                 ProbabilityMeasure (Fin n → ℝ))
@@ -906,10 +902,10 @@ theorem tendsto_finiteSizeBiasedDirichletProbabilityMeasure
             continuous_gemStickBreaking.measurable.aemeasurable)
         atTop
         (nhds
-          (ProbabilityMeasure.map nuLimit continuous_gemStickBreaking.measurable.aemeasurable)) :=
+          (ProbabilityMeasure.mapAEMeasurable nuLimit continuous_gemStickBreaking.measurable.aemeasurable)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (⟨finiteSizeBiasedDirichletInputMeasure θ n,
             isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
               ProbabilityMeasure (Fin n → ℝ))
@@ -917,8 +913,8 @@ theorem tendsto_finiteSizeBiasedDirichletProbabilityMeasure
       nuLimit hν continuous_gemStickBreaking
   have hfinite :
       (fun n ↦
-        ProbabilityMeasure.map
-          (ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable
             (⟨finiteSizeBiasedDirichletInputMeasure θ n,
               isProbabilityMeasure_finiteSizeBiasedDirichletInputMeasure θ hθ n⟩ :
                 ProbabilityMeasure (Fin n → ℝ))
@@ -927,22 +923,20 @@ theorem tendsto_finiteSizeBiasedDirichletProbabilityMeasure
         (fun n ↦ finiteSizeBiasedDirichletProbabilityMeasure θ hθ n) := by
     funext n
     apply ProbabilityMeasure.toMeasure_injective
-    rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map,
-      finiteSizeBiasedDirichletProbabilityMeasure_toMeasure]
-    rw [finiteSizeBiasedDirichletLaw_def]
-    rw [AEMeasurable.map_map_of_aemeasurable
-      continuous_gemStickBreaking.measurable.aemeasurable
-      (measurable_padStickBreakingInput n).aemeasurable]
+    change Measure.map gemStickBreaking
+      (Measure.map (padStickBreakingInput n) (finiteSizeBiasedDirichletInputMeasure θ n)) = _
+    rw [finiteSizeBiasedDirichletProbabilityMeasure_toMeasure, finiteSizeBiasedDirichletLaw_def,
+      Measure.map_map continuous_gemStickBreaking.measurable (measurable_padStickBreakingInput n)]
     congr 1
     funext v
     simpa [Function.comp] using
       (paddedFiniteStickBreaking_eq_gemStickBreaking n v).symm
   have hlimit :
-      ProbabilityMeasure.map nuLimit continuous_gemStickBreaking.measurable.aemeasurable =
+      ProbabilityMeasure.mapAEMeasurable nuLimit continuous_gemStickBreaking.measurable.aemeasurable =
         gemProbabilityMeasure θ hθ := by
     apply ProbabilityMeasure.toMeasure_injective
-    simp only [ProbabilityMeasure.toMeasure_map, gemProbabilityMeasure_toMeasure, gemMeasure_def,
-      nuLimit, ProbabilityMeasure.coe_mk]
+    change Measure.map gemStickBreaking (Measure.infinitePi fun _ : ℕ ↦ betaMeasure 1 θ) = _
+    rw [gemProbabilityMeasure_toMeasure, gemMeasure_def]
   -- Once the input laws live on the fixed sequence space, the continuous-mapping
   -- theorem transfers their convergence through the GEM stick-breaking map.
   simpa [hfinite, hlimit] using hmap

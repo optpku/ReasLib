@@ -54,7 +54,8 @@ theorem hittingAfter_singleton_lt_top_iff (X : ℕ → Ω → E) (x : E) (ω : �
 `hittingAfter X ({x} : Set E) 1`. -/
 theorem iteratedEntranceTime_one (X : ℕ → Ω → E) (x : E) :
     iteratedEntranceTime X x 1 = hittingAfter X ({x} : Set E) 1 := by
-  simp only [iteratedEntranceTime, PNat.recOn_one]
+  unfold iteratedEntranceTime
+  exact PNat.recOn_one (p := fun _ : ℕ+ => Ω → ℕ∞) _ _
 
 -- Proof sketch: unfold the recursive definition at `k + 1`; the next entrance time is the
 -- infimum of all visits to `x` strictly after the previous entrance time.
@@ -63,7 +64,12 @@ previous entrance time. -/
 theorem iteratedEntranceTime_succ (X : ℕ → Ω → E) (x : E) (k : ℕ+) (ω : Ω) :
     iteratedEntranceTime X x (k + 1) ω =
       sInf ((fun n : ℕ ↦ (n : ℕ∞)) '' {n : ℕ | iteratedEntranceTime X x k ω < n ∧ X n ω = x}) := by
-  simp only [iteratedEntranceTime, PNat.recOn_succ]
+  unfold iteratedEntranceTime
+  exact congrFun
+    (PNat.recOn_succ k (p := fun _ : ℕ+ => Ω → ℕ∞)
+      (hittingAfter X ({x} : Set E) 1)
+      (fun _ τ ω ↦
+        sInf ((fun n : ℕ ↦ (n : ℕ∞)) '' {n : ℕ | τ ω < n ∧ X n ω = x}))) ω
 
 section
 

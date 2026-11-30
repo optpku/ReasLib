@@ -19,31 +19,9 @@ variable {Ω : Type u}
 lemma stoppedProcessConstTime_eq_min
     {X : NNReal → Ω → ℝ} (T t : NNReal) :
     stoppedProcess X (fun _ ↦ (T : ENNReal)) t = X (min t T) := by
-  ext ω
-  -- Proof comment: unfold deterministic stopping and split on whether `t` is before or after
-  -- the fixed horizon `T`.
-  rw [stoppedProcess]
-  change X ((min (t : ENNReal) T).untopA) ω = X (min t T) ω
-  by_cases ht : t ≤ T
-  · have hmin : min (t : ENNReal) T = t := by
-      exact min_eq_left (by exact_mod_cast ht)
-    have htop : (t : ENNReal) ≠ ⊤ := by
-      simp
-    rw [hmin]
-    have hUntop : WithTop.untop (t : ENNReal) htop = t := by
-      exact WithTop.coe_inj.mp (WithTop.coe_untop (t : ENNReal) htop)
-    rw [WithTop.untopA_eq_untop htop, hUntop]
-    simp [min_eq_left ht]
-  · have hTt : T ≤ t := le_of_not_ge ht
-    have hmin : min (t : ENNReal) T = T := by
-      exact min_eq_right (by exact_mod_cast hTt)
-    have htop : (T : ENNReal) ≠ ⊤ := by
-      simp
-    rw [hmin]
-    have hUntop : WithTop.untop (T : ENNReal) htop = T := by
-      exact WithTop.coe_inj.mp (WithTop.coe_untop (T : ENNReal) htop)
-    rw [WithTop.untopA_eq_untop htop, hUntop]
-    simp [min_eq_right hTt]
+  have h : stoppedProcess X (fun _ ↦ (T : WithTop NNReal)) t = X (min t T) := by
+    simp only [stoppedProcess_eq_stoppedValue, ← WithTop.coe_min, stoppedValue_const]
+  exact h
 
 variable [mΩ : MeasurableSpace Ω]
 variable {μ : Measure Ω} {ℱ : Filtration NNReal mΩ}

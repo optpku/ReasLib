@@ -250,8 +250,17 @@ theorem cutCapacity_eq
               if Vertex.node v.1 ∈ S then 0 else sourceCapacity tail head lower v) +
             ∑ v ∈ (incidentVertexSupport tail head).attach,
               if Vertex.node v.1 ∈ S then sinkCapacity tail head lower v else 0) := by
-      simp [cutCapacity, outgoingCutArcs, Finset.sum_filter, Fintype.sum_sum_type,
-        LowerBound.tail, LowerBound.head, capacity, hsource, hsink]
+      rw [cutCapacity, outgoingCutArcs, Finset.sum_filter, Finset.sum_filter]
+      simp [Fintype.sum_sum_type, LowerBound.tail, LowerBound.head, capacity, hsource, hsink,
+        ite_not]
+      refine congrArg₂ (fun x y : ℝ ↦ x + y) ?_ ?_
+      · refine Finset.sum_congr rfl ?_
+        intro a ha
+        by_cases hnode : Vertex.node (head a) ∈ S <;> simp [hnode]
+      · refine congrArg₂ (fun x y : ℝ ↦ x + y) ?_ rfl
+        refine Finset.sum_congr rfl ?_
+        intro v hv
+        by_cases hnode : Vertex.node v.1 ∈ S <;> simp [hnode]
     _ = Finset.sum (outgoingCutArcs tail head (cutVertices tail head S))
           (fun a ↦ upper a - lower a) +
         Finset.sum (sourceArcCutVertices tail head S) (sourceCapacity tail head lower) +

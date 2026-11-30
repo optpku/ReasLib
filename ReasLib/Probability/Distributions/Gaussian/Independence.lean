@@ -39,11 +39,13 @@ private lemma jointGaussianDensityContinuous {m σ : ι → ℝ} (hσ : ∀ i, 0
     (J : Finset ι) :
     Continuous (gaussianProductDensity (m := m) (σ := σ) hσ J) := by
   -- Wrap the real-valued product density once after proving continuity of the real product.
+  have hcontinuous (μ : ℝ) (v : ℝ≥0) : Continuous (gaussianPDFReal μ v) := by
+    rw [gaussianPDFReal_def]
+    fun_prop
   refine Continuous.subtype_mk
     (by
       refine continuous_finsetProd _ fun j _ ↦ ?_
-      rw [gaussianPDFReal_def]
-      fun_prop)
+      exact (hcontinuous (m j) ⟨σ j ^ 2, le_of_lt (hσ j)⟩).comp (continuous_apply j))
     (fun x ↦ Finset.prod_nonneg fun j _ ↦ gaussianPDFReal_nonneg _ _ _)
 
 /-- A joint law with density given by the real product of Gaussian densities also has
@@ -144,7 +146,6 @@ private lemma singletonJointLaw_eq_gaussianReal {P : Measure Ω} {X : ι → Ω 
       map_eq_withDensity_of_singleton_jointDensity i (hX i) g hg (h_density {i})
     _ = volume.withDensity (gaussianPDF (m i) ⟨σ i ^ 2, le_of_lt (hσ i)⟩) := by
           refine withDensity_congr_ae (Filter.Eventually.of_forall fun t ↦ ?_)
-          rw [gaussianPDF_def]
           exact congrArg ENNReal.ofReal
             (singletonGaussianProductDensity_eq_gaussianPDFReal
               (m := m) (σ := σ) hσ i (fun _ ↦ t))

@@ -22,7 +22,7 @@ namespace Aut
 /-- Automorphisms of a type carry the topology of pointwise convergence on
 the discrete underlying type. -/
 instance typeTopologicalSpace (X : Type w) : TopologicalSpace (Aut X) :=
-  ⨅ x : X, TopologicalSpace.induced (fun automorphism : Aut X ↦ automorphism.hom x) ⊥
+  ⨅ x : X, TopologicalSpace.induced (fun automorphism : Aut X ↦ automorphism.asIso.hom x) ⊥
 
 end Aut
 

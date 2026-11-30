@@ -791,7 +791,7 @@ private lemma exists_generator_eq_of_basis_decomposition
     have hzero_erase : (u.erase m) n * height n = 0 := by
       rw [hrest_zero] at hn_le
       omega
-    rw [Finsupp.erase_apply, if_neg hn] at hzero_erase
+    rw [Finsupp.erase_apply, ite_eq_right hn] at hzero_erase
     exact hzero_erase
   have hzero_generator :
       ∀ n : Fin l, n ≠ m → u n ≠ 0 → a n = 0 := by
@@ -823,10 +823,10 @@ private lemma exists_generator_eq_of_basis_decomposition
       exact (Finsupp.mem_support_iff.mp hn_support) (by simp)
     have hun_erase : (u.erase m) n ≠ 0 := Finsupp.mem_support_iff.mp hn_support
     have hun : u n ≠ 0 := by
-      rw [Finsupp.erase_apply, if_neg hn] at hun_erase
+      rw [Finsupp.erase_apply, ite_eq_right hn] at hun_erase
       exact hun_erase
     have hzero : a n = 0 := hzero_generator n hn hun
-    rw [Finsupp.erase_apply, if_neg hn]
+    rw [Finsupp.erase_apply, ite_eq_right hn]
     simp [hzero]
   have hsplit_first :
       (u.erase m).sum (fun n c ↦ (c : ℚ) * (a n 0 : ℚ)) + (u m : ℚ) * (a m 0 : ℚ) =

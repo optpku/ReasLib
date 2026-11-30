@@ -2,8 +2,11 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Defs.Filter
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Data.Set.Finite.Basic

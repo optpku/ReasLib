@@ -55,11 +55,15 @@ theorem equivPresentedGroupOfOpenCover_apply_map (g : FundamentalGroup ↥U ⟨x
     QuotientGroup.kerLift_mk π g
   have hsymm : e.symm (π g) = QuotientGroup.mk' π.ker g := by
     rw [← hmk, MulEquiv.symm_apply_apply]
-  simp only [equivPresentedGroupOfOpenCover, MulEquiv.trans_apply]
-  conv_lhs =>
-    arg -1
-    change e.symm (π g)
-    rw [hsymm]
-  exact QuotientGroup.congr_mk' π.ker (Subgroup.normalClosure R) eU _ g
+  let ι := fundamental_group_inf_to_left U V x hxU hxV
+  have hker : π.ker = Subgroup.normalClosure (Set.range ι) :=
+    fundamental_group_left_to_union_ker_eq_normal_closure_range U V hcover x hxU hxV
+  have hmap : π.ker.map eU.toMonoidHom = Subgroup.normalClosure R := by
+    rw [hker, Subgroup.map_normalClosure _ _ eU.surjective]
+    exact (congrArg Subgroup.normalClosure (Set.range_comp eU.toMonoidHom ι).symm).trans hR
+  let q := QuotientGroup.congr π.ker (Subgroup.normalClosure R) eU hmap
+  change q (e.symm (π g)) = PresentedGroup.mk R (eU g)
+  exact (congrArg (fun z => q z) hsymm).trans
+    (QuotientGroup.congr_mk' π.ker (Subgroup.normalClosure R) eU hmap g)
 
 end FundamentalGroup

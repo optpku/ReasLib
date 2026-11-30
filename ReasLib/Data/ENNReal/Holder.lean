@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Data.ENNReal.Holder
-public import Mathlib.Data.Real.ConjExponents
+public import Mathlib.Basic.ENNReal.Holder
+public import Mathlib.Basic.Real.ConjExponents
 
 @[expose] public section
 

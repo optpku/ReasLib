@@ -49,7 +49,7 @@ instance instAddCommGroup : AddCommGroup (TensorProductModule (R := R) (A := A) 
 /-- The tensor-product algebra action on the restricted carrier. -/
 instance instModuleCoeff : Module (A ⊗[R] Bᵐᵒᵖ)
     (TensorProductModule (R := R) (A := A) (B := B) K) :=
-  (Equiv.ulift : TensorProductModule (R := R) (A := A) (B := B) K ≃ K).module _
+  (Equiv.ulift : TensorProductModule (R := R) (A := A) (B := B) K ≃ K).addEquiv.module _
 
 /-- The induced `R`-module structure on a restricted tensor-product module carrier. -/
 instance instModuleBase : Module R

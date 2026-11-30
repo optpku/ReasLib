@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 
 public import Mathlib.Tactic.FieldSimp
 

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Logic.Function.Iterate
 

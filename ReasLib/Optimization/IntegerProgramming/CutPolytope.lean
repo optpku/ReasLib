@@ -708,7 +708,7 @@ theorem segment_isEdgeOf
         simpa [F, l, β] using Separator.equalitySet_subset_segment (n := n) S T hxy
       have hF_convex : Convex ℝ F := by
         -- The equality slice is the intersection of the convex polytope with a convex hyperplane.
-        simpa [F, Set.setOf_and] using
+        simpa [F, Set.ofPred_and] using
           (show Convex ℝ
               (polytope (n + 1) ∩ {z : complete_graph_edges (n + 1) → ℝ | l z = β}) by
             refine (by

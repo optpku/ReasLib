@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.LinearAlgebra.Pi
+import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 @[expose] public section
 

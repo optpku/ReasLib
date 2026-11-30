@@ -332,8 +332,8 @@ private lemma pathPartialSum_mem_Icc_prefixMaxNatAbs (ω : ℕ → ℤ) {k n : �
     exact Finset.mem_range.2 (Nat.lt_succ_of_le hkn)
   have hk_le :
       Int.natAbs (pathPartialSum ω k) ≤ prefixMaxNatAbs ω n := by
-    simpa [prefixMaxNatAbs] using
-      (Finset.le_sup' (fun j ↦ Int.natAbs (pathPartialSum ω j)) hk_mem)
+    unfold prefixMaxNatAbs
+    exact Finset.le_sup' (fun j ↦ Int.natAbs (pathPartialSum ω j)) hk_mem
   have hk_le' :
       ((Int.natAbs (pathPartialSum ω k) : ℕ) : ℤ) ≤
         (prefixMaxNatAbs ω n : ℤ) := by
@@ -416,9 +416,10 @@ private lemma tendsto_prefixMaxNatAbs_div_of_partialSum (ω : ℕ → ℤ)
   by_cases hkm : k ≤ m
   · have hk_le_C :
         Int.natAbs (pathPartialSum ω k) ≤ C := by
-      simpa [C, m, prefixMaxNatAbs] using
-        (Finset.le_sup' (fun j ↦ Int.natAbs (pathPartialSum ω j))
-          (Finset.mem_range.2 (Nat.lt_succ_of_le hkm)))
+      change Int.natAbs (pathPartialSum ω k) ≤ prefixMaxNatAbs ω m
+      unfold prefixMaxNatAbs
+      exact Finset.le_sup' (fun j ↦ Int.natAbs (pathPartialSum ω j))
+        (Finset.mem_range.2 (Nat.lt_succ_of_le hkm))
     have hk_le_C_real : (prefixMaxNatAbs ω n : ℝ) ≤ (C : ℝ) := by
       rw [hk_max']
       exact_mod_cast hk_le_C

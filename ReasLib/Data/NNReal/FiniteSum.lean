@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.Interval.Set.Defs

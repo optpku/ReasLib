@@ -12,6 +12,7 @@ import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.Compact
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -82,7 +83,7 @@ theorem entropy_formula_and_threshold (n m : ℕ) (Q1 : Set (Fin n → ℝ))
     let D1 : ℝ := (1 / 2 : ℝ) * rbar ^ (2 : ℕ)
     let D2 : ℝ := Real.log (2 * m : ℝ)
     let f : (Fin n → ℝ) → ℝ :=
-      fun x => sSup ((fun u => hatA x u - hatb u) '' (stdSimplex ℝ (Fin (2 * m))))
+      fun x => sSup ((fun u => hatA x u - hatb u) '' (standardSimplex ℝ (Fin (2 * m))))
     let hatA' : (Fin n → ℝ) →ₗ[ℝ] Module.Dual ℝ (Fin (2 * m) → ℝ) :=
       (ContinuousLinearMap.coeLM ℝ).comp hatA.toLinearMap
     let maxAj : ℝ := LinearMap.unitSpherePairingSup hatA'
@@ -90,7 +91,7 @@ theorem entropy_formula_and_threshold (n m : ℕ) (Q1 : Set (Fin n → ℝ))
     let fbar : (Fin n → ℝ) → ℝ :=
       fun x =>
         μ * Real.log ((1 / (m : ℝ)) * ∑ j, ξ ((a j x + b j) / μ))
-    (∀ x, f x = sSup ((fun u => hatA x u - hatb u) '' (stdSimplex ℝ (Fin (2 * m))))) ∧
+    (∀ x, f x = sSup ((fun u => hatA x u - hatb u) '' (standardSimplex ℝ (Fin (2 * m))))) ∧
       σ1 = 1 ∧
       σ2 = 1 ∧
       D1 = (1 / 2 : ℝ) * rbar ^ (2 : ℕ) ∧

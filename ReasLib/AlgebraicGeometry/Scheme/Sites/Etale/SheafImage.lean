@@ -53,8 +53,26 @@ noncomputable abbrev counitAlong (f : X ⟶ Y)
 /-- Site-level identification of successive small-etale pullbacks with pullback along
 the composite morphism. -/
 noncomputable def pullbackCompSiteIso (f : X ⟶ Y) (g : Y ⟶ Z) :
-    smallEtalePullback g ⋙ smallEtalePullback f ≅ smallEtalePullback (f ≫ g) :=
-  (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) f g).symm
+    smallEtalePullback g ⋙ smallEtalePullback f ≅ smallEtalePullback (f ≫ g) := by
+  let stableAlong {A B : Scheme.{u}} (h : A ⟶ B) :
+      MorphismProperty.IsStableUnderBaseChangeAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) h := by
+    constructor
+    intro T U p q k sq hk
+    exact @MorphismProperty.IsStableUnderBaseChange.of_isPullback Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
+      A T U B h k p q sq hk
+  let pullbacksAlong {A B : Scheme.{u}} (h : A ⟶ B) :
+      MorphismProperty.HasPullbacksAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) h := by
+    constructor
+    intro W k _
+    exact (inferInstance : CategoryTheory.Limits.HasPullback k h)
+  refine Iso.symm ?_
+  exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+    (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) X Y Z f g
+    (stableAlong f) (stableAlong g) (pullbacksAlong f) (pullbacksAlong g)
+    (by infer_instance) (by infer_instance) (f ≫ g) rfl
 
 /-- Direct image along a composite is the composite of the direct images. -/
 noncomputable def pushforwardCompIso (f : X ⟶ Y) (g : Y ⟶ Z) :

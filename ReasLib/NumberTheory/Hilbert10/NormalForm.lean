@@ -87,7 +87,7 @@ theorem dioph_iff_exists_finite_mvPolynomial {α : Type} [Finite α] (R : (α �
       rw [hfun]
     have hback := Dioph.reindex_dioph (S := {v : Fin n → ℕ | R (v ∘ e)}) α e.symm hFin
     refine Dioph.ext hback fun x => ?_
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [hcomp]
 
 end Hilbert10

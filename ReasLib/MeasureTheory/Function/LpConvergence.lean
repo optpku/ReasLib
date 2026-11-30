@@ -79,8 +79,7 @@ theorem tendstoInLp_iff_tendsto_eLpNorm :
 theorem TendstoInLp.tendstoInMeasure (h : TendstoInLp p μ fSeq f) :
     TendstoInMeasure μ fSeq atTop f := by
   have hp_ne_zero : p ≠ 0 := (lt_of_lt_of_le zero_lt_one ‹Fact (1 ≤ p)›.out).ne'
-  exact tendstoInMeasure_of_tendsto_eLpNorm hp_ne_zero
-    (fun n ↦ (h.memLpSeq n).aestronglyMeasurable) h.memLp.aestronglyMeasurable h.tendsto_eLpNorm
+  exact tendstoInMeasure_of_tendsto_eLpNorm hp_ne_zero h.tendsto_eLpNorm
 
 end
 
@@ -238,8 +237,7 @@ public theorem TendstoInMean.toL1_eq {μ : Measure Ω} {fSeq : ℕ → Ω → E}
 public theorem TendstoInMean.tendstoInMeasure
     {μ : Measure Ω} {fSeq : ℕ → Ω → E} {f : Ω → E}
     (h : TendstoInMean μ fSeq f) : TendstoInMeasure μ fSeq atTop f :=
-  tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
-    (fun n ↦ (h.memLpSeq n).aestronglyMeasurable) h.memLp.aestronglyMeasurable h.tendsto_eLpNorm
+  tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero h.tendsto_eLpNorm
 
 /-- Mean (`L¹`) convergence implies convergence in measure to the same limit on every
 restriction `μ.restrict A` with `μ A < ∞`. -/
@@ -346,9 +344,7 @@ private lemma tendstoInMean_yields_limit_in_measure_and_uniformIntegrable
       have h_triangle :
           eLpNorm (fSeq n) 1 μ ≤ eLpNorm (fSeq n - f) 1 μ + eLpNorm f 1 μ := by
         simpa [sub_eq_add_neg, add_assoc] using
-          (eLpNorm_add_le
-            ((h_memL1 n).aestronglyMeasurable.sub hf_integrable.aestronglyMeasurable)
-            hf_integrable.aestronglyMeasurable le_rfl :
+          (eLpNorm_add_le le_rfl :
             eLpNorm ((fSeq n - f) + f) 1 μ ≤
               eLpNorm (fSeq n - f) 1 μ + eLpNorm f 1 μ)
       calc
@@ -360,7 +356,7 @@ private lemma tendstoInMean_yields_limit_in_measure_and_uniformIntegrable
         _ ≤ max Cprefix Clim := by
           exact_mod_cast le_max_right Cprefix Clim
   refine ⟨f, h_mean.tendstoInMeasure, ?_⟩
-  exact ⟨fun n ↦ (h_memL1 n).aestronglyMeasurable, h_unif, ⟨max Cprefix Clim, h_bound⟩⟩
+  exact ⟨h_unif, ⟨max Cprefix Clim, h_bound⟩⟩
 
 /-- On a finite measure space, the following are equivalent for a sequence of integrable
 real-valued functions: convergence in mean to some limit, the pairwise `L¹(μ)`-seminorm Cauchy

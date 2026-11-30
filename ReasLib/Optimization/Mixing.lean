@@ -23,8 +23,8 @@ theorem point_snd {x : Fin n → ℝ} {y : ℝ} (j : Fin 1) : (point x y).2 j = 
 
 /-- The mixing set for demand vector `b` given by the corresponding mixed-integer feasible region. -/
 def feasibleSet (b : Fin n → ℝ) : Set (MixedRealPoint n 1) :=
-  milp_feasible_set (fun i j ↦ if j = i then (-1 : ℝ) else 0)
-    (fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i)
+  milp_feasible_set (Matrix.of fun i j ↦ if j = i then (-1 : ℝ) else 0)
+    (Matrix.of fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i)
 
 end Mixing
 
@@ -40,17 +40,24 @@ theorem mem_feasibleSet_iff {b : Fin n → ℝ} {xy : MixedRealPoint n 1} :
     xy ∈ MIX[b] ↔ 0 ≤ xy.2 0 ∧ 0 ≤ xy.1 ∧ xy.1 ∈ ℤ^n ∧
       ∀ i : Fin n, b i ≤ xy.2 0 + xy.1 i := by
   rw [feasibleSet, mem_milp_feasible_set_iff_mem_mixed_integer_lattice]
+  have hrow (i : Fin n) :
+      (Matrix.mulVec (Matrix.of fun (k j : Fin n) ↦ if j = k then (-1 : ℝ) else 0) xy.1) i +
+        (Matrix.mulVec (Matrix.of fun (_ : Fin n) (_ : Fin 1) ↦ (-1 : ℝ)) xy.2) i ≤ -b i ↔
+        b i ≤ xy.2 0 + xy.1 i := by
+    simp only [Matrix.mulVec_apply_eq_sum, Matrix.of_apply, ite_mul,
+      neg_one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Fin.sum_univ_one]
+    rw [← neg_add, neg_le_neg_iff, add_comm (xy.1 i) (xy.2 0)]
   constructor
   · rintro ⟨hineq, hx_nonneg, hy_nonneg, hxy_lattice⟩
     have hx_integral : xy.1 ∈ ℤ^n := by
       exact mem_integerVectors_iff.mpr <| mem_mixed_integer_lattice_exists_iff.mp hxy_lattice
     refine ⟨hy_nonneg 0, hx_nonneg, hx_integral, ?_⟩
     intro i
-    simpa [Matrix.mulVec, dotProduct] using hineq i
+    exact (hrow i).mp (hineq i)
   · rintro ⟨hy_nonneg, hx_nonneg, hx_integral, hcover⟩
     refine ⟨?_, hx_nonneg, ?_, ?_⟩
     · intro i
-      simpa [Matrix.mulVec, dotProduct] using hcover i
+      exact (hrow i).mpr (hcover i)
     · intro j
       fin_cases j
       simpa using hy_nonneg
@@ -58,8 +65,8 @@ theorem mem_feasibleSet_iff {b : Fin n → ℝ} {xy : MixedRealPoint n 1} :
 
 /-- `MIX[b]` is definitionally the displayed specialization of `milp_feasible_set`. -/
 theorem feasibleSet_eq_milp_feasible_set (b : Fin n → ℝ) :
-    MIX[b] = milp_feasible_set (fun i j ↦ if j = i then (-1 : ℝ) else 0)
-      (fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i) := rfl
+    MIX[b] = milp_feasible_set (Matrix.of fun i j ↦ if j = i then (-1 : ℝ) else 0)
+      (Matrix.of fun _ _ ↦ (-1 : ℝ)) (fun i ↦ -b i) := rfl
 
 /-- Membership of `point x y` in `MIX[b]` is equivalent to the source-coordinate conditions. -/
 theorem point_mem_feasibleSet_iff {b : Fin n → ℝ} {x : Fin n → ℝ} {y : ℝ} :

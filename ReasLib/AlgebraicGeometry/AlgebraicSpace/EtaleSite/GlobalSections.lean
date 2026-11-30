@@ -57,13 +57,13 @@ theorem globalSections_map (X : AlgebraicSpace S)
 
 /-- Global sections of abelian étale sheaves are additive. -/
 instance globalSections_additive (X : AlgebraicSpace S)
-    [Preadditive (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})] :
+    [inst : Preadditive (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})] :
     (globalSections X).Additive :=
   { map_add := by
       intro F G f g
       apply AddCommGrpCat.ext
       intro a
       change a ≫ (f + g) = a ≫ f + a ≫ g
-      simp only [Preadditive.comp_add] }
+      exact @Preadditive.comp_add _ _ inst _ F G a f g }
 
 end AlgebraicGeometry.AlgebraicSpace

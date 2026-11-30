@@ -41,7 +41,7 @@ variable [∀ U, AddSubgroupClass (σ U) (A U)]
 variable (sectionGrading : ∀ U : S.affineOpens, ℕ → σ U)
 variable [∀ U, GradedRing (sectionGrading U)]
 variable (model : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
 variable (hModel : ∀ U : S.affineOpens,
   AffineOpenSectionProj.IsAffineOpenSectionModel
     (sectionGrading U) 𝒜 U (model U))
@@ -52,7 +52,7 @@ variable (sectionRestrict_spec :
   ∀ ⦃U U' : S.affineOpens⦄ (h : (U : S.Opens) ≤ (U' : S.Opens))
     (d : ℕ) (x : sectionGrading U' d),
     model U d
-        ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom)
+        ((((𝒜.obj (Int.ofNat d)).val.map (homOfLE h).op).hom)
           ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
 

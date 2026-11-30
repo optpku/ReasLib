@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.RingTheory.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrreducible
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Affine.Irreducible

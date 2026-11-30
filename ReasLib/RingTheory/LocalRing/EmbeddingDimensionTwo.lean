@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Divisibility.Units
 public import Mathlib.Algebra.Regular.SMul
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import ReasLib.RingTheory.CohenMacaulay.Module
 public import ReasLib.RingTheory.Ideal.AssociatedGraded.Presentation
 public import ReasLib.RingTheory.LocalRing.HilbertFunction

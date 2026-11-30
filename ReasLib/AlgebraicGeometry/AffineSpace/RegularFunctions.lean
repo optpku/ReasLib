@@ -107,8 +107,8 @@ private theorem zeroLocus_mul_eq_union {I J : Ideal (MvPolynomial σ k)} :
         simp only [map_mul] at hprod
         exact (mul_ne_zero hpI0 hpJ0) hprod
   · rintro (hxI | hxJ)
-    · exact zeroLocus_anti_mono (K := k) Ideal.mul_le_right hxI
-    · exact zeroLocus_anti_mono (K := k) Ideal.mul_le_left hxJ
+    · exact zeroLocus_anti_mono (K := k) Ideal.mul_le_left hxI
+    · exact zeroLocus_anti_mono (K := k) Ideal.mul_le_right hxJ
 
 /-- Polynomial functions are regular. -/
 theorem isRegular_of_isPolynomial {Z : Set (σ → k)} {φ : Z → k}

@@ -595,7 +595,7 @@ private lemma top_le_span_range_incidenceMatrix_transpose_ker_componentIndicator
           x.val d.out *
             (if D.toSimpleGraphInclusive.connectedComponentMk v = d then (1 : ℚ) else 0)) =
         x.val c.out := by
-    simpa only [c, if_true, mul_one] using hsingle'
+    simpa only [c, ite_true, mul_one] using hsingle'
   rw [hsingle]
   have hv_mem : v ∈ c.supp := by
     simp [c]

@@ -83,7 +83,6 @@ theorem epsNatTrans_sq :
     epsNatTrans (R := R) ≫ epsNatTrans (R := R) = 0 := by
   ext M x
   simp [epsNatTrans]
-  rfl
 
 /-- Multiplication by `ε`, viewed as an endomorphism after restriction to the base ring. -/
 @[stacks 05CS "restricted epsilon endomorphism"]
@@ -101,16 +100,15 @@ theorem restrictedEpsEnd_apply (M : ModuleCat.{v} R[ε]) (x : M) :
 theorem restrictedEpsEnd_sq (M : ModuleCat.{v} R[ε]) :
     restrictedEpsEnd M ≫ restrictedEpsEnd M = 0 := by
   ext x
-  simp [restrictedEpsEnd_apply, ← mul_smul]
-  rfl
+  change (ε : R[ε]) • ((ε : R[ε]) • (x : M)) = (0 : M)
+  rw [← mul_smul, _root_.DualNumber.eps_mul_eps]
+  exact zero_smul (R[ε]) (x : M)
 
 /-- On underlying linear maps, restricted multiplication by `ε` is square-zero. -/
 @[simp]
 theorem restrictedEpsEnd_hom_sq (M : ModuleCat.{v} R[ε]) :
     (restrictedEpsEnd M).hom.comp (restrictedEpsEnd M).hom = 0 := by
-  ext x
-  simp [restrictedEpsEnd_apply, ← mul_smul]
-  rfl
+  exact congrArg (fun f : restrict M ⟶ restrict M => f.hom) (restrictedEpsEnd_sq M)
 
 /-- Restricted multiplication by `ε` commutes with every morphism of dual-number modules. -/
 theorem restrictedEpsEnd_naturality {M N : ModuleCat.{v} R[ε]} (f : M ⟶ N) :

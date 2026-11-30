@@ -4,6 +4,7 @@ public import ReasLib.Probability.EmpiricalDistribution
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -29,7 +30,7 @@ theorem measurable_empiricalMeasure [Fintype S]
       Measurable (fun ω : Ω ↦ fun i : Fin (Nat.succPNat n) ↦ X i ω) := by
     -- Proof comment: the finite prefix map is measurable coordinatewise, so the whole tuple map
     -- is measurable into the finite product.
-    refine measurable_pi_lambda _ (fun i ↦ ?_)
+    refine Measurable.of_eval (fun i ↦ ?_)
     simpa using hX (i : ℕ)
   have hTuple :
       Measurable (fun x : Fin (Nat.succPNat n) → S ↦ empiricalDistributionTuple x) := by
@@ -46,7 +47,7 @@ theorem measurable_empiricalMeasure [Fintype S]
 noncomputable def empiricalMeasureLaw [Fintype S] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : ℕ → Ω → S) (hX : ∀ n, Measurable (X n)) (n : ℕ) :
     ProbabilityMeasure (ProbabilityMeasure S) :=
-  ProbabilityMeasure.map ⟨P, inferInstance⟩
+  ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
     (measurable_empiricalMeasure X hX n).aemeasurable
 
 /-- Expanding `empiricalMeasureLaw P X hX n` gives the pushforward of `P` by the empirical-measure
@@ -54,7 +55,7 @@ map `empiricalDistribution (Nat.succPNat n) (fun i ↦ X i)`. -/
 theorem empiricalMeasureLaw_def [Fintype S] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : ℕ → Ω → S) (hX : ∀ n, Measurable (X n)) (n : ℕ) :
     empiricalMeasureLaw P X hX n =
-      ProbabilityMeasure.map ⟨P, inferInstance⟩
+      ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
         (measurable_empiricalMeasure X hX n).aemeasurable := by
   -- Proof comment: `empiricalMeasureLaw` is defined as this pushforward, so unfolding the
   -- definition closes the goal.
@@ -69,14 +70,18 @@ private theorem iidPrefixHasLawPi [Fintype S]
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (n : ℕ) :
     HasLaw (fun ω : Ω ↦ fun i : Fin (n + 1) ↦ X i.1 ω)
       (Measure.pi fun _ : Fin (n + 1) ↦ (μ : Measure S)) P := by
   have hX0Law : HasLaw (X 0) (μ : Measure S) P := by
     -- Proof comment: the common one-letter law is exactly the pushforward of `P` by `X 0`.
     refine ⟨(hX 0).aemeasurable, ?_⟩
-    simpa using congrArg (fun ν : ProbabilityMeasure S ↦ (ν : Measure S)) hμ
+    have hmap : ProbabilityMeasure.map (⟨P, inferInstance⟩ : ProbabilityMeasure Ω) (X 0) = μ :=
+      hμ
+    exact (ProbabilityMeasure.toMeasure_map
+      (⟨P, inferInstance⟩ : ProbabilityMeasure Ω) (f := X 0)).symm.trans
+      (congrArg ProbabilityMeasure.toMeasure hmap)
   have hPrefixIndep : iIndepFun (fun i : Fin (n + 1) ↦ X i.1) P := by
     -- Proof comment: independence of the full sequence restricts to the first `n + 1`
     -- coordinates.
@@ -97,7 +102,7 @@ theorem empiricalMeasureLaw_apply_eq_productLaw_preimage
     (μ : ProbabilityMeasure S)
     (hindep : iIndepFun X P)
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P)
-    (hμ : ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
+    (hμ : ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX 0).aemeasurable = μ)
     (s : Set (ProbabilityMeasure S)) (hs : MeasurableSet s) (n : ℕ) :
     ((empiricalMeasureLaw P X hX n : Measure (ProbabilityMeasure S)) s) =
       ((Measure.pi fun _ : Fin (n + 1) ↦ (μ : Measure S)))
@@ -105,7 +110,7 @@ theorem empiricalMeasureLaw_apply_eq_productLaw_preimage
   have hPrefix :
       Measurable (fun ω : Ω ↦ fun i : Fin (n + 1) ↦ X i.1 ω) := by
     -- Proof comment: the tuple of the first `n + 1` coordinates is measurable coordinatewise.
-    refine measurable_pi_lambda _ (fun i ↦ ?_)
+    refine Measurable.of_eval (fun i ↦ ?_)
     simpa using hX i.1
   have hTuple :
       Measurable (fun x : Fin (n + 1) → S ↦ empiricalDistributionTuple (n := Nat.succPNat n) x) := by

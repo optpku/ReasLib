@@ -228,7 +228,9 @@ theorem point_comp {X : CosimplicialObject (C ⥤ C)}
     (g : precompose F₁ η ⟶ precompose F₂ η) :
     point (f ≫ g) = point f ≫ point g := by
   ext a
-  simp [point]
+  change 𝟙 _ ≫ (f.left.app a ≫ g.left.app a) ≫ 𝟙 _ =
+    (𝟙 _ ≫ f.left.app a ≫ 𝟙 _) ≫ (𝟙 _ ≫ g.left.app a ≫ 𝟙 _)
+  simp only [Category.id_comp, Category.comp_id]
 
 /-- Change the functor on the left of an augmented cosimplicial endofunctor. -/
 @[stacks 0G5R "map induced by changing a cosimplicial precomposition functor"]
@@ -314,7 +316,9 @@ theorem point_comp {X : CosimplicialObject (C ⥤ C)}
     (g : postcompose G₁ η ⟶ postcompose G₂ η) :
     point (f ≫ g) = point f ≫ point g := by
   ext a
-  simp [point]
+  change 𝟙 _ ≫ (f.left.app a ≫ g.left.app a) ≫ 𝟙 _ =
+    (𝟙 _ ≫ f.left.app a ≫ 𝟙 _) ≫ (𝟙 _ ≫ g.left.app a ≫ 𝟙 _)
+  simp only [Category.id_comp, Category.comp_id]
 
 /-- Change the functor on the right of an augmented cosimplicial endofunctor. -/
 @[stacks 0G5R "map induced by changing a cosimplicial postcomposition functor"]

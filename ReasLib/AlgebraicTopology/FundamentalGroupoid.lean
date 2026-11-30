@@ -75,22 +75,16 @@ def fundamentalGroupoidToSingleObj {X : Type u} [TopologicalSpace X]
   map {y z} f :=
     FundamentalGroup.fromArrow ((basepointPathIso x y.as).hom ≫ f ≫ (basepointPathIso x z.as).inv)
   map_id y := by
-    change FundamentalGroup.fromArrow ((basepointPathIso x y.as).hom ≫ 𝟙 y ≫
-      (basepointPathIso x y.as).inv) = 1
+    apply End.ext
+    change (basepointPathIso x y.as).hom ≫ 𝟙 y ≫
+      (basepointPathIso x y.as).inv = 𝟙 _
     simp
   map_comp {X} {Y} {Z} f g := by
-    change ((basepointPathIso x X.as).hom ≫ (f ≫ g) ≫ (basepointPathIso x Z.as).inv :
-        FundamentalGroup _ x) =
-      (((basepointPathIso x X.as).hom ≫ f ≫ (basepointPathIso x Y.as).inv : FundamentalGroup _ x) ≫
-        ((basepointPathIso x Y.as).hom ≫ g ≫ (basepointPathIso x Z.as).inv : FundamentalGroup _ x))
-    calc
-      (basepointPathIso x X.as).hom ≫ (f ≫ g) ≫ (basepointPathIso x Z.as).inv
-          = (basepointPathIso x X.as).hom ≫ f ≫
-              ((basepointPathIso x Y.as).inv ≫ (basepointPathIso x Y.as).hom) ≫ g ≫
-                (basepointPathIso x Z.as).inv := by simp [Category.assoc]
-      _ = (((basepointPathIso x X.as).hom ≫ f ≫ (basepointPathIso x Y.as).inv : FundamentalGroup _ x) ≫
-            ((basepointPathIso x Y.as).hom ≫ g ≫ (basepointPathIso x Z.as).inv : FundamentalGroup _ x)) := by
-            simp [Category.assoc]
+    apply End.ext
+    change (basepointPathIso x X.as).hom ≫ (f ≫ g) ≫ (basepointPathIso x Z.as).inv =
+      ((basepointPathIso x X.as).hom ≫ f ≫ (basepointPathIso x Y.as).inv) ≫
+        ((basepointPathIso x Y.as).hom ≫ g ≫ (basepointPathIso x Z.as).inv)
+    simp [Category.assoc]
 
 /-- The counit natural isomorphism from transported fundamental groups to the fundamental groupoid. -/
 def fundamentalGroupInclusionCounitIso {X : Type u} [TopologicalSpace X]
@@ -100,7 +94,7 @@ def fundamentalGroupInclusionCounitIso {X : Type u} [TopologicalSpace X]
       𝟭 (FundamentalGroupoid X) := by
   refine NatIso.ofComponents (fun y ↦ basepointPathIso x y.as) ?_
   intro y z f
-  change (((basepointPathIso x y.as).hom ≫ f ≫ (basepointPathIso x z.as).inv : FundamentalGroup X x) ≫
+  change (((basepointPathIso x y.as).hom ≫ f ≫ (basepointPathIso x z.as).inv) ≫
       (basepointPathIso x z.as).hom) = (basepointPathIso x y.as).hom ≫ f
   simp [Category.assoc]
 
@@ -113,9 +107,10 @@ def fundamentalGroupInclusionUnitIso {X : Type u} [TopologicalSpace X]
   refine NatIso.ofComponents (fun _ ↦ Iso.refl _) ?_
   intro _ _ a
   change a ≫ 𝟙 _ = 𝟙 _ ≫
-      FundamentalGroup.fromArrow ((basepointPathIso x x).hom ≫ (MonoidHom.id (FundamentalGroup X x)) a ≫
+      FundamentalGroup.fromArrow ((basepointPathIso x x).hom ≫ (FundamentalGroup.toArrow a) ≫
         (basepointPathIso x x).inv)
   simp [basepointPathIsoSelf]
+  rfl
 
 /-- Path connectedness makes the canonical basepoint fundamental-group inclusion an equivalence. -/
 theorem fundamentalGroupInclusionIsEquivalence {X : Type u} [TopologicalSpace X]

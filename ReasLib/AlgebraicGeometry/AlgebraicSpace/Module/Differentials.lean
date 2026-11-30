@@ -20,7 +20,7 @@ relative differentials of `commInverseImageStructureSheafMap f`, the inverse-ima
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 
 noncomputable section
 

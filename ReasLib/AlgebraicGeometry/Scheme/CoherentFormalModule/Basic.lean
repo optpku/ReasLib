@@ -41,22 +41,16 @@ expected quotient bijection. -/
 def IsCoherentFormalModuleSystem {X : Scheme.{u}} (I : X.IdealSheafData) :
     ObjectProperty (SequentialInverseSystem (RingedSpace.Coh X.toRingedSpace)) :=
   fun F ↦
+    let sections (n : ℕ) (U : X.affineOpens) : ModuleCat Γ(X, U.1) :=
+      (F.obj (op n)).obj.val.obj (op U.1)
     (∀ n : ℕ, ∀ U : X.affineOpens,
-      I.ideal U ^ n •
-          (⊤ : Submodule Γ(X, U.1) ((F.obj (op n)).obj.val.obj (op U.1))) = ⊥) ∧
+      I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) (sections n U)) = ⊥) ∧
     ∀ n : ℕ, ∀ U : X.affineOpens,
-      ∃ hquot :
-          I.ideal U ^ n •
-              (⊤ : Submodule Γ(X, U.1)
-                ((F.obj (op (n + 1))).obj.val.obj (op U.1))) ≤
-            (((F.stepMap n).hom.val.app (op U.1)).hom).ker,
-        Function.Bijective
-          (Submodule.liftQ
-            (I.ideal U ^ n •
-              (⊤ : Submodule Γ(X, U.1)
-                ((F.obj (op (n + 1))).obj.val.obj (op U.1))))
-            (((F.stepMap n).hom.val.app (op U.1)).hom)
-            hquot)
+      let f : sections (n + 1) U ⟶ sections n U :=
+        (F.stepMap n).hom.val.app (op U.1)
+      let N : Submodule Γ(X, U.1) (sections (n + 1) U) :=
+        I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) (sections (n + 1) U))
+      ∃ hquot : N ≤ f.hom.ker, Function.Bijective (N.liftQ f.hom hquot)
 
 /-- The full category of coherent formal module systems along ideal-sheaf data `I`. -/
 abbrev CoherentFormalModules (X : Scheme.{u}) (I : X.IdealSheafData) :=

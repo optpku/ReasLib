@@ -95,9 +95,9 @@ theorem is_mirror_c_trajectory.step_potential_real
   have hp := h.subgradient_update_real hg hωc hdω k
   rw [← subdifferentialWithinAt_univ, mem_subdifferentialWithinAt] at hp
   have hpg := hp z (mem_univ z)
-  simp only [Pi.smul_apply, smul_eq_mul, ContinuousLinearMap.neg_apply,
-    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.smul_apply] at hpg
+  simp only [Pi.smul_apply, smul_eq_mul, neg_apply,
+    add_apply, sub_apply,
+    smul_apply] at hpg
   have hsf : s k ∈ subdifferentialAt f (x k) := h.subgradient_mem k
   have hsn := hLip.norm_le_of_mem_subdifferentialAt hsf
   rw [← subdifferentialWithinAt_univ, mem_subdifferentialWithinAt] at hsf

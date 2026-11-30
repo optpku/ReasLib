@@ -574,15 +574,15 @@ private theorem flowCoverDroppedAnchorPoint_mem_face
       intro j
       by_cases hj : j ∈ C.erase j0
       · right
-        simp only [xDrop, if_pos hj]
+        simp only [xDrop, ite_eq_left hj]
       · left
-        simp only [xDrop, if_neg hj]
+        simp only [xDrop, ite_eq_right hj]
     · -- Each retained flow is a nonnegative capacity, and all other flows vanish.
       intro j
       by_cases hj : j ∈ C.erase j0
-      · simp only [yDrop, if_pos hj]
+      · simp only [yDrop, ite_eq_left hj]
         exact ha_nonneg j
-      · simp only [yDrop, if_neg hj]
+      · simp only [yDrop, ite_eq_right hj]
         exact le_rfl
     · -- The total retained capacity is strictly below `b`.
       have hsum_drop : ∑ j, yDrop j = (C.erase j0).sum a := by
@@ -591,19 +591,19 @@ private theorem flowCoverDroppedAnchorPoint_mem_face
             symm
             refine Finset.sum_subset (Finset.subset_univ _) ?_
             intro j hjUniv hj
-            simp only [yDrop, if_neg hj]
+            simp only [yDrop, ite_eq_right hj]
           _ = (C.erase j0).sum a := by
             refine Finset.sum_congr rfl ?_
             intro j hj
-            simp only [yDrop, if_pos hj]
+            simp only [yDrop, ite_eq_left hj]
       rw [hsum_drop]
       exact htail_lt.le
     · -- Retained coordinates saturate their selected capacity bounds.
       intro j
       by_cases hj : j ∈ C.erase j0
-      · simp only [xDrop, yDrop, if_pos hj, mul_one]
+      · simp only [xDrop, yDrop, ite_eq_left hj, mul_one]
         exact le_refl (a j)
-      · simp only [xDrop, yDrop, if_neg hj, mul_zero]
+      · simp only [xDrop, yDrop, ite_eq_right hj, mul_zero]
         exact le_refl (0 : ℝ)
   refine (mem_flow_cover_face_iff a b C (xDrop, yDrop)).2 ⟨?_, ?_⟩
   · exact subset_convexHull ℝ _ hpoint_mem
@@ -655,18 +655,18 @@ private theorem flowCoverOutsideTogglePoint_mem_face
       intro j
       by_cases hji : j = i
       · right
-        simp only [xToggle, if_pos hji]
+        simp only [xToggle, ite_eq_left hji]
       · by_cases hj : j ∈ C.erase j0
         · right
-          simp only [xToggle, if_neg hji, if_pos hj]
+          simp only [xToggle, ite_eq_right hji, ite_eq_left hj]
         · left
-          simp only [xToggle, if_neg hji, if_neg hj]
+          simp only [xToggle, ite_eq_right hji, ite_eq_right hj]
     · -- The flow vector is unchanged from the dropped-anchor witness.
       intro j
       by_cases hj : j ∈ C.erase j0
-      · simp only [yDrop, if_pos hj]
+      · simp only [yDrop, ite_eq_left hj]
         exact ha_nonneg j
-      · simp only [yDrop, if_neg hj]
+      · simp only [yDrop, ite_eq_right hj]
         exact le_rfl
     · have hsum_drop : ∑ j, yDrop j = (C.erase j0).sum a := by
         calc
@@ -674,11 +674,11 @@ private theorem flowCoverOutsideTogglePoint_mem_face
             symm
             refine Finset.sum_subset (Finset.subset_univ _) ?_
             intro j hjUniv hj
-            simp only [yDrop, if_neg hj]
+            simp only [yDrop, ite_eq_right hj]
           _ = (C.erase j0).sum a := by
             refine Finset.sum_congr rfl ?_
             intro j hj
-            simp only [yDrop, if_pos hj]
+            simp only [yDrop, ite_eq_left hj]
       rw [hsum_drop]
       exact htail_lt.le
     · intro j
@@ -687,12 +687,12 @@ private theorem flowCoverOutsideTogglePoint_mem_face
         have hiErase : i ∉ C.erase j0 := by
           intro hi
           exact hiC (Finset.mem_erase.mp hi).2
-        simp only [xToggle, yDrop, if_pos rfl, if_neg hiErase]
+        simp only [xToggle, yDrop, ite_eq_left rfl, ite_eq_right hiErase]
         simpa using ha_nonneg i
       · by_cases hj : j ∈ C.erase j0
-        · simp only [xToggle, yDrop, if_neg hji, if_pos hj, mul_one]
+        · simp only [xToggle, yDrop, ite_eq_right hji, ite_eq_left hj, mul_one]
           exact le_refl (a j)
-        · simp only [xToggle, yDrop, if_neg hji, if_neg hj, mul_zero]
+        · simp only [xToggle, yDrop, ite_eq_right hji, ite_eq_right hj, mul_zero]
           exact le_refl (0 : ℝ)
   refine (mem_flow_cover_face_iff a b C (xToggle, yDrop)).2 ⟨?_, ?_⟩
   · exact subset_convexHull ℝ _ hpoint_mem
@@ -765,9 +765,9 @@ private theorem flowCoverOutsideFlowPoint_mem_face
               · have hji : j ≠ i := by
                   intro hEq
                   exact hiErase (hEq ▸ hjErase)
-                simp only [yFlow, if_pos hjErase, if_neg hji]
+                simp only [yFlow, ite_eq_left hjErase, ite_eq_right hji]
                 ring
-              · simp only [yFlow, if_neg hjErase, zero_add]
+              · simp only [yFlow, ite_eq_right hjErase, zero_add]
       _ = (∑ j, if j ∈ C.erase j0 then a j else 0) +
           ∑ j, if j = i then m else 0 := Finset.sum_add_distrib
       _ = (C.erase j0).sum a + m := by
@@ -779,11 +779,11 @@ private theorem flowCoverOutsideFlowPoint_mem_face
               symm
               refine Finset.sum_subset (Finset.subset_univ _) ?_
               intro j hjUniv hj
-              rw [if_neg hj]
+              rw [ite_eq_right hj]
             _ = (C.erase j0).sum a := by
               refine Finset.sum_congr rfl ?_
               intro j hj
-              rw [if_pos hj]
+              rw [ite_eq_left hj]
         rw [hfirst]
         simp
   have hpoint_mem : (xToggle, yFlow) ∈ single_node_flow_set a b := by
@@ -792,20 +792,20 @@ private theorem flowCoverOutsideFlowPoint_mem_face
     · intro j
       by_cases hji : j = i
       · right
-        simp only [xToggle, if_pos hji]
+        simp only [xToggle, ite_eq_left hji]
       · by_cases hj : j ∈ C.erase j0
         · right
-          simp only [xToggle, if_neg hji, if_pos hj]
+          simp only [xToggle, ite_eq_right hji, ite_eq_left hj]
         · left
-          simp only [xToggle, if_neg hji, if_neg hj]
+          simp only [xToggle, ite_eq_right hji, ite_eq_right hj]
     · intro j
       by_cases hj : j ∈ C.erase j0
-      · simp only [yFlow, if_pos hj]
+      · simp only [yFlow, ite_eq_left hj]
         exact ha_nonneg j
       · by_cases hji : j = i
-        · simp only [yFlow, if_neg hj, if_pos hji]
+        · simp only [yFlow, ite_eq_right hj, ite_eq_left hji]
           exact hm_nonneg
-        · simp only [yFlow, if_neg hj, if_neg hji]
+        · simp only [yFlow, ite_eq_right hj, ite_eq_right hji]
           exact le_rfl
     · rw [hsum_flow]
       calc
@@ -817,13 +817,13 @@ private theorem flowCoverOutsideFlowPoint_mem_face
       · have hji : j ≠ i := by
           intro hEq
           exact hiC (hEq.symm ▸ (Finset.mem_erase.mp hj).2)
-        simp only [xToggle, yFlow, if_neg hji, if_pos hj, mul_one]
+        simp only [xToggle, yFlow, ite_eq_right hji, ite_eq_left hj, mul_one]
         exact le_refl (a j)
       · by_cases hji : j = i
         · subst j
-          simp only [xToggle, yFlow, if_pos rfl, if_neg hj, if_true, mul_one]
+          simp only [xToggle, yFlow, ite_eq_left rfl, ite_eq_right hj, ite_true, mul_one]
           simpa only [m] using min_le_left (a i) coeff0
-        · simp only [xToggle, yFlow, if_neg hji, if_neg hj, mul_zero]
+        · simp only [xToggle, yFlow, ite_eq_right hji, ite_eq_right hj, mul_zero]
           exact le_refl (0 : ℝ)
   refine (mem_flow_cover_face_iff a b C (xToggle, yFlow)).2 ⟨?_, ?_⟩
   · exact subset_convexHull ℝ _ hpoint_mem
@@ -892,17 +892,17 @@ private theorem flowCoverCoverExchangePoint_mem_face
     funext j
     by_cases hj0 : j = j0
     · subst j
-      simp only [yExchange, yAnchor, if_pos rfl, if_pos hj0C, if_neg hij0.symm,
-        if_true, sub_zero]
+      simp only [yExchange, yAnchor, ite_eq_left rfl, ite_eq_left hj0C, ite_eq_right hij0.symm,
+        ite_true, sub_zero]
       rw [hcoeff0_eq]
     · by_cases hji : j = i
       · subst j
-        simp only [yExchange, yAnchor, if_neg hij0, if_pos hiC, if_true]
+        simp only [yExchange, yAnchor, ite_eq_right hij0, ite_eq_left hiC, ite_true]
         ring
       · by_cases hjC : j ∈ C
-        · simp only [yExchange, yAnchor, if_neg hj0, if_neg hji, if_pos hjC]
+        · simp only [yExchange, yAnchor, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC]
           ring
-        · simp only [yExchange, yAnchor, if_neg hj0, if_neg hji, if_neg hjC]
+        · simp only [yExchange, yAnchor, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC]
           ring
   have hsum_anchor : ∑ j, yAnchor j = b := by
     simp [yAnchor, lam, flow_cover_excess_eq_sum_sub]
@@ -916,41 +916,41 @@ private theorem flowCoverCoverExchangePoint_mem_face
       intro j
       by_cases hjC : j ∈ C
       · right
-        simp only [xCover, if_pos hjC]
+        simp only [xCover, ite_eq_left hjC]
       · left
-        simp only [xCover, if_neg hjC]
+        simp only [xCover, ite_eq_right hjC]
     · -- The exchanged flow stays nonnegative at both modified coordinates.
       intro j
       by_cases hj0 : j = j0
       · subst j
-        simp only [yExchange, if_pos rfl]
+        simp only [yExchange, ite_eq_left rfl]
         linarith
       · by_cases hji : j = i
         · subst j
-          simp only [yExchange, if_neg hij0, if_true]
+          simp only [yExchange, ite_eq_right hij0, ite_true]
           exact sub_nonneg.mpr (min_le_left (a i) lam)
         · by_cases hjC : j ∈ C
-          · simp only [yExchange, if_neg hj0, if_neg hji, if_pos hjC]
+          · simp only [yExchange, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC]
             exact ha_nonneg j
-          · simp only [yExchange, if_neg hj0, if_neg hji, if_neg hjC]
+          · simp only [yExchange, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC]
             exact le_refl (0 : ℝ)
     · rw [hsum_exchange]
     · -- The transferred amount is bounded by the released flow and by the anchor slack.
       intro j
       by_cases hj0 : j = j0
       · subst j
-        simp only [xCover, yExchange, if_pos rfl, if_pos hj0C, mul_one]
+        simp only [xCover, yExchange, ite_eq_left rfl, ite_eq_left hj0C, mul_one]
         rw [hcoeff0_eq]
         linarith [min_le_right (a i) lam]
       · by_cases hji : j = i
         · subst j
-          simp only [xCover, yExchange, if_neg hij0, if_pos hiC, if_true,
+          simp only [xCover, yExchange, ite_eq_right hij0, ite_eq_left hiC, ite_true,
             mul_one]
           linarith [min_le_left (a i) lam]
         · by_cases hjC : j ∈ C
-          · simp only [xCover, yExchange, if_neg hj0, if_neg hji, if_pos hjC, mul_one]
+          · simp only [xCover, yExchange, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC, mul_one]
             exact le_refl (a j)
-          · simp only [xCover, yExchange, if_neg hj0, if_neg hji, if_neg hjC, mul_zero]
+          · simp only [xCover, yExchange, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC, mul_zero]
             exact le_refl (0 : ℝ)
   refine (mem_flow_cover_face_iff a b C (xCover, yExchange)).2 ⟨?_, ?_⟩
   · exact subset_convexHull ℝ _ hpoint_mem
@@ -962,7 +962,7 @@ private theorem flowCoverCoverExchangePoint_mem_face
       have hji : j ≠ i := by
         intro hEq
         exact hjC (hEq ▸ hiC)
-      simp only [yExchange, if_neg hj0, if_neg hji, if_neg hjC]
+      simp only [yExchange, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC]
     have hcover_sum : ∑ j ∈ C, yExchange j = b := by
       calc
         ∑ j ∈ C, yExchange j = ∑ j, yExchange j :=
@@ -972,7 +972,7 @@ private theorem flowCoverCoverExchangePoint_mem_face
         ∑ j ∈ C, flowCoverSupportCoeff a b C j * (1 - xCover j) = 0 := by
       refine Finset.sum_eq_zero ?_
       intro j hjC
-      simp only [xCover, if_pos hjC, sub_self, mul_zero]
+      simp only [xCover, ite_eq_left hjC, sub_self, mul_zero]
     -- All cover selectors remain selected, so only the conserved cover-flow sum remains.
     rw [flow_cover_value_eq]
     change (∑ j ∈ C, yExchange j) +
@@ -1029,17 +1029,17 @@ private theorem flowCoverCoverDropPoint_mem_face
     funext j
     by_cases hj0 : j = j0
     · subst j
-      simp only [yDrop, yAnchor, if_pos rfl, if_pos hj0C, if_neg hij0.symm,
-        if_true, sub_zero]
+      simp only [yDrop, yAnchor, ite_eq_left rfl, ite_eq_left hj0C, ite_eq_right hij0.symm,
+        ite_true, sub_zero]
       rw [hcoeff0_eq]
     · by_cases hji : j = i
       · subst j
-        simp only [yDrop, yAnchor, if_neg hij0, if_pos hiC, if_true]
+        simp only [yDrop, yAnchor, ite_eq_right hij0, ite_eq_left hiC, ite_true]
         ring
       · by_cases hjC : j ∈ C
-        · simp only [yDrop, yAnchor, if_neg hj0, if_neg hji, if_pos hjC]
+        · simp only [yDrop, yAnchor, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC]
           ring
-        · simp only [yDrop, yAnchor, if_neg hj0, if_neg hji, if_neg hjC]
+        · simp only [yDrop, yAnchor, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC]
           ring
   have hsum_anchor : ∑ j, yAnchor j = b := by
     simp [yAnchor, lam, flow_cover_excess_eq_sum_sub]
@@ -1055,41 +1055,41 @@ private theorem flowCoverCoverDropPoint_mem_face
       intro j
       by_cases hji : j = i
       · left
-        simp only [xDrop, if_pos hji]
+        simp only [xDrop, ite_eq_left hji]
       · by_cases hjC : j ∈ C
         · right
-          simp only [xDrop, if_neg hji, if_pos hjC]
+          simp only [xDrop, ite_eq_right hji, ite_eq_left hjC]
         · left
-          simp only [xDrop, if_neg hji, if_neg hjC]
+          simp only [xDrop, ite_eq_right hji, ite_eq_right hjC]
     · -- The dropped coordinate is zero; the other flow coordinates remain nonnegative.
       intro j
       by_cases hj0 : j = j0
       · subst j
-        simp only [yDrop, if_pos rfl]
+        simp only [yDrop, ite_eq_left rfl]
         linarith
       · by_cases hji : j = i
         · subst j
-          simp only [yDrop, if_neg hij0, if_true, le_refl]
+          simp only [yDrop, ite_eq_right hij0, ite_true, le_refl]
         · by_cases hjC : j ∈ C
-          · simp only [yDrop, if_neg hj0, if_neg hji, if_pos hjC]
+          · simp only [yDrop, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC]
             exact ha_nonneg j
-          · simp only [yDrop, if_neg hj0, if_neg hji, if_neg hjC, le_refl]
+          · simp only [yDrop, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC, le_refl]
     · rw [hsum_drop]
       linarith
     · -- The anchor transfer fits its capacity and the dropped coordinate carries no flow.
       intro j
       by_cases hj0 : j = j0
       · subst j
-        simp only [xDrop, yDrop, if_neg hij0.symm, if_pos rfl, if_pos hj0C, mul_one]
+        simp only [xDrop, yDrop, ite_eq_right hij0.symm, ite_eq_left rfl, ite_eq_left hj0C, mul_one]
         rw [hcoeff0_eq]
         linarith [min_le_right (a i) lam]
       · by_cases hji : j = i
         · subst j
-          simp only [xDrop, yDrop, if_pos rfl, if_neg hij0, if_true, mul_zero, le_refl]
+          simp only [xDrop, yDrop, ite_eq_left rfl, ite_eq_right hij0, ite_true, mul_zero, le_refl]
         · by_cases hjC : j ∈ C
-          · simp only [xDrop, yDrop, if_neg hj0, if_neg hji, if_pos hjC, mul_one]
+          · simp only [xDrop, yDrop, ite_eq_right hj0, ite_eq_right hji, ite_eq_left hjC, mul_one]
             exact le_refl (a j)
-          · simp only [xDrop, yDrop, if_neg hj0, if_neg hji, if_neg hjC, mul_zero]
+          · simp only [xDrop, yDrop, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC, mul_zero]
             exact le_refl (0 : ℝ)
   refine (mem_flow_cover_face_iff a b C (xDrop, yDrop)).2 ⟨?_, ?_⟩
   · exact subset_convexHull ℝ _ hpoint_mem
@@ -1101,7 +1101,7 @@ private theorem flowCoverCoverDropPoint_mem_face
       have hji : j ≠ i := by
         intro hEq
         exact hjC (hEq ▸ hiC)
-      simp only [yDrop, if_neg hj0, if_neg hji, if_neg hjC]
+      simp only [yDrop, ite_eq_right hj0, ite_eq_right hji, ite_eq_right hjC]
     have hcover_sum : ∑ j ∈ C, yDrop j = b - coeffi := by
       calc
         ∑ j ∈ C, yDrop j = ∑ j, yDrop j :=
@@ -1114,9 +1114,9 @@ private theorem flowCoverCoverDropPoint_mem_face
             flowCoverSupportCoeff a b C i * (1 - xDrop i) := by
           refine Finset.sum_eq_single_of_mem i hiC ?_
           intro j hjC hji
-          simp only [xDrop, if_neg hji, if_pos hjC, sub_self, mul_zero]
+          simp only [xDrop, ite_eq_right hji, ite_eq_left hjC, sub_self, mul_zero]
         _ = coeffi := by
-          simp only [xDrop, if_pos rfl, sub_zero, mul_one, coeffi]
+          simp only [xDrop, ite_eq_left rfl, sub_zero, mul_one, coeffi]
     -- The lost cover flow is exactly restored by the unique selector penalty at `i`.
     rw [flow_cover_value_eq]
     change (∑ j ∈ C, yDrop j) +
@@ -1666,16 +1666,16 @@ theorem flowCoverFaceDirection_eq_polyDirection_inf_supportKer
     have hsingle_sum (S : Finset (Fin n)) (z : Fin n → ℝ) (k : Fin n) :
         (∑ i ∈ S, if k = i then z i else 0) = if k ∈ S then z k else 0 := by
       by_cases hk : k ∈ S
-      · rw [if_pos hk]
+      · rw [ite_eq_left hk]
         rw [Finset.sum_eq_single_of_mem k hk]
-        · rw [if_pos rfl]
+        · rw [ite_eq_left rfl]
         · intro i hi hki
-          rw [if_neg]
+          rw [ite_eq_right]
           exact Ne.symm hki
-      · rw [if_neg hk]
+      · rw [ite_eq_right hk]
         refine Finset.sum_eq_zero ?_
         intro i hi
-        rw [if_neg]
+        rw [ite_eq_right]
         intro hki
         subst i
         exact hk hi
@@ -1701,12 +1701,12 @@ theorem flowCoverFaceDirection_eq_polyDirection_inf_supportKer
         (∑ i ∈ C.erase j0, coverTerm i).2 j0 =
           ∑ i ∈ C.erase j0, (coeff i * u.1 i - u.2 i) := by
       rw [Prod.snd_sum, Finset.sum_apply]
-      simp only [coverTerm, if_true]
+      simp only [coverTerm, ite_true]
     have hcover_snd (k : Fin n) (hk0 : k ≠ j0) :
         (∑ i ∈ C.erase j0, coverTerm i).2 k =
           if k ∈ C.erase j0 then u.2 k else 0 := by
       rw [Prod.snd_sum, Finset.sum_apply]
-      simp only [coverTerm, if_neg hk0]
+      simp only [coverTerm, ite_eq_right hk0]
       exact hsingle_sum (C.erase j0) u.2 k
     have hdecomp :
         u = (∑ i ∈ Finset.univ \ C, outsideTerm i) +
@@ -1719,44 +1719,44 @@ theorem flowCoverFaceDirection_eq_polyDirection_inf_supportKer
           have hj0Outside : j0 ∉ Finset.univ \ C := by simp [hj0C]
           have hj0Erase : j0 ∉ C.erase j0 := by simp
           rw [houtside_fst, hcover_fst]
-          simp only [if_neg hj0Outside, if_neg hj0Erase, anchorTerm, Prod.smul_fst,
-            Pi.smul_apply, if_true, smul_eq_mul, mul_one, zero_add]
+          simp only [ite_eq_right hj0Outside, ite_eq_right hj0Erase, anchorTerm, Prod.smul_fst,
+            Pi.smul_apply, ite_true, smul_eq_mul, mul_one, zero_add]
         · by_cases hkC : k ∈ C
           · have hkErase : k ∈ C.erase j0 := Finset.mem_erase.mpr ⟨hk0, hkC⟩
             have hkOutside : k ∉ Finset.univ \ C := by simp [hkC]
             rw [houtside_fst, hcover_fst]
-            simp only [if_neg hkOutside, if_pos hkErase, anchorTerm, Prod.smul_fst,
-              Pi.smul_apply, if_neg hk0, smul_eq_mul, mul_zero, zero_add, add_zero]
+            simp only [ite_eq_right hkOutside, ite_eq_left hkErase, anchorTerm, Prod.smul_fst,
+              Pi.smul_apply, ite_eq_right hk0, smul_eq_mul, mul_zero, zero_add, add_zero]
           · have hkOutside : k ∈ Finset.univ \ C := Finset.mem_sdiff.mpr ⟨Finset.mem_univ k, hkC⟩
             have hkErase : k ∉ C.erase j0 := by
               intro hk
               exact hkC (Finset.mem_erase.mp hk).2
             rw [houtside_fst, hcover_fst]
-            simp only [if_pos hkOutside, if_neg hkErase, anchorTerm, Prod.smul_fst,
-              Pi.smul_apply, if_neg hk0, smul_eq_mul, mul_zero, add_zero]
+            simp only [ite_eq_left hkOutside, ite_eq_right hkErase, anchorTerm, Prod.smul_fst,
+              Pi.smul_apply, ite_eq_right hk0, smul_eq_mul, mul_zero, add_zero]
       · funext k
         simp only [Prod.snd_add, Pi.add_apply]
         by_cases hk0 : k = j0
         · subst k
           have hj0Outside : j0 ∉ Finset.univ \ C := by simp [hj0C]
           rw [houtside_snd, hcover_snd_anchor]
-          simp only [if_neg hj0Outside, anchorTerm, Prod.smul_snd, Pi.smul_apply,
-            if_true, smul_eq_mul, zero_add]
+          simp only [ite_eq_right hj0Outside, anchorTerm, Prod.smul_snd, Pi.smul_apply,
+            ite_true, smul_eq_mul, zero_add]
           rw [hanchor_balance]
           ring
         · by_cases hkC : k ∈ C
           · have hkErase : k ∈ C.erase j0 := Finset.mem_erase.mpr ⟨hk0, hkC⟩
             have hkOutside : k ∉ Finset.univ \ C := by simp [hkC]
             rw [houtside_snd, hcover_snd k hk0]
-            simp only [if_neg hkOutside, if_pos hkErase, anchorTerm, Prod.smul_snd,
-              Pi.smul_apply, if_neg hk0, smul_eq_mul, mul_zero, zero_add, add_zero]
+            simp only [ite_eq_right hkOutside, ite_eq_left hkErase, anchorTerm, Prod.smul_snd,
+              Pi.smul_apply, ite_eq_right hk0, smul_eq_mul, mul_zero, zero_add, add_zero]
           · have hkOutside : k ∈ Finset.univ \ C := Finset.mem_sdiff.mpr ⟨Finset.mem_univ k, hkC⟩
             have hkErase : k ∉ C.erase j0 := by
               intro hk
               exact hkC (Finset.mem_erase.mp hk).2
             rw [houtside_snd, hcover_snd k hk0]
-            simp only [if_pos hkOutside, if_neg hkErase, anchorTerm, Prod.smul_snd,
-              Pi.smul_apply, if_neg hk0, smul_eq_mul, mul_zero, add_zero]
+            simp only [ite_eq_left hkOutside, ite_eq_right hkErase, anchorTerm, Prod.smul_snd,
+              Pi.smul_apply, ite_eq_right hk0, smul_eq_mul, mul_zero, add_zero]
     -- The three supported families reconstruct every ambient kernel vector coordinatewise.
     rw [hdecomp]
     exact FD.add_mem (FD.add_mem houtside_mem hcover_mem) hanchor_mem

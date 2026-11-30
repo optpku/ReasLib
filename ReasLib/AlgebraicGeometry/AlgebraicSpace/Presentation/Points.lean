@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Order.Setoid.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Presentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 

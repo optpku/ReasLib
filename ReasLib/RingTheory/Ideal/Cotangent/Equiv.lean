@@ -47,11 +47,10 @@ theorem forward_comp_backward (I : Ideal A) (e : A ≃ₐ[R] B) :
   apply LinearMap.ext
   intro x
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ x
-  simp only [LinearMap.comp_apply, backward, forward,
-    Ideal.mapCotangent_toCotangent, LinearMap.id_apply]
-  congr 1
-  ext
-  exact e.apply_symm_apply x
+  let y : I := ⟨e.symm x, (Ideal.map_comap_of_equiv e.toRingEquiv).le x.2⟩
+  let z : I.map e.toRingHom := ⟨e y, Ideal.mem_map_of_mem e.toRingHom y.2⟩
+  have hz : z = x := Subtype.ext (e.apply_symm_apply (x : B))
+  exact congrArg (Ideal.toCotangent (I.map e.toRingHom)) hz
 
 /-- The backward and forward cotangent maps induced by an algebra equivalence compose to the
 identity on the original cotangent module. -/
@@ -60,11 +59,10 @@ theorem backward_comp_forward (I : Ideal A) (e : A ≃ₐ[R] B) :
   apply LinearMap.ext
   intro x
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ x
-  simp only [LinearMap.comp_apply, backward, forward,
-    Ideal.mapCotangent_toCotangent, LinearMap.id_apply]
-  congr 1
-  ext
-  exact e.symm_apply_apply x
+  let y : I.map e.toRingHom := ⟨e x, Ideal.mem_map_of_mem e.toRingHom x.2⟩
+  let z : I := ⟨e.symm y, (Ideal.map_comap_of_equiv e.toRingEquiv).le y.2⟩
+  have hz : z = x := Subtype.ext (e.symm_apply_apply (x : A))
+  exact congrArg (Ideal.toCotangent I) hz
 
 end MapAlgEquiv
 
@@ -74,7 +72,7 @@ This is the reusable algebra-equivalence naturality form of `Ideal.mapCotangent`
 @[stacks 00TS "cotangent transport under algebra equivalence"]
 noncomputable def mapAlgEquiv (I : Ideal A) (e : A ≃ₐ[R] B) :
     I.Cotangent ≃ₗ[R] (I.map e.toRingHom).Cotangent :=
-  LinearEquiv.ofLinear (MapAlgEquiv.forward I e) (MapAlgEquiv.backward I e)
+  LinearEquiv.ofLinearMap (MapAlgEquiv.forward I e) (MapAlgEquiv.backward I e)
     (MapAlgEquiv.forward_comp_backward I e)
     (MapAlgEquiv.backward_comp_forward I e)
 

@@ -177,7 +177,10 @@ private theorem tensor_product_action_to_End_tmul_apply
     (b : B) (l : Module.End A M) (m : M) :
     tensor_product_action_to_End (k := k) (A := A) h (b ⊗ₜ[k] l) m =
       l ((h b : A) • m) := by
-  simp [tensor_product_action_to_End, algHom_action_to_End, moduleEnd_action_to_End]
+  calc
+    tensor_product_action_to_End (k := k) (A := A) h (b ⊗ₜ[k] l) m =
+        (h b : A) • l m := rfl
+    _ = l ((h b : A) • m) := tensor_action_commutes (A := A) h b l m
 
 /-- A reducible wrapper for each algebra map h : B →ₐ[k] A so the two tensor-product module
 structures live on different Lean types. -/

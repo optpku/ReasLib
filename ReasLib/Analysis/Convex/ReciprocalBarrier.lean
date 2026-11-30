@@ -133,7 +133,7 @@ theorem positive_reciprocal_barrier_real_epigraph_is_closed :
       IsClosed
         ({p : ℝ × ℝ | (0 : ℝ) ≤ p.1} ∩ {p : ℝ × ℝ | (1 : ℝ) ≤ p.1 * p.2}) :=
     hnonneg.inter hmul
-  simpa [Set.setOf_and] using hinter
+  simpa [Set.ofPred_and] using hinter
 
 -- Proof sketch: use the canonical equivalence between lower semicontinuity and closedness of the
 -- epigraph in `ℝ × EReal`, or add the `⊤`-slice to the real epigraph and check that this enlarged
@@ -160,8 +160,8 @@ theorem positive_reciprocal_barrier_lowerSemicontinuous :
 theorem positive_reciprocal_barrier_value_mem_Ioi_bot (ξ : ℝ) :
     (⊥ : EReal) < if 0 < ξ then ((1 / ξ : ℝ) : EReal) else ⊤ := by
   by_cases hξ : 0 < ξ
-  · simpa only [if_pos hξ] using EReal.bot_lt_coe (1 / ξ)
-  · simpa only [if_neg hξ] using (bot_lt_top : (⊥ : EReal) < ⊤)
+  · simpa only [ite_eq_left hξ] using EReal.bot_lt_coe (1 / ξ)
+  · simpa only [ite_eq_right hξ] using (bot_lt_top : (⊥ : EReal) < ⊤)
 
 namespace ERealFunction
 

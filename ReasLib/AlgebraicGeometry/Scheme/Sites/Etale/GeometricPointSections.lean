@@ -36,13 +36,17 @@ theorem etaleSectionsFunctor_map (X : Scheme.{u})
 
 /-- The identity morphism is terminal in the small étale site. -/
 def etaleIdentity_isTerminal (X : Scheme.{u}) :
-    IsTerminal (MorphismProperty.Over.mk _ (𝟙 X) inferInstance : X.Etale) :=
-  IsTerminal.ofUniqueHom
-    (fun object ↦ MorphismProperty.Over.homMk object.hom (Category.comp_id _))
-    (fun object morphism ↦ by
-      apply MorphismProperty.Over.Hom.ext
-      exact (Category.comp_id morphism.left).symm.trans
-        (MorphismProperty.Over.w morphism))
+    @IsTerminal X.Etale (inferInstance : Category.{u} X.Etale)
+      (Scheme.Etale.mk (𝟙 X)) := by
+  have terminal : IsTerminal ((Scheme.Etale.forget X).obj (Scheme.Etale.mk (𝟙 X))) := by
+    rw [Scheme.Etale.forget_mk]
+    exact Over.mkIdTerminal
+  let forgetFullyFaithful := Scheme.Etale.forgetFullyFaithful X
+  refine IsTerminal.ofUniqueHom
+    (fun Y ↦ forgetFullyFaithful.preimage (terminal.from ((Scheme.Etale.forget X).obj Y))) ?_
+  intro Y f
+  apply forgetFullyFaithful.map_injective
+  exact terminal.hom_ext _ _
 
 /-- The constant sheaf functor is left adjoint to global sections on the small étale site. -/
 def etaleConstantSheafAdj (X : Scheme.{u})

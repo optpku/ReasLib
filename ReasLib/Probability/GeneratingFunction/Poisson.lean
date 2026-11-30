@@ -19,6 +19,10 @@ public section
 open Filter MeasureTheory ProbabilityTheory Topology
 open scoped BigOperators
 
+/-- The Poisson distribution represented as a probability mass function. -/
+noncomputable def ProbabilityTheory.poissonPMF (lam : NNReal) : PMF ℕ :=
+  (poissonMeasure lam).toPMF
+
 /-- The Poisson probability generating series equals `exp (λ * (z - 1))` for every real `z`. -/
 theorem ProbabilityTheory.poissonPMF_pgf_eq_exp (lam : NNReal) (z : ℝ) :
     (∑' m : ℕ, (poissonPMF lam m).toReal * z ^ m) = Real.exp (lam * (z - 1)) := by
@@ -33,9 +37,8 @@ theorem ProbabilityTheory.poissonPMF_pgf_eq_exp (lam : NNReal) (z : ℝ) :
     ∑' n : ℕ, (poissonPMF lam n).toReal * z ^ n
       = ∑' n : ℕ, Real.exp (-((lam : ℝ))) * (((lam : ℝ) * z) ^ n / ↑n.factorial) := by
           refine tsum_congr fun n ↦ ?_
-          rw [← ProbabilityTheory.poissonPMFReal_ofReal_eq_poissonPMF]
-          rw [ENNReal.toReal_ofReal ProbabilityTheory.poissonPMFReal_nonneg]
-          rw [ProbabilityTheory.poissonPMFReal]
+          rw [poissonPMF, Measure.toPMF_apply, poissonMeasure_singleton,
+            ENNReal.toReal_ofReal (by positivity)]
           have hfac : (↑n.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
           field_simp [hfac]
           ring
@@ -329,7 +332,7 @@ private theorem ProbabilityTheory.PoissonApproximation.row_half_product_hasProd_
     rw [← NNReal.coe_le_coe]
     simpa [hfactorNN_coe l] using hfactor_le_one l
   have hanti_full : Antitone fun s : Finset ℕ ↦ ∏ l ∈ s, factorNN l :=
-    Finset.prod_anti_set_of_le_one' hfactorNN_le_one
+    Finset.prod_anti_set_of_le_one hfactorNN_le_one
   have hanti_range : Antitone fun N : ℕ ↦ ∏ l ∈ Finset.range N, factorNN l := by
     intro m n hmn
     exact hanti_full (Finset.range_mono hmn)
@@ -697,7 +700,7 @@ theorem PMF.massConvergesTo_poisson
     PMF.pgfConvergesOnUnitInterval_poisson μ p lam hpgf hsum hmax
   -- Use the equivalence between pgf convergence and singleton-mass convergence on
   -- `ℕ`.
-  exact ((PMF.nat_convergence_tfae μ (poissonPMF lam)).out 2 0).mp hpgfConv
+  exact ((PMF.nat_convergence_tfae μ (poissonPMF lam)).out 3 1).mp hpgfConv
 
 /-- For laws with countable Poisson-binomial generating functions, convergence of the
 parameter row sums to `λ` and of the maximal success probabilities to zero implies

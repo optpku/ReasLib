@@ -112,7 +112,7 @@ variable [∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction X.hom).op]
 
-variable [Fact (AddMonoid.IsTorsion Λ)]
+variable [Fact (IsAddTorsion Λ)]
 
 end AlgebraicGeometry.Scheme.Etale
 

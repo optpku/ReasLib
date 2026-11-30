@@ -253,8 +253,7 @@ private theorem naturalityIsoOfHEq_id
       eqToHom r ▷ eqToHom p ≫ (λ_ (eqToHom p)).hom ≫ (ρ_ (eqToHom p)).inv := by
   subst a
   subst f
-  dsimp [naturalityIsoOfHEq]
-  simp only [Iso.trans_hom, Iso.symm_hom]
+  dsimp [naturalityIsoOfHEq, eqToHom_refl]
   bicategory
 
 /-- Endpoint transport satisfies composition coherence for a strict composition comparison. -/
@@ -273,8 +272,7 @@ private theorem naturalityIsoOfHEq_comp
   cases hf
   cases hg
   subst k
-  dsimp [naturalityIsoOfHEq]
-  simp only [Iso.trans_hom, Iso.symm_hom]
+  dsimp [naturalityIsoOfHEq, eqToHom_refl]
   bicategory
 
 /-- Modification naturality for the left strict-inverse comparison. -/

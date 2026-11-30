@@ -75,7 +75,7 @@ instance subquotientSecondComparison_mono (X Y : Subobject A) :
         have hcomp : f ≫ (subobjectSubquotientSubobject
             (_root_.le_sup_left : X ≤ X ⊔ Y)).arrow = Y.arrow ≫ cokernel.π X.arrow := by
           dsimp [f]
-          rw [Category.assoc, subobjectToSubquotient_comp_subobjectSubquotientInclusion,
+          erw [Category.assoc, subobjectToSubquotient_comp_subobjectSubquotientInclusion,
             ← Category.assoc, Subobject.ofLE_arrow]
         calc
           (k ≫ Y.arrow) ≫ cokernel.π X.arrow =
@@ -84,7 +84,8 @@ instance subquotientSecondComparison_mono (X Y : Subobject A) :
               (_root_.le_sup_left : X ≤ X ⊔ Y)).arrow) := by rw [hcomp]
           _ = (k ≫ f) ≫ _ := (Category.assoc _ _ _).symm
           _ = 0 := by
-            rw [show k ≫ f = 0 from kernelSubobject_arrow_comp f, zero_comp]
+            rw [show k ≫ f = 0 from kernelSubobject_arrow_comp f]
+            exact Limits.zero_comp
       let a := Abelian.monoLift X.arrow (k ≫ Y.arrow) hk
       have ha : a ≫ X.arrow = k ≫ Y.arrow := Abelian.monoLift_comp _ _ _
       refine Subobject.le_mk_of_comm ((Subobject.inf_isPullback X Y).lift a k ha) ?_

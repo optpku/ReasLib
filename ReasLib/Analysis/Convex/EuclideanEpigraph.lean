@@ -183,11 +183,11 @@ public theorem embedded_epigraph_section_mem_iff {n : Nat} {f : (Fin n → Real)
 
 private noncomputable def epigraphCoordinateHomeomorph (n : Nat) :
     ((Fin n → Real) × Real) ≃ₜ EuclideanSpace Real (Fin (n + 1)) :=
-  let base := (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm
+  let base := (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm.toHomeomorph
   let height :=
-    (ContinuousLinearEquiv.funUnique (ι := Fin 1) (R := Real) (M := Real)).symm.trans
-      (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).symm
-  (base.prodCongr height).toHomeomorph.trans
+    (ContinuousLinearEquiv.funUnique (ι := Fin 1) (R := Real) (M := Real)).symm.toHomeomorph.trans
+      (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).symm.toHomeomorph
+  (Homeomorph.prodCongr base height).trans
     (appendAffineEquiv n 1).toContinuousAffineEquiv.toHomeomorph
 
 /-- An encoded point lies in the closure of the Euclidean epigraph exactly when

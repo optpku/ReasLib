@@ -110,12 +110,13 @@ lemma exists_independent_tight_family {α : Type} [Fintype α] [DecidableEq α]
     rw [mem_submodularPolyhedron_iff, mem_submodularPolyhedron_iff]
     constructor
     · intro hx T
-      have hcongr : Finset.map e.toEmbedding (Finset.map e.symm.toEmbedding T) = T := by
-        ext a
-        simp
-      simpa [fFin, L, LinearEquiv.funCongrLeft_apply, Finset.sum_map,
-        Equiv.finsetCongr_apply, hcongr] using
-        hx (e.finsetCongr.symm T)
+      calc
+        T.sum x = (e.finsetCongr (e.finsetCongr.symm T)).sum x :=
+          congrArg (fun U : Finset α ↦ U.sum x) (e.finsetCongr.apply_symm_apply T).symm
+        _ = (e.finsetCongr.symm T).sum (L x) :=
+          Finset.sum_map (e.finsetCongr.symm T) e.toEmbedding x
+        _ ≤ fFin (e.finsetCongr.symm T) := hx (e.finsetCongr.symm T)
+        _ = f T := congrArg f (e.finsetCongr.apply_symm_apply T)
     · intro hx S
       simpa [fFin, L, LinearEquiv.funCongrLeft_apply, Finset.sum_map] using hx (e.finsetCongr S)
   have himage :
@@ -145,8 +146,10 @@ lemma exists_independent_tight_family {α : Type} [Fintype α] [DecidableEq α]
   refine ⟨T, ?_⟩
   constructor
   · intro i
-    simpa [T, fFin, L, LinearEquiv.funCongrLeft_apply, Finset.sum_map] using
-      hactiveFin (Fintype.equivFin α i)
+    calc
+      (T i).sum xbar = (TFin (Fintype.equivFin α i)).sum (L xbar) :=
+        Finset.sum_map (TFin (Fintype.equivFin α i)) e.toEmbedding xbar
+      _ = f (T i) := hactiveFin (Fintype.equivFin α i)
   · have hlinearMapped :
         LinearIndependent ℝ
           (L.symm.toLinearMap ∘
@@ -595,9 +598,7 @@ lemma exists_laminar_tight_family_of_independent
     calc
       Finset.sum S xGreedyFin = Finset.sum (σ.symm.finsetCongr S) g := hsum.symm
       _ ≤ fSorted (σ.symm.finsetCongr S) := hg_mem (σ.symm.finsetCongr S)
-      _ = fFin S := by
-            simpa [fSorted] using
-              congrArg fFin (σ.symm.finsetCongr.symm_apply_apply S)
+      _ = fFin S := congrArg fFin (σ.finsetCongr.apply_symm_apply S)
   have hxGreedyOrig_f0 : xGreedyOrig ∈ submodularPolyhedron f0 := by
     rw [mem_submodularPolyhedron_iff]
     intro S
@@ -608,14 +609,15 @@ lemma exists_laminar_tight_family_of_independent
             Finset.sum S (fun a ↦ xGreedyFin (e.symm a)) := by
               simpa using Finset.sum_map S e.symm.toEmbedding xGreedyFin
         _ = Finset.sum S xGreedyOrig := by
-              simp [xGreedyOrig, xGreedyFin, L, LinearEquiv.funCongrLeft_apply]
+              refine Finset.sum_congr rfl ?_
+              intro a _
+              simp only [xGreedyOrig, L, LinearEquiv.funCongrLeft_symm,
+                LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
     -- Undo the original `Fin`-labeling transport once to return to the ground type `α`.
     calc
       Finset.sum S xGreedyOrig = Finset.sum (e.symm.finsetCongr S) xGreedyFin := hsum.symm
       _ ≤ fFin (e.symm.finsetCongr S) := hxGreedyFin_mem (e.symm.finsetCongr S)
-      _ = f0 S := by
-            simpa [fFin] using
-              congrArg f0 (e.symm.finsetCongr.symm_apply_apply S)
+      _ = f0 S := congrArg f0 (e.finsetCongr.apply_symm_apply S)
   have hxGreedyOrig_mem : xGreedyOrig ∈ submodularPolyhedron f := by
     exact (mem_normalizeEmpty_iff f hEmptyNonneg).1 hxGreedyOrig_f0
   have hxbarValue : c ⬝ᵥ xbar = cSorted ⬝ᵥ xSorted := by

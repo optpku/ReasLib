@@ -57,14 +57,14 @@ probability law along the supplied random measure. -/
 noncomputable def poissonPointProcessLaw
     (μ : Measure E) (P : ProbabilityMeasure Ω) (X : Ω → Measure E)
     (hX : IsPoissonPointProcess μ P X) : ProbabilityMeasure (Measure E) :=
-  P.map hX.1.measurable.aemeasurable
+  P.map X
 
 /-- The companion law `PPP_μ` is the pushforward probability measure of `P` by the Poisson point
 process `X`. -/
 theorem poissonPointProcessLaw_def
     (μ : Measure E) (P : ProbabilityMeasure Ω) (X : Ω → Measure E)
     (hX : IsPoissonPointProcess μ P X) :
-    poissonPointProcessLaw μ P X hX = P.map hX.1.measurable.aemeasurable := by
+    poissonPointProcessLaw μ P X hX = P.map X := by
   -- The companion law is defined as this pushforward probability measure.
   rfl
 

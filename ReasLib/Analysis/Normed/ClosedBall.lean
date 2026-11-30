@@ -348,10 +348,10 @@ theorem radial_ball_clip_eq_radial_retraction (μ : PosReal) (x : E) :
     radial_ball_clip μ x = ((μ : ℝ) / max ‖x‖ μ) • x := by
   -- Split into the inside and outside branches of the closed ball.
   by_cases hx : ‖x‖ ≤ μ
-  · rw [radial_ball_clip, if_pos hx, max_eq_right hx]
+  · rw [radial_ball_clip, ite_eq_left hx, max_eq_right hx]
     rw [div_self (show (μ : ℝ) ≠ 0 by exact ne_of_gt μ.2), one_smul]
   · have hlt : μ < ‖x‖ := lt_of_not_ge hx
-    rw [radial_ball_clip, if_neg hx, max_eq_left (le_of_lt hlt)]
+    rw [radial_ball_clip, ite_eq_right hx, max_eq_left (le_of_lt hlt)]
 
 /-- Radial clipping is the identity minus the radial shrinkage factor
 from the norm proximal formula. -/

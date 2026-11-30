@@ -111,7 +111,7 @@ private theorem measurable_psi (hφ_meas : Measurable φ) :
   -- the coordinate projection `x ↦ fun i ↦ x i` is measurable into `E^k`, so
   -- composing it with `φ` yields the required measurability.
   refine hφ_meas.comp ?_
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa using (measurable_pi_apply (i : ℕ) : Measurable fun x : ℕ → E ↦ x i)
 
 omit [MeasurableSpace Ω] in
@@ -175,7 +175,8 @@ private theorem measurable_tailApproxSummand
   have htuple :
       Measurable[tailStage (X := X) l]
         (fun ω ↦ fun i : Fin k ↦ X (ρ (Fin.castLE hkn i)) ω) := by
-    exact @measurable_pi_lambda _ _ _ (tailStage (X := X) l) _ _ hcoord
+    letI : MeasurableSpace Ω := tailStage (X := X) l
+    exact Measurable.of_eval hcoord
   have hcore :
       Measurable[tailStage (X := X) l]
         (fun ω ↦ φ (fun i : Fin k ↦ X (ρ (Fin.castLE hkn i)) ω)) :=
@@ -404,7 +405,7 @@ private theorem tendsto_eLpNorm_tailApprox_sub_exchangeableAverage
       by_cases hbad : bad ρ
       · have hneg : AEStronglyMeasurable (fun ω ↦ -ψ (permutePrefix n ρ (Xseq ω))) μ :=
           (hs_meas n ρ).aestronglyMeasurable.neg
-        simpa only [g, if_pos hbad] using hneg
+        simpa only [g, ite_eq_left hbad] using hneg
       · simpa [g, hbad] using
           (aestronglyMeasurable_const : AEStronglyMeasurable (fun _ : Ω ↦ (0 : ℝ)) μ)
     have hterm :
@@ -517,10 +518,7 @@ private theorem tendsto_eLpNorm_tailApprox_sub_exchangeableAverage
       have hsum_le :
           eLpNorm ((Finset.univ : Finset (Equiv.Perm (Fin n))).sum g) 1 μ ≤
             (Finset.univ : Finset (Equiv.Perm (Fin n))).sum (fun ρ ↦ eLpNorm (g ρ) 1 μ) := by
-        refine MeasureTheory.eLpNorm_sum_le ?_ ?_
-        · intro ρ hρ
-          exact hg_aesm ρ
-        · norm_num
+        exact MeasureTheory.eLpNorm_sum_le le_rfl
       have hsum_eq :
           ((Finset.univ : Finset (Equiv.Perm (Fin n))).sum g) =
             fun ω ↦ ∑ ρ : Equiv.Perm (Fin n), g ρ ω := by
@@ -651,7 +649,7 @@ private theorem condExp_exchangeableCondExp_tailStage_ae_eq_self
             exact eLpNorm_congr_ae hDiff
       _ ≤ eLpNorm (A n - T n) 1 μ +
             eLpNorm (μ[A n - T n | tailStage (X := X) l]) 1 μ := by
-            exact MeasureTheory.eLpNorm_sub_le hDiff_aesm hcond_aesm (by norm_num)
+            exact MeasureTheory.eLpNorm_sub_le le_rfl
       _ ≤ eLpNorm (A n - T n) 1 μ + eLpNorm (A n - T n) 1 μ := by
             gcongr
   have hResidual :
@@ -725,13 +723,13 @@ private theorem condExp_exchangeableCondExp_tailStage_ae_eq_self
             eLpNorm
               ((A n - μ[A n | tailStage (X := X) l]) +
                 (μ[A n | tailStage (X := X) l] - μ[G | tailStage (X := X) l])) 1 μ := by
-            exact MeasureTheory.eLpNorm_add_le hLeft_aesm (hMid_aesm.add hRight_aesm) (by simp)
+            exact MeasureTheory.eLpNorm_add_le (by simp)
       _ ≤ eLpNorm (G - A n) 1 μ +
             (eLpNorm (A n - μ[A n | tailStage (X := X) l]) 1 μ +
               eLpNorm
                 (μ[A n | tailStage (X := X) l] - μ[G | tailStage (X := X) l]) 1 μ) := by
             gcongr
-            exact MeasureTheory.eLpNorm_add_le hMid_aesm hRight_aesm (by simp)
+            exact MeasureTheory.eLpNorm_add_le (by simp)
   have hmajorant :
       Tendsto
         (fun n ↦
@@ -758,12 +756,7 @@ private theorem condExp_exchangeableCondExp_tailStage_ae_eq_self
     exact tendsto_nhds_unique tendsto_const_nhds hconst
   have hsub_zero :
       G - μ[G | tailStage (X := X) l] =ᵐ[μ] 0 := by
-    have hG_int : Integrable G μ := memLp_one_iff_integrable.mp hG_mem
-    exact
-      (eLpNorm_eq_zero_iff
-        (hG_int.sub
-          (MeasureTheory.integrable_condExp (f := G))).aestronglyMeasurable
-        one_ne_zero).1 hzero
+    exact (eLpNorm_eq_zero_iff one_ne_zero).1 hzero
   filter_upwards [hsub_zero] with ω hω
   exact (sub_eq_zero.mp hω).symm
 
@@ -817,10 +810,7 @@ private theorem condExp_exchangeableCondExp_tail_ae_eq_self
   have hsub_zero :
       G - μ[G | ⨅ n : ℕ, m n] =ᵐ[μ] 0 := by
     -- vanishing `L¹` norm forces the residual to vanish almost everywhere.
-    exact
-      (eLpNorm_eq_zero_iff
-        ((hG_int.sub (MeasureTheory.integrable_condExp (f := G))).aestronglyMeasurable)
-        one_ne_zero).1 hzero
+    exact (eLpNorm_eq_zero_iff one_ne_zero).1 hzero
   calc
     μ[G | tailRandomVariableMeasurableSpace X] =ᵐ[μ] μ[G | ⨅ l, m l] := by
       rw [tailRandomVariableMeasurableSpace, tailMeasurableSpace_nat_eq_iInf_iSup_Ici]
@@ -1004,7 +994,7 @@ theorem exchangeableAverage_tendsto_integral_abs_sub_condexp_exchangeable
     calc
       (eLpNorm (fSeq n - G) 1 μ).toReal =
           (ENNReal.ofReal (∫ ω, ‖(fSeq n - G) ω‖ ∂μ)).toReal := by
-            rw [eLpNorm_one_eq_lintegral_enorm,
+            rw [eLpNorm_one_eq_lintegral_enorm (hIntSub n).aestronglyMeasurable,
               ← ofReal_integral_norm_eq_lintegral_enorm (hIntSub n)]
       _ = ∫ ω, ‖(fSeq n - G) ω‖ ∂μ := by
             have hnonneg : 0 ≤ ∫ ω, ‖(fSeq n - G) ω‖ ∂μ := by

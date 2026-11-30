@@ -73,7 +73,7 @@ private theorem coordinateConstraintGradient
   by_cases hij : i = j
   · subst j
     rfl
-  · simp only [PiLp.single_apply, if_neg hij, if_neg (Ne.symm hij)]
+  · simp only [PiLp.single_apply, ite_eq_right hij, ite_eq_right (Ne.symm hij)]
 
 /-- The KKT stationarity sum for the coordinate constraints, with the gradient
 coordinates as multipliers, reproduces the objective gradient. -/

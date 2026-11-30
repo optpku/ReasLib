@@ -386,8 +386,19 @@ theorem map_apply (ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ) (L : X →L[ℝ]
     map ν χ ρ L N lower linearRate stableBound stableCenter stableFiber hν h_center_smooth
       h_lower_pos h_lower hN_zero hL h_stable_bound h_stable_lipschitz h_radius h_slope ζ ū =
         (LocalCutoff.centerStableLinearize χ ρ L N (u, ζ u)).2 := by
-  rw [map, SmallLipschitzGraph.coe_of,
-    toBoundedContinuousFunction_apply, raw_apply]
+  have h_map :
+      (map ν χ ρ L N lower linearRate stableBound stableCenter stableFiber hν h_center_smooth
+        h_lower_pos h_lower hN_zero hL h_stable_bound h_stable_lipschitz h_radius h_slope ζ :
+          BoundedContinuousFunction ℝ X) =
+        toBoundedContinuousFunction ν χ ρ L N lower linearRate stableBound stableCenter
+          stableFiber hν h_center_smooth h_lower_pos h_lower hL h_stable_bound
+          h_stable_lipschitz h_radius h_slope ζ := by
+    unfold map
+    exact SmallLipschitzGraph.coe_of _ _ _ _
+  exact (congrArg (fun f : BoundedContinuousFunction ℝ X ↦ f ū) h_map).trans
+    ((toBoundedContinuousFunction_apply ν χ ρ L N lower linearRate stableBound stableCenter
+      stableFiber hν h_center_smooth h_lower_pos h_lower hL h_stable_bound
+      h_stable_lipschitz h_radius h_slope ζ ū).trans (raw_apply χ ρ L N ζ ū))
 
 /-- The cone-valued graph transform satisfies the origin, radius, and Lipschitz
 constraints. -/

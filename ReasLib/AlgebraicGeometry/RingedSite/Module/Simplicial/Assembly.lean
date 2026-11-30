@@ -55,7 +55,7 @@ private theorem assemblyDegreeInclusion_isContinuous (n : SimplexCategory) :
       (Category.comp_id f₁.1).symm.trans
         ((congrArg (fun q ↦ q.1) h).trans (Category.comp_id f₂.1))
     have h₂ : f₁.2 ≫ g₁ = f₂.2 ≫ g₂ := congrArg (fun q ↦ q.2) h
-    let p := Prod.mkHom f₁.1 (𝟙 W.2)
+    let p : W ⟶ (Prod.sectR n C).obj W.2 := Prod.mkHom f₁.1 (𝟙 W.2)
     have e₁ : p ≫ (Prod.sectR n C).map f₁.2 = f₁ := by
       apply Prod.ext
       · exact Category.comp_id f₁.1
@@ -67,7 +67,7 @@ private theorem assemblyDegreeInclusion_isContinuous (n : SimplexCategory) :
     rw [← e₁, ← e₂]
     change F.obj.map (((Prod.sectR n C).map f₁.2).op ≫ p.op) (x g₁ hg₁) =
       F.obj.map (((Prod.sectR n C).map f₂.2).op ≫ p.op) (x g₂ hg₂)
-    rw [Functor.map_comp, Functor.map_comp]
+    simp only [Functor.map_comp, types_comp_apply]
     exact congrArg (F.obj.map p.op) (hx f₁.2 f₂.2 hg₁ hg₂ h₂)
   · constructor
     intro U S hS

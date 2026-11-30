@@ -41,6 +41,13 @@ abbrev presheafCore (f : X ⟶ Y) :=
     (K := Opens.grothendieckTopology X.carrier)
     (O := Y.sheaf) (O' := X.sheaf)
     (Opens.map f.hom.base) (commRingSheafPushforwardMap f)
+    (pullbackExists := by
+      exact Functor.isRightAdjoint_of_leftAdjointObjIsDefined_eq_top
+        (PresheafOfModules.pullbackObjIsDefined_eq_top
+          (F := Opens.map f.hom.base)
+          (R := (CategoryTheory.Sheaf.ringSheafOfComm X.sheaf).obj)
+          (SheafOfModules.Pullback.ringMap (Opens.map f.hom.base)
+            (commRingSheafPushforwardMap f)).hom))
 
 section Compatibility
 

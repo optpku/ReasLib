@@ -5,6 +5,7 @@ public import ReasLib.Optimization.IntegerProgramming.StableSetPolytope
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.LinearAlgebra.Pi
 public import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
 
@@ -128,7 +129,8 @@ private lemma finrankKerEqCardSubOne {L : (V → ℝ) →ₗ[ℝ] ℝ}
     simpa [f] using hL
   have hker_add_one :
       Module.finrank ℝ (LinearMap.ker L) + 1 = Fintype.card V := by
-    simpa [f, Module.finrank_fintype_fun_eq_card] using f.finrank_ker_add_one_of_ne_zero hf
+    simpa [f, Module.finrank_fintype_fun_eq_card] using
+      Module.Dual.finrank_ker_add_one_of_ne_zero (f := f) hf
   exact Nat.eq_sub_of_add_eq hker_add_one
 
 /-- The coefficient vector `c` defines the dot-product functional
@@ -316,7 +318,7 @@ private lemma cliqueWitnessLinearIndependent
     have hself : stableSetIndicator (W u) u = 1 := by
       -- The witness for an outside vertex contains that vertex.
       rw [stableSetIndicator]
-      exact if_pos (h_mem u huK)
+      exact ite_eq_left (h_mem u huK)
     simpa [hself] using hcoord
   by_cases hKv : v ∈ K
   · have hcoord : ∑ t ∈ s, g t • stableSetIndicator (W t) v = 0 := by
@@ -1635,7 +1637,7 @@ private lemma oddCycleEvenOrbit_endpoint_eq_prev
     have hpowLength : σ ^ C.length = 1 := by
       simpa only [← horder] using pow_orderOf_eq_one σ
     simpa only [hlength] using hpowLength
-  apply (σ.apply_eq_iff_eq_symm_apply).mp
+  apply (σ.eq_symm_apply).mpr
   have happly := congrArg (fun τ : Equiv.Perm (Fin C.length) ↦ τ i) hpow
   simpa [σ, pow_succ', Equiv.Perm.mul_apply] using happly
 
@@ -2081,7 +2083,7 @@ private lemma antiholeSelectedIndices_card_le_two
       hs (hselected hiA) (hselected hjA) (H.verts.injective.ne hij)
     have hsmall : Fin.cyclicOffset i j < 2 ∨ Fin.cyclicOffset j i < 2 := by
       by_contra hlarge
-      push_neg at hlarge
+      push Not at hlarge
       exact hnotAdj ((hInd i j).2 ⟨hij, hlarge.1, hlarge.2⟩)
     rcases hsmall with hijSmall | hjiSmall
     · left
@@ -2432,7 +2434,7 @@ theorem SimpleGraph.isFacetOf_cliqueIndicator_eq_of_maximal
     apply Set.ext
     intro x
     exact (SimpleGraph.mem_cliqueFace_iff G K x).trans (by
-      rw [Set.mem_setOf_eq, stableSetIndicator_dotProduct])
+      rw [Set.mem_ofPred_eq, stableSetIndicator_dotProduct])
   rw [← hface]
   exact (SimpleGraph.isFacetOf_cliqueFace_iff_maximal G K hK.prop).2 hK
 

@@ -28,7 +28,7 @@ private theorem directSum_mk_finite_apply
   by_cases hi : i ∈ hc.toFinset
   · exact DirectSum.mk_apply_of_mem hi
   · rw [DirectSum.mk_apply_of_notMem hi]
-    exact (not_ne_iff.mp (by simpa only [Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    exact (not_ne_iff.mp (by simpa only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
       using hi)).symm
 
 end Completion

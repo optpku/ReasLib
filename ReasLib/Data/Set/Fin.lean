@@ -1,6 +1,10 @@
 module
 
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 import Batteries.Data.Fin.Lemmas
 
 /-- The intersection of two sets indexed by `Fin 2` is their binary intersection. -/

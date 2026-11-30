@@ -135,7 +135,7 @@ private lemma constrainedInCoordinates (data : Matrix m n ℝ) (left right : ℝ
   let S : Set (((m × r) ⊕ (r × n)) → ℝ) := {y | (∀ i, 0 ≤ y i) ∧
     ((blockCounts y).1 : ℝ) ≤ left ∧ ((blockCounts y).2 : ℝ) ≤ right}
   have hS : x ∈ S ↔ (factorEquiv x).1 ∈ A ∧ (factorEquiv x).2 ∈ B := by
-    simp only [S, A, B, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_matrix, Set.mem_Ici,
+    simp only [S, A, B, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_matrix, Set.mem_Ici,
       blockCounts, factorEquiv_fst_apply, factorEquiv_snd_apply,
       Sum.forall, Prod.forall]
     exact ⟨fun ⟨⟨ha, hb⟩, hc, hd⟩ ↦ ⟨⟨ha, hc⟩, hb, hd⟩,
@@ -161,7 +161,7 @@ private lemma penalizedInCoordinates (data : Matrix m n ℝ) (left right : ℝ) 
   let S : Set (((m × r) ⊕ (r × n)) → ℝ) := {y | (∀ i, 0 ≤ y i) ∧
     blockCounts y ∈ Set.univ}
   have hS : x ∈ S ↔ (factorEquiv x).1 ∈ A ∧ (factorEquiv x).2 ∈ B := by
-    simp only [S, A, B, Set.mem_setOf_eq, Set.mem_univ, and_true, Set.mem_matrix,
+    simp only [S, A, B, Set.mem_ofPred_eq, Set.mem_univ, and_true, Set.mem_matrix,
       Set.mem_Ici, factorEquiv_fst_apply, factorEquiv_snd_apply, Sum.forall, Prod.forall]
   let value : ℝ := left * (blockCounts x).1 + right * (blockCounts x).2 +
     loss data (factorEquiv x).1 (factorEquiv x).2
@@ -329,7 +329,7 @@ theorem NMF.isKL_constrainedObjective {rows rank cols : ℕ}
   have hbudget : IsLowerSet {c : ℕ × ℕ | (c.1 : ℝ) ≤ leftBudget ∧ (c.2 : ℝ) ≤ rightBudget} :=
     fun _ _ hab hb ↦ ⟨(Nat.cast_le.mpr hab.1).trans hb.1, (Nat.cast_le.mpr hab.2).trans hb.2⟩
   have hzero : (0 : ℕ × ℕ) ∈ {c : ℕ × ℕ | (c.1 : ℝ) ≤ leftBudget ∧ (c.2 : ℝ) ≤ rightBudget} := by
-    simpa only [Set.mem_setOf_eq, Prod.zero_eq_mk, Nat.cast_zero] using And.intro hLeft hRight
+    simpa only [Set.mem_ofPred_eq, Prod.zero_eq_mk, Nat.cast_zero] using And.intro hLeft hRight
   have hmodel := NMF.constrainedInCoordinates (r := Fin rank) data leftBudget rightBudget
   have hSemi := NMF.isSemialgebraic_constrainedObjective (rank := rank) data
     leftBudget rightBudget hLeft hRight

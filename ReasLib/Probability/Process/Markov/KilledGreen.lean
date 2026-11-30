@@ -244,7 +244,7 @@ private lemma realizationPathKernel_transition
   rw [Measure.map_map]
   · exact hReal.transition_eq x n
   · exact measurable_pi_apply n
-  · exact measurable_pi_lambda _ fun m ↦ hReal.measurable_process m
+  · exact Measurable.of_eval fun m ↦ hReal.measurable_process m
 
 /-- The canonical path-law kernel makes the realization into a
 time-homogeneous Markov process on path space. -/
@@ -943,7 +943,7 @@ private lemma firstEntrancePathIndicator_integral_eq_killedGreenMatrix
   let path : Ω → ℕ → E := fun ω m ↦ X m ω
   have hB_meas : MeasurableSet B := firstEntrancePathEventFromZero_measurable (A := A) y
   have hpath_meas : Measurable path := by
-    refine measurable_pi_lambda _ fun m ↦ ?_
+    refine Measurable.of_eval fun m ↦ ?_
     simpa [path] using hReal.measurable_process m
   have hinner :
       ∫ ξ, f ξ ∂(realizationPathKernel (P := P) (X := X) z) =
@@ -1153,7 +1153,7 @@ private lemma preHitSuccessorBranch_eq_biUnion_shiftedTupleSingletons
           t 0 = z ∧ t (Fin.last n) = y ∧ ∀ i : Fin (n + 1), t i ∉ A),
           (realizedTupleFromStep X (n + 1)) ⁻¹' ({t} : Set (Fin (n + 1) → E)) := by
   ext ω
-  simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
     Set.mem_iUnion, exists_prop]
   constructor
   · rintro ⟨hstep, hslice⟩
@@ -1203,7 +1203,7 @@ private lemma preHitStateSlice_measurable_generated
     have hEq :
         {ω | ((n : ℕ∞) < hittingAfter X A 1 ω)} = {ω | hittingAfter X A 1 ω ≤ n}ᶜ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_compl_iff]
       constructor
       · intro hω
         exact not_le_of_gt hω
@@ -1216,7 +1216,7 @@ private lemma preHitStateSlice_measurable_generated
           {ω | hittingAfter X A 1 ω ≤ n} =
             ⋃ j ∈ ((Finset.Icc 1 n : Finset ℕ) : Set ℕ), X j ⁻¹' A := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, Finset.mem_coe,
+        simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, Finset.mem_coe,
           Finset.mem_Icc, exists_prop]
         exact hittingAfter_le_iff (u := X) (s := A) (n := 1) (ω := ω) (i := n)
       rw [hUnion]
@@ -1364,7 +1364,7 @@ private lemma preHitStateSlice_eq_biUnion_firstStepOutside
         ({ω | X 1 ω = z} ∩
           {ω | (((n + 1 : ℕ) : ℕ∞) < hittingAfter X A 1 ω) ∧ X (n + 1) ω = y}) := by
   ext ω
-  simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
     Set.mem_iUnion, exists_prop]
   constructor
   · intro hω
@@ -1461,7 +1461,7 @@ private lemma preHitRestartedZeroTupleUnion_eq_startInterSlice
           {ω | ((n : ℕ∞) < hittingAfter X A 1 ω) ∧ X n ω = y} := by
   ext ω
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_iUnion, exists_prop,
-    Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage]
+    Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage]
   constructor
   · rintro ⟨t, ⟨ht0, hty, havoid⟩, htup⟩
     refine ⟨?_, ?_⟩
@@ -1518,10 +1518,10 @@ private lemma preHitStateSliceFirstStepBranch_eq_mul_restartSlice_toReal
   · have hReal :
         IsMarkovProcessRealization (fun k : ℕ ↦ discreteMatrixKernel p ^ k) P X := inferInstance
     have hstep_meas : Measurable (realizedTupleFromStep X (n + 1)) := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       simpa [realizedTupleFromStep] using hReal.measurable_process ((i : ℕ) + 1)
     have hzero_meas : Measurable (realizedTupleFromZero X (n + 1)) := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       simpa [realizedTupleFromZero] using hReal.measurable_process (i : ℕ)
     have hdisjStep :
         (s : Set (Fin (n + 1) → E)).PairwiseDisjoint fun t ↦
@@ -1922,7 +1922,7 @@ private lemma summablePreHitTailMass_of_hitsSetAlmostSurely
         have hEq :
             hitWithin = ⋃ j, ⋃ _ : j ∈ Set.Icc 1 N, X j ⁻¹' A := by
           ext ω
-          simp only [hitWithin, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage,
+          simp only [hitWithin, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage,
             Set.mem_Icc, exists_prop]
           exact hittingAfter_le_iff (u := X) (s := A) (n := 1) (ω := ω) (i := N)
         rw [hEq]
@@ -2252,7 +2252,7 @@ private lemma hittingAfter_one_le_event_measurable
   have hEq :
       {ω | hittingAfter X A 1 ω ≤ N} = ⋃ j, ⋃ _ : j ∈ Set.Icc 1 N, X j ⁻¹' A := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_Icc, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_Icc, exists_prop]
     exact hittingAfter_le_iff (u := X) (s := A) (n := 1) (ω := ω) (i := N)
   -- Proof comment: a bounded positive-time hit means that one of the coordinates `1, ..., N`
   -- already lies in `A`, so the event is a countable union of measurable coordinate preimages.
@@ -2376,7 +2376,7 @@ private lemma firstEntranceSuccessorBranch_eq_biUnion_shiftedTupleSingletons
           ∀ i : Fin (n + 1), t i.castSucc ∉ A),
         (realizedTupleFromStep X (n + 2)) ⁻¹' ({t} : Set (Fin (n + 2) → E)) := by
   ext ω
-  simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Set.mem_setOf_eq,
+  simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Set.mem_ofPred_eq,
     Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_iUnion, exists_prop]
   constructor
   · rintro ⟨hstep, havoid, hfinal⟩
@@ -2446,7 +2446,7 @@ private lemma firstEntranceSlice_eq_biUnion_firstStepOutside
         ({ω | X 1 ω = z} ∩ firstEntranceSliceEvent (X := X) A y (n + 1)) := by
   ext ω
   simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Finset.mem_filter,
-    Finset.mem_univ, true_and, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    Finset.mem_univ, true_and, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
   constructor
   · intro hω
     have hnotA : X 1 ω ∉ A := hω.1 0 (Nat.zero_lt_succ n)
@@ -2576,10 +2576,10 @@ private lemma firstEntranceSliceFirstStepBranch_eq_mul_restartSlice_toReal
   · have hReal :
         IsMarkovProcessRealization (fun k : ℕ ↦ discreteMatrixKernel p ^ k) P X := inferInstance
     have hstep_meas : Measurable (realizedTupleFromStep X (n + 2)) := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       simpa [realizedTupleFromStep] using hReal.measurable_process ((i : ℕ) + 1)
     have hzero_meas : Measurable (realizedTupleFromZero X (n + 2)) := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       simpa [realizedTupleFromZero] using hReal.measurable_process (i : ℕ)
     have hdisjStep :
         (s : Set (Fin (n + 2) → E)).PairwiseDisjoint fun t ↦
@@ -2811,7 +2811,7 @@ private lemma summableFirstEntranceSliceMasses_of_hitsSetAlmostSurely
     (mem_firstEntranceSliceEvent_iff (X := X) (A := A) hy n).1 hω
   show (n : ℕ∞) < hittingAfter X A 1 ω
   rw [hslice.1]
-  exact ENat.coe_lt_coe.2 (Nat.lt_succ_self n)
+  exact ENat.natCast_lt_natCast.2 (Nat.lt_succ_self n)
 
 /-- In the boundary branch, taking `toReal` transports the exact
 first-entrance slice series of the killed Green function to the matrix entry. -/
@@ -3304,10 +3304,7 @@ private lemma reindex_one_sub_killedKernelMatrix_eq_fromBlocks
         intro h
         apply hij
         exact Subtype.ext h
-      have hone : ((1 : Matrix ↥(Aᶜ) ↥(Aᶜ) ℝ) i j) = 0 := by
-        simpa [hij] using
-          (show ((1 : Matrix ↥(Aᶜ) ↥(Aᶜ) ℝ) i j) = if i = j then 1 else 0 from Matrix.one_apply)
-      simpa [hcoe] using hone.symm
+      simpa [hcoe] using hij
 
 -- Proof sketch: after decomposing the state space as `A ⊔ (E \ A)`, the block on `A` is the
 -- identity, so the restriction of the inverse to `Aᶜ` agrees with the inverse of the restricted

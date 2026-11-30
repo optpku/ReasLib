@@ -92,7 +92,7 @@ end Index
 noncomputable def map
     {M N : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
     (f : M ⟶ N) : obj M ⟶ obj N :=
-  Sigma.map' (f := summand M) (g := summand N)
+  Sigma.map' (f := summand N) (g := summand M)
     (Index.map f) (fun i ↦ 𝟙 (summand M i))
 
 end SheafOfModules.RingedSite.FreeFlatCover

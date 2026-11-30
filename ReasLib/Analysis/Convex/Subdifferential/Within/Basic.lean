@@ -25,7 +25,7 @@ theorem zero_mem_subdifferentialWithinAt_iff {E : Type*}
     {f : E → ℝ} {s : Set E} {x : E} :
     (0 : StrongDual ℝ E)∈subdifferentialWithinAt f s x ↔ IsMinOn f s x := by
   rw [mem_subdifferentialWithinAt]
-  simp only [ContinuousLinearMap.zero_apply,add_zero]
+  simp only [zero_apply,add_zero]
   rfl
 
 
@@ -46,7 +46,7 @@ theorem isClosed_subdifferentialWithinAt {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → ℝ) (s : Set E) (x : E) : IsClosed (subdifferentialWithinAt f s x) := by
   change IsClosed {p : StrongDual ℝ E | ∀ y ∈ s, f x + p (y-x) ≤ f y}
-  simp only [setOf_forall]
+  simp only [ofPred_forall]
   exact isClosed_iInter fun y => isClosed_iInter fun _ =>
     isClosed_le (continuous_const.add (continuous_eval_const (y-x))) continuous_const
 
@@ -57,7 +57,7 @@ theorem convex_subdifferentialWithinAt {E : Type*}
   intro p hp q hq a b ha hb hab y hy
   have hp' := mul_le_mul_of_nonneg_left (hp y hy) ha
   have hq' := mul_le_mul_of_nonneg_left (hq y hy) hb
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [add_apply, smul_apply, smul_eq_mul]
   have hfx : a * f x + b * f x = f x := by rw [← add_mul, hab, one_mul]
   have hfy : a * f y + b * f y = f y := by rw [← add_mul, hab, one_mul]
   nlinarith
@@ -71,7 +71,7 @@ theorem subdifferentialWithinAt_monotone {E : Type*}
   have hp' := hp y hy
   have hq' := hq x hx
   rw [← neg_sub x y, map_neg] at hp'
-  simp only [ContinuousLinearMap.sub_apply]
+  simp only [sub_apply]
   linarith
 
 
@@ -89,8 +89,8 @@ theorem subdifferentialWithinAt_pos_smul {E : Type*}
     refine ⟨c⁻¹ • p, ?_, smul_inv_smul₀ hc.ne' p⟩
     intro y hy
     have h := mul_le_mul_of_nonneg_left (hp y hy) (inv_nonneg.mpr hc.le)
-    simpa only [Pi.smul_apply,smul_eq_mul,ContinuousLinearMap.smul_apply,mul_add,
+    simpa only [Pi.smul_apply,smul_eq_mul,smul_apply,mul_add,
       ← mul_assoc,inv_mul_cancel₀ hc.ne',one_mul] using h
   · rintro ⟨q,hq,rfl⟩ y hy
     have h := mul_le_mul_of_nonneg_left (hq y hy) hc.le
-    simpa only [Pi.smul_apply,smul_eq_mul,ContinuousLinearMap.smul_apply,mul_add] using h
+    simpa only [Pi.smul_apply,smul_eq_mul,smul_apply,mul_add] using h

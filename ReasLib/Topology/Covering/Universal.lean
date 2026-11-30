@@ -53,19 +53,24 @@ private theorem fundamentalGroupToFiber_surjective (hp : IsUniversalCoveringMap 
   let Γ : Path.Homotopic.Quotient e z.1 :=
     Path.Homotopic.Quotient.mk (@PathConnectedSpace.somePath E _ hpath e z.1)
   let γ := Γ.map ⟨p, hp.isCoveringMap.continuous⟩
-  refine ⟨FundamentalGroup.fromPath (γ.cast rfl z.2.symm), ?_⟩
+  have hz : p z.1 = p e := Set.mem_singleton_iff.mp ((Set.mem_preimage (f := p)).mp z.2)
+  refine ⟨FundamentalGroup.fromPath (γ.cast rfl hz.symm), ?_⟩
   -- Casting the projected loop back to the projected endpoints recovers the projected path.
-  apply hp.isCoveringMap.monodromy_eq_of_map_eq (ex := ⟨e, rfl⟩) (ey := z) Γ
-  change γ = (γ.cast rfl z.2.symm).cast rfl z.2
-  simp
+  have hcast : (γ.cast rfl hz.symm).cast rfl hz = γ := by
+    simp only [Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_rfl_rfl]
+  exact hp.isCoveringMap.monodromy_eq_of_map_eq (ex := ⟨e, rfl⟩) (ey := z) Γ hcast.symm
 
 /-- Monodromy from a chosen lift `e` in a universal cover identifies the fundamental group at
 `p e` with the fiber over `p e`. -/
 @[no_expose] noncomputable def fundamentalGroupFiberEquiv (hp : IsUniversalCoveringMap p)
     (e : E) : FundamentalGroup X (p e) ≃ p ⁻¹' {p e} :=
   Equiv.ofBijective (fun γ ↦ hp.isCoveringMap.monodromy γ.toPath ⟨e, rfl⟩)
-    ⟨@IsCoveringMap.monodromy_injective_of_simplyConnected E X _ _ hp.simplyConnectedSpace
-        p hp.isCoveringMap (p e) (p e) ⟨e, rfl⟩,
+    ⟨by
+      intro γ δ h
+      have hpaths : γ.toPath = δ.toPath :=
+        @IsCoveringMap.monodromy_injective_of_simplyConnected E X _ _ hp.simplyConnectedSpace
+          p hp.isCoveringMap (p e) (p e) ⟨e, rfl⟩ γ.toPath δ.toPath h
+      exact congrArg (FundamentalGroup.fromPath (x := p e)) hpaths,
       fundamentalGroupToFiber_surjective hp e⟩
 
 /-- The universal-cover fiber equivalence sends a loop class to the endpoint of its lift

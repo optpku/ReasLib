@@ -80,12 +80,14 @@ noncomputable def zeroFrequencyMatrix {ℓ : ℕ} (c : LagWeights ℓ) (α γ : 
 the real symmetric supply matrix, for arbitrary discount and multiplier factor. -/
 theorem supplySymbol_zeroFrequency {ℓ : ℕ} (c : LagWeights ℓ) (α γ : ℝ) :
     supplySymbol c α γ 1 = (zeroFrequencyMatrix c α γ).map (algebraMap ℝ ℂ) := by
-  ext i j
+  apply Matrix.ext
+  intro i j
+  rw [Matrix.map_apply]
   fin_cases i <;> fin_cases j <;>
     simp [supplySymbol, rawSupplySymbol, hermitianPart, residualCoordinateMatrix,
       normalRow, pointRow, delaySymbol, multiplierSymbol, lagMultiplier_at_one,
       zeroFrequencyMatrix, Matrix.conjTranspose_apply, Fin.sum_univ_two,
-      Complex.normSq_apply] <;> ring
+      Complex.normSq_apply, Complex.ofReal_div] <;> ring
 
 /-- The first-order radial matrix at the zero frequency. -/
 noncomputable def zeroFrequencyFirstOrder {ℓ : ℕ} (c : LagWeights ℓ) (γ : ℝ) :

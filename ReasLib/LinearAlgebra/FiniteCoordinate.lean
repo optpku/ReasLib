@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Logic.Equiv.Set
 
 @[expose] public section

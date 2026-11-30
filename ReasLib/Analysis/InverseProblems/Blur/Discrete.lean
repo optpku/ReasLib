@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import ReasLib.Analysis.InverseProblems.Blur
 import Mathlib.Tactic.Ring

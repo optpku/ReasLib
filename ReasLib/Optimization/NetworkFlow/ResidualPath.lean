@@ -388,7 +388,7 @@ lemma IsResidualSTPath.splitAtMember
               exact Or.inl ⟨rfl, ht⟩
           | cons d Q =>
               have hlink : ResidualArc.head tail head a = ResidualArc.tail tail head d := by
-                exact hP_chain.rel_head
+                exact hP_chain.rel
               have htail_active :
                   ∀ z ∈ d :: Q, IsActiveResidualArc c x z := by
                 intro z hz
@@ -411,7 +411,7 @@ lemma IsResidualSTPath.splitAtMember
               exact Option.some.inj this
             have hb_active : IsActiveResidualArc c x b := hP_active b (by simp)
             have hlink : ResidualArc.head tail head b = ResidualArc.tail tail head d := by
-              exact hP_chain.rel_head
+              exact hP_chain.rel
             have htail_active :
                 ∀ z ∈ d :: Q, IsActiveResidualArc c x z := by
               intro z hz
@@ -479,7 +479,7 @@ private lemma residual_path_vertices_is_step_chain
           simpa [residualPathVertices] using (List.isChain_pair.2 hstep_a)
       | cons b Q =>
           have hlink : ResidualArc.head tail head a = ResidualArc.tail tail head b := by
-            exact hP_chain.rel_head
+            exact hP_chain.rel
           have htail_active :
               ∀ z ∈ b :: Q, IsActiveResidualArc c x z := by
             intro z hz
@@ -534,7 +534,7 @@ private lemma residual_path_vertices_getLast
           simpa [residualPathVertices] using hP_last
       | cons b Q =>
           have hlink : ResidualArc.head tail head a = ResidualArc.tail tail head b := by
-            exact hP_chain.rel_head
+            exact hP_chain.rel
           have htail_active :
               ∀ z ∈ b :: Q, IsActiveResidualArc c x z := by
             intro z hz

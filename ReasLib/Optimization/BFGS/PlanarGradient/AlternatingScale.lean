@@ -816,7 +816,7 @@ private theorem prependInterleave_odd {α : Type*} (zero : α) (odd even : ℕ �
     prependInterleave zero odd even (2 * j + 1) = odd j := by
   -- The even branch fixes zero, enabling the odd computation rule.
   rw [prependInterleave, Nat.evenOddRec_odd]
-  all_goals simp only [if_pos]
+  all_goals simp only [ite_eq_left]
 
 /-- The positive even entries of a prepended interleaving come from its even sequence. -/
 private theorem prependInterleave_evenSucc {α : Type*} (zero : α)
@@ -825,7 +825,7 @@ private theorem prependInterleave_evenSucc {α : Type*} (zero : α)
   -- Write the index as twice a successor and use the even computation rule.
   rw [show 2 * j + 2 = 2 * (j + 1) by omega, prependInterleave,
     Nat.evenOddRec_even]
-  all_goals simp only [Nat.add_sub_cancel, Nat.succ_ne_zero, if_false, if_pos]
+  all_goals simp only [Nat.add_sub_cancel, Nat.succ_ne_zero, ite_false, ite_eq_left]
 
 public section
 

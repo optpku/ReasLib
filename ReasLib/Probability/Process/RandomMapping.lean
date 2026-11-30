@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -40,7 +41,7 @@ of `P` along the trajectory map, provided that map is almost everywhere measurab
     (h_path :
       AEMeasurable (fun ω ↦ fun n ↦ stochasticMatrixTrajectory R x n ω) (P : Measure Ω)) :
     ProbabilityMeasure (ℕ → E) :=
-  P.map h_path
+  P.mapAEMeasurable h_path
 
 /-- The underlying measure of the random-mapping path law is the pushforward of `P` by
 the trajectory map `ω ↦ (n ↦ stochasticMatrixTrajectory R x n ω)`. -/

@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Field.Equiv
 public import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Residue fields of points of scheme pullbacks
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Positive.Field
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
 
 @[expose] public section

@@ -21,9 +21,9 @@ private lemma single_one_mem_subprobabilitySimplex (n : ℕ) (j : Fin n) :
   · intro i
     by_cases h : i = j
     · subst h
-      simp [EuclideanSpace.single_apply]
-    · simp [EuclideanSpace.single_apply, h]
-  · simp [EuclideanSpace.single_apply, Finset.sum_ite_eq']
+      simp [PiLp.single_apply]
+    · simp [PiLp.single_apply, h]
+  · simp [PiLp.single_apply, Finset.sum_ite_eq']
 
 
 /-- If `φ` is bounded by `1` on all coordinate vectors, then it is bounded by `1` on `C₁`. -/
@@ -173,10 +173,10 @@ theorem polar_shiftedUnitDisk_eq :
       {x : EuclideanSpace ℝ (Fin 2) | (x 0 - 1) ^ 2 + (x 1) ^ 2 ≤ (1 : ℝ)} =
         Metric.closedBall (EuclideanSpace.single 0 (1 : ℝ)) 1 := by
     ext x
-    simpa only [Set.mem_setOf_eq, Metric.mem_closedBall, dist_eq_norm] using
+    simpa only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_eq_norm] using
       mem_shiftedUnitDisk_iff_norm_sub_le x
   change polar _ = _
   rw [hball]
   ext φ
-  simpa only [Set.mem_setOf_eq, one_mul] using
+  simpa only [Set.mem_ofPred_eq, one_mul] using
     mem_polar_closedBall_iff (EuclideanSpace.single 0 (1 : ℝ)) 1 zero_le_one φ

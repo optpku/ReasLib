@@ -36,7 +36,7 @@ variable {S : Scheme.{u}}
 neighbourhood of `s`, as a map to the coefficient field. -/
 def strictHenselizationEvalApp (s : GeometricPoint S)
     (U : ((toSmallEtalePoint s).fiber.Elements)ᵒᵖ) :
-    ((CategoryOfElements.π (toSmallEtalePoint s).fiber).op ⋙
+    ((Functor.Elements.π (toSmallEtalePoint s).fiber).op ⋙
       (Scheme.smallEtaleToScheme S).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat).obj U ⟶
       RingCat.of s.K :=
   (forget₂ CommRingCat RingCat).map

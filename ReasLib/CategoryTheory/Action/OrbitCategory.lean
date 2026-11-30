@@ -93,7 +93,7 @@ instance instSubgroupClass : SubgroupClass O(G) G where
 
 /-- Orbit objects are ordered by inclusion of their underlying subgroups. -/
 instance instPartialOrder : PartialOrder O(G) :=
-  .ofSetLike O(G) G
+  .ofSetLike O(G)
 
 /-- Morphisms in the orbit category are the `G`-equivariant maps between the quotient `G`-sets,
 with the usual identity and composition of equivariant maps. -/

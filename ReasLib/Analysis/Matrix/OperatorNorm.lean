@@ -235,8 +235,9 @@ private lemma norm_mem_real_spectrum_of_nonneg
     calc
       spectralRadius ℝ G = spectralRadius ℝ T := by
         unfold spectralRadius
-        rw [ContinuousLinearMap.spectrum_eq]
-        simp [T, Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, Matrix.spectrum_toEuclideanLin]
+        simp only [quasispectrum_eq_spectrum_union_zero, ContinuousLinearMap.spectrum_eq]
+        simp only [T, Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, Matrix.toEuclideanLin,
+          Matrix.spectrum_toLpLin]
       _ = ‖T‖₊ := ContinuousLinearMap.spectralRadius_eq_nnnorm (T := T) hT_selfAdjoint
       _ = ‖G‖₊ := by
         simpa [T] using (Matrix.cstar_nnnorm_def G).symm

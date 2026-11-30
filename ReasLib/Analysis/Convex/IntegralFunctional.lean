@@ -366,7 +366,7 @@ private theorem integralFunctional_effectiveDomain_nonempty_of_finite_or_nonneg
         Integrable (fun ω : Ω ↦ EReal.toReal (φ ((((0 : Ω →₂[μ] H) : Ω → H) ω)))) μ ∧
           ∀ᵐ ω ∂μ, (φ ((((0 : Ω →₂[μ] H) : Ω → H) ω)) : EReal) < ⊤ := ⟨hx_int, hx_fin⟩
     -- In the nonnegative branch, the zero field gives `f(0) = 0`.
-    rw [pointwiseIntegralFunctional, if_pos hbranch0, hzero_integral]
+    rw [pointwiseIntegralFunctional, ite_eq_left hbranch0, hzero_integral]
     exact EReal.coe_lt_top (0 : ℝ)
 
 /-- A function in `Γ₀(H)` admits a continuous affine minorant of the form `y ↦ ⟪y,u⟫ + η`. -/
@@ -568,7 +568,7 @@ private theorem integralFunctional_eq_shifted_integral_add_correction
         ∀ᵐ ω ∂μ, (φ (x ω) : EReal) < ⊤ := by
     simpa using hx_domain
   rw [integralFunctional_coe μ, pointwiseIntegralFunctional]
-  rw [if_pos hx_branch]
+  rw [ite_eq_left hx_branch]
   simpa [hsplit]
 
 /-- If the shifted nonnegative `ENNReal` integral is finite, then the

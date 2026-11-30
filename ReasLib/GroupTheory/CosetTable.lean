@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.List.Defs
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Logic.Relation
 
 /-!

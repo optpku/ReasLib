@@ -53,6 +53,6 @@ theorem measure_symmDiff_condProb_sum_limsup_eq_zero
           atTop atTop} ∆
         limsup A atTop) = 0 := by
   exact measure_symmDiff_eq_zero_iff.mpr <|
-    eventuallyEq_set.2 (ae_tendsto_condProb_sum_iff_mem_limsup hA)
+    eventuallyEqSet_iff.2 (ae_tendsto_condProb_sum_iff_mem_limsup hA)
 
 end MeasureTheory

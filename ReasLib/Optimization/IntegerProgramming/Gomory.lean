@@ -7,8 +7,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Rat.Floor
-public import Mathlib.Data.Real.Archimedean
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.Tactic.Linarith
 

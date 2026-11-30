@@ -67,8 +67,7 @@ theorem inclusion_mem
     algebraMap A B f • y = (K.d i (i + 1)).hom.baseChange B
       ((term f K i).subtype.baseChange B x)
   intro x
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction x using TensorProduct.inductionOn with
   | tmul b x =>
       obtain ⟨y, hy⟩ := x.property
       change f • y = K.d i (i + 1) x at hy
@@ -134,8 +133,7 @@ theorem IsTermwiseTorsionFree.scalarExtension [Module.Flat A B] {f : A}
   have hsmul : ∀ x : B ⊗[A] K.X i,
       (LinearMap.lsmul A (K.X i) f).lTensor B x = algebraMap A B f • x := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul b x =>
         change b ⊗ₜ[A, algebraMap A B] (f • x) =
           algebraMap A B f • (b ⊗ₜ[A, algebraMap A B] x)
@@ -187,8 +185,7 @@ theorem termLinear_bijective [Module.Flat A B]
     have hqB : ∀ y : B ⊗[A] K.X (i + 1), qB (algebraMap A B f • y) = 0 := by
       intro y
       rw [map_smul]
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | tmul b z =>
           change algebraMap A B f • (b ⊗ₜ[A, algebraMap A B] (q z)) = 0
           rw [TensorProduct.smul_tmul']
@@ -198,16 +195,17 @@ theorem termLinear_bijective [Module.Flat A B]
     have hgB : ∀ x, g.lTensor B x =
         qB (dB x) := by
       intro x
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul b z => rfl
       | add x y hx hy => simp [hx, hy]
     rintro ⟨x, hx⟩
     change ∃ y : B ⊗[A] K.X (i + 1), algebraMap A B f • y = dB x at hx
     obtain ⟨y, hy⟩ := hx
     have hz : g.lTensor B x = 0 := by
-      rw [hgB, ← hy]
-      exact hqB y
+      calc
+        g.lTensor B x = qB (dB x) := hgB x
+        _ = qB (algebraMap A B f • y) := congrArg (fun z ↦ qB z) hy.symm
+        _ = 0 := hqB y
     obtain ⟨t, ht⟩ := (hexB x).mp hz
     exact ⟨t, Subtype.ext ht⟩
 

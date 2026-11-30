@@ -141,14 +141,18 @@ theorem tensorLinearEquiv_symm_naturality
         ((((f.reduceModIdeal (maximalIdeal R)).lTensor Q)).restrictScalars R) := by
   apply DFunLike.ext
   intro z
-  refine TensorProduct.induction_on z ?_ ?_ ?_
-  · simp
-  · intro q xbar
+  induction z using TensorProduct.inductionOn with
+  | tmul q xbar =>
     obtain ⟨x, rfl⟩ :=
-      Submodule.mkQ_surjective ((maximalIdeal R) • (⊤ : Submodule R P)) xbar
-    simp [tensorLinearEquiv]
-  · intro x y hx hy
-    simp [map_add, hx, hy]
+      Submodule.Quotient.mk_surjective ((maximalIdeal R) • (⊤ : Submodule R P)) xbar
+    have hP := (tensorLinearEquiv (R := R) (P := P) Q).symm_apply_apply (q ⊗ₜ[R] x)
+    have hP' := (tensorLinearEquiv (R := R) (P := P') Q).symm_apply_apply (q ⊗ₜ[R] f x)
+    rw [tensorLinearEquiv_tmul] at hP hP'
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearMap.restrictScalars_apply, LinearMap.lTensor_tmul, LinearMap.reduceModIdeal_apply,
+      hP, hP']
+  | add x y hx hy =>
+    simp only [map_add, hx, hy]
 
 /-- Closed-fiber injectivity implies injectivity after tensoring with every
 module over the residue field. -/
@@ -229,17 +233,16 @@ theorem maximalIdeal_pow_successor_exact
     symm
     calc
       LinearMap.range i = Submodule.map Ksub.subtype
-          (LinearMap.range e.toLinearMap) := by rw [LinearMap.range_comp]
+          (LinearMap.range e.toLinearMap) :=
+        LinearMap.range_comp (e.toLinearMap : Q₁ →ₗ[R] Ksub) Ksub.subtype
       _ = Submodule.map Ksub.subtype ⊤ :=
         congrArg (Submodule.map Ksub.subtype) heRange
       _ = LinearMap.range Ksub.subtype := by rw [Submodule.map_top]
       _ = Ksub := Submodule.range_subtype _
       _ = LinearMap.ker π := hker
-  · intro y
-    rcases Ideal.Quotient.factor_surjective
-        (S := m ^ (n + 1)) (T := m ^ n)
-        (Ideal.pow_le_pow_right n.le_succ) y with ⟨x, hx⟩
-    exact ⟨x, by simpa [π, Ideal.Quotient.factorₐ] using hx⟩
+  · change Function.Surjective (Ideal.Quotient.factor
+      (S := m ^ (n + 1)) (T := m ^ n) (Ideal.pow_le_pow_right n.le_succ))
+    exact Ideal.Quotient.factor_surjective (Ideal.pow_le_pow_right n.le_succ)
 
 /-- Closed-fiber injectivity propagates to every positive maximal-ideal
 power quotient. -/

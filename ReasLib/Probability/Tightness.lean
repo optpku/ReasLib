@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Moments.Variance
 public import ReasLib.MeasureTheory.Measure.Tight
 public import ReasLib.Probability.Distributions.Uniform
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Measure.TightNormed
@@ -270,10 +271,12 @@ theorem measure_map_norm_gt_le_inv_sq_of_variance_one
     (hX_mean : ∀ n, P[X n] = 0)
     (hX_var : ∀ n, Var[X n; P] = 1)
     (n : ℕ) {K : ℝ} (hK : 0 < K) :
-    (ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)
+    (ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)
         {x | K < ‖x‖} ≤ ENNReal.ofReal (1 / K ^ 2) := by
   -- Rewrite the norm tail as its preimage under the random variable.
-  rw [ProbabilityMeasure.map_apply' _ _ (measurableSet_lt measurable_const measurable_norm)]
+  change (Measure.map (X n) P) {x | K < ‖x‖} ≤ ENNReal.ofReal (1 / K ^ 2)
+  rw [Measure.map_apply_of_aemeasurable (hX_aemeasurable n)
+    (measurableSet_lt measurable_const measurable_norm)]
   -- The variance is nonzero, so the random variable lies in L².
   have h_memLp : MemLp (X n) 2 P := by
     refine memLp_two_of_variance_ne_zero (hX_aemeasurable n).aestronglyMeasurable ?_
@@ -297,7 +300,7 @@ theorem iSup_measure_map_norm_gt_le_inv_sq_of_variance_one
     (hX_var : ∀ n, Var[X n; P] = 1)
     {K : ℝ} (hK : 0 < K) :
     (⨆ μ ∈ Set.range (fun n ↦
-      (ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)),
+      (ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)),
       μ {x | K < ‖x‖}) ≤ ENNReal.ofReal (1 / K ^ 2) := by
   -- Evaluate the supremum on a representative law from the range.
   refine iSup₂_le fun μ hμ ↦ ?_
@@ -313,7 +316,7 @@ theorem isTightMeasureSet_range_map_of_variance_one
     (hX_var : ∀ n, Var[X n; P] = 1) :
     IsTightMeasureSet
       (Set.range fun n ↦
-        (ProbabilityMeasure.map ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)) := by
+        (ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩ (hX_aemeasurable n) : Measure ℝ)) := by
   -- Reduce convergence of the quadratic bound to the real-variable limit.
   have h_invSq_real : Tendsto (fun K : ℝ ↦ 1 / K ^ 2) atTop (𝓝 (0 : ℝ)) := by
     simpa only [pow_zero] using

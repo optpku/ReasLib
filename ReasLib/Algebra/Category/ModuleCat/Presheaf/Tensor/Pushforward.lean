@@ -43,12 +43,11 @@ abbrev ringMap : ringPresheaf O ⟶ F.op ⋙ ringPresheaf O' :=
 This instance is a definitional presentation bridge for typeclass search. -/
 noncomputable instance precompMonoidalCategory :
     MonoidalCategory (PresheafOfModules.{u} (F.op ⋙ ringPresheaf O')) :=
-  PresheafOfModules.monoidalCategory (R := F.op ⋙ O')
+  PresheafOfModulesOfCommRing.monoidalCategory (R := F.op ⋙ O')
 
 /-- Precomposition of module presheaves uses Mathlib's canonical strong-monoidal structure. -/
 noncomputable instance pushforwardZeroMonoidal :
     (PresheafOfModules.pushforward₀.{u} F (ringPresheaf O')).Monoidal :=
-  inferInstanceAs
-    (PresheafOfModules.pushforward₀OfCommRingCat.{u} F O').Monoidal
+  (inferInstance : (PresheafOfModules.pushforward₀OfCommRingCat.{u} F O').Monoidal)
 
 end PresheafOfModules.Pushforward

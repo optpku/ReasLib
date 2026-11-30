@@ -71,6 +71,6 @@ base and presentation variables. -/
 @[expose] def coefficientLift (n e : ℕ) (p : MvPolynomial.Coordinate.base (R := R) n) :
     ambient (R := R) n :=
   ∑ d ∈ p.support,
-    monomial (splitExponent e d) (monomial (d - splitExponent e d) (coeff d p))
+    monomial (splitExponent e d) (monomial (d - splitExponent e d) (p.coeff d))
 
 end ReesAlgebra.Presentation.Coordinate

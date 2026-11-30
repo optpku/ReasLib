@@ -40,7 +40,7 @@ instance isFiniteMeasure_convPow (ν : Measure E) [IsFiniteMeasure ν] (n : ℕ)
       exact @finite_of_finite_conv E _ _ (ν.convPow n) ν ih inferInstance
 
 /-- Scaling an s-finite measure by `c` scales its `n`th convolution power by `c ^ n`. -/
-theorem convPow_smul (ν : Measure E) [SFinite ν] (c : ℝ≥0∞) (n : ℕ) :
+theorem convPow_smul [MeasurableAdd₂ E] (ν : Measure E) [SFinite ν] (c : ℝ≥0∞) (n : ℕ) :
     (c • ν).convPow n = c ^ n • ν.convPow n := by
   induction n with
   | zero => simp
@@ -84,7 +84,7 @@ noncomputable def conv (μ ν : ProbabilityMeasure E) : ProbabilityMeasure E :=
 /-- The convolution of probability measures is the push-forward of their product measure under
 addition. -/
 theorem conv_eq_map (μ ν : ProbabilityMeasure E) :
-    μ.conv ν = (μ.prod ν).map measurable_add.aemeasurable := by
+    μ.conv ν = (μ.prod ν).map (fun p ↦ p.1 + p.2) := by
   apply Subtype.ext
   rfl
 
@@ -154,7 +154,7 @@ theorem continuous_mul {α : Type u} [AddMonoid α] [TopologicalSpace α] [Measu
     ProbabilityMeasure.continuous_prod
   have hmap :
       Continuous (fun η : ProbabilityMeasure (α × α) ↦
-        η.map continuous_add.measurable.aemeasurable) :=
+        η.map (fun p ↦ p.1 + p.2)) :=
     ProbabilityMeasure.continuous_map continuous_add
   change Continuous (fun p : ProbabilityMeasure α × ProbabilityMeasure α ↦ p.1.conv p.2)
   simpa only [Function.comp_def, conv_eq_map] using hmap.comp hprod

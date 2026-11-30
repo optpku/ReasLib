@@ -68,8 +68,9 @@ private theorem iteratedSliceForward_inGroupoids
     let b := (Over.iteratedSliceBackward V).obj R
     let φ : b ⟶ a := hF.preimage f
     have hφ : F.IsHomLift f φ := by
-      apply IsHomLift.of_fac' F _ _ rfl rfl
-      simpa [φ] using hF.map_preimage f
+      have hmap : F.map φ = f := hF.map_preimage (X := b) (Y := a) f
+      rw [← hmap]
+      exact IsHomLift.map F φ
     exact ⟨b, φ, fullyFaithful_isCartesian F hF f φ⟩
   · intro R S T f g a b c φ ψ hφ hψ
     exact fullyFaithful_isCartesian F hF (f ≫ g) (φ ≫ ψ)

@@ -29,6 +29,8 @@ noncomputable section
 
 universe u v w
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace SheafOfModules.Indiscrete
 
 variable {X : TopCat.{w}} [IndiscreteTopology X]
@@ -257,7 +259,7 @@ private theorem subsingleton_ofTopObj
     (M : ModuleCat.{v} (R.obj.obj (op (⊤ : Opens X))))
     {U : (Opens X)ᵒᵖ} (hU : U ≠ op (⊤ : Opens X)) :
     Subsingleton (ofTopObj M U) := by
-  rw [ofTopObj, dif_neg hU]
+  rw [ofTopObj, dite_eq_right hU]
   exact ModuleCat.subsingleton_of_isZero terminalIsTerminal.isZero
 
 /-- The restriction map of `ofTopObj M` between two copies of the top open. -/
@@ -329,7 +331,6 @@ theorem ofTopMap_id
     have hx : x = 0 := Subsingleton.elim _ _
     subst x
     simp
-    rfl
 
 /-- The restriction maps generated from a top-open module preserve composition. -/
 theorem ofTopMap_comp
@@ -356,6 +357,7 @@ theorem ofTopMap_comp
     subst j
     ext x
     simp [ofTopMapTop]
+    exact ModuleCat.restrictScalarsId'App_inv_apply _ _ _ x
   · haveI : Subsingleton (ofTopObj M W) := subsingleton_ofTopObj M hW
     letI : Subsingleton ((ModuleCat.restrictScalars (R.obj.map (i ≫ j)).hom).obj
         (ofTopObj M W)) :=
@@ -403,7 +405,7 @@ theorem ofTop_val
 public noncomputable def topValueIso
     (M : ModuleCat.{v} (R.obj.obj (op (⊤ : Opens X)))) :
     ofTopObj M (op (⊤ : Opens X)) ≅ M :=
-  eqToIso (dif_pos rfl)
+  eqToIso (dite_eq_left rfl)
 
 /-- A morphism between modules on the top open induces a morphism between their generated
 module sheaves. -/
@@ -420,7 +422,6 @@ theorem ofTopHom_app_top
     (ofTopHom f).val.app (op (⊤ : Opens X)) ≫ (topValueIso N).hom =
       (topValueIso M).hom ≫ f := by
   simp [ofTopHom, Category.assoc]
-  rfl
 
 /-- Forming a morphism of generated sheaves preserves identities. -/
 @[simp]
@@ -738,7 +739,6 @@ theorem ofTop_triangle
         𝟙 ((ofTopFunctor R).obj M) := by
   apply hom_ext_top
   simp [ofTopFunctor, ofTopHom, counitIsoApp, unitIsoApp]
-  exact (topValueIso ((topEvaluation R).obj ((ofTopFunctor R).obj M))).inv_hom_id
 
 /-- Modules over the top-open ring are canonically equivalent to module sheaves on a nonempty
 indiscrete space. -/

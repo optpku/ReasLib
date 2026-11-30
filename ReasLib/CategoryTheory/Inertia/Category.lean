@@ -55,11 +55,11 @@ variable {D : Type uS'} [Category.{vS'} D]
 /-- A morphism in `Inertia C` is an arrow intertwining the chosen automorphisms. -/
 @[stacks 034I "abstract inertia morphism"]
 def Hom (X Y : Inertia C) :=
-  { f : X.obj ⟶ Y.obj // X.aut.hom ≫ f = f ≫ Y.aut.hom }
+  { f : X.obj ⟶ Y.obj // X.aut.asIso.hom ≫ f = f ≫ Y.aut.asIso.hom }
 
 /-- Construct an intertwiner from an arrow and its equation. -/
 def Hom.mk {X Y : Inertia C} (hom : X.obj ⟶ Y.obj)
-    (naturality : X.aut.hom ≫ hom = hom ≫ Y.aut.hom) : Hom X Y :=
+    (naturality : X.aut.asIso.hom ≫ hom = hom ≫ Y.aut.asIso.hom) : Hom X Y :=
   ⟨hom, naturality⟩
 
 /-- The underlying arrow of an intertwiner. -/
@@ -67,7 +67,7 @@ abbrev Hom.hom {X Y : Inertia C} (f : Hom X Y) : X.obj ⟶ Y.obj := f.1
 
 /-- The defining intertwining equation. -/
 theorem Hom.naturality {X Y : Inertia C} (f : Hom X Y) :
-    X.aut.hom ≫ f.hom = f.hom ≫ Y.aut.hom := f.2
+    X.aut.asIso.hom ≫ f.hom = f.hom ≫ Y.aut.asIso.hom := f.2
 
 /-- Intertwiners are determined by their underlying arrows. -/
 theorem Hom.ext {X Y : Inertia C} {f g : Hom X Y} (h : f.hom = g.hom) : f = g :=
@@ -87,21 +87,21 @@ namespace Implementation
 
 Proof strategy: simplify both unit composites. -/
 private theorem idHom_naturality (X : Inertia C) :
-    X.aut.hom ≫ 𝟙 X.obj = 𝟙 X.obj ≫ X.aut.hom := by
+    X.aut.asIso.hom ≫ 𝟙 X.obj = 𝟙 X.obj ≫ X.aut.asIso.hom := by
   simp
 
 /-- Composition preserves the intertwining equation.
 
 Proof strategy: reassociate and rewrite with the two input equations. -/
 private theorem compHom_naturality {X Y Z : Inertia C} (f : Hom X Y) (g : Hom Y Z) :
-    X.aut.hom ≫ (f.hom ≫ g.hom) = (f.hom ≫ g.hom) ≫ Z.aut.hom := by
+    X.aut.asIso.hom ≫ (f.hom ≫ g.hom) = (f.hom ≫ g.hom) ≫ Z.aut.asIso.hom := by
   calc
-    X.aut.hom ≫ (f.hom ≫ g.hom) = (X.aut.hom ≫ f.hom) ≫ g.hom :=
+    X.aut.asIso.hom ≫ (f.hom ≫ g.hom) = (X.aut.asIso.hom ≫ f.hom) ≫ g.hom :=
       (Category.assoc _ _ _).symm
-    _ = (f.hom ≫ Y.aut.hom) ≫ g.hom := by rw [f.naturality]
-    _ = f.hom ≫ (Y.aut.hom ≫ g.hom) := Category.assoc _ _ _
-    _ = f.hom ≫ (g.hom ≫ Z.aut.hom) := by rw [g.naturality]
-    _ = (f.hom ≫ g.hom) ≫ Z.aut.hom := (Category.assoc _ _ _).symm
+    _ = (f.hom ≫ Y.aut.asIso.hom) ≫ g.hom := by rw [f.naturality]
+    _ = f.hom ≫ (Y.aut.asIso.hom ≫ g.hom) := Category.assoc _ _ _
+    _ = f.hom ≫ (g.hom ≫ Z.aut.asIso.hom) := by rw [g.naturality]
+    _ = (f.hom ≫ g.hom) ≫ Z.aut.asIso.hom := (Category.assoc _ _ _).symm
 
 /-- The identity inertia morphism. -/
 private def idHom (X : Inertia C) : Hom X X :=
@@ -161,7 +161,7 @@ end
 /-- Build an inertia morphism from an underlying arrow and its intertwining equation. -/
 @[stacks 034I "construct an abstract inertia morphism"]
 def homMk {X Y : Inertia C} (f : X.obj ⟶ Y.obj)
-    (naturality : X.aut.hom ≫ f = f ≫ Y.aut.hom) : X ⟶ Y :=
+    (naturality : X.aut.asIso.hom ≫ f = f ≫ Y.aut.asIso.hom) : X ⟶ Y :=
   Hom.mk f naturality
 
 /-- The underlying arrow of an inertia morphism. -/
@@ -174,16 +174,16 @@ abbrev hom {X Y : Inertia C} (f : X ⟶ Y) : X.obj ⟶ Y.obj :=
 Proof strategy: project the `naturality` field. -/
 @[reassoc, stacks 034I "inertia intertwining readout"]
 theorem hom.naturality {X Y : Inertia C} (f : X ⟶ Y) :
-    X.aut.hom ≫ hom f = hom f ≫ Y.aut.hom := f.2
+    X.aut.asIso.hom ≫ hom f = hom f ≫ Y.aut.asIso.hom := f.2
 
 /-- The underlying arrow of an inertia morphism also intertwines the inverse
 automorphisms. -/
 @[reassoc, stacks 034I "inertia inverse intertwining readout"]
 theorem hom.invNaturality {X Y : Inertia C} (f : X ⟶ Y) :
-    X.aut.inv ≫ hom f = hom f ≫ Y.aut.inv := by
-  apply X.aut.inv_comp_eq.mpr
+    X.aut.asIso.inv ≫ hom f = hom f ≫ Y.aut.asIso.inv := by
+  apply X.aut.asIso.inv_comp_eq.mpr
   rw [← Category.assoc, hom.naturality f, Category.assoc,
-    Y.aut.hom_inv_id, Category.comp_id]
+    Y.aut.asIso.hom_inv_id, Category.comp_id]
 
 /-- Inertia morphisms are determined by their underlying arrows.
 
@@ -213,13 +213,13 @@ Proof strategy: lift the inverse underlying arrow with `homMk` and verify the tw
 @[stacks 034I "inertia invertibility from underlying arrow"]
 theorem isIso_of_hom_isIso {X Y : Inertia C} (f : X ⟶ Y) [IsIso (hom f)] : IsIso f := by
   obtain ⟨g, hfg, hgf⟩ := (inferInstance : IsIso (hom f)).out
-  have hg : Y.aut.hom ≫ g = g ≫ X.aut.hom := by
+  have hg : Y.aut.asIso.hom ≫ g = g ≫ X.aut.asIso.hom := by
     apply (cancel_epi (hom f)).1
     calc
-      hom f ≫ (Y.aut.hom ≫ g) = X.aut.hom ≫ (hom f ≫ g) := by
+      hom f ≫ (Y.aut.asIso.hom ≫ g) = X.aut.asIso.hom ≫ (hom f ≫ g) := by
         rw [← Category.assoc, ← hom.naturality f, Category.assoc]
-      _ = X.aut.hom := by rw [hfg, Category.comp_id]
-      _ = hom f ≫ (g ≫ X.aut.hom) := by
+      _ = X.aut.asIso.hom := by rw [hfg, Category.comp_id]
+      _ = hom f ≫ (g ≫ X.aut.asIso.hom) := by
         rw [← Category.assoc, hfg, Category.id_comp]
   refine ⟨⟨homMk g hg, ?_, ?_⟩⟩
   · apply hom_ext
@@ -232,8 +232,8 @@ direction when the forward arrow does. -/
 @[stacks 034I "inertia inverse intertwining from an isomorphism"]
 theorem isoMk.inv.naturality {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
-    Y.aut.hom ≫ e.inv = e.inv ≫ X.aut.hom := by
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
+    Y.aut.asIso.hom ≫ e.inv = e.inv ≫ X.aut.asIso.hom := by
   apply e.eq_inv_comp.mpr
   rw [← Category.assoc, ← naturality, Category.assoc,
     e.hom_inv_id, Category.comp_id]
@@ -243,7 +243,7 @@ compose to the identity on the source. -/
 @[stacks 034I "inertia isomorphism hom-inverse law"]
 theorem isoMk.hom_inv_id {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     homMk e.hom naturality ≫
       homMk e.inv (isoMk.inv.naturality e naturality) = 𝟙 X := by
   apply hom_ext
@@ -254,7 +254,7 @@ compose to the identity on the target. -/
 @[stacks 034I "inertia isomorphism inverse-hom law"]
 theorem isoMk.inv_hom_id {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     homMk e.inv (isoMk.inv.naturality e naturality) ≫
       homMk e.hom naturality = 𝟙 Y := by
   apply hom_ext
@@ -265,7 +265,7 @@ in the inertia category. The ambient isomorphism is the sole non-`Prop` data own
 @[stacks 034I "construct an abstract inertia isomorphism"]
 def isoMk {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     X ≅ Y where
   hom := homMk e.hom naturality
   inv := homMk e.inv (isoMk.inv.naturality e naturality)
@@ -276,14 +276,14 @@ def isoMk {X Y : Inertia C}
 @[simp, stacks 034I "abstract inertia isomorphism forward arrow"]
 theorem isoMk.hom {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     Inertia.hom (isoMk e naturality).hom = e.hom := rfl
 
 /-- The underlying inverse arrow of `Inertia.isoMk` is the supplied ambient inverse arrow. -/
 @[simp, stacks 034I "abstract inertia isomorphism inverse arrow"]
 theorem isoMk.inv {X Y : Inertia C}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     Inertia.hom (isoMk e naturality).inv = e.inv := rfl
 
 /-- Forget the automorphism from the inertia category. -/
@@ -308,7 +308,7 @@ private def identitySectionObj (X : C) : Inertia C := Inertia.mk X 1
 
 Proof strategy: simplify the identity automorphisms and unit composites. -/
 private theorem identitySectionMap_naturality {X Y : C} (f : X ⟶ Y) :
-    (identitySectionObj X).aut.hom ≫ f = f ≫ (identitySectionObj Y).aut.hom := by
+    (identitySectionObj X).aut.asIso.hom ≫ f = f ≫ (identitySectionObj Y).aut.asIso.hom := by
   change 𝟙 X ≫ f = f ≫ 𝟙 Y
   simp
 
@@ -376,15 +376,15 @@ namespace Implementation
 
 /-- A functor maps an inertia object by applying its object and isomorphism maps. -/
 private def mapObj (G : C ⥤ D) (X : Inertia C) : Inertia D :=
-  Inertia.mk (G.obj X.obj) (G.mapIso X.aut)
+  Inertia.mk (G.obj X.obj) (G.mapAut X.obj X.aut)
 
 /-- A functor maps an intertwiner to an intertwiner.
 
 Proof strategy: apply `G.map` to `hom.naturality` and rewrite by functoriality. -/
 private theorem mapHom_naturality (G : C ⥤ D) {X Y : Inertia C} (f : X ⟶ Y) :
-    (mapObj G X).aut.hom ≫ G.map (hom f) =
-      G.map (hom f) ≫ (mapObj G Y).aut.hom := by
-  change G.map X.aut.hom ≫ G.map (hom f) = G.map (hom f) ≫ G.map Y.aut.hom
+    (mapObj G X).aut.asIso.hom ≫ G.map (hom f) =
+      G.map (hom f) ≫ (mapObj G Y).aut.asIso.hom := by
+  change G.map X.aut.asIso.hom ≫ G.map (hom f) = G.map (hom f) ≫ G.map Y.aut.asIso.hom
   simpa only [Functor.map_comp] using congrArg G.map (hom.naturality f)
 
 /-- The inertia morphism obtained by applying a functor. -/
@@ -435,7 +435,7 @@ theorem map.obj.underlying (G : C ⥤ D) (X : Inertia C) :
 Proof strategy: unfold `map` and its object implementation. -/
 @[simp, stacks 04Z4 "abstract inertia map on automorphisms"]
 theorem map.obj.aut (G : C ⥤ D) (X : Inertia C) :
-    ((map G).obj X).aut = G.mapIso X.aut := rfl
+    ((map G).obj X).aut = G.mapAut X.obj X.aut := rfl
 
 /-- The induced inertia functor maps underlying arrows by `Functor.map`.
 

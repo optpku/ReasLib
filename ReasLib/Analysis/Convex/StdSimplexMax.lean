@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Set.Finite.Lattice
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -78,7 +79,7 @@ lemma sup'_eq_sSup_stdSimplex_weighted_sum
 /-- Any linear functional value on the standard simplex is bounded above by the
 supremum of its coefficients. -/
 theorem weighted_sum_le_sSup_range {ι : Type*} [Fintype ι] (r : ι → ℝ) :
-    ∀ u ∈ stdSimplex ℝ ι, ∑ i, r i * u i ≤ sSup (Set.range r) := by
+    ∀ u ∈ standardSimplex ℝ ι, ∑ i, r i * u i ≤ sSup (Set.range r) := by
   intro u hu
   let S := Set.range r
   have hS_bdd : BddAbove S := (Set.finite_range r).bddAbove
@@ -102,16 +103,16 @@ theorem weighted_sum_le_sSup_range {ι : Type*} [Fintype ι] (r : ι → ℝ) :
 /-- The supremum of a linear functional over the standard simplex equals the supremum
 of its coefficients. -/
 theorem sSup_stdSimplex_weighted_sum {ι : Type*} [Fintype ι] (r : ι → ℝ) :
-    sSup ((fun u : ι → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ ι) =
+    sSup ((fun u : ι → ℝ => ∑ i, r i * u i) '' standardSimplex ℝ ι) =
       sSup (Set.range r) := by
   classical
   cases isEmpty_or_nonempty ι with
   | inl h =>
-    simp [stdSimplex_of_isEmpty_index, Set.range_eq_empty]
+    simp [standardSimplex_of_isEmpty_index, Set.range_eq_empty]
   | inr h =>
-    let S := (fun u : ι → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ ι
+    let S := (fun u : ι → ℝ => ∑ i, r i * u i) '' standardSimplex ℝ ι
     have hvertex (i : ι) : r i ∈ S := by
-      refine ⟨fun j => if i = j then 1 else 0, ite_eq_mem_stdSimplex ℝ i, ?_⟩
+      refine ⟨fun j => if i = j then 1 else 0, ite_eq_mem_standardSimplex ℝ i, ?_⟩
       simp [mul_ite]
     obtain ⟨i⟩ := h
     have hS_ne : S.Nonempty := ⟨r i, hvertex i⟩
@@ -131,7 +132,7 @@ theorem sSup_stdSimplex_weighted_sum {ι : Type*} [Fintype ι] (r : ι → ℝ) 
 /-- Any linear functional value on the standard simplex is bounded below by the
 infimum of its coefficients. -/
 theorem sInf_range_le_weighted_sum {ι : Type*} [Fintype ι] (r : ι → ℝ) :
-    ∀ u ∈ stdSimplex ℝ ι, sInf (Set.range r) ≤ ∑ i, r i * u i := by
+    ∀ u ∈ standardSimplex ℝ ι, sInf (Set.range r) ≤ ∑ i, r i * u i := by
   intro u hu
   let S := Set.range r
   have hS_bdd : BddBelow S := (Set.finite_range r).bddBelow
@@ -157,16 +158,16 @@ theorem sInf_range_le_weighted_sum {ι : Type*} [Fintype ι] (r : ι → ℝ) :
 /-- The infimum of a linear functional over the standard simplex equals the infimum
 of its coefficients. -/
 theorem sInf_stdSimplex_weighted_sum {ι : Type*} [Fintype ι] (r : ι → ℝ) :
-    sInf ((fun u : ι → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ ι) =
+    sInf ((fun u : ι → ℝ => ∑ i, r i * u i) '' standardSimplex ℝ ι) =
       sInf (Set.range r) := by
   classical
   cases isEmpty_or_nonempty ι with
   | inl h =>
-    simp [stdSimplex_of_isEmpty_index, Set.range_eq_empty]
+    simp [standardSimplex_of_isEmpty_index, Set.range_eq_empty]
   | inr h =>
-    let S := (fun u : ι → ℝ => ∑ i, r i * u i) '' stdSimplex ℝ ι
+    let S := (fun u : ι → ℝ => ∑ i, r i * u i) '' standardSimplex ℝ ι
     have hvertex (i : ι) : r i ∈ S := by
-      refine ⟨fun j => if i = j then 1 else 0, ite_eq_mem_stdSimplex ℝ i, ?_⟩
+      refine ⟨fun j => if i = j then 1 else 0, ite_eq_mem_standardSimplex ℝ i, ?_⟩
       simp [mul_ite]
     obtain ⟨i⟩ := h
     have hS_ne : S.Nonempty := ⟨r i, hvertex i⟩

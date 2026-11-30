@@ -10,6 +10,7 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import ReasLib.AlgebraicGeometry.Scheme.FieldValuedPoint
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.Limits.Elements
+public import ReasLib.CategoryTheory.CategoryOfElements.Section
 
 open CategoryTheory Opposite
 
@@ -112,7 +113,7 @@ abbrev schemeHom {s : GeometricPoint S} {V U : EtaleNeighborhood s}
 lifts. -/
 def of {s : GeometricPoint S} {V U : EtaleNeighborhood s}
     (f : V.toEtale ⟶ U.toEtale) (hf : V.lift ≫ f.left = U.lift) : Hom V U :=
-  CategoryOfElements.homMk V U f (by
+  Functor.Elements.homOfMap V U f (by
     apply Over.OverMorphism.ext
     exact hf)
 

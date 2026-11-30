@@ -48,7 +48,7 @@ abbrev stalkRing : RingCat.{w} :=
 @[stacks 04EQ "module-presheaf stalk functor"]
 abbrev presheafModuleStalkFunctor :
     PresheafOfModules 𝒪.obj ⥤ ModuleCat (p.stalkRing 𝒪) :=
-  PresheafOfModules.pushforward₀ (CategoryOfElements.π p.fiber) 𝒪.obj ⋙
+  PresheafOfModules.pushforward₀ (Functor.Elements.π p.fiber) 𝒪.obj ⋙
     PresheafOfModules.colimitFunctor (p.isColimitPresheafFiberCocone 𝒪.obj)
 
 /-- The stalk functor from sheaves of `𝒪`-modules to modules over `𝒪ₚ`. -/

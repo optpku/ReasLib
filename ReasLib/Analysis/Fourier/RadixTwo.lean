@@ -122,6 +122,7 @@ private theorem unnormalizedDFT_finCongr {n m : ℕ} [NeZero n] [NeZero m]
 private theorem get_vectorOfFn {n : ℕ} (f : Fin n → ℂ) (i : Fin n) :
     (Vector.ofFn f).get i = f i := by
   simp [Vector.get]
+  exact congrArg f (Fin.ext rfl)
 
 /-- The forward radix-two FFT on a signal of length `2 ^ k`, with its multiplication tally.
 The even and odd subsequences are transformed recursively. Each butterfly tabulates one
@@ -162,11 +163,11 @@ theorem radixTwoFFTWithCount_apply (k : ℕ) (f : Fin (2 ^ k) → ℂ) (i : Fin 
     have hb : b = 0 ∨ b = 1 := by fin_cases b <;> decide
     rcases hb with rfl | rfl
     · simpa only [radixTwoFFTWithCount, get_vectorOfFn, e, Equiv.trans_apply,
-        Equiv.apply_symm_apply, Equiv.symm_apply_apply, if_true, ih,
+        Equiv.apply_symm_apply, Equiv.symm_apply_apply, ite_true, ih,
         Fin.firstHalf_apply] using
         (firstHalf_unnormalizedDFT_apply (2 ^ k) (fun l ↦ f (e.symm l)) j).symm
     · simpa only [radixTwoFFTWithCount, get_vectorOfFn, e, Equiv.trans_apply,
-        Equiv.apply_symm_apply, Equiv.symm_apply_apply, if_neg (by decide : (1 : Fin 2) ≠ 0),
+        Equiv.apply_symm_apply, Equiv.symm_apply_apply, ite_eq_right (by decide : (1 : Fin 2) ≠ 0),
         ih, Fin.secondHalf_apply] using
         (secondHalf_unnormalizedDFT_apply (2 ^ k) (fun l ↦ f (e.symm l)) j).symm
 

@@ -30,7 +30,7 @@ theorem comap_ne_bot (h : Algebra.IsAlgebraic R S)
     (I : Ideal S) (hI : I ≠ ⊥) :
     I.comap (algebraMap R S) ≠ ⊥ := by
   obtain ⟨x, hxI, hx0⟩ := (Submodule.ne_bot_iff I).mp hI
-  exact Ideal.comap_ne_bot_of_algebraic_mem hx0 hxI (h.isAlgebraic x)
+  exact Ideal.under_ne_bot_of_algebraic_mem hx0 hxI (h.isAlgebraic x)
 
 /-- An ideal with zero contraction along an algebraic map into a domain is zero. -/
 @[stacks 0H7L "zero contraction along an algebraic map"]

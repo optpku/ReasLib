@@ -35,7 +35,7 @@ variable {G F : Sheaf J (Type v)} (s : G ⟶ F)
 localization sites induced by `s : G ⟶ F`. -/
 @[stacks 04J4 "site functor"]
 abbrev relocalizationFunctor : G.obj.Elementsᵒᵖ ⥤ F.obj.Elementsᵒᵖ :=
-  (CategoryOfElements.map s.hom).op
+  (NatTrans.mapElements s.hom).op
 
 /-- The canonical isomorphism expressing compatibility of relocalization
 with the two category-of-elements projections. -/

@@ -10,6 +10,7 @@ import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.CategoryTheory.Limits.Shapes.FunctorToTypes
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import ReasLib.CategoryTheory.Filtered.CommonSuccessors

@@ -23,6 +23,7 @@ universe u v w
 namespace AlgebraicGeometry.Scheme
 variable {Y X : Scheme.{u}} (f : Y ⟶ X)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Constant sheaves pull back through the actual constant/global-section adjunctions. -/
 noncomputable def constantSheafBaseChangeIso
     (D : Type v) [Category.{w} D]
@@ -33,12 +34,14 @@ noncomputable def constantSheafBaseChangeIso
     ((smallEtalePullback f).sheafPullback D X.smallEtaleTopology Y.smallEtaleTopology).obj
       ((constantSheaf X.smallEtaleTopology D).obj A) ≅
         (constantSheaf Y.smallEtaleTopology D).obj A := by
-  let t : X.Etale := MorphismProperty.Over.mk _ (𝟙 X) inferInstance
-  let ht : IsTerminal t := MorphismProperty.Over.mkIdTerminal (@Etale) X
-  letI : PreservesFiniteLimits (smallEtalePullback f) :=
-    inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.pullback @Etale ⊤ f))
+  let t : X.Etale := terminal X.Etale
+  let ht : IsTerminal t := terminalIsTerminal
+  letI : PreservesFiniteLimits (smallEtalePullback f) := by
+    change PreservesFiniteLimits
+      (MorphismProperty.Over.pullback (T := Scheme.{u}) @AlgebraicGeometry.Etale.{u} ⊤ f)
+    infer_instance
   let ht' : IsTerminal ((smallEtalePullback f).obj t) :=
-    ht.isTerminalObj (smallEtalePullback f)
+    ht.isTerminalObj (smallEtalePullback f) t
   exact (((constantSheafAdj X.smallEtaleTopology D ht).comp
       (smallEtalePullback_sheafAdjunction f D)).leftAdjointUniq
         (constantSheafAdj Y.smallEtaleTopology D ht')).app A

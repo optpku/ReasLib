@@ -74,10 +74,11 @@ def affineEtaleLocalizationHom (f : ofOver U ⟶ Y) [Etale f]
     (affineEtaleRestriction f).obj V ⟶ affineEtaleSite.mk f :=
   ObjectProperty.homMk (MorphismProperty.CostructuredArrow.homMk
     (Yoneda.fullyFaithful.preimage (V.obj.hom : yoneda.obj V.obj.left ⟶ yoneda.obj U))
-    trivial (by
-      change yoneda.map (Yoneda.fullyFaithful.preimage _) ≫ f = V.obj.hom ≫ f
-      rw [Yoneda.fullyFaithful.map_preimage]
-      rfl))
+    trivial (congrArg
+      (fun g : yoneda.obj V.obj.left ⟶ yoneda.obj U ↦
+        g ≫ (f : yoneda.obj U ⟶ Y.functorOfPoints))
+      (Yoneda.fullyFaithful.map_preimage
+        (V.obj.hom : yoneda.obj V.obj.left ⟶ yoneda.obj U))))
 
 /-- The underlying morphism of schemes over `S` of `affineEtaleLocalizationHom` is
 the canonical Yoneda preimage of its structure morphism. -/

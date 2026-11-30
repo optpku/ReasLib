@@ -36,9 +36,15 @@ variable {X Y : SSet.{u}} {f : X ⟶ Y}
 /-- The split-epimorphism structure selected from the initial-object lifting problem of a trivial
 Kan fibration. -/
 @[stacks 08NS "chosen splitting of a trivial Kan fibration"]
-noncomputable def splitEpi (hf : I.rlp f) : SplitEpi f :=
-  ((SSet.rlp_monomorphisms.symm.le f hf) (initial.to Y)
-    (MorphismProperty.monomorphisms.infer_property _)).splitEpi
+noncomputable def splitEpi (hf : I.rlp f) : SplitEpi f := by
+  have hMono : Mono (initial.to Y) := by
+    let e := initialIsoIsInitial (SSet.Subcomplex.isInitialBot (X := Y))
+    have he : e.hom ≫ (⊥ : Y.Subcomplex).ι = initial.to Y :=
+      initialIsInitial.hom_ext _ _
+    rw [← he]
+    infer_instance
+  exact ((SSet.rlp_monomorphisms.symm.le f hf) (initial.to Y)
+    ((MorphismProperty.monomorphisms.iff _).2 hMono)).splitEpi
 
 /-- The section chosen from the initial-object lifting square of a trivial Kan fibration. -/
 @[stacks 08NS "chosen section of a trivial Kan fibration"]

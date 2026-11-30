@@ -81,10 +81,9 @@ theorem ofSection_toSection {S : Scheme.{u}} (U : CategoryTheory.Over S)
   · change _ ≫ 𝔸(ULift.{u} (Fin 1); S) ↘ S = f.left ≫ 𝔸(ULift.{u} (Fin 1); S) ↘ S
     exact (AffineSpace.homOfVector_over U.hom _).trans (CategoryTheory.Over.w f).symm
   · intro i
-    change _ = f.left.appTop (AffineSpace.coord S i)
-    rw [AffineSpace.homOfVector_appTop_coord]
-    exact congrArg (fun j ↦ f.left.appTop (AffineSpace.coord S j))
-      (Subsingleton.elim _ _)
+    exact (AffineSpace.homOfVector_appTop_coord U.hom (fun _ ↦ toSection f) i).trans
+      (congrArg (fun j ↦ f.left.appTop (AffineSpace.coord S j))
+        (Subsingleton.elim (ULift.up (0 : Fin 1)) i))
 
 /-- Morphisms over `S` to the relative affine line are equivalent to global sections. -/
 def homEquiv {S : Scheme.{u}} (U : CategoryTheory.Over S) :

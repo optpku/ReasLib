@@ -207,7 +207,7 @@ private lemma measurable_prefixIncrementHistoryMap (x : ℤ) (s : ℕ) :
     Measurable (prefixIncrementHistoryMap x s) := by
   -- Proof comment: each history coordinate is integer-valued, hence measurable on the discrete
   -- state space.
-  refine measurable_pi_lambda _ fun _ ↦ Measurable.of_discrete
+  refine Measurable.of_eval fun _ ↦ Measurable.of_discrete
 
 /-- The direct random-walk history tuple is reconstructed from the
 prefix increment tuple by taking partial sums. -/
@@ -231,7 +231,7 @@ private lemma measurableStartRandomWalkHistoryTuple
     Measurable (startRandomWalkHistoryTuple Z x s) := by
   rw [startRandomWalkHistoryTuple_eq_prefixHistory_comp (Z := Z) (x := x) (s := s)]
   refine (measurable_prefixIncrementHistoryMap x s).comp ?_
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact hZ_meas i
 
 /-- Under the increment law `Q`, the direct random-walk history up to
@@ -295,7 +295,7 @@ private lemma productStartRandomWalk_map_eq_stochasticMatrixTrajectory
   have hMapMeas : Measurable (fun s i ↦ productStartRandomWalk Z (times i) s) := by
     -- Proof comment: coordinatewise measurability reduces the tuple map to the measurable
     -- auxiliary coordinates.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_productStartRandomWalk Z hZ_meas (times i)
   -- Proof comment: `δ_x ⊗ Q` is the pushforward of `Q` by `ω ↦ (x, ω)`, so the comparison is a
   -- pointwise rewrite of the auxiliary walk into the trajectory formula.

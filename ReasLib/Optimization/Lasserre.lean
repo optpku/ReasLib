@@ -1,6 +1,6 @@
 module
 public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

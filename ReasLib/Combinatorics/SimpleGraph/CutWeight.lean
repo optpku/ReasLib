@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import Mathlib.Combinatorics.SimpleGraph.Density
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 open scoped BigOperators
 

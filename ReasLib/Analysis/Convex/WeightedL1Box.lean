@@ -3,7 +3,7 @@ module
 public import ReasLib.Analysis.Order.CoordinateBox
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Function
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Ring
@@ -25,7 +25,7 @@ theorem isClosed_weighted_l1_sublevel
   -- The weighted absolute-value sum is continuous term by term.
   have hf : Continuous f := by
     unfold f
-    refine continuous_finset_sum Finset.univ ?_
+    refine continuous_finsetSum Finset.univ ?_
     intro i hi
     simpa [Real.norm_eq_abs] using
       ((PiLp.continuous_apply (2 : ENNReal) (fun _ ↦ ℝ) i).norm.const_mul
@@ -288,7 +288,7 @@ lemma weighted_l1_box_penalty_proper_closed_convex
   have hcont_g : Continuous g := by
     -- The weighted absolute-value sum is continuous coordinatewise.
     unfold g
-    refine continuous_finset_sum Finset.univ ?_
+    refine continuous_finsetSum Finset.univ ?_
     intro i hi
     simpa [Real.norm_eq_abs] using
       ((PiLp.continuous_apply (2 : ENNReal) (fun _ ↦ ℝ) i).norm.const_mul (ω i : ℝ))

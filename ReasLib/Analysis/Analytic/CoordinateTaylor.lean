@@ -36,7 +36,7 @@ lemma exists_coordinate_taylor_tail {I : Type*} [Fintype I] [DecidableEq I] {rad
       exact hm
     · simp only [shift, Pi.single_eq_of_ne hi, Nat.zero_le]
   have hMember (m : I → ℕ) : m + shift ∈ support := by
-    simp only [support, Set.mem_setOf_eq, Pi.add_apply, shift, Pi.single_eq_same]
+    simp only [support, Set.mem_ofPred_eq, Pi.add_apply, shift, Pi.single_eq_same]
     exact Nat.le_add_left _ _
   refine ⟨tail, analyticOnNhd_of_summable hRadius _ hShift, ?_, ?_⟩
   · -- At zero, every index except the shifted constant term vanishes.
@@ -217,10 +217,10 @@ lemma exists_coordinate_taylor_expansion {I : Type*} [Fintype I] [DecidableEq I]
   -- The mask selects an entire row or none of it.
   have hHighRow (n : ℕ) : highRow n = if degree ≤ n then row n else 0 := by
     by_cases hn : degree ≤ n
-    · rw [if_pos hn]
+    · rw [ite_eq_left hn]
       refine tsum_congr fun m ↦ ?_
       simp only [masked, Set.indicator_of_mem (s := mask) (m.property.symm ▸ hn : degree ≤ m.val axis)]
-    · rw [if_neg hn, ← tsum_zero]
+    · rw [ite_eq_right hn, ← tsum_zero]
       refine tsum_congr fun m ↦ ?_
       have hm : m.val ∉ mask := fun h ↦ hn (m.property ▸ (h : degree ≤ m.val axis))
       simp only [masked, Set.indicator_of_notMem hm, zero_mul]
@@ -238,7 +238,7 @@ lemma exists_coordinate_taylor_expansion {I : Type*} [Fintype I] [DecidableEq I]
       hWeighted.indicator _
     have hHigh : Summable fun n ↦ highRow n * x axis ^ n := by
       refine (hWeighted.indicator {n | degree ≤ n}).congr fun n ↦ ?_
-      by_cases hn : degree ≤ n <;> simp only [hHighRow, Set.indicator, Set.mem_setOf_eq, hn,
+      by_cases hn : degree ≤ n <;> simp only [hHighRow, Set.indicator, Set.mem_ofPred_eq, hn,
         ite_true, ite_false, zero_mul]
     rw [← hLow.tsum_add hHigh]
     refine tsum_congr fun n ↦ ?_

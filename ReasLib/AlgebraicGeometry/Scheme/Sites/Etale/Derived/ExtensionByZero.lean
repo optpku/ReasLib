@@ -90,12 +90,14 @@ variable [∀ F : V.toScheme.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
 variable [∀ F : U.toScheme.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
   (etaleRestriction ((X.homOfLE h))).op.HasLeftKanExtension F]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Site-level identification of étale restriction along `U.ι` with restriction
 along `V.ι` followed by restriction along `X.homOfLE h`. -/
 noncomputable def etaleRestriction_comp :
     etaleRestriction ((X.homOfLE h)) ⋙ etaleRestriction (V.ι) ≅
       etaleRestriction (U.ι) :=
-  (MorphismProperty.Over.mapComp (⊤ : MorphismProperty Scheme)
+  (MorphismProperty.Over.mapComp (T := Scheme.{u})
+      (P := @AlgebraicGeometry.Etale.{u}) (Q := (⊤ : MorphismProperty Scheme))
       (inferInstance : Etale (X.homOfLE h))
       (inferInstance : Etale (V.ι)) (U.ι) (Scheme.homOfLE_ι X h).symm).symm
 

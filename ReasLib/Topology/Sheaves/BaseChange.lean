@@ -60,6 +60,6 @@ noncomputable def map
   (mateEquiv
     (TopCat.Sheaf.pullbackPushforwardAdjunction A f)
     (TopCat.Sheaf.pullbackPushforwardAdjunction A f')
-    (pullbackIso A sq).hom).natTrans
+    (pullbackIso A sq).hom)
 
 end TopCat.Sheaf.BaseChange

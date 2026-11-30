@@ -149,8 +149,8 @@ theorem lagValueTelescoping {ℓ : ℕ}
       apply Finset.sum_congr rfl
       intro j hj
       by_cases hjd : j ≤ d
-      · simp only [hjd, if_true]
-      · simp only [hjd, if_false, mul_zero]
+      · simp only [hjd, ite_true]
+      · simp only [hjd, ite_false, mul_zero]
     _ = ∑ j : Fin ℓ, ∑ d : Fin ℓ,
         if j ≤ d then
           ((lagMinus b d : ℝ) - lagPlus b d) *
@@ -166,8 +166,8 @@ theorem lagValueTelescoping {ℓ : ℕ}
       apply Finset.sum_congr rfl
       intro d hd
       by_cases hjd : j ≤ d
-      · simp only [hjd, if_true]
-      · simp only [hjd, if_false, zero_mul]
+      · simp only [hjd, ite_true]
+      · simp only [hjd, ite_false, zero_mul]
 
 /-- Coordinatewise finite-memory supply separates into vector pairings, the
 squared residual coordinates, and the two weighted lag pairings. -/

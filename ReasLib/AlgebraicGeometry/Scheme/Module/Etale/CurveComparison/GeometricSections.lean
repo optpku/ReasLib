@@ -35,8 +35,21 @@ def modulePullback {Y Z : Scheme.{u}} (f : Y ⟶ Z) :
 /-- Module-sheaf pullback composition is fixed by the actual adjunction and site pullback compositor. -/
 def modulePullbackComp {A B C : Scheme.{u}} (p : B ⟶ A) (q : C ⟶ B) :
     modulePullback Λ p ⋙ modulePullback Λ q ≅ modulePullback Λ (q ≫ p) :=
-  let siteIso : smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) :=
-    (MorphismProperty.Over.pullbackComp q p).symm
+  let siteIso : smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) := by
+    let stableAlong {Y Z : Scheme.{u}} (f : Y ⟶ Z) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hf ↦
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hf⟩
+    let pullbacksAlong {Y Z : Scheme.{u}} (f : Y ⟶ Z) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ ↦ (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) C B A q p
+      (stableAlong q) (stableAlong p) (pullbacksAlong q) (pullbacksAlong p)
+      (by infer_instance) (by infer_instance) (q ≫ p) rfl
   Adjunction.leftAdjointCompIso
     (smallEtalePullback_sheafAdjunction p (ModuleCat.{u + 1} Λ))
     (smallEtalePullback_sheafAdjunction q (ModuleCat.{u + 1} Λ))

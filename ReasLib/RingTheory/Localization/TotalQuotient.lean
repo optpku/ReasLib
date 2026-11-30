@@ -154,7 +154,7 @@ theorem totalQuotientToFractionRingPi_bijective [IsReduced R]
         intro hpq_le
         apply hpq
         exact Subtype.ext (hpq_le.antisymm (q.2.2 p.2.1 hpq_le))
-      simpa only [SetLike.not_le_iff_exists] using hnle
+      simpa only [IsConcreteLE.not_le_iff_exists] using hnle
     have hchoose' : ∀ q : minimalPrimes R,
         ∀ p : {p : minimalPrimes R // p ≠ q},
           ∃ c : R, c ∈ p.1.1 ∧ c ∉ q.1 :=

@@ -223,7 +223,7 @@ theorem existsCommonCoveringRefinement
     ∃ 𝒲 : Over.{w} U, IsCovering J 𝒲 ∧ Refines 𝒲 𝒰 ∧ Refines 𝒲 𝒱 := by
   letI (i : 𝒰.index) : 𝒱.toPresieve.HasPullbacks (𝒰.obj i).hom :=
     Precoverage.hasPullbacks_of_mem (𝒰.obj i).hom h𝒱
-  letI (i : 𝒰.index) (j : 𝒱.index) :
+  letI hPullback (i : 𝒰.index) (j : 𝒱.index) :
       Limits.HasPullback (𝒱.obj j).hom (𝒰.obj i).hom :=
     Presieve.hasPullback (R := 𝒱.toPresieve) (𝒰.obj i).hom (Presieve.ofArrows.mk j)
   let 𝒲 := 𝒰.bind (fun i ↦ 𝒱.baseChange (𝒰.obj i).hom)
@@ -232,9 +232,11 @@ theorem existsCommonCoveringRefinement
       (fun i j ↦ Limits.pullback.snd (𝒱.obj j).hom (𝒰.obj i).hom)
       (fun i ↦ h𝒱.baseChange (𝒰.obj i).hom)
   · refine ⟨⟨(fun ij ↦ ij.1), fun ij ↦ ?_⟩⟩
+    letI := hPullback ij.1 ij.2
     exact CategoryTheory.Over.homMk
       (Limits.pullback.snd (𝒱.obj ij.2).hom (𝒰.obj ij.1).hom) rfl
   · refine ⟨⟨(fun ij ↦ ij.2), fun ij ↦ ?_⟩⟩
+    letI := hPullback ij.1 ij.2
     exact CategoryTheory.Over.homMk
       (Limits.pullback.fst (𝒱.obj ij.2).hom (𝒰.obj ij.1).hom)
       Limits.pullback.condition

@@ -25,7 +25,7 @@ lemma liftedColumn_eq_zero_of_zeroWeight
     Y *ᵥ Pi.single i.succ 1 = 0 := by
   have hsymmEntry : Y i.succ 0 = Y 0 i.succ := by
     simpa only [Matrix.transpose_apply] using congr_fun (congr_fun hYsymm 0) i.succ
-  apply (hYpsd.dotProduct_mulVec_zero_iff (Pi.single i.succ 1)).mp
+  apply (hYpsd.dotProduct_mulVec_zero_iff (x := Pi.single i.succ 1)).mp
   rw [star_trivial, Matrix.mulVec_single_one, single_dotProduct, one_mul]
   rw [Matrix.col_apply, hdiag i, hsymmEntry, hzero]
 
@@ -44,7 +44,7 @@ lemma differenceColumn_eq_zero_of_unitWeight
     simpa only [Matrix.transpose_apply] using congr_fun (congr_fun hYsymm 0) i.succ
   have hdiagOne : Y i.succ i.succ = 1 := by
     rw [hdiag i, hsymmEntry, hunit]
-  apply (hYpsd.dotProduct_mulVec_zero_iff (Pi.single 0 1 - Pi.single i.succ 1)).mp
+  apply (hYpsd.dotProduct_mulVec_zero_iff (x := Pi.single 0 1 - Pi.single i.succ 1)).mp
   rw [star_trivial, Matrix.mulVec_sub, sub_dotProduct]
   simp only [Matrix.mulVec_single_one, single_dotProduct, one_mul, Pi.sub_apply, Matrix.col_apply,
     hY00, hsymmEntry, hunit, hdiagOne, sub_self]

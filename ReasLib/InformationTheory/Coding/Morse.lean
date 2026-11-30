@@ -16,7 +16,29 @@ namespace InformationTheory.Morse
 inductive Letter
   | A | B | C | D | E | F | G | H | I | J | K | L | M
   | N | O | P | Q | R | S | T | U | V | W | X | Y | Z
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- All letters in constructor order. -/
+protected abbrev Letter.enumList : List Letter :=
+  [.A, .B, .C, .D, .E, .F, .G, .H, .I, .J, .K, .L, .M,
+   .N, .O, .P, .Q, .R, .S, .T, .U, .V, .W, .X, .Y, .Z]
+
+protected theorem Letter.enumList_getElem?_ctorIdx_eq (a : Letter) :
+    Letter.enumList[Letter.ctorIdx a]? = some a := by
+  cases a <;> rfl
+
+protected theorem Letter.enumList_nodup : Letter.enumList.Nodup := by
+  apply List.Nodup.of_map Letter.ctorIdx
+  have h : List.map Letter.ctorIdx Letter.enumList = List.range 26 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypeLetter : Fintype Letter where
+  elems := Finset.mk (Letter.enumList : Multiset Letter)
+    (Multiset.coe_nodup.mpr Letter.enumList_nodup)
+  complete a := by
+    apply Finset.mem_mk.mpr
+    apply Multiset.mem_coe.mpr
+    exact List.mem_iff_getElem?.mpr ⟨Letter.ctorIdx a, Letter.enumList_getElem?_ctorIdx_eq a⟩
 
 /-- The German letter frequencies in the Morse-code table, as extended nonnegative reals. -/
 noncomputable def germanWeight : Letter → ENNReal

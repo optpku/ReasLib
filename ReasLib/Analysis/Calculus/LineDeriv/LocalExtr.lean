@@ -200,7 +200,7 @@ theorem lineDerivWithin_nonneg_of_eventually_feasible
     change f (xStar + (0 : ℝ) • d) ≤ f (xStar + t • d)
     rw [zero_smul, add_zero]
     exact hmin ht
-  exact lineDerivWithin_nonneg_of_slice_localMin hminT.localize hd hline
+  exact lineDerivWithin_nonneg_of_slice_localMin hminT.isLocalMinOn hd hline
 
 /-- If `xStar` minimizes `f` on a convex set `Q` and belongs to `Q`, the within-set line
 derivative along the displacement `x - xStar` to any `x ∈ Q` is nonnegative, provided the
@@ -215,7 +215,7 @@ theorem lineDerivWithin_sub_nonneg
     (hx : x ∈ Q) :
     0 ≤ lineDerivWithin ℝ f Q xStar (x - xStar) :=
   IsLocalMinOn.lineDerivWithin_sub_nonneg
-    hxStar hQ_convex hmin.localize hline hx
+    hxStar hQ_convex hmin.isLocalMinOn hline hx
 
 /-- At a global minimizer `xStar ∈ Q` on a convex set `Q`, the within-set line derivative
 is nonnegative on the pointed cone hull of feasible displacements `Q -ᵥ {xStar}`, provided
@@ -232,7 +232,7 @@ theorem lineDerivWithin_nonneg_of_mem_pointedConeHull_vsub_singleton
     (hp : p ∈ PointedCone.hull ℝ (Q -ᵥ ({xStar} : Set E))) :
     0 ≤ lineDerivWithin ℝ f Q xStar p :=
   IsLocalMinOn.lineDerivWithin_nonneg_of_mem_pointedConeHull_vsub_singleton
-    hxStar hQ_convex hmin.localize hline_hom hline hp
+    hxStar hQ_convex hmin.isLocalMinOn hline_hom hline hp
 
 /-- At a global minimizer `xStar ∈ Q` on a convex set `Q`, the within-set line derivative
 is nonnegative on the positive tangent cone if the direction map is continuous and positively
@@ -250,6 +250,6 @@ theorem lineDerivWithin_nonneg_of_mem_posTangentConeAt
     (p : E) (hp : p ∈ posTangentConeAt Q xStar) :
     0 ≤ lineDerivWithin ℝ f Q xStar p :=
   IsLocalMinOn.lineDerivWithin_nonneg_of_mem_posTangentConeAt
-    hxStar hQ_convex hmin.localize hline_cont hline_hom hline p hp
+    hxStar hQ_convex hmin.isLocalMinOn hline_cont hline_hom hline p hp
 
 end IsMinOn

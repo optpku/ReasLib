@@ -4,6 +4,7 @@ public import ReasLib.Probability.ConvolutionSemigroup
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.LevyConvergence
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 import ReasLib.Analysis.SpecialFunctions.Logarithm
 import ReasLib.Probability.InfiniteDivisibility.CharacteristicFunction
@@ -51,9 +52,9 @@ private theorem pow_div_mul_eq_div
 continuous linear functional preserves the convolution product. -/
 private theorem map_conv_continuousLinearMap
     (μ₁ μ₂ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d))) (L : StrongDual ℝ (EuclideanSpace ℝ (Fin d))) :
-    ProbabilityMeasure.map (μ₁ * μ₂) L.continuous.measurable.aemeasurable =
-      ProbabilityMeasure.map μ₁ L.continuous.measurable.aemeasurable *
-        ProbabilityMeasure.map μ₂ L.continuous.measurable.aemeasurable := by
+    ProbabilityMeasure.mapAEMeasurable (μ₁ * μ₂) L.continuous.measurable.aemeasurable =
+      ProbabilityMeasure.mapAEMeasurable μ₁ L.continuous.measurable.aemeasurable *
+        ProbabilityMeasure.mapAEMeasurable μ₂ L.continuous.measurable.aemeasurable := by
   -- Proof comment: after coercing to measures, this is the standard pushforward-of-convolution
   -- identity for continuous linear maps.
   apply ProbabilityMeasure.toMeasure_injective
@@ -67,15 +68,15 @@ private theorem map_conv_continuousLinearMap
 linear functional, for positive exponents. -/
 private theorem map_posPow_continuousLinearMap
     (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d))) (L : StrongDual ℝ (EuclideanSpace ℝ (Fin d))) (n : ℕ+) :
-    (ProbabilityMeasure.map μ L.continuous.measurable.aemeasurable) ^ (n : ℕ) =
-      ProbabilityMeasure.map (μ ^ (n : ℕ)) L.continuous.measurable.aemeasurable := by
+    (ProbabilityMeasure.mapAEMeasurable μ L.continuous.measurable.aemeasurable) ^ (n : ℕ) =
+      ProbabilityMeasure.mapAEMeasurable (μ ^ (n : ℕ)) L.continuous.measurable.aemeasurable := by
   refine PNat.recOn n (by simp) ?_
   intro k hk
   -- Proof comment: the inductive step rewrites the next convolution power via `pow_succ` and
   -- then pushes the extra convolution factor through the linear map.
   change
-    (ProbabilityMeasure.map μ L.continuous.measurable.aemeasurable) ^ ((k : ℕ) + 1) =
-      ProbabilityMeasure.map (μ ^ ((k : ℕ) + 1)) L.continuous.measurable.aemeasurable
+    (ProbabilityMeasure.mapAEMeasurable μ L.continuous.measurable.aemeasurable) ^ ((k : ℕ) + 1) =
+      ProbabilityMeasure.mapAEMeasurable (μ ^ ((k : ℕ) + 1)) L.continuous.measurable.aemeasurable
   rw [pow_succ, pow_succ, hk, ← map_conv_continuousLinearMap]
 
 /-- Projecting exact convolution roots along a continuous linear
@@ -84,8 +85,8 @@ private theorem projectedRootPow_eq
     {ρs : ℕ+ → ProbabilityMeasure (EuclideanSpace ℝ (Fin d))} {ρ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d))}
     (hpow : ∀ n : ℕ+, ρs n ^ (n : ℕ) = ρ)
     (L : StrongDual ℝ (EuclideanSpace ℝ (Fin d))) (n : ℕ+) :
-    (ProbabilityMeasure.map (ρs n) L.continuous.measurable.aemeasurable) ^ (n : ℕ) =
-      ProbabilityMeasure.map ρ L.continuous.measurable.aemeasurable := by
+    (ProbabilityMeasure.mapAEMeasurable (ρs n) L.continuous.measurable.aemeasurable) ^ (n : ℕ) =
+      ProbabilityMeasure.mapAEMeasurable ρ L.continuous.measurable.aemeasurable := by
   -- Proof comment: first commute the `n`fold convolution power with the projection, then replace
   -- the powered root by the fixed target law.
   rw [map_posPow_continuousLinearMap, hpow]
@@ -96,7 +97,7 @@ private theorem map_isConvolutionSemigroup_continuousLinearMap
     (ν₀ : NNReal → ProbabilityMeasure (EuclideanSpace ℝ (Fin d))) [IsConvolutionSemigroup ν₀]
     (L : StrongDual ℝ (EuclideanSpace ℝ (Fin d))) :
     IsConvolutionSemigroup
-      (fun s : NNReal ↦ ProbabilityMeasure.map (ν₀ s) L.continuous.measurable.aemeasurable) where
+      (fun s : NNReal ↦ ProbabilityMeasure.mapAEMeasurable (ν₀ s) L.continuous.measurable.aemeasurable) where
   convolution_eq s t := by
     -- Proof comment: push the ambient semigroup identity through the linear map and use the
     -- convolution-pushforward compatibility.
@@ -781,7 +782,7 @@ private theorem projectedDivCharFunDual_tendsto_one
       (𝓝 1) := by
   -- Proof comment: the projected convolution law lets us apply the scalar slice theorem.
   let σL : NNReal → ProbabilityMeasure ℝ :=
-    fun s ↦ ProbabilityMeasure.map (ν₀ s) L.continuous.measurable.aemeasurable
+    fun s ↦ ProbabilityMeasure.mapAEMeasurable (ν₀ s) L.continuous.measurable.aemeasurable
   have hscalar :=
     oneDimensionalSemigroupSliceCharFun_tendsto_one (σ := σL)
       (hσ := map_isConvolutionSemigroup_continuousLinearMap ν₀ L) t (1 : ℝ)
@@ -842,13 +843,13 @@ private noncomputable abbrev fin1RealMeasEquiv : EuclideanSpace ℝ (Fin 1) ≃�
 Euclidean space. -/
 private noncomputable abbrev transportedFin1Law
     (ν : NNReal → ProbabilityMeasure ℝ) : NNReal → ProbabilityMeasure (EuclideanSpace ℝ (Fin 1)) :=
-  fun t ↦ ProbabilityMeasure.map (ν t) fin1RealMeasEquiv.symm.measurable.aemeasurable
+  fun t ↦ ProbabilityMeasure.mapAEMeasurable (ν t) fin1RealMeasEquiv.symm.measurable.aemeasurable
 
 /-- Pushing a real probability measure to the one-dimensional Euclidean space and back
 recovers the original measure. -/
 private theorem mapBackTransportedFin1Law (μ : ProbabilityMeasure ℝ) :
-    ProbabilityMeasure.map
-      (ProbabilityMeasure.map μ fin1RealMeasEquiv.symm.measurable.aemeasurable)
+    ProbabilityMeasure.mapAEMeasurable
+      (ProbabilityMeasure.mapAEMeasurable μ fin1RealMeasEquiv.symm.measurable.aemeasurable)
       fin1RealMeasEquiv.measurable.aemeasurable = μ := by
   -- Proof comment: the measurable equivalence cancels after the two successive pushforwards.
   apply ProbabilityMeasure.toMeasure_injective
@@ -858,7 +859,7 @@ private theorem mapBackTransportedFin1Law (μ : ProbabilityMeasure ℝ) :
 /-- The coordinate equivalence sends the Dirac probability measure at the Euclidean origin
 to the Dirac probability measure at the real origin. -/
 private theorem mapDiracProbaFin1RealZero :
-    ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
       (diracProba (0 : EuclideanSpace ℝ (Fin 1)))
       fin1RealMeasEquiv.measurable.aemeasurable =
       diracProba (0 : ℝ) := by
@@ -899,12 +900,12 @@ public theorem tendsto_div_pnat_diracProba_zero_real (t : NNReal) :
   have hBack :
       Tendsto
         (fun n : ℕ+ ↦
-          ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
             (transportedFin1Law ν (t / (n : NNReal)))
             fin1RealMeasEquiv.measurable.aemeasurable)
         atTop
         (𝓝
-          (ProbabilityMeasure.map
+          (ProbabilityMeasure.mapAEMeasurable
             (diracProba (0 : EuclideanSpace ℝ (Fin 1)))
             fin1RealMeasEquiv.measurable.aemeasurable)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous

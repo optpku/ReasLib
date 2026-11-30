@@ -37,15 +37,16 @@ namespace FreeDimAlgebra
 
 variable {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
 
-private theorem eq_of_mul_eq {m m' : FreeDimAlgebra R d} (h : m.mul = m'.mul) :
+private theorem eq_of_mul_eq {m m' : FreeDimAlgebra R d} (h : mul m = mul m') :
     m = m' := by
+  unfold mul at h
   cases m
   cases m'
   cases h
   rfl
 
 private theorem conjugate_laws (g : glFixOne R d) (m : FreeDimAlgebra R d) :
-    let b := (m.mul.compl₁₂ g.val.val g.val.val).compr₂ g.val.inv
+    let b := ((mul m).compl₁₂ g.val.val g.val.val).compr₂ g.val.inv
     (∀ x y z, b (b x y) z = b x (b y z)) ∧
     (∀ x y, b x y = b y x) ∧ (∀ x, b (one R d) x = x) := by
   have hcancel (x : Fin d → R) : g.val.val (g.val.inv x) = x :=
@@ -53,29 +54,29 @@ private theorem conjugate_laws (g : glFixOne R d) (m : FreeDimAlgebra R d) :
   have hunit : g.val.val (one R d) = one R d := g.property
   refine ⟨?_, ?_, ?_⟩
   · intro x y z
-    change g.val.inv (m.mul (g.val.val (g.val.inv
-      (m.mul (g.val.val x) (g.val.val y)))) (g.val.val z)) =
-        g.val.inv (m.mul (g.val.val x) (g.val.val (g.val.inv
-          (m.mul (g.val.val y) (g.val.val z)))))
-    rw [hcancel, hcancel, mul_assoc]
+    change g.val.inv (mul m (g.val.val (g.val.inv
+      (mul m (g.val.val x) (g.val.val y)))) (g.val.val z)) =
+        g.val.inv (mul m (g.val.val x) (g.val.val (g.val.inv
+          (mul m (g.val.val y) (g.val.val z)))))
+    rw [hcancel, hcancel, mul_assoc m]
   · intro x y
-    change g.val.inv (m.mul (g.val.val x) (g.val.val y)) =
-      g.val.inv (m.mul (g.val.val y) (g.val.val x))
+    change g.val.inv (mul m (g.val.val x) (g.val.val y)) =
+      g.val.inv (mul m (g.val.val y) (g.val.val x))
     rw [mul_comm m]
   · intro x
-    change g.val.inv (m.mul (g.val.val (one R d)) (g.val.val x)) = x
-    rw [hunit, one_mul]
+    change g.val.inv (mul m (g.val.val (one R d)) (g.val.val x)) = x
+    rw [hunit, one_mul m]
     exact g.val.toLinearEquiv.symm_apply_apply x
 
 /-- Conjugation of a free `d`-dimensional algebra by a unit-fixing automorphism:
 the multiplication of `conjugate g m` is `g⁻¹ ∘ m.mul ∘ (g ⊗ g)`. -/
 def conjugate (g : glFixOne R d) (m : FreeDimAlgebra R d) : FreeDimAlgebra R d :=
-  FreeDimAlgebra.ofMul ((m.mul.compl₁₂ g.val.val g.val.val).compr₂ g.val.inv)
+  FreeDimAlgebra.ofMul (((mul m).compl₁₂ g.val.val g.val.val).compr₂ g.val.inv)
     (conjugate_laws g m).1 (conjugate_laws g m).2.1 (conjugate_laws g m).2.2
 
 /-- The multiplication of `conjugate g m` is `g⁻¹ ∘ m.mul ∘ (g ⊗ g)`. -/
 theorem conjugate_mul (g : glFixOne R d) (m : FreeDimAlgebra R d) (x y : Fin d → R) :
-    (conjugate g m).mul x y = g.val.inv (m.mul (g.val.val x) (g.val.val y)) :=
+    mul (conjugate g m) x y = g.val.inv (mul m (g.val.val x) (g.val.val y)) :=
   by rfl
 
 private theorem conjugate_action_laws :
@@ -109,7 +110,9 @@ end FreeDimAlgebra
 namespace FA
 
 private theorem hom_eq_of_equiv_eq {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
-    {m m' : FreeDimAlgebra R d} {φ ψ : m ⟶ m'} (h : φ.equiv = ψ.equiv) : φ = ψ := by
+    {m m' : FreeDimAlgebra R d} {φ ψ : m ⟶ m'}
+    (h : FreeDimAlgebra.Hom.equiv φ = FreeDimAlgebra.Hom.equiv ψ) : φ = ψ := by
+  unfold FreeDimAlgebra.Hom.equiv at h
   cases φ
   cases ψ
   cases h
@@ -117,31 +120,30 @@ private theorem hom_eq_of_equiv_eq {R : Type u} [CommRing R] {d : ℕ} [NeZero d
 
 private theorem toAction_map_property {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     {m m' : FreeDimAlgebra R d} (φ : m ⟶ m') :
-    FreeDimAlgebra.conjugate ⟨φ.equiv, φ.map_one⟩ m = m' := by
+    FreeDimAlgebra.conjugate ⟨FreeDimAlgebra.Hom.equiv φ, FreeDimAlgebra.Hom.map_one φ⟩ m = m' := by
   apply FreeDimAlgebra.eq_of_mul_eq
   apply LinearMap.ext₂
   intro x y
-  rw [FreeDimAlgebra.conjugate_mul]
-  change φ.equiv.inv (m.mul (φ.equiv.val x) (φ.equiv.val y)) = m'.mul x y
-  rw [φ.map_mul]
-  exact φ.equiv.toLinearEquiv.symm_apply_apply _
+  rw [FreeDimAlgebra.conjugate_mul, FreeDimAlgebra.Hom.map_mul φ]
+  exact (FreeDimAlgebra.Hom.equiv φ).toLinearEquiv.symm_apply_apply _
 
 private theorem toAction_laws (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
     let objMap : FreeDimAlgebra R d →
         ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d) := fun m ↦ m
     let arrowMap : ∀ {m m' : FreeDimAlgebra R d}, (m ⟶ m') →
         (objMap m ⟶ objMap m') :=
-      fun φ ↦ ⟨MulOpposite.op ⟨φ.equiv, φ.map_one⟩, toAction_map_property φ⟩
+      fun φ ↦ ⟨MulOpposite.op ⟨FreeDimAlgebra.Hom.equiv φ, FreeDimAlgebra.Hom.map_one φ⟩,
+        toAction_map_property φ⟩
     (∀ m, arrowMap (𝟙 m) = 𝟙 (objMap m)) ∧
     (∀ (m₁ m₂ m₃ : FreeDimAlgebra R d) (φ : m₁ ⟶ m₂) (ψ : m₂ ⟶ m₃),
       arrowMap (φ ≫ ψ) = arrowMap φ ≫ arrowMap ψ) := by
   dsimp only
   constructor
   · intro m
-    apply Subtype.ext
+    apply Functor.Elements.hom_ext
     rfl
   · intro m₁ m₂ m₃ φ ψ
-    apply Subtype.ext
+    apply Functor.Elements.hom_ext
     rfl
 
 /-- The fibre functor sending a free `d`-dimensional algebra to the corresponding
@@ -149,7 +151,8 @@ object of the action groupoid. -/
 def toAction (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
     FreeDimAlgebra R d ⥤ ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d) where
   obj m := (m : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d))
-  map φ := ⟨MulOpposite.op ⟨φ.equiv, φ.map_one⟩, toAction_map_property φ⟩
+  map φ := ⟨MulOpposite.op ⟨FreeDimAlgebra.Hom.equiv φ, FreeDimAlgebra.Hom.map_one φ⟩,
+    toAction_map_property φ⟩
   map_id := (toAction_laws R d).1
   map_comp := (toAction_laws R d).2 _ _ _
 
@@ -160,29 +163,28 @@ theorem toAction_obj {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
 
 private theorem fromAction_map_property {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     {m m' : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)} (f : m ⟶ m') :
-    ∀ x y, (ActionCategory.back m).mul ((MulOpposite.unop f.val).val.val x)
-      ((MulOpposite.unop f.val).val.val y) =
-      (MulOpposite.unop f.val).val.val ((ActionCategory.back m').mul x y) := by
+    ∀ x y, FreeDimAlgebra.mul (ActionCategory.back m) ((MulOpposite.unop f.hom).val.val x)
+      ((MulOpposite.unop f.hom).val.val y) =
+      (MulOpposite.unop f.hom).val.val (FreeDimAlgebra.mul (ActionCategory.back m') x y) := by
   intro x y
-  have h : FreeDimAlgebra.conjugate (MulOpposite.unop f.val) (ActionCategory.back m) =
-      ActionCategory.back m' := f.property
-  have hmul := congrArg (fun a : FreeDimAlgebra R d ↦ a.mul x y) h
+  let g := MulOpposite.unop f.hom
+  have h : FreeDimAlgebra.conjugate g (ActionCategory.back m) =
+      ActionCategory.back m' := f.map_val
+  have hmul := congrArg (fun a : FreeDimAlgebra R d ↦ FreeDimAlgebra.mul a x y) h
   rw [FreeDimAlgebra.conjugate_mul] at hmul
   calc
-    (ActionCategory.back m).mul ((MulOpposite.unop f.val).val.val x)
-        ((MulOpposite.unop f.val).val.val y) =
-      (MulOpposite.unop f.val).val.val ((MulOpposite.unop f.val).val.inv
-        ((ActionCategory.back m).mul ((MulOpposite.unop f.val).val.val x)
-          ((MulOpposite.unop f.val).val.val y))) :=
-      ((MulOpposite.unop f.val).val.toLinearEquiv.apply_symm_apply _).symm
-    _ = (MulOpposite.unop f.val).val.val ((ActionCategory.back m').mul x y) :=
-      congrArg (MulOpposite.unop f.val).val.val hmul
+    FreeDimAlgebra.mul (ActionCategory.back m) (g.val.val x) (g.val.val y) =
+        g.val.val (g.val.inv
+          (FreeDimAlgebra.mul (ActionCategory.back m) (g.val.val x) (g.val.val y))) :=
+      (g.val.toLinearEquiv.apply_symm_apply _).symm
+    _ = g.val.val (FreeDimAlgebra.mul (ActionCategory.back m') x y) :=
+      congrArg g.val.val hmul
 
 private theorem fromAction_laws (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
     let arrowMap : ∀ {m m' : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)},
         (m ⟶ m') → (ActionCategory.back m ⟶ ActionCategory.back m') :=
-      fun f ↦ FreeDimAlgebra.Hom.of (MulOpposite.unop f.val).val
-        (MulOpposite.unop f.val).property (fromAction_map_property f)
+      fun f ↦ FreeDimAlgebra.Hom.of (MulOpposite.unop f.hom).val
+        (MulOpposite.unop f.hom).property (fromAction_map_property f)
     (∀ m, arrowMap (𝟙 m) = 𝟙 (ActionCategory.back m)) ∧
     (∀ (m₁ m₂ m₃ : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d))
       (φ : m₁ ⟶ m₂) (ψ : m₂ ⟶ m₃),
@@ -201,8 +203,8 @@ object of the action groupoid. -/
 def fromAction (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
     ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d) ⥤ FreeDimAlgebra R d where
   obj := ActionCategory.back
-  map f := FreeDimAlgebra.Hom.of (MulOpposite.unop f.val).val
-    (MulOpposite.unop f.val).property (fromAction_map_property f)
+  map f := FreeDimAlgebra.Hom.of (MulOpposite.unop f.hom).val
+    (MulOpposite.unop f.hom).property (fromAction_map_property f)
   map_id := (fromAction_laws R d).1
   map_comp := (fromAction_laws R d).2 _ _ _
 
@@ -214,7 +216,7 @@ theorem fromAction_obj {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
 private theorem homEquiv_laws {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     (m m' : FreeDimAlgebra R d) :
     let forward : (m ⟶ m') → {g : glFixOne R d // FreeDimAlgebra.conjugate g m = m'} :=
-      fun φ ↦ ⟨⟨φ.equiv, φ.map_one⟩, toAction_map_property φ⟩
+      fun φ ↦ ⟨⟨FreeDimAlgebra.Hom.equiv φ, FreeDimAlgebra.Hom.map_one φ⟩, toAction_map_property φ⟩
     let backward : {g : glFixOne R d // FreeDimAlgebra.conjugate g m = m'} → (m ⟶ m') :=
       fun g ↦ FreeDimAlgebra.Hom.of g.1.val g.1.property
         (fromAction_map_property (m := (m : ActionCategory (glFixOne R d)ᵐᵒᵖ
@@ -234,7 +236,7 @@ private theorem homEquiv_laws {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
 /-- An algebra arrow is encoded by its unit-fixing automorphism and target equation. -/
 def homEquiv {R : Type u} [CommRing R] {d : ℕ} [NeZero d] (m m' : FreeDimAlgebra R d) :
     (m ⟶ m') ≃ {g : glFixOne R d // FreeDimAlgebra.conjugate g m = m'} where
-  toFun φ := ⟨⟨φ.equiv, φ.map_one⟩, toAction_map_property φ⟩
+  toFun φ := ⟨⟨FreeDimAlgebra.Hom.equiv φ, FreeDimAlgebra.Hom.map_one φ⟩, toAction_map_property φ⟩
   invFun g := FreeDimAlgebra.Hom.of g.1.val g.1.property
     (fromAction_map_property (m := (m : ActionCategory (glFixOne R d)ᵐᵒᵖ
       (FreeDimAlgebra R d))) (m' := (m' : ActionCategory (glFixOne R d)ᵐᵒᵖ
@@ -245,7 +247,7 @@ def homEquiv {R : Type u} [CommRing R] {d : ℕ} [NeZero d] (m m' : FreeDimAlgeb
 /-- The equivalence label of an algebra arrow is its underlying automorphism. -/
 theorem homEquiv_apply {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     {m m' : FreeDimAlgebra R d} (φ : m ⟶ m') :
-    (homEquiv m m' φ).1.val = φ.equiv := rfl
+    (homEquiv m m' φ).1.val = FreeDimAlgebra.Hom.equiv φ := rfl
 
 private theorem arrowEquiv_laws (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
     let forward : glFixOne R d × FreeDimAlgebra R d →
@@ -266,7 +268,13 @@ private theorem arrowEquiv_laws (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :
   · rintro ⟨m, m', φ⟩
     obtain ⟨⟨g, h⟩, rfl⟩ := (homEquiv m m').symm.surjective φ
     subst m'
-    rfl
+    exact congrArg
+      (fun k : glFixOne R d ↦
+        (⟨m, FreeDimAlgebra.conjugate k m,
+          (homEquiv m (FreeDimAlgebra.conjugate k m)).symm ⟨k, rfl⟩⟩ :
+          Σ a : FreeDimAlgebra R d, Σ b : FreeDimAlgebra R d, a ⟶ b))
+      (congrArg Subtype.val
+        ((homEquiv m (FreeDimAlgebra.conjugate g m)).apply_symm_apply ⟨g, rfl⟩))
 
 /-- The total arrow equivalence records a unit-fixing label and source object. -/
 def arrowEquiv (R : Type u) [CommRing R] (d : ℕ) [NeZero d] :

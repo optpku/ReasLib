@@ -7,7 +7,7 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

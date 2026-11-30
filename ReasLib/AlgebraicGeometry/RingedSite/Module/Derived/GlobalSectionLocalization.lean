@@ -35,8 +35,9 @@ variable {O : Sheaf J CommRingCat.{u}}
 /-- Multiplication by a global section on one objectwise module of a module sheaf. -/
 noncomputable def actionApp
     (f : (unitModule J O).sections) (M : ringedSiteModuleCategory J O) (U : Cᵒᵖ) :
-    M.val.obj U ⟶ M.val.obj U :=
-  ModuleCat.ofHom
+    M.val.obj U ⟶ M.val.obj U := by
+  letI : Module (O.obj.obj U) (M.val.obj U) := (M.val.obj U).isModule
+  exact ModuleCat.ofHom
     (LinearMap.lsmul (O.obj.obj U) (M.val.obj U) (sectionValue f U))
 
 end RingedSite.Hom.ModuleDerived.LocalizationAway

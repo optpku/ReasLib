@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.AffineCover

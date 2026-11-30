@@ -123,7 +123,7 @@ theorem sum_of_k_largest_constraint_set_closed (k : ℕ) :
         (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : ι ↦ ℝ))
   have hsumClosed : IsClosed ({y : (EuclideanSpace ℝ ι) | (∑ i, y i) = k} : Set (EuclideanSpace ℝ ι)) := by
     have hsum : Continuous (fun y : (EuclideanSpace ℝ ι) ↦ ∑ i, y i) := by
-      refine continuous_finset_sum Finset.univ ?_
+      refine continuous_finsetSum Finset.univ ?_
       intro i hi
       exact hcoord i
     exact isClosed_eq hsum continuous_const

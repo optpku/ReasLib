@@ -4,6 +4,7 @@ public import ReasLib.Combinatorics.SimpleGraph.GridGraph
 public import ReasLib.LinearAlgebra.Matrix.PathDifference
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -252,7 +253,7 @@ theorem pathNeumannLaplacian_smul_mulVec_eq_zero_iff_exists_const (n : ℕ)
       (smul_eq_zero.mp hx).resolve_left hscale
     have hpath :=
       ((SimpleGraph.pathGraph (n + 1)).lapMatrix_mulVec_eq_zero_iff_forall_reachable).mp hxPath
-    exact ⟨x 0, funext fun i ↦ hpath i 0 ((SimpleGraph.pathGraph_connected n).preconnected i 0)⟩
+    exact ⟨x 0, funext fun i ↦ hpath i 0 ((SimpleGraph.connected_pathGraph_add_one n).preconnected i 0)⟩
   · rintro ⟨c, rfl⟩
     have hconst :
         Matrix.mulVec ((SimpleGraph.pathGraph (n + 1)).lapMatrix ℝ) (fun _ ↦ c) = 0 :=

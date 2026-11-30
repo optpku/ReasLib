@@ -65,10 +65,10 @@ lemma exists_pos_step_mem_singleton_face
           have hratio_pos : 0 < slack i / drift i := by
             exact div_pos hslack_pos hpos
           dsimp [bound]
-          rw [if_pos hpos]
+          rw [ite_eq_left hpos]
           exact lt_min zero_lt_one hratio_pos
         · dsimp [bound]
-          rw [if_neg hpos]
+          rw [ite_eq_right hpos]
           norm_num
       dsimp [ε]
       exact (Finset.lt_inf'_iff _).2 fun i _ ↦ hbound_pos i
@@ -79,7 +79,7 @@ lemma exists_pos_step_mem_singleton_face
         intro i
         by_cases hpos : 0 < drift i
         · dsimp [bound]
-          rw [if_pos hpos]
+          rw [ite_eq_left hpos]
           exact min_le_left _ _
         · dsimp [bound]
           simp [hpos]
@@ -141,7 +141,7 @@ lemma exists_pos_step_mem_singleton_face
           by_cases hpos : 0 < drift i'
           · have hbound_le_ratio : bound i' ≤ slack i' / drift i' := by
               dsimp [bound]
-              rw [if_pos hpos]
+              rw [ite_eq_left hpos]
               exact min_le_right _ _
             have hε_le_ratio : ε ≤ slack i' / drift i' :=
               hε_le_bound.trans hbound_le_ratio

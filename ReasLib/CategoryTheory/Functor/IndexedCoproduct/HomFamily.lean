@@ -453,11 +453,8 @@ theorem HomFamily.ofHom.isCompatible {U : J ⥤ Type w}
   calc
     _ = (Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
         (indexedCoprod U V).map g) ≫ f.app Delta' := by
-      change _ = (Sigma.ι _ u ≫ Sigma.map'
-        (f := fun _ : U.obj Delta ↦ V.obj Delta)
-        (g := fun _ : U.obj Delta' ↦ V.obj Delta')
-        (U.map g) (fun _ ↦ V.map g)) ≫ _
-      rw [Sigma.ι_comp_map', Category.assoc]
+      exact (Category.assoc _ _ _).symm.trans
+        (congrArg (fun k ↦ k ≫ f.app Delta') (indexedCoprod.ι.map U V g u).symm)
     _ = Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
         ((indexedCoprod U V).map g ≫ f.app Delta') := Category.assoc _ _ _
     _ = Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
@@ -497,16 +494,22 @@ theorem HomFamily.toHom.commSq
     Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
         ((indexedCoprod U V).map f ≫ Sigma.desc (fun u ↦ F.1 Delta' u)) =
         V.map f ≫ F.1 Delta' (U.map f u) := by
-      change Sigma.ι _ u ≫
-        (Sigma.map'
-          (f := fun _ : U.obj Delta ↦ V.obj Delta)
-          (g := fun _ : U.obj Delta' ↦ V.obj Delta')
-          (U.map f) (fun _ ↦ V.map f) ≫ Sigma.desc _) = _
-      rw [← Category.assoc, Sigma.ι_comp_map', Category.assoc, Sigma.ι_desc]
+      calc
+        _ = (Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
+            (indexedCoprod U V).map f) ≫
+            Sigma.desc (fun u ↦ F.1 Delta' u) := (Category.assoc _ _ _).symm
+        _ = (V.map f ≫ Sigma.ι (fun _ : U.obj Delta' ↦ V.obj Delta') (U.map f u)) ≫
+            Sigma.desc (fun u ↦ F.1 Delta' u) :=
+          congrArg (fun k ↦ k ≫ Sigma.desc (fun u ↦ F.1 Delta' u))
+            (indexedCoprod.ι.map U V f u)
+        _ = V.map f ≫ (Sigma.ι (fun _ : U.obj Delta' ↦ V.obj Delta') (U.map f u) ≫
+            Sigma.desc (fun u ↦ F.1 Delta' u)) := Category.assoc _ _ _
+        _ = _ := congrArg (fun k ↦ V.map f ≫ k)
+          (Sigma.ι_comp_desc (fun u ↦ F.1 Delta' u) (U.map f u))
     _ = F.1 Delta u ≫ W.map f := F.2 f u
     _ = Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
         (Sigma.desc (fun u ↦ F.1 Delta u) ≫ W.map f) := by
-      rw [← Category.assoc, Sigma.ι_desc]
+      rw [← Category.assoc, Sigma.ι_comp_desc]
 
 /-- Assemble a compatible degreewise family into a morphism from the indexed coproduct. -/
 @[stacks 017D "assemble a compatible indexed-coproduct family"]
@@ -532,7 +535,7 @@ theorem HomFamily.toHom.app_ι
     Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫
         (HomFamily.toHom F).app Delta =
       F.1 Delta u := by
-  exact Sigma.ι_desc (fun u ↦ F.1 Delta u) u
+  exact Sigma.ι_comp_desc (fun u ↦ F.1 Delta u) u
 
 /-- Assembling the family extracted from an indexed-coproduct map recovers that map. -/
 @[stacks 017D "indexed-coproduct Hom-family assembly left inverse"]
@@ -544,7 +547,7 @@ theorem HomFamily.toHom.left_inv
   funext Delta
   apply Sigma.hom_ext
   intro u
-  exact Sigma.ι_desc (fun u ↦
+  exact Sigma.ι_comp_desc (fun u ↦
     Sigma.ι (fun _ : U.obj Delta ↦ V.obj Delta) u ≫ f.app Delta) u
 
 /-- Extracting the family from its assembled map recovers the compatible family. -/
@@ -555,7 +558,7 @@ theorem HomFamily.toHom.right_inv
     HomFamily.ofHom.compatible (HomFamily.toHom F) = F := by
   apply Subtype.ext
   funext Delta u
-  exact Sigma.ι_desc (fun u ↦ F.1 Delta u) u
+  exact Sigma.ι_comp_desc (fun u ↦ F.1 Delta u) u
 
 /-- Morphisms from an indexed coproduct are equivalent to compatible indexed families. -/
 @[stacks 017D "indexed-coproduct Hom-family equivalence"]
@@ -608,9 +611,16 @@ theorem HomFamily.homEquiv.precompose
   apply Subtype.ext
   funext Delta u
   change Sigma.ι (fun _ : U.obj Delta ↦ V₁.obj Delta) u ≫
-      (Limits.Sigma.map (fun _ : U.obj Delta ↦ f.app Delta) ≫ h.app Delta) =
+      ((indexedCoprod.hom U f).app Delta ≫ h.app Delta) =
     f.app Delta ≫ (Sigma.ι (fun _ : U.obj Delta ↦ V₂.obj Delta) u ≫ h.app Delta)
-  rw [← Category.assoc, Sigma.ι_map, Category.assoc]
+  calc
+    _ = (Sigma.ι (fun _ : U.obj Delta ↦ V₁.obj Delta) u ≫
+        (indexedCoprod.hom U f).app Delta) ≫ h.app Delta :=
+      (Category.assoc _ _ _).symm
+    _ = (f.app Delta ≫ Sigma.ι (fun _ : U.obj Delta ↦ V₂.obj Delta) u) ≫
+        h.app Delta :=
+      congrArg (fun k ↦ k ≫ h.app Delta) (indexedCoprod.hom.ι U f Delta u)
+    _ = _ := Category.assoc _ _ _
 
 /-- The indexed-coproduct Hom-family equivalence is natural under index restriction. -/
 @[stacks 017D "indexed-coproduct Hom-family index naturality"]
@@ -624,9 +634,14 @@ theorem HomFamily.homEquiv.restrict
   apply Subtype.ext
   funext Delta u
   change Sigma.ι (fun _ : U₁.obj Delta ↦ V.obj Delta) u ≫
-      (Sigma.map' (a.app Delta) (fun _ ↦ 𝟙 (V.obj Delta)) ≫ h.app Delta) =
+      ((indexedCoprod.indexHom V a).app Delta ≫ h.app Delta) =
     Sigma.ι (fun _ : U₂.obj Delta ↦ V.obj Delta) (a.app Delta u) ≫ h.app Delta
-  rw [← Category.assoc, Sigma.ι_comp_map', Category.id_comp]
+  calc
+    _ = (Sigma.ι (fun _ : U₁.obj Delta ↦ V.obj Delta) u ≫
+        (indexedCoprod.indexHom V a).app Delta) ≫ h.app Delta :=
+      (Category.assoc _ _ _).symm
+    _ = _ :=
+      congrArg (fun k ↦ k ≫ h.app Delta) (indexedCoprod.indexHom.ι V a Delta u)
 
 /-- Compatible degreewise families are corepresented by the indexed coproduct. -/
 @[stacks 017D "corepresentability of compatible indexed-coproduct families"]

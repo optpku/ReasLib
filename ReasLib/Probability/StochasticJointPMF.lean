@@ -2,7 +2,8 @@ module
 
 public import ReasLib.LinearAlgebra.Matrix.Stochastic
 public import ReasLib.Probability.ExpectationMaximization
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -15,7 +16,7 @@ namespace Matrix
 /-- The total mass of the finite joint law `fun (j, i) ↦ ENNReal.ofReal (K i j * f j)` is `1`
 when `K` is column stochastic and `f` lies in the standard simplex. -/
 theorem jointPmf_sum_eq_one {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f : Fin n → ℝ)
-    (hK : K.IsColStochasticRect) (hf : f ∈ stdSimplex ℝ (Fin n)) :
+    (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ (Fin n)) :
     ∑ p : Fin n × Fin m, ENNReal.ofReal (K p.2 p.1 * f p.1) = 1 := by
   calc
     ∑ p : Fin n × Fin m, ENNReal.ofReal (K p.2 p.1 * f p.1) =
@@ -43,18 +44,18 @@ theorem jointPmf_sum_eq_one {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f : Fi
 `ENNReal.ofReal (K i j * f j)` for a column-stochastic matrix `K` and simplex prior `f`. -/
 @[expose]
 def jointPmf {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f : Fin n → ℝ)
-    (hK : K.IsColStochasticRect) (hf : f ∈ stdSimplex ℝ (Fin n)) : PMF (Fin n × Fin m) :=
+    (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ (Fin n)) : PMF (Fin n × Fin m) :=
   PMF.ofFintype (fun p ↦ ENNReal.ofReal (K p.2 p.1 * f p.1)) (jointPmf_sum_eq_one K f hK hf)
 
 /-- The value of `jointPmf` at `(j, i)` is `ENNReal.ofReal (K i j * f j)`. -/
 theorem jointPmf_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f : Fin n → ℝ)
-    (hK : K.IsColStochasticRect) (hf : f ∈ stdSimplex ℝ (Fin n)) (j : Fin n) (i : Fin m) :
+    (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ (Fin n)) (j : Fin n) (i : Fin m) :
     jointPmf K f hK hf (j, i) = ENNReal.ofReal (K i j * f j) := by
   rfl
 
 /-- The observed marginal of `jointPmf` is the matrix-vector product `Matrix.mulVec K f`. -/
 theorem map_snd_jointPmf_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f : Fin n → ℝ)
-    (hK : K.IsColStochasticRect) (hf : f ∈ stdSimplex ℝ (Fin n)) (i : Fin m) :
+    (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ (Fin n)) (i : Fin m) :
     PMF.map Prod.snd (jointPmf K f hK hf) i =
       ENNReal.ofReal (Matrix.mulVec K f i) := by
   calc
@@ -76,18 +77,18 @@ theorem map_snd_jointPmf_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f :
 in `stdSimplex ℝ (Fin n)`, form a family for `DiscreteEM`. -/
 @[expose]
 def jointPmfFamily {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect) :
-    stdSimplex ℝ (Fin n) → PMF (Fin n × Fin m)
+    standardSimplex ℝ (Fin n) → PMF (Fin n × Fin m)
   | ⟨f, hf⟩ => jointPmf K f hK hf
 
 /-- `jointPmfFamily` specializes to `jointPmf` at a concrete probability vector. -/
 theorem jointPmfFamily_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ)
-    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n)) :
+    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n)) :
     jointPmfFamily K hK ⟨f, hf⟩ = jointPmf K f hK hf := by
   rfl
 
 /-- Specializing `DiscreteEM.observedPmf` to `jointPmfFamily` recovers `Matrix.mulVec K f`. -/
 theorem observedPmf_jointPmfFamily_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ)
-    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n)) (i : Fin m) :
+    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n)) (i : Fin m) :
     DiscreteEM.observedPmf (jointPmfFamily K hK) ⟨f, hf⟩ i =
       ENNReal.ofReal (Matrix.mulVec K f i) := by
   rw [DiscreteEM.observedPmf, jointPmfFamily_apply, ProbabilityTheory.JointPmf.sndMarginal]
@@ -96,7 +97,7 @@ theorem observedPmf_jointPmfFamily_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n)
 /-- If `Matrix.mulVec K f i` is positive, the observed mass at `i` is nonzero,
 as required by `DiscreteEM.posteriorPmf`. -/
 theorem observedPmf_jointPmfFamily_ne_zero_of_mulVec_pos {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ)
-    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n)) (i : Fin m)
+    (hK : K.IsColStochasticRect) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n)) (i : Fin m)
     (hi : 0 < Matrix.mulVec K f i) :
     DiscreteEM.observedPmf (jointPmfFamily K hK) ⟨f, hf⟩ i ≠ 0 := by
   rw [observedPmf_jointPmfFamily_apply K hK f hf i]

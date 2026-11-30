@@ -47,7 +47,7 @@ private theorem metropolisMatrix_eq_proposal_of_zero_diag [hCountable : Countabl
     by_cases hzx : z = x
     · simp [f, g, hzx]
     · have hxz : x ≠ z := fun hxz ↦ hzx hxz.symm
-      simp only [f, g, if_neg hzx]
+      simp only [f, g, ite_eq_right hzx]
       rw [metropolisMatrix_apply_offDiag (π := w) (q := q) hxz]
       exact metropolisOffDiagonalEntry_le_proposal w q x z
   have hq_offdiag_le : ∑' z : E, g z ≤ 1 := by

@@ -138,7 +138,7 @@ theorem gradient_image_eq_parabola :
   constructor
   · rintro ⟨z, hz, rfl⟩
     -- Each gradient is parametrized by the slope z.2 / z.1.
-    simp only [Set.mem_setOf_eq, gradient_eq_of_pos hz]
+    simp only [Set.mem_ofPred_eq, gradient_eq_of_pos hz]
     ring
   · intro hg
     -- The unit first coordinate realizes slope g.2 / 2.

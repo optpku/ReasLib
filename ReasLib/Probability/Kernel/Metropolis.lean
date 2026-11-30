@@ -86,7 +86,7 @@ theorem metropolisOffDiagonalEntry_le_proposal
   · simp [metropolisOffDiagonalEntry, hxy]
   · by_cases hqxy : q x y = 0
     · simp [metropolisOffDiagonalEntry, hxy, hqxy]
-    · rw [metropolisOffDiagonalEntry, if_neg hxy, if_neg hqxy]
+    · rw [metropolisOffDiagonalEntry, ite_eq_right hxy, ite_eq_right hqxy]
       calc
         q x y * min 1 (π y * q y x / (π x * q x y)) ≤ q x y * 1 := by
           exact mul_le_mul_right (min_le_left _ _) (q x y)
@@ -115,7 +115,7 @@ theorem metropolisMatrix_isStochasticMatrix
     refine tsum_congr fun y ↦ ?_
     by_cases hy : y = x
     · simp [hy, metropolisOffDiagonalEntry]
-    · rw [if_neg hy, metropolisMatrix_apply_offDiag π q (Ne.symm hy)]
+    · rw [ite_eq_right hy, metropolisMatrix_apply_offDiag π q (Ne.symm hy)]
   calc
     (∑' y : E, metropolisMatrix π q x y) =
         metropolisMatrix π q x x + (∑' y : E, ite (y = x) 0 (metropolisMatrix π q x y)) :=

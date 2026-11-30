@@ -250,7 +250,7 @@ theorem comp_embedding {κ : Type*}
     if hi : i ∈ Set.range u then A ((Equiv.ofInjective u u.injective).symm ⟨i, hi⟩)
     else Set.univ
   have hBu (k : κ) : B (u k) = A k := by
-    simp only [B, dif_pos (Set.mem_range_self k), Equiv.ofInjective_symm_apply]
+    simp only [B, dite_eq_left (Set.mem_range_self k), Equiv.ofInjective_symm_apply]
   have hB : ∀ i, i ∈ s.map u →
       MeasurableSet[MeasurableSpace.comap (X i) inferInstance] (B i) := by
     intro i hi

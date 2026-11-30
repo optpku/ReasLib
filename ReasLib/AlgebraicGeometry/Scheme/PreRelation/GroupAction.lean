@@ -39,10 +39,10 @@ def relationOver {S : Scheme.{u}} (U : Over S) (G : Type u) : Over S :=
   ∐ fun _ : G ↦ U
 
 /-- The morphism `j : R ⟶ U ⨯ U` sending the `g`-summand by `(g(x), x)`, i.e. the
-product lift of `(ρ g).hom` and `𝟙 U`. -/
+product lift of `(ρ g).asIso.hom` and `𝟙 U`. -/
 def relationHom {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
     (ρ : G →* Aut U) : relationOver U G ⟶ U ⨯ U :=
-  Sigma.desc fun g ↦ prod.lift (ρ g).hom (𝟙 U)
+  Sigma.desc fun g ↦ prod.lift (ρ g).asIso.hom (𝟙 U)
 
 /-- The pre-relation on `U` over `S` with source `R = ∐_G U` and defining map
 `j : R ⟶ U ⨯ U`, `(g, x) ↦ (g(x), x)`. -/
@@ -52,9 +52,9 @@ def ofAut {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
 
 /-- The endomorphism of `κ(u)` induced by an automorphism that fixes the point `u`. -/
 def residueFieldAut {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
-    (ρ : G →* Aut U) (g : G) {u : U.left} (hu : (ρ g).hom.left u = u) :
+    (ρ : G →* Aut U) (g : G) {u : U.left} (hu : (ρ g).asIso.hom.left u = u) :
     U.left.residueField u ⟶ U.left.residueField u :=
-  (U.left.residueFieldCongr hu.symm).hom ≫ (ρ g).hom.left.residueFieldMap u
+  (U.left.residueFieldCongr hu.symm).hom ≫ (ρ g).asIso.hom.left.residueFieldMap u
 
 /-- An action is residue-field free if every non-identity element fixing a point of `U`
 induces a nontrivial automorphism of its residue field. -/
@@ -63,7 +63,7 @@ class IsResidueFieldFree {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
     (ρ : G →* Aut U) : Prop where
   /-- A non-identity group element fixing `u` acts nontrivially on `κ(u)`. -/
   residueFieldAut_ne_id :
-    ∀ (u : U.left) (g : G), g ≠ 1 → ∀ (hu : (ρ g).hom.left u = u),
+    ∀ (u : U.left) (g : G), g ≠ 1 → ∀ (hu : (ρ g).asIso.hom.left u = u),
       residueFieldAut ρ g hu ≠ 𝟙 (U.left.residueField u)
 
 end AlgebraicGeometry.Scheme.PreRelation

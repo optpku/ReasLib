@@ -62,9 +62,6 @@ theorem braidedHomEquiv_symm_apply
     (braidedHomEquiv K L M).symm f = (β_ K L).hom ≫ uncurry f := by
   simp [braidedHomEquiv, uncurry, internalHomAdjunction₂,
     ParametrizedAdjunction.homEquiv_eq]
-  change ((ihom.adjunction L).homEquiv K M).symm f =
-    ((ihom.adjunction L).homEquiv K M).symm f
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse of source-order currying selected by an explicit closed owner is the braiding
@@ -77,9 +74,6 @@ theorem braidedHomEquivOf_symm_apply
       (β_ K L).hom ≫
         (((@MonoidalClosed.internalHomAdjunction₂ A _ _ H).adj L).homEquiv K M).symm f := by
   simp [braidedHomEquivOf, ParametrizedAdjunction.homEquiv_eq]
-  change (((@MonoidalClosed.internalHomAdjunction₂ A _ _ H).adj L).homEquiv K M).symm f =
-    (((@MonoidalClosed.internalHomAdjunction₂ A _ _ H).adj L).homEquiv K M).symm f
-  rfl
 
 /-- The tensor-left functor of `K ⊗ L` is canonically the composite of the tensor-left
 functors of `K` and `L`, with source order preserved by the braiding. -/

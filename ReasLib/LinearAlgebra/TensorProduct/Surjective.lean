@@ -62,7 +62,8 @@ theorem ker_tensorProductMk_of_surjective
       eTensor.toLinearMap.comp (TensorProduct.mk R (R ⧸ I) M (1 : R ⧸ I)) =
         TensorProduct.mk R K M (1 : K) := by
     ext x
-    simp [eTensor, eLin, eAlg, I]
+    change TensorProduct.tmul R (eAlg 1) x = TensorProduct.tmul R (1 : K) x
+    rw [map_one eAlg]
   rw [← hcomp, LinearMap.ker_comp_of_ker_eq_bot]
   · simpa [I] using (LinearMap.ker_tensorProductMk (R := R) (Q := M) (I := I))
   · exact LinearMap.ker_eq_bot.mpr eTensor.injective

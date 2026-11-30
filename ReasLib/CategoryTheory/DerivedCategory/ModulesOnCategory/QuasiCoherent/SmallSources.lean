@@ -49,7 +49,7 @@ It dominates the three cardinals listed in the source proof: the sizes
 @[stacks 0GYZ "explicit cardinal"]
 def sizeBound : Cardinal.{max (max u v) w} :=
   Cardinal.aleph0 + Cardinal.lift.{max (max u v) w} (Cardinal.mk (Σ U V : C, U ⟶ V)) +
-    Cardinal.lift.{max (max u v) w} (Cardinal.mk (Σ U : C, 𝒪.val.obj (op U)))
+    Cardinal.lift.{max (max u v) w} (Cardinal.mk (Σ U : C, 𝒪.obj.obj (op U)))
 
 /-- Raw data of a cochain complex of `𝒪`-modules on the chaotic site whose sections in degree
 `i` over `U` form a subset `carrier i U` of a fixed type `X`.  Every field is either data of
@@ -64,7 +64,7 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
   /-- The `𝒪(U)`-module structure on the sections over `U`. -/
   module (i : ℤ) (U : C) :
     letI := addCommGroup i U
-    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).val.obj (op U)) (carrier i U)
+    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op U)) (carrier i U)
   /-- Restriction of sections along `f : U ⟶ V`. -/
   restrict (i : ℤ) {U V : C} (f : U ⟶ V) :
     letI := addCommGroup i V
@@ -74,12 +74,12 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
   restrict_comp (i : ℤ) {U V W : C} (f : U ⟶ V) (g : V ⟶ W) (x : carrier i W) :
     restrict i (f ≫ g) x = restrict i f (restrict i g x)
   restrict_smul (i : ℤ) {U V : C} (f : U ⟶ V)
-      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).val.obj (op V)) (x : carrier i V) :
+      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op V)) (x : carrier i V) :
     letI := addCommGroup i V
     letI := addCommGroup i U
     letI := module i V
     letI := module i U
-    restrict i f (r • x) = (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).val.map f.op r •
+    restrict i f (r • x) = (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.map f.op r •
       restrict i f x
   /-- The differential in degree `i` over `U`. -/
   diff (i : ℤ) (U : C) :
@@ -87,7 +87,7 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
     letI := addCommGroup (i + 1) U
     carrier i U →+ carrier (i + 1) U
   diff_smul (i : ℤ) (U : C)
-      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).val.obj (op U)) (x : carrier i U) :
+      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op U)) (x : carrier i U) :
     letI := addCommGroup i U
     letI := addCommGroup (i + 1) U
     letI := module i U
@@ -114,7 +114,7 @@ def presheaf (i : ℤ) : Cᵒᵖ ⥤ AddCommGrpCat.{max (max u v) w} where
   map_comp f g := AddCommGrpCat.ext (fun x ↦ d.restrict_comp i g.unop f.unop x)
 
 instance (i : ℤ) (U : Cᵒᵖ) :
-    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).val.obj U) ((d.presheaf i).obj U) :=
+    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj U) ((d.presheaf i).obj U) :=
   d.module i U.unop
 
 /-- The degree-`i` term, a sheaf of `𝒪`-modules (every presheaf is a sheaf for the chaotic
@@ -126,14 +126,16 @@ def term (i : ℤ) : SheafOfModules.{max (max u v) w} (ringSheaf (⊥ : Grothend
 
 /-- The degree-`i` differential of the complex. -/
 def termDiff (i : ℤ) : d.term i ⟶ d.term (i + 1) where
-  val := PresheafOfModules.homMk
-    { app U := by
-        letI := d.addCommGroup i U.unop
-        letI := d.addCommGroup (i + 1) U.unop
-        exact AddCommGrpCat.ofHom (d.diff i U.unop)
-      naturality U V f :=
-        AddCommGrpCat.ext (fun x ↦ d.diff_restrict i f.unop x) }
-    (fun U r x ↦ d.diff_smul i U.unop r x)
+  val := by
+    let φ : d.presheaf i ⟶ d.presheaf (i + 1) :=
+      { app U := by
+          letI := d.addCommGroup i U.unop
+          letI := d.addCommGroup (i + 1) U.unop
+          exact AddCommGrpCat.ofHom (d.diff i U.unop)
+        naturality := fun _ _ f ↦
+          AddCommGrpCat.ext (fun x ↦ d.diff_restrict i f.unop x) }
+    exact PresheafOfModules.homMk (M₁ := (d.term i).val) (M₂ := (d.term (i + 1)).val)
+      φ (fun U r x ↦ d.diff_smul i U.unop r x)
 
 /-- The cochain complex of `𝒪`-modules described by the data. -/
 def complex :
@@ -143,7 +145,8 @@ def complex :
     apply SheafOfModules.hom_ext
     apply PresheafOfModules.hom_ext
     intro U
-    ext x
+    apply ConcreteCategory.hom_ext
+    intro x
     exact d.diff_diff i U.unop x)
 
 end SectionComplexData

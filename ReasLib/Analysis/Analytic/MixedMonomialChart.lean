@@ -208,19 +208,19 @@ lemma monomialFeatureLift_comp {ι η : Type*} [Fintype ι] [Fintype η]
   classical
   by_cases hKill : ∃ i, pinned i = true ∧ w i ≠ 0
   · -- A nonzero weight on a pinned coordinate contributes a zero factor.
-    rw [if_pos hKill]
+    rw [ite_eq_left hKill]
     obtain ⟨i, hi, hwi⟩ := hKill
     refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
     simp only [hi, ite_true, Real.zero_rpow hwi]
   · -- All pinned coordinates have weight zero, so their units can be included.
-    rw [if_neg hKill]
+    rw [ite_eq_right hKill]
     calc
       _ = ∏ i, unit i ^ w i * ∏ j, x j ^ (e i j * w i) := by
         refine Finset.prod_congr rfl fun i _ ↦ ?_
         by_cases hi : pinned i = true
         · have hz : w i = 0 := not_ne_iff.mp fun h ↦ hKill ⟨i, hi, h⟩
           simp only [hz, Real.rpow_zero, mul_zero, Finset.prod_const_one, mul_one]
-        · rw [if_neg hi,
+        · rw [ite_eq_right hi,
             Real.mul_rpow (hu i) (Finset.prod_nonneg fun j _ ↦ Real.rpow_nonneg (hx j) _),
             ← Real.finsetProd_rpow _ _ (fun j _ ↦ Real.rpow_nonneg (hx j) _)]
           congr 1
@@ -249,9 +249,9 @@ private lemma MixedFeatureFactor.eqAbsOnClosure {ι κ : Type*} [Fintype ι] [Fi
       (continuous_fst.comp_continuousOn (chart.continuousOn_eval.mono chart.mapsTo_featureOpen))
   have hRhs : ContinuousOn rhs chart.enclosure := by
     by_cases h : factor.isZero = true
-    · simp only [rhs, if_pos h]
+    · simp only [rhs, ite_eq_left h]
       exact continuousOn_const
-    · simp only [rhs, if_neg h]
+    · simp only [rhs, ite_eq_right h]
       exact ((factor.analytic_unit.continuousOn.comp hLift.continuousOn chart.mapsTo_featureOpen).abs).mul
         (continuous_finsetProd _ fun j _ ↦ (Real.continuous_rpow_const (factor.exponent_nonneg j)).comp
           ((continuous_apply j).comp continuous_fst)).continuousOn
@@ -267,10 +267,10 @@ private lemma MixedFeatureFactor.eqAbsOnClosure {ι κ : Type*} [Fintype ι] [Fi
     have hAbs : |(chart.coordinates (monomialFeatureLift chart.powers x)).1 i| = eval x :=
       abs_of_nonneg (hnonneg x hx)
     by_cases h : factor.isZero = true
-    · simpa only [rhs, eval, hAbs, if_pos h, abs_zero] using heq
+    · simpa only [rhs, eval, hAbs, ite_eq_left h, abs_zero] using heq
     · have hProd : 0 ≤ ∏ j, x.1 j ^ factor.exponent j :=
         Finset.prod_nonneg fun j _ ↦ Real.rpow_nonneg ((hD hx).2 j) _
-      simpa only [rhs, eval, hAbs, if_neg h, abs_mul, abs_of_nonneg hProd] using heq
+      simpa only [rhs, eval, hAbs, ite_eq_right h, abs_mul, abs_of_nonneg hProd] using heq
   exact fun x hx ↦ sub_eq_zero.mp ((closure_minimal hSub hClosed hx).2)
 
 /-- A feature projection from a mixed feature space is analytic. -/
@@ -359,7 +359,7 @@ private lemma MixedFeatureChart.existsPullbackFeatureLift {E : Type*}
     have hFeat : forget (monomialFeatureLift powers x) ∈ child.featureOpen :=
       (hForget x).symm ▸ child.mapsTo_featureOpen (hChildK hx)
     refine ⟨hFeat, Set.mem_iInter.mpr fun i ↦ ⟨hFeat, ?_⟩⟩
-    simpa only [Set.mem_preimage, Set.mem_setOf_eq, rawUnit, Function.comp_apply, hForget] using
+    simpa only [Set.mem_preimage, Set.mem_ofPred_eq, rawUnit, Function.comp_apply, hForget] using
       (factors i).unit_ne x (hChildK hx)
   have hRow (x) (hx : x ∈ closure D) (w : Fin parent.generalizedDim → ℝ) (hw : 0 ≤ w) :
       (∏ i, (child.eval x).1 i ^ w i) =
@@ -378,8 +378,8 @@ private lemma MixedFeatureChart.existsPullbackFeatureLift {E : Type*}
         have hSubst := monomialFeatureLift_comp (fun i ↦ (factors i).isZero)
           (child.enclosure_nonneg x (hChildK hx)) (fun i ↦ (factors i).exponent_nonneg) hw hUnit
         by_cases hk : ∃ i, (factors i).isZero = true ∧ w i ≠ 0
-        · simpa only [if_pos hk] using hSubst
-        · simpa only [if_neg hk, units, exponent] using hSubst
+        · simpa only [ite_eq_left hk] using hSubst
+        · simpa only [ite_eq_right hk, units, exponent] using hSubst
   let row (b : Fin parent.featureCount) (z : MixedAxes (Fin (Fintype.card A))
       (Fin child.ordinaryDim)) :=
     if ∃ i, (factors i).isZero = true ∧ parent.powers b i ≠ 0 then 0 else
@@ -389,9 +389,9 @@ private lemma MixedFeatureChart.existsPullbackFeatureLift {E : Type*}
     fun z ↦ (fun b ↦ row b z, (child.coordinates (forget z)).2)
   have hRowAnalytic (b : Fin parent.featureCount) (z) (hz : z ∈ P) : AnalyticAt ℝ (row b) z := by
     by_cases hk : ∃ i, (factors i).isZero = true ∧ parent.powers b i ≠ 0
-    · simp only [row, if_pos hk]
+    · simp only [row, ite_eq_left hk]
       exact analyticAt_const
-    · simp only [row, if_neg hk]
+    · simp only [row, ite_eq_right hk]
       exact (hUnits _ z hz).mul (analyticAt_mixedFeatureProjection (e (.inr b)) z)
   have hQ : AnalyticOnNhd ℝ Q P := by
     intro z hz
@@ -558,8 +558,8 @@ private lemma MixedFeatureChart.existsPullbackChartWithDims {E : Type*}
           simp only [hk, ite_true, mul_zero, ite_self, kill]
         · have hnk : ¬ ∃ i, (factors i).isZero = true ∧ f.exponent i ≠ 0 := hk
           by_cases fzero : f.isZero = true
-          · simp only [if_neg hk, if_pos fzero]
-          · simp only [if_neg hk, if_neg hnk, if_neg fzero, u, mul_assoc]
+          · simp only [ite_eq_right hk, ite_eq_left fzero]
+          · simp only [ite_eq_right hk, ite_eq_right hnk, ite_eq_right fzero, u, mul_assoc]
             rfl
   · -- Restore the scale by multiplying the residual factor and the pulled-back scale factor.
     intro test residual weight hweight factor heq
@@ -588,9 +588,9 @@ private lemma MixedFeatureChart.existsPullbackChartWithDims {E : Type*}
       have hProduct := (hRow x hxK weight hweight).2
       by_cases hk : kill
       · have hk' : ∃ i, (factors i).isZero = true ∧ weight i ≠ 0 := hk
-        simpa only [decide_eq_true hk, ite_true, if_pos hk'] using hProduct
+        simpa only [decide_eq_true hk, ite_true, ite_eq_left hk'] using hProduct
       · have hk' : ¬ ∃ i, (factors i).isZero = true ∧ weight i ≠ 0 := hk
-        simpa only [decide_eq_false hk, Bool.false_eq_true, ite_false, if_neg hk', exponent] using
+        simpa only [decide_eq_false hk, Bool.false_eq_true, ite_false, ite_eq_right hk', exponent] using
           hProduct
     exact ((congrArg test (hC x hxK)).trans (heq _ (hParent hxD))).trans (congrArg₂ (· * ·) hValue hScale)
 

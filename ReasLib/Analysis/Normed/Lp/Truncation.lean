@@ -28,7 +28,7 @@ noncomputable def truncate (T : ℕ) (v : ℕ → E) : lp (fun _ : ℕ ↦ E) 2 
     intro k hk
     by_contra h
     change ¬ k < T at h
-    simp only [Set.mem_setOf_eq, if_neg h, ne_eq, not_true_eq_false] at hk⟩
+    simp only [Set.mem_ofPred_eq, ite_eq_right h, ne_eq, not_true_eq_false] at hk⟩
 
 /-- A truncated sequence agrees with the input below the cutoff and is zero elsewhere. -/
 @[simp] theorem truncate_apply (T : ℕ) (v : ℕ → E) (k : ℕ) :

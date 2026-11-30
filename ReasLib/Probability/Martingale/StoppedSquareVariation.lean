@@ -501,7 +501,7 @@ private lemma truncatedStoppedCenteredPairwiseELpNorm_tendsto_zero
       eLpNorm f 2 μ = ENNReal.ofReal (ENNReal.toReal (eLpNorm f 2 μ)) := by
         exact (ENNReal.ofReal_toReal hf.eLpNorm_ne_top).symm
       _ = ENNReal.ofReal (lpNorm f 2 μ) := by
-        rw [toReal_eLpNorm hf.aestronglyMeasurable]
+        rw [toReal_eLpNorm]
       _ = ENNReal.ofReal (Real.sqrt (μ[fun ω ↦ f ω ^ 2])) := by
         rw [lpNorm_two_eq_sqrt_integral_sq hf]
       _ = ENNReal.ofReal
@@ -741,7 +741,7 @@ theorem integral_stoppedValue_eq_initial_of_squareVariation
         (𝓝 μ[fun ω ↦ stoppedValue X (fun ω ↦ (τ ω : ℕ∞)) ω - X 0 ω]) := by
     -- Apply continuity of the Bochner integral after the centered truncations converge in `L¹`.
     exact MeasureTheory.tendsto_integral_of_L1'
-      (fun ω ↦ stoppedValue X (fun ω ↦ (τ ω : ℕ∞)) ω - X 0 ω) hf_integrable.aestronglyMeasurable
+      (fun ω ↦ stoppedValue X (fun ω ↦ (τ ω : ℕ∞)) ω - X 0 ω)
       (Filter.Eventually.of_forall hSeq_integrable)
       (truncatedStoppedCentered_tendstoInL1 hX hXsq hτ hSquareVariationτ)
   have hCenteredZeroSeq :

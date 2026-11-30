@@ -1,12 +1,36 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 public section
 
 open MeasureTheory Set
 
 universe u v
+
+namespace MeasureTheory.Measure
+
+/-- The pushforward of a probability measure along an almost-everywhere measurable map
+is a probability measure. -/
+theorem isProbabilityMeasure_map {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+    {μ : Measure α} [IsProbabilityMeasure μ] {f : α → β}
+    (_hf : AEMeasurable f μ) : IsProbabilityMeasure (μ.map f) :=
+  inferInstance
+
+end MeasureTheory.Measure
+
+namespace MeasureTheory.ProbabilityMeasure
+
+/-- Push forward a probability measure using the almost-everywhere measurability
+proof to infer the map. -/
+noncomputable abbrev mapAEMeasurable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+    (μ : ProbabilityMeasure α) {f : α → β} (_hf : AEMeasurable f μ) :
+    ProbabilityMeasure β :=
+  μ.map f
+
+end MeasureTheory.ProbabilityMeasure
 
 namespace Measurable
 

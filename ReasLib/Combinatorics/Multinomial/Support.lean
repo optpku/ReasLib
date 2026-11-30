@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Combinatorics.Multinomial
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.Positivity

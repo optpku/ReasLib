@@ -25,7 +25,7 @@ namespace MeasureTheory.ProbabilityMeasure
 convolution power of `ν` with derived multiplier `(a n)⁻¹` and shift `-(a n)⁻¹ * b n`. -/
 abbrev normalizedConvolutionLaw
     (ν : ProbabilityMeasure ℝ) (a b : ℕ+ → ℝ) (n : ℕ+) : ProbabilityMeasure ℝ :=
-  map (ν ^ (n : ℕ)) (measurable_affineMap (a n)⁻¹ (-(a n)⁻¹ * b n)).aemeasurable
+  map (ν ^ (n : ℕ)) (fun x ↦ (a n)⁻¹ * x + -(a n)⁻¹ * b n)
 
 /-- The domain of attraction `Dom(μ)` is the set of probability laws `ν` on
 `ℝ` for which some positive affine normalization of the convolution powers of `ν` converges weakly
@@ -76,7 +76,7 @@ variable {μ ν : ProbabilityMeasure ℝ}
 exactly `μ`. -/
 lemma normalizedConvolutionLaw_eq_self_of_pow_eq_map
     {a d : ℕ+ → ℝ} (ha : ∀ n : ℕ+, 0 < a n)
-    (hpow : ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) (d n)).aemeasurable) :
+    (hpow : ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + d n)) :
     ∀ n : ℕ+, normalizedConvolutionLaw μ a d n = μ := by
   intro n
   simpa only [normalizedConvolutionLaw, neg_mul] using
@@ -88,31 +88,31 @@ lemma normalizedConvolutionLaw_mul
     {a b : ℕ+ → ℝ} (ha : ∀ n : ℕ+, 0 < a n) (k n : ℕ+) :
     normalizedConvolutionLaw ν a b (k * n) =
       map ((normalizedConvolutionLaw ν a b n) ^ (k : ℕ))
-        (measurable_affineMap (a n / a (k * n))
-          ((((k : ℝ) * b n) - b (k * n)) / a (k * n))).aemeasurable := by
+        (fun x ↦ (a n / a (k * n)) * x +
+          (((k : ℝ) * b n) - b (k * n)) / a (k * n)) := by
   have han_ne : a n ≠ 0 := ne_of_gt (ha n)
   have hakn_ne : a (k * n) ≠ 0 := ne_of_gt (ha (k * n))
   have hpow :
       ((normalizedConvolutionLaw ν a b n) ^ (k : ℕ)) =
         map (ν ^ ((k * n : ℕ)))
-          (measurable_affineMap (a n)⁻¹ (((k : ℝ) * (-(a n)⁻¹ * b n)))).aemeasurable := by
+          (fun x ↦ (a n)⁻¹ * x + (k : ℝ) * (-(a n)⁻¹ * b n)) := by
     -- first transport the `k`th convolution power through the time-`n`
     -- normalization, then collapse the iterated convolution power to time `k * n`.
     calc
       ((normalizedConvolutionLaw ν a b n) ^ (k : ℕ))
           = (map (ν ^ (n : ℕ))
-              (measurable_affineMap (a n)⁻¹ (-(a n)⁻¹ * b n)).aemeasurable) ^ (k : ℕ) := by
+              (fun x ↦ (a n)⁻¹ * x + -(a n)⁻¹ * b n)) ^ (k : ℕ) := by
               rfl
       _ = map ((ν ^ (n : ℕ)) ^ (k : ℕ))
-            (measurable_affineMap (a n)⁻¹ (((k : ℝ) * (-(a n)⁻¹ * b n)))).aemeasurable := by
+            (fun x ↦ (a n)⁻¹ * x + (k : ℝ) * (-(a n)⁻¹ * b n)) := by
               simpa using
                 pow_map_affine
                   (ν ^ (n : ℕ)) (a n)⁻¹ (-(a n)⁻¹ * b n) k
       _ = map (ν ^ ((n : ℕ) * (k : ℕ)))
-            (measurable_affineMap (a n)⁻¹ (((k : ℝ) * (-(a n)⁻¹ * b n)))).aemeasurable := by
+            (fun x ↦ (a n)⁻¹ * x + (k : ℝ) * (-(a n)⁻¹ * b n)) := by
               rw [← pow_mul]
       _ = map (ν ^ ((k * n : ℕ)))
-            (measurable_affineMap (a n)⁻¹ (((k : ℝ) * (-(a n)⁻¹ * b n)))).aemeasurable := by
+            (fun x ↦ (a n)⁻¹ * x + (k : ℝ) * (-(a n)⁻¹ * b n)) := by
               congr 1
               simp [Nat.mul_comm]
   apply ProbabilityMeasure.toMeasure_injective
@@ -134,8 +134,7 @@ lemma normalizedConvolutionLaw_mul
     dsimp
     field_simp [han_ne, hakn_ne]
     ring
-  rw [hcomp]
-  rfl
+  simp only [hcomp, PNat.mul_coe]
 
 /-- A non-Dirac real probability law is broadly stable if it is the weak limit of positively
 normalized convolution powers of a real probability law. -/
@@ -145,7 +144,7 @@ theorem isStableInBroadSense_of_mem_domainOfAttraction
   rcases (mem_domainOfAttraction_iff μ ν).1 hν with ⟨a, b, ha, hTendsto⟩
   have hAffineLimit :
       ∀ k : ℕ+, ∃ cLim dLim, 0 < cLim ∧
-        μ = map (μ ^ (k : ℕ)) (measurable_affineMap cLim dLim).aemeasurable := by
+        μ = map (μ ^ (k : ℕ)) (fun x ↦ cLim * x + dLim) := by
     intro k
     let ηs : ℕ+ → ProbabilityMeasure ℝ := fun n ↦ (normalizedConvolutionLaw ν a b n) ^ (k : ℕ)
     let ξs : ℕ+ → ProbabilityMeasure ℝ := fun n ↦ normalizedConvolutionLaw ν a b (k * n)
@@ -176,7 +175,7 @@ theorem isStableInBroadSense_of_mem_domainOfAttraction
       exact hTendsto.comp hmul
     have hfac :
         ∀ n : ℕ+, ξs n =
-          map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable := by
+          map (ηs n) (fun x ↦ c n * x + d n) := by
       intro n
       -- the block factorization rewrites time `k * n` as an affine image of the
       -- `k`th convolution power of the time-`n` normalization.

@@ -136,6 +136,6 @@ theorem ι_comp_hom (𝒰 : ULift.{u} (Ultrafilter ℕ)) :
     Sigma.ι (fun _ : ULift.{u} (Ultrafilter ℕ) =>
         Spec (.of (ULift.{u} (ZMod 2)))) 𝒰 ≫ hom.{u} =
       Spec.map (CommRingCat.ofHom (residue.{u} 𝒰.down)) := by
-  exact Sigma.ι_desc _ _
+  exact Sigma.ι_comp_desc _ _
 
 end AlgebraicGeometry.Scheme.UltrafilterCoprod

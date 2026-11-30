@@ -224,7 +224,7 @@ on the active index set `I`, with zero rows at all other appended indices. -/
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (I : Set (Fin m)) :
     Matrix (Fin (m + m)) (Fin n) ℝ := by
   classical
-  exact Fin.append A (fun i' j ↦ if i' ∈ I then -A i' j else 0)
+  exact Matrix.of (Fin.append (fun i j ↦ A i j) (fun i j ↦ if i ∈ I then -A i j else 0))
 
 /-- The doubled right-hand side retains `b` and appends its negation on the active index set `I`,
 with zero entries at all other appended indices. -/
@@ -237,6 +237,7 @@ with zero entries at all other appended indices. -/
 lemma activeConstraintFaceMatrix_castAdd
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (I : Set (Fin m)) (i : Fin m) :
     activeConstraintFaceMatrix A I (Fin.castAdd m i) = A i := by
+  funext j
   simp [activeConstraintFaceMatrix]
 
 /-- An appended auxiliary row indexed by `i ∈ I` is `-A i`. -/
@@ -244,7 +245,7 @@ lemma activeConstraintFaceMatrix_natAdd_of_mem
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (I : Set (Fin m)) (i : Fin m) (hi : i ∈ I) :
     activeConstraintFaceMatrix A I (Fin.natAdd m i) = -A i := by
   ext j
-  rw [activeConstraintFaceMatrix, Fin.append_right]
+  rw [activeConstraintFaceMatrix, Matrix.of_apply, Fin.append_right]
   simp [hi]
 
 /-- An appended auxiliary row indexed by `i ∉ I` is the zero row. -/
@@ -252,7 +253,7 @@ lemma activeConstraintFaceMatrix_natAdd_of_not_mem
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (I : Set (Fin m)) (i : Fin m) (hi : i ∉ I) :
     activeConstraintFaceMatrix A I (Fin.natAdd m i) = 0 := by
   ext j
-  rw [activeConstraintFaceMatrix, Fin.append_right]
+  rw [activeConstraintFaceMatrix, Matrix.of_apply, Fin.append_right]
   simp [hi]
 
 /-- An appended auxiliary row indexed by `i ∈ I` evaluates to the

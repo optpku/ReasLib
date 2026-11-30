@@ -6,6 +6,7 @@ Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b6274
 
 module
 
+import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Data.ZMod.Defs
@@ -74,7 +75,10 @@ theorem generator_relation (r : ℕ) (n : ℕ+) (i : ZMod n) :
     PresentedGroup.one_of_mem (Set.mem_range_self i)
   have h : ((List.range r).map fun j ↦ (PresentedGroup.of (i + j) : Group r n)).prod *
       (PresentedGroup.of (i + r) : Group r n)⁻¹ = 1 := by
-    simpa [relator, PresentedGroup.of, map_list_prod, Function.comp_def] using hrel
+    rw [relator, _root_.map_mul (PresentedGroup.mk (relators r n)),
+      _root_.map_inv (PresentedGroup.mk (relators r n)),
+      MonoidHom.map_list_prod (PresentedGroup.mk (relators r n)), List.map_map] at hrel
+    exact hrel
   have h' := congrArg (fun x : Group r n ↦ x * PresentedGroup.of (i + r)) h
   simpa [mul_assoc] using h'
 

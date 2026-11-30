@@ -223,7 +223,7 @@ theorem homEquiv.ofIso.symm_apply_ι {U : Eᵒᵖ ⥤ Type (max w d)}
         ((homEquiv.ofIso e a X V).symm f).app Delta =
       f ≫ V.map ((a.hom.app Delta u).down).op := by
   rw [homEquiv.ofIso.symm_apply]
-  exact Sigma.ι_desc _ u
+  exact Sigma.ι_comp_desc _ u
 
 /-- The equivalence up to index isomorphism is natural under postcomposition in the target
 presheaf. -/
@@ -294,7 +294,7 @@ theorem homEquiv.symm_apply_ι (X : C) (V : Eᵒᵖ ⥤ C)
         ((homEquiv e X V).symm f).app Delta =
       f ≫ V.map g.down.op := by
   rw [homEquiv.symm_apply]
-  exact Sigma.ι_desc _ g
+  exact Sigma.ι_comp_desc _ g
 
 /-- The Yoneda-indexed coproduct equivalence is natural under postcomposition in the target
 presheaf. -/

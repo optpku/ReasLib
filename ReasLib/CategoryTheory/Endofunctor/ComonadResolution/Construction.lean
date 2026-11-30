@@ -89,6 +89,8 @@ private theorem resolution_face_naturality {G H : Comonad C} (α : G ⟶ H)
       refine Fin.lastCases ?_ (fun j ↦ ?_) i
       · simp only [IteratedEndofunctor.face, Fin.lastCases_last]
         ext X
+        simp only [NatTrans.comp_app, Endofunctor.iterate.map.succ_app,
+          Endofunctor.iterate.map.zero, NatTrans.id_app]
         change (G.ε.app (G.obj X) ≫ 𝟙 _) ≫ (α.app X ≫ H.map (𝟙 X)) =
           (α.app (G.obj X) ≫ H.map (α.app X ≫ H.map (𝟙 X))) ≫
             (H.ε.app (H.obj X) ≫ 𝟙 _)
@@ -96,6 +98,8 @@ private theorem resolution_face_naturality {G H : Comonad C} (α : G ⟶ H)
         rw [Category.assoc, H.counit_naturality, ← Category.assoc, α.app_ε]
       · simp only [IteratedEndofunctor.face, Fin.lastCases_castSucc]
         ext X
+        simp only [NatTrans.comp_app, Endofunctor.iterate.map.succ_app,
+          Endofunctor.iterate.map.zero, NatTrans.id_app]
         change (G.map (G.ε.app X) ≫ 𝟙 _) ≫ (α.app X ≫ H.map (𝟙 X)) =
           (α.app (G.obj X) ≫ H.map (α.app X ≫ H.map (𝟙 X))) ≫
             (H.map (H.ε.app X) ≫ 𝟙 _)
@@ -106,6 +110,8 @@ private theorem resolution_face_naturality {G H : Comonad C} (α : G ⟶ H)
       refine Fin.lastCases ?_ (fun j ↦ ?_) i
       · simp only [IteratedEndofunctor.face, Fin.lastCases_last]
         ext X
+        simp only [NatTrans.comp_app]
+        erw [Endofunctor.iterate.map.succ_app α.toNatTrans (n + 2)]
         change (G.ε.app ((Endofunctor.iterate G.toFunctor (n + 2)).obj X) ≫ 𝟙 _) ≫
             (Endofunctor.iterate.map α.toNatTrans (n + 2)).app X =
           (α.app ((Endofunctor.iterate G.toFunctor (n + 2)).obj X) ≫
@@ -115,6 +121,9 @@ private theorem resolution_face_naturality {G H : Comonad C} (α : G ⟶ H)
         rw [Category.assoc, H.counit_naturality, ← Category.assoc, α.app_ε]
       · simp only [IteratedEndofunctor.face, Fin.lastCases_castSucc]
         ext X
+        simp only [NatTrans.comp_app]
+        erw [Endofunctor.iterate.map.succ_app α.toNatTrans (n + 1),
+          Endofunctor.iterate.map.succ_app α.toNatTrans (n + 2)]
         change G.map ((IteratedEndofunctor.face G.ε n j).app X) ≫
             (α.app ((Endofunctor.iterate G.toFunctor (n + 1)).obj X) ≫
               H.map ((Endofunctor.iterate.map α.toNatTrans (n + 1)).app X)) =
@@ -139,6 +148,8 @@ private theorem resolution_degeneracy_naturality {G H : Comonad C} (α : G ⟶ H
   induction n with
   | zero =>
       ext X
+      simp only [NatTrans.comp_app, Endofunctor.iterate.map.succ_app,
+        Endofunctor.iterate.map.zero, NatTrans.id_app]
       change G.δ.app X ≫
           (α.app (G.obj X) ≫ H.map (α.app X ≫ H.map (𝟙 X))) =
         (α.app X ≫ H.map (𝟙 X)) ≫ H.δ.app X
@@ -147,6 +158,10 @@ private theorem resolution_degeneracy_naturality {G H : Comonad C} (α : G ⟶ H
       refine Fin.lastCases ?_ (fun j ↦ ?_) i
       · simp only [IteratedEndofunctor.degeneracy, Fin.lastCases_last]
         ext X
+        simp only [NatTrans.comp_app]
+        erw [Endofunctor.iterate.map.succ_app α.toNatTrans (n + 1),
+          Endofunctor.iterate.map.succ_app α.toNatTrans (n + 2),
+          Endofunctor.iterate.map.succ_app α.toNatTrans (n + 1)]
         change (G.δ.app ((Endofunctor.iterate G.toFunctor (n + 1)).obj X) ≫ 𝟙 _) ≫
             (α.app (G.obj ((Endofunctor.iterate G.toFunctor (n + 1)).obj X)) ≫
               H.map (α.app ((Endofunctor.iterate G.toFunctor (n + 1)).obj X) ≫
@@ -158,6 +173,9 @@ private theorem resolution_degeneracy_naturality {G H : Comonad C} (α : G ⟶ H
         rw [← α.app_δ_assoc, ← H.delta_naturality, ← Category.assoc]
       · simp only [IteratedEndofunctor.degeneracy, Fin.lastCases_castSucc]
         ext X
+        simp only [NatTrans.comp_app]
+        erw [Endofunctor.iterate.map.succ_app α.toNatTrans (n + 1),
+          Endofunctor.iterate.map.succ_app α.toNatTrans (n + 2)]
         change G.map ((IteratedEndofunctor.degeneracy G.δ n j).app X) ≫
             (α.app ((Endofunctor.iterate G.toFunctor (n + 2)).obj X) ≫
               H.map ((Endofunctor.iterate.map α.toNatTrans (n + 2)).app X)) =

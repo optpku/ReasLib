@@ -79,13 +79,9 @@ theorem exists_suitable_neighborhood_subset
   refine ⟨V, fun y hy ↦ (hVsubsetI hy).2, hVpath, ?_⟩
   -- The inclusion of the open path component factors through the semilocal witness.
   change FundamentalGroup.map (j.comp i) ⟨x, V.mem⟩ = 1
-  calc
-    FundamentalGroup.map (j.comp i) ⟨x, V.mem⟩ =
-        (FundamentalGroup.map j ⟨x, U₀.mem⟩).comp (FundamentalGroup.map i ⟨x, V.mem⟩) :=
-      fundamentalGroupMap_comp i j ⟨x, V.mem⟩
-    _ = 1 := by
-      change FundamentalGroup.map j ⟨x, U₀.mem⟩ = 1 at hU₀
-      rw [hU₀, MonoidHom.one_comp]
+  have hcomp := fundamentalGroupMap_comp i j ⟨x, V.mem⟩
+  change FundamentalGroup.map j (i ⟨x, V.mem⟩) = 1 at hU₀
+  rw [hcomp, hU₀, MonoidHom.one_comp]
 
 /-- Every point of a locally path-connected, semilocally simply connected space has a suitable
 open neighborhood. -/
@@ -160,10 +156,10 @@ theorem pathClass_eq_of_paths
           g (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (c₁.trans c₂.symm))))
         htriv
     rw [FundamentalGroup.mapOfEq_rfl (f := i) base] at hloop_one
-    rw [FundamentalGroup.mapOfEq_apply] at hloop_one
+    rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl] at hloop_one
     rw [show (1 : FundamentalGroup B q.1) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl q.1)) by rfl] at hloop_one
-    exact hloop_one
+    exact congrArg (fun p : FundamentalGroup B q.1 ↦ p.toPath) hloop_one
   have hpaths :
       ((((mk c₁).map i).trans (((mk c₂).map i).symm)) : Path.Homotopic.Quotient q.1 q.1) =
         Path.Homotopic.Quotient.refl q.1 := by

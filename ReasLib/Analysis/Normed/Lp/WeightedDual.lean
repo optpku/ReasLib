@@ -9,7 +9,7 @@ module
 public import ReasLib.Analysis.Normed.Dual
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Operator.NNNorm
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
@@ -220,7 +220,7 @@ theorem dualNorm_compositeWeightedL2PiLpPairing_eq_sqrt_sum_invWeight_mul_sq
   have hS_nonempty : S.Nonempty := by
     refine ⟨0, ?_⟩
     refine ⟨0, ?_, ?_⟩
-    · simp [Set.mem_setOf_eq]
+    · simp [Set.mem_ofPred_eq]
     · simp [piDualPairing_apply]
   have hupper_bound :
       ∀ u : ∀ i, E i, √(∑ i, (ω i : ℝ) * ‖u i‖ ^ (2 : ℕ)) ≤ 1 → |piDualPairing v u| ≤ A := by

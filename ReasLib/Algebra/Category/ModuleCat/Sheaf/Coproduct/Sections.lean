@@ -35,7 +35,8 @@ universe u
 
 namespace SheafOfModules
 
-variable {X : TopCat.{u}} {𝒪 : X.Sheaf RingCat.{u}}
+variable {X : TopCat.{u}}
+  {𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
 
 namespace SectionFamily
 
@@ -113,7 +114,20 @@ theorem localSum_compatible :
   intro U V
   change (∐ M).val.map (Opens.infLELeft U.toOpens V.toOpens).op (localSum M s U) =
     (∐ M).val.map (Opens.infLERight U.toOpens V.toOpens).op (localSum M s V)
-  simp only [localSum, map_sum, PresheafOfModules.sections_property]
+  have restrict_localSum (T : FiniteOpen M s) {W : Opens X}
+      (f : op T.toOpens ⟶ op W) :
+      (∐ M).val.map f (localSum M s T) =
+        ∑ i ∈ T.active, (sectionsMap (Sigma.ι M i) (s i)).val (op W) := by
+    calc
+      (∐ M).val.map f (localSum M s T) =
+          ∑ i ∈ T.active,
+            (∐ M).val.map f ((sectionsMap (Sigma.ι M i) (s i)).val (op T.toOpens)) :=
+        map_sum ((∐ M).val.restrictₛₗ f)
+          (fun i ↦ (sectionsMap (Sigma.ι M i) (s i)).val (op T.toOpens)) T.active
+      _ = _ := Finset.sum_congr rfl fun i _ ↦
+        PresheafOfModules.sections_property (sectionsMap (Sigma.ι M i) (s i)) f
+  refine (restrict_localSum U (Opens.infLELeft U.toOpens V.toOpens).op).trans
+    (Eq.trans ?_ (restrict_localSum V (Opens.infLERight U.toOpens V.toOpens).op).symm)
   apply Finset.sum_congr_of_eq_on_inter
   · intro i _ hiV
     have hz := component_eval_eq_zero M s i (U.toOpens ⊓ V.toOpens) (by
@@ -121,14 +135,14 @@ theorem localSum_compatible :
       exact hiV ((FiniteOpen.mem_active_iff M s V i).mpr ⟨x, hx, hxUV.2⟩))
     change (Sigma.ι M i).val.app _ ((s i).val _) = 0
     rw [hz]
-    exact map_zero _
+    exact map_zero ((Sigma.ι M i).val.app (op (U.toOpens ⊓ V.toOpens))).hom
   · intro i _ hiU
     have hz := component_eval_eq_zero M s i (U.toOpens ⊓ V.toOpens) (by
       rintro ⟨x, hx, hxUV⟩
       exact hiU ((FiniteOpen.mem_active_iff M s U i).mpr ⟨x, hx, hxUV.1⟩))
     change (Sigma.ι M i).val.app _ ((s i).val _) = 0
     rw [hz]
-    exact map_zero _
+    exact map_zero ((Sigma.ι M i).val.app (op (U.toOpens ⊓ V.toOpens))).hom
   · intro i _ _
     rfl
 
@@ -162,13 +176,20 @@ theorem toCoproduct_eval_finiteOpen
   let t := (hP.isSheafPairwiseIntersections
     (fun U : FiniteOpen M s ↦ U.toOpens)).some
   let c := TopCat.Presheaf.IsCompatible.sectionPairwise (F := P) (localSum_compatible M s)
-  change P.map U.toTop.op
-    (P.map (eqToHom (le_antisymm (finiteOpen_cover M s hs)
-      (iSup_le fun U : FiniteOpen M s ↦ U.toTop.le))).op
-      (t.lift (Types.coneOfSection c.property) PUnit.unit)) = localSum M s U
-  rw [← ConcreteCategory.comp_apply, ← P.map_comp]
-  exact ConcreteCategory.congr_hom
-    (t.fac (Types.coneOfSection c.property) (op (Pairwise.single U))) PUnit.unit
+  let e : op (⨆ T : FiniteOpen M s, T.toOpens) ⟶ op (⊤ : Opens X) :=
+    (eqToHom (le_antisymm (finiteOpen_cover M s hs)
+      (iSup_le fun T : FiniteOpen M s ↦ T.toTop.le))).op
+  let restriction : op (⨆ T : FiniteOpen M s, T.toOpens) ⟶ op U.toOpens :=
+    ((Pairwise.cocone fun T : FiniteOpen M s ↦ T.toOpens).ι.app (Pairwise.single U)).op
+  let S := Types.coneOfSection c.property
+  let glued := t.lift S PUnit.unit
+  change P.map U.toTop.op (P.map e glued) = localSum M s U
+  have hrestriction : e ≫ U.toTop.op = restriction := Subsingleton.elim _ _
+  refine Eq.trans (b := P.map restriction glued) ?_ ?_
+  · rw [← types_comp_apply (P.map e) (P.map U.toTop.op) glued,
+      ← P.map_comp e U.toTop.op, hrestriction]
+  · have hfac := types_congr_hom (t.fac S (op (Pairwise.single U))) PUnit.unit
+    exact hfac
 
 /-- On any open with a specified finite set of active components, the locally finite coproduct
 section is the corresponding finite sum. -/
@@ -221,10 +242,10 @@ theorem project_toCoproduct [DecidableEq ι]
         if j = i then (s i).val (op U.toOpens) else 0 := by
     by_cases hji : j = i
     · subst j
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       change (sectionsMap (Sigma.π M i) (sectionsMap (Sigma.ι M i) (s i))).val _ = _
       rw [← sectionsMap_comp, Sigma.ι_π_eq_id, sectionsMap_id]
-    · rw [if_neg hji]
+    · rw [ite_eq_right hji]
       change (sectionsMap (Sigma.ι M j ≫ Sigma.π M i) (s j)).val _ = 0
       rw [Sigma.ι_π_of_ne M hji]
       rfl

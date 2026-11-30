@@ -158,7 +158,7 @@ theorem reflectedSoftThreshold_eq_two_smul_sub (ρ : ℝ) (x : H) :
     reflectedSoftThreshold ρ x = (2 : ℝ) • softThresholder ρ x - x := by
   rw [reflectedSoftThreshold_apply, softThresholder_apply]
   by_cases hx : ρ < ‖x‖
-  · rw [if_pos hx, if_pos hx]
+  · rw [ite_eq_left hx, ite_eq_left hx]
     have hout :
         (2 : ℝ) • ((1 - ρ / ‖x‖) • x) - x = (1 - 2 * ρ / ‖x‖) • x := by
       calc
@@ -172,7 +172,7 @@ theorem reflectedSoftThreshold_eq_two_smul_sub (ρ : ℝ) (x : H) :
             _ = ((2 - 2 * ρ / ‖x‖) - 1) • x := by rw [← sub_smul]
             _ = (1 - 2 * ρ / ‖x‖) • x := by ring_nf
     simpa using hout.symm
-  · rw [if_neg hx, if_neg hx]
+  · rw [ite_eq_right hx, ite_eq_right hx]
     simp
 
 private theorem radialHardThreshold_fixed_iff (ρ α : ℝ) (hα1 : α < 1) (y : H) :
@@ -186,7 +186,7 @@ private theorem radialHardThreshold_fixed_iff (ρ α : ℝ) (hα1 : α < 1) (y :
           (α - 1) • y = α • y - y := by
             rw [sub_smul, one_smul]
           _ = radialHardThreshold ρ α y - y := by
-            rw [radialHardThreshold_apply, if_pos hyρ]
+            rw [radialHardThreshold_apply, ite_eq_left hyρ]
           _ = 0 := by
             rw [hy, sub_self]
       have hαne : α - 1 ≠ 0 := sub_ne_zero.mpr hα1.ne
@@ -194,7 +194,7 @@ private theorem radialHardThreshold_fixed_iff (ρ α : ℝ) (hα1 : α < 1) (y :
       · exact False.elim (hαne hzero)
       · exact hyzero
     · -- On the inner branch the operator value is `0`.
-      rw [radialHardThreshold_apply, if_neg hyρ] at hy
+      rw [radialHardThreshold_apply, ite_eq_right hyρ] at hy
       simpa using hy.symm
   · intro hy
     -- The origin is trivially fixed.
@@ -205,14 +205,14 @@ private theorem norm_radialHardThreshold_le (ρ α : ℝ) (hα0 : 0 ≤ α) (hα
     ‖radialHardThreshold ρ α x‖ ≤ ‖x‖ := by
   by_cases hx : ρ < ‖x‖
   · -- Outside the ball, the operator just scales by a factor in `[0,1]`.
-    rw [radialHardThreshold_apply, if_pos hx]
+    rw [radialHardThreshold_apply, ite_eq_left hx]
     calc
       ‖α • x‖ = α * ‖x‖ := by
         rw [norm_smul, Real.norm_of_nonneg hα0]
       _ ≤ ‖x‖ := by
         nlinarith [norm_nonneg x]
   · -- Inside the ball, the operator vanishes.
-    rw [radialHardThreshold_apply, if_neg hx]
+    rw [radialHardThreshold_apply, ite_eq_right hx]
     simp
 
 /-- In a complete real inner product space, the soft thresholder at a positive level is firmly
@@ -268,9 +268,9 @@ theorem radialHardThreshold_not_nonexpansive [Nontrivial H]
     rw [hu]
     exact lt_irrefl ρ
   have hTu : radialHardThreshold ρ α u = 0 := by
-    rw [radialHardThreshold_apply, if_neg hu_branch]
+    rw [radialHardThreshold_apply, ite_eq_right hu_branch]
   have hTv : radialHardThreshold ρ α v = α • v := by
-    rw [radialHardThreshold_apply, if_pos hv_branch]
+    rw [radialHardThreshold_apply, ite_eq_left hv_branch]
   have hdist := hLip.dist_le_mul u v
   -- The chosen radial pair crosses the threshold, so the operator jump is too large.
   rw [NNReal.coe_one, one_mul, hTu, hTv, dist_eq_norm, dist_eq_norm] at hdist
@@ -308,9 +308,9 @@ theorem radialHardThreshold_not_quasinonexpansive_at_one [Nontrivial H] (ρ : �
     rw [norm_smul, Real.norm_of_nonneg (by positivity), hx]
     nlinarith [hρ]
   have hTx : radialHardThreshold ρ 1 x = 0 := by
-    rw [radialHardThreshold_apply, if_neg hx_branch]
+    rw [radialHardThreshold_apply, ite_eq_right hx_branch]
   have hTy : radialHardThreshold ρ 1 y = y := by
-    rw [radialHardThreshold_apply, if_pos hy_branch]
+    rw [radialHardThreshold_apply, ite_eq_left hy_branch]
     simp [y]
   have hineq := hQ x (Set.mem_univ x) y (mem_fixedPointSetOn_iff.mpr ⟨Set.mem_univ y, hTy⟩)
   -- The inside-ball point and the fixed point at radius `2ρ` violate quasinonexpansiveness.
@@ -355,9 +355,9 @@ theorem reflectedSoftThreshold_not_firmlyNonexpansive [Nontrivial H] (ρ : ℝ) 
     rw [norm_neg, hu]
     exact lt_irrefl ρ
   have hTu : reflectedSoftThreshold ρ u = -u := by
-    rw [reflectedSoftThreshold_apply, if_neg hu_branch]
+    rw [reflectedSoftThreshold_apply, ite_eq_right hu_branch]
   have hTv : reflectedSoftThreshold ρ (-u) = u := by
-    rw [reflectedSoftThreshold_apply, if_neg hv_branch]
+    rw [reflectedSoftThreshold_apply, ite_eq_right hv_branch]
     simp
   have hineq := hFirm u (-u)
   -- On antipodal boundary points the firm inequality becomes impossible.

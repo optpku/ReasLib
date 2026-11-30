@@ -19,7 +19,7 @@ open unitInterval
 /-- The law of `n` independent Boolean trials with common success probability `p`. -/
 @[expose] noncomputable def bernoulliProductMeasure (n : ℕ) (p : ↑I) : Measure (Fin n → Bool) :=
   Measure.pi fun _ : Fin n ↦
-    (PMF.bernoulli (toNNReal p) p.2.2).toMeasure
+    bernoulliMeasure true false p
 
 /-- Reflection on `[0,1]` rewrites the complementary Bernoulli mass as
 the reflected parameter `σ p`. -/
@@ -33,18 +33,29 @@ private lemma one_sub_toNNReal_eq_toNNReal_symm (p : ↑I) :
 parameter `p ∈ [0,1]`. -/
 private lemma measurable_bernoulliAtom (b : Bool) :
     Measurable
-      (fun p : ↑I ↦ ((PMF.bernoulli (toNNReal p) p.2.2).toMeasure) {b}) := by
+      (fun p : ↑I ↦ bernoulliMeasure true false p {b}) := by
+  have hatom :
+      (fun p : ↑I ↦ bernoulliMeasure true false p {b}) =
+        (fun p : ↑I ↦ _root_.cond b (↑(toNNReal p) : ℝ≥0∞) ↑((1 - toNNReal p) : NNReal)) := by
+    classical
+    funext p
+    cases b with
+    | false =>
+        simpa [Bool.cond_false, one_sub_toNNReal_eq_toNNReal_symm] using
+          (bernoulliMeasure_apply (x := true) (y := false) p (measurableSet_singleton false))
+    | true =>
+        simpa [Bool.cond_true] using
+          (bernoulliMeasure_apply (x := true) (y := false) p (measurableSet_singleton true))
+  rw [hatom]
   cases b with
   | false =>
       -- Rewrite the `false` atom through the reflection `σ` so that only `toNNReal` remains.
-      simpa only [PMF.toMeasure_apply_singleton, measurableSet_singleton, PMF.bernoulli_apply,
-        Bool.cond_false, one_sub_toNNReal_eq_toNNReal_symm, Function.comp_def] using
+      simpa only [Bool.cond_false, one_sub_toNNReal_eq_toNNReal_symm, Function.comp_def] using
         (measurable_coe_nnreal_ennreal.comp
           (unitInterval.toNNReal_continuous.measurable.comp unitInterval.measurable_symm))
   | true =>
       -- The `true` atom is exactly the parameter `p`.
-      simpa only [PMF.toMeasure_apply_singleton, measurableSet_singleton, PMF.bernoulli_apply,
-        Bool.cond_true, Function.comp_def] using
+      simpa only [Bool.cond_true, Function.comp_def] using
         (measurable_coe_nnreal_ennreal.comp unitInterval.toNNReal_continuous.measurable)
 
 /-- The mass of each singleton in `{0,1}^n` is a measurable function of
@@ -91,7 +102,7 @@ with success probability `p`. -/
 theorem Kernel.bernoulliProduct_apply (n : ℕ) (p : ↑I) :
     Kernel.bernoulliProduct n p =
       Measure.pi fun _ : Fin n ↦
-        (PMF.bernoulli (toNNReal p) p.2.2).toMeasure :=
+        bernoulliMeasure true false p :=
   rfl
 
 /-- The joint measure obtained by choosing a uniform parameter `p ∈ [0,1]`
@@ -109,7 +120,7 @@ instance Kernel.isMarkovKernel_bernoulliProduct (n : ℕ) :
   simpa [Kernel.bernoulliProduct_apply] using
     (inferInstance : IsProbabilityMeasure
       (Measure.pi fun _ : Fin n ↦
-        (PMF.bernoulli (toNNReal p) p.2.2).toMeasure))
+        bernoulliMeasure true false p))
 
 /-- The first coordinate under the joint mixture law is uniformly distributed on `[0,1]`. -/
 -- Proof sketch: The first marginal of a composition-product `μ ⊗ₘ κ` is `μ`, so the first
@@ -157,7 +168,7 @@ theorem condDistrib_ae_eq_bernoulliProduct
       (hcond_marg :
         ∀ i : Fin n,
           (condDistrib Y X P).map (Function.eval i) =ᵐ[P.map X]
-            fun x ↦ (PMF.bernoulli (toNNReal x) x.2.2).toMeasure),
+            fun x ↦ bernoulliMeasure true false x),
       condDistrib Y X P =ᵐ[volume] Kernel.bernoulliProduct n := by
   -- Local instance justification (defeq pin): HasLaw X volume P supplies the same IsFiniteMeasure P when the proof re-elaborates condDistrib.
   letI : IsProbabilityMeasure P := hX_law.isProbabilityMeasure
@@ -209,8 +220,7 @@ theorem condDistrib_ae_eq_bernoulliProduct
           ∀ᵐ x ∂P.map X,
             ∀ i : Fin n,
               (κ.map (Function.eval i) x) ({y i} : Set Bool) =
-                ((PMF.bernoulli (toNNReal x) x.2.2).toMeasure)
-                  ({y i} : Set Bool) := by
+                bernoulliMeasure true false x ({y i} : Set Bool) := by
         refine ae_all_iff.2 fun i ↦ ?_
         exact (hcond_marg i).mono fun x hx ↦
           congrArg (fun μ : Measure Bool ↦ μ ({y i} : Set Bool)) hx
@@ -220,24 +230,21 @@ theorem condDistrib_ae_eq_bernoulliProduct
       have hprod :
           (∏ i : Fin n, (κ.map (Function.eval i) x) ({y i} : Set Bool)) =
             ∏ i : Fin n,
-              ((PMF.bernoulli (toNNReal x) x.2.2).toMeasure)
-                ({y i} : Set Bool) := by
+              bernoulliMeasure true false x ({y i} : Set Bool) := by
         refine Finset.prod_congr rfl ?_
         intro i hi
         exact hx_marg i
       have hcoin :
           (Kernel.bernoulliProduct n x) ({y} : Set (Fin n → Bool)) =
             ∏ i : Fin n,
-              ((PMF.bernoulli (toNNReal x) x.2.2).toMeasure)
-                ({y i} : Set Bool) := by
+              bernoulliMeasure true false x ({y i} : Set Bool) := by
         rw [Kernel.bernoulliProduct_apply, Measure.pi_singleton]
       calc
         κ x ({y} : Set (Fin n → Bool)) =
             ∏ i : Fin n, (κ.map (Function.eval i) x) ({y i} : Set Bool) := hx_factor
         _ =
             ∏ i : Fin n,
-              ((PMF.bernoulli (toNNReal x) x.2.2).toMeasure)
-                ({y i} : Set Bool) := hprod
+              bernoulliMeasure true false x ({y i} : Set Bool) := hprod
         _ = (Kernel.bernoulliProduct n x) ({y} : Set (Fin n → Bool)) := hcoin.symm
     filter_upwards [hsingleton] with x hx
     -- On the finite codomain `Fin n → Bool`, equality of all singleton masses determines the
@@ -258,7 +265,7 @@ theorem condDistrib_ae_eq_bernoulliProduct_apply
       (hcond_marg :
         ∀ i : Fin n,
           (condDistrib Y X P).map (Function.eval i) =ᵐ[P.map X]
-            fun x ↦ (PMF.bernoulli (toNNReal x) x.2.2).toMeasure),
+            fun x ↦ bernoulliMeasure true false x),
       ∀ᵐ x ∂volume, condDistrib Y X P x = Kernel.bernoulliProduct n x := by
   intro hcond_indep hcond_marg
   exact condDistrib_ae_eq_bernoulliProduct n P hX_law hcond_indep hcond_marg

@@ -112,7 +112,8 @@ theorem memIntrinsicInterior_graphOn
   have hmem :
       xz ∈ (((LinearMap.graph A).toAffineSubspace : AffineSubspace ℝ (E × V)) : Set (E × V)) := by
     -- Rewrite the set-theoretic graph as the carrier of the linear graph submodule.
-    simpa [graphOn_eq_linearMap_graph A, hgraph_set] using hxz
+    rw [graphOn_eq_linearMap_graph A, hgraph_set] at hxz
+    exact hxz
   -- Rewrite the target set to the affine-subspace carrier and then apply the affine-subspace API.
   rw [graphOn_eq_linearMap_graph A, hgraph_set]
   exact mem_intrinsicInterior_affineSubspace ((LinearMap.graph A).toAffineSubspace) hmem

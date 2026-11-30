@@ -43,8 +43,9 @@ theorem eq_mul_colon_iff_le
     I = J * (I.colon J) ↔ I ≤ J := by
   constructor
   · intro h
-    rw [h]
-    exact Ideal.mul_le_right
+    calc
+      I = J * (I.colon J) := h
+      _ ≤ J := Ideal.mul_le_left (I := J) (J := I.colon J)
   · exact Ideal.IsPrincipal.eq_mul_colon_of_le hJ
 
 end Ideal.IsPrincipal

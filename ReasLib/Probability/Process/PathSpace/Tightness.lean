@@ -31,8 +31,7 @@ open scoped BrownianPathSpace
 @[expose] def initial_value_laws_tight {ι : Type u}
     (P : ι → ProbabilityMeasure BrownianPathSpace) : Prop :=
   IsTightMeasureSet (Set.range fun i ↦
-    (((P i).map (continuous_eval_const (0 : NNReal)).aemeasurable : ProbabilityMeasure ℝ) :
-      Measure ℝ))
+    (((P i).map (fun ω ↦ ω 0) : ProbabilityMeasure ℝ) : Measure ℝ))
 
 /-- The initial-value laws are tight iff for each positive error `ε` there is a positive
 `K` such that `P_i {|ω(0)| > K} ≤ ε` for every `i`. -/
@@ -77,10 +76,10 @@ theorem BrownianPathSpace.initial_value_laws_tight_iff {ι : Type u}
       exact hxNotBall hxBall
     -- Rewrite the pushforward tail event back to the path-space event at time `0`.
     have hTailBound :
-        (((P i).map (hEvalMeas i) : ProbabilityMeasure ℝ) : Measure ℝ) {x : ℝ | K < |x|}
+        (((P i).map evalZero : ProbabilityMeasure ℝ) : Measure ℝ) {x : ℝ | K < |x|}
           ≤ (ε : ℝ≥0∞) := calc
-            (((P i).map (hEvalMeas i) : ProbabilityMeasure ℝ) : Measure ℝ) {x : ℝ | K < |x|}
-                ≤ (((P i).map (hEvalMeas i) : ProbabilityMeasure ℝ) : Measure ℝ) Aᶜ := by
+            (((P i).map evalZero : ProbabilityMeasure ℝ) : Measure ℝ) {x : ℝ | K < |x|}
+                ≤ (((P i).map evalZero : ProbabilityMeasure ℝ) : Measure ℝ) Aᶜ := by
                     exact measure_mono hTail_sub_compl
             _ ≤ (ε : ℝ≥0∞) := hACompl _ ⟨i, rfl⟩
     apply ENNReal.coe_le_coe.mp
@@ -106,7 +105,7 @@ theorem BrownianPathSpace.initial_value_laws_tight_iff {ι : Type u}
         ext x
         simp [Metric.mem_closedBall, dist_eq_norm, Real.norm_eq_abs, not_le]
       have hBallCompl :
-          (((P i).map (hEvalMeas i) : ProbabilityMeasure ℝ) : Measure ℝ)
+          (((P i).map evalZero : ProbabilityMeasure ℝ) : Measure ℝ)
               (Metric.closedBall (0 : ℝ) K)ᶜ =
             (P i {ω | K < |ω 0|} : ℝ≥0∞) := by
         rw [hSet, ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure]
@@ -312,7 +311,7 @@ private lemma BrownianPathSpace.isClosedEmbedding_toUniformOnFun :
       IsClosed
         {f : UniformOnFun NNReal ℝ {K : Set NNReal | IsCompact K} |
           Continuous (UniformOnFun.toFun {K : Set NNReal | IsCompact K} f)}
-    exact UniformOnFun.isClosed_setOf_continuous
+    exact UniformOnFun.isClosed_setOfPred_continuous
       (𝔖 := {K : Set NNReal | IsCompact K}) (β := ℝ)
       CompactlyCoherentSpace.isCoherentWith
 

@@ -1001,8 +1001,8 @@ lemma restartScaledFactorPowLeHalfRpow
     have hkappa_pos : 0 < κ(PosReal.toNNReal Lf, σ) := by
       rw [condition_number_eq]
       exact div_pos (PosReal.coe_pos Lf) (PosReal.coe_pos σ)
-    dsimp [q]
-    exact div_nonneg (by positivity) (by positivity)
+    dsimp only [q]
+    exact div_nonneg (mul_nonneg (by norm_num) hkappa_pos.le) (by positivity)
   have hfactor :
       q ≤ (1 / 2 : ℝ) ^ (((N : ℕ) : ℝ) / s) := by
     -- First control one restart cycle by the half-base real-exponent benchmark.

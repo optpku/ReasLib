@@ -117,7 +117,7 @@ theorem blockSupply_eq_after_prefix {m ℓ : ℕ} (c : LagWeights ℓ) (b : Fin 
   intro i _
   have hi : i.val + 1 ≤ k := by have := i.isLt; omega
   have hprev : 0 < k - (i.val + 1) := by have := i.isLt; omega
-  simp only [lagSupply, zeroDelay, if_pos hi, hx _ hk0, hg _ hk0,
+  simp only [lagSupply, zeroDelay, ite_eq_left hi, hx _ hk0, hg _ hk0,
     hx _ hprev, hg _ hprev]
 
 /-- The coefficient of the graph height remaining after summing lag differences. -/

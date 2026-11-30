@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Algebra.Ring.Pi
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Spectrum.Prime.Defs

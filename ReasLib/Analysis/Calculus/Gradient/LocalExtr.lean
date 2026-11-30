@@ -45,7 +45,7 @@ lemma mirrorDescentGradientNonnegOfIsMinOn
     (hmin : IsMinOn F C a)
     (hderiv : HasFDerivWithinAt F ((InnerProductSpace.toDual ℝ E) grad) C a) :
     0 ≤ inner ℝ grad (u - a) := by
-  have hlocal : IsLocalMinOn F C a := hmin.localize
+  have hlocal : IsLocalMinOn F C a := hmin.isLocalMinOn
   have hsegment : segment ℝ a u ⊆ C := hC.segment_subset ha hu
   have hdir : u - a ∈ posTangentConeAt C a :=
     sub_mem_posTangentConeAt_of_segment_subset hsegment

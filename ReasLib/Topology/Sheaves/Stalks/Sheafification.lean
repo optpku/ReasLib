@@ -47,11 +47,9 @@ noncomputable def toSkyscraper (F : X.Presheaf C) (x : X) :
 private theorem toSkyscraper_unit (F : X.Presheaf C) (x : X) :
     toSheafify (Opens.grothendieckTopology X) F ≫ (toSkyscraper F x).hom =
       (TopCat.Sheaf.Skyscraper.presheafStalkAdjunction x).unit.app F := by
-  have h := ((sheafificationAdjunction (Opens.grothendieckTopology X) C).homEquiv F
-    (TopCat.Sheaf.Skyscraper.atPoint x (F.stalk x))).apply_symm_apply
-      ((TopCat.Sheaf.Skyscraper.presheafStalkAdjunction x).unit.app F)
-  rw [Adjunction.homEquiv_apply] at h
-  exact h
+  exact toSheafify_sheafifyLift (Opens.grothendieckTopology X)
+    ((TopCat.Sheaf.Skyscraper.presheafStalkAdjunction x).unit.app F)
+    (TopCat.Sheaf.Skyscraper.atPoint x (F.stalk x)).property
 
 /-- The canonical map from a presheaf stalk to the stalk of its sheafification. -/
 @[stacks 007Z "sheafification stalk comparison"]

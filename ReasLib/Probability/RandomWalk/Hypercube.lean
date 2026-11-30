@@ -8,6 +8,7 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Kernel.Irreducible
+public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Probability.Kernel.Matrix.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -47,7 +48,7 @@ flipping exactly one coordinate. -/
 
 /-- The uniform distribution on the finite hypercube `{0,1}^N`. -/
 @[expose] def uniformDistribution (N : ℕ) : ProbabilityMeasure (Vertex N) :=
-  ⟨(PMF.uniformOfFintype (Vertex N)).toMeasure, inferInstance⟩
+  ⟨(PMF.uniformOnFintype (Vertex N)).toMeasure, inferInstance⟩
 
 
 section LazyHypercube
@@ -112,16 +113,16 @@ theorem lazyTransitionMatrix_symm (x y : Vertex N) :
   · have hyx : x ≠ y := by simpa [eq_comm] using hxy
     -- Proof comment: off the diagonal, both entries are sums over the same flip indices, and
     -- `y = flipAt x i` is equivalent to `x = flipAt y i`.
-    rw [lazyTransitionMatrix, lazyTransitionMatrix, if_neg hxy, if_neg hyx]
+    rw [lazyTransitionMatrix, lazyTransitionMatrix, ite_eq_right hxy, ite_eq_right hyx]
     apply Finset.sum_congr rfl
     intro i hi
     by_cases hyi : y = flipAt x i
     · have hxi : x = flipAt y i := (hypercubeFlipAt_eq_iff (N := N) x y i).mp hyi
-      rw [if_pos hyi, if_pos hxi]
+      rw [ite_eq_left hyi, ite_eq_left hxi]
     · have hxi : ¬ x = flipAt y i := by
         intro hxi
         exact hyi ((hypercubeFlipAt_eq_iff (N := N) x y i).mpr hxi)
-      rw [if_neg hyi, if_neg hxi]
+      rw [ite_eq_right hyi, ite_eq_right hxi]
 
 /-- The ordered list of all hypercube coordinates. -/
 private def hypercubeAllCoords : List (Fin N) :=
@@ -202,7 +203,7 @@ private theorem hypercubeLazyKernel_singleton_pos_flip (x : Vertex N) (i : Fin N
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   rw [discreteMatrixKernel_apply_singleton]
   simp_rw [lazyTransitionMatrix]
-  rw [if_neg (flipAt_ne_self (N := N) x i)]
+  rw [ite_eq_right (flipAt_ne_self (N := N) x i)]
   have hsum :
       ∑ j : Fin N,
         (if flipAt x i = flipAt x j then
@@ -232,9 +233,9 @@ theorem uniformDistribution_apply_singleton (x : Vertex N) :
       (Fintype.card (Vertex N) : ℝ≥0∞)⁻¹ := by
   -- Proof comment: unfold the uniform distribution and evaluate the underlying PMF on the
   -- singleton `{x}`.
-  change ((PMF.uniformOfFintype (Vertex N)).toMeasure) {x} =
+  change ((PMF.uniformOnFintype (Vertex N)).toMeasure) {x} =
     (Fintype.card (Vertex N) : ℝ≥0∞)⁻¹
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton x), PMF.uniformOfFintype_apply]
+  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton x), PMF.uniformOnFintype_apply]
 
 -- Proof sketch: for each fixed `x`, there are exactly `N` one-coordinate flips of `x`, each with
 -- mass `(1 - ε) / N`, and together with the self-loop mass `ε` these contributions sum to `1`.
@@ -392,7 +393,7 @@ theorem lazyKernel_isAperiodic :
   have hself : 1 ∈ positiveTransitionStepSet (lazyKernel N ε) x x := by
     rw [mem_positiveTransitionStepSet_iff]
     have hselfMass : 0 < lazyKernel N ε x ({x} : Set (Vertex N)) := by
-      rw [discreteMatrixKernel_apply_singleton, lazyTransitionMatrix, if_pos rfl]
+      rw [discreteMatrixKernel_apply_singleton, lazyTransitionMatrix, ite_eq_left rfl]
       exact ENNReal.ofReal_pos.mpr ε.2.1
     simpa [pow_one] using hselfMass
   exact Nat.dvd_one.mp

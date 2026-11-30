@@ -40,7 +40,7 @@ variable [hRpSh : Algebra (Localization.AtPrime p) Sh]
 variable [hSqSh : Algebra (Localization.AtPrime q) Sh]
 variable [hSh : IsHenselizationOf (Localization.AtPrime q) Sh]
 variable [hRpSq : Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-variable [hAtPrimeAlgebra : Localization.AtPrime.IsLiesOverAlgebra p q]
+variable [hAtPrimeAlgebra : IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)]
 variable [hTowerRRh : IsScalarTower R (Localization.AtPrime p) Rh]
 variable [hTowerRSh : IsScalarTower R (Localization.AtPrime p) Sh]
 variable [hTowerRpSqSh :

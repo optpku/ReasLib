@@ -65,16 +65,11 @@ instance instAddCommGroup : AddCommGroup (InternalHom N P) :=
 
 /-- The base-ring module structure transported from the homogeneous-map direct sum. -/
 instance instModuleBase : Module R (InternalHom N P) :=
-  (equiv (N := N) (P := P)).module R
+  (equiv (N := N) (P := P)).addEquiv.module R
 
 /-- The wrapped graded internal Hom is linearly equivalent to its homogeneous-map direct sum. -/
-def linearEquiv : InternalHom N P ≃ₗ[R] Right.Hom N.toRight P where
-  toFun := InternalHom.toHom
-  invFun := ofHom
-  map_add' := fun _ _ ↦ rfl
-  map_smul' := fun _ _ ↦ rfl
-  left_inv := fun _ ↦ rfl
-  right_inv := fun _ ↦ rfl
+def linearEquiv : InternalHom N P ≃ₗ[R] Right.Hom N.toRight P :=
+  (equiv (N := N) (P := P)).addEquiv.linearEquiv R
 
 /-- Forget the finite homogeneous decomposition and observe a graded internal-Hom element as its
 underlying right-linear map. -/

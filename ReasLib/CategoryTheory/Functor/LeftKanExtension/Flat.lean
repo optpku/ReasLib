@@ -9,7 +9,7 @@ module
 public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
-public import Mathlib.Logic.UnivLE
+public import Mathlib.Basic.UnivLE
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

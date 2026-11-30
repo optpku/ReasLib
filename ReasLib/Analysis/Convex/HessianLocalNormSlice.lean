@@ -48,7 +48,7 @@ along the line `t ↦ x + t • h`, restricted to parameters where the shifted p
 and the quadratic form is positive. -/
 @[expose] def associatedUnivariateFunction (dom : Set E) (f : E → ℝ) (x h : E) :
     associatedUnivariateFunctionDomain dom f x h → ℝ :=
-  (associatedUnivariateFunctionDomain dom f x h).restrict
+  (associatedUnivariateFunctionDomain dom f x h).domRestrict
     (directionalSlice (fun y ↦ 1 / ConvexAnalysis.hessianLocalNorm f y h) x h)
 
 /-- Evaluating the restricted slice gives the reciprocal of the Hessian local norm of `h`

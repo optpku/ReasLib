@@ -24,7 +24,7 @@ theorem inequality_comp_affineMap
     0 ≤ f (g y) + f (g x) + inner ℝ (g.linear.adjoint h) (y - x) := by
   have hineq := hf.inequality (x := g x) (y := g y) hx hy hh
   have hgsub : g y - g x = g.linear (y - x) := by
-    simpa using (g.linearMap_vsub y x).symm
+    simpa using (g.linear_apply_vsub y x).symm
   have hinner : inner ℝ h (g y - g x) = inner ℝ (g.linear.adjoint h) (y - x) := by
     rw [hgsub, ← g.linear.adjoint_inner_left]
   simpa only [hinner] using hineq

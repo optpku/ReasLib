@@ -142,7 +142,10 @@ private theorem regularizedPowerBarrier_directionalSlice_deriv
     have hpow :
         HasDerivAt (fun s : ℝ ↦ (u * s + x) ^ (2 : ℕ))
           (2 * (u * t + x) * u) t := by
-      simpa using hlin.fun_pow 2
+      have hcoeff :
+          2 * (u * t + x) * u = u * (u * t + x) + (u * t + x) * u := by ring
+      rw [hcoeff]
+      simpa only [pow_two] using hlin.fun_mul hlin
     have hscale : (1 / 2 : ℝ) * (2 * (u * t + x) * u) = u * (u * t + x) := by ring
     rw [← hscale]
     exact hpow.const_mul (1 / 2 : ℝ)

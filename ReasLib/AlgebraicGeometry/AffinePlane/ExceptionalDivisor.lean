@@ -121,10 +121,14 @@ theorem originIdealResidueFieldToBase_comp_fromBase (k : Type u) [Field k] :
       (RingHom.kerLift_injective (PuncturedAffineSpace.evalAtOrigin (Fin 2) k))
       (algebraMap (coordinateRing k ⧸ (origin k).asIdeal) ((origin k).asIdeal.ResidueField)
         (Ideal.Quotient.mk (origin k).asIdeal (algebraMap k (coordinateRing k) r))) = r
-  rw [IsFractionRing.lift_algebraMap]
-  change PuncturedAffineSpace.evalAtOriginAlgHom (Fin 2) k
-    (algebraMap k (coordinateRing k) r) = r
-  exact (PuncturedAffineSpace.evalAtOriginAlgHom (Fin 2) k).commutes r
+  exact (IsFractionRing.lift_algebraMap
+    (A := coordinateRing k ⧸ (origin k).asIdeal) (K := (origin k).asIdeal.ResidueField)
+    (g := RingHom.kerLift (PuncturedAffineSpace.evalAtOrigin (Fin 2) k))
+    (RingHom.kerLift_injective (PuncturedAffineSpace.evalAtOrigin (Fin 2) k))
+    (Ideal.Quotient.mk (origin k).asIdeal (algebraMap k (coordinateRing k) r))).trans
+    ((RingHom.kerLift_mk (PuncturedAffineSpace.evalAtOrigin (Fin 2) k)
+      (algebraMap k (coordinateRing k) r)).trans
+      ((PuncturedAffineSpace.evalAtOriginAlgHom (Fin 2) k).commutes r))
 
 /-- Sending a residue-field element to `k` and then back is the identity on the residue field. -/
 theorem originIdealResidueFieldFromBase_comp_toBase (k : Type u) [Field k] :

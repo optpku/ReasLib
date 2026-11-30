@@ -116,7 +116,7 @@ theorem exists_presentation :
         simp [P]
       _ =
           ((MvPolynomial.universalFactorizationMapPresentation R (m + k) m k rfl).toPresentation).dimension := by
-        simp [P₀]
+        simp only [Algebra.Presentation.dimension]
       _ = 0 := by
         simp [Algebra.Presentation.dimension]
   refine ⟨P, le_rfl, fun p hp ↦ ?_⟩

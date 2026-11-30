@@ -202,7 +202,7 @@ theorem stoppedFirstAcceptedFiber_eq
     {ω | firstAccepted restart ω = (i : ℕ∞)} =
       priorStoppedFailureEvent restart i ∩ successEvent restart i := by
   ext ω
-  rw [Set.mem_setOf_eq, firstAccepted_eq_coe_iff]
+  rw [Set.mem_ofPred_eq, firstAccepted_eq_coe_iff]
   simp only [priorStoppedFailureEvent, Set.mem_inter_iff, Set.mem_iInter,
     Set.mem_compl_iff, Finset.mem_range]
   constructor
@@ -423,7 +423,7 @@ private theorem measurable_allFirstCoordinatesZeroWeight
     measurable_fst.comp (measurable_pi_apply j)
   unfold allFirstCoordinatesZeroWeight
   apply measurable_const.indicator
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun j ↦
     (measurableSet_singleton (0 : ℝ≥0∞)).preimage (hcoordinate j)
 
@@ -632,7 +632,7 @@ theorem stoppedResidualMeanSquare_le_of_successRestricted
     rw [Set.disjoint_left]
     intro ω hi hj
     apply hij
-    apply ENat.coe_inj.mp
+    apply ENat.natCast_inj.mp
     exact hi.symm.trans hj
   have haedisjoint : Pairwise fun i j : ℕ ↦
       AEDisjoint ℙ {ω | firstAccepted restart ω = (i : ℕ∞)}
@@ -648,7 +648,7 @@ theorem stoppedResidualMeanSquare_le_of_successRestricted
       ℙ (⋃ i : ℕ, {ω | firstAccepted restart ω = (i : ℕ∞)}) = 1 := by
     calc
       ℙ (⋃ i : ℕ, {ω | firstAccepted restart ω = (i : ℕ∞)}) =
-          ℙ Set.univ := measure_congr (Filter.eventuallyEq_univ.mpr hunionAE)
+          ℙ Set.univ := measure_congr (Filter.eventuallyEqSet_univ.mpr hunionAE)
       _ = 1 := measure_univ
   calc
     stoppedResidualMeanSquare restart =

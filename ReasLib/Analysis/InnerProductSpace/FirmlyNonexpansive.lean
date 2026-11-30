@@ -624,7 +624,7 @@ reflector norm bound `‖2T - Id‖ ≤ 1`. -/
 private lemma adjoint_reflector_norm_le_iff (T : H →L[ℝ] H) :
     ‖(2 : ℝ) • T - 1‖ ≤ 1 ↔ ‖(2 : ℝ) • T.adjoint - 1‖ ≤ 1 := by
   have hadj : ((2 : ℝ) • T - 1).adjoint = (2 : ℝ) • T.adjoint - 1 := by
-    simp [map_sub]
+    simp [map_sub, ContinuousLinearMap.adjoint_one]
   have hnorm :
       ‖(2 : ℝ) • T.adjoint - 1‖ = ‖(2 : ℝ) • T - 1‖ := by
     calc

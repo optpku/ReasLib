@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Positivity
 

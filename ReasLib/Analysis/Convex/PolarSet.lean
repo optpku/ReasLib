@@ -60,7 +60,7 @@ support function. -/
 theorem polarSet_eq_setOf_support_function_primal_le_one (C : Set 𝓗) :
     Cᵒ⊙ = {u | SupportFunction.support_function_primal C u ≤ (1 : EReal)} := by
   ext u
-  rw [mem_polarSet_iff, Set.mem_setOf_eq, SupportFunction.support_function_primal_apply_eq_sSup]
+  rw [mem_polarSet_iff, mem_ofPred_eq, SupportFunction.support_function_primal_apply_eq_sSup]
 
 end Seminormed
 
@@ -100,7 +100,7 @@ It is the intersection of the closed halfspaces given by the inner-product bound
 theorem isClosed_polarSet (C : Set 𝓗) : IsClosed (Cᵒ⊙) := by
   have hrepr : Cᵒ⊙ = ⋂ x ∈ C, {u : 𝓗 | ⟪x, u⟫_ℝ ≤ 1} := by
     ext u
-    simp only [mem_polarSet_iff_forall_inner_le_one, mem_iInter, mem_setOf_eq]
+    simp only [mem_polarSet_iff_forall_inner_le_one, mem_iInter, mem_ofPred_eq]
   rw [hrepr]
   exact isClosed_biInter fun x hx ↦
     isClosed_le (continuous_const.inner continuous_id) continuous_const
@@ -156,7 +156,7 @@ theorem polarSet_triple_eq (C : Set 𝓗) : ((Cᵒ⊙)ᵒ⊙)ᵒ⊙ = Cᵒ⊙ :=
 function of `C` at that vector is at most `1`. -/
 theorem mem_polarSet_iff_support_function_primal_le_one {C : Set 𝓗} {u : 𝓗} :
     u ∈ Cᵒ⊙ ↔ SupportFunction.support_function_primal C u ≤ 1 := by
-  rw [polarSet_eq_setOf_support_function_primal_le_one, Set.mem_setOf_eq]
+  rw [polarSet_eq_setOf_support_function_primal_le_one, mem_ofPred_eq]
 
 /-- Passing to the closed convex hull of a set leaves its polar set unchanged, since its
 primal support function is unchanged. -/

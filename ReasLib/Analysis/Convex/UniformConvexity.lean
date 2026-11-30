@@ -154,7 +154,7 @@ theorem exists_uniformConvexOn_comp_norm
       simp [ψ]
     · have hd : 0 < ‖x - y‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hxy)
       have hgap := hδ ‖x - y‖ hd x hx y hy rfl
-      simp only [ψ, dif_pos hd]
+      simp only [ψ, dite_eq_left hd]
       linarith
 
 section

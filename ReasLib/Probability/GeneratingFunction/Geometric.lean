@@ -19,6 +19,10 @@ open scoped Topology
 
 namespace ProbabilityTheory
 
+/-- The geometric probability mass function for success probability `0 < p ≤ 1`. -/
+noncomputable abbrev geometricPMF {p : ℝ} (hp : 0 < p) (hp₁ : p ≤ 1) : PMF ℕ :=
+  (geometricMeasure ⟨p, ⟨hp.le, hp₁⟩⟩).toPMF
+
 /-- The critical geometric offspring distribution is the geometric law of the number of failures
 before the first success with success probability `1 / 2`. -/
 @[expose]
@@ -38,8 +42,13 @@ theorem probabilityGeneratingFunctionReal_geometricPMF {p : ℝ} (hp : 0 < p) (h
     ∑' n : ℕ, (geometricPMF hp hp₁ n).toReal * s ^ n
         = ∑' n : ℕ, p * ((1 - p) * s) ^ n := by
           refine tsum_congr fun n ↦ ?_
-          change (ENNReal.ofReal (geometricPMFReal p n)).toReal * s ^ n = _
-          rw [ENNReal.toReal_ofReal (geometricPMFReal_nonneg hp hp₁), geometricPMFReal, mul_pow]
+          let q : unitInterval := ⟨p, ⟨hp.le, hp₁⟩⟩
+          have hq : q ≠ 0 := unitInterval.coe_ne_zero.mp hp.ne'
+          change ((geometricMeasure q).toPMF n).toReal * s ^ n = _
+          rw [MeasureTheory.Measure.toPMF_apply, geometricMeasure_singleton hq,
+            ENNReal.toReal_ofReal (geometricMeasure_nonneg q n)]
+          change (1 - p) ^ n * p * s ^ n = _
+          rw [mul_pow]
           ring
     _ = p * ∑' n : ℕ, ((1 - p) * s) ^ n := by rw [tsum_mul_left]
     _ = p / (1 - (1 - p) * s) := by
@@ -52,7 +61,8 @@ theorem criticalGeometricPgf_eq {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
   have hratio : |(1 - (1 / 2 : ℝ)) * s| < 1 := by
     rw [abs_of_nonneg (mul_nonneg (by norm_num) hs.1)]
     linarith [hs.2]
-  rw [criticalGeometricPMF, probabilityGeneratingFunctionReal_geometricPMF _ _ _ hratio]
+  rw [criticalGeometricPMF,
+    probabilityGeneratingFunctionReal_geometricPMF (p := 1 / 2) (by norm_num) (by norm_num) s hratio]
   rw [show 1 - (1 - (1 / 2 : ℝ)) * s = (2 - s) / 2 by ring, div_div_eq_mul_div]
   norm_num
 
@@ -145,7 +155,8 @@ lemma criticalGeometricPgf_eq_of_abs_lt_two {s : ℝ} (hs : |s| < 2) :
   have hratio : |(1 - (1 / 2 : ℝ)) * s| < 1 := by
     rw [show (1 - (1 / 2 : ℝ)) * s = s / 2 by ring, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     linarith
-  rw [criticalGeometricPMF, probabilityGeneratingFunctionReal_geometricPMF _ _ _ hratio]
+  rw [criticalGeometricPMF,
+    probabilityGeneratingFunctionReal_geometricPMF (p := 1 / 2) (by norm_num) (by norm_num) s hratio]
   rw [show 1 - (1 - (1 / 2 : ℝ)) * s = (2 - s) / 2 by ring, div_div_eq_mul_div]
   norm_num
 

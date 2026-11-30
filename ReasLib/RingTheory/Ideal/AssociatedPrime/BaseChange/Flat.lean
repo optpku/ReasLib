@@ -193,8 +193,11 @@ private theorem tensor_subset_iUnion_primeQuotients_of_filtration
       have htop : q = ⊤ := by rw [hz, hz_zero, Ideal.torsionOf_zero]
       exact (hqPrime.ne_top htop).elim
   | snoc s K hrel ih =>
-      rcases hrel with ⟨hle, p, hp⟩
       intro hs₀ q hq
+      have hqK : q ∈ associatedPrimesOfModule S (N ⊗[R] K) :=
+        (congrArg (fun L : Submodule R M => q ∈ associatedPrimesOfModule S (N ⊗[R] L))
+          (RelSeries.last_snoc s K hrel)).mp hq
+      rcases hrel with ⟨hle, p, hp⟩
       let f : N ⊗[R] (s.last.submoduleOf K) →ₗ[S] N ⊗[R] K :=
         TensorProduct.AlgebraTensorModule.lTensor S N (s.last.submoduleOf K).subtype
       let g : N ⊗[R] K →ₗ[S] N ⊗[R] (K ⧸ s.last.submoduleOf K) :=
@@ -213,9 +216,6 @@ private theorem tensor_subset_iUnion_primeQuotients_of_filtration
             associatedPrimesOfModule S (N ⊗[R] (s.last.submoduleOf K)) ∪
               associatedPrimesOfModule S (N ⊗[R] (K ⧸ s.last.submoduleOf K)) :=
         associatedPrimesOfModule.subset_union_of_exact hf hfg
-      have hqK : q ∈ associatedPrimesOfModule S (N ⊗[R] K) := by
-        rw [RelSeries.last_snoc] at hq
-        exact hq
       rcases hsubset hqK with hq_prev | hq_last
       · have hq_prev_last : q ∈ associatedPrimesOfModule S (N ⊗[R] s.last) := by
           let e := TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl S N)

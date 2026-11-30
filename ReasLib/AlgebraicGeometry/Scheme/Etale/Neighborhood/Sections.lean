@@ -20,7 +20,7 @@ namespace AlgebraicGeometry.Scheme.EtaleNeighborhood.Elementary
 /-- The functor sending an elementary étale neighborhood to its underlying scheme. -/
 def toScheme (S : Scheme.{u}) (s : S) : Elementary S s ⥤ Scheme.{u} :=
   ObjectProperty.ι (fun U : EtaleNeighborhood S s ↦ U.IsElementary) ⋙
-    CategoryOfElements.π
+    Functor.Elements.π
       (Etale.forget S ⋙ FunctorToTypes.fromOverFunctor Scheme.forget s) ⋙
     Etale.forget S ⋙ Over.forget S
 

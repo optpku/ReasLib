@@ -389,7 +389,7 @@ private lemma stageOf_lt_succ {kappa : Cardinal.{z}}
     have h := And.intro (cokernel_not_isZero K hne)
       (cokernel_acyclic K hM (stageOf_acyclic S α))
     dsimp only [quotientSub]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact S.not_isZero _ _ _
   exact hnonzero (IsZero.of_epi_eq_zero _ hz)
 
@@ -440,13 +440,13 @@ def ofSupply {kappa : Cardinal.{z}} (S : SmallAcyclic.SubcomplexSupply C kappa)
     have h := And.intro (cokernel_not_isZero (stageOf S β) hβ)
       (cokernel_acyclic (stageOf S β) hM (stageOf_acyclic S β))
     dsimp only [quotientOf, quotientSub]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact S.boundedBy _ _ _
   quotient_not_isZero β hβ := by
     have h := And.intro (cokernel_not_isZero (stageOf S β) hβ)
       (cokernel_acyclic (stageOf S β) hM (stageOf_acyclic S β))
     dsimp only [quotientOf, quotientSub]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact S.not_isZero _ _ _
   stage_succ_of_eq_top β hβ := by
     rw [stageOf_succ, hβ]

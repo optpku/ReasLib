@@ -64,7 +64,7 @@ public theorem lowerSemicontinuous_tfae (f : α → WithTop β) :
       IsClosed {p : α × β | f p.1 ≤ (p.2 : WithTop β)},
       ∀ r : β, IsClosed (f ⁻¹' Iic (r : WithTop β))
     ] := by
-  refine List.tfae_of_forall (LowerSemicontinuous f) _ ?_
+  refine List.tfae_of_forall (b := LowerSemicontinuous f) ?_
   intro P hP
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
   rcases hP with rfl | rfl | rfl

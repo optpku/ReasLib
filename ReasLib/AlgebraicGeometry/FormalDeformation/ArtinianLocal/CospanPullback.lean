@@ -51,7 +51,7 @@ private theorem exists_root_with_residue (B : ArtinianLocalAlgCat Λ k)
   let r : B.carrier →ₐ[Λ] k :=
     B.residueFieldIso.toAlgHom.comp (Ideal.Quotient.mkₐ Λ (IsLocalRing.maximalIdeal B.carrier))
   have hr : Function.Surjective r := B.residueFieldIso.surjective.comp residue_surjective
-  obtain ⟨b, hb, hbx⟩ := ((HenselianLocalRing.TFAE B.carrier).out 0 2 rfl rfl).mp
+  obtain ⟨b, hb, hbx⟩ := ((HenselianLocalRing.TFAE B.carrier).out 1 3 rfl rfl).mp
     (inferInstance : HenselianLocalRing B.carrier)
     r.toRingHom hr (p.map (algebraMap Λ B.carrier)) (hp.map _) x
     (by simpa [Polynomial.eval₂_map, Polynomial.aeval_def] using hx)

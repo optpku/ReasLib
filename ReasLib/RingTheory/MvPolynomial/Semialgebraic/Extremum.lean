@@ -27,7 +27,7 @@ private lemma semialgebraicStrictValue {ι α : Type*} [Finite ι] [Finite α]
   have hTop := Set.isSemialgebraic_preimage r (Function.isSemialgebraic_top_locus hf)
   refine (Set.isSemialgebraic_binary hFinite hTop (fun P Q ↦ P ∨ (upper = true ∧ Q))).congr ?_
   intro x
-  simp only [Set.mem_setOf_eq, p, a, b, Function.comp_def, Sum.elim_inl, Sum.elim_inr]
+  simp only [Set.mem_ofPred_eq, p, a, b, Function.comp_def, Sum.elim_inl, Sum.elim_inr]
   generalize f (fun i ↦ x (r i)) = z
   cases upper <;> cases z using WithTop.recTopCoe
   · simp
@@ -69,7 +69,7 @@ private lemma semialgebraicExtremumCut {ι κ : Type*} [Finite ι] [Finite κ]
       (fun i ↦ Sum.elim a y (r i)) = Sum.elim (fun i ↦ a (some i)) y := by
     funext i
     cases i <;> rfl
-  simp only [Set.mem_setOf_eq, Function.comp_def, pick, Sum.elim_inl, Sum.elim_inr,
+  simp only [Set.mem_ofPred_eq, Function.comp_def, pick, Sum.elim_inl, Sum.elim_inr,
     not_exists, not_and]
   refine and_congr Iff.rfl ?_
   cases upper <;>
@@ -224,7 +224,7 @@ theorem Function.isSemialgebraic_sSup {ι : Type u} {κ : Type v} [Finite ι] [F
     cases z using WithTop.recTopCoe with
     | top => exact (not_lt_of_ge le_top hz).elim
     | coe b => exact ⟨b, WithTop.coe_lt_coe.mp hz, le_rfl⟩
-  simpa only [Set.mem_setOf_eq, Set.forall_mem_image, Set.exists_mem_image, ↓reduceIte, f] using
+  simpa only [Set.mem_ofPred_eq, Set.forall_mem_image, Set.exists_mem_image, ↓reduceIte, f] using
     (isLUB_iff_realCut WithTop.some WithTop.coe_strictMono (S := f '' params) hd).symm
 
 /-- For pointwise bounded-below objective values, the semialgebraic infimum can be taken in
@@ -253,6 +253,6 @@ theorem Function.isSemialgebraic_sInf {ι : Type u} {κ : Type v} [Finite ι] [F
     cases z using WithTop.recTopCoe with
     | top => exact ⟨point none + 1, lt_add_of_pos_right _ zero_lt_one, le_top⟩
     | coe b => exact ⟨b, WithTop.coe_lt_coe.mp hz, le_rfl⟩
-  simpa only [Set.mem_setOf_eq, Set.forall_mem_image, Set.exists_mem_image,
+  simpa only [Set.mem_ofPred_eq, Set.forall_mem_image, Set.exists_mem_image,
     Bool.false_eq_true, ↓reduceIte, f] using
     (isGLB_iff_realCut WithTop.some WithTop.coe_strictMono (S := f '' params) hd).symm

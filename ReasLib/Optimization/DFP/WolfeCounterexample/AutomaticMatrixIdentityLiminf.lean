@@ -43,7 +43,7 @@ theorem scalar_le_of_identity_loewner_bounds
     have hv' := congrArg (fun z : EuclideanSpace ℝ (Fin n) => z i) h
     dsimp [v, i] at hv'
     simp at hv'
-  have hq := (ContinuousLinearMap.le_def _ _).mp lowerMap |>.inner_nonneg_left v
+  have hq := ContinuousLinearMap.le_def.mp lowerMap |>.inner_nonneg_left v
   have hq' : a * ‖v‖ ^ 2 ≤ b * ‖v‖ ^ 2 := by
     have hq'' : 0 ≤ b * ‖v‖ ^ 2 - a * ‖v‖ ^ 2 := by
       simpa only [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,

@@ -100,9 +100,9 @@ lemma eta_eq_single (i : ZMod 48) : standardEta i = Pi.single (blockCoord 0 i) (
   · have hc : p.1 = 0 ∧ toPhase p.2 = i := by
       rw [h]
       exact ⟨rfl, rfl⟩
-    rw [if_pos hc, if_pos h]
+    rw [ite_eq_left hc, ite_eq_left h]
   · have hc : ¬ (p.1 = 0 ∧ toPhase p.2 = i) := fun hcc ↦ h (Prod.ext hcc.1 hcc.2)
-    rw [if_neg hc, if_neg h]
+    rw [ite_eq_right hc, ite_eq_right h]
 
 /-- The second-block coefficient basis vector `νᵢ` is the standard basis vector
 supported at the coordinate `(1, i)`. -/
@@ -116,34 +116,34 @@ lemma nu_eq_single (i : ZMod 48) : standardNu i = Pi.single (blockCoord 1 i) (1 
   · have hc : p.1 = 1 ∧ toPhase p.2 = i := by
       rw [h]
       exact ⟨rfl, rfl⟩
-    rw [if_pos hc, if_pos h]
+    rw [ite_eq_left hc, ite_eq_left h]
   · have hc : ¬ (p.1 = 1 ∧ toPhase p.2 = i) := fun hcc ↦ h (Prod.ext hcc.1 hcc.2)
-    rw [if_neg hc, if_neg h]
+    rw [ite_eq_right hc, ite_eq_right h]
 
 /-- The tested vector at zero displacement is the base vertex. -/
 lemma testVector_eq_origin (b : Fin 2) (i : ZMod 48) : testVector b i 0 = vertex b i := by
-  rw [testVector, if_pos rfl]
+  rw [testVector, ite_eq_left rfl]
 
 /-- The tested vector at a nonzero displacement is the difference of two vertices. -/
 lemma testVector_eq_diff (b : Fin 2) (i d : ZMod 48) (hd : d ≠ 0) :
     testVector b i d = vertex b i - vertex b (i + d) := by
-  rw [testVector, if_neg hd]
+  rw [testVector, ite_eq_right hd]
 
 /-- The first block test vertex is the coefficient vertex `ξ`. -/
 lemma vertex_zero (i : ZMod 48) : vertex 0 i = xi i := by
-  rw [vertex, if_pos rfl]
+  rw [vertex, ite_eq_left rfl]
 
 /-- The second block test vertex is the coefficient basis vector `η`. -/
 lemma vertex_one (i : ZMod 48) : vertex 1 i = standardEta i := by
-  rw [vertex, if_neg (by decide)]
+  rw [vertex, ite_eq_right (by decide)]
 
 /-- The first block normal is the affine family `aᵢ`. -/
 lemma normal_zero (γ : ℝ) (i : ZMod 48) : normal 0 γ i = firstNormal γ i := by
-  rw [normal, if_pos rfl]
+  rw [normal, ite_eq_left rfl]
 
 /-- The second block normal is the affine family `cᵢ`. -/
 lemma normal_one (γ : ℝ) (i : ZMod 48) : normal 1 γ i = secondNormal γ i := by
-  rw [normal, if_neg (by decide)]
+  rw [normal, ite_eq_right (by decide)]
 
 /-- The first-block normal depends affinely on the multiplier factor `γ`. -/
 private lemma firstNormal_eq_affine (γ : ℝ) (i : ZMod 48) :
@@ -279,9 +279,9 @@ lemma testVector_phaseShift (b : Fin 2) (i d m : ZMod 48) (p : Fin 2 × Fin 48) 
     testVector b i d (phaseShift m p) = testVector b (i - m) d p := by
   have hid : (i + d) - m = (i - m) + d := by abel
   by_cases hd : d = 0
-  · rw [testVector, if_pos hd, testVector, if_pos hd]
+  · rw [testVector, ite_eq_left hd, testVector, ite_eq_left hd]
     exact vertex_phaseShift b i m p
-  · rw [testVector, if_neg hd, testVector, if_neg hd]
+  · rw [testVector, ite_eq_right hd, testVector, ite_eq_right hd]
     simp only [Pi.sub_apply, vertex_phaseShift, hid]
 
 /-- The sign of the alternating vector after a phase shift by `m`. -/
@@ -439,8 +439,8 @@ lemma blockCoord_eq_iff (a : Fin 2) (i j : ZMod 48) :
 private lemma blockCoord_ite (a : Fin 2) (i j : ZMod 48) (x y : ℝ) :
     (if blockCoord a i = blockCoord a j then x else y) = (if i = j then x else y) := by
   by_cases h : i = j
-  · rw [if_pos ((blockCoord_eq_iff a i j).mpr h), if_pos h]
-  · rw [if_neg (fun hh ↦ h ((blockCoord_eq_iff a i j).mp hh)), if_neg h]
+  · rw [ite_eq_left ((blockCoord_eq_iff a i j).mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun hh ↦ h ((blockCoord_eq_iff a i j).mp hh)), ite_eq_right h]
 
 /-- The unscaled integer matrix has the row `p` from the first block to the first
 block. -/
@@ -475,8 +475,14 @@ private lemma gramMatrix_block_zero_zero (i j : ZMod 48) :
   rw [gramMatrix_apply, blockCoord_ite, integerMatrix_block_zero_zero]
   simp only [perturbationVector, blockCoord, ↓reduceIte]
   by_cases h : i = j
-  · rw [if_pos h]; ring
-  · rw [if_neg h]; ring
+  · rw [ite_eq_left h]; ring
+  · rw [ite_eq_right h]; ring
+
+private lemma perturbationVector_block_one (i : ZMod 48) :
+    perturbationVector (blockCoord 1 i) = gammaZero * alternating i := by
+  change (if (1 : Fin 2) = 0 then -sigma * alternating i else gammaZero * alternating i) =
+    gammaZero * alternating i
+  exact ite_eq_right (by decide : (1 : Fin 2) ≠ 0)
 
 /-- Entrywise evaluation of the Gram matrix from the first block to the second
 block; the two blocks have different indices, so no diagonal correction occurs. -/
@@ -487,9 +493,8 @@ private lemma gramMatrix_block_zero_one (i j : ZMod 48) :
   have hne : ¬ (blockCoord 0 i = blockCoord 1 j) := by
     intro h
     exact absurd (Prod.mk.inj h).1 (by decide)
-  rw [if_neg hne]
-  simp only [perturbationVector, blockCoord, if_neg (by decide : ¬ ((1 : Fin 2) = 0)),
-    ↓reduceIte]
+  rw [ite_eq_right hne, perturbationVector_block_one j]
+  simp only [perturbationVector, blockCoord, ↓reduceIte]
   ring
 
 /-- Entrywise evaluation of the Gram matrix from the second block to the first
@@ -501,9 +506,8 @@ private lemma gramMatrix_block_one_zero (i j : ZMod 48) :
   have hne : ¬ (blockCoord 1 i = blockCoord 0 j) := by
     intro h
     exact absurd (Prod.mk.inj h).1 (by decide)
-  rw [if_neg hne]
-  simp only [perturbationVector, blockCoord, if_neg (by decide : ¬ ((1 : Fin 2) = 0)),
-    ↓reduceIte]
+  rw [ite_eq_right hne, perturbationVector_block_one i]
+  simp only [perturbationVector, blockCoord, ↓reduceIte]
   ring
 
 /-- Entrywise evaluation of the Gram matrix in the second block at the second
@@ -512,11 +516,11 @@ private lemma gramMatrix_block_one_one (i j : ZMod 48) :
     gramMatrix (blockCoord 1 i) (blockCoord 1 j) =
       2 * (q (j - i) : ℝ) - (if i = j then (1 : ℝ) else 0) +
         3 * gammaZero * gammaZero * alternating i * alternating j := by
-  rw [gramMatrix_apply, blockCoord_ite, integerMatrix_block_one_one]
-  simp only [perturbationVector, blockCoord, if_neg (by decide : ¬ ((1 : Fin 2) = 0))]
+  rw [gramMatrix_apply, blockCoord_ite, integerMatrix_block_one_one,
+    perturbationVector_block_one i, perturbationVector_block_one j]
   by_cases h : i = j
-  · rw [if_pos h]; ring
-  · rw [if_neg h]; ring
+  · rw [ite_eq_left h]; ring
+  · rw [ite_eq_right h]; ring
 
 /-! ### Row evaluations of the Gram matrix -/
 
@@ -897,13 +901,13 @@ private lemma supportSlope_zero_num (d : ZMod 48) :
   by_cases hd : d = 0
   · -- At zero displacement only the phase-zero certificate contributes.
     subst hd
-    rw [firstSlopeNum, if_pos rfl, supportSlope_zero_zero, mulVec_xi_block_one_negOne,
+    rw [firstSlopeNum, ite_eq_left rfl, supportSlope_zero_zero, mulVec_xi_block_one_negOne,
       firstSlopeAtom, gammaZero_eq, sigma_eq, alternating_eq_altInt (0 : ZMod 48)]
     rw [altInt_zero]
     push_cast
     ring
   · -- At nonzero displacement the slope is the drop of the phase-`d` certificate.
-    rw [firstSlopeNum, if_neg hd, supportSlope_zero_of_ne d hd]
+    rw [firstSlopeNum, ite_eq_right hd, supportSlope_zero_of_ne d hd]
     -- `rw` fixes a single instantiation of a definition and would therefore unfold only
     -- the phase-`0` copy of the atom; `simp only` unfolds every occurrence.
     simp only [firstSlopeAtom]
@@ -920,11 +924,11 @@ private lemma supportSlope_one_num (d : ZMod 48) :
     (1887 * 6697811464000 : ℝ) * supportSlope 1 d = (secondSlopeNum d : ℝ) := by
   by_cases hd : d = 0
   · subst hd
-    rw [secondSlopeNum, if_pos rfl, supportSlope_one_zero, gramMatrix_block_one_zero,
+    rw [secondSlopeNum, ite_eq_left rfl, supportSlope_one_zero, gramMatrix_block_one_zero,
       alternating_negOne, alternating_zero, sub_zero, gammaZero_eq, sigma_eq]
     push_cast
     ring
-  · rw [secondSlopeNum, if_neg hd, supportSlope_one_of_ne d hd, gramMatrix_block_one_zero,
+  · rw [secondSlopeNum, ite_eq_right hd, supportSlope_one_of_ne d hd, gramMatrix_block_one_zero,
       gramMatrix_block_one_zero, alternating_eq_intCast d, alternating_negOne, alternating_zero,
       sub_zero, gammaZero_eq, sigma_eq]
     push_cast
@@ -939,7 +943,7 @@ private lemma supportAtCritical_zero_num (d : ZMod 48) :
   by_cases hd : d = 0
   · -- At zero displacement only the phase-zero certificate contributes.
     subst hd
-    rw [firstValueNum, if_pos rfl, supportAtCritical_zero_zero, mulVec_xi_block_zero_negOne,
+    rw [firstValueNum, ite_eq_left rfl, supportAtCritical_zero_zero, mulVec_xi_block_zero_negOne,
       mulVec_xi_block_one_negOne, mulVec_xi_block_zero_zero, mulVec_xi_block_one_zero,
       firstValueAtom, criticalFactor_eq, gammaZero_eq, sigma_eq,
       alternating_eq_altInt (0 : ZMod 48)]
@@ -947,7 +951,7 @@ private lemma supportAtCritical_zero_num (d : ZMod 48) :
     push_cast
     ring
   · -- At nonzero displacement the value is the drop of the phase-`d` certificate.
-    rw [firstValueNum, if_neg hd, supportAtCritical_zero_of_ne d hd]
+    rw [firstValueNum, ite_eq_right hd, supportAtCritical_zero_of_ne d hd]
     -- `rw` would fix one instantiation of the atom and unfold only its phase-`0` copy.
     simp only [firstValueAtom]
     -- Expanding the four Gram vectors of `xi` one entry at a time keeps the goal well typed.
@@ -966,7 +970,7 @@ private lemma supportAtCritical_one_num (d : ZMod 48) :
       (secondValueNum d : ℝ) := by
   by_cases hd : d = 0
   · subst hd
-    rw [secondValueNum, if_pos rfl, supportAtCritical_one_zero]
+    rw [secondValueNum, ite_eq_left rfl, supportAtCritical_one_zero]
     -- Evaluate the two Gram entries only after `supportAtCritical_one_zero` produced them,
     -- and replace `sigma` only afterwards, since the entries introduce it.
     simp only [secondValueAtom, gramMatrix_block_one_zero]
@@ -974,7 +978,7 @@ private lemma supportAtCritical_one_num (d : ZMod 48) :
       altInt_zero, sub_zero, neg_zero]
     push_cast
     ring
-  · rw [secondValueNum, if_neg hd, supportAtCritical_one_of_ne d hd]
+  · rw [secondValueNum, ite_eq_right hd, supportAtCritical_one_of_ne d hd]
     -- `rw` fixes one instantiation of the atom, so `simp only` is used to unfold it.
     simp only [secondValueAtom]
     -- Expanding the four Gram entries together keeps both sides in the same normal form.
@@ -1028,7 +1032,7 @@ theorem firstValueBound (d : ZMod 48) (h : d ≠ (-10 : ZMod 48)) :
         10 * firstValueNum d +
           (if d = (-10 : ZMod 48) then 1434907081459701921662744465214072000001 else 0) := by
       fin_cases d <;> decide
-    simpa only [if_neg h, add_zero] using hcert
+    simpa only [ite_eq_right h, add_zero] using hcert
   have hb' : (1434907081459701921662744465214072000000 : ℝ) < 10 * (firstValueNum d : ℝ) := by
     exact_mod_cast hb
   have hK : (0 : ℝ) < 1434907081459701921662744465214072000000 := by norm_num
@@ -1207,7 +1211,7 @@ lemma standardNu_ne_of_ne {i j : ZMod 48} (h : i ≠ j) :
     Pi.single_apply] at hval
   by_cases hcoord : Coefficient.blockCoord 1 i = Coefficient.blockCoord 1 j
   · exact h ((Coefficient.blockCoord_eq_iff 1 i j).mp hcoord)
-  · rw [if_neg hcoord] at hval
+  · rw [ite_eq_right hcoord] at hval
     exact one_ne_zero hval
 
 /-- The phase-zero coefficient residual does not vanish. -/

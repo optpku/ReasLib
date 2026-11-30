@@ -101,8 +101,11 @@ public theorem acceleratedSmoothingGap_of_weightedModel {E1 E2 : Type*}
     change 0 ≤ fhat y + sSup T - (-phihat hatu + sInf S)
     linarith
   have hsmoothed : f y ≤ b y + μ * D2 := by
-    simpa only [smoothedPrimalObjective_apply, smoothedPrimalObjectiveMaximand, zero_mul,
-      sub_zero, f, b, D2] using
+    have hzero : smoothedPrimalObjectiveMaximand A phihat d2 0 (y : E1) =
+        (fun u => A (y : E1) u - phihat u) := by
+      funext u
+      rw [smoothedPrimalObjectiveMaximand, zero_mul, sub_zero]
+    simpa only [smoothedPrimalObjective_apply, hzero, f, b, D2] using
       (smoothedPrimalObjective_zero_le_add_proxSup A Q2 fhat phihat d2 μ hμ.le hd2_nonneg
         y (hbd0 y) hbd_d2)
   have hmodel_inf : b y + phihat hatu - budget ≤ sInf S := by

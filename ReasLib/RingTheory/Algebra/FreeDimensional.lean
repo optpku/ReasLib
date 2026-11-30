@@ -214,23 +214,23 @@ theorem ofMul_mul (mul : (Fin d → R) →ₗ[R] (Fin d → R) →ₗ[R] (Fin d 
     (mul_assoc : ∀ x y z, mul (mul x y) z = mul x (mul y z))
     (mul_comm : ∀ x y, mul x y = mul y x)
     (one_mul : ∀ x, mul (one R d) x = x) :
-    (ofMul mul mul_assoc mul_comm one_mul).mul = mul := rfl
+    (FreeDimAlgebra.mul (ofMul mul mul_assoc mul_comm one_mul)) = mul := rfl
 
 /-- A distinguished algebra is unital, commutative, and associative. -/
 theorem spec (m : FreeDimAlgebra R d) :
-    (∀ x, m.mul (one R d) x = x) ∧
-      (∀ x y, m.mul x y = m.mul y x) ∧
-        (∀ x y z, m.mul (m.mul x y) z = m.mul x (m.mul y z)) :=
+    (∀ x, (FreeDimAlgebra.mul m) (one R d) x = x) ∧
+      (∀ x y, (FreeDimAlgebra.mul m) x y = (FreeDimAlgebra.mul m) y x) ∧
+        (∀ x y z, (FreeDimAlgebra.mul m) ((FreeDimAlgebra.mul m) x y) z = (FreeDimAlgebra.mul m) x ((FreeDimAlgebra.mul m) y z)) :=
   ⟨one_mul m, mul_comm m, mul_assoc m⟩
 
 /-- The unit vector is also a right unit. -/
 theorem mul_one (m : FreeDimAlgebra R d) (x : Fin d → R) :
-    m.mul x (one R d) = x := by
+    (FreeDimAlgebra.mul m) x (one R d) = x := by
   rw [mul_comm, one_mul]
 
 /-- The coordinates of multiplication on pairs of standard basis vectors. -/
 def structureConst (m : FreeDimAlgebra R d) (i j k : Fin d) : R :=
-  m.mul (Pi.single i 1) (Pi.single j 1) k
+  (FreeDimAlgebra.mul m) (Pi.single i 1) (Pi.single j 1) k
 
 /-- Reconstruct bilinear multiplication from structure constants using the standard basis. -/
 def mulOfStructureConst (a : Fin d → Fin d → Fin d → R) :
@@ -260,7 +260,7 @@ theorem map_one {m m' : FreeDimAlgebra R d} (f : Hom m m') :
 
 /-- An algebra arrow intertwines the source and target multiplications contravariantly. -/
 theorem map_mul {m m' : FreeDimAlgebra R d} (f : Hom m m') (x y : Fin d → R) :
-    m.mul ((equiv f).val x) ((equiv f).val y) = (equiv f).val (m'.mul x y) :=
+    (FreeDimAlgebra.mul m) ((equiv f).val x) ((equiv f).val y) = (equiv f).val ((FreeDimAlgebra.mul m') x y) :=
   f.intertwines x y
 
 end Hom
@@ -274,7 +274,7 @@ namespace Hom
 /-- Assemble an algebra arrow from an invertible linear map and its unit and multiplication laws. -/
 def of {m m' : FreeDimAlgebra R d} (e : LinearMap.GeneralLinearGroup R (Fin d → R))
     (map_one : e.val (one R d) = one R d)
-    (map_mul : ∀ x y, m.mul (e.val x) (e.val y) = e.val (m'.mul x y)) : Hom m m' :=
+    (map_mul : ∀ x y, (FreeDimAlgebra.mul m) (e.val x) (e.val y) = e.val ((FreeDimAlgebra.mul m') x y)) : Hom m m' :=
   Arrow.of e map_one map_mul
 
 /-- The identity arrow of a distinguished algebra structure. -/
@@ -311,7 +311,7 @@ def toGL {m m' : FreeDimAlgebra R d} (f : Hom m m') :
 /-- An algebra arrow fixes the unit and intertwines multiplications. -/
 theorem spec {m m' : FreeDimAlgebra R d} (f : Hom m m') :
     f.equiv.val (one R d) = one R d ∧
-      ∀ x y, m.mul (f.equiv.val x) (f.equiv.val y) = f.equiv.val (m'.mul x y) :=
+      ∀ x y, (FreeDimAlgebra.mul m) (f.equiv.val x) (f.equiv.val y) = f.equiv.val ((FreeDimAlgebra.mul m') x y) :=
   ⟨map_one f, map_mul f⟩
 
 end Hom
@@ -344,9 +344,9 @@ private theorem map_single {S : Type u} [CommRing S] (f : R →+* S) (i : Fin d)
 private theorem mulOfStructureConst_map {S : Type u} [CommRing S] (f : R →+* S)
     (m : FreeDimAlgebra R d) (x y : Fin d → R) :
     mulOfStructureConst (fun i j k ↦ f (structureConst m i j k))
-      (fun i ↦ f (x i)) (fun i ↦ f (y i)) = fun k ↦ f (m.mul x y k) := by
+      (fun i ↦ f (x i)) (fun i ↦ f (y i)) = fun k ↦ f ((FreeDimAlgebra.mul m) x y k) := by
   funext k
-  rw [bilinear_apply_eq_sum _ _ _ k, bilinear_apply_eq_sum m.mul x y k]
+  rw [bilinear_apply_eq_sum _ _ _ k, bilinear_apply_eq_sum (FreeDimAlgebra.mul m) x y k]
   simp only [mulOfStructureConst_structureConst, structureConst, map_sum, _root_.map_mul]
 
 private theorem baseChange_laws {S : Type u} [CommRing S] (f : R →+* S)
@@ -356,7 +356,7 @@ private theorem baseChange_laws {S : Type u} [CommRing S] (f : R →+* S)
     (∀ x y, b x y = b y x) ∧ (∀ x, b (one S d) x = x) := by
   let b := mulOfStructureConst (fun i j k ↦ f (structureConst m i j k))
   have hmap (x y : Fin d → R) :
-      b (fun i ↦ f (x i)) (fun i ↦ f (y i)) = fun k ↦ f (m.mul x y k) :=
+      b (fun i ↦ f (x i)) (fun i ↦ f (y i)) = fun k ↦ f ((FreeDimAlgebra.mul m) x y k) :=
     mulOfStructureConst_map f m x y
   refine ⟨?_, ?_, ?_⟩
   · have h :
@@ -418,8 +418,8 @@ private theorem baseChange_laws {S : Type u} [CommRing S] (f : R →+* S)
     let e := Matrix.GeneralLinearGroup.toLin
       (Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.toLin.symm φ.equiv))
     e.val (one S d) = one S d ∧
-    (∀ x y, (FreeDimAlgebra.baseChange f m).mul (e.val x) (e.val y) =
-      e.val ((FreeDimAlgebra.baseChange f m').mul x y)) := by
+    (∀ x y, (FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m)) (e.val x) (e.val y) =
+      e.val ((FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m')) x y)) := by
   let A := Matrix.GeneralLinearGroup.toLin.symm φ.equiv
   let e := Matrix.GeneralLinearGroup.toLin (Matrix.GeneralLinearGroup.map f A)
   have he (x : Fin d → R) :
@@ -435,8 +435,8 @@ private theorem baseChange_laws {S : Type u} [CommRing S] (f : R →+* S)
       _ = fun k ↦ f (φ.equiv.val x k) := by
         simp only [A, MulEquiv.apply_symm_apply]
   have hm (a : FreeDimAlgebra R d) (x y : Fin d → R) :
-      (FreeDimAlgebra.baseChange f a).mul (fun i ↦ f (x i)) (fun i ↦ f (y i)) =
-        fun k ↦ f (a.mul x y k) := mulOfStructureConst_map f a x y
+      (FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f a)) (fun i ↦ f (x i)) (fun i ↦ f (y i)) =
+        fun k ↦ f ((FreeDimAlgebra.mul a) x y k) := mulOfStructureConst_map f a x y
   constructor
   · change e.val (one S d) = one S d
     calc
@@ -447,15 +447,15 @@ private theorem baseChange_laws {S : Type u} [CommRing S] (f : R →+* S)
         congrArg (fun v : Fin d → R ↦ fun k ↦ f (v k)) (map_one φ)
       _ = one S d := map_single f 0
   · have h :
-        (FreeDimAlgebra.baseChange f m).mul.compl₁₂ e.val e.val =
-        (FreeDimAlgebra.baseChange f m').mul.compr₂ e.val := by
+        (FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m)).compl₁₂ e.val e.val =
+        (FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m')).compr₂ e.val := by
       apply (Pi.basisFun S (Fin d)).ext
       intro i
       apply (Pi.basisFun S (Fin d)).ext
       intro j
-      change (FreeDimAlgebra.baseChange f m).mul
+      change (FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m))
         (e.val ((Pi.basisFun S (Fin d)) i)) (e.val ((Pi.basisFun S (Fin d)) j)) =
-          e.val ((FreeDimAlgebra.baseChange f m').mul
+          e.val ((FreeDimAlgebra.mul (FreeDimAlgebra.baseChange f m'))
             ((Pi.basisFun S (Fin d)) i) ((Pi.basisFun S (Fin d)) j))
       simp only [Pi.basisFun_apply, ← map_single f, he, hm]
       exact congrArg (fun v : Fin d → R ↦ fun k ↦ f (v k))

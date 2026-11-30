@@ -76,7 +76,7 @@ variable (Λ G : Type u) [CommRing Λ] [Group G] [TopologicalSpace G]
 /-- Joint continuity of the actual linear action on a compact module. -/
 def continuousAction : ObjectProperty (Action (CompactModule Λ) G) :=
   fun M ↦ Continuous (fun gm : G × M.V.toModule ↦
-    CompactModule.linear Λ (M.ρ gm.1) gm.2)
+    CompactModule.linear Λ (M.ρ gm.1).asHom gm.2)
 
 /-- The category of compact modules with continuous G-action. -/
 abbrev Cat := (continuousAction Λ G).FullSubcategory

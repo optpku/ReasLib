@@ -343,7 +343,7 @@ private theorem sparseIncrement_eLpNorm_one (n : ℕ) :
   calc
     eLpNorm (sparseIncrement n) 1 sparseJumpMeasure =
         ENNReal.ofReal (∫ ω, ‖sparseIncrement n ω‖ ∂sparseJumpMeasure) := by
-          rw [eLpNorm_one_eq_lintegral_enorm]
+          rw [eLpNorm_one_eq_lintegral_enorm (sparseIncrement_integrable n).aestronglyMeasurable]
           exact (ofReal_integral_norm_eq_lintegral_enorm (sparseIncrement_integrable n)).symm
     _ = ENNReal.ofReal (∫ x, ‖x‖ ∂sparseJumpMarginal n) := by
           refine congrArg ENNReal.ofReal ?_
@@ -408,12 +408,6 @@ private theorem sparsePartialSum_eLpNorm_one_le_geometricSum (n : ℕ) :
       rw [sparsePartialSum, hzero, eLpNorm_zero]
       simp
   | succ n ih =>
-      have hMeasSum :
-          AEStronglyMeasurable (sparsePartialSum n) sparseJumpMeasure := by
-        exact ((sparsePartialSum_measurable n).stronglyMeasurable).aestronglyMeasurable
-      have hMeasInc :
-          AEStronglyMeasurable (sparseIncrement n) sparseJumpMeasure := by
-        exact ((sparseIncrement_measurable n).stronglyMeasurable).aestronglyMeasurable
       calc
         eLpNorm (sparsePartialSum (n + 1)) 1 sparseJumpMeasure =
             eLpNorm (fun ω ↦ sparsePartialSum n ω + sparseIncrement n ω) 1 sparseJumpMeasure := by
@@ -421,7 +415,7 @@ private theorem sparsePartialSum_eLpNorm_one_le_geometricSum (n : ℕ) :
               simp [sparsePartialSum, partialSum, Finset.sum_range_succ]
         _ ≤ eLpNorm (sparsePartialSum n) 1 sparseJumpMeasure +
               eLpNorm (sparseIncrement n) 1 sparseJumpMeasure := by
-              exact eLpNorm_add_le hMeasSum hMeasInc le_rfl
+              exact eLpNorm_add_le (f := sparsePartialSum n) (g := sparseIncrement n) le_rfl
         _ ≤ ENNReal.ofReal (∑ i ∈ Finset.range n, (1 / 2 : ℝ) ^ (i + 1)) +
               ENNReal.ofReal ((1 / 2 : ℝ) ^ (n + 1)) := by
               exact add_le_add ih (by

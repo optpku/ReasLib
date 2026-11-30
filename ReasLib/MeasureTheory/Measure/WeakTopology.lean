@@ -4,6 +4,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.MeasureTheory.Measure.SeparatingFamily
 public import ReasLib.MeasureTheory.Measure.Tight
 public import ReasLib.MeasureTheory.VectorMeasure.TotalVariation
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import ReasLib.Topology.Compactification.OnePoint
@@ -732,7 +733,7 @@ theorem exists_tendsto_subseq_of_isTightMeasureSet
       IsCompact {π : ProbabilityMeasure (S ⊕ Unit) | ∀ n, π (A n)ᶜ ≤ u n} := by
     -- Proof comment: the encoded sequence lies in the standard compact Prokhorov class on the
     -- separable support-plus-cemetery space.
-    exact isCompact_setOf_probabilityMeasure_mass_eq_compl_isCompact_le
+    exact isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
       (u := u) hu hAcompact (Or.inr hAmono)
   -- Local instance justification (proof-local temporary data): separability of the closed support supplies weak metrizability for the subsequence extraction.
   letI : TopologicalSpace.SeparableSpace S := hS_sep.separableSpace
@@ -1327,7 +1328,7 @@ private def probabilityMeasureMapCoe
     MeasureTheory.ProbabilityMeasure (OnePoint X) :=
   let hf : MeasurableEmbedding ((↑) : X → OnePoint X) :=
     OnePoint.isOpenEmbedding_coe.measurableEmbedding
-  MeasureTheory.ProbabilityMeasure.map P hf.measurable.aemeasurable
+  MeasureTheory.ProbabilityMeasure.mapAEMeasurable P hf.measurable.aemeasurable
 
 /-- Pushing forward a probability measure along `X ↪ OnePoint X`
 preserves the mass of image sets. -/
@@ -1343,7 +1344,7 @@ private theorem probabilityMeasure_toMeasure_map_coe_apply_image
   -- Proof comment: evaluate the pushforward on an image set and collapse the preimage of that
   -- image along the injective one-point embedding.
   change
-    ((MeasureTheory.ProbabilityMeasure.map P hf.measurable.aemeasurable :
+    ((MeasureTheory.ProbabilityMeasure.mapAEMeasurable P hf.measurable.aemeasurable :
         MeasureTheory.ProbabilityMeasure (OnePoint X)) : Measure (OnePoint X))
       (((↑) : X → OnePoint X) '' s) = (P : Measure X) s
   rw [MeasureTheory.ProbabilityMeasure.map_apply' _ hf.measurable.aemeasurable

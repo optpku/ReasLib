@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Topology.Noetherian.Basic
-public import Mathlib.Data.PNat.Order
+public import Mathlib.Order.SuccPred.PNat
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Tactic.CrossRefAttribute

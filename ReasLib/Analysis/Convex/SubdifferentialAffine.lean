@@ -32,7 +32,7 @@ theorem subdifferential_precompose_affineMap_subset
   have hrewrite :
       (d (φ y - φ x) : EReal) = (d (φ.linear (y - x)) : EReal) := by
     exact congrArg (fun z : ℝ ↦ (z : EReal))
-      (congrArg d (φ.linearMap_vsub y x).symm)
+      (congrArg d (φ.linear_apply_vsub y x).symm)
   rw [hrewrite] at hineq
   simpa [LinearMap.dualMap_apply] using hineq
 

@@ -72,7 +72,7 @@ lemma eventually_spikeFunction_eq_zero (x : ℝ) :
       intro hxmem
       exact (not_lt_of_ge hxmem.1) hxlt
     unfold spikeFunction
-    exact if_neg hnot
+    exact ite_eq_right hnot
   · have hxpos : 0 < x := lt_of_not_ge hx
     obtain ⟨N, hN⟩ := exists_nat_one_div_lt hxpos
     refine Filter.eventually_atTop.2 ?_
@@ -90,7 +90,7 @@ lemma eventually_spikeFunction_eq_zero (x : ℝ) :
       intro hxmem
       exact (not_lt_of_ge hxmem.2) hux
     unfold spikeFunction
-    exact if_neg hnot
+    exact ite_eq_right hnot
 
 /-- Every shrinking spike is Lebesgue interval integrable on the closed unit interval. -/
 lemma intervalIntegrable_spikeFunction (n : ℕ) :

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -50,7 +51,7 @@ private lemma integral_exp_neg_mul_eq {f : ℝ → ℝ} {t C : ℝ}
       ∫ x in 0..t, w x * deriv F x = ∫ x in 0..t, w x * f x := by
     -- Replace the derivative of the primitive by the original integrand a.e.
     apply intervalIntegral.integral_congr_ae
-    filter_upwards [hf.ae_hasDerivAt_integral] with x hx
+    filter_upwards [IntervalIntegrable.ae_hasDerivAt_integral hf] with x hx
     intro hx_mem
     change w x * deriv (fun u ↦ ∫ s in 0..u, f s) x = w x * f x
     rw [(hx (uIoc_subset_uIcc hx_mem) 0 left_mem_uIcc).deriv]

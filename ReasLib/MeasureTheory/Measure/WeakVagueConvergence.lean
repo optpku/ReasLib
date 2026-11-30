@@ -431,7 +431,7 @@ lemma tendsto_of_vague_and_tight_of_mass_bound
           = ((C⁻¹ : NNReal) : ℝ≥0∞) * (η.mass : ℝ≥0∞) := by
               simp [FiniteMeasure.ennreal_mass, Measure.smul_apply]
       _ ≤ ((C⁻¹ : NNReal) : ℝ≥0∞) * C := by
-            exact_mod_cast mul_le_mul_left' hη (C⁻¹ : NNReal)
+            exact_mod_cast mul_le_mul_right hη (C⁻¹ : NNReal)
       _ = (((C : ℝ≥0∞))⁻¹ * (C : ℝ≥0∞)) := by
             rw [ENNReal.coe_inv hC_ne_zero]
       _ = 1 := by
@@ -478,7 +478,7 @@ lemma tendsto_of_vague_and_tight_of_mass_bound
       exact hK_bound _ ⟨νs m, ⟨m, rfl⟩, rfl⟩
     choose K hK hK_bound using hControls
     have hCompact :=
-      isCompact_setOf_finiteMeasure_mass_le_compl_isCompact_le 1 hu_lim hK
+      isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le 1 hu_lim hK
         (Or.inl (inferInstance : NormalSpace E))
     refine hCompact.tendsto_nhds_of_unique_mapClusterPt
       (Eventually.of_forall fun m ↦ ⟨hνs_mass m, fun n ↦ hK_bound n m⟩) ?_

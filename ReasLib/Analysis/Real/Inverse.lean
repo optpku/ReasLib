@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Algebra.Order.Group.Abs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Interval.Set.Defs
 

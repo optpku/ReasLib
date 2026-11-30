@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.Calculus.ContDiff.CrossDerivative
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import all ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
@@ -163,8 +164,7 @@ theorem firstLegFactors_scale_hasDerivAt (p h : ℝ) :
       RealSymmetric2.lowDenom, spectralLow, gradientLow, gradientHigh, denom,
       denomRad, low, high, gap, rad, A, E, a, b, d, q, v, B, C,
       onePlusCube, onePlus, one, two, three, P, H, X]
-    ring_nf
-    simp)
+    ring_nf <;> simp)
 
 private lemma firstLeg_spectralFactors_zero (p h : ℝ) :
     DFP.FirstLeg.spectralFactors 0 p h = (h * p, 1) := by
@@ -514,8 +514,8 @@ private theorem iteratedFDeriv_scale_transverse_eq_zero
         hasDerivAt_const 0 x.2.1
       have hhconst : HasDerivAt (fun _ : ℝ ↦ x.2.2) 0 0 :=
         hasDerivAt_const 0 x.2.2
-      simpa only [u, id_eq] using (hasDerivAt_id (0 : ℝ)).prodMk
-        (hpconst.prodMk hhconst)
+      exact HasDerivAt.prodMk (hasDerivAt_id' (0 : ℝ))
+        (HasDerivAt.prodMk hpconst hhconst)
     have hft' : DifferentiableAt ℝ f ((0, x.2.1, x.2.2) : ℝ × ℝ × ℝ) := by
       simpa only [hx_eq] using hft.differentiableAt
     have hchain := hft'.hasFDerivAt.comp_hasDerivAt 0 hinner

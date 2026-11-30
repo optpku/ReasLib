@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Order
-public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Algebra.Order.Star.Real
 
 open scoped Matrix MatrixOrder
 
@@ -51,7 +51,10 @@ theorem crossBlock_eq_zero_of_zeroLeadingPrincipal
   rw [Matrix.det_fin_two] at hdet
   -- The `2 × 2` determinant simplifies to `-(B₀ⱼ)^2`, so nonnegativity forces `B₀ⱼ = 0`.
   have hdet' : (B (Sum.inl 0) (Sum.inr j)) ^ 2 ≤ 0 := by
-    simpa [Matrix.submatrix, e, h00, hsymmEntry, sq] using hdet
+    have he0 : e 0 = Sum.inl 0 := rfl
+    have he1 : e 1 = Sum.inr j := rfl
+    simpa only [Matrix.submatrix_apply, he0, he1, h00, hsymmEntry, zero_mul,
+      sub_nonneg, sq] using hdet
   have hsq : (B (Sum.inl 0) (Sum.inr j)) ^ 2 = 0 := le_antisymm hdet' (sq_nonneg _)
   exact sq_eq_zero_iff.mp hsq
 
@@ -183,7 +186,7 @@ theorem principalDetNonneg_schurComplement
         Matrix.fromBlocks B.toBlocks₁₁ (B.toBlocks₁₂.submatrix id e)
           (B.toBlocks₂₁.submatrix e id) (B.toBlocks₂₂.submatrix e e) := by
     -- Normalize the lifted principal minor into block form once.
-    simpa [lift] using (submatrixIncludePivot_eq_fromBlocks (B := B) e)
+    exact submatrixIncludePivot_eq_fromBlocks B e
   rw [hBlockEq] at hdetLift
   have hdetBlock :
       0 ≤
@@ -306,8 +309,10 @@ theorem posSemidef_of_isSymm_of_nonneg_det_principal_submatrix
           let inlEmbedding : Fin 1 ↪ Fin 1 ⊕ Fin n :=
             ⟨Sum.inl, fun _ _ h ↦ Sum.inl.inj h⟩
           -- The `1 × 1` principal minor at the pivot is exactly the leading entry.
-          simpa [a, Matrix.toBlocks₁₁, Matrix.det_fin_one, inlEmbedding] using
-            hBprincipal inlEmbedding
+          have hdet := hBprincipal inlEmbedding
+          rw [Matrix.det_fin_one] at hdet
+          change 0 ≤ a 0 0 at hdet
+          exact hdet
         have hLeadingPos : 0 < a 0 0 := by
           exact lt_of_le_of_ne hLeadingNonneg (fun h ↦ ha0 h.symm)
         have haposDef : a.PosDef := posDefFinOneOfPos hLeadingPos

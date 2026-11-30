@@ -298,7 +298,7 @@ theorem completeSpace : @CompleteSpace (weakIdealCompletion A A')
     · intro h
       exact ⟨⟨v, fun {I J} hJI => h I J hJI⟩, rfl⟩
   rw [hr]
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   refine isClosed_iInter fun I => isClosed_iInter fun J => isClosed_iInter fun h => ?_
   exact isClosed_eq (continuous_of_discreteTopology.comp (continuous_apply J)) (continuous_apply I)
 

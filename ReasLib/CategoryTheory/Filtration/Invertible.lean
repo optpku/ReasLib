@@ -36,13 +36,13 @@ variable [HasZeroObject C]
 /-- An object has an invertible-quotient filtration if it admits a finite
 `RelSeries` of subobjects from `⊥` to `⊤` whose successive cokernels are invertible. -/
 def HasInvertibleQuotientFiltration (E : C) : Prop :=
-  ∃ s : RelSeries (setOf fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
+  ∃ s : RelSeries (Set.ofPred fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
     s.head = ⊥ ∧ s.last = ⊤
 
 /-- An object has an invertible-quotient filtration of length `r` if it admits a
 `RelSeries` of that length from `⊥` to `⊤` whose successive cokernels are invertible. -/
 def HasInvertibleQuotientFiltrationOfLength (r : ℕ) (E : C) : Prop :=
-  ∃ s : RelSeries (setOf fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
+  ∃ s : RelSeries (Set.ofPred fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
     s.length = r ∧ s.head = ⊥ ∧ s.last = ⊤
 
 end CategoryTheory

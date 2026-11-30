@@ -143,7 +143,11 @@ private theorem idealQuotientTensorStageEquiv_tmul_mk
         I ^ (n + 1)] (Submodule.Quotient.mk m) := by
   simp [idealQuotientTensorStageEquiv, idealQuotientTensorMappedStage,
     mappedStageRightTensorEquiv]
-  rfl
+  change
+    (idealQuotientEquivMappedStage (R := R) I n (Submodule.Quotient.mk a)) ⊗ₜ[R ⧸
+      I ^ (n + 1)]
+      (TensorProduct.quotTensorEquivQuotSMul M (I ^ (n + 1)) (1 ⊗ₜ[R] m)) = _
+  rw [TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul]
 
 private lemma idealQuotientScalarAction_ker
     (I : Ideal R) (n : ℕ) :
@@ -239,21 +243,25 @@ private lemma range_subtype_rTensor_le_smul_top
     LinearMap.range (N.subtype.rTensor M) ≤ J • (⊤ : Submodule R (I ⊗[R] M)) := by
   intro x hx
   rcases hx with ⟨y, rfl⟩
-  refine TensorProduct.induction_on y ?_ ?_ ?_
-  · simp
+  refine TensorProduct.inductionOn
+    (motive := fun t => (N.subtype.rTensor M) t ∈ J • (⊤ : Submodule R (I ⊗[R] M)))
+    y ?_ ?_
   · intro a m
     change ((a : I) ⊗ₜ[R] m : I ⊗[R] M) ∈
       J • (⊤ : Submodule R (I ⊗[R] M))
     have ha : (a : I) ∈ J • (⊤ : Submodule R I) := hN a.2
-    refine Submodule.smul_induction_on ha ?_ ?_
+    refine Submodule.smul_induction_on
+      (p := fun z : I => z ⊗ₜ[R] m ∈ J • (⊤ : Submodule R (I ⊗[R] M))) ha ?_ ?_
     · intro r hr z _
       simpa [TensorProduct.smul_tmul'] using
         (Submodule.smul_mem_smul hr
           (show z ⊗ₜ[R] m ∈ (⊤ : Submodule R (I ⊗[R] M)) by simp))
     · intro z w hz hw
-      simpa [TensorProduct.add_tmul] using add_mem hz hw
+      rw [TensorProduct.add_tmul]
+      exact add_mem hz hw
   · intro y z hy hz
-    simpa [LinearMap.map_add] using add_mem hy hz
+    rw [LinearMap.map_add]
+    exact add_mem hy hz
 
 /-- Flatness of every positive `I`-power quotient forces the kernel of
 `I ⊗[R] M → M` into every stage of the `I`-adic filtration. -/

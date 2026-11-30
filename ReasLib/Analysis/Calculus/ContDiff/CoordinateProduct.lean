@@ -17,7 +17,7 @@ open scoped BigOperators
 /-- The coordinate product is `C^2` on any set. -/
 lemma contDiffOn_prod_coord {n : Nat} {C : Set (Fin n → Real)} :
     ContDiffOn ℝ 2 (fun x : Fin n → Real => ∏ i, x i) C := by
-  exact contDiffOn_prod (fun i _ => (contDiff_apply ℝ ℝ i).contDiffOn)
+  exact contDiffOn_prod (fun i _ => (contDiff_apply ℝ (fun _ : Fin n ↦ ℝ) i).contDiffOn)
 
 open scoped Topology
 

@@ -23,32 +23,32 @@ namespace IsCovering
 theorem autFiberMap_bijective (hp : Functor.IsCovering p) (e : E)
     (α : Aut (Over.mk p.toCatHom)) :
     Function.Bijective
-      (mapOfCoveringsToFiberFun (p.obj e) α.hom) := by
-  let f := mapOfCoveringsToFiberFun (p := p) (p.obj e) α.hom
-  let g := mapOfCoveringsToFiberFun (p := p) (p.obj e) α.inv
+      (mapOfCoveringsToFiberFun (p.obj e) α.asIso.hom) := by
+  let f := mapOfCoveringsToFiberFun (p := p) (p.obj e) α.asIso.hom
+  let g := mapOfCoveringsToFiberFun (p := p) (p.obj e) α.asIso.inv
   have hleft : Function.LeftInverse g f := by
     intro x
     have hcomp : g ∘ f = id := by
-      -- Restricting `α.hom ≫ α.inv = 𝟙` to the fiber gives a left inverse.
+      -- Restricting `α.asIso.hom ≫ α.asIso.inv = 𝟙` to the fiber gives a left inverse.
       calc
-        g ∘ f = mapOfCoveringsToFiberFun (p := p) (p.obj e) (α.hom ≫ α.inv) := by
+        g ∘ f = mapOfCoveringsToFiberFun (p := p) (p.obj e) (α.asIso.hom ≫ α.asIso.inv) := by
           symm
-          exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.hom α.inv
+          exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.asIso.hom α.asIso.inv
         _ = id := by
           simpa [mapOfCoveringsToFiberFun_id (p := p)] using
-            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.hom_inv_id
+            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.asIso.hom_inv_id
     simpa [f, g] using congrFun hcomp x
   have hright : Function.RightInverse g f := by
     intro x
     have hcomp : f ∘ g = id := by
-      -- Restricting `α.inv ≫ α.hom = 𝟙` to the fiber gives a right inverse.
+      -- Restricting `α.asIso.inv ≫ α.asIso.hom = 𝟙` to the fiber gives a right inverse.
       calc
-        f ∘ g = mapOfCoveringsToFiberFun (p := p) (p.obj e) (α.inv ≫ α.hom) := by
+        f ∘ g = mapOfCoveringsToFiberFun (p := p) (p.obj e) (α.asIso.inv ≫ α.asIso.hom) := by
           symm
-          exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.inv α.hom
+          exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.asIso.inv α.asIso.hom
         _ = id := by
           simpa [mapOfCoveringsToFiberFun_id (p := p)] using
-            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.inv_hom_id
+            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.asIso.inv_hom_id
     simpa [f, g] using congrFun hcomp x
   exact ⟨hleft.injective, hright.surjective⟩
 
@@ -56,7 +56,7 @@ theorem autFiberMap_bijective (hp : Functor.IsCovering p) (e : E)
 noncomputable def autFiberPerm (hp : Functor.IsCovering p) (e : E)
     (α : Aut (Over.mk p.toCatHom)) : Equiv.Perm (p.Fiber (p.obj e)) :=
   Equiv.ofBijective
-    (mapOfCoveringsToFiberFun (p.obj e) α.hom)
+    (mapOfCoveringsToFiberFun (p.obj e) α.asIso.hom)
     (autFiberMap_bijective hp e α)
 
 /-- The permutation induced on the fiber by a covering automorphism is equivariant for the
@@ -67,7 +67,7 @@ theorem autFiberPerm_mem_gSetAut (hp : Functor.IsCovering p) (e : E)
       @gSetAut (p.obj e ⟶ p.obj e) (p.Fiber (p.obj e)) _
         (fiberTranslationMulAction hp (p.obj e)) := by
   exact (@mem_gSetAut_iff _ _ _ (fiberTranslationMulAction hp (p.obj e)) (autFiberPerm hp e α)).2
-    (mapOfCoveringsToFiberFun_comm hp hp (p.obj e) α.hom)
+    (mapOfCoveringsToFiberFun_comm hp hp (p.obj e) α.asIso.hom)
 
 /-- The permutation induced by the identity covering automorphism is the identity on the fiber. -/
 theorem autFiberPerm_one (hp : Functor.IsCovering p) (e : E) :
@@ -84,12 +84,12 @@ theorem autFiberPerm_mul (hp : Functor.IsCovering p) (e : E)
       autFiberPerm hp e α * autFiberPerm hp e β := by
   ext x
   -- Restriction to the fiber respects composition of covering automorphisms.
-  change mapOfCoveringsToFiberFun (p := p) (p.obj e) ((α * β).hom) x =
-    mapOfCoveringsToFiberFun (p := p) (p.obj e) α.hom
-      (mapOfCoveringsToFiberFun (p := p) (p.obj e) β.hom x)
-  rw [show (α * β).hom = β.hom ≫ α.hom by rfl]
+  change mapOfCoveringsToFiberFun (p := p) (p.obj e) ((α * β).asIso.hom) x =
+    mapOfCoveringsToFiberFun (p := p) (p.obj e) α.asIso.hom
+      (mapOfCoveringsToFiberFun (p := p) (p.obj e) β.asIso.hom x)
+  rw [show (α * β).asIso.hom = β.asIso.hom ≫ α.asIso.hom by rfl]
   simpa [Function.comp] using
-    congrFun (mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) β.hom α.hom) x
+    congrFun (mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) β.asIso.hom α.asIso.hom) x
 
 /-- The canonical homomorphism from covering automorphisms to automorphisms of the fiber as a
 `π(B, p.obj e)`-set. -/
@@ -108,9 +108,11 @@ theorem autToFiberAutHom_bijective [IsConnected E]
     (hp : Functor.IsCovering p) (e : E) :
     Function.Bijective (autToFiberAutHom hp e) := by
   have restriction_apply (α : Aut (Over.mk p.toCatHom)) (x : p.Fiber (p.obj e)) :
-      (autToFiberAutHom hp e α).hom.hom x = mapOfCoveringsToFiberFun (p.obj e) α.hom x := rfl
+      (autToFiberAutHom hp e α).asIso.hom.hom x =
+        mapOfCoveringsToFiberFun (p.obj e) α.asIso.hom x := rfl
   constructor
   · intro α β hαβ
+    apply Aut.ext
     apply Iso.ext
     apply (mapOfCoveringsToFiber_bijective hp hp (p.obj e)).injective
     refine DFunLike.ext _ _ fun x ↦ ?_
@@ -121,40 +123,45 @@ theorem autToFiberAutHom_bijective [IsConnected E]
     let action := fiberTranslationMulAction hp (p.obj e)
     let φhom : @MulActionHom (p.obj e ⟶ p.obj e) (p.obj e ⟶ p.obj e) id
         (p.Fiber (p.obj e)) action.toSMul (p.Fiber (p.obj e)) action.toSMul :=
-      { toFun := φ.hom.hom
+      { toFun := φ.asIso.hom.hom
         map_smul' := fun γ x ↦ congrArg
-          (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x) (φ.hom.comm γ) }
+          (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x) (φ.asIso.hom.comm γ) }
     let φinv : @MulActionHom (p.obj e ⟶ p.obj e) (p.obj e ⟶ p.obj e) id
         (p.Fiber (p.obj e)) action.toSMul (p.Fiber (p.obj e)) action.toSMul :=
-      { toFun := φ.inv.hom
+      { toFun := φ.asIso.inv.hom
         map_smul' := fun γ x ↦ congrArg
-          (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x) (φ.inv.comm γ) }
+          (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x) (φ.asIso.inv.comm γ) }
     obtain ⟨h, hh⟩ := (mapOfCoveringsToFiber_bijective hp hp (p.obj e)).surjective φhom
     obtain ⟨i, hi⟩ := (mapOfCoveringsToFiber_bijective hp hp (p.obj e)).surjective φinv
     have hh_apply (x : p.Fiber (p.obj e)) :
-        mapOfCoveringsToFiberFun (p.obj e) h x = φ.hom.hom x :=
+        mapOfCoveringsToFiberFun (p.obj e) h x = φ.asIso.hom.hom x :=
       (mapOfCoveringsToFiber_apply hp hp (p.obj e) h x).symm.trans (DFunLike.congr_fun hh x)
     have hi_apply (x : p.Fiber (p.obj e)) :
-        mapOfCoveringsToFiberFun (p.obj e) i x = φ.inv.hom x :=
+        mapOfCoveringsToFiberFun (p.obj e) i x = φ.asIso.inv.hom x :=
       (mapOfCoveringsToFiber_apply hp hp (p.obj e) i x).symm.trans (DFunLike.congr_fun hi x)
     have hhi : h ≫ i = 𝟙 (Over.mk p.toCatHom) := by
       apply (mapOfCoveringsToFiber_bijective hp hp (p.obj e)).injective
       refine DFunLike.ext _ _ fun x ↦ ?_
       rw [mapOfCoveringsToFiber_apply, mapOfCoveringsToFiber_apply,
-        mapOfCoveringsToFiberFun_comp, mapOfCoveringsToFiberFun_id,
-        Function.comp_apply, hh_apply, hi_apply]
+        mapOfCoveringsToFiberFun_comp, mapOfCoveringsToFiberFun_id, Function.comp_apply]
+      refine Eq.trans (congrArg (mapOfCoveringsToFiberFun (p.obj e) i) (hh_apply x)) ?_
+      refine Eq.trans (hi_apply (φ.asIso.hom.hom x)) ?_
       exact congrArg (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x)
-        (Action.hom_inv_hom φ)
+        (Action.hom_inv_hom φ.asIso)
     have hih : i ≫ h = 𝟙 (Over.mk p.toCatHom) := by
       apply (mapOfCoveringsToFiber_bijective hp hp (p.obj e)).injective
       refine DFunLike.ext _ _ fun x ↦ ?_
       rw [mapOfCoveringsToFiber_apply, mapOfCoveringsToFiber_apply,
-        mapOfCoveringsToFiberFun_comp, mapOfCoveringsToFiberFun_id,
-        Function.comp_apply, hi_apply, hh_apply]
+        mapOfCoveringsToFiberFun_comp, mapOfCoveringsToFiberFun_id, Function.comp_apply]
+      refine Eq.trans (congrArg (mapOfCoveringsToFiberFun (p.obj e) h) (hi_apply x)) ?_
+      refine Eq.trans (hh_apply (φ.asIso.inv.hom x)) ?_
       exact congrArg (fun k : p.Fiber (p.obj e) ⟶ p.Fiber (p.obj e) ↦ k x)
-        (Action.inv_hom_hom φ)
-    let α : Aut (Over.mk p.toCatHom) := ⟨h, i, hhi, hih⟩
-    refine ⟨α, Iso.ext (Action.hom_ext _ _ ?_)⟩
+        (Action.inv_hom_hom φ.asIso)
+    let α : Aut (Over.mk p.toCatHom) := Aut.of ⟨h, i, hhi, hih⟩
+    refine ⟨α, ?_⟩
+    apply Aut.ext
+    apply Iso.ext
+    apply Action.hom_ext
     apply ConcreteCategory.hom_ext
     intro x
     exact (restriction_apply α x).trans (hh_apply x)

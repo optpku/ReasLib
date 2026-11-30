@@ -72,17 +72,17 @@ omit [Preadditive C] in
 /-- A left shift followed by the `n`th projection is the successor projection. -/
 private lemma leftShift_comp_proj (X : C) (n : ℕ) :
     leftShift X ≫ proj X n = proj X (n + 1) := by
-  rw [leftShift, Pi.lift_π]
+  rw [leftShift, proj, Pi.lift_comp_π]
 
 /-- The zeroth coordinate of the right shift vanishes. -/
 private lemma rightShift_comp_proj_zero (X : C) :
     rightShift X ≫ proj X 0 = 0 := by
-  rw [rightShift, Pi.lift_π]
+  rw [rightShift, proj, Pi.lift_comp_π]
 
 /-- A right shift followed by a successor projection is the preceding projection. -/
 private lemma rightShift_comp_proj_succ (X : C) (n : ℕ) :
     rightShift X ≫ proj X (n + 1) = proj X n := by
-  rw [rightShift, Pi.lift_π]
+  rw [rightShift, proj, Pi.lift_comp_π]
 
 omit [Preadditive C] in
 /-- Coordinatewise maps commute with coordinate projections. -/
@@ -149,12 +149,12 @@ private noncomputable def liftToPower {X W : C} (k : W ⟶ X) :
 /-- The zeroth projection of `liftToPower` recovers the original map. -/
 private lemma liftToPower_comp_proj_zero {X W : C} (k : W ⟶ X) :
     liftToPower k ≫ proj X 0 = k := by
-  rw [liftToPower, Pi.lift_π]
+  rw [liftToPower, proj, Pi.lift_comp_π]
 
 /-- Every successor projection of `liftToPower` vanishes. -/
 private lemma liftToPower_comp_proj_succ {X W : C} (k : W ⟶ X) (n : ℕ) :
     liftToPower k ≫ proj X (n + 1) = 0 := by
-  rw [liftToPower, Pi.lift_π]
+  rw [liftToPower, proj, Pi.lift_comp_π]
 
 /-- A map killed by `p` lifts to a map killed by the associated swindle map. -/
 private lemma liftToPower_comp_swindleMap {X W : C} (p : X ⟶ X) (k : W ⟶ X)

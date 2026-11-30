@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import Mathlib.SetTheory.Cardinal.ENat
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Residue fields of scheme morphisms
 

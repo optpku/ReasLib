@@ -210,7 +210,7 @@ private theorem n0_n1_of_minimal (V : List (FreeGroup X))
         exact sum_le_of_sublist (hs.map norm)
       · exact (List.eraseIdx_sublist (l := V) i.val).length_le
       · right
-        rw [List.length_eraseIdx, if_pos i.isLt]
+        rw [List.length_eraseIdx, ite_eq_left i.isLt]
         have := i.isLt
         omega
   · intro g h hg hh hgh

@@ -895,7 +895,7 @@ private theorem lAtStageLowerEqDiv (A : ModifiedCholeskyFactorization n) (i s : 
   have hrow :
       A.LAt (i.1 + 1) i s = Cswap i s / A.dAt (i.1 + 1) s := by
     -- Unfold the single stage that creates row `i`.
-    simp [LAt, dAt, stateAt, step, hi, hsi, hs_ne, Cswap, σ, q]
+    simp [LAt, dAt, stateAt, step, Function.update, hi, hsi, hs_ne, Cswap, σ, q]
   have hcol :
       A.CAt (i.1 + 1) s i = Cswap s i := by
     -- The symmetric row write records the same stage-`i` entry in column `i`.
@@ -1002,7 +1002,7 @@ private theorem lAtStageDiag (A : ModifiedCholeskyFactorization n) (i : Fin n) :
   -- The stage-local row formula sets the pivot entry to `1`.
   have hi : i.1 < n := i.is_lt
   unfold LAt
-  simp [stateAt, hi, step]
+  simp [stateAt, hi, step, Function.update]
 
 /-- When row `i` is created, every entry strictly to its
 right is `0`. -/
@@ -1013,7 +1013,7 @@ private theorem lAtStageUpperZero (A : ModifiedCholeskyFactorization n) (i s : F
   have hi : i.1 < n := i.is_lt
   have hs_ne : s ≠ i := ne_of_gt his
   unfold LAt
-  simp [stateAt, hi, step, hs_ne, his.not_gt]
+  simp [stateAt, hi, step, Function.update, hs_ne, his.not_gt]
 
 /-- The terminal factor keeps `1` on its diagonal. -/
 private theorem l_diag (A : ModifiedCholeskyFactorization n) (i : Fin n) :
@@ -1381,7 +1381,7 @@ private theorem reindexedInputTailLowerQuotientAt (A : ModifiedCholeskyFactoriza
             have hxq : x ≠ q := by
               intro hxq
               exact (not_le_of_gt hxj) (hxq ▸ hq)
-            rw [if_neg (ne_of_lt hxj), if_pos hxj]
+            rw [ite_eq_right (ne_of_lt hxj), ite_eq_left hxj]
             have hxPivotCAt : x ≠ pivotIndex (A.CAt k) j := by
               intro hxPivot
               apply hxq
@@ -1394,7 +1394,7 @@ private theorem reindexedInputTailLowerQuotientAt (A : ModifiedCholeskyFactoriza
               simpa [CAt] using hxPivotCAt
             have hswapState :
                 (Equiv.swap j (pivotIndex (A.stateAt k).C j)) x = x := by
-              rw [Equiv.swap_apply_def, if_neg (ne_of_lt hxj), if_neg hxPivot]
+              rw [Equiv.swap_apply_def, ite_eq_right (ne_of_lt hxj), ite_eq_right hxPivot]
             rw [hswapState]
             simpa [CAt, dAt]
           calc

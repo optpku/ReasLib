@@ -114,8 +114,11 @@ private theorem localizationCore (hP : IsUniversal.{y} P) :
             (g'' (algebraMap P.Ring L a)) =
             f ((IsScalarTower.toAlgHom R (Extension.Ring Q) S')
               (algebraMap P.Ring L a)) := by
-          simpa [AlgHom.comp_apply] using
-            AlgHom.congr_fun hg'' (algebraMap P.Ring L a)
+          exact (AlgHom.comp_apply (Ideal.Quotient.mkₐ R I) g''
+            (algebraMap P.Ring L a)).symm.trans <|
+            (AlgHom.congr_fun hg'' (algebraMap P.Ring L a)).trans <|
+              AlgHom.comp_apply f (IsScalarTower.toAlgHom R (Extension.Ring Q) S')
+                (algebraMap P.Ring L a)
         _ = f (algebraMap S S' (algebraMap P.Ring S a)) :=
           congrArg f (hcompat a)
     apply Localization.algHom_ext U

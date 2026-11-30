@@ -26,7 +26,7 @@ variable (rho : Gᵐᵒᵖ →* Aut (Over.mk p : Over Y))
 /-- The automorphism of `X` indexed by `sigma`, obtained from an opposite-group action over
 `Y`. -/
 def actionHom (sigma : G) : X ⟶ X :=
-  (rho (MulOpposite.op sigma)).hom.left
+  (rho (MulOpposite.op sigma)).asIso.hom.left
 
 namespace System
 

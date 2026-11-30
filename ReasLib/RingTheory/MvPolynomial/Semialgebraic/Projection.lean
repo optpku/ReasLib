@@ -101,7 +101,7 @@ lemma Set.isSemialgebraic_exists_block {ι κ : Type*} [Finite ι] [Finite κ]
     have hPull := @Set.isSemialgebraic_preimage _ _ inferInstance hSum (Sum.map id e.symm) _ hT
     refine (@ih hFinite _ hPull).congr ?_
     intro x
-    simp only [Set.mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     refine (e.arrowCongr (Equiv.refl ℝ)).exists_congr ?_
     intro y
     have he : Sum.elim x y ∘ Sum.map id e.symm = Sum.elim x (y ∘ e.symm) := by
@@ -113,7 +113,7 @@ lemma Set.isSemialgebraic_exists_block {ι κ : Type*} [Finite ι] [Finite κ]
     let r : Sum ι PEmpty → ι := Sum.elim id PEmpty.elim
     refine (Set.isSemialgebraic_preimage r hT).congr ?_
     intro x
-    simp only [Set.mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     have he (y : PEmpty → ℝ) : x ∘ r = Sum.elim x y := by
       funext i
       rcases i with i | i
@@ -218,7 +218,7 @@ lemma isSemialgebraicEval_lt {ι : Type*} [Finite ι] (p q : MvPolynomial ι ℝ
 lemma isSemialgebraicEval_le {ι : Type*} [Finite ι] (p q : MvPolynomial ι ℝ) :
     {z | MvPolynomial.eval z p ≤ MvPolynomial.eval z q}.isSemialgebraic := by
   -- Complement the reverse strict comparison.
-  simpa only [compl_setOf, not_lt] using isSemialgebraic_compl (isSemialgebraicEval_lt q p)
+  simpa only [compl_ofPred, not_lt] using isSemialgebraic_compl (isSemialgebraicEval_lt q p)
 
 /-- A single existential real variable is a unit block. -/
 lemma isSemialgebraicExistsScalar {ι : Type*} [Finite ι] {P : (ι → ℝ) → ℝ → Prop}
@@ -229,7 +229,7 @@ lemma isSemialgebraicExistsScalar {ι : Type*} [Finite ι] {P : (ι → ℝ) →
     ext z
     exact ⟨fun ⟨w, hw⟩ ↦ ⟨w (), hw⟩, fun ⟨t, ht⟩ ↦ ⟨fun _ ↦ t, ht⟩⟩
   rw [← he]
-  simpa only [mem_setOf_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr] using
+  simpa only [mem_ofPred_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr] using
     isSemialgebraic_exists_block hP
 
 /-- A single universal real variable is a unit block. -/
@@ -241,7 +241,7 @@ lemma isSemialgebraicForallScalar {ι : Type*} [Finite ι] {P : (ι → ℝ) →
     ext z
     exact ⟨fun h t ↦ h (fun _ ↦ t), fun h w ↦ h (w ())⟩
   rw [← he]
-  simpa only [mem_setOf_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr] using
+  simpa only [mem_ofPred_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr] using
     isSemialgebraic_forall_block hP
 
 /-- Pull back a scalar relation along a coordinate
@@ -255,7 +255,7 @@ lemma isSemialgebraicScalarPullback {ι κ : Type*} [Finite ι] [Finite κ]
   convert isSemialgebraic_preimage_polynomial hP
     (Sum.elim (MvPolynomial.X ∘ base) (fun _ ↦ value)) using 1
   ext z
-  simp only [mem_setOf_eq, mem_preimage, Function.comp_def,
+  simp only [mem_ofPred_eq, mem_preimage, Function.comp_def,
     Sum.elim_inl, Sum.elim_inr, MvPolynomial.eval_X]
 
 end Set

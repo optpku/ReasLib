@@ -38,7 +38,7 @@ private lemma thirdCoordinate_eq_zero_of_feasible
     {x : Fin 3 → ℤ} (hx : x ∈ integerFeasibleSet) :
     x 2 = 0 := by
   -- Expand the feasible-set inequalities so `omega` can read the integer constraints directly.
-  simp only [integerFeasibleSet, Set.mem_setOf_eq] at hx
+  simp only [integerFeasibleSet, Set.mem_ofPred_eq] at hx
   rcases hx with ⟨hsum, h20, h21, h02, htail, h0, h1, h2⟩
   -- The bounds `x₃ ≤ 2x₁`, `2x₁ + x₃ ≤ 2`, and `0 ≤ x₃` force the third coordinate to vanish.
   omega
@@ -49,7 +49,7 @@ private lemma binaryCoordinates_of_feasible
     (x 0 = 0 ∨ x 0 = 1) ∧ (x 1 = 0 ∨ x 1 = 1) := by
   -- First collapse the third coordinate to `0`, then bound the first two coordinates in `[0, 1]`.
   have hx2 : x 2 = 0 := thirdCoordinate_eq_zero_of_feasible hx
-  simp only [integerFeasibleSet, Set.mem_setOf_eq] at hx
+  simp only [integerFeasibleSet, Set.mem_ofPred_eq] at hx
   rcases hx with ⟨hsum, h20, h21, h02, htail, h0, h1, h2⟩
   have hx0_bounds : 0 ≤ x 0 ∧ x 0 ≤ 1 := by
     -- The inequality `2 * x₁ + x₃ ≤ 2` becomes `2 * x₁ ≤ 2` after substituting `x₃ = 0`.
@@ -1287,12 +1287,12 @@ lemma mem_convexHull_of_evenSumStrip
 /-- The affine change of variables from `(x₁, x₂, x₃)` to the three modular-space
 coordinates `(x₆, x₇, x₈)` of the corner polyhedron. -/
 noncomputable def originalToModular : (Fin 3 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ) :=
-  (Matrix.toLin'
+  (Matrix.toLin' (Matrix.of
       ![
         ![(0 : ℝ), 1, -(1 / 2 : ℝ)],
         ![-1, 0, -(1 / 2 : ℝ)],
         ![1, -1, -1]
-      ]).toAffineMap +ᵥ
+      ])).toAffineMap +ᵥ
     AffineMap.const ℝ (Fin 3 → ℝ) ![(0 : ℝ), 1, 1]
 
 /-- The modular coordinates are `x₂ - x₃ / 2`, `1 - x₁ - x₃ / 2`, and
@@ -1305,10 +1305,12 @@ noncomputable def originalToModular : (Fin 3 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ
         1 + x 0 - x 1 - x 2
       ] :=
   by
-    ext i
+    rw [originalToModular, AffineMap.vadd_apply, LinearMap.coe_toAffineMap,
+      Matrix.toLin'_apply, AffineMap.const_apply]
+    funext i
+    rw [Pi.vadd_apply', vadd_eq_add]
     fin_cases i <;>
-      simp [originalToModular, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
-        Fin.sum_univ_three] <;>
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;>
       ring_nf
 
 /-- Pulling back membership in the modular corner along `originalToModular`

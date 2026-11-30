@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Order.Setoid.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Small
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.LocallyOfFinitePresentation

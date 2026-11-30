@@ -117,7 +117,7 @@ theorem run_turn (R : Fin 6 → ℕ) (hR : R 0 ≠ 0) :
     have hzero : (fun i : Fin 6 => if i = 0 then R1 0
         else if i = 1 then (Nat.pairNext (R1 1, R1 2)).1
         else if i = 2 then (Nat.pairNext (R1 1, R1 2)).2 else 0) 5 = 0 := by
-      simp only [Fin.reduceEq, if_false]
+      simp only [Fin.reduceEq, ite_false]
     rw [show nb + 2 = 1 + nb + 1 by omega, run_add, run_add, run_one, run_one, hstep, hbody,
       step_dec_zero (P := unpairLoop) (p := unpairBody.length + 1) (a := 0) (b := 0) hidx hzero]
     refine congrArg _ (funext fun i => ?_)
@@ -156,7 +156,7 @@ theorem run_loop (n : ℕ) : ∀ q ≤ n, ∃ steps,
       have hiter : Nat.pairNext^[q + 1] (0, 0) = Nat.pairNext (Nat.pairNext^[q] (0, 0)) :=
         Function.iterate_succ_apply' _ _ _
       refine congrArg _ (funext fun i => ?_)
-      simp only [loopState, hiter, Fin.reduceEq, if_true, if_false, Prod.mk.eta]
+      simp only [loopState, hiter, Fin.reduceEq, ite_true, ite_false, Prod.mk.eta]
       split_ifs <;> simp_all
       all_goals omega
 
@@ -207,7 +207,7 @@ theorem cleanPartComputesUnary_leftMachine :
   refine ⟨s1 + s2, join_exit h1in h1ex h2in ?_⟩
   rw [h2ex]
   refine congrArg _ (funext fun i => ?_)
-  simp only [unaryConfig, Function.update_apply, Fin.reduceEq, if_true, if_false]
+  simp only [unaryConfig, Function.update_apply, Fin.reduceEq, ite_true, ite_false]
   split_ifs <;> simp_all
 
 /-- The right component machine computes the second coordinate of `Nat.unpair`. -/
@@ -223,7 +223,7 @@ theorem cleanPartComputesUnary_rightMachine :
   refine ⟨s1 + s2, join_exit h1in h1ex h2in ?_⟩
   rw [h2ex]
   refine congrArg _ (funext fun i => ?_)
-  simp only [unaryConfig, Function.update_apply, Fin.reduceEq, if_true, if_false]
+  simp only [unaryConfig, Function.update_apply, Fin.reduceEq, ite_true, ite_false]
   split_ifs <;> simp_all
 
 end RegisterMachine

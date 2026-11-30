@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Topology.Spectral.Basic
 public import ReasLib.Topology.ConstructibleTopology.Spectral
 
 /-!

@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Data.Real.Archimedean
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 public section
 namespace ReasLib.Optimization.IntegerProgramming

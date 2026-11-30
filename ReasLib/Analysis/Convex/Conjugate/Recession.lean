@@ -422,7 +422,7 @@ theorem polar_recession_eq_univ_iff_zero_mem_interior_conjugate_domain
       simpa using (affineSpan ℝ D).vsub_mem_direction
         (subset_affineSpan ℝ D hw) (subset_affineSpan ℝ D hzero)
     exact ((Set.zero_mem_interior_tfae_cone_interior_cone_closure_eq_univ hD
-      (hD.interior_nonempty_iff_affineSpan_eq_top.mpr hDspan)).out 3 0).mp hclosure
+      (hD.interior_nonempty_iff_affineSpan_eq_top.mpr hDspan)).out 4 1).mp hclosure
   · intro h0 y hy
     refine Set.mem_singleton_iff.mpr ((Module.forall_dual_apply_eq_zero_iff ℝ y).mp ?_)
     have hnonpos (z : StrongDual ℝ V) : z y ≤ 0 := by

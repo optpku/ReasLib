@@ -21,13 +21,14 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale.HigherDirectImage.Complex
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Canonical identity comparison for the small étale pullback functor. -/
 def siteIdentityIso (S : Scheme.{u}) : smallEtalePullback (𝟙 S) ≅ 𝟭 S.Etale :=
   conjugateIsoEquiv
-    (MorphismProperty.Over.mapPullbackAdj (P := @Etale) (Q := ⊤)
-      (𝟙 S) (by infer_instance) trivial)
+    (MorphismProperty.Over.mapPullbackAdj (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤
+      (𝟙 S) (inferInstance : AlgebraicGeometry.Etale (𝟙 S)) trivial)
     (Adjunction.id (C := S.Etale))
-    (MorphismProperty.Over.mapId (P := @Etale) ⊤ S).symm
+    (MorphismProperty.Over.mapId (T := Scheme.{u}) (P := @AlgebraicGeometry.Etale) ⊤ S).symm
 
 section Values
 

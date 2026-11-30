@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import Mathlib.RingTheory.GradedAlgebra.Radical
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Map
 public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.StandardOpenCover

@@ -146,8 +146,7 @@ private theorem stageMap_injective (i j : ℕ) (h : i ≤ j) :
     Function.Injective (stageMap C i j h) := by
   induction h with
   | refl =>
-    unfold stageMap
-    rw [Nat.leRecOn_self]
+    rw [stageMap_self C i]
     exact Function.injective_id
   | step h ih =>
     rw [stageMap_succ C _ _ h]

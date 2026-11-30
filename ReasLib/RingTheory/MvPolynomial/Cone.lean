@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # Cones in classical affine space

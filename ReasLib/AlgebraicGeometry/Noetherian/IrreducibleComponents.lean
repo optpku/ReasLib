@@ -8,6 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Topology.LocallyFinite
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
 /-!
 # Irreducible Components of Locally Noetherian Schemes

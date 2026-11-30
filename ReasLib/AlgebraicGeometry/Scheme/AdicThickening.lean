@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Adic thickenings of a morphism to an affine base
 

@@ -135,13 +135,26 @@ noncomputable def gradedPieceFunctor (degree : ℤ) : category C ⥤ C where
       (morphism.hom.app (stageIndex (degree + 1))) (morphism.hom.app (stageIndex degree))
       (morphism.hom.naturality (stageStep degree))
   map_id diagram := by
+    exact cokernel.map_id (transition diagram degree) _ _
+  map_comp {diagram middle target} first second := by
+    let stageMap {source dest : category C} (morphism : source ⟶ dest) :
+        stage source degree ⟶ stage dest degree :=
+      morphism.hom.app (stageIndex degree)
+    let gradedMap {source dest : category C} (morphism : source ⟶ dest) :
+        cokernel (transition source degree) ⟶ cokernel (transition dest degree) :=
+      cokernel.map (transition source degree) (transition dest degree)
+        (morphism.hom.app (stageIndex (degree + 1))) (stageMap morphism)
+        (morphism.hom.naturality (stageStep degree))
+    have π_gradedMap {source dest : category C} (morphism : source ⟶ dest) :
+        cokernel.π (transition source degree) ≫ gradedMap morphism =
+          stageMap morphism ≫ cokernel.π (transition dest degree) :=
+      cokernel.π_desc (transition source degree) _ _
+    change gradedMap (first ≫ second) = gradedMap first ≫ gradedMap second
     apply (cancel_epi (cokernel.π (transition diagram degree))).1
-    simp [cokernel.map]
-    exact Category.id_comp _
-  map_comp first second := by
-    apply (cancel_epi (cokernel.π (transition _ degree))).1
-    simp [cokernel.map, Category.assoc]
-    exact Category.assoc _ _ _
+    rw [π_gradedMap, ← Category.assoc, π_gradedMap, Category.assoc, π_gradedMap]
+    simp only [stageMap, ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app]
+    exact Category.assoc (first.hom.app (stageIndex degree))
+      (second.hom.app (stageIndex degree)) (cokernel.π (transition target degree))
 
 /-- The graded piece of a finite filtration is the cokernel of its stage transition. -/
 @[simp]
@@ -164,15 +177,13 @@ theorem gradedPieceFunctor_π_map (degree : ℤ) {diagram target : category C}
     cokernel.π (transition diagram degree) ≫
         (gradedPieceFunctor (C := C) degree).map morphism =
       morphism.hom.app (stageIndex degree) ≫ cokernel.π (transition target degree) := by
-  simp [gradedPieceFunctor, cokernel.map]
-  rfl
+  exact cokernel.π_desc (transition diagram degree) _ _
 
 /-- Taking an associated graded piece preserves zero morphisms. -/
 instance gradedPieceFunctor_preservesZeroMorphisms (degree : ℤ) :
     (gradedPieceFunctor (C := C) degree).PreservesZeroMorphisms where
   map_zero diagram target := by
-    simp [gradedPieceFunctor]
-    exact cokernel.map_zero _ _ _ _
+    exact cokernel.map_zero (transition diagram degree) (transition target degree) 0 (by simp)
 
 /-- A finite filtration diagram is filtered injective when every graded piece is
 an injective object. -/

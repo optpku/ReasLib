@@ -4,7 +4,7 @@ public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Fintype.Fin
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Ray
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.RingTheory.PrincipalIdealDomain

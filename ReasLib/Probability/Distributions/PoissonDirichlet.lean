@@ -16,7 +16,7 @@ namespace ProbabilityTheory
 ranked rearrangement of a `GEM_{α,θ}` stick-breaking sequence. -/
 @[expose] noncomputable def poissonDirichletDistribution (α θ : ℝ) (hα_nonneg : 0 ≤ α)
     (hα_lt_one : α < 1) (hθα : -α < θ) : ProbabilityMeasure MassPartition :=
-  (gemDistribution α θ hα_nonneg hα_lt_one hθα).map measurable_rankedRearrangement.aemeasurable
+  (gemDistribution α θ hα_nonneg hα_lt_one hθα).map rankedRearrangement
 
 -- Proof sketch: unfold `poissonDirichletDistribution` as the pushforward of `gemDistribution` by
 -- `rankedRearrangement`, then apply `ProbabilityMeasure.map_apply`.

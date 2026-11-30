@@ -57,7 +57,7 @@ instance instIsLocallyNoetherian_fiber {X S : Scheme.{u}} (f : X ⟶ S)
   exact @LocallyOfFiniteType.isLocallyNoetherian
     (Limits.pullback f (S.fromSpecResidueField s)) (Spec (S.residueField s))
     (Limits.pullback.snd f (S.fromSpecResidueField s))
-    (MorphismProperty.pullback_snd _ _ inferInstance)
+    (inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))))
     (isLocallyNoetherian_Spec.mpr inferInstance)
 
 /-- The standard dimension function on a scheme-theoretic fibre, obtained by viewing the

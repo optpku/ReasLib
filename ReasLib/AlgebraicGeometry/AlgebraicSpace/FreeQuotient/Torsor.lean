@@ -25,8 +25,8 @@ variable {S : Scheme.{u}}
 
 /-- The graph of an action automorphism in the fibre product over its quotient. -/
 def graphHom {W U : AlgebraicSpace S} {G : Type u} [Group G]
-    (ρ : G →* Aut W) (q : W ⟶ U) (g : G) (h : (ρ g).hom ≫ q = q) :
+    (ρ : G →* Aut W) (q : W ⟶ U) (g : G) (h : (ρ g).asIso.hom ≫ q = q) :
     W ⟶ pullback q q :=
-  pullback.lift ((ρ g).hom) (𝟙 W) (h.trans (Category.id_comp q).symm)
+  pullback.lift ((ρ g).asIso.hom) (𝟙 W) (h.trans (Category.id_comp q).symm)
 
 end AlgebraicGeometry.AlgebraicSpace

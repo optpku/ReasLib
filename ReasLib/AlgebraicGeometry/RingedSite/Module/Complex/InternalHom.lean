@@ -202,8 +202,8 @@ private theorem asCochain_differential {B : A} (X Y : CochainComplex A ℤ) (n :
   rw [_root_.CochainComplex.HomComplex.δ_v _ _ rfl _ _ _ rfl
     (i + n) (i + 1) (by omega) rfl]
   simp only [asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
-    eqToHom_refl, Category.comp_id, differential, Category.assoc, Pi.lift_π]
-  simp only [Preadditive.comp_add, Linear.comp_units_smul]
+    eqToHom_refl, Category.comp_id, differential, Category.assoc, Pi.lift_comp_π,
+    Preadditive.comp_add, Linear.comp_units_smul]
   change ((ihom.adjunction (X.X i)).homAddEquiv B _).symm _ = _
   rw [map_add, Units.smul_def, map_zsmul]
   change CategoryTheory.MonoidalClosed.uncurry (a ≫ postDifferential X Y n i) +
@@ -217,13 +217,11 @@ private theorem asCochain_differential {B : A} (X Y : CochainComplex A ℤ) (n :
       HomologicalComplex.d_comp_eqToHom]
     all_goals simp only [ComplexShape.up_Rel, add_assoc]
   · congr 1
-    simp only [preDifferential, ← CategoryTheory.MonoidalClosed.curry_natural_left,
-      CategoryTheory.MonoidalClosed.uncurry_curry,
-      CategoryTheory.MonoidalClosed.uncurry_eq, Category.assoc,
-      MonoidalCategory.whiskerLeft_comp]
-    rw [MonoidalCategory.whisker_exchange_assoc]
-    rw [CategoryTheory.MonoidalClosed.whiskerLeft_curry_ihom_ev_app]
-    rfl
+    simp only [preDifferential, CategoryTheory.MonoidalClosed.uncurry_natural_left,
+      CategoryTheory.MonoidalClosed.uncurry_curry]
+    simp only [CategoryTheory.MonoidalClosed.uncurry_eq, Functor.mapHomologicalComplex_obj_d,
+      Category.assoc, MonoidalCategory.whisker_exchange_assoc, Functor.flip_obj_map,
+      curriedTensor_map_app]
 
 private def asCochainEquiv (B : A) (F I : CochainComplex A ℤ) (n : ℤ) :
     (B ⟶ gradedObj F I n) ≃+
@@ -234,14 +232,14 @@ private def asCochainEquiv (B : A) (F I : CochainComplex A ℤ) (n : ℤ) :
   left_inv a := by
     apply Pi.hom_ext
     intro i
-    simp only [Pi.lift_π, asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
+    simp only [Pi.lift_comp_π, asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
       eqToHom_refl, Category.comp_id, MonoidalClosed.curry_uncurry]
   right_inv z := by
     apply _root_.CochainComplex.HomComplex.Cochain.ext
     intro i j h
     subst j
     simp only [asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
-      Pi.lift_π, eqToHom_refl, Category.comp_id, MonoidalClosed.uncurry_curry]
+      Pi.lift_comp_π, eqToHom_refl, Category.comp_id, MonoidalClosed.uncurry_curry]
   map_add' a b := by
     apply _root_.CochainComplex.HomComplex.Cochain.ext
     intro i j h

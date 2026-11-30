@@ -37,7 +37,7 @@ presheaf `h[X]` is canonically equivalent to the slice category `Over X`. -/
 @[stacks 0044 "elements of a representable presheaf"]
 noncomputable def overEquivalence (X : C) :
     h[X].Elementsᵒᵖ ≌ Over X :=
-  (costructuredArrowYonedaEquivalence h[X]).trans
+  (Functor.Elements.costructuredArrowYonedaEquivalence h[X]).trans
     (CostructuredArrow.overEquivalence.ofFullyFaithful yoneda X)
 
 namespace overEquivalence

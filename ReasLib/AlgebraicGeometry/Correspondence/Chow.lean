@@ -42,7 +42,8 @@ instance point_locallyOfFiniteType (k : Type u) [Field k] :
     change IsIso ((Over.forget _).map e.hom)
     infer_instance
   rw [← h]
-  exact MorphismProperty.of_isIso (P := @LocallyOfFiniteType) e.hom.left
+  haveI : IsOpenImmersion e.hom.left := IsOpenImmersion.of_isIso e.hom.left
+  exact locallyOfFiniteType_of_isOpenImmersion e.hom.left
 
 /-- The first product projection is proper when the second factor is proper over the field. -/
 instance productFst_isProper (X Y : SchemeOverField k) [IsProper Y.hom] :

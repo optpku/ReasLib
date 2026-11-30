@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.NetworkFlow.Antisymmetric
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -47,14 +47,15 @@ private theorem sum_union_eq_sum_diff_add_sum (A0 A1 : Set E) (f : E → ℝ) :
   have hunion : ((A0 \ A1 : Set E) ∪ A1) = A := by
     exact Set.sdiff_union_self
   let e : ((A0 \ A1 : Set E) ⊕ A1) ≃ A :=
-    (Equiv.Set.union hdisj).symm.trans <| Equiv.setCongr hunion
+    (Equiv.Set.union hdisj).symm.trans <| Set.equivOfEq hunion
   calc
     ∑ x : A, f x = ∑ z : ((A0 \ A1 : Set E) ⊕ A1), f (e z) := by
       exact (Equiv.sum_comp e (fun x : A ↦ f x)).symm
     _ = (∑ x : ((A0 \ A1 : Set E)), f (e (Sum.inl x))) + ∑ x : A1, f (e (Sum.inr x)) := by
       rw [Fintype.sum_sum_type]
     _ = (∑ x : ((A0 \ A1 : Set E)), f x) + ∑ x : A1, f x := by
-      simp [e]
+      simp only [e, Equiv.trans_apply, Equiv.Set.union_symm_apply_left,
+        Equiv.Set.union_symm_apply_right, Set.equivOfEq_apply]
 
 /-- For an antisymmetric flow on a finite vertex set, the ordered double sum of
 potential differences times the flow equals twice the sum of the potential times

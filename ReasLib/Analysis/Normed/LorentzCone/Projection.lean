@@ -372,15 +372,15 @@ theorem projection_eq_singleton_piecewise
         ((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2)} := by
   by_cases hfeas : ‖x‖ ≤ s
   · -- Feasible points project to themselves.
-    rw [dif_pos hfeas]
+    rw [dite_eq_left hfeas]
     exact projection_eq_singleton_of_mem x s hfeas
-  · rw [dif_neg hfeas]
+  · rw [dite_eq_right hfeas]
     by_cases hzero : s < -‖x‖
     · -- Deep negative points project to the origin.
-      rw [dif_pos hzero]
+      rw [dite_eq_left hzero]
       exact projection_eq_singleton_of_neg_branch x s hzero
     · -- Otherwise the balanced boundary point realizes the sharp lower bound.
-      rw [dif_neg hzero]
+      rw [dite_eq_right hzero]
       exact
         projection_eq_singleton_of_active_branch
           x s hfeas hzero

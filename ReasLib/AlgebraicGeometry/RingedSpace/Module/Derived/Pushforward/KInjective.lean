@@ -35,6 +35,7 @@ variable {X Y : RingedSpace.{u}}
 /-- The termwise cochain-complex direct image attached to a ringed-space morphism. -/
 abbrev complex (f : X ⟶ Y) :
     CochainComplex X.Modules ℤ ⥤ CochainComplex Y.Modules ℤ :=
+  letI : (f _*).Additive := ⟨by intros; rfl⟩
   (f _*).mapHomologicalComplex (up ℤ)
 
 section

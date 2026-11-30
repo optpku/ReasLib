@@ -44,7 +44,7 @@ private theorem lowerSemicontinuous_nonnegative_linear_penalty (lam : ℝ) :
     ext p
     change nonnegative_linear_penalty lam p.1 ≤ (p.2 : EReal) ↔ 0 ≤ p.1 ∧ lam * p.1 ≤ p.2
     by_cases hp : 0 ≤ p.1
-    · rw [nonnegative_linear_penalty_apply, if_pos hp]
+    · rw [nonnegative_linear_penalty_apply, ite_eq_left hp]
       rw [EReal.coe_mul]
       constructor
       · intro h
@@ -57,7 +57,7 @@ private theorem lowerSemicontinuous_nonnegative_linear_penalty (lam : ℝ) :
     isClosed_le continuous_const continuous_fst
   have hlinear : IsClosed {p : ℝ × ℝ | lam * p.1 ≤ p.2} :=
     isClosed_le (continuous_const.mul continuous_fst) continuous_snd
-  simpa [Set.setOf_and] using hnonneg.inter hlinear
+  simpa [Set.ofPred_and] using hnonneg.inter hlinear
 
 private theorem isConvexFunction_extendedIndicator_Ici :
     is_convex_function (extendedIndicator (Set.Ici (0 : ℝ))) := by
@@ -161,7 +161,7 @@ theorem prox_norm_penalty_eq_singleton_shrinkage
         rw [hscalar0]
         simp
       simpa [max_eq_right (le_of_lt hlam)] using hvector0
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       have hnorm_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx
       have hscalar :
           ((‖x‖ - lam)⁺ / ‖x‖ : ℝ) = 1 - lam / max ‖x‖ lam := by
@@ -265,7 +265,7 @@ theorem prox_norm_penalty_neg_eq_piecewise (lam : ℝ) (hlam : 0 < lam) (x : E) 
             (fun t : ℝ ↦ (t / ‖x‖) • x) '' prox[nonnegative_linear_penalty (-lam)] ‖x‖ := hpiece
   rw [hprox]
   by_cases hx : x = 0
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     subst x
     -- At the origin, the scalar proximal radius is `lam`, so the proximal set is the sphere.
     have hscalar0 :

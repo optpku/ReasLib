@@ -10,7 +10,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential

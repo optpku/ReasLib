@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Star.Module
-public import Mathlib.Data.Real.Star
+public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.Analysis.Matrix.PosDef
 

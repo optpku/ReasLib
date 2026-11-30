@@ -81,12 +81,17 @@ theorem lowerShriekInverseImageCounit_fac :
             HomotopyCategory (Cᵒᵖ ⥤ AddCommGrpCat.{u}) (ComplexShape.up ℤ) ⥤
               DerivedCategory (Cᵒᵖ ⥤ AddCommGrpCat.{u}))
           (ExactFunctor.MapDerivedCategory.idFunctorIso (Cᵒᵖ ⥤ AddCommGrpCat.{u})).hom := by
-  rw [lowerShriekInverseImageCounit, Functor.whiskerLeft_comp]
-  exact congrArg (fun τ ↦ τ ≫ _)
+  have counitEq := congrArg
+    (fun τ ↦ τ ≫ Functor.whiskerLeft
+      (DerivedCategory.Qh :
+        HomotopyCategory (Cᵒᵖ ⥤ AddCommGrpCat.{u}) (ComplexShape.up ℤ) ⥤
+          DerivedCategory (Cᵒᵖ ⥤ AddCommGrpCat.{u}))
+      (ExactFunctor.MapDerivedCategory.idFunctorIso (Cᵒᵖ ⥤ AddCommGrpCat.{u})).hom)
     (Functor.LeftDerived.Homotopy.Composition.ExactFirst.comparison_fac
       (Functor.presheafInverseImageExact AddCommGrpCat.{u} u)
       u.op.lan (ExactFunctor.id (Cᵒᵖ ⥤ AddCommGrpCat.{u}))
       (u.op.lanAdjunction AddCommGrpCat.{u}).counit)
+  exact counitEq
 
 end DerivedPresheaf
 

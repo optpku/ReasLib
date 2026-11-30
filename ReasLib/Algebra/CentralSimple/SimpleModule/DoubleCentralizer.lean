@@ -86,7 +86,8 @@ noncomputable def doubleCentralizerAlgEquiv [Module k M] [IsScalarTower k A M] :
   { __ := e
     commutes' c := by
       ext m
-      simp [e, doubleCentralizerRingEquiv, Algebra.algebraMap_eq_smul_one] }
+      change (algebraMap k A c) • m = c • m
+      exact IsScalarTower.algebraMap_smul A c m }
 
 end
 
@@ -113,7 +114,8 @@ noncomputable def doubleCentralizerAlgEquiv_finite [Nontrivial N] :
   { __ := e
     commutes' c := by
       ext n
-      simp [e, doubleCentralizerRingEquiv, Algebra.algebraMap_eq_smul_one] }
+      change (algebraMap k A c) • n = c • n
+      exact IsScalarTower.algebraMap_smul A c n }
 
 end FiniteModule
 

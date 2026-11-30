@@ -118,9 +118,7 @@ private theorem weaklyRadicial_points_mk_eq_of_factorization
     {S : Scheme.{u}} {X : AlgebraicSpace S} {p q : FieldValuedPoint X}
     (φ : FieldValuedPoint.Factorization p q) : Points.mk p = Points.mk q := by
   apply Quotient.sound
-  refine ⟨⟨p, ⟨𝟙 _, Category.id_comp _, ?_⟩, φ⟩⟩
-  change yoneda.map (𝟙 p.overObj) ≫ p.hom = p.hom
-  rw [yoneda.map_id, Category.id_comp]
+  exact ⟨⟨p, FieldValuedPoint.Factorization.refl p, φ⟩⟩
 
 private theorem weaklyRadicial_points_of_split_mono
     {S : Scheme.{u}} {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S)

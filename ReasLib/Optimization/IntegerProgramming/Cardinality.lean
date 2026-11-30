@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Ring.Invertible
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

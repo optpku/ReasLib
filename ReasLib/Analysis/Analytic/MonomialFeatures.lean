@@ -59,8 +59,8 @@ lemma exists_analytic_pullback_featureLift {ι κ η τ α β : Type*}
   -- Each first component uses one new monomial and the old positive units.
   have hCandidate (b : β) : AnalyticAt ℝ (candidate b) z := by
     by_cases h : ∃ i, pinned i = true ∧ outer b i ≠ 0
-    · simpa only [candidate, if_pos h] using (analyticAt_const (v := (0 : ℝ)) (x := z))
-    · simp only [candidate, if_neg h]
+    · simpa only [candidate, ite_eq_left h] using (analyticAt_const (v := (0 : ℝ)) (x := z))
+    · simp only [candidate, ite_eq_right h]
       refine (hProjection (.inr b)).mul (Finset.analyticAt_fun_prod Finset.univ fun i _ ↦ ?_)
       have hPos : 0 < unit i (forget z) := hForgetValue.symm ▸ hu x hx i
       exact AnalyticAt.rpow_const_of_pos ((ha x hx i).comp_of_eq hForget hForgetValue) hPos _
@@ -165,7 +165,7 @@ lemma normalize_monomial_mul {ι η X E : Type*} [Fintype ι] [Fintype η]
       (Real.prod_rpow_pinned_monomial_mul pinned (hPoint x hx) hExponent hWeight (fun i ↦ (hPos x hx i).le)))
   by_cases hKill : ∃ i, pinned i = true ∧ weight i ≠ 0
   · refine Or.inl fun x hx ↦ (hFactor x hx).trans ?_
-    rw [if_pos hKill, zero_mul]
+    rw [ite_eq_left hKill, zero_mul]
   obtain hZero | ⟨β, U, hβ, hU⟩ := hResidual
   · exact Or.inl fun x hx ↦ (hFactor x hx).trans (mul_eq_zero_of_right _ (hZero x hx))
   refine Or.inr ⟨balance + β, fun z ↦ scaleUnit z * U z, fun j ↦ add_nonneg (hBalance j) (hβ j), ?_⟩
@@ -181,7 +181,7 @@ lemma normalize_monomial_mul {ι η X E : Type*} [Fintype ι] [Fintype η]
       (∏ j, point x j ^ balance j) * (∏ j, point x j ^ β j) := by
     rw [← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl fun j _ ↦ Real.rpow_add_of_nonneg (hPoint x hx j) (hBalance j) (hβ j)
-  rw [hFactor x hx, if_neg hKill, hUEq, hProduct]
+  rw [hFactor x hx, ite_eq_right hKill, hUEq, hProduct]
   exact mul_mul_mul_comm ..
 
 end GeneralizedSemianalytic

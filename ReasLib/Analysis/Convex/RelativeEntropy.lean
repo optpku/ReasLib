@@ -19,7 +19,7 @@ height at least `t log t`. -/
 private lemma mem_realEpigraph_relativeEntropyGenerator_iff {t r : ℝ} :
     (t, r) ∈ realEpigraph relativeEntropyGenerator ↔ 0 < t ∧ t * Real.log t ≤ r := by
   by_cases ht : 0 < t
-  · rw [mem_realEpigraph, relativeEntropyGenerator, if_pos ht, EReal.coe_le_coe_iff]
+  · rw [mem_realEpigraph, relativeEntropyGenerator, ite_eq_left ht, EReal.coe_le_coe_iff]
     exact (and_iff_right ht).symm
   · simp [relativeEntropyGenerator, ht]
 
@@ -27,7 +27,7 @@ private lemma mem_realEpigraph_relativeEntropyGenerator_iff {t r : ℝ} :
 private lemma relativeEntropyGenerator_ne_bot (t : ℝ) :
     relativeEntropyGenerator t ≠ ⊥ := by
   by_cases ht : 0 < t
-  · rw [relativeEntropyGenerator, if_pos ht]
+  · rw [relativeEntropyGenerator, ite_eq_left ht]
     exact EReal.coe_ne_bot (t * Real.log t)
   · simp [relativeEntropyGenerator, ht]
 
@@ -70,7 +70,7 @@ theorem relativeEntropy_apply_of_pos (N : ℕ) (x y : Fin N → ℝ)
   refine Finset.sum_congr rfl ?_
   intro i _
   have hdiv_pos : 0 < x i / y i := div_pos (hx i) (hy i)
-  rw [relativeEntropyGenerator, if_pos hdiv_pos, ← EReal.coe_mul, ← mul_assoc,
+  rw [relativeEntropyGenerator, ite_eq_left hdiv_pos, ← EReal.coe_mul, ← mul_assoc,
     mul_div_cancel₀ _ (hy i).ne']
 
 /-- Relative entropy is `+∞` if either vector has a nonpositive coordinate. -/
@@ -91,7 +91,7 @@ theorem relativeEntropy_apply_of_not_pos (N : ℕ) (x y : Fin N → ℝ)
       have hdiv : ¬ 0 < x i / y i := not_lt.mpr (div_nonpos_of_nonpos_of_nonneg
         (le_of_not_gt hxi) (hy i).le)
       dsimp only [term]
-      rw [relativeEntropyGenerator, if_neg hdiv, EReal.coe_mul_top_of_pos (hy i)]
+      rw [relativeEntropyGenerator, ite_eq_right hdiv, EReal.coe_mul_top_of_pos (hy i)]
     change (∑ j, term j x) = ⊤
     by_contra hsum_ne_top
     have hsum : x ∈ effective_domain (fun z ↦ ∑ j, term j z) :=
@@ -99,7 +99,7 @@ theorem relativeEntropy_apply_of_not_pos (N : ℕ) (x y : Fin N → ℝ)
     have hi := (mem_effectiveDomain_finset_sumOn_iff_forall term Finset.univ
       (fun j _ z ↦ hterm_ne_bot j z) x).mp hsum i (Finset.mem_univ i)
     exact (mem_effective_domain_iff_ne_top.mp hi) hterm_top
-  · rw [relativeEntropy, coordinatePerspectiveSum, if_neg hy]
+  · rw [relativeEntropy, coordinatePerspectiveSum, ite_eq_right hy]
 
 /-- On pairs of real vectors indexed by `Fin N`, relative entropy has a jointly convex real-height
 epigraph. It is the logarithmic sum on the strictly positive orthant and `+∞` elsewhere. -/

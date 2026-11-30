@@ -32,7 +32,7 @@ theorem prefixSum_le_mul (count : ℕ∞) (cost : ℕ → ℕ) (budget : ℕ)
   cases count using ENat.recTopCoe with
   | top =>
       have hbudgetNe : (budget : ℕ∞) ≠ 0 := by exact_mod_cast hbudget.ne'
-      simp only [prefixSum, ↓reduceDIte, ENat.top_mul', hbudgetNe, if_false,
+      simp only [prefixSum, ↓reduceDIte, ENat.top_mul', hbudgetNe, ite_false,
         le_rfl]
   | coe count =>
       have hsum :
@@ -44,7 +44,7 @@ theorem prefixSum_le_mul (count : ℕ∞) (cost : ℕ → ℕ) (budget : ℕ)
             Finset.sum_le_sum fun i _hi ↦ hcost i
           _ = count * budget := by
             simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
-      simp only [prefixSum, ENat.coe_ne_top, ↓reduceDIte]
+      simp only [prefixSum, natCast_ne_top, ↓reduceDIte]
       exact_mod_cast hsum
 
 end ENat

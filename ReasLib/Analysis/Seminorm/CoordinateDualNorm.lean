@@ -30,7 +30,7 @@ theorem l1Seminorm_dualNorm_eq_lInfNorm {n : ℕ} (y : EuclideanSpace ℝ (Fin n
     ext z
     constructor
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨WithLp.ofLp x, by simpa only [Set.mem_setOf_eq, ← hnorm x] using hx,
+      exact ⟨WithLp.ofLp x, by simpa only [Set.mem_ofPred_eq, ← hnorm x] using hx,
         (hpair x).symm⟩
     · rintro ⟨x, hx, rfl⟩
       refine ⟨WithLp.toLp 2 x, ?_, ?_⟩

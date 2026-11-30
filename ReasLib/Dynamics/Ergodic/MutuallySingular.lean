@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Dynamics.Ergodic.Extreme
+public import Mathlib.MeasureTheory.Measure.MutuallySingular
+
+import Mathlib.Dynamics.Ergodic.RadonNikodym
 
 open scoped MeasureTheory
 open MeasureTheory

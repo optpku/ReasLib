@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Field.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

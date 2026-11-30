@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Computability.Reduce
+public import Mathlib.Computability.Halting
 
 public section
 

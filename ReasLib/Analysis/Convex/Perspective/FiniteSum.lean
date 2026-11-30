@@ -63,7 +63,7 @@ theorem coordinatePerspectiveSum_eq_sum_perspective (ι : Type*) [Fintype ι] (�
     simp [smul_eq_mul, div_eq_mul_inv, mul_comm]
   · obtain ⟨i, hyi⟩ := not_forall.mp hypos
     -- A nonpositive coordinate contributes `⊤`, and all summands avoid `⊥`.
-    rw [coordinatePerspectiveSum, if_neg hypos]
+    rw [coordinatePerspectiveSum, ite_eq_right hypos]
     symm
     by_contra hsum_ne_top
     have hsum :

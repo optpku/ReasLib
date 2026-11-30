@@ -2,7 +2,7 @@ module
 
 public import ReasLib.MeasureTheory.SetAlgebra
 public import ReasLib.MeasureTheory.MeasurableSpace.Generate
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.UpperLower.Closure
 public import Mathlib.Tactic.Linarith

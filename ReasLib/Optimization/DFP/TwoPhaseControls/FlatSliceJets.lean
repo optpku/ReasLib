@@ -9,6 +9,8 @@ module
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.FlatPath
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.Linearization
 
+import Mathlib.Analysis.Calculus.Deriv.Prod
+
 public section
 
 /-!
@@ -81,7 +83,7 @@ private theorem radiusFactor_fderiv_zeroTransverse (u w : ℝ) :
         radiusFactor_zero (p t) (h t) hpt hht
   have hline :
       HasDerivAt (fun t : ℝ ↦ ((0, p t, h t) : ℝ × ℝ × ℝ)) (0, u, w) 0 := by
-    exact (hasDerivAt_const (x := 0) (c := (0 : ℝ))).prodMk (hp.prodMk hh)
+    exact HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ)) (HasDerivAt.prodMk hp hh)
   have hfAt : AnalyticAt ℝ
       (fun x : ℝ × ℝ × ℝ ↦ radiusFactor x.1 x.2.1 x.2.2)
       (0, p 0, h 0) := by

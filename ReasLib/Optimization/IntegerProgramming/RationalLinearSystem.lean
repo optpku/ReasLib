@@ -17,8 +17,10 @@ public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+import Mathlib.Algebra.EuclideanDomain.Int
 
 open scoped Matrix IntegerVectorNotation
 
@@ -110,9 +112,11 @@ lemma map_appendZeroBlock
       fun i ↦ Fin.append ((D.map f) i) (0 : Fin p → S) := by
   -- Check the mapped entries separately on the head and tail summands.
   ext i j
+  change f (Fin.append (D i) (0 : Fin p → R) j) =
+    Fin.append (fun k ↦ f (D i k)) (0 : Fin p → S) j
   refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) j
-  · simp [Matrix.map_apply]
-  · simp [Matrix.map_apply]
+  · simp only [Fin.append_left]
+  · simp only [Fin.append_right, Pi.zero_apply, map_zero]
 
 /-- An invertible head block uniquely determines the head of every solution of the associated block system. -/
 lemma blockSolution_head_eq

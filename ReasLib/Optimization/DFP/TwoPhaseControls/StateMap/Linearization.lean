@@ -9,6 +9,8 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+import Mathlib.Analysis.Calculus.Deriv.Prod
+
 public section
 
 namespace DFP.TwoLeg
@@ -142,8 +144,7 @@ private lemma firstLegFactorsScale_hasDerivAt :
       RealSymmetric2.lowDenom, spectralLow, gradientLow, gradientHigh, denom,
       denomRad, low, high, gap, rad, A, E, a, b, d, q, v, B, C, onePlusCube,
       onePlus, one, two, three, six, X]
-    ring_nf
-    simp)
+    ring_nf <;> simp)
 
 /-- The second-leg removable factors are stationary along the signed-scale line
 through the base point. -/
@@ -353,7 +354,7 @@ private lemma stateMapTransverseScale_hasDerivAt :
   have hshapeZero := hshape.congr_deriv (g' := 0) (by norm_num)
   have hhighZero := hhigh.congr_deriv (g' := 0) (by norm_num)
   -- The transverse state is exactly the shape/high pair of the second-leg factors.
-  apply (hshapeZero.prodMk hhighZero).congr_of_eventuallyEq
+  apply HasDerivAt.congr_of_eventuallyEq (HasDerivAt.prodMk hshapeZero hhighZero)
   exact Filter.Eventually.of_forall (fun ε ↦
     congrArg Prod.snd (stateMap_apply ε 2 1))
 
@@ -401,9 +402,9 @@ private lemma stateMapTransverseZeroSlice_hasDerivAt (u w : ℝ) :
   have hh_pos : ∀ᶠ t in nhds 0, 0 < h t := by
     apply hh.continuousAt.eventually
     exact Ioi_mem_nhds (by norm_num [h])
-  have hexplicit := hshape.prodMk (hasDerivAt_const (x := 0) (c := (1 : ℝ)))
+  have hexplicit := HasDerivAt.prodMk hshape (hasDerivAt_const (0 : ℝ) (1 : ℝ))
   -- Positivity near the base identifies the public map with this rational formula.
-  apply hexplicit.congr_of_eventuallyEq
+  apply HasDerivAt.congr_of_eventuallyEq hexplicit
   filter_upwards [hp_pos, hh_pos] with t hpt hht
   simpa only [p, h, shape, residual, denominator, one, four, nine, eightyOne,
     Pi.mul_apply, Pi.add_apply, Pi.pow_apply, Pi.div_apply] using
@@ -439,7 +440,7 @@ private lemma stateMapTransverse_fderiv_apply (v : ℝ × ℝ × ℝ) :
       (1, 0, 0) 0 := by
     have htwo : HasDerivAt (fun _ : ℝ ↦ (2 : ℝ)) 0 0 := hasDerivAt_const 0 2
     have hone : HasDerivAt (fun _ : ℝ ↦ (1 : ℝ)) 0 0 := hasDerivAt_const 0 1
-    exact (hasDerivAt_id 0).prodMk (htwo.prodMk hone)
+    exact HasDerivAt.prodMk (hasDerivAt_id (0 : ℝ)) (HasDerivAt.prodMk htwo hone)
   have htransverseLine (u w : ℝ) :
       HasDerivAt (fun t : ℝ ↦ ((0, 2 + t * u, 1 + t * w) : ℝ × ℝ × ℝ))
         (0, u, w) 0 := by
@@ -447,8 +448,8 @@ private lemma stateMapTransverse_fderiv_apply (v : ℝ × ℝ × ℝ) :
       ((hasDerivAt_id 0).mul_const u)
     have hh := (hasDerivAt_const (x := 0) (c := (1 : ℝ))).add
       ((hasDerivAt_id 0).mul_const w)
-    convert (hasDerivAt_const (x := 0) (c := (0 : ℝ))).prodMk (hp.prodMk hh) using 1
-    all_goals norm_num
+    simpa only [Pi.add_apply, id_eq, zero_add, one_mul] using
+      HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ)) (HasDerivAt.prodMk hp hh)
   have hscaleChain := htransverse.hasFDerivAt.comp_hasDerivAt 0 hscaleLine
   have hscale : fderiv ℝ transverse (0, 2, 1) (1, 0, 0) = (0, 0) := by
     exact hscaleChain.unique stateMapTransverseScale_hasDerivAt

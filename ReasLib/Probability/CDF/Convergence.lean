@@ -12,6 +12,7 @@ import Mathlib.Topology.Order.Monotone
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.Tactic.TFAE
 import ReasLib.MeasureTheory.Measure.Portmanteau
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -502,7 +503,7 @@ private theorem existsContinuityIocMemNhdsSubset
     let D : Set ℝ := {y | ¬ ContinuousAt F y}
     have hD_countable : D.Countable := F.mono.countable_not_continuousAt
     have hD_dense : Dense Dᶜ := hD_countable.dense_compl ℝ
-    simpa [C, D, Set.compl_setOf] using hD_dense
+    simpa [C, D, compl_ofPred] using hD_dense
   -- Proof comment: shrink the neighborhood to an open interval around `x`, then pick
   -- continuity points on both sides using density of the continuity set.
   rcases mem_nhds_iff_exists_Ioo_subset.1 (hG.mem_nhds hx) with ⟨l, r, hxIoo, hsubset⟩
@@ -589,7 +590,7 @@ theorem tendsto_iff_finiteCdf_weaklyConvergesTo
     have hnullBoundary :
         ∀ A : Set ℝ, MeasurableSet A → μ (frontier A) = 0 →
           Tendsto (fun n ↦ μs n A) atTop (𝓝 (μ A)) :=
-      ((FiniteMeasure.portmanteau_subprobability_tfae μs μ hμ hμs).1.out 0 5).mp hweak
+      ((FiniteMeasure.portmanteau_subprobability_tfae μs μ hμ hμs).1.out 1 6).mp hweak
     have hmass : Tendsto (fun n ↦ (μs n).mass) atTop (𝓝 μ.mass) := by
       -- Proof comment: the continuity-set clause applied to `Set.univ` gives convergence of the
       -- total masses.

@@ -22,7 +22,6 @@ comparison on differentials.
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

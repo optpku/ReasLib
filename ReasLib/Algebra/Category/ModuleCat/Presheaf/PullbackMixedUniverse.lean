@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
+import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 
 /-!
 # Pullback of module presheaves with independent indexing universes
@@ -71,7 +72,7 @@ private lemma evaluationMap_generatorSection {M : PresheafOfModules.{max u v} R}
     (evaluationMap M).app _ (generatorSection m) = m.2 := by
   have h := ConcreteCategory.congr_hom
     ((evaluation R m.1 ⋙ forget _).congr_map
-      (Sigma.ι_desc (generatorMap (M := M)) m)) (ModuleCat.freeMk (ULift.up (𝟙 _)))
+      (Sigma.ι_comp_desc (generatorMap (M := M)) m)) (ModuleCat.freeMk (ULift.up (𝟙 _)))
   exact h.trans (freeHomEquiv_symm_app M m.1.unop m.2)
 
 private instance evaluationMap_epi (M : PresheafOfModules.{max u v} R) :

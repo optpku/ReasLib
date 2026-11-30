@@ -3,8 +3,8 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Data.Real.Archimedean
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
 open scoped BigOperators
@@ -151,7 +151,8 @@ public lemma sum_incidence_eq_card_inter
     (s T : Finset E) :
     s.sum (one_tree_incidence_vector T) = ((s ∩ T).card : ℝ) := by
   -- The incidence vector contributes `1` exactly on the edges in the intersection.
-  simp [one_tree_incidence_vector]
+  change (s.sum fun e ↦ if e ∈ T then (1 : ℝ) else 0) = ((s ∩ T).card : ℝ)
+  rw [Finset.sum_boole, Finset.filter_mem_eq_inter]
 
 /-- the edge-cost dot product with the incidence vector of `T` is the
 stored one-tree cost `c(T)`. -/

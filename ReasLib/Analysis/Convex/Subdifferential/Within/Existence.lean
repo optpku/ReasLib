@@ -57,7 +57,7 @@ theorem ConvexOn.subdifferentialWithinAt_nonempty {E : Type*}
   dsimp at h
   have hdiv : (v x-v y)/u ≤ f y-f x := (div_le_iff₀ hu).mpr (by linarith)
   have he : g (y-x)=(v x-v y)/u := by
-    simp only [g,ContinuousLinearMap.smul_apply,smul_eq_mul,map_sub]
+    simp only [g,smul_apply,smul_eq_mul,map_sub]
     ring
   rw [he]
   linarith

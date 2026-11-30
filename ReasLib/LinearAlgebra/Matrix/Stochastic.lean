@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -58,8 +59,8 @@ theorem IsColStochasticRect.mem_colStochastic {n : Type u} [Fintype n] [Decidabl
 point of `stdSimplex ℝ ι`. -/
 theorem IsColStochasticRect.mulVec_mem_stdSimplex
     {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ]
-    {K : Matrix ι κ ℝ} {f : κ → ℝ} (hK : K.IsColStochasticRect) (hf : f ∈ stdSimplex ℝ κ) :
-    K *ᵥ f ∈ stdSimplex ℝ ι := by
+    {K : Matrix ι κ ℝ} {f : κ → ℝ} (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ κ) :
+    K *ᵥ f ∈ standardSimplex ℝ ι := by
   refine ⟨?_, ?_⟩
   · intro i
     -- Each entry of `K *ᵥ f` is a finite sum of nonnegative terms.

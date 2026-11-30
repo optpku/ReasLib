@@ -21,7 +21,8 @@ noncomputable abbrev harmonicMeasure
     (P : S → ProbabilityMeasure Ω) (G : Set S)
     (exitValue : Ω → frontier G) (hExitMeas : Measurable exitValue)
     (x : G) : ProbabilityMeasure (frontier G) :=
-  (P x).map hExitMeas.aemeasurable
+  let _ := hExitMeas
+  (P x).map exitValue
 
 /-- Evaluating the harmonic measure on a measurable boundary set gives the starting law of
 its preimage under the exit-position map. -/

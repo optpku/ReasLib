@@ -54,7 +54,7 @@ lemma measurable_openCluster
   -- Rewrite the membership event back to the given measurable connectivity event.
   have hmem : MeasurableSet {ω | y ∈ openCluster connectionEvent x ω} := by
     simpa [openCluster_mem_iff] using hmeas x y
-  exact measurableSet_setOf.1 hmem
+  exact measurableSet_setOfPred.1 hmem
 
 -- Proof sketch: view `openClusterSize connectionEvent x` as the composition of the random set
 -- `ω ↦ {y | ω ∈ connectionEvent x y}` with `Set.encard`, and use countability of `ℤ^d` together

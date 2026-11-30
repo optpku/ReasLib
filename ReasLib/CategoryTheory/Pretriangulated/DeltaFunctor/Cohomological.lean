@@ -77,7 +77,7 @@ noncomputable def toCohomologicalDeltaFunctor
   δ_naturality := fun {_ _} hS hT φ n ↦ by
     refine CommSq.mk ?_
     convert H.homologySequenceδ_naturality
-      (G.triangle hS) (G.triangle hT) (G.triangleMap hS hT φ)
+      (G.triangleMap hS hT φ)
       (n : ℤ) ((n + 1 : ℕ) : ℤ) (by simp) using 1
     all_goals simp [cohomologyFunctor, cohomologyConnecting, triangle]
     all_goals rfl

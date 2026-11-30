@@ -70,12 +70,14 @@ public def profiniteTopRep (G : Type u) [Group G] [TopologicalSpace G]
           map_one' := by
             apply ContinuousLinearMap.ext
             intro x
-            simpa using profiniteTopRep_map_one G M x
+            change (1 : G) • x = x
+            exact one_smul G x
           map_mul' := by
             intro g h
             apply ContinuousLinearMap.ext
             intro x
-            simpa using profiniteTopRep_map_mul G M g h x } }
+            change (g * h) • x = g • h • x
+            exact mul_smul g h x } }
 
 /-- The action of a group element is continuous for the adic topology. -/
 theorem adicAction_continuous (G : Type u) [Group G] [TopologicalSpace G]

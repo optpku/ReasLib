@@ -404,7 +404,7 @@ private theorem memLp_processLpCutoffBefore
     MemLp
       (Set.indicator (processLpCutoffSet (Ω := Ω) t) fun x ↦ f x)
       (2 : ℝ≥0∞) (MeasureTheory.processMeasure μ) :=
-  (Lp.memLp f).indicator (measurableSet_processLpCutoffSet (Ω := Ω) t)
+  (Lp.memLp f).indicator (measurableSet_processLpCutoffSet (Ω := Ω) t).nullMeasurableSet
 
 /-- The ambient `L²(μ ⊗ dt)` class of the indicator restriction to times at or before `t`. -/
 private noncomputable def processLpCutoffBeforeFun
@@ -453,7 +453,8 @@ private theorem norm_processLpCutoffBeforeFun_le
     ‖processLpCutoffBeforeFun μ t f‖ ≤ 1 * ‖f‖ := by
   rw [processLpCutoffBeforeFun, Lp.norm_toLp, Lp.norm_def]
   simpa [one_mul] using ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
-    (eLpNorm_indicator_le (s := processLpCutoffSet (Ω := Ω) t) (fun x ↦ f x))
+    (eLpNorm_indicator_le (s := processLpCutoffSet (Ω := Ω) t) (fun x ↦ f x)
+      (measurableSet_processLpCutoffSet (Ω := Ω) t).nullMeasurableSet)
 
 /-- The ambient deterministic-time cutoff as a linear map on `L²(μ ⊗ dt)`. -/
 private noncomputable def processLpCutoffBeforeLinearMap
@@ -508,7 +509,7 @@ private theorem memLp_predictableSimpleProcessCutoffBefore
         (2 : ℝ≥0∞) (MeasureTheory.processMeasure μ) := by
     -- Proof comment: on `Ω × ℝ`, the deterministic cutoff is exactly the indicator cutoff.
     simpa [processToTimeSpaceFun_cutoffBeforeDeterministicTime] using
-      hK_memLp.indicator (measurableSet_processLpCutoffSet (Ω := Ω) t)
+      hK_memLp.indicator (measurableSet_processLpCutoffSet (Ω := Ω) t).nullMeasurableSet
   rw [PredictableSimpleProcess.cutoffBefore_coe (K := K) (t := t)]
   exact hCut_memLp
 
@@ -653,8 +654,6 @@ theorem PredictableSimpleProcessL2Closure.cutoffBefore_coeFn
         (((H : PredictableSimpleProcessL2Closure ℱ μ) : Lp ℝ 2 (processMeasure μ)) x) := by
   -- Proof comment: the closure-side cutoff only packages the closure-membership proof; its
   -- ambient `L²` representative is exactly the cutoff image from the ambient operator.
-  simpa [MeasureTheory.PredictableSimpleProcessL2Closure.cutoffBefore, processLpCutoffSet] using
-    processLpCutoffBefore_coeFn μ t
-      (((H : PredictableSimpleProcessL2Closure ℱ μ) : Lp ℝ 2 (processMeasure μ)))
+  exact processLpCutoffBefore_coeFn μ t (H : Lp ℝ 2 (processMeasure μ))
 
 end MeasureTheory

@@ -36,15 +36,15 @@ projection. Its element is obtained by applying the presheaf to `f.op`. -/
 @[stacks 04TM "canonical category-of-elements lift domain"]
 def liftDomain
     (F : Cᵒᵖ ⥤ Type w) {R : C} {a : F.Elementsᵒᵖ}
-    (f : R ⟶ ((π F).leftOp).obj a) :
+    (f : R ⟶ (Functor.Elements.π F).leftOp.obj a) :
     F.Elementsᵒᵖ :=
-  op ⟨op R, F.map f.op (unop a).2⟩
+  op (F.elementsMk (op R) (F.map f.op (unop a).val))
 
 /-- The underlying arrow in `Cᵒᵖ` of the canonical category-of-elements lift. -/
 def liftHomVal
     (F : Cᵒᵖ ⥤ Type w) {R : C} {a : F.Elementsᵒᵖ}
-    (f : R ⟶ ((π F).leftOp).obj a) :
-    (unop a).1 ⟶ (unop (liftDomain F f)).1 :=
+    (f : R ⟶ (Functor.Elements.π F).leftOp.obj a) :
+    (unop a).obj ⟶ (unop (liftDomain F (a := a) f)).obj :=
   f.op
 
 /- Axiom audit: `liftDomain` and `liftHomVal` contain the complete non-`Prop` payload of the

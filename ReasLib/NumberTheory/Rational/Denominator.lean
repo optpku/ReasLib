@@ -6,7 +6,7 @@ Authors: Wanli Ma
 
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Rat.Cast.Defs
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring

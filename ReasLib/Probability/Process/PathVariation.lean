@@ -686,8 +686,8 @@ lemma DyadicSquareVariation.fullSum_monotone
       by_cases hs' : TimePartition.dyadicPartitionSequence n (k + 1) ≤ s
       · have ht' : TimePartition.dyadicPartitionSequence n (k + 1) ≤ t :=
           le_trans hs' hst
-        simp only [if_pos hs', if_pos ht', le_refl]
-      · simpa only [term, if_neg hs'] using hterm_nonneg t k
+        simp only [ite_eq_left hs', ite_eq_left ht', le_refl]
+      · simpa only [term, ite_eq_right hs'] using hterm_nonneg t k
     _ ≤ Finset.sum
           (Finset.range (partitionBoundIndex TimePartition.dyadicPartitionSequence n t))
           (term t) := by
@@ -768,7 +768,7 @@ lemma DyadicSquareVariation.sub_fullSum_le_boundary
           simpa [hk] using Nat.succ_lt_succ (Finset.mem_range.mp hj)
         have hj_time : P n (j + 1) < T :=
           (lt_partitionBoundIndex_iff P n (j + 1) T).mp hj_succ_lt
-        rw [if_pos (le_of_lt hj_time)]
+        rw [ite_eq_left (le_of_lt hj_time)]
     by_cases hlast : P n (k + 1) ≤ T
     · have hlast_eq : P n (k + 1) = T := le_antisymm hlast hT_le_next
       have hlast_sq :
@@ -776,11 +776,11 @@ lemma DyadicSquareVariation.sub_fullSum_le_boundary
             (H T - H (TimePartition.dyadicBoundaryPoint T n)) ^ 2 := by
         rw [hlast_eq, hboundary]
         simp [sq_abs]
-      rw [hdyadic, hfull, if_pos hlast, hlast_sq]
+      rw [hdyadic, hfull, ite_eq_left hlast, hlast_sq]
       constructor
       · simp
       · nlinarith [sq_nonneg (H T - H (TimePartition.dyadicBoundaryPoint T n))]
-    · rw [hdyadic, hfull, if_neg hlast, add_zero]
+    · rw [hdyadic, hfull, ite_eq_right hlast, add_zero]
       constructor
       · nlinarith [sq_nonneg (H T - H (TimePartition.dyadicBoundaryPoint T n))]
       · nlinarith

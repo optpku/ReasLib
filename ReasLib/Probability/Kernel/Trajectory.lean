@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import ReasLib.Probability.Kernel.SubMarkov
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 /-
 Authors: Xuanzhi Ren
@@ -27,7 +28,6 @@ theorem trajMeasure_map_frestrictLe (μ₀ : Measure (X 0))
     (trajMeasure μ₀ κ).map (frestrictLe n) =
       partialTraj κ 0 n ∘ₘ μ₀.map (piUnique (fun i : Iic 0 ↦ X i)).symm := by
   rw [trajMeasure, Measure.map_comp _ _ (measurable_frestrictLe n), traj_map_frestrictLe]
-  rfl
 
 /-- The finite tail kernel sends a time-zero state to the law of coordinates `1` through `n`
 under the successive kernels `κ`. -/

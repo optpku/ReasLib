@@ -300,7 +300,7 @@ private lemma aemeasurable_pastSampleTuple
     (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b) (k : ℕ) :
     AEMeasurable (pastSampleTuple run k) P := by
   -- Coordinatewise sample measurability gives measurability of the finite tuple.
-  exact aemeasurable_pi_lambda _
+  exact AEMeasurable.of_eval
     (fun ki ↦ (run.hasLaw_sample ki.1.1 ki.1.2).aemeasurable)
 
 /-- The state entering a fresh batch is almost everywhere
@@ -410,12 +410,12 @@ private lemma indepFun_of_factorsThroughPastSamples
   have hpast : AEMeasurable
       (fun ω (ki : pastSampleIndices k (max (B : ℕ) b)) ↦
         run.sample ki.1.1 ki.1.2 ω) P := by
-    exact aemeasurable_pi_lambda _
+    exact AEMeasurable.of_eval
       (fun ki ↦ (run.hasLaw_sample ki.1.1 ki.1.2).aemeasurable)
   have hcurrent : AEMeasurable
       (fun ω (ki : currentSampleIndices k width) ↦
         run.sample ki.1.1 ki.1.2 ω) P := by
-    exact aemeasurable_pi_lambda _
+    exact AEMeasurable.of_eval
       (fun ki ↦ (run.hasLaw_sample ki.1.1 ki.1.2).aemeasurable)
   have hidentity : AEMeasurable
       (id : ((ki : currentSampleIndices k width) → Ξ) →
@@ -525,7 +525,7 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
   have hstate : AEMeasurable state P := by
     simpa only [state] using aemeasurable_preBatchState run k
   have hfreshBatch : AEMeasurable freshBatch P := by
-    exact aemeasurable_pi_lambda _
+    exact AEMeasurable.of_eval
       (fun i ↦ (run.hasLaw_sample k i).aemeasurable)
   have hindependent : ProbabilityTheory.IndepFun state freshBatch P := by
     dsimp only [state, freshBatch]
@@ -589,12 +589,12 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
           (run.hasLaw_sample k) hbatchIndependent
         refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
           hfreshBatch).2 ?_
-        simpa only [Function.comp_def, freshBatch, φ, if_pos hs,
+        simpa only [Function.comp_def, freshBatch, φ, ite_eq_left hs,
           h.objectiveGradientExtension_eq hs] using hfixed.1
       · have hzero : Integrable (fun _ω : Ω ↦ (0 : ℝ)) P := integrable_const _
         refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
           hfreshBatch).2 ?_
-        simpa only [Function.comp_def, φ, if_neg hs] using hzero
+        simpa only [Function.comp_def, φ, ite_eq_right hs] using hzero
     have hbound : ∀ s,
         (∫ d, φ (s, d) ∂P.map freshBatch) ≤ C s := by
       intro s
@@ -605,9 +605,9 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
       · have hfixed := SPIDER.refreshBatchMeanSquare_le
           (oracle := oracle) s.1 hs (run.sample k) B
           (run.hasLaw_sample k) hbatchIndependent
-        simpa only [Function.comp_apply, φ, C, if_pos hs,
+        simpa only [Function.comp_apply, φ, C, ite_eq_left hs,
           h.objectiveGradientExtension_eq hs] using hfixed.2
-      · simp only [φ, C, if_neg hs, integral_zero]
+      · simp only [φ, C, ite_eq_right hs, integral_zero]
         positivity
     have hpair := ProbabilityTheory.IndepFun.integrable_comp_pair_and_integral_le state freshBatch φ C
       hindependent hstate hfreshBatch hφ.aemeasurable
@@ -620,7 +620,7 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
             gradient f (run.point k ω)‖ ^ 2 := by
       have hx : run.point k ω ∈ h.region :=
         (run.pointsInRegion_iff K).mp h_region k hk ω
-      simp only [φ, state, freshBatch, preBatchState, hx, if_pos,
+      simp only [φ, state, freshBatch, preBatchState, hx, ite_eq_left,
         h.objectiveGradientExtension_eq hx]
       rw [SPIDER.rawEstimate_of_refresh oracle run.point run.sample Q B b k ω hrefresh,
         batchAverage_sub]
@@ -751,13 +751,13 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
           (run.hasLaw_sample k) hbatchIndependent
         refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
           hfreshBatch).2 ?_
-        simpa only [Function.comp_def, freshBatch, φ, if_pos hs,
+        simpa only [Function.comp_def, freshBatch, φ, ite_eq_left hs,
           h.objectiveGradientExtension_eq hs.1,
           h.objectiveGradientExtension_eq hs.2] using hfixed.1
       · have hzero : Integrable (fun _ω : Ω ↦ (0 : ℝ)) P := integrable_const _
         refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
           hfreshBatch).2 ?_
-        simpa only [Function.comp_def, φ, if_neg hs] using hzero
+        simpa only [Function.comp_def, φ, ite_eq_right hs] using hzero
     have hbound : ∀ s, (∫ d, φ (s, d) ∂P.map freshBatch) ≤ C s := by
       intro s
       have hsectionMeasurable : Measurable (fun d ↦ φ (s, d)) :=
@@ -768,10 +768,10 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
           (oracle := oracle) s.1 hs.1 s.2.1 hs.2
           (s.2.2.2 - h.objectiveGradientExtension s.2.1) (run.sample k) b
           (run.hasLaw_sample k) hbatchIndependent
-        simpa only [Function.comp_apply, freshBatch, φ, C, if_pos hs,
+        simpa only [Function.comp_apply, freshBatch, φ, C, ite_eq_left hs,
           h.objectiveGradientExtension_eq hs.1,
           h.objectiveGradientExtension_eq hs.2] using hfixed.2
-      · simp only [φ, if_neg hs, integral_zero]
+      · simp only [φ, ite_eq_right hs, integral_zero]
         unfold C
         positivity
     have hprevious := hprevious_integrable hrefresh
@@ -786,7 +786,7 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
           ‖run.step (k - 1) ω‖ ^ 2 := by
       have hy : run.point (k - 1) ω ∈ h.region :=
         (run.pointsInRegion_iff K).mp h_region (k - 1) hkPredLt ω
-      simp only [C, state, preBatchState, ne_of_gt hkPositive, if_false,
+      simp only [C, state, preBatchState, ne_of_gt hkPositive, ite_false,
         hpointSucc, add_sub_cancel_left, h.objectiveGradientExtension_eq hy]
     have hcoefficientStep : Integrable (fun ω ↦
         (oracle.meanSquareLipschitz : ℝ) ^ 2 / (b : ℝ) *
@@ -812,8 +812,8 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
         (run.pointsInRegion_iff K).mp h_region (k - 1) hkPredLt ω
       have hnonrefreshPred : (k - 1 + 1) % Q ≠ 0 := by
         simpa only [hkPredSucc] using hrefresh
-      simp only [φ, state, freshBatch, preBatchState, ne_of_gt hkPositive, if_false,
-        hx, hy, and_self, if_pos, h.objectiveGradientExtension_eq hx,
+      simp only [φ, state, freshBatch, preBatchState, ne_of_gt hkPositive, ite_false,
+        hx, hy, and_self, ite_eq_left, h.objectiveGradientExtension_eq hx,
         h.objectiveGradientExtension_eq hy]
       rw [← hkPredSucc,
         SPIDER.rawEstimate_of_update oracle run.point run.sample Q B b (k - 1) ω

@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import ReasLib.Probability.FiniteDimensionalLaws
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -58,14 +59,14 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
     (hrestrict :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
             (PZ n)
-            ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦
+            ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦
                 hXn_meas n (t : NNReal)).aemeasurable))
         atTop
-        (𝓝 (ProbabilityMeasure.map
+        (𝓝 (ProbabilityMeasure.mapAEMeasurable
           P
-          ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦
+          ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦
               hX_meas (t : NNReal)).aemeasurable)))) :
     TendstoInDistribution
       (fun n ↦ finiteDimensionalEvaluation (Xn n) times) atTop
@@ -83,28 +84,28 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
       (continuous_apply
         (i := (⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩ : ↥(Finset.univ.image times))))
   have horder_meas : Measurable orderMap :=
-    measurable_pi_lambda _ fun i ↦
+    Measurable.of_eval fun i ↦
       measurable_pi_apply
         (⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩ : ↥(Finset.univ.image times))
   have hEval_meas_n :
       ∀ n : ℕ, AEMeasurable (finiteDimensionalEvaluation (Xn n) times) (PZ n) := by
     intro n
-    refine (measurable_pi_lambda _ fun i ↦ ?_).aemeasurable
+    refine (Measurable.of_eval fun i ↦ ?_).aemeasurable
     exact hXn_meas n (times i)
   have hEval_meas : AEMeasurable (finiteDimensionalEvaluation X times) P := by
-    refine (measurable_pi_lambda _ fun i ↦ ?_).aemeasurable
+    refine (Measurable.of_eval fun i ↦ ?_).aemeasurable
     exact hX_meas (times i)
   have hrestrict_map :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
-            (ProbabilityMeasure.map (PZ n)
-              ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
+          ProbabilityMeasure.mapAEMeasurable
+            (ProbabilityMeasure.mapAEMeasurable (PZ n)
+              ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
             horder_meas.aemeasurable)
         atTop
-        (𝓝 (ProbabilityMeasure.map
-          (ProbabilityMeasure.map P
-            ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable))
+        (𝓝 (ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable P
+            ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable))
           horder_meas.aemeasurable)) := by
     -- Proof comment: weak convergence is stable under continuous pushforward by the tuple-order
     -- map.
@@ -116,10 +117,10 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
       exact lintegral_map (ENNReal.continuous_coe.comp g.continuous).measurable horder_meas
   have htuple_n :
       ∀ n : ℕ,
-        ProbabilityMeasure.map (PZ n) (hEval_meas_n n) =
-          ProbabilityMeasure.map
-            (ProbabilityMeasure.map (PZ n)
-              ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
+        ProbabilityMeasure.mapAEMeasurable (PZ n) (hEval_meas_n n) =
+          ProbabilityMeasure.mapAEMeasurable
+            (ProbabilityMeasure.mapAEMeasurable (PZ n)
+              ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
             horder_meas.aemeasurable := by
     intro n
     apply ProbabilityMeasure.toMeasure_injective
@@ -128,14 +129,14 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
         ((PZ n : Measure (Ω n)).map (restrictEval_n n)).map orderMap
     -- Proof comment: the ordered tuple is the coordinate-readout of the restricted evaluation map.
     rw [AEMeasurable.map_map_of_aemeasurable horder_meas.aemeasurable
-      ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable)]
+      ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable)]
     rw [finiteDimensionalEvaluation_eq_restrict_comp]
     rfl
   have htuple :
-      ProbabilityMeasure.map P hEval_meas =
-        ProbabilityMeasure.map
-          (ProbabilityMeasure.map P
-            ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable))
+      ProbabilityMeasure.mapAEMeasurable P hEval_meas =
+        ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable P
+            ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable))
           horder_meas.aemeasurable := by
     apply ProbabilityMeasure.toMeasure_injective
     change
@@ -144,15 +145,15 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
     -- Proof comment: the limit tuple law is the same coordinate-readout of the restricted
     -- evaluation map.
     rw [AEMeasurable.map_map_of_aemeasurable horder_meas.aemeasurable
-      ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable)]
+      ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hX_meas (t : NNReal)).aemeasurable)]
     rw [finiteDimensionalEvaluation_eq_restrict_comp]
     rfl
   have htuple_n_fun :
-      (fun n ↦ ProbabilityMeasure.map (PZ n) (hEval_meas_n n)) =
+      (fun n ↦ ProbabilityMeasure.mapAEMeasurable (PZ n) (hEval_meas_n n)) =
         fun n ↦
-          ProbabilityMeasure.map
-            (ProbabilityMeasure.map (PZ n)
-              ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
+          ProbabilityMeasure.mapAEMeasurable
+            (ProbabilityMeasure.mapAEMeasurable (PZ n)
+              ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦ hXn_meas n (t : NNReal)).aemeasurable))
             horder_meas.aemeasurable := by
     -- Proof comment: identify the whole sequence of tuple laws with the sequence of pushed-forward
     -- restriction laws coordinatewise.
@@ -163,9 +164,9 @@ theorem finiteDimensionalEvaluation_tendsto_of_restrictLaw
   -- and transport the already-proved restriction-law convergence.
   change
     Tendsto
-      (fun n ↦ ProbabilityMeasure.map (PZ n) (hEval_meas_n n))
+      (fun n ↦ ProbabilityMeasure.mapAEMeasurable (PZ n) (hEval_meas_n n))
       atTop
-      (𝓝 (ProbabilityMeasure.map P hEval_meas))
+      (𝓝 (ProbabilityMeasure.mapAEMeasurable P hEval_meas))
   simpa [htuple_n_fun, htuple] using hrestrict_map
 
 omit [TopologicalSpace E] [SecondCountableTopology E] [OpensMeasurableSpace E] in
@@ -185,8 +186,8 @@ private lemma orderedTimeRestriction_eq_restrict
   change
     (Equiv.piCongrLeft (fun _ : J ↦ E) ((J.orderIsoOfFin rfl).toEquiv)
         (fun i ↦ y (J.orderEmbOfFin rfl i)) j) = J.restrict y j
-  rw [Equiv.piCongrLeft_apply]
-  simp [hindex]
+  rw [Equiv.piCongrLeft_apply, ← heq_iff_eq, eqRec_heq_iff]
+  exact heq_of_eq (congrArg y hindex)
 
 /-- Weak convergence of the laws of the sorted evaluations on `J` implies weak convergence
 of the restriction laws on `J`. -/
@@ -202,25 +203,25 @@ theorem restrictLawTendsto_of_orderedTupleTendsto
       let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
             (PZ n)
-            ((measurable_pi_lambda _ fun i : Fin J.card ↦
+            ((Measurable.of_eval fun i : Fin J.card ↦
                 hXn_meas n (orderedTimes i)).aemeasurable))
         atTop
-        (𝓝 (ProbabilityMeasure.map
+        (𝓝 (ProbabilityMeasure.mapAEMeasurable
           P
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               hX_meas (orderedTimes i)).aemeasurable)))) :
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun t : ↥J ↦
+          ((Measurable.of_eval fun t : ↥J ↦
               hXn_meas n (t : NNReal)).aemeasurable))
       atTop
-      (𝓝 (ProbabilityMeasure.map
+      (𝓝 (ProbabilityMeasure.mapAEMeasurable
         P
-        ((measurable_pi_lambda _ fun t : ↥J ↦
+        ((Measurable.of_eval fun t : ↥J ↦
             hX_meas (t : NNReal)).aemeasurable))) := by
   let e : Fin J.card ≃ J := (J.orderIsoOfFin rfl).toEquiv
   let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
@@ -243,15 +244,15 @@ theorem restrictLawTendsto_of_orderedTupleTendsto
     (MeasurableEquiv.piCongrLeft (fun _ : J ↦ E) e).measurable
   have hrewrite_n :
       ∀ n : ℕ,
-        ProbabilityMeasure.map
-          (ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable
             (PZ n)
-            ((measurable_pi_lambda _ fun i : Fin J.card ↦
+            ((Measurable.of_eval fun i : Fin J.card ↦
                 hXn_meas n (orderedTimes i)).aemeasurable))
           hreindex_meas.aemeasurable =
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun t : J ↦
+          ((Measurable.of_eval fun t : J ↦
               hXn_meas n (t : NNReal)).aemeasurable) := by
     intro n
     apply ProbabilityMeasure.toMeasure_injective
@@ -259,7 +260,7 @@ theorem restrictLawTendsto_of_orderedTupleTendsto
       ((PZ n : Measure (Ω n)).map (fun ω i ↦ Xn n (orderedTimes i) ω)).map reindex =
         (PZ n : Measure (Ω n)).map (fun ω (t : J) ↦ Xn n (t : NNReal) ω)
     rw [AEMeasurable.map_map_of_aemeasurable hreindex_meas.aemeasurable
-      ((measurable_pi_lambda _ fun i : Fin J.card ↦
+      ((Measurable.of_eval fun i : Fin J.card ↦
           hXn_meas n (orderedTimes i)).aemeasurable)]
     -- Proof comment: `orderedTimeRestriction_eq_restrict` identifies the reindexed ordered tuple
     -- with the canonical restriction map coordinatewise.
@@ -271,22 +272,22 @@ theorem restrictLawTendsto_of_orderedTupleTendsto
         (orderedTimeRestriction_eq_restrict J (fun t ↦ Xn n t ω))
     rw [hcomp]
   have hrewrite :
-      ProbabilityMeasure.map
-        (ProbabilityMeasure.map
+      ProbabilityMeasure.mapAEMeasurable
+        (ProbabilityMeasure.mapAEMeasurable
           P
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               hX_meas (orderedTimes i)).aemeasurable))
         hreindex_meas.aemeasurable =
-      ProbabilityMeasure.map
+      ProbabilityMeasure.mapAEMeasurable
         P
-        ((measurable_pi_lambda _ fun t : J ↦
+        ((Measurable.of_eval fun t : J ↦
             hX_meas (t : NNReal)).aemeasurable) := by
     apply ProbabilityMeasure.toMeasure_injective
     change
       ((P : Measure Ω').map (fun ω i ↦ X (orderedTimes i) ω)).map reindex =
         (P : Measure Ω').map (fun ω (t : J) ↦ X (t : NNReal) ω)
     rw [AEMeasurable.map_map_of_aemeasurable hreindex_meas.aemeasurable
-      ((measurable_pi_lambda _ fun i : Fin J.card ↦
+      ((Measurable.of_eval fun i : Fin J.card ↦
           hX_meas (orderedTimes i)).aemeasurable)]
     -- Proof comment: the same reindexing identity converts the limit ordered tuple law into the
     -- target restriction law.
@@ -300,17 +301,17 @@ theorem restrictLawTendsto_of_orderedTupleTendsto
   have hmap :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map
-            (ProbabilityMeasure.map
+          ProbabilityMeasure.mapAEMeasurable
+            (ProbabilityMeasure.mapAEMeasurable
               (PZ n)
-              ((measurable_pi_lambda _ fun i : Fin J.card ↦
+              ((Measurable.of_eval fun i : Fin J.card ↦
                   hXn_meas n (orderedTimes i)).aemeasurable))
             hreindex_meas.aemeasurable)
         atTop
-        (𝓝 (ProbabilityMeasure.map
-          (ProbabilityMeasure.map
+        (𝓝 (ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable
             P
-            ((measurable_pi_lambda _ fun i : Fin J.card ↦
+            ((Measurable.of_eval fun i : Fin J.card ↦
                 hX_meas (orderedTimes i)).aemeasurable))
           hreindex_meas.aemeasurable)) := by
     -- Proof comment: weak convergence is preserved under the continuous finite-coordinate

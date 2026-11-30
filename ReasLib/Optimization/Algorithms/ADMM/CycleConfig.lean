@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Basic
 
 @[expose] public section
@@ -128,7 +128,7 @@ theorem mem_nonselfVertices {N : ℕ} {E : Type u} [Zero E] {v : Fin N → E}
     {i : Fin N} {z : E} :
     z ∈ nonselfVertices v i ↔ z = 0 ∨ ∃ j, j ≠ i ∧ z = v j := by
   -- Normalize membership in the union, singleton, and set comprehension.
-  simp only [nonselfVertices, Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [nonselfVertices, Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq]
 
 end ProjectionCycle
 

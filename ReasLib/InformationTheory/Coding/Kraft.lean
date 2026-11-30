@@ -47,12 +47,12 @@ theorem kraft_sum_le_one [Fintype E]
     · simp
   · have hnonempty : ∀ e, C.encode e ≠ [] := fun e he ↦ hε ⟨e, he⟩
     have hud :
-        UniquelyDecodable
+        IsUniquelyDecodable
           ((Finset.image C.encode (Finset.univ : Finset E) : Finset (List (Fin b))) :
             Set (List (Fin b))) := by
       simpa using C.uniquelyDecodable hnonempty
     have hdigit : Nonempty (Fin b) := ⟨⟨0, lt_of_lt_of_le zero_lt_two hb⟩⟩
-    have hk := @kraft_mcmillan_inequality (Fin b) _ _ hdigit hud
+    have hk := @IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one (Fin b) _ _ hdigit hud
     -- Reindex the Kraft sum from distinct codewords back to the source alphabet.
     rw [Finset.sum_image C.injective.injOn] at hk
     simpa [Fintype.card_fin] using hk

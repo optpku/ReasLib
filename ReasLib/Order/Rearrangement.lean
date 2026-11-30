@@ -8,7 +8,7 @@ public import Mathlib.Data.List.FinRange
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Fintype.Sort

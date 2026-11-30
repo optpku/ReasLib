@@ -216,7 +216,7 @@ lemma IsConeSet_dotProduct_le_zero (n : Nat) (b : Fin n → Real) :
   intro x hx t ht
   have hsmul : t • (x ⬝ᵥ b) ≤ 0 :=
     smul_nonpos_of_nonneg_of_nonpos (le_of_lt ht) hx
-  simpa only [Set.mem_setOf_eq, smul_dotProduct] using hsmul
+  simpa only [Set.mem_ofPred_eq, smul_dotProduct] using hsmul
 
 /-- A homogeneous dot-product sublevel set is a convex cone. -/
 lemma IsConvexCone_dotProduct_le_zero (n : Nat) (b : Fin n → Real) :

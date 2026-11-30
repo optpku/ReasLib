@@ -24,10 +24,42 @@ theorem halfBias_mem : 0 ≤ (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) ≤ 1 := by
 @[expose] def halfBias : I :=
   ⟨(1 / 2 : ℝ), halfBias_mem⟩
 
+theorem stepBernoulliMass (p : I) (b : Bool) :
+    ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {if b then 1 else -1} =
+      ↑(bif b then toNNReal p else 1 - toNNReal p) := by
+  classical
+  cases b with
+  | false =>
+    change ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {-1} =
+      ↑(1 - toNNReal p)
+    have h : (1 : ℤ) ∉ ({-1} : Set ℤ) := by norm_num [Set.mem_singleton_iff]
+    rw [ProbabilityTheory.bernoulliMeasure_apply p (measurableSet_singleton (-1 : ℤ)),
+      ite_eq_right h, ite_eq_left (Set.mem_singleton (-1 : ℤ))]
+    have hp : toNNReal p ≤ (1 : NNReal) := NNReal.coe_le_coe.mp p.2.2
+    exact congrArg (fun x : NNReal ↦ (x : ℝ≥0∞))
+      (NNReal.eq (NNReal.coe_sub hp).symm)
+  | true =>
+    change ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {1} = ↑(toNNReal p)
+    have h : (-1 : ℤ) ∉ ({1} : Set ℤ) := by norm_num [Set.mem_singleton_iff]
+    rw [ProbabilityTheory.bernoulliMeasure_apply p (measurableSet_singleton (1 : ℤ)),
+      ite_eq_left (Set.mem_singleton (1 : ℤ)), ite_eq_right h]
+
 /-- The nearest-neighbor increment law on the integers, with jumps to `1` and `-1` with
 probabilities `p` and `1 - p`, respectively. -/
-@[expose] def stepPMF (p : I) : PMF ℤ :=
-  (PMF.bernoulli (toNNReal p) (NNReal.coe_le_coe.mp p.2.2)).map fun b ↦ if b then (1 : ℤ) else -1
+@[expose] def stepPMF (p : I) : PMF ℤ := by
+  refine (PMF.ofFintype (fun b : Bool ↦
+    ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {if b then 1 else -1}) ?_).map
+    fun b ↦ if b then (1 : ℤ) else -1
+  have hp : toNNReal p ≤ (1 : NNReal) := NNReal.coe_le_coe.mp p.2.2
+  have hpos : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {1} =
+      (↑(toNNReal p) : ℝ≥0∞) := stepBernoulliMass p true
+  have hneg : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {-1} =
+      (↑(1 - toNNReal p) : ℝ≥0∞) := stepBernoulliMass p false
+  rw [Fintype.sum_bool]
+  change ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {1} +
+    ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) p {-1} = 1
+  rw [hpos, hneg, ← ENNReal.coe_add, add_comm (toNNReal p), tsub_add_cancel_of_le hp,
+    ENNReal.coe_one]
 
 /-- Unit conductances on adjacent integers and zero conductances on all other pairs. -/
 @[expose] def unitConductance : ℤ → ℤ → ℝ≥0∞ :=
@@ -50,10 +82,10 @@ private theorem unitConductance_rowSum (x : ℤ) : conductance unitConductance x
     have h₁ : |x - (x - 1)| = 1 := by rw [show x - (x - 1) = 1 by omega, abs_one]
     have h₂ : |x - (x + 1)| = 1 := by rw [show x - (x + 1) = -1 by omega, abs_neg, abs_one]
     rw [Finset.sum_pair h]
-    simp only [unitConductance, h₁, h₂, if_true, one_add_one_eq_two]
+    simp only [unitConductance, h₁, h₂, ite_true, one_add_one_eq_two]
   · intro y hy
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hy
-    rw [unitConductance, if_neg]
+    rw [unitConductance, ite_eq_right]
     rw [abs_eq (by decide : (0 : ℤ) ≤ 1)]
     omega
 
@@ -65,8 +97,13 @@ theorem conductanceTransitionMatrix_eq (x y : ℤ) :
   rw [conductanceTransitionMatrix_apply, unitConductance_rowSum, Kernel.translate_apply_singleton,
     PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), stepPMF, PMF.map_apply,
     tsum_fintype, Fintype.sum_bool]
-  simp only [Bool.false_eq_true, if_false, if_true, PMF.bernoulli_apply, Bool.cond_false,
+  simp only [PMF.ofFintype_apply, Bool.false_eq_true, ite_false, ite_true, Bool.cond_false,
     Bool.cond_true]
+  have hpos : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) halfBias {1} =
+      (↑(toNNReal halfBias) : ℝ≥0∞) := stepBernoulliMass halfBias true
+  have hneg : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) halfBias {-1} =
+      (↑(1 - toNNReal halfBias) : ℝ≥0∞) := stepBernoulliMass halfBias false
+  rw [hpos, hneg]
   have hp : toNNReal halfBias = (1 : NNReal) / 2 := by
     apply NNReal.eq
     change (1 : ℝ) / 2 = _

@@ -160,7 +160,9 @@ theorem matrixOfClosedPoint_closedPointOfMatrix (k : Type u) [Field k] [IsAlgClo
     apply ext_of_apply_closedPoint_eq (affineSpaceOverFieldHom k 9)
     · exact pointOfClosedPoint_comp _ _ _
     · exact homOfCoords_comp k _
-    · simp only [pointOfClosedPoint_apply, closedPointOfMatrix]
+    · exact pointOfClosedPoint_apply (affineSpaceOverFieldHom k 9)
+        (closedPointOfMatrix k A) (isClosed_singleton_closedPointOfMatrix k A)
+        (IsLocalRing.closedPoint k)
   unfold matrixOfClosedPoint
   rw [hpoint]
   simpa [homOfCoords] using matrixOfCoords_coordsOfMatrix k A
@@ -274,20 +276,21 @@ theorem mem_rankOneLocus_closedPoint_iff (k : Type u) [Field k] [IsAlgClosed k]
         (A.submatrix i.succAbove j.succAbove).det := by
     rw [e.map_det]
     congr 1
+  have hp : p (IsLocalRing.closedPoint k) = x :=
+    pointOfClosedPoint_apply (affineSpaceOverFieldHom k 9) x hx (IsLocalRing.closedPoint k)
+  have hzero (s : Set Γ(AffineSpaceOverField k 9, ⊤)) :
+      x ∈ (AffineSpaceOverField k 9).zeroLocus s ↔ ∀ f ∈ s, e f = 0 :=
+    Eq.subst (motive := fun y ↦
+      y ∈ (AffineSpaceOverField k 9).zeroLocus s ↔ ∀ f ∈ s, e f = 0)
+      hp (mem_zeroLocus_point_iff k p s)
   have hle : x ∈ rankLeOneLocus k ↔
       ∀ i j : Fin 3, (A.submatrix i.succAbove j.succAbove).det = 0 := by
-    have h := mem_zeroLocus_point_iff k p (twoMinors k)
-    dsimp only [p] at h
-    rw [pointOfClosedPoint_apply] at h
-    change x ∈ rankLeOneLocus k ↔ ∀ f ∈ twoMinors k, e f = 0 at h
-    simpa only [twoMinors, Set.forall_mem_range, Prod.forall, hdet] using h
+    simpa only [rankLeOneLocus, twoMinors, Set.forall_mem_range, Prod.forall, hdet] using
+      hzero (twoMinors k)
   have hz : x ∈ rankZeroLocus k ↔ A = 0 := by
-    have h := mem_zeroLocus_point_iff k p
-      (Set.range (coord (Spec (CommRingCat.of k))))
-    dsimp only [p] at h
-    rw [pointOfClosedPoint_apply] at h
-    change x ∈ rankZeroLocus k ↔
-      ∀ f ∈ Set.range (coord (Spec (CommRingCat.of k))), e f = 0 at h
+    have h : x ∈ rankZeroLocus k ↔
+        ∀ f ∈ Set.range (coord (Spec (CommRingCat.of k))), e f = 0 :=
+      hzero (Set.range (coord (Spec (CommRingCat.of k))))
     rw [h]
     simp only [Set.forall_mem_range]
     constructor

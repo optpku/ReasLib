@@ -23,8 +23,8 @@ namespace GeneralizedSemianalytic
 private lemma analyticOrderAt_real_const (c z : ℝ) :
     analyticOrderAt (fun _ : ℝ ↦ c) z = if c = 0 then ⊤ else 0 := by
   by_cases hc : c = 0
-  · exact (analyticOrderAt_eq_top.mpr (Filter.Eventually.of_forall fun _ ↦ hc)).trans (if_pos hc).symm
-  · exact (analyticOrderAt_eq_zero.mpr (.inr hc)).trans (if_neg hc).symm
+  · exact (analyticOrderAt_eq_top.mpr (Filter.Eventually.of_forall fun _ ↦ hc)).trans (ite_eq_left hc).symm
+  · exact (analyticOrderAt_eq_zero.mpr (.inr hc)).trans (ite_eq_right hc).symm
 
 /-- A physical chart cover at a point factors the scalar and all generalized
 coordinates without increasing dimension, inside the prescribed neighborhood `U`.
@@ -98,9 +98,9 @@ private lemma existsZeroUnitPhysicalChart {n k : ℕ} {α : Type*} [Fintype α]
   let W := {z | AnalyticAt ℝ scalar z} ∩ (if zeroGerm then Set.univ else {z | scalar z ≠ 0})
   have hW : IsOpen W := by
     by_cases hz : zeroGerm
-    · simpa only [W, if_pos hz, Set.inter_univ] using isOpen_analyticAt ℝ scalar
+    · simpa only [W, ite_eq_left hz, Set.inter_univ] using isOpen_analyticAt ℝ scalar
     · suffices h : IsOpen ({z | AnalyticAt ℝ scalar z} ∩ {z | scalar z ≠ 0}) by
-        simpa only [W, if_neg hz] using h
+        simpa only [W, ite_eq_right hz] using h
       rw [isOpen_iff_mem_nhds]
       intro z hzW
       exact Filter.inter_mem ((isOpen_analyticAt ℝ scalar).mem_nhds hzW.1)
@@ -108,8 +108,8 @@ private lemma existsZeroUnitPhysicalChart {n k : ℕ} {α : Type*} [Fintype α]
   have hW₀ : z₀ ∈ W := by
     refine ⟨hScalar, ?_⟩
     by_cases hz : zeroGerm
-    · simp only [if_pos hz, Set.mem_univ]
-    · simpa only [if_neg hz, Set.mem_setOf_eq, scalar, Function.comp_apply, z₀, hReadEval]
+    · simp only [ite_eq_left hz, Set.mem_univ]
+    · simpa only [ite_eq_right hz, Set.mem_ofPred_eq, scalar, Function.comp_apply, z₀, hReadEval]
         using hz
   have hZero : ∀ᶠ x in 𝓝 center,
       zeroGerm → 0 ≤ x.1 → test (monomialFeatureLift powers x) = 0 := by
@@ -161,7 +161,7 @@ private lemma existsZeroUnitPhysicalChart {n k : ℕ} {α : Type*} [Fintype α]
     · refine ⟨⟨false, 0, fun _ ↦ le_rfl, scalar, fun z hzW ↦ hzW.1, ?_, ?_⟩⟩
       · intro x hx
         have hw : monomialFeatureLift rows x ∈ W := (hIn x hx).1
-        simpa only [if_neg hz, Set.mem_setOf_eq] using hw.2
+        simpa only [ite_eq_right hz, Set.mem_ofPred_eq] using hw.2
       · intro x _
         rw [hCoordinates]
         suffices he : test (monomialFeatureLift powers x) = scalar (monomialFeatureLift rows x) by
@@ -183,8 +183,8 @@ private lemma existsZeroUnitPhysicalChart {n k : ℕ} {α : Type*} [Fintype α]
       refine ⟨⟨false, axis i, ?_, fun _ ↦ 1, fun _ _ ↦ analyticAt_const, fun _ _ ↦ one_ne_zero, ?_⟩⟩
       · intro j
         by_cases hij : j = i
-        · simp only [axis, if_pos hij, zero_le_one]
-        · simp only [axis, if_neg hij, le_refl]
+        · simp only [axis, ite_eq_left hij, zero_le_one]
+        · simp only [axis, ite_eq_right hij, le_refl]
       · intro x _
         rw [hCoordinates]
         simpa only [Bool.false_eq_true, ite_false, one_mul] using (hAxisEval x i).symm
@@ -352,7 +352,7 @@ private lemma MixedFeatureChart.existsRecenteredRatioPatch {E : Type*}
     change analyticOrderAt ((fun t : ℝ ↦ residual (monomialFeatureLift powers
       (mixedOrdinaryLine direction t))) * (fun _ : ℝ ↦ a)) 0 = _
     rw [analyticOrderAt_mul (analyticAtMixedOrdinaryLine hResidual direction) analyticAt_const,
-      analyticOrderAt_real_const, if_neg ha, add_zero, hOrder]
+      analyticOrderAt_real_const, ite_eq_right ha, add_zero, hOrder]
   have hPhysical : HasPhysicalChartCover ((residual * positivePart) ∘ monomialFeatureLift powers)
       Set.univ := by
     -- A nonroot needs only the identity chart; only positive order invokes recursion.
@@ -765,7 +765,7 @@ private lemma recenterRatioFace_line {ι η κ : Type*} {n k : ℕ} (keep : ι �
         intro h
         cases slot.injective h
       simp only [recenterRatioFace, Sum.elim_inr, mixedOrdinaryLine, ratioDirection, Pi.smul_apply,
-        if_neg hNe, smul_zero, add_zero]
+        ite_eq_right hNe, smul_zero, add_zero]
   · cases j with
     | none =>
       simp only [recenterRatioFace, mixedOrdinaryLine, ratioDirection, Pi.smul_apply,
@@ -775,7 +775,7 @@ private lemma recenterRatioFace_line {ι η κ : Type*} {n k : ℕ} (keep : ι �
         intro h
         cases Sum.inr.inj (slot.injective h)
       simp only [recenterRatioFace, mixedOrdinaryLine, ratioDirection, Pi.smul_apply,
-        if_neg hNe, smul_zero, add_zero, Option.elim_some]
+        ite_eq_right hNe, smul_zero, add_zero, Option.elim_some]
 
 /-- A zero-scale ratio residual restricted to its
 physical signed line has smaller order whenever a least row survives. -/
@@ -884,7 +884,7 @@ private lemma existsBoundedRatioPatchOfOrderInduction {η κ β : Type*}
     have hNe : slot (.inl i) ≠ slot (.inr none) := by
       intro h
       cases slot.injective h
-    exact if_neg hNe
+    exact ite_eq_right hNe
   obtain ⟨hFactor, hFactorPos, hConst⟩ := shiftedMonomialUnit_spec (fun i ↦ slot (.inl i)) positive
     (fun i ↦ least (.inr i) * ((d + 1 : ℕ) : ℝ)) hPos rows (ratioDirection slot) hFixed
   let weight (j : Fin parent.generalizedDim) := least (.inl (keep.symm j)) * ((d + 1 : ℕ) : ℝ)
@@ -1800,7 +1800,7 @@ private lemma existsStrictRatioUnitChart {n k a degree : ℕ} (degrees : Finset 
         ((ContinuousLinearMap.proj j :
           (Fin (Fintype.card (Option ↑degrees)) → ℝ) →L[ℝ] ℝ).analyticAt _).comp (hReadExtra z)
       have hRes : AnalyticAt ℝ (residualValue d) z := by
-        simpa only [residualValue, dif_pos hd] using hExtraAt (slot (some ⟨d, hd⟩))
+        simpa only [residualValue, dite_eq_left hd] using hExtraAt (slot (some ⟨d, hd⟩))
       have hAt : AnalyticAt ℝ (lower d) (readBase z) :=
         hLower d hd _ ⟨leadInput z, hz, rfl⟩
       have hCoeff := hAt.comp (hReadBase z)
@@ -1823,7 +1823,7 @@ private lemma existsStrictRatioUnitChart {n k a degree : ℕ} (degrees : Finset 
   have hResidualEval (y) (hy : 0 ≤ y.1) (i : ℕ) (hi : i ∈ degrees) :
       residualValue i (monomialFeatureLift rows y) = ∏ j, (eval y).1.1 j ^ residual i j := by
     dsimp only [residualValue]
-    rw [dif_pos hi, (hRead y hy).2.2, hEval y hy]
+    rw [dite_eq_left hi, (hRead y hy).2.2, hEval y hy]
     simp only [monomialFeatureLift, extra,
       signedVerticalComparison, Equiv.symm_apply_apply, Option.elim_some]
     let extend : Fin (n + 1) → ℝ := Fin.cons 0 (residual i)
@@ -2728,7 +2728,7 @@ private lemma existsCenteredVerticalExpansionAlongDirection {E : Type*}
     subst direction
     simp only [smul_zero, analyticOrderAt_real_const] at hOrder
     split at hOrder
-    · exact ENat.coe_ne_top (d + 1) hOrder.symm
+    · exact ENat.natCast_ne_top (d + 1) hOrder.symm
     · exact Nat.succ_ne_zero d (by exact_mod_cast hOrder.symm)
   obtain ⟨decode, encode, hDecode, hEncode, hLeft, hRight, hLine⟩ :=
     existsOrdinaryPivot direction hDirection
@@ -2935,9 +2935,9 @@ private lemma MixedFeatureChart.existsPreparedVerticalResidual {E Y F : Type*}
     -- Drop the zero coefficients and orient the live products as in the ratio expansion.
     rw [← Finset.sum_subset hDegrees (fun i hi hInactive ↦
       (congrArg (fun v : ℝ ↦ t ^ i * v) ((hCoefficients x hx hDom i hi).trans
-        (if_neg hInactive))).trans (mul_zero _))]
+        (ite_eq_right hInactive))).trans (mul_zero _))]
     refine Finset.sum_congr rfl fun i hi ↦ ?_
-    rw [(hCoefficients x hx hDom i (hDegrees hi)).trans (if_pos hi), mul_left_comm,
+    rw [(hCoefficients x hx hDom i (hDegrees hi)).trans (ite_eq_left hi), mul_left_comm,
       mul_comm (unit i _)]
 
 /-- On the augmented base image, the centered Taylor
@@ -3094,7 +3094,7 @@ private lemma MixedFeatureChart.existsLiveTaylorCoefficientCores {E Y : Type*}
     obtain ⟨i, hi⟩ := hLive
     exact ⟨⟨i, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr i.isLt, i.isLt, hi⟩⟩⟩
   let weight (i : ↑degrees) := d + 1 - i.val
-  have hWeight (i : ↑degrees) : 0 < weight i := Nat.sub_pos_of_lt (degree i).isLt.step
+  have hWeight (i : ↑degrees) : 0 < weight i := Nat.sub_pos_of_lt (Nat.lt_succ_of_lt (degree i).isLt)
   obtain ⟨B, hB, eval, core, least, row, index, rows, read, u, hRows, hRead, hLeast, hRow,
     hIndex, hCore, hCube, hUnit, hNe, hLift, hEq, hCover, scale, substitution,
     hScale, hSubstitution, hEval⟩ :=
@@ -3103,8 +3103,8 @@ private lemma MixedFeatureChart.existsLiveTaylorCoefficientCores {E Y : Type*}
   -- Extend rows and units by zero; this gives a common sum over the original degrees.
   let residual (b) (i : ℕ) := if hi : i ∈ degrees then row b ⟨i, hi⟩ else 0
   let unit (b) (i : ℕ) := if hi : i ∈ degrees then u b ⟨i, hi⟩ else 0
-  have hResidual (b) (i : ↑degrees) : residual b i = row b i := dif_pos i.property
-  have hUnitAt (b) (i : ↑degrees) : unit b i = u b i := dif_pos i.property
+  have hResidual (b) (i : ↑degrees) : residual b i = row b i := dite_eq_left i.property
+  have hUnitAt (b) (i : ↑degrees) : unit b i = u b i := dite_eq_left i.property
   have hCoefficient (b x) (hx : 0 ≤ x.1) (hDom : eval b x ∈ parent.domain)
       (i : ℕ) (hi : i ∈ Finset.range d) :
       lower i (q (parent.eval (eval b x))) =
@@ -3112,13 +3112,13 @@ private lemma MixedFeatureChart.existsLiveTaylorCoefficientCores {E Y : Type*}
           ((∏ j, x.1 j ^ least b j) * ∏ j, x.1 j ^ residual b i j) ^ (d + 1 - i) else 0 := by
     by_cases hIn : i ∈ degrees
     · let j : ↑degrees := ⟨i, hIn⟩
-      rw [if_pos hIn, hResidual b j, hUnitAt b j]
+      rw [ite_eq_left hIn, hResidual b j, hUnitAt b j]
       exact hEq b j x hx hDom
     · have hFalse : (factor ⟨i, Finset.mem_range.mp hi⟩).isZero ≠ false :=
         fun h ↦ hIn (Finset.mem_filter.mpr ⟨hi, Finset.mem_range.mp hi, h⟩)
       have hZeroFlag := Bool.eq_true_of_not_eq_false hFalse
       simpa only [hZeroFlag, ite_true, Function.comp_apply, MixedFeatureChart.eval,
-        if_neg hIn] using
+        ite_eq_right hIn] using
         (factor ⟨i, Finset.mem_range.mp hi⟩).factor_eq _ hDom
   have hVan (b x) (hx : x ∈ core b) (hq : q (parent.eval (eval b x)) = 0) :
       unit b (index b) (monomialFeatureLift (rows b) x) *
@@ -3126,7 +3126,7 @@ private lemma MixedFeatureChart.existsLiveTaylorCoefficientCores {E Y : Type*}
           (d + 1 - (index b).val) = 0 := by
     have hAt := hCoefficient b x (hCube b x hx).1.1 (hInside (hCube b x hx).2) _
       (hSub (index b).property)
-    rw [hq, hZero _ (degree (index b)).isLt, if_pos (index b).property] at hAt
+    rw [hq, hZero _ (degree (index b)).isLt, ite_eq_left (index b).property] at hAt
     exact hAt.symm
   have hCompare : eval = fun b x ↦
       (fun i ↦ scale * (monomialFeatureLift (substitution b) x).1 i, x.2) := funext fun b ↦ funext (hEval b)
@@ -3139,7 +3139,7 @@ private lemma MixedFeatureChart.existsLiveTaylorCoefficientCores {E Y : Type*}
     by_cases hi : i ∈ degrees
     · rw [hResidual b ⟨i, hi⟩]
       exact hRow b ⟨i, hi⟩
-    · have hOff : residual b i = 0 := dif_neg hi
+    · have hOff : residual b i = 0 := dite_eq_right hi
       rw [hOff]
   · intro b i hi
     rw [hUnitAt b ⟨i, hi⟩]
@@ -3796,7 +3796,7 @@ private lemma MixedFeatureChart.existsDecodedVerticalCoreFamily {E Y F I : Type*
         leading hV hLeading hNe hExpansion id continuous_id (fun _ h ↦ h) parent.powers
         parent.powers_nonneg id (fun _ ↦ analyticAt_id) (fun _ _ ↦ rfl) 0 (fun _ ↦ 0)
         (fun _ _ ↦ 0) (fun i hi ↦ (Finset.notMem_empty i hi).elim)
-        (fun x _ hx i hi ↦ (hZero x hx i hi).trans (if_neg (Finset.notMem_empty i)).symm)
+        (fun x _ hx i hi ↦ (hZero x hx i hi).trans (ite_eq_right (Finset.notMem_empty i)).symm)
     have hKPos (x) (hx : x ∈ K) : 0 ≤ x.1 := (hInside hx).2
     have hSlice (x) (hx : x ∈ K) : (x, 0) ∈ U :=
       hInU x 0 (hKPos x hx) (hInside hx)
@@ -3861,7 +3861,7 @@ private lemma existsSuccessorRegularPhysicalChartCover {dim d : ℕ}
         (Prod.ext rfl (Subsingleton.elim _ _))
     rw [hLine, analyticOrderAt_real_const] at hDegree
     split at hDegree
-    · exact (ENat.coe_ne_top (d + 1) hDegree.symm).elim
+    · exact (ENat.natCast_ne_top (d + 1) hDegree.symm).elim
     · exact (Nat.succ_ne_zero d (by exact_mod_cast hDegree.symm)).elim
   | succ k =>
     -- Remove the pivot axis before asking for a factorized base cover.
@@ -3902,7 +3902,7 @@ private lemma existsSuccessorRegularPhysicalChartCover {dim d : ℕ}
     have hImage (j : Fin count) (z) (hz : z ∈ (chart j).eval '' (chart j).domain) (t : ℝ) :
         finish (z, t) ∈ {x | 0 ≤ x.1} := by
       obtain ⟨x, hx, rfl⟩ := (hSpec j).2.2.2.2.2.1 hz
-      simpa only [Set.mem_setOf_eq, finish, hRead] using hx
+      simpa only [Set.mem_ofPred_eq, finish, hRead] using hx
     choose N τ hN hNZero hτ size child post hChild hPost using fun j ↦
       (chart j).existsDecodedVerticalCoreFamily
         (hSize j) hSmaller hOrder
@@ -4317,7 +4317,7 @@ private lemma MixedFeatureChart.existsAffineFaceImageCoreCover {n k r s : ℕ}
     isOpen_lt continuous_const (continuous_const.add ((continuous_apply (i.castAdd k)).comp continuous_snd))
   have hValidZero : (0 : X) ∈ valid := by
     refine Set.mem_iInter.mpr fun i ↦ ?_
-    simpa only [Set.mem_setOf_eq, positive, Prod.snd_zero, Pi.zero_apply, add_zero] using hPositive i
+    simpa only [Set.mem_ofPred_eq, positive, Prod.snd_zero, Pi.zero_apply, add_zero] using hPositive i
   obtain ⟨radius, hRadius, hBall⟩ := Metric.mem_nhds_iff.mp ((hV.inter hValid).mem_nhds ⟨hVZero, hValidZero⟩)
   let R := radius / 2
   have hR : 0 < R := half_pos hRadius

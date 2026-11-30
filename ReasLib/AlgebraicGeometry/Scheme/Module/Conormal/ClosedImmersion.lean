@@ -88,8 +88,9 @@ theorem openImmersionStructureMap_isIso
       dsimp only [gamma1]
       exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x CommRingCat _
     have gamma2_isIso : IsIso gamma2 := by
-      dsimp only [gamma2]
-      infer_instance
+      exact (((TopCat.Sheaf.forget CommRingCat U) ⋙
+        (TopCat.Presheaf.stalkFunctor CommRingCat x)).mapIso
+          ((TopCat.Sheaf.pullbackIso CommRingCat k.base).symm.app X.sheaf)).isIso_hom
     have gamma01_isIso : IsIso (gamma0 ≫ gamma1) :=
       IsIso.comp_isIso' (f := gamma0) (h := gamma1) gamma0_isIso gamma1_isIso
     have gamma_isIso : IsIso gamma := by
@@ -110,20 +111,19 @@ theorem openImmersionStructureMap_isIso
               (TopCat.Sheaf.pushforward CommRingCat k.base).map
                 ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫ alpha) =
             RingedSpace.Hom.commRingSheafPushforwardMap k.toShHom := by
-        dsimp only [alpha, constructedAdj]
-        rw [Functor.map_comp]
-        erw [← Category.assoc]
-        dsimp only [TopCat.Sheaf.pullbackIso,
-          CategoryTheory.Adjunction.leftAdjointUniq_inv_app]
-        erw [Adjunction.unit_leftAdjointUniq_hom_app]
-        change ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat k.base).homEquiv
-          X.sheaf U.sheaf)
-            (RingedSpace.Hom.inverseImageStructureSheafHomComm k.toShHom) =
-              RingedSpace.Hom.commRingSheafPushforwardMap k.toShHom
-        exact Equiv.apply_symm_apply
-          ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat k.base).homEquiv
-            X.sheaf U.sheaf)
-          (RingedSpace.Hom.commRingSheafPushforwardMap k.toShHom)
+        let push := TopCat.Sheaf.pushforward CommRingCat k.base
+        let adj := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat k.base
+        let comparison := (TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf
+        have hunit : constructedAdj.unit.app X.sheaf ≫ push.map comparison =
+            adj.unit.app X.sheaf :=
+          Adjunction.unit_leftAdjointUniq_hom_app constructedAdj adj X.sheaf
+        refine Eq.trans
+          (b := (constructedAdj.unit.app X.sheaf ≫ push.map comparison) ≫ push.map alpha) ?_ ?_
+        · exact (congrArg (fun f ↦ constructedAdj.unit.app X.sheaf ≫ f)
+            (push.map_comp comparison alpha)).trans (Category.assoc _ _ _).symm
+        refine Eq.trans (b := adj.unit.app X.sheaf ≫ push.map alpha) ?_ ?_
+        · exact congrArg (fun f ↦ f ≫ push.map alpha) hunit
+        exact (structureMapSquare k).w.trans (Category.comp_id _)
       have stalkPushforward_naturality
           {F G : TopCat.Presheaf CommRingCat U} (phi : F ⟶ G) :
           F.stalkPushforward CommRingCat k.base x ≫
@@ -134,13 +134,20 @@ theorem openImmersionStructureMap_isIso
         apply TopCat.Presheaf.stalk_hom_ext
           ((TopCat.Presheaf.pushforward CommRingCat k.base).obj F)
         intro V hx
-        rw [TopCat.Presheaf.stalkPushforward_germ_assoc]
-        erw [TopCat.Presheaf.stalkFunctor_map_germ]
-        erw [TopCat.Presheaf.stalkFunctor_map_germ_assoc]
-        erw [TopCat.Presheaf.stalkPushforward_germ]
-        change phi.app (Opposite.op ((Opens.map k.base).obj V)) ≫ _ =
-          phi.app (Opposite.op ((Opens.map k.base).obj V)) ≫ _
-        rfl
+        let W := (Opens.map k.base).obj V
+        have hxW : x ∈ W := hx
+        let push := TopCat.Presheaf.pushforward CommRingCat k.base
+        refine Eq.trans
+          (b := F.germ W x hxW ≫ (TopCat.Presheaf.stalkFunctor CommRingCat x).map phi) ?_ ?_
+        · exact TopCat.Presheaf.stalkPushforward_germ_assoc CommRingCat k.base F V x hx _
+        refine Eq.trans (b := phi.app (Opposite.op W) ≫ G.germ W x hxW) ?_ ?_
+        · exact TopCat.Presheaf.stalkFunctor_map_germ W x hxW phi
+        refine Eq.trans (b := (push.map phi).app (Opposite.op V) ≫
+          ((push.obj G).germ V (k.base x) hx ≫ G.stalkPushforward CommRingCat k.base x)) ?_ ?_
+        · exact congrArg (fun f ↦ (push.map phi).app (Opposite.op V) ≫ f)
+            (TopCat.Presheaf.stalkPushforward_germ CommRingCat k.base G V x hx).symm
+        exact (TopCat.Presheaf.stalkFunctor_map_germ_assoc V (k.base x) hx (push.map phi)
+          (G.stalkPushforward CommRingCat k.base x)).symm
       have htail :
           gamma2 ≫ (TopCat.Presheaf.stalkFunctor CommRingCat x).map alpha.hom =
             (TopCat.Presheaf.stalkFunctor CommRingCat x).map
@@ -165,45 +172,54 @@ theorem openImmersionStructureMap_isIso
           (TopCat.Presheaf.stalkFunctor CommRingCat x).map alpha.hom = k.stalkMap x
       erw [htail]
       erw [htail']
-      dsimp only [gamma0, TopCat.Presheaf.stalkPullbackIso,
-        TopCat.Presheaf.stalkPullbackHom]
-      simp only [Category.assoc]
-      erw [stalkPushforward_naturality]
-      have hpresheaf := congrArg (fun phi ↦ phi.hom) hsheaf
-      dsimp only [constructedAdj] at hpresheaf
-      change
-        (TopCat.Presheaf.pullbackPushforwardAdjunction CommRingCat k.base).unit.app
-              X.presheaf ≫
-            (TopCat.Presheaf.pushforward CommRingCat k.base).map
-              (CategoryTheory.toSheafify (Opens.grothendieckTopology U)
-                  ((TopCat.Presheaf.pullback CommRingCat k.base).obj X.presheaf) ≫
-                ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫
-                  alpha).hom) = k.toShHom.hom.c at hpresheaf
+      let pulledBack := (TopCat.Presheaf.pullback CommRingCat k.base).obj X.presheaf
+      let toSheaf := CategoryTheory.toSheafify (Opens.grothendieckTopology U) pulledBack
+      let psi : pulledBack ⟶ U.presheaf :=
+        toSheaf ≫ ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫ alpha).hom
+      let push := TopCat.Presheaf.pushforward CommRingCat k.base
       let beta0 :=
-        (TopCat.Presheaf.pullbackPushforwardAdjunction CommRingCat k.base).unit.app
-          X.presheaf
-      let beta1 :=
-        (TopCat.Presheaf.pushforward CommRingCat k.base).map
-          (CategoryTheory.toSheafify (Opens.grothendieckTopology U)
-              ((TopCat.Presheaf.pullback CommRingCat k.base).obj X.presheaf) ≫
-            ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫
-              alpha).hom)
+        (TopCat.Presheaf.pullbackPushforwardAdjunction CommRingCat k.base).unit.app X.presheaf
+      let beta1 := push.map psi
+      let forgetSheaf := TopCat.Sheaf.forget CommRingCat X
+      have hunit : forgetSheaf.map (constructedAdj.unit.app X.sheaf) =
+          beta0 ≫ push.map toSheaf := by
+        have h := Adjunction.map_restrictFullyFaithful_unit_app
+          (L := Functor.sheafPullbackConstruction.sheafPullback (Opens.map k.base) CommRingCat
+            (Opens.grothendieckTopology X) (Opens.grothendieckTopology U))
+          (R := (Opens.map k.base).sheafPushforwardContinuous CommRingCat
+            (Opens.grothendieckTopology X) (Opens.grothendieckTopology U))
+          ((Functor.lanAdjunction (Opens.map k.base).op CommRingCat).comp
+            (sheafificationAdjunction (Opens.grothendieckTopology U) CommRingCat))
+          (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology X) CommRingCat)
+          (Functor.FullyFaithful.id _) (Iso.refl _) (Iso.refl _) X.sheaf
+        simp only [Functor.id_obj, Iso.refl_hom, NatTrans.id_app, Functor.map_id,
+          Category.comp_id, Adjunction.comp_unit_app] at h
+        exact h
+      have hpresheaf : beta0 ≫ beta1 = k.toShHom.hom.c := by
+        let comparison := ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫
+          alpha).hom
+        refine Eq.trans (b := beta0 ≫ push.map toSheaf ≫ push.map comparison) ?_ ?_
+        · exact congrArg (fun f ↦ beta0 ≫ f) (push.map_comp toSheaf comparison)
+        refine Eq.trans (b := (beta0 ≫ push.map toSheaf) ≫ push.map comparison) ?_ ?_
+        · exact (Category.assoc _ _ _).symm
+        refine Eq.trans
+          (b := forgetSheaf.map (constructedAdj.unit.app X.sheaf) ≫ push.map comparison) ?_ ?_
+        · exact congrArg (fun f ↦ f ≫ push.map comparison) hunit.symm
+        exact congrArg (fun f ↦ forgetSheaf.map f) hsheaf
+      let stalk := TopCat.Presheaf.stalkFunctor CommRingCat (k.base x)
       let rho := U.presheaf.stalkPushforward CommRingCat k.base x
-      change beta0 ≫ beta1 = k.toShHom.hom.c at hpresheaf
-      change
-        (TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map beta0 ≫
-            (TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map beta1 ≫ rho =
-          (TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map k.toShHom.hom.c ≫ rho
-      calc
-        _ = ((TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map beta0 ≫
-              (TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map beta1) ≫ rho :=
-          (Category.assoc _ _ _).symm
-        _ = (TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map
-              (beta0 ≫ beta1) ≫ rho := by
-          rw [(TopCat.Presheaf.stalkFunctor CommRingCat (k x)).map_comp]
-        _ = _ := by
-          rw [hpresheaf]
-          rfl
+      change (stalk.map beta0 ≫ pulledBack.stalkPushforward CommRingCat k.base x) ≫
+        (TopCat.Presheaf.stalkFunctor CommRingCat x).map psi = stalk.map k.toShHom.hom.c ≫ rho
+      refine Eq.trans (b := stalk.map beta0 ≫ (pulledBack.stalkPushforward CommRingCat k.base x ≫
+        (TopCat.Presheaf.stalkFunctor CommRingCat x).map psi)) ?_ ?_
+      · exact Category.assoc _ _ _
+      refine Eq.trans (b := stalk.map beta0 ≫ stalk.map beta1 ≫ rho) ?_ ?_
+      · exact congrArg (fun f ↦ stalk.map beta0 ≫ f) (stalkPushforward_naturality psi)
+      refine Eq.trans (b := (stalk.map beta0 ≫ stalk.map beta1) ≫ rho) ?_ ?_
+      · exact (Category.assoc _ _ _).symm
+      refine Eq.trans (b := stalk.map (beta0 ≫ beta1) ≫ rho) ?_ ?_
+      · exact congrArg (fun f ↦ f ≫ rho) (stalk.map_comp beta0 beta1).symm
+      exact congrArg (fun f ↦ stalk.map f ≫ rho) hpresheaf
     have gamma_comp_isIso :
         IsIso (gamma ≫ (TopCat.Presheaf.stalkFunctor CommRingCat x).map
           (RingedSpace.Hom.inverseImageStructureSheafHomComm k.toShHom).hom) := by

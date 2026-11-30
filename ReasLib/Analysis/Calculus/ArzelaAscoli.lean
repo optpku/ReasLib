@@ -64,7 +64,7 @@ theorem contDiffOn_of_uniformDerivativeBounds
     have hclosed : x ∈ Icc a b := Ioo_subset_Icc_self hx
     have hcoordinate := (dist_le_pi_dist (v ⟨x, hclosed⟩) (J (φ n) ⟨x, hclosed⟩)
       ⟨r, Nat.lt_succ_of_le hr⟩).trans_lt (hn ⟨x, hclosed⟩)
-    simpa only [G, dif_pos hr, dif_pos hclosed, J] using hcoordinate
+    simpa only [G, dite_eq_left hr, dite_eq_left hclosed, J] using hcoordinate
   have hregular : ContDiffOn ℝ m (G 0) (Ioo a b) := by
     apply contDiffOn_of_uniformDerivativeLimits isOpen_Ioo m
       (fun n r ↦ iteratedDeriv r (f (φ n))) G

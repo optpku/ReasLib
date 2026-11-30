@@ -344,7 +344,7 @@ theorem leastSquares_tfae_and_exists_of_closed_range (T : H₁ →L[𝕜] H₂)
   · obtain ⟨x, hx⟩ := T.closedRangeProjection_mem_range hclosed y
     exact ⟨x, (T.isLeastSquaresSolution_iff_eq_closedRangeProjection hclosed y x).2 hx⟩
   · intro x
-    apply List.tfae_of_forall (T.IsLeastSquaresSolution y x)
+    apply List.tfae_of_forall (b := T.IsLeastSquaresSolution y x)
     intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl | rfl

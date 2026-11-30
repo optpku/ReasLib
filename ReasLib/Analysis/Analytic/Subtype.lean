@@ -457,7 +457,7 @@ lemma realAnalyticAt_of_analyticWithinAt_zeroExtension
       have hdistρ' : ENNReal.ofReal (dist x (a : ℝ)) < ENNReal.ofReal ρ :=
         (ENNReal.ofReal_lt_ofReal_iff hρpos).2 hdistρ
       exact lt_trans hdistρ' hρltR
-    have hxBall : x ∈ EMetric.ball (a : ℝ) R := by
+    have hxBall : x ∈ Metric.eball (a : ℝ) R := by
       change edist x (a : ℝ) < R
       simpa [edist_dist] using hdistR
     have hHasSumG : HasSum (fun n : ℕ => p n (fun _ : Fin n => x - (a : ℝ))) (G x) :=
@@ -500,7 +500,7 @@ lemma realAnalyticAt_of_analyticWithinAt_zeroExtension
       have hdistρ' : ENNReal.ofReal (dist x (a : ℝ)) < ENNReal.ofReal ρ :=
         (ENNReal.ofReal_lt_ofReal_iff hρpos).2 hdistρ
       exact lt_trans hdistρ' hρltR
-    have hxBall : x ∈ EMetric.ball (a : ℝ) R := by
+    have hxBall : x ∈ Metric.eball (a : ℝ) R := by
       change edist x (a : ℝ) < R
       simpa [edist_dist] using hdistR
     have hHasSumG : HasSum (fun n : ℕ => p n (fun _ : Fin n => x - (a : ℝ))) (G x) :=

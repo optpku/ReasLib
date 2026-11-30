@@ -133,7 +133,7 @@ namespace ConvexC1SeminormSmooth
 /-- For a twice continuously differentiable smooth convex objective, the Hessian
 quadratic form in direction `h` is at most the smoothness constant times `(p h)^2`. -/
 theorem hessian_quadratic_form_upper_bound
-    (hf : f ∈ 𝓕[L, p]¹¹) (hf_C2 : ContDiff ℝ 2 f) (x h : E) :
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth p L)) (hf_C2 : ContDiff ℝ 2 f) (x h : E) :
     inner ℝ (hessian f x h) h ≤ (L : ℝ) * (p h) ^ 2 := by
   let φ : ℝ → ℝ := fun s ↦ inner ℝ (∇ f (x + s • h)) h
   have hφ_lip : LipschitzWith ⟨(L : ℝ) * (p h) ^ 2, by positivity⟩ φ := by
@@ -169,7 +169,7 @@ theorem of_convexOn_hessian_quadratic_form_upper_bound
     (hf_C2 : ContDiff ℝ 2 f) (hconvex : ConvexOn ℝ Set.univ f)
     (hupper : ∀ x h : E,
       inner ℝ (hessian f x h) h ≤ (L : ℝ) * (p h) ^ 2) :
-    f ∈ 𝓕[L, p]¹¹ := by
+    f ∈ Set.ofPred (ConvexC1SeminormSmooth p L) := by
   have hpos : ∀ z : E, (hessian f z).IsPositive := fun z ↦
     (Hessian.convexOn_iff_hessian_isPositive isOpen_univ convex_univ hf_C2.contDiffOn).mp
       hconvex z (mem_univ z)
@@ -212,7 +212,7 @@ end ConvexC1SeminormSmooth
 zero and `L * (p h)^2` at every point. -/
 theorem convexC1SeminormSmooth_iff_hessian_quadratic_form_bounded
     (hf_C2 : ContDiff ℝ 2 f) :
-    f ∈ 𝓕[L, p]¹¹ ↔
+    f ∈ Set.ofPred (ConvexC1SeminormSmooth p L) ↔
       ∀ x h : E,
         0 ≤ inner ℝ (hessian f x h) h ∧
           inner ℝ (hessian f x h) h ≤ (L : ℝ) * (p h) ^ 2 := by

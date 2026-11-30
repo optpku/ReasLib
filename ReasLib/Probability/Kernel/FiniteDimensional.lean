@@ -8,6 +8,8 @@ import Mathlib.Data.Fin.Pigeonhole
 import Mathlib.Probability.Kernel.Composition.Lemmas
 import ReasLib.Order.Interval.Finset.Nat
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 open Finset MeasureTheory Preorder
@@ -62,7 +64,7 @@ private theorem measurable_initialHistory :
     Measurable (initialHistory : E → Π _ : Finset.Iic 0, E) := by
   -- Proof comment: on the singleton index type, the initial history map is coordinatewise `id`.
   unfold initialHistory
-  exact measurable_pi_lambda _ fun _ ↦ measurable_id
+  exact Measurable.of_eval fun _ ↦ measurable_id
 
 set_option backward.privateInPublic true in
 /-- Before the terminal index, extend a history using the next transition evaluated at its
@@ -112,7 +114,7 @@ theorem finiteDimensional_eq_partialTraj
             Kernel.deterministic (fun x ↦ x ⟨0, mem_Iic.2 (Nat.zero_le m)⟩)
               (measurable_pi_apply _)) 0 n ∘ₖ
         Kernel.deterministic (fun x (_ : Finset.Iic 0) ↦ x)
-          (measurable_pi_lambda _ fun _ ↦ measurable_id) := by
+          (Measurable.of_eval fun _ ↦ measurable_id) := by
   unfold finiteDimensional finiteDimensionalHistoryKernels historyLast historyHead initialHistory
   exact Eq.refl _
 
@@ -141,7 +143,7 @@ theorem finiteDimensional_map_last_one
       subst m
       rw [hstep]
       exact @IsMarkovKernel.comap _ _ _ _ _ _ historyLast _ hMarkov measurable_historyLast
-    · simp only [finiteDimensionalHistoryKernels, dif_neg hm]
+    · simp only [finiteDimensionalHistoryKernels, dite_eq_right hm]
       infer_instance
   rw [finiteDimensional, Kernel.map_comp,
     @map_partialTraj_succ_self (fun _ : ℕ ↦ E) _ _ hκhist 0, hstep,
@@ -674,7 +676,7 @@ private theorem measurable_deleteOneIicSplitProjection
         fun i : Finset.Iic m ↦ y (deleteOneIicEmbedding m k i)) := by
   -- Proof comment: every coordinate of the shortened prefix history is still just evaluation at a
   -- fixed coordinate of the original prefix history.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro i
   exact measurable_pi_apply (deleteOneIicEmbedding m k i)
 
@@ -697,7 +699,7 @@ private theorem measure_map_deleteOneIicEmbedding_split_castSucc
   rw [Measure.map_map
     (historySuccEquiv (E := E) m).measurable
     (by
-      refine measurable_pi_lambda _ ?_
+      refine Measurable.of_eval ?_
       intro i
       exact measurable_pi_apply (deleteOneIicEmbedding (m + 1) k.castSucc i))]
   congr 1
@@ -1379,7 +1381,7 @@ private theorem finiteDimensional_map_deleteOne
             hj.comp (deleteOneIicEmbedding (n + 1) k.castSucc).strictMono
           have hdeleteProjection :
               Measurable deleteProjection := by
-            refine measurable_pi_lambda _ ?_
+            refine Measurable.of_eval ?_
             intro i
             exact measurable_pi_apply (deleteOneIicEmbedding (n + 1) k.castSucc i)
           have hdeletePrefix :
@@ -1636,12 +1638,12 @@ theorem finiteDimensional_map_subchain
           fun z i ↦ z (e' i)
         have hdeleteProjection :
             Measurable deleteProjection := by
-          refine measurable_pi_lambda _ ?_
+          refine Measurable.of_eval ?_
           intro i
           exact measurable_pi_apply (deleteOneIicEmbedding n k i)
         have hsubchainProjection :
             Measurable subchainProjection := by
-          refine measurable_pi_lambda _ ?_
+          refine Measurable.of_eval ?_
           intro i
           exact measurable_pi_apply (e' i)
         have hcomp :

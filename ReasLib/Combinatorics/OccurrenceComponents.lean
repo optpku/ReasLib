@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Logic.Relation
-public import Mathlib.Data.Setoid.Partition
+public import Mathlib.Order.Setoid.Partition
 import Mathlib.Tactic
 
 universe u v

@@ -53,9 +53,9 @@ theorem Subgraph.edgeIncidenceVector_mem_extremePoints
     intro j
     by_cases hj : ((e.symm j).1 : Sym2 V) ∈ H.edgeSet
     · right
-      rw [hL_apply, Subgraph.edgeIncidenceVector_apply, if_pos hj]
+      rw [hL_apply, Subgraph.edgeIncidenceVector_apply, ite_eq_left hj]
     · left
-      rw [hL_apply, Subgraph.edgeIncidenceVector_apply, if_neg hj]
+      rw [hL_apply, Subgraph.edgeIncidenceVector_apply, ite_eq_right hj]
   have hvertex_fin :
       L (M.edgeIncidenceVector ℝ) ∈ (convexHull ℝ S).extremePoints ℝ := by
     -- The `0/1`-vertex theorem identifies the reindexed incidence vector as a vertex.

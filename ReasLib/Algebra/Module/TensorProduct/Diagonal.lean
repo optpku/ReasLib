@@ -358,7 +358,7 @@ instance instFinite [Module.Finite (A[G]) P] [Module.Finite Λ M] :
   have hS : S = ⊤ := by
     apply top_unique
     intro z _
-    exact TensorProduct.induction_on z S.zero_mem hall
+    exact TensorProduct.inductionOn z hall
       (fun z z' hz hz' ↦ S.add_mem hz hz')
   apply Module.Finite.of_fg_top
   rw [Submodule.fg_def]

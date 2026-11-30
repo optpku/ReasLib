@@ -88,10 +88,10 @@ theorem firstExitEndpoint_le_succ
   classical
   by_cases hExit : ∃ j : ℕ,
       1 ≤ j ∧ j ≤ K ∧ point attempt j omega ∉ X
-  · rw [firstExitEndpoint, dif_pos hExit]
+  · rw [firstExitEndpoint, dite_eq_left hExit]
     exact Nat.le_trans (leastExitEndpointOf_spec attempt omega hExit).2.1
       (Nat.le_succ K)
-  · rw [firstExitEndpoint, dif_neg hExit]
+  · rw [firstExitEndpoint, dite_eq_right hExit]
 
 /-- Before the finite first-exit endpoint, every
 positive-index endpoint remains in `X`. -/
@@ -104,7 +104,7 @@ theorem point_mem_of_lt_firstExitEndpoint
   by_contra hjOutside
   by_cases hExit : ∃ q : ℕ,
       1 ≤ q ∧ q ≤ K ∧ point attempt q omega ∉ X
-  · rw [firstExitEndpoint, dif_pos hExit] at hjExit
+  · rw [firstExitEndpoint, dite_eq_left hExit] at hjExit
     have hfirstBound : leastExitEndpointOf attempt omega hExit ≤ K :=
       (leastExitEndpointOf_spec attempt omega hExit).2.1
     have hjBound : j ≤ K := Nat.le_trans (Nat.le_of_lt hjExit) hfirstBound
@@ -113,7 +113,7 @@ theorem point_mem_of_lt_firstExitEndpoint
         ⟨hjPositive, hjBound, hjOutside⟩
     exact (Nat.not_le_of_gt hjExit) hminimal
   · exact hExit ⟨j, hjPositive, by
-      rw [firstExitEndpoint, dif_neg hExit] at hjExit
+      rw [firstExitEndpoint, dite_eq_right hExit] at hjExit
       omega, hjOutside⟩
 
 /-- An actual finite exit endpoint is positive,
@@ -134,7 +134,7 @@ theorem firstExitEndpoint_spec_of_failure
     intro j hjPositive hjBound
     by_contra hjOutside
     exact hNoExit ⟨j, hjPositive, hjBound, hjOutside⟩
-  rw [firstExitEndpoint, dif_pos hExit]
+  rw [firstExitEndpoint, dite_eq_left hExit]
   exact leastExitEndpointOf_spec attempt omega hExit
 
 /-- Activity of the padded finite stopped path is exactly the
@@ -149,7 +149,7 @@ theorem activeAt_iff_lt_firstExitEndpoint
     · intro hactive
       by_cases hExit : ∃ j : ℕ,
           1 ≤ j ∧ j ≤ K ∧ point attempt j omega ∉ X
-      · rw [firstExitEndpoint, dif_pos hExit]
+      · rw [firstExitEndpoint, dite_eq_left hExit]
         by_contra hnotBefore
         have hfirstAtMost : leastExitEndpointOf attempt omega hExit ≤ k := by
           omega
@@ -157,7 +157,7 @@ theorem activeAt_iff_lt_firstExitEndpoint
         exact (leastExitEndpointOf_spec attempt omega hExit).2.2
           (hpoints (leastExitEndpointOf attempt omega hExit)
             (leastExitEndpointOf_spec attempt omega hExit).1 hfirstAtMost)
-      · rw [firstExitEndpoint, dif_neg hExit]
+      · rw [firstExitEndpoint, dite_eq_right hExit]
         omega
     · intro hkExit
       apply (activeAt_iff_points_mem attempt k omega hk).mpr
@@ -198,7 +198,7 @@ theorem mem_successEvent_iff_firstExitEndpoint_eq_succ
       confidence K X) (omega : Ω) :
     omega ∈ successEvent attempt ↔
       firstExitEndpoint attempt omega = K + 1 := by
-  simp only [successEvent, Set.mem_setOf_eq]
+  simp only [successEvent, Set.mem_ofPred_eq]
   rw [activeAt_iff_lt_firstExitEndpoint]
   have hupper := firstExitEndpoint_le_succ attempt omega
   omega

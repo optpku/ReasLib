@@ -10,6 +10,7 @@ public import ReasLib.Algebra.Module.Reflexive
 public import ReasLib.AlgebraicGeometry.Scheme.Depth
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Reflexive
+import Mathlib.AlgebraicGeometry.Properties
 
 /-!
 # Reflexive scheme modules and stalk depth
@@ -27,7 +28,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 namespace IsReflexive
 

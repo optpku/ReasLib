@@ -6,6 +6,7 @@ public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Coordinatewis
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 open Matrix
@@ -31,7 +32,7 @@ lemma dotProductEquiv_apply_const {n : ℕ} (y : Fin n → ℝ) (c : ℝ) :
 theorem coordinatewiseMax_eq_support_function_stdSimplex {n : ℕ} [Nonempty (Fin n)]
     (x : Fin n → ℝ) :
     (coordinatewiseMax x : EReal) =
-      SupportFunction.support_function (stdSimplex ℝ (Fin n)) (dotProductEquiv ℝ (Fin n) x) := by
+      SupportFunction.support_function (standardSimplex ℝ (Fin n)) (dotProductEquiv ℝ (Fin n) x) := by
   obtain ⟨i0, hi0⟩ := Finite.exists_max x
   rw [SupportFunction.support_function_apply]
   apply le_antisymm
@@ -44,7 +45,7 @@ theorem coordinatewiseMax_eq_support_function_stdSimplex {n : ℕ} [Nonempty (Fi
     refine hmax_le.trans ?_
     -- Evaluate the support function at the simplex vertex selecting the maximizing coordinate.
     refine le_sSup ?_
-    refine ⟨Pi.single i0 1, single_mem_stdSimplex ℝ i0, ?_⟩
+    refine ⟨Pi.single i0 1, single_mem_standardSimplex ℝ i0, ?_⟩
     simp [dotProductEquiv]
   · apply sSup_le
     rintro _ ⟨z, hz, rfl⟩
@@ -74,13 +75,13 @@ variable {n : ℕ} [Nonempty (Fin n)]
 function of the standard simplex transported through `WithLp.toLp 2`. -/
 theorem coordinatewiseMax_eq_support (y : EuclideanSpace ℝ (Fin n)) :
     (coordinatewiseMax y.ofLp : EReal) =
-      SupportFunction.support_function_primal (WithLp.toLp 2 '' stdSimplex ℝ (Fin n)) y := by
+      SupportFunction.support_function_primal (WithLp.toLp 2 '' standardSimplex ℝ (Fin n)) y := by
   calc
     (coordinatewiseMax y.ofLp : EReal) =
-        SupportFunction.support_function (stdSimplex ℝ (Fin n))
+        SupportFunction.support_function (standardSimplex ℝ (Fin n))
           (dotProductEquiv ℝ (Fin n) y.ofLp) :=
       coordinatewiseMax_eq_support_function_stdSimplex y.ofLp
-    _ = SupportFunction.support_function_primal (WithLp.toLp 2 '' stdSimplex ℝ (Fin n)) y := by
+    _ = SupportFunction.support_function_primal (WithLp.toLp 2 '' standardSimplex ℝ (Fin n)) y := by
       -- Rewrite both support functions as suprema over their defining pairing images.
       rw [SupportFunction.support_function_eq_sSup, SupportFunction.support_function_apply]
       -- The coordinate pairing agrees with the Euclidean inner product after transport.
@@ -109,7 +110,7 @@ simplex. -/
 theorem smul_max_eq_support (lam : ℝ) :
     (fun y : EuclideanSpace ℝ (Fin n) ↦ (lam : EReal) * (coordinatewiseMax y.ofLp : EReal)) =
       (lam : EReal) •
-        SupportFunction.support_function_primal (WithLp.toLp 2 '' stdSimplex ℝ (Fin n)) := by
+        SupportFunction.support_function_primal (WithLp.toLp 2 '' standardSimplex ℝ (Fin n)) := by
   funext y
   -- Evaluate the pointwise scalar action and substitute the support-function identity.
   rw [Pi.smul_apply, coordinatewiseMax_eq_support]
@@ -119,7 +120,7 @@ end EuclideanSpace
 
 /-- A convex combination of components is bounded by their supremum. -/
 private lemma dotProduct_le_sSup_components_of_simplex {ι : Type*} [Fintype ι]
-    (x y : ι → ℝ) (hy : y ∈ stdSimplex ℝ ι) :
+    (x y : ι → ℝ) (hy : y ∈ standardSimplex ℝ ι) :
     dotProduct x y ≤ sSup (Set.range x) := by
   let Sx : Set ℝ := Set.range x
   have hbd : BddAbove Sx := (Set.finite_range x).bddAbove
@@ -132,33 +133,33 @@ private lemma dotProduct_le_sSup_components_of_simplex {ι : Type*} [Fintype ι]
 
 /-- Each coordinate is bounded above by the real support function of the standard simplex. -/
 private lemma component_le_supportFunction_simplex {ι : Type*} [Fintype ι]
-    (x : ι → ℝ) (j : ι) : x j ≤ supportFunction (stdSimplex ℝ ι) x := by
+    (x : ι → ℝ) (j : ι) : x j ≤ supportFunction (standardSimplex ℝ ι) x := by
   classical
   rw [supportFunction_apply]
   refine le_csSup ⟨sSup (Set.range x), ?_⟩ ?_
   · rintro _ ⟨y, hy, rfl⟩
     exact dotProduct_le_sSup_components_of_simplex x y hy
-  · exact ⟨Pi.single j 1, single_mem_stdSimplex ℝ j, by simp [dotProduct_single]⟩
+  · exact ⟨Pi.single j 1, single_mem_standardSimplex ℝ j, by simp [dotProduct_single]⟩
 
 /-- The real support function of the standard simplex is the supremum of the coordinates.
 Both sides are zero when the finite index type is empty. -/
 theorem supportFunction_stdSimplex {ι : Type*} [Fintype ι] :
-    supportFunction (stdSimplex ℝ ι) = fun x => sSup (Set.range x) := by
+    supportFunction (standardSimplex ℝ ι) = fun x => sSup (Set.range x) := by
   classical
   funext x
   cases isEmpty_or_nonempty ι with
   | inl h =>
       have hempty : (Finset.univ : Finset ι) = ∅ := Finset.univ_eq_empty_iff.mpr h
-      have hsimplex : stdSimplex ℝ ι = ∅ := by
+      have hsimplex : standardSimplex ℝ ι = ∅ := by
         ext y
-        simp [stdSimplex, hempty]
+        simp [standardSimplex, hempty]
       have hrange : Set.range x = ∅ := Set.range_eq_empty_iff.mpr h
       simp [hsimplex, hrange, supportFunction_apply]
   | inr h =>
       obtain ⟨j⟩ := h
       apply le_antisymm
       · rw [supportFunction_apply]
-        refine csSup_le ⟨x j, Pi.single j 1, single_mem_stdSimplex ℝ j, by
+        refine csSup_le ⟨x j, Pi.single j 1, single_mem_standardSimplex ℝ j, by
           simp [dotProduct_single]⟩ ?_
         rintro _ ⟨y, hy, rfl⟩
         exact dotProduct_le_sSup_components_of_simplex x y hy

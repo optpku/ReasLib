@@ -11,6 +11,8 @@ public import ReasLib.Analysis.Calculus.ContDiff.MatrixMulVec
 public import ReasLib.Analysis.Calculus.ContDiff.MatrixDiagonal
 public import ReasLib.Analysis.Calculus.ContDiff.MatrixOf
 public import ReasLib.Analysis.Calculus.ContDiff.VecCons
+import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.Smoothness
 import all ReasLib.Analysis.Calculus.ContDiff.MatrixMulVec
 import all ReasLib.Analysis.Calculus.ContDiff.MatrixDiagonal
@@ -413,8 +415,9 @@ private theorem canceledFirstStepNorm_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ
   have hfactor : ContDiffAt ℝ k
       (fun x : ℝ × ℝ × ℝ ↦ WithLp.toLp 2
         (firstDisplacementFactor x.1 x.2.1)) (0, 2, 1) := by
-    have hf := firstDisplacementFactor_contDiffAt k
-    fun_prop
+    exact (PiLp.contDiff_toLp (𝕜 := ℝ) (n := k) (p := 2)
+      (E := fun _ : Fin 2 ↦ ℝ)).contDiffAt.fun_comp (0, 2, 1)
+        (firstDisplacementFactor_contDiffAt k)
   have hnorm := hfactor.norm ℝ firstDisplacementFactor_base_ne
   have hsmooth : ContDiffAt ℝ k (fun x : ℝ × ℝ × ℝ ↦
       x.1 ^ 2 * ‖WithLp.toLp 2 (firstDisplacementFactor x.1 x.2.1)‖)
@@ -423,7 +426,7 @@ private theorem canceledFirstStepNorm_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ
   apply hsmooth.congr_of_eventuallyEq
   filter_upwards [] with x
   rw [firstDisplacement_eq_scale]
-  simp [norm_smul, Real.norm_eq_abs]
+  simp only [WithLp.toLp_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg x.1)]
 
 private theorem canceledSecondStepNorm_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ k
     (fun x : ℝ × ℝ × ℝ ↦ ‖WithLp.toLp 2
@@ -447,7 +450,8 @@ private theorem canceledSecondStepNorm_contDiffAt (k : ℕ∞ω) : ContDiffAt �
   have hlp : ContDiffAt ℝ k (fun x : ℝ × ℝ × ℝ ↦ WithLp.toLp 2
       (DFP.FirstLeg.frame x.1 x.2.1 x.2.2 *ᵥ
         secondDisplacementFactor x.1 x.2.1 x.2.2)) (0, 2, 1) := by
-    fun_prop
+    exact (PiLp.contDiff_toLp (𝕜 := ℝ) (n := k) (p := 2)
+      (E := fun _ : Fin 2 ↦ ℝ)).contDiffAt.fun_comp (0, 2, 1) hmul
   have hnorm := hlp.norm ℝ secondFramedDisplacementFactor_base_ne
   have hsmooth : ContDiffAt ℝ k (fun x : ℝ × ℝ × ℝ ↦ x.1 ^ 2 *
       ‖WithLp.toLp 2 (DFP.FirstLeg.frame x.1 x.2.1 x.2.2 *ᵥ
@@ -456,7 +460,8 @@ private theorem canceledSecondStepNorm_contDiffAt (k : ℕ∞ω) : ContDiffAt �
   apply hsmooth.congr_of_eventuallyEq
   filter_upwards [] with x
   rw [secondDisplacement_eq_scale]
-  simp [Matrix.mulVec_smul, norm_smul, Real.norm_eq_abs]
+  simp only [Matrix.mulVec_smul, WithLp.toLp_smul, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (sq_nonneg x.1)]
 
 private theorem stepNorms_eventuallyEq :
     (fun x : ℝ × ℝ × ℝ ↦

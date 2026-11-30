@@ -63,8 +63,10 @@ noncomputable def completedIdeal (S : AffineAlgebraizationSetup A) (y : S.U) :
 
 /-- The extension of the stalk maximal ideal to the `I`-adic completed local ring. -/
 noncomputable def completedMaximalIdeal (S : AffineAlgebraizationSetup A) (y : S.U) :
-    Ideal (completedLocalRing S y) :=
-  (IsLocalRing.maximalIdeal ((S.U.toScheme).presheaf.stalk y)).map
+    Ideal (completedLocalRing S y) := by
+  letI : IsLocalRing ((S.U.toScheme).presheaf.stalk y) :=
+    S.U.toScheme.toLocallyRingedSpace.isLocalRing y
+  exact (IsLocalRing.maximalIdeal ((S.U.toScheme).presheaf.stalk y)).map
     (algebraMap ((S.U.toScheme).presheaf.stalk y) (completedLocalRing S y))
 
 /-- Embed an extended natural number in the extended integers. -/

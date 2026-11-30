@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Analysis.Convex.Combination
@@ -80,7 +80,7 @@ theorem linearCombination_image_nonneg_eq_hull_finset_image (s : Finset ι) (x :
       (PointedCone.hull ℝ (x '' (s : Set ι)) : Set E) := by
   ext y
   rw [mem_hull_finset_image_iff_exists_nonneg_subtype_sum]
-  simp only [Set.mem_image, Set.mem_setOf_eq, Fintype.linearCombination_apply]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, Fintype.linearCombination_apply]
 
 /-- A point belongs to the pointed cone hull of a finite family exactly when it is a
 sum of the generators with nonnegative real coefficients. -/

@@ -33,7 +33,7 @@ variable [CommRing R] [CommRing S] [Algebra R S]
 variable (p : Ideal R) [p.IsPrime]
 variable (q : Ideal S) [q.IsPrime] [q.LiesOver p]
 variable [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-variable [hAtPrimeAlgebra : Localization.AtPrime.IsLiesOverAlgebra p q]
+variable [hAtPrimeAlgebra : IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)]
 variable [hLocalAtPrime : IsLocalHom
   (algebraMap (Localization.AtPrime p) (Localization.AtPrime q))]
 variable [CommRing Rph]

@@ -54,13 +54,13 @@ public abbrev value (U : Opens X) (ℱ : (space U).Presheaf C) (V : (Opens X)ᵒ
 public theorem value_eq_of_le (U : Opens X) (ℱ : (space U).Presheaf C)
     {V : (Opens X)ᵒᵖ} (hV : unop V ≤ U) :
     value U ℱ V = ℱ.obj (op (preimageOpen U (unop V))) :=
-  if_pos hV
+  ite_eq_left hV
 
 /-- On an ambient open not contained in `U`, the value is the initial object. -/
 public theorem value_eq_of_not_le (U : Opens X) (ℱ : (space U).Presheaf C)
     {V : (Opens X)ᵒᵖ} (hV : ¬ unop V ≤ U) :
     value U ℱ V = ⊥_ C :=
-  if_neg hV
+  ite_eq_right hV
 
 open Classical in
 /-- The restriction map in extension-by-initial. -/

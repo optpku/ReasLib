@@ -111,14 +111,14 @@ theorem iIndepFun.indepFun_prefix_future [MeasurableSpace Ω] {P : Measure Ω}
   have hPastToPrefix : Measurable pastToPrefix := by
     -- Reindexing from the filtered past block to the raw `Fin k` tuple is coordinatewise
     -- evaluation at the matching past index.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     let idx : pastIdx := ⟨⟨i, lt_of_lt_of_le i.2 hk⟩, by
       simp [pastIdx, i.2]⟩
     simpa [pastToPrefix, idx] using
       (measurable_pi_apply idx : Measurable fun z : pastIdx → ℝ ↦ z idx)
   have hFutureToSuffix : Measurable futureToSuffix := by
     -- The same coordinatewise evaluation reindexes the filtered future block to `Fin (n - k)`.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     let idx : futureIdx := ⟨⟨k + i, by
       omega⟩, by
       simp [futureIdx]⟩

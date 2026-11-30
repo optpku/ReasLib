@@ -139,7 +139,7 @@ lemma basisAt_span {n : ℕ} (S : ReducedBasisSelector n) (B : RationalBasis n) 
   by_cases ht : t = 0
   · rw [ht, S.basisAt_zero]
     exact B.inputBasis_span
-  · rw [basisAt, if_neg ht]
+  · rw [basisAt, ite_eq_right ht]
     exact S.spans B
 
 /-- Every positive state of the

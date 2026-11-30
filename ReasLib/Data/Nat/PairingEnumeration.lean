@@ -30,21 +30,21 @@ theorem pair_pairNext (p : ℕ × ℕ) :
   rcases lt_trichotomy a b with h | h | h
   · by_cases h2 : a + 1 < b
     · rw [show pairNext (a, b) = (a + 1, b) by simp [pairNext, h, h2]]
-      simp only [Nat.pair, if_pos h, if_pos h2]
+      simp only [Nat.pair, ite_eq_left h, ite_eq_left h2]
       ring
     · have hb : b = a + 1 := by omega
       subst hb
       rw [show pairNext (a, a + 1) = (a + 1, 0) by simp [pairNext]]
-      simp only [Nat.pair, if_pos h, if_neg (by omega : ¬ a + 1 < 0)]
+      simp only [Nat.pair, ite_eq_left h, ite_eq_right (by omega : ¬ a + 1 < 0)]
       ring
   · subst h
     rw [show pairNext (a, a) = (0, a + 1) by simp [pairNext]]
-    simp only [Nat.pair, if_pos (by omega : (0 : ℕ) < a + 1), if_neg (by omega : ¬ a < a)]
+    simp only [Nat.pair, ite_eq_left (by omega : (0 : ℕ) < a + 1), ite_eq_right (by omega : ¬ a < a)]
     ring
   · have hnlt : ¬ a < b := by omega
     have hne : ¬ a = b := by omega
     rw [show pairNext (a, b) = (a, b + 1) by simp [pairNext, hnlt, hne]]
-    simp only [Nat.pair, if_neg (by omega : ¬ a < b + 1), if_neg (by omega : ¬ a < b)]
+    simp only [Nat.pair, ite_eq_right (by omega : ¬ a < b + 1), ite_eq_right (by omega : ¬ a < b)]
     ring
 
 /-- **The `q`th pair of the enumeration has code `q`.** The counted-loop and

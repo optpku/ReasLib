@@ -8,6 +8,7 @@ public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Measure.TightNormed
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -41,21 +42,21 @@ theorem map_add_range {I : Type*} {Ω : I → Type*} [∀ i, MeasurableSpace (Ω
     [SecondCountableTopology E] [Add E] [ContinuousAdd E]
     (P : (i : I) → ProbabilityMeasure (Ω i)) (X Y : (i : I) → Ω i → E)
     (hX : ∀ i, AEMeasurable (X i) (P i)) (hY : ∀ i, AEMeasurable (Y i) (P i))
-    (h_tight_X : IsTightMeasureSet (Set.range fun i ↦ ((P i).map (hX i) : Measure E)))
-    (h_tight_Y : IsTightMeasureSet (Set.range fun i ↦ ((P i).map (hY i) : Measure E))) :
+    (h_tight_X : IsTightMeasureSet (Set.range fun i ↦ ((P i).mapAEMeasurable (hX i) : Measure E)))
+    (h_tight_Y : IsTightMeasureSet (Set.range fun i ↦ ((P i).mapAEMeasurable (hY i) : Measure E))) :
     IsTightMeasureSet
-      (Set.range fun i ↦ ((P i).map
+      (Set.range fun i ↦ ((P i).mapAEMeasurable
         (show AEMeasurable (fun ω ↦ X i ω + Y i ω) (P i) from
           (continuous_fst.add continuous_snd).aemeasurable2
             (c := fun x y : E ↦ x + y) (hX i) (hY i)) : Measure E)) := by
   let jointLaw (i : I) : Measure (E × E) :=
     (P i : Measure (Ω i)).map (fun ω ↦ (X i ω, Y i ω))
-  have h_fst (i : I) : (jointLaw i).fst = ((P i).map (hX i) : Measure E) := by
+  have h_fst (i : I) : (jointLaw i).fst = ((P i).mapAEMeasurable (hX i) : Measure E) := by
     simpa only [jointLaw, ProbabilityMeasure.toMeasure_map] using
-      (Measure.fst_map_prodMk₀ (X := X i) (hY i))
-  have h_snd (i : I) : (jointLaw i).snd = ((P i).map (hY i) : Measure E) := by
+      (Measure.fst_map_prodMk₀ (hX i) (hY i))
+  have h_snd (i : I) : (jointLaw i).snd = ((P i).mapAEMeasurable (hY i) : Measure E) := by
     simpa only [jointLaw, ProbabilityMeasure.toMeasure_map] using
-      (Measure.snd_map_prodMk₀ (Y := Y i) (hX i))
+      (Measure.snd_map_prodMk₀ (hX i) (hY i))
   have h_joint : IsTightMeasureSet (Set.range jointLaw) := by
     apply IsTightMeasureSet.prodMk
     · simpa only [← Set.range_comp', h_fst] using h_tight_X

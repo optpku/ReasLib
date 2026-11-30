@@ -488,7 +488,8 @@ lemma exists_compressed_nonnegative_lift
   have hN₁_split : Matrix.fromCols B C = N₁ := by
     ext i j
     rcases j with j | j
-    · simp [B, C, N₁, hbasisOrder_symm]
+    · change N₀ i (basicCols₀ j) = N₀ i (basisOrder.symm (Sum.inl j))
+      rw [hbasisOrder_symm]
     · rfl
   let rhs : Fin r₀ → ℝ := B⁻¹ *ᵥ e₀
   let D : Matrix (Fin r₀) (xFree ⊕ zFree) ℝ := B⁻¹ * C
@@ -656,7 +657,7 @@ lemma exists_compressed_nonnegative_lift
             simpa [Aineq₁, Matrix.fromRows_mulVec] using hFreeRow
           have hBineqRow :
               (Bineq₁ *ᵥ zFreeVal) (Sum.inl i) = (Dz *ᵥ zFreeVal) i.1 := by
-            simpa [Bineq₁, Matrix.mulVec, dotProduct]
+            rfl
           have hrow :
               (Aineq₁ *ᵥ x + Bineq₁ *ᵥ zFreeVal) (Sum.inl i) =
                 (Dx *ᵥ xFreeVal + Dz *ᵥ zFreeVal) i.1 := by
@@ -672,8 +673,9 @@ lemma exists_compressed_nonnegative_lift
               simpa [zFreeVal, Matrix.neg_mulVec] using hzLe k.1
             linarith
           have hkLe : -zFreeVal k ≤ 0 := by linarith
-          simpa [Aineq₁, Bineq₁, bineq₁, Matrix.fromRows_mulVec, Matrix.neg_mulVec,
-            Pi.add_apply] using hkLe
+          change ((0 : Matrix zFree (Fin n) ℝ) *ᵥ x +
+            (-1 : Matrix zFree zFree ℝ) *ᵥ zFreeVal) k ≤ 0
+          simpa [Pi.add_apply, Matrix.neg_mulVec] using hkLe
     · rintro ⟨zFreeVal, hz⟩
       rcases (mem_linear_extended_system_iff.mp hz) with ⟨hzEq, hzLe⟩
       let xFreeVal : xFree → ℝ := fun j ↦ x j.1
@@ -756,7 +758,7 @@ lemma exists_compressed_nonnegative_lift
           simpa [Aineq₁, Matrix.fromRows_mulVec] using hFreeRow
         have hBineqRow :
             (Bineq₁ *ᵥ zFreeVal) (Sum.inl i) = (Dz *ᵥ zFreeVal) i.1 := by
-          simpa [Bineq₁, Matrix.mulVec, dotProduct]
+          rfl
         have hrow :
             (Aineq₁ *ᵥ x + Bineq₁ *ᵥ zFreeVal) (Sum.inl i) =
               (Dx *ᵥ xFreeVal + Dz *ᵥ zFreeVal) i.1 := by
@@ -772,8 +774,10 @@ lemma exists_compressed_nonnegative_lift
           ∀ k : zFree, 0 ≤ zFreeVal k := by
         intro k
         have hk : -zFreeVal k ≤ 0 := by
-          simpa [Aineq₁, Bineq₁, bineq₁, Matrix.fromRows_mulVec, Matrix.neg_mulVec,
-            Pi.add_apply] using hzLe (Sum.inr k)
+          have h := hzLe (Sum.inr k)
+          change ((0 : Matrix zFree (Fin n) ℝ) *ᵥ x +
+            (-1 : Matrix zFree zFree ℝ) *ᵥ zFreeVal) k ≤ 0 at h
+          simpa [Pi.add_apply, Matrix.neg_mulVec] using h
         linarith
       have huSolve :
           u = B⁻¹ *ᵥ (e₀ - C *ᵥ w) := by
@@ -881,7 +885,10 @@ lemma exists_compressed_nonnegative_lift
             (Matrix.reindex (Fintype.equivFin (basicZIdx ⊕ zFree)) (Fintype.equivFin zFree) Bineq₁)
             (fun i ↦ bineq₁ ((Fintype.equivFin (basicZIdx ⊕ zFree)).symm i)) := by
     -- Only the row and auxiliary owners are reindexed to `Fin`; the visible owner stays fixed.
-    simpa using
+    have hRefl : ⇑(LinearEquiv.refl ℝ (Fin n → ℝ)) = id := by
+      funext x
+      exact LinearEquiv.refl_apply x
+    simpa [hRefl, Set.image_id] using
       (reindexVisibleCoordinates_image_linear_extended_formulation
         (n := n)
         (eα := Equiv.refl (Fin n))

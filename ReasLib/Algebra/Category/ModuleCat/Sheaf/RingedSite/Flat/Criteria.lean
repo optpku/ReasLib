@@ -99,7 +99,10 @@ def SingleRelation (M : ringedSiteModuleCategory J O) : Prop :=
   ∀ (U : C) (n : ℕ)
     (f : FiniteFree (J.over U) (O.over U) 1 ⟶ FiniteFree (J.over U) (O.over U) n)
     (s : FiniteFree (J.over U) (O.over U) n ⟶ M.over U),
-    f ≫ s = 0 → FactorsLocally M f s
+    f ≫ s = @Zero.zero _
+      (@Limits.HasZeroMorphisms.zero (ringedSiteModuleCategory (J.over U) (O.over U))
+        _ inferInstance (FiniteFree (J.over U) (O.over U) 1) (M.over U)) →
+      FactorsLocally M f s
 
 /-- The arbitrary finite-matrix local relation-factorization criterion for a module sheaf. -/
 @[stacks 08FC "finite matrix"]
@@ -107,6 +110,9 @@ def Matrix (M : ringedSiteModuleCategory J O) : Prop :=
   ∀ (U : C) (m n : ℕ)
     (A : FiniteFree (J.over U) (O.over U) m ⟶ FiniteFree (J.over U) (O.over U) n)
     (s : FiniteFree (J.over U) (O.over U) n ⟶ M.over U),
-    A ≫ s = 0 → FactorsLocally M A s
+    A ≫ s = @Zero.zero _
+      (@Limits.HasZeroMorphisms.zero (ringedSiteModuleCategory (J.over U) (O.over U))
+        _ inferInstance (FiniteFree (J.over U) (O.over U) m) (M.over U)) →
+      FactorsLocally M A s
 
 end SheafOfModules.RingedSite.FlatCriterion

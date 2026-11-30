@@ -61,10 +61,10 @@ noncomputable def associated (E : MatrixExpr (R := R) g) : E.Associated where
   isAssociated := by
     constructor
     · ext i j
-      simpa only [Matrix.map_apply, replicateRow_apply] using
+      simpa only [Matrix.map, Matrix.of_apply, replicateRow_apply] using
         Classical.choose_spec (E.row j)
     · ext i j
-      simpa only [Matrix.map_apply, replicateCol_apply] using
+      simpa only [Matrix.map, Matrix.of_apply, replicateCol_apply] using
         Classical.choose_spec (E.column i)
 
 /-- Every finite matrix expression has associated base-ring row and column

@@ -248,7 +248,7 @@ theorem tfae [IsTopologicalRing A] [IsLinearTopology A A] :
     · rintro ⟨h, hopen⟩
       obtain ⟨I, hI⟩ := h.exists_ideal_isIdealOfDefinition
       exact ⟨h, I, hI, hopen I hI⟩
-  apply List.tfae_of_forall (IsWeaklyPreadicRing A)
+  apply List.tfae_of_forall (b := IsWeaklyPreadicRing A)
   intro P hP
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
   rcases hP with rfl | rfl | rfl | rfl
@@ -261,7 +261,7 @@ theorem tfae [IsTopologicalRing A] [IsLinearTopology A A] :
 pre-adic presentation. -/
 theorem iff_nonempty_tautPreadicHom [IsTopologicalRing A] [IsLinearTopology A A] :
     IsWeaklyPreadicRing A ↔ Nonempty (TautPreadicHom.{u, u} A) :=
-  tfae.out 0 1
+  tfae.out 1 2
 
 /-- A linearly topologized ring is weakly pre-adic if and only if it is
 pre-admissible and some ideal of definition has open closures of positive
@@ -271,7 +271,7 @@ theorem iff_exists_isIdealOfDefinition [IsTopologicalRing A] [IsLinearTopology A
       IsPreadmissibleRing A ∧
         ∃ I : Ideal A, Ideal.IsIdealOfDefinition I ∧
           ∀ n : ℕ, 1 ≤ n → IsOpen ((I ^ n).closure : Set A) :=
-  tfae.out 0 2
+  tfae.out 1 3
 
 /-- A linearly topologized ring is weakly pre-adic if and only if it is
 pre-admissible and every ideal of definition has open closures of positive
@@ -281,7 +281,7 @@ theorem iff_forall_isIdealOfDefinition [IsTopologicalRing A] [IsLinearTopology A
       IsPreadmissibleRing A ∧
         ∀ I : Ideal A, Ideal.IsIdealOfDefinition I →
           ∀ n : ℕ, 1 ≤ n → IsOpen ((I ^ n).closure : Set A) :=
-  tfae.out 0 3
+  tfae.out 1 4
 
 end IsWeaklyPreadicRing
 

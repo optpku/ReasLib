@@ -28,15 +28,15 @@ private lemma sumResidualMean_rewrite (μ1 μ2 α x : ℝ) :
 /-- Coercing the Gaussian variance parameter `⟨σ², _⟩ : ℝ≥0` back to
 `ℝ` recovers the square `σ²`. -/
 private lemma gaussianSquareVariance_coe (σ : ℝ) :
-    ((⟨σ ^ 2, sq_nonneg σ⟩ : NNReal) : ℝ) = σ ^ 2 := by
+    (NNReal.mk (σ ^ 2) (sq_nonneg σ) : ℝ) = σ ^ 2 := by
   rfl
 
 /-- The residual and sum of two independent Gaussian variables are jointly Gaussian by
 linear transport. -/
 private lemma sumResidualPairHasGaussianLaw
     (P : Measure Ω) {Z1 Z2 : Ω → ℝ} (μ1 μ2 σ1 σ2 : ℝ)
-    (hZ1 : HasLaw Z1 (gaussianReal μ1 ⟨σ1 ^ 2, sq_nonneg σ1⟩) P)
-    (hZ2 : HasLaw Z2 (gaussianReal μ2 ⟨σ2 ^ 2, sq_nonneg σ2⟩) P)
+    (hZ1 : HasLaw Z1 (gaussianReal μ1 (NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P)
+    (hZ2 : HasLaw Z2 (gaussianReal μ2 (NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P)
     (hindep : IndepFun Z1 Z2 P) :
     let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
     let X : Ω → ℝ := Z1 + Z2
@@ -63,8 +63,8 @@ private lemma sumResidualPairHasGaussianLaw
 the sum `X := Z₁ + Z₂`. -/
 private lemma sumResidualCovariance_eq_zero
     (P : Measure Ω) {Z1 Z2 : Ω → ℝ} (μ1 μ2 σ1 σ2 : ℝ)
-    (hZ1 : HasLaw Z1 (gaussianReal μ1 ⟨σ1 ^ 2, sq_nonneg σ1⟩) P)
-    (hZ2 : HasLaw Z2 (gaussianReal μ2 ⟨σ2 ^ 2, sq_nonneg σ2⟩) P)
+    (hZ1 : HasLaw Z1 (gaussianReal μ1 (NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P)
+    (hZ2 : HasLaw Z2 (gaussianReal μ2 (NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P)
     (hindep : IndepFun Z1 Z2 P) :
     let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
     let X : Ω → ℝ := Z1 + Z2
@@ -120,8 +120,8 @@ private lemma sumResidualCovariance_eq_zero
 /-- The Gaussian regression residual of `Z₁` against `Z₁ + Z₂` is independent of the sum. -/
 private lemma sumResidual_indepFun
     (P : Measure Ω) {Z1 Z2 : Ω → ℝ} (μ1 μ2 σ1 σ2 : ℝ)
-    (hZ1 : HasLaw Z1 (gaussianReal μ1 ⟨σ1 ^ 2, sq_nonneg σ1⟩) P)
-    (hZ2 : HasLaw Z2 (gaussianReal μ2 ⟨σ2 ^ 2, sq_nonneg σ2⟩) P)
+    (hZ1 : HasLaw Z1 (gaussianReal μ1 (NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P)
+    (hZ2 : HasLaw Z2 (gaussianReal μ2 (NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P)
     (hindep : IndepFun Z1 Z2 P) :
     let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
     let X : Ω → ℝ := Z1 + Z2
@@ -137,15 +137,15 @@ mean `μ₁ - α (μ₁ + μ₂)` and variance `σ₁² σ₂² / (σ₁² + σ�
 `α = σ₁² / (σ₁² + σ₂²)`. -/
 private lemma sumResidualLaw_eq_gaussian
     (P : Measure Ω) {Z1 Z2 : Ω → ℝ} (μ1 μ2 σ1 σ2 : ℝ)
-    (hZ1 : HasLaw Z1 (gaussianReal μ1 ⟨σ1 ^ 2, sq_nonneg σ1⟩) P)
-    (hZ2 : HasLaw Z2 (gaussianReal μ2 ⟨σ2 ^ 2, sq_nonneg σ2⟩) P)
+    (hZ1 : HasLaw Z1 (gaussianReal μ1 (NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P)
+    (hZ2 : HasLaw Z2 (gaussianReal μ2 (NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P)
     (hindep : IndepFun Z1 Z2 P) :
     let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
     let U : Ω → ℝ := fun ω ↦ Z1 ω - α * (Z1 ω + Z2 ω)
     P.map U =
       gaussianReal
         (μ1 - α * (μ1 + μ2))
-        ⟨(σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2), by positivity⟩ := by
+        (NNReal.mk ((σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2)) (by positivity)) := by
   let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
   let U : Ω → ℝ := fun ω ↦ Z1 ω - α * (Z1 ω + Z2 ω)
   by_cases hsum : σ1 ^ 2 + σ2 ^ 2 = 0
@@ -165,12 +165,12 @@ private lemma sumResidualLaw_eq_gaussian
     have hscaled1 :
         HasLaw (fun ω ↦ c1 * Z1 ω)
           (gaussianReal (c1 * μ1)
-            (⟨c1 ^ 2, sq_nonneg c1⟩ * ⟨σ1 ^ 2, sq_nonneg σ1⟩)) P :=
+            (NNReal.mk (c1 ^ 2) (sq_nonneg c1) * NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P :=
       gaussianReal_const_mul hZ1 c1
     have hscaled2 :
         HasLaw (fun ω ↦ c2 * Z2 ω)
           (gaussianReal (c2 * μ2)
-            (⟨c2 ^ 2, sq_nonneg c2⟩ * ⟨σ2 ^ 2, sq_nonneg σ2⟩)) P :=
+            (NNReal.mk (c2 ^ 2) (sq_nonneg c2) * NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P :=
       gaussianReal_const_mul hZ2 c2
     have hscaled_indep :
         IndepFun (fun ω ↦ c1 * Z1 ω) (fun ω ↦ c2 * Z2 ω) P := by
@@ -182,10 +182,10 @@ private lemma sumResidualLaw_eq_gaussian
         P.map (fun ω ↦ c1 * Z1 ω + c2 * Z2 ω) =
           gaussianReal
             (c1 * μ1 + c2 * μ2)
-            ((⟨c1 ^ 2, sq_nonneg c1⟩ * ⟨σ1 ^ 2, sq_nonneg σ1⟩) +
-              (⟨c2 ^ 2, sq_nonneg c2⟩ * ⟨σ2 ^ 2, sq_nonneg σ2⟩)) := by
+            (NNReal.mk (c1 ^ 2) (sq_nonneg c1) * NNReal.mk (σ1 ^ 2) (sq_nonneg σ1) +
+              NNReal.mk (c2 ^ 2) (sq_nonneg c2) * NNReal.mk (σ2 ^ 2) (sq_nonneg σ2)) := by
       simpa only [Pi.add_def] using
-        gaussianReal_add_gaussianReal_of_indepFun hscaled_indep hscaled1.map_eq hscaled2.map_eq
+        gaussianReal_add_gaussianReal_of_indepFun hscaled_indep hscaled1 hscaled2
     have hmean :
         c1 * μ1 + c2 * μ2 = μ1 - α * (μ1 + μ2) := by
       dsimp [α, c1, c2]
@@ -201,16 +201,16 @@ private lemma sumResidualLaw_eq_gaussian
       P.map U = P.map (fun ω ↦ c1 * Z1 ω + c2 * Z2 ω) := by rw [hU_repr]
       _ = gaussianReal
             (c1 * μ1 + c2 * μ2)
-            ((⟨c1 ^ 2, sq_nonneg c1⟩ * ⟨σ1 ^ 2, sq_nonneg σ1⟩) +
-              (⟨c2 ^ 2, sq_nonneg c2⟩ * ⟨σ2 ^ 2, sq_nonneg σ2⟩)) := by
+            (NNReal.mk (c1 ^ 2) (sq_nonneg c1) * NNReal.mk (σ1 ^ 2) (sq_nonneg σ1) +
+              NNReal.mk (c2 ^ 2) (sq_nonneg c2) * NNReal.mk (σ2 ^ 2) (sq_nonneg σ2)) := by
           simpa using hsum_map
       _ = gaussianReal
             (μ1 - α * (μ1 + μ2))
-            ⟨(σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2), by positivity⟩ := by
+            (NNReal.mk ((σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2)) (by positivity)) := by
           apply gaussianReal_ext_iff.2
           constructor
           · exact hmean
-          · apply Subtype.ext
+          · apply NNReal.eq
             exact hvar_real
 
 /-- If `Z₁` and `Z₂` are independent Gaussian random variables with
@@ -219,15 +219,15 @@ laws `N(μ₁, σ₁²)` and `N(μ₂, σ₂²)`, then the regular conditional d
 `N(μ₁ + (σ₁² / (σ₁² + σ₂²)) (x - μ₁ - μ₂), (σ₁²σ₂²)/(σ₁² + σ₂²))`. -/
 theorem condDistrib_gaussian_left_given_sum_ae_eq
     (P : Measure Ω) {Z1 Z2 : Ω → ℝ} (μ1 μ2 σ1 σ2 : ℝ)
-    (hZ1 : HasLaw Z1 (gaussianReal μ1 ⟨σ1 ^ 2, sq_nonneg σ1⟩) P)
-    (hZ2 : HasLaw Z2 (gaussianReal μ2 ⟨σ2 ^ 2, sq_nonneg σ2⟩) P)
+    (hZ1 : HasLaw Z1 (gaussianReal μ1 (NNReal.mk (σ1 ^ 2) (sq_nonneg σ1))) P)
+    (hZ2 : HasLaw Z2 (gaussianReal μ2 (NNReal.mk (σ2 ^ 2) (sq_nonneg σ2))) P)
     (hindep : IndepFun Z1 Z2 P) :
     have : IsProbabilityMeasure P := hZ1.isProbabilityMeasure
     condDistrib Z1 (Z1 + Z2) P =ᵐ[P.map (Z1 + Z2)]
       fun x ↦
         gaussianReal
           (μ1 + (σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)) * (x - μ1 - μ2))
-          ⟨(σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2), by positivity⟩ := by
+          (NNReal.mk ((σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2)) (by positivity)) := by
   have : IsProbabilityMeasure P := hZ1.isProbabilityMeasure
   let α : ℝ := σ1 ^ 2 / (σ1 ^ 2 + σ2 ^ 2)
   let X : Ω → ℝ := Z1 + Z2
@@ -252,7 +252,7 @@ theorem condDistrib_gaussian_left_given_sum_ae_eq
         (sumResidual_indepFun P μ1 μ2 σ1 σ2 hZ1 hZ2 hindep)
   have hU_map :
       P.map U = gaussianReal (μ1 - α * (μ1 + μ2))
-        ⟨(σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2), by positivity⟩ :=
+        (NNReal.mk ((σ1 ^ 2 * σ2 ^ 2) / (σ1 ^ 2 + σ2 ^ 2)) (by positivity)) :=
     sumResidualLaw_eq_gaussian P μ1 μ2 σ1 σ2 hZ1 hZ2 hindep
   -- Translate the residual Gaussian and rewrite the mean in centered form.
   filter_upwards [hcond] with x hx

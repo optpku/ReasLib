@@ -188,11 +188,13 @@ theorem span_cols_eq_iff_exists_unimodular_right_mul
     have hBU : B = A * U.map (Int.castRingHom ℝ) := by
       -- Assemble the column witnesses into a single integer change-of-basis matrix.
       ext i j
-      simpa [U, Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.col_apply] using congrFun (hu j) i
+      simpa [U, Matrix.mul_apply, Matrix.map, Matrix.of_apply, Matrix.mulVec, dotProduct,
+        Matrix.col_apply] using congrFun (hu j) i
     have hAY : A = B * Y.map (Int.castRingHom ℝ) := by
       -- The symmetric column witnesses give the inverse change-of-basis matrix.
       ext i j
-      simpa [Y, Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.col_apply] using congrFun (hy j) i
+      simpa [Y, Matrix.mul_apply, Matrix.map, Matrix.of_apply, Matrix.mulVec, dotProduct,
+        Matrix.col_apply] using congrFun (hy j) i
     have hAeq : A = A * (U.map (Int.castRingHom ℝ) * Y.map (Int.castRingHom ℝ)) := by
       calc
         A = B * Y.map (Int.castRingHom ℝ) := hAY

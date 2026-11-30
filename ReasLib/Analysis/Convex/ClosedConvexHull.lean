@@ -13,7 +13,15 @@ theorem closedConvexHull_eq_iInter (𝕜 : Type u) {E : Type v}
     [Semiring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     (C : Set E) :
     closedConvexHull 𝕜 C = ⋂ (D : Set E) (_ : C ⊆ D) (_ : Convex 𝕜 D) (_ : IsClosed D), D := by
-  simp [closedConvexHull, Set.iInter_subtype, Set.iInter_and]
+  apply Set.Subset.antisymm
+  · intro x hx
+    simp only [Set.mem_iInter]
+    intro D hCD hConv hClosed
+    exact closedConvexHull_min hCD hConv hClosed hx
+  · intro x hx
+    simp only [Set.mem_iInter] at hx
+    exact hx (closedConvexHull 𝕜 C) (subset_closedConvexHull (𝕜 := 𝕜))
+      convex_closedConvexHull isClosed_closedConvexHull
 
 namespace ReasLib.Analysis.Convex
 

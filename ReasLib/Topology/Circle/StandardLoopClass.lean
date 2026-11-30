@@ -46,15 +46,15 @@ lemma segment_zero_map_cast_eq_standardLoop (n : ℤ) :
   simp only [Path.cast_coe, Path.map_coe, Function.comp_apply, Path.segment_apply,
     SetLike.coe_eq_coe]
   rw [AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul]
-  congr 1
-  ring
+  rw [mul_zero, zero_add, mul_comm (s : ℝ) (n : ℝ)]
 
 /-- Translating the lifted segment by an integer yields the standard loop of the translated degree. -/
 lemma segment_translate_map_cast_eq_standardLoop (m n : ℤ) :
     ((Path.segment (n : ℝ) ((n + m : ℤ) : ℝ)).map Real.continuous_fourierChar).cast
       (fourierChar_int_eq_one n).symm
       (fourierChar_int_eq_one (n + m)).symm = standardLoop m := by
-  ext s
+  apply Path.ext
+  funext s
   rw [standardLoop_eq_fourierChar_mul]
   simp only [Path.cast_coe, Path.map_coe, Function.comp_apply, Path.segment_apply,
     Int.cast_add, SetLike.coe_eq_coe]
@@ -203,6 +203,7 @@ theorem mapOfEq_id_zpow_standardLoopClass_one (n : ℤ) :
     ring
   change FundamentalGroup.mapOfEq f hbase (standardLoopClass 1) = standardLoopClass n
   rw [FundamentalGroup.mapOfEq_apply]
+  apply CategoryTheory.End.ext
   change ((Path.Homotopic.Quotient.mk (standardLoop 1)).map f).cast hbase.symm hbase.symm =
     Path.Homotopic.Quotient.mk (standardLoop n)
   rw [← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast, hpath]

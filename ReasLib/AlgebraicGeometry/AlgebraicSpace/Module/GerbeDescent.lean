@@ -8,6 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.UniverseLift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood
 public import ReasLib.CategoryTheory.Fibered.Gerbe.Basic
 public import ReasLib.CategoryTheory.Sites.Module.LocalActionDescent
 public import Mathlib.Algebra.Category.Grp.Limits

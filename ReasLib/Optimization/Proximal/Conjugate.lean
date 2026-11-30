@@ -4,7 +4,7 @@ public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Analysis.Convex.Conjugate.InfimalConvolution
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Data.EReal.Operations
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Convex.Fiberwise

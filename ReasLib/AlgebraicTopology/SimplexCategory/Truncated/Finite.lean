@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.Data.Finite.Sigma
+public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

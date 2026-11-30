@@ -72,7 +72,11 @@ structure CompactOpenAbsoluteNoetherianApproximation
   /-- Each stage open is the limit of its inverse images along the corresponding tail. -/
   openLimit :
     ∀ j : J,
-      IsLimit (opensCone (E ⋙ Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))) cS j (V' j))
+      @IsLimit (Over (show OrderDual J from j)) _ Scheme.{u} _
+        (opensDiagram (I := OrderDual J)
+          (E ⋙ Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))) j (V' j))
+        (opensCone (I := OrderDual J)
+          (E ⋙ Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))) cS j (V' j))
   /-- The inverse image in the original scheme of every approximation-stage open is `V`. -/
   openPullback :
     ∀ j : J, (Opens.map ((eS.hom ≫ cS.π.app j).base)).obj (V' j) = V

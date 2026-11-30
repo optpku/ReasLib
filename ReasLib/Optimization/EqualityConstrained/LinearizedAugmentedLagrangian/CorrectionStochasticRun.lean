@@ -435,11 +435,11 @@ theorem IsAEAdmissiblePrefix.exists_pathwiseVersion
   let redirect : Ω → Ω := fun ω ↦ if Good ω then ω else ω₀
   have hredirectGood (ω : Ω) : Good (redirect ω) := by
     by_cases hω : Good ω
-    · simp only [redirect, hω, if_true]
-    · simpa only [redirect, hω, if_false] using hω₀
+    · simp only [redirect, hω, ite_true]
+    · simpa only [redirect, hω, ite_false] using hω₀
   have hredirectEq : ∀ᵐ ω ∂P, redirect ω = ω := by
     filter_upwards [hGoodAE] with ω hω
-    simp only [redirect, hω, if_true]
+    simp only [redirect, hω, ite_true]
   let sample' : ℕ → ℕ → Ω → Ξ :=
     fun k i ω ↦ run.sample k i (redirect ω)
   let point' : ℕ → Ω → EuclideanSpace ℝ (Fin n) :=

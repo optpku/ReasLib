@@ -140,7 +140,7 @@ theorem isCriticalPoint_negLogLikelihood_of_isMaxOn_logLikelihood
   -- On the constraint set the negative log-likelihood is the data mass minus the log-likelihood.
   have hmin :
       IsLocalMinOn (negLogLikelihood K d) (logLikelihoodConstraintSet K d) f := by
-    refine (show IsMinOn (negLogLikelihood K d) (logLikelihoodConstraintSet K d) f from ?_).localize
+    refine (show IsMinOn (negLogLikelihood K d) (logLikelihoodConstraintSet K d) f from ?_).isLocalMinOn
     rw [isMinOn_iff]
     intro x hx
     have hlog :
@@ -190,7 +190,7 @@ theorem isCriticalPoint_negLogLikelihood_of_isMaxOn_logLikelihood
       have hforward_eventually :
           ∀ᶠ t in 𝓝[>] (0 : ℝ),
             ∀ i : Fin m, 0 < Matrix.mulVec K (f + t • EuclideanSpace.single j (1 : ℝ)) i := by
-        simpa [Filter.Eventually, Set.setOf_forall] using
+        simpa [Filter.Eventually, Set.ofPred_forall] using
           (Filter.iInter_mem.2 fun i : Fin m ↦ by
             have hcont :
                 Continuous fun t : ℝ ↦

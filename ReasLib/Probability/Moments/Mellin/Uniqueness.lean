@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Probability.Moments.Mellin
 public import Mathlib.Probability.Moments.ComplexMGF
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
@@ -387,9 +388,9 @@ theorem measure_eq_of_mellinTransform_neg_eqOn_Icc
     exact h_eq s hs
   have hInv : Measurable (fun x : NNReal ↦ x⁻¹) := measurable_id.inv
   have hmap : μ.map (fun x : NNReal ↦ x⁻¹) = ν.map (fun x : NNReal ↦ x⁻¹) :=
-    @measure_eq_of_mellinTransform_eqOn_Icc _ _
-      (μ.isProbabilityMeasure_map hInv.aemeasurable)
-      (ν.isProbabilityMeasure_map hInv.aemeasurable) ε ε₀ hε hε₀ hμ_map hmap_eq
+    measure_eq_of_mellinTransform_eqOn_Icc
+      (μ := μ.map (fun x : NNReal ↦ x⁻¹)) (ν := ν.map (fun x : NNReal ↦ x⁻¹))
+      hε hε₀ hμ_map hmap_eq
   -- Map once more by inversion and use involutivity to recover the original laws.
   have hmap_inv := congrArg (fun ρ : Measure NNReal ↦ ρ.map (fun x : NNReal ↦ x⁻¹)) hmap
   have hμ_back :

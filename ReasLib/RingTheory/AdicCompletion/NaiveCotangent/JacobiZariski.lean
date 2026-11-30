@@ -89,10 +89,7 @@ theorem toCompOnVarsRetraction_liftBaseChange (w : C ⊗[B] (ι → B)) :
   change (TensorProduct.piScalarRight B C C ι)
     ((TensorProduct.piScalarRight B C C ι).symm _) = _
   rw [LinearEquiv.apply_symm_apply]
-  induction w using TensorProduct.induction_on with
-  | zero =>
-      ext i
-      simp
+  induction w using TensorProduct.inductionOn with
   | tmul c v =>
       ext i
       simp [LinearMap.liftBaseChange_tmul, toCompOnVars_apply, Algebra.smul_def, mul_comm]

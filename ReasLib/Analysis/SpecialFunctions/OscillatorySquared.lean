@@ -7,6 +7,7 @@ public import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 open Set Filter
 open scoped Topology

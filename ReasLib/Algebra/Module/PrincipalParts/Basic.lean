@@ -612,7 +612,7 @@ private noncomputable def presentedOperatorsEquiv
     (k : ℕ) (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] :
     presentedOperatorsSubmodule R S M k N ≃ₗ[S]
       differentialOperatorsOrderLE R S M k N :=
-  LinearEquiv.ofLinear
+  LinearEquiv.ofLinearMap
     (operatorToDifferentialOperator k N)
     (differentialOperatorToPresentedOperator k N)
     (by

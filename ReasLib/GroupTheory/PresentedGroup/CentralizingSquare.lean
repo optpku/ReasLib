@@ -9,7 +9,7 @@ import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
 import Mathlib.GroupTheory.Finiteness
 import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.Tactic.Group
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 
@@ -372,7 +372,7 @@ private theorem commutatorToFree_surjective : Function.Surjective commutatorToFr
     MulEquiv.symm_apply_apply]
   have he : infiniteModelMap w = SemidirectProduct.inl (FreeGroup.of n) := by
     simp only [w, map_mul, map_inv, map_zpow, infiniteModelMap, FreeGroup.lift_apply_of,
-      Bool.false_eq_true, if_false, if_true, mul_inv_cancel_right]
+      Bool.false_eq_true, ite_false, ite_true, mul_inv_cancel_right]
     rw [shiftGenerator, ← map_zpow, ← map_inv, ← SemidirectProduct.inl_aut]
     rw [show (Multiplicative.ofAdd 1 : Multiplicative ℤ) ^ n = Multiplicative.ofAdd n by
       apply Multiplicative.toAdd.injective

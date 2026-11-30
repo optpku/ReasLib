@@ -112,7 +112,7 @@ minimum gradient norm on the reciprocal-step window from `k` through `T` is at m
 `4 L² ‖x0 - xStar‖² / ((k + 4) (T - k + 1))`. The bound combines sufficient decrease
 on the window with the objective-gap estimate at iterate `k`. -/
 theorem tail_min_gradient_norm_sq_le
-    (hf : f ∈ 𝓕[L, normSeminorm ℝ E]¹¹) (xStar x0 : E)
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth (normSeminorm ℝ E) L)) (xStar x0 : E)
     (hxStar : IsMinOn f Set.univ xStar)
     (hL : 0 < (L : ℝ)) {k T : ℕ} (hkT : k ≤ T) :
     let traj := gradient_method f (fun _ ↦ 1 / (L : ℝ)) x0
@@ -315,7 +315,7 @@ variable {L : NNReal} {f : E → ℝ}
 /-- A finite-dimensional smooth convex objective in the norm seminorm class satisfies the
 reciprocal-step minimum gradient norm bound on the inclusive window from zero to `T ≥ 3`. -/
 theorem min_gradient_norm_le_inv_step_rate
-    (hf : f ∈ 𝓕[L, normSeminorm ℝ E]¹¹)
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth (normSeminorm ℝ E) L))
     (xStar : E) (hxStar : IsMinOn f Set.univ xStar)
     (x0 : E) {T : ℕ} (hT : 3 ≤ T) :
     minGradientNormAlongIterates f (gradient_method f (fun _ ↦ 1 / (L : ℝ)) x0) 0 T (Nat.zero_le T) ≤
@@ -330,7 +330,7 @@ For `L > 0` the estimate uses the minimum on the window starting at `(T - 3) / 2
 For `L = 0` the gradient vanishes everywhere. -/
 theorem exists_iterate_gradient_norm_sq_le
     (xStar : E) (x0 : E) {T : ℕ}
-    (hf : f ∈ 𝓕[L, normSeminorm ℝ E]¹¹)
+    (hf : f ∈ Set.ofPred (ConvexC1SeminormSmooth (normSeminorm ℝ E) L))
     (hxStar : IsMinOn f Set.univ xStar)
     (hT : 3 ≤ T) :
     ∃ i ≤ T,

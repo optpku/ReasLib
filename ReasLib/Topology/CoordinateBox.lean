@@ -97,7 +97,7 @@ public lemma isOpen_eq_iUnion_countable (n : ℕ)
     E = ⋃ k ∈ T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i} := hCover
     _ = ⋃ k : T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1.1 i < x i ∧ x i < k.1.1.2 i} := by
           ext x
-          simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+          simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
           constructor
           · rintro ⟨k, hk, hx⟩
             exact ⟨⟨k, hk⟩, hx⟩

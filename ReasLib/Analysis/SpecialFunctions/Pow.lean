@@ -3,13 +3,16 @@ module
 public import Mathlib.Analysis.InnerProductSpace.NormPow
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 public section
 

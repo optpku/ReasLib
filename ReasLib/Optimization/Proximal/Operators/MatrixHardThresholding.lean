@@ -64,7 +64,7 @@ theorem isClosed_sparseMatrices (s : ℕ) :
   have hregion : (sparseMatrices s : Set (Matrix row col ℝ)) = ⋃ t : masks, region t := by
     ext M
     simp only [mem_sparseMatrices_iff, hammingNorm, Set.mem_iUnion, region, Set.mem_iInter,
-      Set.mem_setOf_eq, Subtype.forall]
+      Set.mem_ofPred_eq, Subtype.forall]
     constructor
     · intro h
       refine ⟨⟨Finset.univ.filter (fun p : row × col ↦ M p.1 p.2 ≠ 0), h⟩, ?_⟩

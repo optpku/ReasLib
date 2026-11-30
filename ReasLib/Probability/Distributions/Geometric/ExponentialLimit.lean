@@ -4,6 +4,7 @@ public import Mathlib.Data.PNat.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Distributions.Exponential
 public import ReasLib.Probability.Distributions.Geometric
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecificLimits.Basic
 import ReasLib.Probability.CDF.Convergence
@@ -30,7 +31,7 @@ private noncomputable def scaledGeometricProbabilityMeasure
     (p : ℕ+ → ℝ) (hp_pos : ∀ n, 0 < p n) (hp_lt_one : ∀ n, p n < 1) (n : ℕ+) :
     ProbabilityMeasure ℝ :=
   (geometricProbabilityMeasure (p n) (hp_pos n) (hp_lt_one n)).map
-    ((measurable_of_countable fun k : ℕ ↦ (k : ℝ) / (n : ℝ)).aemeasurable)
+    (fun k : ℕ ↦ (k : ℝ) / (n : ℝ))
 
 /-- At zero, the scaled geometric CDF equals the success probability `p n`. -/
 private lemma scaledGeometric_cdf_zero
@@ -391,7 +392,7 @@ theorem tendsto_scaledGeometric_iff
     (hp_lt_one : ∀ n, p n < 1) :
     Tendsto
       (fun n : ℕ+ ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (⟨geometricMeasure ⟨p n, ⟨(hp_pos n).le, (hp_lt_one n).le⟩⟩, inferInstance⟩ :
             ProbabilityMeasure ℕ)
           ((measurable_of_countable fun k : ℕ ↦ (k : ℝ) / (n : ℝ)).aemeasurable))

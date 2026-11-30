@@ -66,7 +66,8 @@ private theorem rademacherSeriesOnFiniteSupport_map_add
     have hsub :
         Function.support (((h + g : lp.finitelySupportedL2) : ℓ²(ℕ, ℝ))) ⊆
           Function.support (h : ℓ²(ℕ, ℝ)) ∪ Function.support (g : ℓ²(ℕ, ℝ)) := by
-      simpa using (Function.support_add (h : ℓ²(ℕ, ℝ)) (g : ℓ²(ℕ, ℝ)))
+      rw [Submodule.coe_add]
+      exact Function.support_add (h : ℓ²(ℕ, ℝ)) (g : ℓ²(ℕ, ℝ))
     exact ((h.2.union g.2).mem_toFinset).2 <|
       hsub <| by
         simpa [weightedCoordinate] using

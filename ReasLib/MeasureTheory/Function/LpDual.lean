@@ -53,7 +53,8 @@ private lemma sign_test_function {q : ENNReal} (f : Lp ℝ q μ) :
         · simp [hx]
   refine ⟨hsign_mem.toLp (fun x ↦ Real.sign (f x)), ?_, MemLp.coeFn_toLp hsign_mem⟩
   -- Rewrite the `L∞` norm as an essential supremum and use the pointwise bound `|sign| ≤ 1`.
-  rw [Lp.norm_toLp, eLpNorm_exponent_top, MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
+  rw [Lp.norm_toLp, eLpNorm_exponent_top hsign_mem.aestronglyMeasurable,
+    MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
   calc
     (essSup (fun x ↦ ‖Real.sign (f x)‖ₑ) μ).toReal ≤ (1 : ENNReal).toReal := by
       exact ENNReal.toReal_mono one_ne_top <| essSup_le_of_ae_le (1 : ℝ≥0∞) <| by
@@ -102,7 +103,7 @@ private lemma lp_pairing_norm_ge_of_L1 [SFinite μ] (f : Lp ℝ 1 μ) :
   calc
     ‖f‖ = ∫ x, |f x| ∂μ := by
       -- Rewrite the `L¹` norm by the standard integral formula.
-      rw [Lp.norm_def, MeasureTheory.toReal_eLpNorm (Lp.aestronglyMeasurable f)]
+      rw [Lp.norm_def, MeasureTheory.toReal_eLpNorm]
       simpa using MeasureTheory.lpNorm_one_eq_integral_norm (Lp.aestronglyMeasurable f)
     _ = |((mul ℝ ℝ).lpPairing μ 1 ∞ f) g| := by
       rw [hpair, abs_of_nonneg]
@@ -128,7 +129,8 @@ private lemma superlevel_pos_of_lt_lpNorm_top [SFinite μ] (f : Lp ℝ ∞ μ) {
     simpa using h_not_mem
   have hnorm_le : ‖f‖ ≤ c := by
     -- Rewrite the `L∞` norm as an essential supremum and use the almost-everywhere bound.
-    rw [Lp.norm_def, eLpNorm_exponent_top, MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
+    rw [Lp.norm_def, eLpNorm_exponent_top (Lp.aestronglyMeasurable f),
+      MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
     simpa [ENNReal.toReal_ofReal hc_nonneg] using
       (ENNReal.toReal_mono (by simp)
         (essSup_le_of_ae_le (ENNReal.ofReal c) <| by
@@ -430,7 +432,7 @@ private lemma abs_power_norm (p : ENNReal) [Fact (1 ≤ p)] [Fact (1 < p)] [Fact
           rw [Lp.norm_toLp]
     _ = (eLpNorm (fun x ↦ f x) (p * ENNReal.ofReal (conjExponent p - 1).toReal) μ ^
           (conjExponent p - 1).toReal).toReal := by
-          rw [MeasureTheory.eLpNorm_norm_rpow]
+          rw [MeasureTheory.eLpNorm_norm_rpow _ (Lp.aestronglyMeasurable f)]
           have hq_gt_one : 1 < conjExponent p := by
             simpa [lt_top_iff_ne_top] using
               (ENNReal.HolderConjugate.lt_top_iff_one_lt p (conjExponent p)).1
@@ -455,7 +457,7 @@ private lemma conj_integral_eq_norm_rpow (p : ENNReal) [Fact (1 ≤ p)] [Fact (1
   have hq_pos : 0 < (conjExponent p).toReal := ENNReal.toReal_pos hq_ne_zero hq_ne_top
   have hnorm :
       ‖f‖ = (∫ x, |f x| ^ (conjExponent p).toReal ∂μ) ^ ((conjExponent p).toReal)⁻¹ := by
-    rw [Lp.norm_def, MeasureTheory.toReal_eLpNorm (Lp.aestronglyMeasurable f)]
+    rw [Lp.norm_def, MeasureTheory.toReal_eLpNorm]
     simpa [Real.norm_eq_abs] using
       (MeasureTheory.lpNorm_eq_integral_norm_rpow_toReal
         hq_ne_zero hq_ne_top (Lp.aestronglyMeasurable f))
@@ -1122,7 +1124,7 @@ private lemma localizedIndicatorFiniteSetResidualBound
             (hA_meas k).inter (measurableSet_dualityPiece n)))
       (by
         have hμ : μ residualSet < ∞ := by
-          refine lt_of_le_of_lt (measure_mono Set.diff_subset) ?_
+          refine lt_of_le_of_lt (measure_mono Set.sdiff_subset) ?_
           have hμfull : μ fullSet < ∞ := by
             simpa [fullSet] using
               measure_iUnion_Ici_inter_dualityPiece_lt_top A n 0
@@ -1162,7 +1164,7 @@ private lemma localizedIndicatorFiniteSetResidualBound
       fullIndicator = residualIndicator + partialIndicator := by
     -- Split the full localized union into the finite part already summed and the omitted residual.
     have hUnion : residualSet ∪ partialSet = fullSet := by
-      simpa [residualSet] using Set.diff_union_of_subset hPartial_subset_full
+      simpa [residualSet] using Set.sdiff_union_of_subset hPartial_subset_full
     have hSplitRaw :
         indicatorConstLp p
             ((MeasurableSet.iUnion fun k ↦
@@ -1172,7 +1174,7 @@ private lemma localizedIndicatorFiniteSetResidualBound
                   (hA_meas k).inter (measurableSet_dualityPiece n)))
             (by
               have hμ : μ residualSet < ∞ := by
-                refine lt_of_le_of_lt (measure_mono Set.diff_subset) ?_
+                refine lt_of_le_of_lt (measure_mono Set.sdiff_subset) ?_
                 have hμfull : μ fullSet < ∞ := by
                   simpa [fullSet] using
                     measure_iUnion_Ici_inter_dualityPiece_lt_top A n 0
@@ -1215,7 +1217,7 @@ private lemma localizedIndicatorFiniteSetResidualBound
               (hA_meas k).inter (measurableSet_dualityPiece n))
           (by
             have hμ : μ residualSet < ∞ := by
-              refine lt_of_le_of_lt (measure_mono Set.diff_subset) ?_
+              refine lt_of_le_of_lt (measure_mono Set.sdiff_subset) ?_
               have hμfull : μ fullSet < ∞ := by
                 simpa [fullSet] using
                   measure_iUnion_Ici_inter_dualityPiece_lt_top A n 0
@@ -1269,7 +1271,7 @@ private lemma localizedIndicatorFiniteSetResidualBound
                   (hA_meas k).inter (measurableSet_dualityPiece n))))
             (by
               have hμ : μ residualSet < ∞ := by
-                refine lt_of_le_of_lt (measure_mono Set.diff_subset) ?_
+                refine lt_of_le_of_lt (measure_mono Set.sdiff_subset) ?_
                 have hμfull : μ fullSet < ∞ := by
                   simpa [fullSet] using
                     measure_iUnion_Ici_inter_dualityPiece_lt_top A n 0
@@ -1301,8 +1303,7 @@ private lemma tendstoFinsetOfTailControl
     simpa [dist_eq_norm, Real.norm_eq_abs, abs_of_nonneg (hb_nonneg N)] using hN N le_rfl
   refine ⟨Finset.range N, ?_⟩
   intro s hs
-  have hs' : Finset.range N ⊆ s := by
-    simpa [Finset.le_iff_subset] using hs
+  have hs' : Finset.range N ⊆ s := hs
   exact lt_of_le_of_lt (by simpa [dist_eq_norm] using hbound N s hs') hbN_lt
 
 /-- The localized indicator functional is countably additive on one fixed
@@ -1645,7 +1646,7 @@ private lemma finsetSumLocalizedIndicatorSignedMeasure_apply
       simp
   | insert n s hn hs =>
       -- Peel off the inserted signed measure and evaluate the remaining finite sum inductively.
-      simp [Finset.sum_insert, hn, hs, VectorMeasure.add_apply]
+      simp [Finset.sum_insert, hn, hs, add_apply]
 
 /-- After truncating the Radon-Nikodym derivative to its own duality
 piece, `withDensityᵥ` recovers the localized signed measure. -/
@@ -1793,7 +1794,7 @@ private lemma memLp_of_measurable_bounded_support_biUnion
       simpa [Real.norm_eq_abs] using hM x
   have hmem_indicator : MemLp (U.indicator g) p μ := by
     -- Move the restricted-space `L^p` witness back to the ambient measure through the indicator.
-    rw [memLp_indicator_iff_restrict hU_meas]
+    rw [memLp_indicator_iff_restrict hU_meas.nullMeasurableSet]
     exact hmem_restrict
   have hIndicator_eq : U.indicator g = g := Set.indicator_eq_self.2 h_support
   -- The support hypothesis lets us replace the indicator-cutoff function by `g` itself.
@@ -1847,7 +1848,7 @@ private lemma partialLocalizedDensity_zero_ae_of_measure_union_eq_zero
   let U : Set Ω := ⋃ k ∈ s, dualityPiece μ k
   have hU_ae : ∀ᵐ x ∂μ, x ∉ U := by
     rw [ae_iff]
-    simpa only [Set.setOf_mem_eq, not_not, U] using hμ_zero
+    simpa only [Set.ofPred_mem_eq, not_not, U] using hμ_zero
   -- Combine the support truncation with the null-measure support to force the density to vanish.
   filter_upwards [partialLocalizedDensity_ae_eq_indicator_biUnion F s, hU_ae] with x hx hxU
   simp [U, hxU] at hx
@@ -1946,13 +1947,14 @@ private lemma partialLocalizedDensity_pairing_eq_simpleFunc
                 (MeasureTheory.SimpleFunc.const Ω 0)) : MeasureTheory.SimpleFunc Ω ℝ) x)
             = indicatorConstLp p ht hμt.ne c := by
         rw [MeasureTheory.indicatorConstLp]
-        exact MemLp.toLp_congr hmem (memLp_indicator_const p ht c (Or.inr hμt.ne)) hindicator_ae
+        exact MemLp.toLp_congr hmem
+          (memLp_indicator_const p ht.nullMeasurableSet c (Or.inr hμt.ne)) hindicator_ae
       have hIndicatorSmul :
           indicatorConstLp p ht hμt.ne c = c • indicatorConstLp p ht hμt.ne (1 : ℝ) := by
         rw [MeasureTheory.indicatorConstLp, MeasureTheory.indicatorConstLp]
         refine MemLp.toLp_congr
-          (memLp_indicator_const p ht c (Or.inr hμt.ne))
-          ((memLp_indicator_const p ht (1 : ℝ) (Or.inr hμt.ne)).const_smul c) ?_
+          (memLp_indicator_const p ht.nullMeasurableSet c (Or.inr hμt.ne))
+          ((memLp_indicator_const p ht.nullMeasurableSet (1 : ℝ) (Or.inr hμt.ne)).const_smul c) ?_
         exact Filter.Eventually.of_forall (fun x ↦ by
           by_cases hxt : x ∈ t
           · simp [hxt]
@@ -2046,7 +2048,7 @@ private lemma partialLocalizedDensity_pairing_eq_simpleFunc
         exact (Set.disjoint_left.mp hdisj hxf' hx)
       simpa [hxf] using hx
     have hmem_split :=
-      (memLp_add_of_disjoint hdisj f.stronglyMeasurable g.stronglyMeasurable).mp hfg_mem
+      (memLp_add_of_disjoint hdisj f.stronglyMeasurable.aestronglyMeasurable).mp hfg_mem
     have hf_mem : MemLp (f : Ω → ℝ) p μ := hmem_split.1
     have hg_mem : MemLp (g : Ω → ℝ) p μ := hmem_split.2
     have hfg_mem :
@@ -2273,7 +2275,8 @@ private lemma partialLocalizedDensityLpApprox_pOne
   have hendpoint : ∃ fs : Lp ℝ ∞ μ, (fs : Ω → ℝ) =ᵐ[μ] g ∧ ‖fs‖ ≤ ‖F‖ := by
     refine ⟨hmem.toLp g, MemLp.coeFn_toLp hmem, ?_⟩
     -- The a.e. bound on `g` turns directly into the `L∞` norm bound of its `toLp` class.
-    rw [Lp.norm_toLp, eLpNorm_exponent_top, MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
+    rw [Lp.norm_toLp, eLpNorm_exponent_top hg_int.aestronglyMeasurable,
+      MeasureTheory.eLpNormEssSup_eq_essSup_enorm]
     calc
       (essSup (fun x ↦ ‖g x‖ₑ) μ).toReal ≤ (ENNReal.ofReal ‖F‖).toReal := by
         exact ENNReal.toReal_mono (by simp) <|
@@ -2386,19 +2389,20 @@ private lemma partialLocalizedDensityLpApprox
             simpa [U] using hg_support
         have hLp_Y_restrict : MemLp Y p (μ.restrict U) := by
           simpa [g] using
-            (memLp_indicator_iff_restrict hU_meas).1 hLp_g
+            (memLp_indicator_iff_restrict hU_meas.nullMeasurableSet).1 hLp_g
         have hlp_g :
             lpNorm g p μ = lpNorm Y p (μ.restrict U) := by
           calc
             lpNorm g p μ = (eLpNorm g p μ).toReal := by
               symm
-              exact toReal_eLpNorm hLp_g.aestronglyMeasurable
+              exact toReal_eLpNorm
             _ = (eLpNorm Y p (μ.restrict U)).toReal := by
               congr 1
               simpa [g] using
-                MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hU_meas
+                MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := μ) (p := p) (f := Y)
+                  hU_meas.nullMeasurableSet
             _ = lpNorm Y p (μ.restrict U) := by
-              exact toReal_eLpNorm hLp_Y_restrict.aestronglyMeasurable
+              exact toReal_eLpNorm
         have hpair_g :
             F (hLp_g.toLp g) = ∫ x, partialLocalizedDensity F s x * g x ∂μ := by
           exact partialLocalizedDensity_pairing_eq_boundedSupport F s hg_meas hg_bdd <| by
@@ -2411,7 +2415,7 @@ private lemma partialLocalizedDensityLpApprox
               rw [← hpair_g, Real.norm_eq_abs]
             _ ≤ ‖F‖ * ‖hLp_g.toLp g‖ := ContinuousLinearMap.le_opNorm _ _
             _ = ‖F‖ * (eLpNorm g p μ).toReal := by rw [Lp.norm_toLp]
-            _ = ‖F‖ * lpNorm g p μ := by rw [toReal_eLpNorm hLp_g.aestronglyMeasurable]
+            _ = ‖F‖ * lpNorm g p μ := by rw [toReal_eLpNorm]
             _ = ‖F‖ * lpNorm Y p (μ.restrict U) := by rw [hlp_g]
         have hprod_int_mu : Integrable (fun x ↦ partialLocalizedDensity F s x * Y x) μ := by
           rcases hY_bdd with ⟨M, hM⟩
@@ -2557,7 +2561,7 @@ private lemma partialLocalizedDensityLpApprox
                   _ = ‖F‖ := by simp
       have hmem_indicator :
           MemLp (Set.indicator U (partialLocalizedDensity F s)) (conjExponent p) μ := by
-        exact (memLp_indicator_iff_restrict hU_meas).2 hmem_restrict
+        exact (memLp_indicator_iff_restrict hU_meas.nullMeasurableSet).2 hmem_restrict
       have hmem_ambient : MemLp (partialLocalizedDensity F s) (conjExponent p) μ := by
         exact
           (memLp_congr_ae (partialLocalizedDensity_ae_eq_indicator_biUnion F s)).2
@@ -2568,18 +2572,18 @@ private lemma partialLocalizedDensityLpApprox
         calc
           lpNorm (partialLocalizedDensity F s) (conjExponent p) μ =
               lpNorm (Set.indicator U (partialLocalizedDensity F s)) (conjExponent p) μ := by
-                rw [← toReal_eLpNorm hmem_ambient.aestronglyMeasurable,
+                rw [← toReal_eLpNorm,
                   eLpNorm_congr_ae (partialLocalizedDensity_ae_eq_indicator_biUnion F s),
-                  toReal_eLpNorm hmem_indicator.aestronglyMeasurable]
+                  toReal_eLpNorm]
           _ = lpNorm (partialLocalizedDensity F s) (conjExponent p) (μ.restrict U) := by
-                rw [← toReal_eLpNorm hmem_indicator.aestronglyMeasurable,
-                  MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hU_meas,
-                  toReal_eLpNorm hmem_restrict.aestronglyMeasurable]
+                rw [← toReal_eLpNorm,
+                  MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hU_meas.nullMeasurableSet,
+                  toReal_eLpNorm]
       refine ⟨hmem_ambient.toLp (partialLocalizedDensity F s), MemLp.coeFn_toLp hmem_ambient, ?_⟩
       calc
         ‖hmem_ambient.toLp (partialLocalizedDensity F s)‖
             = lpNorm (partialLocalizedDensity F s) (conjExponent p) μ := by
-                rw [Lp.norm_toLp, ← toReal_eLpNorm hmem_ambient.aestronglyMeasurable]
+                rw [Lp.norm_toLp, ← toReal_eLpNorm]
         _ = lpNorm (partialLocalizedDensity F s) (conjExponent p) (μ.restrict U) := hlp_ambient
         _ ≤ ‖F‖ := hnorm_restrict
 
@@ -2761,8 +2765,8 @@ private lemma lpPairing_eq_on_indicatorConst_of_aeEq_localizedDensity
       dsimp [truncIndicator]
       rw [MeasureTheory.indicatorConstLp]
       refine MemLp.toLp_congr
-        (memLp_indicator_const p (ht_meas N) c (Or.inr (hμt N).ne))
-        ((memLp_indicator_const p (ht_meas N) (1 : ℝ) (Or.inr (hμt N).ne)).const_smul c) ?_
+        (memLp_indicator_const p (ht_meas N).nullMeasurableSet c (Or.inr (hμt N).ne))
+        ((memLp_indicator_const p (ht_meas N).nullMeasurableSet (1 : ℝ) (Or.inr (hμt N).ne)).const_smul c) ?_
       exact Filter.Eventually.of_forall fun x ↦ by
         by_cases hxt : x ∈ t N
         · simp [Set.indicator_of_mem, hxt, smul_eq_mul]
@@ -2929,9 +2933,10 @@ private lemma localizedDensity_memLp
     exact Lp.eLpNorm_le_of_ae_tendsto
       (Filter.Eventually.of_forall htrunc_bound)
       htrunc_aestronglyMeasurable
+      hlocalized_aestronglyMeasurable
       (Filter.Eventually.of_forall htrunc_tendsto)
   have hlocalized_mem : MemLp (localizedDensity F) (conjExponent p) μ := by
-    exact ⟨hlocalized_aestronglyMeasurable, lt_of_le_of_lt hlocalized_bound (by simp)⟩
+    exact lt_of_le_of_lt hlocalized_bound (by simp)
   refine ⟨hlocalized_mem.toLp (localizedDensity F), MemLp.coeFn_toLp hlocalized_mem, ?_⟩
   -- The `Lp` norm is the real part of the `eLpNorm`, so the uniform truncation bound descends to
   -- the final witness.

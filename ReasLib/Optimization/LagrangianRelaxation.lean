@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.EReal.Basic
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.Subgradient

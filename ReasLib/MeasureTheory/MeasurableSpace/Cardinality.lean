@@ -37,7 +37,7 @@ public theorem exists_notMeasurableSet_of_countablyGenerated
 public lemma exists_notMeasurableSet_real :
     ∃ E : Set ℝ, ¬ MeasurableSet E := by
   by_contra hExists
-  push_neg at hExists
+  push Not at hExists
   have hCountable : Set.Countable (MeasurableSpace.countableGeneratingSet ℝ) :=
     MeasurableSpace.countable_countableGeneratingSet (α := ℝ)
   have hGeneratorCard :

@@ -98,7 +98,7 @@ private lemma constraintGradient_constraint (y : EuclideanSpace ℝ (Fin 1)) :
   rw [EqualityConstrained.constraintGradient_def, fderiv_constraint]
   ext u i
   fin_cases i
-  simp
+  simp [ContinuousLinearMap.adjoint_id]
 
 /-- The derivative of the constant scalar objective vanishes. -/
 private lemma fderiv_objective (y : EuclideanSpace ℝ (Fin 1)) :
@@ -163,7 +163,7 @@ private lemma gram_constraint_zero :
   rw [gram_def, constraintGradient_constraint]
   ext u i
   fin_cases i
-  simp
+  simp [ContinuousLinearMap.adjoint_id]
 
 /-- The chosen inverse of the scalar Gram map fixes every vector at
 the zero trial point. -/
@@ -213,20 +213,20 @@ theorem segments :
   · rw [segment_subset_iff]
     intro a b ha hb hab
     rw [trialPoint_eq]
-    simp only [smul_zero, add_zero, region, Set.mem_setOf_eq, Set.mem_Ioo]
+    simp only [smul_zero, add_zero, region, Set.mem_ofPred_eq, Set.mem_Ioo]
     constructor
-    · simp only [basePoint, PiLp.smul_apply, PiLp.single_apply, if_pos, smul_eq_mul]
+    · simp only [basePoint, PiLp.smul_apply, PiLp.single_apply, ite_eq_left, smul_eq_mul]
       nlinarith
-    · simp only [basePoint, PiLp.smul_apply, PiLp.single_apply, if_pos, smul_eq_mul]
+    · simp only [basePoint, PiLp.smul_apply, PiLp.single_apply, ite_eq_left, smul_eq_mul]
       nlinarith
   · rw [segment_subset_iff]
     intro a b ha hb hab
     rw [trialPoint_eq, nextPoint_def, trialPoint_eq, step_eq]
-    simp only [smul_zero, zero_add, region, Set.mem_setOf_eq, Set.mem_Ioo]
+    simp only [smul_zero, zero_add, region, Set.mem_ofPred_eq, Set.mem_Ioo]
     constructor
-    · simp only [PiLp.smul_apply, PiLp.single_apply, if_pos, smul_eq_mul]
+    · simp only [PiLp.smul_apply, PiLp.single_apply, ite_eq_left, smul_eq_mul]
       nlinarith
-    · simp only [PiLp.smul_apply, PiLp.single_apply, if_pos, smul_eq_mul]
+    · simp only [PiLp.smul_apply, PiLp.single_apply, ite_eq_left, smul_eq_mul]
       nlinarith
 
 /-- On `region`, the scalar constraint gradient has uniform lower norm bound `1 / 2`. -/

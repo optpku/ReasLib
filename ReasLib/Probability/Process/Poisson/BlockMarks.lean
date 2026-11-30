@@ -607,7 +607,7 @@ private theorem blockCountingProcess_isPoissonOnUnitInterval
   have hrowTransportMeas :
       Measurable (fun f : ℕ → ℝ ↦ fun k : ℕ ↦ F (f k)) := by
     -- Measurability on function space is checked coordinatewise.
-    refine measurable_pi_lambda _ fun k ↦ ?_
+    refine Measurable.of_eval fun k ↦ ?_
     exact hF_meas.comp (measurable_pi_apply k)
   have hLX_transport :
       IndepFun (L n) (fun ω ↦ fun k : ℕ ↦ F ((X n k ω : ℝ))) P := by
@@ -923,7 +923,7 @@ private theorem lengthRowPair_iIndep
       ∀ n, AEMeasurable (fun ω ↦ fun k : ℕ ↦ (X n k ω : ℝ)) P := by
     intro n
     -- Row measurability is checked coordinatewise from the given single-mark laws.
-    exact aemeasurable_pi_lambda _ fun k ↦ (hX_law n k).aemeasurable
+    exact AEMeasurable.of_eval fun k ↦ (hX_law n k).aemeasurable
   have hL_ae : ∀ n, AEMeasurable (L n) P := fun n ↦ (hL_law n).aemeasurable
   have hseq_indep :
       IndepFun
@@ -971,7 +971,7 @@ private theorem measurable_blockIncrementRowMap (u : ℕ → NNReal) (n : ℕ) :
     Measurable (blockIncrementRowMap u n) := by
   -- Each coordinate is the difference of two measurable deterministic row counts,
   -- and the full sequence map is then measurable coordinatewise.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact (measurable_blockRowCountUpTo n (blockLocalTime (u (i + 1)) n)).sub
     (measurable_blockRowCountUpTo n (blockLocalTime (u i) n))
 
@@ -1159,7 +1159,7 @@ private theorem blockIncrementPair_iIndep
     -- Each row datum is the measurable pair of the row length and the full real
     -- row of marks.
     refine (hL_meas n).prodMk ?_
-    exact measurable_pi_lambda _ fun k ↦ hX_meas n k
+    exact Measurable.of_eval fun k ↦ hX_meas n k
   have hrowImage :
       iIndepFun (fun n : ℕ ↦ fun ω ↦ fun i : ℕ ↦ rowIncrement n i ω) P := by
     -- Apply the measurable row-to-increment extractor to each independent row.
@@ -1230,7 +1230,7 @@ private theorem blockIncrementPair_measurable
     -- Package one block row as the measurable pair of its Poisson length and its
     -- real-valued mark sequence.
     refine (hL_meas p.1).prodMk ?_
-    exact measurable_pi_lambda _ fun k ↦ hX_meas p.1 k
+    exact Measurable.of_eval fun k ↦ hX_meas p.1 k
   have hcoord_meas :
       Measurable
         (fun ω ↦ blockIncrementRowMap u p.1

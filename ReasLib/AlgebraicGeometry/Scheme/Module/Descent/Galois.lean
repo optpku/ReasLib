@@ -42,7 +42,7 @@ def index
     (k K : Type u) [Field k] [Field K] [Algebra k K] (σ : Gal(K/k)) :
     (LocallyDiscrete.mk (SingleObj.star (Gal(K/k))) ⟶
       LocallyDiscrete.mk (SingleObj.star (Gal(K/k)))) :=
-  (SingleObj.toEnd (Gal(K/k)) σ).toLoc
+  (SingleObj.toEnd (Gal(K/k)) σ).asHom.toLoc
 
 namespace DescentData
 

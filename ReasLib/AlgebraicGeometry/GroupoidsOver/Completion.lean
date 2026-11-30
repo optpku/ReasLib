@@ -77,13 +77,15 @@ theorem completionResidue_locallyOfFiniteType {S U : Scheme.{u}}
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal (completionRing u0)))) ≫
           fromSpecCompletion u0 =
         Spec.map (CommRingCat.ofHom f) ≫ U.fromSpecResidueField u0 := by
-    calc
-      _ = Spec.map (CommRingCat.ofHom (algebraMap (U.presheaf.stalk u0)
-            (completionRing u0)) ≫ CommRingCat.ofHom
-              (Ideal.Quotient.mk (maximalIdeal (completionRing u0)))) ≫
-          U.fromSpecStalk u0 := (Spec.map_comp_assoc _ _ _).symm
-      _ = Spec.map (U.residue u0 ≫ CommRingCat.ofHom f) ≫ U.fromSpecStalk u0 := rfl
-      _ = _ := Spec.map_comp_assoc _ _ _
+    have hcomp :
+        CommRingCat.ofHom (algebraMap (U.presheaf.stalk u0) (completionRing u0)) ≫
+            CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal (completionRing u0))) =
+          U.residue u0 ≫ CommRingCat.ofHom f := by
+      exact congrArg (fun g => CommRingCat.ofHom g)
+        (ResidueField.map_comp_residue
+          (algebraMap (U.presheaf.stalk u0) (completionRing u0))).symm
+    simp only [fromSpecCompletion_eq, Scheme.fromSpecResidueField, ← Spec.map_comp_assoc, hcomp]
+    exact Spec.map_comp_assoc (U.residue u0) (CommRingCat.ofHom f) (U.fromSpecStalk u0)
   rw [← Category.assoc, h]
   have hu : Scheme.Hom.FiniteType (U.fromSpecResidueField u0) := inferInstance
   exact @locallyOfFiniteType_comp _ _ _ _ _

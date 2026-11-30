@@ -49,15 +49,15 @@ def geometricFiberToBaseChange {U : S.Etale}
 object of the geometric fibre to the pullback of that neighbourhood. -/
 def geometricFiberIdentityToBaseChange {U : S.Etale}
     (x : (GeometricPoint.toSmallEtalePoint s).fiber.obj U) :
-    (MorphismProperty.Over.mk _ (𝟙 (pullback f s.hom)) inferInstance :
-        (pullback f s.hom).Etale) ⟶
-      (smallEtalePullback (pullback.fst f s.hom)).obj ((smallEtalePullback f).obj U) :=
-  MorphismProperty.Over.homMk
+    Scheme.Etale.mk (𝟙 (pullback f s.hom)) ⟶
+      (smallEtalePullback (pullback.fst f s.hom)).obj ((smallEtalePullback f).obj U) := by
+  refine (Scheme.Etale.forgetFullyFaithful (pullback f s.hom)).preimage ?_
+  refine CategoryTheory.Over.homMk
     (pullback.lift (geometricFiberToBaseChange f s x) (𝟙 (pullback f s.hom)) (by
       change geometricFiberToBaseChange f s x ≫ pullback.snd U.hom f =
         𝟙 (pullback f s.hom) ≫ pullback.fst f s.hom
-      exact (pullback.lift_snd _ _ _).trans (Category.id_comp _).symm))
-    (by exact pullback.lift_snd _ _ _)
+      exact (pullback.lift_snd _ _ _).trans (Category.id_comp _).symm)) ?_
+  exact pullback.lift_snd _ _ _
 
 /-- A direct-image section on a pointed étale neighbourhood restricts to a
 global section of the inverse-image sheaf on the geometric fibre. -/

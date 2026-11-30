@@ -41,7 +41,7 @@ between inverse systems. -/
 structure FlatBaseChangeAt
     {I : Type u} [Preorder I] {i₀ i₃ : I}
     {D : OrderDual I ⥤ Scheme.{u}}
-    {Xsys Ysys : TailIndexCategory i₀ ⥤ Scheme.{u}}
+    {Xsys Ysys : Over (show OrderDual I from i₀) ⥤ Scheme.{u}}
     {xToBase : Xsys ⟶ tailBaseDiagram D i₀}
     {yToBase : Ysys ⟶ tailBaseDiagram D i₀}
     (hi₀i₃ : i₀ ≤ i₃)
@@ -74,7 +74,7 @@ namespace FlatBaseChangeAt
 def ofConditions
     {I : Type u} [Preorder I] {i₀ i₃ : I}
     {D : OrderDual I ⥤ Scheme.{u}}
-    {Xsys Ysys : TailIndexCategory i₀ ⥤ Scheme.{u}}
+    {Xsys Ysys : Over (show OrderDual I from i₀) ⥤ Scheme.{u}}
     {xToBase : Xsys ⟶ tailBaseDiagram D i₀}
     {yToBase : Ysys ⟶ tailBaseDiagram D i₀}
     (hi₀i₃ : i₀ ≤ i₃)

@@ -18,7 +18,7 @@ variable {𝓗 : Type u} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
 /-- The one-sided polar of `C` consists of the vectors for which the extended-real supremum
 of their inner products with points of `C` is at most one. -/
 def innerPolar (C : Set 𝓗) : Set 𝓗 :=
-  setOf fun u : 𝓗 ↦ sSup ((fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' C) ≤ 1
+  ofPred fun u : 𝓗 ↦ sSup ((fun x : 𝓗 ↦ (⟪x, u⟫_ℝ : EReal)) '' C) ≤ 1
 
 /-- A vector belongs to the one-sided polar of `C` exactly when its inner product with
 each point of `C` is at most one. -/

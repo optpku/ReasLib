@@ -42,22 +42,25 @@ def compactAction (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
     Action (NoncommCompactModule Λ) Γ where
   V := compactModule M.obj.V
   ρ :=
-    { toFun := fun γ ↦
-        { toLinearMap := (M.obj.ρ γ).hom
+    { toFun := fun γ ↦ End.of <|
+        { toLinearMap := (M.obj.ρ γ).asHom.hom
           cont := by
             -- Local instance justification (defeq pin): compactModule fixes the discrete topology on this same carrier; this proof uses that exact instance.
             letI : DiscreteTopology (compactModule M.obj.V).toModule := ⟨rfl⟩
             exact continuous_of_discreteTopology }
       map_one' := by
+        apply End.ext
         apply ContinuousLinearMap.ext
         intro x
-        change (M.obj.ρ 1).hom x = x
-        simp
+        change (M.obj.ρ 1).asHom.hom x = x
+        rw [map_one]
+        rfl
       map_mul' := by
         intro γ δ
+        apply End.ext
         apply ContinuousLinearMap.ext
         intro x
-        change (M.obj.ρ (γ * δ)).hom x = (M.obj.ρ γ).hom ((M.obj.ρ δ).hom x)
+        change (M.obj.ρ (γ * δ)).asHom.hom x = (M.obj.ρ γ).asHom.hom ((M.obj.ρ δ).asHom.hom x)
         rw [map_mul]
         rfl }
 

@@ -41,8 +41,11 @@ variable (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u})
 
 /-- The identity object of the small étale site is the terminal étale object. -/
 private def globalEtale_isTerminal (X : Scheme.{u}) :
-    IsTerminal (globalEtale X) :=
-  MorphismProperty.Over.mkIdTerminal @Etale X
+    IsTerminal (globalEtale X) := by
+  letI : MorphismProperty.ContainsIdentities
+      (@AlgebraicGeometry.Etale : MorphismProperty Scheme.{u}) :=
+    ⟨fun Y => (inferInstance : AlgebraicGeometry.Etale (𝟙 Y))⟩
+  exact MorphismProperty.Over.mkIdTerminal @AlgebraicGeometry.Etale X
 
 /-- Degree-zero étale cohomology as global abelian sections at the terminal
 object of the small étale site. -/

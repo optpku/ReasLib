@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -28,11 +28,11 @@ def tikhonov (α lam : ℝ) : ℝ :=
 
 /-- The TSVD scalar weight is one at or above the regularization threshold. -/
 theorem tsvd_eq_one_of_le {α lam : ℝ} (h : α ≤ lam) : tsvd α lam = 1 :=
-  if_pos h
+  ite_eq_left h
 
 /-- The TSVD scalar weight is zero strictly below the regularization threshold. -/
 theorem tsvd_eq_zero_of_lt {α lam : ℝ} (h : lam < α) : tsvd α lam = 0 :=
-  if_neg (not_le_of_gt h)
+  ite_eq_right (not_le_of_gt h)
 
 /-- The Tikhonov scalar weight is the spectral value divided by the sum of the
 regularization parameter and the spectral value. -/

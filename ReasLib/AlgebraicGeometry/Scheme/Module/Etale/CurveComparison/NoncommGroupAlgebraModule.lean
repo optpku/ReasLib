@@ -28,7 +28,7 @@ instance carrier_addCommGroup (M : Action (ModuleCat.{max u v} R) G) : AddCommGr
 
 /-- Finite group-algebra sums act by LEFT coefficients and the specified group action. -/
 def scalar (M : Action (ModuleCat.{max u v} R) G) (r : MonoidAlgebra R G) (m : Carrier R G M) :
-    Carrier R G M := r.coeff.sum (fun g a ↦ a • (M.ρ g).hom m)
+    Carrier R G M := r.coeff.sum (fun g a ↦ a • (M.ρ g).asHom.hom m)
 
 /-- The actual noncommutative coefficient inclusion. -/
 abbrev scalarHom : R →+* MonoidAlgebra R G := MonoidAlgebra.singleOneRingHom

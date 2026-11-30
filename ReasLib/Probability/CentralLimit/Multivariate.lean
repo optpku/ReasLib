@@ -7,6 +7,7 @@ import Mathlib.Probability.Moments.CovarianceBilin
 import Mathlib.Tactic.FunProp
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Convergence
 import ReasLib.Probability.Moments.CovarianceMatrix
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -66,7 +67,7 @@ theorem normalizedSumLaw_tendsto_multivariateGaussian (P : Measure Ω) [IsProbab
     (hX_cov : ∀ i j : Fin d, cov[fun ω ↦ X 1 ω i, fun ω ↦ X 1 ω j; P] = C i j) :
     Tendsto
       (fun n : ℕ ↦
-        ProbabilityMeasure.map ⟨P, inferInstance⟩
+        ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
           (show AEMeasurable
               (fun ω ↦ (Real.sqrt (n : ℝ))⁻¹ • ∑ k ∈ Finset.range n, X (k + 1) ω) P from
             (Finset.aemeasurable_fun_sum (Finset.range n) fun k _ ↦
@@ -80,7 +81,7 @@ theorem normalizedSumLaw_tendsto_multivariateGaussian (P : Measure Ω) [IsProbab
     (Finset.aemeasurable_fun_sum (Finset.range n) fun k _ ↦
       (hX_ident k).aemeasurable_fst).const_smul ((Real.sqrt (n : ℝ))⁻¹ : ℝ)
   let μs : ℕ → ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) := fun n ↦
-    ProbabilityMeasure.map ⟨P, inferInstance⟩
+    ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
       (show AEMeasurable
           (fun ω ↦ (Real.sqrt (n : ℝ))⁻¹ • ∑ k ∈ Finset.range n, X (k + 1) ω) P from
         hsum_meas n)
@@ -149,7 +150,7 @@ theorem normalizedSumLaw_tendsto_multivariateGaussian (P : Measure Ω) [IsProbab
     have hproj_eq :
         (fun (n : ℕ) ↦ (μs n).innerLaw v) =
           fun (n : ℕ) ↦
-            ProbabilityMeasure.map ⟨P, inferInstance⟩
+            ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
               (show AEMeasurable
                   (fun ω ↦ ⟪v, (Real.sqrt (n : ℝ))⁻¹ • ∑ k ∈ Finset.range n, X (k + 1) ω⟫) P
                 from

@@ -36,7 +36,7 @@ variable (F G : PresheafOfModules
 /-- The stalk of the pointwise tensor product of two module presheaves. -/
 abbrev source : ModuleCat (R.stalk x) :=
   PresheafOfModules.stalkModuleCatOfCommRing
-    (PresheafOfModules.Monoidal.tensorObj F G) x
+    (PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := R) F G) x
 
 /-- The tensor product over the stalk ring of the two module-presheaf stalks. -/
 abbrev target : ModuleCat (R.stalk x) :=

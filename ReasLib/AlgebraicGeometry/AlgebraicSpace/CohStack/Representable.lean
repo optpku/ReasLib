@@ -44,7 +44,7 @@ def toGroupoidsProjection (F : AlgebraicSpace S) :
     ULiftHom.{u + 1} F.functorOfPoints.Elementsᵒᵖ ⥤ Over S :=
   (ULiftHom.down : ULiftHom.{u + 1} F.functorOfPoints.Elementsᵒᵖ ⥤
       F.functorOfPoints.Elementsᵒᵖ) ⋙
-    (CategoryOfElements.π F.functorOfPoints).leftOp
+    (Functor.Elements.π F.functorOfPoints).leftOp
 
 namespace Smooth
 

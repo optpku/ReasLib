@@ -6,7 +6,7 @@ Authors: Chenyi Li
 module
 public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 
 public section

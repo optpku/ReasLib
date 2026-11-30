@@ -75,7 +75,8 @@ theorem finiteDimensional_range_of_compact_of_isClosed
     have h_pseudo : Kp ↑y = (K.kerOrthogonalEquivRange.symm y : H₁) :=
       K.pseudoInverseOfClosedRange_apply_of_mem_range hclosed y.property
     rw [h_pseudo]
-    simpa only [Kr, coe_codRestrict_apply, kerOrthogonalRangeRestrict_apply] using
+    change K (K.kerOrthogonalEquivRange.symm y : H₁) = (y : H₂)
+    simpa only [kerOrthogonalRangeRestrict_apply] using
       congrArg (fun z : K.range ↦ (z : H₂)) (K.kerOrthogonalEquivRange_symm_apply y)
   exact FiniteDimensional.of_isCompactOperator_id (by
     simpa only [h_comp_eq, ContinuousLinearMap.coe_id'] using h_comp)

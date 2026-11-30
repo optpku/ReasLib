@@ -9,7 +9,11 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Star.Basic
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Tactic.DeriveFintype
 
 /-!
@@ -30,7 +34,27 @@ set_option autoImplicit false
 inductive Pole where
   | E
   | EStar
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+/-- The two poles in constructor order. -/
+protected abbrev Pole.enumList : List Pole := [.E, .EStar]
+
+protected theorem Pole.enumList_getElem?_ctorIdx_eq (x : Pole) :
+    Pole.enumList[Pole.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Pole.enumList_nodup : Pole.enumList.Nodup := by
+  apply List.Nodup.of_map Pole.ctorIdx
+  have h : List.map Pole.ctorIdx Pole.enumList = List.range 2 := rfl
+  exact h ▸ List.nodup_range
+
+/-- The finite enumeration of the two poles. -/
+instance instFintypePole : Fintype Pole where
+  elems := ⟨(Pole.enumList : Multiset Pole), Multiset.coe_nodup.mpr Pole.enumList_nodup⟩
+  complete := by
+    intro x
+    exact Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Pole.ctorIdx x, Pole.enumList_getElem?_ctorIdx_eq x⟩))
 
 namespace Pole
 

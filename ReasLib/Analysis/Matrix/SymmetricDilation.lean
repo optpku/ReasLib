@@ -502,7 +502,7 @@ private lemma symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum
   -- Diagonalize the dilation in its ordered eigenbasis and then read off the trace pairing.
   exact hleft.trans <| by
     simpa using
-    trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function
+    trace_diagonal_mul_eq_dotProduct
       Q A hQ (symmetric_eigenvalue_function A)
 
 /-- The self-dot-product of the ordered dilation spectrum is exactly twice
@@ -633,7 +633,7 @@ lemma symmetric_dilation_square_charpoly_eq_small_gram_square
     symmetric_dilation_square_charpoly_eq_block_charpoly (m := m) (n := n) X
   by_cases hmn : m ≤ n
   · -- When `m ≤ n`, the larger Gram matrix contributes exactly the zero tail `X^(n-m)`.
-    simp only [hmn, dite_eq_ite, if_true]
+    simp only [hmn, dite_eq_ite, ite_true]
     rw [hbase]
     have hcomm :
         Matrix.charpoly (Xᵀ * X) =
@@ -643,7 +643,7 @@ lemma symmetric_dilation_square_charpoly_eq_small_gram_square
     rw [hcomm]
     ring
   · -- The `n ≤ m` case is the same argument after swapping the two Gram factors.
-    simp only [hmn, dite_eq_ite, if_false]
+    simp only [hmn, dite_eq_ite, ite_false]
     rw [hbase]
     have hnm : n ≤ m := le_of_not_ge hmn
     have hcomm :

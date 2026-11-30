@@ -4,7 +4,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.CutCoordinates
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight

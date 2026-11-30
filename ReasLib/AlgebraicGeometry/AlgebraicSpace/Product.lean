@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.CategoryTheory.Limits.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints

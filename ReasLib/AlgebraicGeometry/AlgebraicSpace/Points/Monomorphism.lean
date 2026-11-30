@@ -32,7 +32,9 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
       (NatTrans.vcomp t b) (by
         change (t ≫ a) ≫ (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints) =
           (t ≫ b) ≫ (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints)
-        simpa only [Category.assoc] using congrArg (fun z ↦ t ≫ z) hab)
+        have h := congrArg (fun z ↦ t ≫ z) hab
+        exact (Category.assoc t a (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints)).trans
+          (h.trans (Category.assoc t b (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints)).symm))
   haveI : Subsingleton p.overObj.left :=
     inferInstanceAs (Subsingleton (Spec (.of p.K)))
   haveI : IsIntegral p.overObj.left :=
@@ -70,15 +72,25 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
   haveI : IsIso b := isIso_of_reflects_iso b (Over.forget S)
   let f : p.overObj ⟶ q.overObj := inv b ≫ a
   refine ⟨⟨f.left, Over.w f, ?_⟩⟩
-  change yoneda.map f ≫ q.hom = p.hom
+  change yoneda.map (inv b ≫ a) ≫ q.hom =
+    (p.hom : yoneda.obj p.overObj ⟶ X.functorOfPoints)
+  rw [Functor.map_comp]
+  refine Eq.trans ?_ (Category.id_comp (p.hom : yoneda.obj p.overObj ⟶ X.functorOfPoints))
   calc
-    yoneda.map f ≫ q.hom =
-        yoneda.map (inv b) ≫ (yoneda.map a ≫ q.hom) := by
-      rw [Functor.map_comp, Category.assoc]
-    _ = yoneda.map (inv b) ≫ (yoneda.map b ≫ p.hom) := by rw [hR.w]
-    _ = p.hom := by
-      rw [← Category.assoc, ← Functor.map_comp]
-      simp
+    (yoneda.map (inv b) ≫ yoneda.map a) ≫ q.hom =
+        yoneda.map (inv b) ≫ (yoneda.map a ≫ q.hom) :=
+      Category.assoc (yoneda.map (inv b)) (yoneda.map a) q.hom
+    _ = yoneda.map (inv b) ≫ (yoneda.map b ≫ p.hom) :=
+      congrArg (fun g ↦ yoneda.map (inv b) ≫ g) hR.w
+    _ = (yoneda.map (inv b) ≫ yoneda.map b) ≫ p.hom :=
+      (Category.assoc (yoneda.map (inv b)) (yoneda.map b) p.hom).symm
+    _ = yoneda.map (inv b ≫ b) ≫ p.hom := by
+      rw [Functor.map_comp]
+    _ = yoneda.map (𝟙 p.overObj) ≫ p.hom :=
+      congrArg (fun g : p.overObj ⟶ p.overObj ↦ yoneda.map g ≫ p.hom)
+        (IsIso.inv_hom_id b)
+    _ = (𝟙 (yoneda.obj p.overObj)) ≫ p.hom := by
+      rw [yoneda.map_id]
 
 /-- Factorizations through a monomorphic field-valued point are unique. -/
 theorem Factorization.subsingleton_of_mono {S : Scheme.{u}} {X : AlgebraicSpace S}

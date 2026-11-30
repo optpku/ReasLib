@@ -7,6 +7,7 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import ReasLib.Probability.DiscreteLaw
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.NormNum
 
 public section
@@ -22,7 +23,7 @@ abbrev Sequence := ℕ → Bool
 
 /-- The fair Bernoulli product measure on sequences of Boolean outcomes. -/
 @[expose] def sequenceMeasure : MeasureTheory.Measure Sequence :=
-  MeasureTheory.Measure.infinitePi fun _ : ℕ ↦ (PMF.uniformOfFintype Bool).toMeasure
+  MeasureTheory.Measure.infinitePi fun _ : ℕ ↦ (PMF.uniformOnFintype Bool).toMeasure
 
 /-- The fair Bernoulli product measure has total mass one. -/
 instance instIsProbabilityMeasureSequenceMeasure :
@@ -96,13 +97,13 @@ theorem valuePmf_apply (x : ℝ) :
     valuePmf x = if x = 0 then (1 / 2 : ℝ≥0∞) else if x = 1 then (1 / 2 : ℝ≥0∞) else 0 := by
   by_cases hx0 : x = 0
   · subst x
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact valuePmf_zero
   · by_cases hx1 : x = 1
     · subst x
-      rw [if_neg hx0, if_pos rfl]
+      rw [ite_eq_right hx0, ite_eq_left rfl]
       exact valuePmf_one
-    · simpa only [if_neg hx0, if_neg hx1] using valuePmf_eq_zero_of_ne_zero_ne_one hx0 hx1
+    · simpa only [ite_eq_right hx0, ite_eq_right hx1] using valuePmf_eq_zero_of_ne_zero_ne_one hx0 hx1
 
 /-- The map `headsValue` has law `valuePmf.toMeasure` under the fair-coin outcome law `pmf.toMeasure`.
 -/
@@ -160,7 +161,7 @@ theorem cdf_valuePmf (x : ℝ) :
       simp [Set.mem_Iic, not_le.mpr (lt_trans hx0 zero_lt_one)]
     have h0 : (0 : ℝ) ∉ Set.Iic x := by
       simp [Set.mem_Iic, not_le.mpr hx0]
-    rw [if_pos hx0]
+    rw [ite_eq_left hx0]
     -- Below zero, neither atom belongs to the interval.
     exact ProbabilityTheory.bernoulliMeasure_real_apply_of_notMem_of_notMem
       (x := (1 : ℝ)) (y := 0) fairProb measurableSet_Iic h1 h0
@@ -169,7 +170,7 @@ theorem cdf_valuePmf (x : ℝ) :
         simp [Set.mem_Iic, not_le.mpr hx1]
       have h0 : (0 : ℝ) ∈ Set.Iic x := by
         simp [Set.mem_Iic, le_of_not_gt hx0]
-      rw [if_neg hx0, if_pos hx1]
+      rw [ite_eq_right hx0, ite_eq_left hx1]
       -- Between zero and one, only the atom at zero belongs to the interval.
       calc
         Ber(1, 0, fairProb).real (Set.Iic x) = 1 - (fairProb : ℝ) :=
@@ -182,7 +183,7 @@ theorem cdf_valuePmf (x : ℝ) :
         simp [Set.mem_Iic, le_of_not_gt hx1]
       have h0 : (0 : ℝ) ∈ Set.Iic x := by
         simp [Set.mem_Iic, le_of_not_gt hx0]
-      rw [if_neg hx0, if_neg hx1]
+      rw [ite_eq_right hx0, ite_eq_right hx1]
       -- At and above one, both atoms belong to the interval.
       exact ProbabilityTheory.bernoulliMeasure_real_apply_of_mem_of_mem
         (x := (1 : ℝ)) (y := 0) fairProb measurableSet_Iic h1 h0

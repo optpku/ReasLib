@@ -33,7 +33,7 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 def sectionsDiagram (xbar : GeometricPoint X)
     (F : (smallEtaleSite X)ᵒᵖ ⥤ Type v) :
     (SmallEtaleNeighborhood xbar)ᵒᵖ ⥤ Type v :=
-  (CategoryOfElements.π (smallLiftFunctor xbar)).op ⋙ F
+  (Functor.Elements.π (smallLiftFunctor xbar)).op ⋙ F
 
 /-- The value of `sectionsDiagram` at a neighborhood is the value of the presheaf on the
 underlying site object. -/
@@ -92,9 +92,9 @@ def stalkMap (xbar : GeometricPoint X)
     stalk xbar F ⟶ stalk xbar G :=
   ↾((sectionsDiagram xbar F).descColimitType
     ((sectionsDiagram xbar G).coconeTypes.precompose
-      (fun j σ ↦ (Functor.whiskerLeft (CategoryOfElements.π (smallLiftFunctor xbar)).op α).app j σ)
+      (fun j σ ↦ (Functor.whiskerLeft (Functor.Elements.π (smallLiftFunctor xbar)).op α).app j σ)
       (fun f ↦ funext fun σ ↦
-        (Functor.whiskerLeft (CategoryOfElements.π (smallLiftFunctor xbar)).op α).naturality_apply f σ)))
+        (Functor.whiskerLeft (Functor.Elements.π (smallLiftFunctor xbar)).op α).naturality_apply f σ)))
 
 /-- The induced map on stalks sends a germ to the germ of the image section. -/
 theorem stalkMap_toStalk (xbar : GeometricPoint X)

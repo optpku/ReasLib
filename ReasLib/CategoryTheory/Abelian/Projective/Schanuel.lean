@@ -121,12 +121,13 @@ theorem leftSequence_shortExact (h₁ : S₁.ShortExact) :
     · intro W k hk
       apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc]
     · intro W k hk m hm
-      apply biprod.hom_ext
-      · apply (cancel_mono S₁.f).1
-        simpa [leftSequence, leftInclusion, Category.assoc] using
-          congrArg (fun t => t ≫ biprod.fst) hm
-      · simpa [leftSequence, leftInclusion, Category.assoc] using
-          congrArg (fun t => t ≫ biprod.snd) hm
+      change (W ⟶ S₁.X₂ ⊞ S₂.X₂) at k
+      change (W ⟶ S₁.X₁ ⊞ S₂.X₂) at m
+      apply (cancel_mono (biprod.map S₁.f (𝟙 S₂.X₂))).1
+      change m ≫ biprod.map S₁.f (𝟙 S₂.X₂) = k at hm
+      refine hm.trans ?_
+      symm
+      apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc]
   · change Mono (biprod.map S₁.f (𝟙 S₂.X₂))
     infer_instance
   · change Epi (biprod.desc S₁.g (0 : S₂.X₂ ⟶ S₁.X₃))
@@ -152,12 +153,13 @@ theorem rightSequence_shortExact (h₂ : S₂.ShortExact) :
     · intro W k hk
       apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc]
     · intro W k hk m hm
-      apply biprod.hom_ext
-      · simpa [rightSequence, rightInclusion, Category.assoc] using
-          congrArg (fun t => t ≫ biprod.fst) hm
-      · apply (cancel_mono S₂.f).1
-        simpa [rightSequence, rightInclusion, Category.assoc] using
-          congrArg (fun t => t ≫ biprod.snd) hm
+      change (W ⟶ S₁.X₂ ⊞ S₂.X₂) at k
+      change (W ⟶ S₁.X₂ ⊞ S₂.X₁) at m
+      apply (cancel_mono (biprod.map (𝟙 S₁.X₂) S₂.f)).1
+      change m ≫ biprod.map (𝟙 S₁.X₂) S₂.f = k at hm
+      refine hm.trans ?_
+      symm
+      apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc]
   · change Mono (biprod.map (𝟙 S₁.X₂) S₂.f)
     infer_instance
   · change Epi (biprod.desc (0 : S₁.X₂ ⟶ S₂.X₃) S₂.g)
@@ -217,12 +219,13 @@ noncomputable def diagramOfLifts
         apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc])
       (by
         intro W k hk m hm
-        apply biprod.hom_ext
-        · apply (cancel_mono S₁.f).1
-          simpa [leftSequence, leftInclusion, Category.assoc] using
-            congrArg (fun t => t ≫ biprod.fst) hm
-        · simpa [leftSequence, leftInclusion, Category.assoc] using
-            congrArg (fun t => t ≫ biprod.snd) hm)
+        change (W ⟶ S₁.X₂ ⊞ S₂.X₂) at k
+        change (W ⟶ S₁.X₁ ⊞ S₂.X₂) at m
+        apply (cancel_mono (biprod.map S₁.f (𝟙 S₂.X₂))).1
+        change m ≫ biprod.map S₁.f (𝟙 S₂.X₂) = k at hm
+        refine hm.trans ?_
+        symm
+        apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc])
   let rightIsKernel : IsLimit
       (KernelFork.ofι (rightSequence S₁ S₂).f (rightSequence S₁ S₂).zero) :=
     KernelFork.IsLimit.ofι _ _
@@ -234,12 +237,13 @@ noncomputable def diagramOfLifts
         apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc])
       (by
         intro W k hk m hm
-        apply biprod.hom_ext
-        · simpa [rightSequence, rightInclusion, Category.assoc] using
-            congrArg (fun t => t ≫ biprod.fst) hm
-        · apply (cancel_mono S₂.f).1
-          simpa [rightSequence, rightInclusion, Category.assoc] using
-            congrArg (fun t => t ≫ biprod.snd) hm)
+        change (W ⟶ S₁.X₂ ⊞ S₂.X₂) at k
+        change (W ⟶ S₁.X₂ ⊞ S₂.X₁) at m
+        apply (cancel_mono (biprod.map (𝟙 S₁.X₂) S₂.f)).1
+        change m ≫ biprod.map (𝟙 S₁.X₂) S₂.f = k at hm
+        refine hm.trans ?_
+        symm
+        apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc])
   have w : e₂.hom ≫ (rightSequence S₁ S₂).g =
       (leftSequence S₁ S₂).g ≫ e₃.hom := shear_comp_rightProjection e₃ a b ha hb
   let e₁ := KernelFork.mapIsoOfIsLimit leftIsKernel rightIsKernel (Arrow.isoMk e₂ e₃ w)

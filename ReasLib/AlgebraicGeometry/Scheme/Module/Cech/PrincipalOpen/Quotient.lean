@@ -30,8 +30,10 @@ noncomputable def sectionSumMap {c : ℕ} {ℱ 𝒢 : X.Modules} (φ : ℱ ⟶ �
 
 /-- Restriction of a module sheaf to the common zero locus. -/
 noncomputable def pullbackFunctor {c : ℕ} (f : Fin c → Γ(X, ⊤)) :
-    X.Modules ⥤ SheafOfModules.ClosedSubset.Modules
-      X.toRingedSpace.ringCatSheaf (ModuleCech.ofSectionsZeroLocus f) :=
+    X.Modules ⥤ SheafOfModules.{u}
+      (SheafOfModules.OpenSubset.Restriction.onSite
+        (SheafOfModules.ClosedSubset.ringSheaf
+          X.toRingedSpace.ringCatSheaf (ModuleCech.ofSectionsZeroLocus f))) :=
   Scheme.Modules.toRingedSpace X ⋙ SheafOfModules.ClosedSubset.pullback
     X.toRingedSpace.ringCatSheaf (ModuleCech.ofSectionsZeroLocus f)
 

@@ -52,7 +52,7 @@ theorem Function.finiteGraph_hammingNorm {ι : Type u} [Fintype ι] :
   classical
   -- The zero filter of the input is the index of its graph piece.
   ext point
-  simp only [mem_finiteGraph, WithTop.coe_eq_coe, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [mem_finiteGraph, WithTop.coe_eq_coe, Set.mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · intro hr
     have hzeros (i : ι) : (point ∘ some) i = 0 ↔

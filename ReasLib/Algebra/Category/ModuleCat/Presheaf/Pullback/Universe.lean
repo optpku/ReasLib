@@ -33,8 +33,10 @@ variable {C : Type uC} [Category.{vC} C] {R : Cᵒᵖ ⥤ RingCat.{r}}
 
 /-- Sections indexed by source objects form a small type in the section universe. -/
 private instance smallElements (M : PresheafOfModules.{w} R) : Small.{w} M.Elements := by
-  change Small.{w} (Σ X : Cᵒᵖ, M.obj X)
-  infer_instance
+  refine small_of_surjective.{w} (α := Σ X : Cᵒᵖ, M.obj X)
+    (f := fun x ↦ M.elementsMk x.1 x.2) ?_
+  intro x
+  exact ⟨⟨x.obj, x.val⟩, rfl⟩
 
 end Presentation
 

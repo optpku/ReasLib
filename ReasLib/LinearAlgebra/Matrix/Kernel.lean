@@ -87,7 +87,7 @@ lemma exists_isUnit_deleteColumn_of_row_independent
   have hJ_cols : LinearIndependent ℝ (fun i : Fin r ↦ N.col (J i)) := by
     -- The invertible selected square block records the chosen independent column family.
     have hsub_cols : LinearIndependent ℝ (N.submatrix id J).col :=
-      (Matrix.linearIndependent_cols_iff_isUnit).mpr hJunit
+      (linearIndependent_col_iff_isUnit).mpr hJunit
     exact hsub_cols
   have hJ_not_surj : ¬ Function.Surjective J := by
     intro hsurj
@@ -132,7 +132,7 @@ lemma exists_isUnit_deleteColumn_of_row_independent
   have hcanonical_sub_cols : LinearIndependent ℝ (N.submatrix id (Fin.succAbove pivot)).col := by
     -- Repackage the canonical deleted columns as the column family of the square submatrix.
     exact hcanonical_cols
-  exact ⟨pivot, (Matrix.linearIndependent_cols_iff_isUnit).1 hcanonical_sub_cols⟩
+  exact ⟨pivot, (linearIndependent_col_iff_isUnit).1 hcanonical_sub_cols⟩
 
 /-- Inserting the pivot coordinate splits a row dot product into the
 pivot term and the remaining `succAbove` coordinates. -/

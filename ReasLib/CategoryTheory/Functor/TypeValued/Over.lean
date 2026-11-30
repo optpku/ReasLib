@@ -27,7 +27,7 @@ namespace CategoryTheory.FunctorToTypes.FromOverFunctor
 
 variable {C : Type u} [Category.{v} C]
 
-open CategoryOfElements in
+open Functor.Elements in
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The explicit equivalence from the category of elements of the fiber of a
@@ -38,17 +38,16 @@ def elementsEquivalence
     (F : C ⥤ Type w) {X : C} (x : F.obj X) :
     (FunctorToTypes.fromOverFunctor F x).Elements ≌ Over (F.elementsMk X x) where
   functor.obj u :=
-    Over.mk (homMk (F.elementsMk u.fst.left u.snd.1) _ u.fst.hom
+    Over.mk (homMk (x := F.elementsMk u.obj.left u.val.1) u.obj.hom
       ((FunctorToTypes.mem_fromOverSubfunctor_iff (F := F) (x := x)
-        (U := u.fst) u.snd.1).1 u.snd.2))
+        (U := u.obj) u.val.1).1 u.val.2))
   functor.map f :=
-    Over.homMk (homMk _ _ f.val.left (Subtype.ext_iff.1 f.prop))
+    Over.homMk (homMk f.hom.left (Subtype.ext_iff.1 f.map_val))
   inverse.obj u :=
-    Functor.elementsMk _ (Over.mk u.hom.1) ⟨u.left.snd,
+    Functor.elementsMk _ (Over.mk u.hom.1) ⟨u.left.val,
       (FunctorToTypes.mem_fromOverSubfunctor_iff (F := F) (x := x)
-        (U := Over.mk u.hom.1) u.left.snd).2 (by simpa using u.hom.2)⟩
-  inverse.map f :=
-    homMk _ _ (Over.homMk f.left.val (Subtype.ext_iff.1 (Over.w f))) (by cat_disch)
+        (U := Over.mk u.hom.1) u.left.val).2 u.hom.2⟩
+  inverse.map f := homMk (Over.homMk f.left.hom (congr_arg Hom.hom (Over.w f)))
   unitIso := Iso.refl _
   counitIso := Iso.refl _
   functor_unitIso_comp X := by simp_all; rfl

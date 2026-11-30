@@ -82,14 +82,14 @@ theorem sectionHom_left : sectionHom.left = sectionLeft := rfl
 /-- First-factor Galois action on `U` commutes with the left projection to
 `Spec ℚ`. -/
 theorem actionLeft_eq₁ (σ : AlgebraicNumbers.gal) :
-    specMapQ ≫ 𝟙 (Spec (CommRingCat.of ℚ)) = (FieldExtension.Galois.specAut σ).hom ≫ specMapQ := by
+    specMapQ ≫ 𝟙 (Spec (CommRingCat.of ℚ)) = (FieldExtension.Galois.specAut σ).asIso.hom ≫ specMapQ := by
   simpa only [specMapQ, FieldExtension.Galois.specAut_hom, Category.comp_id] using
     (FieldExtension.Galois.baseAut_over ℚ AlgebraicNumbers.algebraicQ σ⁻¹).symm
 
 /-- The underlying scheme morphism of the Galois action of `σ` on `U`. -/
 def actionLeft (σ : AlgebraicNumbers.gal) : cover.left ⟶ cover.left :=
   pullback.map specMapQ specMapQ specMapQ specMapQ
-    (FieldExtension.Galois.specAut σ).hom (𝟙 base) (𝟙 (Spec (CommRingCat.of ℚ)))
+    (FieldExtension.Galois.specAut σ).asIso.hom (𝟙 base) (𝟙 (Spec (CommRingCat.of ℚ)))
     (actionLeft_eq₁ σ) rfl
 
 /-- `actionLeft σ` is `pullback.map` of `FieldExtension.Galois.specAut σ` on the first factor and
@@ -97,7 +97,7 @@ the identity on the second factor. -/
 theorem actionLeft_eq (σ : AlgebraicNumbers.gal) :
     actionLeft σ =
       pullback.map specMapQ specMapQ specMapQ specMapQ
-        (FieldExtension.Galois.specAut σ).hom (𝟙 base) (𝟙 (Spec (CommRingCat.of ℚ)))
+        (FieldExtension.Galois.specAut σ).asIso.hom (𝟙 base) (𝟙 (Spec (CommRingCat.of ℚ)))
         (actionLeft_eq₁ σ) rfl := rfl
 
 /-- The Galois action on `U` lies over `Spec AlgebraicNumbers.algebraicQ`. -/

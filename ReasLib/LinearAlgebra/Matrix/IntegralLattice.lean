@@ -145,7 +145,7 @@ theorem det_ne_zero_of_integralLattice_le_aux
     exact hlinQ
   have hmap_det_ne_zero : (B.map (Int.castRingHom ℚ)).det ≠ 0 := by
     have hmap_unit : IsUnit (B.map (Int.castRingHom ℚ)) :=
-      (Matrix.linearIndependent_cols_iff_isUnit (A := B.map (Int.castRingHom ℚ))).mp hmap_cols
+      (linearIndependent_col_iff_isUnit (A := B.map (Int.castRingHom ℚ))).mp hmap_cols
     exact ((B.map (Int.castRingHom ℚ)).isUnit_iff_isUnit_det.mp hmap_unit).ne_zero
   -- If the determinant vanished over `ℤ`, it would also vanish after mapping to `ℚ`.
   intro hB

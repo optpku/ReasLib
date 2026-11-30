@@ -11,6 +11,7 @@ public import ReasLib.Probability.LargeDeviations.RateFunction
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
+public import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.Analysis.Asymptotics.SmallNoiseExpGrowth
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.Topology.Instances.Real.Lemmas
@@ -692,7 +693,7 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
         positiveParameterFilter ≤
       sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))) + η := by
   let ν : PositiveProbabilityFamily ℝ :=
-    fun ε ↦ ProbabilityMeasure.map (μ ε) hφ.measurable.aemeasurable
+    fun ε ↦ ProbabilityMeasure.mapAEMeasurable (μ ε) hφ.measurable.aemeasurable
   let g : PositiveParameter → EReal :=
     scaledLogMassAlong (fun ε ↦ (ν ε : Measure ℝ)) id (Set.Icc a b)
   have hPointwise :
@@ -1003,7 +1004,7 @@ private theorem leftTailPushforwardLimsup_le
         positiveParameterFilter ≤
       (-R : EReal) := by
   let ν : PositiveProbabilityFamily ℝ :=
-    fun ε ↦ ProbabilityMeasure.map (μ ε) hφ.aemeasurable
+    fun ε ↦ ProbabilityMeasure.mapAEMeasurable (μ ε) hφ.aemeasurable
   have hPointwise :
       ∀ ε : PositiveParameter,
         ((ε : ℝ) : EReal) *

@@ -4,6 +4,7 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.HasLaw
 import Mathlib.Probability.Kernel.Defs
+public import Mathlib.Probability.Process.LimitProcess
 
 public section
 
@@ -300,21 +301,11 @@ theorem HasBinaryTransition.limitProcess_hasLaw_initial {p : ℝ}
       ((Filtration.stronglyAdapted_natural
         (fun n ↦ (hX_meas n).stronglyMeasurable)) 0).mono
         (le_iSup ℱ 0)
-  have hlimit_exists :
-      ∃ g : Ω → ℝ,
-        StronglyMeasurable[⨆ n, ℱ n] g ∧
-          ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X n ω) atTop (𝓝 (g ω)) := by
-    exact ⟨X 0, hX0_strong, hlimitInitial⟩
+  have hlimit_exists : Filtration.HasLimitProcess X ℱ μ :=
+    ⟨X 0, hX0_strong, hlimitInitial⟩
   have hlimit_eq : ℱ.limitProcess X μ =ᵐ[μ] X 0 := by
-    -- `limitProcess` chooses an almost-sure limit when one exists,
-    -- so compare that choice with `X 0`.
-    rw [Filtration.limitProcess, dif_pos hlimit_exists]
-    have hchoice_limit :
-        ∀ᵐ ω ∂μ,
-          Tendsto (fun n ↦ X n ω) atTop (𝓝 ((Classical.choose hlimit_exists) ω)) :=
-      (Classical.choose_spec hlimit_exists).2
-    filter_upwards [hchoice_limit, hlimitInitial] with ω hω_limit hω_initial
+    filter_upwards [hlimit_exists.ae_tendsto_limitProcess, hlimitInitial] with ω hω_limit hω_initial
     exact tendsto_nhds_unique hω_limit hω_initial
-  exact (hasLaw_map μ (hX_meas 0)).congr hlimit_eq
+  exact (hasLaw_map (hX_meas 0).aemeasurable).congr hlimit_eq
 
 end ProbabilityTheory

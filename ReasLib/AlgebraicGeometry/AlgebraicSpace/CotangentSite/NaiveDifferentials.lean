@@ -32,7 +32,7 @@ open Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace
 open SheafOfModules.RingedSite
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 open scoped SheafOfModules.RingedSite
 
 noncomputable section

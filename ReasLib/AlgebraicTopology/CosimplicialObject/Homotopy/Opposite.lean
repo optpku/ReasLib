@@ -10,7 +10,7 @@ public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.Equiv
 public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv
 public import ReasLib.AlgebraicTopology.SimplicialSet.DeltaOne.Endpoint
 public import ReasLib.AlgebraicTopology.SimplicialSet.StdSimplexOne
-public import Mathlib.Data.Nat.SuccPred
+public import Mathlib.Order.SuccPred.Nat
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -123,7 +123,7 @@ noncomputable def psdScalarCone (n : ℕ) : ProperCone ℝ (Space n × ℝ) :=
         rw [hEq]
         exact (psdCone n).isClosed
       have hScalar : IsClosed {τ : ℝ | 0 ≤ τ} := isClosed_Ici
-      simpa [Set.preimage, Set.setOf_and]
+      simpa [Set.preimage, Set.ofPred_and]
         using (hMatrix.preimage continuous_fst).inter (hScalar.preimage continuous_snd) }
 
 /-- Membership in the homogenized cone is exactly PSD together with a
@@ -194,7 +194,7 @@ noncomputable def psdScalarConeL2 (n : ℕ) :
         rw [hEq]
         exact (psdCone n).isClosed
       have hScalar : IsClosed {τ : ℝ | 0 ≤ τ} := isClosed_Ici
-      simpa [Set.preimage, Set.setOf_and]
+      simpa [Set.preimage, Set.ofPred_and]
         using (hMatrix.preimage (WithLp.fstL 2 ℝ (Space n) ℝ).continuous).inter
           (hScalar.preimage (WithLp.sndL 2 ℝ (Space n) ℝ).continuous) }
 

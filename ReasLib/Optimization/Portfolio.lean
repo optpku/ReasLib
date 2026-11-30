@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -19,7 +20,7 @@ variable {n N : ℕ}
 /-- The cumulative return of a feasible portfolio trace `x` over periods `0, ..., N`,
 using the price relatives `c` at each period. -/
 def cumulativeReturn
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     (c : Fin (N + 1) → Fin n → NNReal)
     (x : Fin (N + 1) → P) : NNReal :=
   ∏ k : Fin (N + 1), c k ⬝ᵥ (x k).val.val
@@ -27,7 +28,7 @@ def cumulativeReturn
 /-- The cumulative return is the product of the period returns
 `∏_{k=0}^N ⟪c_k, x_k⟫`. -/
 @[simp] theorem cumulativeReturn_eq_prod
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     (c : Fin (N + 1) → Fin n → NNReal)
     (x : Fin (N + 1) → P) :
     cumulativeReturn c x =
@@ -37,7 +38,7 @@ def cumulativeReturn
 /-- The average growth rate of a feasible portfolio trace `x` over periods `0, ..., N`
 is the geometric mean of its period returns `⟪c_k, x_k⟫`. -/
 def averageGrowthRate
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     (c : Fin (N + 1) → Fin n → NNReal)
     (x : Fin (N + 1) → P) : NNReal :=
   cumulativeReturn c x ^ ((1 : ℝ) / (N + 1))
@@ -45,7 +46,7 @@ def averageGrowthRate
 /-- The average growth rate is the cumulative return raised to the real power
 `1 / (N + 1)`. -/
 @[simp] theorem averageGrowthRate_eq_rpow
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     (c : Fin (N + 1) → Fin n → NNReal)
     (x : Fin (N + 1) → P) :
     averageGrowthRate c x =
@@ -55,7 +56,7 @@ def averageGrowthRate
 /-- The average growth rate over periods `0, ..., N` is the product of the dot products
 of the price relatives and portfolio weights, raised to the real power `1 / (N + 1)`. -/
 theorem averageGrowthRate_eq_prod_rpow
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     (c : Fin (N + 1) → Fin n → NNReal)
     (x : Fin (N + 1) → P) :
     averageGrowthRate c x =
@@ -66,44 +67,44 @@ theorem averageGrowthRate_eq_prod_rpow
 `x` in each period `0, ..., N`. -/
 def constantShareReturn
     (c : Fin (N + 1) → Fin n → NNReal)
-    (x : stdSimplex NNReal (Fin n)) : NNReal :=
+    (x : standardSimplex NNReal (Fin n)) : NNReal :=
   cumulativeReturn (P := Set.univ) c (fun _ => ⟨x, Set.mem_univ x⟩)
 
 /-- The constant-share return is the product of the period returns
 `∏_{k=0}^N ⟪c_k, x⟫`. -/
 @[simp] theorem constantShareReturn_eq_prod
     (c : Fin (N + 1) → Fin n → NNReal)
-    (x : stdSimplex NNReal (Fin n)) :
+    (x : standardSimplex NNReal (Fin n)) :
     constantShareReturn c x = ∏ k : Fin (N + 1), c k ⬝ᵥ x.1 :=
   rfl
 
 /-- The set of optimal constant-share portfolios consists of the feasible weights in `P`
 that maximize the cumulative return `x ↦ ∏_{k=0}^N ⟪c_k, x⟫`. -/
 def constantShareArgmax
-    (P : Set (stdSimplex NNReal (Fin n)))
-    (c : Fin (N + 1) → Fin n → NNReal) : Set (stdSimplex NNReal (Fin n)) :=
+    (P : Set (standardSimplex NNReal (Fin n)))
+    (c : Fin (N + 1) → Fin n → NNReal) : Set (standardSimplex NNReal (Fin n)) :=
   {x | x ∈ P ∧ IsMaxOn (constantShareReturn c) P x}
 
 /-- Membership in the constant-share argmax means feasibility in `P` and maximality
 of the cumulative return on `P`. -/
 @[simp] theorem mem_constantShareArgmax_iff
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     {c : Fin (N + 1) → Fin n → NNReal}
-    {x : stdSimplex NNReal (Fin n)} :
+    {x : standardSimplex NNReal (Fin n)} :
     x ∈ constantShareArgmax P c ↔ x ∈ P ∧ IsMaxOn (constantShareReturn c) P x :=
   Iff.rfl
 
 /-- The optimal cumulative return is the supremum of the constant-share returns over
 the feasible set `P`. -/
 def optimalConstantShareReturn
-    (P : Set (stdSimplex NNReal (Fin n)))
+    (P : Set (standardSimplex NNReal (Fin n)))
     (c : Fin (N + 1) → Fin n → NNReal) : NNReal :=
   sSup (constantShareReturn c '' P)
 
 /-- The optimal constant-share return is the supremum of the image of `P` under
 the cumulative-return objective. -/
 @[simp] theorem optimalConstantShareReturn_eq_sSup
-    (P : Set (stdSimplex NNReal (Fin n)))
+    (P : Set (standardSimplex NNReal (Fin n)))
     (c : Fin (N + 1) → Fin n → NNReal) :
     optimalConstantShareReturn P c = sSup (constantShareReturn c '' P) :=
   rfl
@@ -111,9 +112,9 @@ the cumulative-return objective. -/
 /-- Any feasible maximizer `xStar` of the constant-share return attains the supremum
 of returns over `P`. -/
 theorem optimalConstantShareReturn_eq_of_mem_argmax
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     {c : Fin (N + 1) → Fin n → NNReal}
-    {xStar : stdSimplex NNReal (Fin n)}
+    {xStar : standardSimplex NNReal (Fin n)}
     (hxStar : xStar ∈ constantShareArgmax P c) :
     optimalConstantShareReturn P c = constantShareReturn c xStar := by
   rcases mem_constantShareArgmax_iff.mp hxStar with ⟨hxP, hmax⟩
@@ -125,14 +126,14 @@ theorem optimalConstantShareReturn_eq_of_mem_argmax
 /-- The optimal average growth rate of a constant-share portfolio is the `(N + 1)`-st
 root of the optimal cumulative return. -/
 def optimalConstantShareGrowthRate
-    (P : Set (stdSimplex NNReal (Fin n)))
+    (P : Set (standardSimplex NNReal (Fin n)))
     (c : Fin (N + 1) → Fin n → NNReal) : NNReal :=
   optimalConstantShareReturn P c ^ ((1 : ℝ) / (N + 1 : ℝ))
 
 /-- The optimal average growth rate is the optimal constant-share return raised
 to the real power `1 / (N + 1)`. -/
 @[simp] theorem optimalConstantShareGrowthRate_eq_rpow
-    (P : Set (stdSimplex NNReal (Fin n)))
+    (P : Set (standardSimplex NNReal (Fin n)))
     (c : Fin (N + 1) → Fin n → NNReal) :
     optimalConstantShareGrowthRate P c =
       optimalConstantShareReturn P c ^ ((1 : ℝ) / (N + 1 : ℝ)) :=
@@ -141,9 +142,9 @@ to the real power `1 / (N + 1)`. -/
 /-- At any optimal constant-share portfolio `xStar`, the geometric mean of its period
 returns equals the optimal average growth rate. -/
 theorem optimalConstantShareGrowthRate_eq_of_mem_argmax
-    {P : Set (stdSimplex NNReal (Fin n))}
+    {P : Set (standardSimplex NNReal (Fin n))}
     {c : Fin (N + 1) → Fin n → NNReal}
-    {xStar : stdSimplex NNReal (Fin n)}
+    {xStar : standardSimplex NNReal (Fin n)}
     (hxStar : xStar ∈ constantShareArgmax P c) :
     optimalConstantShareGrowthRate P c =
       constantShareReturn c xStar ^ ((1 : ℝ) / (N + 1 : ℝ)) := by

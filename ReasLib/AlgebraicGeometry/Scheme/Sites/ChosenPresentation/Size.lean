@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
-public import Mathlib.Data.Countable.Defs
+public import Mathlib.Basic.Countable.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Size
 public import ReasLib.SetTheory.Cardinal.Bound

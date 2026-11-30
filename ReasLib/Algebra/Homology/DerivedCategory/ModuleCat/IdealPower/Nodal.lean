@@ -170,7 +170,7 @@ private theorem ambientResolution_d_one_zero (k : Type u) [Field k] :
     rintro ⟨n, hn⟩
     omega
   unfold ambientResolutionComplex
-  simp [HomologicalComplex.alternatingConst_d, ComplexShape.down_Rel, h1]
+  simp [HomologicalComplex.alternatingConst_d, ComplexShape.down_Rel, h1] <;> rfl
 
 private theorem ambientYX_exact (k : Type u) [Field k] :
     (ShortComplex.mk (mulY k) (mulX k) (mulY_comp_mulX k)).Exact := by
@@ -232,10 +232,13 @@ theorem ambientIsFreeResolution (k : Type u) [Field k] :
     cases n with
     | zero =>
       rw [ChainComplex.quasiIsoAt₀_iff]
-      rw [ShortComplex.quasiIso_iff_of_zeros' _ (by simp; rfl)
+      rw [ShortComplex.quasiIso_iff_of_zeros' _ (by simp)
         (by simp; rfl) (by simp; rfl)]
       have hf0 : (ambientAugmentation k).f 0 = ambientQuotient k := by
-        simp [ambientAugmentation]
+        unfold ambientAugmentation
+        exact ChainComplex.toSingle₀Equiv_symm_apply_f_zero
+          (C := ambientResolutionComplex k) (X := quotientModule k)
+          (ambientQuotient k) (ambientAugmentationCondition k)
       constructor
       · rw [ShortComplex.moduleCat_exact_iff]
         intro z hz

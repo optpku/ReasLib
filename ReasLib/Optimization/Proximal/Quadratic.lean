@@ -12,6 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Linarith
 public import ReasLib.MergeRecovery.PrivateAccess
+import Mathlib.Algebra.Order.Star.Real
 
 @[expose] public section
 

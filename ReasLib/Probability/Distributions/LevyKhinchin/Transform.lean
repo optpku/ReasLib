@@ -203,7 +203,7 @@ lemma map_add_const_hasLevyKhinchinRepresentation
     (μ : ProbabilityMeasure ℝ) (τ : LevyKhinchinTriple)
     (hτ : HasLevyKhinchinRepresentation μ τ) (d : ℝ) :
     HasLevyKhinchinRepresentation
-      (μ.map (measurable_affineMap 1 d).aemeasurable)
+      (μ.map (fun x : ℝ ↦ x + d))
       { sigma2 := τ.sigma2, b := τ.b + d, ν := τ.ν } := by
   constructor
   · -- Proof comment: translation leaves the Gaussian coefficient and Lévy measure unchanged.
@@ -213,10 +213,9 @@ lemma map_add_const_hasLevyKhinchinRepresentation
     -- Proof comment: rewrite the characteristic function of the translated law, then absorb the
     -- translation phase into the drift term of the exponent.
     calc
-      charFun (μ.map (measurable_affineMap 1 d).aemeasurable) t
+      charFun (μ.map (fun x : ℝ ↦ x + d)) t
           = charFun (μ : Measure ℝ) t * Complex.exp (((inner ℝ d t : ℝ) : ℂ) * Complex.I) := by
-              rw [ProbabilityMeasure.toMeasure_map]
-              simpa [measurable_affineMap] using
+              simpa only [ProbabilityMeasure.toMeasure_map] using
                 (MeasureTheory.charFun_map_add_const (μ := (μ : Measure ℝ)) d t)
       _ = charFun (μ : Measure ℝ) t * Complex.exp (((d * t : ℝ) : ℂ) * Complex.I) := by
             have hinner : inner ℝ d t = d * t := by
@@ -238,7 +237,7 @@ lemma map_mul_hasLevyKhinchinRepresentation
     (μ : ProbabilityMeasure ℝ) (τ : LevyKhinchinTriple)
     (hτ : HasLevyKhinchinRepresentation μ τ) {a : ℝ} (ha : 0 < a) :
     HasLevyKhinchinRepresentation
-      (μ.map (measurable_affineMap a 0).aemeasurable)
+      (μ.map (fun x : ℝ ↦ a * x))
       { sigma2 := a ^ (2 : ℕ) * τ.sigma2
         b := a * τ.b +
           a * ∫ x : ℝ, ((if |x| < 1 / a then x else 0) - (if |x| < 1 then x else 0)) ∂τ.ν
@@ -252,10 +251,9 @@ lemma map_mul_hasLevyKhinchinRepresentation
     -- Proof comment: rewrite the scaled characteristic function and then use the exponent
     -- normalization already proved for positive scaling.
     calc
-      charFun (μ.map (measurable_affineMap a 0).aemeasurable) t
+      charFun (μ.map (fun x : ℝ ↦ a * x)) t
           = charFun (μ : Measure ℝ) (a * t) := by
-              rw [ProbabilityMeasure.toMeasure_map]
-              simpa [measurable_affineMap, zero_add] using
+              simpa only [ProbabilityMeasure.toMeasure_map] using
                 (MeasureTheory.charFun_map_mul (μ := (μ : Measure ℝ)) a t)
       _ = Complex.exp (levyKhinchinExponent τ (a * t)) := by
             rw [hτ.charFun_eq_exp]
@@ -292,7 +290,7 @@ theorem map_affine_hasLevyKhinchinRepresentation
     (μ : ProbabilityMeasure ℝ) (τ : LevyKhinchinTriple)
     (hτ : HasLevyKhinchinRepresentation μ τ) {a d : ℝ} (ha : 0 < a) :
     HasLevyKhinchinRepresentation
-      (μ.map (measurable_affineMap a d).aemeasurable)
+      (μ.map (fun x : ℝ ↦ a * x + d))
       { sigma2 := a ^ (2 : ℕ) * τ.sigma2
         b := a * τ.b + d +
           a * ∫ x : ℝ, ((if |x| < 1 / a then x else 0) - (if |x| < 1 then x else 0)) ∂τ.ν
@@ -300,7 +298,7 @@ theorem map_affine_hasLevyKhinchinRepresentation
   -- Apply dilation and translation in sequence, then identify the affine pushforward.
   have hscale :
       HasLevyKhinchinRepresentation
-        (μ.map (measurable_affineMap a 0).aemeasurable)
+        (μ.map (fun x : ℝ ↦ a * x))
         { sigma2 := a ^ (2 : ℕ) * τ.sigma2
           b := a * τ.b +
             a * ∫ x : ℝ, ((if |x| < 1 / a then x else 0) - (if |x| < 1 then x else 0)) ∂τ.ν
@@ -308,14 +306,13 @@ theorem map_affine_hasLevyKhinchinRepresentation
     map_mul_hasLevyKhinchinRepresentation μ τ hτ ha
   have htranslate :
       HasLevyKhinchinRepresentation
-        ((μ.map (measurable_affineMap a 0).aemeasurable).map
-          (measurable_affineMap 1 d).aemeasurable)
+        ((μ.map (fun x : ℝ ↦ a * x)).map (fun x : ℝ ↦ x + d))
         { sigma2 := a ^ (2 : ℕ) * τ.sigma2
           b := (a * τ.b +
               a * ∫ x : ℝ, ((if |x| < 1 / a then x else 0) - (if |x| < 1 then x else 0)) ∂τ.ν) + d
           ν := Measure.map (fun x : ℝ ↦ a * x) τ.ν } :=
     map_add_const_hasLevyKhinchinRepresentation
-      (μ := μ.map (measurable_affineMap a 0).aemeasurable)
+      (μ := μ.map (fun x : ℝ ↦ a * x))
       (τ := { sigma2 := a ^ (2 : ℕ) * τ.sigma2
               b := a * τ.b +
                 a * ∫ x : ℝ,
@@ -324,15 +321,13 @@ theorem map_affine_hasLevyKhinchinRepresentation
       hscale
       d
   have hmap :
-      ((μ.map (measurable_affineMap a 0).aemeasurable).map
-        (measurable_affineMap 1 d).aemeasurable) =
-        μ.map (measurable_affineMap a d).aemeasurable := by
+      ((μ.map (fun x : ℝ ↦ a * x)).map (fun x : ℝ ↦ x + d)) =
+        μ.map (fun x : ℝ ↦ a * x + d) := by
     -- Proof comment: identify the composed probability-measure pushforward with the single
     -- affine pushforward by comparing the underlying measures.
     apply ProbabilityMeasure.toMeasure_injective
-    rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map,
-      ProbabilityMeasure.toMeasure_map]
-    simp [map_affine_measure_eq_map_map]
+    simpa only [ProbabilityMeasure.toMeasure_map] using
+      (map_affine_measure_eq_map_map (μ : Measure ℝ) (a := a) (d := d))
   -- Proof comment: after rewriting the pushforward, only a harmless reordering of the drift term
   -- remains.
   rw [hmap] at htranslate

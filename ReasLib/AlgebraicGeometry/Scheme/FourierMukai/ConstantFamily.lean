@@ -22,8 +22,9 @@ noncomputable def FourierMukaiObject.fiberOver
     {k : Type u} [Field k] {S : Scheme.{u}} (hS : S ⟶ Spec (.of k))
     (σ : Spec (.of k) ⟶ S) (hσ : σ ≫ hS = 𝟙 _)
     (Y : FourierMukaiObject S) :
-    FourierMukaiObject (Spec (.of k)) :=
-  FourierMukaiObject.mk (pullback Y.hom σ) (pullback.snd Y.hom σ)
-    (MorphismProperty.pullback_snd Y.hom σ Y.smooth)
-    (MorphismProperty.pullback_snd Y.hom σ Y.proper)
+    FourierMukaiObject (Spec (.of k)) := by
+  letI : Smooth Y.hom := Y.smooth
+  letI : IsProper Y.hom := Y.proper
+  exact FourierMukaiObject.mk (pullback Y.hom σ) (pullback.snd Y.hom σ)
+    inferInstance inferInstance
 

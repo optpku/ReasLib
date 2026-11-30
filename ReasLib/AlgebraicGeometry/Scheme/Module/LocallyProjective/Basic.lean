@@ -9,6 +9,7 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.AlgebraicGeometry.AffineScheme
 
 /-!
 # Locally projective module sheaves on schemes

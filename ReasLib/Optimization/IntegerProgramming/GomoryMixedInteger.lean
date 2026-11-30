@@ -245,9 +245,9 @@ lemma gomoryMixedIntegerCoeff_eq_max
   by_cases hj : j ∈ I
   · -- On integer-variable coordinates, the residual is either the fractional part or its
     -- negative complement according to the defining MIR case split.
-    rw [gomory_mixed_integer_inequality_coefficient_eq I α β hβ j, if_pos hj]
+    rw [gomory_mixed_integer_inequality_coefficient_eq I α β hβ j, ite_eq_left hj]
     by_cases hfract : Int.fract (α j) ≤ Int.fract β
-    · rw [if_pos hfract]
+    · rw [ite_eq_left hfract]
       have hresidual :
           α j - gomory_mixed_integer_split_vector I α β j = Int.fract (α j) := by
         rw [gomory_mixed_integer_split_vector_eq_floor_of_mem I α β hj hfract]
@@ -260,7 +260,7 @@ lemma gomoryMixedIntegerCoeff_eq_max
         exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Int.fract_nonneg _))
           hden_nonneg
       exact (max_eq_left (le_trans hright_nonpos hleft_nonneg)).symm
-    · rw [if_neg hfract]
+    · rw [ite_eq_right hfract]
       have hfract_ne : Int.fract (α j) ≠ 0 := by
         intro hzero
         have : Int.fract (α j) ≤ Int.fract β := by
@@ -289,12 +289,12 @@ lemma gomoryMixedIntegerCoeff_eq_max
       exact (max_eq_right (le_trans hleft_nonpos hright_nonneg)).symm
   · -- On continuous-variable coordinates, the split vector vanishes and the coefficient only
     -- depends on the sign of the aggregated row entry.
-    rw [gomory_mixed_integer_inequality_coefficient_eq I α β hβ j, if_neg hj]
+    rw [gomory_mixed_integer_inequality_coefficient_eq I α β hβ j, ite_eq_right hj]
     have hsplit_zero : gomory_mixed_integer_split_vector I α β j = 0 :=
       gomory_mixed_integer_split_vector_eq_zero_of_not_mem I α β hj
     rw [hsplit_zero]
     by_cases hα : 0 ≤ α j
-    · rw [if_pos hα]
+    · rw [ite_eq_left hα]
       have hleft_nonneg : 0 ≤ α j / Int.fract β := by
         exact div_nonneg hα hβ.le
       have hright_nonpos : -α j / (1 - Int.fract β) ≤ 0 := by
@@ -302,7 +302,7 @@ lemma gomoryMixedIntegerCoeff_eq_max
           exact sub_nonneg.mpr (Int.fract_lt_one β).le
         exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hα) hden_nonneg
       simpa using (max_eq_left (le_trans hright_nonpos hleft_nonneg)).symm
-    · rw [if_neg hα]
+    · rw [ite_eq_right hα]
       have hα_nonpos : α j ≤ 0 := le_of_not_ge hα
       have hleft_nonpos : α j / Int.fract β ≤ 0 := by
         exact div_nonpos_of_nonpos_of_nonneg hα_nonpos hβ.le
@@ -600,7 +600,7 @@ theorem prefixGomoryCoefficient_eq_functionForm
   by_cases hj : j.1 < p
   · have hj_mem : j ∈ Finset.univ.filter (fun h : Fin n ↦ h.1 < p) :=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
-    simp only [if_pos hj_mem, if_pos hj]
+    simp only [ite_eq_left hj_mem, ite_eq_left hj]
     by_cases hfract : Int.fract (a j) = 0
     · -- Integral `a_j` gives zero on both sides.
       have hnegzero : Int.fract (-a j) = 0 := Int.fract_neg_eq_zero.mpr hfract
@@ -623,18 +623,18 @@ theorem prefixGomoryCoefficient_eq_functionForm
               (1 - Int.fract (a j)) / (1 - Int.fract b) := by
           apply (div_le_div_iff₀ hfpos (sub_pos.mpr hflt)).2
           nlinarith
-        rw [if_pos hle, min_eq_right hratio]
+        rw [ite_eq_left hle, min_eq_right hratio]
       · -- Above `fract b`, the complementary normalized ratio is the minimum.
         have hratio :
             (1 - Int.fract (a j)) / (1 - Int.fract b) ≤
               Int.fract (a j) / Int.fract b := by
           apply (div_le_div_iff₀ (sub_pos.mpr hflt) hfpos).2
           nlinarith [lt_of_not_ge hle]
-        rw [if_neg hle, min_eq_left hratio]
+        rw [ite_eq_right hle, min_eq_left hratio]
   · have hj_notmem : j ∉ Finset.univ.filter (fun h : Fin n ↦ h.1 < p) := by
       intro hj_mem
       exact hj (Finset.mem_filter.mp hj_mem).2
-    simp only [if_neg hj_notmem, if_neg hj]
+    simp only [ite_eq_right hj_notmem, ite_eq_right hj]
     have hfunction :
         gomoryContinuousFunction (Int.fract b) (-a j) =
           max ((-a j) / (1 - Int.fract b)) (a j / Int.fract b) := by
@@ -650,7 +650,7 @@ theorem prefixGomoryCoefficient_eq_functionForm
           (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha_nonneg)
             (sub_pos.mpr hflt).le)
           (div_nonneg ha_nonneg hfpos.le)
-      rw [if_pos ha_nonneg, max_eq_right hratio]
+      rw [ite_eq_left ha_nonneg, max_eq_right hratio]
     · -- For a negative tableau coefficient, the complementary branch is maximal.
       have ha_neg : a j < 0 := lt_of_not_ge ha_nonneg
       have hratio :
@@ -658,7 +658,7 @@ theorem prefixGomoryCoefficient_eq_functionForm
         le_trans
           (div_nonpos_of_nonpos_of_nonneg ha_neg.le hfpos.le)
           (div_nonneg (neg_nonneg.mpr ha_neg.le) (sub_pos.mpr hflt).le)
-      rw [if_neg ha_nonneg, max_eq_left hratio]
+      rw [ite_eq_right ha_nonneg, max_eq_left hratio]
 
 end ReasLib.Optimization.IntegerProgramming
 

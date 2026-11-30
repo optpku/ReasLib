@@ -218,7 +218,7 @@ theorem sectionFieldOperator_isCompact
         {u : MeasureTheory.Lp (MeasureTheory.Lp ℝ 2 μ) 2 μ |
           IsCompactOperator ((sectionFieldOperatorL μ) u)} := by
     simpa using
-      isClosed_setOf_isCompactOperator.preimage (sectionFieldOperatorL (μ := μ)).continuous
+      isClosed_setOfPred_isCompactOperator.preimage (sectionFieldOperatorL (μ := μ)).continuous
   refine
     (MeasureTheory.Lp.simpleFunc.denseRange
       (E := MeasureTheory.Lp ℝ 2 μ) (μ := μ) (p := (2 : ℝ≥0∞)) (by norm_num)).induction_on
@@ -282,7 +282,7 @@ private theorem rectangleKernel_memLp
     by_cases hx : z.1 ∈ s <;> by_cases hy : z.2 ∈ t <;> simp [rectangleKernel, hx, hy]
   -- Rewrite the rectangle kernel as the indicator of the rectangle in product space.
   rw [h_eq]
-  exact MeasureTheory.memLp_indicator_const 2 (hs.prod ht) c (Or.inr h_rect.ne)
+  exact MeasureTheory.memLp_indicator_const 2 (hs.prod ht).nullMeasurableSet c (Or.inr h_rect.ne)
 
 /-- Subtracting kernels subtracts the raw Fredholm transforms a.e. -/
 private theorem kernelFunction_sub_ae
@@ -555,8 +555,6 @@ private theorem finiteRectKernel_memLp
                 ∑ i ∈ A, rectangleKernel (Ω := Ω) (s i) (t i) (c i) z.1 z.2)
             2 (MeasureTheory.Measure.prod μ μ) := by
         convert hRect.add hRest using 1
-        funext z
-        simp [Pi.add_apply]
       simpa [Finset.sum_insert, ha] using hAdd
 
 /-- Finite sums of rectangle kernels induce compact operators. -/
@@ -652,8 +650,6 @@ private theorem finiteRectKernelOperator_isCompact
                 ∑ i ∈ A, rectangleKernel (Ω := Ω) (s i) (t i) (c i) z.1 z.2)
             2 (MeasureTheory.Measure.prod μ μ) := by
         convert hRect.add hRest using 1
-        funext z
-        simp [Pi.add_apply]
       have hInsertEq :
           kernelOperator μ
               (fun x y ↦ ∑ i ∈ insert a A, rectangleKernel (Ω := Ω) (s i) (t i) (c i) x y)
@@ -895,11 +891,11 @@ private theorem rectAlgebraInterFiniteBox_memGenerateSetAlgebra
   let box : Set (Ω × Ω) := U ×ˢ V
   have hbox : box ∈ MeasureTheory.generateSetAlgebra localRectangles := by
     -- The whole finite box is itself one generator of the local rectangle algebra.
-    refine MeasureTheory.generateSetAlgebra.base box ?_
+    refine MeasureTheory.self_subset_generateSetAlgebra ?_
     refine ⟨Set.univ, MeasurableSet.univ, Set.univ, MeasurableSet.univ, ?_⟩
     ext z
     simp [box]
-  induction ha with
+  induction ha using MeasureTheory.generateSetAlgebra_induction with
   | base a ha =>
       rcases ha with ⟨s, hs, t, ht, rfl⟩
       have h_eq : (s ×ˢ t : Set (Ω × Ω)) ∩ box = (s ∩ U) ×ˢ (t ∩ V) := by
@@ -907,17 +903,19 @@ private theorem rectAlgebraInterFiniteBox_memGenerateSetAlgebra
         ext z
         simp [box, and_assoc, and_left_comm, and_comm]
       have hbase : (s ∩ U) ×ˢ (t ∩ V) ∈ MeasureTheory.generateSetAlgebra localRectangles := by
-        exact MeasureTheory.generateSetAlgebra.base _ ⟨s, hs, t, ht, rfl⟩
-      simpa [box, h_eq] using hbase
+        exact MeasureTheory.self_subset_generateSetAlgebra ⟨s, hs, t, ht, rfl⟩
+      change (s ×ˢ t) ∩ box ∈ MeasureTheory.generateSetAlgebra localRectangles
+      rw [h_eq]
+      exact hbase
   | empty =>
       -- Intersecting the empty set with the box stays empty.
       have hempty : (∅ : Set (Ω × Ω)) ∈ MeasureTheory.generateSetAlgebra localRectangles :=
-        MeasureTheory.generateSetAlgebra.empty
+        MeasureTheory.isSetAlgebra_generateSetAlgebra.empty_mem
       simpa [box] using hempty
   | compl a ha ih =>
       have hcompl :
           (a ∩ box)ᶜ ∈ MeasureTheory.generateSetAlgebra localRectangles :=
-        MeasureTheory.generateSetAlgebra.compl _ ih
+        MeasureTheory.isSetAlgebra_generateSetAlgebra.compl_mem ih
       -- Inside the fixed box, complement is implemented by intersecting with the complement of
       -- the already-boxed set.
       have hinter :
@@ -926,12 +924,14 @@ private theorem rectAlgebraInterFiniteBox_memGenerateSetAlgebra
       have h_eq : aᶜ ∩ box = box ∩ (a ∩ box)ᶜ := by
         ext z
         by_cases hz_box : z ∈ box <;> by_cases hz_a : z ∈ a <;> simp [box, hz_box, hz_a]
-      simpa [box, h_eq] using hinter
+      change aᶜ ∩ box ∈ MeasureTheory.generateSetAlgebra localRectangles
+      rw [h_eq]
+      exact hinter
   | union a b ha hb ihA ihB =>
       -- Intersection with the fixed box distributes over union.
       have hunion :
           (a ∩ box) ∪ (b ∩ box) ∈ MeasureTheory.generateSetAlgebra localRectangles :=
-        MeasureTheory.generateSetAlgebra.union _ _ ihA ihB
+        MeasureTheory.isSetAlgebra_generateSetAlgebra.union_mem ihA ihB
       have h_eq : (a ∪ b) ∩ box = (a ∩ box) ∪ (b ∩ box) := by
         ext z
         constructor
@@ -974,7 +974,7 @@ private theorem finiteBoxRectAlgebraIndicator_isFiniteRectKernel
       by_cases hx : x ∈ U <;> by_cases hy : y ∈ V <;>
         simp [box, rectangleKernel, hx, hy]
     simpa [hbox_eq] using hrect
-  induction ha with
+  induction ha using MeasureTheory.generateSetAlgebra_induction with
   | base a ha =>
       rcases ha with ⟨s, hs, t, ht, rfl⟩
       have hs' : MeasurableSet (s ∩ U) := hs.inter hU
@@ -1255,14 +1255,14 @@ private theorem kernel_aeEq_zero_right_sigmaFiniteStrip
       ∀ᵐ x ∂μ, (fun y ↦ φ x y) =ᵐ[μ.restrict μ.sigmaFiniteSetᶜ] 0) :
     (fun z : Ω × Ω ↦ φ z.1 z.2) =ᵐ[MeasureTheory.Measure.prod μ (μ.restrict μ.sigmaFiniteSetᶜ)] 0 := by
   let νc : MeasureTheory.Measure Ω := μ.restrict μ.sigmaFiniteSetᶜ
-  let g : Ω × Ω → ℝ := hφ.1.mk (fun z : Ω × Ω ↦ φ z.1 z.2)
+  let g : Ω × Ω → ℝ := hφ.aestronglyMeasurable.mk (fun z : Ω × Ω ↦ φ z.1 z.2)
   have hφ_eq_g' :
       (fun z : Ω × Ω ↦ φ z.1 z.2) =ᵐ[MeasureTheory.Measure.prod μ νc] g := by
     -- Restrict the ambient a.e. measurable representative to the right strip.
     have hrestrict :
         (fun z : Ω × Ω ↦ φ z.1 z.2) =ᵐ[(MeasureTheory.Measure.prod μ μ).restrict
           (Set.univ ×ˢ μ.sigmaFiniteSetᶜ)] g := by
-      simpa [g] using hφ.1.ae_eq_mk.restrict
+      simpa [g] using hφ.aestronglyMeasurable.ae_eq_mk.restrict
     have hmeasure :
         MeasureTheory.Measure.prod μ (μ.restrict μ.sigmaFiniteSetᶜ) =
           (MeasureTheory.Measure.prod μ μ).restrict (Set.univ ×ˢ μ.sigmaFiniteSetᶜ) := by
@@ -1287,7 +1287,7 @@ private theorem kernel_aeEq_zero_right_sigmaFiniteStrip
   have hg_zero_meas : MeasurableSet {z : Ω × Ω | g z = 0} := by
     -- The zero set is measurable because `g` is the measurable representative.
     change MeasurableSet (g ⁻¹' ({0} : Set ℝ))
-    exact hφ.1.measurable_mk (measurableSet_singleton (0 : ℝ))
+    exact hφ.aestronglyMeasurable.measurable_mk (measurableSet_singleton (0 : ℝ))
   have hsection_g_zero' :
       ∀ᵐ x ∂μ, ∀ᵐ y ∂νc, g (x, y) = 0 := by
     filter_upwards [hsection_g_zero] with x hx
@@ -1646,9 +1646,9 @@ private theorem exists_rectKernelApprox_tendsto
         -- Replace the ambient difference by its core-box indicator before comparing `Lp` norms.
         refine MeasureTheory.ae_of_ae_restrict_of_ae_restrict_compl coreBox ?_ ?_
         · exact (indicator_ae_eq_restrict
-            (f := fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hcoreBox_meas).symm
+            (f := fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hcoreBox_meas.nullMeasurableSet).symm
         · exact hsub_off.trans (indicator_ae_eq_restrict_compl
-            (f := fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hcoreBox_meas).symm
+            (f := fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hcoreBox_meas.nullMeasurableSet).symm
       have hsubAmbient_eq :
           MeasureTheory.MemLp.toLp
               ((fun z : Ω × Ω ↦ k z.1 z.2) - fun z ↦ φ z.1 z.2)
@@ -1688,7 +1688,7 @@ private theorem exists_rectKernelApprox_tendsto
           _ = ENNReal.toReal
                 (MeasureTheory.eLpNorm (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) 2
                   (ambient.restrict coreBox)) := by
-                rw [MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hcoreBox_meas]
+                rw [MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hcoreBox_meas.nullMeasurableSet]
           _ = ENNReal.toReal
                 (MeasureTheory.eLpNorm (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) 2 νS) := by
                 rw [hνS_eq]
@@ -1782,8 +1782,6 @@ private theorem exists_rectKernelApprox_tendsto
           convert
             (hφνS.const_smul c :
               MeasureTheory.MemLp (c • fun z : Ω × Ω ↦ φ z.1 z.2) 2 νS) using 1
-          funext z
-          simp [Pi.smul_apply, smul_eq_mul]
         have hsmul_off :
             (fun z : Ω × Ω ↦ c * φ z.1 z.2) =ᵐ[(MeasureTheory.Measure.prod μ μ).restrict
               coreBoxᶜ] 0 := by
@@ -1920,10 +1918,10 @@ private theorem exists_rectKernelApprox_tendsto
                 MeasureTheory.MemLp.toLp
                   (fun z : Ω × Ω ↦ ((t ∩ box n).indicator (fun _ ↦ (1 : ℝ)) z))
                   (MeasureTheory.memLp_indicator_const
-                    2 (ht_meas.inter (hbox_meas n)) (1 : ℝ) (Or.inr hμt_box)) := by
+                    2 (ht_meas.inter (hbox_meas n)).nullMeasurableSet (1 : ℝ) (Or.inr hμt_box)) := by
                       exact MeasureTheory.MemLp.toLp_congr htLp
                         (MeasureTheory.memLp_indicator_const
-                          2 (ht_meas.inter (hbox_meas n)) (1 : ℝ) (Or.inr hμt_box)) (by
+                          2 (ht_meas.inter (hbox_meas n)).nullMeasurableSet (1 : ℝ) (Or.inr hμt_box)) (by
                           filter_upwards with z
                           rfl)
             _ = MeasureTheory.indicatorConstLp 2 (ht_meas.inter (hbox_meas n)) hμt_box (1 : ℝ) := by
@@ -1949,7 +1947,9 @@ private theorem exists_rectKernelApprox_tendsto
             MeasureTheory.eLpNorm
                 (((symmDiff (a ∩ box n) (t ∩ box n)).indicator
                   (fun _ ↦ (1 : ℝ))) : Ω × Ω → ℝ)
-                2 νS ≤ ENNReal.ofReal (ε / 2) := hη _ hsymm_le
+                2 νS ≤ ENNReal.ofReal (ε / 2) :=
+              hη _ hsymm_le ((ha.inter (hbox_meas n)).symmDiff
+                (ht_meas.inter (hbox_meas n))).nullMeasurableSet
         have hsymm_ne_top :
             νS (symmDiff (a ∩ box n) (t ∩ box n)) ≠ ∞ := by
           exact ne_of_lt (lt_of_le_of_lt hsymm_le (by simp))
@@ -2068,18 +2068,18 @@ private theorem exists_rectKernelApprox_tendsto
               MeasureTheory.indicatorConstLp 2 ha hfinite.ne c =
                   MeasureTheory.MemLp.toLp
                     (c • fun z : Ω × Ω ↦ (a.indicator (fun _ ↦ (1 : ℝ)) z))
-                    ((MeasureTheory.memLp_indicator_const 2 ha (1 : ℝ)
+                    ((MeasureTheory.memLp_indicator_const 2 ha.nullMeasurableSet (1 : ℝ)
                       (Or.inr hfinite.ne)).const_smul c) := by
                         exact MeasureTheory.MemLp.toLp_congr
-                          (MeasureTheory.memLp_indicator_const 2 ha c (Or.inr hfinite.ne))
-                          ((MeasureTheory.memLp_indicator_const 2 ha (1 : ℝ)
+                          (MeasureTheory.memLp_indicator_const 2 ha.nullMeasurableSet c (Or.inr hfinite.ne))
+                          ((MeasureTheory.memLp_indicator_const 2 ha.nullMeasurableSet (1 : ℝ)
                             (Or.inr hfinite.ne)).const_smul c) (by
                               filter_upwards with z
                               by_cases hz : z ∈ a <;>
                                 simp [hz, Pi.smul_apply, smul_eq_mul])
               _ = c • MeasureTheory.indicatorConstLp 2 ha hfinite.ne (1 : ℝ) := by
                     exact MeasureTheory.MemLp.toLp_const_smul c
-                      (MeasureTheory.memLp_indicator_const 2 ha (1 : ℝ) (Or.inr hfinite.ne))
+                      (MeasureTheory.memLp_indicator_const 2 ha.nullMeasurableSet (1 : ℝ) (Or.inr hfinite.ne))
           simpa [hindicator_smul] using hscaled
         · intro f g hf hg _ hf_closure hg_closure
           simpa using hclosure_add hf_closure hg_closure
@@ -2116,7 +2116,7 @@ theorem IsKernelOperator.isCompactOperator
   -- Compact operators form a norm-closed set, so the compact approximants force the limit
   -- operator to be compact as well.
   exact
-    isClosed_setOf_isCompactOperator.mem_of_tendsto hTendsto
+    isClosed_setOfPred_isCompactOperator.mem_of_tendsto hTendsto
       (Filter.Eventually.of_forall hTcompact)
 
 end RealL2

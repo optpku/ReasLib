@@ -265,7 +265,10 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
     change s ≫ AffineSpace.homOfVector (cover k).hom
       (fun _ : ULift.{u} (Fin 1) ↦ sumSection k) = 𝟙 𝔸(ULift.{u} (Fin 1); base k)
     apply AffineSpace.hom_ext
-    · simp only [Category.assoc, AffineSpace.homOfVector_over, Category.id_comp]
+    · simp only [Category.assoc, Category.id_comp]
+      refine (congrArg (fun f : (cover k).left ⟶ base k ↦ s ≫ f)
+        (AffineSpace.homOfVector_over (cover k).hom
+          (fun _ : ULift.{u} (Fin 1) ↦ sumSection k))).trans ?_
       change (j.hom ≫ Spec.map (CommRingCat.ofHom r)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k (coordinateRing k))) = _
       rw [Category.assoc, ← Spec.map_comp, hrC]
@@ -276,45 +279,43 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
     · intro i
       have hi : i = ULift.up (0 : Fin 1) := Subsingleton.elim _ _
       subst i
-      simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-        AffineSpace.homOfVector_appTop_coord, Scheme.Hom.id_appTop,
+      simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Hom.id_appTop,
         CommRingCat.id_apply]
+      refine (congrArg (fun a : Γ((cover k).left, ⊤) ↦ s.appTop a)
+        (AffineSpace.homOfVector_appTop_coord (cover k).hom
+          (fun _ : ULift.{u} (Fin 1) ↦ sumSection k) (ULift.up (0 : Fin 1)))).trans ?_
       change s.appTop (sumSection k) = affineLineCoord k
-      simp only [s, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, sumSection, coord]
-      have happ (a : coordinateRing k) :
-          (Spec.map (CommRingCat.ofHom r)).appTop
-            ((Scheme.ΓSpecIso (CommRingCat.of (coordinateRing k))).inv a) =
-          (Scheme.ΓSpecIso (CommRingCat.of P)).inv (r a) := by
-        exact congrArg
-          (fun f : CommRingCat.of (coordinateRing k) ⟶ Γ(Spec (CommRingCat.of P), ⊤) ↦ f a)
-          (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom r)).symm
-      change j.hom.appTop.hom ((Spec.map (CommRingCat.ofHom r)).appTop.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of (coordinateRing k))).inv
-          (Ideal.Quotient.mk (relationIdeal k) (MvPolynomial.X (ULift.up (0 : Fin 2)))) +
-         (Scheme.ΓSpecIso (CommRingCat.of (coordinateRing k))).inv
-          (Ideal.Quotient.mk (relationIdeal k) (MvPolynomial.X (ULift.up (1 : Fin 2)))))) = _
-      rw [map_add, happ, happ]
-      have hrX0 : r (Ideal.Quotient.mk (relationIdeal k)
-          (MvPolynomial.X (ULift.up (0 : Fin 2)))) =
-          MvPolynomial.X (ULift.up (0 : Fin 1)) := by
+      let x (i : Fin 2) : coordinateRing k :=
+        Ideal.Quotient.mk (relationIdeal k) (MvPolynomial.X (ULift.up i))
+      let toSections := (Scheme.ΓSpecIso (CommRingCat.of (coordinateRing k))).inv
+      have hrX0 : r (x 0) = MvPolynomial.X (ULift.up (0 : Fin 1)) := by
         change e (MvPolynomial.X (ULift.up (0 : Fin 2))) = _
-        dsimp only [e]
-        rw [MvPolynomial.eval₂Hom_X']
-        rfl
-      have hrX1 : r (Ideal.Quotient.mk (relationIdeal k)
-          (MvPolynomial.X (ULift.up (1 : Fin 2)))) = 0 := by
+        simp only [e, MvPolynomial.eval₂Hom_X', ite_eq_left (rfl : (0 : Fin 2) = 0), ite_true]
+      have hrX1 : r (x 1) = 0 := by
         change e (MvPolynomial.X (ULift.up (1 : Fin 2))) = 0
-        dsimp only [e]
-        rw [MvPolynomial.eval₂Hom_X']
-        exact if_neg (by decide)
-      rw [hrX0, hrX1, (Scheme.ΓSpecIso (CommRingCat.of P)).inv.hom.map_zero, add_zero]
+        simp only [e, MvPolynomial.eval₂Hom_X', ite_eq_right (show (1 : Fin 2) ≠ 0 by decide)]
+      have hrSum : r (x 0 + x 1) = MvPolynomial.X (ULift.up (0 : Fin 1)) :=
+        (r.map_add (x 0) (x 1)).trans
+          ((congrArg₂ (· + ·) hrX0 hrX1).trans (add_zero _))
+      have happ :
+          (Spec.map (CommRingCat.ofHom r)).appTop (toSections (x 0 + x 1)) =
+            (Scheme.ΓSpecIso (CommRingCat.of P)).inv (r (x 0 + x 1)) :=
+        congrArg
+          (fun f : CommRingCat.of (coordinateRing k) ⟶ Γ(Spec (CommRingCat.of P), ⊤) ↦
+            f (x 0 + x 1))
+          (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom r)).symm
       have hjcoord : j.inv.appTop (affineLineCoord k) =
           (Scheme.ΓSpecIso (CommRingCat.of P)).inv (MvPolynomial.X (ULift.up (0 : Fin 1))) :=
         AffineSpace.SpecIso_inv_appTop_coord (CommRingCat.of k) (ULift.up (0 : Fin 1))
-      rw [← hjcoord]
-      change (j.inv.appTop ≫ j.hom.appTop) (affineLineCoord k) = _
-      rw [← Scheme.Hom.comp_appTop, j.hom_inv_id]
-      rfl
+      have hsum : sumSection k = toSections (x 0 + x 1) :=
+        (toSections.hom.map_add (x 0) (x 1)).symm
+      rw [hsum]
+      change j.hom.appTop ((Spec.map (CommRingCat.ofHom r)).appTop
+        (toSections (x 0 + x 1))) = affineLineCoord k
+      rw [happ, hrSum, ← hjcoord]
+      change (j.hom ≫ j.inv).appTop (affineLineCoord k) = affineLineCoord k
+      rw [j.hom_inv_id, Scheme.Hom.id_appTop] <;>
+        exact CommRingCat.id_apply Γ((affineLine k).left, ⊤) (affineLineCoord k)
   refine ⟨s W.genericPoint, ?_⟩
   exact congrArg (fun f : (affineLine k).left ⟶ (affineLine k).left ↦ f W.genericPoint) hs
 

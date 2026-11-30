@@ -12,7 +12,7 @@ public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 public import Mathlib.Algebra.Order.Ring.Star
-public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

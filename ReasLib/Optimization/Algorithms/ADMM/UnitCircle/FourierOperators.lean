@@ -163,7 +163,7 @@ theorem complexLp_zeroDelay {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
       ((α : ℂ) ^ j) * complexSequence α x a ((k : ℤ) - j)
     rw [complexSequence_nat, complexSequence_delay_nat]
     by_cases hj : j ≤ k
-    · simp only [zeroDelay, if_pos hj]
+    · simp only [zeroDelay, ite_eq_left hj]
       have hpow : α ^ k = α ^ j * α ^ (k - j) := by
         rw [← pow_add, Nat.add_sub_of_le hj]
       rw [hpow]
@@ -172,7 +172,7 @@ theorem complexLp_zeroDelay {m : ℕ} (α : ℝ) (x : ℕ → Fin m → ℝ)
   | negSucc k =>
     have hneg : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
     have hneg' : ¬ (0 : ℤ) ≤ Int.negSucc k - (j : ℤ) := by omega
-    simp only [complexSequence, extendZero, if_neg hneg, if_neg hneg', mul_zero]
+    simp only [complexSequence, extendZero, ite_eq_right hneg, ite_eq_right hneg', mul_zero]
 
 /-- The discounted bilateral first difference represents the zero-padded real first
 difference of a square-summable signal in each coordinate. -/

@@ -42,7 +42,7 @@ noncomputable def quotientEquivTensor (I : Ideal R) :
     (N ⧸ (I.map (algebraMap R S) • (⊤ : Submodule S N))) ≃ₗ[S]
       N ⊗[R] (R ⧸ I) :=
   (TensorProduct.quotTensorEquivQuotSMul N (I.map (algebraMap R S))).symm.trans <|
-    (TensorProduct.congr (Ideal.qoutMapEquivTensorQout (R := R) (S := S) (I := I))
+    (TensorProduct.congr (quotMapEquivTensorQuot (R := R) (S := S) (I := I))
       (LinearEquiv.refl S N)).trans <|
     (TensorProduct.comm S _ N).trans <|
     TensorProduct.AlgebraTensorModule.cancelBaseChange R S S N (R ⧸ I)

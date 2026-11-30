@@ -102,12 +102,12 @@ private theorem injective_app_of_mono {X Y : AlgebraicSpace S} (i : X ⟶ Y) [Mo
   let b' : ofOver T.unop ⟶ X := yonedaEquiv.symm b
   have hab' : a' ≫ i = b' ≫ i := by
     apply (yonedaEquiv (C := Over S) (X := T.unop) (F := Y.functorOfPoints)).injective
-    change yonedaEquiv
-      (NatTrans.vcomp ((yonedaEquiv (C := Over S) (X := T.unop)
-        (F := X.functorOfPoints)).symm a) i) = yonedaEquiv
-      (NatTrans.vcomp ((yonedaEquiv (C := Over S) (X := T.unop)
-        (F := X.functorOfPoints)).symm b) i)
-    simpa [yonedaEquiv] using hab
+    have ha := yonedaEquiv_comp (X := T.unop) (F := X.functorOfPoints)
+      (G := Y.functorOfPoints) a' i
+    have hb := yonedaEquiv_comp (X := T.unop) (F := X.functorOfPoints)
+      (G := Y.functorOfPoints) b' i
+    refine ha.trans (Eq.trans ?_ hb.symm)
+    simpa only [a', b', Equiv.apply_symm_apply] using hab
   have heq : a' = b' := (cancel_mono i).1 hab'
   have := congrArg
     (fun k : ofOver T.unop ⟶ X =>
@@ -133,9 +133,14 @@ private theorem exists_factor_of_schemePoints {B : AlgebraicSpace S} {X Y Z : Ov
       (fun k : Over.mk σ ⟶ Z =>
         (yonedaEquiv (C := Over S) (X := T.unop)
           (F := Z.left.functorOfPoints)) k.left) hy
-    change yonedaEquiv (NatTrans.vcomp y.left i.left) =
-      yonedaEquiv (NatTrans.vcomp (yonedaEquiv.symm x) f.left) at hy'
-    simpa [yonedaEquiv] using hy'
+    change yonedaEquiv ((y.left : yoneda.obj T.unop ⟶ Y.left.functorOfPoints) ≫ i.left) =
+      yonedaEquiv ((x' : yoneda.obj T.unop ⟶ X.left.functorOfPoints) ≫ f.left) at hy'
+    have hi := yonedaEquiv_comp (X := T.unop) (F := Y.left.functorOfPoints)
+      (G := Z.left.functorOfPoints) y.left i.left
+    have hf := yonedaEquiv_comp (X := T.unop) (F := X.left.functorOfPoints)
+      (G := Z.left.functorOfPoints) x' f.left
+    have hy_point := hi.symm.trans (hy'.trans hf)
+    simpa only [x', Equiv.apply_symm_apply] using hy_point
   choose g hg using lifts
   let φ : X.left ⟶ Y.left := {
     app := fun T => TypeCat.ofHom (g T)

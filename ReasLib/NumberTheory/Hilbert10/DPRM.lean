@@ -27,7 +27,7 @@ theorem REPred.dioph {n : ℕ} {R : (Fin n → ℕ) → Prop} (h : REPred R) :
   have h3 : Dioph {u : (Fin n ⊕ Unit) → ℕ |
       tupleCode (fun i => u (.inl i)) = u (.inr ())} := (expDioph_tupleCode_graph n).dioph
   refine ((h3.inter h2).ex_dioph).ext fun v => ?_
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Sum.elim_inl, Sum.elim_inr]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Sum.elim_inl, Sum.elim_inr]
   constructor
   · rintro ⟨x, hcode, hR⟩
     rw [← hcode] at hR

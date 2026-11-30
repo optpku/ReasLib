@@ -55,7 +55,7 @@ private theorem yonedaSigma_locallySurjective {C : Type*} [Category C]
   apply J.superset_covering _ (J.pullback_stable q hf)
   rintro W g ⟨Z, p, r, ⟨i⟩, h⟩
   refine ⟨(Sigma.ι (fun i ↦ yoneda.obj (Ti i)) i).app (op W) p, ?_⟩
-  have hfac := NatTrans.congr_app (Sigma.ι_desc (fun i ↦ yoneda.map (f i)) i) (op W)
+  have hfac := NatTrans.congr_app (Sigma.ι_comp_desc (fun i ↦ yoneda.map (f i)) i) (op W)
   exact (ConcreteCategory.congr_hom hfac p).trans h
 
 end AlgebraicGeometry.AlgebraicSpace.Blowup

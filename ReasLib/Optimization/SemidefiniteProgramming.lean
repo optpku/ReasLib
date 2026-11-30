@@ -475,7 +475,7 @@ lemma primalHomogenizedMapL2_apply
           Matrix.trace (C * z.fst.1) - α * z.snd) := by
   -- Transport the plain-product coordinate formula through the canonical `WithLp 2` equivalences.
   rw [primalHomogenizedMapL2]
-  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply]
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply]
   rw [primalHomogenizedMap_apply]
   rfl
 

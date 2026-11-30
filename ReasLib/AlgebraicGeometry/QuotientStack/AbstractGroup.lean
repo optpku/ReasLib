@@ -37,7 +37,7 @@ variable {S : Scheme.{u}} {G : Type u} [Group G] {X : AlgebraicSpace S}
 
 /-- The automorphism `ρ g` of `X`, as an automorphism of the fppf sheaf of points. -/
 def autSheaf (ρ : G →* Aut X) (g : G) : toSmallSheaf X ⟶ toSmallSheaf X :=
-  Sheaf.homEquiv.symm ((ρ g).hom : (toSmallSheaf X).obj ⟶ (toSmallSheaf X).obj)
+  Sheaf.homEquiv.symm ((ρ g).asIso.hom : (toSmallSheaf X).obj ⟶ (toSmallSheaf X).obj)
 
 -- Compare torsor isomorphisms after transporting along equality of the base maps.
 

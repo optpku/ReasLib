@@ -56,7 +56,7 @@ private lemma secondDerivativeBilinWithin_isSymm
         iteratedFDerivWithin ℝ 2 φ G x ![w, v] :=
     hsymm.iteratedFDerivWithin_cons (hG_open.uniqueDiffOn) hx
   simpa only [RingHom.id_apply,
-    bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv φ hG_open.uniqueDiffOn hx]
+    bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv (𝕜 := ℝ) φ hG_open.uniqueDiffOn hx]
     using hswap
 
 /-- At a parameter whose line point lies in the open domain, the derivative of the restriction

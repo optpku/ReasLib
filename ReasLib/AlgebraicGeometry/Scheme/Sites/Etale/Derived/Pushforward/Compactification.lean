@@ -85,13 +85,15 @@ variable [(((smallEtalePullback (Compactification.Of.ι P)).sheafPushforwardCont
   (HomologicalComplex.quasiIso
     (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Site-level adjunction `etaleRestriction ⊣ smallEtalePullback` along the
 compactification interior. -/
 def etaleInteriorSiteAdjunction :
     etaleRestriction (Compactification.Of.ι P) ⊣
       smallEtalePullback (Compactification.Of.ι P) :=
-  MorphismProperty.Over.mapPullbackAdj @Etale ⊤
-    (Compactification.Of.ι P) inferInstance trivial
+  MorphismProperty.Over.mapPullbackAdj (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤
+    (Compactification.Of.ι P) (inferInstance : AlgebraicGeometry.Etale (Compactification.Of.ι P))
+    trivial
 
 variable [HasRightDerivedFunctor
   (RightDerived.Cochain.toDerived

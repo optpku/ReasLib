@@ -26,6 +26,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.StalkRepresentation
 
+import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+
 @[expose] public section
 
 open CategoryTheory
@@ -52,18 +54,20 @@ def finiteEtaleToEtaleFunctor : FiniteEtale X ⥤ X.Etale where
 variable [HasWeakSheafify X.smallEtaleTopology (Type (u + 1))]
 variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (Type (u + 1))]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The small étale topology inherits native subcanonicity from the big pro-étale topology. -/
 instance smallEtaleTopology_subcanonical : X.smallEtaleTopology.Subcanonical := by
   letI : Scheme.etaleTopology.Subcanonical :=
     GrothendieckTopology.Subcanonical.of_le Scheme.etaleTopology_le_proetaleTopology
-  let G := MorphismProperty.Over.forget (@Etale) ⊤ X
-  letI : RepresentablyFlat G := flat_of_preservesFiniteLimits G
-  letI : G.IsContinuous X.smallEtaleTopology (Scheme.etaleTopology.over X) := by
-    rw [Functor.isContinuous_iff_coverPreserving]
-    exact Functor.coverPreserving_restrictedTopology G (Scheme.etaleTopology.over X)
+  letI : (Scheme.Etale.forget X).IsContinuous X.smallEtaleTopology
+      (Scheme.etaleTopology.over X) := by
+    let F := MorphismProperty.Over.forget (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ X
+    change F.IsContinuous (F.restrictedTopology (Scheme.etaleTopology.over X))
+      (Scheme.etaleTopology.over X)
+    letI : RepresentablyFlat F := flat_of_preservesFiniteLimits F
+    exact Functor.isContinuous_iff_coverPreserving.mpr (F.coverPreserving_restrictedTopology _)
   exact GrothendieckTopology.subcanonical_of_full_of_faithful
-    (MorphismProperty.Over.forget (@Etale) ⊤ X) X.smallEtaleTopology
-    (Scheme.etaleTopology.over X)
+    (Scheme.Etale.forget X) X.smallEtaleTopology (Scheme.etaleTopology.over X)
 
 variable [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1}]
 variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) AddCommGrpCat.{u + 1}]

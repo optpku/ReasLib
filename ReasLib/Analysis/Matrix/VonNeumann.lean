@@ -1069,15 +1069,23 @@ private lemma head_dilation_column_common_singular_vector_equations_euclidean
     ⟨hXuv, hXtu, hYuv, hYtu⟩
   constructor
   · -- Transport the matrix `mulVec` equation for `X` into Euclidean-space coordinates.
-    simpa [Matrix.toEuclideanLin_apply_piLp_toLp] using congrArg (WithLp.toLp 2) hXuv
+    simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+      WithLp.toLp_smul, Matrix.col_apply, finSumFinEquiv_apply_left,
+      finSumFinEquiv_apply_right] using congrArg (WithLp.toLp 2) hXuv
   · constructor
     · -- The transpose equation for `X` is transported in the same way.
-      simpa [Matrix.toEuclideanLin_apply_piLp_toLp] using congrArg (WithLp.toLp 2) hXtu
+      simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+        WithLp.toLp_smul, Matrix.col_apply, finSumFinEquiv_apply_left,
+        finSumFinEquiv_apply_right] using congrArg (WithLp.toLp 2) hXtu
     · constructor
       · -- The common right singular directions satisfy the Euclidean-space equation for `Y`.
-        simpa [Matrix.toEuclideanLin_apply_piLp_toLp] using congrArg (WithLp.toLp 2) hYuv
+        simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+          WithLp.toLp_smul, Matrix.col_apply, finSumFinEquiv_apply_left,
+          finSumFinEquiv_apply_right] using congrArg (WithLp.toLp 2) hYuv
       · -- The transpose equation for `Y` closes the Euclidean-form package.
-        simpa [Matrix.toEuclideanLin_apply_piLp_toLp] using congrArg (WithLp.toLp 2) hYtu
+        simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+          WithLp.toLp_smul, Matrix.col_apply, finSumFinEquiv_apply_left,
+          finSumFinEquiv_apply_right] using congrArg (WithLp.toLp 2) hYtu
 
 /-- Summing the squared norms of `Matrix.toEuclideanLin X` along any
 orthonormal basis of the domain recovers the Frobenius square trace `Tr(Xᵀ X)`. -/
@@ -1194,9 +1202,9 @@ private lemma scaled_active_head_block_inner_eq_ite
     · subst hij
       have hui' : dotProduct ui uj = (1 : ℝ) / 2 := by
         simpa [ui, uj] using! hui
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       nlinarith [hui']
-    · rw [if_neg hij] at hui ⊢
+    · rw [ite_eq_right hij] at hui ⊢
       have hui' : dotProduct ui uj = 0 := by
         simpa [ui, uj] using! hui
       nlinarith [hui']
@@ -1207,9 +1215,9 @@ private lemma scaled_active_head_block_inner_eq_ite
     · subst hij
       have hvi' : dotProduct vi vj = (1 : ℝ) / 2 := by
         simpa [vi, vj] using! hvi
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       nlinarith [hvi']
-    · rw [if_neg hij] at hvi ⊢
+    · rw [ite_eq_right hij] at hvi ⊢
       have hvi' : dotProduct vi vj = 0 := by
         simpa [vi, vj] using! hvi
       nlinarith [hvi']
@@ -1496,11 +1504,11 @@ private lemma active_head_coordinate_basis_extensions
       _ = eV (invV y) := by rw [hxy]
       _ = y.1 := by simp [hy]
   have htotalU :
-      Orthonormal ℝ ((Set.range eU).restrict totalU) := by
+      Orthonormal ℝ ((Set.range eU).domRestrict totalU) := by
     have hrestrict :
-        (Set.range eU).restrict totalU = fun x : Set.range eU ↦ uFamily (invU x) := by
+        (Set.range eU).domRestrict totalU = fun x : Set.range eU ↦ uFamily (invU x) := by
       funext x
-      rw [Set.restrict_apply]
+      rw [Set.domRestrict_apply]
       dsimp [totalU]
       split_ifs with hx
       · have hxsub : (⟨x.1, hx⟩ : Set.range eU) = x := by
@@ -1512,11 +1520,11 @@ private lemma active_head_coordinate_basis_extensions
     rw [hrestrict]
     simpa [Function.comp] using! huFamily.comp invU hinvU
   have htotalV :
-      Orthonormal ℝ ((Set.range eV).restrict totalV) := by
+      Orthonormal ℝ ((Set.range eV).domRestrict totalV) := by
     have hrestrict :
-        (Set.range eV).restrict totalV = fun x : Set.range eV ↦ vFamily (invV x) := by
+        (Set.range eV).domRestrict totalV = fun x : Set.range eV ↦ vFamily (invV x) := by
       funext x
-      rw [Set.restrict_apply]
+      rw [Set.domRestrict_apply]
       dsimp [totalV]
       split_ifs with hx
       · have hxsub : (⟨x.1, hx⟩ : Set.range eV) = x := by
@@ -2033,7 +2041,7 @@ private lemma singular_value_diagonal_entry_eq_zero_of_not_mem_active_range
       have hXzero : singular_value_function X ⟨j.1, hjlt⟩ = 0 := by
         by_contra hX
         exact hnot_active (Or.inl hX)
-      rw [dif_pos hij]
+      rw [dite_eq_left hij]
       have hindex :
           (⟨i.1, Nat.lt_min.mpr ⟨i.2, hij ▸ j.2⟩⟩ : Fin (min m n)) = ⟨j.1, hjlt⟩ := by
         apply Fin.ext
@@ -2056,7 +2064,7 @@ private lemma singular_value_diagonal_entry_eq_zero_of_not_mem_active_range
       have hYzero : singular_value_function Y ⟨j.1, hjlt⟩ = 0 := by
         by_contra hY
         exact hnot_active (Or.inr hY)
-      rw [dif_pos hij]
+      rw [dite_eq_left hij]
       have hindex :
           (⟨i.1, Nat.lt_min.mpr ⟨i.2, hij ▸ j.2⟩⟩ : Fin (min m n)) = ⟨j.1, hjlt⟩ := by
         apply Fin.ext
@@ -2139,7 +2147,7 @@ private lemma paired_column_basis_extension_columnwise_diagonalization
               singular_value_diagonal_matrix X (eU k) (eV k) =
                 singular_value_function X k.1 := by
             rw [singular_value_diagonal_matrix_apply]
-            rw [dif_pos hek]
+            rw [dite_eq_left hek]
             have hkindex :
                 (⟨(eU k).1, Nat.lt_min.mpr ⟨(eU k).2, hek ▸ (eV k).2⟩⟩ :
                   Fin (min m n)) = k.1 := by
@@ -2202,7 +2210,7 @@ private lemma paired_column_basis_extension_columnwise_diagonalization
               singular_value_diagonal_matrix Y (eU k) (eV k) =
                 singular_value_function Y k.1 := by
             rw [singular_value_diagonal_matrix_apply]
-            rw [dif_pos hek]
+            rw [dite_eq_left hek]
             have hkindex :
                 (⟨(eU k).1, Nat.lt_min.mpr ⟨(eU k).2, hek ▸ (eV k).2⟩⟩ :
                   Fin (min m n)) = k.1 := by
@@ -2437,7 +2445,11 @@ private lemma paired_column_extraction_from_common_ordered_dilation_basis
           singular_value_function Y i.1 • bV (eV i) := by
     -- Repackage the active equations in terms of the explicit head embeddings `eU` and `eV`.
     intro i
-    simpa [eU, eV] using hactive_columns i
+    have hu : eU i = ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_left m n)⟩ :=
+      Fin.ext (heU i)
+    have hv : eV i = ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_right m n)⟩ :=
+      Fin.ext (heV i)
+    simpa only [hu, hv] using hactive_columns i
   have hactive_sq_norms :
       ∀ i : common_active_singular_index_set X Y,
         ‖Matrix.toEuclideanLin X (bV (eV i))‖ ^ (2 : ℕ) =

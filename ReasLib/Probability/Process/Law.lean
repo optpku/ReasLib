@@ -20,13 +20,13 @@ variable {E : Type w} [MeasurableSpace E] {X : I → Ω → E}
 σ-algebra on its path space. -/
 theorem measurable_pathMap (hX : IsStochasticProcess X) :
     Measurable[mΩ] (fun ω t ↦ X t ω) :=
-  measurable_pi_lambda _ fun t ↦ hX.measurable t
+  Measurable.of_eval fun t ↦ hX.measurable t
 
 /-- The law of a stochastic process under `P` is the pushforward of `P` along its path map
 `ω ↦ (t ↦ X t ω)`. -/
 theorem hasLaw_pathMap (P : Measure Ω) (hX : IsStochasticProcess X) :
     HasLaw (fun ω t ↦ X t ω) (P.map (fun ω t ↦ X t ω)) P :=
-  ProbabilityTheory.hasLaw_map P hX.measurable_pathMap
+  ProbabilityTheory.hasLaw_map hX.measurable_pathMap.aemeasurable
 
 /-- For a finite measure `P` on a standard Borel space `Ω`, mapping `condExpKernel P 𝒢`
 along the path map of a stochastic process gives its regular conditional distribution given

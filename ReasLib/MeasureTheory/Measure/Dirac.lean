@@ -1,10 +1,13 @@
 module
 
-public import Mathlib.MeasureTheory.Measure.Dirac
+public import Mathlib.MeasureTheory.Measure.Dirac.Def
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import ReasLib.MeasureTheory.MeasurableSpace.Generate
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 

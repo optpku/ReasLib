@@ -7,7 +7,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 -/
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Linarith
 

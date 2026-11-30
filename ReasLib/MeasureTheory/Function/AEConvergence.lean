@@ -182,7 +182,7 @@ private lemma summable_measureReal_dist_events_of_summable_lpNorm
       μ {ω | ENNReal.ofReal ε ≤ ‖g ω‖ₑ} ≤
         (ENNReal.ofReal ε)⁻¹ ^ p.toReal * eLpNorm g p μ ^ p.toReal := by
     exact meas_ge_le_mul_pow_eLpNorm_enorm μ hp_ne_zero hp_ne_top
-      hMemLpSub.aestronglyMeasurable (by positivity) (by simp)
+      (by positivity) (by simp)
   have hEvent : {ω | ENNReal.ofReal ε ≤ ‖g ω‖ₑ} = {ω | ε ≤ |g ω|} := by
     ext ω
     change ENNReal.ofReal ε ≤ ‖g ω‖ₑ ↔ ε ≤ |g ω|
@@ -215,7 +215,7 @@ private lemma summable_measureReal_dist_events_of_summable_lpNorm
         simpa using
           (ENNReal.toReal_rpow (eLpNorm g p μ) (p.toReal)).symm
       _ = lpNorm g p μ ^ p.toReal := by
-        rw [toReal_eLpNorm hMemLpSub.aestronglyMeasurable]
+        rw [toReal_eLpNorm]
   -- Convert the ENNReal bound to a real-valued comparison so summability can be
   -- handled by `Summable.of_nonneg_of_le`.
   calc

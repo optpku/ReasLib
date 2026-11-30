@@ -361,5 +361,6 @@ theorem tensorInterchange_tmul
     exact (DirectSum.coeLinearMap_lof GN p x).symm
   simp [tensorInterchange, hMc, hNc, TensorProduct.gradedComm_of_tmul_of,
     Units.smul_def, TensorProduct.smul_tmul', TensorProduct.tmul_smul]
+  simp only [← hMc, ← hNc, LinearEquiv.apply_symm_apply]
 
 end WeilCohomology

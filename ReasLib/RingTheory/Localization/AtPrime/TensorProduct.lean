@@ -214,6 +214,10 @@ theorem sourceRight_eq_idealMap :
 diagram. -/
 noncomputable def leftTarget :
     pB.ResidueField →+* pD.ResidueField :=
+  letI : IsLocalHom (Edge.leftTarget (pB := pB) (pD := pD)) :=
+    Localization.isLocalHom_localRingHom (I := pB) pD
+      (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] C).toRingHom
+      (pD.over_def pB)
   IsLocalRing.ResidueField.map
     (Edge.leftTarget (pB := pB) (pD := pD))
 
@@ -283,9 +287,14 @@ theorem sourceTarget_eq_left :
   change IsLocalRing.ResidueField.map
     (Localization.AtPrime.TensorProduct.Edge.sourceTarget
       (pA := pA) (pB := pB) (pD := pD)) = _
-  simp only [Localization.AtPrime.TensorProduct.Edge.sourceTarget_eq_left,
-    IsLocalRing.ResidueField.map_comp]
-  rfl
+  letI : IsLocalHom (Edge.leftTarget (pB := pB) (pD := pD)) :=
+    Localization.isLocalHom_localRingHom (I := pB) pD
+      (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] C).toRingHom
+      (pD.over_def pB)
+  simp only [Localization.AtPrime.TensorProduct.Edge.sourceTarget_eq_left]
+  exact IsLocalRing.ResidueField.map_comp
+    (Edge.sourceLeft (pA := pA) (pB := pB))
+    (Edge.leftTarget (pB := pB) (pD := pD))
 
 /-- The named source-target residue map is also the right route in the
 residue-field square. -/
@@ -479,7 +488,9 @@ theorem leftTarget_isLocalHom :
       leftTarget (pB := pB) (pD := pD)
     IsLocalHom (algebraMap (Localization.AtPrime pB) (Localization.AtPrime pD)) := by
   dsimp
-  infer_instance
+  exact Localization.isLocalHom_localRingHom (I := pB) pD
+    (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] C).toRingHom
+    (pD.over_def pB)
 
 /-- The right-target scalar map between prime localizations is local. -/
 theorem rightTarget_isLocalHom :

@@ -42,13 +42,17 @@ noncomputable def reindexOne
 /-- The multiplication of a graded algebra sheaf transported along preservation of addition. -/
 noncomputable def reindexMul
     (𝒜 : GradedAlgebraSheaf 𝒪 κ) (φ : ι →+ κ) (U : Cᵒᵖ) (n m : ι) :
-    (𝒜 (φ n)).val.obj U →ₗ[𝒪.obj.obj U]
-      (𝒜 (φ m)).val.obj U →ₗ[𝒪.obj.obj U] (𝒜 (φ (n + m))).val.obj U :=
+    letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+      inferInstanceAs (CommRing (𝒪.obj.obj U))
+    (𝒜 (φ n)).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+      (𝒜 (φ m)).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (𝒜 (φ (n + m))).val.obj U :=
+  letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+    inferInstanceAs (CommRing (𝒪.obj.obj U))
   Eq.mp
     (congrArg
       (fun k : κ ↦
-        (𝒜 (φ n)).val.obj U →ₗ[𝒪.obj.obj U]
-          (𝒜 (φ m)).val.obj U →ₗ[𝒪.obj.obj U] (𝒜 k).val.obj U)
+        (𝒜 (φ n)).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+          (𝒜 (φ m)).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (𝒜 k).val.obj U)
       (φ.map_add n m).symm)
     (𝒜.mul U (φ n) (φ m))
 

@@ -53,7 +53,7 @@ private theorem scaled_jeffreysGenerator_ne_bot {y t : ℝ} (hy : 0 < y) :
     rw [jeffreysGenerator_apply_of_pos ht, ← EReal.coe_mul]
     exact EReal.coe_ne_bot _
   · -- In the nonpositive branch the kernel is `⊤`, and a positive finite weight preserves `⊤`.
-    rw [jeffreysGenerator, if_neg ht, EReal.coe_mul_top_of_pos hy]
+    rw [jeffreysGenerator, ite_eq_right ht, EReal.coe_mul_top_of_pos hy]
     simp
 
 /-- The positive-weighted scalar kernel written in perspective form
@@ -164,7 +164,7 @@ theorem jeffreysDivergence_eq_coordinatePerspectiveSum (N : ℕ) :
         intro h
         exact hx (fun i ↦ (h i).1)
       obtain ⟨i, hxi⟩ := not_forall.mp hx
-      rw [jeffreysDivergence, if_neg hxy]
+      rw [jeffreysDivergence, ite_eq_right hxy]
       rw [coordinatePerspectiveSum_apply_of_pos (Fin N) jeffreysGenerator x y hy]
       have hdiv_nonpos : x i / y i ≤ 0 := by
         exact div_nonpos_of_nonpos_of_nonneg (le_of_not_gt hxi) (hy i).le
@@ -173,7 +173,7 @@ theorem jeffreysDivergence_eq_coordinatePerspectiveSum (N : ℕ) :
       have hterm_top : term i x = ⊤ := by
         -- A nonpositive ratio lands in the `+∞` branch of the scalar kernel.
         dsimp only [term]
-        rw [jeffreysGenerator, if_neg (not_lt_of_ge hdiv_nonpos),
+        rw [jeffreysGenerator, ite_eq_right (not_lt_of_ge hdiv_nonpos),
           EReal.coe_mul_top_of_pos (hy i)]
       change ⊤ = ∑ j, term j x
       symm

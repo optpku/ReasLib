@@ -129,8 +129,24 @@ private def moduleSheafPullback_comp {A B C : Scheme.{u}} (p : B ⟶ A) (q : C �
       (smallEtalePullback (q ≫ p)).sheafPullback (ModuleCat.{u} Λ)
         A.smallEtaleTopology C.smallEtaleTopology :=
   let siteIso :
-      smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) :=
-    (MorphismProperty.Over.pullbackComp q p).symm
+      smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) := by
+    let etaleBaseChangeAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Etale.{u}) f := by
+      constructor
+      intro Z W f' g' g pb hp
+      exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
+        (P := @AlgebraicGeometry.Etale.{u}) pb hp
+    let etalePullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.HasPullbacksAlong (@AlgebraicGeometry.Etale.{u}) f := by
+      constructor
+      intro W g hg
+      infer_instance
+    letI := etaleBaseChangeAlong q
+    letI := etaleBaseChangeAlong p
+    letI := etalePullbacksAlong q
+    letI := etalePullbacksAlong p
+    exact (MorphismProperty.Over.pullbackComp (T := Scheme.{u})
+      (P := @AlgebraicGeometry.Etale.{u}) (Q := ⊤) q p (q ≫ p) rfl).symm
   Adjunction.leftAdjointCompIso
     ((smallEtalePullback p).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
       A.smallEtaleTopology B.smallEtaleTopology)

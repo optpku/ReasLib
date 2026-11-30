@@ -7,7 +7,7 @@ public import ReasLib.Analysis.Convex.Hessian.Operator
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 import ReasLib.Analysis.Calculus.Gradient.Add
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.FieldSimp

@@ -33,10 +33,10 @@ variable {R S : Cᵒᵖ ⥤ CommRingCat.{w}} (α : R ⟶ S)
 
 local instance sourceMonoidal :
     MonoidalCategory (PresheafOfModules.{w} (R ⋙ forget₂ CommRingCat RingCat)) :=
-  PresheafOfModules.monoidalCategory (R := R)
+  PresheafOfModulesOfCommRing.monoidalCategory (R := R)
 
 local instance targetMonoidal :
     MonoidalCategory (PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) :=
-  PresheafOfModules.monoidalCategory (R := S)
+  PresheafOfModulesOfCommRing.monoidalCategory (R := S)
 
 end PresheafOfModules.SameSiteTensorExtension

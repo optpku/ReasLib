@@ -8,7 +8,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 
 public import ReasLib.Optimization.NetworkFlow.Ohmic
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.ENNReal.BigOperators
+public import Mathlib.Basic.ENNReal.BigOperators
 
 public section
 

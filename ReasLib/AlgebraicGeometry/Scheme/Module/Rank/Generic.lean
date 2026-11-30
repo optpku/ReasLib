@@ -29,6 +29,9 @@ variable {X : Scheme.{u}} [IsIntegral X]
 dimension of its stalk at the generic point over the function field.
 The generic stalk ring is a field, canonically its own residue field. -/
 noncomputable def genericRank (F : X.Modules) : Cardinal.{u} :=
+  letI : Module X.functionField
+      (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf (genericPoint X)) :=
+    TopCat.Sheaf.ringSheafOfCommStalkModule (𝒪 := X.sheaf) F (genericPoint X)
   Module.rank X.functionField
     (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf (genericPoint X))
 

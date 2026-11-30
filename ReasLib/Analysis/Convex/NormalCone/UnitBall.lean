@@ -23,7 +23,7 @@ theorem normal_cone_closed_unit_ball_eq_if_dualNorm_le_apply (x : E) :
   by_cases hx : ‖x‖ ≤ 1
   · have hxB : x ∈ B := by
       simpa [B] using hx
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     ext y
     constructor
     · intro hy
@@ -54,6 +54,6 @@ theorem normal_cone_closed_unit_ball_eq_if_dualNorm_le_apply (x : E) :
       simpa using this
   · have hxball : x ∉ closedBall (0 : E) 1 := by
       simpa using hx
-    rw [normal_cone_eq_empty_of_not_mem (closedBall (0 : E) 1) hxball, if_neg hx]
+    rw [normal_cone_eq_empty_of_not_mem (closedBall (0 : E) 1) hxball, ite_eq_right hx]
 
 end

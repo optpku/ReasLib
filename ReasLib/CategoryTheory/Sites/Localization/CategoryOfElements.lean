@@ -40,7 +40,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The projection from the opposite category of elements of a presheaf to its base category. -/
 abbrev elementsOpProjection (P : Cᵒᵖ ⥤ Type v) : P.Elementsᵒᵖ ⥤ C :=
-  (CategoryOfElements.π P).leftOp
+  (Functor.Elements.π P).leftOp
 
 /-- The restricted topology on the opposite category of elements of a presheaf. -/
 abbrev elementsOpRestrictedTopology (J : GrothendieckTopology C) (P : Cᵒᵖ ⥤ Type v) :
@@ -51,7 +51,7 @@ abbrev elementsOpRestrictedTopology (J : GrothendieckTopology C) (P : Cᵒᵖ �
 presheaves over `P`. -/
 noncomputable abbrev elementsOpEquivOver (P : Cᵒᵖ ⥤ Type v) :
     P.Elementsᵒᵖᵒᵖ ⥤ Type v ≌ Over P :=
-  ((costructuredArrowYonedaEquivalence P).op.congrLeft).trans
+  ((Functor.Elements.costructuredArrowYonedaEquivalence P).op.congrLeft).trans
     (overEquivPresheafCostructuredArrow P).symm
 
 end Presheaf

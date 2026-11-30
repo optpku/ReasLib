@@ -75,9 +75,9 @@ private lemma retag_tag_mem_Icc (π : TaggedPrepartition I)
     (τ : Box ι → ι → ℝ) (hτ : ∀ J, τ J ∈ Box.Icc J) (J : Box ι) :
     (if J ∈ π.boxes then τ J else π.tag J) ∈ Box.Icc I := by
   by_cases hJ : J ∈ π.boxes
-  · rw [if_pos hJ]
+  · rw [ite_eq_left hJ]
     exact Box.le_iff_Icc.1 (π.le_of_mem' J hJ) (hτ J)
-  · rw [if_neg hJ]
+  · rw [ite_eq_right hJ]
     exact π.tag_mem_Icc J
 
 /-- Replace the tags of member boxes by prescribed points in their closed hulls, keeping
@@ -98,13 +98,13 @@ def retag (π : TaggedPrepartition I) (τ : Box ι → ι → ℝ)
 theorem retag_tag_of_mem (π : TaggedPrepartition I)
     (τ : Box ι → ι → ℝ) (hτ : ∀ J, τ J ∈ Box.Icc J) {J : Box ι}
     (hJ : J ∈ π) : (π.retag τ hτ).tag J = τ J := by
-  exact if_pos hJ
+  exact ite_eq_left hJ
 
 /-- Off the prepartition, retagging keeps the original tag. -/
 theorem retag_tag_of_not_mem (π : TaggedPrepartition I)
     (τ : Box ι → ι → ℝ) (hτ : ∀ J, τ J ∈ Box.Icc J) {J : Box ι}
     (hJ : J ∉ π) : (π.retag τ hτ).tag J = π.tag J := by
-  exact if_neg hJ
+  exact ite_eq_right hJ
 
 /-- If a tagged prepartition satisfies the Riemann base-set condition at constant radius
 `r / 2`, retagging it within its boxes gives the same condition at constant radius `r`. -/

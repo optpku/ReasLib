@@ -92,12 +92,13 @@ private lemma supporting_affine_map_of_strict_epigraph_separator
     have := hforall _ hε
     linarith
   let l : E →ₗ[ℝ] ℝ := ((-α⁻¹) • u : _ →L[ℝ] ℝ)
-  refine ⟨Set.restrict G l + const G (φ x₀ + α⁻¹ * u x₀), ?_, ?_⟩
+  refine ⟨domRestrict G l + const G (φ x₀ + α⁻¹ * u x₀), ?_, ?_⟩
   · -- The normalized affine map stays below `φ` on `G`.
     refine mem_affineMinorantsOn.2 ?_
     refine ⟨?_, l, φ x₀ + α⁻¹ * u x₀, rfl⟩
     intro y
-    simpa [l] using hle y
+    change l y + (φ x₀ + α⁻¹ * u x₀) ≤ φ y
+    simpa [l, smul_eq_mul] using hle y
   · -- The affine map was normalized to touch `φ` at `x₀`.
     change l x₀ + (φ x₀ + α⁻¹ * u x₀) = φ x₀
     simp [l, smul_eq_mul]
@@ -133,7 +134,7 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
       [ConvexOn ℝ I φ,
         ∀ x₀ : I, ∃ g ∈ affineMinorantsOn I φ, g x₀ = φ x₀,
         (affineMinorantsOn I φ).Nonempty ∧
-          sSup (affineMinorantsOn I φ) = Set.restrict I φ,
+          sSup (affineMinorantsOn I φ) = domRestrict I φ,
         ∃ g : ℕ → I → ℝ,
           (∀ n, g n ∈ affineMinorantsOn I φ) ∧
             ∀ x : I, Filter.Tendsto (fun n ↦ partialMax g n x) Filter.atTop (𝓝 (φ x))] := by
@@ -146,10 +147,10 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
     exact affineMinorantsOn_nonempty_and_sSup_eq_of_forall_contact hcontact
   tfae_have 3 → 4 := by
     intro hsup
-    have hIsLUB : IsLUB (affineMinorantsOn I φ) (Set.restrict I φ) := by
+    have hIsLUB : IsLUB (affineMinorantsOn I φ) (domRestrict I φ) := by
       rw [← hsup.2]
       refine isLUB_csSup hsup.1 ?_
-      exact ⟨Set.restrict I φ, fun g hg y ↦ (mem_affineMinorantsOn.mp hg).1 y⟩
+      exact ⟨domRestrict I φ, fun g hg y ↦ (mem_affineMinorantsOn.mp hg).1 y⟩
     obtain ⟨g, hg, hgSup⟩ := exists_seq_affineMinorantsOn_of_isLUB hsup.1 hIsLUB
     refine ⟨g, hg, ?_⟩
     intro x
@@ -159,7 +160,7 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
       exact (mem_affineMinorantsOn.mp (hg n)).1 x
     have hlim := tendsto_partialMax_atTop_ciSup g x hbddg
     have hxSup : (⨆ n, g n x) = φ x := by
-      simpa using congrFun hgSup x
+      simpa [domRestrict] using congrFun hgSup x
     simpa [hxSup] using hlim
   tfae_have 4 → 3 := by
     intro hseq
@@ -192,7 +193,7 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
             (𝓝 (sSup (affineMinorantsOn I φ) x)) :=
         tendsto_const_nhds
       have hle := le_of_tendsto_of_tendsto' (hconv x) hsSup_tendsto hpartial_le
-      simpa using hle
+      simpa [domRestrict] using hle
   tfae_have 3 → 1 := by
     intro hsup
     rw [ConvexOn]
@@ -201,14 +202,16 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
     have hz_mem : a • x + b • y ∈ I := hI_convex hx hy ha hb hab
     let z : I := ⟨a • x + b • y, hz_mem⟩
     have hz_eq : sSup (affineMinorantsOn I φ) z = φ (a • x + b • y) := by
-      simpa [z] using congrFun hsup.2 z
+      simpa [z, domRestrict] using congrFun hsup.2 z
     have hsSup_le : sSup (affineMinorantsOn I φ) z ≤ a * φ x + b * φ y := by
       rw [sSup_apply_eq_sSup_image]
       refine csSup_le (image_nonempty.mpr hsup.1) ?_
       rintro _ ⟨g, hg, rfl⟩
       rcases mem_affineMinorantsOn.mp hg with ⟨hminor, l, c, rfl⟩
-      have hx_le : l x + c ≤ φ x := by simpa using hminor ⟨x, hx⟩
-      have hy_le : l y + c ≤ φ y := by simpa using hminor ⟨y, hy⟩
+      have hx_le : l x + c ≤ φ x := by
+        simpa [domRestrict] using hminor ⟨x, hx⟩
+      have hy_le : l y + c ≤ φ y := by
+        simpa [domRestrict] using hminor ⟨y, hy⟩
       have h_aff : l (a • x + b • y) + c = a * (l x + c) + b * (l y + c) := by
         have hl : l (a • x + b • y) = a * l x + b * l y := by
           calc
@@ -229,6 +232,6 @@ theorem ConvexOn.tfae_supportingAffineMinorants {I : Set E} (hI_open : IsOpen I)
         rw [h_aff]
         exact add_le_add (mul_le_mul_of_nonneg_left hx_le ha)
           (mul_le_mul_of_nonneg_left hy_le hb)
-      simpa [z] using hineq
+      simpa [z, domRestrict] using hineq
     exact hz_eq.symm ▸ hsSup_le
   tfae_finish

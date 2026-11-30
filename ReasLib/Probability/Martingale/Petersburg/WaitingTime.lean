@@ -224,7 +224,7 @@ private theorem gain_integrable (n : ℕ) :
       IntegrableOn (fun _ : ℕ ↦ 1 - (2 : ℝ) ^ n) Aᶜ measure :=
     integrableOn_const (measure_ne_top measure Aᶜ) (by simp)
   rw [hEq]
-  exact Integrable.piecewise measurableSet_Iio hleft hright
+  exact Integrable.piecewise (measurableSet_Iio : MeasurableSet A).nullMeasurableSet hleft hright
 
 /-- The one-step increment of the Petersburg gain is `0` before
 time `n`, equals `2^n` at the atom `{n}`, and equals `-2^n` on the strict tail `{ω | n < ω}`. -/
@@ -432,7 +432,7 @@ theorem integrable_gain_sq
       IntegrableOn (fun _ : ℕ ↦ (1 - (2 : ℝ) ^ n) ^ 2) Aᶜ measure :=
     integrableOn_const (measure_ne_top measure Aᶜ) (by simp)
   rw [hEq]
-  exact Integrable.piecewise measurableSet_Iio hleft hright
+  exact Integrable.piecewise (measurableSet_Iio : MeasurableSet A).nullMeasurableSet hleft hright
 
 /-- Squaring the increment size `2^n` gives the normalized power
 `4^n`. -/
@@ -816,7 +816,8 @@ private theorem integrable_liftedComplement (n : ℕ) :
       IntegrableOn (fun _ : ULift.{u} ℕ ↦ (2 : ℝ) ^ n) Aᶜ liftedMeasure :=
     integrableOn_const (measure_ne_top liftedMeasure Aᶜ) (by simp)
   rw [hEq]
-  exact Integrable.piecewise (measurable_down measurableSet_Iio) hleft hright
+  have hA : MeasurableSet A := measurable_down (measurableSet_Iio (a := n))
+  exact Integrable.piecewise hA.nullMeasurableSet hleft hright
 
 /-- The lifted complement is a martingale for the lifted geometric measure and filtration. -/
 private theorem martingale_liftedComplement :
@@ -915,7 +916,7 @@ theorem exists_l1_bounded_martingale_not_tendstoInLp :
     intro n
     calc
       eLpNorm (X n) 1 μ = ENNReal.ofReal (∫ ω, ‖X n ω‖ ∂μ) := by
-        rw [eLpNorm_one_eq_lintegral_enorm]
+        rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable]
         exact (ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)).symm
       _ = ENNReal.ofReal (μ[X n]) := by
         refine congrArg ENNReal.ofReal ?_

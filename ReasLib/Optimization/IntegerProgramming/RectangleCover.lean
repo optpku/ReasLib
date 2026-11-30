@@ -176,14 +176,14 @@ theorem is_rectangle_matrix_iff_zero_one_and_rank_eq_one
       exact zero_ne_one (this.symm.trans hrank)
     have hrow_exists : ∃ i, R.row i ≠ 0 := by
       by_contra hrows
-      push_neg at hrows
+      push Not at hrows
       apply hmatrix_ne_zero
       ext i j
       simpa [Matrix.row] using congrArg (fun f : n → K ↦ f j) (hrows i)
     obtain ⟨i₀, hi₀⟩ := hrow_exists
     have hentry_exists : ∃ j, R i₀ j ≠ 0 := by
       by_contra hcols
-      push_neg at hcols
+      push Not at hcols
       apply hi₀
       ext j
       exact hcols j

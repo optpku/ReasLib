@@ -238,7 +238,8 @@ private lemma activeBaseStepEnergy_le
       exact MeasureTheory.le_hittingAfter
         (u := run.point) (s := Xᶜ) (n := 1) omega'
     have hdefaultLower : 1 ≤ (exitTime run X omega').untopD K := by
-      rw [WithTop.le_untopD_iff (fun _ ↦ hKOne)]
+      refine (WithTop.le_untopD_iff
+        (fun (_ : (exitTime run X omega' : WithTop ℕ) = ⊤) ↦ hKOne)).2 ?_
       exact hexitLower
     refine ⟨(Nat.le_min).2 ⟨hKOne, hdefaultLower⟩, min_le_left _ _, ?_⟩
     intro k hk
@@ -270,9 +271,9 @@ private lemma activeBaseStepEnergy_le
       have hk : k < K := Finset.mem_range.mp hkRange
       have hactive := (hprefixSpec omega').2.2 k hk
       by_cases hkPrefix : k < activePrefixLength omega'
-      · rw [Set.indicator_of_mem (hactive.mp hkPrefix), if_pos hkPrefix]
+      · rw [Set.indicator_of_mem (hactive.mp hkPrefix), ite_eq_left hkPrefix]
       · rw [Set.indicator_of_notMem
-          (fun hmem ↦ hkPrefix (hactive.mpr hmem)), if_neg hkPrefix]
+          (fun hmem ↦ hkPrefix (hactive.mpr hmem)), ite_eq_right hkPrefix]
     rw [hindicator]
     have hsubset :
         Finset.range (activePrefixLength omega') ⊆ Finset.range K :=
@@ -286,7 +287,7 @@ private lemma activeBaseStepEnergy_le
         (fun k _hkRange hkPrefix ↦ by
           have hkNotLt : ¬k < activePrefixLength omega' := by
             simpa only [Finset.mem_range] using hkPrefix
-          simp only [if_neg hkNotLt])
+          simp only [ite_eq_right hkNotLt])
     calc
       (∑ k ∈ Finset.range K,
           if k < activePrefixLength omega' then g k omega' else 0) =
@@ -296,7 +297,7 @@ private lemma activeBaseStepEnergy_le
       _ = ∑ k ∈ Finset.range (activePrefixLength omega'), g k omega' := by
         apply Finset.sum_congr rfl
         intro k hk
-        simp only [if_pos (Finset.mem_range.mp hk)]
+        simp only [ite_eq_left (Finset.mem_range.mp hk)]
   rw [hprefixSum omega (fun k omega' ↦ ‖run.baseStep k omega'‖ ^ 2),
     hprefixSum omega (fun k omega' ↦ ‖run.gradientError k omega'‖ ^ 2)]
   -- Survival through the last active index supplies the fixed-path invariant.

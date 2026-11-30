@@ -45,10 +45,7 @@ theorem slowGraphPJet (p : ℝ → ℝ) (P₃ P₄ : ℝ)
     (h_quartic : P₄ = -(9 / 5)) :
       (fun ε ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
       (fun ε ↦ ε ^ 5) := by
-  rw [h_cubic, h_quartic] at h_pJet
-  apply h_pJet.congr_left
-  intro ε
-  ring
+  simpa only [h_cubic, h_quartic, neg_mul, sub_eq_add_neg] using h_pJet
 
 /-- Substituting the fixed cubic and zero quartic coefficients into a
 fifth-order `h`-coordinate jet gives the fixed slow-graph `h`-coordinate jet. -/

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 

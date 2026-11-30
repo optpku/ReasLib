@@ -37,7 +37,7 @@ has a cokernel. -/
 theorem isIdempotentComplete_iff_idempotents_have_cokernels (C : Type u)
     [Category.{v} C] [Preadditive C] :
     IsIdempotentComplete C ↔
-      ∀ (Z : C) (p : End Z), p ≫ p = p → HasCokernel p := by
+      ∀ (Z : C) (p : Z ⟶ Z), p ≫ p = p → HasCokernel p := by
   constructor
   · intro h Z p hp
     have hk : HasKernel p.op :=
@@ -137,8 +137,8 @@ projection normal form are equivalent in a preadditive category. -/
 theorem karoubian_tfae :
     List.TFAE
       [ IsIdempotentComplete C
-      , ∀ (Z : C) (p : End Z), p ≫ p = p → HasCokernel p
-      , ∀ (Z : C) (p : End Z), p ≫ p = p →
+      , ∀ (Z : C) (p : Z ⟶ Z), p ≫ p = p → HasCokernel p
+      , ∀ (Z : C) (p : Z ⟶ Z), p ≫ p = p →
           ∃ (X Y : C) (_ : HasBinaryBiproduct X Y) (e : X ⊞ Y ≅ Z),
             p = e.inv ≫ biprod.snd ≫ biprod.inr ≫ e.hom
       ] := by

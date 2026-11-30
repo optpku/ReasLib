@@ -36,7 +36,8 @@ lemma int_mem_rat_hull_of_mem_real_hull
     calc
       (coeffR ᵥ* (M.map (Rat.castHom ℝ))) j
           = ∑ m : Fin s, coeffR m * (r m j) := by
-              simp [M, Matrix.vecMul, dotProduct, hidx]
+              simp only [M, Matrix.vecMul, dotProduct, Matrix.map, Matrix.of_apply,
+                Rat.coe_castHom, Rat.cast_intCast, hidx]
       _ = (∑ m : Fin s, coeffR m • r m) j := by
             simp [smul_eq_mul]
       _ = (fun j ↦ (z j : ℝ)) j := by

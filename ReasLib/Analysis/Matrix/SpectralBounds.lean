@@ -41,7 +41,7 @@ theorem toReal_spectralRadius_le_iff_order_bounds
       fun x hx ↦ (abs_le.mp (abs_le_bound x hx)).2⟩
   · rintro ⟨hτ, lower, upper⟩
     have radius_le : spectralRadius ℝ A ≤ ENNReal.ofReal τ := by
-      unfold spectralRadius
+      rw [spectralRadius_eq_of_unital]
       refine iSup_le fun x ↦ iSup_le fun hx ↦ ?_
       change ‖x‖ₑ ≤ ENNReal.ofReal τ
       rw [← ofReal_norm, Real.norm_eq_abs]
@@ -72,7 +72,7 @@ theorem mem_semidefiniteBounds_iff
     τ ∈ semidefiniteBounds X ↔
       0 ≤ τ ∧ -(τ • (1 : Matrix (Fin n) (Fin n) ℝ)) ≤ X.val ∧
         X.val ≤ τ • (1 : Matrix (Fin n) (Fin n) ℝ) := by
-  simp only [semidefiniteBounds, Set.mem_setOf_eq, mem_positiveSemidefiniteCone_iff,
+  simp only [semidefiniteBounds, Set.mem_ofPred_eq, mem_positiveSemidefiniteCone_iff,
     Submodule.coe_sub, Submodule.coe_add, Submodule.coe_smul, Matrix.le_iff, sub_neg_eq_add]
   rw [add_comm X.val]
   exact and_congr_right fun _ ↦ and_comm

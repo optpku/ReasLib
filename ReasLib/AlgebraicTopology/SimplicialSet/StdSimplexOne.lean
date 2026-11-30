@@ -8,6 +8,7 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplexOne
 public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.AlgebraicTopology.SimplexCategory.ToMkOne
 
 /-!
 # The standard simplicial one-simplex

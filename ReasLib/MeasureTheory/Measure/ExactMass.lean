@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.CDF
 public import ReasLib.MeasureTheory.Measure.Exhaustion
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -44,7 +45,9 @@ private lemma normalize_restrict_apply_eq_div
   change (νA.normalize : Measure E) B = μ (A ∩ B) / μ A
   have hmass0 : νA.mass ≠ 0 := (FiniteMeasure.mass_nonzero_iff νA).2 hνA0
   have hmass : (↑νA.mass : ℝ≥0∞) = μ A := by
-    simp [FiniteMeasure.ennreal_mass, νA]
+    rw [FiniteMeasure.ennreal_mass (μ := νA)]
+    change μ.restrict A Set.univ = μ A
+    exact Measure.restrict_apply_univ (μ := μ) A
   rw [νA.toMeasure_normalize_eq_of_nonzero hνA0, Measure.coe_nnreal_smul_apply,
     ENNReal.coe_inv hmass0, hmass, ENNReal.div_eq_inv_mul]
   congr 1

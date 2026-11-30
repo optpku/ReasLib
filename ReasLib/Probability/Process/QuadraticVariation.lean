@@ -185,20 +185,20 @@ lemma partitionSquareVariationSum_sub_fullSum_le_boundary
         simpa [hk] using Nat.succ_lt_succ (Finset.mem_range.mp hj)
       have hj_time : P n (j + 1) < T :=
         TimePartition.point_lt_time_of_lt_boundIndex P n (j + 1) T hj_succ_lt
-      rw [if_pos (le_of_lt hj_time)]
+      rw [ite_eq_left (le_of_lt hj_time)]
     by_cases hlast : P n (k + 1) ≤ T
     · have hlast_eq : P n (k + 1) = T := le_antisymm hlast hT_le_next
       have hlast_sq :
           (X (P n (k + 1)) - X (P n k)) ^ 2 =
             (X T - X (partitionPredecessorPoint P n T)) ^ 2 := by
         rw [hlast_eq, hboundary]
-      rw [hclipped, hfull, if_pos hlast, hlast_sq]
+      rw [hclipped, hfull, ite_eq_left hlast, hlast_sq]
       constructor
       · ring_nf
         norm_num
       · ring_nf
         nlinarith [sq_nonneg (X T - X (partitionPredecessorPoint P n T))]
-    · rw [hclipped, hfull, if_neg hlast, add_zero]
+    · rw [hclipped, hfull, ite_eq_right hlast, add_zero]
       constructor
       · ring_nf
         nlinarith [sq_nonneg (X T - X (partitionPredecessorPoint P n T))]

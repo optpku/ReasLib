@@ -73,17 +73,16 @@ set_option backward.privateInPublic true in
 object to the base change of `U` along the fibre inclusion `X_ȳ ⟶ X`. -/
 private def geometricFiberIdentityToBaseChange {U : Y.Etale}
     (x : (toSmallEtalePoint ybar).fiber.obj U) :
-    (MorphismProperty.Over.mk _ (𝟙 (pullback ybar.hom f)) inferInstance :
-        (pullback ybar.hom f).Etale) ⟶
+    globalEtale (pullback ybar.hom f) ⟶
       (smallEtalePullback (pullback.snd ybar.hom f)).obj
-        ((smallEtalePullback f).obj U) :=
-  MorphismProperty.Over.homMk
-    (pullback.lift (geometricFiberToBaseChange f ybar x) (𝟙 (pullback ybar.hom f))
-      (by
-        change geometricFiberToBaseChange f ybar x ≫ pullback.snd U.hom f =
-          𝟙 (pullback ybar.hom f) ≫ pullback.snd ybar.hom f
-        exact (pullback.lift_snd _ _ _).trans (Category.id_comp _).symm))
-    (by exact pullback.lift_snd _ _ _)
+        ((smallEtalePullback f).obj U) := by
+  refine (Scheme.Etale.forgetFullyFaithful (pullback ybar.hom f)).preimage ?_
+  refine CategoryTheory.Over.homMk
+    (pullback.lift (geometricFiberToBaseChange f ybar x) (𝟙 (pullback ybar.hom f)) (by
+      change geometricFiberToBaseChange f ybar x ≫ pullback.snd U.hom f =
+        𝟙 (pullback ybar.hom f) ≫ pullback.snd ybar.hom f
+      exact (pullback.lift_snd _ _ _).trans (Category.id_comp _).symm)) ?_
+  exact pullback.lift_snd _ _ _
 
 variable [IsSeparated f] [LocallyOfFiniteType f]
 

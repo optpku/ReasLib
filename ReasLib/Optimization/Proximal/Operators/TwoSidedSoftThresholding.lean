@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
-public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Tactic.Positivity
 
@@ -177,7 +177,7 @@ lemma abs_twoSidedSoftThreshold_apply_antitone
     have hmul :
         (((lam₁ * ω i : NNReal) : ℝ)) ≤ (((lam₂ * ω i : NNReal) : ℝ)) := by
       exact_mod_cast (show lam₁ * ω i ≤ lam₂ * ω i by
-        exact mul_le_mul_right' hle (ω i))
+        exact mul_le_mul_left hle (ω i))
     have hsub :
         |x i| - ((lam₂ * ω i : NNReal) : ℝ) ≤
           |x i| - ((lam₁ * ω i : NNReal) : ℝ) := by

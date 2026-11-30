@@ -17,7 +17,8 @@ namespace ProbabilityTheory
 
 /-- The one-step Bernoulli law on `Bool` with parameter `p`. -/
 noncomputable abbrev bernoulliBoolMeasure (p : NNReal) (hp_lt_one : p < 1) : Measure Bool :=
-  (PMF.bernoulli p hp_lt_one.le).toMeasure
+  bernoulliMeasure true false
+    (⟨(p : ℝ), ⟨p.coe_nonneg, (show (p : ℝ) ≤ 1 from hp_lt_one.le)⟩⟩ : unitInterval)
 
 /-- The canonical Bernoulli product law on `Bool^ℕ`. -/
 noncomputable abbrev bernoulliSequenceMeasure (p : NNReal) (hp_lt_one : p < 1) :
@@ -208,16 +209,54 @@ theorem measurable_rowSequenceWaitingTime : Measurable rowSequenceWaitingTime :=
   intro n
   exact measurableSet_rowSequenceWaitingTime_preimage_singleton n
 
+private theorem bernoulliBoolMeasure_apply_singleton {p : NNReal} (hp_lt_one : p < 1)
+    (b : Bool) :
+    bernoulliBoolMeasure p hp_lt_one {b} = ((_root_.cond b p (1 - p) : NNReal) : ENNReal) := by
+  classical
+  let q : unitInterval :=
+    ⟨(p : ℝ), ⟨p.coe_nonneg, (show (p : ℝ) ≤ 1 from hp_lt_one.le)⟩⟩
+  have hq : unitInterval.toNNReal q = p := rfl
+  have hq_symm : unitInterval.toNNReal (unitInterval.symm q) = 1 - p := by
+    apply Subtype.ext
+    change 1 - (p : ℝ) = ((1 - p : NNReal) : ℝ)
+    simp only [NNReal.coe_sub hp_lt_one.le, NNReal.coe_one]
+  change bernoulliMeasure true false q {b} = _
+  rw [bernoulliMeasure_apply q (measurableSet_singleton b)]
+  cases b <;> simp [hq, hq_symm]
+
+private theorem bernoulliSequenceMeasure_apply_initialCylinder {p : NNReal} (hp_lt_one : p < 1)
+    (n : ℕ) (x : Fin n → Bool) :
+    bernoulliSequenceMeasure p hp_lt_one {ω : ℕ → Bool | ∀ i : Fin n, ω i = x i} =
+      ∏ i : Fin n, bernoulliBoolMeasure p hp_lt_one {x i} := by
+  let t (i : ℕ) : Set Bool := if hi : i < n then {x ⟨i, hi⟩} else Set.univ
+  have hset :
+      {ω : ℕ → Bool | ∀ i : Fin n, ω i = x i} = Set.pi (↑(Finset.range n) : Set ℕ) t := by
+    ext ω
+    simp only [Set.mem_ofPred_eq, Set.mem_pi, Finset.mem_coe, Finset.mem_range]
+    constructor
+    · intro h i hi
+      simpa only [t, dite_eq_left hi, Set.mem_singleton_iff] using h ⟨i, hi⟩
+    · intro h i
+      simpa only [t, dite_eq_left i.is_lt, Set.mem_singleton_iff] using h i i.is_lt
+  have ht : ∀ i ∈ Finset.range n, MeasurableSet (t i) := by
+    intro i hi
+    simpa only [t, dite_eq_left (Finset.mem_range.mp hi)] using
+      (measurableSet_singleton (x ⟨i, Finset.mem_range.mp hi⟩))
+  change Measure.infinitePi (fun _ : ℕ ↦ bernoulliBoolMeasure p hp_lt_one) _ = _
+  rw [hset, Measure.infinitePi_pi _ ht, Finset.prod_range]
+  refine Finset.prod_congr rfl ?_
+  intro i _
+  simp only [t, dite_eq_left i.is_lt]
+
 /-- Under the Bernoulli product law, an all-false prefix of length `n`
 has mass `(1 - p)^n`. -/
 theorem bernoulliSequenceMeasure_rowFailurePrefixEvent {p : NNReal} (hp_lt_one : p < 1) (n : ℕ) :
     (bernoulliSequenceMeasure p hp_lt_one) (rowFailurePrefixEvent n) =
       ENNReal.ofReal (failurePrefixMass p n) := by
-  -- Apply the initial-cylinder formula to the constant all-false pattern.
-  simpa [bernoulliSequenceMeasure, bernoulliBoolMeasure, rowFailurePrefixEvent,
-    PMF.bernoulli_apply] using
-    (PMF.infinitePi_toMeasure_apply_initialCylinder (PMF.bernoulli p hp_lt_one.le) n
-      (fun _ : Fin n ↦ false))
+  rw [rowFailurePrefixEvent,
+    bernoulliSequenceMeasure_apply_initialCylinder hp_lt_one n (fun _ ↦ false)]
+  simp only [bernoulliBoolMeasure_apply_singleton, Bool.cond_false, Fin.prod_const,
+    failurePrefixMass, ENNReal.ofReal_coe_nnreal, ENNReal.coe_pow]
 
 /-- Under the Bernoulli product law, the finite waiting-time fiber at `n`
 has mass `p (1 - p)^n`. -/
@@ -226,19 +265,12 @@ theorem bernoulliSequenceMeasure_rowSequenceWaitingTime_singleton {p : NNReal}
     (bernoulliSequenceMeasure p hp_lt_one)
       {ω : ℕ → Bool | rowSequenceWaitingTime ω = (n : ℕ∞)} =
       ENNReal.ofReal (geometricMass p n) := by
-  -- Rewrite the fiber as the initial cylinder with `n` failures followed by one success.
-  rw [rowSequenceWaitingTime_preimage_singleton_coe]
-  calc
-    (bernoulliSequenceMeasure p hp_lt_one)
-        {ω : ℕ → Bool | ∀ i : Fin (n + 1), ω i = firstSuccessPattern n i}
-        = ∏ i : Fin (n + 1), PMF.bernoulli p hp_lt_one.le (firstSuccessPattern n i) := by
-            simpa [bernoulliSequenceMeasure, bernoulliBoolMeasure] using
-              (PMF.infinitePi_toMeasure_apply_initialCylinder (PMF.bernoulli p hp_lt_one.le) (n + 1)
-                (firstSuccessPattern n))
-    _ = ENNReal.ofReal (geometricMass p n) := by
-          rw [Fin.prod_univ_castSucc]
-          simp [firstSuccessPattern, geometricMass, failurePrefixMass, PMF.bernoulli_apply,
-            Fin.castSucc_ne_last, ENNReal.ofReal_coe_nnreal]
+  rw [rowSequenceWaitingTime_preimage_singleton_coe,
+    bernoulliSequenceMeasure_apply_initialCylinder hp_lt_one (n + 1) (firstSuccessPattern n),
+    Fin.prod_univ_castSucc]
+  simp only [firstSuccessPattern, Fin.castSucc_ne_last, ite_false, eq_self, ite_true,
+    bernoulliBoolMeasure_apply_singleton, Bool.cond_false, Bool.cond_true, Fin.prod_const,
+    geometricMass, failurePrefixMass, ENNReal.ofReal_coe_nnreal, ENNReal.coe_mul, ENNReal.coe_pow]
 
 end ProbabilityTheory
 
@@ -464,7 +496,7 @@ theorem iIndepFun_rowFirstSuccessWaitingTime_of_iIndepFun_bernoulliMatrix
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) {p : NNReal} (hp_pos : 0 < p)
     (hp_lt_one : p < 1) (X : ℕ → ℕ → Ω → Bool)
     (h_indep : iIndepFun (fun mn : ℕ × ℕ ↦ X mn.1 mn.2) P)
-    (h_bernoulli : ∀ m n, HasLaw (X m n) ((PMF.bernoulli p hp_lt_one.le).toMeasure) P) :
+    (h_bernoulli : ∀ m n, HasLaw (X m n) (bernoulliBoolMeasure p hp_lt_one) P) :
     iIndepFun (rowFirstSuccessWaitingTime X) P := by
   have hrow :
       iIndepFun (rowProcess X) P :=
@@ -485,7 +517,7 @@ theorem hasLaw_rowFirstSuccessWaitingTime_of_iIndepFun_bernoulliMatrix
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) {p : NNReal} (hp_pos : 0 < p)
     (hp_lt_one : p < 1) (X : ℕ → ℕ → Ω → Bool)
     (h_indep : iIndepFun (fun mn : ℕ × ℕ ↦ X mn.1 mn.2) P)
-    (h_bernoulli : ∀ m n, HasLaw (X m n) ((PMF.bernoulli p hp_lt_one.le).toMeasure) P) :
+    (h_bernoulli : ∀ m n, HasLaw (X m n) (bernoulliBoolMeasure p hp_lt_one) P) :
     ∀ m,
       HasLaw (rowFirstSuccessWaitingTime X m)
         (Measure.map (fun n : ℕ ↦ (n : ℕ∞))
@@ -510,7 +542,7 @@ theorem iIndepFun_and_hasLaw_rowFirstSuccessWaitingTime
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) {p : NNReal} (hp_pos : 0 < p)
     (hp_lt_one : p < 1) (X : ℕ → ℕ → Ω → Bool)
     (h_indep : iIndepFun (fun mn : ℕ × ℕ ↦ X mn.1 mn.2) P)
-    (h_bernoulli : ∀ m n, HasLaw (X m n) ((PMF.bernoulli p hp_lt_one.le).toMeasure) P) :
+    (h_bernoulli : ∀ m n, HasLaw (X m n) (bernoulliBoolMeasure p hp_lt_one) P) :
     iIndepFun (rowFirstSuccessWaitingTime X) P ∧
       ∀ m,
         HasLaw (rowFirstSuccessWaitingTime X m)

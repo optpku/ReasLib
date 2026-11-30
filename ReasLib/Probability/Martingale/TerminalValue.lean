@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Probability.Martingale.Convergence
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.Tactic.FieldSimp
 
 public section
 
@@ -41,62 +40,29 @@ omit [IsFiniteMeasure μ] in
 private theorem uniformIntegrable_add {f g : ℕ → Ω → ℝ}
     (hf : UniformIntegrable f 1 μ) (hg : UniformIntegrable g 1 μ) :
     UniformIntegrable (f + g) 1 μ := by
-  refine ⟨fun n ↦ (hf.aestronglyMeasurable n).add (hg.aestronglyMeasurable n), ?_, ?_⟩
-  · exact hf.unifIntegrable.add hg.unifIntegrable le_rfl
-      (fun n ↦ hf.aestronglyMeasurable n) (fun n ↦ hg.aestronglyMeasurable n)
-  · rcases hf.2.2 with ⟨Cf, hCf⟩
-    rcases hg.2.2 with ⟨Cg, hCg⟩
-    refine ⟨Cf + Cg, fun n ↦ ?_⟩
-    exact (eLpNorm_add_le (hf.aestronglyMeasurable n) (hg.aestronglyMeasurable n) le_rfl).trans
-      (add_le_add (hCf n) (hCg n))
+  refine ⟨hf.unifIntegrable.add hg.unifIntegrable le_rfl, ?_⟩
+  rcases hf.2 with ⟨Cf, hCf⟩
+  rcases hg.2 with ⟨Cg, hCg⟩
+  refine ⟨Cf + Cg, fun n ↦ ?_⟩
+  rw [Pi.add_apply, ENNReal.coe_add]
+  exact (eLpNorm_add_le le_rfl).trans (add_le_add (hCf n) (hCg n))
 
 omit [IsFiniteMeasure μ] in
 private theorem uniformIntegrable_smul (c : ℝ) {f : ℕ → Ω → ℝ}
     (hf : UniformIntegrable f 1 μ) :
     UniformIntegrable (c • f) 1 μ := by
-  refine ⟨fun n ↦ (hf.aestronglyMeasurable n).const_smul c, ?_, ?_⟩
-  · by_cases hc : c = 0
-    · -- The zero scalar collapses the process to the trivial uniformly integrable martingale.
-      subst hc
-      simpa only [zero_smul, Pi.zero_def] using
-        (uniformIntegrable_const (ι := ℕ) le_rfl ENNReal.one_ne_top
-          (MemLp.zero' : MemLp (fun _ : Ω ↦ (0 : ℝ)) 1 μ)).unifIntegrable
-    · -- Rescale the uniform-integrability estimates by `‖c‖`.
-      intro ε hε
-      obtain ⟨δ, hδpos, hδ⟩ :=
-        hf.unifIntegrable (ε := ε / ‖c‖) (div_pos hε (norm_pos_iff.2 hc))
-      refine ⟨δ, hδpos, fun n s hs hμs ↦ ?_⟩
-      have hsIndicator :
-          s.indicator ((c • f) n) = c • s.indicator (f n) := by
-        funext x
-        by_cases hx : x ∈ s
-        · simp [hx, Pi.smul_apply]
-        · simp [hx, Pi.smul_apply]
-      have hmul : ‖c‖ * (ε / ‖c‖) = ε := by
-        field_simp [hc]
-      calc
-        eLpNorm (s.indicator ((c • f) n)) 1 μ
-            = eLpNorm (c • s.indicator (f n)) 1 μ := by
-              rw [hsIndicator]
-        _ = ‖c‖ₑ * eLpNorm (s.indicator (f n)) 1 μ := by
-              rw [eLpNorm_const_smul]
-        _ ≤ ‖c‖ₑ * ENNReal.ofReal (ε / ‖c‖) := by
-              simpa [mul_comm] using mul_le_mul_left (hδ n s hs hμs) ‖c‖ₑ
-        _ = ENNReal.ofReal ε := by
-              rw [← ofReal_norm, ← ENNReal.ofReal_mul]
-              · rw [hmul]
-              · exact norm_nonneg _
-  · -- The uniform `L¹` bound scales linearly under scalar multiplication.
-    rcases hf.2.2 with ⟨C, hC⟩
+  refine ⟨unifIntegrable_iff.2 ?_, ?_⟩
+  · intro ε hε
+    obtain ⟨δ, hδpos, hδ⟩ :=
+      unifIntegrable_iff.1 hf.unifIntegrable (ε / ‖c‖ₑ)
+        (ENNReal.div_pos_iff.2 ⟨hε.ne', enorm_ne_top⟩)
+    refine ⟨δ, hδpos, fun n s hμs ↦ ?_⟩
+    rw [Pi.smul_apply, eLpNorm_const_smul]
+    exact ENNReal.mul_le_of_le_div' (hδ n s hμs)
+  · rcases hf.2 with ⟨C, hC⟩
     refine ⟨‖c‖₊ * C, fun n ↦ ?_⟩
-    calc
-      eLpNorm ((c • f) n) 1 μ = ‖c‖ₑ * eLpNorm (f n) 1 μ := by
-        rw [Pi.smul_apply, eLpNorm_const_smul]
-      _ ≤ ‖c‖ₑ * C := by
-        simpa [mul_comm] using mul_le_mul_left (hC n) ‖c‖ₑ
-      _ = ↑(‖c‖₊ * C) := by
-        rw [enorm_eq_nnnorm]
-        rfl
+    rw [Pi.smul_apply, eLpNorm_const_smul, enorm_eq_nnnorm, ENNReal.coe_mul]
+    exact mul_le_mul_right (hC n) (‖c‖₊ : ℝ≥0∞)
 
 /-- The real submodule of `L¹`-valued processes admitting a uniformly integrable
 `ℱ`-martingale representative. -/
@@ -157,14 +123,14 @@ theorem mem_uiMartingaleSubmodule_iff_exists_terminalValue (f : ℕ → Lp ℝ 1
   constructor
   · intro hf
     rcases hf with ⟨g, hgmart, hgui, hg⟩
-    rcases hgui.2.2 with ⟨R, hR⟩
+    rcases hgui.2 with ⟨R, hR⟩
     have hlimitMemLp : MemLp (ℱ.limitProcess g μ) 1 μ :=
       hgmart.submartingale.memLp_limitProcess hR
     -- Package the canonical limit process as a terminal `L¹(ℱ∞)` class.
     have hlimitAEMeas :
         AEStronglyMeasurable[⨆ n, ℱ n] (ℱ.limitProcess g μ) μ :=
       (MeasureTheory.Filtration.stronglyMeasurable_limitProcess
-        (f := g) (ℱ := ℱ) (μ := μ)).aestronglyMeasurable
+        (X := g) (𝓕 := ℱ) (P := μ)).aestronglyMeasurable
     have htoLpAEMeas :
         AEStronglyMeasurable[⨆ n, ℱ n]
           ((MemLp.toLp (ℱ.limitProcess g μ) hlimitMemLp : Lp ℝ 1 μ) : Ω → ℝ) μ :=

@@ -21,9 +21,9 @@ theorem positiveReciprocalExtension_apply (x : ℝ) :
     positiveReciprocalExtension x = if 0 < x then ((1 / x : ℝ) : WithTop ℝ) else ⊤ := by
   unfold positiveReciprocalExtension
   by_cases hx : 0 < x
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     exact fenchelPrimalExtension_apply_of_mem (show x ∈ Set.Ioi (0 : ℝ) from hx)
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     exact fenchelPrimalExtension_apply_of_not_mem (show x ∉ Set.Ioi (0 : ℝ) from hx)
 
 /-- A real point belongs to the effective domain of the extended reciprocal exactly when it is
@@ -79,7 +79,7 @@ theorem lowerSemicontinuous_positiveReciprocalExtension :
   | coe r =>
     rw [positiveReciprocalExtension_preimage_Ioi_coe]
     by_cases hr : r ≤ 0
-    · simpa only [if_pos hr] using (isOpen_univ : IsOpen (Set.univ : Set ℝ))
-    · simpa only [if_neg hr] using (isOpen_Iio : IsOpen (Set.Iio (1 / r)))
+    · simpa only [ite_eq_left hr] using (isOpen_univ : IsOpen (Set.univ : Set ℝ))
+    · simpa only [ite_eq_right hr] using (isOpen_Iio : IsOpen (Set.Iio (1 / r)))
 
 end WithTopConvexAnalysis

@@ -28,10 +28,10 @@ theorem submatrix_map_modTwo_two_smul_sub_one {m n : Type*} [DecidableEq m] [Dec
     Matrix.smul_apply, Int.zsmul_eq_mul, Matrix.one_apply]
   by_cases hab : a = b
   · subst b
-    simp only [if_true]
+    simp only [ite_true]
     exact intCast_two_mul_sub_eq_neg _ _
   · have hne : e a ≠ e b := fun h ↦ hab (e.injective h)
-    rw [if_neg hne, if_neg hab]
+    rw [ite_eq_right hne, ite_eq_right hab]
     exact intCast_two_mul_sub_eq_neg _ _
 
 /-- A finite square integer matrix that reduces to the negative identity modulo two has

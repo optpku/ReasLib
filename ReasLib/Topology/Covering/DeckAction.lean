@@ -24,7 +24,7 @@ namespace ContinuousMap
 /-- Automorphisms over the base of a continuous map act on its domain by evaluation. -/
 instance deckMulAction (p : C(E, B)) :
     MulAction (Aut (Over.mk (TopCat.ofHom p))) E where
-  smul α x := α.hom.left.hom x
+  smul α x := α.asIso.hom.left.hom x
   -- The identity automorphism evaluates to the identity self-map of `E`.
   one_smul x := by
     rfl
@@ -39,7 +39,7 @@ theorem apply_deck_smul
     (p : C(E, B)) (α : Aut (Over.mk (TopCat.ofHom p))) (x : E) :
     p (α • x) = p x := by
   -- Evaluate the commutative triangle `p ∘ α = p` at the chosen point `x`.
-  exact Over.topCatHom_mem_fiber α.hom (b := p x) ⟨x, rfl⟩
+  exact Over.topCatHom_mem_fiber α.asIso.hom (b := p x) ⟨x, rfl⟩
 
 /-- A continuous map is constant on orbits under its automorphisms over the base. -/
 -- Proof sketch: two points in the same orbit differ by applying some covering automorphism, and
@@ -67,12 +67,12 @@ def deckOrbitProjection (p : C(E, B)) :
 @[expose, reducible] noncomputable def deckFiberMulAction
     (p : C(E, B)) (e : E) :
     MulAction (Aut (Over.mk (TopCat.ofHom p))) (p ⁻¹' {p e}) where
-  smul α := IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun (p e) α.hom
+  smul α := IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun (p e) α.asIso.hom
   one_smul x :=
     congrFun (IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun_id (p := p) (p e)) x
   mul_smul α β x :=
     congrFun (IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun_comp (p := p)
-      (p e) β.hom α.hom) x
+      (p e) β.asIso.hom α.asIso.hom) x
 
 /-- The underlying point of a restricted deck translate is the total-space translate. -/
 @[simp] theorem deckFiberMulAction_smul_val (p : C(E, B)) (e : E)
@@ -126,7 +126,7 @@ theorem fundamentalGroupoidFiberEquiv_deck_smul
     hp.fundamentalGroupoidMapFiberEquiv (p e)
         (Functor.IsCovering.mapOfCoveringsToFiberFun
           (mk (p e))
-          (hp.toFundamentalGroupoidCoveringHom hp α.hom)
+          (hp.toFundamentalGroupoidCoveringHom hp α.asIso.hom)
           x) =
       (p.deckFiberMulAction e).smul α (hp.fundamentalGroupoidMapFiberEquiv (p e) x) := by
   -- Both constructions evaluate the same deck transformation on the underlying point of the
@@ -145,7 +145,7 @@ private theorem fiberPointSubgroup_eq_of_deck_smul
   let ξ₀ : hp.fundamentalGroupoidMap.Fiber (mk (p e)) :=
     (hp.fundamentalGroupoidMapFiberEquiv (p e)).symm ⟨e, rfl⟩
   let σ := Functor.IsCovering.mapOfCoveringsToFiberFun (mk (p e))
-    (hp.toFundamentalGroupoidCoveringHom hp α.hom)
+    (hp.toFundamentalGroupoidCoveringHom hp α.asIso.hom)
   have hσ : Function.Bijective σ := by
     let equiv := hp.fundamentalGroupoidMapFiberEquiv (p e)
     have hcomp : equiv ∘ σ = (p.deckFiberMulAction e).smul α ∘ equiv :=
@@ -171,7 +171,7 @@ private theorem fiberPointSubgroup_eq_of_deck_smul
     _ = stabilizer ξ₀ :=
       @stabilizer_eq_of_equivariant_bijective _ _ _ action σ hσ
         (Functor.IsCovering.mapOfCoveringsToFiberFun_comm hq hq (mk (p e))
-          (hp.toFundamentalGroupoidCoveringHom hp α.hom)) ξ₀
+          (hp.toFundamentalGroupoidCoveringHom hp α.asIso.hom)) ξ₀
     _ = fiberPointSubgroup ξ₀ :=
       (Functor.IsCovering.mapVertexGroup_range_eq_fiberTranslation_stabilizer hq ξ₀).symm
 
@@ -219,12 +219,12 @@ theorem normal_fundamentalGroup_map_range_of_deckPretransitive
     exact hnormal
   constructor
   intro n hn g
-  have hn' : n.toPath ∈ (hp.fundamentalGroupoidMap.mapVertexGroup (mk e)).range := by
-    obtain ⟨loop, hloop⟩ := hn
-    exact ⟨loop.toPath, hloop⟩
+  have hn' : n.toPath ∈ (hp.fundamentalGroupoidMap.mapVertexGroup (mk e)).range :=
+    (hp.mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range e n).mp hn
   -- End multiplication reverses categorical composition, so use inverse conjugation.
   obtain ⟨loop, hloop⟩ := Subgroup.Normal.conj_mem' hnormal' n.toPath hn' g.toPath
-  refine ⟨loop, ?_⟩
+  refine ⟨FundamentalGroup.fromArrow loop, ?_⟩
+  apply End.ext
   change (FundamentalGroupoid.map p).map loop =
     Groupoid.inv g.toArrow ≫ (n.toArrow ≫ g.toArrow)
   exact hloop.trans (Category.assoc _ _ _)
@@ -234,7 +234,7 @@ matches lifting the same base path from the translated starting point. -/
 private theorem deck_smul_liftPath_endpoint
     (hp : IsPathConnectedCoveringMap p) (α : Aut (Over.mk (TopCat.ofHom p)))
     {b₀ b₁ : B} (γ : Path b₀ b₁) (x : p ⁻¹' {b₀}) :
-    α.hom.left.hom (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm) 1) =
+    α.asIso.hom.left.hom (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm) 1) =
       hp.isCoveringMap.liftPath γ (α • x.1)
         (by
           rw [p.apply_deck_smul α x.1]
@@ -243,7 +243,7 @@ private theorem deck_smul_liftPath_endpoint
     rw [p.apply_deck_smul α x.1]
     exact γ.source.trans x.2.symm
   have hLiftEq :
-      α.hom.left.hom.comp (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm)) =
+      α.asIso.hom.left.hom.comp (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm)) =
         hp.isCoveringMap.liftPath γ (α • x.1) hxα := by
     -- Both lifts project to `γ` and start at the translated point, so uniqueness identifies them.
     apply (hp.isCoveringMap.eq_liftPath_iff' hxα).2
@@ -253,10 +253,10 @@ private theorem deck_smul_liftPath_endpoint
         (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm) t)).trans
         (congr_fun (hp.isCoveringMap.liftPath_lifts γ x.1 (γ.source.trans x.2.symm)) t)
     · calc
-        (α.hom.left.hom.comp (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm))) 0 =
-            α.hom.left.hom ((hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm)) 0) := by
+        (α.asIso.hom.left.hom.comp (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm))) 0 =
+            α.asIso.hom.left.hom ((hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm)) 0) := by
               rfl
-        _ = α.hom.left.hom x.1 := by
+        _ = α.asIso.hom.left.hom x.1 := by
               rw [hp.isCoveringMap.liftPath_zero]
         _ = α • x.1 := by
               rfl
@@ -286,15 +286,15 @@ private theorem deck_smul_fiberTranslationMap
   apply Subtype.ext
   -- Rewrite both fiber translations to lifted-path endpoints and then compare those endpoints.
   change (hp.fiberTranslationMap (fromPath (.mk γ)) xα).1 =
-    α.hom.left.hom (hp.fiberTranslationMap (fromPath (.mk γ)) x).1
+    α.asIso.hom.left.hom (hp.fiberTranslationMap (fromPath (.mk γ)) x).1
   calc
     ↑(hp.fiberTranslationMap (fromPath (Path.Homotopic.Quotient.mk γ)) xα) =
         hp.isCoveringMap.liftPath γ xα.1 (γ.source.trans xα.2.symm) 1 := by
           simpa using congrArg Subtype.val hleft
-    _ = α.hom.left.hom (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm) 1) := by
+    _ = α.asIso.hom.left.hom (hp.isCoveringMap.liftPath γ x.1 (γ.source.trans x.2.symm) 1) := by
           exact (deck_smul_liftPath_endpoint hp α γ x).symm
-    _ = α.hom.left.hom (hp.fiberTranslationMap (fromPath (Path.Homotopic.Quotient.mk γ)) x).1 := by
-          simpa using congrArg (fun z => α.hom.left.hom z) (congrArg Subtype.val hright).symm
+    _ = α.asIso.hom.left.hom (hp.fiberTranslationMap (fromPath (Path.Homotopic.Quotient.mk γ)) x).1 := by
+          simpa using congrArg (fun z => α.asIso.hom.left.hom z) (congrArg Subtype.val hright).symm
 
 /-- Fiber translation along a groupoid morphism and then back along
 its inverse returns the original point of the fiber. -/
@@ -352,7 +352,9 @@ theorem deckOrbitRel_iff
     obtain ⟨α, hα⟩ := htrans.exists_smul_eq y₀ x₀
     have hα' : ⟨α • y₀.1, by
           simpa [y₀.2] using (p.apply_deck_smul α y₀.1).trans y₀.2⟩ = x₀ := by
-      exact hα
+      apply Subtype.ext
+      exact (ContinuousMap.deckFiberMulAction_smul_val p e α y₀).symm.trans
+        (congrArg Subtype.val hα)
     have hpush := deck_smul_fiberTranslationMap hp α f y₀
     rw [hα'] at hpush
     have hpush : hp.fiberTranslationMap f x₀ =
@@ -487,7 +489,7 @@ theorem universalCoverDeckContinuousConstSMul
   -- Transport continuity of the corresponding deck transformation along the universal-cover
   -- automorphism/fundamental-group identification.
   simpa [universalCoverDeck_smul_def] using!
-    ((((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ).hom.left.hom).continuous :
+    ((((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ).asIso.hom.left.hom).continuous :
       Continuous fun x : E =>
         ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ) • x)
 
@@ -508,12 +510,12 @@ theorem universalCoverDeck_isCancelSMul
   let α₂ : Aut (Over.mk (TopCat.ofHom p)) :=
     (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ₂
   have hα :
-      α₁.hom.left.hom x = α₂.hom.left.hom x := by
+      α₁.asIso.hom.left.hom x = α₂.asIso.hom.left.hom x := by
     simpa [α₁, α₂, universalCoverDeck_smul_def] using! hγ
   let x₀ : p ⁻¹' {p x} := ⟨x, rfl⟩
-  let y₀ : p ⁻¹' {p x} := ⟨α₁.hom.left.hom x, by
-    have hproj : p (α₁.hom.left.hom x) = p x := by
-      have hcomm := congrArg (fun f : TopCat.of E ⟶ TopCat.of B => f.hom x) (Over.w α₁.hom)
+  let y₀ : p ⁻¹' {p x} := ⟨α₁.asIso.hom.left.hom x, by
+    have hproj : p (α₁.asIso.hom.left.hom x) = p x := by
+      have hcomm := congrArg (fun f : TopCat.of E ⟶ TopCat.of B => f.hom x) (Over.w α₁.asIso.hom)
       simpa [ContinuousMap.comp_apply] using! hcomm
     simpa [x₀] using hproj⟩
   have hbot : (FundamentalGroup.mapOfEq (f := p) (x := x) (y := p x) rfl).range = ⊥ :=
@@ -532,14 +534,15 @@ theorem universalCoverDeck_isCancelSMul
     (IsPathConnectedCoveringMap.existsUnique_coveringSpaceMorphism_iff_fundamentalGroup_range_le
       hp.isPathConnectedCoveringMap hp.isPathConnectedCoveringMap (p x) x₀ y₀).2 hsub with
     ⟨h₀, hh₀, huniq⟩
-  have hα₁ : α₁.hom.left.hom x = y₀.1 := rfl
-  have hα₂ : α₂.hom.left.hom x = y₀.1 := by
+  have hα₁ : α₁.asIso.hom.left.hom x = y₀.1 := rfl
+  have hα₂ : α₂.asIso.hom.left.hom x = y₀.1 := by
     simpa [y₀] using hα.symm
-  have hEq : α₁.hom = α₂.hom := by
-    exact (huniq α₁.hom hα₁).trans (huniq α₂.hom hα₂).symm
+  have hEq : α₁.asIso.hom = α₂.asIso.hom := by
+    exact (huniq α₁.asIso.hom hα₁).trans (huniq α₂.asIso.hom hα₂).symm
   have hIso : α₁ = α₂ := by
+    apply Aut.ext
     apply CategoryTheory.Iso.ext
-    simpa using hEq
+    exact hEq
   have hγeq := congrArg (coveringSpaceAutMulEquivFundamentalGroup hp e) hIso
   simpa [α₁, α₂] using hγeq
 

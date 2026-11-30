@@ -186,9 +186,10 @@ fraction to its quotient class. -/
 theorem colimitTypeToHom.apply_fractionToColimitType
     (W : MorphismProperty C) (X Y : C) (z : W.LeftFraction X Y) :
     colimitTypeToHom W X Y (fractionToColimitType W X Y z) = Hom.mk z := by
-  cases z
+  obtain ⟨f, s, hs⟩ := z
   simp [fractionToColimitType, fraction]
-  rfl
+  change Hom.mk (LeftFraction.mk (𝟙 X ≫ f) s hs) = Hom.mk (LeftFraction.mk f s hs)
+  rw [Category.id_comp]
 
 /-- Related left fractions determine the same canonical colimit representative. -/
 theorem fractionToColimitType_eq_of_rel (W : MorphismProperty C) (X Y : C)

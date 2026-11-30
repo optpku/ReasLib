@@ -541,7 +541,7 @@ lemma norm_smooth_approximation_is_l_smooth_on :
         Set.univ
         (1 * ‖Aμ‖₊ ^ (2 : ℕ)) := by
     -- Proposition 5.7 supplies the base profile, and the dilation contributes `‖Aμ‖²`.
-    simpa [Aμ, ContinuousLinearMap.smul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
+    simpa [Aμ, smul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
       is_l_smooth_on.precompose_continuousAffineMap
         (φ := Aμ.toContinuousAffineMap)
         (L := 1)

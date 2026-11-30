@@ -36,7 +36,7 @@ block. -/
     change (if j.castSucc < i.succ then (x (k + 1)).ofLp j else (x k).ofLp j) =
       if j < i then (x (k + 1)).ofLp j else
         Function.update (fun j ↦ (x k).ofLp j) i ((x (k + 1)).ofLp i) j
-    rw [if_pos hcut, if_pos hji]
+    rw [ite_eq_left hcut, ite_eq_left hji]
   · by_cases h : j = i
     · subst j
       change (if i.castSucc < i.succ then (x (k + 1)).ofLp i else (x k).ofLp i) =
@@ -50,7 +50,7 @@ block. -/
       change (if j.castSucc < i.succ then (x (k + 1)).ofLp j else (x k).ofLp j) =
         if j < i then (x (k + 1)).ofLp j else
           Function.update (fun j ↦ (x k).ofLp j) i ((x (k + 1)).ofLp i) j
-      rw [if_neg hcut, if_neg hji]
+      rw [ite_eq_right hcut, ite_eq_right hji]
       simp [Function.update, h]
 
 /-- The coordinates of a mixed auxiliary state follow its defining earlier-next/later-current rule. -/
@@ -96,7 +96,7 @@ theorem alternating_minimization_auxiliary_iterate_succ_eq_add_single
       change (if j.castSucc < i.succ then (x (k + 1)).ofLp j else (x k).ofLp j) =
         (if j.castSucc < i.castSucc then (x (k + 1)).ofLp j else (x k).ofLp j) +
           (block_single i ((x (k + 1)).ofLp i - (x k).ofLp i)) j
-      rw [if_pos hsucc, if_pos hpred]
+      rw [ite_eq_left hsucc, ite_eq_left hpred]
       simp [block_single, h]
     · have hij : i < j := lt_of_le_of_ne (le_of_not_gt hji) (Ne.symm h)
       have hsucc : ¬ j.castSucc < i.succ := by
@@ -108,7 +108,7 @@ theorem alternating_minimization_auxiliary_iterate_succ_eq_add_single
       change (if j.castSucc < i.succ then (x (k + 1)).ofLp j else (x k).ofLp j) =
         (if j.castSucc < i.castSucc then (x (k + 1)).ofLp j else (x k).ofLp j) +
           (block_single i ((x (k + 1)).ofLp i - (x k).ofLp i)) j
-      rw [if_neg hsucc, if_neg hpred]
+      rw [ite_eq_right hsucc, ite_eq_right hpred]
       simp [block_single, h]
 
 end

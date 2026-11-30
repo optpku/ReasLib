@@ -79,7 +79,7 @@ lemma prox_indicatorTop_add_eq_argmin (A B : Set E) (t : ℝ) (U : E)
   obtain ⟨W, hW⟩ := h
   ext V
   rw [mem_prox_iff, objective_indicatorTop_add, isMinOn_univ_iff,
-    Set.mem_setOf_eq, isMinOn_iff]
+    Set.mem_ofPred_eq, isMinOn_iff]
   constructor
   · intro hMin
     by_cases hV : V ∈ A ∩ B

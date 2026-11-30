@@ -128,7 +128,7 @@ theorem conjugate_extendedCgf_expMeasure_eq
     conjugate_function_primal (Λ(id; expMeasure θ)) x =
       if 0 < x then ((θ * x - Real.log (θ * x) - 1 : ℝ) : EReal) else ⊤ := by
   by_cases hx : 0 < x
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     apply le_antisymm
     · rw [conjugate_function_primal_real_apply]
       refine sSup_le ?_
@@ -175,7 +175,7 @@ theorem conjugate_extendedCgf_expMeasure_eq
         le_sSup hmem
       rw [hEval] at hsSup
       exact hsSup
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     exact conjugate_extendedCgf_expMeasure_eq_top_of_nonpos hθ (le_of_not_gt hx)
 
 -- Proof sketch: on `(0, ∞)`, differentiate `x ↦ θ x - log (θ x) - 1` and solve
@@ -186,7 +186,7 @@ theorem conjugate_extendedCgf_expMeasure_eq_zero_iff {θ x : ℝ} (hθ : 0 < θ)
     conjugate_function_primal (Λ(id; expMeasure θ)) x = 0 ↔ x = 1 / θ := by
   rw [conjugate_extendedCgf_expMeasure_eq hθ]
   by_cases hx : 0 < x
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     constructor
     · intro hRate
       have hθx_pos : 0 < θ * x := mul_pos hθ hx
@@ -208,7 +208,7 @@ theorem conjugate_extendedCgf_expMeasure_eq_zero_iff {θ x : ℝ} (hθ : 0 < θ)
         field_simp [hθ.ne']
       rw [hmul]
       norm_num
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     constructor
     · intro hTop
       exfalso

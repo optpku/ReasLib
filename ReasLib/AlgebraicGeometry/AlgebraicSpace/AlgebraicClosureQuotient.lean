@@ -48,29 +48,31 @@ theorem cover_hom : cover.hom = FieldExtension.specMap ℚ algebraicQ := rfl
 
 /-- Every Galois automorphism of the covering spectrum lies over the rational spectrum. -/
 theorem action_w (σ : gal) :
-    (FieldExtension.Galois.specAut σ).hom ≫ cover.hom = cover.hom :=
+    (FieldExtension.Galois.specAut σ).asIso.hom ≫ cover.hom = cover.hom :=
   FieldExtension.Galois.baseAut_over ℚ algebraicQ σ⁻¹
 
 /-- The absolute Galois action on the covering spectrum uses inverse field automorphisms. -/
 def action : gal →* Aut cover where
-  toFun σ := Over.isoMk (FieldExtension.Galois.specAut σ) (action_w σ)
+  toFun σ := Aut.of (Over.isoMk (FieldExtension.Galois.specAut σ).asIso (action_w σ))
   map_one' := by
     apply Aut.ext
+    apply Iso.ext
     apply Over.OverMorphism.ext
-    change (FieldExtension.Galois.specAut (1 : gal)).hom = 𝟙 _
-    exact congrArg Iso.hom
+    change (FieldExtension.Galois.specAut (1 : gal)).asIso.hom = 𝟙 _
+    exact congrArg (fun e : Aut (Spec (CommRingCat.of algebraicQ)) => e.asIso.hom)
       (map_one (FieldExtension.Galois.specAut (k := ℚ) (k' := algebraicQ)))
   map_mul' σ τ := by
     apply Aut.ext
+    apply Iso.ext
     apply Over.OverMorphism.ext
-    change (FieldExtension.Galois.specAut (σ * τ)).hom =
-      (FieldExtension.Galois.specAut τ).hom ≫ (FieldExtension.Galois.specAut σ).hom
-    exact congrArg Iso.hom
+    change (FieldExtension.Galois.specAut (σ * τ)).asIso.hom =
+      (FieldExtension.Galois.specAut τ).asIso.hom ≫ (FieldExtension.Galois.specAut σ).asIso.hom
+    exact congrArg (fun e : Aut (Spec (CommRingCat.of algebraicQ)) => e.asIso.hom)
       (map_mul (FieldExtension.Galois.specAut (k := ℚ) (k' := algebraicQ)) σ τ)
 
 /-- The underlying spectrum map of a Galois element is induced by its inverse. -/
 theorem action_hom (σ : gal) :
-    (action σ).hom.left = FieldExtension.Galois.baseAut ℚ algebraicQ σ⁻¹ := rfl
+    (action σ).asIso.hom.left = FieldExtension.Galois.baseAut ℚ algebraicQ σ⁻¹ := rfl
 
 /-- The identity Galois element acts as the identity automorphism of the cover. -/
 theorem action_one : action 1 = 1 := action.map_one

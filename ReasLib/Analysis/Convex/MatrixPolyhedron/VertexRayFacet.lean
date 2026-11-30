@@ -743,7 +743,7 @@ private lemma projected_selected_row_mem_faceSet_direction
                 (lifted_vertex_ray_matrix Vᵀ Rᵀ).transpose (I k0) s.castSucc) =
             Vᵀ i - Vᵀ i0 := by
         ext s
-        simp [hIt, hk0, lifted_vertex_ray_matrix, Fin.lastCases]
+        simp [hIt, hk0, lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply]
       have hrow : w t = Vᵀ i - Vᵀ i0 := by
         simpa [w, z, u] using hrow_explicit
       have hdir :
@@ -773,7 +773,7 @@ private lemma projected_selected_row_mem_faceSet_direction
                 (lifted_vertex_ray_matrix Vᵀ Rᵀ).transpose (I k0) s.castSucc) =
             Rᵀ j := by
         ext s
-        simp [hIt, hk0, lifted_vertex_ray_matrix, Fin.lastCases]
+        simp [hIt, hk0, lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply]
       have hrow : w t = Rᵀ j := by
         simpa [w, z, u] using hrow_explicit
       have hdir : Rᵀ j ∈ (affineSpan ℝ (face_set P α β)).direction :=

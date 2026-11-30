@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 public section

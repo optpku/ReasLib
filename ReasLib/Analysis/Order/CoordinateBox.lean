@@ -120,7 +120,7 @@ theorem isClosed_symmetric_abs_box
       (isClosed_scalar_abs_le_ennreal (α i)).preimage
         (PiLp.continuous_apply (2 : ENNReal) (fun _ ↦ ℝ) i)
   -- The full box is the intersection of the coordinate slices.
-  simpa [Set.setOf_forall] using (isClosed_iInter hcoord)
+  simpa [Set.ofPred_forall] using (isClosed_iInter hcoord)
 
 /-- A symmetric coordinate box with extended nonnegative half-widths is convex. -/
 theorem convex_symmetric_abs_box

@@ -89,14 +89,14 @@ theorem continuous_metricTranslatedSecantValue
     have hvalue :
         metricTranslatedSecantValue zeta 0 = fun _ : ℝ ↦ (0 : X) := by
       funext x
-      simp only [metricTranslatedSecantValue, if_pos]
+      simp only [metricTranslatedSecantValue, ite_eq_left]
     rw [hvalue]
     exact continuous_const
   · have hvalue :
         metricTranslatedSecantValue zeta t =
           fun x : ℝ ↦ t⁻¹ • (zeta (x + t) - zeta x) := by
       funext x
-      simp only [metricTranslatedSecantValue, if_neg ht]
+      simp only [metricTranslatedSecantValue, ite_eq_right ht]
     have hscale : Continuous (fun _ : ℝ ↦ t⁻¹) :=
       continuous_const
     have hshift : Continuous (fun x : ℝ ↦ x + t) :=
@@ -113,13 +113,13 @@ theorem norm_metricTranslatedSecantValue_le
     ‖metricTranslatedSecantValue zeta t x‖ ≤ (d.slope : ℝ) := by
   by_cases ht : t = 0
   · subst t
-    simp only [metricTranslatedSecantValue, if_pos, norm_zero]
+    simp only [metricTranslatedSecantValue, ite_eq_left, norm_zero]
     exact d.slope.coe_nonneg
   · have hsecant := (SmallLipschitzGraph.lipschitzWith zeta).dist_le_mul (x + t) x
     have hdiff : ‖zeta (x + t) - zeta x‖ ≤ (d.slope : ℝ) * |t| := by
       simpa only [dist_eq_norm, Real.dist_eq, add_sub_cancel_left, Real.norm_eq_abs] using hsecant
     have htpos : 0 < |t| := abs_pos.mpr ht
-    rw [metricTranslatedSecantValue, if_neg ht, norm_smul, Real.norm_eq_abs, abs_inv]
+    rw [metricTranslatedSecantValue, ite_eq_right ht, norm_smul, Real.norm_eq_abs, abs_inv]
     calc
       |t|⁻¹ * ‖zeta (x + t) - zeta x‖ ≤
           |t|⁻¹ * ((d.slope : ℝ) * |t|) :=

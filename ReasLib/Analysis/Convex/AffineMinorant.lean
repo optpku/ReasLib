@@ -36,14 +36,14 @@ universe u
 linear maps plus constants. -/
 def affineMinorantsOn {E : Type u} [AddCommGroup E] [Module ℝ E]
     (s : Set E) (φ : E → ℝ) : Set (s → ℝ) :=
-  {g | g ≤ s.restrict φ ∧ ∃ l : E →ₗ[ℝ] ℝ, ∃ c : ℝ, g = s.restrict l + const s c}
+  {g | g ≤ s.domRestrict φ ∧ ∃ l : E →ₗ[ℝ] ℝ, ∃ c : ℝ, g = s.domRestrict l + const s c}
 
 /-- A function on `s` belongs to `affineMinorantsOn s φ` exactly when it lies below
 `φ` on `s` and is the restriction of a linear map plus a constant. -/
 lemma mem_affineMinorantsOn {E : Type u} [AddCommGroup E] [Module ℝ E]
     {s : Set E} {φ : E → ℝ} {g : s → ℝ} :
     g ∈ affineMinorantsOn s φ ↔
-      g ≤ s.restrict φ ∧ ∃ l : E →ₗ[ℝ] ℝ, ∃ c : ℝ, g = s.restrict l + const s c := by
+      g ≤ s.domRestrict φ ∧ ∃ l : E →ₗ[ℝ] ℝ, ∃ c : ℝ, g = s.domRestrict l + const s c := by
   rfl
 
 /-- If every point of `s` has a touching affine minorant, the family of affine
@@ -52,14 +52,14 @@ lemma affineMinorantsOn_nonempty_and_sSup_eq_of_forall_contact {E : Type u}
     [AddCommGroup E] [Module ℝ E] {s : Set E} {φ : E → ℝ}
     (hcontact : ∀ x₀ : s, ∃ g ∈ affineMinorantsOn s φ, g x₀ = φ x₀) :
     (affineMinorantsOn s φ).Nonempty ∧
-      sSup (affineMinorantsOn s φ) = s.restrict φ := by
+      sSup (affineMinorantsOn s φ) = s.domRestrict φ := by
   have hne : (affineMinorantsOn s φ).Nonempty := by
     by_cases hs : Nonempty s
     · rcases hs with ⟨x⟩
       rcases hcontact x with ⟨g, hg, -⟩
       exact ⟨g, hg⟩
     · have hs_empty : IsEmpty s := not_nonempty_iff.mp hs
-      refine ⟨s.restrict (0 : E →ₗ[ℝ] ℝ) + const s 0, ?_⟩
+      refine ⟨s.domRestrict (0 : E →ₗ[ℝ] ℝ) + const s 0, ?_⟩
       refine mem_affineMinorantsOn.2 ?_
       refine ⟨?_, 0, 0, rfl⟩
       intro x
@@ -72,10 +72,11 @@ lemma affineMinorantsOn_nonempty_and_sSup_eq_of_forall_contact {E : Type u}
       rcases hz with ⟨g, hg, rfl⟩
       exact (mem_affineMinorantsOn.mp hg).1 x
   · rcases hcontact x with ⟨g, hg, hx⟩
-    simpa [hx] using
-      le_csSup ((monotone_eval x).map_bddAbove
-        ⟨s.restrict φ, fun f hf y ↦ (mem_affineMinorantsOn.mp hf).1 y⟩)
-        ⟨g, hg, rfl⟩
+    change φ x ≤ _
+    rw [← hx]
+    exact le_csSup ((monotone_eval x).map_bddAbove
+      ⟨s.domRestrict φ, fun f hf y ↦ (mem_affineMinorantsOn.mp hf).1 y⟩)
+      ⟨g, hg, rfl⟩
 
 /-- An affine minorant on a subset of a finite-dimensional real normed space is
 lower semicontinuous on the subtype. -/
@@ -94,16 +95,16 @@ real normed space is finite-dimensional. -/
 lemma exists_seq_affineMinorantsOn_of_isLUB {E : Type u} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} [HereditarilyLindelofSpace s]
     {φ : E → ℝ} (hne : (affineMinorantsOn s φ).Nonempty)
-    (hIsLUB : IsLUB (affineMinorantsOn s φ) (s.restrict φ)) :
+    (hIsLUB : IsLUB (affineMinorantsOn s φ) (s.domRestrict φ)) :
     ∃ g : ℕ → s → ℝ, (∀ n : ℕ, g n ∈ affineMinorantsOn s φ) ∧
-      ⨆ n, g n = s.restrict φ := by
+      ⨆ n, g n = s.domRestrict φ := by
   obtain ⟨F', hF'sub, hF'count, hF'lub⟩ :=
     exists_countable_lowerSemicontinuous_isLUB
       (fun f hf ↦ lowerSemicontinuous_of_mem_affineMinorantsOn hf) hIsLUB
   rcases hne with ⟨g₀, hg₀⟩
   let F'' : Set (s → ℝ) := insert g₀ F'
   have hF''count : F''.Countable := hF'count.insert g₀
-  have hF''lub : IsLUB F'' (s.restrict φ) := by
+  have hF''lub : IsLUB F'' (s.domRestrict φ) := by
     simpa [F'', sup_eq_right.2 (hIsLUB.1 hg₀)] using hF'lub.insert g₀
   have hF''nonempty : F''.Nonempty := ⟨g₀, by simp [F'']⟩
   obtain ⟨g, hg_range⟩ := hF''count.exists_eq_range hF''nonempty
@@ -115,7 +116,7 @@ lemma exists_seq_affineMinorantsOn_of_isLUB {E : Type u} [NormedAddCommGroup E]
     rcases hgn with rfl | hgn
     · exact hg₀
     · exact hF'sub hgn
-  · have hsSup_eq : sSup F'' = s.restrict φ := hF''lub.csSup_eq hF''nonempty
+  · have hsSup_eq : sSup F'' = s.domRestrict φ := hF''lub.csSup_eq hF''nonempty
     rw [hg_range, sSup_range] at hsSup_eq
     exact hsSup_eq
 
@@ -125,7 +126,7 @@ lemma exists_affineMinorant_touch_of_supportingSlope {I : Set ℝ} {φ : ℝ →
     (hslope : ∀ y ∈ I, φ x₀ + t * (y - x₀) ≤ φ y) :
     ∃ g ∈ affineMinorantsOn I φ, g x₀ = φ x₀ := by
   let l : ℝ →ₗ[ℝ] ℝ := t • 1
-  let g : I → ℝ := Set.restrict I l + const I (φ x₀ - t * x₀)
+  let g : I → ℝ := domRestrict I l + const I (φ x₀ - t * x₀)
   have hg : g ∈ affineMinorantsOn I φ := by
     refine mem_affineMinorantsOn.2 ?_
     refine ⟨?_, l, φ x₀ - t * x₀, rfl⟩
@@ -153,8 +154,8 @@ lemma ConvexOn.of_forall_exists_affineMinorant_touch {I : Set ℝ} (hI_convex : 
   let z : I := ⟨a * x + b * y, hz_mem⟩
   rcases hcontact z with ⟨g, hg, hz⟩
   rcases mem_affineMinorantsOn.mp hg with ⟨hminor, l, c, rfl⟩
-  have hx_le : l x + c ≤ φ x := by simpa using hminor ⟨x, hx⟩
-  have hy_le : l y + c ≤ φ y := by simpa using hminor ⟨y, hy⟩
+  have hx_le : l x + c ≤ φ x := hminor ⟨x, hx⟩
+  have hy_le : l y + c ≤ φ y := hminor ⟨y, hy⟩
   have h_aff : l (a * x + b * y) + c = a * (l x + c) + b * (l y + c) := by
     have hl : l (a * x + b * y) = a * l x + b * l y := by
       calc
@@ -173,7 +174,7 @@ lemma ConvexOn.of_forall_exists_affineMinorant_touch {I : Set ℝ} (hI_convex : 
       l (a * x + b * y) + c = a * l x + b * l y + c := by rw [hl]
       _ = a * (l x + c) + b * (l y + c) := hsum.symm
   calc
-    φ (a * x + b * y) = l (a * x + b * y) + c := by simpa [z] using hz.symm
+    φ (a * x + b * y) = l (a * x + b * y) + c := hz.symm
     _ = a * (l x + c) + b * (l y + c) := h_aff
     _ ≤ a * φ x + b * φ y :=
       add_le_add (mul_le_mul_of_nonneg_left hx_le ha) (mul_le_mul_of_nonneg_left hy_le hb)
@@ -191,15 +192,15 @@ lemma mem_affineMinorantsOn_iff_exists_affineMap {F : Type*} [AddCommGroup F] [M
     refine ⟨a, ?_, ?_⟩
     · intro x hx
       have h := hminor ⟨x, hx⟩
-      simpa [a, Pi.add_apply, Set.restrict] using h
+      simpa [a, Pi.add_apply, domRestrict] using h
     · intro x
-      simp [a, Pi.add_apply, Set.restrict]
+      simp [a, Pi.add_apply, domRestrict]
   · rintro ⟨a, ha_lower, ha_eq⟩
     refine mem_affineMinorantsOn.mpr ⟨fun x ↦ ha_eq x ▸ ha_lower x x.2, a.linear, a 0, ?_⟩
     ext x
     rw [← ha_eq x]
     have hdecomp := congrArg (fun f : F → ℝ ↦ f x) a.decomp
-    simpa [Pi.add_apply, Set.restrict] using hdecomp
+    simpa [Pi.add_apply, domRestrict] using hdecomp
 
 namespace ConvexOn
 

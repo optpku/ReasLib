@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.InnerProductSpace.WeightedSums
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -86,9 +87,9 @@ theorem mem_closedBall_of_mem_feasibleSet [NormedAddCommGroup E]
 /-- For simplex weights, whose sum is one, the dual barycenter equals the finite center of
 mass. -/
 theorem dualBarycenter_eq_centerMass [Fintype ι] [AddCommGroup E] [Module ℝ E]
-    (x : ι → E) (w : stdSimplex ℝ ι) :
+    (x : ι → E) (w : standardSimplex ℝ ι) :
     dualBarycenter x w = Finset.univ.centerMass w x :=
-  (Finset.univ.centerMass_eq_of_sum_1 x (stdSimplex.sum_eq_one w)).symm
+  (Finset.univ.centerMass_eq_of_sum_1 x (standardSimplex.sum_eq_one w)).symm
 
 /-- The dual objective at arbitrary real weights is the weighted sum of the squared norms
 minus the squared norm of their weighted barycenter. -/
@@ -106,25 +107,25 @@ barycenter for every real weight vector. -/
 /-- The weighted average of squared distances to a feasible center is at most its squared
 radius when the weights are nonnegative and sum to one. -/
 theorem sum_weighted_norm_sub_sq_le_radiusSq [Fintype ι] [NormedAddCommGroup E]
-    {x : ι → E} {z : PrimalPoint E} (hz : z ∈ feasibleSet x) (w : stdSimplex ℝ ι) :
+    {x : ι → E} {z : PrimalPoint E} (hz : z ∈ feasibleSet x) (w : standardSimplex ℝ ι) :
     (∑ i, w i * ‖x i - z.center‖ ^ 2) ≤ z.radiusSq := by
   calc
     (∑ i, w i * ‖x i - z.center‖ ^ 2) ≤ ∑ i, w i * z.radiusSq :=
       Finset.sum_le_sum fun i _ ↦
         mul_le_mul_of_nonneg_left ((mem_feasibleSet x z).1 hz i) (w.2.1 i)
-    _ = z.radiusSq := by rw [← Finset.sum_mul, stdSimplex.sum_eq_one w, one_mul]
+    _ = z.radiusSq := by rw [← Finset.sum_mul, standardSimplex.sum_eq_one w, one_mul]
 
 /-- Every simplex multiplier has dual objective at most the squared radius of every feasible
 enclosing ball in a real inner product space. -/
 theorem dualObjective_le_radiusSq [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    {x : ι → E} {z : PrimalPoint E} (hz : z ∈ feasibleSet x) (w : stdSimplex ℝ ι) :
+    {x : ι → E} {z : PrimalPoint E} (hz : z ∈ feasibleSet x) (w : standardSimplex ℝ ι) :
     dualObjective x w ≤ z.radiusSq := by
   calc
     dualObjective x w ≤ dualObjective x w + ‖dualBarycenter x w - z.center‖ ^ 2 :=
       le_add_of_nonneg_right (sq_nonneg _)
     _ = ∑ i, w i * ‖x i - z.center‖ ^ 2 :=
       (InnerProductSpace.sum_weighted_norm_sub_sq_eq Finset.univ x w
-        (stdSimplex.sum_eq_one w) z.center).symm
+        (standardSimplex.sum_eq_one w) z.center).symm
     _ ≤ z.radiusSq := sum_weighted_norm_sub_sq_le_radiusSq hz w
 
 end EnclosingBall

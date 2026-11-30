@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.NormalCone
 public import ReasLib.Analysis.Convex.ConstrainedOptimality
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -20,7 +21,7 @@ open scoped BigOperators
 -- coordinatewise nonnegativity and the condition that the finite sum of the coordinates is `1`.
 /-- Membership in the unit simplex means coordinatewise nonnegativity and coordinate sum `1`. -/
 theorem mem_unitSimplex_iff (n : ℕ) {x : Fin n → ℝ} :
-    x ∈ stdSimplex ℝ (Fin n) ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
+    x ∈ standardSimplex ℝ (Fin n) ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
   rfl
 
 variable {n : ℕ}
@@ -52,10 +53,10 @@ end IsStdSimplexMultiplier
 /-- The negative dot-product functional belongs to the normal cone at a feasible simplex point
 exactly when the dot product is nonnegative on every feasible displacement. -/
 private lemma neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
-    (hxStar : xStar ∈ (stdSimplex ℝ (Fin n))) :
-    -dotProductEquiv ℝ (Fin n) g ∈ N[(stdSimplex ℝ (Fin n))](xStar) ↔
-      ∀ x ∈ (stdSimplex ℝ (Fin n)), 0 ≤ dotProduct g (x - xStar) := by
-  rw [mem_normal_cone (stdSimplex ℝ (Fin n)) hxStar (-dotProductEquiv ℝ (Fin n) g)]
+    (hxStar : xStar ∈ (standardSimplex ℝ (Fin n))) :
+    -dotProductEquiv ℝ (Fin n) g ∈ N[(standardSimplex ℝ (Fin n))](xStar) ↔
+      ∀ x ∈ (standardSimplex ℝ (Fin n)), 0 ≤ dotProduct g (x - xStar) := by
+  rw [mem_normal_cone (standardSimplex ℝ (Fin n)) hxStar (-dotProductEquiv ℝ (Fin n) g)]
   constructor
   · intro h x hx
     simpa using h x hx
@@ -63,19 +64,19 @@ private lemma neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     simpa using h x hx
 
 /-- A point of the standard simplex has a positive coordinate. -/
-lemma exists_pos_of_mem_stdSimplex (hxStar : xStar ∈ (stdSimplex ℝ (Fin n))) :
+lemma exists_pos_of_mem_stdSimplex (hxStar : xStar ∈ (standardSimplex ℝ (Fin n))) :
     ∃ i : Fin n, 0 < xStar i := by
   by_contra hpos
   have hxZero : xStar = 0 := by
     funext i
     exact le_antisymm (le_of_not_gt fun hi ↦ hpos ⟨i, hi⟩) (hxStar.1 i)
-  simp [stdSimplex, hxZero] at hxStar
+  simp [standardSimplex, hxZero] at hxStar
 
 /-- Transferring a nonnegative amount of mass bounded by the donating coordinate preserves
 membership in the standard simplex. -/
-lemma shiftMass_mem_stdSimplex (hxStar : xStar ∈ (stdSimplex ℝ (Fin n))) (i j : Fin n) {ε : ℝ}
+lemma shiftMass_mem_stdSimplex (hxStar : xStar ∈ (standardSimplex ℝ (Fin n))) (i j : Fin n) {ε : ℝ}
     (hε_nonneg : 0 ≤ ε) (hε_le : ε ≤ xStar i) :
-    xStar + ε • (Pi.single j 1 - Pi.single i 1) ∈ (stdSimplex ℝ (Fin n)) := by
+    xStar + ε • (Pi.single j 1 - Pi.single i 1) ∈ (standardSimplex ℝ (Fin n)) := by
   constructor
   · intro k
     by_cases hk : k = i
@@ -116,8 +117,8 @@ private lemma dotProduct_shiftMass_sub (i j : Fin n) (ε : ℝ) :
 /-- At a feasible simplex point, the negative algebraic dot-product functional belongs to the
 normal cone if and only if the coordinate vector admits a simplex multiplier. -/
 theorem neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier
-    (hxStar : xStar ∈ (stdSimplex ℝ (Fin n))) :
-    -dotProductEquiv ℝ (Fin n) g ∈ N[(stdSimplex ℝ (Fin n))](xStar) ↔
+    (hxStar : xStar ∈ (standardSimplex ℝ (Fin n))) :
+    -dotProductEquiv ℝ (Fin n) g ∈ N[(standardSimplex ℝ (Fin n))](xStar) ↔
       ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
   rw [neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     hxStar]
@@ -180,8 +181,8 @@ theorem neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier
 /-- At a feasible simplex point, the dot product is nonnegative on every feasible displacement
 if and only if the coordinate vector admits a simplex multiplier. -/
 theorem dotProduct_sub_nonneg_on_stdSimplex_iff_exists_multiplier
-    (hxStar : xStar ∈ (stdSimplex ℝ (Fin n))) :
-    (∀ x ∈ (stdSimplex ℝ (Fin n)), 0 ≤ dotProduct g (x - xStar)) ↔
+    (hxStar : xStar ∈ (standardSimplex ℝ (Fin n))) :
+    (∀ x ∈ (standardSimplex ℝ (Fin n)), 0 ≤ dotProduct g (x - xStar)) ↔
       ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
   rw [← neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     hxStar]
@@ -193,18 +194,18 @@ coordinate subgradient and a scalar simplex multiplier. -/
 theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
     {f : (Fin n → ℝ) → EReal} (hf : IsProperExtendedRealFunction f)
     (hconv : is_convex_function f)
-    (hri : (intrinsicInterior ℝ (stdSimplex ℝ (Fin n)) ∩
+    (hri : (intrinsicInterior ℝ (standardSimplex ℝ (Fin n)) ∩
       intrinsicInterior ℝ (effective_domain f)).Nonempty)
-    {xStar : Fin n → ℝ} (hxStar : xStar ∈ stdSimplex ℝ (Fin n)) :
-    IsMinOn f (stdSimplex ℝ (Fin n)) xStar ↔
+    {xStar : Fin n → ℝ} (hxStar : xStar ∈ standardSimplex ℝ (Fin n)) :
+    IsMinOn f (standardSimplex ℝ (Fin n)) xStar ↔
       ∃ g : Fin n → ℝ,
         dotProductEquiv ℝ (Fin n) g ∈ subdifferential f xStar ∧
           ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
-  have hΔ : Convex ℝ (stdSimplex ℝ (Fin n)) := convex_stdSimplex ℝ (Fin n)
+  have hΔ : Convex ℝ (standardSimplex ℝ (Fin n)) := convex_standardSimplex ℝ (Fin n)
   have howner :
-      IsMinOn f (stdSimplex ℝ (Fin n)) xStar ↔
+      IsMinOn f (standardSimplex ℝ (Fin n)) xStar ↔
         ∃ g' : Module.Dual ℝ (Fin n → ℝ),
-          g' ∈ ∂ f(xStar) ∧ -g' ∈ normal_cone (stdSimplex ℝ (Fin n)) xStar :=
+          g' ∈ ∂ f(xStar) ∧ -g' ∈ normal_cone (standardSimplex ℝ (Fin n)) xStar :=
     isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper (f := f) hf hconv hΔ
       (by simpa [Set.inter_comm] using hri) hxStar
   constructor
@@ -214,7 +215,7 @@ theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
     refine ⟨g, ?_, ?_⟩
     · simpa [g] using hg'
     · have hg'normal' :
-          -dotProductEquiv ℝ (Fin n) g ∈ normal_cone (stdSimplex ℝ (Fin n)) xStar := by
+          -dotProductEquiv ℝ (Fin n) g ∈ normal_cone (standardSimplex ℝ (Fin n)) xStar := by
         simpa [g] using hg'normal
       exact (neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar).mp
         hg'normal'
@@ -226,7 +227,7 @@ theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
 
 /-- The real standard simplex on `Fin n` is nonempty when `n > 0`. -/
 theorem stdSimplex_nonempty_of_pos {n : ℕ} (hn : 0 < n) :
-    (stdSimplex ℝ (Fin n)).Nonempty :=
-  ⟨_, single_mem_stdSimplex ℝ (⟨0, hn⟩ : Fin n)⟩
+    (standardSimplex ℝ (Fin n)).Nonempty :=
+  ⟨_, single_mem_standardSimplex ℝ (⟨0, hn⟩ : Fin n)⟩
 
 end

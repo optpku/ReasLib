@@ -6,6 +6,7 @@ import ReasLib.Computability.REPred
 import ReasLib.NumberTheory.Hilbert10.DPRM
 import ReasLib.NumberTheory.Hilbert10.NormalForm
 import ReasLib.NumberTheory.Hilbert10.PolynomialCodeRepresents
+import Mathlib.Computability.Halting
 
 public section
 
@@ -93,8 +94,8 @@ theorem undecidable :
   intro hDecision
   have hAnswerTrue : @ComputablePred Code Code.primcodable
       (fun code ↦ decisionProblem.answer code = true) := by
-    refine (@computablePred_iff_computable_decide Code Code.primcodable _ inferInstance).2 ?_
-    simpa using hDecision
+    exact (@ComputablePred.computable_iff Code Code.primcodable
+      (fun code ↦ decisionProblem.answer code = true)).2 ⟨decisionProblem.answer, hDecision, rfl⟩
   -- Then transport that computable predicate along the problem specification.
   have hHasSolution : @ComputablePred Code Code.primcodable hasSolution :=
     @ComputablePred.of_eq Code Code.primcodable _ _ hAnswerTrue decisionProblem_answer_eq_true_iff

@@ -297,7 +297,7 @@ and the realized values of its composition with the relabeling. -/
 private noncomputable def rangeEquivCompOfInjective
     {α β γ : Type*} (f : α → β) (g : β → γ) (hg : Function.Injective g) :
     Set.range f ≃ Set.range (g ∘ f) :=
-  (Equiv.Set.image g (Set.range f) hg).trans (Equiv.setCongr (Set.range_comp g f).symm)
+  (Equiv.Set.image g (Set.range f) hg).trans (Set.equivOfEq (Set.range_comp g f).symm)
 
 /-- The explicit Boolean itinerary is the coordinatewise relabeling of
 the transparent block code of the canonical half partition. -/
@@ -1015,7 +1015,8 @@ private theorem measurable_unitAddCircleHalfItinerary_generateFrom
   -- Proof comment: each coordinate is the indicator of one generator set, so product
   -- measurability follows from coordinatewise measurability.
   change Measurable[MeasurableSpace.generateFrom G, inferInstance] (unitAddCircleHalfItinerary r)
-  refine @measurable_pi_lambda _ _ _ (MeasurableSpace.generateFrom G) _ _ ?_
+  refine @Measurable.of_eval _ _ (fun _ : ℕ ↦ Bool) (MeasurableSpace.generateFrom G)
+    _ (unitAddCircleHalfItinerary r) ?_
   intro n
   let s : Set UnitAddCircle :=
     (((· + (r : UnitAddCircle)))^[n]) ⁻¹' rightHalf
@@ -1186,7 +1187,7 @@ private theorem chartPreimageIioLeftThreshold_eq_generatorPieces
     have ha : a ≤ (1 / 2 : ℝ) := by
       rw [ha0]
       norm_num
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     rw [ha0]
     constructor
     · intro hxlt
@@ -1202,7 +1203,7 @@ private theorem chartPreimageIioLeftThreshold_eq_generatorPieces
     · have ha : a ≤ (1 / 2 : ℝ) := by
         rw [ha_eq]
         linarith
-      rw [if_pos ha, ha_eq]
+      rw [ite_eq_left ha, ha_eq]
       constructor
       · intro hxlt
         refine ⟨?_, ?_⟩
@@ -1219,7 +1220,7 @@ private theorem chartPreimageIioLeftThreshold_eq_generatorPieces
       have ha : ¬ a ≤ (1 / 2 : ℝ) := by
         rw [ha_eq]
         linarith
-      rw [if_neg ha, ha_eq]
+      rw [ite_eq_right ha, ha_eq]
       constructor
       · intro hxlt
         by_cases hxhalf : (x : ℝ) < (1 / 2 : ℝ)
@@ -1271,9 +1272,9 @@ private theorem chartPreimageIioLeftThreshold_measurable_generateFrom
   -- generator pieces from the previous lemma, so measurability is immediate.
   rw [chartPreimageIioLeftThreshold_eq_generatorPieces]
   by_cases hthreshold : Int.fract (-((n : ℕ) * r)) ≤ (1 / 2 : ℝ)
-  · rw [if_pos hthreshold]
+  · rw [ite_eq_left hthreshold]
     exact hleft.inter hright
-  · rw [if_neg hthreshold]
+  · rw [ite_eq_right hthreshold]
     simpa [compl_compl] using hleft.union (hleft.compl.inter hright)
 
 /-- For irrational `r`, the `[0,1)` chart is measurable for the

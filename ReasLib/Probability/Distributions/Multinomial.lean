@@ -96,7 +96,7 @@ theorem measure_multinomialCount_eq
   calc
     μ (sampleVec ⁻¹' fiber) = (μ.map sampleVec) fiber := by
       rw [Measure.map_apply_of_aemeasurable
-        (aemeasurable_pi_lambda sampleVec fun i ↦ (h_law i).aemeasurable)
+        (AEMeasurable.of_eval (f := sampleVec) fun i ↦ (h_law i).aemeasurable)
         (Set.toFinite fiber).measurableSet]
     _ = ∑ x ∈ words, (μ.map sampleVec) {x} := by
       rw [← words_eq]

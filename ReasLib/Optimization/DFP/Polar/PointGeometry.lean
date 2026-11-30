@@ -280,7 +280,7 @@ theorem point_clusterSet (p : Parameters) (hstart : 0 < p.startIndex)
     (hr : ∀ k, 0 ≤ p.radius k) (hradius : Tendsto p.radius atTop (𝓝 1)) :
     {x | MapClusterPt x atTop p.point} = Metric.sphere 0 1 := by
   ext x
-  simp only [Set.mem_setOf_eq, point_cluster_iff p hstart hr hradius, Metric.mem_sphere,
+  simp only [Set.mem_ofPred_eq, point_cluster_iff p hstart hr hradius, Metric.mem_sphere,
     dist_zero_right]
 
 /-- Under the quarter-scale cutoff, the floor near window is nonempty. -/
@@ -543,7 +543,7 @@ theorem polarGeometry :
   have hcluster : {x | MapClusterPt x atTop (Parameters.of j₀ νStar).point} =
       Metric.sphere 0 1 := by
     ext x
-    simpa only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right] using hpoints.cluster x
+    simpa only [Set.mem_ofPred_eq, Metric.mem_sphere, dist_zero_right] using hpoints.cluster x
   refine ⟨hradius.strictAnti, hradius.tendsto_one, ?_, ?_,
     hpoints.chord, hcluster, hpoints.separate⟩
   · intro k

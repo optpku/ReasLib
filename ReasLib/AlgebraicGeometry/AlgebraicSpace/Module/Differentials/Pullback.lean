@@ -19,7 +19,7 @@ derivation with pushed-forward coefficients by adjunction and universal derivati
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 
 noncomputable section
 

@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.MeasureTheory.Measure.Dirac
+public import Mathlib.MeasureTheory.Measure.Dirac.Def
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 import ReasLib.MeasureTheory.MeasurableSpace.Generate
 import Mathlib.Tactic.FinCases

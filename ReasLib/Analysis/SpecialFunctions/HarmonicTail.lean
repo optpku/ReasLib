@@ -3,9 +3,10 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SumIntegralComparisons
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 namespace ReasLib.Analysis.SpecialFunctions.HarmonicTail
 

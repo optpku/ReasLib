@@ -100,15 +100,17 @@ def unitSection (F : (Over S)ᵒᵖ ⥤ Type u) (T : Over S) :
     (restriction F T)).app (op (Scheme.Etale.mk (𝟙 T.left)))
       (F.map (identityOverHom (T := T)).op x)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The étale-site inclusion is continuous for its actual induced topology. -/
 instance forget_continuous (T : Scheme.{u}) :
-    (MorphismProperty.Over.forget @AlgebraicGeometry.Etale ⊤ T).IsContinuous
+    (Scheme.Etale.forget T).IsContinuous
       T.smallEtaleTopology (Scheme.etaleTopology.over T) := by
-  -- Local instance justification (proof-local temporary data): use finite-limit creation to prove this forgetful functor flat.
-  letI : RepresentablyFlat (MorphismProperty.Over.forget @AlgebraicGeometry.Etale ⊤ T) :=
-    flat_of_preservesFiniteLimits _
-  exact Functor.isContinuous_iff_coverPreserving.mpr
-    ((MorphismProperty.Over.forget @AlgebraicGeometry.Etale ⊤ T).coverPreserving_restrictedTopology _)
+  let F := MorphismProperty.Over.forget (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ T
+  change F.IsContinuous (F.restrictedTopology (Scheme.etaleTopology.over T))
+    (Scheme.etaleTopology.over T)
+  -- The forgetful functor preserves finite limits, so it is representably flat.
+  letI : RepresentablyFlat F := flat_of_preservesFiniteLimits F
+  exact Functor.isContinuous_iff_coverPreserving.mpr (F.coverPreserving_restrictedTopology _)
 
 /-- The genuine inclusion of étale covering sieves among fppf covering sieves. -/
 theorem etale_le_fppf_over (S : Scheme.{u}) :
@@ -125,7 +127,7 @@ set_option backward.isDefEq.respectTransparency false in
 instance testFunctor_continuous (T : Over S) :
     (testFunctor T).IsContinuous T.left.smallEtaleTopology (Scheme.etaleTopology.over S) :=
   Functor.isContinuous_comp
-    (MorphismProperty.Over.forget @AlgebraicGeometry.Etale ⊤ T.left)
+    (Scheme.Etale.forget T.left)
     (Over.map T.hom) T.left.smallEtaleTopology (Scheme.etaleTopology.over T.left)
     (Scheme.etaleTopology.over S)
 

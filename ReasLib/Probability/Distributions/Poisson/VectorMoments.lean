@@ -43,9 +43,9 @@ theorem covarianceMatrix_eq_diagonal_of_poisson_coordinates
   rw [covarianceMatrix_apply, Matrix.diagonal_apply]
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact (h_poisson i).covariance_self_eq_poisson_rate
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     exact h_indep.covariance_eq_zero (fun k ↦ (h_poisson k).memLp_two_of_poisson) hij
 
 end ProbabilityTheory

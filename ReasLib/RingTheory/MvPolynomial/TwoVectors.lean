@@ -180,7 +180,7 @@ private theorem linearIndependent_iff_exists_minor {K : Type*} [Field K] {m n : 
       change LinearIndependent K ((A.col ∘ a) ∘ (Fintype.equivFinOfCardEq hcard).symm)
       exact hli.comp _ (Equiv.injective _)
     exact ((Matrix.isUnit_iff_isUnit_det _).mp
-      (Matrix.linearIndependent_cols_iff_isUnit.mp hcol)).ne_zero
+      (Matrix.linearIndependent_col_iff_isUnit.mp hcol)).ne_zero
   · rintro ⟨e, he⟩
     apply LinearIndependent.of_comp (LinearMap.funLeft K K e)
     exact Matrix.linearIndependent_rows_of_det_ne_zero he

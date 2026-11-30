@@ -1,9 +1,11 @@
 module
 
 public import Mathlib.Probability.Process.Stopping
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Algebra.Order.Sub.WithTop
 import Mathlib.Tactic.NormNum
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -139,7 +141,7 @@ theorem Adapted.measurable_eval_stoppingTime
       (fun ω ↦ X (τ ω) ω) ⁻¹' A =
         ⋃ i : ι, X i ⁻¹' A ∩ {ω | (τ ω : WithTop ι) = i} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq,
       WithTop.coe_eq_coe]
     constructor
     · intro hω

@@ -293,9 +293,7 @@ lemma eta_centeredByCoordinateMaximum_bounds
     -- Every centered coordinate is the original coordinate minus an upper bound for that
     -- coordinate.
     rw [centeredByCoordinateMaximum_apply]
-    exact sub_nonpos.mpr <|
-      by simpa [coordinateMaximum_def] using
-        (Finset.le_sup' (f := fun k : Fin m ↦ u k) (Finset.mem_univ j))
+    exact sub_nonpos.mpr (le_coordinateMaximum u j)
   have hsum_ge_one :
       1 ≤ ∑ j : Fin m, Real.exp (centeredByCoordinateMaximum u j / (μ : ℝ)) := by
     have hsingle :

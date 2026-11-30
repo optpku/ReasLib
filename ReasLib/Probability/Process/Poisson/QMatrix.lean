@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import ReasLib.Probability.Process.Markov.QMatrix
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
@@ -44,7 +44,7 @@ instance instIsQMatrixPoissonQMatrix (α : NNReal) : IsQMatrix (poissonQMatrix �
   offDiag_nonneg := by
     intro x y hxy
     by_cases hsucc : y = x + 1
-    · simpa only [poissonQMatrix, if_pos hsucc] using α.coe_nonneg
+    · simpa only [poissonQMatrix, ite_eq_left hsucc] using α.coe_nonneg
     · simp [poissonQMatrix, hsucc, Ne.symm hxy]
   row_hasSum_zero := by
     intro x

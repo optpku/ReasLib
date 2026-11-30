@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Data.Matrix.Action
+public import Mathlib.LinearAlgebra.Matrix.Action
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
@@ -45,7 +45,7 @@ lemma exists_smul_single_norm (i0 : ι) (x : EuclideanSpace ℝ ι) :
     simp [hx]
   · have hnorm : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
     let v : ι → EuclideanSpace ℝ ι := fun _ ↦ ‖x‖⁻¹ • x
-    have hv : Orthonormal ℝ (({i0} : Set ι).restrict v) := by
+    have hv : Orthonormal ℝ (({i0} : Set ι).domRestrict v) := by
       refine ⟨?_, ?_⟩
       · -- The distinguished vector is normalized to have norm `1`.
         intro i

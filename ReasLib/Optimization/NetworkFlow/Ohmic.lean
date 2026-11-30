@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Optimization.NetworkFlow.Antisymmetric
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.Linarith
 
 public section

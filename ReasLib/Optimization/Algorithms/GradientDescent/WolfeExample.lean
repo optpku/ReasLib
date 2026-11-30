@@ -259,7 +259,7 @@ lemma directional_objective_minimizer_on_ray
     -- Staying below the break point keeps the line-search path on the smooth ellipsoidal branch.
     rw [show g u =
       f (x - u • (!₂[x 0, γ * x 1] : EuclideanSpace ℝ (Fin 2))) by rfl]
-    rw [hf _, if_pos hbranch']
+    rw [hf _, ite_eq_left hbranch']
     rw [wolfe_example_ray_step_apply_zero, wolfe_example_ray_step_apply_one]
     -- Expanding the two coordinates identifies the smooth-branch radicand with `q u`.
     apply congrArg Real.sqrt
@@ -330,7 +330,7 @@ lemma directional_objective_minimizer_on_ray
     -- Beyond the break point the path has crossed into the linear branch.
     rw [show g u =
       f (x - u • (!₂[x 0, γ * x 1] : EuclideanSpace ℝ (Fin 2))) by rfl]
-    rw [hf _, if_neg hbranch_false']
+    rw [hf _, ite_eq_right hbranch_false']
     rw [wolfe_example_ray_step_apply_zero, wolfe_example_ray_step_apply_one]
     rw [abs_mul, habs_scalar, hray]
     field_simp

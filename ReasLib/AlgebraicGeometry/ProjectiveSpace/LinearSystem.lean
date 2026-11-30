@@ -87,14 +87,14 @@ structure SectionFrame
     (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom L)
     (U : X.left.Opens) where
   /-- Coordinates of all module sections in a specified frame. -/
-  coefficient : L.val.obj (Opposite.op U) ≃ₗ[X.left.presheaf.obj (Opposite.op U)]
-    X.left.presheaf.obj (Opposite.op U)
+  coefficient : L.val.obj (Opposite.op U) ≃ₗ[X.left.ringCatSheaf.obj.obj (Opposite.op U)]
+    X.left.ringCatSheaf.obj.obj (Opposite.op U)
   /-- A vector whose section is invertible in this frame. -/
   vector : V
   /-- An actual unit giving the coefficient, including its inverse as data. -/
-  coefficientUnit : (X.left.presheaf.obj (Opposite.op U))ˣ
+  coefficientUnit : (X.left.ringCatSheaf.obj.obj (Opposite.op U))ˣ
   /-- The supplied unit is exactly the chosen section's coefficient. -/
-  coefficientUnit_eq : (coefficientUnit : X.left.presheaf.obj (Opposite.op U)) =
+  coefficientUnit_eq : (coefficientUnit : X.left.ringCatSheaf.obj.obj (Opposite.op U)) =
     coefficient ((L.val.map (homOfLE (show U ≤ ⊤ from le_top)).op).hom (ψ vector))
 
 /-- Source opens carrying explicit section-frame coordinates. -/

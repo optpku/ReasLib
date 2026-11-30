@@ -44,12 +44,12 @@ theorem AlternatingMinimization.cycle_with_ties :
       intro k
       change (if (2 * k + 0) % 2 = 0 then (0 : ℝ) else 1) = 0
       have hParity : (2 * k + 0) % 2 = 0 := by omega
-      exact if_pos hParity
+      exact ite_eq_left hParity
     have hOne : point.2 = 1 := by
       refine tendsto_nhds_unique_of_eventuallyEq (hSecond.comp (hCofinal 1)) tendsto_const_nhds ?_
       apply Filter.Eventually.of_forall
       intro k
       change (if (2 * k + 1) % 2 = 0 then (0 : ℝ) else 1) = 1
       have hParity : (2 * k + 1) % 2 ≠ 0 := by omega
-      exact if_neg hParity
+      exact ite_eq_right hParity
     exact zero_ne_one (hZero.symm.trans hOne)

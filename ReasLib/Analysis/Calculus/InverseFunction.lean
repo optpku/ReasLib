@@ -187,7 +187,7 @@ theorem ContDiffOn.exists_local_inverse_of_fderiv_equiv
     rcases hyV with ⟨x, hxU, rfl⟩
     have hx_source : x ∈ e.source := hU_subset_source hxU
     have hy_target : e x ∈ e.target := e.map_source hx_source
-    refine ⟨e.symm_mapsTo hy_target, ?_⟩
+    refine ⟨OpenPartialHomeomorph.mapsTo_symm e hy_target, ?_⟩
     have hleft : e.symm (e x) = x := e.left_inv hx_source
     simpa [hleft] using hxU.2
   · intro x hxU
@@ -251,7 +251,7 @@ lemma Real.hasDerivWithinAt_inverseOn {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0
     have hx0J : f x0 ∈ J := hmap hx0
     -- build the order isomorphism induced by `f`
     let e₀ : I ≃o f '' I := hmono.orderIso f I
-    let e : I ≃o J := e₀.trans (OrderIso.setCongr _ _ himage)
+    let e : I ≃o J := e₀.trans (Set.orderIsoOfEq _ _ himage)
     have hval : ∀ x : I, (e x : ℝ) = f x := by
       intro x
       rfl
@@ -281,9 +281,9 @@ lemma Real.hasDerivWithinAt_inverseOn {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0
       subst this
       simpa [hheq] using hginv
     -- use the restriction to the subtype `J`
-    have hRestr' : Set.restrict J g = fun y => (e.symm y : ℝ) := by
+    have hRestr' : Set.domRestrict J g = fun y => (e.symm y : ℝ) := by
       ext y
-      simp [Set.restrict, hgeq y]
+      simp [Set.domRestrict, hgeq y]
     have hcont_sub :
         ContinuousAt (fun y : J => (e.symm y : ℝ)) ⟨f x0, hx0J⟩ := by
       have hcont :=
@@ -292,9 +292,9 @@ lemma Real.hasDerivWithinAt_inverseOn {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0
       change ContinuousAt (Subtype.val ∘ e.symm) ⟨f x0, hx0J⟩
       exact hcont.continuousAt
     have hcont_restrict :
-        ContinuousAt (Set.restrict J g) ⟨f x0, hx0J⟩ := by
+        ContinuousAt (Set.domRestrict J g) ⟨f x0, hx0J⟩ := by
       simpa [hRestr'] using hcont_sub
-    exact (continuousWithinAt_iff_continuousAt_restrict g hx0J).2 hcont_restrict
+    exact (continuousWithinAt_iff_continuousAt_domRestrict g hx0J).2 hcont_restrict
   -- turn the derivative of `f` into an invertible linear map and apply the inverse function lemma
   have hderiv_g : HasDerivWithinAt g (f'x0)⁻¹ J (f x0) := by
     -- apply `HasFDerivWithinAt.of_local_left_inverse` once the derivative of `f` is upgraded

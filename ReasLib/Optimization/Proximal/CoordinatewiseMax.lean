@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.InnerProductSpace.StdSimplex
 public import ReasLib.Analysis.Convex.SupportFunction.CoordinatewiseMax
 public import ReasLib.Optimization.Proximal.SupportFunction
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -16,8 +17,8 @@ standard simplex transported into Euclidean space. -/
 theorem prox_max_eq_image_projection {n : ℕ} [Nonempty (Fin n)]
     (lam : ℝ) (hlam : 0 < lam) (x : EuclideanSpace ℝ (Fin n)) :
     prox[fun y : EuclideanSpace ℝ (Fin n) ↦ (lam : EReal) * (coordinatewiseMax y.ofLp : EReal)] x =
-      Set.image (fun u ↦ x - lam • u) (P[WithLp.toLp 2 '' stdSimplex ℝ (Fin n)] (lam⁻¹ • x)) := by
-  let Δ : Set (EuclideanSpace ℝ (Fin n)) := WithLp.toLp 2 '' stdSimplex ℝ (Fin n)
+      Set.image (fun u ↦ x - lam • u) (P[WithLp.toLp 2 '' standardSimplex ℝ (Fin n)] (lam⁻¹ • x)) := by
+  let Δ : Set (EuclideanSpace ℝ (Fin n)) := WithLp.toLp 2 '' standardSimplex ℝ (Fin n)
   let lamPos : PosReal := ⟨lam, hlam⟩
   have hNonempty : Δ.Nonempty := stdSimplex_nonempty (Fin n)
   have hClosed : IsClosed Δ := stdSimplex_isClosed (Fin n)

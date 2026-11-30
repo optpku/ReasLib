@@ -24,6 +24,22 @@ universe w u v uD vD
 
 namespace CategoryTheory
 
+namespace Functor.Elements
+
+variable {C : Type u} [Category.{v} C] {F : C ⥤ Type w} {x y : F.Elements}
+
+/-- The underlying arrow of a morphism in a category of elements. -/
+abbrev Hom.val (f : x ⟶ y) : x.obj ⟶ y.obj := f.hom
+
+/-- The underlying arrow sends the source element to the target element. -/
+theorem Hom.property (f : x ⟶ y) : F.map f.hom x.val = y.val := f.map_val
+
+/-- Construct a morphism in a category of elements with explicit endpoints. -/
+abbrev homOfMap (x y : F.Elements) (f : x.obj ⟶ y.obj) (hf : F.map f x.val = y.val) : x ⟶ y :=
+  homMk f hf
+
+end Functor.Elements
+
 open Opposite
 
 variable {C : Type u} [Category.{v} C]
@@ -64,7 +80,7 @@ def hom (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
     (σ : (p.op ⋙ F).sections) {d e : D} (f : d ⟶ e) :
     op (element p F σ d) ⟶ op (element p F σ e) :=
   Quiver.Hom.op <|
-    CategoryOfElements.homMk (element p F σ e) (element p F σ d)
+    Functor.Elements.homOfMap (element p F σ e) (element p F σ d)
       (p.map f).op (map_property p F σ f)
 
 /-- The underlying category-of-elements arrow induced by a section lies over the opposite of
@@ -79,7 +95,7 @@ theorem hom_id (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
     (σ : (p.op ⋙ F).sections) (d : D) :
     hom p F σ (𝟙 d) = 𝟙 (op (element p F σ d)) := by
   apply Quiver.Hom.unop_inj
-  apply CategoryOfElements.ext F
+  apply Functor.Elements.Hom.ext
   simp [hom]
 
 /-- The morphisms induced by a section preserve composition. -/
@@ -87,7 +103,7 @@ theorem hom_comp (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
     (σ : (p.op ⋙ F).sections) {d e k : D} (f : d ⟶ e) (g : e ⟶ k) :
     hom p F σ (f ≫ g) = hom p F σ f ≫ hom p F σ g := by
   apply Quiver.Hom.unop_inj
-  apply CategoryOfElements.ext F
+  apply Functor.Elements.Hom.ext
   simp [hom]
 
 /-- A section of `p.op ⋙ F` as a functor from the indexing category to the opposite category
@@ -116,13 +132,11 @@ theorem functor_map_unop_val (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
 @[simp]
 theorem functor_comp_projection (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
     (σ : (p.op ⋙ F).sections) :
-    functor p F σ ⋙ (CategoryOfElements.π F).leftOp = p := by
-  refine Functor.ext (fun d => ?_) ?_
-  · simp [functor, Functor.comp_obj, Functor.leftOp_obj]
-  · intro d e f
-    rw [conj_eqToHom_iff_heq]
-    · exact heq_of_eq (Quiver.Hom.unop_op (p.map f))
-    · simp [functor, Functor.comp_obj, Functor.leftOp_obj]
+    functor p F σ ⋙ (Functor.Elements.π F).leftOp = p := by
+  refine Functor.ext (fun _ => rfl) ?_
+  intro d e f
+  change (p.map f).op.unop = 𝟙 _ ≫ p.map f ≫ 𝟙 _
+  simp
 
 end CategoryOfElements.Section
 

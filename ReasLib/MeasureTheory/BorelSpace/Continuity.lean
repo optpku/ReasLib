@@ -32,8 +32,8 @@ theorem measurable_of_continuousOn_countable_cover
     (f : α → β) (pieces : ι → Set α) (hpieces : ∀ i, MeasurableSet (pieces i))
     (hunion : (⋃ i, pieces i) = univ) (hf : ∀ i, ContinuousOn f (pieces i)) :
     Measurable f := by
-  let g : ∀ i, pieces i → β := fun i ↦ (pieces i).restrict f
-  have hg : ∀ i, Measurable (g i) := fun i ↦ (hf i).restrict.measurable
+  let g : ∀ i, pieces i → β := fun i ↦ (pieces i).domRestrict f
+  have hg : ∀ i, Measurable (g i) := fun i ↦ (hf i).domRestrict.measurable
   have hcompat : ∀ (i j) (x : α) (hi : x ∈ pieces i) (hj : x ∈ pieces j),
       g i ⟨x, hi⟩ = g j ⟨x, hj⟩ := fun _ _ _ _ _ ↦ rfl
   have hlift : Measurable (liftCover pieces g hcompat hunion) :=

@@ -15,6 +15,8 @@ public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 public import Mathlib.Tactic.CrossRefAttribute
 
+import Mathlib.CategoryTheory.Adjunction.Additive
+
 @[expose] public section
 
 /-!

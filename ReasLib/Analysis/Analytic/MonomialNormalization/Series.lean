@@ -32,7 +32,7 @@ private lemma existsFiniteAdmissibleMonomialShifts {I J : Type*} [Fintype I]
   let minimal : Set (I → ℕ) := {m | Minimal (· ∈ admissible) m}
   -- Dickson's lemma ensures that the minimal admissible indices form a finite antichain.
   have hFinite : minimal.Finite :=
-    (setOf_minimal_antichain (· ∈ admissible)).finite_of_partiallyWellOrderedOn
+    (setOfPred_minimal_antichain (· ∈ admissible)).finite_of_partiallyWellOrderedOn
       (Set.isPWO_of_wellQuasiOrderedLE minimal)
   refine ⟨hFinite.toFinset, fun m ↦ ?_⟩
   constructor
@@ -187,10 +187,10 @@ private lemma existsNonzeroDegreeEvaluation {I : Type*} [Fintype I] {a : (I → 
   have hCoeff : poly.coeff (finsupp m) = a m := by
     dsimp only [poly]
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single_of_mem atIndex (@Finset.mem_univ block enumeration atIndex)]
-    · simp only [term, atIndex, MvPolynomial.coeff_monomial, if_true]
+    · simp only [term, atIndex, MvPolynomial.coeff_monomial, ite_true]
     · intro v _ hv
       have hNe : finsupp v.val ≠ finsupp m := fun h ↦ hv (Subtype.ext (finsupp.injective h))
-      simp only [term, MvPolynomial.coeff_monomial, if_neg hNe]
+      simp only [term, MvPolynomial.coeff_monomial, ite_eq_right hNe]
   have hPoly : poly ≠ 0 := by
     intro hz
     apply hm
@@ -238,7 +238,7 @@ private lemma existsFiniteOrderLineOfNonzeroMultiindexCoeff {I : Type*} [Fintype
     intro v
     dsimp only [coeff]
     rw [norm_mul, Real.norm_eq_abs (b v), norm_prod]
-    refine mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one (fun _ _ ↦ norm_nonneg _) ?_)
+    refine mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) ?_)
     exact fun i _ ↦ (norm_pow_le _ _).trans
       (pow_le_one₀ (norm_nonneg _) ((norm_le_pi_norm u i).trans hSmall.le)))
   -- Group the line coefficients by total degree and use their scalar power series.
@@ -285,7 +285,7 @@ private lemma existsFiniteOrderLineOfNonzeroMultiindexCoeff {I : Type*} [Fintype
     simpa only [series, FormalMultilinearSeries.ofScalars_apply_eq, one_pow, smul_eq_mul, mul_one, c, coeff]
       using hZero.apply_eq_zero (degree m) 1
   refine ⟨direction, (analyticOrderAt (f ∘ scaledLine) 0).toNat, ?_⟩
-  exact (ENat.coe_toNat hFinite).symm
+  exact (ENat.natCast_toNat hFinite).symm
 
 /-- On a nonnegative diagonal a mixed Taylor monomial
 is a scalar power times its signed ordinary monomial. -/
@@ -374,7 +374,7 @@ private lemma existsFiniteOrderLineOfLeastMixedRow {G J O : Type*} [Fintype G] [
       simp only [ReasLib.PowerFeatures.eval, Sum.elim_inl,
         abs_of_nonneg (Finset.prod_nonneg fun j _ ↦ Real.rpow_nonneg hs.1 (powers g j)),
         abs_of_nonneg (Finset.prod_nonneg fun j _ ↦ Real.rpow_nonneg hr.le (powers g j))]
-      exact Finset.prod_le_prod (fun j _ ↦ Real.rpow_nonneg hs.1 (powers g j))
+      exact Finset.prod_le_prod₀ (fun j _ ↦ Real.rpow_nonneg hs.1 (powers g j))
         (fun j _ ↦ Real.rpow_le_rpow hs.1 hs.2 (hPowers g j))
   refine eqLeastCoefficientSeriesOfMonomialFactor β coeff weight hSupport hr
     (summableGroupedMixedCoefficients hPowers hr.le (hIn r ⟨hr.le, le_rfl⟩) a ha) hy.1 ?_
@@ -702,19 +702,19 @@ lemma exists_least_row_comparison_quotients {n k a : ℕ}
       · let j : G ⊕ Fin k := .inl ⟨i, hi⟩
         have hFormula : (fun w ↦ (restore w).1 i) = fun w ↦ w j := by
           funext w
-          simp only [restore, dif_pos hi, j]
+          simp only [restore, dite_eq_left hi, j]
         rw [hFormula]
         exact (ContinuousLinearMap.proj j : (G ⊕ Fin k → ℝ) →L[ℝ] ℝ).analyticAt z
-      · simpa only [restore, dif_neg hi] using (analyticAt_const (𝕜 := ℝ) (v := (1 : ℝ)))
+      · simpa only [restore, dite_eq_right hi] using (analyticAt_const (𝕜 := ℝ) (v := (1 : ℝ)))
     · exact ((ContinuousLinearMap.proj (Sum.inr j) : (G ⊕ Fin k → ℝ) →L[ℝ] ℝ).analyticAt z)
   have hRead (x : GeneralizedSemianalytic.MixedAxes (Fin n) (Fin k)) : restore (features x) = monomialFeatureLift powers x := by
     refine Prod.ext (funext fun i ↦ ?_) rfl
     by_cases hi : powers i ≠ 0
-    · simp only [restore, features, ReasLib.PowerFeatures.eval, monomialFeatureLift, dif_pos hi,
+    · simp only [restore, features, ReasLib.PowerFeatures.eval, monomialFeatureLift, dite_eq_left hi,
         Sum.elim_inl, rows]
     · have hRow : powers i = 0 := not_not.mp hi
       have hRestoreRow : (restore (features x)).1 i = 1 := by
-        simp only [restore, dif_neg hi]
+        simp only [restore, dite_eq_right hi]
       rw [hRestoreRow]
       simp only [monomialFeatureLift, hRow, Pi.zero_apply, Real.rpow_zero, Finset.prod_const_one]
   have hFeaturesZero : features 0 = 0 := by

@@ -24,7 +24,8 @@ forgetful functor to `GrpCat`.
 universe u
 
 open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Monoidal MonoidalCategory CartesianMonoidalCategory MonObj
+open MonoidalCategory CartesianMonoidalCategory
+open scoped MonObj GrpObj
 
 namespace GrpTopCat
 

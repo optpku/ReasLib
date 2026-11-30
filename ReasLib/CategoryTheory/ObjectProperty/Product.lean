@@ -91,13 +91,11 @@ def prodEquivalence (P : ObjectProperty C) (Q : ObjectProperty D) :
         (ObjectProperty.hom_ext _ (by
           dsimp [F, G, ObjectProperty.lift, Functor.prod, Functor.prod',
             ObjectProperty.isoMk, CategoryTheory.prod.etaIso, Iso.prod]
-          simp
-          exact (Category.comp_id f.1.hom).trans (Category.id_comp f.1.hom).symm))
+          simp))
         (ObjectProperty.hom_ext _ (by
           dsimp [F, G, ObjectProperty.lift, Functor.prod, Functor.prod',
             ObjectProperty.isoMk, CategoryTheory.prod.etaIso, Iso.prod]
-          simp
-          exact (Category.comp_id f.2.hom).trans (Category.id_comp f.2.hom).symm))))
+          simp))))
 
 end FullSubcategory
 

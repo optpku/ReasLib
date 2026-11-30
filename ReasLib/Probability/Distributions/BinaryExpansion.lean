@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import ReasLib.Probability.Distributions.FairCoin
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Function.Floor
 import ReasLib.Probability.Distributions.PMFProduct
@@ -57,7 +58,7 @@ measurable, hence the sequence-valued map itself is measurable. -/
 theorem measurable_binaryDigits :
     Measurable (binaryDigits : unitInterval → ℕ → Bool) := by
   -- Proof comment: product measurability reduces to the coordinate maps.
-  exact measurable_pi_lambda _ measurable_binaryDigitsCoord
+  exact Measurable.of_eval measurable_binaryDigitsCoord
 
 /-- The canonical binary digits reconstruct the original point of
 `[0,1]`. -/
@@ -210,7 +211,7 @@ private theorem binaryDigits_prefix_iff_floor (x : unitInterval) (hx : (x : ℝ)
       exact Nat.cast_mul_floor_div_cancel (n := 2) (by decide) _
     have hlast : binaryDigits x n = w (Fin.last n) ↔
         ⌊(x : ℝ) * 2 ^ (n + 1)⌋₊ % 2 = (finTwoEquiv.symm (w (Fin.last n))).val := by
-      rw [binaryDigits, if_neg hx.ne, Equiv.apply_eq_iff_eq_symm_apply]
+      rw [binaryDigits, ite_eq_right hx.ne, ← Equiv.eq_symm_apply]
       exact ⟨congrArg Fin.val, fun h ↦ Fin.ext (show _ from h)⟩
     rw [Fin.forall_fin_succ']
     change ((∀ i : Fin n, binaryDigits x i = w i.castSucc) ∧
@@ -226,7 +227,7 @@ theorem binaryDigitMeasure_eq_sequenceMeasure :
   classical
   unfold FairCoin.sequenceMeasure
   refine PMF.eq_infinitePi_toMeasure_of_apply_initialCylinder
-    (PMF.uniformOfFintype Bool) binaryDigitMeasure ?_
+    (PMF.uniformOnFintype Bool) binaryDigitMeasure ?_
   intro n w
   have hcylinder : MeasurableSet {ω : ℕ → Bool | ∀ i : Fin n, ω i = w i} := by
     have hset : {ω : ℕ → Bool | ∀ i : Fin n, ω i = w i} =
@@ -250,7 +251,7 @@ theorem binaryDigitMeasure_eq_sequenceMeasure :
     simp [ae_iff]
   have hfiber : (binaryDigits ⁻¹' {ω : ℕ → Bool | ∀ i : Fin n, ω i = w i}) =ᵐ[volume]
       Set.Ico a b := by
-    rw [Filter.eventuallyEq_set]
+    rw [Filter.eventuallyEqSet_iff]
     filter_upwards [hne] with x hx
     change (∀ i : Fin n, binaryDigits x i = w i) ↔
       (k : ℝ) / 2 ^ n ≤ (x : ℝ) ∧ (x : ℝ) < ((k : ℝ) + 1) / 2 ^ n
@@ -262,6 +263,6 @@ theorem binaryDigitMeasure_eq_sequenceMeasure :
     rw [← sub_div]
     simp
   rw [hwidth, ENNReal.ofReal_inv_of_pos hpow, ENNReal.ofReal_pow (by positivity : 0 ≤ (2 : ℝ))]
-  simp [PMF.uniformOfFintype_apply, ENNReal.inv_pow]
+  simp [PMF.uniformOnFintype_apply, ENNReal.inv_pow]
 
 end ProbabilityTheory

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import Mathlib.AlgebraicGeometry.Pullbacks

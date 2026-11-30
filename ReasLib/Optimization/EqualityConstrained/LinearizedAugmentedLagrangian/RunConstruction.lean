@@ -464,7 +464,7 @@ theorem modelStepExtension_eq
       modelStep c rho beta z.1 z.2.1 z.2.2 := by
   classical
   have hzDomain := (mem_modelStepRegularityDomain_iff h z).2 hz
-  simp only [modelStepExtension, Set.piecewise, if_pos hzDomain]
+  simp only [modelStepExtension, Set.piecewise, ite_eq_left hzDomain]
 
 /-- For positive penalty and proximal coefficients, the zero-extended
 explicit-gradient model solver is globally measurable. -/

@@ -45,7 +45,7 @@ theorem dom_dioph {f : ℕ →. ℕ} (hf : _root_.Nat.Partrec f) :
   obtain ⟨k, P, hP⟩ := exists_machine_graph c
   refine (ExpDioph.congr (ExpDioph.ex (expDioph_accepts_regs P
     (.var (Sum.inl 0)) (.var (Sum.inr ())))) fun v => ?_).dioph
-  simp only [Set.mem_setOf_eq, Part.dom_iff_mem]
+  simp only [Set.mem_ofPred_eq, Part.dom_iff_mem]
   constructor
   · rintro ⟨w, hw⟩
     exact ⟨w (), by rw [← hc]; exact (hP (v 0) (w ())).mp hw⟩

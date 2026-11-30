@@ -230,7 +230,7 @@ theorem exists_uniform_iteratedDeriv_invFun_bound {I : Type*} {f : I → ℝ →
           else 0
         have hb (r : ℕ) (hr1 : 1 ≤ r) (hrj : r < j) : P r (b r) := by
           dsimp [b]
-          rw [dif_pos ⟨hr1, hrj⟩]
+          rw [dite_eq_left ⟨hr1, hrj⟩]
           exact Classical.choose_spec
             (ih r hrj (le_trans (Nat.le_of_lt hrj) hjν) hr1)
         let n := j - 1
@@ -349,7 +349,7 @@ theorem exists_uniform_iteratedDeriv_invFun_bound {I : Type*} {f : I → ℝ →
       ((h_smooth i).of_le (by exact_mod_cast hν)) h_lower_pos (h_lower i) y
   · have hB : P j (B₀ j) := by
       dsimp [B₀]
-      rw [dif_pos ⟨hj1, hjν⟩]
+      rw [dite_eq_left ⟨hj1, hjν⟩]
       exact Classical.choose_spec (hex j hjν hj1)
     simpa [inverseBound, hj] using hB i y
 

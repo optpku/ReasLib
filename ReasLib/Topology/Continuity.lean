@@ -40,7 +40,7 @@ lemma Real.continuousOn_of_preimage_eq_open_inter_rat
       ∀ a b : ℚ, a < b → ∃ U : Set X, IsOpen U ∧ C ∩ f ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) = C ∩ U) :
     ContinuousOn f C := by
   -- We prove continuity of the restricted map by checking preimages of a rational interval basis.
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   refine Real.isTopologicalBasis_Ioo_rat.continuous_iff.2 ?_
   intro s hs
   rcases Set.mem_iUnion.1 hs with ⟨a, hs⟩
@@ -50,7 +50,7 @@ lemma Real.continuousOn_of_preimage_eq_open_inter_rat
   subst hs
   rcases hopen a b hab with ⟨U, hUOpen, hEq⟩
   have hPreimage :
-      (C.restrict f) ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) = Subtype.val ⁻¹' U := by
+      (C.domRestrict f) ⁻¹' Set.Ioo (a : ℝ) (b : ℝ) = Subtype.val ⁻¹' U := by
     ext x
     constructor
     · intro hx
@@ -69,5 +69,5 @@ to `E` is continuous at `x` in the subtype topology. -/
 theorem ContinuousAt.restrict_domain
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
     (E : Set X) {x : E} (hf : ContinuousAt f (x : X)) :
-    ContinuousAt (E.restrict f) x :=
+    ContinuousAt (E.domRestrict f) x :=
   hf.comp continuousAt_subtype_val

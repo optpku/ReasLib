@@ -42,11 +42,11 @@ theorem continuous_iff_forall_dual_apply
   constructor
   · intro hf l
     simpa only [Function.comp_def, LinearMap.flip_apply, topDualPairing_apply,
-      WeakDual.toStrongDual_apply] using
+      WeakDual.toStrongDual_apply] using!
       (WeakBilin.eval_continuous ((topDualPairing 𝕜 E).flip) (WeakDual.toStrongDual l)).comp hf
   · intro h
     exact WeakBilin.continuous_of_continuous_eval ((topDualPairing 𝕜 E).flip) fun l ↦ by
-      simpa only [LinearMap.flip_apply, topDualPairing_apply, StrongDual.toWeakDual_apply] using
+      simpa only [LinearMap.flip_apply, topDualPairing_apply, StrongDual.toWeakDual_apply] using!
         h (StrongDual.toWeakDual l)
 
 /-- Finite-dimensionality transports along the canonical linear equivalence
@@ -73,7 +73,7 @@ private lemma weakSpace_eq_map_add_const (T : H →ᴬ[ℝ] K) :
     (fun x : WeakSpace ℝ H ↦ toWeakSpace ℝ K (T ((toWeakSpace ℝ H).symm x))) =
       fun x : WeakSpace ℝ H ↦ WeakSpace.map T.contLinear x + toWeakSpace ℝ K (T 0) := by
   funext x
-  rw [WeakSpace.map_apply]
+  rw [WeakSpace.map_apply T.contLinear x]
   let y := (toWeakSpace ℝ H).symm x
   let f : H →ᵃ[ℝ] K := T
   change f y = f.linear y + f 0

@@ -4,6 +4,7 @@ public import Mathlib.Probability.CDF
 public import Mathlib.Probability.Distributions.Geometric
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.MeasureTheory.Measure.Real
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -55,9 +56,9 @@ theorem cdf_geometricMeasure_map_div (p : unitInterval) (hp : p ≠ 0) (a : ℝ)
   rw [@cdf_eq_real _ (Measure.isProbabilityMeasure_map hmeas.aemeasurable) x,
     map_measureReal_apply hmeas measurableSet_Iic]
   by_cases hx : x < 0
-  · rw [if_pos hx, scaledNatDiv_preimage_Iic_of_neg a ha hx]
+  · rw [ite_eq_left hx, scaledNatDiv_preimage_Iic_of_neg a ha hx]
     simp
-  · rw [if_neg hx, scaledNatDiv_preimage_Iic_of_nonneg a ha (le_of_not_gt hx)]
+  · rw [ite_eq_right hx, scaledNatDiv_preimage_Iic_of_nonneg a ha (le_of_not_gt hx)]
     exact geometricMeasure_real_range p hp _
 
 end ProbabilityTheory

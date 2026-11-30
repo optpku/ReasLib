@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 import Mathlib.Tactic.Ring
 
 public section

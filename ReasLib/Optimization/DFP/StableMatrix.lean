@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.Seminorm.Contracting
 public import ReasLib.Analysis.Seminorm.Equivalence
+public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Pi
 

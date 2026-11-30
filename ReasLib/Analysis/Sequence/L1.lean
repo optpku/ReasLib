@@ -52,7 +52,7 @@ theorem truncate_hasFiniteSupport (x : L1Seq) (n : ℕ) :
   simp only [Function.mem_support] at hi
   simp only [Finset.mem_coe, Finset.mem_range]
   by_contra hin
-  rw [truncate_apply, if_neg hin] at hi
+  rw [truncate_apply, ite_eq_right hin] at hi
   exact hi rfl
 
 /-- Prefix truncations converge to the original summable sequence. -/
@@ -125,7 +125,7 @@ theorem abs_add_strictTail_le_norm (a : L1Seq) (n : ℕ) :
     by_cases hmn : m = n
     · subst m
       simp
-    · simp only [if_neg hmn]
+    · simp only [ite_eq_right hmn]
       split_ifs
       · exact le_rfl
       · exact abs_nonneg _

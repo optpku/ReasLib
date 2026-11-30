@@ -128,7 +128,7 @@ lemma tendsto_subtype_atTop_iff_seq_tendsto {S : Set ℝ} {f : S → ℝ} {L : �
   · intro hseq
     classical
     by_contra hf
-    push_neg at hf
+    push Not at hf
     obtain ⟨ε, εpos, hε⟩ := hf
     have hforall : ∀ n : ℕ, ∃ x : S, (n : ℝ) ≤ (x : ℝ) ∧ ε ≤ |f x - L| := by
       intro n

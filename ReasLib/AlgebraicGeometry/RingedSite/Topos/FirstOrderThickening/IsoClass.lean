@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.FirstOrderThickening.Solution
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.FirstOrderThickening.AlgebraExtension
-public import Mathlib.Data.Setoid.Basic
+public import Mathlib.Order.Setoid.Basic
 
 /-!
 # Isomorphism classes of geometric first-order deformation solutions

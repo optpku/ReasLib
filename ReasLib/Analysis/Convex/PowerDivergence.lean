@@ -177,7 +177,7 @@ theorem powerPerspectiveDivergence_apply_of_not_pos (ι : Type*) [Fintype ι] (�
     have hi := (mem_effectiveDomain_finset_sumOn_iff_forall term Finset.univ
       (fun j _ z ↦ hterm_ne_bot j z) x).mp hsum i (Finset.mem_univ i)
     exact (mem_effective_domain_iff_ne_top.mp hi) hterm_top
-  · rw [powerPerspectiveDivergence, coordinatePerspectiveSum, if_neg hy]
+  · rw [powerPerspectiveDivergence, coordinatePerspectiveSum, ite_eq_right hy]
 
 /-- For `α ≥ 1`, the finite-index power perspective divergence has a jointly convex real-height
 epigraph. It equals `∑ i, x i ^ α * y i ^ (1 - α)` on the strictly positive orthant and is

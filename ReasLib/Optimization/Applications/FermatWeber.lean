@@ -276,10 +276,10 @@ theorem weightedDist_subdifferentialAt_eq_piecewise
             -- Scale the two branches separately: the unit ball becomes radius `ω`, and the
             -- singleton branch scales pointwise.
             by_cases hxa : x = a
-            · simp only [hxa, if_pos]
+            · simp only [hxa, ite_eq_left]
               rw [_root_.smul_closedBall ω (0 : E) zero_le_one, smul_zero,
                 Real.norm_of_nonneg hω, mul_one]
-            · simp only [hxa, if_false, Set.smul_set_singleton, smul_smul]
+            · simp only [hxa, ite_false, Set.smul_set_singleton, smul_smul]
 
 /-- For nonnegative weights, the Euclidean subdifferential of the Fermat-Weber objective is the finite Minkowski sum of the single-site subdifferentials, with a closed ball at each coincident site and a normalized singleton elsewhere. -/
 theorem fermatWeberObjective_subdifferentialAt_eq_finset_sum_piecewise

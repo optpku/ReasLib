@@ -21,7 +21,10 @@ variable (K : CochainComplex.Plus C)
 /-- The actual bounded-derived unit on the displayed cochain complex. -/
 def unit : DerivedCategory.Plus.Q.obj (F.mapCochainComplexPlus.obj K) ⟶
     (Functor.RightDerived.Bounded.functor F).obj (DerivedCategory.Plus.Q.obj K) :=
-  Functor.RightDerived.Bounded.fromCochainMap F (K := K) (𝟙 _)
+  (DerivedCategory.Plus.quotientCompQhIso D).inv.app (F.mapCochainComplexPlus.obj K) ≫
+    Functor.RightDerived.Bounded.fromCochainMap F (K := K) (𝟙 _) ≫
+    (Functor.RightDerived.Bounded.functor F).map
+      ((DerivedCategory.Plus.quotientCompQhIso C).hom.app K)
 
 variable (M : C) 
 variable [∀ i : ℤ, Injective (K.obj.X i)]

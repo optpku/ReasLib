@@ -10,7 +10,7 @@ import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Analysis.Complex.ReImTopology
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.MonotoneConvergence
@@ -607,7 +607,7 @@ public theorem IsCompact.isConnected_setOf_mapClusterPt_of_tendsto_dist_succ
   -- The cluster-point set is closed, hence compact inside `C`.
   have hSclosed : IsClosed S := by
     simpa [S, MapClusterPt] using
-      (isClosed_setOf_clusterPt : IsClosed {x | ClusterPt x (map u atTop)})
+      (isClosed_setOfPred_clusterPt : IsClosed {x | ClusterPt x (map u atTop)})
   have hSsubsetC : S ⊆ C := by
     intro x hx
     exact IsClosed.mem_of_mapClusterPt hC.isClosed hx (Filter.Eventually.of_forall huC)
@@ -792,7 +792,7 @@ public theorem Bornology.IsBounded.isCompact_isConnected_clusterSet_of_tendsto_s
   have hseq_in_K : ∀ n, x n ∈ K := fun n ↦ subset_closure ⟨n, rfl⟩
   have hclosed : IsClosed {y | MapClusterPt y atTop x} := by
     simpa [MapClusterPt] using
-      (isClosed_setOf_clusterPt : IsClosed {y | ClusterPt y (map x atTop)})
+      (isClosed_setOfPred_clusterPt : IsClosed {y | ClusterPt y (map x atTop)})
   have hsubset : {y | MapClusterPt y atTop x} ⊆ K := by
     intro y hy
     exact IsClosed.mem_of_mapClusterPt isClosed_closure hy
@@ -813,7 +813,7 @@ public theorem Bornology.IsBounded.isConnected_clusterSet_of_tendsto_dist_succ
     (hstep : Tendsto (fun n => dist (u (n+1)) (u n)) atTop (𝓝 0)) :
     IsConnected {x | MapClusterPt x atTop u} := by
   let K : Set X := {x | MapClusterPt x atTop u}
-  have hclosed : IsClosed K := isClosed_setOf_clusterPt
+  have hclosed : IsClosed K := isClosed_setOfPred_clusterPt
   have hC : IsCompact (closure (range u)) := hb.isCompact_closure
   have hmem : ∀ᶠ n in atTop, u n ∈ closure (range u) :=
     Eventually.of_forall (fun n => subset_closure (mem_range_self n))
@@ -829,7 +829,7 @@ public theorem Bornology.IsBounded.isConnected_clusterSet_of_tendsto_dist_succ
   refine ⟨hne, ?_⟩
   rw [isPreconnected_closed_iff]
   by_contra hn
-  push_neg at hn
+  push Not at hn
   obtain ⟨a,b,ha,hb,hcover,hna,hnb,hdisj⟩ := hn
   let A := K ∩ a
   let B := K ∩ b

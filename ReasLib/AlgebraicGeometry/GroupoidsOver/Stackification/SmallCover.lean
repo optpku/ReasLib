@@ -31,6 +31,11 @@ namespace AlgebraicGeometry.GroupoidsOver.Stackification
 
 variable {S : Scheme.{u}}
 
+local instance : MorphismProperty.IsStableUnderBaseChange
+    ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) :=
+  @MorphismProperty.IsStableUnderBaseChange.inf Scheme.{u} _ @Flat @LocallyOfFinitePresentation
+    Flat.isStableUnderBaseChange locallyOfFinitePresentation_isStableUnderBaseChange
+
 local instance : MorphismProperty.IsMultiplicative
     ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) where
   id_mem X := ⟨inferInstance, inferInstance⟩

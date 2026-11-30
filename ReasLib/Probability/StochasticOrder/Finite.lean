@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ variable {α : Type*} [Fintype α] [PartialOrder α]
 /-- `orderedRowKernelSet` is the raw ambient polytope of row-stochastic
 kernels whose off-order entries vanish. -/
 def orderedRowKernelSet : Set (α → α → ℝ) :=
-  {K | (∀ a, K a ∈ stdSimplex ℝ α) ∧ ∀ a b, ¬ a ≤ b → K a b = 0}
+  {K | (∀ a, K a ∈ standardSimplex ℝ α) ∧ ∀ a b, ¬ a ≤ b → K a b = 0}
 
 /-- The attainable second marginals coming from ordered raw kernels. -/
 def orderedSecondMarginalSet (p : α → ℝ) : Set (α → ℝ) :=
@@ -34,7 +35,7 @@ def orderedSecondMarginalSet (p : α → ℝ) : Set (α → ℝ) :=
 rowwise. -/
 lemma mem_stdSimplex_of_mem_orderedRowKernelSet {K : α → α → ℝ}
     (hK : K ∈ orderedRowKernelSet (α := α)) (a : α) :
-    K a ∈ stdSimplex ℝ α :=
+    K a ∈ standardSimplex ℝ α :=
   hK.1 a
 
 /-- Membership in `orderedRowKernelSet` kills entries away from the order
@@ -51,7 +52,7 @@ lemma convex_orderedRowKernelSet :
   refine ⟨?_, ?_⟩
   · -- Proof comment: each row stays in the simplex because the simplex is convex.
     intro a
-    exact (convex_stdSimplex (𝕜 := ℝ) (ι := α)) (hK.1 a) (hL.1 a) hs ht hst
+    exact (convex_standardSimplex (𝕜 := ℝ) (ι := α)) (hK.1 a) (hL.1 a) hs ht hst
   · -- Proof comment: the off-order coordinates remain zero under convex combinations.
     intro a b hab
     simp [Pi.add_apply, Pi.smul_apply, hK.2 a b hab, hL.2 a b hab]
@@ -71,9 +72,9 @@ coordinate space. -/
 lemma orderedRowKernelSet_isClosed :
     IsClosed (orderedRowKernelSet (α := α)) := by
   classical
-  let rowSet : Set (α → α → ℝ) := Set.pi Set.univ (fun _ : α ↦ stdSimplex ℝ α)
+  let rowSet : Set (α → α → ℝ) := Set.pi Set.univ (fun _ : α ↦ standardSimplex ℝ α)
   have hRows : IsClosed rowSet := by
-    exact isClosed_set_pi fun _ _ ↦ isClosed_stdSimplex ℝ α
+    exact isClosed_set_pi fun _ _ ↦ isClosed_standardSimplex ℝ α
   have hOff :
       IsClosed (⋂ a : α, ⋂ b : α, {K : α → α → ℝ | ¬ a ≤ b → K a b = 0}) := by
     refine isClosed_iInter fun a ↦ ?_
@@ -96,9 +97,9 @@ lemma orderedRowKernelSet_isClosed :
 the standard simplex and the off-order support equations are closed. -/
 lemma orderedRowKernelSet_isCompact :
     IsCompact (orderedRowKernelSet (α := α)) := by
-  let rowSet : Set (α → α → ℝ) := Set.pi Set.univ (fun _ : α ↦ stdSimplex ℝ α)
+  let rowSet : Set (α → α → ℝ) := Set.pi Set.univ (fun _ : α ↦ standardSimplex ℝ α)
   have hRowsCompact : IsCompact rowSet := by
-    simpa [rowSet] using isCompact_univ_pi (fun _ : α ↦ isCompact_stdSimplex ℝ α)
+    simpa [rowSet] using isCompact_univ_pi (fun _ : α ↦ isCompact_standardSimplex ℝ α)
   have hSubset : orderedRowKernelSet (α := α) ⊆ rowSet := by
     intro K hK
     simpa [rowSet, Set.mem_pi] using hK.1
@@ -131,7 +132,7 @@ lemma deterministicOrderedKernel_mem_orderedRowKernelSet (σ : α → α)
   refine ⟨?_, ?_⟩
   · -- Proof comment: each deterministic row is exactly a simplex vertex.
     intro a
-    convert ite_eq_mem_stdSimplex ℝ (σ a) using 1
+    convert ite_eq_mem_standardSimplex ℝ (σ a) using 1
     funext b
     by_cases hb : b = σ a
     · simp [deterministicOrderedKernel, hb]
@@ -158,7 +159,7 @@ lemma exists_orderedRowKernel_of_monotoneLE
       (s := orderedSecondMarginalSet (α := α) p)
       (hs₁ := convex_orderedSecondMarginalSet (α := α) p)
       (hs₂ := (orderedSecondMarginalSet_isCompact (α := α) p).isClosed)]
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     intro l
     let coeff : α → ℝ := fun b ↦ l (fun j ↦ if b = j then 1 else 0)
     let upperClosure : α → Finset α := fun a ↦ Finset.univ.filter fun b ↦ a ≤ b
@@ -216,7 +217,7 @@ lemma exists_orderedRowKernel_of_monotoneLE
               simpa [coeff, smul_eq_mul] using
                 l.toLinearMap.pi_apply_eq_sum_univ (Matrix.vecMul p K)
         _ = ∑ b, (∑ a, p a * K a b) * coeff b := by
-              simp only [Matrix.vecMul_apply_eq_sum]
+              rfl
         _ = ∑ b, ∑ a, p a * (K a b * coeff b) := by
               refine Finset.sum_congr rfl ?_
               intro b hb
@@ -335,7 +336,7 @@ private lemma existsSubweightLeFinsetSum {α : Type*} (s : Finset α)
           Finset.sum (insert a s) (fun b ↦ if b = a then w a else v b)
               = w a + Finset.sum s v := by
                   rw [Finset.sum_insert ha]
-                  rw [if_pos rfl]
+                  rw [ite_eq_left rfl]
                   refine congrArg (fun t ↦ w a + t) ?_
                   refine Finset.sum_congr rfl ?_
                   intro b hb
@@ -915,7 +916,7 @@ private lemma existsOrderedCoupling_of_orderedRowKernel
     intro b
     have hSecond_b :
         ∑ a : α, p a * K a b = ((ν2 : Measure α) {b}).toReal := by
-      simpa only [Matrix.vecMul_apply_eq_sum, p] using congrArg (fun f : α → ℝ ↦ f b) hSecond
+      exact congrArg (fun f : α → ℝ ↦ f b) hSecond
     -- Proof comment: the prescribed real second marginal converts termwise to the target
     -- singleton mass because every summand is nonnegative.
     calc

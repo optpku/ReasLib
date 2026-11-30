@@ -3,6 +3,7 @@ public import Mathlib.Analysis.Convex.Intrinsic
 import ReasLib.LinearAlgebra.AffineMap
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.LinearAlgebra.Dual.Lemmas
 public import ReasLib.Analysis.InnerProductSpace.OrientedHyperplane
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.MetricSpace.Sequences
@@ -519,7 +520,7 @@ theorem eq_iInter_closedHalfspaces {C : Set 𝓗} (hC_closed : IsClosed C)
   have hinner (u y : 𝓗) : RCLike.re (InnerProductSpace.toDual ℝ 𝓗 u y) = ⟪y, u⟫_ℝ := by
     change InnerProductSpace.toDual ℝ 𝓗 u y = ⟪y, u⟫_ℝ
     rw [InnerProductSpace.toDual_apply_apply, real_inner_comm y u]
-  simpa only [halfspaces, hinner, Set.subset_def, Set.mem_setOf_eq] using hC.trans hreindex.symm
+  simpa only [halfspaces, hinner, Set.subset_def, Set.mem_ofPred_eq] using hC.trans hreindex.symm
 
 end Convex
 

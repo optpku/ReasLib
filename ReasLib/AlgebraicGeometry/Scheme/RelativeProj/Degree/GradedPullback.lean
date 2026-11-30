@@ -35,8 +35,8 @@ variable {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
 target scheme. -/
 abbrev pulledBackGradedAlgebraSection
     (g : S' ⟶ S) (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf)
-    (n : ℤ) (U : (S'.Opens)ᵒᵖ) :=
-  ((Scheme.Modules.pullback g).obj (𝒜 n)).val.obj U
+    (n : ℤ) (U : (S'.Opens)ᵒᵖ) : ModuleCat.{u} (S'.ringCatSheaf.obj.obj U) :=
+  ((Scheme.Modules.pullback g).obj (𝒜.obj n)).val.obj U
 
 /-- Concrete data identifying a graded algebra sheaf with the pullback of another graded algebra
 sheaf, including chosen pulled-back unit and multiplication operations. -/
@@ -44,13 +44,15 @@ structure RelativeProjGradedPullback
     (g : S' ⟶ S) (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf)
     (𝒜' : GradedAlgebraSheaf.{u, u} S'.sheaf) where
   /-- The degreewise identifications with the pullback of `𝒜`. -/
-  degreeIso : ∀ n : ℤ, ((Scheme.Modules.pullback g).obj (𝒜 n)) ≅ 𝒜' n
+  degreeIso : ∀ n : ℤ, ((Scheme.Modules.pullback g).obj (𝒜.obj n)) ≅ (𝒜'.obj n : S'.Modules)
   /-- A chosen degree-zero unit section before transporting along `degreeIso`. -/
   pullbackOne : ∀ U : (S'.Opens)ᵒᵖ, pulledBackGradedAlgebraSection g 𝒜 0 U
   /-- Chosen multiplication on the pulled-back degree pieces before transport along `degreeIso`. -/
   pullbackMul : ∀ (U : (S'.Opens)ᵒᵖ) (n m : ℤ),
-    pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.presheaf.obj U]
-      pulledBackGradedAlgebraSection g 𝒜 m U →ₗ[S'.presheaf.obj U]
+    letI : CommRing (S'.ringCatSheaf.obj.obj U) :=
+      inferInstanceAs (CommRing (S'.presheaf.obj U))
+    pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.ringCatSheaf.obj.obj U]
+      pulledBackGradedAlgebraSection g 𝒜 m U →ₗ[S'.ringCatSheaf.obj.obj U]
         pulledBackGradedAlgebraSection g 𝒜 (n + m) U
   /-- Transporting the chosen unit along the degree-zero isomorphism gives the unit of `𝒜'`. -/
   map_one : ∀ U : (S'.Opens)ᵒᵖ,
@@ -71,11 +73,13 @@ operations whose transports agree with the target graded algebra. -/
 def ofDegreeIso
     {g : S' ⟶ S}
     {𝒜' : GradedAlgebraSheaf.{u, u} S'.sheaf}
-    (degreeIso : ∀ n : ℤ, ((Scheme.Modules.pullback g).obj (𝒜 n)) ≅ 𝒜' n)
+    (degreeIso : ∀ n : ℤ, ((Scheme.Modules.pullback g).obj (𝒜.obj n)) ≅ (𝒜'.obj n : S'.Modules))
     (pullbackOne : ∀ U : (S'.Opens)ᵒᵖ, pulledBackGradedAlgebraSection g 𝒜 0 U)
     (pullbackMul : ∀ (U : (S'.Opens)ᵒᵖ) (n m : ℤ),
-      pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.presheaf.obj U]
-        pulledBackGradedAlgebraSection g 𝒜 m U →ₗ[S'.presheaf.obj U]
+      letI : CommRing (S'.ringCatSheaf.obj.obj U) :=
+        inferInstanceAs (CommRing (S'.presheaf.obj U))
+      pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.ringCatSheaf.obj.obj U]
+        pulledBackGradedAlgebraSection g 𝒜 m U →ₗ[S'.ringCatSheaf.obj.obj U]
           pulledBackGradedAlgebraSection g 𝒜 (n + m) U)
     (map_one : ∀ U : (S'.Opens)ᵒᵖ,
       (((degreeIso 0).hom.val.app U).hom) (pullbackOne U) = 𝒜'.one U)
@@ -98,7 +102,10 @@ abbrev degreeMap
     {𝒜' : GradedAlgebraSheaf.{u, u} S'.sheaf}
     (pullback : RelativeProjGradedPullback g 𝒜 𝒜')
     (n : ℤ) (U : (S'.Opens)ᵒᵖ) :
-    pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.presheaf.obj U] (𝒜' n).val.obj U :=
+    letI : CommRing (S'.ringCatSheaf.obj.obj U) :=
+      inferInstanceAs (CommRing (S'.presheaf.obj U))
+    pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.ringCatSheaf.obj.obj U]
+      (𝒜'.obj n).val.obj U :=
   ((pullback.degreeIso n).hom.val.app U).hom
 
 end RelativeProjGradedPullback

@@ -202,9 +202,11 @@ private theorem cover_member_single_obj_naturality
   intro X Y g
   cases X
   cases Y
-  induction g using Quotient.inductionOn with
-  | h p =>
-      rfl
+  change FundamentalGroup (O i) ⟨x, hx i⟩ at g
+  rcases g with ⟨q⟩
+  change Path.Homotopic.Quotient (⟨x, hx i⟩ : O i) ⟨x, hx i⟩ at q
+  induction q using Path.Homotopic.Quotient.ind with
+  | mk p => rfl
 
 /-- The canonical leg `π₁(O i, x) → π₁(X, x)` becomes the corresponding
 groupoid inclusion `Π(O i) → Π(X)` after passing to one-object groupoids. -/
@@ -222,9 +224,11 @@ private theorem fundamental_group_cover_cocone_leg_naturality
   intro X Y g
   cases X
   cases Y
-  induction g using Quotient.inductionOn with
-  | h p =>
-      rfl
+  change FundamentalGroup (O i) ⟨x, hx i⟩ at g
+  rcases g with ⟨q⟩
+  change Path.Homotopic.Quotient (⟨x, hx i⟩ : O i) ⟨x, hx i⟩ at q
+  induction q using Path.Homotopic.Quotient.ind with
+  | mk p => rfl
 
 /-- Membership in the finite infimum of open subsets is equivalent to
 membership in each constituent open. -/
@@ -957,47 +961,23 @@ private theorem stage_groupoid_to_stage_single_obj_map_comp
         (stage_basepoint_path_iso O x hx S γ hγ i Z).inv) :
       FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) =
     (FundamentalGroup.fromArrow
-      ((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
-        f ≫
-        (stage_basepoint_path_iso O x hx S γ hγ i Y).inv) :
-      FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) ≫
-      (FundamentalGroup.fromArrow
-        ((stage_basepoint_path_iso O x hx S γ hγ i Y).hom ≫
-          g ≫
-          (stage_basepoint_path_iso O x hx S γ hγ i Z).inv) :
-        FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) := by
-  -- Insert the middle identity through the chosen basepoint isomorphism and reassociate.
-  change ((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
-      (f ≫ g) ≫
-      (stage_basepoint_path_iso O x hx S γ hγ i Z).inv :
-      FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) =
-    (((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
-        f ≫
-        (stage_basepoint_path_iso O x hx S γ hγ i Y).inv :
-        FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) ≫
       ((stage_basepoint_path_iso O x hx S γ hγ i Y).hom ≫
         g ≫
-        (stage_basepoint_path_iso O x hx S γ hγ i Z).inv :
-        FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)))
-  calc
-    (stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫ (f ≫ g) ≫
-        (stage_basepoint_path_iso O x hx S γ hγ i Z).inv
-        =
-      (stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫ f ≫
-        ((stage_basepoint_path_iso O x hx S γ hγ i Y).inv ≫
-          (stage_basepoint_path_iso O x hx S γ hγ i Y).hom) ≫
-        g ≫ (stage_basepoint_path_iso O x hx S γ hγ i Z).inv := by
-          simp [Category.assoc]
-    _ =
-      (((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
+        (stage_basepoint_path_iso O x hx S γ hγ i Z).inv) :
+      FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) *
+      (FundamentalGroup.fromArrow
+        ((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
           f ≫
-          (stage_basepoint_path_iso O x hx S γ hγ i Y).inv :
-          FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) ≫
-        ((stage_basepoint_path_iso O x hx S γ hγ i Y).hom ≫
-          g ≫
-          (stage_basepoint_path_iso O x hx S γ hγ i Z).inv :
-          FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i))) := by
-            simp [Category.assoc]
+          (stage_basepoint_path_iso O x hx S γ hγ i Y).inv) :
+        FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) := by
+  apply End.ext
+  change (stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
+      (f ≫ g) ≫ (stage_basepoint_path_iso O x hx S γ hγ i Z).inv =
+    ((stage_basepoint_path_iso O x hx S γ hγ i X).hom ≫
+        f ≫ (stage_basepoint_path_iso O x hx S γ hγ i Y).inv) ≫
+      ((stage_basepoint_path_iso O x hx S γ hγ i Y).hom ≫
+        g ≫ (stage_basepoint_path_iso O x hx S γ hγ i Z).inv)
+  simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Conjugation by the normalized compatible stage paths sends the groupoid of each stage
 member to the one-object category on its fundamental group. -/
@@ -1242,41 +1222,14 @@ private noncomputable def stage_union_groupoid_to_single_obj
       FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) = 1
     simp only [Category.id_comp, Iso.hom_inv_id] <;> rfl
   map_comp {X} {Y} {Z} f g := by
-    -- Insert the middle identity through the chosen ambient stage-basepoint isomorphism.
-    change ((stage_union_basepoint_path_iso O x hx S γ X).hom ≫
-        (f ≫ g) ≫
-        (stage_union_basepoint_path_iso O x hx S γ Z).inv :
-      FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) =
-      (((stage_union_basepoint_path_iso O x hx S γ X).hom ≫
-          f ≫
-          (stage_union_basepoint_path_iso O x hx S γ Y).inv :
-        FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) ≫
+    apply End.ext
+    change (stage_union_basepoint_path_iso O x hx S γ X).hom ≫
+        (f ≫ g) ≫ (stage_union_basepoint_path_iso O x hx S γ Z).inv =
+      ((stage_union_basepoint_path_iso O x hx S γ X).hom ≫
+          f ≫ (stage_union_basepoint_path_iso O x hx S γ Y).inv) ≫
         ((stage_union_basepoint_path_iso O x hx S γ Y).hom ≫
-          g ≫
-          (stage_union_basepoint_path_iso O x hx S γ Z).inv :
-        FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)))
-    calc
-      (stage_union_basepoint_path_iso O x hx S γ X).hom ≫
-          (f ≫ g) ≫
-          (stage_union_basepoint_path_iso O x hx S γ Z).inv
-          =
-        (stage_union_basepoint_path_iso O x hx S γ X).hom ≫
-          f ≫
-          ((stage_union_basepoint_path_iso O x hx S γ Y).inv ≫
-            (stage_union_basepoint_path_iso O x hx S γ Y).hom) ≫
-          g ≫
-          (stage_union_basepoint_path_iso O x hx S γ Z).inv := by
-            simp [Category.assoc]
-      _ =
-        (((stage_union_basepoint_path_iso O x hx S γ X).hom ≫
-            f ≫
-            (stage_union_basepoint_path_iso O x hx S γ Y).inv :
-          FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) ≫
-          ((stage_union_basepoint_path_iso O x hx S γ Y).hom ≫
-            g ≫
-            (stage_union_basepoint_path_iso O x hx S γ Z).inv :
-          FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S))) := by
-            simp [Category.assoc]
+          g ≫ (stage_union_basepoint_path_iso O x hx S γ Z).inv)
+    simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Because the normalized ambient stage path is reflexive at the chosen
 stage basepoint, restricting the ambient reverse functor to the one-object subgroupoid there is
@@ -1479,39 +1432,8 @@ private theorem stage_union_groupoid_to_single_obj_cover_leg
   intro y z g
   induction g using Quotient.inductionOn with
   | h p =>
-      -- On path representatives, the memberwise conjugated loop maps to the ambient conjugated
-      -- loop by the dedicated normalization lemma above.
-      have hmap :=
+      simpa only [Functor.comp_map, eqToHom_refl, Category.id_comp, Category.comp_id] using!
         (stage_union_groupoid_cover_leg_mapOfEq_normalization O x hx S γ hγ i p).symm
-      change
-        (stage_union_groupoid_to_single_obj O x hx S γ).map
-            (((fundamental_groupoid_cover_cocone (stage_cover O S)).ι.app i).map
-              (FundamentalGroupoid.fromPath (X := stage_cover O S i) ⟦p⟧)) =
-          eqToHom (by rfl) ≫
-            ((FundamentalGroup.openCoverCocone
-                (stage_cover O S)
-                (stage_union_basepoint O x hx S)
-                (stage_cover_basepoint_mem O x hx S)).ι.app i).hom
-              ((stage_groupoid_to_stage_single_obj O x hx S γ hγ i).map
-                (FundamentalGroupoid.fromPath (X := stage_cover O S i) ⟦p⟧)) ≫
-            eqToHom (by rfl)
-      have htransport :
-          eqToHom (by rfl) ≫
-              ((FundamentalGroup.openCoverCocone
-                  (stage_cover O S)
-                  (stage_union_basepoint O x hx S)
-                  (stage_cover_basepoint_mem O x hx S)).ι.app i).hom
-                ((stage_groupoid_to_stage_single_obj O x hx S γ hγ i).map
-                  (FundamentalGroupoid.fromPath (X := stage_cover O S i) ⟦p⟧)) ≫
-              eqToHom (by rfl) =
-            ((FundamentalGroup.openCoverCocone
-                (stage_cover O S)
-                (stage_union_basepoint O x hx S)
-                (stage_cover_basepoint_mem O x hx S)).ι.app i).hom
-              ((stage_groupoid_to_stage_single_obj O x hx S γ hγ i).map
-                (FundamentalGroupoid.fromPath (X := stage_cover O S i) ⟦p⟧)) := by
-        simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-      exact hmap.trans htransport.symm
 
 /-- After postcomposing with a fixed stage group cocone leg, the image
 of a representative path class agrees with the image obtained by first transporting that class to
@@ -1553,8 +1475,7 @@ private theorem stage_groupoid_leg_map_eq_of_cocone
             (stage_cover_basepoint_mem O x hx S)).map f).hom gi) =
         (C.ι.app i).hom gi := by
     -- Evaluate the cocone relation on the loop class produced in the smaller stage member.
-    simpa [GrpCat.comp_apply] using!
-      (ConcreteCategory.congr_hom (C.w f) gi)
+    exact C.w_apply f gi
   have hmap :
       ((FundamentalGroup.openCoverDiagram
             (stage_cover O S)
@@ -1961,9 +1882,10 @@ private noncomputable def stage_groupoid_desc_to_group_hom
     (G : GrpCat.{u})
     (F : FundamentalGroupoid (stageUnion O S) ⥤ liftedSingleObj G) :
     GrpCat.of (FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) ⟶ G :=
-  -- The target is a one-object groupoid, so `F` already induces the required homomorphism on
-  -- vertex groups by `Functor.mapEnd`.
-  GrpCat.ofHom (F.mapEnd (FundamentalGroupoid.mk (stage_union_basepoint O x hx S)))
+  GrpCat.ofHom
+    { toFun := fun g ↦ F.map g.asHom
+      map_one' := F.map_id _
+      map_mul' := fun g h ↦ F.map_comp h.asHom g.asHom }
 
 /-- Evaluating a descended stage groupoid functor on loops at the stage
 basepoint is strictly the same as first entering the one-object subgroupoid at that basepoint and
@@ -1980,20 +1902,9 @@ private theorem stage_groupoid_desc_to_group_hom_basepoint_factorization
           G
           (stage_groupoid_desc_to_group_hom O x hx S G F).hom ⋙
         single_obj_ulift_functor G := by
-  -- Both functors fix the unique object, so only the loop action at the chosen stage basepoint
-  -- remains. That action is exactly `Functor.mapEnd` by definition.
   refine CategoryTheory.Functor.ext (fun _ ↦ rfl) ?_
   intro X Y g
-  cases X
-  cases Y
-  induction g using Quotient.inductionOn with
-  | h p =>
-      -- Normalize the constant-target transport on the one-object `ULift` codomain.
-      simpa only [stage_groupoid_desc_to_group_hom, Functor.comp_map] using!
-        (single_obj_ulift_eqToHom_map_eq
-          (G := G)
-          (g := (F.mapEnd (FundamentalGroupoid.mk (stage_union_basepoint O x hx S)))
-            (FundamentalGroupoid.fromPath ⟦p⟧))).symm
+  simp only [Functor.comp_map, eqToHom_refl, Category.id_comp, Category.comp_id] <;> rfl
 
 /-- If a descended stage groupoid functor agrees with a chosen stage leg
 on a literal cover member, then the induced group hom on stage loops agrees with that stage leg. -/
@@ -3126,7 +3037,8 @@ private theorem ambient_desc_well_defined_of_stage_reduction
               hquot
       _ = raw_value γ₁ := (raw_value_spec γ₁ S hγ₁).symm
   refine ⟨
-    { toFun := fun q ↦ Quotient.liftOn q raw_value fun _ _ h ↦ raw_value_respects h
+    { toFun := fun q ↦ Quotient.liftOn (FundamentalGroup.toPath q) raw_value
+          (fun _ _ h ↦ raw_value_respects h)
       map_one' := ?_
       map_mul' := ?_ }, ?_⟩
   · -- Evaluate the ambient descendant on the constant loop inside any finite stage that contains
@@ -3140,7 +3052,7 @@ private theorem ambient_desc_well_defined_of_stage_reduction
       ext t
       rfl
     calc
-      Quotient.liftOn (1 : FundamentalGroup X x) raw_value
+      Quotient.liftOn (FundamentalGroup.toPath (1 : FundamentalGroup X x)) raw_value
           (fun _ _ h ↦ raw_value_respects h)
           =
         raw_value (Path.refl x) := by
@@ -3158,6 +3070,9 @@ private theorem ambient_desc_well_defined_of_stage_reduction
               (stage_restricted_fundamental_group_desc O x hx hpath S
                 (stage_group_cocone_of_ambient_cocone O x hx C S)).hom.map_one
   · intro a b
+    rcases a with ⟨a⟩
+    rcases b with ⟨b⟩
+    change Path.Homotopic.Quotient x x at a b
     induction a using Path.Homotopic.Quotient.ind with
     | mk γ =>
         induction b using Path.Homotopic.Quotient.ind with
@@ -3461,7 +3376,12 @@ private theorem ambient_desc_restricts_to_stage
       stage_restricted_fundamental_group_desc O x hx hpath S
         (stage_group_cocone_of_ambient_cocone O x hx C S) := by
   -- Compare both stage-union morphisms on a representative loop in the finite stage.
-  ext g
+  apply GrpCat.ext
+  intro g
+  change FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S) at g
+  rcases g with ⟨g⟩
+  change Path.Homotopic.Quotient (stage_union_basepoint O x hx S)
+    (stage_union_basepoint O x hx S) at g
   induction g using Path.Homotopic.Quotient.ind with
   | mk γ =>
       calc
@@ -3628,7 +3548,11 @@ private theorem ambient_desc_unique_of_stage_reduction
     ψ = ambient_desc_of_stage_reduction_hom O hO x hx hpath hinter C := by
   -- Compare `ψ` and the stage-reduction descendant on one loop at a time by restricting both to
   -- a finite stage containing that loop.
-  ext g
+  apply GrpCat.ext
+  intro g
+  change FundamentalGroup X x at g
+  rcases g with ⟨g⟩
+  change Path.Homotopic.Quotient x x at g
   induction g using Path.Homotopic.Quotient.ind with
   | mk γ =>
       obtain ⟨S, hγ⟩ := (show ∃ S : TopologicalSpace.IsOpenCover.FiniteIntersectionStage O, Set.range γ ⊆ (stageUnion O S : Set X) from by
@@ -3769,8 +3693,9 @@ private theorem fundamental_group_inf_to_right_eq_one
     [SimplyConnectedSpace V] :
     fundamental_group_inf_to_right U V x hxU hxV = 1 := by
   -- The target fundamental group of a simply connected space is a subsingleton.
-  ext γ
-  exact Subsingleton.elim _ _
+  apply MonoidHom.ext
+  intro γ
+  exact Subsingleton.elim (α := FundamentalGroup V ⟨x, hxV⟩) _ _
 
 /-- The normal closure of the overlap image maps trivially into
 `π₁(X,x)` through the left inclusion. -/
@@ -3986,7 +3911,8 @@ private theorem quotient_mk_eq_one_of_le_right
   have hleft_inv :
       (fundamental_group_inf_to_left U V x hxU hxV).comp (FundamentalGroup.map p ⟨x, hxU⟩) =
         MonoidHom.id _ := by
-    ext g
+    apply MonoidHom.ext
+    intro g
     let q : C(↥(U ⊓ V), ↥U) := (((toTopCat (TopCat.of X)).map (homOfLE inf_le_left)).hom)
     have hcomp : q.comp p = ContinuousMap.id _ := by
       -- The route `U ↪ U ∩ V ↪ U` is literally the identity.
@@ -4106,7 +4032,9 @@ private theorem range_restrict_comp_inf_left_eq_one
       FundamentalGroup.map (inclusion' U).hom ⟨x, hxU⟩
     ambient.rangeRestrict.comp (fundamental_group_inf_to_left U V x hxU hxV) = 1 := by
   dsimp
-  ext γ
+  apply MonoidHom.ext
+  intro γ
+  apply Subtype.ext
   -- Compare the two ambient routes out of the overlap and kill the right-hand one.
   change (FundamentalGroup.map (inclusion' U).hom ⟨x, hxU⟩)
       ((fundamental_group_inf_to_left U V x hxU hxV) γ) = 1
@@ -4323,12 +4251,15 @@ private theorem fundamental_group_left_to_union_range_desc
       app := fun i ↦ GrpCat.ofHom (union_cover_three_leg U V x hxU hxV ambient.rangeRestrict i)
       naturality := fun i j f ↦ by
         -- The range cocone is the same `[1, φ, 1]` pattern with `φ = ambient.rangeRestrict`.
-        ext g
+        apply GrpCat.ext
+        intro g
         exact DFunLike.congr_fun (union_cover_three_trivial_right_naturality U V x hxU hxV
           (φ := ambient.rangeRestrict)
           (range_restrict_comp_inf_left_eq_one U V x hxU hxV)
           (fun hUV ↦ by
-            ext a
+            apply MonoidHom.ext
+            intro a
+            apply Subtype.ext
             exact DFunLike.congr_fun
               (fundamental_group_left_to_union_eq_one_of_le_right U V x hxU hxV hUV) a) f) g } }
   let ε :=
@@ -4344,7 +4275,8 @@ private theorem fundamental_group_left_to_union_range_desc
         ε.hom.comp ((FundamentalGroup.openCoverCocone O x hxO).ι.app i).hom =
           (S.ι.app i).hom := by
       simpa only [GrpCat.hom_comp] using! congrArg GrpCat.Hom.hom hfac
-    ext g
+    apply GrpCat.ext
+    intro g
     -- Evaluate the descended factorization on a single loop and then compare the three cover legs.
     change R.subtype (ε.hom (((FundamentalGroup.openCoverCocone O x hxO).ι.app i).hom g)) =
       ((FundamentalGroup.openCoverCocone O x hxO).ι.app i).hom g

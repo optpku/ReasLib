@@ -31,7 +31,7 @@ namespace AlgebraicGeometry.Scheme.GroupAction.FixedLocus
 /-- The graph of an action automorphism, with the identity as its second component. -/
 def graph {S : Scheme.{u}} {G : Type u} [Group G] {X : Over S}
     (ρ : G →* Aut X) (g : G) : X ⟶ X ⨯ X :=
-  prod.lift (ρ g).hom (𝟙 X)
+  prod.lift (ρ g).asIso.hom (𝟙 X)
 
 /-- The scheme-theoretic fixed locus is the pullback of the diagonal and the action graph. -/
 def fixedLocus {S : Scheme.{u}} {G : Type u} [Group G] {X : Over S}
@@ -46,6 +46,6 @@ def inclusion {S : Scheme.{u}} {G : Type u} [Group G] {X : Over S}
 /-- The action morphism from the coproduct of copies of the acting scheme. -/
 def action {S : Scheme.{u}} {G : Type u} [Group G] {X : Over S}
     (ρ : G →* Aut X) : (∐ fun _ : G ↦ X) ⟶ X :=
-  Limits.Sigma.desc fun g ↦ (ρ g).hom
+  Limits.Sigma.desc fun g ↦ (ρ g).asIso.hom
 
 end AlgebraicGeometry.Scheme.GroupAction.FixedLocus

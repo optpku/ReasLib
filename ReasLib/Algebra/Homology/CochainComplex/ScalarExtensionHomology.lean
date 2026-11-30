@@ -53,10 +53,9 @@ def extendScalarsComplexMap (M : CochainComplex (ModuleCat A) ℤ) (g : B →ₐ
     apply AddCommGrpCat.hom_ext
     apply AddMonoidHom.ext
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => rfl
-    | tmul b m => rfl
-    | add x y hx hy =>
+    induction x using TensorProduct.inductionOn
+    next b m => rfl
+    next x y hx hy =>
         exact (AddMonoidHom.map_add _ x y).trans
           ((congrArg₂ (· + ·) hx hy).trans (AddMonoidHom.map_add _ x y).symm)
 

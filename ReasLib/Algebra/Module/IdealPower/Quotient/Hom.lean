@@ -321,7 +321,7 @@ noncomputable def exactStageEquiv
     (M : Type v) [AddCommGroup M] [Module R M]
     (N : Type w) [AddCommGroup N] [Module R N]
     (n : ℕ+) : exactQuotientStage I M N n ≃ₗ[R] exactStage I M N n :=
-  LinearEquiv.ofLinear (exactRestrictDomain I M N n) (exactLiftDomain I M N n)
+  LinearEquiv.ofLinearMap (exactRestrictDomain I M N n) (exactLiftDomain I M N n)
     (by
       ext f x
       rfl)
@@ -543,7 +543,7 @@ noncomputable def quotientStageEquiv
     (M : Type v) [AddCommGroup M] [Module R M]
     (N : Type w) [AddCommGroup N] [Module R N]
     (n : ℕ) : quotientStage I M N n ≃ₗ[R] stage I M N n :=
-  LinearEquiv.ofLinear (restrictDomain I M N n) (liftDomain I M N n)
+  LinearEquiv.ofLinearMap (restrictDomain I M N n) (liftDomain I M N n)
     (restrictDomain_comp_liftDomain I M N n)
     (liftDomain_comp_restrictDomain I M N n)
 

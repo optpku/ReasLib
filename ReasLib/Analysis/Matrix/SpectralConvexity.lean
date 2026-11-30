@@ -224,7 +224,7 @@ lemma exists_topEigenvalueIndicator_trace_witness
         (topEigenvalueIndicator k) (topEigenvalueIndicator_antitone k)
   refine ⟨Y, hspec, ?_⟩
   have htrace :=
-    trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function U X hX
+    trace_diagonal_mul_eq_dotProduct U X hX
       (topEigenvalueIndicator k)
   -- Commute the trace so the Chapter 7 diagonalization formula applies directly.
   calc
@@ -295,7 +295,8 @@ lemma lipschitzWith_spectralPartialSum (k : Fin (n + 1)) :
   refine LipschitzWith.of_le_add_mul ⟨Real.sqrt k, Real.sqrt_nonneg _⟩ ?_
   intro X Z
   -- Repackage the one-sided norm estimate as the metric-space Lipschitz condition.
-  simpa [dist_eq_norm, Real.dist_eq] using! spectralPartialSum_le_add_sqrt_mul_norm k X Z
+  rw [dist_eq_norm X Z]
+  exact spectralPartialSum_le_add_sqrt_mul_norm k X Z
 
 /-- each ordered eigenvalue coordinate
 `X ↦ symmetricEigenvalues X i` is continuous on `𝕊^n`. -/

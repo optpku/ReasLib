@@ -35,7 +35,10 @@ is the formal version of the horizontal composite `1 ⋆ z ⋆ 1`. -/
 def centerAt (Y : C ⥤ C) (z : CatCenter C) (n : ℕ) (j : Fin (n + 1)) :
     Y ⁺⦋n + 1⦌ ⟶ Y ⁺⦋n + 1⦌ :=
   (splitIso Y n j).hom ≫
-    Functor.whiskerLeft (Y ⁺⦋n - j.1⦌) (Functor.whiskerRight z (Y ⁺⦋j.1⦌)) ≫
+    Functor.whiskerLeft (Y ⁺⦋n - j.1⦌)
+      ((Functor.leftUnitor (Y ⁺⦋j.1⦌)).inv ≫
+        Functor.whiskerRight (End.asHom z) (Y ⁺⦋j.1⦌) ≫
+        (Functor.leftUnitor (Y ⁺⦋j.1⦌)).hom) ≫
     (splitIso Y n j).inv
 
 end IteratedEndofunctor

@@ -110,9 +110,10 @@ lemma f_extend_hom (hN : Homotopy (quotientMap hS f hK) 0) (p q : ℤ) :
     S.f.f p ≫ (extend hS f hK hN).hom p q = hK.hom p q := by
   have hfg : S.f.f p ≫ S.g.f p = 0 := by
     rw [← HomologicalComplex.comp_f, S.zero, HomologicalComplex.zero_f_apply]
-  simp only [extend, homotopyQuotient, homotopyCorrection, Homotopy.trans_hom,
-    Homotopy.add_hom, Homotopy.ofEq_hom, Homotopy.refl_hom, Homotopy.compLeft_hom,
-    Homotopy.nullHomotopy'_hom, Pi.zero_apply, zero_add, add_zero,
+  dsimp only [extend, homotopyQuotient, homotopyCorrection, Homotopy.trans,
+    Homotopy.add, Homotopy.ofEq, Homotopy.refl, Homotopy.compLeft,
+    Homotopy.nullHomotopy', Homotopy.nullHomotopy]
+  simp only [Pi.add_apply, Pi.zero_apply, zero_add, add_zero,
     Preadditive.comp_add, reassoc_of% hfg, Limits.zero_comp]
   split_ifs with h
   · exact f_extendedHom hS f hK p q

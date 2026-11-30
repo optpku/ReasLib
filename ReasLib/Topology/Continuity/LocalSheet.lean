@@ -32,7 +32,7 @@ theorem continuousAt_of_local_homeomorph_sheet
     rw [show p (g y.1) = f y.1 by simpa using congrFun hg y.1] at hyV
     exact hyV
   let gU : U → E := fun y ↦ H.symm ((⟨f y.1, hbase y⟩ : V), e₀)
-  have hgU_eq : U.restrict g = gU := by
+  have hgU_eq : U.domRestrict g = gU := by
     funext y
     have hy : (⟨g y.1, hgU y.2⟩ : p ⁻¹' V) = H.symm ((⟨f y.1, hbase y⟩ : V), e₀) := by
       apply H.injective
@@ -49,10 +49,10 @@ theorem continuousAt_of_local_homeomorph_sheet
     have hsymm : Continuous H.symm := H.symm.continuous
     exact continuous_subtype_val.comp <|
       hsymm.comp (hfirst.prodMk continuous_const)
-  have hcont_restrict : ContinuousAt (U.restrict g) ⟨x, hxU⟩ := by
+  have hcont_restrict : ContinuousAt (U.domRestrict g) ⟨x, hxU⟩ := by
     simpa [hgU_eq] using hgU_cont.continuousAt
   have hwithin : ContinuousWithinAt g U x :=
-    (continuousWithinAt_iff_continuousAt_restrict g hxU).2 hcont_restrict
+    (continuousWithinAt_iff_continuousAt_domRestrict g hxU).2 hcont_restrict
   exact hwithin.continuousAt (hU.mem_nhds hxU)
 
 end Topology

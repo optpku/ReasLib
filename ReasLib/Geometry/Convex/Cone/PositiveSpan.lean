@@ -236,7 +236,7 @@ theorem positiveScalarCone_isSmallest (n : Nat) (C : Set (Fin n → ℝ))
   have hEq : {y : Fin n → ℝ | ∃ x ∈ C, ∃ t : ℝ, 0 < t ∧ y = t • x} =
       (ConvexCone.hull ℝ C : Set (Fin n → ℝ)) := by
     ext y
-    rw [Set.mem_setOf_eq, SetLike.mem_coe, ConvexCone.mem_hull_of_convex hC]
+    rw [Set.mem_ofPred_eq, SetLike.mem_coe, ConvexCone.mem_hull_of_convex hC]
     constructor
     · rintro ⟨x, hx, t, ht, rfl⟩
       exact ⟨t, ht, x, hx, rfl⟩

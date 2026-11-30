@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Order.MonotoneConvergence
@@ -56,7 +56,7 @@ theorem IsKLDesingularizer.summable_of_descent_of_slope_bound
       desingularizer_tangent_bound hφ (hband n) (hband (n+1))
   have hΔ : 0 ≤ Δ := (mul_nonneg hd.le hdrop).trans htangent
   have hrelative : 1 ≤ β * a n * d := by
-    have h := (hKL n).trans (mul_le_mul_left' (hslope n) _)
+    have h := (hKL n).trans (mul_le_mul_right (hslope n) _)
     rw [← ENNReal.ofReal_mul hd.le, ENNReal.one_le_ofReal] at h
     nlinarith
   have hsq : a (n+1)^2 ≤ (C*Δ)*a n := by
@@ -93,7 +93,7 @@ theorem summable_dist_of_kl_of_compact {X : Type*} [PseudoMetricSpace X]
   · let Ω := {p | MapClusterPt p atTop z}
     have hmem : ∀ᶠ n in atTop, z n ∈ closure (range z) :=
       Eventually.of_forall (fun n => subset_closure (mem_range_self n))
-    have hΩ : IsCompact Ω := hcompact.of_isClosed_subset isClosed_setOf_clusterPt
+    have hΩ : IsCompact Ω := hcompact.of_isClosed_subset isClosed_setOfPred_clusterPt
       (fun _ hp => isClosed_closure.mem_of_mapClusterPt hp hmem)
     obtain ⟨p,_,hp⟩ := hcompact.exists_mapClusterPt_of_frequently hmem.frequently
     have hpΩ : p ∈ Ω := hp
@@ -151,7 +151,7 @@ theorem summable_dist_of_kl_ereal_of_compact {X : Type*} [PseudoMetricSpace X]
   have hR (y : X) (b : ℝ) (hb : F y = (b:EReal)) : R y = b := by
     have hh : ∃ c : ℝ, F y = (c:EReal) := ⟨b,hb⟩
     dsimp only [R]
-    rw [dif_pos hh]
+    rw [dite_eq_left hh]
     exact EReal.coe_injective ((Classical.choose_spec hh).symm.trans hb)
   have hfinite_of_gt (y : X) (hy : ℓ < R y) : F y = (R y:EReal) := by
     by_cases h : ∃ b : ℝ, F y = (b:EReal)
@@ -197,7 +197,7 @@ theorem geometric_bounds_of_sqrt_kl_descent
     have hp : 0 < e (n+1) := lt_of_le_of_ne (he _) (Ne.symm hz)
     have hs : 0 < Real.sqrt (e (n+1)) := Real.sqrt_pos.mpr hp
     have hrelative : 1 ≤ A/(2*Real.sqrt (e (n+1)))*(β*d n) := by
-      have hh := (hKL n hp).trans (mul_le_mul_left' (hslope n) _)
+      have hh := (hKL n hp).trans (mul_le_mul_right (hslope n) _)
       rw [←ENNReal.ofReal_mul (by positivity),ENNReal.one_le_ofReal] at hh
       exact hh
     have hroot : 2*Real.sqrt (e (n+1)) ≤ A*β*d n := by
@@ -321,7 +321,7 @@ theorem tendsto_geometric_of_local_sqrt_kl_ereal_of_compact
   let Ω := {p | MapClusterPt p atTop z}
   have hmem : ∀ᶠ n in atTop, z n ∈ closure (range z) :=
     Eventually.of_forall (fun n => subset_closure (mem_range_self n))
-  have hΩ : IsCompact Ω := hcompact.of_isClosed_subset isClosed_setOf_clusterPt
+  have hΩ : IsCompact Ω := hcompact.of_isClosed_subset isClosed_setOfPred_clusterPt
     (fun _ hp => isClosed_closure.mem_of_mapClusterPt hp hmem)
   obtain ⟨ε,hε,η,hη,A,hA,hunif⟩ := hΩ.exists_uniform_sqrt_kl_inequality_ereal
     (fun p hp => hcluster p hp) (fun p hp => hKL p hp)

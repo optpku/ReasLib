@@ -30,11 +30,19 @@ theorem IsCoveringMap.monodromy_injective_of_simplyConnected [SimplyConnectedSpa
     congrArg Subtype.val h
   have hlift : cov.liftPathQuotient γ₀ e = (cov.liftPathQuotient γ₁ e).cast rfl hend :=
     Subsingleton.elim _ _
+  have lift_projects (γ : Path.Homotopic.Quotient x y) :
+      ((cov.liftPathQuotient γ e).map ⟨p, cov.continuous⟩) ≍ γ := by
+    rw [cov.map_liftPathQuotient]
+    exact Path.Homotopic.Quotient.cast_heq e.2 (cov.monodromy γ e).2
   have hproject := congrArg
     (fun q : Path.Homotopic.Quotient e.1 (cov.monodromy γ₀ e).1 ↦
-      (q.map ⟨p, cov.continuous⟩).cast e.2.symm (cov.monodromy γ₀ e).2.symm) hlift
-  simpa only [Path.Homotopic.Quotient.map_cast, cov.map_liftPathQuotient,
-    Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_rfl_rfl] using hproject
+      q.map ⟨p, cov.continuous⟩) hlift
+  have hcast : ((cov.liftPathQuotient γ₁ e).cast rfl hend).map ⟨p, cov.continuous⟩ ≍
+      (cov.liftPathQuotient γ₁ e).map ⟨p, cov.continuous⟩ := by
+    rw [Path.Homotopic.Quotient.map_cast]
+    exact Path.Homotopic.Quotient.cast_heq rfl (congrArg p hend)
+  exact eq_of_heq ((lift_projects γ₀).symm.trans
+    ((heq_of_eq hproject).trans (hcast.trans (lift_projects γ₁))))
 
 namespace IsPathConnectedCoveringMap
 

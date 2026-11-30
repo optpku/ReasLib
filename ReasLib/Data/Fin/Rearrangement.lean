@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.Sort
 public import ReasLib.Order.Rearrangement

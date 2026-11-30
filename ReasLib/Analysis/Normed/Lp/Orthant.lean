@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Geometry.Convex.Cone.Basic
+public import ReasLib.Analysis.Convex.Cone.Span
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Topology.Algebra.Order.Field
 

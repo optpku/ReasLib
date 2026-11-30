@@ -4,6 +4,7 @@ public import ReasLib.Probability.StochasticJointPMF
 public import Mathlib.Order.Filter.Extr
 import ReasLib.Analysis.Convex.MulLog
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -17,7 +18,7 @@ outputs at `fCurrent` are all positive. -/
 @[expose]
 noncomputable def emPosteriorWeight
     {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i)
     (i : Fin m) (j : Fin n) : ℝ :=
   (DiscreteEM.posteriorPmf (Matrix.jointPmfFamily K hK) ⟨fCurrent, hfCurrent⟩ i
@@ -28,7 +29,7 @@ noncomputable def emPosteriorWeight
 of the posterior PMF for the joint family of `K`, converted to a real number. -/
 theorem emPosteriorWeight_eq_posteriorPmf
     {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i) (i : Fin m) (j : Fin n) :
     emPosteriorWeight K hK fCurrent hfCurrent hobsPos i j =
       (DiscreteEM.posteriorPmf (Matrix.jointPmfFamily K hK) ⟨fCurrent, hfCurrent⟩ i
@@ -40,7 +41,7 @@ theorem emPosteriorWeight_eq_posteriorPmf
 observed mass `∑ l, K i l * fCurrent l`. -/
 theorem emPosteriorWeight_eq_div
     {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i)
     (i : Fin m) (j : Fin n) :
     emPosteriorWeight K hK fCurrent hfCurrent hobsPos i j =
@@ -79,8 +80,8 @@ supplies the posterior. -/
 @[expose]
 noncomputable def emQFunction
     {m n : ℕ} (r : ℕ) (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n))
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i) : ℝ :=
   (r : ℝ) * ∑ i, g i *
     DiscreteEM.qFunction (Matrix.jointPmfFamily K hK) ⟨f, hf⟩ ⟨fCurrent, hfCurrent⟩ i
@@ -91,8 +92,8 @@ noncomputable def emQFunction
 functionals for `Matrix.jointPmfFamily K hK`, weighted by `g` and scaled by `r`. -/
 theorem emQFunction_eq_sum
     {m n : ℕ} (r : ℕ) (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n))
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i) :
     emQFunction r K hK g f hf fCurrent hfCurrent hobsPos =
       (r : ℝ) * ∑ i, g i *
@@ -107,8 +108,8 @@ and both log arguments are positive wherever the observation weight and posterio
 positive. -/
 theorem emQFunction_eq_weightedPosteriorSum
     {m n : ℕ} (r : ℕ) (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect)
-    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ stdSimplex ℝ (Fin n))
-    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (g : Fin m → ℝ) (f : Fin n → ℝ) (hf : f ∈ standardSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i)
     (hgNonneg : ∀ i, 0 ≤ g i)
     (hlog : ∀ i j, 0 < g i → 0 < emPosteriorWeight K hK fCurrent hfCurrent hobsPos i j →
@@ -168,11 +169,11 @@ matrix and simplex vectors `g` and `fCurrent`, provided the model output is posi
 the observation weight `g` is positive. -/
 theorem emUpdate_mem_stdSimplex
     {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (g : Fin m → ℝ) (fCurrent : Fin n → ℝ)
-    (hK : K.IsColStochasticRect) (hg : g ∈ stdSimplex ℝ (Fin m))
-    (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (hK : K.IsColStochasticRect) (hg : g ∈ standardSimplex ℝ (Fin m))
+    (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hmodelSupport : ∀ i, 0 < g i → 0 < Matrix.mulVec K fCurrent i) :
-    Matrix.emUpdate K g fCurrent ∈ stdSimplex ℝ (Fin n) := by
-  have hmodelSimplex : Matrix.mulVec K fCurrent ∈ stdSimplex ℝ (Fin m) :=
+    Matrix.emUpdate K g fCurrent ∈ standardSimplex ℝ (Fin n) := by
+  have hmodelSimplex : Matrix.mulVec K fCurrent ∈ standardSimplex ℝ (Fin m) :=
     Matrix.IsColStochasticRect.mulVec_mem_stdSimplex hK hfCurrent
   refine ⟨?_, ?_⟩
   · intro j
@@ -249,13 +250,13 @@ Thus a candidate that is positive on all such contributions is positive at that 
 private lemma candidatePos_of_emUpdatePos
     {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (g : Fin m → ℝ)
     (fCurrent : Fin n → ℝ) (f : Fin n → ℝ) (hK : K.IsColStochasticRect)
-    (hg : g ∈ stdSimplex ℝ (Fin m)) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (hg : g ∈ standardSimplex ℝ (Fin m)) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hlogCandidate : ∀ i j, 0 < g i →
       0 < K i j * fCurrent j / Matrix.mulVec K fCurrent i → 0 < f j)
     {j : Fin n} :
     0 < Matrix.emUpdate K g fCurrent j → 0 < f j := by
   intro huj
-  have hmodelSimplex : Matrix.mulVec K fCurrent ∈ stdSimplex ℝ (Fin m) :=
+  have hmodelSimplex : Matrix.mulVec K fCurrent ∈ standardSimplex ℝ (Fin m) :=
     Matrix.IsColStochasticRect.mulVec_mem_stdSimplex hK hfCurrent
   have hsum_pos :
       0 < ∑ i, g i * (K i j * fCurrent j / Matrix.mulVec K fCurrent i) := by
@@ -368,7 +369,7 @@ are positive. -/
 theorem emUpdate_maximizes_weightedPosteriorQuotientSum
     {m n : ℕ} (r : ℕ) (K : Matrix (Fin m) (Fin n) ℝ) (g : Fin m → ℝ)
     (fCurrent : Fin n → ℝ) (f : Fin n → ℝ) (hK : K.IsColStochasticRect)
-    (hg : g ∈ stdSimplex ℝ (Fin m)) (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (hg : g ∈ standardSimplex ℝ (Fin m)) (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hmodelSupport : ∀ i, 0 < g i → 0 < Matrix.mulVec K fCurrent i)
     (hEq : ∑ j, f j = 1)
     (hfNonneg : ∀ j, 0 ≤ f j)
@@ -385,9 +386,9 @@ theorem emUpdate_maximizes_weightedPosteriorQuotientSum
     ∑ i, ∑ j,
       (r : ℝ) * g i * Real.log (K i j) *
         (K i j * fCurrent j / Matrix.mulVec K fCurrent i)
-  have hu : u ∈ stdSimplex ℝ (Fin n) :=
+  have hu : u ∈ standardSimplex ℝ (Fin n) :=
     emUpdate_mem_stdSimplex K g fCurrent hK hg hfCurrent hmodelSupport
-  have hf : f ∈ stdSimplex ℝ (Fin n) := ⟨hfNonneg, hEq⟩
+  have hf : f ∈ standardSimplex ℝ (Fin n) := ⟨hfNonneg, hEq⟩
   have hcandidate_pos : ∀ j, 0 < u j → 0 < f j := by
     intro j huj
     -- Positive update support produces the candidate positivity required by the entropy bound.
@@ -424,11 +425,11 @@ output at every observation, the EM update maximizes the matrix Q-function on si
 that are positive wherever both the observation weight and current posterior quotient are positive. -/
 theorem emUpdate_isMaxOn_emQFunction
     {m n : ℕ} (r : ℕ) (K : Matrix (Fin m) (Fin n) ℝ) (g : Fin m → ℝ)
-    (fCurrent : Fin n → ℝ) (hK : K.IsColStochasticRect) (hg : g ∈ stdSimplex ℝ (Fin m))
-    (hfCurrent : fCurrent ∈ stdSimplex ℝ (Fin n))
+    (fCurrent : Fin n → ℝ) (hK : K.IsColStochasticRect) (hg : g ∈ standardSimplex ℝ (Fin m))
+    (hfCurrent : fCurrent ∈ standardSimplex ℝ (Fin n))
     (hobsPos : ∀ i, 0 < Matrix.mulVec K fCurrent i) :
     IsMaxOn
-      (fun f : stdSimplex ℝ (Fin n) ↦
+      (fun f : standardSimplex ℝ (Fin n) ↦
         Matrix.emQFunction r K hK g f f.2 fCurrent hfCurrent hobsPos)
       {f | ∀ i j, 0 < g i →
         0 < K i j * fCurrent j / Matrix.mulVec K fCurrent i → 0 < f j}
@@ -438,9 +439,9 @@ theorem emUpdate_isMaxOn_emQFunction
   rw [isMaxOn_iff]
   intro f hfSupport
   have hu :
-      Matrix.emUpdate K g fCurrent ∈ stdSimplex ℝ (Fin n) :=
+      Matrix.emUpdate K g fCurrent ∈ standardSimplex ℝ (Fin n) :=
     emUpdate_mem_stdSimplex K g fCurrent hK hg hfCurrent (fun i _ ↦ hobsPos i)
-  let uMax : stdSimplex ℝ (Fin n) := ⟨Matrix.emUpdate K g fCurrent, hu⟩
+  let uMax : standardSimplex ℝ (Fin n) := ⟨Matrix.emUpdate K g fCurrent, hu⟩
   have hcandidateLog :
       ∀ i j, 0 < g i →
         0 < Matrix.emPosteriorWeight K hK fCurrent hfCurrent hobsPos i j →

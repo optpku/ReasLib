@@ -10,7 +10,8 @@ import ReasLib.Probability.Convolution.Nat
 import ReasLib.Probability.RandomSum
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Def
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 public section
 

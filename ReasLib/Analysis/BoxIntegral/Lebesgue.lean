@@ -413,7 +413,7 @@ private lemma integralSum_twoRetaggings_le_of_riemannIntegrable
           volume.toBoxAdditive.toSMul J (g (π₂.tag J)) = _
       have htag (τ : Box (Fin 1) → Fin 1 → ℝ) (hτ : ∀ K ∈ π, τ K ∈ Box.Icc K) :
           (π.retag (complete τ) (hcomplete τ hτ)).tag J = τ J :=
-        (π.retag_tag_of_mem (complete τ) (hcomplete τ hτ) hJ).trans (if_pos hJ)
+        (π.retag_tag_of_mem (complete τ) (hcomplete τ hτ) hJ).trans (ite_eq_left hJ)
       rw [htag τ₁ hτ₁, htag τ₂ hτ₂]
       simp only [BoxAdditiveMap.toSMul_apply, smul_sub]
     rw [← hsum]
@@ -577,10 +577,8 @@ private lemma isCompact_highOscillationSet {g : (Fin 1 → ℝ) → ℝ} {I : Bo
 /-- The interior of a one-dimensional box is an open set. -/
 private lemma isOpen_boxIoo (J : Box (Fin 1)) : IsOpen (Box.Ioo J) := by
   -- `Box.Ioo J` is a finite-coordinate product of open intervals.
-  simpa [BoxIntegral.Box.Ioo] using
-    (isOpen_set_pi (i := Set.univ)
-      (s := fun i : Fin 1 => Set.Ioo (J.lower i) (J.upper i))
-      (Set.toFinite (s := (Set.univ : Set (Fin 1)))) (fun _ _ => isOpen_Ioo))
+  change IsOpen (Set.univ.pi fun i : Fin 1 => Set.Ioo (J.lower i) (J.upper i))
+  exact isOpen_set_pi (Set.toFinite (s := (Set.univ : Set (Fin 1)))) (fun _ _ => isOpen_Ioo)
 
 /-- The subset of the closed box hull where the oscillation is at least `η`. -/
 private def highOscillationSet (I : Box (Fin 1)) (g : (Fin 1 → ℝ) → ℝ) (η : ℝ) : Set (Fin 1 → ℝ) :=
@@ -752,7 +750,7 @@ private lemma existsFilteredPartition_covering_highOscillation
           (g (complete τHi J) - g (complete τLo J))) = ∑ J ∈ π.boxes, term J := by
       refine Finset.sum_congr rfl ?_
       intro J hJ
-      simp only [term, complete, if_pos (show J ∈ π from hJ)]
+      simp only [term, complete, ite_eq_left (show J ∈ π from hJ)]
     rw [← hsum]
     exact hretag _ _ (hmember τHi hτHi_box) (hmember τLo hτLo_box)
       (hambient τHi hτHi_box) (hambient τLo hτLo_box)
@@ -917,9 +915,9 @@ private lemma continuousWithinAt_funUnique_iff {f : ℝ → ℝ} {a b : ℝ} (ha
       rwa [show w = z from e.injective hew] at hw
   let eSub : Box.Icc (Box.ofRealInterval a b hab) ≃ₜ Set.Icc a b := e.subtype hmem
   have hy' : y 0 ∈ Set.Icc a b := (hmem y).mp hy
-  rw [continuousWithinAt_iff_continuousAt_restrict _ hy,
-    continuousWithinAt_iff_continuousAt_restrict _ hy']
-  exact eSub.comp_continuousAt_iff' ((Set.Icc a b).restrict f) ⟨y, hy⟩
+  rw [continuousWithinAt_iff_continuousAt_domRestrict _ hy,
+    continuousWithinAt_iff_continuousAt_domRestrict _ hy']
+  exact eSub.comp_continuousAt_iff' ((Set.Icc a b).domRestrict f) ⟨y, hy⟩
 
 /-- Almost-everywhere continuity within the closed interval and within its lifted box hull
 agree for the respective restrictions of Lebesgue volume. -/

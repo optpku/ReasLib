@@ -16,6 +16,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.SplitIfs
 import ReasLib.Analysis.Convex.FiniteCombination
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ open scoped BigOperators Topology
 section
 
 variable {l : ℕ}
-variable {lam : ℕ → ℝ} {i : ℕ → Fin l} {v0 : stdSimplex ℝ (Fin l)}
+variable {lam : ℕ → ℝ} {i : ℕ → Fin l} {v0 : standardSimplex ℝ (Fin l)}
 
 /-- The vertex-weight recursion starts at `w0` and updates each coordinate by the convex
 combination of its previous value and the chosen coordinate vertex. -/
@@ -41,10 +42,10 @@ stepsize lies in the interval `[0, 1]`. -/
 lemma simplex_vertex_weight_recursion_mem_stdSimplex
     (h_nonneg : ∀ k, 0 ≤ lam k)
     (h_le_one : ∀ k, lam k ≤ 1) :
-    ∀ k, simplex_vertex_weight_recursion lam i (v0 : Fin l → ℝ) k ∈ stdSimplex ℝ (Fin l)
+    ∀ k, simplex_vertex_weight_recursion lam i (v0 : Fin l → ℝ) k ∈ standardSimplex ℝ (Fin l)
   | 0 => by
       -- The recursion starts from the initial simplex point.
-      change (v0 : Fin l → ℝ) ∈ stdSimplex ℝ (Fin l)
+      change (v0 : Fin l → ℝ) ∈ standardSimplex ℝ (Fin l)
       exact v0.property
   | k + 1 => by
       have hk := simplex_vertex_weight_recursion_mem_stdSimplex h_nonneg h_le_one k
@@ -173,7 +174,7 @@ lemma simplex_vertex_weight_recursion_lower_bound_of_summable
     · exact le_trans (min_le_right _ _) (Finset.inf'_le _ (by simpa using hk))
     · have hNk : N ≤ k := Nat.le_of_not_ge hk
       exact le_trans (min_le_left _ _) (le_of_lt (hN k hNk))
-  have hv0_nonneg : 0 ≤ v0 j := stdSimplex.zero_le v0 j
+  have hv0_nonneg : 0 ≤ v0 j := standardSimplex.zero_le v0 j
   exact le_trans
     (mul_le_mul_of_nonneg_right hδ_le_p hv0_nonneg)
     (simplex_vertex_weight_recursion_prod_lower_bound h_nonneg (fun k ↦ (h_lt_one k).le) k j)
@@ -212,15 +213,15 @@ theorem eq_weightedSum_of_vertex_updates
 the vertex-weight recursion has a subsequence converging in the coordinate space to a
 simplex point with strictly positive coordinates. -/
 theorem simplexVertexWeightRecursion_exists_pos_limit_of_summable
-    {l : ℕ} (lam : ℕ → ℝ) (i : ℕ → Fin l) (v0 : stdSimplex ℝ (Fin l))
+    {l : ℕ} (lam : ℕ → ℝ) (i : ℕ → Fin l) (v0 : standardSimplex ℝ (Fin l))
     (hv0_pos : ∀ j, 0 < v0 j) (h_nonneg : ∀ k, 0 ≤ lam k)
     (h_lt_one : ∀ k, lam k < 1) (hs : Summable lam) :
-    ∃ wBar : stdSimplex ℝ (Fin l), ∃ ψ : ℕ → ℕ,
+    ∃ wBar : standardSimplex ℝ (Fin l), ∃ ψ : ℕ → ℕ,
       StrictMono ψ ∧
       Tendsto (fun m ↦ simplex_vertex_weight_recursion lam i v0 (ψ m)) atTop
         (nhds (wBar : Fin l → ℝ)) ∧
       (∀ j, 0 < wBar j) := by
-  let u : ℕ → stdSimplex ℝ (Fin l) := fun k ↦
+  let u : ℕ → standardSimplex ℝ (Fin l) := fun k ↦
     ⟨simplex_vertex_weight_recursion lam i v0 k,
       simplex_vertex_weight_recursion_mem_stdSimplex (i := i) (v0 := v0)
         h_nonneg (fun k ↦ (h_lt_one k).le) k⟩
@@ -249,7 +250,7 @@ nonsummable, provided they lie in `[0, 1)` and the initial simplex coordinates a
 theorem simplexVertexWeightRecursion_not_summable_of_frontier_limit
     {l : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E]
-    (lam : ℕ → ℝ) (i : ℕ → Fin l) (v0 : stdSimplex ℝ (Fin l)) (a : Fin l → E)
+    (lam : ℕ → ℝ) (i : ℕ → Fin l) (v0 : standardSimplex ℝ (Fin l)) (a : Fin l → E)
     (hv0_pos : ∀ j, 0 < v0 j) (h_nonneg : ∀ k, 0 ≤ lam k)
     (h_lt_one : ∀ k, lam k < 1) {z : E}
     (hinterior : (interior (convexHull ℝ (Set.range a))).Nonempty)

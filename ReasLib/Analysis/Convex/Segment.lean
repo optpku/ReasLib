@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -45,7 +45,7 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 /-- For distinct endpoints, removing the left endpoint does not change the open segment. -/
 public theorem openLineSegment_eq_openSegment {x y : E} (hxy : x ≠ y) :
     openLineSegment x y = openSegment ℝ x y := by
-  rw [openLineSegment, Set.diff_singleton_eq_self]
+  rw [openLineSegment, Set.sdiff_singleton_eq_self]
   simpa [left_mem_openSegment_iff] using hxy
 
 /-- For distinct endpoints, membership in the endpoint-deleted open segment is characterized

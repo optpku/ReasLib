@@ -115,7 +115,7 @@ private lemma aemeasurable_realToEuclidean1 (μ : Measure ℝ) :
 /-- Pushing a real probability law along `realToEuclidean1` preserves its characteristic
 function after reading the unique coordinate. -/
 private lemma charFun_map_realToEuclidean1 (μ : ProbabilityMeasure ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
-    charFun (μ.map (aemeasurable_realToEuclidean1 μ) : Measure (EuclideanSpace ℝ (Fin 1))) x =
+    charFun (μ.map realToEuclidean1 : Measure (EuclideanSpace ℝ (Fin 1))) x =
       charFun (μ : Measure ℝ) (euclidean1ToReal x) := by
   change
     charFun (Measure.map realToEuclidean1 (μ : Measure ℝ)) x =
@@ -134,7 +134,7 @@ private lemma isCFPMulConj {χ : ℝ → ℂ} (hχ : IsCFP χ) :
     IsCFP (fun t ↦ χ t * conj (χ t)) := by
   rcases hχ with ⟨μ, rfl⟩
   let ν : ProbabilityMeasure ℝ :=
-    μ.map (f := fun x : ℝ ↦ (-1 : ℝ) * x) (by fun_prop)
+    μ.map (fun x : ℝ ↦ (-1 : ℝ) * x)
   refine ⟨μ * ν, ?_⟩
   funext t
   have hν :
@@ -161,7 +161,7 @@ private lemma oneSubReIsCFPTwoMulLeFourMul {χ : ℝ → ℂ}
     (hχ : IsCFP χ) (t : ℝ) :
     1 - Complex.re (χ (2 * t)) ≤ 4 * (1 - Complex.re (χ t)) := by
   rcases hχ with ⟨μ, rfl⟩
-  let ν := μ.map (aemeasurable_realToEuclidean1 μ)
+  let ν := μ.map realToEuclidean1
   have hraw :
       1 - Complex.re (charFun (ν : Measure (EuclideanSpace ℝ (Fin 1)))
           ((2 : ℝ) • realToEuclidean1 t)) ≤

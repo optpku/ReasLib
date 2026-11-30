@@ -276,7 +276,11 @@ private lemma cutIncidenceVector_dot_tourIncidence
           if e ∈ hamiltonian_tour_edge_finset σ then completeGraphCutIncidenceVector S e else 0 := by
             refine Finset.sum_congr rfl ?_
             intro e he
-            simp [hamiltonian_tour_incidence_vector, is_hamiltonian_tour_edge]
+            have hindicator : hamiltonian_tour_incidence_vector σ e =
+                (if e ∈ hamiltonian_tour_edge_finset σ then (1 : ℝ) else 0) := by
+              unfold hamiltonian_tour_incidence_vector
+              exact ite_congr rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
+            rw [hindicator, mul_ite, mul_one, mul_zero]
     _ = (hamiltonian_tour_edge_finset σ).sum (completeGraphCutIncidenceVector S) := by
       rw [← Finset.sum_filter]
       simp
@@ -496,7 +500,8 @@ private lemma tourIndicatorSum_eq_card_inter
         T.sum (fun e ↦ if e ∈ hamiltonian_tour_edge_finset σ then (1 : ℝ) else 0) := by
           refine Finset.sum_congr rfl ?_
           intro e he
-          simp [hamiltonian_tour_incidence_vector, is_hamiltonian_tour_edge]
+          unfold hamiltonian_tour_incidence_vector
+          exact ite_congr rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
     _ = (T.filter fun e ↦ e ∈ hamiltonian_tour_edge_finset σ).sum
           (fun _ ↦ (1 : ℝ)) := by
           rw [Finset.sum_filter]

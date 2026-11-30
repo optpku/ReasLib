@@ -362,16 +362,12 @@ direct translation, which agrees with monodromy. -/
   one_smul x := by
     change hp.fiberTranslationMap (1 : FundamentalGroup B b).toPath x = x
     rw [fiberTranslationMap_eq_monodromy]
-    change hp.isCoveringMap.monodromy (1 : FundamentalGroup B b) x = x
-    rw [FundamentalGroup.one_def]
     exact congrFun (hp.isCoveringMap.monodromy_refl (x := b)) x
   mul_smul γ₁ γ₂ x := by
     change hp.fiberTranslationMap (γ₁ * γ₂).toPath x =
       hp.fiberTranslationMap γ₁.toPath (hp.fiberTranslationMap γ₂.toPath x)
     simp only [fiberTranslationMap_eq_monodromy]
-    change hp.isCoveringMap.monodromy (γ₁ * γ₂ : FundamentalGroup B b) x =
-      hp.isCoveringMap.monodromy γ₁ (hp.isCoveringMap.monodromy γ₂ x)
-    rw [FundamentalGroup.mul_def, IsCoveringMap.monodromy_trans_apply]
+    exact hp.isCoveringMap.monodromy_trans_apply γ₂.toPath γ₁.toPath x
 
 /-- The canonical equivalence from the categorical fiber to the ordinary fiber carries
 categorical translation along a loop to ordinary fiber translation along that loop. -/
@@ -403,6 +399,7 @@ theorem mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range
     exact ⟨δ.toPath, rfl⟩
   · rintro ⟨δ, hδ⟩
     refine ⟨FundamentalGroup.fromPath δ, ?_⟩
+    apply End.ext
     exact hδ
 
 variable [PathConnectedSpace E] [LocallyPathConnectedSpace E]

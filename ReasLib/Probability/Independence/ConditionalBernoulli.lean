@@ -18,16 +18,11 @@ namespace ProbabilityTheory
 /-- The real mass of a Boolean singleton under the Bernoulli law is `y` at true
 and `1 - y` at false. -/
 private theorem bernoulli_pmf_real_singleton (y : unitInterval) (b : Bool) :
-    ((PMF.bernoulli (toNNReal y) (show toNNReal y ≤ 1 from y.2.2)).toMeasure).real
-      ({b} : Set Bool) = if b then (y : ℝ) else 1 - (y : ℝ) := by
-  have hy : toNNReal y ≤ 1 := y.2.2
-  rw [measureReal_def, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton b),
-    PMF.bernoulli_apply]
-  cases b
-  · change (↑(1 - toNNReal y) : ENNReal).toReal = 1 - (y : ℝ)
-    rw [ENNReal.coe_toReal, NNReal.coe_sub hy]
-    rfl
-  · simp
+    (bernoulliMeasure true false y).real ({b} : Set Bool) =
+      if b then (y : ℝ) else 1 - (y : ℝ) := by
+  classical
+  rw [measureReal_def, bernoulliMeasure_apply y (measurableSet_singleton b)]
+  cases b <;> simp
 
 end ProbabilityTheory
 
@@ -41,8 +36,7 @@ conditional law given `Y` is Bernoulli with parameter `Y` almost everywhere unde
   Measurable Y ∧
     IsConditionallyIID (MeasurableSpace.comap Y inferInstance) X μ ∧
       ∀ i, ∀ᵐ y ∂μ.map Y,
-        condDistrib (X i) Y μ y =
-          (PMF.bernoulli (toNNReal y) (show toNNReal y ≤ 1 from y.2.2)).toMeasure
+        condDistrib (X i) Y μ y = bernoulliMeasure true false y
 
 namespace IsConditionallyBernoulliIID
 
@@ -64,8 +58,7 @@ theorem isConditionallyIID (hX : IsConditionallyBernoulliIID Y X μ) :
 almost every `y` under `μ.map Y`. -/
 theorem condDistrib_ae_eq_bernoulli (hX : IsConditionallyBernoulliIID Y X μ) (i : ι) :
     ∀ᵐ y ∂μ.map Y,
-      condDistrib (X i) Y μ y =
-        (PMF.bernoulli (toNNReal y) (show toNNReal y ≤ 1 from y.2.2)).toMeasure := by
+      condDistrib (X i) Y μ y = bernoulliMeasure true false y := by
   exact hX.2.2 i
 
 /-- Given the parameter `Y`, the conditional probability that coordinate `i` equals `b` is almost
@@ -142,7 +135,7 @@ theorem integral_pow_eq_measure_all_true (hX : IsConditionallyBernoulliIID Y X �
   have hEvent : {ω | ∀ i : Fin n, X (e i) ω = true} =
       ⋂ i ∈ Finset.univ, X (e i) ⁻¹' ({true} : Set Bool) := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_univ, forall_true_left,
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_univ, forall_true_left,
       Set.mem_preimage, Set.mem_singleton_iff]
   rw [hEvent]
   have hMeas : MeasurableSet (⋂ i ∈ Finset.univ, X (e i) ⁻¹' ({true} : Set Bool)) :=
@@ -164,11 +157,11 @@ theorem isExchangeable {Ω : Type u} {ι : Type v}
   let Tu : Ω → Fin n → Bool := fun ω i ↦ X (u i) ω
   let Tv : Ω → Fin n → Bool := fun ω i ↦ X (v i) ω
   have hTu_meas : Measurable Tu := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     simpa [Tu] using
       (hX.isConditionallyIID.measurable (u i))
   have hTv_meas : Measurable Tv := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     simpa [Tv] using
       (hX.isConditionallyIID.measurable (v i))
   refine ⟨hTu_meas.aemeasurable, hTv_meas.aemeasurable, ?_⟩

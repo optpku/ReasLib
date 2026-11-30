@@ -48,7 +48,7 @@ namespace OpenTower
 
 /-- Forget the proof that an index lies below the terminal top cut. -/
 def topIndex : {i : Cut // i ≤ (⊤ : Cut)} →o Cut :=
-  OrderHomClass.toOrderHom
+  OrderHom.ofClass
     (OrderIso.IicTop : {i : Cut // i ≤ (⊤ : Cut)} ≃o Cut)
 
 end OpenTower
@@ -57,7 +57,7 @@ namespace OpenPrefix
 
 /-- Embed every cut into the terminal top prefix. -/
 def towerIndex : Cut →o {i : Cut // i ≤ (⊤ : Cut)} :=
-  OrderHomClass.toOrderHom
+  OrderHom.ofClass
     (OrderIso.IicTop : {i : Cut // i ≤ (⊤ : Cut)} ≃o Cut).symm
 
 end OpenPrefix

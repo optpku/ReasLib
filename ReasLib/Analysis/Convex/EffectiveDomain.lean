@@ -341,13 +341,13 @@ theorem mem_finite_domain_inter_continuousAt_iff {X : Type u} [TopologicalSpace 
     (f : X → EReal) (x : X) :
     x ∈ finite_domain f ∩ {y | ContinuousAt f y} ↔
       (∃ r : ℝ, f x = (r : EReal)) ∧ ContinuousAt f x := by
-  rw [Set.mem_inter_iff, Set.mem_setOf_eq, mem_finite_domain_iff_exists_real]
+  rw [Set.mem_inter_iff, Set.mem_ofPred_eq, mem_finite_domain_iff_exists_real]
 
 /-- The finite domain is the effective domain intersected with the locus where the value is not bottom. -/
 theorem finite_domain_eq_effective_domain_inter_neBot {f : E → EReal} :
     finite_domain f = effective_domain f ∩ {x | f x ≠ ⊥} := by
   ext x
-  rw [Set.mem_inter_iff, Set.mem_setOf_eq, mem_finite_domain]
+  rw [Set.mem_inter_iff, Set.mem_ofPred_eq, mem_finite_domain]
 
 /-- If a function never takes the value `⊥`, its finite domain equals its effective domain. -/
 theorem finite_domain_eq_effective_domain {f : E → EReal} (h_ne_bot : ∀ x, f x ≠ ⊥) :
@@ -515,7 +515,7 @@ public theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
       ∀ x : ℕ → effective_domain g, ∀ xstar : effective_domain g,
         Tendsto (fun n ↦ (x n : E)) atTop (𝓝 (xstar : E)) →
           Tendsto (fun n ↦ g (x n : E)) atTop (𝓝 (g (xstar : E))) := by
-  rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous, SeqContinuous]
+  rw [continuousOn_iff_continuous_domRestrict, continuous_iff_seqContinuous, SeqContinuous]
   constructor
   · intro hg x xstar hx
     simpa using! hg ((tendsto_subtype_rng).2 hx)

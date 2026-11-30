@@ -26,7 +26,7 @@ theorem isPositive_of_loewner_lowerBound
     (lower : m • (1 : E →L[ℝ] E) ≤ H) : H.IsPositive := by
   -- Rewrite the order bound as positivity of the residual and add the scalar identity.
   have hpos : (H - m • (1 : E →L[ℝ] E)).IsPositive :=
-    (le_def _ _).mp lower
+    le_def.mp lower
   have hscalar : (m • (1 : E →L[ℝ] E)).IsPositive :=
     isPositive_one.smul_of_nonneg hm
   have hadd := hscalar.add hpos
@@ -38,7 +38,7 @@ private theorem norm_sq_mul_le_norm_inner_of_loewner_lowerBound
     {H : E →L[ℝ] E} {m : ℝ} (lower : m • (1 : E →L[ℝ] E) ≤ H) (x : E) :
     ‖x‖ ^ 2 * m ≤ ‖inner ℝ (H x) x‖ := by
   have hpos : (H - m • (1 : E →L[ℝ] E)).IsPositive :=
-    (le_def _ _).mp lower
+    le_def.mp lower
   have hresidual : 0 ≤ inner ℝ (H x) x - m * ‖x‖ ^ 2 := by
     simpa [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,
       inner_smul_left, real_inner_self_eq_norm_sq] using hpos.inner_nonneg_left x

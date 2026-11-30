@@ -7,6 +7,7 @@ public import ReasLib.Probability.TransitionMatrix
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.Distributions.Uniform
+public import ReasLib.Probability.PMF.Uniform
 
 public section
 
@@ -51,7 +52,7 @@ theorem latticeConvolutionStepMatrix_originRow_eq {d : ℕ} (ν : PMF (LatticePo
 then choose one of the two signs with equal probability. -/
 @[expose] noncomputable def symmetricSimpleRandomWalkStepPMF (d : ℕ) [NeZero d] :
     PMF (LatticePoint d) :=
-  (PMF.uniformOfFintype (Bool × Fin d)).map
+  (PMF.uniformOnFintype (Bool × Fin d)).map
     (fun s ↦ if s.1 then Pi.single s.2 (1 : ℤ) else Pi.single s.2 (-1))
 
 /-- Every lattice increment law `ν` induces a translation-invariant step matrix whose

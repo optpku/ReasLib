@@ -112,9 +112,24 @@ private theorem restrict_lift_comp {C' : Type u'} [Category.{v'} C']
         p ≫ whiskerLeft ι (pullback.lift a b h) := by
     apply (cancel_mono
       (PreservesPullback.iso ((whiskeringLeft C' C (Type w)).obj ι) f g).hom).1
-    apply pullback.hom_ext
-    · simp [Category.assoc, ← whiskerLeft_comp]
-    · simp [Category.assoc, ← whiskerLeft_comp]
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    let F := (whiskeringLeft C' C (Type w)).obj ι
+    change pullback.lift (p ≫ F.map a) (p ≫ F.map b) h' =
+      p ≫ F.map (pullback.lift a b h) ≫ pullbackComparison F f g
+    rw [map_lift_pullbackComparison F f g h]
+    have hmap : F.map a ≫ F.map f = F.map b ≫ F.map g := by
+      simp only [← F.map_comp, h]
+    apply pullback.hom_ext (f := F.map f) (g := F.map g)
+    · refine (pullback.lift_fst (f := F.map f) (g := F.map g)
+        (p ≫ F.map a) (p ≫ F.map b) h').trans ?_
+      rw [Category.assoc]
+      exact (congrArg (fun k : F.obj V ⟶ F.obj X => p ≫ k)
+        (pullback.lift_fst (f := F.map f) (g := F.map g) (F.map a) (F.map b) hmap)).symm
+    · refine (pullback.lift_snd (f := F.map f) (g := F.map g)
+        (p ≫ F.map a) (p ≫ F.map b) h').trans ?_
+      rw [Category.assoc]
+      exact (congrArg (fun k : F.obj V ⟶ F.obj Y => p ≫ k)
+        (pullback.lift_snd (f := F.map f) (g := F.map g) (F.map a) (F.map b) hmap)).symm
   rw [← Category.assoc, hlift, Category.assoc, ← whiskerLeft_comp]
 
 /-- In the precomposed groupoid, composition is associative on generalized arrows. -/
@@ -354,11 +369,11 @@ theorem restrict_spec {C' : Type u'} [Category.{v'} C'] [HasPullbacks (C' ⥤ Ty
 theorem restrict_id (G : GroupoidInFunctors.{u, v, w} C) : G.restrict (𝟭 C) = G := by
   have hh : (PreservesPullback.iso ((whiskeringLeft C C (Type w)).obj (𝟭 C))
       G.s G.t).hom = 𝟙 (pullback G.s G.t) := by
-    apply pullback.hom_ext
-    · simp
-      rfl
-    · simp
-      rfl
+    apply pullback.hom_ext (f := G.s) (g := G.t)
+    · exact (PreservesPullback.iso_hom_fst ((whiskeringLeft C C (Type w)).obj (𝟭 C)) G.s G.t).trans
+        (Category.id_comp (pullback.fst G.s G.t)).symm
+    · exact (PreservesPullback.iso_hom_snd ((whiskeringLeft C C (Type w)).obj (𝟭 C)) G.s G.t).trans
+        (Category.id_comp (pullback.snd G.s G.t)).symm
   have hi : (PreservesPullback.iso ((whiskeringLeft C C (Type w)).obj (𝟭 C))
       G.s G.t).inv = 𝟙 (pullback G.s G.t) := by
     apply (cancel_mono (PreservesPullback.iso

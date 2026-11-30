@@ -32,7 +32,7 @@ namespace AlgebraicGeometry.AlgebraicSpace.RestrictionOfScalars
 
 /-- Scheme-valued and algebraic-space-valued pairs use the same canonical carrier. -/
 def pairOverEquiv {S : Scheme.{u}} {X Z B : AlgebraicSpace S} (f : X ⟶ Z) (g : Z ⟶ B)
-    (T : Over S) : RestrictScalars.Pair f g (ofOver T) ≃ Pair f g T :=
+    (T : Over S) : RestrictScalars.Pair f g (ofOver T) ≃ RestrictScalars.Pair f g (ofOver T) :=
   Equiv.refl _
 
 /-- Transport of a pair preserves its base morphism. -/

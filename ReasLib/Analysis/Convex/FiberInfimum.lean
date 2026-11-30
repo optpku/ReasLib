@@ -21,7 +21,7 @@ theorem fiberInfimum_apply {X Y L : Type*} [CompleteLattice L]
   unfold fiberInfimum
   congr 1
   ext r
-  simp only [Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff, mem_ofPred_eq]
   exact ⟨fun ⟨x, hx, hr⟩ ↦ ⟨x, hx, hr.symm⟩, fun ⟨x, hx, hr⟩ ↦ ⟨x, hx, hr.symm⟩⟩
 
 /-- The objective value of any point in the fiber bounds its infimum from above. -/
@@ -73,6 +73,6 @@ lemma shiftedFiberInf_zero {n m : ℕ} (φ : (Fin n → ℝ) → EReal)
   rw [shiftedFiberInf_apply, fiberInf_apply]
   congr 1
   ext r
-  simp only [Set.mem_setOf_eq, sub_zero]
+  simp only [mem_ofPred_eq, sub_zero]
 
 end ADMM.ImageReduction

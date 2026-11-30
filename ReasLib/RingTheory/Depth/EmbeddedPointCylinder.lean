@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.RingTheory.KrullDimension.Basic
@@ -255,7 +256,7 @@ private theorem moduleDepth_eq_zero_of_annihilator {R : Type u} [CommRing R]
     simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using
       (inferInstance : (IsLocalRing.maximalIdeal R).IsMaximal).ne_top
   change (IsLocalRing.maximalIdeal R).depth R = 0
-  rw [Ideal.depth, if_neg htop]
+  rw [Ideal.depth, ite_eq_right htop]
   apply le_antisymm (sSup_le ?_) zero_le
   rintro n ⟨rs, hreg, hle, rfl⟩
   cases rs with
@@ -284,7 +285,9 @@ private theorem mul_X_two_mem_relationIdeal_iff (k : Type u) [Field k]
       calc
         p * X 2 = a * X 0 ^ 2 + b * (X 0 * X 1) := h.symm
         _ = X 0 * (a * X 0 + b * X 1) := by ring
-    obtain ⟨q, rfl⟩ : X 0 ∣ p := (X_dvd_mul_iff.mp hx).resolve_right (by simp)
+    obtain ⟨q, rfl⟩ : X 0 ∣ p := (X_dvd_mul_iff.mp hx).resolve_right (by
+      rw [X_dvd_X]
+      decide)
     have hq : q * X 2 ∈ (Ideal.span {X 0, X 1} : Ideal (MvPolynomial (Fin 3) k)) := by
       apply (mul_X_zero_mem_relationIdeal_iff k (q * X 2)).mp
       convert hp using 1
@@ -385,7 +388,7 @@ private theorem exists_prime_lt_embeddedIdeal (k : Type u) [Field k] :
     change Ideal.Quotient.mk (relationIdeal k) (X 1) ∉
       I.map (Ideal.Quotient.mk (relationIdeal k))
     rw [Ideal.mem_quotient_iff_mem hrel]
-    simp [I, Ideal.mem_span_singleton]
+    simpa only [I, Ideal.mem_span_singleton, X_dvd_X] using (show (0 : Fin 3) ≠ 1 by decide)
   refine ⟨p, inferInstance, lt_of_le_of_ne hple ?_⟩
   intro h
   apply hy

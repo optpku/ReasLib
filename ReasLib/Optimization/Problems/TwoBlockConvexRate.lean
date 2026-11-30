@@ -91,7 +91,9 @@ theorem toIsAlternatingMinimizationConvexRateProblem
       change g2 (z 1) = g2 (z 1)
       rfl
     rw [hcase]
-    ac_rfl
+    change (f (z 0, z 1) : EReal) + (g1 (z 0) + g2 (z 1)) =
+      ((f (z 0, z 1) : EReal) + g1 (z 0)) + g2 (z 1)
+    exact (add_assoc (f (z 0, z 1) : EReal) (g1 (z 0)) (g2 (z 1))).symm
   have hnorm_eq :
       ∀ x y : ((i : Fin 2) → two_block_alternating_minimization_space E1 E2 i),
         ‖x - y‖ = ‖((x 0, x 1) : E1 × E2) - ((y 0, y 1) : E1 × E2)‖ := by
@@ -129,7 +131,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
         refine separableSum_proper (twoBlockAlternatingMinimizationPenalties g1 g2) ?_
         intro i
         fin_cases i
-        · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_proper
+        · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_proper
         · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_proper
       g_closed := by
         -- The same blockwise packaging yields lower semicontinuity of the separable sum.
@@ -146,7 +148,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
             (fun i ↦ ?_)
             (fun i ↦ ?_)
         · fin_cases i
-          · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_proper
+          · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_proper
           · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_proper
         · fin_cases i
           · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_convex

@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 universe u

@@ -57,17 +57,17 @@ theorem isBinarySubmask_add_mul_two_pow_iff {width x a b : ℕ} (ha : a < 2 ^ wi
   · intro h
     refine ⟨fun i hi => ?_, fun i hi => ?_⟩
     · have := h i hi.2
-      rw [hmask i, if_pos hi.1] at this
+      rw [hmask i, ite_eq_left hi.1] at this
       exact this
     · have := h (i + width) hi
-      rw [hmask _, if_neg (by omega)] at this
+      rw [hmask _, ite_eq_right (by omega)] at this
       simpa using this
   · rintro ⟨hlo, hhi⟩ i hi
     rw [hmask i]
     by_cases hiw : i < width
-    · rw [if_pos hiw]
+    · rw [ite_eq_left hiw]
       exact hlo i ⟨hiw, hi⟩
-    · rw [if_neg hiw]
+    · rw [ite_eq_right hiw]
       exact hhi (i - width) (by rwa [Nat.sub_add_cancel (by omega)])
 
 end Nat

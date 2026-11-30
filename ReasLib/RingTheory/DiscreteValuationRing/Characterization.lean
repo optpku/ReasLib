@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import ReasLib.RingTheory.Valuation.Noetherian
 public import Mathlib.Tactic.CrossRefAttribute
+import Mathlib.RingTheory.KrullDimension.Field
 
 /-!
 # Discrete valuation ring characterizations
@@ -79,7 +80,7 @@ theorem iff_maximalIdeal_isPrincipal :
     letI := h
     exact ⟨not_a_field A, inferInstance⟩
   · intro h
-    exact ((TFAE A (isField_iff_maximalIdeal_eq.not.mpr h.1)).out 4 0).mp h.2
+    exact ((TFAE A (isField_iff_maximalIdeal_eq.not.mpr h.1)).out 5 1).mp h.2
 
 /-- A Noetherian local domain is a DVR exactly when it is normal and one-dimensional. -/
 @[stacks 00PD "normal dimension-one characterization"]
@@ -94,7 +95,7 @@ theorem iff_integrallyClosed_dim_one :
     letI : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr (by simp [hdim])
     have hfield : ¬ IsField A := fun h ↦
       zero_ne_one ((ringKrullDim_eq_zero_of_isField h) ▸ hdim)
-    apply ((TFAE A hfield).out 3 0).mp
+    apply ((TFAE A hfield).out 4 1).mp
     refine ⟨hclosed, maximalIdeal A,
       ⟨isField_iff_maximalIdeal_eq.not.mp hfield, inferInstance⟩, ?_⟩
     rintro P ⟨hP, hprime⟩
@@ -220,7 +221,7 @@ theorem discreteValuationRing_tfae :
     letI := hdom
     letI := hnoeth
     letI := hval
-    exact ⟨hdom, ((IsDiscreteValuationRing.TFAE A hfield).out 1 0).mp hval⟩
+    exact ⟨hdom, ((IsDiscreteValuationRing.TFAE A hfield).out 2 1).mp hval⟩
   tfae_have 1 → 3 := by
     rintro ⟨hdom, hdvr⟩
     letI := hdom
@@ -269,7 +270,7 @@ existential domain packaging. -/
 theorem discreteValuationRing_iff_regularLocalRing_dim_one :
     (∃ (_ : IsDomain A), IsDiscreteValuationRing A) ↔
       IsRegularLocalRing A ∧ ringKrullDim A = 1 :=
-  discreteValuationRing_tfae.out 0 2
+  discreteValuationRing_tfae.out 1 3
 
 variable [IsDomain A] [IsDiscreteValuationRing A]
 

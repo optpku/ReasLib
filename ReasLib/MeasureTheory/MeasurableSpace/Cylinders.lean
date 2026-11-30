@@ -207,14 +207,14 @@ theorem squareCylinders_subset_measurable
 `σ`-algebra along the canonical restriction map. -/
 lemma cylinderEvents_eq_comap_restrict (J : Set ι) :
     cylinderEvents J =
-      MeasurableSpace.comap (restrict J)
+      MeasurableSpace.comap (domRestrict J)
         (MeasurableSpace.pi : MeasurableSpace ((j : J) → Ω j)) := by
   refine le_antisymm ?_ (measurable_restrict_cylinderEvents J).comap_le
   rw [MeasureTheory.cylinderEvents]
   refine iSup_le fun i ↦ iSup_le fun hi ↦ ?_
   have hrestrict :
-      Measurable[MeasurableSpace.comap (restrict J)
-        (MeasurableSpace.pi : MeasurableSpace ((j : J) → Ω j))] (restrict J) :=
+      Measurable[MeasurableSpace.comap (domRestrict J)
+        (MeasurableSpace.pi : MeasurableSpace ((j : J) → Ω j))] (domRestrict J) :=
     measurable_iff_comap_le.mpr le_rfl
   exact ((measurable_pi_apply ⟨i, hi⟩).comp hrestrict).comap_le
 
@@ -222,9 +222,9 @@ lemma cylinderEvents_eq_comap_restrict (J : Set ι) :
 of measurable sets under restriction to `J`. -/
 lemma measurableSets_cylinderEvents_eq_restrict_preimages (J : Set ι) :
     {s : Set ((i : ι) → Ω i) | MeasurableSet[cylinderEvents J] s} =
-      {s | ∃ A : Set ((j : J) → Ω j), MeasurableSet A ∧ s = restrict J ⁻¹' A} := by
+      {s | ∃ A : Set ((j : J) → Ω j), MeasurableSet A ∧ s = domRestrict J ⁻¹' A} := by
   ext s
-  rw [cylinderEvents_eq_comap_restrict, Set.mem_setOf_eq, Set.mem_setOf_eq]
+  rw [cylinderEvents_eq_comap_restrict, mem_ofPred_eq, mem_ofPred_eq]
   simp [MeasurableSpace.measurableSet_comap, eq_comm]
 
 /-- A set in a dependent product is measurable exactly when it belongs to the cylinder
@@ -247,7 +247,7 @@ theorem measurableSet_pi_iff_exists_countable_cylinderEvents {s : Set ((i : ι) 
   have hpi : MeasurableSpace.pi ≤ mCount := by
     rw [← generateFrom_squareCylinders, MeasurableSpace.generateFrom_le_iff]
     rintro s ⟨J, t, ht, rfl⟩
-    simp only [mem_univ_pi, mem_setOf_eq] at ht
+    simp only [mem_univ_pi, mem_ofPred_eq] at ht
     refine ⟨(J : Set ι), J.countable_toSet, ?_⟩
     rw [Set.pi_def]
     exact MeasurableSet.biInter J.countable_toSet fun i hi ↦
@@ -264,7 +264,7 @@ theorem measurableSets_pi_eq_iUnion_cylinderEvents :
       ⋃ J : {J : Set ι // J.Countable},
         {s : Set ((i : ι) → Ω i) | MeasurableSet[cylinderEvents (J : Set ι)] s} := by
   ext s
-  rw [Set.mem_setOf_eq, Set.mem_iUnion, measurableSet_pi_iff_exists_countable_cylinderEvents]
+  rw [mem_ofPred_eq, Set.mem_iUnion, measurableSet_pi_iff_exists_countable_cylinderEvents]
   exact ⟨fun ⟨J, hJ, hs⟩ ↦ ⟨⟨J, hJ⟩, hs⟩, fun ⟨J, hs⟩ ↦ ⟨J, J.property, hs⟩⟩
 
 private theorem mem_finiteUnion_of_mem_measurableSquareCylinders
@@ -714,15 +714,15 @@ on `restrict`-preimages exactly as the original subsystem measure does. -/
 lemma map_extendCoordinates_preimage_restrict
     (J : Set I) [DecidablePred J] [∀ i, Nonempty (Ω i)] (μ : Measure ((j : J) → Ω j))
     {A : Set ((j : J) → Ω j)} (hA : MeasurableSet A) :
-    μ.map (extendCoordinates (Ω := Ω) J) (J.restrict ⁻¹' A) = μ A := by
+    μ.map (extendCoordinates (Ω := Ω) J) (J.domRestrict ⁻¹' A) = μ A := by
   -- Proof comment: rewrite the mapped measure on the preimage and collapse the restriction of the
   -- extension with `restrict_extendCoordinates`.
-  rw [Measure.map_apply (measurable_extendCoordinates (Ω := Ω) J)
-      (hA.preimage (Set.measurable_restrict J))]
+  rw [Measure.map_apply (s := J.domRestrict ⁻¹' A)
+      (measurable_extendCoordinates (Ω := Ω) J) (hA.preimage (Set.measurable_restrict J))]
   change
-    μ ((fun x : ((j : J) → Ω j) ↦ J.restrict (extendCoordinates (Ω := Ω) J x)) ⁻¹' A) = μ A
+    μ ((fun x : ((j : J) → Ω j) ↦ J.domRestrict (extendCoordinates (Ω := Ω) J x)) ⁻¹' A) = μ A
   have hrestrict :
-      (fun x : ((j : J) → Ω j) ↦ J.restrict (extendCoordinates (Ω := Ω) J x)) = fun x ↦ x := by
+      (fun x : ((j : J) → Ω j) ↦ J.domRestrict (extendCoordinates (Ω := Ω) J x)) = fun x ↦ x := by
     funext x
     exact restrict_extendCoordinates (Ω := Ω) J x
   simp [hrestrict]
@@ -732,19 +732,19 @@ is also the pullback of a measurable set on the larger subsystem `U`. -/
 lemma exists_restrict_preimage_of_subset_cylinderEvents
     {J U : Set I} (hJU : J ⊆ U) {A : Set ((i : I) → Ω i)}
     (hA : MeasurableSet[cylinderEvents J] A) :
-    ∃ B : Set ((u : U) → Ω u), MeasurableSet B ∧ A = U.restrict ⁻¹' B := by
+    ∃ B : Set ((u : U) → Ω u), MeasurableSet B ∧ A = U.domRestrict ⁻¹' B := by
   -- Proof comment: first realize `A` as a `J.restrict`-preimage, then precompose the subsystem
   -- representative with the canonical restriction `U → J`.
   have hAJ :
       A ∈ {s : Set ((i : I) → Ω i) | ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧
-        s = J.restrict ⁻¹' B} := by
+        s = J.domRestrict ⁻¹' B} := by
     rw [← measurableSets_cylinderEvents_eq_restrict_preimages J]
     exact hA
   rcases hAJ with ⟨C, hC, hEq⟩
-  refine ⟨Set.restrict₂ (π := Ω) hJU ⁻¹' C,
+  refine ⟨domRestrict₂ (π := Ω) hJU ⁻¹' C,
     hC.preimage (Set.measurable_restrict₂ (X := Ω) hJU), ?_⟩
-  change A = (Set.restrict₂ (π := Ω) hJU ∘ U.restrict) ⁻¹' C
-  rwa [Set.restrict₂_comp_restrict]
+  change A = J.domRestrict ⁻¹' C
+  exact hEq
 
 /-- A sequence of events, each measurable on a countable coordinate support, is measurable
 on a single countable support. -/
@@ -767,15 +767,15 @@ countable subsystem. -/
 lemma exists_countable_restrict_preimage_of_measurableSet
     {A : Set ((i : I) → Ω i)} (hA : MeasurableSet A) :
     ∃ J : Set I, J.Countable ∧
-      ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A = J.restrict ⁻¹' B := by
+      ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A = J.domRestrict ⁻¹' B := by
   -- Proof comment: choose a countable cylinder support and then rewrite cylinder measurability by
   -- the `restrict`-preimage characterization of cylinder measurability.
   rcases (MeasureTheory.measurableSet_pi_iff_exists_countable_cylinderEvents.mp hA) with ⟨J, hJ, hAJ⟩
-  have hAJ' : ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A = J.restrict ⁻¹' B := by
+  have hAJ' : ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A = J.domRestrict ⁻¹' B := by
     have hmem :
         A ∈ {s : Set ((i : I) → Ω i) | MeasurableSet[cylinderEvents J] s} := hAJ
     change A ∈ {s : Set ((i : I) → Ω i) | ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧
-      s = J.restrict ⁻¹' B}
+      s = J.domRestrict ⁻¹' B}
     rw [← measurableSets_cylinderEvents_eq_restrict_preimages J]
     exact hmem
   rcases hAJ' with ⟨B, hB, hEq⟩
@@ -786,7 +786,7 @@ subsystem by pulling measurable sets back along `restrict`. -/
 lemma exists_countable_restrict_preimage_forall
     (A : ℕ → Set ((i : I) → Ω i)) (hA : ∀ n, MeasurableSet (A n)) :
     ∃ J : Set I, J.Countable ∧
-      ∀ n, ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A n = J.restrict ⁻¹' B := by
+      ∀ n, ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A n = J.domRestrict ⁻¹' B := by
   have hCylinder : ∀ n, ∃ J : Set I, J.Countable ∧ MeasurableSet[cylinderEvents J] (A n) := by
     intro n
     exact (MeasureTheory.measurableSet_pi_iff_exists_countable_cylinderEvents.mp (hA n))
@@ -795,11 +795,11 @@ lemma exists_countable_restrict_preimage_forall
   intro n
   -- Proof comment: once the support is fixed, each set becomes a measurable subsystem preimage.
   have hAJ : MeasurableSet[cylinderEvents J] (A n) := hJmeas n
-  have hAJ' : ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A n = J.restrict ⁻¹' B := by
+  have hAJ' : ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ A n = J.domRestrict ⁻¹' B := by
     have hmem :
         A n ∈ {s : Set ((i : I) → Ω i) | MeasurableSet[cylinderEvents J] s} := hAJ
     change A n ∈ {s : Set ((i : I) → Ω i) | ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧
-      s = J.restrict ⁻¹' B}
+      s = J.domRestrict ⁻¹' B}
     rw [← measurableSets_cylinderEvents_eq_restrict_preimages J]
     exact hmem
   rcases hAJ' with ⟨B, hB, hEq⟩
@@ -810,7 +810,7 @@ from one measurable set on a countable subsystem. -/
 private lemma exists_countable_restrict_preimage_iUnion
     (A : ℕ → Set ((i : I) → Ω i)) (hA : ∀ n, MeasurableSet (A n)) :
     ∃ J : Set I, J.Countable ∧
-      ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ (⋃ n, A n) = J.restrict ⁻¹' B := by
+      ∃ B : Set ((j : J) → Ω j), MeasurableSet B ∧ (⋃ n, A n) = J.domRestrict ⁻¹' B := by
   rcases exists_countable_restrict_preimage_forall (A := A) hA with ⟨J, hJ, hJrepr⟩
   choose B hBmeas hBeq using hJrepr
   refine ⟨J, hJ, ⋃ n, B n, MeasurableSet.iUnion hBmeas, ?_⟩
@@ -843,7 +843,7 @@ lemma exists_countable_restrict_preimage_of_antitone
     ∃ J : Set I, J.Countable ∧
       ∃ B : ℕ → Set ((j : J) → Ω j),
         (∀ n, MeasurableSet (B n)) ∧
-          (∀ n, A n = J.restrict ⁻¹' B n) ∧
+          (∀ n, A n = J.domRestrict ⁻¹' B n) ∧
           Antitone B := by
   rcases exists_countable_restrict_preimage_forall (A := A) hA with ⟨J, hJ, hJrepr⟩
   choose B hB hEq using hJrepr
@@ -859,7 +859,7 @@ lemma exists_countable_restrict_preimage_of_antitone
       A n = ⋂ m ∈ Finset.range (n + 1), A m := by
         symm
         exact biInter_range_eq_of_antitone A hMono n
-      _ = J.restrict ⁻¹' C n := by
+      _ = J.domRestrict ⁻¹' C n := by
         ext x
         simp [C, hEq]
   · intro n m hnm
@@ -875,7 +875,7 @@ intersection if its restriction preimages have empty intersection. -/
 private lemma iInter_eq_empty_of_restrict_preimage
     (J : Set I) [DecidablePred J] [∀ i, Nonempty (Ω i)]
     (A : ℕ → Set ((i : I) → Ω i)) (B : ℕ → Set ((j : J) → Ω j))
-    (hEq : ∀ n, A n = J.restrict ⁻¹' B n) (hEmpty : (⋂ n, A n) = ∅) :
+    (hEq : ∀ n, A n = J.domRestrict ⁻¹' B n) (hEmpty : (⋂ n, A n) = ∅) :
     (⋂ n, B n) = ∅ := by
   apply Set.eq_empty_iff_forall_notMem.2
   intro x hx
@@ -884,7 +884,11 @@ private lemma iInter_eq_empty_of_restrict_preimage
     rw [hEq n]
     -- Proof comment: extend a subsystem point to the ambient product and use that restriction
     -- of the extension is the original subsystem point.
-    simpa [restrict_extendCoordinates (Ω := Ω) J x] using (Set.mem_iInter.mp hx n)
+    have hrestrict : J.domRestrict (extendCoordinates (Ω := Ω) J x) = x :=
+      restrict_extendCoordinates (Ω := Ω) J x
+    change J.domRestrict (extendCoordinates (Ω := Ω) J x) ∈ B n
+    rw [hrestrict]
+    exact Set.mem_iInter.mp hx n
   have hLift : extendCoordinates (Ω := Ω) J x ∈ ⋂ n, A n :=
     Set.mem_iInter.2 hxA
   have : extendCoordinates (Ω := Ω) J x ∈ (∅ : Set ((i : I) → Ω i)) := by
@@ -901,7 +905,7 @@ lemma exists_countable_restrict_preimage_of_antitone_empty
     ∃ J : Set I, J.Countable ∧
       ∃ B : ℕ → Set ((j : J) → Ω j),
         (∀ n, MeasurableSet (B n)) ∧
-          (∀ n, A n = J.restrict ⁻¹' B n) ∧
+          (∀ n, A n = J.domRestrict ⁻¹' B n) ∧
           Antitone B ∧
           (⋂ n, B n) = ∅ := by
   classical
@@ -910,6 +914,7 @@ lemma exists_countable_restrict_preimage_of_antitone_empty
   refine ⟨J, hJ, B, hB, hEq, hBmono, ?_⟩
   -- Proof comment: apply the subsystem-lifting contradiction once the ambient intersection is
   -- known to be empty.
+  letI : DecidablePred J := fun i => Classical.propDecidable (J i)
   exact iInter_eq_empty_of_restrict_preimage (Ω := Ω) J A B hEq hEmpty
 
 /-- If a decreasing sequence of measurable events on a restricted product has restriction
@@ -919,7 +924,7 @@ lemma tendsto_zero_map_extendCoordinates_of_antitone
     (J : Set I) [DecidablePred J] [∀ i, Nonempty (Ω i)]
     (μ : Measure ((j : J) → Ω j)) [IsFiniteMeasure μ]
     (A : ℕ → Set ((i : I) → Ω i)) (B : ℕ → Set ((j : J) → Ω j))
-    (hB : ∀ n, MeasurableSet (B n)) (hEq : ∀ n, A n = J.restrict ⁻¹' B n)
+    (hB : ∀ n, MeasurableSet (B n)) (hEq : ∀ n, A n = J.domRestrict ⁻¹' B n)
     (hMono : Antitone B) (hEmpty : (⋂ n, A n) = ∅) :
     Tendsto (fun n ↦ μ.map (extendCoordinates (Ω := Ω) J) (A n)) atTop (nhds 0) := by
   have hEmptyB : (⋂ n, B n) = ∅ :=
@@ -946,13 +951,13 @@ omit [∀ i, MeasurableSpace (Ω i)] in
 corresponding ambient cylinder on the same finite coordinates. -/
 lemma preimage_restrict_cylinder_eq
     {J : Set I} (L : Finset J) {S : Set ((l : L) → Ω l.1)} :
-    J.restrict ⁻¹' cylinder L S =
+    J.domRestrict ⁻¹' cylinder L S =
       cylinder (L.map ⟨Subtype.val, Subtype.val_injective⟩)
         (pullbackToSubtypeSupport (Ω := Ω) L ⁻¹' S) := by
   -- Proof comment: both sides say that the ambient point restricted to the finite base `L`
   -- belongs to `S`.
   ext x
-  change L.restrict (J.restrict x) ∈ S ↔
+  change L.restrict (J.domRestrict x) ∈ S ↔
     pullbackToSubtypeSupport (Ω := Ω) L
       ((L.map ⟨Subtype.val, Subtype.val_injective⟩).restrict x) ∈ S
   rfl

@@ -147,6 +147,24 @@ theorem affineChartHom_X (n : ℕ) (i : Fin (n + 1))
 
 namespace CoordinateChart
 
+private theorem coordinateAwayToLocalization_coordinateRatio (n : ℕ) (i : Fin (n + 1))
+    {ι : Type v} (e : Fin n ≃ ι) (j : ι) :
+    coordinateAwayToLocalization (R := R) n i (coordinateRatio n i e j) =
+      Localization.mk (S := Submonoid.powers (coordinate (R := R) n i))
+        (MvPolynomial.X (i.succAbove (e.symm j)))
+        ⟨coordinate n i, Submonoid.mem_powers _⟩ := by
+  calc
+    _ = Localization.mk (S := Submonoid.powers (coordinate (R := R) n i))
+        (MvPolynomial.X (i.succAbove (e.symm j)) ^ 1)
+        ⟨coordinate n i ^ 1, 1, rfl⟩ :=
+      HomogeneousLocalization.Away.val_mk (grading R n) (d := 1) 1
+        (MvPolynomial.isHomogeneous_X R i) _ (by
+          rw [pow_one, one_nsmul]
+          exact MvPolynomial.isHomogeneous_X R (i.succAbove (e.symm j)))
+    _ = _ :=
+      congrArg₂ (Localization.mk (S := Submonoid.powers (coordinate (R := R) n i)))
+        (pow_one _) (Subtype.ext (pow_one _))
+
 /-- The explicit dehomogenization map from the coordinate chart ring to affine polynomial
 coordinates. -/
 noncomputable def dehomogenization (n : ℕ) (i : Fin (n + 1))
@@ -187,7 +205,7 @@ theorem dehomogenization_comp_affineChartHom (n : ℕ) (i : Fin (n + 1))
         (Localization.mk (MvPolynomial.C r) ⟨1, 0, by simp⟩) = MvPolynomial.C r by
       simpa [affineChartHom, coefficientToCoordinateAway, dehomogenization,
         coordinateAwayToLocalization, HomogeneousLocalization.fromZeroRingHom,
-        HomogeneousLocalization.algebraMap_apply, HomogeneousLocalization.val_mk] using h
+        HomogeneousLocalization.algebraMap_apply] using! h
     rw [hl0]
     simp [dehomogenizeAt]
   · intro j
@@ -195,11 +213,10 @@ theorem dehomogenization_comp_affineChartHom (n : ℕ) (i : Fin (n + 1))
         (dehomogenizeAt_coordinate_isUnit n i e)
         (Localization.mk (MvPolynomial.X (i.succAbove (e.symm j)))
           ⟨coordinate n i, 1, by simp⟩) = MvPolynomial.X j by
-      simpa [affineChartHom, coordinateRatio, dehomogenization,
-        coordinateAwayToLocalization, HomogeneousLocalization.Away.isLocalizationElem,
-        HomogeneousLocalization.algebraMap_apply, HomogeneousLocalization.Away.val_mk] using h
+      simpa only [RingHom.comp_apply, RingHom.id_apply, affineChartHom_X, dehomogenization,
+        coordinateAwayToLocalization_coordinateRatio] using h
     rw [hl1]
-    simp only [dehomogenizeAt, MvPolynomial.eval₂Hom_X', dif_neg (Fin.succAbove_ne _ _)]
+    simp only [dehomogenizeAt, MvPolynomial.eval₂Hom_X', dite_eq_right (Fin.succAbove_ne _ _)]
     have he : (⟨i.succAbove (e.symm j), Fin.succAbove_ne _ _⟩ : {a // a ≠ i}) =
         finSuccAboveEquiv i (e.symm j) := rfl
     rw [he, Equiv.symm_apply_apply, Equiv.apply_symm_apply]
@@ -211,14 +228,14 @@ theorem affineChartHom_comp_dehomogenization (n : ℕ) (i : Fin (n + 1))
       RingHom.id (coordinateAway (R := R) n i) := by
   classical
   let l := algebraMap (MvPolynomial (Fin (n + 1)) R) (coordinateLocalizationAway (R := R) n i)
-  let u : coordinateLocalizationAway (R := R) n i := Localization.mk 1 ⟨coordinate n i, 1, by simp⟩
+  let u : coordinateLocalizationAway (R := R) n i :=
+    Localization.mk 1 ⟨coordinate n i, Submonoid.mem_powers _⟩
   let H := ((coordinateAwayToLocalization (R := R) n i).comp
     (affineChartHom (R := R) n i e)).comp (dehomogenizeAt (R := R) n i e)
   have hC (r : R) : H (MvPolynomial.C r) = l (MvPolynomial.C r) := by
     simp [H, dehomogenizeAt, affineChartHom, coefficientToCoordinateAway,
       coordinateAwayToLocalization, HomogeneousLocalization.fromZeroRingHom,
-      HomogeneousLocalization.algebraMap_apply, HomogeneousLocalization.val_mk, l,
-      ← Localization.mk_one_eq_algebraMap]
+      HomogeneousLocalization.algebraMap_apply, l, ← Localization.mk_one_eq_algebraMap]
     rfl
   have hX (j : Fin (n + 1)) : H (MvPolynomial.X j) = l (MvPolynomial.X j) * u := by
     by_cases hj : j = i
@@ -227,10 +244,10 @@ theorem affineChartHom_comp_dehomogenization (n : ℕ) (i : Fin (n + 1))
         Localization.mk_mul]
     · have he : i.succAbove ((finSuccAboveEquiv i).symm ⟨j, hj⟩) = j := by
         exact congrArg Subtype.val ((finSuccAboveEquiv i).apply_symm_apply ⟨j, hj⟩)
-      simp [H, dehomogenizeAt, hj, affineChartHom, coordinateRatio, he,
-        coordinateAwayToLocalization, HomogeneousLocalization.Away.isLocalizationElem,
-        HomogeneousLocalization.algebraMap_apply, HomogeneousLocalization.Away.val_mk,
-        l, u, ← Localization.mk_one_eq_algebraMap, Localization.mk_mul]
+      simp only [H, RingHom.comp_apply, dehomogenizeAt, MvPolynomial.eval₂Hom_X',
+        dite_eq_right hj, affineChartHom_X, coordinateAwayToLocalization_coordinateRatio,
+        Equiv.symm_apply_apply, he, l, u, ← Localization.mk_one_eq_algebraMap,
+        Localization.mk_mul, mul_one, one_mul]
   have hp (m : ℕ) (p : MvPolynomial (Fin (n + 1)) R) (hm : p.IsHomogeneous m) :
       H p = l p * u ^ m := by
     conv_lhs => rw [← p.support_sum_monomial_coeff]
@@ -263,7 +280,7 @@ theorem affineChartHom_comp_dehomogenization (n : ℕ) (i : Fin (n + 1))
   change H p = _
   rw [hp m p (by simpa using hm)]
   simp [l, u, ← Localization.mk_one_eq_algebraMap, Localization.mk_pow, Localization.mk_mul,
-    HomogeneousLocalization.Away.val_mk, coordinate]
+    coordinate]
   rfl
 
 /-- The explicit ring equivalence from the degree-zero coordinate localization to affine

@@ -120,9 +120,9 @@ theorem fenchelPrimalExtension_zero_apply (Q : Set E) (x : E) :
     fenchelPrimalExtension Q (fun _ : E ↦ (0 : ℝ)) x =
       if x ∈ Q then (0 : WithTop ℝ) else ⊤ := by
   by_cases hx : x ∈ Q
-  · simpa only [if_pos hx, WithTop.coe_zero] using
+  · simpa only [ite_eq_left hx, WithTop.coe_zero] using
       (fenchelPrimalExtension_apply_of_mem (f := fun _ : E ↦ (0 : ℝ)) hx)
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     exact fenchelPrimalExtension_apply_of_not_mem hx
 
 /-- A point belongs to the effective domain of `fenchelPrimalExtension Q f` exactly when it
@@ -422,9 +422,9 @@ theorem constrainedERealExtension_ne_bot
   -- Both branches avoid `⊥`: the in-domain branch is an image of `WithTop ℝ`, and the
   -- off-domain branch is explicitly `⊤`.
   by_cases hx : x ∈ Q
-  · rw [constrainedERealExtension, if_pos hx]
+  · rw [constrainedERealExtension, ite_eq_left hx]
     exact WithBot.coe_ne_bot
-  · rw [constrainedERealExtension, if_neg hx]
+  · rw [constrainedERealExtension, ite_eq_right hx]
     simp
 
 /-- The sublevel set of the global `EReal` extension at a real height is the corresponding
@@ -438,6 +438,6 @@ theorem constrainedERealExtension_preimage_Iic_real
   ext x
   change constrainedERealExtension Q f x ≤ (r : EReal) ↔ x ∈ Q ∧ f x ≤ (r : WithTop ℝ)
   by_cases hx : x ∈ Q
-  · rw [constrainedERealExtension, if_pos hx]
+  · rw [constrainedERealExtension, ite_eq_left hx]
     exact ⟨fun h ↦ ⟨hx, WithBot.coe_le_coe.mp h⟩, fun h ↦ WithBot.coe_le_coe.mpr h.2⟩
   · simp [constrainedERealExtension, hx]

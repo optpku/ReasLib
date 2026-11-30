@@ -49,7 +49,7 @@ def IsLinear
         (r • s) =
       ((ℱ.val.obj (op U.obj)).smul
         (((RingedSpace.Hom.toRingCatSheafHom f).hom.app (op V.obj) ≫
-          (RingedSpace.ringCatSheaf X).obj.map (homOfLE hUV).op) r)).hom
+          (RingedSpace.ringCatSheaf X).obj.map (homOfLE hUV).op) r)).asHom
         (η.app U V hUV s)
 
 /-- A compatible two-basis family equipped with its module-linearity condition.

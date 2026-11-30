@@ -120,7 +120,7 @@ lemma skolemEncode_val_of_not_firstHalf (k : ℕ) {x : SkolemCoord k}
 lemma skolemDecode_val_of_even (k : ℕ) {z : SkolemCoord k} (hz : z.val % 2 = 0) :
     (skolemDecode k z).val = z.val / 2 := by
   -- The halved even code stays below the modulus because `z.val < 2 * (k + 1)`.
-  rw [skolemDecode, if_pos hz]
+  rw [skolemDecode, ite_eq_left hz]
   have hlt : z.val / 2 < 2 * (k + 1) := by
     have hzlt : z.val < 2 * (k + 1) := ZMod.val_lt z
     omega
@@ -131,7 +131,7 @@ adds back the second-half offset. -/
 lemma skolemDecode_val_of_odd (k : ℕ) {z : SkolemCoord k} (hz : z.val % 2 = 1) :
     (skolemDecode k z).val = z.val / 2 + (k + 1) := by
   -- The decoded odd value lies in the second half but still below the modulus.
-  rw [skolemDecode, if_neg (by omega)]
+  rw [skolemDecode, ite_eq_right (by omega)]
   have hzlt : z.val < 2 * (k + 1) := ZMod.val_lt z
   have hlt : z.val / 2 + (k + 1) < 2 * (k + 1) := by
     omega

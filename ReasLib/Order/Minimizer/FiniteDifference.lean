@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Group.ForwardDiff
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.Extr
 
 public section

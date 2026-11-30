@@ -201,12 +201,12 @@ theorem support_function_parabolic_region (y : ParabolicSpace) :
           ext i
           fin_cases i <;> simp [hyEq, hy1]
       rcases hcases with hyNeg | ⟨hyEq, hy1⟩
-      · rw [if_neg hy, if_neg hyZero, EReal.eq_top_iff_forall_lt]
+      · rw [ite_eq_right hy, ite_eq_right hyZero, EReal.eq_top_iff_forall_lt]
         intro r
         rw [SupportFunction.support_function_eq_sSup]
         rcases parabolicRegionWitnessAbove_of_fstNeg hyNeg r with ⟨x, hx, hrx⟩
         exact lt_of_lt_of_le hrx (le_sSup ⟨x, hx, rfl⟩)
-      · rw [if_neg hy, if_neg hyZero, EReal.eq_top_iff_forall_lt]
+      · rw [ite_eq_right hy, ite_eq_right hyZero, EReal.eq_top_iff_forall_lt]
         intro r
         rw [SupportFunction.support_function_eq_sSup]
         rcases parabolicRegionWitnessAbove_of_fstZero_of_sndNeZero hyEq hy1 r with

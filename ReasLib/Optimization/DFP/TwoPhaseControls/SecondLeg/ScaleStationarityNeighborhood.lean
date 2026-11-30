@@ -80,8 +80,10 @@ theorem iteratedFDeriv_scale_transverse_eq_zero_at_positive
         hasDerivAt_const 0 x.2.1
       have hhconst : HasDerivAt (fun _ : ℝ ↦ x.2.2) 0 0 :=
         hasDerivAt_const 0 x.2.2
-      have hprod := (hasDerivAt_id (0 : ℝ)).prodMk (hpconst.prodMk hhconst)
-      simpa only [u, id_eq] using hprod
+      have hprod := HasFDerivAt.prodMk (HasDerivAt.hasFDerivAt (hasDerivAt_id (0 : ℝ)))
+        (HasFDerivAt.prodMk (HasDerivAt.hasFDerivAt hpconst) (HasDerivAt.hasFDerivAt hhconst))
+      simpa only [u, id_eq, ContinuousLinearMap.prod_apply,
+        ContinuousLinearMap.toSpanSingleton_apply_one] using HasFDerivAt.hasDerivAt hprod
     have hft' : DifferentiableAt ℝ f
         ((0, x.2.1, x.2.2) : ℝ × ℝ × ℝ) := by
       simpa only [hx_eq] using hft.differentiableAt

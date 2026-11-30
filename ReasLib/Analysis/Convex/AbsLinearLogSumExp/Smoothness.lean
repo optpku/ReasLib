@@ -77,7 +77,8 @@ theorem absLinearLogSumExp_mem_F11_matrixNorm
     (G : {G : Matrix (Fin n) (Fin n) ℝ // G.PosDef}) {ν : ℝ}
     (μ : {μ : ℝ // 0 < μ}) (ha : ∀ i, ‖a i‖[G,*] ≤ ν * Real.sqrt n) :
     absLinearLogSumExp μ a ∈
-      𝓕[Real.toNNReal ((ν ^ 2 * (n : ℝ)) / (μ : ℝ)), positiveDefMatrixNorm G.1 G.2]¹¹ := by
+      Set.ofPred (ConvexC1SeminormSmooth (positiveDefMatrixNorm G.1 G.2)
+        (Real.toNNReal ((ν ^ 2 * (n : ℝ)) / (μ : ℝ)))) := by
   have hcoef : 0 ≤ (ν ^ 2 * (n : ℝ)) / (μ : ℝ) :=
     div_nonneg (mul_nonneg (sq_nonneg ν) (by positivity)) μ.property.le
   refine (convexC1SeminormSmooth_iff_hessian_quadratic_form_bounded

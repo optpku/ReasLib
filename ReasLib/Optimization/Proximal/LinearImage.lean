@@ -196,7 +196,7 @@ lemma gram_shift_inverse_norm_le_div (x : V) (α : ℝ) (hα : 0 < α) :
   have hposG : (G).IsPositive := by
     simpa using ContinuousLinearMap.isPositive_self_comp_adjoint A
   have hEq : G y + α • y = A x := by
-    simpa [y, ContinuousLinearMap.add_apply] using hshift.self_apply_inverse (A x)
+    simpa [y, add_apply] using hshift.self_apply_inverse (A x)
   by_cases hy : y = 0
   · -- The zero case is immediate because the right-hand side is nonnegative.
     have hnonneg : 0 ≤ ‖A x‖ / α := by
@@ -237,7 +237,7 @@ lemma gram_shift_candidate_apply (α : ℝ) (hα : 0 < α) (x : V) :
     gram_shift_isInvertible_of_pos (A := A) α hα
   -- Rewrite the shifted inverse equation as `A x = G y + α y`.
   have hEq : G y + α • y = A x := by
-    simpa [y, ContinuousLinearMap.add_apply] using hshift.self_apply_inverse (A x)
+    simpa [y, add_apply] using hshift.self_apply_inverse (A x)
   calc
     A (x - (A†) y) = A x - G y := by
       simp [y]

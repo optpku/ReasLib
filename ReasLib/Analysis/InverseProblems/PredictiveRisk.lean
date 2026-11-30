@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.UnitaryGroup

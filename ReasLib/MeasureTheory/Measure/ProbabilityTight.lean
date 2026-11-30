@@ -65,7 +65,7 @@ private lemma isCompact_escape_class_of_monotone {u : ℕ → ℝ≥0} {K : ℕ 
     IsCompact {μ : ProbabilityMeasure E | ∀ n, μ (K n)ᶜ ≤ u n} := by
   -- The monotone alternative matches the Prokhorov compactness theorem directly.
   simpa using
-    (isCompact_setOf_probabilityMeasure_mass_eq_compl_isCompact_le (u := u) (K := K)
+    (isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le (u := u) (K := K)
       hu hK (Or.inr hmono))
 
 section

@@ -7,7 +7,10 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
@@ -217,7 +220,7 @@ theorem isPolyhedralConvexSet_iff_isPolyhedral_image (n : Nat) (C : Set (Fin n �
     ext z
     obtain ⟨x, rfl⟩ := WithLp.toLp_surjective 2 z
     rw [(WithLp.toLp_injective 2).mem_set_image]
-    simp only [Set.mem_iInter, Set.mem_setOf_eq, EuclideanSpace.inner_toLp_toLp,
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq, EuclideanSpace.inner_toLp_toLp,
       star_trivial, Function.comp_apply]
     exact e.symm.surjective.forall (p := fun i => x ⬝ᵥ b i ≤ β i)
   · rintro ⟨k, b, β, hC⟩
@@ -229,7 +232,7 @@ theorem isPolyhedralConvexSet_iff_isPolyhedral_image (n : Nat) (C : Set (Fin n �
         inner ℝ (b i) (WithLp.toLp 2 x) = x ⬝ᵥ WithLp.ofLp (b i) := by
       simpa only [WithLp.toLp_ofLp, star_trivial] using
         (EuclideanSpace.inner_toLp_toLp (WithLp.ofLp (b i)) x)
-    simpa only [Set.mem_iInter, Set.mem_setOf_eq, Function.comp_apply, hinner] using hx
+    simpa only [Set.mem_iInter, Set.mem_ofPred_eq, Function.comp_apply, hinner] using hx
 
 /-- If `D` lies in an affine subspace `A`, then the dimension of `D` is at most the finrank of
 `A.direction`. -/

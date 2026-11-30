@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.NNRat.Order
+public import Mathlib.Algebra.Order.Ring.NNRat
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Finite
 public import ReasLib.RingTheory.Topology.WeaklyAdmissible
@@ -36,6 +36,10 @@ noncomputable section
 universe u
 
 open HahnSeries IsLocalRing
+
+/-- Nonnegative rational addition inherits ordered cancellation from rational addition. -/
+instance NNRat.instIsOrderedCancelAddMonoid : IsOrderedCancelAddMonoid ℚ≥0 :=
+  Nonneg.isOrderedCancelAddMonoid (α := ℚ)
 
 /-- The ring of nonnegative rational-exponent series with coefficients in `κ`
 whose support is finite on each initial interval `Set.Iic (n : ℚ≥0)`. -/

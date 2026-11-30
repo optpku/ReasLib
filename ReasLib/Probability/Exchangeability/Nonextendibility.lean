@@ -84,7 +84,16 @@ private theorem indicatorBoolFamily_isExchangeable (n : ℕ) (hnz : n ≠ 0) :
   simpa [indicatorRealFamily_asBool] using
     hReal.comp_measurable
       (f := fun x : ℝ ↦ decide (x = (1 : ℝ)))
-      (Measurable.ite (measurableSet_singleton (1 : ℝ)) measurable_const measurable_const)
+      (by
+        apply measurable_to_bool
+        change MeasurableSet {x : ℝ | decide (x = (1 : ℝ)) = true}
+        have hSet : {x : ℝ | decide (x = (1 : ℝ)) = true} = ({1} : Set ℝ) := by
+          apply Set.ext
+          intro x
+          change (decide (x = (1 : ℝ)) = true) ↔ x ∈ ({1} : Set ℝ)
+          rw [decide_eq_true_eq, Set.mem_singleton_iff]
+        rw [hSet]
+        exact measurableSet_singleton (1 : ℝ))
 
 /-- The first two coordinates of the real-valued one-hot family have
 strictly negative covariance under the uniform law on `Fin n` when `1 < n`. -/

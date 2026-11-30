@@ -9,6 +9,7 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Constructible
+public import Mathlib.Topology.Spectral.Basic
 public import Mathlib.Topology.Spectral.ConstructibleTopology
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Topology.Category.TopCat.StableSubset

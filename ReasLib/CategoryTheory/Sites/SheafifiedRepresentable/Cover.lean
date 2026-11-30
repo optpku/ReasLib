@@ -95,7 +95,7 @@ lemma cover_component_eq_of_coverMap_comp_eq
   intro I
   have hc : J.sheafifiedRepresentableMap I.f ≫ alpha =
       J.sheafifiedRepresentableMap I.f ≫ beta := by
-    simpa only [sheafifiedRepresentableCoverMap, Sigma.ι_desc_assoc] using
+    simpa only [sheafifiedRepresentableCoverMap, Sigma.ι_comp_desc_assoc] using
       congrArg (fun k ↦ Sigma.ι (fun I : S.Arrow ↦ J.sheafifiedRepresentable I.Y) I ≫ k) h
   change F.obj.map I.f.op
       (uliftYonedaEquiv ((sheafificationAdjunction J (Type (max u v))).homEquiv _ F alpha)) =

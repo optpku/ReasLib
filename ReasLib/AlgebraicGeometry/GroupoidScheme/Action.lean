@@ -140,7 +140,10 @@ theorem ofActionRightIdentity {B : Scheme.{u}} (G : Grp (Over B))
   apply CartesianMonoidalCategory.hom_ext
   · simp [actionComposition, actionIdentity, comp_lift_assoc, pullback.lift_fst_assoc,
       pullback.lift_snd_assoc]
-  · simp [actionComposition, actionIdentity, actionSource, pullback.lift_snd_assoc]
+  · change (pullback.lift a ((a ≫ actionSource G X) ≫ actionIdentity G X) h ≫
+        actionComposition G X) ≫ actionSource G X = a ≫ actionSource G X
+    simp only [Category.assoc, ofActionCompSource, pullback.lift_snd_assoc,
+      ofActionUnitSource, Category.comp_id]
 
 /-- Composition in an action groupoid has the left identity law. -/
 theorem ofActionLeftIdentity {B : Scheme.{u}} (G : Grp (Over B))
@@ -170,8 +173,10 @@ theorem ofActionInverseComp {B : Scheme.{u}} (G : Grp (Over B))
       comp_toUnit_assoc]
     change (a ≫ fst G.X X.X) * (a ≫ fst G.X X.X)⁻¹ = 1
     exact mul_inv_cancel _
-  · simp [actionComposition, actionInverse, actionIdentity, actionTarget,
-      pullback.lift_snd_assoc]
+  · change (pullback.lift a (a ≫ actionInverse G X) h ≫ actionComposition G X) ≫
+        actionSource G X = ((a ≫ actionTarget G X) ≫ actionIdentity G X) ≫ actionSource G X
+    simp only [Category.assoc, ofActionCompSource, pullback.lift_snd_assoc,
+      ofActionInvSource, ofActionUnitSource, Category.comp_id]
 
 /-- An inverse followed by its arrow in an action groupoid is the identity at its source. -/
 theorem ofActionCompInverse {B : Scheme.{u}} (G : Grp (Over B))
@@ -187,7 +192,10 @@ theorem ofActionCompInverse {B : Scheme.{u}} (G : Grp (Over B))
       comp_toUnit_assoc]
     change (a ≫ fst G.X X.X)⁻¹ * (a ≫ fst G.X X.X) = 1
     exact inv_mul_cancel _
-  · simp [actionComposition, actionIdentity, actionSource, pullback.lift_snd_assoc]
+  · change (pullback.lift (a ≫ actionInverse G X) a h ≫ actionComposition G X) ≫
+        actionSource G X = ((a ≫ actionSource G X) ≫ actionIdentity G X) ≫ actionSource G X
+    simp only [Category.assoc, ofActionCompSource, pullback.lift_snd_assoc,
+      ofActionUnitSource, Category.comp_id]
 
 /-- The groupoid scheme associated to an action of a group scheme. -/
 def ofAction {B : Scheme.{u}} (G : Grp (Over B))

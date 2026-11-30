@@ -48,8 +48,21 @@ def inverseImageCompIso {S X Y : Scheme.{u}} (first : Y ⟶ X) (second : X ⟶ S
     (smallEtalePullback (first ≫ second)).sheafPullback AddCommGrpCat.{u}
       S.smallEtaleTopology Y.smallEtaleTopology :=
   let siteIso : smallEtalePullback second ⋙ smallEtalePullback first ≅
-      smallEtalePullback (first ≫ second) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) first second).symm
+      smallEtalePullback (first ≫ second) := by
+    let stableAlong {A B : Scheme.{u}} (f : A ⟶ B) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hp =>
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+    let pullbacksAlong {A B : Scheme.{u}} (f : A ⟶ B) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ => (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) Y X S first second
+      (stableAlong first) (stableAlong second) (pullbacksAlong first) (pullbacksAlong second)
+      (by infer_instance) (by infer_instance) (first ≫ second) rfl
   Adjunction.leftAdjointCompIso
     ((smallEtalePullback second).sheafAdjunctionContinuous AddCommGrpCat.{u}
       S.smallEtaleTopology X.smallEtaleTopology)

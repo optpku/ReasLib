@@ -248,7 +248,7 @@ theorem exists_subgradient_selection_of_rightDerivIntervalIntegrable
   have hcont : ContinuousOn g (Set.Icc a b) := by
     -- Continuity of the finite-valued restriction on the effective domain restricts to `[a, b]`.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hderiv :
       ∀ x ∈ Set.Ioo a b, HasDerivWithinAt g (derivWithin g (Set.Ioi x) x) (Set.Ioi x) x := by
@@ -288,7 +288,7 @@ lemma rightDeriv_intervalIntegrableOnLeftHalf
   have hcont : ContinuousOn g (Set.Icc a b) := by
     -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hconv : ConvexOn ℝ (effective_domain f) g :=
     convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
@@ -367,7 +367,7 @@ lemma rightDeriv_intervalIntegrableOnRightHalf
   have hcont : ContinuousOn g (Set.Icc a b) := by
     -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hconv : ConvexOn ℝ (effective_domain f) g :=
     convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
@@ -601,7 +601,7 @@ lemma lineRestriction_endpointLowerBound_of_rightDerivLowerBound
     -- Closed convex one-dimensional restrictions are continuous on every finite interval inside
     -- the effective domain.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun z _ ↦ h_ne_bot z)).mono hdom
   have hhasDeriv :
       ∀ t ∈ Set.Ioo (0 : ℝ) 1,

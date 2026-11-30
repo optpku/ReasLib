@@ -34,7 +34,7 @@ noncomputable def localizationDpow (n : ℕ) (x : S) : S :=
 theorem localizationDpow_of_not_mem (n : ℕ) (x : S)
     (hx : x ∉ I.map (algebraMap R S)) : localizationDpow γ M S n x = 0 := by
   classical
-  simp only [localizationDpow, dif_neg hx]
+  simp only [localizationDpow, dite_eq_right hx]
 
 /-- The fraction formula is independent of the selected ideal representative. -/
 theorem localizationDpow_mk' (n : ℕ) (a : R) (ha : a ∈ I) (s : M) :
@@ -52,7 +52,7 @@ theorem localizationDpow_mk' (n : ℕ) (a : R) (ha : a ∈ I) (s : M) :
   simp only [← mul_assoc] at hc
   have hd := congrArg (γ.dpow n) hc
   simp only [γ.dpow_mul ha, γ.dpow_mul rep.1.2, mul_pow] at hd
-  simp only [localizationDpow, dif_pos hx]
+  simp only [localizationDpow, dite_eq_left hx]
   apply IsLocalization.eq.mpr
   refine ⟨c ^ n, ?_⟩
   simpa only [SubmonoidClass.coe_pow, mul_assoc] using hd.symm

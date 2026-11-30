@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Circulant
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 public section
 
@@ -80,14 +80,14 @@ theorem periodicLaplacian_apply_eq_zero_of_not_stencil
   have h_left0 : (if i - k = (0 : Fin n_x) - 1 ∧ j - l = 0 then (1 : ℝ) else 0) = 0 := by
     by_cases hEq : i - k = (0 : Fin n_x) - 1 ∧ j - l = 0
     · exact (h_left' hEq).elim
-    · exact if_neg hEq
+    · exact ite_eq_right hEq
   have h_up0 : (if i - k = 0 ∧ j - l = 1 then (1 : ℝ) else 0) = 0 := by
     simp [h_up']
   have h_down0 :
       (if i - k = 0 ∧ j - l = (0 : Fin n_y) - 1 then (1 : ℝ) else 0) = 0 := by
     by_cases hEq : i - k = 0 ∧ j - l = (0 : Fin n_y) - 1
     · exact (h_down' hEq).elim
-    · exact if_neg hEq
+    · exact ite_eq_right hEq
   rw [Matrix.periodicLaplacian_apply]
   rw [h_center0, h_right0, h_left0, h_up0, h_down0]
   ring

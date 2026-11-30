@@ -157,11 +157,11 @@ private theorem constrainedERealExtension_sum_eq_of_mem_inter
         = ((withTopRealPart f₁ x : ℝ) : EReal) + ((withTopRealPart f₂ x : ℝ) : EReal) := by
             have h₁ :
                 constrainedERealExtension Q₁ f₁ x = ((withTopRealPart f₁ x : ℝ) : EReal) := by
-              rw [constrainedERealExtension, if_pos hx.1]
+              rw [constrainedERealExtension, ite_eq_left hx.1]
               exact (coe_withTopRealPart_toEReal (f := f₁) hx₁).symm
             have h₂ :
                 constrainedERealExtension Q₂ f₂ x = ((withTopRealPart f₂ x : ℝ) : EReal) := by
-              rw [constrainedERealExtension, if_pos hx.2]
+              rw [constrainedERealExtension, ite_eq_left hx.2]
               exact (coe_withTopRealPart_toEReal (f := f₂) hx₂).symm
             rw [h₁, h₂]
     _ = (((withTopRealPart f₁ x + withTopRealPart f₂ x : ℝ) : ℝ) : EReal) := by

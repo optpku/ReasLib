@@ -210,7 +210,7 @@ theorem reindex {S : Set (α → ℕ)} (h : ExpDioph S) (f : α → β) :
     intro w
     funext z
     cases z <;> rfl
-  simp only [Set.mem_setOf_eq, ExpTerm.eval_map, e]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval_map, e]
   exact hst (v ∘ f)
 
 /-- Projecting away the last block of variables. Mirrors `Dioph.ex_dioph`; this is the
@@ -242,7 +242,7 @@ theorem ex {S : Set (α ⊕ β → ℕ)} (h : ExpDioph S) :
 /-- `≤` between exponential terms, via a slack witness. -/
 theorem of_le {s t : ExpTerm α} : ExpDioph {v | s.eval v ≤ t.eval v} := by
   refine ⟨Unit, .add (s.map Sum.inl) (.var (Sum.inr ())), t.map Sum.inl, fun v => ?_⟩
-  simp only [Set.mem_setOf_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
   constructor
   · intro h
     exact ⟨fun _ => t.eval v - s.eval v, by simp [Sum.elim_inr]; omega⟩
@@ -254,7 +254,7 @@ theorem of_le {s t : ExpTerm α} : ExpDioph {v | s.eval v ≤ t.eval v} := by
 theorem of_lt {s t : ExpTerm α} : ExpDioph {v | s.eval v < t.eval v} := by
   refine ⟨Unit, .add (.add (s.map Sum.inl) (.var (Sum.inr ()))) (.const 1),
     t.map Sum.inl, fun v => ?_⟩
-  simp only [Set.mem_setOf_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
   constructor
   · intro h
     exact ⟨fun _ => t.eval v - s.eval v - 1, by simp [Sum.elim_inr]; omega⟩
@@ -265,7 +265,7 @@ theorem of_lt {s t : ExpTerm α} : ExpDioph {v | s.eval v < t.eval v} := by
 /-- Divisibility between exponential terms, via a cofactor witness. -/
 theorem of_dvd {s t : ExpTerm α} : ExpDioph {v | s.eval v ∣ t.eval v} := by
   refine ⟨Unit, .mul (s.map Sum.inl) (.var (Sum.inr ())), t.map Sum.inl, fun v => ?_⟩
-  simp only [Set.mem_setOf_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval, ExpTerm.eval_map, Sum.elim_comp_inl]
   constructor
   · rintro ⟨c, hc⟩
     exact ⟨fun _ => c, by simp [Sum.elim_inr, hc]⟩
@@ -276,7 +276,7 @@ theorem of_dvd {s t : ExpTerm α} : ExpDioph {v | s.eval v ∣ t.eval v} := by
 /-- Any equation between exponential terms with no witnesses is exponential Diophantine. -/
 theorem of_eq {s t : ExpTerm α} : ExpDioph {v | s.eval v = t.eval v} := by
   refine ⟨PEmpty, s.map Sum.inl, t.map Sum.inl, fun v => ?_⟩
-  simp only [Set.mem_setOf_eq, ExpTerm.eval_map]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval_map]
   exact ⟨fun h => ⟨PEmpty.elim, by simpa using h⟩, fun ⟨_, hw⟩ => by simpa using hw⟩
 
 /-- The trivial condition. Needed as the base case of a finite conjunction, and as the branch
@@ -290,7 +290,7 @@ theorem list_and {ι : Type} {S : ι → Set (α → ℕ)} (h : ∀ i, ExpDioph 
     ∀ l : List ι, ExpDioph {v | ∀ i ∈ l, v ∈ S i}
   | [] => of_true.congr fun _ => by simp
   | i :: l => (((h i).and (list_and h l)).congr fun v => by
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, List.mem_cons]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, List.mem_cons]
       constructor
       · rintro ⟨hi, hl⟩ j (rfl | hj)
         · exact hi

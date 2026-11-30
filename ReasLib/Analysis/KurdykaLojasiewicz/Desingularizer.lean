@@ -260,10 +260,10 @@ theorem isDesingularizingOn_top_klPowerDesingularizer {c p : ℝ}
   -- At the top threshold the windows are exactly the nonnegative and positive half-lines.
   have hWindow : {s : ℝ | 0 ≤ s ∧ (s : EReal) < ⊤} = Set.Ici 0 := by
     ext x
-    simp only [Set.mem_setOf_eq, EReal.coe_lt_top, and_true, Set.mem_Ici]
+    simp only [mem_ofPred_eq, EReal.coe_lt_top, and_true, Set.mem_Ici]
   have hPositiveWindow : {s : ℝ | 0 < s ∧ (s : EReal) < ⊤} = Set.Ioi 0 := by
     ext x
-    simp only [Set.mem_setOf_eq, EReal.coe_lt_top, and_true, Set.mem_Ioi]
+    simp only [mem_ofPred_eq, EReal.coe_lt_top, and_true, Set.mem_Ioi]
   unfold IsDesingularizingOn
   dsimp only
   rw [hWindow, hPositiveWindow]
@@ -287,7 +287,7 @@ theorem IsDesingularizingOn.linear_coe {η a : ℝ} (ha : 0 < a) :
   -- Use the scalar interval spellings to obtain concavity from the identity function.
   have hwindow : {s : ℝ | 0 ≤ s ∧ (s : EReal) < (η : EReal)} = Ico 0 η := by
     ext s
-    simp only [mem_setOf_eq, mem_Ico, EReal.coe_lt_coe_iff]
+    simp only [mem_ofPred_eq, mem_Ico, EReal.coe_lt_coe_iff]
   have hdiff : ContDiff ℝ 1 (fun s : ℝ ↦ a * s) := contDiff_const.mul contDiff_id
   unfold IsDesingularizingOn
   dsimp only

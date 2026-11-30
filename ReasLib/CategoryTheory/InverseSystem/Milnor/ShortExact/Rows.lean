@@ -41,8 +41,8 @@ theorem productRow_zero
       SequentialInverseSystem.productMap S.g = 0 := by
   apply Pi.hom_ext
   intro n
-  simpa only [SequentialInverseSystem.productMap, Category.assoc, Pi.lift_π,
-    Pi.lift_π_assoc, NatTrans.comp_app, NatTrans.app_zero, comp_zero, zero_comp] using
+  simpa only [SequentialInverseSystem.productMap, Category.assoc, Pi.lift_comp_π,
+    Pi.lift_comp_π_assoc, NatTrans.comp_app, NatTrans.app_zero, comp_zero, zero_comp] using
     congrArg (fun φ : S.X₁ ⟶ S.X₃ ↦ Pi.π S.X₁.family n ≫ φ.app (Opposite.op n)) S.zero
 
 /-- The product row induced by a short complex of sequential inverse systems of abelian groups.
@@ -67,7 +67,7 @@ theorem limitToProductHom_comm₁₂
   apply Pi.hom_ext
   intro n
   simp only [limitToProduct, SequentialInverseSystem.productMap, Category.assoc,
-    Pi.lift_π, Pi.lift_π_assoc, limMap_π]
+    Pi.lift_comp_π, Pi.lift_comp_π_assoc, limMap_π]
 
 /-- The right square formed by the limit-to-product maps commutes. -/
 theorem limitToProductHom_comm₂₃
@@ -80,7 +80,7 @@ theorem limitToProductHom_comm₂₃
   apply Pi.hom_ext
   intro n
   simp only [limitToProduct, SequentialInverseSystem.productMap, Category.assoc,
-    Pi.lift_π, Pi.lift_π_assoc, limMap_π]
+    Pi.lift_comp_π, Pi.lift_comp_π_assoc, limMap_π]
 
 /-- The morphism from the limit row to the corresponding product row. -/
 noncomputable def limitToProductHom
@@ -101,8 +101,8 @@ private theorem difference_productMap_comm
   intro n
   simp only [SequentialInverseSystem.milnorDifferenceMap,
     SequentialInverseSystem.productMap, Preadditive.sub_comp, Preadditive.comp_sub,
-    Category.id_comp, Category.comp_id, Category.assoc, Pi.lift_π, Pi.lift_π_assoc,
-    Pi.map'_comp_π, Pi.map'_comp_π_assoc]
+    Category.id_comp, Category.comp_id, Category.assoc, Pi.lift_comp_π,
+    Pi.lift_comp_π_assoc, Pi.map'_comp_π, Pi.map'_comp_π_assoc]
   rw [f.naturality (homOfLE (Nat.le_succ n)).op]
 
 /-- Milnor difference maps commute with the left product-row map. -/
@@ -139,7 +139,7 @@ theorem limitToProductHom_comp_milnorDifferenceHom
     intro n
     simp only [limitToProduct, SequentialInverseSystem.milnorDifferenceMap,
       Preadditive.comp_sub, Preadditive.sub_comp, Category.comp_id,
-      Category.assoc, Pi.lift_π, Pi.lift_π_assoc, Pi.map'_comp_π,
+      Category.assoc, Pi.lift_comp_π, Pi.lift_comp_π_assoc, Pi.map'_comp_π,
       zero_comp]
     exact sub_eq_zero.mpr (limit.w K (homOfLE (Nat.le_succ n)).op).symm
   apply ShortComplex.hom_ext

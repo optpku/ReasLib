@@ -69,7 +69,7 @@ theorem continuous_rescaledGaltonWatsonPathFun :
   refine haffine.continuousOn.congr ?_
   intro t ht
   change (k : ℝ) ≤ x t ∧ x t ≤ (k : ℝ) + 1 at ht
-  simp only [rescaledGaltonWatsonPathFun, dif_neg hn]
+  simp only [rescaledGaltonWatsonPathFun, dite_eq_right hn]
   change (((Nat.floor (x t) + 1 : ℝ) - x t) * (Z (Nat.floor (x t)) ω : ℝ) +
     (x t - Nat.floor (x t)) * (Z (Nat.floor (x t) + 1) ω : ℝ)) / n = affine t
   rcases lt_or_eq_of_le ht.2 with hlt | heq
@@ -101,7 +101,7 @@ theorem measurable_rescaledGaltonWatsonPath :
   intro Ω _ Z hZ_meas n
   change Measurable[inferInstance, borel BrownianPathSpace] (rescaledGaltonWatsonPath Z n)
   rw [← continuousPathSpace_comap_pi_eq_borel]
-  refine measurable_comap_iff.mpr (measurable_pi_lambda _ fun t ↦ ?_)
+  refine measurable_comap_iff.mpr (Measurable.of_eval fun t ↦ ?_)
   change Measurable (fun ω ↦ rescaledGaltonWatsonPathFun Z n ω t)
   have hcast : Measurable (fun m : ℕ ↦ (m : ℝ)) := measurable_of_countable _
   by_cases hn : n = 0
@@ -109,7 +109,7 @@ theorem measurable_rescaledGaltonWatsonPath :
   · let x : ℝ := (n : ℝ) * (t : ℝ)
     let k := Nat.floor x
     have hk (j : ℕ) : Measurable (fun ω ↦ (Z j ω : ℝ)) := hcast.comp (hZ_meas j)
-    simp only [rescaledGaltonWatsonPathFun, dif_neg hn]
+    simp only [rescaledGaltonWatsonPathFun, dite_eq_right hn]
     change Measurable (fun ω ↦
       (((k + 1 : ℝ) - x) * (Z k ω : ℝ) + (x - k) * (Z (k + 1) ω : ℝ)) / n)
     exact (((measurable_const (a := (k + 1 : ℝ) - x)).mul (hk k)).add

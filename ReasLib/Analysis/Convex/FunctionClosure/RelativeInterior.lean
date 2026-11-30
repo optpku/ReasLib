@@ -195,7 +195,7 @@ lemma convexFunctionClosure_eq_on_ri {n : Nat} {f : (Fin n → Real) → EReal}
       have hwM' : w ∈ {w | P w = y} := by
         simpa [hM_eq.1] using hwM
       have hwP : P w = y := by
-        simpa [Set.mem_setOf_eq] using hwM'
+        simpa [Set.mem_ofPred_eq] using hwM'
       set z : EuclideanSpace Real (Fin 1) := ((appendAffineEquiv n 1).linear.symm w).2 with hz
       have hwP' : ((appendAffineEquiv n 1).linear.symm w).1 = y := by
         simpa [P] using hwP
@@ -223,7 +223,7 @@ lemma convexFunctionClosure_eq_on_ri {n : Nat} {f : (Fin n → Real) → EReal}
       have hwM' : w ∈ {w | P w = y} := by
         simpa [hM_eq.1] using hwM
       have hwP : P w = y := by
-        simpa [Set.mem_setOf_eq] using hwM'
+        simpa [Set.mem_ofPred_eq] using hwM'
       set z : EuclideanSpace Real (Fin 1) := ((appendAffineEquiv n 1).linear.symm w).2 with hz
       have hwP' : ((appendAffineEquiv n 1).linear.symm w).1 = y := by
         simpa [P] using hwP
@@ -256,7 +256,7 @@ lemma convexFunctionClosure_eq_on_ri {n : Nat} {f : (Fin n → Real) → EReal}
         (isClosed_Ici.preimage hcont_phi)
       have hpre'' : {w | f (x : Fin n → Real) ≤ (φ w : EReal)} = φ ⁻¹' Set.Ici r := by
         ext w
-        simp [hfx, EReal.coe_le_coe_iff, Set.mem_setOf_eq]
+        simp [hfx, EReal.coe_le_coe_iff, Set.mem_ofPred_eq]
       simpa [hpre''] using hpre'
     have hpre'' :
         {w | w ∈ (M : Set _) ∧ f (x : Fin n → Real) ≤ (φ w : EReal)} =
@@ -297,7 +297,7 @@ lemma convexFunctionClosure_eq_on_ri {n : Nat} {f : (Fin n → Real) → EReal}
       have hproj' : P p = y := by
         simpa [p, P] using hproj
       have hpM' : p ∈ {w | P w = y} := by
-        simpa [Set.mem_setOf_eq] using hproj'
+        simpa [Set.mem_ofPred_eq] using hproj'
       simpa [hM_eq.1] using hpM'
     have hp_closure :
         p ∈ closure C ↔ p ∈ C := by

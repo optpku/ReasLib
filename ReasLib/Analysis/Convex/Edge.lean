@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Extreme
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.Algebra.CharP.Invertible

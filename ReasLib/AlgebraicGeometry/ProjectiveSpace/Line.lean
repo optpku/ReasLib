@@ -124,16 +124,31 @@ private theorem chartComparison_toSpec (i : Fin 2) :
     Category.assoc, Iso.inv_hom_id_assoc]
   erw [AffineSpace.SpecIso_inv_over (n := ULift.{u} (Fin 1)) (CommRingCat.of R)]
   erw [← Category.assoc, Proj.basicOpenIsoSpec_inv_ι]
-  simp only [ProjectiveSpace.toSpec, Proj.awayι_toSpecZero_assoc]
+  simp only [ProjectiveSpace.toSpec]
+  erw [Proj.awayι_toSpecZero_assoc (ProjectiveSpace.grading R 1) (MvPolynomial.X i)
+    (MvPolynomial.isHomogeneous_X R i) Nat.zero_lt_one]
   simp only [ProjectiveSpace.degreeZeroSpecIso, Iso.symm_hom, Functor.mapIso_inv,
-    Iso.op_inv, Scheme.Spec_map, Quiver.Hom.unop_op, ← Spec.map_comp]
-  erw [← Spec.map_comp]
-  congr 1
-  ext r : 2
-  change ProjectiveSpace.affineChartHom (R := R) 1 i Equiv.ulift.symm (MvPolynomial.C r) = _
-  simp [ProjectiveSpace.affineChartHom, ProjectiveSpace.coefficientToCoordinateAway,
-    ProjectiveSpace.degreeZeroRingEquiv, ProjectiveSpace.degreeZeroC]
-  congr 1
+    Iso.op_inv, Scheme.Spec_map, Quiver.Hom.unop_op]
+  let chartHom := ProjectiveSpace.affineChartHom (R := R) 1 i
+    (Equiv.ulift.symm : Fin 1 ≃ ULift.{u} (Fin 1))
+  let fromZero := HomogeneousLocalization.fromZeroRingHom (ProjectiveSpace.grading R 1)
+    (Submonoid.powers (MvPolynomial.X i))
+  let baseHom := (ProjectiveSpace.degreeZeroRingEquiv R 1).symm.toRingHom
+  have h : chartHom.comp (MvPolynomial.C (σ := ULift.{u} (Fin 1))) =
+      fromZero.comp baseHom := by
+    apply RingHom.ext
+    intro r
+    change chartHom (MvPolynomial.C r) = fromZero (baseHom r)
+    calc
+      _ = fromZero (algebraMap R (ProjectiveSpace.grading R 1 0) r) := by
+        simp only [chartHom, ProjectiveSpace.affineChartHom, MvPolynomial.eval₂Hom_C,
+          ProjectiveSpace.coefficientToCoordinateAway, RingHom.comp_apply, fromZero]
+      _ = _ := congrArg fromZero (Subtype.ext (by rfl))
+  change Spec.map (CommRingCat.ofHom chartHom) ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C) =
+    Spec.map (CommRingCat.ofHom fromZero) ≫ Spec.map (CommRingCat.ofHom baseHom)
+  simpa only [CommRingCat.ofHom_comp, Spec.map_comp] using
+    congrArg (fun f : R →+* ProjectiveSpace.coordinateAway (R := R) 1 i ↦
+      Spec.map (CommRingCat.ofHom f)) h
 
 /-- The zero section of the affine-line model. -/
 @[stacks 01JE "affine-line zero section"]
@@ -469,8 +484,19 @@ private theorem infinityPoint_x_mem :
       ProjectiveSpace.affineChartHom (R := k) 1 1 Equiv.ulift.symm (MvPolynomial.X (ULift.up 0)) := by
     simp only [ProjectiveSpace.affineChartHom_X]
     apply HomogeneousLocalization.val_injective (Submonoid.powers (y k))
-    simp [t, ProjectiveSpace.coordinateRatio, HomogeneousLocalization.Away.isLocalizationElem,
-      HomogeneousLocalization.val_mk, HomogeneousLocalization.Away.val_mk]
+    symm
+    calc
+      _ = Localization.mk (S := Submonoid.powers (y k))
+          ((x k) ^ 1) ⟨(y k) ^ 1, 1, rfl⟩ :=
+        HomogeneousLocalization.Away.val_mk (grading k) (d := 1) 1
+          (MvPolynomial.isHomogeneous_X k (1 : Fin 2)) ((x k) ^ 1) (by
+            simp only [one_nsmul, pow_one]
+            exact (MvPolynomial.mem_homogeneousSubmodule 1 (x k)).2
+              (MvPolynomial.isHomogeneous_X k (0 : Fin 2)))
+      _ = _ := by
+        rw [HomogeneousLocalization.val_mk]
+        exact congrArg₂ (Localization.mk (S := Submonoid.powers (y k)))
+          (pow_one (x k)) (Subtype.ext (pow_one (y k)))
   rw [hratio]
   have hd := RingHom.congr_fun
     (ProjectiveSpace.CoordinateChart.dehomogenization_comp_affineChartHom

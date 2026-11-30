@@ -99,10 +99,10 @@ theorem int_subNat : Primrec₂ fun a b : ℕ => ((a : ℤ) - b) := by
   refine h.of_eq fun q => ?_
   obtain ⟨a, b⟩ := q
   by_cases hba : b ≤ a
-  · simp only [hba, if_true]
+  · simp only [hba, ite_true]
     change (((a - b : ℕ) : ℤ)) = ((a : ℤ) - b)
     omega
-  · simp only [hba, if_false]
+  · simp only [hba, ite_false]
     change Int.negSucc (b - a - 1) = ((a : ℤ) - b)
     rw [Int.negSucc_eq]
     omega

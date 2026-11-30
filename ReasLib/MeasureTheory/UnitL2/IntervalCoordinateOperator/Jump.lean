@@ -68,7 +68,7 @@ public theorem pointwiseRepresentative_sub_eq_jump
         intro hRightMem
         exact (not_lt_of_ge hnInterval.2) hRightMem.2
       simp only [Set.indicator_of_mem hLeftMem, Set.indicator_of_notMem hRightNotMem,
-        mul_one, mul_zero, sub_zero, if_pos hnInterval]
+        mul_one, mul_zero, sub_zero, ite_eq_left hnInterval]
     · by_cases hLeftLt : sLeft < rationalTime n
       · have hLeftMem : sLeft ∈ Set.Ioo (0 : ℝ) (rationalTime n) := by
           constructor
@@ -83,7 +83,7 @@ public theorem pointwiseRepresentative_sub_eq_jump
           · exact hRightPositive
           · exact hRightLt
         simp only [Set.indicator_of_mem hLeftMem, Set.indicator_of_mem hRightMem,
-          mul_one, sub_self, if_neg hnInterval]
+          mul_one, sub_self, ite_eq_right hnInterval]
       · have hLeftNotMem : sLeft ∉ Set.Ioo (0 : ℝ) (rationalTime n) := by
           intro hLeftMem
           exact hLeftLt hLeftMem.2
@@ -91,7 +91,7 @@ public theorem pointwiseRepresentative_sub_eq_jump
           intro hRightMem
           exact hLeftLt (hEndpointOrder.trans hRightMem.2)
         simp only [Set.indicator_of_notMem hLeftNotMem,
-          Set.indicator_of_notMem hRightNotMem, mul_zero, sub_self, if_neg hnInterval]
+          Set.indicator_of_notMem hRightNotMem, mul_zero, sub_self, ite_eq_right hnInterval]
   have hDifferenceSummable : Summable (fun n : ℕ ↦
       a n * (Set.Ioo (0 : ℝ) (rationalTime n)).indicator (fun _ ↦ (1 : ℝ)) sLeft -
         a n * (Set.Ioo (0 : ℝ) (rationalTime n)).indicator
@@ -112,11 +112,11 @@ public theorem pointwiseRepresentative_sub_eq_jump
       if n ∉ J ∧ rationalTime n ∈ Set.Ioc sLeft sRight then a n else 0 := by
     by_cases hnEq : n = n₀
     · subst n
-      simp only [ite_true, hn₀, not_true_eq_false, false_and, if_false]
+      simp only [ite_true, hn₀, not_true_eq_false, false_and, ite_false]
     · by_cases hnJ : n ∈ J
       · have hnOutside := hAvoid n hnJ hnEq
-        simp only [if_neg hnEq, hnJ, not_true_eq_false, false_and, hnOutside, if_false]
-      · simp only [if_neg hnEq, hnJ, not_false_eq_true, true_and]
+        simp only [ite_eq_right hnEq, hnJ, not_true_eq_false, false_and, hnOutside, ite_false]
+      · simp only [ite_eq_right hnEq, hnJ, not_false_eq_true, true_and]
   -- Split off `n₀`, then identify all remaining terms with the defined remainder.
   calc
     pointwiseRepresentative a sLeft - pointwiseRepresentative a sRight =
@@ -136,7 +136,7 @@ public theorem pointwiseRepresentative_sub_eq_jump
       hIntervalSummable.tsum_eq_add_tsum_ite n₀
     _ = a n₀ + ∑' n : ℕ, if n = n₀ then 0
           else if rationalTime n ∈ Set.Ioc sLeft sRight then a n else 0 := by
-      rw [if_pos hn₀Interval]
+      rw [ite_eq_left hn₀Interval]
     _ = a n₀ + ∑' n : ℕ,
         if n ∉ J ∧ rationalTime n ∈ Set.Ioc sLeft sRight then a n else 0 := by
       exact congrArg (a n₀ + ·) (tsum_congr hRemainingTerms)
@@ -164,7 +164,7 @@ public theorem abs_jumpRemainder_lt (a : L1Seq) (J : Finset ℕ)
       {n : {n // n ∉ J} | rationalTime n ∈ Set.Ioc sLeft sRight}
     apply hIndicator.congr
     intro n
-    simp only [Set.indicator_apply, Set.mem_setOf_eq]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   have hRemainderNormSummable : Summable (fun n : ℕ ↦
       ‖if n ∉ J ∧ rationalTime n ∈ Set.Ioc sLeft sRight then a n else 0‖) := by
     have hIndicator := hAbs.indicator
@@ -172,9 +172,9 @@ public theorem abs_jumpRemainder_lt (a : L1Seq) (J : Finset ℕ)
     apply hIndicator.congr
     intro n
     by_cases hn : n ∉ J ∧ rationalTime n ∈ Set.Ioc sLeft sRight
-    · simp only [Set.indicator_apply, Set.mem_setOf_eq, if_pos hn,
+    · simp only [Set.indicator_apply, Set.mem_ofPred_eq, ite_eq_left hn,
         Real.norm_eq_abs]
-    · simp only [Set.indicator_apply, Set.mem_setOf_eq, if_neg hn, norm_zero]
+    · simp only [Set.indicator_apply, Set.mem_ofPred_eq, ite_eq_right hn, norm_zero]
   -- Reindexing by the complement subtype exposes exactly the tail appearing in `hTail`.
   have hFilteredSumEqSubtype :
       (∑' n : ℕ,
@@ -192,7 +192,7 @@ public theorem abs_jumpRemainder_lt (a : L1Seq) (J : Finset ℕ)
         · have hnNotComplement : n ∉ {m : ℕ | m ∉ J} := by
             intro hnComplement
             exact hnComplement hnJ
-          simp only [hnJ, not_true_eq_false, false_and, if_false,
+          simp only [hnJ, not_true_eq_false, false_and, ite_false,
             Set.indicator_of_notMem hnNotComplement]
         · have hnComplement : n ∈ {n : ℕ | n ∉ J} := hnJ
           simp only [hnJ, not_false_eq_true, true_and,
@@ -208,8 +208,8 @@ public theorem abs_jumpRemainder_lt (a : L1Seq) (J : Finset ℕ)
     apply hFilteredTailSummable.tsum_le_tsum
     · intro n
       by_cases hnInterval : rationalTime n ∈ Set.Ioc sLeft sRight
-      · simp only [if_pos hnInterval, le_refl]
-      · simp only [if_neg hnInterval, abs_nonneg]
+      · simp only [ite_eq_left hnInterval, le_refl]
+      · simp only [ite_eq_right hnInterval, abs_nonneg]
     · exact hTailSummable
   -- The norm of the remainder is bounded by its absolute filtered series and hence by the tail.
   calc
@@ -225,8 +225,8 @@ public theorem abs_jumpRemainder_lt (a : L1Seq) (J : Finset ℕ)
       apply tsum_congr
       intro n
       by_cases hn : n ∉ J ∧ rationalTime n ∈ Set.Ioc sLeft sRight
-      · simp only [if_pos hn, Real.norm_eq_abs]
-      · simp only [if_neg hn, norm_zero]
+      · simp only [ite_eq_left hn, Real.norm_eq_abs]
+      · simp only [ite_eq_right hn, norm_zero]
     _ = ∑' n : {n // n ∉ J},
         if rationalTime n ∈ Set.Ioc sLeft sRight then |a n| else 0 :=
       hFilteredSumEqSubtype

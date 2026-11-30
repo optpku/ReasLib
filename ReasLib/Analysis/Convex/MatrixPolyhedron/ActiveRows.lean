@@ -613,7 +613,8 @@ lemma exists_independent_rows_of_coordinateSlice
   · intro i
     have hi := hJ_active (skip i)
     rw [htail_eq i] at hi
-    simpa [I, Matrix.mulVec, coneCoordinateSliceMatrix_tail_row, coneCoordinateSliceRhs_tail_row]
+    change (A *ᵥ r) (tail i) = 0
+    simpa [Matrix.mulVec, coneCoordinateSliceMatrix_tail_row, coneCoordinateSliceRhs_tail_row]
       using hi
   · have hskip_linearIndependent :
         LinearIndependent ℝ
@@ -623,7 +624,8 @@ lemma exists_independent_rows_of_coordinateSlice
         apply pivot.succAboveEmb.inj'
         apply Fin.cast_injective hn_cast
         exact hij)
-    simpa [I, htail_eq, coneCoordinateSliceMatrix_tail_row] using hskip_linearIndependent
+    change LinearIndependent ℝ (fun i : Fin (n - 1) ↦ A (tail i))
+    simpa [htail_eq, coneCoordinateSliceMatrix_tail_row] using hskip_linearIndependent
 
 section NormalizingSlice
 
@@ -640,9 +642,8 @@ lemma rowSumFunctional_dotProduct_eq_sum_mulVec
     (x : Fin n → ℝ) :
     rowSumFunctional A ⬝ᵥ x = ∑ i : Fin m, (A *ᵥ x) i := by
   have hrow : rowSumFunctional A = (1 : Fin m → ℝ) ᵥ* A := by
-    rw [Matrix.one_vecMul]
     funext j
-    simp [rowSumFunctional, Finset.sum_apply]
+    simp [rowSumFunctional, Matrix.vecMul, dotProduct]
   rw [hrow, ← Matrix.dotProduct_mulVec, one_dotProduct]
 
 /-- The normalizing slice matrix adjoins the single row
@@ -1095,7 +1096,8 @@ private lemma exists_independent_active_rows_of_normalizingSlice
       rw [htail_eq i] at hi
       have hi' : (A *ᵥ x) (tail i) = 0 := by
         simpa [normalizingSliceMatrix_mulVec, normalizingSliceRhs] using hi
-      simpa [I, Matrix.mulVec, dotProduct] using hi'
+      change (A *ᵥ x) (tail i) = 0
+      exact hi'
     · have hskip_linearIndependent :
           LinearIndependent ℝ
             (fun i : Fin (n - 1) ↦ normalizingSliceMatrix A (J (skip i))) := by
@@ -1105,7 +1107,8 @@ private lemma exists_independent_active_rows_of_normalizingSlice
           apply Fin.cast_injective hn_cast
           exact hij)
       -- Deleting the unique auxiliary row leaves the original active row family.
-      simpa [I, htail_eq, normalizingSliceMatrix] using hskip_linearIndependent
+      change LinearIndependent ℝ (fun i : Fin (n - 1) ↦ A (tail i))
+      simpa [htail_eq, normalizingSliceMatrix] using hskip_linearIndependent
 
 /-- In a homogeneous real matrix cone with zero lineality, a nonzero feasible vector
 generates an extreme ray exactly when `n - 1` distinct tight inequalities have linearly

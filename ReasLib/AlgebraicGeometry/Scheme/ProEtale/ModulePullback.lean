@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.Sites.Pullback
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Pro-étale base change of module sheaves
 

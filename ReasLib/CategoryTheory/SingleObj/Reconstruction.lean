@@ -31,7 +31,7 @@ the chosen object `c`. -/
 def toMap
     {C : Type u} [Category.{v} C] [Subsingleton C] (c : C)
     {X Y : C} (f : X ⟶ Y) : End c :=
-  eqToHom (Subsingleton.elim c X) ≫ f ≫ eqToHom (Subsingleton.elim Y c)
+  End.of (eqToHom (Subsingleton.elim c X) ≫ f ≫ eqToHom (Subsingleton.elim Y c))
 
 namespace unitIsoApp
 

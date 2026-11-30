@@ -69,7 +69,7 @@ noncomputable def étaleModuleStalk_forget (sbar : GeometricPoint S)
         ((sheafCompose S.smallEtaleTopology
             (CategoryTheory.forget (ModuleCat.{u} Λ))).obj F).obj :=
   (preservesColimitIso (CategoryTheory.forget (ModuleCat.{u} Λ))
-      ((CategoryOfElements.π (GeometricPoint.toSmallEtalePoint sbar).fiber).op ⋙
+      ((Functor.Elements.π (GeometricPoint.toSmallEtalePoint sbar).fiber).op ⋙
         F.obj)).toEquiv
 
 end AlgebraicGeometry.Scheme

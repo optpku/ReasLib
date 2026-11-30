@@ -57,7 +57,7 @@ def ambientExtension {J X Y : C} [Injective J] (f : X ⟶ J) (u : X ⟶ Y) : Y �
 theorem ambientExtension_fac {J X Y : C} [Injective J] (f : X ⟶ J) (u : X ⟶ Y)
     [Mono u] : u ≫ ambientExtension f u = f := by
   classical
-  rw [ambientExtension, dif_pos (inferInstance : Mono u)]
+  rw [ambientExtension, dite_eq_left (inferInstance : Mono u)]
   exact (ambientExtension_exists f u inferInstance).choose_spec
 
 /-- Cokernel descent as a total map on ambient morphisms. The incompatible case is zero.
@@ -70,7 +70,7 @@ def cokernelDescOrZero {X Y Z : C} (u : X ⟶ Y) (f : Y ⟶ Z) : cokernel u ⟶ 
 theorem cokernelDescOrZero_eq {X Y Z : C} (u : X ⟶ Y) (f : Y ⟶ Z)
     (h : u ≫ f = 0) : cokernelDescOrZero u f = cokernel.desc u f h := by
   classical
-  rw [cokernelDescOrZero, dif_pos h]
+  rw [cokernelDescOrZero, dite_eq_left h]
 
 /-- A total quotient map built from the underlying ambient map. This avoids choosing stage
 maps from the filtration-preservation laws of recursively constructed filtered morphisms. -/

@@ -57,7 +57,7 @@ theorem copower.projectionApp.naturality
     Sigma.desc (fun _ : U.obj Δ₁ ↦ 𝟙 (X.obj Δ₁)) ≫ X.map σ
   apply Sigma.hom_ext
   intro u
-  simp only [Sigma.ι_comp_map'_assoc, Sigma.ι_desc_assoc, Sigma.ι_desc,
+  simp only [Sigma.ι_comp_map'_assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc,
     Category.comp_id, Category.id_comp]
 
 /-- The canonical projection `copower U X ⟶ X`, degreewise the coproduct map that is the
@@ -86,7 +86,7 @@ theorem copower.projection.ι
     (Δ : SimplexCategoryᵒᵖ) (u : U.obj Δ) :
     Sigma.ι (fun _ : U.obj Δ ↦ X.obj Δ) u ≫ (copower.projection X U).app Δ =
       𝟙 (X.obj Δ) :=
-  Sigma.ι_desc (fun _ : U.obj Δ ↦ 𝟙 (X.obj Δ)) u
+  Sigma.ι_comp_desc (fun _ : U.obj Δ ↦ 𝟙 (X.obj Δ)) u
 
 end Projection
 
@@ -111,7 +111,7 @@ theorem copower.projection.object.naturality
     Sigma.desc (fun _ : U.obj Δ ↦ 𝟙 (X.obj Δ)) ≫ f.app Δ
   apply Sigma.hom_ext
   intro u
-  simp only [Sigma.ι_map_assoc, Sigma.ι_desc_assoc, Sigma.ι_desc,
+  simp only [Sigma.ι_map_assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc,
     Category.comp_id, Category.id_comp]
 
 variable [HasCopowers U C]
@@ -151,7 +151,7 @@ theorem copower.projection.index.naturality
     Sigma.desc (fun _ : U.obj Δ ↦ 𝟙 (X.obj Δ)) ≫ 𝟙 (X.obj Δ)
   apply Sigma.hom_ext
   intro u
-  simp only [Sigma.ι_comp_map'_assoc, Sigma.ι_desc, Category.comp_id]
+  simp only [Sigma.ι_comp_map'_assoc, Sigma.ι_comp_desc, Category.comp_id]
 
 variable [X.HasCopowersOf]
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Data.Matrix.Mul
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -71,7 +72,7 @@ pivot, the SOS2 adjacency rule forces every strictly right weight to vanish, so 
 mass is zero. -/
 lemma sos2_right_mass_eq_zero_of_left_positive
     {K : ℕ} (lam : Fin (K + 2) → ℝ)
-    (hlam : lam ∈ stdSimplex ℝ (Fin (K + 2)))
+    (hlam : lam ∈ standardSimplex ℝ (Fin (K + 2)))
     (hsos2 : sos2_weights lam) (p : Fin K) (i : Fin (K + 2))
     (hi : i.1 < p.1.succ) (hi_pos : 0 < lam i) :
     sos2_right_mass p lam = 0 := by
@@ -97,7 +98,7 @@ lemma sos2_right_mass_eq_zero_of_left_positive
 pivot, then nonnegativity forces all left-side weights to vanish, so the left-side mass is zero. -/
 lemma sos2_left_mass_eq_zero_of_no_left_positive
     {K : ℕ} (lam : Fin (K + 2) → ℝ)
-    (hlam : lam ∈ stdSimplex ℝ (Fin (K + 2))) (p : Fin K)
+    (hlam : lam ∈ standardSimplex ℝ (Fin (K + 2))) (p : Fin K)
     (hno_left : ∀ i : Fin (K + 2), i.1 < p.1.succ → ¬ 0 < lam i) :
     sos2_left_mass p lam = 0 := by
   have hzero : ∀ i : Fin (K + 2), i.1 < p.1.succ → lam i = 0 := by
@@ -116,7 +117,7 @@ branching disjunction: all positive mass lies on or to the left of that breakpoi
 positive mass lies on or to the right of it. -/
 theorem validSeparation
     {K : ℕ} (lam : Fin (K + 2) → ℝ)
-    (hlam : lam ∈ stdSimplex ℝ (Fin (K + 2)))
+    (hlam : lam ∈ standardSimplex ℝ (Fin (K + 2)))
     (hsos2 : sos2_weights lam)
     (p : Fin K) :
     sos2_branch_separation p lam := by
@@ -217,7 +218,7 @@ SOS2 branch choices hold. -/
 def relaxationFeasible
     {m n : ℕ} {K : Fin n → ℕ} (node : SeparableNonlinearApproximationNode m n K)
     (lam : (j : Fin n) → Fin (K j + 2) → ℝ) : Prop :=
-  (∀ j, lam j ∈ stdSimplex ℝ (Fin (K j + 2))) ∧
+  (∀ j, lam j ∈ standardSimplex ℝ (Fin (K j + 2))) ∧
     (∀ i, (node.A.mulVec (node.reconstructedPoint lam)) i ≤ node.b i) ∧
     (∀ j,
       node.lower j ≤ (node.reconstructedPoint lam) j ∧
@@ -269,7 +270,7 @@ theorem branchAndBoundChildrenSpec
     (j : Fin n) (p : Fin (K j))
     (lam : (i : Fin n) → Fin (K i + 2) → ℝ)
     (hbranch : node.branchConstraintsSatisfied lam)
-    (hweight : lam j ∈ stdSimplex ℝ (Fin (K j + 2)))
+    (hweight : lam j ∈ standardSimplex ℝ (Fin (K j + 2)))
     (hsos2 : sos2_weights (lam j)) :
     (node.leftChild j p).branchConstraintsSatisfied lam ∨
       (node.rightChild j p).branchConstraintsSatisfied lam := by

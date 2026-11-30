@@ -456,9 +456,9 @@ theorem rotation_eq_scaleMatrix_mul (i : Fin 2) (t : ℝ) (ht : 0 < t) :
     sinFactor_eq_sin_div i t ht]
   ext r c
   fin_cases r <;> fin_cases c <;>
-    simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.of_apply,
-      Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.sum_univ_two]
-  all_goals field_simp [ht.ne']
+    simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.vecMul_apply_eq_sum,
+      Matrix.transpose_apply, Matrix.of_apply, Fin.sum_univ_two] <;>
+    field_simp [ht.ne'] <;> ring
 
 /-- Inverse scaling of the displacement and scaling of the gradient change
    preserve the secant scalar. -/

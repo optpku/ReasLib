@@ -6,6 +6,7 @@ import ReasLib.Probability.CrossEntropy
 import ReasLib.InformationTheory.Entropy
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -24,24 +25,24 @@ the logarithm of the cardinality. -/
 private theorem crossEntropy_uniformOfFintype_eq_log_card [hE : Nonempty E] (p : PMF E) :
     PMF.crossEntropyInBase
         ⟨Real.exp 1, Real.exp_pos 1, ne_of_gt (Real.one_lt_exp_iff.2 zero_lt_one)⟩
-        p (PMF.uniformOfFintype E) =
+        p (PMF.uniformOnFintype E) =
       (Real.log (Fintype.card E) : EReal) := by
-  have huniform_ne_zero : ∀ e : E, PMF.uniformOfFintype E e ≠ 0 := by
+  have huniform_ne_zero : ∀ e : E, PMF.uniformOnFintype E e ≠ 0 := by
     intro e
-    simp [PMF.uniformOfFintype_apply]
-  let g : E → ℝ := fun e ↦ (p e).toReal * Real.log ((PMF.uniformOfFintype E e).toReal)
+    simp [PMF.uniformOnFintype_apply]
+  let g : E → ℝ := fun e ↦ (p e).toReal * Real.log ((PMF.uniformOnFintype E e).toReal)
   have hterm : ∀ e : E,
-      ((p e : EReal) * ENNReal.log (PMF.uniformOfFintype E e)) =
+      ((p e : EReal) * ENNReal.log (PMF.uniformOnFintype E e)) =
         ((g e : ℝ) : EReal) := by
     intro e
     -- Convert the strictly positive uniform mass to an ordinary real logarithm.
-    rw [ENNReal.log_pos_real (huniform_ne_zero e) ((PMF.uniformOfFintype E).apply_ne_top e)]
+    rw [ENNReal.log_pos_real (huniform_ne_zero e) ((PMF.uniformOnFintype E).apply_ne_top e)]
     rw [← EReal.coe_ennreal_toReal (p.apply_ne_top e), ← EReal.coe_mul]
   calc
     PMF.crossEntropyInBase
         ⟨Real.exp 1, Real.exp_pos 1, ne_of_gt (Real.one_lt_exp_iff.2 zero_lt_one)⟩
-        p (PMF.uniformOfFintype E) =
-        -∑ e : E, ((p e : EReal) * ENNReal.log (PMF.uniformOfFintype E e)) := by
+        p (PMF.uniformOnFintype E) =
+        -∑ e : E, ((p e : EReal) * ENNReal.log (PMF.uniformOnFintype E e)) := by
       -- For the natural logarithm base, the base-change factor is `1`.
       rw [PMF.crossEntropyInBase_def, tsum_fintype]
       simp
@@ -67,7 +68,7 @@ private theorem crossEntropy_uniformOfFintype_eq_log_card [hE : Nonempty E] (p :
                 simp
       simpa using congrArg Neg.neg (hsum Finset.univ)
     _ = ((-∑ e : E, (p e).toReal * Real.log ((Fintype.card E : ℝ)⁻¹) : ℝ) : EReal) := by
-      simp [g, PMF.uniformOfFintype_apply, ENNReal.toReal_inv]
+      simp [g, PMF.uniformOnFintype_apply, ENNReal.toReal_inv]
     _ = (Real.log (Fintype.card E) : EReal) := by
       -- The logarithm is constant across the finite sum, and the total mass is `1`.
       congr 1
@@ -87,7 +88,7 @@ theorem entropy_le_log_card (p : PMF E) :
     entropy p ≤ (Real.log (Fintype.card E) : EReal) := by
   obtain ⟨e, _⟩ := p.support_nonempty
   have hE : Nonempty E := ⟨e⟩
-  let q := @PMF.uniformOfFintype E _ hE
+  let q := @PMF.uniformOnFintype E _ hE
   let b : LogBase := ⟨Real.exp 1, Real.exp_pos 1, ne_of_gt (Real.one_lt_exp_iff.2 zero_lt_one)⟩
   have hb : 1 < (b : ℝ) := Real.one_lt_exp_iff.2 zero_lt_one
   -- Compare to the uniform PMF, which has total mass one.
@@ -101,10 +102,10 @@ theorem entropy_le_log_card (p : PMF E) :
 /-- The uniform PMF on a finite nonempty alphabet has Shannon entropy equal to the natural
 logarithm of its cardinality, since each atom has mass `(Fintype.card E)⁻¹`. -/
 theorem entropy_uniformOfFintype_eq_log_card [Nonempty E] :
-    entropy (PMF.uniformOfFintype E) = (Real.log (Fintype.card E) : EReal) := by
+    entropy (PMF.uniformOnFintype E) = (Real.log (Fintype.card E) : EReal) := by
   have hcard : (Fintype.card E : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [entropy_eq_sum]
-  simp [PMF.uniformOfFintype_apply, Finset.sum_const, nsmul_eq_mul, ENNReal.toReal_inv,
+  simp [PMF.uniformOnFintype_apply, Finset.sum_const, nsmul_eq_mul, ENNReal.toReal_inv,
     Real.log_inv, hcard]
 
 namespace PMF

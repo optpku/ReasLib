@@ -98,7 +98,8 @@ def literalAdjunction (X : RingedSpace.{u}) (U : Opens X.carrier) :
     (Opens.grothendieckTopology X.carrier)
     U.isOpenEmbedding.functor (Opens.map U.inclusion')
     (RingedSpace.ringCatSheaf (X.restrict U.isOpenEmbedding)) X.ringCatSheaf
-    (Topology.IsOpenEmbedding.functor_isContinuous U.isOpenEmbedding) inferInstance
+    (Topology.IsOpenEmbedding.functor_isContinuous U.isOpenEmbedding)
+    (instIsContinuousOpensCarrierMapGrothendieckTopology U.inclusion')
     U.isOpenEmbedding.isOpenMap.adjunction
     (𝟙 (RingedSpace.ringCatSheaf (X.restrict U.isOpenEmbedding)))
     (RingedSpace.Hom.toRingCatSheafHom (X.ofRestrict U.isOpenEmbedding))

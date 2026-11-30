@@ -42,6 +42,6 @@ def canonicalComparison :
         RingedSpace.Hom.pushforward (restrictedMorphismToOpen f V) :=
   (mateEquiv (RingedSpace.Hom.pullbackPushforwardAdjunction f)
     (RingedSpace.Hom.pullbackPushforwardAdjunction (restrictedMorphismToOpen f V))
-    (canonicalPullbackSquare f V).hom).natTrans
+    (canonicalPullbackSquare f V).hom)
 
 end AlgebraicGeometry.RingedSpace.OpenSubspace.BaseChange

@@ -129,11 +129,10 @@ lemma IsBroadlyStableWithIndex.symmetrizedLaw
               simp [charFun_pow]
       _ = charFun (μ.symmetrizedLaw : Measure ℝ) (scale * t) := hsymmScale.symm
       _ = charFun
-            (((μ.symmetrizedLaw).map
-              (measurable_affineMap scale 0).aemeasurable : ProbabilityMeasure ℝ)
+            ((μ.symmetrizedLaw.map (fun x : ℝ ↦ scale * x + 0) : ProbabilityMeasure ℝ)
               : Measure ℝ) t := by
             symm
-            simpa [measurable_affineMap, scale] using
+            simpa only [ProbabilityMeasure.toMeasure_map, add_zero] using
               (MeasureTheory.charFun_map_mul
                 (μ := (μ.symmetrizedLaw : Measure ℝ)) scale t)
 

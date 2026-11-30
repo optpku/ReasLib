@@ -57,13 +57,13 @@ lemma flow_cover_gomory_coefficient_castAdd
       rw [hfract_alpha, hfract_half]
       nlinarith
     -- Both fractional parts are explicit, so the first integer coefficient branch cancels `1/2`.
-    rw [gomory_mixed_integer_inequality_coefficient_eq, if_pos hmem]
-    simp only [flow_cover_gomory_row, Fin.append_left, if_pos hj, hfract_alpha, hfract_half]
-    rw [if_pos (by nlinarith [hratio_le_one])]
+    rw [gomory_mixed_integer_inequality_coefficient_eq, ite_eq_left hmem]
+    simp only [flow_cover_gomory_row, Fin.append_left, ite_eq_left hj, hfract_alpha, hfract_half]
+    rw [ite_eq_left (by nlinarith [hratio_le_one])]
     ring
   · -- Off the cover the chosen row entry, hence its GMI coefficient, is zero.
-    rw [gomory_mixed_integer_inequality_coefficient_eq, if_pos hmem]
-    simp only [flow_cover_gomory_row, Fin.append_left, if_neg hj, Int.fract_zero, hfract_half,
+    rw [gomory_mixed_integer_inequality_coefficient_eq, ite_eq_left hmem]
+    simp only [flow_cover_gomory_row, Fin.append_left, ite_eq_right hj, Int.fract_zero, hfract_half,
       zero_div]
     norm_num
 
@@ -88,12 +88,12 @@ lemma flow_cover_gomory_coefficient_natAdd
   · have hrow_nonneg : 0 ≤ (1 / 2 : ℝ) * (1 / lam) :=
       mul_nonneg (by norm_num) (one_div_nonneg.mpr hlam.le)
     -- The second block is continuous and nonnegative, so its coefficient divides by `1/2`.
-    rw [gomory_mixed_integer_inequality_coefficient_eq, if_neg hnotmem]
-    simp only [flow_cover_gomory_row, Fin.append_right, if_pos hj, if_pos hrow_nonneg, hfract_half]
+    rw [gomory_mixed_integer_inequality_coefficient_eq, ite_eq_right hnotmem]
+    simp only [flow_cover_gomory_row, Fin.append_right, ite_eq_left hj, ite_eq_left hrow_nonneg, hfract_half]
     ring
   · -- Off the cover the continuous row entry is zero as well.
-    rw [gomory_mixed_integer_inequality_coefficient_eq, if_neg hnotmem]
-    simp only [flow_cover_gomory_row, Fin.append_right, if_neg hj, zero_div]
+    rw [gomory_mixed_integer_inequality_coefficient_eq, ite_eq_right hnotmem]
+    simp only [flow_cover_gomory_row, Fin.append_right, ite_eq_right hj, zero_div]
     norm_num
 
 /-- For nonnegative capacities and positive `lam`, the Gomory weighted sum on `Fin.append u v`

@@ -151,7 +151,7 @@ theorem cokernelInverse_comp_forward (ρ : F₁ →ₗ[R] F₀) :
 def cokernelEquiv (ρ : F₁ →ₗ[R] F₀) :
     ((F₁ × F₀) ⧸ LinearMap.range (endomorphism ρ)) ≃ₗ[R]
       F₁ × (F₀ ⧸ LinearMap.range ρ) :=
-  LinearEquiv.ofLinear (cokernelForward ρ) (cokernelInverse ρ)
+  LinearEquiv.ofLinearMap (cokernelForward ρ) (cokernelInverse ρ)
     (cokernelForward_comp_inverse ρ) (cokernelInverse_comp_forward ρ)
 
 /-- The cokernel equivalence sends a representative to its two visible coordinates. -/

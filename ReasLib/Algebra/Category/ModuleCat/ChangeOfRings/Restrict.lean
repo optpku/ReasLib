@@ -265,6 +265,8 @@ theorem homComp_apply (f : R →+* S) (g : S →+* T)
     (β : M₁ ⟶ (ModuleCat.restrictScalars g).obj M₂) (m : M₀) :
     (homComp f g α β).hom m = β.hom (α.hom m) := by
   simp [homComp]
+  exact ModuleCat.restrictScalarsComp'App_inv_apply f g (g.comp f) rfl M₂
+    (β.hom (α.hom m))
 
 end Composition
 

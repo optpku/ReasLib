@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import ReasLib.Data.Real.Positive
 
 @[expose] public section

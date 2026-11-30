@@ -124,9 +124,20 @@ private theorem ofSeparated_laws {a b : Separated J p χ} (φ : a ⟶ b) :
     exact @IsHomLift.comp _ _ _ _ (Separated.projection J p χ) _ _ _ _ _ _ _ _ _ _ h
       (.map φ)
   · intro I T k
-    dsimp only [ofSeparatedComponent]
-    rw [← Category.assoc, ← Functor.map_comp, refinementArrow_fac]
-    rfl
+    let F := Separated.ofOriginal J p χ
+    let f := refinementArrow J p χ a I.f k
+    let g := χ.cartesianHom I.f (⟨a.obj, rfl⟩ : p.Fiber (p.obj a.obj))
+    have reassociate :
+        F.map f ≫ ofSeparatedComponent J p χ φ I = (F.map f ≫ F.map g) ≫ φ :=
+      (Category.assoc (F.map f) (F.map g) φ).symm
+    have mapComposition : (F.map f ≫ F.map g) ≫ φ = F.map (f ≫ g) ≫ φ :=
+      congrArg (fun h => h ≫ φ) (F.map_comp f g).symm
+    have mapRefinement :
+        F.map (f ≫ g) ≫ φ = ofSeparatedComponent J p χ φ (I.precomp k) := by
+      change F.map (f ≫ g) ≫ φ =
+        F.map (χ.cartesianHom (k ≫ I.f) (⟨a.obj, rfl⟩ : p.Fiber (p.obj a.obj))) ≫ φ
+      exact congrArg (fun h => F.map h ≫ φ) (refinementArrow_fac J p χ a I.f k)
+    exact Eq.trans reassociate (Eq.trans mapComposition mapRefinement)
 
 /-- A separated arrow becomes the matching family on the maximal cover. -/
 def ofSeparated {a b : Separated J p χ} (φ : a ⟶ b) : LocalArrow J p χ a b where

@@ -595,7 +595,7 @@ private lemma ae_tendsto_clippedDyadicApprox_to_goodRowVersion
     exact (Filter.tendsto_add_atTop_iff_nat
       (f := fun n ↦ X (clippedDyadicCeilPoint T n t) ω) N).mp <| by
         simpa [N] using hshift
-  simpa only [goodRowVersion, dif_pos hgood, N] using hfull
+  simpa only [goodRowVersion, dite_eq_left hgood, N] using hfull
 
 /-- At each fixed `t ≤ T`, the good-row version agrees almost surely with the original process. -/
 private lemma aeEq_original_of_goodRowVersionAt
@@ -659,10 +659,10 @@ public theorem IsKolmogorovProcessOnIcc.exists_holderModification
           (X := X) (T := T) (q := q) (ω := ω) (N := N) hq0 hrows with
         ⟨K, hK⟩
       refine ⟨K, ?_⟩
-      simpa only [Y, goodRowVersion, dif_pos hgood, N] using hK
+      simpa only [Y, goodRowVersion, dite_eq_left hgood, N] using hK
     · refine ⟨0, ?_⟩
       -- Proof comment: on the exceptional branch the modification is identically zero.
       intro s hs t ht
-      simp only [Y, goodRowVersion, dif_neg hgood, edist_self, zero_le]
+      simp only [Y, goodRowVersion, dite_eq_right hgood, edist_self, zero_le]
 
 end ProbabilityTheory

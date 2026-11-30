@@ -63,12 +63,14 @@ theorem mapObjIso.w (u : C ⥤ D) {p : S ⥤ C} {q : T ⥤ C}
         (obj u q (F.toFunctor.obj x)).iso.hom =
       ((Functor.Pushforward.sourceMap u F).obj (obj u p x)).iso.hom ≫
         q.map (𝟙 (F.toFunctor.obj x)) := by
-  change (F.toBasedFunctor.projectionIso.app x).inv ≫ 𝟙 _ =
-    (𝟙 _ ≫ (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫
-      (𝟙 _ ≫ (F.toBasedFunctor.projectionIso.app x).inv) ≫ 𝟙 _) ≫
+  let comparison : p.obj x ⟶ q.obj (F.toFunctor.obj x) :=
+    (F.toBasedFunctor.projectionIso.app x).inv
+  change comparison ≫ 𝟙 (q.obj (F.toFunctor.obj x)) =
+    (𝟙 (p.obj x) ≫ (𝟙 (p.obj x) ≫ 𝟙 (p.obj x)) ≫
+      𝟙 (p.obj x) ≫ 𝟙 (p.obj x) ≫ 𝟙 (p.obj x) ≫
+      (𝟙 (p.obj x) ≫ comparison) ≫ 𝟙 (q.obj (F.toFunctor.obj x))) ≫
       q.map (𝟙 (F.toFunctor.obj x))
-  simp only [Category.id_comp, Category.comp_id, Functor.map_id]
-  exact (Category.comp_id _).symm
+  simp only [Functor.map_id, Category.id_comp, Category.comp_id]
 
 /-- The explicit source comparison between the image of a prelocalized unit object and the
 corresponding target prelocalized unit object. -/

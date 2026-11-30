@@ -4,6 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import ReasLib.MeasureTheory.Measure.Regular
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub
 public import ReasLib.MeasureTheory.VectorMeasure.TotalVariation
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
@@ -316,7 +317,7 @@ theorem weakIntegral_sub
         (fun t : ℝ ↦ (ψ - η) {x : E | t ≤ g x}) =
           fun t : ℝ ↦ ψ {x : E | t ≤ g x} - η {x : E | t ≤ g x} := by
       ext t
-      rw [VectorMeasure.sub_apply]
+      rw [sub_apply]
     rw [hEq, integral_sub hψInt hηInt]
   have hsub :
       weakIntegral f (ψ - η) =
@@ -336,7 +337,7 @@ theorem weakIntegral_sub
   calc
     weakIntegral f (ψ - η)
       = (ψ Set.univ - η Set.univ) * R - (weakIntegral g ψ - weakIntegral g η) := by
-          rw [hsub, VectorMeasure.sub_apply, hg_sub]
+          rw [hsub, sub_apply, hg_sub]
     _ = (ψ Set.univ * R - weakIntegral g ψ) - (η Set.univ * R - weakIntegral g η) := by ring
     _ = weakIntegral f ψ - weakIntegral f η := by rw [hψ, hη]
 
@@ -369,7 +370,7 @@ theorem weaklyConvergesTo_of_bounded_setwise_tendsto
       simpa using
         (h_setwise A hA).sub
           (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ φ A) atTop (𝓝 (φ A)))
-    simpa [ψs, VectorMeasure.sub_apply] using hA_tendsto
+    simpa [ψs, sub_apply] using hA_tendsto
   have hφ_bound :
       ∀ A : Set E, MeasurableSet A → |φ A| ≤ C0 := by
     intro A hA
@@ -407,7 +408,7 @@ theorem weaklyConvergesTo_of_bounded_setwise_tendsto
         calc
           ‖ψs n {x : E | t ≤ g x}‖ =
               |φs n {x : E | t ≤ g x} - φ {x : E | t ≤ g x}| := by
-                simp [ψs, VectorMeasure.sub_apply, Real.norm_eq_abs]
+                simp [ψs, sub_apply, Real.norm_eq_abs]
           _ ≤ |φs n {x : E | t ≤ g x}| + |φ {x : E | t ≤ g x}| := abs_sub _ _
           _ ≤ C0 + C0 := add_le_add hφsn hφA
           _ = 2 * C0 := by ring

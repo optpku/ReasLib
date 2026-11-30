@@ -208,7 +208,7 @@ theorem finite_domain_quadraticLift_univ [Nontrivial E] :
   -- Split the raw coordinates by the sign of `γ` and invoke the branch formulas above.
   ext p
   rcases p with ⟨g, γ⟩
-  simp only [Set.mem_preimage, Set.mem_setOf_eq, mem_finite_domain_iff]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq, mem_finite_domain_iff]
   constructor
   · intro hp
     rcases hp with ⟨hp_top, _⟩

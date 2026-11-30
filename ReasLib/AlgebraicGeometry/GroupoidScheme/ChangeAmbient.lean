@@ -97,7 +97,6 @@ theorem changeAmbientComposition_condition {S T : Scheme.{u}}
         (changeAmbientR H q).hom := by
       rw [changeAmbientComposable_snd]
       simp only [Over.mk_hom, Category.assoc]
-      rfl
     _ = _ := Over.w _
 
 /-- The retained composition map over a new ambient base. -/
@@ -174,7 +173,6 @@ theorem changeAmbient_compSource {S T : Scheme.{u}} (H : GroupoidScheme T)
     (pullback.snd (changeAmbientSource H q) (changeAmbientTarget H q h)).left ≫ H.s.left
   rw [Category.assoc, ← Over.comp_left, H.comp_source, Over.comp_left,
     ← Category.assoc, changeAmbientComposable_snd]
-  rfl
 
 /-- Retained composition has the target of its first arrow. -/
 theorem changeAmbient_compTarget {S T : Scheme.{u}} (H : GroupoidScheme T)
@@ -187,7 +185,6 @@ theorem changeAmbient_compTarget {S T : Scheme.{u}} (H : GroupoidScheme T)
     (pullback.fst (changeAmbientSource H q) (changeAmbientTarget H q h)).left ≫ H.t.left
   rw [Category.assoc, ← Over.comp_left, H.comp_target, Over.comp_left,
     ← Category.assoc, changeAmbientComposable_fst]
-  rfl
 
 /-- Retained identity arrows have the specified source. -/
 theorem changeAmbient_identitySource {S T : Scheme.{u}} (H : GroupoidScheme T)

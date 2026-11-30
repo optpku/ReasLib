@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Real.Sequence
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Analysis.SpecificLimits.Basic

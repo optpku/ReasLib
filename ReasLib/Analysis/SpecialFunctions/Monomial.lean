@@ -25,7 +25,7 @@ lemma prod_rpow_pinned_monomial_mul {ι η : Type*} [Fintype ι] [Fintype η]
   · -- A single pinned coordinate of positive weight makes the product zero.
     obtain ⟨i, hi, hwi⟩ := hKill
     refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
-    rw [if_pos hi, Real.zero_rpow hwi]
+    rw [ite_eq_left hi, Real.zero_rpow hwi]
   · -- Every pinned coordinate has weight zero, so it can be treated as live.
     have hRemove (i : η) :
         (if pinned i then 0 else (∏ j, x j ^ exponent i j) * unit i) ^ weight i =
@@ -33,7 +33,7 @@ lemma prod_rpow_pinned_monomial_mul {ι η : Type*} [Fintype ι] [Fintype η]
       by_cases hi : pinned i = true
       · have hz : weight i = 0 := not_ne_iff.mp (fun hn ↦ hKill ⟨i, hi, hn⟩)
         simp only [hz, Real.rpow_zero]
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
     have hPower (i : η) :
         ((∏ j, x j ^ exponent i j) * unit i) ^ weight i =
           (∏ j, x j ^ (exponent i j * weight i)) * unit i ^ weight i := by
@@ -105,7 +105,7 @@ lemma prod_zero_rpow_sub_eq_ite {ι : Type*} [Fintype ι] {leading exponent : ι
     obtain ⟨i, hi⟩ : ∃ i, exponent i ≠ leading i :=
       not_forall.mp (fun h ↦ hEq (funext h))
     have hPos := lt_of_le_of_ne (hLe i) (Ne.symm hi)
-    rw [if_neg hEq]
+    rw [ite_eq_right hEq]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (Real.zero_rpow (sub_pos.mpr hPos).ne')
 
 /-- A natural power of a finite monomial on nonnegative coordinates multiplies

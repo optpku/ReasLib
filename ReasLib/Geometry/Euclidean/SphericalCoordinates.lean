@@ -10,6 +10,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
@@ -64,9 +65,9 @@ private theorem meridianLongitude_norm_mul_cos (x : (Metric.sphere (0 : Euclidea
   -- negative-argument branch, and `cos (θ + π) = - cos θ`.
   dsimp
   by_cases hα : Complex.arg (x.1 0 + x.1 1 * Complex.I) < 0
-  · rw [meridianLongitude, if_pos hα, Real.cos_add_pi]
+  · rw [meridianLongitude, ite_eq_left hα, Real.cos_add_pi]
     simpa [hα] using Complex.norm_mul_cos_arg (x.1 0 + x.1 1 * Complex.I)
-  · rw [meridianLongitude, if_neg hα]
+  · rw [meridianLongitude, ite_eq_right hα]
     simpa [hα] using Complex.norm_mul_cos_arg (x.1 0 + x.1 1 * Complex.I)
 
 /-- The longitude branch only flips the planar sine by a sign. -/
@@ -78,9 +79,9 @@ private theorem meridianLongitude_norm_mul_sin (x : (Metric.sphere (0 : Euclidea
   -- same `π`, and `sin (θ + π) = - sin θ`.
   dsimp
   by_cases hα : Complex.arg (x.1 0 + x.1 1 * Complex.I) < 0
-  · rw [meridianLongitude, if_pos hα, Real.sin_add_pi]
+  · rw [meridianLongitude, ite_eq_left hα, Real.sin_add_pi]
     simpa [hα] using Complex.norm_mul_sin_arg (x.1 0 + x.1 1 * Complex.I)
-  · rw [meridianLongitude, if_neg hα]
+  · rw [meridianLongitude, ite_eq_right hα]
     simpa [hα] using Complex.norm_mul_sin_arg (x.1 0 + x.1 1 * Complex.I)
 
 /-- The longitude-normalized meridian projection equals the signed
@@ -107,8 +108,8 @@ private theorem meridianProjection_eq_signed_norm (x : (Metric.sphere (0 : Eucli
       ‖((↑(‖z‖ * Real.cos α) : ℂ) + (↑(‖z‖ * Real.sin α) : ℂ) * Complex.I)‖ = ‖z‖ := by
     simpa using congrArg norm hz
   by_cases hα : α < 0
-  · rw [meridianLongitude, show Complex.arg (x.1 0 + x.1 1 * Complex.I) = α by rfl, if_pos hα,
-      hx0, hx1, if_pos hα]
+  · rw [meridianLongitude, show Complex.arg (x.1 0 + x.1 1 * Complex.I) = α by rfl, ite_eq_left hα,
+      hx0, hx1, ite_eq_left hα]
     calc
       ‖z‖ * Real.cos α * Real.cos (α + Real.pi) +
           ‖z‖ * Real.sin α * Real.sin (α + Real.pi)
@@ -118,8 +119,8 @@ private theorem meridianProjection_eq_signed_norm (x : (Metric.sphere (0 : Eucli
       _ = -‖z‖ := by simp
       _ = -‖((↑(‖z‖ * Real.cos α) : ℂ) + (↑(‖z‖ * Real.sin α) : ℂ) * Complex.I)‖ := by
         rw [hznorm]
-  · rw [meridianLongitude, show Complex.arg (x.1 0 + x.1 1 * Complex.I) = α by rfl, if_neg hα,
-      hx0, hx1, if_neg hα]
+  · rw [meridianLongitude, show Complex.arg (x.1 0 + x.1 1 * Complex.I) = α by rfl, ite_eq_right hα,
+      hx0, hx1, ite_eq_right hα]
     calc
       ‖z‖ * Real.cos α * Real.cos α + ‖z‖ * Real.sin α * Real.sin α
           = ‖z‖ * (Real.cos α * Real.cos α + Real.sin α * Real.sin α) := by ring

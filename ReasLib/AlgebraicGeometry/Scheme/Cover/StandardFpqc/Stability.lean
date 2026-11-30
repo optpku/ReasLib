@@ -35,7 +35,7 @@ noncomputable def singletonOfIsIso {T T' : Scheme.{u}} [IsAffine T]
     U := fun _ ↦ T'
     map := fun _ ↦ f
     isAffine := fun _ ↦ IsAffine.of_isIso f
-    flat := fun _ ↦ MorphismProperty.of_isIso @Flat f
+    flat := fun _ ↦ inferInstanceAs (Flat f)
     cover := fun t ↦
       ⟨0, inv f t, by simp [← Scheme.Hom.comp_apply]⟩
 
@@ -47,30 +47,44 @@ noncomputable def comp {T : Scheme.{u}} (cover : StandardFpqcCover T)
   let e : Fin (∑ i : Fin cover.n, (refinement i).n) ≃
       Sigma fun i : Fin cover.n ↦ Fin (refinement i).n :=
     finSigmaFinEquiv.symm
-  let E :=
-    (cover.toFlatCover.bind fun i ↦ (refinement i).toFlatCover).reindex e
   { isAffineTarget := cover.isAffineTarget
     n := ∑ i, (refinement i).n
-    U := E.X
-    map := E.f
+    U := fun k ↦ (refinement (e k).1).U (e k).2
+    map := fun k ↦ (refinement (e k).1).map (e k).2 ≫ cover.map (e k).1
     isAffine := fun k ↦
       (refinement (e k).1).isAffine (e k).2
-    flat := Scheme.Cover.map_prop E
-    cover := Scheme.Cover.exists_eq E }
+    flat := fun k ↦
+      @Flat.comp _ _ _ ((refinement (e k).1).map (e k).2) (cover.map (e k).1)
+        ((refinement (e k).1).flat (e k).2) (cover.flat (e k).1)
+    cover := by
+      intro t
+      obtain ⟨i, y, hy⟩ := cover.cover t
+      obtain ⟨j, z, hz⟩ := (refinement i).cover y
+      obtain ⟨k, hk⟩ := e.surjective ⟨i, j⟩
+      refine ⟨k, ?_⟩
+      change t ∈ Set.range ((refinement (e k).1).map (e k).2 ≫ cover.map (e k).1)
+      rw [hk]
+      exact ⟨z, by rw [Scheme.Hom.comp_apply, hz, hy]⟩ }
 
 /-- Pulling a standard fpqc cover back to an affine scheme gives a standard
 fpqc cover with the same finite index type. -/
 noncomputable def pullback {T T' : Scheme.{u}} [IsAffine T']
     (cover : StandardFpqcCover T) (f : T' ⟶ T) : StandardFpqcCover T' :=
-  let E := cover.toFlatCover.pullback₁ f
   { isAffineTarget := inferInstance
     n := cover.n
-    U := E.X
-    map := E.f
+    U := fun i ↦ Limits.pullback f (cover.map i)
+    map := fun i ↦ Limits.pullback.fst f (cover.map i)
     isAffine := fun i ↦
       @Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine T' (cover.U i) T f (cover.map i)
         inferInstance (cover.isAffine i) cover.isAffineTarget
-    flat := Scheme.Cover.map_prop E
-    cover := Scheme.Cover.exists_eq E }
+    flat := fun i ↦ by
+      letI : Flat (cover.map i) := cover.flat i
+      exact inferInstanceAs (Flat (Limits.pullback.fst f (cover.map i)))
+    cover := by
+      intro t
+      obtain ⟨i, y, hy⟩ := cover.cover (f t)
+      obtain ⟨z, hz, _⟩ :=
+        Scheme.Pullback.exists_preimage_pullback (f := f) (g := cover.map i) t y hy.symm
+      exact ⟨i, z, hz⟩ }
 
 end AlgebraicGeometry.StandardFpqcCover

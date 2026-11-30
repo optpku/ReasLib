@@ -41,7 +41,7 @@ variable [hRpSsh : Algebra (Localization.AtPrime p) Ssh]
 variable [hSqSsh : Algebra (Localization.AtPrime q) Ssh]
 variable [hSsh : IsStrictHenselizationOf (Localization.AtPrime q) Ssh]
 variable [hRpSq : Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-variable [hAtPrimeAlgebra : Localization.AtPrime.IsLiesOverAlgebra p q]
+variable [hAtPrimeAlgebra : IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)]
 variable [hTowerRRsh : IsScalarTower R (Localization.AtPrime p) Rsh]
 variable [hTowerRSsh : IsScalarTower R (Localization.AtPrime p) Ssh]
 variable [hTowerRpSqSsh :

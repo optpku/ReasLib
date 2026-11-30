@@ -261,11 +261,11 @@ theorem normalizedFourier_mem_unitaryGroup (n : ℕ) [NeZero n] :
         _ = (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) i j := by
               rw [Matrix.one_apply]
               by_cases hij : i = j
-              · rw [if_pos hij, if_pos (ht0.mpr hij)]
+              · rw [ite_eq_left hij, ite_eq_left (ht0.mpr hij)]
                 have hcard : (n + 1 : ℂ) ≠ 0 := by
                   exact_mod_cast Nat.succ_ne_zero n
                 field_simp [hcard]
-              · rw [if_neg hij, if_neg (mt ht0.mp hij)]
+              · rw [ite_eq_right hij, ite_eq_right (mt ht0.mp hij)]
                 simp
 
 /-- The normalized Fourier matrix packaged as an element of `Matrix.unitaryGroup (Fin n) ℂ`. -/
@@ -516,15 +516,15 @@ theorem cyclicFourierRoot_orthogonality (n : ℕ) [NeZero n] (k : Fin n) :
           rw [AddChar.sum_mulShift (-(e k)) (ZMod.isPrimitive_stdAddChar (n + 1)),
             ZMod.card]
           by_cases hk : k = 0
-          · rw [if_pos hk, if_pos (shift_eq_zero.mpr hk)]
-          · rw [if_neg hk, if_neg (mt shift_eq_zero.mp hk), Nat.cast_zero]
+          · rw [ite_eq_left hk, ite_eq_left (shift_eq_zero.mpr hk)]
+          · rw [ite_eq_right hk, ite_eq_right (mt shift_eq_zero.mp hk), Nat.cast_zero]
 
 /-- At zero frequency, the sum of powers of the cyclic Fourier root over a full
 period of nonzero length `n` equals `n`. -/
 theorem cyclicFourierRoot_orthogonality_zero (n : ℕ) [NeZero n] :
     ∑ j : Fin n, Matrix.cyclicFourierRoot n ^ ((j : ℕ) * 0) = (n : ℂ) := by
   have h := cyclicFourierRoot_orthogonality n (0 : Fin n)
-  rw [if_pos rfl] at h
+  rw [ite_eq_left rfl] at h
   simpa only [Fin.val_zero] using h
 
 /-- At a nonzero frequency `k : Fin n`, the sum of powers of the cyclic Fourier root
@@ -532,7 +532,7 @@ over a full period of nonzero length `n` vanishes. -/
 theorem cyclicFourierRoot_orthogonality_ne_zero (n : ℕ) [NeZero n]
     (k : Fin n) (hk : k ≠ 0) :
     ∑ j : Fin n, Matrix.cyclicFourierRoot n ^ ((j : ℕ) * (k : ℕ)) = 0 := by
-  simpa only [if_neg hk] using cyclicFourierRoot_orthogonality n k
+  simpa only [ite_eq_right hk] using cyclicFourierRoot_orthogonality n k
 
 /-- The normalized discrete Fourier transform as a continuous linear endomorphism of
 `EuclideanSpace ℂ (Fin n)`. -/

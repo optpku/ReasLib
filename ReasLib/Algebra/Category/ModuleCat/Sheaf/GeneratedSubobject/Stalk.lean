@@ -23,18 +23,17 @@ open CategoryTheory Opposite TopologicalSpace
 
 noncomputable section
 
-universe u v
+universe u v z
 
 namespace SheafOfModules.Subobject
 
 variable {Z : TopCat.{u}} {𝒪 : Z.Sheaf RingCat.{u}} {I : Type v}
-variable [LocallySmall (SheafOfModules 𝒪)] [WellPowered (SheafOfModules 𝒪)]
 
 namespace CommRing
 
 variable {𝒪 : Z.Sheaf CommRingCat.{u}}
-variable [LocallySmall (SheafOfModules (TopCat.Sheaf.ringSheafOfComm 𝒪))]
-variable [WellPowered (SheafOfModules (TopCat.Sheaf.ringSheafOfComm 𝒪))]
+variable [LocallySmall (SheafOfModules.{z} (TopCat.Sheaf.ringSheafOfComm 𝒪))]
+variable [WellPowered (SheafOfModules.{z} (TopCat.Sheaf.ringSheafOfComm 𝒪))]
 
 end CommRing
 

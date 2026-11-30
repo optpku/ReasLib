@@ -62,8 +62,7 @@ public noncomputable def RingedSpace.Module.Skyscraper.functor
 skyscraper-module functor at `x`. -/
 public noncomputable def RingedSpace.Module.Skyscraper.adjunction (x : X) :
     RingedSpace.Module.pointPullbackFunctor x ⊣ RingedSpace.Module.Skyscraper.functor x :=
-  (SheafOfModules.pullbackPushforwardAdjunction
-      (RingedSpace.Hom.toRingCatSheafHom (pointInclusion x))).comp
+  (RingedSpace.Hom.pullbackPushforwardAdjunction (pointInclusion x)).comp
     (RingedPoint.Module.equivalence (X.presheaf.stalk x)).symm.toAdjunction
 
 /-- For a point `x : X` and a module `M` over the stalk ring at `x`,

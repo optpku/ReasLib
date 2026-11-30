@@ -18,6 +18,7 @@ public import ReasLib.Analysis.Convex.PolarCone
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Topology.Semicontinuity.EReal
 import ReasLib.Data.EReal.Supremum
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 /-!
 # Support function
@@ -265,7 +266,7 @@ of extended real values. -/
 private lemma ereal_pos_mul_sSup (S : Set EReal) {γ : ℝ} (hγ : 0 < γ) :
     sSup ((fun t : EReal ↦ (γ : EReal) * t) '' S) = (γ : EReal) * sSup S := by
   rw [Set.image_eq_range]
-  simpa only [Subtype.range_coe_subtype, Set.setOf_mem_eq] using
+  simpa only [Subtype.range_coe_subtype, Set.ofPred_mem_eq] using
     erealPosMul_sSup_range γ hγ (fun t : S ↦ (t : EReal))
 
 /-- Reflection through the origin preserves the real interval `[-1, 1]`. -/
@@ -447,12 +448,12 @@ end SupportFunction
 /-- The support function of the standard simplex at the algebraic dual vector defined by a
 real coordinate vector is the extended-real supremum of its coordinates. -/
 theorem support_function_unit_simplex_eq_coordinate_max {n : ℕ} (y : Fin n → ℝ) :
-    SupportFunction.support_function (stdSimplex ℝ (Fin n))
+    SupportFunction.support_function (standardSimplex ℝ (Fin n))
         (dotProductEquiv ℝ (Fin n) y) =
       ⨆ i : Fin n, (y i : EReal) := by
   cases n with
   | zero =>
-    simp [SupportFunction.support_function_apply, stdSimplex_of_isEmpty_index]
+    simp [SupportFunction.support_function_apply, standardSimplex_of_isEmpty_index]
   | succ n =>
     obtain ⟨i0, hi0⟩ := Finite.exists_max y
     rw [SupportFunction.support_function_apply]
@@ -474,7 +475,7 @@ theorem support_function_unit_simplex_eq_coordinate_max {n : ℕ} (y : Fin n →
     · apply iSup_le
       intro i
       refine le_sSup ?_
-      refine ⟨Pi.single i 1, single_mem_stdSimplex ℝ i, ?_⟩
+      refine ⟨Pi.single i 1, single_mem_standardSimplex ℝ i, ?_⟩
       simp [dotProductEquiv]
 
 namespace SupportFunction

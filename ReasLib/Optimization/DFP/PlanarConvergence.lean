@@ -1979,8 +1979,8 @@ noncomputable def tangentOrientation
 theorem tangentOrientationSign (t u : EuclideanSpace ℝ (Fin 2)) :
     tangentOrientation t u = 1 ∨ tangentOrientation t u = -1 := by
   by_cases h : inner ℝ t u < 0
-  · exact Or.inr (if_pos h)
-  · exact Or.inl (if_neg h)
+  · exact Or.inr (ite_eq_left h)
+  · exact Or.inl (ite_eq_right h)
 
 /-- tangent orientation preserves norms. -/
 theorem tangentOrientationAbs (t u : EuclideanSpace ℝ (Fin 2)) :
@@ -1995,8 +1995,8 @@ theorem tangentOrientationPairing (t u : EuclideanSpace ℝ (Fin 2)) :
     inner ℝ (tangentOrientation t u • u) t = |inner ℝ t u| := by
   have hscalar : tangentOrientation t u * inner ℝ t u = |inner ℝ t u| := by
     by_cases h : inner ℝ t u < 0
-    · rw [tangentOrientation, if_pos h, neg_one_mul, abs_of_neg h]
-    · rw [tangentOrientation, if_neg h, one_mul, abs_of_nonneg (le_of_not_gt h)]
+    · rw [tangentOrientation, ite_eq_left h, neg_one_mul, abs_of_neg h]
+    · rw [tangentOrientation, ite_eq_right h, one_mul, abs_of_nonneg (le_of_not_gt h)]
   rw [real_inner_smul_left]
   have hcomm : inner ℝ u t = inner ℝ t u := real_inner_comm _ _
   exact (congrArg (fun r : ℝ ↦ tangentOrientation t u * r) hcomm).trans hscalar
@@ -3616,7 +3616,7 @@ theorem rawOrbitConvergenceOfNonstationary
     exact hWolfe k
   have hlevel : DFP.objectiveSublevel iteration = {z | f z ≤ f (x 0)} := by
     ext z
-    rw [DFP.mem_objectiveSublevel_iff, hfEq, hxEq, Set.mem_setOf_eq]
+    rw [DFP.mem_objectiveSublevel_iff, hfEq, hxEq, Set.mem_ofPred_eq]
   have hLocal : LocallyLipschitzOn (DFP.objectiveSublevel iteration)
       (fderiv ℝ (gradient iteration.objective)) := by
     rw [hlevel, hfEq]

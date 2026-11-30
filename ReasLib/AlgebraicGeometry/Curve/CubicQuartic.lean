@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over

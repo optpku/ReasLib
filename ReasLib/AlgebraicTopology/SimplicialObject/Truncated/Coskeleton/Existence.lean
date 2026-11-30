@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteConnected
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Adjunction
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import ReasLib.Optimization.Constraints.ValidInequality.RowMultiplier
 import ReasLib.Optimization.Farkas

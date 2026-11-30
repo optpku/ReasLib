@@ -139,7 +139,9 @@ theorem contDiff_invFun_of_pos_le_deriv {n : ℕ} {f : ℝ → ℝ} {lower : ℝ
     have hlower : (0 : ℝ) < lower := by exact_mod_cast h_lower_pos
     exact ne_of_gt (hlower.trans_le (h_lower x))
   · intro x
-    simpa [e] using (hdiff x).hasDerivAt
-  · simpa [e] using hf
+    change HasDerivAt f (deriv f x) x
+    exact (hdiff x).hasDerivAt
+  · change ContDiff ℝ n f
+    exact hf
 
 end Real

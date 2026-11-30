@@ -14,6 +14,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.SiteSized
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
 public import ReasLib.CategoryTheory.Monoidal.Flat
 
@@ -38,6 +39,15 @@ namespace SheafOfModules.RingedSite.Successive
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 variable {𝒪 𝒪₀ : Sheaf J CommRingCat.{u}} (π : 𝒪 ⟶ 𝒪₀)
+
+local instance :
+    (SheafOfModules.restrictScalars.{u} (ringSheafMap.{u, u, u} π)).IsRightAdjoint := by
+  letI : (SheafOfModules.pushforward.{u}
+      (ChangeOfRings.homOverId (ringSheafMap.{u, u, u} π))).IsRightAdjoint :=
+    SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := 𝟭 C)
+      (S := ringSheaf J 𝒪) (R := ringSheaf J 𝒪₀)
+      (ChangeOfRings.homOverId (ringSheafMap.{u, u, u} π))
+  exact ChangeOfRings.restrictScalarsIsRightAdjoint (ringSheafMap.{u, u, u} π)
 
 /-- Degreewise extension of scalars of a successive family along a ring-sheaf morphism. -/
 def extend (G : CategoryTheory.Successive (ringedSiteModuleCategory.{u, u, u, u} J 𝒪)) :

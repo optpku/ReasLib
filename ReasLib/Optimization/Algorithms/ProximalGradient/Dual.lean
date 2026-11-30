@@ -957,7 +957,7 @@ lemma prox_negConjugate
       φ.contLinear ∘L ContinuousLinearMap.adjoint φ.contLinear = (1 : ℝ) • (1 : V →L[ℝ] V) := by
     -- The negation map is an isometry, so composing it with its adjoint gives the identity.
     ext z
-    simp [φ]
+    simp [φ, ContinuousLinearMap.adjoint_id]
   calc
     prox[((((1 / (L : ℝ) : ℝ) : EReal) • fun z : V ↦ (conjugate_function_primal g) (-z)))] w
         = prox[gScaled ∘ φ] w := by
@@ -975,11 +975,11 @@ lemma prox_negConjugate
       · rintro ⟨z, hz, rfl⟩
         refine ⟨z, ?_, ?_⟩
         · simpa [gScaled, φ] using hz
-        · simp [φ]
+        · simp [φ, ContinuousLinearMap.adjoint_id, ← add_assoc]
       · rintro ⟨z, hz, hy⟩
         refine ⟨z, ?_, ?_⟩
         · simpa [gScaled, φ] using hz
-        · simpa [φ] using hy
+        · simpa [φ, ContinuousLinearMap.adjoint_id, ← add_assoc] using hy
 
 /-- A point belongs to the negated reciprocal-scaled conjugate proximal set exactly when a
 proximal point of the positively scaled primal function yields the affine update. -/

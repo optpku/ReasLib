@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Countable.Defs
+public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.RelClasses
 public import Mathlib.SetTheory.Cardinal.Order

@@ -66,13 +66,9 @@ theorem PosDef.congr_linearIsometryEquiv
       ← ContinuousLinearMap.pushforward_adjoint,
       ContinuousLinearMap.isSelfAdjoint_iff'.mp hAopSelf]
   have hBhermitian : B.IsHermitian := by
-    rw [← Matrix.isSymmetric_toEuclideanLin_iff]
-    rw [← Matrix.coe_toEuclideanCLM_eq_toEuclideanLin]
-    have hself : IsSelfAdjoint
-        ((Matrix.toEuclideanCLM : Matrix κ κ ℝ ≃⋆ₐ[ℝ]
-          EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ κ) B) := by
-      simpa only [B, StarAlgEquiv.apply_symm_apply] using hBopSelf
-    exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hself
+    apply Matrix.isHermitian_iff_isSelfAdjoint.mpr
+    dsimp only [B]
+    exact hBopSelf.map Matrix.toEuclideanCLM.symm
   apply Matrix.PosDef.of_dotProduct_mulVec_pos hBhermitian
   intro v hv
   let z : EuclideanSpace ℝ κ := WithLp.toLp 2 v

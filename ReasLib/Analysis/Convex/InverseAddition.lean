@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Ring.Action.Pointwise.Set
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

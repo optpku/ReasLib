@@ -44,6 +44,8 @@ noncomputable instance wideSubquiverHomFintype [Fintype V]
     [∀ a b : V, Fintype (a ⟶ b)] (T : WideSubquiver V) (a b : T) :
     Fintype (@Quiver.Hom T T.quiver a b) := by
   classical
+  change Fintype {e : @Quiver.Hom V _ a b // e ∈ T a b}
+  letI : Fintype (@Quiver.Hom V _ a b) := ‹∀ x y : V, Fintype (x ⟶ y)› a b
   exact Fintype.subtype (Finset.univ.filter fun e => e ∈ T a b) (by simp)
 
 def baseTotalEquiv (V : Type u) [Quiver.{u} V] :
@@ -134,20 +136,23 @@ lemma arborescence_card [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
 lemma no_reverse_edges (T : WideSubquiver (Symmetrify V)) [Arborescence T]
     {a b : V} (e : @Quiver.Hom V _ a b)
     (h₁ : T a b (Sum.inl e)) (h₂ : T b a (Sum.inr e)) : False := by
-  let p : Path (root T) a := default
-  let q : Path (root T) b := default
-  let f : @Quiver.Hom T T.quiver a b := ⟨Sum.inl e, h₁⟩
-  let g : @Quiver.Hom T T.quiver b a := ⟨Sum.inr e, h₂⟩
+  let aT : T := a
+  let bT : T := b
+  let p : Path (root T) aT := default
+  let q : Path (root T) bT := default
+  let f : @Quiver.Hom T T.quiver aT bT := ⟨Sum.inl e, h₁⟩
+  let g : @Quiver.Hom T T.quiver bT aT := ⟨Sum.inr e, h₂⟩
   have hpq : q = p.cons f := Subsingleton.elim _ _
   have hqp : p = q.cons g := Subsingleton.elim _ _
   have hpq_len := congrArg Path.length hpq
   have hqp_len := congrArg Path.length hqp
-  simp [p, q, f, g] at hpq_len hqp_len
+  simp only [Path.length_cons] at hpq_len hqp_len
   omega
 
 def symEdgeForget (T : WideSubquiver (Symmetrify V))
     (e : Quiver.Total T) : Quiver.Total (wideSubquiverSymmetrify T) := by
   rcases e with ⟨a, b, ⟨f, hf⟩⟩
+  change (@Quiver.Hom V _ a b) ⊕ (@Quiver.Hom V _ b a) at f
   cases f with
   | inl f => exact ⟨a, b, ⟨f, Or.inl hf⟩⟩
   | inr f => exact ⟨b, a, ⟨f, Or.inr hf⟩⟩
@@ -163,18 +168,14 @@ def symEdgeForgetInv (T : WideSubquiver (Symmetrify V))
 lemma symEdgeForgetInv_forget (T : WideSubquiver (Symmetrify V)) [Arborescence T]
     (e : Quiver.Total T) : symEdgeForgetInv T (symEdgeForget T e) = e := by
   rcases e with ⟨a, b, ⟨f, hf⟩⟩
+  change (@Quiver.Hom V _ a b) ⊕ (@Quiver.Hom V _ b a) at f
   cases f with
   | inl f =>
-      simp [symEdgeForget, symEdgeForgetInv]
-      split
-      · rfl
-      · exact False.elim (‹¬T a b (Sum.inl f)› hf)
+      have h : T a b (Sum.inl f) := hf
+      simp [symEdgeForget, symEdgeForgetInv, h, id] <;> rfl
   | inr f =>
       have hn : ¬T b a (Sum.inl f) := fun h => no_reverse_edges T f h hf
-      simp [symEdgeForget, symEdgeForgetInv]
-      split
-      · exact False.elim (hn ‹T b a (Sum.inl f)›)
-      · rfl
+      simp [symEdgeForget, symEdgeForgetInv, hn, id] <;> rfl
 
 lemma symEdgeForget_forgetInv (T : WideSubquiver (Symmetrify V)) [Arborescence T]
     (e : Quiver.Total (wideSubquiverSymmetrify T)) :
@@ -184,15 +185,13 @@ lemma symEdgeForget_forgetInv (T : WideSubquiver (Symmetrify V)) [Arborescence T
   by_cases h : T a b (Sum.inl f)
   · have hinv : symEdgeForgetInv T ⟨a, b, ⟨f, hf⟩⟩ =
         ⟨a, b, ⟨Sum.inl f, h⟩⟩ := by
-      simp [symEdgeForgetInv, h]
-    rw [hinv]
-    simp [symEdgeForget]
+      simp [symEdgeForgetInv, h, id]
+    rw [hinv] <;> rfl
   · have h' := hf.resolve_left h
     have hinv : symEdgeForgetInv T ⟨a, b, ⟨f, hf⟩⟩ =
         ⟨b, a, ⟨Sum.inr f, h'⟩⟩ := by
-      simp [symEdgeForgetInv, h]
-    rw [hinv]
-    simp [symEdgeForget]
+      simp [symEdgeForgetInv, h, id]
+    rw [hinv] <;> rfl
 
 def symEdgeEquiv (T : WideSubquiver (Symmetrify V)) [Arborescence T] :
     Quiver.Total T ≃ Quiver.Total (wideSubquiverSymmetrify T) where
@@ -209,6 +208,8 @@ lemma symmetrified_tree_card [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
   letI : ∀ a b : Symmetrify V,
       Fintype (@Quiver.Hom (Symmetrify V) (Quiver.symmetrifyQuiver V) a b) :=
     fun a b => by
+      letI : Fintype (@Quiver.Hom V _ a b) := ‹∀ x y : V, Fintype (x ⟶ y)› a b
+      letI : Fintype (@Quiver.Hom V _ b a) := ‹∀ x y : V, Fintype (x ⟶ y)› b a
       change Fintype ((@Quiver.Hom V _ a b) ⊕ (@Quiver.Hom V _ b a))
       infer_instance
   rw [← Fintype.card_congr (symEdgeEquiv T)]
@@ -236,32 +237,42 @@ noncomputable def spanningTreeBasis {G : Type u} [Groupoid.{u} G] [IsFreeGroupoi
   let f' : Labelling (IsFreeGroupoid.Generators G) Y := fun a b e =>
     if h : e ∈ wideSubquiverSymmetrify T a b then 1 else f ⟨⟨a, b, e⟩, h⟩
   rcases IsFreeGroupoid.unique_lift f' with ⟨F', hF', uF'⟩
-  refine ⟨F'.mapEnd _, ?_, ?_⟩
+  refine ⟨(SingleObj.toEnd Y).symm.toMonoidHom.comp (F'.mapEnd _), ?_, ?_⟩
   · suffices ∀ {x y} (q : x ⟶ y),
-        F'.map (IsFreeGroupoid.SpanningTree.loopOfHom T q) = (F'.map q : Y) by
+        F'.map (IsFreeGroupoid.SpanningTree.loopOfHom T q).asHom = (F'.map q : Y) by
       rintro ⟨⟨a, b, e⟩, h⟩
-      simp only [Functor.mapEnd, DFunLike.coe, this, hF']
-      exact dif_neg h
+      dsimp
+      rw [toEnd_symm_apply]
+      erw [F'.mapEnd_apply_asHom]
+      exact (this (IsFreeGroupoid.of e)).trans ((hF' a b e).trans (dite_eq_right h))
     intro x y q
-    suffices ∀ {a} (p : Path (root T) a), F'.map (IsFreeGroupoid.SpanningTree.homOfPath T p) = 1 by
-      simp only [this, IsFreeGroupoid.SpanningTree.treeHom, comp_as_mul, inv_as_inv,
-        IsFreeGroupoid.SpanningTree.loopOfHom, inv_one, mul_one, one_mul, Functor.map_inv,
-        Functor.map_comp]
-    intro a p
-    induction p with
-    | nil =>
-        rw [IsFreeGroupoid.SpanningTree.homOfPath]
-        simpa only [id_as_one] using! F'.map_id _
-    | cons p e ih =>
-        rw [IsFreeGroupoid.SpanningTree.homOfPath, F'.map_comp, comp_as_mul, ih, mul_one]
-        rcases e with ⟨e | e, eT⟩
-        · rw [hF']
-          exact dif_pos (Or.inl eT)
-        · rw [F'.map_inv, inv_as_inv, inv_eq_one, hF']
-          exact dif_pos (Or.inr eT)
+    have mapHomOfPath {a : T} (p : Path (root T) a) :
+        (F'.map (IsFreeGroupoid.SpanningTree.homOfPath T p) : Y) = 1 := by
+      induction p with
+      | nil => exact F'.map_id _
+      | @cons a b p e ih =>
+          erw [IsFreeGroupoid.SpanningTree.homOfPath, F'.map_comp, comp_as_mul, ih, mul_one]
+          rcases e with ⟨e, eT⟩
+          let a' : IsFreeGroupoid.Generators G := a
+          let b' : IsFreeGroupoid.Generators G := b
+          change (a' ⟶ b') ⊕ (b' ⟶ a') at e
+          rcases e with e | e
+          · exact (hF' a' b' e).trans (dite_eq_left (Or.inl eT))
+          · let edge : (show G from b') ⟶ (show G from a') := IsFreeGroupoid.of e
+            change (F'.map (inv edge) : Y) = 1
+            erw [F'.map_inv, inv_as_inv, inv_eq_one]
+            exact (hF' b' a' e).trans (dite_eq_left (Or.inr eT))
+    have mapTreeHom (a : G) :
+        (F'.map (IsFreeGroupoid.SpanningTree.treeHom T a) : Y) = 1 :=
+      mapHomOfPath (default : Path (root T) (show T from a))
+    change F'.map (IsFreeGroupoid.SpanningTree.treeHom T x ≫ q ≫
+      inv (IsFreeGroupoid.SpanningTree.treeHom T y)) = (F'.map q : Y)
+    simp only [Functor.map_comp, Functor.map_inv, comp_as_mul, inv_as_inv, mapTreeHom,
+      inv_one, mul_one, one_mul]
   · intro E hE
     ext x
-    suffices (IsFreeGroupoid.SpanningTree.functorOfMonoidHom T E).map x = F'.map x by
+    suffices (IsFreeGroupoid.SpanningTree.functorOfMonoidHom T E).map x.asHom =
+        F'.map x.asHom by
       simpa only [IsFreeGroupoid.SpanningTree.loopOfHom,
         IsFreeGroupoid.SpanningTree.functorOfMonoidHom, IsIso.inv_id,
         IsFreeGroupoid.SpanningTree.treeHom_root, Category.id_comp, Category.comp_id] using! this
@@ -270,8 +281,7 @@ noncomputable def spanningTreeBasis {G : Type u} [Groupoid.{u} G] [IsFreeGroupoi
     intro a b e
     change E (IsFreeGroupoid.SpanningTree.loopOfHom T _) = dite _ _ _
     split_ifs with h
-    · rw [IsFreeGroupoid.SpanningTree.loopOfHom_eq_id T e h, ← CategoryTheory.End.one_def,
-        E.map_one]
+    · simp [IsFreeGroupoid.SpanningTree.loopOfHom_eq_id T e h]
     · exact hE ⟨⟨a, b, e⟩, h⟩
 
 instance freeGroupoidIsFree : IsFreeGroupoid (Quiver.FreeGroupoid V) where
@@ -379,6 +389,14 @@ abbrev graphTree {V : Type u} [Quiver.{u} V]
       (Quiver.symmetrifyQuiver (IsFreeGroupoid.Generators (Quiver.FreeGroupoid V)))
       ((Quiver.FreeGroupoid.of V).obj root))
 
+private noncomputable def graphTreeArborescence {V : Type u} [Quiver.{u} V]
+    [Fintype V] [FiniteQuiver V] [WeaklyConnected V] (root : V) :
+    Arborescence (graphTree root) :=
+  @Quiver.geodesicArborescence
+    (Symmetrify (IsFreeGroupoid.Generators (Quiver.FreeGroupoid V)))
+    (Quiver.symmetrifyQuiver (IsFreeGroupoid.Generators (Quiver.FreeGroupoid V)))
+    ((Quiver.FreeGroupoid.of V).obj root) inferInstance
+
 def generatorTotalEquiv {V : Type u} [Quiver.{u} V] :
     Quiver.Total (IsFreeGroupoid.Generators (Quiver.FreeGroupoid V)) ≃
       Quiver.Total V where
@@ -411,6 +429,7 @@ lemma graphGeneratorSet_card {V : Type u} [Quiver.{u} V]
   have hGcard : Fintype.card G = Fintype.card V :=
     Fintype.card_congr generatorObjEquiv
   have hS : Fintype.card S = Fintype.card V - 1 := by
+    letI : Arborescence T := graphTreeArborescence root
     have hS' := symmetrified_tree_set_card T
     rw [hGcard] at hS'
     simpa [S, T] using hS'
@@ -443,6 +462,7 @@ theorem proved_graph_fundamental_group_free_rank {V : Type u} [Quiver.{u} V]
       FreeGroup (Fin (edgeCount (V := V) + 1 - vertexCount (V := V)))) := by
   classical
   let B : FreeGroupBasis (graphGeneratorSet root) (graphFundamentalGroup root) := by
+    letI : Arborescence (graphTree root) := graphTreeArborescence root
     simpa [graphGeneratorSet] using! (spanningTreeBasis (graphTree root))
   have hcard := graphGeneratorSet_card root
   let eX : graphGeneratorSet root ≃

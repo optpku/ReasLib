@@ -206,7 +206,7 @@ theorem weighted_zeroDelay {x : ℕ → ℝ} {α : ℝ}
     apply Finset.sum_eq_zero
     intro k hk
     have hkj : ¬ j ≤ k := Nat.not_le.mpr (Finset.mem_range.mp hk)
-    simp only [f, zeroDelay, if_neg hkj, mul_zero]
+    simp only [f, zeroDelay, ite_eq_right hkj, mul_zero]
   have heq := hs.sum_add_tsum_nat_add j
   rw [hp, zero_add, htail, tsum_mul_left] at heq
   exact heq.symm

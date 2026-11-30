@@ -295,7 +295,7 @@ private lemma aemeasurable_of_allInner_gaussianLaw
         (gaussianReal ⟪v, μ⟫ (Real.toNNReal (dotProduct v.ofLp (C.mulVec v.ofLp)))) P) :
     AEMeasurable X P := by
   have hcoord : AEMeasurable (fun ω i ↦ X ω i) P := by
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     simpa only [EuclideanSpace.basisFun_inner] using
       (hlinear (EuclideanSpace.basisFun ι ℝ i)).aemeasurable
   exact (MeasurableEquiv.toLp 2 (ι → ℝ)).measurable.aemeasurable.comp_aemeasurable hcoord
@@ -338,9 +338,20 @@ theorem HasMultivariateNormalLaw.of_charFun_eq
     @Measure.ext_of_charFun _ _ _ _ _ _ _ _ _ hfinite inferInstance
       (funext fun t ↦ (hchar t).trans (charFun_multivariateGaussian hC.posSemidef t).symm)
   have hX_meas : AEMeasurable X P := by
-    apply AEMeasurable.of_map_ne_zero
-    rw [hmap]
-    exact IsProbabilityMeasure.ne_zero _
+    rcases isEmpty_or_nonempty ι with hι | ⟨⟨i⟩⟩
+    · letI := hι
+      letI : Subsingleton (EuclideanSpace ℝ ι) :=
+        ⟨fun _ _ ↦ PiLp.ext fun j ↦ isEmptyElim j⟩
+      exact aemeasurable_of_subsingleton_codomain
+    · by_contra hX
+      have hP : P ≠ 0 := by
+        intro hP
+        subst P
+        exact hX aemeasurable_zero_measure
+      have hdiag : C i i = 0 := by
+        rw [← variance_eval_multivariateGaussian hC.posSemidef i, ← hmap,
+          Measure.map_of_not_aemeasurable_of_ne_zero hX hP, variance_dirac]
+      exact (ne_of_gt (hC.diag_pos (i := i))) hdiag
   exact ⟨hC, ⟨hX_meas, hmap⟩⟩
 
 /-- A random vector has multivariate normal law with mean `μ` and covariance `C` under `P`

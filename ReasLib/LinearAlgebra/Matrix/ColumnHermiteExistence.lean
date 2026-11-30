@@ -116,12 +116,13 @@ private lemma exists_unimodular_columnHermiteNormalForm_oneRow
     cases j with
     | inl j =>
         fin_cases j
-        have hcol : (Fin.castAdd k 0 : Fin (1 + k)) = 0 := by
-          ext
-          simp
-        simp [Matrix.reindex_apply, normalRow, ReasLib.CoefficientGcd.normalFormRow, hcol]
+        change (↑(if (0 : ℕ) = 0 then ReasLib.CoefficientGcd.coefficientGcd a else 0) : ℚ) =
+          (ReasLib.CoefficientGcd.coefficientGcd a : ℚ)
+        simp
     | inr j =>
-        simp [Matrix.reindex_apply, normalRow, ReasLib.CoefficientGcd.normalFormRow]
+        change (↑(if 1 + j.val = 0 then ReasLib.CoefficientGcd.coefficientGcd a else 0) : ℚ) = 0
+        have hj : 1 + j.val ≠ 0 := by omega
+        simp [hj]
   · -- A `1 × 1` matrix is automatically lower triangular.
     intro i j hij
     fin_cases i
@@ -269,10 +270,10 @@ private lemma normalizeTailBlock_reindexed
           (b.map (Int.castRingHom ℚ))
           (fun _ j ↦ (ReasLib.CoefficientGcd.normalFormRow (fun j : Fin r ↦ c 0 j) j : ℚ))) := by
   let tailRow : Fin r → ℤ := fun j ↦ c 0 j
+  let normalized : Matrix (Fin 1) (Fin r) ℚ :=
+    Matrix.of fun _ j ↦ (ReasLib.CoefficientGcd.normalFormRow tailRow j : ℚ)
   have hTformQ :
-      (c.map (Int.castRingHom ℚ)) * (T.map (Int.castRingHom ℚ)) =
-        (fun _ j ↦ (ReasLib.CoefficientGcd.normalFormRow tailRow j : ℚ) :
-          Matrix (Fin 1) (Fin r) ℚ) := by
+      (c.map (Int.castRingHom ℚ)) * (T.map (Int.castRingHom ℚ)) = normalized := by
     -- Cast the one-row normal form identity from `ℤ` to the bottom-right rational block.
     ext i j
     fin_cases i
@@ -280,9 +281,11 @@ private lemma normalizeTailBlock_reindexed
         (((tailRow ᵥ* T) j : ℤ) : ℚ) =
           (ReasLib.CoefficientGcd.normalFormRow tailRow j : ℚ) := by
       exact_mod_cast congrFun hTform j
-    simpa [tailRow, Matrix.vecMul, dotProduct, Matrix.mul_apply] using hcast
-  -- Rewriting both sides as block matrices isolates the bottom-right multiplication by `T`.
-  rw [Matrix.fromRows_fromCols_eq_fromBlocks, Matrix.fromRows_fromCols_eq_fromBlocks]
+    simpa [tailRow, normalized, Matrix.vecMul, dotProduct, Matrix.mul_apply] using hcast
+  change Matrix.fromBlocks D 0 (b.map (Int.castRingHom ℚ)) (c.map (Int.castRingHom ℚ)) *
+      (Matrix.fromBlocks (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ) 0 0 T).map
+        (Int.castRingHom ℚ) =
+    Matrix.fromBlocks D 0 (b.map (Int.castRingHom ℚ)) normalized
   have hLift :
       (Matrix.fromBlocks
         (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ) 0 0 T).map (Int.castRingHom ℚ) =
@@ -291,7 +294,7 @@ private lemma normalizeTailBlock_reindexed
     -- Coefficient casting commutes with the four block entries of the lifted matrix.
     ext i j <;> cases i <;> cases j <;> simp [Matrix.one_apply]
   rw [hLift, Matrix.fromBlocks_multiply]
-  simpa [hTformQ]
+  simp only [Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, hTformQ]
 
 /-- For a positive pivot `g`, the quotient shear replaces each entry `b 0 j` of the bottom-left
 row by its Euclidean remainder in `[0, g)`. -/
@@ -314,10 +317,14 @@ private lemma normalizedPivotCleanupRow
     -- division formula `b = g * (b / g) + b % g` rewritten into cleanup form.
     ext i j
     fin_cases i
-    simp [Matrix.add_apply, Matrix.mul_apply]
+    change (↑(b 0 j) : ℚ) +
+        (∑ t : Fin (k + 1), (if t.val = 0 then (g : ℚ) else 0) *
+          (↑(if t.val = 0 then -(b 0 j / g) else 0) : ℚ)) = ↑(b 0 j % g)
     have hmod : b 0 j + -(g * (b 0 j / g)) = b 0 j % g := by
       linarith [Int.mul_ediv_add_emod (b 0 j) g]
-    exact_mod_cast hmod
+    have hcast : (↑(b 0 j) : ℚ) + -((g : ℚ) * (↑(b 0 j / g) : ℚ)) = ↑(b 0 j % g) := by
+      exact_mod_cast hmod
+    simpa [Fin.sum_univ_succ, mul_neg] using hcast
   · -- Positive divisors give the standard remainder bounds needed for the new subdiagonal entries.
     intro j
     exact ⟨Int.emod_nonneg _ (ne_of_gt hg), Int.emod_lt_of_pos _ hg⟩
@@ -348,22 +355,20 @@ private lemma liftPivotCleanupShear
         (Matrix.fromCols D 0)
         (Matrix.fromCols (bred.map (Int.castRingHom ℚ)) normalTail)
     A1 * Vred.map (Int.castRingHom ℚ) = A2 := by
+  let normalTail : Matrix (Fin 1) (Fin (k + 1)) ℚ :=
+    Matrix.of fun _ j ↦ if j.val = 0 then (g : ℚ) else 0
+  let Cmat : Matrix (Fin (k + 1)) (Fin (m + 1)) ℤ :=
+    Matrix.of fun i j ↦ if i.val = 0 then -(b 0 j / g) else 0
+  let bredMat : Matrix (Fin 1) (Fin (m + 1)) ℤ :=
+    Matrix.of fun _ j ↦ b 0 j % g
   have hrow :
-      let normalTail : Matrix (Fin 1) (Fin (k + 1)) ℚ :=
-        fun _ j ↦ if j.1 = 0 then (g : ℚ) else 0
-      let C : Matrix (Fin (k + 1)) (Fin (m + 1)) ℤ :=
-        fun i j ↦ if i.1 = 0 then -(b 0 j / g) else 0
-      let bred : Matrix (Fin 1) (Fin (m + 1)) ℤ :=
-        fun _ j ↦ b 0 j % g
-      (b.map (Int.castRingHom ℚ)) + normalTail * (C.map (Int.castRingHom ℚ)) =
-        bred.map (Int.castRingHom ℚ) := by
-    -- Reuse the row-level cleanup identity without reopening the Euclidean arithmetic.
-    simpa using (normalizedPivotCleanupRow (m := m) (k := k) b (g := g) hg).1
-  -- Rewriting both matrices as explicit `fromBlocks` products isolates the bottom-left cleanup.
-  dsimp
-  let Cmat : Matrix (Fin (k + 1)) (Fin (m + 1)) ℤ := fun i j ↦ if i.1 = 0 then -(b 0 j / g) else 0
-  let bredMat : Matrix (Fin 1) (Fin (m + 1)) ℤ := fun _ j ↦ b 0 j % g
-  rw [Matrix.fromRows_fromCols_eq_fromBlocks, Matrix.fromRows_fromCols_eq_fromBlocks]
+      b.map (Int.castRingHom ℚ) + normalTail * Cmat.map (Int.castRingHom ℚ) =
+        bredMat.map (Int.castRingHom ℚ) := by
+    exact (normalizedPivotCleanupRow (m := m) (k := k) b (g := g) hg).1
+  change Matrix.fromBlocks D 0 (b.map (Int.castRingHom ℚ)) normalTail *
+      (Matrix.fromBlocks (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ) 0 Cmat
+        (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) ℤ)).map (Int.castRingHom ℚ) =
+    Matrix.fromBlocks D 0 (bredMat.map (Int.castRingHom ℚ)) normalTail
   have hLift :
       (Matrix.fromBlocks
         (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ)
@@ -375,27 +380,10 @@ private lemma liftPivotCleanupShear
           (0 : Matrix (Fin (m + 1)) (Fin (k + 1)) ℚ)
           (Cmat.map (Int.castRingHom ℚ))
           (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) ℚ) := by
-    -- Coefficient casting commutes entrywise with the block-matrix shear.
     ext i j
-    cases i <;> cases j <;> simp [Cmat, Matrix.one_apply]
-  have hgoal :
-      (Matrix.fromBlocks
-        D 0
-        (b.map (Int.castRingHom ℚ))
-        (fun _ j ↦ if j.1 = 0 then (g : ℚ) else 0)) *
-        (Matrix.fromBlocks
-          (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ)
-          (0 : Matrix (Fin (m + 1)) (Fin (k + 1)) ℤ)
-          Cmat
-          (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) ℤ)).map (Int.castRingHom ℚ) =
-        Matrix.fromBlocks
-          D 0
-          (bredMat.map (Int.castRingHom ℚ))
-          (fun _ j ↦ if j.1 = 0 then (g : ℚ) else 0) := by
-    rw [hLift, Matrix.fromBlocks_multiply]
-    -- The top block is unchanged, while the bottom-left block is exactly the cleaned row.
-    simpa [Cmat, bredMat] using hrow
-  simpa [Cmat, bredMat] using hgoal
+    cases i <;> cases j <;> simp [Matrix.one_apply]
+  rw [hLift, Matrix.fromBlocks_multiply]
+  simp only [Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, hrow]
 
 /-- Adjoining one final pivot to a square matrix places the old matrix
 in the upper-left block and a prescribed reduced row below it. -/
@@ -468,8 +456,8 @@ private lemma cleanedPivotBlockMatrix_reindex
         Matrix.fromRows
             (Matrix.fromCols D 0)
             (Matrix.fromCols
-              (fun _ j ↦ b j)
-              (fun _ j ↦ if j.1 = 0 then g else 0))
+              (Matrix.of fun _ j ↦ b j)
+              (Matrix.of fun _ j ↦ if j.1 = 0 then g else 0))
           (finSumFinEquiv.symm i) (eSplit (eFinal.symm j)) := by
     rfl
   -- The three column cases are respectively an old pivot column, the new pivot, and the zero tail.
@@ -789,12 +777,19 @@ theorem exists_unimodular_columnHermiteNormalForm_of_int_rank_eq
                 A1 := by
             -- Compose the explicit block witness with the lifted tail normalizer once.
             rw [hMRqBlock]
-            simpa [A1, normalTail] using hTailNormalized
+            exact hTailNormalized
           have hA2 :
               A1 * Vred.map (Int.castRingHom ℚ) = A2 := by
-            -- Lift the row-level cleanup identity through the full block matrix.
-            simpa [A1, A2, Vred, g, normalTail, C, bred, ReasLib.CoefficientGcd.normalFormRow] using
-              liftPivotCleanupShear (m := m) (k := k) D b (g := g) hg_pos
+            have hNormalTail : normalTail = Matrix.of (fun _ j ↦ if j.val = 0 then (g : ℚ) else 0) := by
+              ext i j
+              change (↑(if j.val = 0 then ReasLib.CoefficientGcd.coefficientGcd tailRow else 0) : ℚ) =
+                (if j.val = 0 then (g : ℚ) else 0)
+              by_cases hj : j.val = 0 <;> simp [hj, g]
+            change Matrix.fromBlocks D 0 (b.map (Int.castRingHom ℚ)) normalTail *
+                Vred.map (Int.castRingHom ℚ) =
+              Matrix.fromBlocks D 0 (bred.map (Int.castRingHom ℚ)) normalTail
+            rw [hNormalTail]
+            exact liftPivotCleanupShear (m := m) (k := k) D b (g := g) hg_pos
           have hFinal : n = (m + 2) + k := by
             omega
           have hg_pos_rat : (0 : ℚ) < (g : ℚ) := by

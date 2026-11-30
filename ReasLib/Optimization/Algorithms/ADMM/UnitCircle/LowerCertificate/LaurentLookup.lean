@@ -63,11 +63,11 @@ agrees with numerator list lookup with default zero. -/
 theorem diagonalCoefficient_eq (i : ℕ) :
     diagonalCoefficient i = diagonalNumerators.getD i 0 := by
   by_cases hi : i < 513
-  · rw [diagonalCoefficient, if_pos hi]
+  · rw [diagonalCoefficient, ite_eq_left hi]
     have h := LookupTree.chunkLookup_eq_getD diagonalTree diagonalTree_valid i
       (by rw [diagonalTree_flat, diagonal_length]; exact hi) (0 : ℤ)
     simpa only [diagonalTree_flat] using h
-  · rw [diagonalCoefficient, if_neg hi, List.getD_eq_default _ _
+  · rw [diagonalCoefficient, ite_eq_right hi, List.getD_eq_default _ _
       (by rw [diagonal_length]; omega)]
 
 /-- Chunk tree for the integer Laurent numerators of the start endpoint’s second-diagonal quotient,
@@ -126,11 +126,11 @@ agrees with numerator list lookup with default zero. -/
 theorem startSecondCoefficient_eq (i : ℕ) :
     startSecondCoefficient i = startSecondNumerators.getD i 0 := by
   by_cases hi : i < 513
-  · rw [startSecondCoefficient, if_pos hi]
+  · rw [startSecondCoefficient, ite_eq_left hi]
     have h := LookupTree.chunkLookup_eq_getD startSecondTree startSecondTree_valid i
       (by rw [startSecondTree_flat, startSecond_length]; exact hi) (0 : ℤ)
     simpa only [startSecondTree_flat] using h
-  · rw [startSecondCoefficient, if_neg hi, List.getD_eq_default _ _
+  · rw [startSecondCoefficient, ite_eq_right hi, List.getD_eq_default _ _
       (by rw [startSecond_length]; omega)]
 
 /-- Chunk tree for the integer Laurent numerators of the start endpoint’s cross quotient,
@@ -189,11 +189,11 @@ agrees with numerator list lookup with default zero. -/
 theorem startCrossCoefficient_eq (i : ℕ) :
     startCrossCoefficient i = startCrossNumerators.getD i 0 := by
   by_cases hi : i < 513
-  · rw [startCrossCoefficient, if_pos hi]
+  · rw [startCrossCoefficient, ite_eq_left hi]
     have h := LookupTree.chunkLookup_eq_getD startCrossTree startCrossTree_valid i
       (by rw [startCrossTree_flat, startCross_length]; exact hi) (0 : ℤ)
     simpa only [startCrossTree_flat] using h
-  · rw [startCrossCoefficient, if_neg hi, List.getD_eq_default _ _
+  · rw [startCrossCoefficient, ite_eq_right hi, List.getD_eq_default _ _
       (by rw [startCross_length]; omega)]
 
 /-- Chunk tree for the integer Laurent numerators of the lower endpoint’s second-diagonal quotient,
@@ -252,11 +252,11 @@ agrees with numerator list lookup with default zero. -/
 theorem lowerSecondCoefficient_eq (i : ℕ) :
     lowerSecondCoefficient i = lowerSecondNumerators.getD i 0 := by
   by_cases hi : i < 513
-  · rw [lowerSecondCoefficient, if_pos hi]
+  · rw [lowerSecondCoefficient, ite_eq_left hi]
     have h := LookupTree.chunkLookup_eq_getD lowerSecondTree lowerSecondTree_valid i
       (by rw [lowerSecondTree_flat, lowerSecond_length]; exact hi) (0 : ℤ)
     simpa only [lowerSecondTree_flat] using h
-  · rw [lowerSecondCoefficient, if_neg hi, List.getD_eq_default _ _
+  · rw [lowerSecondCoefficient, ite_eq_right hi, List.getD_eq_default _ _
       (by rw [lowerSecond_length]; omega)]
 
 /-- Chunk tree for the integer Laurent numerators of the lower endpoint’s cross quotient,
@@ -315,11 +315,11 @@ agrees with numerator list lookup with default zero. -/
 theorem lowerCrossCoefficient_eq (i : ℕ) :
     lowerCrossCoefficient i = lowerCrossNumerators.getD i 0 := by
   by_cases hi : i < 513
-  · rw [lowerCrossCoefficient, if_pos hi]
+  · rw [lowerCrossCoefficient, ite_eq_left hi]
     have h := LookupTree.chunkLookup_eq_getD lowerCrossTree lowerCrossTree_valid i
       (by rw [lowerCrossTree_flat, lowerCross_length]; exact hi) (0 : ℤ)
     simpa only [lowerCrossTree_flat] using h
-  · rw [lowerCrossCoefficient, if_neg hi, List.getD_eq_default _ _
+  · rw [lowerCrossCoefficient, ite_eq_right hi, List.getD_eq_default _ _
       (by rw [lowerCross_length]; omega)]
 
 /-- Chunk tree for the start endpoint determinant’s integer Laurent numerators,

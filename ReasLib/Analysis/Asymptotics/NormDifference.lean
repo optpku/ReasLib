@@ -20,8 +20,7 @@ theorem norm_sub_of_sq_norm_sub
     {c : ℝ} (hc : 0 < c)
     (hLower : ∀ᶠ x in l, c ≤ ‖u x‖ + ‖v x‖) :
     (fun x ↦ ‖u x‖ - ‖v x‖) =O[l] r := by
-  obtain ⟨C, hC, hbound⟩ := hSq.exists_nonneg
-  have hbound' := hbound.bound
+  obtain ⟨C, hbound'⟩ := hSq.bound
   apply Asymptotics.IsBigO.of_bound (C / c)
   filter_upwards [hLower, hbound'] with x hxLower hxBound
   have hidentity :

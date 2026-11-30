@@ -188,7 +188,8 @@ morphism `f : X ⟶ Y` is formally étale. -/
 instance pullback_snd {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
     (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g] [FormallyEtale f] :
     FormallyEtale (pullback.snd f g) :=
-  MorphismProperty.pullback_snd (P := @FormallyEtale S) f g inferInstance
+  (instIsStableUnderBaseChange (S := S)).of_isPullback
+    (IsPullback.of_hasPullback f g) ‹FormallyEtale f›
 
 end FormallyEtale
 

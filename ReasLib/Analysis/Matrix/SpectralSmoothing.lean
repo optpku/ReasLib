@@ -293,8 +293,11 @@ theorem bounds
   by_cases hzero : n = 0
   · subst hzero
     -- In the empty-dimensional case, both the spectrum and the smoothing value collapse to `0`.
-    simp [Matrix.greatestEigenvalue, spectrum.of_subsingleton, Real.sSup_empty,
-      logSumExpMaxEigenvalueSmoothing_eq]
+    have hsmoothing : logSumExpMaxEigenvalueSmoothing μ X = 0 :=
+      (logSumExpMaxEigenvalueSmoothing_eq μ X).trans (by simp)
+    have hgreatest : Matrix.greatestEigenvalue (X : Matrix (Fin 0) (Fin 0) ℝ) = 0 := by
+      simp [Matrix.greatestEigenvalue, spectrum.of_subsingleton, Real.sSup_empty]
+    exact ⟨(hgreatest.trans hsmoothing.symm).le, hsmoothing.le.trans (by simp [hgreatest])⟩
   · let hX := (mem_iff_isSymm.mp X.property).isHermitian_of_real
     let e : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
     let i00 : Fin (Fintype.card (Fin n)) := ⟨0, by simpa using Nat.pos_iff_ne_zero.mpr hzero⟩
@@ -353,16 +356,22 @@ theorem bounds
         field_simp [hμ_ne]
         ring
       exact hscaled.trans_eq hrewrite
+    have hsmoothing : logSumExpMaxEigenvalueSmoothing μ X = (μ : ℝ) * Real.log s :=
+      logSumExpMaxEigenvalueSmoothing_eq μ X
+    have hgreatest :
+        Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 :=
+      hX.greatestEigenvalue_eq_eigenvalues₀ i00.isLt
     constructor
     · -- The largest eigenvalue is controlled by the logarithm of the sum through the largest term.
-      rw [hX.greatestEigenvalue_eq_eigenvalues₀ (show 0 < Fintype.card (Fin n) by
-        simpa using Nat.pos_iff_ne_zero.mpr hzero)]
-      simpa [logSumExpMaxEigenvalueSmoothing_eq, s] using hlower_scaled
+      calc
+        Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 := hgreatest
+        _ ≤ (μ : ℝ) * Real.log s := hlower_scaled
+        _ = logSumExpMaxEigenvalueSmoothing μ X := hsmoothing.symm
     · -- The whole sum is at most `n` copies of the largest exponential term.
-      rw [hX.greatestEigenvalue_eq_eigenvalues₀ (show 0 < Fintype.card (Fin n) by
-        simpa using Nat.pos_iff_ne_zero.mpr hzero)]
-      simpa [logSumExpMaxEigenvalueSmoothing_eq, s, add_comm, add_left_comm, add_assoc] using
-        hupper_scaled
+      calc
+        logSumExpMaxEigenvalueSmoothing μ X = (μ : ℝ) * Real.log s := hsmoothing
+        _ ≤ lambda0 + (μ : ℝ) * Real.log (n : ℝ) := hupper_scaled
+        _ = _ := congrArg (fun t : ℝ ↦ t + (μ : ℝ) * Real.log (n : ℝ)) hgreatest.symm
 
 /-- The spectral smoothing function is Y ↦ μ log (Trace (exp (Y / μ))). -/
 private theorem eq_log_trace_exp_fun
@@ -372,7 +381,8 @@ private theorem eq_log_trace_exp_fun
         (μ : ℝ) * Real.log
           (Matrix.trace (exp ((μ : ℝ)⁻¹ • (Y : Matrix (Fin n) (Fin n) ℝ)))) := by
   funext Y
-  rw [logSumExpMaxEigenvalueSmoothing_eq, trace_exp_inv_smul]
+  exact (logSumExpMaxEigenvalueSmoothing_eq μ Y).trans
+    (congrArg (fun t : ℝ ↦ (μ : ℝ) * Real.log t) (trace_exp_inv_smul μ Y).symm)
 
 /-- The logarithmic chain-rule functional evaluated on H is the Frobenius
 pairing of the normalized exponential with H. -/

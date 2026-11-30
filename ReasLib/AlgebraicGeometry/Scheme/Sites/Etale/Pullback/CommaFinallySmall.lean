@@ -64,10 +64,8 @@ noncomputable def inputOfComma {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale}
 preservation of base change; this is not an additional geometric premise. -/
 theorem commaIsFiltered {S T : Scheme.{u}} (f : T ⟶ S) (V : T.Etale) :
     IsFiltered (Comma S T f V) := by
-  letI : PreservesFiniteLimits (Scheme.smallEtalePullback f) :=
-    inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.pullback @Etale ⊤ f))
   letI : RepresentablyFlat (Scheme.smallEtalePullback f) :=
-    flat_of_preservesFiniteLimits _
+    (Scheme.smallEtalePullback_isMorphismOfSites f).toRepresentablyFlat
   exact inferInstanceAs
     (IsFiltered (CostructuredArrow (Scheme.smallEtalePullback f).op (Opposite.op V)))
 

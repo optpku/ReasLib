@@ -90,7 +90,7 @@ theorem scalarCoeff_eq_of_eval_sub_isLittleO {m : ℕ}
           (fun h : ℝ ↦ ∑ i ∈ Finset.univ.erase nk,
             h ^ (i : ℕ) • (J.scalarCoeff i - K.scalarCoeff i)) =o[𝓝 0]
             fun h : ℝ ↦ h ^ k := by
-        apply Asymptotics.IsLittleO.sum
+        apply Asymptotics.IsLittleO.fun_sum
         intro i hi
         have hin : i ≠ nk := (Finset.mem_erase.mp hi).1
         rcases lt_or_gt_of_ne hin with hik | hki

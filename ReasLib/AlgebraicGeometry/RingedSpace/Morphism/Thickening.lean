@@ -57,6 +57,10 @@ abbrev Thickening :=
 
 namespace Thickening
 
+instance : Category.{u} Thickening.{u} :=
+  MorphismProperty.Comma.instCategory (𝟭 RingedSpace.{u}) (𝟭 RingedSpace.{u})
+    (@IsThickening : MorphismProperty RingedSpace.{u}) ⊤ ⊤
+
 /-- Construct a bundled thickening from a ringed-space morphism carrying the thickening
 property. -/
 def of {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsThickening i] : Thickening.{u} :=
@@ -66,7 +70,8 @@ def of {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsThickening i] : Thickening.{u}
 spaces, together with their commutative-square equation. -/
 def homMk {T U : Thickening.{u}} (f : T.left ⟶ U.left) (f' : T.right ⟶ U.right)
     (w : f ≫ U.hom = T.hom ≫ f') : T ⟶ U :=
-  MorphismProperty.Arrow.homMk f f' w
+  MorphismProperty.Arrow.homMk (A := T) (B := U) f f' w
+    (MorphismProperty.top_apply f) (MorphismProperty.top_apply f')
 
 /-- The kernel ideal sheaf of a bundled thickening: `ℐ = Ker(i^♯)` on the source and
 `𝒥 = Ker(t^♯)` on the target. -/
@@ -84,11 +89,31 @@ theorem idealMap_factors {T U : Thickening.{u}} (g : T ⟶ U) :
   apply (RingedSpace.Hom.pullbackPushforwardAdjunction g.right).homEquiv _ _ |>.injective
   simp only [IdealSubobject.pullbackMap, Category.assoc]
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
-  simp only [RingedSpace.Hom.pullbackPushforwardAdjunction,
-    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
-  rw [Adjunction.homEquiv_unit]
-  simp only [Functor.map_zero]
-  ext openSet localSection
+  let φ := RingedSpace.Hom.toRingCatSheafHom g.right
+  let adj := RingedSpace.Hom.pullbackPushforwardAdjunction g.right
+  letI : (SheafOfModules.pushforward.{u} φ).IsRightAdjoint := adj.isRightAdjoint
+  have unitComparison :
+      adj.homEquiv (SheafOfModules.unit U.right.ringCatSheaf)
+        (SheafOfModules.unit T.right.ringCatSheaf)
+        (SheafOfModules.pullbackObjUnitToUnit φ) =
+      SheafOfModules.unitToPushforwardObjUnit φ :=
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit φ
+  change (ker U).arrow ≫
+      adj.homEquiv (SheafOfModules.unit U.right.ringCatSheaf)
+        (SheafOfModules.unit T.right.ringCatSheaf)
+        (SheafOfModules.pullbackObjUnitToUnit φ) ≫
+      (RingedSpace.Hom.pushforward g.right).map
+        (SheafOfModules.RingedSite.KernelIdeal.map
+          (RingedSpace.Hom.commRingSheafPushforwardMap T.hom)) = _
+  rw [unitComparison, Adjunction.homEquiv_unit]
+  change _ = adj.unit.app (ker U).toModule ≫ 0
+  rw [CategoryTheory.Limits.comp_zero]
+  apply SheafOfModules.hom_ext
+  apply PresheafOfModules.hom_ext
+  intro openSet
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro localSection
   change T.hom.hom.c.app _
     (g.right.hom.c.app openSet ((ker U).arrow.val.app openSet localSection)) = 0
   have killed : U.hom.hom.c.app openSet
@@ -107,11 +132,10 @@ theorem idealMap_factors {T U : Thickening.{u}} (g : T ⟶ U) :
     T.left.presheaf.map _ (g.left.hom.c.app _
       (U.hom.hom.c.app openSet ((ker U).arrow.val.app openSet localSection))) at evaluated
   rw [killed] at evaluated
-  exact evaluated.trans (by
-    change (T.left.presheaf.map _).hom
-      ((g.left.hom.c.app ((Opens.map U.hom.hom.base).op.obj openSet)).hom 0) = 0
-    simp only [map_zero]
-    exact map_zero _)
+  refine evaluated.trans ?_
+  change (T.left.presheaf.map _).hom
+    ((g.left.hom.c.app ((Opens.map U.hom.hom.base).op.obj openSet)).hom 0) = 0
+  simp only [map_zero]
 
 /-- The comparison `(f')^* 𝒥 ⟶ ℐ` induced by `(f')^♯` on the target kernel. -/
 noncomputable def idealMap {T U : Thickening.{u}} (g : T ⟶ U) :

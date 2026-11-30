@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Ellipsoid
 import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp

@@ -86,7 +86,7 @@ theorem of_isPullback {S : Scheme.{u}} {X Y Y' B : AlgebraicSpace S}
 theorem pullback_snd {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y}
     (hf : IsImmersion f) (g : Z ⟶ Y) [HasPullback f g] :
     IsImmersion (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  isImmersion_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g) hf
 
 end IsImmersion
 
@@ -103,7 +103,7 @@ namespace IsClosedImmersion
 theorem pullback_snd {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y}
     (hf : IsClosedImmersion f) (g : Z ⟶ Y) [HasPullback f g] :
     IsClosedImmersion (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  isClosedImmersion_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g) hf
 
 end IsClosedImmersion
 
@@ -121,7 +121,7 @@ namespace IsOpenImmersion
 theorem pullback_snd {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y}
     (hf : IsOpenImmersion f) (g : Z ⟶ Y) [HasPullback f g] :
     IsOpenImmersion (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  isOpenImmersion_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g) hf
 
 end IsOpenImmersion
 

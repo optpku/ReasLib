@@ -40,6 +40,6 @@ variable {A : Type u} [CommRing A]
 /-- Multiplication by `f` as an endomorphism of the regular `A`-module. -/
 @[stacks 091X "principal multiplication endomorphism"]
 noncomputable def mulEnd (f : A) : End (ModuleCat.of A A) :=
-  ModuleCat.ofHom (LinearMap.mulRight A f)
+  CategoryTheory.End.of (ModuleCat.ofHom (LinearMap.mulRight A f))
 
 end CategoryTheory.DerivedCategory.PrincipalPower

@@ -3,7 +3,7 @@ module
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
 public import Mathlib.Data.Finset.Piecewise
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 open scoped BigOperators Matrix

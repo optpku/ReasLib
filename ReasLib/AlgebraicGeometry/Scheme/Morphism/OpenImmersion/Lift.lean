@@ -8,6 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open CategoryTheory

@@ -77,35 +77,35 @@ namespace Pair
 
 /-- Compatibility projection to the canonical pair base morphism. -/
 abbrev base {S : Scheme.{u}} {X Z B : AlgebraicSpace S} {f : X ⟶ Z} {g : Z ⟶ B}
-    {T : Over S} (p : Pair f g T) := p.a
+    {T : Over S} (p : RestrictScalars.Pair f g (ofOver T)) := p.a
 
 /-- Compatibility projection to the canonical pair lift. -/
 abbrev lift {S : Scheme.{u}} {X Z B : AlgebraicSpace S} {f : X ⟶ Z} {g : Z ⟶ B}
-    {T : Over S} (p : Pair f g T) := p.b
+    {T : Over S} (p : RestrictScalars.Pair f g (ofOver T)) := p.b
 
 /-- Build a restriction-of-scalars pair from a morphism `a : T ⟶ B`, a morphism
 `b : T ×_{a,B} Z ⟶ X`, and the over-`Z` triangle. -/
 def of {S : Scheme.{u}} {X Z B : AlgebraicSpace S} {f : X ⟶ Z} {g : Z ⟶ B}
     {T : Over S} (base : ofOver T ⟶ B) (lift : fiber g base ⟶ X)
-    (overZ : lift ≫ f = fiberSnd g base) : Pair f g T :=
+    (overZ : lift ≫ f = fiberSnd g base) : RestrictScalars.Pair f g (ofOver T) :=
   RestrictScalars.Pair.of base lift overZ
 
 /-- A restriction-of-scalars pair consists of the over-`Z` triangle together with
 the pullback cone identity on `T ×_{a,B} Z`. -/
 theorem spec {S : Scheme.{u}} {X Z B : AlgebraicSpace S} {f : X ⟶ Z} {g : Z ⟶ B}
-    {T : Over S} (p : Pair f g T) :
-    p.lift ≫ f = fiberSnd g p.base ∧
-      fiberFst g p.base ≫ p.base = fiberSnd g p.base ≫ g :=
+    {T : Over S} (p : RestrictScalars.Pair f g (ofOver T)) :
+    p.b ≫ f = fiberSnd g p.a ∧
+      fiberFst g p.a ≫ p.a = fiberSnd g p.a ≫ g :=
   RestrictScalars.Pair.spec p
 
 /-- Restriction-of-scalars pairs are equivalent to dependent pairs of a base
 morphism `a : T ⟶ B` and a lift over `Z`. -/
 def sigmaEquiv {S : Scheme.{u}} {X Z B : AlgebraicSpace S} {f : X ⟶ Z}
     {g : Z ⟶ B} {T : Over S} :
-    Pair f g T ≃
+    RestrictScalars.Pair f g (ofOver T) ≃
       Σ (a : ofOver T ⟶ B), {b : fiber g a ⟶ X // b ≫ f = fiberSnd g a} where
-  toFun p := ⟨p.base, ⟨p.lift, p.overZ⟩⟩
-  invFun p := of p.fst p.snd.val p.snd.property
+  toFun p := ⟨p.a, ⟨p.b, (spec (T := T) p).1⟩⟩
+  invFun p := of (T := T) p.fst p.snd.val p.snd.property
   left_inv p := by cases p; rfl
   right_inv p := by cases p; rfl
 

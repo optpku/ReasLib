@@ -117,7 +117,8 @@ noncomputable instance linearCoyonedaAdditive (n : ℤ) :
   map_add {X Y f g} := by
     ext Z h
     change (f + g).unop ≫ h = f.unop ≫ h + g.unop ≫ h
-    simp
+    rw [CategoryTheory.unop_add C f g]
+    exact Preadditive.add_comp (unop Y) (unop X) ((shiftFunctor C n).obj Z) f.unop g.unop h
 
 /-- Shifted Hom into a fixed target is additive in the source. -/
 @[stacks 0G1X "additivity of shifted Hom in the source"]
@@ -149,7 +150,9 @@ noncomputable instance targetFunctorLinear (X : D) (n : ℤ)
     ext h
     change h ≫ (shiftFunctor D n).map (r • f) =
       r • (h ≫ (shiftFunctor D n).map f)
-    simp
+    rw [(shiftFunctor D n).map_smul r f]
+    exact CategoryTheory.Linear.comp_smul X ((shiftFunctor D n).obj Y)
+      ((shiftFunctor D n).obj Y') h r ((shiftFunctor D n).map f)
 
 end Linear
 

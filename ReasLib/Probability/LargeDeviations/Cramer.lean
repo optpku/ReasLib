@@ -4,6 +4,7 @@ public import ReasLib.Probability.Moments.EmpiricalMean
 public import ReasLib.Probability.LargeDeviations.FiniteAlphabetRate
 public import ReasLib.Probability.Sanov
 public import ReasLib.Probability.LargeDeviations.Basic
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Tactic.Positivity
 
 public section
@@ -190,9 +191,10 @@ theorem cramer_finiteAlphabet {Ω : Type u} [MeasurableSpace Ω]
         map_eq := ?_ }
     rw [hYlaw n, hYlaw 0]
   have hμ :
-      ProbabilityMeasure.map ⟨(P : Measure Ω), inferInstance⟩ (hYmeas 0).aemeasurable = μ := by
+      ProbabilityMeasure.mapAEMeasurable ⟨(P : Measure Ω), inferInstance⟩ (hYmeas 0).aemeasurable = μ := by
     apply ProbabilityMeasure.toMeasure_injective
-    simpa using hYlaw 0
+    change Measure.map (Y 0) (P : Measure Ω) = (μ : Measure α)
+    exact hYlaw 0
   have hSanov :=
     sanov_empiricalMeasure_largeDeviations
       (P := (P : Measure Ω)) (X := Y) (hX := hYmeas) (μ := μ) hYindep hident hμ

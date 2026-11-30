@@ -14,6 +14,7 @@ public import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.QuadraticOverLinear
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Analysis.Real.ExtendedSupInf
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -40,12 +41,12 @@ def l1SquareVariationalOptimizer (x : EuclideanSpace ℝ ι) : ι → ℝ :=
 
 /-- The normalized absolute-value optimizer lies in the standard simplex. -/
 theorem l1SquareVariationalOptimizer_mem_stdSimplex (x : EuclideanSpace ℝ ι) :
-    l1SquareVariationalOptimizer x ∈ stdSimplex ℝ ι := by
+    l1SquareVariationalOptimizer x ∈ standardSimplex ℝ ι := by
   by_cases hx : x = 0
   · -- In the zero branch the optimizer is the uniform simplex point.
     have hcard_pos : 0 < (Fintype.card ι : ℝ) := by
       exact_mod_cast Fintype.card_pos_iff.mpr ‹Nonempty ι›
-    rw [l1SquareVariationalOptimizer, if_pos hx, stdSimplex]
+    rw [l1SquareVariationalOptimizer, ite_eq_left hx, standardSimplex]
     constructor
     · intro j
       exact inv_nonneg.mpr hcard_pos.le
@@ -58,7 +59,7 @@ theorem l1SquareVariationalOptimizer_mem_stdSimplex (x : EuclideanSpace ℝ ι) 
       ext i
       have hi := congrArg (fun y : WithLp 1 (ι → ℝ) ↦ y.ofLp i) hzero
       simpa using hi
-    rw [l1SquareVariationalOptimizer, if_neg hx, stdSimplex]
+    rw [l1SquareVariationalOptimizer, ite_eq_right hx, standardSimplex]
     constructor
     · intro j
       exact div_nonneg (abs_nonneg _) hnorm_pos.le
@@ -72,7 +73,7 @@ theorem l1SquareVariationalOptimizer_mem_stdSimplex (x : EuclideanSpace ℝ ι) 
 
 /-- Every simplex point yields a quadratic-over-linear sum at least the squared `ℓ¹` norm. -/
 theorem sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex
-    (x : EuclideanSpace ℝ ι) (lam : ι → ℝ) (hΔ : lam ∈ stdSimplex ℝ ι) :
+    (x : EuclideanSpace ℝ ι) (lam : ι → ℝ) (hΔ : lam ∈ standardSimplex ℝ ι) :
     ((EuclideanSpace.l1Norm x ^ (2 : ℕ) : ℝ) : EReal) ≤ ∑ j, quadratic_over_linear (x j, lam j) := by
   classical
   by_cases hbad : ∃ i, lam i = 0 ∧ x i ≠ 0
@@ -215,7 +216,7 @@ theorem sum_quadratic_over_linear_at_l1SquareVariationalOptimizer (x : Euclidean
       intro j
       have hxj : x j = 0 := by
         simpa using congrArg (fun y : EuclideanSpace ℝ ι ↦ y j) hx
-      rw [l1SquareVariationalOptimizer, if_pos hx, hxj,
+      rw [l1SquareVariationalOptimizer, ite_eq_left hx, hxj,
         quadratic_over_linear_of_pos (inv_pos.mpr hcard_pos)]
       simp
     have hl1_zero : EuclideanSpace.l1Norm x = 0 := by
@@ -240,13 +241,13 @@ theorem sum_quadratic_over_linear_at_l1SquareVariationalOptimizer (x : Euclidean
         ∀ j, quadratic_over_linear (x j, l1SquareVariationalOptimizer x j) = ((|x j| * EuclideanSpace.l1Norm x : ℝ) : EReal) := by
       intro j
       by_cases hxj : x j = 0
-      · rw [l1SquareVariationalOptimizer, if_neg hx]
+      · rw [l1SquareVariationalOptimizer, ite_eq_right hx]
         simp [hxj]
       · have hj_pos : 0 < l1SquareVariationalOptimizer x j := by
-          rw [l1SquareVariationalOptimizer, if_neg hx]
+          rw [l1SquareVariationalOptimizer, ite_eq_right hx]
           exact div_pos (abs_pos.mpr hxj) hnorm_pos
         rw [quadratic_over_linear_of_pos hj_pos]
-        rw [l1SquareVariationalOptimizer, if_neg hx]
+        rw [l1SquareVariationalOptimizer, ite_eq_right hx]
         norm_num
         simpa using congrArg (fun t : ℝ ↦ (t : EReal))
           (sq_div_abs_div_eq_abs_mul hnorm_pos.ne')
@@ -270,7 +271,7 @@ theorem sum_quadratic_over_linear_at_l1SquareVariationalOptimizer (x : Euclidean
 standard simplex. -/
 theorem l1SquareVariationalOptimizer_isMinOn (x : EuclideanSpace ℝ ι) :
     IsMinOn (fun lam : ι → ℝ ↦ ∑ j, quadratic_over_linear (x j, lam j))
-      (stdSimplex ℝ ι) (l1SquareVariationalOptimizer x) := by
+      (standardSimplex ℝ ι) (l1SquareVariationalOptimizer x) := by
   intro lam hlam
   calc
     ∑ j, quadratic_over_linear (x j, l1SquareVariationalOptimizer x j) =
@@ -282,17 +283,17 @@ theorem l1SquareVariationalOptimizer_isMinOn (x : EuclideanSpace ℝ ι) :
 /-- The infimum of the quadratic-over-linear sum over the standard simplex equals the squared
 `ℓ¹` norm. -/
 theorem l1SquareVariationalObjective_sInf_eq_sq_l1_norm (x : EuclideanSpace ℝ ι) :
-    sInf ((fun lam : ι → ℝ ↦ ∑ j, quadratic_over_linear (x j, lam j)) '' (stdSimplex ℝ ι)) =
+    sInf ((fun lam : ι → ℝ ↦ ∑ j, quadratic_over_linear (x j, lam j)) '' (standardSimplex ℝ ι)) =
       ((EuclideanSpace.l1Norm x ^ (2 : ℕ) : ℝ) : EReal) := by
-  have hmem : l1SquareVariationalOptimizer x ∈ stdSimplex ℝ ι :=
+  have hmem : l1SquareVariationalOptimizer x ∈ standardSimplex ℝ ι :=
     l1SquareVariationalOptimizer_mem_stdSimplex x
   have hmin :
-      IsMinOn (fun lam : ι → ℝ ↦ ∑ j, quadratic_over_linear (x j, lam j)) (stdSimplex ℝ ι) (l1SquareVariationalOptimizer x) :=
+      IsMinOn (fun lam : ι → ℝ ↦ ∑ j, quadratic_over_linear (x j, lam j)) (standardSimplex ℝ ι) (l1SquareVariationalOptimizer x) :=
     l1SquareVariationalOptimizer_isMinOn x
   -- Rewrite the infimum over the image set as an infimum over simplex points and evaluate it at the minimizer.
   rw [sInf_image]
   calc
-    (⨅ a, ⨅ (_ : a ∈ stdSimplex ℝ ι), ∑ j, quadratic_over_linear (x j, a j)) = ∑ j, quadratic_over_linear (x j, l1SquareVariationalOptimizer x j) := by
+    (⨅ a, ⨅ (_ : a ∈ standardSimplex ℝ ι), ∑ j, quadratic_over_linear (x j, a j)) = ∑ j, quadratic_over_linear (x j, l1SquareVariationalOptimizer x j) := by
       simpa [iInf_subtype] using IsMinOn.iInf_eq hmem hmin
     _ = ((EuclideanSpace.l1Norm x ^ (2 : ℕ) : ℝ) : EReal) :=
       sum_quadratic_over_linear_at_l1SquareVariationalOptimizer x

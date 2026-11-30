@@ -11,6 +11,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.S
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.PowerQuotient.Module
 public import ReasLib.Algebra.Homology.LocalCohomology.Surjectivity
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.Algebra.Homology.LocalCohomology

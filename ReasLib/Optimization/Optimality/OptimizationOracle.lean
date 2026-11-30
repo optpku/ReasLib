@@ -6,6 +6,8 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Pi
 
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
 public section
 
 open Set
@@ -169,7 +171,7 @@ lemma exists_affineBasis_of_oracleRange
   have hsubset : Set.range b ⊆ Set.range solve := by
     simpa [hb] using hs
   -- Local instance justification (proof-local temporary data): finite subtype needed for cardinality.
-  letI : Fintype s := b.finite_set.fintype
+  letI : Fintype s := b.setFinite.fintype
   have hcard : Fintype.card s = n + 1 := by
     -- The affine basis has exactly `finrank + 1` points, and `finrank ℝ (Fin n → ℝ) = n`.
     rw [b.card_eq_finrank_add_one, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]

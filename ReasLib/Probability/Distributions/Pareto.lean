@@ -30,7 +30,7 @@ theorem symmetricParetoPDFReal_eq (α x : ℝ) :
       if 1 ≤ |x| then (1 / (2 * α)) * |x| ^ (-1 - 1 / α) else 0 := by
   have hexp : -(1 / α + 1) = -1 - 1 / α := by ring
   by_cases hx : 1 ≤ |x|
-  · simp only [symmetricParetoPDFReal, paretoPDFReal, hx, if_true, Real.one_rpow, mul_one, hexp]
+  · simp only [symmetricParetoPDFReal, paretoPDFReal, hx, ite_true, Real.one_rpow, mul_one, hexp]
     ring
   · simp [symmetricParetoPDFReal, paretoPDFReal, hx]
 
@@ -452,7 +452,7 @@ private lemma paretoMeasure_shapeTwo_Ioi (R : ℝ) (hR : 1 ≤ R) :
     -- kernel.
     refine setIntegral_congr_fun measurableSet_Ioi fun x hx ↦ ?_
     have hx1 : 1 ≤ x := le_trans hR (le_of_lt hx)
-    rw [paretoPDFReal, if_pos hx1]
+    rw [paretoPDFReal, ite_eq_left hx1]
     norm_num
   rw [hkernel, integral_const_mul, integral_Ioi_rpow_of_lt (a := -3) (by norm_num) hR0]
   calc

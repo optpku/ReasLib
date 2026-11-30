@@ -50,11 +50,11 @@ def etaleRestriction {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f] :
   map {U V} g := MorphismProperty.CostructuredArrow.homMk g.left trivial
     (by
       change (ofOverFunctor S).map g.left ≫ (V.hom ≫ f) = U.hom ≫ f
-      rw [← Category.assoc, smallEtaleSite.w g]
-      rfl)
+      rw [← Category.assoc, smallEtaleSite.w g])
   map_id := fun _ => MorphismProperty.CostructuredArrow.Hom.ext rfl
   map_comp := fun _ _ => MorphismProperty.CostructuredArrow.Hom.ext rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The morphism map of `etaleRestriction f` retains the underlying morphism of schemes over `S`. -/
 theorem etaleRestriction_map {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f]
     {U V : smallEtaleSite X} (g : U ⟶ V) :

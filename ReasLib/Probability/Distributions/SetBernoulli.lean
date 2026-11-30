@@ -85,7 +85,7 @@ lemma setBernoulli_sdiff_preimage_inter_pattern
 
 private lemma pattern_preimage_cylinder {ι : Type*} {F A : Set ι}
     (hFfin : F.Finite) (hA : A ⊆ F) :
-    MeasurableEquiv.setOf ⁻¹' {s : Set ι | s ∩ F = A} =
+    MeasurableEquiv.setOfPred ⁻¹' {s : Set ι | s ∩ F = A} =
       cylinder (α := fun _ : ι ↦ Prop) hFfin.toFinset
         {fun e : hFfin.toFinset ↦ e.1 ∈ A} := by
   classical
@@ -120,7 +120,7 @@ lemma setBernoulli_inter_eq_pos {ι : Type*} (U : Set ι) (p : unitInterval)
     toNNReal p • Measure.dirac (e ∈ U) + toNNReal (σ p) • Measure.dirac False
   let pattern : hFfin.toFinset → Prop := fun e ↦ e.1 ∈ A
   rw [setBernoulli_apply']
-  change 0 < Measure.infinitePi ν (MeasurableEquiv.setOf ⁻¹' {s | s ∩ F = A})
+  change 0 < Measure.infinitePi ν (MeasurableEquiv.setOfPred ⁻¹' {s | s ∩ F = A})
   rw [pattern_preimage_cylinder hFfin hA]
   change 0 < Measure.infinitePi ν (cylinder hFfin.toFinset {pattern})
   rw [Measure.infinitePi_cylinder ν (MeasurableSet.singleton pattern),
@@ -144,7 +144,7 @@ lemma IsSetBernoulli.measure_inter_eq_pos {ι Ω : Type*} [MeasurableSpace Ω]
     0 < (μ : Measure Ω) {ω | X ω ∩ F = A} := by
   have hpattern : MeasurableSet {s : Set ι | s ∩ F = A} := by
     -- The event pulls back along the indicator equivalence to a measurable finite cylinder.
-    apply (MeasurableEquiv.setOf (α := ι)).measurableSet_preimage.mp
+    apply (MeasurableEquiv.setOfPred (α := ι)).measurableSet_preimage.mp
     rw [pattern_preimage_cylinder hFfin hA]
     exact (MeasurableSet.singleton _).preimage (Finset.measurable_restrict _)
   rw [HasLaw.measure_eq hX hpattern]

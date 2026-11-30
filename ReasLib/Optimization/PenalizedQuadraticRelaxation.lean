@@ -96,7 +96,7 @@ theorem zeroOneFeasibleSet_subset_feasibleSet
     ZeroOneLinearProgram.feasibleSet c A b ⊆ feasibleSet A b := by
   -- Read the mixed-`0,1` system directly, retaining its original rows and binary coordinates.
   intro x hx
-  rw [ZeroOneLinearProgram.feasibleSet, Set.mem_setOf_eq] at hx
+  rw [ZeroOneLinearProgram.feasibleSet, Set.mem_ofPred_eq] at hx
   rw [(ZeroOneLinearProgram.toMixedIntegerLinearProgram c A b).mem_mixedZeroOneFeasibleSet_iff]
     at hx
   rcases hx with ⟨hineq, hbinary, _⟩

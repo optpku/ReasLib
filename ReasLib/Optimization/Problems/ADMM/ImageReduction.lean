@@ -174,7 +174,7 @@ private lemma affineEpigraphHalfspace_closedConvex {n : ℕ}
   constructor
   · rw [convex_iff_add_mem]
     intro u hu v hv s t hs ht hst
-    simp only [Set.mem_setOf_eq] at hu hv ⊢
+    simp only [Set.mem_ofPred_eq] at hu hv ⊢
     simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
       add_dotProduct]
     rw [smul_dotProduct, smul_dotProduct]
@@ -234,7 +234,7 @@ private lemma fenchelBiconjugate_isClosedProperConvex_of_subgradient {n : ℕ}
           ((dotProduct r z.1 : ℝ) : EReal) -
             ERealConvex.fenchelConjugate φ r ≤ (z.2 : EReal)} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     exact fenchelBiconjugate_le_coe_iff φ z.1 z.2
   refine ADMM.IsClosedProperConvex.ofEpigraph ?_ ?_ ?_ ?_
   · rw [hepi]
@@ -258,7 +258,7 @@ private lemma fenchelBiconjugate_isClosedProperConvex_of_subgradient {n : ℕ}
             {z : (Fin n → ℝ) × ℝ |
               (((dotProduct z.1 r - a : ℝ) : EReal)) ≤ (z.2 : EReal)} := by
         ext z
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         rw [← hrvalue, ← EReal.coe_sub, dotProduct_comm r z.1]
       rw [hset]
       exact (affineEpigraphHalfspace_closedConvex r a).1
@@ -283,7 +283,7 @@ private lemma fenchelBiconjugate_isClosedProperConvex_of_subgradient {n : ℕ}
             {z : (Fin n → ℝ) × ℝ |
               (((dotProduct z.1 r - a : ℝ) : EReal)) ≤ (z.2 : EReal)} := by
         ext z
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         rw [← hrvalue, ← EReal.coe_sub, dotProduct_comm r z.1]
       rw [hset]
       exact (affineEpigraphHalfspace_closedConvex r a).2
@@ -310,7 +310,7 @@ private lemma divPositive_isClosedProperConvex {n : ℕ}
         (fun z : (Fin n → ℝ) × ℝ ↦ (z.1, β * z.2)) ⁻¹'
           {z : (Fin n → ℝ) × ℝ | ψ z.1 ≤ (z.2 : EReal)} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     rw [EReal.div_le_iff_le_mul hβereal (EReal.coe_ne_top β), ← EReal.coe_mul]
   refine ADMM.IsClosedProperConvex.ofEpigraph ?_ ?_ ?_ ?_
   · rw [convex_iff_add_mem]

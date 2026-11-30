@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section

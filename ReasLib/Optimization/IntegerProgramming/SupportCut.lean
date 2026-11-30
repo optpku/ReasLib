@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.Fin
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.NumberTheory.Rational.Denominator
 
 public section

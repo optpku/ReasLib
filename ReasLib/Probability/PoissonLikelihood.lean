@@ -5,7 +5,7 @@ public import ReasLib.Analysis.Order.PositiveOrthant.Pi
 public import ReasLib.Probability.Distributions.Poisson
 public import ReasLib.Probability.Likelihood
 
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -341,7 +341,7 @@ theorem isMLE_observedCountVector (d : ι → ℕ) :
   rw [ProbabilityTheory.isMLE_iff, isMaxOn_univ_iff]
   intro rate
   rw [likelihood_poissonVector_eq, likelihood_poissonVector_eq]
-  refine Finset.prod_le_prod ?_ ?_
+  refine Finset.prod_le_prod₀ ?_ ?_
   · intro i hi
     positivity
   · intro i hi

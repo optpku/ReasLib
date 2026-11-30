@@ -73,7 +73,6 @@ theorem evaluation_coevaluation {X Y : C} (right : X ⊗ Y ≅ 𝟙_ C)
     rw [← h_assoc]
     rw [← whisker_exchange_assoc]
   dsimp [evaluation]
-  simp only [Iso.symm_hom, tensorIso_hom, Iso.refl_hom]
   calc
     _ = (λ_ X).hom ≫ (defect right left).inv ≫
         (defect right left).hom ≫ (ρ_ X).inv := by
@@ -108,7 +107,6 @@ theorem coevaluation_evaluation {X Y : C} (right : X ⊗ Y ≅ 𝟙_ C)
           (right.inv ▷ X ≫ (α_ X Y X).hom ≫ X ◁ evaluation right left) ⊗≫
             𝟙 (Z ⊗ X) := by
         dsimp [evaluation]
-        simp only [Iso.symm_hom, tensorIso_hom, Iso.refl_hom]
         monoidal
       _ = 𝟙 (Z ⊗ X) ⊗≫ Z ◁ ((λ_ X).hom ≫ (ρ_ X).inv) ⊗≫
           𝟙 (Z ⊗ X) := by

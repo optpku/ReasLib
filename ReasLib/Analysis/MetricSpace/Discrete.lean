@@ -378,42 +378,21 @@ end
 /-- In a metric space whose distance is the zero-or-one discrete distance, points of a subtype at distance less than one half are equal. -/
 lemma Subtype.eq_of_dist_lt_discrete_half {X : Type*} [MetricSpace X]
     (hdisc : ∀ x y : X, dist x y = discreteMetric (X := X) x y) {E : Set X}
-    {x y : Subtype E} (hxy : dist x y < (1 / 2 : ℝ)) : x = y := by
-  have hle : dist x y ≤ (1 / 2 : ℝ) := by
-    exact le_of_lt hxy
-  have hle' : dist (x : X) (y : X) ≤ (1 / 2 : ℝ) := by
-    simpa [Subtype.dist_eq] using hle
-  have hle'' : discreteMetric (X := X) (x : X) (y : X) ≤ (1 / 2 : ℝ) := by
-    simpa [hdisc (x : X) (y : X)] using hle'
-  have hEq : (x : X) = (y : X) :=
-    (discreteMetric_le_one_half_iff_eq (a := (x : X)) (b := (y : X))).1 hle''
-  apply Subtype.ext
-  exact hEq
+    {x y : ↥E} (hxy : dist x y < (1 / 2 : ℝ)) : x = y := by
+  have hle := le_of_lt hxy
+  rw [Subtype.dist_eq, hdisc] at hle
+  exact Subtype.ext ((discreteMetric_le_one_half_iff_eq x.val y.val).mp hle)
 
 /-- In a metric space whose distance is the zero-or-one discrete distance, every singleton in every subspace is open. -/
 lemma isOpen_singleton_subtype_of_discreteMetric {X : Type*} [MetricSpace X]
     (hdisc : ∀ x y : X, dist x y = discreteMetric (X := X) x y) {E : Set X}
-    (x : Subtype E) : IsOpen ({x} : Set (Subtype E)) := by
-  classical
-  refine (Metric.isOpen_iff).2 ?_
+    (x : ↥E) : IsOpen ({x} : Set ↥E) := by
+  refine Metric.isOpen_iff.mpr ?_
   intro y hy
-  have hyEq : y = x := by
-    simpa using hy
-  refine ⟨(1 / 2 : ℝ), ?_, ?_⟩
-  · nlinarith
-  · intro z hz
-    have hz' : dist x z < (1 / 2 : ℝ) := by
-      have hz1 : dist z y < (1 / 2 : ℝ) := (Metric.mem_ball).1 hz
-      have hz2 : dist z x < (1 / 2 : ℝ) := by
-        simpa [hyEq] using hz1
-      have hz3 : dist x z < (1 / 2 : ℝ) := by
-        simpa [dist_comm] using hz2
-      exact hz3
-    have hzx : z = x := by
-      have hzx' : x = z :=
-        Subtype.eq_of_dist_lt_discrete_half (hdisc := hdisc)
-          (x := x) (y := z) hz'
-      exact hzx'.symm
-    simpa [hzx]
+  refine ⟨(1 / 2 : ℝ), by nlinarith, ?_⟩
+  intro z hz
+  have hzy : z = y :=
+    Subtype.eq_of_dist_lt_discrete_half hdisc (E := E) (Metric.mem_ball.mp hz)
+  exact Set.mem_singleton_iff.mpr (hzy.trans (Set.mem_singleton_iff.mp hy))
 
 end

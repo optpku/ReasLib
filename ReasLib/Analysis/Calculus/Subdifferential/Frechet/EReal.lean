@@ -58,7 +58,7 @@ theorem IsLocalMin.zero_mem_frechetSubdifferential {F : E → EReal}
   filter_upwards [hmin] with y hy
   apply le_trans (b := (r : EReal))
   · apply EReal.coe_le_coe_iff.mpr
-    simp only [ContinuousLinearMap.zero_apply]
+    simp only [zero_apply]
     nlinarith [norm_nonneg (y-x)]
   · simpa only [hr] using hy
 
@@ -73,7 +73,7 @@ theorem add_real_mem_frechetSubdifferential {F : E → EReal}
   have hreal : g x+q (y-x)-(ε/2)*‖y-x‖ ≤ g y := by linarith
   have hh := add_le_add hy (EReal.coe_le_coe_iff.mpr hreal)
   convert hh using 1
-  simp only [←EReal.coe_add,ContinuousLinearMap.add_apply]
+  simp only [←EReal.coe_add,add_apply]
   congr 1
   ring
 
@@ -105,7 +105,7 @@ theorem smul_mem_frechetSubdifferential {F : E → EReal}
   filter_upwards [hp (ε/c) (div_pos hε hc)] with y hy
   have h := mul_le_mul_of_nonneg_left hy (EReal.coe_nonneg.mpr hc.le)
   convert h using 1
-  simp only [←EReal.coe_mul,ContinuousLinearMap.smul_apply,smul_eq_mul]
+  simp only [←EReal.coe_mul,smul_apply,smul_eq_mul]
   congr 1
   field_simp
   <;> ring

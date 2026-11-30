@@ -44,7 +44,8 @@ expected wide-pushout colimit cocone on the underlying spaces. -/
     | some i =>
         -- On each summand, the descended map agrees with the specified cocone leg by coproduct
         -- universal property in `Under`.
-        simpa [p] using! congrArg (fun f => f.right) (Sigma.ι_desc p i)
+        change (Sigma.ι X i ≫ Sigma.desc p).right = (p i).right
+        exact congrArg (fun f => f.right) (Sigma.ι_comp_desc p i)
   · intro m hm
     let δ : ∀ k : Fin 2, ∐ X ⟶ Under.mk (s.ι.app none)
       | 0 => Under.homMk m (hm none)
@@ -64,7 +65,8 @@ expected wide-pushout colimit cocone on the underlying spaces. -/
         have hcomp : (Sigma.ι X i ≫ δ 1).right = (Sigma.ι X i).right ≫ (Sigma.desc p).right := by
           rfl
         have hfac : (Sigma.ι X i).right ≫ (Sigma.desc p).right = s.ι.app (some i) := by
-          simpa [p] using congrArg (fun f => f.right) (Sigma.ι_desc p i)
+          change (Sigma.ι X i ≫ Sigma.desc p).right = (p i).right
+          exact congrArg (fun f => f.right) (Sigma.ι_comp_desc p i)
         exact hcomp.trans hfac
       have hEq : (Sigma.ι X i ≫ δ 0).right = (Sigma.ι X i ≫ δ 1).right :=
         hleft.trans hright.symm

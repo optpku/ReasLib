@@ -222,11 +222,15 @@ theorem maximalIdeal_isMaximal : (maximalIdeal k).IsMaximal := by
         _ = 0 := by rw [ha]; simp
     · apply Ideal.span_le.mpr
       rintro a (⟨i, rfl⟩ | ⟨i, rfl⟩)
-      · simp [RingHom.mem_ker, ε, x]
-      · simp [RingHom.mem_ker, ε, y]
+      · change constantCoeff (X (Var.x i) : PolynomialRing k) = 0
+        exact constantCoeff_X k (Var.x i)
+      · change constantCoeff (X (Var.y i) : PolynomialRing k) = 0
+        exact constantCoeff_X k (Var.y i)
   rw [← hker]
   exact RingHom.ker_isMaximal_of_surjective ε
-    (fun c => ⟨q (C c), by simp [ε, q]⟩)
+    (fun c => ⟨q (C c), by
+      change constantCoeff (C c : PolynomialRing k) = c
+      exact constantCoeff_C Var c⟩)
 
 /-- The presented quotient is a local ring. -/
 instance instIsLocalRing : IsLocalRing (Ring k) := by

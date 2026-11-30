@@ -49,7 +49,7 @@ available for order-theoretic composition. -/
 @[stacks 00IL "elementwise locally nilpotent ideal criterion"]
 theorem isLocallyNilpotent_iff (I : Ideal R) :
     I.IsLocallyNilpotent ↔ ∀ x ∈ I, IsNilpotent x := by
-  simp only [IsLocallyNilpotent, SetLike.le_def, mem_nilradical]
+  simp only [IsLocallyNilpotent, IsConcreteLE.le_iff, mem_nilradical]
 
 /-- A subideal of a locally nilpotent ideal is locally nilpotent. -/
 @[stacks 00IL "local nilpotence is downward closed"]

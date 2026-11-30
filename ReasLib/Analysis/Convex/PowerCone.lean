@@ -97,9 +97,9 @@ private theorem mem_interior_nonnegativeQuadrant_iff (x₁ x₂ : ℝ) :
   rw [show nonnegativeQuadrant = {p : ℝ × ℝ | 0 ≤ p.1} ∩ {p : ℝ × ℝ | 0 ≤ p.2} by
       ext p
       rcases p with ⟨y₁, y₂⟩
-      simpa [Set.mem_setOf_eq, Set.mem_inter_iff] using (mem_nonnegativeQuadrant_iff y₁ y₂),
+      simpa [mem_ofPred_eq, Set.mem_inter_iff] using (mem_nonnegativeQuadrant_iff y₁ y₂),
     interior_inter, hfst, hsnd]
-  simp [Set.mem_setOf_eq, Set.mem_inter_iff]
+  simp [mem_ofPred_eq, Set.mem_inter_iff]
 
 /-- The interior of the planar comparison region `|z| ≤ y` is the strict region `|z| < y`. -/
 private theorem mem_interior_planarComparison_iff (y z : ℝ) :

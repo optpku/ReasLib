@@ -105,13 +105,11 @@ theorem algebraMap_surjectiveOnStalks_of_finitePiColimit
         _ = ϕ.hom (((e j).inv.hom (Pi.single a 1)) * y) := by
           dsimp [z, ϕ]
           rw [map_mul]
-          rfl
         _ = ϕ.hom (((e j).inv.hom (Pi.single a 1)) *
             algebraMap k (F.obj j) ((e j).hom y a)) := himage
         _ = z * algebraMap k c.pt ((e j).hom y a) := by
           dsimp [z, ϕ]
           rw [map_mul, AlgHom.commutes]
-          rfl
     simpa [z] using himage'
 
 end RingHom

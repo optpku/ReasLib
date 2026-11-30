@@ -160,16 +160,16 @@ private lemma summable_nth_exceptional_reciprocals_of_infinite
     Summable (fun n : ℕ ↦ 1 / M (Nat.nth (fun j : ℕ ↦ j + 1 ∈ I) n + 1)) := by
   let P : ℕ → Prop := fun j ↦ j + 1 ∈ I
   let e : ℕ ≃ {j : ℕ // P j} :=
-    (@Nat.Subtype.orderIsoOfNat (setOf P) hIinf.to_subtype).toEquiv
+    (@Nat.Subtype.orderIsoOfNat (Set.ofPred P) hIinf.to_subtype).toEquiv
   have hsub : Summable (fun k : {k : ℕ // P k} ↦ 1 / M (k + 1)) := by
     -- This just repackages the given shifted exceptional subseries along the definitional alias `P`.
     simpa [P] using hsummable_I
   have hsum : Summable (fun n : ℕ ↦ (fun k : {k : ℕ // P k} ↦ 1 / M (k + 1)) (e n)) :=
     e.summable_iff.mpr hsub
   have hnth :
-      ∀ n : ℕ, Nat.nth P n = ↑((@Nat.Subtype.orderIsoOfNat (setOf P) hIinf.to_subtype) n) := by
+      ∀ n : ℕ, Nat.nth P n = ↑((@Nat.Subtype.orderIsoOfNat (Set.ofPred P) hIinf.to_subtype) n) := by
     intro n
-    simpa [P] using (Nat.nth_apply_eq_orderIsoOfNat (p := P) hIinf n)
+    exact Nat.nth_apply_eq_orderIsoOfNat (p := P) hIinf n
   -- Rewriting `Nat.nth` by the infinite order isomorphism produces the increasing enumeration.
   refine hsum.congr ?_
   intro n
@@ -234,7 +234,7 @@ private lemma summable_dense_prefix_indicator
   let P : ℕ → Prop := fun j ↦ j + 1 ∈ I
   let J : Set ℕ := {k : ℕ | k / p < exceptionalCount I (k + 1)}
   let a : ℕ → ℝ := fun k ↦ 1 / M (k + 1)
-  rcases (setOf P).finite_or_infinite with hPfin | hPinf
+  rcases (Set.ofPred P).finite_or_infinite with hPfin | hPinf
   · have hJfin : J.Finite := by
       simpa [J, P] using finite_dense_prefix_set_of_exceptional_finite I p hp hPfin
     change Summable (J.indicator a)

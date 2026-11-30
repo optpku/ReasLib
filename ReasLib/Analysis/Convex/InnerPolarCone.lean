@@ -467,7 +467,7 @@ theorem dualCone_nonempty (C : Set 𝓗) : (dualCone C).Nonempty := by
 theorem isClosed_polarCone (C : Set 𝓗) : IsClosed (polarCone C) := by
   have heq : polarCone C = ⋂ x ∈ C, {u : 𝓗 | ⟪x, u⟫_ℝ ≤ 0} := by
     ext u
-    simp only [mem_polarCone_iff_forall_inner_nonpos, mem_iInter, mem_setOf_eq]
+    simp only [mem_polarCone_iff_forall_inner_nonpos, mem_iInter, mem_ofPred_eq]
   rw [heq]
   exact isClosed_biInter fun x hx ↦
     isClosed_le (continuous_const.inner continuous_id) continuous_const

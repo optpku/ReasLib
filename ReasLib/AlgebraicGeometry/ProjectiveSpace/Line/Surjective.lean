@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

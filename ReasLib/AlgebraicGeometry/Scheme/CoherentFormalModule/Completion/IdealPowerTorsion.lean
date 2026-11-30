@@ -38,8 +38,8 @@ sheaf when one positive exponent annihilates every stage on every affine open. -
 def IsAnnihilatedByIdealPowerOnAffineOpens
     {X : Scheme.{u}} (I : X.IdealSheafData) (E : CoherentFormalModules X I) : Prop :=
   ∃ c : ℕ, 1 ≤ c ∧ ∀ n : ℕ, ∀ U : X.affineOpens,
-    I.ideal U ^ c •
-        (⊤ : Submodule Γ(X, U.1) (((E.obj).obj (op n)).obj.val.obj (op U.1))) = ⊥
+    let sections : ModuleCat Γ(X, U.1) := (E.obj.obj (op n)).obj.val.obj (op U.1)
+    I.ideal U ^ c • (⊤ : Submodule Γ(X, U.1) sections) = ⊥
 
 end AlgebraicGeometry.Scheme.CoherentFormalModules
 

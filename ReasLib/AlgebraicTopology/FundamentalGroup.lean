@@ -9,6 +9,7 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
@@ -47,9 +48,9 @@ path. -/
 theorem fundamentalGroupMulEquivOfPath_apply_fromPath (a : Path x y) (f : Path x x) :
     FundamentalGroup.fundamentalGroupMulEquivOfPath a (FundamentalGroup.fromPath ⟦f⟧) =
       FundamentalGroup.fromPath ⟦(a.symm.trans f).trans a⟧ := by
+  apply End.ext
   change mk (a.symm.trans (f.trans a)) = mk ((a.symm.trans f).trans a)
-  rw [eq]
-  exact (Path.Homotopic.trans_assoc a.symm f a).symm
+  exact eq.mpr (Path.Homotopic.trans_assoc a.symm f a).symm
 
 /-- Homotopic paths with the same endpoints induce the same basepoint-change equivalence
 on fundamental groups. -/
@@ -108,7 +109,8 @@ theorem fundamentalGroupMulEquivOfLoop_eq_one_of_commutative
   let α : FundamentalGroupoid.mk x ≅ FundamentalGroupoid.mk x :=
     (Groupoid.isoEquivHom _ _).symm ⟦ℓ⟧
   -- Unfold the loop action to conjugation by the corresponding groupoid isomorphism.
-  ext g
+  apply MulEquiv.ext
+  intro g
   change α.conj g = g
   exact α.conj_apply_eq_self_of_commutative g
 
@@ -167,23 +169,20 @@ theorem fundamentalGroupMulEquivOfPath_symm (a : Path x y) :
       FundamentalGroup.fundamentalGroupMulEquivOfPath a.symm := by
   have conj_symm {C : Type _} [Category C] {A B : C} (α : A ≅ B) :
       α.conj.symm = α.symm.conj := by
-    ext f
+    apply MulEquiv.ext
+    intro f
     apply α.conj.injective
-    simp
+    exact (α.conj.apply_symm_apply f).trans (α.self_symm_conj f).symm
   rw [FundamentalGroup.fundamentalGroupMulEquivOfPath,
-    FundamentalGroup.fundamentalGroupMulEquivOfPath]
-  ext f
-  rw [conj_symm]
-  simpa only [Equiv.symm_apply_eq] using
-    congrArg (fun q ↦ q f) (congrArg Iso.conj (path_symm_iso_eq_inverse (a := a)))
+    FundamentalGroup.fundamentalGroupMulEquivOfPath, conj_symm]
+  exact congrArg Iso.conj (path_symm_iso_eq_inverse (a := a))
 
 /-- The identity continuous map induces the identity homomorphism on the
 fundamental group at every basepoint. -/
 theorem fundamentalGroupMap_id (x : X) :
     FundamentalGroup.map (.id X) x = MonoidHom.id (FundamentalGroup X x) := by
-  ext γ
-  refine Quotient.inductionOn γ ?_
-  intro p
+  apply MonoidHom.ext
+  rintro ⟨⟨p⟩⟩
   rfl
 
 /-- Composition of continuous maps induces the composition of the corresponding
@@ -191,9 +190,8 @@ homomorphisms on fundamental groups. -/
 theorem fundamentalGroupMap_comp (p : C(X, Y)) (q : C(Y, Z)) (x : X) :
     FundamentalGroup.map (q.comp p) x =
       (FundamentalGroup.map q (p x)).comp (FundamentalGroup.map p x) := by
-  ext γ
-  refine Quotient.inductionOn γ ?_
-  intro r
+  apply MonoidHom.ext
+  rintro ⟨⟨r⟩⟩
   rfl
 
 namespace FundamentalGroup
@@ -238,15 +236,18 @@ equivalence is the homomorphism induced by the forward continuous map. -/
 
 /-- The projections from a product space induce a multiplicative equivalence from the
 fundamental group at `(x, y)` to the product of the fundamental groups at `x` and `y`.
-It is induced by the product comparison on fundamental groupoids, and its inverse pairs
-loop classes. -/
+Its inverse pairs loop classes. -/
 noncomputable def mulEquivProd (x : X) (y : Y) :
     FundamentalGroup (X × Y) (x, y) ≃* (FundamentalGroup X x × FundamentalGroup Y y) :=
-  let comparison := FundamentalGroupoidFunctor.prodIso (TopCat.of X) (TopCat.of Y)
-  let E : πₓ (TopCat.of (X × Y)) ≌ Grpd.of (πₓ (TopCat.of X) × πₓ (TopCat.of Y)) :=
-    CategoryTheory.Equivalence.mk comparison.inv comparison.hom
-      (eqToIso comparison.inv_hom_id.symm) (eqToIso comparison.hom_inv_id)
-  E.fullyFaithfulFunctor.mulEquivEnd (FundamentalGroupoid.mk (x, y))
+  let projections := MonoidHom.prod (FundamentalGroup.map ContinuousMap.fst (x, y))
+    (FundamentalGroup.map ContinuousMap.snd (x, y))
+  { toFun := projections
+    invFun := fun p ↦ fromPath (Path.Homotopic.prod p.1.toPath p.2.toPath)
+    left_inv := fun p ↦ End.ext (Path.Homotopic.prod_projLeft_projRight p.toPath)
+    right_inv := fun p ↦ Prod.ext
+      (End.ext (Path.Homotopic.projLeft_prod p.1.toPath p.2.toPath))
+      (End.ext (Path.Homotopic.projRight_prod p.1.toPath p.2.toPath))
+    map_mul' := projections.map_mul }
 
 /-- The forward homomorphism of the product equivalence is the pair of homomorphisms induced
 by the two continuous projections at `(x, y)`. -/
@@ -288,10 +289,24 @@ theorem mapOfEq_comp_basepointChange (f : C(X, Y)) {x x' : X} {y y' : Y}
     ext
     simpa [mappedIso, startIso, pathIso, endIso, F, mk_map] using!
       (FundamentalGroupoid.conj_eqToHom (p := ⟦δ.map f.continuous⟧) hx.symm hx'.symm).symm
-  ext α
-  change endIso.conj (F.map (pathIso.conj α)) = mappedIso.conj (startIso.conj (F.map α))
-  simp only [F.map_conj, hMapped, Iso.trans_conj, Iso.symm_self_conj]
-  rfl
+  apply MonoidHom.ext
+  intro α
+  change endIso.conj (F.mapEnd (FundamentalGroupoid.mk x') (pathIso.conj α)) =
+    mappedIso.conj (startIso.conj (F.mapEnd (FundamentalGroupoid.mk x) α))
+  have hF : F.mapEnd (FundamentalGroupoid.mk x') (pathIso.conj α) =
+      (F.mapIso pathIso).conj (F.mapEnd (FundamentalGroupoid.mk x) α) :=
+    End.ext (F.map_conj pathIso α)
+  rw [hF, hMapped]
+  let g := F.mapEnd (FundamentalGroupoid.mk x) α
+  symm
+  calc
+    (startIso.symm ≪≫ F.mapIso pathIso ≪≫ endIso).conj (startIso.conj g) =
+        (F.mapIso pathIso ≪≫ endIso).conj (startIso.symm.conj (startIso.conj g)) :=
+      Iso.trans_conj startIso.symm (F.mapIso pathIso ≪≫ endIso) (startIso.conj g)
+    _ = (F.mapIso pathIso ≪≫ endIso).conj g :=
+      congrArg (fun a ↦ (F.mapIso pathIso ≪≫ endIso).conj a) (Iso.symm_self_conj startIso g)
+    _ = endIso.conj ((F.mapIso pathIso).conj g) :=
+      Iso.trans_conj (F.mapIso pathIso) endIso g
 
 /-- For a homotopy `H` from `p` to `q`, the fundamental-group map induced by `p` at `x`
 followed by basepoint change along `H.evalAt x` equals the map induced by `q` at `x`. -/
@@ -300,20 +315,16 @@ theorem basepointChange_comp_map_of_homotopy (p q : C(X, Y)) (H : p.Homotopy q) 
       FundamentalGroup.map q x := by
   let e : (FundamentalGroupoid.map p).obj ⟨x⟩ ≅ (FundamentalGroupoid.map q).obj ⟨x⟩ :=
     (Groupoid.isoEquivHom _ _).symm ⟦H.evalAt x⟧
-  ext α
-  change e.conj ((FundamentalGroupoid.map p).map α) = (FundamentalGroupoid.map q).map α
+  apply MonoidHom.ext
+  intro α
+  apply End.ext
+  change e.inv ≫ ((FundamentalGroupoid.map p).map α.asHom ≫ e.hom) =
+    (FundamentalGroupoid.map q).map α.asHom
   have hnat :
-      (FundamentalGroupoid.map p).map α ≫ e.hom =
-        e.hom ≫ (FundamentalGroupoid.map q).map α := by
-    simpa [e, FundamentalGroupoidFunctor.homotopicMapsNatIso] using
-      NatTrans.naturality (FundamentalGroupoidFunctor.homotopicMapsNatIso H) α
-  have hconj :
-      (FundamentalGroupoid.map q).map α =
-        e.inv ≫ ((FundamentalGroupoid.map p).map α ≫ e.hom) :=
-    (e.eq_inv_comp).2 hnat.symm
-  change e.inv ≫ ((FundamentalGroupoid.map p).map α ≫ e.hom) =
-    (FundamentalGroupoid.map q).map α
-  exact hconj.symm
+      (FundamentalGroupoid.map p).map α.asHom ≫ e.hom =
+        e.hom ≫ (FundamentalGroupoid.map q).map α.asHom :=
+    NatTrans.naturality (FundamentalGroupoidFunctor.homotopicMapsNatIso H) α.asHom
+  exact ((e.eq_inv_comp).2 hnat.symm).symm
 
 /-- Maps homotopic relative to a singleton induce the same fundamental-group homomorphism
 after identifying their values at the fixed point with a common target basepoint. -/
@@ -346,7 +357,8 @@ theorem mapOfEq_eq_of_homotopyRel_singleton
   have htrans_iso : eP ≪≫ eHg = eHf := by
     ext
     exact htrans_hom
-  ext α
+  apply MonoidHom.ext
+  intro α
   -- The homotopy track gives the basepoint-change relation before the endpoint transport.
   have hcomm : eP.conj (FundamentalGroup.map f x α) = FundamentalGroup.map g x α := by
     exact congrArg (fun k ↦ k α)
@@ -389,8 +401,9 @@ theorem fundamentalGroup_map_injective {E : Type u} {B : Type v}
     (hp : IsCoveringMap p) (e : E) :
     Function.Injective (FundamentalGroup.map ⟨p, hp.continuous⟩ e) := by
   intro γ₁ γ₂ h
-  apply hp.injective_path_homotopic_map e e
-  exact h
+  apply End.ext
+  exact hp.injective_path_homotopic_map e e
+    (congrArg (fun γ : FundamentalGroup B (p e) ↦ γ.toPath) h)
 
 /-- If two points in the fiber `p ⁻¹' {b}` of a covering map are joined by a path in `E`,
 the image subgroups of the induced maps on fundamental groups are conjugate inside `π₁(B, b)`.
@@ -494,17 +507,15 @@ theorem iff_pathConnected_subsingleton :
   constructor
   · intro hX
     let _ : SimplyConnectedSpace X := hX
-    refine ⟨inferInstance, fun x ↦ ?_⟩
-    change Subsingleton (Path.Homotopic.Quotient x x)
-    infer_instance
+    exact ⟨inferInstance, fun x ↦ inferInstance⟩
   · intro hX
     rcases hX with ⟨hPath, hπ₁⟩
     let _ : PathConnectedSpace X := hPath
     rw [simply_connected_iff_loops_nullhomotopic]
     refine ⟨hPath, fun x γ ↦ ?_⟩
-    have hsub := hπ₁ x
-    change Subsingleton (Path.Homotopic.Quotient x x) at hsub
-    exact Quotient.exact (@Subsingleton.elim (Path.Homotopic.Quotient x x) hsub ⟦γ⟧ ⟦Path.refl x⟧)
+    apply eq.mp
+    exact congrArg (fun p : FundamentalGroup X x ↦ p.toPath)
+      ((hπ₁ x).elim (fromPath ⟦γ⟧) (fromPath ⟦Path.refl x⟧))
 
 end SimplyConnectedSpace
 
@@ -777,14 +788,8 @@ private lemma loop_trans_comm
 theorem fundamentalGroup_mul_comm (a b : FundamentalGroup X HSpace.e) :
     a * b = b * a := by
   -- Translate the group law into path composition of loop classes and use commutativity there.
-  change (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e).trans
-      (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e) =
-    (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e).trans
-      (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
-  exact
-    loop_trans_comm (X := X)
-      (b : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
-      (a : Path.Homotopic.Quotient (HSpace.e : X) HSpace.e)
+  apply End.ext
+  exact loop_trans_comm (X := X) b.toPath a.toPath
 
 /-- The fundamental group at the unit of an `HSpace` is abelian. In particular, the fundamental
 group of a topological group at the identity is abelian via `IsTopologicalGroup.hSpace`. -/
@@ -889,7 +894,7 @@ private theorem pointwiseInvLoopClass_mul_eq_one (δ : Path (1 : G) 1) :
     exact inv_mul_cancel (δ t)
   have hhom := loop_pointwise_mul_homotopic_trans δinv δ
   rw [hmul_refl] at hhom
-  rw [FundamentalGroup.mul_def, FundamentalGroup.one_def]
+  apply End.ext
   exact Path.Homotopic.Quotient.eq.mpr hhom.symm
 
 /-- Pointwise inversion of a loop at the identity represents the same fundamental-group

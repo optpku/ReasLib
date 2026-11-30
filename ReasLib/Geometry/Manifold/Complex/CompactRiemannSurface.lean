@@ -183,7 +183,7 @@ lemma CompactRiemannSurfaceHom.chartValidity_eventuallyEq
         (extChartAt 𝓘(ℂ) x).symm ⁻¹' (f ⁻¹' (extChartAt 𝓘(ℂ) (f x)).source) : Set ℂ) := by
   -- Normalize the ambient neighborhood to the exact chart-validity set from the ext-chart API.
   simpa using
-    (ContinuousWithinAt.extChartAt_symm_preimage_inter_range_eventuallyEq
+    (ContinuousWithinAt.extChartAt_symm_preimage_inter_range_eventuallyEqSet
       (I := 𝓘(ℂ)) (I' := 𝓘(ℂ)) (s := Set.univ) (f := f) (x := x)
       (f.mdifferentiable x).continuousWithinAt)
 

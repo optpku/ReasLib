@@ -126,9 +126,9 @@ private theorem inv_naturality {W W' V V' : AlgebraicSpace S}
   rw [← ha, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 private theorem pair_ext {f : X ⟶ Z} {g : Z ⟶ B} {T : Over S}
-    {p q : Pair f g T} (hbase : p.base = q.base)
+    {p q : RestrictScalars.Pair.over f g T} (hbase : p.a = q.a)
     (hlift : Eq.ndrec (motive := fun a : ofOver T ⟶ B => fiber g a ⟶ X)
-      p.lift hbase = q.lift) : p = q := by
+      p.b hbase = q.b) : p = q := by
   rcases p with ⟨a, b, hb⟩
   rcases q with ⟨a', b', hb'⟩
   cases hbase
@@ -136,37 +136,61 @@ private theorem pair_ext {f : X ⟶ Z} {g : Z ⟶ B} {T : Over S}
   rfl
 
 private theorem pairMap_overZ (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : Pair (mapX f g h) (pullback.fst h g) T) :
-    ((fiberIso h g p.base).inv ≫ p.lift ≫ pullback.snd h (f ≫ g)) ≫ f =
-      fiberSnd g (p.base ≫ h) :=
+    (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) :
+    ((fiberIso h g p.a).inv ≫ p.b ≫ pullback.snd h (f ≫ g)) ≫ f =
+      fiberSnd g (p.a ≫ h) :=
   by
-    apply (cancel_epi (fiberIso h g p.base).hom).1
+    apply (cancel_epi (fiberIso h g p.a).hom).1
     simp only [Category.assoc, Iso.hom_inv_id_assoc]
-    rw [← mapX_snd, ← Category.assoc]
-    erw [p.overZ]
-    exact (fiberIso_snd h g p.base).symm
+    refine Eq.trans ?_ (fiberIso_snd (T := T) h g p.a).symm
+    change (p.b ≫ pullback.snd h (f ≫ g)) ≫ f =
+      pullback.snd p.a (pullback.fst h g) ≫ pullback.snd h g
+    calc
+      (p.b ≫ pullback.snd h (f ≫ g)) ≫ f =
+          p.b ≫ (pullback.snd h (f ≫ g) ≫ f) := Category.assoc _ _ _
+      _ = p.b ≫ (mapX f g h ≫ pullback.snd h g) :=
+        congrArg (fun k : pullback h (f ≫ g) ⟶ Z => p.b ≫ k) (mapX_snd f g h).symm
+      _ = (p.b ≫ mapX f g h) ≫ pullback.snd h g := (Category.assoc _ _ _).symm
+      _ = pullback.snd p.a (pullback.fst h g) ≫ pullback.snd h g :=
+        congrArg (fun k : pullback p.a (pullback.fst h g) ⟶ pullback h g =>
+          k ≫ pullback.snd h g) p.overZ
 
 /-- The forward transformation sends a pair over `B'` to the pair over `B`
 with base `a' ≫ h` and lift transported along `fiberIso`. -/
 def pairMap (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : Pair (mapX f g h) (pullback.fst h g) T) : Pair f g T :=
-  Pair.of (p.base ≫ h)
-    ((fiberIso h g p.base).inv ≫ p.lift ≫ pullback.snd h (f ≫ g))
+    (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) : RestrictScalars.Pair.over f g T :=
+  RestrictScalars.Pair.of (p.a ≫ h)
+    ((fiberIso h g p.a).inv ≫ p.b ≫ pullback.snd h (f ≫ g))
     (by exact pairMap_overZ f g h p)
 
 private theorem pairMap_base (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : Pair (mapX f g h) (pullback.fst h g) T) :
-    (pairMap f g h p).base = p.base ≫ h := rfl
+    (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) :
+    (pairMap f g h p).a = p.a ≫ h := rfl
 
 private theorem pairMap_lift (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : Pair (mapX f g h) (pullback.fst h g) T) :
-    (pairMap f g h p).lift =
-      (fiberIso h g p.base).inv ≫ p.lift ≫ pullback.snd h (f ≫ g) := rfl
+    (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) :
+    (pairMap f g h p).b =
+      (fiberIso h g p.a).inv ≫ p.b ≫ pullback.snd h (f ≫ g) := rfl
+
+private theorem pairInv_comp_f (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
+    {T : Over S} (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
+    ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b)) ≫ f =
+      (fiberIso h g a').hom ≫ fiberSnd g (a' ≫ h) := by
+  have hover : (eqToHom (congrArg (fiber g) hq) ≫ q.b) ≫ f =
+      fiberSnd g (a' ≫ h) := by
+    calc
+      _ = eqToHom (congrArg (fiber g) hq) ≫ (q.b ≫ f) := Category.assoc _ _ _
+      _ = eqToHom (congrArg (fiber g) hq) ≫ fiberSnd g q.a :=
+        congrArg (fun k : fiber g q.a ⟶ Z => eqToHom (congrArg (fiber g) hq) ≫ k)
+          q.overZ
+      _ = _ := fiber_transport_snd g hq
+  exact (Category.assoc _ _ _).trans
+    (congrArg (fun k : fiber g (a' ≫ h) ⟶ Z => (fiberIso h g a').hom ≫ k) hover)
 
 private theorem pairInv_condition (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
-    {T : Over S} (a' : ofOver T ⟶ B') (q : Pair f g T) (hq : a' ≫ h = q.base) :
+    {T : Over S} (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
     (fiberFst (pullback.fst h g) a' ≫ a') ≫ h =
-      ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.lift)) ≫
+      ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b)) ≫
         (f ≫ g) :=
   by
     calc
@@ -176,20 +200,25 @@ private theorem pairInv_condition (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
         simp only [Category.assoc]
       _ = (fiberIso h g a').hom ≫ (fiberSnd g (a' ≫ h) ≫ g) := by
         rw [fiber_condition]
-      _ = ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.lift)) ≫
+      _ = ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b)) ≫
           (f ≫ g) := by
-        simp only [Category.assoc]
-        erw [reassoc_of% q.overZ, ← Category.assoc (eqToHom _), fiber_transport_snd g hq]
+        calc
+          _ = ((fiberIso h g a').hom ≫ fiberSnd g (a' ≫ h)) ≫ g :=
+            (Category.assoc _ _ _).symm
+          _ = (((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b)) ≫ f) ≫ g :=
+            congrArg (fun k : fiber (pullback.fst h g) a' ⟶ Z => k ≫ g)
+              (pairInv_comp_f f g h a' q hq).symm
+          _ = _ := Category.assoc _ _ _
 
 private def pairInvLift (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (a' : ofOver T ⟶ B') (q : Pair f g T) (hq : a' ≫ h = q.base) :
+    (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
     fiber (pullback.fst h g) a' ⟶ pullback h (f ≫ g) :=
   pullback.lift (fiberFst (pullback.fst h g) a' ≫ a')
-    ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.lift))
+    ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b))
     (pairInv_condition f g h a' q hq)
 
 private theorem pairInv_overZ (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (a' : ofOver T ⟶ B') (q : Pair f g T) (hq : a' ≫ h = q.base) :
+    (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
     pairInvLift f g h a' q hq ≫ mapX f g h = fiberSnd (pullback.fst h g) a' :=
   by
     apply pullback.hom_ext
@@ -200,93 +229,101 @@ private theorem pairInv_overZ (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Ov
     · show (pairInvLift f g h a' q hq ≫ mapX f g h) ≫ pullback.snd h g =
         fiberSnd (pullback.fst h g) a' ≫ pullback.snd h g
       rw [Category.assoc, mapX_snd, ← Category.assoc, pairInvLift, pullback.lift_snd]
-      simp only [Category.assoc]
-      erw [q.overZ, fiber_transport_snd g hq, fiberIso_snd]
+      exact (pairInv_comp_f f g h a' q hq).trans (fiberIso_snd h g a')
 
 /-- The inverse transformation reconstructs a pair over `B'` from a `B'`-point
 and a compatible restriction-of-scalars pair over `B`. -/
 def pairInv (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (a' : ofOver T ⟶ B') (q : Pair f g T) (hq : a' ≫ h = q.base) :
-    Pair (mapX f g h) (pullback.fst h g) T :=
-  Pair.of a'
+    (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
+    RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T :=
+  RestrictScalars.Pair.of a'
     (pullback.lift (fiberFst (pullback.fst h g) a' ≫ a')
-      ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.lift))
+      ((fiberIso h g a').hom ≫ (eqToHom (congrArg (fiber g) hq) ≫ q.b))
       (by exact pairInv_condition f g h a' q hq))
     (by exact pairInv_overZ f g h a' q hq)
 
 private theorem pairInv_lift (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (a' : ofOver T ⟶ B') (q : Pair f g T) (hq : a' ≫ h = q.base) :
-    (pairInv f g h a' q hq).lift = pairInvLift f g h a' q hq := rfl
+    (a' : ofOver T ⟶ B') (q : RestrictScalars.Pair.over f g T) (hq : a' ≫ h = q.a) :
+    (pairInv f g h a' q hq).b = pairInvLift f g h a' q hq := rfl
 
 private theorem pairEquiv_left_inv (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
     (T : Over S) :
     Function.LeftInverse
-      (fun (p : { p : (ofOver T ⟶ B') × Pair f g T // p.1 ≫ h = p.2.base }) ↦
+      (fun (p : { p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T // p.1 ≫ h = p.2.a }) ↦
         pairInv f g h p.1.1 p.1.2 p.2)
-      (fun (p : Pair (mapX f g h) (pullback.fst h g) T) ↦
-        (⟨⟨p.base, pairMap f g h p⟩, rfl⟩ :
-          { p : (ofOver T ⟶ B') × Pair f g T // p.1 ≫ h = p.2.base })) :=
+      (fun (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) ↦
+        (⟨⟨p.a, pairMap f g h p⟩, rfl⟩ :
+          { p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T // p.1 ≫ h = p.2.a })) :=
   by
     intro p
-    refine pair_ext (p := pairInv f g h p.base (pairMap f g h p) rfl) (q := p) rfl ?_
-    change (pairInv f g h p.base (pairMap f g h p) rfl).lift = p.lift
-    rw [pairInv_lift]
-    apply pullback.hom_ext
-    · show _ ≫ pullback.fst h (f ≫ g) = p.lift ≫ pullback.fst h (f ≫ g)
-      rw [pairInvLift]
-      erw [pullback.lift_fst]
-      rw [← mapX_fst f g h, ← Category.assoc]
-      erw [p.overZ]
-      exact fiber_condition (pullback.fst h g) p.base
-    · show _ ≫ pullback.snd h (f ≫ g) = p.lift ≫ pullback.snd h (f ≫ g)
-      rw [pairInvLift]
-      erw [pullback.lift_snd]
-      change (fiberIso h g p.base).hom ≫ (fiberIso h g p.base).inv ≫
-        (p.lift ≫ pullback.snd h (f ≫ g)) = p.lift ≫ pullback.snd h (f ≫ g)
-      exact Iso.hom_inv_id_assoc _ _
+    refine pair_ext (p := pairInv f g h p.a (pairMap f g h p) rfl) (q := p) rfl ?_
+    have hq : p.a ≫ h = (pairMap f g h p).a := (pairMap_base f g h p).symm
+    change pairInvLift f g h p.a (pairMap f g h p) hq = p.b
+    refine pullback.hom_ext (W := fiber (pullback.fst h g) p.a) ?_ ?_
+    · refine Eq.trans ?_ (Eq.trans (fiber_condition (T := T) (pullback.fst h g) p.a) ?_)
+      · exact pullback.lift_fst _ _ _
+      · change pullback.snd p.a (pullback.fst h g) ≫ pullback.fst h g =
+          p.b ≫ pullback.fst h (f ≫ g)
+        calc
+          pullback.snd p.a (pullback.fst h g) ≫ pullback.fst h g =
+              (p.b ≫ mapX f g h) ≫ pullback.fst h g :=
+            congrArg (fun k : pullback p.a (pullback.fst h g) ⟶ pullback h g =>
+              k ≫ pullback.fst h g) p.overZ.symm
+          _ = p.b ≫ (mapX f g h ≫ pullback.fst h g) := Category.assoc _ _ _
+          _ = p.b ≫ pullback.fst h (f ≫ g) :=
+            congrArg (fun k : pullback h (f ≫ g) ⟶ B' => p.b ≫ k) (mapX_fst f g h)
+    · calc
+        _ = (fiberIso h g p.a).hom ≫
+            (eqToHom (congrArg (fiber g) hq) ≫ (pairMap f g h p).b) :=
+          pullback.lift_snd _ _ _
+        _ = _ := by
+          change (fiberIso h g p.a).hom ≫
+            (𝟙 (fiber g (p.a ≫ h)) ≫
+              ((fiberIso h g p.a).inv ≫ p.b ≫ pullback.snd h (f ≫ g))) = _
+          simp only [Category.id_comp, Iso.hom_inv_id_assoc]
 
 private theorem pairEquiv_right_inv (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
     (T : Over S) :
     Function.RightInverse
-      (fun (p : { p : (ofOver T ⟶ B') × Pair f g T // p.1 ≫ h = p.2.base }) ↦
+      (fun (p : { p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T // p.1 ≫ h = p.2.a }) ↦
         pairInv f g h p.1.1 p.1.2 p.2)
-      (fun (p : Pair (mapX f g h) (pullback.fst h g) T) ↦
-        (⟨⟨p.base, pairMap f g h p⟩, rfl⟩ :
-          { p : (ofOver T ⟶ B') × Pair f g T // p.1 ≫ h = p.2.base })) :=
+      (fun (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) ↦
+        (⟨⟨p.a, pairMap f g h p⟩, rfl⟩ :
+          { p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T // p.1 ≫ h = p.2.a })) :=
   by
     rintro ⟨⟨a', q⟩, hq⟩
     apply Subtype.ext
     apply Prod.ext
     · rfl
     · refine pair_ext (p := pairMap f g h (pairInv f g h a' q hq)) (q := q) hq ?_
-      have hlift : (pairMap f g h (pairInv f g h a' q hq)).lift =
-          eqToHom (congrArg (fiber g) hq) ≫ q.lift := by
-        change (fiberIso h g a').inv ≫ (pairInv f g h a' q hq).lift ≫
+      have hlift : (pairMap f g h (pairInv f g h a' q hq)).b =
+          eqToHom (congrArg (fiber g) hq) ≫ q.b := by
+        change (fiberIso h g a').inv ≫ (pairInv f g h a' q hq).b ≫
           pullback.snd h (f ≫ g) = _
         rw [pairInv_lift]
         simp [pairInvLift, pullback.lift_snd]
       rw [hlift]
-      exact fiber_transport_lift g hq q.lift
+      exact fiber_transport_lift g hq q.b
 
 /-- Pairs over the base change correspond to compatible pairs of a `B'`-point
 and a restriction-of-scalars point over `B`. -/
 def pairEquiv (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) (T : Over S) :
-    Pair (mapX f g h) (pullback.fst h g) T ≃
-      { p : (ofOver T ⟶ B') × Pair f g T // p.1 ≫ h = p.2.base } where
-  toFun p := ⟨⟨p.base, pairMap f g h p⟩, rfl⟩
+    RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T ≃
+      { p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T // p.1 ≫ h = p.2.a } where
+  toFun p := ⟨⟨p.a, pairMap f g h p⟩, rfl⟩
   invFun p := pairInv f g h p.1.1 p.1.2 p.2
   left_inv := by exact pairEquiv_left_inv f g h T
   right_inv := by exact pairEquiv_right_inv f g h T
 
 /-- `pairEquiv` sends a pair to its `B'`-point together with `pairMap`. -/
 theorem pairEquiv_apply (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : Pair (mapX f g h) (pullback.fst h g) T) :
-    (pairEquiv f g h T p).1 = ⟨p.base, pairMap f g h p⟩ :=
+    (p : RestrictScalars.Pair.over (mapX f g h) (pullback.fst h g) T) :
+    (pairEquiv f g h T p).1 = ⟨p.a, pairMap f g h p⟩ :=
   rfl
 
 /-- The inverse of `pairEquiv` is `pairInv` on a compatible pair of points. -/
 theorem pairEquiv_symm_apply (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B) {T : Over S}
-    (p : (ofOver T ⟶ B') × Pair f g T) (hp : p.1 ≫ h = p.2.base) :
+    (p : (ofOver T ⟶ B') × RestrictScalars.Pair.over f g T) (hp : p.1 ≫ h = p.2.a) :
     (pairEquiv f g h T).symm ⟨p, hp⟩ = pairInv f g h p.1 p.2 hp :=
   rfl
 

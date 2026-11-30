@@ -105,7 +105,7 @@ private theorem lift_alternating_injective (t : Bool → H) (b : K)
     change (bif sign then generator i else (generator i)⁻¹) * f (FreeGroup.mk rest) = _
     cases sign <;>
       simp only [Bool.cond_false, Bool.cond_true, generator, initialPart, middle, finalPart,
-        Bool.false_eq_true, if_false, if_true, L.map_inv, R.map_inv, mul_inv_rev, inv_inv,
+        Bool.false_eq_true, ite_false, ite_true, L.map_inv, R.map_inv, mul_inv_rev, inv_inv,
         mul_assoc]
   have addMiddle (sign : Bool) {z : Subgroup.amalgamatedProductAlong e}
       (h : HasOutsideWord e (some false) z) :
@@ -127,9 +127,16 @@ private theorem lift_alternating_injective (t : Bool → H) (b : K)
       cases sign
       · simpa [finalPart, L, hf] using
           prependLeft e (emptyOutsideWord e) (by decide) (ht_inv i)
-      · simpa [finalPart, L, R, hf, mul_assoc] using
-          prependLeft e (prependRight e (emptyOutsideWord e) (by decide) hb)
-            (by decide) (ht_inv i)
+      · have h : L ((t i)⁻¹) * (R b * 1) = finalPart i true * f (FreeGroup.mk []) := by
+          calc
+            L ((t i)⁻¹) * (R b * 1) = L ((t i)⁻¹) * R b :=
+              congrArg (L ((t i)⁻¹) * ·) (mul_one (R b))
+            _ = finalPart i true * 1 := rfl
+            _ = finalPart i true * f (FreeGroup.mk []) :=
+              congrArg (finalPart i true * ·) hf.symm
+        exact Eq.mp (congrArg (HasOutsideWord e (some false)) h)
+          (prependLeft e (prependRight e (emptyOutsideWord e) (by decide) hb)
+            (by decide) (ht_inv i))
     | cons letter rest ih =>
       obtain ⟨j, next⟩ := letter
       intro i sign h
@@ -141,22 +148,22 @@ private theorem lift_alternating_injective (t : Bool → H) (b : K)
         (middle sign * (finalPart i sign * (initialPart j next * z)))
       apply addMiddle
       cases sign <;> cases next
-      · simpa only [initialPart, finalPart, Bool.false_eq_true, if_false, L, R, mul_assoc] using
+      · simpa only [initialPart, finalPart, Bool.false_eq_true, ite_false, L, R, mul_assoc] using
           prependLeft e
             (prependRight e (prependLeft e hz (by decide) (ht j)) (by decide) hb_inv)
             (by decide) (ht_inv i)
       · have hij : i ≠ j := fun hEq ↦ Bool.false_ne_true (hstep hEq)
-        simpa only [initialPart, finalPart, Bool.false_eq_true, if_false, if_true, L, map_mul,
+        simpa only [initialPart, finalPart, Bool.false_eq_true, ite_false, ite_true, L, map_mul,
           mul_assoc] using prependLeft e hz (by decide) (hsep i j hij)
       · have hij : i ≠ j := fun hEq ↦ Bool.false_ne_true (hstep hEq).symm
         have hcancel : finalPart i true * (initialPart j false * z) = L ((t i)⁻¹ * t j) * z := by
-          simp only [finalPart, initialPart, Bool.false_eq_true, if_false, if_true,
+          simp only [finalPart, initialPart, Bool.false_eq_true, ite_false, ite_true,
             R.map_inv, mul_assoc, mul_inv_cancel_left]
           rw [← mul_assoc]
           exact congrArg (· * z) (map_mul L ((t i)⁻¹) (t j)).symm
         rw [hcancel]
         exact prependLeft e hz (by decide) (hsep i j hij)
-      · simpa only [initialPart, finalPart, if_true, L, R, mul_assoc] using
+      · simpa only [initialPart, finalPart, ite_true, L, R, mul_assoc] using
           prependLeft e
             (prependRight e (prependLeft e hz (by decide) (ht j)) (by decide) hb)
             (by decide) (ht_inv i)
@@ -175,7 +182,7 @@ private theorem lift_alternating_injective (t : Bool → H) (b : K)
     have hp := prependLeft e hw (by decide) (ht i)
     cases sign
     · exact (outsideWord_ne_one e (prependRight e hp (by decide) hb_inv)
-        (by simpa [initialPart, L, R, mul_assoc] using hg)).elim
+        ((mul_assoc (R (b⁻¹)) (L (t i)) _).symm.trans hg)).elim
     · exact (outsideWord_ne_one e hp (by simpa [initialPart, L] using hg)).elim
 
 /-- The amalgamated free product along `e : A ≃* B` is SQ-universal if `x` and `y`
@@ -220,7 +227,7 @@ theorem isSQUniversal_of_freeGroup_fg_infiniteIndex [IsFreeGroup H]
       ({qx, identityCoset} : Set (H ⧸ A)).Finite)
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective qx
   obtain ⟨y, rfl⟩ := QuotientGroup.mk_surjective qy
-  obtain ⟨b, _, hb⟩ := SetLike.exists_of_lt hA'_proper
+  obtain ⟨b, _, hb⟩ := IsConcreteLE.exists_of_lt hA'_proper
   have mk_eq_identity {z : H} (hz : z ∈ A) : (QuotientGroup.mk z : H ⧸ A) = identityCoset := by
     symm
     exact QuotientGroup.eq.mpr (by simpa only [inv_one, one_mul] using hz)
@@ -243,7 +250,7 @@ theorem isSQUniversal_amalgamatedProductAlong_of_exists_blockingPair
     (A : Subgroup H) (B : Subgroup K) (e : A ≃* B) (hB_proper : B < ⊤)
     (hblocking : ∃ x₁ x₂, A.IsBlockingPair x₁ x₂) :
     IsSQUniversal.{max u v, w} (Subgroup.amalgamatedProductAlong e) := by
-  obtain ⟨b, _, hb⟩ := SetLike.exists_of_lt hB_proper
+  obtain ⟨b, _, hb⟩ := IsConcreteLE.exists_of_lt hB_proper
   obtain ⟨x, y, hpair⟩ := hblocking
   by_cases hA : A = ⊥
   · apply Subgroup.amalgamatedProductAlong.isSQUniversal_of_left_coset_reps e x y b

@@ -107,7 +107,7 @@ lemma norm_penalty_penalized_eq_huber_at_radial_candidate (μ : PosReal) (x : E)
     have hcoeff : (1 - (μ : ℝ) / μ : ℝ) = 0 := by
       rw [div_self hμ_ne, sub_self]
     -- On the closed ball the candidate is the origin, so the value is purely quadratic.
-    rw [if_pos hball]
+    rw [ite_eq_left hball]
     simp [hcoeff]
   · have houter : μ < ‖x‖ := lt_of_not_ge hball
     have hnorm_pos : 0 < ‖x‖ := lt_trans (PosReal.coe_pos μ) houter
@@ -136,7 +136,7 @@ lemma norm_penalty_penalized_eq_huber_at_radial_candidate (μ : PosReal) (x : E)
         field_simp [hnorm_pos.ne']
       exact hscalar
     -- Outside the ball the candidate has norm `‖x‖ - μ` and residual norm `μ`.
-    rw [if_neg hball, hmax, hnorm_candidate, hdist_candidate]
+    rw [ite_eq_right hball, hmax, hnorm_candidate, hdist_candidate]
     have hquad : ((1 / (2 * (μ : ℝ)) : ℝ) * μ ^ (2 : ℕ)) = μ / 2 := by
       field_simp [((PosReal.coe_pos μ).ne')]
     rw [hquad]
@@ -152,10 +152,10 @@ lemma coe_huber_function_apply_piecewise (μ : PosReal) (x : E) :
         ((‖x‖ - μ / 2 : ℝ) : EReal) := by
   -- This is the real Huber formula with each branch viewed in `EReal`.
   by_cases hball : ‖x‖ ≤ μ
-  · rw [huber_function_apply, if_pos hball, if_pos hball]
+  · rw [huber_function_apply, ite_eq_left hball, ite_eq_left hball]
     congr 1
     ring
-  · rw [huber_function_apply, if_neg hball, if_neg hball]
+  · rw [huber_function_apply, ite_eq_right hball, ite_eq_right hball]
 
 /-- In a real normed space, the Moreau envelope of the norm is the canonical Huber function viewed in `EReal`. -/
 theorem moreau_envelope_norm_penalty_eq_huber_function (μ : PosReal) :

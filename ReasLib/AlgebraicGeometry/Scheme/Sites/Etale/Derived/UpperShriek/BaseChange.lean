@@ -52,7 +52,7 @@ variable {X Y X' Y' : Scheme.{u}}
   [CompactSpace Y'] [QuasiSeparatedSpace Y']
   (P : Of Y (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y))
   (Λ : Type u) [CommRing Λ]
-  [hΛ : Fact (AddMonoid.IsTorsion Λ)]
+  [hΛ : Fact (IsAddTorsion Λ)]
 
   [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
   [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]

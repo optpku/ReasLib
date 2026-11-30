@@ -8,6 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GermProperty.LocalRing
 public import ReasLib.RingTheory.Etale.LocalProperty.Examples
+import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 
 /-!
@@ -35,7 +36,7 @@ private theorem moduleDepth_self_eq_of_ringEquiv {R S : Type u} [CommRing R] [Co
   have hdepth (T : Type u) [CommRing T] [IsLocalRing T] :
       moduleDepth T T = sSup ((IsLocalRing.maximalIdeal T).regularSequenceLengths T) := by
     unfold moduleDepth Ideal.depth
-    rw [if_neg]
+    rw [ite_eq_right]
     simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using
       (IsLocalRing.maximalIdeal.isMaximal T).ne_top
   rw [hdepth R, hdepth S]

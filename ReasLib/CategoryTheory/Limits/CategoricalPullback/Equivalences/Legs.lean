@@ -216,14 +216,12 @@ private theorem LegChange.counitComponent_w
         G'.map (𝟙 x.snd) := by
   calc
     F'.map (𝟙 x.fst) ≫ x.iso.hom = x.iso.hom := by
-      rw [Functor.map_id]
-      exact Category.id_comp _
-    _ = ((LegChange.map eF.symm eG.symm ⋙ LegChange.map eF eG).obj x).iso.hom :=
-      (LegChange.map_roundTrip_iso_hom eF.symm eG.symm x).symm
-    _ = _ := (Category.comp_id _).symm.trans
-      (congrArg (fun f =>
-        ((LegChange.map eF.symm eG.symm ⋙ LegChange.map eF eG).obj x).iso.hom ≫ f)
-        (G'.map_id x.snd).symm)
+      rw [F'.map_id x.fst, Category.id_comp]
+    _ = x.iso.hom ≫ G'.map (𝟙 x.snd) := by
+      rw [G'.map_id x.snd, Category.comp_id]
+    _ = _ :=
+      congrArg (fun f : F'.obj x.fst ⟶ G'.obj x.snd => f ≫ G'.map (𝟙 x.snd))
+        (LegChange.map_roundTrip_iso_hom eF.symm eG.symm x).symm
 /- Proof strategy: unfold both leg transports and cancel the adjacent components of `eF` and
 `eG`; the remaining identity maps reduce to the target structural isomorphism. -/
 

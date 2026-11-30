@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
@@ -1221,7 +1221,7 @@ theorem not_secondCountable :
   have hLowerCount : (lowerPoint '' (Set.univ : Set splitCoordinate)).Countable := by
     -- Every lower point is followed by its upper partner, so the image lies in the countable
     -- set of right-isolated points of a second-countable linear order.
-    refine (@countable_setOf_covBy_right SplitInterval _ _ _ hSecond).mono ?_
+    refine (@countable_setOfPred_covBy_right SplitInterval _ _ _ hSecond).mono ?_
     rintro z ⟨x, -, rfl⟩
     exact ⟨upperPoint x, lowerPoint_covBy_upperPoint x⟩
   have hCoordCount : (Set.univ : Set splitCoordinate).Countable := by

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
 @[expose] public section

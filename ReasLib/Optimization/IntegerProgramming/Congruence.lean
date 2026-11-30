@@ -4,7 +4,7 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Rat.Floor
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.NormNum

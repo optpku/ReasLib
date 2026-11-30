@@ -91,7 +91,6 @@ private theorem smallPullbackRelocalization_map_fst
       pullback.fst U.hom f' ≫ φ.left := by
   change ((smallZariskiPullback f').map φ).left ≫ pullback.fst V.hom f' = _
   erw [MorphismProperty.Over.pullback_map_left, pullback.lift_fst]
-  rfl
 
 /-- The map on the small pullback-relocalization composite commutes with the second pullback
 projection. -/
@@ -103,7 +102,6 @@ private theorem smallPullbackRelocalization_map_snd
       pullback.snd U.hom f' := by
   change ((smallZariskiPullback f').map φ).left ≫ pullback.snd V.hom f' = _
   erw [MorphismProperty.Over.pullback_map_left, pullback.lift_snd]
-  rfl
 
 /-- Relocalization preserves the underlying map of a small Zariski morphism. -/
 private theorem relocalizationFunctor_map_left

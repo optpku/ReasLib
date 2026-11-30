@@ -55,7 +55,6 @@ theorem iteratedUnit_app
     (iteratedUnit αF αG).app X =
       αG.app (F.obj X) ≫ RG.map (αF.app X) := by
   simp [iteratedUnit]
-  erw [← Category.assoc, Category.comp_id]
 
 /-- The comparison from a chosen right-derived model of F ⋙ G to the composite of chosen
 models of F and G. Only the model of F ⋙ G must satisfy the universal property. -/

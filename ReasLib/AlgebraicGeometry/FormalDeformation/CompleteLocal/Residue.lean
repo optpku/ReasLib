@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Algebra.Tower
-public import Mathlib.Logic.Unique
+public import Mathlib.Basic.Unique
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Inclusion
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal

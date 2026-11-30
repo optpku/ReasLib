@@ -41,7 +41,7 @@ lemma hasFDerivAt_sqrtOneAddSqNorm (x : E) :
   convert! hbase.sqrt hpos using 1
   ext y
   field_simp [hsqrt]
-  simp [OpenPartialHomeomorph.univUnitBall_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply]
+  simp [OpenPartialHomeomorph.univUnitBall_apply, smul_apply, innerSL_apply_apply]
   ring_nf
 
 /-- The Fréchet derivative field of `x ↦ √(1 + ‖x‖²)` is the `innerSL` image of

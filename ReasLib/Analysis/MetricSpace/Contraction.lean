@@ -2,7 +2,10 @@ module
 
 public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Dynamics.FixedPoints.Basic
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # Contractions of metric spaces

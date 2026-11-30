@@ -295,7 +295,7 @@ theorem fderiv_det_eq_one {n : ℕ} (u : TriangularTransformation n)
       change _ = (EuclideanSpace.fderivMatrix u.toFun x).det
       rw [fderivMatrix_eq_toMatrix, LinearMap.det_toMatrix]
     _ = ∏ i, J i i := by
-      exact Matrix.det_of_lowerTriangular J htri
+      exact Matrix.det_of_isLowerTriangular J htri
     _ = ∏ _ : Fin n.succ, (1 : ℝ) := by
       refine Finset.prod_congr rfl ?_
       intro i hi

@@ -89,9 +89,14 @@ theorem reindexIso_hom (U : SimplicialObject A) (Δ : SimplexCategoryᵒᵖ) :
     (reindexIso U Δ).hom = reindex U Δ := by
   apply Sigma.hom_ext
   intro B
-  rw [reindex, Sigma.ι_desc]
-  exact Sigma.ι_reindex_hom (Splitting.IndexSet.revEquiv (Δ := Δ))
-    (normalizedMoore.lowerFace.summand U Δ) B
+  have h : Sigma.ι (normalizedMoore.lowerFace.summand U Δ) B ≫ (reindexIso U Δ).hom =
+      Sigma.ι (normalizedMoore.lowerFace.summand U Δ) (Splitting.IndexSet.rev B) :=
+    Sigma.ι_reindex_hom (Splitting.IndexSet.revEquiv (Δ := Δ))
+      (normalizedMoore.lowerFace.summand U Δ) B
+  exact Eq.trans h
+    (Sigma.ι_comp_desc (f := normalizedMoore.lowerFace.summand U Δ)
+      (fun B ↦ Sigma.ι (normalizedMoore.lowerFace.summand U Δ)
+        (Splitting.IndexSet.rev B)) B).symm
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse of the lower-face coproduct reindexing isomorphism is the same reversal map. -/
@@ -101,7 +106,7 @@ theorem reindexIso_inv (U : SimplicialObject A) (Δ : SimplexCategoryᵒᵖ) :
     (reindexIso U Δ).inv = reindex U Δ := by
   apply Sigma.hom_ext
   intro B
-  rw [reindex, Sigma.ι_desc]
+  rw [reindex, Sigma.ι_comp_desc]
   have h := Sigma.ι_reindex_inv (Splitting.IndexSet.revEquiv (Δ := Δ))
     (normalizedMoore.lowerFace.summand U Δ) (Splitting.IndexSet.rev B)
   change Sigma.ι (normalizedMoore.lowerFace.summand U Δ)
@@ -123,7 +128,7 @@ theorem reindex_comp_self (U : SimplicialObject A) (Δ : SimplexCategoryᵒᵖ) 
     reindex U Δ ≫ reindex U Δ = 𝟙 _ := by
   apply Sigma.hom_ext
   intro B
-  erw [reindex, Sigma.ι_desc_assoc, Sigma.ι_desc, Category.comp_id]
+  erw [reindex, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.comp_id]
   have hB : Splitting.IndexSet.rev (Splitting.IndexSet.rev B) = B := by
     refine Splitting.IndexSet.ext _ _ rfl ?_
     change SimplexCategory.rev.map (SimplexCategory.rev.map B.e) ≫ 𝟙 _ = B.e
@@ -261,7 +266,7 @@ theorem reindex_comp_hom (U : SimplicialObject A) (Δ : SimplexCategoryᵒᵖ) :
   apply Sigma.hom_ext
   intro B
   simp only [normalizedMoore.lowerFace.decomposition.reindex,
-    Sigma.ι_desc_assoc, normalizedMoore.lowerFace.decomposition, Sigma.ι_desc]
+    Sigma.ι_comp_desc_assoc, normalizedMoore.lowerFace.decomposition, Sigma.ι_comp_desc]
   change (normalizedMoore.lowerFace.subobject U B.1.unop.len).arrow ≫
       U.map (SimplexCategory.rev.map B.e).op =
     Sigma.ι (normalizedMoore.lowerFace.summand U Δ) B ≫

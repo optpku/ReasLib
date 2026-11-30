@@ -44,9 +44,9 @@ def testAffineEtaleMap (V : X.Etale) (W : V.left.affineOpens) : testAffineEtale 
 
 /-- Pulling a base affine open to a test scheme gives an actual object of its affine-base slice. -/
 def baseOpenTest (V : X.Etale) (U : X.affineOpens) : Over (affineOpenEtale U) := by
-  letI : Etale V.hom := V.prop
   letI : Etale (pullback.snd V.hom (U : X.Opens).ι) :=
-    MorphismProperty.pullback_snd _ _ inferInstance
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback
+      (IsPullback.of_hasPullback V.hom (U : X.Opens).ι) V.prop
   exact Over.mk (MorphismProperty.Over.homMk (pullback.snd V.hom (U : X.Opens).ι) rfl :
     Scheme.Etale.mk (pullback.snd V.hom (U : X.Opens).ι ≫ (U : X.Opens).ι) ⟶ affineOpenEtale U)
 

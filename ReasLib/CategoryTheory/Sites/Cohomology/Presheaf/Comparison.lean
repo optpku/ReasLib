@@ -158,9 +158,11 @@ the sheafified free abelian representable. -/
 noncomputable def homologyExtIso
     (U : C) {F : Sheaf J AddCommGrpCat.{max u v}} (I : InjectiveResolution F) (p : ℕ) :
     mappedHomology J U I p ≅
-      AddCommGrpCat.of (Ext (generator J U) F p) :=
-  HomologicalComplex.homologyMapIso (homComplexIso J U I) (Int.ofNat p) ≪≫
-    homologyClassIso J U I p ≪≫ cohomologyClassExtIso J U I p
+      AddCommGrpCat.of (Ext (generator J U) F p) := by
+  let mapIso := HomologicalComplex.homologyMapIso (homComplexIso J U I) (Int.ofNat p)
+  let classIso := homologyClassIso J U I p
+  let extIso := cohomologyClassExtIso J U I p
+  exact mapIso ≪≫ classIso ≪≫ extIso
 
 variable [HasInjectiveResolutions (Sheaf J AddCommGrpCat.{max u v})]
 

@@ -19,8 +19,8 @@ theorem zeroDelay_graph {m : ℕ} {f : (Fin m → ℝ) → EReal}
     (hgraph : ∀ k, IsSubgradientAt f (g k) (x k)) (j k : ℕ) :
     IsSubgradientAt f (zeroDelay g j k) (zeroDelay x j k) := by
   by_cases hj : j ≤ k
-  · simpa only [zeroDelay, if_pos hj] using hgraph (k - j)
-  · simpa only [zeroDelay, if_neg hj] using hzero
+  · simpa only [zeroDelay, ite_eq_left hj] using hgraph (k - j)
+  · simpa only [zeroDelay, ite_eq_right hj] using hzero
 
 /-- The zero-extended graph heights agree with zero extension of the heights. -/
 theorem graphValue_zeroDelay {m : ℕ} (f : (Fin m → ℝ) → EReal)

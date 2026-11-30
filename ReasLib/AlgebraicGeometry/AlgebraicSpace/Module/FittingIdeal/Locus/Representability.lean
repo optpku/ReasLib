@@ -11,7 +11,11 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemePullback
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 
 @[expose] public section
 

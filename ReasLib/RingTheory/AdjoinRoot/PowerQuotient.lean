@@ -345,8 +345,9 @@ theorem exists_xPowAlgEquiv
           -- `ψ.toLinearMap` has the same underlying function as `ψ`.
           simpa using hψ_inj)
     simpa using hsurj_lin
-  refine ⟨AlgEquiv.ofBijective ψ ⟨hψ_inj, hψ_surj⟩, ?_⟩
-  simp [AlgEquiv.ofBijective_apply, hψroot]
+  have hψ_bij : Function.Bijective ψ := ⟨hψ_inj, hψ_surj⟩
+  refine ⟨AlgEquiv.ofBijective ψ hψ_bij, ?_⟩
+  exact (AlgEquiv.ofBijective_apply ψ hψ_bij _).trans hψroot
 
 private theorem exists_xPowAlgEquiv_restrictScalars
     (P : Polynomial 𝕜) (hP : Irreducible P) (hP' : P.derivative ≠ 0)

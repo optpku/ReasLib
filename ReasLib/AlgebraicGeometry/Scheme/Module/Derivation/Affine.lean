@@ -88,6 +88,7 @@ def basicOpenExtension (φ : R ⟶ A) (F : (Spec A).Modules)
   letI : Algebra.FormallyEtale A T := Algebra.FormallyEtale.of_isLocalization (Submonoid.powers f)
   exact fun t => (extendDerivation R A T M (restrictedDerivation φ F D U)) t
 
+set_option backward.isDefEq.respectTransparency false in
 theorem basicOpenExtension_algebraMap (φ : R ⟶ A) (F : (Spec A).Modules)
     (D : ((moduleSpecΓFunctor (R := A)).obj F).Derivation φ) (f a : A) :
     basicOpenExtension φ F D f (algebraMap A Γ(Spec A, PrimeSpectrum.basicOpen f) a) =

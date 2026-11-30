@@ -3,6 +3,7 @@ module
 public import ReasLib.Probability.RandomMeasure.Poisson.TimeStrips
 public import ReasLib.Probability.Process.Stationary
 public import ReasLib.Probability.Process.PathRegularity
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Topology.Order.AtTopBotIxx
@@ -222,7 +223,7 @@ theorem ae_lt_top_of_nat
       · by_cases hz_n : z.2 ∈ Set.Ioc (0 : NNReal) (n : NNReal)
         · simp [Set.indicator, hz_t, hz_n]
         · simp [Set.indicator, hz_t, hz_n]
-    simpa [mul_comm] using mul_le_mul_right' hindicator (z.1 : ENNReal)
+    simpa [mul_comm] using mul_le_mul_left hindicator (z.1 : ENNReal)
   exact lt_of_le_of_lt hmono (hω n)
 
 /-- On the almost-sure finite event supplied by the Poisson construction, coercing the
@@ -388,7 +389,7 @@ theorem increment_hasLevyKhinchinRepresentation
     -- `ENNReal.toNNReal` produces the finite-valued bridge used in the law statement.
     exact ENNReal.measurable_toNNReal.comp hstrip_meas
   let μst : ProbabilityMeasure NNReal :=
-    ProbabilityMeasure.map P hstripIntegralToNNReal_meas.aemeasurable
+    ProbabilityMeasure.mapAEMeasurable P hstripIntegralToNNReal_meas.aemeasurable
   have hLawStrip :
       HasLaw stripIntegralToNNReal (μst : Measure NNReal) (P : Measure Ω) := by
     refine ⟨hstripIntegralToNNReal_meas.aemeasurable, ?_⟩
@@ -812,6 +813,6 @@ by
       · by_cases hz_t : z.2 ∈ Set.Ioc (0 : NNReal) t
         · simp [Set.indicator, hz_s, hz_t]
         · simp [Set.indicator, hz_s, hz_t]
-    simpa [mul_comm] using mul_le_mul_right' hindicator (z.1 : ENNReal)
+    simpa [mul_comm] using mul_le_mul_left hindicator (z.1 : ENNReal)
 
 end ProbabilityTheory.PoissonIntegral

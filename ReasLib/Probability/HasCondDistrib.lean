@@ -25,7 +25,7 @@ codomain of `Y` is a nonempty standard Borel space. -/
 theorem condDistrib_ae_eq [StandardBorelSpace β] [Nonempty β]
     [IsFiniteMeasure P] [IsFiniteKernel κ] (h : HasCondDistrib Y X κ P) :
     condDistrib Y X P =ᵐ[P.map X] κ :=
-  condDistrib_ae_eq_of_measure_eq_compProd X h.aemeasurable_snd h.map_eq
+  condDistrib_ae_eq_of_measure_eq_compProd h.aemeasurable_fst h.aemeasurable_snd h.map_eq
 
 /-- For an s-finite measure `P` and an s-finite kernel `κ` realizing the conditional distribution
 of `Y` given `X`, the conditional distribution of `g X Y` given `X` is obtained by applying
@@ -56,7 +56,7 @@ namespace ProbabilityTheory
 
 universe u v w z
 
-/-- For a finite measure `μ`, an a.e. measurable `Y`, and a jointly measurable `g`, the
+/-- For a finite measure `μ`, a.e. measurable `X` and `Y`, and a jointly measurable `g`, the
 conditional distribution of `ω ↦ g (X ω) (Y ω)` given `X` is the pushforward of the conditional
 distribution of `Y` given `X` through `y ↦ g x y`, for almost every conditioning value `x` under `μ.map X`. -/
 theorem condDistrib_mapWithInput
@@ -64,17 +64,15 @@ theorem condDistrib_mapWithInput
     [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
     [StandardBorelSpace β] [Nonempty β] [StandardBorelSpace γ] [Nonempty γ]
     {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
-    {X : Ω → α} {Y : Ω → β} (hY : AEMeasurable Y μ)
+    {X : Ω → α} {Y : Ω → β} (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
     {g : α → β → γ} (hg : Measurable (Function.uncurry g)) :
     condDistrib (fun ω ↦ g (X ω) (Y ω)) X μ =ᵐ[μ.map X]
       Kernel.mapWithInput (condDistrib Y X μ) g := by
-  by_cases hX : AEMeasurable X μ
-  · have hcond : HasCondDistrib Y X (condDistrib Y X μ) μ :=
-      ⟨hX.prodMk hY, (compProd_map_condDistrib (X := X) hY).symm⟩
-    have hmap := hcond.mapWithInput hg
-    unfold Kernel.mapWithInput at hmap ⊢
-    exact hmap.condDistrib_ae_eq
-  · simp [Measure.map_of_not_aemeasurable hX, Filter.EventuallyEq]
+  have hcond : HasCondDistrib Y X (condDistrib Y X μ) μ :=
+    ⟨hX.prodMk hY, (compProd_map_condDistrib hX hY).symm⟩
+  have hmap := hcond.mapWithInput hg
+  unfold Kernel.mapWithInput at hmap ⊢
+  exact hmap.condDistrib_ae_eq
 
 /-- If `X` and `Y` are a.e. measurable and independent under a finite measure `P`, the
 conditional distribution of `Y` given `X` is realized by the constant kernel with value

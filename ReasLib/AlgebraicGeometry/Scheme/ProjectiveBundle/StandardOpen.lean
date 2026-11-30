@@ -82,7 +82,7 @@ namespace StandardOpenFactorization
 variable  {T : Scheme.{u}} {f : T ⟶ X}
 variable {σ : Lift π f} {U : T.Opens}
 variable {C : AlgebraicGeometry.Proj.SymmetricQuotientChart
-  (T.presheaf.obj (op U)) (((Scheme.Modules.pullback f).obj ℰ).val.obj (op U))}
+  (T.presheaf.obj (op U)) (((Scheme.Modules.pullback f).obj ℰ).presheaf.obj (op U))}
 
 end StandardOpenFactorization
 

@@ -360,7 +360,8 @@ private lemma nat_tail_subtype_tsum_eq_shifted_floor_tail {x : ℝ} (hx : 0 ≤ 
     change x < (n : ℝ) ↔ n ∉ range (k + 1)
     rw [Finset.mem_range, Nat.not_lt, Nat.succ_le_iff]
     exact (Nat.floor_lt hx).symm
-  let e : {n : ℕ // x < (n : ℝ)} ≃ {n : ℕ // n ∉ range (k + 1)} := Equiv.setCongr hset
+  let e : {n : ℕ // x < (n : ℝ)} ≃ {n : ℕ // n ∉ range (k + 1)} :=
+    Equiv.subtypeEquivProp hset
   -- First replace the tail condition by the complement of `range (k + 1)`.
   calc
     (∑' n : {n : ℕ // x < (n : ℝ)}, ((n : ℝ) ^ 2)⁻¹) =

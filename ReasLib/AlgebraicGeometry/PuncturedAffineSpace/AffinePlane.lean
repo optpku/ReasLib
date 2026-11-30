@@ -94,7 +94,7 @@ theorem originIdeal_eq_span :
   have hC (a : k) : evalAtOrigin k (MvPolynomial.C a) = a :=
     (evalAtOriginAlgHom k).commutes a
   have hX₀ (i : ULift.{u} (Fin 2)) : evalAtOrigin k (MvPolynomial.X i) = 0 :=
-    MvPolynomial.eval₂AlgHom_X _ _
+    MvPolynomial.aeval_X (fun _ => (0 : k)) i
   have h (p : coordinateRing k) : p - MvPolynomial.C (evalAtOrigin k p) ∈ I := by
     induction p using MvPolynomial.induction_on with
     | C a =>

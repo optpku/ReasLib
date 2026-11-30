@@ -23,7 +23,7 @@ private theorem half_norm_sq_hasFDerivAt (x : E) :
     change ‖y‖^2/2 = (1/2:ℝ)*‖y‖^2
     ring
   · ext y
-    simp only [two_smul,ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,toDualMap_apply_apply]
+    simp only [two_smul,smul_apply,add_apply,toDualMap_apply_apply]
     change inner ℝ x y = (1/2:ℝ)*(inner ℝ x y+inner ℝ x y)
     ring
 

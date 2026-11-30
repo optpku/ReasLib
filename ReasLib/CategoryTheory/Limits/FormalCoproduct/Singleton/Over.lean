@@ -55,7 +55,7 @@ def toCoproductSingleton {X : C} (K : FormalCoproduct.{w} (CategoryTheory.Over X
   φ := fun i ↦
     CategoryTheory.Over.homMk
       (Sigma.ι (fun j ↦ (K.obj j).left) i)
-      (Sigma.ι_desc (fun j ↦ (K.obj j).hom) i)
+      (Sigma.ι_comp_desc (fun j ↦ (K.obj j).hom) i)
 
 /-- Transport the canonical fixed-target singleton map along a chosen equality with a target
 formal coproduct. -/

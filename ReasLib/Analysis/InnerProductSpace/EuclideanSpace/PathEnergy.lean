@@ -87,7 +87,7 @@ theorem nesterovChainQuadraticForm_le_four_mul_norm_sq (k : Fin n) (h : Euclidea
             have hi_lt_n : (i : ℕ) < n := lt_of_lt_of_le i.2 (Nat.succ_le_of_lt k.2)
             change (EuclideanSpace.chainPrefix k h i) ^ 2 = g i
             rw [EuclideanSpace.chainPrefix_apply]
-            simp only [g, dif_pos hi_lt_n]
+            simp only [g, dite_eq_left hi_lt_n]
             rfl
         _ = ∑ i ∈ Finset.range (k.1 + 1), g i := Fin.sum_univ_eq_sum_range g (k.1 + 1)
     have hnorm_eq :
@@ -105,7 +105,7 @@ theorem nesterovChainQuadraticForm_le_four_mul_norm_sq (k : Fin n) (h : Euclidea
       (Finset.range_mono (Nat.succ_le_of_lt k.2)) ?_
     intro i hi _
     have hi_lt_n := Finset.mem_range.mp hi
-    simpa only [g, dif_pos hi_lt_n] using sq_nonneg (h ⟨i, hi_lt_n⟩)
+    simpa only [g, dite_eq_left hi_lt_n] using sq_nonneg (h ⟨i, hi_lt_n⟩)
   have hcast_eq :
       (∑ i : Fin (k.1 + 1), (h' i) ^ 2) =
         (∑ i : Fin k.1, (h' (Fin.castLE (Nat.le_succ k.1) i)) ^ 2) + (h' (Fin.last k.1)) ^ 2 := by

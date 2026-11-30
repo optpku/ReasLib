@@ -16,7 +16,8 @@ started in the closed ball of radius `2 μ / (3 M)` about `xStar` stays in that 
 nonsingular Hessian at every iterate, and satisfies the quadratic one-step error estimate. -/
 theorem localOrbit_mem_ball_and_quadratic_error_bound_of_posSemidef
     {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ) (xStar x0 : EuclideanSpace ℝ (Fin n))
-    {μ : ℝ} {M : NNRealˣ} (hf : f ∈ C22[M]) (hcrit : ∇ f xStar = 0) (hμ : 0 < μ)
+    {μ : ℝ} {M : NNRealˣ} (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian M))
+    (hcrit : ∇ f xStar = 0) (hμ : 0 < μ)
     (hessian_lower : (ConvexAnalysis.hessian f xStar - μ • (1 : Matrix (Fin n) (Fin n) ℝ)).PosSemidef)
     (hx0 : ‖x0 - xStar‖ ≤ localRadius μ M) :
     let traj := localOrbit hμ hf hcrit

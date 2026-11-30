@@ -107,17 +107,9 @@ theorem adjoint_naturality_right (f : R →+* S) (M : ModuleCat.{u} R)
     adjoint f M N' hf i
         (e.comp (Ext.mk₀ ((ModuleCat.restrictScalars f).map g)) (add_zero i)) =
       (adjoint f M N hf i e).comp (Ext.mk₀ g) (add_zero i) := by
-  let F := ModuleCat.ExtendScalars.exact f hf
-  let adj := ModuleCat.extendRestrictScalarsAdj f
-  change ((e.comp (Ext.mk₀ ((ModuleCat.restrictScalars f).map g))
-      (add_zero i)).mapExactFunctor F.obj).comp (Ext.mk₀ (adj.counit.app N'))
-      (add_zero i) =
-    ((e.mapExactFunctor F.obj).comp (Ext.mk₀ (adj.counit.app N))
-      (add_zero i)).comp (Ext.mk₀ g) (add_zero i)
-  rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
-  simp only [Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀]
-  exact congrArg (fun k ↦ (e.mapExactFunctor F.obj).comp (Ext.mk₀ k) (add_zero i))
-    (adj.counit.naturality g)
+  letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
+    (ModuleCat.extendScalars_exact_of_flat f hf).1
+  exact Adjunction.Ext.adjoint_naturality_right (ModuleCat.extendRestrictScalarsAdj f) e g
 
 /-- Postcomposing by the extension/restriction unit identifies the adjoint comparison with the
 direct flat-base-change map. -/
@@ -129,18 +121,9 @@ theorem adjoint_postcomp_unit (f : R →+* S) (M N : ModuleCat.{u} R)
           (Ext.mk₀ ((ModuleCat.extendRestrictScalarsAdj f).unit.app N))
           (add_zero i)) =
       map f M N hf i e := by
-  let F := ModuleCat.ExtendScalars.exact f hf
-  let adj := ModuleCat.extendRestrictScalarsAdj f
-  change ((e.comp (Ext.mk₀ (adj.unit.app N)) (add_zero i)).mapExactFunctor
-      F.obj).comp (Ext.mk₀ (adj.counit.app ((ModuleCat.extendScalars f).obj N)))
-      (add_zero i) = e.mapExactFunctor F.obj
-  rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀,
-    Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀]
-  have h : F.obj.map (adj.unit.app N) ≫
-      adj.counit.app ((ModuleCat.extendScalars f).obj N) = 𝟙 (F.obj.obj N) :=
-    adj.left_triangle_components N
-  exact (congrArg (fun k ↦ (e.mapExactFunctor F.obj).comp (Ext.mk₀ k) (add_zero i))
-    h).trans (Ext.comp_mk₀_id _)
+  letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
+    (ModuleCat.extendScalars_exact_of_flat f hf).1
+  exact Adjunction.Ext.adjoint_postcomp_unit (ModuleCat.extendRestrictScalarsAdj f) M N e
 
 /-- Postcomposing on the restricted target by a scalar endomorphism passes through the adjoint
 flat-base-change map as scalar multiplication. -/

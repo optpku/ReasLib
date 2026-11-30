@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -25,10 +25,11 @@ theorem eLpNorm_sub_smul_le_of_eqOn_tsupport
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {u ψ₀ : α → F} {η : α → ℝ}
     (hη_one : Set.EqOn η 1 (tsupport u))
-    (hη_norm : ∀ x, |η x| ≤ 1) :
+    (hη_norm : ∀ x, |η x| ≤ 1)
+    (hError : AEStronglyMeasurable (fun x ↦ u x - η x • ψ₀ x) μ) :
     eLpNorm (fun x ↦ u x - η x • ψ₀ x) 1 μ ≤ eLpNorm (fun x ↦ u x - ψ₀ x) 1 μ := by
   -- After rewriting `u = η • u`, compare pointwise using `‖η x‖ ≤ 1`.
-  refine eLpNorm_mono fun x ↦ ?_
+  refine eLpNorm_mono hError fun x ↦ ?_
   have hux : u x = η x • u x := congrFun (Function.eq_smul_of_eqOn_one_tsupport hη_one) x
   calc
     ‖u x - η x • ψ₀ x‖ = ‖η x • u x - η x • ψ₀ x‖ :=
@@ -85,6 +86,7 @@ variable {μ : Measure α}
 /-- If a real threshold lies strictly below the extended `L^∞` seminorm, the set on which
 the pointwise extended norm exceeds that threshold has positive measure. -/
 private lemma measure_ne_zero_of_lt_eLpNorm_top {f : α → ℝ} {c : ℝ}
+    (hf : AEStronglyMeasurable f μ)
     (hc : ENNReal.ofReal c < eLpNorm f ∞ μ) :
     μ {x | ENNReal.ofReal c < ‖f x‖ₑ} ≠ 0 := by
   -- If the superlevel set were null, then `‖f x‖ₑ ≤ ENNReal.ofReal c` almost everywhere.
@@ -94,9 +96,9 @@ private lemma measure_ne_zero_of_lt_eLpNorm_top {f : α → ℝ} {c : ℝ}
       rw [ae_iff]
       simp [hzero]
     exact hnull.mono fun x hx => by
-      simpa [Set.mem_setOf, not_lt] using hx
+      simpa [mem_ofPred, not_lt] using hx
   have hle : eLpNorm f ∞ μ ≤ ENNReal.ofReal c := by
-    rw [eLpNorm_exponent_top]
+    rw [eLpNorm_exponent_top hf]
     exact eLpNormEssSup_le_of_ae_enorm_bound hbound
   exact hc.not_ge hle
 
@@ -144,9 +146,24 @@ lemma eLpNorm_le_rpow_mul_of_ae_nnnorm_le {f : α → ℝ} {r q : NNReal} (hr : 
     {C : NNReal} (hC : ∀ᵐ x ∂μ, ‖f x‖₊ ≤ C) :
     eLpNorm f (q : ℝ≥0∞) μ ≤
       (C : ℝ≥0∞) ^ (1 - (r : ℝ) / q) * eLpNorm f (r : ℝ≥0∞) μ ^ ((r : ℝ) / q) := by
-  -- Raise the pointwise bound to compare the `L¹` norms of `|f|^q` and `|f|^r`.
   have hq : 0 < q := lt_of_lt_of_le hr hrq
   have hq_real : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hr_real : 0 < (r : ℝ) := by exact_mod_cast hr
+  by_cases hf : AEStronglyMeasurable f μ
+  swap
+  · have hC_ne : C ≠ 0 := by
+      intro hC_zero
+      have hzero : f =ᵐ[μ] 0 := hC.mono fun x hx ↦ by
+        exact nnnorm_eq_zero.mp (le_antisymm (by simpa [hC_zero] using hx) bot_le)
+      exact hf (aestronglyMeasurable_zero.congr hzero.symm)
+    have hC_pos : (0 : ℝ≥0∞) < C := by
+      exact_mod_cast (pos_iff_ne_zero.mpr hC_ne : 0 < C)
+    have hExp : 0 ≤ 1 - (r : ℝ) / q := by
+      exact sub_nonneg.mpr ((div_le_iff₀ hq_real).mpr (by simpa using (show (r : ℝ) ≤ q by exact_mod_cast hrq)))
+    rw [eLpNorm_of_not_aestronglyMeasurable hf, eLpNorm_of_not_aestronglyMeasurable hf,
+      ENNReal.top_rpow_of_pos (div_pos hr_real hq_real),
+      ENNReal.mul_top (ne_of_gt (ENNReal.rpow_pos_of_nonneg hC_pos hExp))]
+  -- Raise the pointwise bound to compare the `L¹` norms of `|f|^q` and `|f|^r`.
   have hpow :
       ∀ᵐ x ∂μ, ‖f x‖ ^ (q : ℝ) ≤ (C : ℝ) ^ ((q : ℝ) - r) * ‖f x‖ ^ (r : ℝ) := by
     filter_upwards [hC] with x hx
@@ -175,14 +192,14 @@ lemma eLpNorm_le_rpow_mul_of_ae_nnnorm_le {f : α → ℝ} {r q : NNReal} (hr : 
       eLpNorm (fun x ↦ ‖f x‖ ^ (q : ℝ)) 1 μ ≤
         ENNReal.ofReal ((C : ℝ) ^ ((q : ℝ) - r)) *
           eLpNorm (fun x ↦ ‖f x‖ ^ (r : ℝ)) 1 μ :=
-    eLpNorm_le_mul_eLpNorm_of_ae_le_mul hpow' 1
+    eLpNorm_le_mul_eLpNorm_of_ae_le_mul
+      ((Real.continuous_rpow_const hq_real.le).comp_aestronglyMeasurable hf.norm) hpow' 1
   have hqpow :
       eLpNorm (fun x ↦ ‖f x‖ ^ (q : ℝ)) 1 μ = eLpNorm f q μ ^ (q : ℝ) := by
-    simpa using (eLpNorm_norm_rpow (p := (1 : ℝ≥0∞)) (μ := μ) f hq_real)
+    simpa using (eLpNorm_norm_rpow (p := (1 : ℝ≥0∞)) (μ := μ) f hf hq_real)
   have hrpow :
       eLpNorm (fun x ↦ ‖f x‖ ^ (r : ℝ)) 1 μ = eLpNorm f r μ ^ (r : ℝ) := by
-    have hr_real : 0 < (r : ℝ) := by exact_mod_cast hr
-    simpa using (eLpNorm_norm_rpow (p := (1 : ℝ≥0∞)) (μ := μ) f hr_real)
+    simpa using (eLpNorm_norm_rpow (p := (1 : ℝ≥0∞)) (μ := μ) f hf hr_real)
   rw [hqpow, hrpow] at hL1
   have hroot := ENNReal.rpow_le_rpow hL1 (inv_nonneg.2 hq_real.le)
   rw [ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hq_real.le)] at hroot
@@ -234,7 +251,7 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
   by_cases hL0 : eLpNorm f ∞ μ = 0
   · -- If the `L^∞` seminorm is zero, then `f = 0` almost everywhere and every `eLpNorm` vanishes.
     have hzero : f =ᵐ[μ] 0 := by
-      rwa [eLpNorm_exponent_top, eLpNormEssSup_eq_zero_iff] at hL0
+      rwa [eLpNorm_exponent_top hf.aestronglyMeasurable, eLpNormEssSup_eq_zero_iff] at hL0
     have hfun :
         (fun p : NNReal ↦ eLpNorm f p μ) =ᶠ[atTop] fun _ ↦ (0 : ℝ≥0∞) := by
       refine Eventually.of_forall ?_
@@ -257,7 +274,7 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
       have hcL' : ENNReal.ofReal c.toReal < eLpNorm g ∞ μ := by
         simpa [g, ENNReal.ofReal_toReal hc_top.ne, eLpNorm_congr_ae hg_eq] using hcL
       simpa [s, g, ENNReal.ofReal_toReal hc_top.ne] using
-        measure_ne_zero_of_lt_eLpNorm_top (f := g) (c := c.toReal) hcL'
+        measure_ne_zero_of_lt_eLpNorm_top (f := g) (c := c.toReal) hg_mem.aestronglyMeasurable hcL'
     let t : Set α := {x | c.toNNReal ≤ ‖g x‖₊}
     have hcNN0 : c.toNNReal ≠ 0 := by
       intro hc0
@@ -268,14 +285,14 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
         hg_mem.meas_ge_lt_top (μ := μ) (by exact_mod_cast hr.ne') (by simp) hcNN0
     have hst : s ⊆ t := by
       intro x hx
-      simp only [s, t, Set.mem_setOf] at hx ⊢
+      simp only [s, t, mem_ofPred] at hx ⊢
       exact ENNReal.coe_le_coe.mp (by
         simpa only [ENNReal.coe_toNNReal hc_top.ne, enorm_eq_nnnorm] using hx.le)
     have hμs_top : μ s < ∞ := lt_of_le_of_lt (measure_mono hst) hμt_top
     have hsBound : ∀ᵐ x ∂μ, x ∈ s → c.toNNReal ≤ ‖g x‖₊ := by
       refine Eventually.of_forall ?_
       intro x hx
-      simp only [s, Set.mem_setOf] at hx
+      simp only [s, mem_ofPred] at hx
       exact ENNReal.coe_le_coe.mp (by
         simpa only [ENNReal.coe_toNNReal hc_top.ne, enorm_eq_nnnorm] using hx.le)
     have hPow : Tendsto (fun q : NNReal ↦ μ s ^ ((q : ℝ)⁻¹)) atTop (𝓝 1) :=
@@ -291,7 +308,7 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
       have hq0 : (q : ℝ≥0∞) ≠ 0 := by exact_mod_cast hq.ne'
       have hqLe : c.toNNReal • μ s ^ (1 / (q : ℝ)) ≤ eLpNorm g q μ :=
         le_eLpNorm_of_bddBelow (μ := μ) (p := (q : ℝ≥0∞)) hq0 (by simp)
-          (C := c.toNNReal) (s := s) hs hsBound
+          (C := c.toNNReal) (s := s) hsBound
       have hEq : eLpNorm g q μ = eLpNorm f q μ := by
         simpa using (eLpNorm_congr_ae hg_eq.symm : eLpNorm g q μ = eLpNorm f q μ)
       have hRewrite :
@@ -315,14 +332,14 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
       have hBound : ∀ᵐ x ∂μ, ‖f x‖₊ ≤ B.toNNReal := by
         filter_upwards [enorm_ae_le_eLpNormEssSup f μ] with x hx
         have hx' : ‖f x‖ₑ ≤ B := by
-          simpa [eLpNorm_exponent_top] using hx.trans hLB.le
+          exact hx.trans (by simpa only [eLpNorm_exponent_top hf.aestronglyMeasurable] using hLB.le)
         exact ENNReal.coe_le_coe.mp <| by
           simpa only [ENNReal.coe_toNNReal hB_top.ne, enorm_eq_nnnorm] using hx'
       have hA_pos : 0 < eLpNorm f r μ := by
         by_contra hA
         have hA0 : eLpNorm f r μ = 0 := by
           exact le_antisymm (le_of_not_gt hA) zero_le
-        have hzero : f =ᵐ[μ] 0 := (eLpNorm_eq_zero_iff hf.aestronglyMeasurable (by exact_mod_cast hr.ne')).mp hA0
+        have hzero : f =ᵐ[μ] 0 := (eLpNorm_eq_zero_iff (by exact_mod_cast hr.ne')).mp hA0
         have : eLpNorm f ∞ μ = 0 := by
           rw [eLpNorm_congr_ae hzero, eLpNorm_zero]
         exact hL0 this
@@ -407,10 +424,11 @@ theorem tendsto_eLpNorm_atTop_of_exists_memLp {f : α → ℝ}
 
 /-- At exponent one, the extended seminorm of a real function indicated on a measurable
 set is the restricted lower integral of its absolute value. -/
-lemma eLpNorm_indicator_one_eq_setLIntegral_abs (f : α → ℝ) {s : Set α} (hs : MeasurableSet s) :
+lemma eLpNorm_indicator_one_eq_setLIntegral_abs (f : α → ℝ) {s : Set α} (hs : MeasurableSet s)
+    (hf : AEStronglyMeasurable f μ) :
     eLpNorm (s.indicator f) 1 μ = ∫⁻ x in s, ENNReal.ofReal |f x| ∂μ := by
   -- Convert the `L¹` seminorm into the restricted `lintegral` of `|f|`.
-  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm (hf.indicator hs)]
   simp_rw [enorm_indicator_eq_indicator_enorm]
   rw [MeasureTheory.lintegral_indicator hs]
   refine lintegral_congr_ae ?_

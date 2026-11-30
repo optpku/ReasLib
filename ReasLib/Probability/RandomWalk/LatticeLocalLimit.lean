@@ -397,7 +397,7 @@ private lemma iUnion_zeroPeakSignBox_ae_eq_zeroPeakBox (D : ℕ) (δ : ℝ) :
       {x : Fin D → ℝ | ∀ i, x i ∈ Set.Ioo (-δ) δ} =
         Set.pi Set.univ (fun i : Fin D => Set.Ioo (-δ) δ) := by
     ext x
-    simp [Set.mem_setOf_eq]
+    simp [Set.mem_ofPred_eq]
   rw [hPi, MeasureTheory.volume_pi]
   simpa using
     (Measure.univ_pi_Ioo_ae_eq_Icc
@@ -463,7 +463,7 @@ private lemma coordinateSimpleWalkSymbol_peakSignShift_evenPow
               · rw [h]
                 simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
                   (Real.cos_sub_pi (x i))
-              · rw [if_neg h]
+              · rw [ite_eq_right h]
                 simpa [add_comm, add_left_comm, add_assoc] using (Real.cos_add_pi (x i))
       _ = (D : ℝ)⁻¹ * (-(∑ i : Fin D, Real.cos (x i))) := by
             have hsumneg :

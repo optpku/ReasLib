@@ -30,9 +30,9 @@ theorem Function.isSemialgebraic_of_zeroPatterns {ι P : Type*} [Finite ι] [Fin
       (MvPolynomial.eval x (eqPoly p (some i)) = 0 ∧ MvPolynomial.eval x (ltPoly p (some i)) < 0) ↔
         (if i ∈ zeros p then x (some i) = 0 else 0 < MvPolynomial.eval (x ∘ some) (strict i)) := by
     by_cases hi : i ∈ zeros p
-    · simp only [eqPoly, ltPoly, if_pos hi, eval_X, map_neg, map_one, neg_lt_zero,
+    · simp only [eqPoly, ltPoly, ite_eq_left hi, eval_X, map_neg, map_one, neg_lt_zero,
         zero_lt_one, and_true]
-    · simp only [eqPoly, ltPoly, if_neg hi, map_zero, map_neg, eval_rename, neg_lt_zero,
+    · simp only [eqPoly, ltPoly, ite_eq_right hi, map_zero, map_neg, eval_rename, neg_lt_zero,
         true_and]
   simp only [Option.forall, eqPoly, ltPoly, map_sub, eval_X, eval_rename, sub_eq_zero,
     map_neg, map_one, neg_lt_zero, zero_lt_one, and_true, hin, Function.comp_apply]

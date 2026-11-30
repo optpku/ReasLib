@@ -789,7 +789,7 @@ lemma cbpg_outer_cycle_partial_additive_telescope
       have hstage_sub :
           δ n ≤ F (stage k n) - F (stage k (n + 1)) := by
         -- Convert the stagewise sufficient decrease into the prefix summand shape `δ n`.
-        simpa only [δ, dif_pos hn_lt] using
+        simpa only [δ, dite_eq_left hn_lt] using
           (cbpg_auxiliary_sufficient_decrease_step_norm hproblem x0 k ⟨n, hn_lt⟩ :
             F (stage k n) - F (stage k (n + 1)) ≥
               ((((Li ⟨n, hn_lt⟩ : ℝ) / 2) *
@@ -891,8 +891,8 @@ lemma cbpg_outer_cycle_real_coefficient_bound
       refine Finset.sum_le_sum ?_
       intro j hj
       have hLmin_le_pos : Lmin ≤ Li j := by
-        simpa [Lmin, cbpg_min_block_stepsize] using
-          (Finset.inf'_le Li (Finset.mem_univ j))
+        change Finset.univ.inf' Finset.univ_nonempty Li ≤ Li j
+        exact Finset.inf'_le Li (Finset.mem_univ j)
       have hLmin_le : (Lmin : ℝ) ≤ (Li j : ℝ) := by
         exact_mod_cast hLmin_le_pos
       have hcoeff : ((Lmin : ℝ) / 2) ≤ ((Li j : ℝ) / 2) := by

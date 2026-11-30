@@ -66,9 +66,9 @@ def Point.of {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
     (h : σ ≫ f = SchemeRealization.ofOverMap (zProj π T)) : Point π f T where
   value := yonedaEquiv (σ : yoneda.obj (zOver π T) ⟶ W.functorOfPoints)
   is_section := by
-    change (yonedaEquiv.symm (yonedaEquiv σ) : ofOver (zOver π T) ⟶ W) ≫ f = _
-    rw [Equiv.symm_apply_apply]
-    exact h
+    have hσ := (yonedaEquiv (X := zOver π T) (F := W.functorOfPoints)).symm_apply_apply
+      (σ : yoneda.obj (zOver π T) ⟶ W.functorOfPoints)
+    exact (congrArg (fun τ : ofOver (zOver π T) ⟶ W => τ ≫ f) hσ).trans h
 
 /-- The morphism represented by a section lies over `Z`. -/
 theorem Point.spec {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}

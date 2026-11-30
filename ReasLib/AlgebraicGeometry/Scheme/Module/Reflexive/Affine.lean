@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal

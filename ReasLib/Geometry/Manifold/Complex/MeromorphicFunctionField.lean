@@ -77,10 +77,7 @@ theorem mul {f g : X → ℂ} (hf : MeromorphicFunctionField.IsMeromorphic X f)
     MeromorphicFunctionField.IsMeromorphic X (f * g) := by
   intro x
   convert (hf x).mul (hg x) using 1
-  · rfl
-  · rfl
-  · ext z
-    rfl
+  rfl
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
 /-- Pointwise inverses of meromorphic representatives are meromorphic. -/
@@ -417,8 +414,9 @@ theorem MeromorphicFunctionField.isUnit_or_eq_zero (f : ℂ(X)) :
     apply (RingCon.eq (MeromorphicFunctionField.Representative.con X)).mpr
     simpa [MeromorphicFunctionField.Representative.con] using hzero
   · left
-    rw [isUnit_iff_exists_inv]
-    refine ⟨(↑(a⁻¹) : RingCon.Quotient (MeromorphicFunctionField.Representative.con X)), ?_⟩
+    change IsUnit (↑a : RingCon.Quotient (MeromorphicFunctionField.Representative.con X))
+    refine IsUnit.of_mul_eq_one
+      (↑(a⁻¹) : RingCon.Quotient (MeromorphicFunctionField.Representative.con X)) ?_
     apply (RingCon.eq (MeromorphicFunctionField.Representative.con X)).mpr
     rw [MeromorphicFunctionField.Representative.con]
     -- On the codiscrete nonzero set, the pointwise inverse is a multiplicative inverse.

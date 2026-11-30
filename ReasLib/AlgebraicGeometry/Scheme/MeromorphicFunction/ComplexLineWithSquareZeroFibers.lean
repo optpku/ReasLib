@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.MeromorphicFunction.Affine
 

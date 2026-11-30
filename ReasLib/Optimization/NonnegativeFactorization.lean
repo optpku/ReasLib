@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.WithBot
@@ -52,6 +52,6 @@ theorem mem_nonnegativeFactorizationMinimizers_iff
         ∀ q ∈ nonnegativeFactorizationFeasibleSet R₁ R₂ α β,
           d A (p.1 * p.2) ≤ d A (q.1 * q.2) := by
   unfold nonnegativeFactorizationMinimizers
-  simp only [Set.mem_setOf_eq, isMinOn_iff]
+  simp only [Set.mem_ofPred_eq, isMinOn_iff]
 
 end Matrix

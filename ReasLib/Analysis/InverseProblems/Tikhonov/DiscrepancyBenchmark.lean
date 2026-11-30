@@ -105,7 +105,7 @@ theorem betaDiscrep_eq_betaDiscrepAt
   -- Positive indices always take the same-index branch of `betaDiscrep`.
   have hpos : 0 < (n : ℕ) := n.2
   dsimp [betaDiscrep]
-  rw [dif_pos hpos]
+  rw [dite_eq_left hpos]
   -- The two positive-index constructors have the same underlying natural number.
   congr
 

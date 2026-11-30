@@ -31,6 +31,7 @@ namespace AlgebraicGeometry.RingedSpace
 
 namespace IdealSubobject
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical map from the pullback of an ideal subobject to the source structure sheaf. -/
 @[stacks 01HQ "ringed-space inverse-image ideal map"]
 noncomputable def pullbackMap

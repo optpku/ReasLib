@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.SiteSized
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -36,6 +37,15 @@ abbrev structureMap (f : Y ⟶ X) (O : X.Sheaf CommRingCat.{u}) :=
   SheafOfModules.RingedSite.InverseImage.structureMap
     (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
     (Opens.map f) O
+
+/-- Module pushforward along the inverse-image structure map is a right adjoint. -/
+instance pushforwardIsRightAdjoint (f : Y ⟶ X) (O : X.Sheaf CommRingCat.{u}) :
+    (SheafOfModules.pushforward.{u} (F := Opens.map f) (structureMap f O)).IsRightAdjoint :=
+  SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := Opens.map f)
+    (S := ringSheaf (Opens.grothendieckTopology X) O)
+    (R := ringSheaf (Opens.grothendieckTopology Y)
+      ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))
+    (structureMap f O)
 
 /-- The canonical comparison from the inverse image of relative differentials to the relative
 differentials of the inverse-image ring map. -/

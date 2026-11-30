@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Field.ULift
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree

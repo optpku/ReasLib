@@ -36,7 +36,7 @@ variable (𝒜 : GradedAlgebraSheaf.{u, u} X.sheaf)
 
 /-- The global sections of the nonnegative homogeneous piece of degree `n`. -/
 abbrev degree (n : ℕ) : Type u :=
-  ↥((𝒜 (n : ℤ)).val.obj (op ⊤))
+  ↥((𝒜.obj (n : ℤ)).val.obj (op ⊤))
 
 /-- The external direct sum of the nonnegative homogeneous global sections. -/
 abbrev ring : Type u :=

@@ -273,7 +273,7 @@ private theorem moranPredecessorMassUniv (i : Fin (N + 1)) :
       dsimp [jpred]
       omega
     rw [Finset.sum_eq_single_of_mem jpred (by simp [jpred])]
-    · rw [if_pos hjpred]
+    · rw [ite_eq_left hjpred]
       simp [h]
     · intro j _ hj
       have hneq : (i : ℕ) ≠ (j : ℕ) + 1 := by
@@ -411,7 +411,7 @@ private theorem moranPredecessorWeightedSum
       omega
     -- Away from `0`, exactly the predecessor index contributes.
     rw [Finset.sum_eq_single_of_mem jpred (by simp [jpred])]
-    · rw [if_pos hjpred]
+    · rw [ite_eq_left hjpred]
       simp [h, jpred]
     · intro j _ hj
       have hneq : (i : ℕ) ≠ (j : ℕ) + 1 := by

@@ -55,7 +55,7 @@ theorem finiteAlphabetEmpiricalMean_aemeasurable {Ω : Type u} [MeasurableSpace 
     (P : ProbabilityMeasure Ω) (v : α → Fin d → ℝ) (X : ℕ → Ω → α)
     (hXmeas : ∀ n, AEMeasurable (X n) (P : Measure Ω)) (n : ℕ) :
     ProbabilityMeasure (Fin d → ℝ) :=
-  P.map (finiteAlphabetEmpiricalMean_aemeasurable P v X hXmeas n)
+  P.mapAEMeasurable (finiteAlphabetEmpiricalMean_aemeasurable P v X hXmeas n)
 
 /-- Summing a weight against the empirical histogram of a finite word
 recovers the corresponding sample sum. -/

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Finset.Sum

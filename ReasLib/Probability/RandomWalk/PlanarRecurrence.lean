@@ -23,6 +23,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -848,7 +849,7 @@ private lemma integerStepLaw_integrable_mean_zero_of_planarRankOne
     exact one_ne_zero hone
   have hu_coord_nonzero : ∃ i : Fin 2, u.1 i ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hu_ne
     ext i
     exact h i
@@ -1033,7 +1034,7 @@ private lemma supportSpanEquivRealLinearMap_apply_latticeEmbedding_symm
   ext j
   -- Proof comment: pass to the coordinate model of `toEuclideanLin`, rewrite the cast matrix
   -- product with `RingHom.map_mulVec`, and finish from the integer matrix identity above.
-  rw [supportSpanEquivRealLinearMap, latticeEmbedding, Matrix.toEuclideanLin_apply_piLp_toLp]
+  rw [supportSpanEquivRealLinearMap, Matrix.toLpLin_apply]
   change
     Matrix.mulVec ((Int.castRingHom ℝ).mapMatrix (supportSpanEquivMatrix e))
         (fun i ↦ ((e.symm x i : ℤ) : ℝ)) j =
@@ -1210,7 +1211,7 @@ private lemma mappedPlanarCoordinate_integrable_mean_zero_of_supportSpanEquiv
       funext x
       simpa using hcoord_repr x
     rw [hrewrite]
-    exact integrable_finset_sum Finset.univ fun j _ ↦ hterm_integrable j
+    exact integrable_finsetSum Finset.univ fun j _ ↦ hterm_integrable j
   have hsupport_mean_zero :
       ∫ x, ((e.symm x i : ℤ) : ℝ) ∂(supportSpanStepPMF ν).toMeasure = 0 := by
     -- Proof comment: the same linear-form rewrite reduces the transported mean to the sum of the
@@ -1223,7 +1224,7 @@ private lemma mappedPlanarCoordinate_integrable_mean_zero_of_supportSpanEquiv
             simpa using hcoord_repr x
       _ = ∑ j : Fin 2,
             ∫ x, a j * (x.1 j : ℝ) ∂(supportSpanStepPMF ν).toMeasure := by
-            exact integral_finset_sum Finset.univ fun j _ ↦ hterm_integrable j
+            exact integral_finsetSum Finset.univ fun j _ ↦ hterm_integrable j
       _ = 0 := by
             refine Finset.sum_eq_zero ?_
             intro j hj
@@ -1684,7 +1685,7 @@ private lemma existsSupportPair_spanTop_of_supportSpan_eq_top
       ∃ x ∈ ν.support,
         latticeEmbedding x ≠ (0 : EuclideanSpace ℝ (Fin 2)) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hspan_bot :
         Submodule.span ℝ (latticeEmbedding '' ν.support) = ⊥ := by
       apply le_antisymm
@@ -1702,7 +1703,7 @@ private lemma existsSupportPair_spanTop_of_supportSpan_eq_top
         latticeEmbedding y ∉ Submodule.span ℝ ({latticeEmbedding x} :
           Set (EuclideanSpace ℝ (Fin 2))) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hline :
         Submodule.span ℝ (latticeEmbedding '' ν.support) ≤
           Submodule.span ℝ ({latticeEmbedding x} : Set (EuclideanSpace ℝ (Fin 2))) := by
@@ -1967,7 +1968,7 @@ private lemma planarInnerIntegral_eq_zero_of_meanZero
           congr with z
           exact planarInner_eq_sum_coords z t
     _ = ∑ i : Fin 2, ∫ z, (z i : ℝ) * t i ∂ν.toMeasure := by
-          rw [MeasureTheory.integral_finset_sum]
+          rw [integral_finsetSum]
           intro i hi
           exact (hcoordInt i).mul_const (t i)
     _ = ∑ i : Fin 2, t i * ∫ z, (z i : ℝ) ∂ν.toMeasure := by

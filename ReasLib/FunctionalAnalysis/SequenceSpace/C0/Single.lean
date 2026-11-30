@@ -45,7 +45,7 @@ theorem c0Single_hasFiniteSupport (n : ℕ) (r : ℝ) :
   simp only [Function.mem_support] at hm
   simp only [Set.mem_singleton_iff]
   by_contra hmn
-  rw [c0Single_apply, if_neg hmn] at hm
+  rw [c0Single_apply, ite_eq_right hmn] at hm
   exact hm rfl
 
 /-- The norm of a standard coordinate vector is the absolute value of its entry. -/
@@ -59,5 +59,5 @@ theorem norm_c0Single (n : ℕ) (r : ℝ) : ‖c0Single n r‖ = |r| := by
     · exact le_rfl
     · simpa only [abs_zero] using abs_nonneg r
   · have hCoordinate := C0Seq.abs_apply_le_norm (c0Single n r) n
-    rw [c0Single_apply, if_pos rfl] at hCoordinate
+    rw [c0Single_apply, ite_eq_left rfl] at hCoordinate
     exact hCoordinate

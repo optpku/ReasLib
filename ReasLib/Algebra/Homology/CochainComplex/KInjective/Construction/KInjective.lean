@@ -54,7 +54,7 @@ def detectingMap (X : C) (S : Subobject X) : generator C ⟶ X :=
 lemma detectingMap_cokernel_ne_zero (X : C) (S : Subobject X) (hS : S ≠ ⊤) :
     detectingMap C X S ≫ cokernel.π S.arrow ≠ 0 := by
   classical
-  simp only [detectingMap, dif_neg hS]
+  simp only [detectingMap, dite_eq_right hS]
   exact Classical.choose_spec (p := fun f : generator C ⟶ X ↦ f ≫ cokernel.π S.arrow ≠ 0) _
 
 /-- The cardinal inequality specifies an actual embedding of subobject indices in the fixed
@@ -85,7 +85,7 @@ instance presentation_epi (X : C) (hX : Subobject.smallCardinal.{w} X ≤ bound 
         Sigma.ι (fun _ : (bound C).out ↦ generator C)
             (subobjectIndex C X hX (equivShrink (Subobject X) S)) ≫ presentation C X hX =
           detectingMap C X S := by
-      simp only [presentation, Sigma.ι_desc, presentationComponent,
+      simp only [presentation, Sigma.ι_comp_desc, presentationComponent,
         (subobjectIndex C X hX).injective.extend_apply, Equiv.symm_apply_apply]
     have hz : presentation C X hX ≫ cokernel.π S.arrow = 0 := by
       rw [← imageSubobject_arrow_comp (presentation C X hX), Category.assoc]

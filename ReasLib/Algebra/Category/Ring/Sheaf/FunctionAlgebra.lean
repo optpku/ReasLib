@@ -31,7 +31,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The commutative ring of natural functions, as native flat sections over elements. -/
 abbrev FunctionAlgebra (F : Sheaf J (Type w)) (O : Sheaf J CommRingCat.{r}) :=
   RingCat.sectionsSubring
-    (CategoryOfElements.π F.obj ⋙ O.obj ⋙ forget₂ CommRingCat.{r} RingCat.{r})
+    (Functor.Elements.π F.obj ⋙ O.obj ⋙ forget₂ CommRingCat.{r} RingCat.{r})
 
 namespace FunctionAlgebra
 
@@ -40,7 +40,7 @@ variable (F : Sheaf J (Type w)) (O : Sheaf J CommRingCat.{r})
 instance : CommRing (FunctionAlgebra F O) :=
   @Subring.toCommRing (∀ j : F.obj.Elements, O.obj.obj j.1) inferInstance
     (RingCat.sectionsSubring
-      (CategoryOfElements.π F.obj ⋙ O.obj ⋙ forget₂ CommRingCat.{r} RingCat.{r}))
+      (Functor.Elements.π F.obj ⋙ O.obj ⋙ forget₂ CommRingCat.{r} RingCat.{r}))
 
 /-- Evaluate a natural function at an actual section of the set-valued sheaf. -/
 def eval (a : FunctionAlgebra F O) (U : Cᵒᵖ) (x : F.obj.obj U) : O.obj.obj U :=

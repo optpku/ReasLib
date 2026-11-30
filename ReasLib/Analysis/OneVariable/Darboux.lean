@@ -4,8 +4,8 @@ public import Mathlib.Tactic.Cases
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Finset.Sort
 
-public import Mathlib.Data.Real.Archimedean
-import Mathlib.Data.Real.Pointwise
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Basic.Real.Pointwise
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Data.Set.Basic
@@ -3349,8 +3349,10 @@ lemma riemannIntegral_linearity {a b α : ℝ} {f g : ℝ → ℝ}
       have hαf : RiemannIntegrableOn (fun x => α * f x) a b := ⟨hbound_αf, hEq_αf⟩
       refine ⟨hαf, ?_⟩
       simp [riemannIntegral, hLowerInt, hEq_f]
-  · obtain ⟨⟨Mf, hMf⟩, hEq_f⟩ := hf
-    obtain ⟨⟨Mg, hMg⟩, hEq_g⟩ := hg
+  · obtain ⟨Mf, hMf⟩ := hf.1
+    obtain ⟨Mg, hMg⟩ := hg.1
+    have hEq_f := hf.2
+    have hEq_g := hg.2
     have hbound : ∀ x ∈ Set.Icc a b, |f x + g x| ≤ Mf + Mg := by
       intro x hx
       exact (abs_add_le (f x) (g x)).trans (add_le_add (hMf x hx) (hMg x hx))
@@ -3376,7 +3378,9 @@ lemma riemannIntegral_linearity {a b α : ℝ} {f g : ℝ → ℝ}
         simp [lowerDarbouxIntegral, upperDarbouxIntegral, hno_lower, hno_upper]
     rw [← hEq_f, ← hEq_g] at hupper
     have hEq_fg := le_antisymm hlower_le_upper (hupper.trans hlower)
-    refine ⟨⟨⟨Mf + Mg, hbound⟩, hEq_fg⟩, ?_⟩
+    have hfg : RiemannIntegrableOn (fun x => f x + g x) a b :=
+      ⟨⟨Mf + Mg, hbound⟩, hEq_fg⟩
+    refine ⟨hfg, ?_⟩
     simp only [riemannIntegral_eq_lowerDarbouxIntegral]
     exact le_antisymm (hlower_le_upper.trans hupper) hlower
 
@@ -3843,12 +3847,12 @@ theorem riemannIntegral_tendsto_of_endpoints
   have heq : lowerDarbouxIntegral f a b = upperDarbouxIntegral f a b :=
     le_antisymm (bounds le_rfl hab le_rfl).2.1
       (le_of_tendsto_of_tendsto' hupper hlower (fun n => (estimates n).1.trans (estimates n).2))
-  refine ⟨⟨⟨M, hM⟩, heq⟩, ?_⟩
-  rw [riemannIntegral_eq_lowerDarbouxIntegral]
+  have hf_ab : RiemannIntegrableOn f a b := ⟨⟨M, hM⟩, heq⟩
+  refine ⟨hf_ab, ?_⟩
   have hlower' : Tendsto (fun n => lowerDarbouxIntegral f a b + error n)
       atTop (𝓝 (upperDarbouxIntegral f a b)) := by
     rwa [← heq]
-  rw [heq]
+  rw [riemannIntegral_eq_lowerDarbouxIntegral f a b hf_ab, heq]
   exact hupper.squeeze hlower' (fun n => (estimates n).1) (fun n => (estimates n).2)
 
 /-- A real-valued function bounded on `[a, b]` and continuous at every point of
@@ -4084,8 +4088,8 @@ theorem riemannIntegral_congr_on_Icc {a b : ℝ} {f g : ℝ → ℝ}
   have hge := darbouxIntegral_monotone hf.1 hbound (fun x hx => (hfg x hx).ge)
   have hlower := le_antisymm hle.1 hge.1
   have hupper := le_antisymm hle.2 hge.2
-  exact ⟨⟨hbound, hlower.trans (hf.2.trans hupper.symm)⟩,
-    by simpa only [riemannIntegral_eq_lowerDarbouxIntegral] using hlower⟩
+  have hg : RiemannIntegrableOn g a b := ⟨hbound, hlower.trans (hf.2.trans hupper.symm)⟩
+  exact ⟨hg, by simpa only [riemannIntegral_eq_lowerDarbouxIntegral] using hlower⟩
 
 /-- A function vanishing on a closed interval with ordered endpoints is Riemann integrable there
 with integral zero. -/

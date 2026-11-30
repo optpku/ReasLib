@@ -248,7 +248,7 @@ theorem euclideanRelativeInterior_hull_heightOneSlice (n : Nat)
         exact
           (continuous_apply 0).comp
             (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).continuous
-      simpa [hD, Set.preimage, Set.mem_setOf_eq] using (isOpen_Ioi.preimage hcont)
+      simpa [hD, Set.preimage, Set.mem_ofPred_eq] using (isOpen_Ioi.preimage hcont)
     have hD_nonempty : D.Nonempty := by
       let y0 : EuclideanSpace Real (Fin 1) :=
         (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).symm (fun _ => 1)

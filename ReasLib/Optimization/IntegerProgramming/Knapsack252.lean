@@ -1,7 +1,7 @@
 module
 
 import ReasLib.Optimization.IntegerProgramming.Knapsack
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.Basic

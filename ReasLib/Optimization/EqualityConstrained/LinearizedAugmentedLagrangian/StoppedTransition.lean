@@ -68,7 +68,7 @@ theorem rawEstimateAt_of_refresh
     rawEstimateAt oracle Q B b k point previousPoint previousRaw batch =
       (B : ℝ)⁻¹ • ∑ i ∈ Finset.range B,
         oracle.sampleGradient point (batch i) := by
-  rw [rawEstimateAt, if_pos hrefresh]
+  rw [rawEstimateAt, ite_eq_left hrefresh]
 
 /-- Away from refresh indices, the finite raw
 estimator applies the same-sample SPIDER difference update. -/
@@ -81,7 +81,7 @@ theorem rawEstimateAt_of_not_refresh
       previousRaw + (b : ℝ)⁻¹ • ∑ i ∈ Finset.range b,
         (oracle.sampleGradient point (batch i) -
           oracle.sampleGradient previousPoint (batch i)) := by
-  rw [rawEstimateAt, if_neg hrefresh]
+  rw [rawEstimateAt, ite_eq_right hrefresh]
 
 /-- The explicit finite raw-estimate update is
 measurable in the numerical state and fresh batch. -/
@@ -104,11 +104,11 @@ theorem measurable_rawEstimateAt
       (fun z : PreBatchState n m × (ℕ → Ξ) ↦ z.2 i) :=
     (measurable_pi_apply i).comp measurable_snd
   by_cases hrefresh : k % Q = 0
-  · simp only [rawEstimateAt, if_pos hrefresh]
+  · simp only [rawEstimateAt, ite_eq_left hrefresh]
     exact (Finset.measurable_sum (Finset.range B) fun i _ ↦
       oracle.measurable_sampleGradient.comp
         (hpoint.prodMk (hsample i))).const_smul ((B : ℝ)⁻¹)
-  · simp only [rawEstimateAt, if_neg hrefresh]
+  · simp only [rawEstimateAt, ite_eq_right hrefresh]
     exact hpreviousRaw.add
       ((Finset.measurable_sum (Finset.range b) fun i _ ↦
         (oracle.measurable_sampleGradient.comp
@@ -326,7 +326,7 @@ theorem transition_of_inactive
     (X : Set (EuclideanSpace ℝ (Fin n))) (k : ℕ)
     (z : PreBatchState n m × (ℕ → Ξ)) (hinactive : z.1.1 ≠ 1) :
     transition h oracle params Q B b X k z = z.1 := by
-  simp only [transition, if_neg hinactive]
+  simp only [transition, ite_eq_right hinactive]
 
 /-- An active stopped state executes exactly the
 base numerical transition, including a possible first-exit endpoint. -/
@@ -335,7 +335,7 @@ theorem transition_of_active
     (z : PreBatchState n m × (ℕ → Ξ)) (hactive : z.1.1 = 1) :
     transition h oracle params Q B b X k z =
       activeTransition h oracle params Q B b X k z := by
-  simp only [transition, if_pos hactive]
+  simp only [transition, ite_eq_left hactive]
 
 /-- After an active transition, activity is
 equivalent to localization of the newly computed endpoint. -/
@@ -348,7 +348,7 @@ theorem activeTransition_isActive_iff
   unfold activeState activeTransition
   by_cases hmem : nextPointAt h oracle params Q B b k z ∈ X
   · simp [hmem]
-  · simp only [if_neg hmem, zero_ne_one, false_iff]
+  · simp only [ite_eq_right hmem, zero_ne_one, false_iff]
     exact hmem
 
 /-- The active transition's stored endpoint differs
@@ -463,9 +463,9 @@ theorem measurable_state
       let restrictHistory : (Fin (k + 1) → ℕ → Ξ) → Fin k → ℕ → Ξ :=
         fun samples t i ↦ samples t.castSucc i
       have hrestrictHistory : Measurable restrictHistory := by
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro t
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro i
         exact (measurable_pi_apply i).comp (measurable_pi_apply t.castSucc)
       have hstate : Measurable (fun samples ↦

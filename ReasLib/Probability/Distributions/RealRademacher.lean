@@ -10,6 +10,8 @@ public import ReasLib.Probability.Distributions.Rademacher
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.NormNum
+public import ReasLib.MeasureTheory.Measure.Measurability
+public import ReasLib.Probability.PMF.Uniform
 
 public section
 
@@ -50,7 +52,8 @@ theorem rademacherRealMeasure_eq :
   -- cast `ℤ → ℝ` on each Dirac atom.
   have hmeas : Measurable ((↑) : ℤ → ℝ) := measurable_of_countable _
   rw [rademacherRealMeasure, rademacherMeasure, Measure.map_add _ _ hmeas,
-    Measure.map_smul, Measure.map_smul, Measure.map_dirac' hmeas, Measure.map_dirac' hmeas]
+    Measure.map_smul _ hmeas.aemeasurable, Measure.map_smul _ hmeas.aemeasurable,
+    Measure.map_dirac' hmeas, Measure.map_dirac' hmeas]
   simp
 
 /-- The symmetric two-point law on `ℝ` is the pushforward of the uniform Boolean law under
@@ -58,7 +61,7 @@ the sign map `true ↦ 1`, `false ↦ -1`. -/
 theorem rademacherRealMeasure_eq_uniformBoolMap :
     rademacherRealMeasure =
       Measure.map (fun b : Bool ↦ if b then (1 : ℝ) else -1)
-        (PMF.uniformOfFintype Bool).toMeasure := by
+        (PMF.uniformOnFintype Bool).toMeasure := by
   rw [rademacherRealMeasure, ← map_uniformBool_sign_eq_rademacherMeasure,
     Measure.map_map (measurable_of_countable _) (measurable_of_countable _)]
   congr 1

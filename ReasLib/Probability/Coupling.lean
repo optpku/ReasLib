@@ -36,8 +36,8 @@ theorem isCoupling_iff
     (μ : ProbabilityMeasure (E1 × E2)) (μ1 : ProbabilityMeasure E1)
     (μ2 : ProbabilityMeasure E2) :
     IsCoupling μ μ1 μ2 ↔
-      μ.map measurable_fst.aemeasurable = μ1 ∧
-        μ.map measurable_snd.aemeasurable = μ2 := by
+      μ.map Prod.fst = μ1 ∧
+        μ.map Prod.snd = μ2 := by
   constructor
   · rintro ⟨hfst, hsnd⟩
     constructor

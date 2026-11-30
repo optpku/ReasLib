@@ -14,6 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Tactic
 import ReasLib.Analysis.Complex.Phase
 import ReasLib.MeasureTheory.Integral.Holder
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -1156,7 +1157,7 @@ theorem uniformEquicontinuous_charFun_of_isTight
   let F : ℱ → EuclideanSpace ℝ (Fin d) → ℂ := fun μ ↦
     charFun (μ.val : Measure (EuclideanSpace ℝ (Fin d)))
   have hrange : Set.range F = charFun '' ((↑) '' ℱ : Set (Measure (EuclideanSpace ℝ (Fin d)))) :=
-    (Set.range_restrict (fun μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) ↦
+    (Set.range_domRestrict (fun μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) ↦
       charFun (μ : Measure (EuclideanSpace ℝ (Fin d)))) ℱ).trans (Set.image_image _ _ _).symm
   rw [← hrange]
   change UniformEquicontinuous ((↑) : Set.range F → EuclideanSpace ℝ (Fin d) → ℂ)

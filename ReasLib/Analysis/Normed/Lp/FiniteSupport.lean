@@ -105,13 +105,13 @@ theorem truncateL2_apply (h : ℓ²(ℕ, ℝ)) (N n : ℕ) :
   dsimp [truncateL2]
   rw [lp.coeFn_sum, Finset.sum_apply]
   by_cases hn : n < N
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
     have hn_mem : n ∈ Finset.range N := Finset.mem_range.2 hn
     rw [Finset.sum_eq_single_of_mem n hn_mem]
     · exact lp.single_apply_self _ _ _
     · intro i _ hi
       exact lp.single_apply_ne _ _ _ hi.symm
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     refine Finset.sum_eq_zero ?_
     intro i hi
     have hni : n ≠ i := by

@@ -34,7 +34,7 @@ variable {D : Type u} [Category.{v} D]
 theorem augmentedApp.commSq (z : CatCenter D)
     (Q : SimplicialObject.Augmented D) :
     CommSq
-      (Functor.whiskerLeft Q.left z)
+      (Functor.whiskerLeft Q.left z.asHom)
       Q.hom Q.hom
       ((SimplicialObject.const D).map (z.app Q.right)) := by
   refine ⟨?_⟩
@@ -45,15 +45,15 @@ theorem augmentedApp.commSq (z : CatCenter D)
 ambient category. -/
 @[stacks 0G5S "the category center acting on an augmented simplicial object"]
 def augmentedApp (z : CatCenter D) (Q : SimplicialObject.Augmented D) : Q ⟶ Q where
-  left := Functor.whiskerLeft Q.left z
+  left := Functor.whiskerLeft Q.left z.asHom
   right := z.app Q.right
-  w := (augmentedApp.commSq z Q).w
+  w := (_root_.CategoryTheory.CatCenter.augmentedApp.commSq z Q).w
 
 /-- The simplicial component of the center action is degreewise application of the central
 endomorphism. -/
 @[simp, stacks 0G5S "simplicial component of the augmented center action"]
 theorem augmentedApp.left (z : CatCenter D) (Q : SimplicialObject.Augmented D) :
-    (augmentedApp z Q).left = Functor.whiskerLeft Q.left z := rfl
+    (augmentedApp z Q).left = Functor.whiskerLeft Q.left z.asHom := rfl
 
 /-- The augmentation-point component of the center action is the component of the central
 endomorphism at that point. -/
@@ -69,8 +69,8 @@ augmentation to the identity endofunctor. -/
 theorem whiskerRight.commSq (z : CatCenter C) {X : SimplicialObject (C ⥤ C)}
     (ε : X ⟶ (SimplicialObject.const (C ⥤ C)).obj (𝟭 C)) :
     CommSq
-      (Functor.whiskerLeft X (whiskerRight C z)) ε ε
-      ((SimplicialObject.const (C ⥤ C)).map z) := by
+      (Functor.whiskerLeft X (whiskerRight C z).asHom) ε ε
+      ((SimplicialObject.const (C ⥤ C)).map z.asHom) := by
   refine ⟨?_⟩
   ext n A
   exact (ε.app n).naturality (z.app A)
@@ -81,8 +81,8 @@ augmentation to the identity endofunctor. -/
 theorem whiskerLeft.commSq (z : CatCenter C) {X : SimplicialObject (C ⥤ C)}
     (ε : X ⟶ (SimplicialObject.const (C ⥤ C)).obj (𝟭 C)) :
     CommSq
-      (Functor.whiskerLeft X (whiskerLeft C z)) ε ε
-      ((SimplicialObject.const (C ⥤ C)).map z) := by
+      (Functor.whiskerLeft X (whiskerLeft C z).asHom) ε ε
+      ((SimplicialObject.const (C ⥤ C)).map z.asHom) := by
   refine ⟨?_⟩
   ext n A
   exact (z.naturality ((ε.app n).app A)).symm
@@ -104,8 +104,9 @@ simplicial objects in `D`. -/
 @[stacks 0G5S "lifting the category center to augmented simplicial objects"]
 def augmentedMap (z : CatCenter D) :
     CatCenter (SimplicialObject.Augmented D) where
-  app Q := augmentedApp z Q
-  naturality _ _ f := augmentedApp.naturality z f
+  asHom :=
+    { app := fun Q => augmentedApp z Q
+      naturality := fun _ _ f => augmentedApp.naturality z f }
 
 /-- The lifted identity central endomorphism is the identity. -/
 @[simp]

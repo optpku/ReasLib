@@ -26,7 +26,7 @@ theorem mem_edgeSet_spanningCoe_sup_pair_iff
     simpa only [Sym2.mem_diagSet] using G.not_isDiag_of_mem_edgeSet f.2
   rw [SimpleGraph.edgeSet_sup, SimpleGraph.edgeSet_map,
     SimpleGraph.edgeSet_fromEdgeSet]
-  simp only [Set.mem_union, Set.mem_image, Set.mem_diff, Set.mem_insert_iff,
+  simp only [Set.mem_union, Set.mem_image, Set.mem_sdiff, Set.mem_insert_iff,
     Set.mem_singleton_iff]
   constructor
   · rintro (hK | ⟨hpair, -⟩)

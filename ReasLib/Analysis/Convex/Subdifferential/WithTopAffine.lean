@@ -27,7 +27,7 @@ theorem IsSubgradientAt.comp_affineMap
       simpa [Function.comp] using hy
     have hineq := hh.2 hy'
     have hgsub : g y - g x0 = g.linear (y - x0) := by
-      simpa using (AffineMap.linearMap_vsub g y x0).symm
+      simpa using (AffineMap.linear_apply_vsub g y x0).symm
     have hinner : inner ℝ h (g y - g x0) = inner ℝ (g.linear.adjoint h) (y - x0) := by
       rw [hgsub]
       exact (LinearMap.adjoint_inner_left g.linear (y - x0) h).symm

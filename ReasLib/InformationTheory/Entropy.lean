@@ -124,7 +124,7 @@ theorem entropyInBase_toReal_le_logSum_of_subprobability {E : Type*} [Fintype E]
   have hw_sum : ∑ e : E, w e = 1 := by
     calc
       ∑ e : E, w e = (∑ e : E, q e) / Q := by
-        simp [w, Q, Finset.sum_div]
+        simp [w, Q, div_eq_mul_inv, Finset.sum_mul]
       _ = 1 := by
         simp [Q, hQ_pos.ne']
   have hw_pos : ∀ e : E, 0 < w e := by

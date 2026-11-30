@@ -161,7 +161,7 @@ private theorem sourceSup_sub_sourcePoint_nonneg
     -- Proof comment: the finite real term `φ x` prevents the difference from reaching `⊤`.
     rw [sub_eq_add_neg, add_comm]
     exact
-      (EReal.add_ne_top_iff_of_ne_bot_of_ne_top (x := -((I x : EReal))) (y := (φ x : EReal))
+      (EReal.add_ne_top_iff_ne_top_left (x := -((I x : EReal))) (y := (φ x : EReal))
         (by simp) (by simp)).2 (by simp)
   rw [EReal.sub_nonneg (.inr hPoint_ne_top) (.inl hS_bot)]
   exact le_sSup ⟨x, rfl⟩

@@ -160,6 +160,12 @@ private lemma bddAbove_regularizedImage {E1 E2 : Type*}
   have hM' : A x u - phihat u ≤ M := hM ⟨u, hu, rfl⟩
   exact hle.trans hM'
 
+private theorem zeroSmoothedMaximand_eq
+    (A : E₁ →L[ℝ] StrongDual ℝ E₂) (φ d : E₂ → ℝ) (x : E₁) :
+    smoothedPrimalObjectiveMaximand A φ d 0 x = (fun u => A x u - φ u) := by
+  funext u
+  rw [smoothedPrimalObjectiveMaximand, zero_mul, sub_zero]
+
 /-- With a nonnegative prox function on the dual feasible set and `μ ≥ 0`,
 the objective at smoothing parameter zero is at most the smoothed objective
 plus `μ` times the supremum of the prox values, when both zero-parameter and
@@ -185,10 +191,7 @@ theorem smoothedPrimalObjective_zero_le_add_proxSup
     have hp := mul_le_mul_of_nonneg_left regValue_le_proxSup hμ
     dsimp [g, smoothedPrimalObjectiveMaximand] at hv
     linarith
-  have hzero : smoothedPrimalObjective A Q f φ d 0 x =
-      f x + sSup ((fun u => A x u - φ u) '' Q) := by
-    simp [smoothedPrimalObjective, smoothedPrimalObjectiveMaximand]
-  rw [hzero]
+  rw [smoothedPrimalObjective_apply, zeroSmoothedMaximand_eq]
   change f x + sSup ((fun u => A x u - φ u) '' Q) ≤
     (f x + sSup (g '' Q)) + μ * sSup (d '' Q)
   rw [add_assoc]
@@ -227,8 +230,14 @@ private lemma baseSup_le_regularizedSup_add_proxSup {E1 E2 : Type*} [NormedAddCo
     (hμ : 0 ≤ μ) (hd2_nonneg : ∀ u ∈ Q2, 0 ≤ d2 u) :
     sSup ((fun u => A x u - phihat u) '' Q2) ≤
       sSup ((fun u => A x u - phihat u - μ * d2 u) '' Q2) + μ * sSup (d2 '' Q2) := by
-  simpa [smoothedPrimalObjective_apply, smoothedPrimalObjectiveMaximand] using
+  have hmax : smoothedPrimalObjectiveMaximand A phihat d2 μ x =
+      (fun u => A x u - phihat u - μ * d2 u) := by
+    funext u
+    rw [smoothedPrimalObjectiveMaximand]
+  have h :=
     smoothedPrimalObjective_zero_le_add_proxSup A Q2 0 phihat d2 μ hμ hd2_nonneg x hbdd0x hbdd_d2
+  simp only [smoothedPrimalObjective_apply, Pi.zero_apply, zero_add] at h
+  rwa [zeroSmoothedMaximand_eq, hmax] at h
 
 /-- For a nonnegative parameter `μ` and nonnegative prox values on `Q2`, the smoothed
 maximum lies below the unsmoothed supremum with error at most `μ * sSup (d2 '' Q2)`.

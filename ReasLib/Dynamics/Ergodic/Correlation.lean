@@ -3,7 +3,7 @@ module
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
@@ -288,8 +288,7 @@ theorem ergodic_iff_tendsto_cesaro_preimage_intersection
     rw [hCesaroEq] at hOfReal
     simpa [Measure.real, ENNReal.ofReal_mul] using hOfReal
   · intro hCesaro
-    refine ⟨hτ, ?_⟩
-    refine ⟨?_⟩
+    refine Ergodic.of_preimage_eq hτ ?_
     intro A hA hAinv
     -- An invariant event makes every correlation term constant, so the Cesàro
     -- limit forces `P A = (P A)^2`.
@@ -328,11 +327,11 @@ theorem ergodic_iff_tendsto_cesaro_preimage_intersection
       · exact Or.inl hzero
       · exact Or.inr <| by linarith
     rcases hRealZeroOrOne with hzero | hone
-    · exact Filter.eventuallyConst_set'.2 <| Or.inl <|
+    · exact Filter.eventuallyEmptyOrUniv_iff'.2 <| Or.inl <|
         ae_eq_empty.2 <| (measureReal_eq_zero_iff (μ := P) (s := A)).mp hzero
     · have hAcompl : P Aᶜ = 0 := by
         rw [measure_compl hA (measure_ne_top P A), IsProbabilityMeasure.measure_univ,
           (ENNReal.toReal_eq_one_iff (P A)).mp (by simpa [Measure.real] using hone), tsub_self]
-      exact Filter.eventuallyConst_set'.2 <| Or.inr <| ae_eq_univ.2 hAcompl
+      exact Filter.eventuallyEmptyOrUniv_iff'.2 <| Or.inr <| ae_eq_univ.2 hAcompl
 
 end MeasureTheory

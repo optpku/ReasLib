@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Countable.Small
+public import Mathlib.Basic.Countable.Small
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Coproduct
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPairCoequalizer
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsoOverOpen

@@ -35,7 +35,7 @@ theorem MeasureTheory.isInvariantEvent_birkhoffSum_tendsto_atTop {τ : Ω → Ω
     have hEq : (fun n ↦ birkhoffSum τ X₀ (n + 1) ω)
         = fun n ↦ X₀ ω + birkhoffSum τ X₀ n (τ ω) := by
       funext n
-      rw [birkhoffSum_succ']
+      exact birkhoffSum_succ_apply' τ X₀ n ω
     have hshift : Tendsto (fun n ↦ birkhoffSum τ X₀ (n + 1) ω) atTop atTop := by
       rw [hEq]
       simpa using tendsto_atTop_add_const_left atTop (X₀ ω) h
@@ -46,7 +46,7 @@ theorem MeasureTheory.isInvariantEvent_birkhoffSum_tendsto_atTop {τ : Ω → Ω
     have hEq : (fun n ↦ birkhoffSum τ X₀ (n + 1) ω)
         = fun n ↦ X₀ ω + birkhoffSum τ X₀ n (τ ω) := by
       funext n
-      rw [birkhoffSum_succ']
+      exact birkhoffSum_succ_apply' τ X₀ n ω
     rw [hEq] at hshift
     have h' := tendsto_atTop_add_const_left atTop (-X₀ ω) hshift
     simpa [add_assoc] using h'

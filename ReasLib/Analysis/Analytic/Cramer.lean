@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Analysis.Analytic.Constructions
 
 public section
 
@@ -22,9 +23,9 @@ lemma AnalyticOnNhd.cramer_of_entries {E ι : Type*} [NormedAddCommGroup E] [Nor
   refine Finset.analyticAt_fun_sum _ fun σ _ ↦ analyticAt_const.mul ?_
   refine Finset.analyticAt_fun_prod _ fun j _ ↦ ?_
   by_cases hj : j = col
-  · simpa only [if_pos hj] using
+  · simpa only [ite_eq_left hj] using
       (analyticAt_const : AnalyticAt ℝ (fun _ : E ↦ rhs (σ j)) z)
-  · simpa only [if_neg hj] using hM (σ j) j z hz
+  · simpa only [ite_eq_right hj] using hM (σ j) j z hz
 
 /-- For an analytic coordinate map on a finite real coordinate space, applying the
 adjugate of its derivative matrix to a constant direction gives an analytic field.

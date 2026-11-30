@@ -48,22 +48,40 @@ noncomputable abbrev construction (p : O ⟶ O')
     ((PresheafOfModules.pullback
       (TopCat.Presheaf.commRingPresheafHomOverId p.hom)).obj F.val)
 
+local instance constructionPresheafPushforwardIsRightAdjoint (p : O ⟶ O') :
+    (PresheafOfModules.pushforward.{u} (F := 𝟭 (Opens X))
+      (R := (ringSheafOfComm O').obj) (ringedSiteStructureMap p).hom).IsRightAdjoint := by
+  change (PresheafOfModules.pushforward.{u}
+    (TopCat.Presheaf.commRingPresheafHomOverId p.hom)).IsRightAdjoint
+  infer_instance
+
+local instance constructionSheafPushforwardIsRightAdjoint (p : O ⟶ O') :
+    (SheafOfModules.pushforward.{u} (F := 𝟭 (Opens X))
+      (R := ringSheafOfComm O') (ringedSiteStructureMap p)).IsRightAdjoint :=
+  (@SheafOfModules.PullbackConstruction.adjunction.{u} _ _ _ _ _ _
+    (𝟭 (Opens X)) (ringSheafOfComm O) (ringSheafOfComm O') _
+    (ringedSiteStructureMap p) (constructionPresheafPushforwardIsRightAdjoint p) _ _).isRightAdjoint
+
 /-- The canonical comparison from the explicit pullback construction to the chosen
 extension-of-scalars functor. -/
 noncomputable def constructionToExtension (p : O ⟶ O')
-    (F : SheafOfModules (ringSheafOfComm O)) :
+    (F : SheafOfModules.{u} (ringSheafOfComm O)) :
     construction p F ⟶
-      (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap p)).obj F :=
-  (SheafOfModules.pullbackIso (ringedSiteStructureMap p)).inv.app F ≫
-    (SheafOfModules.ChangeOfRings.pullbackIso (ringSheafMap p)).hom.app F
+      (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (ringSheafMap p)).obj F :=
+  (@SheafOfModules.pullbackIso.{u} _ _ _ _ _ _
+    (𝟭 (Opens X)) (ringSheafOfComm O) (ringSheafOfComm O') _
+    (ringedSiteStructureMap p) (constructionPresheafPushforwardIsRightAdjoint p) _ _).inv.app F ≫
+    (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (ringSheafMap p)).hom.app F
 
 /-- The explicit inverse from the chosen extension-of-scalars functor to its pullback
 construction. -/
 noncomputable def constructionToExtensionInv (p : O ⟶ O')
-    (F : SheafOfModules (ringSheafOfComm O)) :
-    (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap p)).obj F ⟶
+    (F : SheafOfModules.{u} (ringSheafOfComm O)) :
+    (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (ringSheafMap p)).obj F ⟶
       construction p F :=
-  (SheafOfModules.ChangeOfRings.pullbackIso (ringSheafMap p)).inv.app F ≫
-    (SheafOfModules.pullbackIso (ringedSiteStructureMap p)).hom.app F
+  (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (ringSheafMap p)).inv.app F ≫
+    (@SheafOfModules.pullbackIso.{u} _ _ _ _ _ _
+      (𝟭 (Opens X)) (ringSheafOfComm O) (ringSheafOfComm O') _
+      (ringedSiteStructureMap p) (constructionPresheafPushforwardIsRightAdjoint p) _ _).hom.app F
 
 end TopCat.Sheaf.ChangeOfRings.Stalk

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Optimization.Constraints.ValidInequality
 

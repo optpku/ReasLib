@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Data.Matrix.Action
+public import Mathlib.LinearAlgebra.Matrix.Action
 public import ReasLib.Analysis.Convex.ProperFunction
 
 @[expose] public section

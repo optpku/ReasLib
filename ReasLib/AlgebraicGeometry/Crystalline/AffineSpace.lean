@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine

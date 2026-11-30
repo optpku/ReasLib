@@ -297,8 +297,14 @@ theorem residueField_isPurelyInseparable
   apply hom_ext_of_isReduced f hgen
   ext r
   have hr := DFunLike.congr_fun hcomp (algebraMap R p.asIdeal.ResidueField r)
-  simpa only [RingHom.comp_apply, RingHom.algebraMap_toAlgebra, i,
-    Ideal.ResidueField.map_algebraMap] using hr
+  have hmap : i (algebraMap R p.asIdeal.ResidueField r) =
+      algebraMap S q.asIdeal.ResidueField (f r) :=
+    Ideal.ResidueField.map_algebraMap p.asIdeal q.asIdeal f rfl r
+  simp only [RingHom.comp_apply, RingHom.algebraMap_toAlgebra] at hr
+  change g (i (algebraMap R p.asIdeal.ResidueField r)) =
+    h (i (algebraMap R p.asIdeal.ResidueField r)) at hr
+  rw [hmap] at hr
+  exact hr
 
 private lemma ker_tensorProduct_isLocallyNilpotent
     {R' : Type w} [CommRing R'] [Algebra R S] [Algebra R R']

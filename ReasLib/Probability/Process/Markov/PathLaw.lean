@@ -85,7 +85,7 @@ theorem isMarkovKernel
   let pathMap : Ω → I → E := fun ω t ↦ X t ω
   have hpathMapMeas : Measurable pathMap := by
     -- Proof comment: the full path map is measurable because each coordinate is measurable.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     exact h.measurable_process t
   -- Proof comment: the path-law field identifies `κ x` with a pushforward probability measure.
   rw [h.path_law x, Measure.map_apply hpathMapMeas MeasurableSet.univ]
@@ -101,7 +101,7 @@ lemma timeMarginal_eq_transitionKernel
   let pathMap : Ω → I → E := fun ω t' ↦ X t' ω
   have hpathMapMeas : Measurable pathMap := by
     -- Proof comment: the full path map is measurable because every coordinate is measurable.
-    refine measurable_pi_lambda _ fun t' ↦ ?_
+    refine Measurable.of_eval fun t' ↦ ?_
     exact h.measurable_process t'
   have hcomp : (fun y : I → E ↦ y t) ∘ pathMap = X t := by
     funext ω

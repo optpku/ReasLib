@@ -3,7 +3,8 @@ module
 public import ReasLib.Probability.Coupling
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Probability.Kernel.Composition.CompMap
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Def
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 public section
 
@@ -216,11 +217,11 @@ totals of its atom masses. -/
 private theorem mapCouplingSingletonMarginals {t : Set E} [Fintype t]
     {P Q : ProbabilityMeasure E} {ρ : E → t} (hρmeas : Measurable ρ)
     {ν : ProbabilityMeasure (t × t)}
-    (hν : IsCoupling ν (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable)) :
+    (hν : IsCoupling ν (P.map ρ) (Q.map ρ)) :
     (∀ a : t, ∑ b : t, ((ν : Measure (t × t)) {(a, b)}) =
-        (((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {a})) ∧
+        (((P.map ρ : ProbabilityMeasure t) : Measure t) {a})) ∧
       (∀ b : t, ∑ a : t, ((ν : Measure (t × t)) {(a, b)}) =
-        (((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {b})) :=
+        (((Q.map ρ : ProbabilityMeasure t) : Measure t) {b})) :=
   isCoupling_iff_singletonMass_finite.mp hν
 
 /-- The mass of a fiber equals the singleton mass of the pushforward
@@ -228,7 +229,7 @@ measure at the corresponding image point. -/
 private theorem fiberMass_eq_mapSingleton
     (μ : ProbabilityMeasure E) {t : Set E} {ρ : E → t} (hρmeas : Measurable ρ) (a : t) :
     (((μ.toFiniteMeasure.restrict (ρ ⁻¹' {a})).mass : ℝ≥0∞)) =
-      (((μ.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {a}) := by
+      (((μ.map ρ : ProbabilityMeasure t) : Measure t) {a}) := by
   -- Proof comment: the restricted finite measure has fiber mass equal to the singleton mass of
   -- the corresponding pushforward atom.
   calc
@@ -238,7 +239,7 @@ private theorem fiberMass_eq_mapSingleton
         ((μ.toFiniteMeasure).restrict_mass (ρ ⁻¹' {a}))
     _ = (μ : Measure E) (ρ ⁻¹' {a}) := by
       simp
-    _ = (((μ.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {a}) := by
+    _ = (((μ.map ρ : ProbabilityMeasure t) : Measure t) {a}) := by
       symm
       simpa using
         (MeasureTheory.ProbabilityMeasure.map_apply' (ν := μ) (f := ρ) hρmeas.aemeasurable
@@ -259,7 +260,7 @@ finite-subtype map `ρ`, its lift has first marginal `P`. -/
 theorem liftedMapCoupling_fst_eq [hE : Nonempty E] {t : Set E} [Fintype t]
     (P Q : ProbabilityMeasure E) {ρ : E → t} (hρmeas : Measurable ρ)
     {ν : ProbabilityMeasure (t × t)}
-    (hν : IsCoupling ν (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable)) :
+    (hν : IsCoupling ν (P.map ρ) (Q.map ρ)) :
     Measure.map Prod.fst (liftedMapCoupling P Q ρ ν) = (P : Measure E) := by
   rcases mapCouplingSingletonMarginals (hρmeas := hρmeas) hν with ⟨hrows, _⟩
   -- Proof comment: `Prod.fst` collapses each product cell to its first fiber because the second
@@ -277,11 +278,11 @@ theorem liftedMapCoupling_fst_eq [hE : Nonempty E] {t : Set E} [Fintype t]
       rw [← Measure.sum_fintype]
       rw [Measure.map_sum measurable_fst.aemeasurable]
       rw [Measure.sum_fintype]
-      simp [Measure.sum_fintype, Measure.map_smul, Measure.map_fst_prod]
+      simp [Measure.sum_fintype, Measure.map_smul _ measurable_fst.aemeasurable, Measure.map_fst_prod]
     _ = ∑ a : t, (∑ b : t, ((ν : Measure (t × t)) {(a, b)})) •
           (((normalizedFiberLaw P ρ a : ProbabilityMeasure E) : Measure E)) := by
       simp_rw [← Finset.sum_smul]
-    _ = ∑ a : t, (((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {a}) •
+    _ = ∑ a : t, (((P.map ρ : ProbabilityMeasure t) : Measure t) {a}) •
           (((normalizedFiberLaw P ρ a : ProbabilityMeasure E) : Measure E)) := by
       refine Finset.sum_congr rfl ?_
       intro a ha
@@ -299,7 +300,7 @@ finite-subtype map `ρ`, its lift has second marginal `Q`. -/
 theorem liftedMapCoupling_snd_eq [hE : Nonempty E] {t : Set E} [Fintype t]
     (P Q : ProbabilityMeasure E) {ρ : E → t} (hρmeas : Measurable ρ)
     {ν : ProbabilityMeasure (t × t)}
-    (hν : IsCoupling ν (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable)) :
+    (hν : IsCoupling ν (P.map ρ) (Q.map ρ)) :
     Measure.map Prod.snd (liftedMapCoupling P Q ρ ν) = (Q : Measure E) := by
   rcases mapCouplingSingletonMarginals (hρmeas := hρmeas) hν with ⟨_, hcols⟩
   -- Proof comment: the second marginal is the symmetric column-sum version of the first one.
@@ -316,7 +317,7 @@ theorem liftedMapCoupling_snd_eq [hE : Nonempty E] {t : Set E} [Fintype t]
       rw [← Measure.sum_fintype]
       rw [Measure.map_sum measurable_snd.aemeasurable]
       rw [Measure.sum_fintype]
-      simp [Measure.sum_fintype, Measure.map_smul, Measure.map_snd_prod]
+      simp [Measure.sum_fintype, Measure.map_smul _ measurable_snd.aemeasurable, Measure.map_snd_prod]
     _ = ∑ b : t, ∑ a : t,
           ((ν : Measure (t × t)) {(a, b)}) •
             (((normalizedFiberLaw Q ρ b : ProbabilityMeasure E) : Measure E)) := by
@@ -324,7 +325,7 @@ theorem liftedMapCoupling_snd_eq [hE : Nonempty E] {t : Set E} [Fintype t]
     _ = ∑ b : t, (∑ a : t, ((ν : Measure (t × t)) {(a, b)})) •
           (((normalizedFiberLaw Q ρ b : ProbabilityMeasure E) : Measure E)) := by
       simp_rw [← Finset.sum_smul]
-    _ = ∑ b : t, (((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) {b}) •
+    _ = ∑ b : t, (((Q.map ρ : ProbabilityMeasure t) : Measure t) {b}) •
           (((normalizedFiberLaw Q ρ b : ProbabilityMeasure E) : Measure E)) := by
       refine Finset.sum_congr rfl ?_
       intro b hb
@@ -472,7 +473,7 @@ finite-subtype map `ρ`, applying `ρ` to both coordinates of its lift recovers 
 theorem liftedMapCoupling_map_representatives_eq [hE : Nonempty E] {t : Set E} [Fintype t]
     (P Q : ProbabilityMeasure E) {ρ : E → t} (hρmeas : Measurable ρ)
     {ν : ProbabilityMeasure (t × t)}
-    (hν : IsCoupling ν (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable)) :
+    (hν : IsCoupling ν (P.map ρ) (Q.map ρ)) :
     Measure.map (fun z : E × E ↦ (ρ z.1, ρ z.2)) (liftedMapCoupling P Q ρ ν) =
       (ν : Measure (t × t)) := by
   rcases mapCouplingSingletonMarginals (hρmeas := hρmeas) hν with ⟨hrows, hcols⟩
@@ -532,12 +533,7 @@ theorem liftedMapCoupling_map_representatives_eq [hE : Nonempty E] {t : Set E} [
               Measure.map (fun z : E × E ↦ (ρ z.1, ρ z.2))
                 ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
                     ProbabilityMeasure (E × E)) : Measure (E × E))) := by
-        simpa using
-          (Measure.map_smul
-            (((ν : Measure (t × t)) {(a, b)}))
-            ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
-                ProbabilityMeasure (E × E)) : Measure (E × E)))
-            (fun z : E × E ↦ (ρ z.1, ρ z.2))).symm
+        exact Measure.map_smul ((ν : Measure (t × t)) {(a, b)}) hpair_meas.aemeasurable
       rw [hmap_smul]
       simp [hcoeff_zero]
     · by_cases hb0 :
@@ -552,12 +548,7 @@ theorem liftedMapCoupling_map_representatives_eq [hE : Nonempty E] {t : Set E} [
                 Measure.map (fun z : E × E ↦ (ρ z.1, ρ z.2))
                   ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
                       ProbabilityMeasure (E × E)) : Measure (E × E))) := by
-          simpa using
-            (Measure.map_smul
-              (((ν : Measure (t × t)) {(a, b)}))
-              ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
-                  ProbabilityMeasure (E × E)) : Measure (E × E)))
-              (fun z : E × E ↦ (ρ z.1, ρ z.2))).symm
+          exact Measure.map_smul ((ν : Measure (t × t)) {(a, b)}) hpair_meas.aemeasurable
         rw [hmap_smul]
         simp [hcoeff_zero]
       · have hmap_smul :
@@ -569,12 +560,7 @@ theorem liftedMapCoupling_map_representatives_eq [hE : Nonempty E] {t : Set E} [
                 Measure.map (fun z : E × E ↦ (ρ z.1, ρ z.2))
                   ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
                       ProbabilityMeasure (E × E)) : Measure (E × E))) := by
-          simpa using
-            (Measure.map_smul
-              (((ν : Measure (t × t)) {(a, b)}))
-              ((((normalizedFiberLaw P ρ a).prod (normalizedFiberLaw Q ρ b) :
-                  ProbabilityMeasure (E × E)) : Measure (E × E)))
-              (fun z : E × E ↦ (ρ z.1, ρ z.2))).symm
+          exact Measure.map_smul ((ν : Measure (t × t)) {(a, b)}) hpair_meas.aemeasurable
         rw [hmap_smul]
         rw [map_prod_normalizedFiberLaw_eq_dirac_of_fiberMass_ne_zero
           (P := P) (Q := Q) (ρ := ρ) (hρmeas := hρmeas) a b ha0 hb0]

@@ -24,7 +24,7 @@ by applying module sheafification to this owner.
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 
 noncomputable section
 
@@ -39,23 +39,37 @@ variable {O₁ O₂ : Cᵒᵖ ⥤ CommRingCat.{max u v}}
 noncomputable abbrev cotangent (phi : O₁ ⟶ O₂)
     (F : PresheafOfModules (ringPresheaf O₂)) :
     PresheafOfModules (ringPresheaf O₂) :=
-  PresheafOfModules.Monoidal.tensorObj (relativeDifferentials' phi) F
+  PresheafOfModulesOfCommRing.Monoidal.tensorObj (relativeDifferentials' phi) F
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem cotangent_app_hom_ext (phi : O₁ ⟶ O₂)
     (F : PresheafOfModules (ringPresheaf O₂)) (X : Cᵒᵖ)
     {N : ModuleCat (O₂.obj X)} {a b : (cotangent phi F).obj X ⟶ N}
     (h : ∀ (s : O₂.obj X) (m : F.obj X),
-      a.hom (CommRingCat.KaehlerDifferential.d s ⊗ₜ[O₂.obj X] m) =
-        b.hom (CommRingCat.KaehlerDifferential.d s ⊗ₜ[O₂.obj X] m)) : a = b := by
-  letI : Algebra (O₁.obj X) (O₂.obj X) :=
-    _root_.PrincipalParts.RingHom.algebra (phi.app X).hom
+      a.hom (CommRingCat.KaehlerDifferential.d (f := phi.app X) s ⊗ₜ[O₂.obj X] m) =
+        b.hom (CommRingCat.KaehlerDifferential.d (f := phi.app X) s ⊗ₜ[O₂.obj X] m)) : a = b := by
+  let K := CommRingCat.KaehlerDifferential (phi.app X)
+  let FX : ModuleCat (O₂.obj X) := F.obj X
+  let a' : TensorProduct (O₂.obj X) K FX →ₗ[O₂.obj X] N := a.hom
+  let b' : TensorProduct (O₂.obj X) K FX →ₗ[O₂.obj X] N := b.hom
+  let L := ModuleCat.of (O₂.obj X) (FX →ₗ[O₂.obj X] N)
+  have hBundled : (ModuleCat.ofHom (TensorProduct.curry a') : K ⟶ L) =
+      ModuleCat.ofHom (TensorProduct.curry b') := by
+    refine CommRingCat.KaehlerDifferential.ext (f := phi.app X) ?_
+    intro s
+    change TensorProduct.curry a' (CommRingCat.KaehlerDifferential.d (f := phi.app X) s) =
+      TensorProduct.curry b' (CommRingCat.KaehlerDifferential.d (f := phi.app X) s)
+    refine LinearMap.ext fun m => ?_
+    let ds : K := CommRingCat.KaehlerDifferential.d (f := phi.app X) s
+    calc
+      TensorProduct.curry a' ds m = a' (ds ⊗ₜ[O₂.obj X] m) :=
+        TensorProduct.curry_apply a' ds m
+      _ = b' (ds ⊗ₜ[O₂.obj X] m) := h s m
+      _ = TensorProduct.curry b' ds m := (TensorProduct.curry_apply b' ds m).symm
+  have hCurry : TensorProduct.curry a' = TensorProduct.curry b' :=
+    congrArg (fun f : K ⟶ L => f.hom) hBundled
   apply ModuleCat.hom_ext
-  apply TensorProduct.ext
-  apply LinearMap.ext_on_range
-    (_root_.KaehlerDifferential.span_range_derivation (R := O₁.obj X) (S := O₂.obj X))
-  intro s
-  exact LinearMap.ext (h s)
+  change a' = b'
+  exact TensorProduct.curry_injective hCurry
 
 section Functoriality
 
@@ -64,20 +78,23 @@ variable {F G H : PresheafOfModules (ringPresheaf O₂)}
 /-- The morphism on cotangent tensor presheaves induced by a module-presheaf morphism. -/
 noncomputable abbrev cotangentMap (phi : O₁ ⟶ O₂) (alpha : F ⟶ G) :
     cotangent phi F ⟶ cotangent phi G :=
-  PresheafOfModules.Monoidal.tensorHom (𝟙 (relativeDifferentials' phi)) alpha
+  PresheafOfModulesOfCommRing.Monoidal.tensorHom (𝟙 (relativeDifferentials' phi)) alpha
 
 /-- Cotangent tensor functoriality preserves identity morphisms. -/
 @[simp]
 theorem cotangentMap_id (phi : O₁ ⟶ O₂) :
     cotangentMap phi (𝟙 F) = 𝟙 (cotangent phi F) := by
-  exact MonoidalCategory.id_tensorHom_id (relativeDifferentials' phi) F
+  exact MonoidalCategory.id_tensorHom_id (C := PresheafOfModulesOfCommRing O₂)
+    (relativeDifferentials' phi) F
 
 /-- Cotangent tensor functoriality preserves composition. -/
 @[simp]
 theorem cotangentMap_comp (phi : O₁ ⟶ O₂) (alpha : F ⟶ G) (beta : G ⟶ H) :
     cotangentMap phi (alpha ≫ beta) =
       cotangentMap phi alpha ≫ cotangentMap phi beta := by
-  exact (MonoidalCategory.tensorHom_comp_tensorHom (𝟙 _) alpha (𝟙 _) beta).symm
+  simpa only [Category.id_comp] using!
+    (MonoidalCategory.tensorHom_comp_tensorHom (C := PresheafOfModulesOfCommRing O₂)
+      (𝟙 (relativeDifferentials' phi)) alpha (𝟙 (relativeDifferentials' phi)) beta).symm
 
 /-- Tensoring with the relative-differentials presheaf defines an endofunctor on module
 presheaves. -/

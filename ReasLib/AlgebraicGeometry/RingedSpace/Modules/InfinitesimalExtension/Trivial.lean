@@ -81,7 +81,7 @@ theorem trivialRestriction_id (i : X ⟶ X') [IsFirstOrderThickening i] (F K : X
         map_add' := trivialRestriction_add i F K (𝟙 U) } =
       𝟙 (trivialSection i F K U) := by
   ext m
-  simp [trivialRestriction]
+  simp [trivialRestriction] <;> rfl
 
 /-- Restriction along a composite morphism is the composite restriction. -/
 theorem trivialRestriction_comp (i : X ⟶ X') [IsFirstOrderThickening i] (F K : X.Modules)
@@ -99,7 +99,11 @@ theorem trivialRestriction_comp (i : X ⟶ X') [IsFirstOrderThickening i] (F K :
           map_zero' := trivialRestriction_zero i F K sigma
           map_add' := trivialRestriction_add i F K sigma } := by
   ext m
-  simp [trivialRestriction]
+  change trivialRestriction i F K (rho ≫ sigma) m =
+    trivialRestriction i F K sigma (trivialRestriction i F K rho m)
+  exact Prod.ext
+    (((i _*).obj F).val.map_comp_apply rho sigma m.1)
+    (((i _*).obj K).val.map_comp_apply rho sigma m.2)
 
 /-- The abelian presheaf of objectwise products of sections of `i_* ℱ` and `i_* 𝒦`. -/
 def trivialAbelianPresheaf (i : X ⟶ X') [IsFirstOrderThickening i] (F K : X.Modules) :

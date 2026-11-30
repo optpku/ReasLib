@@ -26,8 +26,11 @@ variable [UniversallyCatenary S] [IsDimensionFunction δ] [LocallyOfFiniteType p
 variable  (E F : X.Modules) (r : ℕ)
 variable [hE : Scheme.Modules.IsFiniteLocallyFreeOfRank r E]
 variable [hF : Scheme.Modules.IsFiniteLocallyFreeOfRank (r - 1) F]
-variable (ι : (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ E) (q : E ⟶ F)
-variable (hzero : ι ≫ q = 0) (hshort : (ShortComplex.mk ι q hzero).ShortExact)
+variable (ι : Scheme.Modules.Hom (X := X) (SheafOfModules.unit X.ringCatSheaf) E)
+  (q : E ⟶ F)
+variable (hzero : CategoryStruct.comp (obj := X.Modules) ι q =
+  (Limits.HasZeroMorphisms.zero (C := X.Modules) (SheafOfModules.unit X.ringCatSheaf) F).zero)
+variable (hshort : (ShortComplex.mk (C := X.Modules) ι q hzero).ShortExact)
 
 include hE hF hshort
 

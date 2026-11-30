@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.Module.Projective
-public import Mathlib.Data.Countable.Basic
+public import Mathlib.Basic.Countable.Basic
 public import ReasLib.RingTheory.Flatness.LocallyFree
 
 @[expose] public section

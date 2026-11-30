@@ -48,7 +48,7 @@ theorem orthonormal_circulantRightShift_powers {n : ℕ} :
   by_cases h : j = k
   · have hn : 0 < (n : ℝ) := by
       exact_mod_cast lt_of_le_of_lt (Nat.zero_le j.val) j.isLt
-    rw [if_pos h, if_pos h, ← mul_assoc, ← pow_two, div_pow, one_pow,
+    rw [ite_eq_left h, ite_eq_left h, ← mul_assoc, ← pow_two, div_pow, one_pow,
       Real.sq_sqrt (le_of_lt hn), div_mul_cancel₀ _ (ne_of_gt hn)]
   · simp [h]
 

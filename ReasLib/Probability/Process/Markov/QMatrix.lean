@@ -38,8 +38,8 @@ theorem IsQMatrix.diag_nonpos {q : E → E → ℝ} (hq : IsQMatrix q) (x : E) :
   have hOffDiagNonneg : 0 ≤ ∑' y : E, if y = x then 0 else q x y := by
     refine tsum_nonneg fun y ↦ ?_
     by_cases hy : y = x
-    · rw [if_pos hy]
-    · simpa only [if_neg hy] using hq.offDiag_nonneg (Ne.symm hy)
+    · rw [ite_eq_left hy]
+    · simpa only [ite_eq_right hy] using hq.offDiag_nonneg (Ne.symm hy)
   rw [hOffDiagHasSum.tsum_eq] at hOffDiagNonneg
   exact neg_nonneg.mp hOffDiagNonneg
 

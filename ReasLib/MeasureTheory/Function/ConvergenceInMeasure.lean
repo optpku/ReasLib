@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Def
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import ReasLib.MeasureTheory.Measure.NullSets
 
@@ -312,7 +313,7 @@ private lemma tendsto_ae_restrict_spanningSet_of_deviation_bounds
     exact lt_trans (by simpa [dist_comm] using hSn) hdiv_lt
   rw [ae_iff]
   refine measure_mono_null (fun ω hω ↦ ?_) hμ_limsup
-  rw [Set.mem_setOf_eq] at hω
+  rw [mem_ofPred_eq] at hω
   by_contra hlimsup
   exact hω (h_tendsto ω hlimsup)
 

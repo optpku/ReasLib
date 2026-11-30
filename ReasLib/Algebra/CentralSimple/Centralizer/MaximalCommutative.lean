@@ -88,7 +88,9 @@ theorem centralizer_eq_iff_isMaximalCommutative (K : Subalgebra R A) :
       have hKL : K ≤ L := by
         intro y hy
         exact Algebra.subset_adjoin (Or.inl hy)
-      letI : IsMulCommutative L := Algebra.isMulCommutative_adjoin R hcomm
+      letI : IsMulCommutative L := Algebra.isMulCommutative_adjoin R (by
+        intro a ha b hb _
+        exact (commute_iff_eq a b).2 (hcomm a ha b hb))
       have hLK : L = K := hK.eq_of_le_of_comm L hKL fun a b ↦ by
         exact Subtype.ext <| setLike_mul_comm a.2 b.2
       have hxL : x ∈ L := by

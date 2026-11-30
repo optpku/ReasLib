@@ -260,7 +260,10 @@ theorem subobjectToSubquotient_comp_zero {A : C} {X Y : Subobject A} (hXY : X �
     (Subobject.ofLE X Y hXY ≫ subobjectToSubquotient hXY) ≫
         (subobjectSubquotientSubobject hXY).arrow
         = Subobject.ofLE X Y hXY ≫ (Y.arrow ≫ cokernel.π X.arrow) := by
-            rw [Category.assoc, subobjectToSubquotient_comp_subobjectSubquotientInclusion]
+            exact (Category.assoc (Subobject.ofLE X Y hXY) (subobjectToSubquotient hXY)
+              (subobjectSubquotientSubobject hXY).arrow).trans
+              (congrArg (fun f => Subobject.ofLE X Y hXY ≫ f)
+                (subobjectToSubquotient_comp_subobjectSubquotientInclusion hXY))
     _ = X.arrow ≫ cokernel.π X.arrow := by
           simp
     _ = 0 := cokernel.condition X.arrow
@@ -294,7 +297,10 @@ theorem subobjectToSubquotient_epi {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
           (subobjectSubquotientSubobject hXY).arrow
           = factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow) ≫
               (imageSubobject (Y.arrow ≫ cokernel.π X.arrow)).arrow := by
-                rw [Category.assoc, he_arrow]
+                exact (Category.assoc (factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow))
+                  e.hom (subobjectSubquotientSubobject hXY).arrow).trans
+                  (congrArg (fun f => factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow) ≫ f)
+                    he_arrow)
       _ = Y.arrow ≫ cokernel.π X.arrow := by
             rw [imageSubobject_arrow_comp]
       _ = subobjectToSubquotient hXY ≫ (subobjectSubquotientSubobject hXY).arrow := by

@@ -22,7 +22,8 @@ namespace SheafOfModules.ClosedSubset
 /-- Closed-subset module sheaves use their standard unbounded derived category. -/
 instance closedSubsetModulesHasDerivedCategory (X : Scheme.{u})
     (Z : TopologicalSpace.Closeds X) :
-    HasDerivedCategory (Modules X.toRingedSpace.ringCatSheaf Z) :=
+    HasDerivedCategory (SheafOfModules.{u}
+      (OpenSubset.Restriction.onSite (ringSheaf X.toRingedSpace.ringCatSheaf Z))) :=
   HasDerivedCategory.standard _
 
 end SheafOfModules.ClosedSubset

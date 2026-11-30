@@ -54,25 +54,42 @@ variable  (p : ℕ)
 
 namespace HigherDirectImage.InverseSystem
 
+private def sitePullbackCompIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (k : Y ⟶ Z)
+    (fk : X ⟶ Z) (hfk : fk = f ≫ k) :
+    smallEtalePullback k ⋙ smallEtalePullback f ≅ smallEtalePullback fk := by
+  let etaleBaseChangeAlong {A B : Scheme.{u}} (a : A ⟶ B) :
+      MorphismProperty.IsStableUnderBaseChangeAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) a :=
+    ⟨fun pb hp =>
+      AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+  let etalePullbacksAlong {A B : Scheme.{u}} (a : A ⟶ B) :
+      MorphismProperty.HasPullbacksAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) a :=
+    ⟨fun {_} b _ => (inferInstance : HasPullback b a)⟩
+  refine Iso.symm ?_
+  exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+    (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) X Y Z f k
+    (etaleBaseChangeAlong f) (etaleBaseChangeAlong k)
+    (etalePullbacksAlong f) (etalePullbacksAlong k)
+    (by infer_instance) (by infer_instance) fk hfk
+
 /-- Transition compatibility identifies the source-side composite of small étale
 pullbacks with pullback along the base-side composite scheme morphism. -/
-def structureSiteCompIso {i j : I} (hij : i ≤ j) :
+@[no_expose] def structureSiteCompIso {i j : I} (hij : i ≤ j) :
     smallEtalePullback (g i) ⋙
         smallEtalePullback (OrderDualInverseSystem.transitionMap DX hij) ≅
       smallEtalePullback (g j ≫ OrderDualInverseSystem.transitionMap DS hij) :=
-  (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-      (OrderDualInverseSystem.transitionMap DX hij) (g i)
-      (g j ≫ OrderDualInverseSystem.transitionMap DS hij) (hg hij).symm).symm
+  sitePullbackCompIso (OrderDualInverseSystem.transitionMap DX hij) (g i)
+    (g j ≫ OrderDualInverseSystem.transitionMap DS hij) (hg hij).symm
 
 /-- The base-side composite of small étale pullbacks identifies with pullback
 along the composite scheme morphism. -/
-def structureSiteCompIso_base {i j : I} (hij : i ≤ j) :
+@[no_expose] def structureSiteCompIso_base {i j : I} (hij : i ≤ j) :
     smallEtalePullback (OrderDualInverseSystem.transitionMap DS hij) ⋙
         smallEtalePullback (g j) ≅
       smallEtalePullback (g j ≫ OrderDualInverseSystem.transitionMap DS hij) :=
-  (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-      (g j) (OrderDualInverseSystem.transitionMap DS hij)
-      (g j ≫ OrderDualInverseSystem.transitionMap DS hij) rfl).symm
+  sitePullbackCompIso (g j) (OrderDualInverseSystem.transitionMap DS hij)
+    (g j ≫ OrderDualInverseSystem.transitionMap DS hij) rfl
 
 /-- Transition compatibility identifies the two composites of underived direct images. -/
 def structurePushforwardCompIso {i j : I} (hij : i ≤ j) :

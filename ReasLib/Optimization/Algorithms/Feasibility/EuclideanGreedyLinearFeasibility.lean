@@ -36,25 +36,25 @@ theorem mem_all_constraintSet_iff (a : Fin m → EuclideanSpace ℝ (Fin n)) (b 
     apply mem_iInter.mpr
     intro j
     by_cases hj : j.val < m
-    · simpa only [constraintSet, dif_pos hj, mem_setOf_eq] using hrow ⟨j.val,hj⟩
-    · simpa only [constraintSet, dif_neg hj, mem_setOf_eq] using hpos
+    · simpa only [constraintSet, dite_eq_left hj, mem_ofPred_eq] using hrow ⟨j.val,hj⟩
+    · simpa only [constraintSet, dite_eq_right hj, mem_ofPred_eq] using hpos
 
 theorem constraintSet_closed (a : Fin m → EuclideanSpace ℝ (Fin n)) (b : Fin m → ℝ)
     (j : Fin (m+1)) : IsClosed (constraintSet a b j) := by
   by_cases hj : j.val < m
-  · simp only [constraintSet, dif_pos hj]
+  · simp only [constraintSet, dite_eq_left hj]
     exact isClosed_eq (continuous_const.inner continuous_id) continuous_const
-  · simp only [constraintSet, dif_neg hj, setOf_forall]
+  · simp only [constraintSet, dite_eq_right hj, ofPred_forall]
     exact isClosed_iInter (fun l => isClosed_le continuous_const (PiLp.continuous_apply 2 _ l))
 
 theorem constraintSet_convex (a : Fin m → EuclideanSpace ℝ (Fin n)) (b : Fin m → ℝ)
     (j : Fin (m+1)) : Convex ℝ (constraintSet a b j) := by
   by_cases hj : j.val < m
-  · simp only [constraintSet, dif_pos hj]
+  · simp only [constraintSet, dite_eq_left hj]
     intro x hx y hy c d hc hd hcd
     change inner ℝ (a ⟨j.val,hj⟩) (c • x+d • y) = _
     rw [inner_add_right, inner_smul_right, inner_smul_right, hx, hy, ← add_mul, hcd, one_mul]
-  · simp only [constraintSet, dif_neg hj]
+  · simp only [constraintSet, dite_eq_right hj]
     intro x hx y hy c d hc hd hcd l
     change 0 ≤ c*x l+d*y l
     exact add_nonneg (mul_nonneg hc (hx l)) (mul_nonneg hd (hy l))

@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Real.Sequence
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.MetricSpace.Bounded

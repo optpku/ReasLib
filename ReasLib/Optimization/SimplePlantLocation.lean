@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.StdBasis
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.UncapacitatedFacilityLocation

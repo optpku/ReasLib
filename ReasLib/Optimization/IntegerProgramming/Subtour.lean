@@ -1209,7 +1209,7 @@ lemma sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour
               (p := fun e : complete_graph_edges n ↦ e ∈ CompleteGraphCut.edgeBoundary S) x).symm
     _ = (inducedEdges S).sum (fun e ↦ 2 * x e) +
           (CompleteGraphCut.edgeBoundary S).sum x := by
-          simp [inducedEdges]
+          simp only [Finset.filter_mem_eq_inter, Finset.univ_inter]
     _ = 2 * Finset.sum (inducedEdges S) x +
           subtourValue S x := by
           rw [← Finset.mul_sum, subtourValue_eq_sum]
@@ -1227,7 +1227,10 @@ private theorem edgeIndicatorSum_eq_card_inter_of_tour
         T.sum (fun e ↦ if e ∈ hamiltonian_tour_edge_finset σ then (1 : ℝ) else 0) := by
           refine Finset.sum_congr rfl ?_
           intro e he
-          simp [hamiltonian_tour_incidence_vector, is_hamiltonian_tour_edge]
+          unfold hamiltonian_tour_incidence_vector is_hamiltonian_tour_edge
+          by_cases h : e ∈ hamiltonian_tour_edge_finset σ
+          · exact Eq.trans (ite_eq_left h) (Eq.symm (ite_eq_left h))
+          · exact Eq.trans (ite_eq_right h) (Eq.symm (ite_eq_right h))
     _ = ((T.filter fun e ↦ e ∈ hamiltonian_tour_edge_finset σ).sum fun _ ↦ (1 : ℝ)) := by
           rw [Finset.sum_filter]
     _ = (((T.filter fun e ↦ e ∈ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) := by

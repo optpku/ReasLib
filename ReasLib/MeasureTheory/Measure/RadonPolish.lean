@@ -807,7 +807,7 @@ private theorem compactPieceWeightedRecovery_leftInverse
                       fun i ↦ (annulusWeight K i * g0) x)
                       ∂(μ : Measure E) := by
                       symm
-                      exact integral_finset_sum (s := Finset.range (N + 1))
+                      exact integral_finsetSum (s := Finset.range (N + 1))
                         (f := fun i x ↦ (annulusWeight K i * g0) x) hIntAnnulus
               _ = vagueIntegral
                     (Finset.sum (Finset.range (N + 1)) fun i ↦ annulusWeight K i * g0) μ := by
@@ -863,7 +863,7 @@ private theorem continuous_compactPieceWeightedRecovery
   -- Proof comment: once the vague test integral is rewritten as a finite sum of coordinate
   -- integrals, continuity follows termwise from the compact-factor finite-measure API.
   rw [hEq']
-  refine continuous_finset_sum _ fun i hi ↦ ?_
+  refine continuous_finsetSum _ fun i hi ↦ ?_
   -- Local instance justification (proof-local temporary data): continuity of the coordinate integral uses compactness of this selected exhaustion subtype.
   haveI : CompactSpace ↥(K (i + 1)) := isCompact_iff_compactSpace.mp (K.isCompact (i + 1))
   exact
@@ -1025,7 +1025,7 @@ private theorem radonVagueIntegral_factorsThroughWeightedEmbedding
               -- Proof comment: the finite sum of coordinate integrals is the integral of the
               -- finite sum of the corresponding compactly supported tests.
               simp only [vagueIntegral]
-              simpa using (integral_finset_sum (Finset.range (N + 1)) hInt).symm
+              simpa using (integral_finsetSum (Finset.range (N + 1)) hInt).symm
     _ = vagueIntegral f μ := by
           congr 1
           ext x
@@ -1089,7 +1089,7 @@ private theorem compactPieceWeightedEmbedding_induced_le_vague
             ∂((compactPieceWeightedEmbedding K μ i : MeasureTheory.FiniteMeasure E) : Measure E) := by
     -- Proof comment: the factorization from the previous lemma is a finite sum of continuous
     -- coordinate integrals in the product topology.
-    refine continuous_finset_sum _ fun i hi ↦ ?_
+    refine continuous_finsetSum _ fun i hi ↦ ?_
     exact (FiniteMeasure.continuous_integral_boundedContinuousFunction
         f.toBoundedContinuousFunction).comp (hcoord i)
   exact continuous_iff_le_induced.mp <| by
@@ -1326,7 +1326,7 @@ private theorem compactPieceWeightedEmbedding_coordinate_eq_partialWeightedSum
             Measure E)) := by
           symm
           simpa using
-            (integral_finset_sum_measure (f := fun x ↦ f.toBoundedContinuousFunction x)
+            (integral_finsetSum_measure (f := fun x ↦ f.toBoundedContinuousFunction x)
               (μ := fun i ↦
                 ((compactPieceWeightedEmbedding K μ i : MeasureTheory.FiniteMeasure E) : Measure E))
               (s := Finset.range (n + 2)) hInt)
@@ -1364,7 +1364,7 @@ private theorem isClosed_compactPieceWeightedCompatibility
         Continuous fun u : (n : ℕ) → MeasureTheory.FiniteMeasure E ↦
           Finset.sum (Finset.range (n + 2)) fun i ↦ u i := by
       -- Proof comment: the partial-sum map is a finite sum of product coordinate projections.
-      refine continuous_finset_sum _ fun i hi ↦ ?_
+      refine continuous_finsetSum _ fun i hi ↦ ?_
       exact continuous_apply i
     exact (continuous_ambientWeightedFiniteMeasure K n).comp hsum
   rw [show {u : (n : ℕ) → MeasureTheory.FiniteMeasure E |
@@ -1517,7 +1517,7 @@ private theorem compactPieceWeightedCompatibility_exists_preimage
             Measure E)) := by
           symm
           simpa using
-            (integral_finset_sum_measure
+            (integral_finsetSum_measure
               (f := fun x ↦ f x)
               (μ := fun i ↦ (((u i : MeasureTheory.FiniteMeasure E) : Measure E)))
               (s := Finset.range (n + 2)) hIntPrefix)

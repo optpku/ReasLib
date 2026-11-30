@@ -8,6 +8,7 @@ public import ReasLib.MeasureTheory.Measure.TotalVariation
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Kernel.Irreducible
+public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Analysis.Fourier.CyclicModes
 import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
@@ -47,7 +48,7 @@ abbrev kernel (N : ℕ) (r : Set.Ioo (0 : ℝ) 1) : Kernel (Fin N) (Fin N) :=
 /-- The uniform probability distribution on the finite cyclic state space `Fin N`. -/
 @[expose] def uniformDistribution (N : ℕ) (hN : 0 < N) : ProbabilityMeasure (Fin N) :=
   let _ : NeZero N := ⟨Nat.ne_of_gt hN⟩
-  ⟨(PMF.uniformOfFintype (Fin N)).toMeasure, inferInstance⟩
+  ⟨(PMF.uniformOnFintype (Fin N)).toMeasure, inferInstance⟩
 
 /-- The explicit spectral radius of the largest nontrivial Fourier mode of the cyclic lazy walk. -/
 @[expose] def exponentialRate (N : ℕ) (r : Set.Ioo (0 : ℝ) 1) : ℝ :=
@@ -201,9 +202,9 @@ private theorem forwardIterate_pos
                 transitionMatrix N r y (((finRotate N)^[n + 1]) i) := by
             rw [transitionMatrix_apply]
             by_cases hfix : ((finRotate N)^[n + 1]) i = ((finRotate N)^[n]) i
-            · rw [if_pos hs, if_pos hfix]
+            · rw [ite_eq_left hs, ite_eq_left hfix]
               exact le_add_of_nonneg_right bot_le
-            · rw [if_pos hs, if_neg hfix]
+            · rw [ite_eq_left hs, ite_eq_right hfix]
               simp
           rw [hkernel]
           exact lt_of_lt_of_le hr_pos hle
@@ -283,9 +284,9 @@ theorem isAperiodic
               ENNReal.ofReal (r : ℝ) + ENNReal.ofReal (1 - (r : ℝ)) :=
           le_add_of_nonneg_left bot_le
         rw [transitionMatrix_apply]
-        rw [if_pos hfi, if_pos rfl]
+        rw [ite_eq_left hfi, ite_eq_left rfl]
         exact this
-      · rw [transitionMatrix_apply, if_neg hfi, if_pos rfl, zero_add]
+      · rw [transitionMatrix_apply, ite_eq_right hfi, ite_eq_left rfl, zero_add]
     simpa [pow_one] using lt_of_lt_of_le hstay hle
   exact Nat.dvd_one.mp
     (statePeriod_dvd_of_mem_positiveTransitionStepSet (kernel N r) i hself)
@@ -298,8 +299,8 @@ theorem uniformDistribution_apply_singleton
   let _ : NeZero N := ⟨Nat.ne_of_gt (fin_pos i)⟩
   -- Proof comment: unfold the uniform distribution and evaluate the underlying PMF on the
   -- singleton `{i}`.
-  change ((PMF.uniformOfFintype (Fin N)).toMeasure) {i} = (N : ℝ≥0∞)⁻¹
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton i), PMF.uniformOfFintype_apply]
+  change ((PMF.uniformOnFintype (Fin N)).toMeasure) {i} = (N : ℝ≥0∞)⁻¹
+  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton i), PMF.uniformOnFintype_apply]
   simp [Fintype.card_fin]
 
 /-- Every column of the cyclic lazy walk transition matrix has total
@@ -323,8 +324,8 @@ private theorem transitionMatrix_columnSum
           · exfalso
             apply hi
             exact ((finRotate N).symm_apply_eq.mpr hij).symm
-          · exact if_neg hij)
-    rw [(finRotate N).apply_symm_apply, if_pos rfl] at hsum
+          · exact ite_eq_right hij)
+    rw [(finRotate N).apply_symm_apply, ite_eq_left rfl] at hsum
     exact hsum
   have hstay :
       ∑ i : Fin N, (if j = i then ENNReal.ofReal (1 - (r : ℝ)) else 0) =
@@ -696,8 +697,8 @@ theorem singletonMass_succ_real
             intro h
             apply hy
             exact ((finRotate N).symm_apply_eq.mpr h).symm
-          rw [if_neg hij, zero_mul])
-    rw [(finRotate N).apply_symm_apply, if_pos rfl] at hsum
+          rw [ite_eq_right hij, zero_mul])
+    rw [(finRotate N).apply_symm_apply, ite_eq_left rfl] at hsum
     exact hsum
   have hstay :
       ∑ y : Fin N,

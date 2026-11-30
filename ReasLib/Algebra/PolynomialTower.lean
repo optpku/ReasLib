@@ -245,7 +245,7 @@ theorem tensorMap_w {X Y : PolynomialTower A B C} (f : X ⟶ Y) :
     CommAlgCat.ofHom (tensorMapAlg f) ≫ (tensorOverBase Y).obj.hom =
       (tensorOverBase X).obj.hom := by
   apply CommAlgCat.hom_ext
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply Algebra.TensorProduct.ringHom_ext
   · show _ = _
     apply RingHom.ext
@@ -277,7 +277,7 @@ theorem tensorMap_id (X : PolynomialTower A B C) :
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   apply CommAlgCat.hom_ext
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply Algebra.TensorProduct.ringHom_ext
   · show _ = _
     apply RingHom.ext
@@ -298,7 +298,7 @@ theorem tensorMap_comp {X Y Z : PolynomialTower A B C} (f : X ⟶ Y) (g : Y ⟶ 
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   apply CommAlgCat.hom_ext
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply Algebra.TensorProduct.ringHom_ext
   · show _ = _
     apply RingHom.ext

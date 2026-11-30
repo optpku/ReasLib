@@ -1,7 +1,11 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Order.Interval.Set.Basic
 
 @[expose] public section

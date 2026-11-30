@@ -33,18 +33,23 @@ namespace AlgebraicGeometry.Scheme.Modules
 canonical global-functions isomorphism of an affine scheme. -/
 private lemma fromSpecGammaIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
     let g := U.2.fromSpec
+    letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
     let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
       g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
     (g.appIso ⊤).symm ≪≫ X.presheaf.mapIso (eqToIso hImage).symm.op =
       Scheme.ΓSpecIso Γ(X, U) := by
   dsimp only
   let g := U.2.fromSpec
+  letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
   let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
     g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
   apply Iso.ext
   rw [← cancel_mono (Scheme.ΓSpecIso Γ(X, U)).inv]
   simp only [Iso.trans_hom, Category.assoc, Iso.hom_inv_id]
   let q := (Spec Γ(X, U)).presheaf.map (eqToHom U.2.fromSpec_preimage_self).op
+  letI : IsIso q := by
+    dsimp only [q]
+    infer_instance
   rw [← cancel_mono q, Category.id_comp]
   simp only [Category.assoc]
   rw [← U.2.fromSpec_app_self]
@@ -53,17 +58,18 @@ private lemma fromSpecGammaIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
     g.app U.1 = q
   rw [g.naturality]
   rw [Scheme.Hom.appIso_inv_app_assoc]
-  rw [← Functor.map_comp]
-  rfl
+  rw [← Functor.map_comp] <;> rfl
 
 /-- On an affine open, the global sections of a module sheaf agree with the global sections
 of its restriction to the associated affine scheme. -/
 noncomputable def affineOpenSectionsIso {X : Scheme.{u}} (M : X.Modules)
     (U : X.affineOpens) :
     (moduleSpecΓFunctor (R := Γ(X, U))).obj
-        ((restrictFunctor U.2.fromSpec).obj M) ≅
+        ((@restrictFunctor _ _ U.2.fromSpec
+          (IsAffineOpen.isOpenImmersion_fromSpec U.2)).obj M) ≅
       ModuleCat.of Γ(X, U) Γ(M, U.1) := by
   let g := U.2.fromSpec
+  letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
   let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
     g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
   let eAdd :

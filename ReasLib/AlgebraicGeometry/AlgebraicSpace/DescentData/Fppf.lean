@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Countable.Defs
+public import Mathlib.Basic.Countable.Defs
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.DescentData.Effectivity
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType

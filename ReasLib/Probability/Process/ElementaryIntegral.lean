@@ -270,7 +270,6 @@ theorem brownianElementaryIntegral_eq_commonRefinementSum
   have hEndpointNat_last :
       endpointNat data.n = (endpointIndex (Fin.last data.n) : Fin (nRef + 1)) := by
     rw [hEndpointNat_eq le_rfl]
-    rfl
   have hEndpointNat_succ_mono :
       ∀ {j : ℕ} (hj : j < data.n), endpointNat j ≤ endpointNat (j + 1) := by
     intro j hj
@@ -280,12 +279,10 @@ theorem brownianElementaryIntegral_eq_commonRefinementSum
       ∀ i : Fin data.n, endpointNat i = (endpointIndex i.castSucc : ℕ) := by
     intro i
     rw [hEndpointNat_eq (Nat.le_of_lt i.is_lt)]
-    rfl
   have hEndpointNat_succ :
       ∀ i : Fin data.n, endpointNat (i + 1) = (endpointIndex i.succ : ℕ) := by
     intro i
     rw [hEndpointNat_eq (Nat.succ_le_of_lt i.is_lt)]
-    rfl
   have hCoeffOnBlock :
       ∀ i : Fin data.n, ∀ k : Fin nRef,
         (endpointIndex i.castSucc : ℕ) ≤ k →

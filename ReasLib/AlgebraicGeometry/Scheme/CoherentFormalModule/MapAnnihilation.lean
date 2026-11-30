@@ -46,19 +46,25 @@ def IsAffineStagePresentation
     (completedMap : (U : X.affineOpens) →
       (M U).obj →ₗ[AdicCompletion (I.ideal U) Γ(X, U.1)] (N U).obj)
     (sourceEquiv : (U : X.affineOpens) → (n : ℕ+) →
+      let sections : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
       ((M U).obj ⧸
           I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (M U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)))
+        sections)
     (targetEquiv : (U : X.affineOpens) → (n : ℕ+) →
+      let sections : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
       ((N U).obj ⧸
           I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (N U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1))) : Prop :=
+        sections) : Prop :=
   ∀ (U : X.affineOpens) (n : ℕ+),
-    (targetEquiv U n).toLinearMap.comp
+    let source : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+    let target : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+    let stageMap : source ⟶ target := (alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)
+    let sourceIso : _ ≃ₗ[Γ(X, U.1)] source := sourceEquiv U n
+    let targetIso : _ ≃ₗ[Γ(X, U.1)] target := targetEquiv U n
+    targetIso.toLinearMap ∘ₗ
         (((completedMap U).restrictScalars Γ(X, U.1)).quotientMapByIdealPower
           (I.ideal U) n) =
-      (((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom).comp
-        (sourceEquiv U n).toLinearMap
+      stageMap.hom ∘ₗ sourceIso.toLinearMap
 
 /-- Unfold the commuting condition defining an affine presentation of all positive stages. -/
 theorem isAffineStagePresentation_iff
@@ -75,20 +81,26 @@ theorem isAffineStagePresentation_iff
     (completedMap : (U : X.affineOpens) →
       (M U).obj →ₗ[AdicCompletion (I.ideal U) Γ(X, U.1)] (N U).obj)
     (sourceEquiv : (U : X.affineOpens) → (n : ℕ+) →
+      let sections : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
       ((M U).obj ⧸
           I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (M U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)))
+        sections)
     (targetEquiv : (U : X.affineOpens) → (n : ℕ+) →
+      let sections : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
       ((N U).obj ⧸
           I.ideal U ^ (n : ℕ) • (⊤ : Submodule Γ(X, U.1) (N U).obj)) ≃ₗ[Γ(X, U.1)]
-        (((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1))) :
+        sections) :
     IsAffineStagePresentation I alpha M N completedMap sourceEquiv targetEquiv ↔
       ∀ (U : X.affineOpens) (n : ℕ+),
-        (targetEquiv U n).toLinearMap.comp
+        let source : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+        let target : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+        let stageMap : source ⟶ target := (alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)
+        let sourceIso : _ ≃ₗ[Γ(X, U.1)] source := sourceEquiv U n
+        let targetIso : _ ≃ₗ[Γ(X, U.1)] target := targetEquiv U n
+        targetIso.toLinearMap ∘ₗ
             (((completedMap U).restrictScalars Γ(X, U.1)).quotientMapByIdealPower
               (I.ideal U) n) =
-          (((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom).comp
-            (sourceEquiv U n).toLinearMap :=
+          stageMap.hom ∘ₗ sourceIso.toLinearMap :=
   Iff.rfl
 
 /-- One positive power of an ideal sheaf annihilates the kernels and cokernels of every positive
@@ -97,12 +109,12 @@ def StagesHaveUniformKernelCokernelAnnihilation
     {X : Scheme.{u}} {I : X.IdealSheafData} (K : X.IdealSheafData)
     {F G : CoherentFormalModules X I} (alpha : F ⟶ G) : Prop :=
   ∃ t : ℕ, 1 ≤ t ∧ ∀ (U : X.affineOpens) (n : ℕ+),
+    let source : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+    let target : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+    let stageMap : source ⟶ target := (alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)
     ∀ a ∈ K.ideal U ^ t,
-      (∀ x,
-        ((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom x = 0 →
-          a • x = 0) ∧
-        ∀ y : (((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)), a • y ∈
-          (((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom).range
+      (∀ x : source, stageMap.hom x = 0 → a • x = 0) ∧
+        ∀ y : target, a • y ∈ stageMap.hom.range
 
 /-- Unfold uniform kernel-and-cokernel annihilation across all positive stages and affine opens. -/
 theorem stagesHaveUniformKernelCokernelAnnihilation_iff
@@ -110,12 +122,12 @@ theorem stagesHaveUniformKernelCokernelAnnihilation_iff
     {F G : CoherentFormalModules X I} (alpha : F ⟶ G) :
     StagesHaveUniformKernelCokernelAnnihilation K alpha ↔
       ∃ t : ℕ, 1 ≤ t ∧ ∀ (U : X.affineOpens) (n : ℕ+),
+        let source : ModuleCat Γ(X, U.1) := ((F.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+        let target : ModuleCat Γ(X, U.1) := ((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)
+        let stageMap : source ⟶ target := (alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)
         ∀ a ∈ K.ideal U ^ t,
-          (∀ x,
-            ((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom x = 0 →
-              a • x = 0) ∧
-            ∀ y : (((G.obj).obj (op (n : ℕ))).obj.val.obj (op U.1)), a • y ∈
-              (((alpha.hom.app (op (n : ℕ))).hom.val.app (op U.1)).hom).range :=
+          (∀ x : source, stageMap.hom x = 0 → a • x = 0) ∧
+            ∀ y : target, a • y ∈ stageMap.hom.range :=
   Iff.rfl
 
 /-- On every affine open, an explicitly supplied completed map has kernel and cokernel

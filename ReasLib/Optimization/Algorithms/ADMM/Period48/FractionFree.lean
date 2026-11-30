@@ -94,7 +94,7 @@ theorem previousPivot_succ (k : Fin 94) :
     rw [Fin.lt_def]
     simp only [Fin.val_castAdd]
     omega
-  simp only [hcond, false_and, if_false] at hstep
+  simp only [hcond, false_and, ite_false] at hstep
   simp only [previousPivot, Fin.val_succ, Nat.add_sub_cancel, ofNat_val_castAdd_two, pivot]
   exact hstep
 
@@ -115,7 +115,7 @@ def insertIndex (k : Fin 96) (i : Fin 96) : Fin (k.val + 1) → Fin 96 :=
 lemma insertIndex_apply_of_lt (k : Fin 96) (i : Fin 96) (m : Fin (k.val + 1))
     (h : m.val < k.val) : insertIndex k i m = ⟨m.val, by omega⟩ := by
   -- The defining conditional of `insertIndex` takes its first branch.
-  simp only [insertIndex, if_pos h]
+  simp only [insertIndex, ite_eq_left h]
 
 /-- A bordered index at or above the border is the border coordinate. -/
 lemma insertIndex_apply_of_le (k : Fin 96) (i : Fin 96) (m : Fin (k.val + 1))
@@ -123,7 +123,7 @@ lemma insertIndex_apply_of_le (k : Fin 96) (i : Fin 96) (m : Fin (k.val + 1))
   -- The defining conditional of `insertIndex` takes its second branch, since
   -- `m.val ≤ k.val` by the index bound.
   have hlt : ¬ m.val < k.val := by omega
-  simp only [insertIndex, if_neg hlt]
+  simp only [insertIndex, ite_eq_right hlt]
 
 /-- Bordering the leading coordinates by the border `k` itself is the canonical
 inclusion of those coordinates into `Fin 96`. -/
@@ -498,7 +498,7 @@ theorem stage_eq_borderedMinor (n : ℕ) (hn : n < 96) (i j : Fin 96) (hi : n �
       have h0j : (⟨0, by omega⟩ : Fin 96) < j := by
         show (0 : ℕ) < j.val
         omega
-      rw [hstep, if_pos ⟨h0i, h0j⟩]
+      rw [hstep, ite_eq_left ⟨h0i, h0j⟩]
       -- Every stage entry of the update is a level-`0` bordered minor, by the induction
       -- hypothesis, and the divisor is the initial pivot `1`.
       rw [pivot_apply, ih 0 (by omega) (by omega) i j (by omega) (by omega),
@@ -526,7 +526,7 @@ theorem stage_eq_borderedMinor (n : ℕ) (hn : n < 96) (i j : Fin 96) (hi : n �
           omega
         · show m + 1 < j.val
           omega
-      rw [hstep, if_pos hcond]
+      rw [hstep, ite_eq_left hcond]
       -- Every stage entry of the update is a level-`m + 1` bordered minor, and the divisor is
       -- the level-`m` pivot, i.e. the leading principal minor of size `m + 1`.
       have hdiv : previousPivot (⟨m + 1, by omega⟩ : Fin 95) =
@@ -729,7 +729,7 @@ theorem keyedEntry_min (M : Matrix (Fin 96) (Fin 96) ℤ)
       have hnot : ¬ (n < i ∧ n < j) := by omega
       have hstep : keyedEntry 0 M (n + 1) i j = keyedEntry 0 M n i j := by
         simp only [keyedEntry, Nat.add_zero, Nat.mod_eq_of_lt (show n < 96 by omega),
-          hnot, if_false]
+          hnot, ite_false]
       rw [hstep, ih (by omega), Nat.min_eq_right hle,
         Nat.min_eq_right (show min i j ≤ n + 1 by omega)]
 
@@ -759,9 +759,9 @@ theorem runFromAt_isSymm (s : ℕ) (M : Matrix (Fin 96) (Fin 96) ℤ) (hM : M.Is
             (runFromAt s M n).1 (Fin.ofNat 96 (n + s)) i := by
         rw [ih i (Fin.ofNat 96 (n + s)), ih (Fin.ofNat 96 (n + s)) j]
         exact mul_comm _ _
-      simp only [if_pos h, if_pos hflip, ih i j, hoff]
+      simp only [ite_eq_left h, ite_eq_left hflip, ih i j, hoff]
     · have hflip : ¬ (Fin.ofNat 96 (n + s) < j ∧ Fin.ofNat 96 (n + s) < i) := fun hswap => h hswap.symm
-      simp only [if_neg h, if_neg hflip, ih i j]
+      simp only [ite_eq_right h, ite_eq_right hflip, ih i j]
 
 /-- Symmetry is preserved by every fraction-free elimination update. -/
 theorem runFromAt_symm (n : ℕ) (i j : Fin 96) :

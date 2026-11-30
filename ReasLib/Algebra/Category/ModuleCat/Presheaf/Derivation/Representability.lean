@@ -26,7 +26,7 @@ noncomputable section
 
 universe u v w
 
-namespace PresheafOfModules.Derivation'
+namespace PresheafOfModulesOfCommRing.Derivation'
 
 variable {C : Type u} [Category.{v} C]
 variable {S R : Cᵒᵖ ⥤ CommRingCat.{w}}
@@ -34,20 +34,20 @@ variable {S R : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- Postcomposition sends a presheaf relative derivation to one with a new target module. -/
 @[stacks 04BL "presheaf derivation postcomposition"]
 noncomputable def map (φ : S ⟶ R)
-    {M N : PresheafOfModules (R ⋙ forget₂ CommRingCat RingCat)}
+    {M N : PresheafOfModulesOfCommRing R}
     (f : M ⟶ N) : M.Derivation' φ ⟶ N.Derivation' φ :=
   TypeCat.ofHom fun D ↦ D.postcomp f
 
 /-- A universal presheaf derivation gives the representing Hom equivalence. -/
 @[stacks 04BL "universal presheaf derivation equivalence"]
 noncomputable def Universal.homEquiv
-    {M : PresheafOfModules (R ⋙ forget₂ CommRingCat RingCat)}
+    {M : PresheafOfModulesOfCommRing R}
     {φ : S ⟶ R} (d : M.Derivation' φ) (h : d.Universal)
-    (N : PresheafOfModules (R ⋙ forget₂ CommRingCat RingCat)) :
+    (N : PresheafOfModulesOfCommRing R) :
     (M ⟶ N) ≃ N.Derivation' φ where
   toFun f := d.postcomp f
   invFun := h.desc
   left_inv f := h.postcomp_injective _ _ (h.fac (d.postcomp f))
   right_inv := h.fac
 
-end PresheafOfModules.Derivation'
+end PresheafOfModulesOfCommRing.Derivation'

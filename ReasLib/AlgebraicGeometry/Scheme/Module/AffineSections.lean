@@ -22,19 +22,22 @@ variable {Y : Scheme.{u}} (U : Y.affineOpens) (M : Y.Modules)
 
 /-- The image of the whole affine spectrum is exactly its specified open,
 so restriction identifies local sections without an arbitrary-open tensor law. -/
-theorem chart_image_top : U.property.fromSpec ''ᵁ ⊤ = U.1 := by
-  ext x
-  change x ∈ U.property.fromSpec '' Set.univ ↔ x ∈ U.1
+theorem chart_image_top :
+    (@Scheme.Hom.opensFunctor _ _ U.property.fromSpec
+      (IsAffineOpen.isOpenImmersion_fromSpec U.property)).obj ⊤ = U.1 := by
+  apply TopologicalSpace.Opens.ext
+  change U.property.fromSpec '' Set.univ = (U.1 : Set Y)
   rw [Set.image_univ, U.property.range_fromSpec]
-  rfl
 
 /-- Local sections on an affine open are canonically global sections of
 the actual pullback to its spectrum. This uses restriction/pullback adjunction
 and the chart's image equality, not an asserted bijection of arbitrary maps. -/
 noncomputable def pullbackSectionsIso :
     (M.presheaf.obj (op U.1)) ≅
-      (((Scheme.Modules.pullback U.property.fromSpec).obj M).presheaf.obj (op ⊤)) :=
-  M.presheaf.mapIso (eqToIso (chart_image_top U)).op ≪≫
+      (((Scheme.Modules.pullback U.property.fromSpec).obj M).presheaf.obj (op ⊤)) := by
+  letI : IsOpenImmersion U.property.fromSpec :=
+    IsAffineOpen.isOpenImmersion_fromSpec U.property
+  exact M.presheaf.mapIso (eqToIso (chart_image_top U)).op ≪≫
     (M.restrictAppIso U.property.fromSpec ⊤).symm ≪≫
       ((Scheme.Modules.toPresheaf _).mapIso
         ((Scheme.Modules.restrictFunctorIsoPullback U.property.fromSpec).app M)).app (op ⊤)

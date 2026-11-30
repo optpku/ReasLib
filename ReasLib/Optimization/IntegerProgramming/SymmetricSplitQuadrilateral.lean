@@ -1642,7 +1642,7 @@ private lemma mem_leftFutureFacet_of_leftSplitHull
         a * (1 + y 1 / (q ^ 2 - 2 : ℝ)) + b * (1 + z 1 / (q ^ 2 - 2 : ℝ))
             = a + b + (a * y 1 + b * z 1) / (q ^ 2 - 2 : ℝ) := by ring
         _ = 1 + (a * y 1 + b * z 1) / (q ^ 2 - 2 : ℝ) := by rw [hab]
-    simpa only [Set.mem_setOf_eq, Fin.isValue, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using
+    simpa only [Set.mem_ofPred_eq, Fin.isValue, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using
       hsum.trans_eq hrewrite
   rw [split_hull] at hx
   refine (convexHull_min ?_ hconv) hx
@@ -1752,7 +1752,7 @@ private lemma mem_rightFutureFacet_of_rightSplitHull
         a * (1 + y 0 / (q ^ 2 - 2 : ℝ)) + b * (1 + z 0 / (q ^ 2 - 2 : ℝ))
             = a + b + (a * y 0 + b * z 0) / (q ^ 2 - 2 : ℝ) := by ring
         _ = 1 + (a * y 0 + b * z 0) / (q ^ 2 - 2 : ℝ) := by rw [hab]
-    simpa only [Set.mem_setOf_eq, Fin.isValue, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using
+    simpa only [Set.mem_ofPred_eq, Fin.isValue, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using
       hsum.trans_eq hrewrite
   rw [split_hull] at hx
   refine (convexHull_min ?_ hconv) hx

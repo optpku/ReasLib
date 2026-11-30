@@ -9,6 +9,7 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 /-! # Affine dimension and equality faces of the real standard simplex -/
 
@@ -36,10 +37,10 @@ namespace StdSimplex
 
 /-- The standard simplex on `Fin m` has affine dimension `m - 1`. -/
 lemma finrank_direction_affineSpan {m : ℕ} (hm : 0 < m) :
-    Module.finrank ℝ (affineSpan ℝ (stdSimplex ℝ (Fin m))).direction = m - 1 := by
+    Module.finrank ℝ (affineSpan ℝ (standardSimplex ℝ (Fin m))).direction = m - 1 := by
   obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hm)
   -- The simplex is the convex hull of `m` affinely independent basis vertices.
-  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := Fin (q + 1)), affineSpan_convexHull,
+  rw [← convexHull_range_single_eq_standardSimplex (R := ℝ) (ι := Fin (q + 1)), affineSpan_convexHull,
     direction_affineSpan]
   simpa using
     (Pi.linearIndependent_single_one (Fin (q + 1)) ℝ).affineIndependent.finrank_vectorSpan
@@ -49,13 +50,13 @@ lemma finrank_direction_affineSpan {m : ℕ} (hm : 0 < m) :
 strictly below the face value must vanish. -/
 lemma coord_eq_zero_of_lt_of_mem_face {m : ℕ} {c : Fin m → ℝ} {δ : ℝ}
     (i : Fin m) {x : Fin m → ℝ}
-    (hvalid : is_valid_inequality (stdSimplex ℝ (Fin m)) c δ)
-    (hx : x ∈ face_set (stdSimplex ℝ (Fin m)) c δ) (hi : c i < δ) :
+    (hvalid : is_valid_inequality (standardSimplex ℝ (Fin m)) c δ)
+    (hx : x ∈ face_set (standardSimplex ℝ (Fin m)) c δ) (hi : c i < δ) :
     x i = 0 := by
   rw [mem_face_set_iff] at hx
   have hbound : ∀ j : Fin m, c j ≤ δ := by
     intro j
-    simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_stdSimplex ℝ j)
+    simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_standardSimplex ℝ j)
   have hdefect :
       ∑ j : Fin m, x j * (δ - c j) = 0 := by
     -- Expand the defect sum into `δ * (∑ x j) - c ⬝ᵥ x`.
@@ -87,9 +88,9 @@ lemma coord_eq_zero_of_lt_of_mem_face {m : ℕ} {c : Fin m → ℝ} {δ : ℝ}
 /-- A nonempty equality face of the standard simplex is the convex hull
 of the basis vertices on which the defining inequality is tight. -/
 lemma face_eq_convexHull_tightBasis {m : ℕ} {c : Fin m → ℝ} {δ : ℝ}
-    (hvalid : is_valid_inequality (stdSimplex ℝ (Fin m)) c δ)
-    (_hface_nonempty : (face_set (stdSimplex ℝ (Fin m)) c δ).Nonempty) :
-    face_set (stdSimplex ℝ (Fin m)) c δ =
+    (hvalid : is_valid_inequality (standardSimplex ℝ (Fin m)) c δ)
+    (_hface_nonempty : (face_set (standardSimplex ℝ (Fin m)) c δ).Nonempty) :
+    face_set (standardSimplex ℝ (Fin m)) c δ =
       convexHull ℝ (Set.range (fun i : {i : Fin m // c i = δ} ↦ Pi.single i.1 (1 : ℝ))) := by
   classical
   apply Set.Subset.antisymm
@@ -97,7 +98,7 @@ lemma face_eq_convexHull_tightBasis {m : ℕ} {c : Fin m → ℝ} {δ : ℝ}
     rw [mem_face_set_iff] at hx
     have hbound : ∀ j : Fin m, c j ≤ δ := by
       intro j
-      simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_stdSimplex ℝ j)
+      simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_standardSimplex ℝ j)
     have hsum_tight :
         ∑ i : {i : Fin m // c i = δ}, x i.1 = 1 := by
       -- Tight coordinates carry the entire barycentric mass because all slack coordinates vanish.
@@ -164,27 +165,27 @@ lemma face_eq_convexHull_tightBasis {m : ℕ} {c : Fin m → ℝ} {δ : ℝ}
     rw [hcenter_eq] at hcenter
     exact hx_repr.symm ▸ hcenter
   · have hconv_face :
-        Convex ℝ (face_set (stdSimplex ℝ (Fin m)) c δ) := by
-      exact (isExposed_face_set_of_valid_inequality (P := stdSimplex ℝ (Fin m))
-        (c := c) (δ := δ) hvalid).convex (convex_stdSimplex ℝ (Fin m))
+        Convex ℝ (face_set (standardSimplex ℝ (Fin m)) c δ) := by
+      exact (isExposed_face_set_of_valid_inequality (P := standardSimplex ℝ (Fin m))
+        (c := c) (δ := δ) hvalid).convex (convex_standardSimplex ℝ (Fin m))
     -- Every tight basis vertex already lies on the equality face.
     refine convexHull_min ?_ hconv_face
     rintro _ ⟨i, rfl⟩
     rw [mem_face_set_iff]
-    refine ⟨single_mem_stdSimplex ℝ i.1, ?_⟩
+    refine ⟨single_mem_standardSimplex ℝ i.1, ?_⟩
     simpa [dotProduct, Pi.single_apply] using i.2
 
 /-- A facet of the standard simplex is supported by exactly `m - 1`
 basis vertices. -/
 lemma card_tightBasis_of_facet {m : ℕ} (hm : 0 < m) {c : Fin m → ℝ} {δ : ℝ}
-    (hvalid : is_valid_inequality (stdSimplex ℝ (Fin m)) c δ)
-    (hFacet : IsFacetOf (stdSimplex ℝ (Fin m)) (face_set (stdSimplex ℝ (Fin m)) c δ)) :
+    (hvalid : is_valid_inequality (standardSimplex ℝ (Fin m)) c δ)
+    (hFacet : IsFacetOf (standardSimplex ℝ (Fin m)) (face_set (standardSimplex ℝ (Fin m)) c δ)) :
     Fintype.card {i : Fin m // c i = δ} = m - 1 := by
   have hFacet' := isFacetOf_iff.mp hFacet
   have hdim_face :
-      Module.finrank ℝ (affineSpan ℝ (face_set (stdSimplex ℝ (Fin m)) c δ)).direction = m - 2 := by
+      Module.finrank ℝ (affineSpan ℝ (face_set (standardSimplex ℝ (Fin m)) c δ)).direction = m - 2 := by
     have hface_plus_one :
-        Module.finrank ℝ (affineSpan ℝ (face_set (stdSimplex ℝ (Fin m)) c δ)).direction + 1 =
+        Module.finrank ℝ (affineSpan ℝ (face_set (standardSimplex ℝ (Fin m)) c δ)).direction + 1 =
           m - 1 := by
       simpa [finrank_direction_affineSpan hm] using hFacet'.2.2
     omega
@@ -216,13 +217,13 @@ lemma card_tightBasis_of_facet {m : ℕ} (hm : 0 < m) {c : Fin m → ℝ} {δ : 
     simpa [p] using hdim_face
   have hm_ge_two : 2 ≤ m := by
     have hface_plus_one :
-        Module.finrank ℝ (affineSpan ℝ (face_set (stdSimplex ℝ (Fin m)) c δ)).direction + 1 =
+        Module.finrank ℝ (affineSpan ℝ (face_set (standardSimplex ℝ (Fin m)) c δ)).direction + 1 =
           m - 1 := by
       simpa [finrank_direction_affineSpan hm] using hFacet'.2.2
     have hm_sub_pos : 0 < m - 1 := by
       have hsucc_pos :
           0 <
-            Module.finrank ℝ (affineSpan ℝ (face_set (stdSimplex ℝ (Fin m)) c δ)).direction + 1 :=
+            Module.finrank ℝ (affineSpan ℝ (face_set (standardSimplex ℝ (Fin m)) c δ)).direction + 1 :=
         Nat.succ_pos _
       omega
     omega
@@ -236,13 +237,13 @@ lemma card_tightBasis_of_facet {m : ℕ} (hm : 0 < m) {c : Fin m → ℝ} {δ : 
 /-- Every facet of the standard simplex is obtained by omitting one
 coordinate vertex. -/
 lemma facet_eq_coordinateFace {m : ℕ} (hm : 0 < m)
-    {F : Set (Fin m → ℝ)} (hF : IsFacetOf (stdSimplex ℝ (Fin m)) F) :
-    ∃ i : Fin m, F = {z : Fin m → ℝ | z ∈ stdSimplex ℝ (Fin m) ∧ z i = 0} := by
+    {F : Set (Fin m → ℝ)} (hF : IsFacetOf (standardSimplex ℝ (Fin m)) F) :
+    ∃ i : Fin m, F = {z : Fin m → ℝ | z ∈ standardSimplex ℝ (Fin m) ∧ z i = 0} := by
   classical
   rcases isFacetOf_iff.mp hF with ⟨hF_nonempty, hF_exposed, hF_dim⟩
   rcases hF_exposed.exists_eq_face_set_of_nonempty hF_nonempty with ⟨c, δ, hvalid, hF_eq⟩
   have hFacetFace :
-      IsFacetOf (stdSimplex ℝ (Fin m)) (face_set (stdSimplex ℝ (Fin m)) c δ) := by
+      IsFacetOf (standardSimplex ℝ (Fin m)) (face_set (standardSimplex ℝ (Fin m)) c δ) := by
     simpa [hF_eq] using hF
   have htight_card :
       Fintype.card {i : Fin m // c i = δ} = m - 1 :=
@@ -260,7 +261,7 @@ lemma facet_eq_coordinateFace {m : ℕ} (hm : 0 < m)
   obtain ⟨i0, hi0⟩ := Fintype.card_eq_one_iff.mp hslack_card
   have hbound : ∀ j : Fin m, c j ≤ δ := by
     intro j
-    simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_stdSimplex ℝ j)
+    simpa [dotProduct, Pi.single_apply] using is_valid_inequality_iff.mp hvalid (single_mem_standardSimplex ℝ j)
   have htight_of_ne : ∀ j : Fin m, j ≠ i0.1 → c j = δ := by
     intro j hj
     by_contra hj_slack
@@ -304,8 +305,8 @@ theorem insertZero_apply {m : ℕ} (i : Fin m)
 /-- The simplex face `z i = 0` is the image of the smaller simplex on
 the omitted-index subtype under zero insertion. -/
 theorem coordinateFace_eq_image_insertZero {m : ℕ} (i : Fin m) :
-    {z : Fin m → ℝ | z ∈ stdSimplex ℝ (Fin m) ∧ z i = 0} =
-      insertZero i '' stdSimplex ℝ {j : Fin m // j ≠ i} := by
+    {z : Fin m → ℝ | z ∈ standardSimplex ℝ (Fin m) ∧ z i = 0} =
+      insertZero i '' standardSimplex ℝ {j : Fin m // j ≠ i} := by
   -- Restrict to the smaller simplex and reinsert the omitted zero coordinate.
   ext z
   constructor
@@ -355,12 +356,12 @@ theorem insertZero_single {m : ℕ} (i : Fin m)
 /-- Every simplex coordinate face is the convex hull of the basis vectors
 omitting that coordinate. -/
 theorem coordinateFace_eq_convexHull {m : ℕ} (i : Fin m) :
-    {z : Fin m → ℝ | z ∈ stdSimplex ℝ (Fin m) ∧ z i = 0} =
+    {z : Fin m → ℝ | z ∈ standardSimplex ℝ (Fin m) ∧ z i = 0} =
       convexHull ℝ (Set.range (fun j : {j : Fin m // j ≠ i} ↦ Pi.single j.1 (1 : ℝ))) := by
   -- Rewrite the coordinate face as a smaller simplex and then push its basis-vertex convex hull
   -- through the zero-insertion linear map.
   rw [coordinateFace_eq_image_insertZero]
-  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := {j : Fin m // j ≠ i})]
+  rw [← convexHull_range_single_eq_standardSimplex (R := ℝ) (ι := {j : Fin m // j ≠ i})]
   rw [LinearMap.image_convexHull]
   congr 1
   ext z

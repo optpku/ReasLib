@@ -132,7 +132,7 @@ lemma tendsto_of_forall_bounded_lipschitz_integral_tendsto
         simpa [hμIntegral] using hscaled
       exact (FiniteMeasure.tendsto_normalize_iff_tendsto hμ).mp ⟨hnorm, hmass⟩
   · have hzero (ν : FiniteMeasure E) : ν = 0 :=
-      toMeasure_injective <| @Measure.eq_zero_of_isEmpty E (not_nonempty_iff.mp hE) _ ν
+      toMeasure_injective <| @Measure.eq_zero_of_isEmpty E _ (not_nonempty_iff.mp hE) ν
     have hconst : μs = fun _ : ℕ ↦ μ := by
       funext n
       rw [hzero (μs n), hzero μ]
@@ -358,7 +358,7 @@ private lemma openConditionOfMassTendstoAndClosedCondition
   · have hE : Nonempty E := by
       by_contra hE
       exact hμ (toMeasure_injective <|
-        @Measure.eq_zero_of_isEmpty E (not_nonempty_iff.mp hE) _ μ)
+        @Measure.eq_zero_of_isEmpty E _ (not_nonempty_iff.mp hE) μ)
     suffices ∀ [Nonempty E], ∀ G : Set E, IsOpen G → μ G ≤ liminf (fun n ↦ μs n G) atTop from @this hE
     intro _
     have hnorm :=
@@ -423,7 +423,7 @@ private lemma closedConditionOfMassTendstoAndOpenCondition
   · have hE : Nonempty E := by
       by_contra hE
       exact hμ (toMeasure_injective <|
-        @Measure.eq_zero_of_isEmpty E (not_nonempty_iff.mp hE) _ μ)
+        @Measure.eq_zero_of_isEmpty E _ (not_nonempty_iff.mp hE) μ)
     suffices ∀ [Nonempty E], ∀ F : Set E, IsClosed F → limsup (fun n ↦ μs n F) atTop ≤ μ F from @this hE
     intro _
     have hnorm :=
@@ -628,7 +628,7 @@ private lemma frontier_preimageIci_subset_preimage_level_union_discontinuity
         -- Proof comment: if `g x < t` at a continuity point, then the strict sublevel set is a
         -- neighborhood of `x`, so `x` lies in the interior of the complement.
         have hnhds : {y : E | g y < t} ∈ 𝓝 x := by
-          simpa [Set.preimage, Set.mem_setOf_eq] using
+          simpa [Set.preimage, mem_ofPred_eq] using
             hcont.preimage_mem_nhds (Iio_mem_nhds hlt)
         have hxInterior : x ∈ interior ({y : E | t ≤ g y}ᶜ) := by
           rw [mem_interior_iff_mem_nhds]
@@ -645,7 +645,7 @@ private lemma frontier_preimageIci_subset_preimage_level_union_discontinuity
         -- Proof comment: if `g x > t` at a continuity point, then the strict superlevel set is a
         -- neighborhood of `x`, so `x` lies in the interior of the superlevel set itself.
         have hnhds : {y : E | t < g y} ∈ 𝓝 x := by
-          simpa [Set.preimage, Set.mem_setOf_eq] using
+          simpa [Set.preimage, mem_ofPred_eq] using
             hcont.preimage_mem_nhds (Ioi_mem_nhds hgt)
         have hxInterior : x ∈ interior {y : E | t ≤ g y} := by
           rw [mem_interior_iff_mem_nhds]
@@ -1235,7 +1235,7 @@ private lemma tendstoIntegralComp_ofNullDiscontinuitySet
         μ {x : E₁ | ¬ ContinuousAt g x} = 0 →
           Tendsto (fun n ↦ ∫ x, g x ∂(μs n : Measure E₁)) atTop
             (𝓝 (∫ x, g x ∂(μ : Measure E₁))) := by
-    exact ((portmanteau_subprobability_tfae μs μ hμ hμs).1.out 0 2).mp hweak
+    exact ((portmanteau_subprobability_tfae μs μ hμ hμs).1.out 1 3).mp hweak
   have hbounded : Bornology.IsBounded (Set.range fun x ↦ f (φ x)) := by
     refine f.isBounded_range.subset ?_
     rintro _ ⟨x, rfl⟩

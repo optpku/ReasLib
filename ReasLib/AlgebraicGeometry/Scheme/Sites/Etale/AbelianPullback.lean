@@ -140,11 +140,13 @@ namespace AlgebraicGeometry.Scheme.Etale
 
 open AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Site-level adjunction `etaleRestriction ⊣ smallEtalePullback` along an
 open immersion. -/
 def etaleOpenImmersionSiteAdj {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] :
     etaleRestriction j ⊣ smallEtalePullback j :=
-  MorphismProperty.Over.mapPullbackAdj (@Etale) ⊤ j inferInstance trivial
+  MorphismProperty.Over.mapPullbackAdj (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ j
+    (inferInstance : AlgebraicGeometry.Etale j) trivial
 
 end AlgebraicGeometry.Scheme.Etale

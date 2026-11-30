@@ -1,11 +1,15 @@
 module
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.Floor.Defs
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Data.Set.Defs
-import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Analysis.Convex.Hull
 import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Convex.Segment
@@ -76,7 +80,7 @@ private lemma convex_mixedIntegerStripRelaxation (β : ℝ) :
   have hqCutScaled := mul_le_mul_of_nonneg_left hqCut hb
   have hpNonnegScaled : 0 ≤ a * p.2 := mul_nonneg ha hpNonneg
   have hqNonnegScaled : 0 ≤ b * q.2 := mul_nonneg hb hqNonneg
-  simp only [Set.mem_setOf_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+  simp only [Set.mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
     Prod.smul_snd, smul_eq_mul]
   constructor
   · calc
@@ -284,7 +288,7 @@ public theorem convexHull_explicitMixedIntegerStrip_eq
         mixedIntegerStrip β := by
     -- Put the displayed generators into the canonical strip form used by the prior lemmas.
     ext p
-    simp only [mem_mixedIntegerStrip_iff, Set.mem_setOf_eq]
+    simp only [mem_mixedIntegerStrip_iff, Set.mem_ofPred_eq]
   rw [hsource]
   apply Set.Subset.antisymm
   · -- Validity of both strip inequalities and convexity give the forward inclusion.
@@ -311,7 +315,7 @@ public theorem convexHull_mixedIntegerStrip_eq
             p.1 - p.2 ≤ β} =
         mixedIntegerStrip β := by
     ext p
-    simp only [mem_mixedIntegerStrip_iff, Set.mem_setOf_eq]
+    simp only [mem_mixedIntegerStrip_iff, Set.mem_ofPred_eq]
   rw [← hsource]
   exact convexHull_explicitMixedIntegerStrip_eq β
 

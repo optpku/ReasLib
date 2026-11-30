@@ -2,9 +2,9 @@ module
 
 public import ReasLib.Analysis.Matrix.DoublyStochastic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Data.Matrix.Action
+public import Mathlib.LinearAlgebra.Matrix.Action
 
 @[expose] public section
 

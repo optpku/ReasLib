@@ -23,7 +23,6 @@ commutative-ring-valued presheaves.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.MonoidalCategory
-open PresheafOfModules.Monoidal
 
 noncomputable section
 

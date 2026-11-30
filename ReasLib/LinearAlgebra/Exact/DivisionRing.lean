@@ -35,7 +35,7 @@ theorem Exact.existsLinearEquivProdOfDivisionRing
     {f : V →ₗ[k] W} {g : W →ₗ[k] X}
     (hfg : Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) :
     ∃ e : W ≃ₗ[k] V × X, f = e.symm ∘ₗ inl k V X ∧ g = snd k V X ∘ₗ e := by
-  exact ((hfg.split_tfae hf hg).out 0 2 rfl rfl).mp <|
+  exact ((hfg.split_tfae hf hg).out 1 3 rfl rfl).mp <|
     Module.projective_lifting_property g (LinearMap.id : X →ₗ[k] X) hg
 
 end Function

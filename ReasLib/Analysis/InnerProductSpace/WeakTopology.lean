@@ -38,10 +38,7 @@ private lemma continuous_inner_right
   have hEval :
       Continuous fun x : WeakSpace 𝕜 E ↦
         InnerProductSpace.toDual 𝕜 E y ((toWeakSpace 𝕜 E).symm x) := by
-    change Continuous fun x : WeakBilin ((topDualPairing 𝕜 E).flip) ↦
-      InnerProductSpace.toDual 𝕜 E y (show E from x)
-    simpa only [LinearMap.flip_apply, topDualPairing_apply] using
-      WeakBilin.eval_continuous ((topDualPairing 𝕜 E).flip) (InnerProductSpace.toDual 𝕜 E y)
+    exact WeakBilin.eval_continuous ((topDualPairing 𝕜 E).flip) (InnerProductSpace.toDual 𝕜 E y)
   have hconj :
       Continuous fun x : WeakSpace 𝕜 E ↦
         starRingEnd 𝕜 (InnerProductSpace.toDual 𝕜 E y ((toWeakSpace 𝕜 E).symm x)) :=
@@ -94,9 +91,7 @@ private lemma weak_symm_continuous_of_finiteDimensional
     intro i
     let l : StrongDual ℝ H :=
       ⟨b.coord i, (b.coord i).continuous_of_finiteDimensional⟩
-    change Continuous fun x : WeakBilin ((topDualPairing ℝ H).flip) ↦ l (show H from x)
-    simpa only [LinearMap.flip_apply, topDualPairing_apply] using
-      (WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) l)
+    exact WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) l
   -- The inverse coordinate map on the finite product is continuous.
   have hsymm : Continuous b.equivFun.symm := b.equivFunL.symm.continuous
   -- Composing the weakly continuous coordinate map with the inverse basis map recovers the
@@ -189,9 +184,7 @@ private lemma strongDual_covered_by_countable_basis_spans
   · -- Weak continuity of the evaluation map lets us trap `φ` inside one basic neighborhood.
     intro _
     have hcont : Continuous fun x : WeakSpace ℝ H ↦ φ x := by
-      change Continuous fun x : WeakBilin ((topDualPairing ℝ H).flip) ↦ φ (show H from x)
-      simpa only [LinearMap.flip_apply, topDualPairing_apply] using
-        (WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) φ)
+      exact WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) φ
     have hpre : φ ⁻¹' Metric.ball (0 : ℝ) 1 ∈ nhds (0 : WeakSpace ℝ H) := by
       have hball : Metric.ball (0 : ℝ) 1 ∈ nhds (φ (0 : H)) := by
         simpa only [map_zero] using Metric.ball_mem_nhds (0 : ℝ) zero_lt_one
@@ -357,10 +350,7 @@ private theorem weakSpaceToWeakDual_continuous :
   intro y
   have hEval : Continuous fun x : WeakSpace ℝ H ↦
       InnerProductSpace.toDual ℝ H y ((toWeakSpace ℝ H).symm x) := by
-    change Continuous fun x : WeakBilin ((topDualPairing ℝ H).flip) ↦
-      InnerProductSpace.toDual ℝ H y (show H from x)
-    simpa only [LinearMap.flip_apply, topDualPairing_apply] using
-      WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) (InnerProductSpace.toDual ℝ H y)
+    exact WeakBilin.eval_continuous ((topDualPairing ℝ H).flip) (InnerProductSpace.toDual ℝ H y)
   simpa only [weakSpaceToWeakDual, StrongDual.toWeakDual_apply,
     InnerProductSpace.toDual_apply_apply, real_inner_comm y] using hEval
 

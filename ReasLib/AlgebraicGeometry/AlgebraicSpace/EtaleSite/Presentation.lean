@@ -28,6 +28,11 @@ abbrev smallEtaleSite {S : Scheme.{u}} (X : AlgebraicSpace S) :=
   MorphismProperty.CostructuredArrow (@AlgebraicGeometry.AlgebraicSpace.Etale S) ⊤
     (ofOverFunctor S) X
 
+instance smallEtaleSite.instCategory {S : Scheme.{u}} (X : AlgebraicSpace S) :
+    Category.{u, u + 1} (smallEtaleSite X) :=
+  MorphismProperty.Comma.instCategory (ofOverFunctor S) (Functor.fromPUnit.{0} X)
+    (@AlgebraicGeometry.AlgebraicSpace.Etale S) ⊤ ⊤
+
 /-- The constructor for a chart in the small étale site presentation. -/
 def smallEtaleSite.mk {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
     (φ : ofOver U ⟶ X) (hφ : AlgebraicGeometry.AlgebraicSpace.Etale φ := by infer_instance) :
@@ -53,7 +58,10 @@ instance etale_hom {S : Scheme.{u}} {X : AlgebraicSpace S} (U : smallEtaleSite X
 /-- The commuting triangle equation of a chart morphism. -/
 theorem smallEtaleSite.w {S : Scheme.{u}} {X : AlgebraicSpace S}
     {U V : smallEtaleSite X} (f : U ⟶ V) :
-    (ofOverFunctor S).map f.left ≫ V.hom = U.hom := f.w
+    (ofOverFunctor S).map f.left ≫ V.hom = U.hom := by
+  calc
+    (ofOverFunctor S).map f.left ≫ V.hom = U.hom ≫ 𝟙 X := f.toCommaMorphism.w
+    _ = U.hom := Category.comp_id U.hom
 
 /-- The projection from the chart presentation to schemes over the base. -/
 def smallEtaleToOver {S : Scheme.{u}} (X : AlgebraicSpace S) :

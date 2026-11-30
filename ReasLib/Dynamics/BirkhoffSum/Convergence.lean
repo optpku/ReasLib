@@ -205,7 +205,7 @@ private theorem strictUpperLimitEvent_supportedMaxOrbit_pointwise
       -- split the centered Birkhoff sum into the original sum minus the constant
       -- drift term.
       change birkhoffSum τ (g - (fun _ : Ω ↦ ε)) (n + 1) ω = _
-      rw [birkhoffSum_sub, hconst]
+      rw [birkhoffSum_sub_apply, hconst]
     have hfrac_pos : 0 < (n + 1 : ℝ) / (m + 1 : ℝ) := by positivity
     have hsum_pos : 0 < birkhoffSum τ (fun ξ ↦ g ξ - ε) (n + 1) ω := by
       -- the strict slack `1 / (m + 1)` yields a genuinely positive centered sum.
@@ -309,12 +309,14 @@ private theorem strictUpperLimitEvent_nullMeasurable
       limsup (α := Set Ω) t atTop =ᵐ[P] limsup (α := Set Ω) s atTop := by
     -- on the countable full-measure set where every slice agrees with its
     -- measurable hull, limsup membership is unchanged.
-    filter_upwards [ae_all_iff.2 fun n ↦ by simpa [Filter.EventuallyEq] using hs_ae n] with ω hω
+    have hs_all : ∀ᵐ ω ∂P, ∀ n : ℕ, (ω ∈ t n) = (ω ∈ s n) :=
+      ae_all_iff.2 fun n ↦ by
+        simpa only [Filter.EventuallyEqSet, Filter.EventuallyEq] using hs_ae n
+    filter_upwards [hs_all] with ω hω
     exact propext <| by
       change ω ∈ Filter.limsup t Filter.atTop ↔ ω ∈ Filter.limsup s Filter.atTop
       rw [mem_limsup_iff_frequently_mem, mem_limsup_iff_frequently_mem]
-      change (∃ᶠ n in atTop, t n ω) ↔ ∃ᶠ n in atTop, s n ω
-      exact frequently_congr (Filter.Eventually.of_forall hω)
+      exact frequently_congr (Filter.Eventually.of_forall fun n ↦ Iff.of_eq (hω n))
   refine (show NullMeasurableSet (Filter.limsup t Filter.atTop) P from
       (show MeasurableSet (Filter.limsup t Filter.atTop) from
         by

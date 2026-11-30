@@ -148,7 +148,7 @@ theorem kernelMap_element (X : D) (a : H.obj (op X)) :
     (H.map (kernelMap H S X a).op a) = H.map _ 0
   dsimp only [kernelObject, kernelMap]
   simp only [map_zero, ← ConcreteCategory.comp_apply, ← H.map_comp, ← op_comp]
-  simp only [Sigma.ι_desc]
+  simp only [Sigma.ι_comp_desc]
   exact ((equivShrink (kernelPairs H S X a)).symm i.as).2.2
 
 end Kernel
@@ -222,7 +222,7 @@ private theorem ι_telescope (n : ℕ) :
       Sigma.ι (tower.{w} H S).obj n - (tower.{w} H S).map (homOfLE (Nat.le_succ n)) ≫
         Sigma.ι (tower.{w} H S).obj (n + 1) := by
   change Sigma.ι (tower.{w} H S).obj n ≫ Sigma.desc _ = _
-  exact (Sigma.ι_desc (fun n ↦ Sigma.ι (tower.{w} H S).obj n -
+  exact (Sigma.ι_comp_desc (fun n ↦ Sigma.ι (tower.{w} H S).obj n -
       (tower.{w} H S).map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι (tower.{w} H S).obj (n + 1)) n)
 
 set_option backward.privateInPublic true in

@@ -12,7 +12,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Underlying
 # Explicit gradings of quasi-coherent algebras
 
 This file bundles a nonnegative grading of a chosen quasi-coherent algebra on a scheme.  The
-grading is explicit data: no coercions, instances, or inferred category structures are added.
+grading is explicit data, with no inferred category structure on graded algebras.
 -/
 
 @[expose] public section
@@ -26,6 +26,12 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Scheme
+
+/-- Sections of a scheme module carry their bundled module structure over the
+commutative structure sheaf. -/
+instance instModulePresheafObj {S : Scheme.{u}} (M : S.Modules) (U : (Opens S)ᵒᵖ) :
+    Module (S.presheaf.obj U) (M.val.obj U) :=
+  (M.val.obj U).isModule
 
 variable (S : Scheme.{u})
 

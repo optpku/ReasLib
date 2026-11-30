@@ -360,9 +360,9 @@ theorem hessianHolderOn_sublevel_of_comp
   refine ⟨D + 1, hDpos, ?_⟩
   intro x hx y hy
   have hx' : L.symm x ∈ {z | (f ∘ L) z ≤ f x₀} := by
-    simpa only [Set.mem_setOf_eq, Function.comp_apply, L.apply_symm_apply] using hx
+    simpa only [Set.mem_ofPred_eq, Function.comp_apply, L.apply_symm_apply] using hx
   have hy' : L.symm y ∈ {z | (f ∘ L) z ≤ f x₀} := by
-    simpa only [Set.mem_setOf_eq, Function.comp_apply, L.apply_symm_apply] using hy
+    simpa only [Set.mem_ofPred_eq, Function.comp_apply, L.apply_symm_apply] using hy
   have hbound := hessianHolderOn_comp_continuousLinearEquiv (hf.comp L.contDiff)
     L.symm hC.le hβ hset x hx' y hy'
   rw [heq] at hbound

@@ -8,7 +8,7 @@ Authors: Wanli Ma
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.SpecialFunctions.HarmonicTail
 public import ReasLib.Optimization.Algorithms.Stepsize.FixedIteration
 

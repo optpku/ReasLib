@@ -168,8 +168,7 @@ private theorem tensorKaehler_ext {R S T M : Type u}
       g (t ⊗ₜ[S] KaehlerDifferential.D R S s)) : f = g := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add, hz, hz']
   | tmul t w =>
     have hw : w ∈ Submodule.span S (Set.range (KaehlerDifferential.D R S)) := by

@@ -123,7 +123,7 @@ theorem coveringNumber_toNat_le {s : Set E} {c : E} {R : ℝ} {ε : ℝ≥0}
   have hle : Metric.coveringNumber ε s ≤ (t.card : ℕ∞) := by
     simpa using hcover.coveringNumber_le_encard hsub
   have hnat : (Metric.coveringNumber ε s).toNat ≤ t.card := by
-    have hc := (ENat.coe_toNat_le_self (Metric.coveringNumber ε s)).trans hle
+    have hc := (ENat.natCast_toNat_le_self (Metric.coveringNumber ε s)).trans hle
     exact_mod_cast hc
   exact (Nat.cast_le.mpr hnat).trans hcard
 

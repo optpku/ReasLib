@@ -35,7 +35,7 @@ theorem biUnion_eq_zero_divisors :
       {f : R | ∃ m : M, m ≠ 0 ∧ f • m = 0} := by
   ext f
   constructor
-  · simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  · simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     rintro ⟨𝔮, ⟨h𝔮, hf⟩⟩
     obtain ⟨m, hm⟩ := h𝔮
     obtain ⟨y, hy, hfy⟩ := Ideal.exists_mul_mem_of_mem_minimalPrimes hm hf

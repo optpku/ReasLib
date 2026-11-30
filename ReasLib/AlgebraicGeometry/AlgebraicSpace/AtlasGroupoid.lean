@@ -31,16 +31,12 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
 algebraic space. -/
 theorem atlasEtale (φ : ofOver U ⟶ X) [Etale φ] :
     (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf φ := by
-  have hid : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf
-      (𝟙 (yoneda.obj U)) := by
-    change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) (Over.forget S)).presheaf
-      (𝟙 (yoneda.obj U))
-    exact MorphismProperty.id_mem _ _
-  have h := Etale.of_etale (f := φ) (𝟙 (yoneda.obj U)) hid
-  change (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf
-    (𝟙 (yoneda.obj U) ≫ φ) at h
-  simpa only [ofOver, ofFunctor, AlgebraicSpace.functorOfPoints,
-    CategoryTheory.Category.id_comp] using h
+  let atlasMap : yoneda.obj U ⟶ X.functorOfPoints := φ
+  have h : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf
+      (𝟙 (yoneda.obj U) ≫ atlasMap) :=
+    Etale.of_etale (f := φ) (𝟙 (yoneda.obj U)) (ofOver_id_presheaf_etale U)
+  rw [CategoryTheory.Category.id_comp atlasMap] at h
+  exact h
 
 /-- The kernel-pair pre-relation `R = U ×_X U` of an étale atlas `φ : U ⟶ X`. -/
 def atlasRelation (φ : ofOver U ⟶ X) [Etale φ] : Scheme.PreRelation U :=

@@ -1114,14 +1114,14 @@ theorem affineSpan_hamiltonianPathPolytope_eq_constantSumSlice
         rw [LinearMap.map_sub, hx₀_sum] at hx'
         have hxsum : sumCoords x = ((m - 1 : ℕ) : ℝ) := by
           linarith
-        simpa [Set.mem_setOf_eq, sumCoords] using hxsum
+        simpa [Set.mem_ofPred_eq, sumCoords] using hxsum
       · intro hx
         change x ∈ H
         rw [show H = AffineSubspace.mk' x₀ (LinearMap.ker sumCoords) by rfl]
         rw [AffineSubspace.mem_mk']
         change sumCoords (x - x₀) = 0
         have hxsum : sumCoords x = ((m - 1 : ℕ) : ℝ) := by
-          simpa [Set.mem_setOf_eq, sumCoords] using hx
+          simpa [Set.mem_ofPred_eq, sumCoords] using hx
         rw [LinearMap.map_sub, hx₀_sum]
         rw [hxsum, sub_self]
 

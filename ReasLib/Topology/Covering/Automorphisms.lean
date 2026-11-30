@@ -18,42 +18,42 @@ namespace IsPathConnectedCoveringMap
 
 /-- The fiber map induced by a covering-space automorphism is bijective. -/
 -- Proof sketch: the inverse automorphism of the covering induces the inverse map on the fiber
--- over `p e`, and the two composites are identities because `α.hom ≫ α.inv = 𝟙 _` and
--- `α.inv ≫ α.hom = 𝟙 _`.
+-- over `p e`, and the two composites are identities because `α.asIso.hom ≫ α.asIso.inv = 𝟙 _` and
+-- `α.asIso.inv ≫ α.asIso.hom = 𝟙 _`.
 theorem coveringSpaceAutFiberMap_bijective
     (e : E) (α : Aut (Over.mk (TopCat.ofHom p))) :
-    Function.Bijective (coveringSpaceHomToFiberFun (p e) α.hom) := by
-  let f := coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.hom
-  let g := coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.inv
+    Function.Bijective (coveringSpaceHomToFiberFun (p e) α.asIso.hom) := by
+  let f := coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.asIso.hom
+  let g := coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.asIso.inv
   have hleft : Function.LeftInverse g f := by
     intro x
     have hcomp : g ∘ f = id := by
-      -- Restricting `α.hom ≫ α.inv = 𝟙` to the fiber gives a left inverse.
+      -- Restricting `α.asIso.hom ≫ α.asIso.inv = 𝟙` to the fiber gives a left inverse.
       calc
         g ∘ f =
-            coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) (α.hom ≫ α.inv) := by
+            coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) (α.asIso.hom ≫ α.asIso.inv) := by
               symm
-              exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.hom α.inv
+              exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.asIso.hom α.asIso.inv
         _ = id := by
               simpa [coveringSpaceHomToFiberFun_id (p := p)] using
                 congrArg
                   (coveringSpaceHomToFiberFun (p := p) (p' := p) (p e))
-                  α.hom_inv_id
+                  α.asIso.hom_inv_id
     simpa [f, g] using congrFun hcomp x
   have hright : Function.RightInverse g f := by
     intro x
     have hcomp : f ∘ g = id := by
-      -- Restricting `α.inv ≫ α.hom = 𝟙` to the fiber gives a right inverse.
+      -- Restricting `α.asIso.inv ≫ α.asIso.hom = 𝟙` to the fiber gives a right inverse.
       calc
         f ∘ g =
-            coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) (α.inv ≫ α.hom) := by
+            coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) (α.asIso.inv ≫ α.asIso.hom) := by
               symm
-              exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.inv α.hom
+              exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.asIso.inv α.asIso.hom
         _ = id := by
               simpa [coveringSpaceHomToFiberFun_id (p := p)] using
                 congrArg
                   (coveringSpaceHomToFiberFun (p := p) (p' := p) (p e))
-                  α.inv_hom_id
+                  α.asIso.inv_hom_id
     simpa [f, g] using congrFun hcomp x
   exact ⟨hleft.injective, hright.surjective⟩
 
@@ -62,7 +62,7 @@ noncomputable def coveringSpaceAutFiberPerm
     (e : E) (α : Aut (Over.mk (TopCat.ofHom p))) :
     Equiv.Perm (p ⁻¹' {p e}) :=
   Equiv.ofBijective
-    (coveringSpaceHomToFiberFun (p e) α.hom)
+    (coveringSpaceHomToFiberFun (p e) α.asIso.hom)
     (coveringSpaceAutFiberMap_bijective e α)
 
 /-- The identity covering-space automorphism induces the identity permutation on the fiber. -/
@@ -70,9 +70,8 @@ noncomputable def coveringSpaceAutFiberPerm
 -- `Over.mk (TopCat.ofHom p)` restricts to the identity map on each fiber.
 theorem coveringSpaceAutFiberPerm_one (e : E) :
     coveringSpaceAutFiberPerm e (1 : Aut (Over.mk (TopCat.ofHom p))) = 1 := by
-  ext x
-  -- The identity covering automorphism restricts to the identity on the fiber.
-  rfl
+  refine Equiv.Perm.ext fun x ↦ ?_
+  exact congrFun (coveringSpaceHomToFiberFun_id (p := p) (p e)) x
 
 /-- The permutation induced on the fiber is multiplicative in the covering-space automorphism. -/
 -- Proof sketch: restriction to the fiber respects composition of morphisms in the over-category,
@@ -82,9 +81,8 @@ theorem coveringSpaceAutFiberPerm_mul
     (e : E) (α β : Aut (Over.mk (TopCat.ofHom p))) :
     coveringSpaceAutFiberPerm e (α * β) =
       coveringSpaceAutFiberPerm e α * coveringSpaceAutFiberPerm e β := by
-  ext x
-  -- Restriction to the fiber respects composition of covering automorphisms.
-  rfl
+  refine Equiv.Perm.ext fun x ↦ ?_
+  exact congrFun (coveringSpaceHomToFiberFun_comp (p := p) (p e) β.asIso.hom α.asIso.hom) x
 
 variable [PathConnectedSpace E] [LocallyPathConnectedSpace E]
 
@@ -96,7 +94,7 @@ theorem coveringSpaceAutFiberPerm_mem_gSetAut
       @gSetAut (FundamentalGroup B (p e)) (p ⁻¹' {p e}) _
         (fiberMonodromyMulAction hp (p e)) :=
   (@mem_gSetAut_iff _ _ _ (fiberMonodromyMulAction hp (p e)) (coveringSpaceAutFiberPerm e α)).2
-    (coveringSpaceHomToFiberFun_comm hp hp (p e) α.hom)
+    (coveringSpaceHomToFiberFun_comm hp hp (p e) α.asIso.hom)
 
 /-- The canonical homomorphism from covering-space automorphisms to automorphisms of the fiber as
 a `π₁(B, p e)`-set. -/
@@ -119,13 +117,14 @@ theorem coveringSpaceAutToFiberAutHom_bijective
     (hp : IsPathConnectedCoveringMap p) (e : E) :
     Function.Bijective (coveringSpaceAutToFiberAutHom hp e) := by
   have restriction_apply (α : Aut (Over.mk (TopCat.ofHom p))) (x : p ⁻¹' {p e}) :
-      (coveringSpaceAutToFiberAutHom hp e α).hom.hom x =
-        coveringSpaceHomToFiberFun (p e) α.hom x := rfl
+      (coveringSpaceAutToFiberAutHom hp e α).asIso.hom.hom x =
+        coveringSpaceHomToFiberFun (p e) α.asIso.hom x := rfl
   have restrict_apply (h : Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p))
       (x : p ⁻¹' {p e}) :
       coveringSpaceHomToFiber hp hp (p e) h x = coveringSpaceHomToFiberFun (p e) h x := rfl
   constructor
   · intro α β hαβ
+    apply Aut.ext
     apply Iso.ext
     apply (coveringSpaceHomToFiber_bijective hp hp (p e)).injective
     refine DFunLike.ext _ _ fun x ↦ ?_
@@ -136,40 +135,45 @@ theorem coveringSpaceAutToFiberAutHom_bijective
     let action := fiberMonodromyMulAction hp (p e)
     let φhom : @MulActionHom (FundamentalGroup B (p e)) (FundamentalGroup B (p e)) id
         (p ⁻¹' {p e}) action.toSMul (p ⁻¹' {p e}) action.toSMul :=
-      { toFun := φ.hom.hom
+      { toFun := φ.asIso.hom.hom
         map_smul' := fun γ x ↦ congrArg
-          (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x) (φ.hom.comm γ) }
+          (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x) (φ.asIso.hom.comm γ) }
     let φinv : @MulActionHom (FundamentalGroup B (p e)) (FundamentalGroup B (p e)) id
         (p ⁻¹' {p e}) action.toSMul (p ⁻¹' {p e}) action.toSMul :=
-      { toFun := φ.inv.hom
+      { toFun := φ.asIso.inv.hom
         map_smul' := fun γ x ↦ congrArg
-          (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x) (φ.inv.comm γ) }
+          (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x) (φ.asIso.inv.comm γ) }
     obtain ⟨h, hh⟩ := (coveringSpaceHomToFiber_bijective hp hp (p e)).surjective φhom
     obtain ⟨i, hi⟩ := (coveringSpaceHomToFiber_bijective hp hp (p e)).surjective φinv
     have hh_apply (x : p ⁻¹' {p e}) :
-        coveringSpaceHomToFiberFun (p e) h x = φ.hom.hom x :=
+        coveringSpaceHomToFiberFun (p e) h x = φ.asIso.hom.hom x :=
       (restrict_apply h x).symm.trans (DFunLike.congr_fun hh x)
     have hi_apply (x : p ⁻¹' {p e}) :
-        coveringSpaceHomToFiberFun (p e) i x = φ.inv.hom x :=
+        coveringSpaceHomToFiberFun (p e) i x = φ.asIso.inv.hom x :=
       (restrict_apply i x).symm.trans (DFunLike.congr_fun hi x)
     have hhi : h ≫ i = 𝟙 (Over.mk (TopCat.ofHom p)) := by
       apply (coveringSpaceHomToFiber_bijective hp hp (p e)).injective
       refine DFunLike.ext _ _ fun x ↦ ?_
       rw [restrict_apply, restrict_apply,
-        coveringSpaceHomToFiberFun_comp, coveringSpaceHomToFiberFun_id,
-        Function.comp_apply, hh_apply, hi_apply]
+        coveringSpaceHomToFiberFun_comp, coveringSpaceHomToFiberFun_id, Function.comp_apply]
+      refine Eq.trans (congrArg (coveringSpaceHomToFiberFun (p e) i) (hh_apply x)) ?_
+      refine Eq.trans (hi_apply (φ.asIso.hom.hom x)) ?_
       exact congrArg (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x)
-        (Action.hom_inv_hom φ)
+        (Action.hom_inv_hom φ.asIso)
     have hih : i ≫ h = 𝟙 (Over.mk (TopCat.ofHom p)) := by
       apply (coveringSpaceHomToFiber_bijective hp hp (p e)).injective
       refine DFunLike.ext _ _ fun x ↦ ?_
       rw [restrict_apply, restrict_apply,
-        coveringSpaceHomToFiberFun_comp, coveringSpaceHomToFiberFun_id,
-        Function.comp_apply, hi_apply, hh_apply]
+        coveringSpaceHomToFiberFun_comp, coveringSpaceHomToFiberFun_id, Function.comp_apply]
+      refine Eq.trans (congrArg (coveringSpaceHomToFiberFun (p e) h) (hi_apply x)) ?_
+      refine Eq.trans (hh_apply (φ.asIso.inv.hom x)) ?_
       exact congrArg (fun k : ↥(p ⁻¹' {p e}) ⟶ ↥(p ⁻¹' {p e}) ↦ k x)
-        (Action.inv_hom_hom φ)
-    let α : Aut (Over.mk (TopCat.ofHom p)) := ⟨h, i, hhi, hih⟩
-    refine ⟨α, Iso.ext (Action.hom_ext _ _ ?_)⟩
+        (Action.inv_hom_hom φ.asIso)
+    let α : Aut (Over.mk (TopCat.ofHom p)) := Aut.of ⟨h, i, hhi, hih⟩
+    refine ⟨α, ?_⟩
+    apply Aut.ext
+    apply Iso.ext
+    apply Action.hom_ext
     apply ConcreteCategory.hom_ext
     intro x
     exact (restriction_apply α x).trans (hh_apply x)

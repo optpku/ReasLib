@@ -357,7 +357,7 @@ private lemma guardedLevelTests_absPower_iff {ι κ ν : Type*} [Fintype κ] [Fi
       (w, (fun i ↦ |w.1.1 i| ^ p), |w.2.2.2.1| ^ p, |w.2.2.2.2| ^ p) ↔
     w ∈ guardedGaugeLevels l r p weight base L R J f H := by
   -- The nonnegativity guards allow removing the added absolute values.
-  simp only [guardedLevelTests, guardedGaugeLevels, Set.mem_setOf_eq]
+  simp only [guardedLevelTests, guardedGaugeLevels, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨ha, hb, ht, hu, huPow, hv, hvPow, hL, hR, hJ, hGap⟩
     exact ⟨ha, hb, ht, hu, abs_of_nonneg hu ▸ huPow, hv, abs_of_nonneg hv ▸ hvPow, hL, hR, hJ, hGap⟩
@@ -446,7 +446,7 @@ private lemma analyticAtRecenteredAbsPower (p center : ℝ) :
     AnalyticAt ℝ (recenteredAbsPower p center) 0 := by
   by_cases h : center = 0
   · have hFun : recenteredAbsPower p center = Prod.snd :=
-      funext fun _ ↦ if_pos h
+      funext fun _ ↦ ite_eq_left h
     rw [hFun]
     exact analyticAt_snd
   -- Off zero the absolute value has locally constant sign, so log and exp give analyticity.
@@ -471,7 +471,7 @@ private lemma analyticAtRecenteredAbsPower (p center : ℝ) :
     exact (Real.rpow_def_of_pos (abs_pos.mpr ht) p).symm
   have hShiftZero : center + (0 : ℝ × ℝ).1 = center := add_zero _
   have hFun : recenteredAbsPower p center = (fun z ↦ |center + z.1| ^ p) :=
-    funext fun _ ↦ if_neg h
+    funext fun _ ↦ ite_eq_right h
   rw [hFun]
   exact hAtCenter.comp_of_eq hShift hShiftZero
 
@@ -551,9 +551,9 @@ private lemma analyticAtGaugeOrthantRead {ι : Type*} [Fintype ι]
       GeneralizedSemianalytic.MixedAxes ((ι ⊕ Bool) ⊕ (ι ⊕ Bool)) (Option Bool) ↦
         if sgn i then -x.1 (.inl i) else x.1 (.inl i)) z := by
     by_cases hi : sgn i = true
-    · simp only [if_pos hi]
+    · simp only [ite_eq_left hi]
       exact (hFeat (.inl i)).neg
-    · simp only [if_neg hi]
+    · simp only [ite_eq_right hi]
       exact hFeat (.inl i)
   exact (((AnalyticAt.pi fun i ↦ hRaw (.inl i)).prod (hOrd none)).prod
     ((hOrd (some false)).prod ((hOrd (some true)).prod
@@ -673,12 +673,12 @@ private lemma monomialOnPinnedFace {ι : Type*} [Fintype ι] [DecidableEq ι]
       ∏ i : {i // i ∈ live}, x i ^ q i := by
   by_cases hKill : ∃ i ∉ live, q i ≠ 0
   · -- One nonzero exponent on a pinned coordinate annihilates the whole product.
-    rw [if_pos hKill]
+    rw [ite_eq_left hKill]
     obtain ⟨i, hi, hqi⟩ := hKill
     exact Finset.prod_eq_zero (Finset.mem_univ i) ((congrArg (fun t : ℝ ↦ t ^ q i)
       (hPin i hi)).trans (Real.zero_rpow hqi))
   · -- All other pinned factors are `0 ^ 0`, hence contribute one.
-    rw [if_neg hKill]
+    rw [ite_eq_right hKill]
     have hOne (i) (hi : i ∈ liveᶜ) : x i ^ q i = 1 := by
       have hqi : q i = 0 := not_not.mp fun h ↦ hKill ⟨i, Finset.mem_compl.mp hi, h⟩
       rw [hqi, Real.rpow_zero]
@@ -776,9 +776,9 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
     refine (continuous_pi fun j ↦ ?_).prodMk
       (continuous_pi fun j ↦ (continuous_apply _).sub continuous_const)
     by_cases hj : j ∈ live
-    · simpa only [insert, dif_pos hj] using
+    · simpa only [insert, dite_eq_left hj] using
         (continuous_apply (e.symm (.inl ⟨j, hj⟩)))
-    · simpa only [insert, dif_neg hj] using
+    · simpa only [insert, dite_eq_right hj] using
         (continuous_const : Continuous (fun _ : Fin (Fintype.card J) → ℝ ↦ (0 : ℝ)))
   have hProject : Continuous project := by
     refine continuous_pi fun i ↦ ?_
@@ -787,13 +787,13 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
     | inl j => exact (continuous_apply j.val).comp continuous_fst
     | inr j => exact ((continuous_apply j).comp continuous_snd).add continuous_const
   have hPin (u : Fin (Fintype.card J) → ℝ) (j) (hj : j ∉ live) : (insert u).1 j = 0 :=
-    dif_neg hj
+    dite_eq_right hj
   have hLive (u : Fin (Fintype.card J) → ℝ) (j : I) :
-      (insert u).1 j = u (e.symm (.inl j)) := dif_pos j.2
+      (insert u).1 j = u (e.symm (.inl j)) := dite_eq_left j.2
   have hInv (x) (hx : ∀ j ∉ live, x.1 j = 0) : insert (project x) = x := by
     refine Prod.ext (funext fun j ↦ ?_) (funext fun j ↦ ?_)
     · by_cases hj : j ∈ live
-      · simp only [insert, dif_pos hj, project, e.apply_symm_apply, Sum.elim_inl]
+      · simp only [insert, dite_eq_left hj, project, e.apply_symm_apply, Sum.elim_inl]
       · exact (hPin (project x) j hj).trans (hx j hj).symm
     · simp only [insert, project, e.apply_symm_apply, Sum.elim_inr, add_sub_cancel_right]
   have hInv' (u) : project (insert u) = u := by
@@ -847,9 +847,9 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
   have hRead : ContDiff ℝ 1 read := by
     refine (contDiff_pi.2 fun k ↦ ?_).prodMk (contDiff_pi.2 fun j ↦ ?_)
     · by_cases hk : killed k
-      · simp only [read, if_pos hk]
+      · simp only [read, ite_eq_left hk]
         exact contDiff_const
-      · simp only [read, if_neg hk]
+      · simp only [read, ite_eq_right hk]
         exact hProjection _
     · exact (hProjection _).sub contDiff_const
   have hMonomial (u) (r : Fin c.generalizedDim → ℝ) :
@@ -866,7 +866,7 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
         monomialFeatureLift, insert]
   have hGapMonomial (u) : (∏ j, (insert u).1 j ^ q j) = ∏ i, u i ^ exponent i := by
     have hn : ¬ ∃ j ∉ live, q j ≠ 0 := fun ⟨j, hj, hq⟩ ↦ hq (hQPin j hj)
-    rw [hMonomial, if_neg hn]
+    rw [hMonomial, ite_eq_right hn]
   -- The pulled-back domain is open in the live coordinates. Projecting the
   -- compact closed face of the old enclosure gives its compact enclosure.
   let K := project '' (c.enclosure ∩ {x | ∀ j ∉ live, x.1 j = 0})
@@ -877,7 +877,7 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
     have hFace : {x : GeneralizedSemianalytic.MixedAxes (Fin c.generalizedDim) (Fin c.ordinaryDim) |
         ∀ j ∉ live, x.1 j = 0} = ⋂ j, ⋂ _ : j ∉ live, {x | x.1 j = 0} := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [hFace]
     refine isClosed_iInter fun j ↦ isClosed_iInter fun _ ↦ ?_
     have hProj : Continuous fun x : GeneralizedSemianalytic.MixedAxes (Fin c.generalizedDim) (Fin c.ordinaryDim) ↦
@@ -887,7 +887,7 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
     have hP : P = ⋂ i : Fin (Fintype.card J), (fun u : Fin (Fintype.card J) → ℝ ↦ u i) ⁻¹'
         Set.Ioi (0 : ℝ) := by
       ext u
-      simp only [P, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Ioi]
+      simp only [P, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Ioi]
     exact (c.isOpen_openDomain.preimage hInsert).inter
       ((hP.symm ▸ isOpen_iInter_of_finite fun i ↦ isOpen_Ioi.preimage (continuous_apply i)).inter
         (hV.preimage ((continuous_monomialFeatureLift c.powers_nonneg).comp hInsert)))
@@ -983,12 +983,12 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsSignImages {E β :
     · simp
     · simp
     · intro x hx hPos
-      rw [(f none).factor_eq x hx, if_pos hg] at hPos
+      rw [(f none).factor_eq x hx, ite_eq_left hg] at hPos
       exact (lt_irrefl _ hPos).elim
   have hGap (x) (hx : x ∈ c.openDomain ∩ {y | 0 ≤ y.1}) :
       test none (c.coordinates (lift x)) =
         (f none).unit (lift x) * ∏ j, x.1 j ^ (f none).exponent j :=
-    ((f none).factor_eq x hx).trans (if_neg hg)
+    ((f none).factor_eq x hx).trans (ite_eq_right hg)
   -- A face label records the live axes; the sign label records every test unit.
   let V (sgn : β → Bool) := c.featureOpen ∩
     ((f none).unit ⁻¹' Set.Ioi 0 ∩ ⋂ i : β,
@@ -1026,8 +1026,8 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsSignImages {E β :
         ∏ j : {j // j ∈ k.1}, x.1 j ^ q j := by
     have h := monomialOnPinnedFace k.1 x.1 q hx.2.2.1
     by_cases hz : ∃ j ∉ k.1, q j ≠ 0
-    · simpa only [if_pos hz] using h
-    · simpa only [if_neg hz] using h
+    · simpa only [ite_eq_left hz] using h
+    · simpa only [ite_eq_right hz] using h
   refine ⟨labels.image image, ?_, ?_, ?_, ?_⟩
   · -- Discard empty labels and export every remaining positive face.
     intro s hs
@@ -1048,22 +1048,22 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsSignImages {E β :
       factor.factor_eq z (hDomain k z hz)
     rw [hFactor x hx, hFactor y hy]
     by_cases hz : factor.isZero = true
-    · simp only [if_pos hz]
-    simp only [if_neg hz, hMonomial k x hx, hMonomial k y hy]
+    · simp only [ite_eq_left hz]
+    simp only [ite_eq_right hz, hMonomial k x hx, hMonomial k y hy]
     by_cases hk : ∃ j ∉ k.1, factor.exponent j ≠ 0
-    · simp only [if_pos hk, mul_zero]
-    simp only [if_neg hk]
+    · simp only [ite_eq_left hk, mul_zero]
+    simp only [ite_eq_right hk]
     have hProd (z) (hz : z ∈ D k) : 0 < ∏ j : {j // j ∈ k.1}, z.1 j ^ factor.exponent j :=
       Finset.prod_pos fun j _ ↦ Real.rpow_pos_of_pos (hz.2.1 j j.2) _
     have hSign (z) (hz : z ∈ D k) : factor.unit (lift z) ∈
         (if k.2 i then Set.Ioi 0 else Set.Iio 0) := Set.mem_iInter.mp hz.2.2.2.2.2 i
     by_cases hi : k.2 i = true
     · have hPos (z) (hz : z ∈ D k) : 0 < factor.unit (lift z) := by
-        simpa only [if_pos hi, Set.mem_Ioi] using hSign z hz
+        simpa only [ite_eq_left hi, Set.mem_Ioi] using hSign z hz
       exact (sign_eq_one_iff.mpr (mul_pos (hPos x hx) (hProd x hx))).trans
         (sign_eq_one_iff.mpr (mul_pos (hPos y hy) (hProd y hy))).symm
     · have hNeg (z) (hz : z ∈ D k) : factor.unit (lift z) < 0 := by
-        simpa only [if_neg hi, Set.mem_Iio] using hSign z hz
+        simpa only [ite_eq_right hi, Set.mem_Iio] using hSign z hz
       exact (sign_eq_neg_one_iff.mpr (mul_neg_of_neg_of_pos (hNeg x hx) (hProd x hx))).trans
         (sign_eq_neg_one_iff.mpr (mul_neg_of_neg_of_pos (hNeg y hy) (hProd y hy))).symm
   · -- The live axes and the unit signs at a positive point provide its label.
@@ -1076,11 +1076,11 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsSignImages {E β :
       le_antisymm (le_of_not_gt fun hp ↦ hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hp⟩)) (hx.2 j)
     have hNoKill : ¬ ∃ j ∉ live, (f none).exponent j ≠ 0 := by
       intro hKill
-      rw [hGap x hx, monomialOnPinnedFace live _ _ hPin, if_pos hKill, mul_zero] at hPos
+      rw [hGap x hx, monomialOnPinnedFace live _ _ hPin, ite_eq_left hKill, mul_zero] at hPos
       exact lt_irrefl _ hPos
     have hUnitPos : 0 < (f none).unit (lift x) := by
       have hProd : 0 < ∏ j, x.1 j ^ (f none).exponent j := by
-        rw [monomialOnPinnedFace live _ _ hPin, if_neg hNoKill]
+        rw [monomialOnPinnedFace live _ _ hPin, ite_eq_right hNoKill]
         exact Finset.prod_pos fun j _ ↦ Real.rpow_pos_of_pos (hLive j j.2) _
       rw [hGap x hx] at hPos
       exact pos_of_mul_pos_left hPos hProd.le
@@ -1088,10 +1088,10 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsSignImages {E β :
     have hVD : lift x ∈ V sgn := by
       refine ⟨c.mapsTo_featureOpen hEncl, hUnitPos, Set.mem_iInter.mpr fun i ↦ ?_⟩
       by_cases hi : 0 < (f (some i)).unit (lift x)
-      · simpa only [Set.mem_preimage, sgn, decide_eq_true_eq, if_pos hi, Set.mem_Ioi] using hi
+      · simpa only [Set.mem_preimage, sgn, decide_eq_true_eq, ite_eq_left hi, Set.mem_Ioi] using hi
       · have hNeg := lt_of_le_of_ne (le_of_not_gt hi) ((f (some i)).unit_ne x hEncl)
         have hSgn : ¬ sgn i = true := fun h ↦ hi (decide_eq_true_eq.mp h)
-        simpa only [Set.mem_preimage, if_neg hSgn, Set.mem_Iio] using hNeg
+        simpa only [Set.mem_preimage, ite_eq_right hSgn, Set.mem_Iio] using hNeg
     have hxD : x ∈ D k := ⟨hx.1, hLive, hPin, hVD⟩
     exact ⟨image k, Finset.mem_image.mpr ⟨k,
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun j hj ↦ not_not.mp fun h ↦
@@ -1507,7 +1507,7 @@ theorem KurdykaLojasiewicz.atLpBall {m n : ℕ} (p : ℝ) (hp : 0 < p)
       simp only [Ψ, chart, hBlocks, hProd, y]
       rw [add_right_comm]
     have hMem : y ∈ B ↔ (∑ i : Fin n, |x (Sum.inr i)| ^ p) ^ (1 / p) ≤ α := by
-      simp only [B, y, Set.mem_setOf_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
+      simp only [B, y, Set.mem_ofPred_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
         Real.rpow_eq_pow, Function.comp_apply]
     rw [hObj, addIndicator_eq_coe_iff, hMem]
   -- Use zero penalty and impose the gauge bound on the right block only.
@@ -1563,11 +1563,11 @@ theorem KurdykaLojasiewicz.atNonnegLpBalls {m n : ℕ} (p : ℝ) (hp : 0 < p)
       simp only [Ψ, chart, hBlocks, hProd, u, v]
       ac_rfl
     have hMemB : u ∈ B ↔ (∑ i : Fin m, |x (Sum.inl i)| ^ p) ^ (1 / p) ≤ α := by
-      simp only [B, u, Set.mem_setOf_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
+      simp only [B, u, Set.mem_ofPred_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
         Real.rpow_eq_pow, Function.comp_apply]
     have hMemC : v ∈ C ↔ (∑ i : Fin n, |x (Sum.inr i)| ^ p) ^ (1 / p) ≤ α ∧
         ∀ i : Fin n, 0 ≤ x (Sum.inr i) := by
-      simp only [C, v, Set.mem_setOf_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
+      simp only [C, v, Set.mem_ofPred_eq, WithLp.norm_toLp_ofReal_eq_sum_abs_rpow _ hp,
         Real.rpow_eq_pow, Function.comp_apply]
     rw [hObj, addIndicator_eq_coe_iff, addIndicator_eq_coe_iff, hMemB, hMemC]
   -- Keep both gauge bounds and take the coordinate half-spaces from the right block.

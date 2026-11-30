@@ -15,6 +15,7 @@ import ReasLib.LinearAlgebra.Matrix.PosDef.LowerBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.OrderClosed
 import ReasLib.Topology.Sequences
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -434,7 +435,7 @@ section
 
 variable {Q : positiveDefiniteMatrices n} {b : Fin n → ℝ} {a : Fin l → Fin n → ℝ}
 variable {x : ℕ → polytope_quadratic_feasible_set a}
-variable {v0 : stdSimplex ℝ (Fin l)} {xStar : Fin n → ℝ}
+variable {v0 : standardSimplex ℝ (Fin l)} {xStar : Fin n → ℝ}
 
 /-- A boundary optimizer differs from every vertex when the initial feasible iterate
 has strictly lower objective value than every vertex. -/

@@ -78,7 +78,7 @@ private lemma pullSample_iIndepFun
       (fun ki : ℕ × ℕ ↦ pullSample attempt φ ki.1 ki.2) P' := by
   have hMeasurable : AEMeasurable
       (fun (ω : Ω) (ki : ℕ × ℕ) ↦ attempt.sample ki.1 ki.2 ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro ki
     exact (attempt.measurable_sample ki.1 ki.2).aemeasurable
   have hPull := attempt.independent_sample.comp_measurePreserving hφ hMeasurable
@@ -106,7 +106,7 @@ private lemma pullState_indep_pullSample
   have hState : AEMeasurable (attempt.state k.castSucc) P :=
     (attempt.measurable_state k.castSucc).aemeasurable
   have hBatch : AEMeasurable (fun (ω : Ω) (i : ℕ) ↦ attempt.sample k i ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro i
     exact (attempt.measurable_sample k i).aemeasurable
   have hPull := (attempt.independent_state_sample k).comp_measurePreserving hφ hState hBatch
@@ -213,9 +213,9 @@ attempt is the pullback of the source primal path. -/
   | succ k ih =>
       by_cases hk : k < K
       · unfold StoppedAttempt.point
-        simp only [dif_pos hk, pullback_state_apply, batch_pullback, ih]
+        simp only [dite_eq_left hk, pullback_state_apply, batch_pullback, ih]
       · unfold StoppedAttempt.point
-        simp only [dif_neg hk, ih]
+        simp only [dite_eq_right hk, ih]
 
 /-- The padded multiplier path of a pulled stopped
 attempt is the pullback of the source multiplier path. -/
@@ -233,9 +233,9 @@ attempt is the pullback of the source multiplier path. -/
   | succ k ih =>
       by_cases hk : k < K
       · unfold StoppedAttempt.multiplier
-        simp only [dif_pos hk, pullback_state_apply, batch_pullback, ih]
+        simp only [dite_eq_left hk, pullback_state_apply, batch_pullback, ih]
       · unfold StoppedAttempt.multiplier
-        simp only [dif_neg hk, ih]
+        simp only [dite_eq_right hk, ih]
 
 /-- The padded base step of a pulled stopped attempt
 is the pullback of the source base step. -/
@@ -247,8 +247,8 @@ is the pullback of the source base step. -/
     baseStep (pullback attempt φ hφ) k ω = baseStep attempt k (φ ω) := by
   unfold StoppedAttempt.baseStep
   by_cases hk : k < K
-  · simp only [dif_pos hk, pullback_state_apply, batch_pullback]
-  · simp only [dif_neg hk]
+  · simp only [dite_eq_left hk, pullback_state_apply, batch_pullback]
+  · simp only [dite_eq_right hk]
 
 /-- Transporting a stopped attempt along a measure-preserving
 map transports its complete finite observable by ordinary composition. -/
@@ -272,7 +272,7 @@ theorem successEvent_pullback
   ext ω
   change activeAt (pullback attempt φ hφ) K ω ↔ activeAt attempt K (φ ω)
   unfold activeAt activeIndicator
-  simp only [dif_pos (Nat.le_refl K), pullback_state_apply]
+  simp only [dite_eq_left (Nat.le_refl K), pullback_state_apply]
 
 end StoppedAttempt
 

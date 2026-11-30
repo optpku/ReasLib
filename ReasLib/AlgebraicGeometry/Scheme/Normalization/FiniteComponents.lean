@@ -72,7 +72,7 @@ private theorem genericPointSpectrumCoproduct_isNormal (X : Scheme.{u}) :
       (Limits.Sigma.ι (fun η : genericPoints X ↦ Spec (X.residueField η.1)) i) := by
     change IsOpenImmersion
       ((sigmaOpenCover (fun η : genericPoints X ↦ Spec (X.residueField η.1))).f i)
-    infer_instance
+    exact (sigmaOpenCover (fun η : genericPoints X ↦ Spec (X.residueField η.1))).map_prop i
   have hg : IsField ((genericPointSpectrumCoproduct X).presheaf.stalk
       (Limits.Sigma.ι (fun η : genericPoints X ↦ Spec (X.residueField η.1)) i y)) :=
     (asIso

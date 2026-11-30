@@ -120,11 +120,11 @@ theorem IntInterval.contains_scale {A : IntInterval} {s : ℤ} {x : ℝ}
     Rat.cast_div, Rat.cast_intCast] at hx ⊢
   by_cases hc : 0 ≤ c
   · have hc' : (0 : ℝ) ≤ c := by exact_mod_cast hc
-    simp only [IntInterval.scale, if_pos hc, IntInterval.lower, IntInterval.upper, Int.cast_mul]
+    simp only [IntInterval.scale, ite_eq_left hc, IntInterval.lower, IntInterval.upper, Int.cast_mul]
     exact ⟨by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left hx.1 hc',
       by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left hx.2 hc'⟩
   · have hc' : (c : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hc)
-    simp only [IntInterval.scale, if_neg hc, IntInterval.lower, IntInterval.upper, Int.cast_mul]
+    simp only [IntInterval.scale, ite_eq_right hc, IntInterval.lower, IntInterval.upper, Int.cast_mul]
     exact ⟨by simpa only [mul_div_assoc] using mul_le_mul_of_nonpos_left hx.2 hc',
       by simpa only [mul_div_assoc] using mul_le_mul_of_nonpos_left hx.1 hc'⟩
 

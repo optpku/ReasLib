@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Types.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import ReasLib.CategoryTheory.Fibered.Stack.Prestack
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Product

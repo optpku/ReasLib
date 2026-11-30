@@ -161,7 +161,7 @@ lemma exists_cover_of_strict_comparison {ι : Type*} [Fintype ι] {small large :
     exfalso
     refine (not_le_of_gt hStrict) ?_
     rw [← hImage, chart.monomial hy hSmall, chart.monomial hy hLarge]
-    exact Finset.prod_le_prod (fun i _ ↦ Real.rpow_nonneg (hy.1 i) _)
+    exact Finset.prod_le_prod₀ (fun i _ ↦ Real.rpow_nonneg (hy.1 i) _)
       (fun i _ ↦ Real.rpow_le_rpow_of_exponent_ge' (hy.1 i) (hy.2 i)
         (chart.pullback_nonneg hLarge i) (hReverse i))
 

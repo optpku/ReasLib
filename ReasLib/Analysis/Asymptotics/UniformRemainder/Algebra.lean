@@ -40,6 +40,11 @@ theorem finsetSum
     IsUniformRemainderOn (fun θ ε ↦ ∑ i ∈ u, R i θ ε) s
       (∑ i ∈ u, C i) q := by
   refine (isBigOWith_iff (fun θ ε ↦ ∑ i ∈ u, R i θ ε) s (∑ i ∈ u, C i) q).mp ?_
+  have hsum : (∑ i ∈ u, fun z : Θ × ℝ ↦ R i z.1 z.2) =
+      (fun z : Θ × ℝ ↦ ∑ i ∈ u, R i z.1 z.2) := by
+    funext z
+    simp only [Finset.sum_apply]
+  rw [← hsum]
   exact IsBigOWith.sum (s := u) (C := C) (A := fun i (z : Θ × ℝ) ↦ R i z.1 z.2)
     (fun i hi ↦ (isBigOWith_iff (R i) s (C i) q).mpr (hR i hi))
 

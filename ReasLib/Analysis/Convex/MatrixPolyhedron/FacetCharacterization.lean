@@ -836,7 +836,7 @@ lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_anchor_add_implicit
       ∀ r : Fin m, ¬ is_implicit_equality A b r → r ≠ k → uImp r = 0 := by
     intro r hr_not_implicit hrk
     dsimp [uImp]
-    rw [if_neg hrk]
+    rw [ite_eq_right hrk]
     by_cases hr_pos : 0 < u r
     · have hr_eq :
         r = k :=
@@ -3810,10 +3810,10 @@ lemma MatrixPolyhedron.exists_small_step_mem_singletonFacet_of_affineHull_rowEq
           have hratio_pos : 0 < slack i / drift i := by
             exact div_pos hslack_pos hpos
           dsimp [bound]
-          rw [if_pos hpos]
+          rw [ite_eq_left hpos]
           exact lt_min zero_lt_one hratio_pos
         · dsimp [bound]
-          rw [if_neg hpos]
+          rw [ite_eq_right hpos]
           norm_num
       dsimp [ε]
       exact (Finset.lt_inf'_iff _).2 fun i _ ↦ hbound_pos i
@@ -3824,7 +3824,7 @@ lemma MatrixPolyhedron.exists_small_step_mem_singletonFacet_of_affineHull_rowEq
         intro i
         by_cases hpos : 0 < drift i
         · dsimp [bound]
-          rw [if_pos hpos]
+          rw [ite_eq_left hpos]
           exact min_le_left _ _
         · dsimp [bound]
           simp [hpos]
@@ -3912,7 +3912,7 @@ lemma MatrixPolyhedron.exists_small_step_mem_singletonFacet_of_affineHull_rowEq
             by_cases hpos : 0 < drift i'
             · have hbound_le_ratio : bound i' ≤ slack i' / drift i' := by
                 dsimp [bound]
-                rw [if_pos hpos]
+                rw [ite_eq_left hpos]
                 exact min_le_right _ _
               have hε_le_ratio : ε ≤ slack i' / drift i' :=
                 hε_le_bound.trans hbound_le_ratio

@@ -32,13 +32,13 @@ open HomologicalComplex
 open Opposite
 open SheafOfModules.RingedSite
 open SheafOfModules.RingedSite.CotangentComplex
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 open scoped SheafOfModules.RingedSite.CotangentComplex
 open scoped Simplicial ZeroObject IteratedEndofunctor ChangeOfRings
 
 noncomputable section
 
-universe u
+universe u v
 
 namespace SheafOfModules.RingedSite.CotangentComplex
 
@@ -92,8 +92,10 @@ private def restrictSheafModuleStalkInvFun {O₂ O₃ : Sheaf J CommRingCat.{u}}
         ((p.sheafModuleStalkFunctor (ringSheaf J O₃)).obj M)) → ((p.sheafModuleStalkFunctor (ringSheaf J O₂)).obj ((restrictionAlong α).obj M)) := id
 
 private def sheafificationStalkGermApp {O : Sheaf J CommRingCat.{u}}
-    (F : PresheafOfModules (ringSheaf J O).obj) (U : Cᵒᵖ) :
-    F.presheaf.obj U ⟶ (p.skyscraperPresheaf (p.presheafFiber.obj F.presheaf)).obj U :=
+    (F : PresheafOfModules.{max u v} (ringSheaf J O).obj) (U : Cᵒᵖ) :
+    F.presheaf.obj U ⟶
+      (p.skyscraperPresheaf (A := AddCommGrpCat.{max u v})
+        (p.presheafFiber.obj F.presheaf)).obj U :=
   Pi.lift (fun x ↦ p.toPresheafFiber U.unop x F.presheaf)
 
 /-- The germ ring homomorphism from sections of a commutative ring sheaf to the stalk. -/

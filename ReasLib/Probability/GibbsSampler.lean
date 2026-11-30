@@ -93,7 +93,9 @@ private theorem gibbsCoordinateConditional_apply
     (h : gibbsCoordinateMarginal π x i ≠ 0) :
     gibbsCoordinateConditional π x i h σ =
       π (Function.update x i σ) / gibbsCoordinateMarginal π x i := by
-  simp only [gibbsCoordinateConditional, PMF.normalize_apply, gibbsCoordinateMarginal, div_eq_mul_inv]
+  simpa only [gibbsCoordinateConditional, gibbsCoordinateMarginal, div_eq_mul_inv] using
+    (PMF.normalize_apply (f := fun τ : S ↦ π (Function.update x i τ))
+      h (gibbsCoordinateMarginal_ne_top π x i) σ)
 
 private def gibbsCoordinateUpdatePMF (π : PMF (Λ → S)) (x : Λ → S) (i : Λ)
     (h : gibbsCoordinateMarginal π x i ≠ 0) : PMF (Λ → S) :=
@@ -114,9 +116,9 @@ private theorem gibbsCoordinateUpdatePMF_apply
     rw [gibbsCoordinateUpdatePMF, PMF.map_apply, tsum_fintype]
   rw [hmap, gibbsCoordinateTransitionWeight]
   by_cases hy : y = Function.update x i (y i)
-  · rw [if_pos hy]
+  · rw [ite_eq_left hy]
     rw [Finset.sum_eq_single_of_mem (y i) (Finset.mem_univ _)]
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       rw [gibbsCoordinateConditional_apply π x i (y i) h]
       have hπy : π y = π (Function.update x i (y i)) := congrArg π hy
       rw [← hπy]
@@ -127,7 +129,7 @@ private theorem gibbsCoordinateUpdatePMF_apply
           hy.symm.trans hEq
         exact hσ ((Function.update_injective x i hEq').symm)
       simp [hyσ]
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     apply Finset.sum_eq_zero
     intro σ _
     have hyσ : y ≠ Function.update x i σ := fun hEq ↦

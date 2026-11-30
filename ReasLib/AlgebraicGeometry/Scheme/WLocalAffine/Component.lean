@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.Data.Finset.Image
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs

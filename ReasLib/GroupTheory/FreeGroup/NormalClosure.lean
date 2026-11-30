@@ -83,16 +83,16 @@ theorem exists_relator_set_inter {X : Type u} {F : Type v} [Group F]
     apply MonoidHom.eqOn_closure
     rintro _ ⟨i, hi, rfl⟩
     rw [test_basis]
-    exact if_pos hi
+    exact ite_eq_left hi
   have onZ : Set.EqOn test (fromB.comp qB) (closure (basis '' Z)) := by
     apply MonoidHom.eqOn_closure
     rintro _ ⟨i, hi, rfl⟩
     rw [test_basis]
     dsimp only [assignment, MonoidHom.comp_apply]
     by_cases h : i ∈ Y
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact agree (basis i) (Subgroup.subset_closure ⟨i, ⟨h, hi⟩, rfl⟩)
-    · rw [if_neg h, if_pos hi]
+    · rw [ite_eq_right h, ite_eq_left hi]
   have killsN : N ≤ test.ker := Subgroup.normalClosure_le_normal (by
     intro x hx
     change test x = 1

@@ -34,7 +34,7 @@ def preimageOr {A B : Type u} (fallback : A) (f : A → B) (y : B) : A :=
 /-- A selected preimage maps to the prescribed section whenever it is in the image. -/
 theorem preimageOr_spec {A B : Type u} (fallback : A) (f : A → B) (y : B)
     (h : ∃ x, f x = y) : f (preimageOr fallback f y) = y := by
-  simp only [preimageOr, dif_pos h, h.choose_spec]
+  simp only [preimageOr, dite_eq_left h, h.choose_spec]
 
 /-- For an injective map, selecting a preimage of its value recovers the original section. -/
 theorem preimageOr_apply {A B : Type u} (fallback : A) (f : A → B)

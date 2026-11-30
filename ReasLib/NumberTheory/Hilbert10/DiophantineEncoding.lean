@@ -123,13 +123,13 @@ lemma pairRelation_dioph :
       refine ⟨e, f, u, v, ?_⟩
       change _ at hEquations
       convert hEquations using 1 <;>
-        simp only [Set.mem_setOf_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
+        simp only [Set.mem_ofPred_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
           and_assoc] <;> rfl
     · rintro ⟨e, f, u, v, hEquations⟩
       refine ⟨e, f, u, v, ?_⟩
       change _ at hEquations
       convert hEquations using 1 <;>
-        simp only [Set.mem_setOf_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
+        simp only [Set.mem_ofPred_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
           and_assoc] <;> rfl)
 
 /-- The standard pairing function is Diophantine as a binary natural function. -/
@@ -164,11 +164,11 @@ lemma natUnpairLeft_diophFn :
         exact hPair
       have hCode : x (Fin2.ofNat' 1) = Nat.pair (x (Fin2.ofNat' 0)) right :=
         (pairRelation_iff _ _ _).1 hPair'
-      simpa only [Set.mem_setOf_eq, Function.comp_apply, Fin2.ofNat', Nat.unpair_pair] using
+      simpa only [Set.mem_ofPred_eq, Function.comp_apply, Fin2.ofNat', Nat.unpair_pair] using
         congrArg (fun value : ℕ ↦ value.unpair.1) hCode
     · intro hLeft
       have hLeft' : (x (Fin2.ofNat' 1)).unpair.1 = x (Fin2.ofNat' 0) := by
-        simpa only [Set.mem_setOf_eq, Function.comp_apply, Fin2.ofNat'] using hLeft
+        simpa only [Set.mem_ofPred_eq, Function.comp_apply, Fin2.ofNat'] using hLeft
       have hCode :
           x (Fin2.ofNat' 1) =
             Nat.pair (x (Fin2.ofNat' 0)) (x (Fin2.ofNat' 1)).unpair.2 := by
@@ -207,11 +207,11 @@ lemma natUnpairRight_diophFn :
         exact hPair
       have hCode : x (Fin2.ofNat' 1) = Nat.pair left (x (Fin2.ofNat' 0)) :=
         (pairRelation_iff _ _ _).1 hPair'
-      simpa only [Set.mem_setOf_eq, Function.comp_apply, Fin2.ofNat', Nat.unpair_pair] using
+      simpa only [Set.mem_ofPred_eq, Function.comp_apply, Fin2.ofNat', Nat.unpair_pair] using
         congrArg (fun value : ℕ ↦ value.unpair.2) hCode
     · intro hRight
       have hRight' : (x (Fin2.ofNat' 1)).unpair.2 = x (Fin2.ofNat' 0) := by
-        simpa only [Set.mem_setOf_eq, Function.comp_apply, Fin2.ofNat'] using hRight
+        simpa only [Set.mem_ofPred_eq, Function.comp_apply, Fin2.ofNat'] using hRight
       have hCode :
           x (Fin2.ofNat' 1) =
             Nat.pair (x (Fin2.ofNat' 1)).unpair.1 (x (Fin2.ofNat' 0)) := by

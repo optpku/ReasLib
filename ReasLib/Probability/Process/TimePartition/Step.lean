@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Probability.Process.TimePartition
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring

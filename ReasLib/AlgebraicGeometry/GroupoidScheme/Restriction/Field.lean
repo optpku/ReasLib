@@ -101,9 +101,7 @@ theorem source_surjective_of_field
 theorem source_flat_of_field
     (eU : Spec (CommRingCat.of k) ≅ G.U.left) : Flat G.s.left := by
   have hToSpec : Flat (G.s.left ≫ eU.inv) := flatToSpecField (G.s.left ≫ eU.inv)
-  simpa using
-    (MorphismProperty.cancel_right_of_respectsIso (P := @Flat) (G.s.left ≫ eU.inv) eU.hom).2
-      hToSpec
+  simpa using Flat.comp (G.s.left ≫ eU.inv) eU.hom (hf := hToSpec)
 
 /-- The source map of a groupoid scheme whose object scheme is a field spectrum is universally
 open. -/
@@ -133,9 +131,7 @@ theorem target_surjective_of_field
 theorem target_flat_of_field
     (eU : Spec (CommRingCat.of k) ≅ G.U.left) : Flat G.t.left := by
   have hToSpec : Flat (G.t.left ≫ eU.inv) := flatToSpecField (G.t.left ≫ eU.inv)
-  simpa using
-    (MorphismProperty.cancel_right_of_respectsIso (P := @Flat) (G.t.left ≫ eU.inv) eU.hom).2
-      hToSpec
+  simpa using Flat.comp (G.t.left ≫ eU.inv) eU.hom (hf := hToSpec)
 
 /-- The target map of a groupoid scheme whose object scheme is a field spectrum is universally
 open. -/
@@ -169,8 +165,7 @@ theorem fieldRestriction_flat : Flat (fieldRestriction G eU ι).left := by
     exact (flat_and_surjective_SpecMap_iff (CommRingCat.ofHom ι)).2
       (fieldExtensionFaithfullyFlat ι) |>.1
   simpa [fieldRestrictionMap] using
-    (MorphismProperty.cancel_right_of_respectsIso (P := @Flat)
-      (Spec.map (CommRingCat.ofHom ι)) eU.hom).2 hSpec
+    Flat.comp (Spec.map (CommRingCat.ofHom ι)) eU.hom (hf := hSpec)
 
 /-- The field-extension morphism on groupoid objects is universally open. -/
 theorem fieldRestriction_universallyOpen :

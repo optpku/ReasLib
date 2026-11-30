@@ -119,7 +119,7 @@ lemma orbitAverage_congr_ae (G : Type u) [Group G] [Fintype G]
     orbitAverage G Y =ᵐ[P] orbitAverage G Z := by
   have hTranslateAe :
       ∀ g : G, (fun ω ↦ Y (g • ω)) =ᵐ[P] fun ω ↦ Z (g • ω) := fun g ↦
-        Measure.QuasiMeasurePreserving.ae_eq_comp
+        QuasiMeasurePreserving.ae_eq_comp
           (measurePreserving_smul g P).quasiMeasurePreserving hYZ
   have hSumAeFinset :
       ∀ s : Finset G,

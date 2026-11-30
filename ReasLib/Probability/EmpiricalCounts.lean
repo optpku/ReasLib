@@ -7,12 +7,13 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.Convex.StdSimplex
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -23,14 +24,14 @@ open scoped BigOperators
 /-- Rational coordinates of a simplex point lift to nonnegative rational coordinates
 with the same real values. -/
 private lemma exists_nonneg_rat_coordinates
-    {m : ℕ} (g : Fin m → ℝ) (hg : g ∈ stdSimplex ℝ (Fin m))
+    {m : ℕ} (g : Fin m → ℝ) (hg : g ∈ standardSimplex ℝ (Fin m))
     (hRat : ∀ i, ∃ q : ℚ, g i = q) :
     ∃ q : Fin m → ℚ≥0, ∀ i, (q i : ℝ) = g i := by
   -- Extract rational representatives and use simplex nonnegativity to promote them to `ℚ≥0`.
   choose qRat hqRat using hRat
   let q : Fin m → ℚ≥0 := fun i ↦
     ⟨qRat i, by
-      have hgi : 0 ≤ g i := (mem_Icc_of_mem_stdSimplex hg i).1
+      have hgi : 0 ≤ g i := (mem_Icc_of_mem_standardSimplex hg i).1
       have hqi : 0 ≤ (qRat i : ℝ) := by
         simpa [hqRat i] using hgi
       exact Rat.cast_nonneg.mp hqi⟩
@@ -93,7 +94,7 @@ private lemma sum_pair_fiber_cards_eq_observed_card
 /-- If a simplex vector `g` has rational coordinates, then there is a positive sample
 size `r` for which every expected count `r * g i` is a natural number. -/
 theorem exists_nat_counts_of_mem_stdSimplex
-    {m : ℕ} (g : Fin m → ℝ) (hg : g ∈ stdSimplex ℝ (Fin m))
+    {m : ℕ} (g : Fin m → ℝ) (hg : g ∈ standardSimplex ℝ (Fin m))
     (hRat : ∀ i, ∃ q : ℚ, g i = q) :
     ∃ r : ℕ, 0 < r ∧ ∃ N : Fin m → ℕ, ∀ i, (N i : ℝ) = (r : ℝ) * g i := by
   -- Lift the rational coordinates to `ℚ≥0` and then clear their common denominator.

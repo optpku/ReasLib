@@ -85,6 +85,9 @@ private theorem normalRing_of_iso_spec (B : Type u) [CommRing B] (Y : Scheme.{u}
       IsNormalRing.isDomain_localizationAtPrime ⟨m, inferInstance⟩
     haveI : IsIntegrallyClosed (Localization.AtPrime m) :=
       IsNormalRing.isIntegrallyClosed_localizationAtPrime ⟨m, inferInstance⟩
+    haveI : IsIso (e.inv.stalkMap p) :=
+      ((IsOpenImmersion.iff_isIso_stalkMap (f := e.inv)).mp
+        (IsOpenImmersion.of_isIso e.inv)).2 p
     let e1 : R ≃+* Localization.AtPrime p.asIdeal :=
       (asIso (e.inv.stalkMap p)).commRingCatIsoToRingEquiv.trans
         (Spec.stalkIso (CommRingCat.of B) p).commRingCatIsoToRingEquiv

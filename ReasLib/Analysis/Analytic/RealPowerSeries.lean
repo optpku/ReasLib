@@ -230,7 +230,7 @@ lemma FormalPowerSeriesCenteredAt.hasFPowerSeriesOnBall_deriv
     ((ContinuousLinearMap.apply ℝ ℝ) (1 : ℝ)).comp_hasFPowerSeriesOnBall hFDeriv
   refine hComp.congr ?_
   intro x hx
-  simpa [fderiv_deriv, p]
+  exact fderiv_apply_one_eq_deriv
 
 /-- The partial sums of the evaluated formal derivative series equal the sums of the derived scalar coefficients. -/
 lemma FormalPowerSeriesCenteredAt.derivSeries_partialSum_eq
@@ -256,12 +256,12 @@ lemma FormalPowerSeriesCenteredAt.differentiableOn
     simpa [p] using! hRpos
   have hShifted : HasFPowerSeriesOnBall (fun x : ℝ => p.sum (x - a)) p a p.radius := by
     simpa [zero_add] using (p.hasFPowerSeriesOnBall hpPos).comp_sub a
-  have hDiffOnBall : DifferentiableOn ℝ (fun x : ℝ => p.sum (x - a)) (EMetric.ball a p.radius) :=
+  have hDiffOnBall : DifferentiableOn ℝ (fun x : ℝ => p.sum (x - a)) (Metric.eball a p.radius) :=
     hShifted.differentiableOn
   have hRewriteP : (fun x : ℝ => p.sum (x - a)) = (fun x => ∑' n, f.coeff n * (x - a) ^ n) := by
     funext x
     exact FormalPowerSeriesCenteredAt.sum_eq f x
-  have hBallEq : EMetric.ball a p.radius =
+  have hBallEq : Metric.eball a p.radius =
       {x : ℝ | ENNReal.ofReal |x - a| < f.radiusOfConvergence} := by
     simpa [p] using!
       FormalPowerSeriesCenteredAt.eball_eq (a := a) f

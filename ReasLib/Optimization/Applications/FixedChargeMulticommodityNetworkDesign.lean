@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Optimization.NetworkFlow
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 
 public section

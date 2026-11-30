@@ -156,7 +156,7 @@ lemma extendedIndicator_add_norm_eq_if {C : Set X} (x z : X) :
   by_cases hz : z ∈ C
   · simp [hz]
   · rw [extendedIndicator_of_not_mem hz, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
-    rw [if_neg hz]
+    rw [ite_eq_right hz]
 
 /-- The infimal convolution of the norm with an extended indicator is the
 extended-real infimum of the norms of displacements to points of the set. -/

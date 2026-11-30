@@ -64,9 +64,9 @@ lemma isGeneratedBy_of_generatingSections_equiv_ulift_fin
     {ℱ : SheafOfModules.{w} 𝒪} {σ : ℱ.GeneratingSections} {r : ℕ}
     (e : σ.I ≃ ULift.{w} (Fin r)) :
     IsGeneratedBy ℱ r := by
-  let q := ((freeFunctor (R := 𝒪)).mapIso e.symm.toIso).hom
-  haveI : Epi q := by dsimp [q]; infer_instance
-  exact ⟨⟨q ≫ σ.π, epi_comp' inferInstance σ.epi⟩⟩
+  let q := (freeFunctor (R := 𝒪)).mapIso e.symm.toIso
+  have hq : Epi q.hom := @IsIso.epi_of_iso _ _ _ _ q.hom q.isIso_hom
+  exact ⟨⟨q.hom ≫ σ.π, epi_comp' hq σ.epi⟩⟩
 
 /-- Every finite type is equivalent to `ULift (Fin r)` for some `r`. -/
 lemma equiv_ulift_fin_of_finite (I : Type w) [Finite I] :
@@ -180,8 +180,11 @@ instance quasicoherentData_isFinitePresentation
     (P : ℱ.Presentation) [P.IsFinite] :
     P.quasicoherentData.IsFinitePresentation where
   isFinite_presentation i := by
-    dsimp [Presentation.quasicoherentData]
-    exact map_isFinite P (pushforward (𝟙 (𝒪.over i))) (Iso.refl _)
+    refine ⟨⟨?_⟩, ⟨?_⟩⟩
+    · change Finite P.generators.I
+      infer_instance
+    · change Finite P.relations.I
+      infer_instance
 
 /-- A finite global presentation determines Mathlib's local finite-presentation predicate. -/
 @[stacks 03DE "finite global presentation is locally finite"]
@@ -192,7 +195,7 @@ theorem isFinitePresentation
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (P : ℱ.Presentation) [P.IsFinite] :
     ℱ.IsFinitePresentation :=
-  ⟨⟨P.quasicoherentData, inferInstance⟩⟩
+  ⟨⟨P.quasicoherentData, quasicoherentData_isFinitePresentation P⟩⟩
 
 /-- The relation morphism associated to a presentation, from the free sheaf on the chosen
 relations to the free sheaf on the chosen generators. -/

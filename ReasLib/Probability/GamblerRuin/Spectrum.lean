@@ -194,7 +194,7 @@ lemma gamblerRuinTransitionMatrixReal_charpoly_eq_endpoint
       _ = ∏ i : Fin (N + 1),
             (Polynomial.X -
               Polynomial.C ((Matrix.transpose (gamblerRuinTransitionMatrixReal N 0)) i i)) := by
-            exact Matrix.charpoly_of_upperTriangular _ htri
+            exact Matrix.charpoly_of_isUpperTriangular _ htri
       _ = (Polynomial.X - 1) ^ 2 * Polynomial.X ^ (N - 1) := by
             simpa [Matrix.transpose_apply] using
               (gamblerRuinTransitionMatrixReal_diagonalProduct N hN (r := (0 : ℝ)))
@@ -221,7 +221,7 @@ lemma gamblerRuinTransitionMatrixReal_charpoly_eq_endpoint
       (gamblerRuinTransitionMatrixReal N 1).charpoly
           = ∏ i : Fin (N + 1),
               (Polynomial.X - Polynomial.C (gamblerRuinTransitionMatrixReal N 1 i i)) := by
-                exact Matrix.charpoly_of_upperTriangular _ htri
+                exact Matrix.charpoly_of_isUpperTriangular _ htri
       _ = (Polynomial.X - 1) ^ 2 * Polynomial.X ^ (N - 1) := by
             simpa using gamblerRuinTransitionMatrixReal_diagonalProduct N hN (r := (1 : ℝ))
 

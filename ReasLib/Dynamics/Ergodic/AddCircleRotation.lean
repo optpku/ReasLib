@@ -407,7 +407,7 @@ theorem tendsto_birkhoffAverage_rotation_complex {α : ℝ}
   have hgood_closed : IsClosed (good : Set C(UnitAddCircle, ℂ)) := by
     -- Proof comment: the general closedness theorem applies in the ambient function space.
     simpa [good, limitMap] using
-      (isClosed_setOf_tendsto_birkhoffAverage ℂ hτ_lipschitz uniformContinuous_id hlimit_cont)
+      (isClosed_setOfPred_tendsto_birkhoffAverage ℂ hτ_lipschitz uniformContinuous_id hlimit_cont)
   have hspan :
       Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ)))) ≤ good := by
     refine Submodule.span_le.2 ?_

@@ -133,7 +133,7 @@ theorem eventually_uniformKL_of_compactCluster
     K ∩ {x | MapClusterPt x atTop u}
   have hClusterClosed : IsClosed {x | MapClusterPt x atTop u} := by
     change IsClosed {x | ClusterPt x (Filter.map u atTop)}
-    exact isClosed_setOf_clusterPt
+    exact isClosed_setOfPred_clusterPt
   have hOmegaCompact : IsCompact omega := by
     exact hKCompact.inter_right hClusterClosed
   have hMapRange : Filter.map u atTop ≤ Filter.principal K := by

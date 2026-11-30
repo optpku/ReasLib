@@ -71,7 +71,7 @@ theorem tailTrailingRow_succ (n i : ℕ) (hn : n < 48) (hi : 48 ≤ i)
   congr 1
   funext j
   have hij : n < i ∧ n < j.val + 48 := by omega
-  simp only [tailEntry, if_pos hij, hp, ha, hd]
+  simp only [tailEntry, ite_eq_left hij, hp, ha, hd]
 
 /-- If the first forty-eight rows agree with the recorded midpoint, the recurrence
 with recorded coefficients agrees entrywise with the elimination run through stage forty-eight. -/
@@ -118,7 +118,7 @@ theorem tailEntry_min (n i j : ℕ) :
     · have hle : min i j ≤ n := by omega
       have hnot : ¬ (n < i ∧ n < j) := by omega
       have hstep : tailEntry (n + 1) i j = tailEntry n i j := by
-        simp only [tailEntry, hnot, if_false]
+        simp only [tailEntry, hnot, ite_false]
       rw [hstep, ih, Nat.min_eq_right hle,
         Nat.min_eq_right (show min i j ≤ n + 1 by omega)]
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Module.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Minimal
 

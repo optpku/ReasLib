@@ -51,10 +51,18 @@ variable {B : Type u₃} [Groupoid.{v₃} B]
 /-- A subgroup of the vertex group at `b` determines a subgroup of the reversed
 endomorphism group `End b` on the same carrier. -/
 @[expose] def loopSubgroupToEndSubgroup (b : B) (K : Subgroup (b ⟶ b)) : Subgroup (End b) where
-  carrier := K.carrier
-  one_mem' := K.one_mem
-  mul_mem' ha hb := K.mul_mem hb ha
-  inv_mem' := K.inv_mem
+  carrier := {f | f.asHom ∈ K}
+  one_mem' := by
+    change (1 : b ⟶ b) ∈ K
+    exact K.one_mem
+  mul_mem' := by
+    intro f g hf hg
+    change g.asHom * f.asHom ∈ K
+    exact K.mul_mem hg hf
+  inv_mem' := by
+    intro f hf
+    change f.asHom⁻¹ ∈ K
+    exact K.inv_mem hf
 
 /-- The carrier-preserving passage from loop subgroups to `End`
 subgroups is injective. -/
@@ -63,7 +71,8 @@ theorem loopSubgroupToEndSubgroup_injective
     Function.Injective (loopSubgroupToEndSubgroup b) := by
   intro A C hAC
   ext γ
-  exact Iff.of_eq (congrArg (fun K : Subgroup (End b) ↦ γ ∈ K) hAC)
+  change End.of γ ∈ loopSubgroupToEndSubgroup b A ↔ End.of γ ∈ loopSubgroupToEndSubgroup b C
+  exact Iff.of_eq (congrArg (fun K : Subgroup (End b) ↦ End.of γ ∈ K) hAC)
 
 end CategoryTheory
 

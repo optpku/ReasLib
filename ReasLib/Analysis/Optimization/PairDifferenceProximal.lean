@@ -3,7 +3,7 @@ module
 public import ReasLib.Analysis.Optimization.RankOneProximal
 public import ReasLib.Optimization.Proximal.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith

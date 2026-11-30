@@ -211,7 +211,7 @@ theorem abs_det_eq_prod_norm [FiniteDimensional ℝ E]
   have hdet : e.toBasis.det b = e.toBasis.det ob * ob.toBasis.det b := by
     have h := congrArg (fun f : (E [⋀^Fin n]→ₗ[ℝ] ℝ) ↦ f b)
       (e.toBasis.det.eq_smul_basis_det ob.toBasis)
-    simpa only [AlternatingMap.smul_apply, smul_eq_mul, OrthonormalBasis.coe_toBasis] using h
+    simpa only [smul_apply, smul_eq_mul, OrthonormalBasis.coe_toBasis] using h
   have hdiag : ∀ i, ⟪ob i, b i⟫_ℝ = ‖gramSchmidtBasis b i‖ :=
     orthonormalBasis_inner_self_eq_norm b
   rw [hdet, abs_mul, hchange, one_mul, show ob.toBasis.det b = ∏ i, ⟪ob i, b i⟫_ℝ from

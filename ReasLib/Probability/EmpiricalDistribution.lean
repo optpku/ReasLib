@@ -1,13 +1,17 @@
 module
 
 public import Mathlib.Data.PNat.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import Mathlib.Probability.Distributions.Uniform
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 public import ReasLib.Combinatorics.Multinomial
+public import ReasLib.Probability.PMF.Uniform
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.SetTheory.Cardinal.NatCard
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -23,8 +27,8 @@ pushforward of the uniform law on its index set along the observed sample. -/
 @[expose] noncomputable def empiricalDistribution (n : ℕ+) (X : Fin n → Ω → E) :
     Ω → ProbabilityMeasure E :=
   fun ω ↦
-    ProbabilityMeasure.map
-      ⟨(PMF.uniformOfFintype (Fin n)).toMeasure, inferInstance⟩
+    ProbabilityMeasure.mapAEMeasurable
+      ⟨(PMF.uniformOnFintype (Fin n)).toMeasure, inferInstance⟩
       ((Measurable.of_discrete : Measurable (fun i ↦ X i ω)).aemeasurable)
 
 /-- The underlying measure of the empirical distribution is the average of the Dirac measures at
@@ -38,7 +42,7 @@ theorem empiricalDistribution_toMeasure
   rw [empiricalDistribution, ProbabilityMeasure.toMeasure_map]
   have hX : Measurable (fun i ↦ X i ω) := Measurable.of_discrete
   rw [Measure.map_apply hX hs]
-  change (PMF.uniformOfFintype (Fin n)).toMeasure ((fun i ↦ X i ω) ⁻¹' s) = _
+  change (PMF.uniformOnFintype (Fin n)).toMeasure ((fun i ↦ X i ω) ⁻¹' s) = _
   rw [PMF.toMeasure_apply _ (hX hs), tsum_fintype, Measure.smul_apply,
     Measure.finsetSum_apply, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -173,7 +177,7 @@ theorem mem_empiricalDistributionEvent_iff [DecidableEq S] [MeasurableSingletonC
   · constructor
     · intro hx
       have hx' : empiricalWordDistribution hn x = ν := by
-        simpa only [empiricalDistributionEvent, dif_neg hn, Set.mem_setOf_eq,
+        simpa only [empiricalDistributionEvent, dite_eq_right hn, Set.mem_ofPred_eq,
           empiricalWordDistribution] using hx
       refine ⟨hn, ?_⟩
       intro a
@@ -195,7 +199,7 @@ theorem mem_empiricalDistributionEvent_iff [DecidableEq S] [MeasurableSingletonC
         simpa [Measure.toPMF_toMeasure] using congrArg PMF.toMeasure hPmf
       have hx' : empiricalWordDistribution hn0 x = ν :=
         ProbabilityMeasure.toMeasure_injective hMeasure.symm
-      simpa only [empiricalDistributionEvent, dif_neg hn0, Set.mem_setOf_eq,
+      simpa only [empiricalDistributionEvent, dite_eq_right hn0, Set.mem_ofPred_eq,
         empiricalWordDistribution] using hx'
 
 /-- The set `E_n` of empirical distributions realized by words of length `n`. -/

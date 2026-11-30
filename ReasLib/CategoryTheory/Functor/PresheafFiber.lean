@@ -43,12 +43,12 @@ variable [HasColimitsOfShape u.Elementsᵒᵖ (Type w)]
 /-- The presheaf fiber functor: for each presheaf `F`, take the colimit of `F`
 over the opposite category of elements of `u`. -/
 abbrev presheafFiber : (Cᵒᵖ ⥤ Type w) ⥤ Type w :=
-  (whiskeringLeft _ _ _).obj (π u).op ⋙ colim
+  (whiskeringLeft _ _ _).obj (Elements.π u).op ⋙ colim
 
 /-- The canonical map from a section to the fiber, indexed by an element `x : u.obj X`. -/
 abbrev toPresheafFiber (X : C) (x : u.obj X) (F : Cᵒᵖ ⥤ Type w) :
     F.obj (op X) ⟶ u.presheafFiber.obj F :=
-  colimit.ι ((π u).op ⋙ F) (op (u.elementsMk X x))
+  colimit.ι ((Elements.π u).op ⋙ F) (op (u.elementsMk X x))
 
 /-- Two maps out of the fiber agree if they agree on all generators. -/
 @[ext]
@@ -67,16 +67,16 @@ lemma toPresheafFiber_w
     {F : Cᵒᵖ ⥤ Type w} {X Y : C} (f : X ⟶ Y) (x : u.obj X) :
     F.map f.op ≫ u.toPresheafFiber X x F =
       u.toPresheafFiber Y (u.map f x) F := by
-  exact colimit.w ((π u).op ⋙ F)
-    (homMk (u.elementsMk X x) (u.elementsMk Y (u.map f x)) f rfl).op
+  exact colimit.w ((Elements.π u).op ⋙ F)
+    (Elements.homMk (x := u.elementsMk X x) (y := u.elementsMk Y (u.map f x)) f rfl).op
 
 /-- Generators are natural in the presheaf argument. -/
-@[elementwise, simp, reassoc]
+@[elementwise nosimp, simp, reassoc]
 lemma toPresheafFiber_naturality
     {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G) (X : C) (x : u.obj X) :
     u.toPresheafFiber X x F ≫ u.presheafFiber.map f =
       f.app (op X) ≫ u.toPresheafFiber X x G := by
-  exact colimit.ι_map (whiskerLeft (π u).op f) (op (u.elementsMk X x))
+  exact colimit.ι_map (whiskerLeft (Elements.π u).op f) (op (u.elementsMk X x))
 
 /-- A compatible family of maps defines a natural transformation to the constant diagram. -/
 private theorem presheafFiberDesc_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type w}
@@ -84,12 +84,12 @@ private theorem presheafFiberDesc_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type 
     (hφ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) (x : u.obj X),
       F.map f.op ≫ φ X x = φ Y (u.map f x))
     {j k : u.Elementsᵒᵖ} (arrow : j ⟶ k) :
-    ((π u).op ⋙ F).map arrow ≫ φ k.unop.1 k.unop.2 =
+    ((Elements.π u).op ⋙ F).map arrow ≫ φ k.unop.1 k.unop.2 =
       φ j.unop.1 j.unop.2 ≫ 𝟙 E := by
-  change F.map arrow.unop.val.op ≫ φ k.unop.1 k.unop.2 =
+  change F.map arrow.unop.hom.op ≫ φ k.unop.1 k.unop.2 =
     φ j.unop.1 j.unop.2 ≫ 𝟙 E
-  simpa only [Category.comp_id, arrow.unop.property] using
-    hφ arrow.unop.val k.unop.2
+  simpa only [Category.comp_id, arrow.unop.map_val] using
+    hφ arrow.unop.hom k.unop.2
 
 /-- Descend a compatible family of maps to a map out of the fiber. -/
 noncomputable def presheafFiberDesc {F : Cᵒᵖ ⥤ Type w} {E : Type w}
@@ -97,7 +97,7 @@ noncomputable def presheafFiberDesc {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (hφ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) (x : u.obj X),
       F.map f.op ≫ φ X x = φ Y (u.map f x)) :
     u.presheafFiber.obj F ⟶ E :=
-  colimit.desc ((π u).op ⋙ F) <|
+  colimit.desc ((Elements.π u).op ⋙ F) <|
     Cocone.mk E
       { app := fun j ↦ φ j.unop.1 j.unop.2
         naturality := fun _ _ arrow ↦ presheafFiberDesc_naturality u φ hφ arrow }
@@ -194,9 +194,9 @@ variable [HasColimitsOfShape u.Elementsᵒᵖ (Type w)]
 private theorem presheafFiberCostalkTo_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (φ : u.presheafFiber.obj F ⟶ E) {X Y : Cᵒᵖ} (arrow : X ⟶ Y) :
     F.map arrow ≫ (TypeCat.ofHom fun (value : F.obj Y) element ↦
-      φ (colimit.ι ((π u).op ⋙ F) (op (u.elementsMk Y.unop element)) value)) =
+      φ (colimit.ι ((Elements.π u).op ⋙ F) (op (u.elementsMk Y.unop element)) value)) =
       (TypeCat.ofHom fun (value : F.obj X) element ↦
-        φ (colimit.ι ((π u).op ⋙ F) (op (u.elementsMk X.unop element)) value)) ≫
+        φ (colimit.ι ((Elements.π u).op ⋙ F) (op (u.elementsMk X.unop element)) value)) ≫
       (u.presheafCostalk.obj E).map arrow := by
   ext value element
   change φ (u.toPresheafFiber Y.unop element F (F.map arrow value)) =
@@ -208,29 +208,29 @@ private theorem presheafFiberCostalkTo_naturality {F : Cᵒᵖ ⥤ Type w} {E : 
 private def presheafFiberCostalkTo {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (φ : u.presheafFiber.obj F ⟶ E) : F ⟶ u.presheafCostalk.obj E where
   app X := TypeCat.ofHom fun value element ↦
-    φ (colimit.ι ((π u).op ⋙ F) (op (u.elementsMk X.unop element)) value)
+    φ (colimit.ι ((Elements.π u).op ⋙ F) (op (u.elementsMk X.unop element)) value)
   naturality _ _ arrow := presheafFiberCostalkTo_naturality u φ arrow
 
 /-- Evaluation of a costalk transformation is natural on the opposite category of elements. -/
 private theorem presheafFiberCostalkFrom_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (ψ : F ⟶ u.presheafCostalk.obj E) {j k : u.Elementsᵒᵖ} (arrow : j ⟶ k) :
-    ((π u).op ⋙ F).map arrow ≫
+    ((Elements.π u).op ⋙ F).map arrow ≫
       (TypeCat.ofHom fun (value : F.obj (op k.unop.1)) ↦
         ψ.app (op k.unop.1) value k.unop.2) =
       (TypeCat.ofHom fun (value : F.obj (op j.unop.1)) ↦
         ψ.app (op j.unop.1) value j.unop.2) ≫ 𝟙 E := by
   ext value
-  change ψ.app (op k.unop.1) (F.map arrow.unop.val.op value) k.unop.2 =
+  change ψ.app (op k.unop.1) (F.map arrow.unop.hom.op value) k.unop.2 =
     ψ.app (op j.unop.1) value j.unop.2
-  have h := congrFun (ψ.naturality_apply arrow.unop.val.op value) k.unop.2
-  change ψ.app (op k.unop.1) (F.map arrow.unop.val.op value) k.unop.2 =
-    ψ.app (op j.unop.1) value (u.map arrow.unop.val k.unop.2) at h
-  simpa only [arrow.unop.property] using h
+  have h := congrFun (ψ.naturality_apply arrow.unop.hom.op value) k.unop.2
+  change ψ.app (op k.unop.1) (F.map arrow.unop.hom.op value) k.unop.2 =
+    ψ.app (op j.unop.1) value (u.map arrow.unop.hom k.unop.2) at h
+  simpa only [arrow.unop.map_val] using h
 
 /-- A costalk transformation induces a map from the fiber by colimit descent. -/
 private def presheafFiberCostalkFrom {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (ψ : F ⟶ u.presheafCostalk.obj E) : u.presheafFiber.obj F ⟶ E :=
-  colimit.desc ((π u).op ⋙ F)
+  colimit.desc ((Elements.π u).op ⋙ F)
     { pt := E
       ι := { app := fun j ↦ TypeCat.ofHom fun value ↦
                ψ.app (op j.unop.1) value j.unop.2

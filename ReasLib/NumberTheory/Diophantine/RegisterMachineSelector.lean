@@ -120,7 +120,7 @@ theorem expDioph_regsBody (P : Program (k + 1)) (N W R : ExpTerm α) :
     ExpDioph.fin_and fun p => by
       by_cases hp : (P.get p).branches = 0
       · exact (ExpDioph.of_eq (s := vS (.inr p)) (t := .const 0)).congr fun u => by
-          simp only [Set.mem_setOf_eq, hvS, ExpTerm.eval]
+          simp only [Set.mem_ofPred_eq, hvS, ExpTerm.eval]
           exact ⟨fun h _ => h, fun h => h hp⟩
       · exact ExpDioph.of_true.congr fun u => by
           simp only [Set.mem_univ, true_iff]
@@ -161,7 +161,7 @@ theorem expDioph_regsBody (P : Program (k + 1)) (N W R : ExpTerm α) :
   have hb : (2 : ℕ) ≤ 2 ^ (W'.eval u * (k + 2) + 1) := by
     calc (2 : ℕ) = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ (W'.eval u * (k + 2) + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, regsBody, GlobalConditionsK, laneMaskAt,
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, regsBody, GlobalConditionsK, laneMaskAt,
     bitMaskAt, geom_succ, hlaneN, hlaneS, hpw, hB, hBn, hvX, hvS, hvRes, hvZres, hvG,
     hW', hN', hR', ExpTerm.eval, ExpTerm.eval_sumTerm]
   constructor
@@ -183,7 +183,7 @@ an exponential Diophantine set of valuations. -/
 theorem expDioph_stepBundle_regs (P : Program (k + 1)) (N W R : ExpTerm α) :
     ExpDioph (StepBundle P N W R) := by
   refine ExpDioph.congr (ExpDioph.ex (expDioph_regsBody P N W R)) fun v => ?_
-  simp only [StepBundle, regsBody, Set.mem_setOf_eq, ExpTerm.eval_map, Sum.elim_comp_inl,
+  simp only [StepBundle, regsBody, Set.mem_ofPred_eq, ExpTerm.eval_map, Sum.elim_comp_inl,
     Sum.elim_inr, show k + 1 + 1 = k + 2 from rfl]
   rw [globalConditionsK_iff P (W.eval v) (N.eval v) (R.eval v)]
   constructor

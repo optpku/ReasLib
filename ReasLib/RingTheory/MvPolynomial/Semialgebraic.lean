@@ -2,14 +2,14 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Data.Finite.Prod
-public import Mathlib.Data.Finite.Sum
-public import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Finite.Prod
+public import Mathlib.Basic.Finite.Sum
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Data.Set.Prod
-public import Mathlib.Data.Sign.Defs
-import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Defs
+import Mathlib.Basic.Sign.Basic
 public import Mathlib.Logic.Equiv.Prod
 
 public section
@@ -270,7 +270,7 @@ private lemma semialgebraicOfSigns {ι α : Type*} [Finite ι] [Finite α]
   have e : (fun a ↦ sign (MvPolynomial.eval x (p a))) =
       (fun a ↦ sign (MvPolynomial.eval y (p a))) :=
     funext fun a ↦ h _ (Set.mem_range_self a)
-  simp only [Set.mem_setOf_eq, e]
+  simp only [Set.mem_ofPred_eq, e]
 
 /-- A finite conjunction of polynomial equations is semialgebraic. -/
 lemma Set.isSemialgebraic_of_equations {ι α : Type*} [Finite ι] [Finite α]
@@ -293,7 +293,7 @@ lemma Set.isSemialgebraic_of_finite_predicates {ι α : Type*} [Finite ι] [Fini
     (family := fun a ↦ {x | P a x}) hP
   refine Set.isSemialgebraic_iff_finite_sign_support.mpr ⟨tests, hFinite, fun x y h ↦ ?_⟩
   have e : (fun a ↦ P a x) = (fun a ↦ P a y) := funext fun a ↦ propext (inv x y h a)
-  simp only [Set.mem_setOf_eq, e]
+  simp only [mem_ofPred_eq, e]
 
 /-- Any propositional combination of two semialgebraic predicates is
 semialgebraic. -/

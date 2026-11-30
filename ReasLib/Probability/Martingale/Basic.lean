@@ -458,13 +458,13 @@ public theorem martingale_withInfinity_of_ae_eq_condExp
   | coe i =>
       cases j using ENat.recTopCoe with
       | top =>
-          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_natCast] using hcond i
       | coe j =>
           have hij' : i ≤ j := by
             simpa using hij
           -- Proof comment: rewrite `X j` using the terminal conditional expectation and then
           -- collapse the nested conditional expectations by the filtration tower property.
-          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using
+          simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_natCast] using
             ((condExp_congr_ae (hcond j).symm).trans
               ((ℱ.condExp_condExp Xinf hij').trans (hcond i)))
 
@@ -501,11 +501,11 @@ public theorem Submartingale.withInfinity_of_ae_le_condExp
     | coe i =>
         cases j using ENat.recTopCoe with
         | top =>
-            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_natCast] using hcond i
         | coe j =>
             have hij' : i ≤ j := by
               simpa using hij
-            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using hX.ae_le_condExp hij'
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_natCast] using hX.ae_le_condExp hij'
   · intro i
     -- Proof comment: the finite slices stay integrable from the original submartingale, and the
     -- terminal slice uses the supplied integrability hypothesis.
@@ -548,11 +548,11 @@ public theorem Supermartingale.withInfinity_of_condExp_ae_le
     | coe i =>
         cases j using ENat.recTopCoe with
         | top =>
-            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_coe] using hcond i
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_top, ENat.recTopCoe_natCast] using hcond i
         | coe j =>
             have hij' : i ≤ j := by
               simpa using hij
-            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_coe] using hX.condExp_ae_le hij'
+            simpa only [Filtration.withInfinity_coe, ENat.recTopCoe_natCast] using hX.condExp_ae_le hij'
   · intro i
     -- Proof comment: integrability is inherited from the finite-time supermartingale and from
     -- the supplied terminal-value integrability.

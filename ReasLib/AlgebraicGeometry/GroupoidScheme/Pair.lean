@@ -107,13 +107,20 @@ noncomputable def toPair {S : Scheme.{u}} (G : GroupoidScheme S) : Hom G (pair G
     change G.t ≫ 𝟙 G.U = prod.lift G.t G.s ≫ prod.fst
     simp [prod.lift_fst]
   map_c := by
+    have comm :
+        (pullback.fst G.s G.t ≫ prod.lift G.t G.s) ≫ (prod.snd : G.U ⨯ G.U ⟶ G.U) =
+          (pullback.snd G.s G.t ≫ prod.lift G.t G.s) ≫ prod.fst := by
+      simpa only [Category.assoc, prod.lift_snd, prod.lift_fst] using
+        (pullback.condition (f := G.s) (g := G.t))
+    change G.c ≫ prod.lift G.t G.s =
+      pullback.lift (f := (prod.snd : G.U ⨯ G.U ⟶ G.U)) (g := prod.fst)
+        (pullback.fst G.s G.t ≫ prod.lift G.t G.s)
+        (pullback.snd G.s G.t ≫ prod.lift G.t G.s) comm ≫ pairComposition G.U
     apply prod.hom_ext
-    · simpa [pair, pairComposition, composableMap, pullback.map, toPreRelation,
-        Scheme.PreRelation.ofHom, Category.assoc, prod.lift_fst, prod.lift_fst_assoc,
-        pullback.lift_fst_assoc] using G.comp_target
-    · simpa [pair, pairComposition, composableMap, pullback.map, toPreRelation,
-        Scheme.PreRelation.ofHom, Category.assoc, prod.lift_snd, prod.lift_snd_assoc,
-        pullback.lift_snd_assoc] using G.comp_source
+    · simp only [pairComposition, Category.assoc, prod.lift_fst, pullback.lift_fst_assoc,
+        G.comp_target]
+    · simp only [pairComposition, Category.assoc, prod.lift_snd, pullback.lift_snd_assoc,
+        G.comp_source]
 
 /-- The object component of the canonical morphism to the pair groupoid is the identity. -/
 theorem toPair_obj {S : Scheme.{u}} (G : GroupoidScheme S) :

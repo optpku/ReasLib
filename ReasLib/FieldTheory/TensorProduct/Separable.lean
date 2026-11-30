@@ -85,9 +85,10 @@ theorem separableToPiAlgHom_bijective [FiniteDimensional F K] [Algebra.IsSeparab
     exact
       ((linearIndependent_algHom_toLinearMap F K L).map' evBasis hevBasis_ker).comp
         e.symm e.symm.injective
-  have hM_unit : IsUnit M := (Matrix.linearIndependent_rows_iff_isUnit).mp hM_rows
+  have hM_unit : IsUnit M := (Matrix.linearIndependent_row_iff_isUnit).mp hM_rows
   have hf_eq : f = Matrix.toLin' M := by
     apply LinearMap.toMatrix'.injective
+    rw [LinearMap.toMatrix'_toLin']
     ext i j
     rw [LinearMap.toMatrix'_apply]
     simp [f, T, S, M, evBasis, separableToPiAlgHom_apply_tmul]

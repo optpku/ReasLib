@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 /-!
@@ -269,6 +271,7 @@ variable {S : Type v} [CommRing S]
 `q`. -/
 def IsRegularInFiberLocalRing (q : PrimeSpectrum S) (R : Type u) [CommRing R] [Algebra R S]
     (fs : List S) : Prop :=
+  letI : Module (fiberLocalRingAt R S q) (fiberLocalRingAt R S q) := Semiring.toModule
   RingTheory.Sequence.IsRegular (fiberLocalRingAt R S q)
     (fs.map (toFiberLocalRingAt R S q))
 

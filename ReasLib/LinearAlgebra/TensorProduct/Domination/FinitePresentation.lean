@@ -224,35 +224,14 @@ theorem exists_later_stage_rTensor_eq_zero
   have hstructure (x : P.diag.obj j ⊗[R] L) :
       ((PU.ι.app j).hom.rTensor L) (ej x) =
         eQ (((P.ι.app j).hom.rTensor L) x) := by
-    induction x using TensorProduct.induction_on with
-    | zero =>
-        calc
-          ((PU.ι.app j).hom.rTensor L) (ej 0) =
-              ((PU.ι.app j).hom.rTensor L) 0 := congrArg _ (map_zero ej)
-          _ = 0 := map_zero _
-          _ = eQ 0 := (map_zero eQ).symm
-          _ = eQ (((P.ι.app j).hom.rTensor L) 0) :=
-            congrArg eQ (map_zero _).symm
+    induction x using TensorProduct.inductionOn with
     | tmul q l => rfl
     | add x₁ x₂ hx₁ hx₂ =>
-        calc
-          ((PU.ι.app j).hom.rTensor L) (ej (x₁ + x₂)) =
-              ((PU.ι.app j).hom.rTensor L) (ej x₁ + ej x₂) :=
-            congrArg _ (map_add ej x₁ x₂)
-          _ = ((PU.ι.app j).hom.rTensor L) (ej x₁) +
-              ((PU.ι.app j).hom.rTensor L) (ej x₂) := map_add _ _ _
-          _ = eQ (((P.ι.app j).hom.rTensor L) x₁) +
-              eQ (((P.ι.app j).hom.rTensor L) x₂) := congrArg₂ (· + ·) hx₁ hx₂
-          _ = eQ (((P.ι.app j).hom.rTensor L) x₁ +
-              ((P.ι.app j).hom.rTensor L) x₂) := (map_add eQ _ _).symm
-          _ = eQ (((P.ι.app j).hom.rTensor L) (x₁ + x₂)) :=
-            congrArg eQ (map_add _ _ _).symm
+        simp only [map_add]
+        exact (((PU.ι.app j).hom.rTensor L).map_add (ej x₁) (ej x₂)).trans
+          (congrArg₂ (· + ·) hx₁ hx₂)
   have haU : ((PU.ι.app j).hom.rTensor L) aU = 0 := by
-    calc
-      ((PU.ι.app j).hom.rTensor L) aU =
-          eQ (((P.ι.app j).hom.rTensor L) a) := hstructure a
-      _ = eQ 0 := congrArg eQ ha
-      _ = 0 := map_zero eQ
+    exact (hstructure a).trans ((congrArg eQ ha).trans eQ.map_zero)
   obtain ⟨j', t, ht⟩ :=
     exists_later_stage_rTensor_eq_zero_sameUniverse (L := L) PU haU
   letI : Module RU (P.diag.obj j') := (PU.diag.obj j').isModule
@@ -261,30 +240,12 @@ theorem exists_later_stage_rTensor_eq_zero
   have htransition (x : P.diag.obj j ⊗[R] L) :
       ej' (((P.diag.map t).hom.rTensor L) x) =
         ((PU.diag.map t).hom.rTensor L) (ej x) := by
-    induction x using TensorProduct.induction_on with
-    | zero =>
-        calc
-          ej' (((P.diag.map t).hom.rTensor L) 0) = ej' 0 :=
-            congrArg ej' (map_zero _)
-          _ = 0 := map_zero ej'
-          _ = ((PU.diag.map t).hom.rTensor L) 0 := (map_zero _).symm
-          _ = ((PU.diag.map t).hom.rTensor L) (ej 0) :=
-            congrArg _ (map_zero ej).symm
+    induction x using TensorProduct.inductionOn with
     | tmul q l => rfl
     | add x₁ x₂ hx₁ hx₂ =>
-        calc
-          ej' (((P.diag.map t).hom.rTensor L) (x₁ + x₂)) =
-              ej' (((P.diag.map t).hom.rTensor L) x₁ +
-                ((P.diag.map t).hom.rTensor L) x₂) :=
-            congrArg ej' (map_add _ _ _)
-          _ = ej' (((P.diag.map t).hom.rTensor L) x₁) +
-              ej' (((P.diag.map t).hom.rTensor L) x₂) := map_add ej' _ _
-          _ = ((PU.diag.map t).hom.rTensor L) (ej x₁) +
-              ((PU.diag.map t).hom.rTensor L) (ej x₂) := congrArg₂ (· + ·) hx₁ hx₂
-          _ = ((PU.diag.map t).hom.rTensor L) (ej x₁ + ej x₂) :=
-            (map_add _ _ _).symm
-          _ = ((PU.diag.map t).hom.rTensor L) (ej (x₁ + x₂)) :=
-            congrArg _ (map_add ej x₁ x₂).symm
+        simp only [map_add]
+        exact (congrArg₂ (· + ·) hx₁ hx₂).trans
+          (((PU.diag.map t).hom.rTensor L).map_add (ej x₁) (ej x₂)).symm
   refine ⟨j', t, ?_⟩
   have hzero : ej' (((P.diag.map t).hom.rTensor L) a) = 0 :=
     (htransition a).trans ht
@@ -371,17 +332,14 @@ private theorem dominates_iff_forall_finitePresentation_sameUniverse
     have htransition (z : A ⊗[S] P.diag.obj j) :
         ((P.ι.app j').hom.lTensor A) (((P.diag.map e).hom.lTensor A) z) =
           ((P.ι.app j).hom.lTensor A) z := by
-      induction z using TensorProduct.induction_on with
-      | zero => rfl
+      induction z using TensorProduct.inductionOn with
       | tmul a q =>
           change a ⊗ₜ[S] ((P.ι.app j').hom ((P.diag.map e).hom q)) =
             a ⊗ₜ[S] ((P.ι.app j).hom q)
           rw [← LinearMap.comp_apply, hleg]
-          rfl
       | add z₁ z₂ hz₁ hz₂ =>
           simp only [map_add]
           rw [hz₁, hz₂]
-          rfl
     have hyj'_map : ((P.ι.app j').hom.lTensor A) yj' = y := by
       rw [← hyj]
       exact htransition yj
@@ -428,8 +386,7 @@ private theorem uliftMap_rTensor_apply
         ((uliftMap f).rTensor Q a) =
       (f.rTensor Q)
         (((ULift.moduleEquiv : ULift.{z} A ≃ₗ[S] A).rTensor Q) a) := by
-  induction a using TensorProduct.induction_on with
-  | zero => simp
+  induction a using TensorProduct.inductionOn with
   | tmul m q => rfl
   | add a₁ a₂ ha₁ ha₂ => simp only [map_add, ha₁, ha₂]
 
@@ -472,14 +429,12 @@ theorem Dominates.iff_forall_finitePresentation
         (M := M') (N := Q) (fun _ _ => rfl) (fun _ _ => rfl)
       have hf_base (y : M ⊗[R] Q) :
           eN ((f.rTensor Q) y) = (fU.rTensor Q) (eM y) := by
-        induction y using TensorProduct.induction_on with
-        | zero => simp
+        induction y using TensorProduct.inductionOn with
         | tmul m q => rfl
         | add y₁ y₂ hy₁ hy₂ => simp only [map_add, hy₁, hy₂]
       have hg_base (y : M ⊗[R] Q) :
           eM' ((g.rTensor Q) y) = (gU.rTensor Q) (eM y) := by
-        induction y using TensorProduct.induction_on with
-        | zero => simp
+        induction y using TensorProduct.inductionOn with
         | tmul m q => rfl
         | add y₁ y₂ hy₁ hy₂ => simp only [map_add, hy₁, hy₂]
       intro y hy
@@ -569,14 +524,12 @@ theorem Dominates.iff_forall_finitePresentation
       (M := M') (N := Q) (fun _ _ => rfl) (fun _ _ => rfl)
     have hf_base (a : M ⊗[R] Q) :
         eN ((f.rTensor Q) a) = (fU.rTensor Q) (eM a) := by
-      induction a using TensorProduct.induction_on with
-      | zero => simp
+      induction a using TensorProduct.inductionOn with
       | tmul m q => rfl
       | add a₁ a₂ ha₁ ha₂ => simp only [map_add, ha₁, ha₂]
     have hg_base (a : M ⊗[R] Q) :
         eM' ((g.rTensor Q) a) = (gU.rTensor Q) (eM a) := by
-      induction a using TensorProduct.induction_on with
-      | zero => simp
+      induction a using TensorProduct.inductionOn with
       | tmul m q => rfl
       | add a₁ a₂ ha₁ ha₂ => simp only [map_add, ha₁, ha₂]
     have hfyU : (fU.rTensor Q) (eM y) = 0 := by

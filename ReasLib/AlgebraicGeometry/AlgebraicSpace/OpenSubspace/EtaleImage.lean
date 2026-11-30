@@ -53,22 +53,28 @@ private theorem etale_of_factorization {S : Scheme.{u}} {X : AlgebraicSpace S} {
     (X' : OpenSubspace X) {f' : ofOver U ⟶ X'.X} (hfac : f' ≫ X'.ι = f) :
     (MorphismProperty.over (@Etale)).presheaf f' := by
   letI := inclusion_presheaf_mono X'
-  letI : (MorphismProperty.over (@Etale) (X := S)).RespectsIso := by
-    rw [MorphismProperty.over_eq_inverseImage]
-    infer_instance
   have hfac' : CategoryStruct.comp (obj := (Over S)ᵒᵖ ⥤ Type u) f' X'.ι = f := hfac
-  apply MorphismProperty.relative.of_exists
+  refine ⟨?_, ?_⟩
   intro T p
   have hpb := hf.rep.isPullback (p ≫ X'.ι)
   have hcomm : hf.rep.fst (p ≫ X'.ι) ≫ f' =
       yoneda.map (hf.rep.snd (p ≫ X'.ι)) ≫ p := by
     apply (cancel_mono (C := (Over S)ᵒᵖ ⥤ Type u) X'.ι).mp
-    simpa only [Category.assoc, hfac'] using hpb.w
-  refine ⟨hf.rep.pullback (p ≫ X'.ι), hf.rep.fst (p ≫ X'.ι),
-    hf.rep.snd (p ≫ X'.ι), ?_, hf.property_snd (p ≫ X'.ι)⟩
+    exact (Category.assoc (obj := (Over S)ᵒᵖ ⥤ Type u)
+      (hf.rep.fst (p ≫ X'.ι)) f' X'.ι).trans <|
+        (congrArg (fun g ↦ hf.rep.fst (p ≫ X'.ι) ≫ g) hfac').trans <|
+          hpb.w.trans (Category.assoc (obj := (Over S)ᵒᵖ ⥤ Type u)
+            (yoneda.map (hf.rep.snd (p ≫ X'.ι))) p X'.ι).symm
+  refine ⟨hf.rep.pullback (p ≫ X'.ι), hf.rep.snd (p ≫ X'.ι),
+    hf.rep.fst (p ≫ X'.ι), ?_⟩
   have hbase : IsPullback p (𝟙 (yoneda.obj T)) X'.ι (p ≫ X'.ι) :=
     IsPullback.of_vert_isIso_mono ⟨by simp⟩
   exact IsPullback.of_bot (by simpa only [Category.comp_id, hfac'] using hpb) hcomm hbase
+  intro T V p fst snd h
+  have hbase : IsPullback p (𝟙 (yoneda.obj T)) X'.ι (p ≫ X'.ι) :=
+    IsPullback.of_vert_isIso_mono ⟨by simp⟩
+  apply hf.property (p ≫ X'.ι) fst snd
+  simpa only [Category.comp_id, hfac'] using h.paste_vert hbase
 
 end OpenSubspace
 

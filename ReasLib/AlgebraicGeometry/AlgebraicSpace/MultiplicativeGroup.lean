@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
 /-! The multiplicative group over an algebraic space and its global-unit points. -/
 

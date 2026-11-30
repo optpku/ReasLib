@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Data.EReal.Function
 import ReasLib.Analysis.Convex.Function

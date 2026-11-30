@@ -32,14 +32,15 @@ theorem specMap_mapOfSpec
     (f : X ⟶ Spec (CommRingCat.of K)) (x : X) :
     Spec.map (CommRingCat.ofHom (mapOfSpec f x)) =
       X.fromSpecResidueField x ≫ f := by
+  letI : (f x).asIdeal.IsPrime := (f x).isPrime
   rw [show CommRingCat.ofHom (mapOfSpec f x) =
       CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField) ≫
         (Scheme.Spec.residueFieldIso (CommRingCat.of K) (f x)).inv ≫
         f.residueFieldMap x by
       rfl]
   rw [Spec.map_comp, Spec.map_comp, Category.assoc,
-    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (CommRingCat.of K) (f x)]
+  exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x
 
 /-- Over an algebraically closed field, a closed point with algebraic residue field admits a
 section of the structure morphism whose closed point maps to the given point. -/
@@ -72,6 +73,6 @@ theorem exists_section_through_closedPoint_of_isAlgClosed
       _ = 𝟙 _ := by
         rw [← Spec.map_comp, Iso.inv_hom_id, Spec.map_id]
   · change X.left.fromSpecResidueField x.1 (Spec.map e.hom (IsLocalRing.closedPoint K)) = x.1
-    rw [Spec_closedPoint, Scheme.fromSpecResidueField_apply]
+    exact X.left.fromSpecResidueField_apply x.1 _
 
 end AlgebraicGeometry.Scheme.Hom.ResidueField

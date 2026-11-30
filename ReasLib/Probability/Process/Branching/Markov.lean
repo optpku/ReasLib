@@ -175,7 +175,7 @@ private lemma branchingHistoryTuple_comap_le_offspringPast
   have hmeas :
       Measurable[offspringPast Y n] (branchingHistoryTuple x Y n) := by
     -- Proof comment: each coordinate of the history tuple is one earlier branching generation.
-    refine @measurable_pi_lambda Ω (Fin (n + 1)) (fun _ ↦ ℕ)
+    refine @Measurable.of_eval Ω (Fin (n + 1)) (fun _ ↦ ℕ)
       (offspringPast Y n) (fun _ ↦ inferInstance) _ fun i ↦ ?_
     exact branchingProcess_measurable_offspringPast x Y (Nat.le_of_lt_succ i.2)
   simpa using hmeas.comap_le
@@ -195,7 +195,7 @@ private lemma offspringRowPrefix_comap_le_currentOffspringPrefixSpace
       Measurable[currentOffspringPrefixSpace Y n m] (offspringRowPrefix Y n m) := by
     -- Proof comment: each coordinate of the prefix tuple is one of the generators of the current
     -- row prefix sigma-algebra.
-    refine @measurable_pi_lambda Ω (Fin m) (fun _ ↦ ℕ)
+    refine @Measurable.of_eval Ω (Fin m) (fun _ ↦ ℕ)
       (currentOffspringPrefixSpace Y n m) (fun _ ↦ inferInstance) _ fun i ↦ ?_
     exact Measurable.of_comap_le <| le_iSup_of_le (n, i) <| le_iSup_of_le (by simp [i.2]) le_rfl
   simpa using hmeas.comap_le
@@ -382,7 +382,7 @@ private lemma branchingHistoryTuple_rowSumPairMap_singleton
   have hU_meas : Measurable U := by
     -- Proof comment: the row sum is a measurable function of the measurable finite row prefix.
     have hprefix_meas : Measurable (offspringRowPrefix Y n m) := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       exact hY_meas n i
     exact
       (measurable_of_countable (fun f : Fin m → ℕ ↦ ∑ i : Fin m, f i)).comp hprefix_meas
@@ -457,7 +457,7 @@ private lemma branchingHistoryTuple_nextPairMap_eq_compProd
     have hrow_meas : Measurable row := by
       -- Proof comment: `row` is the measurable row sum for the fixed terminal population `h`.
       have hprefix : Measurable (offspringRowPrefix Y n (h (Fin.last n))) :=
-        measurable_pi_lambda _ fun i ↦ hY_meas n i
+        Measurable.of_eval fun i ↦ hY_meas n i
       exact (measurable_of_countable (fun f : Fin (h (Fin.last n)) → ℕ ↦ ∑ i, f i)).comp hprefix
     exact hH_meas.prodMk hrow_meas
   have hprod_meas : MeasurableSet ({h} ×ˢ ({y} : Set ℕ)) :=
@@ -513,7 +513,7 @@ private lemma branchingProcess_condDistrib_historyTuple_eq_transitionKernel
     simpa [μ, H, next, κ] using
       branchingHistoryTuple_nextPairMap_eq_compProd P q x Y hY_meas hY_indep hY_law n
   have hcond : condDistrib next H μ =ᵐ[μ.map H] κ :=
-    condDistrib_ae_eq_of_measure_eq_compProd H hnext_meas.aemeasurable hpair
+    condDistrib_ae_eq_of_measure_eq_compProd hH_meas.aemeasurable hnext_meas.aemeasurable hpair
   exact hcond.trans <| Filter.Eventually.of_forall hκ_apply
 
 /-- For an arbitrary deterministic start and measurable, jointly independent offspring

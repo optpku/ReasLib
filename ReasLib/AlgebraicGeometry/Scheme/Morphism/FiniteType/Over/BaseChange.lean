@@ -8,6 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Locally finite type objects under base change
 

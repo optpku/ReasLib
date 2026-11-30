@@ -168,7 +168,7 @@ instance instCompactSpace_relationOver (k : Type u) [Field k] :
   haveI : IsAffine (relationOver k).left := by
     refine @IsAffine.of_isIso _ _
       (PreservesCoproduct.iso (Over.forget (base k)) (relationComponent k)).hom
-      (by infer_instance) ?_
+      (Iso.isIso_hom (PreservesCoproduct.iso (Over.forget (base k)) (relationComponent k))) ?_
     change IsAffine (∐ fun i : relationIndex ↦ (relationComponent k i).left)
     infer_instance
   infer_instance

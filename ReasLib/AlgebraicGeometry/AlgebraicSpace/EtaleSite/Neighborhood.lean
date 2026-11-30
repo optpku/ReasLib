@@ -9,6 +9,7 @@ module
 public import Mathlib.CategoryTheory.Elements
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.CategoryTheory.CategoryOfElements.Section
 
 /-!
 # Small étale neighborhoods of a geometric point
@@ -139,7 +140,7 @@ theorem overHom_fac {V U : SmallEtaleNeighborhood xbar} (f : Hom V U) :
 preserving the selected lifts. -/
 def of {V U : SmallEtaleNeighborhood xbar} (f : V.toSite ⟶ U.toSite)
     (hf : V.overHom ≫ f.left = U.overHom) : Hom V U :=
-  CategoryOfElements.homMk V U f (CategoryTheory.CostructuredArrow.hom_ext _ _ hf)
+  Functor.Elements.homOfMap V U f (CategoryTheory.CostructuredArrow.hom_ext _ _ hf)
 
 /-- The underlying scheme map of the neighborhood morphism constructed by `of` is the scheme
 map of the supplied site morphism. -/

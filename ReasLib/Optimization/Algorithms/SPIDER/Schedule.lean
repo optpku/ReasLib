@@ -22,7 +22,7 @@ theorem refreshPeriod_coe (K : ℕ) (hK : 2 ≤ K) :
     exact_mod_cast (show 0 < K by omega)
   have hceil : 0 < Nat.ceil (Real.sqrt K) :=
     Nat.ceil_pos.mpr (Real.sqrt_pos.2 hKReal)
-  rw [refreshPeriod, Nat.toPNat'_coe, if_pos hceil]
+  rw [refreshPeriod, Nat.toPNat'_coe, ite_eq_left hceil]
 
 /-- The SPIDER refresh batch size `B = K`, represented as a positive natural. -/
 @[expose] def refreshBatchSize (K : ℕ) : ℕ+ :=
@@ -33,7 +33,7 @@ theorem refreshBatchSize_coe (K : ℕ) (hK : 2 ≤ K) :
     (refreshBatchSize K : ℕ) = K := by
   have hKPos : 0 < K := by
     omega
-  rw [refreshBatchSize, Nat.toPNat'_coe, if_pos hKPos]
+  rw [refreshBatchSize, Nat.toPNat'_coe, ite_eq_left hKPos]
 
 /-- The positive SPIDER inner batch size is the maximum of one and the ceiling of
 twice the error-step weight times the squared mean-square Lipschitz constant and

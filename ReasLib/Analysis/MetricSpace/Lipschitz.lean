@@ -146,7 +146,7 @@ public theorem Metric.exists_lipschitzWith_cutoff {E : Type u} [PseudoMetricSpac
   refine ⟨fun x ↦ (ρ x : ℝ), ?_, ?_, ?_, ?_⟩
   · change LipschitzWith ε.toNNReal⁻¹ (NNReal.toReal ∘ ⇑(thickenedIndicator hε A))
     simpa only [one_mul] using
-      (NNReal.isometry_coe.lipschitz.comp (lipschitzWith_thickenedIndicator hε A))
+      (NNReal.isometry_coe.lipschitzWith.comp (lipschitzWith_thickenedIndicator hε A))
   · intro x _
     constructor
     · exact_mod_cast (show (0 : NNReal) ≤ ρ x from bot_le)

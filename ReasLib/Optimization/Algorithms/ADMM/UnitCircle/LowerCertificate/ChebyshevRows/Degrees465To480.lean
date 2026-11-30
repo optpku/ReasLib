@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Int.Notation
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

@@ -61,7 +61,7 @@ private theorem discreteMatrixKernel_flow [Countable E]
   rw [← lintegral_indicator hA, MeasureTheory.lintegral_countable']
   refine tsum_congr fun x ↦ ?_
   by_cases hx : x ∈ A
-  · rw [if_pos hx, Set.indicator_of_mem hx]
+  · rw [ite_eq_left hx, Set.indicator_of_mem hx]
     rw [discreteMatrixKernel_apply, Measure.sum_apply _ hB]
     have hmul :
         ∑' y : E, (if y ∈ B then p x y else 0) * π ({x} : Set E) =
@@ -73,7 +73,7 @@ private theorem discreteMatrixKernel_flow [Countable E]
       by_cases hy : y ∈ B <;> simp [Measure.smul_apply, hy]
     rw [hdirac]
     simpa [mul_comm, mul_left_comm, mul_assoc] using hmul.symm
-  · rw [if_neg hx, Set.indicator_of_notMem hx, zero_mul]
+  · rw [ite_eq_right hx, Set.indicator_of_notMem hx, zero_mul]
 
 /-- On a countable discrete space, singleton detailed balance for a matrix implies setwise
 reversibility of its kernel. -/
@@ -97,7 +97,7 @@ theorem discreteMatrixKernel_isReversible_of_detailedBalance [Countable E]
     -- Proof comment: detailed balance identifies the reversed edge weight with the forward one.
     refine tsum_congr fun y ↦ ?_
     by_cases hy : y ∈ B
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       refine tsum_congr fun x ↦ ?_
       by_cases hx : x ∈ A <;> simp [flowTerm, hx, hy, hbal y x]
     · simp [flowTerm, hy]

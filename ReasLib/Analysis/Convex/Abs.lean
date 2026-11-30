@@ -43,7 +43,7 @@ half-spaces given by `t ≥ x` and `t ≥ -x` in the real plane. -/
 theorem abs_epigraph_eq_inter_halfspaces :
     {p : ℝ × ℝ | |p.1| ≤ p.2} = {p : ℝ × ℝ | p.2 ≥ p.1} ∩ {p : ℝ × ℝ | p.2 ≥ -p.1} := by
   ext p
-  simpa only [Set.mem_setOf_eq, Set.mem_inter_iff] using
+  simpa only [Set.mem_ofPred_eq, Set.mem_inter_iff] using
     (abs_le' : |p.1| ≤ p.2 ↔ p.1 ≤ p.2 ∧ -p.1 ≤ p.2)
 
 end Real

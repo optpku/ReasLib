@@ -40,21 +40,17 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 private noncomputable def smallPhRelocalizationSiteIso :
     smallEtalePullback f ⋙ relocalizationFunctor (𝟙 X) ≅
       relocalizationFunctor (𝟙 Y) ⋙ Over.pullback f :=
-  (Functor.associator (smallEtalePullback f)
-      (MorphismProperty.Over.forget (@Etale) ⊤ X) (Over.map (𝟙 X))).symm ≪≫
-    Functor.isoWhiskerRight
-      (MorphismProperty.Over.pullbackCompForgetIso (P := @Etale) (Q := ⊤) f)
-      (Over.map (𝟙 X)) ≪≫
-    Functor.associator
-      (MorphismProperty.Over.forget (@Etale) ⊤ Y) (Over.pullback f) (Over.map (𝟙 X)) ≪≫
-    Functor.isoWhiskerLeft (MorphismProperty.Over.forget (@Etale) ⊤ Y)
-      (Functor.isoWhiskerLeft (Over.pullback f) (Over.mapId X) ≪≫
-        Functor.rightUnitor (Over.pullback f)) ≪≫
-    Functor.isoWhiskerLeft (MorphismProperty.Over.forget (@Etale) ⊤ Y)
-      ((Functor.leftUnitor (Over.pullback f)).symm ≪≫
-        Functor.isoWhiskerRight (Over.mapId Y).symm (Over.pullback f)) ≪≫
-    (Functor.associator (MorphismProperty.Over.forget (@Etale) ⊤ Y)
-      (Over.map (𝟙 Y)) (Over.pullback f)).symm
+  let forget (Z : Scheme.{u}) := Scheme.Etale.forget Z
+  Iso.symm <|
+    Functor.associator (forget Y) (Over.map (𝟙 Y)) (Over.pullback f) ≪≫
+      Functor.isoWhiskerLeft (forget Y)
+        (Functor.isoWhiskerRight (Over.mapId Y) (Over.pullback f) ≪≫
+          Functor.leftUnitor (Over.pullback f)) ≪≫
+      (show forget Y ⋙ Over.pullback f ≅ smallEtalePullback f ⋙ forget X from
+        Iso.refl _) ≪≫
+      Functor.isoWhiskerLeft (smallEtalePullback f)
+        ((Functor.rightUnitor (forget X)).symm ≪≫
+          Functor.isoWhiskerLeft (forget X) (Over.mapId X).symm)
 
 section TypeSheaves
 

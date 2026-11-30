@@ -65,7 +65,7 @@ structure LiftedRelation (g : RingHom.SquareZeroExtension.Generator f)
       MvPolynomial.C g.element * factor
   /-- Every coefficient of the original relation lies in the intrinsic kernel annihilator. -/
   coefficient_mem_annihilator (j : σ) (d : ι →₀ ℕ) :
-    MvPolynomial.coeff d (coefficient j) ∈
+    (coefficient j).coeff d ∈
       RingHom.SquareZeroExtension.kernelAnnihilator f
 
 namespace LiftedRelation

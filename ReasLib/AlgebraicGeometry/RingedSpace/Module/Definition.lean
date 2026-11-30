@@ -78,11 +78,13 @@ noncomputable abbrev pushforward :
     X.Modules ⥤ Y.Modules :=
   SheafOfModules.pushforward (toRingCatSheafHom f)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Inverse image of module sheaves along a morphism of ringed spaces. -/
 noncomputable abbrev pullback :
     Y.Modules ⥤ X.Modules :=
   SheafOfModules.pullback (toRingCatSheafHom f)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical adjunction from pullback to pushforward of module sheaves
 along a morphism of ringed spaces. -/
 noncomputable abbrev pullbackPushforwardAdjunction :

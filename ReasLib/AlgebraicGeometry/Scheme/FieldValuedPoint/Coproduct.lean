@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Field-valued points of arbitrary scheme coproducts
 
@@ -53,7 +55,7 @@ def fibreBranchPoint (t : Over.mk point ⟶ Over.mk (Sigma.desc p)) :
     change q ≫ p (fibreBranch Y p point t) = point
     calc
       q ≫ p (fibreBranch Y p point t) =
-          q ≫ (Sigma.ι Y (fibreBranch Y p point t) ≫ Sigma.desc p) := by rw [Sigma.ι_desc]
+          q ≫ (Sigma.ι Y (fibreBranch Y p point t) ≫ Sigma.desc p) := by rw [Sigma.ι_comp_desc]
       _ = t.left ≫ Sigma.desc p := by rw [← Category.assoc, IsOpenImmersion.lift_fac]
       _ = point := Over.w t)
 

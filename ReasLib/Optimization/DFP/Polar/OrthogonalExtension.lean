@@ -176,11 +176,11 @@ theorem no_holder_initial_orthogonalSum {ι κ : Type*} [Fintype ι] [Fintype κ
   intro x hx y hy
   have hx' : EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f (leftEmbedding x) ≤
       EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f (leftEmbedding (κ := κ) x₀) := by
-    simpa only [Set.mem_setOf_eq, leftEmbedding_apply,
+    simpa only [Set.mem_ofPred_eq, leftEmbedding_apply,
       EuclideanSpace.OrthogonalSum.Gradient.objective_inl] using hx
   have hy' : EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f (leftEmbedding y) ≤
       EuclideanSpace.OrthogonalSum.Gradient.objective (κ := κ) f (leftEmbedding (κ := κ) x₀) := by
-    simpa only [Set.mem_setOf_eq, leftEmbedding_apply,
+    simpa only [Set.mem_ofPred_eq, leftEmbedding_apply,
       EuclideanSpace.OrthogonalSum.Gradient.objective_inl] using hy
   have hbound := hholder (leftEmbedding x) hx' (leftEmbedding y) hy'
   have hrestriction := EuclideanSpace.OrthogonalSum.Gradient.norm_hessian_sub_le_objective
@@ -206,9 +206,9 @@ theorem no_holder_initial_isometric
   refine ⟨C, hC, ?_⟩
   intro x hx y hy
   have hx' : (f ∘ Q) (Q.symm x) ≤ (f ∘ Q) (Q.symm x₀) := by
-    simpa only [Set.mem_setOf_eq, Function.comp_apply, Q.apply_symm_apply] using hx
+    simpa only [Set.mem_ofPred_eq, Function.comp_apply, Q.apply_symm_apply] using hx
   have hy' : (f ∘ Q) (Q.symm y) ≤ (f ∘ Q) (Q.symm x₀) := by
-    simpa only [Set.mem_setOf_eq, Function.comp_apply, Q.apply_symm_apply] using hy
+    simpa only [Set.mem_ofPred_eq, Function.comp_apply, Q.apply_symm_apply] using hy
   have hbound := hholder (Q.symm x) hx' (Q.symm y) hy'
   simpa only [hessian_isometric_sub_norm hf Q, Q.apply_symm_apply, ← map_sub,
     Q.symm.norm_map] using hbound
@@ -520,7 +520,7 @@ theorem clusterSet_isometric_embedding
     [NormedAddCommGroup F] [NormedSpace ℝ F] (i : E →ₗᵢ[ℝ] F) (u : ℕ → E) :
     {z | MapClusterPt z atTop (i ∘ u)} = i '' {x | MapClusterPt x atTop u} := by
   ext z
-  simpa only [Set.mem_image, Set.mem_setOf_eq] using cluster_isometric_embedding i u z
+  simpa only [Set.mem_image, Set.mem_ofPred_eq] using cluster_isometric_embedding i u z
 
 /-- the initial level
 of a supplied canonical DFP iteration in any finite Euclidean dimension. -/
@@ -933,7 +933,7 @@ theorem counterexampleProperties_of_planar {ε c₁ c₂ : ℝ}
   · exact h.unique_minimizer
   · rw [LinearIsometry.coe_id, Set.image_id]
     ext x
-    simpa only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right] using h.cluster x
+    simpa only [Set.mem_ofPred_eq, Metric.mem_sphere, dist_zero_right] using h.cluster x
   · intro β hβ
     rw [initialLevelSet_eq_planar]
     exact h.no_holder_initial β hβ

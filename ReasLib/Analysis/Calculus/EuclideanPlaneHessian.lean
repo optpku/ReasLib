@@ -15,6 +15,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.Normed.Lp.Matrix
 
 public section

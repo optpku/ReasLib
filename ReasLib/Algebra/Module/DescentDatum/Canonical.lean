@@ -58,10 +58,12 @@ noncomputable def canonicalModuleIso (M : ModuleCat.{u} R) :
             (ModuleCat.extendScalars (algebraMap R A)).obj M := e.toAddEquiv
         intro a x
         change e' (a • x) = a • e' x
-        induction x using TensorProduct.induction_on with
-        | zero => simp
-        | add x y hx hy => simp only [smul_add, map_add, hx, hy]
-        | tmul m b => rfl }
+        refine TensorProduct.inductionOn
+          (motive := fun y => e' (a • y) = a • e' y) x ?_ ?_
+        · intro m b
+          rfl
+        · intro x y hx hy
+          simp only [smul_add, map_add, hx, hy] }
   eA.toModuleIso
 
 /-- The normalization isomorphism sends `m ⊗ₜ a` to `a ⊗ₜ m`. -/

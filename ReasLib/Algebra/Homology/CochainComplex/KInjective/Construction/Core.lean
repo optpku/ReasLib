@@ -21,6 +21,10 @@ public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 public import ReasLib.CategoryTheory.Subobject.Cardinal
 public import ReasLib.Algebra.Homology.CochainComplex.KInjective.FunctorialResolution
 
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ColimCoyoneda
+import Mathlib.CategoryTheory.Preadditive.Injective.LiftingProperties
+
 /-! # Actual tests for unbounded K-injective replacement
 
 The uniform bound is computed from the supplied Grothendieck category's actual separator.

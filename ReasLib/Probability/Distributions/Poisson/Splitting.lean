@@ -180,7 +180,7 @@ theorem measure_poissonizedMultinomialCount_eq
   let prefixTuple : (ℕ → Fin m) → Fin n → Fin m := fun y j ↦ y j
   let count : (Fin n → Fin m) → Fin m → ℕ := Fin.wordHistogram
   have hprefix : Measurable prefixTuple :=
-    measurable_pi_lambda _ fun j ↦ measurable_pi_apply (j : ℕ)
+    Measurable.of_eval fun j ↦ measurable_pi_apply (j : ℕ)
   have hindep : IndepFun L (multinomialCount (fun j : Fin n ↦ Y j)) P := by
     change IndepFun (id ∘ L) ((count ∘ prefixTuple) ∘ fun ω n ↦ Y n ω) P
     exact hLY.comp measurable_id ((measurable_of_finite count).comp hprefix)
@@ -211,7 +211,7 @@ theorem hasLaw_poissonizedMultinomialCount_pi_poisson
     refine (hL.aemeasurable.nullMeasurableSet_preimage (measurableSet_singleton _)).inter ?_
     let n := ∑ i, k i
     have htuple : AEMeasurable (fun ω (j : Fin n) ↦ Y j ω) P :=
-      aemeasurable_pi_lambda _ fun j ↦ (h_law j).aemeasurable
+      AEMeasurable.of_eval fun j ↦ (h_law j).aemeasurable
     have hcount : AEMeasurable (multinomialCount (fun j : Fin n ↦ Y j)) P :=
       (measurable_of_finite (Fin.wordHistogram (n := n) (m := m))).aemeasurable.comp_aemeasurable
         htuple
@@ -307,15 +307,24 @@ private theorem poissonSplitSingletonMass_eq_binomial
     (lam1 lam2 : ℝ≥0) {n k : ℕ} (hk : k ≤ n) :
     poissonMeasure lam1 ({k} : Set ℕ) * poissonMeasure lam2 ({n - k} : Set ℕ) =
       poissonMeasure (lam1 + lam2) ({n} : Set ℕ) *
-        PMF.binomial (lam1 / (lam1 + lam2)) (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n
-          (Fin.ofNat (n + 1) k) := by
+        binomial n
+          ⟨((lam1 / (lam1 + lam2) : ℝ≥0) : ℝ), NNReal.coe_nonneg _,
+            by
+              exact_mod_cast
+                (div_le_one_of_le₀ (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le))
+                  (show 0 ≤ lam1 + lam2 from bot_le))⟩ {k} := by
   let q : ℝ≥0 := lam1 / (lam1 + lam2)
   have hq : q ≤ 1 :=
     div_le_one_of_le₀ (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) bot_le
-  let p : PMF (Fin 2) := PMF.binomial q hq 1
+  let p : Set.Icc (0 : ℝ) 1 := ⟨(q : ℝ), NNReal.coe_nonneg q, by exact_mod_cast hq⟩
+  change poissonMeasure lam1 {k} * poissonMeasure lam2 {n - k} =
+    poissonMeasure (lam1 + lam2) {n} * binomial n p {k}
+  let weights : Fin 2 → ℝ≥0 := ![1 - q, q]
   let counts : Fin 2 → ℕ := ![n - k, k]
-  have hmass := poissonMultinomialMass_eq_prodPoissonMass (α := lam1 + lam2) p counts
+  have hweights : ∑ i, weights i = 1 := by
+    simpa [weights, Fin.sum_univ_two] using tsub_add_cancel_of_le hq
+  have hmass :=
+    poisson_multinomial_real_mass_eq_prod (α := lam1 + lam2) weights hweights counts
   have hsum_counts : ∑ i, counts i = n := by
     -- Proof comment: the two-cell count vector records `n - k` failures and `k` successes.
     simp [counts, hk]
@@ -364,43 +373,24 @@ private theorem poissonSplitSingletonMass_eq_binomial
         rw [tsub_eq_iff_eq_add_of_le hq]
         simpa [add_comm] using htotal.symm
       rw [hcomp, mul_div_cancel₀ _ hsum]
-  have hp0 : p 0 = 1 - q := by
-    -- Proof comment: the first binomial atom for one trial is the failure mass `1 - q`.
-    simpa only [p, pow_one] using (PMF.binomial_apply_zero q hq 1)
-  have hp1 : p 1 = q := by
-    -- Proof comment: the second binomial atom for one trial is the success mass `q`.
-    simpa [p] using (PMF.binomial_apply_last q hq 1)
-  have hp0nn : (p 0).toNNReal = 1 - q := by
-    rw [hp0]
-    simp
-  have hp1nn : (p 1).toNNReal = q := by
-    rw [hp1]
-    simp
-  have hbin :
-      PMF.binomial q hq n (Fin.ofNat (n + 1) k) =
-        (q : ENNReal) ^ k * (1 - (q : ENNReal)) ^ (n - k) * (n.choose k : ENNReal) := by
-    -- The bound on `k` identifies the finite index with `k` without modular wraparound.
-    rw [PMF.binomial_apply, Fin.val_last,
-      Fin.ofNat_eq_cast, Fin.val_natCast, Nat.mod_eq_of_lt (Nat.lt_succ_of_le hk)]
   have hmass' :
-      poissonMeasure lam1 ({k} : Set ℕ) * poissonMeasure lam2 ({n - k} : Set ℕ) =
-        (q : ENNReal) ^ k *
-          ((n.choose k : ENNReal) * ((1 - (q : ENNReal)) ^ (n - k) *
-            poissonMeasure (lam1 + lam2) ({n} : Set ℕ))) := by
-    -- Specialize the Poisson–multinomial factorization to counts `(n - k, k)`.
-    simpa [counts, hp0, hp1, hp0nn, hp1nn, hsum_counts, hmulti, hqmul, hcomul,
-      Fin.prod_univ_two, Fin.sum_univ_two, mul_assoc, mul_left_comm, mul_comm] using hmass.symm
-  calc
-    poissonMeasure lam1 ({k} : Set ℕ) * poissonMeasure lam2 ({n - k} : Set ℕ)
-      = (q : ENNReal) ^ k *
-          ((n.choose k : ENNReal) * ((1 - (q : ENNReal)) ^ (n - k) *
-            poissonMeasure (lam1 + lam2) ({n} : Set ℕ))) := hmass'
-    _ = poissonMeasure (lam1 + lam2) ({n} : Set ℕ) *
-          PMF.binomial q hq n (Fin.ofNat (n + 1) k) := by
-          -- Proof comment: finish by rewriting the explicit binomial factor and commuting the
-          -- scalar factors into the target order.
-          rw [hbin]
-          ac_rfl
+      (poissonMeasure lam1).real {k} * (poissonMeasure lam2).real {n - k} =
+        (poissonMeasure (lam1 + lam2)).real {n} *
+          ((n.choose k : ℝ) * (q : ℝ) ^ k * (1 - (q : ℝ)) ^ (n - k)) := by
+    rw [hsum_counts, hmulti, Fin.prod_univ_two, Fin.prod_univ_two] at hmass
+    simpa [weights, counts, hqmul, hcomul, NNReal.coe_sub hq, mul_assoc, mul_left_comm,
+      mul_comm] using hmass.symm
+  have hbin :
+      (binomial n p).real {k} =
+        (n.choose k : ℝ) * (q : ℝ) ^ k * (1 - (q : ℝ)) ^ (n - k) :=
+    binomial_real_singleton n k p
+  rw [← hbin] at hmass'
+  simpa only [ENNReal.ofReal_mul measureReal_nonneg,
+    ofReal_measureReal (measure_ne_top (poissonMeasure lam1) {k}),
+    ofReal_measureReal (measure_ne_top (poissonMeasure lam2) {n - k}),
+    ofReal_measureReal (measure_ne_top (poissonMeasure (lam1 + lam2)) {n}),
+    ofReal_measureReal (measure_ne_top (binomial n p) {k})] using
+    congrArg ENNReal.ofReal hmass'
 
 /-- The conditional singleton mass of `Z₁` given `Z₁ + Z₂ = n` is the
 corresponding binomial mass on `ℕ`, with the impossible branch `k > n` equal to `0`. -/
@@ -412,34 +402,42 @@ private theorem condDistribPoissonLeftGivenSumSingletonMass
     (hn : P.map (fun ω ↦ Z1 ω + Z2 ω) {n} ≠ 0) :
     condDistrib Z1 (fun ω ↦ Z1 ω + Z2 ω) P n ({k} : Set ℕ) =
       if k ≤ n then
-        PMF.binomial (lam1 / (lam1 + lam2)) (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n
-          (Fin.ofNat (n + 1) k)
+        binomial n
+          ⟨((lam1 / (lam1 + lam2) : ℝ≥0) : ℝ), NNReal.coe_nonneg _,
+            by
+              exact_mod_cast
+                (div_le_one_of_le₀ (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le))
+                  (show 0 ≤ lam1 + lam2 from bot_le))⟩ {k}
       else 0 := by
   let Z1m : Ω → ℕ := hZ1.aemeasurable.mk Z1
-  let Xm : Ω → ℕ := fun ω ↦ Z1m ω + Z2 ω
+  let Z2m : Ω → ℕ := hZ2.aemeasurable.mk Z2
+  let Xm : Ω → ℕ := fun ω ↦ Z1m ω + Z2m ω
+  have hZ1m_meas : Measurable Z1m := hZ1.aemeasurable.measurable_mk
+  have hZ2m_meas : Measurable Z2m := hZ2.aemeasurable.measurable_mk
+  have hXm_meas : Measurable Xm := hZ1m_meas.add hZ2m_meas
   have hZ1_ae : Z1 =ᵐ[P] Z1m := hZ1.aemeasurable.ae_eq_mk
+  have hZ2_ae : Z2 =ᵐ[P] Z2m := hZ2.aemeasurable.ae_eq_mk
   have hXm_ae : (fun ω ↦ Z1 ω + Z2 ω) =ᵐ[P] Xm := by
-    -- Proof comment: the measurable representative for `Z₁` induces the corresponding
-    -- measurable representative for the sum variable.
-    filter_upwards [hZ1_ae] with ω hω
-    simp [Xm, Z1m, hω]
+    filter_upwards [hZ1_ae, hZ2_ae] with ω hω1 hω2
+    change Z1 ω + Z2 ω = Z1m ω + Z2m ω
+    rw [hω1, hω2]
   have hZ1m : HasLaw Z1m (poissonMeasure lam1) P := hZ1.congr hZ1_ae.symm
-  have hindep_m : IndepFun Z1m Z2 P := hindep.congr hZ1_ae Filter.EventuallyEq.rfl
+  have hZ2m : HasLaw Z2m (poissonMeasure lam2) P := hZ2.congr hZ2_ae.symm
+  have hindep_m : IndepFun Z1m Z2m P := hindep.congr hZ1_ae hZ2_ae
   have hn_m : P.map Xm {n} ≠ 0 := by
     -- Proof comment: transport the nonzero denominator to the measurable representative of
     -- the sum variable.
     have hmap : P.map (fun ω ↦ Z1 ω + Z2 ω) = P.map Xm := Measure.map_congr hXm_ae
     simpa [hmap] using hn
-  rw [condDistrib_congr_left hZ1_ae, condDistrib_congr_right hXm_ae]
+  rw [condDistrib_congr_left hZ1_ae, condDistrib_congr_right hXm_ae,
+    ProbabilityTheory.condDistrib_apply_of_ne_zero hXm_meas hZ1m_meas n hn_m ({k} : Set ℕ),
+    sumLeftRectangleMass (P := P) hZ1m hZ2m hindep_m n k]
   by_cases hk : k ≤ n
   · -- Factor the joint mass and cancel the nonzero mass of the sum at `n`.
-    rw [ProbabilityTheory.condDistrib_apply_of_ne_zero hZ1.aemeasurable.measurable_mk _ hn_m]
-    rw [sumLeftRectangleMass (P := P) hZ1m hZ2 hindep_m n k]
-    rw [if_pos hk, if_pos hk]
+    rw [ite_eq_left hk, ite_eq_left hk]
     rw [poissonSplitSingletonMass_eq_binomial lam1 lam2 hk]
     have hsumlaw : HasLaw Xm (poissonMeasure (lam1 + lam2)) P :=
-      hindep_m.hasLaw_add_poissonMeasure hZ1m hZ2
+      hindep_m.hasLaw_add_poissonMeasure hZ1m hZ2m
     have hden :
         P.map Xm ({n} : Set ℕ) = poissonMeasure (lam1 + lam2) ({n} : Set ℕ) := by
       -- Proof comment: identify the denominator with the singleton mass of the Poisson sum law.
@@ -448,34 +446,11 @@ private theorem condDistribPoissonLeftGivenSumSingletonMass
       simpa [hden] using hn_m
     rw [hden, ← mul_assoc, ENNReal.inv_mul_cancel hden_ne (measure_ne_top _ _), one_mul]
   · -- Proof comment: the infeasible singleton event `Z₁ = k` inside `Z₁ + Z₂ = n` has zero mass.
-    rw [ProbabilityTheory.condDistrib_apply_of_ne_zero hZ1.aemeasurable.measurable_mk _ hn_m]
-    rw [sumLeftRectangleMass (P := P) hZ1m hZ2 hindep_m n k]
     simp [hk]
 
-/-- The singleton preimage of `Fin.val` is feasible exactly when
-the target singleton lies in `{0, …, n}`. -/
-private theorem finVal_singletonPreimage (n k : ℕ) :
-    Fin.val ⁻¹' ({k} : Set ℕ) =
-      if k ≤ n then ({Fin.ofNat (n + 1) k} : Set (Fin (n + 1))) else ∅ := by
-  -- Proof comment: `Fin.val` hits `k` at exactly one point when `k ≤ n`, and misses it otherwise.
-  ext i
-  by_cases hk : k ≤ n
-  · simp [hk, Fin.ext_iff, Fin.ofNat_eq_cast, Nat.mod_eq_of_lt (Nat.lt_succ_of_le hk)]
-  · constructor
-    · intro hi
-      have : (i : ℕ) = k := by simpa using hi
-      exact (hk (by simpa [this] using Nat.lt_succ_iff.mp i.isLt)).elim
-    · intro hi
-      simp [hk] at hi
-
--- Proof sketch: combine the Poisson laws of `Z₁` and `Z₂` with independence to identify the law
--- of `Z₁ + Z₂`, then compute the conditional point masses given `Z₁ + Z₂ = n`. These point masses
--- agree with the canonical binomial `PMF`, so the conditional law itself is the corresponding
--- measure on `ℕ`.
 /-- If `Z₁` and `Z₂` are independent Poisson random variables with parameters `λ₁`
 and `λ₂`, then, whenever `P[Z₁ + Z₂ = n] > 0`, the conditional law of `Z₁` given `Z₁ + Z₂ = n`
-is the binomial distribution with parameters `n` and `λ₁ / (λ₁ + λ₂)`, viewed as a measure on
-`ℕ` via the canonical inclusion `Fin (n + 1) → ℕ`. -/
+is the binomial distribution on `ℕ` with parameters `n` and `λ₁ / (λ₁ + λ₂)`. -/
 theorem condDistrib_poisson_left_given_sum_eq_binomial
     (hZ1 : HasLaw Z1 (poissonMeasure lam1) P)
     (hZ2 : HasLaw Z2 (poissonMeasure lam2) P)
@@ -483,29 +458,21 @@ theorem condDistrib_poisson_left_given_sum_eq_binomial
     (n : ℕ)
     (hn : P.map (fun ω ↦ Z1 ω + Z2 ω) {n} ≠ 0) :
     condDistrib Z1 (fun ω ↦ Z1 ω + Z2 ω) P n =
-      ((PMF.binomial (lam1 / (lam1 + lam2)) (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n).map
-        Fin.val).toMeasure :=
-  by
+      binomial n
+        ⟨((lam1 / (lam1 + lam2) : ℝ≥0) : ℝ), NNReal.coe_nonneg _,
+          by
+            exact_mod_cast
+              (div_le_one_of_le₀ (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le))
+                (show 0 ≤ lam1 + lam2 from bot_le))⟩ := by
   refine Measure.ext_of_singleton fun k ↦ ?_
   rw [condDistribPoissonLeftGivenSumSingletonMass (P := P) hZ1 hZ2 hindep n k hn]
-  rw [PMF.toMeasure_map_apply (p := PMF.binomial (lam1 / (lam1 + lam2))
-    (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n) (f := Fin.val)
-    (hf := measurable_of_countable Fin.val) (hs := measurableSet_singleton k)]
-  rw [finVal_singletonPreimage]
   by_cases hk : k ≤ n
-  · rw [if_pos hk, if_pos hk]
-    exact
-      (PMF.toMeasure_apply_singleton
-        (PMF.binomial (lam1 / (lam1 + lam2)) (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n)
-        (Fin.ofNat (n + 1) k) (measurableSet_singleton _)).symm
   · simp [hk]
+  · simp [hk, binomial_singleton, Nat.choose_eq_zero_of_lt (Nat.lt_of_not_ge hk)]
 
 /-- If two independent Poisson variables have rates `λ₁` and `λ₂`, then at any atom `n`
 of their sum with nonzero mass, the first variable's conditional mass at `k ≤ n` is the
-`Binomial(n, λ₁ / (λ₁ + λ₂))` mass at the index corresponding to `k`. -/
+binomial mass at `k` with parameters `n` and `λ₁ / (λ₁ + λ₂)`. -/
 theorem condDistrib_poisson_left_given_sum_apply_singleton
     (hZ1 : HasLaw Z1 (poissonMeasure lam1) P)
     (hZ2 : HasLaw Z2 (poissonMeasure lam2) P)
@@ -513,12 +480,13 @@ theorem condDistrib_poisson_left_given_sum_apply_singleton
     (n k : ℕ) (hk : k ≤ n)
     (hn : P.map (fun ω ↦ Z1 ω + Z2 ω) {n} ≠ 0) :
     condDistrib Z1 (fun ω ↦ Z1 ω + Z2 ω) P n {k} =
-      PMF.binomial (lam1 / (lam1 + lam2)) (div_le_one_of_le₀
-            (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le)) (show 0 ≤ lam1 + lam2 from bot_le)) n
-        (Fin.ofNat (n + 1) k) :=
-  by
-  -- Proof comment: specialize the private singleton-mass computation to the feasible branch.
-  simpa [hk, if_pos hk] using
+      binomial n
+        ⟨((lam1 / (lam1 + lam2) : ℝ≥0) : ℝ), NNReal.coe_nonneg _,
+          by
+            exact_mod_cast
+              (div_le_one_of_le₀ (le_add_of_nonneg_right (show 0 ≤ lam2 from bot_le))
+                (show 0 ≤ lam1 + lam2 from bot_le))⟩ {k} := by
+  simpa only [ite_eq_left hk] using
     condDistribPoissonLeftGivenSumSingletonMass (P := P) hZ1 hZ2 hindep n k hn
 
 end PoissonSplit

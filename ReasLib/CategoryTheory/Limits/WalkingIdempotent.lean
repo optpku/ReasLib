@@ -43,7 +43,7 @@ namespace WalkingIdempotent
 abbrev star : WalkingIdempotent := SingleObj.star Bool
 
 /-- The distinguished nonidentity idempotent endomorphism of `WalkingIdempotent`. -/
-abbrev idem : End star := false
+abbrev idem : End star := SingleObj.toEnd Bool false
 
 /- Proof strategy: define `IsFiltered.cocone_objs` using `star` and identity maps, and define
 `IsFiltered.cocone_maps` using `idem`; after `SingleObj.comp_as_mul`, the four Boolean cases are
@@ -69,7 +69,7 @@ variable (M : WalkingIdempotent ⥤ Type u)
 `SingleObj.natTrans`. -/
 
 /-- The explicit descent map from the image cocone to any other cocone. -/
-def imageDesc (s : Cocone M) : Types.Image (M.map idem) ⟶ s.pt :=
+def imageDesc (s : Cocone M) : Types.Image (M.map (X := star) (Y := star) idem.asHom) ⟶ s.pt :=
   ↾fun x ↦ s.ι.app star x.1
 
 /- Proof strategy: unfold `imageDesc`. -/

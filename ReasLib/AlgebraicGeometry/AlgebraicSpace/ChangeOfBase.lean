@@ -31,13 +31,24 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 private instance etaleOverIsMultiplicative {S : Scheme.{u}} :
-    ((MorphismProperty.over (@Etale)) : MorphismProperty (Over S)).IsMultiplicative := by
-  change (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u}) (Over.forget S)).IsMultiplicative
-  infer_instance
+    ((MorphismProperty.over (@Etale)) : MorphismProperty (Over S)).IsMultiplicative where
+  id_mem T := by
+    change Etale (𝟙 T.left)
+    infer_instance
+  comp_mem f g hf hg := by
+    change Etale f.left at hf
+    change Etale g.left at hg
+    change Etale (f.left ≫ g.left)
+    exact @Etale.etale_comp _ _ f.left _ g.left hf hg
 
 private instance etaleOverRespectsIso {S : Scheme.{u}} :
     ((MorphismProperty.over (@Etale)) : MorphismProperty (Over S)).RespectsIso := by
-  change (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u}) (Over.forget S)).RespectsIso
+  refine @MorphismProperty.respectsIso_of_isStableUnderComposition (Over S) _ _
+    (etaleOverIsMultiplicative (S := S)).toIsStableUnderComposition ?_
+  intro T U f hf
+  letI : IsIso f := hf
+  letI : IsIso f.left := inferInstanceAs (IsIso ((Over.forget S).map f))
+  change Etale f.left
   infer_instance
 
 /-- A morphism of schemes over `S'` induces a morphism over `S` after choosing

@@ -25,15 +25,15 @@ variable [Algebra K Ksep] [IsSepClosure K Ksep]
 
 /-- The identity Galois automorphism induces the identity integral linear endomorphism of units. -/
 theorem unitsAction_map_one :
-    ModuleCat.ofHom
-      ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) (1 : Gal(Ksep / K))).toAdditive.toIntLinearMap) =
+    End.of (ModuleCat.ofHom
+      ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) (1 : Gal(Ksep / K))).toAdditive.toIntLinearMap)) =
         (1 : End (ModuleCat.of ℤ (Additive Ksepˣ))) := by
+  apply End.ext
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
   change Additive.ofMul ((1 : Gal(Ksep / K)) • (Additive.toMul x : Ksepˣ)) = x
-  rw [one_smul]
-  rfl
+  exact congrArg Additive.ofMul (one_smul (Gal(Ksep / K)) (Additive.toMul x : Ksepˣ))
 
 /-- Composition of Galois automorphisms induces composition of integral linear maps on units. -/
 theorem unitsAction_map_mul (σ τ : Gal(Ksep / K)) :
@@ -52,23 +52,28 @@ theorem unitsAction_map_mul (σ τ : Gal(Ksep / K)) :
 
 /-- The integral linear action of the absolute Galois group on separable-closure units. -/
 noncomputable def unitsAction : Gal(Ksep / K) →* End (ModuleCat.of ℤ (Additive Ksepˣ)) where
-  toFun σ := ModuleCat.ofHom
-    ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) σ).toAdditive.toIntLinearMap)
+  toFun σ := End.of (ModuleCat.ofHom
+    ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) σ).toAdditive.toIntLinearMap))
   map_one' := unitsAction_map_one K Ksep
-  map_mul' := unitsAction_map_mul K Ksep
+  map_mul' σ τ := End.ext (unitsAction_map_mul K Ksep σ τ)
 
 /-- Every separable-closure unit has open stabilizer for the canonical Galois action. -/
 theorem unitsAction_openStabilizer :
     openStabilizer ℤ (Gal(Ksep / K))
       { V := ModuleCat.of ℤ (Additive Ksepˣ), ρ := unitsAction K Ksep } := by
+  let X : _root_.Action (ModuleCat ℤ) (Gal(Ksep / K)) :=
+    { V := ModuleCat.of ℤ (Additive Ksepˣ), ρ := unitsAction K Ksep }
+  change openStabilizer ℤ (Gal(Ksep / K)) X
   intro x
-  change IsOpen {σ : Gal(Ksep / K) |
-    σ • (Additive.toMul x : Ksepˣ) = (Additive.toMul x : Ksepˣ)}
-  have h : {σ : Gal(Ksep / K) |
-      σ • (Additive.toMul x : Ksepˣ) = (Additive.toMul x : Ksepˣ)} =
+  have h :
+      (@MulAction.stabilizer (Gal(Ksep / K)) X.V _
+        (actionMulAction ℤ (Gal(Ksep / K)) X) x : Set (Gal(Ksep / K))) =
       (MulAction.stabilizer (Gal(Ksep / K))
         ((Additive.toMul x : Ksepˣ) : Ksep) : Set (Gal(Ksep / K))) := by
     ext σ
+    simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
+    change σ • (Additive.toMul x : Ksepˣ) = Additive.toMul x ↔
+      σ • ((Additive.toMul x : Ksepˣ) : Ksep) = ((Additive.toMul x : Ksepˣ) : Ksep)
     exact Units.ext_iff
   rw [h]
   exact stabilizer_isOpen_of_isIntegral (K := K) ((Additive.toMul x : Ksepˣ) : Ksep)
@@ -84,8 +89,8 @@ theorem unitsModule_obj :
 
 /-- The units representation acts by the additive form of the canonical Galois action. -/
 theorem unitsModule_rho (σ : Gal(Ksep / K)) :
-    (unitsModule K Ksep).obj.ρ σ = ModuleCat.ofHom
-      ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) σ).toAdditive.toIntLinearMap) := rfl
+    (unitsModule K Ksep).obj.ρ σ = End.of (ModuleCat.ofHom
+      ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) σ).toAdditive.toIntLinearMap)) := rfl
 
 /-- A boundary difference gives equal homology classes in a topological-module short complex. -/
 private theorem homologyClass_eq_of_sub_eq_boundary

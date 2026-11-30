@@ -2,9 +2,9 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.ENNReal.Inv
+public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Sign.Defs
+public import Mathlib.Basic.Sign.Defs
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

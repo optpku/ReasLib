@@ -26,7 +26,7 @@ theorem Adapted.measurableSet_exists_mem_at_hittingAfter
       ext ω
       simp
     rw [hUnion]
-    exact MeasurableSet.iUnion fun i ↦ hX.measurable (i := i) ht
+    exact MeasurableSet.iUnion fun i ↦ le_iSup ℱ i _ (hX i ht)
   · intro k
     have hSlice : {ω | hittingAfter X s n ω ≤ k} ⊆ {ω | ∃ i, X i ω ∈ t} := by
       intro ω hω
@@ -131,8 +131,13 @@ theorem strictHittingTime_eq_hittingAfter_of_not_mem_zero
   have hit_iff (t : NNReal) : (0 < t ∧ X t ω ∈ A) ↔ X t ω ∈ A := by
     refine ⟨And.right, fun ht ↦ ⟨?_, ht⟩⟩
     exact pos_iff_ne_zero.mpr (fun ht0 ↦ h0 (ht0 ▸ ht))
-  by_cases h : ∃ t : NNReal, X t ω ∈ A <;>
-    simp [strictHittingTime, hittingAfter_def, hit_iff, h]
+  have hPred : (fun t : NNReal ↦ 0 < t ∧ X t ω ∈ A) =
+      (fun t : NNReal ↦ 0 ≤ t ∧ X t ω ∈ A) := by
+    funext t
+    exact propext ((hit_iff t).trans (and_iff_right (zero_le : 0 ≤ t)).symm)
+  rw [strictHittingTime, hittingAfter_def]
+  exact congrArg (fun p : NNReal → Prop ↦
+    if ∃ t, p t then ((sInf {t | p t} : NNReal) : WithTop NNReal) else ⊤) hPred
 
 /-- `τ_[X, A] ω ≤ t` iff every later horizon `t + ε` contains a
 strictly positive hit of `A`. -/

@@ -51,7 +51,7 @@ private theorem offDiagonalPushforward_eqToIso_hom (J : GrothendieckTopology C) 
       eqToHom h := by
   subst B
   ext V
-  simp [Functor.sheafPushforwardContinuousIso, Functor.sheafPushforwardContinuousNatTrans]
+  simp [Functor.sheafPushforwardContinuousIso, Functor.sheafPushforwardContinuousNatTrans] <;> rfl
 
 private theorem offDiagonalWhiskerLeft_id_eqToHom (A : C ⥤ C) (P : Cᵒᵖ ⥤ D) (M : D)
     (w : (Functor.const Cᵒᵖ).obj M ⟶ P) (hA : A.op ⋙ P = P) (hId : A = 𝟭 C) :

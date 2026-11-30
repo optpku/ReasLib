@@ -133,14 +133,14 @@ theorem anchoredCumulative_sub
   by_cases ha : 0 ≤ a
   · have hb : 0 ≤ b := ha.trans hab
     have hadd := split ha hab
-    simp only [anchoredCumulative, if_pos ha, if_pos hb]
+    simp only [anchoredCumulative, ite_eq_left ha, ite_eq_left hb]
     linarith
   · by_cases hb : 0 ≤ b
     · have hadd := split (le_of_not_ge ha) hb
-      simp only [anchoredCumulative, if_neg ha, if_pos hb]
+      simp only [anchoredCumulative, ite_eq_right ha, ite_eq_left hb]
       linarith
     · have hadd := split hab (le_of_not_ge hb)
-      simp only [anchoredCumulative, if_neg ha, if_neg hb]
+      simp only [anchoredCumulative, ite_eq_right ha, ite_eq_right hb]
       linarith
 
 /-- The masses `μ (t, y]` tend to `0` when `y` decreases to `t`. -/

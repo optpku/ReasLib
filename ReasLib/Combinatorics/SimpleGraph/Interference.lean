@@ -18,13 +18,13 @@ theorem interferenceGraph_adj_iff
 
 /-- For a symmetric interference relation, adjacency is interference between distinct vertices. -/
 theorem interferenceGraph_adj_iff_of_symmetric
-    {α : Type*} {interferes : α → α → Prop} (h_symm : Symmetric interferes) {i j : α} :
+    {α : Type*} {interferes : α → α → Prop} (h_symm : Std.Symm interferes) {i j : α} :
     (interferenceGraph interferes).Adj i j ↔ i ≠ j ∧ interferes i j := by
   rw [interferenceGraph_adj_iff]
   constructor
   · rintro ⟨hne, hij | hji⟩
     · exact ⟨hne, hij⟩
-    · exact ⟨hne, h_symm hji⟩
+    · exact ⟨hne, h_symm.symm _ _ hji⟩
   · rintro ⟨hne, hij⟩
     exact ⟨hne, Or.inl hij⟩
 

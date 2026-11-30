@@ -25,7 +25,6 @@ degreewise and complex-level comparison API.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf ComplexShape
-open PresheafOfModules.DifferentialsConstruction
 open SheafOfModules.RingedSite.InverseImage
 open scoped RelativeDerivation
 

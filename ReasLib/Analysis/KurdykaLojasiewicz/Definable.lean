@@ -96,7 +96,7 @@ private lemma definableFrechet {ι κ E : Type*} [Fintype ι] [Finite κ] [Norme
   have hDef := (definableFiniteValue hF hx ha).inter hSupport
   convert hDef using 1
   ext w
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff]
   refine and_congr_right fun hw ↦ (chartFrechet_iff chart F (x w) (v w) (a w) hw).trans ?_
   constructor
   · intro h ε hε
@@ -197,7 +197,7 @@ private lemma definableChartBall {ι E : Type*} [Fintype ι] [NormedAddCommGroup
       {x | ‖WithLp.toLp 2 (fun i ↦ x i - center i)‖ < r} := by
     ext x
     have hz : chart (WithLp.toLp 2 center) = z := chart.apply_symm_apply z
-    rw [Set.mem_setOf_eq, Metric.mem_ball, ← hz, chart.dist_map, dist_eq_norm, ← WithLp.toLp_sub]
+    rw [Set.mem_ofPred_eq, Metric.mem_ball, ← hz, chart.dist_map, dist_eq_norm, ← WithLp.toLp_sub]
     rfl
   rw [hSet]
   exact definableLt (definableNorm (fun i ↦ definableSub (Set.DefinableFun.proj language)
@@ -221,7 +221,7 @@ private lemma definableRealPullback {ι κ : Type*} [Finite κ]
       (fun w ↦ Sum.elim (f w) (fun _ : Unit ↦ g w))
     | Sum.inl i => hf i
     | Sum.inr _ => hg
-  simpa only [Set.preimage_setOf_eq, Sum.elim_comp_inl, Sum.elim_inr] using
+  simpa only [Set.preimage_ofPred_eq, Sum.elim_comp_inl, Sum.elim_inr] using
     hP.preimage_map hMap
 
 /-- A disjunction of definable predicates is definable. -/
@@ -230,7 +230,7 @@ private lemma definableOr {ι : Type*} {P Q : (ι → ℝ) → Prop}
     (hQ : (Set.univ : Set ℝ).Definable language {x | Q x}) :
     (Set.univ : Set ℝ).Definable language {x | P x ∨ Q x} := by
   -- The disjunction defines the union of the two loci.
-  rw [Set.setOf_or]
+  rw [Set.ofPred_or]
   exact hP.union hQ
 
 /-- The greatest lower bound relation on the fibers of a definable
@@ -296,7 +296,7 @@ private lemma definableFun_of_existsUnique {ι : Type*} {P : (ι → ℝ) → �
       (fun w : Option ι → ℝ ↦ w ∘ Sum.elim some (fun _ : Unit ↦ none)) ⁻¹'
         {w | P (w ∘ Sum.inl) (w (Sum.inr ()))} := by
     ext w
-    simp only [Function.tupleGraph, Set.mem_setOf_eq, Set.mem_preimage, Function.comp_apply,
+    simp only [Function.tupleGraph, Set.mem_ofPred_eq, Set.mem_preimage, Function.comp_apply,
       Sum.elim_inr]
     exact ⟨fun h ↦ h ▸ hf _, fun h ↦ (hUniq _ _ h).symm⟩
   rw [Set.DefinableFun, hGraph]
@@ -332,18 +332,18 @@ private lemma existsDefinableSection_of_bddBelow {ι : Type*} [Finite ι]
   have hQ : (Set.univ : Set ℝ).Definable language {w | Q (w ∘ Sum.inl) (w (Sum.inr ()))} := by
     refine definableOr (definableAnd (hDomain.compl.preimage_comp Sum.inl)
       ((.proj language : (Set.univ : Set ℝ).DefinableFun language
-        (fun w : ι ⊕ Unit → ℝ ↦ w (Sum.inr ()))).setOf_eq (definableConst 0))) ?_
+        (fun w : ι ⊕ Unit → ℝ ↦ w (Sum.inr ()))).ofPred_eq (definableConst 0))) ?_
     refine definableExistsReal (definableAnd ?_ ?_)
     · exact hInf.preimage_comp (Sum.elim (Sum.inl ∘ Sum.inl) Sum.inr)
     have hAt : (Set.univ : Set ℝ).Definable language
         {w : (ι ⊕ Unit) ⊕ Unit → ℝ | P ((w ∘ Sum.inl) ∘ Sum.inl) (w (Sum.inr ()))} :=
       hP.preimage_comp (Sum.elim (Sum.inl ∘ Sum.inl) Sum.inr)
-    refine definableOr (definableAnd hAt ((Set.DefinableFun.proj language).setOf_eq
+    refine definableOr (definableAnd hAt ((Set.DefinableFun.proj language).ofPred_eq
       (Set.DefinableFun.proj language))) (definableAnd hAt.compl (definableExistsReal ?_))
     refine definableAnd (hGapInf.preimage_comp (Sum.elim
       (Sum.elim (Sum.inl ∘ Sum.inl ∘ Sum.inl) (Sum.inl ∘ Sum.inr)) Sum.inr)) ?_
     simp only [Function.comp_apply, div_eq_mul_inv]
-    exact (Set.DefinableFun.proj language).setOf_eq (definableMul
+    exact (Set.DefinableFun.proj language).ofPred_eq (definableMul
       (definableAdd (Set.DefinableFun.proj language) (Set.DefinableFun.proj language))
       (definableConst ((2 : ℝ)⁻¹)))
   -- Uniqueness of the two lower bounds makes the graph single valued.
@@ -420,8 +420,8 @@ private lemma existsDefinableScalarSection {ι : Type*} [Finite ι]
     · refine ⟨-r, neg_nonneg.mpr h, Or.inr ?_⟩
       simpa only [neg_neg] using hr
   by_cases hp : P x (m x)
-  · simpa only [if_pos hp] using hp
-  · simpa only [if_neg hp] using (hSelect x hMagnitude).2.resolve_left hp
+  · simpa only [ite_eq_left hp] using hp
+  · simpa only [ite_eq_right hp] using (hSelect x hMagnitude).2.resolve_left hp
 
 /-- Unary stabilization yields definable choice for finite real
 tuples by projecting away one coordinate at a time. -/
@@ -465,7 +465,7 @@ private lemma existsDefinableSection_of_unaryStabilization {ι κ : Type*} [Fini
               Option.elim' (w (Sum.inr ())) ((w ∘ Sum.inl) ∘ Sum.inr) := by
           funext i
           cases i <;> rfl
-        simp only [Set.mem_setOf_eq, Set.mem_preimage, hOption, Function.comp_assoc,
+        simp only [Set.mem_ofPred_eq, Set.mem_preimage, hOption, Function.comp_assoc,
           Sum.elim_comp_inl]
       obtain ⟨g, hg, hSelect⟩ := ih (P := fun x y ↦ ∃ s, P x (Option.elim' s y))
         (definableExistsReal (P := fun u s ↦ P (u ∘ Sum.inl) (Option.elim' s (u ∘ Sum.inr))) hLast)
@@ -516,14 +516,14 @@ private lemma definableDiv {ι : Type*} [Finite ι] {f g : (ι → ℝ) → ℝ}
     hf.comp fun _ ↦ .proj language
   have hg' : (Set.univ : Set ℝ).DefinableFun language (fun w : Option ι → ℝ ↦ g (w ∘ some)) :=
     hg.comp fun _ ↦ .proj language
-  have hZero := hg'.setOf_eq (definableConst 0)
-  have hOut := (Set.DefinableFun.proj language (i := (none : Option ι))).setOf_eq
+  have hZero := hg'.ofPred_eq (definableConst 0)
+  have hOut := (Set.DefinableFun.proj language (i := (none : Option ι))).ofPred_eq
     (definableConst 0)
-  have hMul := hf'.setOf_eq (definableMul (Set.DefinableFun.proj language (i := none)) hg')
+  have hMul := hf'.ofPred_eq (definableMul (Set.DefinableFun.proj language (i := none)) hg')
   unfold Set.DefinableFun
   convert definableOr (definableAnd hZero hOut) (definableAnd hZero.compl hMul) using 1
   ext w
-  simp only [Function.tupleGraph, Set.mem_setOf_eq]
+  simp only [Function.tupleGraph, Set.mem_ofPred_eq]
   by_cases h : g (w ∘ some) = 0
   · simp only [h, div_zero, true_and, not_true_eq_false, false_and, or_false, eq_comm]
   · simp only [h, false_and, not_false_eq_true, true_and, false_or, div_eq_iff h]
@@ -609,12 +609,12 @@ private lemma unaryStabilizationOfMonomialTails
   · right
     filter_upwards [hZero] with t ht
     intro hMem
-    simp only [indicator, if_pos hMem, one_ne_zero] at ht
+    simp only [indicator, ite_eq_left hMem, one_ne_zero] at ht
   · left
     filter_upwards [hLim.eventually (eventually_ne_nhds hc)] with t ht
     by_contra hMem
     have hQuotZero : indicator t / t ^ q = 0 := by
-      simp only [indicator, if_neg hMem, zero_div]
+      simp only [indicator, ite_eq_right hMem, zero_div]
     exact ht hQuotZero
 
 /-- A monomial asymptotic gives a coefficient-free bound by
@@ -736,7 +736,7 @@ private lemma definableHasDerivAt {f : ℝ → ℝ}
       (definableLt (definableConst 0) (.proj language))
       (definableExistsReal (definableAnd (definableLt (definableConst 0) (.proj language))
         (definableForallReal (definableImplies (definableAnd ?_ ?_) ?_)))))
-    · exact ((Set.DefinableFun.proj language).setOf_eq (.proj language)).compl
+    · exact ((Set.DefinableFun.proj language).ofPred_eq (.proj language)).compl
     · exact definableLt (definableAbs (definableSub (.proj language) (.proj language)))
         (.proj language)
     · exact definableLt (definableAbs (definableSub
@@ -754,7 +754,7 @@ private lemma definableDifferentiabilitySet {f : ℝ → ℝ}
   convert definableExistsReal (P := fun w d ↦ HasDerivAt f d (w ())) (definableHasDerivAt hf)
     using 1
   ext w
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   exact ⟨fun h ↦ ⟨deriv f (w ()), h.hasDerivAt⟩, fun ⟨_, h⟩ ↦ h.differentiableAt⟩
 
 /-- A set with a right gap at every member is countable. -/
@@ -938,7 +938,7 @@ private lemma existsRegularLevelSection_of_unaryRegularity {ι : Type*} [Fintype
       {u : Unit → ℝ | ∃ x v, R (u ()) x v} := by
     convert hR.exists_of_finite using 1
     ext u
-    simp only [Set.mem_setOf_eq, Sum.elim_inl, Sum.elim_inr]
+    simp only [Set.mem_ofPred_eq, Sum.elim_inl, Sum.elim_inr]
     exact ⟨fun ⟨x, v, hxv⟩ ↦ ⟨Sum.elim x v, hxv⟩, fun ⟨w, hw⟩ ↦ ⟨_, _, hw⟩⟩
   rcases hStable (S := {t | ∃ x v, R t x v}) hProjection 0 with hFull | hEmpty
   · -- Select both blocks at once, then use unary regularity on their relevant profiles.
@@ -1152,7 +1152,7 @@ private lemma polynomialBoundsOfFormulaTermCovers {L : Language} [L.Structure �
       Equiv.optionEquivSumPUnit Unit
     have hMem := Set.ext_iff.mp hFormula tuple
     simpa only [graph, Language.Formula.realize_relabel, tuple, Function.tupleGraph,
-      Set.mem_setOf_eq, Function.comp_apply, Equiv.optionEquivSumPUnit_none,
+      Set.mem_ofPred_eq, Function.comp_apply, Equiv.optionEquivSumPUnit_none,
       Equiv.optionEquivSumPUnit_some, Sum.elim_inl, Sum.elim_inr] using hMem.symm
   -- Single-valuedness identifies the covering term's value with the function value.
   obtain ⟨terms, hTerms⟩ := hCover graph
@@ -1265,7 +1265,7 @@ private lemma definableClosure {ι : Type*} [Fintype ι] {S : Set (ι → ℝ)}
   have hClosure : closure S = {x | ∀ r > 0, ∃ y ∈ S, ∀ i, |x i - y i| < r} := by
     ext x
     rw [Metric.mem_closure_iff]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact forall_congr' fun r ↦ forall_congr' fun hr ↦ exists_congr fun y ↦
       and_congr_right fun _ ↦ by
         simpa only [dist_eq_norm, Pi.sub_apply, Real.norm_eq_abs] using
@@ -1276,10 +1276,10 @@ private lemma definableClosure {ι : Type*} [Fintype ι] {S : Set (ι → ℝ)}
       {w : ((ι ⊕ Unit) ⊕ ι) → ℝ | (w ∘ Sum.inr) ∈ S ∧
         ∀ i, |w (.inl (.inl i)) - w (.inr i)| < w (.inl (.inr ()))} := by
     refine definableAnd (hS.preimage_comp Sum.inr) ?_
-    rw [← Set.iInter_setOf]
+    rw [← Set.iInter_ofPred]
     exact Set.definable_iInter_of_finite fun _ ↦ definableLt
       (definableAbs (definableSub (.proj language) (.proj language))) (.proj language)
-  simpa only [Set.mem_setOf_eq, Sum.elim_comp_inl, Sum.elim_comp_inr, Sum.elim_inl, Sum.elim_inr,
+  simpa only [Set.mem_ofPred_eq, Sum.elim_comp_inl, Sum.elim_comp_inr, Sum.elim_inl, Sum.elim_inr,
     Function.comp_apply] using hTest.exists_of_finite
 
 /-- The reciprocal of the least gap on a compact positive-ratio
@@ -1299,8 +1299,8 @@ private lemma existsDefinableReciprocalGap {ι : Type*} [Fintype ι] {K : Set (�
           1 / w (.inl (.inl ())) ≤ w (.inr ratio) ∧ w (.inr gap) = w (.inl (.inr ()))} :=
       definableAnd (hDef.preimage_comp Sum.inr) (definableAnd
         (definableLe (definableDiv (definableConst 1) (.proj language)) (.proj language))
-        ((Set.DefinableFun.proj language).setOf_eq (.proj language)))
-    simpa only [values, cut, Set.mem_image, Set.mem_setOf_eq, ← and_assoc,
+        ((Set.DefinableFun.proj language).ofPred_eq (.proj language)))
+    simpa only [values, cut, Set.mem_image, Set.mem_ofPred_eq, ← and_assoc,
       Sum.elim_comp_inr, Sum.elim_inl, Sum.elim_inr] using hTest.exists_of_finite
   have hGLB := definableGreatestLowerBound (P := fun w z ↦ z ∈ values (w ())) hValues
   have hNonempty : (Set.univ : Set ℝ).Definable language
@@ -1314,7 +1314,7 @@ private lemma existsDefinableReciprocalGap {ι : Type*} [Fintype ι] {K : Set (�
   have hP : (Set.univ : Set ℝ).Definable language {w | P (w ∘ Sum.inl) (w (.inr ()))} :=
     definableOr (definableAnd (hActive.preimage_comp Sum.inl) hGLB)
       (definableAnd (hActive.preimage_comp Sum.inl).compl
-        ((Set.DefinableFun.proj language).setOf_eq (definableConst 1)))
+        ((Set.DefinableFun.proj language).ofPred_eq (definableConst 1)))
   have hMin (s : ℝ) (hne : (values s).Nonempty) : ∃ x ∈ cut s, IsGLB (values s) (x gap) := by
     have hClosed : IsClosed {x : ι → ℝ | 1 / s ≤ x ratio} :=
       isClosed_le continuous_const (continuous_apply ratio)
@@ -1414,8 +1414,8 @@ private lemma definableNormalizedLevelSet {ι E : Type*} [Fintype ι] [NormedAdd
     (fun _ ↦ .proj language)
   have hRatio : (Set.univ : Set ℝ).DefinableFun language
       (fun w : ((Bool ⊕ ι) ⊕ ι) → ℝ ↦ w (.inl (.inl true))) := .proj language
-  have hTest := definableAnd hLevel (hRatio.setOf_eq (definableDiv hg (definableAdd hg hNorm)))
-  simpa only [gap, Set.mem_setOf_eq, Sum.elim_inl, Sum.elim_inr, Sum.elim_comp_inr, Function.comp_def]
+  have hTest := definableAnd hLevel (hRatio.ofPred_eq (definableDiv hg (definableAdd hg hNorm)))
+  simpa only [gap, Set.mem_ofPred_eq, Sum.elim_inl, Sum.elim_inr, Sum.elim_comp_inr, Function.comp_def]
     using hTest.exists_of_finite
 
 /-- Both scalar coordinates of the normalized relation lie in
@@ -1525,13 +1525,13 @@ private lemma boundedSpeedCurveSelectionOfUnaryStabilization
       have hPoint : {w : Unit ⊕ ι → ℝ | (w ∘ Sum.inr) = p} =
           ⋂ i : ι, {w | w (Sum.inr i) = p i} := by
         ext w
-        simp only [Set.mem_setOf_eq, Set.mem_iInter, funext_iff, Function.comp_apply]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter, funext_iff, Function.comp_apply]
       rw [hPoint]
       exact Set.definable_iInter_of_finite fun i ↦
-        (Set.DefinableFun.proj language).setOf_eq (definableConst (p i))
+        (Set.DefinableFun.proj language).ofPred_eq (definableConst (p i))
     have hNear : (Set.univ : Set ℝ).Definable language
         {w : Unit ⊕ ι → ℝ | ∀ i, |p i - w (.inr i)| < w (.inl ())} := by
-      rw [← Set.iInter_setOf]
+      rw [← Set.iInter_ofPred]
       exact Set.definable_iInter_of_finite fun i ↦ definableLt
         (definableAbs (definableSub (definableConst (p i)) (.proj language))) (.proj language)
     exact definableOr (definableAnd (definableLe (.proj language) (definableConst 0)) hEq)
@@ -1805,7 +1805,7 @@ private lemma definableReciprocalGraph {f : ℝ → ℝ}
       (definableAbs (hf.comp (fun _ ↦ hInv.comp (fun _ ↦ .proj language)))))
   exact definableAnd (definableLt (definableConst 0) (.proj language))
     (definableAnd (definableLe (.proj language) (definableConst 1))
-      ((Set.DefinableFun.proj language).setOf_eq hValue))
+      ((Set.DefinableFun.proj language).ofPred_eq hValue))
 
 /-- A right arc in `S` tends to zero and each coordinate has
 a positive leading coefficient and exponent. -/

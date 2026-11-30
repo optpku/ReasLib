@@ -146,10 +146,10 @@ private theorem stalkSpecializesIsIsoOfIsomorphicConstant
   let e := Classical.choice hF
   -- Local instance justification (proof-local temporary data): apply the chosen isomorphism at x.
   letI hex : IsIso ((TopCat.Presheaf.stalkFunctor C x).map e.hom.hom) := by
-    infer_instance
+    exact ((TopCat.Sheaf.forget C Y ⋙ TopCat.Presheaf.stalkFunctor C x).mapIso e).isIso_hom
   -- Local instance justification (proof-local temporary data): apply the chosen isomorphism at y.
   letI hey : IsIso ((TopCat.Presheaf.stalkFunctor C y).map e.hom.hom) := by
-    infer_instance
+    exact ((TopCat.Sheaf.forget C Y ⋙ TopCat.Presheaf.stalkFunctor C y).mapIso e).isIso_hom
   have he : F.presheaf.stalkSpecializes h ≫
       (TopCat.Presheaf.stalkFunctor C x).map e.hom.hom =
         (TopCat.Presheaf.stalkFunctor C y).map e.hom.hom ≫

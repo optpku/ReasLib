@@ -24,5 +24,5 @@ theorem measurable_birkhoffSum {τ : Ω → Ω} (hτ : Measurable τ) {X₀ : Ω
       rw [show (fun ω ↦ birkhoffSum τ X₀ (n + 1) ω)
           = fun ω ↦ X₀ ω + birkhoffSum τ X₀ n (τ ω) by
             funext ω
-            rw [birkhoffSum_succ']]
+            exact birkhoffSum_succ_apply' τ X₀ n ω]
       exact hX₀.add (ih.comp hτ)

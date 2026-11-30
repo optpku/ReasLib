@@ -80,7 +80,8 @@ canonical pair of coordinates `tensorPower X 2 ⟶ X ⊗ X`. -/
 theorem coincidenceDivisor_one (X : SchemeOverField k) :
     coincidenceDivisor X 1 =
       (pullback.diagonal X.hom).ker.comap (pairCoord X 1 0).left := by
-  simp [coincidenceDivisor, partialDiagonal]
+  rw [coincidenceDivisor]
+  exact (Fin.prod_univ_one (partialDiagonal X 1)).trans (partialDiagonal_eq X 1 0)
 
 /-- A closed point of `tensorPower X (r + 1)` lies on the coincidence divisor if and only if
 the first coordinate equals some later coordinate. -/
@@ -117,10 +118,10 @@ theorem mem_support_coincidenceDivisor_closedPoints_iff
     (pairCoord X r i).left
   have hfst : q ≫ pullback.fst X.hom X.hom =
       (coord X (r + 1) 0).left := by
-    simp [q, pairCoord, pullback.lift_fst]
+    simp only [q, pairCoord, Over.lift_left, pullback.lift_fst]
   have hsnd : q ≫ pullback.snd X.hom X.hom =
       (coord X (r + 1) i.succ).left := by
-    simp [q, pairCoord, pullback.lift_snd]
+    simp only [q, pairCoord, Over.lift_left, pullback.lift_snd]
   have hdiag : (pullback.diagonal X.hom).ker.supportSet =
       Set.range (pullback.diagonal X.hom) := by
     exact (Scheme.Hom.support_ker _).trans
@@ -141,6 +142,8 @@ theorem mem_support_coincidenceDivisor_closedPoints_iff
     exact hx0.symm.trans hx1
   · intro h
     let p := pointOfClosedPoint (tensorPower X (r + 1)).hom z hz
+    let c : ↥(Spec (.of k)) := IsLocalRing.closedPoint k
+    have hp : p c = z := pointOfClosedPoint_apply _ _ _ c
     let a := p ≫ (coord X (r + 1) 0).left
     let b := p ≫ (coord X (r + 1) i.succ).left
     have hab : a = b := by
@@ -151,18 +154,16 @@ theorem mem_support_coincidenceDivisor_closedPoints_iff
       · dsimp only [b]
         rw [Category.assoc, Over.w]
         exact pointOfClosedPoint_comp _ _ _
-      · simpa only [a, b, Scheme.Hom.comp_apply, p, pointOfClosedPoint_apply] using h
+      · change a c = b c
+        simpa only [a, b, Scheme.Hom.comp_apply, hp] using h
     have hlift : a ≫ pullback.diagonal X.hom = p ≫ q := by
       apply pullback.hom_ext
       · rw [Category.assoc, pullback.diagonal_fst, Category.comp_id,
           Category.assoc, hfst]
       · rw [Category.assoc, pullback.diagonal_snd, Category.comp_id,
           Category.assoc, hsnd, hab]
-    refine ⟨a (IsLocalRing.closedPoint k), ?_⟩
-    change (a ≫ pullback.diagonal X.hom) (IsLocalRing.closedPoint k) =
-      q z
-    rw [hlift, Scheme.Hom.comp_apply]
-    congr 1
-    exact pointOfClosedPoint_apply _ _ _ _
+    refine ⟨a c, ?_⟩
+    change (a ≫ pullback.diagonal X.hom) c = q z
+    rw [hlift, Scheme.Hom.comp_apply, hp]
 
 end AlgebraicGeometry.SchemeOverField

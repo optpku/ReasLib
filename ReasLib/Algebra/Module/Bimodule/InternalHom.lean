@@ -67,12 +67,12 @@ instance instAddCommGroup : AddCommGroup (InternalHom B N P) :=
 /-- The ground-ring module structure transported from right-`B`-linear maps. -/
 instance instModuleBase [Module R P] [IsScalarTower R Bᵐᵒᵖ P] :
     Module R (InternalHom B N P) :=
-  (equiv (B := B) (N := N) (P := P)).module R
+  (equiv (B := B) (N := N) (P := P)).addEquiv.module R
 
 /-- The wrapped internal Hom is `R`-linearly equivalent to the raw right-linear map space. -/
 def linearEquiv [Module R P] [IsScalarTower R Bᵐᵒᵖ P] :
     InternalHom B N P ≃ₗ[R] (N →ₗ[Bᵐᵒᵖ] P) :=
-  (equiv (B := B) (N := N) (P := P)).linearEquiv R
+  (equiv (B := B) (N := N) (P := P)).addEquiv.linearEquiv R
 
 /-- Wrapped internal Homs act on their source. -/
 instance instCoeFun : CoeFun (InternalHom B N P) (fun _ ↦ N → P) where

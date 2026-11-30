@@ -3,7 +3,7 @@ module
 public import ReasLib.Algebra.Polynomial.HomogeneousHorner
 public import ReasLib.Algebra.Polynomial.RatCoefficients
 import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.List.GetD
 import Mathlib.Data.List.OfFn
 import Mathlib.Data.Nat.Choose.Sum
@@ -225,7 +225,7 @@ theorem coefficient_multiply (p q : List ℤ) (k : ℕ) :
         rw [ih]
         simp only [List.length_cons]
         rw [Finset.sum_range_succ']
-        simp only [List.getD_cons_zero, Nat.sub_zero, zero_le, if_true,
+        simp only [List.getD_cons_zero, Nat.sub_zero, zero_le, ite_true,
           List.getD_cons_succ, Nat.succ_le_succ_iff, Nat.succ_sub_succ_eq_sub]
         ring
 
@@ -643,11 +643,11 @@ theorem abs_affineCoefficient_le (n : ℕ) (p : Fin (n + 1) → ℤ)
       calc
         |f k| = (|p k| * (Nat.fast_choose k j : ℤ)) *
             (|A| ^ ((k : ℕ) - j) * |B| ^ j * |S| ^ (n - k)) := by
-          simp only [f, if_pos hj, abs_mul, abs_pow,
+          simp only [f, ite_eq_left hj, abs_mul, abs_pow,
             abs_of_nonneg (_root_.Int.natCast_nonneg _)]
           ring
         _ ≤ _ := mul_le_mul hpc hw (by positivity) (by positivity)
-    · simp only [f, if_neg hj, abs_zero]
+    · simp only [f, ite_eq_right hj, abs_zero]
       positivity
   calc
     _ = |∑ k, f k| := rfl

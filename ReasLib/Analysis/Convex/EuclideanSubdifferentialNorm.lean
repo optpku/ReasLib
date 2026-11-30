@@ -92,7 +92,7 @@ theorem euclidean_subdifferentialAt_l2_norm_eq_piecewise (x : EuclideanSpace ℝ
       (mem_euclideanSubdifferentialAt_l2_norm_zero_iff_norm_le_one (z := z))
   · have hdiff : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x :=
       (contDiffAt_norm (𝕜 := ℝ) (n := 1) hx).differentiableAt one_ne_zero
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     simpa [gradient_l2_norm_eq_inv_smul hx] using
       (euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
         (f := fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) convexOn_univ_norm hdiff)

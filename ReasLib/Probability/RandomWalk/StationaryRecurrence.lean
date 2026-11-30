@@ -5,6 +5,7 @@ public import ReasLib.Probability.RandomWalk.Range
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -126,7 +127,7 @@ private lemma pathLawEvalZeroCondExp_ae_eq_zero_of_measurablePathMap
       ∀ᵐ ξ ∂Q, Q[(fun η ↦ (η 0 : ℝ)) | MeasurableSpace.invariants shift] ξ = 0 := by
     have hZeroAeP :
         ∀ᵐ ω ∂P, ψ ω ∈ {ξ : ℕ → ℤ | Q[(fun η ↦ (η 0 : ℝ)) | MeasurableSpace.invariants shift] ξ = 0} := by
-      simpa [Set.mem_setOf_eq] using hPullbackZero
+      simpa [Set.mem_ofPred_eq] using hPullbackZero
     exact (ae_map_iff hψ_aemeas hZeroSet).2 hZeroAeP
   exact hZeroAeQ
 
@@ -265,7 +266,7 @@ theorem measure_returnsToZeroInfinitelyOften_eq_one
   let shift : (ℕ → ℤ) → ℕ → ℤ := fun ω j ↦ Stream'.tail ω j
   have htailMeas : Measurable shift := by
     -- The one-step shift is coordinatewise measurable on the path space.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_pi_apply (i + 1 : ℕ)
   have hpathStationary : IsStationaryProcess Function.eval Q :=
     hstationary.stationary_pathLaw

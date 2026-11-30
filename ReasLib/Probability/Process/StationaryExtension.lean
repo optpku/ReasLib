@@ -6,6 +6,7 @@ public import ReasLib.Probability.Process.Stationary
 
 import Mathlib.Probability.Process.FiniteDimensionalLaws
 import ReasLib.MeasureTheory.Measure.ProjectiveLimit
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 /-
 Authors: Xuanzhi Ren
@@ -32,7 +33,7 @@ structures on the two path spaces. -/
 theorem measurable_nonnegativePathRestriction :
     Measurable (nonnegativePathRestriction (E := E)) := by
   change Measurable (fun (ω : ℤ → E) (n : ℕ) ↦ ω (n : ℤ))
-  exact measurable_pi_lambda _ fun n ↦ measurable_pi_apply (n : ℤ)
+  exact Measurable.of_eval fun n ↦ measurable_pi_apply (n : ℤ)
 
 /-- Stationarity at shift `0` supplies the a.e. measurable one-sided path
 map of the original process. -/
@@ -84,7 +85,7 @@ private def paddedPathRestriction (J : Finset ℤ) (N : ℕ) : (ℕ → E) → J
 private theorem measurable_paddedPathRestriction (J : Finset ℤ) (N : ℕ) :
     Measurable (paddedPathRestriction (E := E) J N) := by
   -- Proof comment: each output coordinate is evaluation of the input path at a fixed natural time.
-  refine measurable_pi_lambda _ fun j ↦ ?_
+  refine Measurable.of_eval fun j ↦ ?_
   exact measurable_pi_apply (Int.toNat ((j : ℤ) + N))
 
 /-- The finite-dimensional law obtained from the shifted one-sided
@@ -204,7 +205,7 @@ indices is measurable. -/
 private theorem measurable_restrictFromEmbeddedNat (I : Finset ℕ) :
     Measurable (restrictFromEmbeddedNat (E := E) I) := by
   -- Proof comment: each coordinate is evaluation at the corresponding embedded natural index.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply (⟨(i : ℤ), mem_embeddedNat I i.2⟩ :
     I.map (Nat.castEmbedding (R := ℤ)))
 
@@ -284,7 +285,7 @@ private def translateTuple (s : ℤ) (I : Finset ℤ) :
 private theorem measurable_translateTuple (s : ℤ) (I : Finset ℤ) :
     Measurable (translateTuple (E := E) s I) := by
   -- Proof comment: each coordinate after reindexing is evaluation at one translated index.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply
     (⟨s + i, Finset.mem_map.mpr ⟨i, i.2, rfl⟩⟩ : translateFinset s I)
 
@@ -417,7 +418,7 @@ theorem exists_two_sided_stationary_extension
     have hShiftAe :
         AEMeasurable (fun ω t ↦ ω (s + t)) (Pext : Measure (ℤ → E)) := by
       -- Proof comment: the shifted canonical path is measurable coordinatewise.
-      exact (measurable_pi_lambda _ fun t ↦ measurable_pi_apply (s + t)).aemeasurable
+      exact (Measurable.of_eval fun t ↦ measurable_pi_apply (s + t)).aemeasurable
     have hIdAe : AEMeasurable (fun ω : ℤ → E ↦ ω) (Pext : Measure (ℤ → E)) :=
       measurable_id.aemeasurable
     rw [ProbabilityTheory.identDistrib_iff_forall_finset_identDistrib

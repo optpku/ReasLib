@@ -111,7 +111,7 @@ private theorem exists_standard_residue_lift
   have hκ : Q.HasMap (τ P.X) := (P.hasMap_X.map τ).map_algebraMap
   have hd : aeval (τ P.X) Q.f.derivative ≠ 0 :=
     isUnit_iff_ne_zero.mp hκ.isUnit_derivative_f
-  obtain ⟨a, ha, hres⟩ := ((HenselianLocalRing.TFAE T).out 0 1 rfl rfl).mp
+  obtain ⟨a, ha, hres⟩ := ((HenselianLocalRing.TFAE T).out 1 2 rfl rfl).mp
     (inferInstance : HenselianLocalRing T) Q.f Q.monic_f (τ P.X) hκ.1 hd
   have hmap : P.HasMap a := by
     refine ⟨?_, ?_⟩

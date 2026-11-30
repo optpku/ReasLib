@@ -98,11 +98,11 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
   · by_cases hij : j = i + 1
     · subst hij
       by_cases hj_lt : i + 1 < -p
-      · rw [truncationFiltrationSubobject, if_pos hi_lt, truncationFiltrationSubobject,
-          if_pos hj_lt, Subobject.pullback_top]
+      · rw [truncationFiltrationSubobject, ite_eq_left hi_lt, truncationFiltrationSubobject,
+          ite_eq_left hj_lt, Subobject.pullback_top]
       · have hj_eq : i + 1 = -p := by omega
-        rw [truncationFiltrationSubobject, if_pos hi_lt, truncationFiltrationSubobject,
-          if_neg hj_lt, if_pos hj_eq]
+        rw [truncationFiltrationSubobject, ite_eq_left hi_lt, truncationFiltrationSubobject,
+          ite_eq_right hj_lt, ite_eq_left hj_eq]
         apply Subobject.le_of_factors
         rw [pullback_factors_iff]
         exact kernelSubobject_factors _ _ (by
@@ -112,7 +112,7 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
           simpa [ComplexShape.up, eq_comm] using hij
         apply K.shape
         exact hshape
-      rw [truncationFiltrationSubobject, if_pos hi_lt]
+      rw [truncationFiltrationSubobject, ite_eq_left hi_lt]
       apply Subobject.le_of_factors
       rw [pullback_factors_iff]
       simpa [hd] using
@@ -123,11 +123,11 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
     · subst i
       by_cases hij : j = -p + 1
       · subst j
-        rw [truncationFiltrationSubobject, if_neg (lt_irrefl _), if_pos rfl,
+        rw [truncationFiltrationSubobject, ite_eq_right (lt_irrefl _), ite_eq_left rfl,
           truncationFiltrationSubobject]
         have hj_not_lt : ¬ -p + 1 < -p := by omega
         have hj_ne : ¬ -p + 1 = -p := by omega
-        rw [if_neg hj_not_lt, if_neg hj_ne]
+        rw [ite_eq_right hj_not_lt, ite_eq_right hj_ne]
         apply Subobject.le_of_factors
         rw [pullback_factors_iff]
         exact (Subobject.bot_factors_iff_zero _).2 (by
@@ -137,7 +137,7 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
             simpa [ComplexShape.up, eq_comm] using hij
           apply K.shape
           exact hshape
-        rw [truncationFiltrationSubobject, if_neg (lt_irrefl _), if_pos rfl]
+        rw [truncationFiltrationSubobject, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
         apply Subobject.le_of_factors
         rw [pullback_factors_iff]
         simpa [hd] using
@@ -145,7 +145,7 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
             (truncationFiltrationSubobject K p j).Factors
               (0 : ((kernelSubobject (K.d (-p) (-p + 1)) : Subobject (K.X (-p))) : 𝒜) ⟶
                 K.X j))
-    · rw [truncationFiltrationSubobject, if_neg hi_lt, if_neg hi_eq]
+    · rw [truncationFiltrationSubobject, ite_eq_right hi_lt, ite_eq_right hi_eq]
       exact bot_le
 
 /-- The truncation filtration `F^p(K^•) = τ_{\le -p}(K^•)` on a cochain complex. -/
@@ -175,7 +175,7 @@ noncomputable def stageTermIsoOfLT
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hn : n < -p) :
     ((K.truncationFiltration).stage p).X n ≅ K.X n := by
   change (truncationFiltrationSubobject K p n : 𝒜) ≅ K.X n
-  rw [truncationFiltrationSubobject, if_pos hn, Subobject.top_eq_id]
+  rw [truncationFiltrationSubobject, ite_eq_left hn, Subobject.top_eq_id]
   exact Subobject.underlyingIso (𝟙 (K.X n))
 
 /-- At the cutoff degree, the stage term has the explicit kernel-to-cycles identification. -/
@@ -183,7 +183,7 @@ noncomputable def stageTermIsoCycles
     (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
     ((K.truncationFiltration).stage p).X (-p) ≅ K.cycles (-p) := by
   change (truncationFiltrationSubobject K p (-p) : 𝒜) ≅ K.cycles (-p)
-  rw [truncationFiltrationSubobject, if_neg (lt_irrefl _), if_pos rfl]
+  rw [truncationFiltrationSubobject, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
   let S : ShortComplex 𝒜 := K.sc' (-p - 1) (-p) (-p + 1)
   let hprev : (ComplexShape.up ℤ).prev (-p) = -p - 1 := by
     apply ComplexShape.prev_eq'
@@ -199,8 +199,8 @@ theorem termIsZero_of_gt
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hn : -p < n) :
     IsZero (((K.truncationFiltration).stage p).X n) := by
   change IsZero ((truncationFiltrationSubobject K p n : 𝒜))
-  rw [truncationFiltrationSubobject, if_neg (not_lt_of_ge (le_of_lt hn))]
-  rw [if_neg (by omega : ¬ n = -p)]
+  rw [truncationFiltrationSubobject, ite_eq_right (not_lt_of_ge (le_of_lt hn))]
+  rw [ite_eq_right (by omega : ¬ n = -p)]
   exact (isZero_zero _).of_iso Subobject.botCoeIsoZero
 
 /-- An index on or below the cutoff is represented by `embeddingUpIntLE`. -/

@@ -149,7 +149,7 @@ def ordinaryBaseChange :
     ((smallEtalePullback vertical).sheafAdjunctionContinuous AddCommGrpCat.{u}
       S.smallEtaleTopology X.smallEtaleTopology)
     ((smallEtalePullback vertical').sheafAdjunctionContinuous AddCommGrpCat.{u}
-      S'.smallEtaleTopology X'.smallEtaleTopology)) inverseSquare.hom).natTrans
+      S'.smallEtaleTopology X'.smallEtaleTopology)) inverseSquare.hom)
 
 end Squares
 

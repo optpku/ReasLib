@@ -29,9 +29,9 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The strict based functor on categories of elements induced by a natural transformation. -/
 def basedMap {U V : C ⥤ Type w} (α : U ⟶ V) :
-    BasedCategory.ofFunctor (π U) ⥤ᵇ BasedCategory.ofFunctor (π V) where
-  toFunctor := map α
-  w := map_π α
+    BasedCategory.ofFunctor (Functor.Elements.π U) ⥤ᵇ BasedCategory.ofFunctor (Functor.Elements.π V) where
+  toFunctor := NatTrans.mapElements α
+  w := NatTrans.mapElements_comp_π α
 
 end CategoryTheory.CategoryOfElements
 

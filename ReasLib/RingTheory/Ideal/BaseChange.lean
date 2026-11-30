@@ -40,8 +40,7 @@ noncomputable def baseChangeMul : S ⊗[R] I →ₗ[S] S :=
 /-- The ambient base-change multiplication map takes values in the mapped ideal. -/
 theorem baseChangeMul_mem (x : S ⊗[R] I) :
     baseChangeMul I S x ∈ I.map (algebraMap R S) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simpa using (I.map (algebraMap R S)).zero_mem
+  induction x using TensorProduct.inductionOn with
   | add x y hx hy => simpa only [map_add] using (I.map (algebraMap R S)).add_mem hx hy
   | tmul s x =>
     change (x : R) • s ∈ I.map (algebraMap R S)

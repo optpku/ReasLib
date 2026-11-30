@@ -69,8 +69,8 @@ theorem deltaSequence_apply (n j : ℕ) :
     deltaSequence n j = if j = n then 1 else 0 := by
   by_cases h : j = n
   · subst h
-    rw [if_pos rfl, deltaSequence, lp.single_apply_self]
-  · rw [if_neg h, deltaSequence]
+    rw [ite_eq_left rfl, deltaSequence, lp.single_apply_self]
+  · rw [ite_eq_right h, deltaSequence]
     exact lp.single_apply_ne (E := fun _ : ℕ ↦ ℝ) 2 n 1 h
 
 /-- The harmonic diagonal sends `deltaSequence n` to the correspondingly scaled basis vector. -/
@@ -276,7 +276,7 @@ lemma harmonicTruncWeights_memℓp (N : ℕ) :
     have hbound : (1 / ((j : ℝ) + 1) : ℝ) ≤ 1 := by
       simpa using
         (one_div_le_one_div_of_le (show (0 : ℝ) < 1 by norm_num) hden)
-    simpa only [if_pos hj, Real.norm_eq_abs, abs_of_nonneg hdiv] using hbound
+    simpa only [ite_eq_left hj, Real.norm_eq_abs, abs_of_nonneg hdiv] using hbound
   · simp [hj]
 
 /-- The first `N` harmonic coefficients, padded by zeros, as an
@@ -305,7 +305,7 @@ lemma harmonicTailWeights_memℓp (N : ℕ) :
     have hbound : (1 / ((j : ℝ) + 1) : ℝ) ≤ 1 := by
       simpa using
         (one_div_le_one_div_of_le (show (0 : ℝ) < 1 by norm_num) hden)
-    simpa only [if_pos hj, Real.norm_eq_abs, abs_of_nonneg hdiv] using hbound
+    simpa only [ite_eq_left hj, Real.norm_eq_abs, abs_of_nonneg hdiv] using hbound
   · simp [hj]
 
 /-- The harmonic coefficients from index `N` onward, padded with zeros at earlier indices,
@@ -435,7 +435,7 @@ lemma harmonicTailWeights_norm_apply_le (N j : ℕ) :
     ‖harmonicTailWeights N j‖ ≤ 1 / ((N : ℝ) + 1) := by
   -- Split on whether the coordinate lies in the retained tail and compare reciprocal bounds.
   by_cases hj : N ≤ j
-  · rw [harmonicTailWeights_apply, if_pos hj, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  · rw [harmonicTailWeights_apply, ite_eq_left hj, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     have hpos : 0 < (N : ℝ) + 1 := by
       positivity
     have hden : (N : ℝ) + 1 ≤ (j : ℝ) + 1 := by

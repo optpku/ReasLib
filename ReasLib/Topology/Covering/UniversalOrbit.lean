@@ -392,7 +392,8 @@ private noncomputable def universalCoverOrbitProjection_fiberHomeomorph
       rcases y with ⟨q, hq⟩
       rcases Quotient.exists_rep q with ⟨x, rfl⟩
       have hx : p x = z := by
-        simpa [universalCoverOrbitProjection] using hq
+        simpa only [universalCoverOrbitProjection_mk] using
+          (show universalCoverOrbitProjection hp e H (Quotient.mk'' x) = z from hq)
       refine ⟨Quotient.mk'' ⟨x, hx⟩, ?_⟩
       apply Subtype.ext
       rfl
@@ -521,11 +522,7 @@ private noncomputable abbrev universalCoverDeck_chartFiberMulAction
     · have hdeck :
           p ((γ : FundamentalGroup B (p e)) • (T.symm (⟨z, hzV⟩, ξ)).1) =
             p (T.symm (⟨z, hzV⟩, ξ)).1 := by
-        have hcomm :=
-          congrArg
-            (fun f : TopCat.of E ⟶ TopCat.of B => f.hom (T.symm (⟨z, hzV⟩, ξ)).1)
-            (Over.w ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ).hom)
-        simpa [ContinuousMap.comp_apply, universalCoverDeck_smul_def] using! hcomm
+        exact apply_universalCoverDeck_smul hp e γ.1 (T.symm (⟨z, hzV⟩, ξ)).1
       calc
         ((T
             ⟨(γ : FundamentalGroup B (p e)) • (T.symm (⟨z, hzV⟩, ξ)).1,
@@ -930,11 +927,7 @@ private theorem universalCoverDeck_chartHomeomorph_equivariant
   -- The first chart coordinate stays fixed because every deck transformation preserves `p`.
   have hproj :
       p ((γ : FundamentalGroup B (p e)) • x.1) = p x.1 := by
-    have hcomm :=
-      congrArg
-        (fun f : TopCat.of E ⟶ TopCat.of B => f.hom x.1)
-        (Over.w ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ).hom)
-    simpa [ContinuousMap.comp_apply, universalCoverDeck_smul_def] using! hcomm
+    exact apply_universalCoverDeck_smul hp e γ.1 x.1
   apply Prod.ext
   · apply Subtype.ext
     calc
@@ -1467,7 +1460,9 @@ private theorem universalCoverOrbitProjection_isFundamentalNeighborhood
   intro x
   rcases x with ⟨q, hq⟩
   rcases Quotient.exists_rep q with ⟨y, rfl⟩
-  let yV : p ⁻¹' V := ⟨y, by simpa [universalCoverOrbitProjection] using hq⟩
+  let yV : p ⁻¹' V := ⟨y, by
+    simpa only [Set.mem_preimage, universalCoverOrbitProjection_mk] using
+      (show universalCoverOrbitProjection hp e H (Quotient.mk'' y) ∈ V from hq)⟩
   let T' : p ⁻¹' V ≃ₜ V × (p ⁻¹' ({z} : Set B)) := Classical.choose hFundV.2.2.2.2.2
   let hT' : ∀ x, (T' x).1.1 = p x := Classical.choose_spec hFundV.2.2.2.2.2
   have hPre_apply :

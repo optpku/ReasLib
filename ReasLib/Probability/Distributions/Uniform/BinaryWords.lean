@@ -39,7 +39,7 @@ private theorem permuteBinaryWord_mem_binaryWordsWithWeight_iff {N M : ℕ}
         (Finset.univ.filter fun i : Fin N ↦ x i).card := by
     refine Finset.card_nbij (fun i : Fin N ↦ ρ.symm i) ?_ ?_ ?_
     · intro i hi
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hi ⊢
+      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hi ⊢
       exact hi
     · intro i hi j hj hij
       exact ρ.symm.injective hij

@@ -123,13 +123,15 @@ theorem signedAngle_frame_lowVector_mul (a₁ b₁ d₁ a₂ b₂ d₂ : ℝ)
             (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
           ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
               (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
-  unfold EuclideanPlane.SignedAngle.coordinate EuclideanPlane.frame
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
-    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
-  congr 1
-  field_simp [h₁, h₂]
-  ring
+  unfold EuclideanPlane.SignedAngle.coordinate
+  apply congrArg Real.arctan
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
+  unfold EuclideanPlane.frame
+  simp only [EuclideanPlane.perp_apply, RealSymmetric2.lowVector,
+    RealSymmetric2.lowRaw, PiLp.smul_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, smul_eq_mul]
+  refine Eq.trans ?_ (mul_div_mul_right _ _ (mul_ne_zero (inv_ne_zero h₁) (inv_ne_zero h₂)))
+  congr 1 <;> ring
 
 /-- A positive base-point pairing with an analytic vector field persists on a positive-radius
 ball, using the fixed analytic low-eigenvector branch throughout. -/

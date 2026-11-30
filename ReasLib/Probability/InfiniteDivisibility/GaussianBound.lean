@@ -435,7 +435,7 @@ private theorem stretchedExponentialIsInfinitelyDivisibleCFPOfIsCFP
   intro n
   let c : ℝ := (n : ℝ) ^ (-1 / α)
   let ν : ProbabilityMeasure ℝ :=
-    μ.map (f := fun x : ℝ ↦ c * x) (by fun_prop)
+    μ.map (fun x : ℝ ↦ c * x)
   refine ⟨fun t : ℝ ↦ Complex.exp (-(|t| ^ α / (n : ℝ) : ℝ)), ?_, ?_⟩
   · refine ⟨ν, ?_⟩
     funext t

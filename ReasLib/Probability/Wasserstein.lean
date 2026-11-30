@@ -104,8 +104,8 @@ public theorem wassersteinDistance_eq_sSup_lipschitz_of_integrableDist
       linarith
     obtain ⟨t, htfin, hx₀t, ρ, hρmeas, hρx₀, hErrP, hErrQ⟩ :=
       existsFiniteRangeRepresentativeWithSmallMeanError x₀ P Q hP hQ hε
-    let Pρ : ProbabilityMeasure t := P.map (f := ρ) hρmeas.aemeasurable
-    let Qρ : ProbabilityMeasure t := Q.map (f := ρ) hρmeas.aemeasurable
+    let Pρ : ProbabilityMeasure t := P.map ρ
+    let Qρ : ProbabilityMeasure t := Q.map ρ
     let errReal : ℝ :=
       ∫ x, dist x (ρ x).1 ∂(P : Measure E) +
         ∫ x, dist x (ρ x).1 ∂(Q : Measure E)

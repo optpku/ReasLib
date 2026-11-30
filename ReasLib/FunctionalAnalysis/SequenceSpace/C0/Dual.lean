@@ -33,21 +33,21 @@ private theorem sum_abs_apply_c0Single_le_norm (φ : StrongDual ℝ C0Seq) (s : 
   have hy_apply (m : ℕ) :
       y m = if m ∈ s then (SignType.sign (φ (c0Single m 1)) : ℝ) else 0 := by
     by_cases hm : m ∈ s
-    · rw [if_pos hm]
+    · rw [ite_eq_left hm]
       simp only [y, ← evalCLM_apply, map_sum, map_smul, smul_eq_mul]
       rw [Finset.sum_eq_single m]
-      · rw [evalCLM_apply, c0Single_apply, if_pos rfl, mul_one]
+      · rw [evalCLM_apply, c0Single_apply, ite_eq_left rfl, mul_one]
       · intro n hn hnm
-        rw [evalCLM_apply, c0Single_apply, if_neg (Ne.symm hnm), mul_zero]
+        rw [evalCLM_apply, c0Single_apply, ite_eq_right (Ne.symm hnm), mul_zero]
       · exact fun hms ↦ (hms hm).elim
-    · rw [if_neg hm]
+    · rw [ite_eq_right hm]
       simp only [y, ← evalCLM_apply, map_sum, map_smul, smul_eq_mul]
       refine Finset.sum_eq_zero fun n hn ↦ ?_
       have hmn : m ≠ n := by
         intro h
         subst n
         exact hm hn
-      rw [evalCLM_apply, c0Single_apply, if_neg hmn, mul_zero]
+      rw [evalCLM_apply, c0Single_apply, ite_eq_right hmn, mul_zero]
   have hy_norm : ‖y‖ ≤ 1 := by
     -- Every coordinate of the sign vector has absolute value at most one.
     rw [norm_eq_iSup_abs]
@@ -157,22 +157,22 @@ private theorem tendsto_sum_range_smul_c0Single (x : C0Seq) :
       (∑ n ∈ Finset.range N, x n • c0Single n 1) k = if k < N then x k else 0 := by
     -- At a fixed coordinate, the finite sum either contains its unique singleton or vanishes.
     by_cases hk : k < N
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       simp only [← evalCLM_apply, map_sum, map_smul, smul_eq_mul]
       rw [Finset.sum_eq_single k]
-      · rw [evalCLM_apply, evalCLM_apply, c0Single_apply, if_pos rfl, mul_one]
+      · rw [evalCLM_apply, evalCLM_apply, c0Single_apply, ite_eq_left rfl, mul_one]
       · intro n hn hnk
-        simp only [evalCLM_apply, c0Single_apply, if_neg (Ne.symm hnk), mul_zero]
+        simp only [evalCLM_apply, c0Single_apply, ite_eq_right (Ne.symm hnk), mul_zero]
       · intro hkNotMem
         exact (hkNotMem (Finset.mem_range.mpr hk)).elim
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       simp only [← evalCLM_apply, map_sum, map_smul, smul_eq_mul]
       refine Finset.sum_eq_zero fun n hn ↦ ?_
       have hkn : k ≠ n := by
         intro h
         subst n
         exact hk (Finset.mem_range.mp hn)
-      simp only [evalCLM_apply, c0Single_apply, if_neg hkn, mul_zero]
+      simp only [evalCLM_apply, c0Single_apply, ite_eq_right hkn, mul_zero]
   -- Vanishing of the tail gives a single index controlling every remaining coordinate.
   rw [ZeroAtInftyContinuousMap.tendsto_iff_tendstoUniformly]
   refine Metric.tendstoUniformly_iff.mpr fun ε hε ↦ ?_
@@ -180,9 +180,9 @@ private theorem tendsto_sum_range_smul_c0Single (x : C0Seq) :
   refine Filter.eventually_atTop.mpr ⟨N, fun M hNM k ↦ ?_⟩
   rw [hPrefixApply]
   by_cases hk : k < M
-  · simp only [if_pos hk, dist_self, hε]
+  · simp only [ite_eq_left hk, dist_self, hε]
   · have hMk : M ≤ k := Nat.le_of_not_gt hk
-    simpa only [if_neg hk] using hN k (hNM.trans hMk)
+    simpa only [ite_eq_right hk] using hN k (hNM.trans hMk)
 
 /-- Applying a continuous functional to the finite coordinate truncations converges to its
 value on the original sequence. -/

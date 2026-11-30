@@ -63,7 +63,7 @@ private theorem compatibility_difference_getLimitCone {D : Type u} [Category.{v}
     Pi.π K.family (n + 1) ≫ K.transitionMap (Nat.le_succ n)) = K.milnorDifferenceMap
   apply Pi.hom_ext
   intro n
-  rw [Pi.lift_π]
+  rw [Pi.lift_comp_π]
   simp only [SequentialInverseSystem.milnorDifferenceMap, Preadditive.sub_comp,
     Category.id_comp, Pi.map'_comp_π]
 

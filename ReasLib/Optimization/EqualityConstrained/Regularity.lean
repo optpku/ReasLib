@@ -395,7 +395,7 @@ theorem objectiveGradientExtension_eq (h : Regularity f c)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ h.region) :
     h.objectiveGradientExtension x = gradient f x := by
   classical
-  simp only [objectiveGradientExtension, Set.piecewise, if_pos hx]
+  simp only [objectiveGradientExtension, Set.piecewise, ite_eq_left hx]
 
 /-- The zero extension of the objective gradient is globally measurable. -/
 theorem measurable_objectiveGradientExtension (h : Regularity f c) :
@@ -416,7 +416,7 @@ theorem constraintExtension_eq (h : Regularity f c)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ h.region) :
     h.constraintExtension x = c x := by
   classical
-  simp only [constraintExtension, Set.piecewise, if_pos hx]
+  simp only [constraintExtension, Set.piecewise, ite_eq_left hx]
 
 /-- The zero extension of the constraint map is globally measurable. -/
 theorem measurable_constraintExtension (h : Regularity f c) :
@@ -438,7 +438,7 @@ theorem constraintFDerivExtension_eq (h : Regularity f c)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ h.region) :
     h.constraintFDerivExtension x = fderiv ℝ c x := by
   classical
-  simp only [constraintFDerivExtension, Set.piecewise, if_pos hx]
+  simp only [constraintFDerivExtension, Set.piecewise, ite_eq_left hx]
 
 /-- The zero extension of the constraint derivative is globally measurable. -/
 theorem measurable_constraintFDerivExtension (h : Regularity f c) :
@@ -460,7 +460,7 @@ theorem constraintGradientExtension_eq (h : Regularity f c)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ h.region) :
     h.constraintGradientExtension x = constraintGradient c x := by
   classical
-  simp only [constraintGradientExtension, Set.piecewise, if_pos hx]
+  simp only [constraintGradientExtension, Set.piecewise, ite_eq_left hx]
 
 /-- The zero extension of the constraint-gradient operator is globally measurable. -/
 theorem measurable_constraintGradientExtension (h : Regularity f c) :

@@ -93,8 +93,8 @@ private lemma nonnegSupportRestriction_nonneg (U X : Matrix row col ℝ) :
   -- A retained entry passes the nonnegativity test; every other entry is zero.
   refine Set.mem_matrix.mpr fun i j ↦ Set.mem_Ici.mpr ?_
   by_cases h : 0 ≤ U i j ∧ 0 ≤ X i j
-  · simpa only [nonnegSupportRestriction, if_pos h] using h.2
-  · simp only [nonnegSupportRestriction, if_neg h, le_refl]
+  · simpa only [nonnegSupportRestriction, ite_eq_left h] using h.2
+  · simp only [nonnegSupportRestriction, ite_eq_right h, le_refl]
 
 omit [Fintype row] [Fintype col] in
 /-- The sign restriction vanishes wherever the center is negative. -/
@@ -102,7 +102,7 @@ private lemma nonnegSupportRestriction_eq_zero (U X : Matrix row col ℝ)
     (i : row) (j : col) (hU : U i j < 0) : nonnegSupportRestriction U X i j = 0 := by
   -- The first sign test fails at a negative entry of the center.
   have h : ¬ (0 ≤ U i j ∧ 0 ≤ X i j) := fun h ↦ hU.not_ge h.1
-  simp only [nonnegSupportRestriction, if_neg h]
+  simp only [nonnegSupportRestriction, ite_eq_right h]
 
 /-- The sign restriction improves the loss to `U` on
 nonnegative matrices by at least the loss between the input and its restriction. -/
@@ -114,7 +114,7 @@ private lemma frobeniusLoss_nonnegSupportRestriction_add_le (U X : Matrix row co
   refine frobeniusLoss_add_dist_le_of_entrywise_zeroing U X _ fun i j ↦ ?_
   have hEntry := Set.mem_Ici.mp (Set.mem_matrix.mp hX i j)
   by_cases hU : 0 ≤ U i j
-  · exact Or.inl (if_pos ⟨hU, hEntry⟩)
+  · exact Or.inl (ite_eq_left ⟨hU, hEntry⟩)
   · have hNeg := lt_of_not_ge hU
     exact Or.inr ⟨nonnegSupportRestriction_eq_zero U X i j hNeg,
       mul_nonpos_of_nonneg_of_nonpos hEntry hNeg.le⟩
@@ -127,8 +127,8 @@ private lemma frobeniusLoss_projNonnegSupportRestriction_add_le (U X : Matrix ro
   -- At a zeroed entry, the projected center is zero or the input is negative.
   refine frobeniusLoss_add_dist_le_of_entrywise_zeroing U.projNonneg X _ fun i j ↦ ?_
   by_cases h : 0 ≤ U i j ∧ 0 ≤ X i j
-  · exact Or.inl (if_pos h)
-  · refine Or.inr ⟨if_neg h, ?_⟩
+  · exact Or.inl (ite_eq_left h)
+  · refine Or.inr ⟨ite_eq_right h, ?_⟩
     by_cases hU : 0 ≤ U i j
     · have hX : X i j ≤ 0 := (lt_of_not_ge fun hx ↦ h ⟨hU, hx⟩).le
       rw [projNonneg_apply, max_eq_right hU]
@@ -170,7 +170,7 @@ theorem argminNonnegSparse_eq_hardThresholding (s : ℕ) (U : Matrix row col ℝ
   let R := nonnegSupportRestriction U
   have hSubset : feasible ⊆ sparse := Set.inter_subset_right
   ext X
-  rw [Set.mem_setOf_eq, mem_hardThresholding_frobeniusLoss_iff]
+  rw [Set.mem_ofPred_eq, mem_hardThresholding_frobeniusLoss_iff]
   refine isMinOn_iff_of_commonRestriction (fun Y ↦ frobeniusLoss Y U)
     (fun Y ↦ frobeniusLoss Y U.projNonneg) R (frobeniusLoss U.projNonneg U) hSubset ?_ ?_ ?_ ?_ X
   · exact fun Y hY ↦ ⟨nonnegSupportRestriction_nonneg U Y, nonnegSupportRestriction_sparse hY⟩
@@ -186,7 +186,7 @@ private lemma hammingBoundEqSparseSetFloor (bound : ℝ) (hbound : 0 ≤ bound) 
     {X : Matrix row col ℝ | (hammingNorm (fun ij : row × col ↦ X ij.1 ij.2) : ℝ) ≤ bound} =
       Matrix.sparseMatrices (Nat.floor bound) := by
   ext X
-  simp only [Set.mem_setOf_eq, Matrix.mem_sparseMatrices_iff, Nat.le_floor_iff hbound]
+  simp only [Set.mem_ofPred_eq, Matrix.mem_sparseMatrices_iff, Nat.le_floor_iff hbound]
 
 /-- At a positive proximal parameter, the sum of the nonnegativity and sparsity
 indicators has proximal set equal to the full hard-thresholding set of the

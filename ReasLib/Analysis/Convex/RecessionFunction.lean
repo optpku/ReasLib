@@ -72,7 +72,7 @@ is the supremum of the translated increments `f (x + y) - f x` over that domain.
 each increment `f (x + 0) - f x` on the effective domain is zero. -/
 theorem recession_zero (f : H → Set.Ioi (⊥ : EReal))
     (hdom : (effectiveDomain f).Nonempty) : (recession f hdom 0 : EReal) = 0 := by
-  rw [recession_apply]
+  rw [recession_apply f hdom 0]
   simp only [add_zero]
   have hself (x : H) (hx : x ∈ effectiveDomain f) :
       (f x : EReal) - (f x : EReal) = 0 :=
@@ -98,7 +98,7 @@ theorem recession_le_iff
     {y : H} {r : EReal} :
     (recession f hdom y : EReal) ≤ r ↔
       ∀ x ∈ effectiveDomain f, (f (x + y) : EReal) - (f x : EReal) ≤ r := by
-  rw [recession_apply, sSup_le_iff]
+  rw [recession_apply f hdom y, sSup_le_iff]
   constructor
   · intro hs x hx
     exact hs _ ⟨x, hx, rfl⟩
@@ -114,7 +114,7 @@ theorem recession_eq_iSup_increment
     (recession f hdom y : EReal) =
       ⨆ x : effectiveDomain f, ((f ((x : H) + y) : EReal) - (f x : EReal)) := by
   -- Rewrite the defining `sSup` over an image as an `iSup` over the subtype of domain points.
-  rw [recession_apply]
+  rw [recession_apply f hdom y]
   exact sSup_image'
 
 end ERealFunction

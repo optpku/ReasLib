@@ -117,6 +117,7 @@ acting free group is presented as `FreeGroup α`.  Mathlib's general
 Nielsen--Schreier instance uses an abstract chosen basis; this version keeps
 the original generator type visible for the cardinality computation. -/
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[reducible] def freeActionGroupoidIsFree (α : Type u) (A : Type u)
     [MulAction (FreeGroup α) A] :
     IsFreeGroupoid (ActionCategory (FreeGroup α) A) where
@@ -126,7 +127,10 @@ the original generator type visible for the cardinality computation. -/
   unique_lift := by
     intro X _ f
     let f' : α → (A → X) ⋊[mulAutArrow] FreeGroup α := fun e =>
-      ⟨fun b => @f ⟨(), _⟩ ⟨(), b⟩ ⟨e, smul_inv_smul _ b⟩, FreeGroup.of e⟩
+      ⟨fun b =>
+        @f (((FreeGroup.of e)⁻¹ • b : A) : ActionCategory (FreeGroup α) A)
+          (b : ActionCategory (FreeGroup α) A) ⟨e, smul_inv_smul (FreeGroup.of e) b⟩,
+        FreeGroup.of e⟩
     let F' : FreeGroup α →* (A → X) ⋊[mulAutArrow] FreeGroup α :=
       FreeGroup.lift f'
     refine ⟨ActionCategory.uncurry F' ?_, ?_, ?_⟩
@@ -136,7 +140,12 @@ the original generator type visible for the cardinality computation. -/
       intro e
       rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of]
       rfl
-    · rintro ⟨⟨⟩, a : A⟩ ⟨⟨⟩, b⟩ ⟨e, h : FreeGroup.of e • a = b⟩
+    · intro a b e
+      induction a with | mk a
+      induction b with | mk b
+      change A at a b
+      change {g : α // FreeGroup.of g • a = b} at e
+      rcases e with ⟨e, h⟩
       change (F' (FreeGroup.of _)).left _ = _
       rw [FreeGroup.lift_apply_of]
       cases inv_smul_eq_iff.mpr h.symm
@@ -167,7 +176,7 @@ the original generator type visible for the cardinality computation. -/
       · refine ActionCategory.cases ?_
         intros
         simp only [← hEF, ActionCategory.uncurry_map, ActionCategory.curry_apply_left,
-          ActionCategory.coe_back, ActionCategory.homOfPair.val]
+          ActionCategory.coe_back, ActionCategory.homOfPair_hom]
         rfl
 
 end GraphCoveringTheory

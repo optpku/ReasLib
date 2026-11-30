@@ -350,7 +350,7 @@ private theorem renewalIncrementFinGrid_singletonFiber_nullMeasurable_of_iid_exp
   let fm : Ω → Fin m → ℕ := fun ω i ↦
     renewalProcess Wm (u i.succ) ω - renewalProcess Wm (u i.castSucc) ω
   have hfm_meas : Measurable fm := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     have hpair :
         Measurable
           (fun ω ↦
@@ -438,7 +438,7 @@ private theorem renewalIncrementFinGrid_singletonFiber_nullMeasurable_of_iid_exp
     simpa [f, fm, hpath (u i.succ), hpath (u i.castSucc)]
   have hf_ae : AEMeasurable f μ := hfm_meas.aemeasurable.congr hf_ae_eq.symm
   -- Proof comment: an a.e.-measurable countable-valued map has null-measurable singleton fibers.
-  simpa [f, Set.preimage, Set.setOf_eq_eq_singleton] using
+  simpa [f, Set.preimage, Set.ofPred_eq_eq_singleton] using
     hf_ae.nullMeasurableSet_preimage (measurableSet_singleton k)
 
 /-- Splitting the first `K + l + 1` interarrivals into the prefix block
@@ -650,7 +650,7 @@ private theorem zeroAnchoredBlockStrip_piFinLast_preimage_eq_succ
       (Fin.sum_univ_castSucc (f := Fin.snoc y x))
   -- Proof comment: once the prefix and total sums are normalized, the transported strip is the
   -- explicit last-split head/tail region.
-  simp [Set.mem_preimage, Set.mem_setOf_eq, hprefix, htotal, add_comm, add_left_comm, add_assoc]
+  simp [Set.mem_preimage, Set.mem_ofPred_eq, hprefix, htotal, add_comm, add_left_comm, add_assoc]
 
 /-- For a fixed tail, the zero-anchored head section is the single tail
 set `Ioi (d - ∑ i, y i)` exactly on the simplex branch `∑ i, y i ≤ d`. -/
@@ -665,7 +665,7 @@ private theorem zeroAnchoredBlockStrip_headSection_eq
     · intro hx
       change (x, y) ∈
           {p : ℝ × (Fin l → ℝ) | 0 < p.1 ∧ (∑ i, p.2 i) ≤ d ∧ d < p.1 + ∑ i, p.2 i} at hx
-      simp only [Set.mem_setOf_eq] at hx
+      simp only [Set.mem_ofPred_eq] at hx
       have hx' : d - ∑ i, y i < x := by
         linarith [hx.2.2]
       simpa [hsum] using hx'
@@ -679,7 +679,7 @@ private theorem zeroAnchoredBlockStrip_headSection_eq
       change (x, y) ∈
           {p : ℝ × (Fin l → ℝ) | 0 < p.1 ∧ (∑ i, p.2 i) ≤ d ∧ d < p.1 + ∑ i, p.2 i}
       simp [hx0, hsum, hxd]
-  · simp [Set.mem_preimage, Set.mem_setOf_eq, hsum]
+  · simp [Set.mem_preimage, Set.mem_ofPred_eq, hsum]
 
 /-- The one-dimensional section of the zero-anchored strip has the
 explicit exponential tail mass on the simplex branch and vanishes off that branch. -/
@@ -1096,8 +1096,8 @@ private theorem tailDensity_mul_headSection_eq_simplexIndicator
       simpa [hsum, Set.indicator_of_mem hy_mem] using hmain
     · have hy_not_mem :
           y ∉ {z : Fin l → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ d} := by
-        simp [Set.mem_setOf_eq, hsum, hnonneg]
-      push_neg at hnonneg
+        simp [Set.mem_ofPred_eq, hsum, hnonneg]
+      push Not at hnonneg
       rcases hnonneg with ⟨i, hi_neg⟩
       have hpdf_zero : exponentialPDFReal α (y i) = 0 := by
         simp [exponentialPDFReal, gammaPDFReal, hi_neg]
@@ -1109,7 +1109,7 @@ private theorem tailDensity_mul_headSection_eq_simplexIndicator
       simpa [hsum, Set.indicator_of_notMem hy_not_mem, hprod_zero]
   · have hy_not_mem :
         y ∉ {z : Fin l → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ d} := by
-      simp [Set.mem_setOf_eq, hsum]
+      simp [Set.mem_ofPred_eq, hsum]
     -- Proof comment: outside the simplex branch, both the head-section term and the indicator
     -- vanish immediately.
     simpa [hsum, Set.indicator_of_notMem hy_not_mem]
@@ -1178,29 +1178,11 @@ private theorem zeroAnchoredBlockStrip_mass_eq_poissonSingleton
       {z : Fin (l + 1) → ℝ | 0 < z 0 ∧ (∑ i : Fin l, z i.castSucc) ≤ d ∧
           d < ∑ i : Fin (l + 1), z i} =
         (poissonMeasure (Real.toNNReal α * d)).real ({l} : Set ℕ) := by
-  have hPoissonSingleton :
-      (poissonMeasure (Real.toNNReal α * d)).real ({l} : Set ℕ) =
-        poissonPMFReal (Real.toNNReal α * d) l := by
-    -- Proof comment: a singleton real mass is the to-real of the corresponding Poisson PMF
-    -- weight.
-    rw [measureReal_def, poissonMeasure_singleton]
-    exact ENNReal.toReal_ofReal poissonPMFReal_nonneg
-  -- Proof comment: rewrite the singleton Poisson mass to the explicit PMF weight and compare it
-  -- directly with the closed strip-mass formula.
-  rw [measureReal_def]
-  calc
-    (Measure.pi (fun _ : Fin (l + 1) ↦ expMeasure α)).real
-        {z : Fin (l + 1) → ℝ | 0 < z 0 ∧ (∑ i : Fin l, z i.castSucc) ≤ d ∧
-            d < ∑ i : Fin (l + 1), z i}
-      =
-        Real.exp (-(α * d)) * (α : ℝ) ^ l * (d : ℝ) ^ l / (Nat.factorial l : ℝ) := by
-          simpa using zeroAnchoredBlockStrip_real_eq_poissonWeight hα l d
-    _ = poissonPMFReal (Real.toNNReal α * d) l := by
-          have hαnn : ((Real.toNNReal α : NNReal) : ℝ) = α := by
-            simp [Real.toNNReal, max_eq_left (le_of_lt hα)]
-          rw [poissonPMFReal, NNReal.coe_mul, hαnn, mul_pow]
-          ring
-    _ = (poissonMeasure (Real.toNNReal α * d)).real ({l} : Set ℕ) := hPoissonSingleton.symm
+  rw [poissonMeasure_real_singleton]
+  have hαnn : ((Real.toNNReal α : NNReal) : ℝ) = α := by
+    simp [Real.toNNReal, max_eq_left hα.le]
+  rw [NNReal.coe_mul, hαnn, mul_pow]
+  simpa only [mul_assoc] using zeroAnchoredBlockStrip_real_eq_poissonWeight hα l d
 
 /-- The zero-anchored strip is measurable under the finite product
 exponential law. -/

@@ -94,7 +94,7 @@ lemma independentMapRaw_eq_map (b r p h : ℝ) (hr : r ≠ 0) :
     independentMapRaw b r p h = map b (r, p, h) := by
   unfold independentMapRaw map
   dsimp
-  rw [if_neg hr]
+  rw [ite_eq_right hr]
   rfl
 
 /-- The three normalized residual entries produced by the first independent-radius step. -/

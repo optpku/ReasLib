@@ -133,7 +133,7 @@ theorem toPresheafFiber_naturality [LocallySmall.{q} C]
   change
     T.fiber.toPresheafFiber X x F ≫ T.fiber.presheafFiber.map η =
       η.app (op X) ≫ T.fiber.toPresheafFiber X x G
-  exact colimit.ι_map (Functor.whiskerLeft (CategoryOfElements.π T.fiber).op η)
+  exact colimit.ι_map (Functor.whiskerLeft (Functor.Elements.π T.fiber).op η)
     (op (T.fiber.elementsMk X x))
 
 /-- The category of elements of a directed inverse-system fiber is cofiltered. -/

@@ -43,8 +43,10 @@ def coverGeneratorTotalEquiv (α : Type u) (A : Type u)
       ⟨e.2, rfl⟩⟩
   left_inv e := by
     rcases e with ⟨x, y, ⟨e, h⟩⟩
-    rcases x with ⟨_, x⟩
-    rcases y with ⟨_, y⟩
+    induction x with | mk x
+    induction y with | mk y
+    change A at x y
+    change FreeGroup.of e • x = y at h
     cases h
     rfl
   right_inv e := by
@@ -60,12 +62,7 @@ def freeActionGeneratorTotalEquiv (α : Type u) (A : Type u)
     ⟨(e.1 : CoverVertex α A),
       ((FreeGroup.of e.2 • e.1 : A) : CoverVertex α A),
       ⟨e.2, rfl⟩⟩
-  left_inv e := by
-    rcases e with ⟨x, y, ⟨e, h⟩⟩
-    rcases x with ⟨_, x⟩
-    rcases y with ⟨_, y⟩
-    cases h
-    rfl
+  left_inv := (coverGeneratorTotalEquiv α A).left_inv
   right_inv e := by
     rcases e with ⟨a, e⟩
     rfl
@@ -226,10 +223,7 @@ theorem schreier_basis_fintype (α : Type u) [Fintype α]
     MulAction.isPretransitive_quotient (FreeGroup α) H
   letI : IsConnected
       (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
-    zigzag_isConnected fun x y =>
-      Relation.ReflTransGen.single <|
-        Or.inl <| nonempty_subtype.mpr
-          (show _ from MulAction.exists_smul_eq (FreeGroup α) x.back y.back)
+    inferInstance
   letI : IsFreeGroupoid
       (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
     freeActionGroupoidIsFree α (FreeGroup α ⧸ H)

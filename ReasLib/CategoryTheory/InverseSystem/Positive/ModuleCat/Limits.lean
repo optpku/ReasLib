@@ -56,6 +56,6 @@ private theorem limitProjectionSectionStage_of_le
     limitProjectionSectionStage F h_step n x m = F.transitionLinearMap hm x := by
   cases m using PNat.recOn with
   | one => rfl
-  | succ m => simp only [limitProjectionSectionStage, PNat.recOn_succ, dif_pos hm]
+  | succ m => simp only [limitProjectionSectionStage, PNat.recOn_succ, dite_eq_left hm]
 
 end CategoryTheory.PNatInverseSystem

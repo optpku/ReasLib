@@ -527,6 +527,12 @@ private theorem stage_union_to_ambient_hom_apply_ambient_loop
   -- Apply `mapOfEq_apply`, then collapse back to the original ambient loop.
   exact hraw.trans hnorm
 
+private theorem induction_on_loop {x : X} {motive : FundamentalGroup X x → Prop}
+    (mk : ∀ γ : Path x x, motive (FundamentalGroup.fromPath ⟦γ⟧))
+    (g : FundamentalGroup X x) : motive g :=
+  Path.Homotopic.Quotient.ind
+    (motive := fun q ↦ motive (FundamentalGroup.fromPath q)) mk (FundamentalGroup.toPath g)
+
 /-- For a cover closed under nonempty finite intersections, every cocone on the finite-stage
 fundamental groups admits a unique factorization through the ambient fundamental group. -/
 private theorem finiteStageCocone_existsUnique
@@ -582,8 +588,10 @@ private theorem finiteStageCocone_existsUnique
       _ = stage_value γ₁ T hγ₁ := by
             exact congrArg (fun q ↦ (C.ι.app T).hom q) hquot
       _ = raw_value γ₁ := (raw_value_spec γ₁ T hγ₁).symm
+  let quotient_value : Quotient (Path.Homotopic.setoid x x) → C.pt := fun q ↦
+    Quotient.liftOn q raw_value fun _ _ h ↦ raw_value_respects h
   let dMonoid : FundamentalGroup X x →* C.pt :=
-    { toFun := fun q ↦ Quotient.liftOn q raw_value fun _ _ h ↦ raw_value_respects h
+    { toFun := fun q ↦ quotient_value (FundamentalGroup.toPath q)
       map_one' := by
         -- Evaluate the ambient descendant on the constant loop inside any stage containing it.
         obtain ⟨T, hT⟩ :=
@@ -594,10 +602,8 @@ private theorem finiteStageCocone_existsUnique
           ext t
           rfl
         calc
-          Quotient.liftOn (1 : FundamentalGroup X x) raw_value
-              (fun _ _ h ↦ raw_value_respects h) =
-            raw_value (Path.refl x) := by
-                rfl
+          quotient_value (FundamentalGroup.toPath (1 : FundamentalGroup X x)) =
+            raw_value (Path.refl x) := rfl
           _ = stage_value (Path.refl x) T hT := raw_value_spec (Path.refl x) T hT
           _ = 1 := by
                 change
@@ -609,9 +615,9 @@ private theorem finiteStageCocone_existsUnique
                 exact (C.ι.app T).hom.map_one
       map_mul' := by
         intro a b
-        induction a using Path.Homotopic.Quotient.ind with
+        induction a using induction_on_loop with
         | mk γ =>
-            induction b using Path.Homotopic.Quotient.ind with
+            induction b using induction_on_loop with
             | mk δ =>
                 -- Put both representative loops in one common stage and compute there.
                 obtain ⟨Sγ, hγ⟩ :=
@@ -648,7 +654,7 @@ private theorem finiteStageCocone_existsUnique
   refine ⟨d, ?_, ?_⟩
   · intro T
     ext g
-    induction g using Path.Homotopic.Quotient.ind with
+    induction g using induction_on_loop with
     | mk γ =>
         calc
           dMonoid
@@ -667,7 +673,7 @@ private theorem finiteStageCocone_existsUnique
                     ambient_loop_in_stage_of_stage_loop O x hx T γ)
   · intro ψ hψ
     ext g
-    induction g using Path.Homotopic.Quotient.ind with
+    induction g using induction_on_loop with
     | mk γ =>
         obtain ⟨T, hγ⟩ :=
           loop_image_subset_finite_intersection_closed_union O hO hinter γ

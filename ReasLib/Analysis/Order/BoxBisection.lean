@@ -2,7 +2,7 @@ module
 
 import Mathlib.Data.Finset.Piecewise
 import Mathlib.Data.Fintype.Card
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.MidpointZero
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Ring
@@ -129,7 +129,8 @@ public theorem CoordinateBox.sideLengths_eq_half_after_bisection_block
         intro t ht
         induction t with
         | zero =>
-            simp [updatedCoords, side]
+            funext j
+            simp [updatedCoords, Finset.piecewise]
         | succ t ih =>
             have ht' : t < n + 1 := Nat.lt_of_succ_le ht
             have hstep_t :

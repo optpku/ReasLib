@@ -33,8 +33,9 @@ def ofAddGModule (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup
     DiscreteModuleCat ℤ G :=
   ⟨{ V := ModuleCat.of ℤ M
      ρ :=
-       { toFun := fun g => ModuleCat.ofHom ((Rep.ofDistribMulAction ℤ G M).ρ g)
+       { toFun := fun g => End.of (ModuleCat.ofHom (Representation.ofDistribMulAction ℤ G M g))
          map_one' := by
+           apply End.ext
            apply ModuleCat.hom_ext
            apply LinearMap.ext
            intro x
@@ -42,6 +43,7 @@ def ofAddGModule (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup
            exact one_smul G x
          map_mul' := by
            intro g h
+           apply End.ext
            apply ModuleCat.hom_ext
            apply LinearMap.ext
            intro x

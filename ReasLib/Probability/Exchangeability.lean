@@ -115,7 +115,7 @@ theorem IsExchangeable.comp_measurable {I T : Type*} [MeasurableSpace T]
   -- Proof comment: apply the tuple-law invariance of `X` and postcompose coordinatewise by `f`.
   have hIdent := hX u σ
   have hPost : Measurable (fun z : Fin n → E ↦ fun i ↦ f (z i)) := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact hf.comp (measurable_pi_apply i)
   simpa only [Function.comp_def] using hIdent.comp hPost
 
@@ -126,7 +126,7 @@ private theorem identDistribRestrictTuple {μ : Measure Ω} {m n : ℕ} {F G : �
     IdentDistrib (fun ω i ↦ F ω (a i)) (fun ω i ↦ G ω (a i)) μ μ := by
   -- Compose the ambient tuple law with the measurable restriction map.
   have hrestrict : Measurable (fun z : Fin m → E ↦ fun i ↦ z (a i)) := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_pi_apply (a i)
   exact hFG.comp hrestrict
 

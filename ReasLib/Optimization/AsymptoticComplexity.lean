@@ -21,7 +21,7 @@ positive order below the admissible quadratic bound. -/
 def restrictedDimensionFilter : Filter DimPair :=
   comap Prod.fst atTop ⊓
     principal
-      (setOf fun dims : DimPair ↦
+      (Set.ofPred fun dims : DimPair ↦
         0 < dims.2 ∧ dims.2 < dims.1 * (dims.1 + 1) / 2)
 
 /-- The restricted-dimension filter is nontrivial: for every sufficiently large ambient dimension

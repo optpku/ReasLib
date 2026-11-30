@@ -14,7 +14,8 @@ def columnsIntersect {R C : Type*} (A : Matrix R C Bool) (u v : C) : Prop :=
 /-- The column-intersection relation is symmetric. -/
 theorem columnsIntersect_symm
     {R C : Type*} (A : Matrix R C Bool) :
-    Symmetric (columnsIntersect A) := by
+    Std.Symm (columnsIntersect A) := by
+  constructor
   intro u v h
   rcases h with ⟨i, hiu, hiv⟩
   exact ⟨i, hiv, hiu⟩
@@ -25,9 +26,9 @@ theorem columnsIntersect_comm
     columnsIntersect A u v ↔ columnsIntersect A v u := by
   constructor
   · intro h
-    exact (columnsIntersect_symm A) h
+    exact (columnsIntersect_symm A).symm _ _ h
   · intro h
-    exact (columnsIntersect_symm A) h
+    exact (columnsIntersect_symm A).symm _ _ h
 
 /-- The intersection graph of a `0`-`1` matrix `A` is the simple graph on the column index type
 whose vertices are the columns of `A`, with distinct vertices `u` and `v` adjacent exactly when
@@ -44,7 +45,7 @@ theorem intersectionGraph_adj_iff_columnsIntersect
   constructor
   · rintro ⟨huv, huv' | hvu'⟩
     · exact ⟨huv, huv'⟩
-    · exact ⟨huv, (columnsIntersect_symm A) hvu'⟩
+    · exact ⟨huv, (columnsIntersect_symm A).symm _ _ hvu'⟩
   · rintro ⟨huv, hrow⟩
     exact ⟨huv, Or.inl hrow⟩
 

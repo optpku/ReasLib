@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.FundamentalClass.Functors
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne

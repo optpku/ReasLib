@@ -89,7 +89,7 @@ theorem dual_projected_subgradient_full_average_iterate_zero_constraint
         (X := X) (g := g) k =
       (xSeq k : E) := by
   -- The repaired owner is defined by this branch split, so the zero-constraint case simplifies.
-  rw [dual_projected_subgradient_full_average_iterate, if_pos hzero]
+  rw [dual_projected_subgradient_full_average_iterate, ite_eq_left hzero]
 alias dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero :=
   dual_projected_subgradient_full_average_iterate_zero_constraint
 
@@ -108,7 +108,7 @@ theorem dual_projected_subgradient_full_average_iterate_eq_weighted_sum
     intro h
     rcases h with ⟨n, hn⟩
     exact hactive n hn
-  rw [dual_projected_subgradient_full_average_iterate, if_neg hzero]
+  rw [dual_projected_subgradient_full_average_iterate, ite_eq_right hzero]
 
 /-- The suffix-window averaged primal iterate with explicit zero-constraint fallback. When every constraint vector in the
 window `[k / 2, k]` is nonzero, it uses the textbook normalized weights `γ_n / ‖g(x^n)‖₂` on
@@ -132,7 +132,7 @@ theorem dual_projected_subgradient_partial_average_iterate_zero_constraint
         (X := X) (g := g) k =
       (xSeq k : E) := by
   -- The repaired suffix average is also defined by this branch split on zero constraints.
-  rw [dual_projected_subgradient_partial_average_iterate, if_pos hzero]
+  rw [dual_projected_subgradient_partial_average_iterate, ite_eq_left hzero]
 alias dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero :=
   dual_projected_subgradient_partial_average_iterate_zero_constraint
 
@@ -151,7 +151,7 @@ theorem dual_projected_subgradient_partial_average_iterate_eq_weighted_sum
     intro h
     rcases h with ⟨n, hn, hconstraint⟩
     exact hactive n hn hconstraint
-  rw [dual_projected_subgradient_partial_average_iterate, if_neg hzero]
+  rw [dual_projected_subgradient_partial_average_iterate, ite_eq_right hzero]
 
 -- Local declaration justification (source-local notation): these aliases mirror the source equations and stay confined to this owner.
 local notation "fullAvg" =>

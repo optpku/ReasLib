@@ -107,7 +107,7 @@ theorem Convex.quasiconvexOn_iSup {s : Set E} {I : Type x} {f : I → E → β}
   have hset : {x : E | x ∈ s ∧ (⨆ i, f i x) ≤ r} =
       s ∩ ⋂ i, {x : E | x ∈ s ∧ f i x ≤ r} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, iSup_le_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, iSup_le_iff]
     exact ⟨fun ⟨hx, h⟩ ↦ ⟨hx, fun i ↦ ⟨hx, h i⟩⟩,
       fun ⟨hx, h⟩ ↦ ⟨hx, fun i ↦ (h i).2⟩⟩
   rw [hset]

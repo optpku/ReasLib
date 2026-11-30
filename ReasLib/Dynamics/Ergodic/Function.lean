@@ -25,8 +25,7 @@ public theorem ergodic_iff_ae_eq_const_of_measurable_invariants
     exact h_ergodic.toPreErgodic.ae_eq_const_of_ae_eq_comp hf <|
       MeasurableSpace.comp_eq_of_measurable_invariants hf_inv
   · intro h_const
-    refine ⟨hτ, ?_⟩
-    refine ⟨?_⟩
+    refine Ergodic.of_preimage_eq hτ ?_
     intro s hs hs_inv
     -- Test the constancy hypothesis on the indicator of a strictly invariant measurable set.
     let g : Ω → ℝ := s.indicator (fun _ ↦ (1 : ℝ))
@@ -46,7 +45,7 @@ public theorem ergodic_iff_ae_eq_const_of_measurable_invariants
         simp [g, hx, hτx]
     obtain ⟨c, hc⟩ := h_const
       ((MeasurableSpace.measurable_invariants_iff_comp_eq hg_meas).2 hg_comp)
-    rw [Filter.eventuallyConst_set]
+    rw [Filter.eventuallyEmptyOrUniv_iff]
     by_cases hc1 : c = 1
     · left
       filter_upwards [hc] with x hx

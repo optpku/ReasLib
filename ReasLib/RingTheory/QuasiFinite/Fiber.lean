@@ -108,9 +108,9 @@ theorem quasiFiniteAt_fiberTFAE (p : PrimeSpectrum R) :
       simpa using h ⟨q, rfl⟩
   have hzero := Algebra.FiniteType.zeroDimensionalTFAE
     (k := p.asIdeal.ResidueField) (S := p.asIdeal.Fiber S)
-  tfae_have 1 ↔ 3 := hqf_discrete.trans (hzero.out 6 1 rfl rfl)
+  tfae_have 1 ↔ 3 := hqf_discrete.trans (hzero.out 7 2 rfl rfl)
   tfae_have 2 ↔ 3 := by
-    simpa using (hzero.out 4 1 rfl rfl)
+    simpa using (hzero.out 5 2 rfl rfl)
   tfae_finish
 
 end Algebra.FiniteType

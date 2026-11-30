@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 public section

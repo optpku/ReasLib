@@ -156,10 +156,9 @@ theorem evalFront_lift_mem_ker (D : RelativeDiagram S₁ S₂)
     (fun b : B₁ => b) p' = 0
   rw [← MvPolynomial.eval₂Hom_map_hom π₁ (fun b : B₁ => b)
     (algebraMap A₁ B₁) p']
-  rw [liftPoly_map]
-  have hid : (fun b : B₁ => b) = (_root_.id : B₁ → B₁) := rfl
-  rw [hid]
-  simpa [MvPolynomial.aeval_def, Generators.self, id] using hx
+  have hp' : MvPolynomial.map π₁ p' = x.1 := liftPoly_map π₁ x.1
+  rw [hp']
+  exact hx
 
 /-- Back evaluation of a lifted cotangent representative lands in ker(B'₂ → B₂). -/
 theorem evalBack_lift_mem_ker (D : RelativeDiagram S₁ S₂)
@@ -185,12 +184,11 @@ theorem evalBack_lift_mem_ker (D : RelativeDiagram S₁ S₂)
   rw [← D.comm_alg]
   rw [← MvPolynomial.eval₂Hom_map_hom π₁ (D.g : B₁ → B₂)
     (D.g.comp (algebraMap A₁ B₁)) p']
-  rw [liftPoly_map]
+  have hp' : MvPolynomial.map π₁ p' = x.1 := liftPoly_map π₁ x.1
+  rw [hp']
   rw [← MvPolynomial.map_eval₂Hom (algebraMap A₁ B₁) (fun b : B₁ => b)
     D.g x.1]
-  have hid : (fun b : B₁ => b) = (_root_.id : B₁ → B₁) := rfl
-  rw [hid]
-  simpa [MvPolynomial.aeval_def, Generators.self, id] using congrArg D.g hx
+  exact (congrArg (D.g : B₁ → B₂) hx).trans (map_zero D.g)
 
 /-- The restricted Hom space of conormal representatives. -/
 abbrev ConormalMaps (D : RelativeDiagram S₁ S₂) : Type u :=

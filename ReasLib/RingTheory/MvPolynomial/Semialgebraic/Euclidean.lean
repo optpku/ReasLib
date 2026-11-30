@@ -40,7 +40,7 @@ private lemma preimageFiniteGraphFinLast {d : ℕ} (graphFunction : (Fin d → �
     funext index
     simp only [Function.comp_apply, finSuccEquiv'_symm_some, Fin.succAbove_last_apply, Fin.init]
   -- The coordinate indexed by `none` is the last one, which stores the graph value.
-  simp only [Set.mem_preimage, Function.mem_finiteGraph, Set.mem_setOf_eq, inputCoords,
+  simp only [Set.mem_preimage, Function.mem_finiteGraph, Set.mem_ofPred_eq, inputCoords,
     Function.comp_apply, finSuccEquiv'_symm_none]
 
 /-- A `WithTop ℝ`-valued function on real Euclidean space is semialgebraic in its coordinates

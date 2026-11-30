@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
@@ -21,14 +21,14 @@ variable {Ω : Type u} {ι : Type v} [MeasurableSpace Ω]
 private theorem measurable_finset_coordinate_map (X : ι → Ω → ℝ)
     (hX : ∀ i, Measurable (X i)) (J : Finset ι) :
     Measurable (fun ω ↦ J.restrict (X · ω)) :=
-  (Finset.measurable_restrict J).comp (measurable_pi_lambda _ fun i ↦ hX i)
+  (Finset.measurable_restrict J).comp (Measurable.of_eval fun i ↦ hX i)
 
 /-- For a coordinatewise measurable real-valued family, the finite-coordinate map
 `ω ↦ J.restrict (X · ω)` under `P` has law given by its pushforward of `P`. -/
 theorem hasLaw_map_finset_restrict (P : Measure Ω) (X : ι → Ω → ℝ)
     (hX : ∀ i, Measurable (X i)) (J : Finset ι) :
     HasLaw (fun ω ↦ J.restrict (X · ω)) (P.map (fun ω ↦ J.restrict (X · ω))) P :=
-  hasLaw_map P (measurable_finset_coordinate_map X hX J)
+  hasLaw_map (measurable_finset_coordinate_map X hX J).aemeasurable
 
 /-- For a coordinatewise measurable real-valued family, the finite-dimensional joint law assigns
 a closed lower orthant the same mass that `P` assigns to the event `X j ω ≤ x j` for all `j : J`. -/
@@ -98,9 +98,9 @@ theorem map_finiteDimensionalEvaluation_eq_map_map_restrict {Ω : Type*}
   refine AEMeasurable.map_map_of_aemeasurable ?_ ?_
   · have hreadout : Measurable (fun (x : (Finset.univ.image times) → E) (i : Fin k) ↦
         x ⟨times i, Finset.mem_image_of_mem times (Finset.mem_univ i)⟩) :=
-      measurable_pi_lambda _ fun i ↦ measurable_pi_apply _
+      Measurable.of_eval fun i ↦ measurable_pi_apply _
     exact hreadout.aemeasurable
-  · exact aemeasurable_pi_lambda _ fun t ↦ hX t
+  · exact AEMeasurable.of_eval fun t ↦ hX t
 
 end Evaluation
 

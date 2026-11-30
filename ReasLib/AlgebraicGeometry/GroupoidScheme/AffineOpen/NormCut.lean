@@ -67,15 +67,19 @@ theorem exists_basicOpen_contains_finite {A : Type u} [CommRing A]
 theorem exists_affine_basicOpen_contains_finite {X : Scheme.{u}} (W : X.affineOpens)
     (E : Set X) (hE : E.Finite) (V : X.Opens) (hEW : E ⊆ W) (hEV : E ⊆ V) :
     ∃ f : Γ(X, W), E ⊆ X.basicOpen f ∧ X.basicOpen f ≤ V := by
+  letI : IsOpenImmersion W.2.fromSpec := W.2.isOpenImmersion_fromSpec
   let points : Set (PrimeSpectrum Γ(X, W)) := W.2.fromSpec ⁻¹' E
-  have hpoints : points.Finite := hE.preimage W.2.fromSpec.injective.injOn
+  have hpoints : points.Finite := hE.preimage W.2.fromSpec.isOpenEmbedding.injective.injOn
   obtain ⟨f, hf, hfV⟩ := exists_basicOpen_contains_finite points hpoints
     (W.2.fromSpec ⁻¹ᵁ V) (fun x hx ↦ hEV hx)
   refine ⟨f, ?_, ?_⟩
   · intro x hx
     let p := W.2.primeIdealOf ⟨x, hEW hx⟩
     have hp : W.2.fromSpec p = x := W.2.fromSpec_primeIdealOf _
-    have hpf : p ∈ PrimeSpectrum.basicOpen f := hf (by simpa [points, hp] using hx)
+    have hpf : p ∈ PrimeSpectrum.basicOpen f := hf (by
+      change W.2.fromSpec p ∈ E
+      rw [hp]
+      exact hx)
     rw [← W.2.fromSpec_preimage_basicOpen f] at hpf
     change W.2.fromSpec p ∈ X.basicOpen f at hpf
     rw [hp] at hpf

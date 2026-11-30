@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 public import Mathlib.RingTheory.Flat.Stability
+public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.Localization.Submodule
@@ -46,8 +47,10 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A]
 
 /-- The completed localization is flat over the original Noetherian ring. -/
 instance moduleFlat (I : Ideal A) (f : A) :
-    Module.Flat A (completedPrincipalLocalization I f) :=
-  Module.Flat.trans A (Localization.Away f) (completedPrincipalLocalization I f)
+    Module.Flat A (completedPrincipalLocalization I f) := by
+  letI : Module.Flat A (Localization.Away f) :=
+    IsLocalization.flat (Localization.Away f) (Submonoid.powers f)
+  exact Module.Flat.trans A (Localization.Away f) (completedPrincipalLocalization I f)
 
 omit [IsNoetherianRing A] in
 /-- An adic ring is complete for every supplied defining adic ideal. -/
@@ -212,8 +215,7 @@ theorem localizedCompletion_linearEquiv_apply (I : Ideal A) (p : Ideal A) (f : A
         (LocalizedModule.map (Submonoid.powers f) p.subtype) x := by
   obtain ⟨t, rfl⟩ := (AdicCompletion.ofTensorProductEquivOfFiniteNoetherian
     (I.map (algebraMap A (Localization.Away f))) (LocalizedModule.Away f p)).surjective x
-  induction t using TensorProduct.induction_on with
-  | zero => simp
+  induction t using TensorProduct.inductionOn with
   | add t₁ t₂ h₁ h₂ => simpa only [map_add, Submodule.coe_add, h₁, h₂]
   | tmul b m =>
     simp only [localizedCompletion_linearEquiv, LinearEquiv.trans_apply,
@@ -232,6 +234,10 @@ theorem localizedCompletion_linearEquiv_apply (I : Ideal A) (p : Ideal A) (f : A
         Submodule.subtype_apply]
       rw [← smul_assoc, Localization.smul_mk, smul_eq_mul, mul_one,
         Algebra.smul_def, mul_comm]
-      rfl
+      have h := (AdicCompletion.map (I.map (algebraMap A (Localization.Away f)))
+        (LocalizedModule.map (Submonoid.powers f) p.subtype)).map_smul b
+          (AdicCompletion.of _ _ (LocalizedModule.mk y s))
+      simp only [AdicCompletion.map_of, LocalizedModule.map_mk, Submodule.subtype_apply] at h
+      exact Eq.trans (by rfl) h.symm
 
 end completedPrincipalLocalization

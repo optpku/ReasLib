@@ -198,9 +198,9 @@ private lemma abs_dyadicRightApprox_le_of_dyadicGridAbsMax21_24
     simp [clippedDyadicPoint, dyadicPartitionSequence, NNReal.dyadicRightApprox, k, min_eq_right hkq]
   have hsample :
       |X (clippedDyadicPoint q n k) ω| ≤ dyadicGridAbsMax21_24 (X := X) q n ω := by
-    simpa [dyadicGridAbsMax21_24] using
-      (Finset.le_sup' (s := Finset.range (dyadicCutoff q n + 1))
-        (f := fun j : ℕ ↦ |X (clippedDyadicPoint q n j) ω|) hk)
+    unfold dyadicGridAbsMax21_24
+    exact Finset.le_sup' (s := Finset.range (dyadicCutoff q n + 1))
+      (f := fun j : ℕ ↦ |X (clippedDyadicPoint q n j) ω|) hk
   calc
     |X (NNReal.dyadicRightApprox t n) ω| = |X (clippedDyadicPoint q n k) ω| := by rw [hpoint]
     _ ≤ dyadicGridAbsMax21_24 (X := X) q n ω := hsample
@@ -289,9 +289,9 @@ private lemma abs_dyadicLeftApprox_le_of_dyadicGridAbsMax21_24
     rw [clippedDyadicPoint, dyadicPartitionSequence, min_eq_right hleft_le_q, dyadicLeftApprox]
   have hsample :
       |X (clippedDyadicPoint q n k) ω| ≤ dyadicGridAbsMax21_24 (X := X) q n ω := by
-    simpa [dyadicGridAbsMax21_24] using
-      (Finset.le_sup' (s := Finset.range (dyadicCutoff q n + 1))
-        (f := fun j : ℕ ↦ |X (clippedDyadicPoint q n j) ω|) hk)
+    unfold dyadicGridAbsMax21_24
+    exact Finset.le_sup' (s := Finset.range (dyadicCutoff q n + 1))
+      (f := fun j : ℕ ↦ |X (clippedDyadicPoint q n j) ω|) hk
   calc
     |X (dyadicLeftApprox t n) ω| = |X (clippedDyadicPoint q n k) ω| := by rw [hpoint]
     _ ≤ dyadicGridAbsMax21_24 (X := X) q n ω := hsample
@@ -647,7 +647,7 @@ private lemma upcrossingsBefore_lt_of_exists_closedUpcrossing21_24
   -- Proof comment: the standard upcrossing-step argument only uses the lower witness in `Iic a`
   -- and the upper witness in `Ici b`, so the same proof works with closed inequalities.
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (MeasureTheory.upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_setOf_eq, MeasureTheory.upperCrossingTime_succ_eq, MeasureTheory.hittingBtwn_lt_iff _ le_rfl]
+  rw [Set.mem_ofPred_eq, MeasureTheory.upperCrossingTime_succ_eq, MeasureTheory.hittingBtwn_lt_iff _ le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'⟩
   rw [MeasureTheory.lowerCrossingTime, MeasureTheory.hittingBtwn_le_iff_of_lt _ (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'⟩
@@ -852,7 +852,7 @@ private lemma tendsto_eLpNorm_condExp_dyadicRightApprox_sub_slice
           1 μ
           = ENNReal.ofReal
               (∫ ω, ‖X t ω - μ[X (NNReal.dyadicRightApprox t n) | ℱ t] ω‖ ∂μ) := by
-            rw [eLpNorm_one_eq_lintegral_enorm,
+            rw [eLpNorm_one_eq_lintegral_enorm hInt.aestronglyMeasurable,
               ← ofReal_integral_norm_eq_lintegral_enorm hInt]
       _ = ENNReal.ofReal
             (∫ ω, (X t ω - μ[X (NNReal.dyadicRightApprox t n) | ℱ t] ω) ∂μ) := by
@@ -880,14 +880,6 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_slice
       (fun n ω ↦ μ[X (NNReal.dyadicRightApprox t n) | ℱ t] ω)
       atTop
       (fun ω ↦ X t ω) := by
-  have hmeas :
-      ∀ n : ℕ,
-        AEStronglyMeasurable
-          (fun ω ↦ μ[X (NNReal.dyadicRightApprox t n) | ℱ t] ω) μ := by
-    intro n
-    exact (stronglyMeasurable_condExp.mono (ℱ.le t)).aestronglyMeasurable
-  have hXt_meas : AEStronglyMeasurable (fun ω ↦ X t ω) μ :=
-    ((hX.stronglyMeasurable t).mono (ℱ.le t)).aestronglyMeasurable
   have hL1 :
       Tendsto
         (fun n : ℕ ↦
@@ -929,12 +921,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_slice
         (X := X) (μ := μ) (ℱ := ℱ) hX hEX_rc t
   -- Proof comment: `L¹` convergence of the conditional expectations is stronger than
   -- convergence in measure.
-  exact
-    tendstoInMeasure_of_tendsto_eLpNorm
-      one_ne_zero
-      hmeas
-      hXt_meas
-      hL1
+  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero hL1
 
 /-- Almost-sure convergence of the dyadic future samples to an
 `ℱ t`-measurable candidate already gives convergence in measure to that same candidate. -/
@@ -994,8 +981,6 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_candidate_of_ui
     intro n
     exact ((hX.stronglyMeasurable (NNReal.dyadicRightApprox t n)).mono
       (ℱ.le (NNReal.dyadicRightApprox t n))).aestronglyMeasurable
-  have hXtAEMeas : AEStronglyMeasurable (fun ω ↦ Xtilde t ω) μ :=
-    (hXt_meas.mono (ℱ.le t)).aestronglyMeasurable
   have hFutureL1 :
       Tendsto
         (fun n : ℕ ↦
@@ -1009,7 +994,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_candidate_of_ui
       ENNReal.one_ne_top
       hFutureMeas
       hXt_memLp
-      hFutureUI.2.1
+      hFutureUI.unifIntegrable
       hFutureMeasure
   have hCondL1 :
       Tendsto
@@ -1054,7 +1039,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_candidate_of_ui
         _ ≤ eLpNorm
               ((fun ω ↦ X (NNReal.dyadicRightApprox t n) ω) - fun ω ↦ Xtilde t ω)
               1 μ := by
-                exact eLpNorm_one_condExp_le_eLpNorm _
+                exact eLpNorm_condExp_le_eLpNorm _ (le_refl 1)
     -- Proof comment: conditional expectation is an `L¹` contraction, so the dyadic `L¹` limit
     -- to the candidate persists after conditioning back to `ℱ t`.
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
@@ -1064,12 +1049,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_candidate_of_ui
       (Eventually.of_forall hbound)
   -- Proof comment: `L¹` convergence of the conditioned sequence is stronger than convergence in
   -- measure.
-  exact
-    tendstoInMeasure_of_tendsto_eLpNorm
-      one_ne_zero
-      (fun n ↦ (stronglyMeasurable_condExp.mono (ℱ.le t)).aestronglyMeasurable)
-      hXtAEMeas
-      hCondL1
+  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero hCondL1
 
 /-- Precomposing a uniformly integrable family with a deterministic
 index map preserves uniform integrability. -/
@@ -1077,14 +1057,10 @@ private lemma uniformIntegrable_comp
     {ι κ : Type*} {f : ι → Ω → ℝ}
     (hf : UniformIntegrable f 1 μ) (τ : κ → ι) :
     UniformIntegrable (fun k ω ↦ f (τ k) ω) 1 μ := by
-  refine ⟨fun k ↦ hf.aestronglyMeasurable (τ k), ?_, ?_⟩
-  · -- Proof comment: the small-set control is inherited pointwise from the original family.
-    intro ε hε
-    rcases hf.unifIntegrable hε with ⟨δ, hδ, hδ_bound⟩
-    exact ⟨δ, hδ, fun k s hs hμs ↦ hδ_bound (τ k) s hs hμs⟩
-  · -- Proof comment: the same global `L¹` bound works after deterministic reindexing.
-    rcases hf.2.2 with ⟨C, hC⟩
-    exact ⟨C, fun k ↦ hC (τ k)⟩
+  refine ⟨hf.unifIntegrable.comp τ, ?_⟩
+  -- Proof comment: the same global `L¹` bound works after deterministic reindexing.
+  rcases hf.2 with ⟨C, hC⟩
+  exact ⟨C, fun k ↦ hC (τ k)⟩
 
 /-- On a bounded horizon, the negative part of an earlier slice is
 dominated by the conditional expectation of the terminal negative part. -/
@@ -1178,7 +1154,13 @@ private lemma boundedHorizonNegPartUniformIntegrable
         exact hRhsNonneg
     -- Proof comment: the dominated tail indicators inherit the owner tail bound from the
     -- conditional-expectation family.
-    exact (eLpNorm_mono_ae_real hdom).trans (hC s)
+    have hsMeas : Measurable (fun ω ↦ (-X s.1 ω)⁺) :=
+      (((hX.stronglyMeasurable s.1).mono (ℱ.le s.1)).measurable.neg.max measurable_const)
+    have hTailMeas :
+        AEStronglyMeasurable
+          ({ω | C ≤ ‖(-X s.1 ω)⁺‖₊}.indicator (fun ω ↦ (-X s.1 ω)⁺)) μ :=
+      hsMeas.aestronglyMeasurable.indicator (measurableSet_le measurable_const hsMeas.nnnorm)
+    exact (eLpNorm_mono_ae_real hTailMeas hdom).trans (hC s)
 
 /-- Bounded-horizon deterministic slices of a supermartingale have a
 uniform `L¹` bound. -/
@@ -1188,13 +1170,13 @@ private lemma boundedHorizonELpNormOneBounded
   have hNegUI :
       UniformIntegrable (fun s : {u : NNReal // u ≤ q} ↦ fun ω ↦ (-X s.1 ω)⁺) 1 μ :=
     boundedHorizonNegPartUniformIntegrable (X := X) (μ := μ) (ℱ := ℱ) hX q
-  rcases hNegUI.2.2 with ⟨Cneg, hCneg⟩
+  rcases hNegUI.2 with ⟨Cneg, hCneg⟩
   have hnegBound : ∀ s : {u : NNReal // u ≤ q}, μ[fun ω ↦ (-X s.1 ω)⁺] ≤ (Cneg : ℝ) := by
     intro s
     have hsInt : Integrable (fun ω ↦ (-X s.1 ω)⁺) μ := by
       simpa using! (hX.integrable s.1).neg_part
     have hsBound : eLpNorm (fun ω ↦ (-X s.1 ω)⁺) 1 μ ≤ Cneg := hCneg s
-    rw [eLpNorm_one_eq_lintegral_enorm,
+    rw [eLpNorm_one_eq_lintegral_enorm hsInt.aestronglyMeasurable,
       ← ofReal_integral_norm_eq_lintegral_enorm hsInt] at hsBound
     -- Proof comment: for the nonnegative negative-part owner, the `L¹` norm is exactly the
     -- expectation itself.
@@ -1248,7 +1230,7 @@ private lemma boundedHorizonELpNormOneBounded
       _ = |μ[X 0]| + 2 * (Cneg : ℝ) := by ring
   calc
     eLpNorm (X s.1) 1 μ = ENNReal.ofReal (∫ ω, ‖X s.1 ω‖ ∂μ) := by
-      rw [eLpNorm_one_eq_lintegral_enorm,
+      rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable s.1).aestronglyMeasurable,
         ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable s.1)]
     _ ≤ ENNReal.ofReal (|μ[X 0]| + 2 * (Cneg : ℝ)) := ENNReal.ofReal_le_ofReal hnormBound
     _ = C := by
@@ -1555,7 +1537,8 @@ private lemma aeLtTop_boundedHorizonDyadicNegRowEnvelope21_24
       rw [lintegral_const]
       have hnormX :
           ∫⁻ ω, ‖X s.1 ω‖₊ ∂μ ≤ R := by
-        simpa [eLpNorm_one_eq_lintegral_enorm] using! hR s
+        simpa only [eLpNorm_one_eq_lintegral_enorm (hX.integrable s.1).aestronglyMeasurable,
+          enorm_eq_nnnorm] using hR s
       have hnorm :
           ∫⁻ ω, ‖-X s.1 ω‖₊ ∂μ ≤ R := by
         simpa using hnormX
@@ -2225,7 +2208,8 @@ private lemma integrable_candidate_of_dyadicRightApprox
             refine lintegral_congr_ae ?_
             exact ae_of_all μ (fun ω ↦ by simp [enorm_eq_nnnorm])
       _ = eLpNorm (X (NNReal.dyadicRightApprox t n)) 1 μ := by
-            rw [eLpNorm_one_eq_lintegral_enorm]
+            exact (eLpNorm_one_eq_lintegral_enorm
+              (hX.integrable (NNReal.dyadicRightApprox t n)).aestronglyMeasurable).symm
       _ ≤ C := hs
   have hPosLintegralNeTop :
       ∫⁻ ω, ENNReal.ofReal ((Xtilde t ω)⁺) ∂μ ≠ ∞ := by
@@ -2347,7 +2331,6 @@ private lemma candidate_setIntegral_le_fixedTime
         (𝓝 (∫ ω in s, (-Xtilde t ω)⁺ ∂μ)) :=
     tendsto_setIntegral_of_L1'
       (fun ω ↦ (-Xtilde t ω)⁺)
-      hNegInt.1.aestronglyMeasurable
       (Eventually.of_forall fun n ↦ (hX.integrable (NNReal.dyadicRightApprox t n)).neg_part)
       hNegInt.2 s
   have hSliceDecomp :
@@ -2609,7 +2592,6 @@ private lemma slice_ae_le_candidate_of_dyadicRightApprox
           (𝓝 (∫ ω in s, X t ω ∂μ)) :=
       tendsto_setIntegral_of_L1'
         (X t)
-        (hX.integrable t).aestronglyMeasurable
         (Eventually.of_forall fun _n ↦ integrable_condExp)
         hCondL1' s
     have hCondUpper :
@@ -3181,7 +3163,7 @@ private lemma tendsto_dyadicRightApprox_of_memDyadicControlEvent
       hω
       t
   obtain ⟨c, hc⟩ :=
-    MeasureTheory.tendsto_of_uncrossing_lt_top
+    tendsto_of_upcrossings_lt_top
       (f := fun n ω ↦ X (NNReal.dyadicRightApprox t n) ω)
       (ω := ω)
       hLiminf
@@ -4148,7 +4130,7 @@ private lemma tendsto_candidate_of_boundedOrderedSeq21_24
           τ
           hτbdd
     obtain ⟨c, hc⟩ :=
-      MeasureTheory.tendsto_of_uncrossing_lt_top
+      tendsto_of_upcrossings_lt_top
         (f := fun n ω ↦ -dyadicControlCandidate X A (τ n) ω)
         (ω := ω)
         hLiminf
@@ -4174,7 +4156,7 @@ private lemma tendsto_candidate_of_boundedOrderedSeq21_24
         τ
         hτbdd
     exact
-      MeasureTheory.tendsto_of_uncrossing_lt_top
+      tendsto_of_upcrossings_lt_top
         (f := fun n ω ↦ dyadicControlCandidate X A (τ n) ω)
         (ω := ω)
         hLiminf
@@ -4387,9 +4369,8 @@ private lemma tendsto_rightLim_left_of_leftLimit21_24
   obtain ⟨b, hbne⟩ : (Set.Iio t).Nonempty := by
     refine ⟨t / 2, show t / 2 < t from half_lt_self ht⟩
   obtain ⟨u, hu, hsub⟩ : ∃ u, u < t ∧ Set.Ioo u t ⊆ {x | f x ∈ s} := by
-    have hs :=
-      (closed_nhds_basis (Function.leftLim f t)).tendsto_right_iff.1 hLeftLim s ⟨hsMem, hsClosed⟩
-    simpa using (mem_nhdsLT_iff_exists_Ioo_subset' hbne).1 hs
+    have hs : f ⁻¹' s ∈ 𝓝[<] t := hLeftLim.eventually_mem hsMem
+    exact (mem_nhdsLT_iff_exists_Ioo_subset' (a := t) (s := f ⁻¹' s) hbne).1 hs
   filter_upwards [Ioo_mem_nhdsLT hu] with c hc
   obtain ⟨y, hy⟩ := hRight c
   apply hsClosed.mem_of_tendsto (tendsto_rightLim_of_tendsto ⟨y, hy⟩)
@@ -5682,7 +5663,7 @@ private lemma tendsto_eLpNorm_condExp_rightApproxTime_sub_slice21_24
           1 μ
           = ENNReal.ofReal
               (∫ ω, ‖X t ω - μ[X (rightApproxTime t n) | ℱ t] ω‖ ∂μ) := by
-            rw [eLpNorm_one_eq_lintegral_enorm,
+            rw [eLpNorm_one_eq_lintegral_enorm hInt.aestronglyMeasurable,
               ← ofReal_integral_norm_eq_lintegral_enorm hInt]
       _ = ENNReal.ofReal
             (∫ ω, (X t ω - μ[X (rightApproxTime t n) | ℱ t] ω) ∂μ) := by
@@ -5869,7 +5850,8 @@ private lemma integrable_candidate_of_rightApproxTime21_24
             refine lintegral_congr_ae ?_
             exact ae_of_all μ (fun ω ↦ by simp [enorm_eq_nnnorm])
       _ = eLpNorm (X (rightApproxTime t n)) 1 μ := by
-            rw [eLpNorm_one_eq_lintegral_enorm]
+            exact (eLpNorm_one_eq_lintegral_enorm
+              (hX.integrable (rightApproxTime t n)).aestronglyMeasurable).symm
       _ ≤ C := hs
   have hPosLintegralNeTop :
       ∫⁻ ω, ENNReal.ofReal ((Xtilde t ω)⁺) ∂μ ≠ ∞ := by
@@ -5988,7 +5970,6 @@ private lemma candidate_setIntegral_le_fixedTime_of_rightApproxTime21_24
         (𝓝 (∫ ω in s, (-Xtilde t ω)⁺ ∂μ)) :=
     tendsto_setIntegral_of_L1'
       (fun ω ↦ (-Xtilde t ω)⁺)
-      hNegInt.1.aestronglyMeasurable
       (Eventually.of_forall fun n ↦ (hX.integrable (rightApproxTime t n)).neg_part)
       hNegInt.2 s
   have hSliceDecomp :
@@ -6252,7 +6233,6 @@ private lemma slice_ae_le_candidate_of_rightApproxTime21_24
           (𝓝 (∫ ω in s, X t ω ∂μ)) :=
       tendsto_setIntegral_of_L1'
         (X t)
-        (hX.integrable t).aestronglyMeasurable
         (Eventually.of_forall fun _n ↦ integrable_condExp)
         hCondL1' s
     have hCondUpper :

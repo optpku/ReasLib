@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Module.Equiv.Basic
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open CategoryTheory

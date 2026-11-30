@@ -67,8 +67,7 @@ private def restrictionFiberElement (x' : Fiber (j ≫ f) ybar) (U : X'.Etale)
       ((etaleRestriction j).obj U) :=
   (CategoryTheory.Over.homMk φ.left (by
       change φ.left ≫ (U.hom ≫ j) = x'.lift ≫ j
-      rw [← Category.assoc]
-      exact congrArg (fun g ↦ g ≫ j) φ.w) :
+      exact CategoryTheory.Over.Hom.w_assoc φ j) :
     (toSmallEtalePoint (fiberOpenImmersion j f ybar x').point).fiber.obj
       ((etaleRestriction j).obj U))
 

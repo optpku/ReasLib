@@ -79,7 +79,7 @@ private lemma directedGapQuadraticForm_apply {ℓ : ℕ} (γ : ℝ) (b : Block)
       -interpolationNormal γ b j Z *
         (interpolationPosition b i Z - interpolationPosition b j Z) := by
   -- Evaluate the product form and then identify its two linear factors.
-  simp only [directedGapQuadraticForm, QuadraticMap.neg_apply,
+  simp only [directedGapQuadraticForm, neg_apply,
     QuadraticMap.linMulLin_apply, LinearMap.sub_apply,
     interpolationNormalLinear_apply, interpolationPositionLinear_apply]
   ring
@@ -172,8 +172,8 @@ private lemma supplyQuadraticForm_apply {ℓ : ℕ} (γ ω ε : ℝ)
     supplyQuadraticForm γ ω ε lagMinus lagPlus Z =
       supply γ ω ε lagMinus lagPlus Z := by
   -- Evaluate every quadratic product through its named linear factors.
-  simp only [supplyQuadraticForm, QuadraticMap.add_apply, QuadraticMap.smul_apply,
-    QuadraticMap.linMulLin_apply, QuadraticMap.sum_apply, LinearMap.sub_apply,
+  simp only [supplyQuadraticForm, add_apply, smul_apply,
+    QuadraticMap.linMulLin_apply, sum_apply, LinearMap.sub_apply,
     stateGraphNormalLinear_apply, stateGraphPositionLinear_apply,
     stateResidualLinear_apply]
   rw [supply_apply]
@@ -266,7 +266,7 @@ private lemma descentQuadraticForm_apply {ℓ : ℕ} (γ ω ε : ℝ)
     descentQuadraticForm γ ω ε lagMinus lagPlus P Z =
       descentExpression γ ω ε lagMinus lagPlus P Z := by
   -- Evaluate the two history shifts and the supply through their interfaces.
-  simp only [descentQuadraticForm, QuadraticMap.sub_apply, QuadraticMap.comp_apply,
+  simp only [descentQuadraticForm, sub_apply, QuadraticMap.comp_apply,
     previousHistoryLinear_apply, currentHistoryLinear_apply,
     matrixQuadraticForm_apply, supplyQuadraticForm_apply]
   rw [descentExpression_apply]

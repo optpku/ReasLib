@@ -91,10 +91,10 @@ lemma iteratedEntranceTime_index_le
           have htoNat_le : ENat.toNat ((iteratedEntranceTime Y y (k + 1)) ω) ≤ (k : ℕ) :=
             Nat.not_lt.mp hk_toNat
           have hle : (iteratedEntranceTime Y y (k + 1)) ω ≤ (k : ℕ) := by
-            rw [← ENat.coe_toNat htop]
+            rw [← ENat.natCast_toNat htop]
             exact_mod_cast htoNat_le
           exact hnot_le_k hle
-        rw [← ENat.coe_toNat htop]
+        rw [← ENat.natCast_toNat htop]
         exact_mod_cast Nat.succ_le_of_lt hk_toNat_lt
 
 /-- Every coordinate `Y i` is measurable with respect to the generated
@@ -188,7 +188,7 @@ private lemma iteratedEntranceTime_le_measurable_generated
               have hmono := generatedFiltrationSpace_mono
                 Y (Nat.le_trans (Nat.le_succ j) hj_le)
               exact hmono (s := {ω | (iteratedEntranceTime Y y k) ω ≤ j}) hle_j
-            simpa [ENat.lt_coe_add_one_iff] using hle_N
+            simpa [ENat.lt_natCast_add_one_iff] using hle_N
       exact hlt_N.inter (measurableSet_stateEvent_generated (Y := Y) y (hi := hj_le))
 
 /-- The strict bounded entrance event `{iteratedEntranceTime Y y k < N}` is measurable
@@ -212,7 +212,7 @@ private lemma iteratedEntranceTime_lt_measurable_generated
           iteratedEntranceTime_le_measurable_generated (Y := Y) y k N
         have hmono := generatedFiltrationSpace_mono Y (Nat.le_succ N)
         exact hmono (s := {ω | (iteratedEntranceTime Y y k) ω ≤ N}) hle_N_base
-      simpa [ENat.lt_coe_add_one_iff] using hle_N
+      simpa [ENat.lt_natCast_add_one_iff] using hle_N
 
 /-- The exact entrance slice at time `n` for the `k`th entrance into
 `y`. -/
@@ -338,7 +338,7 @@ private lemma finiteEntranceEvent_eq_iUnion_entranceSlice
   · intro hω
     refine Set.mem_iUnion.2 ⟨ENat.toNat ((iteratedEntranceTime Y y k) ω), ?_⟩
     have hne : (iteratedEntranceTime Y y k) ω ≠ ⊤ := ne_of_lt hω
-    simp [entranceSlice, ENat.coe_toNat hne]
+    simp [entranceSlice, ENat.natCast_toNat hne]
   · intro hω
     rcases Set.mem_iUnion.mp hω with ⟨n, hn⟩
     simp [entranceSlice] at hn
@@ -352,7 +352,7 @@ private lemma entranceSlice_pairwiseDisjoint
   refine Set.disjoint_left.2 ?_
   intro ω hm hn
   simp [entranceSlice] at hm hn
-  exact hmn (ENat.coe_inj.mp (hm.symm.trans hn))
+  exact hmn (ENat.natCast_inj.mp (hm.symm.trans hn))
 
 /-- On the exact `k`th entrance slice at time `n`, finiteness of the
 next entrance is equivalent to one further future hit after time `n`. -/
@@ -368,7 +368,7 @@ private lemma entranceSlice_inter_nextEntranceFinite_eq_futureHit
     have hnext_ne_top : (iteratedEntranceTime X y (k + 1)) ω ≠ ⊤ := ne_of_lt hNext
     let N : ℕ := ENat.toNat ((iteratedEntranceTime X y (k + 1)) ω)
     have hle : (iteratedEntranceTime X y (k + 1)) ω ≤ N := by
-      simpa [N, ENat.coe_toNat hnext_ne_top]
+      simpa [N, ENat.natCast_toNat hnext_ne_top]
     rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter X y ω k N).1 hle with
       ⟨j, hjτ, _, hjy⟩
     have hj_gt_n : n < j := by
@@ -403,7 +403,7 @@ private lemma futureHitEvent_measurable
     {κ : ℕ → Kernel E E} [IsMarkovProcessRealization κ P X]
     (y : E) (n : ℕ) :
     MeasurableSet {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y} := by
-  simp only [Set.setOf_exists, Set.setOf_and]
+  simp only [Set.ofPred_exists, Set.ofPred_and]
   exact MeasurableSet.iUnion fun m ↦
     (MeasurableSet.const _).inter
       ((inferInstance : IsMarkovProcessRealization κ P X).measurable_process (n + m)
@@ -495,7 +495,7 @@ theorem measure_iteratedEntranceTime_succ_lt_top
         let N : ℕ := ENat.toNat ((iteratedEntranceTime X y (k + 1)) ω)
         have hnext_ne_top : (iteratedEntranceTime X y (k + 1)) ω ≠ ⊤ := ne_of_lt hω
         have hle : (iteratedEntranceTime X y (k + 1)) ω ≤ N := by
-          simpa [N, ENat.coe_toNat hnext_ne_top]
+          simpa [N, ENat.natCast_toNat hnext_ne_top]
         rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter X y ω k N).1 hle with
           ⟨j, hjτ, _, _⟩
         exact lt_of_lt_of_le hjτ le_top
@@ -680,7 +680,7 @@ private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
           have hbound :
               (iteratedEntranceTime Y x (k + 1)) ω < ↑(m + 1) ↔ (iteratedEntranceTime Y x (k + 1)) ω ≤ m := by
             simpa using
-              (ENat.lt_coe_add_one_iff (m := (iteratedEntranceTime Y x (k + 1)) ω) (n := m))
+              (ENat.lt_natCast_add_one_iff (m := (iteratedEntranceTime Y x (k + 1)) ω) (n := m))
           constructor
           · intro h
             have hle : (iteratedEntranceTime Y x (k + 1)) ω ≤ m := hbound.mp h
@@ -807,7 +807,7 @@ private lemma prefixHasIteratedReturn_of_le_card
             change
               (if h : (j : ℕ) < i then (⟨(j : ℕ), h⟩ : Fin i) else ⟨0, hi_props.1⟩) =
                 ⟨(j : ℕ), hj_lt⟩
-            rw [dif_pos hji]
+            rw [dite_eq_left hji]
           simp [t, hsegment, hj_props]
         · intro a₁ ha₁ b hb hEq
           have ha_ne : a₁ ≠ i := (Finset.mem_erase.mp ha₁).1
@@ -827,13 +827,13 @@ private lemma prefixHasIteratedReturn_of_le_card
             change
               (if h : (a₁ : ℕ) < i then (⟨(a₁ : ℕ), h⟩ : Fin i) else ⟨0, hi_props.1⟩) =
                 ⟨(a₁ : ℕ), ha_lt⟩
-            rw [dif_pos ha']
+            rw [dite_eq_left ha']
           have hb_seg : toInitialSegment b = ⟨(b : ℕ), hb_lt⟩ := by
             have hb' : (b : ℕ) < i := hb_lt
             change
               (if h : (b : ℕ) < i then (⟨(b : ℕ), h⟩ : Fin i) else ⟨0, hi_props.1⟩) =
                 ⟨(b : ℕ), hb_lt⟩
-            rw [dif_pos hb']
+            rw [dite_eq_left hb']
           have himage_eq : (⟨(a₁ : ℕ), ha_lt⟩ : Fin i) = ⟨(b : ℕ), hb_lt⟩ := by
             calc
               (⟨(a₁ : ℕ), ha_lt⟩ : Fin i) = toInitialSegment a₁ := by
@@ -879,7 +879,7 @@ private lemma iteratedEntranceTime_le_iff_prefixVisitCountAtLeast
       have hbound :
           (iteratedEntranceTime Y x k) ω ≤ N ↔ (iteratedEntranceTime Y x k) ω < N + 1 := by
         simpa using
-          (ENat.lt_coe_add_one_iff (m := (iteratedEntranceTime Y x k) ω) (n := N)).symm
+          (ENat.lt_natCast_add_one_iff (m := (iteratedEntranceTime Y x k) ω) (n := N)).symm
       constructor
       · intro h
         exact (iteratedEntranceTime_lt_iff_prefixVisitCountAtLeast Y x ω k (N + 1)).1
@@ -947,7 +947,7 @@ private lemma count_pnat_le_enat_eq (t : ℕ∞) :
     @Measure.count ℕ+ ⊤ {k : ℕ+ | (k : ℕ∞) ≤ t} = t := by
   by_cases ht : t = ⊤
   · subst ht
-    simp only [le_top, Set.setOf_true, Measure.count_univ, ENat.card_eq_top_of_infinite]
+    simp only [le_top, Set.ofPred_true, Measure.count_univ, ENat.card_eq_top_of_infinite]
   · -- Proof comment: in the finite case, replace the `ℕ∞` bound by `ENat.toNat t`.
     calc
       @Measure.count ℕ+ ⊤ {k : ℕ+ | (k : ℕ∞) ≤ t}
@@ -959,12 +959,12 @@ private lemma count_pnat_le_enat_eq (t : ℕ∞) :
               simpa using ENat.toNat_le_toNat hk ht
             · intro hk
               have hk' : ((k : ℕ) : ℕ∞) ≤ (ENat.toNat t : ℕ∞) := by
-                exact (ENat.coe_le_coe).2 hk
-              simpa [ENat.coe_toNat ht] using hk'
+                exact (ENat.natCast_le_natCast).2 hk
+              simpa [ENat.natCast_toNat ht] using hk'
       _ = ENat.toNat t := by
             simpa using count_pnat_le_eq (ENat.toNat t)
       _ = (t : ℝ≥0∞) := by
-            exact_mod_cast ENat.coe_toNat ht
+            exact_mod_cast ENat.natCast_toNat ht
 
 /-- A finite iterated entrance time is equivalent to having at least
 `k` positive visits to `x`; the right-hand side is expressed through the full positive-visit
@@ -977,7 +977,7 @@ private lemma iteratedEntranceTime_lt_top_iff_le_positiveVisitEncard
     let N : ℕ := ENat.toNat ((iteratedEntranceTime Y x k) ω)
     have hτ_ne_top : (iteratedEntranceTime Y x k) ω ≠ ⊤ := ne_of_lt hτ
     have hτ_le : (iteratedEntranceTime Y x k) ω ≤ N := by
-      simp [N, ENat.coe_toNat hτ_ne_top]
+      simp [N, ENat.natCast_toNat hτ_ne_top]
     have hk_le_prefix :
         (k : ℕ∞) ≤
           ((Finset.univ.filter fun i : Fin (N + 1) ↦ 0 < (i : ℕ) ∧ Y i ω = x).card : ℕ∞) := by
@@ -992,7 +992,7 @@ private lemma iteratedEntranceTime_lt_top_iff_le_positiveVisitEncard
     have htfin_card_enat : (tfin.card : ℕ∞) = (k : ℕ∞) := by
       rw [← ht_finite.encard_eq_coe_toFinset_card]
       simpa [tfin] using ht_card
-    have htfin_card : tfin.card = (k : ℕ) := ENat.coe_inj.mp htfin_card_enat
+    have htfin_card : tfin.card = (k : ℕ) := ENat.natCast_inj.mp htfin_card_enat
     have htfin_nonempty : tfin.Nonempty := by
       apply Finset.card_pos.mp
       rw [htfin_card]

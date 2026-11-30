@@ -152,7 +152,7 @@ lemma norm_coeff_comp_le {G : Type w} [NormedAddCommGroup G] [NormedSpace ℝ G]
           apply mul_le_mul
           · exact norm_toFormalMultilinearSeries_le Q hQ
               (c.length_le.trans_lt n.isLt)
-          · exact Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _)
+          · exact Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _)
               (fun i _ ↦ norm_toFormalMultilinearSeries_le P hP
                 ((c.blocksFun_le i).trans_lt n.isLt))
           · exact Finset.prod_nonneg fun _ _ ↦ norm_nonneg _

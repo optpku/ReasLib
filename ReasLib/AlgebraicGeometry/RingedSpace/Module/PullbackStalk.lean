@@ -39,8 +39,14 @@ variable {X Y : RingedSpace.{u}} (f : X ⟶ Y)
 sheaf of the source ringed space. -/
 @[stacks 03D6 "topological inverse image of a module sheaf"]
 noncomputable abbrev inverseImageModule (𝒢 : Y.Modules) :
-    SheafOfModules (TopCat.Sheaf.pullbackRing f.hom.base Y.sheaf).ringSheafOfComm :=
-  (SheafOfModules.pullback
+    SheafOfModules (TopCat.Sheaf.pullbackRing f.hom.base Y.sheaf).ringSheafOfComm := by
+  letI := SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := Opens.map f.hom.base)
+    (S := Y.ringCatSheaf)
+    (R := (TopCat.Sheaf.pullbackRing f.hom.base Y.sheaf).ringSheafOfComm)
+    (TopCat.Sheaf.commRingSheafPullbackUnit f.hom.base Y.sheaf)
+  exact (SheafOfModules.pullback.{u} (F := Opens.map f.hom.base)
+    (S := Y.ringCatSheaf)
+    (R := (TopCat.Sheaf.pullbackRing f.hom.base Y.sheaf).ringSheafOfComm)
     (TopCat.Sheaf.commRingSheafPullbackUnit f.hom.base Y.sheaf)).obj 𝒢
 
 /-- The map from the stalk of the inverse-image structure sheaf to the structure-sheaf stalk
@@ -57,11 +63,13 @@ pullback–pushforward adjunction for module sheaves. -/
 @[stacks 05V5 "ringed-space module pullback stalk scalar-extension unit"]
 noncomputable abbrev pullbackStalkUnitHom (𝒢 : Y.Modules) (x : X) :
     TopCat.Presheaf.stalk 𝒢.val.presheaf (f.hom.base x) ⟶
-      TopCat.Presheaf.stalk ((pullback f).obj 𝒢).val.presheaf x :=
-  (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f.hom.base x)).map
-      ((SheafOfModules.toSheaf Y.ringCatSheaf).map
-        ((SheafOfModules.pullbackPushforwardAdjunction
-          (RingedSpace.Hom.toRingCatSheafHom f)).unit.app 𝒢)).hom ≫
+      TopCat.Presheaf.stalk ((pullback f).obj 𝒢).val.presheaf x := by
+  let unit : 𝒢.val.presheaf ⟶
+      (TopCat.Presheaf.pushforward AddCommGrpCat.{u} f.hom.base).obj
+        ((pullback f).obj 𝒢).val.presheaf :=
+    ((SheafOfModules.toSheaf Y.ringCatSheaf).map
+      ((RingedSpace.Hom.pullbackPushforwardAdjunction f).unit.app 𝒢)).hom
+  exact (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f.hom.base x)).map unit ≫
     TopCat.Presheaf.stalkPushforward AddCommGrpCat.{u} f.hom.base
       ((pullback f).obj 𝒢).val.presheaf x
 

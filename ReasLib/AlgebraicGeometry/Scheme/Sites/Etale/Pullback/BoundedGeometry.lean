@@ -296,8 +296,15 @@ theorem coverCompat_of_chart_over_S {S T : Scheme.{u}} {A : BaseAtlas S}
       (pullback.isLimit ((schemeGlueData D).ι x) ((schemeGlueData D).ι y))
       WalkingCospan.right
   apply (cancel_epi (overlapPullbackIso D x y).hom).1
-  rw [← Category.assoc, ← Category.assoc, hfst, hsnd]
-  exact D.chart_over_S x y
+  calc
+    (overlapPullbackIso D x y).hom ≫
+        pullback.fst ((schemeGlueData D).ι x) ((schemeGlueData D).ι y) ≫ Umap D x =
+        foverlap D x y ≫ Umap D x :=
+      (Category.assoc _ _ _).symm.trans (congrArg (fun p => p ≫ Umap D x) hfst)
+    _ = (toverlap D x y ≫ foverlap D y x) ≫ Umap D y := D.chart_over_S x y
+    _ = (overlapPullbackIso D x y).hom ≫
+        pullback.snd ((schemeGlueData D).ι x) ((schemeGlueData D).ι y) ≫ Umap D y :=
+      (congrArg (fun p => p ≫ Umap D y) hsnd).symm.trans (Category.assoc _ _ _)
 
 theorem canonicalCoverCompatLaw {S T : Scheme.{u}} {A : BaseAtlas S}
     {f : T ⟶ S} (V : T.Etale) : coverCompatLaw (A := A) (f := f) V := by
@@ -331,8 +338,10 @@ def commaProjection {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ S}
 def commaChartOpen {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ S}
     {V : T.Etale} {D : BoundedAtlas A f V}
     {hcompat : coverCompatLaw (A := A) (f := f) V}
-    (k : CommaArrow D hcompat) (x : SourceIndex V) : V.left.Opens :=
-  (commaProjection k) ⁻¹ᵁ ((schemeGlueData D).ι x).opensRange
+    (k : CommaArrow D hcompat) (x : SourceIndex V) : V.left.Opens := by
+  letI : IsOpenImmersion ((schemeGlueData D).ι x) :=
+    Scheme.GlueData.ι_isOpenImmersion (schemeGlueData D) x
+  exact (commaProjection k) ⁻¹ᵁ ((schemeGlueData D).ι x).opensRange
 
 def commaOpenUnion {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ S}
     {V : T.Etale} {D : BoundedAtlas A f V}
@@ -375,6 +384,8 @@ noncomputable def commaChartMap {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ 
     {hcompat : coverCompatLaw (A := A) (f := f) V}
     (k : CommaArrow D hcompat) (x : SourceIndex V) :
     (commaChartOpen k x).toScheme ⟶ U D x := by
+  letI : IsOpenImmersion ((schemeGlueData D).ι x) :=
+    Scheme.GlueData.ι_isOpenImmersion (schemeGlueData D) x
   let q := commaProjection k
   let r := q.resLE ((schemeGlueData D).ι x).opensRange
     (commaChartOpen k x) le_rfl
@@ -651,14 +662,16 @@ lemma hprime_fst {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{u}}
     {A : AffineChartSelection C} {hA : imageContainingUnionLaw C A}
     (c : CorrectedCommaCompositionData g C A hA) :
     hprime c ≫ pullback.fst (gprime A) f = projectionToImage C A hA := by
-  simp only [hprime, pullback.lift_fst]
+  exact pullback.lift_fst (f := gprime A) (g := f) (projectionToImage C A hA) V.hom
+    (projectionToImage_comp_g C A hA)
 
 lemma hprime_snd {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{u}}
     {g : U ⟶ S} [Etale g] {C : EtaleCommaInput f V g}
     {A : AffineChartSelection C} {hA : imageContainingUnionLaw C A}
     (c : CorrectedCommaCompositionData g C A hA) :
     hprime c ≫ pullback.snd (gprime A) f = V.hom := by
-  simp only [hprime, pullback.lift_snd]
+  exact pullback.lift_snd (f := gprime A) (g := f) (projectionToImage C A hA) V.hom
+    (projectionToImage_comp_g C A hA)
 
 lemma rT_fst {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{u}}
     {g : U ⟶ S} [Etale g] {C : EtaleCommaInput f V g}

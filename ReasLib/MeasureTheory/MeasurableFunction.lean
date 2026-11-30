@@ -145,7 +145,7 @@ private lemma helperForLemma_7_11_openBox_isOpen
     exact isOpen_lt continuous_const (EuclideanSpace.proj i).continuous
   have hright : IsOpen {x : EuclideanSpace ℝ (Fin m) | (EuclideanSpace.proj i) x < b i} := by
     exact isOpen_lt (EuclideanSpace.proj i).continuous continuous_const
-  simpa [T, Set.setOf_and, EuclideanSpace.proj] using hleft.inter hright
+  simpa [T, Set.ofPred_and, EuclideanSpace.proj] using hleft.inter hright
 
 private lemma helperForLemma_7_11_preimageImage_subset
     {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}

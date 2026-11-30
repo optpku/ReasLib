@@ -125,6 +125,7 @@ theorem tensorUnit_apply (M : SheafOfModules.{max w z} (sourceRing (R := R)))
     (U : Cᵒᵖ) (m : M.val.obj U) :
     -- Local instance justification (defeq pin): The displayed pure tensor uses exactly the scalar action of the supplied sheaf coefficient map α at U.
     letI := (α.hom.app U).hom.toAlgebra
+    letI : Module (R.obj.obj U) (M.val.obj U) := (M.val.obj U).isModule
     (tensorUnit α M).app U m = (1 : R'.obj.obj U) ⊗ₜ[R.obj.obj U] m := by
   rfl
 

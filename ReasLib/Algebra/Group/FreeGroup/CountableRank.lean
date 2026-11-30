@@ -44,7 +44,7 @@ theorem countableRankEmbedding_injective :
       ρ (FreeGroup.of n) (0, x) = (0, FreeGroup.of n * x) := by
     change action (countableRankEmbedding (FreeGroup.of n)) (0, x) = _
     simp only [countableRankEmbedding, FreeGroup.lift_apply_of, _root_.map_mul, _root_.map_inv,
-      map_pow, action, if_true, if_false, Bool.false_eq_true, Equiv.Perm.mul_apply]
+      map_pow, action, ite_true, ite_false, Bool.false_eq_true, Equiv.Perm.mul_apply]
     have h : multiplyAtIndex ((shift ^ n) (0, x)) = (shift ^ n) (0, FreeGroup.of n * x) := by
       simp [multiplyAtIndex, shift_pow]
     rw [h]
@@ -52,7 +52,7 @@ theorem countableRankEmbedding_injective :
   -- On the fiber over zero, the embedded words act by left multiplication.
   have evaluate (g x : FreeGroup ℕ) : ρ g (0, x) = (0, g * x) := by
     induction g using FreeGroup.induction_on generalizing x with
-    | C1 => simp [Equiv.Perm.one_apply]
+    | one => simp [Equiv.Perm.one_apply]
     | of n => exact generator n x
     | inv_of n ih =>
       apply (ρ (FreeGroup.of n)).injective

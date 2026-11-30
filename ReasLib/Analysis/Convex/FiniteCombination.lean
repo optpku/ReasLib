@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Linarith
 import ReasLib.Data.Set.Union
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -39,14 +40,14 @@ lemma weighted_sum_mem_convexHull_range
   -- sending basis vectors to the vertices `a i`.
   let L : (Fin l → ℝ) →ₗ[ℝ] E :=
     ∑ i, (LinearMap.proj (R := ℝ) i).smulRight (a i)
-  have hw_mem : (w : Fin l → ℝ) ∈ stdSimplex ℝ (Fin l) := ⟨hw_nonneg, hw_sum⟩
+  have hw_mem : (w : Fin l → ℝ) ∈ standardSimplex ℝ (Fin l) := ⟨hw_nonneg, hw_sum⟩
   have hxL : L w = x := by
     simpa [L] using hx.symm
   have hL_basis : L ∘ (fun i : Fin l ↦ Pi.single i 1) = a := by
     funext i
     simp [L]
   rw [← hxL]
-  rw [← convexHull_rangle_single_eq_stdSimplex (R := ℝ) (ι := Fin l)] at hw_mem
+  rw [← convexHull_range_single_eq_standardSimplex (R := ℝ) (ι := Fin l)] at hw_mem
   rw [← hL_basis, Set.range_comp, ← LinearMap.image_convexHull]
   exact ⟨w, hw_mem, rfl⟩
 
@@ -93,7 +94,7 @@ theorem mem_convexHull_iff_exists_centerMass (C : Set E) (x : E) :
           (∀ i ∈ t, z i ∈ C) ∧
           t.centerMass w z = x := by
   rw [_root_.convexHull_eq]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
 
 end ConvexHull
 
@@ -106,7 +107,7 @@ theorem stdSimplex.sum_smul_mem_interior_convexHull_of_pos
     [IsTopologicalAddGroup E] [ContinuousConstSMul ℝ E]
     {l : ℕ} {a : Fin l → E} {w : Fin l → ℝ}
     (hΩ : (interior (convexHull ℝ (Set.range a))).Nonempty)
-    (hw : w ∈ stdSimplex ℝ (Fin l))
+    (hw : w ∈ standardSimplex ℝ (Fin l))
     (hwPos : ∀ j, 0 < w j) :
     (∑ j, w j • a j) ∈ interior (convexHull ℝ (Set.range a)) := by
   classical
@@ -124,12 +125,12 @@ theorem stdSimplex.sum_smul_mem_interior_convexHull_of_pos
   have hL_basis : L ∘ (fun i : Fin l ↦ Pi.single i 1) = a := by
     funext i
     simp [L]
-  have hΩ_image : Ω = L '' stdSimplex ℝ (Fin l) := by
-    rw [← convexHull_rangle_single_eq_stdSimplex (ℝ) (Fin l),
+  have hΩ_image : Ω = L '' standardSimplex ℝ (Fin l) := by
+    rw [← convexHull_range_single_eq_standardSimplex (ℝ) (Fin l),
       LinearMap.image_convexHull, ← Set.range_comp, hL_basis]
   obtain ⟨y, hyΩ⟩ := hΩ
   have hy_mem : y ∈ Ω := interior_subset hyΩ
-  obtain ⟨u, hu, rfl⟩ : ∃ u, u ∈ stdSimplex ℝ (Fin l) ∧ L u = y := by
+  obtain ⟨u, hu, rfl⟩ : ∃ u, u ∈ standardSimplex ℝ (Fin l) ∧ L u = y := by
     rw [hΩ_image] at hy_mem
     simpa only [Set.mem_image] using hy_mem
   let m : ℝ := Finset.univ.inf' hl w

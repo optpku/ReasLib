@@ -3,6 +3,7 @@ module
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticExit
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.ComparisonConstants
+public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticResidual
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
@@ -108,17 +109,17 @@ private lemma setLIntegral_uniform_le_sum
           p.toMeasure {k} =
             if k ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
         rw [PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)]
-        change (PMF.uniformOfFinset s _) k = _
+        change (PMF.uniformOnFinset s _) k = _
         by_cases hk : k ∈ s
-        · simp only [PMF.uniformOfFinset_apply, if_pos hk]
-        · simp only [PMF.uniformOfFinset_apply, if_neg hk]
+        · simp only [PMF.uniformOnFinset_apply, ite_eq_left hk]
+        · simp only [PMF.uniformOnFinset_apply, ite_eq_right hk]
       simp_rw [hp]
       rw [tsum_eq_sum (s := s)]
       · apply Finset.sum_congr rfl
         intro k hk
-        rw [if_pos hk]
+        rw [ite_eq_left hk]
       · intro k hk
-        rw [if_neg hk, mul_zero]
+        rw [ite_eq_right hk, mul_zero]
     _ = (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
         (Finset.Icc 1 (K - 1)).card := by
       rw [ENNReal.div_eq_inv_mul, mul_comm, Finset.sum_mul]

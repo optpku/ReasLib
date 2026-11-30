@@ -179,7 +179,7 @@ theorem hellingerDivergence_eq_coordinatePerspectiveSum (N : ℕ) :
             mul_hellingerEntropy_div_eq (hx i) (hy i)]
     · have hxy : ¬ ∀ i, 0 < x i ∧ 0 < y i := fun h ↦ hx (fun i ↦ (h i).1)
       obtain ⟨i, hxi⟩ := not_forall.mp hx
-      rw [hellingerDivergence, if_neg hxy,
+      rw [hellingerDivergence, ite_eq_right hxy,
         coordinatePerspectiveSum_apply_of_pos (Fin N) hellingerEntropy x y hy]
       let term (j : Fin N) (z : Fin N → ℝ) : EReal :=
         (y j : EReal) * hellingerEntropy (z j / y j)
@@ -198,7 +198,7 @@ theorem hellingerDivergence_eq_coordinatePerspectiveSum (N : ℕ) :
         (fun j _ _ ↦ scaled_hellingerEntropy_ne_bot (hy j)) x).mp hsum i (Finset.mem_univ i)
       exact (mem_effective_domain_iff_ne_top.mp hi) hterm_top
   · have hxy : ¬ ∀ i, 0 < x i ∧ 0 < y i := fun h ↦ hy (fun i ↦ (h i).2)
-    rw [hellingerDivergence, if_neg hxy, coordinatePerspectiveSum, if_neg hy]
+    rw [hellingerDivergence, ite_eq_right hxy, coordinatePerspectiveSum, ite_eq_right hy]
 
 /-- The Hellinger divergence on pairs of real vectors indexed by `Fin N` has a jointly convex
 real-height epigraph. It is the sum of squared differences of square roots on the strictly

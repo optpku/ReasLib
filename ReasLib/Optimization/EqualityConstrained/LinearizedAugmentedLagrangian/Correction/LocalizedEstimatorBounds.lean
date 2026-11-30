@@ -53,7 +53,7 @@ theorem activeRawGradientErrorMeanSquare_le_of_sectionBounds
   have hstate := aemeasurable_localizedPreBatchState
     run X hX initial_mem h_region k
   have hfreshBatch : AEMeasurable (fun omega i ↦ run.sample k i omega) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hindependent := indepFun_localizedPreBatchState_freshBatch
     run X hX initial_mem h_region k
   have hnonnegative : ∀ z :
@@ -103,7 +103,7 @@ theorem activeRawGradientErrorMeanSquare_le_of_refresh
         (oracle.noiseLevel : ℝ) ^ 2 / (B : ℝ) := by
   classical
   have hfreshBatch : AEMeasurable (fun omega i ↦ run.sample k i omega) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hbatchIndependent : ProbabilityTheory.iIndepFun (run.sample k) P := by
     have hinjective : Function.Injective (fun i : ℕ ↦ (k, i)) := by
       intro i j hij
@@ -198,7 +198,7 @@ theorem activeRawGradientErrorMeanSquare_le_of_update
   have hk : 0 < k :=
     Nat.pos_of_ne_zero fun hkZero ↦ hupdate (by simp only [hkZero, Nat.zero_mod])
   have hfreshBatch : AEMeasurable (fun omega i ↦ run.sample k i omega) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hbatchIndependent : ProbabilityTheory.iIndepFun (run.sample k) P := by
     have hinjective : Function.Injective (fun i : ℕ ↦ (k, i)) := by
       intro i j hij

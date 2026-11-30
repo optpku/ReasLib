@@ -28,7 +28,7 @@ theorem sum_signedLag_single {n : ℕ} (j : ℤ) (a : ℂ) (φ : ℤ → ℂ)
       · have hneg : Int.ofNat (k + 1) ≠ -(t.val + 1 : ℤ) := by dsimp [t]; omega
         have hpos : Int.ofNat (k + 1) = (t.val + 1 : ℤ) := by
           simp [t]
-        rw [if_neg hneg, if_pos hpos, zero_mul, zero_add, ← hpos]
+        rw [ite_eq_right hneg, ite_eq_left hpos, zero_mul, zero_add, ← hpos]
       · intro i _ hit
         have hpos : Int.ofNat (k + 1) ≠ (i.val + 1 : ℤ) := by
           intro h; apply hit; apply Fin.ext; change i.val = k
@@ -39,7 +39,7 @@ theorem sum_signedLag_single {n : ℕ} (j : ℤ) (a : ℂ) (φ : ℤ → ℂ)
           change ((k + 1 : ℕ) : ℤ) ≠ -(i.val + 1 : ℤ)
           push_cast
           omega
-        rw [if_neg hneg, if_neg hpos, zero_mul, zero_mul, add_zero]
+        rw [ite_eq_right hneg, ite_eq_right hpos, zero_mul, zero_mul, add_zero]
       · simp
   | negSucc k =>
     have hk : k < n := by simpa using hn
@@ -47,12 +47,12 @@ theorem sum_signedLag_single {n : ℕ} (j : ℤ) (a : ℂ) (φ : ℤ → ℂ)
     rw [Finset.sum_eq_single t]
     · have hpos : Int.negSucc k ≠ (t.val + 1 : ℤ) := by dsimp [t]; omega
       have hneg : Int.negSucc k = -(t.val + 1 : ℤ) := by dsimp [t]; omega
-      rw [if_pos hneg, if_neg hpos, zero_mul, add_zero, ← hneg]
+      rw [ite_eq_left hneg, ite_eq_right hpos, zero_mul, add_zero, ← hneg]
     · intro i _ hit
       have hneg : Int.negSucc k ≠ -(i.val + 1 : ℤ) := by
         intro h; apply hit; apply Fin.ext; dsimp [t]; omega
       have hpos : Int.negSucc k ≠ (i.val + 1 : ℤ) := by omega
-      rw [if_neg hneg, if_neg hpos, zero_mul, zero_mul, add_zero]
+      rw [ite_eq_right hneg, ite_eq_right hpos, zero_mul, zero_mul, add_zero]
     · simp
 
 /-- For an arbitrary complex test function, summing the rational coefficient lookups over

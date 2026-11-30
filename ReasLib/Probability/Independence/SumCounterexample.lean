@@ -9,6 +9,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.Probability.JointPMF
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
@@ -57,7 +58,7 @@ private def sameSumCounterexampleCoupling : PMF (Fin 4 × Fin 4) :=
 
 /-- The comparison pair is the uniform law on `Fin 4 × Fin 4`. -/
 private def sameSumCounterexampleUniformPair : PMF (Fin 4 × Fin 4) :=
-  PMF.uniformOfFintype (Fin 4 × Fin 4)
+  PMF.uniformOnFintype (Fin 4 × Fin 4)
 
 /-- The relevant finite sum statistic on `Fin 4 × Fin 4` is
 `(x.1 : ℕ) + x.2`. -/
@@ -102,7 +103,7 @@ private theorem sameSumCounterexampleColumnMass (j : Fin 4) :
 private theorem sameSumCounterexampleUniformAtomMass (x : Fin 4 × Fin 4) :
     sameSumCounterexampleUniformPair x = ((1 / 16 : ℝ≥0) : ℝ≥0∞) := by
   -- `uniformOfFintype` is constant on the 16-point state space.
-  norm_num [sameSumCounterexampleUniformPair, PMF.uniformOfFintype_apply]
+  norm_num [sameSumCounterexampleUniformPair, PMF.uniformOnFintype_apply]
 
 /-- Four atoms of mass `1 / 16` add up to `1 / 4`. -/
 private theorem sameSumCounterexampleUniformFourAtomMass :
@@ -323,7 +324,7 @@ private theorem sameSumCounterexampleRealSum_eq_natCast (z : Fin 4 × Fin 4) :
 uniform marginals. -/
 private theorem sameSumCounterexampleUniformPair_eq_prod :
     sameSumCounterexampleUniformPair.toMeasure =
-      (PMF.uniformOfFintype (Fin 4)).toMeasure.prod (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+      (PMF.uniformOnFintype (Fin 4)).toMeasure.prod (PMF.uniformOnFintype (Fin 4)).toMeasure := by
   -- Compare the two measures on singleton atoms of `Fin 4 × Fin 4`.
   rw [Measure.ext_iff_singleton]
   intro x
@@ -332,7 +333,7 @@ private theorem sameSumCounterexampleUniformPair_eq_prod :
     ← Set.singleton_prod_singleton, Measure.prod_prod,
     PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton i),
     PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton j)]
-  simp [sameSumCounterexampleUniformPair, PMF.uniformOfFintype_apply]
+  simp [sameSumCounterexampleUniformPair, PMF.uniformOnFintype_apply]
   rw [← ENNReal.mul_inv (Or.inl (by norm_num : (4 : ℝ≥0∞) ≠ 0))
     (Or.inl (by simp : (4 : ℝ≥0∞) ≠ ∞))]
   norm_num
@@ -348,7 +349,7 @@ private theorem sameSumCounterexampleCoupling_ne_uniformPair :
       sameSumCounterexampleCoupling (0, 1) = sameSumCounterexampleUniformPair (0, 1) := by
     simpa [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton (0, 1))] using hAtom
   norm_num [sameSumCounterexampleCoupling, sameSumCounterexampleUniformPair,
-    sameSumCounterexampleWeight, PMF.ofFintype_apply, PMF.uniformOfFintype_apply] at hAtom'
+    sameSumCounterexampleWeight, PMF.ofFintype_apply, PMF.uniformOnFintype_apply] at hAtom'
 
 /-- Two distinct joint laws on `Fin 4 × Fin 4` can have the same first marginal,
 second marginal, and law of the natural-number coordinate sum. -/
@@ -517,38 +518,38 @@ public theorem exists_same_sum_independent_copy_counterexample :
     exact hNatSumIdent.comp (by fun_prop : Measurable fun n : ℕ ↦ (n : ℝ))
   have hUniformFirstMarginal :
       sameSumCounterexampleUniformPair.toMeasure.map Prod.fst =
-        (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+        (PMF.uniformOnFintype (Fin 4)).toMeasure := by
     calc
       sameSumCounterexampleUniformPair.toMeasure.map Prod.fst =
-          ((PMF.uniformOfFintype (Fin 4)).toMeasure.prod
-            (PMF.uniformOfFintype (Fin 4)).toMeasure).map Prod.fst := by
+          ((PMF.uniformOnFintype (Fin 4)).toMeasure.prod
+            (PMF.uniformOnFintype (Fin 4)).toMeasure).map Prod.fst := by
               rw [sameSumCounterexampleUniformPair_eq_prod]
-      _ = (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+      _ = (PMF.uniformOnFintype (Fin 4)).toMeasure := by
             simp
   have hUniformSecondMarginal :
       sameSumCounterexampleUniformPair.toMeasure.map Prod.snd =
-        (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+        (PMF.uniformOnFintype (Fin 4)).toMeasure := by
     calc
       sameSumCounterexampleUniformPair.toMeasure.map Prod.snd =
-          ((PMF.uniformOfFintype (Fin 4)).toMeasure.prod
-            (PMF.uniformOfFintype (Fin 4)).toMeasure).map Prod.snd := by
+          ((PMF.uniformOnFintype (Fin 4)).toMeasure.prod
+            (PMF.uniformOnFintype (Fin 4)).toMeasure).map Prod.snd := by
               rw [sameSumCounterexampleUniformPair_eq_prod]
-      _ = (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+      _ = (PMF.uniformOnFintype (Fin 4)).toMeasure := by
             simp
   have hRightFstLawUniform :
-      HasLaw rightFst (PMF.uniformOfFintype (Fin 4)).toMeasure μ := by
+      HasLaw rightFst (PMF.uniformOnFintype (Fin 4)).toMeasure μ := by
     refine ⟨hRightFstLaw.aemeasurable, ?_⟩
     calc
       Measure.map rightFst μ = sameSumCounterexampleUniformPair.toMeasure.map Prod.fst :=
         hRightFstLaw.map_eq
-      _ = (PMF.uniformOfFintype (Fin 4)).toMeasure := hUniformFirstMarginal
+      _ = (PMF.uniformOnFintype (Fin 4)).toMeasure := hUniformFirstMarginal
   have hRightSndLawUniform :
-      HasLaw rightSnd (PMF.uniformOfFintype (Fin 4)).toMeasure μ := by
+      HasLaw rightSnd (PMF.uniformOnFintype (Fin 4)).toMeasure μ := by
     refine ⟨hRightSndLaw.aemeasurable, ?_⟩
     calc
       Measure.map rightSnd μ = sameSumCounterexampleUniformPair.toMeasure.map Prod.snd :=
         hRightSndLaw.map_eq
-      _ = (PMF.uniformOfFintype (Fin 4)).toMeasure := hUniformSecondMarginal
+      _ = (PMF.uniformOnFintype (Fin 4)).toMeasure := hUniformSecondMarginal
   have hLeftRealSum :
       (fun ω ↦ X ω + Y ω) = fun ω ↦ (leftNatSum ω : ℝ) := by
     -- on the left pair, the real sum is exactly the cast of
@@ -598,8 +599,8 @@ public theorem exists_same_sum_independent_copy_counterexample :
       Measure.map (fun ω ↦ (rightFst ω, rightSnd ω)) μ =
           sameSumCounterexampleUniformPair.toMeasure := by
             rw [hRightEta, hRightPairLaw.map_eq]
-      _ = (PMF.uniformOfFintype (Fin 4)).toMeasure.prod
-            (PMF.uniformOfFintype (Fin 4)).toMeasure :=
+      _ = (PMF.uniformOnFintype (Fin 4)).toMeasure.prod
+            (PMF.uniformOnFintype (Fin 4)).toMeasure :=
             sameSumCounterexampleUniformPair_eq_prod
       _ = (Measure.map rightFst μ).prod (Measure.map rightSnd μ) := by
             rw [hRightFstLawUniform.map_eq, hRightSndLawUniform.map_eq]
@@ -629,8 +630,8 @@ public theorem exists_same_sum_independent_copy_counterexample :
         _ = (sameSumCounterexampleCoupling.toMeasure.map Prod.fst).prod
             (sameSumCounterexampleCoupling.toMeasure.map Prod.snd) := by
               rw [hLeftFstLaw.map_eq, hLeftSndLaw.map_eq]
-        _ = (PMF.uniformOfFintype (Fin 4)).toMeasure.prod
-            (PMF.uniformOfFintype (Fin 4)).toMeasure := by
+        _ = (PMF.uniformOnFintype (Fin 4)).toMeasure.prod
+            (PMF.uniformOnFintype (Fin 4)).toMeasure := by
               rw [sameSumCounterexampleFirstMarginal, sameSumCounterexampleSecondMarginal]
               rw [hUniformFirstMarginal, hUniformSecondMarginal]
         _ = sameSumCounterexampleUniformPair.toMeasure := by

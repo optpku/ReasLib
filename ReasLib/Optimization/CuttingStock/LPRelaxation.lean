@@ -214,12 +214,12 @@ theorem to_full_assignment_apply
   by_cases hEq : pattern a = z
   · have hSubtype : (⟨pattern a, hpattern_mem a a.2⟩ : CuttingStock.patterns W w) = z :=
       Subtype.ext hEq
-    rw [if_pos hEq, hSubtype, Finsupp.single_eq_same]
+    rw [ite_eq_left hEq, hSubtype, Finsupp.single_eq_same]
   · have hSubtype : (⟨pattern a, hpattern_mem a a.2⟩ : CuttingStock.patterns W w) ≠ z := by
       intro hz
       apply hEq
       exact congrArg Subtype.val hz
-    rw [if_neg hEq, Finsupp.single_eq_of_ne' hSubtype]
+    rw [ite_eq_right hEq, Finsupp.single_eq_of_ne' hSubtype]
 
 /-- The induced canonical full assignment has the same objective value as the restricted master
 solution on `S`. -/

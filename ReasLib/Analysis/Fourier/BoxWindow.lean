@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Set.Function
 
 public section
@@ -40,8 +40,8 @@ theorem unitBox_apply (x : ℝ) :
       else
         0 := by
   by_cases hx : x ∈ Set.Icc (-1 : ℝ) 1
-  · rw [if_pos hx, unitBox_of_mem hx]
-  · rw [if_neg hx, unitBox_of_not_mem hx]
+  · rw [ite_eq_left hx, unitBox_of_mem hx]
+  · rw [ite_eq_right hx, unitBox_of_not_mem hx]
 
 /-- The squared modulus of the inverse Fourier transform of `unitBox`,
 embedded into `ℂ` via `Complex.ofReal`. -/
@@ -76,8 +76,8 @@ theorem triangleRamp_eq_piecewise (x : ℝ) :
       else
         0 := by
   by_cases hx : x ∈ Set.Icc (-2 : ℝ) 2
-  · rw [if_pos hx, triangleRamp_of_mem hx]
-  · rw [if_neg hx, triangleRamp_of_not_mem hx]
+  · rw [ite_eq_left hx, triangleRamp_of_mem hx]
+  · rw [ite_eq_right hx, triangleRamp_of_not_mem hx]
 
 /-- The unit box is Lebesgue integrable because it is constant on the finite interval `[-1, 1]`. -/
 lemma integrable_unitBox : MeasureTheory.Integrable unitBox := by
@@ -281,7 +281,7 @@ lemma triangleRamp_eq_unitBox_convolution :
       (s_meas := measurableSet_Icc.inter measurableSet_Icc)]
     have houtside : x < -2 ∨ 2 < x := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hx ⟨h.1, h.2⟩
     rcases houtside with hlt | hgt
     ·

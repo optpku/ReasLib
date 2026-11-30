@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Sign.Basic
 import Mathlib.Tactic.Ring
 
 @[expose]
@@ -149,7 +149,7 @@ lemma natDegree_positivePseudoRemainderStep_le {R : Type*} [CommRing R]
     have he : n + 1 - (n + 1 - d) = d := by omega
     rw [Polynomial.positivePseudoRemainderStep, Polynomial.coeff_sub,
       Polynomial.coeff_C_mul, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul',
-      if_pos hd', he]
+      ite_eq_left hd', he]
     ring
   · have hAbove : n + 1 < k := by omega
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (hStep.trans_lt hAbove)

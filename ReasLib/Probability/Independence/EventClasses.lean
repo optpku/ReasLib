@@ -39,10 +39,10 @@ theorem iIndepSets_iff_meas_iInter [Fintype ι] (π : ι → Set (Set Ω))
       simp only [Set.mem_iInter]
       constructor
       · intro hx i hi
-        simpa only [g, if_pos hi] using hx i
+        simpa only [g, ite_eq_left hi] using hx i
       · intro hx i
         by_cases hi : i ∈ s
-        · simpa only [g, if_pos hi] using hx i hi
+        · simpa only [g, ite_eq_left hi] using hx i hi
         · simp [g, hi]
     have h_prod : (∏ i, μ (g i)) = ∏ i ∈ s, μ (f i) := by
       calc

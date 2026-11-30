@@ -161,14 +161,15 @@ theorem rational_vertices_have_polynomially_bounded_encoding_size
   let c : Fin n → ℚ := fun i ↦ b (I i)
   have hx_system : (B.map (Rat.castHom ℝ)).mulVec x = fun i ↦ (c i : ℝ) := by
     funext i
-    simpa [B, c, Matrix.mulVec] using hI_active i
+    change ((A.map (Rat.castHom ℝ)).mulVec x) (I i) = (b (I i) : ℝ)
+    exact hI_active i
   obtain ⟨v, hv_system, hv_size⟩ := hp n B c ⟨x, hx_system⟩
   have hB_independent : LinearIndependent ℝ (B.map (Rat.castHom ℝ)).row := by
     change LinearIndependent ℝ (fun i j ↦ (A (I i) j : ℝ))
     exact hI_independent
   have hB_injective : Function.Injective (B.map (Rat.castHom ℝ)).mulVec :=
     Matrix.mulVec_injective_iff_isUnit.mpr
-      (Matrix.linearIndependent_rows_iff_isUnit.mp hB_independent)
+      (Matrix.linearIndependent_row_iff_isUnit.mp hB_independent)
   have hv_system_real :
       (B.map (Rat.castHom ℝ)).mulVec (fun j ↦ (v j : ℝ)) = fun i ↦ (c i : ℝ) := by
     funext i
@@ -255,7 +256,7 @@ theorem rational_extreme_rays_have_polynomially_bounded_rescaled_encoding_size
       let t : ℝ := if 0 < r j then (r j)⁻¹ else -(r j)⁻¹
       have ht_pos : 0 < t := by
         by_cases hj_pos : 0 < r j
-        · simp only [t, if_pos hj_pos]
+        · simp only [t, ite_eq_left hj_pos]
           exact inv_pos.mpr hj_pos
         · have hj_neg : r j < 0 := lt_of_le_of_ne (le_of_not_gt hj_pos) hj_ne
           simpa [t, hj_pos] using neg_pos.mpr (inv_neg''.mpr hj_neg)
@@ -288,6 +289,7 @@ theorem rational_extreme_rays_have_polynomially_bounded_rescaled_encoding_size
           B.map (Rat.castHom ℝ) =
             Fin.cons (Pi.single j (1 : ℝ)) (fun i l ↦ (A (I i) l : ℝ)) := by
         ext i l
+        rw [Matrix.map_apply, Rat.coe_castHom]
         refine Fin.cases ?_ (fun _ ↦ ?_) i
         · by_cases hlj : l = j
           · simp [B, hlj]
@@ -304,7 +306,7 @@ theorem rational_extreme_rays_have_polynomially_bounded_rescaled_encoding_size
         simpa using congrFun hB_cast i.succ
       have hB_injective : Function.Injective (B.map (Rat.castHom ℝ)).mulVec :=
         Matrix.mulVec_injective_iff_isUnit.mpr
-          (Matrix.linearIndependent_rows_iff_isUnit.mp hB_independent)
+          (Matrix.linearIndependent_row_iff_isUnit.mp hB_independent)
       have hscaled_system :
           (B.map (Rat.castHom ℝ)).mulVec (t • r) = fun i ↦ (c i : ℝ) := by
         funext i

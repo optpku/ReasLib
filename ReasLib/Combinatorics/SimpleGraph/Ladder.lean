@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 import Mathlib.Algebra.Order.Group.Abs
-import Mathlib.Data.Int.SuccPred
+import Mathlib.Order.SuccPred.Int
 
 @[expose] public section
 

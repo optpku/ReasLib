@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Ideal.Quotient.OneSub
 
+import Mathlib.RingTheory.Ideal.IdempotentFG
+
 /-!
 # Idempotent ideals and split algebra maps
 

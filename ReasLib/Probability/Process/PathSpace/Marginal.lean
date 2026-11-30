@@ -21,7 +21,7 @@ theorem marginal_toMeasure (μ : ProbabilityMeasure BrownianPathSpace)
     {n : ℕ} (times : Fin (n + 1) → NNReal) :
     (marginal μ times : Measure (Fin (n + 1) → ℝ)) =
       (μ : Measure BrownianPathSpace).map (fun ω ↦ fun i ↦ ω (times i)) := by
-  exact ProbabilityMeasure.toMeasure_map _ _
+  exact rfl
 
 /-- Equality of all finite-dimensional marginals forces equality of the
 finite-coordinate pushforwards indexed by a nonempty finset of times. -/
@@ -45,7 +45,7 @@ private theorem map_restrict_eq_of_marginals_eq
     MeasurableEquiv.piCongrLeft (fun _ : I ↦ ℝ) e
   have hf : Measurable f := by
     -- The enumerated coordinate tuple is measurable coordinatewise.
-    exact measurable_pi_lambda _ fun i ↦ (continuous_eval_const (times i)).measurable
+    exact Measurable.of_eval fun i ↦ (continuous_eval_const (times i)).measurable
   have hfin : (P : Measure BrownianPathSpace).map f = (Q : Measure BrownianPathSpace).map f := by
     -- Rewrite the chosen enumeration as a finite-dimensional distribution.
     simpa only [marginal_toMeasure, f]
@@ -80,7 +80,7 @@ private theorem map_restrict_eq_of_marginals_eq
 private theorem measurable_finsetRestrict (I : Finset NNReal) :
     Measurable (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) := by
   -- Each restricted coordinate is an evaluation map at a deterministic time.
-  exact measurable_pi_lambda _ fun i ↦ (continuous_eval_const (i : NNReal)).measurable
+  exact Measurable.of_eval fun i ↦ (continuous_eval_const (i : NNReal)).measurable
 
 /-- Equality of all finite-dimensional marginals determines the whole
 law on `C([0, ∞), ℝ)`. -/

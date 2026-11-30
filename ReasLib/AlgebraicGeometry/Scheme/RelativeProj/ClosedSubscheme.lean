@@ -39,9 +39,9 @@ variable [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
 variable (𝒢 : ℕ → σ) (ℋ : ℕ → τ) [GradedRing 𝒢] [GradedRing ℋ]
 variable (𝒜 ℬ : GradedAlgebraSheaf.{u, u} S.sheaf)
 variable (modelA : ∀ d : ℕ,
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ 𝒢 d)
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ 𝒢 d)
 variable (modelB : ∀ d : ℕ,
-  (ℬ (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ ℋ d)
+  (ℬ.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ ℋ d)
 variable (hModelA : IsAffineOpenSectionModel 𝒢 𝒜 U modelA)
 variable (hModelB : IsAffineOpenSectionModel ℋ ℬ U modelB)
 
@@ -58,14 +58,14 @@ variable {sectionGrading : ∀ U : S.affineOpens, ℕ → σ U}
 variable [∀ U, GradedRing (sectionGrading U)]
 variable {P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U)}
 variable {model : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d}
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d}
 
 /-- The integral twist of a relative projective spectrum restricted to a subscheme. -/
 noncomputable def closedSubschemeTwist
     (presentation : RelativeProjTwist.Presentation
       𝒜 A σ sectionGrading P model p)
     (i : Z ⟶ X) (d : ℤ) : Z.Modules :=
-  (Scheme.Modules.pullback i).obj (presentation.twistAlgebra d)
+  (Scheme.Modules.pullback i).obj (presentation.twistAlgebra.obj d)
 
 /-- The pushforward to the base of a nonnegative twist restricted to a subscheme. -/
 noncomputable def closedSubschemeDegreePiece
@@ -76,7 +76,7 @@ noncomputable def closedSubschemeDegreePiece
     (presentation.closedSubschemeTwist i (Int.ofNat d))
 
 variable {sectionModel : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d}
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d}
 
 namespace ClosedSubschemeQuotient
 

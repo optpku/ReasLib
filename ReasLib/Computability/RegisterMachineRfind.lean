@@ -51,9 +51,10 @@ theorem mem_rfindSem {f : ℕ →. ℕ} {a m y : ℕ} :
   rw [rfindSem, Part.mem_map_iff]
   constructor
   · rintro ⟨q, hq, rfl⟩
-    rw [Nat.mem_rfind] at hq
-    exact ⟨q, rfl, mem_map_decide_true.mp hq.1,
-      fun j hj => mem_map_decide_false.mp (hq.2 hj)⟩
+    have hq' := (Nat.mem_rfind
+      (p := fun n => (fun z => decide (z = 0)) <$> f (Nat.pair a (n + m)))).mp hq
+    exact ⟨q, rfl, mem_map_decide_true.mp hq'.1,
+      fun j hj => mem_map_decide_false.mp (hq'.2 hj)⟩
   · rintro ⟨q, rfl, hq, hmin⟩
     exact ⟨q, Nat.mem_rfind.mpr ⟨mem_map_decide_true.mpr hq,
       fun {j} hj => mem_map_decide_false.mpr (hmin j hj)⟩, rfl⟩

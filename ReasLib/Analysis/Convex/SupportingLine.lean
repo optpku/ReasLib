@@ -55,7 +55,7 @@ private lemma lowerSemicontinuous_of_mem_interiorSupportingLines {I : Set ℝ} {
 recovers the function on `interior I`. -/
 lemma sSup_interiorSupportingLines {I : Set ℝ} {φ : ℝ → ℝ}
     (hφ : ConvexOn ℝ I φ) :
-    sSup (interiorSupportingLines I φ) = Set.restrict (interior I) φ := by
+    sSup (interiorSupportingLines I φ) = Set.domRestrict (interior I) φ := by
   ext x
   rw [sSup_apply_eq_sSup_image]
   let g : interior I → ℝ :=
@@ -84,7 +84,7 @@ supporting lines has pointwise supremum equal to the function on `interior I`. -
 lemma exists_seq_interiorSupportingLines {I : Set ℝ} {φ : ℝ → ℝ}
     (hφ : ConvexOn ℝ I φ) (hJ : Nonempty (interior I)) :
     ∃ g : ℕ → interior I → ℝ, (∀ n, g n ∈ interiorSupportingLines I φ) ∧
-      (⨆ n, g n) = Set.restrict (interior I) φ := by
+      (⨆ n, g n) = Set.domRestrict (interior I) φ := by
   classical
   let F : Set (interior I → ℝ) := interiorSupportingLines I φ
   have hF_nonempty : F.Nonempty := by
@@ -92,18 +92,18 @@ lemma exists_seq_interiorSupportingLines {I : Set ℝ} {φ : ℝ → ℝ}
     rcases rightDeriv_mem_interiorSupportingLines hφ q with ⟨hq, -⟩
     exact ⟨_, hq⟩
   have hF_bdd : BddAbove F := by
-    refine ⟨Set.restrict (interior I) φ, ?_⟩
+    refine ⟨Set.domRestrict (interior I) φ, ?_⟩
     intro f hf y
     rcases hf with ⟨q, a, rfl, hminor⟩
     exact hminor y (interior_subset y.property)
-  have hIsLUB : IsLUB F (Set.restrict (interior I) φ) := by
+  have hIsLUB : IsLUB F (Set.domRestrict (interior I) φ) := by
     refine ⟨?_, ?_⟩
     · intro f hf y
       rcases hf with ⟨q, a, rfl, hminor⟩
       exact hminor y (interior_subset y.property)
     · intro u hu
       have hsSup_le : sSup F ≤ u := csSup_le hF_nonempty hu
-      have hsSup_eq : sSup F = Set.restrict (interior I) φ := by
+      have hsSup_eq : sSup F = Set.domRestrict (interior I) φ := by
         simpa [F] using sSup_interiorSupportingLines hφ
       rwa [← hsSup_eq]
   obtain ⟨F', hF'sub, hF'count, hF'lub⟩ :=
@@ -112,7 +112,7 @@ lemma exists_seq_interiorSupportingLines {I : Set ℝ} {φ : ℝ → ℝ}
   rcases hF_nonempty with ⟨g₀, hg₀⟩
   let F'' : Set (interior I → ℝ) := insert g₀ F'
   have hF''count : F''.Countable := hF'count.insert g₀
-  have hF''lub : IsLUB F'' (Set.restrict (interior I) φ) := by
+  have hF''lub : IsLUB F'' (Set.domRestrict (interior I) φ) := by
     -- Proof comment: insert one known supporting line so that the enumerated family is visibly
     -- nonempty without changing the least upper bound.
     simpa [F'', sup_eq_right.2 (hIsLUB.1 hg₀)] using hF'lub.insert g₀
@@ -126,7 +126,7 @@ lemma exists_seq_interiorSupportingLines {I : Set ℝ} {φ : ℝ → ℝ}
     rcases hgn with rfl | hgn
     · exact hg₀
     · exact hF'sub hgn
-  · have hsSup_eq : sSup F'' = Set.restrict (interior I) φ := hF''lub.csSup_eq hF''nonempty
+  · have hsSup_eq : sSup F'' = Set.domRestrict (interior I) φ := hF''lub.csSup_eq hF''nonempty
     rw [hg_range, sSup_range] at hsSup_eq
     simpa using hsSup_eq
 

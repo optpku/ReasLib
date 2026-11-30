@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Rat.Cast.CharZero
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 

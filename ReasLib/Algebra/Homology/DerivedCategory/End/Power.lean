@@ -44,7 +44,7 @@ abbrev twoTermRel : (ComplexShape.up ℤ).Rel (-1 : ℤ) 0 :=
 /-- The two-term cochain complex `[M ⟶ M]` with differential `f^(n+1)`. -/
 @[stacks 0H3D "endomorphism power two-term complex"]
 noncomputable abbrev twoTerm {M : C} (f : End M) (n : ℕ) : CochainComplex C ℤ :=
-  HomologicalComplex.double (f ^ (n + 1)) twoTermRel
+  HomologicalComplex.double (f ^ (n + 1)).asHom twoTermRel
 
 section Derived
 

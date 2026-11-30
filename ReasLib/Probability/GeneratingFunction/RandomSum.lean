@@ -153,7 +153,7 @@ private theorem setIntegral_pow_natRandomSum_fiber
   have hA_meas : MeasurableSet A := hT_meas (measurableSet_singleton n)
   have hseq_meas : Measurable (fun ω ↦ fun k ↦ X k ω) := by
     -- The whole sequence is measurable coordinatewise.
-    exact measurable_pi_lambda _ hX_meas
+    exact Measurable.of_eval hX_meas
   have hindicator_meas :
       Measurable (Set.indicator ({n} : Set ℕ) (fun _ ↦ (1 : ℝ))) := by
     -- The singleton indicator on `ℕ` is measurable.

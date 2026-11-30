@@ -47,9 +47,9 @@ at infeasible points. -/
     basis_pursuit_problem A b x =
       if A x = b then ((EuclideanSpace.l1Norm x : ℝ) : EReal) else ⊤ := by
   by_cases hx : A x = b
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     exact basis_pursuit_problem_of_eq A b hx
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     exact basis_pursuit_problem_of_ne A b hx
 
 end

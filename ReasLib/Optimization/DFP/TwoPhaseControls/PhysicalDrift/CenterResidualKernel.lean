@@ -87,10 +87,10 @@ theorem CenterResidualKernelCertificate.factorization
   · have hproduct : θ.1 * r ^ (3 : ℕ) = 0 := by
       simpa only [physicalCenterCubicWeight] using hweight
     rw [certificate.residual_zero_of_weight_zero θ r hweight]
-    simp only [centerBracketZeroFilledQuotient, hproduct, if_pos, smul_zero]
+    simp only [centerBracketZeroFilledQuotient, hproduct, ite_eq_left, smul_zero]
   · have hproduct : θ.1 * r ^ (3 : ℕ) ≠ 0 := by
       simpa only [physicalCenterCubicWeight] using hweight
-    simp only [centerBracketZeroFilledQuotient, hproduct, if_false,
+    simp only [centerBracketZeroFilledQuotient, hproduct, ite_false,
       physicalCenterCubicWeight, smul_eq_mul]
     exact (mul_div_cancel₀ (physicalCenterResidual θ r) hproduct).symm
 
@@ -106,7 +106,7 @@ theorem CenterResidualKernelCertificate.zeroFilledQuotient_uniformBound
     centerBracketZeroFilledQuotient physicalCenterResidual
   have hzero : ∀ θ r, θ.1 * r ^ (3 : ℕ) = 0 → Q θ r = 0 := by
     intro θ r hweight
-    simp only [Q, centerBracketZeroFilledQuotient, hweight, if_pos]
+    simp only [Q, centerBracketZeroFilledQuotient, hweight, ite_eq_left]
   have hkernel : ∃ δ > 0,
       ContinuousOn
         (fun z : (ℝ × ℝ × ℝ) × ℝ ↦ certificate.kernel z.1 z.2)
@@ -124,7 +124,7 @@ theorem CenterResidualKernelCertificate.zeroFilledQuotient_uniformBound
       apply hweight
       simp [hrzero]
     have hpunctured := certificate.punctured_factorization θ r hθ' hr'
-    simp only [Q, centerBracketZeroFilledQuotient, hweight, if_false]
+    simp only [Q, centerBracketZeroFilledQuotient, hweight, ite_false]
     rw [hpunctured]
     simp only [physicalCenterCubicWeight, smul_eq_mul]
     field_simp [hweight]
@@ -169,7 +169,7 @@ theorem kernelFilledCubicQuotient_eq_kernel_of_weight_zero
     {θ : ℝ × ℝ × ℝ} {r : ℝ}
     (hweight : physicalCenterCubicWeight θ r = 0) :
     kernelFilledCubicQuotient certificate θ r = certificate.kernel θ r := by
-  simp only [kernelFilledCubicQuotient, hweight, if_pos]
+  simp only [kernelFilledCubicQuotient, hweight, ite_eq_left]
 
 /-- At nonzero cubic weight, the filled quotient is the physical center residual
 divided by that weight. -/
@@ -179,7 +179,7 @@ theorem kernelFilledCubicQuotient_eq_residual_div_of_weight_ne_zero
     (hweight : physicalCenterCubicWeight θ r ≠ 0) :
     kernelFilledCubicQuotient certificate θ r =
       physicalCenterResidual θ r / physicalCenterCubicWeight θ r := by
-  simp only [kernelFilledCubicQuotient, hweight, if_false]
+  simp only [kernelFilledCubicQuotient, hweight, ite_false]
 
 /-- At nonzero control scale and radius, the cubic weight times the filled quotient
 reconstructs the full-center displacement after subtracting the quadratic drift. -/

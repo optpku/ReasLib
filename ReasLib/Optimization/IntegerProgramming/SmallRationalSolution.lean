@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Integer
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Data.Rat.Cast.CharZero
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.InformationTheory.EncodingSize
 
@@ -105,7 +105,7 @@ private lemma mulVec_extend_eq_submatrix_mulVec
       apply Finset.sum_subset
       · simp
       · intro j _ hjOutside
-        rw [Function.extend_def, dif_neg]
+        rw [Function.extend_def, dite_eq_right]
         · simp
         · simpa only [Finset.mem_image, Finset.mem_univ, true_and, not_exists] using hjOutside
     _ = ∑ j : κ, M i (cols j) * Function.extend cols y 0 (cols j) := by
@@ -150,7 +150,7 @@ private lemma existsInvertibleColumnSubmatrix
     simp [hij]
   let cols : Fin r ↪ c := ⟨picked, hpickedInjective⟩
   have hunit : IsUnit (N.submatrix id cols) := by
-    apply Matrix.linearIndependent_cols_iff_isUnit.mp
+    apply Matrix.linearIndependent_col_iff_isUnit.mp
     change LinearIndependent K (fun i : Fin r ↦ N.col (picked i))
     exact hpickedLinear
   exact ⟨cols, (N.submatrix id cols).isUnit_iff_isUnit_det.mp hunit⟩
@@ -613,7 +613,7 @@ private lemma rationalBasicSolutionEncodingSize_le
     by_cases ht : t ∈ Set.range cols
     · obtain ⟨j, rfl⟩ := ht
       simpa only [cols.injective.extend_apply] using hcoordinate j
-    · rw [Function.extend_def, dif_neg]
+    · rw [Function.extend_def, dite_eq_right]
       · norm_num [EncodingSize.rational_eq]
         calc
           2 ≤ 40 := by omega

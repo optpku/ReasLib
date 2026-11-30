@@ -147,7 +147,7 @@ theorem clusterSet_pullback {E F : Type*} [NormedAddCommGroup E] [NormedSpace �
     exact ⟨P z, (mapClusterPt_pullback P x z).mp hz, P.symm_apply_apply z⟩
   · rintro ⟨v, hv, rfl⟩
     apply (mapClusterPt_pullback P x (P.symm v)).mpr
-    simpa only [Set.mem_setOf_eq, P.apply_symm_apply] using hv
+    simpa only [Set.mem_ofPred_eq, P.apply_symm_apply] using hv
 
 /-- the inverse square-root image of
 the exact source unit circle is the complete centered ellipse cluster set. -/
@@ -159,7 +159,7 @@ theorem clusterSet_ellipse (P : EuclideanSpace ℝ (Fin 2) ≃L[ℝ]
   rw [clusterSet_pullback]
   congr 1
   ext v
-  simp only [Set.mem_setOf_eq, hcircle, Metric.mem_sphere, dist_zero_right]
+  simp only [Set.mem_ofPred_eq, hcircle, Metric.mem_sphere, dist_zero_right]
 
 /-- an injective linear image of the
 Euclidean plane has range dimension exactly two. -/

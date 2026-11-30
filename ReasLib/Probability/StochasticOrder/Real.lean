@@ -5,6 +5,7 @@ public import Mathlib.Probability.CDF
 import ReasLib.MeasureTheory.Measure.Stieltjes.Quantile
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Linarith
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -111,15 +112,15 @@ private lemma volume_Ioc_inter_openUnitInterval
 /-- Pushing the open-unit-interval source law forward by the real
 quantile recovers the target probability measure. -/
 private lemma map_cdfQuantile_eq (ν : ProbabilityMeasure ℝ) :
-    ((openUnitIntervalLaw.map (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ) :
+    ((openUnitIntervalLaw.mapAEMeasurable (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ) :
       Measure ℝ) = (ν : Measure ℝ) := by
   apply MeasureTheory.Measure.eq_of_cdf
   ext x
   calc
     ProbabilityTheory.cdf
-        ((openUnitIntervalLaw.map (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ) :
+        ((openUnitIntervalLaw.mapAEMeasurable (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ) :
           Measure ℝ) x
-        = ((openUnitIntervalLaw.map (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ)
+        = ((openUnitIntervalLaw.mapAEMeasurable (aemeasurable_cdfQuantile ν) : ProbabilityMeasure ℝ)
             (Set.Iic x) : ℝ) := by
               rw [ProbabilityTheory.cdf_eq_real, ProbabilityMeasure.measureReal_eq_coe_coeFn]
     _ = (openUnitIntervalLaw (((cdf (ν : Measure ℝ)).quantile) ⁻¹' Set.Iic x) : ℝ) := by
@@ -191,7 +192,7 @@ theorem existsOrderedRealCoupling_of_cdf_le
   -- The two quantiles are evaluated at the same uniform level.
   let pairQuantile : ℝ → ℝ × ℝ := fun u ↦ ((cdf (ν1 : Measure ℝ)).quantile u, (cdf (ν2 : Measure ℝ)).quantile u)
   let ψ : ProbabilityMeasure (ℝ × ℝ) :=
-    openUnitIntervalLaw.map ((aemeasurable_cdfQuantile ν1).prodMk
+    openUnitIntervalLaw.mapAEMeasurable ((aemeasurable_cdfQuantile ν1).prodMk
       (aemeasurable_cdfQuantile ν2))
   refine ⟨ψ, ?_, ?_⟩
   · rw [isCoupling_iff]

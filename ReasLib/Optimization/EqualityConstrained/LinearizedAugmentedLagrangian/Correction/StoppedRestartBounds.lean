@@ -44,19 +44,19 @@ theorem attemptCount_tail_eq_failureInter
     {ω | (t : ℕ∞) < attemptCount restart ω} =
       ⋂ i ∈ Finset.range t, (successEvent restart i)ᶜ := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range,
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range,
     Set.mem_compl_iff]
   cases hfirst : firstAccepted restart ω using ENat.recTopCoe with
   | top =>
       have hall := (firstAccepted_eq_top_iff restart ω).mp hfirst
-      simp only [attemptCount_eq, hfirst, top_add, ENat.coe_lt_top, true_iff]
+      simp only [attemptCount_eq, hfirst, top_add, ENat.natCast_lt_top, true_iff]
       intro i _hi hsuccess
       exact hall i ((completionIndicator_eq_true restart i ω).mpr hsuccess)
   | coe a =>
       have hcharacterization :=
         (firstAccepted_eq_coe_iff restart a ω).mp hfirst
-      simp only [attemptCount_eq, hfirst, ← ENat.coe_one, ← ENat.coe_add,
-        ENat.coe_lt_coe]
+      simp only [attemptCount_eq, hfirst, ← ENat.natCast_one, ← ENat.natCast_add,
+        ENat.natCast_lt_natCast]
       constructor
       · intro ht i hit hsuccess
         apply hcharacterization.2 i
@@ -127,7 +127,7 @@ theorem attemptCount_tail_le
         ∏ i ∈ Finset.range t, ℙ (successEvent restart i)ᶜ := by
       simpa only [failureRecordWithSelector_preimage] using hfactor
     _ ≤ ∏ _i ∈ Finset.range t, ENNReal.ofReal confidence :=
-      Finset.prod_le_prod' fun i _hi ↦ hfailure i
+      Finset.prod_le_prod fun i _hi ↦ hfailure i
     _ = ENNReal.ofReal confidence ^ t := by simp
 
 /-- With a measurable localization set, independent stopped attempts and a uniform positive
@@ -153,7 +153,7 @@ theorem terminatesAE
       intro omega homega
       have hcount : attemptCount restart omega = ⊤ :=
         (attemptCount_eq_top_iff restart omega).2 homega
-      simp only [Set.mem_setOf_eq, hcount, ENat.coe_lt_top]
+      simp only [Set.mem_ofPred_eq, hcount, ENat.natCast_lt_top]
     _ ≤ ENNReal.ofReal confidence ^ t :=
       attemptCount_tail_le restart confidence_pos confidence_lt_one hX
         successProbability_lower t

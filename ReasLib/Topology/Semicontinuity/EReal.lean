@@ -256,10 +256,7 @@ theorem ereal_lowerSemicontinuous_tfae (f : X → EReal) :
         IsClosed (realEpigraph f),
         ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal))] := by
   -- Use lower semicontinuity as the pivot proposition for the three-way equivalence.
-  refine List.tfae_of_forall (LowerSemicontinuous f)
-    [LowerSemicontinuous f,
-      IsClosed (realEpigraph f),
-      ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal))] ?_
+  refine List.tfae_of_forall (b := LowerSemicontinuous f) ?_
   intro a ha
   simp only [List.mem_cons] at ha
   rcases ha with rfl | ha

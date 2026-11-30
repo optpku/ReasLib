@@ -87,7 +87,9 @@ instance instBaseChangeCoproductQuasiCompact
       obtain ⟨⟨η, x⟩, rfl⟩ := (sigmaMk F).surjective z
       have hη : η ∈ I := by
         change η.1 ∈ (U : Set Y)
-        simpa only [Set.mem_preimage, sigmaMk_mk, hleg] using hz
+        change genericPointSpectrumCoproductTo Y (sigmaMk F ⟨η, x⟩) ∈ (U : Set Y) at hz
+        rw [sigmaMk_mk F η x, hleg η x] at hz
+        exact hz
       exact Set.mem_iUnion_of_mem η (Set.mem_iUnion_of_mem hη
         ⟨x, (sigmaMk_mk F η x).symm⟩)
     · intro z hz

@@ -531,9 +531,9 @@ private lemma shiftedDyadicNodeCoefficient_tendsto_zero {C : ℕ → ℝ}
   refine squeeze_zero (fun _ ↦ abs_nonneg _) (fun n ↦ ?_) hInv
   dsimp
   by_cases hodd : Odd n
-  · rw [if_pos hodd]
+  · rw [ite_eq_left hodd]
     simp [abs_of_nonneg, Real.sqrt_nonneg]
-  · rw [if_neg hodd]
+  · rw [ite_eq_right hodd]
     simp [Real.sqrt_nonneg]
 
 /-- The punctured obstruction set is exactly the union of the dyadic
@@ -619,7 +619,7 @@ private lemma dyadicSucc_hasSingletonNeighborhood (n : ℕ) :
       have hUopen : IsOpen U := by
         -- The first positive dyadic node lies between the top dyadic node and the first shifted
         -- node, so that interval isolates it.
-        simpa only [U, Set.setOf_and] using
+        simpa only [U, Set.ofPred_and] using
           (isOpen_lt continuous_const continuous_subtype_val).inter
             (isOpen_lt continuous_subtype_val continuous_const)
       refine ⟨U, hUopen, ?_⟩
@@ -669,7 +669,7 @@ private lemma dyadicSucc_hasSingletonNeighborhood (n : ℕ) :
       let U : Set I := {y : I | a < (y : ℝ) ∧ (y : ℝ) < b}
       have hUopen : IsOpen U := by
         -- Consecutive shifted nodes bound the unique dyadic node between them.
-        simpa only [U, Set.setOf_and] using
+        simpa only [U, Set.ofPred_and] using
           (isOpen_lt continuous_const continuous_subtype_val).inter
             (isOpen_lt continuous_subtype_val continuous_const)
       refine ⟨U, hUopen, ?_⟩
@@ -736,7 +736,7 @@ private lemma shiftedDyadic_hasSingletonNeighborhood (n : ℕ) :
   let U : Set I := {y : I | a < (y : ℝ) ∧ (y : ℝ) < b}
   have hUopen : IsOpen U := by
     -- Consecutive dyadic nodes bound the unique shifted node between them.
-    simpa only [U, Set.setOf_and] using
+    simpa only [U, Set.ofPred_and] using
       (isOpen_lt continuous_const continuous_subtype_val).inter
         (isOpen_lt continuous_subtype_val continuous_const)
   refine ⟨U, hUopen, ?_⟩
@@ -849,7 +849,7 @@ private lemma obstructionNodePuncturedValue_dyadic {C : ℕ → ℝ} (hC_pos : �
     apply dyadic_unit_interval_point_injective
     exact (Nat.find_spec hdy).symm
   unfold obstructionNodePuncturedValue
-  rw [dif_pos hdy]
+  rw [dite_eq_left hdy]
   simp [hfind]
 
 /-- The punctured value assignment sends shifted dyadic nodes to the
@@ -870,7 +870,7 @@ private lemma obstructionNodePuncturedValue_shifted {C : ℕ → ℝ} (hC_pos : 
     apply shiftedDyadicUnitIntervalPoint_injective
     exact (Nat.find_spec hshift).symm
   unfold obstructionNodePuncturedValue
-  rw [dif_neg hdy, dif_pos hshift]
+  rw [dite_eq_right hdy, dite_eq_left hshift]
   simp [hfind]
 
 /-- The closed-subtype obstruction map is obtained by assigning `0` to
@@ -1155,7 +1155,7 @@ theorem exists_obstructingTest_of_tendsto_atTop
     @BoundedContinuousFunction.mkOfCompact _ _ _ _ (isCompact_iff_compactSpace.mp hCompact)
       fClosedCont
   obtain ⟨f, _hfNorm, hfRestrict⟩ :=
-    BoundedContinuousFunction.exists_norm_eq_restrict_eq_of_closed fClosed
+    BoundedContinuousFunction.exists_norm_eq_domRestrict_eq_of_closed fClosed
       isClosed_obstructionNodeSet
   refine ⟨f, ?_, ?_⟩
   · intro n
@@ -1167,7 +1167,7 @@ theorem exists_obstructingTest_of_tendsto_atTop
         exact Or.inr ⟨n, rfl⟩⟩
     have hx := congrArg (fun h : obstructionNodeSet →ᵇ ℝ => h x) hfRestrict
     simpa [x, fClosed, fClosedCont, obstructionNodeMap_dyadic,
-      BoundedContinuousFunction.restrict_apply] using hx
+      BoundedContinuousFunction.domRestrict_apply] using hx
   · intro hTendsto
     have hEvenIndex : Tendsto (fun n : ℕ ↦ 2 * n) atTop atTop := by
       -- The even subsequence still tends to infinity because it dominates the identity.
@@ -1192,7 +1192,7 @@ theorem exists_obstructingTest_of_tendsto_atTop
       let x : obstructionNodeSet := ⟨shiftedDyadicUnitIntervalPoint (2 * n), Or.inr ⟨2 * n, rfl⟩⟩
       have hx := congrArg (fun h : obstructionNodeSet →ᵇ ℝ => h x) hfRestrict
       simpa [x, fClosed, fClosedCont, obstructionNodeMap_shifted_even,
-        BoundedContinuousFunction.restrict_apply] using hx
+        BoundedContinuousFunction.domRestrict_apply] using hx
     have hfOdd :
         ∀ n,
           f (shiftedDyadicUnitIntervalPoint (2 * n + 1)) =
@@ -1203,7 +1203,7 @@ theorem exists_obstructingTest_of_tendsto_atTop
         ⟨shiftedDyadicUnitIntervalPoint (2 * n + 1), Or.inr ⟨2 * n + 1, rfl⟩⟩
       have hx := congrArg (fun h : obstructionNodeSet →ᵇ ℝ => h x) hfRestrict
       simpa [x, fClosed, fClosedCont, obstructionNodeMap_shifted_odd,
-        BoundedContinuousFunction.restrict_apply] using hx
+        BoundedContinuousFunction.domRestrict_apply] using hx
     have hBlowup :
         ∀ n,
           weakIntegral f

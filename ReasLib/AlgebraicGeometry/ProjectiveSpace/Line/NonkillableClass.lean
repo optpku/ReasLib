@@ -128,8 +128,18 @@ private theorem zeroOnChart_coordinate_mem (i : Fin 2) :
       ProjectiveSpace.affineChartHom (R := k) 1 i Equiv.ulift.symm (MvPolynomial.X (ULift.up 0)) := by
     simp only [ProjectiveSpace.affineChartHom_X]
     apply HomogeneousLocalization.val_injective (Submonoid.powers (coordinate k i))
-    simp [t, ProjectiveSpace.coordinateRatio, HomogeneousLocalization.Away.isLocalizationElem,
-      HomogeneousLocalization.val_mk, HomogeneousLocalization.Away.val_mk]
+    symm
+    calc
+      _ = Localization.mk (S := Submonoid.powers (coordinate k i))
+          (coordinate k (i.succAbove 0) ^ 1) ⟨coordinate k i ^ 1, 1, rfl⟩ :=
+        HomogeneousLocalization.Away.val_mk (grading k) (d := 1) 1
+          (MvPolynomial.isHomogeneous_X k i) _ (by
+            rw [pow_one, one_nsmul]
+            exact MvPolynomial.isHomogeneous_X k (i.succAbove 0))
+      _ = _ := by
+        rw [HomogeneousLocalization.val_mk]
+        exact congrArg₂ (Localization.mk (S := Submonoid.powers (coordinate k i)))
+          (pow_one _) (Subtype.ext (pow_one _))
   rw [hratio]
   have hd := RingHom.congr_fun
     (ProjectiveSpace.CoordinateChart.dehomogenization_comp_affineChartHom

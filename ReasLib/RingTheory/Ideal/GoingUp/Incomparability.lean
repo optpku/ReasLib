@@ -31,7 +31,7 @@ variable {f : R →+* S}
 @[stacks 00GT "strict contraction along an integral map"]
 theorem comap_lt_comap (hf : f.IsIntegral) {I J : Ideal S} [I.IsPrime]
     (hIJ : I < J) : I.comap f < J.comap f := by
-  obtain ⟨hIJ, x, hxJ, hxI⟩ := SetLike.lt_iff_le_and_exists.mp hIJ
+  obtain ⟨hIJ, x, hxJ, hxI⟩ := IsConcreteLE.lt_iff_le_and_exists.mp hIJ
   obtain ⟨p, hp, hpx⟩ := hf x
   exact Ideal.comap_lt_comap_of_root_mem_sdiff hIJ ⟨hxJ, hxI⟩
     (Polynomial.map_monic_ne_zero hp) (hpx.symm ▸ I.zero_mem)

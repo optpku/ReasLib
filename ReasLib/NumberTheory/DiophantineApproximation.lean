@@ -128,7 +128,7 @@ lemma volume_setOf_liouvilleWith_eq_zero
       ⋃ r : ℝ, ⋃ (_hr : 2 < r), {x : ℝ | LiouvilleWith r x} := by
     intro x hx
     exact Set.mem_iUnion.2 ⟨p, Set.mem_iUnion.2 ⟨hp, hx⟩⟩
-  exact MeasureTheory.measure_mono_null hsubset volume_iUnion_setOf_liouvilleWith
+  exact MeasureTheory.measure_mono_null hsubset volume_iUnion_setOfPred_liouvilleWith
 
 /-- The points of the closed unit interval with infinitely many positive rational pairs
 with error at most a fixed positive constant divided by a power greater than two form a null set. -/

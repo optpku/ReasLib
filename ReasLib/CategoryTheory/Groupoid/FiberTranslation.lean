@@ -153,14 +153,15 @@ noncomputable def fiberTranslationFunctor (hp : Functor.IsCovering p) : B ⥤ Ty
     rcases x with ⟨e, rfl⟩
     -- The identity arrow lifts to the identity at the chosen basepoint.
     apply Subtype.ext
-    simpa using congrArg Comma.right (starLift_id_eq hp e)
+    change (starLift hp (𝟙 (p.obj e)) ⟨e, rfl⟩).right = e
+    exact congrArg Comma.right (starLift_id_eq hp e)
   map_comp f g := by
     ext x
     rcases x with ⟨e, rfl⟩
     -- Compare the endpoint of the chosen lift of `f ≫ g` with the endpoint of the explicit
     -- composite lift obtained by first lifting `f` and then `g`.
     apply Subtype.ext
-    simpa using starLift_comp_endpoint_eq hp f g
+    exact starLift_comp_endpoint_eq hp f g
 
 /-- Fiber translation along a base morphism sends a point to the endpoint of its lifted arrow. -/
 noncomputable abbrev fiberTranslationMap (hp : Functor.IsCovering p) {b b' : B} (f : b ⟶ b') :
@@ -295,12 +296,11 @@ theorem fiberTranslationMulAction_isTransitive [CategoryTheory.IsConnected E]
     have hγinv : γ⁻¹ = p.map g ≫ eqToHom hy := by
       simp [γ]
     -- The action uses inverse loops, so the witness is the inverse of the image of `g`.
-    calc
-      (fiberTranslationMulAction hp (p.obj x)).smul γ x₀ = fiberTranslationMap hp γ⁻¹ x₀ :=
-        Functor.vertexGroupAction_smul_eq_map_inv (fiberTranslationFunctor hp) (p.obj x) γ x₀
-      _ = fiberTranslationMap hp (p.map g ≫ eqToHom hy) x₀ := by
-        rw [hγinv]
-      _ = ⟨y, hy⟩ := hcomp
+    have hsmul :
+        (fiberTranslationMulAction hp (p.obj x)).smul γ x₀ = fiberTranslationMap hp γ⁻¹ x₀ :=
+      Functor.vertexGroupAction_smul_eq_map_inv (fiberTranslationFunctor hp) (p.obj x) γ x₀
+    rw [hγinv] at hsmul
+    exact hsmul.trans hcomp
   exact (@MulAction.isPretransitive_iff_base _ _ _ (fiberTranslationMulAction hp (p.obj x))
     x₀).2 hbase
 
@@ -552,6 +552,15 @@ theorem fiberTranslationMap_eq_of_range_le
     _ = fiberTranslationMap hp (f.map α₁) e₀ := by
       rw [hfix]
 
+private theorem mem_mapEnd_range_iff_asHom_mem_mapVertexGroup_range
+    (e : E) (γ : End (p.obj e)) :
+    γ ∈ (Functor.mapEnd e p).range ↔ γ.asHom ∈ (Functor.mapVertexGroup p e).range := by
+  constructor
+  · rintro ⟨δ, hδ⟩
+    exact ⟨δ.asHom, congrArg End.asHom hδ⟩
+  · rintro ⟨δ, hδ⟩
+    exact ⟨End.of δ, End.ext hδ⟩
+
 /-- The stabilizer of the distinguished point for direct translation by `End (p.obj e)`
 is the image of the endomorphism group of `e` under the covering functor. -/
 theorem vertexGroupMulAction_basepoint_stabilizer_eq_mapVertexGroup_range
@@ -561,8 +570,9 @@ theorem vertexGroupMulAction_basepoint_stabilizer_eq_mapVertexGroup_range
       (Functor.mapEnd e p).range := by
   ext γ
   change fiberTranslationMap hp γ.asHom ⟨e, rfl⟩ = ⟨e, rfl⟩ ↔
-    γ.asHom ∈ (Functor.mapVertexGroup p e).range
-  exact (mem_mapVertexGroup_range_iff_fiberTranslationMap_basepoint_eq hp e γ.asHom).symm
+    γ ∈ (Functor.mapEnd e p).range
+  exact (mem_mapVertexGroup_range_iff_fiberTranslationMap_basepoint_eq hp e γ.asHom).symm.trans
+    (mem_mapEnd_range_iff_asHom_mem_mapVertexGroup_range e γ).symm
 
 /-- Left cosets of the image in the reversed endomorphism group correspond to right cosets
 of the image in the vertex group. -/
@@ -571,7 +581,8 @@ private theorem leftRel_mapEnd_range_iff_rightRel_mapVertexGroup_range
     QuotientGroup.leftRel (Functor.mapEnd e p).range (End.of γ₁) (End.of γ₂) ↔
       QuotientGroup.rightRel (Functor.mapVertexGroup p e).range γ₁ γ₂ := by
   rw [QuotientGroup.leftRel_apply, QuotientGroup.rightRel_apply]
-  rfl
+  exact mem_mapEnd_range_iff_asHom_mem_mapVertexGroup_range e
+    ((End.of γ₁)⁻¹ * End.of γ₂)
 
 /-- Loops in the same right coset of the image of the vertex group at `e` determine the same
 endpoint by direct translation from the distinguished point of the fiber over `p.obj e`. -/
@@ -591,7 +602,6 @@ theorem fiberTranslation_basepoint_eq_of_mem_mapVertexGroup_range (hp : Functor.
     _root_.Quotient.sound hrel
   have hendpoint := congrArg (@MulAction.ofQuotientStabilizer (End (p.obj e))
     (p.Fiber (p.obj e)) _ action x₀) hcoset
-  rw [MulAction.ofQuotientStabilizer_mk, MulAction.ofQuotientStabilizer_mk] at hendpoint
   exact hendpoint
 
 /-- The canonical map from the left cosets of the image of the vertex group at `e` to the

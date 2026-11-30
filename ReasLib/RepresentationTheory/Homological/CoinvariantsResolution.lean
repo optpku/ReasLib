@@ -60,16 +60,14 @@ def restrictModuleπ
     (ε : P ⟶ (ChainComplex.single₀ (ModuleCat.{u} (Λ[Γ]))).obj (trivialModule Λ Γ)) :
     restrictModuleComplex S P ⟶
       (ChainComplex.single₀ (ModuleCat.{u} (Λ[G]))).obj (trivialModule Λ G) :=
+  let aug := ChainComplex.toSingle₀Equiv P (trivialModule Λ Γ) ε
   (ChainComplex.toSingle₀Equiv (restrictModuleComplex S P) (trivialModule Λ G)).symm
-    ⟨(ModuleCat.restrictScalars (mapDomainRingHom Λ S.inl)).map (ε.f 0) ≫
+    ⟨(ModuleCat.restrictScalars (mapDomainRingHom Λ S.inl)).map aug.val ≫
         (restrictModuleTrivialIso S).hom, by
       change (ModuleCat.restrictScalars (mapDomainRingHom Λ S.inl)).map (P.d 1 0) ≫
-        ((ModuleCat.restrictScalars (mapDomainRingHom Λ S.inl)).map (ε.f 0) ≫
+        ((ModuleCat.restrictScalars (mapDomainRingHom Λ S.inl)).map aug.val ≫
           (restrictModuleTrivialIso S).hom) = 0
-      rw [← Category.assoc, ← Functor.map_comp]
-      have h : P.d 1 0 ≫ ε.f 0 = 0 :=
-        (ChainComplex.toSingle₀Equiv P (trivialModule Λ Γ) ε).property
-      rw [h, Functor.map_zero, zero_comp]⟩
+      rw [← Category.assoc, ← Functor.map_comp, aug.property, Functor.map_zero, zero_comp]⟩
 
 variable [∀ n, Module (Λ[G]) (P.X n)] [∀ n, Module Λ (P.X n)]
 variable [∀ n, IsScalarTower Λ (Λ[Γ]) (P.X n)]
@@ -144,8 +142,9 @@ def restrictTrivialIso :
     fun g ↦ by
       ext x
       change augmentation Λ Γ (mapDomainRingHom Λ S.inl (single g 1)) •
-        (show Λ from x) = x
-      simp [mapDomainRingHom_apply])
+        (show Λ from x) = (show Λ from x)
+      simp only [mapDomainRingHom_apply, mapDomain_single, augmentation_single]
+      exact one_smul Λ (show Λ from x))
 
 variable (P : ChainComplex (ModuleCat.{u} (Λ[Γ])) ℕ)
 variable [∀ n, Module (Λ[G]) (P.X n)] [∀ n, Module Λ (P.X n)]
@@ -158,14 +157,12 @@ def restrictπ
     (ε : P ⟶ (ChainComplex.single₀ (ModuleCat.{u} (Λ[Γ]))).obj (trivialModule Λ Γ)) :
     restrictComplex S P ⟶
       (ChainComplex.single₀ (Rep.{u} Λ G)).obj (Rep.trivial Λ G Λ) :=
+  let aug := ChainComplex.toSingle₀Equiv P (trivialModule Λ Γ) ε
   (ChainComplex.toSingle₀Equiv (restrictComplex S P) (Rep.trivial Λ G Λ)).symm
-    ⟨(restrictToRep S).map (ε.f 0) ≫ (restrictTrivialIso S).hom, by
+    ⟨(restrictToRep S).map aug.val ≫ (restrictTrivialIso S).hom, by
       change (restrictToRep S).map (P.d 1 0) ≫
-        ((restrictToRep S).map (ε.f 0) ≫ (restrictTrivialIso S).hom) = 0
-      rw [← Category.assoc, ← Functor.map_comp]
-      have h : P.d 1 0 ≫ ε.f 0 = 0 :=
-        (ChainComplex.toSingle₀Equiv P (trivialModule Λ Γ) ε).property
-      rw [h, Functor.map_zero, zero_comp]⟩
+        ((restrictToRep S).map aug.val ≫ (restrictTrivialIso S).hom) = 0
+      rw [← Category.assoc, ← Functor.map_comp, aug.property, Functor.map_zero, zero_comp]⟩
 
 variable [Finite G] [hFinite : ∀ n, Module.Finite (Λ[G]) (P.X n)]
 variable [hProjective : ∀ n, Module.Projective (Λ[G]) (P.X n)]

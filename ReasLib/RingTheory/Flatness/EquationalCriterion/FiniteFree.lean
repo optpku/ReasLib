@@ -207,12 +207,12 @@ theorem tfae :
 @[stacks 058D "flatness via finite-free kernel refinement"]
 theorem flat_iff_kernelRefinement :
     Module.Flat R M ↔ KernelRefinement R M :=
-  tfae.out 0 2
+  tfae.out 1 3
 
 /-- Flatness is equivalent to killing finitely generated kernel submodules. -/
 @[stacks 058D "flatness via finitely generated kernel factorization"]
 theorem flat_iff_fgKernelFactorization :
     Module.Flat R M ↔ FGKernelFactorization R M :=
-  tfae.out 0 3
+  tfae.out 1 4
 
 end Module.Flat.FiniteFree

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import ReasLib.LinearAlgebra.Matrix.FinBlocks
@@ -163,21 +163,13 @@ theorem exists_vecMul_eq_gcdNormalForm_with_inverse
       cases m with
       | zero =>
           let s : ℤ := if 0 ≤ a 0 then 1 else -1
-          refine ⟨fun _ _ ↦ s, fun _ _ ↦ s, ?_, ?_, ?_⟩
-          · -- In dimension `1`, the sign-correction scalar is its own inverse.
+          let S : Matrix (Fin 1) (Fin 1) ℤ := fun _ _ ↦ s
+          have hSS : S * S = 1 := by
             ext i j
-            fin_cases i
-            fin_cases j
-            by_cases hs : 0 ≤ a 0
-            · simp [s, hs, Matrix.mul_apply, Fin.sum_univ_one]
-            · simp [s, hs, Matrix.mul_apply, Fin.sum_univ_one]
-          · -- The reverse multiplication order is identical in size `1`.
-            ext i j
-            fin_cases i
-            fin_cases j
-            by_cases hs : 0 ≤ a 0
-            · simp [s, hs, Matrix.mul_apply, Fin.sum_univ_one]
-            · simp [s, hs, Matrix.mul_apply, Fin.sum_univ_one]
+            rw [Fin.eq_zero i, Fin.eq_zero j, Matrix.mul_apply (M := S) (N := S),
+              Fin.sum_univ_one, Matrix.one_apply_eq]
+            by_cases hs : 0 ≤ a 0 <;> simp [S, s, hs]
+          refine ⟨fun _ _ ↦ s, fun _ _ ↦ s, hSS, hSS, ?_⟩
           · -- Multiply by the sign correction to turn the unique entry into its normalization.
             ext j
             fin_cases j

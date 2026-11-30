@@ -122,12 +122,12 @@ theorem exists_automorphism_exponentSum_eq_zero_of_ne {X : Type*}
 form of the integer `1`. -/
 @[simp] theorem exponentSumHom_of_self {X : Type*} (x : X) :
     exponentSumHom x (FreeGroup.of x) = Multiplicative.ofAdd 1 := by
-  rw [exponentSumHom_of, letterExponent, if_pos rfl]
+  rw [exponentSumHom_of, letterExponent, ite_eq_left rfl]
 
 /-- The exponent-sum homomorphism at `x` sends a different letter to the identity. -/
 @[simp] theorem exponentSumHom_of_ne {X : Type*} (x y : X) (hxy : y ≠ x) :
     exponentSumHom x (FreeGroup.of y) = 1 := by
-  rw [exponentSumHom_of, letterExponent, if_neg hxy, ofAdd_zero]
+  rw [exponentSumHom_of, letterExponent, ite_eq_right hxy, ofAdd_zero]
 
 /-- The exponent sum of a generator in its own free-group letter is `1`. -/
 @[simp] theorem exponentSum_of_self {X : Type*} (x : X) :

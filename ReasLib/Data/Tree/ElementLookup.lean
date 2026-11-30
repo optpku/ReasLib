@@ -49,10 +49,10 @@ theorem get_eq_getD_flattenElements {α : Type} (t : LookupTree α) (ht : validE
     change (if i < split then left.get i else right.get (i - split)) =
       (flattenElements left ++ flattenElements right).getD i fallback
     by_cases hleft : i < (flattenElements left).length
-    · rw [if_pos (by omega), ihl hl i hleft]
+    · rw [ite_eq_left (by omega), ihl hl i hleft]
       exact (List.getD_append _ _ fallback i hleft).symm
     · have hright : (flattenElements left).length ≤ i := by omega
-      rw [if_neg (by omega), ← hlen]
+      rw [ite_eq_right (by omega), ← hlen]
       rw [ihr hr _ (by omega)]
       exact (List.getD_append_right _ _ fallback i hright).symm
 

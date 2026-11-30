@@ -4,6 +4,7 @@ public import ReasLib.Probability.CDF
 public import ReasLib.Probability.Distributions.Gaussian
 public import ReasLib.Probability.Distributions.Stable
 public import ReasLib.Probability.LaplaceTransform
+public import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.MeasureTheory.Integral.Layercake
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -140,7 +141,7 @@ private theorem levyCDFFormula_rightContinuous (x : ℝ) :
           (fun t : ℝ ↦ 2 * (1 - cdf (gaussianReal (0 : ℝ) 1) ((Real.sqrt t)⁻¹))) := by
       filter_upwards [eventually_mem_nhdsWithin] with t ht
       have ht0 : 0 < t := ht
-      rw [levyCDFFormula, if_pos ht0]
+      rw [levyCDFFormula, ite_eq_left ht0]
       simp [one_div]
     have hzero : levyCDFFormula 0 = 0 := by
       simp [levyCDFFormula]
@@ -299,14 +300,14 @@ Gaussian under `z ↦ (z⁻¹) ^ 2`. -/
 def levyDistribution : ProbabilityMeasure ℝ :=
   ProbabilityMeasure.map
     (⟨gaussianReal (0 : ℝ) 1, inferInstance⟩ : ProbabilityMeasure ℝ)
-    measurable_realInvSq.aemeasurable
+    (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ))
 
 /-- The standard Lévy law on `NNReal`, obtained by mapping the standard Gaussian
 under `z ↦ Real.toNNReal ((z⁻¹) ^ 2)`. -/
 def levyDistributionNNReal : ProbabilityMeasure NNReal :=
   ProbabilityMeasure.map
     (⟨gaussianReal (0 : ℝ) 1, inferInstance⟩ : ProbabilityMeasure ℝ)
-    measurable_realToNNRealInvSq.aemeasurable
+    (fun z : ℝ ↦ Real.toNNReal ((z⁻¹) ^ (2 : ℕ)))
 
 /-- Coercing `Real.toNNReal (z⁻²)` back to `ℝ` recovers `z⁻²`
 because reciprocal squares are nonnegative. -/
@@ -446,8 +447,8 @@ private lemma levyDistribution_cdf_zero :
   let ν : Measure ℝ := gaussianReal (0 : ℝ) 1
   have hnullSingleton : NullSingletonClass ν :=
     nullSingletonClass_gaussianReal (μ := (0 : ℝ)) (v := (1 : NNReal)) (by norm_num)
-  rw [ProbabilityTheory.cdf_eq_real, MeasureTheory.Measure.real_def, levyDistribution,
-    ProbabilityMeasure.toMeasure_map]
+  rw [ProbabilityTheory.cdf_eq_real, MeasureTheory.Measure.real_def]
+  change ((Measure.map (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ)) ν) (Set.Iic 0)).toReal = 0
   rw [Measure.map_apply measurable_realInvSq measurableSet_Iic]
   have hpre : (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ)) ⁻¹' Set.Iic 0 = ({0} : Set ℝ) := by
     ext z
@@ -479,9 +480,9 @@ lemma cdf_levyDistribution :
   · let ν : Measure ℝ := gaussianReal (0 : ℝ) 1
     have hx_pos : 0 < x := lt_of_not_ge hx
     have hsqrt_pos : 0 < Real.sqrt x := Real.sqrt_pos.2 hx_pos
-    rw [levyCDF_apply, if_pos hx_pos]
-    rw [ProbabilityTheory.cdf_eq_real, MeasureTheory.Measure.real_def, levyDistribution,
-      ProbabilityMeasure.toMeasure_map]
+    rw [levyCDF_apply, ite_eq_left hx_pos]
+    rw [ProbabilityTheory.cdf_eq_real, MeasureTheory.Measure.real_def]
+    change ((Measure.map (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ)) ν) (Set.Iic x)).toReal = _
     rw [Measure.map_apply measurable_realInvSq measurableSet_Iic]
     have hpre :
         (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ)) ⁻¹' Set.Iic x =
@@ -501,7 +502,7 @@ lemma cdf_levyDistribution :
       linarith
     have hnullSingleton : NullSingletonClass ν :=
       nullSingletonClass_gaussianReal (μ := (0 : ℝ)) (v := (1 : NNReal)) (by norm_num)
-    rw [hpre, measure_union hdisj (measurableSet_le measurable_const measurable_abs)]
+    rw [hpre, measure_union' hdisj (measurableSet_singleton (x := (0 : ℝ)))]
     have hsum :
         (ν ({0} : Set ℝ) + ν {z : ℝ | 1 / Real.sqrt x ≤ |z|}).toReal =
           (ν ({0} : Set ℝ)).toReal + (ν {z : ℝ | 1 / Real.sqrt x ≤ |z|}).toReal := by
@@ -689,7 +690,7 @@ private lemma levyTail_lower {x : ℝ} (hx : x ∈ Set.Ici (1 : ℝ)) :
           ENNReal.ofReal
             (((Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(1 / 2 : ℝ))) * a) ≤
         (2 : ENNReal) * (gaussianReal (0 : ℝ) 1) (Set.Ioc 0 a) :=
-    mul_le_mul_left' hgauss (2 : ENNReal)
+    mul_le_mul_right hgauss (2 : ENNReal)
   calc
     ENNReal.ofReal (levyTailConstant * (1 / Real.sqrt x))
         = (2 : ENNReal) *
@@ -777,9 +778,9 @@ lemma not_integrable_id_levyDistribution :
 inclusion `NNReal → ℝ` commutes with convolution. -/
 private lemma map_coeNNRealReal_conv
     (μ ν : ProbabilityMeasure NNReal) :
-    ProbabilityMeasure.map (μ * ν) measurable_coe_nnreal_real.aemeasurable =
-      ProbabilityMeasure.map μ measurable_coe_nnreal_real.aemeasurable *
-        ProbabilityMeasure.map ν measurable_coe_nnreal_real.aemeasurable := by
+    ProbabilityMeasure.mapAEMeasurable (μ * ν) measurable_coe_nnreal_real.aemeasurable =
+      ProbabilityMeasure.mapAEMeasurable μ measurable_coe_nnreal_real.aemeasurable *
+        ProbabilityMeasure.mapAEMeasurable ν measurable_coe_nnreal_real.aemeasurable := by
   -- Proof comment: convert to measures and push convolution through the additive monoid hom
   -- `NNReal.toRealHom`.
   apply ProbabilityMeasure.toMeasure_injective
@@ -793,8 +794,8 @@ inclusion `NNReal → ℝ` commutes with additive convolution powers. -/
 private lemma map_coeNNRealReal_pow
     (μ : ProbabilityMeasure NNReal) :
     ∀ n : ℕ,
-      ProbabilityMeasure.map (μ ^ n) measurable_coe_nnreal_real.aemeasurable =
-        (ProbabilityMeasure.map μ measurable_coe_nnreal_real.aemeasurable) ^ n
+      ProbabilityMeasure.mapAEMeasurable (μ ^ n) measurable_coe_nnreal_real.aemeasurable =
+        (ProbabilityMeasure.mapAEMeasurable μ measurable_coe_nnreal_real.aemeasurable) ^ n
   | 0 => by
       -- Proof comment: the convolution unit `δ₀` is preserved by the canonical inclusion.
       apply ProbabilityMeasure.toMeasure_injective
@@ -809,13 +810,14 @@ private lemma map_coeNNRealReal_pow
 /-- Mapping the standard Lévy law on `NNReal` along the inclusion into `ℝ` yields
 the real standard Lévy law. -/
 lemma map_levyDistributionNNReal_coe :
-    ProbabilityMeasure.map levyDistributionNNReal measurable_coe_nnreal_real.aemeasurable =
+    ProbabilityMeasure.mapAEMeasurable levyDistributionNNReal measurable_coe_nnreal_real.aemeasurable =
       levyDistribution := by
   -- Proof comment: composing `Real.toNNReal` with the inclusion `NNReal → ℝ` collapses back to
   -- the original reciprocal-square map because reciprocal squares are nonnegative.
   apply ProbabilityMeasure.toMeasure_injective
-  rw [levyDistributionNNReal, levyDistribution]
-  repeat rw [ProbabilityMeasure.toMeasure_map]
+  change Measure.map ((↑) : NNReal → ℝ)
+      (Measure.map (fun z : ℝ ↦ Real.toNNReal ((z⁻¹) ^ (2 : ℕ))) (gaussianReal (0 : ℝ) 1)) =
+    Measure.map (fun z : ℝ ↦ (z⁻¹) ^ (2 : ℕ)) (gaussianReal (0 : ℝ) 1)
   rw [Measure.map_map measurable_coe_nnreal_real measurable_realToNNRealInvSq]
   congr 1
   ext z
@@ -913,7 +915,7 @@ private lemma measurable_nnrealSquareScaleMap (n : ℕ+) :
 
 /-- The scaled `NNReal` law. -/
 private def levyDistributionNNRealScaled (n : ℕ+) : ProbabilityMeasure NNReal :=
-  ProbabilityMeasure.map levyDistributionNNReal
+  ProbabilityMeasure.mapAEMeasurable levyDistributionNNReal
     (measurable_nnrealSquareScaleMap n).aemeasurable
 
 /-- Coercing the `NNReal` square-scaling map to `ℝ` gives real
@@ -952,7 +954,8 @@ private lemma levyLaplace_eq_positiveGaussianIntegral
         gaussianPDFReal (0 : ℝ) 1 u * Real.exp (-((t : ℝ) * (u⁻¹) ^ (2 : ℕ))) := by
   -- Proof comment: pull the pushforward integral back to the standard Gaussian, then rewrite the
   -- resulting scalar kernel as a function of `|z|` and fold the even integral to `(0, ∞)`.
-  rw [levyDistributionNNReal, ProbabilityMeasure.toMeasure_map]
+  change (∫ x : NNReal, Real.exp (-((t : ℝ) * (x : ℝ)))
+    ∂(Measure.map (fun z : ℝ ↦ Real.toNNReal ((z⁻¹) ^ (2 : ℕ))) (gaussianReal (0 : ℝ) 1))) = _
   rw [MeasureTheory.integral_map measurable_realToNNRealInvSq.aemeasurable (by fun_prop)]
   have hkernel :
       (fun z : ℝ ↦
@@ -1442,18 +1445,18 @@ lemma levyDistribution_isStableWithIndexHalf :
   -- transport it to `ℝ` through the canonical inclusion `NNReal → ℝ`.
   calc
     levyDistribution ^ (n : ℕ) =
-        (ProbabilityMeasure.map levyDistributionNNReal
+        (ProbabilityMeasure.mapAEMeasurable levyDistributionNNReal
           measurable_coe_nnreal_real.aemeasurable) ^ (n : ℕ) := by
             rw [map_levyDistributionNNReal_coe]
-    _ = ProbabilityMeasure.map (levyDistributionNNReal ^ (n : ℕ))
+    _ = ProbabilityMeasure.mapAEMeasurable (levyDistributionNNReal ^ (n : ℕ))
           measurable_coe_nnreal_real.aemeasurable := by
             symm
             exact map_coeNNRealReal_pow levyDistributionNNReal (n : ℕ)
-    _ = ProbabilityMeasure.map (levyDistributionNNRealScaled n)
+    _ = ProbabilityMeasure.mapAEMeasurable (levyDistributionNNRealScaled n)
           measurable_coe_nnreal_real.aemeasurable := by
             rw [levyDistributionNNReal_pow_eq_map_mulSq]
-    _ = ProbabilityMeasure.map
-          (ProbabilityMeasure.map levyDistributionNNReal
+    _ = ProbabilityMeasure.mapAEMeasurable
+          (ProbabilityMeasure.mapAEMeasurable levyDistributionNNReal
             measurable_coe_nnreal_real.aemeasurable)
           (measurable_affineMap ((n : ℝ) ^ (2 : ℕ)) 0).aemeasurable := by
             rw [levyDistributionNNRealScaled]
@@ -1465,10 +1468,10 @@ lemma levyDistribution_isStableWithIndexHalf :
             congr 1
             ext x
             simp [coe_nnrealSquareScaleMap, mul_assoc, mul_left_comm, mul_comm]
-    _ = ProbabilityMeasure.map levyDistribution
+    _ = ProbabilityMeasure.mapAEMeasurable levyDistribution
           (measurable_affineMap ((n : ℝ) ^ (2 : ℕ)) 0).aemeasurable := by
             rw [map_levyDistributionNNReal_coe]
-    _ = ProbabilityMeasure.map levyDistribution
+    _ = ProbabilityMeasure.mapAEMeasurable levyDistribution
           (measurable_affineMap ((n : ℝ) ^ (1 / (1 / 2 : ℝ))) 0).aemeasurable := by
             congr 1
             have hscale : ((n : ℝ) ^ (1 / (1 / 2 : ℝ))) = ((n : ℝ) ^ (2 : ℕ)) := by

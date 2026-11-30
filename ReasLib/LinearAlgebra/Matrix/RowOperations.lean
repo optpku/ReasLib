@@ -410,14 +410,15 @@ private lemma rowOpsLiftTailMatrix_mul
     rowOpsLiftTailMatrix (S * V) = rowOpsLiftTailMatrix S * rowOpsLiftTailMatrix V := by
   -- The head coordinate multiplies as the identity and the tail block multiplies as `S * V`.
   ext i j
+  rw [Matrix.mul_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
-      | zero => simp [rowOpsLiftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
-      | succ j => simp [rowOpsLiftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+      | zero => simp [rowOpsLiftTailMatrix, Fin.sum_univ_succ]
+      | succ j => simp [rowOpsLiftTailMatrix, Fin.sum_univ_succ]
   | succ i =>
       cases j using Fin.cases with
-      | zero => simp [rowOpsLiftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+      | zero => simp [rowOpsLiftTailMatrix, Fin.sum_univ_succ]
       | succ j => simp [rowOpsLiftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
 
 private lemma rowOpsLiftTailMatrix_one :
@@ -545,6 +546,7 @@ private lemma rowOpsLiftHeadMatrix_mul
       rowOpsLiftHeadMatrix (n := n) U * rowOpsLiftHeadMatrix (n := n) W := by
   -- The first two coordinates multiply as `U * W`; the remaining block is the identity.
   ext i j
+  rw [Matrix.mul_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
@@ -552,7 +554,7 @@ private lemma rowOpsLiftHeadMatrix_mul
       | succ j =>
           cases j using Fin.cases with
           | zero => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
-          | succ j => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+          | succ j => simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
   | succ i =>
       cases i using Fin.cases with
       | zero =>
@@ -561,39 +563,37 @@ private lemma rowOpsLiftHeadMatrix_mul
           | succ j =>
               cases j using Fin.cases with
               | zero => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
-              | succ j => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+              | succ j => simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
       | succ i =>
           cases j using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+          | zero => simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
           | succ j =>
               cases j using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+              | zero => simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
               | succ j =>
-                  by_cases hij : i = j
-                  · subst j
-                    simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
-                  · simp [rowOpsLiftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, hij]
+                  simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ, ite_mul]
 
 private lemma rowOpsLiftHeadMatrix_one :
     rowOpsLiftHeadMatrix (n := n) (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   -- The explicit head block and the tail block are both identities.
   ext i j
+  rw [Matrix.one_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
-      | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
+      | zero => simp [rowOpsLiftHeadMatrix]
       | succ j =>
           cases j using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, Matrix.one_apply, Fin.ext_iff]
           | succ j => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
   | succ i =>
       cases i using Fin.cases with
       | zero =>
           cases j using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, Matrix.one_apply, Fin.ext_iff]
           | succ j =>
               cases j using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
+              | zero => simp [rowOpsLiftHeadMatrix]
               | succ j => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
       | succ i =>
           cases j using Fin.cases with
@@ -601,7 +601,7 @@ private lemma rowOpsLiftHeadMatrix_one :
           | succ j =>
               cases j using Fin.cases with
               | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
-              | succ j => simp [rowOpsLiftHeadMatrix, Matrix.one_apply, Fin.ext_iff]
+              | succ j => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
 
 private lemma rowOpsLiftHeadMatrix_rowSwap_zero_one :
     rowOpsLiftHeadMatrix (n := n) (rowSwapMatrix (0 : Fin 2) 1) =
@@ -970,7 +970,7 @@ private lemma foldl_topRowAdds_apply
       rw [List.foldl_cons, ih]
       by_cases hr : r = 0
       · subst r
-        rw [if_pos rfl, rowAddMatrix_mul_apply_same]
+        rw [ite_eq_left rfl, rowAddMatrix_mul_apply_same]
         · simp only [List.map_cons, List.sum_cons]
           have hsource (q : Fin n × ℤ) :
               (rowAddMatrix (0 : Fin (n + 1)) p.1.succ p.2 * A) q.1.succ k =
@@ -978,10 +978,10 @@ private lemma foldl_topRowAdds_apply
             exact rowAddMatrix_mul_apply_of_ne 0 p.1.succ q.1.succ p.2
               (Fin.succ_ne_zero p.1).symm (Fin.succ_ne_zero q.1) A k
           simp only [hsource]
-          rw [if_true]
+          rw [ite_true]
           ring
         · exact (Fin.succ_ne_zero p.1).symm
-      · simp only [if_neg hr]
+      · simp only [ite_eq_right hr]
         exact rowAddMatrix_mul_apply_of_ne 0 p.1.succ r p.2
           (Fin.succ_ne_zero p.1).symm hr A k
 
@@ -1037,23 +1037,21 @@ private lemma topRowAddMatrix_mul_liftTail
     topRowAddMatrix c * rowOpsLiftTailMatrix A = upperBlockMatrix (c ᵥ* A) A := by
   -- Compare the head row, head column, and trailing block entrywise.
   ext i j
+  rw [Matrix.mul_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
       | zero =>
-          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Matrix.mul_apply,
-            Fin.sum_univ_succ]
+          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Fin.sum_univ_succ]
       | succ j =>
-          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Matrix.mul_apply,
+          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix,
             Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
   | succ i =>
       cases j using Fin.cases with
       | zero =>
-          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Matrix.mul_apply,
-            Fin.sum_univ_succ]
+          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Fin.sum_univ_succ]
       | succ j =>
-          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Matrix.mul_apply,
-            Fin.sum_univ_succ]
+          simp [topRowAddMatrix, rowOpsLiftTailMatrix, upperBlockMatrix, Fin.sum_univ_succ, ite_mul]
 
 private lemma reachableByUnimodularRowOps_upperBlockMatrix
     (b : Fin n → ℤ)
@@ -1091,7 +1089,7 @@ private lemma integerVectorGcd_firstColumn_eq_one
     intro i hi
     exact dvd_mul_of_dvd_right (integerVectorGcd_dvd (fun k ↦ U k 0) i) (V 0 i)
   have hsum : (∑ i, V 0 i * U i 0) = 1 := by
-    simpa only [Matrix.mul_apply, Matrix.one_apply, if_pos] using
+    simpa only [Matrix.mul_apply, Matrix.one_apply, ite_eq_left] using
       congrArg (fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ ↦ M 0 0) hVU
   have hgDvdOne : g ∣ 1 := by simpa only [hsum] using hgDvdSum
   rcases hgDvdOne with ⟨q, hq⟩

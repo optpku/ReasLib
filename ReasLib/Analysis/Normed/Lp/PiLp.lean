@@ -2,11 +2,11 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Data.Real.ConjExponents
+public import Mathlib.Basic.Real.ConjExponents
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import ReasLib.Analysis.MetricSpace.Sequence
 public import Mathlib.Order.Filter.Finite
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 
 namespace PiLp
 

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Analysis.Convex.Slope
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+
+import Mathlib.Tactic.Linarith
 
 public section
 

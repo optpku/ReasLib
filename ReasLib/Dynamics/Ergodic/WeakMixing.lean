@@ -148,16 +148,13 @@ theorem ergodic_of_isWeaklyMixing
     (P : Measure Ω) [IsProbabilityMeasure P] {τ : Ω → Ω}
     (hτ : MeasurePreserving τ P P) (hweak : IsWeaklyMixing τ P) :
     Ergodic τ P := by
-  -- Package measure preservation with the invariant-event zero-one law.
-  refine { toMeasurePreserving := hτ, toPreErgodic := ?_ }
-  refine ⟨?_⟩
+  refine Ergodic.of_preimage_eq hτ ?_
   intro A hA hτA
   -- Weak mixing collapses every invariant event to measure `0` or `1`.
+  apply Filter.eventuallyEmptyOrUniv_iff'.2
   rcases hweak.prob_eq_zero_or_one hA hτA with hA0 | hA1
-  · exact Filter.eventuallyConst_set'.2 <| Or.inl <| ae_eq_empty.2 hA0
-  · have hA_compl : P Aᶜ = 0 := by
-      rw [measure_compl hA (measure_ne_top P A), IsProbabilityMeasure.measure_univ, hA1, tsub_self]
-    exact Filter.eventuallyConst_set'.2 <| Or.inr <| ae_eq_univ.2 hA_compl
+  · exact Or.inl (ae_eq_empty.2 hA0)
+  · exact Or.inr (ae_eq_univ.2 ((prob_compl_eq_zero_iff hA).2 hA1))
 
 end MeasureTheory
 

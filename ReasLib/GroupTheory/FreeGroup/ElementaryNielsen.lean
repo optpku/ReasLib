@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.Algebra.Group.End
 public import ReasLib.GroupTheory.Nielsen
@@ -272,9 +272,9 @@ theorem mem_elementaryNielsenAutomorphismSubgroup_of_signed_perm
     rw [MulAut.mul_apply, hsign]
     by_cases hi : α (basis i) = basis (σ i)
     · have hn : i ∉ s := by simp [s, hi]
-      rw [if_neg hn, hperm, hi]
+      rw [ite_eq_right hn, hperm, hi]
     · have hm : i ∈ s := by simp [s, hi]
-      rw [if_pos hm, map_inv, hperm, (h i).resolve_left hi]
+      rw [ite_eq_left hm, map_inv, hperm, (h i).resolve_left hi]
   exact he ▸ Subgroup.mul_mem _ hπ hρ
 
 open scoped Pointwise Symmetrization in

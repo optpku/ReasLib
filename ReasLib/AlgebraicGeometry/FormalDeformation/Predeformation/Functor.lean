@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Types.Basic
-public import Mathlib.Logic.Unique
+public import Mathlib.Basic.Unique
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Basic
 

@@ -4,6 +4,7 @@ public import ReasLib.Probability.Exchangeability
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Moments.Variance
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
@@ -31,7 +32,7 @@ function. -/
 @[expose]
 def uniformFinProbability (n : ℕ) (h_nz : n ≠ 0) :
     ProbabilityMeasure (Fin n) :=
-  let p := @PMF.uniformOfFintype (Fin n) inferInstance
+  let p := @PMF.uniformOnFintype (Fin n) inferInstance
     (Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero h_nz))
   ⟨p.toMeasure, inferInstance⟩
 
@@ -41,7 +42,7 @@ private theorem map_uniformFinProbability_perm
     (n : ℕ) (h_nz : n ≠ 0) (ρ : Equiv.Perm (Fin n)) :
     Measure.map ρ (uniformFinProbability n h_nz : Measure (Fin n)) =
       uniformFinProbability n h_nz := by
-  let p := @PMF.uniformOfFintype (Fin n) inferInstance
+  let p := @PMF.uniformOnFintype (Fin n) inferInstance
     (Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero h_nz))
   change Measure.map ρ p.toMeasure = p.toMeasure
   have hρ_pmf : p.map ρ = p := by
@@ -54,7 +55,7 @@ private theorem map_uniformFinProbability_perm
         apply hb
         simpa using (congrArg ρ.symm h).symm
       simp [hab]
-    · simp [p, PMF.uniformOfFintype_apply]
+    · simp [p, PMF.uniformOnFintype_apply]
   -- Proof comment: convert the permutation invariance of the uniform PMF into the corresponding
   -- statement for the induced measure.
   calc
@@ -101,7 +102,7 @@ theorem isExchangeable_finSingletonIndicator (n : ℕ) (h_nz : n ≠ 0) :
   have htuple_meas :
       Measurable
         (fun z : Fin n ↦ fun i : Fin m ↦ finSingletonIndicator n (u i) z) := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact Measurable.of_discrete
   have htuple :
       IdentDistrib
@@ -138,14 +139,14 @@ uniform law on `Fin n`. -/
 private theorem integral_finSingletonIndicator (n : ℕ) (h_nz : n ≠ 0) (i : Fin n) :
     (uniformFinProbability n h_nz :
       Measure (Fin n))[finSingletonIndicator n i] = (n : ℝ)⁻¹ := by
-  let p := @PMF.uniformOfFintype (Fin n) inferInstance
+  let p := @PMF.uniformOnFintype (Fin n) inferInstance
     (Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero h_nz))
   -- Proof comment: on the finite space `Fin n`, the integral is a finite weighted sum and only
   -- the atom `ω = i` contributes.
   change ∫ ω, finSingletonIndicator n i ω
       ∂p.toMeasure = (n : ℝ)⁻¹
   rw [PMF.integral_eq_sum]
-  simp [p, finSingletonIndicator, PMF.uniformOfFintype_apply, ENNReal.toReal_inv]
+  simp [p, finSingletonIndicator, PMF.uniformOnFintype_apply, ENNReal.toReal_inv]
 
 /-- Two distinct coordinates of the finite indicator family have
 covariance `-1 / n^2`. -/

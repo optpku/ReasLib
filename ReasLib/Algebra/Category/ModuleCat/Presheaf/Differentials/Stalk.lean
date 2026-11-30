@@ -21,7 +21,7 @@ comparisons, while the inverse is induced by the universal derivation on the sta
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 
 noncomputable section
 

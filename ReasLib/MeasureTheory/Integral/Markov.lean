@@ -79,7 +79,7 @@ private theorem measureReal_le_of_lintegral_edist_rpow_le
   have hsubset : s ⊆ {ω | ENNReal.ofReal (δ ^ α) ≤ edist (Y ω) (Z ω) ^ α} := by
     intro ω hω
     have hpow := Real.rpow_le_rpow hδ.le (hs ω hω) hα.le
-    simpa only [Set.mem_setOf_eq, edist_dist,
+    simpa only [Set.mem_ofPred_eq, edist_dist,
       ← ENNReal.ofReal_rpow_of_nonneg dist_nonneg hα.le] using ENNReal.ofReal_le_ofReal hpow
   -- Bound the extended mass before converting it to a real-valued mass.
   have hmass : μ s ≤ ENNReal.ofReal (M / δ ^ α) := calc

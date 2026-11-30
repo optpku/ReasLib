@@ -97,8 +97,6 @@ theorem powZeroLeftIso_naturality
   apply Iso.ext
   ext A
   simp [powZeroLeftIso]
-  change α.hom.app A = 𝟙 _ ≫ α.hom.app A
-  simp
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The zero-power left-composition comparison is compatible with right composition. -/
@@ -110,7 +108,6 @@ theorem powZeroLeftIso_comp (e : C ≌ C) (F G : C ⥤ C) :
   apply Iso.ext
   ext A
   simp [powZeroLeftIso]
-  exact Category.id_comp _
 
 /-- Conjugating the zero-power left-composition comparison by an isomorphism is trivial. -/
 @[reassoc, stacks 01CU "conjugation of the zero-power left comparison"]
@@ -120,7 +117,7 @@ theorem powZeroLeftIso_conj
         Functor.isoWhiskerLeft (e ^ (0 : ℤ)).functor α =
       powZeroLeftIso e G := by
   rw [← powZeroLeftIso_naturality e α]
-  simp
+  exact Iso.symm_self_id_assoc α (powZeroLeftIso e G)
 
 end PowAux
 
@@ -524,7 +521,6 @@ theorem PowAux.powAddOfNatIso_zero (e : C ≌ C) (n : ℕ) :
       apply Iso.ext
       ext A
       simp [PowAux.powAddOfNatIso, PowAux.powZeroLeftIso, powIndexIso, powZeroIso]
-      exact ((Equivalence.refl : C ≌ C).functor.map_id _).symm
   | succ n ih =>
       rw [PowAux.powAddOfNatIso, ih]
       simp only [Functor.isoWhiskerRight_trans, Iso.trans_assoc]
@@ -555,12 +551,7 @@ theorem PowAux.powAddNegSuccIso_zero (e : C ≌ C) (n : ℕ) :
         powIndexIso, powZeroIso, powRightSuccIso, powRightSuccNatTrans]
       have hs : (powRightSuccApp e A (-1)).hom = e.counit.app A := rfl
       rw [hs]
-      have htriangle :
-          e.unitIso.hom.app (e.inverse.obj A) ≫
-              e.inverse.map (e.counitIso.hom.app A) =
-            e.inverse.map (𝟙 A) := by
-        rw [e.unit_inverse_comp, e.inverse.map_id]
-      exact htriangle
+      exact e.unit_inverse_comp A
   | succ n ih =>
       rw [PowAux.powAddNegSuccIso, ih]
       simp only [Functor.isoWhiskerRight_trans, Iso.trans_assoc]
@@ -605,8 +596,9 @@ theorem powAddIso_zero_add_hom_app
     simp [PowAux.powZeroLeftIso, powIndexIso]
   · change (PowAux.powAddNegSuccIso e 0 n).hom.app A = _
     rw [PowAux.powAddNegSuccIso_zero]
-    simp [PowAux.powZeroLeftIso, powIndexIso]
-    exact Category.id_comp _
+    simp only [powIndexIso, PowAux.powZeroLeftIso, Iso.trans_hom, NatTrans.comp_app,
+      eqToIso.hom, eqToHom_app, Iso.symm_hom, Functor.leftUnitor_inv_app,
+      Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Category.id_comp]
 
 /-- Right-unit law for the composition comparison between powers of an autoequivalence. -/
 theorem powAddIso_add_zero_hom_app
@@ -615,7 +607,6 @@ theorem powAddIso_add_zero_hom_app
       eqToHom (congrArg (fun k : ℤ ↦ (e ^ k).functor.obj A) (Int.add_zero n)) ≫
         (powZeroIso e).inv.app ((e ^ n).functor.obj A) := by
   simp [powAddIso, PowAux.powAddOfNatIso, powZeroIso, powIndexIso]
-  rfl
 
 end CategoryTheory.Equivalence
 

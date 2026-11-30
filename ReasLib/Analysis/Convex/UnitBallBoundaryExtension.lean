@@ -43,7 +43,7 @@ theorem unitBallBoundaryExtension_apply_sphere
     (φ : Metric.sphere (0 : E) 1 → ℝ) (z : Metric.sphere (0 : E) 1) :
     unitBallBoundaryExtension φ (z : E) = (φ z : WithTop ℝ) := by
   have hz : ‖(z : E)‖ = 1 := mem_sphere_zero_iff_norm.1 z.property
-  simp only [unitBallBoundaryExtension, hz, lt_self_iff_false, if_false, dif_pos z.property]
+  simp only [unitBallBoundaryExtension, hz, lt_self_iff_false, ite_false, dite_eq_left z.property]
 
 /-- Outside the closed unit ball, the unit ball boundary extension takes the value `⊤`. -/
 theorem unitBallBoundaryExtension_eq_top_of_not_mem_closedBall

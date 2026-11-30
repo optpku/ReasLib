@@ -105,8 +105,8 @@ private theorem freeEvaluationIso_freeSection
         CategoryTheory.Limits.Pi.π (fun _ : I ↦ unit R) j = _
     rw [CategoryTheory.Limits.biproduct.isoCoproduct_inv,
       CategoryTheory.Limits.biproduct.isoProduct_hom, ← Category.assoc, ← Category.assoc,
-      CategoryTheory.Limits.Sigma.ι_desc, Category.assoc, CategoryTheory.Limits.Pi.lift_π,
-      CategoryTheory.Limits.biproduct.ι_π]
+      CategoryTheory.Limits.Sigma.ι_comp_desc, Category.assoc,
+      CategoryTheory.Limits.Pi.lift_comp_π, CategoryTheory.Limits.biproduct.ι_π]
   have hc (j : I) :
       (SheafOfModules.evaluation R U).map (ιFree (R := R) i) ≫ (freeEvaluationIso R I U).hom ≫
           ModuleCat.ofHom (LinearMap.proj j) =
@@ -134,13 +134,11 @@ private theorem evaluated_generatingSections_basis_apply
     (s : M.GeneratingSections) [s.IsFiniteType] [IsIso s.π] (U : Cᵒᵖ) (i : s.I) :
     s.basis U i = (s.s i).val U := by
   classical
-  rw [GeneratingSections.basis, Module.Basis.map_apply,
-    ← freeEvaluationIso_freeSection R s.I U i]
   change s.π.val.app U
-      ((freeEvaluationIso R s.I U).inv
-        ((freeEvaluationIso R s.I U).hom ((freeSection (R := R) i).val U))) = _
-  rw [← ModuleCat.comp_apply, Iso.hom_inv_id]
-  exact congrArg (fun t ↦ t.val U)
+      ((freeEvaluationIso R s.I U).inv (Pi.basisFun (R.obj.obj U) s.I i)) = _
+  rw [← freeEvaluationIso_freeSection R s.I U i]
+  rw [ModuleCat.inv_hom_apply (freeEvaluationIso R s.I U) ((freeSection (R := R) i).val U)]
+  exact congrArg (fun t : M.sections ↦ t.val U)
     (sectionsMap_freeHomEquiv_symm_freeSection s.s i)
 
 private theorem map_generatingSections_basis
@@ -221,7 +219,7 @@ attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
 def localBasis [IsFiniteLocallyFree π] (U : Y.Opens) (i : (cover π).I) :
     Module.Basis ((cover π).generators i).I (Γ(Y, opens π U i))
       (Γ(X, π ⁻¹ᵁ opens π U i)) := by
-  letI := cover_isLocallyFree π
+  letI : IsIso ((cover π).generators i).π := (cover_isLocallyFree π).isIso i
   letI := (cover_isFiniteType π).isFiniteType i
   exact ((cover π).generators i).basis (op (Over.mk (homOfLE (show
     opens π U i ≤ (cover π).X i from inf_le_right))))
@@ -263,7 +261,7 @@ attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
 def chartBasis [IsFiniteLocallyFree π] (i : (cover π).I) (V : Y.Opens)
     (hV : V ≤ (cover π).X i) :
     Module.Basis ((cover π).generators i).I (Γ(Y, V)) (Γ(X, π ⁻¹ᵁ V)) := by
-  letI := cover_isLocallyFree π
+  letI : IsIso ((cover π).generators i).π := (cover_isLocallyFree π).isIso i
   letI := (cover_isFiniteType π).isFiniteType i
   exact ((cover π).generators i).basis (op (Over.mk (homOfLE hV)))
 
@@ -276,9 +274,10 @@ theorem chartBasis_restrict [IsFiniteLocallyFree π] (i : (cover π).I)
     (h : W ≤ V) (j : ((cover π).generators i).I) :
     X.presheaf.map (homOfLE (π.preimage_mono h)).op (chartBasis π i V hV j) =
       chartBasis π i W hW j := by
-  letI := cover_isLocallyFree π
+  letI : IsIso ((cover π).generators i).π := (cover_isLocallyFree π).isIso i
   letI := (cover_isFiniteType π).isFiniteType i
   let a : Over.mk (homOfLE hW) ⟶ Over.mk (homOfLE hV) := Over.homMk (homOfLE h)
+  unfold chartBasis
   exact map_generatingSections_basis ((cover π).generators i) a.op j
 
 attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver

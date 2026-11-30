@@ -218,11 +218,11 @@ private lemma prefix_tuple_indep_future_tuple (P : Measure Ω) [IsProbabilityMea
       (fun ω ↦ ψ (fun i : Fin (n - k) ↦ X (k + i) ω)) P := by
   have hPrefixTuple : AEMeasurable (fun ω ↦ fun i : Fin k ↦ X i ω) P := by
     -- The raw prefix tuple is a.e.-measurable coordinatewise.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     exact (hX_memLp i (Finset.mem_range.mpr (lt_of_lt_of_le i.2 hk))).aemeasurable
   have hFutureTuple : AEMeasurable (fun ω ↦ fun i : Fin (n - k) ↦ X (k + i) ω) P := by
     -- The raw future tuple is a.e.-measurable coordinatewise after shifting by `k`.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     have hki : k + (i : ℕ) < n := by
       omega
     exact (hX_memLp (k + i) (Finset.mem_range.mpr hki)).aemeasurable
@@ -247,11 +247,11 @@ private lemma first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasure P
   have hk_le : k ≤ n := (Finset.mem_Icc.mp hk).2
   have hPrefixTuple : AEMeasurable prefixTuple P := by
     -- The concrete prefix tuple is a.e.-measurable coordinatewise.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     exact (hX_memLp i (Finset.mem_range.mpr (lt_of_lt_of_le i.2 hk_le))).aemeasurable
   have hFutureTuple : AEMeasurable futureTuple P := by
     -- The concrete future tuple is a.e.-measurable coordinatewise after the shift by `k`.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     have hki : k + (i : ℕ) < n := by
       omega
     exact (hX_memLp (k + i) (Finset.mem_range.mpr hki)).aemeasurable
@@ -335,11 +335,11 @@ private lemma abs_first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasu
   have hk_le : k ≤ n := (Finset.mem_Icc.mp hk).2
   have hPrefixTuple : AEMeasurable prefixTuple P := by
     -- The concrete prefix tuple is a.e.-measurable coordinatewise.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     exact (hX_memLp i (Finset.mem_range.mpr (lt_of_lt_of_le i.2 hk_le))).aemeasurable
   have hFutureTuple : AEMeasurable futureTuple P := by
     -- The concrete future tuple is a.e.-measurable coordinatewise after the shift by `k`.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     have hki : k + (i : ℕ) < n := by
       omega
     exact (hX_memLp (k + i) (Finset.mem_range.mpr hki)).aemeasurable
@@ -1286,7 +1286,7 @@ private lemma measurable_pastToPrefix {n k : ℕ} (hk : k ≤ n) :
     Measurable (pastToPrefix hk) := by
   -- every output coordinate is just evaluation at the matching filtered past
   -- index.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa [pastToPrefix] using
     (measurable_pi_apply (pastIndexEmbedding hk i) :
       Measurable fun z : pastIdx n k → ℝ ↦ z (pastIndexEmbedding hk i))
@@ -1296,7 +1296,7 @@ private lemma measurable_futureToSuffix {n k : ℕ} (hk : k ≤ n) :
     Measurable (futureToSuffix hk) := by
   -- every output coordinate is evaluation at the corresponding shifted future
   -- index.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa [futureToSuffix] using
     (measurable_pi_apply (futureIndexEmbedding hk i) :
       Measurable fun z : futureIdx n k → ℝ ↦ z (futureIndexEmbedding hk i))

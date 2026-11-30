@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -48,7 +49,7 @@ theorem length_le_ncard_of_mem_minimalPrimes_sup_span
     · simpa [π, Ideal.mk_ker, sup_comm] using hq
     · rfl
   have hqbar_ideal_height : qbar.asIdeal.height ≤ sbar.ncard :=
-    Ideal.height_le_card_of_mem_minimalPrimes_span (hs.image π) hqbar_min
+    Ideal.height_le_ncard_of_mem_minimalPrimes_span (hs.image π) hqbar_min
   have hqbar_order_height : Order.height qbar ≤ sbar.ncard := by
     simpa only [qbar.height_eq_orderHeight] using hqbar_ideal_height
   let cbar : LTSeries (PrimeSpectrum (R ⧸ p.asIdeal)) := c.map ψ hψ

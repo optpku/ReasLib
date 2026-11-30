@@ -289,6 +289,6 @@ def tree : LookupTree (List ℤ) := .node 257 Data.chebyshevTree extraTree
 theorem tree_get_initial {m : ℕ} (hm : m ≤ 256) :
     tree.get m = Data.chebyshevTree.get m := by
   change (if m < 257 then Data.chebyshevTree.get m else extraTree.get (m - 257)) = _
-  rw [if_pos (Nat.lt_succ_of_le hm)]
+  rw [ite_eq_left (Nat.lt_succ_of_le hm)]
 
 end ADMM.UnitCircle.LowerCertificate.FirstKind512

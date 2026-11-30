@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Prod.Basic
 public import ReasLib.Analysis.Calculus.Gradient.ProdL2
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Analysis.Normed.Group.Bounded

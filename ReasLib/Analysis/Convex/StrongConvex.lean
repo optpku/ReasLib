@@ -51,7 +51,7 @@ variable {Q : Set E} {μ : ℝ} {f : E → ℝ}
 /-- The set of real-valued functions on a real normed space that are strongly convex on `Q`
 with the fixed modulus `μ`, which must be strictly positive for membership. -/
 @[expose] def S0On (μ : ℝ) (Q : Set E) : Set (E → ℝ) :=
-  setOf (fun f ↦ 0 < μ ∧ StrongConvexOn Q μ f)
+  ofPred (fun f ↦ 0 < μ ∧ StrongConvexOn Q μ f)
 
 scoped[StrongConvex] notation "𝒮^0_" μ "(" Q ")" => S0On μ Q
 
@@ -388,7 +388,7 @@ theorem ConvexOn.strongConvexOn_add_quadratic (hf : ConvexOn ℝ s f) (m : ℝ) 
   ext u
   change f u + m / 2 * ‖u-z‖^2 - m / 2 * ‖u‖^2 =
     f u - (m • innerSL ℝ z) u + m / 2 * ‖z‖^2
-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, innerSL_apply_apply,
+  simp only [smul_apply, smul_eq_mul, innerSL_apply_apply,
     norm_sub_sq_real]
   rw [real_inner_comm u z]
   ring
@@ -398,7 +398,7 @@ private lemma hasFDerivAt_sub_quadratic {x : E} {fx' : E →L[ℝ] ℝ}
     HasFDerivAt (fun u ↦ f u - m / 2 * ‖u‖ ^ 2) (fx' - m • innerSL ℝ x) x := by
   convert! hf.sub ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (m / 2)) using 1
   ext v
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [sub_apply, smul_apply, smul_eq_mul]
   ring
 
 /-- Strong convexity is equivalent to strong monotonicity of a supplied derivative field. -/
@@ -411,7 +411,7 @@ theorem strongConvexOn_iff_monotone_fderiv {f' : E → E →L[ℝ] ℝ}
   have he (x y : E) :
       ((f' x - m • innerSL ℝ x) - (f' y - m • innerSL ℝ y)) (x - y) =
         (f' x - f' y) (x - y) - m * ‖x - y‖ ^ 2 := by
-    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+    simp only [sub_apply, smul_apply, smul_eq_mul,
       innerSL_apply_apply]
     rw [← real_inner_self_eq_norm_sq, inner_sub_left]
     ring
@@ -424,7 +424,7 @@ theorem StrongConvexOn.firstOrder_of_hasFDerivAt {x y : E} {fx' : E →L[ℝ] �
     f x + fx' (y - x) + m / 2 * ‖y - x‖ ^ 2 ≤ f y := by
   have h := (strongConvexOn_iff_convex.mp hsc).firstOrder_of_hasFDerivAt
     (hasFDerivAt_sub_quadratic hfx m) hx hy
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+  simp only [sub_apply, smul_apply, smul_eq_mul,
     innerSL_apply_apply] at h
   rw [inner_sub_right, real_inner_self_eq_norm_sq] at h
   rw [norm_sub_sq_real, real_inner_comm x y]

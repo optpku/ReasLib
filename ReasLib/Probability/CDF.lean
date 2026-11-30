@@ -11,6 +11,7 @@ public import ReasLib.Probability.Expectation
 public import ReasLib.Probability.HasLaw
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.AtTopBotIxx
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -521,7 +522,7 @@ distribution function of the pushforward law `P.map X` at `x` is the probability
 theorem cdf_map_eq_real_preimage_Iic (P : Measure Ω)
     [IsProbabilityMeasure P] {X : Ω → ℝ} (hX : Measurable X) (x : ℝ) :
     cdf (P.map X) x = P.real (X ⁻¹' Set.Iic x) :=
-  (hasLaw_map P hX).cdf_eq_real_preimage_Iic x
+  (hasLaw_map hX.aemeasurable).cdf_eq_real_preimage_Iic x
 
 /-- For a measurable real random variable `Y` under a probability measure `P`,
 the left limit of the CDF of its law at `x` is the probability of `Y < x`. -/

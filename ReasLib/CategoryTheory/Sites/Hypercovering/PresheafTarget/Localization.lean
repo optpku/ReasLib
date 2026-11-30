@@ -24,7 +24,7 @@ terminal presheaf on `C / G` by recording the tautological `G`-sections as objec
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryOfElements
+open CategoryTheory CategoryTheory.Limits Opposite
 open scoped SemiRepresentableFamily Simplicial
 
 noncomputable section
@@ -49,7 +49,7 @@ def tautologicalSection {K : FormalCoproduct.{w} C}
 def toElementsObj {K : FormalCoproduct.{w} C}
     (α : FormalCoproduct.toPresheaf.obj K ⟶ G) (i : K.I) :
     G.Elementsᵒᵖ :=
-  op ⟨op (K.obj i), tautologicalSection α i⟩
+  op (G.elementsMk (op (K.obj i)) (tautologicalSection α i))
 
 /-- Convert a formal coproduct over `C` with an augmentation to `G` into a formal coproduct
 of objects of `C / G`. -/
@@ -87,7 +87,7 @@ private theorem presheaf_map_objMk {A B : FormalCoproduct.{w} C} (φ : A ⟶ B)
     (FormalCoproduct.toPresheaf.map φ).app X (A.toPresheafObjMk X i g) =
       B.toPresheafObjMk X (φ.f i) (g ≫ φ.φ i) := by
   exact congrArg (fun η ↦ η.app X (ULift.up g))
-    (Sigma.ι_desc (fun j ↦ uliftYoneda.{w}.map (φ.φ j) ≫
+    (Sigma.ι_comp_desc (fun j ↦ uliftYoneda.{w}.map (φ.φ j) ≫
       Sigma.ι (fun k : B.I ↦ uliftYoneda.{w}.obj (B.obj k)) (φ.f j)) i)
 
 omit [HasEqualizers C] [HasPullbacks C] in
@@ -129,7 +129,9 @@ def toElementsFamilyHom {K L : FormalCoproduct.{w} C} (φ : K ⟶ L)
     (h : FormalCoproduct.toPresheaf.map φ ≫ β = α) :
     toElementsFamily α ⟶ toElementsFamily β where
   f := φ.f
-  φ i := (homMk _ _ (φ.φ i).op (toElementsFamilyHom_condition φ α β h i)).op
+  φ i := (Functor.Elements.homMk
+    (x := (toElementsObj β (φ.f i)).unop) (y := (toElementsObj α i).unop)
+    (φ.φ i).op (toElementsFamilyHom_condition φ α β h i)).op
 
 /-- `toElementsFamilyHom` retains the reindexing function of the original morphism. -/
 theorem toElementsFamilyHom_f {K L : FormalCoproduct.{w} C} (φ : K ⟶ L)
@@ -190,13 +192,11 @@ theorem ofElementsAugmentation_app_objMk (L : FormalCoproduct.{w} G.Elementsᵒ�
     (X : Cᵒᵖ) (i : L.I) (g : X.unop ⟶ (ofElementsFamily L).obj i) :
     (ofElementsAugmentation L).app X
         ((ofElementsFamily L).toPresheafObjMk X i g) =
-      G.map g.op (L.obj i).unop.2 :=
-  by
-    change G.map (((ofElementsFamily L).toPresheafObjEquiv X
-      ((ofElementsFamily L).toPresheafObjMk X i g)).2).op
-      (L.obj (((ofElementsFamily L).toPresheafObjEquiv X
-        ((ofElementsFamily L).toPresheafObjMk X i g)).1)).unop.2 = _
-    rw [presheafObjEquiv_objMk]
+      G.map g.op (L.obj i).unop.2 := by
+  exact congrArg
+    (fun σ : Σ j : (ofElementsFamily L).I, X.unop ⟶ (ofElementsFamily L).obj j ↦
+      G.map σ.2.op (L.obj σ.1).unop.val)
+    (presheafObjEquiv_objMk (ofElementsFamily L) X i g)
 
 private theorem of_toElementsAugmentation {A : FormalCoproduct.{w} C}
     (α : FormalCoproduct.toPresheaf.obj A ⟶ G) :
@@ -220,13 +220,16 @@ private theorem to_ofElementsFamily (A : FormalCoproduct.{w} G.Elementsᵒᵖ) :
     apply congrArg (FormalCoproduct.mk I)
     funext i
     apply Opposite.unop_injective
-    change (⟨op ((ofElementsFamily ⟨I, A⟩).obj i),
-      tautologicalSection (ofElementsAugmentation ⟨I, A⟩) i⟩ : G.Elements) = (A i).unop
-    refine CategoryTheory.Functor.Elements.ext _ _ ?_ ?_
-    · rfl
-    · change G.map (𝟙 _) (tautologicalSection (ofElementsAugmentation ⟨I, A⟩) i) = (A i).unop.2
-      simp only [tautologicalSection, ofElementsAugmentation_app_objMk, op_id,
-        CategoryTheory.Functor.map_id_apply]
+    let L : FormalCoproduct.{w} G.Elementsᵒᵖ := ⟨I, A⟩
+    change G.elementsMk (op ((ofElementsFamily L).obj i))
+      (tautologicalSection (ofElementsAugmentation L) i) = (A i).unop
+    refine Functor.Elements.ext _ _ rfl ?_
+    change G.map (𝟙 _) (tautologicalSection (ofElementsAugmentation L) i) = (A i).unop.val
+    rw [G.map_id_apply]
+    unfold tautologicalSection
+    rw [ofElementsAugmentation_app_objMk, op_id_unop]
+    change G.map (𝟙 (A i).unop.1) (A i).unop.val = (A i).unop.val
+    exact G.map_id_apply _ _
 
 variable (G)
 
@@ -239,18 +242,27 @@ def liftSlice {A : FormalCoproduct.{w} C}
     (α : FormalCoproduct.toPresheaf.obj A ⟶ G) (i : A.I) :
     CategoryTheory.Over (A.obj i) ⥤ CategoryTheory.Over (toElementsObj α i) where
   obj U := CategoryTheory.Over.mk
-    (homMk _ ⟨op U.left, G.map U.hom.op (tautologicalSection α i)⟩ U.hom.op rfl).op
+    (Functor.Elements.homMk (x := (toElementsObj α i).unop)
+      (y := G.elementsMk (op U.left) (G.map U.hom.op (tautologicalSection α i)))
+      U.hom.op rfl).op
   map {U V} f := CategoryTheory.Over.homMk
-    (homMk _ _ f.left.op (by
-      change G.map f.left.op (G.map V.hom.op (tautologicalSection α i)) =
-        G.map U.hom.op (tautologicalSection α i)
-      rw [← Functor.map_comp_apply, ← op_comp, CategoryTheory.Over.w])).op
+    (Functor.Elements.homMk
+      (x := G.elementsMk (op V.left) (G.map V.hom.op (tautologicalSection α i)))
+      (y := G.elementsMk (op U.left) (G.map U.hom.op (tautologicalSection α i)))
+      f.left.op (by
+        change G.map f.left.op (G.map V.hom.op (tautologicalSection α i)) =
+          G.map U.hom.op (tautologicalSection α i)
+        rw [← Functor.map_comp_apply, ← op_comp, CategoryTheory.Over.w])).op
     (by
       apply Quiver.Hom.unop_inj
-      apply CategoryOfElements.ext
+      apply Functor.Elements.hom_ext
       exact congrArg Quiver.Hom.op (CategoryTheory.Over.w f))
-  map_id U := by ext; rfl
-  map_comp f g := by ext; rfl
+  map_id U := by
+    apply CategoryTheory.Over.OverMorphism.ext
+    rfl
+  map_comp f g := by
+    apply CategoryTheory.Over.OverMorphism.ext
+    rfl
 
 omit [HasEqualizers C] [HasPullbacks C] in
 private theorem liftSlice_project_obj {A : FormalCoproduct.{w} C}
@@ -260,7 +272,7 @@ private theorem liftSlice_project_obj {A : FormalCoproduct.{w} C}
   rcases U with ⟨U, ⟨⟨⟩⟩, f⟩
   induction U using Opposite.rec with
   | op U =>
-    rcases U with ⟨X, x⟩
+    rcases U with @⟨X, x⟩
     rcases f with ⟨f, hf⟩
     change op (A.obj i) ⟶ X at f
     change G.map f (tautologicalSection α i) = x at hf
@@ -282,8 +294,8 @@ private theorem project_liftSlice {A : FormalCoproduct.{w} C}
     | op U =>
       induction V using Opposite.rec with
       | op V =>
-        rcases U with ⟨X, x⟩
-        rcases V with ⟨Y, y⟩
+        rcases U with @⟨X, x⟩
+        rcases V with @⟨Y, y⟩
         rcases u with ⟨u, hu⟩
         rcases v with ⟨v, hv⟩
         change op (A.obj i) ⟶ X at u
@@ -295,7 +307,7 @@ private theorem project_liftSlice {A : FormalCoproduct.{w} C}
         apply heq_of_eq
         apply CategoryTheory.Over.OverMorphism.ext
         apply Quiver.Hom.unop_inj
-        apply CategoryOfElements.ext
+        apply Functor.Elements.hom_ext
         rfl
 
 omit [HasEqualizers C] [HasPullbacks C] in

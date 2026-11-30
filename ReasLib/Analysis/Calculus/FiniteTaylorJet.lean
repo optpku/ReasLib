@@ -95,7 +95,7 @@ theorem toFormalMultilinearSeries_coeff_of_le {m n : ℕ}
     (J : FiniteTaylorJet 𝕜 E F m) (hn : n ≤ m) :
     J.toFormalMultilinearSeries n = J.coeff ⟨n, Nat.lt_succ_iff.mpr hn⟩ := by
   -- In a retained degree, the zero extension selects the original coefficient.
-  simp only [toFormalMultilinearSeries, dif_pos (Nat.lt_succ_iff.mpr hn)]
+  simp only [toFormalMultilinearSeries, dite_eq_left (Nat.lt_succ_iff.mpr hn)]
 
 /-- The formal multilinear series associated to a finite jet vanishes in every
 degree strictly above `m`. -/
@@ -104,7 +104,7 @@ theorem toFormalMultilinearSeries_coeff_of_lt {m n : ℕ}
     J.toFormalMultilinearSeries n = 0 := by
   -- A degree above the truncation bound is sent to zero.
   have hn' : ¬ n < m + 1 := Nat.not_lt.mpr (Nat.succ_le_of_lt hn)
-  simp only [toFormalMultilinearSeries, dif_neg hn']
+  simp only [toFormalMultilinearSeries, dite_eq_right hn']
 
 /-- Jet evaluation agrees with the canonical partial sum of its zero extension. -/
 theorem eval_eq_partialSum {m : ℕ} (J : FiniteTaylorJet 𝕜 E F m) (h : E) :

@@ -10,7 +10,7 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Logic.Embedding.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fin.Tuple.Sort

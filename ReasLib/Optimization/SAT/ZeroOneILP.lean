@@ -57,8 +57,9 @@ theorem boolVector_mem_toZeroOneILP_feasibleSet_iff
       ⟨_hbinary, hrows⟩
     intro i
     -- Normalize the stored negated row inequality back to the source clause bound.
-    have hrow := hrows i
-    dsimp only [toZeroOneILP, ZeroOneILPInstance.ofSystem] at hrow
+    have hrow :
+        (-I.constraintMatrix).mulVec (fun j : Fin I.n ↦ if τ j then (1 : ℤ) else 0) i ≤
+          -I.rhs i := hrows i
     rw [Matrix.neg_mulVec, Pi.neg_apply] at hrow
     have hmatrix :
         I.constraintMatrix.mulVec (fun j : Fin I.n ↦ if τ j then (1 : ℤ) else 0) i =
@@ -75,11 +76,13 @@ theorem boolVector_mem_toZeroOneILP_feasibleSet_iff
     apply (ZeroOneILPInstance.mem_feasibleSet_iff I.toZeroOneILP _).mpr
     refine ⟨?_, ?_⟩
     · exact (ZeroOneILPInstance.binary_iff_exists_boolVector _).mpr ⟨τ, rfl⟩
-    · intro i
+    · change ∀ i : Fin I.m,
+        (-I.constraintMatrix).mulVec (fun j : Fin I.n ↦ if τ j then (1 : ℤ) else 0) i ≤
+          -I.rhs i
+      intro i
       -- Negate the semantic clause bound to obtain the translated row inequality.
       have hobjective :=
         ((I.clauses i).satisfiedBy_iff_rhs_le_objective τ).mp (hsatisfies i)
-      dsimp only [toZeroOneILP, ZeroOneILPInstance.ofSystem]
       rw [Matrix.neg_mulVec, Pi.neg_apply]
       have hmatrix :
           I.constraintMatrix.mulVec (fun j : Fin I.n ↦ if τ j then (1 : ℤ) else 0) i =

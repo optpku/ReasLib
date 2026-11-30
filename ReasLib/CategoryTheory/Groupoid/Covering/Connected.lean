@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Equivalence
 public import ReasLib.CategoryTheory.Groupoid.Covering.Lifting
 public import ReasLib.CategoryTheory.Functor.VertexGroup
 public import ReasLib.CategoryTheory.Functor.GroupoidAction.Transitivity
+public import ReasLib.CategoryTheory.CategoryOfElements.Section
 
 public section
 
@@ -91,7 +92,7 @@ end ConnectedCovering
 
 /-- Passing to categories of elements turns a `B`-action into a groupoid functor over `B`. -/
 abbrev elementsFunctorOver (T : B ⥤ Type v) : GroupoidOver B :=
-  GroupoidOver.mk (CategoryOfElements.π T)
+  GroupoidOver.mk (Functor.Elements.π T)
 
 /-- If every vertex-group action of `T` is transitive, then the projection from its category of
 elements to `B` is a covering functor. -/
@@ -100,38 +101,39 @@ elements to `B` is a covering functor. -/
 -- which yields the required bijection on stars.
 theorem transitiveAction_elements_isCovering
     (T : B ⥤ Type v) (hT : Functor.IsTransitive T) :
-    Functor.IsCovering (CategoryOfElements.π T) := by
+    Functor.IsCovering (Functor.Elements.π T) := by
   refine ⟨?_, ?_⟩
   · intro b
     -- Use transitivity at `b` to choose a point in the fiber over `b`.
     rcases (@MulAction.isTransitive_iff_nonempty_pretransitive _ _ _
       (Functor.vertexGroupAction T b)).mp (hT b) with ⟨hb, _⟩
     obtain ⟨t⟩ := hb
-    exact ⟨⟨b, t⟩, rfl⟩
+    exact ⟨T.elementsMk b t, rfl⟩
   · intro e
     -- Normalize each star object to an `Under.mk` representative.
-    let lift : Under e.1 → Under e := fun u ↦
-      Under.mk (CategoryOfElements.homMk e ⟨u.right, T.map u.hom e.2⟩ u.hom rfl)
+    let lift : Under e.obj → Under e := fun u ↦
+      Under.mk (Functor.Elements.homOfMap e
+        (T.elementsMk u.right (T.map u.hom e.val)) u.hom rfl)
     have hlift :
         ∀ u : Under e,
-          lift ((Under.post (CategoryOfElements.π T)).obj u) = u := by
+          lift ((Under.post (Functor.Elements.π T)).obj u) = u := by
       intro u
       obtain ⟨Y, f, rfl⟩ := Under.mk_surjective u
-      let Y₀ : T.Elements := ⟨Y.1, T.map f.val e.2⟩
-      let m₀ : e ⟶ Y₀ := CategoryOfElements.homMk e Y₀ f.val rfl
+      let Y₀ := T.elementsMk Y.obj (T.map f.hom e.val)
+      let m₀ : e ⟶ Y₀ := Functor.Elements.homOfMap e Y₀ f.hom rfl
       have hY : Y₀ = Y := by
         refine Functor.Elements.ext _ _ rfl ?_
-        simp [Y₀, CategoryOfElements.map_snd]
+        change T.map (𝟙 Y.obj) (T.map f.hom e.val) = Y.val
+        simpa only [Functor.map_id, CategoryTheory.id_apply] using f.map_val
       have hm : m₀ ≫ eqToHom hY = f := by
         -- Compare the two morphisms only on their underlying arrows in `B`.
-        apply CategoryOfElements.ext T
-        have hmap : (CategoryOfElements.π T).map (eqToHom hY) = 𝟙 Y.1 := by
-          rw [eqToHom_map (CategoryOfElements.π T)]
-          rfl
-        change f.val ≫ (eqToHom hY).val = f.val
-        rw [show (eqToHom hY).val = 𝟙 Y.1 from hmap, Category.comp_id]
+        apply Functor.Elements.Hom.ext
+        have hmap : (Functor.Elements.π T).map (eqToHom hY) = 𝟙 Y.obj := by
+          rw [eqToHom_map (Functor.Elements.π T), eqToHom_refl] <;> rfl
+        change f.hom ≫ (eqToHom hY).hom = f.hom
+        rw [show (eqToHom hY).hom = 𝟙 Y.obj from hmap, Category.comp_id]
       calc
-        lift ((Under.post (CategoryOfElements.π T)).obj (Under.mk f)) = Under.mk m₀ := by
+        lift ((Under.post (Functor.Elements.π T)).obj (Under.mk f)) = Under.mk m₀ := by
           rfl
         _ = Under.mk (m₀ ≫ eqToHom hY) := by
           symm
@@ -164,22 +166,21 @@ theorem transitiveAction_elements_isConnected
   rcases (@MulAction.isTransitive_iff_nonempty_pretransitive _ _ _
     (Functor.vertexGroupAction T b₀)).mp (hT b₀) with ⟨hb₀, _⟩
   obtain ⟨t₀⟩ := hb₀
-  let x₀ : T.Elements := ⟨b₀, t₀⟩
+  let x₀ := T.elementsMk b₀ t₀
   refine CategoryTheory.IsConnected.of_induct (j₀ := x₀) ?_
   intro p hp₀ hstep y
-  rcases y with ⟨b', t⟩
-  let f : b₀ ⟶ b' := Classical.choice
-    (CategoryTheory.nonempty_hom_of_preconnected_groupoid b₀ b')
+  let f : b₀ ⟶ y.obj := Classical.choice
+    (CategoryTheory.nonempty_hom_of_preconnected_groupoid b₀ y.obj)
   obtain ⟨_, hpre⟩ := (@MulAction.isTransitive_iff_nonempty_pretransitive _ _ _
-    (Functor.vertexGroupMulAction T b')).mp
-    ((Functor.isTransitive_iff_forall_vertexGroupMulAction_isTransitive T).mp hT b')
-  obtain ⟨γ, hγ⟩ := @MulAction.IsPretransitive.exists_smul_eq _ _ _ hpre (T.map f t₀) t
-  change T.map γ (T.map f t₀) = t at hγ
-  -- The composite `f ≫ γ` carries the chosen base object to the target element.
-  let y' : T.Elements := ⟨b', t⟩
-  have hmor : x₀ ⟶ y' := by
-    refine CategoryOfElements.homMk x₀ y' (f ≫ (γ : b' ⟶ b')) ?_
-    simpa [Functor.map_comp_apply, hγ]
+    (Functor.vertexGroupMulAction T y.obj)).mp
+    ((Functor.isTransitive_iff_forall_vertexGroupMulAction_isTransitive T).mp hT y.obj)
+  obtain ⟨γ, hγ⟩ := @MulAction.IsPretransitive.exists_smul_eq _ _ _ hpre (T.map f t₀) y.val
+  change T.map γ.asHom (T.map f t₀) = y.val at hγ
+  -- The composite carries the chosen element to the target element.
+  have hmor : x₀ ⟶ y := by
+    refine Functor.Elements.homOfMap x₀ y (f ≫ γ.asHom) ?_
+    change T.map (f ≫ γ.asHom) t₀ = y.val
+    simpa only [Functor.map_comp, CategoryTheory.comp_apply] using hγ
   exact (hstep hmor).mp hp₀
 
 /-- The category-of-elements bridge identifying transitive `B`-actions with connected covering
@@ -193,7 +194,7 @@ functors over `B`. -/
       ⟨transitiveAction_elements_isCovering T.1 T.2,
         transitiveAction_elements_isConnected T.1 T.2⟩⟩
   map {T U} α := ObjectProperty.homMk <|
-    GroupoidOver.homMk (CategoryOfElements.map α.1) (CategoryOfElements.map_π α.1)
+    GroupoidOver.homMk (NatTrans.mapElements α.1) (NatTrans.mapElements_comp_π α.1)
   map_id T := by
     apply ObjectProperty.hom_ext
     rfl
@@ -210,8 +211,10 @@ natural transformation of the underlying functors. -/
 private theorem elementsFunctorOver_obj_fst_eq
     {T U : B ⥤ Type v} (F : elementsFunctorOver T ⟶ elementsFunctorOver U)
     (x : T.Elements) :
-    (F.left.obj x).1 = x.1 := by
-  simpa using congrArg (fun G => G.obj x) (GroupoidOver.comm F)
+    ((F.left : T.Elements ⥤ U.Elements).obj x).obj = x.obj := by
+  let G : T.Elements ⥤ U.Elements := F.left
+  have hOver : G ⋙ Functor.Elements.π U = Functor.Elements.π T := GroupoidOver.comm F
+  exact Functor.congr_obj hOver x
 
 /-- An over-morphism of categories of elements preserves the base
 object of every element, so its second component defines a natural transformation. -/
@@ -219,27 +222,34 @@ private noncomputable def elementsFunctorOver_natTrans_of_over_hom
     {T U : B ⥤ Type v} (F : elementsFunctorOver T ⟶ elementsFunctorOver U) :
     T ⟶ U where
   app x := TypeCat.ofHom fun t ↦
-    let h := elementsFunctorOver_obj_fst_eq (F := F) ⟨x, t⟩
-    U.map (eqToHom h) (F.left.obj ⟨x, t⟩).2
+    let z := T.elementsMk x t
+    let h := elementsFunctorOver_obj_fst_eq (F := F) z
+    let G : T.Elements ⥤ U.Elements := F.left
+    U.map (eqToHom h) (G.obj z).val
   naturality {x} {y} f := by
     apply ConcreteCategory.hom_ext
     intro t
-    let xt : T.Elements := ⟨x, t⟩
-    let yt : T.Elements := ⟨y, T.map f t⟩
-    let m : xt ⟶ yt := CategoryOfElements.homMk xt yt f rfl
+    let G : T.Elements ⥤ U.Elements := F.left
+    have hOver : G ⋙ Functor.Elements.π U = Functor.Elements.π T := GroupoidOver.comm F
+    let xt := T.elementsMk x t
+    let yt := T.elementsMk y (T.map f t)
+    let m : xt ⟶ yt := Functor.Elements.homOfMap xt yt f rfl
     let hx := elementsFunctorOver_obj_fst_eq (F := F) xt
     let hy := elementsFunctorOver_obj_fst_eq (F := F) yt
-    have hmap :
-        U.map (F.left.map m).1 (F.left.obj xt).2 = (F.left.obj yt).2 := by
-      exact CategoryOfElements.map_snd (F.left.map m)
-    have hval :
-        (F.left.map m).1 = eqToHom hx ≫ f ≫ eqToHom hy.symm := by
-      exact Functor.congr_hom (GroupoidOver.comm F) m
-    -- The over condition says the lifted morphism lies over `f`, so the second components satisfy
-    -- the ordinary naturality square after rewriting the preserved base objects.
-    rw [hval, Functor.map_comp_apply, Functor.map_comp_apply] at hmap
-    have hmap' := congrArg (U.map (eqToHom hy)) hmap
-    simpa [xt, yt, m, hx, hy, Functor.map_comp_apply] using hmap'.symm
+    have hmap : U.map (G.map m).hom (G.obj xt).val = (G.obj yt).val :=
+      (G.map m).map_val
+    have hval : (G.map m).hom = eqToHom hx ≫ f ≫ eqToHom hy.symm :=
+      Functor.congr_hom hOver m
+    -- Transport the second components along the equalities supplied by the over condition.
+    rw [hval, U.map_comp, U.map_comp] at hmap
+    simp only [CategoryTheory.comp_apply] at hmap
+    have hcancel (s : U.obj y) :
+        U.map (eqToHom hy) (U.map (eqToHom hy.symm) s) = s := by
+      rw [← CategoryTheory.comp_apply, ← U.map_comp]
+      simp
+    change U.map (eqToHom hy) (G.obj yt).val =
+      U.map f (U.map (eqToHom hx) (G.obj xt).val)
+    rw [← hmap, hcancel]
 
 /-- Reconstructing an over-morphism from the recovered natural
 transformation gives back the original over-morphism. -/
@@ -248,32 +258,32 @@ transformation gives back the original over-morphism. -/
 private theorem elementsFunctorOver_natTrans_of_over_hom_spec
     {T U : B ⥤ Type v} (F : elementsFunctorOver T ⟶ elementsFunctorOver U) :
     GroupoidOver.homMk
-        (CategoryOfElements.map (elementsFunctorOver_natTrans_of_over_hom F))
-        (CategoryOfElements.map_π (elementsFunctorOver_natTrans_of_over_hom F)) = F := by
+        (NatTrans.mapElements (elementsFunctorOver_natTrans_of_over_hom F))
+        (NatTrans.mapElements_comp_π (elementsFunctorOver_natTrans_of_over_hom F)) = F := by
   apply Over.OverMorphism.ext
   let α := elementsFunctorOver_natTrans_of_over_hom F
-  let hObj :
-      ∀ z : T.Elements, (CategoryOfElements.map α).obj z = F.left.obj z := by
-    intro z
-    rcases z with ⟨x, t⟩
-    let h := elementsFunctorOver_obj_fst_eq (F := F) ⟨x, t⟩
+  let G : T.Elements ⥤ U.Elements := F.left
+  change α.mapElements = G
+  have hOver : G ⋙ Functor.Elements.π U = Functor.Elements.π T := GroupoidOver.comm F
+  have hObj (z : T.Elements) : α.mapElements.obj z = G.obj z := by
+    let h := elementsFunctorOver_obj_fst_eq (F := F) z
     apply Functor.Elements.ext _ _ h.symm
     -- On each object, the reconstructed second component is exactly the original one.
-    change U.map (eqToHom h.symm)
-        (U.map (eqToHom h) (F.left.obj ⟨x, t⟩).2) = (F.left.obj ⟨x, t⟩).2
-    rw [← U.map_comp_apply]
+    change U.map (eqToHom h.symm) (U.map (eqToHom h) (G.obj z).val) = (G.obj z).val
+    rw [← CategoryTheory.comp_apply, ← U.map_comp]
     simp
   refine CategoryTheory.Functor.ext hObj ?_
   intro z₁ z₂ k
-  apply CategoryOfElements.ext U
+  apply Functor.Elements.Hom.ext
   -- Over morphisms in the category of elements are determined by their image in `B`.
-  change (CategoryOfElements.π T).map k =
-    (CategoryOfElements.π U).map (eqToHom (hObj z₁) ≫ F.left.map k ≫ eqToHom (hObj z₂).symm)
+  change (Functor.Elements.π T).map k =
+    (Functor.Elements.π U).map (eqToHom (hObj z₁) ≫ G.map k ≫ eqToHom (hObj z₂).symm)
   rw [Functor.map_comp, Functor.map_comp,
-    eqToHom_map (CategoryOfElements.π U), eqToHom_map (CategoryOfElements.π U)]
+    eqToHom_map (Functor.Elements.π U), eqToHom_map (Functor.Elements.π U)]
   exact (conj_eqToHom_iff_heq _ _
-      (congrArg Sigma.fst (hObj z₁)) (congrArg Sigma.fst (hObj z₂))).2
-    ((Functor.hcongr_hom (GroupoidOver.comm F) k).symm)
+      (congrArg (Functor.Elements.π U).obj (hObj z₁))
+      (congrArg (Functor.Elements.π U).obj (hObj z₂))).2
+    ((Functor.hcongr_hom hOver k).symm)
 
 /-- The category-of-elements construction is faithful on morphisms of
 transitive actions. -/
@@ -283,15 +293,14 @@ private theorem elementsFunctorOver_hom_injective
     (T U : B ⥤ Type v) :
     Function.Injective
       (fun α : T ⟶ U ↦
-        (GroupoidOver.homMk (CategoryOfElements.map α) (CategoryOfElements.map_π α) :
+        (GroupoidOver.homMk (NatTrans.mapElements α) (NatTrans.mapElements_comp_π α) :
           elementsFunctorOver T ⟶ elementsFunctorOver U)) := by
   intro α β hαβ
   ext x t
-  have hobj :
-      (CategoryOfElements.map α).obj ⟨x, t⟩ = (CategoryOfElements.map β).obj ⟨x, t⟩ := by
-    exact congrArg (fun F => F.left.obj ⟨x, t⟩) hαβ
-  -- Equality of the induced functors on the element `(x,t)` forces equality of the second
-  -- coordinates, hence equality of the original natural transformations.
+  have hobj : U.elementsMk x (α.app x t) = U.elementsMk x (β.app x t) := by
+    exact congrArg (fun F : elementsFunctorOver T ⟶ elementsFunctorOver U =>
+      (F.left : T.Elements ⥤ U.Elements).obj (T.elementsMk x t)) hαβ
+  -- Equality at the same base object forces equality of the values.
   injection hobj
 
 /-- Distinct natural transformations induce distinct morphisms of connected coverings. -/
@@ -317,12 +326,13 @@ identifies with the ordinary fiber `T.obj b`. -/
 -- so transporting along that equality gives the desired point of `T.obj b`.
 @[expose] def elementsProjectionFiberEquiv
     (T : B ⥤ Type v) (b : B) :
-    (CategoryOfElements.π T).Fiber b ≃ T.obj b where
-  toFun x := x.2 ▸ x.1.2
-  invFun t := ⟨⟨b, t⟩, rfl⟩
+    (Functor.Elements.π T).Fiber b ≃ T.obj b where
+  toFun x := (show x.1.obj = b from x.2) ▸ x.1.val
+  invFun t := ⟨T.elementsMk b t, rfl⟩
   left_inv x := by
-    rcases x with ⟨⟨x, t⟩, hx⟩
-    subst hx
+    rcases x with ⟨a, ha⟩
+    change a.obj = b at ha
+    subst b
     rfl
   right_inv t := by
     rfl
@@ -330,14 +340,15 @@ identifies with the ordinary fiber `T.obj b`. -/
 /-- Fiber translation for the elements projection agrees with the original functor's map
 under the identification of the projection fibers with its values. -/
 theorem elementsProjectionFiberEquiv_map (T : B ⥤ Type v)
-    (hp : Functor.IsCovering (CategoryOfElements.π T)) {x y : B} (f : x ⟶ y)
-    (t : (CategoryOfElements.π T).Fiber x) :
+    (hp : Functor.IsCovering (Functor.Elements.π T)) {x y : B} (f : x ⟶ y)
+    (t : (Functor.Elements.π T).Fiber x) :
     elementsProjectionFiberEquiv T y (Functor.IsCovering.fiberTranslationMap hp f t) =
       T.map f (elementsProjectionFiberEquiv T x t) := by
-  rcases t with ⟨⟨x, s⟩, rfl⟩
-  let z : T.Elements := ⟨y, T.map f s⟩
-  let a : T.Elements := ⟨x, s⟩
-  let g : a ⟶ z := CategoryOfElements.homMk a z f rfl
+  rcases t with ⟨a, ha⟩
+  change a.obj = x at ha
+  subst x
+  let z := T.elementsMk y (T.map f a.val)
+  let g : a ⟶ z := Functor.Elements.homOfMap a z f rfl
   exact congrArg (elementsProjectionFiberEquiv T y)
     (Functor.IsCovering.fiberTranslationMap_map_eq_of_hom hp g)
 

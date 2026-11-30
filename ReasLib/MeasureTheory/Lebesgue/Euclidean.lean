@@ -90,7 +90,7 @@ private lemma preimage_add_diff_image (n : ℕ)
         = ((fun y : EuclideanSpace ℝ (Fin n) => x + y) ⁻¹' t) \
           ((fun y : EuclideanSpace ℝ (Fin n) => x + y) ⁻¹'
             ((fun y : EuclideanSpace ℝ (Fin n) => x + y) '' E)) := by
-              rw [Set.preimage_diff]
+              rw [Set.preimage_sdiff]
     _ = ((fun y : EuclideanSpace ℝ (Fin n) => x + y) ⁻¹' t) \ E := by
           rw [(Set.preimage_image_eq E (fun _ _ h => add_left_cancel h))]
 
@@ -173,7 +173,7 @@ public lemma isCaratheodory_coordinateBoxes (n : ℕ)
           {x : EuclideanSpace ℝ (Fin n) | a i < x i ∧ x i < b i}) := by
       exact (Set.toFinite (Set.univ : Set (Fin n))).isOpen_biInter (fun i hi =>
         by
-          simpa [Set.setOf_and] using
+          simpa [Set.ofPred_and] using
             ((isOpen_lt continuous_const
               ((PiLp.continuous_apply (p := 2) (β := fun _ : Fin n => ℝ) i))).inter
               (isOpen_lt
@@ -194,7 +194,7 @@ public lemma isCaratheodory_coordinateBoxes (n : ℕ)
           {x : EuclideanSpace ℝ (Fin n) | a i ≤ x i ∧ x i ≤ b i}) := by
       exact isClosed_biInter (fun i hi =>
         by
-          simpa [Set.setOf_and] using
+          simpa [Set.ofPred_and] using
             ((isClosed_le continuous_const
               ((PiLp.continuous_apply (p := 2) (β := fun _ : Fin n => ℝ) i))).inter
               (isClosed_le
@@ -346,7 +346,7 @@ public theorem unitSquare_diff_rationalPoints :
   have hAVolume : MeasureTheory.volume A = 1 := by
     have hDiffVolume :
         MeasureTheory.volume (U \ Q) = MeasureTheory.volume U :=
-      MeasureTheory.measure_diff_null' (μ := MeasureTheory.volume) (s₁ := U) (s₂ := Q)
+      measure_sdiff_null' (μ := MeasureTheory.volume) (s₁ := U) (s₂ := Q)
         hInterVolumeZero
     calc
       MeasureTheory.volume A = MeasureTheory.volume (U \ Q) := by rfl

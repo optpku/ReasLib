@@ -4,6 +4,7 @@ public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 open Filter
 open scoped BigOperators Topology
@@ -211,8 +212,8 @@ private lemma exists_coefficients_of_mem_initialSegment_convexHull
     · simpa [α, hk] using hw₀ k hk
     · simp [α, hk]
   -- Nonnegative weights with unit sum lie in the standard simplex.
-  have hα_simplex : α ∈ stdSimplex ℝ (Fin (n + 1)) := ⟨hα_nonneg, hαsum⟩
-  exact ⟨α, mem_Icc_of_mem_stdSimplex hα_simplex, hαsum, hy_linear.trans hy_univ⟩
+  have hα_simplex : α ∈ standardSimplex ℝ (Fin (n + 1)) := ⟨hα_nonneg, hαsum⟩
+  exact ⟨α, mem_Icc_of_mem_standardSimplex hα_simplex, hαsum, hy_linear.trans hy_univ⟩
 
 /-- A coefficient-form companion to Mazur's lemma: the approximating sequence may be written using
 explicit convex-combination coefficients on each initial segment. -/

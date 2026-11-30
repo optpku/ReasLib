@@ -205,8 +205,7 @@ private theorem residueDegree_eq_finrank_quotient
   let K₀ := (Spec (CommRingCat.of k)).residueField (X.hom (f y))
   let K₁ := X.left.residueField (f y)
   let e₀ : k ≃+* K₀ :=
-    (Ideal.algEquivResidueFieldOfField (X.hom (f y)).asIdeal).toRingEquiv.trans
-      (Spec.residueFieldIso (CommRingCat.of k) (X.hom (f y))).commRingCatIsoToRingEquiv.symm
+    (Spec.residueFieldIsoOfField (k := k) (X.hom (f y))).commRingCatIsoToRingEquiv.symm
   let e₁ : (A ⧸ y.asIdeal) ≃+* K₁ :=
     ((RingEquiv.ofBijective (algebraMap (A ⧸ y.asIdeal) y.asIdeal.ResidueField)
       (Ideal.bijective_algebraMap_quotient_residueField y.asIdeal)).trans

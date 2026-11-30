@@ -4,6 +4,7 @@ public import Mathlib.Probability.CentralLimitTheorem
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Topology.Instances.EReal.Lemmas
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -116,7 +117,7 @@ theorem standardizedPartialSumLaw_tendsto_standardGaussian {Ω : Type u} [Measur
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P) :
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map ⟨P, inferInstance⟩
+        ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
           (aemeasurable_standardizedPartialSum P X (fun k ↦ (hident k).aemeasurable_fst) n))
       atTop
       (𝓝 ((⟨gaussianReal 0 1, inferInstance⟩ : ProbabilityMeasure ℝ))) := by
@@ -163,7 +164,8 @@ theorem standardizedPartialSumLaw_tendsto_standardGaussian {Ω : Type u} [Measur
     exact (hrewrite n ω).symm
   -- Proof comment: the law-level statement is the `tendsto` field of the convergence-in-
   -- distribution statement.
-  simpa [ProbabilityMeasure.map] using hStandardized.tendsto
+  simpa [ProbabilityMeasure.mapAEMeasurable, ProbabilityMeasure.map] using
+    hStandardized.tendsto
 
 /-- For a one-based i.i.d. sequence of real random variables with positive variance, the
 characteristic functions of the laws of its standardized partial sums converge pointwise to
@@ -188,7 +190,8 @@ theorem charFun_standardizedPartialSum_succ_tendsto {Ω : Type u} [MeasurableSpa
       hX_memLp (ne_of_gt hVar) hX_indep hX_ident
   -- Weak convergence gives pointwise convergence of the characteristic functions.
   have hchar := ProbabilityMeasure.tendsto_iff_tendsto_charFun.1 hLaw t
-  simpa [ProbabilityMeasure.toMeasure_map, charFun_gaussianReal, neg_div] using hchar
+  simpa [ProbabilityMeasure.mapAEMeasurable, ProbabilityMeasure.map,
+    charFun_gaussianReal, neg_div] using hchar
 
 -- Proof sketch: combine the weak convergence of the laws with the portmanteau theorem for the
 -- Borel set `((↑) : ℝ → EReal) ⁻¹' Set.Icc a b`, use absolute continuity of `gaussianReal 0 1`
@@ -203,7 +206,7 @@ theorem standardizedPartialSum_intervalProb_tendsto {Ω : Type u} [MeasurableSpa
     (hident : ∀ n, IdentDistrib (X n) (X 0) P P) {a b : EReal} (hab : a < b) :
     Tendsto
       (fun n ↦
-        ((ProbabilityMeasure.map ⟨P, inferInstance⟩
+        ((ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
             (aemeasurable_standardizedPartialSum P X (fun k ↦ (hident k).aemeasurable_fst) n) :
             Measure ℝ).real (((↑) : ℝ → EReal) ⁻¹' Set.Icc a b)))
       atTop
@@ -214,7 +217,7 @@ theorem standardizedPartialSum_intervalProb_tendsto {Ω : Type u} [MeasurableSpa
   have hLaw :
       Tendsto
         (fun n ↦
-          ProbabilityMeasure.map ⟨P, inferInstance⟩
+          ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
             (aemeasurable_standardizedPartialSum P X (fun k ↦ (hident k).aemeasurable_fst) n))
         atTop
         (𝓝 ((⟨gaussianReal 0 1, inferInstance⟩ : ProbabilityMeasure ℝ))) :=
@@ -226,7 +229,7 @@ theorem standardizedPartialSum_intervalProb_tendsto {Ω : Type u} [MeasurableSpa
   have hMass :
       Tendsto
         (fun n ↦
-          ((ProbabilityMeasure.map ⟨P, inferInstance⟩
+          ((ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
             (aemeasurable_standardizedPartialSum P X (fun k ↦ (hident k).aemeasurable_fst) n) :
             Measure ℝ) A))
         atTop
@@ -237,7 +240,7 @@ theorem standardizedPartialSum_intervalProb_tendsto {Ω : Type u} [MeasurableSpa
   have hMassReal :
       Tendsto
         (fun n ↦
-          ((ProbabilityMeasure.map ⟨P, inferInstance⟩
+          ((ProbabilityMeasure.mapAEMeasurable ⟨P, inferInstance⟩
             (aemeasurable_standardizedPartialSum P X (fun k ↦ (hident k).aemeasurable_fst) n) :
             Measure ℝ).real A))
         atTop

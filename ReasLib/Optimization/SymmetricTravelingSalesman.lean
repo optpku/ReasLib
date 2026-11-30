@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Order.Bounds.Defs
 

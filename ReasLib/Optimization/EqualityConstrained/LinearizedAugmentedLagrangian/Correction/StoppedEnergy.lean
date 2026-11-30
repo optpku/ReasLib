@@ -165,7 +165,7 @@ theorem measurable_activeGradientErrorIntegrand
           (attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega,
             attempt.batch k omega) := by
       funext omega
-      simp only [activeGradientErrorIntegrand, dif_pos hk, Function.comp_apply]
+      simp only [activeGradientErrorIntegrand, dite_eq_left hk, Function.comp_apply]
       cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega with
       | inl inactive =>
           unfold observable
@@ -179,7 +179,7 @@ theorem measurable_activeGradientErrorIntegrand
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
       unfold activeGradientErrorIntegrand
-      rw [dif_neg hk]
+      rw [dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -194,14 +194,14 @@ theorem measurable_activeBaseStepIntegrand
         fun omega ↦ ‖StoppedAttempt.baseStep attempt k omega‖ ^ 2 := by
       funext omega
       unfold activeBaseStepIntegrand
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
     rw [heq]
     exact (StoppedAttempt.measurable_baseStep attempt k).norm.pow_const 2
   · have heq : activeBaseStepIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
       unfold activeBaseStepIntegrand
-      rw [dif_neg hk]
+      rw [dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -217,7 +217,7 @@ theorem measurable_activeDisplacementIntegrand
           StoppedAttempt.point attempt k omega‖ ^ 2 := by
       funext omega
       unfold activeDisplacementIntegrand
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
     rw [heq]
     exact (((StoppedAttempt.measurable_point attempt (k + 1)).sub
       (StoppedAttempt.measurable_point attempt k)).norm.pow_const 2)
@@ -225,7 +225,7 @@ theorem measurable_activeDisplacementIntegrand
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
       unfold activeDisplacementIntegrand
-      rw [dif_neg hk]
+      rw [dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -255,7 +255,7 @@ theorem sumActiveBaseStepIntegrand_le
       activeBaseStepIntegrand attempt k omega ≤ (params.delta : ℝ) ^ 2 := by
     have hklt : k < K := Finset.mem_range.mp hk
     unfold activeBaseStepIntegrand
-    rw [dif_pos hklt]
+    rw [dite_eq_left hklt]
     exact (sq_le_sq₀ (norm_nonneg _)
       (NNReal.coe_nonneg params.delta)).2
       (norm_stoppedBaseStep_le attempt k omega)
@@ -276,7 +276,7 @@ theorem activeBaseStepIntegrand_eq_canonical
     activeBaseStepIntegrand attempt k omega =
       ‖canonicalActiveBaseStepAt h oracle params Q B b k
           (a, attempt.batch k omega)‖ ^ 2 := by
-  rw [activeBaseStepIntegrand, dif_pos hk,
+  rw [activeBaseStepIntegrand, dite_eq_left hk,
     StoppedAttempt.activeState_baseStep_eq_baseStep attempt k omega hk a ha]
 
 /-- On an active in-horizon state, the finite
@@ -291,7 +291,7 @@ theorem activeGradientErrorIntegrand_eq_canonical
       ‖SPIDER.clip h.gradientBound
           (canonicalRawEstimateAt oracle Q B b k a.1
             (attempt.batch k omega)) - gradient f a.1.1‖ ^ 2 := by
-  rw [activeGradientErrorIntegrand, dif_pos hk, ha]
+  rw [activeGradientErrorIntegrand, dite_eq_left hk, ha]
   rfl
 
 /-- Every in-horizon stopped corrected displacement
@@ -309,7 +309,7 @@ theorem norm_stoppedPointDisplacement_le
       positivity
     exact add_nonneg (by norm_num)
       (mul_nonneg hstepConstantNonneg (NNReal.coe_nonneg params.delta))
-  rw [StoppedAttempt.point, dif_pos hk]
+  rw [StoppedAttempt.point, dite_eq_left hk]
   cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega with
   | inl inactive =>
       unfold StoppedAttempt.paddedPointTransition
@@ -602,7 +602,7 @@ theorem norm_pointDisplacement_le_scaledBaseStep
       positivity
     exact add_nonneg (by norm_num)
       (mul_nonneg hstepConstantNonneg (NNReal.coe_nonneg params.delta))
-  rw [StoppedAttempt.point, dif_pos hk]
+  rw [StoppedAttempt.point, dite_eq_left hk]
   cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega with
   | inl inactive =>
       unfold StoppedAttempt.paddedPointTransition

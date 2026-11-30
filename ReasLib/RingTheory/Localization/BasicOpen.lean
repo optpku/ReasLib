@@ -114,7 +114,7 @@ theorem awayToAwayAlgHom_unique
       phi (algebraMap R (Localization.Away f) r) =
         algebraMap R (Localization.Away g) r) :
     phi = awayToAwayAlgHom f g h := by
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply IsLocalization.ringHom_ext (Submonoid.powers f)
   ext r
   simpa using hphi r
@@ -264,8 +264,7 @@ theorem awayToAwayModuleLinearMap_smul
   let F := awayToAwayAlgHom f g h
   let T := TensorProduct.map F.toLinearMap (LinearMap.id : M →ₗ[R] M)
   have hT (z : TensorProduct R (Localization.Away f) M) : T (r • z) = F r • T z := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul a m => simp [T, TensorProduct.smul_tmul', smul_eq_mul]
     | add a b ha hb => simp [smul_add, ha, hb]
   change (LocalizedModule.equivTensorProduct (Submonoid.powers g) M).symm

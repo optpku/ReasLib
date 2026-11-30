@@ -304,7 +304,9 @@ lemma exists_measurable_subset_measure_eq_top_compl_eq_top
       have hsingleton : ({0} : Set (Fin 2))ᶜ = ({1} : Set (Fin 2)) := by
         ext i
         fin_cases i <;> simp
-      simpa [B0] using congrArg (fun s : Set (Fin 2) ↦ f ⁻¹' s) hsingleton
+      let g : E → Fin 2 := f
+      change g ⁻¹' (({0} : Set (Fin 2))ᶜ) = g ⁻¹' ({1} : Set (Fin 2))
+      exact congrArg (Set.preimage g) hsingleton
     have hdiff : A \ B = A ∩ B0ᶜ := by
       ext y
       constructor

@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Property.Composition
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
 /-!
 # Products of transferred morphism properties of algebraic spaces

@@ -113,7 +113,7 @@ lemma integral_mul_standardLogNormalPDFReal (g : ℝ → ℝ) :
           refine integral_congr_ae ?_
           filter_upwards with y
           have hy : 0 < Real.exp y := Real.exp_pos y
-          rw [standardLogNormalPDFReal, if_pos hy, Real.log_exp]
+          rw [standardLogNormalPDFReal, ite_eq_left hy, Real.log_exp]
           field_simp
 
 /-- The standard log-normal density is integrable on `ℝ`. -/

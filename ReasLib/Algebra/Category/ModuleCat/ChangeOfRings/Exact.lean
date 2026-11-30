@@ -41,7 +41,7 @@ private theorem restrictScalars_map_exact_of_ring (f : R →+* S)
 @[stacks 03B8]
 theorem restrictScalars_exact (f : R →+* S) :
     exactFunctor (ModuleCat.{v} S) (ModuleCat.{v} R) (restrictScalars.{v} f) := by
-  exact ((Functor.exact_tfae (restrictScalars.{v} f)).out 1 3).mp
+  exact ((Functor.exact_tfae (restrictScalars.{v} f)).out 2 4).mp
     (restrictScalars_map_exact_of_ring f)
 
 /-- Restriction of scalars along a homomorphism of arbitrary rings preserves finite limits. -/

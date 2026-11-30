@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Moments.Variance
 public import ReasLib.Probability.Expectation
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -76,13 +77,13 @@ theorem aemeasurable_rowSum (A : RealRandomVariableArray Ω) (μ : Measure Ω) (
 noncomputable abbrev rowSumLaw
     (A : RealRandomVariableArray Ω) (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ) :
     ProbabilityMeasure ℝ :=
-  ProbabilityMeasure.map ⟨μ, inferInstance⟩ (A.aemeasurable_rowSum μ n)
+  ProbabilityMeasure.mapAEMeasurable ⟨μ, inferInstance⟩ (A.aemeasurable_rowSum μ n)
 
 /-- The row-sum law is the pushforward of the underlying probability measure along the row sum. -/
 theorem rowSumLaw_toMeasure
     (A : RealRandomVariableArray Ω) (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ) :
     (A.rowSumLaw μ n : Measure ℝ) = Measure.map (A.rowSum n) μ := by
-  exact ProbabilityMeasure.toMeasure_map ⟨μ, inferInstance⟩ (A.aemeasurable_rowSum μ n)
+  exact rfl
 
 /-- A real random-variable array is independent if every row is an independent finite family. -/
 class IsIndependent (A : RealRandomVariableArray Ω) (μ : Measure Ω) : Prop where

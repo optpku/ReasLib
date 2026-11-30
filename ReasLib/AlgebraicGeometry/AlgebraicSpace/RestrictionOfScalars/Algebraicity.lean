@@ -32,18 +32,18 @@ namespace Pair
 
 /-- Restriction-of-scalars pairs over a test scheme form a small type. -/
 theorem small {S : Scheme.{u}} {X Z B : AlgebraicSpace S} (f : X ⟶ Z)
-    (g : Z ⟶ B) (T : Over S) : Small.{u} (Pair f g T) :=
+    (g : Z ⟶ B) (T : Over S) : Small.{u} (RestrictScalars.Pair.over f g T) :=
   small_map sigmaEquiv
 
 /-- A model in the base universe for the type of restriction-of-scalars pairs. -/
 def smallType {S : Scheme.{u}} {X Z B : AlgebraicSpace S} (f : X ⟶ Z)
     (g : Z ⟶ B) (T : Over S) : Type u :=
-  @Shrink.{u} (Pair f g T) (small f g T)
+  @Shrink.{u} (RestrictScalars.Pair.over f g T) (small f g T)
 
 /-- Restriction-of-scalars pairs are equivalent to their small model. -/
 def smallEquiv {S : Scheme.{u}} {X Z B : AlgebraicSpace S} (f : X ⟶ Z)
-    (g : Z ⟶ B) (T : Over S) : Pair f g T ≃ smallType f g T :=
-  @equivShrink.{u} (Pair f g T) (small f g T)
+    (g : Z ⟶ B) (T : Over S) : RestrictScalars.Pair.over f g T ≃ smallType f g T :=
+  @equivShrink.{u} (RestrictScalars.Pair.over f g T) (small f g T)
 
 end Pair
 

@@ -126,11 +126,11 @@ private lemma measurable_canonicalRawEstimateAt
       PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.2 i) :=
     (measurable_pi_apply i).comp measurable_snd
   by_cases hrefresh : k % Q = 0
-  · simp only [canonicalRawEstimateAt, if_pos hrefresh]
+  · simp only [canonicalRawEstimateAt, ite_eq_left hrefresh]
     exact (Finset.measurable_sum (Finset.range B) fun i _ ↦
       oracle.measurable_sampleGradient.comp
         (hpoint.prodMk (hsample i))).const_smul ((B : ℝ)⁻¹)
-  · simp only [canonicalRawEstimateAt, if_neg hrefresh]
+  · simp only [canonicalRawEstimateAt, ite_eq_right hrefresh]
     exact hpreviousRaw.add
       ((Finset.measurable_sum (Finset.range b) fun i _ ↦
         (oracle.measurable_sampleGradient.comp
@@ -321,9 +321,9 @@ lemma measurable_preBatchState
       let restrictHistory : (Fin (k + 1) → ℕ → Ξ) → Fin k → ℕ → Ξ :=
         fun samples t i ↦ samples t.castSucc i
       have hrestrictHistory : Measurable restrictHistory := by
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro t
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro i
         exact (measurable_pi_apply i).comp (measurable_pi_apply t.castSucc)
       have hstate : Measurable (fun samples ↦
@@ -348,9 +348,9 @@ canonical coordinate batches with time index below `k`. -/
 measurable. -/
 lemma measurable_sampleHistory (k : ℕ) :
     Measurable (sampleHistory (Ξ := Ξ) k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro t
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_pi_apply ((t : ℕ), i)
 
@@ -362,7 +362,7 @@ row of the canonical coordinate array. -/
 /-- Every fresh canonical sample batch is measurable. -/
 lemma measurable_sampleBatch (k : ℕ) :
     Measurable (sampleBatch (Ξ := Ξ) k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_pi_apply (k, i)
 
@@ -468,16 +468,16 @@ private lemma canonicalRawEstimate_eq_rawEstimate
         (sample (Ξ := Ξ)) Q B b k omega := by
   induction k with
   | zero =>
-      simp only [canonicalRawEstimateAt, Nat.zero_mod, if_true,
+      simp only [canonicalRawEstimateAt, Nat.zero_mod, ite_true,
         SPIDER.rawEstimate, point, state, sampleBatch, sample,
         preBatchState, Function.comp_apply]
   | succ k ih =>
       by_cases hrefresh : (k + 1) % Q = 0
-      · rw [canonicalRawEstimateAt, if_pos hrefresh,
+      · rw [canonicalRawEstimateAt, ite_eq_left hrefresh,
           SPIDER.rawEstimate_of_refresh oracle (point h oracle x₀ multiplier₀ coeff params Q B b)
             (sample (Ξ := Ξ)) Q B b (k + 1) omega hrefresh]
         rfl
-      · rw [canonicalRawEstimateAt, if_neg hrefresh,
+      · rw [canonicalRawEstimateAt, ite_eq_right hrefresh,
           SPIDER.rawEstimate_of_update oracle (point h oracle x₀ multiplier₀ coeff params Q B b)
             (sample (Ξ := Ξ)) Q B b k omega hrefresh]
         have ihState :
@@ -520,10 +520,10 @@ private lemma previousRawEstimate_eq
   cases k with
   | zero =>
       simp only [previousRawEstimate, state,
-        preBatchState, Function.comp_apply, if_true]
+        preBatchState, Function.comp_apply, ite_true]
   | succ k =>
       rw [previousRawEstimate, state_succ]
-      simp only [transition, Nat.succ_ne_zero, if_false,
+      simp only [transition, Nat.succ_ne_zero, ite_false,
         Nat.add_sub_cancel]
       exact canonicalRawEstimate_eq_rawEstimate (x₀ := x₀) (multiplier₀ := multiplier₀) k omega
 
@@ -647,14 +647,14 @@ private lemma measurable_rawEstimate
               (measurable_sample (Ξ := Ξ) 0 i))).const_smul ((B : ℝ)⁻¹)
   | succ k ih =>
       by_cases hrefresh : (k + 1) % Q = 0
-      · simp only [SPIDER.rawEstimate, if_pos hrefresh]
+      · simp only [SPIDER.rawEstimate, ite_eq_left hrefresh]
         exact (Finset.measurable_sum (Finset.range B) fun i _ ↦
           oracle.measurable_sampleGradient.comp
             ((measurable_point (h := h) (oracle := oracle) (x₀ := x₀)
               (multiplier₀ := multiplier₀) (coeff := coeff) (params := params)
               (Q := Q) (B := B) (b := b) hc (k + 1)).prodMk
                 (measurable_sample (Ξ := Ξ) (k + 1) i))).const_smul ((B : ℝ)⁻¹)
-      · simp only [SPIDER.rawEstimate, if_neg hrefresh]
+      · simp only [SPIDER.rawEstimate, ite_eq_right hrefresh]
         exact ih.add
           ((Finset.measurable_sum (Finset.range b) fun i _ ↦
             (oracle.measurable_sampleGradient.comp
@@ -708,8 +708,8 @@ lemma past_current_disjoint (k : ℕ) :
     Disjoint (pastSampleIndexSet k) (currentSampleIndexSet k) := by
   rw [Set.disjoint_left]
   rintro ⟨t, i⟩ htPast htCurrent
-  simp only [pastSampleIndexSet, Set.mem_setOf_eq] at htPast
-  simp only [currentSampleIndexSet, Set.mem_setOf_eq] at htCurrent
+  simp only [pastSampleIndexSet, Set.mem_ofPred_eq] at htPast
+  simp only [currentSampleIndexSet, Set.mem_ofPred_eq] at htCurrent
   omega
 
 /-- The past sigma-algebra is generated by all
@@ -737,7 +737,7 @@ lemma measurable_sampleHistory_past (k : ℕ) :
   apply iSup_le
   intro i
   have hmem : ((t : ℕ), i) ∈ pastSampleIndexSet k := by
-    simp only [pastSampleIndexSet, Set.mem_setOf_eq]
+    simp only [pastSampleIndexSet, Set.mem_ofPred_eq]
     exact t.isLt
   unfold sampleHistory pastSampleSigma sampleCoordinateSigma sample
   exact le_iSup_of_le ((t : ℕ), i) (le_iSup_of_le hmem le_rfl)
@@ -752,7 +752,7 @@ lemma measurable_sampleBatch_current (k : ℕ) :
   apply iSup_le
   intro i
   have hmem : (k, i) ∈ currentSampleIndexSet k := by
-    simp only [currentSampleIndexSet, Set.mem_setOf_eq]
+    simp only [currentSampleIndexSet, Set.mem_ofPred_eq]
   unfold sampleBatch currentSampleSigma sampleCoordinateSigma sample
   exact le_iSup_of_le (k, i) (le_iSup_of_le hmem le_rfl)
 

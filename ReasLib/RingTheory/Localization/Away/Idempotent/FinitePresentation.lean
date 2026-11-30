@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.RingTheory.Ideal.Pure
 public import Mathlib.RingTheory.TotallySplit
 public import ReasLib.RingTheory.Localization.Away.Idempotent
+import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
@@ -221,11 +221,11 @@ private lemma eLpNorm_integerTranslateAverage_sub_le {p : NNReal} [Fact (1 < p)]
         = ENNReal.ofReal
             ‖hcesaroSub.toLp (integerTranslateAverage (fun x ↦ f x - g x) n)‖ := by
       rw [integerTranslateAverage_sub, Lp.norm_toLp]
-      exact (ENNReal.ofReal_toReal hcesaroSub.2.ne).symm
+      exact (ENNReal.ofReal_toReal hcesaroSub.eLpNorm_ne_top).symm
     _ ≤ ENNReal.ofReal ‖hsub.toLp (fun x ↦ f x - g x)‖ := hcontract
     _ = eLpNorm (f - g) (p : ℝ≥0∞) volume := by
       rw [Lp.norm_toLp]
-      exact ENNReal.ofReal_toReal hsub.2.ne
+      exact ENNReal.ofReal_toReal hsub.eLpNorm_ne_top
 
 /-- If `tsupport g ⊆ Icc a b` and `b - a` is strictly smaller than the
 integer `N`, then among the translates `g (x + k)` there are at most `N` nonzero values. -/

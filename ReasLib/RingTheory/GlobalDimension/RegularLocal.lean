@@ -15,6 +15,9 @@ public import ReasLib.RingTheory.GlobalDimension.Localization
 public import ReasLib.RingTheory.GlobalDimension.ResidueField
 public import ReasLib.RingTheory.RegularLocalRing.GlobalDimension
 
+import Mathlib.Algebra.Module.SpanRankOperations
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+
 /-!
 # Regular local rings and global dimension
 

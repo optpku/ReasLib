@@ -5,7 +5,7 @@ public import ReasLib.Probability.Process.Filtration
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
-import Mathlib.Data.Finite.Prod
+import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fin.Tuple.Basic
 
 public section
@@ -149,9 +149,9 @@ lemma innovationHistory_measurable
     {D : Fin T → Ω → {x : ℝ // x = -1 ∨ x = 1}}
     (hD : ∀ n, Measurable (D n)) (n : ℕ) (hn : n ≤ T) :
     Measurable (innovationHistory (T := T) D n hn) := by
-  simpa [innovationHistory] using
-    measurable_pi_lambda (innovationHistory (T := T) D n hn) fun i ↦
-      hD ⟨i.1, lt_of_lt_of_le i.2 hn⟩
+  refine Measurable.of_eval ?_
+  intro i
+  simpa only [innovationHistory] using hD ⟨i.1, lt_of_lt_of_le i.2 hn⟩
 
 /-- A function factoring through a finite-valued history map has finite
 range. -/
@@ -169,20 +169,14 @@ the generated filtration at the same time. -/
 lemma priceHistory_measurable (hBinary : IsBinaryModel X) (n : ℕ) (hn : n ≤ T) :
     Measurable[generatedFiltration X hBinary.isStochasticProcess
       ⟨n, lt_of_le_of_lt hn (Nat.lt_succ_self T)⟩] (priceHistory (X := X) n hn) := by
-  exact @measurable_pi_lambda Ω (Fin n) (fun _ : Fin n => ℝ)
-    (generatedFiltration X hBinary.isStochasticProcess
-      ⟨n, lt_of_le_of_lt hn (Nat.lt_succ_self T)⟩) (fun _ => inferInstance)
-    (priceHistory (X := X) n hn) fun i ↦ by
-      simpa [priceHistory] using
-        (comap_measurable (X ⟨i.1 + 1,
-          lt_of_lt_of_le (Nat.succ_lt_succ i.2) (Nat.succ_le_succ hn)⟩)).mono
-          (by
-            rw [generatedFiltration_apply]
-            refine le_iSup_of_le ⟨i.1 + 1,
-              lt_of_lt_of_le (Nat.succ_lt_succ i.2) (Nat.succ_le_succ hn)⟩ ?_
-            refine le_iSup_of_le ?_ le_rfl
-            exact Nat.succ_le_of_lt i.2)
-          le_rfl
+  change Measurable[generatedFiltrationSpace X
+    ⟨n, lt_of_le_of_lt hn (Nat.lt_succ_self T)⟩] (priceHistory (X := X) n hn)
+  rw [@measurable_pi_iff]
+  intro i
+  refine Measurable.of_comap_le ?_
+  refine le_iSup_of_le ⟨i.1 + 1,
+    lt_of_lt_of_le (Nat.succ_lt_succ i.2) (Nat.succ_le_succ hn)⟩ ?_
+  exact le_iSup_of_le (Nat.succ_le_of_lt i.2) le_rfl
 
 /-- Every coordinate up to time `n` is measurable with respect to the
 length-`n` price history. -/
@@ -191,7 +185,8 @@ lemma generatedFiltration_le_comap_priceHistory (hBinary : IsBinaryModel X) (n :
       ⟨n, lt_of_le_of_lt hn (Nat.lt_succ_self T)⟩ ≤
       MeasurableSpace.comap (priceHistory (X := X) n hn) inferInstance := by
   obtain ⟨x0, hX0, -, -, -, -⟩ := IsBinaryModel.exists_representation hBinary
-  rw [generatedFiltration_apply]
+  change generatedFiltrationSpace X ⟨n, lt_of_le_of_lt hn (Nat.lt_succ_self T)⟩ ≤
+    MeasurableSpace.comap (priceHistory (X := X) n hn) inferInstance
   refine iSup₂_le fun s hs ↦ ?_
   rw [← measurable_iff_comap_le]
   obtain rfl | ⟨j, rfl⟩ := Fin.eq_zero_or_eq_succ s

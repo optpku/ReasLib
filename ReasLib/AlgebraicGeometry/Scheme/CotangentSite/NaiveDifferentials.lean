@@ -28,7 +28,6 @@ raw values at individual diagrams.
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
-open PresheafOfModules.DifferentialsConstruction
 open SheafOfModules.RingedSite
 
 noncomputable section

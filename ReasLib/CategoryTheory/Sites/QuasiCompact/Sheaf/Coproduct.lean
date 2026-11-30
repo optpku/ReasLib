@@ -85,9 +85,9 @@ theorem sigmaDesc_iff_presheaf_of_small.{wι}
       rw [Sheaf.sheafifyCocone_ι_app_val]
       change (Sigma.ι (fun i ↦ (X i).obj) i ≫ toSheafify J Q) ≫ g.hom = _
       rw [Category.assoc, fac]
-      exact Sigma.ι_desc (fun i ↦ (α i).hom) i
+      exact Sigma.ι_comp_desc (fun i ↦ (α i).hom) i
     rw [← Category.assoc, IsColimit.comp_coconePointUniqueUpToIso_hom]
-    exact (Sigma.ι_desc α i).trans hi.symm
+    exact (Sigma.ι_comp_desc α i).trans hi.symm
   change Presheaf.IsLocallySurjective J (Sigma.desc α).hom ↔ _
   calc
     Presheaf.IsLocallySurjective J (Sigma.desc α).hom ↔
@@ -131,7 +131,7 @@ theorem sigmaDesc_pullbackSnd
   have hxx : (α i).hom.app (op V) x =
       q.hom.app (op V) (F.obj.map f.op s) := by
     have hfac := ConcreteCategory.congr_hom
-      (NatTrans.congr_app (Sigma.ι_desc (fun i ↦ (α i).hom) i) (op V)) x
+      (NatTrans.congr_app (Sigma.ι_comp_desc (fun i ↦ (α i).hom) i) (op V)) x
     change _ = q.hom.app (op V) (F.obj.map f.op s)
     change ((Sigma.ι (fun i ↦ (X i).obj) i ≫ p).app (op V)) x = _ at hfac
     rw [NatTrans.comp_app, types_comp_apply] at hfac
@@ -142,7 +142,7 @@ theorem sigmaDesc_pullbackSnd
   obtain ⟨z, hz₁, hz₂⟩ := Types.exists_of_isPullback hp x (F.obj.map f.op s) hxx
   refine ⟨(Sigma.ι (fun i ↦ (pullback (α i) q).obj) i).app (op V) z, ?_⟩
   have hfac := ConcreteCategory.congr_hom
-    (NatTrans.congr_app (Sigma.ι_desc
+    (NatTrans.congr_app (Sigma.ι_comp_desc
       (fun i ↦ (pullback.snd (α i) q).hom) i) (op V)) z
   rw [NatTrans.comp_app, types_comp_apply] at hfac
   exact hfac.trans hz₂

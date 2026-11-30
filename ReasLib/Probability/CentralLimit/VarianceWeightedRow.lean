@@ -97,7 +97,7 @@ private lemma varianceWeightedRowMeasure_real_univ
     varianceWeightedRowMeasure_tail_eq (A := A) (P := P) (-1) n
   have hUniv : {x : ℝ | (-1 : ℝ) < |x|} = Set.univ := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     linarith [abs_nonneg x]
   rw [hUniv] at hTail
   -- Proof comment: evaluating the tail identity at `ε = -1` turns the tail set into all of
@@ -111,7 +111,7 @@ private lemma varianceWeightedRowMeasure_real_univ
           refine Finset.sum_congr rfl fun i _ ↦ ?_
           have hAll : {ω : Ω | (-1 : ℝ) < |A n i ω|} = Set.univ := by
             ext ω
-            simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+            simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
             linarith [abs_nonneg (A n i ω)]
           simp [hAll]
     _ = ∑ i : Fin (A.rowLength n), Var[A n i; P] := by

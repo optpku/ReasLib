@@ -29,9 +29,9 @@ theorem CoefficientRow.coefficient_eq_getD (row : CoefficientRow) (p : List ℤ)
     (h : RowRepresents row p) (j : ℕ) : row.coefficient j = p.getD j 0 := by
   unfold CoefficientRow.coefficient
   by_cases hj : j < row.size
-  · rw [if_pos hj, LookupTree.get_eq_getD_flattenElements row.values h.1 j
+  · rw [ite_eq_left hj, LookupTree.get_eq_getD_flattenElements row.values h.1 j
       (by rw [h.2.1, ← h.2.2]; exact hj), h.2.1]
-  · rw [if_neg hj]
+  · rw [ite_eq_right hj]
     exact (List.getD_eq_default p 0 (by rw [← h.2.2]; omega)).symm
 
 /-- Two trees represent the same rows when corresponding leaves satisfy

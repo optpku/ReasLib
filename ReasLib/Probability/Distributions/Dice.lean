@@ -5,6 +5,7 @@ public import ReasLib.Probability.Independence.SymmetricDifference
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.UniformOn
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Probability.BorelCantelli
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FinCases
@@ -24,7 +25,7 @@ abbrev TwoRolls := Die × Die
 
 /-- The uniform law of a single fair die roll. -/
 noncomputable abbrev dieMeasure : Measure Die :=
-  (PMF.uniformOfFintype Die).toMeasure
+  (PMF.uniformOnFintype Die).toMeasure
 
 /-- The law of two independent fair die rolls. -/
 noncomputable abbrev twoRollMeasure : Measure TwoRolls :=
@@ -67,7 +68,7 @@ theorem oddSum_indep_firstRollAtMostThree :
   have hodd : oddSumEvent = (oddFaces ×ˢ oddFacesᶜ) ∪ (oddFacesᶜ ×ˢ oddFaces) := by
     ext ω
     rw [hcompl]
-    simp only [oddSumEvent, oddFaces, evenFaces, Set.mem_setOf_eq, Set.mem_union, Set.mem_prod]
+    simp only [oddSumEvent, oddFaces, evenFaces, mem_ofPred_eq, Set.mem_union, Set.mem_prod]
     rw [Nat.odd_add, ← Nat.not_odd_iff_even, ← Nat.not_odd_iff_even]
     tauto
   have hoddCard : Fintype.card oddFaces = 3 := by
@@ -79,8 +80,8 @@ theorem oddSum_indep_firstRollAtMostThree :
     rw [Fintype.card_subtype (fun i : Die ↦ Even (i : ℕ))]
     decide
   have hbalance : dieMeasure oddFaces = dieMeasure oddFacesᶜ := by
-    rw [hcompl, PMF.toMeasure_uniformOfFintype_apply oddFaces (by simp),
-      PMF.toMeasure_uniformOfFintype_apply evenFaces (by simp), hoddCard, hevenCard]
+    rw [hcompl, PMF.toMeasure_uniformOnFintype_apply oddFaces (by simp),
+      PMF.toMeasure_uniformOnFintype_apply evenFaces (by simp), hoddCard, hevenCard]
   rw [hodd]
   change IndepSet _ (Prod.fst ⁻¹' smallFaces) (dieMeasure.prod dieMeasure)
   exact indepSet_xor_prod_fst_preimage oddFaces smallFaces oddFaces
@@ -665,7 +666,7 @@ theorem measurableSet_sixEvent (n : ℕ) : MeasurableSet (sixEvent n) :=
 /-- The events that the `n`th roll is a six form an independent family under the fair-die product
 measure. -/
 theorem iIndepSet_sixEvent : iIndepSet sixEvent infiniteRollMeasure :=
-  iIndepSet_eval_preimage_infinitePi_toMeasure (PMF.uniformOfFintype Die) (fun _ ↦ {sixFace})
+  iIndepSet_eval_preimage_infinitePi_toMeasure (PMF.uniformOnFintype Die) (fun _ ↦ {sixFace})
 
 /-- The sum of the probabilities of the coordinate-six events diverges. -/
 theorem tsum_measure_sixEvent_eq_top :

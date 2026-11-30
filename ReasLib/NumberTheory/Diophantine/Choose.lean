@@ -40,13 +40,13 @@ namespace ExpDioph
 theorem of_choose (n k r : ExpTerm α) :
     ExpDioph {v : α → ℕ | (n.eval v).choose (k.eval v) = r.eval v} := by
   refine (of_eq (s := ExpTerm.chooseTerm n k) (t := r)).congr fun v => ?_
-  simp [Set.mem_setOf_eq]
+  simp [Set.mem_ofPred_eq]
 
 /-- The binary submask relation on evaluated exponential terms is exponential Diophantine. -/
 theorem of_isBinarySubmask (a b : ExpTerm α) :
     ExpDioph {v : α → ℕ | Nat.IsBinarySubmask (a.eval v) (b.eval v)} := by
   refine (of_eq (s := .mod (ExpTerm.chooseTerm b a) (.const 2)) (t := .const 1)).congr fun v => ?_
-  simp only [Set.mem_setOf_eq, ExpTerm.eval, ExpTerm.eval_chooseTerm]
+  simp only [Set.mem_ofPred_eq, ExpTerm.eval, ExpTerm.eval_chooseTerm]
   rw [Nat.isBinarySubmask_iff_odd_choose, Nat.odd_iff]
 
 end ExpDioph

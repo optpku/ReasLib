@@ -14,7 +14,7 @@ theorem gauge_coordinateCube {ι : Type*} [Fintype ι] :
       Metric.closedBall (0 : ι → ℝ) 1 := by
     ext x
     rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
-    simp only [Set.mem_setOf_eq, Real.norm_eq_abs, abs_le]
+    simp only [Set.mem_ofPred_eq, Real.norm_eq_abs, abs_le]
   rw [hcube]
   funext x
   rw [gauge_closedBall zero_le_one, div_one, pi_norm_eq_sSup_abs]

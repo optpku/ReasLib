@@ -37,7 +37,7 @@ private theorem inverseSection_left {R : Type u} [Ring R]
     Function.LeftInverse (inverseSection f) f := by
   intro x
   dsimp [inverseSection]
-  rw [dif_pos ⟨x, rfl⟩]
+  rw [dite_eq_left ⟨x, rfl⟩]
   exact hf.1 (Exists.choose_spec (⟨x, rfl⟩ : ∃ y, f y = f x))
 
 private theorem inverseSection_right {R : Type u} [Ring R]
@@ -45,7 +45,7 @@ private theorem inverseSection_right {R : Type u} [Ring R]
     Function.RightInverse (inverseSection f) f := by
   intro y
   dsimp [inverseSection]
-  rw [dif_pos (hf.2 y)]
+  rw [dite_eq_left (hf.2 y)]
   exact Exists.choose_spec (hf.2 y)
 
 private def inverseModuleHom {C : Type (u + 1)} [Category.{u} C]
@@ -62,8 +62,10 @@ private def inverseModuleHom {C : Type (u + 1)} [Category.{u} C]
         apply (hf y).1
         change (f.val.app y) (inverseSection (f.val.app y) ((N.val.map a) s)) =
           (f.val.app y) ((M.val.map a) (inverseSection (f.val.app x) s))
-        rw [inverseSection_right _ (hf y)]
-        rw [PresheafOfModules.naturality_apply]
-        rw [inverseSection_right _ (hf x)] }
+        refine Eq.trans (inverseSection_right (f.val.app y) (hf y) ((N.val.map a) s)) ?_
+        refine Eq.trans (congrArg (fun t : N.val.obj x => (N.val.map a) t)
+          (inverseSection_right (f.val.app x) (hf x) s)).symm ?_
+        exact (PresheafOfModules.naturality_apply f.val a
+          (inverseSection (f.val.app x) s)).symm }
 
 end AlgebraicGeometry.GroupoidsOver

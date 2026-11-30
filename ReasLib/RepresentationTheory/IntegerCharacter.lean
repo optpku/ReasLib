@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Int.Order.Units
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Module.Pi
@@ -25,7 +25,7 @@ namespace IntegerCharacter
 def invariantsAddSubgroup {G : Type u} [Group G] [Finite G]
     {A : AddCommGrpCat.{u + 1}} (σ : G →* Aut A) (χ : G →* ℤˣ) :
     AddSubgroup A where
-  carrier := { a | ∀ g : G, (σ g).hom a = ((χ g : ℤˣ) : ℤ) • a }
+  carrier := { a | ∀ g : G, (σ g).asIso.hom a = ((χ g : ℤˣ) : ℤ) • a }
   zero_mem' := by
     intro g
     simp only [map_zero, zsmul_zero]
@@ -52,7 +52,7 @@ noncomputable def inclusion {G : Type u} [Group G] [Finite G]
 theorem mem_invariants {G : Type u} [Group G] [Finite G]
     {A : AddCommGrpCat.{u + 1}} (σ : G →* Aut A) (χ : G →* ℤˣ) (a : A) :
     a ∈ invariantsAddSubgroup σ χ ↔
-      ∀ g : G, (σ g).hom a = ((χ g : ℤˣ) : ℤ) • a := Iff.rfl
+      ∀ g : G, (σ g).asIso.hom a = ((χ g : ℤˣ) : ℤ) • a := Iff.rfl
 
 section Regular
 variable {G : Type u} [Group G] (χ : G →* ℤˣ)

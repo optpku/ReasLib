@@ -49,14 +49,14 @@ noncomputable def unitComparisonApp (X : Cᵒᵖ) :
 
 /-- The sectionwise lax-monoidal comparison for restriction of scalars. -/
 noncomputable def tensorComparisonApp (X : Cᵒᵖ) :
-    (PresheafOfModules.Monoidal.tensorObj
+    (PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := O)
       ((PresheafOfModules.restrictScalars
         (PresheafOfModules.presheafStructureMap b)).obj F)
       ((PresheafOfModules.restrictScalars
         (PresheafOfModules.presheafStructureMap b)).obj G)).obj X ⟶
       ((PresheafOfModules.restrictScalars
         (PresheafOfModules.presheafStructureMap b)).obj
-        (PresheafOfModules.Monoidal.tensorObj F G)).obj X :=
+        (PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := O') F G)).obj X :=
   μ (ModuleCat.restrictScalars (b.app X).hom) (F.obj X) (G.obj X)
 
 end PresheafOfModules.Restriction

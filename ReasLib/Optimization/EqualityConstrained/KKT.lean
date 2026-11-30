@@ -231,7 +231,7 @@ theorem stationarityExtension_eq
     stationarityExtension h z = stationarity f c z.1 z.2 := by
   classical
   have hzPair : z ∈ regularityPairRegion h := hz
-  simp only [stationarityExtension, Set.piecewise, if_pos hzPair]
+  simp only [stationarityExtension, Set.piecewise, ite_eq_left hzPair]
 
 /-- The zero extension of stationarity is globally measurable. -/
 theorem measurable_stationarityExtension
@@ -264,7 +264,7 @@ theorem residualExtension_eq
     residualExtension h z = residual f c z.1 z.2 := by
   classical
   have hzPair : z ∈ regularityPairRegion h := hz
-  simp only [residualExtension, Set.piecewise, if_pos hzPair]
+  simp only [residualExtension, Set.piecewise, ite_eq_left hzPair]
 
 /-- The zero extension of the aggregate KKT residual is globally measurable. -/
 theorem measurable_residualExtension

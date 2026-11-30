@@ -40,7 +40,7 @@ theorem mirrorCProblemFunctionalHalfSquaredNormApply
         rw [Pi.smul_apply, smul_eq_mul]
         ring
       · ext y
-        simp [ContinuousLinearMap.smul_apply, InnerProductSpace.toDualMap_apply_apply]
+        simp [smul_apply, InnerProductSpace.toDualMap_apply_apply]
     exact hfd.fderiv
   rw [hderiv, InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDualMap_apply_apply,
     inner_sub_left, real_inner_smul_left]

@@ -43,7 +43,7 @@ theorem neg_iteratedFDeriv_two_mem
   have hcontAt : ContDiffAt ℝ 3 ξ x :=
     hξ.contDiffOn.contDiffAt (isOpen_interior.mem_nhds hx)
   have hcontAt₂ : ContDiffAt ℝ 2 ξ x :=
-    hcontAt.of_le (WithTop.coe_le_coe.mpr (ENat.coe_le_coe.mpr (by decide : (2 : ℕ) ≤ 3)))
+    hcontAt.of_le (WithTop.coe_le_coe.mpr (ENat.natCast_le_natCast.mpr (by decide : (2 : ℕ) ≤ 3)))
   rw [← iteratedFDerivWithin_eq_iteratedFDeriv isOpen_interior.uniqueDiffOn hcontAt₂ hx]
   exact hξ.neg_second_directional_derivative_mem hx h
 

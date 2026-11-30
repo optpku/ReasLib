@@ -2,7 +2,7 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap

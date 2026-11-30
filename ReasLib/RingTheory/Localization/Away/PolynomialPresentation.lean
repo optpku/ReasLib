@@ -169,7 +169,24 @@ noncomputable def forward
   let t : B := algebraMap (Polynomial A) B X
   let p : Polynomial B := Polynomial.map (algebraMap A B) Φ - C t
   IsLocalization.Away.liftAlgHom (C π * X + 1)
+    (f := Polynomial.aeval (AdjoinRoot.root p))
     (targetUnit π ℓ hℓ_pos Φ hΦ_shape).isUnit
+
+private theorem forward_apply_X
+    {A : Type u} [CommRing A] (π : A) (ℓ : ℕ) (hℓ_pos : 0 < ℓ) (Φ : Polynomial A)
+    (hΦ_shape : (C π * X + 1) ^ ℓ - 1 = C (π ^ ℓ) * Φ) :
+    let B : Type u := Localization.Away (C (π ^ ℓ) * X + 1)
+    let t : B := algebraMap (Polynomial A) B X
+    let p : Polynomial B := Polynomial.map (algebraMap A B) Φ - C t
+    (forward π ℓ hℓ_pos Φ hΦ_shape)
+        (algebraMap (Polynomial A) (Localization.Away (C π * X + 1)) X) =
+      AdjoinRoot.root p := by
+  let B : Type u := Localization.Away (C (π ^ ℓ) * X + 1)
+  let t : B := algebraMap (Polynomial A) B X
+  let p : Polynomial B := Polynomial.map (algebraMap A B) Φ - C t
+  exact (IsLocalization.Away.lift_eq (S := Localization.Away (C π * X + 1))
+    (g := (Polynomial.aeval (AdjoinRoot.root p)).toRingHom) (C π * X + 1)
+    (targetUnit π ℓ hℓ_pos Φ hΦ_shape).isUnit X).trans (Polynomial.aeval_X _)
 
 /-- The coefficient algebra map sends the localized variable to `Φ(s)`. -/
 public noncomputable def baseMap
@@ -181,6 +198,7 @@ public noncomputable def baseMap
   let B : Type u := Localization.Away (C (π ^ ℓ) * X + 1)
   let G : Type u := Localization.Away (C π * X + 1)
   IsLocalization.Away.liftAlgHom (C (π ^ ℓ) * X + 1)
+    (f := Polynomial.aeval (Polynomial.aeval (algebraMap (Polynomial A) G X) Φ))
     (baseUnit π ℓ Φ hΦ_shape).isUnit
 
 /-- The defining polynomial relation vanishes under the coefficient map and `s`. -/
@@ -230,16 +248,16 @@ private theorem forward_baseMap
   let s : G := algebraMap (Polynomial A) G X
   apply Localization.algHom_ext (Submonoid.powers (C (π ^ ℓ) * X + 1))
   apply Polynomial.algHom_ext
-  simp only [AlgHom.comp_apply, Algebra.algHom, IsScalarTower.toAlgHom_apply]
-  simp only [baseMap, IsLocalization.Away.coe_liftAlgHom, IsLocalization.Away.lift_eq,
-    AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Polynomial.aeval_X]
-  change (forward π ℓ hℓ_pos Φ hΦ_shape) (Polynomial.aeval s Φ) =
+  change (forward π ℓ hℓ_pos Φ hΦ_shape) ((baseMap π ℓ Φ hΦ_shape) t) =
     algebraMap B (AdjoinRoot p) t
-  rw [← Polynomial.aeval_algHom_apply]
-  have hs : (forward π ℓ hℓ_pos Φ hΦ_shape) s = AdjoinRoot.root p := by
-    dsimp only [s, G, p, t, B]
-    simp [forward]
-  rw [hs]
+  have ht : (baseMap π ℓ Φ hΦ_shape) t = Polynomial.aeval s Φ :=
+    (IsLocalization.Away.lift_eq (S := B)
+      (g := (Polynomial.aeval (Polynomial.aeval s Φ)).toRingHom)
+      (C (π ^ ℓ) * X + 1) (baseUnit π ℓ Φ hΦ_shape).isUnit X).trans
+      (Polynomial.aeval_X _)
+  have hs : (forward π ℓ hℓ_pos Φ hΦ_shape) s = AdjoinRoot.root p :=
+    forward_apply_X π ℓ hℓ_pos Φ hΦ_shape
+  rw [ht, ← Polynomial.aeval_algHom_apply, hs]
   exact aeval_root_sub_C Φ t
 
 /-- The forward and backward maps compose to the identity on the quotient. -/
@@ -262,7 +280,9 @@ theorem forward_comp_backward
     intro b
     simpa [backward, Algebra.algHom, p, t, B, AlgHom.id] using
       AlgHom.congr_fun (forward_baseMap π ℓ hℓ_pos Φ hΦ_shape) b
-  · simp [backward, forward, p, t, B, AlgHom.id]
+  · simp only [AlgHom.comp_apply, backward, AdjoinRoot.liftAlgHom_root]
+    change _ = AdjoinRoot.root p
+    exact forward_apply_X π ℓ hℓ_pos Φ hΦ_shape
 
 /-- The backward and forward maps compose to the identity on the localization. -/
 theorem backward_comp_forward
@@ -277,8 +297,10 @@ theorem backward_comp_forward
   dsimp
   apply Localization.algHom_ext (Submonoid.powers (C π * X + 1))
   apply Polynomial.algHom_ext
-  simp [AlgHom.comp_apply, Algebra.algHom, forward, backward,
-    IsLocalization.Away.liftAlgHom_apply]
+  simp only [AlgHom.comp_apply, Algebra.algHom, IsScalarTower.toAlgHom_apply,
+    AlgHom.id_apply]
+  exact (congrArg (backward π ℓ Φ hΦ_shape) (forward_apply_X π ℓ hℓ_pos Φ hΦ_shape)).trans
+    (AdjoinRoot.liftAlgHom_root _ (baseMap π ℓ Φ hΦ_shape) _ (rootRelation π ℓ Φ hΦ_shape))
 
 /-- The polynomial localization is equivalent to the corresponding adjoined-root quotient. -/
 public noncomputable def equiv
@@ -307,8 +329,7 @@ public theorem equiv_apply
     equiv π ℓ hℓ_pos Φ hΦ_shape
         (algebraMap (Polynomial A) (Localization.Away (C π * X + 1)) X) =
       AdjoinRoot.root p := by
-  dsimp
-  simp [equiv, forward]
+  exact forward_apply_X π ℓ hℓ_pos Φ hΦ_shape
 
 /-- The equivalence agrees with the specified coefficient map from the localized base. -/
 public theorem equiv_baseMap

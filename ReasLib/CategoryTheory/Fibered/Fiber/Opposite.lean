@@ -50,20 +50,20 @@ theorem toOp_fromOp {p : F ⥤ C} {U : C} (x : p.op.Fiber (op U)) : toOp (fromOp
 
 /-- The opposite of the underlying isomorphism of a fibre automorphism is vertical. -/
 theorem toOpAut_isHomLift {p : F ⥤ C} {U : C} {x : p.Fiber U} (α : Aut x) :
-    p.op.IsHomLift (𝟙 (op U)) (Iso.op (fiberInclusion.mapIso α)).hom := by
+    p.op.IsHomLift (𝟙 (op U)) (Iso.op (fiberInclusion.mapIso α.asIso)).hom := by
   have opLift {V W : C} {a b : F} {f : V ⟶ W} {φ : a ⟶ b}
       (h : p.IsHomLift f φ) : p.op.IsHomLift f.op φ.op := by
     cases h
     exact IsHomLift.map _
-  exact opLift α.hom.2
+  exact opLift α.asIso.hom.2
 
 /-- The unopposite of the underlying isomorphism of an opposite-fibre automorphism is vertical. -/
 theorem fromOpAut_isHomLift {p : F ⥤ C} {U : C} {y : p.op.Fiber (op U)} (α : Aut y) :
-    p.IsHomLift (𝟙 U) (Iso.unop (fiberInclusion.mapIso α)).hom := by
+    p.IsHomLift (𝟙 U) (Iso.unop (fiberInclusion.mapIso α.asIso)).hom := by
   have unopLift {V W : Cᵒᵖ} {a b : Fᵒᵖ} {f : V ⟶ W} {φ : a ⟶ b}
       (h : p.op.IsHomLift f φ) : p.IsHomLift f.unop φ.unop := by
     cases h
     exact IsHomLift.map _
-  exact unopLift α.hom.2
+  exact unopLift α.asIso.hom.2
 
 end CategoryTheory.Functor.Fiber

@@ -21,7 +21,7 @@ theorem tendsto_exp_neg_nat_mul_zeroIndicator (x : ℝ) (hx : 0 ≤ x) :
   · -- If `x = 0`, every Laplace factor is exactly `1`.
     simp [hx0]
   · have hxpos : 0 < x := lt_of_le_of_ne hx (Ne.symm hx0)
-    rw [if_neg hx0]
+    rw [ite_eq_right hx0]
     exact Real.tendsto_exp_neg_atTop_nhds_zero.comp
       (tendsto_natCast_atTop_atTop.atTop_mul_const hxpos)
 

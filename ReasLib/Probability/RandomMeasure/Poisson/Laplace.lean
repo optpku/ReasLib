@@ -275,7 +275,7 @@ lemma PoissonPointProcess.tendsto_expNeg_invSucc_mul (y : ℝ≥0∞) :
         have hn : 0 ≤ (n : ℝ) + 1 := by
           positivity
         simpa [PoissonPointProcess.invSuccScale] using one_div_nonneg.mpr hn
-      rw [PoissonPointProcess.expNeg, if_neg hmul_ne_top, ENNReal.toReal_mul]
+      rw [PoissonPointProcess.expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
       change Real.exp (-((ENNReal.ofReal (PoissonPointProcess.invSuccScale n)).toReal * y.toReal)) = _
       rw [ENNReal.toReal_ofReal hs_nonneg]
     rw [hrewrite]
@@ -796,7 +796,7 @@ private lemma simpleFuncLaplaceTransformNNReal
                 simp [a]
               · intro i _
                 exact (ENNReal.mul_lt_top (by simp [a]) (hω i)).ne
-            rw [hsampleSum ω, PoissonPointProcess.expNeg, if_neg hsum_ne_top, hsum_toReal]
+            rw [hsampleSum ω, PoissonPointProcess.expNeg, ite_eq_right hsum_ne_top, hsum_toReal]
     _ = Real.exp (∑ i : values, (ν (A i)).toReal * (Real.exp (-(a i : ℝ)) - 1)) := hraw
     _ = Real.exp (∫ y : NNReal, (Real.exp (-(s y : ℝ)) - 1) ∂ν) := by
           rw [hIntensitySum]
@@ -960,9 +960,9 @@ private lemma tendsto_ennrealExpNeg_of_monotone_iSup
     have hseq :
         (fun n : ℕ ↦ PoissonPointProcess.expNeg (u n)) = fun n : ℕ ↦ Real.exp (-((u n).toReal)) := by
       funext n
-      rw [PoissonPointProcess.expNeg, if_neg (hu_finite n)]
+      rw [PoissonPointProcess.expNeg, ite_eq_right (hu_finite n)]
     rw [ha_top, PoissonPointProcess.expNeg]
-    simp only [if_pos rfl]
+    simp only [ite_eq_left rfl]
     simpa [hseq] using hExpZero
   · have htoReal :
         Filter.Tendsto (fun n : ℕ ↦ (u n).toReal) Filter.atTop (nhds a.toReal) :=
@@ -976,9 +976,9 @@ private lemma tendsto_ennrealExpNeg_of_monotone_iSup
     have hseq :
         (fun n : ℕ ↦ PoissonPointProcess.expNeg (u n)) = fun n : ℕ ↦ Real.exp (-((u n).toReal)) := by
       funext n
-      rw [PoissonPointProcess.expNeg, if_neg (hu_finite n)]
+      rw [PoissonPointProcess.expNeg, ite_eq_right (hu_finite n)]
     have hlim : PoissonPointProcess.expNeg a = Real.exp (-a.toReal) := by
-      rw [PoissonPointProcess.expNeg, if_neg ha_top]
+      rw [PoissonPointProcess.expNeg, ite_eq_right ha_top]
     rw [hlim]
     simpa [hseq] using hExp
 
@@ -1151,7 +1151,7 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
           rw [hcentered_eq]
     _ = PoissonPointProcess.expNeg
           (∫⁻ y, ENNReal.ofReal (1 - Real.exp (-(sNN y : ℝ))) ∂ν) := by
-            rw [PoissonPointProcess.expNeg, if_neg hkernel_finite'.ne, ← hkernel_integral]
+            rw [PoissonPointProcess.expNeg, ite_eq_right hkernel_finite'.ne, ← hkernel_integral]
     _ = PoissonPointProcess.expNeg
           (∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (s y)) ∂ν) := by
             rw [hkernel_rewrite]
@@ -1860,7 +1860,7 @@ by
     simpa [IsPoissonPointProcess] using hX
   have hInt :
       Integrable (fun x : NNReal ↦ min (1 : ℝ) (x : ℝ)) ν :=
-    ((PoissonPointProcess.pointIntegral_finite_tfae hX).out 1 2).mp hfinite
+    ((PoissonPointProcess.pointIntegral_finite_tfae hX).out 2 3).mp hfinite
   have hY_meas : Measurable Y := PoissonPointProcess.measurable_pointIntegral hX
   have hA_meas : MeasurableSet {ω | Y ω < ∞} := measurableSet_lt hY_meas measurable_const
   have hAeFinite : ∀ᵐ ω ∂(P : Measure Ω), Y ω < ∞ :=
@@ -1928,7 +1928,7 @@ by
     have hω_ne_top : Y ω ≠ ∞ := lt_top_iff_ne_top.mp hω
     have hmul_ne_top : ENNReal.ofReal (t : ℝ) * Y ω ≠ ∞ :=
       ENNReal.mul_ne_top (by simp [t.2]) hω_ne_top
-    rw [PoissonPointProcess.expNeg, if_neg hmul_ne_top, ENNReal.toReal_mul]
+    rw [PoissonPointProcess.expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
     simpa using
       congrArg (fun r : ℝ ↦ Real.exp (-(r * (Y ω).toReal))) (ENNReal.toReal_ofReal t.2)
   have hcentered :
@@ -1966,7 +1966,7 @@ by
               _ = ∫ x : NNReal, (Real.exp (-((t : ℝ) * (x : ℝ))) - 1) ∂ν := by
                     refine integral_congr_ae <| Filter.Eventually.of_forall fun x ↦ ?_
                     ring
-          rw [if_neg ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hIntegral_nonneg, hrewrite]
+          rw [ite_eq_right ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hIntegral_nonneg, hrewrite]
 
 namespace PoissonPointProcess
 
@@ -2089,7 +2089,7 @@ theorem deterministicIntegral_ae_lt_top
       have hscaled_ne_top : scaledExponent n ≠ ∞ := by
         rw [hscaledExponent_eq n]
         exact ENNReal.ofReal_ne_top
-      rw [expNeg, if_neg hscaled_ne_top, hscaledExponent_eq n, ENNReal.toReal_ofReal
+      rw [expNeg, ite_eq_right hscaled_ne_top, hscaledExponent_eq n, ENNReal.toReal_ofReal
         hIntegral_nonneg]
     rw [hrewrite]
     have hcont : Continuous (fun r : ℝ ↦ Real.exp (-r)) :=
@@ -2243,7 +2243,7 @@ theorem deterministicIntegral_laplaceFormula
     have hω_ne_top : Y ω ≠ ∞ := lt_top_iff_ne_top.mp hω
     have hmul_ne_top : ENNReal.ofReal (t : ℝ) * Y ω ≠ ∞ :=
       ENNReal.mul_ne_top (by simp [t.2]) hω_ne_top
-    rw [expNeg, if_neg hmul_ne_top, ENNReal.toReal_mul]
+    rw [expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
     simpa using congrArg (fun r : ℝ ↦ Real.exp (-(r * (Y ω).toReal)))
       (ENNReal.toReal_ofReal t.2)
   calc
@@ -2264,7 +2264,7 @@ theorem deterministicIntegral_laplaceFormula
           have hIntegral_nonneg :
               0 ≤ ∫ y : NNReal, (1 - Real.exp (-((t : ℝ) * (g y : ℝ)))) ∂nnrealLebesgue :=
             integral_nonneg_of_ae hkernel_nonneg
-          rw [if_neg ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hIntegral_nonneg]
+          rw [ite_eq_right ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hIntegral_nonneg]
           congr 1
           rw [← integral_neg]
           refine integral_congr_ae <| Filter.Eventually.of_forall fun y ↦ ?_

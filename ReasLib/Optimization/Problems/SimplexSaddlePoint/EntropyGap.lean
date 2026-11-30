@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.Entropy
 public import ReasLib.Analysis.Matrix.OperatorNorm
 import ReasLib.Optimization.Duality.PrimalDualGap
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -12,8 +13,8 @@ open scoped Matrix.Norms.L2Operator
 namespace SimplexMatrixGame
 
 variable {m n : ℕ+} (A : Matrix (Fin (m : ℕ)) (Fin (n : ℕ)) ℝ)
-variable (f fμ₂ : stdSimplex ℝ (Fin (n : ℕ)) → ℝ) (φ : stdSimplex ℝ (Fin (m : ℕ)) → ℝ)
-variable (N : ℕ) (xHat : stdSimplex ℝ (Fin (n : ℕ))) (uHat : stdSimplex ℝ (Fin (m : ℕ))) {μ₂ r : ℝ}
+variable (f fμ₂ : standardSimplex ℝ (Fin (n : ℕ)) → ℝ) (φ : standardSimplex ℝ (Fin (m : ℕ)) → ℝ)
+variable (N : ℕ) (xHat : standardSimplex ℝ (Fin (n : ℕ))) (uHat : standardSimplex ℝ (Fin (m : ℕ))) {μ₂ r : ℝ}
 
 /-- The simplex matrix-game primal-dual gap at `(xHat, uHat)` lies in
 `[0, 4 ‖A‖ / √(N (N + 1)) + r]` if `fμ₂ xHat` lies between `φ uHat` and `f xHat`,

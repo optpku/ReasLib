@@ -45,7 +45,7 @@ theorem ContDiff.gradient_succ {E : Type u} [NormedAddCommGroup E]
   intro x
   unfold gradient
   exact hf.contDiffAt.fderiv_right_succ.continuousLinearMap_comp
-    ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E)
+    (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 /-- Pointwise, the gradient of a `C^{n+1}` real-valued function is `C^n`. -/
 theorem ContDiffAt.gradient_succ {E : Type u} [NormedAddCommGroup E]
@@ -53,7 +53,7 @@ theorem ContDiffAt.gradient_succ {E : Type u} [NormedAddCommGroup E]
     (hf : ContDiffAt ℝ (n + 1) f x) : ContDiffAt ℝ n (gradient f) x := by
   unfold gradient
   exact hf.fderiv_right_succ.continuousLinearMap_comp
-    ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E)
+    (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 /-- The gradient of a real-valued function that is `C²` at a point of a real Hilbert
 space is differentiable at that point. -/
@@ -102,7 +102,7 @@ theorem hessian_apply_inner {E : Type u} [NormedAddCommGroup E]
   have hRiesz :
       fderiv ℝ
           (fun y ↦ (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f y)) x =
-        ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E) ∘L
+        (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
           fderiv ℝ (fderiv ℝ f) x := by
     have hfun :
         (fun y ↦ (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f y)) =
@@ -243,13 +243,13 @@ theorem HasHessianBoundsAt.quadraticForm {E : Type u} [NormedAddCommGroup E]
     m * ‖v‖ ^ 2 ≤ inner ℝ (hessian f x v) v ∧
       inner ℝ (hessian f x v) v ≤ M * ‖v‖ ^ 2 := by
   constructor
-  · have lower := (ContinuousLinearMap.le_def _ _).mp h.lower
+  · have lower := ContinuousLinearMap.le_def.mp h.lower
     have hv := lower.inner_nonneg_left v
     simp only [sub_apply, smul_apply,
       one_apply_eq_self, inner_sub_left, real_inner_smul_left,
       real_inner_self_eq_norm_sq] at hv
     linarith
-  · have upper := (ContinuousLinearMap.le_def _ _).mp h.upper
+  · have upper := ContinuousLinearMap.le_def.mp h.upper
     have hv := upper.inner_nonneg_left v
     simp only [sub_apply, smul_apply,
       one_apply_eq_self, inner_sub_left, real_inner_smul_left,

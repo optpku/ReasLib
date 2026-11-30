@@ -55,7 +55,7 @@ theorem innerBatchSize_coe
           LALM.Correction.displacementFactor h params.delta ^ 2 *
           SPIDER.refreshPeriod K)) :=
     lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)
-  rw [innerBatchSize, Nat.toPNat'_coe, if_pos hmaxPos]
+  rw [innerBatchSize, Nat.toPNat'_coe, ite_eq_left hmaxPos]
 
 /-- Dividing the corrected SPIDER error-step weight by the prescribed inner batch size
 gives at most one half. The weight includes the refresh period, the squared mean-square

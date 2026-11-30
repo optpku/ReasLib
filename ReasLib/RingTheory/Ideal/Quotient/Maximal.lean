@@ -35,7 +35,7 @@ def orderIsoOfMaximal (I : Ideal R) :
   let e : Ideal (R ⧸ I) ≃o Set.Ici I :=
     (Ideal.relIsoOfSurjective (Ideal.Quotient.mk I)
       Ideal.Quotient.mk_surjective).trans <|
-      OrderIso.setCongr _ _ <| by
+      Set.orderIsoOfEq _ _ <| by
         ext K
         change (RingHom.ker (Ideal.Quotient.mk I) ≤ K) ↔ I ≤ K
         rw [Ideal.mk_ker]

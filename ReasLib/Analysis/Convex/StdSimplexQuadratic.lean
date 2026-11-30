@@ -7,6 +7,7 @@ public import ReasLib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -16,7 +17,7 @@ namespace stdSimplex
 
 /-- For a point of the standard simplex, the sum of squared deviations from the uniform
 coordinate `1 / n` equals the sum of squared coordinates minus `1 / n`. -/
-theorem sum_sq_sub_uniform_eq (n : ℕ) (x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+theorem sum_sq_sub_uniform_eq (n : ℕ) (x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
     (∑ i, (x i - (1 / (n : ℝ))) ^ (2 : ℕ)) = (∑ i, (x i) ^ (2 : ℕ)) - (1 / (n : ℝ)) := by
   set a : ℝ := 1 / (n : ℝ)
   have hsum : (∑ i, x i) = 1 := hx.2
@@ -40,7 +41,7 @@ theorem sum_sq_sub_uniform_eq (n : ℕ) (x : Fin n → ℝ) (hx : x ∈ stdSimpl
 /-- The quadratic prox-function given by half the sum of squared deviations from `1 / n`
 has prox-diameter bounded by `1 - 1 / n` on the standard simplex. -/
 theorem uniformQuadratic_proxDiameterBound (n : ℕ) :
-    IsProxDiameterBound (stdSimplex ℝ (Fin n))
+    IsProxDiameterBound (standardSimplex ℝ (Fin n))
       (fun x : Fin n → ℝ => (1 / 2 : ℝ) * ∑ i, (x i - (1 / (n : ℝ))) ^ (2 : ℕ))
       (1 - 1 / (n : ℝ)) := by
   intro x hx
@@ -51,7 +52,7 @@ theorem uniformQuadratic_proxDiameterBound (n : ℕ) :
   · have hsq : (∑ i, (x i) ^ (2 : ℕ)) ≤ 1 := by
       rw [← hx.2]
       exact Finset.sum_le_sum fun i _ => by
-        have hi := stdSimplex.le_one ⟨x, hx⟩ i
+        have hi := standardSimplex.le_one ⟨x, hx⟩ i
         change x i ≤ 1 at hi
         simpa only [pow_two, mul_one] using
           mul_le_mul_of_nonneg_left hi (hx.1 i)
@@ -66,13 +67,13 @@ theorem uniformQuadratic_proxDiameterBound (n : ℕ) :
 /-- The quadratic prox-function given by half the sum of squared deviations from `1 / n`
 is `1`-strongly convex on the standard simplex with respect to the coordinate supremum norm. -/
 lemma uniformQuadratic_strongConvexOn (n : ℕ) :
-    StrongConvexOn (stdSimplex ℝ (Fin n)) 1
+    StrongConvexOn (standardSimplex ℝ (Fin n)) 1
       (fun x : Fin n → ℝ => (1 / 2 : ℝ) * ∑ i, (x i - (1 / (n : ℝ))) ^ (2 : ℕ)) := by
   classical
   -- unfold `StrongConvexOn` and provide convexity and the strong convexity inequality
   unfold StrongConvexOn
   refine ⟨?_, ?_⟩
-  · exact convex_stdSimplex ℝ (Fin n)
+  · exact convex_standardSimplex ℝ (Fin n)
   · intro x hx y hy a b ha hb hab
     set a0 : ℝ := (1 / (n : ℝ))
     set d : (Fin n → ℝ) → ℝ :=

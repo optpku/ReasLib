@@ -48,9 +48,16 @@ private theorem restrictionPreservesFiniteLimits
     constructor
     intro c hc
     refine ⟨PresheafOfModules.evaluationJointlyReflectsLimits _ _ (fun V => ?_)⟩
-    exact isLimitOfPreserves
-      (SheafOfModules.evaluation R (op (T.obj V.unop)) ⋙
-        ModuleCat.restrictScalars (ψ.hom.app V).hom) hc
+    let evaluationAtV := SheafOfModules.evaluation.{u} R (op (T.obj V.unop))
+    letI : PreservesLimitsOfShape A evaluationAtV :=
+      SheafOfModules.evaluationPreservesLimitsOfShape.{u} A R (op (T.obj V.unop))
+    letI : Small.{u} ((B ⋙ evaluationAtV) ⋙ CategoryTheory.forget _).sections :=
+      small_self _
+    have hEvaluation := isLimitOfPreserves evaluationAtV hc
+    have hRestriction :=
+      (ModuleCat.preservesLimit_restrictScalars (ψ.hom.app V).hom (B ⋙ evaluationAtV)).preserves
+        hEvaluation
+    exact hRestriction.some
   exact preservesFiniteLimits_of_reflects_of_preserves _ (SheafOfModules.forget S)
 
 variable {X : TopCat.{u}} {R : X.Sheaf RingCat.{u}}

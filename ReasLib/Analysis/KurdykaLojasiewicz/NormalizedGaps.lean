@@ -4,7 +4,7 @@ public import ReasLib.Analysis.KurdykaLojasiewicz.Limiting
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Data.ENNReal.Real
+import Mathlib.Basic.ENNReal.Real
 import Mathlib.Topology.Instances.EReal.Lemmas
 
 open Filter Set

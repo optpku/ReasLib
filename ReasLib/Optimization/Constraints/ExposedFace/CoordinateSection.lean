@@ -28,10 +28,9 @@ theorem mem_neg_coordinate_section_iff_mem_mixed
     x ∈ face_set (primal_feasible_region (-A) (-b)) (Pi.single j (1 : ℝ)) 0 ↔
       x ∈ mixed_constraint_polyhedron (-A) (-b) (fun _ ↦ Pi.single j (1 : ℝ))
         (0 : Fin 1 → ℝ) := by
-  rw [mem_face_set_iff, mem_primal_feasible_region_iff, mem_mixed_constraint_polyhedron]
-  have hrow : ((fun _ : Fin 1 ↦ Pi.single j (1 : ℝ)) *ᵥ x) =
-      fun _ : Fin 1 ↦ Pi.single j (1 : ℝ) ⬝ᵥ x := rfl
-  rw [hrow]
+  rw [mem_face_set_iff, mem_primal_feasible_region_iff]
+  change _ ↔ (-A) *ᵥ x ≤ -b ∧
+    (fun _ : Fin 1 ↦ Pi.single j (1 : ℝ) ⬝ᵥ x) = (0 : Fin 1 → ℝ)
   constructor
   · rintro ⟨hx, hj⟩
     exact ⟨hx, funext fun _ ↦ hj⟩

@@ -96,7 +96,7 @@ lemma LatticeFourier.integral_Ico_intFrequency (n : ℤ) :
   by_cases hn : n = 0
   · -- Proof comment: at frequency `0`, the integrand is constantly `1`.
     subst hn
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hzero : ((Real.pi + Real.pi : ℝ) • (1 : ℂ)) = (2 * Real.pi : ℂ) := by
       rw [Algebra.smul_def, map_add, add_mul]
       calc
@@ -130,7 +130,7 @@ lemma LatticeFourier.integral_Ico_intFrequency (n : ℤ) :
               simp [mul_comm]
     have hsin : Real.sin (Real.pi * (n : ℝ)) = 0 := by
       simpa [mul_comm] using Real.sin_int_mul_pi n
-    rw [hrescale, if_neg hn, integral_exp_mul_I_eq_sin]
+    rw [hrescale, ite_eq_right hn, integral_exp_mul_I_eq_sin]
     simp [hsin]
 
 /-- The lattice frequency cube `[-π, π)^d` is measurable. -/
@@ -138,7 +138,7 @@ lemma measurableSet_latticeFrequencyCube (d : ℕ) :
     MeasurableSet (latticeFrequencyCube d) := by
   -- Proof comment: the cube is the intersection of the coordinate strips `t i ∈ [-π, π)`.
   unfold latticeFrequencyCube
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun i : Fin d ↦
     (PiLp.continuous_apply 2 _ i).measurable measurableSet_Ico
 
@@ -223,7 +223,7 @@ lemma LatticeFourier.restrict_coordinateCube_eq_pi {d : ℕ} :
   -- Proof comment: rewrite coordinate volume as a product measure and then restrict the box in one
   -- owner-level step via `restrict_pi_pi`.
   rw [MeasureTheory.volume_pi]
-  simpa [Set.pi, Set.setOf_forall] using
+  simpa [Set.pi, Set.ofPred_forall] using
     (Measure.restrict_pi_pi
       (μ := fun _ : Fin d ↦ (volume : Measure ℝ))
       (s := fun _ : Fin d ↦ Set.Ico (-Real.pi) Real.pi))
@@ -274,7 +274,7 @@ lemma LatticeFourier.integral_character {d : ℕ} (z : Fin d → ℤ) :
     subst hz
     simp [Finset.prod_const]
   · -- Proof comment: a nonzero lattice vector has a nonzero coordinate, and that factor vanishes.
-    rw [if_neg hz]
+    rw [ite_eq_right hz]
     have hzcoord : ∃ i, z i ≠ 0 := by
       by_contra h
       push Not at h

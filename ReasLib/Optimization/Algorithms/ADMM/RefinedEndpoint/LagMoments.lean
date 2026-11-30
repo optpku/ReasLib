@@ -76,7 +76,7 @@ private theorem lagBasis_negative {n : ℕ} (j : Fin n) (c : ℚ) :
       (j.val + 1 : ℚ) * c := by
   rw [Finset.sum_eq_single j]
   · have h : -(j.val + 1 : ℤ) ≠ (j.val + 1 : ℤ) := by omega
-    rw [if_pos rfl, if_neg h, sub_zero]
+    rw [ite_eq_left rfl, ite_eq_right h, sub_zero]
   · intro i _ hij
     have hneg : -(j.val + 1 : ℤ) ≠ -(i.val + 1 : ℤ) := by
       intro h
@@ -84,7 +84,7 @@ private theorem lagBasis_negative {n : ℕ} (j : Fin n) (c : ℚ) :
       apply Fin.ext
       omega
     have hpos : -(j.val + 1 : ℤ) ≠ (i.val + 1 : ℤ) := by omega
-    rw [if_neg hneg, if_neg hpos, sub_self, mul_zero]
+    rw [ite_eq_right hneg, ite_eq_right hpos, sub_self, mul_zero]
   · simp
 
 /-- A positive lag contributes minus its distance times the coefficient. -/
@@ -95,7 +95,7 @@ private theorem lagBasis_positive {n : ℕ} (j : Fin n) (c : ℚ) :
       -(j.val + 1 : ℚ) * c := by
   rw [Finset.sum_eq_single j]
   · have h : (j.val + 1 : ℤ) ≠ -(j.val + 1 : ℤ) := by omega
-    rw [if_neg h, if_pos rfl]
+    rw [ite_eq_right h, ite_eq_left rfl]
     ring
   · intro i _ hij
     have hpos : (j.val + 1 : ℤ) ≠ (i.val + 1 : ℤ) := by
@@ -104,7 +104,7 @@ private theorem lagBasis_positive {n : ℕ} (j : Fin n) (c : ℚ) :
       apply Fin.ext
       omega
     have hneg : (j.val + 1 : ℤ) ≠ -(i.val + 1 : ℤ) := by omega
-    rw [if_neg hneg, if_neg hpos, sub_self, mul_zero]
+    rw [ite_eq_right hneg, ite_eq_right hpos, sub_self, mul_zero]
   · simp
 
 /-- Collecting one nonzero lag within the history range gives the negative of its
@@ -150,7 +150,7 @@ theorem firstMoment_eq_neg_signedMoment (n : ℕ) (xs : List LagWeight) (b : Blo
       ring
     rw [hsplit, ih hxs, signedMoment_cons]
     by_cases hb : e.block = b
-    · simp only [hb, true_and, if_true]
+    · simp only [hb, true_and, ite_true]
       rw [lagBasis_sum e.lag e.coefficient he.1 he.2]
       ring
     · simp [hb]

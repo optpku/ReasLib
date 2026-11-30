@@ -485,7 +485,7 @@ theorem exists_mixed_rhs_euclidean (hP : is_polyhedron P) (h0 : 0 ∈ P) :
         ext
         simp [j]
       have hrow : mixedRows (Fin.castAdd m j) = earlyRows j := by
-        simp [mixedRows]
+        exact Fin.append_left earlyRows lateRows j
       by_cases hb : b j = 0
       · rw [← hij]
         have heval : (mixedRows *ᵥ x) (Fin.castAdd m j) = 0 := by
@@ -554,7 +554,7 @@ theorem exists_mixed_rhs_euclidean (hP : is_polyhedron P) (h0 : 0 ∈ P) :
     · have hb_pos : 0 < b i := lt_of_le_of_ne (hb_nonneg i) (Ne.symm hb)
       have hearly : (b i)⁻¹ * ((A *ᵥ x) i) ≤ 1 := by
         have hrow : mixedRows (Fin.castAdd m i) = earlyRows i := by
-          simp [mixedRows]
+          exact Fin.append_left earlyRows lateRows i
         have hearly' := hx' (Fin.castAdd m i)
         have heval : (mixedRows *ᵥ x) (Fin.castAdd m i) = (b i)⁻¹ * ((A *ᵥ x) i) := by
           rw [Matrix.mulVec, hrow, Matrix.mulVec]

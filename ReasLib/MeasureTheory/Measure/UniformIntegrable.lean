@@ -93,11 +93,12 @@ private lemma lintegral_strictTailAbsIndicator_eq
 /-- The cutoff seminorm at exponent `1` is the lintegral of
 the corresponding non-strict tail indicator. -/
 private lemma eLpNorm_indicator_ge_eq_lintegral_nonStrictTailAbsIndicator
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {g : α → ℝ} (C : ℝ≥0) :
+    {α : Type*} [MeasurableSpace α] {μ : Measure α} {g : α → ℝ} (C : ℝ≥0)
+    (hg : AEStronglyMeasurable ({x | C ≤ ‖g x‖₊}.indicator g) μ) :
     eLpNorm ({x | C ≤ ‖g x‖₊}.indicator g) 1 μ =
       ∫⁻ x, Set.indicator {t : ℝ | (C : ℝ) ≤ |t|} (fun t ↦ ENNReal.ofReal |t|) (g x) ∂μ := by
   -- Expand the `L¹` seminorm and simplify the cutoff indicator pointwise.
-  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hg]
   refine lintegral_congr_ae ?_
   filter_upwards with x
   have hcutoff : C ≤ ‖g x‖₊ ↔ (C : ℝ) ≤ |g x| := by
@@ -120,8 +121,9 @@ theorem uniformIntegrableWrt_iff_of_identDistrib
     -- Convert strict-tail bounds into non-strict cutoff bounds by shifting the cutoff
     -- by `1` and transporting the tail integrals through `IdentDistrib`.
     intro ε hε
+    obtain ⟨δ, _, hδ, hδε⟩ := ENNReal.lt_iff_exists_real_btwn.mp hε
     obtain ⟨a, ha⟩ :=
-      (uniformIntegrableWrt_iff).1 hUI ε hε
+      (uniformIntegrableWrt_iff).1 hUI δ (ENNReal.ofReal_pos.mp hδ)
     let C : ℝ≥0 := ⟨a.1 + 1, by linarith [a.2]⟩
     refine ⟨C, fun n ↦ ?_⟩
     have htransport :
@@ -134,8 +136,9 @@ theorem uniformIntegrableWrt_iff_of_identDistrib
       eLpNorm ({ω | C ≤ ‖Ys n ω‖₊}.indicator (Ys n)) 1 (P : Measure Ω) =
           ∫⁻ ω, Set.indicator {t : ℝ | (C : ℝ) ≤ |t|} (fun t ↦ ENNReal.ofReal |t|)
             (Ys n ω) ∂(P : Measure Ω) := by
-              exact eLpNorm_indicator_ge_eq_lintegral_nonStrictTailAbsIndicator (μ := (P : Measure Ω))
-                (g := Ys n) C
+              exact eLpNorm_indicator_ge_eq_lintegral_nonStrictTailAbsIndicator C
+                ((hYs n).aestronglyMeasurable_fst.indicator₀
+                  (nullMeasurableSet_le aemeasurable_const (hYs n).aemeasurable_fst.nnnorm))
       _ ≤ ∫⁻ ω, Set.indicator {t : ℝ | a.1 < |t|} (fun t ↦ ENNReal.ofReal |t|) (Ys n ω)
             ∂(P : Measure Ω) := by
               refine lintegral_mono fun ω ↦ ?_
@@ -150,12 +153,13 @@ theorem uniformIntegrableWrt_iff_of_identDistrib
       _ = ∫⁻ x in {x | a.1 < |f x|}, ENNReal.ofReal |f x| ∂(μs n : Measure E) := by
             symm
             exact lintegral_strictTailAbsIndicator_eq (hYs n).aemeasurable_snd a.1
-      _ ≤ ENNReal.ofReal ε := ha n
+      _ ≤ ENNReal.ofReal δ := ha n
+      _ ≤ ε := hδε.le
   · intro hUI
     refine (uniformIntegrableWrt_iff).2 ?_
     intro ε hε
     -- Use the non-strict cutoff at size `C`, then tighten it to the strict cutoff `C + 1`.
-    obtain ⟨C, hC⟩ := hUI.spec one_ne_zero ENNReal.one_ne_top (ε := ε / 2) (half_pos hε)
+    obtain ⟨C, hC⟩ := hUI.spec one_ne_zero ENNReal.one_ne_top (ENNReal.ofReal_pos.mpr hε)
     let a : {a : ℝ // 0 < a} := ⟨(C : ℝ) + 1, by positivity⟩
     refine ⟨a, fun n ↦ ?_⟩
     have htransport :
@@ -182,12 +186,10 @@ theorem uniformIntegrableWrt_iff_of_identDistrib
               · simp [hω]
       _ = eLpNorm ({ω | C ≤ ‖Ys n ω‖₊}.indicator (Ys n)) 1 (P : Measure Ω) := by
             symm
-            exact eLpNorm_indicator_ge_eq_lintegral_nonStrictTailAbsIndicator (μ := (P : Measure Ω))
-              (g := Ys n) C
-      _ ≤ ENNReal.ofReal (ε / 2) := hC n
-      _ ≤ ENNReal.ofReal ε := by
-            exact le_of_lt <|
-              (ENNReal.ofReal_lt_ofReal_iff hε).2 (by linarith : ε / 2 < ε)
+            exact eLpNorm_indicator_ge_eq_lintegral_nonStrictTailAbsIndicator C
+              ((hYs n).aestronglyMeasurable_fst.indicator₀
+                (nullMeasurableSet_le aemeasurable_const (hYs n).aemeasurable_fst.nnnorm))
+      _ ≤ ENNReal.ofReal ε := hC n
 
 end LawLevel
 
@@ -379,7 +381,7 @@ theorem integrable_and_tendsto_integral_of_uniformIntegrable
       have hbound := ENNReal.ofReal_le_ofReal
         (abs_le_cutoff_add_strictTailAbsIndicator (y := f x) hnonneg)
       by_cases hx : aOne.1 < |f x|
-      · simpa only [Set.indicator, Set.mem_setOf_eq, if_pos hx,
+      · simpa only [Set.indicator, Set.mem_ofPred_eq, ite_eq_left hx,
           ENNReal.ofReal_add hnonneg (abs_nonneg _)] using hbound
       · simp [hx, ENNReal.ofReal_le_ofReal (le_of_not_gt hx)]
     calc
@@ -646,7 +648,7 @@ theorem integrable_and_tendsto_integral_of_uniformIntegrable
         have hs : MeasurableSet {x | (N : ℝ) < |f x|} :=
           measurableSet_lt measurable_const hf_cont.measurable.norm
         refine ((hf_integrable_seq n).abs.indicator hs).congr (Eventually.of_forall fun x ↦ ?_)
-        simp only [Set.indicator, Set.mem_setOf_eq]
+        simp only [Set.indicator, Set.mem_ofPred_eq]
       calc
         |∫ x, f x ∂(μs n : Measure E) - ∫ x, clampContinuous hf_cont N x ∂(μs n : Measure E)|
             = |∫ x, (f x - clampContinuous hf_cont N x) ∂(μs n : Measure E)| := by
@@ -677,7 +679,7 @@ theorem integrable_and_tendsto_integral_of_uniformIntegrable
         have hs : MeasurableSet {x | (N : ℝ) < |f x|} :=
           measurableSet_lt measurable_const hf_cont.measurable.norm
         refine (hf_integrable.abs.indicator hs).congr (Eventually.of_forall fun x ↦ ?_)
-        simp only [Set.indicator, Set.mem_setOf_eq]
+        simp only [Set.indicator, Set.mem_ofPred_eq]
       have htail_μ_le : ∫ x,
           Set.indicator {t : ℝ | (N : ℝ) < |t|} (fun t ↦ |t|) (f x) ∂(μ : Measure E) ≤ ε / 3 :=
         le_of_lt htail_μ_small

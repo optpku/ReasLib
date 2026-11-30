@@ -57,12 +57,12 @@ private theorem conjugation_to_discrete_normal_subgroup_constant
 /-- A covering-space automorphism preserves the base projection pointwise. -/
 private theorem covering_space_aut_comm
     (p : H →ₜ* G) (α : Aut (Over.mk (TopCat.ofHom p.toContinuousMap))) (x : H) :
-    p (α.hom.left.hom x) = p x := by
+    p (α.asIso.hom.left.hom x) = p x := by
   -- Evaluate the commutative triangle defining the morphism in `Over`.
   have hx := congrArg
     (fun f : TopCat.of H ⟶ TopCat.of G ↦ f.hom x)
-    (Over.w α.hom)
-  change p ((α.hom.left.hom) x) = p x at hx
+    (Over.w α.asIso.hom)
+  change p ((α.asIso.hom.left.hom) x) = p x at hx
   exact hx
 
 /-- The kernel of a covering homomorphism is a discrete normal subgroup. -/
@@ -110,7 +110,7 @@ private theorem kernelLeftTranslation_over
 @[expose] def kernelLeftTranslationAut
     (p : H →ₜ* G) (k : p.ker) :
     Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) :=
-  Over.isoMk
+  Aut.of <| Over.isoMk
     ((TopCat.isoOfHomeo (Homeomorph.mulLeft (k : H))) : TopCat.of H ≅ TopCat.of H)
     (by
       ext x
@@ -126,6 +126,7 @@ theorem kernelLeftTranslationAut_one
     (p : H →ₜ* G) :
     kernelLeftTranslationAut p (1 : p.ker) = 1 := by
   -- It suffices to compare the underlying morphisms in `Over`.
+  apply Aut.ext
   apply Iso.ext
   apply CostructuredArrow.hom_ext
   ext x
@@ -153,7 +154,8 @@ theorem kernelLeftTranslationAut_mul
     change (↑(k * l) : H) * x = ↑k * (↑l * x)
     change (↑k * ↑l) * x = ↑k * (↑l * x)
     simp [mul_assoc]
-  rw [CategoryTheory.Aut.Aut_mul_def]
+  apply Aut.ext
+  rw [Aut.mul_asIso]
   apply Iso.ext
   apply CostructuredArrow.hom_ext
   change (TopCat.ofHom (Homeomorph.mulLeft (((k * l : p.ker) : H))) :
@@ -176,16 +178,16 @@ variable [ConnectedSpace H]
 /-- The image of the identity under a covering-space automorphism lies in the kernel. -/
 private theorem autInvFun_mem_kernel
     (p : H →ₜ* G) (α : Aut (Over.mk (TopCat.ofHom p.toContinuousMap))) :
-    α.hom.left.hom (1 : H) ∈ p.ker := by
+    α.asIso.hom.left.hom (1 : H) ∈ p.ker := by
   -- The automorphism lies over `p`, so it preserves the basepoint value.
-  show p (α.hom.left.hom (1 : H)) = 1
+  show p (α.asIso.hom.left.hom (1 : H)) = 1
   simpa only [map_one] using covering_space_aut_comm p α (1 : H)
 
 /-- Evaluation at the identity gives the candidate kernel element inverse to left translation. -/
 private def autInvFun
     (p : H →ₜ* G) :
     Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) → p.ker :=
-  fun α ↦ ⟨α.hom.left.hom (1 : H), autInvFun_mem_kernel p α⟩
+  fun α ↦ ⟨α.asIso.hom.left.hom (1 : H), autInvFun_mem_kernel p α⟩
 
 /-- Evaluation at the identity is a left inverse to left translation. -/
 private theorem autInvFun_leftInverse
@@ -204,8 +206,8 @@ private theorem autInvFun_rightInverse
   -- Local instance justification (proof-local temporary data): establish continuity of the evaluation ratio in the inverse proof.
   letI : DiscreteTopology p.ker := kernel_discreteTopology_of_covering p hp
   intro α
-  let f : H → H := α.hom.left.hom
-  have hf : Continuous f := α.hom.left.hom.continuous
+  let f : H → H := α.asIso.hom.left.hom
+  have hf : Continuous f := α.asIso.hom.left.hom.continuous
   -- The ratio `f y * y⁻¹` lands in the discrete kernel, so connectedness forces it to be constant.
   have hratio_mem : ∀ y : H, f y * y⁻¹ ∈ p.ker := by
     intro y
@@ -224,21 +226,22 @@ private theorem autInvFun_rightInverse
     have hy := hconst y
     have hval : (ratio y : H) = ratio (1 : H) := congrArg (fun z : p.ker ↦ (z : H)) hy
     simpa [ratio, autInvFun, f] using hval
+  apply Aut.ext
   apply Iso.ext
   apply CostructuredArrow.hom_ext
   ext x
   let xH : H := x
   -- Rewrite the automorphism value using the constant ratio.
   have happly :
-      ((kernelLeftTranslationAutHom p (autInvFun p α)).hom.left.hom x : H) =
+      ((kernelLeftTranslationAutHom p (autInvFun p α)).asIso.hom.left.hom x : H) =
         (autInvFun p α : H) * xH := by
     change ((Homeomorph.mulLeft (autInvFun p α : H)) x : H) =
       (autInvFun p α : H) * xH
     rfl
   have htranslate :
-      ((kernelLeftTranslationAutHom p (autInvFun p α)).hom.left.hom x : H) = f xH := by
+      ((kernelLeftTranslationAutHom p (autInvFun p α)).asIso.hom.left.hom x : H) = f xH := by
     calc
-      ((kernelLeftTranslationAutHom p (autInvFun p α)).hom.left.hom x : H)
+      ((kernelLeftTranslationAutHom p (autInvFun p α)).asIso.hom.left.hom x : H)
           = (autInvFun p α : H) * xH := happly
       _ = (f xH * xH⁻¹) * xH := by rw [hratio_val xH]
       _ = f xH := by group

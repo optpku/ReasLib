@@ -198,8 +198,10 @@ theorem cover_iff_affine (X : ι → Over T) :
       X i := (X i).left
       f i := (X i).hom }
   change E.presieve₀ ∈ fpqcPrecoverage T ↔ Affine X
-  change (E.presieve₀ ∈ qcPrecoverage T ∧ E.presieve₀ ∈ precoverage @Flat T) ↔ Affine X
-  rw [presieve₀_mem_qcPrecoverage_iff, presieve₀_mem_precoverage_iff]
+  change (E.presieve₀ ∈ qcPrecoverage T ∧
+    E.presieve₀ ∈ precoverage (fun {_ _} f ↦ Flat f) T) ↔ Affine X
+  rw [presieve₀_mem_qcPrecoverage_iff,
+    Scheme.presieve₀_mem_precoverage_iff (P := fun {_ _} f ↦ Flat f) E]
   constructor
   · rintro ⟨hqc, _, hflat⟩
     refine ⟨hflat, fun U hU ↦ ?_⟩

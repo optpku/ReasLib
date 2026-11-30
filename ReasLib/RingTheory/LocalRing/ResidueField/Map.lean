@@ -42,7 +42,7 @@ noncomputable def algebraOfLiesOver (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.I
     Localization.AtPrime.algebraOfLiesOver p P
   -- Local instance justification (proof-local temporary data): this records that the selected
   -- localized algebra is the canonical lying-over map used by the residue-field construction.
-  letI : Localization.AtPrime.IsLiesOverAlgebra p P := inferInstance
+  letI : IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime P) := inferInstance
   IsLocalRing.ResidueField.instAlgebra
 
 /-- The algebra map of `algebraOfLiesOver` is the canonical map on ideal residue fields. -/

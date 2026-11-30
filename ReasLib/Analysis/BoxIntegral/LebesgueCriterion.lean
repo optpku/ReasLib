@@ -24,15 +24,15 @@ private def retaggedWith [DecidableEq (Box ι)] (π : TaggedPrepartition I)
   π.retag (fun J ↦ if J ∈ π.boxes then τ J else J.upper) (by
     intro J
     by_cases hJ : J ∈ π.boxes
-    · simpa only [if_pos hJ] using hτ J hJ
-    · simpa only [if_neg hJ] using J.upper_mem_Icc)
+    · simpa only [ite_eq_left hJ] using hτ J hJ
+    · simpa only [ite_eq_right hJ] using J.upper_mem_Icc)
 
 /-- On member boxes, retagging uses the prescribed replacement. -/
 private lemma retaggedWith_tag_of_mem [DecidableEq (Box ι)] (π : TaggedPrepartition I)
     (τ : Box ι → ι → ℝ) (hτ : ∀ J ∈ π, τ J ∈ Box.Icc J)
     {J : Box ι} (hJ : J ∈ π) : (retaggedWith π τ hτ).tag J = τ J := by
   unfold retaggedWith
-  rw [TaggedPrepartition.retag_tag_of_mem _ _ _ hJ, if_pos (show J ∈ π.boxes from hJ)]
+  rw [TaggedPrepartition.retag_tag_of_mem _ _ _ hJ, ite_eq_left (show J ∈ π.boxes from hJ)]
 
 /-- Replacing the tags on member boxes keeps every tag in the ambient closed hull. -/
 private lemma retaggedWith_tag_mem_Icc [DecidableEq (Box ι)] (π : TaggedPrepartition I)
@@ -40,8 +40,8 @@ private lemma retaggedWith_tag_mem_Icc [DecidableEq (Box ι)] (π : TaggedPrepar
     (if J ∈ π.boxes then τ J else π.tag J) ∈ Box.Icc I := by
   have hTag : (retaggedWith π τ hτ).tag J = if J ∈ π.boxes then τ J else π.tag J := by
     by_cases hJ : J ∈ π.boxes
-    · rw [retaggedWith_tag_of_mem π τ hτ hJ, if_pos hJ]
-    · rw [if_neg hJ]
+    · rw [retaggedWith_tag_of_mem π τ hτ hJ, ite_eq_left hJ]
+    · rw [ite_eq_right hJ]
       unfold retaggedWith
       exact TaggedPrepartition.retag_tag_of_not_mem _ _ _ hJ
   rw [← hTag]
@@ -320,10 +320,8 @@ private def highOscillationSet (I : Box ι) (g : (ι → ℝ) → ℝ) (η : ℝ
 /-- The interior of a finite-coordinate box is open. -/
 private lemma isOpen_boxIoo (J : Box ι) : IsOpen (Box.Ioo J) := by
   -- `Box.Ioo J` is a finite-coordinate product of open intervals.
-  simpa [BoxIntegral.Box.Ioo] using
-    (isOpen_set_pi (i := Set.univ)
-      (s := fun i : ι => Set.Ioo (J.lower i) (J.upper i))
-      (Set.toFinite (s := (Set.univ : Set (ι)))) (fun _ _ => isOpen_Ioo))
+  change IsOpen (Set.pi Set.univ (fun i : ι => Set.Ioo (J.lower i) (J.upper i)))
+  exact isOpen_set_pi (Set.toFinite (s := (Set.univ : Set ι))) (fun _ _ => isOpen_Ioo)
 
 /-- If a bad point lies in the interior of a box, then that box admits
 an ordered pair of tags whose value gap is at least `η / 2`. -/
@@ -550,16 +548,16 @@ private lemma continuousWithinAt_funUnique_iff {f : ℝ → ℝ} {y : Fin 1 → 
   have heSub : eSub ⟨y, hy⟩ = ⟨y 0, hy'⟩ := by
     rfl
   -- Pass to the subtype restrictions so both continuity statements live on homeomorphic spaces.
-  rw [continuousWithinAt_iff_continuousAt_restrict _ hy]
-  rw [continuousWithinAt_iff_continuousAt_restrict _ hy']
+  rw [continuousWithinAt_iff_continuousAt_domRestrict _ hy]
+  rw [continuousWithinAt_iff_continuousAt_domRestrict _ hy']
   have hcomp :
-      (Box.Icc (Box.ofRealInterval 0 1 zero_lt_one)).restrict (fun z : Fin 1 → ℝ ↦ f (z 0)) =
-        (Set.Icc (0 : ℝ) 1).restrict f ∘ eSub := by
+      (Box.Icc (Box.ofRealInterval 0 1 zero_lt_one)).domRestrict (fun z : Fin 1 → ℝ ↦ f (z 0)) =
+        (Set.Icc (0 : ℝ) 1).domRestrict f ∘ eSub := by
     funext x
     rfl
-  simpa [hcomp] using
-    (eSub.comp_continuousAt_iff' ((Set.Icc (0 : ℝ) 1).restrict f) ⟨y, hy⟩).trans
-      (by simp [heSub])
+  rw [hcomp]
+  simpa only [heSub] using
+    (eSub.comp_continuousAt_iff' ((Set.Icc (0 : ℝ) 1).domRestrict f) ⟨y, hy⟩)
 
 /-- Almost-everywhere continuity on `[0,1]` is equivalent to
 almost-everywhere continuity of the lifted function on the one-dimensional box model. -/

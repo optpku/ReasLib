@@ -56,8 +56,8 @@ theorem iIndepFun.prodMk_of_indepFun
           (Measure.pi fun i : s ↦ μ.map (X i)).prod
             (Measure.pi fun i : s ↦ μ.map (U i)) := by
       rw [(indepFun_iff_map_prod_eq_prod_map_map
-        (aemeasurable_pi_lambda _ fun i : s ↦ hX_meas i)
-        (aemeasurable_pi_lambda _ fun i : s ↦ hU_meas i)).mp h_indep_restrict,
+        (AEMeasurable.of_eval fun i : s ↦ hX_meas i)
+        (AEMeasurable.of_eval fun i : s ↦ hU_meas i)).mp h_indep_restrict,
         (iIndepFun_iff_map_fun_eq_pi_map fun i : s ↦ hX_meas i).mp hX_restrict,
         (iIndepFun_iff_map_fun_eq_pi_map fun i : s ↦ hU_meas i).mp hU_restrict]
     have h_pair_map_eq (i : s) :
@@ -68,7 +68,7 @@ theorem iIndepFun.prodMk_of_indepFun
         (hX_meas i) (hU_meas i)).mp h_indep_i]
     let e := MeasurableEquiv.arrowProdEquivProdArrow F G s
     have h_pair_vec_aemeasurable : AEMeasurable (fun ω (i : s) ↦ (X i ω, U i ω)) μ :=
-      aemeasurable_pi_lambda _ fun i : s ↦
+      AEMeasurable.of_eval fun i : s ↦
         (hX_meas i).prodMk (hU_meas i)
     rw [← e.map_measurableEquiv_injective.eq_iff]
     rw [AEMeasurable.map_map_of_aemeasurable e.measurable.aemeasurable h_pair_vec_aemeasurable]

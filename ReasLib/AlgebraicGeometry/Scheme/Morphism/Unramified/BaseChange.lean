@@ -37,7 +37,8 @@ instance unramified_isStableUnderBaseChange :
 @[stacks 02GA]
 instance unramified_pullback_snd (f : X ⟶ S) [Unramified f] (g : S' ⟶ S) :
     Unramified (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  MorphismProperty.of_isPullback (P := @Unramified)
+    (IsPullback.of_hasPullback f g) inferInstance
 
 /-- G-unramified morphisms are stable under arbitrary base change. -/
 instance gUnramified_isStableUnderBaseChange :
@@ -51,7 +52,8 @@ instance gUnramified_isStableUnderBaseChange :
 @[stacks 02GA]
 instance gUnramified_pullback_snd (f : X ⟶ S) [GUnramified f] (g : S' ⟶ S) :
     GUnramified (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  MorphismProperty.of_isPullback (P := @GUnramified)
+    (IsPullback.of_hasPullback f g) inferInstance
 
 namespace Scheme.Hom
 

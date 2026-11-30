@@ -9,7 +9,7 @@ module
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Basic.Finite.Prod
 import Mathlib.Tactic.CrossRefAttribute
 
 /-! @stack 01FI -/

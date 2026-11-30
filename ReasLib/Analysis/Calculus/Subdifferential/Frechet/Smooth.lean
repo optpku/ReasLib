@@ -26,11 +26,11 @@ theorem hasFDerivAt_iff_mem_frechetSubdifferentialAt :
     · intro ε hε
       filter_upwards [h hε] with y hy
       rw [Real.norm_eq_abs, abs_le] at hy
-      simp only [Pi.neg_apply, ContinuousLinearMap.neg_apply]
+      simp only [Pi.neg_apply, neg_apply]
       linarith [hy.2]
   · rintro ⟨h₁,h₂⟩ ε hε
     filter_upwards [h₁ ε hε, h₂ ε hε] with y hy hz
-    simp only [Pi.neg_apply, ContinuousLinearMap.neg_apply] at hz
+    simp only [Pi.neg_apply, neg_apply] at hz
     rw [Real.norm_eq_abs, abs_le]
     constructor <;> linarith
 
@@ -46,7 +46,7 @@ private theorem zero_support (hp : p ∈ frechetSubdifferentialAt (0 : E → ℝ
     filter_upwards [ht.eventually (hp ε hε)] with y hy
     have he : x-(y-x)-x = -(y-x) := by abel
     simpa only [Pi.zero_apply,he,norm_neg,map_neg,sub_zero,zero_sub,
-      ContinuousLinearMap.neg_apply,neg_neg] using hy
+      neg_apply,neg_neg] using hy
   have hd := (hasFDerivAt_iff_mem_frechetSubdifferentialAt (f := (0 : E → ℝ))).mpr
     ⟨hp, by simpa only [neg_zero] using hn⟩
   exact hd.unique (hasFDerivAt_const (0 : ℝ) x)

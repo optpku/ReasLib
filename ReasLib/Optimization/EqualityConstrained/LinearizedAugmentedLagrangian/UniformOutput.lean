@@ -6,6 +6,7 @@ public import ReasLib.MeasureTheory.Measure.Prod
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Localization
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticRun
 public import ReasLib.Optimization.EqualityConstrained.StochasticKKT
+public import ReasLib.Probability.PMF.Uniform
 
 public section
 
@@ -30,13 +31,13 @@ variable {params : Param} {Q B b : ℕ+}
 
 /-- The uniform law on the output indices `1, …, K - 1`. -/
 @[expose] noncomputable def indexLaw (K : ℕ) (hK : 2 ≤ K) : PMF ℕ :=
-  PMF.uniformOfFinset (Finset.Icc 1 (K - 1))
+  PMF.uniformOnFinset (Finset.Icc 1 (K - 1))
     (Finset.nonempty_Icc.mpr (Nat.le_sub_of_add_le hK))
 
 /-- The output-index law is the canonical uniform law on `Finset.Icc 1 (K - 1)`. -/
 theorem indexLaw_def (K : ℕ) (hK : 2 ≤ K) :
     indexLaw K hK =
-      PMF.uniformOfFinset (Finset.Icc 1 (K - 1))
+      PMF.uniformOnFinset (Finset.Icc 1 (K - 1))
         (Finset.nonempty_Icc.mpr (Nat.le_sub_of_add_le hK)) := rfl
 
 /-- The product of the uniform selector law on `Finset.Icc 1 (K - 1)` and the
@@ -48,7 +49,7 @@ original stochastic-run measure. -/
 /-- The uniform-output measure is the product of the finite uniform law and `ℙ`. -/
 theorem measure_def (K : ℕ) (hK : 2 ≤ K) (ℙ : Measure Ω) :
     measure K hK ℙ =
-      (PMF.uniformOfFinset (Finset.Icc 1 (K - 1))
+      (PMF.uniformOnFinset (Finset.Icc 1 (K - 1))
         (Finset.nonempty_Icc.mpr (Nat.le_sub_of_add_le hK))).toMeasure.prod ℙ := rfl
 
 /-- The uniform-output product measure is a probability measure when the original measure is. -/
@@ -119,7 +120,7 @@ theorem index_indep_sample
   have hfamily :
       AEMeasurable
         (fun ω ↦ fun ki : ℕ × ℕ ↦ run.sample ki.1 ki.2 ω) ℙ :=
-    aemeasurable_pi_lambda _ fun ki ↦
+    AEMeasurable.of_eval fun ki ↦
       (run.hasLaw_sample ki.1 ki.2).aemeasurable
   change ProbabilityTheory.IndepFun
     (fun output : ℕ × Ω ↦ id output.1)
@@ -181,7 +182,7 @@ theorem residualMeanSquare_eq_expect
     have hk' : k ∉ Finset.Icc 1 (K - 1) := by
       simpa only [s] using hk
     have hpZero : p k = 0 := by
-      simp only [p, indexLaw, PMF.uniformOfFinset_apply, if_neg hk']
+      simp only [p, indexLaw, PMF.uniformOnFinset_apply, ite_eq_right hk']
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)
@@ -222,10 +223,10 @@ theorem residualMeanSquare_eq_expect
   simp_rw [PMF.toMeasure_apply_singleton p _ (MeasurableSet.singleton _)]
   have hp (k : ℕ) :
       p k = if k ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
-    change (PMF.uniformOfFinset s _) k = _
+    change (PMF.uniformOnFinset s _) k = _
     by_cases hk : k ∈ s
-    · simp only [PMF.uniformOfFinset_apply, if_pos hk]
-    · simp only [PMF.uniformOfFinset_apply, if_neg hk]
+    · simp only [PMF.uniformOnFinset_apply, ite_eq_left hk]
+    · simp only [PMF.uniformOnFinset_apply, ite_eq_right hk]
   have hsectionEq (k : ℕ) (hk : k ∈ s) :
       (∫⁻ ω, residualSquare k ω ∂ℙ) =
         KKT.Stochastic.residualMeanSquare ℙ f c
@@ -259,12 +260,12 @@ theorem residualMeanSquare_eq_expect
               (s.card : ℝ≥0∞)⁻¹ := by
       apply Finset.sum_congr rfl
       intro k hk
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
     rw [hsum, ← Finset.sum_mul, hsumResidual]
     simp only [ENNReal.div_eq_inv_mul, mul_comm]
     dsimp only [s]
   · intro k hk
-    rw [if_neg hk, mul_zero]
+    rw [ite_eq_right hk, mul_zero]
 
 /-- The squared KKT residual mean of the independent uniform output, conditioned
 on survival of the underlying run through iteration `K`. -/

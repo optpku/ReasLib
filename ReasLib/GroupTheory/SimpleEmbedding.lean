@@ -142,7 +142,7 @@ private theorem adjoin_conj (P : CountableGroup.{u}) {x y : carrier P}
   refine isConj_iff.mpr ⟨HNNExtension.t (φ := e), ?_⟩
   rw [← HNNExtension.equiv_eq_conj (φ := e) ⟨x, mem_zpowers x⟩]
   exact congrArg (HNNExtension.of (φ := e))
-    ((cyclicEquiv_generator (adjoinTarget_order x y)).trans (if_pos h))
+    ((cyclicEquiv_generator (adjoinTarget_order x y)).trans (ite_eq_left h))
 
 private noncomputable def pairAt (P : CountableGroup.{u}) : ℕ → carrier P × carrier P :=
   (exists_surjective_nat (carrier P × carrier P)).choose
@@ -290,11 +290,15 @@ private def seedGenerator (C : Type u) [Group C] (b : Bool) (n : ℕ) :
 
 private theorem seedGenerator_order (C : Type u) [Group C] (b : Bool) (n : ℕ) :
     orderOf (seedGenerator C b n) = n := by
-  unfold seedGenerator
-  rw [orderOf_injective _ (of_injective (some (b, n)))]
-  change orderOf (ULift.up (Multiplicative.ofAdd (1 : ZMod n))) = n
-  rw [← MulEquiv.orderOf_eq MulEquiv.ulift]
-  exact ZMod.addOrderOf_one n
+  let x : seedFactor C (some (b, n)) := ULift.up (Multiplicative.ofAdd (1 : ZMod n))
+  calc
+    orderOf (seedGenerator C b n) = orderOf x :=
+      orderOf_injective (of (M := seedFactor C) (i := some (b, n)))
+        (of_injective (M := seedFactor C) (some (b, n))) x
+    _ = n := by
+      change orderOf (ULift.up (Multiplicative.ofAdd (1 : ZMod n))) = n
+      rw [← MulEquiv.orderOf_eq MulEquiv.ulift]
+      exact ZMod.addOrderOf_one n
 
 private theorem seed_pair (C : Type u) [Group C] (n : ℕ) (hn : n ≠ 1) :
     orderOf (seedGenerator C false n * seedGenerator C true n) = 0 := by
@@ -313,19 +317,22 @@ private theorem seed_pair (C : Type u) [Group C] (n : ℕ) (hn : n ≠ 1) :
 
 private theorem seed_decomposition (C : Type u) [Group C] (n : ℕ) (hn : n ≠ 1) :
     orderOf ((seedGenerator C false 0)⁻¹ * seedGenerator C true n) = 0 := by
-  unfold seedGenerator
-  rw [← map_inv]
+  let x : seedFactor C (some (false, 0)) := ULift.up (Multiplicative.ofAdd (1 : ZMod 0))
+  let y : seedFactor C (some (true, n)) := ULift.up (Multiplicative.ofAdd (1 : ZMod n))
+  change orderOf ((of (M := seedFactor C) (i := some (false, 0)) x)⁻¹ *
+    of (M := seedFactor C) (i := some (true, n)) y) = 0
+  rw [← map_inv (of (M := seedFactor C) (i := some (false, 0))) x]
   apply freeProduct_orderOf_mul (by simp : some (false, 0) ≠ some (true, n))
   · intro h
     have he : (seedGenerator C false 0)⁻¹ = 1 := by
-      unfold seedGenerator
-      rw [← map_inv, h, map_one]
+      change (of (M := seedFactor C) (i := some (false, 0)) x)⁻¹ = 1
+      rw [← map_inv (of (M := seedFactor C) (i := some (false, 0))) x, h, map_one]
     have ho := seedGenerator_order C false 0
     rw [← orderOf_inv, he, orderOf_one] at ho
     exact Nat.one_ne_zero ho
   · intro h
     have he : seedGenerator C true n = 1 := by
-      unfold seedGenerator
+      change of (M := seedFactor C) (i := some (true, n)) y = 1
       rw [h, map_one]
     exact hn ((seedGenerator_order C true n).symm.trans (he ▸ orderOf_one))
 
@@ -384,8 +391,9 @@ public theorem exists_countable_simple_divisible_embedding (C : Type u) [Group C
     ∃ (G : Type u) (_ : Group G) (f : C →* G) (_ : RootableBy G ℕ),
       Countable G ∧ IsSimpleGroup G ∧ Function.Injective f := by
   let P := @pack (CoprodI (seedFactor C)) _ (seedCountable C)
-  let f := intoLimit (stages P) (stageStep P) 0
   let G := carrier (completion P)
+  let f : { f : CoprodI (seedFactor C) →* G // Injective f } :=
+    intoLimit (stages P) (stageStep P) 0
   let a (n : ℕ) : G := f.1 (seedGenerator C false n)
   let b (n : ℕ) : G := f.1 (seedGenerator C true n)
   have ha (n : ℕ) : orderOf (a n) = n :=
@@ -633,7 +641,7 @@ private theorem rankTwo_noncommuting :
     if b.down then Equiv.swap (1 : Fin 3) 2 else Equiv.swap 0 1)
   have he := congrArg (fun x => f x (0 : Fin 3)) h
   simp only [c, d, f, map_mul, FreeGroup.lift_apply_of, Equiv.Perm.mul_apply,
-    Bool.false_eq_true, if_false, if_true] at he
+    Bool.false_eq_true, ite_false, ite_true] at he
   exact (by decide : (Equiv.swap (0 : Fin 3) 1) (Equiv.swap 1 2 0) ≠
     (Equiv.swap 1 2) (Equiv.swap 0 1 0)) he
 
@@ -721,7 +729,7 @@ private theorem avoidCyclicSubgroups {G F : Type*} [Group G] [Group F]
     have hx := hp i
     have hy := hp j
     rw [← he] at hy
-    rw [disjoint_iff_inf_le, SetLike.le_def] at hx hy
+    rw [disjoint_iff_inf_le, IsConcreteLE.le_iff] at hx hy
     push Not at hx hy
     obtain ⟨x, hx, hx1⟩ := hx
     obtain ⟨y, hy, hy1⟩ := hy
@@ -946,7 +954,7 @@ public theorem exists_simple_embedding_rank_le_six (C : Type u) [Group C] [Count
       | inv x hx => simpa using N.inv_mem hx
     have hFree (w : FreeGroup Bool) : J w ∈ N := by
       induction w using FreeGroup.induction_on with
-      | C1 => simp
+      | one => simp
       | of b => cases b <;> assumption
       | inv_of x hx => simpa using N.inv_mem hx
       | mul x y hx hy => simpa using N.mul_mem hx hy
@@ -990,7 +998,9 @@ public theorem exists_simple_embedding_rank_le_six (C : Type u) [Group C] [Count
     -- Dividing the crossed word by a conjugate of X isolates Y.
     have hy : Y ∈ N := by
       have h := N.mul_mem hcross (N.inv_mem (hN.conj_mem _ hx Y))
-      have he : (Y ^ 2 * X * Y⁻¹) * (Y * X * Y⁻¹)⁻¹ = Y := by group
+      have he : (Y ^ 2 * X * Y⁻¹) * (Y * X * Y⁻¹)⁻¹ = Y := by
+        simp only [pow_two, mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left,
+          mul_inv_cancel_left, mul_inv_cancel, mul_one]
       rwa [he] at h
     have ht : T ∈ N := by
       have h := hword 2

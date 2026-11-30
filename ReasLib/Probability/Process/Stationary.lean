@@ -122,7 +122,7 @@ theorem canonical_process_stationary_iff_measurePreserving_tail (P : Measure (�
   constructor
   · intro hstationary
     have htailMeas : Measurable (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) :=
-      measurable_pi_lambda _ fun i ↦ measurable_pi_apply (i + 1)
+      Measurable.of_eval fun i ↦ measurable_pi_apply (i + 1)
     have htailEq : (fun (ω : ℕ → E) (t : ℕ) ↦ Stream'.tail ω t) =
         fun ω t ↦ Function.eval (1 + t) ω := by
       funext ω t
@@ -149,7 +149,7 @@ lemma IsStationaryProcess.stationary_pathLaw
   have htailMeas : Measurable shift := by
     -- Each shifted coordinate is a coordinate projection, so the tail map is
     -- measurable on path space.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_pi_apply (i + 1 : ℕ)
   have htailMap : Measure.map shift Q = Q := by
     -- Stationarity identifies the shifted path map with the original path map in

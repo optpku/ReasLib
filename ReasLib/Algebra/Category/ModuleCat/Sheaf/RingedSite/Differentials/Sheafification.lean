@@ -23,7 +23,6 @@ two commutative-ring presheaves.
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

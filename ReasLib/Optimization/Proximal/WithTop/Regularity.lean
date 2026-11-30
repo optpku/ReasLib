@@ -257,7 +257,7 @@ theorem continuousOn_envelope {d : ℕ} (σ : EuclideanSpace ℝ (Fin d) → Wit
     obtain ⟨u, hu⟩ := prox_nonempty σ hProper hLsc hBounded (center p) (time p) (htime p)
     exact ⟨u, envelope_eq_of_mem_prox (htime p) hu⟩
   obtain ⟨b, hb⟩ := hProper.exists_real_lower_bound hBounded
-  refine continuousOn_iff_continuous_restrict.mpr
+  refine continuousOn_iff_continuous_domRestrict.mpr
     (continuous_iff_lower_upperSemicontinuous.mpr ?_ : Continuous value)
   constructor
   · -- A compact sublevel projection misses the reference point at every lower threshold.

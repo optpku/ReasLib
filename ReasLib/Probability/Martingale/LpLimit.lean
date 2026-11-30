@@ -595,20 +595,11 @@ private lemma eventually_smallELpNormDifferenceAtIntegerHorizon
   intro m hm n hn
   have hm' := hN m hm
   have hn' := hN n hn
-  have hm_mem :
-      MemLp (X m t - Y t) (ENNReal.ofReal p) μ :=
-    ((hY_tendsto t).memLpSeq m).sub (hY_tendsto t).memLp
-  have hn_mem :
-      MemLp (Y t - X n t) (ENNReal.ofReal p) μ :=
-    (hY_tendsto t).memLp.sub ((hY_tendsto t).memLpSeq n)
   have htriangle :
       eLpNorm ((X m t - Y t) + (Y t - X n t)) (ENNReal.ofReal p) μ ≤
         eLpNorm (X m t - Y t) (ENNReal.ofReal p) μ +
-          eLpNorm (Y t - X n t) (ENNReal.ofReal p) μ := by
-    exact
-      eLpNorm_add_le hm_mem.aestronglyMeasurable hn_mem.aestronglyMeasurable
-        (by
-          simpa [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hp.le)
+          eLpNorm (Y t - X n t) (ENNReal.ofReal p) μ :=
+    eLpNorm_add_le (Fact.out : 1 ≤ ENNReal.ofReal p)
   have hneg :
       eLpNorm (Y t - X n t) (ENNReal.ofReal p) μ =
         eLpNorm (X n t - Y t) (ENNReal.ofReal p) μ := by
@@ -728,7 +719,8 @@ private lemma rowCrossingMeasure_le_of_eLpNormBound
       _ = eLpNorm (Δ (N + 1)) (q : ℝ≥0∞) μ ^ p := by
             exact
               (MeasureTheory.eLpNorm_nnreal_pow_eq_lintegral
-                (μ := μ) (f := Δ (N + 1)) (p := q) hq_ne).symm
+                (μ := μ) (f := Δ (N + 1)) (p := q) hq_ne
+                (hΔ.integrable (N + 1)).aestronglyMeasurable).symm
       _ = eLpNorm (Δ (N + 1)) (ENNReal.ofReal p) μ ^ p := by
             have hq_cast : (q : ℝ≥0∞) = ENNReal.ofReal p :=
               (ENNReal.ofReal_eq_coe_nnreal hp0).symm

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Tactic.Recall
+public import Lean.Elab.Recall
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.FiniteLength

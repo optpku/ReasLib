@@ -63,7 +63,6 @@ theorem leftAdjointMap_homEquiv_naturality
     simpa only [Functor.id_obj, Functor.comp_obj] using
       (unit_conjugateEquiv_symm (adj Y) (adj X) (G.map f.op) A).symm
   erw [← Category.assoc, h, Category.assoc, ← (G.map f.op).naturality g]
-  rfl
 
 /-- The inverse-transpose form of naturality for the generated left-adjoint parameter map. -/
 @[reassoc, stacks 0E1U "left mate inverse transpose"]

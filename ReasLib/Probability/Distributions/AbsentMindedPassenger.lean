@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Probability.Distributions.Uniform
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -25,7 +26,7 @@ before the next random choice.
 def chosenSeatsFromRemaining : Finset ℕ → PMF (Finset ℕ)
   | s =>
       let choices := insert 1 s
-      let p : PMF ℕ := PMF.uniformOfFinset choices (by simp [choices])
+      let p : PMF ℕ := PMF.uniformOnFinset choices (by simp [choices])
       p.bindOnSupport fun j hj ↦
         if h1 : j = 1 then
           PMF.pure ∅
@@ -35,7 +36,9 @@ def chosenSeatsFromRemaining : Finset ℕ → PMF (Finset ℕ)
 termination_by s => s.card
 decreasing_by
   have hj' : j ∈ insert 1 s := by
-    simpa [p, choices] using hj
+    by_contra h
+    exact (PMF.mem_support_iff _ _).mp hj
+      (PMF.uniformOnFinset_apply_of_notMem (Finset.insert_nonempty 1 s) h)
   have hjs : j ∈ s := by
     rcases Finset.mem_insert.mp hj' with h | h
     · contradiction
@@ -70,7 +73,7 @@ def reservedSeatProbability (n k : ℕ) : ℝ :=
 uniform first choice from `insert 1 s`. -/
 lemma chosenSeatsFromRemaining_eq_bind (s : Finset ℕ) :
     chosenSeatsFromRemaining s =
-      (PMF.uniformOfFinset (insert 1 s) (by simp)).bind fun j ↦
+      (PMF.uniformOnFinset (insert 1 s) (by simp)).bind fun j ↦
         if h1 : j = 1 then
           PMF.pure ∅
         else
@@ -109,7 +112,7 @@ private lemma chosenSeatsFromRemaining_mem_remaining {s chosen : Finset ℕ} {x 
     rw [chosenSeatsFromRemaining_eq_bind] at hchosen
     rcases
         (@PMF.mem_support_bind_iff _ _
-          (PMF.uniformOfFinset (insert 1 s) (by simp))
+          (PMF.uniformOnFinset (insert 1 s) (by simp))
           (fun j ↦
             if h1 : j = 1 then
               PMF.pure ∅
@@ -118,7 +121,9 @@ private lemma chosenSeatsFromRemaining_mem_remaining {s chosen : Finset ℕ} {x 
                 (chosenSeatsFromRemaining (s.filter fun m ↦ j < m)))
           chosen).1 hchosen with ⟨j, hj, hbranch⟩
     have hj' : j ∈ insert 1 s := by
-      simpa using hj
+      by_contra h
+      exact (PMF.mem_support_iff _ _).mp hj
+        (PMF.uniformOnFinset_apply_of_notMem (Finset.insert_nonempty 1 s) h)
     by_cases h1 : j = 1
     · -- If the random chain stops at seat `1`, no reserved seat is recorded.
       have hchosenEmpty : chosen = ∅ := by
@@ -182,7 +187,7 @@ theorem reservedSeatProbability_first (n : ℕ) (hn : 0 < n) :
     reservedSeatProbability n 1 = (1 : ℝ) / n := by
   classical
   let choices : Finset ℕ := insert 1 (Finset.Icc 2 n)
-  let p : PMF ℕ := PMF.uniformOfFinset choices (by simp [choices])
+  let p : PMF ℕ := PMF.uniformOnFinset choices (by simp [choices])
   have hchoicesCard : choices.card = n := by
     dsimp [choices]
     cases n with
@@ -200,7 +205,7 @@ theorem reservedSeatProbability_first (n : ℕ) (hn : 0 < n) :
     · refine tsum_eq_single 1 ?_
       intro j hj
       -- Every nonterminal branch records its first draw.
-      simp only [dif_neg hj, PMF.toOuterMeasure_map_apply]
+      simp only [dite_eq_right hj, PMF.toOuterMeasure_map_apply]
       rw [show (insert j) ⁻¹' ({∅} : Set (Finset ℕ)) = (∅ : Set (Finset ℕ)) by
         ext t
         simp]
@@ -212,7 +217,7 @@ theorem reservedSeatProbability_first (n : ℕ) (hn : 0 < n) :
     simp [GetsReservedSeat]
   rw [reservedSeatProbability, hevent, hmeasure]
   rw [show p 1 = (choices.card : ℝ≥0∞)⁻¹ from
-    PMF.uniformOfFinset_apply_of_mem _ (by simp [choices]), hchoicesCard]
+    PMF.uniformOnFinset_apply_of_mem _ (by simp [choices]), hchoicesCard]
   simp [one_div]
 
 /-- Once every remaining reserved seat label is larger than `k`, the reduced process can no
@@ -310,7 +315,7 @@ private lemma avoidSeatProbability_step {n k m : ℕ}
         (chosenSeatsFromRemaining ((Finset.Icc m n).filter fun t ↦ j < t))
   let branchProbability : ℕ → ℝ := fun j ↦
     (((@PMF.toMeasure _ ⊤ (branch j)) {chosen | k ∉ chosen}).toReal)
-  let p : PMF ℕ := PMF.uniformOfFinset choices hchoicesNonempty
+  let p : PMF ℕ := PMF.uniformOnFinset choices hchoicesNonempty
   have hnotMemOne : 1 ∉ Finset.Icc m n := by
     intro h
     have hm1 : m ≤ 1 := (Finset.mem_Icc.mp h).1
@@ -386,7 +391,7 @@ private lemma avoidSeatProbability_step {n k m : ℕ}
       MeasurableSpace.measurableSet_top]
     rw [tsum_eq_sum fun j hj ↦ by
       have hpj : p j = 0 := by
-        simpa [p] using PMF.uniformOfFinset_apply_of_notMem (s := choices) (hs := hchoicesNonempty)
+        simpa [p] using PMF.uniformOnFinset_apply_of_notMem (s := choices) (hs := hchoicesNonempty)
           (a := j) hj
       simp [hpj]]
     rw [ENNReal.toReal_sum fun j hj ↦ ENNReal.mul_ne_top (p.apply_ne_top j) (by simp)]

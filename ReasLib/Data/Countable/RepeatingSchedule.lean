@@ -5,7 +5,7 @@ Authors: Zichen Wang
 -/
 module
 
-public import Mathlib.Data.Countable.Defs
+public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Data.Set.Finite.Basic
 

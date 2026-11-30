@@ -4,6 +4,7 @@ public import ReasLib.Probability.Convolution.IndependentSum
 public import ReasLib.Probability.InfiniteDivisibility
 public import Mathlib.Probability.HasLawExists
 public import Mathlib.Probability.IdentDistrib
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -49,8 +50,8 @@ infinite divisibility of its law as a probability measure on its value space. -/
 theorem isInfinitelyDivisibleRandomVariable_iff_law_isInfinitelyDivisible
     (hX : Measurable X) :
     IsInfinitelyDivisibleRandomVariable P X ↔
-      IsInfinitelyDivisible (ProbabilityMeasure.map ⟨P, inferInstance⟩ hX.aemeasurable) := by
-  let μX : ProbabilityMeasure E := ProbabilityMeasure.map ⟨P, inferInstance⟩ hX.aemeasurable
+      IsInfinitelyDivisible (ProbabilityMeasure.map ⟨P, inferInstance⟩ X) := by
+  let μX : ProbabilityMeasure E := ProbabilityMeasure.map ⟨P, inferInstance⟩ X
   constructor
   · intro hInfDivX
     refine (show IsInfinitelyDivisible μX from ?_)
@@ -69,8 +70,7 @@ theorem isInfinitelyDivisibleRandomVariable_iff_law_isInfinitelyDivisible
       _ = Measure.map X P := by
             symm
             exact hIdent.map_eq
-      _ = (μX : Measure E) := by
-            simp [μX, ProbabilityMeasure.toMeasure_map]
+      _ = (μX : Measure E) := rfl
   · intro hμ
     have hμ' : IsInfinitelyDivisible μX := by
       simpa [μX] using hμ
@@ -96,9 +96,8 @@ theorem isInfinitelyDivisibleRandomVariable_iff_law_isInfinitelyDivisible
     · -- Proof comment: the i.i.d. structure survives bundling the ambient measure as a probability
       -- measure.
       exact hY_indep'
-    · have hX_law : HasLaw X (μX : Measure E) P := by
-        refine ProbabilityTheory.HasLaw.mk hX.aemeasurable ?_
-        simp [μX, ProbabilityMeasure.toMeasure_map]
+    · have hX_law : HasLaw X (μX : Measure E) P :=
+        ProbabilityTheory.HasLaw.mk hX.aemeasurable rfl
       let hSumPowLaw := iidSum_hasLawPow (P' := P'') (ν := ν) n Y hY_meas hY_law' hY_indep'
       have hSumLaw : HasLaw (fun ω ↦ ∑ i, Y i ω) (μX : Measure E) P'' := by
         refine ProbabilityTheory.HasLaw.mk (by fun_prop) ?_

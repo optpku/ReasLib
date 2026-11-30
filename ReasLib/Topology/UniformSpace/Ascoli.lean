@@ -15,7 +15,7 @@ theorem tendstoUniformlyOn_of_uniformEquicontinuous
     (h_eqcont : UniformEquicontinuous F) {K : Set X} (hK : IsCompact K) :
     TendstoUniformlyOn F f p K := by
   let 𝔖 : Set (Set X) := {K}
-  have h_restrict : Tendsto ((⋃₀ 𝔖).restrict ∘ F) p (𝓝 ((⋃₀ 𝔖).restrict f)) := by
+  have h_restrict : Tendsto ((⋃₀ 𝔖).domRestrict ∘ F) p (𝓝 ((⋃₀ 𝔖).domRestrict f)) := by
     rw [tendsto_pi_nhds]
     intro x
     exact h_pointwise (x : X)

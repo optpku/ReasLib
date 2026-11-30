@@ -48,7 +48,8 @@ private theorem fittingIdeal_eq_top_of_subsingleton (R N : Type u) [CommRing R]
     have hv : (fun a b : Fin (n - k) ↦ (v b).1 (e a)) =
         (1 : Matrix (Fin (n - k)) (Fin (n - k)) R) := by
       ext a b
-      simp [v, Pi.single_apply, e.injective.eq_iff, Matrix.one_apply]
+      change (Pi.single (e b) (1 : R) : Fin n → R) (e a) = _
+      simp [Pi.single_apply, e.injective.eq_iff, Matrix.one_apply]
     have hm :
         Matrix.det (Matrix.submatrix
           (fun a b ↦ b.1 a : Matrix (Fin n) (LinearMap.ker π) R) e v) ∈

@@ -67,7 +67,7 @@ theorem eVariationOn.ite_le_const_Icc {a c b : ℝ} (hac : a ≤ c) (hcb : c < b
       eVariationOn f (Icc a c) = eVariationOn (fun _ : ℝ ↦ f0) (Icc a c) := by
         apply eVariationOn.congr
         intro x hx
-        exact if_pos hx.2
+        exact ite_eq_left hx.2
       _ = 0 := by
         apply eVariationOn.constant_on
         rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
@@ -77,7 +77,7 @@ theorem eVariationOn.ite_le_const_Icc {a c b : ℝ} (hac : a ≤ c) (hcb : c < b
       eVariationOn f (Ioc c b) = eVariationOn (fun _ : ℝ ↦ f1) (Ioc c b) := by
         apply eVariationOn.congr
         intro x hx
-        exact if_neg (not_le.mpr hx.1)
+        exact ite_eq_right (not_le.mpr hx.1)
       _ = 0 := by
         apply eVariationOn.constant_on
         rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
@@ -95,11 +95,11 @@ theorem eVariationOn.ite_le_const_Icc {a c b : ℝ} (hac : a ≤ c) (hcb : c < b
     apply Tendsto.congr' ?_ tendsto_const_nhds
     filter_upwards [self_mem_nhdsWithin] with x hx
     dsimp [f]
-    rw [if_neg (not_le.mpr hx.2)]
+    rw [ite_eq_right (not_le.mpr hx.2)]
   have hjump := eVariationOn.eVariationOn_on_inter_Ici_eq_Ioi_add_edist
     hright_neBot (show c ∈ Icc c b from ⟨le_rfl, hcb.le⟩) hright_tendsto
   rw [hIccIci, hIccIoi, hright_zero, zero_add] at hjump
-  have hcut : f c = f0 := if_pos le_rfl
+  have hcut : f c = f0 := ite_eq_left le_rfl
   rw [← hsplit, hleft, zero_add, hjump, hcut, edist_dist, Real.dist_eq, abs_sub_comm]
 
 /-- The signed real variation from `a` to `b` of the step taking value `f0`

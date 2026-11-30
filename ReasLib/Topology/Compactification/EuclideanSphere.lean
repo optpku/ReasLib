@@ -137,14 +137,14 @@ def stereographicProjectionHomeomorph (n : ℕ) :
         apply sphere.injective
         rw [sphere.apply_symm_apply, hx]
         rfl
-      rw [hInfinity, if_pos (hpole.mpr hx)]
+      rw [hInfinity, ite_eq_left (hpole.mpr hx)]
       rfl
     · have hpre : sphere.symm x = ↑(stereographic hv x) := by
         apply sphere.injective
         rw [sphere.apply_symm_apply]
         change x = (stereographic hv).symm (stereographic hv x)
         exact ((stereographic hv).left_inv (by simpa [pole] using hx)).symm
-      rw [hpre, if_neg (fun h => hx (hpole.mp h))]
+      rw [hpre, ite_eq_right (fun h => hx (hpole.mp h))]
       apply congrArg ((↑) : EuclideanSpace ℝ (Fin n) → OnePoint (EuclideanSpace ℝ (Fin n)))
       change (1 / 2 : ℝ) • coordinates (stereographic hv x) = _
       rw [stereographic_apply, map_smul, coordinates_projection, smul_smul, inner_v]

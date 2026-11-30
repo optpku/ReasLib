@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Convex.FirstOrder
 public import ReasLib.Analysis.Series.SummationByParts

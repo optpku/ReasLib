@@ -34,7 +34,7 @@ public theorem tendstoInMean_indicator_one_zero_iff {Ω : Type*} [MeasurableSpac
     rw [integrable_indicator_iff (hs n)]
     simp [lt_top_iff_ne_top]
   have h_norm (n : ℕ) : eLpNorm ((s n).indicator (fun _ ↦ (1 : ℝ))) 1 μ = μ (s n) := by
-    rw [eLpNorm_indicator_const (hs n) one_ne_zero ENNReal.one_ne_top]
+    rw [eLpNorm_indicator_const (hs n).nullMeasurableSet one_ne_zero ENNReal.one_ne_top]
     simp
   rw [tendstoInMean_iff]
   simp only [sub_zero, h_norm, h_integrable, integrable_zero, true_and]
@@ -136,7 +136,8 @@ public theorem typewriterSequence_eLpNorm (n : ℕ) :
       ENNReal.ofReal (1 / (2 : ℝ) ^ Nat.log2 (n + 1)) := by
   have hs : MeasurableSet (typewriterSupport n) := typewriterSupport_measurable n
   -- The indicator takes only the value `1`, so the seminorm is the support measure.
-  rw [typewriterSequence, eLpNorm_indicator_const hs one_ne_zero ENNReal.one_ne_top,
+  rw [typewriterSequence,
+    eLpNorm_indicator_const hs.nullMeasurableSet one_ne_zero ENNReal.one_ne_top,
     typewriterSupport_measure]
   simp
 
@@ -344,7 +345,7 @@ public theorem escapingIndicatorSequence_eLpNorm (n : ℕ) :
     eLpNorm (escapingIndicatorSequence n) 1 (volume : Measure ℝ) = 1 := by
   -- The translated interval always has Lebesgue measure `1`.
   rw [escapingIndicatorSequence,
-    eLpNorm_indicator_const measurableSet_Icc one_ne_zero ENNReal.one_ne_top, Real.volume_Icc]
+    eLpNorm_indicator_const nullMeasurableSet_Icc one_ne_zero ENNReal.one_ne_top, Real.volume_Icc]
   simp
 
 /-- The indicators of the translated closed unit intervals converge to zero at every real point,

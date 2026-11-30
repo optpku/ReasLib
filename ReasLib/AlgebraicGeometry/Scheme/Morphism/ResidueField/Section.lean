@@ -36,20 +36,20 @@ theorem section_residueFieldMap_bijective
   have hstalk_comp :
       f.stalkMap (e y) ≫ e.stalkMap y =
         (Y.presheaf.stalkCongr (.of_eq hy)).hom := by
-    have htmp :=
-      (Scheme.Hom.stalkMap_congr_hom (f := e ≫ f) (g := (𝟙 Y : Y ⟶ Y)) hsec (x := y))
-    rw [Scheme.Hom.stalkMap_comp] at htmp
-    simpa using htmp
+    refine Eq.trans (Scheme.Hom.stalkMap_comp e f y).symm ?_
+    have hcongr := Scheme.Hom.stalkMap_congr_hom (e ≫ f) (𝟙 Y) hsec y
+    simp only [Scheme.Hom.stalkMap_id] at hcongr
+    exact hcongr.trans (Category.comp_id ((Y.presheaf.stalkCongr (.of_eq hy)).hom))
   let retraction : Y.presheaf.stalk y ⟶ X.presheaf.stalk (e y) :=
-    (Y.presheaf.stalkCongr (.of_eq hy.symm)).hom ≫ f.stalkMap (e y)
+    (Y.presheaf.stalkCongr (.of_eq hy)).inv ≫ f.stalkMap (e y)
   have hretraction : retraction ≫ e.stalkMap y = 𝟙 _ := by
     -- The transport isomorphism cancels the stalk-level section identity.
-    simp [retraction, hstalk_comp, Category.assoc]
+    simp only [retraction, Category.assoc, hstalk_comp, Iso.inv_hom_id]
   have hsurj : Function.Surjective (e.stalkMap y).hom := by
     intro t
     refine ⟨retraction.hom t, ?_⟩
     change (retraction ≫ e.stalkMap y).hom t = t
-    simpa [hretraction]
+    simp [hretraction]
   -- A surjective local ring map induces a bijection on residue fields.
   change Function.Bijective (IsLocalRing.ResidueField.map (e.stalkMap y).hom)
   exact RingHom.ResidueField.map_bijective_of_surjective (e.stalkMap y).hom hsurj

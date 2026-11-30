@@ -47,11 +47,21 @@ private noncomputable def twisted
   toFun a := ⟨algebraMap A B a, dA a⟩
   map_zero' := by ext <;> simp
   map_one' := by ext <;> simp
-  map_add' a b := by ext <;> simp
+  map_add' a b := by
+    ext
+    · change algebraMap A B (a + b) = algebraMap A B a + algebraMap A B b
+      exact map_add (algebraMap A B) a b
+    · change dA (a + b) = dA a + dA b
+      exact dA.map_add a b
   map_mul' a b := by
     ext
-    · simp
-    · simp [dA.leibniz]
+    · change algebraMap A B (a * b) = algebraMap A B a * algebraMap A B b
+      exact (algebraMap A B).map_mul a b
+    · change dA (a * b) =
+        algebraMap A B a • dA b + MulOpposite.op (algebraMap A B b) • dA a
+      rw [dA.leibniz, op_smul_eq_smul,
+        IsScalarTower.algebraMap_smul (R := A) (A := B),
+        IsScalarTower.algebraMap_smul (R := A) (A := B)]
   commutes' r := by
     ext
     · change algebraMap A B (algebraMap R A r) = algebraMap R B r
@@ -172,8 +182,8 @@ theorem existsUniqueDerivation
   have hgd_eq : gd = g := huniq gd hgd
   apply Derivation.ext
   intro p
-  have hp := congrArg TrivSqZeroExt.snd (DFunLike.congr_fun hgd_eq p)
-  simpa [dP, dPLinear, gd] using hp
+  change (gd p).snd = (g p).snd
+  exact congrArg TrivSqZeroExt.snd (DFunLike.congr_fun hgd_eq p)
 
 /-- A universal first-order thickening preserves relative Kähler
 differentials after extension to its target. -/

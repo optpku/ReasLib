@@ -201,7 +201,7 @@ def eulerFactor {K : DerivedCategory (ModuleCat R)}
   haveI : P.IsStrictlyLE b := instLE
   -- Local instance justification (noncanonical choice): K-projectivity of a bounded finite-projective complex depends on that chosen `IsStrictlyLE` bound, so it is not a global instance from `IsBoundedFiniteProjective`.
   haveI : P.IsKProjective := CochainComplex.isKProjective_of_projective P b
-  let g := e.hom ≫ f ≫ e.inv
+  let g := e.hom ≫ f.asHom ≫ e.inv
   let iso := DerivedCategory.quotientCompQhIso (ModuleCat R)
   let g' := iso.hom.app P ≫ g ≫ iso.inv.app P
   let hmap := Function.surjInv
@@ -225,7 +225,7 @@ theorem eulerFactor_spec {K : DerivedCategory (ModuleCat R)}
       haveI : P.IsStrictlyLE b := instLE
       -- Local instance justification (noncanonical choice): K-projectivity of a bounded finite-projective complex depends on that chosen `IsStrictlyLE` bound, so it is not a global instance from `IsBoundedFiniteProjective`.
       haveI : P.IsKProjective := CochainComplex.isKProjective_of_projective P b
-      let g := e.hom ≫ f ≫ e.inv
+      let g := e.hom ≫ f.asHom ≫ e.inv
       let iso := DerivedCategory.quotientCompQhIso (ModuleCat R)
       let g' := iso.hom.app P ≫ g ≫ iso.inv.app P
       let hmap := Function.surjInv

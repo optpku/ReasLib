@@ -118,7 +118,7 @@ theorem is_l_smooth_on.strongConvex_gradient_descent_rates
   · intro k
     have hd := hf.strongConvex_gradient_descent_rate hsc hm hL ha.le hstep hupdate hgrad k
     have hu := hf.upper_bound convex_univ (mem_univ z) (mem_univ (x k))
-    simp only [hloc.fderiv_eq_zero, ContinuousLinearMap.zero_apply, add_zero] at hu
+    simp only [hloc.fderiv_eq_zero, zero_apply, add_zero] at hu
     refine ⟨hd, sub_nonneg.mpr (hz (mem_univ _)), ?_⟩
     have hscaled := mul_le_mul_of_nonneg_left hd (show 0 ≤ (L : ℝ)/2 by positivity)
     nlinarith

@@ -80,9 +80,9 @@ instance reprIsInvertible (x : PicardGroup C) :
   have hst : s * t = 1 := (Additive.toMul x).val_inv
   have hts : t * s = 1 := (Additive.toMul x).inv_val
   have hs : s = CategoryTheory.toSkeleton s.out := by
-    simpa [CategoryTheory.toSkeleton] using Quotient.out_eq s
+    exact (CategoryTheory.toSkeleton_fromSkeleton_obj s).symm
   have ht : t = CategoryTheory.toSkeleton t.out := by
-    simpa [CategoryTheory.toSkeleton] using Quotient.out_eq t
+    exact (CategoryTheory.toSkeleton_fromSkeleton_obj t).symm
   have hst' : CategoryTheory.toSkeleton (s.out ⊗ t.out) =
       CategoryTheory.toSkeleton (𝟙_ C) := by
     rw [← CategoryTheory.Skeleton.mul_eq s t, hst, CategoryTheory.Skeleton.one_eq]

@@ -420,7 +420,7 @@ theorem IsFejerMonotoneWithRespectTo.exists_tendsto_geometric_of_infDist_contrac
     simpa using hzero_ereal.liminf_eq
   have htfae :=
     IsFejerMonotoneWithRespectTo.convergence_tfae hxₙ hC_nonempty hC_closed
-  rcases (List.TFAE.out htfae 2 0).mp hliminf with ⟨x, hxC, hxlim⟩
+  rcases (List.TFAE.out htfae 3 1).mp hliminf with ⟨x, hxC, hxlim⟩
   refine ⟨x, hxC, hxlim, ?_⟩
   intro n
   have hlimit_bound :

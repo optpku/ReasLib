@@ -77,21 +77,10 @@ private theorem mem_groupoidRange_of_mem_fundamentalGroupRange
     (hγ : γ ∈ (FundamentalGroup.mapOfEq p rfl).range) :
     let ξ : hp.fundamentalGroupoidMap.Fiber (FundamentalGroupoid.mk (p e₀)) :=
       ⟨FundamentalGroupoid.mk e₀, rfl⟩
-    γ ∈ ξ.2 ▸ (hp.fundamentalGroupoidMap.mapVertexGroup ξ.1).range := by
-  -- Rewrite transported membership to the literal basepoint and use the same loop witness.
-  dsimp
-  have hγ' :
-      eqToHom rfl ≫ γ ≫ eqToHom rfl.symm ∈
-        (hp.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk e₀)).range := by
-    rcases MonoidHom.mem_range.mp hγ with ⟨δ, rfl⟩
-    exact MonoidHom.mem_range.mpr ⟨δ, by
-      change ((FundamentalGroupoid.map p).mapVertexGroup (FundamentalGroupoid.mk e₀)) δ =
-        eqToHom rfl ≫ (FundamentalGroup.mapOfEq p rfl) δ ≫ eqToHom rfl.symm
-      rw [← FundamentalGroup.mapOfEq_rfl (f := p) (x := e₀)]
-      simp⟩
-  exact
-    (Functor.mem_transport_mapVertexGroup_range_iff
-      (p := hp.fundamentalGroupoidMap) (e := FundamentalGroupoid.mk e₀) rfl γ).2 hγ'
+    γ.toArrow ∈ ξ.2 ▸ (hp.fundamentalGroupoidMap.mapVertexGroup ξ.1).range := by
+  change γ.toPath ∈ (hp.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk e₀)).range
+  apply (hp.mem_fundamentalGroup_range_iff_toPath_mem_mapVertexGroup_range e₀ γ).1
+  simpa only [← FundamentalGroup.mapOfEq_rfl] using hγ
 
 /-- Membership in the transported categorical subgroup at a target
 fiber point implies membership in the topological image subgroup at the corresponding lifted point.
@@ -100,28 +89,26 @@ private theorem mem_fundamentalGroupRange_of_mem_groupoidRange
     (hp' : IsPathConnectedCoveringMap p') (e₀ : E)
     (ξ' : hp'.fundamentalGroupoidMap.Fiber (FundamentalGroupoid.mk (p e₀)))
     (γ : FundamentalGroup B (p e₀))
-    (hγ : γ ∈ ξ'.2 ▸ (hp'.fundamentalGroupoidMap.mapVertexGroup ξ'.1).range) :
+    (hγ : γ.toArrow ∈ ξ'.2 ▸ (hp'.fundamentalGroupoidMap.mapVertexGroup ξ'.1).range) :
     γ ∈ (FundamentalGroup.mapOfEq p'
       (hp'.fundamentalGroupoidMapFiberEquiv (p e₀) ξ').2).range := by
   -- Unpack the categorical fiber point and conjugate the witness through the transport equality.
   rcases ξ' with ⟨⟨x⟩, hx⟩
-  have hx' : p' x = p e₀ := by
-    simpa [IsPathConnectedCoveringMap.fundamentalGroupoidMap] using congrArg FundamentalGroupoid.as hx
   have hγ' :
-      eqToHom hx ≫ γ ≫ eqToHom hx.symm ∈
-        (hp'.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk x)).range := by
-    exact
-      (Functor.mem_transport_mapVertexGroup_range_iff
-        (p := hp'.fundamentalGroupoidMap) (e := FundamentalGroupoid.mk x) hx γ).1 hγ
+      eqToHom hx ≫ γ.toArrow ≫ eqToHom hx.symm ∈
+        (hp'.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk x)).range :=
+    (Functor.mem_transport_mapVertexGroup_range_iff
+      (p := hp'.fundamentalGroupoidMap) (e := FundamentalGroupoid.mk x) hx γ.toArrow).1 hγ
   rcases MonoidHom.mem_range.mp hγ' with ⟨δ, hδ⟩
-  refine MonoidHom.mem_range.mpr ⟨δ, ?_⟩
+  refine MonoidHom.mem_range.mpr ⟨FundamentalGroup.fromArrow δ, ?_⟩
+  apply End.ext
   change eqToHom hx.symm ≫
       (hp'.fundamentalGroupoidMap.mapVertexGroup (FundamentalGroupoid.mk x)) δ ≫
-      eqToHom hx = γ
+      eqToHom hx = γ.toArrow
   calc
-    _ = eqToHom hx.symm ≫ (eqToHom hx ≫ γ ≫ eqToHom hx.symm) ≫ eqToHom hx :=
+    _ = eqToHom hx.symm ≫ (eqToHom hx ≫ γ.toArrow ≫ eqToHom hx.symm) ≫ eqToHom hx :=
       congrArg (fun η ↦ eqToHom hx.symm ≫ η ≫ eqToHom hx) hδ
-    _ = γ := by
+    _ = γ.toArrow := by
       simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc, eqToHom_refl,
         Category.id_comp, Category.comp_id]
 
@@ -149,10 +136,10 @@ theorem subgroup_condition_topological_of_groupoid
       (g := k.left.toFunctor) ξ.1 ξ' hk hξ.symm
   intro γ hγ
   have hγ_source :
-      γ ∈ ξ.2 ▸ (hp.fundamentalGroupoidMap.mapVertexGroup ξ.1).range :=
+      γ.toArrow ∈ ξ.2 ▸ (hp.fundamentalGroupoidMap.mapVertexGroup ξ.1).range :=
     mem_groupoidRange_of_mem_fundamentalGroupRange hp e₀ γ hγ
   have hγ_target :
-      γ ∈ ξ'.2 ▸ (hp'.fundamentalGroupoidMap.mapVertexGroup ξ'.1).range :=
+      γ.toArrow ∈ ξ'.2 ▸ (hp'.fundamentalGroupoidMap.mapVertexGroup ξ'.1).range :=
     hsub_groupoid hγ_source
   -- Convert the transported categorical target membership back into the topological subgroup.
   exact mem_fundamentalGroupRange_of_mem_groupoidRange hp' e₀ ξ' γ hγ_target
@@ -326,7 +313,7 @@ theorem coveringSpaceHomToFiber_bijective
       @MulActionHom.mk _ _ id _ (fiberTranslationMulAction P (mk b)).toSMul
         _ (fiberTranslationMulAction P' (mk b)).toSMul
         (fun ξ ↦ e₂.symm (φ (e₁ ξ))) (fun γ ξ ↦ by
-          let δ : FundamentalGroup B b := (γ⁻¹ : mk b ⟶ mk b)
+          let δ : FundamentalGroup B b := FundamentalGroup.fromArrow (γ⁻¹ : mk b ⟶ mk b)
           -- Categorical scalars translate along the inverse arrow.
           apply e₂.injective
           change e₂ (e₂.symm (φ (e₁ (Functor.IsCovering.fiberTranslationMap P δ.toArrow ξ)))) =

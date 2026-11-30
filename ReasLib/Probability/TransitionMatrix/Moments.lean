@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Probability.TransitionMatrix
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

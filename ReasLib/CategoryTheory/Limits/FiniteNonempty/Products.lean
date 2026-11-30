@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Basic
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
-import Mathlib.Logic.Unique
+import Mathlib.Basic.Unique
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

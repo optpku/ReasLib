@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Const
 public import Mathlib.CategoryTheory.Types.Basic
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

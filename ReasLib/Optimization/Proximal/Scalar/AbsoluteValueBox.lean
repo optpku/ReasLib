@@ -7,7 +7,7 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Analysis.Convex.Distance
 public import ReasLib.Topology.Semicontinuity.EReal
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 
 @[expose] public section
 

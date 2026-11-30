@@ -8,6 +8,7 @@ public import Mathlib.Probability.Martingale.Basic
 
 import Mathlib.Probability.BorelCantelli
 import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Probability.ConditionalExpectation
 
 public section
 

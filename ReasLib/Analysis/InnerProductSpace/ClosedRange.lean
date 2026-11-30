@@ -122,7 +122,7 @@ theorem tfae_closed_range (T : H →L[ℝ] K) :
         IsClosed (T†.range : Set H),
         IsClosed ((T ∘L T†).range : Set K),
         ∃ α > 0, ∀ x ∈ T.kerᗮ, α * ‖x‖ ≤ ‖T x‖] := by
-  apply List.tfae_of_forall (IsClosed (T.range : Set K))
+  apply List.tfae_of_forall (b := IsClosed (T.range : Set K))
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with h | h | h | h <;> subst p

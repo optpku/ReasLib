@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Conjugate
 public import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

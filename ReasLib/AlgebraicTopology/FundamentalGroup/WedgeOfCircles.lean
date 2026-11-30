@@ -329,10 +329,11 @@ private theorem mapOfEq_comp_symm :
       (FundamentalGroup.mapOfEq (ContinuousMap.id basedSpace.right)
         underTopBasepoint_basedSpace.symm) =
       MonoidHom.id (FundamentalGroup Circle (1 : Circle)) := by
-  rw [← FundamentalGroup.mapOfEq_comp]
-  change FundamentalGroup.mapOfEq (ContinuousMap.id Circle) (x := (1 : Circle)) rfl = _
-  rw [← FundamentalGroup.mapOfEq_rfl]
-  exact fundamentalGroupMap_id (1 : Circle)
+  refine Eq.trans ?_ ((FundamentalGroup.mapOfEq_rfl (f := ContinuousMap.id Circle)
+    (1 : Circle)).symm.trans (fundamentalGroupMap_id (1 : Circle)))
+  exact (FundamentalGroup.mapOfEq_comp (ContinuousMap.id Circle) (ContinuousMap.id Circle)
+    (x := (1 : Circle)) (y := underTopBasepoint basedSpace) (z := (1 : Circle))
+    underTopBasepoint_basedSpace.symm underTopBasepoint_basedSpace).symm
 
 /-- Transport from the evaluated basepoint to `1` and back is the identity on the
 fundamental group of the based circle. -/
@@ -343,10 +344,13 @@ private theorem mapOfEq_symm_comp :
         underTopBasepoint_basedSpace) =
       MonoidHom.id
         (FundamentalGroup basedSpace.right (underTopBasepoint basedSpace)) := by
-  rw [← FundamentalGroup.mapOfEq_comp]
-  change FundamentalGroup.mapOfEq (ContinuousMap.id Circle) (x := (underTopBasepoint basedSpace)) rfl = _
-  rw [← FundamentalGroup.mapOfEq_rfl]
-  exact fundamentalGroupMap_id (underTopBasepoint basedSpace)
+  refine Eq.trans ?_ ((FundamentalGroup.mapOfEq_rfl (f := ContinuousMap.id Circle)
+    (underTopBasepoint basedSpace)).symm.trans
+      (fundamentalGroupMap_id (underTopBasepoint basedSpace)))
+  exact (FundamentalGroup.mapOfEq_comp (ContinuousMap.id Circle) (ContinuousMap.id Circle)
+    (x := underTopBasepoint basedSpace) (y := (1 : Circle))
+    (z := underTopBasepoint basedSpace)
+    underTopBasepoint_basedSpace underTopBasepoint_basedSpace.symm).symm
 
 /-- Transport between the two circle basepoints is a group
 equivalence. -/
@@ -394,8 +398,9 @@ private theorem based_circle_freeGroupUnit_comp_symm :
       based_circle_freeGroupUnit_equiv.symm.toMonoidHom =
       MonoidHom.id
         (FundamentalGroup basedSpace.right (underTopBasepoint basedSpace)) := by
-  ext u
-  exact based_circle_freeGroupUnit_equiv.right_inv u
+  apply MonoidHom.ext
+  intro u
+  exact based_circle_freeGroupUnit_equiv.apply_symm_apply u
 
 /-- Lift the single-circle equivalence into the indexed free product. -/
 private noncomputable def wedge_of_circles_coprod_map (ι : Type 0) :

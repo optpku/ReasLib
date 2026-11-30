@@ -128,7 +128,7 @@ theorem hasDerivativeInSeveralVariablesAt_iff_hasFDerivWithinAt
       ‖x - (x₀ : EuclideanSpace ℝ (Fin n))‖⁻¹ *
         ‖g x - g (x₀ : EuclideanSpace ℝ (Fin n)) -
           (LinearMap.toContinuousLinearMap L) (x - (x₀ : EuclideanSpace ℝ (Fin n)))‖
-  let ψ : E → ℝ := E.restrict θ
+  let ψ : E → ℝ := E.domRestrict θ
   have hψ_eq_target :
       ψ = (fun x : E =>
         ‖g x - (g x₀ + L ((x : EuclideanSpace ℝ (Fin n)) -

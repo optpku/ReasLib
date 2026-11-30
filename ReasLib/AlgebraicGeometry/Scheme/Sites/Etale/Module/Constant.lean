@@ -30,16 +30,20 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
 def etaleConstantModulePullbackIso :
     (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ)) ≅
-    (constantSheaf X.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ) :=
-  let terminal := MorphismProperty.Over.mkIdTerminal (@Etale) Y
-  let imageTerminal := IsTerminal.ofIso
-    (MorphismProperty.Over.mkIdTerminal (@Etale) X)
-    (Etale.globalEtalePullbackIso f).symm
+    (constantSheaf X.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ) := by
+  letI : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale :
+      MorphismProperty Scheme.{u}) :=
+    ⟨fun Z => (inferInstance : AlgebraicGeometry.Etale (𝟙 Z))⟩
+  let terminalAt (Z : Scheme.{u}) : IsTerminal (globalEtale Z) := by
+    exact MorphismProperty.Over.mkIdTerminal (@AlgebraicGeometry.Etale) Z
+  let terminal := terminalAt Y
+  let imageTerminal : IsTerminal ((smallEtalePullback f).obj (globalEtale Y)) :=
+    IsTerminal.ofIso (terminalAt X) (Etale.globalEtalePullbackIso f).symm
   let sourceAdj := (constantSheafAdj Y.smallEtaleTopology (ModuleCat.{u} Λ) terminal).comp
     ((smallEtalePullback f).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
       Y.smallEtaleTopology X.smallEtaleTopology)
   let targetAdj := constantSheafAdj X.smallEtaleTopology (ModuleCat.{u} Λ) imageTerminal
-  (sourceAdj.leftAdjointUniq targetAdj).app (ModuleCat.of Λ Λ)
+  exact (sourceAdj.leftAdjointUniq targetAdj).app (ModuleCat.of Λ Λ)
 
 /-- The canonical constant-module pullback morphism is the forward adjunction comparison. -/
 def etaleConstantModulePullbackHom := (etaleConstantModulePullbackIso f Λ).hom

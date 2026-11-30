@@ -54,8 +54,21 @@ noncomputable instance inverseImage_preservesFiniteColimits (a : A ⟶ B) :
 noncomputable def directImageCompIso (a : A ⟶ B) (b : B ⟶ C) :
     directImage a ⋙ directImage b ≅ directImage (a ≫ b) :=
   let siteIso : Scheme.smallEtalePullback b ⋙ Scheme.smallEtalePullback a ≅
-      Scheme.smallEtalePullback (a ≫ b) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) a b).symm
+      Scheme.smallEtalePullback (a ≫ b) := by
+    let stableAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hg ↦
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hg⟩
+    let pullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ ↦ (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) A B C a b
+      (stableAlong a) (stableAlong b) (pullbacksAlong a) (pullbacksAlong b)
+      (by infer_instance) (by infer_instance) (a ≫ b) rfl
   Functor.sheafPushforwardContinuousComp' siteIso
     AddCommGrpCat.{u + 1} C.smallEtaleTopology B.smallEtaleTopology
       A.smallEtaleTopology

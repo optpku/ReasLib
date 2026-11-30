@@ -9,6 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact.Descent
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
+import Mathlib.AlgebraicGeometry.PullbackCarrier
 
 /-!
 # Topology of field-extension base changes
@@ -36,10 +37,11 @@ theorem preimage_range_map
     Set.range
       (Limits.pullback.map X'.hom (FieldExtension.specMap k K) X.hom
         (FieldExtension.specMap k K) i.left (𝟙 _) (𝟙 _)
-        (by simpa using Over.w i) (by simp))
+        (by simp) (by simp))
   symm
-  simpa [Set.range_id, Set.inter_eq_left] using
-    (Scheme.Pullback.range_map X'.hom (FieldExtension.specMap k K) X.hom
-      (FieldExtension.specMap k K) i.left (𝟙 _) (𝟙 _) (by simp) (by simp))
+  have hRange : Set.range (⇑(𝟙 (Spec (CommRingCat.of K)))) = Set.univ := Set.range_id
+  simpa only [hRange, Set.preimage_univ, Set.inter_univ] using
+    (Scheme.Pullback.range_map (f := X'.hom) (g := FieldExtension.specMap k K)
+      X.hom (FieldExtension.specMap k K) i.left (𝟙 _) (𝟙 _) (by simp) (by simp))
 
 end AlgebraicGeometry.FieldExtension.Over

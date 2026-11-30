@@ -43,17 +43,18 @@ theorem liftTailMatrix_mul_eq_one
   -- Entrywise, the head row and column behave like the identity and the tail block multiplies as
   -- `S * V`.
   ext i j
+  rw [Matrix.mul_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
       | zero =>
-          simp [liftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+          simp [liftTailMatrix, Fin.sum_univ_succ]
       | succ j =>
-          simp [liftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ, eq_comm]
+          simp [liftTailMatrix, Fin.sum_univ_succ, eq_comm]
   | succ i =>
       cases j using Fin.cases with
       | zero =>
-          simp [liftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ, eq_comm]
+          simp [liftTailMatrix, Fin.sum_univ_succ]
       | succ j =>
           simpa [liftTailMatrix, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply] using
             congrArg (fun M : Matrix (Fin n) (Fin n) ℤ ↦ M i j) hSV
@@ -75,6 +76,7 @@ theorem liftHeadMatrix_mul_eq_one
   -- The first two coordinates multiply as `U * W`, while the remaining coordinates see only the
   -- identity tail block.
   ext i j
+  rw [Matrix.mul_apply]
   cases i using Fin.cases with
   | zero =>
       cases j using Fin.cases with
@@ -84,17 +86,19 @@ theorem liftHeadMatrix_mul_eq_one
       | succ j =>
           cases j using Fin.cases with
           | zero =>
+              rw [Matrix.one_apply_ne (Fin.succ_ne_zero (0 : Fin (n + 1))).symm]
               simpa [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ] using
                 congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ ↦ M 0 1) hUW
           | succ j =>
-              have hzero : ¬ (0 : Fin (n + 2)) = j.succ.succ := by
-                simpa [eq_comm] using (Fin.succ_ne_zero j.succ)
-              simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, hzero]
+              have hzero : ¬ (0 : Fin (n + 2)) = j.succ.succ :=
+                (Fin.succ_ne_zero j.succ).symm
+              simp [liftHeadMatrix, Fin.sum_univ_succ, hzero]
   | succ i =>
       cases i using Fin.cases with
       | zero =>
           cases j using Fin.cases with
           | zero =>
+              rw [Matrix.one_apply_ne (Fin.succ_ne_zero (0 : Fin (n + 1)))]
               simpa [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ] using
                 congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ ↦ M 1 0) hUW
           | succ j =>
@@ -105,24 +109,23 @@ theorem liftHeadMatrix_mul_eq_one
               | succ j =>
                   have hone : ¬ (1 : Fin (n + 2)) = j.succ.succ := by
                     simpa [eq_comm, Fin.succ_zero_eq_one] using (Fin.succ_succ_ne_one j)
-                  simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, hone]
+                  simp [liftHeadMatrix, Fin.sum_univ_succ, Matrix.one_apply, hone]
       | succ i =>
           cases j using Fin.cases with
           | zero =>
-              have hone : ¬ i.succ.succ = (1 : Fin (n + 2)) := by
-                simpa [Fin.succ_zero_eq_one] using (Fin.succ_succ_ne_one i)
-              simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, hone]
+              simp [liftHeadMatrix, Fin.sum_univ_succ]
           | succ j =>
               cases j using Fin.cases with
               | zero =>
                   have hone : ¬ i.succ.succ = (1 : Fin (n + 2)) := by
                     simpa [Fin.succ_zero_eq_one] using (Fin.succ_succ_ne_one i)
-                  simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, hone]
+                  simp [liftHeadMatrix, Fin.sum_univ_succ, Matrix.one_apply, hone]
               | succ j =>
-                  by_cases hij : i = j
-                  · subst hij
-                    simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
-                  · simp [liftHeadMatrix, Matrix.mul_apply, Fin.sum_univ_succ, hij]
+                  have h : (1 * 1 : Matrix (Fin n) (Fin n) ℤ) i j =
+                      (1 : Matrix (Fin n) (Fin n) ℤ) i j := by
+                    rw [Matrix.one_mul]
+                  rw [Matrix.mul_apply] at h
+                  simpa [liftHeadMatrix, Fin.sum_univ_succ, Matrix.one_apply] using h
 
 /-- On an integer row with zero tail, right multiplication by the head extension applies the
 `2 × 2` matrix to the first two coordinates and leaves the tail zero. -/

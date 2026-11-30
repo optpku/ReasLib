@@ -40,7 +40,7 @@ theorem killedKernelMatrix_apply
   -- outside `A`, singleton evaluation of `discreteMatrixKernel p` gives the matrix entry.
   by_cases hx : x ∈ A
   · simp [killedKernelMatrix, hx]
-  · rw [killedKernelMatrix, if_neg hx, if_neg hx]
+  · rw [killedKernelMatrix, ite_eq_right hx, ite_eq_right hx]
     simpa using
       congrArg ENNReal.toReal
         (discreteMatrixKernel_apply_singleton (p := p) (x := y) (y := x))

@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.HomSmall
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 public import Mathlib.CategoryTheory.Comma.LocallySmall
 public import Mathlib.CategoryTheory.Limits.EssentiallySmall
@@ -21,7 +22,9 @@ namespace AlgebraicGeometry.AlgebraicSpace.SpacesEtale.AtlasCharts
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
 instance spacesLocallySmall : LocallySmall.{u} (spacesEtaleSite X) := by
-  exact locallySmall_of_faithful
-    (MorphismProperty.Over.forget (@AlgebraicSpace.Etale S) ⊤ X)
+  refine ⟨fun U V => small_of_injective.{u}
+    (f := fun f : U ⟶ V => (f.left : U.left ⟶ V.left)) ?_⟩
+  intro f g h
+  exact MorphismProperty.Over.Hom.ext (A := U) (B := V) h
 
 end AlgebraicGeometry.AlgebraicSpace.SpacesEtale.AtlasCharts

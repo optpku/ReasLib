@@ -29,7 +29,8 @@ noncomputable abbrev vertexGroupAction (T : B ⥤ Type w) (b : B) :
       map_mul' := by
         intro g h
         funext x
-        simp [Function.End.mul_def] }
+        change T.map ((g * h)⁻¹) x = T.map g⁻¹ (T.map h⁻¹ x)
+        simp }
 
 /-- The scalar action of a loop on `T.obj b` is evaluation of `T.map` at its inverse. -/
 @[simp] theorem vertexGroupAction_smul_eq_map_inv (T : B ⥤ Type w) (b : B)
@@ -44,7 +45,7 @@ acts on `T.obj b` by direct evaluation of `T.map`. -/
 noncomputable abbrev vertexGroupMulAction (T : B ⥤ Type w) (b : B) :
     MulAction (CategoryTheory.End b) (T.obj b) :=
   MulAction.ofEndHom
-    { toFun := fun g x ↦ T.map g x
+    { toFun := fun g x ↦ T.map g.asHom x
       map_one' := by
         change (fun x ↦ T.map (𝟙 b) x) = id
         funext x
@@ -52,19 +53,17 @@ noncomputable abbrev vertexGroupMulAction (T : B ⥤ Type w) (b : B) :
       map_mul' := by
         intro g h
         change
-          (fun x ↦ T.map (h ≫ g) x) =
-            (fun x ↦ T.map g (T.map h x))
+          (fun x ↦ T.map (h.asHom ≫ g.asHom) x) =
+            (fun x ↦ T.map g.asHom (T.map h.asHom x))
         funext x
-        rw [T.map_comp]
-        rfl }
+        simp only [Functor.map_comp, types_comp_apply] }
 
 /-- The scalar action of an endomorphism on `T.obj b` is evaluation of `T.map`. -/
 @[simp] theorem vertexGroupMulAction_smul_eq_map (T : B ⥤ Type w) (b : B)
     (g : CategoryTheory.End b) (x : T.obj b) :
     -- Local instance justification (defeq pin): expose the explicit action value in scalar notation.
     letI := vertexGroupMulAction T b
-    g • x = T.map g x := by
-  change (fun y ↦ T.map g y) x = T.map g x
+    g • x = T.map g.asHom x := by
   rfl
 
 end CategoryTheory.Functor

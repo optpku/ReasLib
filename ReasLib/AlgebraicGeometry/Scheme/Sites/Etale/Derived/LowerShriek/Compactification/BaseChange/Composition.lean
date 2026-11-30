@@ -40,13 +40,12 @@ def hasSheafify_ofInteriorHom
 
 /-- Slice sheafification uses the same underlying site, without choosing a second instance. -/
 def hasWeakSheafify_ofInteriorHom_over
-    [∀ U : (CompDiagram.interior X g C).Etale,
+    [h : ∀ U : (CompDiagram.interior X g C).Etale,
       HasWeakSheafify ((CompDiagram.interior X g C).smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
     (U : (ofInteriorHom X g C).obj.right.left.Etale) :
     HasWeakSheafify ((ofInteriorHom X g C).obj.right.left.smallEtaleTopology.over U)
       (ModuleCat.{u} Λ) :=
-  inferInstanceAs (HasWeakSheafify
-    ((CompDiagram.interior X g C).smallEtaleTopology.over U) (ModuleCat.{u} Λ))
+  h U
 
 /-- The two spellings of the same interior use the same localization data and universe. -/
 def hasDerivedCategory_ofInteriorHom

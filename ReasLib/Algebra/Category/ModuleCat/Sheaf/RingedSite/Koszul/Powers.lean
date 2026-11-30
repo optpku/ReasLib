@@ -73,6 +73,7 @@ noncomputable def globalSectionAction
         ExtendedCech.sectionValue s V := PresheafOfModules.sections_property s g
     exact hs ▸ (M.val.map_smul g (ExtendedCech.sectionValue s U) x).symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The global-section action has the expected component on every object of the site. -/
 theorem globalSectionAction_app
     (s : (unitModule J O).sections) (M : ringedSiteModuleCategory J O) (U : Cᵒᵖ) :

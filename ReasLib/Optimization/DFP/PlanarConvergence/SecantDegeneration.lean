@@ -235,10 +235,12 @@ theorem orderedEigenvalues_product {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.IsHe
     rw [hA.det_eq_prod_eigenvalues]
     exact (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin 2)))).symm.prod_comp
       hA.eigenvalues₀
-  have hprod' : A.det = ∏ i : Fin 2, hA.eigenvalues₀ i := hprod
-  rw [Fin.prod_univ_two] at hprod'
-  convert! hprod'.symm using 1
-  exact mul_comm _ _
+  let eigenvalues : Fin 2 → ℝ := fun i ↦ hA.eigenvalues₀ i
+  have hprod' : A.det = ∏ i : Fin 2, eigenvalues i := hprod
+  exact calc
+    eigenvalues 1 * eigenvalues 0 = eigenvalues 0 * eigenvalues 1 := mul_comm _ _
+    _ = ∏ i : Fin 2, eigenvalues i := (Fin.prod_univ_two eigenvalues).symm
+    _ = A.det := hprod'.symm
 
 /-- Every ordered eigenvalue of a positive-definite planar matrix is positive. -/
 theorem orderedEigenvalue_pos {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.PosDef)

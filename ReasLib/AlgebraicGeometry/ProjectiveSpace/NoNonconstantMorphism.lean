@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

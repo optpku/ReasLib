@@ -65,9 +65,9 @@ private lemma variationOfMonotoneOn {B : ℝ → ℝ} {η : ℝ} (hη : 0 < η)
       ContDiffOn ℝ 1 A (Set.Ioo 0 η) ∧ Set.EqOn (deriv A) (deriv B) (Set.Ioo 0 η) := by
   let b := sInf (B '' Set.Ioo 0 η)
   let A (t : ℝ) := if t = 0 then 0 else B t - b
-  have hEq : Set.EqOn A (fun t ↦ B t - b) (Set.Ioo 0 η) := fun t ht ↦ if_neg ht.1.ne'
+  have hEq : Set.EqOn A (fun t ↦ B t - b) (Set.Ioo 0 η) := fun t ht ↦ ite_eq_right ht.1.ne'
   have hA : ContDiffOn ℝ 1 A (Set.Ioo 0 η) := (hSmooth.sub contDiffOn_const).congr hEq
-  have hzero : A 0 = 0 := if_pos rfl
+  have hzero : A 0 = 0 := ite_eq_left rfl
   refine ⟨A, hzero, ?_, hA, ?_⟩
   · -- The extension is continuous at zero by monotone convergence to the infimum.
     intro t ht

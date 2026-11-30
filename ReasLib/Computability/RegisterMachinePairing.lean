@@ -70,7 +70,7 @@ theorem realises_pairNextFinish : Realises pairNextFinish finishState := by
         run_one, step_inc (P := pairNextFinish) (p := 8) (a := 10) rfl,
         show pairNextFinish.length = 10 from rfl]
       refine congrArg _ (funext fun i => ?_)
-      simp only [finishState, if_pos h2, Function.update_apply]
+      simp only [finishState, ite_eq_left h2, Function.update_apply]
       split_ifs <;> simp_all
   · by_cases h1 : regs 2 = 1
     · -- `lo = 1`: the shell rollover, `a++` and `b := 0`
@@ -112,7 +112,7 @@ theorem realises_pairNextFinish : Realises pairNextFinish finishState := by
       · rw [show regs 1 + 4 = 3 + (regs 1 + 1) by omega, run_add, hpre, hdrain,
           show pairNextFinish.length = 10 from rfl]
         refine congrArg _ (funext fun i => ?_)
-        simp only [finishState, if_neg h2, if_pos h1, Function.update_apply]
+        simp only [finishState, ite_eq_right h2, ite_eq_left h1, Function.update_apply]
         split_ifs <;> simp_all
     · by_cases h3 : regs 3 = 0
       · -- `lo = 0`, `hi = 0`: the diagonal, `a := 0` and `b++`
@@ -140,7 +140,7 @@ theorem realises_pairNextFinish : Realises pairNextFinish finishState := by
             run_one, step_inc (P := pairNextFinish) (p := 7) (a := 10) rfl,
             show pairNextFinish.length = 10 from rfl]
           refine congrArg _ (funext fun i => ?_)
-          simp only [finishState, if_neg h2, if_neg h1, if_pos h3, Function.update_apply]
+          simp only [finishState, ite_eq_right h2, ite_eq_right h1, ite_eq_left h3, Function.update_apply]
           split_ifs <;> simp_all
       · -- `lo = 0`, `hi > 0`: below the diagonal, `b++`
         have hpre : run pairNextFinish ⟨0, regs⟩ 2 =
@@ -170,7 +170,7 @@ theorem realises_pairNextFinish : Realises pairNextFinish finishState := by
             hdrain, run_one, step_inc (P := pairNextFinish) (p := 7) (a := 10) rfl,
             show pairNextFinish.length = 10 from rfl]
           refine congrArg _ (funext fun i => ?_)
-          simp only [finishState, if_neg h2, if_neg h1, if_neg h3, Function.update_apply]
+          simp only [finishState, ite_eq_right h2, ite_eq_right h1, ite_eq_right h3, Function.update_apply]
           split_ifs <;> simp_all
 
 /-! ## The machine -/
@@ -193,34 +193,34 @@ theorem realises_pairNextMachine :
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide)).seq realises_pairNextFinish).congr fun regs => ?_
   rw [finishState]
-  simp only [Fin.reduceEq, if_true, if_false]
+  simp only [Fin.reduceEq, ite_true, ite_false]
   by_cases h2 : 2 ≤ regs 1 - regs 0
-  · rw [if_pos h2, show Nat.pairNext (regs 0, regs 1) = (regs 0 + 1, regs 1) by
+  · rw [ite_eq_left h2, show Nat.pairNext (regs 0, regs 1) = (regs 0 + 1, regs 1) by
       simp only [Nat.pairNext]
-      rw [if_pos (show regs 0 < regs 1 by omega), if_pos (show regs 0 + 1 < regs 1 by omega)]]
+      rw [ite_eq_left (show regs 0 < regs 1 by omega), ite_eq_left (show regs 0 + 1 < regs 1 by omega)]]
     funext i
     fin_cases i <;> simp
     all_goals omega
-  · rw [if_neg h2]
+  · rw [ite_eq_right h2]
     by_cases h1 : regs 1 - regs 0 = 1
-    · rw [if_pos h1, show Nat.pairNext (regs 0, regs 1) = (regs 0 + 1, 0) by
+    · rw [ite_eq_left h1, show Nat.pairNext (regs 0, regs 1) = (regs 0 + 1, 0) by
         simp only [Nat.pairNext]
-        rw [if_pos (show regs 0 < regs 1 by omega), if_neg (show ¬ regs 0 + 1 < regs 1 by omega)]
+        rw [ite_eq_left (show regs 0 < regs 1 by omega), ite_eq_right (show ¬ regs 0 + 1 < regs 1 by omega)]
         exact congrArg (fun x => (x, 0)) (by omega)]
       funext i
       fin_cases i <;> simp
       all_goals omega
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases h3 : regs 0 - regs 1 = 0
-      · rw [if_pos h3, show Nat.pairNext (regs 0, regs 1) = (0, regs 0 + 1) by
+      · rw [ite_eq_left h3, show Nat.pairNext (regs 0, regs 1) = (0, regs 0 + 1) by
           simp only [Nat.pairNext]
-          rw [if_neg (show ¬ regs 0 < regs 1 by omega), if_pos (show regs 0 = regs 1 by omega)]]
+          rw [ite_eq_right (show ¬ regs 0 < regs 1 by omega), ite_eq_left (show regs 0 = regs 1 by omega)]]
         funext i
         fin_cases i <;> simp
         all_goals omega
-      · rw [if_neg h3, show Nat.pairNext (regs 0, regs 1) = (regs 0, regs 1 + 1) by
+      · rw [ite_eq_right h3, show Nat.pairNext (regs 0, regs 1) = (regs 0, regs 1 + 1) by
           simp only [Nat.pairNext]
-          rw [if_neg (show ¬ regs 0 < regs 1 by omega), if_neg (show ¬ regs 0 = regs 1 by omega)]]
+          rw [ite_eq_right (show ¬ regs 0 < regs 1 by omega), ite_eq_right (show ¬ regs 0 = regs 1 by omega)]]
         funext i
         fin_cases i <;> simp
         all_goals omega

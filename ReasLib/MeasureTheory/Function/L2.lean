@@ -123,7 +123,7 @@ theorem inner_toLp_eq_integral_mul {f g : Ω → ℝ} (hf : MemLp f 2 μ) (hg : 
 self-inner product of its canonical class in `L²(μ)`. -/
 theorem lpNorm_two_eq_sqrt_inner_toLp {f : Ω → ℝ} (hf : MemLp f 2 μ) :
     lpNorm f 2 μ = Real.sqrt ⟪hf.toLp f, hf.toLp f⟫_ℝ := by
-  rw [← toReal_eLpNorm hf.aestronglyMeasurable, ← Lp.norm_toLp f hf, norm_eq_sqrt_real_inner]
+  rw [← toReal_eLpNorm, ← Lp.norm_toLp f hf, norm_eq_sqrt_real_inner]
 
 /-- For a square-integrable real representative, the `L²` seminorm is the square root of the
 integral of its pointwise square. -/

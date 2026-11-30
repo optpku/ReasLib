@@ -20,7 +20,6 @@ sheaf morphism associated to a morphism of ringed spaces.
 @[expose] public section
 open CategoryTheory CategoryTheory.Sheaf
 open CategoryTheory.Limits
-open PresheafOfModules.DifferentialsConstruction
 open SheafOfModules.RingedSite
 open TopCat.Sheaf
 open scoped ZeroObject AlgebraicGeometry TensorProduct

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.Asymptotics.Defs
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

@@ -26,6 +26,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Rees
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Module.LocalFiniteType
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import Mathlib.CategoryTheory.Subobject.Limits
 

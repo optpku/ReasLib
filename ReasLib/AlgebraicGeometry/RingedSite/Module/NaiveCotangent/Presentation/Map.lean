@@ -24,7 +24,6 @@ for maps of presentationwise naive cotangent complexes.
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

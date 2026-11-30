@@ -146,8 +146,11 @@ theorem naive_jacobian_isUnit (β : ι → A)
     (R := A) (σ := ι) (ι := ι) (v := relation β)
     (fun i ↦ i) Function.injective_id s hs
   have hP : P.jacobiMatrix = 1 := by
-    ext i j : 1
-    simp [P, relation, pderiv_X, Matrix.one_apply, Pi.single_apply, eq_comm]
+    refine Matrix.ext fun i j => ?_
+    rw [PreSubmersivePresentation.jacobiMatrix_apply]
+    change pderiv i (relation β j) = (1 : Matrix ι ι (MvPolynomial ι A)) i j
+    simp only [relation, map_sub, pderiv_X, pderiv_C, sub_zero,
+      Pi.single_apply, Matrix.one_apply, eq_comm]
   change IsUnit P.jacobian
   rw [P.jacobian_eq_jacobiMatrix_det, hP, Matrix.det_one, map_one]
   exact isUnit_one

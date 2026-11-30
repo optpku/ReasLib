@@ -42,6 +42,8 @@ variable {X Y : Scheme.{u}}
   stacks 0AXT "affine-open sections of a submodule"]
 abbrev subobjectSectionsSubmoduleOnAffineOpen
     {ℱ : X.Modules} (𝒢 : Subobject ℱ) (U : X.affineOpens) :
+    letI : Module Γ(X, U.1) (ℱ.val.obj (op U.1)) :=
+      (ℱ.val.obj (op U.1)).isModule
     Submodule Γ(X, U.1) (ℱ.val.obj (op U.1)) :=
   RingedSpace.Modules.subobjectSectionsSubmodule 𝒢 U.1
 

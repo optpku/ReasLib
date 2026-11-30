@@ -40,9 +40,10 @@ noncomputable abbrev cohomology
         (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
         (SheafOfModules.isCoherent X.ringCatSheaf))) (p : ℤ) :
     PNatInverseSystem X.Modules :=
-  K ⋙ (@DerivedCategory.Bounded.CohomologyIn.Homology.functor X.Modules _ _
+  K ⋙ (@DerivedCategory.Bounded.cohomologyIn X.Modules _ _
     (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
-    (SheafOfModules.isCoherent X.ringCatSheaf) p) ⋙
-    (SheafOfModules.isCoherent X.ringCatSheaf).ι
+    (SheafOfModules.isCoherent X.ringCatSheaf)).ι ⋙
+    (@DerivedCategory.Bounded.homologyFunctor X.Modules _ _
+      (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X) p)
 
 end AlgebraicGeometry.Scheme.ModuleDerived.BoundedSystem

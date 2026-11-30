@@ -1470,7 +1470,7 @@ theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq
       intro c hc
       by_cases hones' : c = Composition.ones (n : ℕ)
       · simp [hones']
-      · simp only [if_neg hones']
+      · simp only [ite_eq_right hones']
 
 /-- Evaluating the arbitrary positive non-all-ones
 composition difference on a repeated input commutes with the finite branch sum. -/
@@ -1516,7 +1516,7 @@ theorem comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply
       intro c hc
       by_cases hones' : c = Composition.ones (n : ℕ)
       · simp [hones']
-      · simp only [if_neg hones', sub_apply]
+      · simp only [ite_eq_right hones', sub_apply]
 
 /-- Branchwise bounds on arbitrary retained non-all-ones
 composition terms give a direct norm bound for the coefficient difference. -/
@@ -1558,7 +1558,7 @@ theorem norm_comp_coeff_sub_eq_nonOnes_of_inner_linear_eq_apply_le
       intro c hc
       by_cases hones' : c = Composition.ones (n : ℕ)
       · simp [hones']
-      · simp only [if_neg hones']
+      · simp only [ite_eq_right hones']
         exact hbranch c hones'
 
 /-- Replacing only the top outer coefficient
@@ -1883,7 +1883,7 @@ theorem norm_comp_topCoeff_outer_ones_apply_le
     calc
       ∏ _ : Fin m, ‖P.toFormalMultilinearSeries 1 (fun _ : Fin 1 ↦ x)‖ ≤
           ∏ _ : Fin m, (‖P.coeff ⟨1, Nat.succ_lt_succ hm⟩‖ * ‖x‖) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           exact norm_nonneg _
         · intro i hi
@@ -2548,7 +2548,7 @@ theorem comp_topCoeff_nonOnes_eq_zeroTopReplacement
   intro c hc
   by_cases hones : c = Composition.ones m
   · subst c
-    simp only [if_pos]
+    simp only [ite_eq_left]
     ext z
     simp only [FormalMultilinearSeries.compAlongComposition_apply]
     have htop :
@@ -2560,7 +2560,7 @@ theorem comp_topCoeff_nonOnes_eq_zeroTopReplacement
       rw [replaceTopCoeff_coeff_top]
     rw [htop]
     simp
-  · simp only [if_neg hones]
+  · simp only [ite_eq_right hones]
     ext z
     simp only [FormalMultilinearSeries.compAlongComposition_apply]
     have hlength_ne : c.length ≠ m := by
@@ -2616,9 +2616,9 @@ theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq
   intro c hc
   by_cases hones' : c = Composition.ones m
   · subst c
-    simp only [if_pos]
+    simp only [ite_eq_left]
     exact sub_eq_zero.mpr hones
-  · simp only [if_neg hones']
+  · simp only [ite_eq_right hones']
 
 /- The pointwise form is the one used by endpoint estimates, where the top
    coefficient is evaluated on a repeated direction. -/
@@ -2664,7 +2664,7 @@ theorem comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq_apply
       intro c hc
       by_cases hones' : c = Composition.ones m
       · simp [hones']
-      · simp only [if_neg hones', sub_apply]
+      · simp only [ite_eq_right hones', sub_apply]
 
 /- The norm form packages the pointwise cancellation with independent branchwise bounds. -/
 
@@ -2707,7 +2707,7 @@ theorem norm_comp_topCoeff_sub_eq_nonOnes_of_inner_linear_eq_apply_le
       intro c hc
       by_cases hones' : c = Composition.ones m
       · simp [hones']
-      · simp only [if_neg hones']
+      · simp only [ite_eq_right hones']
         exact hbranch c hones'
 
 end FiniteTaylorJet

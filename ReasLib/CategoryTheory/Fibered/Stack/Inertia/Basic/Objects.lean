@@ -67,15 +67,17 @@ theorem isCartesian [Functor.IsFibered.InGroupoids X.p]
         (@IsHomLift.fac C X.obj _ _ X.p U V A.obj B.obj f
           (CategoryTheory.RelativeInertia.hom ψ) h)
   have vertical (A : CategoryTheory.RelativeInertia F.toFunctor) :
-      X.p.IsHomLift (𝟙 (X.p.obj A.obj)) A.aut.hom := by
-    have h : X.p.map A.aut.hom = 𝟙 (X.p.obj A.obj) := by
+      X.p.IsHomLift (𝟙 (X.p.obj A.obj)) A.aut.asIso.hom := by
+    have h : X.p.map A.aut.asIso.hom = 𝟙 (X.p.obj A.obj) := by
       rw [← F.w]
-      change Y.p.map (F.toFunctor.map A.aut.hom) = 𝟙 _
-      rw [show F.toFunctor.map A.aut.hom = 𝟙 _ from congrArg Iso.hom A.property,
-        Y.p.map_id]
+      change Y.p.map (F.toFunctor.map A.aut.asIso.hom) = 𝟙 _
+      have hmap : F.toFunctor.map A.aut.asIso.hom = 𝟙 _ :=
+        congrArg (fun e : Aut (F.toFunctor.obj A.obj) => e.asIso.hom) A.mapAut_eq_one
+      rw [hmap, Y.p.map_id]
     rw [← h]
     infer_instance
-  refine { universal_property := ?_ }
+  refine { toIsHomLift := IsHomLift.map (BasedCategory.relativeInertia F).p φ
+           universal_property := ?_ }
   intro Z ψ hψ
   letI : X.p.IsHomLift (X.p.map (CategoryTheory.RelativeInertia.hom φ))
       (CategoryTheory.RelativeInertia.hom ψ) := (lift_iff _ ψ).mp hψ
@@ -86,30 +88,31 @@ theorem isCartesian [Functor.IsFibered.InGroupoids X.p]
   letI := hχ
   letI := vertical A
   have hZ := IsHomLift.domain_eq X.p (𝟙 (X.p.obj A.obj)) χ
-  letI : X.p.IsHomLift (𝟙 (X.p.obj A.obj)) Z.aut.hom := by
+  letI : X.p.IsHomLift (𝟙 (X.p.obj A.obj)) Z.aut.asIso.hom := by
     rw [← hZ]
     exact vertical Z
-  have hcomm : Z.aut.hom ≫ χ = χ ≫ A.aut.hom := by
+  have hcomm : Z.aut.asIso.hom ≫ χ = χ ≫ A.aut.asIso.hom := by
     apply Functor.IsCartesian.ext X.p
       (X.p.map (CategoryTheory.RelativeInertia.hom φ)) (CategoryTheory.RelativeInertia.hom φ)
+      (Z.aut.asIso.hom ≫ χ) (χ ≫ A.aut.asIso.hom)
     calc
-      (Z.aut.hom ≫ χ) ≫ CategoryTheory.RelativeInertia.hom φ =
-          Z.aut.hom ≫ CategoryTheory.RelativeInertia.hom ψ := by
+      (Z.aut.asIso.hom ≫ χ) ≫ CategoryTheory.RelativeInertia.hom φ =
+          Z.aut.asIso.hom ≫ CategoryTheory.RelativeInertia.hom ψ := by
         rw [Category.assoc, hfac]
-      _ = CategoryTheory.RelativeInertia.hom ψ ≫ B.aut.hom := ψ.hom.property
-      _ = (χ ≫ CategoryTheory.RelativeInertia.hom φ) ≫ B.aut.hom := by rw [hfac]
-      _ = χ ≫ (A.aut.hom ≫ CategoryTheory.RelativeInertia.hom φ) := by
-        rw [φ.hom.property, Category.assoc]
-      _ = (χ ≫ A.aut.hom) ≫ CategoryTheory.RelativeInertia.hom φ :=
+      _ = CategoryTheory.RelativeInertia.hom ψ ≫ B.aut.asIso.hom :=
+        Inertia.hom.naturality ψ.hom
+      _ = (χ ≫ CategoryTheory.RelativeInertia.hom φ) ≫ B.aut.asIso.hom := by rw [hfac]
+      _ = χ ≫ (A.aut.asIso.hom ≫ CategoryTheory.RelativeInertia.hom φ) := by
+        rw [Inertia.hom.naturality φ.hom, Category.assoc]
+      _ = (χ ≫ A.aut.asIso.hom) ≫ CategoryTheory.RelativeInertia.hom φ :=
         (Category.assoc _ _ _).symm
   refine ⟨CategoryTheory.RelativeInertia.homMk F.toFunctor χ hcomm,
     ⟨(lift_iff _ _).mpr hχ, ?_⟩, ?_⟩
   · apply InducedCategory.hom_ext
-    apply Subtype.ext
-    exact hfac
+    exact Inertia.hom_ext _ _ hfac
   · intro δ hδ
     apply InducedCategory.hom_ext
-    apply Subtype.ext
+    apply Inertia.hom_ext
     apply huniq
     exact ⟨(lift_iff _ _).mp hδ.1,
       congrArg (fun τ : Z ⟶ B => CategoryTheory.RelativeInertia.hom τ) hδ.2⟩

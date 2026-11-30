@@ -11,6 +11,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.SiteSized
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -57,7 +58,8 @@ noncomputable abbrev meromorphicSectionSheafFunctor :
     ringedSiteModuleCategory (Opens.grothendieckTopology X.toTopCat) X.𝒪 ⥤
       ringedSiteModuleCategory (Opens.grothendieckTopology X.toTopCat)
         (meromorphicFunctionSheaf X) :=
-  SheafOfModules.pullback.{u} (toMeromorphicFunctionRingSheafMap X)
+  SheafOfModules.pullback.{u} (F := 𝟭 (Opens X.toTopCat))
+    (toMeromorphicFunctionRingSheafMap X)
 
 /-- For an `𝒪_X`-module sheaf `ℱ`, its sheaf of meromorphic sections is obtained
 by extension of scalars along the canonical map `𝒪_X ⟶ 𝒦_X`. -/
@@ -74,7 +76,8 @@ noncomputable abbrev meromorphicSectionSheaf
 theorem meromorphicSectionSheaf_eq_pullback
     (ℱ : ringedSiteModuleCategory (Opens.grothendieckTopology X.toTopCat) X.𝒪) :
     X.meromorphicSectionSheaf ℱ =
-      (SheafOfModules.pullback.{u} (toMeromorphicFunctionRingSheafMap X)).obj ℱ := rfl
+      (SheafOfModules.pullback.{u} (F := 𝟭 (Opens X.toTopCat))
+        (toMeromorphicFunctionRingSheafMap X)).obj ℱ := rfl
 
 set_option maxHeartbeats 800000 in
 /-- A meromorphic section of an `𝒪_X`-module sheaf is a global section of its

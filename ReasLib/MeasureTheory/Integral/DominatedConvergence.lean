@@ -15,20 +15,20 @@ variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
 
 private theorem unifTight_one_of_dominated
     {fSeq : ℕ → Ω → ℝ} {g : Ω → ℝ}
+    (hfSeq_meas : ∀ n, AEStronglyMeasurable (fSeq n) μ)
     (hg_integrable : Integrable g μ) (h_dom : ∀ n, ∀ᵐ x ∂μ, ‖fSeq n x‖ ≤ g x) :
     UnifTight fSeq 1 μ := by
   have hg_memLp : MemLp g 1 μ := memLp_one_iff_integrable.mpr hg_integrable
-  have hg_tight : UnifTight (fun _ : ℕ ↦ g) 1 μ := unifTight_const ENNReal.one_ne_top hg_memLp
   intro ε hε
-  obtain ⟨s, hμs, hs⟩ := hg_tight hε
-  refine ⟨s, hμs, fun n ↦ ?_⟩
+  obtain ⟨s, hs, hμs, hgε⟩ :=
+    hg_memLp.exists_eLpNorm_indicator_compl_lt ENNReal.one_ne_top hε.ne'
+  refine ⟨s, hμs.ne, fun n ↦ ?_⟩
   have hle : ∀ᵐ x ∂μ, ‖sᶜ.indicator (fSeq n) x‖ ≤ sᶜ.indicator g x := by
     filter_upwards [h_dom n] with x hx
     by_cases hsx : x ∈ sᶜ
-    · simp [Set.indicator_of_mem hsx]
-      simpa [Real.norm_eq_abs] using hx
+    · simpa only [Set.indicator_of_mem hsx] using hx
     · simp [Set.indicator_of_notMem hsx]
-  exact (eLpNorm_mono_ae_real hle).trans (hs n)
+  exact (eLpNorm_mono_ae_real ((hfSeq_meas n).indicator hs.compl) hle).trans hgε.le
 
 private theorem uniformIntegrable_one_of_dominated
     {fSeq : ℕ → Ω → ℝ} {g : Ω → ℝ}
@@ -36,23 +36,17 @@ private theorem uniformIntegrable_one_of_dominated
     (hg_integrable : Integrable g μ) (h_dom : ∀ n, ∀ᵐ x ∂μ, ‖fSeq n x‖ ≤ g x) :
     UniformIntegrable fSeq 1 μ := by
   have hg_memLp : MemLp g 1 μ := memLp_one_iff_integrable.mpr hg_integrable
-  refine ⟨fun n ↦ (hfSeq_integrable n).aestronglyMeasurable,
-    ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · have hg_unif : UnifIntegrable (fun _ : ℕ ↦ g) 1 μ :=
       unifIntegrable_const le_rfl ENNReal.one_ne_top hg_memLp
-    intro ε hε
-    obtain ⟨δ, hδpos, hδ⟩ := hg_unif hε
-    refine ⟨δ, hδpos, fun n s hs hμs ↦ ?_⟩
-    have hle : ∀ᵐ x ∂μ, ‖s.indicator (fSeq n) x‖ ≤ s.indicator g x := by
-      filter_upwards [h_dom n] with x hx
-      by_cases hsx : x ∈ s
-      · simp [Set.indicator_of_mem hsx]
-        simpa [Real.norm_eq_abs] using hx
-      · simp [Set.indicator_of_notMem hsx]
-    exact (eLpNorm_mono_ae_real hle).trans (hδ n s hs hμs)
-  refine ⟨(eLpNorm g 1 μ).toNNReal, fun n ↦ ?_⟩
-  refine (eLpNorm_mono_ae_real (h_dom n)).trans ?_
-  exact le_of_eq (ENNReal.coe_toNNReal hg_memLp.2.ne).symm
+    refine unifIntegrable_iff.mpr fun ε hε ↦ ?_
+    obtain ⟨δ, hδpos, hδ⟩ := unifIntegrable_iff.mp hg_unif ε hε
+    refine ⟨δ, hδpos, fun n s hμs ↦ ?_⟩
+    exact (eLpNorm_mono_ae_real (hfSeq_integrable n).aestronglyMeasurable.restrict
+      (ae_restrict_of_ae (h_dom n))).trans (hδ n s hμs)
+  · refine ⟨(eLpNorm g 1 μ).toNNReal, fun n ↦ ?_⟩
+    rw [ENNReal.coe_toNNReal hg_memLp.eLpNorm_ne_top]
+    exact eLpNorm_mono_ae_real (hfSeq_integrable n).aestronglyMeasurable (h_dom n)
 
 /-- If a sequence `(fₙ)` of integrable real-valued functions converges in measure to `f`
 and each term is dominated almost everywhere in norm by an integrable function `g`,
@@ -65,7 +59,9 @@ theorem TendstoInMeasure.integrable_and_tendsto_eLpNorm_one_of_dominated
     Integrable f μ ∧ Tendsto (fun n ↦ eLpNorm (fSeq n - f) 1 μ) atTop (nhds 0) := by
   have h_uniform : UniformIntegrable fSeq 1 μ :=
     uniformIntegrable_one_of_dominated hfSeq_integrable hg_integrable h_dom
-  have h_tight : UnifTight fSeq 1 μ := unifTight_one_of_dominated hg_integrable h_dom
+  have h_tight : UnifTight fSeq 1 μ :=
+    unifTight_one_of_dominated (fun n ↦ (hfSeq_integrable n).aestronglyMeasurable)
+      hg_integrable h_dom
   have hf_integrable : Integrable f μ :=
     h_uniform.integrable_of_tendstoInMeasure h_tendsto
   refine ⟨hf_integrable, ?_⟩
@@ -84,12 +80,11 @@ theorem TendstoInMeasure.tendsto_integral_of_dominated
     (h_tendsto : TendstoInMeasure μ fSeq atTop f) (hg_integrable : Integrable g μ)
     (h_dom : ∀ n, ∀ᵐ x ∂μ, ‖fSeq n x‖ ≤ g x) :
     Tendsto (fun n ↦ ∫ x, fSeq n x ∂μ) atTop (nhds (∫ x, f x ∂μ)) := by
-  obtain ⟨hf_integrable, hL1⟩ :=
+  obtain ⟨_, hL1⟩ :=
     TendstoInMeasure.integrable_and_tendsto_eLpNorm_one_of_dominated
       hfSeq_integrable h_tendsto hg_integrable h_dom
   -- Apply continuity of the Bochner integral with respect to `L¹` convergence.
-  exact tendsto_integral_of_L1' f hf_integrable.aestronglyMeasurable
-    (Filter.Eventually.of_forall hfSeq_integrable) hL1
+  exact tendsto_integral_of_L1' f (Filter.Eventually.of_forall hfSeq_integrable) hL1
 
 /-- For a first-countable parameter space `X`, the integral `x ↦ ∫ ω, f x ω ∂μ` is continuous
 at `x₀` if each section `f x` is integrable, `x ↦ f x ω` is continuous at `x₀` for almost every

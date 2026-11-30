@@ -67,8 +67,8 @@ theorem integral_norm_rpow_root_le_mul_of_lt
       (eLpNorm x p' μ).toReal ≤
         (eLpNorm x q' μ * μ Set.univ ^ (1 / p'.toReal - 1 / q'.toReal)).toReal :=
     (ENNReal.toReal_le_toReal hx'.eLpNorm_ne_top h_rhs_ne_top).2 h_compare
-  rw [ENNReal.toReal_mul, toReal_eLpNorm hx'.aestronglyMeasurable,
-    toReal_eLpNorm hx.aestronglyMeasurable,
+  rw [ENNReal.toReal_mul, toReal_eLpNorm,
+    toReal_eLpNorm,
     lpNorm_eq_integral_norm_rpow_toReal hp'_ne_zero ENNReal.ofReal_ne_top hx'.aestronglyMeasurable,
     lpNorm_eq_integral_norm_rpow_toReal hq'_ne_zero ENNReal.ofReal_ne_top hx.aestronglyMeasurable,
     ← ENNReal.toReal_rpow] at h_real
@@ -161,7 +161,7 @@ theorem Lp.exists_ae_norm_le_of_measure_lower_bound
     rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hp_toReal_pos.ne', ENNReal.rpow_one]
   have hmarkovPow : ε ^ p.toReal * μ S ≤ K := by
     -- This is the direct Markov estimate on the native superlevel set.
-    simpa [F, K, S] using Lp.mul_meas_ge_le_pow_enorm' F hp_ne_zero hp_top ε
+    simpa [F, K, S, enorm_eq_nnnorm] using Lp.mul_meas_ge_le_pow_enorm' F hp_ne_zero hp_top ε
   have hmarkov : (n + 1 : ENNReal) * μ S ≤ K := by
     -- Rewrite the powered threshold to the integer level chosen above.
     calc
@@ -426,8 +426,9 @@ theorem Lp.exists_mem_not_mem_of_not_isFiniteMeasure {p' p : ENNReal}
       rw [Real.rpow_neg (le_of_lt hn_pos)]
       simp [one_div, abs_of_pos hn_pos]
     have hmem_f_p : MemLp f p μ := by
-      refine ⟨hf_meas.aestronglyMeasurable, ?_⟩
-      rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp_ne_zero hp_top]
+      change eLpNorm f p μ < ∞
+      rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp_ne_zero hp_top
+        hf_meas.aestronglyMeasurable]
       -- The integrand only depends on `K`, so the shared countable rewrite applies.
       have hnorm_p :
           ∀ x, ‖f x‖ₑ ^ p.toReal = ENNReal.ofReal (coeff (K x) ^ p.toReal) := by
@@ -546,7 +547,8 @@ theorem Lp.exists_mem_not_mem_of_not_isFiniteMeasure {p' p : ENNReal}
       have hsum_lt :
           ∑' n, μ (B n) * ENNReal.ofReal (coeff n ^ p'.toReal) < ⊤ := by
         rw [← hlintegral_p']
-        exact (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp'_ne_zero hp'_ne_top).1 hf_p'.2
+        exact (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp'_ne_zero hp'_ne_top
+          hf_p'.aestronglyMeasurable).1 hf_p'.eLpNorm_lt_top
       have hcomparison_lt :
           ∑' n : ℕ, ENNReal.ofReal ((n + 1 : ℝ) ^ (-(β * p'.toReal))) < ⊤ := by
         exact lt_of_le_of_lt (ENNReal.tsum_le_tsum hterm_p'_lower) hsum_lt

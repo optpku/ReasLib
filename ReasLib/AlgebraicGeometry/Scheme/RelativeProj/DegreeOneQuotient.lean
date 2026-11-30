@@ -45,7 +45,7 @@ abbrev GeneratedByDegreeOne
     [∀ U, GradedRing (sectionGrading U)]
     {P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U)}
     {model : ∀ (U : S.affineOpens) (d : ℕ),
-      (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d}
+      (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d}
     {X : Scheme.{u}} {p : X ⟶ S}
     (presentation : RelativeProjTwist.Presentation
       𝒜 A σ sectionGrading P model p) : Prop :=
@@ -104,7 +104,7 @@ structure DegreeOneTwist (P : RelativeProjPresentation p) where
     letI setLike : ∀ U, SetLike (homogeneousCarrier U) (affineRing U) :=
       homogeneousCarrierSetLike
     ∀ (U : S.affineOpens) (d : ℕ),
-      (P.algebra (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃
+      (P.algebra.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃
         sectionGrading U d
   /-- The raw relative twist presentation against the relative-Proj algebra. -/
   twistPresentation :
@@ -176,7 +176,7 @@ def ofPresentation (P : RelativeProjPresentation p)
       letI setLike : ∀ U, SetLike (homogeneousCarrier U) (affineRing U) :=
         homogeneousCarrierSetLike
       ∀ (U : S.affineOpens) (d : ℕ),
-        (P.algebra (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃
+        (P.algebra.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃
           sectionGrading U d)
     (twistPresentation :
       -- Local instance justification (defeq pin): expose the supplied affine ring structures.
@@ -229,7 +229,7 @@ noncomputable def twistOne {P : RelativeProjPresentation p}
     D.homogeneousCarrierAddSubgroup
   -- Local instance justification (defeq pin): unpack the explicit graded-ring laws stored in `D`.
   letI : ∀ U, GradedRing (D.sectionGrading U) := D.sectionGradingRing
-  D.twistPresentation.twistAlgebra 1
+  D.twistPresentation.twistAlgebra.obj (Int.ofNat 1)
 
 /-- The canonical degree-one map, defined as the pullback-pushforward adjoint of the
 degree-one component of the multiplicative twist map. -/

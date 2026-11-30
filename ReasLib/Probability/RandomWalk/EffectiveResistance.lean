@@ -66,7 +66,7 @@ private theorem measurableSet_escape
       ⋃ n : ℕ, {ω | 0 < n ∧ X n ω ∈ A} ∩
         ⋂ m : ℕ, {ω | ¬(0 < m ∧ m ≤ n ∧ X m ω = x)} by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_iInter, escape_iff]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_iInter, escape_iff]
     constructor
     · rintro ⟨n, hn, hmem, hno⟩
       exact ⟨n, ⟨hn, hmem⟩, fun m hm ↦ hno m hm.1 hm.2.1 hm.2.2⟩
@@ -412,7 +412,7 @@ private theorem escapeToSetProbability_eq_inter_positiveTimeReachable
           (A := A \ Reach) hn (by
             intro y hy
             exact hy.2)
-      simpa [μ, hn, Set.mem_diff, Reach] using hnull
+      simpa [μ, hn, Set.mem_sdiff, Reach] using hnull
     · simp [μ, hn]
   refine le_antisymm ?_ (measure_mono hER_subset)
   calc
@@ -1100,7 +1100,7 @@ private theorem shiftedStayInFiniteReachableHull_contracts_of_uniformReturn
             exact measure_mono hNext_subset
       _ = (((discreteMatrixKernel p ^ m) y) ({x₁} : Set E)ᶜ) * μ (Slice y) := hMarkov
       _ ≤ (1 - δ) * μ (Slice y) := by
-            exact mul_le_mul_right' hcompl_le (μ (Slice y))
+            exact mul_le_mul_left hcompl_le (μ (Slice y))
   -- Proof comment: partition the current horizon event by the horizon state, apply the slice-wise
   -- contraction estimate, and recombine the disjoint finite union.
   calc

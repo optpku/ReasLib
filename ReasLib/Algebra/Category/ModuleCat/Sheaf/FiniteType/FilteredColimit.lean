@@ -24,13 +24,13 @@ open CategoryTheory Limits
 
 noncomputable section
 
-universe u
+universe u v
 
 namespace SheafOfModules.IsFiniteType.FilteredColimit
 
 variable {X : TopCat.{u}} [CompactSpace X]
-variable {𝒪 : TopCat.Sheaf RingCat.{u} X}
+variable {𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
 variable {I : Type u} [SmallCategory I] [IsFiltered I]
-variable (ℱ : I ⥤ SheafOfModules 𝒪)
+variable (ℱ : I ⥤ SheafOfModules.{v} 𝒪)
 
 end SheafOfModules.IsFiniteType.FilteredColimit

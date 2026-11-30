@@ -16,18 +16,19 @@ variable {B : Type u} [Groupoid.{v} B]
 /-- The vertex group at `b` acts on arrows with source `b` by precomposition with inverse loops. -/
 instance orbitCoveringHomMulAction (b x : B) : MulAction (End b) (b ⟶ x) :=
   MulAction.ofEndHom
-    { toFun := fun g ↦ fun f ↦ g⁻¹ ≫ f
+    { toFun := fun (g : End b) (f : b ⟶ x) ↦ (g⁻¹).asHom ≫ f
       map_one' := by
         funext f
-        simp [Function.End.one_def]
+        simp only [inv_one, End.one_asHom, Category.id_comp, Function.End.one_def, id_eq]
       map_mul' := by
         intro g h
         funext f
-        simp [Function.End.mul_def, Category.assoc] }
+        change ((g * h)⁻¹).asHom ≫ f = (g⁻¹).asHom ≫ (h⁻¹).asHom ≫ f
+        rw [mul_inv_rev, End.mul_asHom, Category.assoc] }
 
 /-- The orbit-covering action evaluates a loop by precomposing with its inverse. -/
 @[simp] theorem orbitCoveringHomMulAction_smul (b x : B) (g : End b) (f : b ⟶ x) :
-    g • f = g⁻¹ ≫ f :=
+    g • f = (g⁻¹).asHom ≫ f :=
   rfl
 
 /-- The objects of the orbit covering are the Sigma family of orbit quotients of the hom stars. -/

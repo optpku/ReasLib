@@ -7,6 +7,7 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Probability.IdentDistribIndep
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -26,7 +27,7 @@ theorem measure_zero_or_one_of_measurableSet_exchangeableSigmaAlgebra_of_isIID
     μ A = 0 ∨ μ A = 1 := by
   classical
   let Y : Ω → ℕ → E := Function.swap X
-  have hY : Measurable Y := measurable_pi_lambda _ hX_meas
+  have hY : Measurable Y := Measurable.of_eval hX_meas
   let ν := μ.map Y
   have hν : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hY.aemeasurable
   obtain ⟨S, hS, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hA
@@ -76,7 +77,7 @@ theorem measure_zero_or_one_of_measurableSet_exchangeableSigmaAlgebra_of_isIID
         (hSstage (2 * k))).2 ρ
     let σ : Equiv.Perm ℕ := ρ.extendDomain Fin.equivSubtype
     have hP_meas : Measurable P :=
-      measurable_pi_lambda _ fun i ↦ measurable_pi_apply (σ i)
+      Measurable.of_eval fun i ↦ measurable_pi_apply (σ i)
     have hC'_meas : MeasurableSet C' := hP_meas hC_meas
 
     -- Independence and identical marginals make the full sequence law invariant.
@@ -97,7 +98,7 @@ theorem measure_zero_or_one_of_measurableSet_exchangeableSigmaAlgebra_of_isIID
     let j (i : s) : t := ⟨shift i, Finset.mem_map.mpr ⟨i, i.2, rfl⟩⟩
     let restrictShift (z : t → E) (i : s) : E := z (j i)
     have hrestrictShift : Measurable restrictShift :=
-      measurable_pi_lambda _ fun i ↦ measurable_pi_apply (j i)
+      Measurable.of_eval fun i ↦ measurable_pi_apply (j i)
     have hC'_eq : C' = cylinder t (restrictShift ⁻¹' B) := by
       have hrestrict (x : ℕ → E) : s.restrict (P x) = restrictShift (t.restrict x) := by
         funext i

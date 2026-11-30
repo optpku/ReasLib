@@ -110,10 +110,25 @@ def conePullbackCompIso {i j : I} (hij : i ≤ j) :
   let siteIso :
       smallEtalePullback (OrderDualInverseSystem.transitionMap D hij) ⋙
           smallEtalePullback (c.π.app (OrderDual.toDual j)) ≅
-        smallEtalePullback (c.π.app (OrderDual.toDual i)) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-        (c.π.app (OrderDual.toDual j)) (OrderDualInverseSystem.transitionMap D hij)).symm ≪≫
-      eqToIso (congrArg smallEtalePullback mapEq)
+        smallEtalePullback (c.π.app (OrderDual.toDual i)) := by
+    let etaleBaseChangeAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hp =>
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+    let etalePullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ => (inferInstance : HasPullback g f)⟩
+    let f := c.π.app (OrderDual.toDual j)
+    let g := OrderDualInverseSystem.transitionMap D hij
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance)
+      c.pt (D.obj (OrderDual.toDual j)) (D.obj (OrderDual.toDual i)) f g
+      (etaleBaseChangeAlong f) (etaleBaseChangeAlong g)
+      (etalePullbacksAlong f) (etalePullbacksAlong g)
+      (by infer_instance) (by infer_instance) (c.π.app (OrderDual.toDual i)) mapEq.symm
   Adjunction.leftAdjointCompIso
     ((smallEtalePullback (OrderDualInverseSystem.transitionMap D hij)).sheafAdjunctionContinuous
       AddCommGrpCat.{v} (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology)

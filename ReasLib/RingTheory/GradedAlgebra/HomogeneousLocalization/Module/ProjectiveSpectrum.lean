@@ -45,9 +45,14 @@ to the complement of the homogeneous prime represented by `x`. -/
 @[stacks 00JR "basic-open to homogeneous-prime algebra", implicit_reducible]
 noncomputable def awayAtPrimeAlgebra {d : ℕ} (f : 𝒜 d)
     (x : AlgebraicGeometry.Proj.basicOpen 𝒜 (f : S)) :
+    letI := x.1.isPrime
     Algebra (Away 𝒜 (f : S))
-      (HomogeneousLocalization.AtPrime 𝒜 x.1.asHomogeneousIdeal.toIdeal) :=
-  (mapId 𝒜 (Submonoid.powers_le.mpr x.2)).toAlgebra
+      (HomogeneousLocalization.AtPrime 𝒜 x.1.asHomogeneousIdeal.toIdeal) := by
+  letI := x.1.isPrime
+  have hf : (f : S) ∈ x.1.asHomogeneousIdeal.toIdeal.primeCompl := by
+    rw [Ideal.mem_primeCompl_iff]
+    exact (AlgebraicGeometry.Proj.mem_basicOpen 𝒜 (f : S) x.1).mp x.2
+  exact (mapId 𝒜 (Submonoid.powers_le.mpr hf)).toAlgebra
 
 -- Local declaration justification (selected denominator map): all following declarations use
 -- this named action; registering it globally would compete with other homogeneous-localization
@@ -59,9 +64,12 @@ localization at `x`. -/
 @[stacks 00JR "basic-open action on the module localization at a point", implicit_reducible]
 noncomputable def awayAtPrimeModule {d : ℕ} (f : 𝒜 d)
     (x : AlgebraicGeometry.Proj.basicOpen 𝒜 (f : S)) :
+    letI := x.1.isPrime
     Module (Away 𝒜 (f : S))
-      (LocalizedModule x.1.asHomogeneousIdeal.toIdeal.primeCompl M) :=
-  Module.compHom (LocalizedModule x.1.asHomogeneousIdeal.toIdeal.primeCompl M)
+      (LocalizedModule x.1.asHomogeneousIdeal.toIdeal.primeCompl M) := by
+  letI := x.1.isPrime
+  letI := awayAtPrimeAlgebra 𝒜 f x
+  exact Module.compHom (LocalizedModule x.1.asHomogeneousIdeal.toIdeal.primeCompl M)
     (algebraMap (Away 𝒜 (f : S))
       (HomogeneousLocalization.AtPrime 𝒜 x.1.asHomogeneousIdeal.toIdeal))
 

@@ -176,9 +176,11 @@ theorem reduced_finiteProductOfFields [FiniteDimensional K K1] :
     ?_, ?_⟩
   · change Nonempty (MaximalSpectrum (baseChange K L K1))
     infer_instance
-  · intro m
-    change IsField (baseChange K L K1 ⧸ m.asIdeal) ∧
-      FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal)
+  · change ∀ m : MaximalSpectrum (baseChange K L K1),
+        IsField (baseChange K L K1 ⧸ m.asIdeal) ∧
+          FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal)
+    intro m
+    letI : m.asIdeal.IsMaximal := m.isMaximal
     exact ⟨(Ideal.Quotient.field m.asIdeal).toIsField, inferInstance⟩
 
 /-- Remark 15.115.1 (7): if the finite factor is separable, the reduced tensor product has a
@@ -200,11 +202,14 @@ theorem reduced_finiteProductOfSeparableFields [FiniteDimensional K K1]
     ?_, ?_⟩
   · change Nonempty (MaximalSpectrum (baseChange K L K1))
     infer_instance
-  · intro m
-    change IsField (baseChange K L K1 ⧸ m.asIdeal) ∧
-      FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal) ∧
-      Algebra.IsSeparable L (baseChange K L K1 ⧸ m.asIdeal)
-    letI := Ideal.Quotient.field m.asIdeal
+  · change ∀ m : MaximalSpectrum (baseChange K L K1),
+        IsField (baseChange K L K1 ⧸ m.asIdeal) ∧
+          FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal) ∧
+          Algebra.IsSeparable L (baseChange K L K1 ⧸ m.asIdeal)
+    intro m
+    letI : m.asIdeal.IsMaximal := m.isMaximal
+    letI : Algebra L (baseChange K L K1 ⧸ m.asIdeal) := inferInstance
+    letI : Field (baseChange K L K1 ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
     exact ⟨(Ideal.Quotient.field m.asIdeal).toIsField, inferInstance,
       Algebra.FormallyUnramified.isSeparable L (baseChange K L K1 ⧸ m.asIdeal)⟩
 

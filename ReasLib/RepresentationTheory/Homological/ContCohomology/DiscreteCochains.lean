@@ -32,7 +32,7 @@ noncomputable def actionContinuousLinearMap (X : DiscreteModuleCat R G) (g : G) 
   letI : TopologicalSpace X.obj.V := ⊥
   -- Local instance justification (proof-local temporary data): continuity of the original linear map follows from the discrete domain.
   letI : DiscreteTopology X.obj.V := ⟨rfl⟩
-  { toLinearMap := (X.obj.ρ g).hom
+  { toLinearMap := _root_.ModuleCat.Hom.hom (A := X.obj.V) (B := X.obj.V) (X.obj.ρ g).asHom
     cont := continuous_of_discreteTopology }
 
 end Representation

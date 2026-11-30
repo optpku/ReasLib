@@ -110,7 +110,7 @@ theorem objective_regularSimplexGram_eq {n : ℕ} (hn : 2 ≤ n) :
       _ = ∑ _ ∈ s.offDiag, (n : ℝ) / (n - 1) := by
         refine Finset.sum_congr rfl ?_
         intro p hp
-        rw [one_sub_regularSimplexGram_apply hn, if_neg (Finset.mem_offDiag.mp hp).2.2]
+        rw [one_sub_regularSimplexGram_apply hn, ite_eq_right (Finset.mem_offDiag.mp hp).2.2]
       _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
   have hCard : (s.offDiag.card : ℝ) = (n : ℝ) * ((n : ℝ) - 1) := by
     have hCardNat : s.offDiag.card = n * (n - 1) := by

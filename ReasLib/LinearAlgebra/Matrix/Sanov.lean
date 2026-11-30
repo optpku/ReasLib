@@ -110,8 +110,8 @@ theorem isFreeGroupBasis_sanov :
   let upperCone : Set (Fin 2 → ℤ) := {v | |v 1| < |v 0|}
   let lowerCone : Set (Fin 2 → ℤ) := {v | |v 0| < |v 1|}
   let cone (i : S) : Set (Fin 2 → ℤ) := if i.val = sanovUpper then upperCone else lowerCone
-  have hupperCone : cone upper = upperCone := if_pos rfl
-  have hlowerCone : cone lower = lowerCone := if_neg hlower
+  have hupperCone : cone upper = upperCone := ite_eq_left rfl
+  have hlowerCone : cone lower = lowerCone := ite_eq_right hlower
   have hdisjoint : Disjoint upperCone lowerCone := by
     rw [Set.disjoint_left]
     intro v hv hv'

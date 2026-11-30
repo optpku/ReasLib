@@ -115,7 +115,7 @@ theorem renewalCount_eq_tsum_arrivalIndicators
       exact (Nat.not_lt.mpr hN_le) hn_lt
     -- Proof comment: once `n` lies beyond `N_t - 1`, the pathwise strip characterization forces
     -- the corresponding tail indicator to vanish.
-    exact if_neg harrival_not_le
+    exact ite_eq_right harrival_not_le
   calc
     (renewalCount W t ω : ℝ) = ∑ n ∈ Finset.range N, (1 : ℝ) := by
       -- Proof comment: the finite sum of `1`s over `range N_t` is exactly the count `N_t`.
@@ -130,7 +130,7 @@ theorem renewalCount_eq_tsum_arrivalIndicators
           arrivalTime W (n + 1) ω ≤ t :=
         (lt_renewalCount_iff_arrivalTime_le W h_arrival_strict h_arrival_tendsto).1 hn_lt
       -- Proof comment: inside `range N_t`, each tail indicator is equal to `1`.
-      exact (if_pos harrival_le).symm
+      exact (ite_eq_left harrival_le).symm
     _ = ∑' n : ℕ, if arrivalTime W (n + 1) ω ≤ t then (1 : ℝ) else 0 := by
       -- Proof comment: the indicator family has finite support, so the `tsum` reduces to the
       -- corresponding finite sum.
@@ -365,11 +365,11 @@ theorem renewalProcess_zero_of_pos
       -- contains `0`.
       rw [renewalCount, Nat.sInf_eq_zero]
       exact Or.inl (by simpa using h_first_arrival)
-    rw [renewalProcess, dif_pos h_good]
+    rw [renewalProcess, dite_eq_left h_good]
     exact hraw_zero
   · -- Proof comment: off the genuine-path branch, the public process is reset to zero by
     -- definition.
-    rw [renewalProcess, dif_neg h_good]
+    rw [renewalProcess, dite_eq_right h_good]
 
 /-- On a genuine renewal path, the counting process is monotone in time.
 -/

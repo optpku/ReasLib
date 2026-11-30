@@ -282,7 +282,7 @@ theorem massConvergesTo_of_pgfConvergesOnInitialInterval (μn : ℕ → PMF ℕ)
       Tendsto (fun n ↦ ∑ j ∈ Finset.range k, ((μn n) j).toReal * z ^ j) atTop
         (𝓝 (∑ j ∈ Finset.range k, (μ j).toReal * z ^ j)) := by
     -- The finite prefix converges because each earlier coefficient already converges.
-    refine tendsto_finset_sum (Finset.range k) ?_
+    refine tendsto_finsetSum (Finset.range k) ?_
     intro j hj
     simpa using (ih j (Finset.mem_range.mp hj)).mul_const (z ^ j)
   have hscaled_eq_seq :

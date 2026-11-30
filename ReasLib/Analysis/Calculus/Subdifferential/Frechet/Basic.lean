@@ -23,7 +23,7 @@ theorem add_mem_frechetSubdifferentialAt (hp : p ∈ frechetSubdifferentialAt f 
     p+q ∈ frechetSubdifferentialAt (f+g) x := by
   intro ε hε
   filter_upwards [hp (ε/2) (half_pos hε), hq (ε/2) (half_pos hε)] with y hy hz
-  simp only [Pi.add_apply, ContinuousLinearMap.add_apply]
+  simp only [Pi.add_apply, add_apply]
   linarith
 
 /-- Nonnegative scaling transports a local support, including the zero scalar. -/
@@ -33,7 +33,7 @@ theorem smul_mem_frechetSubdifferentialAt (hp : p ∈ frechetSubdifferentialAt f
   · subst c
     intro ε hε
     filter_upwards [] with y
-    simp only [zero_smul, Pi.zero_apply, ContinuousLinearMap.zero_apply, sub_self]
+    simp only [zero_smul, Pi.zero_apply, zero_apply, sub_self]
     exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hε.le) (norm_nonneg _)
   · intro ε hε
     filter_upwards [hp (ε/c) (div_pos hε hc)] with y hy

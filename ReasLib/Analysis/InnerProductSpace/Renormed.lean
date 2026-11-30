@@ -180,17 +180,18 @@ private theorem original_norm_le_opNorm_div_sqrt_mul_norm
 /-- The identity-on-vectors bijection is a uniform equivalence, by the two norm comparisons
 between the inverse-weighted and original metrics. -/
 def uniformEquiv : Renormed U hU_self hU_strong ≃ᵤ H := by
-  have hanti : AntilipschitzWith ⟨Real.sqrt ‖U.inverse‖, Real.sqrt_nonneg _⟩
+  have hanti : AntilipschitzWith (Real.toNNReal (Real.sqrt ‖U.inverse‖))
       (down : Renormed U hU_self hU_strong → H) := by
-    rw [antilipschitzWith_iff_le_mul_dist]
+    refine AntilipschitzWith.of_le_mul_dist ?_
     intro x y
-    rw [dist_eq_norm, dist_eq_norm]
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ (Real.sqrt_nonneg _)]
     exact norm_le_sqrt_inverse_norm_mul_original_norm U hU_self hU_strong (x - y)
-  have hlip : LipschitzWith ⟨‖U‖ / Real.sqrt α, by positivity⟩
+  have hlip : LipschitzWith (Real.toNNReal (‖U‖ / Real.sqrt α))
       (down : Renormed U hU_self hU_strong → H) := by
-    rw [lipschitzWith_iff_dist_le_mul]
+    refine LipschitzWith.of_dist_le_mul ?_
     intro x y
-    rw [dist_eq_norm, dist_eq_norm]
+    rw [dist_eq_norm, dist_eq_norm,
+      Real.coe_toNNReal _ (div_nonneg (norm_nonneg U) (Real.sqrt_nonneg α))]
     exact original_norm_le_opNorm_div_sqrt_mul_norm U hU_self hU_strong (x - y)
   exact (equiv U hU_self hU_strong).toUniformEquivOfIsUniformInducing
     (hanti.isUniformInducing hlip.uniformContinuous)

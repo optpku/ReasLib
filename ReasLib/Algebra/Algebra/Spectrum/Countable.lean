@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.LinearAlgebra.Dimension.Basic
 public import Mathlib.RingTheory.Algebraic.LinearIndependent
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

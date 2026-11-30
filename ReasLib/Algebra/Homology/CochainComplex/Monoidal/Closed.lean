@@ -112,8 +112,8 @@ private theorem asCochain_differential {B : C} (X Y : CochainComplex C ℤ) (n :
   rw [_root_.CochainComplex.HomComplex.δ_v _ _ rfl _ _ _ rfl
     (i + n) (i + 1) (by omega) rfl]
   simp only [asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
-    eqToHom_refl, Category.comp_id, differential, Category.assoc, Pi.lift_π]
-  simp only [Preadditive.comp_add, Linear.comp_units_smul]
+    eqToHom_refl, Category.comp_id, differential, Category.assoc, Pi.lift_comp_π,
+    Preadditive.comp_add, Linear.comp_units_smul]
   change ((ihom.adjunction (X.X i)).homAddEquiv B _).symm _ = _
   rw [map_add, Units.smul_def, map_zsmul]
   change CategoryTheory.MonoidalClosed.uncurry (a ≫ postDifferential X Y n i) +
@@ -127,13 +127,11 @@ private theorem asCochain_differential {B : C} (X Y : CochainComplex C ℤ) (n :
       HomologicalComplex.d_comp_eqToHom]
     all_goals simp only [ComplexShape.up_Rel, add_assoc]
   · congr 1
-    simp only [preDifferential, ← CategoryTheory.MonoidalClosed.curry_natural_left,
-      CategoryTheory.MonoidalClosed.uncurry_curry,
-      CategoryTheory.MonoidalClosed.uncurry_eq, Category.assoc,
-      MonoidalCategory.whiskerLeft_comp]
-    rw [MonoidalCategory.whisker_exchange_assoc]
-    rw [CategoryTheory.MonoidalClosed.whiskerLeft_curry_ihom_ev_app]
-    rfl
+    simp only [preDifferential, CategoryTheory.MonoidalClosed.uncurry_natural_left,
+      CategoryTheory.MonoidalClosed.uncurry_curry]
+    simp only [CategoryTheory.MonoidalClosed.uncurry_eq, Functor.mapHomologicalComplex_obj_d,
+      Category.assoc, MonoidalCategory.whisker_exchange_assoc, Functor.flip_obj_map,
+      curriedTensor_map_app]
 
 /-- Consecutive internal-Hom differentials compose to zero. -/
 theorem differential_sq (X Y : CochainComplex C ℤ) (n : ℤ) :
@@ -164,29 +162,22 @@ noncomputable def map (X : CochainComplex C ℤ) {Y Y' : CochainComplex C ℤ} (
     obtain rfl : n + 1 = m := h
     apply Pi.hom_ext
     intro i
-    simp only [obj, CochainComplex.of_d, differential, GradedObject.InternalHom.map, Category.assoc,
-      Pi.lift_π, Pi.lift_π_assoc, Preadditive.comp_add, Preadditive.add_comp,
-      Linear.comp_units_smul, Linear.units_smul_comp]
+    simp only [obj, CochainComplex.of_d, differential, GradedObject.InternalHom.map,
+      Category.assoc, Pi.lift_comp_π, Pi.lift_comp_π_assoc, Preadditive.comp_add,
+      Preadditive.add_comp, Linear.comp_units_smul, Linear.units_smul_comp]
     congr 1
-    · simp only [postDifferential, GradedObject.InternalHom.map, Category.assoc,
-        Pi.lift_π_assoc, Pi.lift_π]
+    · simp only [postDifferential, Category.assoc, Pi.lift_comp_π_assoc]
       rw [← Functor.map_comp_assoc, f.comm, Functor.map_comp]
-      simp only [Category.assoc]
-      congr 2
-      exact eqToHom_naturality (fun j ↦ (ihom (X.X i)).map (f.f j))
-        (postDegree i n)
-    · simp only [preDifferential, GradedObject.InternalHom.map, Category.assoc,
-        ← CategoryTheory.MonoidalClosed.curry_natural_left,
-        ← CategoryTheory.MonoidalClosed.curry_natural_right,
-        MonoidalCategory.whiskerLeft_comp, Pi.lift_π]
-      congr 1
+      simp only [Category.assoc,
+        eqToHom_naturality (fun j ↦ (ihom (X.X i)).map (f.f j)) (postDegree i n)]
+    · congr 1
+      simp only [preDifferential, ← CategoryTheory.MonoidalClosed.curry_natural_left,
+        ← CategoryTheory.MonoidalClosed.curry_natural_right]
       apply congrArg CategoryTheory.MonoidalClosed.curry
-      rw [← MonoidalCategory.whisker_exchange_assoc]
-      simp only [← MonoidalCategory.whiskerLeft_comp_assoc, Pi.lift_π]
-      simp only [MonoidalCategory.whiskerLeft_comp, Category.assoc]
       rw [MonoidalCategory.whisker_exchange_assoc]
-      rw [ihom.ev_naturality_assoc, ← MonoidalCategory.whisker_exchange_assoc]
-      rw [eqToHom_naturality (fun j ↦ f.f j) (preDegree i n)]
+      simp only [← MonoidalCategory.whiskerLeft_comp_assoc, Pi.lift_comp_π]
+      simp only [MonoidalCategory.whiskerLeft_comp, Category.assoc, ihom.ev_naturality_assoc,
+        eqToHom_naturality (fun j ↦ f.f j) (preDegree i n)]
 
 /-- Internal Hom from a fixed cochain complex, functorial in the target complex. -/
 @[stacks 0FRS "cochain internal Hom functor"]
@@ -200,14 +191,14 @@ noncomputable def functor (X : CochainComplex C ℤ) :
     apply Pi.hom_ext
     intro i
     simp only [map, GradedObject.InternalHom.map, HomologicalComplex.id_f,
-      Pi.lift_π, Functor.map_id, Category.comp_id, Category.id_comp]
+      Pi.lift_comp_π, Functor.map_id, Category.comp_id, Category.id_comp]
   map_comp := by
     intro Y Y' Y'' f g
     ext n
     apply Pi.hom_ext
     intro i
     simp only [map, GradedObject.InternalHom.map, HomologicalComplex.comp_f,
-      Pi.lift_π, Category.assoc, Pi.lift_π_assoc, Functor.map_comp]
+      Pi.lift_comp_π, Category.assoc, Pi.lift_comp_π_assoc, Functor.map_comp]
 
 private theorem curry_units_smul {A B D : C} (r : ℤˣ) (f : A ⊗ B ⟶ D) :
     CategoryTheory.MonoidalClosed.curry (r • f) =
@@ -259,13 +250,10 @@ noncomputable def curry {X Y Z : CochainComplex C ℤ} (f : X ⊗ Z ⟶ Y) :
     rw [_root_.CochainComplex.HomComplex.δ_v _ _ rfl _ _ _ rfl
       (i + n) (i + 1) (by omega) rfl]
     simp only [asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
-      Category.assoc, Pi.lift_π, eqToHom_refl, Category.comp_id,
-      ← CategoryTheory.MonoidalClosed.curry_natural_left,
-      CategoryTheory.MonoidalClosed.uncurry_curry]
-    simp only [Linear.comp_units_smul, uncurry_units_smul,
-      CategoryTheory.MonoidalClosed.uncurry_curry,
-      CategoryTheory.MonoidalClosed.uncurry_natural_left]
-    simp only [Linear.units_smul_comp, Linear.comp_units_smul, Category.assoc]
+      Category.assoc, Pi.lift_comp_π, eqToHom_refl, Category.comp_id]
+    simp only [CategoryTheory.MonoidalClosed.uncurry_natural_left, uncurry_units_smul,
+      CategoryTheory.MonoidalClosed.uncurry_curry, Linear.units_smul_comp,
+      Linear.comp_units_smul, Category.assoc]
     rw [f.comm]
     rw [← Category.assoc, ι_tensor_d, Preadditive.add_comp,
       Linear.units_smul_comp, smul_add]
@@ -301,7 +289,7 @@ theorem curry_f_π {X Y Z : CochainComplex C ℤ} (f : X ⊗ Z ⟶ Y) (n i : ℤ
     (curry f).f n ≫ Pi.π (family X Y n) i =
       (i * n).negOnePow • CategoryTheory.MonoidalClosed.curry
         (HomologicalComplex.ιTensorObj X Z i n (i + n) rfl ≫ f.f (i + n)) := by
-  apply Pi.lift_π
+  apply Pi.lift_comp_π
 
 private def uncurryComponent {X Y Z : CochainComplex C ℤ} (f : Z ⟶ obj X Y)
     (k : ℤ) : (X ⊗ Z).X k ⟶ Y.X k :=
@@ -458,7 +446,7 @@ noncomputable def coreHomEquiv (X : CochainComplex C ℤ) :
       ((curry f).f n ≫ (map X g).f n) ≫ Pi.π (family X Y' n) i
     simp only [curry_f_π, HomologicalComplex.comp_f, Category.assoc,
       CategoryTheory.MonoidalClosed.curry_natural_right, Linear.units_smul_comp,
-      map, GradedObject.InternalHom.map, Pi.lift_π_assoc, Pi.lift_π,
+      map, GradedObject.InternalHom.map, Pi.lift_comp_π_assoc, Pi.lift_comp_π,
       curry_f_π_assoc, Functor.map_comp]
 
 /-- Tensoring by a cochain complex is left adjoint to its internal Hom functor. -/

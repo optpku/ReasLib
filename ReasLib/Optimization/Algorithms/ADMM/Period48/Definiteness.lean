@@ -71,20 +71,20 @@ noncomputable def ldlD (k : Fin 96) : ℝ :=
 lemma ldlD_pos (k : Fin 96) : 0 < ldlD k := by
   rw [ldlD]
   by_cases h : k.val = 0
-  · rw [if_pos h, div_one]
+  · rw [ite_eq_left h, div_one]
     exact beta_pos k
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact div_pos (beta_pos k) (beta_pos _)
 
 /-- The unit lower-triangular factor of the `LDLᵀ` decomposition has unit diagonal. -/
 lemma ldlL_self (k : Fin 96) : ldlL k k = 1 := by
-  rw [ldlL, if_pos le_rfl]
+  rw [ldlL, ite_eq_left le_rfl]
   exact div_self (beta_ne_zero k)
 
 /-- The unit lower-triangular factor of the `LDLᵀ` decomposition vanishes strictly above
 the diagonal. -/
 lemma ldlL_eq_zero_of_lt (i k : Fin 96) (h : i < k) : ldlL i k = 0 := by
-  rw [ldlL, if_neg (not_le.mpr h)]
+  rw [ldlL, ite_eq_right (not_le.mpr h)]
 
 /-- The sum of the first `m` outer-product terms of the `LDLᵀ` decomposition of
 `2K - I₉₆`. -/
@@ -110,13 +110,13 @@ lemma ldlPartialSum_succ (m : ℕ) (hm : m < 96) (i j : Fin 96) :
     rcases lt_trichotomy k.val m with h | h | h
     · have hk : ¬ k = (⟨m, hm⟩ : Fin 96) :=
         fun hkm ↦ (by omega : k.val ≠ m) (by rw [hkm])
-      rw [if_pos (by omega), if_pos h, if_neg hk]
+      rw [ite_eq_left (by omega), ite_eq_left h, ite_eq_right hk]
       ring
-    · rw [if_pos (by omega), if_neg (by omega : ¬ k.val < m), if_pos (Fin.ext h)]
+    · rw [ite_eq_left (by omega), ite_eq_right (by omega : ¬ k.val < m), ite_eq_left (Fin.ext h)]
       ring
     · have hk : ¬ k = (⟨m, hm⟩ : Fin 96) :=
         fun hkm ↦ (by omega : k.val ≠ m) (by rw [hkm])
-      rw [if_neg (by omega : ¬ k.val < m + 1), if_neg (by omega : ¬ k.val < m), if_neg hk]
+      rw [ite_eq_right (by omega : ¬ k.val < m + 1), ite_eq_right (by omega : ¬ k.val < m), ite_eq_right hk]
       ring
   rw [hsplit, Finset.sum_ite_eq' Finset.univ]
   simp
@@ -165,7 +165,7 @@ lemma ldlResidual_eq (m : ℕ) :
     rcases m with _ | _ | k
     · -- Level zero: the residual is the entry of `2K - I₉₆` itself.
       have hz : (0 : ℕ) = 0 := rfl
-      rw [ldlResidual_zero, if_pos hz, div_one]
+      rw [ldlResidual_zero, ite_eq_left hz, div_one]
       exact (congrArg (fun z : ℤ ↦ (z : ℝ)) (borderedMinor_zero i j)).symm
     · -- Level one: the divisor is the first pivot and the removed term carries the
       -- leading `2 × 2` minor, so the residual is a single fraction identity.
@@ -173,17 +173,17 @@ lemma ldlResidual_eq (m : ℕ) :
       have hz1 : ¬ (0 + 1 : ℕ) = 0 := by omega
       have hidx0 : (⟨0 + 1 - 1, by omega⟩ : Fin 96) = (⟨0, by omega⟩ : Fin 96) :=
         Fin.ext (by show 0 + 1 - 1 = 0; omega)
-      rw [hstep, ldlResidual_zero, if_neg hz1, hidx0]
+      rw [hstep, ldlResidual_zero, ite_eq_right hz1, hidx0]
       have hL : ∀ x : Fin 96, ldlL x (⟨0, by omega⟩ : Fin 96) =
           (j0 x (⟨0, by omega⟩ : Fin 96) : ℝ) /
             (j0 (⟨0, by omega⟩ : Fin 96) (⟨0, by omega⟩ : Fin 96) : ℝ) := by
         intro x
         have h0x : (⟨0, by omega⟩ : Fin 96) ≤ x := Nat.zero_le _
-        rw [ldlL, if_pos h0x, beta, borderedMinor_zero_cast, borderedMinor_zero_cast]
+        rw [ldlL, ite_eq_left h0x, beta, borderedMinor_zero_cast, borderedMinor_zero_cast]
       have hD : ldlD (⟨0, by omega⟩ : Fin 96) =
           (j0 (⟨0, by omega⟩ : Fin 96) (⟨0, by omega⟩ : Fin 96) : ℝ) := by
         have hz : (⟨0, by omega⟩ : Fin 96).val = 0 := rfl
-        rw [ldlD, if_pos hz, div_one, beta_zero]
+        rw [ldlD, ite_eq_left hz, div_one, beta_zero]
       have h00 : (j0 (⟨0, by omega⟩ : Fin 96) (⟨0, by omega⟩ : Fin 96) : ℝ) ≠ 0 := by
         have h := beta_pos (⟨0, by omega⟩ : Fin 96)
         rw [beta_zero] at h
@@ -209,22 +209,22 @@ lemma ldlResidual_eq (m : ℕ) :
       have hidxk : (⟨k + 1 - 1, by omega⟩ : Fin 96) = (⟨k, by omega⟩ : Fin 96) :=
         Fin.ext (by show k + 1 - 1 = k; omega)
       have ihraw := ih (k + 1) (by omega) hk1 i j (by omega) (by omega)
-      rw [if_neg hzero, hidxk] at ihraw
+      rw [ite_eq_right hzero, hidxk] at ihraw
       have hidx2 : (⟨k + 1 + 1 - 1, by omega⟩ : Fin 96) = (⟨k + 1, hk1⟩ : Fin 96) :=
         Fin.ext (by show k + 1 + 1 - 1 = k + 1; omega)
-      rw [hstep, ihraw, hidx2, if_neg hne]
+      rw [hstep, ihraw, hidx2, ite_eq_right hne]
       have hL : ∀ x : Fin 96, k + 1 ≤ x.val → ldlL x (⟨k + 1, hk1⟩ : Fin 96) =
           (borderedMinor ⟨k + 1, hk1⟩ x ⟨k + 1, hk1⟩ : ℝ) / beta ⟨k + 1, hk1⟩ := by
         intro x hx
         have hle : (⟨k + 1, hk1⟩ : Fin 96) ≤ x := by
           show k + 1 ≤ x.val
           exact hx
-        rw [ldlL, if_pos hle]
+        rw [ldlL, ite_eq_left hle]
       have hD : ldlD (⟨k + 1, hk1⟩ : Fin 96) = beta ⟨k + 1, hk1⟩ / beta ⟨k, by omega⟩ := by
         have hne0 : ¬ (⟨k + 1, hk1⟩ : Fin 96).val = 0 := by show ¬ k + 1 = 0; omega
         have hidx : (⟨k + 1 - 1, by omega⟩ : Fin 96) = (⟨k, by omega⟩ : Fin 96) :=
           Fin.ext (by show k + 1 - 1 = k; omega)
-        rw [ldlD, if_neg hne0, hidx]
+        rw [ldlD, ite_eq_right hne0, hidx]
       rw [hL i (by omega), hL j (by omega), hD]
       -- Desnanot–Jacobi expresses the removed term through the next bordered minor.
       have hA : (borderedMinor ⟨k + 1, hk1⟩ i j : ℝ) * beta ⟨k + 1, hk1⟩ -
@@ -280,16 +280,16 @@ lemma ldlResidual_eq_last (m : ℕ) (hm : m < 96) (i j : Fin 96)
     have hle : (⟨m, hm⟩ : Fin 96) ≤ x := by
       show m ≤ x.val
       exact hx
-    rw [ldlL, if_pos hle]
+    rw [ldlL, ite_eq_left hle]
   have hD : ldlD (⟨m, hm⟩ : Fin 96) =
       beta ⟨m, hm⟩ / (if m = 0 then 1 else beta ⟨m - 1, by omega⟩) := rfl
   rw [hres, hL i hi, hL j hj, hD]
   have hbne : beta ⟨m, hm⟩ ≠ 0 := beta_ne_zero _
   have hDne : (if m = 0 then 1 else beta ⟨m - 1, by omega⟩) ≠ 0 := by
     by_cases h : m = 0
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact one_ne_zero
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact beta_ne_zero _
   have hnum : (borderedMinor ⟨m, hm⟩ i j : ℝ) * beta ⟨m, hm⟩ =
       (borderedMinor ⟨m, hm⟩ i ⟨m, hm⟩ : ℝ) *
@@ -308,8 +308,8 @@ lemma ldlPartialSum_eq_self (m : ℕ) (hm : m ≤ 96) (i j : Fin 96)
   rw [ldlPartialSum, ldlPartialSum]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   by_cases hk : k.val < m
-  · rw [if_pos (lt_of_lt_of_le hk hm), if_pos hk]
-  · rw [if_pos k.isLt, if_neg hk, h k (not_lt.mp hk)]
+  · rw [ite_eq_left (lt_of_lt_of_le hk hm), ite_eq_left hk]
+  · rw [ite_eq_left k.isLt, ite_eq_right hk, h k (not_lt.mp hk)]
 
 /-- The `LDLᵀ` factorization of the real matrix `2K - I₉₆` underlying the definiteness
 certificate. -/
@@ -353,15 +353,15 @@ lemma j0_map_eq_ldl :
         (if l = k then ldlL i l * ldlD l else 0) := by
       intro l
       by_cases h : l = k
-      · rw [if_pos h, if_pos h]
-      · rw [if_neg h, if_neg h, mul_zero]
+      · rw [ite_eq_left h, ite_eq_left h]
+      · rw [ite_eq_right h, ite_eq_right h, mul_zero]
     rw [Finset.sum_congr rfl (fun l _ ↦ hpt l), Finset.sum_ite_eq' Finset.univ]
     simp
   have hmat : (ldlL * Matrix.diagonal ldlD * ldlL.transpose) i j = ldlPartialSum 96 i j := by
     rw [ldlPartialSum, Matrix.mul_apply]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     simp only [Matrix.mul_apply, Matrix.diagonal_apply, Matrix.transpose_apply]
-    rw [hinner k, if_pos k.isLt]
+    rw [hinner k, ite_eq_left k.isLt]
   -- The two spellings of the integer-to-real cast (`Int.castRingHom ℝ` from `Matrix.map`
   -- and the coercion in the residual) are definitionally equal, so the final comparison is
   -- closed by the residual identity rather than by `rw`.
@@ -380,7 +380,7 @@ theorem j0_posDef : (j0.map (Int.castRingHom ℝ)).PosDef := by
     intro i k hik
     exact FractionFree.ldlL_eq_zero_of_lt i k hik
   have hdet : FractionFree.ldlL.det = 1 := by
-    rw [Matrix.det_of_lowerTriangular _ htri]
+    rw [Matrix.det_of_isLowerTriangular _ htri]
     simp [FractionFree.ldlL_self]
   -- Consequently the multiplier is invertible, so conjugating by it does not change the
   -- definiteness of the quadratic form.

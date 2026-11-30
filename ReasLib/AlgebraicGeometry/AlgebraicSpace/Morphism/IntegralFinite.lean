@@ -63,6 +63,7 @@ theorem of_isPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
   have he : e.hom ≫ hf.snd g = snd := by
     apply yoneda.map_injective
     simp [e]
+    exact hpb.isoIsPullback_hom_snd _ _ (hf.isPullback g)
   have he' : e.hom.left ≫ (hf.snd g).left = snd.left :=
     congrArg (fun k : W ⟶ Z ↦ k.left) he
   haveI : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
@@ -107,6 +108,7 @@ theorem of_isPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
   have he : e.hom ≫ hf.snd g = snd := by
     apply yoneda.map_injective
     simp [e]
+    exact hpb.isoIsPullback_hom_snd _ _ (hf.isPullback g)
   have he' : e.hom.left ≫ (hf.snd g).left = snd.left :=
     congrArg (fun k : W ⟶ Z ↦ k.left) he
   haveI : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
@@ -136,7 +138,11 @@ theorem integralHom_presheaf_iff_affineAndIntegralOnAffineSchemes
     refine ⟨hf, ?_⟩
     intro Z W g fst snd hpb
     change IsIntegralHom snd.left
-    apply IsZariskiLocalAtTarget.of_openCover Z.left.affineCover
+    have hlocal : IsZariskiLocalAtTarget
+        (@AlgebraicGeometry.IsIntegralHom : MorphismProperty Scheme.{u}) :=
+      (HasAffineProperty.iff.mp AlgebraicGeometry.IsIntegralHom.hasAffineProperty).1
+    refine @IsZariskiLocalAtTarget.of_openCover _ hlocal W.left Z.left snd.left
+      Z.left.affineCover ?_
     intro i
     let Zi : Over S := Over.mk (Z.left.affineCover.f i ≫ Z.hom)
     let ι : Zi ⟶ Z := Over.homMk (Z.left.affineCover.f i)
@@ -191,7 +197,12 @@ theorem finite_presheaf_iff_affineAndFiniteOnAffineSchemes
     refine ⟨hf, ?_⟩
     intro Z W g fst snd hpb
     change IsFinite snd.left
-    apply IsZariskiLocalAtTarget.of_openCover Z.left.affineCover
+    have hlocal : IsZariskiLocalAtTarget
+        (@AlgebraicGeometry.IsFinite : MorphismProperty Scheme.{u}) :=
+      (HasAffineProperty.iff.mp
+        AlgebraicGeometry.IsFinite.instHasAffinePropertyAndIsAffineFiniteCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTopHomAppTop).1
+    refine @IsZariskiLocalAtTarget.of_openCover _ hlocal W.left Z.left snd.left
+      Z.left.affineCover ?_
     intro i
     let Zi : Over S := Over.mk (Z.left.affineCover.f i ≫ Z.hom)
     let ι : Zi ⟶ Z := Over.homMk (Z.left.affineCover.f i)

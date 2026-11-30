@@ -96,7 +96,8 @@ private lemma generatedFiltration_castSucc
     {n : ℕ} {Y : Fin (n + 2) → Ω → ℝ} (hY : IsStochasticProcess Y) (i : Fin (n + 1)) :
     generatedFiltration (fun j : Fin (n + 1) ↦ Y j.castSucc) (fun j ↦ hY j.castSucc) i =
       generatedFiltration Y hY i.castSucc := by
-  rw [generatedFiltration_apply, generatedFiltration_apply]
+  change generatedFiltrationSpace (fun j : Fin (n + 1) ↦ Y j.castSucc) i =
+    generatedFiltrationSpace Y i.castSucc
   apply le_antisymm
   · refine iSup₂_le fun j hj ↦ ?_
     refine le_iSup_of_le j.castSucc ?_

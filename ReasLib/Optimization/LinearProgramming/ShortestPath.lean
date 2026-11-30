@@ -1548,7 +1548,7 @@ theorem ShortestPathLinearProgram.stPathCharacteristic_spec
       · intro v hvs hvt
         -- Away from source and sink, the walk has zero endpoint imbalance.
         have hbalance := directedWalk_balance P hp.1 v
-        exact sub_eq_zero.mp (by simpa only [NetworkFlow.incoming, NetworkFlow.outgoing, if_neg hvs, if_neg hvt, sub_self] using hbalance)
+        exact sub_eq_zero.mp (by simpa only [NetworkFlow.incoming, NetworkFlow.outgoing, ite_eq_right hvs, ite_eq_right hvt, sub_self] using hbalance)
     · have hsourceBalance := directedWalk_balance P hp.1 P.s
       -- Evaluating the walk imbalance at the source yields unit `s,t`-flow value.
       unfold NetworkFlow.stFlowValue
@@ -2422,6 +2422,19 @@ private theorem basicOptimal_exists_componentReducedRows_with_linearIndependentS
   refine ⟨R, hR, ?_⟩
   exact LinearProgramming.IsBasicSolution.support_columns_linearIndependent hbasic.basic
 
+private theorem restrictedIncidenceMatrix_apply_equivFin
+    [Fintype V]
+    (P : ShortestPathLinearProgram V A) (R : Finset (Fin (Fintype.card V)))
+    (i : Fin R.card) (a : A) :
+    P.restrictedIncidenceMatrix R i (Fintype.equivFin A a) =
+      digraph_incidence_matrix ℝ P.tail P.head
+        ((Fintype.equivFin V).symm ((Fintype.equivFinOfCardEq (Fintype.card_coe R)).symm i).1)
+        a := by
+  let v := (Fintype.equivFin V).symm ((Fintype.equivFinOfCardEq (Fintype.card_coe R)).symm i).1
+  change digraph_incidence_matrix ℝ P.tail P.head v
+    ((Fintype.equivFin A).symm (Fintype.equivFin A a)) = digraph_incidence_matrix ℝ P.tail P.head v a
+  rw [Equiv.symm_apply_apply]
+
 /-- A supported loop would give a zero incidence column, so support-column
 linear independence rules supported loops out immediately. -/
 private theorem supportColumnsLinearIndependent_forces_noSupportedLoop
@@ -2443,9 +2456,9 @@ private theorem supportColumnsLinearIndependent_forces_noSupportedLoop
   have hzero :
       (fun i : Fin R.card => P.restrictedIncidenceMatrix R i j) = 0 := by
     ext i
-    -- Unfold the reindexing once: a loop contributes `1 - 1 = 0` in every incidence row.
-    simp [ShortestPathLinearProgram.restrictedIncidenceMatrix,
-      ShortestPathLinearProgram.incidenceMatrix, digraph_incidence_matrix, hloop, j]
+    -- A loop contributes zero in every incidence row.
+    simp only [j, Pi.zero_apply, restrictedIncidenceMatrix_apply_equivFin,
+      digraph_incidence_matrix, hloop, sub_self]
   exact (hlin.ne_zero j) hzero
 
 /-- Two distinct supported arcs cannot have the same ordered endpoints or
@@ -2483,8 +2496,8 @@ private theorem supportColumnsLinearIndependent_forcesNoParallelOrOppositeSuppor
   · have hcols : col j = col k := by
       ext i
       -- Equal ordered endpoints give identical restricted incidence columns row by row.
-      simp [col, ShortestPathLinearProgram.restrictedIncidenceMatrix,
-        ShortestPathLinearProgram.incidenceMatrix, digraph_incidence_matrix, j, k, htail, hhead]
+      simp only [col, j, k, restrictedIncidenceMatrix_apply_equivFin,
+        digraph_incidence_matrix, htail, hhead]
     have hjk_eq : j = k :=
       LinearIndependent.eq_of_smul_apply_eq_smul_apply hlin (1 : ℝ) (1 : ℝ) j k one_ne_zero
         (by simpa [col] using hcols)
@@ -2492,8 +2505,8 @@ private theorem supportColumnsLinearIndependent_forcesNoParallelOrOppositeSuppor
   · have hcols : col j = - col k := by
       ext i
       -- Swapping the ordered endpoints negates the corresponding incidence column.
-      simp [col, ShortestPathLinearProgram.restrictedIncidenceMatrix,
-        ShortestPathLinearProgram.incidenceMatrix, digraph_incidence_matrix, j, k, htail, hhead]
+      simp only [col, j, k, Pi.neg_apply, restrictedIncidenceMatrix_apply_equivFin,
+        digraph_incidence_matrix, htail, hhead, neg_sub]
     have hjk_eq : j = k :=
       LinearIndependent.eq_of_smul_apply_eq_smul_apply hlin (1 : ℝ) (-1 : ℝ) j k one_ne_zero
         (by simpa [col] using hcols)
@@ -3156,7 +3169,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
           simpa using htailPathNodup
         let qrevPath : G.Path u (P.head a) := ⟨q.reverse, by simpa using hqPath.reverse⟩
         have hpathEq : SimpleGraph.Path.singleton hadj = qrevPath := by
-          exact hacyc.path_unique _ _
+          exact (hacyc.subsingleton_path _ _).elim _ _
         have hqrevLen : q.reverse.length = 1 := by
           have hpathLenEq := congrArg (fun r : G.Path u (P.head a) ↦ (r : G.Walk u (P.head a)).length)
             hpathEq.symm
@@ -3320,7 +3333,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
         (R := R) (F := F) (G := G) hArcAdj hp hsuppp with ⟨ppath, hppath⟩
     rcases supportedStPath_to_supportGraphPath
         (R := R) (F := F) (G := G) hArcAdj hq hsuppq with ⟨qpath, hqpath⟩
-    have hpathEq : ppath = qpath := hacyc.path_unique _ _
+    have hpathEq : ppath = qpath := (hacyc.subsingleton_path _ _).elim _ _
     have hverts :
         P.walkVerticesFrom P.s p = P.walkVerticesFrom P.s q := by
       have hsupportEq :

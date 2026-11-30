@@ -1,5 +1,5 @@
 module
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 

@@ -31,9 +31,9 @@ private theorem isClosed_setOf_isCoupling
     {t : Set E} (P Q : ProbabilityMeasure t) :
     IsClosed {π : ProbabilityMeasure (t × t) | IsCoupling π P Q} := by
   let fstPush : ProbabilityMeasure (t × t) → ProbabilityMeasure t :=
-    fun π ↦ π.map continuous_fst.measurable.aemeasurable
+    fun π ↦ π.map Prod.fst
   let sndPush : ProbabilityMeasure (t × t) → ProbabilityMeasure t :=
-    fun π ↦ π.map continuous_snd.measurable.aemeasurable
+    fun π ↦ π.map Prod.snd
   have hfstCont : Continuous fstPush := ProbabilityMeasure.continuous_map continuous_fst
   have hsndCont : Continuous sndPush := ProbabilityMeasure.continuous_map continuous_snd
   have hdescr :
@@ -311,7 +311,7 @@ private theorem anchoredFeasibleSet_isCompact
       exact isClosed_Iic.preimage (((continuous_apply x).sub (continuous_apply y)).norm)
     -- Proof comment: the anchored feasible set is the intersection of the closed anchor
     -- condition and the closed family of pairwise Lipschitz inequalities.
-    simpa [Set.setOf_and] using hanchor.inter hlip
+    simpa [Set.ofPred_and] using hanchor.inter hlip
   have hsubset :
       {g : t → ℝ | g a₀ = 0 ∧ LipschitzWith 1 g} ⊆ box := by
     intro g hg

@@ -36,7 +36,7 @@ public theorem mem_interior_iff_tangentCone_eq_univ_of_convex {C : Set E} {x : E
     rw [hD_interior]
     exact hC_int_nonempty.image (fun y ↦ y - x)
   have h03 : 0 ∈ interior D ↔ closure (cone D) = (univ : Set E) :=
-    (zero_mem_interior_tfae_cone_interior_cone_closure_eq_univ hD_convex hD_int_nonempty).out 0 3
+    (zero_mem_interior_tfae_cone_interior_cone_closure_eq_univ hD_convex hD_int_nonempty).out 1 4
   have hx0 : x ∈ interior C ↔ 0 ∈ interior D := by
     rw [hD_interior]
     constructor

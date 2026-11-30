@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Abelian
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
@@ -52,8 +53,9 @@ variable {C : Type u} [Category.{v} C]
 variable {B : Type w} [Ring B]
 
 /-- The canonical homology structure on `B`-module-valued presheaves. -/
-instance categoryWithHomology : CategoryWithHomology (Presheaf C B) :=
-  CategoryTheory.categoryWithHomology_of_abelian
+instance categoryWithHomology : CategoryWithHomology (Presheaf C B) := by
+  let homology := CategoryTheory.categoryWithHomology_of_abelian (C := Presheaf C B)
+  exact homology
 
 /-- The standard derived-category model for `B`-module-valued presheaves.
 

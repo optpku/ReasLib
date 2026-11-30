@@ -62,7 +62,7 @@ namespace Galois
 /-- The left Galois action on the extension spectrum uses the inverse field automorphism. -/
 def specAut {k k' : Type u} [Field k] [Field k'] [Algebra k k'] :
     Gal(k'/k) →* Aut (Spec (CommRingCat.of k')) where
-  toFun g :=
+  toFun g := Aut.of
     { hom := baseAut k k' (g⁻¹)
       inv := baseAut k k' g
       hom_inv_id := by
@@ -79,11 +79,13 @@ def specAut {k k' : Type u} [Field k] [Field k'] [Algebra k k'] :
         exact g.apply_symm_apply x }
   map_one' := by
     apply Aut.ext
+    apply Iso.ext
     change baseAut k k' ((1 : Gal(k'/k))⁻¹) = 𝟙 _
     simp only [inv_one]
     exact Spec.map_id _
   map_mul' g h := by
     apply Aut.ext
+    apply Iso.ext
     change baseAut k k' ((g * h)⁻¹) = baseAut k k' (h⁻¹) ≫ baseAut k k' (g⁻¹)
     dsimp [baseAut]
     rw [← Spec.map_comp]
@@ -92,7 +94,7 @@ def specAut {k k' : Type u} [Field k] [Field k'] [Algebra k k'] :
 /-- The spectrum action of a Galois element is induced by its inverse field automorphism. -/
 theorem specAut_hom {k k' : Type u} [Field k] [Field k'] [Algebra k k']
     (g : Gal(k'/k)) :
-    (specAut g).hom = baseAut k k' (g⁻¹) := rfl
+    (specAut g).asIso.hom = baseAut k k' (g⁻¹) := rfl
 
 end Galois
 

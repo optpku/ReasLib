@@ -176,7 +176,7 @@ noncomputable def toSublatticeSpan (C : IntegralLatticePair V) : V →ₗ[ℚ] V
 theorem toSublatticeSpan_mem (C : IntegralLatticePair V) (x : V) :
     C.toSublatticeSpan x ∈ rationalSpan C.sublattice := by
   classical
-  simp only [toSublatticeSpan, dif_pos C.isCompl_rationalSpan_orthogonal,
+  simp only [toSublatticeSpan, dite_eq_left C.isCompl_rationalSpan_orthogonal,
     LinearMap.comp_apply, Submodule.coe_subtype]
   exact Subtype.property _
 
@@ -195,14 +195,14 @@ private theorem toSublatticeSpan_eq_projection (C : IntegralLatticePair V) :
     C.toSublatticeSpan = (rationalSpan C.sublattice).projection
       (C.form.orthogonal (rationalSpan C.sublattice)) C.isCompl_rationalSpan_orthogonal := by
   classical
-  simp only [toSublatticeSpan, dif_pos C.isCompl_rationalSpan_orthogonal,
+  simp only [toSublatticeSpan, dite_eq_left C.isCompl_rationalSpan_orthogonal,
     Submodule.projection]
 
 private theorem toOrthogonalSpan_eq_projection (C : IntegralLatticePair V) :
     C.toOrthogonalSpan = (C.form.orthogonal (rationalSpan C.sublattice)).projection
       (rationalSpan C.sublattice) C.isCompl_rationalSpan_orthogonal.symm := by
   classical
-  simp only [toOrthogonalSpan, dif_pos C.isCompl_rationalSpan_orthogonal,
+  simp only [toOrthogonalSpan, dite_eq_left C.isCompl_rationalSpan_orthogonal,
     Submodule.projection]
 
 private theorem projection_add_projection (C : IntegralLatticePair V) (x : V) :

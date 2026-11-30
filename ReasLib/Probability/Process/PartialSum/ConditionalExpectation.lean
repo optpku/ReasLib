@@ -104,7 +104,7 @@ private lemma condExp_coordinate_given_prefixSigma_ae_eq_expectation
     rw [Set.mem_singleton_iff.mp hik] at him
     exact (Nat.not_lt_of_ge hmk) him
   have hindep : Indep (MeasurableSpace.comap (X k) (borel ℝ)) (prefixSigma X m) P := by
-    simpa only [iSup_singleton, prefixSigma, Finset.mem_range, Set.mem_setOf_eq,
+    simpa only [iSup_singleton, prefixSigma, Finset.mem_range, Set.mem_ofPred_eq,
       BorelSpace.measurable_eq (α := ℝ)] using
       indep_iSup_of_disjoint (fun i ↦ (hX_meas i).comap_le) hX_indep.iIndep hdisj
   exact condExp_indep_eq (hX_meas k).comap_le (prefixSigma_le hX_meas m)

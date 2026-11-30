@@ -37,7 +37,7 @@ theorem measurableSet_positiveSimplex (m : ℕ) (a : ℝ) :
     exact (Finset.measurable_sum _ fun i _ ↦ measurable_pi_apply i) measurableSet_Iic
   -- Proof comment: the simplex sublevel set is the intersection of the nonnegativity region and
   -- the sum sublevel.
-  simpa [Set.setOf_and] using hnonneg.inter hsum
+  simpa [Set.ofPred_and] using hnonneg.inter hsum
 
 /-- A positive-simplex sublevel with negative threshold is empty, so
 its Lebesgue measure vanishes. -/
@@ -129,7 +129,7 @@ theorem positiveSimplexSection_real_eq_indicator
   -- Proof comment: the `x < 0` fibers are empty, the `0 ≤ x ≤ a` fibers are the lower-dimensional
   -- simplices themselves, and the `x > a` fibers have negative threshold so their volume is zero.
   by_cases hx : 0 ≤ x
-  · rw [positiveSimplexSection_preimage_eq, if_pos hx]
+  · rw [positiveSimplexSection_preimage_eq, ite_eq_left hx]
     by_cases hxa : x ≤ a
     · rw [Set.indicator_of_mem (by exact ⟨hx, hxa⟩)]
     · have hax : a - x < 0 := by
@@ -138,7 +138,7 @@ theorem positiveSimplexSection_real_eq_indicator
         simp [Set.mem_Icc, hx, hxa]
       rw [volumeReal_positiveSimplex_eq_zero_of_neg m (a - x) hax]
       rw [Set.indicator_of_notMem hx_not_mem]
-  · rw [positiveSimplexSection_preimage_eq, if_neg hx]
+  · rw [positiveSimplexSection_preimage_eq, ite_eq_right hx]
     have hx_not_mem : x ∉ Set.Icc (0 : ℝ) a := by
       simp [Set.mem_Icc, hx]
     rw [Set.indicator_of_notMem hx_not_mem]
@@ -397,7 +397,7 @@ theorem positiveSimplex_shift_preimage
   ext z
   constructor
   · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter] at hz ⊢
+    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
     rcases hz with ⟨hz_simplex, hz_lower⟩
     constructor
     · intro i
@@ -418,7 +418,7 @@ theorem positiveSimplex_shift_preimage
       rw [hsum_split, indicatorFinsetOne_sum] at hsum_le
       linarith
   · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter] at hz ⊢
+    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
     rcases hz with ⟨hz_nonneg, hz_sum⟩
     constructor
     · constructor
@@ -486,7 +486,7 @@ theorem measurableSet_positiveSimplex_fintype (ι : Type*) [Fintype ι] (a : ℝ
   have hsum : MeasurableSet {z : ι → ℝ | ∑ i, z i ≤ a} := by
     exact (prefixSum_measurable_fintype ι) measurableSet_Iic
   -- the simplex is an intersection of the nonnegative orthant with a sum sublevel.
-  simpa [Set.setOf_and] using hnonneg.inter hsum
+  simpa [ofPred_and] using hnonneg.inter hsum
 
 /-- Reindexing a positive simplex along a finite equivalence preserves
 its real volume formula. -/
@@ -508,7 +508,7 @@ theorem volumeReal_positiveSimplex_fintype
         {z : Fin (Fintype.card ι) → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a} := by
     -- after reindexing, the coordinate inequalities and total sum are identical.
     ext z
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, mem_ofPred_eq]
     constructor
     · rintro ⟨hz_nonneg, hz_sum⟩
       constructor
@@ -559,7 +559,7 @@ theorem shiftedPositiveSimplex_preimage
         {z : ι → ℝ | (∀ i, ε ≤ z i) ∧ ∑ i, z i ≤ t} =
       {z : ι → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t - (Fintype.card ι : ℝ) * ε} := by
   ext z
-  simp only [Set.mem_preimage, Set.mem_setOf_eq, Pi.add_apply]
+  simp only [Set.mem_preimage, mem_ofPred_eq, Pi.add_apply]
   have hsum_shift :
       ∑ i, (z i + ε) = ∑ i, z i + (Fintype.card ι : ℝ) * ε := by
     -- adding the same shift in every coordinate raises the simplex sum by
@@ -595,7 +595,7 @@ theorem measurableSet_shiftedPositiveSimplex
   have hsum : MeasurableSet {z : ι → ℝ | ∑ i, z i ≤ t} := by
     -- the total coordinate sum is measurable on every finite function space.
     exact (prefixSum_measurable_fintype ι) measurableSet_Iic
-  simpa [Set.setOf_and] using hlower.inter hsum
+  simpa [ofPred_and] using hlower.inter hsum
 
 /-- A shifted positive simplex has the translated positive-simplex
 volume predicted by the simplex threshold. -/

@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Affine morphisms over a base scheme
 

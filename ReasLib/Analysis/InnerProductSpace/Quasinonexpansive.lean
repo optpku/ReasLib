@@ -474,7 +474,7 @@ private lemma halfspace_section_isClosed (hD_closed : IsClosed D) (x : H) :
   -- The defining scalar functional is continuous, so its sublevel set is closed.
   have hcont : Continuous fun y : H ↦ ⟪y - T x, x - T x⟫_ℝ := by
     exact (continuous_id.sub continuous_const).inner continuous_const
-  simpa [Set.setOf_and] using
+  simpa [ofPred_and] using
     hD_closed.inter (isClosed_le hcont continuous_const)
 
 -- Proof sketch: for `y ∈ D ∩ Function.fixedPoints T`, use quasinonexpansiveness and expand
@@ -581,7 +581,7 @@ theorem FirmlyQuasinonexpansiveOn.fixedPointSetOn_eq_iInter_halfspaces
       (⋂ x ∈ D, {y : H | y ∈ D ∧ ⟪y - R x, x - R x⟫_ℝ ≤ (1 / 2 : ℝ) * ‖R x - x‖ ^ 2}) =
         ⋂ x ∈ D, {y : H | y ∈ D ∧ ⟪y - T x, x - T x⟫_ℝ ≤ 0} := by
     ext y
-    simp only [mem_iInter, mem_setOf_eq]
+    simp only [mem_iInter, mem_ofPred_eq]
     constructor
     · intro hy x hx
       exact ⟨(hy x hx).1, (reflected_halfspace_iff_inner_nonpos T x y).mp (hy x hx).2⟩

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Logic.ExistsUnique
+public import Mathlib.Basic.ExistsUnique
 public import ReasLib.Topology.MetricSpace.BestApproximation
 
 @[expose] public section

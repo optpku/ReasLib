@@ -55,9 +55,10 @@ instance : fppfProperty.{u}.IsMultiplicative where
 abbrev AffineFiniteType (S : Scheme.{u}) :=
   MorphismProperty.CostructuredArrow @LocallyOfFiniteType.{u} ⊤ Scheme.Spec.{u} S
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Finite-type algebra presentations give a genuine small model for this local site. -/
 instance (S : Scheme.{u}) : EssentiallySmall.{u} (AffineFiniteType S) :=
-  essentiallySmall_costructuredArrow_Spec _ le_rfl
+  essentiallySmall_costructuredArrow_Spec (@LocallyOfFiniteType.{u}) le_rfl
 
 
 end AlgebraicGeometry.GroupoidsOver.Sheafification
@@ -67,6 +68,8 @@ end
 /-! ## RelativeFppfBasis -/
 
 @[expose] public noncomputable section
+
+set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry
 open CategoryTheory.MorphismProperty CategoryTheory.Limits
 universe u
@@ -95,7 +98,7 @@ instance (S : Scheme.{u}) : (relativeInclusion S).Faithful :=
 
 /-- Fppf covers of a finite-type test object remain finite-type over its base. -/
 instance (S : Scheme.{u}) : (relativeInclusion S).LocallyCoverDense (Scheme.fppfTopology.over S) :=
-  Scheme.locallyCoverDense_of_le S (by
+  Scheme.locallyCoverDense_of_le (P := fppfProperty) (Q := @LocallyOfFiniteType.{u}) S (by
     intro U V f hf
     -- Local instance justification (proof-local temporary data): use the given morphism-property hypothesis to derive its finite-type or composite property.
     letI := hf.2
@@ -123,9 +126,11 @@ def affineFiniteInclusion (S : Scheme.{u}) : AffineFiniteType S ⥤ RelativeFini
   MorphismProperty.CostructuredArrow.toOver _ _ _
 
 instance (S : Scheme.{u}) : (affineFiniteInclusion S).Full :=
-  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver _ _ _).Full
+  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver
+    (@LocallyOfFiniteType.{u}) Scheme.Spec S).Full
 instance (S : Scheme.{u}) : (affineFiniteInclusion S).Faithful :=
-  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver _ _ _).Faithful
+  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver
+    (@LocallyOfFiniteType.{u}) Scheme.Spec S).Faithful
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Affine open charts are fppf covers inside the finite-type relative site. -/
@@ -204,6 +209,8 @@ end
 /-! ## RelativeEtaleBasis -/
 
 @[expose] public noncomputable section
+
+set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry
 open CategoryTheory.MorphismProperty CategoryTheory.Limits
 universe u
@@ -232,7 +239,8 @@ instance (S : Scheme.{u}) : (relativeInclusion S).Faithful :=
 
 /-- Étale covers of a finite-type test object remain finite-type over its base. -/
 instance (S : Scheme.{u}) : (relativeInclusion S).LocallyCoverDense (Scheme.etaleTopology.over S) :=
-  Scheme.locallyCoverDense_of_le S (by
+  Scheme.locallyCoverDense_of_le
+    (P := @AlgebraicGeometry.Etale.{u}) (Q := @LocallyOfFiniteType.{u}) S (by
     intro U V f hf
     -- Local instance justification (proof-local temporary data): use the given morphism-property hypothesis to derive its finite-type or composite property.
     letI := hf
@@ -260,9 +268,11 @@ def affineFiniteInclusion (S : Scheme.{u}) : AffineFiniteType S ⥤ RelativeFini
   MorphismProperty.CostructuredArrow.toOver _ _ _
 
 instance (S : Scheme.{u}) : (affineFiniteInclusion S).Full :=
-  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver _ _ _).Full
+  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver
+    (@LocallyOfFiniteType.{u}) Scheme.Spec S).Full
 instance (S : Scheme.{u}) : (affineFiniteInclusion S).Faithful :=
-  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver _ _ _).Faithful
+  inferInstanceAs (MorphismProperty.CostructuredArrow.toOver
+    (@LocallyOfFiniteType.{u}) Scheme.Spec S).Faithful
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Affine open charts are étale covers inside the finite-type relative site. -/
@@ -355,6 +365,8 @@ end
 /-! ## StackFppfCertificate -/
 
 @[expose] public noncomputable section
+
+set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.GroupoidsOver Opposite
 universe u
 namespace AlgebraicGeometry.GroupoidsOver.Sheafification
@@ -404,7 +416,9 @@ instance : (stackLocalToTotal X x).IsContinuous
       (stackSliceEquiv X x).inverse ⋙ Over.forget x).IsContinuous
       (Scheme.fppfTopology.over (X.p.obj x).left) (X.fppfTopology) :=
     Functor.isContinuous_comp _ _ _ ((Scheme.fppfTopology.over S).over (X.p.obj x)) _
-  exact Functor.isContinuous_comp _ _ _ (Scheme.fppfTopology.over (X.p.obj x).left) _
+  dsimp only [stackLocalToTotal]
+  exact Functor.isContinuous_comp (smallLocalToOver (X.p.obj x).left) _ _
+    (Scheme.fppfTopology.over (X.p.obj x).left) _
 
 instance : (stackLocalToTotal X x).IsCocontinuous
     (relativeBasisTopology (X.p.obj x).left) (X.fppfTopology) := by
@@ -417,7 +431,9 @@ instance : (stackLocalToTotal X x).IsCocontinuous
       (stackSliceEquiv X x).inverse ⋙ Over.forget x).IsCocontinuous
       (Scheme.fppfTopology.over (X.p.obj x).left) (X.fppfTopology) :=
     isCocontinuous_comp _ _ _ ((Scheme.fppfTopology.over S).over (X.p.obj x))
-  exact isCocontinuous_comp _ _ _ (Scheme.fppfTopology.over (X.p.obj x).left)
+  dsimp only [stackLocalToTotal]
+  exact isCocontinuous_comp (smallLocalToOver (X.p.obj x).left) _ _
+    (Scheme.fppfTopology.over (X.p.obj x).left)
 
 /-- The distinguished local chart represents the original total-category object. -/
 def stackLocalPointIso :
@@ -463,6 +479,8 @@ end
 /-! ## StackEtaleCertificate -/
 
 @[expose] public noncomputable section
+
+set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.GroupoidsOver Opposite
 universe u
 namespace AlgebraicGeometry.GroupoidsOver.Sheafification.Etale
@@ -512,7 +530,9 @@ instance : (stackLocalToTotal X x).IsContinuous
       (stackSliceEquiv X x).inverse ⋙ Over.forget x).IsContinuous
       (Scheme.etaleTopology.over (X.p.obj x).left) (X.etaleTopology) :=
     Functor.isContinuous_comp _ _ _ ((Scheme.etaleTopology.over S).over (X.p.obj x)) _
-  exact Functor.isContinuous_comp _ _ _ (Scheme.etaleTopology.over (X.p.obj x).left) _
+  dsimp only [stackLocalToTotal]
+  exact Functor.isContinuous_comp (smallLocalToOver (X.p.obj x).left) _ _
+    (Scheme.etaleTopology.over (X.p.obj x).left) _
 
 instance : (stackLocalToTotal X x).IsCocontinuous
     (relativeBasisTopology (X.p.obj x).left) (X.etaleTopology) := by
@@ -525,7 +545,9 @@ instance : (stackLocalToTotal X x).IsCocontinuous
       (stackSliceEquiv X x).inverse ⋙ Over.forget x).IsCocontinuous
       (Scheme.etaleTopology.over (X.p.obj x).left) (X.etaleTopology) :=
     isCocontinuous_comp _ _ _ ((Scheme.etaleTopology.over S).over (X.p.obj x))
-  exact isCocontinuous_comp _ _ _ (Scheme.etaleTopology.over (X.p.obj x).left)
+  dsimp only [stackLocalToTotal]
+  exact isCocontinuous_comp (smallLocalToOver (X.p.obj x).left) _ _
+    (Scheme.etaleTopology.over (X.p.obj x).left)
 
 /-- The distinguished local chart represents the original total-category object. -/
 def stackLocalPointIso :

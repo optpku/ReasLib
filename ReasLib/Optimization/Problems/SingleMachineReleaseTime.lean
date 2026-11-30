@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.MixedZeroOne
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

@@ -19,7 +19,7 @@ variable {μ : Measure Ω} {X : I → Ω → E}
 measurable into the product space. -/
 theorem aemeasurable_swap [Countable I] (hX : IsExchangeable X μ) :
     AEMeasurable (Function.swap X) μ :=
-  aemeasurable_pi_lambda _ fun i ↦ (hX.identDistrib i i).aemeasurable_snd
+  AEMeasurable.of_eval fun i ↦ (hX.identDistrib i i).aemeasurable_snd
 
 /-- The coordinate process on sequence space is exchangeable under the pushforward law of
 the sample map of an exchangeable sequence. -/
@@ -29,9 +29,9 @@ theorem isExchangeable_eval_map_swap {X : ℕ → Ω → E} (hX : IsExchangeable
   let f : (ℕ → E) → Fin n → E := fun x i ↦ x (u (σ i))
   let g : (ℕ → E) → Fin n → E := fun x i ↦ x (u i)
   have hf_meas : Measurable f :=
-    measurable_pi_lambda _ fun i ↦ measurable_pi_apply (u (σ i))
+    Measurable.of_eval fun i ↦ measurable_pi_apply (u (σ i))
   have hg_meas : Measurable g :=
-    measurable_pi_lambda _ fun i ↦ measurable_pi_apply (u i)
+    Measurable.of_eval fun i ↦ measurable_pi_apply (u i)
   -- The pushforward measure is the law of the sample map.
   have hLaw :
       IdentDistrib (Function.swap X) (id : (ℕ → E) → ℕ → E) μ (μ.map (Function.swap X)) := by
@@ -94,7 +94,7 @@ theorem isExchangeable_iff_identDistrib_injective_reindex :
     classical
     let π := σ.viaFintypeEmbedding u
     have htuple := (h π.toEmbedding).symm.comp
-      (measurable_pi_lambda (fun z : ℕ → E => fun i : Fin n => z (u i))
+      (Measurable.of_eval
         (fun i => measurable_pi_apply (u i)))
     simpa [π, Function.comp_def, Function.swap] using htuple
 

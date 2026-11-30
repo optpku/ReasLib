@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.TensorProduct.Nontrivial
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Points of an algebraic space
 

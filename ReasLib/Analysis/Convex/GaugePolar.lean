@@ -63,7 +63,9 @@ theorem inner_le_of_mem_polarSet
     have hr_ne_top : (r : ENNReal) ≠ ⊤ := by
       simp
     have he_lt : e < (r : ENNReal) := by
-      exact (ENNReal.toReal_lt_toReal he_ne_top hr_ne_top).1 (by simpa [r] using htoReal_lt)
+      apply (ENNReal.toReal_lt_toReal he_ne_top hr_ne_top).1
+      rw [ENNReal.coe_toReal]
+      exact htoReal_lt
     rcases (egauge_lt_iff.1 he_lt) with ⟨c, hyc, hc_lt⟩
     rcases hyc with ⟨z, hz, hyz⟩
     have hz_pair : inner ℝ g z ≤ 1 := hg z hz

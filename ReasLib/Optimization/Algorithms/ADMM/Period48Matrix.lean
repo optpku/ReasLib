@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Circulant
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Tactic.Ring
@@ -92,10 +92,14 @@ theorem integerMatrix_transpose : integerMatrix.transpose = integerMatrix := by
   -- pair agrees definitionally, and negation invariance closes each diagonal.
   ext ⟨a, i⟩ ⟨b, j⟩
   fin_cases a <;> fin_cases b
-  · simpa [Matrix.transpose_apply, integerMatrix_apply, circulant_apply, neg_sub] using hp (j - i)
+  · have hs : (Matrix.circulant p).IsSymm := Matrix.Fin.circulant_isSymm_iff.mpr hp
+    simpa [Matrix.transpose_apply, integerMatrix_apply, circulant] using
+      Matrix.IsSymm.ext_iff.mp hs j i
   · simp [Matrix.transpose_apply, integerMatrix_apply]
   · simp [Matrix.transpose_apply, integerMatrix_apply]
-  · simpa [Matrix.transpose_apply, integerMatrix_apply, circulant_apply, neg_sub] using hq (j - i)
+  · have hs : (Matrix.circulant q).IsSymm := Matrix.Fin.circulant_isSymm_iff.mpr hq
+    simpa [Matrix.transpose_apply, integerMatrix_apply, circulant] using
+      Matrix.IsSymm.ext_iff.mp hs j i
 
 /-- The integer matrix `2K - I₉₆` on the flat scalar coordinates of `Fin 96`,
 where `K` is the period-48 two-block integer matrix. -/
@@ -143,7 +147,7 @@ theorem j0_isSymm : j0.IsSymm := by
   -- The conditions `j = i` and `i = j` agree, by cases on `i = j`.
   by_cases h : i = j
   · rw [h]
-  · rw [if_neg (Ne.symm h), if_neg h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 noncomputable section
 
@@ -270,7 +274,7 @@ theorem gramMatrix_isSymm : gramMatrix.IsSymm := by
     have hba : ¬ b = a := fun h => hab h.symm
     have hcomm : integerMatrix b a = integerMatrix a b :=
       Matrix.IsSymm.apply integerMatrix_transpose a b
-    simp only [gramMatrix, if_neg hab, if_neg hba, hcomm]
+    simp only [gramMatrix, ite_eq_right hab, ite_eq_right hba, hcomm]
     ring
 
 /-- The alternating auxiliary `ηᵢ = -σ vᵢ`. -/

@@ -106,7 +106,13 @@ private lemma tendsto_eLpNorm_one_truncation_sub {g : Ω → ℝ} (hg : Integrab
         (fun n : ℕ ↦ ∫⁻ ω, (↑‖truncation g (n : ℝ) ω - g ω‖₊ : ENNReal) ∂μ)
         atTop (𝓝 0) := by
     exact hEq ▸ hLintegral
-  simpa [eLpNorm_one_eq_lintegral_enorm, enorm_eq_nnnorm] using hLintegral'
+  have hNormEq :
+      (fun n : ℕ ↦ eLpNorm (truncation g (n : ℝ) - g) 1 μ) =
+        fun n : ℕ ↦ ∫⁻ ω, (↑‖truncation g (n : ℝ) ω - g ω‖₊ : ENNReal) ∂μ := by
+    funext n
+    simp only [eLpNorm_one_eq_lintegral_enorm ((hMeas n).sub hg.aestronglyMeasurable),
+      Pi.sub_apply, enorm_eq_nnnorm]
+  simpa only [hNormEq] using hLintegral'
 
 /-- Every bounded truncation of an integrable function is in `L²`. -/
 private lemma truncation_memLpTwo {g : Ω → ℝ} (hg : Integrable g μ) (n : ℕ) :
@@ -173,24 +179,6 @@ lemma tendsto_eLpNorm_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
     intro n hn
     have htrunc_int : Integrable (truncation g (N : ℝ)) μ :=
       hg.aestronglyMeasurable.integrable_truncation
-    have hiInf_le : (⨅ n : ℕ, m n) ≤ mΩ := by
-      exact (iInf_le (fun n : ℕ ↦ m n) 0).trans (hm_le 0)
-    have hLeftMeas :
-        AEStronglyMeasurable
-          (μ[g | m n] - μ[truncation g (N : ℝ) | m n]) μ :=
-      ((stronglyMeasurable_condExp.mono (hm_le n)).aestronglyMeasurable).sub
-        ((stronglyMeasurable_condExp.mono (hm_le n)).aestronglyMeasurable)
-    have hMidMeas :
-        AEStronglyMeasurable
-          (μ[truncation g (N : ℝ) | m n] -
-            μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n]) μ :=
-      ((stronglyMeasurable_condExp.mono (hm_le n)).aestronglyMeasurable).sub
-        ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable)
-    have hRightMeas :
-        AEStronglyMeasurable
-          (μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n] - μ[g | ⨅ n : ℕ, m n]) μ :=
-      ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable).sub
-        ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable)
     have hLeftBound :
         eLpNorm (μ[g | m n] - μ[truncation g (N : ℝ) | m n]) 1 μ ≤
           eLpNorm (g - truncation g (N : ℝ)) 1 μ := by
@@ -199,8 +187,8 @@ lemma tendsto_eLpNorm_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
             eLpNorm (μ[g - truncation g (N : ℝ) | m n]) 1 μ := by
               exact eLpNorm_congr_ae (condExp_sub hg htrunc_int (m n)).symm
         _ ≤ eLpNorm (g - truncation g (N : ℝ)) 1 μ :=
-            eLpNorm_one_condExp_le_eLpNorm (μ := μ) (m := m n)
-              (f := g - truncation g (N : ℝ))
+            eLpNorm_condExp_le_eLpNorm (μ := μ) (m := m n)
+              (g - truncation g (N : ℝ)) le_rfl
     have hRightBound :
         eLpNorm (μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n] - μ[g | ⨅ n : ℕ, m n]) 1 μ ≤
           eLpNorm (g - truncation g (N : ℝ)) 1 μ := by
@@ -209,8 +197,8 @@ lemma tendsto_eLpNorm_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
             eLpNorm (μ[truncation g (N : ℝ) - g | ⨅ n : ℕ, m n]) 1 μ := by
               exact eLpNorm_congr_ae (condExp_sub htrunc_int hg (⨅ n : ℕ, m n)).symm
         _ ≤ eLpNorm (truncation g (N : ℝ) - g) 1 μ :=
-            eLpNorm_one_condExp_le_eLpNorm (μ := μ) (m := ⨅ n : ℕ, m n)
-              (f := truncation g (N : ℝ) - g)
+            eLpNorm_condExp_le_eLpNorm (μ := μ) (m := ⨅ n : ℕ, m n)
+              (truncation g (N : ℝ) - g) le_rfl
         _ = eLpNorm (g - truncation g (N : ℝ)) 1 μ := by
             rw [eLpNorm_sub_comm]
     have hSplit :
@@ -241,7 +229,7 @@ lemma tendsto_eLpNorm_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
                     μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n]) +
                   (μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n] - μ[g | ⨅ n : ℕ, m n]))
                 1 μ := by
-                  exact eLpNorm_add_le hLeftMeas (hMidMeas.add hRightMeas) le_rfl
+                  exact eLpNorm_add_le le_rfl
         _ ≤
             eLpNorm (μ[g | m n] - μ[truncation g (N : ℝ) | m n]) 1 μ +
               (eLpNorm
@@ -252,7 +240,7 @@ lemma tendsto_eLpNorm_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
                   (μ[truncation g (N : ℝ) | ⨅ n : ℕ, m n] - μ[g | ⨅ n : ℕ, m n])
                   1 μ) := by
                     gcongr
-                    exact eLpNorm_add_le hMidMeas hRightMeas le_rfl
+                    exact eLpNorm_add_le le_rfl
     have hquarterN :
         eLpNorm (g - truncation g (N : ℝ)) 1 μ ≤ (εr : ENNReal) / 4 :=
       hN N le_rfl
@@ -292,13 +280,8 @@ lemma tendstoInMeasure_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace Ω}
     TendstoInMeasure μ (fun n ↦ μ[g | m n]) atTop (μ[g | ⨅ n : ℕ, m n]) := by
   -- Proof comment: reuse the already established `L¹` convergence theorem and convert it to
   -- convergence in measure with the standard `eLpNorm → in measure` bridge.
-  have hiInf_le : (⨅ n : ℕ, m n) ≤ mΩ := by
-    exact (iInf_le (fun n : ℕ ↦ m n) 0).trans (hm_le 0)
-  exact
-    tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
-      (fun n ↦ (stronglyMeasurable_condExp.mono (hm_le n)).aestronglyMeasurable)
-      ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable)
-      (tendsto_eLpNorm_condExp_iInf_of_antitone (μ := μ) (m := m) hm_le hm_anti hg)
+  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
+    (tendsto_eLpNorm_condExp_iInf_of_antitone (μ := μ) (m := m) hm_le hm_anti hg)
 
 /-- Convergence in measure of the reverse conditional-expectation
 sequence yields an almost-everywhere convergent subsequence to the tail conditional expectation. -/
@@ -529,7 +512,10 @@ lemma reverseBlockSup_event_le_eLpNormOne {m : ℕ → MeasurableSpace Ω}
   have hnorm :
       (∫⁻ ω, ENNReal.ofReal |μ[g | m N] ω - μ[g | m K] ω| ∂μ) =
         eLpNorm (μ[g | m N] - μ[g | m K]) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    have hMeas : AEStronglyMeasurable (μ[g | m N] - μ[g | m K]) μ :=
+      ((stronglyMeasurable_condExp.mono (hm_le N)).aestronglyMeasurable).sub
+        ((stronglyMeasurable_condExp.mono (hm_le K)).aestronglyMeasurable)
+    rw [eLpNorm_one_eq_lintegral_enorm hMeas]
     refine lintegral_congr_ae ?_
     filter_upwards [] with ω
     simpa only [Pi.sub_apply, Real.norm_eq_abs] using
@@ -567,8 +553,6 @@ private lemma summableReverseBlockBadEvents {m : ℕ → MeasurableSpace Ω}
         (Finset.Icc (N k) (N (k + 1))).sup'
           (Finset.nonempty_Icc.mpr (Nat.le_of_lt (hN (Nat.lt_succ_self k))))
           (fun n => |μ[g | m n] ω - μ[g | m (N (k + 1))] ω|)}
-  have hiInf_le : (⨅ n : ℕ, m n) ≤ mΩ := by
-    exact (iInf_le (fun n : ℕ ↦ m n) 0).trans (hm_le 0)
   have hOneEighth : ((1 : ENNReal) / 8) = ENNReal.ofReal (1 / 8 : ℝ) := by
     rw [show (1 : ENNReal) = ENNReal.ofReal (1 : ℝ) by norm_num]
     rw [show (8 : ENNReal) = ENNReal.ofReal (8 : ℝ) by norm_num]
@@ -576,14 +560,6 @@ private lemma summableReverseBlockBadEvents {m : ℕ → MeasurableSpace Ω}
   have hA : ∀ k : ℕ, μ (A k) ≤ ENNReal.ofReal (((1 : ℝ) / 2) ^ k) := by
     intro k
     have hNk : N k ≤ N (k + 1) := Nat.le_of_lt (hN (Nat.lt_succ_self k))
-    have hleftMeas :
-        AEStronglyMeasurable (μ[g | m (N k)] - μ[g | ⨅ n : ℕ, m n]) μ :=
-      ((stronglyMeasurable_condExp.mono (hm_le (N k))).aestronglyMeasurable).sub
-        ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable)
-    have hrightMeas :
-        AEStronglyMeasurable (μ[g | ⨅ n : ℕ, m n] - μ[g | m (N (k + 1))]) μ :=
-      ((stronglyMeasurable_condExp.mono hiInf_le).aestronglyMeasurable).sub
-        ((stronglyMeasurable_condExp.mono (hm_le (N (k + 1)))).aestronglyMeasurable)
     have hsplit :
         eLpNorm (μ[g | m (N k)] - μ[g | m (N (k + 1))]) 1 μ ≤
           eLpNorm (μ[g | m (N k)] - μ[g | ⨅ n : ℕ, m n]) 1 μ +
@@ -599,7 +575,7 @@ private lemma summableReverseBlockBadEvents {m : ℕ → MeasurableSpace Ω}
         _ ≤
             eLpNorm (μ[g | m (N k)] - μ[g | ⨅ n : ℕ, m n]) 1 μ +
               eLpNorm (μ[g | ⨅ n : ℕ, m n] - μ[g | m (N (k + 1))]) 1 μ := by
-                exact eLpNorm_add_le hleftMeas hrightMeas le_rfl
+                exact eLpNorm_add_le le_rfl
     have hgeomBound :
         eLpNorm (μ[g | m (N k)] - μ[g | m (N (k + 1))]) 1 μ ≤
           ENNReal.ofReal ((((1 / 2 : ℝ) ^ k) * ((1 / 2 : ℝ) ^ k))) := by

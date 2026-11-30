@@ -29,7 +29,7 @@ noncomputable def intervalLength (s : Set ℝ) : ENNReal :=
 /-- The interval-length function sends the empty set to zero. -/
 lemma intervalLength_empty : intervalLength (∅ : Set ℝ) = 0 := by
   let hIoo : ∃ p : ℝ × ℝ, (∅ : Set ℝ) = Set.Ioo p.1 p.2 := ⟨(0, 0), by simp⟩
-  rw [intervalLength, dif_pos hIoo]
+  rw [intervalLength, dite_eq_left hIoo]
   let p : ℝ × ℝ := Classical.choose hIoo
   have hp : (∅ : Set ℝ) = Set.Ioo p.1 p.2 := by
     simpa [p] using (Classical.choose_spec hIoo)
@@ -58,9 +58,9 @@ lemma volume_le_intervalLength
             = ENNReal.ofReal (p.2 - p.1) := by
               rw [MeasureTheory.Measure.toOuterMeasure_apply, hs, Real.volume_Ioo]
         _ = intervalLength s := by
-              rw [intervalLength, dif_pos hIoo]
+              rw [intervalLength, dite_eq_left hIoo]
     exact hEq.le
-  · rw [intervalLength, dif_neg hIoo]
+  · rw [intervalLength, dite_eq_right hIoo]
     exact le_top
 
 /-- The outer measure from Lebesgue volume is bounded above by the one-dimensional interval-cover
@@ -96,7 +96,7 @@ lemma intervalLength_Ioo
   have hp : Set.Ioo a b = Set.Ioo p.1 p.2 := Classical.choose_spec hIoo
   calc
     intervalLength (Set.Ioo a b) = ENNReal.ofReal (p.2 - p.1) := by
-      rw [intervalLength, dif_pos hIoo]
+      rw [intervalLength, dite_eq_left hIoo]
     _ = (MeasureTheory.volume : MeasureTheory.Measure ℝ) (Set.Ioo p.1 p.2) := by
       rw [Real.volume_Ioo]
     _ = (MeasureTheory.volume : MeasureTheory.Measure ℝ) (Set.Ioo a b) := by

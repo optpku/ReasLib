@@ -83,8 +83,7 @@ theorem smulCommClassBase :
     SMulCommClass R S (X ⊗[R] Y) := by
   letI : Module S (X ⊗[R] Y) := rightModule
   refine ⟨fun r s z ↦ ?_⟩
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | tmul x y =>
       simp only [smul_tmul, ← TensorProduct.tmul_smul, smul_comm r s]
   | add x y hx hy => simp only [smul_add, hx, hy]
@@ -129,8 +128,7 @@ noncomputable def assoc :
         exact TensorProduct.smul_tmul a m (n ⊗ₜ[B] p))
   let hom : ((M ⊗[A] N) ⊗[B] P) →+ M ⊗[A] (N ⊗[B] P) :=
     liftAddHom curry (fun b x p ↦ by
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul m n =>
           change m ⊗ₜ[A] ((b • n) ⊗ₜ[B] p) = m ⊗ₜ[A] (n ⊗ₜ[B] (b • p))
           rw [TensorProduct.smul_tmul]
@@ -151,22 +149,19 @@ noncomputable def assoc :
             exact TensorProduct.smul_tmul b (m ⊗ₜ[A] n) p)
       map_zero' := by
         ext x
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | tmul n p => simp
         | add x y hx hy =>
             simp only [map_add, hx, hy, AddMonoidHom.zero_apply, add_zero]
       map_add' := by
         intro m₁ m₂
         ext x
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | tmul n p => simp [add_tmul]
         | add x y hx hy => simp [map_add, hx, hy, add_add_add_comm] }
   let inv : (M ⊗[A] (N ⊗[B] P)) →+ ((M ⊗[A] N) ⊗[B] P) :=
     liftAddHom invCurry (fun a m x ↦ by
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul n p =>
           change ((a • m) ⊗ₜ[A] n) ⊗ₜ[B] p =
             (m ⊗ₜ[A] (a • n)) ⊗ₜ[B] p
@@ -176,21 +171,17 @@ noncomputable def assoc :
     invFun := inv
     left_inv := fun x ↦ by
       change inv (hom x) = x
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul x p =>
-          induction x using TensorProduct.induction_on with
-          | zero => simp
+          induction x using TensorProduct.inductionOn with
           | tmul m n => rfl
           | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
       | add x y hx hy => simp only [map_add, hx, hy]
     right_inv := fun x ↦ by
       change hom (inv x) = x
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | tmul m x =>
-          induction x using TensorProduct.induction_on with
-          | zero => simp
+          induction x using TensorProduct.inductionOn with
           | tmul n p => rfl
           | add x y hx hy => simp only [tmul_add, map_add, hx, hy]
       | add x y hx hy => simp only [map_add, hx, hy]
@@ -211,11 +202,9 @@ theorem assoc_symm_tmul (m : M) (n : N) (p : P) :
 noncomputable def assocLeft :
     ((M ⊗[A] N) ⊗[B] P) ≃ₗ[A] M ⊗[A] (N ⊗[B] P) :=
   AddEquiv.toLinearEquiv assoc (fun a x ↦ by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul x p =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | tmul m n => simp only [TensorProduct.smul_tmul', assoc_tmul]
         | add x y hx hy => simp only [smul_add, add_tmul, map_add, hx, hy]
     | add x y hx hy => simp only [smul_add, map_add, hx, hy])
@@ -225,11 +214,9 @@ noncomputable def assocLeft :
 noncomputable def assocRight :
     ((M ⊗[A] N) ⊗[B] P) ≃ₗ[B] M ⊗[A] (N ⊗[B] P) :=
   AddEquiv.toLinearEquiv assoc (fun b x ↦ by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul x p =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | tmul m n =>
             simp only [TensorProduct.smul_tmul', Right.smul_tmul, assoc_tmul]
         | add x y hx hy => simp only [smul_add, add_tmul, map_add, hx, hy]

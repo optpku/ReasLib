@@ -8,7 +8,10 @@ module
 
 public import ReasLib.Analysis.Convex.HyperplaneSeparation
 public import ReasLib.Analysis.Convex.HyperbolicRegion
-import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 

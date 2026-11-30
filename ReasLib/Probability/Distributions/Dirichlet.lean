@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
 public import ReasLib.MeasureTheory.Measure.Simplex
 public import ReasLib.Probability.Distributions.BetaGamma
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.LinearAlgebra.Basis.Fin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -20,6 +21,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -113,12 +117,12 @@ theorem dirichletCoordVector_property (n : ℕ) (hn : 2 ≤ n)
 domain, the value is irrelevant for the restricted measure and is fixed at the distinguished
 vertex. -/
 @[expose] def dirichletCoordsToSimplex (n : ℕ) (hn : 2 ≤ n) (x : Fin (n - 1) → ℝ) :
-    (stdSimplex ℝ (Fin n)) := by
+    (standardSimplex ℝ (Fin n)) := by
   classical
   exact if hx : x ∈ dirichletChart n then
     ⟨dirichletCoordVector n hn x, dirichletCoordVector_property n hn hx⟩
   else
-    stdSimplex.vertex (S := ℝ) ⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩
+    standardSimplex.vertex (S := ℝ) ⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩
 
 /-- On the chart domain, `dirichletCoordsToSimplex` appends the recovered last coordinate. -/
 theorem dirichletCoordsToSimplex_of_mem {n : ℕ} (hn : 2 ≤ n) {x : Fin (n - 1) → ℝ}
@@ -127,7 +131,7 @@ theorem dirichletCoordsToSimplex_of_mem {n : ℕ} (hn : 2 ≤ n) {x : Fin (n - 1
       ⟨dirichletCoordVector n hn x, dirichletCoordVector_property n hn hx⟩ := by
   classical
   rw [dirichletCoordsToSimplex]
-  simp only [dif_pos hx]
+  simp only [dite_eq_left hx]
 
 /-- The ambient coordinate map that appends the residual coordinate is globally measurable. -/
 theorem measurable_dirichletCoordVector {n : ℕ} (hn : 2 ≤ n) :
@@ -137,7 +141,7 @@ theorem measurable_dirichletCoordVector {n : ℕ} (hn : 2 ≤ n) :
   classical
   have hsum_meas : Measurable fun x : Fin (n - 1) → ℝ ↦ ∑ j, x j := by
     exact Finset.measurable_sum Finset.univ fun j _ ↦ measurable_pi_apply j
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   by_cases hi : i.1 < n - 1
   · rw [show (fun x : Fin (n - 1) → ℝ ↦ dirichletCoordVector n hn x i) =
         fun x : Fin (n - 1) → ℝ ↦ x (⟨i.1, hi⟩ : Fin (n - 1)) by
@@ -155,7 +159,7 @@ lift of the ambient coordinate vector. -/
 theorem aemeasurable_dirichletCoordsToSimplex_restrict {n : ℕ} (hn : 2 ≤ n) :
     AEMeasurable (dirichletCoordsToSimplex n hn)
       (((volume : Measure (Fin (n - 1) → ℝ)).restrict (dirichletChart n))) := by
-  let chartLift : {x // x ∈ dirichletChart n} → (stdSimplex ℝ (Fin n)) :=
+  let chartLift : {x // x ∈ dirichletChart n} → (standardSimplex ℝ (Fin n)) :=
     fun x ↦ ⟨dirichletCoordVector n hn x.1, dirichletCoordVector_property n hn x.2⟩
   have hchartLift_meas : Measurable chartLift := by
     -- Proof comment: the subtype lift is measurable because the ambient chart vector already is.
@@ -183,7 +187,7 @@ theorem measurable_dirichletCoordsToSimplex {n : ℕ} (hn : 2 ≤ n) :
     -- we fall back to the constant distinguished vertex.
     exact Measurable.ite (MeasureTheory.measurableSet_positiveSimplex (n - 1) 1)
       (measurable_dirichletCoordVector hn) measurable_const
-  have hraw_mem : ∀ x, raw x ∈ stdSimplex ℝ (Fin n) := by
+  have hraw_mem : ∀ x, raw x ∈ standardSimplex ℝ (Fin n) := by
     intro x
     by_cases hx : x ∈ dirichletChart n
     · -- Proof comment: on the chart domain the raw map is the explicit simplex point.
@@ -191,28 +195,28 @@ theorem measurable_dirichletCoordsToSimplex {n : ℕ} (hn : 2 ≤ n) :
         dirichletCoordVector_property n hn hx
     · -- Proof comment: off the chart domain the raw map is the fallback simplex vertex.
       simpa [raw, hx] using
-        (single_mem_stdSimplex ℝ (⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩ : Fin n))
+        (single_mem_standardSimplex ℝ (⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩ : Fin n))
   have hEq :
       dirichletCoordsToSimplex n hn =
-        fun x ↦ ((⟨raw x, hraw_mem x⟩ : (stdSimplex ℝ (Fin n)))) := by
+        fun x ↦ ((⟨raw x, hraw_mem x⟩ : (standardSimplex ℝ (Fin n)))) := by
     funext x
     by_cases hx : x ∈ dirichletChart n
     · ext i
       simp [dirichletCoordsToSimplex, raw, hx]
     · ext i
-      simp [dirichletCoordsToSimplex, raw, hx, stdSimplex.vertex_coe]
+      simp [dirichletCoordsToSimplex, raw, hx, standardSimplex.vertex_coe]
   rw [hEq]
   exact hraw_meas.subtype_mk
 
 /-- The pushforward of Lebesgue measure restricted to the first-coordinate chart onto the
 standard simplex. -/
-@[expose] noncomputable def dirichletSimplexVolume (n : ℕ) (hn : 2 ≤ n) : Measure (stdSimplex ℝ (Fin n)) :=
+@[expose] noncomputable def dirichletSimplexVolume (n : ℕ) (hn : 2 ≤ n) : Measure (standardSimplex ℝ (Fin n)) :=
   (((volume : Measure (Fin (n - 1) → ℝ)).restrict (dirichletChart n))).map
     (dirichletCoordsToSimplex n hn)
 
 /-- Evaluating the simplex chart measure amounts to evaluating restricted Lebesgue measure on the
 preimage under the coordinate chart map. -/
-theorem dirichletSimplexVolume_apply {n : ℕ} (hn : 2 ≤ n) {A : Set (stdSimplex ℝ (Fin n))}
+theorem dirichletSimplexVolume_apply {n : ℕ} (hn : 2 ≤ n) {A : Set (standardSimplex ℝ (Fin n))}
     (hA : MeasurableSet A) :
     dirichletSimplexVolume n hn A =
       ((volume : Measure (Fin (n - 1) → ℝ)).restrict (dirichletChart n))
@@ -277,9 +281,9 @@ theorem dirichletNormalizedCoords_property {n : ℕ} (x : Fin n → ℝ)
 
 /-- Divide each positive part by the sum of the positive parts, using the zeroth simplex vertex
 when that sum is zero. -/
-@[expose] def dirichletNormalize (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ) : (stdSimplex ℝ (Fin n)) :=
+@[expose] def dirichletNormalize (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ) : (standardSimplex ℝ (Fin n)) :=
   if hs : dirichletPositivePartSum x = 0 then
-    stdSimplex.vertex (S := ℝ) ⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩
+    standardSimplex.vertex (S := ℝ) ⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩
   else
     ⟨dirichletNormalizedCoords x, dirichletNormalizedCoords_property x hs⟩
 
@@ -301,32 +305,32 @@ theorem measurable_dirichletNormalize (n : ℕ) (hn : 2 ≤ n) :
         (fun i _ ↦ (measurable_pi_apply i).max measurable_const))
   have hnormalize_meas : Measurable normalizeFun := by
     -- Proof comment: each coordinate is a measurable branch between the vertex and normalized map.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     have hcoord_meas : Measurable fun x : Fin n → ℝ ↦ dirichletNormalizedCoords x i := by
       simpa [dirichletNormalizedCoords] using!
         (((measurable_pi_apply i).max measurable_const).div hsum_meas)
     exact Measurable.ite (hsum_meas (measurableSet_singleton (0 : ℝ))) measurable_const
       hcoord_meas
   have hnormalize_mem :
-      ∀ x, normalizeFun x ∈ (stdSimplex ℝ (Fin n) : Set (Fin n → ℝ)) := by
+      ∀ x, normalizeFun x ∈ (standardSimplex ℝ (Fin n) : Set (Fin n → ℝ)) := by
     intro x
     by_cases hs : dirichletPositivePartSum x = 0
     · -- Proof comment: the zero-denominator branch is the distinguished simplex vertex.
-      simpa [normalizeFun, hs] using (single_mem_stdSimplex ℝ (⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩ : Fin n))
+      simpa [normalizeFun, hs] using (single_mem_standardSimplex ℝ (⟨0, Nat.lt_of_lt_of_le (Nat.succ_pos 1) hn⟩ : Fin n))
     · -- Proof comment: the nonzero branch is the positive-part normalization.
       simpa [normalizeFun, hs] using! dirichletNormalizedCoords_property x hs
   have hmeas :
       Measurable fun x : Fin n → ℝ ↦
-        ((⟨normalizeFun x, hnormalize_mem x⟩ : (stdSimplex ℝ (Fin n)))) := by
+        ((⟨normalizeFun x, hnormalize_mem x⟩ : (standardSimplex ℝ (Fin n)))) := by
     exact hnormalize_meas.subtype_mk
   have hEq :
       dirichletNormalize n hn =
         fun x : Fin n → ℝ ↦
-          ((⟨normalizeFun x, hnormalize_mem x⟩ : (stdSimplex ℝ (Fin n)))) := by
+          ((⟨normalizeFun x, hnormalize_mem x⟩ : (standardSimplex ℝ (Fin n)))) := by
     funext x
     by_cases hs : dirichletPositivePartSum x = 0
     · ext i
-      simp [dirichletNormalize, normalizeFun, hs, stdSimplex.vertex_coe]
+      simp [dirichletNormalize, normalizeFun, hs, standardSimplex.vertex_coe]
     · ext i
       simp [dirichletNormalize, normalizeFun, hs]
   rw [hEq]
@@ -345,7 +349,7 @@ theorem dirichletNormalize_apply_eq_div_sum_of_nonneg {n : ℕ} (hn : 2 ≤ n)
     simp [hx_nonneg]
   -- Proof comment: on the Gamma-support region, the normalization takes the nonzero branch and the
   -- positive part of each coordinate is the coordinate itself.
-  rw [dirichletNormalize, dif_neg hsum_nonzero]
+  rw [dirichletNormalize, dite_eq_right hsum_nonzero]
   change dirichletNormalizedCoords x i = x i / (∑ j, x j)
   rw [dirichletNormalizedCoords, hsum_eq, max_eq_left (hx_nonneg i)]
 
@@ -355,22 +359,22 @@ section Density
 
 /-- The Dirichlet density
 `Γ(∑ᵢ θᵢ) / (∏ᵢ Γ(θᵢ)) * ∏ᵢ xᵢ^(θᵢ - 1)` on the simplex `Δ_n`. -/
-@[expose] noncomputable def dirichletSimplexDensity {n : ℕ} (θ : Fin n → ℝ) (x : (stdSimplex ℝ (Fin n))) : ℝ :=
+@[expose] noncomputable def dirichletSimplexDensity {n : ℕ} (θ : Fin n → ℝ) (x : (standardSimplex ℝ (Fin n))) : ℝ :=
   (Real.Gamma (∑ i, θ i) / ∏ i, Real.Gamma (θ i)) *
     ∏ i, Real.rpow (x i) (θ i - 1)
 
 /-- The simplex density is measurable as an `ℝ≥0∞`-valued weight on
 the standard simplex. -/
 theorem measurable_dirichletSimplexDensity {n : ℕ} (θ : Fin n → ℝ) :
-    Measurable (fun x : (stdSimplex ℝ (Fin n)) ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)) := by
+    Measurable (fun x : (standardSimplex ℝ (Fin n)) ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)) := by
   have hprod :
-      Measurable (fun x : (stdSimplex ℝ (Fin n)) ↦ ∏ i, (x i) ^ (θ i - 1)) := by
+      Measurable (fun x : (standardSimplex ℝ (Fin n)) ↦ ∏ i, (x i) ^ (θ i - 1)) := by
     -- Proof comment: each simplex coordinate is measurable, so the finite product of the
     -- coordinate powers is measurable as well.
     refine Finset.measurable_prod Finset.univ fun i _ ↦ ?_
     simpa [Real.rpow_eq_pow] using!
       ((measurable_pi_apply i).comp measurable_subtype_coe).pow_const (θ i - 1)
-  have hreal : Measurable (fun x : (stdSimplex ℝ (Fin n)) ↦ dirichletSimplexDensity θ x) := by
+  have hreal : Measurable (fun x : (standardSimplex ℝ (Fin n)) ↦ dirichletSimplexDensity θ x) := by
     -- Proof comment: the Gamma-factor is constant, so measurability reduces to the product term.
     simpa [dirichletSimplexDensity, Real.rpow_eq_pow] using! (measurable_const.mul hprod)
   exact ENNReal.continuous_ofReal.measurable.comp hreal
@@ -397,11 +401,11 @@ private theorem map_dirichletCoordsToSimplex_chartWithDensity_eq_dirichletDensit
           (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ (dirichletCoordsToSimplex n hn x))))) =
       (((dirichletSimplexVolume n hn).withDensity
           (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-        Measure (stdSimplex ℝ (Fin n))) := by
+        Measure (standardSimplex ℝ (Fin n))) := by
   let μ : Measure (Fin (n - 1) → ℝ) :=
     ((volume : Measure (Fin (n - 1) → ℝ)).restrict (dirichletChart n))
-  let chart : (Fin (n - 1) → ℝ) → (stdSimplex ℝ (Fin n)) := dirichletCoordsToSimplex n hn
-  let F : (stdSimplex ℝ (Fin n)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
+  let chart : (Fin (n - 1) → ℝ) → (standardSimplex ℝ (Fin n)) := dirichletCoordsToSimplex n hn
+  let F : (standardSimplex ℝ (Fin n)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
   have hchart_aemeas_μ : AEMeasurable chart μ := by
     simpa [μ, chart] using aemeasurable_dirichletCoordsToSimplex_restrict (n := n) hn
   have hchart_aemeas_weighted :
@@ -530,14 +534,14 @@ section SplitLastCoordinates
 
 /-- Reassemble a simplex point on the prefix coordinates with a last
 coordinate share into a vector on `Fin (m + 2)`. -/
-private def splitLastReassembledCoords {m : ℕ} (share : ℝ) (x : (stdSimplex ℝ (Fin (m + 1)))) :
+private def splitLastReassembledCoords {m : ℕ} (share : ℝ) (x : (standardSimplex ℝ (Fin (m + 1)))) :
     Fin (m + 2) → ℝ :=
   fun i ↦ Fin.lastCases (1 - share) (fun j : Fin (m + 1) ↦ share * x j) i
 
 /-- If `share ∈ [0, 1]`, reassembling a simplex point on the prefix
 coordinates with last-coordinate share `1 - share` still lands in the simplex. -/
 private theorem splitLastReassembledCoords_property {m : ℕ}
-    (x : (stdSimplex ℝ (Fin (m + 1)))) {share : ℝ} (hshare : 0 ≤ share ∧ share ≤ 1) :
+    (x : (standardSimplex ℝ (Fin (m + 1)))) {share : ℝ} (hshare : 0 ≤ share ∧ share ≤ 1) :
     (∀ i, 0 ≤ splitLastReassembledCoords share x i) ∧
       (∑ i, splitLastReassembledCoords share x i = 1) := by
   rcases x.property with ⟨hx_nonneg, hx_sum⟩
@@ -773,7 +777,7 @@ private theorem splitLastChartImage_positiveStrip {m : ℕ} :
 /-- Ambient coordinates for split-last reassembly, with the zeroth vertex as the fallback
 when the share is outside the unit interval. -/
 private def ownerSplitLastNormalizeAssemblyRaw {m : ℕ}
-    (p : (stdSimplex ℝ (Fin (m + 1))) × ℝ) : Fin (m + 2) → ℝ :=
+    (p : (standardSimplex ℝ (Fin (m + 1))) × ℝ) : Fin (m + 2) → ℝ :=
   if p.2 ∈ Set.Icc (0 : ℝ) 1 then
     splitLastReassembledCoords p.2 p.1
   else
@@ -782,7 +786,7 @@ private def ownerSplitLastNormalizeAssemblyRaw {m : ℕ}
 /-- The raw split-last owner assembly always lands in the simplex,
 either by the explicit reassembly on `[0, 1]` or by the fallback vertex. -/
 private theorem ownerSplitLastNormalizeAssemblyRaw_property {m : ℕ}
-    (p : (stdSimplex ℝ (Fin (m + 1))) × ℝ) :
+    (p : (standardSimplex ℝ (Fin (m + 1))) × ℝ) :
     (∀ i, 0 ≤ ownerSplitLastNormalizeAssemblyRaw (m := m) p i) ∧
       (∑ i, ownerSplitLastNormalizeAssemblyRaw (m := m) p i = 1) := by
   by_cases hshare : p.2 ∈ Set.Icc (0 : ℝ) 1
@@ -792,13 +796,13 @@ private theorem ownerSplitLastNormalizeAssemblyRaw_property {m : ℕ}
       splitLastReassembledCoords_property p.1 hshare
   · -- Proof comment: outside the admissible share range, the raw assembly is the distinguished
     -- simplex vertex.
-    rw [ownerSplitLastNormalizeAssemblyRaw, if_neg hshare]
-    exact single_mem_stdSimplex ℝ (0 : Fin (m + 2))
+    rw [ownerSplitLastNormalizeAssemblyRaw, ite_eq_right hshare]
+    exact single_mem_standardSimplex ℝ (0 : Fin (m + 2))
 
 /-- The owner-valued split-last assembly packages the raw reassembly
 map as a simplex point. -/
 private def ownerSplitLastNormalizeAssembly {m : ℕ}
-    (p : (stdSimplex ℝ (Fin (m + 1))) × ℝ) : (stdSimplex ℝ (Fin (m + 2))) :=
+    (p : (standardSimplex ℝ (Fin (m + 1))) × ℝ) : (standardSimplex ℝ (Fin (m + 2))) :=
   ⟨ownerSplitLastNormalizeAssemblyRaw (m := m) p,
     ownerSplitLastNormalizeAssemblyRaw_property (m := m) p⟩
 
@@ -806,28 +810,28 @@ private def ownerSplitLastNormalizeAssembly {m : ℕ}
 private theorem measurable_ownerSplitLastNormalizeAssemblyRaw {m : ℕ} :
     Measurable (ownerSplitLastNormalizeAssemblyRaw (m := m)) := by
   have hcond :
-      MeasurableSet {p : (stdSimplex ℝ (Fin (m + 1))) × ℝ | p.2 ∈ Set.Icc (0 : ℝ) 1} :=
+      MeasurableSet {p : (standardSimplex ℝ (Fin (m + 1))) × ℝ | p.2 ∈ Set.Icc (0 : ℝ) 1} :=
     measurable_snd measurableSet_Icc
   -- Proof comment: each coordinate is a measurable `if` between the explicit split-last
   -- reassembly and the constant fallback vertex.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro i
   rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
   · have hcoord :
         Measurable
-          (fun p : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun p : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             splitLastReassembledCoords p.2 p.1 (Fin.castSucc j)) := by
         simpa [splitLastReassembledCoords] using!
           measurable_snd.mul
             ((((measurable_pi_apply j).comp measurable_subtype_coe).comp measurable_fst))
     have hconst :
         Measurable
-          (fun _ : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun _ : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             (Pi.single (0 : Fin (m + 2)) (1 : ℝ) : Fin (m + 2) → ℝ) (Fin.castSucc j)) := measurable_const
     have hEq :
-        (fun c : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+        (fun c : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
           ownerSplitLastNormalizeAssemblyRaw (m := m) c (Fin.castSucc j)) =
-          (fun c : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun c : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             if c.2 ∈ Set.Icc (0 : ℝ) 1 then
               splitLastReassembledCoords c.2 c.1 (Fin.castSucc j)
             else
@@ -838,17 +842,17 @@ private theorem measurable_ownerSplitLastNormalizeAssemblyRaw {m : ℕ} :
     exact Measurable.ite hcond hcoord hconst
   · have hcoord :
         Measurable
-          (fun p : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun p : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             splitLastReassembledCoords p.2 p.1 (Fin.last (m + 1))) := by
         simpa [splitLastReassembledCoords] using! measurable_const.sub measurable_snd
     have hconst :
         Measurable
-          (fun _ : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun _ : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             (Pi.single (0 : Fin (m + 2)) (1 : ℝ) : Fin (m + 2) → ℝ) (Fin.last (m + 1))) := measurable_const
     have hEq :
-        (fun c : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+        (fun c : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
           ownerSplitLastNormalizeAssemblyRaw (m := m) c (Fin.last (m + 1))) =
-          (fun c : (stdSimplex ℝ (Fin (m + 1))) × ℝ ↦
+          (fun c : (standardSimplex ℝ (Fin (m + 1))) × ℝ ↦
             if c.2 ∈ Set.Icc (0 : ℝ) 1 then
               splitLastReassembledCoords c.2 c.1 (Fin.last (m + 1))
             else
@@ -868,7 +872,7 @@ private theorem measurable_ownerSplitLastNormalizeAssembly {m : ℕ} :
 /-- On an admissible share, the owner-valued split-last assembly is
 the explicit simplex point built from `splitLastReassembledCoords`. -/
 private theorem ownerSplitLastNormalizeAssembly_of_mem {m : ℕ}
-    {x : (stdSimplex ℝ (Fin (m + 1)))} {share : ℝ} (hshare : 0 ≤ share ∧ share ≤ 1) :
+    {x : (standardSimplex ℝ (Fin (m + 1)))} {share : ℝ} (hshare : 0 ≤ share ∧ share ≤ 1) :
     ownerSplitLastNormalizeAssembly (m := m) (x, share) =
       ⟨splitLastReassembledCoords share x, splitLastReassembledCoords_property x hshare⟩ := by
   -- Proof comment: under the share constraint, the `if` in the raw assembly takes the explicit
@@ -920,7 +924,7 @@ private theorem ownerSplitLastNormalizeAssembly_chartSpec {m : ℕ} (hm : 1 ≤ 
       have hprefix :
           (⟨dirichletCoordVector (m + 1) (Nat.succ_le_succ hm) u,
               dirichletCoordVector_property (m + 1) (Nat.succ_le_succ hm) hu⟩ :
-              (stdSimplex ℝ (Fin (m + 1)))) k.castSucc = u k := by
+              (standardSimplex ℝ (Fin (m + 1)))) k.castSucc = u k := by
         simpa using! dirichletCoordVector_castSucc (n := m + 1) (hn := Nat.succ_le_succ hm)
           (x := u) (i := k)
       rw [hprefix]
@@ -929,7 +933,7 @@ private theorem ownerSplitLastNormalizeAssembly_chartSpec {m : ℕ} (hm : 1 ≤ 
       have hprefix :
           (⟨dirichletCoordVector (m + 1) (Nat.succ_le_succ hm) u,
               dirichletCoordVector_property (m + 1) (Nat.succ_le_succ hm) hu⟩ :
-              (stdSimplex ℝ (Fin (m + 1)))) (Fin.last m) =
+              (standardSimplex ℝ (Fin (m + 1)))) (Fin.last m) =
             1 - ∑ i, u i := by
         simpa using! dirichletCoordVector_last (n := m + 1) (hn := Nat.succ_le_succ hm) (x := u)
       rw [hprefix]
@@ -1051,7 +1055,7 @@ private theorem ownerSplitLastNormalizeAssembly_spec {m : ℕ} (hm : 1 ≤ m)
             ((∑ k : Fin (m + 1), y k.castSucc) /
               ((∑ k : Fin (m + 1), y k.castSucc) + y (Fin.last (m + 1))))
             (dirichletNormalize (m + 1) (by omega) (fun k : Fin (m + 1) ↦ y k.castSucc)) i := by
-      simpa using! congrArg (fun z : (stdSimplex ℝ (Fin (m + 2))) ↦ z i)
+      simpa using! congrArg (fun z : (standardSimplex ℝ (Fin (m + 2))) ↦ z i)
         (ownerSplitLastNormalizeAssembly_of_mem (m := m) (x := dirichletNormalize (m + 1) (by omega)
           (fun k : Fin (m + 1) ↦ y k.castSucc)) (share :=
             (∑ k : Fin (m + 1), y k.castSucc) /
@@ -1375,10 +1379,10 @@ private theorem map_intervalChart_betaMeasure_to_dirichletDensityMeasure_two
     Measure.map (fun b : ℝ ↦ dirichletCoordsToSimplex 2 (by omega) ![b])
       (betaMeasure (θ 0) (θ 1)) =
       (((dirichletSimplexVolume 2 (by omega)).withDensity
-        (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (stdSimplex ℝ (Fin 2))) := by
+        (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (standardSimplex ℝ (Fin 2))) := by
   let μI : Measure ℝ := (volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1)
-  let chart : ℝ → (stdSimplex ℝ (Fin 2)) := fun b ↦ dirichletCoordsToSimplex 2 (by omega) ![b]
-  let F : (stdSimplex ℝ (Fin 2)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
+  let chart : ℝ → (standardSimplex ℝ (Fin 2)) := fun b ↦ dirichletCoordsToSimplex 2 (by omega) ![b]
+  let F : (standardSimplex ℝ (Fin 2)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
   have hchart_aemeas_Icc :
       AEMeasurable chart μI := aemeasurable_dirichletCoordsToSimplex_two_intervalChart
   have hchart_aemeas_beta :
@@ -1481,17 +1485,17 @@ private theorem map_dirichletGammaProduct_to_densityProdGammaSum_two
         (dirichletNormalize 2 (by omega) y, dirichletPositivePartSum y))
       (dirichletGammaProduct θ hθ : Measure (Fin 2 → ℝ)) =
       ((((dirichletSimplexVolume 2 (by omega)).withDensity
-          (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (stdSimplex ℝ (Fin 2))).prod
+          (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (standardSimplex ℝ (Fin 2))).prod
         (gammaMeasure (∑ i : Fin 2, θ i) 1)) := by
   let μ : Measure (Fin 2 → ℝ) := (dirichletGammaProduct θ hθ : Measure (Fin 2 → ℝ))
   let μPair : Measure (ℝ × ℝ) := (gammaMeasure (θ 0) 1).prod (gammaMeasure (θ 1) 1)
   let β : Measure ℝ := betaMeasure (θ 0) (θ 1)
   let γ : Measure ℝ := gammaMeasure (∑ i : Fin 2, θ i) 1
-  let chart : ℝ → (stdSimplex ℝ (Fin 2)) := fun b ↦ dirichletCoordsToSimplex 2 (by omega) ![b]
-  let normalizeWithSum : (Fin 2 → ℝ) → (stdSimplex ℝ (Fin 2)) × ℝ :=
+  let chart : ℝ → (standardSimplex ℝ (Fin 2)) := fun b ↦ dirichletCoordsToSimplex 2 (by omega) ![b]
+  let normalizeWithSum : (Fin 2 → ℝ) → (standardSimplex ℝ (Fin 2)) × ℝ :=
     fun y ↦ (dirichletNormalize 2 (by omega) y, dirichletPositivePartSum y)
-  let stage : ℝ × ℝ → (stdSimplex ℝ (Fin 2)) × ℝ := fun p ↦ (chart p.1, p.2)
-  let pairNormalizeWithSum : ℝ × ℝ → (stdSimplex ℝ (Fin 2)) × ℝ :=
+  let stage : ℝ × ℝ → (standardSimplex ℝ (Fin 2)) × ℝ := fun p ↦ (chart p.1, p.2)
+  let pairNormalizeWithSum : ℝ × ℝ → (standardSimplex ℝ (Fin 2)) × ℝ :=
     fun p ↦ (chart (p.1 / (p.1 + p.2)), p.1 + p.2)
   have : IsProbabilityMeasure (gammaMeasure (θ 0) 1) :=
     isProbabilityMeasure_gammaMeasure (hθ 0) zero_lt_one
@@ -1620,7 +1624,7 @@ private theorem map_dirichletGammaProduct_to_densityProdGammaSum_two
     _ = Measure.map stage (β.prod γ) := by rw [hratio]
     _ = (Measure.map chart β).prod γ := hstage
     _ = ((((dirichletSimplexVolume 2 (by omega)).withDensity
-            (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (stdSimplex ℝ (Fin 2))).prod γ) := by
+            (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (standardSimplex ℝ (Fin 2))).prod γ) := by
           rw [map_intervalChart_betaMeasure_to_dirichletDensityMeasure_two θ hθ]
 
 end BetaBaseCase
@@ -1734,7 +1738,7 @@ private theorem measurable_splitLastAmbientOfPair {m : ℕ} :
     Measurable (splitLastAmbientOfPair (m := m)) := by
   -- Proof comment: each ambient coordinate is either a prefix projection from the first factor or
   -- the carried last coordinate from the second factor.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
   · simpa [splitLastAmbientOfPair] using!
       ((measurable_pi_apply j).comp measurable_fst)
@@ -2159,14 +2163,14 @@ private theorem map_splitLastPairChartWithDensity_eq_dirichletDensityMeasure {m 
               (dirichletCoordsToSimplex (m + 2) (by omega) (splitLastPairEquiv m p)))))) =
       (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
           (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-        Measure (stdSimplex ℝ (Fin (m + 2)))) := by
+        Measure (standardSimplex ℝ (Fin (m + 2)))) := by
   let e := splitLastPairEquiv m
   let μpair : Measure ((Fin m → ℝ) × ℝ) :=
     (((volume : Measure (Fin m → ℝ)).prod (volume : Measure ℝ)).restrict
       (e ⁻¹' dirichletChart (m + 2)))
-  let chart : (Fin (m + 1) → ℝ) → (stdSimplex ℝ (Fin (m + 2))) :=
+  let chart : (Fin (m + 1) → ℝ) → (standardSimplex ℝ (Fin (m + 2))) :=
     dirichletCoordsToSimplex (m + 2) (by omega)
-  let F : (stdSimplex ℝ (Fin (m + 2))) → ENNReal :=
+  let F : (standardSimplex ℝ (Fin (m + 2))) → ENNReal :=
     fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
   have hbase :
       Measure.map e μpair =
@@ -2234,7 +2238,7 @@ private theorem map_splitLastPairChartWithDensity_eq_dirichletDensityMeasure {m 
             rw [hmapWeighted]
     _ = (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
             (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-          Measure (stdSimplex ℝ (Fin (m + 2)))) := by
+          Measure (standardSimplex ℝ (Fin (m + 2)))) := by
             simpa [F, chart] using!
               map_dirichletCoordsToSimplex_chartWithDensity_eq_dirichletDensityMeasure
                 (n := m + 2) (hn := by omega) θ
@@ -2392,7 +2396,7 @@ private theorem mapPrefixPairChart_positiveStripSource_eq_dirichletPrefixBetaPro
       ((((dirichletSimplexVolume (m + 1) (Nat.succ_le_succ hm)).withDensity
           (fun x ↦ ENNReal.ofReal
             (dirichletSimplexDensity (fun i : Fin (m + 1) ↦ θ i.castSucc) x)) :
-          Measure (stdSimplex ℝ (Fin (m + 1))))).prod
+          Measure (standardSimplex ℝ (Fin (m + 1))))).prod
         (betaMeasure (∑ i : Fin (m + 1), θ i.castSucc) (θ (Fin.last (m + 1))))) := by
   let μPrefix : Measure (Fin m → ℝ) :=
     (((volume : Measure (Fin m → ℝ)).restrict (dirichletChart (m + 1))).withDensity
@@ -2402,9 +2406,9 @@ private theorem mapPrefixPairChart_positiveStripSource_eq_dirichletPrefixBetaPro
   let μShare : Measure ℝ :=
     (((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)).withDensity
       (betaPDF (∑ i : Fin (m + 1), θ i.castSucc) (θ (Fin.last (m + 1)))))
-  let prefixChart : (Fin m → ℝ) → (stdSimplex ℝ (Fin (m + 1))) :=
+  let prefixChart : (Fin m → ℝ) → (standardSimplex ℝ (Fin (m + 1))) :=
     dirichletCoordsToSimplex (m + 1) (Nat.succ_le_succ hm)
-  let pairChart : (Fin m → ℝ) × ℝ → (stdSimplex ℝ (Fin (m + 1))) × ℝ :=
+  let pairChart : (Fin m → ℝ) × ℝ → (standardSimplex ℝ (Fin (m + 1))) × ℝ :=
     fun p ↦ (prefixChart p.1, p.2)
   have hsource :
       μPrefix.prod μShare =
@@ -2438,7 +2442,7 @@ private theorem mapPrefixPairChart_positiveStripSource_eq_dirichletPrefixBetaPro
     _ = ((((dirichletSimplexVolume (m + 1) (Nat.succ_le_succ hm)).withDensity
             (fun x ↦ ENNReal.ofReal
               (dirichletSimplexDensity (fun i : Fin (m + 1) ↦ θ i.castSucc) x))) :
-            Measure (stdSimplex ℝ (Fin (m + 1)))).prod μShare) := by
+            Measure (standardSimplex ℝ (Fin (m + 1)))).prod μShare) := by
             -- Proof comment: unfold the local source names and rewrite the first factor by the
             -- established chart-pushforward theorem.
             congr 1
@@ -2449,7 +2453,7 @@ private theorem mapPrefixPairChart_positiveStripSource_eq_dirichletPrefixBetaPro
     _ = ((((dirichletSimplexVolume (m + 1) (Nat.succ_le_succ hm)).withDensity
             (fun x ↦ ENNReal.ofReal
               (dirichletSimplexDensity (fun i : Fin (m + 1) ↦ θ i.castSucc) x))) :
-            Measure (stdSimplex ℝ (Fin (m + 1)))).prod
+            Measure (standardSimplex ℝ (Fin (m + 1)))).prod
           (betaMeasure (∑ i : Fin (m + 1), θ i.castSucc) (θ (Fin.last (m + 1))))) := by
             -- Proof comment: the second factor is just the Beta law written as a restricted
             -- `withDensity`.
@@ -2835,11 +2839,11 @@ private theorem map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure {m : �
       ((((dirichletSimplexVolume (m + 1) (Nat.succ_le_succ hm)).withDensity
           (fun x ↦ ENNReal.ofReal
             (dirichletSimplexDensity (fun i : Fin (m + 1) ↦ θ i.castSucc) x))) :
-          Measure (stdSimplex ℝ (Fin (m + 1)))).prod
+          Measure (standardSimplex ℝ (Fin (m + 1)))).prod
         (betaMeasure (∑ i : Fin (m + 1), θ i.castSucc) (θ (Fin.last (m + 1))))) =
       (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
           (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-        Measure (stdSimplex ℝ (Fin (m + 2)))) := by
+        Measure (standardSimplex ℝ (Fin (m + 2)))) := by
   let μ : Measure ((Fin m → ℝ) × ℝ) :=
     ((volume : Measure (Fin m → ℝ)).prod (volume : Measure ℝ))
   let strip : Set ((Fin m → ℝ) × ℝ) := splitLastPositiveStrip m
@@ -2849,9 +2853,9 @@ private theorem map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure {m : �
   let zeroSlice : Set ((Fin m → ℝ) × ℝ) :=
     {q | splitLastPairEquiv m q ∈ dirichletChart (m + 2) ∧
         ∑ i, splitLastPairEquiv m q i = 0}
-  let pairChart : ((Fin m → ℝ) × ℝ) → (stdSimplex ℝ (Fin (m + 1))) × ℝ :=
+  let pairChart : ((Fin m → ℝ) × ℝ) → (standardSimplex ℝ (Fin (m + 1))) × ℝ :=
     fun p ↦ (dirichletCoordsToSimplex (m + 1) (Nat.succ_le_succ hm) p.1, p.2)
-  let targetPairChart : ((Fin m → ℝ) × ℝ) → (stdSimplex ℝ (Fin (m + 2))) :=
+  let targetPairChart : ((Fin m → ℝ) × ℝ) → (standardSimplex ℝ (Fin (m + 2))) :=
     dirichletCoordsToSimplex (m + 2) (by omega) ∘ splitLastPairEquiv m
   let sourceWeight : ((Fin m → ℝ) × ℝ) → ENNReal :=
     fun p ↦
@@ -2920,7 +2924,7 @@ private theorem map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure {m : �
         ((((dirichletSimplexVolume (m + 1) (Nat.succ_le_succ hm)).withDensity
             (fun x ↦ ENNReal.ofReal
               (dirichletSimplexDensity (fun i : Fin (m + 1) ↦ θ i.castSucc) x))) :
-            Measure (stdSimplex ℝ (Fin (m + 1)))).prod
+            Measure (standardSimplex ℝ (Fin (m + 1)))).prod
           (betaMeasure (∑ i : Fin (m + 1), θ i.castSucc) (θ (Fin.last (m + 1))))) := by
     -- Proof comment: the packaged positive-strip source is exactly the chart-side
     -- `Dirichlet(prefix) × Beta` measure.
@@ -3085,7 +3089,7 @@ private theorem map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure {m : �
           rw [MeasureTheory.withDensity_indicator hchartSet_meas]
     _ = (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
             (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-          Measure (stdSimplex ℝ (Fin (m + 2)))) := by
+          Measure (standardSimplex ℝ (Fin (m + 2)))) := by
             simpa [μ, chartSet, targetWeight, targetPairChart] using
               map_splitLastPairChartWithDensity_eq_dirichletDensityMeasure (m := m) θ
 
@@ -3102,7 +3106,7 @@ theorem map_dirichletGammaProduct_normalize_sum {m : ℕ}
         (dirichletNormalize (m + 2) (by omega) y, dirichletPositivePartSum y))
       (dirichletGammaProduct θ hθ : Measure (Fin (m + 2) → ℝ)) =
       ((((dirichletSimplexVolume (m + 2) (by omega)).withDensity
-          (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (stdSimplex ℝ (Fin (m + 2)))).prod
+          (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) : Measure (standardSimplex ℝ (Fin (m + 2)))).prod
         (gammaMeasure (∑ i : Fin (m + 2), θ i) 1)) := by
   induction m with
   | zero =>
@@ -3114,35 +3118,35 @@ theorem map_dirichletGammaProduct_normalize_sum {m : ℕ}
         (dirichletGammaProduct (fun i : Fin (m + 2) ↦ θ i.castSucc)
           (fun i ↦ hθ i.castSucc) : Measure (Fin (m + 2) → ℝ))
       let μLast : Measure ℝ := gammaMeasure (θ (Fin.last (m + 2))) 1
-      let νPrefix : Measure (stdSimplex ℝ (Fin (m + 2))) :=
+      let νPrefix : Measure (standardSimplex ℝ (Fin (m + 2))) :=
         (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
           (fun x ↦ ENNReal.ofReal
             (dirichletSimplexDensity (fun i : Fin (m + 2) ↦ θ i.castSucc) x))) :
-          Measure (stdSimplex ℝ (Fin (m + 2))))
+          Measure (standardSimplex ℝ (Fin (m + 2))))
       let βLast : Measure ℝ :=
         betaMeasure (∑ i : Fin (m + 2), θ i.castSucc) (θ (Fin.last (m + 2)))
       let γPrefix : Measure ℝ := gammaMeasure (∑ i : Fin (m + 2), θ i.castSucc) 1
       let γTotal : Measure ℝ := gammaMeasure (∑ i : Fin (m + 3), θ i) 1
       let splitLast : (Fin (m + 3) → ℝ) → (Fin (m + 2) → ℝ) × ℝ :=
         fun y ↦ ((fun i : Fin (m + 2) ↦ y i.castSucc), y (Fin.last (m + 2)))
-      let prefixNormalizeWithSum : (Fin (m + 2) → ℝ) → (stdSimplex ℝ (Fin (m + 2))) × ℝ :=
+      let prefixNormalizeWithSum : (Fin (m + 2) → ℝ) → (standardSimplex ℝ (Fin (m + 2))) × ℝ :=
         fun y ↦ (dirichletNormalize (m + 2) (by omega) y, dirichletPositivePartSum y)
       let liftPrefix :
-          ((Fin (m + 2) → ℝ) × ℝ) → ((stdSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ :=
+          ((Fin (m + 2) → ℝ) × ℝ) → ((standardSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ :=
         fun p ↦ (prefixNormalizeWithSum p.1, p.2)
       let assocToPair :
-          (((stdSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) → (stdSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ) :=
+          (((standardSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) → (standardSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ) :=
         fun p ↦ (p.1.1, (p.1.2, p.2))
       let liftRatio :
-          ((stdSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ)) → (stdSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ) :=
+          ((standardSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ)) → (standardSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ) :=
         fun p ↦ (p.1, (p.2.1 / (p.2.1 + p.2.2), p.2.1 + p.2.2))
       let assocToAssemble :
-          ((stdSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ)) → (((stdSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) :=
+          ((standardSimplex ℝ (Fin (m + 2))) × (ℝ × ℝ)) → (((standardSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) :=
         fun p ↦ ((p.1, p.2.1), p.2.2)
       let liftAssemble :
-          (((stdSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) → (stdSimplex ℝ (Fin (m + 3))) × ℝ :=
+          (((standardSimplex ℝ (Fin (m + 2))) × ℝ) × ℝ) → (standardSimplex ℝ (Fin (m + 3))) × ℝ :=
         fun p ↦ (ownerSplitLastNormalizeAssembly (m := m + 1) p.1, p.2)
-      let normalizeWithSum : (Fin (m + 3) → ℝ) → (stdSimplex ℝ (Fin (m + 3))) × ℝ :=
+      let normalizeWithSum : (Fin (m + 3) → ℝ) → (standardSimplex ℝ (Fin (m + 3))) × ℝ :=
         fun y ↦ (dirichletNormalize (m + 3) (by omega) y, dirichletPositivePartSum y)
       have hPrefixThetaPos : 0 < ∑ i : Fin (m + 2), θ i.castSucc := by
         let i0 : Fin (m + 2) := 0
@@ -3297,7 +3301,7 @@ theorem map_dirichletGammaProduct_normalize_sum {m : ℕ}
           Measure.map liftAssemble ((νPrefix.prod βLast).prod γTotal) =
             ((((dirichletSimplexVolume (m + 3) (by omega)).withDensity
                 (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-                Measure (stdSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
+                Measure (standardSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
         -- Proof comment: reassemble the prefix Dirichlet owner with the Beta share, carrying the
         -- total Gamma mass through untouched.
         calc
@@ -3314,7 +3318,7 @@ theorem map_dirichletGammaProduct_normalize_sum {m : ℕ}
                 rw [Measure.map_id]
           _ = ((((dirichletSimplexVolume (m + 3) (by omega)).withDensity
                   (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-                  Measure (stdSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
+                  Measure (standardSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
                 rw [map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure
                   (m := m + 1) (by omega) θ hθ]
       calc
@@ -3356,7 +3360,7 @@ theorem map_dirichletGammaProduct_normalize_sum {m : ℕ}
                 rw [hAssocToAssemble]
         _ = ((((dirichletSimplexVolume (m + 3) (by omega)).withDensity
                 (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-                Measure (stdSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
+                Measure (standardSimplex ℝ (Fin (m + 3)))).prod γTotal) := by
                 rw [hLiftAssemble]
 
 /-- The simplex-density measure is the pushforward of the product
@@ -3364,21 +3368,21 @@ Gamma law under the normalization map. -/
 private theorem dirichletDensityMeasure_eq_gammaProductMap {n : ℕ} (hn : 2 ≤ n)
     (θ : Fin n → ℝ) (hθ : ∀ i, 0 < θ i) :
     ((dirichletSimplexVolume n hn).withDensity
-      (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)) : Measure (stdSimplex ℝ (Fin n))) =
-      (ProbabilityMeasure.map (dirichletGammaProduct θ hθ)
-        (measurable_dirichletNormalize n hn).aemeasurable : Measure (stdSimplex ℝ (Fin n))) := by
+      (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)) : Measure (standardSimplex ℝ (Fin n))) =
+      (ProbabilityMeasure.mapAEMeasurable (dirichletGammaProduct θ hθ)
+        (measurable_dirichletNormalize n hn).aemeasurable : Measure (standardSimplex ℝ (Fin n))) := by
   obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hn
   have hm' : n = m + 2 := by
     simpa [Nat.add_comm] using hm
   clear hm
   subst n
   let μ : Measure (Fin (m + 2) → ℝ) := (dirichletGammaProduct θ hθ : Measure (Fin (m + 2) → ℝ))
-  let ν : Measure (stdSimplex ℝ (Fin (m + 2))) :=
+  let ν : Measure (standardSimplex ℝ (Fin (m + 2))) :=
     (((dirichletSimplexVolume (m + 2) (by omega)).withDensity
       (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))) :
-      Measure (stdSimplex ℝ (Fin (m + 2))))
+      Measure (standardSimplex ℝ (Fin (m + 2))))
   let γ : Measure ℝ := gammaMeasure (∑ i : Fin (m + 2), θ i) 1
-  let normalizeWithSum : (Fin (m + 2) → ℝ) → (stdSimplex ℝ (Fin (m + 2))) × ℝ :=
+  let normalizeWithSum : (Fin (m + 2) → ℝ) → (standardSimplex ℝ (Fin (m + 2))) × ℝ :=
     fun y ↦ (dirichletNormalize (m + 2) (by omega) y, dirichletPositivePartSum y)
   have hThetaSumPos : 0 < ∑ i : Fin (m + 2), θ i := by
     let i0 : Fin (m + 2) := 0
@@ -3423,7 +3427,7 @@ section Distribution
 /-- For dimension at least two and strictly positive shapes, the Dirichlet probability measure
 has the Dirichlet density against Lebesgue measure transported from the first-coordinate chart. -/
 @[expose] noncomputable def dirichletDistribution {n : ℕ} [Fact (2 ≤ n)] (θ : Fin n → ℝ)
-    (hθ : ∀ i, 0 < θ i) : ProbabilityMeasure (stdSimplex ℝ (Fin n)) :=
+    (hθ : ∀ i, 0 < θ i) : ProbabilityMeasure (standardSimplex ℝ (Fin n)) :=
   let hn : 2 ≤ n := Fact.out
   ⟨(dirichletSimplexVolume n hn).withDensity
       (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)),
@@ -3432,15 +3436,15 @@ has the Dirichlet density against Lebesgue measure transported from the first-co
       -- the single bridge theorem above.
       rw [dirichletDensityMeasure_eq_gammaProductMap hn θ hθ]
       simpa using
-        (ProbabilityMeasure.map (dirichletGammaProduct θ hθ)
+        (ProbabilityMeasure.mapAEMeasurable (dirichletGammaProduct θ hθ)
           (measurable_dirichletNormalize n hn).aemeasurable).property⟩
 
 /-- The Dirichlet law evaluates measurable simplex sets by integrating the textbook density over
 the induced simplex chart measure. -/
 theorem dirichletDistribution_apply {n : ℕ} [Fact (2 ≤ n)] (θ : Fin n → ℝ)
     (hθ : ∀ i, 0 < θ i)
-    {A : Set (stdSimplex ℝ (Fin n))} (hA : MeasurableSet A) :
-    (dirichletDistribution θ hθ : Measure (stdSimplex ℝ (Fin n))) A =
+    {A : Set (standardSimplex ℝ (Fin n))} (hA : MeasurableSet A) :
+    (dirichletDistribution θ hθ : Measure (standardSimplex ℝ (Fin n))) A =
       ∫⁻ x in A, ENNReal.ofReal (dirichletSimplexDensity θ x)
         ∂dirichletSimplexVolume n (Fact.out : 2 ≤ n) := by
   change ((dirichletSimplexVolume n (Fact.out : 2 ≤ n)).withDensity
@@ -3454,8 +3458,8 @@ integrates the density over the first `n - 1` coordinates with respect to `dx₁
 the chart domain. -/
 theorem dirichletDistribution_apply_chart {n : ℕ} [Fact (2 ≤ n)] (θ : Fin n → ℝ)
     (hθ : ∀ i, 0 < θ i)
-    {A : Set (stdSimplex ℝ (Fin n))} (hA : MeasurableSet A) :
-    (dirichletDistribution θ hθ : Measure (stdSimplex ℝ (Fin n))) A =
+    {A : Set (standardSimplex ℝ (Fin n))} (hA : MeasurableSet A) :
+    (dirichletDistribution θ hθ : Measure (standardSimplex ℝ (Fin n))) A =
       ∫⁻ x in dirichletChart n ∩
           (dirichletCoordsToSimplex n (Fact.out : 2 ≤ n)) ⁻¹' A,
         ENNReal.ofReal
@@ -3464,7 +3468,7 @@ theorem dirichletDistribution_apply_chart {n : ℕ} [Fact (2 ≤ n)] (θ : Fin n
   let hn : 2 ≤ n := Fact.out
   let μ : Measure (Fin (n - 1) → ℝ) :=
     ((volume : Measure (Fin (n - 1) → ℝ)).restrict (dirichletChart n))
-  let F : (stdSimplex ℝ (Fin n)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
+  let F : (standardSimplex ℝ (Fin n)) → ENNReal := fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x)
   have h_preimage :
       NullMeasurableSet ((dirichletCoordsToSimplex n hn) ⁻¹' A) μ := by
     -- Proof comment: the restricted chart map is a.e.-measurable, so measurable simplex sets pull
@@ -3504,7 +3508,7 @@ coordinates gives the Dirichlet probability measure with those shapes. -/
 theorem dirichletDistribution_eq_map_dirichletGammaProduct {n : ℕ} [Fact (2 ≤ n)]
     (θ : Fin n → ℝ) (hθ : ∀ i, 0 < θ i) :
     dirichletDistribution θ hθ =
-      ProbabilityMeasure.map (dirichletGammaProduct θ hθ)
+      ProbabilityMeasure.mapAEMeasurable (dirichletGammaProduct θ hθ)
         (measurable_dirichletNormalize n (Fact.out : 2 ≤ n)).aemeasurable := by
   -- Proof comment: after factoring out the owner-level bridge theorem, the public equality is just
   -- equality of probability measures with the same underlying measure.
@@ -3580,11 +3584,11 @@ private theorem map_dirichletVector_normalize_sum {n : ℕ} (θ : Fin (n + 1) �
     | succ n =>
         let simplexJoint (y : Fin (n + 2) → ℝ) :=
           (dirichletNormalize (n + 2) (by omega) y, dirichletPositivePartSum y)
-        let ν : Measure (stdSimplex ℝ (Fin (n + 2))) :=
+        let ν : Measure (standardSimplex ℝ (Fin (n + 2))) :=
           (dirichletSimplexVolume (n + 2) (by omega)).withDensity
             (fun x ↦ ENNReal.ofReal (dirichletSimplexDensity θ x))
         let forget :=
-          Prod.map (Subtype.val : stdSimplex ℝ (Fin (n + 2)) → Fin (n + 2) → ℝ) (id : ℝ → ℝ)
+          Prod.map (Subtype.val : standardSimplex ℝ (Fin (n + 2)) → Fin (n + 2) → ℝ) (id : ℝ → ℝ)
         have hsum : Measurable (dirichletPositivePartSum (n := n + 2)) := by
           unfold dirichletPositivePartSum
           exact Finset.measurable_sum _ fun i _ ↦ (measurable_pi_apply i).max measurable_const
@@ -3596,9 +3600,9 @@ private theorem map_dirichletVector_normalize_sum {n : ℕ} (θ : Fin (n + 1) �
         have hν : Measure.map Prod.fst (Measure.map simplexJoint μ) = ν := by
           rw [hmap, (measurePreserving_fst (μ := ν) (ν := (γ : Measure ℝ))).map_eq]
         have : IsFiniteMeasure ν := by
-          let jointLaw := μ.map hsimplex.aemeasurable
-          let marginal := jointLaw.map measurable_fst.aemeasurable
-          have hMarginal : (marginal : Measure (stdSimplex ℝ (Fin (n + 2)))) = ν := by
+          let jointLaw := μ.mapAEMeasurable hsimplex.aemeasurable
+          let marginal := jointLaw.map Prod.fst
+          have hMarginal : (marginal : Measure (standardSimplex ℝ (Fin (n + 2)))) = ν := by
             simpa only [marginal, jointLaw, ProbabilityMeasure.toMeasure_map] using hν
           rw [← hMarginal]
           infer_instance
@@ -3653,7 +3657,7 @@ theorem hasLaw_dirichletVector_headTail {m : ℕ} {η : Fin (m + 2) → ℝ}
   have hnormalizeTail : Measurable normalizeTail := by
     exact measurable_pi_iff.2 fun i ↦
       (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
-  let ν := tail.map hnormalizeTail.aemeasurable
+  let ν := tail.mapAEMeasurable hnormalizeTail.aemeasurable
   have hν : (ν : Measure (Fin (m + 1) → ℝ)) = dirichletVectorMeasure θ := by
     simp only [ν, ProbabilityMeasure.toMeasure_map, tail, dirichletGammaProduct,
       ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk, dirichletVectorMeasure_def]

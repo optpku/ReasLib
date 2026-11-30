@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Algebra.Group.Defs
 public import ReasLib.GroupTheory.FreeGroup.ElementaryNielsen
@@ -83,7 +83,7 @@ private theorem exists_finite_basisSubset (b : FreeGroupBasis X F) (g : F) :
     ∃ S : Set X, S.Finite ∧ g ∈ (basisSubsetMap b S).range := by
   obtain ⟨w, rfl⟩ := b.repr.symm.surjective g
   induction w using FreeGroup.induction_on with
-  | C1 => exact ⟨∅, Set.finite_empty, by simp⟩
+  | one => exact ⟨∅, Set.finite_empty, by simp⟩
   | of x =>
     exact ⟨{x}, Set.finite_singleton _, FreeGroup.of ⟨x, rfl⟩, rfl⟩
   | inv_of x ih =>
@@ -264,7 +264,7 @@ theorem elementaryNielsenAutomorphismSubgroup_eq_finiteMovedSubgroup
       (hb : ∀ i : S, β (basis i) ∈ (basisSubsetMap basis S).range)
       (w : FreeGroup S) : β (basisSubsetMap basis S w) ∈ (basisSubsetMap basis S).range := by
     induction w using FreeGroup.induction_on with
-    | C1 => simp
+    | one => simp
     | of i => simpa using hb i
     | inv_of i ih => simpa using (basisSubsetMap basis S).range.inv_mem ih
     | mul a b ha hb => simpa using (basisSubsetMap basis S).range.mul_mem ha hb

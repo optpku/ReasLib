@@ -513,7 +513,7 @@ lemma gaussianRoundedCutIntegral_eq_weightedArccosSum
     (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin n))).map signPattern
   have hsignPattern_measurable : Measurable signPattern := by
     -- Each Boolean coordinate is the indicator of a measurable half-space.
-    refine measurable_pi_lambda _ ?_
+    refine Measurable.of_eval ?_
     intro v
     refine measurable_to_bool ?_
     have hdot_continuous :
@@ -644,7 +644,7 @@ lemma weightedArccosSum_le_maxCutIntegerValue_of_unitColumnFamily
   let μ : MeasureTheory.Measure (Fin n → Bool) :=
     (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin n))).map signPattern
   have hsignPattern_measurable : Measurable signPattern := by
-    refine measurable_pi_lambda _ ?_
+    refine Measurable.of_eval ?_
     intro v
     refine measurable_to_bool ?_
     have hdot_continuous :

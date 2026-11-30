@@ -247,8 +247,7 @@ theorem squaresToZero_of_isIntegrable (conn : Connection D M) (C : ExteriorCalcu
             (d₁ x) -
           TensorProduct.map (LinearMap.id : M →ₗ[B] M)
             ((C.leftWedge (p + 1)).flip (δ p ω)) x := by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul m η =>
       have hassoc :
           TensorProduct.map (LinearMap.id : M →ₗ[B] M)
@@ -256,9 +255,10 @@ theorem squaresToZero_of_isIntegrable (conn : Connection D M) (C : ExteriorCalcu
             TensorProduct.map (LinearMap.id : M →ₗ[B] M) ((C.leftWedgeTwo p).flip ω)
               (TensorProduct.map (LinearMap.id : M →ₗ[B] M)
                 ((C.leftWedge 1).flip η) (apply conn m)) := by
-        induction (apply conn m) using TensorProduct.induction_on with
-        | zero => simp
-        | tmul n ξ => simp [C.leftWedge_assoc]
+        induction (apply conn m) using TensorProduct.inductionOn with
+        | tmul n ξ =>
+          simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.flip_apply,
+            C.leftWedge_assoc] <;> rfl
         | add x y hx hy => simp [map_add, hx, hy]
       rw [d₁_tmul]
       simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.flip_apply,
@@ -270,8 +270,7 @@ theorem squaresToZero_of_isIntegrable (conn : Connection D M) (C : ExteriorCalcu
   apply AddMonoidHom.ext
   intro x
   change differential conn C (p + 2) (differential conn C (p + 1) x) = 0
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul m ω =>
     have hcurv : d₁ (conn.toAddMonoidHom m) = 0 :=
       DFunLike.congr_fun hconn m

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Sign.Defs
+public import Mathlib.Basic.Sign.Defs
 import Mathlib.Data.Finset.Union
 import Mathlib.Data.Fintype.Pi
 

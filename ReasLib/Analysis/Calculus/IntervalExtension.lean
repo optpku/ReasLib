@@ -72,7 +72,7 @@ private lemma IntervalExtension.continuous_derivPartialSum_restrict
   | succ N ih =>
       have hterm : Continuous (fun y : Set.Icc a b => deriv (f (N + 1)) y) := by
         have hcont : ContinuousOn (fun x => deriv (f (N + 1)) x) (Set.Icc a b) := h_diff_cont N
-        rw [continuousOn_iff_continuous_restrict] at hcont
+        rw [continuousOn_iff_continuous_domRestrict] at hcont
         simpa using! hcont
       simpa [Finset.sum_range_succ] using! ih.add hterm
 

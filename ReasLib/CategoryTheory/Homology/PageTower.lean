@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Subobject
 public import Mathlib.CategoryTheory.Subobject.Lattice
-public import Mathlib.Data.PNat.Order
+public import Mathlib.Order.SuccPred.PNat
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
 public import ReasLib.CategoryTheory.Subobject.Quotient.Intersection
@@ -324,6 +324,11 @@ theorem toPage_one (P : HomologyPageTower C) :
   change (⊤ : Subobject (P.page 1)).arrow ≫ 𝟙 _ = _
   exact Category.comp_id _
 
+private theorem toPage_pageIndex (P : HomologyPageTower C) (n : ℕ) :
+    P.cycleToPage (pageIndex n) = (P.cycleStage n).toPage := by
+  change (P.cycleStage n).toPage ≫ 𝟙 _ = _
+  exact Category.comp_id _
+
 /-- The successor cycle is the pullback of the current page cycles, mapped into page one. -/
 theorem succ_eq_pullback (P : HomologyPageTower C) (r : ℕ+) :
     P.cycle (r + 1) =
@@ -333,9 +338,8 @@ theorem succ_eq_pullback (P : HomologyPageTower C) (r : ℕ+) :
   change P.cycle (pageIndex (n + 1)) =
     (Subobject.map (P.cycle (pageIndex n)).arrow).obj
       ((Subobject.pullback (P.cycleToPage (pageIndex n))).obj (P.pageCycle (pageIndex n)))
-  simpa only [cycle, cycleToPage, pageIndex, Nat.natPred_succPNat,
-    eqToIso_refl, Iso.refl_hom, Category.comp_id, cycleStage, CycleStage.next,
-    CycleStage.pulledCycles] using (P.cycleStage n).nextCycle_eq_map
+  rewrite [toPage_pageIndex P n]
+  exact (P.cycleStage n).nextCycle_eq_map
 
 /-- The canonical map from `Z_r` to page `r` is an epimorphism. -/
 instance toPage_epi (P : HomologyPageTower C) (r : ℕ+) :
@@ -473,8 +477,7 @@ theorem succ_eq_pullback (P : HomologyPageTower C) (r : ℕ+) :
   change P.boundary (pageIndex (n + 1)) =
     (Subobject.map (P.cycle (pageIndex n)).arrow).obj
       ((Subobject.pullback (P.cycleToPage (pageIndex n))).obj (P.pageBoundary (pageIndex n)))
-  simp only [boundary, cycle, cycleToPage, pageIndex, Nat.natPred_succPNat,
-    eqToIso_refl, Iso.refl_hom, Category.comp_id]
+  rewrite [Cycle.toPage_pageIndex P n]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1680,7 +1683,12 @@ theorem map_id (P : HomologyPageTower C) (r : ℕ+) :
     map (𝟙 P) r = 𝟙 (P.pageQuotient r) := by
   apply coequalizer.hom_ext
   change P.pageQuotientπ r ≫ map (𝟙 P) r = P.pageQuotientπ r ≫ 𝟙 _
-  simp
+  calc
+    _ = Cycle.map (𝟙 P) r ≫ P.pageQuotientπ r := π_naturality (𝟙 P) r
+    _ = 𝟙 (P.cycle r : C) ≫ P.pageQuotientπ r :=
+      congrArg (fun k => k ≫ P.pageQuotientπ r) (Cycle.map_id P r)
+    _ = P.pageQuotientπ r := Category.id_comp _
+    _ = _ := (Category.comp_id (P.pageQuotientπ r)).symm
 
 /-- Recursive page-quotient maps preserve composition of tower morphisms. -/
 @[simp, stacks 011O, stacks 0AMI "recursive page-quotient map functoriality"]
@@ -1689,7 +1697,15 @@ theorem map_comp {P Q R : HomologyPageTower C}
     map (f ≫ g) r = map f r ≫ map g r := by
   apply coequalizer.hom_ext
   change P.pageQuotientπ r ≫ map (f ≫ g) r = P.pageQuotientπ r ≫ (map f r ≫ map g r)
-  simp [Category.assoc]
+  calc
+    _ = Cycle.map (f ≫ g) r ≫ R.pageQuotientπ r := π_naturality (f ≫ g) r
+    _ = (Cycle.map f r ≫ Cycle.map g r) ≫ R.pageQuotientπ r :=
+      congrArg (fun k => k ≫ R.pageQuotientπ r) (Cycle.map_comp f g r)
+    _ = Cycle.map f r ≫ (Cycle.map g r ≫ R.pageQuotientπ r) :=
+      Category.assoc _ _ _
+    _ = Cycle.map f r ≫ (Q.pageQuotientπ r ≫ map g r) :=
+      congrArg (fun k => Cycle.map f r ≫ k) (π_naturality g r).symm
+    _ = _ := (π_naturality_assoc f r (map g r)).symm
 
 section Functor
 

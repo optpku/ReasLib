@@ -30,12 +30,12 @@ theorem sparseQuadraticStorage_eq {k : ℕ}
   intro i _
   by_cases hi : Z i = 0
   · simp [hi]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     apply Finset.sum_congr rfl
     intro j _
     by_cases hj : Z j = 0
     · simp [hj]
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
 
 
 universe u
@@ -144,9 +144,9 @@ theorem read_tabulateTwoColumns {k : ℕ}
 theorem storageTable_eq {ℓ : ℕ} (c : RationalCase ℓ) (e : Endpoint) :
     readMatrix (storageTable c e) = storageMatrix c e := by
   funext i j
-  simp [storageTable, read_tabulateMatrix, read_tabulateTwoColumns,
-    storageMatrix, storageTerminal_apply, storageOffDiagonal_apply, cumulativePrefix_apply,
-    Matrix.mul_apply]
+  simp [storageTable, readMatrix, tabulateMatrix, readTwoColumns, tabulateTwoColumns,
+    read_tabulatePair, storageMatrix, storageTerminal_apply, storageOffDiagonal_apply,
+    cumulativePrefix_apply, Matrix.mul_apply]
 
 /-- Tabulate the endpoint descent matrix from the previous and current storage contractions and the supply. -/
 @[noinline] def descentTable {ℓ : ℕ} (c : RationalCase ℓ) (e : Endpoint) :
@@ -173,8 +173,9 @@ theorem descentTable_eq {ℓ : ℕ} (c : RationalCase ℓ) (e : Endpoint) :
 /-- Reading the leading descent table gives the descent principal matrix. -/
 theorem principalTable_eq {ℓ : ℕ} (c : RationalCase ℓ) (e : Endpoint) :
     readMatrix (principalTable c e) = descentPrincipal c e := by
+  simp only [principalTable, descentTable_eq]
   funext i j
-  simpa [principalTable, read_tabulateMatrix, descentTable_eq] using
+  simpa only [readMatrix, tabulateMatrix, read_tabulatePair] using
     (descentPrincipal_apply c e i j).symm
 
 /-- Encode the origin as zero and each ordinary coordinate as its successor index. -/

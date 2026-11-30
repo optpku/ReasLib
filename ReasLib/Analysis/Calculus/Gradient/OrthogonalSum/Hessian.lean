@@ -49,14 +49,7 @@ theorem hasHessianBounds_objective {iota : Type u} {kappa : Type v}
   have hfDiff : Differentiable ℝ f := by
     apply hf.differentiable
     norm_num
-  have hgradientContDiff : ContDiff ℝ 1 (gradient f) := by
-    have hfderivContDiff : ContDiff ℝ 1 (fderiv ℝ f) := by
-      apply hf.fderiv_right
-      norm_num
-    unfold gradient
-    exact hfderivContDiff.continuousLinearMap_comp
-      ((InnerProductSpace.toDual ℝ (EuclideanSpace ℝ iota)).symm :
-        StrongDual ℝ (EuclideanSpace ℝ iota) →L[ℝ] EuclideanSpace ℝ iota)
+  have hgradientContDiff : ContDiff ℝ 1 (gradient f) := hf.gradient_succ (n := 1)
   have hgradientDiff : Differentiable ℝ (gradient f) := by
     apply hgradientContDiff.differentiable
     norm_num

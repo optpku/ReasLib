@@ -94,7 +94,7 @@ theorem measurable_batch
     (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b
       confidence K X) (k : ℕ) :
     Measurable (attempt.batch k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact attempt.measurable_sample k i
 
@@ -144,7 +144,7 @@ theorem activeAt_iff_state
       ∃ a : ActivePreBatchState h params X,
         attempt.state ⟨k, Nat.lt_succ_iff.mpr hk⟩ omega = Sum.inr a := by
   unfold activeAt activeIndicator
-  rw [dif_pos hk, localizedActiveFlag_eq_true_iff]
+  rw [dite_eq_left hk, localizedActiveFlag_eq_true_iff]
 
 /-- After the finite horizon every padded indicator
 is inactive. -/
@@ -153,7 +153,7 @@ theorem not_activeAt_of_horizon_lt
       confidence K X) (k : ℕ) (hk : K < k) (omega : Ω) :
     ¬ activeAt attempt k omega := by
   unfold activeAt activeIndicator
-  rw [dif_neg (Nat.not_le_of_lt hk)]
+  rw [dite_eq_right (Nat.not_le_of_lt hk)]
   simp
 
 /-- An active successor state comes from an active
@@ -368,12 +368,12 @@ theorem measurable_point
   | zero => exact measurable_const
   | succ k ih =>
       by_cases hk : k < K
-      · simp only [point, dif_pos hk]
+      · simp only [point, dite_eq_left hk]
         exact (measurable_paddedPointTransition X
           attempt.measurableSet_localization attempt.region_condition k).comp
           ((attempt.measurable_state ⟨k, Nat.lt_succ_of_lt hk⟩).prodMk
             (ih.prodMk (measurable_batch attempt k)))
-      · simp only [point, dif_neg hk]
+      · simp only [point, dite_eq_right hk]
         exact ih
 
 /-- Every padded multiplier path coordinate is
@@ -385,12 +385,12 @@ theorem measurable_multiplier
   | zero => exact measurable_const
   | succ k ih =>
       by_cases hk : k < K
-      · simp only [multiplier, dif_pos hk]
+      · simp only [multiplier, dite_eq_left hk]
         exact (measurable_paddedMultiplierTransition X
           attempt.measurableSet_localization attempt.region_condition k).comp
           ((attempt.measurable_state ⟨k, Nat.lt_succ_of_lt hk⟩).prodMk
             (ih.prodMk (measurable_batch attempt k)))
-      · simp only [multiplier, dif_neg hk]
+      · simp only [multiplier, dite_eq_right hk]
         exact ih
 
 /-- The padded active indicator is measurable. -/
@@ -451,7 +451,7 @@ theorem activeState_current_eq_point
       have hprevMem : k ≤ K := Nat.le_of_lt hklt
       have hpointPrev : aPrev.1.1 = attempt.point k omega :=
         ih hprevMem aPrev hprev'
-      rw [point, dif_pos hklt]
+      rw [point, dite_eq_left hklt]
       rw [hprev']
       change a.1.1 = canonicalActiveNextPointAt h oracle params Q B b k
         (aPrev, attempt.batch k omega)
@@ -487,7 +487,7 @@ theorem activeState_multiplier_eq_multiplier
       have hprevMem : k ≤ K := Nat.le_of_lt hklt
       have hmultPrev : aPrev.1.2.2.1 = attempt.multiplier k omega :=
         ih hprevMem aPrev hprev'
-      rw [multiplier, dif_pos hklt]
+      rw [multiplier, dite_eq_left hklt]
       rw [hprev']
       change a.1.2.2.1 = canonicalActiveNextMultiplierAt h oracle params Q B b k
         (aPrev, attempt.batch k omega)
@@ -580,7 +580,7 @@ theorem activeAt_succ_iff
       have hpointDef : point attempt (k.1 + 1) omega =
           canonicalActiveNextPointAt h oracle params Q B b k.1
             (aPrev, attempt.batch k.1 omega) := by
-        rw [point, dif_pos k.isLt, hprev]
+        rw [point, dite_eq_left k.isLt, hprev]
         rfl
       rw [← hpointDef]
       exact hpointMem
@@ -789,7 +789,7 @@ theorem activeState_baseStep_eq_baseStep
     baseStep attempt k omega =
       canonicalActiveBaseStepAt h oracle params Q B b k
         (a, attempt.batch k omega) := by
-  rw [baseStep, dif_pos hk, ha]
+  rw [baseStep, dite_eq_left hk, ha]
   rfl
 
 /-- Every padded base-step coordinate is
@@ -805,7 +805,7 @@ theorem measurable_baseStep
               attempt.batch k omega)) := by
       funext omega
       unfold baseStep
-      simp only [dif_pos hk, paddedBaseStepTransition]
+      simp only [dite_eq_left hk, paddedBaseStepTransition]
       cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega with
       | inl u => simp [MeasurableEquiv.sumProdDistrib]
       | inr a => simp [MeasurableEquiv.sumProdDistrib]
@@ -817,7 +817,7 @@ theorem measurable_baseStep
   · have hdef : attempt.baseStep k = (fun _ : Ω ↦ 0) := by
       funext omega
       unfold baseStep
-      simp only [dif_neg hk]
+      simp only [dite_eq_right hk]
     rw [hdef]
     exact measurable_const
 
@@ -842,7 +842,7 @@ theorem activeState_rawEstimate_at
     (ha : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega = Sum.inr a) :
     rawEstimate attempt k omega =
       canonicalRawEstimateAt oracle Q B b k a.1 (attempt.batch k omega) := by
-  rw [rawEstimate, dif_pos hk, ha]
+  rw [rawEstimate, dite_eq_left hk, ha]
   rfl
 
 /-- An active state's stored raw estimate is the
@@ -869,13 +869,13 @@ theorem activeState_rawEstimate_eq_rawEstimate
       have hprev' : attempt.state ⟨k, Nat.lt_succ_of_lt hklt⟩ omega =
           Sum.inr aPrev := by
         simpa only [Fin.castSucc_mk] using hprev
-      rw [if_neg (Nat.succ_ne_zero k)]
+      rw [ite_eq_right (Nat.succ_ne_zero k)]
       change a.1.2.2.2 = rawEstimate attempt k omega
       rw [hdata]
       rw [canonicalActiveNextDataAt_rawEstimate (h := h) (oracle := oracle)
         (params := params) (Q := Q) (B := B) (b := b) aPrev
         (attempt.batch k omega) k]
-      rw [rawEstimate, dif_pos hklt, hprev']
+      rw [rawEstimate, dite_eq_left hklt, hprev']
       rfl
 
 /-- The projected estimate is the clipped padded raw
@@ -996,7 +996,7 @@ theorem point_succ_eq_canonicalActiveNextPoint_of_active
     StoppedAttempt.point attempt (k + 1) omega =
       canonicalActiveNextPointAt h oracle params Q B b k
         (a, attempt.batch k omega) := by
-  rw [StoppedAttempt.point, dif_pos hk, ha]
+  rw [StoppedAttempt.point, dite_eq_left hk, ha]
   rfl
 
 /-- The stopped point follows the natural corrected
@@ -1035,7 +1035,7 @@ theorem multiplier_succ_eq_canonicalActiveNextMultiplier_of_active
     StoppedAttempt.multiplier attempt (k + 1) omega =
       canonicalActiveNextMultiplierAt h oracle params Q B b k
         (a, attempt.batch k omega) := by
-  rw [StoppedAttempt.multiplier, dif_pos hk, ha]
+  rw [StoppedAttempt.multiplier, dite_eq_left hk, ha]
   rfl
 
 /-- The stopped multiplier obeys the natural

@@ -24,7 +24,7 @@ lemma prod_one_sub_le_exp_neg_sum_range
   calc
     ∏ n ∈ Finset.range m, (1 - b n)
         ≤ ∏ n ∈ Finset.range m, Real.exp (-b n) := by
-          refine Finset.prod_le_prod ?_ ?_
+          refine Finset.prod_le_prod₀ ?_ ?_
           · intro n hn
             exact sub_nonneg.mpr (le_of_lt (hb_lt_one n))
           · intro n hn

@@ -169,8 +169,9 @@ theorem continuous_rayToCircle_of_no_fixed_points :
     -- Rewrite the affine line map as a complex affine combination to make continuity explicit.
     exact ((continuous_ofReal.comp hparam).mul hd).add hfcoe
   apply (continuous_induced_rng (f := fun z : Circle ↦ (z : ℂ))).2
-  simpa only [Function.comp_def, rayToCircle, AffineMap.lineMap_apply_module',
-    Complex.real_smul] using hraw
+  change Continuous fun x : closedBall (0 : ℂ) 1 ↦
+    AffineMap.lineMap (f x : ℂ) (x : ℂ) (rayIntersectionParameter (f x) x)
+  simpa only [AffineMap.lineMap_apply_module', Complex.real_smul] using hraw
 
 /-- If the endpoint of the ray already lies on `S¹`, then the
 explicit ray parameter is exactly `1`. -/

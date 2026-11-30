@@ -29,7 +29,7 @@ variable {A : Type uA} {B : Type uB}
 @[stacks 03T7]
 theorem rightDerivedFunctorPlusUnit_isIso_on_injectives
     (X : HomotopyCategory.Plus (InjectiveObject A)) :
-    IsIso (F.rightDerivedFunctorPlusUnit.app
+    IsIso (F.rightDerivedFunctorPlusUnith.app
       ((InjectiveObject.ι A).mapHomotopyCategoryPlus.obj X)) := by
   infer_instance
 

@@ -282,7 +282,7 @@ private lemma liftedSpikeProcess_fails_tail_bound :
         ENNReal.ofReal (Real.rpow (1 / 2 : ℝ) (1 : ℝ)) *
           liftedUnitIntervalVolume liftedSpikeHalfEvent := by
     simpa using
-      (mul_le_mul_left' liftedSpikeEvent_measure_ge_one
+      (mul_le_mul_right liftedSpikeEvent_measure_ge_one
         (ENNReal.ofReal (Real.rpow (1 / 2 : ℝ) (1 : ℝ))))
   exact lt_of_lt_of_le hhalf_pos hhalf_le
 

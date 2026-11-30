@@ -31,7 +31,6 @@ open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Sheaf
 open ComplexShape
-open PresheafOfModules.DifferentialsConstruction
 open SheafOfModules.RingedSite
 open scoped ZeroObject TensorProduct
 

@@ -3,7 +3,7 @@ module
 public import ReasLib.Analysis.Order.LiminfLimsup
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section

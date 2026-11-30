@@ -60,9 +60,7 @@ variable [AddCommGroup V] [Module k V]
 from the first tensor factor. -/
 @[simp] private theorem op_smul_eq_rTensor_mulRight (a : K) (x : K ⊗[k] V) :
     op a • x = (((mulRight k a).rTensor V) : K ⊗[k] V →ₗ[k] K ⊗[k] V) x := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul b v =>
       simp [TensorProduct.smul_tmul']
   | add x y hx hy =>
@@ -77,10 +75,7 @@ private lemma equivFinsuppOfBasisRight_op_smul
     TensorProduct.equivFinsuppOfBasisRight b (op a • x) =
       Finsupp.mapRange (fun z : K ↦ z * a) (by simp) (TensorProduct.equivFinsuppOfBasisRight b x) := by
   -- Compare the two coordinate descriptions on pure tensors and extend by additivity.
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      ext i
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul c v =>
       ext i
       simp [TensorProduct.smul_tmul']
@@ -97,10 +92,7 @@ private lemma equivFinsuppOfBasisRight_smul
       a • TensorProduct.equivFinsuppOfBasisRight b x := by
   -- Route correction: expose the transported `K`-linearity as a named equality instead of
   -- relying on a fragile `change` step inside later proofs.
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      ext i
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul c v =>
       ext i
       simp [TensorProduct.smul_tmul']
@@ -146,9 +138,7 @@ private lemma baseChange_mkQ_op_smul
     (V' : Submodule k V) (a : K) (x : K ⊗[k] V) :
     (V'.mkQ.baseChange K) (op a • x) = op a • ((V'.mkQ.baseChange K) x) := by
   -- Verify the compatibility on pure tensors and extend by additivity.
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul b v =>
       simp [TensorProduct.smul_tmul']
   | add x y hx hy =>
@@ -398,7 +388,7 @@ private lemma twoSidedSubmodule_eqBaseChangeComapOneTmulAux
     -- The tensorized quotient map has kernel exactly the base change of `V'`.
     ext x
     have hx := congrArg (fun S : Submodule k (K ⊗[k] V) ↦ x ∈ S) (lTensor_mkQ (Q := K) (N := V'))
-    simpa [q, U, LinearMap.baseChange_eq_ltensor, Submodule.baseChange] using hx
+    simpa [q, U, baseChange_eq_lTensor, Submodule.baseChange] using hx
   let Wq : Submodule (K ⊗[k] Kᵐᵒᵖ) (K ⊗[k] (V ⧸ V')) :=
     Subbimodule.mk (Submodule.map q (Subbimodule.toSubmodule W)).toAddSubmonoid
       (fun a {x} hx ↦ by
@@ -454,9 +444,7 @@ private lemma comm_lTensor_mulLeft (a : K) (x : V ⊗[k] K) :
     (TensorProduct.comm k V K) (((mulLeft k a).lTensor V) x) =
       a • (TensorProduct.comm k V K x) := by
   -- Check the transport identity on pure tensors and extend by additivity.
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul v b =>
       simp [TensorProduct.comm_tmul, TensorProduct.smul_tmul']
   | add x y hx hy =>
@@ -469,9 +457,7 @@ private lemma comm_lTensor_mulRight (a : K) (x : V ⊗[k] K) :
     (TensorProduct.comm k V K) (((mulRight k a).lTensor V) x) =
       op a • (TensorProduct.comm k V K x) := by
   -- Check the transport identity on pure tensors and extend by additivity.
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul v b =>
       simp [TensorProduct.comm_tmul, TensorProduct.smul_tmul']
   | add x y hx hy =>
@@ -572,9 +558,7 @@ omit [Algebra.IsCentral k K] in
 /-- The left `K`-action on `K ⊗[k] A` is multiplication by the left tensor inclusion. -/
 private theorem left_smul_eq_includeLeft_mul (a : K) (x : K ⊗[k] A) :
     a • x = ((includeLeft : K →ₐ[k] K ⊗[k] A) a) * x := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul b c =>
       simp [includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.smul_tmul']
   | add x y hx hy =>
@@ -584,9 +568,7 @@ omit [Algebra.IsCentral k K] in
 /-- The `Kᵐᵒᵖ`-action on `K ⊗[k] A` is right multiplication by the left tensor inclusion. -/
 private theorem rightOp_smul_eq_mul_includeLeft (a : Kᵐᵒᵖ) (x : K ⊗[k] A) :
     a • x = x * ((includeLeft : K →ₐ[k] K ⊗[k] A) a.unop) := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction x using TensorProduct.inductionOn with
   | tmul b c =>
       cases a
       simp [includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.smul_tmul']

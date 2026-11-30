@@ -139,7 +139,7 @@ theorem liftPoly_mem_evalToB_ker (j : (Generators.self A B).toExtension.ker) :
   have hj : (algebraMap (Generators.self A B).toExtension.Ring B) j.1 = 0 :=
     (RingHom.mem_ker.mp j.property)
   change MvPolynomial.aeval (fun b : B => b) (j.1 : MvPolynomial B A) = 0 at hj
-  simpa [MvPolynomial.aeval_def] using hj
+  exact (MvPolynomial.aeval_def (fun b : B => b) (j.1 : MvPolynomial B A)).symm.trans hj
 
 /-- The A'-algebra map A'[B] → B' determined by a choice of lifts of generators. -/
 def evalPoly (S : Solution (B := B) (N := N) π c) :

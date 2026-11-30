@@ -75,7 +75,7 @@ theorem mem_alphaDualUnitBall_iff_le_seminorm
         let t : ℝ := 1 + ((toDualMap ℝ E y) z)⁻¹
         have ht_pos : 0 < t := by
           dsimp [t]
-          positivity
+          exact add_pos zero_lt_one (inv_pos.mpr hpos)
         have htz_mem : t • z ∈ alpha.closedBall 0 1 := by
           rw [Seminorm.mem_closedBall_zero, map_smul_eq_mul alpha, hz, mul_zero]
           exact zero_le_one

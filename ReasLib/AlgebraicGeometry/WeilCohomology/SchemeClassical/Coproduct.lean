@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.FundamentalClass
 import Mathlib.Algebra.Algebra.Prod
-import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
 @[expose] public section
 

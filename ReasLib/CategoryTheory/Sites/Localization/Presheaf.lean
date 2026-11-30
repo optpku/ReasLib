@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Sites.InducedTopology
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.CategoryTheory.Sites.Localization.CategoryOfElements
 public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.CategoryOfElements.Section
 
 /-!
 # Localization of a site at a set-valued presheaf
@@ -39,7 +40,7 @@ variable {C : Type u} [Category.{v} C]
 /-- The projection `j : C / G ⥤ C` from the opposite category of elements of a type-valued
 presheaf. -/
 abbrev localizationForget (G : Cᵒᵖ ⥤ Type (max w v)) : G.Elementsᵒᵖ ⥤ C :=
-  (CategoryOfElements.π G).leftOp
+  (Functor.Elements.π G).leftOp
 
 /-- The localization site `C / G` is the opposite category of elements of `G` with the
 restricted topology of `localizationForget`. -/
@@ -52,16 +53,17 @@ private theorem localizationForget_mem_pushforward
     S.functorPushforward (localizationForget G) ((localizationForget G).map f) ↔ S f := by
   constructor
   · rintro ⟨Z, g, h, hg, heq⟩
-    let k : Y ⟶ Z := (CategoryOfElements.homMk _ _ h.op (by
-      change G.map h.op Z.unop.snd = Y.unop.snd
+    let k : Y ⟶ Z := (Functor.Elements.homOfMap Z.unop Y.unop h.op (by
+      change G.map h.op Z.unop.val = Y.unop.val
       calc
-        G.map h.op Z.unop.snd = G.map h.op (G.map g.unop.val X.unop.snd) :=
-          congrArg (G.map h.op) g.unop.property.symm
-        _ = G.map (h ≫ (localizationForget G).map g).op X.unop.snd :=
-          (G.map_comp_apply _ _ _).symm
-        _ = G.map f.unop.val X.unop.snd :=
-          congrArg (fun k ↦ G.map k.op X.unop.snd) heq.symm
-        _ = Y.unop.snd := f.unop.property)).op
+        G.map h.op Z.unop.val = G.map h.op (G.map g.unop.hom X.unop.val) :=
+          congrArg (G.map h.op) g.unop.map_val.symm
+        _ = G.map (h ≫ (localizationForget G).map g).op X.unop.val :=
+          (G.map_comp_apply g.unop.hom h.op X.unop.val).symm
+        _ = G.map f.unop.hom X.unop.val :=
+          congrArg (fun k : (localizationForget G).obj Y ⟶ (localizationForget G).obj X ↦
+            G.map k.op X.unop.val) heq.symm
+        _ = Y.unop.val := f.unop.map_val)).op
     have hk : k ≫ g = f := by
       apply (localizationForget G).map_injective
       exact heq.symm
@@ -74,8 +76,8 @@ private theorem localizationForget_pushforward_functorPullback
     (S.functorPullback (localizationForget G)).functorPushforward (localizationForget G) = S := by
   apply le_antisymm (Sieve.functorPullback_pushforward_le _ _)
   intro Y f hf
-  let Y' : G.Elementsᵒᵖ := op ⟨op Y, G.map f.op X.unop.snd⟩
-  let f' : Y' ⟶ X := (CategoryOfElements.homMk _ _ f.op rfl).op
+  let Y' : G.Elementsᵒᵖ := op (G.elementsMk (op Y) (G.map f.op X.unop.val))
+  let f' : Y' ⟶ X := (Functor.Elements.homOfMap X.unop Y'.unop f.op rfl).op
   exact ⟨Y', f', 𝟙 Y, hf, (Category.id_comp f).symm⟩
 
 private theorem localizationForget_functorPullback_pushforward
@@ -131,19 +133,22 @@ instance localizationForget_isContinuous (J : GrothendieckTopology C)
   · constructor
     intro ℱ Z T x hx Y₁ Y₂ X f₁ f₂ g₁ g₂ hg₁ hg₂ heq
     let W : G.Elementsᵒᵖ :=
-      op ⟨op X, G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.snd⟩
-    let a : W ⟶ Y₁ := (CategoryOfElements.homMk _ _ f₁.op (by
-      change G.map f₁.op Y₁.unop.snd =
-        G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.snd
-      exact (congrArg (G.map f₁.op) g₁.unop.property.symm).trans
-        (G.map_comp_apply _ _ _).symm)).op
-    let b : W ⟶ Y₂ := (CategoryOfElements.homMk _ _ f₂.op (by
-      change G.map f₂.op Y₂.unop.snd =
-        G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.snd
-      exact ((congrArg (G.map f₂.op) g₂.unop.property.symm).trans
-        (G.map_comp_apply _ _ _).symm).trans
-          (congrArg (fun k ↦ G.map k.op Z.unop.snd) heq.symm))).op
-    exact hx a b hg₁ hg₂ ((localizationForget G).map_injective heq)
+      op (G.elementsMk (op X) (G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.val))
+    let a : W ⟶ Y₁ := (Functor.Elements.homOfMap Y₁.unop W.unop f₁.op (by
+      change G.map f₁.op Y₁.unop.val =
+        G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.val
+      exact (congrArg (G.map f₁.op) g₁.unop.map_val.symm).trans
+        (G.map_comp_apply g₁.unop.hom f₁.op Z.unop.val).symm)).op
+    let b : W ⟶ Y₂ := (Functor.Elements.homOfMap Y₂.unop W.unop f₂.op (by
+      change G.map f₂.op Y₂.unop.val =
+        G.map (f₁ ≫ (localizationForget G).map g₁).op Z.unop.val
+      exact ((congrArg (G.map f₂.op) g₂.unop.map_val.symm).trans
+        (G.map_comp_apply g₂.unop.hom f₂.op Z.unop.val).symm).trans
+          (congrArg (fun k : X ⟶ (localizationForget G).obj Z ↦
+            G.map k.op Z.unop.val) heq.symm))).op
+    apply hx a b hg₁ hg₂
+    apply (localizationForget G).map_injective
+    exact heq
   · exact ⟨(mem_localizationSite_iff J G).mp⟩
 
 /-- The elements projection is cocontinuous for `localizationSite`. -/
@@ -161,33 +166,36 @@ instance hasPullbacks_elementsOp (G : Cᵒᵖ ⥤ Type (max w v)) [HasPullbacks 
   intro X Y Z f g
   let F := localizationForget G
   let P : G.Elementsᵒᵖ :=
-    op ⟨op (pullback (F.map f) (F.map g)),
-      G.map (pullback.fst (F.map f) (F.map g)).op X.unop.snd⟩
+    op (G.elementsMk (op (pullback (F.map f) (F.map g)))
+      (G.map (pullback.fst (F.map f) (F.map g)).op X.unop.val))
   let p₁ : P ⟶ X :=
-    (CategoryOfElements.homMk _ _ (pullback.fst (F.map f) (F.map g)).op rfl).op
+    (Functor.Elements.homOfMap X.unop P.unop (pullback.fst (F.map f) (F.map g)).op rfl).op
   let p₂ : P ⟶ Y :=
-    (CategoryOfElements.homMk _ _ (pullback.snd (F.map f) (F.map g)).op (by
-      change G.map (pullback.snd (F.map f) (F.map g)).op Y.unop.snd =
-        G.map (pullback.fst (F.map f) (F.map g)).op X.unop.snd
+    (Functor.Elements.homOfMap Y.unop P.unop (pullback.snd (F.map f) (F.map g)).op (by
+      change G.map (pullback.snd (F.map f) (F.map g)).op Y.unop.val =
+        G.map (pullback.fst (F.map f) (F.map g)).op X.unop.val
       calc
-        _ = G.map (pullback.snd (F.map f) (F.map g) ≫ F.map g).op Z.unop.snd :=
-          (congrArg (G.map (pullback.snd (F.map f) (F.map g)).op) g.unop.property.symm).trans
-            (G.map_comp_apply _ _ _).symm
-        _ = G.map (pullback.fst (F.map f) (F.map g) ≫ F.map f).op Z.unop.snd :=
+        _ = G.map (pullback.snd (F.map f) (F.map g) ≫ F.map g).op Z.unop.val :=
+          (congrArg (G.map (pullback.snd (F.map f) (F.map g)).op) g.unop.map_val.symm).trans
+            (G.map_comp_apply g.unop.hom (pullback.snd (F.map f) (F.map g)).op Z.unop.val).symm
+        _ = G.map (pullback.fst (F.map f) (F.map g) ≫ F.map f).op Z.unop.val :=
           congrArg (fun k : pullback (F.map f) (F.map g) ⟶ F.obj Z ↦
-            G.map k.op Z.unop.snd) (pullback.condition (f := F.map f) (g := F.map g)).symm
-        _ = _ := (G.map_comp_apply _ _ _).trans
-          (congrArg (G.map (pullback.fst (F.map f) (F.map g)).op) f.unop.property))).op
-  have hp : p₁ ≫ f = p₂ ≫ g := F.map_injective pullback.condition
+            G.map k.op Z.unop.val) (pullback.condition (f := F.map f) (g := F.map g)).symm
+        _ = G.map (pullback.fst (F.map f) (F.map g)).op X.unop.val :=
+          (G.map_comp_apply f.unop.hom (pullback.fst (F.map f) (F.map g)).op Z.unop.val).trans
+            (congrArg (G.map (pullback.fst (F.map f) (F.map g)).op) f.unop.map_val))).op
+  have hp : p₁ ≫ f = p₂ ≫ g := by
+    apply F.map_injective
+    exact pullback.condition
   refine HasLimit.mk ⟨PullbackCone.mk p₁ p₂ hp, PullbackCone.IsLimit.mk hp ?_ ?_ ?_ ?_⟩
   · intro s
     let l := pullback.lift (F.map s.fst) (F.map s.snd) (F.congr_map s.condition)
-    exact (CategoryOfElements.homMk _ _ l.op (by
-      change G.map l.op (G.map (pullback.fst (F.map f) (F.map g)).op X.unop.snd) = _
-      exact (G.map_comp_apply _ _ _).symm.trans
-        ((congrArg (fun k : F.obj s.pt ⟶ F.obj X ↦ G.map k.op X.unop.snd)
+    exact (Functor.Elements.homOfMap P.unop s.pt.unop l.op (by
+      change G.map l.op (G.map (pullback.fst (F.map f) (F.map g)).op X.unop.val) = s.pt.unop.val
+      exact (G.map_comp_apply (pullback.fst (F.map f) (F.map g)).op l.op X.unop.val).symm.trans
+        ((congrArg (fun k : F.obj s.pt ⟶ F.obj X ↦ G.map k.op X.unop.val)
           (pullback.lift_fst (F.map s.fst) (F.map s.snd) (F.congr_map s.condition))).trans
-            s.fst.unop.property))).op
+            s.fst.unop.map_val))).op
   · intro s
     apply F.map_injective
     exact pullback.lift_fst _ _ _
@@ -207,19 +215,21 @@ instance hasEqualizers_elementsOp (G : Cᵒᵖ ⥤ Type (max w v)) [HasEqualizer
   intro X Y f g
   let F := localizationForget G
   let E : G.Elementsᵒᵖ :=
-    op ⟨op (equalizer (F.map f) (F.map g)),
-      G.map (equalizer.ι (F.map f) (F.map g)).op X.unop.snd⟩
+    op (G.elementsMk (op (equalizer (F.map f) (F.map g)))
+      (G.map (equalizer.ι (F.map f) (F.map g)).op X.unop.val))
   let ι : E ⟶ X :=
-    (CategoryOfElements.homMk _ _ (equalizer.ι (F.map f) (F.map g)).op rfl).op
-  have hι : ι ≫ f = ι ≫ g := F.map_injective (equalizer.condition (F.map f) (F.map g))
+    (Functor.Elements.homOfMap X.unop E.unop (equalizer.ι (F.map f) (F.map g)).op rfl).op
+  have hι : ι ≫ f = ι ≫ g := by
+    apply F.map_injective
+    exact equalizer.condition (F.map f) (F.map g)
   refine HasLimit.mk ⟨Fork.ofι ι hι, Fork.IsLimit.mk _ ?_ ?_ ?_⟩
   · intro s
     let l := equalizer.lift (F.map s.ι) (F.congr_map s.condition)
-    exact (CategoryOfElements.homMk _ _ l.op (by
-      change G.map l.op (G.map (equalizer.ι (F.map f) (F.map g)).op X.unop.snd) = _
-      exact (G.map_comp_apply _ _ _).symm.trans
-        ((congrArg (fun k : F.obj s.pt ⟶ F.obj X ↦ G.map k.op X.unop.snd)
-          (equalizer.lift_ι (F.map s.ι) (F.congr_map s.condition))).trans s.ι.unop.property))).op
+    exact (Functor.Elements.homOfMap E.unop s.pt.unop l.op (by
+      change G.map l.op (G.map (equalizer.ι (F.map f) (F.map g)).op X.unop.val) = s.pt.unop.val
+      exact (G.map_comp_apply (equalizer.ι (F.map f) (F.map g)).op l.op X.unop.val).symm.trans
+        ((congrArg (fun k : F.obj s.pt ⟶ F.obj X ↦ G.map k.op X.unop.val)
+          (equalizer.lift_ι (F.map s.ι) (F.congr_map s.condition))).trans s.ι.unop.map_val))).op
   · intro s
     apply F.map_injective
     exact equalizer.lift_ι _ _
@@ -240,7 +250,7 @@ variable [HasWeakSheafify J (Type (max w v))]
 /-- The site functor `C / G ⥤ C / G#` induced by the sheafification unit of `G`. -/
 def sheafificationRelocalization (G : Cᵒᵖ ⥤ Type (max w v)) :
     G.Elementsᵒᵖ ⥤ ((presheafToSheaf J (Type (max w v))).obj G).obj.Elementsᵒᵖ :=
-  (CategoryOfElements.map (toSheafify J G)).op
+  (NatTrans.mapElements (toSheafify J G)).op
 
 /-- Relocalization along sheafification commutes with the projections to `C`. -/
 theorem sheafificationRelocalization_comp_projection (G : Cᵒᵖ ⥤ Type (max w v)) :
@@ -252,32 +262,33 @@ theorem sheafificationRelocalization_comp_projection (G : Cᵒᵖ ⥤ Type (max 
 private theorem elementsMap_compatiblePreserving
     {G H : Cᵒᵖ ⥤ Type (max w v)} (α : G ⟶ H)
     (K : GrothendieckTopology H.Elementsᵒᵖ) :
-    CompatiblePreserving.{z} K (CategoryOfElements.map α).op := by
+    CompatiblePreserving.{z} K (NatTrans.mapElements α).op := by
   constructor
   intro ℱ Z T x hx Y₁ Y₂ X f₁ f₂ g₁ g₂ hg₁ hg₂ heq
-  let F := (CategoryOfElements.map α).op
-  have heq' : g₁.unop.val ≫ f₁.unop.val = g₂.unop.val ≫ f₂.unop.val :=
-    congrArg (fun k ↦ k.unop.val) heq
-  let W : G.Elementsᵒᵖ := op ⟨X.unop.fst, G.map f₁.unop.val Y₁.unop.snd⟩
-  let a : W ⟶ Y₁ := (CategoryOfElements.homMk (F := G) Y₁.unop W.unop f₁.unop.val rfl).op
-  let b : W ⟶ Y₂ := (CategoryOfElements.homMk (F := G) Y₂.unop W.unop f₂.unop.val (by
-    change G.map f₂.unop.val Y₂.unop.snd = G.map f₁.unop.val Y₁.unop.snd
+  let F := α.mapElements.op
+  have heq' : g₁.unop.hom ≫ f₁.unop.hom = g₂.unop.hom ≫ f₂.unop.hom :=
+    congrArg (fun k : X ⟶ F.obj Z ↦ k.unop.hom) heq
+  let W : G.Elementsᵒᵖ := op (G.elementsMk X.unop.obj (G.map f₁.unop.hom Y₁.unop.val))
+  let a : W ⟶ Y₁ := (Functor.Elements.homOfMap Y₁.unop W.unop f₁.unop.hom rfl).op
+  let b : W ⟶ Y₂ := (Functor.Elements.homOfMap Y₂.unop W.unop f₂.unop.hom (by
+    change G.map f₂.unop.hom Y₂.unop.val = G.map f₁.unop.hom Y₁.unop.val
     calc
-      _ = G.map (g₂.unop.val ≫ f₂.unop.val) Z.unop.snd :=
-        (congrArg (G.map f₂.unop.val) g₂.unop.property.symm).trans
-          (G.map_comp_apply _ _ _).symm
-      _ = G.map (g₁.unop.val ≫ f₁.unop.val) Z.unop.snd :=
-        congrArg (fun k ↦ G.map k Z.unop.snd) heq'.symm
-      _ = _ := (G.map_comp_apply _ _ _).trans
-        (congrArg (G.map f₁.unop.val) g₁.unop.property))).op
+      _ = G.map (g₂.unop.hom ≫ f₂.unop.hom) Z.unop.val :=
+        (congrArg (G.map f₂.unop.hom) g₂.unop.map_val.symm).trans
+          (G.map_comp_apply g₂.unop.hom f₂.unop.hom Z.unop.val).symm
+      _ = G.map (g₁.unop.hom ≫ f₁.unop.hom) Z.unop.val :=
+        congrArg (fun k : Z.unop.obj ⟶ X.unop.obj ↦ G.map k Z.unop.val) heq'.symm
+      _ = G.map f₁.unop.hom Y₁.unop.val :=
+        (G.map_comp_apply g₁.unop.hom f₁.unop.hom Z.unop.val).trans
+          (congrArg (G.map f₁.unop.hom) g₁.unop.map_val))).op
   have hab : a ≫ g₁ = b ≫ g₂ := by
     apply Quiver.Hom.unop_inj
-    exact Subtype.ext heq'
+    exact Functor.Elements.hom_ext heq'
   let e : X ≅ F.obj W :=
-    (CategoryOfElements.isoMk (F := H) (F.obj W).unop X.unop (Iso.refl X.unop.fst) (by
-      change H.map (𝟙 _) (α.app X.unop.fst (G.map f₁.unop.val Y₁.unop.snd)) = X.unop.snd
+    (Functor.Elements.isoMk (x := (F.obj W).unop) (y := X.unop) (Iso.refl X.unop.obj) (by
+      change H.map (𝟙 X.unop.obj) (α.app X.unop.obj (G.map f₁.unop.hom Y₁.unop.val)) = X.unop.val
       exact (H.map_id_apply _ _).trans
-        ((α.naturality_apply f₁.unop.val Y₁.unop.snd).trans f₁.unop.property))).op
+        ((α.naturality_apply f₁.unop.hom Y₁.unop.val).trans f₁.unop.map_val))).op
   have ha : e.hom ≫ F.map a = f₁ := by
     apply (localizationForget H).map_injective
     exact Category.id_comp _
@@ -289,12 +300,12 @@ private theorem elementsMap_compatiblePreserving
     ℱ.obj.map e.hom.op (ℱ.obj.map (F.map b).op (x g₂ hg₂)) at hh
   have h₁ : ℱ.obj.map e.hom.op (ℱ.obj.map (F.map a).op (x g₁ hg₁)) =
       ℱ.obj.map f₁.op (x g₁ hg₁) :=
-    (ℱ.obj.map_comp_apply _ _ _).symm.trans
-      (congrArg (fun k ↦ ℱ.obj.map k.op (x g₁ hg₁)) ha)
+    (ℱ.obj.map_comp_apply (F.map a).op e.hom.op (x g₁ hg₁)).symm.trans
+      (congrArg (fun k : X ⟶ F.obj Y₁ ↦ ℱ.obj.map k.op (x g₁ hg₁)) ha)
   have h₂ : ℱ.obj.map e.hom.op (ℱ.obj.map (F.map b).op (x g₂ hg₂)) =
       ℱ.obj.map f₂.op (x g₂ hg₂) :=
-    (ℱ.obj.map_comp_apply _ _ _).symm.trans
-      (congrArg (fun k ↦ ℱ.obj.map k.op (x g₂ hg₂)) hb)
+    (ℱ.obj.map_comp_apply (F.map b).op e.hom.op (x g₂ hg₂)).symm.trans
+      (congrArg (fun k : X ⟶ F.obj Y₂ ↦ ℱ.obj.map k.op (x g₂ hg₂)) hb)
   exact h₁.symm.trans (hh.trans h₂)
 
 /-- Sheafification relocalization is continuous for the two localization topologies. -/

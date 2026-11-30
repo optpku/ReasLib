@@ -8,7 +8,7 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocalRing.Noetherian
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.Intrinsic
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NormalizationDegree
 public import ReasLib.Topology.Specialization.Dimension

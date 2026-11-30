@@ -84,7 +84,7 @@ theorem nat_lt_length_of_length_eq_top
     (n : ℕ∞) < S.length := by
   -- After rewriting `S.length` to `⊤`, this is the standard `ENat` bound on natural casts.
   rw [h_length]
-  exact ENat.coe_lt_top n
+  exact ENat.natCast_lt_top n
 
 /-- If `S.length = ⊤`, the natural number `n` determines the corresponding index of `S`. -/
 def natIndex (S : SingularSystem K) (h_length : S.length = ⊤) (n : ℕ) : S.Index :=
@@ -102,7 +102,7 @@ theorem natIndex_strictMono
     StrictMono (S.natIndex h_length) := by
   intro m n hmn
   -- The subtype order is inherited from `ℕ∞`, and natural casts preserve strict inequalities.
-  exact ENat.coe_lt_coe.mpr hmn
+  exact ENat.natCast_lt_natCast.mpr hmn
 
 noncomputable section RealIndex
 
@@ -159,13 +159,13 @@ theorem finiteIndexOfLengthNeTop
     let e : {j : ℕ∞ // j < (n : ℕ∞)} ≃ {m : ℕ // m < n} :=
       { toFun := fun j =>
           ⟨ENat.lift (j : ℕ∞) (lt_of_lt_of_le j.2 le_top), ENat.lift_lt_iff.mpr j.2⟩
-        invFun := fun m => ⟨(m : ℕ∞), ENat.coe_lt_coe.mpr m.2⟩
+        invFun := fun m => ⟨(m : ℕ∞), ENat.natCast_lt_natCast.mpr m.2⟩
         left_inv := by
           intro j
-          exact Subtype.ext (ENat.coe_lift (j : ℕ∞) (lt_of_lt_of_le j.2 le_top))
+          exact Subtype.ext (ENat.natCast_lift (j : ℕ∞) (lt_of_lt_of_le j.2 le_top))
         right_inv := by
           intro m
-          exact Subtype.ext (ENat.lift_coe _) }
+          exact Subtype.ext (ENat.lift_natCast _) }
     exact Finite.of_equiv {m : ℕ // m < n} e.symm
   simpa only [Index, ← hn] using hfinite
 
@@ -314,8 +314,8 @@ theorem exists_of_adjoint_comp_self_eigenbasis
     apply Subtype.ext
     -- Two `ℕ∞` indices below `⊤` agree once their `toNat` values agree.
     exact
-      (ENat.coe_toNat (ne_of_lt i.2)).symm.trans <|
-        (congrArg (fun n : ℕ => (n : ℕ∞)) hij).trans (ENat.coe_toNat (ne_of_lt j.2))
+      (ENat.natCast_toNat (ne_of_lt i.2)).symm.trans <|
+        (congrArg (fun n : ℕ => (n : ℕ∞)) hij).trans (ENat.natCast_toNat (ne_of_lt j.2))
   -- Reindex the given orthonormal eigenfamily to the `ℕ∞`-initial-segment index used by
   -- `SingularSystem`.
   have hright_orthonormal : Orthonormal 𝕜 rightFamilyTop := by
@@ -329,7 +329,7 @@ theorem exists_of_adjoint_comp_self_eigenbasis
     · rintro ⟨j, rfl⟩
       exact ⟨j.1.toNat, rfl⟩
     · rintro ⟨n, rfl⟩
-      exact ⟨⟨n, ENat.coe_lt_top n⟩, rfl⟩
+      exact ⟨⟨n, ENat.natCast_lt_top n⟩, rfl⟩
   have hright_dense : ⊤ ≤ (Submodule.span 𝕜 (Set.range rightFamilyTop)).topologicalClosure := by
     simpa [hright_range] using hv_dense
   have hright_orthogonal_bot : (Submodule.span 𝕜 (Set.range rightFamilyTop))ᗮ = ⊥ := by
@@ -544,16 +544,16 @@ theorem exists_of_adjoint_comp_self_eigenbasis
     simp [S, singularValueTop]
   · intro n
     have hidx :
-        ContinuousLinearMap.SingularSystem.natIndex S rfl n = (⟨n, ENat.coe_lt_top n⟩ : ι) := by
+        ContinuousLinearMap.SingularSystem.natIndex S rfl n = (⟨n, ENat.natCast_lt_top n⟩ : ι) := by
       apply Subtype.ext
       simpa using (ContinuousLinearMap.SingularSystem.coe_natIndex S rfl n)
     calc
       S.rightBasis (ContinuousLinearMap.SingularSystem.natIndex S rfl n)
           = rightBasisTop (ContinuousLinearMap.SingularSystem.natIndex S rfl n) := by
               rfl
-      _ = rightBasisTop ⟨n, ENat.coe_lt_top n⟩ := by
+      _ = rightBasisTop ⟨n, ENat.natCast_lt_top n⟩ := by
             rw [hidx]
-      _ = rightFamilyTop ⟨n, ENat.coe_lt_top n⟩ := hrightBasisTop_apply _
+      _ = rightFamilyTop ⟨n, ENat.natCast_lt_top n⟩ := hrightBasisTop_apply _
       _ = v n := by
             simp [rightFamilyTop]
 

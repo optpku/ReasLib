@@ -505,7 +505,7 @@ lemma rbpgExpectedObjectiveGap_le_expectedLyapunov
   let φLyap : ((Fin n → ι) × ι) → ℝ := fun z ↦ ψLyap z.1 z.2
   have hhistory_meas : Measurable history := by
     -- The frozen history is measurable because each coordinate is one sampled block.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_meas t
   have hjoint_meas : Measurable joint := by
     -- Pairing the frozen history with the current block keeps the observable measurable.
@@ -2614,7 +2614,7 @@ lemma rbpgExpectedLyapunovStepRecursion
     fun z ↦ ((f + separableSum g) (detCurrent z.1 z.2)).toReal
   have hhistory_meas : Measurable history := by
     -- The frozen history is measurable because each coordinate is one realized sampled block.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [history, randomized_block_history] using h_sampled_block_meas t
   have hjoint_meas : Measurable joint := by
     -- Pairing the frozen history with the current block preserves measurability.

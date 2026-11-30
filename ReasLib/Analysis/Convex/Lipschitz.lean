@@ -32,55 +32,6 @@ theorem ConvexOn.exists_lipschitzOnWith_ball
   intro y hy
   exact hr₁sub ⟨Metric.ball_subset_ball (min_le_left r₁ r₂) hy, hball hy⟩
 
-/-- A real-valued convex function on `C` in a finite-dimensional real normed space is locally
-Lipschitz on the interior of `C` relative to its affine span. -/
-theorem ConvexOn.locallyLipschitzOn_intrinsicInterior
-    {C : Set E} {g : E → ℝ} (hg : ConvexOn ℝ C g) :
-    LocallyLipschitzOn (intrinsicInterior ℝ C) g := by
-  intro x hx
-  obtain ⟨hxA, ε, hε, hεC⟩ :=
-    mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset.mp hx
-  let V : Submodule ℝ E := (affineSpan ℝ C).direction
-  let chart : V →ᵃ[ℝ] E :=
-    { toFun := fun v ↦ (v : E) + x
-      linear := V.subtype
-      map_vadd' := by
-        intro p v
-        change (((v + p : V) : E) + x) = (v : E) + (((p : V) : E) + x)
-        simp [add_assoc] }
-  -- A relative closed ball about the base point gives a neighborhood in the chart.
-  have hzero : (0 : V) ∈ interior (chart ⁻¹' C) := by
-    apply mem_interior_iff_mem_nhds.mpr
-    refine Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : V) hε) ?_
-    intro v hv
-    apply hεC
-    refine ⟨?_, AffineSubspace.vadd_mem_of_mem_direction v.property hxA⟩
-    change dist ((v : E) + x) x ≤ ε
-    rw [dist_eq_norm, add_sub_cancel_right]
-    change dist (v : E) 0 ≤ ε at hv
-    simpa only [dist_eq_norm, sub_zero] using hv
-  obtain ⟨r, hr, _, K, hK⟩ := (hg.comp_affineMap chart).exists_lipschitzOnWith_ball hzero
-  refine ⟨K, Metric.ball x r ∩ intrinsicInterior ℝ C,
-    Metric.mem_nhdsWithin_iff.mpr ⟨r, hr, Set.Subset.rfl⟩, ?_⟩
-  -- Lift the endpoints by subtracting the base point. This preserves pairwise distances.
-  let lift (y : E) (hy : y ∈ intrinsicInterior ℝ C) : V :=
-    ⟨y - x, AffineSubspace.vsub_mem_direction
-      (subset_affineSpan ℝ C (intrinsicInterior_subset hy)) hxA⟩
-  have hlift (y : E) (hy : y ∈ Metric.ball x r ∩ intrinsicInterior ℝ C) :
-      lift y hy.2 ∈ Metric.ball (0 : V) r := by
-    change dist (y - x) 0 < r
-    simpa [dist_eq_norm] using (Metric.mem_ball.mp hy.1)
-  have hchart (y : E) (hy : y ∈ intrinsicInterior ℝ C) : chart (lift y hy) = y := by
-    change y - x + x = y
-    exact sub_add_cancel y x
-  apply LipschitzOnWith.of_dist_le_mul
-  intro y hy z hz
-  have hdist : dist (lift y hy.2) (lift z hz.2) = dist y z := by
-    change dist (y - x) (z - x) = dist y z
-    exact dist_vsub_cancel_right y z x
-  simpa only [Function.comp_apply, hchart, hdist] using
-    hK.dist_le_mul _ (hlift y hy) _ (hlift z hz)
-
 /-- If a real-valued function is convex on `C` in a finite-dimensional real normed space, each
 interior point of `C` admits a positive-radius open ball contained in `C` whose image is
 bounded. -/
@@ -215,7 +166,7 @@ def ConvexLipschitzOn (Q : Set E) (M : NNReal) (f : E → ℝ) : Prop :=
   ConvexOn ℝ Q f ∧ LipschitzOnWith M f Q
 
 scoped[ConvexLipschitz] notation "𝓕⁰⁰[" M "](" Q ")" =>
-  setOf (ConvexLipschitzOn Q M)
+  Set.ofPred (ConvexLipschitzOn Q M)
 
 open scoped ConvexLipschitz
 
@@ -1047,7 +998,7 @@ theorem exists_lipschitzOnWith_toReal_ball_of_sSup_lt_top
     transport_finite_sup_ball_to_interior_point f hconv hρ hsupρ hx
   -- Use the finite-supremum condition at the interior point to obtain the Lipschitz bound.
   have hfour : ∃ ρ > 0, sSup ((fun y ↦ (f y : EReal)) '' Metric.ball x ρ) < ⊤ := ⟨r, hr, hsupx⟩
-  exact (List.TFAE.out htfae 3 0).mp hfour
+  exact (List.TFAE.out htfae 4 1).mp hfour
 
 /-- A `]-∞,+∞]`-valued function on a real normed space that is Jensen convex on its effective
 domain and bounded above by a real number on a positive-radius open ball has a real-height
@@ -1065,7 +1016,7 @@ theorem IsConvexOn.interior_realEpigraph_nonempty_of_le_on_ball
   have hfour : ∃ ρ > 0, sSup ((fun y ↦ (f y : EReal)) '' Metric.ball x ρ) < ⊤ := by
     -- The bounded-above hypothesis provides the clause-(4) input at the same center and radius.
     exact ⟨δ, hδ, finite_sup_ball_lt_top_of_boundedAbove_ball hM⟩
-  obtain ⟨β, r, hr, hball_dom, hLip⟩ := (List.TFAE.out htfae 3 0).mp hfour
+  obtain ⟨β, r, hr, hball_dom, hLip⟩ := (List.TFAE.out htfae 4 1).mp hfour
   -- The local Lipschitz estimate creates a full product ball above the graph.
   exact interior_epigraph_nonempty_of_local_lipschitz hr hball_dom hLip
 

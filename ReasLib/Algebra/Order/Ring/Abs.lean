@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Algebra.Order.Ring.Abs
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

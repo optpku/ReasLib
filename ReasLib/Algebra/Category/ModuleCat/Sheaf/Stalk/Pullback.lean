@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.SiteSized
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Skyscraper
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 public import ReasLib.Topology.Sheaves.Ring.Definition
 public import ReasLib.Topology.Sheaves.Stalks.Pullback
 import Mathlib.Tactic.CrossRefAttribute
@@ -54,6 +56,26 @@ variable (N : ModuleCat ((pullbackRing f 𝒪).presheaf.stalk x))
 end Skyscraper
 
 section Comparison
+
+local instance (Z : TopCat.{u}) :
+    (Opens.grothendieckTopology Z).PreservesSheafification
+      (CategoryTheory.forget AddCommGrpCat.{u}) := by
+  letI (U : Opens Z) : PreservesColimitsOfShape
+      ((Opens.grothendieckTopology Z).Cover U)ᵒᵖ
+      (CategoryTheory.forget AddCommGrpCat.{u}) := by
+    letI : FinallySmall.{u} ((Opens.grothendieckTopology Z).Cover U)ᵒᵖ :=
+      finallySmall_of_essentiallySmall _
+    exact FinallySmall.preservesColimitsOfShape_of_isFiltered
+      (((Opens.grothendieckTopology Z).Cover U)ᵒᵖ)
+      (CategoryTheory.forget AddCommGrpCat.{u})
+  infer_instance
+
+local instance (f : X ⟶ Y) (𝒪 : Y.Sheaf CommRingCat.{u}) :
+    (SheafOfModules.pushforward.{u} (F := Opens.map f)
+      (commRingSheafPullbackUnit f 𝒪)).IsRightAdjoint :=
+  SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := Opens.map f)
+    (S := 𝒪.ringSheafOfComm) (R := (pullbackRing f 𝒪).ringSheafOfComm)
+    (commRingSheafPullbackUnit f 𝒪)
 
 variable (M : SheafOfModules 𝒪.ringSheafOfComm)
 

@@ -10,6 +10,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.CategoryTheory.Functor.TypeValuedFlat
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import ReasLib.CategoryTheory.CategoryOfElements.Section
 
 @[expose] public section
 
@@ -61,7 +62,7 @@ theorem map_point {S : Scheme.{u}} {s : S} {V U : EtaleNeighborhood S s} (f : Ho
 `S`-schemes. -/
 def of {S : Scheme.{u}} {s : S} {V U : EtaleNeighborhood S s}
     (f : V.toEtale ⟶ U.toEtale) (hf : f.left V.point = U.point) : Hom V U :=
-  CategoryOfElements.homMk V U f (Subtype.ext hf)
+  Functor.Elements.homOfMap V U f (Subtype.ext hf)
 
 end Hom
 

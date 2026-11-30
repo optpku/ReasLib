@@ -4,6 +4,9 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 
 import ReasLib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Topology.GDelta.MetrizableSpace
+public import ReasLib.MeasureTheory.Measure.Measurability
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -107,7 +110,7 @@ private lemma lawNullDiscontinuitySet_ofPreimageNull
 measure agrees with pushing forward its finite-measure view. -/
 private lemma probabilityMeasureMap_toFiniteMeasure
     (ν : ProbabilityMeasure E₁) (φ : E₁ → E₂) (hφ : Measurable φ) :
-    (ProbabilityMeasure.map ν hφ.aemeasurable).toFiniteMeasure = ν.toFiniteMeasure.map φ := by
+    (ProbabilityMeasure.mapAEMeasurable ν hφ.aemeasurable).toFiniteMeasure = ν.toFiniteMeasure.map φ := by
   -- Proof comment: both sides are the same pushforward measure, viewed through different owners.
   apply FiniteMeasure.toMeasure_injective
   rw [ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure,
@@ -143,7 +146,7 @@ theorem TendstoInDistribution.comp_of_preimage_null_discontinuity
     exact (νs n).mass_toFiniteMeasure.le
   have hdiscMeas : MeasurableSet {x : E₁ | ¬ ContinuousAt φ x} := by
     -- Proof comment: the continuity set is `Gδ`, hence its complement is measurable.
-    exact (IsGδ.setOf_continuousAt φ).measurableSet.compl
+    exact (IsGδ.setOfPred_continuousAt φ).measurableSet.compl
   have hdiscν : ν.toFiniteMeasure {x : E₁ | ¬ ContinuousAt φ x} = 0 :=
     lawNullDiscontinuitySet_ofPreimageNull
       (hXlaw := hXlaw) (hU := hdiscMeas) (hnull := hdisc)
@@ -159,24 +162,24 @@ theorem TendstoInDistribution.comp_of_preimage_null_discontinuity
     FiniteMeasure.tendsto_map_of_null_discontinuity
       (fun n ↦ (νs n).toFiniteMeasure) ν.toFiniteMeasure φ hφ hsubν hsubνs hdiscν hνFinite
   have hMapProb :
-      Tendsto (fun n ↦ ProbabilityMeasure.map (νs n) hφ.aemeasurable) atTop
-        (𝓝 (ProbabilityMeasure.map ν hφ.aemeasurable)) := by
+      Tendsto (fun n ↦ ProbabilityMeasure.mapAEMeasurable (νs n) hφ.aemeasurable) atTop
+        (𝓝 (ProbabilityMeasure.mapAEMeasurable ν hφ.aemeasurable)) := by
     rw [ProbabilityMeasure.tendsto_nhds_iff_toFiniteMeasure_tendsto_nhds]
     simpa only [Function.comp_def, probabilityMeasureMap_toFiniteMeasure (φ := φ) (hφ := hφ)]
       using hMapFinite
   have hφlaw :
-      HasLaw φ ((ProbabilityMeasure.map ν hφ.aemeasurable : ProbabilityMeasure E₂) : Measure E₂)
+      HasLaw φ ((ProbabilityMeasure.mapAEMeasurable ν hφ.aemeasurable : ProbabilityMeasure E₂) : Measure E₂)
         (ν : Measure E₁) := by
     exact ⟨hφ.aemeasurable, rfl⟩
   have hφlawSeq :
       ∀ n,
         HasLaw φ
-          ((ProbabilityMeasure.map (νs n) hφ.aemeasurable : ProbabilityMeasure E₂) : Measure E₂)
+          ((ProbabilityMeasure.mapAEMeasurable (νs n) hφ.aemeasurable : ProbabilityMeasure E₂) : Measure E₂)
           ((νs n : ProbabilityMeasure E₁) : Measure E₁) := by
     intro n
     exact ⟨hφ.aemeasurable, rfl⟩
   have hCompLaw :
-      HasLaw (φ ∘ X) ((ProbabilityMeasure.map ν hφ.aemeasurable : ProbabilityMeasure E₂) :
+      HasLaw (φ ∘ X) ((ProbabilityMeasure.mapAEMeasurable ν hφ.aemeasurable : ProbabilityMeasure E₂) :
         Measure E₂) P := by
     -- Proof comment: the law of the limit composition is the pushforward of the limit law by `φ`.
     simpa [Function.comp] using HasLaw.comp hφlaw hXlaw
@@ -186,10 +189,10 @@ theorem TendstoInDistribution.comp_of_preimage_null_discontinuity
   have hMapProbComp :
       Tendsto
         (fun n ↦ ⟨P.map (φ ∘ Xn n), Measure.isProbabilityMeasure_map (hCompMeas n)⟩)
-        atTop (𝓝 (ProbabilityMeasure.map ν hφ.aemeasurable)) := by
+        atTop (𝓝 (ProbabilityMeasure.mapAEMeasurable ν hφ.aemeasurable)) := by
     have hSeqLaw :
         (fun n ↦ ⟨P.map (φ ∘ Xn n), Measure.isProbabilityMeasure_map (hCompMeas n)⟩) =
-          fun n ↦ ProbabilityMeasure.map (νs n) hφ.aemeasurable := by
+          fun n ↦ ProbabilityMeasure.mapAEMeasurable (νs n) hφ.aemeasurable := by
       funext n
       apply ProbabilityMeasure.toMeasure_injective
       simpa [Function.comp] using (HasLaw.comp (hφlawSeq n) (hXnLaw n)).map_eq

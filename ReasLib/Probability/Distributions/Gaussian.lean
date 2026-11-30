@@ -9,6 +9,8 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 open MeasureTheory

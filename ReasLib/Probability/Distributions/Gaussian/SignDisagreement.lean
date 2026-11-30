@@ -323,7 +323,7 @@ private lemma angularCosSignDisagreement_volume
       by_cases htheta : theta ∈ Set.Ioo (-Real.pi) Real.pi
       · have hshift : theta - phi ∈ Set.Ioo (-(2 * Real.pi)) Real.pi := by
           constructor <;> linarith [htheta.1, htheta.2, hphi.1, hphi.2]
-        rw [Set.mem_setOf_eq, Set.mem_union, Set.mem_Ioc, Set.mem_Ico,
+        rw [Set.mem_ofPred_eq, Set.mem_union, Set.mem_Ioc, Set.mem_Ico,
           cos_pos_iff_of_mem_Ioo_neg_pi_pi htheta,
           cos_pos_iff_of_mem_Ioo_neg_two_pi_pi hshift]
         simp only [htheta, true_and, Set.mem_Ioo]
@@ -367,7 +367,7 @@ private lemma angularCosSignDisagreement_volume
         by_cases htheta : theta ∈ Set.Ioo (-Real.pi) Real.pi
         · have hshift : theta - Real.pi ∈ Set.Ioo (-(2 * Real.pi)) Real.pi := by
             constructor <;> linarith [htheta.1, htheta.2]
-          rw [Set.mem_setOf_eq, Set.mem_union, Set.mem_union, Set.mem_Ioo,
+          rw [Set.mem_ofPred_eq, Set.mem_union, Set.mem_union, Set.mem_Ioo,
             Set.mem_Ioo, Set.mem_Ioo, cos_pos_iff_of_mem_Ioo_neg_pi_pi htheta,
             cos_pos_iff_of_mem_Ioo_neg_two_pi_pi hshift]
           grind
@@ -425,7 +425,7 @@ private lemma angularCosSignDisagreement_volume
         by_cases htheta : theta ∈ Set.Ioo (-Real.pi) Real.pi
         · have hshift : theta - phi ∈ Set.Ioo (-(2 * Real.pi)) Real.pi := by
             constructor <;> linarith [htheta.1, htheta.2, hphi.1, hphi.2]
-          rw [Set.mem_setOf_eq, Set.mem_union, Set.mem_union, Set.mem_Ioo,
+          rw [Set.mem_ofPred_eq, Set.mem_union, Set.mem_union, Set.mem_Ioo,
             Set.mem_Ioc, Set.mem_Ico, cos_pos_iff_of_mem_Ioo_neg_pi_pi htheta,
             cos_pos_iff_of_mem_Ioo_neg_two_pi_pi hshift]
           grind
@@ -515,7 +515,7 @@ private lemma gaussianRealProd_disagreement_eq_radial_mul_angle
       (hfirst.diff hsecond).union (hsecond.diff hfirst)
     convert hsymm using 1
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_sdiff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_sdiff]
     tauto
   have hangle_measurable : MeasurableSet (angularCosSignDisagreement phi) := by
     dsimp [angularCosSignDisagreement]
@@ -531,7 +531,7 @@ private lemma gaussianRealProd_disagreement_eq_radial_mul_angle
             {theta : ℝ | 0 < Real.cos theta})) :=
       (hfirst.diff hsecond).union (hsecond.diff hfirst)
     refine measurableSet_Ioo.inter ?_
-    convert hsymm using 1
+    refine Eq.mpr (congrArg (MeasurableSet : Set ℝ → Prop) ?_) hsymm
     ext theta
     change ((0 < Real.cos theta) ≠ (0 < Real.cos (theta - phi))) ↔
       (0 < Real.cos theta ∧ ¬0 < Real.cos (theta - phi)) ∨
@@ -661,7 +661,7 @@ private lemma gaussianRealProd_oppositeSignDisagreement :
         ({0} : Set ℝ)ᶜ ×ˢ Set.univ := by
     ext z
     rcases z with ⟨x, y⟩
-    simp only [Set.mem_setOf_eq, neg_mul, one_mul, Set.mem_prod, Set.mem_compl_iff,
+    simp only [Set.mem_ofPred_eq, neg_mul, one_mul, Set.mem_prod, Set.mem_compl_iff,
       Set.mem_singleton_iff, Set.mem_univ, and_true]
     norm_num
     by_cases hzero : x = 0
@@ -749,7 +749,7 @@ private lemma stdGaussianFinTwo_signDisagreement
       (hfirst.diff hsecond).union (hsecond.diff hfirst)
     convert hsymm using 1
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_sdiff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_sdiff]
     tauto
   have hproduct_measurable : MeasurableSet productEvent := by
     dsimp [productEvent]
@@ -768,7 +768,7 @@ private lemma stdGaussianFinTwo_signDisagreement
       (hfirst.diff hsecond).union (hsecond.diff hfirst)
     convert hsymm using 1
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_sdiff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_sdiff]
     tauto
   have hpreimage_toLp :
       WithLp.toLp 2 ⁻¹' euclideanEvent = functionEvent := by
@@ -842,7 +842,7 @@ lemma stdGaussian_signDisagreement_eq_arccos_div_pi
       (hfirst.diff hsecond).union (hsecond.diff hfirst)
     convert hsymm using 1
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_sdiff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_sdiff]
     tauto
   have hsource_preimage :
       stdGaussianInnerPairCLM u v ⁻¹' outputEvent = sourceEvent := by

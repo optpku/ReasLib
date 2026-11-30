@@ -29,7 +29,7 @@ theorem injective (C : PrefixCode α E) : Function.Injective C.encode := by
 
 /-- The image of a prefix code is uniquely decodable as soon as no codeword is empty. -/
 theorem uniquelyDecodable (C : PrefixCode α E) (hε : ∀ e, C.encode e ≠ []) :
-    UniquelyDecodable (Set.range C.encode) := by
+    IsUniquelyDecodable (Set.range C.encode) := by
   intro L₁
   induction L₁ with
   | nil =>

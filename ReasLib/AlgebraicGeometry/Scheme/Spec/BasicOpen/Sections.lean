@@ -28,6 +28,7 @@ universe u
 
 namespace AlgebraicGeometry.Spec.BasicOpen
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Lemma 26.5.4: sections of the structure sheaf on `D(f)` are the
 localization `R_f`. -/
 @[stacks 01HV]
@@ -37,21 +38,23 @@ noncomputable def sectionsIso {R : CommRingCat.{u}} (f : R) :
 
 namespace SectionsIso
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The two scalar maps of the canonical principal-open sections isomorphism form an inverse
 pair. This narrowly matching instance supports semilinear module comparisons. -/
 @[stacks 01HV "principal-open sections scalar inverse pair"]
 noncomputable instance homInvPair {R : CommRingCat.{u}} (f : R) :
-    RingHomInvPair (sectionsIso f).toRingEquiv.toRingHom
-      (sectionsIso f).symm.toRingEquiv.toRingHom :=
-  RingHomInvPair.of_ringEquiv (sectionsIso f).toRingEquiv
+    RingHomInvPair (sectionsIso (R := R) f).toRingEquiv.toRingHom
+      (sectionsIso (R := R) f).symm.toRingEquiv.toRingHom :=
+  RingHomInvPair.of_ringEquiv (sectionsIso (R := R) f).toRingEquiv
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The inverse scalar map of the canonical principal-open sections isomorphism forms an inverse
 pair with its forward map. -/
 @[stacks 01HV "inverse principal-open sections scalar pair"]
 noncomputable instance invHomInvPair {R : CommRingCat.{u}} (f : R) :
-    RingHomInvPair (sectionsIso f).symm.toRingEquiv.toRingHom
-      (sectionsIso f).toRingEquiv.toRingHom :=
-  RingHomInvPair.of_ringEquiv_symm (sectionsIso f).toRingEquiv
+    RingHomInvPair (sectionsIso (R := R) f).symm.toRingEquiv.toRingHom
+      (sectionsIso (R := R) f).toRingEquiv.toRingHom :=
+  RingHomInvPair.of_ringEquiv_symm (sectionsIso (R := R) f).toRingEquiv
 
 end SectionsIso
 

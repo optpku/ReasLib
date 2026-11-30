@@ -29,7 +29,7 @@ private lemma exists_scaled_feasible_step_near
     refine lt_min hε ?_
     have hd_norm : 0 < ‖d‖ := norm_pos_iff.mpr hd0
     positivity
-  rw [posTangentConeAt, tangentConeAt_def, Set.mem_setOf, clusterPt_iff_nonempty] at hd
+  rw [posTangentConeAt, tangentConeAt_def, Set.mem_ofPred, clusterPt_iff_nonempty] at hd
   let feasibleSteps : Set E := (xStar + ·) ⁻¹' X ∩ Metric.ball (0 : E) η
   let scaledSteps : Set E := (Set.univ : Set NNReal) • feasibleSteps
   have hscaled :

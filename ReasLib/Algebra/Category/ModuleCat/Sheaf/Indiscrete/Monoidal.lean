@@ -54,18 +54,21 @@ variable {G H K : SheafOfModules.{u} (TopCat.Sheaf.ringSheafOfComm O)}
 /-- The components of a restriction-compatible bilinear map on an indiscrete space,
 reconstructed from its component on the top open. -/
 public noncomputable def bilinearMapOfTopApp
-    (b : G.val.obj (op (⊤ : Opens X)) →ₗ[O.obj.obj (op ⊤)]
-      H.val.obj (op ⊤) →ₗ[O.obj.obj (op ⊤)] K.val.obj (op ⊤))
+    (b : G.val.obj (op (⊤ : Opens X)) →ₗ[O.ringSheafOfComm.obj.obj (op ⊤)]
+      H.val.obj (op ⊤) →ₗ[O.ringSheafOfComm.obj.obj (op ⊤)] K.val.obj (op ⊤))
     (U : (Opens X)ᵒᵖ) :
-    G.val.obj U →ₗ[O.obj.obj U] H.val.obj U →ₗ[O.obj.obj U] K.val.obj U :=
+    G.val.obj U →ₗ[O.ringSheafOfComm.obj.obj U]
+      H.val.obj U →ₗ[O.ringSheafOfComm.obj.obj U] K.val.obj U :=
   @dite
-    (G.val.obj U →ₗ[O.obj.obj U] H.val.obj U →ₗ[O.obj.obj U] K.val.obj U)
+    (G.val.obj U →ₗ[O.ringSheafOfComm.obj.obj U]
+      H.val.obj U →ₗ[O.ringSheafOfComm.obj.obj U] K.val.obj U)
     (U = op (⊤ : Opens X)) (Classical.propDecidable _)
     (fun hU ↦
       Eq.mp
         (congrArg
           (fun V : (Opens X)ᵒᵖ ↦
-            G.val.obj V →ₗ[O.obj.obj V] H.val.obj V →ₗ[O.obj.obj V] K.val.obj V)
+            G.val.obj V →ₗ[O.ringSheafOfComm.obj.obj V]
+              H.val.obj V →ₗ[O.ringSheafOfComm.obj.obj V] K.val.obj V)
           hU).symm
         b)
     (fun _ ↦ 0)
@@ -75,11 +78,11 @@ module tensor product. -/
 noncomputable def tensorBilinearTop
     (M N : ModuleCat.{u}
       ((TopCat.Sheaf.ringSheafOfComm O).obj.obj (op (⊤ : Opens X)))) :
-    ((ofTopFunctor (TopCat.Sheaf.ringSheafOfComm O)).obj M).val.obj (op ⊤) →ₗ[O.obj.obj (op ⊤)]
-      ((ofTopFunctor (TopCat.Sheaf.ringSheafOfComm O)).obj N).val.obj (op ⊤) →ₗ[O.obj.obj (op ⊤)]
-        ((ofTopFunctor (TopCat.Sheaf.ringSheafOfComm O)).obj (M ⊗ N)).val.obj
+    ((ofTopFunctor O.ringSheafOfComm).obj M).val.obj (op ⊤) →ₗ[O.ringSheafOfComm.obj.obj (op ⊤)]
+      ((ofTopFunctor O.ringSheafOfComm).obj N).val.obj (op ⊤) →ₗ[O.ringSheafOfComm.obj.obj (op ⊤)]
+        ((ofTopFunctor O.ringSheafOfComm).obj (M ⊗ N)).val.obj
           (op ⊤) :=
-  ((TensorProduct.mk _ M N).compl₁₂
+  ((TensorProduct.mk (O.ringSheafOfComm.obj.obj (op ⊤)) M N).compl₁₂
       (topValueIso (R := TopCat.Sheaf.ringSheafOfComm O) M).hom.hom
       (topValueIso (R := TopCat.Sheaf.ringSheafOfComm O) N).hom.hom).compr₂
     (topValueIso (R := TopCat.Sheaf.ringSheafOfComm O) (M ⊗ N)).inv.hom

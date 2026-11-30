@@ -28,7 +28,7 @@ variable [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 structure OpenInvariantSubmodule (M : Cat Λ G) where
   submodule : Submodule Λ M.obj.V.toModule
   isOpen : IsOpen (submodule : Set M.obj.V.toModule)
-  stable : ∀ g : G, submodule ≤ submodule.comap (CompactModule.linear Λ (M.obj.ρ g))
+  stable : ∀ g : G, submodule ≤ submodule.comap (CompactModule.linear Λ (M.obj.ρ g).asHom)
 
 namespace OpenInvariantSubmodule
 
@@ -48,7 +48,7 @@ instance (U : OpenInvariantSubmodule Λ G M) : Module Λ (quotient U) :=
 
 /-- The actual descended group action on the finite coefficient quotient. -/
 def action (U : OpenInvariantSubmodule Λ G M) (g : G) : quotient U →ₗ[Λ] quotient U :=
-  U.submodule.mapQ U.submodule (CompactModule.linear Λ (M.obj.ρ g)) (U.stable g)
+  U.submodule.mapQ U.submodule (CompactModule.linear Λ (M.obj.ρ g).asHom) (U.stable g)
 
 def quotientMap {U V : OpenInvariantSubmodule Λ G M} (h : U ≤ V) :
     quotient U →ₗ[Λ] quotient V :=

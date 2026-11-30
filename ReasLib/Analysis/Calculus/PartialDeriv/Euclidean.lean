@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Calculus.LineDeriv.FDeriv
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
@@ -584,12 +585,7 @@ private lemma norm_coordinateSegment_remainder_le
           _ = p + z • (EuclideanSpace.single j (1 : ℝ)) := by ring_nf
       simpa [hrewrite] using hzE
     have hcomp :=
-      HasFDerivWithinAt.comp_hasDerivWithinAt_of_eq
-        (x := t)
-        (hl := houter.hasFDerivWithinAt)
-        (hf := hinner)
-        (hst := hmaps)
-        (hy := by ring_nf)
+      HasDerivWithinAt.scomp_of_eq (x := t) houter hinner hmaps (by simp)
     have hbase :
         HasDerivWithinAt
           (fun z : ℝ => f (p + z • (EuclideanSpace.single j (1 : ℝ))))

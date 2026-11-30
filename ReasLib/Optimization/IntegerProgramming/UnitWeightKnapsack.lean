@@ -24,7 +24,8 @@ def unitWeightKnapsackCapacity (m : ℕ) : ℕ :=
 lemma unitWeightKnapsackWeights_sum_eq_card
     (m : ℕ) (C : Finset (Fin (2 * m))) :
     C.sum (unitWeightKnapsackWeights m) = C.card := by
-  simp [unitWeightKnapsackWeights]
+  change C.sum (fun _ => (1 : ℕ)) = C.card
+  exact (Finset.card_eq_sum_ones C).symm
 
 /-- For positive `m`, the minimal covers of the unit-weight family are exactly
 the finsets with cardinality `m`. -/
@@ -79,7 +80,7 @@ theorem minimalUnitWeightKnapsackCovers_card
         ((Finset.univ : Finset (Fin (2 * m))).powersetCard m :
           Set (Finset (Fin (2 * m)))) := by
     ext C
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_powersetCard,
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_powersetCard,
       Finset.subset_univ, true_and,
       minimalUnitWeightKnapsackCover_iff_card m hm]
   rw [hCovers, Set.ncard_coe_finset, Finset.card_powersetCard,

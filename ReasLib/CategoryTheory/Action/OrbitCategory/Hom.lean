@@ -75,8 +75,10 @@ theorem orbitCategoryHomOfFixedPoint_orbitCategoryHomEvalOne (H K : O(G))
   calc
     (orbitCategoryHomOfFixedPoint H K (orbitCategoryHomEvalOne H K α)).toFun (g : G ⧸ H)
         = g • α.toFun ((1 : G) : G ⧸ H) := by
-          simp [orbitCategoryHomOfFixedPoint, orbitCategoryHomEvalOne,
-            Subgroup.quotientMapOfLE_apply_mk, MulAction.ofQuotientStabilizer_mk]
+          let x := orbitCategoryHomEvalOne H K α
+          exact (congrArg (MulAction.ofQuotientStabilizer G (x : G ⧸ K))
+            (Subgroup.quotientMapOfLE_apply_mk (fixed_points_le_stabilizer_quotient H K x) g)).trans
+              (MulAction.ofQuotientStabilizer_mk G (x : G ⧸ K) g)
     -- Equivariance rewrites the original morphism on `gH` using its value on `1H`.
     _ = α.toFun (g • ((1 : G) : G ⧸ H)) := by
           exact (α.map_smul' g (((1 : G) : G ⧸ H))).symm

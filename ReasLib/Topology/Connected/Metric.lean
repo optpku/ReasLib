@@ -18,11 +18,11 @@ def Metric.IsConnectedSpace (X : Type*) [MetricSpace X] : Prop :=
 
 /-- A subset is connected when its subtype with the induced metric is connected. -/
 def Metric.IsConnectedSubset (X : Type*) [MetricSpace X] (Y : Set X) : Prop :=
-  Metric.IsConnectedSpace (Subtype Y)
+  Metric.IsConnectedSpace ↥Y
 
 /-- A subset is disconnected when its subtype with the induced metric is disconnected. -/
 def Metric.IsDisconnectedSubset (X : Type*) [MetricSpace X] (Y : Set X) : Prop :=
-  Metric.IsDisconnectedSpace (Subtype Y)
+  Metric.IsDisconnectedSpace ↥Y
 
 /-- Connectedness defined by nonemptiness and absence of an open separation is equivalent to connectedness of the universal set. -/
 lemma Metric.isConnectedSpace_iff_isConnected_univ
@@ -55,18 +55,18 @@ lemma Metric.isConnectedSubset_iff_isConnected (X : Type*) [MetricSpace X]
     (E : Set X) : Metric.IsConnectedSubset X E ↔ IsConnected E := by
   constructor
   · intro hconn
-    have hconn' : IsConnected (Set.univ : Set (Subtype E)) :=
-      (Metric.isConnectedSpace_iff_isConnected_univ (Y := Subtype E)).1 hconn
+    have hconn' : IsConnected (Set.univ : Set ↥E) :=
+      (Metric.isConnectedSpace_iff_isConnected_univ (Y := ↥E)).1 hconn
     have hcs : ConnectedSpace E :=
       (connectedSpace_iff_univ (α := E)).2 hconn'
     exact (isConnected_iff_connectedSpace (s := E)).2 hcs
   · intro hconn
     have hcs : ConnectedSpace E :=
       (isConnected_iff_connectedSpace (s := E)).1 hconn
-    have hconn' : IsConnected (Set.univ : Set (Subtype E)) :=
+    have hconn' : IsConnected (Set.univ : Set ↥E) :=
       (connectedSpace_iff_univ (α := E)).1 hcs
     exact
-      (Metric.isConnectedSpace_iff_isConnected_univ (Y := Subtype E)).2 hconn'
+      (Metric.isConnectedSpace_iff_isConnected_univ (Y := ↥E)).2 hconn'
 
 /-- The image of a connected subset under a continuous map between metric spaces is connected. -/
 theorem Metric.isConnectedSubset_image {X Y : Type*} [MetricSpace X] [MetricSpace Y]
@@ -110,16 +110,16 @@ theorem Metric.isDisconnectedSubset_of_two_points_of_discreteMetric {X : Type*} 
     Metric.IsDisconnectedSubset X E := by
   classical
   rcases hE with ⟨x, hxE, y, hyE, hxy⟩
-  let a : Subtype E := ⟨x, hxE⟩
-  let b : Subtype E := ⟨y, hyE⟩
-  let V : Set (Subtype E) := {a}
-  let W : Set (Subtype E) := Vᶜ
+  let a : ↥E := ⟨x, hxE⟩
+  let b : ↥E := ⟨y, hyE⟩
+  let V : Set ↥E := {a}
+  let W : Set ↥E := Vᶜ
   refine ⟨V, W, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have hVopen : IsOpen ({a} : Set (Subtype E)) :=
+  · have hVopen : IsOpen ({a} : Set ↥E) :=
       isOpen_singleton_subtype_of_discreteMetric (hdisc := hdisc) (E := E) a
     simpa [V] using hVopen
   · have hVclosed : IsClosed V := by
-      simpa [V] using (isClosed_singleton : IsClosed ({a} : Set (Subtype E)))
+      simpa [V] using (isClosed_singleton : IsClosed ({a} : Set ↥E))
     simpa [W] using (isOpen_compl_iff).2 hVclosed
   · refine ⟨a, ?_⟩
     simp [V]

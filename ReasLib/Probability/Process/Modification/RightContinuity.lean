@@ -67,7 +67,7 @@ theorem areIndistinguishable_of_aeEq_on_countable_right_dense
       (fun s : S ↦ hXY s.1 s.2) hS.to_subtype
   obtain ⟨N, _, hN_zero, hN_eq⟩ := eqOn_of_areIndistinguishable_subtype μ X Y S hInd
   have hN_ae : ∀ᵐ ω ∂μ, ω ∉ N := by
-    simpa only [ae_iff, not_not, Set.setOf_mem_eq] using hN_zero
+    simpa only [ae_iff, not_not, ofPred_mem_eq] using hN_zero
   have hPath : ∀ᵐ ω ∂μ, ∀ t : I, X t ω = Y t ω := by
     filter_upwards [hX_rc, hY_rc, hN_ae] with ω hX hY hω t
     have htEq := eqAt_of_eqOnDenseRight_of_continuousWithinAt (hDense t) (hX t) (hY t)

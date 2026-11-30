@@ -73,12 +73,12 @@ private theorem abs_tsum_rationalTimeUpperTail_le_norm (a : L1Seq) (n : ℕ) :
   rw [← Real.norm_eq_abs]
   refine tsum_of_norm_bounded hAbs (fun m ↦ ?_)
   by_cases hnm : n < m
-  · rw [if_pos hnm, Real.norm_eq_abs, abs_mul,
+  · rw [ite_eq_left hnm, Real.norm_eq_abs, abs_mul,
       abs_of_nonneg (le_min (rationalTime_mem_Ioo n).1.le
         (rationalTime_mem_Ioo m).1.le)]
     exact mul_le_of_le_one_left (abs_nonneg (a m))
       ((min_le_left _ _).trans (rationalTime_mem_Ioo n).2.le)
-  · simp only [if_neg hnm, norm_zero, abs_nonneg]
+  · simp only [ite_eq_right hnm, norm_zero, abs_nonneg]
 
 /-- The absolute values of the outer strict-upper terms of the rational-time quadratic
 series associated with an `L1Seq` are summable. -/

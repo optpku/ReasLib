@@ -91,7 +91,7 @@ theorem setLIntegral_sum_mul_indicator {X : Type*} [MeasurableSpace X]
               (a k : ENNReal) * Set.indicator (E k) (fun _ => (1 : ENNReal)) x
                 ∂μ := by
                   simpa using
-                    (MeasureTheory.lintegral_finset_sum
+                    (lintegral_finsetSum
                       (s := Finset.univ)
                       (f := fun k x =>
                         (a k : ENNReal) *

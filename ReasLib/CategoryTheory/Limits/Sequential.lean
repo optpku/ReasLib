@@ -499,7 +499,7 @@ theorem telescopeMap_shortExact [HasExactColimitsOfShape ℕ C] (K : ℕ ⥤ C)
         apply colimit.hom_ext
         intro n
         have h := congrArg (fun g ↦ Sigma.ι K.obj n ≫ g) hm
-        simpa [Category.assoc, Sigma.ι_desc, c] using h
+        simpa [Category.assoc, Sigma.ι_comp_desc, c] using h
     letI : ∀ n, Mono ((FinitePrefix.stageNatTrans K).app n) :=
       fun n ↦ FinitePrefix.stageMono K n
     letI : Mono (FinitePrefix.stageNatTrans K) := NatTrans.mono_of_mono_app _

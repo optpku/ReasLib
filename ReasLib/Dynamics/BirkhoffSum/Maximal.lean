@@ -72,8 +72,8 @@ lemma maxBirkhoffSum_le_add_comp_of_pos {τ : Ω → Ω} {X0 : Ω → ℝ} {n : 
           birkhoffSum τ X0 (n + 1) ω ≤
             X0 ω + maxBirkhoffSum τ X0 (n + 1) (τ ω) := by
         calc
-          birkhoffSum τ X0 (n + 1) ω = X0 ω + birkhoffSum τ X0 n (τ ω) := by
-            rw [birkhoffSum_succ']
+          birkhoffSum τ X0 (n + 1) ω = X0 ω + birkhoffSum τ X0 n (τ ω) :=
+            birkhoffSum_succ_apply' τ X0 n ω
           _ ≤ X0 ω + maxBirkhoffSum τ X0 n (τ ω) := by
             gcongr
             exact birkhoffSum_le_maxBirkhoffSum (τ := τ) (X0 := X0) (k := n)

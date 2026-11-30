@@ -105,7 +105,7 @@ theorem card_cutEdgeSet_singleton_eq_degree (v : V)
     Fintype.card (G.cutEdgeSet ({v} : Set V)) = G.degree v := by
   classical
   let e : G.cutEdgeSet ({v} : Set V) ≃ G.neighborSet v :=
-    (Equiv.setCongr (cutEdgeSet_singleton_eq_incidenceSet G v)).trans
+    (Set.equivOfEq (cutEdgeSet_singleton_eq_incidenceSet G v)).trans
       (G.incidenceSetEquivNeighborSet v)
   exact (Fintype.card_congr e).trans (G.card_neighborSet_eq_degree v)
 

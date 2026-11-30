@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Data.Finsupp.Weight
-public import Mathlib.Data.Nat.Lattice
+public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.CrossRefAttribute

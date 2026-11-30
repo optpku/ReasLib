@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Analysis.Convex.PolyhedralExtremeRay
@@ -58,21 +58,30 @@ opposite row blocks `Bᵀ` and `-Bᵀ`, and its nonnegativity inequalities by ne
 coordinate rows. -/
 theorem projectionCone_isPolyhedral {m p : ℕ} (B : Matrix (Fin m) (Fin p) ℝ) :
     is_polyhedral_cone B.projectionCone := by
-  let M : Matrix (Fin (p + (p + m))) (Fin m) ℝ :=
-    Fin.addCases Bᵀ (Fin.addCases (-Bᵀ) fun i : Fin m ↦ -Pi.single i (1 : ℝ))
+  let coordRows : Fin m → Fin m → ℝ := fun i ↦ -Pi.single i (1 : ℝ)
+  let tailRows : Fin (p + m) → Fin m → ℝ := Fin.append (-Bᵀ) coordRows
+  let M : Matrix (Fin (p + (p + m))) (Fin m) ℝ := Fin.append Bᵀ tailRows
   refine is_polyhedral_cone_iff.mpr ⟨p + (p + m), M, ?_⟩
   ext u
   have hpos (j : Fin p) : (M *ᵥ u) (Fin.castAdd (p + m) j) = (u ᵥ* B) j := by
     rw [← mulVec_transpose]
-    simp [M, mulVec, Fin.addCases_left]
+    change M (Fin.castAdd (p + m) j) ⬝ᵥ u = Bᵀ j ⬝ᵥ u
+    exact congrArg (fun row ↦ row ⬝ᵥ u) (Fin.append_left Bᵀ tailRows j)
   have hneg (j : Fin p) : (M *ᵥ u) (Fin.natAdd p (Fin.castAdd m j)) = -((u ᵥ* B) j) := by
     calc
-      _ = ((-Bᵀ) *ᵥ u) j := by simp [M, mulVec, Fin.addCases_left, Fin.addCases_right]
+      _ = ((-Bᵀ) *ᵥ u) j := by
+        change M (Fin.natAdd p (Fin.castAdd m j)) ⬝ᵥ u = (-Bᵀ) j ⬝ᵥ u
+        exact congrArg (fun row ↦ row ⬝ᵥ u)
+          ((Fin.append_right Bᵀ tailRows (Fin.castAdd m j)).trans
+            (Fin.append_left (-Bᵀ) coordRows j))
       _ = _ := by rw [neg_mulVec, mulVec_transpose, Pi.neg_apply]
   have hcoord (i : Fin m) : (M *ᵥ u) (Fin.natAdd p (Fin.natAdd p i)) = -u i := by
     calc
       _ = (fun j ↦ -Pi.single i (1 : ℝ) j) ⬝ᵥ u := by
-        simp [M, mulVec, Fin.addCases_right]
+        change M (Fin.natAdd p (Fin.natAdd p i)) ⬝ᵥ u = (-Pi.single i (1 : ℝ)) ⬝ᵥ u
+        exact congrArg (fun row ↦ row ⬝ᵥ u)
+          ((Fin.append_right Bᵀ tailRows (Fin.natAdd p i)).trans
+            (Fin.append_right (-Bᵀ) coordRows i))
       _ = _ := neg_single_one_dotProduct u i
   change u ∈ B.projectionCone ↔ M *ᵥ u ≤ 0
   rw [mem_projectionCone_iff]

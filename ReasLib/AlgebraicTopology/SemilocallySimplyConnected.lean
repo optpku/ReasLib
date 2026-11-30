@@ -36,23 +36,25 @@ theorem ContinuousMap.Nullhomotopic.fundamentalGroup_map_eq_one
   let η : FundamentalGroupoid.map f ⟶ FundamentalGroupoid.map (ContinuousMap.const X y) :=
     homotopicMapsNatIso H.some
   ext p
-  refine Quotient.inductionOn p fun γ ↦ ?_
-  change (FundamentalGroupoid.map f).map (.mk γ) = 𝟙 (FundamentalGroupoid.mk (f x))
+  change (FundamentalGroupoid.map f).map p.toArrow = 𝟙 (FundamentalGroupoid.mk (f x))
+  obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective p.toPath
+  let q : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x :=
+    Path.Homotopic.Quotient.mk γ
+  rw [show p.toArrow = q from hγ.symm]
   let e : FundamentalGroupoid.mk (f x) ≅ FundamentalGroupoid.mk y :=
-    asIso (η.app (FundamentalGroupoid.mk x))
-  have hη := η.naturality (.mk γ)
+    (Groupoid.isoEquivHom (C := FundamentalGroupoid Y) _ _).symm
+      (η.app (FundamentalGroupoid.mk x))
+  have hη := η.naturality q
   have hconst :
-      (FundamentalGroupoid.map (ContinuousMap.const X y)).map (.mk γ) =
+      (FundamentalGroupoid.map (ContinuousMap.const X y)).map q =
         𝟙 (FundamentalGroupoid.mk y) := by
     change ⟦γ.map (ContinuousMap.const X y).continuous⟧ = ⟦Path.refl y⟧
-    congr
-    ext t
     rfl
-  have hη' : (FundamentalGroupoid.map f).map (.mk γ) ≫ e.hom = e.hom := by
-    exact hη.trans (by rw [hconst]; exact CategoryTheory.Category.comp_id _)
-  have hid : 𝟙 (FundamentalGroupoid.mk (f x)) ≫ e.hom = e.hom :=
-    CategoryTheory.Category.id_comp _
-  exact (CategoryTheory.cancel_mono e.hom).1 (hη'.trans hid.symm)
+  have hη' : (FundamentalGroupoid.map f).map q ≫ e.hom = e.hom := by
+    have hcomp := congrArg
+      (fun k : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y ↦ e.hom ≫ k) hconst
+    exact Eq.trans hη (Eq.trans hcomp (CategoryTheory.Category.comp_id e.hom))
+  exact (e.eq_comp_inv.mpr hη').trans e.hom_inv_id
 
 /-- Locally contractible spaces are semilocally simply connected. -/
 theorem LocallyContractibleSpace.semilocallySimplyConnectedSpace
@@ -84,14 +86,4 @@ instance instSemilocallySimplyConnectedSpaceOfSimplyConnectedSpace
     [SimplyConnectedSpace B] : SemilocallySimplyConnectedSpace B where
   trivial_fundamentalGroup_map b := by
     refine ⟨⊤, ?_⟩
-    ext p
-    refine Quotient.inductionOn p ?_
-    intro γ
-    change fromPath (.mk (γ.map continuous_subtype_val)) = 1
-    rw [show (1 : FundamentalGroup B b) = fromPath (.mk (Path.refl b)) by rfl]
-    suffices h :
-        (.mk (γ.map continuous_subtype_val) : Path.Homotopic.Quotient b b) =
-          .mk (Path.refl b) by
-      simpa using congrArg fromPath h
-    exact eq.2 <| SimplyConnectedSpace.paths_homotopic
-      (γ.map continuous_subtype_val) (Path.refl b)
+    exact MonoidHom.ext fun _ ↦ Subsingleton.elim _ _

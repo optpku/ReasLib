@@ -116,28 +116,36 @@ theorem coaction_coassoc :
         (LinearMap.id : LaurentPolynomial (ULift.{u} ℤ) →ₗ[ULift.{u} ℤ]
           LaurentPolynomial (ULift.{u} ℤ))
         (coaction 𝒜).toLinearMap).comp (coaction 𝒜).toLinearMap := by
-  apply LinearMap.ext
-  refine DirectSum.Decomposition.inductionOn 𝒜 ?_ ?_ ?_
-  · simp only [map_zero]
-  · intro n f
-    change (TensorProduct.assoc (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
-      (LaurentPolynomial (ULift.{u} ℤ)) A)
-        ((TensorProduct.map
-          (Bialgebra.comulAlgHom
-            (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))).toLinearMap
-          (LinearMap.id : A →ₗ[ULift.{u} ℤ] A)) (coaction 𝒜 (f : A))) =
-      (TensorProduct.map
-        (LinearMap.id : LaurentPolynomial (ULift.{u} ℤ) →ₗ[ULift.{u} ℤ]
-          LaurentPolynomial (ULift.{u} ℤ))
-        (coaction 𝒜).toLinearMap) (coaction 𝒜 (f : A))
-    rw [coaction_apply_of_mem 𝒜 n f f.property]
-    simp only [TensorProduct.map_tmul, AlgHom.toLinearMap_apply,
-      Bialgebra.comulAlgHom_apply, LaurentPolynomial.comul_T, LinearMap.id_apply,
-      TensorProduct.assoc_tmul, coaction_apply_of_mem 𝒜 n f f.property]
-    -- The tensor-product module instances agree definitionally.
-    rfl
-  · intro f g hf hg
-    simpa only [map_add] using congrArg₂ (· + ·) hf hg
+  have ext_of_homogeneous {B : Type u} [AddCommMonoid B] [Module (ULift.{u} ℤ) B]
+      {lhs rhs : A →ₗ[ULift.{u} ℤ] B}
+      (h : ∀ (n : ℤ) (f : 𝒜 n), lhs f = rhs f) : lhs = rhs := by
+    apply LinearMap.ext
+    refine DirectSum.Decomposition.inductionOn 𝒜 (motive := fun f => lhs f = rhs f)
+      ?_ (fun {n} f => h n f) ?_
+    · exact lhs.map_zero.trans rhs.map_zero.symm
+    · intro f g hf hg
+      calc
+        lhs (f + g) = lhs f + lhs g := lhs.map_add f g
+        _ = rhs f + rhs g := congrArg₂ (· + ·) hf hg
+        _ = rhs (f + g) := (rhs.map_add f g).symm
+  apply ext_of_homogeneous
+  intro n f
+  change (TensorProduct.assoc (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
+    (LaurentPolynomial (ULift.{u} ℤ)) A)
+      ((TensorProduct.map
+        (Bialgebra.comulAlgHom
+          (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))).toLinearMap
+        (LinearMap.id : A →ₗ[ULift.{u} ℤ] A)) (coaction 𝒜 (f : A))) =
+    (TensorProduct.map
+      (LinearMap.id : LaurentPolynomial (ULift.{u} ℤ) →ₗ[ULift.{u} ℤ]
+        LaurentPolynomial (ULift.{u} ℤ))
+      (coaction 𝒜).toLinearMap) (coaction 𝒜 (f : A))
+  rw [coaction_apply_of_mem 𝒜 n f f.property]
+  simp only [TensorProduct.map_tmul, AlgHom.toLinearMap_apply,
+    Bialgebra.comulAlgHom_apply, LaurentPolynomial.comul_T, LinearMap.id_apply,
+    TensorProduct.assoc_tmul, coaction_apply_of_mem 𝒜 n f f.property]
+  -- The tensor-product module instances agree definitionally.
+  rfl
 
 /-- The coordinate-ring map of the projection from `Gₘ × Spec A` to `Spec A`. -/
 def projectionRingHom (A : Type u) [CommRing A] :

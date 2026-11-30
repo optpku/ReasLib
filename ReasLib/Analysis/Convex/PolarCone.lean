@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -221,7 +221,7 @@ lemma mem_polarCone_polar_iff (K : Set E) (x : E) :
     have : 0 ≤
         ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip φ x := hx' hφmem
     have : 0 ≤ -(φ x) := by
-      simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+      simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using this
     exact (neg_nonneg).1 this
   · intro hx
     refine (PointedCone.mem_dual (p :=
@@ -232,7 +232,7 @@ lemma mem_polarCone_polar_iff (K : Set E) (x : E) :
       (mem_polarCone_iff (E := E) (K := K) (φ := φ)).1 hφ
     have hxle : φ x ≤ 0 := hx φ hφ'
     have : 0 ≤ -(φ x) := (neg_nonneg).2 hxle
-    simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+    simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using this
 
 
 /-- `polarCone K` is an intersection of pointwise half-spaces. -/
@@ -287,7 +287,7 @@ lemma mem_dual_neg_flip_eval_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
       simpa [PointedCone.mem_dual] using hx
     have : 0 ≤ ((-LinearMap.applyₗ (R := ℝ) (M := E) (M₂ := ℝ))).flip φ x := hx' hφ
     have : 0 ≤ -(φ x) := by
-      simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+      simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using this
     exact (neg_nonneg).1 this
   · intro hx
     refine
@@ -297,6 +297,6 @@ lemma mem_dual_neg_flip_eval_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
     intro φ hφ
     have hxle : φ x ≤ 0 := hx φ hφ
     have : 0 ≤ -(φ x) := (neg_nonneg).2 hxle
-    simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+    simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using this
 
 end PointedCone

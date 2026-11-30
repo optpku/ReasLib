@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Convex.Function
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 
 public section

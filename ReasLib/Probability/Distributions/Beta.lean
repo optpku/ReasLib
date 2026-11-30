@@ -77,13 +77,13 @@ private lemma betaPDF_toReal_mul_pow
           0 ≤ (1 / beta r s) * x ^ (r - 1) * (1 - x) ^ (s - 1) :=
         by
           have hpos := (betaPDFReal_pos hx_pos hx_lt hr hs).le
-          rw [betaPDFReal, if_pos hmem] at hpos
+          rw [betaPDFReal, ite_eq_left hmem] at hpos
           exact hpos
       have h_shifted :
           0 ≤ (1 / beta (r + n) s) * x ^ (r + n - 1) * (1 - x) ^ (s - 1) :=
         by
           have hpos := (betaPDFReal_pos hx_pos hx_lt hrn hs).le
-          rw [betaPDFReal, if_pos hmem] at hpos
+          rw [betaPDFReal, ite_eq_left hmem] at hpos
           exact hpos
       have hconst :
           (1 / beta r s) =

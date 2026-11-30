@@ -9,6 +9,7 @@ module
 public import ReasLib.AlgebraicGeometry.BivariantClass.ComponentRestriction
 public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Reindex
 public import Mathlib.Algebra.DirectSum.Ring
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
 @[expose] public section
 
@@ -25,8 +26,9 @@ namespace AlgebraicGeometry.BivariantClass
 theorem locallyOfFiniteTypeBaseChangeToSource
     {S : Scheme.{u}} {Y Z Z' : Over S} (g : Y ⟶ Z) (h : Z' ⟶ Z)
     [LocallyOfFiniteType h.left] :
-    LocallyOfFiniteType (ComponentRestriction.baseChangeToSource g h).left :=
-  MorphismProperty.pullback_snd h.left g.left inferInstance
+    LocallyOfFiniteType (ComponentRestriction.baseChangeToSource g h).left := by
+  change LocallyOfFiniteType (pullback.snd h.left g.left)
+  infer_instance
 
 namespace Nonnegative
 

@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import ReasLib.AlgebraicGeometry.AffineSpace.RegularFunctions
 
@@ -371,7 +371,7 @@ theorem isRegular_univ_iff_mvPolynomial (φ : k → k) :
             MvPolynomial.eval x q = 0
         rw [hI]
         have hzero := Set.ext_iff.mp (zeroSet_map_toMvPolynomial I) x
-        simpa only [Set.mem_sdiff, Set.mem_univ, Set.mem_setOf_eq, true_and] using
+        simpa only [Set.mem_sdiff, Set.mem_univ, Set.mem_ofPred_eq, true_and] using
           not_congr hzero
       · intro x hx
         simpa only [MvPolynomial.eval_toMvPolynomial] using hg (x 0) hx
@@ -396,7 +396,7 @@ theorem isRegular_univ_iff_mvPolynomial (φ : k → k) :
         rw [hJ]
         have hzero := Set.ext_iff.mp (zeroSet_comap_uniqueAlgEquiv J) a
         simpa only [Set.mem_sdiff, Set.mem_univ, MvPolynomial.mem_zeroLocus_iff,
-          MvPolynomial.aeval_eq_eval, Set.mem_setOf_eq, true_and] using
+          MvPolynomial.aeval_eq_eval, Set.mem_ofPred_eq, true_and] using
             (not_congr hzero).symm
       · intro a ha
         change ((MvPolynomial.uniqueAlgEquiv k (Fin 1)) g).eval

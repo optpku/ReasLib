@@ -30,29 +30,29 @@ public theorem Summable.tsum_prod_split_triangles
   have hdiag : Summable (fun p : ℕ × ℕ ↦ if p.1 = p.2 then f p else 0) := by
     refine hf.summable_of_eq_zero_or_self fun p ↦ ?_
     by_cases h : p.1 = p.2
-    · exact Or.inr (if_pos h)
-    · exact Or.inl (if_neg h)
+    · exact Or.inr (ite_eq_left h)
+    · exact Or.inl (ite_eq_right h)
   have hupper : Summable (fun p : ℕ × ℕ ↦ if p.1 < p.2 then f p else 0) := by
     refine hf.summable_of_eq_zero_or_self fun p ↦ ?_
     by_cases h : p.1 < p.2
-    · exact Or.inr (if_pos h)
-    · exact Or.inl (if_neg h)
+    · exact Or.inr (ite_eq_left h)
+    · exact Or.inl (ite_eq_right h)
   have hlower : Summable (fun p : ℕ × ℕ ↦ if p.2 < p.1 then f p else 0) := by
     refine hf.summable_of_eq_zero_or_self fun p ↦ ?_
     by_cases h : p.2 < p.1
-    · exact Or.inr (if_pos h)
-    · exact Or.inl (if_neg h)
+    · exact Or.inr (ite_eq_left h)
+    · exact Or.inl (ite_eq_right h)
   -- Trichotomy places each pair in exactly one of the three regions.
   have hsplit (p : ℕ × ℕ) :
       f p = (if p.1 = p.2 then f p else 0) +
         (if p.1 < p.2 then f p else 0) +
           (if p.2 < p.1 then f p else 0) := by
     rcases lt_trichotomy p.1 p.2 with h | h | h
-    · simp only [if_neg (ne_of_lt h), if_pos h,
-        if_neg (not_lt_of_ge (Nat.le_of_lt h)), zero_add, add_zero]
-    · simp only [h, lt_self_iff_false, if_false, if_true, add_zero]
-    · simp only [if_neg (Ne.symm (ne_of_lt h)),
-        if_neg (not_lt_of_ge (Nat.le_of_lt h)), if_pos h, zero_add]
+    · simp only [ite_eq_right (ne_of_lt h), ite_eq_left h,
+        ite_eq_right (not_lt_of_ge (Nat.le_of_lt h)), zero_add, add_zero]
+    · simp only [h, lt_self_iff_false, ite_false, ite_true, add_zero]
+    · simp only [ite_eq_right (Ne.symm (ne_of_lt h)),
+        ite_eq_right (not_lt_of_ge (Nat.le_of_lt h)), ite_eq_left h, zero_add]
   -- Fubini converts the restricted product sums to the target iterated sums.
   have hdiagSum :
       (∑' p : ℕ × ℕ, if p.1 = p.2 then f p else 0) = ∑' n, f (n, n) := by
@@ -112,8 +112,8 @@ public theorem Summable.tsum_lower_eq_upper_of_symm
       if m < n then f (n, m) else 0) := by
     refine hf.summable_of_eq_zero_or_self fun p ↦ ?_
     by_cases h : p.2 < p.1
-    · exact Or.inr (if_pos h)
-    · exact Or.inl (if_neg h)
+    · exact Or.inr (ite_eq_left h)
+    · exact Or.inl (ite_eq_right h)
   -- After swapping coordinates, symmetry turns the lower summand into the upper one.
   calc
     (∑' n, ∑' m, if m < n then f (n, m) else 0) =
@@ -121,8 +121,8 @@ public theorem Summable.tsum_lower_eq_upper_of_symm
     _ = ∑' n, ∑' m, if n < m then f (n, m) else 0 :=
       tsum_congr fun n ↦ tsum_congr fun m ↦ by
         by_cases h : n < m
-        · rw [if_pos h, if_pos h, h_symm m n]
-        · rw [if_neg h, if_neg h]
+        · rw [ite_eq_left h, ite_eq_left h, h_symm m n]
+        · rw [ite_eq_right h, ite_eq_right h]
 
 /-- A symmetric summable family on `ℕ × ℕ` has total sum equal to its diagonal sum plus
 twice its strict-upper triangular sum. -/

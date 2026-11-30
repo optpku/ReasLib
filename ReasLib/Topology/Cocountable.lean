@@ -2,7 +2,11 @@ module
 
 public import Mathlib.Topology.Constructions
 public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
 
 /-!
 # Cocountable topology
@@ -34,7 +38,7 @@ public lemma cocountable_isOpen_inter (X : Type u) (s t : Set X) :
     · left
       simp
     · right
-      simpa [Set.diff_inter] using hsCount.union htCount
+      simpa [Set.sdiff_inter] using hsCount.union htCount
 
 /-- Arbitrary unions of cocountable-open sets are cocountable-open. -/
 public lemma cocountable_isOpen_sUnion (X : Type u) (S : Set (Set X)) :

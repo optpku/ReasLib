@@ -8,7 +8,7 @@ module
 
 public import ReasLib.CategoryTheory.Functor.IndexedProduct.ConstHom
 public import Mathlib.CategoryTheory.Adjunction.Evaluation
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -176,10 +176,10 @@ private theorem rareJumpPerturbed_rowSumVariance_eq_two
         (RealRandomVariableArray.standardized Y hY_meas).rowSum (m - 1) ω
             = ∑ x ∈ Finset.range (m - 1 + 1), Y x ω * (Real.sqrt (m : ℝ))⁻¹ := by
                 rw [RealRandomVariableArray.rowSum_apply]
-                rw [← Fin.sum_univ_eq_sum_range
-                  (fun x : ℕ ↦ Y x ω * (Real.sqrt (m : ℝ))⁻¹) (m - 1 + 1)]
-                exact Finset.sum_congr rfl fun i _ ↦ by
-                  rw [RealRandomVariableArray.standardized_apply, hsqrt, div_eq_mul_inv]
+                change (∑ i : Fin (m - 1 + 1), Y i.1 ω / Real.sqrt (((m - 1 : ℕ) : ℝ) + 1)) = _
+                simpa only [hsqrt, div_eq_mul_inv] using
+                  (Fin.sum_univ_eq_sum_range
+                    (fun x : ℕ ↦ Y x ω * (Real.sqrt (m : ℝ))⁻¹) (m - 1 + 1))
         _ = ∑ x ∈ Finset.range m, Y x ω * (Real.sqrt (m : ℝ))⁻¹ := by
               simp [hpredNat]
         _ = (Real.sqrt (m : ℝ))⁻¹ * ∑ x ∈ Finset.range m, Y x ω := by
@@ -511,7 +511,7 @@ private theorem rareJumpPerturbedSupportEventIndicatorLowerBound
   change ((k + 1 : ℝ) ^ (2 : ℕ)) / (4 * n) ≤
     ite (((1 / 32 : ℝ) < ((Y k ω + Z k ω) / Real.sqrt (n : ℝ)) ^ (2 : ℕ)))
       (((Y k ω + Z k ω) / Real.sqrt (n : ℝ)) ^ (2 : ℕ)) 0
-  rw [if_pos hthreshold]
+  rw [ite_eq_left hthreshold]
   exact hc_lt.le
 
 /-- Each summand in the middle half of a row contributes at least

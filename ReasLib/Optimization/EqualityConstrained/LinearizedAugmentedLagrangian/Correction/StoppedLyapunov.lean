@@ -288,7 +288,7 @@ theorem canonical_initial_step_bound
     (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
     (hK : 1 ≤ K) (omega : Ω) :
     activeBaseStepIntegrand attempt 0 omega ≤ (params.delta : ℝ) ^ 2 := by
-  rw [activeBaseStepIntegrand, dif_pos (by omega : 0 < K)]
+  rw [activeBaseStepIntegrand, dite_eq_left (by omega : 0 < K)]
   have hstep := norm_stoppedBaseStep_le attempt 0 omega
   exact (sq_le_sq₀ (norm_nonneg _) (NNReal.coe_nonneg params.delta)).2 hstep
 
@@ -366,9 +366,9 @@ theorem initialStepBound_nonneg_of_attempt
     have hnotactive : ¬ StoppedAttempt.activeAt attempt k omega := by
       rw [activeAt_iff_lt_canonicalPrefixLength attempt omega k hkK]
       exact Nat.not_lt_of_ge hkPrefix
-    rw [activeBaseStepIntegrand, dif_pos hkK]
+    rw [activeBaseStepIntegrand, dite_eq_left hkK]
     unfold StoppedAttempt.baseStep
-    rw [dif_pos hkK]
+    rw [dite_eq_left hkK]
     cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hkK⟩ omega with
     | inl u => simp [hstate]
     | inr a =>
@@ -384,7 +384,7 @@ theorem initialStepBound_nonneg_of_attempt
     have hnotactive : ¬ StoppedAttempt.activeAt attempt k omega := by
       rw [activeAt_iff_lt_canonicalPrefixLength attempt omega k hkK]
       exact Nat.not_lt_of_ge hkPrefix
-    rw [activeGradientErrorIntegrand, dif_pos hkK]
+    rw [activeGradientErrorIntegrand, dite_eq_left hkK]
     cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hkK⟩ omega with
     | inl u => simp [hstate]
     | inr a =>

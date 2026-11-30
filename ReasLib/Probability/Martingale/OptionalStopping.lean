@@ -62,6 +62,8 @@ theorem supermartingale_condExp_stoppedValue_le_of_le_of_bounded
   have hσ_le : ∀ ω, σ ω ≤ N := fun ω ↦ (hστ ω).trans (hτ_le ω)
   have hAσ_int : Integrable (stoppedValue A σ) μ := by
     exact integrable_stoppedValue ℕ hσ hA_int hσ_le
+  letI : SigmaFinite (μ.trim hσ.measurableSpace_le) :=
+    IsStoppingTime.sigmaFinite_stopping_time (μ := μ) hσ
   have hM_stop :
       μ[stoppedValue M τ | hσ.measurableSpace] =ᵐ[μ] stoppedValue M σ :=
     (hM.stoppedValue_ae_eq_condExp_of_le hτ hσ hστ hτ_le).symm
@@ -136,6 +138,8 @@ theorem Martingale.stoppedValue_of_monotone_bounded {X : ℕ → Ω → ℝ}
   intro m n hmn
   obtain ⟨T, hT⟩ := hbdd n
   rw [Filtration.ofStoppingTimes_apply]
+  letI : SigmaFinite (μ.trim (hτ m).measurableSpace_le) :=
+    IsStoppingTime.sigmaFinite_stopping_time (μ := μ) (hτ m)
   exact (hX.stoppedValue_ae_eq_condExp_of_le (hτ n) (hτ m) (hmono hmn) hT).symm
 
 /-- Sampling a real-valued submartingale along an increasing sequence of bounded stopping
@@ -343,6 +347,8 @@ private theorem setIntegral_stoppedValue_trunc_le
       ∫ ω in t, stoppedValue X τm ω ∂μ ≤ ∫ ω in t, stoppedValue X σn ω ∂μ := by
     -- Integrating the conditional-expectation inequality over a `σ ∧ n`-measurable set removes
     -- the conditional expectation from the left-hand side.
+    letI : SigmaFinite (μ.trim hσn.measurableSpace_le) :=
+      IsStoppingTime.sigmaFinite_stopping_time (μ := μ) hσn
     rw [← MeasureTheory.setIntegral_condExp hσn.measurableSpace_le hτm_int ht_hσn]
     exact MeasureTheory.setIntegral_mono_ae
       integrable_condExp.integrableOn hσn_int.integrableOn hbounded
@@ -559,6 +565,8 @@ theorem Supermartingale.integrable_stoppedValue_and_condExp_le_of_nonneg
     exact hσ_measurable.stronglyMeasurable
   have hcond_le :
       μ[stoppedValue X τ | hσ.measurableSpace] ≤ᵐ[μ] stoppedValue X σ := by
+    letI : SigmaFinite (μ.trim hσ.measurableSpace_le) :=
+      IsStoppingTime.sigmaFinite_stopping_time (μ := μ) hσ
     have hdiff_trim :
         0 ≤ᵐ[μ.trim hσ.measurableSpace_le]
           fun ω ↦ stoppedValue X σ ω - μ[stoppedValue X τ | hσ.measurableSpace] ω := by

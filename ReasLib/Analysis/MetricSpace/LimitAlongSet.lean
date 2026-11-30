@@ -552,7 +552,7 @@ lemma accPt_principal_iff_exists_seq_tendsto
     AccPt c (𝓟 S) ↔ ∃ u : ℕ → X,
       (∀ n, u n ∈ S ∧ u n ≠ c) ∧ Tendsto u atTop (𝓝 c) := by
   rw [accPt_principal_iff_mem_closure_diff, mem_closure_iff_seq_limit]
-  simp only [Set.mem_diff_singleton]
+  simp only [Set.mem_sdiff_singleton]
 
 /-- Every positive radius contains a point of the set different from its accumulation point. -/
 lemma exists_mem_near_accPt {S : Set ℝ} {c δ : ℝ}
@@ -560,14 +560,14 @@ lemma exists_mem_near_accPt {S : Set ℝ} {c δ : ℝ}
     ∃ x ∈ S, x ≠ c ∧ |x - c| < δ := by
   obtain ⟨x, hx, hd⟩ := Metric.mem_closure_iff.mp
     ((accPt_principal_iff_mem_closure_diff S c).mp hc) δ hδ
-  exact ⟨x, hx.1, Set.mem_diff_singleton.mp hx |>.2,
+  exact ⟨x, hx.1, Set.mem_sdiff_singleton.mp hx |>.2,
     by simpa [Real.dist_eq, abs_sub_comm] using hd⟩
 
 /-- A restricted ambient function has a nonvacuous subset limit precisely when the point is adherent and the ambient function converges along that subset. -/
 lemma isLimitAlong_restrict_iff_tendsto
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : X → Y) (c : X) (L : Y) :
-    IsLimitAlong E (E.restrict f) c L ↔
+    IsLimitAlong E (E.domRestrict f) c L ↔
       c ∈ closure E ∧ Tendsto f (𝓝[E] c) (𝓝 L) := by
   unfold IsLimitAlong
   rw [Metric.tendsto_nhdsWithin_nhds]
@@ -585,19 +585,19 @@ lemma isLimitAlong_restrict_iff_tendsto
 lemma IsLimitAlong.tendsto_restrict
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {E : Set X} {f : X → Y} {c : X} {L : Y}
-    (h : IsLimitAlong E (E.restrict f) c L) :
+    (h : IsLimitAlong E (E.domRestrict f) c L) :
     Tendsto f (𝓝[E] c) (𝓝 L) :=
   ((isLimitAlong_restrict_iff_tendsto E f c L).mp h).2
 
 /-- A punctured real subset limit consists exactly of accumulation and the strict epsilon–delta condition. -/
 lemma isLimitAlong_punctured_iff_epsdelta (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) :
-    IsLimitAlong (S \ {c}) ((S \ {c}).restrict f) c L ↔
+    IsLimitAlong (S \ {c}) ((S \ {c}).domRestrict f) c L ↔
       AccPt c (𝓟 S) ∧
         ∀ ⦃ε : ℝ⦄, 0 < ε → ∃ δ > 0,
           ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → |x - c| < δ → |f x - L| < ε := by
   rw [isLimitAlong_restrict_iff_tendsto,
     ← accPt_principal_iff_mem_closure_diff, Metric.tendsto_nhdsWithin_nhds]
-  simp only [Set.mem_diff_singleton, Real.dist_eq, and_imp]
+  simp only [Set.mem_sdiff_singleton, Real.dist_eq, and_imp]
 
 /-- A subset limit is equivalent to adherence and convergence along every sequence in the subset. -/
 lemma isLimitAlong_iff_sequence
@@ -851,7 +851,7 @@ lemma isLimitAlong_punctured_iff_of_local_agree
     (hA : (A \ {c}) ∩ Set.Ioo (c - α) (c + α) =
           (S \ {c}) ∩ Set.Ioo (c - α) (c + α))
     (_ : AccPt c (𝓟 S)) :
-    IsLimitAlong (S \ {c}) ((S \ {c}).restrict f) c L ↔ IsLimitAlong (A \ {c}) ((A \ {c}).restrict f) c L := by
+    IsLimitAlong (S \ {c}) ((S \ {c}).domRestrict f) c L ↔ IsLimitAlong (A \ {c}) ((A \ {c}).domRestrict f) c L := by
   rw [isLimitAlong_punctured_iff_epsdelta, isLimitAlong_punctured_iff_epsdelta]
   have h_cluster :
       AccPt c (𝓟 S) ↔ AccPt c (𝓟 A) :=
@@ -872,16 +872,16 @@ lemma isLimitAlong_punctured_iff_left_right {S : Set ℝ} {c L : ℝ} {f : ℝ �
     (hleft : AccPt c (𝓟 (S ∩ Set.Iio c)))
     (hright : AccPt c (𝓟 (S ∩ Set.Ioi c))) :
     AccPt c (𝓟 S) ∧
-      (IsLimitAlong (S \ {c}) ((S \ {c}).restrict f) c L ↔
-        IsLimitAlong (S ∩ Set.Iio c) ((S ∩ Set.Iio c).restrict f) c L ∧
-        IsLimitAlong (S ∩ Set.Ioi c) ((S ∩ Set.Ioi c).restrict f) c L) := by
+      (IsLimitAlong (S \ {c}) ((S \ {c}).domRestrict f) c L ↔
+        IsLimitAlong (S ∩ Set.Iio c) ((S ∩ Set.Iio c).domRestrict f) c L ∧
+        IsLimitAlong (S ∩ Set.Ioi c) ((S ∩ Set.Ioi c).domRestrict f) c L) := by
   have hl : c ∈ closure (S ∩ Set.Iio c) :=
-    closure_mono Set.diff_subset ((accPt_principal_iff_mem_closure_diff _ _).mp hleft)
+    closure_mono Set.sdiff_subset ((accPt_principal_iff_mem_closure_diff _ _).mp hleft)
   have hr : c ∈ closure (S ∩ Set.Ioi c) :=
-    closure_mono Set.diff_subset ((accPt_principal_iff_mem_closure_diff _ _).mp hright)
+    closure_mono Set.sdiff_subset ((accPt_principal_iff_mem_closure_diff _ _).mp hright)
   have heq : S \ {c} = (S ∩ Set.Iio c) ∪ (S ∩ Set.Ioi c) := by
     ext x
-    simp only [Set.mem_diff_singleton, Set.mem_union, Set.mem_inter_iff, Set.mem_Iio, Set.mem_Ioi]
+    simp only [Set.mem_sdiff_singleton, Set.mem_union, Set.mem_inter_iff, Set.mem_Iio, Set.mem_Ioi]
     constructor
     · rintro ⟨hs, hn⟩
       exact (lt_or_gt_of_ne hn).elim (fun h => Or.inl ⟨hs, h⟩) (fun h => Or.inr ⟨hs, h⟩)

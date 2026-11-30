@@ -64,24 +64,18 @@ theorem eq_diracProba_of_convPow_eq_diracProba
 the translation term accumulating linearly. -/
 theorem pow_map_affine
     (μ : ProbabilityMeasure ℝ) (a c : ℝ) (n : ℕ+) :
-    (map μ (measurable_affineMap a c).aemeasurable) ^ (n : ℕ) =
-      map (μ ^ (n : ℕ)) (measurable_affineMap a ((n : ℝ) * c)).aemeasurable := by
+    (μ.map (fun x ↦ a * x + c)) ^ (n : ℕ) =
+      (μ ^ (n : ℕ)).map (fun x ↦ a * x + (n : ℝ) * c) := by
   apply ProbabilityMeasure.toMeasure_injective
   apply Measure.ext_of_charFun
   funext t
-  -- Decompose an affine map into a scaling followed by a translation.
   have hmap (ν : ProbabilityMeasure ℝ) (b : ℝ) :
-      charFun ((map ν (measurable_affineMap a b).aemeasurable : ProbabilityMeasure ℝ) :
-        Measure ℝ) t =
+      charFun (ν.map (fun x ↦ a * x + b) : Measure ℝ) t =
         charFun (ν : Measure ℝ) (a * t) * Complex.exp (↑(b * t) * Complex.I) := by
-    rw [ProbabilityMeasure.toMeasure_map]
-    rw [show (fun x : ℝ ↦ a * x + b) = (fun x : ℝ ↦ x + b) ∘ (fun x : ℝ ↦ a * x)
-      from rfl, ← Measure.map_map]
-    · rw [charFun_map_add_const, charFun_map_mul, Real.inner_apply]
-    all_goals fun_prop
-  rw [charFun_pow, hmap (μ ^ (n : ℕ)), charFun_pow]
-  change (charFun ((map μ (measurable_affineMap a c).aemeasurable :
-      ProbabilityMeasure ℝ) : Measure ℝ) t) ^ (n : ℕ) = _
+    simpa only [ProbabilityMeasure.toMeasure_map, Complex.ofReal_mul] using
+      (MeasureTheory.charFun_map_affine (ν : Measure ℝ) a b t)
+  rw [charFun_pow, hmap (μ ^ (n : ℕ)) ((n : ℝ) * c), charFun_pow]
+  change (charFun (μ.map (fun x ↦ a * x + c) : Measure ℝ) t) ^ (n : ℕ) = _
   rw [hmap μ c, mul_pow, ← Complex.exp_nat_mul]
   congr 2
   push_cast
@@ -92,24 +86,24 @@ inverting the scale and distributing the inverse translation across the `n` fact
 an explicit `n`th convolution root of the law. -/
 theorem map_affine_inv_pow_eq_self
     {μ : ProbabilityMeasure ℝ} {n : ℕ+} {a d : ℝ} (ha : 0 < a)
-    (hpow : μ ^ (n : ℕ) = map μ (measurable_affineMap a d).aemeasurable) :
+    (hpow : μ ^ (n : ℕ) = μ.map (fun x ↦ a * x + d)) :
     let ν : ProbabilityMeasure ℝ :=
-      map μ (measurable_affineMap a⁻¹ (-(a⁻¹ * d) / (n : ℝ))).aemeasurable
+      μ.map (fun x ↦ a⁻¹ * x + -(a⁻¹ * d) / (n : ℝ))
     ν ^ (n : ℕ) = μ := by
   let ν : ProbabilityMeasure ℝ :=
-    map μ (measurable_affineMap a⁻¹ (-(a⁻¹ * d) / (n : ℝ))).aemeasurable
+    μ.map (fun x ↦ a⁻¹ * x + -(a⁻¹ * d) / (n : ℝ))
   have ha_ne : a ≠ 0 := ne_of_gt ha
   have hn_ne : (n : ℝ) ≠ 0 := by
     exact_mod_cast n.ne_zero
   -- Transport the convolution power through the inverse affine map.
   calc
     ν ^ (n : ℕ)
-        = map (μ ^ (n : ℕ))
-            (measurable_affineMap a⁻¹ ((n : ℝ) * (-(a⁻¹ * d) / (n : ℝ)))).aemeasurable := by
-              simpa [ν] using
+        = (μ ^ (n : ℕ)).map
+            (fun x ↦ a⁻¹ * x + (n : ℝ) * (-(a⁻¹ * d) / (n : ℝ))) := by
+              simpa only [ν] using
                 pow_map_affine μ a⁻¹ (-(a⁻¹ * d) / (n : ℝ)) n
-    _ = map (map μ (measurable_affineMap a d).aemeasurable)
-          (measurable_affineMap a⁻¹ ((n : ℝ) * (-(a⁻¹ * d) / (n : ℝ)))).aemeasurable := by
+    _ = (μ.map (fun x ↦ a * x + d)).map
+          (fun x ↦ a⁻¹ * x + (n : ℝ) * (-(a⁻¹ * d) / (n : ℝ))) := by
             rw [hpow]
     _ = μ := by
           apply ProbabilityMeasure.toMeasure_injective
@@ -123,8 +117,7 @@ theorem map_affine_inv_pow_eq_self
                 fun x : ℝ ↦ a * x + d) = fun x : ℝ ↦ x := by
             funext x
             simp [Function.comp, div_eq_mul_inv]
-            field_simp [ha_ne, hn_ne]
-            ring
+            field_simp [ha_ne, hn_ne] <;> ring
           rw [hcomp]
           exact Measure.map_id (μ := (μ : Measure ℝ))
 
@@ -154,8 +147,7 @@ lemma pow_ne_diracProba
 
 /-- Reflect a real probability law across the origin. -/
 @[expose] noncomputable def reflectedLaw (ν : ProbabilityMeasure ℝ) : ProbabilityMeasure ℝ :=
-  ν.map ((measurable_const.mul measurable_id).aemeasurable :
-    AEMeasurable (fun x : ℝ ↦ (-1 : ℝ) * x) (ν : Measure ℝ))
+  ν.map (fun x ↦ (-1 : ℝ) * x)
 
 /-- Symmetrize a real probability law by convolving it with its
 reflection. -/
@@ -172,8 +164,8 @@ lemma charFun_reflectedLaw
   calc
     charFun (reflectedLaw ν : Measure ℝ) t
         = charFun (ν : Measure ℝ) ((-1 : ℝ) * t) := by
-            exact
-              (MeasureTheory.charFun_map_mul (μ := (ν : Measure ℝ)) (-1) t)
+            rw [reflectedLaw, ProbabilityMeasure.toMeasure_map]
+            exact MeasureTheory.charFun_map_mul (μ := (ν : Measure ℝ)) (-1) t
     _ = charFun (ν : Measure ℝ) (-t) := by simp
     _ = conj (charFun (ν : Measure ℝ) t) := MeasureTheory.charFun_neg t
 

@@ -6,7 +6,16 @@ Authors: Wanli Ma
 
 module
 
-public import Mathlib.MeasureTheory.Measure.MeasureSpace
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Filter
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Module
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
+public import Mathlib.MeasureTheory.Measure.Sum
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace MeasureTheory.Measure
 
@@ -16,7 +25,7 @@ public lemma exists_zeroMeasure_notMeasurableSet_of_not_isComplete
     (hIncomplete : ¬ μ.IsComplete) :
     ∃ E : Set α, μ E = 0 ∧ ¬ MeasurableSet E := by
   rw [MeasureTheory.Measure.isComplete_iff] at hIncomplete
-  push_neg at hIncomplete
+  push Not at hIncomplete
   rcases hIncomplete with ⟨E, hE_zero, hE_not_meas⟩
   exact ⟨E, hE_zero, hE_not_meas⟩
 
@@ -28,7 +37,7 @@ public lemma isCaratheodory_of_measure_eq_zero
     μ.toOuterMeasure.IsCaratheodory E := by
   intro T
   simpa [MeasureTheory.Measure.toOuterMeasure_apply] using
-    (MeasureTheory.measure_inter_add_diff₀ (μ := μ) T
+    (measure_inter_add_sdiff₀ (μ := μ) T
       (MeasureTheory.NullMeasurableSet.of_null hE_zero)).symm
 
 /-- A subset of a measure-zero set is Carathéodory measurable for the induced outer measure
@@ -149,7 +158,7 @@ lemma MeasureTheory.Measure.isCaratheodory_of_nullMeasurableSet
     μ.toOuterMeasure.IsCaratheodory E := by
   intro T
   simpa [MeasureTheory.Measure.toOuterMeasure_apply] using
-    (MeasureTheory.measure_inter_add_diff₀ (μ := μ) T hE).symm
+    (measure_inter_add_sdiff₀ (μ := μ) T hE).symm
 
 /-- For a complete measure, any non-measurable set cannot be
 almost-everywhere equal to a measurable set. -/

@@ -942,7 +942,7 @@ private theorem condDistrib_latitude_given_longitude_of_pair_law
   have h :
       condDistrib Φ Θ P =ᵐ[P.map Θ]
         Kernel.const ℝ meridianLatitudeMeasure := by
-    refine condDistrib_ae_eq_of_measure_eq_compProd Θ hΦ ?_
+    refine condDistrib_ae_eq_of_measure_eq_compProd hΘ.aemeasurable hΦ ?_
     rw [hΘΦ.map_eq, hΘ.map_eq, Measure.compProd_const]
   simpa [hΘ.map_eq] using h
 
@@ -995,7 +995,7 @@ private theorem condDistrib_longitude_given_latitude_of_pair_law
   have h :
       condDistrib Θ Φ P =ᵐ[P.map Φ]
         Kernel.const ℝ meridianLongitudeMeasure := by
-    refine condDistrib_ae_eq_of_measure_eq_compProd Φ hΘ ?_
+    refine condDistrib_ae_eq_of_measure_eq_compProd hΦ.aemeasurable hΘ ?_
     calc
       P.map (fun x ↦ (Φ x, Θ x))
           = (P.map (fun x ↦ (Θ x, Φ x))).map Prod.swap := by

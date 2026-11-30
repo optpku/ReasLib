@@ -209,7 +209,7 @@ lemma isClosedEmbedding_halfLine_toUniformOnFun :
       IsClosed
         {f : UniformOnFun NNReal ℝ {K : Set NNReal | IsCompact K} |
           Continuous (UniformOnFun.toFun {K : Set NNReal | IsCompact K} f)}
-    exact UniformOnFun.isClosed_setOf_continuous
+    exact UniformOnFun.isClosed_setOfPred_continuous
       (𝔖 := {K : Set NNReal | IsCompact K}) (β := ℝ)
       CompactlyCoherentSpace.isCoherentWith
 

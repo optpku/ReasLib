@@ -60,7 +60,7 @@ lemma cyclicRightShift_eq_fourierDiagonal
       · intro x hx
         have hzero : cyclicRightShift (m + 1) x j = (0 : ℂ) := by
           rw [cyclicRightShift_apply]
-          rw [if_neg hx]
+          rw [ite_eq_right hx]
         simp [hzero]
     rw [hsum]
     by_cases hj : j = Fin.last m
@@ -511,7 +511,7 @@ theorem circulant_inv_eq_normalizedFourier_diagonal
     rw [Matrix.diagonal_apply, Matrix.one_apply]
     by_cases hij : i = j
     · subst hij
-      simp only [if_true]
+      simp only [ite_true]
       exact mul_inv_cancel₀ (h_dft i)
     · simp [hij]
   apply Matrix.inv_eq_right_inv

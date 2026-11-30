@@ -124,11 +124,14 @@ theorem structureConst_assoc (m : FreeDimAlgebra R d) (i j k n : Fin d) :
   calc
     (∑ l : Fin d, FreeDimAlgebra.structureConst m i j l *
         FreeDimAlgebra.structureConst m l k n) =
-        m.mul (m.mul (Pi.single i 1) (Pi.single j 1)) (Pi.single k 1) n := by
+        (FreeDimAlgebra.mul m)
+          ((FreeDimAlgebra.mul m) (Pi.single i 1) (Pi.single j 1)) (Pi.single k 1) n := by
       symm
-      exact classification_linear_apply_eq_sum (m.mul.flip (Pi.single k 1))
-        (m.mul (Pi.single i 1) (Pi.single j 1)) n
-    _ = m.mul (Pi.single i 1) (m.mul (Pi.single j 1) (Pi.single k 1)) n :=
+      simpa only [LinearMap.flip_apply, FreeDimAlgebra.structureConst] using
+        classification_linear_apply_eq_sum ((FreeDimAlgebra.mul m).flip (Pi.single k 1))
+          ((FreeDimAlgebra.mul m) (Pi.single i 1) (Pi.single j 1)) n
+    _ = (FreeDimAlgebra.mul m) (Pi.single i 1)
+          ((FreeDimAlgebra.mul m) (Pi.single j 1) (Pi.single k 1)) n :=
       congrFun (FreeDimAlgebra.mul_assoc m (Pi.single i 1) (Pi.single j 1)
         (Pi.single k 1)) n
     _ = ∑ l : Fin d, FreeDimAlgebra.structureConst m i l n *
@@ -203,7 +206,7 @@ theorem toRingHom_ofRingHom (ψ : CoefficientRing d →+* R) :
 /-- Reconstructing the algebra from its classifying ring map recovers that algebra. -/
 theorem ofRingHom_toRingHom (m : FreeDimAlgebra R d) :
     ofRingHom (toRingHom m) = m := by
-  have h : (ofRingHom (toRingHom m)).mul = m.mul := by
+  have h : FreeDimAlgebra.mul (ofRingHom (toRingHom m)) = FreeDimAlgebra.mul m := by
     apply (Pi.basisFun R (Fin d)).ext
     intro i
     apply (Pi.basisFun R (Fin d)).ext
@@ -213,9 +216,11 @@ theorem ofRingHom_toRingHom (m : FreeDimAlgebra R d) :
     change FreeDimAlgebra.structureConst (ofRingHom (toRingHom m)) i j k =
       FreeDimAlgebra.structureConst m i j k
     rw [ofRingHom_structureConst, toRingHom_coefficient]
-  have h_ext (a b : FreeDimAlgebra R d) (hab : a.mul = b.mul) : a = b := by
+  have h_ext (a b : FreeDimAlgebra R d)
+      (hab : FreeDimAlgebra.mul a = FreeDimAlgebra.mul b) : a = b := by
     cases a
     cases b
+    dsimp only [FreeDimAlgebra.mul] at hab
     cases hab
     rfl
   exact h_ext _ _ h

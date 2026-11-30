@@ -119,7 +119,7 @@ theorem secondNormal_sparseValue :
 /-- Code zero is the first-block support comparison with the origin. -/
 theorem firstTarget_zero : sparseValue (firstTarget 0) =
     imageVertex eta scaledMultiplier 0 := by
-  rw [firstTarget, if_pos (rfl : (0 : ℕ) = 0)]
+  rw [firstTarget, ite_eq_left (rfl : (0 : ℕ) = 0)]
   simp only [sparseValue, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, add_zero, orbitVertex_zero, orbitVertex_1024,
     orbitVertex_2047, Int.cast_one, Int.cast_neg, one_smul, neg_one_smul,

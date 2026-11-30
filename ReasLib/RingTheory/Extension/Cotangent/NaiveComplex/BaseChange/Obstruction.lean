@@ -77,8 +77,8 @@ private def restrictCoeffIso :
       ((ModuleCat.restrictScalars (algebraMap A B)).obj (ModuleCat.of B N)).isModule
       (AddEquiv.refl N)
       (fun r x ↦ by
-        simp [ModuleCat.restrictScalars.smul_def]
-        rfl)).toModuleIso
+        change r • x = (algebraMap A B) r • x
+        exact (IsScalarTower.algebraMap_smul B r x).symm)).toModuleIso
 
 /-- The degree-one component of a Hom representative of Ext¹_A(NL{A⁄A'}, N). -/
 private def extOne_cotangentHom_one

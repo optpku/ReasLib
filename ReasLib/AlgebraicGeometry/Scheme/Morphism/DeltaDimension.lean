@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 

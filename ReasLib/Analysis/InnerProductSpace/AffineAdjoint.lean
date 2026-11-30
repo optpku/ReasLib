@@ -53,7 +53,7 @@ lemma adjoint_correction_norm_sq
     ‖((α⁻¹ • φ.contLinear†) y)‖ ^ (2 : ℕ) = ‖c‖ ^ (2 : ℕ) := by simp [c]
     _ = inner ℝ c c := by rw [real_inner_self_eq_norm_sq]
     _ = inner ℝ (((α⁻¹ : ℝ) • ((φ.contLinear†) y))) (((α⁻¹ : ℝ) • ((φ.contLinear†) y))) := by
-          simp [c, ContinuousLinearMap.smul_apply]
+          simp [c, smul_apply]
     _ = α⁻¹ * inner ℝ y y := by
           rw [real_inner_smul_left, real_inner_smul_right, ContinuousLinearMap.adjoint_inner_left]
           rw [show φ.contLinear ((φ.contLinear†) y) = α • y by
@@ -90,7 +90,7 @@ lemma affine_fiber_norm_sq_split
           = φ.contLinear (u - x) - φ.contLinear c := by
               simp [r, map_sub]
       _ = (φ u - φ x) - (φ u - φ x) := by
-            rw [show φ.contLinear (u - x) = φ u - φ x by simpa using φ.linearMap_vsub u x]
+            rw [show φ.contLinear (u - x) = φ u - φ x by simpa using φ.linear_apply_vsub u x]
             rw [hcorrection]
       _ = 0 := sub_self (φ u - φ x)
   have horth : inner ℝ c r = 0 := by

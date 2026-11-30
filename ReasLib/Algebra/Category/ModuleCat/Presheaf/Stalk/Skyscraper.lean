@@ -54,7 +54,7 @@ noncomputable def map (O : X.Presheaf CommRingCat.{u}) (x : X)
     (x ∈ V.unop) (Classical.dec _)
     (fun hV =>
       let hU : x ∈ U.unop := f.unop.le hV
-      eqToHom (dif_pos hU) ≫
+      eqToHom (dite_eq_left hU) ≫
         (ModuleCat.restrictScalarsComp'App
           (O.map f).hom (O.germ V.unop x hV).hom
           (O.germ U.unop x hU).hom
@@ -63,7 +63,7 @@ noncomputable def map (O : X.Presheaf CommRingCat.{u}) (x : X)
               (O.germ V.unop x hV).hom.comp (O.map f).hom) N).hom ≫
         (ModuleCat.restrictScalars (O.map f).hom).map
           (eqToHom
-            (dif_pos hV : obj O x N V =
+            (dite_eq_left hV : obj O x N V =
               (ModuleCat.restrictScalars (O.germ V.unop x hV).hom).obj N).symm))
     (fun _ => 0)
 
@@ -74,10 +74,10 @@ noncomputable def mapApp (O : X.Presheaf CommRingCat.{u}) (x : X)
   @dite (obj O x N U ⟶ obj O x N' U)
     (x ∈ U.unop) (Classical.dec _)
     (fun h =>
-      eqToHom (dif_pos h) ≫
+      eqToHom (dite_eq_left h) ≫
         (ModuleCat.restrictScalars (O.germ U.unop x h).hom).map f ≫
         eqToHom
-          (dif_pos h : obj O x N' U =
+          (dite_eq_left h : obj O x N' U =
             (ModuleCat.restrictScalars (O.germ U.unop x h).hom).obj N').symm)
     (fun _ => 0)
 
@@ -97,7 +97,7 @@ noncomputable def toApp (O : X.Presheaf CommRingCat.{u}) (x : X)
       PresheafOfModules.germToStalk F x U.unop h ≫
         (ModuleCat.restrictScalars (O.germ U.unop x h).hom).map f ≫
         eqToHom
-          (dif_pos h : obj O x N U =
+          (dite_eq_left h : obj O x N U =
             (ModuleCat.restrictScalars (O.germ U.unop x h).hom).obj N).symm)
     (fun _ => 0)
 

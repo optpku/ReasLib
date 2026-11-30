@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Seminorm
 public import ReasLib.Analysis.Normed.Lp.Dual
@@ -647,11 +647,11 @@ theorem euclidean_subdifferentialAt_linf_eq_piecewise
   by_cases hx : x = 0
   · -- The origin branch is exactly the `ℓ₁` unit-ball characterization.
     subst x
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     ext z
     exact mem_euclideanSubdifferentialAt_linf_zero_iff_l1_norm_le_one
   · -- Away from the origin, convert both directions through the signed active-face helpers.
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     ext z
     constructor
     · intro hz
@@ -675,7 +675,7 @@ theorem mem_subdiff_iff_exists_signed_activeFace
       ∃ coeff : ι → ℝ,
         coeff ∈ activeCoordinateFace (fun i ↦ |ofLp x i|) ∧
           z = toLp 2 (fun i ↦ coeff i * Real.sign (ofLp x i)) := by
-  rw [euclidean_subdifferentialAt_linf_eq_piecewise x, if_neg hx, Set.mem_image]
+  rw [euclidean_subdifferentialAt_linf_eq_piecewise x, ite_eq_right hx, Set.mem_image]
   constructor
   · rintro ⟨coeff, hcoeff, hz⟩
     exact ⟨coeff, hcoeff, hz.symm⟩

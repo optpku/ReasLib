@@ -9,6 +9,8 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 /-!

@@ -3,11 +3,13 @@ module
 public import ReasLib.Probability.MassPartition
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Prod.Lex
+import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Tactic.NormNum
+
+set_option backward.isDefEq.respectTransparency false
 
 public section
 
@@ -116,7 +118,7 @@ theorem isRankedRearrangement_rankedRearrangement {z : ℕ → ℝ}
     (hz : ∃ x : MassPartition, IsRankedRearrangement x z) :
     IsRankedRearrangement (rankedRearrangement z) z := by
   classical
-  rw [rankedRearrangement, dif_pos hz]
+  rw [rankedRearrangement, dite_eq_left hz]
   exact (existsUnique_rankedRearrangement z hz).choose_spec.1
 
 /-- A ranked rearrangement is uniquely determined by the source sequence. -/
@@ -125,7 +127,7 @@ theorem rankedRearrangement_eq_of_isRankedRearrangement {x : MassPartition} {z :
     rankedRearrangement z = x := by
   classical
   let hz : ∃ y : MassPartition, IsRankedRearrangement y z := ⟨x, hx⟩
-  rw [rankedRearrangement, dif_pos hz]
+  rw [rankedRearrangement, dite_eq_left hz]
   exact (ExistsUnique.choose_eq_iff (existsUnique_rankedRearrangement z hz)).2 hx
 
 /-- A finite subset of cardinality `n + 1` is nonempty. -/
@@ -272,7 +274,7 @@ private theorem measurableSet_isProbabilityMassSequence :
   -- half-spaces, and convergence of the measurable partial sums is measurable by the Polish-space
   -- convergence-set theorem.
   have hnonneg : MeasurableSet {z : ℕ → ℝ | ∀ n, 0 ≤ z n} := by
-    simp_rw [Set.setOf_forall]
+    simp_rw [Set.ofPred_forall]
     refine MeasurableSet.iInter fun n ↦ ?_
     exact measurableSet_le measurable_const (measurable_pi_apply n)
   have hpartial : ∀ N : ℕ, Measurable fun z : ℕ → ℝ ↦ (Finset.range N).sum z := by
@@ -283,7 +285,7 @@ private theorem measurableSet_isProbabilityMassSequence :
     simpa using
       (MeasureTheory.measurableSet_tendsto_fun hpartial
         (measurable_const : Measurable fun _ : ℕ → ℝ ↦ (1 : ℝ)))
-  simpa [isProbabilityMassSequence, Set.setOf_and] using hnonneg.inter hlimit
+  simpa [isProbabilityMassSequence, Set.ofPred_and] using hnonneg.inter hlimit
 
 /-- A probability mass sequence is summable because its nonnegative
 partial sums converge. -/
@@ -407,7 +409,7 @@ private theorem measurableSet_isRearrangeableMassSequence :
     MeasurableSet {z : ℕ → ℝ | isRearrangeableMassSequence z} := by
   have hAllPositive : MeasurableSet {z : ℕ → ℝ | ∀ n, 0 < z n} := by
     -- Proof comment: strict positivity is a countable intersection of coordinate half-spaces.
-    simp_rw [Set.setOf_forall]
+    simp_rw [Set.ofPred_forall]
     refine MeasurableSet.iInter fun n ↦ ?_
     exact measurableSet_lt measurable_const (measurable_pi_apply n)
   have hEventuallyZeroShift :
@@ -415,7 +417,7 @@ private theorem measurableSet_isRearrangeableMassSequence :
     intro N
     -- Proof comment: each shifted tail condition is a countable intersection of coordinate
     -- equality sets.
-    simp_rw [Set.setOf_forall]
+    simp_rw [Set.ofPred_forall]
     refine MeasurableSet.iInter fun m ↦ ?_
     exact measurableSet_eq_fun (measurable_pi_apply (N + m)) measurable_const
   have hEventuallyZeroEq :
@@ -426,19 +428,19 @@ private theorem measurableSet_isRearrangeableMassSequence :
     · rintro ⟨N, hN⟩
       refine Set.mem_iUnion.mpr ?_
       refine ⟨N, ?_⟩
-      exact Set.mem_setOf.mpr fun m ↦ hN (N + m) (Nat.le_add_right N m)
+      exact Set.mem_ofPred.mpr fun m ↦ hN (N + m) (Nat.le_add_right N m)
     · intro hz
       rcases Set.mem_iUnion.mp hz with ⟨N, hN⟩
       refine ⟨N, ?_⟩
       intro n hn
       rcases Nat.exists_eq_add_of_le hn with ⟨m, rfl⟩
-      exact Set.mem_setOf.mp hN m
+      exact Set.mem_ofPred.mp hN m
   have hEventuallyZero : MeasurableSet {z : ℕ → ℝ | ∃ N, ∀ n ≥ N, z n = 0} := by
     rw [hEventuallyZeroEq]
     exact MeasurableSet.iUnion hEventuallyZeroShift
   -- Proof comment: combine the measurable mass-sequence condition with the measurable support
   -- alternative.
-  simpa [isRearrangeableMassSequence, Set.setOf_and, Set.setOf_or] using
+  simpa [isRearrangeableMassSequence, Set.ofPred_and, Set.ofPred_or] using
     measurableSet_isProbabilityMassSequence.inter (hAllPositive.union hEventuallyZero)
 
 /-- Every positive superlevel set of a probability mass sequence is
@@ -882,7 +884,7 @@ theorem measurable_rankedRearrangement :
   -- Proof comment: first prove measurability of the underlying `ℕ → NNReal` coordinate map and
   -- then package it into the subtype `MassPartition`.
   have hbase : Measurable fun z : ℕ → ℝ ↦ (fun n ↦ rankedRearrangement z n : ℕ → NNReal) := by
-    refine measurable_pi_lambda _ hcoord
+    refine Measurable.of_eval hcoord
   simpa using Measurable.subtype_mk hbase
 
 end ProbabilityTheory

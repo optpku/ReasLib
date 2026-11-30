@@ -32,9 +32,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-local instance : (MorphismProperty.over (@AlgebraicGeometry.Etale) (X := S)).IsStableUnderComposition :=
-  inferInstanceAs ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale)
-    (Over.forget S)).IsStableUnderComposition)
+local instance : (MorphismProperty.over (@AlgebraicGeometry.Etale) (X := S)).IsStableUnderComposition where
+  comp_mem f g hf hg :=
+    @AlgebraicGeometry.Etale.etale_comp _ _ f.left _ g.left hf hg
 
 local instance : (MorphismProperty.over (@AlgebraicGeometry.Etale) (X := S)).IsStableUnderBaseChange where
   of_isPullback h hg := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale)

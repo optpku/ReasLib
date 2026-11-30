@@ -57,7 +57,7 @@ lemma weighted_summand_ne_top_ne_bot {f : Ω → EReal} (α : Ω → ℝ≥0∞)
     (habs : (∑' ω, (f ω).abs * α ω) < ⊤) (ω : Ω) :
     (α ω * f ω) ≠ ⊤ ∧ (α ω * f ω) ≠ ⊥ := by
   have hω_le : (f ω).abs * α ω ≤ ∑' ω', (f ω').abs * α ω' :=
-    ENNReal.le_tsum ω
+    ENNReal.le_tsum (f := fun ω' ↦ (f ω').abs * α ω') ω
   have hω_lt : (f ω).abs * α ω < ⊤ :=
     lt_of_le_of_lt hω_le habs
   have hαabs : ((α ω : EReal).abs) = α ω := by

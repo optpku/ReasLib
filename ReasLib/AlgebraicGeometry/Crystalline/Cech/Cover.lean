@@ -223,9 +223,12 @@ theorem simplex_hIC (IA : Ideal A) (hI : Affine.idealCompatible IA I) (n : ℕ) 
       ((Scheme.ΓSpecIso (.of A)).inv.hom a) ∈ IA
     simpa using ha
   change (I.subschemeι.app ⊤).hom ((Scheme.ΓSpecIso (.of A)).inv.hom a) = 0 at ha'
-  change ((x₀ ≫ I.subschemeι).appLE ⊤ _ le_top).hom
+  have hle : c.simplexOpen n σ ≤ (x₀ ≫ I.subschemeι) ⁻¹ᵁ ⊤ := by
+    rw [Scheme.Hom.preimage_top]
+    exact le_top
+  change ((x₀ ≫ I.subschemeι).appLE ⊤ (c.simplexOpen n σ) hle).hom
     ((Scheme.ΓSpecIso (.of A)).inv.hom a) = 0
-  rw [Scheme.Hom.comp_appLE]
+  rw [Scheme.Hom.comp_appLE x₀ I.subschemeι ⊤ (c.simplexOpen n σ) hle]
   exact (congrArg (x₀.appLE ⊤ (c.simplexOpen n σ) le_top).hom ha').trans (map_zero _)
 
 /-- The open chart of a simplex intersection in `X`. -/

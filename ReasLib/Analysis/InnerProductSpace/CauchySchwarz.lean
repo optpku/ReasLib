@@ -35,6 +35,6 @@ public theorem norm_inner_eq_norm_iff_not_linearIndependent_pair
     ‖⟪x, y⟫_𝕜‖ = ‖x‖ * ‖y‖ ↔ ¬ LinearIndependent 𝕜 ![x, y] := by
   calc
     ‖⟪x, y⟫_𝕜‖ = ‖x‖ * ‖y‖ ↔ x = 0 ∨ ∃ c : 𝕜, y = c • x := by
-      simpa using (norm_inner_eq_norm_tfae 𝕜 x y).out 0 2
+      simpa using (norm_inner_eq_norm_tfae 𝕜 x y).out 1 3
     _ ↔ ¬ LinearIndependent 𝕜 ![x, y] :=
       eq_zero_or_exists_smul_iff_not_linearIndependent_pair x y

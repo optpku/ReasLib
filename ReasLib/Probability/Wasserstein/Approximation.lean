@@ -597,7 +597,7 @@ private theorem liftedMapCoupling_cost_le
     [hE : Nonempty E] {t : Set E} [Fintype t]
     (P Q : ProbabilityMeasure E) {ρ : E → t} (hρmeas : Measurable ρ)
     {ν : ProbabilityMeasure (t × t)}
-    (hν : IsCoupling ν (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable))
+    (hν : IsCoupling ν (P.map ρ) (Q.map ρ))
     (hPρ : Integrable (fun x ↦ dist x (ρ x).1) (P : Measure E))
     (hQρ : Integrable (fun x ↦ dist x (ρ x).1) (Q : Measure E)) :
     ∫⁻ z : E × E, ENNReal.ofReal (dist z.1 z.2) ∂liftedMapCoupling P Q ρ ν ≤
@@ -751,15 +751,15 @@ public theorem wassersteinDistance_le_mapRepresentative_addError
     (hP : Integrable (fun x ↦ dist x x₀) (P : Measure E))
     (hQ : Integrable (fun x ↦ dist x x₀) (Q : Measure E)) :
     wassersteinDistance P Q ≤
-      wassersteinDistance (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable) +
+      wassersteinDistance (P.map ρ) (Q.map ρ) +
         ENNReal.ofReal
           (∫ x, dist x (ρ x).1 ∂(P : Measure E) +
             ∫ x, dist x (ρ x).1 ∂(Q : Measure E)) := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
   letI : Fintype t := htfin.fintype
-  let Pρ : ProbabilityMeasure t := P.map (f := ρ) hρmeas.aemeasurable
-  let Qρ : ProbabilityMeasure t := Q.map (f := ρ) hρmeas.aemeasurable
+  let Pρ : ProbabilityMeasure t := P.map ρ
+  let Qρ : ProbabilityMeasure t := Q.map ρ
   let err :
       ℝ≥0∞ :=
     ENNReal.ofReal
@@ -828,7 +828,7 @@ public theorem wassersteinDistance_le_mapRepresentative_addError
     _ = wassersteinDistance Pρ Qρ + err := by
       change (⨅ r ∈ S, r + err) = sInf S + err
       exact (ENNReal.sInf_add (s := S) (a := err)).symm
-    _ = wassersteinDistance (P.map (f := ρ) hρmeas.aemeasurable) (Q.map (f := ρ) hρmeas.aemeasurable) +
+    _ = wassersteinDistance (P.map ρ) (Q.map ρ) +
         ENNReal.ofReal
           (∫ x, dist x (ρ x).1 ∂(P : Measure E) +
             ∫ x, dist x (ρ x).1 ∂(Q : Measure E)) := by
@@ -845,8 +845,8 @@ public theorem mapRepresentativeDual_le_dual_addError
         (sSup {r : ℝ | ∃ g : t → ℝ,
           g ⟨x₀, hx₀t⟩ = 0 ∧
             LipschitzWith 1 g ∧
-            r = ∫ x, g x ∂((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) -
-              ∫ x, g x ∂((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t)}) ≤
+            r = ∫ x, g x ∂((P.map ρ : ProbabilityMeasure t) : Measure t) -
+              ∫ x, g x ∂((Q.map ρ : ProbabilityMeasure t) : Measure t)}) ≤
       ENNReal.ofReal
           (sSup {r : ℝ | ∃ f : E → ℝ,
             f x₀ = 0 ∧
@@ -862,8 +862,8 @@ public theorem mapRepresentativeDual_le_dual_addError
     {r : ℝ | ∃ g : t → ℝ,
       g ⟨x₀, hx₀t⟩ = 0 ∧
         LipschitzWith 1 g ∧
-        r = ∫ x, g x ∂((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) -
-          ∫ x, g x ∂((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t)}
+        r = ∫ x, g x ∂((P.map ρ : ProbabilityMeasure t) : Measure t) -
+          ∫ x, g x ∂((Q.map ρ : ProbabilityMeasure t) : Measure t)}
   let ambientDualSet : Set ℝ :=
     {r : ℝ | ∃ f : E → ℝ,
       f x₀ = 0 ∧
@@ -876,8 +876,8 @@ public theorem mapRepresentativeDual_le_dual_addError
     exact ⟨0, fun _ ↦ 0, rfl, LipschitzWith.const' (K := 1) 0, by simp⟩
   have hfinite_bdd : BddAbove finiteDualSet := by
     refine ⟨(∫⁻ z : t × t, ENNReal.ofReal (dist z.1.1 z.2.1)
-      ∂(((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t).prod
-        (Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) :
+      ∂(((P.map ρ : ProbabilityMeasure t).prod
+        (Q.map ρ : ProbabilityMeasure t) :
           ProbabilityMeasure (t × t)) : Measure (t × t))).toReal, ?_⟩
     intro r hr
     rcases hr with ⟨g, hg₀, hgLip, rfl⟩
@@ -885,9 +885,9 @@ public theorem mapRepresentativeDual_le_dual_addError
     -- by the cost of the product coupling of the representative laws.
     exact lipschitzIntegralDifference_le_couplingCost
       (x₀ := ⟨x₀, hx₀t⟩)
-      (P := P.map (f := ρ) hρmeas.aemeasurable)
-      (Q := Q.map (f := ρ) hρmeas.aemeasurable)
-      (π := (P.map (f := ρ) hρmeas.aemeasurable).prod (Q.map (f := ρ) hρmeas.aemeasurable))
+      (P := P.map ρ)
+      (Q := Q.map ρ)
+      (π := (P.map ρ).prod (Q.map ρ))
       (isCoupling_prod _ _) hg₀ hgLip
       MeasureTheory.Integrable.of_finite MeasureTheory.Integrable.of_finite
   have hambient_nonempty : ambientDualSet.Nonempty := by
@@ -941,10 +941,10 @@ public theorem mapRepresentativeDual_le_dual_addError
     have hfIntQ : Integrable f (Q : Measure E) :=
       anchoredLipschitz_integrable_of_integrableDist x₀ Q hf₀ hfLip hQ
     have hgIntPρ :
-        Integrable g ((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) :=
+        Integrable g ((P.map ρ : ProbabilityMeasure t) : Measure t) :=
       MeasureTheory.Integrable.of_finite
     have hgIntQρ :
-        Integrable g ((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) :=
+        Integrable g ((Q.map ρ : ProbabilityMeasure t) : Measure t) :=
       MeasureTheory.Integrable.of_finite
     have hgRhoIntP : Integrable (fun x ↦ g (ρ x)) (P : Measure E) :=
       hgIntPρ.comp_measurable hρmeas
@@ -959,7 +959,7 @@ public theorem mapRepresentativeDual_le_dual_addError
       integrable_dist_mapRepresentative_of_integrableDist
         (x₀ := x₀) (μ := Q) (htfin := htfin) (ρ := ρ) hρmeas hQ
     have hRepP :
-        ∫ x, g x ∂((P.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) =
+        ∫ x, g x ∂((P.map ρ : ProbabilityMeasure t) : Measure t) =
           ∫ x, g (ρ x) ∂(P : Measure E) := by
       -- Proof comment: representative expectations are just ambient expectations of the pulled-back
       -- finite witness along the measurable representative map.
@@ -967,7 +967,7 @@ public theorem mapRepresentativeDual_le_dual_addError
         (MeasureTheory.integral_map (μ := (P : Measure E)) hρmeas.aemeasurable
           hgIntPρ.aestronglyMeasurable)
     have hRepQ :
-        ∫ x, g x ∂((Q.map (f := ρ) hρmeas.aemeasurable : ProbabilityMeasure t) : Measure t) =
+        ∫ x, g x ∂((Q.map ρ : ProbabilityMeasure t) : Measure t) =
           ∫ x, g (ρ x) ∂(Q : Measure E) := by
       -- Proof comment: the same pushforward identity rewrites the representative expectation
       -- under `Q`.

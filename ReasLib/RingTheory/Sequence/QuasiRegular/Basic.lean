@@ -109,7 +109,7 @@ theorem span_monomialWeight_eq_pow (rs : List R) (n : ℕ) :
     | succ n ih =>
         rw [pow_succ]
         apply (Ideal.mul_mono ih le_rfl).trans
-        rw [Ideal.ofList, Ideal.span_mul_span']
+        rw [Ideal.ofList, Ideal.span_mul_span]
         apply Ideal.span_mono
         rintro a ⟨b, ⟨e, he, rfl⟩, c, hc, rfl⟩
         obtain ⟨i, rfl⟩ := List.mem_iff_get.mp hc

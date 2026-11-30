@@ -5,6 +5,7 @@ public import ReasLib.Probability.Distributions.FairCoin
 public import ReasLib.Probability.Martingale.PartialSum
 public import ReasLib.Probability.Process.StochasticIntegral
 public import Mathlib.Probability.Martingale.Convergence
+public import ReasLib.Probability.PMF.Uniform
 import ReasLib.Probability.Martingale.Basic
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
@@ -59,8 +60,8 @@ theorem gain_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Sequence) :
         rw [gain, Finset.sum_range_succ, gain]
       by_cases hprefix : ∀ k < n, ω k = false
       · have hstake : stake n ω = (2 : ℝ) ^ n := by
-          rw [stake, if_pos hprefix]
-        rw [hsplit, ih, if_pos hprefix]
+          rw [stake, ite_eq_left hprefix]
+        rw [hsplit, ih, ite_eq_left hprefix]
         cases hωn : ω n with
         | false =>
             have hall : ∀ k < n + 1, ω k = false := by
@@ -69,7 +70,7 @@ theorem gain_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Sequence) :
               by_cases hkn : k = n
               · simpa [hkn] using hωn
               · exact hprefix k (by omega)
-            rw [if_pos hall]
+            rw [ite_eq_left hall]
             -- Another loss subtracts the current doubled stake.
             simp [hstake, pow_succ]
             ring
@@ -79,16 +80,16 @@ theorem gain_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Sequence) :
               intro hall
               have hnfalse : ω n = false := hall n (by omega)
               simp [hωn] at hnfalse
-            rw [if_neg hnotall]
+            rw [ite_eq_right hnotall]
             -- The first win at time `n` recovers the net profit `1`.
             simp [hstake]
       · have hstake : stake n ω = 0 := by
-          rw [stake, if_neg hprefix]
+          rw [stake, ite_eq_right hprefix]
         have hnotall : ¬ ∀ k < n + 1, ω k = false := by
           -- If an earlier prefix already contains a win, the longer prefix cannot be all losses.
           intro hall
           exact hprefix (fun k hk ↦ hall k (by omega))
-        rw [hsplit, ih, if_neg hprefix, if_neg hnotall]
+        rw [hsplit, ih, ite_eq_right hprefix, ite_eq_right hnotall]
         -- After the first win, all later stakes vanish, so the partial sum stays at `1`.
         simp [hstake]
 
@@ -126,7 +127,7 @@ private theorem iIndepFun_roundPayoffProcess :
         FairCoin.sequenceMeasure := by
     simpa [FairCoin.sequenceMeasure] using
       (ProbabilityTheory.iIndepFun_infinitePi
-        (P := fun _ : ℕ ↦ (PMF.uniformOfFintype Bool).toMeasure)
+        (P := fun _ : ℕ ↦ (PMF.uniformOnFintype Bool).toMeasure)
         (fun _ ↦ measurable_of_finite roundPayoff))
   exact h
 
@@ -136,7 +137,7 @@ private theorem integrable_roundPayoffProcess (n : ℕ) :
   -- Pull back the integrable two-point payoff map along the `n`th coordinate evaluation.
   exact
     ((measurePreserving_eval_infinitePi
-      (fun _ : ℕ ↦ (PMF.uniformOfFintype Bool).toMeasure) n).integrable_comp_of_integrable
+      (fun _ : ℕ ↦ (PMF.uniformOnFintype Bool).toMeasure) n).integrable_comp_of_integrable
         (g := roundPayoff) (Integrable.of_finite))
 
 /-- Each Petersburg payoff coordinate has expectation `0`. -/
@@ -144,10 +145,10 @@ private theorem integral_roundPayoffProcess_eq_zero (n : ℕ) :
     ∫ ω, roundPayoffProcess n ω ∂ FairCoin.sequenceMeasure = 0 := by
   have hmap :
       Measure.map (fun ω : FairCoin.Sequence ↦ ω n) FairCoin.sequenceMeasure =
-        (PMF.uniformOfFintype Bool).toMeasure := by
+        (PMF.uniformOnFintype Bool).toMeasure := by
     simpa [FairCoin.sequenceMeasure] using
       (measurePreserving_eval_infinitePi
-        (fun _ : ℕ ↦ (PMF.uniformOfFintype Bool).toMeasure) n).map_eq
+        (fun _ : ℕ ↦ (PMF.uniformOnFintype Bool).toMeasure) n).map_eq
   -- Push the integral forward to the one-coordinate Bernoulli law.
   calc
     ∫ ω, roundPayoffProcess n ω ∂ FairCoin.sequenceMeasure
@@ -161,11 +162,11 @@ private theorem integral_roundPayoffProcess_eq_zero (n : ℕ) :
             exact MeasureTheory.integral_map (μ := FairCoin.sequenceMeasure)
               (φ := fun ω : FairCoin.Sequence ↦ ω n) (measurable_pi_apply n).aemeasurable
               (measurable_of_finite roundPayoff).aestronglyMeasurable
-    _ = ∫ b : Bool, roundPayoff b ∂((PMF.uniformOfFintype Bool).toMeasure) := by
+    _ = ∫ b : Bool, roundPayoff b ∂((PMF.uniformOnFintype Bool).toMeasure) := by
           rw [hmap]
     _ = 0 := by
           rw [PMF.integral_eq_sum]
-          norm_num [roundPayoff, PMF.uniformOfFintype_apply]
+          norm_num [roundPayoff, PMF.uniformOnFintype_apply]
 
 /-- Consecutive cumulative Petersburg payoffs differ by the current
 round payoff. -/
@@ -452,11 +453,11 @@ private theorem doublingStrategy_succ_eq_if_cumulativePayoff_eq_negNat (n : ℕ)
   by_cases hprefix : ∀ k < n, ω k = false
   · have hsum : X n ω = -(n : ℝ) :=
       (allPrefixLosses_iff_cumulativePayoff_eq_negNat n ω).mp hprefix
-    rw [doublingStrategy, stake, if_pos hprefix, if_pos hsum]
+    rw [doublingStrategy, stake, ite_eq_left hprefix, ite_eq_left hsum]
   · have hsum : X n ω ≠ -(n : ℝ) := by
       intro hsum
       exact hprefix ((allPrefixLosses_iff_cumulativePayoff_eq_negNat n ω).mpr hsum)
-    rw [doublingStrategy, stake, if_neg hprefix, if_neg hsum]
+    rw [doublingStrategy, stake, ite_eq_right hprefix, ite_eq_right hsum]
 
 -- Proof sketch: the initial value is the constant function `1`, and for time `n + 1` the stake
 -- depends only on whether the first `n` Bernoulli coordinates are all losses, hence is measurable
@@ -507,7 +508,7 @@ theorem isLocallyBoundedProcess_doublingStrategy :
       intro ω
       by_cases hprefix : ∀ k < n, ω k = false
       · have hpow : 0 ≤ (2 : ℝ) ^ n := by positivity
-        rw [doublingStrategy, stake, if_pos hprefix]
+        rw [doublingStrategy, stake, ite_eq_left hprefix]
         rw [abs_of_nonneg hpow]
       · simp [doublingStrategy, stake, hprefix]
 
@@ -630,7 +631,7 @@ private theorem complementProd_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Se
       -- Split off the new factor and branch on whether the first `n` rounds were all losses.
       rw [Finset.prod_range_succ]
       by_cases hprefix : ∀ k < n, ω k = false
-      · rw [ih, if_pos hprefix]
+      · rw [ih, ite_eq_left hprefix]
         cases hωn : ω n with
         | false =>
             have hall : ∀ k < n + 1, ω k = false := by
@@ -639,7 +640,7 @@ private theorem complementProd_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Se
               by_cases hkn : k = n
               · simpa [hkn] using hωn
               · exact hprefix k (by omega)
-            rw [if_pos hall]
+            rw [ite_eq_left hall]
             -- The new complementary factor is `2` on a loss.
             simp [roundPayoffProcess, hωn, pow_succ]
             ring
@@ -649,13 +650,13 @@ private theorem complementProd_eq_if_allPrefixLosses (n : ℕ) (ω : FairCoin.Se
               intro hall
               have hnfalse : ω n = false := hall n (Nat.lt_succ_self n)
               simp [hωn] at hnfalse
-            rw [if_neg hnotall]
+            rw [ite_eq_right hnotall]
             simp [roundPayoffProcess, hωn]
       · have hnotall : ¬ ∀ k < n + 1, ω k = false := by
           -- Once a previous win occurred, no longer prefix is all losses.
           intro hall
           exact hprefix (fun k hk ↦ hall k (by omega))
-        rw [ih, if_neg hprefix, if_neg hnotall]
+        rw [ih, ite_eq_right hprefix, ite_eq_right hnotall]
         simp
 
 -- Proof sketch: expand the Petersburg gain pathwise along the first winning round; on each path,
@@ -669,9 +670,9 @@ theorem one_sub_gain_eq_prod (n : ℕ) (ω : FairCoin.Sequence) :
   -- Normalize both sides to the same prefix-loss branching formula.
   rw [gain_eq_if_allPrefixLosses, complementProd_eq_if_allPrefixLosses]
   by_cases hprefix : ∀ k < n, ω k = false
-  · rw [if_pos hprefix, if_pos hprefix]
+  · rw [ite_eq_left hprefix, ite_eq_left hprefix]
     ring
-  · rw [if_neg hprefix, if_neg hprefix]
+  · rw [ite_eq_right hprefix, ite_eq_right hprefix]
     ring
 
 section
@@ -726,7 +727,7 @@ private theorem measure_prefixLosses (n : ℕ) :
     ext ω
     simp [prefixLosses, Set.mem_pi]
   rw [hset]
-  let ν : ℕ → Measure Bool := fun _ ↦ (PMF.uniformOfFintype Bool).toMeasure
+  let ν : ℕ → Measure Bool := fun _ ↦ (PMF.uniformOnFintype Bool).toMeasure
   have hpi :
       Measure.infinitePi ν
         (Set.pi (Finset.range n) (fun _ : ℕ ↦ ({false} : Set Bool))) =
@@ -735,7 +736,7 @@ private theorem measure_prefixLosses (n : ℕ) :
       (s := Finset.range n)
       (t := fun _ : ℕ ↦ ({false} : Set Bool))
       (fun _ _ ↦ measurableSet_singleton false)
-  simpa [FairCoin.sequenceMeasure, ν, PMF.uniformOfFintype_apply] using hpi
+  simpa [FairCoin.sequenceMeasure, ν, PMF.uniformOnFintype_apply] using hpi
 
 /-- Belonging to every prefix-loss event means that every toss is a
 loss. -/
@@ -792,7 +793,7 @@ private theorem measure_all_losses_eq_zero :
   have hset :
       {ω : FairCoin.Sequence | ∀ n, ω n = false} = ⋂ n, prefixLosses n := by
     ext ω
-    rw [Set.mem_setOf_eq, mem_iInter_prefixLosses_iff]
+    rw [Set.mem_ofPred_eq, mem_iInter_prefixLosses_iff]
   rw [hset]
   exact hinter
 
@@ -802,10 +803,10 @@ theorem gain_le_one (n : ℕ) (ω : FairCoin.Sequence) :
   -- On the all-loss event the gain is `1 - 2^n`; otherwise it is `1`.
   rw [gain_eq_if_allPrefixLosses]
   by_cases hprefix : ∀ k < n, ω k = false
-  · rw [if_pos hprefix]
+  · rw [ite_eq_left hprefix]
     have hpow : 0 ≤ (2 : ℝ) ^ n := by positivity
     linarith
-  · rw [if_neg hprefix]
+  · rw [ite_eq_right hprefix]
 
 /-- The Petersburg gain converges almost surely to the constant `1` under the fair Bernoulli
 product measure. After the first win, all subsequent gains equal `1`. -/
@@ -836,28 +837,14 @@ theorem gain_ae_tendsto_one :
       have hmfalse : ω m = false := hprefix m hm_lt_n
       simp [hm] at hmfalse
     change (1 : ℝ) = gain n ω
-    rw [gain_eq_if_allPrefixLosses, if_neg hnotprefix]
+    rw [gain_eq_if_allPrefixLosses, ite_eq_right hnotprefix]
   exact Tendsto.congr' h_eventually tendsto_const_nhds
 
 /-- The limit process of the Petersburg gain for its payoff filtration equals `1` almost surely. -/
 theorem gain_limitProcess_ae_eq_one :
     payoffFiltration.limitProcess gain FairCoin.sequenceMeasure
       =ᵐ[FairCoin.sequenceMeasure] fun _ ↦ (1 : ℝ) := by
-  classical
-  let hlimit :
-      ∃ g : FairCoin.Sequence → ℝ,
-        StronglyMeasurable[⨆ n, payoffFiltration n] g ∧
-          ∀ᵐ ω ∂ FairCoin.sequenceMeasure, Tendsto (fun n ↦ gain n ω) atTop (nhds (g ω)) :=
-    ⟨fun _ ↦ (1 : ℝ), stronglyMeasurable_const, gain_ae_tendsto_one⟩
-  -- Unfold the owner choice: `limitProcess` selects one almost-sure limit once such a limit exists.
-  rw [Filtration.limitProcess, dif_pos hlimit]
-  have hchosen :
-      ∀ᵐ ω ∂ FairCoin.sequenceMeasure,
-        Tendsto (fun n ↦ gain n ω) atTop (nhds (Classical.choose hlimit ω)) :=
-    (Classical.choose_spec hlimit).2
-  -- Compare the chosen limit with the explicit a.s. limit `1`; real limits are pointwise unique.
-  filter_upwards [hchosen, gain_ae_tendsto_one] with ω hω hω'
-  exact tendsto_nhds_unique hω hω'
+  exact Filtration.limitProcess_ae_eq stronglyMeasurable_const gain_ae_tendsto_one
 
 /-- The Petersburg gain fails to converge in `L¹` to its almost-sure limit `1`. Each gain has
 expectation `0`, so its mean absolute error from `1` is at least `1`. -/
@@ -871,7 +858,8 @@ theorem gain_not_tendstoInMean_to_one :
       (fun n ↦ eLpNorm (gain n - fun _ ↦ (1 : ℝ)) 1 FairCoin.sequenceMeasure) =
         fun n ↦ ENNReal.ofReal (∫ ω, ‖gain n ω - 1‖ ∂ FairCoin.sequenceMeasure) := by
     funext n
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_enorm (f := gain n - fun _ ↦ (1 : ℝ))
+      (hIntSub n).aestronglyMeasurable]
     simp_rw [Pi.sub_apply]
     exact (ofReal_integral_norm_eq_lintegral_enorm (hIntSub n)).symm
   have hL1_ofReal :

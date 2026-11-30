@@ -25,7 +25,6 @@ sheaves on an arbitrary site.  It exposes both the objectwise formula
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open PresheafOfModules.DifferentialsConstruction
 open SheafOfModules.RingedSite
 open scoped TensorProduct
 

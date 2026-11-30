@@ -47,10 +47,9 @@ private def globalSectionsFromUnderlying (F : Sheaf J AddCommGrpCat.{w})
         naturality := by
           intro V W g
           ext n
-          change uliftZMultiplesHom (F.obj.obj W) ((ΓObjEquivSections J _ x).val W) n =
-            (F.obj.map g)
-              (uliftZMultiplesHom (F.obj.obj V) ((ΓObjEquivSections J _ x).val V) n)
-          simp only [uliftZMultiplesHom_apply_apply, map_zsmul]
+          let sectionValue (U : Cᵒᵖ) : F.obj.obj U := (ΓObjEquivSections J _ x).val U
+          change n.down • sectionValue W = (F.obj.map g).hom (n.down • sectionValue V)
+          rw [AddMonoidHom.map_zsmul]
           exact congrArg (fun y : F.obj.obj W ↦ n.down • y)
             ((ΓObjEquivSections J _ x).property g).symm })
 

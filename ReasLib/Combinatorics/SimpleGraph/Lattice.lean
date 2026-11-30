@@ -19,7 +19,8 @@ private def latticeAdj (d : ℕ) (x y : LatticePoint d) : Prop :=
   ∃ i : Fin d, Int.natAbs (x i - y i) = 1 ∧ ∀ j : Fin d, j ≠ i → x j = y j
 
 /-- The unit-coordinate difference relation is symmetric. -/
-private theorem latticeAdj_symm (d : ℕ) : Symmetric (latticeAdj d) := by
+private theorem latticeAdj_symm (d : ℕ) : Std.Symm (latticeAdj d) := by
+  constructor
   intro x y hxy
   rcases hxy with ⟨i, hi, hxy⟩
   refine ⟨i, ?_, ?_⟩
@@ -39,7 +40,7 @@ private theorem latticeAdj_irrefl (d : ℕ) : Std.Irrefl (latticeAdj d) := by
 `+1` or `−1` in one coordinate and they agree in every other coordinate. -/
 def latticeGraph (d : ℕ) : SimpleGraph (LatticePoint d) where
   Adj := latticeAdj d
-  symm := ⟨latticeAdj_symm d⟩
+  symm := latticeAdj_symm d
   loopless := latticeAdj_irrefl d
 
 end

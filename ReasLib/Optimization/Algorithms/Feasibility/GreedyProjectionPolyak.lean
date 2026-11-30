@@ -129,9 +129,8 @@ theorem greedy_projection_polyak_bridge
                 (f := fun l ↦ infDist (x k) (S l)) ?_
               intro l hl
               exact greedy_projection_method_selected_set_farthest hgreedy k l
-            · simpa [jk] using
-                (Finset.le_sup' (s := (Finset.univ : Finset (Fin m)))
-                  (f := fun l ↦ infDist (x k) (S l)) (Finset.mem_univ jk))
+            · exact Finset.le_sup' (s := (Finset.univ : Finset (Fin m)))
+                (f := fun l ↦ infDist (x k) (S l)) (Finset.mem_univ jk)
           have ht_eq' : t k = convex_feasibility_max_distance S (x k) := by
             simp [t, polyak_stepsize_of_ne_zero _ _ _ _ hg_ne, hg_norm]
           have ht_eq : t k = infDist (x k) (S jk) := by

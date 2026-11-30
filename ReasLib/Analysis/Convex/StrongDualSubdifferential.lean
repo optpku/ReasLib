@@ -500,7 +500,7 @@ lemma mem_primalCounterparts_implies_eval_subgradient_inequality
       _ ≤ ‖b‖ := by simpa [Real.norm_eq_abs] using hunit
   calc
     ‖a‖ + ((b - a) x : ℝ) = b x := by
-      rw [ContinuousLinearMap.sub_apply, hx_apply]
+      rw [sub_apply, hx_apply]
       ring
     _ ≤ ‖b‖ := hbx
 
@@ -516,7 +516,7 @@ lemma apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality
       2 * ‖a‖ = ‖(2 : ℝ) • a‖ := by rw [norm_smul, Real.norm_ofNat]
       _ ≥ ‖a‖ + ((((2 : ℝ) • a) - a) x : ℝ) := hineq ((2 : ℝ) • a)
       _ = ‖a‖ + a x := by
-        rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply]
+        rw [sub_apply, smul_apply]
         rw [smul_eq_mul, sub_eq_add_neg]
         ring
   have h_ax_le : a x ≤ ‖a‖ := by linarith
@@ -525,7 +525,7 @@ lemma apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality
     intro b
     calc
       b x = ‖a‖ + ((b - a) x : ℝ) := by
-        rw [ContinuousLinearMap.sub_apply, hax]
+        rw [sub_apply, hax]
         ring
       _ ≤ ‖b‖ := hineq b
   have hdual_bound : ∀ b : StrongDual ℝ E, ‖b x‖ ≤ 1 * ‖b‖ := by

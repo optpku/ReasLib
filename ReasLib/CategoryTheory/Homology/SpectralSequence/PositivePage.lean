@@ -91,7 +91,7 @@ theorem ofOne_page_pos
     (r : ℤ) (hr : 1 ≤ r) :
     (ofOne P E pageOneIso).page r (zero_le_one.trans hr) = E.page r hr := by
   have hzero : r ≠ 0 := by omega
-  simp only [ofOne, ofOnePage, dif_neg hzero]
+  simp only [ofOne, ofOnePage, dite_eq_right hzero]
 
 /-- The transition from page zero to page one in `Page.Zero.ofOne` is the supplied
 identification. -/

@@ -9,6 +9,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Presentation
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Restricted colimit presentations
 

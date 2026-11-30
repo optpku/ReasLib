@@ -7,6 +7,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open Filter

@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Data.NNReal.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Basic.Real.Basic
 
 universe u v
 

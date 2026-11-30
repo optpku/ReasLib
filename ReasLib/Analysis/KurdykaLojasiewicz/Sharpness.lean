@@ -72,7 +72,7 @@ theorem reparametrizeAbove_eq_coe {E : Type*} {σ : E → WithTop ℝ} {c : ℝ}
     {η : EReal} {φ : ℝ → ℝ} {z : E} (hz : reparametrizeAbove σ c η φ z < ⊤) :
     reparametrizeAbove σ c η φ z = (φ (levelGap σ c z) : EReal) := by
   -- Finiteness selects the active branch.
-  exact if_pos (reparametrizeAbove_lt_top_iff.mp hz)
+  exact ite_eq_left (reparametrizeAbove_lt_top_iff.mp hz)
 
 /-- The lifted value of a finite objective is a
 real coercion. -/

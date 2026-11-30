@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Normed.Group.BallSphere
 public import Mathlib.Topology.Category.TopCat.Sphere
 public import Mathlib.Topology.Covering.Quotient
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 noncomputable section

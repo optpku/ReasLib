@@ -3,6 +3,8 @@ module
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Tactic.DeriveFintype
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 namespace KleinBottle

@@ -25,10 +25,11 @@ variable {S : Scheme.{u}}
 /-- A section vanishes on an open when its restriction to the corresponding étale subobject is
 zero. -/
 def vanishesOn (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) (U : S.Etale)
-    (σ : F.1.obj (op U)) (W : U.left.Opens) : Prop :=
-  F.1.map
-      (MorphismProperty.Over.homMk W.ι :
-        (Scheme.Etale.mk (W.ι ≫ U.hom) : S.Etale) ⟶ U).op σ = 0
+    (σ : F.1.obj (op U)) (W : U.left.Opens) : Prop := by
+  let V : S.Etale := Scheme.Etale.mk (W.ι ≫ U.hom)
+  let i : V ⟶ U := (Scheme.Etale.forgetFullyFaithful S).preimage
+    (X := V) (Y := U) (Over.homMk W.ι (by rfl))
+  exact F.1.map i.op σ = 0
 
 /-- The small-étale point induced by a geometric point of the underlying scheme of an étale
 object. -/

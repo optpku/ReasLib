@@ -64,8 +64,9 @@ variable (r : ℕ)
 `S_j ⟶ S_i ⟶ S_0`. -/
 theorem transition_base_comp {i j : Set.Ici i0} (hij : i ≤ j) :
     D.map (homOfLE hij) ≫ D.map (homOfLE i.2) = D.map (homOfLE j.2) := by
-  rw [← D.map_comp]
-  rfl
+  exact (D.map_comp
+    (homOfLE (x := OrderDual.toDual (j : I)) (y := OrderDual.toDual (i : I)) hij)
+    (homOfLE (x := OrderDual.toDual (i : I)) (y := OrderDual.toDual i0) i.2)).symm
 
 /-- The associator identifying `S_j ×_{S_i} X_i` with `X_j = S_j ×_{S_0} X_0`. -/
 def assocIso {i j : Set.Ici i0} (hij : i ≤ j) :
@@ -102,8 +103,7 @@ instance instLocallyOfFiniteType_limitHom :
 locally of finite type. -/
 instance instLocallyOfFiniteType_legDomain (i : Set.Ici i0) :
     LocallyOfFiniteType (pullback.snd (stageHom D i0 f0 i) (c.π.app (i : I))) :=
-  MorphismProperty.pullback_snd (stageHom D i0 f0 i) (c.π.app (i : I))
-    (instLocallyOfFiniteType_stageHom D i0 f0 i)
+  instLocallyOfFiniteType_stageHom_pullbackSnd D i0 f0 i (c.π.app (i : I))
 
 variable (r : ℕ)
 

@@ -44,7 +44,7 @@ private lemma coordinateAEMeasurable (μ : ProbabilityMeasure (EuclideanSpace �
 coordinate evaluation at `i`. -/
 noncomputable def ProbabilityMeasure.coordinateLaw
     (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d))) (i : Fin d) : ProbabilityMeasure ℝ :=
-  μ.map (coordinateAEMeasurable μ i)
+  μ.map (fun x : EuclideanSpace ℝ (Fin d) ↦ x i)
 
 /-- The characteristic function of the `i`th coordinate marginal is the
 ambient characteristic function restricted to the `i`th coordinate axis. -/
@@ -287,8 +287,7 @@ measurable for every such law. -/
 @[expose] noncomputable def ProbabilityMeasure.innerLaw
     (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)))
     (t : EuclideanSpace ℝ (Fin d)) : ProbabilityMeasure ℝ :=
-  μ.map (f := fun x : EuclideanSpace ℝ (Fin d) ↦ inner ℝ t x)
-    (AEMeasurable.const_inner (c := t) aemeasurable_id')
+  μ.map (fun x : EuclideanSpace ℝ (Fin d) ↦ inner ℝ t x)
 
 /-- Weak convergence of probability measures on `ℝ^d` is preserved under the scalar
 projection in any fixed direction. -/
@@ -429,7 +428,7 @@ private lemma continuous_single_zero :
 /-- Push a real probability law forward along the embedding into the unique coordinate. -/
 private noncomputable def map_single_zero (ρ : ProbabilityMeasure ℝ) :
     ProbabilityMeasure (EuclideanSpace ℝ (Fin 1)) :=
-  ρ.map continuous_single_zero.measurable.aemeasurable
+  ρ.map (EuclideanSpace.single (0 : Fin 1))
 
 /-- The characteristic function of the embedded law evaluates the original characteristic
 function at the unique coordinate of the frequency. -/

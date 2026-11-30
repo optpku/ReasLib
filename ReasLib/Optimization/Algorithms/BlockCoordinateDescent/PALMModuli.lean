@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.Compactness.Compact
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Topology.MetricSpace.Bounded

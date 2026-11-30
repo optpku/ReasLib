@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quotients of restricted-scalar modules
 

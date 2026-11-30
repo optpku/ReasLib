@@ -8,6 +8,8 @@ module
 
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.FieldTheory.Cardinality
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.Algebra.MvPolynomial.Cardinal
 
 /-!
 # Large algebraically closed field extensions

@@ -78,7 +78,7 @@ theorem centerBracket_zeroFilledQuotient_uniformBound
             (θ.1 * r ^ (3 : ℕ)) =
           (W θ r - κ θ * r) / r ^ (2 : ℕ) := by
       field_simp [hθ_ne, hr_ne]
-    simp only [centerBracketZeroFilledQuotient, hweight, if_false,
+    simp only [centerBracketZeroFilledQuotient, hweight, ite_false,
       htransport']
     rw [hscalar]
     have hrpow_ne : r ^ (2 : ℕ) ≠ 0 := pow_ne_zero 2 hr_ne

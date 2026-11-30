@@ -24,22 +24,22 @@ noncomputable def multiplierSymbol_radialExpansion (γ : ℝ) :
 noncomputable def pointRow_radialExpansion (b i : Fin 2) :
     RadialExpansion (fun α z ↦ pointRow α z b i) := by
   by_cases hi : i = 0
-  · simpa only [pointRow, hi, if_true] using RadialExpansion.const 1
+  · simpa only [pointRow, hi, ite_true] using RadialExpansion.const 1
   · by_cases hb : b = 0
-    · simpa only [pointRow, hi, hb, if_false, if_true] using delaySymbol_radialExpansion
-    · simpa only [pointRow, hi, hb, if_false] using RadialExpansion.const 0
+    · simpa only [pointRow, hi, hb, ite_false, ite_true] using delaySymbol_radialExpansion
+    · simpa only [pointRow, hi, hb, ite_false] using RadialExpansion.const 0
 
 /-- Each entry of either discounted normal row has a radial expansion for every real `γ`. -/
 noncomputable def normalRow_radialExpansion (γ : ℝ) (b i : Fin 2) :
     RadialExpansion (fun α z ↦ normalRow α γ z b i) := by
   by_cases hb : b = 0
   · by_cases hi : i = 0
-    · simpa only [normalRow, hi, hb, if_true] using delaySymbol_radialExpansion.neg
-    · simpa only [normalRow, hi, hb, if_false, if_true] using
+    · simpa only [normalRow, hi, hb, ite_true] using delaySymbol_radialExpansion.neg
+    · simpa only [normalRow, hi, hb, ite_false, ite_true] using
         (multiplierSymbol_radialExpansion γ).neg
   · by_cases hi : i = 0
-    · simpa only [normalRow, hi, hb, if_false, if_true] using RadialExpansion.const 0
-    · simpa only [normalRow, hi, hb, if_false] using multiplierSymbol_radialExpansion γ
+    · simpa only [normalRow, hi, hb, ite_false, ite_true] using RadialExpansion.const 0
+    · simpa only [normalRow, hi, hb, ite_false] using multiplierSymbol_radialExpansion γ
 
 /-- The finite lag multiplier in each block has a radial expansion obtained by
 summing the weighted contributions from both lag directions. -/

@@ -110,7 +110,7 @@ theorem IsIID.tail_not_tendstoInMeasure
         have hdist_pos : 0 < dist (X 1 ω) (X 0 ω) := lt_of_le_of_ne dist_nonneg hω.symm
         obtain ⟨n, hn⟩ := exists_nat_one_div_lt hdist_pos
         refine Set.mem_iUnion.mpr ⟨n, ?_⟩
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         exact le_of_lt hn
       · intro hω
         rcases Set.mem_iUnion.mp hω with ⟨n, hn⟩

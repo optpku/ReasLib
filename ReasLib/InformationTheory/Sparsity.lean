@@ -32,6 +32,7 @@ theorem support_encard_eq_hammingNorm (x : ι → α) :
   rw [Set.encard_eq_coe_toFinset_card, hammingNorm]
   congr
   ext i
+  rw [Set.mem_toFinset]
   simp [Function.support]
 
 /-- The Hamming count is the cardinality of the complement

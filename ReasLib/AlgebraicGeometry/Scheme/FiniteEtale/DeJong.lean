@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs

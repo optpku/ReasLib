@@ -29,7 +29,7 @@ namespace MeasureTheory.ProbabilityMeasure
 splits into the scaled characteristic function and the translation phase. -/
 private lemma charFun_map_affine_eq
     (σ : ProbabilityMeasure ℝ) (a d t : ℝ) :
-    charFun ((map σ (measurable_affineMap a d).aemeasurable : ProbabilityMeasure ℝ) : Measure ℝ) t =
+    charFun ((map σ (fun x ↦ a * x + d) : ProbabilityMeasure ℝ) : Measure ℝ) t =
       charFun (σ : Measure ℝ) (a * t) *
         Complex.exp ((((d * t : ℝ) : ℂ) * Complex.I)) := by
   -- factor the affine map into a scaling followed by a translation, then apply the
@@ -48,8 +48,8 @@ private lemma charFun_map_affine_eq
 then `σ` is recovered by pushing `τ` forward along the inverse affine map. -/
 lemma eq_map_inverse_affine_of_eq_map_affine
     {σ τ : ProbabilityMeasure ℝ} {c d : ℝ} (hc : c ≠ 0)
-    (h : τ = map σ (measurable_affineMap c d).aemeasurable) :
-    σ = map τ (measurable_affineMap c⁻¹ (-(c⁻¹ * d))).aemeasurable := by
+    (h : τ = map σ (fun x ↦ c * x + d)) :
+    σ = map τ (fun x ↦ c⁻¹ * x + -(c⁻¹ * d)) := by
   -- rewrite `τ` by the given affine factorization, then compose with the explicit
   -- inverse affine map and simplify the composite to `id`.
   rw [h]
@@ -91,8 +91,8 @@ private lemma tendsto_map_affine_nat
     (hc : Tendsto c atTop (𝓝 cLim))
     (hd : Tendsto d atTop (𝓝 dLim))
     (hBound : ∀ n : ℕ, |c n| ≤ B) :
-    Tendsto (fun n : ℕ ↦ map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
-      atTop (𝓝 (map η (measurable_affineMap cLim dLim).aemeasurable)) := by
+    Tendsto (fun n : ℕ ↦ map (ηs n) (fun x ↦ c n * x + d n))
+      atTop (𝓝 (map η (fun x ↦ cLim * x + dLim))) := by
   refine ProbabilityMeasure.tendsto_iff_tendsto_charFun.2 ?_
   intro t
   let K : Set ℝ := Set.Icc (-(B * |t|)) (B * |t|)
@@ -148,8 +148,8 @@ lemma tendsto_map_affine_of_tendsto
     (hc : Tendsto c atTop (𝓝 cLim))
     (hd : Tendsto d atTop (𝓝 dLim))
     (hBound : ∀ n : ℕ+, |c n| ≤ B) :
-    Tendsto (fun n : ℕ+ ↦ map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
-      atTop (𝓝 (map η (measurable_affineMap cLim dLim).aemeasurable)) := by
+    Tendsto (fun n : ℕ+ ↦ map (ηs n) (fun x ↦ c n * x + d n))
+      atTop (𝓝 (map η (fun x ↦ cLim * x + dLim))) := by
   rw [tendsto_pnat_atTop_iff_succPNat] at hηs hc hd ⊢
   exact tendsto_map_affine_nat
     (ηs := fun n : ℕ ↦ ηs (Nat.succPNat n))
@@ -256,7 +256,7 @@ large shift keeps the affine image of `(-R, R)` outside `(-S, S)`, then the targ
 `(-S, S)` is strictly below `1 / 4`. -/
 lemma mass_Ioo_lt_quarter_of_large_shift
     {η ξ : ProbabilityMeasure ℝ} {c d M R S : ℝ}
-    (hmap : ξ = map η (measurable_affineMap c d).aemeasurable)
+    (hmap : ξ = map η (fun x ↦ c * x + d))
     (hc_nonneg : 0 ≤ c) (hc_le : c ≤ M) (hR_nonneg : 0 ≤ R) (hS_nonneg : 0 ≤ S)
     (hd_large : S + M * R < |d|)
     (hη_mass : ((3 : ENNReal) / 4) < ((η : Measure ℝ) (Set.Ioo (-R) R))) :
@@ -313,7 +313,7 @@ lemma eventually_abs_shift_le_of_tendsto
     {c d : ℕ+ → ℝ} {M : ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc_pos : ∀ n : ℕ+, 0 < c n)
     (hScale : ∀ᶠ n : ℕ+ in atTop, c n ≤ M) :
     ∃ D : ℝ, ∀ᶠ n : ℕ+ in atTop, |d n| ≤ D := by
@@ -364,7 +364,7 @@ lemma tendsto_norm_charFun_of_scale_tendsto_zero
     {ηs ξs : ℕ → ProbabilityMeasure ℝ} {η : ProbabilityMeasure ℝ}
     {c d : ℕ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
-    (hfac : ∀ n, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc0 : Tendsto c atTop (𝓝 0)) (t : ℝ) :
     Tendsto (fun n ↦ ‖charFun (ξs n : Measure ℝ) t‖) atTop (𝓝 1) := by
   let K : Set ℝ := Set.Icc (-|t|) |t|
@@ -410,7 +410,7 @@ lemma eq_diracProba_of_scale_tendsto_zero
     {c d : ℕ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc0 : Tendsto c atTop (𝓝 0)) :
     ∃ x : ℝ, ξ = diracProba x := by
   let t : ℕ → ℝ := fun k ↦ 1 / ((k : ℝ) + 1)
@@ -463,7 +463,7 @@ private lemma eventually_scale_ge_of_nonDirac_target
     {c d : ℕ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc_pos : ∀ n, 0 < c n)
     (hξ_nontrivial : ∀ x : ℝ, ξ ≠ diracProba x) :
     ∃ m : ℝ, 0 < m ∧ ∀ᶠ n in atTop, m ≤ c n := by
@@ -509,14 +509,14 @@ private lemma eventually_scale_le_of_nonDirac_source
     {c d : ℕ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc_pos : ∀ n, 0 < c n)
     (hη_nontrivial : ∀ x : ℝ, η ≠ diracProba x) :
     ∃ M : ℝ, ∀ᶠ n in atTop, c n ≤ M := by
   have hinvfac :
       ∀ n,
         ηs n =
-          map (ξs n) (measurable_affineMap ((c n)⁻¹) (-((c n)⁻¹ * d n))).aemeasurable :=
+          map (ξs n) (fun x ↦ (c n)⁻¹ * x + -((c n)⁻¹ * d n)) :=
     fun n ↦ eq_map_inverse_affine_of_eq_map_affine (ne_of_gt (hc_pos n)) (hfac n)
   obtain ⟨m, hm_pos, hm_event⟩ :=
     eventually_scale_ge_of_nonDirac_target
@@ -545,7 +545,7 @@ lemma eventually_scale_mem_Icc_of_tendsto
     {c d : ℕ+ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc_pos : ∀ n : ℕ+, 0 < c n)
     (hη_nontrivial : ∀ x : ℝ, η ≠ diracProba x)
     (hξ_nontrivial : ∀ x : ℝ, ξ ≠ diracProba x) :
@@ -590,11 +590,11 @@ lemma exists_pos_affine_of_tendsto
     {c d : ℕ+ → ℝ}
     (hηs : Tendsto ηs atTop (𝓝 η))
     (hξs : Tendsto ξs atTop (𝓝 ξ))
-    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (measurable_affineMap (c n) (d n)).aemeasurable)
+    (hfac : ∀ n : ℕ+, ξs n = map (ηs n) (fun x ↦ c n * x + d n))
     (hc_pos : ∀ n : ℕ+, 0 < c n)
     (hη_nontrivial : ∀ x : ℝ, η ≠ diracProba x)
     (hξ_nontrivial : ∀ x : ℝ, ξ ≠ diracProba x) :
-    ∃ cLim dLim, 0 < cLim ∧ ξ = map η (measurable_affineMap cLim dLim).aemeasurable := by
+    ∃ cLim dLim, 0 < cLim ∧ ξ = map η (fun x ↦ cLim * x + dLim) := by
   obtain ⟨m, M, hm_pos, hScale⟩ :=
     eventually_scale_mem_Icc_of_tendsto
       (ηs := ηs) (ξs := ξs) (c := c) (d := d)
@@ -651,7 +651,7 @@ lemma exists_pos_affine_of_tendsto
       Tendsto
         (fun n : ℕ ↦ ξs (Nat.succPNat (N + φ n)))
         atTop
-        (𝓝 (map η (measurable_affineMap uLim.1 uLim.2).aemeasurable)) := by
+        (𝓝 (map η (fun x ↦ uLim.1 * x + uLim.2))) := by
     -- once the coefficient subsequence converges inside the compact box, the
     -- affine-image continuity lemma identifies the weak limit of the corresponding affine images.
     convert

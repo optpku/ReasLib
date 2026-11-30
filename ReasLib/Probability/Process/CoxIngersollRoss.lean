@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.Probability.LaplaceTransform.Atom
 import Mathlib.Analysis.SpecificLimits.Basic

@@ -4,6 +4,7 @@ public import ReasLib.Probability.Process.PathSpace
 public import ReasLib.Topology.NNReal
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 import Mathlib.Data.NNRat.Encodable
 import Mathlib.MeasureTheory.Constructions.Cylinders
@@ -62,7 +63,7 @@ theorem MeasureTheory.continuousPathSpace_comap_pi_eq_borel :
         ] e := by
       -- Under the pullback `σ`-algebra, each rational-time coordinate is measurable by definition.
       exact
-        @measurable_pi_lambda BrownianPathSpace ℚ≥0 (fun _ : ℚ≥0 ↦ ℝ)
+        @Measurable.of_eval BrownianPathSpace ℚ≥0 (fun _ : ℚ≥0 ↦ ℝ)
           (MeasurableSpace.comap ((↑) : BrownianPathSpace → NNReal → ℝ) MeasurableSpace.pi)
           (fun _ : ℚ≥0 ↦ inferInstance) e
           (fun q ↦ by
@@ -91,7 +92,7 @@ open Filter Set ContinuousMap
 @[expose] noncomputable def law {Ω : Type*} [MeasurableSpace Ω]
     (P : ProbabilityMeasure Ω) (X : Ω → BrownianPathSpace) (hX : Measurable X) :
     ProbabilityMeasure BrownianPathSpace :=
-  P.map hX.aemeasurable
+  P.mapAEMeasurable hX.aemeasurable
 
 -- Proof sketch: each coordinate map `ω ↦ ω (times i)` is continuous on `C([0, ∞), ℝ)`, and a
 -- finite product of measurable coordinate maps is measurable.
@@ -101,13 +102,13 @@ theorem measurable_evalTuple {n : ℕ} (times : Fin (n + 1) → NNReal) :
     Measurable (fun ω : BrownianPathSpace ↦ fun i ↦ ω (times i)) := by
   -- Each coordinate evaluation is continuous, hence measurable, and finite products preserve
   -- measurability.
-  exact measurable_pi_lambda _ fun i ↦ (continuous_eval_const (times i)).measurable
+  exact Measurable.of_eval fun i ↦ (continuous_eval_const (times i)).measurable
 
 /-- The finite-dimensional marginal of a probability measure on `C([0, ∞), ℝ)` along the time
 tuple `times`. -/
 @[expose] noncomputable def marginal (μ : ProbabilityMeasure BrownianPathSpace)
     {n : ℕ} (times : Fin (n + 1) → NNReal) : ProbabilityMeasure (Fin (n + 1) → ℝ) :=
-  ProbabilityMeasure.map μ (measurable_evalTuple times).aemeasurable
+  ProbabilityMeasure.mapAEMeasurable μ (measurable_evalTuple times).aemeasurable
 
 -- Proof sketch: unfold `marginal`; it is defined as the
 -- pushforward of `μ` by the path-evaluation map `ω ↦ (ω (times i))ᵢ`.
@@ -117,7 +118,7 @@ theorem toMeasure_marginal (μ : ProbabilityMeasure BrownianPathSpace)
     {n : ℕ} (times : Fin (n + 1) → NNReal) :
     (marginal μ times : Measure (Fin (n + 1) → ℝ)) =
       (μ : Measure BrownianPathSpace).map (fun ω ↦ fun i ↦ ω (times i)) := by
-  -- This is exactly the defining coercion of `ProbabilityMeasure.map` to an underlying measure.
+  -- This is exactly the defining coercion of `ProbabilityMeasure.mapAEMeasurable` to an underlying measure.
   rfl
 
 /-- Equality of all tuple marginals gives equality of the pushforwards by restriction to any
@@ -142,7 +143,7 @@ private theorem map_restrict_eq_of_marginal_eq
     MeasurableEquiv.piCongrLeft (fun _ : I ↦ ℝ) e
   have hf : Measurable f := by
     -- The enumerated coordinate tuple is measurable coordinatewise.
-    exact measurable_pi_lambda _ fun i ↦ (continuous_eval_const (times i)).measurable
+    exact Measurable.of_eval fun i ↦ (continuous_eval_const (times i)).measurable
   have hfin : (P : Measure BrownianPathSpace).map f = (Q : Measure BrownianPathSpace).map f := by
     -- Rewrite the chosen enumeration as a finite-dimensional distribution.
     simpa only [toMeasure_marginal, f] using congrArg
@@ -209,7 +210,7 @@ theorem ext_probabilityMeasure
     by_cases hI : I.Nonempty
     · have hmap := map_restrict_eq_of_marginal_eq h hI
       have hRestrict : Measurable (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) :=
-        measurable_pi_lambda _ fun i ↦ (continuous_eval_const (i : NNReal)).measurable
+        Measurable.of_eval fun i ↦ (continuous_eval_const (i : NNReal)).measurable
       have hmap_apply_P :
           (P : Measure BrownianPathSpace).map (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) S =
             (P : Measure BrownianPathSpace) ((fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) ⁻¹' S) :=

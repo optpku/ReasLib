@@ -25,17 +25,17 @@ def extendZero {X : Type*} [Zero X] (x : ℕ → X) (k : ℤ) : X :=
 @[simp] lemma extendZero_negSucc {X : Type*} [Zero X] (x : ℕ → X) (k : ℕ) :
     extendZero x (-(k + 1 : ℤ)) = 0 := by
   have hneg : ¬ (0 : ℤ) ≤ -(k + 1 : ℤ) := by omega
-  simp only [extendZero, if_neg hneg]
+  simp only [extendZero, ite_eq_right hneg]
 
 /-- The bilateral delay restricts to the one-sided delay after zero extension. -/
 lemma extendZero_delay {X : Type*} [Zero X] (x : ℕ → X) (j k : ℕ) :
     extendZero x ((k : ℤ) - j) = zeroDelay x j k := by
   by_cases hj : j ≤ k
   · have hkj : (0 : ℤ) ≤ (k : ℤ) - j := by omega
-    simp only [extendZero, if_pos hkj, zeroDelay, if_pos hj]
+    simp only [extendZero, ite_eq_left hkj, zeroDelay, ite_eq_left hj]
     congr 1
     omega
   · have hkj : ¬ (0 : ℤ) ≤ (k : ℤ) - j := by omega
-    simp only [extendZero, if_neg hkj, zeroDelay, if_neg hj]
+    simp only [extendZero, ite_eq_right hkj, zeroDelay, ite_eq_right hj]
 
 end ADMM.UnitCircle.Supply

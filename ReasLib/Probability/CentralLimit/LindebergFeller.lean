@@ -21,6 +21,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 
 public section
 
@@ -50,7 +51,9 @@ private lemma tailProbLeScaledTruncatedSecondMoment
   let s : Set Ω := {ω | ε < |A n i ω|}
   have hs : MeasurableSet s := by
     -- Proof comment: the tail event is measurable because each array entry is measurable.
-    exact measurableSet_lt measurable_const (measurable_abs.comp (A.measurable_entry n i))
+    exact measurableSet_lt measurable_const
+      ((continuous_abs : Continuous (fun x : ℝ ↦ |x|)).measurable.comp
+        (A.measurable_entry n i))
   have hsqInt : Integrable (fun ω ↦ (A n i ω) ^ (2 : ℕ)) μ := by
     simpa using
       (RealRandomVariableArray.IsNormed.memLp_two (A := A) (μ := μ) n i).integrable_sq
@@ -1041,7 +1044,8 @@ private lemma tailMeasure_le_gapIntegral
   let ν : Measure ℝ := (A.varianceWeightedRowLaw μ n : Measure ℝ)
   let s : Set ℝ := {x | ε < |x|}
   have hs : MeasurableSet s := by
-    exact measurableSet_lt measurable_const measurable_abs
+    exact measurableSet_lt measurable_const
+      (continuous_abs : Continuous (fun x : ℝ ↦ |x|)).measurable
   have hLeftInt : Integrable (s.indicator fun _ : ℝ ↦ c) ν := by
     exact (integrable_const c).indicator hs
   have hRightInt : Integrable centeredQuadraticCharFunKernelReGap ν := by
@@ -1183,7 +1187,8 @@ private lemma isNull_and_tendsto_gaussian_of_lindeberg
       Tendsto (fun n ↦ A.varianceWeightedRowLaw μ n) atTop (𝓝 (diracProba (0 : ℝ))) :=
     A.tendsto_varianceWeightedRowLaw μ hLindeberg
   refine ⟨hNull, ?_⟩
-  rw [ProbabilityMeasure.tendsto_iff_tendsto_charFun]
+  refine ProbabilityMeasure.tendsto_of_tendsto_charFun (μ := A.rowSumLaw μ)
+    (μ₀ := (⟨gaussianReal 0 1, inferInstance⟩ : ProbabilityMeasure ℝ)) ?_
   intro t
   let s : ℕ → ℂ := fun n ↦
     ∑ i : Fin (A.rowLength n), Complex.log (charFun (μ.map (A n i)) t)

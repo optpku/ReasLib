@@ -80,7 +80,7 @@ theorem constraintGradient_eq (x : EuclideanSpace ℝ (Fin 1)) :
       (2 + Real.sin (equiv x)) •
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) := by
   rw [EqualityConstrained.constraintGradient_def, fderiv_constraint]
-  simp
+  simp [ContinuousLinearMap.adjoint_id]
 
 /-- The objective is smooth on the whole scalar Euclidean space. -/
 theorem contDiff_objective : ContDiff ℝ ∞ objective := by

@@ -8,6 +8,7 @@ import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.Probability.Kernel.Integral
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -66,7 +67,7 @@ theorem HasMarkovKernelTransitions.rowProbabilityMeasure_eq_map
     {T E : Type*} [Preorder T] [Add T] [MeasurableSpace E]
     {κ : T → Kernel E E} {P : E → ProbabilityMeasure Ω} {Y : T → Ω → E}
     (hY : HasMarkovKernelTransitions κ P Y) (t : T) (x : E) :
-    hY.rowProbabilityMeasure t x = (P x).map (hY.measurable_process t).aemeasurable := by
+    hY.rowProbabilityMeasure t x = (P x).map (Y t) := by
   apply ProbabilityMeasure.toMeasure_injective
   rw [ProbabilityMeasure.toMeasure_map]
   exact (hY.transition_eq x t).symm
@@ -191,7 +192,7 @@ private lemma nnrealPrefixTuple_preimage_measurable_generatedFiltration
   let sPrev : NNReal := prefixTimes (Fin.last m)
   have hprefixMeas :
       Measurable[generatedFiltrationSpace X sPrev] prefixTuple := by
-    refine @measurable_pi_lambda α (Fin (m + 1)) (fun _ ↦ E)
+    refine @Measurable.of_eval α (Fin (m + 1)) (fun _ ↦ E)
       (generatedFiltrationSpace X sPrev) (fun _ ↦ ‹MeasurableSpace E›) _ fun i ↦ ?_
     have hi : prefixTimes i ≤ sPrev :=
       htimes (Fin.castSucc_le_castSucc_iff.mpr i.le_last)
@@ -237,7 +238,7 @@ theorem HasMarkovKernelTransitions.orderedTupleLawSucc_eq_compProd
     simpa [gap] using add_tsub_cancel_of_le hsPrevLast
   have hprefixTupleMeas : Measurable prefixTuple := by
     -- Proof comment: each prefix coordinate is one of the measurable process coordinates.
-    exact measurable_pi_lambda _ fun i ↦ hY.measurable_process (prefixTimes i)
+    exact Measurable.of_eval fun i ↦ hY.measurable_process (prefixTimes i)
   have hprefixLast :
       lastPrefix ∘ prefixTuple = Y sPrev := by
     -- Proof comment: the last coordinate of the prefix tuple is exactly the predecessor state.

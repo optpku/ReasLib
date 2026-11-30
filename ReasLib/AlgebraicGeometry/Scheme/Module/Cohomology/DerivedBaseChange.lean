@@ -531,6 +531,11 @@ noncomputable def affineBaseModuleDerivedGlobalSectionsBaseChangeMap
         (affineBaseModuleDerivedGlobalSections A f ℱ) ⟶
       affineBaseChangedModuleDerivedGlobalSections A A' f ℱ := by
   let K := (HomotopyCategory.singleFunctor X.Modules 0).obj ℱ
+  let sourceIso : (DerivedCategory.singleFunctor X.Modules 0).obj ℱ ≅
+      (DerivedCategory.Qh : HomotopyCategory X.Modules (up ℤ) ⥤
+        DerivedCategory X.Modules).obj K :=
+    (DerivedCategory.quotientCompQhIso X.Modules).symm.app
+      ((HomologicalComplex.single X.Modules (up ℤ) 0).obj ℱ)
   let mate := CategoryTheory.DerivedBaseChange.app
     (affineBaseModuleDerivedAdjunction A f)
     (affineBaseModuleDerivedAdjunction A'
@@ -552,13 +557,20 @@ noncomputable def affineBaseModuleDerivedGlobalSectionsBaseChangeMap
         (Scheme.AffineBaseChange.baseChange A A' f).Modules (up ℤ)).mapIso
           ((HomologicalComplex.singleMapHomologicalComplex
             (Scheme.Modules.pullback (Scheme.AffineBaseChange.toSource A A' f))
-            (up ℤ) 0).app ℱ))
+            (up ℤ) 0).app ℱ)) ≪≫
+    (DerivedCategory.quotientCompQhIso
+      (Scheme.AffineBaseChange.baseChange A A' f).Modules).app
+        ((HomologicalComplex.single
+          (Scheme.AffineBaseChange.baseChange A A' f).Modules (up ℤ) 0).obj
+            (Scheme.Modules.AffineBaseChange.baseChange A A' f ℱ))
   let comparison :=
     (affineBaseModuleDerivedGlobalSectionsFunctor A'
       (Scheme.AffineBaseChange.toBase A A' f)).map
       ((Functor.LeftDerived.Homotopy.counit
         (Scheme.Modules.pullback
           (Scheme.AffineBaseChange.toSource A A' f))).app K ≫ singleIso.hom)
-  exact mate ≫ comparison
+  exact (affineBaseModuleDerivedGlobalSectionsFunctor A f ⋙
+    ModuleCat.derivedExtensionOfScalars (algebraMap A A')).map sourceIso.hom ≫
+      mate ≫ comparison
 
 end AlgebraicGeometry.Scheme.Modules

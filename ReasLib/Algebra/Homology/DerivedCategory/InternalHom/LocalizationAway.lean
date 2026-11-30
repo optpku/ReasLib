@@ -57,30 +57,13 @@ noncomputable def restrictedRegularAddIso (f : A) :
 @[stacks 0A6C "restricted regular localization scalar compatibility"]
 theorem restrictedRegularAddIso_smul (f r : A) :
     (restrictedRegularAddIso f).hom ≫
-        (ModuleCat.of A (Localization.Away f)).smul r =
-      (CategoryTheory.ModuleCat.restrictedRegular
-        (algebraMap A (Localization.Away f))).smul r ≫
+        ((ModuleCat.of A (Localization.Away f)).smul r).asHom =
+      ((CategoryTheory.ModuleCat.restrictedRegular
+        (algebraMap A (Localization.Away f))).smul r).asHom ≫
         (restrictedRegularAddIso f).hom := by
   ext x
-  rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
-  have hφ (y : CategoryTheory.ModuleCat.restrictedRegular
-      (algebraMap A (Localization.Away f))) :
-      (ConcreteCategory.hom (restrictedRegularAddIso f).hom) y =
-        CategoryTheory.ModuleCat.RestrictScalars.regularEquiv
-          (A := A) (B := Localization.Away f) y := rfl
-  have ht (y : Localization.Away f) :
-      (ConcreteCategory.hom
-        ((ModuleCat.of A (Localization.Away f)).smul r)) y = r • y := rfl
-  have hs (y : CategoryTheory.ModuleCat.restrictedRegular
-      (algebraMap A (Localization.Away f))) :
-      (ConcreteCategory.hom
-        ((CategoryTheory.ModuleCat.restrictedRegular
-          (algebraMap A (Localization.Away f))).smul r)) y = r • y := rfl
-  rw [hφ, ht, hs, hφ]
-  exact (CategoryTheory.ModuleCat.RestrictScalars.regularEquiv
-    (A := A) (B := Localization.Away f)).map_smul r
-      (show CategoryTheory.ModuleCat.restrictedRegular
-        (algebraMap A (Localization.Away f)) from x) |>.symm
+  exact ((CategoryTheory.ModuleCat.RestrictScalars.regularEquiv
+    (A := A) (B := Localization.Away f)).map_smul r x).symm
 
 /-- The restricted regular `A_f`-module is canonically the localization `A_f` as an
 `A`-module. -/

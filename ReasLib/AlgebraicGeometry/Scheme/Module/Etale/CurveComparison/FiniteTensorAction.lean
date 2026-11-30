@@ -32,18 +32,16 @@ def representation (U : OpenInvariantSubmodule Λ G M) : G →* Module.End Λ (q
   map_one' := by
     apply U.submodule.linearMap_qext
     ext x
-    change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ 1) x) = U.submodule.mkQ x
-    rw [map_one]
-    rfl
+    change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ 1).asHom x) = U.submodule.mkQ x
+    rw [map_one] <;> rfl
   map_mul' := by
     intro g h
     apply U.submodule.linearMap_qext
     ext x
-    change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ (g * h)) x) =
-      U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ g)
-        (CompactModule.linear Λ (M.obj.ρ h) x))
-    rw [map_mul]
-    rfl
+    change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ (g * h)).asHom x) =
+      U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ g).asHom
+        (CompactModule.linear Λ (M.obj.ρ h).asHom x))
+    rw [map_mul] <;> rfl
 
 /-- The WHOLE kernel is open here because this coefficient quotient is finite.
 No such assertion is made for an arbitrary infinite discrete module. -/
@@ -59,15 +57,16 @@ def normalKernel (U : OpenInvariantSubmodule Λ G M) : OpenNormalSubgroup G wher
           AddSubgroup.quotient_finite_of_isOpen U.submodule.toAddSubgroup U.isOpen
         have hfix (x : quotient U) : IsOpen {g : G | representation U g x = x} := by
           obtain ⟨m, rfl⟩ := U.submodule.mkQ_surjective x
-          have hc : Continuous (fun g : G ↦ CompactModule.linear Λ (M.obj.ρ g) m - m) :=
-            (M.property.comp (continuous_id.prodMk continuous_const)).sub continuous_const
+          have hc : Continuous (fun g : G ↦ CompactModule.linear Λ (M.obj.ρ g).asHom m - m) :=
+            (M.property.comp (continuous_id.prodMk (continuous_const (y := m)))).sub
+              continuous_const
           convert U.isOpen.preimage hc using 1
           ext g
           exact Submodule.Quotient.eq U.submodule
         have hker : {g : G | representation U g = 1} =
             ⋂ x : quotient U, {g : G | representation U g x = x} := by
           ext g
-          simp only [Set.mem_setOf_eq, Set.mem_iInter]
+          simp only [Set.mem_ofPred_eq, Set.mem_iInter]
           constructor
           · intro h x
             rw [h]
@@ -114,7 +113,8 @@ theorem tensor_balanced (U : OpenInvariantSubmodule Λ G M)
         TensorProduct.add_tmul, TensorProduct.tmul_add] using congrArg₂ (· + ·) hr hs
   | single q c =>
       obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
-      simpa [groupAlgebraAction, quotientRepresentation, representation,
+      have hrep : representation U g x = action U g x := rfl
+      simpa [groupAlgebraAction, quotientRepresentation, hrep,
         MonoidAlgebra.coeff_single, TensorProduct.tmul_smul, TensorProduct.smul_tmul',
         smul_eq_mul, mul_comm] using tensor_action_eq U g (c * a) x
 

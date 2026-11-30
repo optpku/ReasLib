@@ -26,7 +26,8 @@ theorem exists_measurableSet_tendstoUniformlyOn_of_ae_tendsto
   -- Convert measurability to strong measurability and apply Egorov at half the tolerance.
   obtain ⟨t, ht_meas, ht_small, ht_uniform⟩ :=
     tendstoUniformlyOn_of_ae_tendsto'
-      (fun n ↦ (hf n).stronglyMeasurable) hg.stronglyMeasurable h_tendsto (half_pos hε)
+      (fun n ↦ (hf n).stronglyMeasurable) hg.stronglyMeasurable h_tendsto
+      (ε := ENNReal.ofReal (ε / 2)) (ENNReal.ofReal_pos.mpr (half_pos hε))
   refine ⟨tᶜ, ht_meas.compl, ?_, ht_uniform⟩
   simpa only [compl_compl] using
     (lt_of_le_of_lt ht_small ((ENNReal.ofReal_lt_ofReal_iff hε).2 (half_lt_self_iff.mpr hε)))

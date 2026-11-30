@@ -154,7 +154,7 @@ private lemma exists_corrected_extension_hom
     rw [map_add,
       show algebraMap Q.Ring S' (δ s : Q.Ring) = 0 by exact (δ s).2,
       add_zero]
-    simp [P0, G]
+    exact φ.algebraMap_toRingHom (MvPolynomial.X s)
   let φu : P0.Hom Q := Extension.Hom.ofAlgHom ψ hψcomm
   have hsubToKer_X : ∀ s, (φu.subToKer φ) (MvPolynomial.X s) = δ s := by
     intro s
@@ -351,7 +351,8 @@ private lemma section_image_ideal_le_ker_of_generator_vanishing
   -- The source construction defines `J'` as the span of these explicit section generators.
   refine Ideal.span_le.mpr ?_
   rintro _ ⟨x, rfl⟩
-  simpa [RingHom.mem_ker] using hzero x
+  change φInf (SectionQuotient.generatorToInfinitesimal ((Generators.self R S).toExtension) l x) = 0
+  exact hzero x
 
 /-- Helper for Lemma 10.149.1: once the corrected infinitesimal lift kills the section-image
 ideal, it factors through the quotient self-presentation `P/J'`. -/
@@ -384,26 +385,13 @@ private lemma factor_through_section_quotient_of_cotangent_vanish
       (SectionQuotient.ideal_le_ker ((Generators.self R S).toExtension) l)
   refine ⟨Ideal.Quotient.liftₐ Jbar φInf hker, ?_⟩
   -- Compare the two candidate reductions after precomposing with the quotient map from `P0.inf/J'`.
-  refine Ideal.Quotient.algHom_ext (R₁ := R) (I := Jbar) ?_
-  calc
-    (((Ideal.Quotient.mkₐ R I).comp (Ideal.Quotient.liftₐ Jbar φInf hker)).comp
-        (Ideal.Quotient.mkₐ R Jbar)) =
-        (Ideal.Quotient.mkₐ R I).comp φInf := by
-          rw [AlgHom.comp_assoc, Ideal.Quotient.liftₐ_comp]
-    _ = f.comp
-        (IsScalarTower.toAlgHom R ((Generators.self R S).toExtension.infinitesimal.Ring) S) := hφInf
-    _ =
-        f.comp
-          ((IsScalarTower.toAlgHom R
-              (SectionQuotient.extension ((Generators.self R S).toExtension) l).Ring S).comp
-            (Ideal.Quotient.mkₐ R Jbar)) := by
-              rw [hquot]
-    _ =
-        (f.comp
-          (IsScalarTower.toAlgHom R
-            (SectionQuotient.extension ((Generators.self R S).toExtension) l).Ring S)).comp
-          (Ideal.Quotient.mkₐ R Jbar) := by
-            rw [← AlgHom.comp_assoc]
+  refine Ideal.Quotient.algHom_ext (R₁ := R) (I := Jbar) <| AlgHom.ext fun x ↦ ?_
+  change (Ideal.Quotient.mkₐ R I) (φInf x) =
+    f ((IsScalarTower.toAlgHom R
+      (SectionQuotient.extension ((Generators.self R S).toExtension) l).Ring S)
+      (Ideal.Quotient.mkₐ R Jbar x))
+  exact (AlgHom.congr_fun hφInf x).trans
+    (congrArg (fun y : S ↦ f y) (AlgHom.congr_fun hquot x).symm)
 
 /-- Helper for Lemma 10.149.1: if the descended infinitesimal lift kills the section-image ideal,
 then the owner cotangent obstruction already vanishes on the chosen section. -/
@@ -427,7 +415,7 @@ private lemma cotangent_vanish_of_section_image_ideal_le_ker
   have hzero :
       infinitesimal_lift (R := R) (S := S) Q hQsq φ
           (SectionQuotient.generatorToInfinitesimal ((Generators.self R S).toExtension) l x) = 0 := by
-    simpa [RingHom.mem_ker] using hker hgen
+    exact hker hgen
   rw [SectionQuotient.generatorToInfinitesimal_apply,
     SectionQuotient.generator_apply,
     infinitesimal_lift_apply_cotangent_representative
@@ -453,8 +441,7 @@ private lemma infinitesimal_lift_eq_of_sub_eq_zero
     have hmk_zero :
         Extension.Cotangent.mk ((φ₁.subToKer φ₂) (MvPolynomial.X s)) = 0 := by
       have htmp := LinearMap.congr_fun hsub (1 ⊗ₜ .D _ _ (MvPolynomial.X s))
-      rw [Extension.Hom.sub_one_tmul] at htmp
-      simpa using htmp
+      exact (Extension.Hom.sub_one_tmul (f := φ₁) (g := φ₂) (x := MvPolynomial.X s)).symm.trans htmp
     have hsubToKer_zero : ((φ₁.subToKer φ₂) (MvPolynomial.X s) : Q.ker) = 0 := by
       apply (Q.kerCotangentEquiv hQsq).injective
       simpa using hmk_zero
@@ -468,8 +455,8 @@ private lemma infinitesimal_lift_eq_of_sub_eq_zero
     exact sub_eq_zero.mp hsub_apply
   -- The quotient lift is determined by the owner map before modding out by `ker²`.
   refine Ideal.Quotient.algHom_ext (R₁ := R) <| AlgHom.ext fun x ↦ ?_
-  rw [infinitesimal_lift, infinitesimal_lift]
-  simpa [P0] using congrArg (fun ψ : P0.Ring →ₐ[R] Q.Ring ↦ ψ x) hAlg
+  change φ₁.toAlgHom x = φ₂.toAlgHom x
+  exact AlgHom.congr_fun hAlg x
 
 /-- Helper for Lemma 10.149.1: two lifts out of the section quotient are equal once they induce
 the same map modulo `I`. -/
@@ -661,10 +648,10 @@ private lemma factored_lift_unique
           φ₁.sub φ₂ (P0.cotangentComplex (l x)) := by
       simpa only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply, P0] using
         LinearMap.congr_fun (Extension.Cotangent.map_sub_map φ₁ φ₂) (l x)
-    have hzero₁ : Extension.Cotangent.map φ₁ (l x) = 0 := by
-      simpa [LinearMap.comp_apply] using LinearMap.congr_fun hvanish₁ x
-    have hzero₂ : Extension.Cotangent.map φ₂ (l x) = 0 := by
-      simpa [LinearMap.comp_apply] using LinearMap.congr_fun hvanish₂ x
+    have hzero₁ : Extension.Cotangent.map φ₁ (l x) = 0 :=
+      LinearMap.congr_fun hvanish₁ x
+    have hzero₂ : Extension.Cotangent.map φ₂ (l x) = 0 :=
+      LinearMap.congr_fun hvanish₂ x
     calc
       φ₁.sub φ₂ x = φ₁.sub φ₂ (P0.cotangentComplex (l x)) := by rw [hsplit]
       _ = Extension.Cotangent.map φ₁ (l x) - Extension.Cotangent.map φ₂ (l x) := by

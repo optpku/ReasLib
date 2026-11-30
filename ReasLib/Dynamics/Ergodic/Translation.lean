@@ -3,6 +3,7 @@ module
 public import Mathlib.Dynamics.Ergodic.AddCircleAdd
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+public import Mathlib.NumberTheory.Real.Irrational
 public import ReasLib.Data.ZMod.Coprime
 public import ReasLib.Dynamics.Ergodic.InvariantEvent
 public import ReasLib.GroupTheory.Coset.Translation
@@ -72,7 +73,8 @@ theorem ergodic_add_right_uniformOn_univ_iff_zmultiples_eq_top [Fintype G] (r : 
     have null_iff_empty (s : Set G) : uniformOn (Set.univ : Set G) s = 0 ↔ s = ∅ := by
       simpa only [Set.univ_inter] using
         (uniformOn_eq_zero_iff (t := s) (Set.finite_univ : (Set.univ : Set G).Finite))
-    rcases hErg.toPreErgodic.measure_self_or_compl_eq_zero hH.1 hH.2 with hNull | hNull
+    rcases hErg.toPreErgodic.measure_self_or_compl_eq_zero hH.1.nullMeasurableSet
+      (Filter.EventuallyEq.of_eq hH.2) with hNull | hNull
     · have hZero : (0 : G) ∈ H := (AddSubgroup.zmultiples r).zero_mem
       rw [(null_iff_empty H).1 hNull] at hZero
       exact False.elim (Set.notMem_empty _ hZero)
@@ -82,14 +84,14 @@ theorem ergodic_add_right_uniformOn_univ_iff_zmultiples_eq_top [Fintype G] (r : 
         rw [hUniv]
         exact Set.mem_univ x
   · intro hTop
-    refine ⟨measurePreserving_add_right_uniformOn_univ r, ⟨?_⟩⟩
+    refine Ergodic.of_preimage_eq (measurePreserving_add_right_uniformOn_univ r) ?_
     intro A hMeas hInv
     obtain ⟨s, hs⟩ :=
       (isInvariantEvent_add_right_iff_eq_iUnion_translationCoset r A).1 ⟨hMeas, hInv⟩
     have hCoset (i : G) : translationCoset r i = Set.univ := by
       ext x
       simp [translationCoset, hTop]
-    rw [Filter.eventuallyConst_set']
+    rw [Filter.eventuallyEmptyOrUniv_iff']
     by_cases hNonempty : s.Nonempty
     · right
       obtain ⟨i, hi⟩ := hNonempty
@@ -98,10 +100,10 @@ theorem ergodic_add_right_uniformOn_univ_iff_zmultiples_eq_top [Fintype G] (r : 
         apply Set.eq_univ_of_forall
         intro x
         exact Set.mem_iUnion₂.2 ⟨i, hi, by rw [hCoset]; exact Set.mem_univ x⟩
-      rw [hUniv]
+      exact Filter.EventuallyEq.of_eq hUniv
     · left
-      rw [hs, Set.not_nonempty_iff_eq_empty.1 hNonempty]
-      simp
+      apply Filter.EventuallyEq.of_eq
+      simp [hs, Set.not_nonempty_iff_eq_empty.1 hNonempty]
 
 end MeasureTheory
 
@@ -121,6 +123,7 @@ end ZMod
 for volume exactly when `r` is irrational. -/
 theorem mod_one_rotation_ergodic_iff_irrational (r : ℝ) :
     Ergodic ((· + (r : AddCircle (1 : ℝ)))) MeasureTheory.volume ↔ Irrational r := by
-  simpa [AddCircle.isOfFinAddOrder_iff_exists_rat_eq_div, Irrational] using
+  simpa only [addOrderOf_eq_zero_iff, AddCircle.isOfFinAddOrder_iff_exists_rat_eq_div,
+    div_one, Irrational, Set.mem_range] using
     (show Ergodic ((· + (r : AddCircle (1 : ℝ)))) ↔ addOrderOf (r : AddCircle (1 : ℝ)) = 0 from
       AddCircle.ergodic_add_right)

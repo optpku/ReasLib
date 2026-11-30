@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Functor.RightKanExtension.Map
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.Tactic.CrossRefAttribute
 
@@ -217,7 +217,12 @@ theorem lift_fac (s : Cone (diagram L K)) (j : J) :
   apply Functor.hom_ext_of_isRightKanExtension _ (L.rightKanExtensionCounit (K.obj j))
   change L.whiskerLeft (lift L K s ≫ map L (Limits.limit.π K j)) ≫
     L.rightKanExtensionCounit (K.obj j) = _
-  rw [comp_map_counit_eq, lift, Functor.liftOfIsRightKanExtension_fac]
+  have hfac : L.whiskerLeft (lift L K s) ≫ L.rightKanExtensionCounit (Limits.limit K) =
+      Limits.limit.lift K (sourceCone L K s) :=
+    (L.rightKanExtension (Limits.limit K)).liftOfIsRightKanExtension_fac
+      (L.rightKanExtensionCounit (Limits.limit K)) s.pt
+      (Limits.limit.lift K (sourceCone L K s))
+  rw [comp_map_counit_eq, hfac]
   exact Limits.limit.lift_π (sourceCone L K s) j
 
 /-- A morphism into the right Kan extension limit cone is determined by its components. -/
@@ -230,7 +235,12 @@ theorem lift_uniq (s : Cone (diagram L K))
   change s.pt ⟶ L.rightKanExtension (Limits.limit K) at m
   apply Functor.hom_ext_of_isRightKanExtension _
     (L.rightKanExtensionCounit (Limits.limit K))
-  rw [lift, Functor.liftOfIsRightKanExtension_fac]
+  have hfac : L.whiskerLeft (lift L K s) ≫ L.rightKanExtensionCounit (Limits.limit K) =
+      Limits.limit.lift K (sourceCone L K s) :=
+    (L.rightKanExtension (Limits.limit K)).liftOfIsRightKanExtension_fac
+      (L.rightKanExtensionCounit (Limits.limit K)) s.pt
+      (Limits.limit.lift K (sourceCone L K s))
+  rw [hfac]
   apply Limits.limit.hom_ext
   intro j
   calc

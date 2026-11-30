@@ -136,7 +136,9 @@ private lemma rationalMatrixDenominatorSize_le {n : ℕ}
     exact Finset.lcm_dvd fun p hp ↦
       Finset.dvd_prod_of_mem (fun q ↦ (A q.1 q.2).den) hp
   have hProdPos : 0 < ∏ p : Fin n × Fin n, (A p.1 p.2).den :=
-    Finset.prod_pos fun p _ ↦ (A p.1 p.2).den_pos
+    Finset.prod_induction (fun p : Fin n × Fin n ↦ (A p.1 p.2).den)
+      (fun d ↦ 0 < d) (fun _ _ ha hb ↦ Nat.mul_pos ha hb) Nat.zero_lt_one
+      (fun p _ ↦ (A p.1 p.2).den_pos)
   have hDenLe : A.den ≤ ∏ p : Fin n × Fin n, (A p.1 p.2).den :=
     Nat.le_of_dvd hProdPos hDvd
   have hDenTerms :

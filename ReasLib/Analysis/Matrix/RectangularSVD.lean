@@ -107,7 +107,7 @@ theorem singularValues_rectangularDiagonal
     rw [hsq, hdiag_eigs]
     have hyi : y ⟨i.1, by simpa using hi_n⟩ = x i ^ 2 := by
       dsimp [y]
-      rw [if_pos i.2]
+      rw [ite_eq_left i.2]
     simpa [hyi]
   have hσ_nonneg : 0 ≤ singular_value_function (rectangularDiagonal (m := m) (n := n) x) i :=
     singular_value_function_nonneg (rectangularDiagonal (m := m) (n := n) x) i
@@ -260,7 +260,7 @@ lemma singularValues_orthogonalRectangularDiagonal
     rw [hsq, hA_eigenvalues]
     have hyi : y ⟨i.1, by simpa using hi_n⟩ = x i ^ 2 := by
       dsimp [y]
-      rw [if_pos i.2]
+      rw [ite_eq_left i.2]
     simpa [hyi]
   have hσ_nonneg : 0 ≤ singular_value_function Z i := singular_value_function_nonneg Z i
   have hx_i_nonneg : 0 ≤ x i := hx_nonneg i

@@ -77,8 +77,8 @@ private theorem mem_innerDual_nonnegativeOrthant_iff {N : ℕ}
       intro j
       rw [EuclideanSpace.basisFun_apply, PiLp.single_apply]
       by_cases h : j = i
-      · simpa only [if_pos h] using (zero_le_one : (0 : ℝ) ≤ 1)
-      · simpa only [if_neg h] using (le_rfl : (0 : ℝ) ≤ 0)
+      · simpa only [ite_eq_left h] using (zero_le_one : (0 : ℝ) ≤ 1)
+      · simpa only [ite_eq_right h] using (le_rfl : (0 : ℝ) ≤ 0)
     calc
       0 ≤ ⟪EuclideanSpace.basisFun (Fin N) ℝ i, x⟫_ℝ :=
         (ProperCone.mem_innerDual.mp hx) hbasis

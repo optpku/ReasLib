@@ -8,7 +8,7 @@ module
 
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.Types.Limits
-public import Mathlib.Data.Countable.Small
+public import Mathlib.Basic.Countable.Small
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Elements
 public import ReasLib.CategoryTheory.InverseSystem.Sequential

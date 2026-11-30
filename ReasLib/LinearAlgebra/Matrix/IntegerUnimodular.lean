@@ -1,9 +1,10 @@
 module
 
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import ReasLib.Optimization.MixedInteger
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ theorem isIntegerUnimodular_iff_isUnit_det (A : Matrix (Fin n) (Fin n) ℤ) :
           A.rank_eq_finrank_span_cols
     have hDetNe : A.det ≠ 0 := by
       intro hDetZero
-      obtain ⟨v, hv, hKernel⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hDetZero
+      obtain ⟨v, hv, hKernel⟩ := (Matrix.exists_mulVec_eq_zero_iff (M := A)).mpr hDetZero
       apply hv
       apply Matrix.mulVec_injective_iff.mpr hCols
       simpa using hKernel
@@ -221,7 +222,8 @@ private lemma isUnit_det_of_reflects_integerVectors
     rw [hintegralPreimage j] at hcol
     simp only [AReal, Matrix.mulVec, dotProduct, Matrix.map_apply, Function.comp_apply,
       Pi.single_apply] at hcol
-    simp only [Matrix.mul_apply, B, one_apply]
+    change (Finset.univ.sum fun k ↦ A i k * integralPreimage j k) = _
+    rw [Matrix.one_apply]
     apply (Int.cast_injective (α := ℝ))
     simpa only [Int.coe_castRingHom, Int.cast_sum, Int.cast_mul, Int.cast_ite,
       Int.cast_one, Int.cast_zero] using hcol

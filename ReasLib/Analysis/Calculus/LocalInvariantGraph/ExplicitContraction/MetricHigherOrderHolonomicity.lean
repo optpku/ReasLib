@@ -28,9 +28,9 @@ successor-then-predecessor operation in the `WithTop ℕ∞` regularity index. -
 theorem withTopNatCast_add_sub_one (m : ℕ) :
     (m : WithTop ℕ∞) + 1 - 1 = (m : WithTop ℕ∞) := by
   have hENat : (m : ℕ∞) + 1 - 1 = (m : ℕ∞) := by
-    rw [← ENat.coe_one]
-    rw [← ENat.coe_add]
-    rw [← ENat.coe_sub]
+    rw [← ENat.natCast_one]
+    rw [← ENat.natCast_add]
+    rw [← ENat.natCast_sub]
     rw [Nat.add_sub_cancel]
   calc
     (m : WithTop ℕ∞) + 1 - 1 =
@@ -229,18 +229,18 @@ theorem metricReservedTopCoefficient_sub_linear_hasCompactSupport
     apply ContinuousLinearMap.ext
     intro w
     rw [derivFiber_apply, hR_fderiv]
-    simp only [ContinuousLinearMap.zero_apply, Prod.fst_zero, Prod.snd_zero]
+    simp only [zero_apply, Prod.fst_zero, Prod.snd_zero]
   have hderivCenterFiber_zero : derivCenterFiber d ζ x = 0 := by
     apply ContinuousLinearMap.ext
     intro w
     rw [derivCenterFiber_apply, hR_fderiv]
-    simp only [ContinuousLinearMap.zero_apply, Prod.fst_zero, Prod.snd_zero]
+    simp only [zero_apply, Prod.fst_zero, Prod.snd_zero]
   rw [metricReservedTopCoefficient.eq_1, hcenter_deriv,
     hderivFiber_zero, hderivCenterFiber_zero, hζ_deriv]
   apply ContinuousLinearMap.ext
   intro w
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.zero_apply, inv_one, one_pow, one_smul, zero_smul,
+  simp only [sub_apply, ContinuousLinearMap.smulRight_apply,
+    zero_apply, inv_one, one_pow, one_smul, zero_smul,
     smul_zero, add_zero, sub_zero, sub_self]
 
 /-- Supporting fact: the derivative of the reserved-top coefficient has compact
@@ -906,7 +906,7 @@ theorem metricReservedTopDerivativeFixedSection_derivativeEquation
   unfold metricReservedTopDerivativeForcing at hsource
   have hscaled := congrArg
     (fun z : X ↦ deriv (d.centerMap ζ) x • z) hsource
-  simp only [ContinuousLinearMap.smul_apply, smul_add, smul_smul,
+  simp only [smul_apply, smul_add, smul_smul,
     mul_inv_cancel₀ hcenter_ne, one_smul] at hscaled
   have hreorder :
       metricReservedTopCoefficient d ζ m x
@@ -1266,7 +1266,7 @@ theorem uniformFirstOrderRemainder_of_uniformContinuous_deriv
               ContinuousLinearMap.toSpanSingleton ℝ (deriv f p) =
             ContinuousLinearMap.toSpanSingleton ℝ (deriv f z - deriv f p) := by
         ext v
-        simp only [ContinuousLinearMap.sub_apply,
+        simp only [sub_apply,
           ContinuousLinearMap.toSpanSingleton_apply]
         rw [one_smul, one_smul, one_smul]
       rw [hspan, ContinuousLinearMap.norm_toSpanSingleton]

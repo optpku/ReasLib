@@ -545,7 +545,7 @@ Fréchet derivative to the gradient Hessian without changing the source function
 theorem hessian_eq_riesz_comp {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (x : F) :
     fderiv ℝ (gradient f) x =
-      ((InnerProductSpace.toDual ℝ F).symm : StrongDual ℝ F →L[ℝ] F) ∘L
+      (InnerProductSpace.toDual ℝ F).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
         fderiv ℝ (fderiv ℝ f) x := by
   have hfun : gradient f = (InnerProductSpace.toDual ℝ F).symm ∘ fderiv ℝ f := by
     rfl
@@ -559,8 +559,10 @@ theorem norm_hessian_sub_eq_secondFDeriv_sub {F : Type*} [NormedAddCommGroup F]
     ‖fderiv ℝ (gradient f) x - fderiv ℝ (gradient f) y‖ =
       ‖fderiv ℝ (fderiv ℝ f) x - fderiv ℝ (fderiv ℝ f) y‖ := by
   rw [hessian_eq_riesz_comp, hessian_eq_riesz_comp, ← ContinuousLinearMap.comp_sub]
-  exact LinearIsometry.norm_toContinuousLinearMap_comp
-    (InnerProductSpace.toDual ℝ F).symm.toLinearIsometry
+  refine ContinuousLinearMap.opNorm_ext _ _ ?_
+  intro v
+  rw [ContinuousLinearMap.comp_apply]
+  exact (InnerProductSpace.toDual ℝ F).symm.norm_map _
 
 /-- a small universal interface for the fixed
 cutoff's second-derivative and half-Hölder estimates on the exact infinite sum. -/

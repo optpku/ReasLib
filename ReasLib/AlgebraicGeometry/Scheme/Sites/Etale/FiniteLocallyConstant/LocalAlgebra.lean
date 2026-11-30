@@ -274,7 +274,7 @@ theorem overlap_isPullback (U : X.Etale) [IsAffine U.left] (i j : finiteAffineIn
       (pullback.snd (selectedChartMap F U i) (selectedChartMap F U j)).left
       (selectedChartMap F U i).left (selectedChartMap F U j).left :=
   IsPullback.map (Over.forget X)
-    (IsPullback.map (MorphismProperty.Over.forget (@Etale) ⊤ X)
+    (IsPullback.map (Scheme.Etale.forget X)
       (IsPullback.of_hasPullback (selectedChartMap F U i) (selectedChartMap F U j)))
 
 /-- Affine overlap sections are the actual categorical pushout of the two affine chart rings. -/

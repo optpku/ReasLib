@@ -57,7 +57,7 @@ theorem aemeasurable_pathFrom (P : ProbabilityMeasure Ω)
     (hY_meas : ∀ n, StronglyMeasurable (Y n)) :
     AEMeasurable (pathFrom x Y) P := by
   -- Check the path map coordinatewise and reassemble it in the product measurable space.
-  refine aemeasurable_pi_lambda _ fun n ↦ ?_
+  refine AEMeasurable.of_eval fun n ↦ ?_
   exact (stronglyMeasurable_pathFrom_apply x Y hY_meas n).aemeasurable
 
 /-- The path-space law of the random walk with starting point `x`, obtained by pushing the
@@ -65,7 +65,7 @@ underlying probability measure forward along the partial-sum path map. -/
 @[expose] def pathLaw (P : ProbabilityMeasure Ω)
     (x : Fin d → ℝ) (Y : ℕ → Ω → Fin d → ℝ)
     (hY_meas : ∀ n, StronglyMeasurable (Y n)) : ProbabilityMeasure (ℕ → Fin d → ℝ) :=
-  P.map (aemeasurable_pathFrom P x Y hY_meas)
+  P.map (pathFrom x Y)
 
 /-- Restricting the random-walk law to the first `n + 1` coordinates is
 the same as pushing `P` forward by the corresponding random-walk prefix map. -/
@@ -75,6 +75,7 @@ theorem pathLaw_map_frestrictLe
     ((pathLaw P x Y hY_meas : Measure (ℕ → Fin d → ℝ)).map (Preorder.frestrictLe n)) =
       (P : Measure Ω).map (fun ω ↦ Preorder.frestrictLe n (pathFrom x Y ω)) := by
   -- Collapse the two successive pushforwards defining the prefix law into a single map from `Ω`.
+  rw [pathLaw, ProbabilityMeasure.toMeasure_map]
   exact AEMeasurable.map_map_of_aemeasurable (Preorder.measurable_frestrictLe n).aemeasurable
     (aemeasurable_pathFrom P x Y hY_meas)
 
@@ -86,6 +87,7 @@ theorem pathLaw_map_eval
     ((pathLaw P x Y hY_meas : Measure (ℕ → Fin d → ℝ)).map (Function.eval n)) =
       (P : Measure Ω).map (fun ω ↦ pathFrom x Y ω n) := by
   -- Compose the path pushforward with evaluation at time `n`.
+  rw [pathLaw, ProbabilityMeasure.toMeasure_map]
   exact AEMeasurable.map_map_of_aemeasurable (measurable_pi_apply n).aemeasurable
     (aemeasurable_pathFrom P x Y hY_meas)
 
@@ -93,7 +95,7 @@ theorem pathLaw_map_eval
 @[expose] def stepLaw (P : ProbabilityMeasure Ω)
     (Y : ℕ → Ω → Fin d → ℝ) (hY_meas : ∀ n, StronglyMeasurable (Y n)) :
     ProbabilityMeasure (Fin d → ℝ) :=
-  P.map ((hY_meas 0).aemeasurable)
+  P.map (Y 0)
 
 /-- If every increment has the same distribution as `Y 0` under `P`, then each
 increment pushforward is the step law. -/
@@ -104,7 +106,7 @@ theorem map_increment_eq_stepLaw
     (n : ℕ) :
     (P : Measure Ω).map (Y n) = (stepLaw P Y hY_meas : Measure (Fin d → ℝ)) := by
   -- Transport the `n`th increment law to the common step law recorded at time `0`.
-  simpa [stepLaw] using (hY_ident n).map_eq
+  simpa only [stepLaw, ProbabilityMeasure.toMeasure_map] using (hY_ident n).map_eq
 
 /-- The transition kernel translates the law of increment `Y 0` by the current position. -/
 abbrev stepKernel (P : ProbabilityMeasure Ω)
@@ -132,7 +134,7 @@ private def prefixFromIncrements (x : Fin d → ℝ) (s : ℕ) :
 /-- The prefix reconstruction map is measurable. -/
 private theorem measurable_prefixFromIncrements (x : Fin d → ℝ) (s : ℕ) :
     Measurable (prefixFromIncrements x s) := by
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   have hsum :
       Measurable
         (fun u : Fin s → Fin d → ℝ ↦
@@ -203,7 +205,7 @@ private theorem pathLaw_oneStepConditionalProb
     change Measurable (fun ω ↦ Preorder.frestrictLe s (pathFrom z Y ω))
     rw [prefix_pathFrom_eq_comp (x := z) (Y := Y) (s := s)]
     refine (measurable_prefixFromIncrements z s).comp ?_
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact hY_measurable i
   have hH_map : μ.map H = (P : Measure Ω).map Hx := by
     -- Proof comment: restricting the path law to the first `s + 1` coordinates is the same as
@@ -269,6 +271,7 @@ private theorem pathLaw_oneStepConditionalProb
     calc
       μ.map (fun ξ ↦ (H ξ, Function.eval (s + 1) ξ))
           = (P : Measure Ω).map (fun ω ↦ (Hx ω, pathFrom z Y ω (s + 1))) := by
+              simp only [μ, pathLaw, ProbabilityMeasure.toMeasure_map]
               exact AEMeasurable.map_map_of_aemeasurable
                 (hH_meas.prodMk hnext_meas).aemeasurable
                 (aemeasurable_pathFrom P z Y hY_meas)
@@ -282,7 +285,7 @@ private theorem pathLaw_oneStepConditionalProb
             simpa [hH_map] using hcomp
   have hcond :
       condDistrib (Function.eval (s + 1)) H μ =ᵐ[μ.map H] κ :=
-    condDistrib_ae_eq_of_measure_eq_compProd H hnext_meas.aemeasurable hpair
+    condDistrib_ae_eq_of_measure_eq_compProd hH_meas.aemeasurable hnext_meas.aemeasurable hpair
   have hcondexp :
       μ⟦(Function.eval (s + 1)) ⁻¹' A | MeasurableSpace.comap H inferInstance⟧ =ᵐ[μ]
         fun ξ ↦ (condDistrib (Function.eval (s + 1)) H μ (H ξ)).real A := by

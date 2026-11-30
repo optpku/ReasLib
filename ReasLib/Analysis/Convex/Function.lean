@@ -21,7 +21,7 @@ public import ReasLib.Data.EReal.Operations
 import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FieldSimp
@@ -30,6 +30,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Module.Basic
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -488,7 +489,7 @@ private lemma weighted_sum_value_eq_bot_of_mem_bot_of_convex_epigraph (f : H →
       have hξi : f (x i) ≤ (ξ i : EReal) := by
         have hξ_eq : ξ i = Classical.choose (hrest i hi_erase) := by
           dsimp [ξ]
-          rw [dif_pos hi_erase]
+          rw [dite_eq_left hi_erase]
         rw [hξ_eq]
         exact mem_realEpigraph.mp (Classical.choose_spec (hrest i hi_erase))
       simpa [ξ', hik] using hξi
@@ -963,7 +964,7 @@ theorem is_convex_function_finset_nonneg_weighted_sum {ι : Type v} (s : Finset 
       intro p hp q hq t u ht hu htu
       rcases p with ⟨x, r⟩
       rcases q with ⟨y, s⟩
-      simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_setOf_eq] at hp hq ⊢
+      simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_ofPred_eq] at hp hq ⊢
       have ha_pos_ereal : (0 : EReal) < (((a : ℝ) : EReal)) := by
         exact_mod_cast ha_pos
       have hx_top : g x ≠ ⊤ := by
@@ -1054,7 +1055,7 @@ theorem is_convex_function_finset_nonneg_weighted_sum {ι : Type v} (s : Finset 
     intro p hp q hq a b ha hb hab
     rcases p with ⟨x, r⟩
     rcases q with ⟨y, s⟩
-    simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_setOf_eq] at hp hq ⊢
+    simp only [Prod.smul_mk, Prod.mk_add_mk, Set.mem_ofPred_eq] at hp hq ⊢
     have hxg_top : g x ≠ ⊤ := by
       intro hxg_top
       have hpTop : (⊤ : EReal) ≤ (r : EReal) := by
@@ -1695,13 +1696,13 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] {f : E → EReal}
 /-- For a proper convex extended-real-valued function, the real restriction satisfies Jensen's inequality on finite standard-simplex combinations of points in its effective domain. -/
 theorem toReal_convex_function_jensen_inequality {k : ℕ} [IsProperExtendedRealFunction f]
     (hf : is_convex_function f) (x : Fin k → E) (hx : ∀ i, x i ∈ effective_domain f)
-    (w : stdSimplex ℝ (Fin k)) :
+    (w : standardSimplex ℝ (Fin k)) :
     (f (∑ i, w i • x i)).toReal ≤ ∑ i, w i * (f (x i)).toReal := by
   let hf_toReal := convexOn_toReal_of_is_convex_function_of_proper f hf
   have hJensen :
       (f (∑ i, w i • x i)).toReal ≤ ∑ i, w i • (f (x i)).toReal :=
     hf_toReal.map_sum_le
-      (fun i _ ↦ stdSimplex.zero_le w i) (stdSimplex.sum_eq_one w) (fun i _ ↦ hx i)
+      (fun i _ ↦ standardSimplex.zero_le w i) (standardSimplex.sum_eq_one w) (fun i _ ↦ hx i)
   simpa [smul_eq_mul] using hJensen
 
 end ToRealJensen
@@ -1713,7 +1714,7 @@ variable {E : Type u} [AddCommMonoid E] [Module ℝ E] {f : E → EReal}
 omit [AddCommMonoid E] [Module ℝ E] in
 /-- A positive simplex weight on a point outside the effective domain forces its weighted value to be `⊤`. -/
 private theorem weightedValue_eq_top_of_notMemEffectiveDomain {k : ℕ}
-    (x : Fin k → E) (w : stdSimplex ℝ (Fin k)) {i : Fin k}
+    (x : Fin k → E) (w : standardSimplex ℝ (Fin k)) {i : Fin k}
     (hx : x i ∉ effective_domain f) (hwi : 0 < w i) :
     w i * f (x i) = ⊤ := by
   have htop : f (x i) = ⊤ := by
@@ -1727,12 +1728,12 @@ private theorem weightedValue_eq_top_of_notMemEffectiveDomain {k : ℕ}
 omit [AddCommMonoid E] [Module ℝ E] in
 /-- If a point outside the effective domain receives nonzero weight, the weighted extended-real sum is `⊤`. -/
 private theorem weightedValueSum_eq_top_of_exists_notMemEffectiveDomain {k : ℕ}
-    (h_ne_bot : ∀ z, f z ≠ ⊥) (x : Fin k → E) (w : stdSimplex ℝ (Fin k))
+    (h_ne_bot : ∀ z, f z ≠ ⊥) (x : Fin k → E) (w : standardSimplex ℝ (Fin k))
     (hbad : ∃ i, x i ∉ effective_domain f ∧ w i ≠ 0) :
     ∑ i, w i * f (x i) = ⊤ := by
   classical
   obtain ⟨i, hi_dom, hi_ne_zero⟩ := hbad
-  have hi_pos : 0 < w i := lt_of_le_of_ne (stdSimplex.zero_le w i) hi_ne_zero.symm
+  have hi_pos : 0 < w i := lt_of_le_of_ne (standardSimplex.zero_le w i) hi_ne_zero.symm
   have hi_top : w i * f (x i) = ⊤ :=
     weightedValue_eq_top_of_notMemEffectiveDomain (f := f) x w hi_dom hi_pos
   have htail_ne_bot :
@@ -1742,7 +1743,7 @@ private theorem weightedValueSum_eq_top_of_exists_notMemEffectiveDomain {k : ℕ
         ∃ j ∈ Finset.univ.erase i, w j * f (x j) = ⊥ := by
       exact (WithBot.sum_eq_bot_iff).mp hsum_bot
     obtain ⟨j, hj_mem, hj_bot⟩ := hsum_bot'
-    have hj_nonneg : (0 : EReal) ≤ (w j : EReal) := EReal.coe_nonneg.mpr (stdSimplex.zero_le w j)
+    have hj_nonneg : (0 : EReal) ≤ (w j : EReal) := EReal.coe_nonneg.mpr (standardSimplex.zero_le w j)
     have hj_term_ne_bot : w j * f (x j) ≠ ⊥ := by
       simpa using
         (EReal.mul_ne_bot (w j) (f (x j))).2
@@ -1760,7 +1761,7 @@ private theorem weightedValueSum_eq_top_of_exists_notMemEffectiveDomain {k : ℕ
 omit [AddCommMonoid E] [Module ℝ E] in
 /-- If every point outside the effective domain has zero weight, the weights on the effective-domain support sum to `1`. -/
 private theorem sum_weights_filter_effectiveDomain_eq_one {k : ℕ}
-    (x : Fin k → E) (w : stdSimplex ℝ (Fin k))
+    (x : Fin k → E) (w : standardSimplex ℝ (Fin k))
     (hzero : ∀ i, ¬ f (x i) < ⊤ → w i = 0) :
     Finset.sum (Finset.univ.filter (fun i ↦ f (x i) < ⊤)) w = 1 := by
   have hcompl :
@@ -1778,7 +1779,7 @@ private theorem sum_weights_filter_effectiveDomain_eq_one {k : ℕ}
       simpa using
         (Finset.sum_filter_add_sum_filter_not Finset.univ
           (fun i ↦ f (x i) < ⊤) w)
-    _ = 1 := stdSimplex.sum_eq_one w
+    _ = 1 := standardSimplex.sum_eq_one w
 
 omit [AddCommMonoid E] [Module ℝ E] in
 /-- On the effective domain, a weighted extended-real term is the coercion of the corresponding weighted real `toReal` value. -/
@@ -1832,7 +1833,7 @@ private theorem erealWeightedSum_eq_coe_sum_toReal_of_memEffectiveDomain {k : �
 -- the second coordinate is `∑ i, λ i * f (x i)`, giving the desired inequality.
 /-- Jensen's inequality for a convex extended-real-valued function whose values exclude `-∞`, over a finite standard simplex. -/
 theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
-    (h_ne_bot : ∀ z, f z ≠ ⊥) (x : Fin k → E) (w : stdSimplex ℝ (Fin k)) :
+    (h_ne_bot : ∀ z, f z ≠ ⊥) (x : Fin k → E) (w : standardSimplex ℝ (Fin k)) :
     f (∑ i, w i • x i) ≤ ∑ i, w i * f (x i) := by
   classical
   by_cases hbad : ∃ i, x i ∉ effective_domain f ∧ w i ≠ 0
@@ -1857,7 +1858,7 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
       convexOn_toReal_of_is_convex_function hf (fun z _ ↦ h_ne_bot z)
     have hnonneg : ∀ i ∈ s, 0 ≤ w i := by
       intro i _hi
-      exact stdSimplex.zero_le w i
+      exact standardSimplex.zero_le w i
     have hmem : ∀ i ∈ s, x i ∈ effective_domain f := by
       intro i hi
       simpa [s, mem_effective_domain] using (Finset.mem_filter.mp hi).2

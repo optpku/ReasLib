@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -201,7 +202,7 @@ theorem Real.sub_le_mul_log_div {u v : ℝ} (hu : 0 < u) (hv : 0 ≤ v) :
 
 /-- Nonnegativity of the KL divergence `∑ v_j log(v_j/u_j)` on the simplex against a positive `u`. -/
 theorem Real.sum_mul_log_div_nonneg_of_mem_stdSimplex {m : ℕ} {v u : Fin m → ℝ}
-    (hv : v ∈ stdSimplex ℝ (Fin m)) (hu_pos : ∀ j, 0 < u j) (hu_sum : ∑ j, u j = (1 : ℝ)) :
+    (hv : v ∈ standardSimplex ℝ (Fin m)) (hu_pos : ∀ j, 0 < u j) (hu_sum : ∑ j, u j = (1 : ℝ)) :
     0 ≤ ∑ j : Fin m, v j * Real.log (v j / u j) := by
   have hsum : (∑ j : Fin m, (v j - u j)) ≤ ∑ j : Fin m, v j * Real.log (v j / u j) :=
     Finset.sum_le_sum fun j _ => Real.sub_le_mul_log_div (hu_pos j) (hv.1 j)

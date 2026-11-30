@@ -17,6 +17,19 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
+/-- Smoothness and partial invertibility of an implicit equation at a base point.
+This is the predicate formerly provided by Mathlib's `ImplicitContDiff` module. -/
+structure IsContDiffImplicitAt {𝕜 : Type*} [RCLike 𝕜]
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+    (n : WithTop ℕ∞) (f : E × F → G) (f' : E × F →L[𝕜] G) (a : E × F) : Prop where
+  hasFDerivAt : HasFDerivAt f f' a
+  contDiffAt : ContDiffAt 𝕜 n f a
+  bijective : Function.Bijective (f'.comp (ContinuousLinearMap.inr 𝕜 E F))
+  ne_zero : n ≠ 0
+
 namespace IsContDiffImplicitAt
 
 /-- The implicit-function datum whose left map is the first projection and whose right
@@ -173,7 +186,7 @@ theorem implicitFunctionTheorem
       · intro j
         have hEval : ContDiffAt ℝ 1 (fun x : Fin n → ℝ => x j) y' := by
           simpa using
-            (contDiffAt_apply (𝕜 := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin n) (E := ℝ) j y')
+            (contDiffAt_apply (𝕜 := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin n) (F' := fun _ ↦ ℝ) j y')
         simpa [Function.comp, Fin.snoc_castSucc] using!
           (hEval.comp (y', yLast) contDiffAt_fst)
     have hcontAtF : ContDiffAt ℝ 1 F (y', yLast) := by
@@ -748,11 +761,11 @@ theorem regularLevelSetAsLocalGraph
     intro i
     refine j.succAboveCases ?_ ?_ i
     · simpa [Φ] using
-        (contDiff_apply (𝕜 := ℝ) (E := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
+        (contDiff_apply (𝕜 := ℝ) (F' := fun _ ↦ ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
           (Fin.last m))
     · intro k
       simpa [Φ, Fin.insertNth_apply_succAbove] using
-        (contDiff_apply (𝕜 := ℝ) (E := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
+        (contDiff_apply (𝕜 := ℝ) (F' := fun _ ↦ ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
           (Fin.castSucc k))
   have hΦMapsUniv : Set.MapsTo Φ Set.univ Set.univ := by
     intro y hy
@@ -831,10 +844,10 @@ theorem regularLevelSetAsLocalGraph
     intro i
     refine Fin.lastCases ?_ ?_ i
     · simpa [Ψ, Fin.snoc_last] using
-        (contDiff_apply (𝕜 := ℝ) (E := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1)) j)
+        (contDiff_apply (𝕜 := ℝ) (F' := fun _ ↦ ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1)) j)
     · intro k
       simpa [Ψ, Fin.snoc_castSucc, Fin.removeNth_apply] using
-        (contDiff_apply (𝕜 := ℝ) (E := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
+        (contDiff_apply (𝕜 := ℝ) (F' := fun _ ↦ ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin (m + 1))
           (j.succAbove k))
   have hWopen : IsOpen W := by
     have hΨCont : Continuous Ψ := hΨContDiff.continuous

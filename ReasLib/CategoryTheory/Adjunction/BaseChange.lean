@@ -81,14 +81,14 @@ noncomputable def mapOfRight
     (adj_f : Lf ⊣ Rf) (adj_f' : Lf' ⊣ Rf')
     (square : TwoSquare Rf H G Rf') :
     G ⋙ Lf' ⟶ Lf ⋙ H :=
-  ((mateEquiv adj_f adj_f').symm square).natTrans
+  ((mateEquiv adj_f adj_f').symm square)
 
 /-- The fully explicit implementation of the natural transformation obtained by taking the right
 mate of a square of left adjoints. -/
 @[stacks 02N8 "unbounded derived base-change mate"]
 noncomputable def mapExplicit :
     Rf ⋙ Lg ⟶ Lg' ⋙ Rf' :=
-  (mateEquiv adj_f adj_f' squareIso.hom).natTrans
+  (mateEquiv adj_f adj_f' squareIso.hom)
 
 /-- The natural transformation obtained by taking the right mate of a square of left adjoints.
 The adjunctions and the square determine all six functors, so they remain implicit here. -/

@@ -52,57 +52,62 @@ abbrev openComplementStructureMap :
 
 /-- Restriction of module sheaves to the open complement. -/
 abbrev openComplementPullback :
-    SheafOfModules 𝒪 ⥤
-      SheafOfModules
-        ((TopCat.Sheaf.pullback RingCat.{u} (openComplement Z).inclusion').obj 𝒪) :=
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite
+        ((TopCat.Sheaf.pullback RingCat.{u} (openComplement Z).inclusion').obj 𝒪)) :=
   OpenSubset.Restriction.functor (openComplement Z) 𝒪
 
 /-- Direct image of module sheaves from the open complement. -/
 abbrev openComplementPushforward :
-    SheafOfModules
-        ((TopCat.Sheaf.pullback RingCat.{u} (openComplement Z).inclusion').obj 𝒪) ⥤
-      SheafOfModules 𝒪 :=
-  SheafOfModules.pushforward (openComplementStructureMap 𝒪 Z)
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite
+      ((TopCat.Sheaf.pullback RingCat.{u} (openComplement Z).inclusion').obj 𝒪)) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) :=
+  SheafOfModules.pushforward.{u} (F := Opens.map (openComplement Z).inclusion')
+    (OpenSubset.Restriction.inclusionUnit (openComplement Z) 𝒪)
 
 /-- The canonical restriction map from a module sheaf to the direct image of its restriction to
 the open complement. -/
-abbrev restriction (F : SheafOfModules 𝒪) :
+abbrev restriction (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
     F ⟶ (openComplementPushforward 𝒪 Z).obj ((openComplementPullback 𝒪 Z).obj F) :=
-  (SheafOfModules.pullbackPushforwardAdjunction
-    (openComplementStructureMap 𝒪 Z)).unit.app F
+  (OpenSubset.Restriction.adjunction (openComplement Z) 𝒪).unit.app F
 
 /-- The ambient endofunctor whose value is the kernel of restriction to the open complement. -/
 @[stacks 0G6N "ambient closed-support kernel"]
-noncomputable def ambientFunctor : SheafOfModules 𝒪 ⥤ SheafOfModules 𝒪 :=
-  kernel (SheafOfModules.pullbackPushforwardAdjunction
-    (openComplementStructureMap 𝒪 Z)).unit
+noncomputable def ambientFunctor :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) :=
+  kernel (OpenSubset.Restriction.adjunction (openComplement Z) 𝒪).unit
 
 /-- The natural inclusion of the ambient closed-support kernel into the identity functor. -/
 noncomputable def ambientInclusion :
-    ambientFunctor 𝒪 Z ⟶ 𝟭 (SheafOfModules 𝒪) :=
-  kernel.ι (SheafOfModules.pullbackPushforwardAdjunction
-    (openComplementStructureMap 𝒪 Z)).unit
+    ambientFunctor 𝒪 Z ⟶ 𝟭 (SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :=
+  kernel.ι (OpenSubset.Restriction.adjunction (openComplement Z) 𝒪).unit
 
 /-- The ambient module sheaf of sections supported on the closed subset. -/
-abbrev object (F : SheafOfModules 𝒪) : SheafOfModules 𝒪 :=
+abbrev object (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) :=
   (ambientFunctor 𝒪 Z).obj F
 
 /-- The canonical inclusion of supported sections into the ambient module sheaf. -/
-abbrev inclusion (F : SheafOfModules 𝒪) : object 𝒪 Z F ⟶ F :=
+abbrev inclusion (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
+    object 𝒪 Z F ⟶ F :=
   (ambientInclusion 𝒪 Z).app F
 
 /-- The closed-support module sheaf restricted to the closed subspace. -/
-def sheaf (F : SheafOfModules 𝒪) : ClosedSubset.Modules 𝒪 Z :=
+def sheaf (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite (ClosedSubset.ringSheaf 𝒪 Z)) :=
   (ClosedSubset.pullback 𝒪 Z).obj (object 𝒪 Z F)
 
 /-- The map on ambient closed-support kernels induced by a module-sheaf morphism. -/
-abbrev subsheafMap {F G : SheafOfModules 𝒪} (f : F ⟶ G) :
+abbrev subsheafMap {F G : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)} (f : F ⟶ G) :
     object 𝒪 Z F ⟶ object 𝒪 Z G :=
   (ambientFunctor 𝒪 Z).map f
 
 /-- The functor of module sections supported on a closed subset. -/
 @[stacks 0G6N "closed-support functor"]
-noncomputable def functor : SheafOfModules 𝒪 ⥤ ClosedSubset.Modules 𝒪 Z :=
+noncomputable def functor :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite (ClosedSubset.ringSheaf 𝒪 Z)) :=
   ambientFunctor 𝒪 Z ⋙ ClosedSubset.pullback 𝒪 Z
 
 @[inherit_doc]
@@ -119,24 +124,28 @@ abbrev ambientHull (Z : Closeds X) : Opens (TopCat.subsetSpace (Z : Set X)) → 
 
 /-- The additive presheaf of supported sections on the largest ambient open with a given trace.
 No sheaf condition is asserted for this presheaf. -/
-noncomputable def supportedRestrictionAdditivePresheaf (F : SheafOfModules 𝒪) :
+noncomputable def supportedRestrictionAdditivePresheaf
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
     (TopCat.subsetSpace (Z : Set X)).Presheaf AddCommGrpCat.{u} :=
   (inclusion_isInducing Z).functor.op ⋙ (object 𝒪 Z F).val.presheaf
 
 /-- The canonical additive sheafification of the hull presheaf. Its sheaf condition is supplied
 by mathlib's proved sheafification construction. -/
-noncomputable def supportedRestrictionAdditive (F : SheafOfModules 𝒪) :
+noncomputable def supportedRestrictionAdditive
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
     (TopCat.subsetSpace (Z : Set X)).Sheaf AddCommGrpCat.{u} :=
   (presheafToSheaf (Opens.grothendieckTopology (Z : Set X)) AddCommGrpCat.{u}).obj
     (supportedRestrictionAdditivePresheaf 𝒪 Z F)
 
 /-- The canonical map from hull sections into their additive sheafification. -/
-noncomputable def supportedRestrictionToSheafify (F : SheafOfModules 𝒪) :
+noncomputable def supportedRestrictionToSheafify
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
     supportedRestrictionAdditivePresheaf 𝒪 Z F ⟶ (supportedRestrictionAdditive 𝒪 Z F).obj :=
   CategoryTheory.toSheafify (Opens.grothendieckTopology (Z : Set X)) _
 
 /-- The additive unit is genuinely locally surjective, independently of module laws. -/
-instance supportedRestrictionToSheafify_locallySurjective (F : SheafOfModules 𝒪) :
+instance supportedRestrictionToSheafify_locallySurjective
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology (Z : Set X))
       (supportedRestrictionToSheafify 𝒪 Z F) :=
   Presheaf.isLocallySurjective_toSheafify' _ (supportedRestrictionAdditivePresheaf 𝒪 Z F)
@@ -157,20 +166,32 @@ noncomputable def restrictedRingPresheafMap :
 instance restrictedRingPresheafMap_locallyInjective :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology (Z : Set X))
       (restrictedRingPresheafMap 𝒪 Z) := by
-  exact Presheaf.isLocallyInjective_comp (Opens.grothendieckTopology (Z : Set X))
-    (CategoryTheory.toSheafify (Opens.grothendieckTopology (Z : Set X))
-      (restrictedRingPresheaf 𝒪 Z))
-    (((TopCat.Sheaf.forget RingCat.{u} _).mapIso
-      ((TopCat.Sheaf.pullbackIso RingCat.{u} (ClosedSubset.inclusion Z)).app 𝒪)).inv)
+  let e := (TopCat.Sheaf.forget RingCat.{u} _).mapIso
+    ((TopCat.Sheaf.pullbackIso RingCat.{u} (ClosedSubset.inclusion Z)).app 𝒪)
+  have hInv : Presheaf.IsLocallyInjective (Opens.grothendieckTopology (Z : Set X)) e.inv := by
+    refine Presheaf.isLocallyInjective_of_injective _ e.inv ?_
+    intro U x y h
+    simpa only [← RingCat.comp_apply, e.inv_hom_id_app, RingCat.id_apply] using
+      congrArg (fun s => e.hom.app U s) h
+  exact @Presheaf.isLocallyInjective_comp _ _ _ _ _ _ _ _
+    (Opens.grothendieckTopology (Z : Set X)) _ _ _
+    (CategoryTheory.toSheafify _ (restrictedRingPresheaf 𝒪 Z)) e.inv
+    (Presheaf.isLocallyInjective_toSheafify' _ (restrictedRingPresheaf 𝒪 Z)) hInv
 
 instance restrictedRingPresheafMap_locallySurjective :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology (Z : Set X))
       (restrictedRingPresheafMap 𝒪 Z) := by
-  exact Presheaf.isLocallySurjective_comp (Opens.grothendieckTopology (Z : Set X))
-    (CategoryTheory.toSheafify (Opens.grothendieckTopology (Z : Set X))
-      (restrictedRingPresheaf 𝒪 Z))
-    (((TopCat.Sheaf.forget RingCat.{u} _).mapIso
-      ((TopCat.Sheaf.pullbackIso RingCat.{u} (ClosedSubset.inclusion Z)).app 𝒪)).inv)
+  let e := (TopCat.Sheaf.forget RingCat.{u} _).mapIso
+    ((TopCat.Sheaf.pullbackIso RingCat.{u} (ClosedSubset.inclusion Z)).app 𝒪)
+  have hInv : Presheaf.IsLocallySurjective (Opens.grothendieckTopology (Z : Set X)) e.inv := by
+    refine Presheaf.isLocallySurjective_of_surjective _ e.inv ?_
+    intro U s
+    refine ⟨e.hom.app U s, ?_⟩
+    rw [← RingCat.comp_apply, e.hom_inv_id_app, RingCat.id_apply]
+  exact @Presheaf.isLocallySurjective_comp _ _ (Opens.grothendieckTopology (Z : Set X))
+    _ _ _ _ _ _
+    _ _ _ (CategoryTheory.toSheafify _ (restrictedRingPresheaf 𝒪 Z)) e.inv
+    (Presheaf.isLocallySurjective_toSheafify' _ (restrictedRingPresheaf 𝒪 Z)) hInv
 
 /-- The genuine gluing limit of an additive sheaf, after forgetting to sets.
 In applications below the sheaf argument is a canonical sheafification or the ambient kernel,
@@ -203,7 +224,7 @@ noncomputable def glueSections {Y : TopCat.{u}} (A : Y.Sheaf AddCommGrpCat.{u})
 
 /-- All simultaneous local representatives of a scalar and a section.
 This is an indexing type, not an assumed existence certificate. -/
-structure ScalarRepresentative (F : SheafOfModules 𝒪)
+structure ScalarRepresentative (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪))
     (U : Opens (TopCat.subsetSpace (Z : Set X)))
     (r : (ClosedSubset.ringSheaf 𝒪 Z).obj.obj (op U))
     (m : (supportedRestrictionAdditive 𝒪 Z F).obj.obj (op U)) where
@@ -218,7 +239,7 @@ structure ScalarRepresentative (F : SheafOfModules 𝒪)
 
 /-- The simultaneous local representatives cover the domain, by the proved local surjectivity
 of ring and additive sheafification. -/
-theorem scalarRepresentative_iSup (F : SheafOfModules 𝒪)
+theorem scalarRepresentative_iSup (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪))
     (U : Opens (TopCat.subsetSpace (Z : Set X)))
     (r : (ClosedSubset.ringSheaf 𝒪 Z).obj.obj (op U))
     (m : (supportedRestrictionAdditive 𝒪 Z F).obj.obj (op U)) :
@@ -235,7 +256,8 @@ theorem scalarRepresentative_iSup (F : SheafOfModules 𝒪)
     exact Opens.mem_iSup.mpr ⟨⟨W, f.le, a, b, ha, hb⟩, hxW⟩
 
 /-- All local representatives of a sheafified section on the trace of an ambient open. -/
-structure SectionRepresentative (F : SheafOfModules 𝒪) (V : Opens X)
+structure SectionRepresentative
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) (V : Opens X)
     (s : (supportedRestrictionAdditive 𝒪 Z F).obj.obj
       (op ((Opens.map (ClosedSubset.inclusion Z)).obj V))) where
   openSet : Opens (TopCat.subsetSpace (Z : Set X))
@@ -246,7 +268,8 @@ structure SectionRepresentative (F : SheafOfModules 𝒪) (V : Opens X)
 
 /-- Cover the ambient open by the domains of every local representative and its open complement
 of `Z`. Each representative already contains its actual hull section. -/
-def representativeOpen (F : SheafOfModules 𝒪) (V : Opens X)
+def representativeOpen
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) (V : Opens X)
     (s : (supportedRestrictionAdditive 𝒪 Z F).obj.obj
       (op ((Opens.map (ClosedSubset.inclusion Z)).obj V))) :
     Option (SectionRepresentative 𝒪 Z F V s) → Opens X
@@ -254,7 +277,8 @@ def representativeOpen (F : SheafOfModules 𝒪) (V : Opens X)
   | some q => V ⊓ ambientHull Z q.openSet
 
 /-- The representative opens and the complement cover the ambient open. -/
-theorem representativeOpen_iSup (F : SheafOfModules 𝒪) (V : Opens X)
+theorem representativeOpen_iSup
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪)) (V : Opens X)
     (s : (supportedRestrictionAdditive 𝒪 Z F).obj.obj
       (op ((Opens.map (ClosedSubset.inclusion Z)).obj V))) :
     iSup (representativeOpen 𝒪 Z F V s) = V := by
@@ -274,17 +298,25 @@ theorem representativeOpen_iSup (F : SheafOfModules 𝒪) (V : Opens X)
       exact ((inclusion_isInducing Z).mem_functorObj_iff W).mpr hxW
     · exact Opens.mem_iSup.mpr ⟨none, hx, hz⟩
 
+/-- Direct image from a bundled closed subspace is canonically a right adjoint. -/
+noncomputable instance pushforwardIsRightAdjoint :
+    (ClosedSubset.pushforward.{u, u} 𝒪 Z).IsRightAdjoint :=
+  SheafOfModules.SiteSized.pushforwardIsRightAdjoint
+    (F := Opens.map (ClosedSubset.inclusion Z))
+    (S := OpenSubset.Restriction.onSite 𝒪)
+    (R := OpenSubset.Restriction.onSite (ClosedSubset.ringSheaf 𝒪 Z))
+    (ClosedSubset.structureMap 𝒪 Z)
+
 /-- The unit component for direct image left adjoint to closed support, given the
 invertibility data used to construct it. -/
 @[stacks 0G6P "closed-support adjunction unit component from isomorphisms"]
-noncomputable def adjunctionUnitAppOfIso (F : ClosedSubset.Modules 𝒪 Z)
-    [hc : IsIso ((SheafOfModules.pullbackPushforwardAdjunction
-      (ClosedSubset.structureMap 𝒪 Z)).counit.app F)]
+noncomputable def adjunctionUnitAppOfIso
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite (ClosedSubset.ringSheaf 𝒪 Z)))
+    [hc : IsIso ((Adjunction.ofIsRightAdjoint (ClosedSubset.pushforward.{u, u} 𝒪 Z)).counit.app F)]
     [hi : IsIso (inclusion 𝒪 Z ((ClosedSubset.pushforward 𝒪 Z).obj F))] :
     F ⟶ (functor 𝒪 Z).obj ((ClosedSubset.pushforward 𝒪 Z).obj F) :=
   @CategoryTheory.inv _ _ _ _
-      ((SheafOfModules.pullbackPushforwardAdjunction
-        (ClosedSubset.structureMap 𝒪 Z)).counit.app F) hc ≫
+    ((Adjunction.ofIsRightAdjoint (ClosedSubset.pushforward.{u, u} 𝒪 Z)).counit.app F) hc ≫
     (ClosedSubset.pullback 𝒪 Z).map
       (@CategoryTheory.inv _ _ _ _
         (inclusion 𝒪 Z ((ClosedSubset.pushforward 𝒪 Z).obj F)) hi)
@@ -292,19 +324,13 @@ noncomputable def adjunctionUnitAppOfIso (F : ClosedSubset.Modules 𝒪 Z)
 /-- The counit component for direct image left adjoint to closed support, given
 the invertibility data used to construct it. -/
 @[stacks 0G6P "closed-support adjunction counit component from isomorphisms"]
-noncomputable def adjunctionCounitAppOfIso (F : SheafOfModules 𝒪)
-    [hu : IsIso ((SheafOfModules.pullbackPushforwardAdjunction
-      (ClosedSubset.structureMap 𝒪 Z)).unit.app (object 𝒪 Z F))] :
+noncomputable def adjunctionCounitAppOfIso
+    (F : SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪))
+    [hu : IsIso ((Adjunction.ofIsRightAdjoint
+      (ClosedSubset.pushforward.{u, u} 𝒪 Z)).unit.app (object 𝒪 Z F))] :
   (ClosedSubset.pushforward 𝒪 Z).obj ((functor 𝒪 Z).obj F) ⟶ F :=
   @CategoryTheory.inv _ _ _ _
-      ((SheafOfModules.pullbackPushforwardAdjunction
-        (ClosedSubset.structureMap 𝒪 Z)).unit.app (object 𝒪 Z F)) hu ≫
+    ((Adjunction.ofIsRightAdjoint (ClosedSubset.pushforward.{u, u} 𝒪 Z)).unit.app (object 𝒪 Z F)) hu ≫
     inclusion 𝒪 Z F
-
-/-- Direct image from a bundled closed subspace is canonically a right adjoint. -/
-noncomputable instance pushforwardIsRightAdjoint :
-    (SheafOfModules.pushforward.{u} (ClosedSubset.structureMap 𝒪 Z)).IsRightAdjoint :=
-  (SheafOfModules.pullbackPushforwardAdjunction
-    (ClosedSubset.structureMap 𝒪 Z)).isRightAdjoint
 
 end SheafOfModules.ClosedSubset.SectionsWithSupport

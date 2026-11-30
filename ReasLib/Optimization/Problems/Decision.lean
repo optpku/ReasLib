@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Optimization.Problems.Computational
 public import Mathlib.Data.Set.Defs
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 
 @[expose] public section
 

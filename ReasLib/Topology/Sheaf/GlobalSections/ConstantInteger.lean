@@ -26,7 +26,7 @@ variable [HasWeakSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{u}]
 
 /-- The top open of a topological space is terminal in its opens category. -/
 def topOpenIsTerminal : IsTerminal (⊤ : Opens Y) :=
-  Preorder.isTerminalTop (Opens Y)
+  CategoryTheory.Limits.isTerminalTop
 
 /-- The constant sheaf of integers on a topological space. -/
 abbrev constantIntegerSheaf : Y.Sheaf AddCommGrpCat.{u} :=

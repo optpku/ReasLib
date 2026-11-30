@@ -145,7 +145,7 @@ lemma lifted_vertex_ray_matrix_mulVec_append
           have hi := congrFun hmul i
           simpa [lifted_vertex_ray_matrix, V, R, happend] using hi
     _ = V *ᵥ lam + R *ᵥ mu := by
-          simp [V, R]
+          exact Matrix.fromCols_mulVec_sumElim V R lam mu
     _ = Fin.snoc (∑ j, lam j • v j + ∑ j, mu j • rays j) (∑ j, lam j) := by
           ext i
           cases i using Fin.lastCases with

@@ -110,6 +110,7 @@ variable {K K' : Complex.{v} R}
 /-- The zero seed stage carries the zero map to the corresponding zero seed. -/
 def seedMap (g : K ⟶ K') : StageMap g (seed K) (seed K') where
   hom := 0
-  comm := by simp [seed]
+  comm := by
+    simp [seed] <;> exact Limits.zero_comp
 
 end ModuleCat.CellReplacement

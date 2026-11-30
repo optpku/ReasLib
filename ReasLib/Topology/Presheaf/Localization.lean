@@ -207,10 +207,14 @@ theorem sheafifiedStalkIsLocalization (x : X) :
             (S.toSheafifiedLocalization
               (J := Opens.grothendieckTopology X))).hom r
         simp only [e, asIso_hom, unit]
-        rw [← ConcreteCategory.comp_apply]
-        rw [← Functor.map_comp]
+        have hcomp := ((stalkFunctor CommRingCat x).map_comp
+          S.toLocalizationPresheaf
+          (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
+            S.localizationPresheaf)).symm.trans
+          (congrArg (stalkFunctor CommRingCat x).map hnat)
         exact congrArg
-          (fun f ↦ ((stalkFunctor CommRingCat x).map f).hom r) hnat }
+          (fun f ↦ CommRingCat.Hom.hom (R := (stalkFunctor CommRingCat x).obj O) f r)
+          hcomp }
   -- Local instance justification (proof-local temporary data): this is the proved stalk-localization
   -- fact used by `isLocalization_of_algEquiv` below.
   letI : IsLocalization (stalkSubmonoid S x)

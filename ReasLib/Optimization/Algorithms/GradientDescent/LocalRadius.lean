@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Analysis.Convergence.GeometricRate
 import ReasLib.Analysis.Convergence.QuadraticRecurrence
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

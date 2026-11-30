@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -28,19 +29,19 @@ variable {n : ℕ}
 /-- The sum `∑ i, x i * log (x i)` on the standard simplex, extended by `∞` outside it. -/
 def negative_entropy_on_stdSimplex (n : ℕ) : (Fin n → ℝ) → EReal :=
   fun x ↦
-    @ite EReal (x ∈ stdSimplex ℝ (Fin n)) (Classical.propDecidable _)
+    @ite EReal (x ∈ standardSimplex ℝ (Fin n)) (Classical.propDecidable _)
       ((∑ i, x i * Real.log (x i) : ℝ) : EReal)
       ⊤
 
 /-- On simplex points, `negative_entropy_on_stdSimplex` is the finite negative-entropy sum. -/
 @[simp] theorem negative_entropy_on_stdSimplex_of_mem
-    {x : Fin n → ℝ} (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    {x : Fin n → ℝ} (hx : x ∈ standardSimplex ℝ (Fin n)) :
     negative_entropy_on_stdSimplex n x = ((∑ i, x i * Real.log (x i) : ℝ) : EReal) := by
   simp [negative_entropy_on_stdSimplex, hx]
 
 /-- Outside the simplex, `negative_entropy_on_stdSimplex` is `∞`. -/
 @[simp] theorem negative_entropy_on_stdSimplex_of_not_mem
-    {x : Fin n → ℝ} (hx : x ∉ stdSimplex ℝ (Fin n)) :
+    {x : Fin n → ℝ} (hx : x ∉ standardSimplex ℝ (Fin n)) :
     negative_entropy_on_stdSimplex n x = ⊤ := by
   simp [negative_entropy_on_stdSimplex, hx]
 
@@ -57,7 +58,7 @@ def negative_entropy_fenchel_objective
 
 /-- On simplex points, the conjugate integrand agrees with the finite Fenchel objective. -/
 private theorem negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem
-    (y : Fin n → ℝ) {x : Fin n → ℝ} (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    (y : Fin n → ℝ) {x : Fin n → ℝ} (hx : x ∈ standardSimplex ℝ (Fin n)) :
     ((dotProductEquiv ℝ (Fin n) y x : EReal) - negative_entropy_on_stdSimplex n x) =
       ((negative_entropy_fenchel_objective y x : ℝ) : EReal) := by
   -- Rewrite the extended entropy to its finite simplex branch and combine the finite `EReal`
@@ -68,7 +69,7 @@ private theorem negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem
 
 /-- Outside the simplex, the conjugate integrand equals `⊥`. -/
 private theorem negativeEntropyConjugateIntegrand_eq_bot_of_not_mem
-    (y : Fin n → ℝ) {x : Fin n → ℝ} (hx : x ∉ stdSimplex ℝ (Fin n)) :
+    (y : Fin n → ℝ) {x : Fin n → ℝ} (hx : x ∉ standardSimplex ℝ (Fin n)) :
     ((dotProductEquiv ℝ (Fin n) y x : EReal) - negative_entropy_on_stdSimplex n x) = ⊥ := by
   -- Outside the domain, the entropy extension is `⊤`, so subtracting it gives `⊥`.
   rw [negative_entropy_on_stdSimplex_of_not_mem (n := n) hx, EReal.sub_top]
@@ -87,17 +88,17 @@ theorem negative_entropy_on_stdSimplex_conjugate_eq_sSup
       sSup
         ((fun x : Fin n → ℝ ↦
             ((negative_entropy_fenchel_objective y x : ℝ) : EReal)) ''
-          stdSimplex ℝ (Fin n)) := by
+          standardSimplex ℝ (Fin n)) := by
   rw [conjugate_function_apply]
   apply le_antisymm
   · -- Restrict the ambient supremum to simplex points by collapsing the outside branch to `⊥`.
     refine sSup_le ?_
     rintro r ⟨x, rfl⟩
-    by_cases hx : x ∈ stdSimplex ℝ (Fin n)
+    by_cases hx : x ∈ standardSimplex ℝ (Fin n)
     · have himage :
           (((negative_entropy_fenchel_objective y x : ℝ) : EReal)) ∈
             ((fun x : Fin n → ℝ ↦ ((negative_entropy_fenchel_objective y x : ℝ) : EReal)) ''
-              stdSimplex ℝ (Fin n)) :=
+              standardSimplex ℝ (Fin n)) :=
         Set.mem_image_of_mem _ hx
       exact
         (negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem (n := n) (y := y) hx).le.trans
@@ -125,7 +126,7 @@ theorem negative_entropy_on_stdSimplex_conjugate_eq_sSup
 standard simplex. -/
 theorem softmax_point_isMaxOn_negative_entropy_fenchel_objective
     (y : Fin n → ℝ) :
-    IsMaxOn (negative_entropy_fenchel_objective y) (stdSimplex ℝ (Fin n)) (softmax_point y) := by
+    IsMaxOn (negative_entropy_fenchel_objective y) (standardSimplex ℝ (Fin n)) (softmax_point y) := by
   rw [isMaxOn_iff]
   intro x hx
   simpa using neg_le_neg (entropyLinearObjective_softmax_le y x hx)
@@ -161,7 +162,7 @@ takes the value `⊥` and is finite at the softmax point of the zero vector. -/
   refine ⟨?_, ?_⟩
   · -- The entropy extension only takes finite values on the simplex and `⊤` off it.
     intro x
-    by_cases hx : x ∈ stdSimplex ℝ (Fin n)
+    by_cases hx : x ∈ standardSimplex ℝ (Fin n)
     · rw [negative_entropy_on_stdSimplex_of_mem (n := n) hx]
       exact EReal.coe_ne_bot _
     · rw [negative_entropy_on_stdSimplex_of_not_mem (n := n) hx]
@@ -180,7 +181,7 @@ private theorem negativeEntropyFenchelObjectiveImageIsGreatestAtSoftmax
     (y : Fin n → ℝ) :
     IsGreatest
       ((fun x : Fin n → ℝ ↦ ((negative_entropy_fenchel_objective y x : ℝ) : EReal)) ''
-        stdSimplex ℝ (Fin n))
+        standardSimplex ℝ (Fin n))
       (((negative_entropy_fenchel_objective y (softmax_point y) : ℝ) : EReal)) := by
   -- First record that the softmax value lies in the image set.
   refine ⟨?_, ?_⟩
@@ -222,7 +223,7 @@ variable {n : ℕ}
 subtracts the constant `α`. -/
 @[simp] theorem negative_entropy_sub_alpha_l1Square_eq_sub_alpha_of_mem_stdSimplex
     (α : ℝ) {x : WithLp 1 (Fin n → ℝ)} (hx : x ∈ Set.preimage
-      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) :
+      (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) :
     (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α * ‖x‖ ^ (2 : ℕ) =
       (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α := by
   rw [l1_norm_sq_eq_one_of_mem_stdSimplex hx]
@@ -235,25 +236,25 @@ theorem negative_entropy_sub_alpha_l1Square_eqOn_sub_alpha_stdSimplex (α : ℝ)
       (fun x : WithLp 1 (Fin n → ℝ) ↦
         (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α * ‖x‖ ^ (2 : ℕ))
       (fun x : WithLp 1 (Fin n → ℝ) ↦ (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α)
-      (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) := by
+      (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) := by
   intro x hx
   simpa using negative_entropy_sub_alpha_l1Square_eq_sub_alpha_of_mem_stdSimplex α hx
 
 /-- Negative entropy remains convex on the standard simplex after subtracting any real multiple of
 the squared L1 norm. -/
 theorem negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex (α : ℝ) :
-    ConvexOn ℝ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n)))
+    ConvexOn ℝ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n)))
       (fun x : WithLp 1 (Fin n → ℝ) ↦
         (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α * ‖x‖ ^ (2 : ℕ)) := by
   have hbaseConvex :
       ConvexOn ℝ
         (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ)
-          (stdSimplex ℝ (Fin n)))
+          (standardSimplex ℝ (Fin n)))
         (fun x : WithLp 1 (Fin n → ℝ) ↦
           (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal) := by
-    have hsum : ConvexOn ℝ (stdSimplex ℝ (Fin n))
+    have hsum : ConvexOn ℝ (standardSimplex ℝ (Fin n))
         (fun x : Fin n → ℝ ↦ ∑ i, x i * Real.log (x i)) := by
-      refine ⟨convex_stdSimplex ℝ (Fin n), ?_⟩
+      refine ⟨convex_standardSimplex ℝ (Fin n), ?_⟩
       intro x hx y hy a b ha hb hab
       simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
         Finset.sum_add_distrib, Finset.mul_sum] using
@@ -267,7 +268,7 @@ theorem negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex (α : ℝ) :
     rw [negative_entropy_on_stdSimplex_of_mem (x := WithLp.ofLp x) hx]
     simp
   have htranslated :
-      ConvexOn ℝ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n)))
+      ConvexOn ℝ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n)))
         (fun x : WithLp 1 (Fin n → ℝ) ↦ (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α) := by
     simpa [sub_eq_add_neg] using! hbaseConvex.add_const (-α)
   refine htranslated.congr ?_
@@ -278,7 +279,7 @@ theorem negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex (α : ℝ) :
 /-- Negative entropy vanishes at each vertex of the standard simplex. -/
 lemma entropyValue_singleVertex (i : Fin n) :
     (negative_entropy_on_stdSimplex n (Pi.single i (1 : ℝ))).toReal = 0 := by
-  rw [negative_entropy_on_stdSimplex_of_mem (single_mem_stdSimplex ℝ i)]
+  rw [negative_entropy_on_stdSimplex_of_mem (single_mem_standardSimplex ℝ i)]
   simp only [EReal.toReal_coe]
   rw [Finset.sum_eq_single i]
   · simp
@@ -295,10 +296,10 @@ lemma entropyValue_twoVertexMidpoint
   let m : WithLp 1 (Fin n → ℝ) :=
     (1 / 2 : ℝ) • (PiLp.single 1 i0 (1 : ℝ) : WithLp 1 (Fin n → ℝ)) +
       (1 / 2 : ℝ) • (PiLp.single 1 i1 (1 : ℝ) : WithLp 1 (Fin n → ℝ))
-  have hm : WithLp.ofLp m ∈ (stdSimplex ℝ (Fin n)) := by
+  have hm : WithLp.ofLp m ∈ (standardSimplex ℝ (Fin n)) := by
     simpa [m, WithLp.ofLp_add, WithLp.ofLp_smul] using
-      (convex_stdSimplex (𝕜 := ℝ) (ι := Fin n))
-        (single_mem_stdSimplex ℝ i0) (single_mem_stdSimplex ℝ i1)
+      (convex_standardSimplex (𝕜 := ℝ) (ι := Fin n))
+        (single_mem_standardSimplex ℝ i0) (single_mem_standardSimplex ℝ i1)
         (by norm_num) (by norm_num) (by norm_num)
   rw [show
       (negative_entropy_on_stdSimplex n
@@ -334,7 +335,7 @@ lemma entropyValue_twoVertexMidpoint
     have hj1 : j ≠ i1 := hjne
     have hj : m j = 0 := by
       have hcoord := twoVertexMidpoint_apply (n := n) i0 i1 h01 j
-      rw [if_neg (by exact fun h ↦ h.elim hj0 hj1)] at hcoord
+      rw [ite_eq_right (by exact fun h ↦ h.elim hj0 hj1)] at hcoord
       exact hcoord
     simp [hj]
 
@@ -342,13 +343,13 @@ lemma entropyValue_twoVertexMidpoint
 convex with modulus two on the standard simplex. -/
 lemma not_two_strongConvexOn_negative_entropy_sub_two_l1Square
     (hn : 1 < n) :
-    ¬ StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) 2
+    ¬ StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) 2
         (fun x : WithLp 1 (Fin n → ℝ) ↦
           (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - 2 * ‖x‖ ^ (2 : ℕ)) := by
   intro hstrong
   let g : WithLp 1 (Fin n → ℝ) → ℝ := fun x ↦
     (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - 2 * ‖x‖ ^ (2 : ℕ)
-  have hstrong' : StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) 2 g := by
+  have hstrong' : StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) 2 g := by
     simpa [g] using hstrong
   let i0 : Fin n := ⟨0, lt_trans (by norm_num) hn⟩
   let i1 : Fin n := ⟨1, hn⟩
@@ -360,13 +361,13 @@ lemma not_two_strongConvexOn_negative_entropy_sub_two_l1Square
     have : (0 : ℕ) = 1 := by
       simpa [i0, i1] using congrArg Fin.val h
     norm_num at this
-  have he0 : e0 ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) := by
-    simpa [e0] using (single_mem_stdSimplex ℝ i0)
-  have he1 : e1 ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) := by
-    simpa [e1] using (single_mem_stdSimplex ℝ i1)
-  have hm : m ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) := by
+  have he0 : e0 ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) := by
+    simpa [e0] using (single_mem_standardSimplex ℝ i0)
+  have he1 : e1 ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) := by
+    simpa [e1] using (single_mem_standardSimplex ℝ i1)
+  have hm : m ∈ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) := by
     simpa [m, e0, e1, WithLp.ofLp_add, WithLp.ofLp_smul] using
-      (convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) he0 he1
+      (convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) he0 he1
         (by norm_num) (by norm_num) (by norm_num)
   have hg0 : g e0 = -2 := by
     dsimp [g]
@@ -414,7 +415,7 @@ strong-convexity modulus equal to their positive shift parameter. -/
 theorem not_forall_pos_strongConvexOn_negative_entropy_sub_alpha_l1Square
     (hn : 1 < n) :
     ¬ ∀ α > 0,
-      StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n))) α
+      StrongConvexOn (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n))) α
         (fun x : WithLp 1 (Fin n → ℝ) ↦
           (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α * ‖x‖ ^ (2 : ℕ)) := by
   intro hα
@@ -430,14 +431,14 @@ variable {n : ℕ}
 
 /-- On the standard simplex, the real value of extended negative entropy is the sum of the coordinate entropies. -/
 @[simp] theorem negative_entropy_on_stdSimplex_toReal_of_mem
-    {x : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) :
+    {x : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) :
     (negative_entropy_on_stdSimplex n x).toReal = ∑ i, x i * Real.log (x i) := by
   rw [negative_entropy_on_stdSimplex_of_mem hx]
   simp
 
 /-- The negative-entropy Jensen gap on the standard simplex bounds half the weighted sum of squared coordinate differences. -/
 lemma entropyJensenGap_ge_l2Square
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {a b : ℝ}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     (negative_entropy_on_stdSimplex n (a • x + b • y)).toReal +
         (a * b / 2) * ∑ i, (x i - y i) ^ (2 : ℕ) ≤
@@ -445,8 +446,8 @@ lemma entropyJensenGap_ge_l2Square
         b * (negative_entropy_on_stdSimplex n y).toReal := by
   -- First place every entropy term on the simplex branch and record that the convex combination
   -- stays in the simplex.
-  have hxy : a • x + b • y ∈ (stdSimplex ℝ (Fin n)) :=
-    (convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab
+  have hxy : a • x + b • y ∈ (standardSimplex ℝ (Fin n)) :=
+    (convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab
   rw [negative_entropy_on_stdSimplex_toReal_of_mem hxy]
   rw [negative_entropy_on_stdSimplex_toReal_of_mem hx]
   rw [negative_entropy_on_stdSimplex_toReal_of_mem hy]
@@ -460,8 +461,8 @@ lemma entropyJensenGap_ge_l2Square
     exact
       coordEntropyGap_ge_weightedSquareDefect
         (u := x i) (v := y i)
-        (mem_Icc_of_mem_stdSimplex hx i)
-        (mem_Icc_of_mem_stdSimplex hy i)
+        (mem_Icc_of_mem_standardSimplex hx i)
+        (mem_Icc_of_mem_standardSimplex hy i)
         ha hb hab
   -- Summing the coordinate inequalities gives the raw Euclidean Jensen gap.
   have hsum :
@@ -480,7 +481,7 @@ lemma entropyJensenGap_ge_l2Square
 
 /-- Restricting the entropy sum along a simplex segment to its active support preserves the sum for every real parameter. -/
 private lemma segmentEntropySum_eq_fullEntropySum
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) (t : ℝ) :
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) (t : ℝ) :
     Finset.sum (Finset.univ.filter (fun i ↦ x i + y i ≠ 0))
       (fun i ↦ (((1 - t) * x i + t * y i) * Real.log ((1 - t) * x i + t * y i))) =
       ∑ i : Fin n, (((1 - t) * x i + t * y i) * Real.log ((1 - t) * x i + t * y i)) := by
@@ -503,7 +504,7 @@ private lemma segmentEntropySum_eq_fullEntropySum
 
 /-- On the active support of a simplex segment, the coordinate entropy has the logarithmic first derivative and reciprocal-coordinate second derivative. -/
 private lemma segmentCoordMulLog_hasDerivWithinAt2
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {i : Fin n}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {i : Fin n}
     (hi : i ∈ Finset.univ.filter (fun j ↦ x j + y j ≠ 0))
     {t : ℝ} (ht : t ∈ interior (Set.Icc (0 : ℝ) 1)) :
     HasDerivWithinAt
@@ -566,7 +567,7 @@ private lemma segmentCoordMulLog_hasDerivWithinAt2
 
 /-- The entropy along a simplex segment, corrected by half the squared L1 displacement times `t * (1 - t)`, is convex on the unit interval. -/
 private lemma entropySliceConvexOn_activeSupport
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) :
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) :
     ConvexOn ℝ (Set.Icc (0 : ℝ) 1)
       (fun t : ℝ ↦
         Finset.sum (Finset.univ.filter (fun i ↦ x i + y i ≠ 0))
@@ -595,7 +596,7 @@ private lemma entropySliceConvexOn_activeSupport
             Finset.sum s
               (fun i ↦ (((1 - t) * x i + t * y i) * Real.log ((1 - t) * x i + t * y i))))
           (Set.Icc (0 : ℝ) 1) := by
-      refine continuousOn_finset_sum _ ?_
+      refine continuousOn_finsetSum _ ?_
       intro i hi
       have hsegmentCont : Continuous fun u : ℝ ↦ (1 - u) * x i + u * y i := by
         continuity
@@ -737,7 +738,7 @@ private lemma entropySliceConvexOn_activeSupport
 
 /-- The negative-entropy Jensen gap on the standard simplex bounds half the weighted squared L1 displacement. -/
 lemma entropyJensenGap_ge_l1Square
-    {x y : Fin n → ℝ} (hx : x ∈ (stdSimplex ℝ (Fin n))) (hy : y ∈ (stdSimplex ℝ (Fin n))) {a b : ℝ}
+    {x y : Fin n → ℝ} (hx : x ∈ (standardSimplex ℝ (Fin n))) (hy : y ∈ (standardSimplex ℝ (Fin n))) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     (negative_entropy_on_stdSimplex n (a • x + b • y)).toReal +
         (a * b / 2) * (∑ i : Fin n, |x i - y i|) ^ (2 : ℕ) ≤
@@ -751,8 +752,8 @@ lemma entropyJensenGap_ge_l1Square
       (t * (1 - t) / 2) * Lsq
   have ha' : a = 1 - b := by
     linarith
-  have hxy : a • x + b • y ∈ (stdSimplex ℝ (Fin n)) :=
-    (convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab
+  have hxy : a • x + b • y ∈ (standardSimplex ℝ (Fin n)) :=
+    (convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab
   have hconv : ConvexOn ℝ (Set.Icc (0 : ℝ) 1) φ := by
     -- Use the corrected slice convexity statement proved on the fixed active support.
     simpa [φ, s, Lsq] using entropySliceConvexOn_activeSupport (n := n) hx hy
@@ -775,7 +776,7 @@ lemma entropyJensenGap_ge_l1Square
                 simpa [s] using segmentEntropySum_eq_fullEntropySum (n := n) hx hy b
         _ = (negative_entropy_on_stdSimplex n ((1 - b) • x + b • y)).toReal := by
               rw [negative_entropy_on_stdSimplex_toReal_of_mem
-                ((convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy
+                ((convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy
                   (by linarith [hb]) hb (by ring))]
               simp [smul_eq_mul]
         _ = (negative_entropy_on_stdSimplex n (a • x + b • y)).toReal := by
@@ -814,7 +815,7 @@ lemma entropyJensenGap_ge_l1Square
 /-- Negative entropy on the standard simplex is strongly convex with modulus one for the canonical L1 norm. -/
 theorem negative_entropy_on_stdSimplex_is_one_strongly_convex_l1 :
     StrongConvexOn
-      (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n)))
+      (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (standardSimplex ℝ (Fin n)))
       1
       (fun x : WithLp 1 (Fin n → ℝ) ↦
         (negative_entropy_on_stdSimplex n ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) x)).toReal) := by
@@ -822,9 +823,9 @@ theorem negative_entropy_on_stdSimplex_is_one_strongly_convex_l1 :
   · -- Convex combinations in `WithLp 1` stay in the simplex after forgetting the `ℓ₁` normed
     -- wrapper, exactly as in the Euclidean branch.
     intro x hx y hy a b ha hb hab
-    change WithLp.ofLp (a • x + b • y) ∈ (stdSimplex ℝ (Fin n))
+    change WithLp.ofLp (a • x + b • y) ∈ (standardSimplex ℝ (Fin n))
     simpa [WithLp.ofLp_add, WithLp.ofLp_smul] using
-      ((convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab)
+      ((convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab)
   · -- Consume the raw coordinate Jensen gap and rewrite the ambient `ℓ₁` norm only in the last
     -- line of the proof.
     intro x hx y hy a b ha hb hab
@@ -853,15 +854,15 @@ theorem negative_entropy_on_stdSimplex_is_one_strongly_convex_l1 :
 /-- Negative entropy on the standard simplex is strongly convex with modulus one for the canonical Euclidean norm. -/
 theorem negative_entropy_on_stdSimplex_is_one_strongly_convex_l2 :
     StrongConvexOn
-      (Set.preimage (WithLp.ofLp : EuclideanSpace ℝ (Fin n) → Fin n → ℝ) (stdSimplex ℝ (Fin n)))
+      (Set.preimage (WithLp.ofLp : EuclideanSpace ℝ (Fin n) → Fin n → ℝ) (standardSimplex ℝ (Fin n)))
       1
       (fun x : EuclideanSpace ℝ (Fin n) ↦
         (negative_entropy_on_stdSimplex n ((WithLp.ofLp : EuclideanSpace ℝ (Fin n) → Fin n → ℝ) x)).toReal) := by
   refine ⟨?_, ?_⟩
   · intro x hx y hy a b ha hb hab
-    change WithLp.ofLp (a • x + b • y) ∈ (stdSimplex ℝ (Fin n))
+    change WithLp.ofLp (a • x + b • y) ∈ (standardSimplex ℝ (Fin n))
     simpa [WithLp.ofLp_add, WithLp.ofLp_smul] using
-      ((convex_stdSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab)
+      ((convex_standardSimplex (𝕜 := ℝ) (ι := Fin n)) hx hy ha hb hab)
   · intro x hx y hy a b ha hb hab
     have hraw :=
       entropyJensenGap_ge_l2Square

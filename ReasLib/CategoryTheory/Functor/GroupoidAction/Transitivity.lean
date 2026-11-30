@@ -50,8 +50,8 @@ private theorem vertexGroupMulAction_exists_of_vertexGroupAction_exists
     (h : ∃ g : b ⟶ b, (vertexGroupAction T b).smul g x = y) :
     ∃ g : End b, (vertexGroupMulAction T b).smul g x = y := by
   rcases h with ⟨g, hg⟩
-  refine ⟨((g⁻¹ : b ⟶ b) : End b), ?_⟩
-  exact (vertexGroupMulAction_smul_eq_map T b g⁻¹ x).trans
+  refine ⟨End.of g⁻¹, ?_⟩
+  exact (vertexGroupMulAction_smul_eq_map T b (End.of g⁻¹) x).trans
     ((vertexGroupAction_smul_eq_map_inv T b g x).symm.trans hg)
 
 /-- Inverting a direct endomorphism orbit witness gives a witness for the inverse-loop action. -/
@@ -60,8 +60,8 @@ private theorem vertexGroupAction_exists_of_vertexGroupMulAction_exists
     (h : ∃ g : End b, (vertexGroupMulAction T b).smul g x = y) :
     ∃ g : b ⟶ b, (vertexGroupAction T b).smul g x = y := by
   rcases h with ⟨g, hg⟩
-  refine ⟨((g⁻¹ : End b) : b ⟶ b), (vertexGroupAction_smul_eq_map_inv T b _ x).trans ?_⟩
-  change T.map (g⁻¹⁻¹ : End b) x = y
+  refine ⟨g.asHom⁻¹, (vertexGroupAction_smul_eq_map_inv T b _ x).trans ?_⟩
+  change T.map (g.asHom⁻¹⁻¹) x = y
   simpa only [inv_inv] using (vertexGroupMulAction_smul_eq_map T b g x).symm.trans hg
 
 /-- On each fiber, the inverse-loop action is transitive exactly when the direct
@@ -110,8 +110,8 @@ public theorem vertexGroupMulAction_isTransitive_iff_of_iso
       i.conj (T.mapIso i).toEquiv
       (fun g x ↦ by
         change
-          T.map i.hom (T.map g x) =
-            T.map (i.inv ≫ g ≫ i.hom) (T.map i.hom x)
+          T.map i.hom (T.map g.asHom x) =
+            T.map (i.inv ≫ g.asHom ≫ i.hom) (T.map i.hom x)
         have hi : T.map i.inv (T.map i.hom x) = x := by
           rw [← T.map_comp_apply]
           simp
@@ -125,8 +125,8 @@ public theorem vertexGroupMulAction_isTransitive_iff_of_iso
       i.symm.conj (T.mapIso i.symm).toEquiv
       (fun g x ↦ by
         change
-          T.map i.inv (T.map g x) =
-            T.map (i.hom ≫ g ≫ i.inv) (T.map i.inv x)
+          T.map i.inv (T.map g.asHom x) =
+            T.map (i.hom ≫ g.asHom ≫ i.inv) (T.map i.inv x)
         have hi : T.map i.hom (T.map i.inv x) = x := by
           rw [← T.map_comp_apply]
           simp

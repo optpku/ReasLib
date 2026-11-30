@@ -286,9 +286,10 @@ theorem equivQuotSMulTop_mk (M : ModuleCat.{v} R[ε]) (x : restrict M) :
         (ModuleCat.RestrictScalars.quotientEquiv
           (algebraMap R R[ε]) M (epsSubmodule M)
           (Submodule.Quotient.mk x)) = Submodule.Quotient.mk x
-  rw [ModuleCat.RestrictScalars.quotientEquiv_mk,
-    Submodule.quotEquivOfEq_mk]
-  rfl
+  rewrite [ModuleCat.RestrictScalars.quotientEquiv_mk]
+  exact Submodule.quotEquivOfEq_mk (p := epsSubmodule M)
+    (p' := (ε : R[ε]) • (⊤ : Submodule R[ε] M))
+    (epsSubmodule_eq_smul_top M) (show M from x)
 
 /-- The inverse epsilon-quotient comparison is the identity on representatives. -/
 @[simp]

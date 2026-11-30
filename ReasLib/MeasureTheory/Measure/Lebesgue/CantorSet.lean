@@ -7,6 +7,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 open MeasureTheory Set

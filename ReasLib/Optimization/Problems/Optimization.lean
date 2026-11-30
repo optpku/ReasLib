@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Optimization.Problems.Basic
 public import ReasLib.Optimization.Problems.Algorithm
 public import ReasLib.Analysis.Polynomial.BoundedByNat

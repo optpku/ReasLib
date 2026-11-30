@@ -156,6 +156,6 @@ theorem isMinOn_xStar (problem : NonlinearConvexTransformation E) :
     IsMinOn problem.objective Set.univ problem.xStar := by
   have hphi : IsMinOn problem.φ Set.univ (problem.u problem.xStar) := by
     simpa [xStar] using problem.isMinOn_uStar
-  simpa [objective] using hphi.on_preimage problem.u
+  simpa [objective] using hphi.preimage problem.u
 
 end NonlinearConvexTransformation

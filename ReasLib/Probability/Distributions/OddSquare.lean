@@ -47,7 +47,7 @@ private theorem oddNatSquareMassReal_hasSum :
         have : n = 0 := by exact_mod_cast hn0
         simp [this] at hn
       have hn0 : (n : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 hnz
-      rw [if_pos hn, hcos0, hcos]
+      rw [ite_eq_left hn, hcos0, hcos]
       field_simp [Real.pi_ne_zero, hn0]
       ring
     · -- Proof comment: on even indices the cosine difference is `1 - 1 = 0`.
@@ -58,7 +58,7 @@ private theorem oddNatSquareMassReal_hasSum :
           Real.cos (2 * Real.pi * n * (1 / 2 : ℝ)) = Real.cos (n * Real.pi) := by ring_nf
           _ = (-1 : ℝ) ^ n := Real.cos_nat_mul_pi n
           _ = 1 := hEven.neg_one_pow
-      rw [if_neg hn, hcos0, hcos]
+      rw [ite_eq_right hn, hcos0, hcos]
       ring
   · -- Proof comment: the two Bernoulli evaluations differ by exactly `π² / 4`.
     norm_num
@@ -95,7 +95,7 @@ private theorem oddSquareMassReal_nonneg (x : ℤ) :
       simp at hx
     have hsq : 0 < (x : ℝ) ^ 2 := by
       exact sq_pos_of_ne_zero (by exact_mod_cast hx0)
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     exact div_nonneg (by positivity) (le_of_lt (mul_pos (sq_pos_of_ne_zero Real.pi_ne_zero) hsq))
   · simp [hx]
 
@@ -455,12 +455,12 @@ theorem oddSquare_halfDiracAddDilation_real_singleton (x : ℝ) :
     simp [Measure.real_def, hzero]
   · -- Proof comment: away from `0`, the Dirac contribution vanishes, so only the doubled odd
     -- atom remains.
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     have hDiracZero : (Measure.dirac 0 : Measure ℝ).real ({x} : Set ℝ) = 0 := by
       simp [Measure.real_def, Ne.symm hx]
     rw [hDiracZero, mul_zero, zero_add]
     by_cases hOdd : Real.IsOddInteger (x / 2)
-    · simp only [if_pos hOdd, ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat]
+    · simp only [ite_eq_left hOdd, ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat]
       have hx2 : x / 2 ≠ 0 := by
         exact div_ne_zero hx (by norm_num)
       -- Proof comment: simplify the rescaled denominator `(x / 2)^2` to recover the textbook

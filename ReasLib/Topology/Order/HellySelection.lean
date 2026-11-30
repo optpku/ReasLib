@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Compactness.Compact

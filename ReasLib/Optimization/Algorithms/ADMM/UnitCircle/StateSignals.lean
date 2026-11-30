@@ -37,8 +37,8 @@ theorem auxPoint_summable {m : ℕ} {α : ℝ} {η w : ℕ → Fin m → ℝ}
     (hη : SquareSummable α η) (hw : SquareSummable α w) (b : Fin 2) :
     SquareSummable α (auxPoint η w b) := by
   by_cases hb : b = 0
-  · simpa only [auxPoint, if_pos hb] using hη.add (auxResidual_summable hw)
-  · simpa only [auxPoint, if_neg hb] using hη
+  · simpa only [auxPoint, ite_eq_left hb] using hη.add (auxResidual_summable hw)
+  · simpa only [auxPoint, ite_eq_right hb] using hη
 
 /-- The real multiplier signal of a discounted square-summable state is discounted square-summable. -/
 theorem auxMultiplier_summable {m : ℕ} {α : ℝ} {w : ℕ → Fin m → ℝ}
@@ -50,9 +50,9 @@ theorem auxNormal_summable {m : ℕ} {α : ℝ} {η w : ℕ → Fin m → ℝ}
     (hη : SquareSummable α η) (hw : SquareSummable α w) (γ : ℝ) (b : Fin 2) :
     SquareSummable α (auxNormal γ η w b) := by
   by_cases hb : b = 0
-  · simpa only [auxNormal, if_pos hb] using
+  · simpa only [auxNormal, ite_eq_left hb] using
       (hη.sub (hη.zeroDelay 1)).neg.sub (auxMultiplier_summable hw γ)
-  · simpa only [auxNormal, if_neg hb] using auxMultiplier_summable hw γ
+  · simpa only [auxNormal, ite_eq_right hb] using auxMultiplier_summable hw γ
 
 /-- The discounted bilateral embedding of the real multiplier is the bilateral
 multiplier-normal operator applied to the embedded state coordinate. -/
@@ -85,7 +85,7 @@ theorem complexLp_auxPoint {m : ℕ} (α : ℝ) (η w : ℕ → Fin m → ℝ)
       (hη.add (hw.sub (hw.zeroDelay 1))) a = _
     rw [complexLp_add α η (w - zeroDelay w 1) hη (hw.sub (hw.zeroDelay 1)) a,
       complexLp_difference α w hw a]
-    simp only [pointSignal, stateCoordinates, if_true, one_ne_zero, if_false]
+    simp only [pointSignal, stateCoordinates, ite_true, one_ne_zero, ite_false]
   · have hbOne : b = 1 := Fin.eq_one_of_ne_zero b hb
     subst b
     change complexLp α η hη a = complexLp α η hη a
@@ -105,7 +105,7 @@ theorem complexLp_auxNormal {m : ℕ} (α γ : ℝ) (η w : ℕ → Fin m → �
       (hη.sub (hη.zeroDelay 1)).neg (auxMultiplier_summable hw γ) a,
       complexLp_neg α (η - zeroDelay η 1) (hη.sub (hη.zeroDelay 1)) a,
       complexLp_difference α η hη a, complexLp_auxMultiplier α γ w hw a]
-    simp only [normalSignal, stateCoordinates, if_true, one_ne_zero, if_false]
+    simp only [normalSignal, stateCoordinates, ite_true, one_ne_zero, ite_false]
   · have hbOne : b = 1 := Fin.eq_one_of_ne_zero b hb
     subst b
     exact complexLp_auxMultiplier α γ w hw a

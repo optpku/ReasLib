@@ -44,8 +44,7 @@ theorem map_injective_of_subsingleton
   intro x hx
   obtain ⟨y, rfl⟩ := (exact_mapBaseChange_map R S T x).mp hx
   clear hx
-  induction y with
-  | zero => exact map_zero _
+  induction y using TensorProduct.inductionOn with
   | tmul t s =>
       rw [mapBaseChange_tmul, hΩ.elim s 0, map_zero, smul_zero]
   | add y z hy hz => rw [map_add, hy, hz, zero_add]

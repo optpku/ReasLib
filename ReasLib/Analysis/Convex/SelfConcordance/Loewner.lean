@@ -2439,9 +2439,9 @@ private lemma segmentDisplacementLocalNorm_transportBound
         (by simpa [q] using (hq_pos hs).ne')).continuousWithinAt
   have hF_cont : ContinuousOn (fun s ↦ η s - b s) (Set.Icc (0 : ℝ) 1) := hη_cont.sub hb_cont
   have hη_sub : Continuous fun u : Set.Icc (0 : ℝ) 1 ↦ η u := by
-    exact (continuousOn_iff_continuous_restrict.mp hη_cont)
+    exact (continuousOn_iff_continuous_domRestrict.mp hη_cont)
   have hb_sub : Continuous fun u : Set.Icc (0 : ℝ) 1 ↦ b u := by
-    exact (continuousOn_iff_continuous_restrict.mp hb_cont)
+    exact (continuousOn_iff_continuous_domRestrict.mp hb_cont)
   intro t ht
   by_cases hr0 : r = 0
   · -- when the base local norm is zero, the last zero before `t` would force a
@@ -2455,7 +2455,7 @@ private lemma segmentDisplacementLocalNorm_transportBound
     have hZ_closed : IsClosed Z := by
       -- the zero set on the compact interval is closed, so it has a greatest
       -- element before the positive endpoint witness.
-      simpa [Z, Set.setOf_and] using
+      simpa [Z, ofPred_and] using
         (isClosed_le continuous_subtype_val continuous_const).inter
           (isClosed_eq hη_sub continuous_const)
     have hZ_nonempty : Z.Nonempty := by
@@ -2538,7 +2538,7 @@ private lemma segmentDisplacementLocalNorm_transportBound
       -- boundary, contradicting the strict failure at a midpoint.
       let C : Set (Set.Icc (0 : ℝ) 1) := {u | (u : ℝ) ≤ t ∧ η u = b u}
       have hC_closed : IsClosed C := by
-        simpa [C, Set.setOf_and] using
+        simpa [C, ofPred_and] using
           (isClosed_le continuous_subtype_val continuous_const).inter
             (isClosed_eq hη_sub hb_sub)
       have hC_nonempty : C.Nonempty := by
@@ -3018,7 +3018,7 @@ private lemma positive_operator_smul_mono
   -- Rewrite the comparison as positivity of the difference scalar multiple `(b - a) • A`.
   have hba : 0 ≤ b - a := by
     linarith
-  have hAPos : A.IsPositive := (ContinuousLinearMap.nonneg_iff_isPositive A).1 hA
+  have hAPos : A.IsPositive := ContinuousLinearMap.nonneg_iff_isPositive.mp hA
   rw [ContinuousLinearMap.le_def]
   simpa [sub_smul] using hAPos.smul_of_nonneg hba
 
@@ -3064,7 +3064,7 @@ theorem hessian_loewner_bounds_of_mem_openDikinEllipsoid
     ⟨hexact_lower, hexact_upper⟩
   have hHx_nonneg : 0 ≤ hessian f x := by
     exact
-      (ContinuousLinearMap.nonneg_iff_isPositive (hessian f x)).2
+      ContinuousLinearMap.nonneg_iff_isPositive.mpr
         (hself.hessian_isPositive hx)
   have hρ_lt_r : ‖y - x‖[f; x] < r := by
     simpa using (mem_openDikinEllipsoid_iff f x y r).1 hxy
@@ -3128,7 +3128,8 @@ bound the directional Hessian quadratic form by the Hessian quadratic form
 scaled by `L₃ / (σ₂ √σ₂)` times the Hessian local norm of the direction. -/
 private lemma directional_hessian_quadratic_form_le
     {σ2 : ℝ} {L3 : NNReal} (hf_strong : StrongConvexOn Set.univ σ2 f)
-    (hσ2 : 0 < σ2) (hf_hessian : f ∈ C22[L3]) {x u v : E} :
+    (hσ2 : 0 < σ2) (hf_hessian : f ∈ Set.ofPred (HasLipschitzContinuousHessian L3))
+    {x u v : E} :
     inner ℝ ((fderiv ℝ (hessian f) x u) v) v ≤
       (((L3 : ℝ) / (σ2 * Real.sqrt σ2)) * ‖u‖[f; x]) * inner ℝ v (hessian f x v) := by
   have hderiv_norm :
@@ -3210,7 +3211,8 @@ variable {f : E → ℝ} {σ2 : ℝ} {L3 : NNReal}
 is bounded above in Loewner order by the Hessian at `x` scaled by
 `L₃ / (σ₂ √σ₂)` times the Hessian local norm of the direction. -/
 theorem fderiv_hessian_le_of_mem_C22
-    (hf_strong : StrongConvexOn Set.univ σ2 f) (hσ2 : 0 < σ2) (hf_hessian : f ∈ C22[L3])
+    (hf_strong : StrongConvexOn Set.univ σ2 f) (hσ2 : 0 < σ2)
+    (hf_hessian : f ∈ Set.ofPred (HasLipschitzContinuousHessian L3))
     {x u : E} (h_contDiffAt : ContDiffAt ℝ 3 f x) :
     fderiv ℝ (hessian f) x u ≤
       (((L3 : ℝ) / (σ2 * Real.sqrt σ2)) * ‖u‖[f; x]) • hessian f x := by
@@ -3236,7 +3238,8 @@ theorem fderiv_hessian_le_of_mem_C22
 `L₃`-Lipschitz Hessian is self-concordant on the whole space with modulus
 `L₃ / (2 σ₂ √σ₂)`. -/
 theorem isSelfConcordantOnWith_of_mem_C22
-    (hf_strong : StrongConvexOn Set.univ σ2 f) (hσ2 : 0 < σ2) (hf_hessian : f ∈ C22[L3])
+    (hf_strong : StrongConvexOn Set.univ σ2 f) (hσ2 : 0 < σ2)
+    (hf_hessian : f ∈ Set.ofPred (HasLipschitzContinuousHessian L3))
     (h_contDiff : ContDiff ℝ 3 f) :
     ConvexAnalysis.IsSelfConcordantOnWith Set.univ
       (strongConvexSelfConcordanceConstant σ2 L3) f := by

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.EReal.Operations
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Filter.Extr
 
@@ -79,13 +79,13 @@ theorem conditional_gradient_adaptive_stepsize_mem_Icc
     {Sx : ℝ} (hSx : 0 ≤ Sx) (Lf : NNReal) (x p : E) :
     conditional_gradient_adaptive_stepsize Sx Lf x p ∈ Set.Icc (0 : ℝ) 1 := by
   by_cases hdeg : ‖p - x‖ = 0 ∨ Lf = 0
-  · simpa [Set.mem_Icc, conditional_gradient_adaptive_stepsize, if_pos hdeg] using
+  · simpa [Set.mem_Icc, conditional_gradient_adaptive_stepsize, ite_eq_left hdeg] using
       (show (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 by constructor <;> norm_num)
   · have hLf_nonneg : 0 ≤ (Lf : ℝ) := by exact_mod_cast Lf.2
     have hdiv_nonneg :
         0 ≤ Sx / ((Lf : ℝ) * ‖p - x‖ ^ (2 : ℕ)) := by
       exact div_nonneg hSx (mul_nonneg hLf_nonneg (sq_nonneg ‖p - x‖))
-    rw [Set.mem_Icc, conditional_gradient_adaptive_stepsize, if_neg hdeg]
+    rw [Set.mem_Icc, conditional_gradient_adaptive_stepsize, ite_eq_right hdeg]
     constructor
     · exact le_min zero_le_one hdiv_nonneg
     · exact min_le_left _ _

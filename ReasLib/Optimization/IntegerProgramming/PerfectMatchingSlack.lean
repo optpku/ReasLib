@@ -104,37 +104,20 @@ private lemma cutSum_eq_card {n : ℕ} (S : Set (Fin n)) (M : Column n) :
     (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).sum (M.1.edgeIncidenceVector ℝ) =
       (((cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).filter
         fun e ↦ (e : Sym2 (Fin n)) ∈ M.1.edgeSet).card : ℝ) := by
-  let cut :
-      Finset (SimpleGraph.completeGraph (Fin n)).edgeSet :=
-    (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).filter
-      fun e ↦ (e : Sym2 (Fin n)) ∈ M.1.edgeSet
-  let edgeEmbedding : (SimpleGraph.completeGraph (Fin n)).edgeSet ↪ Sym2 (Fin n) :=
-    ⟨fun e ↦ e, fun _ _ h ↦ Subtype.ext h⟩
-  -- Rewrite the cut sum as a `0,1` indicator sum over the same cut-edge finset.
   calc
     (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).sum (M.1.edgeIncidenceVector ℝ) =
         (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).sum
           (fun e ↦ if (e : Sym2 (Fin n)) ∈ M.1.edgeSet then 1 else 0) := by
-      simp [Subgraph.edgeIncidenceVector]
-    -- A boolean indicator sum is exactly the cardinality of the filtered cut edges.
-    _ = (cut.card : ℝ) := by
-      rw [Finset.sum_boole (R := ℝ)
-        (p := fun e : (SimpleGraph.completeGraph (Fin n)).edgeSet ↦ (e : Sym2 (Fin n)) ∈ M.1.edgeSet)
-        (s := (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S))]
-    -- Map the filtered cut through the canonical edge-to-`Sym2` embedding to match the
-    -- normalized odd-cut slack presentation.
-    _ = ((cut.map edgeEmbedding).card : ℝ) := by
-      rw [Finset.card_map]
+      refine Finset.sum_congr rfl ?_
+      intro e _
+      exact Subgraph.edgeIncidenceVector_apply ℝ M.1 e
     _ = (((cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S).filter
       fun e ↦ (e : Sym2 (Fin n)) ∈ M.1.edgeSet).card : ℝ) := by
-      have hmap :
-          cut.map edgeEmbedding =
-            (do
-              let a ← cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S
-              pure (a : Sym2 (Fin n))).filter fun e ↦ e ∈ M.1.edgeSet := by
-        ext e
-        simp [cut, edgeEmbedding]
-      simpa using congrArg (fun s : Finset (Sym2 (Fin n)) ↦ (s.card : ℝ)) hmap
+      simpa only [Finset.bind_def, Finset.pure_def, Finset.sup_singleton_apply,
+        Finset.filter_image, Finset.card_image_of_injective, Subtype.val_injective] using
+        (Finset.sum_boole (R := ℝ)
+          (fun e : (SimpleGraph.completeGraph (Fin n)).edgeSet ↦ (e : Sym2 (Fin n)) ∈ M.1.edgeSet)
+          (cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S))
 
 open scoped Classical in
 private lemma one_le_cutCard {n : ℕ} (S : OddCut n) (M : Column n) :
@@ -240,8 +223,8 @@ private lemma reindexedSlackMatrix_oddCut_apply {n : ℕ}
             intro j hj
             by_cases hmem : (edgeEquiv n).symm j
               ∈ cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S.1
-            · simp only [if_pos hmem, neg_one_mul]
-            · simp only [if_neg hmem, zero_mul]
+            · simp only [ite_eq_left hmem, neg_one_mul]
+            · simp only [ite_eq_right hmem, zero_mul]
       _ = ∑ e : (SimpleGraph.completeGraph (Fin n)).edgeSet,
             if e ∈ cutEdgeFinsetOfFintypeEdges (SimpleGraph.completeGraph (Fin n)) S.1 then
               -(M.1.edgeIncidenceVector ℝ e)

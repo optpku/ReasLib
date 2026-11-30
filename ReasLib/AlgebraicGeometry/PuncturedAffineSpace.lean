@@ -59,7 +59,7 @@ abbrev coordinate (i : ι) : coordinateRing ι k := MvPolynomial.X i
   stacks 01K8 "origin evaluation algebra map", stacks 01KL "doubled-affine origin evaluation",
   stacks 01KX "punctured-origin evaluation"]
 abbrev evalAtOriginAlgHom : coordinateRing ι k →ₐ[k] k :=
-  MvPolynomial.eval₂AlgHom k (fun _ ↦ 0)
+  MvPolynomial.aeval (fun _ ↦ 0)
 
 /-- The ring-hom view of evaluation at the origin. -/
 @[stacks 01IL "affine-origin ring map", stacks 01JD "zero-section evaluation",

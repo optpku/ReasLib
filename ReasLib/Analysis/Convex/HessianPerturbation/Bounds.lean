@@ -50,7 +50,7 @@ theorem hessian_halfNormSq_sub_add
   have hgradientContDiff : ContDiffAt ℝ 1 (gradient Psi) z := by
     unfold gradient
     exact (hPsi.fderiv_right (m := 1) horder).continuousLinearMap_comp
-      ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E)
+      (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap
   rw [hessian_def, hessian_def]
   calc
     fderiv ℝ (gradient (fun x ↦ (1 / 2 : ℝ) * ‖x - C‖ ^ 2 + Psi x)) z =

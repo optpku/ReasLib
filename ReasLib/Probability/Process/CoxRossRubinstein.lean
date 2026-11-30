@@ -78,7 +78,7 @@ private theorem priceProcessAux_eq_prod {T : ℕ} (x0 a b : ℝ)
       have hlast : (Fin.last n).castLE hn = ⟨n, h⟩ := Fin.ext rfl
       have hcast (i : Fin n) : i.castSucc.castLE hn = i.castLE (Nat.le_of_lt h) :=
         Fin.ext rfl
-      simp only [priceProcessAux, dif_pos h]
+      simp only [priceProcessAux, dite_eq_left h]
       rw [priceProcessAux_eq_prod x0 a b D n ω (Nat.le_of_lt h)]
       rw [show
         ∏ i : Fin (n + 1), factor a b (D (i.castLE hn) ω) =
@@ -94,7 +94,7 @@ private theorem measurable_priceProcessAux {T : ℕ} (x0 a b : ℝ)
   | 0 => by simp [priceProcessAux]
   | n + 1 => by
       by_cases h : n < T
-      · simp only [priceProcessAux, dif_pos h]
+      · simp only [priceProcessAux, dite_eq_left h]
         exact ((measurable_factor a b).comp (hD ⟨n, h⟩)).mul
           (measurable_priceProcessAux x0 a b D hD n)
       · simpa [priceProcessAux, h] using

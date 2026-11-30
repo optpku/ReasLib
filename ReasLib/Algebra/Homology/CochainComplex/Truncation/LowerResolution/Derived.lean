@@ -55,16 +55,23 @@ theorem derivedToStage_comp_transition (K : CochainComplex 𝒜 ℤ) (n : ℕ) :
   change DerivedCategory.Q.map (K.πTruncGE (index (n + 1))) ≫
     DerivedCategory.Q.map ((diagram K).map (homOfLE (Nat.le_succ n)).op) =
       DerivedCategory.Q.map (K.πTruncGE (index n))
-  rw [show (diagram K).map (homOfLE (Nat.le_succ n)).op = step K n from
-    Functor.ofOpSequence_map_homOfLE_succ (step K) n, ← Functor.map_comp]
-  apply congrArg DerivedCategory.Q.map
-  change K.πTruncGE (index (n + 1)) ≫ step K n = K.πTruncGE (index n)
-  letI : (K.truncGE (index n)).IsStrictlyGE (index (n + 1)) :=
-    (K.truncGE (index n)).isStrictlyGE_of_ge (index (n + 1)) (index n)
-      (neg_le_neg (Int.ofNat_le_ofNat_of_le (Nat.le_succ (n + 1))))
-  dsimp only [step, truncGEMapOfLE]
-  rw [← Category.assoc, CochainComplex.πTruncGE_naturality,
-    Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+  have h_step : (diagram K).map (homOfLE (Nat.le_succ n)).op = step K n :=
+    Functor.ofOpSequence_map_homOfLE_succ (step K) n
+  calc
+    _ = DerivedCategory.Q.map (K.πTruncGE (index (n + 1))) ≫
+        DerivedCategory.Q.map (step K n) :=
+      congrArg (fun f : stage K (n + 1) ⟶ stage K n =>
+        DerivedCategory.Q.map (K.πTruncGE (index (n + 1))) ≫ DerivedCategory.Q.map f) h_step
+    _ = DerivedCategory.Q.map (K.πTruncGE (index (n + 1)) ≫ step K n) :=
+      (DerivedCategory.Q.map_comp (K.πTruncGE (index (n + 1))) (step K n)).symm
+    _ = DerivedCategory.Q.map (K.πTruncGE (index n)) := by
+      refine congrArg (fun f : K ⟶ stage K n => DerivedCategory.Q.map f) ?_
+      letI : (K.truncGE (index n)).IsStrictlyGE (index (n + 1)) :=
+        (K.truncGE (index n)).isStrictlyGE_of_ge (index (n + 1)) (index n)
+          (neg_le_neg (Int.ofNat_le_ofNat_of_le (Nat.le_succ (n + 1))))
+      dsimp only [step, truncGEMapOfLE]
+      rw [← Category.assoc, CochainComplex.πTruncGE_naturality,
+        Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
 namespace Comparison.Exists
 

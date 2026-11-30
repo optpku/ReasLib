@@ -7,7 +7,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.CutWeight
 public import ReasLib.Combinatorics.SimpleGraph.Bipartite
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Image
 
 open scoped BigOperators
@@ -101,7 +101,7 @@ theorem existsCutContainingEdgeSetIffFeasibleEdgeSetDiff {V : Type u}
     have hEven := (SimpleGraph.two_colorable_iff_forall_loop_even.mp hBip)
     rw [feasible_iff]
     constructor
-    · exact Set.diff_subset
+    · exact Set.sdiff_subset
     · intro u p hpCycle hpOdd
       classical
       by_contra hNoEdge
@@ -128,7 +128,7 @@ theorem existsCutContainingEdgeSetIffFeasibleEdgeSetDiff {V : Type u}
     rw [feasible_iff] at hFeasible
     have hFromLe : SimpleGraph.fromEdgeSet F ≤ G := by
       rw [SimpleGraph.fromEdgeSet_le]
-      exact Set.Subset.trans Set.diff_subset hF
+      exact Set.Subset.trans Set.sdiff_subset hF
     have hCycleEven :
         ∀ u : V, ∀ p : (SimpleGraph.fromEdgeSet F).Walk u u, p.IsCycle → Even p.length := by
       intro u p hpCycle
@@ -148,7 +148,7 @@ theorem existsCutContainingEdgeSetIffFeasibleEdgeSetDiff {V : Type u}
         simpa [p.edges_mapLe_eq_edges hFromLe] using heEdge
       have heFrom : e ∈ (SimpleGraph.fromEdgeSet F).edgeSet := p.edges_subset_edgeSet heEdge'
       have heInF : e ∈ F := by
-        rw [SimpleGraph.edgeSet_fromEdgeSet, Set.mem_diff] at heFrom
+        rw [SimpleGraph.edgeSet_fromEdgeSet, Set.mem_sdiff] at heFrom
         exact heFrom.1
       exact heDiff.2 heInF
     have hEvenLoops :
@@ -170,7 +170,7 @@ theorem existsCutContainingEdgeSetIffForallOddCycleHasEdgeOutside {V : Type u}
     rcases h.2 u p hpCycle hpOdd with ⟨e, heEdge, heDiff⟩
     exact ⟨e, heEdge, heDiff.2⟩
   · intro h
-    refine ⟨Set.diff_subset, ?_⟩
+    refine ⟨Set.sdiff_subset, ?_⟩
     intro u p hpCycle hpOdd
     rcases h u p hpCycle hpOdd with ⟨e, heEdge, heNotF⟩
     exact ⟨e, heEdge, ⟨p.edges_subset_edgeSet heEdge, heNotF⟩⟩
@@ -194,13 +194,13 @@ theorem feasible_iff_edgeSet_diff_subset_cut {V : Type u}
     rcases feasible_iff.mp hFeasible with ⟨hH, hMeetOddCycles⟩
     refine ⟨hH, ?_⟩
     exact
-      (existsCutContainingEdgeSetIffFeasibleEdgeSetDiff G (G.edgeSet \ H) Set.diff_subset).2
+      (existsCutContainingEdgeSetIffFeasibleEdgeSetDiff G (G.edgeSet \ H) Set.sdiff_subset).2
         (by
           simpa [hEdgeSetDiffDiff hH] using
             (feasible_iff.mpr ⟨hH, hMeetOddCycles⟩))
   · rintro ⟨hH, S, hDiffSubset⟩
     have hFeasibleDiff : feasible G (G.edgeSet \ (G.edgeSet \ H)) :=
-      (existsCutContainingEdgeSetIffFeasibleEdgeSetDiff G (G.edgeSet \ H) Set.diff_subset).1
+      (existsCutContainingEdgeSetIffFeasibleEdgeSetDiff G (G.edgeSet \ H) Set.sdiff_subset).1
         ⟨S, hDiffSubset⟩
     simpa [hEdgeSetDiffDiff hH] using hFeasibleDiff
 
@@ -351,7 +351,7 @@ theorem objective_edgeSet_diff_cut_eq_totalWeight_sub_cutWeight {V : Type u}
             rw [objective_def]
             congr 1
             ext e
-            simp [p, Set.mem_diff]
+            simp [p, Set.mem_sdiff]
     _ = (∑ e : G.edgeSet, w e) - (Finset.univ.filter p).sum w := by
           rw [eq_sub_iff_add_eq, add_comm]
           exact hSplit
@@ -388,7 +388,7 @@ theorem totalWeight_sub_cutWeight_mem_objectiveValues {V : Type u}
     refine
       (feasible_iff_edgeSet_diff_subset_cut
         G (G.edgeSet \ (G.between (S : Set V) ((S : Set V)ᶜ)).edgeSet)).2 ?_
-    refine ⟨Set.diff_subset, ?_⟩
+    refine ⟨Set.sdiff_subset, ?_⟩
     refine ⟨(S : Set V), ?_⟩
     intro e he
     by_contra heCut

@@ -34,7 +34,7 @@ lemma monotoneOn_left_limit_sup {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ}
       have hcontra : ∀ x, x ∈ S ∩ Set.Iio c → f x ≤ b := by
         classical
         have h' := h
-        push_neg at h'
+        push Not at h'
         intro x hx
         exact h' x hx
       have hSup_le : sSup (f '' (S ∩ Set.Iio c)) ≤ b := by
@@ -142,7 +142,7 @@ lemma monotoneOn_right_limit_inf {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ}
       have hcontra : ∀ x, x ∈ S ∩ Set.Ioi c → b ≤ f x := by
         classical
         have h' := h
-        push_neg at h'
+        push Not at h'
         intro x hx
         exact h' x hx
       have hInf_ge : b ≤ sInf (f '' (S ∩ Set.Ioi c)) := by
@@ -233,7 +233,7 @@ lemma monotoneOn_limit_atTop_cases {S : Set ℝ} {f : ℝ → ℝ}
         have hcontra : ∀ x, x ∈ S → f x ≤ b := by
           classical
           have h' := h
-          push_neg at h'
+          push Not at h'
           intro x hx
           exact h' x hx
         have hSup_le : sSup (f '' S) ≤ b := by
@@ -314,7 +314,7 @@ lemma monotoneOn_limit_atBot_cases {S : Set ℝ} {f : ℝ → ℝ}
         have hcontra : ∀ x, x ∈ S → b ≤ f x := by
           classical
           have h' := h
-          push_neg at h'
+          push Not at h'
           intro x hx
           exact h' x hx
         have hInf_ge : b ≤ sInf (f '' S) := by
@@ -636,7 +636,7 @@ theorem monotone_range_ordConnected_iff_continuous {I : Set ℝ} (hI : I.OrdConn
       have hnot := mt hiff.mpr hnot_cont_within
       classical
       by_contra h
-      push_neg at h
+      push Not at h
       exact hnot ⟨h.1, h.2⟩
     -- Useful bounds.
     let a := sSup (g '' (I ∩ Set.Iio (c : ℝ)))
@@ -821,7 +821,7 @@ theorem monotone_range_ordConnected_iff_continuous {I : Set ℝ} (hI : I.OrdConn
           hcont.comp hcont_incl
         simpa [hfun_eq] using hcomp
       have hcont_on : ContinuousOn g (Set.Icc (x1 : ℝ) (x2 : ℝ)) :=
-        (continuousOn_iff_continuous_restrict).2 hcont_sub
+        (continuousOn_iff_continuous_domRestrict).2 hcont_sub
       have hIVT := intermediate_value_Icc (a := (x1 : ℝ)) (b := (x2 : ℝ))
         hle hcont_on
       have hy' : y ∈ Set.Icc (g (x1 : ℝ)) (g (x2 : ℝ)) := by

@@ -9,6 +9,7 @@ import Mathlib.MeasureTheory.Constructions.Cylinders
 import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Measure.WithDensity
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -371,10 +372,10 @@ private theorem pathHistoryCylinder_lintegral
     have hk' : k.1 ≤ n + 1 := Finset.mem_Iic.mp k.2
     have hi : i.1 ≤ n := by omega
     by_cases hk : k.1 ≤ n
-    · simpa only [j, dif_pos hi, dif_pos hk] using
+    · simpa only [j, dite_eq_left hi, dite_eq_left hk] using
         (hp (show (⟨i.1, Finset.mem_Iic.2 hi⟩ : Finset.Iic n) <
           ⟨k.1, Finset.mem_Iic.2 hk⟩ from hik'))
-    · simp only [j, dif_pos hi, dif_neg hk]
+    · simp only [j, dite_eq_left hi, dite_eq_right hk]
       calc
         p ⟨i.1, Finset.mem_Iic.2 hi⟩ ≤ p ⟨n, Finset.mem_Iic.2 le_rfl⟩ := hp.monotone hi
         _ < t + s := hps.trans_lt hst

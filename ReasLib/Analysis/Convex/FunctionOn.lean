@@ -658,7 +658,7 @@ lemma convexFunctionOn_univ_if_top {n : Nat} {C : Set (Fin n → ℝ)}
             (if p.1 ∈ C then (g p.1 : EReal) else ⊤) ≤ (p.2 : EReal) := by
           simpa [epigraph] using h
         have hle : (⊤ : EReal) ≤ (p.2 : EReal) := by
-          simpa [if_neg hp] using h'.2
+          simpa [ite_eq_right hp] using h'.2
         have htop : (p.2 : EReal) = ⊤ := top_le_iff.mp hle
         exact (EReal.coe_ne_top _ htop).elim
       · intro h

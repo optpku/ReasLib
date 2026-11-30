@@ -1320,8 +1320,20 @@ private lemma dualPairBlockSupportCard_eq_packedPositiveSupportCard
     cases i with
     | inl i =>
         simp [packedPositiveSupport, positiveSupport, posMap, negMap]
+        constructor
+        · intro hi
+          exact ⟨i, hi, rfl⟩
+        · rintro ⟨a, ha, heq⟩
+          have hai : a = i := posMap.injective heq
+          simpa only [hai] using ha
     | inr i =>
         simp [packedPositiveSupport, positiveSupport, posMap, negMap]
+        constructor
+        · intro hi
+          exact ⟨i, hi, rfl⟩
+        · rintro ⟨a, ha, heq⟩
+          have hai : a = i := negMap.injective heq
+          simpa only [hai] using ha
   have hdisj :
       Disjoint ((positiveSupport uPos).map posMap) ((positiveSupport uNeg).map negMap) := by
     refine Finset.disjoint_left.mpr ?_

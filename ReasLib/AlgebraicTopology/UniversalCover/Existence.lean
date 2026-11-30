@@ -486,26 +486,24 @@ theorem liftPath_endpoint_eq_pathClass
       rfl
     · apply Sigma.ext
       · exact hγ₀
-      · have hzero : HEq ((Γ 0).snd) e₀.snd := by
-          simpa [Γ, e₀, initialSubpath, Path.subpath_self, Path.cast,
-            γ.source] using
-            (Path.Homotopic.hpath_hext
-              (p₁ := ((Path.refl (γ 0)).cast γ.source.symm rfl))
-              (p₂ := Path.refl b0) (fun t ↦ by simp [Path.cast, γ.source]))
-        exact hzero
+      · change HEq (Path.Homotopic.Quotient.mk (initialSubpath γ 0))
+          (Path.Homotopic.Quotient.mk (Path.refl b0))
+        apply Path.Homotopic.hpath_hext
+        intro t
+        change (γ.subpath 0 0) t = (Path.refl b0) t
+        simp only [Path.subpath_self, Path.refl_apply, γ.source]
   have hΓ_one :
       Γ 1 = (⟨x, Path.Homotopic.Quotient.mk γ⟩ :
         universalCoverCandidate (B := B) b0) := by
     -- Evaluating the explicit family at `1` recovers the full path class.
     apply Sigma.ext
     · exact γ.target
-    · have hone : HEq ((Γ 1).snd) (⟨x, Path.Homotopic.Quotient.mk γ⟩ :
-          universalCoverCandidate (B := B) b0).snd := by
-          simpa [Γ, initialSubpath, Path.subpath_zero_one, Path.cast,
-            γ.target] using
-            (Path.Homotopic.hpath_hext (p₁ := γ.cast rfl γ.target) (p₂ := γ)
-              (fun t ↦ by rfl))
-      exact hone
+    · change HEq (Path.Homotopic.Quotient.mk (initialSubpath γ 1))
+        (Path.Homotopic.Quotient.mk γ)
+      apply Path.Homotopic.hpath_hext
+      intro t
+      change (γ.subpath 0 1) t = γ t
+      simp only [Path.subpath_zero_one, Path.cast_coe]
   calc
     hp.isCoveringMap.liftPath γ e₀ hγ₀ 1 = Γ 1 := by
       simpa using congrArg (fun f : C(I, universalCoverCandidate (B := B) b0) ↦ f 1) hΓ.symm
@@ -526,9 +524,12 @@ private theorem fundamentalGroup_range_eq_bot
   let e₀ : E := ⟨b0, Path.Homotopic.Quotient.refl b0⟩
   rw [FundamentalGroup.mapOfEq_rfl (f := p) e₀]
   rw [MonoidHom.range_eq_bot_iff]
-  ext γ
-  refine Quotient.inductionOn γ ?_
-  intro δ
+  apply MonoidHom.ext
+  intro γ
+  obtain ⟨δ, hδ⟩ := Path.Homotopic.Quotient.mk_surjective γ.toPath
+  have hγ : γ = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ) :=
+    congrArg (fun q : Path.Homotopic.Quotient e₀ e₀ ↦ FundamentalGroup.fromPath q) hδ.symm
+  rw [hγ]
   change FundamentalGroup.mapOfEq p rfl
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ)) = 1
   rw [FundamentalGroup.mapOfEq_apply]
@@ -561,7 +562,8 @@ private theorem fundamentalGroup_range_eq_bot
         Path.Homotopic.Quotient.refl b0 := by
     -- Equality of the sigma points identifies the projected loop with the constant loop class.
     exact eq_of_heq (Sigma.mk.inj_iff.mp hend).2
-  simpa [hclass]
+  exact (congrArg (FundamentalGroup.fromPath (x := b0)) hclass).trans
+    (FundamentalGroup.one_def (X := B) (x := b0)).symm
 
 /-- The endpoint projection from the based path-class space is a path-connected covering.
 Its total space is path connected, and the induced fundamental-group image at the constant
@@ -651,7 +653,9 @@ private theorem projectionMap_covering_certificate
           intro r hr
           rcases hcenter_cover b U hU hr with ⟨q, hq⟩
           exact Set.mem_iUnion.mpr ⟨q, hq⟩)
-    have hbase : (U : Set B) ⊆ t.baseSet := by simp [t]
+    have hbase : (U : Set B) ⊆ t.baseSet := by
+      change (U : Set B) ⊆ (U : Set B)
+      exact subset_rfl
     refine ⟨hfiber_discrete b, (U : Set B), U.mem, U.isOpen, hU.1, ?_, ?_, ?_⟩
     · -- The preimage of the suitable neighborhood is open by continuity of the endpoint map.
       simpa using U.isOpen.preimage p.continuous

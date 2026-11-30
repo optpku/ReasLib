@@ -124,9 +124,12 @@ instance instIsIntegral_affineLine (k : Type u) [Field k] :
 
 /-- The affine line over `k` is a locally Noetherian scheme. -/
 instance instIsLocallyNoetherian_affineLine (k : Type u) [Field k] :
-    AlgebraicGeometry.IsLocallyNoetherian (affineLine k).left :=
-  isLocallyNoetherian_of_isOpenImmersion
-    (AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)).hom
+    AlgebraicGeometry.IsLocallyNoetherian (affineLine k).left := by
+  change AlgebraicGeometry.IsLocallyNoetherian 𝔸(ULift.{u} (Fin 1); base k)
+  let e := AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)
+  letI : IsIso e.hom := Iso.isIso_hom e
+  letI : IsOpenImmersion e.hom := IsOpenImmersion.of_isIso e.hom
+  exact isLocallyNoetherian_of_isOpenImmersion e.hom
 
 /-- The affine line over `k` is a Noetherian scheme. -/
 instance instIsNoetherian_affineLine (k : Type u) [Field k] :

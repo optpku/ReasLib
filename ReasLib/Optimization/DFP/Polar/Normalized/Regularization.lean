@@ -533,7 +533,7 @@ private lemma rescaleFactor_iteratedFDeriv_eq_zero (n : ℕ) (hn_pos : 0 < n)
     ((natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hsub_analytic).mp horder) n hn_lt
   have hscalar : iteratedDeriv n rescaleFactor 0 = 0 := by
     rw [iteratedDeriv_fun_sub rescaleFactor_analyticAt.contDiffAt contDiffAt_const,
-      iteratedDeriv_const, if_neg hn_pos.ne'] at hsub_deriv
+      iteratedDeriv_const, ite_eq_right hn_pos.ne'] at hsub_deriv
     simpa using hsub_deriv
   -- A real multilinear map is determined by its value on the all-ones vector.
   apply ContinuousMultilinearMap.ext_ring

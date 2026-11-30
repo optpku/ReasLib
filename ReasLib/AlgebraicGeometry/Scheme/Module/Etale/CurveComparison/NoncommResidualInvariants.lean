@@ -24,7 +24,7 @@ variable (hsurj : Function.Surjective ψ)
 
 /-- Actual geometric invariant vectors inside an arbitrary discrete arithmetic representation. -/
 def invariants (M : DiscreteModuleCat R Γ) : Submodule R M.obj.V where
-  carrier := {m | ∀ g : G, (M.obj.ρ (φ g)).hom m = m}
+  carrier := {m | ∀ g : G, (M.obj.ρ (φ g)).asHom.hom m = m}
   zero_mem' := by intro g; exact map_zero _
   add_mem' := by intro x y hx hy g; simp [map_add, hx g, hy g]
   smul_mem' := by intro r x hx g; simp [map_smul, hx g]
@@ -36,13 +36,13 @@ theorem translate_eq_of_image_eq
     (hexact : MonoidHom.range φ.toMonoidHom = MonoidHom.ker ψ.toMonoidHom)
     (M : DiscreteModuleCat R Γ)
     (m : invariants R G Γ φ M) {a b : Γ} (h : ψ a = ψ b) :
-    (M.obj.ρ a).hom m.val = (M.obj.ρ b).hom m.val := by
+    (M.obj.ρ a).asHom.hom m.val = (M.obj.ρ b).asHom.hom m.val := by
   have hker : b⁻¹ * a ∈ MonoidHom.ker ψ.toMonoidHom := by
     change ψ (b⁻¹ * a) = 1
     simp [h]
   obtain ⟨g, hg⟩ := MonoidHom.mem_range.mp (hexact.symm ▸ hker)
   have hfixed : (b⁻¹ * a) • m.val = m.val := by
-    change (M.obj.ρ (b⁻¹ * a)).hom m.val = m.val
+    change (M.obj.ρ (b⁻¹ * a)).asHom.hom m.val = m.val
     rw [← hg]
     exact m.property g
   change a • m.val = b • m.val
@@ -54,7 +54,7 @@ theorem translate_eq_of_image_eq
 include hexact in
 /-- Normality of the geometric kernel makes its invariants arithmetic-stable. -/
 theorem stable (M : DiscreteModuleCat R Γ) (γ : Γ) (m : invariants R G Γ φ M) :
-    (M.obj.ρ γ).hom m.val ∈ invariants R G Γ φ M := by
+    (M.obj.ρ γ).asHom.hom m.val ∈ invariants R G Γ φ M := by
   intro g
   have hφ : ψ (φ g) = 1 := by
     apply MonoidHom.mem_ker.mp
@@ -69,12 +69,13 @@ proves the group laws and independence of that lift. -/
 def action (M : DiscreteModuleCat R Γ) : Action (ModuleCat.{u} R) Q where
   V := ModuleCat.of R (invariants R G Γ φ M)
   ρ :=
-    { toFun := fun q ↦ ModuleCat.ofHom
-        { toFun := fun m ↦ ⟨(M.obj.ρ (Function.surjInv hsurj q)).hom m.val,
+    { toFun := fun q ↦ End.of (ModuleCat.ofHom
+        { toFun := fun m ↦ ⟨(M.obj.ρ (Function.surjInv hsurj q)).asHom.hom m.val,
             stable R G Γ Q φ ψ hexact M (Function.surjInv hsurj q) m⟩
           map_add' := by intros; apply Subtype.ext; exact map_add _ _ _
-          map_smul' := by intros; apply Subtype.ext; exact map_smul _ _ _ }
+          map_smul' := by intros; apply Subtype.ext; exact map_smul _ _ _ })
       map_one' := by
+        apply End.ext
         apply ModuleCat.hom_ext
         apply LinearMap.ext
         intro m
@@ -87,6 +88,7 @@ def action (M : DiscreteModuleCat R Γ) : Action (ModuleCat.{u} R) Q where
           _ = m.val := one_smul Γ m.val
       map_mul' := by
         intro a b
+        apply End.ext
         apply ModuleCat.hom_ext
         apply LinearMap.ext
         intro m
@@ -108,18 +110,18 @@ theorem action_open (M : DiscreteModuleCat R Γ) :
   have hpre : (ψ : Γ → Q) ⁻¹' (MulAction.stabilizer Q m : Set Q) =
       (MulAction.stabilizer Γ m.val : Set Γ) := by
     ext γ
-    change ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).hom m = m ↔
-      (M.obj.ρ γ).hom m.val = m.val
+    change ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).asHom.hom m = m ↔
+      (M.obj.ρ γ).asHom.hom m.val = m.val
     have htranslate := translate_eq_of_image_eq R G Γ Q φ ψ hexact M m
       (Function.surjInv_eq hsurj (ψ γ))
     constructor
-    · show ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).hom m = m →
-        (M.obj.ρ γ).hom m.val = m.val
+    · show ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).asHom.hom m = m →
+        (M.obj.ρ γ).asHom.hom m.val = m.val
       intro h
       exact htranslate.symm.trans
         (congrArg (fun x : invariants R G Γ φ M ↦ x.val) h)
-    · show (M.obj.ρ γ).hom m.val = m.val →
-        ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).hom m = m
+    · show (M.obj.ρ γ).asHom.hom m.val = m.val →
+        ((action R G Γ Q φ ψ hexact hsurj M).ρ (ψ γ)).asHom.hom m = m
       intro h
       exact Subtype.ext (htranslate.trans h)
   rw [hpre]

@@ -88,6 +88,7 @@ theorem of_eq_poissonDifference
     (hindep : IndepFun (fun ω t ↦ Nright t ω) (fun ω t ↦ Nleft t ω) μ)
     (hX : X = fun t ω ↦ (Nright t ω : ℤ) - Nleft t ω) :
     IsContinuousTimeSymmetricRandomWalk μ X := by
+  letI : IsProbabilityMeasure μ := hNright.isProbabilityMeasure
   refine
     { stochastic := ?_
       zero := ?_
@@ -122,15 +123,14 @@ theorem of_eq_poissonDifference
       ((hNleft.stochastic (t (i + 1))).sub (hNleft.stochastic (t i))).aemeasurable
     let incSeq : (NNReal → ℕ) → ℕ → ℕ := fun f i ↦ f (t (i + 1)) - f (t i)
     have hIncSeqMeas : Measurable incSeq := by
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       exact (measurable_pi_apply (t (i + 1))).sub (measurable_pi_apply (t i))
     have hIncSeqIndep :
         IndepFun (fun ω i ↦ Rinc i ω) (fun ω i ↦ Linc i ω) μ := by
       exact hindep.comp hIncSeqMeas hIncSeqMeas
     have hPair :
         iIndepFun (fun i ω ↦ (Rinc i ω, Linc i ω)) μ :=
-      iIndepFun.prodMk_of_indepFun
-        (μ := ProbabilityMeasure.toMeasure ⟨μ, hNright.isProbabilityMeasure⟩)
+      iIndepFun.prodMk_of_indepFun (μ := μ)
         hRindep hRmeas hLindep hLmeas hIncSeqIndep
     have hDelta : iIndepFun Δ μ :=
       hPair.comp (fun _ ↦ fun p : ℕ × ℕ ↦ (p.1 : ℤ) - p.2)
@@ -160,8 +160,7 @@ theorem of_eq_poissonDifference
       exact hindep.comp hIncMeas hIncMeas
     have hPairLaw : HasLaw (fun ω ↦ (Rinc ω, Linc ω))
         ((poissonMeasure ((t - s) / 2)).prod (poissonMeasure ((t - s) / 2))) μ :=
-      IndepFun.hasLaw_prod (P := ProbabilityMeasure.toMeasure ⟨μ, hNright.isProbabilityMeasure⟩)
-        hRlaw hLlaw hIncIndep
+      IndepFun.hasLaw_prod (P := μ) hRlaw hLlaw hIncIndep
     rw [symmetricPoissonDifferenceLaw, poissonDifferenceLaw_eq_map_prod]
     let sub : ℕ × ℕ → ℤ := fun p ↦ (p.1 : ℤ) - p.2
     have hSubLaw : HasLaw sub (Measure.map sub

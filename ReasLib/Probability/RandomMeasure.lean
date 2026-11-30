@@ -110,7 +110,7 @@ lemma measurable_weightedRandomMeasureSeries
     rw [weightedRandomMeasureSeries_apply (weights := weights) (X := X) (ω := ω) hA]
   rw [hrepr]
   -- Proof comment: every summand is a constant multiple of a measurable evaluation map.
-  refine Measurable.ennreal_tsum fun n ↦ ?_
+  refine Measurable.tsum fun n ↦ ?_
   exact measurable_const.mul ((Measure.measurable_coe hA).comp (hX n))
 
 section BoundedlyFinite

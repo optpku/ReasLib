@@ -39,8 +39,10 @@ variable {O : Sheaf J CommRingCat.{w}}
 def IsAnnihilated
     (I : Subobject (unitModule J O))
     (F : ringedSiteModuleCategory.{u, v, z, w} J O) : Prop :=
-  ∀ U : Cᵒᵖ, Module.IsTorsionBySet (O.obj.obj U) (F.val.obj U)
-    (sections I U : Set (O.obj.obj U))
+  ∀ U : Cᵒᵖ,
+    letI : Module (O.obj.obj U) (F.val.obj U) := (F.val.obj U).isModule
+    Module.IsTorsionBySet (O.obj.obj U) (F.val.obj U)
+      (sections I U : Set (O.obj.obj U))
 
 namespace Quotient
 
@@ -50,7 +52,8 @@ noncomputable abbrev sectionModule
     (F : ringedSiteModuleCategory.{u, v, z, w} J O)
     (h : IsAnnihilated I F) (U : Cᵒᵖ) :
     Module (sections I U) (F.val.obj U) :=
-  (h U).module
+  letI : Module (O.obj.obj U) (F.val.obj U) := (F.val.obj U).isModule
+  Module.IsTorsionBySet.module (I := IdealSheaf.sections I U) (h U)
 
 /-- The quotient action on sections, exposed without changing the ambient instance environment. -/
 noncomputable abbrev act

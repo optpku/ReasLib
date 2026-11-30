@@ -58,7 +58,7 @@ theorem complementarity
     by_cases hji : j = i
     · subst j
       simp
-    · simpa only [if_neg hji, sub_zero] using coordinate_nonneg hfStar j
+    · simpa only [ite_eq_right hji, sub_zero] using coordinate_nonneg hfStar j
   have hneg :=
     IsLocalMinOn.inner_gradient_sub_nonneg J convex_feasible_set hfStar hmin
       (hJ.contDiffAt.differentiableAt one_ne_zero) hzero_mem

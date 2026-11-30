@@ -357,7 +357,7 @@ theorem run_clear (r : Fin k) (regs : Fin k → ℕ) :
     rw [run_succ, ih (by omega), step_of_getElem? (i := .dec r 0 1) rfl]
     have hval : Function.update regs r (regs r - j) r = regs r - j := by simp
     simp only [Instr.exec, hval]
-    rw [if_neg (by omega), Function.update_idem,
+    rw [ite_eq_right (by omega), Function.update_idem,
       show regs r - j - 1 = regs r - (j + 1) by omega]
 
 /-- The clear primitive realises setting its target register to zero. -/

@@ -100,7 +100,7 @@ private def liftFreeLinearMap (f : R' →+* R) [f.IsSquareZeroExtension] {ι κ 
   ModuleCat.ofHom
     (Finsupp.lift (κ →₀ R') R' ι fun i ↦
       Finsupp.mapRange (liftCoeff f)
-        (have := Classical.decEq R; dif_pos (rfl : (0 : R) = 0))
+        (have := Classical.decEq R; dite_eq_left (rfl : (0 : R) = 0))
         (φ.hom (Finsupp.single i (1 : R))))
 
 /-- A chosen integer witnessing that a derived object is cohomologically bounded above. -/

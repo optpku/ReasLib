@@ -19,7 +19,7 @@ theorem mem_survivalEvent {Ω E : Type*}
   have h_exit : MeasureTheory.hittingAfter path Xᶜ n ω ≤ (K : WithTop ℕ) ↔
       ∃ j ∈ Set.Icc n K, path j ω ∉ X :=
     MeasureTheory.hittingAfter_le_iff (u := path) (s := Xᶜ) (n := n) (i := K) (ω := ω)
-  rw [survivalEvent, Set.mem_setOf_eq, ← not_le]
+  rw [survivalEvent, Set.mem_ofPred_eq, ← not_le]
   simpa using not_congr h_exit
 
 /-- For a fixed starting index, survival events decrease as the final horizon increases. -/

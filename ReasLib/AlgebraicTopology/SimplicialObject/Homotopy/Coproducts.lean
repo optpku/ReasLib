@@ -55,7 +55,7 @@ private theorem ι_sigmaIso_hom (F : T → SimplicialObject C)
       Limits.Sigma.ι (fun t ↦ (F t).obj k) t := by
   change ((evaluation _ _).obj k).map (colimit.ι (Discrete.functor F) ⟨t⟩) ≫ _ = _
   simp only [FunctorCategory.evaluation.sigmaIso, FunctorCategory.evaluation.colimitIso,
-    Iso.trans_hom, ι_preservesColimitIso_hom_assoc, HasColimit.isoOfNatIso_ι_hom,
+    Iso.trans_hom, ι_preservesColimitIso_hom_assoc, HasColimit.ι_isoOfNatIso_hom,
     Discrete.compNatIsoDiscrete_hom_app]
   exact Category.id_comp (Limits.Sigma.ι (fun t ↦ (F t).obj k) t)
 
@@ -254,7 +254,7 @@ theorem sigmaMap (hab : ∀ t, Homotopic (a t) (b t)) :
         let f : ∀ t, X t ⟶ Y t := fun t ↦ if t ∈ s then b t else a t
         have hfa : Function.update f t (a t) = f := by
           apply Function.update_eq_self_iff.mpr
-          exact (if_neg hts).symm
+          exact (ite_eq_right hts).symm
         have hfb : Function.update f t (b t) =
             (fun k ↦ if k ∈ insert t s then b k else a k) := by
           funext k

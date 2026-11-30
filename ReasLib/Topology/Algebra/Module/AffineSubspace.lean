@@ -56,7 +56,7 @@ lemma exists_strictSep_point_of_not_mem_affineSpan {E : Type*} [AddCommGroup E] 
     have : (-f0) x < (-f0) x0 := by simpa using (neg_lt_neg hx0lt)
     have hf : f = -f0 := by
       unfold f
-      exact if_pos hneg
+      exact ite_eq_left hneg
     simpa [hf] using this
   · have hpos : 0 < f0 (x0 - p) :=
       lt_of_le_of_ne (le_of_not_gt hneg) (Ne.symm hdiffne)
@@ -65,7 +65,7 @@ lemma exists_strictSep_point_of_not_mem_affineSpan {E : Type*} [AddCommGroup E] 
       simpa [hxEq] using this
     have hf : f = f0 := by
       unfold f
-      exact if_neg hneg
+      exact ite_eq_right hneg
     simpa [hf] using hlt
 
 /-- If `C` is relatively open in its affine span, then translating by a point `c0 ∈ C` yields an

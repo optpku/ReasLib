@@ -100,7 +100,7 @@ lemma restrict_successorNullHomotopy (R : AcyclicReduction M κ)
   classical
   ext p q
   by_cases htop : R.stage β = ⊤
-  · simp only [successorNullHomotopy, dif_pos htop, restrictNullHomotopy_hom,
+  · simp only [successorNullHomotopy, dite_eq_left htop, restrictNullHomotopy_hom,
       Homotopy.trans_hom, Homotopy.ofEq_hom, Homotopy.compLeft_hom, Pi.zero_apply,
       zero_add, add_zero]
     rw [← Category.assoc, ← HomologicalComplex.comp_f]
@@ -111,7 +111,7 @@ lemma restrict_successorNullHomotopy (R : AcyclicReduction M κ)
       simp only [Category.assoc, Subobject.isoOfEq_hom,
         Subobject.ofLE_arrow, Category.id_comp]
     rw [he, HomologicalComplex.id_f, Category.id_comp]
-  · simp only [successorNullHomotopy, dif_neg htop, restrictNullHomotopy_hom]
+  · simp only [successorNullHomotopy, dite_eq_right htop, restrictNullHomotopy_hom]
     exact (HomotopyExtension.f_extend_hom (R.shortExact β) _ _ _ p q).trans (by simp)
 
 /-- The stage homotopy supplied by a compatible section below a limit ordinal. -/
@@ -145,9 +145,12 @@ lemma limitStageNullHomotopy_compatible (R : AcyclicReduction M κ) (f : M ⟶ I
   change (R.restrictNullHomotopy f (Ordinal.ToType.mk.symm.monotone (leOfHom φ))
     (s.val (op ⟨(j' : Ordinal), j'.toOrd.2⟩))).hom p q =
     (s.val (op ⟨(j : Ordinal), j.toOrd.2⟩)).hom p q at hh
-  simpa [limitStageNullHomotopy, restrictNullHomotopy_hom, limitFunctor,
-    limitDiagram, Subobject.ofLE, Subobject.underlying, Monotone.functor,
-    Ordinal.ToType.toOrd] using hh
+  have hmap : (limitFunctor R.stage R.monotone α).map φ =
+      Subobject.ofLE (R.stage (j : Ordinal)) (R.stage (j' : Ordinal))
+        (R.monotone (Ordinal.ToType.mk.symm.monotone (leOfHom φ))) := by
+    rfl
+  simpa only [hmap, limitStageNullHomotopy, restrictNullHomotopy_hom,
+    Homotopy.trans_hom, Homotopy.ofEq_hom, Pi.zero_apply, zero_add] using hh
 
 /-- Glue the specified compatible stage homotopies by degreewise colimit descent. -/
 def limitNullHomotopy (R : AcyclicReduction M κ) (f : M ⟶ I)

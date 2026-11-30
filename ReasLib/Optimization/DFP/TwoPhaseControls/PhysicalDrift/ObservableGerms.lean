@@ -93,12 +93,22 @@ private lemma mixedCanonicalFrameSlope_eq_lowVectorQuotient
         ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
             (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
   -- Expand the two low-vector frames only at this small algebraic interface.
-  unfold EuclideanPlane.frame
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
-    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
+  have hmul := Matrix.two_mul_expl
+    (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁))
+    (EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂))
+  rw [hmul.2.2.1, hmul.1]
+  simp only [EuclideanPlane.frame, EuclideanPlane.perp_apply,
+    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply, PiLp.toLp_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
-  field_simp [h₁, h₂]
-  ring
+  calc
+    _ = (-(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
+            (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) *
+          ((RealSymmetric2.lowDenom a₁ b₁ d₁)⁻¹ * (RealSymmetric2.lowDenom a₂ b₂ d₂)⁻¹)) /
+        (((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
+            (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂) *
+          ((RealSymmetric2.lowDenom a₁ b₁ d₁)⁻¹ * (RealSymmetric2.lowDenom a₂ b₂ d₂)⁻¹)) := by
+      congr 1 <;> ring
+    _ = _ := mul_div_mul_right _ _ (mul_ne_zero (inv_ne_zero h₁) (inv_ne_zero h₂))
 
 /-- The lower-left/upper-left slope is unchanged by a nonzero global scalar sign. -/
 private lemma mixedFrameSlope_smul_invariant
@@ -1102,7 +1112,6 @@ theorem amplitudeExpansion (β B : ℝ) (hβ : 0 < β) (hβ_small : β < 1 / 4)
       ring
     _ ≤ C * |r| ^ (3 : ℝ) := by
       convert hbound' using 1
-      norm_num [Real.norm_eq_abs, Real.rpow_natCast]
 
 /-- Uniformly
     on `parameterSet β B` with `0 < β < 1/4` and `0 ≤ B`, the real signed frame-angle increment
@@ -1128,6 +1137,5 @@ theorem frameAngleExpansion (β B : ℝ) (hβ : 0 < β) (hβ_small : β < 1 / 4)
   dsimp only at hbound' ⊢
   rw [mixedFrameAngleCoefficientPolynomial] at hbound'
   convert hbound' using 1
-  norm_num [Real.norm_eq_abs, Real.rpow_natCast]
 
 end DFP.TwoLeg.Mixed

@@ -1,11 +1,14 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
@@ -223,8 +226,9 @@ public lemma exists_eq_singleton_of_nonempty_finrank_direction_affineSpan_eq_zer
 
 /-- If a subset of a module contains zero, its affine span and its linear span have
 the same carrier. -/
-public theorem affineSpan_eq_span_of_zero_mem
+public theorem affineSpan_eq_span_of_zero_mem_set
     {𝕜 E : Type*} [Ring 𝕜] [AddCommGroup E] [Module 𝕜 E]
     {s : Set E} (hzero : 0 ∈ s) :
     (affineSpan 𝕜 s : Set E) = Submodule.span 𝕜 s := by
-  simpa only [Set.insert_eq_of_mem hzero] using affineSpan_insert_zero (k := 𝕜) s
+  exact congrArg (fun A : AffineSubspace 𝕜 E => (A : Set E))
+    (affineSpan_eq_span_of_zero_mem (mem_affineSpan 𝕜 hzero))

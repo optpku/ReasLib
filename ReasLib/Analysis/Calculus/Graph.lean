@@ -32,12 +32,15 @@ theorem verticalLineTest (S : Set (ℝ × ℝ)) :
     have hf_unique : ∀ x y : ℝ, (x, y) ∈ S → y = f x := by
       intro x y hy
       exact (h x).unique hy (hf_mem x)
-    refine ⟨f, Set.Subset.antisymm ?_ ?_⟩
-    · rintro ⟨x, y⟩ hxy
+    refine ⟨f, Set.ext ?_⟩
+    intro p
+    constructor
+    · rcases p with ⟨x, y⟩
+      intro hxy
       refine ⟨x, ?_⟩
       dsimp [f]
       exact Prod.ext rfl (hf_unique x y hxy).symm
-    · intro p hp
+    · intro hp
       rcases hp with ⟨x, hx⟩
       rw [← hx]
       exact hf_mem x

@@ -18,6 +18,11 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
+local instance : (finiteEtaleMorphism : MorphismProperty Scheme.{u}).ContainsIdentities where
+  id_mem X := by
+    change IsFinite (𝟙 X) ∧ Etale (𝟙 X)
+    exact ⟨MorphismProperty.id_mem (@IsFinite : MorphismProperty Scheme.{u}) X, inferInstance⟩
+
 /-- The identity morphism of a scheme, regarded as a finite étale object over that scheme. -/
 noncomputable def finiteEtaleTerminal (X : Scheme.{u}) : FiniteEtale X :=
   MorphismProperty.Over.mk ⊤ (𝟙 X) (finiteEtaleMorphism.id_mem X)

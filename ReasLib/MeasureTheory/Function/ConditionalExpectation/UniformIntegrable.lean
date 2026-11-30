@@ -8,6 +8,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.RadonNikodym
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 
@@ -36,9 +37,11 @@ theorem UniformIntegrable.condExp
   intro ε hε
   -- Control the large-value tails uniformly by transferring the original tail estimate
   -- for `X` to the conditional expectations `Y (i, j) = μ[X i | ℱ j]`.
-  obtain ⟨δ, hδ, hXδ⟩ := hX.unifIntegrable hε
-  obtain ⟨M, hM⟩ := hX.2.2
-  let δnn : ℝ≥0 := NNReal.mk δ hδ.le
+  obtain ⟨δ, hδ, hXδ⟩ := (unifIntegrable_iff.mp hX.unifIntegrable) ε hε
+  obtain ⟨M, hM⟩ := hX.2
+  have hδfinite : min δ 1 ≠ ∞ :=
+    (lt_of_le_of_lt (min_le_right δ 1) ENNReal.one_lt_top).ne
+  let δnn : ℝ≥0 := (min δ 1).toNNReal
   let C : ℝ≥0 := δnn⁻¹ * max M 1
   refine ⟨C, fun ij ↦ ?_⟩
   rcases ij with ⟨i, j⟩
@@ -49,15 +52,14 @@ theorem UniformIntegrable.condExp
     exact @measurableSet_le _ _ _ _ _ (ℱ j) _ _ _ _ _ measurable_const
       (@Measurable.nnnorm _ _ _ _ _ (ℱ j) _ hYmeas.measurable)
   have hs : MeasurableSet[mΩ] s := hℱj s hsℱ
-  have hsμ : μ s ≤ ENNReal.ofReal δ := by
-    have hδnn : 0 < δnn := hδ
+  have hsμ : μ s ≤ δ := by
+    have hδnn : 0 < δnn := ENNReal.toNNReal_pos (lt_min hδ zero_lt_one).ne' hδfinite
     have hCpos : 0 < C := by
       exact mul_pos (inv_pos.2 hδnn) (lt_of_lt_of_le zero_lt_one (le_max_right M 1))
-    have hcondMeas : AEStronglyMeasurable[mΩ] (Y (i, j)) μ :=
-      (stronglyMeasurable_condExp.mono hℱj).aestronglyMeasurable
     have hsμ' : μ s ≤ (C : ℝ≥0∞)⁻¹ * eLpNorm (Y (i, j)) 1 μ := by
-      simpa [Y, s, ENNReal.toReal_one, ENNReal.rpow_one, enorm_eq_nnnorm] using
-        meas_ge_le_mul_pow_eLpNorm_enorm μ one_ne_zero ENNReal.one_ne_top hcondMeas
+      simpa [s, ENNReal.toReal_one, ENNReal.rpow_one, enorm_eq_nnnorm] using
+        meas_ge_le_mul_pow_eLpNorm_enorm μ one_ne_zero ENNReal.one_ne_top
+          (f := Y (i, j)) (ε := (C : ℝ≥0∞))
           (ENNReal.coe_ne_zero.2 hCpos.ne') (by simp)
     refine hsμ'.trans ?_
     calc
@@ -66,7 +68,7 @@ theorem UniformIntegrable.condExp
         simpa [Y] using
           le_trans (show eLpNorm (μ[X i | ℱ j]) 1 μ ≤ eLpNorm (X i) 1 μ from
             eLpNorm_condExp_le_eLpNorm (X i) le_rfl) (hM i)
-      _ ≤ ENNReal.ofReal δ := by
+      _ ≤ (δnn : ℝ≥0∞) := by
         have hnn : C⁻¹ * M ≤ δnn := by
           rw [inv_mul_le_iff₀ hCpos]
           calc
@@ -74,25 +76,21 @@ theorem UniformIntegrable.condExp
             _ = C * δnn := by
               rw [mul_comm C δnn, show C = δnn⁻¹ * max M 1 from rfl, ← mul_assoc,
                 mul_inv_cancel₀ hδnn.ne', one_mul]
-        have hδcoe : ENNReal.ofReal δ = (δnn : ℝ≥0∞) :=
-          ENNReal.ofReal_eq_coe_nnreal hδ.le
-        rw [hδcoe, ← ENNReal.coe_inv hCpos.ne', ← ENNReal.coe_mul]
+        rw [← ENNReal.coe_inv hCpos.ne', ← ENNReal.coe_mul]
         exact_mod_cast hnn
+      _ ≤ δ := by
+        change ((min δ 1).toNNReal : ℝ≥0∞) ≤ δ
+        rw [ENNReal.coe_toNNReal hδfinite]
+        exact min_le_left δ 1
   have hXi : Integrable (X i) μ := memLp_one_iff_integrable.1 (hX.memLp i)
   have hcond :
       eLpNorm (s.indicator (Y (i, j))) 1 μ ≤ eLpNorm (s.indicator (X i)) 1 μ := by
-    -- On the same threshold set, the conditional expectation has no larger `L¹` mass than
-    -- the original integrable function, by the absolute-value conditional expectation estimate.
-    have hcondInt : Integrable (s.indicator (Y (i, j))) μ := by
-      simpa [Y] using
-        (show Integrable (μ[X i | ℱ j]) μ from integrable_condExp).indicator hs
-    have hsInt : Integrable (s.indicator (X i)) μ := hXi.indicator hs
-    rw [eLpNorm_one_eq_lintegral_enorm, eLpNorm_one_eq_lintegral_enorm,
-      ← ofReal_integral_norm_eq_lintegral_enorm hcondInt,
-      ← ofReal_integral_norm_eq_lintegral_enorm hsInt]
-    simp_rw [norm_indicator_eq_indicator_norm, Real.norm_eq_abs, integral_indicator hs]
-    simpa [Y] using ENNReal.ofReal_le_ofReal (setIntegral_abs_condExp_le hsℱ (X i))
-  exact hcond.trans (hXδ i s hs hsμ)
+    change eLpNorm (s.indicator (μ[X i | ℱ j])) 1 μ ≤ _
+    rw [← eLpNorm_congr_ae (condExp_indicator hXi hsℱ)]
+    exact eLpNorm_condExp_le_eLpNorm _ le_rfl
+  refine hcond.trans ?_
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
+  exact hXδ i s hsμ
 
 /-- If `μ` and `ν` are finite measures and `ν ≪ μ`, the Radon–Nikodym derivatives of
 `ν.trim hℱ` with respect to `μ.trim hℱ`, converted to real values by `ENNReal.toReal`, form

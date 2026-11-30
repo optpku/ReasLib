@@ -37,7 +37,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Hom
 open Sheaf.InternalModule
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

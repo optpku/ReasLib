@@ -365,7 +365,7 @@ lemma exists_affine_minorant_strict_below [TopologicalSpace E] [IsTopologicalAdd
       have : ((xStar x : ℝ) : EReal) - f x ≤ (β : EReal) :=
         (EReal.sub_le_iff_le_add (h₁ := Or.inl (hf.ne_bot x)) (h₂ := Or.inr (by simp))).2
           (by simpa [add_comm] using hxle')
-      simpa [p, LinearMap.applyₗ] using this
+      simpa [p, LinearMap.applyₗ_apply_apply] using this
     have hβ : (β : EReal) < ⊤ := by simp
     exact lt_of_le_of_lt hle hβ
 

@@ -23,7 +23,7 @@ open CategoryTheory TopologicalSpace
 
 noncomputable section
 
-universe u
+universe u v
 
 namespace SheafOfModules.Subset
 
@@ -47,11 +47,22 @@ abbrev structureSheafHom :
   (TopCat.Sheaf.pullbackPushforwardAdjunction RingCat.{u} (inclusion Z)).unit.app 𝒪
 
 /-- Restriction of module sheaves to a subspace. -/
-abbrev pullback : SheafOfModules 𝒪 ⥤ Modules 𝒪 Z :=
-  SheafOfModules.pullback (structureSheafHom 𝒪 Z)
+abbrev pullback :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) := by
+  letI := SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := Opens.map (inclusion Z))
+    (S := OpenSubset.Restriction.onSite 𝒪)
+    (R := OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) (structureSheafHom 𝒪 Z)
+  exact SheafOfModules.pullback.{u} (F := Opens.map (inclusion Z))
+    (S := OpenSubset.Restriction.onSite 𝒪)
+    (R := OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) (structureSheafHom 𝒪 Z)
 
 /-- Direct image of module sheaves from a subspace. -/
-noncomputable abbrev pushforward : Modules 𝒪 Z ⥤ SheafOfModules 𝒪 :=
-  SheafOfModules.pushforward (structureSheafHom 𝒪 Z)
+noncomputable abbrev pushforward :
+    SheafOfModules.{v} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) ⥤
+      SheafOfModules.{v} (OpenSubset.Restriction.onSite 𝒪) :=
+  SheafOfModules.pushforward.{v} (F := Opens.map (inclusion Z))
+    (S := OpenSubset.Restriction.onSite 𝒪)
+    (R := OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) (structureSheafHom 𝒪 Z)
 
 end SheafOfModules.Subset

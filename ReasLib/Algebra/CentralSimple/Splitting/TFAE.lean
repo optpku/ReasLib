@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.Finiteness.Descent
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
 public import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # TFAE Characterization of Finite Central Simple Algebras
 
@@ -185,8 +186,7 @@ private lemma tensor_baseChange_eq_bot_or_eq_top_of_two_sided
     rw [Ideal.map, ← Ideal.submodule_span_eq] at hx
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
     · rintro _ ⟨i, hi, rfl⟩ b
-      induction b using TensorProduct.induction_on with
-      | zero => simpa using Ideal.zero_mem _
+      induction b using TensorProduct.inductionOn with
       | tmul c y =>
           have hmul :
               (Algebra.TensorProduct.includeRight (R := k) (A := K) (B := A)) i *

@@ -282,9 +282,9 @@ theorem lowGradientTransverseFDerivFamily_eq_cube_smul_scaleCubicQuotient
   by_cases hscale : x.1 = 0
   · rw [hscale]
     rw [lowGradientTransverseFDerivFamily_zeroScale x.2 hpositive,
-      lowGradientTransverseScaleCubicQuotient, if_pos hscale, smul_zero]
+      lowGradientTransverseScaleCubicQuotient, ite_eq_left hscale, smul_zero]
   · have hcube : x.1 ^ (3 : ℕ) ≠ 0 := pow_ne_zero 3 hscale
-    rw [lowGradientTransverseScaleCubicQuotient, if_neg hscale, smul_smul,
+    rw [lowGradientTransverseScaleCubicQuotient, ite_eq_right hscale, smul_smul,
       mul_inv_cancel₀ hcube, one_smul]
 
 /-- A pointwise cubic bound with nonnegative constant `C` bounds the norm of the
@@ -296,11 +296,11 @@ theorem lowGradientTransverseScaleCubicQuotient_norm_le
       C * ‖x.1 ^ (3 : ℕ)‖) :
     ‖lowGradientTransverseScaleCubicQuotient x‖ ≤ C := by
   by_cases hscale : x.1 = 0
-  · rw [lowGradientTransverseScaleCubicQuotient, if_pos hscale, norm_zero]
+  · rw [lowGradientTransverseScaleCubicQuotient, ite_eq_left hscale, norm_zero]
     exact hC
   · have hcube : x.1 ^ (3 : ℕ) ≠ 0 := pow_ne_zero 3 hscale
     have hnorm : 0 < ‖x.1 ^ (3 : ℕ)‖ := norm_pos_iff.mpr hcube
-    rw [lowGradientTransverseScaleCubicQuotient, if_neg hscale, norm_smul,
+    rw [lowGradientTransverseScaleCubicQuotient, ite_eq_right hscale, norm_smul,
       norm_inv, inv_mul_eq_div]
     exact (div_le_iff₀ hnorm).2 hbound
 

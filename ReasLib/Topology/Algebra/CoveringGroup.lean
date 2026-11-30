@@ -55,12 +55,15 @@ private theorem coveringBaseMul_range_le
       (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩ he_mul).range := by
   intro x hx
   rcases MonoidHom.mem_range.mp hx with ⟨γ, rfl⟩
+  rcases γ with ⟨γ⟩
+  change Path.Homotopic.Quotient ((e : H), (e : H)) ((e : H), (e : H)) at γ
   induction γ using Path.Homotopic.Quotient.ind with
   | mk γ =>
     let γ₁ : Path (e : H) (e : H) := γ.map continuous_fst
     let γ₂ : Path (e : H) (e : H) := γ.map continuous_snd
     refine MonoidHom.mem_range.mpr ⟨FundamentalGroup.fromPath (.mk (γ₁.trans γ₂)), ?_⟩
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change
       Path.Homotopic.Quotient.mk (((γ₁.trans γ₂).map hp.continuous).cast he_mul.symm he_mul.symm) =
         Path.Homotopic.Quotient.mk (γ.map (coveringBaseMul hp).continuous)
@@ -248,14 +251,16 @@ private theorem fromPathInvNormalization_eq
     FundamentalGroup.fromPath (.mk (((γ.symm).map hp.continuous).cast
       he_inv.symm he_inv.symm)) =
       FundamentalGroup.fromPath (.mk (γ.map (f := fun x ↦ (p x)⁻¹) (hp.continuous.inv))) := by
+  have hmainQ := congrArg (fun q : FundamentalGroup G (1 : G) ↦ q.toPath) hmain
   change Path.Homotopic.Quotient.mk (((γ.symm).map hp.continuous).cast
     he_inv_to_one he_inv_to_one) = Path.Homotopic.Quotient.mk
-      ((γ.map (coveringBaseInv hp).continuous).cast hbase_inv.symm hbase_inv.symm) at hmain
+      ((γ.map (coveringBaseInv hp).continuous).cast hbase_inv.symm hbase_inv.symm) at hmainQ
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (((γ.symm).map hp.continuous).cast
     he_inv.symm he_inv.symm) =
       Path.Homotopic.Quotient.mk (γ.map (coveringBaseInv hp).continuous)
   have hcastQ := congrArg (fun q : Path.Homotopic.Quotient (1 : G) 1 ↦
-    q.cast hbase_inv hbase_inv) hmain
+    q.cast hbase_inv hbase_inv) hmainQ
   have hleft : hbase_inv.trans he_inv_to_one = he_inv.symm := Subsingleton.elim _ _
   have hcancel : hbase_inv.trans hbase_inv.symm = rfl := Subsingleton.elim _ _
   simpa only [Path.Homotopic.Quotient.mk_cast, Path.Homotopic.Quotient.cast_cast,
@@ -270,6 +275,8 @@ private theorem coveringBaseInv_range_le
       (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩ he_inv).range := by
   intro x hx
   rcases MonoidHom.mem_range.mp hx with ⟨γ, rfl⟩
+  rcases γ with ⟨γ⟩
+  change Path.Homotopic.Quotient (e : H) (e : H) at γ
   induction γ using Path.Homotopic.Quotient.ind with
   | mk γ =>
     have he_one : p e = 1 := Set.mem_singleton_iff.mp e.2

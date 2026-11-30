@@ -121,7 +121,7 @@ Brownian Itô process between `s` and `t`. -/
     intervalIntegral W H s (t : ENNReal) =
       brownianItoIntegralTruncatedProcess W H t -
         brownianItoIntegralTruncatedProcess W H s := by
-  simp only [intervalIntegral, ENNReal.coe_ne_top, if_false, ENNReal.toNNReal_coe]
+  simp only [intervalIntegral, ENNReal.coe_ne_top, ite_false, ENNReal.toNNReal_coe]
 
 /-- At the endpoint `t = ∞`, the interval integral is the terminal Brownian Itô integral
 minus the time-`s` value of the truncated process. -/
@@ -132,7 +132,7 @@ minus the time-`s` value of the truncated process. -/
     intervalIntegral W H s ∞ =
       (hIto.toContinuousLinearMap H : Ω → ℝ) -
         brownianItoIntegralTruncatedProcess W H s := by
-  simp only [intervalIntegral, if_true]
+  simp only [intervalIntegral, ite_true]
 
 end BrownianItoIntegral
 

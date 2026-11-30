@@ -28,7 +28,7 @@ theorem Matrix.isSemialgebraic_posSemidef {rows : Type u} [Finite rows] :
   have hNonneg := Set.isSemialgebraic_forall_block (Set.isSemialgebraic_binary hNeg hNeg (fun q _ ↦ ¬q))
   refine (Set.isSemialgebraic_binary hSym hNonneg And).congr ?_
   intro x
-  simp only [Set.mem_setOf_eq, posSemidef_iff_dotProduct_mulVec, isHermitian_iff_isSymm,
+  simp only [Set.mem_ofPred_eq, posSemidef_iff_dotProduct_mulVec, isHermitian_iff_isSymm,
     IsSymm.ext_iff, p, MvPolynomial.eval_sub, MvPolynomial.eval_X, sub_eq_zero, Prod.forall,
     map_sum, map_mul, Sum.elim_inl, Sum.elim_inr, not_lt, dotProduct, mulVec,
     Pi.star_apply, star_trivial]
@@ -47,7 +47,7 @@ theorem Matrix.isSemialgebraic_stiefel {rows : Type u} {cols : Type v}
       MvPolynomial.C ((1 : Matrix cols cols ℝ) jk.1 jk.2)
   convert Set.isSemialgebraic_of_equations p using 1
   ext entries
-  simp only [Set.mem_setOf_eq, p, MvPolynomial.eval_sub, map_sum, map_mul,
+  simp only [Set.mem_ofPred_eq, p, MvPolynomial.eval_sub, map_sum, map_mul,
     MvPolynomial.eval_X, MvPolynomial.eval_C, sub_eq_zero, Prod.forall]
   exact Matrix.ext_iff.symm
 
@@ -81,7 +81,7 @@ private lemma semialgebraicRankFactor {m n : Type*} [Finite m] [Finite n] (r : �
       MvPolynomial.X (.inr (.inl (ij.1, k))) * MvPolynomial.X (.inr (.inr (k, ij.2)))
   refine (Set.isSemialgebraic_exists_block (Set.isSemialgebraic_of_equations p)).congr ?_
   intro x
-  simp only [Set.mem_setOf_eq, p, MvPolynomial.eval_sub, map_sum, map_mul, MvPolynomial.eval_X,
+  simp only [Set.mem_ofPred_eq, p, MvPolynomial.eval_sub, map_sum, map_mul, MvPolynomial.eval_X,
     Sum.elim_inl, Sum.elim_inr, sub_eq_zero, Prod.forall, ← Matrix.ext_iff, Matrix.mul_apply]
   constructor
   · rintro ⟨y, hy⟩
@@ -102,7 +102,7 @@ lemma Matrix.isSemialgebraic_rank_le {m n : Type*} [Finite m] [Fintype n] (r : �
   intro x
   constructor
   · rintro ⟨s, B, C, e⟩
-    simp only [Set.mem_setOf_eq, e]
+    simp only [Set.mem_ofPred_eq, e]
     have hWidth : B.rank ≤ s.val := by
       simpa only [Fintype.card_fin] using B.rank_le_card_width
     exact (Matrix.rank_mul_le_left B C).trans (hWidth.trans (Nat.le_of_lt_succ s.isLt))
@@ -122,5 +122,5 @@ theorem Matrix.isSemialgebraic_rank {rows : Type u} {cols : Type v} [Finite rows
     refine (Set.isSemialgebraic_binary (Matrix.isSemialgebraic_rank_le (r + 1)) (Matrix.isSemialgebraic_rank_le r)
       (fun P Q ↦ P ∧ ¬Q)).congr ?_
     intro x
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     omega

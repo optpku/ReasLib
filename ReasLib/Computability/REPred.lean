@@ -51,7 +51,7 @@ theorem ComputablePred.rePred_exists {α β : Type*} [Primcodable α] [Primcodab
       rw [hd] at hb
       by_cases hP : P (a, c)
       · exact ⟨c, hP⟩
-      · simp only [Option.bind, if_neg hP] at hb
+      · simp only [Option.bind, ite_eq_right hP] at hb
         simp at hb
   · rintro ⟨b, hb⟩
     exact ⟨Encodable.encode b, b, by simp [Encodable.encodek, hb]⟩

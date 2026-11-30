@@ -223,9 +223,9 @@ private theorem chartIcoIndicator_apply {a b c : ℝ} (z : UnitAddCircle) :
   let s : Set UnitAddCircle := {u : UnitAddCircle | ((AddCircle.equivIoc (1 : ℝ) c) u).1 ∈ Set.Ico a b}
   by_cases hz : z ∈ s
   · rw [Set.indicator_of_mem hz]
-    exact (if_pos hz).symm
+    exact (ite_eq_left hz).symm
   · rw [Set.indicator_of_notMem hz]
-    exact (if_neg hz).symm
+    exact (ite_eq_right hz).symm
 
 /-- For a positive radius, the lifted thickened indicator of the closed interval
 dominates the chart indicator of the corresponding half-open interval. -/
@@ -243,14 +243,14 @@ private theorem indicator_le_liftIoc_thickenedIndicator_Icc {a b c δ : ℝ} (h�
             (fun x ↦ ((thickenedIndicator hδ (Set.Icc a b) x : ℝ))) z = 1 := by
         rw [liftIoc_thickenedIndicator_apply (c := c) hδ z]
         exact_mod_cast thickenedIndicator_one hδ (Set.Icc a b) ⟨hz.1, hz.2.le⟩
-    rw [chartIcoIndicator_apply, if_pos hz]
+    rw [chartIcoIndicator_apply, ite_eq_left hz]
     simpa [hone] using hone.ge
   · have hnonneg :
         0 ≤ AddCircle.liftIoc (1 : ℝ) c
           (fun x ↦ ((thickenedIndicator hδ (Set.Icc a b) x : ℝ))) z := by
       rw [liftIoc_thickenedIndicator_apply (c := c) hδ z]
       positivity
-    rw [chartIcoIndicator_apply, if_neg hz]
+    rw [chartIcoIndicator_apply, ite_eq_right hz]
     simpa using hnonneg
 
 /-- The lifted inner thickened indicator is pointwise bounded above by
@@ -269,7 +269,7 @@ private theorem liftIoc_thickenedIndicator_innerIcc_le_indicator {a b c δ : ℝ
             (fun x ↦ ((thickenedIndicator hδ (Set.Icc (a + δ) (b - δ)) x : ℝ))) z ≤ 1 := by
         rw [liftIoc_thickenedIndicator_apply (c := c) hδ z]
         exact_mod_cast thickenedIndicator_le_one hδ (Set.Icc (a + δ) (b - δ)) _
-    rw [chartIcoIndicator_apply, if_pos hz]
+    rw [chartIcoIndicator_apply, ite_eq_left hz]
     simpa using hle
   · have hzero :
         AddCircle.liftIoc (1 : ℝ) c
@@ -278,7 +278,7 @@ private theorem liftIoc_thickenedIndicator_innerIcc_le_indicator {a b c δ : ℝ
         exact_mod_cast
           thickenedIndicator_zero hδ (Set.Icc (a + δ) (b - δ))
             (notMem_thickening_innerIcc_of_not_mem_Ico (a := a) (b := b) hδ hz)
-    rw [chartIcoIndicator_apply, if_neg hz]
+    rw [chartIcoIndicator_apply, ite_eq_right hz]
     simpa [hzero] using hzero.le
 
 /-- Shrinking radii tending to `0` gives interval integrals of

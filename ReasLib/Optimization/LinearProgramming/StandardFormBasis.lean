@@ -397,7 +397,7 @@ theorem IsBasicSolution.support_columns_linearIndependent
     have hBasisUnit : IsUnit AB := by
       simpa [AB, StandardFormBasis.basisMatrix] using B.basisMatrix_isUnit
     have hBasisMatrix : LinearIndependent 𝕜 AB.col :=
-      (Matrix.linearIndependent_cols_iff_isUnit (A := AB)).mpr hBasisUnit
+      (Matrix.linearIndependent_col_iff_isUnit (A := AB)).mpr hBasisUnit
     exact hBasisMatrix
   -- Pull the support-indexed columns back to the basis-column family.
   convert (LinearIndependent.comp hBasisColumns toBasis htoBasis_injective) using 1

@@ -44,7 +44,7 @@ private lemma exists_model_realizing_avoiding {L : Language.{u, v}} {α : Type w
       rcases other with base | banned
       · exact ((Theory.model_iff _).mp extendedTrue) sentence base
       · have chosen : forbidden (indexFor sentence) = sentence := by
-          simpa only [indexFor, dif_pos banned] using banned.choose_spec
+          simpa only [indexFor, dite_eq_left banned] using banned.choose_spec
         have notTrue := testsFalse (indexFor sentence) (Finset.mem_image_of_mem _ member)
         rw [← chosen]
         refine (Formula.realize_equivSentence M _).mpr ?_

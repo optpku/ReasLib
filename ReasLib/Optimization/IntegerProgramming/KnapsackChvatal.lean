@@ -281,7 +281,7 @@ theorem coverPresentation
                 rw [one_div, div_eq_mul_inv, mul_comm]
               rw [upperBoundMultipliers_apply,
                 lowerBoundMultipliers_apply]
-              rw [if_neg hj, if_neg hj, add_zero, hratio]
+              rw [ite_eq_right hj, ite_eq_right hj, add_zero, hratio]
         _ = Int.floor ((a j : ℝ) / (a h : ℝ)) := by
             ring
         _ = coverCoeffs a C h j := by

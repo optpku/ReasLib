@@ -16,7 +16,7 @@ theorem eq_smul_ite_inv_smul_of_eq_zero
     v = d • (if d = 0 then 0 else d⁻¹ • v) := by
   by_cases hd : d = 0
   · simp [hd, hzero hd]
-  · simpa only [hd, if_false] using (smul_inv_smul₀ hd v).symm
+  · simpa only [hd, ite_false] using (smul_inv_smul₀ hd v).symm
 
 /-- A real residual that vanishes when its denominator is zero equals the
 denominator times the quotient, with the quotient set to zero at a zero
@@ -26,7 +26,7 @@ theorem Real.eq_mul_ite_div_of_eq_zero
     v = d * (if d = 0 then 0 else v / d) := by
   by_cases hd : d = 0
   · simp [hd, hzero hd]
-  · simpa only [hd, if_false] using (mul_div_cancel₀ v hd).symm
+  · simpa only [hd, ite_false] using (mul_div_cancel₀ v hd).symm
 
 /-- If the norm of a vector residual is bounded by `C * |d|` for a nonzero real
 denominator `d`, the residual scaled by `d⁻¹` has norm at most `C`. -/

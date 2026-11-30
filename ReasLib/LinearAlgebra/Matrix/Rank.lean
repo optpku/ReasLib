@@ -2,7 +2,7 @@ module
 
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
 public section
@@ -52,7 +52,7 @@ theorem Submodule.finrank_of_eq_mulVec_zero_set
     ext x
     change x ∈ (L : Set (Fin n → ℝ)) ↔ A.mulVecLin x = 0
     rw [hL]
-    simp only [Set.mem_setOf_eq, Matrix.mulVecLin_apply]
+    simp only [Set.mem_ofPred_eq, Matrix.mulVecLin_apply]
   rw [hker]
   simpa using finrank_matrix_kernel_eq_ambient_sub_rank A
 
@@ -100,7 +100,7 @@ lemma exists_isUnit_column_submatrix_of_row_independent
     -- The chosen square submatrix has exactly the selected independent columns.
     change LinearIndependent ℝ (fun i : Fin r ↦ N.col (picked i))
     exact hpicked_linear
-  exact ⟨J, (Matrix.linearIndependent_cols_iff_isUnit).1 hsub_cols⟩
+  exact ⟨J, (linearIndependent_col_iff_isUnit).1 hsub_cols⟩
 
 /-- `n` linearly independent rows of `ℝ^n` annihilate only the zero
 vector. -/
@@ -112,7 +112,7 @@ lemma eq_zero_of_independent_rows_annihilate
     (hann : ∀ i : Fin n, rows i ⬝ᵥ x = 0) :
     x = 0 := by
   let A : Matrix (Fin n) (Fin n) ℝ := rows
-  have hunit : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.mp hrows
+  have hunit : IsUnit A := linearIndependent_row_iff_isUnit.mp hrows
   apply Matrix.mulVec_injective_iff_isUnit.mpr hunit
   rw [Matrix.mulVec_zero]
   funext i

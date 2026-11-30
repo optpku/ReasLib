@@ -221,11 +221,13 @@ theorem moduleMap_smul
         eqToHom (congrArg
           (fun k ↦ Scheme.Modules.globalSections ((Scheme.Modules.pullback k).obj ℱ)) ha)).hom
             (r • s) =
-      φ.left.appTop.hom r •
-        (Scheme.Modules.globalSectionsPullbackComp φ.left (p.obj U.unop).hom ℱ ≫
+      @SMul.smul _ _
+        (ModuleCat.isModule (((Scheme.Modules.pullback a).obj ℱ).val.obj (op ⊤))).toSMul
+        (φ.left.appTop.hom r)
+        ((Scheme.Modules.globalSectionsPullbackComp φ.left (p.obj U.unop).hom ℱ ≫
           eqToHom (congrArg
             (fun k ↦ Scheme.Modules.globalSections ((Scheme.Modules.pullback k).obj ℱ)) ha)).hom
-              s := by
+              s) := by
     subst a
     change (Scheme.Modules.globalSectionsMap
       ((Scheme.Modules.pullbackComp φ.left (p.obj U.unop).hom).hom.app ℱ)).hom
@@ -234,9 +236,12 @@ theorem moduleMap_smul
     have hunit :
         (Scheme.Modules.globalSectionsPullback φ.left
           ((Scheme.Modules.pullback (p.obj U.unop).hom).obj ℱ)).hom (r • s) =
-        φ.left.appTop.hom r •
-          (Scheme.Modules.globalSectionsPullback φ.left
-            ((Scheme.Modules.pullback (p.obj U.unop).hom).obj ℱ)).hom s :=
+        @SMul.smul _ _
+          (ModuleCat.isModule (((Scheme.Modules.pullback φ.left).obj
+            ((Scheme.Modules.pullback (p.obj U.unop).hom).obj ℱ)).val.obj (op ⊤))).toSMul
+          (φ.left.appTop.hom r)
+          ((Scheme.Modules.globalSectionsPullback φ.left
+            ((Scheme.Modules.pullback (p.obj U.unop).hom).obj ℱ)).hom s) :=
       (((Scheme.Modules.pullbackPushforwardAdjunction φ.left).unit.app
         ((Scheme.Modules.pullback (p.obj U.unop).hom).obj ℱ)).val.app (op ⊤)).hom.map_smul r s
     rw [hunit]

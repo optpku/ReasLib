@@ -88,9 +88,6 @@ lemma slice5_nat_sum_le
     exact_mod_cast hxlastNat
   have hweightReal := hweight
   norm_num [Fin.sum_univ_succ] at hweightReal
-  have h3 : (Fin.succ 2 : Fin 5) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 5) = 4 := by decide
-  rw [h3, h4] at hweightReal
   have hxlastReal' : (x 4 : ℝ) = 1 := by
     simpa using hxlastReal
   -- Normalize the displayed slice to the residual-capacity inequality with `x₅ = 1`.
@@ -124,10 +121,6 @@ lemma slice6_nat_sum_le
     exact_mod_cast hxlastNat
   have hweightReal := hweight
   norm_num [Fin.sum_univ_succ] at hweightReal
-  have h3 : (Fin.succ 2 : Fin 6) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 6) = 4 := by decide
-  have h5 : ((Fin.succ 2).succ.succ : Fin 6) = 5 := by decide
-  rw [h3, h4, h5] at hweightReal
   have hxlastReal' : (x 5 : ℝ) = 1 := by
     simpa using hxlastReal
   -- Fixing `x₆ = 1` leaves capacity `16` for the first five coordinates.
@@ -162,11 +155,6 @@ lemma slice7_nat_sum_le
     exact_mod_cast hxlastNat
   have hweightReal := hweight
   norm_num [Fin.sum_univ_succ] at hweightReal
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 7) = 4 := by decide
-  have h5 : ((Fin.succ 2).succ.succ : Fin 7) = 5 := by decide
-  have h6 : ((Fin.succ 2).succ.succ.succ : Fin 7) = 6 := by decide
-  rw [h3, h4, h5, h6] at hweightReal
   have hxlastReal' : (x 6 : ℝ) = 1 := by
     simpa using hxlastReal
   -- The last coordinate again consumes weight `6`, so the residual support has size at most `3`.
@@ -452,11 +440,6 @@ lemma weightSum_le_capacity_nat
   -- small nat-linear arithmetic world.
   have hweight' := hweight
   norm_num [Fin.sum_univ_succ, weightsNat] at hweight'
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 7) = 4 := by decide
-  have h5 : ((Fin.succ 2).succ.succ : Fin 7) = 5 := by decide
-  have h6 : ((Fin.succ 2).succ.succ.succ : Fin 7) = 6 := by decide
-  rw [h3, h4, h5, h6] at hweight'
   have hweightNat' :
       8 * y 0 + (7 * y 1 + (6 * y 2 + (4 * y 3 + (6 * y 4 + (6 * y 5 + 6 * y 6))))) ≤ 22 := by
     exact_mod_cast hweight'
@@ -538,14 +521,11 @@ lemma liftedCoeffs5_valid :
       hweight
   have hupperReal : (y 0 : ℝ) + y 1 + y 2 + y 3 + y 4 ≤ 3 := by
     exact_mod_cast hupperNat
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 7) = 4 := by decide
   calc
     liftedCoeffs5 ⬝ᵥ (fun i ↦ (y i : ℝ))
         = (y 0 : ℝ) + y 1 + y 2 + y 3 + y 4 := by
             rw [liftedCoeffs5_eq]
             norm_num [dotProduct, Fin.sum_univ_succ]
-            rw [h3, h4]
             ring
     _ ≤ 3 := hupperReal
 
@@ -568,14 +548,11 @@ lemma liftedCoeffs6_valid :
       hweight
   have hupperReal : (y 0 : ℝ) + y 1 + y 2 + y 3 + y 5 ≤ 3 := by
     exact_mod_cast hupperNat
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h5 : ((Fin.succ 2).succ.succ : Fin 7) = 5 := by decide
   calc
     liftedCoeffs6 ⬝ᵥ (fun i ↦ (y i : ℝ))
         = (y 0 : ℝ) + y 1 + y 2 + y 3 + y 5 := by
             rw [liftedCoeffs6_eq]
             norm_num [dotProduct, Fin.sum_univ_succ]
-            rw [h3, h5]
             ring
     _ ≤ 3 := hupperReal
 
@@ -598,14 +575,11 @@ lemma liftedCoeffs7_valid :
       hweight
   have hupperReal : (y 0 : ℝ) + y 1 + y 2 + y 3 + y 6 ≤ 3 := by
     exact_mod_cast hupperNat
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h6 : ((Fin.succ 2).succ.succ.succ : Fin 7) = 6 := by decide
   calc
     liftedCoeffs7 ⬝ᵥ (fun i ↦ (y i : ℝ))
         = (y 0 : ℝ) + y 1 + y 2 + y 3 + y 6 := by
             rw [liftedCoeffs7_eq]
             norm_num [dotProduct, Fin.sum_univ_succ]
-            rw [h3, h6]
             ring
     _ ≤ 3 := hupperReal
 
@@ -667,17 +641,12 @@ lemma fractionalLiftedCoeffs_valid :
       (y 0 : ℝ) + y 1 + y 2 + y 3 +
           (1 / 2 : ℝ) * y 4 + (1 / 2 : ℝ) * y 5 + (1 / 2 : ℝ) * y 6 ≤ 3 := by
     nlinarith
-  have h3 : (Fin.succ 2 : Fin 7) = 3 := by decide
-  have h4 : ((Fin.succ 2).succ : Fin 7) = 4 := by decide
-  have h5 : ((Fin.succ 2).succ.succ : Fin 7) = 5 := by decide
-  have h6 : ((Fin.succ 2).succ.succ.succ : Fin 7) = 6 := by decide
   calc
     fractionalLiftedCoeffs ⬝ᵥ (fun i ↦ (y i : ℝ))
         = (y 0 : ℝ) + y 1 + y 2 + y 3 +
             (1 / 2 : ℝ) * y 4 + (1 / 2 : ℝ) * y 5 + (1 / 2 : ℝ) * y 6 := by
             rw [fractionalLiftedCoeffs_eq]
             norm_num [dotProduct, Fin.sum_univ_succ]
-            rw [h3, h4, h5, h6]
             ring
     _ ≤ 3 := hupperReal
 

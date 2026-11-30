@@ -21,7 +21,6 @@ pullback–pushforward adjunction of `ringedToposHom f` produce the canonical co
 
 open CategoryTheory Opposite AlgebraicGeometry ConcreteCategory
 open AlgebraicGeometry.AlgebraicSpace
-open PresheafOfModules.DifferentialsConstruction
 open Sheaf.InternalModule
 
 noncomputable section

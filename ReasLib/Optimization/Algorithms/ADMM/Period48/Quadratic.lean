@@ -84,7 +84,7 @@ lemma eta_injective (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
     simp only [Coefficient.eta_eq_single, Pi.single_eq_same, Pi.single_apply] at hval
     by_cases h : Coefficient.blockCoord 0 i = Coefficient.blockCoord 0 j
     · exact h
-    · rw [if_neg h] at hval
+    · rw [ite_eq_right h] at hval
       exact absurd hval (by norm_num)
   exact (Coefficient.blockCoord_eq_iff 0 i j).mp hcoord
 

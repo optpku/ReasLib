@@ -3,7 +3,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Topology.Defs.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -13,6 +13,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Order.Filter.AtTopBot.Archimedean
 
 namespace ReasLib.Analysis.Convex
 

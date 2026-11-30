@@ -38,10 +38,13 @@ lemma pivot_eq_table (k : Fin 96) : pivot k = pivotTable k := by
   -- check and read off the entry at the index `k`.
   have h := pivotsComputed_getElem? k
   rw [pivotsComputed_eq] at h
-  simp only [List.getElem?_ofFn, dif_pos k.isLt] at h
+  simp only [List.getElem?_ofFn, dite_eq_left k.isLt] at h
   have h' : pivotTable ⟨k.val, k.isLt⟩ = pivot k := Option.some.inj h
   exact h'.symm
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 100000000 in
+set_option cbv.maxSteps 100000000 in
 /-- Every leading principal determinant of the integer matrix `2K - I₉₆` is strictly
 positive. The identity `pivot_eq_det` transfers positivity from the fraction-free pivots,
 whose values agree with the recorded pivot table. -/
@@ -49,7 +52,7 @@ lemma principal_det_pos (k : Fin 96) : 0 < (principal k).det := by
   -- The pivot is the determinant of the leading principal submatrix, and the recorded
   -- literals show that every pivot is positive.
   rw [← pivot_eq_det, pivot_eq_table k]
-  fin_cases k <;> decide
+  fin_cases k <;> decide_cbv
 
 /-- Every pivot of the fraction-free elimination of `2K - I₉₆` is at least `1`. -/
 theorem one_le_pivot (k : Fin 96) : 1 ≤ pivot k := by

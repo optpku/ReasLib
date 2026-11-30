@@ -102,9 +102,12 @@ private theorem one_dimensional_total_variation_difference_row_sum
     (x : EuclideanSpace ℝ (Fin (n + 1))) (i : Fin n) :
     one_dimensional_total_variation_difference_operator (n + 1) x i = x i.castSucc - x i.succ := by
   -- Rewrite the difference operator as the Euclidean linear map of the difference matrix.
-  rw [one_dimensional_total_variation_difference_operator_eq, Matrix.toEuclideanLin_apply]
+  rw [one_dimensional_total_variation_difference_operator_eq]
+  unfold Matrix.toEuclideanLin
+  rw [Matrix.toLpLin_apply]
   -- Only the two adjacent entries in row `i` contribute to the matrix-vector product.
-  simp only [Matrix.mulVec, dotProduct, one_dimensional_total_variation_difference_matrix_apply]
+  simp only [PiLp.toLp_apply, Matrix.mulVec, dotProduct,
+    one_dimensional_total_variation_difference_matrix_apply]
   exact one_dimensional_total_variation_difference_row_sum x i
 
 private theorem one_dimensional_total_variation_edge_bound_eq (e : Fin (n - 1)) :

@@ -44,7 +44,7 @@ theorem baseChangeChart_isPullback (i : finiteAffineIndex F U) :
     IsPullback (pullback.fst f (selectedChartMap F U i)).left
       (pullback.snd f (selectedChartMap F U i)).left f.left (selectedChartMap F U i).left :=
   IsPullback.map (Over.forget X)
-    (IsPullback.map (MorphismProperty.Over.forget (@Etale) ⊤ X)
+    (IsPullback.map (Scheme.Etale.forget X)
       (IsPullback.of_hasPullback f (selectedChartMap F U i)))
 
 instance baseChangeChart_isAffine (i : finiteAffineIndex F U) :

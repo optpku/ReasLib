@@ -14,11 +14,6 @@ universe u v w
 
 variable {Ω : Type*} [MeasurableSpace Ω] {Ω' : Type*} [MeasurableSpace Ω']
 
-/-- A measurable function `X` under a measure `P` has law given by the pushforward `P.map X`. -/
-theorem hasLaw_map (P : Measure Ω) {X : Ω → Ω'} (hX : Measurable X) :
-    HasLaw X (P.map X) P :=
-  ⟨hX.aemeasurable, rfl⟩
-
 /-- If `X` has law `ν` under `P` and `B` is measurable, then under `P` conditioned on
 the preimage of `B`, the law of `X` is `ν` conditioned on `B`. -/
 theorem HasLaw.cond_preimage {P : Measure Ω} {ν : Measure Ω'} {X : Ω → Ω'}
@@ -30,6 +25,7 @@ theorem HasLaw.cond_preimage {P : Measure Ω} {ν : Measure Ω'} {X : Ω → Ω'
       rw [ProbabilityTheory.cond, ProbabilityTheory.cond, Measure.map_smul,
         Measure.restrict_map_of_aemeasurable hX.aemeasurable hB,
         Measure.map_apply_of_aemeasurable hX.aemeasurable hB]
+      exact hX.aemeasurable.mono_measure Measure.restrict_le_self
     _ = ν[|B] := by rw [hX.map_eq]
 
 /-- Let `B ⊆ A` be measurable sets with `A` of finite measure under `μ`. If `X` has law
@@ -84,7 +80,7 @@ theorem JointlyDistributed.hasLaw_map
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : Ω → S} {Y : Ω → T} (hXY : JointlyDistributed μ X Y) :
     HasLaw (fun ω ↦ (X ω, Y ω)) (Measure.map (fun ω ↦ (X ω, Y ω)) μ) μ :=
-  ProbabilityTheory.hasLaw_map μ (hXY.measurable_fst.prodMk hXY.measurable_snd)
+  ProbabilityTheory.hasLaw_map (hXY.measurable_fst.prodMk hXY.measurable_snd).aemeasurable
 
 /-- On a countable target space, null-measurable singleton fibers already
 give almost-everywhere measurability of the function. -/

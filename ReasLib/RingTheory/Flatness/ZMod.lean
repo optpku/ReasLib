@@ -44,8 +44,13 @@ theorem modulus_rTensor_not_injective (n : ℕ) (hn : 1 < n) :
   have hEq :
       (TensorProduct.lid ℤ (ZMod n)) (f z) = (TensorProduct.lid ℤ (ZMod n)) 0 := by
     rw [show z = (1 : ℤ) ⊗ₜ[ℤ] (1 : ZMod n) by simp [z]]
-    simp only [f, LinearMap.rTensor_tmul, TensorProduct.lid_tmul]
-    simp
+    have hTensor :
+        f ((1 : ℤ) ⊗ₜ[ℤ] (1 : ZMod n)) =
+          (((n : ℤ) • LinearMap.id : ℤ →ₗ[ℤ] ℤ) 1) ⊗ₜ[ℤ] (1 : ZMod n) :=
+      LinearMap.rTensor_tmul (M := ZMod n) ((n : ℤ) • LinearMap.id : ℤ →ₗ[ℤ] ℤ) 1 1
+    rw [hTensor, TensorProduct.lid_tmul, LinearEquiv.map_zero]
+    change ((n : ℤ) * 1) • (1 : ZMod n) = 0
+    simpa only [mul_one, zsmul_one, Int.cast_natCast] using (ZMod.natCast_self n)
   exact (TensorProduct.lid ℤ (ZMod n)).injective hEq
 
 /-- For `n > 1`, `ZMod n` is not flat as an integer module. -/

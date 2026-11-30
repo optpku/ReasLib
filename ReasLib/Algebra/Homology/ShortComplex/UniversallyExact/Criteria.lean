@@ -90,8 +90,7 @@ private lemma piScalarRight_lTensor_finiteFreeTranspose_apply
         ((finiteFreeTranspose d).lTensor M w) j =
       ∑ i, d (Pi.single j 1) i •
         TensorProduct.piScalarRight R R M (Fin n) w i := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp
+  induction w using TensorProduct.inductionOn with
   | tmul x y =>
       simp only [LinearMap.lTensor_tmul, TensorProduct.piScalarRight_apply,
         TensorProduct.piScalarRightHom_tmul, finiteFreeTranspose_apply]
@@ -115,8 +114,7 @@ private lemma piScalarRight_lTensor_apply
     TensorProduct.piScalarRight R R M (Fin n) ((d.lTensor M) w) i =
       ∑ j, d (Pi.single j 1) i •
         TensorProduct.piScalarRight R R M (Fin m) w j := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp
+  induction w using TensorProduct.inductionOn with
   | tmul x y =>
       simp only [LinearMap.lTensor_tmul, TensorProduct.piScalarRight_apply,
         TensorProduct.piScalarRightHom_tmul]

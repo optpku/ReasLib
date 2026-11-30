@@ -7,7 +7,7 @@ public import ReasLib.Analysis.Matrix.OperatorNorm
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Analysis.InnerProductSpace.PiL2

@@ -112,12 +112,18 @@ private theorem mem_generate_of_range_subset {U V W : S.bigAffineZariskiSite}
   let l := IsOpenImmersion.lift (F.map g) (F.map f) h
   have hl : l ≫ F.map g = F.map f := IsOpenImmersion.lift_fac _ _ h
   let k : V ⟶ W := AffineOver.homMk l (by
+    let uHom : F.obj U ⟶ S := U.obj.hom
+    let vHom : F.obj V ⟶ S := V.obj.hom
+    let wHom : F.obj W ⟶ S := W.obj.hom
+    have hgComm : F.map g ≫ uHom = wHom := (AffineOver.hom g).w
+    have hfComm : F.map f ≫ uHom = vHom := (AffineOver.hom f).w
+    change l ≫ wHom = vHom
     calc
-      l ≫ W.obj.hom = l ≫ (F.map g ≫ U.obj.hom) :=
-        congrArg (fun b ↦ l ≫ b) (AffineOver.hom g).w.symm
-      _ = (l ≫ F.map g) ≫ U.obj.hom := (Category.assoc _ _ _).symm
-      _ = F.map f ≫ U.obj.hom := congrArg (fun b ↦ b ≫ U.obj.hom) hl
-      _ = V.obj.hom := (AffineOver.hom f).w)
+      l ≫ wHom = l ≫ (F.map g ≫ uHom) :=
+        congrArg (fun b : F.obj W ⟶ S ↦ l ≫ b) hgComm.symm
+      _ = (l ≫ F.map g) ≫ uHom := (Category.assoc l (F.map g) uHom).symm
+      _ = F.map f ≫ uHom := congrArg (fun b : F.obj V ⟶ F.obj U ↦ b ≫ uHom) hl
+      _ = vHom := hfComm)
   refine ⟨W, k, g, hg, ?_⟩
   apply F.map_injective
   change l ≫ F.map g = F.map f

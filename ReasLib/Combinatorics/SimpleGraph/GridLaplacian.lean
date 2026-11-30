@@ -7,6 +7,8 @@ public import ReasLib.Combinatorics.SimpleGraph.Degree
 public import ReasLib.LinearAlgebra.Matrix.Toeplitz
 public import ReasLib.LinearAlgebra.Matrix.Circulant
 
+import Mathlib.Algebra.Order.Star.Real
+
 public section
 
 namespace Matrix
@@ -27,8 +29,7 @@ theorem neumannLaplacian_eqGridLapMatrix (n_x n_y : ℕ) :
 /-- The constant-one vector belongs to the kernel of the Neumann discrete Laplacian. -/
 theorem neumannLaplacian_mulVecOne_eqZero (n_x n_y : ℕ) :
     Matrix.mulVec (Matrix.neumannLaplacian n_x n_y) (fun _ ↦ (1 : ℝ)) = 0 := by
-  simpa [neumannLaplacian] using
-    (gridGraph n_x n_y).lapMatrix_mulVec_const_eq_zero
+  exact (gridGraph n_x n_y).lapMatrix_mulVec_one_eq_zero ℝ
 
 /-- The Neumann discrete Laplacian is positive semidefinite. -/
 theorem neumannLaplacian_posSemidef (n_x n_y : ℕ) :
@@ -109,7 +110,7 @@ theorem dirichletGridLaplacian_apply_offDiag (n_x n_y : ℕ)
       if (gridGraph n_x n_y).Adj (j, i) (l, k) then -1 else 0 := by
   classical
   by_cases hadj : (gridGraph n_x n_y).Adj (j, i) (l, k)
-  · rw [if_pos hadj, dirichletGridLaplacian_apply]
+  · rw [ite_eq_left hadj, dirichletGridLaplacian_apply]
     rw [gridGraph, SimpleGraph.boxProd_adj] at hadj
     rcases hadj with ⟨hjl, hik⟩ | ⟨hjl, hik⟩
     · rw [SimpleGraph.pathGraph_adj] at hjl
@@ -146,7 +147,7 @@ theorem dirichletGridLaplacian_apply_offDiag (n_x n_y : ℕ)
         have hdy : (((j : ℕ) : ℤ) - ((j : ℕ) : ℤ)) = 0 := by
           norm_num
         simp [Matrix.dirichletGridLaplacianKernel, hdx]
-  · rw [if_neg hadj]
+  · rw [ite_eq_right hadj]
     by_cases hj : j = l
     · by_cases hi : i = k
       · exact (hneq (by cases hj; cases hi; rfl)).elim
@@ -377,11 +378,9 @@ theorem dirichletGridLaplacian_posDef (n_x n_y : ℕ) :
       have hqDiag : qDiag = 0 := by
         linarith
       have hgridMulVecZero : G.lapMatrix ℝ *ᵥ x = 0 := by
-        refine (hgrid.toLinearMap₂'_zero_iff x).mp ?_
-        simpa [Matrix.toLinearMap₂'_apply', star_trivial, qGrid] using hqGrid
+        exact (hgrid.dotProduct_mulVec_zero_iff (x := x)).mp hqGrid
       have hdiagMulVecZero : D *ᵥ x = 0 := by
-        refine (hdiag.toLinearMap₂'_zero_iff x).mp ?_
-        simpa [Matrix.toLinearMap₂'_apply', star_trivial, qDiag] using hqDiag
+        exact (hdiag.dotProduct_mulVec_zero_iff (x := x)).mp hqDiag
       have hreachable :
           ∀ i j : Fin n_y × Fin n_x, G.Reachable i j → x i = x j :=
         (G.lapMatrix_mulVec_eq_zero_iff_forall_reachable (x := x)).mp hgridMulVecZero
@@ -429,7 +428,7 @@ private theorem dirichletGridLaplacian_ne_bccb_of_x {n_x n_y : ℕ}
       rw [SimpleGraph.pathGraph_adj]
       right
       rfl
-    rw [if_pos hadj]
+    rw [ite_eq_left hadj]
   have h_right :
       Matrix.dirichletGridLaplacian (m + 3) n_y (j0, 0) (j0, Fin.last (m + 2)) = 0 := by
     have hneq : (j0, (0 : Fin (m + 3))) ≠ (j0, Fin.last (m + 2)) := by
@@ -448,7 +447,7 @@ private theorem dirichletGridLaplacian_ne_bccb_of_x {n_x n_y : ℕ}
       rcases hadj with ⟨hyAdj, _⟩ | ⟨hxAdj, _⟩
       · exact hyAdj.ne rfl
       · exact hnotadjLast hxAdj
-    rw [if_neg hnotadj]
+    rw [ite_eq_right hnotadj]
   have h_dirichlet :
       Matrix.dirichletGridLaplacian (m + 3) n_y (j0, (1 : Fin (m + 3))) (j0, 0) =
         Matrix.dirichletGridLaplacian (m + 3) n_y (j0, 0) (j0, Fin.last (m + 2)) := by
@@ -495,7 +494,7 @@ private theorem dirichletGridLaplacian_ne_bccb_of_y {n_x n_y : ℕ}
       rw [SimpleGraph.pathGraph_adj]
       right
       rfl
-    rw [if_pos hadj]
+    rw [ite_eq_left hadj]
   have h_right :
       Matrix.dirichletGridLaplacian n_x (m + 3) (j0, i0) (Fin.last (m + 2), i0) = 0 := by
     have hneq : (j0, i0) ≠ (Fin.last (m + 2), i0) := by
@@ -514,7 +513,7 @@ private theorem dirichletGridLaplacian_ne_bccb_of_y {n_x n_y : ℕ}
       rcases hadj with ⟨hyAdj, _⟩ | ⟨hxAdj, _⟩
       · exact hnotadjLast hyAdj
       · exact hxAdj.ne rfl
-    rw [if_neg hnotadj]
+    rw [ite_eq_right hnotadj]
   have h_dirichlet :
       Matrix.dirichletGridLaplacian n_x (m + 3) ((1 : Fin (m + 3)), i0) (j0, i0) =
         Matrix.dirichletGridLaplacian n_x (m + 3) (j0, i0) (Fin.last (m + 2), i0) := by
@@ -560,7 +559,7 @@ private theorem neumannLaplacian_ne_bccb_of_x {n_x n_y : ℕ}
       rfl
     rw [Matrix.neumannLaplacian_eqGridLapMatrix, SimpleGraph.lapMatrix, Matrix.sub_apply,
       SimpleGraph.degMatrix, Matrix.diagonal_apply_ne _ hneq,
-      SimpleGraph.adjMatrix_apply, if_pos hadj]
+      SimpleGraph.adjMatrix_apply, ite_eq_left hadj]
     norm_num
   have h_right :
       Matrix.neumannLaplacian (m + 3) n_y (j0, 0) (j0, Fin.last (m + 2)) = 0 := by
@@ -581,7 +580,7 @@ private theorem neumannLaplacian_ne_bccb_of_x {n_x n_y : ℕ}
       · exact hnotadjLast hxAdj
     rw [Matrix.neumannLaplacian_eqGridLapMatrix, SimpleGraph.lapMatrix, Matrix.sub_apply,
       SimpleGraph.degMatrix, Matrix.diagonal_apply_ne _ hneq,
-      SimpleGraph.adjMatrix_apply, if_neg hnotadj]
+      SimpleGraph.adjMatrix_apply, ite_eq_right hnotadj]
     norm_num
   have h_neumann :
       Matrix.neumannLaplacian (m + 3) n_y (j0, (1 : Fin (m + 3))) (j0, 0) =
@@ -630,7 +629,7 @@ private theorem neumannLaplacian_ne_bccb_of_y {n_x n_y : ℕ}
       rfl
     rw [Matrix.neumannLaplacian_eqGridLapMatrix, SimpleGraph.lapMatrix, Matrix.sub_apply,
       SimpleGraph.degMatrix, Matrix.diagonal_apply_ne _ hneq,
-      SimpleGraph.adjMatrix_apply, if_pos hadj]
+      SimpleGraph.adjMatrix_apply, ite_eq_left hadj]
     norm_num
   have h_right :
       Matrix.neumannLaplacian n_x (m + 3) (j0, i0) (Fin.last (m + 2), i0) = 0 := by
@@ -651,7 +650,7 @@ private theorem neumannLaplacian_ne_bccb_of_y {n_x n_y : ℕ}
       · exact hxAdj.ne rfl
     rw [Matrix.neumannLaplacian_eqGridLapMatrix, SimpleGraph.lapMatrix, Matrix.sub_apply,
       SimpleGraph.degMatrix, Matrix.diagonal_apply_ne _ hneq,
-      SimpleGraph.adjMatrix_apply, if_neg hnotadj]
+      SimpleGraph.adjMatrix_apply, ite_eq_right hnotadj]
     norm_num
   have h_neumann :
       Matrix.neumannLaplacian n_x (m + 3) ((1 : Fin (m + 3)), i0) (j0, i0) =

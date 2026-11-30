@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Distribution.BoundedVariation.Normed
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
 public section
 

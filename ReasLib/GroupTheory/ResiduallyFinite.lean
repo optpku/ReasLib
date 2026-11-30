@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finite.Prod
+import Mathlib.Basic.Finite.Prod
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.ResiduallyFinite
 

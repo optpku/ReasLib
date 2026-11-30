@@ -111,7 +111,8 @@ private lemma sum_vertexBalance_over_incidentSupport
     {tail head : A → V} {x : A → ℝ} :
     Finset.sum (incidentVertexSupport tail head) (vertexBalance tail head x) = 0 := by
   -- Rewrite the total balance as incoming total minus outgoing total.
-  simp_rw [vertexBalance]
+  change Finset.sum (incidentVertexSupport tail head)
+    (fun v ↦ incoming head x v - outgoing tail x v) = 0
   rw [Finset.sum_sub_distrib,
     sum_incoming_over_incidentSupport,
     sum_outgoing_over_incidentSupport]
@@ -309,7 +310,7 @@ theorem sum_vertexBalance_eq_cut_difference
       Finset.sum X (incoming head weight) =
           Finset.sum X
             (fun v ↦ Finset.sum (Finset.univ.filter fun a ↦ head a = v) weight) := by
-            simp [incoming_def, incomingArcs]
+            rfl
       _ = Finset.sum (Finset.univ.filter fun a ↦ head a ∈ X) weight := by
             simpa using Finset.sum_fiberwise_eq_sum_filter
               (Finset.univ : Finset A) X head weight
@@ -321,7 +322,7 @@ theorem sum_vertexBalance_eq_cut_difference
       Finset.sum X (outgoing tail weight) =
           Finset.sum X
             (fun v ↦ Finset.sum (Finset.univ.filter fun a ↦ tail a = v) weight) := by
-            simp [outgoing_def, outgoingArcs]
+            rfl
       _ = Finset.sum (Finset.univ.filter fun a ↦ tail a ∈ X) weight := by
             simpa using Finset.sum_fiberwise_eq_sum_filter
               (Finset.univ : Finset A) X tail weight
@@ -342,8 +343,8 @@ theorem sum_vertexBalance_eq_cut_difference
       (p := fun a ↦ head a ∈ X) (f := weight)]
     simp [internal, outgoingCutArcs, Finset.filter_filter]
   -- Cancel the internal-arc contribution after rewriting both vertex sums.
-  simp only [vertexBalance, Finset.sum_sub_distrib]
-  rw [hIncoming, hOutgoing, hIncomingSplit, hOutgoingSplit]
+  change Finset.sum X (fun v ↦ incoming head weight v - outgoing tail weight v) = _
+  rw [Finset.sum_sub_distrib, hIncoming, hOutgoing, hIncomingSplit, hOutgoingSplit]
   ring
 
 /-- A feasible `s,t`-flow is maximum when every other feasible `s,t`-flow has no larger value. -/

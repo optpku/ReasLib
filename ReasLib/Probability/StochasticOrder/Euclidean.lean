@@ -79,7 +79,7 @@ lemma stochasticLE_of_isCoupling_of_aeOrdered {d : ℕ}
     calc
       ∫ x, f x ∂(μ1 : Measure (Fin d → ℝ)) =
           ∫ x, f x
-            ∂(((φ.map measurable_fst.aemeasurable :
+            ∂(((φ.map Prod.fst :
               ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
             simpa using
               congrArg
@@ -102,7 +102,7 @@ lemma stochasticLE_of_isCoupling_of_aeOrdered {d : ℕ}
     calc
       ∫ x, f x ∂(μ2 : Measure (Fin d → ℝ)) =
           ∫ x, f x
-            ∂(((φ.map measurable_snd.aemeasurable :
+            ∂(((φ.map Prod.snd :
               ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
             simpa using
               congrArg
@@ -237,7 +237,7 @@ private def coordGridQuantizer (d n : ℕ) : (Fin d → ℝ) → (Fin d → ℝ)
 /-- The coordinatewise quantizer is measurable. -/
 private lemma measurable_coordGridQuantizer (d n : ℕ) :
     Measurable (coordGridQuantizer d n) := by
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   -- Proof comment: each coordinate is just the scalar quantizer applied after evaluation.
   exact (measurable_scalarClipFloorQuantizer n).comp
     (measurable_pi_apply i : Measurable (fun x : Fin d → ℝ ↦ x i))
@@ -281,9 +281,9 @@ private lemma measurable_quantizedRangeMap (d n : ℕ) :
 quantized pushforward law. -/
 private lemma map_quantizedRangeLaw_val {d n : ℕ}
     (μ : ProbabilityMeasure (Fin d → ℝ)) :
-    ((μ.map (measurable_quantizedRangeMap d n).aemeasurable).map
-      measurable_subtype_coe.aemeasurable : ProbabilityMeasure (Fin d → ℝ)) =
-      μ.map (measurable_coordGridQuantizer d n).aemeasurable := by
+    ((μ.map (quantizedRangeMap d n)).map
+      Subtype.val : ProbabilityMeasure (Fin d → ℝ)) =
+      μ.map (coordGridQuantizer d n) := by
   -- Proof comment: after mapping into the range subtype, applying `Subtype.val` is literally the
   -- original coordinate quantizer again.
   apply ProbabilityMeasure.toMeasure_injective
@@ -313,11 +313,11 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
     {μ1 μ2 : ProbabilityMeasure (Fin d → ℝ)}
     (hStochastic :
       StochasticLE
-        (μ1.map (measurable_coordGridQuantizer d n).aemeasurable)
-        (μ2.map (measurable_coordGridQuantizer d n).aemeasurable)) :
+        (μ1.map (coordGridQuantizer d n))
+        (μ2.map (coordGridQuantizer d n))) :
     let s := quantizedRange d n
-    let ν1 : ProbabilityMeasure s := μ1.map (measurable_quantizedRangeMap d n).aemeasurable
-    let ν2 : ProbabilityMeasure s := μ2.map (measurable_quantizedRangeMap d n).aemeasurable
+    let ν1 : ProbabilityMeasure s := μ1.map (quantizedRangeMap d n)
+    let ν2 : ProbabilityMeasure s := μ2.map (quantizedRangeMap d n)
     ∀ U : Set s, IsUpperSet U → (ν1 : Measure s) U ≤ (ν2 : Measure s) U := by
   intro s ν1 ν2 U hU
   have hUFinite : U.Finite := by
@@ -372,7 +372,7 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
       exact hU huqx huU
   have hApply1 :
       (ν1 : Measure s) U =
-        (((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+        (((μ1.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) A := by
     -- Proof comment: the subtype-valued quantized law and the ambient quantized law see the same
     -- event once `U` is replaced by its ambient upper extension.
@@ -383,10 +383,10 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
         rw [Measure.map_apply (measurable_quantizedRangeMap d n) (hUFinite.measurableSet)]
       _ = (μ1 : Measure (Fin d → ℝ)) ((coordGridQuantizer d n) ⁻¹' A) := by rw [hpreimage]
       _ =
-          (((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+          (((μ1.map (coordGridQuantizer d n) :
               ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) A := by
             rw [show
-              (((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+              (((μ1.map (coordGridQuantizer d n) :
                   ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) =
                 Measure.map (coordGridQuantizer d n) (μ1 : Measure (Fin d → ℝ)) by
               rfl]
@@ -394,7 +394,7 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
             rw [Measure.map_apply (measurable_coordGridQuantizer d n) hA_meas]
   have hApply2 :
       (ν2 : Measure s) U =
-        (((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+        (((μ2.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) A := by
     -- Proof comment: the same preimage computation identifies the second quantized law on `U`
     -- with the ambient upper-set event `A`.
@@ -405,10 +405,10 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
         rw [Measure.map_apply (measurable_quantizedRangeMap d n) (hUFinite.measurableSet)]
       _ = (μ2 : Measure (Fin d → ℝ)) ((coordGridQuantizer d n) ⁻¹' A) := by rw [hpreimage]
       _ =
-          (((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+          (((μ2.map (coordGridQuantizer d n) :
               ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) A := by
             rw [show
-              (((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+              (((μ2.map (coordGridQuantizer d n) :
                   ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) =
                 Measure.map (coordGridQuantizer d n) (μ2 : Measure (Fin d → ℝ)) by
               rfl]
@@ -416,25 +416,25 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
             rw [Measure.map_apply (measurable_coordGridQuantizer d n) hA_meas]
   have hIntegral1 :
       ∫ x, f x
-        ∂(((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ∂(((μ1.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) =
-        ((((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ((((μ1.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)) A).toReal) := by
     -- Proof comment: the `{0,1}`-valued indicator integral is exactly the mass of the target
     -- event for the first quantized law.
     rw [show f = A.indicator (fun _ ↦ (1 : ℝ)) by rfl]
-    rw [integral_indicator_const (μ := (((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+    rw [integral_indicator_const (μ := (((μ1.map (coordGridQuantizer d n) :
       ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)))) (1 : ℝ) hA_meas]
     simp [Measure.real_def]
   have hIntegral2 :
       ∫ x, f x
-        ∂(((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ∂(((μ2.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) =
-        ((((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ((((μ2.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)) A).toReal) := by
     -- Proof comment: the second quantized law has the same indicator-mass identity.
     rw [show f = A.indicator (fun _ ↦ (1 : ℝ)) by rfl]
-    rw [integral_indicator_const (μ := (((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+    rw [integral_indicator_const (μ := (((μ2.map (coordGridQuantizer d n) :
       ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)))) (1 : ℝ) hA_meas]
     simp [Measure.real_def]
   have hReal :
@@ -442,12 +442,12 @@ private lemma upperSetLE_of_stochasticLE_quantizedRange {d n : ℕ}
     calc
       ((ν1 : Measure s) U).toReal =
           ∫ x, f x
-            ∂(((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+            ∂(((μ1.map (coordGridQuantizer d n) :
                 ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
               rw [hApply1]
               exact hIntegral1.symm
       _ ≤ ∫ x, f x
-            ∂(((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+            ∂(((μ2.map (coordGridQuantizer d n) :
                 ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := hIndicatorIneq
       _ = ((ν2 : Measure s) U).toReal := by
             rw [hApply2]
@@ -460,8 +460,8 @@ private lemma stochasticLE_map_coordGridQuantizer {d n : ℕ}
     {μ1 μ2 : ProbabilityMeasure (Fin d → ℝ)}
     (hStochastic : StochasticLE μ1 μ2) :
     StochasticLE
-      (μ1.map (measurable_coordGridQuantizer d n).aemeasurable)
-      (μ2.map (measurable_coordGridQuantizer d n).aemeasurable) := by
+      (μ1.map (coordGridQuantizer d n))
+      (μ2.map (coordGridQuantizer d n)) := by
   intro f hf_mono hf_bdd hf_meas
   let g : (Fin d → ℝ) → ℝ := fun x ↦ f (coordGridQuantizer d n x)
   have hg_mono : Monotone g := by
@@ -477,7 +477,7 @@ private lemma stochasticLE_map_coordGridQuantizer {d n : ℕ}
   -- applied to tests precomposed with the monotone quantizer.
   calc
     ∫ x, f x
-        ∂(((μ1.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ∂(((μ1.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) =
       ∫ x, g x ∂(μ1 : Measure (Fin d → ℝ)) := by
         simpa [g] using
@@ -489,7 +489,7 @@ private lemma stochasticLE_map_coordGridQuantizer {d n : ℕ}
     _ ≤ ∫ x, g x ∂(μ2 : Measure (Fin d → ℝ)) := hineq
     _ =
       ∫ x, f x
-        ∂(((μ2.map (measurable_coordGridQuantizer d n).aemeasurable :
+        ∂(((μ2.map (coordGridQuantizer d n) :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
         simpa [g] using
           (MeasureTheory.integral_map
@@ -518,9 +518,9 @@ private lemma isCoupling_map_subtypeValPair {d : ℕ} {s : Set (Fin d → ℝ)}
     {ψ : ProbabilityMeasure (s × s)}
     (hCoupling : IsCoupling ψ μ1 μ2) :
     IsCoupling
-      (ψ.map measurable_subtypeValPair.aemeasurable)
-      (μ1.map measurable_subtype_coe.aemeasurable)
-      (μ2.map measurable_subtype_coe.aemeasurable) := by
+      (ψ.map subtypeValPair)
+      (μ1.map Subtype.val)
+      (μ2.map Subtype.val) := by
   rw [isCoupling_iff] at hCoupling ⊢
   rcases hCoupling with ⟨hfst, hsnd⟩
   constructor
@@ -529,7 +529,7 @@ private lemma isCoupling_map_subtypeValPair {d : ℕ} {s : Set (Fin d → ℝ)}
     apply ProbabilityMeasure.toMeasure_injective
     change Measure.map Prod.fst (Measure.map (subtypeValPair (d := d) (s := s))
       (ψ : Measure (s × s))) =
-        (((μ1.map measurable_subtype_coe.aemeasurable : ProbabilityMeasure (Fin d → ℝ)) :
+        (((μ1.map Subtype.val : ProbabilityMeasure (Fin d → ℝ)) :
           Measure (Fin d → ℝ)))
     rw [Measure.map_map measurable_fst measurable_subtypeValPair]
     calc
@@ -539,17 +539,17 @@ private lemma isCoupling_map_subtypeValPair {d : ℕ} {s : Set (Fin d → ℝ)}
               (Measure.map_map
                 (μ := (ψ : Measure (s × s)))
                 measurable_subtype_coe measurable_fst).symm
-      _ = (((ψ.map measurable_fst.aemeasurable).map measurable_subtype_coe.aemeasurable :
+      _ = (((ψ.map Prod.fst).map Subtype.val :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)) := by
             rfl
-      _ = (((μ1.map measurable_subtype_coe.aemeasurable :
+      _ = (((μ1.map Subtype.val :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
             rw [hfst]
   · -- Proof comment: the second marginal is the same computation with `Prod.snd`.
     apply ProbabilityMeasure.toMeasure_injective
     change Measure.map Prod.snd (Measure.map (subtypeValPair (d := d) (s := s))
       (ψ : Measure (s × s))) =
-        (((μ2.map measurable_subtype_coe.aemeasurable : ProbabilityMeasure (Fin d → ℝ)) :
+        (((μ2.map Subtype.val : ProbabilityMeasure (Fin d → ℝ)) :
           Measure (Fin d → ℝ)))
     rw [Measure.map_map measurable_snd measurable_subtypeValPair]
     calc
@@ -559,10 +559,10 @@ private lemma isCoupling_map_subtypeValPair {d : ℕ} {s : Set (Fin d → ℝ)}
               (Measure.map_map
                 (μ := (ψ : Measure (s × s)))
                 measurable_subtype_coe measurable_snd).symm
-      _ = (((ψ.map measurable_snd.aemeasurable).map measurable_subtype_coe.aemeasurable :
+      _ = (((ψ.map Prod.snd).map Subtype.val :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ)) := by
             rfl
-      _ = (((μ2.map measurable_subtype_coe.aemeasurable :
+      _ = (((μ2.map Subtype.val :
             ProbabilityMeasure (Fin d → ℝ)) : Measure (Fin d → ℝ))) := by
             rw [hsnd]
 
@@ -572,7 +572,7 @@ private lemma orderedMassOne_map_subtypeValPair {d : ℕ} {s : Set (Fin d → �
     {ψ : ProbabilityMeasure (s × s)}
     (hOrdered :
       (ψ : Measure (s × s)) {z | z.1 ≤ z.2} = 1) :
-    (((ψ.map measurable_subtypeValPair.aemeasurable :
+    (((ψ.map subtypeValPair :
         ProbabilityMeasure ((Fin d → ℝ) × (Fin d → ℝ))) :
           Measure ((Fin d → ℝ) × (Fin d → ℝ)))
       ({z : (Fin d → ℝ) × (Fin d → ℝ) | z.1 ≤ z.2} :
@@ -588,7 +588,7 @@ private lemma orderedMassOne_map_subtypeValPair {d : ℕ} {s : Set (Fin d → �
   -- Proof comment: evaluate the mapped measure on the ambient ordered set and rewrite the
   -- corresponding preimage inside the subtype product.
   rw [show
-      (((ψ.map measurable_subtypeValPair.aemeasurable :
+      (((ψ.map subtypeValPair :
           ProbabilityMeasure ((Fin d → ℝ) × (Fin d → ℝ))) : Measure _)
         ({z : (Fin d → ℝ) × (Fin d → ℝ) | z.1 ≤ z.2} :
           Set ((Fin d → ℝ) × (Fin d → ℝ)))) =
@@ -607,8 +607,8 @@ private lemma existsExactCoupling_of_quantizedCoupling {d n : ℕ}
     {ψ : ProbabilityMeasure ((quantizedRange d n) × (quantizedRange d n))}
     (hCoupling :
       IsCoupling ψ
-        (μ1.map (measurable_quantizedRangeMap d n).aemeasurable)
-        (μ2.map (measurable_quantizedRangeMap d n).aemeasurable))
+        (μ1.map (quantizedRangeMap d n))
+        (μ2.map (quantizedRangeMap d n)))
     (hOrdered :
       (ψ : Measure ((quantizedRange d n) × (quantizedRange d n))) {z | z.1 ≤ z.2} = 1) :
     ∃ φ : ProbabilityMeasure ((Fin d → ℝ) × (Fin d → ℝ)),
@@ -677,7 +677,7 @@ private lemma existsExactCoupling_of_quantizedCoupling {d n : ℕ}
     -- Proof comment: the subtype order event pulls back exactly to the ambient quantized-order
     -- event because `quantizedRangeMap` stores the quantizer value as its subtype coercion.
     ext z
-    simp [quantizedRangeMap]
+    exact Iff.rfl
   refine ⟨φ, hCouplingAmbient, ?_⟩
   -- Proof comment: evaluate the recovered pushforward identity on the subtype order event and
   -- rewrite its preimage as the ambient quantized-order event.
@@ -782,18 +782,18 @@ measurable. -/
 private lemma measurable_realToFin1 :
     Measurable realToFin1 := by
   -- Proof comment: the single coordinate of the constant vector is just the identity map on `ℝ`.
-  exact measurable_pi_lambda _ (fun _ ↦ (measurable_id : Measurable (id : ℝ → ℝ)))
+  exact Measurable.of_eval (fun _ ↦ (measurable_id : Measurable (id : ℝ → ℝ)))
 
 /-- Pushing a `Fin 1 → ℝ` law along its unique coordinate gives the
 corresponding real-valued law. -/
 private abbrev fin1RealLaw (μ : ProbabilityMeasure (Fin 1 → ℝ)) :
     ProbabilityMeasure ℝ :=
-  μ.map measurable_fin1Real.aemeasurable
+  μ.map fin1Real
 
 /-- Transporting the pushed-forward real law back along the constant
 embedding recovers the original `Fin 1 → ℝ` law. -/
 private lemma map_realToFin1_fin1RealLaw (μ : ProbabilityMeasure (Fin 1 → ℝ)) :
-    (fin1RealLaw μ).map measurable_realToFin1.aemeasurable = μ := by
+    (fin1RealLaw μ).map realToFin1 = μ := by
   -- Proof comment: the back-transport cancels the unique-coordinate projection pointwise.
   apply ProbabilityMeasure.toMeasure_injective
   change Measure.map realToFin1 (Measure.map fin1Real (μ : Measure (Fin 1 → ℝ))) =
@@ -823,7 +823,7 @@ private lemma isCoupling_map_realPairToFin1Pair
     {μ1 μ2 : ProbabilityMeasure (Fin 1 → ℝ)}
     {ψ : ProbabilityMeasure (ℝ × ℝ)}
     (hCoupling : IsCoupling ψ (fin1RealLaw μ1) (fin1RealLaw μ2)) :
-    IsCoupling (ψ.map measurable_realPairToFin1Pair.aemeasurable) μ1 μ2 := by
+    IsCoupling (ψ.map realPairToFin1Pair) μ1 μ2 := by
   rw [isCoupling_iff] at hCoupling ⊢
   rcases hCoupling with ⟨hfst, hsnd⟩
   constructor
@@ -840,10 +840,10 @@ private lemma isCoupling_map_realPairToFin1Pair
               (Measure.map_map
                 (μ := (ψ : Measure (ℝ × ℝ)))
                 measurable_realToFin1 measurable_fst).symm
-      _ = (((ψ.map measurable_fst.aemeasurable).map measurable_realToFin1.aemeasurable :
+      _ = (((ψ.map Prod.fst).map realToFin1 :
             ProbabilityMeasure (Fin 1 → ℝ)) : Measure (Fin 1 → ℝ)) := by
             rfl
-      _ = (((fin1RealLaw μ1).map measurable_realToFin1.aemeasurable :
+      _ = (((fin1RealLaw μ1).map realToFin1 :
             ProbabilityMeasure (Fin 1 → ℝ)) : Measure (Fin 1 → ℝ)) := by
             rw [hfst]
       _ = (μ1 : Measure (Fin 1 → ℝ)) := by
@@ -862,10 +862,10 @@ private lemma isCoupling_map_realPairToFin1Pair
               (Measure.map_map
                 (μ := (ψ : Measure (ℝ × ℝ)))
                 measurable_realToFin1 measurable_snd).symm
-      _ = (((ψ.map measurable_snd.aemeasurable).map measurable_realToFin1.aemeasurable :
+      _ = (((ψ.map Prod.snd).map realToFin1 :
             ProbabilityMeasure (Fin 1 → ℝ)) : Measure (Fin 1 → ℝ)) := by
             rfl
-      _ = (((fin1RealLaw μ2).map measurable_realToFin1.aemeasurable :
+      _ = (((fin1RealLaw μ2).map realToFin1 :
             ProbabilityMeasure (Fin 1 → ℝ)) : Measure (Fin 1 → ℝ)) := by
             rw [hsnd]
       _ = (μ2 : Measure (Fin 1 → ℝ)) := by
@@ -879,7 +879,7 @@ private lemma orderedMassOne_map_realPairToFin1Pair
     {ψ : ProbabilityMeasure (ℝ × ℝ)}
     (hOrdered :
       (ψ : Measure (ℝ × ℝ)) {z | z.1 ≤ z.2} = 1) :
-    (((ψ.map measurable_realPairToFin1Pair.aemeasurable :
+    (((ψ.map realPairToFin1Pair :
         ProbabilityMeasure ((Fin 1 → ℝ) × (Fin 1 → ℝ))) :
           Measure ((Fin 1 → ℝ) × (Fin 1 → ℝ)))
       ({z : (Fin 1 → ℝ) × (Fin 1 → ℝ) | z.1 ≤ z.2} :
@@ -893,7 +893,7 @@ private lemma orderedMassOne_map_realPairToFin1Pair
     simp [realPairToFin1Pair, realToFin1, Pi.le_def]
   -- Proof comment: evaluate the mapped measure on the ordered event and rewrite the preimage.
   rw [show
-      (((ψ.map measurable_realPairToFin1Pair.aemeasurable :
+      (((ψ.map realPairToFin1Pair :
           ProbabilityMeasure ((Fin 1 → ℝ) × (Fin 1 → ℝ))) : Measure _)
         ({z : (Fin 1 → ℝ) × (Fin 1 → ℝ) | z.1 ≤ z.2} :
           Set ((Fin 1 → ℝ) × (Fin 1 → ℝ)))) =
@@ -1382,11 +1382,11 @@ private lemma existsOrderedCoupling_of_quantizedApproximants {d : ℕ}
     let fstPush :
         ProbabilityMeasure ((Fin d → ℝ) × (Fin d → ℝ)) →
           ProbabilityMeasure (Fin d → ℝ) :=
-      fun π ↦ π.map continuous_fst.measurable.aemeasurable
+      fun π ↦ π.map Prod.fst
     let sndPush :
         ProbabilityMeasure ((Fin d → ℝ) × (Fin d → ℝ)) →
           ProbabilityMeasure (Fin d → ℝ) :=
-      fun π ↦ π.map continuous_snd.measurable.aemeasurable
+      fun π ↦ π.map Prod.snd
     have hfstCont : Continuous fstPush := ProbabilityMeasure.continuous_map continuous_fst
     have hsndCont : Continuous sndPush := ProbabilityMeasure.continuous_map continuous_snd
     have hDescr :
@@ -1555,7 +1555,7 @@ private lemma existsOrderedCoupling_of_stochasticLE_pos {d : ℕ}
       intro x
       exact cdf_le_of_stochasticLE_finOne (μ1 := μ1) (μ2 := μ2) hStochastic x
     rcases existsOrderedRealCoupling_of_cdf_le hcdf with ⟨ψ, hψCoupling, hψOrdered⟩
-    refine ⟨ψ.map measurable_realPairToFin1Pair.aemeasurable, ?_, ?_⟩
+    refine ⟨ψ.map realPairToFin1Pair, ?_, ?_⟩
     · -- Proof comment: the real ordered coupling transports back to the original `Fin 1 → ℝ`
       -- marginals coordinatewise.
       exact isCoupling_map_realPairToFin1Pair hψCoupling
@@ -1565,8 +1565,8 @@ private lemma existsOrderedCoupling_of_stochasticLE_pos {d : ℕ}
     have hQuantizedUpper :
         ∀ n : ℕ,
           let s := quantizedRange d n
-          let ν1 : ProbabilityMeasure s := μ1.map (measurable_quantizedRangeMap d n).aemeasurable
-          let ν2 : ProbabilityMeasure s := μ2.map (measurable_quantizedRangeMap d n).aemeasurable
+          let ν1 : ProbabilityMeasure s := μ1.map (quantizedRangeMap d n)
+          let ν2 : ProbabilityMeasure s := μ2.map (quantizedRangeMap d n)
           ∀ U : Set s, IsUpperSet U → (ν1 : Measure s) U ≤ (ν2 : Measure s) U := by
       intro n
       -- Stochastic order of the quantized laws compares upper-set masses on the finite image.
@@ -1577,16 +1577,16 @@ private lemma existsOrderedCoupling_of_stochasticLE_pos {d : ℕ}
         ∀ n : ℕ,
           ∃ ψ : ProbabilityMeasure ((quantizedRange d n) × (quantizedRange d n)),
             IsCoupling ψ
-              (μ1.map (measurable_quantizedRangeMap d n).aemeasurable)
-              (μ2.map (measurable_quantizedRangeMap d n).aemeasurable) ∧
+              (μ1.map (quantizedRangeMap d n))
+              (μ2.map (quantizedRangeMap d n)) ∧
               (ψ : Measure ((quantizedRange d n) × (quantizedRange d n)))
                 {z | z.1 ≤ z.2} = 1 := by
       intro n
       -- Local instance justification (proof-local temporary data): these finite sums enumerate the actual quantizer range.
       letI : Fintype (quantizedRange d n) := (coordGridQuantizer_range_finite d n).fintype
       exact existsOrderedCoupling_finite_of_hall
-        (ν1 := μ1.map (measurable_quantizedRangeMap d n).aemeasurable)
-        (ν2 := μ2.map (measurable_quantizedRangeMap d n).aemeasurable)
+        (ν1 := μ1.map (quantizedRangeMap d n))
+        (ν2 := μ2.map (quantizedRangeMap d n))
         (hallCondition_of_upperSetLE_finite (hUpper := hQuantizedUpper n))
     have hAmbientQuantized :
         ∀ n : ℕ,

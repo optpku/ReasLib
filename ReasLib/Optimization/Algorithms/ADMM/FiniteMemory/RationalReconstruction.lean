@@ -25,7 +25,26 @@ noncomputable section
 inductive Endpoint
   | lower
   | upper
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The constructors of `Endpoint` in constructor index order. -/
+protected abbrev Endpoint.enumList : List Endpoint := [Endpoint.lower, Endpoint.upper]
+
+protected theorem Endpoint.enumList_getElem?_ctorIdx_eq (x : Endpoint) :
+    Endpoint.enumList[Endpoint.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Endpoint.enumList_nodup : Endpoint.enumList.Nodup := by
+  apply List.Nodup.of_map Endpoint.ctorIdx
+  change ([0, 1] : List Nat).Nodup
+  decide
+
+instance instFintypeEndpoint : Fintype Endpoint where
+  elems := Finset.mk (Endpoint.enumList : Multiset Endpoint)
+    (Multiset.coe_nodup.mpr Endpoint.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Endpoint.ctorIdx x, Endpoint.enumList_getElem?_ctorIdx_eq x⟩))
 
 /-- The independent exact rational inputs for one finite-memory certificate interval. -/
 structure RationalCase (ℓ : ℕ) where
@@ -423,8 +442,8 @@ private lemma rationalSupplyQuadraticForm_apply {ℓ : ℕ} (c : RationalCase �
     (Z : (Fin (ℓ + 2) × Fin 2) → ℚ) :
     rationalSupplyQuadraticForm c gamma Z = supply c gamma Z := by
   -- Evaluate each quadratic product through its named linear factors and normalize.
-  simp only [rationalSupplyQuadraticForm, QuadraticMap.add_apply, QuadraticMap.smul_apply,
-    QuadraticMap.linMulLin_apply, QuadraticMap.sum_apply, LinearMap.sub_apply,
+  simp only [rationalSupplyQuadraticForm, add_apply, smul_apply,
+    QuadraticMap.linMulLin_apply, sum_apply, LinearMap.sub_apply,
     rationalStateGraphNormalLinear_apply, rationalStateGraphPositionLinear_apply,
     rationalStateResidualLinear_apply]
   rw [supply_apply]
@@ -694,7 +713,7 @@ private lemma rationalDescentQuadraticForm_apply {ℓ : ℕ} (c : RationalCase �
         quadraticStorage (storageMatrix c e) (fun i ↦ Z (i.1.castSucc, i.2)) -
           supply c (endpointGamma c e) Z := by
   -- Evaluate both history shifts and the supply through their named interfaces.
-  simp only [rationalDescentQuadraticForm, QuadraticMap.sub_apply,
+  simp only [rationalDescentQuadraticForm, sub_apply,
     QuadraticMap.comp_apply, rationalPreviousHistoryLinear_apply,
     rationalCurrentHistoryLinear_apply, rationalMatrixQuadraticForm_apply,
     rationalSupplyQuadraticForm_apply]
@@ -841,7 +860,7 @@ private lemma rationalDirectedGapQuadraticForm_apply {ℓ : ℕ} (gamma : ℚ) (
       -interpolationNormal gamma b j Z *
         (interpolationPosition b i Z - interpolationPosition b j Z) := by
   -- Evaluate the product form and identify both linear factors.
-  simp only [rationalDirectedGapQuadraticForm, QuadraticMap.neg_apply,
+  simp only [rationalDirectedGapQuadraticForm, neg_apply,
     QuadraticMap.linMulLin_apply, LinearMap.sub_apply,
     rationalInterpolationNormalLinear_apply, rationalInterpolationPositionLinear_apply]
   ring
@@ -881,8 +900,8 @@ private lemma rationalLowerQuadraticForm_apply {ℓ : ℕ} (c : RationalCase ℓ
               (interpolationPosition b i Z - interpolationPosition b j Z))) -
         c.zeta * (Z (0, 0) ^ 2 + Z (0, 1) ^ 2) := by
   -- Evaluate storage, all directed gaps, and the current-pair norm through their interfaces.
-  simp only [rationalLowerQuadraticForm, QuadraticMap.sub_apply,
-    QuadraticMap.sum_apply, QuadraticMap.smul_apply, rationalMatrixQuadraticForm_apply,
+  simp only [rationalLowerQuadraticForm, sub_apply,
+    sum_apply, smul_apply, rationalMatrixQuadraticForm_apply,
     rationalDirectedGapQuadraticForm_apply, rationalCurrentPairQuadraticForm_apply, smul_eq_mul]
 
 /-- The exact rational lower-bound test matrix at an endpoint. -/
@@ -1056,9 +1075,9 @@ theorem posSemidef_of_kernel_and_principalPivots {ℓ : ℕ} {threshold : ℚ}
   let principal : Matrix (Fin (ℓ + 1) × Fin 2) (Fin (ℓ + 1) × Fin 2) ℚ :=
     fun i j ↦ K (i.1.castSucc, i.2) (j.1.castSucc, j.2)
   have principalSymm : principal.IsSymm := by
-    ext i j
-    have entry := congrFun (congrFun symm (j.1.castSucc, j.2)) (i.1.castSucc, i.2)
-    simpa only [principal, Matrix.transpose_apply] using entry.symm
+    rw [Matrix.IsSymm.ext_iff]
+    intro i j
+    exact symm.apply (i.1.castSucc, i.2) (j.1.castSucc, j.2)
   have principalPSD : principal.PosSemidef :=
     posSemidef_of_positivePivots principalSymm threshold_nonneg pivots
   refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
@@ -1311,8 +1330,8 @@ private lemma castMatrix_matrixOfQuadratic {ι : Type u} [Fintype ι] [Decidable
       (((if a = b then (1 : ℚ) else 0 : ℚ) : ℝ)) =
         if a = b then (1 : ℝ) else 0 := by
     by_cases hab : a = b
-    · simp only [if_pos hab, Rat.cast_one]
-    · simp only [if_neg hab, Rat.cast_zero]
+    · simp only [ite_eq_left hab, Rat.cast_one]
+    · simp only [ite_eq_right hab, Rat.cast_zero]
   have cast_basis_add :
       (fun k : ι ↦
         (((if k = i then (1 : ℚ) else 0) + if k = j then 1 else 0 : ℚ) : ℝ)) =
@@ -1816,7 +1835,8 @@ private lemma castMatrix_posSemidef_of_kernel_and_principalPivots {ℓ : ℕ}
     intro j hj
     ring
   rw [principalContraction] at nonnegative
-  simpa only [principal, centered, castMatrix_apply] using nonnegative
+  simp only [castMatrix_apply] at nonnegative ⊢
+  simpa only [principal, centered] using nonnegative
 
 /-- The exact kernel and positive principal pivots imply endpoint descent positivity. -/
 theorem endpointDescent_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c)

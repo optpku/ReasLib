@@ -46,7 +46,7 @@ presheaf.  This bridges the direct precomposition presentation of the underlying
 noncomputable def precompMonoidalCategory :
     MonoidalCategory
       (PresheafOfModules.{w} ((Over.forget U).op ⋙ (ringSheaf J O).obj)) :=
-  PresheafOfModules.monoidalCategory (R := (Over.forget U).op ⋙ O.obj)
+  PresheafOfModulesOfCommRing.monoidalCategory (R := (Over.forget U).op ⋙ O.obj)
 
 /-- Plain precomposition to `C / U`, presented over the underlying ring presheaf of `O`, has
 Mathlib's canonical strong-monoidal structure. -/
@@ -54,13 +54,13 @@ Mathlib's canonical strong-monoidal structure. -/
 noncomputable def precompositionMonoidal :
     @Functor.Monoidal
       (PresheafOfModules.{w} (ringSheaf J O).obj) _
-      (PresheafOfModules.monoidalCategory (R := O.obj))
+      (PresheafOfModulesOfCommRing.monoidalCategory (R := O.obj))
       (PresheafOfModules.{w} ((Over.forget U).op ⋙ (ringSheaf J O).obj)) _
       (precompMonoidalCategory O U)
       (PresheafOfModules.pushforward₀
         (Over.forget U) (ringSheaf J O).obj) :=
-  inferInstanceAs
-    (PresheafOfModules.pushforward₀OfCommRingCat (Over.forget U) O.obj).Monoidal
+  (inferInstance :
+    (PresheafOfModules.pushforward₀OfCommRingCat.{w} (Over.forget U) O.obj).Monoidal)
 
 section Sheafification
 

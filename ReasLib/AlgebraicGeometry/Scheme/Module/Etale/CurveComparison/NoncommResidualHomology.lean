@@ -51,11 +51,11 @@ instance forget_additive : (forget R Q).Additive where
 
 /-- The actual Q-action is natural on underlying coefficient modules. -/
 def residualAction (q : Q) : forget R Q ⟶ forget R Q where
-  app M := (NoncommCompactModule.forget Rᵐᵒᵖ).map (M.obj.ρ q)
+  app M := (NoncommCompactModule.forget Rᵐᵒᵖ).map (M.obj.ρ q).asHom
   naturality {M N} f := by
     change (NoncommCompactModule.forget Rᵐᵒᵖ).map f.hom.hom ≫
-        (NoncommCompactModule.forget Rᵐᵒᵖ).map (N.obj.ρ q) =
-      (NoncommCompactModule.forget Rᵐᵒᵖ).map (M.obj.ρ q) ≫
+        (NoncommCompactModule.forget Rᵐᵒᵖ).map (N.obj.ρ q).asHom =
+      (NoncommCompactModule.forget Rᵐᵒᵖ).map (M.obj.ρ q).asHom ≫
         (NoncommCompactModule.forget Rᵐᵒᵖ).map f.hom.hom
     simpa only [Functor.map_comp] using
       (congrArg (NoncommCompactModule.forget Rᵐᵒᵖ).map (f.hom.comm q)).symm

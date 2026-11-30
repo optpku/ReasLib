@@ -84,7 +84,7 @@ private theorem isConvex_nonnegative_cubic_penalty (lam : ℝ) (hlam : 0 ≤ lam
     intro t ht
     have ht_nonneg : 0 ≤ t :=
       (mem_effective_domain_nonnegative_cubic_penalty_iff lam t).mp ht
-    rw [nonnegative_cubic_penalty_apply, if_pos ht_nonneg, EReal.coe_mul, EReal.coe_pow]
+    rw [nonnegative_cubic_penalty_apply, ite_eq_left ht_nonneg, EReal.coe_mul, EReal.coe_pow]
     exact EReal.coe_ne_bot _
   refine (is_convex_function_iff_convexOn_toReal hne_bot).2 ?_
   have hconv : ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun t : ℝ ↦ lam * t ^ (3 : ℕ)) := by
@@ -142,7 +142,7 @@ theorem prox_cubic_norm_penalty_eq_piecewise (lam : ℝ) (hlam : 0 < lam) (x : E
       ext u
       rw [prox_nonnegative_cubic_penalty_at_zero lam hlam]
       simp
-    rw [if_pos hx0]
+    rw [ite_eq_left hx0]
     calc
       prox[cubic_norm_penalty lam] x = prox[cubic_norm_penalty lam] (0 : E) := by simp [hx0]
       _ = {(0 : E)} := hprox0

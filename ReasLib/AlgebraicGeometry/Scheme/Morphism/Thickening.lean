@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open CategoryTheory

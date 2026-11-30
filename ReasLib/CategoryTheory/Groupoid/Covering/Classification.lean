@@ -72,25 +72,25 @@ theorem orbitCategoryToConnectedCovering_map_objOfHom (b : B)
     {x : B} (f : b ⟶ x) :
     (((orbitCategoryToConnectedCovering b).map α).hom.left).obj
       (orbitSubgroupCoveringObjOfHom b (H : Subgroup (End b)) f) =
-        orbitSubgroupCoveringObjOfHom b (K : Subgroup (End b)) (γ ≫ f) := by
+        orbitSubgroupCoveringObjOfHom b (K : Subgroup (End b)) (γ.asHom ≫ f) := by
   change
-    (⟨x, Quotient.mk'' (f, α.toFun ((1 : End b) : End b ⧸ H))⟩ :
-      (associatedAction b (End b ⧸ K)).Elements) =
-      ⟨x, Quotient.mk'' (γ ≫ f, ((1 : End b) : End b ⧸ K))⟩
+    (associatedAction b (End b ⧸ K)).elementsMk x
+      (Quotient.mk'' (f, α.toFun ((1 : End b) : End b ⧸ H))) =
+    (associatedAction b (End b ⧸ K)).elementsMk x
+      (Quotient.mk'' (γ.asHom ≫ f, ((1 : End b) : End b ⧸ K)))
   rw [show α.toFun ((1 : End b) : End b ⧸ H) = (γ : End b ⧸ K) from hα]
-  congr 1
+  apply congrArg ((associatedAction b (End b ⧸ K)).elementsMk x)
   apply _root_.Quotient.sound
   change
     MulAction.orbitRel (End b) ((b ⟶ x) × (End b ⧸ K))
-      (f, (γ : End b ⧸ K)) (γ ≫ f, ((1 : End b) : End b ⧸ K))
+      (f, (γ : End b ⧸ K)) (γ.asHom ≫ f, ((1 : End b) : End b ⧸ K))
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_symm]
   refine ⟨γ⁻¹, ?_⟩
   change ((γ⁻¹ : End b) • f, (γ⁻¹ : End b) • (γ : End b ⧸ K)) =
-      (γ ≫ f, ((1 : End b) : End b ⧸ K))
-  ext
-  · change (γ⁻¹ : End b) • f = γ ≫ f
-    rw [orbitCoveringHomMulAction_smul]
-    exact congrArg (fun η : End b ↦ η ≫ f) (inv_inv γ)
+      (γ.asHom ≫ f, ((1 : End b) : End b ⧸ K))
+  apply _root_.Prod.ext
+  · change (γ⁻¹ : End b) • f = γ.asHom ≫ f
+    rw [orbitCoveringHomMulAction_smul, inv_inv]
   · change (((γ⁻¹ : End b) * γ : End b) : End b ⧸ K) = ((1 : End b) : End b ⧸ K)
     simp
 
@@ -101,7 +101,7 @@ covering functor. -/
 -- uniquely determined by their image in `B`, giving the required star bijections.
 theorem orbitCategoryAssociatedAction_elements_isCovering
     (H : O(End b)) :
-    Functor.IsCovering (CategoryOfElements.π (associatedAction b (End b ⧸ H))) := by
+    Functor.IsCovering (Functor.Elements.π (associatedAction b (End b ⧸ H))) := by
   simpa using transitiveAction_elements_isCovering
     (associatedAction b (End b ⧸ H))
     (orbitCategoryAssociatedAction_isTransitive b H)
@@ -131,23 +131,23 @@ private noncomputable def associated_action_to_orbit_morphism
     -- Transport equivariance of `η.app b` through the base-fiber identifications.
     let q := (associatedActionBaseEquiv b (End b ⧸ H)).symm x
     have hq :
-        (associatedAction b (End b ⧸ H)).map g q =
+        (associatedAction b (End b ⧸ H)).map g.asHom q =
           (associatedActionBaseEquiv b (End b ⧸ H)).symm (g • x) := by
       apply (associatedActionBaseEquiv b (End b ⧸ H)).injective
       dsimp only [q]
-      rw [associatedActionBaseEquiv_map, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-    have hnat := congrArg (fun k ↦ k.hom q) (η.naturality g)
+      simp only [associatedActionBaseEquiv_map, Equiv.apply_symm_apply]
+    have hnat := congrArg (fun k ↦ k.hom q) (η.naturality g.asHom)
     calc
       associatedActionBaseEquiv b (End b ⧸ K)
           (η.app b ((associatedActionBaseEquiv b (End b ⧸ H)).symm (g • x))) =
-        associatedActionBaseEquiv b (End b ⧸ K) (η.app b ((associatedAction b (End b ⧸ H)).map g q)) := by
+        associatedActionBaseEquiv b (End b ⧸ K) (η.app b ((associatedAction b (End b ⧸ H)).map g.asHom q)) := by
           rw [← hq]
       _ =
         associatedActionBaseEquiv b (End b ⧸ K)
-          ((associatedAction b (End b ⧸ K)).map g (η.app b q)) := by
+          ((associatedAction b (End b ⧸ K)).map g.asHom (η.app b q)) := by
           exact congrArg (associatedActionBaseEquiv b (End b ⧸ K)) hnat
       _ = g • associatedActionBaseEquiv b (End b ⧸ K) (η.app b q) := by
-          rw [associatedActionBaseEquiv_map]
+          exact associatedActionBaseEquiv_map b (End b ⧸ K) g (η.app b q)
 
 omit [IsConnected B] in
 /-- Passing from orbit morphisms to natural transformations of
@@ -162,8 +162,9 @@ private theorem associatedAction_hom_injective
   apply MulActionHom.ext
   intro x
   have hbase := congrFun (congrArg (fun η ↦ η.app b) hφψ) (Quotient.mk'' (𝟙 b, x))
-  simpa using
-    congrArg (associatedActionBaseEquiv b (End b ⧸ K)) hbase
+  apply (associatedActionBaseEquiv b (End b ⧸ K)).symm.injective
+  simp only [associatedActionBaseEquiv_symm_apply, associatedActionHom_app_mk] at hbase ⊢
+  exact hbase
 
 omit [IsConnected B] in
 /-- Every natural transformation between associated orbit actions comes
@@ -286,7 +287,7 @@ instance orbitCategoryToTransitiveGroupoidAction_isEquivalence :
 identity arrow and the identity coset. -/
 @[expose] def orbitCategoryToConnectedCovering_basepoint (H : O(End b)) :
     ((orbitCategoryToConnectedCovering b).obj H).obj.projection.Fiber b :=
-  ⟨⟨b, Quotient.mk'' (𝟙 b, ((1 : End b) : End b ⧸ H))⟩, rfl⟩
+  ⟨orbitSubgroupCoveringObjOfHom b (H : Subgroup (End b)) (𝟙 b), rfl⟩
 
 omit [IsConnected B] in
 /-- The transported vertex subgroup of a fiber point is its stabilizer for
@@ -299,8 +300,12 @@ private theorem fiber_point_stabilizer_eq_mapVertexGroup_range_end
   rcases x with ⟨e, rfl⟩
   refine (hp.vertexGroupMulAction_basepoint_stabilizer_eq_mapVertexGroup_range e).trans ?_
   ext γ
-  change (∃ δ : End e, p.map δ = γ) ↔ ∃ δ : e ⟶ e, p.map δ = γ
-  rfl
+  change (∃ δ : End e, Functor.mapEnd e p δ = γ) ↔ ∃ δ : e ⟶ e, p.map δ = γ.asHom
+  constructor
+  · rintro ⟨δ, hδ⟩
+    exact ⟨δ.asHom, congrArg End.asHom hδ⟩
+  · rintro ⟨δ, hδ⟩
+    exact ⟨End.of δ, End.ext hδ⟩
 
 omit [IsConnected B] in
 /-- The identity-arrow class of the identity coset has the same stabilizer
@@ -313,7 +318,7 @@ private theorem associatedAction_identity_class_stabilizer_eq_identity_coset_sta
       MulAction.stabilizer (End b) ((1 : End b) : End b ⧸ H) := by
   ext g
   let c : End b ⧸ H := (1 : End b)
-  let q : associatedActionObj b (End b ⧸ H) b := Quotient.mk'' ((1 : End b), c)
+  let q : associatedActionObj b (End b ⧸ H) b := Quotient.mk'' (𝟙 b, c)
   let e := associatedActionBaseEquiv b (End b ⧸ H)
   change (associatedAction b (End b ⧸ H)).map g.asHom q = q ↔ g • c = c
   have hq : e q = c :=
@@ -327,13 +332,13 @@ omit [IsConnected B] in
 /-- Identifying the fiber of the elements projection with the functor value
 identifies stabilizers for the direct endomorphism actions. -/
 private theorem elementsProjectionFiberEquiv_stabilizer_end
-    (T : B ⥤ Type v) (hp : Functor.IsCovering (CategoryOfElements.π T)) (t : T.obj b) :
+    (T : B ⥤ Type v) (hp : Functor.IsCovering (Functor.Elements.π T)) (t : T.obj b) :
     @MulAction.stabilizer _ _ _
       (Functor.vertexGroupMulAction hp.fiberTranslationFunctor b)
       ((elementsProjectionFiberEquiv T b).symm t) =
     @MulAction.stabilizer _ _ _ (Functor.vertexGroupMulAction T b) t := by
   ext g
-  change Functor.IsCovering.fiberTranslationMap hp g _ = _ ↔ T.map g t = t
+  change Functor.IsCovering.fiberTranslationMap hp g.asHom _ = _ ↔ T.map g.asHom t = t
   rw [← (elementsProjectionFiberEquiv T b).injective.eq_iff,
     elementsProjectionFiberEquiv_map, Equiv.apply_symm_apply]
 

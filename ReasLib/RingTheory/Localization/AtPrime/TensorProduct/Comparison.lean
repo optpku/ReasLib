@@ -192,6 +192,8 @@ structure ResidueSquare where
       (algebraMap (Localization.AtPrime pC) Csh) sourceRight
   /-- The left-target residue map is compatible with the named left-target edge. -/
   leftTarget_comm :
+    letI : IsLocalHom (Edge.leftTarget (pB := pB) (pD := pD)) :=
+      Scalars.Edge.leftTarget_isLocalHom (pB := pB) (pD := pD)
     IsLocalRing.ResidueField.Compatible
       (Edge.leftTarget (pB := pB) (pD := pD))
       (algebraMap (Localization.AtPrime pB) Bsh)

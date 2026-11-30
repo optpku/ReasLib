@@ -111,13 +111,13 @@ theorem localized_surjective_of_finite
           intro hpq_le
           apply hpq
           exact Subtype.ext (hpq_le.antisymm (q.2.2 p.2.1 hpq_le))
-        simpa only [SetLike.not_le_iff_exists] using hnle
+        simpa only [IsConcreteLE.not_le_iff_exists] using hnle
       choose a ha_mem ha_not_mem using
         fun p : {p : _root_.minimalPrimes R // p ∈ P} ↦ hchoose p.1 p.2
       let t : R := ∏ p : {p : _root_.minimalPrimes R // p ∈ P}, a p
       have ht_not_mem : t ∉ q.1 := by
         rw [q.2.isPrime.prod_mem_iff]
-        push_neg
+        push Not
         intro p hp
         exact ha_not_mem p
       refine ⟨LocalizedModule.mk (Ideal.Quotient.mk (nilradical R) r) s, ?_⟩

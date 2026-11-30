@@ -41,21 +41,8 @@ theorem fundamentalGroupFunctor_map_id (X : Under (⊤_ TopCat.{u})) :
       FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
         (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X)) =
       MonoidHom.id (FundamentalGroup X.right (underTopBasepoint X)) := by
-    ext γ
-    refine Quotient.inductionOn γ ?_
-    intro p
-    have hmap :=
-      FundamentalGroup.mapOfEq_apply
-        (f := (𝟙 X : X ⟶ X).right.hom)
-        (h := fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))
-        (p := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
-    change
-      FundamentalGroup.mapOfEq (𝟙 X : X ⟶ X).right.hom
-          (fundamentalGroupFunctorMap_basepoint (𝟙 X : X ⟶ X))
-          (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) =
-        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)
-    rw [hmap]
-    rfl
+    exact (FundamentalGroup.mapOfEq_rfl (f := ContinuousMap.id X.right)
+      (underTopBasepoint X)).symm.trans (fundamentalGroupMap_id (underTopBasepoint X))
   -- Convert the equality of group homomorphisms into equality in `GrpCat`.
   simpa using congrArg GrpCat.ofHom hhom
 
@@ -75,22 +62,8 @@ theorem fundamentalGroupFunctor_map_comp {X Y Z : Under (⊤_ TopCat.{u})} (f : 
         (fundamentalGroupFunctorMap_basepoint (f ≫ g)) =
       (FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g)).comp
         (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)) := by
-    ext γ
-    refine Quotient.inductionOn γ ?_
-    intro p
-    change
-      FundamentalGroup.mapOfEq (f ≫ g).right.hom (fundamentalGroupFunctorMap_basepoint (f ≫ g))
-          (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) =
-        ((FundamentalGroup.mapOfEq g.right.hom (fundamentalGroupFunctorMap_basepoint g)).comp
-          (FundamentalGroup.mapOfEq f.right.hom (fundamentalGroupFunctorMap_basepoint f)))
-            (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
-    simp only [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_apply]
-    change
-      ((Path.Homotopic.Quotient.mk p).map (g.right.hom.comp f.right.hom)).cast _ _ =
-        ((((Path.Homotopic.Quotient.mk p).map f.right.hom).cast _ _).map g.right.hom).cast _ _
-    simp only [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_cast,
-      Path.Homotopic.Quotient.cast_cast]
-    rfl
+    exact FundamentalGroup.mapOfEq_comp f.right.hom g.right.hom
+      (fundamentalGroupFunctorMap_basepoint f) (fundamentalGroupFunctorMap_basepoint g)
   -- Convert the equality of underlying homomorphisms into equality in `GrpCat`.
   simpa using congrArg GrpCat.ofHom hhom
 

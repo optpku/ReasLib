@@ -63,7 +63,7 @@ def geometricBrownianStrongSolutionOperator (α β : ℝ) : StrongSolutionOperat
     let mNoise := EuclideanPathSpace.prefixMeasurableSpace 1 t
     let mInput := MeasurableSpace.prod (inferInstance : MeasurableSpace (Fin 1 → ℝ)) mNoise
     rw [← measurable_iff_comap_le]
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     have hs_eval : Measurable[mNoise] (fun w : EuclideanPathSpace 1 ↦ w s) := by
       refine Measurable.of_comap_le ?_
       change MeasurableSpace.comap (fun w : EuclideanPathSpace 1 ↦ w s) inferInstance ≤

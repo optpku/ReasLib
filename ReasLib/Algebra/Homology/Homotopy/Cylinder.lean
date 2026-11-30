@@ -106,13 +106,19 @@ noncomputable def map {A B : HomologicalComplex C c} (f : A ⟶ B) :
 @[simp, stacks 01A2 "identity cylinder map"]
 theorem map.id (A : HomologicalComplex C c) :
     map (𝟙 A) = 𝟙 A.cylinder := by
-  simp only [map, arrowMap.id, homotopyCofiber.mapArrowHom_id]
+  simp only [map, arrowMap.id]
+  exact homotopyCofiber.mapArrowHom_id (biprod.lift (𝟙 A) (-𝟙 A))
+    (ComplexShape.HasIncoming.rightTotal (c := c))
 
 /-- Cylinder maps respect composition. -/
 @[stacks 01A2 "composition of cylinder maps"]
 theorem map.comp {A B D : HomologicalComplex C c} (f : A ⟶ B) (g : B ⟶ D) :
     map (f ≫ g) = map f ≫ map g := by
-  simp only [map, arrowMap.comp, homotopyCofiber.mapArrowHom_comp]
+  simp only [map, arrowMap.comp]
+  exact homotopyCofiber.mapArrowHom_comp
+    (biprod.lift (𝟙 A) (-𝟙 A)) (biprod.lift (𝟙 B) (-𝟙 B))
+    (biprod.lift (𝟙 D) (-𝟙 D)) (ComplexShape.HasIncoming.rightTotal (c := c))
+    (arrowMap f) (arrowMap g)
 
 /-- The cylinder construction as an endofunctor on homological complexes. -/
 @[stacks 01A2]

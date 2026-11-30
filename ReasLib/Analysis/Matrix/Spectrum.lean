@@ -59,7 +59,7 @@ theorem toReal_spectralRadius_eq_iSup_abs_eigenvalues
     {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) :
     (spectralRadius ℝ A).toReal = ⨆ i : ι, |hA.eigenvalues i| := by
-  rw [spectralRadius, hA.spectrum_real_eq_range_eigenvalues, iSup_range]
+  rw [spectralRadius_eq_of_unital, hA.spectrum_real_eq_range_eigenvalues, iSup_range]
   rw [ENNReal.toReal_iSup]
   · simp [Real.norm_eq_abs]
   · intro i

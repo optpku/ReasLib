@@ -108,7 +108,7 @@ theorem distance_prox_candidate_eq_piecewise_target
   · have hmax : max ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ lam = ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ := by
       rw [hpdist, max_eq_left (le_of_lt hlt)]
     -- On the active branch, the shrinkage point is the affine interpolation from `x` to `metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x`.
-    rw [if_pos hlt, hmax, hpdist, AffineMap.lineMap_apply_module]
+    rw [ite_eq_left hlt, hmax, hpdist, AffineMap.lineMap_apply_module]
     rw [smul_sub]
     module
   · have hdist_le : infDist x C ≤ lam := le_of_not_gt hlt
@@ -125,12 +125,12 @@ theorem distance_prox_candidate_eq_piecewise_target
         simpa using
           metricProjection_eq_along_projection_ray
             C hC_nonempty hC_complete hC_convex x 0 le_rfl
-      rw [if_neg hlt]
+      rw [ite_eq_right hlt]
       rw [hmax, hlam_zero]
       rw [hx_eq_proj, hproj_fix, sub_self, smul_zero, add_zero]
     · have hcoeff_zero : 1 - lam / max ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ lam = 0 := by
         rw [hmax, div_self hlam_zero, sub_self]
-      rw [if_neg hlt]
+      rw [ite_eq_right hlt]
       simp [hcoeff_zero]
 
 /-- The proximal mapping of the distance penalty to a nonempty complete convex set is the singleton given by the canonical piecewise projection formula. -/

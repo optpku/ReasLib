@@ -45,7 +45,7 @@ private theorem extendScalars_map_exact (σ : R →+* S) (hσ : σ.Flat)
 private theorem extendScalars_exact (σ : R →+* S) (hσ : σ.Flat) :
     exactFunctor (ModuleCat.{v} R) (ModuleCat.{max uS v} S)
       (ModuleCat.extendScalars.{uR, uS, v} σ) :=
-  ((Functor.exact_tfae (ModuleCat.extendScalars.{uR, uS, v} σ)).out 1 3).mp
+  ((Functor.exact_tfae (ModuleCat.extendScalars.{uR, uS, v} σ)).out 2 4).mp
     (extendScalars_map_exact σ hσ)
 
 end Availability

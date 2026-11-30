@@ -70,7 +70,7 @@ private lemma map_condExp_le_lowerCondExp_on_interior
     {ℱ : MeasurableSpace Ω} {I : Set ℝ} {X : Ω → ℝ} {φ : ℝ → ℝ} (hℱ : ℱ ≤ mΩ)
     (hX : Integrable X P) (hXI : ∀ᵐ ω ∂P, X ω ∈ I)
     {g : ℕ → interior I → ℝ} (hg : ∀ n, g n ∈ ConvexOn.interiorSupportingLines I φ)
-    (hgSup : (⨆ n, g n) = Set.restrict (interior I) φ) :
+    (hgSup : (⨆ n, g n) = Set.domRestrict (interior I) φ) :
     (fun ω ↦ (φ (P[X | ℱ] ω) : EReal)) ≤ᵐ[P.restrict {ω | P[X | ℱ] ω ∈ interior I}]
       lowerCondExp P ℱ (φ ∘ X) := by
   let Y : Ω → ℝ := P[X | ℱ]
@@ -132,7 +132,9 @@ private lemma map_condExp_le_lowerCondExp_on_interior
   let fE : ℕ → EReal := fun n ↦ (f n : EReal)
   have hconv : Filter.Tendsto (fun n ↦ partialSups f n) Filter.atTop (nhds (φ xω)) := by
     have hxSup : (⨆ n, g n xω) = φ xω := by
-      simpa using congrFun hgSup xω
+      have hx := congrFun hgSup xω
+      change (⨆ n, g n) xω = φ xω at hx
+      simpa using hx
     have hlim :
         Filter.Tendsto (fun n ↦ partialSups f n) Filter.atTop (nhds (⨆ n, partialSups f n)) :=
       tendsto_atTop_ciSup (partialSups_monotone f) ((bddAbove_range_partialSups).2 hx_bdd)

@@ -197,10 +197,10 @@ lemma normalizedCosine_transpose_mul_self_apply (n : ℕ) (hn : n ≠ 0) (j k : 
           by_cases hjk : j = k
           · have : (2 / (n : ℝ)) * ((n : ℝ) / 2) = 1 := by
               field_simp [hnR]
-            rw [if_pos hjk, this]
+            rw [ite_eq_left hjk, this]
             rw [Matrix.one_apply]
             simp [hjk]
-          · rw [if_neg hjk]
+          · rw [ite_eq_right hjk]
             rw [Matrix.one_apply]
             simp [hjk]
 

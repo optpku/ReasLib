@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Cover.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Refinements of étale covers
 

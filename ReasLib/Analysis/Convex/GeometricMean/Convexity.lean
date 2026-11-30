@@ -36,9 +36,9 @@ lemma effectiveDomain_negativeGeometricMean {n : Nat} :
   classical
   rw [effectiveDomain_eq]
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_univ, true_and]
+  simp only [Set.mem_ofPred_eq, Set.mem_univ, true_and]
   by_cases hx : ∀ i, 0 ≤ x i
-  · rw [if_pos hx, ← EReal.coe_neg]
+  · rw [ite_eq_left hx, ← EReal.coe_neg]
     exact ⟨fun _ => hx, fun _ => EReal.coe_lt_top _⟩
   · simp [hx]
 
@@ -66,5 +66,7 @@ lemma convexFunction_negativeGeometricMean {n : Nat} :
       rw [hC, hgconst]
       exact convexOn_const _ convex_univ
     · exact convexOn_negGeomMean_nonneg hzero
-  simpa only [ConvexFunction, C, g, Set.mem_setOf_eq, EReal.coe_neg] using
-    (convexFunctionOn_univ_if_top (C := C) (g := g) hg)
+  change ConvexFunctionOn Set.univ _
+  convert convexFunctionOn_univ_if_top (C := C) (g := g) hg using 1
+  funext x
+  by_cases hx : ∀ i, 0 ≤ x i <;> simp [C, g, hx, EReal.coe_neg]

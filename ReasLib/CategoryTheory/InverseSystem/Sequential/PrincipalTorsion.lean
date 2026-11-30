@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.Data.PNat.Order
+public import Mathlib.Order.SuccPred.PNat
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 import Mathlib.Tactic.CrossRefAttribute
 

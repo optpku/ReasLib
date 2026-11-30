@@ -6,7 +6,7 @@ Authors: Chenyi Li
 
 module
 public import ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer
-public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Data.EReal.Basic
 public section
 open Set Filter Topology

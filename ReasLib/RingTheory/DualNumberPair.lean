@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory

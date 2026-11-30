@@ -73,7 +73,8 @@ theorem kernelSection_memLp_ae
     simpa using MeasureTheory.Integrable.prod_right_ae hk_sq
   -- The product `AEStronglyMeasurable` hypothesis also descends to almost every section.
   have h_section_ae : ∀ᵐ x ∂μ, MeasureTheory.AEStronglyMeasurable (fun y ↦ k x y) μ := by
-    simpa using MeasureTheory.AEStronglyMeasurable.prodMk_left (μ := μ) (ν := μ) h_kernel.1
+    simpa using MeasureTheory.AEStronglyMeasurable.prodMk_left (μ := μ) (ν := μ)
+      h_kernel.aestronglyMeasurable
   filter_upwards [h_section_sq, h_section_ae] with x hx_sq hx_ae
   rw [MeasureTheory.memLp_two_iff_integrable_sq hx_ae]
   exact hx_sq
@@ -155,7 +156,7 @@ theorem kernelFunction_memLp
   have h_integrand_ae :
       MeasureTheory.AEStronglyMeasurable
         (fun z : Ω × Ω ↦ k z.1 z.2 * f z.2) (MeasureTheory.Measure.prod μ μ) := by
-    exact h_kernel.1.mul ((MeasureTheory.Lp.memLp f).1.comp_snd)
+    exact h_kernel.aestronglyMeasurable.mul (MeasureTheory.Lp.aestronglyMeasurable f).comp_snd
   have h_kernelFunction_ae :
       MeasureTheory.AEStronglyMeasurable (kernelFunction μ k f) μ := by
     change MeasureTheory.AEStronglyMeasurable (fun x ↦ ∫ y, k x y * f y ∂μ) μ
@@ -164,7 +165,7 @@ theorem kernelFunction_memLp
   -- Integrating the squared-kernel sections gives the integrable majorant from the pointwise bound.
   have hk_sq : MeasureTheory.Integrable (fun z : Ω × Ω ↦ (k z.1 z.2) ^ (2 : ℕ))
       (MeasureTheory.Measure.prod μ μ) := by
-    exact (MeasureTheory.memLp_two_iff_integrable_sq h_kernel.1).1 h_kernel
+    exact h_kernel.integrable_sq
   have h_section_energy :
       MeasureTheory.Integrable (fun x ↦ ∫ y, (k x y) ^ (2 : ℕ) ∂μ) μ := by
     simpa using MeasureTheory.Integrable.integral_prod_left hk_sq
@@ -292,7 +293,7 @@ private theorem kernelFunction_toLp_norm_le
     ∫ z : Ω × Ω, (k z.1 z.2) ^ (2 : ℕ) ∂(MeasureTheory.Measure.prod μ μ)
   have hk_sq : MeasureTheory.Integrable (fun z : Ω × Ω ↦ (k z.1 z.2) ^ (2 : ℕ))
       (MeasureTheory.Measure.prod μ μ) := by
-    exact (MeasureTheory.memLp_two_iff_integrable_sq h_kernel.1).1 h_kernel
+    exact h_kernel.integrable_sq
   have hTf_sq_int : MeasureTheory.Integrable (fun x ↦ (Tf x) ^ (2 : ℕ)) μ := by
     have hTf_memLp : MeasureTheory.MemLp (fun x ↦ Tf x) 2 μ := MeasureTheory.Lp.memLp Tf
     rw [MeasureTheory.memLp_two_iff_integrable_sq (MeasureTheory.Lp.aestronglyMeasurable Tf)]

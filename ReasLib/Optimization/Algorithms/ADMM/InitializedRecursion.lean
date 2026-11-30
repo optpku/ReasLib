@@ -38,7 +38,7 @@ theorem initialized_resolvent_identity (α : ℝ) (q η w : ℕ → E)
       (fun j ↦ discountedOutputs α q η j 0 - discountedOutputs α q η j 1) =
         (fun j ↦ α ^ (j + 1) • (w (j + 1) - w j)) := by
     funext j
-    simp only [discountedOutputs, Fin.isValue, if_true, one_ne_zero, if_false]
+    simp only [discountedOutputs, Fin.isValue, ite_true, one_ne_zero, ite_false]
     rw [← smul_sub, hrec j]
     module
   rw [hdiff]
@@ -67,7 +67,7 @@ theorem initializedInputs_feedback (α γ : ℝ) (q η w : ℕ → E)
       feedbackOperator α γ (discountedOutputs α q η) k 1
     rw [initialForcing_second, feedbackOperator_second,
       initialized_resolvent_identity α q η w hrec]
-    simp only [discountedOutputs, Fin.isValue, if_true]
+    simp only [discountedOutputs, Fin.isValue, ite_true]
     module
 
 /-- Reconstruct discounted multiplier memory by adding the difference of the two output
@@ -98,7 +98,7 @@ theorem reconstructedMemory_identity (α : ℝ) (q η w : ℕ → E)
         discountedOutputs α q η j 1) k + ReasLib.geometricTail α (w 0) k =
       α ^ (k + 1) • w (k + 1) := by
   rw [initialized_resolvent_identity α q η w hrec, hrec]
-  simp only [discountedOutputs, ReasLib.geometricTail, Fin.isValue, if_true, one_ne_zero, if_false]
+  simp only [discountedOutputs, ReasLib.geometricTail, Fin.isValue, ite_true, one_ne_zero, ite_false]
   module
 
 end ADMM.UnitCircle.Causal

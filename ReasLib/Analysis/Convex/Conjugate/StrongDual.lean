@@ -166,7 +166,7 @@ theorem conjugateFunctionStrongDual_closedConvex (f : E → EReal) :
           is_convex_function_pointwise_add
             (by
               rw [is_convex_function_iff_convex_real_epigraph]
-              simpa [Set.setOf_and, Set.mem_univ] using
+              simpa [Set.ofPred_and, Set.mem_univ] using
                 (show Convex ℝ {p : StrongDual ℝ E × ℝ | p.1 ∈ Set.univ ∧ p.1 x ≤ p.2} from
                   (LinearMap.convexOn ((ContinuousLinearMap.apply ℝ ℝ x).toLinearMap)
                     convex_univ).convex_epigraph))

@@ -33,14 +33,17 @@ def homOnLocallyNoetherian {S : Scheme.{u}} (X : AlgebraicSpace S) :
     apply ConcreteCategory.hom_ext
     intro f
     change yoneda.map (𝟙 V.unop.obj) ≫ f = f
-    rw [yoneda.map_id, Category.id_comp]
+    rw [yoneda.map_id]
+    exact Category.id_comp (show yoneda.obj V.unop.obj ⟶ X.functorOfPoints from f)
   map_comp := by
     intro V1 V2 V3 φ ψ
     apply ConcreteCategory.hom_ext
     intro f
     change yoneda.map (ψ.unop.hom ≫ φ.unop.hom) ≫ f =
       yoneda.map ψ.unop.hom ≫ (yoneda.map φ.unop.hom ≫ f)
-    rw [yoneda.map_comp, Category.assoc]
+    rw [yoneda.map_comp]
+    exact Category.assoc (yoneda.map ψ.unop.hom) (yoneda.map φ.unop.hom)
+      (show yoneda.obj V1.unop.obj ⟶ X.functorOfPoints from f)
 
 /-- The object map of `homOnLocallyNoetherian X` is `Mor_S(V, X)`. -/
 theorem homOnLocallyNoetherian_obj {S : Scheme.{u}} (X : AlgebraicSpace S)

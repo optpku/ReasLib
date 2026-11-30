@@ -52,9 +52,12 @@ def linearCombination {k : Type u} [CommRing k] {n : ℕ}
 /-- The coefficient of `X j` in `linearCombination t i` is the coordinate `t j i`. -/
 theorem linearCombination_apply {k : Type u} [CommRing k] {n : ℕ}
     (t : Fin 3 → (Fin (n + 1) → k)) (i : Fin (n + 1)) (j : Fin 3) :
-    coeff (Finsupp.single j 1) (linearCombination t i) = t j i := by
+    (linearCombination t i).coeff (Finsupp.single j 1) = t j i := by
   classical
-  simp [linearCombination, coeff_sum, coeff_X, Finsupp.single_left_inj]
+  rw [linearCombination, coeff_sum, Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
+  · simp
+  · intro l _ hl
+    simp [coeff_X, Finsupp.single_left_inj, hl]
 
 /-- The pullback of `F` along `X i ↦ linearCombination t i`, i.e. the polynomial
 `F(λ • t 0 + μ • t 1 + ν • t 2)` in `MvPolynomial (Fin 3) k`. -/
@@ -99,17 +102,18 @@ theorem SatisfiesStar_iff_coeff {k : Type u} [CommRing k] {n : ℕ}
     {F : MvPolynomial (Fin (n + 1)) k} (hF : F.IsHomogeneous 3)
     (t : Fin 3 → (Fin (n + 1) → k)) :
     SatisfiesStar F t ↔
-      ∀ d : Fin 3 →₀ ℕ, Finsupp.degree d = 3 → coeff d (restriction F t) = 0 := by
+      ∀ d : Fin 3 →₀ ℕ, Finsupp.degree d = 3 → (restriction F t).coeff d = 0 := by
   constructor
   · intro h d _
-    show coeff d (restriction F t) = 0
-    rw [show restriction F t = 0 from h, coeff_zero]
+    simp [show restriction F t = 0 from h]
   · intro h
     change restriction F t = 0
-    ext d
+    apply MvPolynomial.ext
+    intro d
+    change (restriction F t).coeff d = 0
     by_cases hd : Finsupp.degree d = 3
-    · simpa using h d hd
-    · simpa using (restriction_isHomogeneous hF t).coeff_eq_zero hd
+    · exact h d hd
+    · exact (restriction_isHomogeneous hF t).coeff_eq_zero hd
 
 /-- A polynomial with zero restriction evaluates to zero at every vector in the
 span of the triple. -/
@@ -192,7 +196,7 @@ private theorem linearIndependent_iff_exists_minor {K : Type*} [Field K] {m n : 
       change LinearIndependent K ((A.col ∘ a) ∘ (Fintype.equivFinOfCardEq hcard).symm)
       exact hli.comp _ (Equiv.injective _)
     exact ((Matrix.isUnit_iff_isUnit_det _).mp
-      (Matrix.linearIndependent_cols_iff_isUnit.mp hcol)).ne_zero
+      (Matrix.linearIndependent_col_iff_isUnit.mp hcol)).ne_zero
   · rintro ⟨e, he⟩
     apply LinearIndependent.of_comp (LinearMap.funLeft K K e)
     exact Matrix.linearIndependent_rows_of_det_ne_zero he

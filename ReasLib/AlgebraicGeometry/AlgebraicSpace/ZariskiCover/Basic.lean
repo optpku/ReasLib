@@ -128,7 +128,7 @@ def id {S : Scheme.{u}} (F : AlgebraicSpace S) : ZariskiCover.{u} F where
     change ((Sigma.ι (fun _ : PUnit.{u + 1} ↦ F.functorOfPoints) PUnit.unit ≫
       Sigma.desc (fun _ ↦ 𝟙 F.functorOfPoints)).app T) x = x
     exact ConcreteCategory.congr_hom (NatTrans.congr_app
-      (Sigma.ι_desc (fun _ : PUnit.{u + 1} ↦ 𝟙 F.functorOfPoints) PUnit.unit) T) x
+      (Sigma.ι_comp_desc (fun _ : PUnit.{u + 1} ↦ 𝟙 F.functorOfPoints) PUnit.unit) T) x
 
 /-- The unique component of the identity Zariski covering is the identity morphism. -/
 @[simp]
@@ -139,26 +139,29 @@ theorem id_f {S : Scheme.{u}} (F : AlgebraicSpace S) (i : PUnit.{u + 1}) :
 Zariski open cover of `T`. -/
 def pullbackOpenCover {S : Scheme.{u}} {F : AlgebraicSpace S} (𝒰 : ZariskiCover F)
     {T : Over S} (a : yoneda.obj T ⟶ F.functorOfPoints) :
-    Scheme.OpenCover T.left :=
+    Scheme.OpenCover.{v} T.left :=
   Scheme.Cover.mkOfCovers 𝒰.I₀
     (fun i ↦ ((𝒰.isOpenImmersion i).presheaf.rep.pullback a).left)
     (fun i ↦ ((𝒰.isOpenImmersion i).presheaf.rep.snd a).left) (by
       letI := 𝒰.small
-      letI : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.LocallyOfFinitePresentation :
-          MorphismProperty Scheme.{u}) :=
-        { toContainsIdentities := ⟨fun _ ↦ inferInstance⟩
-          toIsStableUnderComposition := inferInstance }
-      have hs : Sieve.overEquiv T (Presheaf.imageSieve 𝒰.coverSheafHom (yonedaEquiv a)) ∈
-          Scheme.grothendieckTopology
-            (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) T.left :=
+      let R := Sieve.overEquiv T (Presheaf.imageSieve 𝒰.coverSheafHom (yonedaEquiv a))
+      have hs : R ∈ Scheme.fppfTopology T.left :=
         𝒰.covers.imageSieve_mem (yonedaEquiv a)
-      obtain ⟨𝒱, h𝒱⟩ := Scheme.mem_grothendieckTopology_iff.mp hs
+      have hle : Scheme.fppfPrecoverage.{u} ≤ Scheme.jointlySurjectivePrecoverage := by
+        rw [Scheme.fppfPrecoverage, Scheme.precoverage]
+        exact inf_le_left
+      have hs' : R ∈ Scheme.jointlySurjectivePrecoverage.toGrothendieck T.left :=
+        (GrothendieckTopology.le_def.mp (Precoverage.toGrothendieck_mono hle)) T.left hs
+      obtain ⟨P, hP, hPR⟩ := (Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition
+        (J := Scheme.jointlySurjectivePrecoverage)).mp hs'
       intro x
-      obtain ⟨j, y, hy⟩ := 𝒱.exists_eq x
-      let U : Over S := Over.mk (𝒱.f j ≫ T.hom)
-      let g : U ⟶ T := Over.homMk (𝒱.f j)
+      obtain ⟨V, f, hf, y, hy⟩ :=
+        (Presieve.mem_comap_jointlySurjectivePrecoverage_iff Scheme.forget).mp hP x
+      change f y = x at hy
+      let U : Over S := Over.mk (f ≫ T.hom)
+      let g : U ⟶ T := Over.homMk f
       have hg : Presheaf.imageSieve 𝒰.coverSheafHom (yonedaEquiv a) g :=
-        (Sieve.overEquiv_iff _ _).mp (h𝒱 _ _ ⟨j⟩)
+        (Sieve.overEquiv_iff _ f).mp (hPR V f hf)
       obtain ⟨w, hw⟩ := hg
       obtain ⟨⟨i⟩, t, ht⟩ := Types.jointly_surjective_of_isColimit
         (isColimitOfPreserves ((evaluation _ _).obj (Opposite.op U))
@@ -167,13 +170,21 @@ def pullbackOpenCover {S : Scheme.{u}} {F : AlgebraicSpace S} (𝒰 : ZariskiCov
           F.functorOfPoints.map g.op (yonedaEquiv a) := by
         rw [← ht] at hw
         exact (ConcreteCategory.congr_hom (NatTrans.congr_app
-          (Sigma.ι_desc (f := fun i ↦ (𝒰.X i).functorOfPoints) (P := F.functorOfPoints) 𝒰.f i)
+          (Sigma.ι_comp_desc (f := fun i ↦ (𝒰.X i).functorOfPoints) (P := F.functorOfPoints) 𝒰.f i)
             (Opposite.op U)) t).symm.trans hw
       have hfac : (yonedaEquiv.symm t : yoneda.obj U ⟶ (𝒰.X i).functorOfPoints) ≫ 𝒰.f i =
           yoneda.map g ≫ a := by
         apply yonedaEquiv.injective
-        rw [yonedaEquiv_comp, Equiv.apply_symm_apply, ← yonedaEquiv_naturality]
-        exact hw'
+        let e : (yoneda.obj U ⟶ (𝒰.X i).functorOfPoints) ≃
+            (𝒰.X i).functorOfPoints.obj (Opposite.op U) := yonedaEquiv
+        calc
+          yonedaEquiv (e.symm t ≫ 𝒰.f i) =
+              (𝒰.f i).app (Opposite.op U) (e (e.symm t)) :=
+            yonedaEquiv_comp (e.symm t) (𝒰.f i)
+          _ = (𝒰.f i).app (Opposite.op U) t :=
+            congrArg (fun x ↦ (𝒰.f i).app (Opposite.op U) x) (e.apply_symm_apply t)
+          _ = F.functorOfPoints.map g.op (yonedaEquiv a) := hw'
+          _ = yonedaEquiv (yoneda.map g ≫ a) := yonedaEquiv_naturality a g
       let l := (𝒰.isOpenImmersion i).presheaf.rep.lift (g := a) (yonedaEquiv.symm t) g hfac
       refine ⟨i, l.left y, ?_⟩
       have hl : l ≫ (𝒰.isOpenImmersion i).presheaf.rep.snd a = g :=

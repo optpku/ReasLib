@@ -6,6 +6,8 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Tactic
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 open MeasureTheory
@@ -94,7 +96,7 @@ private lemma killedFirstEntranceEvent_measurable
     -- this set is a countable union of measurable coordinate preimages.
     have hEq : {ω | τ ω ≤ k} = ⋃ j, ⋃ _ : j ∈ Set.Icc 1 k, X j ⁻¹' A := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_Icc, exists_prop]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_Icc, exists_prop]
       exact hittingAfter_le_iff (u := X) (s := A) (n := 1) (ω := ω) (i := k)
     simpa [hEq] using MeasurableSet.iUnion fun j =>
       MeasurableSet.iUnion fun _ =>
@@ -124,15 +126,15 @@ private lemma killedFirstEntranceEvent_measurable
             have hnot_top : ((n : ℕ∞) + 1) ≠ ⊤ := by
               intro h
               cases h
-            exact hnot_top (by simpa [Set.mem_setOf_eq, htop] using hω.1)
+            exact hnot_top (by simpa [Set.mem_ofPred_eq, htop] using hω.1)
           · lift τ ω to ℕ using htop with m hm
             have hm_le : m ≤ n + 1 := by
               have hm_le' : ((m : ℕ) : ℕ∞) ≤ n + 1 := by
-                simpa [Set.mem_setOf_eq, hm] using hω.1
+                simpa [Set.mem_ofPred_eq, hm] using hω.1
               exact_mod_cast hm_le'
             have hm_nle : ¬ m ≤ n := by
               have hm_nle' : ¬ (((m : ℕ) : ℕ∞) ≤ n) := by
-                simpa [Set.mem_setOf_eq, hm] using hω.2
+                simpa [Set.mem_ofPred_eq, hm] using hω.2
               exact_mod_cast hm_nle'
             have hm_eq : m = n + 1 := by omega
             simpa [hm_eq] using hm.symm

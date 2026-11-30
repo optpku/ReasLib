@@ -377,7 +377,7 @@ theorem localizedUpdateConditionalBound_apply_run
       localizedPreBatchState_of_mem run X initial_mem h_region k omega homega,
       Sum.elim_inr, Set.indicator_of_mem homega]
     rw [actualActivePreBatchState_coe, actualPreBatchData_rawEstimate,
-      if_neg (ne_of_gt hk), actualPreBatchData_previous,
+      ite_eq_right (ne_of_gt hk), actualPreBatchData_previous,
       actualPreBatchData_current]
   · simp only [localizedUpdateConditionalBound,
       localizedPreBatchState_of_not_mem run X initial_mem h_region k omega homega,

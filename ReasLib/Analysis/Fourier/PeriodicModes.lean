@@ -41,7 +41,7 @@ lemma inner_mode_mode
       if m = n then (1 : ℂ) else 0 := by
   by_cases hmn : m = n
   · subst hmn
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold periodicInnerProduct
     have hInt :
         (∫ x in Set.Icc (0 : ℝ) 1,
@@ -109,7 +109,7 @@ lemma inner_mode_mode
     have hExpCoeff :
         Complex.exp ((((m - n : ℤ) : ℂ) * (2 * Real.pi * Complex.I))) = 1 :=
       Complex.exp_int_mul_two_pi_mul_I (m - n)
-    simp only [if_neg hmn, Complex.ofReal_one, Complex.ofReal_zero, mul_one, mul_zero,
+    simp only [ite_eq_right hmn, Complex.ofReal_one, Complex.ofReal_zero, mul_one, mul_zero,
       Complex.exp_zero, hExpCoeff, sub_self, zero_div]
 
 /-- Every Fourier mode has `L^2` norm squared equal to `1`. -/
@@ -157,7 +157,7 @@ lemma inner_sumModes_mode_of_lt
       have hMode :
           periodicInnerProduct (mode (n + 1))
             (mode k) = 0 := by
-        rw [inner_mode_mode, if_neg hNe]
+        rw [inner_mode_mode, ite_eq_right hNe]
       calc
         periodicInnerProduct (sumModes (n + 1)) (mode k)
             = periodicInnerProduct
@@ -194,7 +194,7 @@ lemma inner_mode_zero_sumModes
       have hMode :
           periodicInnerProduct (mode 0)
             (mode (n + 1)) = 0 := by
-        rw [inner_mode_mode, if_neg hNe]
+        rw [inner_mode_mode, ite_eq_right hNe]
       calc
         periodicInnerProduct (mode 0) (sumModes (n + 1))
             = periodicInnerProduct (mode 0)

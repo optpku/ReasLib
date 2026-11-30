@@ -60,7 +60,7 @@ supremum of the raw-defect radius range. -/
 private theorem localRawDefectEnvelope_eq_sSup
     (raw : ℝ → ℝ → Y) {cutoff bound x : ℝ} (hx : x < cutoff) :
     localRawDefectEnvelope raw cutoff bound x = sSup (rawDefectRadiusRange raw x) := by
-  rw [localRawDefectEnvelope, if_pos hx]
+  rw [localRawDefectEnvelope, ite_eq_left hx]
 
 /-- Supporting fact: the capped local raw-defect envelope is nonnegative at
 every nonnegative radius. -/
@@ -78,7 +78,7 @@ private theorem localRawDefectEnvelope_nonneg
     refine ⟨0, 0, ?_, ?_⟩
     · simpa only [norm_zero] using hx
     · rw [hzero, norm_zero]
-  · rw [localRawDefectEnvelope, if_neg hx_cutoff]
+  · rw [localRawDefectEnvelope, ite_eq_right hx_cutoff]
     exact hbound_nonneg
 
 /-- Supporting fact: on its certified radius, the capped local raw-defect
@@ -114,11 +114,11 @@ private theorem localRawDefectEnvelope_mono
     exact ⟨u, h, hh.trans hxy, rfl⟩
   · have hy_envelope :
         localRawDefectEnvelope raw cutoff bound y = bound := by
-      rw [localRawDefectEnvelope, if_neg hy]
+      rw [localRawDefectEnvelope, ite_eq_right hy]
     rw [hy_envelope]
     by_cases hx : x < cutoff
     · exact localRawDefectEnvelope_le_bound hzero hx_nonneg hx hbound
-    · rw [localRawDefectEnvelope, if_neg hx]
+    · rw [localRawDefectEnvelope, ite_eq_right hx]
 
 /-- Supporting fact: every sufficiently local raw-defect norm is bounded by
 the capped envelope at the norm of its increment. -/

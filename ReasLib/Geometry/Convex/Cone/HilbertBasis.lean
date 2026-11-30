@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
 @[expose] public section

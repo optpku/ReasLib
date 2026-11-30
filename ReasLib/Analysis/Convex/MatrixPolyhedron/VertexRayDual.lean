@@ -277,8 +277,8 @@ lemma liftedVertexRay_vertexRow_eval
         (finSumFinEquiv (Sum.inl i)) =
       (α ᵥ* V) i - β := by
   -- Expand the `i`-th lifted vertex row and evaluate it on the homogenized signed pair.
-  simp [lifted_vertex_ray_matrix, Matrix.mulVec, dotProduct, Matrix.vecMul, Fin.sum_univ_castSucc,
-    sub_eq_add_neg, add_comm, mul_comm]
+  simp [lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply, Matrix.mulVec, dotProduct,
+    Matrix.vecMul, Fin.sum_univ_castSucc, sub_eq_add_neg, add_comm, mul_comm]
 
 /-- The ray rows of the transposed lifted matrix evaluate
 `Fin.snoc α (-β)` as the inequalities `α ᵥ* R ≤ 0`. -/
@@ -293,8 +293,8 @@ lemma liftedVertexRay_rayRow_eval
         (finSumFinEquiv (Sum.inr j)) =
       (α ᵥ* R) j := by
   -- Expand the `j`-th lifted ray row; its last coordinate is zero, so no `β` term appears.
-  simp [lifted_vertex_ray_matrix, Matrix.mulVec, dotProduct, Matrix.vecMul, Fin.sum_univ_castSucc,
-    add_comm, mul_comm]
+  simp [lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply, Matrix.mulVec, dotProduct,
+    Matrix.vecMul, Fin.sum_univ_castSucc, add_comm, mul_comm]
 
 /-- A lifted vertex row is active at `Fin.snoc α (-β)` exactly when the
 corresponding listed vertex is tight for `α · x ≤ β`. -/
@@ -335,7 +335,7 @@ lemma liftedVertexRay_vertexRow_last
     (i : Fin p) :
     ((lifted_vertex_ray_matrix Vᵀ Rᵀ).transpose (finSumFinEquiv (Sum.inl i))) (Fin.last n) = 1 := by
   -- Unfold the lifted matrix only at the last coordinate of the chosen vertex row.
-  simp [lifted_vertex_ray_matrix, Fin.lastCases]
+  simp [lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply]
 
 /-- Every lifted ray row has last coordinate `0`. -/
 lemma liftedVertexRay_rayRow_last
@@ -345,7 +345,7 @@ lemma liftedVertexRay_rayRow_last
     (j : Fin q) :
     ((lifted_vertex_ray_matrix Vᵀ Rᵀ).transpose (finSumFinEquiv (Sum.inr j))) (Fin.last n) = 0 := by
   -- Unfold the lifted matrix only at the last coordinate of the chosen ray row.
-  simp [lifted_vertex_ray_matrix, Fin.lastCases]
+  simp [lifted_vertex_ray_matrix, Matrix.fromCols, Matrix.of_apply]
 
 /-- The cone
 `vertexRayDualCone V R` is exactly the homogeneous system cut out by the transposed lifted

@@ -49,7 +49,7 @@ private theorem eq_infinitePi_of_apply_initialCylinders
     · intro hx i hi
       have hir : i ∈ Finset.range (n + 1) := hs_range hi
       have his : i ∈ s := hi
-      simpa only [A, if_pos his] using hx i hir
+      simpa only [A, ite_eq_left his] using hx i hir
   have hprod :
       ∏ i ∈ Finset.range (n + 1), μ i (A i) = ∏ i ∈ s, μ i (t i) := by
     calc
@@ -107,7 +107,7 @@ glue such a pair back into a full row. -/
   measurable_toFun := by
     -- Proof comment: every output coordinate is either the head projection or one shifted tail
     -- coordinate.
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine Measurable.of_eval fun n ↦ ?_
     cases n with
     | zero =>
         simpa using measurable_fst
@@ -117,7 +117,7 @@ glue such a pair back into a full row. -/
     -- Proof comment: the inverse packages the `0`th coordinate together with the shifted tail
     -- coordinate projections.
     refine (measurable_pi_apply 0).prodMk ?_
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine Measurable.of_eval fun n ↦ ?_
     simpa using (measurable_pi_apply (n + 1 : ℕ))
 
 /-- Finite-coordinate boxes on the row space pull back through
@@ -236,11 +236,11 @@ lemma infinitePi_map_natHeadTail
             rw [htailPi, htailShift]
       _ = ∏ n ∈ s, μ n (t n) := by
             by_cases h0 : 0 ∈ s
-            · rw [if_pos h0]
+            · rw [ite_eq_left h0]
               simpa using
                 (Finset.mul_prod_erase (s := s) (f := fun n : ℕ ↦ μ n (t n))
                   (h := h0))
-            · rw [if_neg h0]
+            · rw [ite_eq_right h0]
               simp [Finset.erase_eq_self.mpr h0]
   -- Proof comment: once the reverse pushforward is identified, map back through the inverse
   -- measurable equivalence to recover the original head/tail pushforward statement.

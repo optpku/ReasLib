@@ -37,9 +37,7 @@ theorem exists_eq_span_singleton_tmul (f : R)
     (z : (Ideal.span ({f} : Set R)) ⊗[R] M) :
     ∃ m : M, z =
       ((⟨f, Ideal.mem_span_singleton_self f⟩ : Ideal.span ({f} : Set R)) ⊗ₜ[R] m) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      exact ⟨0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul x m =>
       obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp x.2
       have hx :

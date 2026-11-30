@@ -1103,7 +1103,7 @@ private theorem exactFirstHitOutside_lt_hittingAfter
   have hn_le_m' : (n : ℕ∞) ≤ (m : ℕ∞) := by
     simpa [hω.1] using hinsert_le
   have hmn : m = n := by
-    exact ENat.coe_inj.mp <| le_antisymm hm_le_n' hn_le_m'
+    exact ENat.natCast_inj.mp <| le_antisymm hm_le_n' hn_le_m'
   have hXnA : X n ω ∈ A := by
     simpa [hmn] using hm_memA
   exact hzA (by simpa [hXn] using hXnA)
@@ -1197,8 +1197,9 @@ private theorem truncatedStoppedOnAValueEvent_subset_firstHitAtStateEvent
           min_eq_left hτA_le
         simpa [stoppedValue, hmin] using hmemA
       have hω' : stoppedValue X (fun ω' ↦ min (hittingAfter X A 0 ω') (n : ℕ∞)) ω = z := by
-        rw [stoppedValue, min_comm]
-        exact hω
+        have hmin : min (hittingAfter X A 0 ω) (n : WithTop ℕ) =
+            min (n : WithTop ℕ) (hittingAfter X A 0 ω) := min_comm _ _
+        exact (congrArg (fun t : WithTop ℕ ↦ X t.untopA ω) hmin).trans hω
       exact hzA (hω' ▸ hvalueA)
     have hτ_insert_le :
         hittingAfter X (insert z A) 0 ω ≤ n := by

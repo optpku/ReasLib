@@ -43,9 +43,13 @@ omit [AlgebraicGeometry.Flat hX] in
 private theorem gluing_specStructureHom_w (U : X.Opens) (hU : IsAffineOpen U) :
     hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (hX.sectionsMap U)) = U.ι ≫ hX := by
   change U.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (hX.sectionsMap U)) = _
-  rw [Scheme.Hom.sectionsMap, CommRingCat.ofHom_hom, Spec.map_comp,
-    ← Category.assoc, Scheme.Opens.toSpecΓ_SpecMap_appLE, Scheme.Opens.toSpecΓ_top]
-  simp only [Category.assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  exact Scheme.Hom.resLE_comp_ι _ _
+  rw [Scheme.Hom.sectionsMap, CommRingCat.ofHom_hom, Spec.map_comp, ← Category.assoc]
+  refine (congrArg
+    (fun f => f ≫ Spec.map (Scheme.ΓSpecIso
+      (CommRingCat.of (ArtinianLocalAlgCat.residue Λ k).carrier)).inv)
+    (Scheme.Opens.toSpecΓ_SpecMap_appLE hX ⊤ U le_top)).trans ?_
+  simp only [Scheme.Opens.toSpecΓ_top, Category.assoc,
+    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  exact Scheme.Hom.resLE_comp_ι hX (U := ⊤) (V := U) le_top
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover

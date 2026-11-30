@@ -263,7 +263,7 @@ theorem stageSet_empty_eq_singleNodeFlowSet
       intro j htail
       have hle_zero : p.2 j ≤ 0 := by
         -- Tail capacities are zero in the truncated single-node owner.
-        simpa [if_neg (Nat.not_lt.mpr htail)] using hcap j
+        simpa [ite_eq_right (Nat.not_lt.mpr htail)] using hcap j
       exact le_antisymm hle_zero (hy_nonneg j)
     have hsplit_univ :
         Finset.sum (headIndices k) (fun j ↦ p.2 j) +

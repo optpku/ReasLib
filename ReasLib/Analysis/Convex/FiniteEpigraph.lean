@@ -72,7 +72,7 @@ theorem effectiveEpigraph_eq_realEpigraph_inter {X : Type u} (f : X → EReal) :
     effectiveEpigraph f = {p : X × ℝ | p.1 ∈ finite_domain f} ∩ realEpigraph f := by
   ext ⟨x, r⟩
   refine mem_effectiveEpigraph_iff.trans ?_
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, mem_finite_domain_iff, mem_realEpigraph]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, mem_finite_domain_iff, mem_realEpigraph]
 
 /-- The real-height effective epigraph of an extended-real-valued function is closed in
 `X × ℝ` if its finite-value domain is closed and its finite real part is lower semicontinuous

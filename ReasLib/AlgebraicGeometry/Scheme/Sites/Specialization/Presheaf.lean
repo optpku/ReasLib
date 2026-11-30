@@ -93,7 +93,7 @@ theorem pairRestrict_id (X : Scheme.{u}ᵒᵖ) :
   change pairRestrict (𝟙 X.unop) a p = a p
   rw [pairRestrict_apply]
   change (if h : p.1.2 ≠ p.1.1 then a ⟨p.1, ⟨p.2.1, h⟩⟩ else 0) = a p
-  rw [dif_pos p.2.2]
+  rw [dite_eq_left p.2.2]
 
 /-- Composite restriction for pair-indexed sections, contravariantly in schemes. -/
 theorem pairRestrict_comp {X Y Z : Scheme.{u}ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
@@ -120,7 +120,7 @@ theorem chainRestrict_id (n : ℕ) (X : Scheme.{u}ᵒᵖ) :
   funext x
   change chainRestrict n (𝟙 X.unop) a x = a x
   have hid : (𝟙 X.unop : X.unop ⟶ X.unop) ∘ x.1 = x.1 := rfl
-  rw [chainRestrict_apply, hid, dif_pos x.2]
+  rw [chainRestrict_apply, hid, dite_eq_left x.2]
 
 /-- Composite restriction for chain-indexed sections, contravariantly in schemes. -/
 theorem chainRestrict_comp (n : ℕ) {X Y Z : Scheme.{u}ᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
@@ -143,9 +143,9 @@ theorem chainRestrict_comp (n : ℕ) {X Y Z : Scheme.{u}ᵒᵖ} (f : X ⟶ Y) (g
     exact (h i).2 (by
       simpa only [Function.comp_apply, Scheme.Hom.comp_apply] using congrArg f.unop heq)
   by_cases hg : IsStrictChain (g.unop ∘ x.1)
-  · rw [chainRestrict_apply, chainRestrict_apply, dif_pos hg, chainRestrict_apply, hcomp]
+  · rw [chainRestrict_apply, chainRestrict_apply, dite_eq_left hg, chainRestrict_apply, hcomp]
   · have hgf : ¬ IsStrictChain ((g.unop ≫ f.unop) ∘ x.1) := fun h ↦ hg (hstrict h)
-    simp only [chainRestrict_apply, dif_neg hg, dif_neg hgf]
+    simp only [chainRestrict_apply, dite_eq_right hg, dite_eq_right hgf]
 
 /-- The specialization-pair presheaf on the big étale site. -/
 noncomputable def pairPresheaf : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} where

@@ -167,7 +167,7 @@ theorem measurable_activeRawGradientErrorIntegrand
               (attempt.batch k omega) -
             h.objectiveGradientExtension (attempt.point kfin omega)‖ ^ 2) 0 := by
       funext omega
-      simp only [activeRawGradientErrorIntegrand, dif_pos hk, kfin]
+      simp only [activeRawGradientErrorIntegrand, dite_eq_left hk, kfin]
     rw [heq]
     apply Measurable.ite
     · exact hevent
@@ -176,7 +176,7 @@ theorem measurable_activeRawGradientErrorIntegrand
   · have heq : activeRawGradientErrorIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeRawGradientErrorIntegrand, dif_neg hk]
+      rw [activeRawGradientErrorIntegrand, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -209,7 +209,7 @@ theorem measurable_activeGradientErrorIntegrand
               (attempt.state kfin omega, attempt.batch k omega) -
             h.objectiveGradientExtension (attempt.point kfin omega)‖ ^ 2) 0 := by
       funext omega
-      simp only [activeGradientErrorIntegrand, dif_pos hk, kfin]
+      simp only [activeGradientErrorIntegrand, dite_eq_left hk, kfin]
     rw [heq]
     apply Measurable.ite
     · exact hevent
@@ -218,7 +218,7 @@ theorem measurable_activeGradientErrorIntegrand
   · have heq : activeGradientErrorIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeGradientErrorIntegrand, dif_neg hk]
+      rw [activeGradientErrorIntegrand, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -230,12 +230,12 @@ theorem measurable_activeBaseStepIntegrand
   · have heq : activeBaseStepIntegrand attempt k = fun omega ↦
         ‖attempt.baseStep ⟨k, hk⟩ omega‖ ^ 2 := by
       funext omega
-      rw [activeBaseStepIntegrand, dif_pos hk]
+      rw [activeBaseStepIntegrand, dite_eq_left hk]
     rw [heq]
     exact (measurable_baseStep attempt ⟨k, hk⟩).norm.pow_const 2
   · have heq : activeBaseStepIntegrand attempt k = fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeBaseStepIntegrand, dif_neg hk]
+      rw [activeBaseStepIntegrand, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -248,14 +248,14 @@ theorem measurable_activeDisplacementIntegrand
         ‖attempt.point (⟨k, hk⟩ : Fin K).succ omega -
           attempt.point (⟨k, hk⟩ : Fin K).castSucc omega‖ ^ 2 := by
       funext omega
-      rw [activeDisplacementIntegrand, dif_pos hk]
+      rw [activeDisplacementIntegrand, dite_eq_left hk]
     rw [heq]
     exact ((measurable_point attempt (⟨k, hk⟩ : Fin K).succ).sub
       (measurable_point attempt (⟨k, hk⟩ : Fin K).castSucc)).norm.pow_const 2
   · have heq : activeDisplacementIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeDisplacementIntegrand, dif_neg hk]
+      rw [activeDisplacementIntegrand, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -274,16 +274,16 @@ theorem activeGradientErrorIntegrand_le_activeRawGradientErrorIntegrand
           ‖gradient f (attempt.point kfin omega)‖ ≤ h.gradientBound :=
         h.norm_gradient_le _ hx
       simp only [activeGradientErrorIntegrand, activeRawGradientErrorIntegrand,
-        dif_pos hk, kfin, if_pos hactive]
+        dite_eq_left hk, kfin, ite_eq_left hactive]
       rw [h.objectiveGradientExtension_eq hx]
       rw [clippedEstimateAt_def]
       exact pow_le_pow_left₀ (norm_nonneg _)
         (SPIDER.norm_clip_sub_le h.gradientBound _ _ hgradient) 2
     · simp only [activeGradientErrorIntegrand, activeRawGradientErrorIntegrand,
-        dif_pos hk, kfin, if_neg hactive]
+        dite_eq_left hk, kfin, ite_eq_right hactive]
       exact le_rfl
   · simp only [activeGradientErrorIntegrand, activeRawGradientErrorIntegrand,
-      dif_neg hk]
+      dite_eq_right hk]
     exact le_rfl
 
 /-- Clipping and active-point localization make the active clipped-estimator
@@ -319,13 +319,13 @@ theorem integrable_activeGradientErrorIntegrand
             _ ≤ 2 * (h.gradientBound : ℝ) := by linarith
         have hright : 0 ≤ 2 * (h.gradientBound : ℝ) := by positivity
         have hsquare := (sq_le_sq₀ (norm_nonneg _) hright).2 herror
-        simp only [activeGradientErrorIntegrand, dif_pos hk, kfin,
-          if_pos hactive, Real.norm_of_nonneg (sq_nonneg _)]
+        simp only [activeGradientErrorIntegrand, dite_eq_left hk, kfin,
+          ite_eq_left hactive, Real.norm_of_nonneg (sq_nonneg _)]
         exact hsquare
-      · simp only [activeGradientErrorIntegrand, dif_pos hk, kfin,
-          if_neg hactive, norm_zero]
+      · simp only [activeGradientErrorIntegrand, dite_eq_left hk, kfin,
+          ite_eq_right hactive, norm_zero]
         exact sq_nonneg _
-    · simp only [activeGradientErrorIntegrand, dif_neg hk, norm_zero]
+    · simp only [activeGradientErrorIntegrand, dite_eq_right hk, norm_zero]
       exact sq_nonneg _
   exact Integrable.mono' (integrable_const _)
     (measurable_activeGradientErrorIntegrand attempt k).aestronglyMeasurable
@@ -352,16 +352,16 @@ theorem integrable_activeRawGradientErrorIntegrand_of_integrable
       (ae_of_all P fun omega ↦ ?_)
     by_cases hactive :
         attempt.activeAt ⟨k, Nat.lt_succ_of_lt hk⟩ omega
-    · simp only [activeRawGradientErrorIntegrand, dif_pos hk, if_pos hactive,
+    · simp only [activeRawGradientErrorIntegrand, dite_eq_left hk, ite_eq_left hactive,
         Real.norm_of_nonneg (sq_nonneg _)]
       exact le_rfl
-    · simp only [activeRawGradientErrorIntegrand, dif_pos hk, if_neg hactive,
+    · simp only [activeRawGradientErrorIntegrand, dite_eq_left hk, ite_eq_right hactive,
         norm_zero]
       exact sq_nonneg _
   · have heq : activeRawGradientErrorIntegrand attempt k =
         fun _ : Ω ↦ (0 : ℝ) := by
       funext omega
-      rw [activeRawGradientErrorIntegrand, dif_neg hk]
+      rw [activeRawGradientErrorIntegrand, dite_eq_right hk]
     rw [heq]
     exact integrable_const _
 
@@ -373,11 +373,11 @@ theorem activeDisplacementIntegrand_eq_activeBaseStepIntegrand
     activeDisplacementIntegrand attempt k omega =
       activeBaseStepIntegrand attempt k omega := by
   by_cases hk : k < K
-  · rw [activeDisplacementIntegrand, dif_pos hk,
-      activeBaseStepIntegrand, dif_pos hk]
+  · rw [activeDisplacementIntegrand, dite_eq_left hk,
+      activeBaseStepIntegrand, dite_eq_left hk]
     rfl
-  · rw [activeDisplacementIntegrand, dif_neg hk,
-      activeBaseStepIntegrand, dif_neg hk]
+  · rw [activeDisplacementIntegrand, dite_eq_right hk,
+      activeBaseStepIntegrand, dite_eq_right hk]
 
 /-- A uniform bound by params.delta on the base-step norm at the given
 in-horizon index gives integrability of its zero-padded square. -/
@@ -392,9 +392,9 @@ theorem integrable_activeBaseStepIntegrand_of_bound
     by_cases hk : k < K
     · have hsquare := (sq_le_sq₀ (norm_nonneg _)
           (NNReal.coe_nonneg params.delta)).2 (hbound hk omega)
-      simpa only [activeBaseStepIntegrand, dif_pos hk,
+      simpa only [activeBaseStepIntegrand, dite_eq_left hk,
         Real.norm_of_nonneg (sq_nonneg _)] using hsquare
-    · simp only [activeBaseStepIntegrand, dif_neg hk, norm_zero]
+    · simp only [activeBaseStepIntegrand, dite_eq_right hk, norm_zero]
       exact sq_nonneg _
   exact Integrable.mono' (integrable_const _)
     (measurable_activeBaseStepIntegrand attempt k).aestronglyMeasurable

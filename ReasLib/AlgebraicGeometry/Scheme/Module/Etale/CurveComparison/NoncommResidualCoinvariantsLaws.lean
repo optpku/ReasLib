@@ -27,8 +27,9 @@ omit [Finite R] [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- Categorical composition gives the real multiplication order on coefficients. -/
 theorem translate_mul (M : NoncommCompactRepresentation.Cat R Γ) (a b : Γ)
     (m : M.obj.V.toModule) :
-    (show _ →L[R] _ from M.obj.ρ (a * b)) m =
-      (show _ →L[R] _ from M.obj.ρ a) ((show _ →L[R] _ from M.obj.ρ b) m) := by
+    (show _ →L[R] _ from (M.obj.ρ (a * b)).asHom) m =
+      (show _ →L[R] _ from (M.obj.ρ a).asHom)
+        ((show _ →L[R] _ from (M.obj.ρ b).asHom) m) := by
   rw [map_mul]
   rfl
 
@@ -36,9 +37,10 @@ omit [Finite R] [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- Translations are conjugation-twisted equivariant, with the actual coefficient map. -/
 theorem translate_conjugate (M : NoncommCompactRepresentation.Cat R Γ) (a b : Γ)
     (m : M.obj.V.toModule) :
-    (show _ →L[R] _ from M.obj.ρ a) ((show _ →L[R] _ from M.obj.ρ b) m) =
-      (show _ →L[R] _ from M.obj.ρ (a * b * a⁻¹))
-        ((show _ →L[R] _ from M.obj.ρ a) m) := by
+    (show _ →L[R] _ from (M.obj.ρ a).asHom)
+        ((show _ →L[R] _ from (M.obj.ρ b).asHom) m) =
+      (show _ →L[R] _ from (M.obj.ρ (a * b * a⁻¹)).asHom)
+        ((show _ →L[R] _ from (M.obj.ρ a).asHom) m) := by
   rw [← translate_mul, ← translate_mul]
   simp only [mul_assoc, inv_mul_cancel, mul_one]
 

@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Sign.Basic
 import ReasLib.Analysis.Polynomial.Sign
 import ReasLib.RingTheory.Polynomial.PseudoDivision
 import Mathlib.Algebra.Polynomial.OfFn
@@ -726,7 +726,7 @@ private lemma Polynomial.refineSignAlignment {α : Type*} [Finite α]
     exact ⟨s, hs, sign_eq_zero_iff.mp (heq.symm.trans (sign_eq_zero_iff.mpr hrZero))⟩
   let v (r : ℝ) := if hr : r ∈ T then (hChoice r hr).choose else e r
   have hv {r : ℝ} (hr : r ∈ T) : v r ∈ e '' gap r ∧ q.eval (v r) = 0 := by
-    simpa only [v, dif_pos hr] using (hChoice r hr).choose_spec
+    simpa only [v, dite_eq_left hr] using (hChoice r hr).choose_spec
   have hUnique (r : ℝ) (hr : r ∈ T) (z : ℝ) (hz : z ∈ T) (hzGap : z ∈ gap r) : z = r := by
     obtain ⟨hrZero, hrA⟩ := (hMemT r).mp hr
     have hrGap : r ∈ gap r := Set.self_mem_ordConnectedComponent.mpr hrA
@@ -1003,12 +1003,12 @@ private lemma finiteRootCuts {ι : Type*} [Finite ι] (P : ι → ℝ[X]) : (roo
   have heq : {x | ∃ i, 0 < (P i).natDegree ∧ (P i).IsRoot x} =
       ⋃ i, {x | 0 < (P i).natDegree ∧ (P i).IsRoot x} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [heq]
   refine Set.finite_iUnion fun i ↦ ?_
   by_cases hi : 0 < (P i).natDegree
-  · exact (finite_setOf_isRoot (ne_zero_of_natDegree_gt hi)).subset fun _ hx ↦ hx.2
-  · simp only [hi, false_and, Set.setOf_false, Set.finite_empty]
+  · exact (finite_setOfPred_isRoot (ne_zero_of_natDegree_gt hi)).subset fun _ hx ↦ hx.2
+  · simp only [hi, false_and, Set.ofPred_false, Set.finite_empty]
 
 /-- Two sign tables align if their cuts are order
 isomorphic and each polynomial has matching signs throughout corresponding cells. -/
@@ -1101,7 +1101,7 @@ private lemma signsAlignedOfConstants {ι : Type*} {P Q : ι → ℝ[X]}
     intro F hF
     refine Set.eq_empty_iff_forall_notMem.mpr fun z ⟨i, hi, _⟩ ↦ ?_
     exact hi.ne' (hF i)
-  refine ⟨OrderIso.setCongr _ _ ((he hP).trans (he hQ).symm), fun x y _ i ↦ ?_⟩
+  refine ⟨Set.orderIsoOfEq _ _ ((he hP).trans (he hQ).symm), fun x y _ i ↦ ?_⟩
   rw [eval_sign_eq_leadingCoeff_sign_of_natDegree_zero (hP i),
     eval_sign_eq_leadingCoeff_sign_of_natDegree_zero (hQ i), hsg i]
 
@@ -1151,7 +1151,7 @@ private lemma signsAlignedOfAdjoined {ι : Type*} {P Q : ι → ℝ[X]} (index :
     · exact Or.inr (he ▸ hx)
     · exact Or.inl (hRight i he hi hx)
   have hFinite := (Set.finite_range (Subtype.val : A → ℝ)).union
-    (finite_setOf_isRoot (ne_zero_of_natDegree_gt hpos))
+    (finite_setOfPred_isRoot (ne_zero_of_natDegree_gt hpos))
   -- Local instance justification (finite data): The inserted root set is finite by hFinite.
   let _ := hFinite.fintype
   have hsign' (x y : ℝ) (h : sameCutProfile Subtype.val (fun c ↦ (iso c : ℝ)) x y)

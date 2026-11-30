@@ -235,7 +235,7 @@ theorem relationToCycles_comp_cyclesToRelation :
 @[stacks 05EE "equivalence between relation-module maps and Koszul cycles"]
 noncomputable def relationHomEquiv :
     (KoszulComplex.RelationModule f →ₗ[R] N) ≃ₗ[R] cycles f N :=
-  LinearEquiv.ofLinear (relationToCycles f N) (cyclesToRelation f N)
+  LinearEquiv.ofLinearMap (relationToCycles f N) (cyclesToRelation f N)
     (relationToCycles_comp_cyclesToRelation f N)
     (cyclesToRelation_comp_relationToCycles f N)
 
@@ -263,9 +263,9 @@ theorem spanQuotientSequence_shortExact :
   refine ModuleCat.shortComplex_shortExact _ ?_
     (Ideal.span (Set.range f)).injective_subtype
     (Ideal.Quotient.mk_surjective (I := Ideal.span (Set.range f)))
-  intro x
-  change Ideal.Quotient.mk (Ideal.span (Set.range f)) x = 0 ↔
+  change ∀ x : R, Ideal.Quotient.mk (Ideal.span (Set.range f)) x = 0 ↔
     ∃ y : Ideal.span (Set.range f), (y : R) = x
+  intro x
   rw [eq_zero_iff_mem]
   exact ⟨fun hx ↦ ⟨⟨x, hx⟩, rfl⟩, fun ⟨y, hy⟩ ↦ hy ▸ y.property⟩
 
@@ -376,8 +376,14 @@ theorem spanHomToExt_comp_spanToHom :
   have hφ : ModuleCat.ofHom (spanToHom f N x) = (spanQuotientSequence f).f ≫ g := rfl
   change (spanQuotientSequence_shortExact f).extClass.comp
     (Ext.mk₀ (ModuleCat.ofHom (spanToHom f N x))) (Nat.add_zero 1) = 0
-  rw [hφ, ← Ext.mk₀_comp_mk₀]
-  exact (spanQuotientSequence_shortExact f).extClass_comp_assoc (Ext.mk₀ g)
+  rw [hφ]
+  calc
+    _ = (spanQuotientSequence_shortExact f).extClass.comp
+          ((Ext.mk₀ (spanQuotientSequence f).f).comp (Ext.mk₀ g) (zero_add 0))
+          (Nat.add_zero 1) :=
+      congrArg (fun e ↦ (spanQuotientSequence_shortExact f).extClass.comp e (Nat.add_zero 1))
+        (Ext.mk₀_comp_mk₀ (spanQuotientSequence f).f g).symm
+    _ = 0 := (spanQuotientSequence_shortExact f).extClass_comp_assoc (Ext.mk₀ g)
 
 /-- The kernel of the connecting map consists exactly of scalar-action maps. -/
 theorem ker_spanHomToExt :
@@ -395,11 +401,13 @@ theorem ker_spanHomToExt :
     have hγ : (spanQuotientSequence f).f ≫ γ = ModuleCat.ofHom φ := by
       apply (Ext.linearEquiv₀ (R := R)).symm.injective
       change Ext.mk₀ ((spanQuotientSequence f).f ≫ γ) = Ext.mk₀ (ModuleCat.ofHom φ)
-      rw [← Ext.mk₀_comp_mk₀]
-      change (Ext.mk₀ (spanQuotientSequence f).f).comp
-        (Ext.mk₀ (Ext.linearEquiv₀ (R := R) g)) (zero_add 0) = Ext.mk₀ (ModuleCat.ofHom φ)
-      rw [Ext.mk₀_linearEquiv₀_apply]
-      exact hg
+      calc
+        _ = (Ext.mk₀ (spanQuotientSequence f).f).comp (Ext.mk₀ γ) (zero_add 0) :=
+          (Ext.mk₀_comp_mk₀ (spanQuotientSequence f).f γ).symm
+        _ = (Ext.mk₀ (spanQuotientSequence f).f).comp g (zero_add 0) :=
+          congrArg (fun e ↦ (Ext.mk₀ (spanQuotientSequence f).f).comp e (zero_add 0))
+            (Ext.mk₀_linearEquiv₀_apply (R := R) g)
+        _ = _ := hg
     refine ⟨γ (1 : R), ?_⟩
     ext a
     change (a : R) • γ (1 : R) = φ a

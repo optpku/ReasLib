@@ -12,6 +12,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -340,8 +341,9 @@ private theorem exists_liftBlockPartsUnion_eq
     _ = blockPartsUnion (part.block τ hτ M) V := by
       -- Proof comment: convert the lifted long-word event back to the corresponding finite union
       -- of `M`-block atoms.
-      exact preimage_eq_biUnion_parts_filter_of_ofSimpleFuncFiberValue
-        (g := blockCode τ hτ part M) (S := longValueSet)
+      exact @preimage_eq_biUnion_parts_filter_of_ofSimpleFuncFiberValue
+        Ω _ _ (blockCode τ hτ part M) longValueSet
+        (fun _ ↦ Classical.propDecidable _)
 
 /-- The atomwise generator approximations can be promoted to one common
 long block length while preserving a small total symmetric-difference budget. -/
@@ -607,15 +609,15 @@ private theorem blockPartitionEntropy_pair_le_add
     exact Prod.ext (by simpa using congrFun hfst i) (by simpa using congrFun hsnd i)
   have hgBlock : Measurable gBlock := by
     -- Proof comment: each block coordinate of `g` is measurable after iterating `τ`.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact g.measurable.comp (Measurable.iterate hτ i)
   have heBlock : Measurable eBlock := by
     -- Proof comment: the same coordinatewise measurability argument applies to `e`.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact e.measurable.comp (Measurable.iterate hτ i)
   have hgeBlock : Measurable geBlock := by
     -- Proof comment: pair the two measurable block-value maps coordinatewise.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact (g.measurable.comp (Measurable.iterate hτ i)).prodMk
       (e.measurable.comp (Measurable.iterate hτ i))
   have hgProbability : IsProbabilityMeasure (Measure.map gBlock P) := Measure.isProbabilityMeasure_map hgBlock.aemeasurable
@@ -697,11 +699,11 @@ private theorem blockPartitionEntropy_le_add_ofPointwiseDecode
   have hqBlock : Measurable qBlock := by
     -- Proof comment: each decoded block coordinate is a measurable iterate of the original code
     -- `q`.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact q.measurable.comp (Measurable.iterate hτ i)
   have hgeBlock : Measurable geBlock := by
     -- Proof comment: the paired auxiliary block code is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact (g.measurable.comp (Measurable.iterate hτ i)).prodMk
       (e.measurable.comp (Measurable.iterate hτ i))
   have hdecodeBlock :
@@ -1037,7 +1039,7 @@ private theorem normalizedOptionBlockEntropyRateLtOfNonNoneMeasureLt
     rfl
   have hprob_real :
       (P {ω | e ω = none}).toReal + (P {ω | e ω ≠ none}).toReal = 1 := by
-    simpa [measureReal_def, Set.compl_setOf, not_not] using
+    simpa [measureReal_def, Set.compl_ofPred, not_not] using
       probReal_add_probReal_compl (μ := P) (s := {ω | e ω = none}) (e.measurableSet_fiber none)
   have hmass :
       1 - ((p none).toReal) = (P {ω | e ω ≠ none}).toReal := by
@@ -1388,7 +1390,9 @@ private theorem blockPartitionEntropy_prefixNat_le
       have hindex :
           (⟨Nat.succ t + n, Nat.add_pos_right _ n.2⟩ : ℕ+) = n' + (1 : ℕ+) := by
         apply PNat.coe_injective
-        simp [n', Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+        rw [PNat.add_coe]
+        change Nat.succ t + (n : ℕ) = Nat.succ (t + (n : ℕ))
+        exact Nat.succ_add t (n : ℕ)
       calc
         (part.block τ hτ.measurable ⟨Nat.succ t + n, Nat.add_pos_right _ n.2⟩).partitionEntropy P =
             (part.block τ hτ.measurable (n' + (1 : ℕ+))).partitionEntropy P := by

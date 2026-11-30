@@ -47,8 +47,10 @@ structure GradedAlgebraSheaf (𝒪 : Sheaf J CommRingCat.{max u v})
   /-- The degreewise multiplication on local sections. -/
   mul :
     ∀ (U : Cᵒᵖ) (n m : ι),
-      (obj n).val.obj U →ₗ[𝒪.obj.obj U]
-        (obj m).val.obj U →ₗ[𝒪.obj.obj U] (obj (n + m)).val.obj U
+      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+        inferInstanceAs (CommRing (𝒪.obj.obj U))
+      (obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+        (obj m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (obj (n + m)).val.obj U
   /-- The unit section commutes with restriction maps. -/
   map_one :
     ∀ {U V : Cᵒᵖ} (f : U ⟶ V),

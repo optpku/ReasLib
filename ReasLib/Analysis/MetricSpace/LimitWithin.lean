@@ -58,7 +58,7 @@ theorem metricLimitWithin_iff_tendsto (f : X → Y) (S : Set X) (p : X) (L : Y) 
     refine ⟨δ, hδpos, ?_⟩
     intro x hxSdiff hxdist
     rcases (by
-      simpa [Set.mem_diff, Set.mem_singleton_iff] using hxSdiff
+      simpa [Set.mem_sdiff, Set.mem_singleton_iff] using hxSdiff
       : x ∈ S ∧ x ≠ p) with ⟨hxS, hxne⟩
     exact hδ hxS hxne hxdist
   · intro h ε hε
@@ -67,7 +67,7 @@ theorem metricLimitWithin_iff_tendsto (f : X → Y) (S : Set X) (p : X) (L : Y) 
     intro x hxS hxne hxdist
     have hxSdiff : x ∈ S \ {p} := by
       have : x ∈ S ∧ x ≠ p := ⟨hxS, hxne⟩
-      simpa [Set.mem_diff, Set.mem_singleton_iff] using this
+      simpa [Set.mem_sdiff, Set.mem_singleton_iff] using this
     exact hδ hxSdiff hxdist
 
 /-- If `p` is a cluster point of `S` and a function has a
@@ -115,7 +115,7 @@ lemma metricLimitWithin_iff_tendsto_seq {S : Set X} {p : X} {f : X → Y} {L : Y
   · intro hseq
     by_contra hlim
     unfold metricLimitWithin at hlim
-    push_neg at hlim
+    push Not at hlim
     rcases hlim with ⟨ε, hε, hcounter⟩
     have hcounter' :
         ∀ n : ℕ, ∃ x, x ∈ S ∧ x ≠ p ∧ dist x p < 1 / (n + 1 : ℝ) ∧
@@ -132,7 +132,7 @@ lemma metricLimitWithin_iff_tendsto_seq {S : Set X} {p : X} {f : X → Y} {L : Y
       intro n
       rcases hx n with ⟨hxS, hxne, hdist, hfar⟩
       have : x n ∈ S ∧ x n ≠ p := ⟨hxS, hxne⟩
-      simpa [Set.mem_diff, Set.mem_singleton_iff] using this
+      simpa [Set.mem_sdiff, Set.mem_singleton_iff] using this
     have hxT : Tendsto x atTop (𝓝 p) := by
       refine (Metric.tendsto_atTop.2 ?_)
       intro δ hδ

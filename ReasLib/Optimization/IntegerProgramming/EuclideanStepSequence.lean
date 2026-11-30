@@ -98,7 +98,7 @@ private lemma euclideanStepRemainder_natAbs_lt (a b : ℤ) (hb : b ≠ 0) :
     · -- A divisible input has zero remainder, so strictness follows from `b ≠ 0`.
       have hem : a % b = 0 := Int.emod_eq_zero_of_dvd hdiv
       rw [Int.fmod_eq_emod]
-      simp only [not_le.mpr hbNeg, false_or, hdiv, if_pos, add_zero, hem, abs_zero,
+      simp only [not_le.mpr hbNeg, false_or, hdiv, ite_eq_left, add_zero, hem, abs_zero,
         abs_of_neg hbNeg]
       omega
     · -- Otherwise the floor remainder is `a % b + b`, lying strictly between `b` and `0`.
@@ -113,7 +113,7 @@ private lemma euclideanStepRemainder_natAbs_lt (a b : ℤ) (hb : b ≠ 0) :
       have hsumNonpos : a % b + b ≤ 0 := by
         omega
       rw [Int.fmod_eq_emod]
-      simp only [not_le.mpr hbNeg, false_or, hdiv, if_false, abs_of_nonpos hsumNonpos,
+      simp only [not_le.mpr hbNeg, false_or, hdiv, ite_false, abs_of_nonpos hsumNonpos,
         abs_of_neg hbNeg]
       omega
   · -- For a positive divisor, floor remainder agrees with nonnegative Euclidean remainder.

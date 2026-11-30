@@ -8,6 +8,7 @@ Upstream source: https://github.com/imathwy/DFP_wolfe_local/blob/e308927f5b7930b
 module
 
 public import ReasLib.Analysis.Calculus.ContDiff.Taylor
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 public section
 
@@ -41,10 +42,10 @@ theorem exists_slowGraphTaylorCoefficients (p h : ℝ → ℝ)
   let hs : ℝ → ℝ := fun ε ↦ h ε - 1
   have hps_cont : ContDiffAt ℝ 5 ps 0 := by
     dsimp only [ps]
-    exact hp_cont.sub contDiffAt_const
+    exact ContDiffAt.sub hp_cont contDiffAt_const
   have hhs_cont : ContDiffAt ℝ 5 hs 0 := by
     dsimp only [hs]
-    exact hh_cont.sub contDiffAt_const
+    exact ContDiffAt.sub hh_cont contDiffAt_const
   have hps_zero : ∀ n < 3, iteratedDeriv n ps 0 = 0 := by
     intro n hn
     interval_cases n

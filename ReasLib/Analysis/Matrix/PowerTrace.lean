@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import ReasLib.Analysis.Matrix.SymmetricFrobenius
 import Mathlib.Analysis.Calculus.ContDiff.Comp

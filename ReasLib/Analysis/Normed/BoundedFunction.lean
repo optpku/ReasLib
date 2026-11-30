@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Group.Real
-public import Mathlib.Analysis.NormedSpace.Real
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic.Choose
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem finiteSum_continuousFunctions
     {X Y : Type*} [MetricSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {n : ℕ} (f : Fin n → X → Y) (hfc : ∀ i, Continuous (f i)) :
     Continuous (fun x => Finset.univ.sum (fun i => f i x)) := by
-  refine continuous_finset_sum (s := Finset.univ) ?_
+  refine continuous_finsetSum (s := Finset.univ) ?_
   intro i hi
   exact hfc i
 

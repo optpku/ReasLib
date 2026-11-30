@@ -9,7 +9,7 @@ module
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # Projective spectra of multivariable polynomial rings

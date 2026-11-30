@@ -39,8 +39,10 @@ structure RelativeProjTwistAlgebra (P : RelativeProjPresentation p) where
   one : ∀ U : X.Opensᵒᵖ, (P.twist 0).val.obj U
   /-- The degreewise multiplication on local sections of twists. -/
   mul : ∀ (U : X.Opensᵒᵖ) (n m : ℤ),
-    (P.twist n).val.obj U →ₗ[X.presheaf.obj U]
-      (P.twist m).val.obj U →ₗ[X.presheaf.obj U] (P.twist (n + m)).val.obj U
+    letI : CommRing (X.ringCatSheaf.obj.obj U) :=
+      inferInstanceAs (CommRing (X.presheaf.obj U))
+    (P.twist n).val.obj U →ₗ[X.ringCatSheaf.obj.obj U]
+      (P.twist m).val.obj U →ₗ[X.ringCatSheaf.obj.obj U] (P.twist (n + m)).val.obj U
   /-- The degree-zero unit commutes with restriction maps. -/
   map_one : ∀ {U V : X.Opensᵒᵖ} (f : U ⟶ V),
     ((P.twist 0).val.map f).hom (one U) = one V

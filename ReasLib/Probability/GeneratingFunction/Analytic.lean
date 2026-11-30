@@ -251,7 +251,7 @@ private theorem ProbabilityTheory.PGF.shifted_prefix_tendsto
       (nhds <| Finset.sum (Finset.range N) fun m ↦
         p (m + n) * (Nat.descFactorial (m + n) n : ENNReal)) := by
   -- Reduce the finite-prefix limit to convergence of each fixed summand.
-  refine tendsto_finset_sum (Finset.range N) ?_
+  refine tendsto_finsetSum (Finset.range N) ?_
   intro m hm
   have hcoeff_ne_top :
       p (m + n) * (Nat.descFactorial (m + n) n : ENNReal) ≠ ⊤ := by
@@ -695,7 +695,9 @@ theorem ProbabilityTheory.PGF.deriv2_pos_of_mass_ge_two
         ENNReal.ofReal ((deriv^[2] (probabilityGeneratingFunctionReal p)) x) := by
     -- A single nonnegative summand is bounded above by the full `ENNReal` series.
     rw [hseries]
-    exact ENNReal.le_tsum m
+    exact ENNReal.le_tsum
+      (f := fun n : ℕ =>
+        p (n + 2) * (Nat.descFactorial (n + 2) 2 : ENNReal) * ENNReal.ofReal (x ^ n)) m
   have hpos :
       0 < ENNReal.ofReal ((deriv^[2] (probabilityGeneratingFunctionReal p)) x) :=
     lt_of_lt_of_le htermPos htermLe

@@ -21,6 +21,7 @@ import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.ProxRegularizer
 public import ReasLib.Analysis.Convex.StrongConvex
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -43,12 +44,12 @@ theorem entropyFunction_apply (x : Fin n → ℝ) :
 
 /-- The normalized entropy prox function on the standard simplex with `n` coordinates
 adds `log n` to the coordinate entropy sum, for positive `n`. -/
-@[expose] def normalizedEntropyProxFunction (n : ℕ+) : stdSimplex ℝ (Fin (n : ℕ)) → ℝ :=
+@[expose] def normalizedEntropyProxFunction (n : ℕ+) : standardSimplex ℝ (Fin (n : ℕ)) → ℝ :=
   fun x ↦ Real.log (n : ℝ) + entropyFunction (n : ℕ) x
 
 /-- At a point `x` of the standard simplex with `n` coordinates, the normalized entropy
 prox function evaluates to `log n + ∑ᵢ xᵢ log xᵢ`. -/
-theorem normalizedEntropyProxFunction_apply (n : ℕ+) (x : stdSimplex ℝ (Fin (n : ℕ))) :
+theorem normalizedEntropyProxFunction_apply (n : ℕ+) (x : standardSimplex ℝ (Fin (n : ℕ))) :
     normalizedEntropyProxFunction n x =
       Real.log (n : ℝ) + ∑ i : Fin (n : ℕ), x i * Real.log (x i) := by
   rw [normalizedEntropyProxFunction, entropyFunction_apply]
@@ -61,12 +62,12 @@ theorem sSup_normalizedEntropyAffine_eq_expansion
     (m : ℕ+) (c x : E) (a : Fin (m : ℕ) → E) (b : Fin (m : ℕ) → ℝ) (μ : ℝ) :
     inner ℝ c x +
       sSup
-        (Set.range fun u : stdSimplex ℝ (Fin (m : ℕ)) ↦
+        (Set.range fun u : standardSimplex ℝ (Fin (m : ℕ)) ↦
           (∑ j : Fin (m : ℕ), u j * (inner ℝ (a j) x + b j)) -
             μ * normalizedEntropyProxFunction m u) =
       inner ℝ c x +
         sSup
-          (Set.range fun u : stdSimplex ℝ (Fin (m : ℕ)) ↦
+          (Set.range fun u : standardSimplex ℝ (Fin (m : ℕ)) ↦
             (∑ j : Fin (m : ℕ), u j * (inner ℝ (a j) x + b j)) -
               μ * ∑ j : Fin (m : ℕ), u j * Real.log (u j) -
                 μ * Real.log (m : ℝ)) := by
@@ -93,16 +94,16 @@ theorem sSup_normalizedEntropyAffine_eq_expansion
 /-- At the barycenter of the standard simplex with positive dimension `n`,
 the entropy sum is `-log n`. -/
 theorem entropyFunction_barycenter_eq_neg_log (n : ℕ+) :
-    entropyFunction (n : ℕ) (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ))) =
+    entropyFunction (n : ℕ) (standardSimplex.barycenter : standardSimplex ℝ (Fin (n : ℕ))) =
       -Real.log (n : ℝ) := by
   -- Expand the entropy sum, then rewrite every coordinate of the barycenter as `1 / n`.
   rw [entropyFunction_apply]
   have hbary (i : Fin (n : ℕ)) :
-      (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ))) i = (n : ℝ)⁻¹ := by
+      (standardSimplex.barycenter : standardSimplex ℝ (Fin (n : ℕ))) i = (n : ℝ)⁻¹ := by
     have hcoord :
-        (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ))) i =
+        (standardSimplex.barycenter : standardSimplex ℝ (Fin (n : ℕ))) i =
           (Fintype.card (Fin (n : ℕ)) : ℝ)⁻¹ :=
-      stdSimplex.barycenter_apply i
+      standardSimplex.barycenter_apply i
     simpa [Fintype.card_fin] using hcoord
   simp_rw [hbary]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
@@ -121,37 +122,37 @@ theorem entropyFunction_barycenter_eq_neg_log (n : ℕ+) :
 /-- The normalized entropy prox function vanishes at the barycenter of the
 standard simplex, whose coordinates are all `1 / n`. -/
 theorem normalizedEntropyProx_barycenter_eq_zero (n : ℕ+) :
-    normalizedEntropyProxFunction n (stdSimplex.barycenter : stdSimplex ℝ (Fin (n : ℕ))) = 0 := by
+    normalizedEntropyProxFunction n (standardSimplex.barycenter : standardSimplex ℝ (Fin (n : ℕ))) = 0 := by
   -- Reduce the prox value to the already computed entropy value at the barycenter.
   rw [normalizedEntropyProxFunction, entropyFunction_barycenter_eq_neg_log]
   ring
 
 /-- On the standard simplex with positive dimension `n`, the normalized entropy
 prox function is bounded above by `log n`. -/
-theorem normalizedEntropyProx_le_log (n : ℕ+) (x : stdSimplex ℝ (Fin (n : ℕ))) :
+theorem normalizedEntropyProx_le_log (n : ℕ+) (x : standardSimplex ℝ (Fin (n : ℕ))) :
     normalizedEntropyProxFunction n x ≤ Real.log (n : ℝ) := by
   -- After expanding the prox-function, each coordinate contribution is nonpositive on `[0, 1]`.
   rw [normalizedEntropyProxFunction_apply]
   have hsum_nonpos : ∑ i : Fin (n : ℕ), x i * Real.log (x i) ≤ 0 := by
     refine Finset.sum_nonpos fun i _ ↦ ?_
-    exact Real.mul_log_nonpos (stdSimplex.zero_le x i) (stdSimplex.le_one x i)
+    exact Real.mul_log_nonpos (standardSimplex.zero_le x i) (standardSimplex.le_one x i)
   linarith
 
 /-- The normalized entropy prox function equals `log n` at every vertex of the
 standard simplex with positive dimension `n`. -/
 theorem normalizedEntropyProx_vertex_eq_log (n : ℕ+) (i : Fin (n : ℕ)) :
-    normalizedEntropyProxFunction n (stdSimplex.vertex i) = Real.log (n : ℝ) := by
+    normalizedEntropyProxFunction n (standardSimplex.vertex i) = Real.log (n : ℝ) := by
   -- At a simplex vertex all entropy terms vanish: the `i`-coordinate is `1 * log 1`, and every
   -- other coordinate is `0 * log 0`.
   rw [normalizedEntropyProxFunction_apply]
-  suffices hsum : ∑ j : Fin (n : ℕ), (stdSimplex.vertex i : stdSimplex ℝ (Fin (n : ℕ))) j *
-      Real.log ((stdSimplex.vertex i : stdSimplex ℝ (Fin (n : ℕ))) j) = 0 by
+  suffices hsum : ∑ j : Fin (n : ℕ), (standardSimplex.vertex i : standardSimplex ℝ (Fin (n : ℕ))) j *
+      Real.log ((standardSimplex.vertex i : standardSimplex ℝ (Fin (n : ℕ))) j) = 0 by
     rw [hsum, add_zero]
   refine Finset.sum_eq_zero fun j _ ↦ ?_
   by_cases h : j = i
   · subst j
-    simp [stdSimplex.vertex_coe]
-  · simp [stdSimplex.vertex_coe, h]
+    simp [standardSimplex.vertex_coe]
+  · simp [standardSimplex.vertex_coe, h]
 
 /-- The greatest value in the range of the normalized entropy prox function on the
 standard simplex is `log n`, attained at each vertex. -/
@@ -161,7 +162,7 @@ theorem normalizedEntropyProx_isGreatest_range (n : ℕ+) :
   let i : Fin (n : ℕ) := ⟨0, hzero_lt⟩
   refine ⟨?_, ?_⟩
   · -- The maximum value is attained at a canonical simplex vertex.
-    refine ⟨stdSimplex.vertex i, ?_⟩
+    refine ⟨standardSimplex.vertex i, ?_⟩
     exact normalizedEntropyProx_vertex_eq_log n i
   · -- Every point in the range comes from a simplex point where the entropy correction is
     -- nonpositive, so the value cannot exceed `log n`.
@@ -198,16 +199,16 @@ private def subprobabilityInteriorAnchor : EuclideanSpace ℝ (Fin n) :=
 /-- Membership in the Euclidean preimage of the standard simplex is
 the coordinatewise nonnegativity-plus-sum-one condition. -/
 private theorem mem_preimage_stdSimplex_iff {x : EuclideanSpace ℝ (Fin n)} :
-    x ∈ ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' stdSimplex ℝ (Fin n)) ↔
+    x ∈ ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' standardSimplex ℝ (Fin n)) ↔
       (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
-  simp [stdSimplex]
+  simp [standardSimplex]
 
 /-- The strict subprobability simplex is open. -/
 private theorem isOpen_openSubprobabilitySimplex :
     IsOpen (openSubprobabilitySimplex n) := by
   -- Each coordinate positivity constraint is open, and the strict sum bound is open as well.
   have hpos : IsOpen {x : EuclideanSpace ℝ (Fin n) | ∀ i, 0 < x i} := by
-    simpa [Set.setOf_forall] using
+    simpa [ofPred_forall] using
       isOpen_iInter_of_finite fun i : Fin n ↦
         isOpen_lt continuous_const
           (PiLp.continuous_apply (2 : ENNReal) (fun _ : Fin n ↦ ℝ) i)
@@ -216,7 +217,7 @@ private theorem isOpen_openSubprobabilitySimplex :
       exact continuous_finsetSum _ fun i _ ↦
         PiLp.continuous_apply (2 : ENNReal) (fun _ : Fin n ↦ ℝ) i
     exact isOpen_lt hcont continuous_const
-  simpa [openSubprobabilitySimplex, Set.setOf_and] using hpos.inter hsum
+  simpa [openSubprobabilitySimplex, ofPred_and] using hpos.inter hsum
 
 /-- The strict subprobability simplex is convex. -/
 private theorem convex_openSubprobabilitySimplex :
@@ -311,7 +312,7 @@ private theorem entropyCoordinateFunction_continuous :
 /-- Every positive-time point on the segment from a standard simplex point to the
 interior anchor lies in the strict subprobability simplex. -/
 private theorem preimage_stdSimplex_segment_anchor_mem_openSubprobabilitySimplex
-    {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' stdSimplex ℝ (Fin n)))
+    {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' standardSimplex ℝ (Fin n)))
     {t : ℝ} (ht : t ∈ Set.Ioc (0 : ℝ) 1) :
     (1 - t) • x + t • subprobabilityInteriorAnchor n ∈ openSubprobabilitySimplex n := by
   have hx' : (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
@@ -444,7 +445,7 @@ private theorem EntropyGradient.hasFDerivAt
   have hEq : gradient (entropyCoordinateFunction n) =ᶠ[nhds x] G := by
     have hpos : {y : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, 0 < y i} ∈ nhds x := by
       have hopen : IsOpen {y : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, 0 < y i} := by
-        simpa [Set.setOf_forall] using
+        simpa [ofPred_forall] using
           isOpen_iInter_of_finite fun i : Fin n ↦
             isOpen_lt continuous_const
               (PiLp.continuous_apply (2 : ENNReal) (fun _ : Fin n ↦ ℝ) i)
@@ -553,15 +554,15 @@ standard simplex with respect to the coordinate `ℓ₁` seminorm. -/
 theorem EuclideanSpace.entropyFunction_strongConvexOnWith_l1_preimage_stdSimplex :
     StrongConvexOnWith
       (EuclideanSpace.l1Seminorm n) 1
-      ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' stdSimplex ℝ (Fin n))
+      ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' standardSimplex ℝ (Fin n))
       (fun x : EuclideanSpace ℝ (Fin n) ↦ entropyFunction n (EuclideanSpace.equiv (Fin n) ℝ x)) := by
   change StrongConvexOnWith (EuclideanSpace.l1Seminorm n) 1
-    ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' stdSimplex ℝ (Fin n)) (entropyCoordinateFunction n)
+    ((EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' standardSimplex ℝ (Fin n)) (entropyCoordinateFunction n)
   let S : Set (EuclideanSpace ℝ (Fin n)) :=
-    (EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' stdSimplex ℝ (Fin n)
+    (EuclideanSpace.equiv (Fin n) ℝ) ⁻¹' standardSimplex ℝ (Fin n)
   have hS_conv : Convex ℝ S := by
     simpa [S] using
-      (convex_stdSimplex ℝ (Fin n)).linear_preimage
+      (convex_standardSimplex ℝ (Fin n)).linear_preimage
         (EuclideanSpace.equiv (Fin n) ℝ).toLinearMap
   have hopenStrong :
       StrongConvexOnWith
@@ -702,11 +703,11 @@ theorem EuclideanSpace.entropyFunction_strongConvexOnWith_l1_preimage_stdSimplex
 /-- The negative entropy `x ↦ ∑ᵢ xᵢ log xᵢ` is `1`-strongly convex on the standard simplex
 in `Fin n → ℝ` with respect to the coordinate `ℓ₁` seminorm. -/
 theorem entropyFunction_strongConvexOnWith_l1_stdSimplex :
-    StrongConvexOnWith (simplexL1Seminorm n) 1 (stdSimplex ℝ (Fin n)) (entropyFunction n) := by
+    StrongConvexOnWith (simplexL1Seminorm n) 1 (standardSimplex ℝ (Fin n)) (entropyFunction n) := by
   have hLp := strongConvexOnWith_normSeminorm_iff.mpr
     ⟨zero_lt_one, negative_entropy_on_stdSimplex_is_one_strongly_convex_l1 (n := n)⟩
   have h := hLp.comp_linearMap (WithLp.linearEquiv 1 ℝ (Fin n → ℝ)).symm.toLinearMap
-  change StrongConvexOnWith (simplexL1Seminorm n) 1 (stdSimplex ℝ (Fin n))
+  change StrongConvexOnWith (simplexL1Seminorm n) 1 (standardSimplex ℝ (Fin n))
     (fun x ↦ (negative_entropy_on_stdSimplex n x).toReal) at h
   refine ⟨h.1, h.2.1, ?_⟩
   intro x hx y hy a b ha hb hab
@@ -722,7 +723,7 @@ is `1`-strongly convex on the standard simplex with respect to its coordinate
 theorem normalizedEntropyProx_strongConvexOn (n : ℕ+) :
     StrongConvexOnWith
       (simplexL1Seminorm (n : ℕ)) 1
-      (stdSimplex ℝ (Fin (n : ℕ)))
+      (standardSimplex ℝ (Fin (n : ℕ)))
       (fun x ↦ Real.log (n : ℝ) + entropyFunction (n : ℕ) x) :=
   (entropyFunction_strongConvexOnWith_l1_stdSimplex (n := (n : ℕ))).const_add
     (Real.log (n : ℝ))
@@ -733,7 +734,7 @@ with respect to the Euclidean coordinate `ℓ₁` seminorm. -/
 theorem EuclideanSpace.normalizedEntropyProx_strongConvexOn (n : ℕ+) :
     StrongConvexOnWith
       (EuclideanSpace.l1Seminorm (n : ℕ)) 1
-      ((EuclideanSpace.equiv (Fin (n : ℕ)) ℝ) ⁻¹' stdSimplex ℝ (Fin (n : ℕ)))
+      ((EuclideanSpace.equiv (Fin (n : ℕ)) ℝ) ⁻¹' standardSimplex ℝ (Fin (n : ℕ)))
       (fun x : EuclideanSpace ℝ (Fin (n : ℕ)) ↦
         Real.log (n : ℝ) +
           entropyFunction (n : ℕ) ((EuclideanSpace.equiv (Fin (n : ℕ)) ℝ) x)) :=
@@ -872,14 +873,14 @@ lemma Real.strongConvexOn_mul_log_Icc :
 
 /-- The entropy sum is `1`-strongly convex on the real standard simplex for the supremum norm. -/
 lemma entropyFunction_strongConvexOn_stdSimplex (n : ℕ) :
-    StrongConvexOn (stdSimplex ℝ (Fin n)) 1 (entropyFunction n) := by
+    StrongConvexOn (standardSimplex ℝ (Fin n)) 1 (entropyFunction n) := by
   classical
   unfold StrongConvexOn
   refine ⟨?_, ?_⟩
-  · exact convex_stdSimplex ℝ (Fin n)
+  · exact convex_standardSimplex ℝ (Fin n)
   · intro x hx y hy a b ha hb hab
-    have hxIcc := mem_Icc_of_mem_stdSimplex hx
-    have hyIcc := mem_Icc_of_mem_stdSimplex hy
+    have hxIcc := mem_Icc_of_mem_standardSimplex hx
+    have hyIcc := mem_Icc_of_mem_standardSimplex hy
     have hcoord :
         ∀ i : Fin n,
           ((a • x + b • y) i) * Real.log ((a • x + b • y) i) ≤
@@ -949,11 +950,11 @@ lemma entropyFunction_strongConvexOn_stdSimplex (n : ℕ) :
 
 /-- The entropy prox-function has prox-diameter bounded by `log n` on the standard simplex. -/
 lemma normalizedEntropyProx_diameterBound_stdSimplex (n : ℕ) :
-    IsProxDiameterBound (stdSimplex ℝ (Fin n))
+    IsProxDiameterBound (standardSimplex ℝ (Fin n))
       (fun x => Real.log (n : ℝ) + entropyFunction n x) (Real.log (n : ℝ)) := by
   classical
   intro x hx
-  have hxIcc := mem_Icc_of_mem_stdSimplex hx
+  have hxIcc := mem_Icc_of_mem_standardSimplex hx
   have hsum_nonpos : (∑ i, x i * Real.log (x i)) ≤ 0 := by
     have h' :
         (Finset.univ.sum fun i : Fin n => x i * Real.log (x i)) ≤
@@ -974,10 +975,10 @@ theorem normalizedEntropyProx_pair_bounds (n m : ℕ) :
       fun x => Real.log (n : ℝ) + entropyFunction n x
     let d2 : (Fin m → ℝ) → ℝ :=
       fun u => Real.log (m : ℝ) + entropyFunction m u
-    StrongConvexOn (stdSimplex ℝ (Fin n)) 1 d1 ∧
-      StrongConvexOn (stdSimplex ℝ (Fin m)) 1 d2 ∧
-      IsProxDiameterBound (stdSimplex ℝ (Fin n)) d1 (Real.log (n : ℝ)) ∧
-      IsProxDiameterBound (stdSimplex ℝ (Fin m)) d2 (Real.log (m : ℝ)) := by
+    StrongConvexOn (standardSimplex ℝ (Fin n)) 1 d1 ∧
+      StrongConvexOn (standardSimplex ℝ (Fin m)) 1 d2 ∧
+      IsProxDiameterBound (standardSimplex ℝ (Fin n)) d1 (Real.log (n : ℝ)) ∧
+      IsProxDiameterBound (standardSimplex ℝ (Fin m)) d2 (Real.log (m : ℝ)) := by
   classical
   dsimp
   refine ⟨?_, ?_, ?_, ?_⟩

@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Detecting affine morphisms on an affine open cover
 

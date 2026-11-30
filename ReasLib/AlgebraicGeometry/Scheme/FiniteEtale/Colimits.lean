@@ -48,7 +48,13 @@ variable {ι : Type u} [Finite ι] (Y : ι → FiniteEtale X)
 def coproduct : FiniteEtale X :=
   MorphismProperty.Over.mk _ (Sigma.desc (fun i ↦ (Y i).hom))
     ⟨finite_sigma_desc _ (fun i ↦ (Y i).prop.1),
-      IsZariskiLocalAtSource.sigmaDesc (P := @Etale) (fun i ↦ (Y i).prop.2)⟩
+      (by
+        letI : IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+          @HasRingHomProperty.instIsZariskiLocalAtSource
+            (@AlgebraicGeometry.Etale.{u}) (@RingHom.Etale)
+            AlgebraicGeometry.Etale.instHasRingHomPropertyEtale
+        exact IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale.{u})
+          (f := fun i ↦ (Y i).hom) (fun i ↦ (Y i).prop.2))⟩
 
 end Coproducts
 
@@ -85,8 +91,7 @@ def restrictHom {W W' : FiniteEtale X} (f : W ⟶ W') (U : X.Opens) :
     (preimage W U).toScheme ⟶ (preimage W' U).toScheme :=
   f.left.resLE (preimage W' U) (preimage W U) (by
     change W.hom ⁻¹ᵁ U ≤ (f.left ≫ W'.hom) ⁻¹ᵁ U
-    rw [MorphismProperty.Over.w f]
-    exact le_rfl)
+    rw [MorphismProperty.Over.w f])
 
 /-- Restriction between the affine base section rings. -/
 def baseRestrict {U V : X.Opens} (h : U ≤ V) : baseRing V ⟶ baseRing U :=

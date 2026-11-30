@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Data.Set.Basic
 
 public section
@@ -42,29 +42,27 @@ def equivalenceClass (A : Set α) (R : Subtype A → Subtype A → Prop) (a : Su
 /-- A relation is an equivalence relation exactly when it is reflexive, symmetric,
 and transitive. -/
 theorem equivalence_iff (R : X → X → Prop) :
-    (Reflexive R ∧ Symmetric R ∧ Transitive R) ↔ Equivalence R := by
+    (Std.Refl R ∧ Std.Symm R ∧ IsTrans X R) ↔ Equivalence R := by
   constructor
   · rintro ⟨hR, hS, hT⟩
     refine ⟨?_, ?_, ?_⟩
-    · exact hR
+    · exact hR.refl
     · intro x y hxy
-      exact hS hxy
+      exact hS.symm x y hxy
     · intro x y z hxy hyz
-      exact hT hxy hyz
+      exact hT.trans _ _ _ hxy hyz
   · intro h
     constructor
-    · exact h.refl
+    · exact ⟨h.refl⟩
     · constructor
-      · intro x y hxy
-        exact h.symm hxy
-      · intro x y z hxy hyz
-        exact h.trans hxy hyz
+      · exact ⟨fun _ _ hxy ↦ h.symm hxy⟩
+      · exact ⟨fun _ _ _ hxy hyz ↦ h.trans hxy hyz⟩
 
 /-- Every element belongs to its own equivalence class, and every class containing
 that element equals its class. -/
 theorem equivalenceClass_unique (R : X → X → Prop) (hR : Equivalence R) (a : X) :
-    a ∈ setOf (R a) ∧
-      ∀ b : X, a ∈ setOf (R b) → setOf (R b) = setOf (R a) := by
+    a ∈ Set.ofPred (R a) ∧
+      ∀ b : X, a ∈ Set.ofPred (R b) → Set.ofPred (R b) = Set.ofPred (R a) := by
   constructor
   · exact hR.refl a
   · intro b hab
@@ -80,7 +78,7 @@ theorem equivalenceClass_unique (R : X → X → Prop) (hR : Equivalence R) (a :
 /-- Two elements are related by an equivalence relation exactly when their
 row equivalence classes are equal. -/
 theorem related_iff_equivalenceClass_eq (R : X → X → Prop) (hR : Equivalence R)
-    (a b : X) : R a b ↔ setOf (R a) = setOf (R b) := by
+    (a b : X) : R a b ↔ Set.ofPred (R a) = Set.ofPred (R b) := by
   constructor
   · intro h
     apply Set.ext
@@ -92,8 +90,8 @@ theorem related_iff_equivalenceClass_eq (R : X → X → Prop) (hR : Equivalence
     · intro hx
       exact hR.trans h hx
   · intro h
-    have ha : a ∈ setOf (R a) := hR.refl a
-    have : a ∈ setOf (R b) := by simpa [h] using ha
+    have ha : a ∈ Set.ofPred (R a) := hR.refl a
+    have : a ∈ Set.ofPred (R b) := by simpa [h] using ha
     exact hR.symm this
 
 end ReasLib.Relation

@@ -1227,7 +1227,7 @@ private lemma reCharFunTaylorRemainderBound
       differentiableOn_iteratedDerivWithin_of_eqOn_Ioo hDiffOn hEqOn
     have hOrderCast : ((2 * m - 2 : ℕ) : WithTop ℕ∞) = 2 * (m : WithTop ℕ∞) - 2 := by
       change (((2 * m - 2 : ℕ) : ℕ∞) : WithTop ℕ∞) = _
-      rw [ENat.coe_sub, WithTop.coe_sub, ENat.coe_mul, WithTop.coe_mul]
+      rw [ENat.natCast_sub, WithTop.coe_sub, ENat.natCast_mul, WithTop.coe_mul]
       simp only [WithTop.coe_natCast, Nat.cast_ofNat, WithTop.coe_ofNat]
     rcases taylor_mean_remainder_cauchy (f := u) (x₀ := 0) (x := a) (n := 2 * m - 2)
         (ne_of_lt ha_pos)
@@ -1415,7 +1415,7 @@ private lemma integrableEvenPower_of_derivativeChain_of_lowerMoments
     have hOrder : 2 * (m - 1) = 2 * m - 2 := by omega
     have hOrderCast : ((2 * m - 2 : ℕ) : WithTop ℕ∞) = 2 * (m : WithTop ℕ∞) - 2 := by
       change (((2 * m - 2 : ℕ) : ℕ∞) : WithTop ℕ∞) = _
-      rw [ENat.coe_sub, WithTop.coe_sub, ENat.coe_mul, WithTop.coe_mul]
+      rw [ENat.natCast_sub, WithTop.coe_sub, ENat.natCast_mul, WithTop.coe_mul]
       simp only [WithTop.coe_natCast, Nat.cast_ofNat, WithTop.coe_ofNat]
     simpa only [hOrder, hOrderCast, u, Function.comp_def, Complex.reCLM_apply] using
       Complex.reCLM.contDiff.comp (MeasureTheory.contDiff_charFun (μ := μ) hMem)

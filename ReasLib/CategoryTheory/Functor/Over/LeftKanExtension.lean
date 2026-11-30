@@ -165,8 +165,12 @@ theorem objIsoSigma.inv_mk
     (a : V ⟶ U) (s : G.obj (op (Over.mk a))) :
     (objIsoSigma U G V).inv ⟨a, s⟩ =
       (((Over.forget U).op.leftKanExtensionUnit G).app (op (Over.mk a))) s := by
-  apply (objIsoSigma U G V).toEquiv.injective
-  simpa using (objIsoSigma.hom_unitApp U G a s).symm
+  rw [← objIsoSigma.hom_unitApp U G a s]
+  let e := objIsoSigma U G V
+  let x := (((Over.forget U).op.leftKanExtensionUnit G).app (op (Over.mk a))) s
+  change (e.hom ≫ e.inv) x = x
+  simp only [e.hom_inv_id]
+  exact CategoryTheory.types_id_apply _ x
 
 /-- The inverse fiber chart has the expected underlying left-Kan-extension unit generator. -/
 @[simp]

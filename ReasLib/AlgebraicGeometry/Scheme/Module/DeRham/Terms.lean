@@ -46,10 +46,20 @@ variable {A : Type u} [CommRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A))
 variable (M : Y.Modules)
 
 /-- Restriction of scalars as an actual functor on all local sections. -/
-noncomputable def baseFunctor : Y.Modules ⥤ TopCat.Sheaf (ModuleCat.{u} A) Y.toTopCat :=
-  SheafOfModules.forgetToSheafModuleCat Y.ringCatSheaf (op ⊤)
-      (initialOpOfTerminal isTerminalTop) ⋙
-    sheafCompose (Opens.grothendieckTopology Y.toTopCat)
-      (ModuleCat.restrictScalars (Scheme.Hom.globalSectionsMap f))
+noncomputable def baseFunctor : Y.Modules ⥤ TopCat.Sheaf (ModuleCat.{u} A) Y.toTopCat := by
+  letI : PreservesLimitsOfSize.{u, u}
+      (ModuleCat.restrictScalars.{u} (Scheme.Hom.globalSectionsMap f)) :=
+    (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+      (Scheme.Hom.globalSectionsMap f)).rightAdjoint_preservesLimits
+  let hCompose : (Opens.grothendieckTopology Y.toTopCat).HasSheafCompose
+      (ModuleCat.restrictScalars.{u} (Scheme.Hom.globalSectionsMap f)) :=
+    hasSheafCompose_of_preservesLimitsOfSize
+      (F := ModuleCat.restrictScalars.{u} (Scheme.Hom.globalSectionsMap f))
+      (Opens.grothendieckTopology Y.toTopCat)
+  exact
+    SheafOfModules.forgetToSheafModuleCat Y.ringCatSheaf (op ⊤)
+        (initialOpOfTerminal isTerminalTop) ⋙
+      @sheafCompose _ _ _ _ _ _ (Opens.grothendieckTopology Y.toTopCat)
+        (ModuleCat.restrictScalars.{u} (Scheme.Hom.globalSectionsMap f)) hCompose
 
 end AlgebraicGeometry.Scheme.Modules.DeRham

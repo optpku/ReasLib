@@ -35,24 +35,24 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The based functor over `C` induced by the source map of a groupoid in functors. -/
 def sourceBasedFunctor (G : GroupoidInFunctors C) :
-    BasedCategory.ofFunctor (CategoryOfElements.π G.R) ⥤ᵇ
-      BasedCategory.ofFunctor (CategoryOfElements.π G.U) :=
-  BasedFunctor.ofFunctor (CategoryOfElements.map G.s) (CategoryOfElements.map_π G.s)
+    BasedCategory.ofFunctor (Functor.Elements.π G.R) ⥤ᵇ
+      BasedCategory.ofFunctor (Functor.Elements.π G.U) :=
+  BasedFunctor.ofFunctor (NatTrans.mapElements G.s) (NatTrans.mapElements_comp_π G.s)
 
 /-- The underlying functor of `sourceBasedFunctor` is the category-of-elements map of `s`. -/
 theorem sourceBasedFunctor_toFunctor (G : GroupoidInFunctors C) :
-    (sourceBasedFunctor G).toFunctor = CategoryOfElements.map G.s :=
+    (sourceBasedFunctor G).toFunctor = NatTrans.mapElements G.s :=
   rfl
 
 /-- The based functor over `C` induced by the target map of a groupoid in functors. -/
 def targetBasedFunctor (G : GroupoidInFunctors C) :
-    BasedCategory.ofFunctor (CategoryOfElements.π G.R) ⥤ᵇ
-      BasedCategory.ofFunctor (CategoryOfElements.π G.U) :=
-  BasedFunctor.ofFunctor (CategoryOfElements.map G.t) (CategoryOfElements.map_π G.t)
+    BasedCategory.ofFunctor (Functor.Elements.π G.R) ⥤ᵇ
+      BasedCategory.ofFunctor (Functor.Elements.π G.U) :=
+  BasedFunctor.ofFunctor (NatTrans.mapElements G.t) (NatTrans.mapElements_comp_π G.t)
 
 /-- The underlying functor of `targetBasedFunctor` is the category-of-elements map of `t`. -/
 theorem targetBasedFunctor_toFunctor (G : GroupoidInFunctors C) :
-    (targetBasedFunctor G).toFunctor = CategoryOfElements.map G.t :=
+    (targetBasedFunctor G).toFunctor = NatTrans.mapElements G.t :=
   rfl
 
 end SourceTarget

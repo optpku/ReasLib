@@ -104,7 +104,7 @@ theorem intGrading_nat (k : Type u) [CommRing k] (d n : ℕ) :
 /-- In negative degree, the integer Fermat grading is the zero submodule. -/
 theorem intGrading_neg (k : Type u) [CommRing k] (d : ℕ) {n : ℤ} (hn : n < 0) :
     intGrading k d n = ⊥ := by
-  exact if_neg (not_le.mpr hn)
+  exact ite_eq_right (not_le.mpr hn)
 
 /-- Each integer degree piece of the Fermat coordinate ring is a finite module over the field. -/
 instance instLocallyFinite (k : Type u) [Field k] (d : ℕ) :
@@ -114,7 +114,7 @@ instance instLocallyFinite (k : Type u) [Field k] (d : ℕ) :
   by_cases hn : 0 ≤ n
   · change Module.Finite k (intGrading k d n)
     change Module.Finite k ↥(if 0 ≤ n then grading k d n.toNat else ⊥)
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     exact Module.Finite.iff_fg.mpr
       ((homogeneousSubmodule_fg (Fin 3) k n.toNat).map
         (Ideal.Quotient.mkₐ k (ideal k d)).toLinearMap)

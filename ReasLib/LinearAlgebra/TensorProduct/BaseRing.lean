@@ -77,10 +77,11 @@ theorem baseRingSemilinearEquiv_map_smul
     (t : T) (x : M ⊗[R] N) :
     baseRingSemilinearEquiv e hM hN (t • x) =
       t • baseRingSemilinearEquiv e hM hN x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul m n => rfl
-  | add x y hx hy => simp only [smul_add, map_add, hx, hy]
+  refine TensorProduct.inductionOn x ?_ ?_
+  · intro m n
+    rfl
+  · intro x y hx hy
+    simp only [smul_add, map_add, hx, hy]
 
 /-- Change the base ring of a tensor product along a ring equivalence whose actions agree on
 both tensor factors. -/

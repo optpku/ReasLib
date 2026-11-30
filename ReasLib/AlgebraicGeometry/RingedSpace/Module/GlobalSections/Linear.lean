@@ -39,6 +39,7 @@ abbrev restrict (X : RingedSpace.{u}) (U : Opens X.carrier) :
 noncomputable abbrev mulApp
     (f : globalSectionsRing X) (M : X.Modules) (U : (Opens X.carrier)ᵒᵖ) :
     M.val.obj U ⟶ M.val.obj U :=
+  letI : Module (X.presheaf.obj U) (M.val.obj U) := (M.val.obj U).isModule
   ModuleCat.ofHom
     (LinearMap.lsmul (X.presheaf.obj U) (M.val.obj U)
       ((restrict X U.unop).hom f))

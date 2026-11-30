@@ -283,7 +283,7 @@ private lemma reverseFirstStep_subset_coordinateBounds :
   -- Check the invariant on the three generator slices and lift it through convexity.
   refine convexHull_min ?_ convex_reverseCoordinateBoundSet
   intro x hx
-  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq] at hx
+  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq] at hx
   rcases hx with hx | hx
   · rcases hx with hx | hx
     · rcases hx with ⟨hxP, hx1eq⟩
@@ -331,7 +331,7 @@ private lemma reverseIter_subset_origin :
   -- The first-step bounds kill the `x₀ = 1` and `x₀ = 2` slices and collapse `x₀ = 0` to the origin.
   refine convexHull_min ?_ (convex_singleton originPoint)
   intro x hx
-  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq] at hx
+  simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq] at hx
   rcases hx with hx | hx
   · rcases hx with hx | hx
     · rcases hx with ⟨hxFirst, hx0eq⟩

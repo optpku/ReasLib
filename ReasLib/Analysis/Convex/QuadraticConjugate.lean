@@ -6,7 +6,7 @@ public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.LinearAlgebra.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.PosDef
 public import ReasLib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring

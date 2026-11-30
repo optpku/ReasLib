@@ -74,7 +74,7 @@ private theorem pointRingSheaf_sections_subsingleton_of_not_mem
       (pointRingSheaf X p R)).1.obj (Opposite.op V)) := by
   classical
   change Subsingleton ((if p ∈ V then CommRingCat.of R else ⊤_ CommRingCat) : CommRingCat)
-  rw [if_neg hx]
+  rw [ite_eq_right hx]
   exact CommRingCat.subsingleton_of_isTerminal CategoryTheory.Limits.terminalIsTerminal
 
 end AlgebraicGeometry

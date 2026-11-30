@@ -118,11 +118,11 @@ private theorem measure_limsup_abs_gt_succ_eq_zero_iff_integrable
       simp [hω]
   have hlimsup_eq :
       limsup (α := Set Ω) A atTop =ᵐ[P] limsup (α := Set Ω) B atTop := by
-    refine eventuallyEq_set.2 ?_
+    refine eventuallyEqSet_iff.2 ?_
     have hAll : ∀ᵐ ω ∂P, ∀ n, ω ∈ A n ↔ ω ∈ B n := by
       rw [ae_all_iff]
       intro n
-      simpa [eventuallyEq_set] using hAeqB n
+      simpa [eventuallyEqSet_iff] using hAeqB n
     filter_upwards [hAll] with ω hω
     have hfreq :
         (∃ᶠ n : ℕ in atTop, ω ∈ A n) ↔ ∃ᶠ n : ℕ in atTop, ω ∈ B n := by

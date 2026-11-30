@@ -26,7 +26,7 @@ theorem norm_partitionEvaluation_le
     ‖jet c.length (fun j ↦ v (c.partSize j))‖ ≤ (A : ℝ) * (B : ℝ) ^ c.length := by
   have hproduct : (∏ j : Fin c.length, ‖v (c.partSize j)‖) ≤
       ∏ _j : Fin c.length, (B : ℝ) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro j _
       exact norm_nonneg _
     · intro j _

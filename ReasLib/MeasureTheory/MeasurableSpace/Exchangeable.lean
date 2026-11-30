@@ -239,7 +239,7 @@ theorem exchangeableSigmaAlgebra_eq_comap_iInf_nSymmetricSequenceSigmaAlgebra
 /-- Permuting the first `n` coordinates of a sequence is measurable in the product sigma-algebra. -/
 theorem measurable_permutePrefix (n : ℕ) (ρ : Equiv.Perm (Fin n)) :
     Measurable (permutePrefix n ρ : (ℕ → E) → ℕ → E) := by
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply ((ρ.extendDomain Fin.equivSubtype) i)
 
 /-- The prefix permutation average of a measurable real-valued sequence functional, evaluated

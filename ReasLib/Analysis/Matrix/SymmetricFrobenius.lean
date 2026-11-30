@@ -161,8 +161,7 @@ instance symmetricMatrixIsUniformAddGroup :
 @[simp] theorem norm_coe
     (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
     ‖X‖ = @norm _ (Matrix.identityFrobeniusNormedAddCommGroup (n := n)).toNorm X.val :=
-  @Submodule.coe_norm ℝ _ _
-    (Matrix.identityFrobeniusNormedAddCommGroup (n := n)).toSeminormedAddCommGroup _ _ X
+  rfl
 
 /-- The induced real inner product on symmetric matrices is the Frobenius pairing. -/
 @[simp] theorem inner_eq_frobeniusInner

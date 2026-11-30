@@ -95,13 +95,17 @@ def coproductForgetIso {S : Scheme.{u}} {I : Type v} [Small.{u} I] (U : I → Ov
 comparison `(∐ U).left ≅ ∐ (U i).left`. -/
 def CoproductSection.sigmaPiece {S : Scheme.{u}} {I : Type v} [Small.{u} I] (U : I → Over S)
     (i : I) : (∐ U).left.Opens :=
-  (coproductForgetIso U).hom ⁻¹ᵁ ((sigmaOpenCover fun j : I ↦ (U j).left).f i).opensRange
+  let cover := sigmaOpenCover fun j : I ↦ (U j).left
+  letI : IsOpenImmersion (cover.f i) := cover.map_prop i
+  (coproductForgetIso U).hom ⁻¹ᵁ (cover.f i).opensRange
 
 /-- The identification of the `i`-th clopen piece of `∐ U` with the scheme `U i`. -/
 def CoproductSection.sigmaPieceHom {S : Scheme.{u}} {I : Type v} [Small.{u} I] (U : I → Over S)
     (i : I) :
     (Over.mk ((CoproductSection.sigmaPiece U i).ι ≫ (∐ U).hom)).left ⟶ (U i).left :=
-  let f := (sigmaOpenCover fun j : I ↦ (U j).left).f i
+  let cover := sigmaOpenCover fun j : I ↦ (U j).left
+  let f := cover.f i
+  letI : IsOpenImmersion f := cover.map_prop i
   (coproductForgetIso U).hom ∣_ f.opensRange ≫
     (IsOpenImmersion.isoOfRangeEq f f.opensRange.ι
       ((Scheme.Hom.coe_opensRange f).trans (Scheme.Opens.range_ι f.opensRange).symm)).inv

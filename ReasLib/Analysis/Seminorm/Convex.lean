@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.ClosedWithTopFunction
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Convex.Continuous
 
 public section

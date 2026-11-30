@@ -37,7 +37,7 @@ private theorem inverseSection_left {R : Type u} [Ring R]
     Function.LeftInverse (inverseSection f) f := by
   intro x
   dsimp [inverseSection]
-  rw [dif_pos ⟨x, rfl⟩]
+  rw [dite_eq_left ⟨x, rfl⟩]
   exact hf.1 (Exists.choose_spec (⟨x, rfl⟩ : ∃ y, f y = f x))
 
 private theorem inverseSection_right {R : Type u} [Ring R]
@@ -45,7 +45,7 @@ private theorem inverseSection_right {R : Type u} [Ring R]
     Function.RightInverse (inverseSection f) f := by
   intro y
   dsimp [inverseSection]
-  rw [dif_pos (hf.2 y)]
+  rw [dite_eq_left (hf.2 y)]
   exact Exists.choose_spec (hf.2 y)
 
 end AlgebraicGeometry.GroupoidsOver.QCoh

@@ -168,8 +168,12 @@ def two_block_alternating_minimization_x2_objective
   -- Normalize the `Fin 2` mixed state coordinatewise; there is no block before `0`.
   funext j
   fin_cases j
-  · simp [alternating_minimization_partial_state]
-  · simp [alternating_minimization_partial_state]
+  · exact alternating_minimization_partial_state_apply_self
+      (two_block_alternating_minimization_state x1k x2k)
+      (two_block_alternating_minimization_state x1Next x2Next) 0 x1
+  · change Function.update (two_block_alternating_minimization_state x1k x2k) 0 x1 1 = x2k
+    exact Function.update_of_ne (by decide : (1 : Fin 2) ≠ 0) x1
+      (two_block_alternating_minimization_state x1k x2k)
 
 /-- The block-`1` mixed state consists of the updated first block and the candidate second block. -/
 @[simp] theorem two_block_partial_state_one_eq_state
@@ -184,7 +188,9 @@ def two_block_alternating_minimization_x2_objective
   funext j
   fin_cases j
   · simp [alternating_minimization_partial_state]
-  · simp [alternating_minimization_partial_state]
+  · exact alternating_minimization_partial_state_apply_self
+      (two_block_alternating_minimization_state x1k x2k)
+      (two_block_alternating_minimization_state x1Next x2Next) 1 x2
 
 /-- The zeroth mixed block objective is the first-coordinate slice with the old second block frozen. -/
 @[simp] theorem two_block_alternating_minimization_block_objective_zero_apply
@@ -198,7 +204,8 @@ def two_block_alternating_minimization_x2_objective
         x1 =
       two_block_alternating_minimization_x1_objective f g1 g2 x2k x1 := by
   -- Rewrite the canonical block-`0` objective through the normalized mixed state.
-  simp [alternating_minimization_block_objective_apply]
+  exact congrArg (two_block_alternating_minimization_objective_blocks f g1 g2)
+    (two_block_partial_state_zero_eq_state x1k x1Next x2k x2Next x1)
 
 /-- The first mixed block objective is the second-coordinate slice with the updated first block frozen. -/
 @[simp] theorem two_block_alternating_minimization_block_objective_one_apply
@@ -212,7 +219,8 @@ def two_block_alternating_minimization_x2_objective
         x2 =
       two_block_alternating_minimization_x2_objective f g1 g2 x1Next x2 := by
   -- Rewrite the canonical block-`1` objective through the normalized mixed state.
-  simp [alternating_minimization_block_objective_apply]
+  exact congrArg (two_block_alternating_minimization_objective_blocks f g1 g2)
+    (two_block_partial_state_one_eq_state x1k x1Next x2k x2Next x2)
 
 /-- The half-step state `x^{k+1/2} = (x1 (k + 1), x2 k)` after the first-block update
 and before the second-block update. -/

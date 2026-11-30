@@ -5,7 +5,6 @@ public import Mathlib.Data.Int.Notation
 @[expose] public section
 
 set_option maxRecDepth 8192
-set_option linter.style.longLine false
 
 namespace ADMM.UnitCircle.LowerCertificate.Data
 

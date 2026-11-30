@@ -1411,7 +1411,7 @@ theorem convexHull_mixedIntegerSet_subset_y_eq_zero :
   · intro v hv
     simpa using y_eq_zero_of_mem_mixedIntegerSet hv
   · intro x hx y hy a b ha hb hab
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
+    simp only [Set.mem_ofPred_eq] at hx hy ⊢
     -- The third coordinate of a convex combination depends only on the third coordinates.
     simp [Pi.add_apply, Pi.smul_apply, hx, hy]
 

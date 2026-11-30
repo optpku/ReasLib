@@ -113,7 +113,7 @@ instance isLocal
     {k : Type u} [CommRing k] {A : Type v} [CommRing A] [IsLocalRing A]
     [Algebra k A] (S : Stage k A) :
     IsLocalHom (algebraMap S.carrier A) :=
-  ((local_hom_TFAE (algebraMap S.carrier A)).out 2 0).mp S.mapsMaximalIdeal.le
+  ((local_hom_TFAE (algebraMap S.carrier A)).out 3 1).mp S.mapsMaximalIdeal.le
 
 end algebraMap
 

@@ -25,7 +25,7 @@ lemma integrable_birkhoffSum (P : Measure Ω) {τ : Ω → Ω} (hτ : MeasurePre
       rw [show (fun ω ↦ birkhoffSum τ X0 (n + 1) ω) =
           fun ω ↦ X0 ω + birkhoffSum τ X0 n (τ ω) by
             funext ω
-            rw [birkhoffSum_succ']]
+            exact birkhoffSum_succ_apply' τ X0 n ω]
       exact hX0.add (hτ.integrable_comp_of_integrable ih)
 
 end MeasureTheory

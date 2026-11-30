@@ -110,7 +110,7 @@ lemma mgf_bernoulli_sum_neg_le {δ : ℝ} :
       rw [coordinate_mgf_eq (P := P) (p := p) (X := X) hX_law i (-δ)]
     _ ≤ ∏ i, Real.exp ((Real.exp (-δ) - 1) * (p i : ℝ)) := by
       -- Bound each affine Bernoulli factor by the corresponding exponential.
-      refine Finset.prod_le_prod ?_ ?_
+      refine Finset.prod_le_prod₀ ?_ ?_
       · intro i hi
         have hp0 : 0 ≤ (p i : ℝ) := (p i).2.1
         have hp1 : (p i : ℝ) ≤ 1 := (p i).2.2

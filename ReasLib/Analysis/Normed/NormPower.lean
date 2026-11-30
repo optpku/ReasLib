@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.MeanInequalitiesPow
 
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
 public section
 
 universe u

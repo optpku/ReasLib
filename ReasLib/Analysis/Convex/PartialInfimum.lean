@@ -269,7 +269,7 @@ theorem partialInfProjection_univ_sublevel_eq
     {x | partialInfProjection Set.univ F x ≤ (level : EReal)} =
       ⋂ (ε : EReal) (_ : 0 < ε), ⋃ y : Y, {x | F (x, y) ≤ (level : EReal) + ε} := by
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion]
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_iUnion]
   constructor
   · intro hx ε hε
     have hlt : partialInfProjection Set.univ F x < (level : EReal) + ε := by
@@ -300,7 +300,7 @@ theorem partialInfProjection_univ_le_iff
     (F : X × Y → EReal) (x : X) (level : ℝ) :
     partialInfProjection Set.univ F x ≤ (level : EReal) ↔
       ∀ ε : EReal, 0 < ε → ∃ y : Y, F (x, y) ≤ (level : EReal) + ε := by
-  simpa only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion] using
+  simpa only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_iUnion] using
     iff_of_eq (congrArg (fun s : Set X ↦ x ∈ s) (partialInfProjection_univ_sublevel_eq F level))
 
 /-- On the finite-value domain of the unconstrained partial infimum, membership in a real
@@ -315,7 +315,7 @@ theorem partialInfProjection_univ_finiteSublevel_eq
         ⋂ (ε : EReal) (_ : 0 < ε), ⋃ y : Y,
           {x | x ∈ {z | F (z, y) ≠ ⊤ ∧ F (z, y) ≠ ⊥} ∧ F (x, y) ≤ (level : EReal) + ε} := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hxdom, hlevel⟩
     refine ⟨hxdom, ?_⟩

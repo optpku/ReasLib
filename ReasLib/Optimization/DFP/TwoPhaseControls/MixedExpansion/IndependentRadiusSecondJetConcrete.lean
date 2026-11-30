@@ -866,7 +866,7 @@ lemma orientedEigenframe_frame_negate_gradient_of_inner_ne_zero
       have hnonpos : inner ℝ (RealSymmetric2.lowVector a b d) (-g) ≤ 0 := by
         simpa only [inner_neg_right] using neg_nonpos.mpr (le_of_lt hpos)
       exact not_lt_of_ge hnonpos
-    rw [if_pos hpos, if_neg hneg]
+    rw [ite_eq_left hpos, ite_eq_right hneg]
     exact euclideanPlane_frame_neg_of_vector _
   · have hnonpos : inner ℝ (RealSymmetric2.lowVector a b d) g ≤ 0 :=
       le_of_not_gt hpos
@@ -874,7 +874,7 @@ lemma orientedEigenframe_frame_negate_gradient_of_inner_ne_zero
       lt_of_le_of_ne hnonpos hinner
     have hposNeg : 0 < inner ℝ (RealSymmetric2.lowVector a b d) (-g) := by
       simpa only [inner_neg_right] using neg_pos.mpr hneg
-    rw [if_neg hpos, if_pos hposNeg]
+    rw [ite_eq_right hpos, ite_eq_left hposNeg]
     rw [euclideanPlane_frame_neg_of_vector]
     simp
 

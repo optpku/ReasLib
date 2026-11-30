@@ -116,7 +116,7 @@ theorem smoothNormApproxTotalVariation_tendstoUniformlyOn
   have hsmall :
       ∀ᶠ β in nhdsWithin (0 : ℝ) (Set.Ioi 0),
         ENNReal.ofReal (β * (domainMeasure Ω Set.univ).toReal) < δ := by
-    simpa only [Set.mem_setOf_eq] using
+    simpa only [Set.mem_ofPred_eq] using
       hofReal.eventually (Iio_mem_nhds (by simpa using hδ))
   filter_upwards [self_mem_nhdsWithin, hsmall] with β hβ hsmallβ f hf
   exact smoothNormApproxTotalVariation_edist_lt_of_smallError
@@ -165,7 +165,7 @@ theorem huberApproxTotalVariation_tendstoUniformlyOn
   have hsmall :
       ∀ᶠ ε in nhdsWithin (0 : ℝ) (Set.Ioi 0),
         ENNReal.ofReal ((ε / 2) * (domainMeasure Ω Set.univ).toReal) < δ := by
-    simpa only [Set.mem_setOf_eq] using
+    simpa only [Set.mem_ofPred_eq] using
       hofReal.eventually (Iio_mem_nhds (by simpa using hδ))
   filter_upwards [self_mem_nhdsWithin, hsmall] with ε hε hsmallε f hf
   exact huberApproxTotalVariation_edist_lt_of_smallError

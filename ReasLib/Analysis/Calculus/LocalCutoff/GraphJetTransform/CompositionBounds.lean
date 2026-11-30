@@ -60,9 +60,9 @@ theorem norm_sum_nonOnes_le_of_length_split
         ‖t‖ < δ → ‖b c u t‖ ≤ branchBound c u t := by
     intro c hc
     rcases length_lt_or_eq_pred_of_ne_ones hc with hlow | hcritical
-    · simpa only [branchBound, if_pos hlow] using h_lower c hc hlow
+    · simpa only [branchBound, ite_eq_left hlow] using h_lower c hc hlow
     · have hnotlow : ¬ c.length < r - 1 := Nat.not_lt_of_ge hcritical.ge
-      simpa only [branchBound, if_neg hnotlow] using
+      simpa only [branchBound, ite_eq_right hnotlow] using
         h_critical c hc hcritical
   have hbranch_eventually (c : Composition r) (hc : c ≠ Composition.ones r) :
       ∀ᶠ t in 𝓝 (0 : ℝ), ∀ u ∈ K, ‖b c u t‖ ≤ branchBound c u t := by
@@ -154,9 +154,9 @@ theorem norm_sum_nonOnes_le_mul_of_length_split
       ∃ δ > 0, ∀ u ∈ K, ∀ t : ℝ, ‖t‖ < δ → ‖b c u t‖ ≤ coefficient c * ‖t‖ := by
     intro c hc
     rcases length_lt_or_eq_pred_of_ne_ones hc with hlow | hcritical
-    · simpa only [coefficient, if_pos hlow] using h_lower c hc hlow
+    · simpa only [coefficient, ite_eq_left hlow] using h_lower c hc hlow
     · have hnotlow : ¬ c.length < r - 1 := Nat.not_lt_of_ge hcritical.ge
-      simpa only [coefficient, if_neg hnotlow] using h_critical c hc hcritical
+      simpa only [coefficient, ite_eq_right hnotlow] using h_critical c hc hcritical
   exact LocalCutoff.GraphTransform.UniformRemainder.finiteNonDistinguishedSum_uniformBoundOn
     (Composition.ones r) K b coefficient hbranch
 

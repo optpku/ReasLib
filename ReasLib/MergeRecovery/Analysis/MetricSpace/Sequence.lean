@@ -45,7 +45,7 @@ theorem Bornology.IsBounded.isConnected_setOf_mapClusterPt
     (hstep : Tendsto (fun n => dist (u (n+1)) (u n)) atTop (𝓝 0)) :
     IsConnected {x | MapClusterPt x atTop u} := by
   let K : Set X := {x | MapClusterPt x atTop u}
-  have hclosed : IsClosed K := isClosed_setOf_clusterPt
+  have hclosed : IsClosed K := isClosed_setOfPred_clusterPt
   have hC : IsCompact (closure (range u)) := hb.isCompact_closure
   have hmem : ∀ᶠ n in atTop, u n ∈ closure (range u) :=
     Eventually.of_forall (fun n => subset_closure (mem_range_self n))
@@ -61,7 +61,7 @@ theorem Bornology.IsBounded.isConnected_setOf_mapClusterPt
   refine ⟨hne, ?_⟩
   rw [isPreconnected_closed_iff]
   by_contra hn
-  push_neg at hn
+  push Not at hn
   obtain ⟨a,b,ha,hb,hcover,hna,hnb,hdisj⟩ := hn
   let A := K ∩ a
   let B := K ∩ b

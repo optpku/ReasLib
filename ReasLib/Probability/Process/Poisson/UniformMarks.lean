@@ -168,7 +168,7 @@ private theorem measurable_prefix_gridLabel {m n : ℕ} (u : Fin (m + 1) → I)
     (hu : Monotone u) (h0 : u 0 = 0) (h1 : u (Fin.last m) = 1) :
     Measurable (fun x : ℕ → I ↦ fun j : Fin n ↦ fullGridLabel u h1 (x j)) := by
   -- Proof comment: each coordinate is an evaluation map followed by the measurable label map.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro j
   exact (measurable_fullGridLabel u hu h0 h1).comp (measurable_pi_apply (j : ℕ))
 
@@ -260,13 +260,13 @@ private theorem gridMarkCount_preimage_singleton {m : ℕ}
         have hsum : ∑ i, fullGridCount u h1 L X ω i = ∑ i, k i := by
           exact congrArg (fun v : Fin (m + 1) → ℕ ↦ ∑ i, v i) hω
         simpa [sum_gridMarkCount L X u h1 ω] using hsum
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [← fullGridCount_eq_multinomialCount_of_length_eq L X u h1 hLω]
       exact hω
   · rintro ⟨hLω, hω⟩
     -- Proof comment: the fixed-length count identity rewrites the target event back to the
     -- random-length full-grid count event.
-    simp only [Set.mem_setOf_eq] at hLω hω
+    simp only [Set.mem_ofPred_eq] at hLω hω
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     rw [fullGridCount_eq_multinomialCount_of_length_eq L X u h1 hLω]
     exact hω
@@ -297,7 +297,7 @@ private theorem measure_gridMarkCount_eq {m : ℕ}
   let Y : ℕ → Ω → Fin (m + 1) := fun j ω ↦ label (X (j + 1) ω)
   have hlabel : Measurable label := measurable_fullGridLabel u hu h0 h1
   have hLY : IndepFun L (fun ω j ↦ Y j ω) P :=
-    hLX_indep.comp measurable_id (measurable_pi_lambda _ fun j ↦
+    hLX_indep.comp measurable_id (Measurable.of_eval fun j ↦
       hlabel.comp (measurable_pi_apply j))
   have hY : iIndepFun Y P := hX_iid.iIndepFun.comp (fun _ ↦ label) (fun _ ↦ hlabel)
   have hY_law : ∀ j, HasLaw (Y j) (fullGridLabelPMF u hu h0 h1).toMeasure P :=
@@ -319,7 +319,7 @@ theorem fullGridCountHasLawPiPoisson {m : ℕ}
   let Y : ℕ → Ω → Fin (m + 1) := fun j ω ↦ label (X (j + 1) ω)
   have hlabel : Measurable label := measurable_fullGridLabel u hu h0 h1
   have hLY : IndepFun L (fun ω j ↦ Y j ω) P :=
-    hLX_indep.comp measurable_id (measurable_pi_lambda _ fun j ↦
+    hLX_indep.comp measurable_id (Measurable.of_eval fun j ↦
       hlabel.comp (measurable_pi_apply j))
   have hY : iIndepFun Y P := hX_iid.iIndepFun.comp (fun _ ↦ label) (fun _ ↦ hlabel)
   have hY_law : ∀ j, HasLaw (Y j) (fullGridLabelPMF u hu h0 h1).toMeasure P :=
@@ -341,11 +341,12 @@ theorem fullGridCountSuccEqIncrement {m : ℕ}
             intro a b hab
             exact Nat.succ.inj hab⟩ := by
     ext n
-    simp only [Finset.mem_Icc, Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk]
+    simp only [Finset.mem_Icc, Finset.mem_map, Finset.mem_range]
+    change (1 ≤ n ∧ n ≤ L ω) ↔ ∃ j : ℕ, j < L ω ∧ j + 1 = n
     constructor
     · intro hn
-      refine ⟨n - 1, by omega, by omega⟩
-    · rintro ⟨j, hj, rfl⟩
+      exact ⟨n - 1, by omega, by omega⟩
+    · rintro ⟨j, hj, hjn⟩
       omega
   have hlabel :
       ∀ j : ℕ,
@@ -402,7 +403,7 @@ theorem fullGridCountSuccEqIncrement {m : ℕ}
             rw [hIcc, Finset.sum_map]
             refine Finset.sum_congr rfl ?_
             intro j hj
-            simp
+            rfl
     _ = poissonizedUniformCountingProcess L X (u i.succ) ω -
           poissonizedUniformCountingProcess L X (u i.castSucc) ω := by
             symm

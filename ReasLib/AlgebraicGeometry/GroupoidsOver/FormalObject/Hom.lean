@@ -114,46 +114,58 @@ theorem Hom.quotientHom_naturality {ξ η : FormalObject X} (a : Hom ξ η) (n :
   quotientHom_naturality_aux a n
 
 omit [IsLocallyNoetherian S] in
+/-- The quotient maps induced by a formal-object morphism at every adic order. -/
+def completionQuotientHom {ξ η : FormalObject X} (a : Hom ξ η) :
+    (n : ℕ) → η.base.carrier →+* ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ n
+  | 0 =>
+    { toFun := fun _ ↦ 0
+      map_zero' := rfl
+      map_one' := by
+        symm
+        apply Ideal.Quotient.eq_zero_iff_mem.mpr
+        simp
+      map_add' := fun _ _ ↦ (zero_add 0).symm
+      map_mul' := fun _ _ ↦ (zero_mul 0).symm }
+  | n + 1 => (a.quotientHom n).comp
+      (Ideal.Quotient.mk (maximalIdeal η.base.carrier ^ (n + 1)))
+
+omit [IsLocallyNoetherian S] in
+/-- The induced quotient maps commute with the adic transition maps. -/
+theorem completionQuotientHom_compatible {ξ η : FormalObject X} (a : Hom ξ η) :
+    ∀ {m n : ℕ} (hmn : m ≤ n),
+      (Ideal.Quotient.factorPow (maximalIdeal ξ.base.carrier) hmn).comp
+        (completionQuotientHom a n) = completionQuotientHom a m := by
+  intro m n hmn
+  induction hmn with
+  | refl =>
+      simp [Ideal.Quotient.factorPow]
+  | @step n hmn ih =>
+      have hs : (Ideal.Quotient.factorPow (maximalIdeal ξ.base.carrier)
+          (Nat.le_succ n)).comp (completionQuotientHom a (n + 1)) =
+          completionQuotientHom a n := by
+        cases n with
+        | zero =>
+            ext x
+            letI : Subsingleton (ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ 0) :=
+              Ideal.Quotient.subsingleton_iff.mpr (by simp)
+            exact Subsingleton.elim _ _
+        | succ n =>
+            ext x
+            simpa only [completionQuotientHom, RingHom.comp_apply,
+              Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk] using
+              RingHom.congr_fun (quotientHom_naturality_aux a n)
+                (Ideal.Quotient.mk (maximalIdeal η.base.carrier ^ (n + 1 + 1)) x)
+      rw [← hs] at ih
+      simpa only [← RingHom.comp_assoc, Ideal.Quotient.factorPow,
+        Ideal.Quotient.factor_comp] using ih
+
+omit [IsLocallyNoetherian S] in
 /-- The ring homomorphism on complete local bases reconstructed from the stage maps. -/
 def Hom.baseRingHom {ξ η : FormalObject X} (a : Hom ξ η) :
     η.base.carrier →+* ξ.base.carrier :=
-  let completionQuotientHom :
-      (n : ℕ) → η.base.carrier →+* ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ n
-    | 0 =>
-      { toFun := fun _ ↦ 0
-        map_zero' := rfl
-        map_one' := by
-          symm
-          apply Ideal.Quotient.eq_zero_iff_mem.mpr
-          simp
-        map_add' := fun _ _ ↦ (zero_add 0).symm
-        map_mul' := fun _ _ ↦ (zero_mul 0).symm }
-    | n + 1 => (a.quotientHom n).comp
-        (Ideal.Quotient.mk (maximalIdeal η.base.carrier ^ (n + 1)))
   (AdicCompletion.ofAlgEquiv (maximalIdeal ξ.base.carrier)).symm.toRingHom.comp
-    (AdicCompletion.liftRingHom (maximalIdeal ξ.base.carrier) completionQuotientHom
-      (by
-        intro m n hmn
-        induction hmn with
-        | refl =>
-            simp [Ideal.Quotient.factorPow]
-        | @step n hmn ih =>
-            have hs : (Ideal.Quotient.factorPow (maximalIdeal ξ.base.carrier)
-                (Nat.le_succ n)).comp (completionQuotientHom (n + 1)) =
-                completionQuotientHom n := by
-              cases n with
-              | zero =>
-                  ext x
-                  letI : Subsingleton (ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ 0) :=
-                    Ideal.Quotient.subsingleton_iff.mpr (by simp)
-                  exact Subsingleton.elim _ _
-              | succ n =>
-                  ext x
-                  exact RingHom.congr_fun (quotientHom_naturality_aux a n)
-                    (Ideal.Quotient.mk (maximalIdeal η.base.carrier ^ (n + 2)) x)
-            rw [← hs] at ih
-            simpa only [← RingHom.comp_assoc, Ideal.Quotient.factorPow,
-              Ideal.Quotient.factor_comp] using ih))
+    (AdicCompletion.liftRingHom (maximalIdeal ξ.base.carrier) (completionQuotientHom a)
+      (completionQuotientHom_compatible a))
 
 /-- Reducing the reconstructed homomorphism recovers each positive quotient map. -/
 theorem Hom.baseRingHom_mk {ξ η : FormalObject X} (a : Hom ξ η) (n : ℕ) :
@@ -165,7 +177,9 @@ theorem Hom.baseRingHom_mk {ξ η : FormalObject X} (a : Hom ξ η) (n : ℕ) :
   change Ideal.Quotient.mk _
     ((AdicCompletion.ofAlgEquiv (maximalIdeal ξ.base.carrier)).symm _) = _
   rw [AdicCompletion.mk_ofAlgEquiv_symm]
-  simp [AdicCompletion.liftRingHom, AdicCompletion.evalₐ, AdicCompletion.eval]
+  simpa only [completionQuotientHom, RingHom.comp_apply] using
+    AdicCompletion.evalₐ_liftRingHom (maximalIdeal ξ.base.carrier) (completionQuotientHom a)
+      (completionQuotientHom_compatible a) (n + 1) x
 
 /-- The reconstructed homomorphism of complete local rings is local. -/
 theorem Hom.baseRingHom_isLocalHom {ξ η : FormalObject X} (a : Hom ξ η) :
@@ -207,7 +221,10 @@ private theorem hom_ext_of_truncations {R : Type u} [CommRing R] [IsLocalRing R]
     have hp := congrArg (fun t ↦ t (closedPoint (ResidueField R))) hzero
     have hpt : Spec.map (CommRingCat.ofHom (residue R))
         (closedPoint (ResidueField R)) = closedPoint R := Spec_closedPoint
-    simpa only [Scheme.Hom.comp_apply, hpt] using hp
+    change f (Spec.map (CommRingCat.ofHom (residue R)) (closedPoint (ResidueField R))) =
+      g (Spec.map (CommRingCat.ofHom (residue R)) (closedPoint (ResidueField R))) at hp
+    exact (congrArg (fun p ↦ f p) hpt).symm.trans
+      (hp.trans (congrArg (fun p ↦ g p) hpt))
   obtain ⟨U, hU, hmem, _⟩ := exists_isAffineOpen_mem_and_subset
     (show f (closedPoint R) ∈ (⊤ : Y.Opens) from trivial)
   have hfU : f ⁻¹ᵁ U = ⊤ := closed_point_mem_iff.mp hmem
@@ -259,8 +276,9 @@ theorem Hom.baseRingHom_over_S {ξ η : FormalObject X} (a : Hom ξ η) :
   intro n
   rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     a.baseRingHom_mk n, CommRingCat.ofHom_comp, Spec.map_comp,
-    a.quotientHom_spec n, Category.assoc]
-  exact Over.w (a.stageOverMap n)
+    a.quotientHom_spec n]
+  exact (Category.assoc (a.stageOverMap n).left (η.base.truncationToSpec n)
+    η.base.toS).trans (Over.w (a.stageOverMap n))
 
 /-- The morphism of complete local algebras determined by a compatible stage family. -/
 def Hom.base {ξ η : FormalObject X} (a : Hom ξ η) :

@@ -92,7 +92,7 @@ private theorem measurableCylinderIndicator_asFiniteCoordinateTest
   have hS : MeasurableSet S := MeasureTheory.measurableCylinders.measurableSet hC
   have hrestrictPrefix_meas : Measurable restrictPrefix := by
     -- Proof comment: the support restriction is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     simpa [restrictPrefix, embed] using
       (measurable_pi_apply (embed i) : Measurable fun y : Fin n → E ↦ y (embed i))
   let φ : (Fin n → E) → ℝ := Set.indicator (restrictPrefix ⁻¹' S) (fun _ ↦ (1 : ℝ))
@@ -159,9 +159,11 @@ private theorem tendsto_eLpNorm_indicatorApprox_sub_indicator
       eLpNorm
           (Set.indicator (C n) (fun _ ↦ (1 : ℝ)) - Set.indicator S (fun _ ↦ (1 : ℝ))) 1 ν =
         eLpNorm (Set.indicator (C n ∆ S) (fun _ ↦ (1 : ℝ))) 1 ν := by
-          rw [MeasureTheory.eLpNorm_indicator_sub_indicator]
+          exact MeasureTheory.eLpNorm_indicator_sub_indicator (fun _ ↦ (1 : ℝ))
+            (hC n).nullMeasurableSet hS.nullMeasurableSet
       _ = ν (C n ∆ S) := by
-          rw [MeasureTheory.eLpNorm_indicator_const hSymmDiff_meas one_ne_zero ENNReal.one_ne_top]
+          rw [MeasureTheory.eLpNorm_indicator_const hSymmDiff_meas.nullMeasurableSet
+            one_ne_zero ENNReal.one_ne_top]
           simp
       _ = ν (S ∆ C n) := by rw [symmDiff_comm]
   have hUpper :
@@ -215,19 +217,6 @@ private theorem exchangeableTailCondexp_residualBound_of_aeEq
       rw [hx]
       ring
     simpa using hPointwise
-  have hLeftMeas :
-      AEStronglyMeasurable
-        (-(ν[fSeq | exchangeableSequenceSigmaAlgebra] -
-            ν[f | exchangeableSequenceSigmaAlgebra]) : (ℕ → E) → ℝ) ν := by
-    exact ((MeasureTheory.integrable_condExp (f := fSeq)).sub
-      (MeasureTheory.integrable_condExp (f := f))).aestronglyMeasurable.neg
-  have hRightMeas :
-      AEStronglyMeasurable
-        ((ν[fSeq | tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E)] -
-            ν[f | tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E)]) :
-          (ℕ → E) → ℝ) ν := by
-    exact ((MeasureTheory.integrable_condExp (f := fSeq)).sub
-      (MeasureTheory.integrable_condExp (f := f))).aestronglyMeasurable
   calc
     eLpNorm
         (ν[f | exchangeableSequenceSigmaAlgebra] -
@@ -244,7 +233,7 @@ private theorem exchangeableTailCondexp_residualBound_of_aeEq
         eLpNorm
           (ν[fSeq | tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E)] -
             ν[f | tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E)]) 1 ν := by
-          exact eLpNorm_add_le hLeftMeas hRightMeas le_rfl
+          exact eLpNorm_add_le le_rfl
     _ = eLpNorm (ν[fSeq | exchangeableSequenceSigmaAlgebra] -
           ν[f | exchangeableSequenceSigmaAlgebra]) 1 ν +
         eLpNorm
@@ -334,11 +323,7 @@ private theorem exchangeableTailCondexp_eq_of_tendsto_eLpNorm_of_aeEq
       (ν[f | exchangeableSequenceSigmaAlgebra] -
           ν[f | tailRandomVariableMeasurableSpace (Function.eval : ℕ → (ℕ → E) → E)]) =ᵐ[ν] 0 := by
     -- Proof comment: vanishing `L¹` norm forces the difference to vanish almost everywhere.
-    exact
-      (eLpNorm_eq_zero_iff
-        ((MeasureTheory.integrable_condExp (f := f)).sub
-          (MeasureTheory.integrable_condExp (f := f))).aestronglyMeasurable
-        one_ne_zero).1 hResidualZero
+    exact (eLpNorm_eq_zero_iff one_ne_zero).1 hResidualZero
   filter_upwards [hResidualAeZero] with x hx
   exact sub_eq_zero.mp hx
 

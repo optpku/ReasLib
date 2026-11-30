@@ -23,7 +23,7 @@ lemma finite_minimal_monomial_exponents {ι : Type*} [Finite ι]
   -- Dickson's lemma gives a partially well-ordered product of coordinate supports.
   have hPWO : powers.IsPWO := (Set.IsPWO.pi fun i ↦ (hSupport i).isPWO).mono hPowers
   -- Minimal exponents form an antichain; every exponent dominates a minimal one.
-  exact ⟨(setOf_minimal_antichain (· ∈ powers)).finite_of_partiallyWellOrderedOn
+  exact ⟨(setOfPred_minimal_antichain (· ∈ powers)).finite_of_partiallyWellOrderedOn
       (hPWO.mono fun _ ha ↦ ha.1), fun _ ha ↦ hPWO.exists_le_minimal ha⟩
 
 /-- A weighted sum of finitely many coordinates with

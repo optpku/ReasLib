@@ -59,7 +59,7 @@ theorem chunkLookup_eq_getD {α : Type} (t : LookupTree (List α))
     · have hsplit : i / 32 < split := by omega
       change (if i / 32 < split then left.get (i / 32)
         else right.get (i / 32 - split)).getD (i % 32) fallback = _
-      rw [if_pos hsplit]
+      rw [ite_eq_left hsplit]
       change chunkLookup left i fallback =
         (flattenChunks left ++ flattenChunks right).getD i fallback
       rw [ihl hleft i hilt]
@@ -71,7 +71,7 @@ theorem chunkLookup_eq_getD {α : Type} (t : LookupTree (List α))
       have hmod : (i - (flattenChunks left).length) % 32 = i % 32 := by omega
       change (if i / 32 < split then left.get (i / 32)
         else right.get (i / 32 - split)).getD (i % 32) fallback = _
-      rw [if_neg hsplit, ← hdiv, ← hmod]
+      rw [ite_eq_right hsplit, ← hdiv, ← hmod]
       change chunkLookup right (i - (flattenChunks left).length) fallback =
         (flattenChunks left ++ flattenChunks right).getD i fallback
       rw [ihr hright _ hbound]

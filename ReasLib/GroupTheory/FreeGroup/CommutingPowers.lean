@@ -16,7 +16,7 @@ section
 
 variable {F : Type u} [Group F] [IsFreeGroup F]
 
-private theorem commute_of_commute_zpow_right {G : Type*} [Group G] [IsMulTorsionFree G]
+private theorem commute_of_commute_zpow_right {G : Type*} [Group G] [HasUniqueRoots G]
     {x y : G} {k : ℤ} (hk : k ≠ 0) (h : Commute x (y ^ k)) : Commute x y :=
   eq_mul_of_mul_inv_eq (show MulAut.conj x y = y from zpow_left_injective hk <|
     (map_zpow (MulAut.conj x) y k).symm.trans (mul_inv_eq_iff_eq_mul.mpr h.eq))
@@ -42,18 +42,16 @@ theorem exists_common_zpowers_generator_of_commute_zpow
     (a b : F) (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0) (h : Commute (a ^ m) (b ^ n)) :
     ∃ c : F, a ∈ Subgroup.zpowers c ∧ b ∈ Subgroup.zpowers c := by
   let e := IsFreeGroup.toFreeGroup F
-  letI := e.injective.isMulTorsionFree e.toMonoidHom
+  letI := e.injective.hasUniqueRoots e.toMonoidHom
   have hab : Commute a b :=
     (commute_of_commute_zpow_right hm (commute_of_commute_zpow_right hn h).symm).symm
   let H := Subgroup.closure ({a, b} : Set F)
-  haveI : IsMulCommutative H := Subgroup.isMulCommutative_closure (by
-    intro x hx y hy
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
-    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> first | rfl | exact hab.eq | exact hab.symm.eq)
+  haveI : IsMulCommutative H :=
+    Subgroup.isMulCommutative_closure (Set.pairwise_pair.mpr fun _ ↦ ⟨hab, hab.symm⟩)
   letI := isCyclic_of_commutative_free_group H
-  obtain ⟨c, hc⟩ := IsCyclic.exists_generator (α := H)
+  obtain ⟨c, hc⟩ := exists_zpow_surjective H
   have hmem (x : F) (hx : x ∈ H) : x ∈ Subgroup.zpowers (c : F) := by
-    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp (hc ⟨x, hx⟩)
+    obtain ⟨k, hk⟩ := hc ⟨x, hx⟩
     exact ⟨k, congrArg Subtype.val hk⟩
   exact ⟨c, hmem a (Subgroup.subset_closure (by simp)), hmem b (Subgroup.subset_closure (by simp))⟩
 

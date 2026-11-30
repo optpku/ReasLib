@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -11,6 +11,7 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Geometry.Manifold.Instances.Real
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -72,7 +73,7 @@ variable {α : Type u} [TopologicalSpace α] {ι : Type v}
 /-- The feasible set cut out by continuous nonstrict inequalities is closed. -/
 theorem isClosed_inequality_feasible_set (f : ι → C(α, ℝ)) :
     IsClosed (inequality_feasible_set (fun j x ↦ f j x)) := by
-  simpa [inequality_feasible_set, Set.setOf_forall] using
+  simpa [inequality_feasible_set, ofPred_forall] using
     isClosed_iInter fun j ↦ isClosed_le (f j).continuous continuous_const
 
 variable [Finite ι]
@@ -83,7 +84,7 @@ theorem strict_inequality_feasible_set_subset_interior
     strict_inequality_feasible_set (fun j x ↦ f j x) ⊆
       interior (inequality_feasible_set (fun j x ↦ f j x)) :=
   (by
-    simpa [strict_inequality_feasible_set, Set.setOf_forall] using
+    simpa [strict_inequality_feasible_set, ofPred_forall] using
       (isOpen_iInter_of_finite fun j ↦ isOpen_lt (f j).continuous continuous_const) :
     IsOpen (strict_inequality_feasible_set (fun j x ↦ f j x))).subset_interior_iff.mpr
       strict_inequality_feasible_set_subset_inequality_feasible_set
@@ -256,14 +257,14 @@ variable {m n : ℕ}
 satisfying the coordinatewise linear inequality `A *ᵥ x ≤ b`. -/
 def simplex_linear_program_feasible_set
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) : Set (Fin n → ℝ) :=
-  {x | A *ᵥ x ≤ b ∧ x ∈ stdSimplex ℝ (Fin n)}
+  {x | A *ᵥ x ≤ b ∧ x ∈ standardSimplex ℝ (Fin n)}
 
 /-- Membership in the simplex-constrained feasible set means satisfying the matrix inequality
 and belonging to the standard simplex. -/
 @[simp] theorem mem_simplex_linear_program_feasible_set
     {A : Matrix (Fin m) (Fin n) ℝ} {b : Fin m → ℝ} {x : Fin n → ℝ} :
     x ∈ simplex_linear_program_feasible_set A b ↔
-      A *ᵥ x ≤ b ∧ x ∈ stdSimplex ℝ (Fin n) := by
+      A *ᵥ x ≤ b ∧ x ∈ standardSimplex ℝ (Fin n) := by
   rfl
 
 /-- A vector is feasible and minimizes the linear objective on the simplex-constrained feasible
@@ -274,8 +275,8 @@ theorem isMinOn_simplex_linear_program_feasible_set_iff
     x ∈ simplex_linear_program_feasible_set A b ∧
       IsMinOn (fun y ↦ c ⬝ᵥ y) (simplex_linear_program_feasible_set A b) x ↔
       A *ᵥ x ≤ b ∧
-        x ∈ stdSimplex ℝ (Fin n) ∧
-        ∀ y, A *ᵥ y ≤ b → y ∈ stdSimplex ℝ (Fin n) → c ⬝ᵥ x ≤ c ⬝ᵥ y := by
+        x ∈ standardSimplex ℝ (Fin n) ∧
+        ∀ y, A *ᵥ y ≤ b → y ∈ standardSimplex ℝ (Fin n) → c ⬝ᵥ x ≤ c ⬝ᵥ y := by
   rw [isMinOn_iff]
   simp [mem_simplex_linear_program_feasible_set, and_assoc]
 

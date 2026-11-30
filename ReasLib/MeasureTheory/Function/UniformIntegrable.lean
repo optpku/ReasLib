@@ -99,7 +99,7 @@ private lemma exists_monotone_cutoff_sequence
       ∀ n : ℕ, ∃ C : ℝ≥0, ∀ i,
         eLpNorm ({x | C ≤ ‖f i x‖₊}.indicator (f i)) 1 μ ≤
           ENNReal.ofReal ((1 / 2 : ℝ) ^ (n + 1)) := fun n ↦
-    hUI.spec one_ne_zero ENNReal.one_ne_top (show 0 < (1 / 2 : ℝ) ^ (n + 1) by positivity)
+    hUI.spec one_ne_zero ENNReal.one_ne_top (ENNReal.ofReal_pos.mpr (by positivity))
   let c : ℕ → ℝ≥0 := fun n ↦
     Classical.choose (hspec n)
   let a : ℕ → ℝ≥0 := fun n ↦ (n : ℝ≥0) + (Finset.range (n + 1)).sup c
@@ -130,7 +130,9 @@ private lemma exists_monotone_cutoff_sequence
             refine lintegral_mono fun x ↦ ?_
             exact ENNReal.coe_le_coe.2 (hpoint x)
       _ = eLpNorm ({x | c n ≤ ‖f i x‖₊}.indicator (f i)) 1 μ := by
-            rw [eLpNorm_one_eq_lintegral_enorm]
+            have hm := hUI.aestronglyMeasurable i
+            rw [eLpNorm_one_eq_lintegral_enorm
+              (hm.indicator₀ (nullMeasurableSet_le aemeasurable_const hm.nnnorm.aemeasurable))]
             simp_rw [enorm_eq_nnnorm, nnnorm_indicator_eq_indicator_nnnorm]
       _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (n + 1)) := hc
 
@@ -336,14 +338,18 @@ theorem uniformIntegrable_iff_exists_superlinear_convex
     refine uniformIntegrable_of le_rfl ENNReal.one_ne_top
       (fun i ↦ (hf i).aestronglyMeasurable) ?_
     intro ε hε
-    let εnn : ℝ≥0 := ⟨ε, hε.le⟩
+    by_cases hε_top : ε = ∞
+    · exact ⟨0, fun _ ↦ by simp [hε_top]⟩
+    let εnn : ℝ≥0 := ε.toNNReal
     let q : ℝ≥0 := εnn / (C + 1)
-    have hq : 0 < q := div_pos hε (by positivity)
+    have hq : 0 < q := div_pos (ENNReal.toNNReal_pos hε.ne' hε_top) (by positivity)
     obtain ⟨A, hA⟩ := eventually_mul_le_of_superlinear hH_growth q⁻¹
     refine ⟨A, fun i ↦ ?_⟩
     let s : Set α := {x | A ≤ ‖f i x‖₊}
     -- Use the superlinear lower bound to dominate the tail by the `H`-integral.
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    have hm := (hf i).aestronglyMeasurable
+    rw [eLpNorm_one_eq_lintegral_enorm
+      (hm.indicator₀ (nullMeasurableSet_le aemeasurable_const hm.nnnorm.aemeasurable))]
     calc
       ∫⁻ x, ‖s.indicator (f i) x‖ₑ ∂μ ≤
           ∫⁻ x, (q : ℝ≥0∞) * (H ‖f i x‖₊ : ℝ≥0∞) ∂μ := by
@@ -357,8 +363,8 @@ theorem uniformIntegrable_iff_exists_superlinear_convex
       _ = (q : ℝ≥0∞) * ∫⁻ x, (H ‖f i x‖₊ : ℝ≥0∞) ∂μ :=
         lintegral_const_mul' _ _ ENNReal.coe_ne_top
       _ ≤ (q : ℝ≥0∞) * C := mul_le_mul_right (hC i) _
-      _ ≤ ENNReal.ofReal ε := by
-        rw [ENNReal.ofReal_eq_coe_nnreal hε.le, ← ENNReal.coe_mul, ENNReal.coe_le_coe]
+      _ ≤ ε := by
+        rw [← ENNReal.coe_toNNReal hε_top, ← ENNReal.coe_mul, ENNReal.coe_le_coe]
         change q * C ≤ εnn
         calc
           q * C ≤ q * (C + 1) := mul_le_mul_right (le_add_of_nonneg_right zero_le_one) _
@@ -405,22 +411,26 @@ theorem uniformIntegrable_of_bounded_memLp_family_of_one_lt (μ : Measure Ω)
       _ ≤ (B : ℝ≥0∞) * μ Set.univ ^ r := by
         gcongr
         exact hB i
-  refine ⟨fun i ↦ (hf_memLp i).aestronglyMeasurable, ?_, ?_⟩
-  · intro ε hε
+  refine ⟨unifIntegrable_iff'.2 ?_, ?_⟩
+  · intro e he
+    by_cases he_top : e = ∞
+    · exact ⟨1, by simp, fun _ _ _ _ ↦ by simp [he_top]⟩
+    let ε : ℝ := e.toReal
+    have hε : 0 < ε := ENNReal.toReal_pos he.ne' he_top
     let δ : ℝ := (ε / B) ^ (1 / r)
     have hδpos : 0 < δ := by
       -- Proof comment: `δ` is positive because both `ε` and the uniform bound `B` are positive.
       dsimp [δ]
       exact Real.rpow_pos_of_pos (div_pos hε hBpos) _
-    refine ⟨δ, hδpos, ?_⟩
+    refine ⟨ENNReal.ofReal δ, ENNReal.ofReal_pos.mpr hδpos, ?_⟩
     intro i s hs hμs
     have hmeas_restrict : AEStronglyMeasurable (f i) (μ.restrict s) :=
       ((hf_memLp i).aestronglyMeasurable).mono_measure Measure.restrict_le_self
     have hcomp :
-        eLpNorm (s.indicator (f i)) 1 μ ≤
+        eLpNorm (f i) 1 (μ.restrict s) ≤
           eLpNorm (f i) q (μ.restrict s) * μ s ^ r := by
       -- Proof comment: move to the restricted measure on `s` and compare exponents there.
-      simpa [q, eLpNorm_indicator_eq_eLpNorm_restrict hs, r, hp0.ne', ENNReal.ofReal_ne_top,
+      simpa [q, r, hp0.ne', ENNReal.ofReal_ne_top,
         ENNReal.toReal_ofReal hp0.le, one_div, Measure.restrict_apply' hs, Set.univ_inter] using
         (eLpNorm_le_eLpNorm_mul_rpow_measure_univ h1_le_q hmeas_restrict)
     have hrestrict : eLpNorm (f i) q (μ.restrict s) ≤ (B : ℝ≥0∞) := by
@@ -440,7 +450,7 @@ theorem uniformIntegrable_of_bounded_memLp_family_of_one_lt (μ : Measure Ω)
         _ = ENNReal.ofReal ε / (B : ℝ≥0∞) := by
           simpa using (ENNReal.ofReal_div_of_pos hBpos)
     calc
-      eLpNorm (s.indicator (f i)) 1 μ
+      eLpNorm (f i) 1 (μ.restrict s)
           ≤ eLpNorm (f i) q (μ.restrict s) * μ s ^ r := hcomp
       _ ≤ (B : ℝ≥0∞) * μ s ^ r := by
         gcongr
@@ -448,6 +458,7 @@ theorem uniformIntegrable_of_bounded_memLp_family_of_one_lt (μ : Measure Ω)
         gcongr
       _ = ENNReal.ofReal ε := by
         rw [mul_comm, ENNReal.div_mul_cancel (by exact_mod_cast hBpos.ne') ENNReal.coe_ne_top]
+      _ = e := ENNReal.ofReal_toReal he_top
   · refine ⟨(((B : ℝ≥0∞) * μ Set.univ ^ r).toNNReal), ?_⟩
     intro i
     -- Proof comment: the same exponent comparison gives a uniform `L¹` bound on the whole
@@ -493,66 +504,51 @@ variable {α β γ ι κ : Type*} [MeasurableSpace α] {μ : Measure α}
 the same exponent. -/
 theorem comp (hf : UniformIntegrable f p μ) (k : κ → ι) :
     UniformIntegrable (f ∘ k) p μ := by
-  obtain ⟨hfm, hsmall, C, hC⟩ := hf
-  refine ⟨fun j ↦ hfm (k j), ?_, C, fun j ↦ hC (k j)⟩
+  obtain ⟨hsmall, C, hC⟩ := hf
+  refine ⟨unifIntegrable_iff.2 ?_, C, fun j ↦ hC (k j)⟩
   intro ε hε
-  obtain ⟨δ, hδ, hbound⟩ := hsmall hε
-  exact ⟨δ, hδ, fun j s hs hμs ↦ hbound (k j) s hs hμs⟩
+  obtain ⟨δ, hδ, hbound⟩ := unifIntegrable_iff.1 hsmall ε hε
+  exact ⟨δ, hδ, fun j s hμs ↦ hbound (k j) s hμs⟩
 
 /-- If a family is uniformly integrable at a positive real exponent, the pointwise powers of
 its norms at that exponent form a uniformly integrable family at exponent `1`. -/
 theorem norm_rpow {r : ℝ} (hf : UniformIntegrable f (ENNReal.ofReal r) μ) (hr : 0 < r) :
     UniformIntegrable (fun i x ↦ ‖f i x‖ ^ r) 1 μ := by
-  have hcont : Continuous (fun x : β ↦ ‖x‖ ^ r) :=
-    continuous_norm.rpow_const fun _ ↦ Or.inr hr.le
-  have hnorm (g : α → β) :
-      eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ = eLpNorm g (ENNReal.ofReal r) μ ^ r := by
-    simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := μ) g hr
-  obtain ⟨C, hC⟩ := hf.2.2
-  refine ⟨fun i ↦ hcont.comp_aestronglyMeasurable (hf.aestronglyMeasurable i),
-    ?_, C ^ r, fun i ↦ ?_⟩
+  have hnorm {ν : Measure α} (g : α → β) (hg : AEStronglyMeasurable g ν) :
+      eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 ν = eLpNorm g (ENNReal.ofReal r) ν ^ r := by
+    simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := ν) g hg hr
+  obtain ⟨C, hC⟩ := hf.2
+  refine ⟨unifIntegrable_iff.2 ?_, C ^ r, fun i ↦ ?_⟩
   · intro ε hε
-    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable (Real.rpow_pos_of_pos hε r⁻¹)
-    refine ⟨δ, hδ, fun i s hs hμs ↦ ?_⟩
-    have hindicator :
-        s.indicator (fun x ↦ ‖f i x‖ ^ r) = fun x ↦ ‖s.indicator (f i) x‖ ^ r := by
-      funext x
-      by_cases hx : x ∈ s <;> simp [hx, Real.zero_rpow hr.ne']
-    rw [hindicator, hnorm]
+    obtain ⟨δ, hδ, hbound⟩ := unifIntegrable_iff.1 hf.unifIntegrable (ε ^ r⁻¹)
+      (ENNReal.rpow_pos_of_nonneg hε (inv_nonneg.mpr hr.le))
+    refine ⟨δ, hδ, fun i s hμs ↦ ?_⟩
+    rw [hnorm _ (hf.aestronglyMeasurable i).restrict]
     calc
-      _ ≤ (ENNReal.ofReal (ε ^ r⁻¹)) ^ r :=
-        ENNReal.rpow_le_rpow (hbound i s hs hμs) hr.le
-      _ = ENNReal.ofReal ε := by
-        rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg hε.le _) hr.le,
-          ← Real.rpow_mul hε.le, inv_mul_cancel₀ hr.ne', Real.rpow_one]
-  · rw [hnorm, ENNReal.coe_rpow_of_nonneg C hr.le]
+      _ ≤ (ε ^ r⁻¹) ^ r := ENNReal.rpow_le_rpow (hbound i s hμs) hr.le
+      _ = ε := by rw [← ENNReal.rpow_mul, inv_mul_cancel₀ hr.ne', ENNReal.rpow_one]
+  · rw [hnorm _ (hf.aestronglyMeasurable i), ENNReal.coe_rpow_of_nonneg C hr.le]
     exact ENNReal.rpow_le_rpow (hC i) hr.le
 
 /-- The pointwise sum of two uniformly integrable families with the same index is uniformly
 integrable for `1 ≤ p`. Minkowski's inequality combines their small-set and global bounds. -/
 theorem add (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :
     UniformIntegrable (f + g) p μ := by
-  obtain ⟨Cf, hCf⟩ := hf.2.2
-  obtain ⟨Cg, hCg⟩ := hg.2.2
-  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).add (hg.aestronglyMeasurable i),
-    hf.unifIntegrable.add hg.unifIntegrable hp hf.aestronglyMeasurable hg.aestronglyMeasurable,
-    Cf + Cg, fun i ↦ ?_⟩
+  obtain ⟨Cf, hCf⟩ := hf.2
+  obtain ⟨Cg, hCg⟩ := hg.2
+  refine ⟨hf.unifIntegrable.add hg.unifIntegrable hp, Cf + Cg, fun i ↦ ?_⟩
   rw [ENNReal.coe_add]
-  exact (eLpNorm_add_le (hf.aestronglyMeasurable i) (hg.aestronglyMeasurable i) hp).trans
-    (add_le_add (hCf i) (hCg i))
+  exact (eLpNorm_add_le hp).trans (add_le_add (hCf i) (hCg i))
 
 /-- The pointwise difference of two uniformly integrable families with the same index is
 uniformly integrable for `1 ≤ p`. Negating the second family leaves its seminorm bounds unchanged. -/
 theorem sub (hf : UniformIntegrable f p μ) (hg : UniformIntegrable g p μ) (hp : 1 ≤ p) :
     UniformIntegrable (f - g) p μ := by
-  obtain ⟨Cf, hCf⟩ := hf.2.2
-  obtain ⟨Cg, hCg⟩ := hg.2.2
-  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).sub (hg.aestronglyMeasurable i),
-    hf.unifIntegrable.sub hg.unifIntegrable hp hf.aestronglyMeasurable hg.aestronglyMeasurable,
-    Cf + Cg, fun i ↦ ?_⟩
+  obtain ⟨Cf, hCf⟩ := hf.2
+  obtain ⟨Cg, hCg⟩ := hg.2
+  refine ⟨hf.unifIntegrable.sub hg.unifIntegrable hp, Cf + Cg, fun i ↦ ?_⟩
   rw [ENNReal.coe_add]
-  exact (eLpNorm_sub_le (hf.aestronglyMeasurable i) (hg.aestronglyMeasurable i) hp).trans
-    (add_le_add (hCf i) (hCg i))
+  exact (eLpNorm_sub_le hp).trans (add_le_add (hCf i) (hCg i))
 
 /-- An almost everywhere strongly measurable family is uniformly integrable if each member's
 norm is almost everywhere bounded by the norm of some member of a uniformly integrable
@@ -560,20 +556,15 @@ family. The same small-set and global seminorm bounds apply to the dominated fam
 theorem of_ae_norm_le [NormedAddCommGroup γ] {g : κ → α → γ}
     (hf : UniformIntegrable f p μ) (hg : ∀ j, AEStronglyMeasurable (g j) μ)
     (hdom : ∀ j, ∃ i, ∀ᵐ x ∂μ, ‖g j x‖ ≤ ‖f i x‖) : UniformIntegrable g p μ := by
-  obtain ⟨C, hC⟩ := hf.2.2
-  refine ⟨hg, ?_, C, fun j ↦ ?_⟩
+  obtain ⟨C, hC⟩ := hf.2
+  refine ⟨unifIntegrable_iff.2 ?_, C, fun j ↦ ?_⟩
   · intro ε hε
-    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable hε
-    refine ⟨δ, hδ, fun j s hs hμs ↦ ?_⟩
+    obtain ⟨δ, hδ, hbound⟩ := unifIntegrable_iff.1 hf.unifIntegrable ε hε
+    refine ⟨δ, hδ, fun j s hμs ↦ ?_⟩
     obtain ⟨i, hi⟩ := hdom j
-    have hindicator : ∀ᵐ x ∂μ, ‖s.indicator (g j) x‖ ≤ ‖s.indicator (f i) x‖ := by
-      filter_upwards [hi] with x hx
-      by_cases hxs : x ∈ s
-      · simpa only [Set.indicator_of_mem hxs] using hx
-      · simp [hxs]
-    exact (eLpNorm_mono_ae hindicator).trans (hbound i s hs hμs)
+    exact (eLpNorm_mono_ae (hg j).restrict (ae_restrict_of_ae hi)).trans (hbound i s hμs)
   · obtain ⟨i, hi⟩ := hdom j
-    exact (eLpNorm_mono_ae hi).trans (hC i)
+    exact (eLpNorm_mono_ae (hg j) hi).trans (hC i)
 
 end UniformIntegrable
 

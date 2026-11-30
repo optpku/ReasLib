@@ -43,7 +43,7 @@ theorem tendstoWithinAt_Ici_of_pos {E : Type*} [AddMonoid E] [TopologicalSpace E
   have hsub :
       Tendsto (fun s : NNReal ↦ s - t) (𝓝[Set.Ici t] t) (𝓝 0) := by
     rw [tendsto_nhdsWithin_iff_subtype (show t ∈ Set.Ici t by simp)]
-    simpa only [Set.restrict_def] using hsub_subtype
+    simpa only [Set.domRestrict_def] using hsub_subtype
   have hpair :
       Tendsto (fun u : NNReal ↦ (ν t, ν u)) (𝓝 0)
         (𝓝 (ν t, diracProba (0 : E))) := by
@@ -79,7 +79,7 @@ private noncomputable abbrev finPiLpEquiv :
 along the inverse coordinate equivalence. -/
 private noncomputable abbrev mapToPiLp (μ : ProbabilityMeasure (Fin d → ℝ)) :
     ProbabilityMeasure (PiLp 2 (fun _ : Fin d ↦ ℝ)) :=
-  μ.map finPiLpEquiv.symm.continuous.measurable.aemeasurable
+  μ.map finPiLpEquiv.symm
 
 /-- The pushed-forward law at time `t`, viewed as a measure on the
 `PiLp` Euclidean model. -/
@@ -95,10 +95,9 @@ private noncomputable abbrev piLpChar (t : NNReal) (ξ : PiLp 2 (fun _ : Fin d �
 /-- Mapping a probability measure to the `PiLp` model and back along
 the canonical linear equivalence recovers the original measure. -/
 private lemma mapFromPiLp_mapToPiLp (μ : ProbabilityMeasure (Fin d → ℝ)) :
-    (mapToPiLp (d := d) μ).map finPiLpEquiv.continuous.measurable.aemeasurable = μ := by
+    (mapToPiLp (d := d) μ).map finPiLpEquiv = μ := by
   apply ProbabilityMeasure.toMeasure_injective
-  change (((μ : Measure (Fin d → ℝ)).map finPiLpEquiv.symm).map finPiLpEquiv) =
-    (μ : Measure (Fin d → ℝ))
+  simp only [mapToPiLp, ProbabilityMeasure.toMeasure_map]
   rw [Measure.map_map finPiLpEquiv.continuous.measurable
     finPiLpEquiv.symm.continuous.measurable]
   have hcomp : (finPiLpEquiv (d := d)) ∘ (finPiLpEquiv (d := d)).symm = id := by
@@ -112,11 +111,9 @@ private lemma mapToPiLp_convolution_eq_toMeasure (a b : NNReal) :
     piLpLaw (ν := ν) (d := d) (a + b) =
       piLpLaw (ν := ν) (d := d) a ∗ piLpLaw (ν := ν) (d := d) b := by
   -- Proof comment: `toLp` is linear, so it commutes with additive convolution.
-  change ((ν (a + b) : Measure (Fin d → ℝ)).map finPiLpEquiv.symm.toContinuousLinearMap) =
-    ((ν a : Measure (Fin d → ℝ)).map finPiLpEquiv.symm.toContinuousLinearMap) ∗
-      ((ν b : Measure (Fin d → ℝ)).map finPiLpEquiv.symm.toContinuousLinearMap)
-  rw [IsConvolutionSemigroup.convolution_eq_toMeasure (ν := ν) a b,
-    Measure.map_conv_continuousLinearMap finPiLpEquiv.symm.toContinuousLinearMap]
+  simp only [piLpLaw, mapToPiLp, ProbabilityMeasure.toMeasure_map]
+  rw [IsConvolutionSemigroup.convolution_eq_toMeasure (ν := ν) a b]
+  exact Measure.map_conv_continuousLinearMap finPiLpEquiv.symm.toContinuousLinearMap
 
 /-- At each frequency, the characteristic function of the pushed-forward law at time `a + b`
 is the product of the characteristic functions at times `a` and `b`. -/
@@ -146,13 +143,12 @@ private lemma incrementCharFun_tendsto_one {u : ℕ → NNReal} (hu : Tendsto u 
       (fun n ↦ ν (u n)) (diracProba (0 : Fin d → ℝ)) hν finPiLpEquiv.symm.continuous
   have hchar := (ProbabilityMeasure.tendsto_iff_tendsto_charFun.1 hmap) ξ
   have hdirac :
-      charFun (Measure.map finPiLpEquiv.symm (↑(diracProba (0 : Fin d → ℝ)))) ξ = 1 := by
+      charFun (mapToPiLp (d := d) (diracProba (0 : Fin d → ℝ))) ξ = 1 := by
+    simp only [mapToPiLp, ProbabilityMeasure.toMeasure_map]
     change charFun ((Measure.dirac (0 : Fin d → ℝ)).map finPiLpEquiv.symm) ξ = 1
     simp only [Measure.map_dirac, finPiLpEquiv.symm.map_zero, charFun_dirac,
       inner_zero_left, Complex.ofReal_zero, zero_mul, Complex.exp_zero]
-  change Tendsto (fun n ↦ piLpChar (ν := ν) (u n) ξ) atTop
-    (𝓝 (charFun (Measure.map finPiLpEquiv.symm (↑(diracProba (0 : Fin d → ℝ)))) ξ)) at hchar
-  rwa [hdirac] at hchar
+  simpa only [piLpChar, piLpLaw, hdirac] using hchar
 
 /-- A continuous convolution semigroup of laws on `Fin d → ℝ` is weakly left-continuous at a
 positive time. -/

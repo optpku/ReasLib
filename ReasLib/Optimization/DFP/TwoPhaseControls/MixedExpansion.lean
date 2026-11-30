@@ -1564,7 +1564,6 @@ lemma radiusRemainderOn_of_directGerm
   · funext θ r
     simp [Fin.sum_univ_succ]
     ring
-  · norm_num
 
 /-- A direct shape coefficient germ gives the corresponding polynomial remainder. -/
 lemma shapeRemainderOn_of_directGerm
@@ -1585,7 +1584,6 @@ lemma shapeRemainderOn_of_directGerm
   · funext θ r
     simp [Fin.sum_univ_succ]
     ring
-  · norm_num
 
 /-- A direct scale coefficient germ gives the corresponding polynomial remainder. -/
 lemma scaleRemainderOn_of_directGerm
@@ -1604,7 +1602,6 @@ lemma scaleRemainderOn_of_directGerm
   · funext θ r
     simp [Fin.sum_univ_succ]
     ring
-  · norm_num
 
 /-- Uniformly for bounded parameters, the independent-radius update has the stated
 quadratic term and an order-three remainder. -/

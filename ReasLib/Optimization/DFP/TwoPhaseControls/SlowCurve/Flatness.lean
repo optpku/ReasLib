@@ -7,6 +7,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.CenterJet
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
@@ -62,13 +63,7 @@ theorem slowCurveInvariantGraph_secondOrderFlat (p h : ℝ → ℝ)
     simp only [path]
     rw [h_base]
   have hpathTangent : HasDerivAt path (1, 0, 0) 0 := by
-    have hraw := (hasDerivAt_id 0).prodMk hgraphTangentDeriv
-    apply hraw.congr_deriv
-    apply Prod.ext
-    · rfl
-    · apply Prod.ext
-      · rfl
-      · rfl
+    exact HasDerivAt.prodMk (hasDerivAt_id (0 : ℝ)) hgraphTangentDeriv
   have hstateAtPath : DifferentiableAt ℝ stateMap (path 0) := by
     rw [hpathBase]
     exact stateMapAnalytic.differentiableAt

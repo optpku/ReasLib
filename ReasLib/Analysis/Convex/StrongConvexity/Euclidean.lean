@@ -362,7 +362,7 @@ public lemma quadraticLowerBound_of_strongMonotone
         Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ :=
       lineMap_mem_effectiveDomain hf_convex hy hz_dom
     simpa [R, φ, yα] using
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (yα α))).mono hφ_dom
   have hinterior_bound : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
     intro α hα
@@ -438,7 +438,7 @@ public lemma stronglyConvex_of_quadraticLowerBound
     have htoReal_cont :
         ContinuousOn (fun α ↦ (φ α).toReal) (Set.Icc (0 : ℝ) 1) := by
       exact
-        (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+        (continuousOn_toReal_effective_domain
           hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (AffineMap.lineMap p q α))).mono hφ_dom
     have hquad_cont :
         ContinuousOn (fun α : ℝ ↦ (σ / 2) * ‖AffineMap.lineMap p q α‖ ^ (2 : ℕ))
@@ -562,7 +562,7 @@ public theorem stronglyConvex_iff_quadraticLowerBound
     List.TFAE.out
       (stronglyConvex_tfae
         f σ hσ hf_proper hf_closed hf_convex)
-      0 1
+      1 2
       (by rfl)
       (by rfl)
 
@@ -580,7 +580,7 @@ public theorem quadraticLowerBound_iff_strongMonotone
     List.TFAE.out
       (stronglyConvex_tfae
         f σ hσ hf_proper hf_closed hf_convex)
-      1 2
+      2 3
       (by rfl)
       (by rfl)
 
@@ -593,7 +593,7 @@ public theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
     is_strongly_convex_function f σ ↔
       _root_.Euclidean.euclidean_subdifferential_strong_monotonicity f σ := by
   exact (stronglyConvex_tfae f σ hσ hf_proper hf_closed hf_convex).out
-    0 2 (by rfl) (by rfl)
+    1 3 (by rfl) (by rfl)
 
 end Euclidean
 

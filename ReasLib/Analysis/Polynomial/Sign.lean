@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import ReasLib.Order.CutProfile
@@ -20,7 +20,7 @@ are preconnected. -/
 lemma isPreconnected_realGap (lower upper : Option ℝ) : IsPreconnected (realGap lower upper) := by
   -- These four endpoint configurations exhaust the standard real intervals.
   rcases lower with _ | lower <;> rcases upper with _ | upper
-  · simpa only [realGap, Option.elim_none, and_true, Set.setOf_true] using
+  · simpa only [realGap, Option.elim_none, and_true, ofPred_true] using
       (isPreconnected_univ (α := ℝ))
   · simpa only [realGap, Set.Iio, Option.elim_none, Option.elim_some, true_and] using
       (isPreconnected_Iio (a := upper))

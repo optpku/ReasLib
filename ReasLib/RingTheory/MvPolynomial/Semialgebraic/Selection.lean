@@ -91,7 +91,7 @@ private lemma isSemialgebraicFinsetUnion {ι κ : Type*} [Finite ι] (indices : 
     (fun i ↦ hS i i.property)
   convert hUnion using 1
   ext z
-  simp only [mem_setOf_eq, mem_iUnion]
+  simp only [mem_ofPred_eq, mem_iUnion]
   exact ⟨fun ⟨i, hi, hz⟩ ↦ ⟨⟨i, hi⟩, hz⟩, fun ⟨i, hz⟩ ↦ ⟨i, i.property, hz⟩⟩
 
 /-- Specialize the base variables of a real polynomial,
@@ -131,9 +131,9 @@ private lemma finiteScalarRoots {ι : Type*} (Q : Finset (MvPolynomial (ι ⊕ U
   have hFinite (p : ↥Q) : {t | specializeScalar x p.val ≠ 0 ∧
       (specializeScalar x p.val).eval t = 0}.Finite := by
     by_cases hp : specializeScalar x p.val = 0
-    · simpa only [hp, ne_eq, not_true_eq_false, false_and, setOf_false] using
+    · simpa only [hp, ne_eq, not_true_eq_false, false_and, ofPred_false] using
         (finite_empty : (∅ : Set ℝ).Finite)
-    · exact (Polynomial.finite_setOf_isRoot hp).subset (fun _ h ↦ h.2)
+    · exact (Polynomial.finite_setOfPred_isRoot hp).subset (fun _ h ↦ h.2)
   exact (finite_iUnion hFinite).subset (fun t ⟨p, hp, hn, ht⟩ ↦
     Set.mem_iUnion.mpr ⟨⟨p, hp⟩, hn, ht⟩)
 
@@ -150,7 +150,7 @@ private lemma isSemialgebraicScalarRoots {ι : Type*} [Finite ι]
     have he : {z : ι ⊕ Unit → ℝ | specializeScalar (z ∘ Sum.inl) p ≠ 0} =
         {z | ∃ t : ℝ, MvPolynomial.eval (Sum.elim (z ∘ Sum.inl) (fun _ ↦ t)) p ≠ 0} := by
       ext z
-      simp only [mem_setOf_eq, ← evalSpecializeScalar]
+      simp only [mem_ofPred_eq, ← evalSpecializeScalar]
       constructor
       · intro h
         by_contra! heq
@@ -162,7 +162,7 @@ private lemma isSemialgebraicScalarRoots {ι : Type*} [Finite ι]
     have h := isSemialgebraic_compl (isSemialgebraicEval_eq (MvPolynomial.rename e p) 0)
     convert h using 1
     ext z
-    simp only [mem_setOf_eq, mem_compl_iff, map_zero, MvPolynomial.eval_rename]
+    simp only [mem_ofPred_eq, mem_compl_iff, map_zero, MvPolynomial.eval_rename]
     have hw : Sum.elim ((z ∘ Sum.inl) ∘ Sum.inl) (fun _ ↦ z (Sum.inr ())) = z ∘ e := by
       funext i
       cases i with
@@ -176,7 +176,7 @@ private lemma isSemialgebraicScalarRoots {ι : Type*} [Finite ι]
         }.isSemialgebraic := by
     convert isSemialgebraicEval_eq p 0 using 1
     ext z
-    simp only [mem_setOf_eq, map_zero, evalSpecializeScalar]
+    simp only [mem_ofPred_eq, map_zero, evalSpecializeScalar]
     have hw : Sum.elim (z ∘ Sum.inl) (fun _ ↦ z (Sum.inr ())) = z := by
       funext i
       cases i with
@@ -221,11 +221,11 @@ private lemma isSemialgebraicAnchorSamples {ι : Type*} [Finite ι] {A : (ι →
   have hPlus : {z : ι ⊕ Unit → ℝ | z (Sum.inr ()) + 1 ∈ A (z ∘ Sum.inl)}.isSemialgebraic := by
     convert isSemialgebraicScalarPullback (P := fun z u ↦ u ∈ A z) hA Sum.inl (t + 1) using 1
     ext z
-    simp only [mem_setOf_eq, map_add, map_one, t, MvPolynomial.eval_X]
+    simp only [mem_ofPred_eq, map_add, map_one, t, MvPolynomial.eval_X]
   have hMinus : {z : ι ⊕ Unit → ℝ | z (Sum.inr ()) - 1 ∈ A (z ∘ Sum.inl)}.isSemialgebraic := by
     convert isSemialgebraicScalarPullback (P := fun z u ↦ u ∈ A z) hA Sum.inl (t - 1) using 1
     ext z
-    simp only [mem_setOf_eq, map_sub, map_one, t, MvPolynomial.eval_X]
+    simp only [mem_ofPred_eq, map_sub, map_one, t, MvPolynomial.eval_X]
   -- A midpoint can be detected by testing an anchor and its reflection about the midpoint.
   have hMid : {z : ι ⊕ Unit → ℝ | ∃ s ∈ A (z ∘ Sum.inl),
       2 * z (Sum.inr ()) - s ∈ A (z ∘ Sum.inl)}.isSemialgebraic := by
@@ -236,7 +236,7 @@ private lemma isSemialgebraicAnchorSamples {ι : Type*} [Finite ι] {A : (ι →
     have hRight := isSemialgebraicScalarPullback (P := fun z u ↦ u ∈ A z) hA
       (Sum.inl ∘ Sum.inl) (2 * t' - s)
     simpa only [t', s, map_sub, map_mul, map_ofNat, MvPolynomial.eval_X, Function.comp_assoc,
-      Function.comp_apply, mem_setOf_eq] using isSemialgebraic_binary hLeft hRight And
+      Function.comp_apply, mem_ofPred_eq] using isSemialgebraic_binary hLeft hRight And
   exact isSemialgebraic_binary hZero
     (isSemialgebraic_binary hA (isSemialgebraic_binary hPlus
       (isSemialgebraic_binary hMinus hMid Or) Or) Or) Or
@@ -287,7 +287,7 @@ private lemma isSemialgebraicLeastScalar {ι : Type*} [Finite ι]
     refine isSemialgebraicForallScalar ?_
     have hPoint := isSemialgebraicScalarPullback (P := P) hP (Sum.inl ∘ Sum.inl) u
     simpa only [t, u, MvPolynomial.eval_X, Function.comp_assoc, Function.comp_apply,
-      mem_setOf_eq] using isSemialgebraic_binary hPoint (isSemialgebraicEval_le t u) (· → ·)
+      mem_ofPred_eq] using isSemialgebraic_binary hPoint (isSemialgebraicEval_le t u) (· → ·)
   exact isSemialgebraic_binary hP hCompare And
 
 /-- A semialgebraic relation with a single real output
@@ -316,7 +316,7 @@ private lemma existsSemialgebraicScalarSection {ι : Type*} [Finite ι]
       rfl
   have hPSemialgebraic : {z : ι ⊕ Unit → ℝ | P (z ∘ Sum.inl) (z (Sum.inr ()))
       }.isSemialgebraic := by
-    simpa only [P, hSplit, mem_setOf_eq] using
+    simpa only [P, hSplit, mem_ofPred_eq] using
       isSemialgebraic_binary (P := fun z ↦ z ∈ S) hS (isSemialgebraicAnchorSamples (isSemialgebraicScalarRoots Q)) And
   -- Choose a minimum from finitely many feasible sign-cell
   -- representatives instead of constructing extrema of open-ended intervals.
@@ -405,14 +405,14 @@ lemma existsSemialgebraicSection {ι κ : Type*} [Finite ι] [Finite κ]
         | inr i =>
           cases i
           rfl
-      rw [mem_setOf_eq, he]
+      rw [mem_ofPred_eq, he]
     obtain ⟨V, hV, hVS, hVunique⟩ := ih D hD
     obtain ⟨W, hW, hWS, hWunique⟩ := existsSemialgebraicScalarSection hS'
     let B : Set ((ι ⊕ β) ⊕ Unit → ℝ) := {z | z ∈ W ∧ z ∘ Sum.inl ∈ V}
     have hB : B.isSemialgebraic := by
       have hLift := isSemialgebraic_preimage_polynomial hVS (MvPolynomial.X ∘ Sum.inl :
         ι ⊕ β → MvPolynomial ((ι ⊕ β) ⊕ Unit) ℝ)
-      simpa only [B, Function.comp_def, MvPolynomial.eval_X, mem_preimage, mem_setOf_eq] using
+      simpa only [B, Function.comp_def, MvPolynomial.eval_X, mem_preimage, mem_ofPred_eq] using
         isSemialgebraic_binary (P := fun z ↦ z ∈ W) hWS hLift And
     let T := (fun z : ι ⊕ Option β → ℝ ↦ z ∘ e) ⁻¹' B
     have hRoundTrip (z : ι ⊕ Option β → ℝ) : (z ∘ e) ∘ e.symm = z := by
@@ -472,12 +472,12 @@ private lemma isSemialgebraicSectionPolynomial {κ : Type*} [Finite κ]
     (isSemialgebraic_binary hGraph (isSemialgebraicEval_eq val coord) And)
   let t : MvPolynomial (Unit ⊕ Unit) ℝ := MvPolynomial.X (Sum.inl ())
   have hInterval : {z : Unit ⊕ Unit → ℝ | z (Sum.inl ()) ∈ Ioo l u}.isSemialgebraic := by
-    simpa only [mem_Ioo, mem_setOf_eq, t, MvPolynomial.eval_C, MvPolynomial.eval_X] using
+    simpa only [mem_Ioo, mem_ofPred_eq, t, MvPolynomial.eval_C, MvPolynomial.eval_X] using
       isSemialgebraic_binary (isSemialgebraicEval_lt (MvPolynomial.C l) t)
         (isSemialgebraicEval_lt t (MvPolynomial.C u)) And
   convert isSemialgebraic_binary hInterval hProjected And using 1
   ext z
-  simp only [scalarGraphOn, mem_setOf_eq, inGraph, mem_preimage, val, coord,
+  simp only [scalarGraphOn, mem_ofPred_eq, inGraph, mem_preimage, val, coord,
     MvPolynomial.eval_X, MvPolynomial.eval_rename, Function.comp_def, Sum.elim_inl, Sum.elim_inr]
   refine and_congr_right fun hz ↦ ?_
   have hRelabel (w : κ → ℝ) : Sum.elim z w ∘ e = Sum.elim (fun _ ↦ z (Sum.inl ())) w := by
@@ -763,12 +763,12 @@ private lemma countableDiscontinuitiesOfScalarGraph {f : ℝ → ℝ} {s : Set �
   let upperCut (a : ℚ) : Set ℝ := {t ∈ s | (a : ℝ) < f t}
   let ordinate : MvPolynomial (Unit ⊕ Unit) ℝ := MvPolynomial.X (Sum.inr ())
   have hLower (a : ℚ) : (frontier (lowerCut a)).Finite := by
-    simpa only [lowerCut, preimage_setOf_eq, mem_setOf_eq, ordinate,
+    simpa only [lowerCut, preimage_ofPred_eq, mem_ofPred_eq, ordinate,
       MvPolynomial.eval_X, MvPolynomial.eval_C, Sum.elim_inr] using
       finiteFrontierOfSemialgebraic (isSemialgebraicAlongScalarGraph hf
         (isSemialgebraicEval_lt ordinate (MvPolynomial.C (a : ℝ))))
   have hUpper (a : ℚ) : (frontier (upperCut a)).Finite := by
-    simpa only [upperCut, preimage_setOf_eq, mem_setOf_eq, ordinate,
+    simpa only [upperCut, preimage_ofPred_eq, mem_ofPred_eq, ordinate,
       MvPolynomial.eval_X, MvPolynomial.eval_C, Sum.elim_inr] using
       finiteFrontierOfSemialgebraic (isSemialgebraicAlongScalarGraph hf
         (isSemialgebraicEval_lt (MvPolynomial.C (a : ℝ)) ordinate))
@@ -818,7 +818,7 @@ private lemma isSemialgebraicContinuityTest {G : Set (Unit ⊕ Unit → ℝ)} (h
   have hInner : {z : ρ → ℝ | test ((z ∘ Sum.inl) ∘ Sum.inl) (z (Sum.inl (Sum.inr ()))) (z (Sum.inr ()))
       }.isSemialgebraic := by
     -- Quantify the comparison point of the graph first.
-    simpa only [test, inside, outside, ε, r, mem_setOf_eq, mem_preimage, map_pow, map_sub,
+    simpa only [test, inside, outside, ε, r, mem_ofPred_eq, mem_preimage, map_pow, map_sub,
       MvPolynomial.eval_X, Function.comp_apply, Sum.elim_inl, Sum.elim_inr] using
       isSemialgebraic_forall_block (isSemialgebraic_binary hGraph
         (isSemialgebraic_binary hSmall hBound (· → ·)) (· → ·))
@@ -1085,7 +1085,7 @@ private lemma isSemialgebraicScalarGraphOnSubinterval {f : ℝ → ℝ} {s : Set
   -- Intersect the graph with the two strict input-coordinate inequalities.
   let input : MvPolynomial (Unit ⊕ Unit) ℝ := MvPolynomial.X (Sum.inl ())
   have hInterval : {z : Unit ⊕ Unit → ℝ | z (Sum.inl ()) ∈ Ioo l u}.isSemialgebraic := by
-    simpa only [mem_Ioo, mem_setOf_eq, input, MvPolynomial.eval_C, MvPolynomial.eval_X] using
+    simpa only [mem_Ioo, mem_ofPred_eq, input, MvPolynomial.eval_C, MvPolynomial.eval_X] using
       isSemialgebraic_binary (isSemialgebraicEval_lt (MvPolynomial.C l) input)
         (isSemialgebraicEval_lt input (MvPolynomial.C u)) And
   convert isSemialgebraic_binary hInterval hf And using 1
@@ -1115,7 +1115,7 @@ private lemma isSemialgebraicAffineRootAlongScalarGraph {f g : ℝ → ℝ} {s :
     rcases i with i | i <;> cases i <;> rfl
   convert hProjected using 1
   ext z
-  simp only [mem_setOf_eq, inGraph, mem_preimage, map_add, map_mul, map_zero, root,
+  simp only [mem_ofPred_eq, inGraph, mem_preimage, map_add, map_mul, map_zero, root,
     MvPolynomial.eval_X, MvPolynomial.eval_rename, hVal, Sum.elim_inl]
   constructor
   · intro hz
@@ -1158,7 +1158,7 @@ private lemma eventuallyContDiffOnOfSemialgebraicGraph {f : ℝ → ℝ} {η : �
     (fun t ht ↦ (evalBivariateVerticalPartial P (t, f t)).trans_ne (hEquation t ht).2) hSlope
   let output : MvPolynomial (Unit ⊕ Unit) ℝ := MvPolynomial.X (Sum.inr ())
   have hPositive : {z : Unit → ℝ | z () ∈ Ioo 0 δ ∧ 0 < deriv f (z ())}.isSemialgebraic := by
-    simpa only [mem_setOf_eq, map_zero, output, MvPolynomial.eval_X, Sum.elim_inr] using
+    simpa only [mem_ofPred_eq, map_zero, output, MvPolynomial.eval_X, Sum.elim_inr] using
       isSemialgebraicAlongScalarGraph hDerivGraph (isSemialgebraicEval_lt 0 output)
   obtain ⟨r', hr', hSign⟩ := existsPositiveIntervalDecidingMembership hPositive
   let ε := min δ r'
@@ -1201,10 +1201,10 @@ lemma existsRegularSection {κ : Type*} [Finite κ] {d : ℕ}
   have hPick (t : ℝ) (ht : t ∈ Ioo 0 η) := hunique (fun _ ↦ t) (hFiber t ht)
   let f (t : ℝ) (i : κ) := if ht : t ∈ Ioo 0 η then (hPick t ht).choose i else 0
   have hf (t : ℝ) (ht : t ∈ Ioo 0 η) : Sum.elim (fun _ ↦ t) (f t) ∈ T := by
-    simpa only [f, dif_pos ht] using (hPick t ht).choose_spec.1
+    simpa only [f, dite_eq_left ht] using (hPick t ht).choose_spec.1
   have hu (t : ℝ) (ht : t ∈ Ioo 0 η) (w : κ → ℝ) (hw : Sum.elim (fun _ ↦ t) w ∈ T) :
       w = f t := by
-    simpa only [f, dif_pos ht] using (hPick t ht).choose_spec.2 w hw
+    simpa only [f, dite_eq_left ht] using (hPick t ht).choose_spec.2 w hw
   have hGraph (i : Fin d) : (scalarGraphOn (fun t ↦ f t (coordinate i)) (Ioo 0 η)).isSemialgebraic := by
     simpa only [MvPolynomial.eval_X] using
       isSemialgebraicSectionPolynomial hT f 0 η hf hu (MvPolynomial.X (coordinate i))

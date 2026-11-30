@@ -25,6 +25,8 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import Mathlib.AlgebraicGeometry.Sites.ElladicCohomology
 
+import Mathlib.Algebra.Category.Grp.AB
+
 /-!
 # Completed Galois sheaves on the small pro-étale site of a point
 

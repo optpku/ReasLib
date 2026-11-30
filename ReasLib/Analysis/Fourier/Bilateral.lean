@@ -85,8 +85,8 @@ theorem transformed_normSq_integral (x : TimeSequence) :
 
 /-- Multiplication by a Fourier character preserves square integrability. -/
 noncomputable def characterMultiply (j : ℤ) (f : CircleL2) : CircleL2 :=
-  ((Lp.memLp f).mul' (ContinuousMap.memLp (p := ∞) (μ := AddCircle.haarAddCircle) ℂ (fourier j))).toLp
-    (fun t ↦ fourier j t * f t)
+  ((ContinuousMap.memLp (p := ∞) (μ := AddCircle.haarAddCircle) ℂ (fourier j)).fun_mul
+    (Lp.memLp f)).toLp (fun t ↦ fourier j t * f t)
 
 /-- Multiplication by a Fourier character is represented almost everywhere by the pointwise product. -/
 theorem characterMultiply_ae (j : ℤ) (f : CircleL2) :

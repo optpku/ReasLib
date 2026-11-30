@@ -3,7 +3,7 @@ module
 import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas

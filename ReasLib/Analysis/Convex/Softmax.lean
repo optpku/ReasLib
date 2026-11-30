@@ -6,6 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -59,7 +60,7 @@ theorem softmax_point_le_one [NeZero n] (y : Fin n → ℝ) (i : Fin n) :
 
 /-- For `n ≠ 0`, the softmax point is a point of the standard simplex `stdSimplex ℝ (Fin n)`. -/
 theorem softmax_point_mem_stdSimplex [NeZero n] (y : Fin n → ℝ) :
-    softmax_point y ∈ stdSimplex ℝ (Fin n) := by
+    softmax_point y ∈ standardSimplex ℝ (Fin n) := by
   refine ⟨fun i ↦ le_of_lt (softmax_point_pos y i), sum_softmax_point y⟩
 
 /-- Adding the same constant to every softmax weight does not change the normalized point. -/
@@ -74,7 +75,7 @@ theorem softmax_point_add_const (y : Fin n → ℝ) (c : ℝ) :
       rw [mul_div_mul_right _ _ (Real.exp_ne_zero c), softmax_point]
 
 /-- A point of the standard simplex over `Fin n` forces `n ≠ 0`. -/
-lemma neZero_of_mem_stdSimplex {x : Fin n → ℝ} (hx : x ∈ stdSimplex ℝ (Fin n)) : NeZero n := by
+lemma neZero_of_mem_stdSimplex {x : Fin n → ℝ} (hx : x ∈ standardSimplex ℝ (Fin n)) : NeZero n := by
   refine ⟨?_⟩
   intro hn
   subst n
@@ -121,7 +122,7 @@ lemma entropyLinearObjective_softmax_eq_negLogSumExp [NeZero n] (y : Fin n → �
 /-- The softmax objective gap is the weighted logarithmic ratio
 `∑ i, x i * log (softmax_point y i / x i)`. -/
 lemma entropyLinearObjective_softmaxGap_eq_sumLogRatio
-    (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    (y x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
     entropy_linear_objective y (softmax_point y) - entropy_linear_objective y x =
       ∑ i, x i * Real.log (softmax_point y i / x i) := by
   set Z : ℝ := ∑ j, Real.exp (y j) with hZ
@@ -158,7 +159,7 @@ lemma entropyLinearObjective_softmaxGap_eq_sumLogRatio
 /-- The weighted logarithmic softmax ratio is the logarithm of the
 weighted geometric mean `∏ i, (softmax_point y i / x i) ^ (x i)`. -/
 lemma softmaxRatio_logProd_eq_sumLogRatio
-    (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    (y x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
     Real.log (∏ i, (softmax_point y i / x i) ^ x i) =
       ∑ i, x i * Real.log (softmax_point y i / x i) := by
   -- Every positive-weight ratio is positive, while zero-weight coordinates contribute `log 1 = 0`.
@@ -179,7 +180,7 @@ lemma softmaxRatio_logProd_eq_sumLogRatio
 /-- The arithmetic mean of the softmax ratios never exceeds `1`
 on the simplex. -/
 lemma softmaxRatio_arithMean_le_one
-    (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    (y x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
     ∑ i, x i * (softmax_point y i / x i) ≤ 1 := by
   have hterm_eq : ∀ i : Fin n, x i ≠ 0 → x i * (softmax_point y i / x i) = softmax_point y i := by
     intro i hxi
@@ -207,7 +208,7 @@ lemma softmaxRatio_arithMean_le_one
 /-- The softmax point minimizes `entropy_linear_objective y` on the
 standard simplex. -/
 lemma entropyLinearObjective_softmax_le
-    (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+    (y x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
     entropy_linear_objective y (softmax_point y) ≤ entropy_linear_objective y x := by
   let z : Fin n → ℝ := fun i ↦ softmax_point y i / x i
   have hz_nonneg : ∀ i ∈ Finset.univ, 0 ≤ z i := by
@@ -245,7 +246,7 @@ lemma entropyLinearObjective_softmax_le
 /-- A simplex point with the same objective value as the softmax
 point must equal that softmax point. -/
 lemma softmax_eq_of_objective_eq
-    (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n))
+    (y x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n))
     (heq : entropy_linear_objective y x = entropy_linear_objective y (softmax_point y)) :
     x = softmax_point y := by
   let z : Fin n → ℝ := fun i ↦ softmax_point y i / x i
@@ -294,7 +295,7 @@ lemma softmax_eq_of_objective_eq
   have hz_eq_one : ∀ i : Fin n, x i ≠ 0 → z i = 1 := by
     intro i hxi
     have hconst :=
-      (Real.geom_mean_eq_arith_mean_weighted_iff (s := Finset.univ) x z
+      (Real.geom_mean_eq_arith_mean_weighted_iff_of_nonneg' (s := Finset.univ) x z
         (fun j _ ↦ hx.1 j) hx.2 hz_nonneg).mp hgeom_eq i (by simp) hxi
     simpa [z, harith_eq_one] using hconst
   have hx_nonzero : ∀ i : Fin n, x i ≠ 0 := by
@@ -348,10 +349,10 @@ lemma softmax_eq_of_objective_eq
 coordinates. -/
 theorem isMinOn_stdSimplex_entropyLinearObjective_pos
     (y xstar : Fin n → ℝ)
-    (hxstar_mem : xstar ∈ stdSimplex ℝ (Fin n))
-    (hmin : IsMinOn (entropy_linear_objective y) (stdSimplex ℝ (Fin n)) xstar) :
+    (hxstar_mem : xstar ∈ standardSimplex ℝ (Fin n))
+    (hmin : IsMinOn (entropy_linear_objective y) (standardSimplex ℝ (Fin n)) xstar) :
     ∀ i, 0 < xstar i := by
-  have hsoft_mem : softmax_point y ∈ stdSimplex ℝ (Fin n) :=
+  have hsoft_mem : softmax_point y ∈ standardSimplex ℝ (Fin n) :=
     @softmax_point_mem_stdSimplex n (neZero_of_mem_stdSimplex hxstar_mem) y
   have hsoft_le :
       entropy_linear_objective y (softmax_point y) ≤ entropy_linear_objective y xstar :=
@@ -371,10 +372,10 @@ theorem isMinOn_stdSimplex_entropyLinearObjective_pos
 point. -/
 theorem softmax_eq_of_min
     (y xstar : Fin n → ℝ)
-    (hxstar_mem : xstar ∈ stdSimplex ℝ (Fin n))
-    (hmin : IsMinOn (entropy_linear_objective y) (stdSimplex ℝ (Fin n)) xstar) :
+    (hxstar_mem : xstar ∈ standardSimplex ℝ (Fin n))
+    (hmin : IsMinOn (entropy_linear_objective y) (standardSimplex ℝ (Fin n)) xstar) :
     xstar = softmax_point y := by
-  have hsoft_mem : softmax_point y ∈ stdSimplex ℝ (Fin n) :=
+  have hsoft_mem : softmax_point y ∈ standardSimplex ℝ (Fin n) :=
     @softmax_point_mem_stdSimplex n (neZero_of_mem_stdSimplex hxstar_mem) y
   have hsoft_le :
       entropy_linear_objective y (softmax_point y) ≤ entropy_linear_objective y xstar :=

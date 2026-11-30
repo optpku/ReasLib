@@ -48,8 +48,22 @@ def etaleAbelianSheafPullback_comp {A B C : Scheme.{u}}
     etaleAbelianSheafPullback first ⋙ etaleAbelianSheafPullback second ≅
       etaleAbelianSheafPullback (second ≫ first) :=
   let siteIso : smallEtalePullback first ⋙ smallEtalePullback second ≅
-      smallEtalePullback (second ≫ first) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) second first).symm
+      smallEtalePullback (second ≫ first) := by
+    let etaleBaseChangeAlong {U V : Scheme.{u}} (f : U ⟶ V) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hp ↦
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+    let etaleHasPullbacksAlong {U V : Scheme.{u}} (f : U ⟶ V) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ ↦ (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) C B A second first
+      (etaleBaseChangeAlong second) (etaleBaseChangeAlong first)
+      (etaleHasPullbacksAlong second) (etaleHasPullbacksAlong first)
+      (by infer_instance) (by infer_instance) (second ≫ first) rfl
   Adjunction.leftAdjointCompIso
     ((smallEtalePullback first).sheafAdjunctionContinuous AddCommGrpCat.{u}
       A.smallEtaleTopology B.smallEtaleTopology)

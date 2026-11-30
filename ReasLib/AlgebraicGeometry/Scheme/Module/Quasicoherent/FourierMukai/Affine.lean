@@ -32,7 +32,11 @@ variable (x : X ⟶ Spec (CommRingCat.of R)) (y : Y ⟶ Spec (CommRingCat.of R))
 /-- If `X` is affine, then the second projection of `Limits.pullback x y` is an
 affine morphism. -/
 instance isAffineHom_pullback_snd [IsAffine X] :
-    IsAffineHom (Limits.pullback.snd x y) :=
-  MorphismProperty.pullback_snd x y (isAffineHom_of_isAffine x)
+    IsAffineHom (Limits.pullback.snd x y) := by
+  letI : MorphismProperty.IsStableUnderBaseChange
+      (@IsAffineHom : MorphismProperty Scheme.{u}) :=
+    isAffineHom_isStableUnderBaseChange
+  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
+    (IsPullback.of_hasPullback x y) (isAffineHom_of_isAffine x)
 
 end AlgebraicGeometry.Scheme.QCoh

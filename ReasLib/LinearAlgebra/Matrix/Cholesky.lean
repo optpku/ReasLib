@@ -18,7 +18,7 @@ public theorem lower_blockTriangular (hC : C.PosDef) :
       (M := LDL.lowerInv hC) (b := OrderDual.toDual) (by
         intro i j hij
         change i < j at hij
-        exact LDL.lowerInv_triangular (hS := hC) hij)
+        exact LDL.isLowerTriangular_lowerInv hC hij)
 
 /-- The diagonal factor in the LDL decomposition of a positive definite real matrix
 is positive definite. -/

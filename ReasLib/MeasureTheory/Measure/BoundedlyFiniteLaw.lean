@@ -55,7 +55,7 @@ theorem measurable_integralTuple
     {m : ℕ} (fs : Fin m → CompactlySupportedContinuousMap E NNReal) :
     Measurable (integralTuple fs) := by
   -- Proof comment: each coordinate is a measurable nonnegative vague integral.
-  exact measurable_pi_lambda _ fun i ↦ measurable_nonnegativeVagueIntegral (fs i)
+  exact Measurable.of_eval fun i ↦ measurable_nonnegativeVagueIntegral (fs i)
 
 omit [BorelSpace E] [LocallyCompactSpace E] in
 /-- Finite tuples of evaluations on bounded measurable sets are measurable. -/
@@ -64,7 +64,7 @@ theorem measurable_evalTuple
     (hA_bdd : ∀ i, Bornology.IsBounded (As i)) :
     Measurable (evalTuple As) := by
   -- Proof comment: each coordinate is one bounded-set evaluation map.
-  exact measurable_pi_lambda _ fun i ↦ measurable_apply_of_isBounded (As i) (hA i) (hA_bdd i)
+  exact Measurable.of_eval fun i ↦ measurable_apply_of_isBounded (As i) (hA i) (hA_bdd i)
 
 section Law
 
@@ -88,13 +88,13 @@ private def evalFamily :
 private theorem measurable_integralFamily :
     Measurable (integralFamily (E := E)) := by
   -- Proof comment: product measurability reduces to measurability of each test integral.
-  exact measurable_pi_lambda _ fun f ↦ measurable_nonnegativeVagueIntegral f
+  exact Measurable.of_eval fun f ↦ measurable_nonnegativeVagueIntegral f
 
 /-- The full bounded-set evaluation family is measurable coordinatewise. -/
 private theorem measurable_evalFamily :
     Measurable (evalFamily (E := E)) := by
   -- Proof comment: each coordinate is one of the defining measurable bounded-set evaluations.
-  exact measurable_pi_lambda _ fun A ↦ measurable_apply_of_isBounded A.1 A.2.1 A.2.2
+  exact Measurable.of_eval fun A ↦ measurable_apply_of_isBounded A.1 A.2.1 A.2.2
 
 /-- The nonnegative-vague-integral sigma-algebra is the pullback of the
 product sigma-algebra along the full integral family. -/
@@ -437,7 +437,7 @@ private theorem evalTuple_factor {m : ℕ}
     Finset.sum (supportIndices i) fun j ↦ z j
   have hcollapse_meas : Measurable collapse := by
     -- Proof comment: each coordinate is a finite sum of measurable coordinate projections.
-    exact measurable_pi_lambda _ fun i ↦
+    exact Measurable.of_eval fun i ↦
       Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j
   have hfactor :
       ∀ μ : BoundedlyFiniteMeasure E,

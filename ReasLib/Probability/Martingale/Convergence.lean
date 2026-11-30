@@ -22,10 +22,9 @@ variable {X : ℕ → Ω → ℝ}
 private theorem uniformIntegrable_neg
     (hUI : UniformIntegrable X 1 μ) :
     UniformIntegrable (-X) 1 μ := by
-  rcases hUI with ⟨hX_meas, hX_unif, hX_bdd⟩
-  rcases hX_bdd with ⟨C, hC⟩
-  refine ⟨fun n ↦ (hX_meas n).neg, hX_unif.neg, ⟨C, fun n ↦ ?_⟩⟩
-  simpa using hC n
+  rcases hUI with ⟨hX_unif, C, hC⟩
+  refine ⟨hX_unif.neg, C, fun n ↦ ?_⟩
+  simpa only [Pi.neg_apply, eLpNorm_neg] using hC n
 
 /-- The negated limit process of the negated sequence is strongly measurable with
 respect to the supremum of the filtration. -/
@@ -62,7 +61,7 @@ public theorem nonnegative_martingale_limitProcess_expectation_eq_iff_uniformInt
       intro n
       calc
         eLpNorm (X n) 1 μ = ENNReal.ofReal (∫ ω, ‖X n ω‖ ∂μ) := by
-          rw [eLpNorm_one_eq_lintegral_enorm]
+          rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable]
           exact (ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)).symm
         _ = ENNReal.ofReal (μ[X n]) := by
           refine congrArg ENNReal.ofReal ?_
@@ -98,11 +97,11 @@ public theorem nonnegative_martingale_limitProcess_expectation_eq_iff_uniformInt
           (fun n ↦ eLpNorm (X n - Xlim) 1 μ) =
             fun n ↦ ENNReal.ofReal (∫ ω, ‖X n ω - Xlim ω‖ ∂μ) := by
         funext n
-        rw [eLpNorm_one_eq_lintegral_enorm]
-        exact (ofReal_integral_norm_eq_lintegral_enorm
-          ((hX.integrable n).sub h_limit_integrable)).symm
+        have h_sub_integrable := (hX.integrable n).sub h_limit_integrable
+        rw [eLpNorm_one_eq_lintegral_enorm h_sub_integrable.aestronglyMeasurable]
+        exact (ofReal_integral_norm_eq_lintegral_enorm h_sub_integrable).symm
       simpa [h_eq] using h_ofReal
-    refine ⟨fun n ↦ (hX.integrable n).aestronglyMeasurable, ?_, ⟨R, h_bound⟩⟩
+    refine ⟨?_, R, h_bound⟩
     exact unifIntegrable_of_tendsto_Lp le_rfl (by simp)
       (fun n ↦ memLp_one_iff_integrable.mpr (hX.integrable n))
       (memLp_one_iff_integrable.mpr h_limit_integrable) h_tendsto_eLpNorm
@@ -129,7 +128,7 @@ public theorem Supermartingale.integrable_limitProcess_and_ae_tendsto_of_nonneg
         hX.setIntegral_le (Nat.zero_le n) MeasurableSet.univ
     calc
       eLpNorm (-X n) 1 μ = ENNReal.ofReal (∫ ω, ‖-X n ω‖ ∂μ) := by
-        rw [eLpNorm_one_eq_lintegral_enorm]
+        rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).neg.aestronglyMeasurable]
         simpa only [Pi.neg_apply] using
           (ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n).neg).symm
       _ = ENNReal.ofReal (μ[X n]) := by
@@ -316,7 +315,8 @@ public theorem exists_eLpNorm_one_le_of_bddAbove_integral_posPart
   -- `p = 1` normalization.
   calc
     eLpNorm (X n) 1 μ = ENNReal.ofReal (∫ ω, ‖X n ω‖ ∂μ) := by
-      rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)]
+      rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable,
+        ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)]
     _ ≤ ENNReal.ofReal (2 * B + |μ[X 0]|) :=
       ENNReal.ofReal_le_ofReal hnorm_bound
     _ = R := by
@@ -340,7 +340,7 @@ submartingale is integrable. This applies to martingales via `Martingale.submart
 public theorem Submartingale.integrable_limitProcess_of_uniformIntegrable
     (hX : Submartingale X ℱ μ) (hUI : UniformIntegrable X 1 μ) :
     Integrable (ℱ.limitProcess X μ) μ := by
-  obtain ⟨R, hR⟩ := hUI.2.2
+  obtain ⟨R, hR⟩ := hUI.2
   exact (hX.memLp_limitProcess hR).integrable le_rfl
 
 /-- On a finite measure space, the signed limit `ω ↦ -(ℱ.limitProcess (-X) μ ω)`
@@ -403,8 +403,8 @@ public theorem Submartingale.ae_le_condExp_limitProcess_of_uniformIntegrable
     simpa [L] using Submartingale.integrable_limitProcess_of_uniformIntegrable hX hUI
   have hNegPartAesm :
       AEStronglyMeasurable (fun ω ↦ (μ[L | ℱ n] ω - X n ω)⁻) μ := by
-    -- Proof comment: the limit gap is `ℱ n`-measurable, so its negative part is a.e. strongly
-    -- measurable and we may apply `eLpNorm_eq_zero_iff` later.
+    -- The limit gap is `ℱ n`-measurable, so its negative part is a.e. strongly
+    -- measurable as required for `eLpNorm_mono_ae`.
     exact continuous_negPart.comp_aestronglyMeasurable
       (((stronglyMeasurable_condExp.mono (ℱ.le n)).sub
         ((hX.stronglyMeasurable n).mono (ℱ.le n))).aestronglyMeasurable)
@@ -448,7 +448,7 @@ public theorem Submartingale.ae_le_condExp_limitProcess_of_uniformIntegrable
     intro m hm
     -- Proof comment: pointwise nonnegativity of the rewritten increment bounds the negative part
     -- of the limit gap by the absolute conditional-expectation error.
-    refine eLpNorm_mono_ae ?_
+    refine eLpNorm_mono_ae hNegPartAesm ?_
     filter_upwards [hGapNonneg m hm] with ω hω
     have hω' :
         0 ≤ μ[X m - L | ℱ n] ω + (μ[L | ℱ n] ω - X n ω) := by
@@ -479,7 +479,7 @@ public theorem Submartingale.ae_le_condExp_limitProcess_of_uniformIntegrable
   have hNegPartZero :
       (fun ω ↦ (μ[L | ℱ n] ω - X n ω)⁻) =ᵐ[μ] 0 := by
     -- Proof comment: vanishing `eLpNorm` forces the negative part itself to vanish a.e.
-    exact (eLpNorm_eq_zero_iff hNegPartAesm one_ne_zero).1 hNegPartNormZero
+    exact (eLpNorm_eq_zero_iff one_ne_zero).1 hNegPartNormZero
   -- Proof comment: zero negative part is exactly the almost-sure order relation we need.
   filter_upwards [hNegPartZero] with ω hω
   exact sub_nonneg.mp ((negPart_eq_zero).mp hω)

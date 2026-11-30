@@ -26,6 +26,8 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Reflection
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.InternalHom
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.InternalHomSheaf
 
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+
 /-!
 # Tensor compatibility of module sheafification equivalences
 
@@ -96,7 +98,7 @@ lemma isIso_shf_map_unit_whiskerRight (d d' : PMod 𝒪) :
     IsIso ((shf 𝒪 R α).map (((adj 𝒪 R α).unit.app d) ▷ d')) := by
   letI : MonoidalClosed (PMod 𝒪) :=
     PresheafOfModules.monoidalClosed (R := 𝒪)
-  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 0 2
+  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 1 3
   refine (h.mp ?_) d d'
   intro c d
   apply isIso_unit_app_of_isSheaf

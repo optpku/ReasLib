@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import ReasLib.Analysis.Convex.Cone
@@ -155,7 +155,7 @@ lemma normalConeAtOriginDual_eq_pointedCone_dual_flip (C : Set (Module.Dual ℝ 
         simpa [normalConeAtOriginDual] using hx
       exact this φ hφ
     have : 0 ≤ -(φ x) := (neg_nonneg).2 hxle
-    simpa [LinearMap.neg_apply, LinearMap.applyₗ] using this
+    simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using this
   · intro hx
     -- Unfold the normal cone and rewrite the `PointedCone` inequality.
     have hx' :
@@ -168,7 +168,7 @@ lemma normalConeAtOriginDual_eq_pointedCone_dual_flip (C : Set (Module.Dual ℝ 
       intro φ hφ
       have h0 := hx' (φ := φ) hφ
       have : 0 ≤ -(φ x) := by
-        simpa [LinearMap.neg_apply, LinearMap.applyₗ] using h0
+        simpa [LinearMap.flip_apply, LinearMap.neg_apply, LinearMap.applyₗ_apply_apply] using h0
       exact (neg_nonneg).1 this)
 
 /-- For a nonempty closed convex cone in a finite-dimensional Hausdorff locally convex real

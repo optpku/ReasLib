@@ -22,7 +22,6 @@ topological space.
 
 open CategoryTheory TopCat TopologicalSpace
 open AlgebraicGeometry
-open PresheafOfModules.DifferentialsConstruction
 open scoped RelativeDerivation
 
 noncomputable section

@@ -602,20 +602,20 @@ lemma selectDescending_spec {α : Type} [LinearOrder α]
       -- The returned cutoff is in the selected bucket, which determines the global rank offset.
       rw [hrun]
       by_cases hra : rank < up.length
-      · rw [if_pos hra]
+      · rw [ite_eq_left hra]
         obtain ⟨q, strict, final, hrec, hq, hs, hr, hw, hcost⟩ := ih rank up charge hra hup
         have hq' := List.mem_filter.mp (List.mem_reverse.mp hq)
         obtain ⟨hsame, hweak⟩ := partitionAbove_counts input (of_decide_eq_true hq'.2)
         refine ⟨q, strict, final, hrec, hq'.1, hs.trans hsame, hr, ?_, ?_⟩
         · rwa [← hweak]
         · exact hcost.trans (hbudget _ (le_max_left _ _))
-      · rw [if_neg hra]
+      · rw [ite_eq_right hra]
         by_cases hrt : rank < up.length + ties
-        · rw [if_pos hrt]
+        · rw [ite_eq_left hrt]
           refine ⟨p, up.length, charge, rfl, hp, hupLen, Nat.le_of_not_gt hra, ?_, ?_⟩
           · exact hrt.trans_eq hoffset.symm
           · simpa only [Nat.mul_zero, Nat.add_zero] using hbudget 0 (Nat.zero_le _)
-        · rw [if_neg hrt]
+        · rw [ite_eq_right hrt]
           have hrank' : rank < input.length := hrank
           have hrd : rank - up.length - ties < down.length := by omega
           obtain ⟨q, strict, final, hrec, hq, hs, hr, hw, hcost⟩ :=

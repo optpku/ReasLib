@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Interval.Set.Defs
 public import ReasLib.Analysis.Order.PositiveOrthant.Pi
@@ -29,7 +29,7 @@ public lemma closure_posOrthant_eq_nonneg {n : Nat} :
     Set.ext fun _ => (mem_positiveOrthant_iff n).symm
   rw [hpos, positiveOrthant, PoissonLikelihood.positiveOrthant, closure_pi_set]
   ext x
-  simp only [closure_Ioi, Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Ici, Set.mem_setOf_eq]
+  simp only [closure_Ioi, Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Ici, Set.mem_ofPred_eq]
 
 /-- The positive orthant is open. -/
 public lemma isOpen_posOrthant {n : Nat} : IsOpen {x : Fin n → Real | ∀ i, 0 < x i} := by

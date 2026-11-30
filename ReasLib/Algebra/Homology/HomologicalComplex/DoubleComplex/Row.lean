@@ -40,9 +40,13 @@ noncomputable def rowCyclesIso (D : HomologicalComplex₂ C c₁ c₂) (i : I₁
 /-- The image of a differential in a row is canonically the corresponding component of the
 image complex. -/
 noncomputable def rowImageIso (D : HomologicalComplex₂ C c₁ c₂) (i j : I₁) (q : I₂) :
-    image (((HomologicalComplex₂.flip D).X q).d i j) ≅ (image (D.d i j)).X q :=
-  image.eqToIso ((HomologicalComplex₂.flip_X_d D q i j).trans
-      (HomologicalComplex.eval_map C c₂ q (D.d i j)).symm) ≪≫
+    image (((HomologicalComplex₂.flip D).X q).d i j) ≅ (image (D.d i j)).X q := by
+  exact @image.eqToIso C _ _ _
+      (((HomologicalComplex₂.flip D).X q).d i j)
+      ((HomologicalComplex.eval C c₂ q).map (D.d i j))
+      (HasImages.has_image (C := C) _) (HasImages.has_image (C := C) _)
+      ((HomologicalComplex₂.flip_X_d D q i j).trans
+        (HomologicalComplex.eval_map C c₂ q (D.d i j)).symm) ≪≫
     CategoryTheory.PreservesImage.iso
       (HomologicalComplex.eval C c₂ q) (D.d i j) ≪≫
     (eqToIso (HomologicalComplex.eval_obj C c₂ q (image (D.d i j))) :

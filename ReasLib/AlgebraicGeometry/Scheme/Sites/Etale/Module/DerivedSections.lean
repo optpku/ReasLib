@@ -70,8 +70,21 @@ def etaleModuleSheafPullback_comp (Λ : Type u) [Ring Λ] {A B C : Scheme.{u}}
     Sheaf.smallEtaleInverseImage p (ModuleCat.{u} Λ) ⋙ Sheaf.smallEtaleInverseImage q (ModuleCat.{u} Λ) ≅
       Sheaf.smallEtaleInverseImage (q ≫ p) (ModuleCat.{u} Λ) :=
   let siteIso :
-      smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) :=
-    (MorphismProperty.Over.pullbackComp q p).symm
+      smallEtalePullback p ⋙ smallEtalePullback q ≅ smallEtalePullback (q ≫ p) := by
+    let stableAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hg ↦
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hg⟩
+    let pullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ ↦ (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) C B A q p
+      (stableAlong q) (stableAlong p) (pullbacksAlong q) (pullbacksAlong p)
+      (by infer_instance) (by infer_instance) (q ≫ p) rfl
   Adjunction.leftAdjointCompIso
     ((smallEtalePullback p).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
       A.smallEtaleTopology B.smallEtaleTopology)

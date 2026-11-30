@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Chenyi Li
 -/
 module
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Hull
 public section

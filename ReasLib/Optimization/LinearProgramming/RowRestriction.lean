@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.EquivFin
 public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.LinearProgramming

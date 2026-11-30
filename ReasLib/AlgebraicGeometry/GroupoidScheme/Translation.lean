@@ -108,7 +108,7 @@ theorem sourceLiftAt_point {S : Scheme.{u}} (G : GroupoidScheme S)
   have hu :
       uIso.hom (uIso.inv (IsLocalRing.closedPoint K)) = IsLocalRing.closedPoint K := by
     -- The chosen point of `G.U.left` corresponds to the unique closed point of `Spec K`.
-    simpa using congrArg (fun f ↦ f (IsLocalRing.closedPoint K)) uIso.hom_inv_id
+    exact Scheme.inv_hom_apply uIso (IsLocalRing.closedPoint K)
   have hclosed :
       inv (G.R.left.fromSpecResidueField r ≫ G.s.left ≫ uIso.hom)
           (IsLocalRing.closedPoint K) =

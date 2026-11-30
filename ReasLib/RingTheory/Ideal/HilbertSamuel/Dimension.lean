@@ -7,6 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Data.List.TFAE
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.SupportDim
 public import ReasLib.RingTheory.RegularLocalRing.Parameters
@@ -63,7 +64,7 @@ theorem ringKrullDim_le_of_parameterIdeal {d : ℕ}
     ringKrullDim R ≤ d := by
   have hgen : (parameterIdeal x).spanFinrank ≤ d := by
     change (Submodule.span R (Set.range fun i ↦ (x i : R))).spanFinrank ≤ d
-    apply ENat.coe_le_coe.mp
+    apply ENat.natCast_le_natCast.mp
     exact (Submodule.spanFinrank_span_le_encard _).trans
       (by simpa using Set.encard_image_le (fun i ↦ (x i : R)) Set.univ)
   exact hx.ringKrullDim_le_spanFinrank.trans (by exact_mod_cast hgen)

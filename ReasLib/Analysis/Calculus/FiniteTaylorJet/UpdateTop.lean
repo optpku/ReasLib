@@ -36,12 +36,15 @@ theorem update_succ_top
       (fun x ↦ Function.update (p x) (n + 1) (a x)) := by
   let q : E → FormalMultilinearSeries 𝕜 E F :=
     fun x ↦ Function.update (p x) (n + 1) (a x)
+  have hq_of_ne (x : E) (m : ℕ) (hm : m ≠ n + 1) : q x m = p x m := by
+    exact Function.update_of_ne (β := fun k : ℕ ↦ E [×k]→L[𝕜] F) hm (a x) (p x)
+  have hq_top (x : E) : q x n.succ = a x := by
+    exact Function.update_self (β := fun k : ℕ ↦ E [×k]→L[𝕜] F) (n + 1) (a x) (p x)
   have hzero : ∀ x, (q x 0).curry0 = f x := by
     intro x
-    dsimp only [q]
     have hzero_ne : (0 : ℕ) ≠ n + 1 := by omega
-    rw [Function.update_of_ne hzero_ne]
-    exact hp.zero_eq x
+    exact (congrArg (fun c : E [×0]→L[𝕜] F ↦ c.curry0) (hq_of_ne x 0 hzero_ne)).trans
+      (hp.zero_eq x)
   have hderiv_below : ∀ (m : ℕ), m < n + 1 → ∀ x,
       HasFDerivAt (fun y ↦ q y m) (q x m.succ).curryLeft x := by
     intro m hm x
@@ -49,41 +52,34 @@ theorem update_succ_top
     · subst m
       have hq_prev : (fun y ↦ q y n) = fun y ↦ p y n := by
         funext y
-        dsimp only [q]
-        have htop_ne : n ≠ n + 1 := by omega
-        rw [Function.update_of_ne htop_ne]
-      have hq_top : q x n.succ = a x := by
-        dsimp only [q]
-        rw [Function.update_self]
-      rw [hq_prev, hq_top]
+        exact hq_of_ne y n (by omega)
+      rw [hq_prev, hq_top x]
       exact hderiv x
     · have hbelow : m < n := by omega
       have hbelow_cast : (m : ℕ∞ω) < n := by exact_mod_cast hbelow
       have hp_deriv := hp.fderiv m hbelow_cast x
       have hq_m : (fun y ↦ q y m) = fun y ↦ p y m := by
         funext y
-        dsimp only [q]
-        have hindex_ne : m ≠ n + 1 := by omega
-        rw [Function.update_of_ne hindex_ne]
-      have hq_succ : q x m.succ = p x m.succ := by
-        dsimp only [q]
-        have hsuccessor_ne : m.succ ≠ n + 1 := by omega
-        rw [Function.update_of_ne hsuccessor_ne]
+        exact hq_of_ne y m (by omega)
+      have hq_succ : q x m.succ = p x m.succ :=
+        hq_of_ne x m.succ (by omega)
       rw [hq_m, hq_succ]
       exact hp_deriv
   have hcont : ∀ (m : ℕ), m ≤ n + 1 → Continuous (q · m) := by
     intro m hm
     by_cases htop : m = n + 1
     · subst m
-      simpa only [q, Function.update_self] using ha
+      have hq_m : (q · (n + 1)) = a := by
+        funext x
+        exact hq_top x
+      rw [hq_m]
+      exact ha
     · have hbelow : m ≤ n := by omega
       have hbelow_cast : (m : ℕ∞ω) ≤ n := by exact_mod_cast hbelow
       have hp_cont := hp.cont m hbelow_cast
       have hq_m : (q · m) = (p · m) := by
         funext y
-        dsimp only [q]
-        have hindex_ne : m ≠ n + 1 := by omega
-        rw [Function.update_of_ne hindex_ne]
+        exact hq_of_ne y m htop
       rw [hq_m]
       exact hp_cont
   have hseries : HasFTaylorSeriesUpTo (n + 1) f q := by

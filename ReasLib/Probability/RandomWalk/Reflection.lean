@@ -136,7 +136,7 @@ private lemma prefixTailSumPair_identDistrib_reflect
     futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω)
   have hPrefixAe : AEMeasurable prefixTuple μ := by
     -- Proof comment: the prefix tuple is coordinatewise a.e.-measurable.
-    refine aemeasurable_pi_lambda _ fun i ↦ ?_
+    refine AEMeasurable.of_eval fun i ↦ ?_
     simpa [prefixTuple] using incrementAEMeasurable (Y := Y) hY_iid (i : ℕ)
   have hIndepTail : IndepFun prefixTuple tailSum μ := by
     -- Proof comment: compose prefix/future-tuple independence with the measurable sum on the

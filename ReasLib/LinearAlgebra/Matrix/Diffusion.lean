@@ -58,28 +58,28 @@ theorem pathStiffness_apply (n : ℕ) (κ : Fin (n + 1) → ℝ) (i j : Fin n) :
   by_cases h_diag : i = j
   · subst j
     have h_succ_cast : i.succ ≠ i.castSucc := (ne_of_lt Fin.castSucc_lt_succ).symm
-    simp only [if_pos True.intro, if_neg h_succ_cast, sub_neg_eq_add]
+    simp only [ite_eq_left True.intro, ite_eq_right h_succ_cast, sub_neg_eq_add]
   · have h_cast_diag : i.castSucc ≠ j.castSucc := fun h ↦
       h_diag (Fin.castSucc_injective _ h)
     have h_succ_diag : i.succ ≠ j.succ := fun h ↦ h_diag (Fin.succ_injective _ h)
     by_cases h_upper : i.succ = j.castSucc
     · have h_lower := Fin.succ_ne_castSucc_of_succ_eq_castSucc h_upper
-      simp only [if_neg h_cast_diag, if_neg h_lower.symm, if_pos h_upper, if_neg h_diag,
+      simp only [ite_eq_right h_cast_diag, ite_eq_right h_lower.symm, ite_eq_left h_upper, ite_eq_right h_diag,
         zero_sub]
     · by_cases h_lower : j.succ = i.castSucc
-      · simp only [if_neg h_cast_diag, if_pos h_lower.symm, if_neg h_upper, if_neg h_succ_diag,
-          if_neg h_diag, if_pos h_lower, sub_zero]
+      · simp only [ite_eq_right h_cast_diag, ite_eq_left h_lower.symm, ite_eq_right h_upper, ite_eq_right h_succ_diag,
+          ite_eq_right h_diag, ite_eq_left h_lower, sub_zero]
         rw [h_lower]
       · have h_cast_succ : i.castSucc ≠ j.succ := fun h ↦ h_lower h.symm
-        simp only [if_neg h_cast_diag, if_neg h_cast_succ, if_neg h_upper, if_neg h_succ_diag,
-          if_neg h_diag, if_neg h_lower, sub_zero, mul_zero]
+        simp only [ite_eq_right h_cast_diag, ite_eq_right h_cast_succ, ite_eq_right h_upper, ite_eq_right h_succ_diag,
+          ite_eq_right h_diag, ite_eq_right h_lower, sub_zero, mul_zero]
 
 /-- The diagonal entries of `pathStiffness` are the sums of the adjacent
 conductivity samples, scaled by `n + 1`. -/
 @[simp]
 theorem pathStiffness_apply_diag (n : ℕ) (κ : Fin (n + 1) → ℝ) (i : Fin n) :
     pathStiffness n κ i i = (n + 1 : ℝ) * (κ i.castSucc + κ i.succ) := by
-  simpa only [if_pos True.intro] using pathStiffness_apply n κ i i
+  simpa only [ite_eq_left True.intro] using pathStiffness_apply n κ i i
 
 /-- The superdiagonal entries of `pathStiffness` are the negative right-edge
 conductivity samples, scaled by `n + 1`. -/
@@ -92,7 +92,7 @@ theorem pathStiffness_apply_of_succ_eq_castSucc
     intro h
     subst j
     exact (ne_of_lt Fin.castSucc_lt_succ) h_neighbor.symm
-  simpa only [if_neg h_diag, if_pos h_neighbor, mul_neg] using pathStiffness_apply n κ i j
+  simpa only [ite_eq_right h_diag, ite_eq_left h_neighbor, mul_neg] using pathStiffness_apply n κ i j
 
 /-- The subdiagonal entries of `pathStiffness` are the negative left-edge
 conductivity samples, scaled by `n + 1`. -/
@@ -106,7 +106,7 @@ theorem pathStiffness_apply_of_castSucc_eq_succ
     subst j
     exact (ne_of_lt Fin.castSucc_lt_succ) h_neighbor.symm
   have h_upper : i.succ ≠ j.castSucc := Fin.succ_ne_castSucc_of_succ_eq_castSucc h_neighbor
-  simpa only [if_neg h_diag, if_neg h_upper, if_pos h_neighbor, mul_neg]
+  simpa only [ite_eq_right h_diag, ite_eq_right h_upper, ite_eq_left h_neighbor, mul_neg]
     using pathStiffness_apply n κ i j
 
 /-- Entries of `pathStiffness` vanish away from the diagonal and the two
@@ -117,7 +117,7 @@ theorem pathStiffness_apply_eq_zero_of_not_adjacent
     (h_lower : j.succ ≠ i.castSucc) :
     pathStiffness n κ i j = 0 := by
   -- When all three stencil predicates are false, the matrix entry is zero.
-  simpa only [if_neg hij, if_neg h_upper, if_neg h_lower, mul_zero]
+  simpa only [ite_eq_right hij, ite_eq_right h_upper, ite_eq_right h_lower, mul_zero]
     using pathStiffness_apply n κ i j
 
 /-- Strict positivity of the conductivity samples yields a positive-definite stiffness matrix. -/

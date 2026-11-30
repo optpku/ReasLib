@@ -549,8 +549,15 @@ inverse-center formula. -/
 theorem transform_apply (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) (ubar : ℝ) :
     d.transform zeta ubar = d.rawTransform zeta ubar := by
-  rw [transform, SmallLipschitzGraph.coe_of]
-  exact d.boundedTransform_apply zeta ubar
+  change (d.transform zeta : BoundedContinuousFunction ℝ X) ubar = d.rawTransform zeta ubar
+  have hTransform : (d.transform zeta : BoundedContinuousFunction ℝ X) =
+      d.boundedTransform zeta := by
+    unfold transform
+    exact SmallLipschitzGraph.coe_of (d.boundedTransform zeta)
+      (d.rawTransform_zero zeta) (d.norm_boundedTransform_le zeta)
+      (d.rawTransform_lipschitzWith zeta)
+  exact (congrArg (fun f : BoundedContinuousFunction ℝ X => f ubar) hTransform).trans
+    (d.boundedTransform_apply zeta ubar)
 
 /-- Supporting fact: two raw metric transforms satisfy the explicit
 graph-distance estimate encoded by `metricGraphTransformRate`. -/

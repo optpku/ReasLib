@@ -5,6 +5,7 @@ public import ReasLib.MeasureTheory.Measure.Lebesgue.CantorSet
 public import ReasLib.Probability.CDF
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
 import Mathlib.Analysis.Real.Cardinality
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -59,7 +60,7 @@ private theorem measurable_canonicalDyadicDuplicationReal :
   -- `Real.ofDigits`.
   change Measurable (fun x : unitInterval ↦
     Real.ofDigits fun n ↦ duplicatedBaseFourDigit (binaryDigits x n))
-  refine Real.continuous_ofDigits.measurable.comp <| measurable_pi_lambda _ fun n ↦ ?_
+  refine Real.continuous_ofDigits.measurable.comp <| Measurable.of_eval fun n ↦ ?_
   exact (measurable_of_finite (duplicatedBaseFourDigit : Bool → Fin 4)).comp
     ((measurable_pi_apply n).comp measurable_binaryDigits)
 

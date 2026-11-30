@@ -166,10 +166,10 @@ theorem ae_weightedExpSeries_eq_top_of_not_integrable (P : Measure Ω) [IsProbab
     exact hX1_not_integrable hX1_integrable
   have hB_meas : ∀ n, MeasurableSet (B n) := by
     intro n
-    simpa [B, Set.mem_Ioi, Set.preimage, Set.setOf_mem_eq] using
+    simpa [B, Set.mem_Ioi, Set.preimage, Set.ofPred_mem_eq] using
       (hY_meas n) measurableSet_Ioi
   have hB_indep : iIndepSet B P := by
-    simpa [B, Set.mem_Ioi, Set.preimage, Set.setOf_mem_eq] using
+    simpa [B, Set.mem_Ioi, Set.preimage, Set.ofPred_mem_eq] using
       ProbabilityTheory.iIndepFun.iIndepSet_preimage P Y hY_meas hY_iid.iIndepFun
         (fun n ↦ Set.Ioi (a * n)) fun _ ↦ measurableSet_Ioi
   have hW_tail_eq_top : (∑' n : ℕ, P {ω | (n : ℝ) < W ω}) = ∞ :=
@@ -211,7 +211,7 @@ theorem ae_weightedExpSeries_eq_top_of_not_integrable (P : Measure Ω) [IsProbab
   have hshift_top :
       (∑' n, ENNReal.ofReal (Real.exp (Y n ω) * (c : ℝ) ^ (n + 1))) = ∞ := by
     have hfreq : ∃ᶠ n in atTop, (-Real.log (c : ℝ)) * n < Y n ω := by
-      simpa [B, a, mem_limsup_iff_frequently_mem, Set.mem_setOf_eq] using hω
+      simpa [B, a, mem_limsup_iff_frequently_mem, Set.mem_ofPred_eq] using hω
     exact tsum_exp_mul_pow_succ_eq_top_of_frequently_lt Y c hfreq
   have hseries_eq :
       (∑' n, ENNReal.ofReal (Real.exp (Y n ω) * (c : ℝ) ^ (n + 1))) =

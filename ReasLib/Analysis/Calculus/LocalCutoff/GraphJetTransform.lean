@@ -117,7 +117,7 @@ private theorem finiteTaylorJet_norm_coeff_comp_le_of_pos
               (c.length_le.trans (Nat.le_of_lt_succ n.isLt))]
             exact hQ ⟨c.length, (c.length_le.trans_lt n.isLt)⟩
               (c.length_pos_of_pos hn)
-          · apply Finset.prod_le_prod
+          · apply Finset.prod_le_prod₀
             · intro i _
               exact norm_nonneg _
             · intro i _
@@ -352,7 +352,7 @@ theorem differentiatedJet_bddAbove (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
       ‖iteratedFDeriv ℝ k (LocalCutoff.remainder χ ρ N) p‖ ≤
         (remainderDerivBound k : ℝ) := by
     dsimp only [remainderDerivBound]
-    rw [dif_pos hk]
+    rw [dite_eq_left hk]
     exact Classical.choose_spec (exists_remainderDerivBound k hk) p
   let centerMap := LocalCutoff.CenterProjection.map χ ρ L N J.graph
   let centerPerturbation : ℝ → ℝ := fun u ↦ centerMap u - u
@@ -406,7 +406,7 @@ theorem differentiatedJet_bddAbove (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
         · simpa using norm_iteratedFDeriv_continuousLinearMap_le
             (ContinuousLinearMap.id ℝ ℝ) k hk_pos u
       _ = (forwardBound k : ℝ) := by
-        simp only [forwardBound, dif_pos hk, NNReal.coe_add, NNReal.coe_one]
+        simp only [forwardBound, dite_eq_left hk, NNReal.coe_add, NNReal.coe_one]
   let graphParametrizationCoeffBound : ℝ :=
     Finset.univ.sum fun k : Fin (r + 1) ↦
       ‖((k : ℕ).factorial : ℝ)⁻¹‖ + (J.coeffBound k : ℝ)
@@ -1857,10 +1857,13 @@ private theorem updateTaylorSeriesSuccTop
   -- Name the updated series once so all coefficient cases use the same normal form.
   let q : E → FormalMultilinearSeries ℝ E F :=
     fun x ↦ Function.update (p x) (n + 1) (a x)
+  have hq_of_ne (x : E) (m : ℕ) (hm : m ≠ n + 1) : q x m = p x m := by
+    exact Function.update_of_ne (β := fun k : ℕ ↦ E [×k]→L[ℝ] F) hm (a x) (p x)
+  have hq_top (x : E) : q x n.succ = a x := by
+    exact Function.update_self (β := fun k : ℕ ↦ E [×k]→L[ℝ] F) (n + 1) (a x) (p x)
   have hzero : ∀ x, (q x 0).curry0 = f x := by
     intro x
-    dsimp only [q]
-    rw [Function.update_of_ne (by omega : (0 : ℕ) ≠ n + 1)]
+    rw [hq_of_ne x 0 (by omega)]
     exact hp.zero_eq x
   have hderiv_below : ∀ m : ℕ, m < n + 1 → ∀ x,
       HasFDerivAt (fun y ↦ q y m) (q x m.succ).curryLeft x := by
@@ -1869,35 +1872,30 @@ private theorem updateTaylorSeriesSuccTop
     · subst m
       have hq_prev : (fun y ↦ q y n) = fun y ↦ p y n := by
         funext y
-        dsimp only [q]
-        rw [Function.update_of_ne (by omega : n ≠ n + 1)]
-      have hq_top : q x n.succ = a x := by
-        dsimp only [q]
-        rw [Function.update_self]
-      rw [hq_prev, hq_top]
+        exact hq_of_ne y n (by omega)
+      rw [hq_prev, hq_top x]
       exact hderiv x
     · have hbelow : m < n := by omega
       have hp_deriv := hp.fderiv m (by exact_mod_cast hbelow) x
       have hq_m : (fun y ↦ q y m) = fun y ↦ p y m := by
         funext y
-        dsimp only [q]
-        rw [Function.update_of_ne (by omega : m ≠ n + 1)]
-      have hq_succ : q x m.succ = p x m.succ := by
-        dsimp only [q]
-        rw [Function.update_of_ne (by omega : m.succ ≠ n + 1)]
-      rw [hq_m, hq_succ]
+        exact hq_of_ne y m (by omega)
+      rw [hq_m, hq_of_ne x m.succ (by omega)]
       exact hp_deriv
   have hcont : ∀ m : ℕ, m ≤ n + 1 → Continuous (q · m) := by
     intro m hm
     by_cases htop : m = n + 1
     · subst m
-      simpa only [q, Function.update_self] using ha
+      have hq_m : (q · (n + 1)) = a := by
+        funext x
+        exact hq_top x
+      rw [hq_m]
+      exact ha
     · have hbelow : m ≤ n := by omega
       have hp_cont := hp.cont m (by exact_mod_cast hbelow)
       have hq_m : (q · m) = (p · m) := by
         funext y
-        dsimp only [q]
-        rw [Function.update_of_ne (by omega : m ≠ n + 1)]
+        exact hq_of_ne y m htop
       rw [hq_m]
       exact hp_cont
   have hseries : HasFTaylorSeriesUpTo (n + 1) f q := by
@@ -2412,11 +2410,15 @@ private theorem finiteComposition_nonOnes_uniformLittleO
   have hA : ∀ c, A c =o[𝓝 0] (fun t : ℝ ↦ t) := by
     intro c
     by_cases hc : c = distinguished
-    · simpa only [A, hc, if_pos] using (isLittleO_zero (fun t : ℝ ↦ t) (𝓝 0))
-    · simpa only [A, hc, if_false] using hbranch c hc
+    · simpa only [A, hc, ite_eq_left] using (isLittleO_zero (fun t : ℝ ↦ t) (𝓝 0))
+    · simpa only [A, hc, ite_false] using hbranch c hc
   have hsum := Asymptotics.IsLittleO.sum
     (s := (Finset.univ : Finset α)) (fun c _ ↦ hA c)
-  simpa [A] using hsum
+  have hpointwise : (∑ c : α, A c) =
+      (fun t ↦ ∑ c : α, if c = distinguished then 0 else b c t) := by
+    funext t
+    rw [Finset.sum_apply]
+  rwa [hpointwise] at hsum
 
 /-- The
     inverse-reindexed increment is carried exactly by a bijective center map. -/
@@ -2813,7 +2815,7 @@ private theorem nestedEndpointJet_topCoeff_sub_truncated_apply
     Nat.factorial_one, Nat.cast_one, inv_one, one_smul,
     iteratedFDeriv_one_apply, continuousMultilinearCurryFin1_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply,
-    houterFirstCoefficient, ContinuousLinearMap.smul_apply] using hsplit
+    houterFirstCoefficient, smul_apply] using hsplit
 
 /-- The lower-order forcing is the
 factorial-normalized repeated-one value of the zero-top nested endpoint. -/
@@ -4469,7 +4471,7 @@ private theorem topCoeff_truncateTopCoeff_comp_identity_zero
       rw [iteratedDeriv_id]
       have hk0 : (k : ℕ) ≠ 0 := by omega
       have hk1 : (k : ℕ) ≠ 1 := by omega
-      simp only [hk0, hk1, if_false]
+      simp only [hk0, hk1, ite_false]
     have hiterF_apply :
         (iteratedFDeriv ℝ (k : ℕ) (id : ℝ → ℝ) z) (fun _ ↦ (1 : ℝ)) = 0 := by
       simpa only [iteratedDeriv_eq_iteratedFDeriv] using hiter
@@ -4550,8 +4552,8 @@ private theorem topCoeff_truncateTopCoeff_comp_identity_zero
   apply Finset.sum_eq_zero
   intro c hc
   by_cases hones : c = Composition.ones r
-  · simp only [if_pos hones]
-  · simp only [if_neg hones]
+  · simp only [ite_eq_left hones]
+  · simp only [ite_eq_right hones]
     exact hbranch_zero c hones
 
 /-- A local raw-defect recurrence lifts to the corresponding supremum-envelope
@@ -4729,12 +4731,12 @@ private theorem exists_factorialNormalizedSecantSections
       BoundedContinuousFunction ℝ (ℝ [×r]→L[ℝ] Y) :=
     if t = 0 then limitSection else rawSecantSection t
   have hsections_zero : sections 0 = limitSection := by
-    simp only [sections, if_pos]
+    simp only [sections, ite_eq_left]
   have hsections_apply_one (t : ℝ) (ht : t ≠ 0) (u : ℝ) :
       (sections t u) (fun _ : Fin r ↦ (1 : ℝ)) =
         (r.factorial : ℝ)⁻¹ •
           (t⁻¹ • (f (u + t) - f u)) := by
-    simp only [sections, ht, if_false, rawSecantSection,
+    simp only [sections, ht, ite_false, rawSecantSection,
       BoundedContinuousFunction.coe_ofNormedAddCommGroup]
     exact htopDifference_apply_one t u
   have hscalarSourceNormEqApplyOne
@@ -4980,21 +4982,21 @@ theorem contDiff_succ_of_fixedPoint (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
       have hzero_lt : ((0 : Fin (r + 1)) : ℕ) < r := by
         exact Nat.zero_lt_of_lt hr_pos
       simp only [initialJetFamily]
-      rw [if_pos hzero_lt]
+      rw [ite_eq_left hzero_lt]
     rw [FiniteTaylorJet.constantCoeff_eq_coeff_zero, hzeroCoeff,
       ← FiniteTaylorJet.constantCoeff_eq_coeff_zero,
       FiniteTaylorJet.constantCoeff_ofFunction]
   have hinitial_coeff_le (u : ℝ) (n : Fin (r + 1)) :
       ‖(initialJetFamily u).coeff n‖ ≤ (lowerCoeffBound n : ℝ) := by
     by_cases hn : (n : ℕ) < r
-    · simp only [initialJetFamily, hn, if_pos, lowerCoeffBound, dif_pos]
+    · simp only [initialJetFamily, hn, ite_eq_left, lowerCoeffBound, dite_eq_left]
       exact Classical.choose_spec (hcanonicalLower_bounded n hn) u
     · have hcoeff : (initialJetFamily u).coeff n = 0 := by
         simp only [initialJetFamily]
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
       have hbound : lowerCoeffBound n = 0 := by
         simp only [lowerCoeffBound]
-        rw [dif_neg hn]
+        rw [dite_eq_right hn]
       rw [hcoeff, hbound, norm_zero, NNReal.coe_zero]
   let J₀ : BoundedGraphJet X radius slope r :=
     BoundedGraphJet.ofJets ζ initialJetFamily lowerCoeffBound hinitial_constantCoeff
@@ -5004,10 +5006,10 @@ theorem contDiff_succ_of_fixedPoint (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
   have hJ₀_lower (u : ℝ) (n : Fin (r + 1)) (hn : (n : ℕ) < r) :
       (J₀.jet u).coeff n =
         (FiniteTaylorJet.ofFunction ℝ r (ζ : ℝ → X) u).coeff n := by
-    simp only [J₀, BoundedGraphJet.ofJets, initialJetFamily, hn, if_pos]
+    simp only [J₀, BoundedGraphJet.ofJets, initialJetFamily, hn, ite_eq_left]
   have hJ₀_top (u : ℝ) :
       (J₀.jet u).coeff ⟨r, Nat.lt_succ_self r⟩ = 0 := by
-    simp only [J₀, BoundedGraphJet.ofJets, initialJetFamily, lt_self_iff_false, if_false]
+    simp only [J₀, BoundedGraphJet.ofJets, initialJetFamily, lt_self_iff_false, ite_false]
   -- Every initialized coefficient is continuous: the lower ones are normalized
   -- predecessor derivatives, while the reserved top coefficient is constantly zero.
   have hJ₀_coeff_continuous (n : Fin (r + 1)) :
@@ -5562,7 +5564,7 @@ theorem contDiff_succ_of_fixedPoint (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
             (WithTop.coe_sub (a := (r : ENat)) (b := (1 : ENat))).symm
           _ = (((r - 1 : ℕ) : ENat) : WithTop ENat) :=
             congrArg (fun n : ENat ↦ (n : WithTop ENat))
-              (ENat.coe_sub r 1).symm
+              (ENat.natCast_sub r 1).symm
       have horder_top :
           (r : WithTop ENat) - 1 + 1 = (r : WithTop ENat) := by
         rw [horder_prev]
@@ -7637,7 +7639,7 @@ theorem contDiff_succ_of_fixedPoint (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
             (((r : ℕ∞) - (1 : ℕ∞) : ℕ∞) : WithTop ℕ∞) :=
           (WithTop.coe_sub (a := (r : ℕ∞)) (b := (1 : ℕ∞))).symm
         _ = (((r - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) :=
-          congrArg (fun n : ℕ∞ ↦ (n : WithTop ℕ∞)) (ENat.coe_sub r 1).symm
+          congrArg (fun n : ℕ∞ ↦ (n : WithTop ℕ∞)) (ENat.natCast_sub r 1).symm
     rw [horder_prev] at hζ_prev
     exact hζ_prev
   have hζ_succ : ContDiff ℝ (r - 1 + 1 : ℕ) (ζ : ℝ → X) :=

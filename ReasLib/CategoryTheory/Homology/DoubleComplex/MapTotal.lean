@@ -78,7 +78,7 @@ theorem ι_projection_ne
     (hne : (j₁, j₂) ≠ (i₁, i₂)) :
     K.ιTotal c₁₂ j₁ j₂ n h ≫ projection K c₁₂ n i₁ i₂ = 0 := by
   classical
-  simp only [projection, ι_totalDesc, dif_neg hne]
+  simp only [projection, ι_totalDesc, dite_eq_right hne]
 
 end Comparison
 

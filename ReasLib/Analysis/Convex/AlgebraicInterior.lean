@@ -332,9 +332,9 @@ private theorem ball_subset_image_of_ball_subset_closure
     let w (i : ℕ) := if i = n then q ^ n else q ^ (i + 1)
     let p (i : ℕ) := if i = n then (0 : E) else a (z i)
     have hw (i : ℕ) (hi : i ∈ Finset.range n) : w i = q ^ (i + 1) :=
-      if_neg (Finset.mem_range.mp hi).ne
+      ite_eq_right (Finset.mem_range.mp hi).ne
     have hp (i : ℕ) (hi : i ∈ Finset.range n) : p i = a (z i) :=
-      if_neg (Finset.mem_range.mp hi).ne
+      ite_eq_right (Finset.mem_range.mp hi).ne
     have hsum : (∑ i ∈ Finset.range (n + 1), w i) = 1 := by
       rw [Finset.sum_range_succ, Finset.sum_congr rfl hw]
       simpa [w] using hweights n
@@ -347,7 +347,7 @@ private theorem ball_subset_image_of_ball_subset_closure
         · exact hzero
         · exact (ha (z i)).1
     rw [Finset.sum_range_succ] at hmem
-    simp only [p, if_pos rfl, smul_zero, add_zero] at hmem
+    simp only [p, ite_eq_left rfl, smul_zero, add_zero] at hmem
     have heq : (∑ i ∈ Finset.range n, w i • p i) = ∑ i ∈ Finset.range n, term i :=
       Finset.sum_congr rfl fun i hi ↦ by
         rw [hw i hi, hp i hi]

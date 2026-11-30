@@ -166,7 +166,8 @@ theorem internalHom.postcompOf.id {T : SimplicialObject C} {M : SimplicialObject
     internalHom.postcompOf (𝟙 T) R R = 𝟙 M := by
   apply R.homEquiv.injective
   rw [← Category.id_comp (internalHom.postcompOf (𝟙 T) R R),
-    internalHom.postcompOf.homEquiv, Category.comp_id]
+    internalHom.postcompOf.homEquiv]
+  exact Category.comp_id (show copower U M ⟶ T from R.homEquiv (𝟙 M))
 
 /-- Explicit postcomposition is covariantly compatible with composition of target maps. -/
 @[simp, stacks 017I "composition for explicit internal-hom postcomposition"]
@@ -181,8 +182,8 @@ theorem internalHom.postcompOf.comp
   apply RT''.homEquiv.injective
   rw [← Category.id_comp (internalHom.postcompOf (p ≫ q) RT RT''),
     internalHom.postcompOf.homEquiv, internalHom.postcompOf.homEquiv,
-    ← Category.id_comp (internalHom.postcompOf p RT RT'), internalHom.postcompOf.homEquiv,
-    Category.assoc]
+    ← Category.id_comp (internalHom.postcompOf p RT RT'), internalHom.postcompOf.homEquiv]
+  exact (Category.assoc (show copower U M ⟶ T from RT.homEquiv (𝟙 M)) p q).symm
 
 end Postcomp
 

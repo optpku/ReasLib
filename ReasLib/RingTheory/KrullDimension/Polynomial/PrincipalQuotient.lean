@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
 @[expose] public section
 
@@ -44,8 +46,9 @@ theorem ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit
     rw [← e.height_map M, Polynomial.height_eq_height_add_one (M'.under (Polynomial k)) M',
       IsPrincipalIdealRing.height_eq_one_of_isMaximal _ (Polynomial.not_isField k)]
     rfl
-  have hlower := @Ideal.height_le_ringKrullDim_quotient_add_one
-    (MvPolynomial (Fin 2) k) _ _ f M hM.isPrime (hle (Ideal.subset_span (by simp)))
+  letI : M.IsPrime := hM.isPrime
+  have hfM : f ∈ M := hle (Ideal.subset_span (by simp))
+  have hlower := Ideal.height_le_ringKrullDim_quotient_add_one hfM
   rw [hMheight] at hlower
   exact ENat.WithBot.add_one_cancel.mp (le_antisymm hupper hlower)
 

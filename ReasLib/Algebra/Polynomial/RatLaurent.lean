@@ -199,7 +199,7 @@ theorem sum_fin_symmetric_window_single (n : ℕ) (j : ℤ) (a : ℂ) (φ : ℤ 
   let t : Fin (2 * n + 1) := ⟨(j + n).toNat, ht⟩
   have hindex : (t.val : ℤ) - n = j := by dsimp [t]; omega
   rw [Finset.sum_eq_single t]
-  · rw [if_pos hindex.symm, hindex]
+  · rw [ite_eq_left hindex.symm, hindex]
   · intro i _ hit
     have hne : j ≠ (i.val : ℤ) - n := by
       intro h
@@ -207,7 +207,7 @@ theorem sum_fin_symmetric_window_single (n : ℕ) (j : ℤ) (a : ℂ) (φ : ℤ 
       apply Fin.ext
       have hval := congrArg (fun x : ℤ ↦ x + n) hindex
       omega
-    rw [if_neg hne, zero_mul]
+    rw [ite_eq_right hne, zero_mul]
   · simp
 
 /-- For a sparse Laurent expression bounded by a symmetric window, summing its

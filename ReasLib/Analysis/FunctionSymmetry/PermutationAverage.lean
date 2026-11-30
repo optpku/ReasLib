@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.PNat.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.Analysis.FunctionSymmetry.CoordinatePermutation
 public import ReasLib.Analysis.Sequence.Cesaro
 import Mathlib.Algebra.BigOperators.Ring.Finset

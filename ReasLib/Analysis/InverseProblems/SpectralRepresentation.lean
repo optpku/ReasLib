@@ -6,7 +6,7 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.Matrix.Trace
@@ -290,7 +290,7 @@ private lemma singularValueMul_filterSquareQuotient_eq_filterQuotient
   intro i
   by_cases hs : s i = 0
   · simp [hs, hw0]
-  · rw [if_neg hs, pow_two, div_mul_eq_div_div, mul_div_assoc', mul_div_cancel_left₀ _ hs]
+  · rw [ite_eq_right hs, pow_two, div_mul_eq_div_div, mul_div_assoc', mul_div_cancel_left₀ _ hs]
 
 /-- Every output of a reconstruction with matching filter and forward factorizations
 belongs to the orthogonal complement of the forward kernel. -/

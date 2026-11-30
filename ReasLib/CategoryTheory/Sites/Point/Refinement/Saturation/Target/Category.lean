@@ -135,7 +135,16 @@ theorem comp_assoc (f : Hom A B) (g : Hom B D) (h : Hom D E) :
   let c := h.toRefinement.restrictionIso.hom.app
     (op (g.toRefinement.embedding (f.toRefinement.embedding i.unop)))
   change (a ≫ b ≫ 𝟙 _) ≫ c ≫ 𝟙 _ = a ≫ (b ≫ c ≫ 𝟙 _) ≫ 𝟙 _
-  simp only [Category.assoc, Category.comp_id]
+  calc
+    (a ≫ b ≫ 𝟙 _) ≫ c ≫ 𝟙 _ = (a ≫ b) ≫ c ≫ 𝟙 _ :=
+      congrArg (fun d => (a ≫ d) ≫ c ≫ 𝟙 _) (Category.comp_id b)
+    _ = (a ≫ b) ≫ c :=
+      congrArg (fun d => (a ≫ b) ≫ d) (Category.comp_id c)
+    _ = a ≫ b ≫ c := Category.assoc a b c
+    _ = a ≫ b ≫ c ≫ 𝟙 _ :=
+      congrArg (fun d => a ≫ b ≫ d) (Category.comp_id c).symm
+    _ = a ≫ (b ≫ c ≫ 𝟙 _) ≫ 𝟙 _ :=
+      congrArg (fun d => a ≫ d) (Category.comp_id (b ≫ c ≫ 𝟙 _)).symm
 
 end Hom
 

@@ -28,7 +28,6 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Hom
 open CategoryTheory CategoryTheory.Limits
 open ComplexShape HomologicalComplex Opposite
-open PresheafOfModules.DifferentialsConstruction
 open scoped AlgebraicGeometry.AlgebraicSpace
 
 noncomputable section

@@ -35,12 +35,18 @@ variable {X : RingedSpace.{u}}
 /-- The linear map on sections over `U` induced by a subobject of an `𝒪_X`-module. -/
 abbrev subobjectSectionsMap
     {ℱ : X.Modules} (𝒢 : Subobject ℱ) (U : Opens X.carrier) :
+    letI : Module (sectionsRingOnOpen X U) ((𝒢 : X.Modules).val.obj (op U)) :=
+      ((𝒢 : X.Modules).val.obj (op U)).isModule
+    letI : Module (sectionsRingOnOpen X U) (ℱ.val.obj (op U)) :=
+      (ℱ.val.obj (op U)).isModule
     ((𝒢 : X.Modules).val.obj (op U)) →ₗ[sectionsRingOnOpen X U] ℱ.val.obj (op U) :=
   (SheafOfModules.Subobject.inclusionApp 𝒢 (op U)).hom
 
 /-- The section submodule over `U` cut out by a subobject of an `𝒪_X`-module. -/
 abbrev subobjectSectionsSubmodule
     {ℱ : X.Modules} (𝒢 : Subobject ℱ) (U : Opens X.carrier) :
+    letI : Module (sectionsRingOnOpen X U) (ℱ.val.obj (op U)) :=
+      (ℱ.val.obj (op U)).isModule
     Submodule (sectionsRingOnOpen X U) (ℱ.val.obj (op U)) :=
   SheafOfModules.Subobject.sections 𝒢 (op U)
 

@@ -68,9 +68,8 @@ theorem ιApp_naturality (F : SequentialInverseSystem A) (n : ℕ) :
   rw [tower_step]
   apply Pi.hom_ext
   intro i
-  simp only [ιApp, drop, Category.assoc, Pi.lift_π]
-  rw [← F.map_comp]
-  rfl
+  simp only [ιApp, drop, Category.assoc, Pi.lift_comp_π]
+  rw [← F.map_comp, ← op_comp, homOfLE_comp]
 
 /-- The comparison from a sequential inverse system to its finite prefix-product tower. -/
 noncomputable def ι (F : SequentialInverseSystem A) : F ⟶ tower F :=
@@ -90,7 +89,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The finite-prefix comparison at a stage is split by its final-coordinate projection. -/
 theorem ιApp_comp_retraction (F : SequentialInverseSystem A) (n : ℕ) :
     ιApp F n ≫ retraction F n = 𝟙 _ := by
-  simp only [ιApp, retraction, Pi.lift_π]
+  simp only [ιApp, retraction, Pi.lift_comp_π]
   change F.map (𝟙 (op n)) = 𝟙 _
   exact F.map_id (op n)
 

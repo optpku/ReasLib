@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.ENatENNReal
+public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import ReasLib.Probability.Kernel.Matrix
 public import ReasLib.Probability.Process.EntranceTime
@@ -129,7 +129,7 @@ theorem isRecurrentState_of_tsum_kernel_self_eq_top
       have hle := Nat.find_min' hex hω
       refine Set.mem_iUnion.2 ⟨Nat.find hex, Set.mem_iUnion.2
         ⟨Finset.mem_range.2 (hle.trans_lt hn), ?_⟩⟩
-      rw [show S (Nat.find hex) = A (Nat.find hex) ∩ V (n + 1) from if_pos hle]
+      rw [show S (Nat.find hex) = A (Nat.find hex) ∩ V (n + 1) from ite_eq_left hle]
       refine ⟨⟨Nat.find_spec hex, ?_⟩, hω⟩
       intro hw
       obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hw
@@ -138,7 +138,7 @@ theorem isRecurrentState_of_tsum_kernel_self_eq_top
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     by_cases hj : j ≤ n
     · have htime : (n - j) + (j + 1) = n + 1 := by omega
-      rw [if_pos hj, show S j = A j ∩ V (n + 1) from if_pos hj, hMarginal, mul_comm]
+      rw [ite_eq_left hj, show S j = A j ∩ V (n + 1) from ite_eq_left hj, hMarginal, mul_comm]
       simpa only [V, htime] using
         (return_inter_history_mass (κ := κ) (P := P) (X := X) x
           (k := n - j) (hA j) (fun _ hw ↦ hw.1))
@@ -537,12 +537,12 @@ private lemma count_lt_enat_eq (t : ℕ∞) :
     simp [Measure.count_univ]
   · have hEq :
         {n : ℕ | (n : ℕ∞) < t} = (Finset.range (ENat.toNat t) : Set ℕ) := by
-          have hco : (ENat.toNat t : ℕ∞) = t := (ENat.coe_toNat_eq_self).2 ht
+          have hco : (ENat.toNat t : ℕ∞) = t := (ENat.natCast_toNat_eq_self).2 ht
           ext n
           rw [← hco]
           simp
     rw [hEq, Measure.count_apply_finset]
-    have hco : (ENat.toNat t : ℕ∞) = t := (ENat.coe_toNat_eq_self).2 ht
+    have hco : (ENat.toNat t : ℕ∞) = t := (ENat.natCast_toNat_eq_self).2 ht
     rw [Finset.card_range]
     exact congrArg (fun s : ℕ∞ ↦ (s : ℝ≥0∞)) hco
 
@@ -614,14 +614,14 @@ lemma measurableSet_firstReturnTimeFinite
     constructor
     · intro hω
       rcases (hittingAfter_singleton_lt_top_iff X x ω).1 (by
-        simpa only [Set.mem_setOf_eq, iteratedEntranceTime_one] using! hω) with ⟨n, hn, hnx⟩
+        simpa only [Set.mem_ofPred_eq, iteratedEntranceTime_one] using! hω) with ⟨n, hn, hnx⟩
       rcases Nat.exists_eq_succ_of_ne_zero hn.ne' with ⟨m, rfl⟩
       exact Set.mem_iUnion.2 ⟨m, by simpa [Set.mem_preimage, Set.mem_singleton_iff] using hnx⟩
     · intro hω
       rcases Set.mem_iUnion.1 hω with ⟨n, hn⟩
       have hhit := (hittingAfter_singleton_lt_top_iff X x ω).2
         ⟨n.succ, Nat.succ_pos _, by simpa [Set.mem_preimage, Set.mem_singleton_iff] using hn⟩
-      simpa only [Set.mem_setOf_eq, iteratedEntranceTime_one] using! hhit
+      simpa only [Set.mem_ofPred_eq, iteratedEntranceTime_one] using! hhit
   rw [hEq]
   refine MeasurableSet.iUnion ?_
   intro n
@@ -670,7 +670,7 @@ lemma positiveRecurrentState_isRecurrentState
       refine lintegral_mono fun ω ↦ ?_
       by_cases hω : ω ∈ Aᶜ
       · have hτ : iteratedEntranceTime X x 1 ω = ⊤ := by
-          simpa [A, Set.mem_setOf_eq, lt_top_iff_ne_top] using hω
+          simpa [A, Set.mem_ofPred_eq, lt_top_iff_ne_top] using hω
         simp [Set.indicator, hω, hτ]
       · simp [Set.indicator, hω]
     have htop : expectedFirstReturnTime P X x = ∞ := by
@@ -697,7 +697,7 @@ lemma positiveRecurrentState_isRecurrentState
       (P x : Measure Ω) {ω | ∃ n : ℕ, 0 < n ∧ X n ω = x} = 1 := by
     have hEq : {ω | ∃ n : ℕ, 0 < n ∧ X n ω = x} = A := by
       ext ω
-      simpa only [A, Set.mem_setOf_eq, iteratedEntranceTime_one] using!
+      simpa only [A, Set.mem_ofPred_eq, iteratedEntranceTime_one] using!
         (hittingAfter_singleton_lt_top_iff X x ω).symm
     rw [hEq]
     exact hA_prob

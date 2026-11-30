@@ -210,7 +210,7 @@ theorem objective_regular
       ContinuousOn (separableSum g) (effective_domain (f + separableSum g)) := by
     classical
     -- Rewrite the separable penalty as a finite real-valued sum on the composite effective domain.
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     have htermReal :
         ∀ i : Fin p, Continuous (fun z : effective_domain (f + separableSum g) ↦ (g i (z.1 i)).toReal) := by
       intro i

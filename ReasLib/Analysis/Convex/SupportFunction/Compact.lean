@@ -61,7 +61,7 @@ lemma support_function_primal_active_face_nonempty_compact
     hK_compact.inter_right hlevel_closed
   constructor
   · exact ⟨gMax, hg_active⟩
-  · simpa [Set.setOf_and, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm] using hface_compact
+  · simpa [Set.ofPred_and, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm] using hface_compact
 
 /-- For a convex set `K`, the level set where the pairing with `u` equals
 the real projection of its primal support value is convex. -/
@@ -77,7 +77,7 @@ lemma support_function_primal_active_face_convex
   have hhyperplane :
       Convex ℝ {g : E | inner ℝ g u = (support_function_primal K u).toReal} := by
     simpa using convex_hyperplane hlin (support_function_primal K u).toReal
-  simpa [Set.setOf_and, Set.inter_comm] using hK_convex.inter hhyperplane
+  simpa [Set.ofPred_and, Set.inter_comm] using hK_convex.inter hhyperplane
 
 end SupportFunction
 

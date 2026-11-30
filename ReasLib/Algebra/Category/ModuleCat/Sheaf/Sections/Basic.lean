@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Sections of sheaves of modules
 

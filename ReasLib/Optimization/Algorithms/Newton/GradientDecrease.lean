@@ -98,7 +98,7 @@ at most `(4 L₃ / σ₂²) ‖∇ f(x)‖²`. -/
 theorem norm_gradient_newtonStep_le_of_mem_region
     {σ2 : ℝ} {L3 : NNReal} {f : E → ℝ}
     (hf : StrongConvexOn Set.univ σ2 f) (hσ2 : 0 < σ2)
-    (hf_hessian : f ∈ C22[L3])
+    (hf_hessian : f ∈ Set.ofPred (HasLipschitzContinuousHessian L3))
     (x : E) (_hx : x ∈ Newton.quadraticGradientRegion f σ2 L3) :
     ‖∇ f (NewtonSystem.step (∇ f) (hf.newtonPoint hσ2 hf_hessian.contDiff x))‖ ≤
       (4 * (L3 : ℝ) / σ2 ^ (2 : ℕ)) * ‖∇ f x‖ ^ (2 : ℕ) := by

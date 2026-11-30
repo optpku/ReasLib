@@ -20,7 +20,8 @@ private def fiveWheelAdj : Option (Fin 5) → Option (Fin 5) → Prop
   | none, none => False
 
 /-- The wheel adjacency relation is symmetric. -/
-private lemma fiveWheelAdj_symm : Symmetric fiveWheelAdj := by
+private lemma fiveWheelAdj_symm : Std.Symm fiveWheelAdj := by
+  constructor
   rintro (_ | i) (_ | j)
   · intro h
     cases h
@@ -40,7 +41,7 @@ private lemma fiveWheelAdj_loopless : Std.Irrefl fiveWheelAdj := by
 vertex `some j`. -/
 def wheelFive : SimpleGraph (Option (Fin 5)) where
   Adj := fiveWheelAdj
-  symm := ⟨fiveWheelAdj_symm⟩
+  symm := fiveWheelAdj_symm
   loopless := fiveWheelAdj_loopless
 
 /-- On the cycle vertices, `wheelFive` agrees with `cycleGraph 5`. -/

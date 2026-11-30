@@ -91,7 +91,7 @@ theorem isOpen_positiveBranchSlice (n : ℕ) : IsOpen (positiveBranchSlice n) :=
       isOpen_positiveBaseSlice.preimage continuous_proj
   have hbranch : IsOpen { z : BranchingInterval | z.1.2 = n } := by
     exact (isOpen_discrete ({n} : Set ℕ)).preimage continuous_branchIndex
-  simpa [positiveBranchSlice, Set.setOf_and] using hpos.inter hbranch
+  simpa [positiveBranchSlice, ofPred_and] using hpos.inter hbranch
 
 /-- The part of branch `0` lying strictly below `1 / 2` is open in the branching interval. -/
 theorem isOpen_zeroBranchSlice : IsOpen zeroBranchSlice := by
@@ -101,11 +101,11 @@ theorem isOpen_zeroBranchSlice : IsOpen zeroBranchSlice := by
       isOpen_zeroBaseSlice.preimage continuous_proj
   have hbranch : IsOpen { z : BranchingInterval | z.1.2 = 0 } := by
     exact (isOpen_discrete ({0} : Set ℕ)).preimage continuous_branchIndex
-  simpa [zeroBranchSlice, Set.setOf_and] using hsmall.inter hbranch
+  simpa [zeroBranchSlice, ofPred_and] using hsmall.inter hbranch
 
 /-- On a fixed positive branch, the projection is an open embedding. -/
 theorem isOpenEmbedding_proj_positiveBranchSlice (n : ℕ) :
-    Topology.IsOpenEmbedding ((positiveBranchSlice n).restrict proj) := by
+    Topology.IsOpenEmbedding ((positiveBranchSlice n).domRestrict proj) := by
   let e : { z : BranchingInterval | z ∈ positiveBranchSlice n } ≃ₜ
       { x : unitInterval | x ∈ positiveBaseSlice } :=
     { toEquiv :=
@@ -145,7 +145,7 @@ theorem isOpenEmbedding_proj_positiveBranchSlice (n : ℕ) :
 
 /-- Below `1 / 2`, branch `0` projects by an open embedding into the closed unit interval. -/
 theorem isOpenEmbedding_proj_zeroBranchSlice :
-    Topology.IsOpenEmbedding (zeroBranchSlice.restrict proj) := by
+    Topology.IsOpenEmbedding (zeroBranchSlice.domRestrict proj) := by
   let e : { z : BranchingInterval | z ∈ zeroBranchSlice } ≃ₜ
       { x : unitInterval | x ∈ zeroBaseSlice } :=
     { toEquiv :=

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Data.NNReal.Basic
+import Mathlib.Basic.NNReal.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 
 public section

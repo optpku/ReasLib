@@ -70,7 +70,7 @@ private theorem centeredWindowIndex_eq_some_of_baseDifference {n : ℕ}
     dsimp [d]
     omega
   change Fin.centeredWindowIndex n d = _
-  rw [Fin.centeredWindowIndex, dif_pos hd]
+  rw [Fin.centeredWindowIndex, dite_eq_left hd]
   apply congrArg some
   apply Fin.ext
   change Int.toNat (d + (n - 1 : ℤ)) = i.val + (n - 1 - k.val)
@@ -114,7 +114,7 @@ private theorem circulantEmbeddingIndex_eq_some_of_periodicBaseDifference
     have hcast : (p.val : ℤ) = d := by
       rw [hval, Int.toNat_of_nonneg hnonneg]
     have hlt : p.val < n := by omega
-    rw [Fin.circulantEmbeddingIndex, dif_pos hlt]
+    rw [Fin.circulantEmbeddingIndex, dite_eq_left hlt]
     apply congrArg some
     apply Fin.ext
     change p.val + (n - 1) = i.val + (n - 1 - k.val)
@@ -128,8 +128,8 @@ private theorem circulantEmbeddingIndex_eq_some_of_periodicBaseDifference
     have hcast : (p.val : ℤ) = d + 2 * n := by
       rw [hval, Int.toNat_of_nonneg hwrap]
     have hgt : n < p.val := by omega
-    rw [Fin.circulantEmbeddingIndex, dif_neg (Nat.not_lt_of_ge hgt.le),
-      dif_neg (Nat.ne_of_gt hgt)]
+    rw [Fin.circulantEmbeddingIndex, dite_eq_right (Nat.not_lt_of_ge hgt.le),
+      dite_eq_right (Nat.ne_of_gt hgt)]
     apply congrArg some
     apply Fin.ext
     change p.val - (n + 1) = i.val + (n - 1 - k.val)

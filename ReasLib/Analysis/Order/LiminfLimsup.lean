@@ -4,7 +4,7 @@ public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Separation.Hausdorff

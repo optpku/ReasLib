@@ -149,7 +149,7 @@ theorem successEvent_eq_survivalEvent
     restart.successEvent i = StochasticRun.Localization.survivalEvent (restart.attempt i) X K := by
   -- Compare the two events through their common one-based point prefix.
   ext ω
-  simp only [successEvent, Set.mem_setOf_eq, completionIndicator_eq_true,
+  simp only [successEvent, Set.mem_ofPred_eq, completionIndicator_eq_true,
     StochasticRun.Localization.mem_survivalEvent, Finset.mem_Icc, Set.mem_Icc]
 
 /-- A corrected safeguarded restart exposes its selector laws, independent
@@ -203,7 +203,7 @@ theorem firstAccepted_eq_top_iff
     (ω : Ω) :
     restart.firstAccepted ω = ⊤ ↔ ∀ i, ω ∉ restart.successEvent i := by
   -- Repackage the owner-side Boolean top characterization as event failure.
-  simpa only [successEvent, Set.mem_setOf_eq] using
+  simpa only [successEvent, Set.mem_ofPred_eq] using
     restart.firstAccepted_eq_top_iff_completion ω
 
 /-- The Boolean completion indicator is true at the finite first accepted index. -/
@@ -238,7 +238,7 @@ theorem firstAccepted_eq_coe_iff_completion
   · intro hfirst
     have htermination : restart.firstAccepted ω ≠ ⊤ := by
       rw [hfirst]
-      exact ENat.coe_ne_top i
+      exact ENat.natCast_ne_top i
     constructor
     · have hsuccess := restart.firstAccepted_completion ω htermination
       have hindex : (restart.firstAccepted ω).untop htermination = i := by
@@ -285,7 +285,7 @@ theorem firstAccepted_eq_coe_iff
     restart.firstAccepted ω = (i : ℕ∞) ↔
       ω ∈ restart.successEvent i ∧ ∀ j < i, ω ∉ restart.successEvent j := by
   -- Translate the owner-side finite hitting-time normal form to event notation.
-  simpa only [successEvent, Set.mem_setOf_eq] using
+  simpa only [successEvent, Set.mem_ofPred_eq] using
     restart.firstAccepted_eq_coe_iff_completion i ω
 
 /-- The one-based number of corrected attempts, equal to `⊤` on nontermination. -/
@@ -318,21 +318,21 @@ theorem attemptCount_tail_eq_iInter_compl
       ⋂ i ∈ Finset.range t, (restart.successEvent i)ᶜ := by
   -- Split once on the finite-or-infinite first success, then compare indices.
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range,
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range,
     Set.mem_compl_iff]
   cases hfirst : restart.firstAccepted ω using ENat.recTopCoe with
   | top =>
       have hall : ∀ i, ω ∉ restart.successEvent i :=
         (restart.firstAccepted_eq_top_iff ω).mp hfirst
-      simp only [restart.attemptCount_eq, hfirst, top_add, ENat.coe_lt_top,
+      simp only [restart.attemptCount_eq, hfirst, top_add, ENat.natCast_lt_top,
         true_iff]
       exact fun i _hi ↦ hall i
   | coe a =>
       have hcharacterization :
           ω ∈ restart.successEvent a ∧ ∀ j < a, ω ∉ restart.successEvent j :=
         (restart.firstAccepted_eq_coe_iff a ω).mp hfirst
-      simp only [restart.attemptCount_eq, hfirst, ← ENat.coe_one,
-        ← ENat.coe_add, ENat.coe_lt_coe]
+      simp only [restart.attemptCount_eq, hfirst, ← ENat.natCast_one,
+        ← ENat.natCast_add, ENat.natCast_lt_natCast]
       constructor
       · intro ht i hit
         apply hcharacterization.2 i

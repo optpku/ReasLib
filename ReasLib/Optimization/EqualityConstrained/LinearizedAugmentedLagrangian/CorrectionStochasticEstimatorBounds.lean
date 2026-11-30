@@ -437,7 +437,7 @@ private lemma integrable_updateIntegrand_section
     Integrable (fun d ↦ updateIntegrand h oracle b (s, d))
       (P.map fun ω i ↦ run.sample k i ω) := by
   have hfresh : AEMeasurable (fun ω i ↦ run.sample k i ω) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hsectionMeasurable : Measurable (fun d ↦
       updateIntegrand h oracle b (s, d)) :=
     (measurable_updateIntegrand h oracle b).comp
@@ -448,12 +448,12 @@ private lemma integrable_updateIntegrand_section
       (s.2.2.2 - gradient f s.2.1) (run.sample k) b
       (run.hasLaw_sample k) hbatchIndependent
     refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable hfresh).2 ?_
-    simpa only [Function.comp_def, updateIntegrand, if_pos hs,
+    simpa only [Function.comp_def, updateIntegrand, ite_eq_left hs,
       h.objectiveGradientExtension_eq hs.1,
       h.objectiveGradientExtension_eq hs.2] using hfixed.1
   · have hzero : Integrable (fun _ω : Ω ↦ (0 : ℝ)) P := integrable_const _
     refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable hfresh).2 ?_
-    simpa only [Function.comp_def, updateIntegrand, if_neg hs] using hzero
+    simpa only [Function.comp_def, updateIntegrand, ite_eq_right hs] using hzero
 
 /-- Each fixed-state nonrefresh section satisfies
 the oracle mean-square-Lipschitz conditional bound. -/
@@ -466,7 +466,7 @@ private lemma integral_updateIntegrand_section_le
         ∂P.map fun ω i ↦ run.sample k i ω) ≤
       updateConditionalBound h oracle b s := by
   have hfresh : AEMeasurable (fun ω i ↦ run.sample k i ω) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hsectionMeasurable : Measurable (fun d ↦
       updateIntegrand h oracle b (s, d)) :=
     (measurable_updateIntegrand h oracle b).comp
@@ -478,9 +478,9 @@ private lemma integral_updateIntegrand_section_le
       (s.2.2.2 - gradient f s.2.1) (run.sample k) b
       (run.hasLaw_sample k) hbatchIndependent
     simpa only [Function.comp_apply, updateIntegrand, updateConditionalBound,
-      if_pos hs, h.objectiveGradientExtension_eq hs.1,
+      ite_eq_left hs, h.objectiveGradientExtension_eq hs.1,
       h.objectiveGradientExtension_eq hs.2] using hfixed.2
-  · simp only [updateIntegrand, updateConditionalBound, if_neg hs, integral_zero]
+  · simp only [updateIntegrand, updateConditionalBound, ite_eq_right hs, integral_zero]
     positivity
 
 /-- Subtracting a constant inside a positive-size batch
@@ -509,8 +509,8 @@ private lemma updateIntegrand_eq_rawError
   have hnonrefreshPred : (k - 1 + 1) % Q ≠ 0 := by
     simpa only [hkPredSucc] using hrefresh
   -- Normalize the recursive raw estimate at the predecessor index.
-  simp only [updateIntegrand, preBatchState, ne_of_gt hkPositive, if_false,
-    hx, hy, and_self, if_pos, h.objectiveGradientExtension_eq hx,
+  simp only [updateIntegrand, preBatchState, ne_of_gt hkPositive, ite_false,
+    hx, hy, and_self, ite_eq_left, h.objectiveGradientExtension_eq hx,
     h.objectiveGradientExtension_eq hy]
   rw [← hkPredSucc,
     SPIDER.rawEstimate_of_update oracle run.point run.sample Q B b (k - 1) ω
@@ -532,7 +532,7 @@ private lemma updateConditionalBound_preBatchState
       (oracle.meanSquareLipschitz : ℝ) ^ 2 / (b : ℝ) *
         ‖run.point k ω - run.point (k - 1) ω‖ ^ 2 := by
   -- Expose only the stored pre-batch projections.
-  simp only [updateConditionalBound, preBatchState, ne_of_gt hkPositive, if_false,
+  simp only [updateConditionalBound, preBatchState, ne_of_gt hkPositive, ite_false,
     h.objectiveGradientExtension_eq hpreviousRegion]
 
 /-- A corrected SPIDER refresh has integrable
@@ -553,7 +553,7 @@ private lemma rawGradientErrorMeanSquare_refresh
   have hstate : AEMeasurable state P := by
     simpa only [state] using aemeasurable_preBatchState run k
   have hfreshBatch : AEMeasurable freshBatch P := by
-    exact aemeasurable_pi_lambda _
+    exact AEMeasurable.of_eval
       (fun i ↦ (run.hasLaw_sample k i).aemeasurable)
   have hindependent : ProbabilityTheory.IndepFun state freshBatch P := by
     dsimp only [state, freshBatch]
@@ -616,12 +616,12 @@ private lemma rawGradientErrorMeanSquare_refresh
         (run.hasLaw_sample k) hbatchIndependent
       refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
         hfreshBatch).2 ?_
-      simpa only [Function.comp_def, freshBatch, φ, if_pos hs,
+      simpa only [Function.comp_def, freshBatch, φ, ite_eq_left hs,
         h.objectiveGradientExtension_eq hs] using hfixed.1
     · have hzero : Integrable (fun _ω : Ω ↦ (0 : ℝ)) P := integrable_const _
       refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable
         hfreshBatch).2 ?_
-      simpa only [Function.comp_def, φ, if_neg hs] using hzero
+      simpa only [Function.comp_def, φ, ite_eq_right hs] using hzero
   have hbound : ∀ s,
       (∫ d, φ (s, d) ∂P.map freshBatch) ≤ C s := by
     intro s
@@ -632,9 +632,9 @@ private lemma rawGradientErrorMeanSquare_refresh
     · have hfixed := SPIDER.refreshBatchMeanSquare_le
         (oracle := oracle) s.1 hs (run.sample k) B
         (run.hasLaw_sample k) hbatchIndependent
-      simpa only [Function.comp_apply, φ, C, if_pos hs,
+      simpa only [Function.comp_apply, φ, C, ite_eq_left hs,
         h.objectiveGradientExtension_eq hs] using hfixed.2
-    · simp only [φ, C, if_neg hs, integral_zero]
+    · simp only [φ, C, ite_eq_right hs, integral_zero]
       positivity
   have hφNonnegative (z :
       ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ×
@@ -656,7 +656,7 @@ private lemma rawGradientErrorMeanSquare_refresh
     have hx : run.point k ω ∈ h.region :=
       base_mem_region h (run.point k ω) (run.baseStep k ω)
         ((run.isAdmissiblePrefix_iff K).mp h_admissible k hk ω)
-    simp only [φ, state, freshBatch, preBatchState, hx, if_pos,
+    simp only [φ, state, freshBatch, preBatchState, hx, ite_eq_left,
       h.objectiveGradientExtension_eq hx]
     rw [SPIDER.rawEstimate_of_refresh oracle run.point run.sample Q B b k ω hrefresh,
       batchAverage_sub]
@@ -694,7 +694,7 @@ private lemma updateIndependentPair_integrable_integral_le
   have hstate : AEMeasurable (preBatchState run k) P :=
     aemeasurable_preBatchState run k
   have hfreshBatch : AEMeasurable (fun ω i ↦ run.sample k i ω) P :=
-    aemeasurable_pi_lambda _ fun i ↦ (run.hasLaw_sample k i).aemeasurable
+    AEMeasurable.of_eval fun i ↦ (run.hasLaw_sample k i).aemeasurable
   have hindependent : ProbabilityTheory.IndepFun (preBatchState run k)
       (fun ω i ↦ run.sample k i ω) P := by
     unfold preBatchState

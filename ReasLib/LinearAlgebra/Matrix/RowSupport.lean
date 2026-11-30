@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.LinearAlgebra.Matrix.Incidence
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Preorder.Finite
 
 open scoped BigOperators Matrix

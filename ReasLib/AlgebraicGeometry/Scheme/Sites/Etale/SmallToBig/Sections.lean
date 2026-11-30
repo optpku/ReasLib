@@ -27,14 +27,13 @@ variable {S T : Scheme.{u}}
 /-- The pullback projection maps relocalized base changes to their original objects. -/
 private def pullbackRelocalizationToIdentity (f : T ⟶ S) :
     smallEtalePullback f ⋙ relocalizationFunctor f ⟶ relocalizationFunctor (𝟙 S) :=
-  (Functor.associator (smallEtalePullback f)
-    (MorphismProperty.Over.forget @Etale ⊤ T) (Over.map f)).inv ≫
-    whiskerRight (MorphismProperty.Over.pullbackCompForgetIso
-      (P := @Etale) (Q := ⊤) f).hom (Over.map f) ≫
-    (Functor.associator (MorphismProperty.Over.forget @Etale ⊤ S)
-      (Over.pullback f) (Over.map f)).hom ≫
-    whiskerLeft (MorphismProperty.Over.forget @Etale ⊤ S)
-      (Over.mapPullbackAdj f).counit ≫
-    whiskerLeft (MorphismProperty.Over.forget @Etale ⊤ S) (Over.mapId S).inv
+  let forget (X : Scheme.{u}) := Scheme.Etale.forget X
+  (Functor.associator (smallEtalePullback f) (forget T) (Over.map f)).inv ≫
+    whiskerRight
+      (show smallEtalePullback f ⋙ forget T ≅ forget S ⋙ Over.pullback f from
+        Iso.refl _).hom (Over.map f) ≫
+    (Functor.associator (forget S) (Over.pullback f) (Over.map f)).hom ≫
+    whiskerLeft (forget S) (Over.mapPullbackAdj f).counit ≫
+    whiskerLeft (forget S) (Over.mapId S).inv
 
 end AlgebraicGeometry.Scheme.Etale.SmallToBig

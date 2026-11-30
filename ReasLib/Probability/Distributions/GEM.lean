@@ -10,6 +10,7 @@ import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Measurability
 import Mathlib.Tactic.NormNum
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -60,7 +61,7 @@ stick-breaking construction. -/
 /-- The GEM stick-breaking map is measurable. -/
 theorem measurable_gemStickBreaking :
     Measurable (gemStickBreaking : (ℕ → ℝ) → ℕ → ℝ) := by
-  refine measurable_pi_lambda _ fun k ↦ ?_
+  refine Measurable.of_eval fun k ↦ ?_
   simp [gemStickBreaking]
   measurability
 
@@ -70,7 +71,7 @@ variables with shapes `(1 - α, θ + (n + 1) * α)`. -/
 @[expose] noncomputable def gemDistribution (α θ : ℝ) (hα_nonneg : 0 ≤ α) (hα_lt_one : α < 1)
     (hθα : -α < θ) : ProbabilityMeasure (ℕ → ℝ) :=
   (gemBetaProductLaw α θ hα_nonneg hα_lt_one hθα).map
-    measurable_gemStickBreaking.aemeasurable
+    gemStickBreaking
 
 -- Proof sketch: unfold `gemDistribution` as the pushforward of `gemBetaProductLaw` by
 -- `gemStickBreaking`, then apply `ProbabilityMeasure.map_apply`.
@@ -115,7 +116,7 @@ theorem continuous_gemStickBreaking : Continuous (gemStickBreaking : (ℕ → �
   -- the `k`th coordinate is a finite algebraic combination of coordinate
   -- evaluations.
   simpa [gemStickBreaking_apply] using!
-    ((continuous_finset_prod _ fun i _ ↦ continuous_const.sub (continuous_apply i)).mul
+    ((continuous_finsetProd _ fun i _ ↦ continuous_const.sub (continuous_apply i)).mul
       (continuous_apply k))
 
 /-- The padded finite stick-breaking sequence is the GEM
@@ -160,7 +161,7 @@ theorem paddedFiniteStickBreaking_eq_gemStickBreaking
           apply Fin.ext
           rfl
         rw [hcast]
-        simp only [Fin.coe_castSucc]
+        simp only [Fin.val_castSucc]
         rw [padStickBreakingInput_apply_lt (v := v) hjn]
         simp only [appendTerminalOne_def, Fin.lastCases_castSucc]
     have hcoord :
@@ -215,8 +216,7 @@ theorem gemProbabilityMeasure_eq_gemDistribution_zero (θ : ℝ) (hθ : 0 < θ) 
       gemDistribution 0 θ le_rfl zero_lt_one (by simpa using hθ) := by
   apply ProbabilityMeasure.toMeasure_injective
   rw [gemProbabilityMeasure_toMeasure, gemMeasure_def]
-  simp [gemDistribution, ProbabilityMeasure.toMeasure_map, gemBetaProductLaw,
-    gemBetaCoordinateLaw]
+  simp [gemDistribution, gemBetaProductLaw, gemBetaCoordinateLaw] <;> rfl
 
 universe u v
 

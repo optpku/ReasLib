@@ -36,7 +36,7 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{w}}
 @[stacks 04BK, stacks 01UN "topological-space specialization"]
 abbrev RelativeDerivation (φ : O₁ ⟶ O₂)
     (F : SheafOfModules (RingedSite.ringSheaf J O₂)) : Type _ :=
-  PresheafOfModules.Derivation' F.val φ.hom
+  PresheafOfModulesOfCommRing.Derivation' F.val φ.hom
 
 end SheafOfModules
 
@@ -58,6 +58,6 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{w}}
 def map (φ : O₁ ⟶ O₂)
     {F G : SheafOfModules (RingedSite.ringSheaf J O₂)}
     (f : F ⟶ G) : Der[φ ; F] ⟶ Der[φ ; G] :=
-  PresheafOfModules.Derivation'.map φ.hom f.val
+  PresheafOfModulesOfCommRing.Derivation'.map φ.hom f.val
 
 end SheafOfModules.RelativeDerivation

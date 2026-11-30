@@ -3,6 +3,7 @@ module
 public import ReasLib.Probability.Process.Branching.Feller
 public import ReasLib.Probability.Process.Branching.Rescaling
 public import ReasLib.Probability.Process.FiniteDimensionalConvergence
+public import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.Probability.LaplaceTransform
 import Mathlib.Probability.Kernel.Condexp
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
@@ -1206,7 +1207,7 @@ private theorem branchingDiffusionCollapseLastOrderedJointLaplace_eq
       (hY.orderedTupleLawSucc_eq_compProd x times htimes)
   have hprefixTupleMeas : Measurable prefixTuple := by
     -- Proof comment: every sampled prefix coordinate is a measurable process time slice.
-    exact measurable_pi_lambda _ fun i ↦ hY.measurable_process (prefixTimes i)
+    exact Measurable.of_eval fun i ↦ hY.measurable_process (prefixTimes i)
   have hpairMeas : Measurable (fun ω ↦ (prefixTuple ω, Y sLast ω)) := by
     -- Proof comment: the split map is measurable coordinatewise.
     exact hprefixTupleMeas.prodMk <|
@@ -1519,9 +1520,9 @@ private theorem orderedTupleLawEventually_boxEscape_le
     (J : Finset NNReal) :
     let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
     let νn : ℕ → ProbabilityMeasure (Fin J.card → NNReal) := fun n ↦
-      ProbabilityMeasure.map
+      ProbabilityMeasure.mapAEMeasurable
         (PZ n)
-        ((measurable_pi_lambda _ fun i : Fin J.card ↦
+        ((Measurable.of_eval fun i : Fin J.card ↦
             measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (orderedTimes i)).aemeasurable)
     ∀ ε : NNReal, 0 < ε →
       ∃ R : NNReal, 0 < R ∧ ∃ N : ℕ, ∀ n ≥ N,
@@ -1653,7 +1654,7 @@ private theorem orderedTupleLawEventually_boxEscape_le
                           simpa [νn, orderedTimes, tailSet, Set.preimage] using
                             (ProbabilityMeasure.map_apply_of_aemeasurable
                               (ν := PZ n)
-                              ((measurable_pi_lambda _ fun j : Fin J.card ↦
+                              ((Measurable.of_eval fun j : Fin J.card ↦
                                   measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n
                                     (orderedTimes j)).aemeasurable)
                               (A := tailSet) htailSetMeas)
@@ -1760,9 +1761,9 @@ private theorem orderedTupleLawTight
     (J : Finset NNReal) :
     let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
     let νn : ℕ → ProbabilityMeasure (Fin J.card → NNReal) := fun n ↦
-      ProbabilityMeasure.map
+      ProbabilityMeasure.mapAEMeasurable
         (PZ n)
-        ((measurable_pi_lambda _ fun i : Fin J.card ↦
+        ((Measurable.of_eval fun i : Fin J.card ↦
             measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (orderedTimes i)).aemeasurable)
     IsTightMeasureSet (Set.range fun n ↦ (νn n : Measure (Fin J.card → NNReal))) := by
   classical
@@ -1860,9 +1861,9 @@ private theorem mapClusterPt_orderedJointLaplace_eq
     {Q : ProbabilityMeasure (Fin J.card → NNReal)}
     (hQ : MapClusterPt Q atTop
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (J.orderEmbOfFin rfl i)).aemeasurable)))
     (a : Fin J.card → NNReal) :
     ∫ z, orderedJointLaplaceKernel a z ∂(Q : Measure (Fin J.card → NNReal)) =
@@ -1871,13 +1872,13 @@ private theorem mapClusterPt_orderedJointLaplace_eq
   classical
   let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
   let νn : ℕ → ProbabilityMeasure (Fin J.card → NNReal) := fun n ↦
-    ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
       (PZ n)
-      ((measurable_pi_lambda _ fun i : Fin J.card ↦
+      ((Measurable.of_eval fun i : Fin J.card ↦
           measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (orderedTimes i)).aemeasurable)
-  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.map
+  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.mapAEMeasurable
     (P x)
-    ((measurable_pi_lambda _ fun i : Fin J.card ↦
+    ((Measurable.of_eval fun i : Fin J.card ↦
         hY.measurable_process (orderedTimes i)).aemeasurable)
   by_cases hJ0 : J.card = 0
   · -- Proof comment: in the empty tuple case both Laplace kernels are the constant function `1`.
@@ -1885,7 +1886,7 @@ private theorem mapClusterPt_orderedJointLaplace_eq
       Finset.sum_eq_zero fun i _ ↦ Fin.elim0 (Fin.cast hJ0 i)
     simp [orderedJointLaplaceKernel, hsum]
   · obtain ⟨ψ, hψmono, hψtendsto⟩ :=
-      TopologicalSpace.FirstCountableTopology.tendsto_subseq hQ
+      MapClusterPt.tendsto_subseq hQ
     have hQtest :
         Tendsto
           (fun k ↦
@@ -1918,7 +1919,7 @@ private theorem mapClusterPt_orderedJointLaplace_eq
                 (PZ n : Measure (Ωn n)) := by
                   simpa [νn, orderedJointLaplaceKernel, orderedTimes] using
                     (MeasureTheory.integral_map
-                      ((measurable_pi_lambda _ fun i : Fin J.card ↦
+                      ((Measurable.of_eval fun i : Fin J.card ↦
                           measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n
                             (orderedTimes i)).aemeasurable)
                       (continuous_orderedJointLaplaceKernel a).measurable.aestronglyMeasurable)
@@ -1943,7 +1944,7 @@ private theorem mapClusterPt_orderedJointLaplace_eq
               (P x : Measure Ω) := by
                 simpa [νY, orderedJointLaplaceKernel, orderedTimes] using
                   (MeasureTheory.integral_map
-                    ((measurable_pi_lambda _ fun i : Fin J.card ↦
+                    ((Measurable.of_eval fun i : Fin J.card ↦
                         hY.measurable_process (orderedTimes i)).aemeasurable)
                     (continuous_orderedJointLaplaceKernel a).measurable.aestronglyMeasurable)
         _ = ∫ ω, Real.exp (-∑ i : Fin (m + 1), (coeff i : ℝ) * (Y (times i) ω : ℝ)) ∂
@@ -2022,18 +2023,18 @@ private theorem mapClusterPt_eq_ofOrderedTupleLawLaplace
     {Q : ProbabilityMeasure (Fin J.card → NNReal)}
     (hQ : MapClusterPt Q atTop
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (J.orderEmbOfFin rfl i)).aemeasurable))) :
     Q =
-      ProbabilityMeasure.map
+      ProbabilityMeasure.mapAEMeasurable
         (P x)
-        ((measurable_pi_lambda _ fun i : Fin J.card ↦
+        ((Measurable.of_eval fun i : Fin J.card ↦
             hY.measurable_process (J.orderEmbOfFin rfl i)).aemeasurable) := by
-  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.map
+  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.mapAEMeasurable
     (P x)
-    ((measurable_pi_lambda _ fun i : Fin J.card ↦
+    ((Measurable.of_eval fun i : Fin J.card ↦
         hY.measurable_process (J.orderEmbOfFin rfl i)).aemeasurable)
   let μQ : Measure (EuclideanSpace ℝ (Fin J.card)) :=
     Measure.map (orderedTupleToEuclidean J.card) (Q : Measure (Fin J.card → NNReal))
@@ -2064,7 +2065,7 @@ private theorem mapClusterPt_eq_ofOrderedTupleLawLaplace
           hkernelMeas.aestronglyMeasurable
       simpa [νY, orderedJointLaplaceKernel, Real.toNNReal_of_nonneg, ht] using
         (MeasureTheory.integral_map
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               hY.measurable_process (J.orderEmbOfFin rfl i)).aemeasurable)
           hkernelAEMeas)
     calc
@@ -2131,24 +2132,24 @@ private theorem orderedTupleLawTendstoOnFinset
     let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun i : Fin J.card ↦
+          ((Measurable.of_eval fun i : Fin J.card ↦
               measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (orderedTimes i)).aemeasurable))
       atTop
-      (𝓝 (ProbabilityMeasure.map
+      (𝓝 (ProbabilityMeasure.mapAEMeasurable
         (P x)
-        ((measurable_pi_lambda _ fun i : Fin J.card ↦
+        ((Measurable.of_eval fun i : Fin J.card ↦
             hY.measurable_process (orderedTimes i)).aemeasurable))) := by
   let orderedTimes : Fin J.card → NNReal := fun i ↦ J.orderEmbOfFin rfl i
   let νn : ℕ → ProbabilityMeasure (Fin J.card → NNReal) := fun n ↦
-    ProbabilityMeasure.map
+    ProbabilityMeasure.mapAEMeasurable
       (PZ n)
-      ((measurable_pi_lambda _ fun i : Fin J.card ↦
+      ((Measurable.of_eval fun i : Fin J.card ↦
           measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (orderedTimes i)).aemeasurable)
-  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.map
+  let νY : ProbabilityMeasure (Fin J.card → NNReal) := ProbabilityMeasure.mapAEMeasurable
     (P x)
-    ((measurable_pi_lambda _ fun i : Fin J.card ↦
+    ((Measurable.of_eval fun i : Fin J.card ↦
         hY.measurable_process (orderedTimes i)).aemeasurable)
   have htightRange :
       IsTightMeasureSet
@@ -2210,14 +2211,14 @@ private theorem restrictLawTendstoOfJointLaplace
     {k : ℕ} (times : Fin k → NNReal) :
     Tendsto
       (fun n ↦
-        ProbabilityMeasure.map
+        ProbabilityMeasure.mapAEMeasurable
           (PZ n)
-          ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦
+          ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦
               measurable_rescaledGaltonWatsonProcess (Z n) (hZ_meas n) n (t : NNReal)).aemeasurable))
       atTop
-      (𝓝 (ProbabilityMeasure.map
+      (𝓝 (ProbabilityMeasure.mapAEMeasurable
         (P x)
-        ((measurable_pi_lambda _ fun t : ↥(Finset.univ.image times) ↦
+        ((Measurable.of_eval fun t : ↥(Finset.univ.image times) ↦
             hY.measurable_process (t : NNReal)).aemeasurable))) := by
   -- Route correction: keep the proof on the finite subtype `↥(Finset.univ.image times)` and
   -- identify the weak limit there before transporting back to ordered tuples.

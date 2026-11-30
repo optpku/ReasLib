@@ -218,7 +218,7 @@ theorem run_turn_eq (a b q : ℕ) (hcand : Nat.pairNext^[q] (0, 0) = (a, b)) :
     rw [hcand]
     by_cases h : i = 5
     · subst h; simp [pairState]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
   rw [hfix] at h1ex
   have hzero : pairState a b q 5 = 0 := by simp [pairState]
   have h2ex : run pairLoop ⟨measure.length, pairState a b q⟩ 1 =
@@ -251,7 +251,7 @@ theorem run_turn_ne (a b q : ℕ) (hne : Nat.pairNext^[q] (0, 0) ≠ (a, b)) :
       + ((b - (Nat.pairNext^[q] (0, 0)).2) + ((Nat.pairNext^[q] (0, 0)).2 - b))
     else pairState a b q i with hRm
   have hd : Rm 5 ≠ 0 := by
-    simp only [hRm, if_pos rfl]
+    simp only [hRm, ite_eq_left rfl]
     intro h0
     exact hne (Prod.ext_iff.mpr ⟨by omega, by omega⟩)
   -- step 2: the branch takes the mismatch side

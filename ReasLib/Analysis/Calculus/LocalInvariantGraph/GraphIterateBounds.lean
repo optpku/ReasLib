@@ -673,7 +673,7 @@ theorem centerMap_topJet (d : MetricGraphTransformData X)
   have hone : r ≠ 1 := by omega
   rw [hfun, iteratedDeriv_add contDiff_id.contDiffAt
     ((ContinuousLinearMap.fst ℝ ℝ X).contDiff.comp hR).contDiffAt,
-    iteratedDeriv_id, if_neg hzero, if_neg hone, zero_add,
+    iteratedDeriv_id, ite_eq_right hzero, ite_eq_right hone, zero_add,
     iteratedDeriv_linear _ _ hR.contDiffAt, nonlinearJet_split d ξ hr hrν hξ u]
   simp only [ContinuousLinearMap.coe_fst', Prod.fst_add, ← derivCenterFiber_apply]
 

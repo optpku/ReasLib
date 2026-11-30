@@ -28,7 +28,7 @@ theorem KurdykaLojasiewicz.isDesingularizingOn_scaled_rpow {c q ε : ℝ} (hc : 
   -- On the closed-at-zero window the power is continuous and concave.
   have hWindow : {s : ℝ | 0 ≤ s ∧ (s : EReal) < (ε : EReal)} = Set.Ico 0 ε := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_Ico, EReal.coe_lt_coe_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_Ico, EReal.coe_lt_coe_iff]
   have hSub : Set.Ico 0 ε ⊆ Set.Ici (0 : ℝ) := fun _ h ↦ h.1
   have hConcave : ConcaveOn ℝ (Set.Ico 0 ε) (fun s ↦ c * Real.rpow s q) :=
     ((Real.concaveOn_rpow hq.le hq').subset hSub (convex_Ico 0 ε)).smul hc.le
@@ -371,8 +371,8 @@ private lemma existsCoordinateVariation {ι : Type*} [Fintype ι] {γ : ℝ → 
   let V : ℝ → ℝ := fun t ↦ ∑ i, k i * γ t i
   have hMono (i : ι) : MonotoneOn (fun t ↦ k i * γ t i) (Set.Ioo 0 ε) := by
     by_cases hi : MonotoneOn (fun t ↦ γ t i) (Set.Ioo 0 ε)
-    · simpa only [k, if_pos hi, one_mul] using hi
-    · simpa only [k, if_neg hi, neg_one_mul] using ((hCoord i).resolve_left hi).neg
+    · simpa only [k, ite_eq_left hi, one_mul] using hi
+    · simpa only [k, ite_eq_right hi, neg_one_mul] using ((hCoord i).resolve_left hi).neg
   have hDeriv (t : ℝ) (ht : t ∈ Set.Ioo 0 ε) (i : ι) :
       HasDerivAt (fun r ↦ k i * γ r i) (k i * deriv γ t i) t :=
     ((PiLp.proj 2 (fun _ : ι ↦ ℝ) i).hasFDerivAt.comp_hasDerivAt t
@@ -389,8 +389,8 @@ private lemma existsCoordinateVariation {ι : Type*} [Fintype ι] {γ : ℝ → 
     refine Finset.sum_le_sum fun i _ ↦ ?_
     have hi := abs_le.mp (hBound t ht i)
     by_cases h : MonotoneOn (fun t ↦ γ t i) (Set.Ioo 0 ε)
-    · simpa only [k, if_pos h, one_mul] using hi.1
-    · simpa only [k, if_neg h, neg_one_mul, neg_le_neg_iff] using hi.2
+    · simpa only [k, ite_eq_left h, one_mul] using hi.1
+    · simpa only [k, ite_eq_right h, neg_one_mul, neg_le_neg_iff] using hi.2
   · -- At interior points the signed coordinate derivative equals its absolute value.
     intro t ht
     rw [(hSum t ht).deriv]
@@ -404,8 +404,8 @@ private lemma existsCoordinateVariation {ι : Type*} [Fintype ι] {γ : ℝ → 
       (hDeriv t ht i).hasDerivWithinAt.nonneg_of_monotoneOn hAcc (hMono i)
     have hi : |k i| = 1 := by
       by_cases h : MonotoneOn (fun r ↦ γ r i) (Set.Ioo 0 ε)
-      · simp only [k, if_pos h, abs_one]
-      · simp only [k, if_neg h, abs_neg, abs_one]
+      · simp only [k, ite_eq_left h, abs_one]
+      · simp only [k, ite_eq_right h, abs_neg, abs_one]
     rw [← abs_of_nonneg hSign, abs_mul, hi, one_mul]
 
 open scoped RealInnerProductSpace in

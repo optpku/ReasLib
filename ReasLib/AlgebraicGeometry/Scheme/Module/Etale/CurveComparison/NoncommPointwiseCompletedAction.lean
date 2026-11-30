@@ -44,14 +44,14 @@ def core [CompactSpace G] (M : DiscreteModuleCat Λ G) (m : M.obj.V) :
 
 /-- The normal core of a vector stabilizer fixes that vector. -/
 theorem core_fixes [CompactSpace G] (M : DiscreteModuleCat Λ G) (m : M.obj.V)
-    (g : G) (hg : g ∈ core Λ G M m) : (M.obj.ρ g).hom m = m := by
+    (g : G) (hg : g ∈ core Λ G M m) : (M.obj.ρ g).asHom m = m := by
   exact (stabilizer Λ G M m).toSubgroup.normalCore_le hg
 
 /-- The finite-quotient orbit value. It is independent of the representative
 whenever N fixes m; that condition is recorded in the following theorem. -/
 def orbit (M : DiscreteModuleCat Λ G) (N : OpenNormalSubgroup G)
     (m : M.obj.V) (q : G ⧸ N.toSubgroup) : M.obj.V :=
-  (M.obj.ρ (Quotient.out q)).hom m
+  (M.obj.ρ (Quotient.out q)).asHom m
 
 /-- Apply a group-algebra coefficient at a normal subgroup fixing m. -/
 def atLevel (M : DiscreteModuleCat Λ G) (N : OpenNormalSubgroup G)

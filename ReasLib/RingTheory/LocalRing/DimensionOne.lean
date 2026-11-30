@@ -19,6 +19,8 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.Ideal.MinimalPrime.Localization
 
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+
 @[expose] public section
 
 /-!
@@ -65,7 +67,7 @@ private theorem exists_nat_ringKrullDim_eq_of_le {d : ℕ}
   have hdim : ringKrullDim R = n := by
     have hdim' : ((ringKrullDim R).unbot hbot : WithBot ℕ∞) = n := by
       simpa [n] using
-        congrArg (fun x : ℕ∞ ↦ (x : WithBot ℕ∞)) (ENat.coe_toNat hneTop).symm
+        congrArg (fun x : ℕ∞ ↦ (x : WithBot ℕ∞)) (ENat.natCast_toNat hneTop).symm
     calc
       ringKrullDim R = (ringKrullDim R).unbot hbot :=
         (WithBot.coe_unbot (ringKrullDim R) hbot).symm

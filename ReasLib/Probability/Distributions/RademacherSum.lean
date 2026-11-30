@@ -9,6 +9,7 @@ module
 public import ReasLib.Probability.Distributions.RealRademacher
 public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.Process.PartialSum
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.Linarith
@@ -30,11 +31,11 @@ uniform Boolean cube under the coordinatewise sign map. -/
 private theorem rademacherPrefix_eq_uniformBoolCube (n : ℕ) :
     Measure.pi (fun _ : Fin n ↦ rademacherRealMeasure) =
       Measure.map (fun b : Fin n → Bool ↦ fun i : Fin n ↦ if b i then (1 : ℝ) else -1)
-        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)) := by
+        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
   -- Proof comment: each coordinate marginal is already the Bool-sign pushforward, so the whole
   -- product is the coordinatewise pushforward of the uniform Boolean cube.
   rw [Measure.pi_map_pi
-    (μ := fun _ : Fin n ↦ (PMF.uniformOfFintype Bool).toMeasure)
+    (μ := fun _ : Fin n ↦ (PMF.uniformOnFintype Bool).toMeasure)
     (f := fun _ : Fin n ↦ fun b : Bool ↦ if b then (1 : ℝ) else -1)
     (hμ := by
       intro i
@@ -135,9 +136,9 @@ private theorem rademacherPartialSum_hasLaw_boolSignSum
     (n : ℕ) :
     HasLaw (partialSum X n)
       (Measure.map (fun b : Fin n → Bool ↦ ∑ i : Fin n, (if b i then (1 : ℝ) else -1))
-        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure))) P := by
+        (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))) P := by
   let cube : Measure (Fin n → Bool) :=
-    Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+    Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signVec : (Fin n → Bool) → Fin n → ℝ := fun b i ↦ if b i then (1 : ℝ) else -1
   let sumVec : (Fin n → ℝ) → ℝ := fun z ↦ ∑ i : Fin n, z i
   let prefixVec : Ω → Fin n → ℝ := fun ω i ↦ X i.1 ω
@@ -183,10 +184,10 @@ private theorem rademacherUpperTail_eq_boolCubeMass
     (hX0_law : HasLaw (X 0) rademacherRealMeasure P)
     (n : ℕ) (x : ℝ) :
     P {ω | x * n ≤ partialSum X n ω} =
-      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure))
+      (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))
         {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)} := by
   let cube : Measure (Fin n → Bool) :=
-    Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure)
+    Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
   let signSum : (Fin n → Bool) → ℝ := fun b ↦ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)
   have hLaw :=
     rademacherPartialSum_hasLaw_boolSignSum (P := P) (X := X) hX_iid hX0_law n
@@ -209,7 +210,7 @@ private theorem rademacherUpperTail_eq_boolCubeMass
 /-- The Boolean-cube upper-tail event is exactly the corresponding
 binomial choose tail. -/
 private theorem boolCubeMass_eq_chooseTail {x : ℝ} (n : ℕ) (_hx : 0 ≤ x) :
-    (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOfFintype Bool).toMeasure))
+    (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))
       {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)} =
       ((2 : ENNReal) ^ n)⁻¹ *
         Finset.sum (Finset.Icc (Nat.ceil (((n : ℝ) * (1 + x)) / 2)) n)
@@ -232,7 +233,7 @@ private theorem boolCubeMass_eq_chooseTail {x : ℝ} (n : ℕ) (_hx : 0 ≤ x) :
       simpa [words] using hb
     exact Finset.mem_Icc.mpr ⟨hb', by simpa using (Finset.card_le_univ (trueCoordinates b))⟩
   rw [pi_uniformBool_eq_uniformOfFintype]
-  rw [PMF.toMeasure_uniformOfFintype_apply (s := event) event.toFinite.measurableSet]
+  rw [PMF.toMeasure_uniformOnFintype_apply (s := event) event.toFinite.measurableSet]
   have hcardWords : (Fintype.card event : ENNReal) = words.card := by
     exact_mod_cast Fintype.card_of_finset' words hwords
   have hcount :

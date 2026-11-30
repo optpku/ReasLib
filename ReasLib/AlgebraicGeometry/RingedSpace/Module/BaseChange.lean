@@ -53,6 +53,6 @@ noncomputable def map
   (mateEquiv
     (RingedSpace.Hom.pullbackPushforwardAdjunction f)
     (RingedSpace.Hom.pullbackPushforwardAdjunction f')
-    (pullbackIso sq).hom).natTrans
+    (pullbackIso sq).hom)
 
 end AlgebraicGeometry.RingedSpace.Hom.BaseChange

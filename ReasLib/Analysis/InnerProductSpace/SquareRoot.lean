@@ -6,6 +6,7 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import ReasLib.Analysis.InnerProductSpace.Congruence
 public import ReasLib.Analysis.InnerProductSpace.PositiveLowerBound
@@ -189,7 +190,7 @@ theorem norm_le_of_selfAdjoint_loewner_abs_bound
   by_cases hx : x = 0
   · simp [hx, hr]
   have hupper : K.reApplyInnerSelf x ≤ r * ‖x‖ ^ 2 := by
-    have h := (ContinuousLinearMap.le_def _ _).mp hpos
+    have h := ContinuousLinearMap.le_def.mp hpos
     have hx' := h.inner_nonneg_left x
     have hcalc : 0 ≤ r * ‖x‖ ^ 2 - K.reApplyInnerSelf x := by
       simpa [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,
@@ -197,7 +198,7 @@ theorem norm_le_of_selfAdjoint_loewner_abs_bound
         ContinuousLinearMap.reApplyInnerSelf_apply] using hx'
     linarith
   have hlower : -r * ‖x‖ ^ 2 ≤ K.reApplyInnerSelf x := by
-    have h := (ContinuousLinearMap.le_def _ _).mp hneg
+    have h := ContinuousLinearMap.le_def.mp hneg
     have hx' := h.inner_nonneg_left x
     simp only [sub_neg_eq_add] at hx'
     rw [add_apply, smul_apply, one_apply_eq_self, inner_add_left, inner_smul_left] at hx'
@@ -278,13 +279,12 @@ private theorem normalizedResidual_norm_lt_one
   have hmM : m ≤ M := by
     have horder : m • (1 : E →L[ℝ] E) ≤ M • (1 : E →L[ℝ] E) := lower.trans hupper
     obtain ⟨x, hx⟩ := exists_ne (0 : E)
-    have hq := (le_def _ _).mp horder |>.inner_nonneg_left x
-    have hq' : m * ‖x‖ ^ 2 ≤ M * ‖x‖ ^ 2 := by
+    have hq := (le_def.mp horder).inner_nonneg_left x
+    have hdiff : 0 ≤ M * ‖x‖ ^ 2 - m * ‖x‖ ^ 2 := by
       simpa [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,
-        inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq, sub_eq_add_neg,
-        M] using hq
+        inner_smul_left, real_inner_self_eq_norm_sq] using hq
     have hxnorm : 0 < ‖x‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
-    nlinarith
+    exact le_of_mul_le_mul_right (sub_nonneg.mp hdiff) hxnorm
   have hr0 : 0 ≤ r := by
     dsimp [r]
     exact sub_nonneg.mpr ((div_le_iff₀ hM).2 (by simpa [M] using hmM))
@@ -305,23 +305,16 @@ private theorem normalizedResidual_norm_lt_one
   have hKnonneg : (0 : E →L[ℝ] E) ≤ K := by
     dsimp [K]
     rw [nonneg_iff_isPositive]
-    exact (le_def _ _).mp hscaleUpper
+    exact le_def.mp hscaleUpper
   have hKlower : -(r • (1 : E →L[ℝ] E)) ≤ K := by
-    have hKpos : K.IsPositive := (nonneg_iff_isPositive K).mp hKnonneg
+    have hKpos : K.IsPositive := nonneg_iff_isPositive.mp hKnonneg
     have hrpos : (r • (1 : E →L[ℝ] E)).IsPositive :=
       isPositive_one.smul_of_nonneg hr0
-    have hsum : (0 : E →L[ℝ] E) ≤ K + r • (1 : E →L[ℝ] E) :=
-      (nonneg_iff_isPositive _).mpr (hKpos.add hrpos)
-    have hsumPos : (K + r • (1 : E →L[ℝ] E)).IsPositive :=
-      (nonneg_iff_isPositive _).mp hsum
-    rw [le_def]
-    simpa [sub_eq_add_neg] using hsumPos
+    rw [le_def, sub_neg_eq_add]
+    exact hKpos.add hrpos
   have hKupper : K ≤ r • (1 : E →L[ℝ] E) := by
-    have hdiff : (0 : E →L[ℝ] E) ≤ M⁻¹ • H - (m / M) • (1 : E →L[ℝ] E) := by
-      rw [nonneg_iff_isPositive]
-      exact (le_def _ _).mp hscaleLower
     have hdiffPos : (M⁻¹ • H - (m / M) • (1 : E →L[ℝ] E)).IsPositive :=
-      (nonneg_iff_isPositive _).mp hdiff
+      le_def.mp hscaleLower
     have heq : r • (1 : E →L[ℝ] E) - K =
         M⁻¹ • H - (m / M) • (1 : E →L[ℝ] E) := by
       ext x
@@ -416,7 +409,7 @@ private theorem sum_antidiagonal_sqrtOneAddCoeff_mul (n : ℕ) :
         have hne : (n + 1 : ℝ) ≠ 0 := by positivity
         by_cases hn1 : n = 1
         · subst n
-          simp only [if_neg (by norm_num : (2 : ℕ) ≠ 0), if_pos rfl]
+          simp only [ite_eq_right (by norm_num : (2 : ℕ) ≠ 0), ite_eq_left rfl]
           have hzero :
               (∑ p ∈ Finset.antidiagonal 2,
                 sqrtOneAddCoeff p.1 * sqrtOneAddCoeff p.2) = 0 := by
@@ -427,7 +420,7 @@ private theorem sum_antidiagonal_sqrtOneAddCoeff_mul (n : ℕ) :
           have ihzero :
               (∑ p ∈ Finset.antidiagonal n,
                 sqrtOneAddCoeff p.1 * sqrtOneAddCoeff p.2) = 0 := by
-            simpa [if_neg hn, if_neg hn1] using ih
+            simpa [ite_eq_right hn, ite_eq_right hn1] using ih
           have hzero :
               (∑ p ∈ Finset.antidiagonal (n + 1),
                 sqrtOneAddCoeff p.1 * sqrtOneAddCoeff p.2) = 0 := by

@@ -78,7 +78,7 @@ private theorem tendsto_measure_smallDensityTail_zero
     have h_pos_compl : μ ({ω | 0 < Hm ω}ᶜ) = 0 := by
       exact ae_iff.1 h_pos_set
     exact measure_mono_null (by intro ω hω; exact hω.2) <| by
-      simpa [Set.compl_setOf, not_lt] using h_pos_compl
+      simpa [Set.compl_ofPred, not_lt] using h_pos_compl
   have h_tendsto :=
     tendsto_measure_iInter_atTop (μ := μ) hs_null hs_anti
       ⟨0, ne_top_of_le_ne_top hA_fin.ne <| measure_mono (by intro ω hω; exact hω.1)⟩
@@ -665,7 +665,7 @@ theorem weightedTruncDist_le_deviation_add
           (MeasurableSet.univ.nullMeasurableSet.diff h_dev_null)
           (fun ω hω ↦ by
             have hω_not : ω ∉ dev := by
-              simpa [Set.mem_diff, dev] using hω.2
+              simpa [Set.mem_sdiff, dev] using hω.2
             have hdist_lt : dist (f ω) (g ω) < η := by
               exact lt_of_not_ge hω_not
             calc
@@ -1110,7 +1110,7 @@ private lemma ae_exists_limit_of_fastWeightedSubsequence [CompleteSpace E]
   -- bad sets, so the pointwise geometric tail estimate yields a limit there.
   rw [ae_iff]
   refine measure_mono_null (fun ω hω ↦ ?_) h_bad_limsup
-  rw [Set.mem_setOf_eq] at hω
+  rw [Set.mem_ofPred_eq] at hω
   by_contra hlimsup
   exact hω (h_exists_limit ω hlimsup)
 

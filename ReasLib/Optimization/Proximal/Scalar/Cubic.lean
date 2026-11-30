@@ -34,7 +34,7 @@ def nonnegative_cubic_penalty (lam : ℝ) : ℝ → EReal :=
   refine ⟨?_, ?_⟩
   · intro x
     by_cases hx : 0 ≤ x
-    · rw [nonnegative_cubic_penalty_apply, if_pos hx, EReal.coe_mul, EReal.coe_pow]
+    · rw [nonnegative_cubic_penalty_apply, ite_eq_left hx, EReal.coe_mul, EReal.coe_pow]
       exact EReal.coe_ne_bot _
     · simp [nonnegative_cubic_penalty_apply, hx]
   · refine ⟨0, ?_⟩

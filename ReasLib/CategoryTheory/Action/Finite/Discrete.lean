@@ -9,6 +9,8 @@ module
 public import Mathlib.CategoryTheory.Action.Continuous
 public import Mathlib.Topology.Category.FinTopCat
 
+set_option backward.isDefEq.respectTransparency false
+
 @[expose] public section
 
 open CategoryTheory

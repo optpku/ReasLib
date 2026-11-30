@@ -23,7 +23,7 @@ theorem isClosed_graph_subdifferentialWithinAt {E : Type*}
   have he : {p : E × StrongDual ℝ E | p.2 ∈ subdifferentialWithinAt f s p.1} =
       ⋂y ∈ s, {p : E × StrongDual ℝ E | f p.1 + p.2 (y - p.1) ≤ f y} := by
     ext p
-    simp only [mem_setOf_eq, mem_iInter, mem_subdifferentialWithinAt]
+    simp only [mem_ofPred_eq, mem_iInter, mem_subdifferentialWithinAt]
   rw [he]
   apply isClosed_biInter
   intro y hy

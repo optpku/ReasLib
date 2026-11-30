@@ -46,7 +46,7 @@ theorem mixBlocks_last (old next : PiLp 2 Block) : mixBlocks old next (Fin.last 
 theorem mixBlocks_castSucc_apply_self {p : ℕ} {E : Fin (p + 1) → Type*} (old next : PiLp 2 E)
     (i : Fin (p + 1)) : mixBlocks old next i.castSucc i = old i := by
   -- The strict prefix does not contain its endpoint.
-  rw [mixBlocks_apply, Fin.val_castSucc, if_neg (lt_irrefl _)]
+  rw [mixBlocks_apply, Fin.val_castSucc, ite_eq_right (lt_irrefl _)]
 
 /-- The next cut replaces exactly the active block. -/
 theorem mixBlocks_succ_eq_insertNth {p : ℕ} {E : Fin (p + 1) → Type*} (old next : PiLp 2 E)

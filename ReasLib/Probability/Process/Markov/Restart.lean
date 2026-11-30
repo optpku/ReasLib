@@ -581,7 +581,9 @@ theorem map_restrict_futureTuple_eq_smul
         (μx.restrict A).map tupleN = ((μx.restrict A).map (X n)).map constantTuple := htupleN.symm
         _ = (μx A • Measure.dirac y).map constantTuple := by rw [hpresent]
         _ = μx A • Measure.dirac (constantTuple y) := by
-              rw [Measure.map_smul, Measure.map_dirac' (by fun_prop)]
+              have hconstantTuple : Measurable constantTuple := by fun_prop
+              rw [Measure.map_smul (μx A) (μ := Measure.dirac y) hconstantTuple.aemeasurable,
+                Measure.map_dirac' hconstantTuple]
         _ = μx A • (μy.map tuple0) := by rw [hinitTuple]
   | succ m ih =>
       let tupleN : Ω → Fin (m + 2) → E := fun ω i ↦ X (n + (i : ℕ)) ω
@@ -677,7 +679,8 @@ theorem map_restrict_futureTuple_eq_smul
           _ = μx A • (μy.map splitTuple0) := by rw [hsplit0.symm]
           _ = μx A • ((μy.map tuple0).map (succTupleEquiv (E := E) m)) := by rw [hmap0.symm]
           _ = (μx A • (μy.map tuple0)).map (succTupleEquiv (E := E) m) := by
-                rw [Measure.map_smul]
+                exact (Measure.map_smul (μx A) (μ := μy.map tuple0)
+                  (succTupleEquiv (E := E) m).measurable.aemeasurable).symm
       -- Proof comment: transport the common split law back through the inverse measurable
       -- equivalence to recover equality of the original successor tuple laws.
       calc
@@ -1031,8 +1034,8 @@ private lemma measure_inter_prefix_futureHit_eq_mul
     -- Proof comment: split the history event `A` into its tail-no-hit part and its complementary
     -- future-hit part.
     have hbase :=
-      MeasureTheory.measureReal_inter_add_diff₀ (μ := μx) (s := A) htail_meas.nullMeasurableSet
-    simpa [Set.diff_eq, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm,
+      measureReal_inter_add_sdiff₀ (μ := μx) (s := A) htail_meas.nullMeasurableSet
+    simpa [Set.sdiff_eq, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm,
       tailNoHit_compl_eq_futureHitEvent (Y := X) (y := y) (n := n)] using hbase
   have htail_zero :
       (P y : Measure Ω).real (tailNoHit X y 0) = 1 - (everHitsProbability P X) y y :=

@@ -160,8 +160,10 @@ theorem inverseImageTorsor_act_naturality
       ((Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 W)).symm
         (((restrictGrp U).obj 𝒢).obj.map a.op γ))
       (P.carrier.obj.map ((Over.map f.left).map a).op x)
-  rw [P.act_naturality]
-  congr 1
+  refine (P.act_naturality ((Over.map f.left).map a)
+    ((Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 V)).symm γ) x).trans ?_
+  refine congrArg (fun δ ↦ (P.mulAction ((Over.map f.left).obj W)).smul δ
+    (P.carrier.obj.map ((Over.map f.left).map a).op x)) ?_
   exact (ConcreteCategory.congr_hom
     (((restrictGrpIso f).inv.app 𝒢).hom.naturality a.op) γ).symm
 
@@ -176,12 +178,12 @@ theorem inverseImageTorsor_isPretransitive
   letI := inverseImageTorsorMulAction f P V
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨γ, hγ⟩ := (P.isPretransitive ((Over.map f.left).obj V)).exists_smul_eq x y
-  refine ⟨Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 V) γ, ?_⟩
-  change (P.mulAction _).smul
-    ((Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 V)).symm
-      (Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 V) γ)) x = y
-  rw [MulEquiv.symm_apply_apply]
-  exact hγ
+  let e : ↑(((restrictGrp U').obj 𝒢).obj.obj (op ((Over.map f.left).obj V))) ≃*
+      ↑(((restrictGrp U).obj 𝒢).obj.obj (op V)) :=
+    Iso.groupIsoToMulEquiv (restrictGrpIso_app f 𝒢 V)
+  refine ⟨e γ, ?_⟩
+  exact (congrArg (fun δ ↦ (P.mulAction ((Over.map f.left).obj V)).smul δ x)
+    (e.symm_apply_apply γ)).trans hγ
 
 /-- The transported action is free on sections. -/
 theorem inverseImageTorsor_isCancelSMul
@@ -243,19 +245,22 @@ theorem inverseImageTorsorId_hom_comm
       ((P.mulAction _).smul _ x) =
     (P.mulAction V).smul γ
       (P.carrier.obj.map ((Over.mapId U.left).inv.app V).op x)
-  rw [P.act_naturality]
-  congr 1
-  change 𝒢.obj.map _ (𝒢.obj.map _ γ) = γ
-  rw [← Functor.map_comp_apply]
+  refine (P.act_naturality ((Over.mapId U.left).inv.app V)
+    ((Iso.groupIsoToMulEquiv (restrictGrpIso_app (𝟙 U) 𝒢 V)).symm γ) x).trans ?_
+  refine congrArg (fun δ ↦ (P.mulAction V).smul δ
+    (P.carrier.obj.map ((Over.mapId U.left).inv.app V).op x)) ?_
+  let γ' : 𝒢.obj.obj (op ((Over.map U.hom).obj V)) := γ
+  change 𝒢.obj.map _ (𝒢.obj.map _ γ') = γ'
+  erw [← Functor.map_comp_apply]
   calc
-    𝒢.obj.map _ γ = 𝒢.obj.map (𝟙 _) γ := by
+    𝒢.obj.map _ γ' = 𝒢.obj.map (𝟙 _) γ' := by
       apply ConcreteCategory.congr_hom
       apply 𝒢.obj.congr_map
       apply Quiver.Hom.unop_inj
       apply Over.OverMorphism.ext
       change (𝟙 V.left ≫ 𝟙 V.left ≫ 𝟙 V.left) = 𝟙 V.left
       simp
-    _ = γ := by simp
+    _ = γ' := by simp
 
 /-- The composite comparison of inverse-image torsors is equivariant. -/
 theorem inverseImageTorsorComp_hom_comm
@@ -271,9 +276,12 @@ theorem inverseImageTorsorComp_hom_comm
       ((P.mulAction _).smul _ x) =
     (P.mulAction _).smul _
       (P.carrier.obj.map ((Over.mapComp f.left g.left).inv.app V).op x)
-  rw [P.act_naturality]
-  congr 1
-  change 𝒢.obj.map _ (𝒢.obj.map _ γ) = 𝒢.obj.map _ (𝒢.obj.map _ γ)
+  refine (P.act_naturality ((Over.mapComp f.left g.left).inv.app V)
+    ((Iso.groupIsoToMulEquiv (restrictGrpIso_app (f ≫ g) 𝒢 V)).symm γ) x).trans ?_
+  refine congrArg (fun δ ↦ (P.mulAction ((Over.map g.left).obj ((Over.map f.left).obj V))).smul δ
+    (P.carrier.obj.map ((Over.mapComp f.left g.left).inv.app V).op x)) ?_
+  let γ' : 𝒢.obj.obj (op ((Over.map U.hom).obj V)) := γ
+  change 𝒢.obj.map _ (𝒢.obj.map _ γ') = 𝒢.obj.map _ (𝒢.obj.map _ γ')
   rw [← Functor.map_comp_apply, ← Functor.map_comp_apply]
   apply ConcreteCategory.congr_hom
   apply 𝒢.obj.congr_map

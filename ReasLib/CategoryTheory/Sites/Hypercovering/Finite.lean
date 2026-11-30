@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.Finite.Sum
+public import Mathlib.Basic.Finite.Sum
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Adjoin
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Basis
 public import ReasLib.CategoryTheory.Sites.Hypercovering.Properties

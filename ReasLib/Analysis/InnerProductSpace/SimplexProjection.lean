@@ -5,6 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fintype.Defs
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneProjection
 public import ReasLib.Analysis.InnerProductSpace.OrthantProjection
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ local notation "X" => ι → ℝ
 -- Local declaration justification (source-local notation): proof-local Euclidean ambient type keeps theorem statements readable.
 local notation "E" => EuclideanSpace ℝ ι
 -- Local declaration justification (source-local notation): source mathematical set expression is repeated in the proof.
-local notation "Δ" => (toLp 2 '' (stdSimplex ℝ ι : Set X) : Set E)
+local notation "Δ" => (toLp 2 '' (standardSimplex ℝ ι : Set X) : Set E)
 -- Local declaration justification (source-local notation): source mathematical set expression is repeated in the proof.
 local notation "K" => (toLp 2 '' (Set.Ici (0 : X) : Set X) : Set E)
 -- Local declaration justification (source-local notation): distinguished all-ones vector is repeated in the proof.
@@ -41,12 +42,12 @@ private lemma stdSimplex_image_eq_hyperplane_inter_nonnegativeOrthant :
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    rw [stdSimplex, Set.mem_setOf_eq] at hx
+    rw [standardSimplex, Set.mem_ofPred_eq] at hx
     exact ⟨(mem_hyperplane_ones_iff_sum_eq_one x).2 hx.2, ⟨x, hx.1, rfl⟩⟩
   · rintro ⟨hyH, hyK⟩
     rcases hyK with ⟨x, hx_nonneg, rfl⟩
     refine ⟨x, ?_, rfl⟩
-    rw [stdSimplex, Set.mem_setOf_eq]
+    rw [standardSimplex, Set.mem_ofPred_eq]
     exact ⟨hx_nonneg, (mem_hyperplane_ones_iff_sum_eq_one x).1 hyH⟩
 
 /-- On a finite Euclidean product, projection onto the transported standard simplex is the

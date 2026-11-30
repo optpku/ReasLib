@@ -46,8 +46,8 @@ lemma isClosed_of_mem_prefixCylinderFamily [TopologicalSpace E] [DiscreteTopolog
   rcases hs' with rfl | ⟨n, x, rfl⟩
   · exact isClosed_empty
   · rw [prefix_eq_piNatCylinder x, PiNat.cylinder_eq_pi]
-    exact isClosed_set_pi fun i _ ↦ isClosed_discrete ({(fun k ↦
-      if hk : k < n + 1 then x ⟨k, hk⟩ else x 0) i} : Set E)
+    apply isClosed_set_pi
+    exact fun _ _ ↦ isClosed_discrete _
 
 /-- Every member of `prefixCylinderFamily E` is compact in the product topology on `ℕ → E`
 when the alphabet `E` is finite and discrete. -/

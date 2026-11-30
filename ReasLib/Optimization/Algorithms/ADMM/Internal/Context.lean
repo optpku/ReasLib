@@ -102,7 +102,7 @@ private theorem subgradientAt_mono {X : Type*} [NormedAddCommGroup X] [InnerProd
   rw [SubderivAt_eq,mem_innerProductSubdifferentialAt_iff] at hu hv
   have hp : toDualMap ℝ X u ∈ subdifferentialWithinAt f univ x := by simpa only [subdifferentialWithinAt_univ] using hu
   have hq : toDualMap ℝ X v ∈ subdifferentialWithinAt f univ y := by simpa only [subdifferentialWithinAt_univ] using hv
-  simpa only [ContinuousLinearMap.sub_apply,toDualMap_apply_apply,inner_sub_left] using
+  simpa only [sub_apply,toDualMap_apply_apply,inner_sub_left] using
     subdifferentialWithinAt_monotone hp hq (mem_univ x) (mem_univ y)
 private theorem inv_bounded₂ {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ X]
@@ -159,7 +159,7 @@ private def contextOfOrbit
 private theorem adjoint_toDual (A : E₁ →L[ℝ] F) (y : F) :
     toDualMap ℝ E₁ (-(ContinuousLinearMap.adjoint A) y)= -((toDualMap ℝ F y).comp A) := by
   ext x
-  simp only [toDualMap_apply_apply,ContinuousLinearMap.neg_apply,ContinuousLinearMap.comp_apply,
+  simp only [toDualMap_apply_apply,neg_apply,ContinuousLinearMap.comp_apply,
     inner_neg_left,ContinuousLinearMap.adjoint_inner_left]
 
 private theorem kkt_iff (p : ConvexOrbit E₁ E₂ F) (a₁ : E₁) (a₂ : E₂) (ell : F) :

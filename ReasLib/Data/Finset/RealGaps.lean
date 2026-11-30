@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Finset.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.Monotone.Basic
 import Mathlib.Data.Finset.Max
@@ -74,7 +74,7 @@ lemma Finset.existsStrictMonoOnOfGapMaps {A S : Finset ℝ} {l u : ℝ}
       StrictMonoOn (resample a b) (Set.Ioo a b) ∧
       MapsTo (resample a b) (Set.Ioo a b) (Set.Ioo (f a) (f b)) ∧
       ∀ x ∈ S, x ∈ Set.Ioo a b → P x (resample a b x) := by
-    simpa only [resample, dif_pos h] using (hMaps a b h).choose_spec
+    simpa only [resample, dite_eq_left h] using (hMaps a b h).choose_spec
   have hEndpoints (x : ℝ) (hx : x ∈ S ∧ x ∉ A) :
       ∃ ab : ℝ × ℝ, admissible ab.1 ab.2 ∧ x ∈ Set.Ioo ab.1 ab.2 := by
     obtain ⟨a, ha, b, hb, hxab, hab⟩ := A.existsConsecutiveAnchors hl hu (hS hx.1) hx.2
@@ -82,12 +82,12 @@ lemma Finset.existsStrictMonoOnOfGapMaps {A S : Finset ℝ} {l u : ℝ}
   let g (x : ℝ) := if hx : x ∈ S ∧ x ∉ A then
     resample (hEndpoints x hx).choose.1 (hEndpoints x hx).choose.2 x else f x
   have hOnAnchor (x : ℝ) (hx : x ∈ A) : g x = f x := by
-    simp only [g, dif_neg (fun h : x ∈ S ∧ x ∉ A ↦ h.2 hx)]
+    simp only [g, dite_eq_right (fun h : x ∈ S ∧ x ∉ A ↦ h.2 hx)]
   have hInGap (x : ℝ) (hx : x ∈ S) (hn : x ∉ A) :
       ∃ a b, admissible a b ∧ x ∈ Set.Ioo a b ∧ g x = resample a b x := by
     obtain ⟨hab, hxab⟩ := (hEndpoints x ⟨hx, hn⟩).choose_spec
     refine ⟨_, _, hab, hxab, ?_⟩
-    simp only [g, dif_pos (And.intro hx hn)]
+    simp only [g, dite_eq_left (And.intro hx hn)]
   refine ⟨g, ?_, ?_⟩
   · intro x hx y hy hxy
     -- Within a gap use its map; across gaps use the intervening anchor values.

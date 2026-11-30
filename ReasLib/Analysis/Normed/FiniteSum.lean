@@ -29,7 +29,7 @@ theorem norm_sum_if_eq_zero_le
       intro i hi
       by_cases h : i = i₀
       · simp [h]
-      · simpa only [if_neg h] using hterm i h
+      · simpa only [ite_eq_right h] using hterm i h
     _ = ((Fintype.card ι : ℝ) - 1) * δ := by
       calc
         (∑ i, (if i = i₀ then 0 else δ)) =

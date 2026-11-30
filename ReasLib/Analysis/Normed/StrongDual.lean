@@ -47,7 +47,7 @@ lemma not_isBounded_range_add_smul_of_eval_ne_zero
   intro hbounded
   have himage :
       IsBounded ((fun h : StrongDual ℝ E ↦ h z) '' Set.range (fun β : ℝ => g + β • v)) :=
-    (ContinuousLinearMap.lipschitz_apply z).isBounded_image hbounded
+    (ContinuousLinearMap.lipschitzWith_apply z).isBounded_image hbounded
   have himage_eq :
       (fun h : StrongDual ℝ E ↦ h z) '' Set.range (fun β : ℝ => g + β • v) =
         Set.range (fun β : ℝ => g z + β * v z) := by

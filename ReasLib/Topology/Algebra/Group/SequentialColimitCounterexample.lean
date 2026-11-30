@@ -69,7 +69,7 @@ theorem stageTransitionHom_apply (n : ℕ) (q : ℚ) (v : Fin (n + 1) → ℝ) :
     · simp only [Fin.snoc_last]
       change Finsupp.embDomain Fin.castSuccEmb (Finsupp.equivFunOnFinite.symm v)
         (Fin.last (n + 1)) = 0
-      apply Finsupp.embDomain_notin_range
+      apply Finsupp.embDomain_of_notMem_range
       rintro ⟨j, hj⟩
       have h := congrArg Fin.val hj
       exact (Nat.ne_of_lt j.isLt) h
@@ -230,7 +230,7 @@ theorem not_isTopologicalAddGroup_spaceColimitTopology :
     Finsupp.embDomain_apply_self Fin.valEmbedding _ i
   have htail (n : ℕ) (x : stage n) (j : ℕ) (hj : ¬ j < n + 1) :
       (stageι n x).2 j = 0 := by
-    apply Finsupp.embDomain_notin_range
+    apply Finsupp.embDomain_of_notMem_range
     rintro ⟨i, hi⟩
     exact hj (hi ▸ i.isLt)
   let U : Set colimitCarrier := {x | ∀ j, |x.2 j| < |(x.1 : ℝ) - a j|}
@@ -241,7 +241,7 @@ theorem not_isTopologicalAddGroup_spaceColimitTopology :
         ⋂ i : Fin (n + 1), {x : stage n | |x.2 i| < |(x.1 : ℝ) - a i.val|} := by
       ext x
       change (∀ j, |(stageι n x).2 j| < |(x.1 : ℝ) - a j|) ↔ _
-      simp only [Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
       constructor
       · intro hx i
         simpa only [hcoord n x i] using hx i.val

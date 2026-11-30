@@ -30,7 +30,10 @@ theorem toSubgraph_deleteVerts_coe_isTree_iff
       (H.induce Sᶜ).Adj (toComplement u) (toComplement v) ↔
         ((G.toSubgraph H h).deleteVerts S).coe.Adj u v := by
     intro u v
-    simp [SimpleGraph.toSubgraph, toComplement]
+    change H.Adj u.1 v.1 ↔
+      u.1 ∈ ((G.toSubgraph H h).deleteVerts S).verts ∧
+        v.1 ∈ ((G.toSubgraph H h).deleteVerts S).verts ∧ H.Adj u.1 v.1
+    exact ⟨fun huv ↦ ⟨u.property, v.property, huv⟩, fun huv ↦ huv.2.2⟩
   let deletionIso : ((G.toSubgraph H h).deleteVerts S).coe ≃g H.induce Sᶜ :=
     { toFun := toComplement
       invFun := fromComplement

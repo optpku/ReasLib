@@ -35,6 +35,7 @@ in `ℝ≥0∞`. -/
 theorem Kernel.Invariant.smul {κ : Kernel E E} {μ : Measure E}
     (hμ : Kernel.Invariant κ μ) (a : ℝ≥0∞) : Kernel.Invariant κ (a • μ) := by
   rw [Kernel.Invariant, Measure.bind_smul, hμ.def]
+  exact κ.aemeasurable
 
 /-- A measure invariant under an endokernel is invariant under every natural power. -/
 theorem Kernel.Invariant.pow {κ : Kernel E E} {μ : Measure E}

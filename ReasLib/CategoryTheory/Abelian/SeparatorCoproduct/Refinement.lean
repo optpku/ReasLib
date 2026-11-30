@@ -75,9 +75,9 @@ noncomputable def ofSeparator (hU : IsSeparator U) (π : M ⟶ N) [Epi π] :
       (Subobject.pullback_ne_top_of_epi π hi)
   exact
     { component := fun i ↦ if hi : subobjectAt i = ⊤ then 0 else (witness i hi).choose
-      component_eq_zero := fun i hi ↦ dif_pos hi
+      component_eq_zero := fun i hi ↦ dite_eq_left hi
       not_factors := fun i hi ↦ by
-        simp only [dif_neg hi]
+        simp only [dite_eq_right hi]
         exact (witness i hi).choose_spec }
 
 /-- An epimorphism and a separator determine a nonempty type of separator test families. -/
@@ -101,7 +101,7 @@ noncomputable def map (F : Family U π) :
 @[reassoc (attr := simp)]
 theorem ι_map (F : Family U π) (i : Shrink.{w} (Subobject N)) :
     Sigma.ι (fun _ : Shrink.{w} (Subobject N) ↦ U) i ≫ F.map = F.component i :=
-  Sigma.ι_desc _ _
+  Sigma.ι_comp_desc _ _
 
 /-- The image of the shrink-indexed coproduct map, regarded as a subobject of `M`. -/
 @[stacks 079J "refinement subobject"]

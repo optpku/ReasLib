@@ -496,13 +496,13 @@ def baseProjection (m : ℕ) : Piece A d m →ₗ[R] A.piece m :=
 /-- Projecting a constant coefficient recovers the original homogeneous element. -/
 theorem baseProjection_baseMap (m : ℕ) (x : A.piece m) :
     baseProjection A d m (baseMap A d m x) = x := by
-  change (A.pieceCast ((congrArg (fun q : ℕ ↦ m - q) (Nat.zero_mul d)).trans
-    (Nat.sub_zero m))) (baseCoeff A d m x (zeroIndex d m)) = x
-  rw [Implementation.pieceCast_apply]
-  unfold baseCoeff
-  rw [DFinsupp.single_eq_same]
-  exact (cast_cast (congrArg A.piece ((Nat.sub_zero m).symm.trans (congrArg (fun q ↦ m - q) (Nat.zero_mul d).symm)))
-    (congrArg A.piece ((Nat.sub_zero m).symm.trans (congrArg (fun q ↦ m - q) (Nat.zero_mul d).symm)).symm) x).trans (cast_eq _ x)
+  change (A.pieceCast (zeroCoefficientDegree d m))
+    (DFinsupp.single
+      (β := fun i : {i : Fin 2 // (i : ℕ) * d ≤ m} ↦ A.piece (m - (i : ℕ) * d))
+      (zeroIndex d m) (cast (congrArg A.piece (zeroCoefficientDegree d m).symm) x)
+      (zeroIndex d m)) = x
+  rw [DFinsupp.single_eq_same, Implementation.pieceCast_apply]
+  exact Implementation.cast_roundtrip _ _ _
 
 /-- Below the variable degree, a homogeneous odd-variable coefficient family has only its
 constant coefficient. -/

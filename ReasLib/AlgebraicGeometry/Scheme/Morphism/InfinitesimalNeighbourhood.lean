@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+
 @[expose] public section
 
 open CategoryTheory

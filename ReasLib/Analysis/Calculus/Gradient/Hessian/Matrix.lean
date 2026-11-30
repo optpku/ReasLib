@@ -232,7 +232,8 @@ theorem ConvexAnalysis.gradient_eq_zero_and_hessian_posSemidef_of_isLocalMin
 /-- If a real-valued function on Euclidean space has `M`-Lipschitz Hessian, its Hessian
 matrices at `x` and `y` differ by at most `M ‖y - x‖ I` in Loewner order. -/
 theorem HasLipschitzContinuousHessian.matrix_loewner_bounds
-    {M : NNReal} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : f ∈ C22[M])
+    {M : NNReal} {f : EuclideanSpace ℝ (Fin n) → ℝ}
+    (hf : f ∈ Set.ofPred (HasLipschitzContinuousHessian M))
     (x y : EuclideanSpace ℝ (Fin n)) :
     let s : ℝ := (M : ℝ) * ‖y - x‖
     ConvexAnalysis.hessian f x - s • 1 ≤ ConvexAnalysis.hessian f y ∧
@@ -244,7 +245,7 @@ theorem HasLipschitzContinuousHessian.matrix_loewner_bounds
   have hlower_pos :
       (hessian f y - (hessian f x - s •
         (1 : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))).IsPositive := by
-    simpa [ContinuousLinearMap.le_def] using hlower
+    simpa only [s, ContinuousLinearMap.le_def] using hlower
   have hupper_pos :
       ((hessian f x + s •
         (1 : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))) - hessian f y).IsPositive := by

@@ -7,6 +7,7 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import ReasLib.MeasureTheory.Measure.ProjectiveLimit
 import ReasLib.Order.Interval.Finset.Nat
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -104,7 +105,7 @@ private theorem orderedFiniteSetChain_comp_subsetEmbedding [OrderBot I]
   intro i
   -- Proof comment: the subset embedding is defined by passing through the two ordered-set
   -- identifications, so applying the `J`-chain cancels the final inverse order isomorphism.
-  simp [orderedFiniteSetSubsetEmbedding, orderedFiniteSetChain, finiteSetSubtypeEmbedding]
+  simp [orderedFiniteSetSubsetEmbedding, orderedFiniteSetChain, finiteSetSubtypeEmbedding] <;> rfl
 
 /-- Restricting the ordered `J`-tuple to `L` is the same as first
 projecting to the ordered subchain corresponding to `L`. -/
@@ -120,7 +121,7 @@ private theorem restrict_orderedFiniteSetTuple_eq_comp_orderedSubchainProjection
   -- Proof comment: both descriptions pick the same `J`-coordinate for each `i : L`; the new
   -- statement isolates that transport before any measure argument is attempted.
   funext z i
-  simp [orderedFiniteSetSubsetEmbedding, finiteSetSubtypeEmbedding]
+  simp [orderedFiniteSetSubsetEmbedding, finiteSetSubtypeEmbedding] <;> rfl
 
 /-- The ordered-subchain coordinate projection is measurable. -/
 private theorem measurable_orderedSubchainProjection [OrderBot I]
@@ -131,7 +132,7 @@ private theorem measurable_orderedSubchainProjection [OrderBot I]
           z (orderedFiniteSetSubsetEmbedding L J hLJ hL0 hJ0 i)) := by
   -- Proof comment: every coordinate of the subchain projection is just one coordinate of the
   -- larger ordered tuple.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro i
   exact measurable_pi_apply (orderedFiniteSetSubsetEmbedding L J hLJ hL0 hJ0 i)
 
@@ -152,7 +153,7 @@ private theorem measurable_orderedFiniteSetTuple [OrderBot I]
         fun j : J ↦ z ((orderedFiniteSetOrderIso J hJ0).symm j)) := by
   -- Proof comment: every target coordinate is just one source coordinate picked out by the
   -- inverse ordered enumeration.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro j
   exact measurable_pi_apply ((orderedFiniteSetOrderIso J hJ0).symm j)
 
@@ -462,7 +463,7 @@ private theorem measurable_lookup_imageChain [OrderBot I]
     Measurable lookup := by
   intro J lookup
   -- Proof comment: each output coordinate is evaluation at the corresponding image point.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro i
   exact measurable_pi_apply
     ((⟨j i, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩ : J))

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.MeasureTheory.Measure.Support
+public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Measure.TightNormed
 
@@ -119,14 +120,14 @@ private theorem gridQuantizer_dist_le (n : ℕ) {x : ℝ} (hx : |x| ≤ n + 1) :
 /-- Pushing a probability measure forward by `gridQuantizer n`
 produces a finitely supported measure. -/
 private theorem support_map_gridQuantizer_finite (P : ProbabilityMeasure ℝ) (n : ℕ) :
-    (((ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable :
+    (((ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable :
         ProbabilityMeasure ℝ) : Measure ℝ).support).Finite := by
   let q := gridQuantizer n
   have hfinite : (Set.range q).Finite := gridQuantizer_range_finite n
   have hclosed : IsClosed (Set.range q) := hfinite.isClosed
   have hae :
       Set.range q ∈
-        ae ((ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable :
+        ae ((ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable :
           ProbabilityMeasure ℝ) : Measure ℝ) := by
     -- Proof comment: the pushforward is carried entirely by the finite image of the quantizer.
     rw [mem_ae_iff]
@@ -134,7 +135,7 @@ private theorem support_map_gridQuantizer_finite (P : ProbabilityMeasure ℝ) (n
       hclosed.measurableSet.compl]
     simp [q]
   exact hfinite.subset
-    (((ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable :
+    (((ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable :
         ProbabilityMeasure ℝ) : Measure ℝ).support_subset_of_isClosed hclosed hae)
 
 /-- If a measurable map moves points by at most `δ` outside a set of
@@ -146,10 +147,10 @@ theorem levyProkhorovDist_map_le_of_close
     (hclose : ∀ x, x ∉ s → dist (q x) x ≤ δ)
     (hsmall : (P : Measure α) s ≤ ENNReal.ofReal δ) :
     levyProkhorovDist
-      (((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure α) : Measure α))
+      (((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure α) : Measure α))
       (P : Measure α) ≤ δ := by
   refine levyProkhorovDist_le_of_forall_le
-    (μ := ((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure α) : Measure α))
+    (μ := ((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure α) : Measure α))
     (ν := (P : Measure α)) hδ ?_
   intro ε B hεδ hB
   have hsle : (P : Measure α) s ≤ ENNReal.ofReal ε :=
@@ -164,7 +165,7 @@ theorem levyProkhorovDist_map_le_of_close
       refine Metric.mem_thickening_iff.mpr ⟨q x, hxB, ?_⟩
       simpa [dist_comm] using lt_of_le_of_lt (hclose x hx) hεδ
   calc
-    (((ProbabilityMeasure.map P hq.aemeasurable : ProbabilityMeasure α) : Measure α)) B
+    (((ProbabilityMeasure.mapAEMeasurable P hq.aemeasurable : ProbabilityMeasure α) : Measure α)) B
         = (P : Measure α) (q ⁻¹' B) := by
       rw [ProbabilityMeasure.map_apply' _ hq.aemeasurable hB]
     _ ≤ (P : Measure α) (Metric.thickening ε B ∪ s) := measure_mono hsubset
@@ -193,7 +194,7 @@ private theorem dist_map_gridQuantizer_le
     (P : ProbabilityMeasure ℝ) (n : ℕ) :
     dist
         (LevyProkhorov.ofMeasure
-          (ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable))
+          (ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable))
         (LevyProkhorov.ofMeasure P) ≤
       max (1 / (n + 1 : ℝ)) (((P : Measure ℝ) {x : ℝ | (n : ℝ) < ‖x‖}).toReal) := by
   have hsmall :
@@ -204,7 +205,7 @@ private theorem dist_map_gridQuantizer_le
     rw [ENNReal.ofReal_toReal (measure_ne_top _ _)]
   have hdist :
       levyProkhorovDist
-          (((ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable :
+          (((ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable :
               ProbabilityMeasure ℝ) : Measure ℝ))
           (P : Measure ℝ) ≤
         max (1 / (n + 1 : ℝ)) (((P : Measure ℝ) {x : ℝ | (n : ℝ) < ‖x‖}).toReal) := by
@@ -231,7 +232,7 @@ theorem _root_.exists_tendsto_probabilityMeasure_with_finite_support
       (∀ n, ((Ps n : Measure ℝ).support).Finite) ∧
       Tendsto Ps atTop (𝓝 P) := by
   let Ps : ℕ → ProbabilityMeasure ℝ :=
-    fun n ↦ ProbabilityMeasure.map P (gridQuantizer_measurable n).aemeasurable
+    fun n ↦ ProbabilityMeasure.mapAEMeasurable P (gridQuantizer_measurable n).aemeasurable
   refine ⟨Ps, ?_, ?_⟩
   · -- Proof comment: each quantizer has finite image, so the pushforward support is finite.
     intro n

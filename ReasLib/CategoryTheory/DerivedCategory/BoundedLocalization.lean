@@ -50,23 +50,7 @@ noncomputable def Qh.compInclusionIso (𝒜 : Type u) [Category.{v} 𝒜] [Abeli
       (DerivedCategory.Plus.ι : DerivedCategory.Plus 𝒜 ⥤ DerivedCategory 𝒜)) ≅
       CochainComplex.Plus.ι 𝒜 ⋙
         (DerivedCategory.Q : CochainComplex 𝒜 ℤ ⥤ DerivedCategory 𝒜) :=
-  Functor.associator
-      (HomotopyCategory.Plus.quotient 𝒜)
-      (DerivedCategory.Plus.Qh : HomotopyCategory.Plus 𝒜 ⥤ DerivedCategory.Plus 𝒜)
-      (DerivedCategory.Plus.ι : DerivedCategory.Plus 𝒜 ⥤ DerivedCategory 𝒜) ≪≫
-    Functor.isoWhiskerLeft
-      (HomotopyCategory.Plus.quotient 𝒜)
-      (DerivedCategory.Plus.QhCompιIsoιCompQh 𝒜) ≪≫
-    Functor.associator
-      (HomotopyCategory.Plus.quotient 𝒜)
-      (HomotopyCategory.Plus.ι 𝒜)
-      DerivedCategory.Qh ≪≫
-    Functor.isoWhiskerRight
-      (HomotopyCategory.Plus.quotientCompιIso 𝒜)
-      DerivedCategory.Qh ≪≫
-    Functor.isoWhiskerLeft
-      (CochainComplex.Plus.ι 𝒜)
-      (DerivedCategory.quotientCompQhIso 𝒜)
+  DerivedCategory.Plus.QCompιIso 𝒜
 
 end DerivedCategory.Plus
 

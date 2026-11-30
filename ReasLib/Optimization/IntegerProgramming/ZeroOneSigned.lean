@@ -3,7 +3,7 @@ module
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
 open scoped BigOperators

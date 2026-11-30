@@ -327,9 +327,7 @@ private lemma exists_aestronglyMeasurableLpLimit_condExp_of_antitone {m : ℕ �
     norm_num
   have hInMeasure :
       TendstoInMeasure μ (fun n ↦ μ[g | m n]) atTop (uInf : Ω → ℝ) :=
-    tendstoInMeasure_of_tendsto_eLpNorm htwo_ne_zero
-      (fun n ↦ (stronglyMeasurable_condExp.mono (hm_le n)).aestronglyMeasurable)
-      (Lp.aestronglyMeasurable uInf) hnorm
+    tendstoInMeasure_of_tendsto_eLpNorm htwo_ne_zero hnorm
   obtain ⟨N, hN, hNae⟩ := MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae hInMeasure
   have hInfMeas : AEStronglyMeasurable[⨅ n : ℕ, m n] (uInf : Ω → ℝ) μ := by
     -- Proof comment: one almost-everywhere convergent subsequence is enough to transport the

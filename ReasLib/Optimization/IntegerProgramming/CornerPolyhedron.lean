@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 open scoped BigOperators
 

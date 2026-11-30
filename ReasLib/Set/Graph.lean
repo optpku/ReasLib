@@ -6,7 +6,7 @@ Authors: Wanli Ma
 
 module
 
-public import Mathlib.Data.Rel
+public import Mathlib.Basic.Rel
 public import Mathlib.Data.Set.Function
 
 @[expose] public section

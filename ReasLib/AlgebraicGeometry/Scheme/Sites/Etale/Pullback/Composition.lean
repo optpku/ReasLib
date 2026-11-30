@@ -39,8 +39,21 @@ noncomputable def smallEtaleSheafPullbackCompIso
     (smallEtalePullback_sheafAdjunction f A)
     (smallEtalePullback_sheafAdjunction (f ≫ g) A)
     (let siteIso :
-        smallEtalePullback g ⋙ smallEtalePullback f ≅ smallEtalePullback (f ≫ g) :=
-     (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) f g).symm
+        smallEtalePullback g ⋙ smallEtalePullback f ≅ smallEtalePullback (f ≫ g) := by
+       let stableAlong {S T : Scheme.{u}} (h : S ⟶ T) :
+           MorphismProperty.IsStableUnderBaseChangeAlong
+             (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) h :=
+         ⟨fun pb hp =>
+           AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+       let pullbacksAlong {S T : Scheme.{u}} (h : S ⟶ T) :
+           MorphismProperty.HasPullbacksAlong
+             (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) h :=
+         ⟨fun {_} k _ => (inferInstance : CategoryTheory.Limits.HasPullback k h)⟩
+       refine Iso.symm ?_
+       exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+         (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) X Y Z f g
+         (stableAlong f) (stableAlong g) (pullbacksAlong f) (pullbacksAlong g)
+         (by infer_instance) (by infer_instance) (f ≫ g) rfl
      Functor.sheafPushforwardContinuousComp' siteIso A Z.smallEtaleTopology
        Y.smallEtaleTopology X.smallEtaleTopology)).symm
 

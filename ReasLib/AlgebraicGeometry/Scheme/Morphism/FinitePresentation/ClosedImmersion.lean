@@ -90,12 +90,14 @@ private lemma structureMapIsoOver {T : Type u} [TopologicalSpace T]
 
 private lemma fromSpec_ΓIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
     let g := U.2.fromSpec
+    letI : IsOpenImmersion g := U.2.isOpenImmersion_fromSpec
     let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
       g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
     (g.appIso ⊤).symm ≪≫ X.presheaf.mapIso (eqToIso hImage).symm.op =
       Scheme.ΓSpecIso Γ(X, U) := by
   dsimp only
   let g := U.2.fromSpec
+  letI : IsOpenImmersion g := U.2.isOpenImmersion_fromSpec
   let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
     g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
   apply Iso.ext
@@ -116,10 +118,12 @@ private lemma fromSpec_ΓIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
 
 private noncomputable def chartSectionsIso {X : Scheme.{u}} (M : X.Modules)
     (U : X.affineOpens) :
+    letI : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
     (moduleSpecΓFunctor (R := Γ(X, U))).obj
         ((Scheme.Modules.restrictFunctor U.2.fromSpec).obj M) ≅
       ModuleCat.of Γ(X, U) Γ(M, U.1) := by
   let g := U.2.fromSpec
+  letI : IsOpenImmersion g := U.2.isOpenImmersion_fromSpec
   let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
     g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
   let eAdd :
@@ -154,6 +158,7 @@ private noncomputable def chartSectionsIso {X : Scheme.{u}} (M : X.Modules)
 
 private noncomputable def chartIdealSectionsIso {X Z : Scheme.{u}}
     (i : Z ⟶ X) (U : X.affineOpens) :
+    letI : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
     (moduleSpecΓFunctor (R := Γ(X, U))).obj
         ((Scheme.Modules.restrictFunctor U.2.fromSpec).obj
           (RingedSpace.Hom.idealSheaf i.toShHom)) ≅
@@ -179,9 +184,13 @@ private lemma quotient_lfp_iff_fg {R : Type u} [CommRing R] (I : Ideal R) :
 
 private lemma lfp_iff_forall_affine {X Z : Scheme.{u}} (i : Z ⟶ X) :
     LocallyOfFinitePresentation i ↔
-      ∀ U : X.affineOpens, LocallyOfFinitePresentation (i ∣_ U) :=
-  IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-    (P := @LocallyOfFinitePresentation) (fun U : X.affineOpens ↦ U.1)
-      (iSup_affineOpens_eq_top X)
+      ∀ U : X.affineOpens, LocallyOfFinitePresentation (i ∣_ U) := by
+  letI : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
+    @HasRingHomProperty.instIsZariskiLocalAtTarget
+      (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
+      instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation
+  exact IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+    (P := @LocallyOfFinitePresentation.{u}) (f := i)
+    (fun U : X.affineOpens ↦ U.1) (iSup_affineOpens_eq_top X)
 
 end AlgebraicGeometry

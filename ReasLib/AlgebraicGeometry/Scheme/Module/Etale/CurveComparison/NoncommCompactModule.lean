@@ -64,7 +64,7 @@ variable (R G : Type u) [Ring R] [Group G] [TopologicalSpace G]
 /-- Continuity of the actual group action, with no global open-kernel condition. -/
 def continuousAction : ObjectProperty (Action (NoncommCompactModule R) G) :=
   fun M ↦ Continuous (fun gm : G × M.V.toModule ↦
-    (show M.V.toModule →L[R] M.V.toModule from M.ρ gm.1) gm.2)
+    (show M.V.toModule →L[R] M.V.toModule from (M.ρ gm.1).asHom) gm.2)
 
 /-- All compact continuous representations, not only finite modules. -/
 abbrev Cat := (continuousAction R G).FullSubcategory

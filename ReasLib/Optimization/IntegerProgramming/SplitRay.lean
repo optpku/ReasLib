@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -24,7 +24,7 @@ theorem nonnegativeAffineUnitIntervalParameters_eq_piecewise
   ext t
   by_cases hneg : d < 0
   · -- A negative slope first meets the lower endpoint of the unit interval.
-    rw [if_pos hneg, Set.mem_setOf_eq, Set.mem_Icc]
+    rw [ite_eq_left hneg, Set.mem_ofPred_eq, Set.mem_Icc]
     have hdpos : 0 < -d := neg_pos.mpr hneg
     constructor
     · rintro ⟨ht0, hlower, _⟩
@@ -37,7 +37,7 @@ theorem nonnegativeAffineUnitIntervalParameters_eq_piecewise
       exact ⟨ht0, by linarith, by linarith [hf.2]⟩
   · by_cases hpos : 0 < d
     · -- A positive slope first meets the upper endpoint of the unit interval.
-      rw [if_neg hneg, if_pos hpos, Set.mem_setOf_eq, Set.mem_Icc]
+      rw [ite_eq_right hneg, ite_eq_left hpos, Set.mem_ofPred_eq, Set.mem_Icc]
       constructor
       · rintro ⟨ht0, _, hupper⟩
         have hmul : t * d ≤ 1 - f := by
@@ -74,7 +74,7 @@ theorem inv_piecewiseRayParameter
       div_nonneg hf.1.le (neg_nonneg.mpr hneg.le)
     have hfne : f ≠ 0 := ne_of_gt hf.1
     have hdne : d ≠ 0 := ne_of_lt hneg
-    simp only [if_pos hneg, ENNReal.toReal_ofReal hendpoint]
+    simp only [ite_eq_left hneg, ENNReal.toReal_ofReal hendpoint]
     field_simp
   · by_cases hpos : 0 < d
     · -- The upper-boundary distance is positive in the positive-slope branch.
@@ -82,7 +82,7 @@ theorem inv_piecewiseRayParameter
         div_nonneg (sub_nonneg.mpr hf.2.le) hpos.le
       have hgapne : 1 - f ≠ 0 := ne_of_gt (sub_pos.mpr hf.2)
       have hdne : d ≠ 0 := ne_of_gt hpos
-      simp only [if_neg hneg, if_pos hpos, ENNReal.toReal_ofReal hendpoint]
+      simp only [ite_eq_right hneg, ite_eq_left hpos, ENNReal.toReal_ofReal hendpoint]
       field_simp
     · -- The infinite parameter in the zero-slope branch has reciprocal coefficient zero.
       simp [hneg, hpos]

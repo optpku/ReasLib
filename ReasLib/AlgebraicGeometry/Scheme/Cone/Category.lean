@@ -63,12 +63,21 @@ private theorem coneUnderlyingModuleMap_comp {A B C : S.QcAlgebraUnder} (f : A �
     QcAlgebraUnder.underlyingModuleMap S (f ≫ g) =
       QcAlgebraUnder.underlyingModuleMap S f ≫
         QcAlgebraUnder.underlyingModuleMap S g := by
-  ext U a
-  change (((QcAlgebraUnder.underlyingModuleMap S (f ≫ g)).val.app (Opposite.op U)).hom) a =
-    (((QcAlgebraUnder.underlyingModuleMap S g).val.app (Opposite.op U)).hom)
-      ((((QcAlgebraUnder.underlyingModuleMap S f).val.app (Opposite.op U)).hom) a)
-  rw [coneUnderlyingModuleMap_app, coneUnderlyingModuleMap_app, coneUnderlyingModuleMap_app]
-  rfl
+  apply SheafOfModules.hom_ext
+  apply PresheafOfModules.hom_ext
+  intro U
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro a
+  change (((QcAlgebraUnder.underlyingModuleMap S (f ≫ g)).val.app U).hom) a =
+    (((QcAlgebraUnder.underlyingModuleMap S g).val.app U).hom)
+      ((((QcAlgebraUnder.underlyingModuleMap S f).val.app U).hom) a)
+  rw [coneUnderlyingModuleMap_app S (f ≫ g) U a,
+    coneUnderlyingModuleMap_app S f U a]
+  change ((g.hom.right.hom.app U).hom) (((f.hom.right.hom.app U).hom) a) =
+    (((QcAlgebraUnder.underlyingModuleMap S g).val.app U).hom)
+      (((f.hom.right.hom.app U).hom) a)
+  exact (coneUnderlyingModuleMap_app S g U _).symm
 
 private theorem coneGradedHom_comp {A B C : GradedQcAlgebra S}
     {f : A.algebra ⟶ B.algebra} {g : B.algebra ⟶ C.algebra}
@@ -143,7 +152,16 @@ private theorem coneGradedHom_comp {A B C : GradedQcAlgebra S}
       _ = A.underlyingToDegreePiece n ≫
           (GradedQcAlgebra.degreeMap S f n ≫ GradedQcAlgebra.degreeMap S g n) :=
         Category.assoc _ _ _
-  · rw [hd, Category.assoc, hg.2.2.2.2, hf.2.2.2.2]
+  · rw [hd 0]
+    calc
+      (GradedQcAlgebra.degreeMap S f 0 ≫ GradedQcAlgebra.degreeMap S g 0) ≫
+          C.degreeZeroIso.hom =
+        GradedQcAlgebra.degreeMap S f 0 ≫
+          (GradedQcAlgebra.degreeMap S g 0 ≫ C.degreeZeroIso.hom) :=
+        Category.assoc _ _ _
+      _ = GradedQcAlgebra.degreeMap S f 0 ≫ B.degreeZeroIso.hom :=
+        congrArg (fun k => GradedQcAlgebra.degreeMap S f 0 ≫ k) hg.2.2.2.2
+      _ = A.degreeZeroIso.hom := hf.2.2.2.2
 
 private theorem coneGradedHom_id (A : GradedQcAlgebra S) : GradedQcAlgebra.IsGradedHom S (𝟙 A.algebra) := by
   have hd (n : ℕ) : GradedQcAlgebra.degreeMap S (𝟙 A.algebra) n = 𝟙 (A.degreePiece n) := by

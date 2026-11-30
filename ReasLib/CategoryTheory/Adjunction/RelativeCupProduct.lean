@@ -195,7 +195,6 @@ theorem cupProduct_ofMonoidal (adj : L ⊣ R) [L.Monoidal] (X Y : D) :
     adj.homEquiv _ _
       (Functor.OplaxMonoidal.δ L _ _ ≫ (adj.counit.app X ⊗ₘ adj.counit.app Y))
   simp only [tensorHom_def]
-  rfl
 
 end Monoidal
 

@@ -54,7 +54,7 @@ theorem map_eq_withDensity_of_singleton_jointDensity
     μ.map (X i) = volume.withDensity (fun t : ℝ ↦ g (fun _ ↦ t)) := by
   have hrestrict_meas :
       Measurable (fun ω ↦ ({i} : Finset ι).restrict (X · ω)) :=
-    measurable_pi_lambda _ fun j ↦ by
+    Measurable.of_eval fun j ↦ by
       change Measurable (X j.1)
       rw [Finset.mem_singleton.mp j.2]
       exact hX
@@ -191,7 +191,7 @@ theorem iIndepFun_iff_jointDensity_eq_prod (μ : Measure Ω) (X : ι → Ω → 
     have h_prob_univ : μ Set.univ = 1 := by
       have hrestrict_empty_meas :
           Measurable (fun ω ↦ (∅ : Finset ι).restrict (X · ω)) :=
-        measurable_pi_lambda _ fun j ↦ hX j.1
+        Measurable.of_eval fun j ↦ hX j.1
       calc
         μ Set.univ = (μ.map (fun ω ↦ (∅ : Finset ι).restrict (X · ω))) Set.univ := by
           rw [Measure.map_apply hrestrict_empty_meas MeasurableSet.univ, Set.preimage_univ]

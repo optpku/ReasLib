@@ -37,7 +37,7 @@ private lemma definablePolynomialNegative [Ring.CompatibleRing ℝ]
         MvPolynomial.eval x P * (z ()) ^ 2 + 1 := by
       simp only [Q, map_add, map_one, map_mul, map_pow, MvPolynomial.eval_rename,
         MvPolynomial.eval_X, Sum.elim_inr, Sum.elim_comp_inl]
-    simp only [Set.mem_setOf_eq, hEval]
+    simp only [Set.mem_ofPred_eq, hEval]
     constructor
     · intro hx
       have hNonneg := neg_nonneg.mpr (inv_nonpos.mpr hx.le)
@@ -59,12 +59,12 @@ lemma Set.isSemialgebraic_definable [Ring.CompatibleRing ℝ]
   obtain ⟨pieces, tests, eqPoly, ltPoly, hPresentation⟩ := Set.isSemialgebraic_iff.mp hS
   have hPiece (p : Fin pieces) : (Set.univ : Set ℝ).Definable Language.ring
       {x | ∀ j, MvPolynomial.eval x (eqPoly p j) = 0 ∧ MvPolynomial.eval x (ltPoly p j) < 0} := by
-    rw [← Set.iInter_setOf]
+    rw [← iInter_ofPred]
     exact Set.definable_iInter_of_finite fun j ↦
       (definablePolynomialZero (eqPoly p j)).inter (definablePolynomialNegative (ltPoly p j))
   have hSet : S = {x | ∃ p, ∀ j, MvPolynomial.eval x (eqPoly p j) = 0 ∧
       MvPolynomial.eval x (ltPoly p j) < 0} := Set.ext hPresentation
-  rw [hSet, ← Set.iUnion_setOf]
+  rw [hSet, ← iUnion_ofPred]
   exact Set.definable_iUnion_of_finite hPiece
 
 namespace FixedRealPower
@@ -127,7 +127,7 @@ private lemma compactifiedPowerGraphCases {u v : ℝ} (a : ℝ) (hu : |u| < 1) (
   by_cases huPos : 0 < u
   · -- On the positive branch the output also has to be positive.
     have hPow := Real.rpow_pos_of_pos (hInput.mpr huPos) a
-    rw [if_pos (hInput.mpr huPos)]
+    rw [ite_eq_left (hInput.mpr huPos)]
     simp only [huPos, true_and, huPos.not_ge, false_and, false_or]
     have hCore (hvPos : 0 < v) :
         v / (1 - |v|) = (u / (1 - |u|)) ^ a ↔
@@ -138,16 +138,16 @@ private lemma compactifiedPowerGraphCases {u v : ℝ} (a : ℝ) (hu : |u| < 1) (
       have hvSmall : 0 < 1 - v := by rwa [abs_of_pos hvPos] at hvDen
       rw [abs_of_pos huPos, abs_of_pos hvPos]
       by_cases ha : 0 ≤ a
-      · rw [if_pos ha, Real.div_rpow huPos.le huSmall.le,
+      · rw [ite_eq_left ha, Real.div_rpow huPos.le huSmall.le,
           div_eq_div_iff hvSmall.ne' (Real.rpow_pos_of_pos huSmall a).ne', mul_comm (1 - v)]
       · have hneg : (u / (1 - u)) ^ a = ((u / (1 - u)) ^ (-a))⁻¹ := by
           rw [← Real.rpow_neg (div_nonneg huPos.le huSmall.le), neg_neg]
-        rw [if_neg ha, hneg, Real.div_rpow huPos.le huSmall.le, inv_div,
+        rw [ite_eq_right ha, hneg, Real.div_rpow huPos.le huSmall.le, inv_div,
           div_eq_div_iff hvSmall.ne' (Real.rpow_pos_of_pos huPos (-a)).ne', mul_comm (1 - v)]
     exact ⟨fun h ↦ ⟨hOutput.mp (h ▸ hPow), (hCore (hOutput.mp (h ▸ hPow))).mp h⟩,
       fun ⟨hvPos, h⟩ ↦ (hCore hvPos).mpr h⟩
   · -- With a nonpositive input the zero extension has exactly the zero output.
-    simp only [if_neg (huPos ∘ hInput.mp), huPos, false_and, or_false,
+    simp only [ite_eq_right (huPos ∘ hInput.mp), huPos, false_and, or_false,
       le_of_not_gt huPos, true_and, div_eq_zero_iff, hvDen.ne', or_false]
 
 /-- Semialgebraic sets remain definable in the fixed-power expansion. -/
@@ -184,7 +184,7 @@ lemma definableLt {ι : Type*} {f g : (ι → ℝ) → ℝ}
   have hPreimage := hNeg.preimage_map hPair
   convert hPreimage using 1
   ext w
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
   rw [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_X]
   exact sub_lt_zero.symm
 
@@ -194,7 +194,7 @@ lemma definableLe {ι : Type*} {f g : (ι → ℝ) → ℝ}
     (hg : (Set.univ : Set ℝ).DefinableFun language g) :
     (Set.univ : Set ℝ).Definable language {point | f point ≤ g point} := by
   -- In the real order, a weak comparison is the complement of the reverse strict one.
-  simpa only [Set.compl_setOf, not_lt] using (definableLt hg hf).compl
+  simpa only [Set.compl_ofPred, not_lt] using (definableLt hg hf).compl
 
 /-- Every real constant is definable with real parameters. -/
 lemma definableConst {ι : Type*} (value : ℝ) :
@@ -216,8 +216,8 @@ private lemma definablePower {ι : Type*} {f : (ι → ℝ) → ℝ}
     funext x
     change (if 0 < f x then f x ^ exponent else 0) = f x ^ exponent
     rcases (hnonneg x).eq_or_lt with hz | hp
-    · rw [← hz, if_neg (lt_irrefl 0), Real.zero_rpow hpos.ne']
-    · rw [if_pos hp]
+    · rw [← hz, ite_eq_right (lt_irrefl 0), Real.zero_rpow hpos.ne']
+    · rw [ite_eq_left hp]
   rwa [hEq] at hComp
 
 /-- Absolute value preserves definability with real parameters. -/
@@ -232,8 +232,8 @@ lemma definableAbs {ι : Type*} {f : (ι → ℝ) → ℝ}
   have hEq : (fun x ↦ if f x < 0 then -f x else f x) = (fun x ↦ |f x|) := by
     funext x
     by_cases hx : f x < 0
-    · rw [if_pos hx, abs_of_neg hx]
-    · rw [if_neg hx, abs_of_nonneg (le_of_not_gt hx)]
+    · rw [ite_eq_left hx, abs_of_neg hx]
+    · rw [ite_eq_right hx, abs_of_nonneg (le_of_not_gt hx)]
   rwa [hEq] at hAbs
 
 /-- Finite sums of definable coordinate functions are definable. -/
@@ -353,14 +353,14 @@ private lemma definableShiftedSumGraph {ι : Type*} [Finite ι]
     fun _ ↦ Set.DefinableFun.proj language
   have hL := definableFiniteValue hF hx (Set.DefinableFun.proj language (i := Sum.inr left))
   have hR := definableFiniteValue hG hx (Set.DefinableFun.proj language (i := Sum.inr right))
-  have hEq := (Set.DefinableFun.proj language (i := Sum.inl (none : Option ι))).setOf_eq
+  have hEq := (Set.DefinableFun.proj language (i := Sum.inl (none : Option ι))).ofPred_eq
     (definableAdd (definableAdd (Set.DefinableFun.proj language (i := Sum.inr left))
       (hShift.comp hx)) (Set.DefinableFun.proj language (i := Sum.inr right)))
   have hProject := (hL.inter (hR.inter hEq)).exists_of_finite
   convert hProject using 1
   ext w
   rw [Function.mem_finiteGraph, hK]
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, x, Sum.elim_inl, Sum.elim_inr]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, x, Sum.elim_inl, Sum.elim_inr]
   constructor
   · rintro ⟨a, b, hA, hB, hSum⟩
     exact ⟨fun i ↦ if i then b else a, hA, hB, hSum⟩
@@ -389,7 +389,7 @@ lemma definableImplies {ι : Type*} {P Q : (ι → ℝ) → Prop}
   classical
   convert hP.compl.union hQ using 1
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff, imp_iff_not_or]
+  simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_compl_iff, imp_iff_not_or]
 
 /-- Definability is closed under conjunction of predicates. -/
 lemma definableAnd {ι : Type*} {P Q : (ι → ℝ) → Prop}
@@ -404,7 +404,7 @@ lemma definableForallTuple {ι κ : Type*} [Finite κ] {P : (ι → ℝ) → (κ
     (h : (Set.univ : Set ℝ).Definable language {w | P (w ∘ Sum.inl) (w ∘ Sum.inr)}) :
     (Set.univ : Set ℝ).Definable language {x | ∀ u, P x u} := by
   -- Eliminate the right-hand block of coordinates.
-  simpa only [Set.mem_setOf_eq, Sum.elim_comp_inl, Sum.elim_comp_inr] using h.forall_of_finite
+  simpa only [Set.mem_ofPred_eq, Sum.elim_comp_inl, Sum.elim_comp_inr] using h.forall_of_finite
 
 /-- Existential quantification over one real preserves definability. -/
 lemma definableExistsReal {ι : Type*} {P : (ι → ℝ) → ℝ → Prop}
@@ -413,7 +413,7 @@ lemma definableExistsReal {ι : Type*} {P : (ι → ℝ) → ℝ → Prop}
   -- A one-coordinate tuple supplies the real witness and conversely.
   convert h.exists_of_finite using 1
   ext x
-  simp only [Set.mem_setOf_eq, Sum.elim_comp_inl, Sum.elim_inr]
+  simp only [Set.mem_ofPred_eq, Sum.elim_comp_inl, Sum.elim_inr]
   exact ⟨fun ⟨r, hr⟩ ↦ ⟨fun _ ↦ r, hr⟩, fun ⟨u, hu⟩ ↦ ⟨u (), hu⟩⟩
 
 /-- Universal quantification over one real preserves definability. -/
@@ -423,7 +423,7 @@ lemma definableForallReal {ι : Type*} {P : (ι → ℝ) → ℝ → Prop}
   -- Test all one-coordinate tuples to test all real values.
   convert h.forall_of_finite using 1
   ext x
-  simp only [Set.mem_setOf_eq, Sum.elim_comp_inl, Sum.elim_inr]
+  simp only [Set.mem_ofPred_eq, Sum.elim_comp_inl, Sum.elim_inr]
   exact ⟨fun hx u ↦ hx (u ()), fun hx r ↦ hx (fun _ ↦ r)⟩
 
 /-- The Euclidean norm of a definable coordinate map is definable. -/

@@ -43,12 +43,12 @@ end AlphaPow
 /-- The closed-form cycle piece `f⁻¹(Im(α^r))` inside the initial page object. -/
 @[stacks 011T]
 abbrev cyclesSubobject (X : ExactCouple C) (r : ℕ) : Subobject X.E :=
-  (Subobject.pullback X.f).obj (imageSubobject (X.alphaPow r))
+  (Subobject.pullback X.f).obj (imageSubobject (X.alphaPow r).asHom)
 
 /-- The closed-form boundary piece `g(Ker(α^r))` inside the initial page object. -/
 @[stacks 011T]
 abbrev boundariesSubobject (X : ExactCouple C) (r : ℕ) : Subobject X.E :=
-  imageSubobject ((kernelSubobject (X.alphaPow r)).arrow ≫ X.g)
+  imageSubobject ((kernelSubobject (X.alphaPow r).asHom).arrow ≫ X.g)
 
 namespace Derived.Page
 

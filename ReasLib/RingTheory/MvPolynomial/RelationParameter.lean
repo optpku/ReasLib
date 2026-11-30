@@ -31,9 +31,8 @@ abbrev CoefficientAlgebra
     (f : Fin m → MvPolynomial (Fin n) C) (Ω : Finset (Fin n →₀ ℕ)) :=
   (MvPolynomial (Fin K × Fin m × Ω) C) ⧸
     Ideal.span (Set.range fun p : Fin K × (Fin n →₀ ℕ) ↦
-      MvPolynomial.coeff p.2
-        (∑ j, (∑ I : Ω, MvPolynomial.monomial I.1
-          (MvPolynomial.X (p.1, j, I))) * MvPolynomial.map MvPolynomial.C (f j)))
+      (∑ j, (∑ I : Ω, MvPolynomial.monomial I.1
+        (MvPolynomial.X (p.1, j, I))) * MvPolynomial.map MvPolynomial.C (f j)).coeff p.2)
 
 /-- The universal polynomial whose coefficients are the parameters for the `k`-th relation
 at the equation index `j`. -/

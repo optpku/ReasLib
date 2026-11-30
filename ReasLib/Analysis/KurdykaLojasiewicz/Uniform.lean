@@ -95,7 +95,7 @@ theorem IsCompact.exists_uniform_kl_inequality_ereal {X : Type*} [PseudoMetricSp
   have hR (y : X) (b : ℝ) (hb : F y = (b:EReal)) : R y = b := by
     have hfinite : ∃ c : ℝ, F y = (c:EReal) := ⟨b,hb⟩
     dsimp only [R]
-    rw [dif_pos hfinite]
+    rw [dite_eq_left hfinite]
     exact EReal.coe_injective ((Classical.choose_spec hfinite).symm.trans hb)
   have hfinite_of_gt (y : X) (hy : ℓ < R y) : F y = (R y:EReal) := by
     by_cases h : ∃ b : ℝ, F y = (b:EReal)
@@ -113,7 +113,7 @@ theorem IsCompact.exists_uniform_kl_inequality_ereal {X : Type*} [PseudoMetricSp
   obtain ⟨u,hu,_⟩ := Metric.mem_thickening_iff.mp hy
   have huval : R u = ℓ := hR u ℓ (hlevel u hu)
   have hyval : R y = b := hR y b hb
-  have hh := hineq u hu y ⟨hy,by simpa only [mem_setOf_eq,huval,hyval] using hband⟩
+  have hh := hineq u hu y ⟨hy,by simpa only [mem_ofPred_eq,huval,hyval] using hband⟩
   simpa only [huval,hyval] using hh
 
 /- Compact uniformization preserves a common square-root exponent while
@@ -179,7 +179,7 @@ theorem IsCompact.exists_uniform_sqrt_kl_inequality_ereal {X : Type*} [PseudoMet
   have hR (y : X) (b : ℝ) (hb : F y=(b:EReal)) : R y=b := by
     have hh : ∃ c : ℝ, F y=(c:EReal) := ⟨b,hb⟩
     dsimp only [R]
-    rw [dif_pos hh]
+    rw [dite_eq_left hh]
     exact EReal.coe_injective ((Classical.choose_spec hh).symm.trans hb)
   have hfinite (y : X) (hy : ℓ < R y) : F y=(R y:EReal) := by
     by_cases h : ∃ b : ℝ, F y=(b:EReal)

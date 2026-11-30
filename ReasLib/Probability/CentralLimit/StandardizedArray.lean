@@ -387,7 +387,9 @@ theorem satisfiesLyapunovCondition_standardized
     have hentry_zero : ∀ n i, A.entry n i =ᵐ[P] 0 := by
       intro n i
       filter_upwards [hYi_ae_zero i.1] with ω hω
-      simp [A, standardized_apply, hω]
+      change Y i.1 ω = 0 at hω
+      change Y i.1 ω / Real.sqrt (n + 1 : ℝ) = 0
+      rw [hω, zero_div]
     have hlyap_zero : ∀ n, A.lyapunovFunction P δ n = 0 := by
       intro n
       have hnumerator_zero :

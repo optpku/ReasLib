@@ -179,7 +179,7 @@ theorem primal_feasible_region_eq_implicit_and_remaining_subsystems
   intro x
   constructor
   · intro hx
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · intro i
       simpa [implicit_equality_mulVec_apply, implicit_equality_rhs_apply] using
@@ -188,7 +188,7 @@ theorem primal_feasible_region_eq_implicit_and_remaining_subsystems
       simpa [remaining_inequality_mulVec_apply, remaining_inequality_rhs_apply] using
         hx i.1
   · intro hx
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     change A *ᵥ x ≤ b
     intro i
     by_cases hi : i ∈ implicit_equality_indices A b
@@ -210,7 +210,7 @@ theorem primal_feasible_region_eq_implicit_eq_and_remaining_subsystems
   intro x
   constructor
   · intro hx
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · funext i
       rw [implicit_equality_mulVec_apply, implicit_equality_rhs_apply]
@@ -220,12 +220,12 @@ theorem primal_feasible_region_eq_implicit_eq_and_remaining_subsystems
       simpa [remaining_inequality_mulVec_apply, remaining_inequality_rhs_apply] using
         hx i.1
   · intro hx
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     have hx' :
         x ∈ {x : Fin n → ℝ |
           implicit_equality_matrix A b *ᵥ x ≤ implicit_equality_rhs A b ∧
           remaining_inequality_matrix A b *ᵥ x ≤ remaining_inequality_rhs A b} := by
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       constructor
       · intro i
         exact le_of_eq <| by simpa using congrArg (fun f ↦ f i) hx.1

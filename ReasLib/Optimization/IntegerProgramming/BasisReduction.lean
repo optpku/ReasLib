@@ -957,7 +957,7 @@ theorem IsReducedBasis.prod_norm_le_rpow_mul_abs_det [FiniteDimensional ℝ E]
     (∏ j, ‖b j‖) ≤ Real.rpow 2 (((n : ℝ) * (n - 1)) / 4) * |e.toBasis.det b| := by
   calc
     (∏ j, ‖b j‖) ≤ ∏ j : Fin n, Real.rpow 2 ((j : ℝ) / 2) * ‖gramSchmidtBasis b j‖ :=
-      Finset.prod_le_prod (fun j _ ↦ norm_nonneg (b j))
+      Finset.prod_le_prod₀ (fun j _ ↦ norm_nonneg (b j))
         (fun j _ ↦ hb.norm_le_rpow_two_mul_gramSchmidt_norm b j)
     _ = _ := by
       have hprod : (∏ j : Fin n, Real.rpow 2 ((j : ℝ) / 2)) =

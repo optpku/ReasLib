@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Data.Set.Defs

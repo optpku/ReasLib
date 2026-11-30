@@ -15,7 +15,7 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Algebra.Order.Field.Basic
-public import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 public import Mathlib.Data.Int.Cast.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -150,7 +150,7 @@ public lemma geometric_prefix_bound_of_halving_count
       have hcount := halvingCount_succ (a := a) m
       by_cases hhalf : a (m + 1) ≤ a m / 2
       · -- A halving step adds one more factor `1 / 2`.
-        rw [hcount, if_pos hhalf]
+        rw [hcount, ite_eq_left hhalf]
         calc
           a (m + 1) ≤ a m / 2 := hhalf
           _ ≤ (((1 / 2 : ℝ) ^ halvingCount a m) * a 0) / 2 := by
@@ -159,7 +159,7 @@ public lemma geometric_prefix_bound_of_halving_count
             rw [div_eq_mul_inv, show (2 : ℝ)⁻¹ = (1 / 2 : ℝ) by norm_num, pow_succ]
             ring
       · -- Otherwise the halving count is unchanged, and monotonicity controls the last step.
-        rw [hcount, if_neg hhalf]
+        rw [hcount, ite_eq_right hhalf]
         calc
           a (m + 1) ≤ a m := ha_anti (Nat.le_succ m)
           _ ≤ ((1 / 2 : ℝ) ^ halvingCount a m) * a 0 := ih
@@ -185,7 +185,7 @@ public lemma reciprocal_prefix_bound_of_strict_half_ratio_count
         have hinc :=
           reciprocal_increment_ge_one_div_two_gamma_of_strict_half_ratio
             hγ hstep m hm_prev_pos hm_pos hstrict
-        rw [hcount, if_pos hstrict]
+        rw [hcount, ite_eq_left hstrict]
         have hcast :
             ((strictHalfRatioCount a m + 1 : ℕ) : ℝ) / (2 * γ) =
               (strictHalfRatioCount a m : ℝ) / (2 * γ) + 1 / (2 * γ) := by
@@ -193,7 +193,7 @@ public lemma reciprocal_prefix_bound_of_strict_half_ratio_count
         rw [hcast]
         linarith
       · -- Without a strict half-ratio step, the count stays fixed and reciprocals still increase.
-        rw [hcount, if_neg hstrict]
+        rw [hcount, ite_eq_right hstrict]
         have hprefix := ih hm_prev_pos
         have hrecip_mono : 1 / a m ≤ 1 / a (m + 1) := by
           exact one_div_le_one_div_of_le hm_pos (ha_anti (Nat.le_succ m))

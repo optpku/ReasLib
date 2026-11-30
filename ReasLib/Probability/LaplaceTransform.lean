@@ -79,7 +79,7 @@ private lemma continuous_compactifyOrthant : Continuous (compactifyOrthant (d :=
 private lemma measurable_recoverOrthant : Measurable (recoverOrthant (d := d)) := by
   let g : OrthantCube d → Fin d → ℝ := fun y i ↦ -Real.log (y i)
   have hg : Measurable g := by
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact Real.measurable_log.neg.comp (measurable_pi_apply i).subtype_val
   change Measurable (WithLp.toLp 2 ∘ g)
   exact (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurable.comp hg

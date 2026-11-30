@@ -137,7 +137,7 @@ private theorem irreducible_X_pow_sub_X_sub_C_zmod (p : ℕ) [Fact p.Prime] (a :
 over `ZMod p` for infinitely many primes `p`. -/
 theorem exists_intEvalXPowMod_irreducible_infinite :
     ∃ f : ℤ[X][Y], {p : ℕ | p.Prime ∧ Irreducible (intEvalXPowMod p f)}.Infinite := by
-  refine ⟨C X, Nat.infinite_setOf_prime.mono ?_⟩
+  refine ⟨C X, Nat.infinite_setOfPred_prime.mono ?_⟩
   intro p hp
   letI : Fact p.Prime := ⟨hp⟩
   exact ⟨hp, by simpa [intEvalXPowMod, evalXPowRingHom_X] using
@@ -147,7 +147,7 @@ theorem exists_intEvalXPowMod_irreducible_infinite :
 over `ZMod p` for infinitely many primes `p`. -/
 theorem ySubXSucc_intEvalXPowMod_irreducible_infinite :
     {p : ℕ | p.Prime ∧ Irreducible (intEvalXPowMod p ySubXSucc)}.Infinite := by
-  apply Nat.infinite_setOf_prime.mono
+  apply Nat.infinite_setOfPred_prime.mono
   intro p hp
   letI : Fact p.Prime := ⟨hp⟩
   refine ⟨hp, ?_⟩
@@ -178,26 +178,23 @@ theorem ySqSubXSqAddOne_intEvalXPowMod_irreducible_infinite :
         rw [natDegree_sub_eq_left_of_natDegree_lt (by simpa using hp.one_lt)]
         simpa using hp.pos
     have hcomp : Irreducible (F.comp (X ^ 2)) := by
-      apply irreducible_comp hm (monic_X_pow 2) hirr
-      intro E _ _ x hx
+      letI : Fact (Irreducible F) := ⟨hirr⟩
+      refine irreducible_comp hirr ?_
       simp only [Polynomial.map_pow, map_X]
       apply (X_pow_sub_C_irreducible_iff_of_prime Nat.prime_two).mpr
       intro y hy
-      have hxint : IsIntegral (ZMod p) x :=
-        minpoly.ne_zero_iff.mp (by rw [hx]; exact hirr.ne_zero)
-      let pb := IntermediateField.adjoin.powerBasis hxint
-      have hn : Algebra.norm (ZMod p) (IntermediateField.AdjoinSimple.gen (ZMod p) x) = -1 := by
-        have hn := Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly pb
+      have hn : Algebra.norm (ZMod p) (AdjoinRoot.root F) = -1 := by
         have hpodd : Odd p := Nat.odd_iff.mpr (by omega)
-        simp only [pb, IntermediateField.adjoin.powerBasis_gen,
-          IntermediateField.adjoin.powerBasis_dim, IntermediateField.minpoly_gen, hx,
-          hd] at hn
-        simpa [F, hp.ne_zero, Ne.symm hp.ne_zero, hpodd.neg_one_pow] using hn
+        rw [← AdjoinRoot.powerBasis_gen hirr.ne_zero,
+          Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly,
+          AdjoinRoot.minpoly_powerBasis_gen_of_monic hm hirr.ne_zero,
+          AdjoinRoot.powerBasis_dim, hd]
+        simp [F, hp.ne_zero, Ne.symm hp.ne_zero, hpodd.neg_one_pow]
       have hs : Algebra.norm (ZMod p) y ^ 2 = -1 := by
         rw [← map_pow, hy, hn]
       exact ZMod.mod_four_ne_three_of_sq_eq_neg_one hs hp3
     simpa [F, ← pow_mul, Nat.mul_comm] using hcomp
-  have hinf := Nat.infinite_setOf_prime_and_modEq (q := 4) (a := 3)
+  have hinf := Nat.infinite_setOfPred_prime_and_modEq (q := 4) (a := 3)
     (by decide) (by decide)
   apply hinf.mono
   intro p hp

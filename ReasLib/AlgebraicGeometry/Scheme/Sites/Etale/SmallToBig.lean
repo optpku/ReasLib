@@ -37,14 +37,15 @@ variable {S T : Scheme.{u}}
 private noncomputable def pullbackRelocalizationIso (f : T ⟶ S) :
     relocalizationFunctor (𝟙 S) ⋙ Big.pullback f ≅
       smallEtalePullback f ⋙ relocalizationFunctor (𝟙 T) :=
-  Functor.associator (MorphismProperty.Over.forget @Etale ⊤ S)
-      (Over.map (𝟙 S)) (Big.pullback f) ≪≫
-    Functor.isoWhiskerLeft (MorphismProperty.Over.forget @Etale ⊤ S)
+  let forget (X : Scheme.{u}) := Scheme.Etale.forget X
+  Functor.associator (forget S) (Over.map (𝟙 S)) (Big.pullback f) ≪≫
+    Functor.isoWhiskerLeft (forget S)
       (Functor.isoWhiskerRight (Over.mapId S) (Big.pullback f) ≪≫
         Functor.leftUnitor (Big.pullback f)) ≪≫
-    (MorphismProperty.Over.pullbackCompForgetIso (P := @Etale) (Q := ⊤) f).symm ≪≫
+    (show forget S ⋙ Big.pullback f ≅ smallEtalePullback f ⋙ forget T from
+      Iso.refl _) ≪≫
     Functor.isoWhiskerLeft (smallEtalePullback f)
-      ((Functor.rightUnitor (MorphismProperty.Over.forget @Etale ⊤ T)).symm ≪≫
-        Functor.isoWhiskerLeft (MorphismProperty.Over.forget @Etale ⊤ T) (Over.mapId T).symm)
+      ((Functor.rightUnitor (forget T)).symm ≪≫
+        Functor.isoWhiskerLeft (forget T) (Over.mapId T).symm)
 
 end AlgebraicGeometry.Scheme.Etale.SmallToBig

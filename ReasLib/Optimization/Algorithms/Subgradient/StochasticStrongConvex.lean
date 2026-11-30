@@ -1796,7 +1796,7 @@ lemma averageGap_le_weightedExpectedGaps
   have hweighted_int : Integrable weightedGap μ := by
     -- The weighted iterate-gap process is integrable termwise along the finite prefix.
     simpa [weightedGap] using
-      (integrable_finset_sum (s := Finset.range (k + 1)) fun n hn ↦
+      (integrable_finsetSum (s := Finset.range (k + 1)) fun n hn ↦
         (integrableIterateObjectiveGap
           (h_problem := h_problem) (g := g) (t := t) (x0 := x0)
           h_strong hσ h_oracle hxStar n).const_mul (α[k](n)))
@@ -1839,7 +1839,7 @@ lemma averageGap_le_weightedExpectedGaps
         Finset.sum (Finset.range (k + 1))
           (fun n ↦ α[k](n) * (μ[fun ω ↦ (f ((ambientIterate h_problem g t x0 n) ω)).toReal] - fOpt)) := by
     -- Exchange the finite sum and the expectation, then rewrite each term as an expected gap.
-    rw [MeasureTheory.integral_finset_sum]
+    rw [integral_finsetSum]
     · refine Finset.sum_congr rfl ?_
       intro n hn
       rw [integral_const_mul]

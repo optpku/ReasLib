@@ -43,8 +43,10 @@ structure GradedModuleSheaf (𝒜 : GradedAlgebraSheaf 𝒪 ι) where
   obj : ι → SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)
   /-- The degreewise right action on local sections. -/
   smul (n m : ι) (U : Cᵒᵖ) :
-      (obj n).val.obj U →ₗ[𝒪.obj.obj U]
-        (𝒜 m).val.obj U →ₗ[𝒪.obj.obj U] (obj (n + m)).val.obj U
+      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+        inferInstanceAs (CommRing (𝒪.obj.obj U))
+      (obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+        (𝒜 m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (obj (n + m)).val.obj U
   /-- The action maps commute with restriction. -/
   map_smul {n m : ι} {U V : Cᵒᵖ} (f : U ⟶ V)
       (x : (obj n).val.obj U) (a : (𝒜 m).val.obj U) :

@@ -58,7 +58,7 @@ theorem hessianBounds_lower_le_upper
   obtain ⟨v, hv⟩ : ∃ v : E, v ≠ 0 := exists_ne (0 : E)
   have hOrder : m • (1 : E →L[ℝ] E) ≤ M • (1 : E →L[ℝ] E) := by
     exact hBounds.at 0 |>.lower.trans (hBounds.at 0).upper
-  have hQuadratic := (ContinuousLinearMap.le_def _ _).mp hOrder |>.inner_nonneg_left v
+  have hQuadratic := ContinuousLinearMap.le_def.mp hOrder |>.inner_nonneg_left v
   have hScalar : m * ‖v‖ ^ 2 ≤ M * ‖v‖ ^ 2 := by
     have hNonnegative : 0 ≤ M * ‖v‖ ^ 2 - m * ‖v‖ ^ 2 := by
       simpa only [sub_apply, smul_apply, one_apply_eq_self, inner_sub_left,

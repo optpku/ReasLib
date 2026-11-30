@@ -32,16 +32,16 @@ private lemma nonselfSupports_convexHull {p n : ZMod N → E}
     intro w hw
     rcases hw with rfl | ⟨j, rfl⟩
     · have origin_support := (nonselfSupports_iff.mp supports i).1
-      simpa only [H, Set.mem_setOf_eq, inner_zero_right, sub_zero,
+      simpa only [H, Set.mem_ofPred_eq, inner_zero_right, sub_zero,
         inner_sub_right, sub_nonneg] using origin_support
     · by_cases hji : j = i
       · subst j
-        simp only [H, Set.mem_setOf_eq, le_refl]
+        simp only [H, Set.mem_ofPred_eq, le_refl]
       · have vertex_support := (nonselfSupports_iff.mp supports i).2 j hji
-        simpa only [H, Set.mem_setOf_eq, inner_sub_right, sub_nonneg] using vertex_support
+        simpa only [H, Set.mem_ofPred_eq, inner_sub_right, sub_nonneg] using vertex_support
   have convex_H : Convex ℝ H := by
     intro x hx y hy a b ha hb hab
-    simp only [H, Set.mem_setOf_eq, inner_add_right, inner_smul_right] at hx hy ⊢
+    simp only [H, Set.mem_ofPred_eq, inner_add_right, inner_smul_right] at hx hy ⊢
     calc
       a * inner ℝ (n i) x + b * inner ℝ (n i) y ≤
           a * inner ℝ (n i) (p i) + b * inner ℝ (n i) (p i) :=
@@ -50,7 +50,7 @@ private lemma nonselfSupports_convexHull {p n : ZMod N → E}
   -- Minimality of the convex hull now places every feasible comparison point
   -- in the same supporting half-space.
   have hzH : z ∈ H := convexHull_min generators_mem convex_H hz
-  simpa only [H, Set.mem_setOf_eq, inner_sub_right, sub_nonneg] using hzH
+  simpa only [H, Set.mem_ofPred_eq, inner_sub_right, sub_nonneg] using hzH
 
 /-- The two supported projection steps simultaneously give the prescribed
 trajectory and uniqueness of both block updates. -/

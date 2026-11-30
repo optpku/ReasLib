@@ -2517,7 +2517,7 @@ theorem exists_extension_of_objective
     · simp [hiC]
     · intro j hj hji
       have hjC : j ∉ C := (Finset.mem_sdiff.mp hj).2
-      simp only [dif_neg hjC, if_neg hji]
+      simp only [dite_eq_right hjC, ite_eq_right hji]
   have htotalY : (∑ j : Fin n, y j) = C.sum y + (Finset.univ \ C).sum y := by
     have hsplit := Finset.sum_sdiff (Finset.subset_univ C) (f := y)
     linarith

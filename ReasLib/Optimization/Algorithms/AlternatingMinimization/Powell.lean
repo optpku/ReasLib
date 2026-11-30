@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
 public import ReasLib.Order.Minimizer.EReal
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Algebra.Order.Group.PosPart
 import Mathlib.Tactic.FinCases

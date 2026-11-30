@@ -125,7 +125,7 @@ private lemma compactClusterSet {X : Type*} [TopologicalSpace X] [R1Space X]
   -- A cluster point in K supplies nonemptiness; closedness gives compactness of the cluster set.
   intro Ω
   obtain ⟨x, _, hx⟩ := hK.exists_mapClusterPt_of_frequently hmem.frequently
-  have hclosed : IsClosed Ω := isClosed_setOf_clusterPt (f := Filter.map z Filter.atTop)
+  have hclosed : IsClosed Ω := isClosed_setOfPred_clusterPt (f := Filter.map z Filter.atTop)
   have hΩ : Ω ⊆ closure K :=
     fun _ hy ↦ (hy : MapClusterPt _ atTop z).mem_closure_of_mem K (mem_map.mpr hmem)
   refine ⟨⟨x, hx⟩, hK.closure.of_isClosed_subset hclosed hΩ, ?_⟩

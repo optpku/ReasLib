@@ -20,7 +20,7 @@ private lemma not_affineIndependent_subtype_val_of_encard_eq [FiniteDimensional 
   have hcard_enat : (Fintype.card T : ℕ∞) = finrank 𝕜 E + 2 := by
     rw [Set.coe_fintypeCard]
     exact hT
-  have hcard : Fintype.card T = finrank 𝕜 E + 2 := ENat.coe_inj.mp hcard_enat
+  have hcard : Fintype.card T = finrank 𝕜 E + 2 := ENat.natCast_inj.mp hcard_enat
   rw [← finrank_vectorSpan_le_iff_not_affineIndependent 𝕜 (Subtype.val : T → E) hcard]
   exact Submodule.finrank_le _
 
@@ -29,7 +29,7 @@ variable [LinearOrder 𝕜]
 private lemma subtype_val_image_union_compl_eq {α : Type*} (T : Set α) (I : Set T) :
     (Subtype.val '' I) ∪ (Subtype.val '' Iᶜ) = T := by
   rw [Set.image_union_image_compl_eq_range (Subtype.val : T → α),
-    Subtype.range_coe_subtype, Set.setOf_mem_eq]
+    Subtype.range_coe_subtype, ofPred_mem_eq]
 
 private lemma exists_partition_of_subset_image_partition
     {S T : Set E} (hTS : T ⊆ S) (I : Set T)
@@ -61,7 +61,7 @@ private lemma exists_partition_of_subset_image_partition
           = ((Subtype.val '' I) ∪ (Subtype.val '' Iᶜ)) ∪ (S \ T) := by
               rw [union_assoc]
       _ = T ∪ (S \ T) := by rw [subtype_val_image_union_compl_eq]
-      _ = S := by simpa [union_comm] using union_diff_cancel hTS
+      _ = S := by simpa [union_comm] using union_sdiff_cancel hTS
   · refine hI.mono ?_
     intro x hx
     exact ⟨hx.1, convexHull_mono (subset_union_left : (Subtype.val '' Iᶜ) ⊆

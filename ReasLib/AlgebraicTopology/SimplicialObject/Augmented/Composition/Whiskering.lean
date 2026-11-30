@@ -164,6 +164,13 @@ abbrev postcompose (G : C ⥤ B)
       right := 𝟭 C
       hom := ε }
 
+private theorem normalizePoint_comp {D : Type*} [Category* D]
+    {P₀ P₁ P₂ Q₀ Q₁ Q₂ : D} (e₀ : P₀ ≅ Q₀) (e₁ : P₁ ≅ Q₁) (e₂ : P₂ ≅ Q₂)
+    (f : P₀ ⟶ P₁) (g : P₁ ⟶ P₂) :
+    e₀.inv ≫ (f ≫ g) ≫ e₂.hom =
+      (e₀.inv ≫ f ≫ e₁.hom) ≫ e₁.inv ≫ g ≫ e₂.hom := by
+  simp only [Category.assoc, Iso.hom_inv_id_assoc]
+
 namespace precompose
 
 /-- Extract the normalized point map from a morphism between precomposed augmentations. -/
@@ -188,7 +195,8 @@ theorem point_comp {X : SimplicialObject (C ⥤ C)}
     (f : precompose F₀ ε ⟶ precompose F₁ ε)
     (g : precompose F₁ ε ⟶ precompose F₂ ε) :
     point (f ≫ g) = point f ≫ point g := by
-  simp [point, Category.assoc]
+  exact normalizePoint_comp (Functor.rightUnitor F₀) (Functor.rightUnitor F₁)
+    (Functor.rightUnitor F₂) f.right g.right
 
 /-- Change the functor on the left of an augmented simplicial endofunctor. -/
 @[stacks 0G5R "map induced by changing a precomposition functor"]
@@ -251,7 +259,8 @@ theorem point_comp {X : SimplicialObject (C ⥤ C)}
     (f : postcompose G₀ ε ⟶ postcompose G₁ ε)
     (g : postcompose G₁ ε ⟶ postcompose G₂ ε) :
     point (f ≫ g) = point f ≫ point g := by
-  simp [point, Category.assoc]
+  exact normalizePoint_comp (Functor.leftUnitor G₀) (Functor.leftUnitor G₁)
+    (Functor.leftUnitor G₂) f.right g.right
 
 /-- Change the functor on the right of an augmented simplicial endofunctor. -/
 @[stacks 0G5R "map induced by changing a postcomposition functor"]
@@ -351,6 +360,7 @@ theorem point_id {X : SimplicialObject (C ⥤ C)}
     (F : A ⥤ C) (G : C ⥤ B) :
     point (𝟙 (whisker F G ε)) = 𝟙 (F ⋙ G) := by
   simp [point]
+  exact (pointIso F G ε).inv_hom_id
 
 /-- Normalized two-sided points preserve composition. -/
 @[simp, stacks 0G5R "normalized two-sided whiskering preserves composition"]
@@ -360,7 +370,8 @@ theorem point_comp {X : SimplicialObject (C ⥤ C)}
     (f : whisker F₀ G₀ ε ⟶ whisker F₁ G₁ ε)
     (g : whisker F₁ G₁ ε ⟶ whisker F₂ G₂ ε) :
     point (f ≫ g) = point f ≫ point g := by
-  simp [point, Category.assoc]
+  exact normalizePoint_comp (pointIso F₀ G₀ ε) (pointIso F₁ G₁ ε)
+    (pointIso F₂ G₂ ε) f.right g.right
 
 end whisker
 

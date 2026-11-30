@@ -84,10 +84,17 @@ variable {X : CochainComplex 𝒜 ℤ}
 noncomputable def homotopyAddEquiv (P : ProjectiveResolution X) (Y : CochainComplex 𝒜 ℤ)
     (i : ℤ) :
     (Q.obj P ⟶ Q.obj (Y⟦i⟧)) ≃+ ((KQ).obj P ⟶ (KQ).obj (Y⟦i⟧)) :=
-  (AddEquiv.ofBijective
-      (Qh.mapAddHom : ((KQ).obj P ⟶ (KQ).obj (Y⟦i⟧)) →+ _)
-      (IsKProjective.Qh_map_bijective (P : CochainComplex 𝒜 ℤ)
-        ((KQ).obj (Y⟦i⟧)))).symm
+  by
+    let comparison := (DerivedCategory.quotientCompQhIso 𝒜).symm
+    let transport : (Q.obj P ⟶ Q.obj (Y⟦i⟧)) ≃+
+        (DerivedCategory.Qh.obj ((KQ).obj P) ⟶ DerivedCategory.Qh.obj ((KQ).obj (Y⟦i⟧))) :=
+      { toEquiv := Iso.homCongr (comparison.app (P : CochainComplex 𝒜 ℤ))
+          (comparison.app (Y⟦i⟧))
+        map_add' := by
+          intro f g
+          simp only [Iso.homCongr, Preadditive.comp_add, Preadditive.add_comp] }
+    exact transport.trans
+      (IsKProjective.homAddEquiv (P : CochainComplex 𝒜 ℤ) ((KQ).obj (Y⟦i⟧))).symm
 
 end ProjectiveResolution
 

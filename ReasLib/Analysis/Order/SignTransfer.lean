@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 
@@ -70,22 +70,22 @@ private lemma intervalSignTransfer {a b c d : ℝ} (hab : a < b) (hcd : c < d)
   obtain ⟨r, hrmono, hrmap⟩ := affineIntervalMap hb' hd
   let f : ℝ → ℝ := fun x ↦ if x < 0 then l x else if 0 < x then r x else 0
   have hneg (x : ℝ) (hx : x ∈ Ioo a b) (hn : x < 0) : f x ∈ Ioo c 0 := by
-    simpa only [f, if_pos hn] using hlmap (x := x) ⟨hx.1, hn⟩
+    simpa only [f, ite_eq_left hn] using hlmap (x := x) ⟨hx.1, hn⟩
   have hpos (x : ℝ) (hx : x ∈ Ioo a b) (hp : 0 < x) : f x ∈ Ioo 0 d := by
-    simpa only [f, if_neg hp.not_gt, if_pos hp] using hrmap (x := x) ⟨hp, hx.2⟩
+    simpa only [f, ite_eq_right hp.not_gt, ite_eq_left hp] using hrmap (x := x) ⟨hp, hx.2⟩
   have hz : f 0 = 0 := by simp only [f, lt_irrefl, ite_false]
   refine ⟨f, ?_, ?_, ?_⟩
   · intro x hx y hy hxy
     rcases lt_trichotomy y 0 with hyn | rfl | hyp
-    · simpa only [f, if_pos hyn, if_pos (hxy.trans hyn)] using hlmono hxy
+    · simpa only [f, ite_eq_left hyn, ite_eq_left (hxy.trans hyn)] using hlmono hxy
     · rw [hz]
       exact (hneg x hx hxy).2
     rcases lt_trichotomy x 0 with hxn | rfl | hxp
     · exact (hneg x hx hxn).2.trans (hpos y hy hyp).1
     · rw [hz]
       exact (hpos y hy hyp).1
-    · simpa only [f, if_neg hxp.not_gt, if_neg hyp.not_gt, if_pos hxp,
-        if_pos hyp] using hrmono hxy
+    · simpa only [f, ite_eq_right hxp.not_gt, ite_eq_right hyp.not_gt, ite_eq_left hxp,
+        ite_eq_left hyp] using hrmono hxy
   · intro x hx
     rcases lt_trichotomy x 0 with hn | rfl | hp
     · exact ⟨(hneg x hx hn).1, (hneg x hx hn).2.trans hd⟩
@@ -119,7 +119,7 @@ private lemma increasingGapSignTransfer {f g : ℝ → ℝ} {a b c d : ℝ}
     rwa [← hg.image_Ioo_of_strictMonoOn hcd.le hmg] at hm
   let k (x : ℝ) := if hx : x ∈ Ioo a b then (he x hx).choose else 0
   have hk (x : ℝ) (hx : x ∈ Ioo a b) : k x ∈ Ioo c d ∧ g (k x) = j (f x) := by
-    simpa only [k, dif_pos hx] using (he x hx).choose_spec
+    simpa only [k, dite_eq_left hx] using (he x hx).choose_spec
   refine ⟨k, ?_, fun x hx ↦ (hk x hx).1, fun x hx ↦ ?_⟩
   · intro x hx y hy hxy
     -- A strict inequality of the matched values gives the corresponding input order.

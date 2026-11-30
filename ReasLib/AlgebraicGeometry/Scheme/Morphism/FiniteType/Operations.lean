@@ -62,7 +62,8 @@ theorem FiniteType.pullback_fst
     {X S S' : Scheme.{u}} (f : X ⟶ S) {g : S' ⟶ S}
     (hg : FiniteType g) :
     FiniteType (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g hg
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @FiniteType)
+    (IsPullback.of_hasPullback f g).flip hg
 
 /-- Pulling a finite-type right morphism back along an arbitrary morphism gives a finite-type
 left projection. -/
@@ -78,7 +79,8 @@ theorem FiniteType.pullback_snd
     {X S S' : Scheme.{u}} {f : X ⟶ S}
     (hf : FiniteType f) (g : S' ⟶ S) :
     FiniteType (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @FiniteType)
+    (IsPullback.of_hasPullback f g) hf
 
 /-- The pullback projection obtained by base changing a finite-type morphism is finite type. -/
 @[stacks 01T4, instance]
@@ -97,6 +99,7 @@ theorem pullback_snd
     {X S S' : Scheme.{u}} {f : X ⟶ S}
     (hf : LocallyOfFiniteType f) (g : S' ⟶ S) :
     LocallyOfFiniteType (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @LocallyOfFiniteType)
+    (IsPullback.of_hasPullback f g) hf
 
 end AlgebraicGeometry.LocallyOfFiniteType

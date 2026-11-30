@@ -361,13 +361,9 @@ def diagonalImageToSymmetricSquare (k : Type u) [Field k] [CharP k 2] :
 /-- The structure morphism of `W` is smooth. -/
 instance instSmooth_squareToBase (k : Type u) [Field k] : Smooth (squareToBase k) :=
   by
-  have : Smooth (planeHom k) := by
-    rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Smooth)
-      (AffineSpace.SpecIso (ULift.{u} (Fin 2)) (.of k)).inv,
-      AffineSpace.SpecIso_inv_over, HasRingHomProperty.Spec_iff (P := @Smooth)]
-    change RingHom.Smooth (algebraMap k (MvPolynomial (ULift.{u} (Fin 2)) k))
-    rw [RingHom.smooth_algebraMap]
-    exact ⟨inferInstance, inferInstance⟩
+  letI : Smooth (planeHom k) := by
+    change Smooth (𝔸(ULift.{u} (Fin 2); Spec (.of k)) ↘ Spec (.of k))
+    infer_instance
   exact inferInstanceAs (Smooth (snd k ≫ planeHom k))
 
 /-- The associator identifying the nested pullback of `X` along

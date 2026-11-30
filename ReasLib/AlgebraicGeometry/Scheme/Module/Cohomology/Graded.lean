@@ -49,7 +49,7 @@ noncomputable def sectionSmulHomComponent
     (ℱ : GradedModuleSheaf.{u, u} pullbackTildeB)
     (n m : ℤ) (s : (pullbackTildeB.obj m).val.obj (Opposite.op ⊤))
     (U : (Opens X.carrier)ᵒᵖ) :
-    (ℱ n).val.obj U ⟶ (ℱ (n + m)).val.obj U :=
+    (ℱ.obj n).val.obj U ⟶ (ℱ.obj (n + m)).val.obj U :=
   ModuleCat.ofHom ((ℱ.smul n m U).flip
     (((pullbackTildeB.obj m).val.map (homOfLE le_top).op).hom s))
 
@@ -68,7 +68,7 @@ abbrev piece {X : Scheme.{u}}
     {pullbackTildeB : GradedAlgebraSheaf.{u, u} X.sheaf}
     (ℱ : GradedModuleSheaf.{u, u} pullbackTildeB) (p : ℕ) (n : ℤ) :
     Type u :=
-  (RingedSpace.moduleCohomology (ℱ n) p : Type u)
+  (RingedSpace.moduleCohomology (ℱ.obj n) p : Type u)
 
 /-- The total degree-`p` cohomology of a graded module sheaf is the direct sum of the cohomology
 of its homogeneous pieces. -/

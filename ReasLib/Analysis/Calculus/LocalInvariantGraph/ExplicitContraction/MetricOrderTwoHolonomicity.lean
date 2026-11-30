@@ -1790,7 +1790,7 @@ theorem metricOrderTwoResidual_error_decomposition
               (metricOrderTwoTranslatedSlope d b s) u -
             metricOrderOneDifferenceCoefficient d zeta b b u) (a u)) +
           ((s * deriv (d.centerMap zeta) u) • a y - t • a y) := by
-            rw [ContinuousLinearMap.sub_apply, smul_sub]
+            rw [sub_apply, smul_sub]
             abel
   rw [metricOrderTwoResidual]
   simpa only [b, a, u, s, translated, sub_smul, smul_smul] using hresidual_local

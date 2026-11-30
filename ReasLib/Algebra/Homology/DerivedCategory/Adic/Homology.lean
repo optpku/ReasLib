@@ -46,6 +46,6 @@ noncomputable def homologyStage (i : ℤ) (n : ℕ) : ModuleCat.{u} ℤ_[ℓ] :=
 noncomputable def homologyStageEnd (i : ℤ) (n : ℕ) :
     homologyStage K i n ⟶ homologyStage K i n :=
   (ModuleCat.restrictScalars (PadicInt.toZModPow (n + 1))).map
-    ((DerivedCategory.homologyFunctor (ModuleCat.{u} (ZMod (ℓ ^ (n + 1)))) i).map (π n))
+    ((DerivedCategory.homologyFunctor (ModuleCat.{u} (ZMod (ℓ ^ (n + 1)))) i).map (π n).asHom)
 
 end CategoryTheory.DerivedCategory.IsPerfect

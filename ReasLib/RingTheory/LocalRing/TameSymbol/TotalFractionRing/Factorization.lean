@@ -45,7 +45,7 @@ variable (A : Type u) (K : Type v) [CommRing A] [IsLocalRing A]
 
 /-- The algebra map sends each nonzerodivisor to its canonical unit in a total fraction ring. -/
 noncomputable def mapNonzero : A⁰ →* Kˣ :=
-  IsUnit.liftRight ((algebraMap A K).toMonoidHom.restrict A⁰) fun a ↦
+  IsUnit.liftRight ((algebraMap A K).toMonoidHom.domRestrict A⁰) fun a ↦
     IsLocalization.map_units K a
 
 end TameSymbol.Total

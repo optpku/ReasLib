@@ -32,7 +32,9 @@ private theorem l1SequenceToCountLp_apply
 private theorem l1SequenceToCountLp_norm
     (b : lp (fun _ : ℕ ↦ ℝ) 1) :
     ‖l1SequenceToCountLp b‖ = ‖b‖ := by
-  rw [l1SequenceToCountLp, Lp.norm_toLp, eLpNorm_one_eq_lintegral_enorm, lintegral_count]
+  rw [l1SequenceToCountLp, Lp.norm_toLp,
+    eLpNorm_one_eq_lintegral_enorm (l1SequenceMemLp_count b).aestronglyMeasurable,
+    lintegral_count]
   rw [ENNReal.tsum_toReal_eq fun _ ↦ by simp]
   simpa using (lp.hasSum_norm (show 0 < (1 : ℝ≥0∞).toReal by norm_num) b).tsum_eq
 
@@ -72,7 +74,8 @@ private theorem boundedSequenceToCountLp_apply
 private theorem boundedSequenceToCountLp_norm_le
     (x : ℓ^∞(ℕ, ℝ)) :
     ‖boundedSequenceToCountLp x‖ ≤ ‖x‖ := by
-  rw [boundedSequenceToCountLp, Lp.norm_toLp, eLpNorm_exponent_top]
+  rw [boundedSequenceToCountLp, Lp.norm_toLp,
+    eLpNorm_exponent_top (boundedSequenceMemLp_count x).aestronglyMeasurable]
   calc
     ENNReal.toReal (eLpNormEssSup x (Measure.count : Measure ℕ))
       ≤ ENNReal.toReal (ENNReal.ofReal ‖x‖) := by

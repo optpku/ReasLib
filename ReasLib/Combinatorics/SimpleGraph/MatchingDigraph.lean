@@ -112,8 +112,8 @@ private lemma matchingStatus_switches_of_isAlternating {u v : V} {M : G.Subgraph
       ¬ M.Adj (p.getVert (i + 1)) (p.getVert (i + 2)) := by
   have hne : p.getVert i ≠ p.getVert (i + 2) := by
     intro hEq
-    apply hp.getVert_injOn (by simp only [Set.mem_setOf_eq]; lia)
-      (by simp only [Set.mem_setOf_eq]; lia) at hEq
+    apply hp.getVert_injOn (by simp only [Set.mem_ofPred_eq]; lia)
+      (by simp only [Set.mem_ofPred_eq]; lia) at hEq
     lia
   have hprev : p.toSubgraph.Adj (p.getVert (i + 1)) (p.getVert i) := by
     simpa using (p.toSubgraph_adj_getVert (by lia : i < p.length)).symm

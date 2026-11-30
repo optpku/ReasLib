@@ -35,7 +35,8 @@ def DividedPowerScheme.RelativeDifferentials.IsDividedPower
   ∀ (W : T.scheme.affineOpens) (n : ℕ+) {x : Γ(T.scheme, W.1)},
     x ∈ T.ideal.ideal W →
       D.d ((T.dividedPowers W).dpow (n : ℕ) x) =
-        (T.dividedPowers W).dpow ((n : ℕ) - 1) x • D.d x
+        @SMul.smul (T.scheme.ringCatSheaf.obj.obj (op W.1)) (M.val.obj (op W.1)) inferInstance
+          ((T.dividedPowers W).dpow ((n : ℕ) - 1) x) (D.d (X := op W.1) x)
 
 /-- A divided-power-compatible relative derivation with values in a module sheaf on the source. -/
 structure DividedPowerScheme.RelativeDifferentials.Derivation

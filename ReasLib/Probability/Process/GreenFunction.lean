@@ -202,7 +202,8 @@ theorem greenFunctionFrom_one_pos_iff_everHitsProbability_pos
       have : μ (A n) = 0 := by simp [hEmpty]
       exact (ne_of_gt hnpos) this
     rw [greenFunctionFrom_one_eq_tsum_positiveStateProbabilities P X hX x y]
-    have hle : μ (A n) ≤ ∑' m : ℕ, μ (A m) := ENNReal.le_tsum n
+    have hle : μ (A n) ≤ ∑' m : ℕ, μ (A m) :=
+      ENNReal.le_tsum (f := fun m ↦ μ (A m)) n
     exact lt_of_lt_of_le hnpos (by simpa [A] using hle)
 
 end MeasurableState

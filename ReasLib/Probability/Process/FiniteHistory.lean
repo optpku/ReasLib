@@ -32,7 +32,7 @@ variable [mΩ : MeasurableSpace Ω]
 /-- The length-`n` coin-toss history is measurable whenever each single toss is measurable. -/
 theorem measurable_coinTossHistory (hD : ∀ n, Measurable (D n)) (n : ℕ) :
     Measurable (coinTossHistory D n) :=
-  measurable_pi_lambda (coinTossHistory D n) fun i ↦ hD i.val
+  Measurable.of_eval fun i ↦ hD i.val
 
 /-- The natural filtration of the finite-history process
 `ω ↦ (D₀(ω), ..., D_{n-1}(ω))` for a sequence of measurable coin tosses. -/
@@ -109,7 +109,7 @@ lemma historyTuple_comap_le_generatedFiltrationSpace {n : ℕ} (X : T → Ω →
   have hmeas :
       Measurable[generatedFiltrationSpace X (times (Fin.last n))]
         (fun ω k ↦ X (times k) ω) := by
-    refine @measurable_pi_lambda Ω (Fin (n + 1)) (fun _ ↦ E)
+    refine @Measurable.of_eval Ω (Fin (n + 1)) (fun _ ↦ E)
       (generatedFiltrationSpace X (times (Fin.last n))) (fun _ ↦ mE) _ fun k ↦ ?_
     refine measurable_iff_comap_le.mpr ?_
     exact le_iSup_of_le (times k) <| le_iSup_of_le
@@ -124,7 +124,7 @@ lemma measurableSet_finiteHistoryEvent {n : ℕ} (X : T → Ω → E)
     MeasurableSet (finiteHistoryEvent X times states) := by
   -- Proof comment: the history event is the preimage of the measurable singleton `{states}`
   -- under the finite intersection of coordinate singleton fibers.
-  simpa only [finiteHistoryEvent, Set.setOf_forall, Set.preimage, Set.mem_singleton_iff] using
+  simpa only [finiteHistoryEvent, Set.ofPred_forall, Set.preimage, Set.mem_singleton_iff] using
     MeasurableSet.iInter fun k ↦ (hX (times k)) (measurableSet_singleton (states k))
 
 /-- Every finite-history atom lies inside the fiber of its terminal
@@ -197,7 +197,7 @@ lemma measurable_historyTuple {n : ℕ}
     (hX : ∀ t : ℕ, Measurable (X t)) :
     Measurable (fun ω k ↦ X (times k) ω) := by
   -- Proof comment: measurability on a finite product space is coordinatewise.
-  refine measurable_pi_lambda _ fun k ↦ ?_
+  refine Measurable.of_eval fun k ↦ ?_
   exact hX (times k)
 
 end

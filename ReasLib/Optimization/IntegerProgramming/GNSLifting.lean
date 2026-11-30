@@ -501,7 +501,7 @@ theorem liftingFunction_eq_of_mem_affinePiece
           have hk_le_target : (0 : ℝ) ≤ (h : ℝ) - (μ h - lam + ρ h - z) / ρ 1 :=
             htarget_nonneg
           simpa [pieceValue, hz_not_mem_F, hz_not_mem_S] using hk_le_target
-  simpa only [liftingFunction, if_neg hz0] using hsSup_le
+  simpa only [liftingFunction, ite_eq_right hz0] using hsSup_le
 
 /-- Every tail block of the ordered cover is bounded by the initial
 shifted block of the same length. -/

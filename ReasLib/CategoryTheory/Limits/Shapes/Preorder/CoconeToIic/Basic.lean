@@ -40,14 +40,14 @@ noncomputable def obj (c : Cocone F) (i : I) : C :=
 noncomputable def objIso (c : Cocone F) (i : I) (hi : i < j) :
     obj c i ≅ F.obj ⟨i, hi⟩ :=
   open Classical in
-  eqToIso (dif_pos hi)
+  eqToIso (dite_eq_left hi)
 
 /-- The canonical comparison with the cocone point at an index that is not
 strictly below the cut. -/
 noncomputable def objIsoPt (c : Cocone F) (i : I) (hi : ¬ i < j) :
     obj c i ≅ c.pt :=
   open Classical in
-  eqToIso (dif_neg hi)
+  eqToIso (dite_eq_right hi)
 
 /-- The morphism of the closed extension along one preorder comparison. -/
 noncomputable def map (c : Cocone F) (i₁ i₂ : I) (h₁₂ : i₁ ≤ i₂) :

@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import ReasLib.Algebra.Category.ModuleCat.Product
 public import ReasLib.Algebra.Module.RelativeDualizing
 
+import Mathlib.LinearAlgebra.TensorProduct.Prod
+
 @[expose] public section
 
 open AlgebraicGeometry

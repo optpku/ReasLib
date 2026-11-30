@@ -120,10 +120,10 @@ theorem oddCosineSeries_eq_tent_of_mem_Ico {t : ℝ}
           _ = (-1 : ℝ) ^ n * Real.cos ((n : ℝ) * |t|) := Real.cos_add_nat_mul_pi _ n
           _ = (-1 : ℝ) ^ n * Real.cos ((n : ℝ) * t) := by rw [hcosAbs]
       by_cases hn : Odd n
-      · rw [if_pos hn, hcosx, hcosy, hn.neg_one_pow]
+      · rw [ite_eq_left hn, hcosx, hcosy, hn.neg_one_pow]
         ring
       · have hEven : Even n := Nat.not_odd_iff_even.mp hn
-        rw [if_neg hn, hcosx, hcosy, hEven.neg_one_pow]
+        rw [ite_eq_right hn, hcosx, hcosy, hEven.neg_one_pow]
         ring
     · dsimp [x, y]
       field_simp [Real.pi_ne_zero]

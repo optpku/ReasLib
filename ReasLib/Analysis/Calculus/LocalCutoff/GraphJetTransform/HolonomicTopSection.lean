@@ -35,7 +35,7 @@ theorem contDiff_succ_of_holonomic_topSection
       (r : WithTop ENat) - 1 = (((r : ENat) - (1 : ENat)) : WithTop ENat) :=
         (WithTop.coe_sub (a := (r : ENat)) (b := (1 : ENat))).symm
       _ = ((r - 1 : ℕ) : WithTop ENat) :=
-        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.coe_sub r 1).symm
+        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.natCast_sub r 1).symm
   have hprev_nat : ContDiff ℝ (r - 1 : ℕ) ζ := horder_prev ▸ hprev
   have hupdated := HasFTaylorSeriesUpTo.contDiff_update_succ_top
     (n := r - 1) hprev_nat.ftaylorSeries a ha hderiv
@@ -45,7 +45,7 @@ theorem contDiff_succ_of_holonomic_topSection
           ((((r - 1 : ℕ) : ENat) + (1 : ENat)) : WithTop ENat) :=
         (WithTop.coe_add ((r - 1 : ℕ) : ENat) 1).symm
       _ = ((r - 1 + 1 : ℕ) : WithTop ENat) :=
-        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.coe_add (r - 1) 1).symm
+        congrArg (fun n : ENat ↦ (n : WithTop ENat)) (ENat.natCast_add (r - 1) 1).symm
       _ = (r : WithTop ENat) :=
         congrArg (fun n : ℕ ↦ (n : WithTop ENat)) (Nat.sub_add_cancel hr)
   simpa only [horder] using hupdated

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 public section

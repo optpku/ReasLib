@@ -26,21 +26,21 @@ lemma Real.analyticOrderAt_ratio_polynomial_lt {k j : ℕ} (degrees : Finset ℕ
   have hCoeff (n : ℕ) (hn : k ≤ n) : P.coeff n = if k + 1 = n then leading else 0 := by
     simp only [P, Polynomial.coeff_add, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
     have hSum : (∑ i ∈ degrees, if i = n then a i else 0) = 0 :=
-      Finset.sum_eq_zero fun i hi ↦ if_neg (ne_of_lt ((hDegrees i hi).trans_le hn))
+      Finset.sum_eq_zero fun i hi ↦ ite_eq_right (ne_of_lt ((hDegrees i hi).trans_le hn))
     rw [hSum, add_zero]
   have hDegree : P.natDegree = k + 1 := by
     refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero ?_ ?_
     · refine (Polynomial.natDegree_le_iff_coeff_eq_zero).mpr fun n hn ↦ ?_
-      rw [hCoeff n ((Nat.le_succ k).trans hn.le), if_neg hn.ne]
-    · rwa [hCoeff _ (Nat.le_succ k), if_pos rfl]
-  have hCentered : P.coeff k = 0 := by rw [hCoeff k le_rfl, if_neg (Nat.succ_ne_self k)]
+      rw [hCoeff n ((Nat.le_succ k).trans hn.le), ite_eq_right hn.ne]
+    · rwa [hCoeff _ (Nat.le_succ k), ite_eq_left rfl]
+  have hCentered : P.coeff k = 0 := by rw [hCoeff k le_rfl, ite_eq_right (Nat.succ_ne_self k)]
   have hJCoeff : P.coeff j = lower j := by
     simp only [P, Polynomial.coeff_add, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
-      if_neg (ne_of_gt ((hDegrees j hj).trans (Nat.lt_succ_self k))),
+      ite_eq_right (ne_of_gt ((hDegrees j hj).trans (Nat.lt_succ_self k))),
       zero_add]
     rw [Finset.sum_eq_single_of_mem j hj]
     · simp only [ite_true, a, hResidual, one_pow, one_mul]
-    · exact fun i _ hij ↦ if_neg hij
+    · exact fun i _ hij ↦ ite_eq_right hij
   -- Translate the polynomial, then bound the least nonzero coefficient by the survivor.
   obtain ⟨n, hn, hCoeffNonzero⟩ := Polynomial.exists_coeff_taylor_lt_natDegree_of_centered hDegree hCentered
     ⟨j, hDegree ▸ (hDegrees j hj).trans (Nat.lt_succ_self k), hJCoeff.symm ▸ hLower⟩ center

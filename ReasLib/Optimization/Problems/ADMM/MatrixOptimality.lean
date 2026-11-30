@@ -65,7 +65,7 @@ lemma isSubgradientAtOfAugmentedMinimizer {n m : ℕ}
       have hconvex := hφ.epigraph_convex hxepi hzepi
         (sub_nonneg.mpr htlt.le) htpos.le hcoeffsum
       have hφw : φ w ≤ (((1 - t) * cx + t * cz : ℝ) : EReal) := by
-        simpa only [w, Set.mem_setOf_eq, Prod.smul_mk, Prod.fst_add,
+        simpa only [w, Set.mem_ofPred_eq, Prod.smul_mk, Prod.fst_add,
           Prod.snd_add, Prod.fst, Prod.snd, smul_eq_mul] using hconvex
       have hresidual : L.mulVec w + d = rx + t • delta := by
         ext i

@@ -36,7 +36,7 @@ def nonnegative_linear_penalty (mu : ℝ) : ℝ → EReal :=
   refine ⟨?_, ?_⟩
   · intro x
     by_cases hx : 0 ≤ x
-    · rw [nonnegative_linear_penalty_apply, if_pos hx, EReal.coe_mul]
+    · rw [nonnegative_linear_penalty_apply, ite_eq_left hx, EReal.coe_mul]
       exact EReal.coe_ne_bot _
     · simp [nonnegative_linear_penalty_apply, hx]
   · refine ⟨0, ?_⟩

@@ -8,7 +8,7 @@ module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 
 /-!
 # Common denominators for finite families of fractions

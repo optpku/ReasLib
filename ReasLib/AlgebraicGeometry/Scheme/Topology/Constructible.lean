@@ -8,7 +8,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Properties
-public import Mathlib.Data.Setoid.Partition
+public import Mathlib.Order.Setoid.Partition
 public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.LocallyFinite
 public import ReasLib.Topology.Constructible.LocallyClosed

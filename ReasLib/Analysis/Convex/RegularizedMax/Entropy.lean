@@ -4,6 +4,7 @@ public import ReasLib.Analysis.Convex.RegularizedMax
 public import ReasLib.Analysis.Convex.EntropyRegularization
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -16,7 +17,7 @@ objective `∑ u_j s_j - μ ∑ u_j log u_j` with
 `s_j = ℓ(e_j) + b_j - μ log m`, absorbing the constant term via `∑ u_j = 1`. -/
 theorem simplexEntropyMaximand_eq_coordinateSum (m : ℕ) (μ : ℝ)
     (ℓ : (Fin m → ℝ) →L[ℝ] ℝ) (b : Fin m → ℝ) (u : Fin m → ℝ)
-    (hu : u ∈ stdSimplex ℝ (Fin m)) :
+    (hu : u ∈ standardSimplex ℝ (Fin m)) :
     (ℓ u + (∑ j : Fin m, b j * u j) - μ * (Real.log (m : ℝ) + ∑ j : Fin m, u j * Real.log (u j))) =
       (∑ j : Fin m,
           u j *
@@ -100,7 +101,7 @@ theorem smoothedPrimalObjective_simplex_eq_logMeanExp (n m : ℕ)
     let phihat : (Fin m → ℝ) → ℝ := fun u => -∑ j, b j * u j
     let d2 : (Fin m → ℝ) → ℝ :=
       fun u => Real.log (m : ℝ) + ∑ j, u j * Real.log (u j)
-    let fbar : (Fin n → ℝ) → ℝ := smoothedPrimalObjective A (stdSimplex ℝ (Fin m)) fhat phihat d2 μ
+    let fbar : (Fin n → ℝ) → ℝ := smoothedPrimalObjective A (standardSimplex ℝ (Fin m)) fhat phihat d2 μ
     fbar =
       fun x =>
         (∑ i, c i * x i) +
@@ -111,7 +112,7 @@ theorem smoothedPrimalObjective_simplex_eq_logMeanExp (n m : ℕ)
   funext x
   by_cases hm0 : m = 0
   · subst m
-    simp [smoothedPrimalObjective_apply, stdSimplex_of_isEmpty_index, Real.sSup_empty]
+    simp [smoothedPrimalObjective_apply, standardSimplex_of_isEmpty_index, Real.sSup_empty]
   · have hm : 0 < m := Nat.pos_of_ne_zero hm0
     let t : Fin m → ℝ := fun j => A x (fun k => if k = j then 1 else 0) + b j
     let s : Fin m → ℝ := fun j => t j - μ * Real.log (m : ℝ)
@@ -119,9 +120,9 @@ theorem smoothedPrimalObjective_simplex_eq_logMeanExp (n m : ℕ)
     have himage :
         (smoothedPrimalObjectiveMaximand A (fun u => -∑ j, b j * u j)
           (fun u => Real.log (m : ℝ) + ∑ j, u j * Real.log (u j)) μ x) ''
-            stdSimplex ℝ (Fin m) =
+            standardSimplex ℝ (Fin m) =
         (fun u => (∑ j, u j * s j) - μ * (∑ j, u j * Real.log (u j))) ''
-          stdSimplex ℝ (Fin m) := by
+          standardSimplex ℝ (Fin m) := by
       apply Set.image_congr
       intro u hu
       simpa only [smoothedPrimalObjectiveMaximand, sub_neg_eq_add] using!

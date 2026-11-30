@@ -36,6 +36,6 @@ Source/core/bridge triage:
 
 /-- Lemma PI-15: the complex number `Complex.I` is algebraic over `ℚ`. -/
 theorem complex_I_isAlgebraic_over_rat : IsAlgebraic ℚ Complex.I :=
-  Complex.isIntegral_rat_I.isAlgebraic
+  (Complex.isIntegral_I ℚ).isAlgebraic
 
 end LindemannWeierstrass

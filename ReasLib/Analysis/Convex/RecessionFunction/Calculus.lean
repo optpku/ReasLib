@@ -113,35 +113,8 @@ theorem recessionFunction_mem_gammaZero
       exact translationRecessionCone_convex (convex_epigraph_asEReal_of_mem_gammaZero hf)
     have hzero_mem :
         (0 : H) ∈ effectiveDomain (recession f hf.2.nonempty) := by
-      -- At `0`, every translated increment is zero, so the recession value is exactly `0`.
       rw [mem_effectiveDomain_iff]
-      rcases hf.2.nonempty with ⟨x, hx⟩
-      have hzero_image :
-          ((fun a : H ↦ (f (a + 0) : EReal) - (f a : EReal)) '' effectiveDomain f) =
-            ({0} : Set EReal) := by
-        ext t
-        constructor
-        · rintro ⟨a, ha, rfl⟩
-          have ha_top : (f a : EReal) ≠ ⊤ := ne_of_lt ((mem_effectiveDomain_iff).mp ha)
-          have ha_bot : (f a : EReal) ≠ ⊥ := by
-            exact ne_of_gt (show (⊥ : EReal) < (f a : EReal) from (f a).2)
-          change ((f (a + 0) : EReal) - (f a : EReal)) = 0
-          rw [add_zero]
-          exact EReal.sub_self ha_top ha_bot
-        · intro ht
-          rw [Set.mem_singleton_iff] at ht
-          subst ht
-          refine ⟨x, hx, ?_⟩
-          have hx_top : (f x : EReal) ≠ ⊤ := ne_of_lt ((mem_effectiveDomain_iff).mp hx)
-          have hx_bot : (f x : EReal) ≠ ⊥ := by
-            exact ne_of_gt (show (⊥ : EReal) < (f x : EReal) from (f x).2)
-          change ((f (x + 0) : EReal) - (f x : EReal)) = 0
-          rw [add_zero]
-          exact EReal.sub_self hx_top hx_bot
-      rw [recession_apply]
-      change sSup ((fun a : H ↦ (f (a + 0) : EReal) - (f a : EReal)) '' effectiveDomain f) < ⊤
-      rw [hzero_image, csSup_singleton]
-      exact EReal.coe_lt_top 0
+      exact (recession_zero f hf.2.nonempty).trans_lt (EReal.coe_lt_top 0)
     refine ⟨⟨0, hzero_mem⟩, subset_rfl, ?_⟩
     intro x hx y hy α hα hα_lt_one
     have hcoef : (1 - (α : EReal)) = ((1 - α : ℝ) : EReal) := by
@@ -250,9 +223,7 @@ private theorem increment_le_recession_of_mem_domain
     {z : H} (hz : z ∈ effectiveDomain f) (y : H) :
     ((f (z + y) : EReal) - (f z : EReal)) ≤
       (recession f hf.2.nonempty y : EReal) := by
-  -- The translated increment is one of the image points whose supremum defines the recession value.
-  rw [recession_apply]
-  exact (isLUB_sSup _).1 ⟨z, hz, rfl⟩
+  exact (recession_le_iff (f := f) hf.2.nonempty (y := y)).mp (le_refl _) z hz
 
 /-- A finite recession value keeps every integer ray point in the effective
 domain and bounds its real increment by the integer step times that value. -/
@@ -270,7 +241,7 @@ private theorem integerRay_mem_domain_and_bound
   have hr_top : r ≠ ⊤ := by
     simpa [r] using hrec_top
   have hr_bot : r ≠ ⊥ := by
-    exact ne_of_gt (show (⊥ : EReal) < r from by simpa [r] using (recession f hf.2.nonempty y).2)
+    exact ne_of_gt (show (⊥ : EReal) < r from (recession f hf.2.nonempty y).2)
   intro n
   induction n with
   | zero =>
@@ -378,7 +349,7 @@ private theorem integerQuotient_le_recession
     rw [hrec_top']
     exact le_top
   · have hr_bot : r ≠ ⊥ := by
-      exact ne_of_gt (show (⊥ : EReal) < r from by simpa [r] using (recession f hf.2.nonempty y).2)
+      exact ne_of_gt (show (⊥ : EReal) < r from (recession f hf.2.nonempty y).2)
     have hrec_top' : (recession f hf.2.nonempty y : EReal) ≠ ⊤ := by
       simpa [r] using hrec_top
     have hrec_bot' : (recession f hf.2.nonempty y : EReal) ≠ ⊥ := by

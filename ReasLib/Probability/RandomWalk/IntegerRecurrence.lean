@@ -129,7 +129,7 @@ private theorem fair_mass (d : ℤ) (hd : d = -1 ∨ d = 1) :
         norm_num [unitConductance, one_add_one_eq_two]
       · intro y hy
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hy
-        rw [unitConductance, if_neg]
+        rw [unitConductance, ite_eq_right]
         rw [abs_eq (by decide : (0 : ℤ) ≤ 1)]
         omega]
 
@@ -233,7 +233,7 @@ theorem everHitsProbability_self_eq_one
   rw [everHitsProbability_def]
   change μ.real _ = 1
   have hae : {ω | ∃ n : ℕ, 0 < n ∧ X n ω = x} =ᵐ[μ] (univ : Set Ω) :=
-    Filter.eventuallyEq_univ.mpr hhit
+    eventuallyEqSet_univ.mpr hhit
   rw [measureReal_congr hae, probReal_univ]
 
 section OriginGreen
@@ -292,7 +292,7 @@ lemma allIteratedOriginReturns_finite_not_tendsto_nonzero
   have hkfinite : (iteratedEntranceTime Y 0 (k + 1)) ω < ⊤ := hfinite (k + 1)
   have hle :
       (iteratedEntranceTime Y 0 (k + 1)) ω ≤ ENat.toNat ((iteratedEntranceTime Y 0 (k + 1)) ω) := by
-    rw [← ENat.coe_toNat (ne_of_lt hkfinite)]
+    rw [← ENat.natCast_toNat (ne_of_lt hkfinite)]
     simp
   rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter
       Y 0 ω k (ENat.toNat ((iteratedEntranceTime Y 0 (k + 1)) ω))).1 hle with
@@ -1344,7 +1344,7 @@ private lemma hittingAfter_eq_of_pointwise_eq
       exact ⟨j, hjn, by simpa [hω j] using hjs⟩
     rw [MeasureTheory.hittingAfter_def, MeasureTheory.hittingAfter_def]
     simp only
-    rw [if_pos hu, if_pos hv]
+    rw [ite_eq_left hu, ite_eq_left hv]
     have hset :
         {i : ℕ | n ≤ i ∧ u i ω ∈ S} = {i : ℕ | n ≤ i ∧ v i ω ∈ S} := by
       ext i
@@ -1364,7 +1364,7 @@ private lemma hittingAfter_eq_of_pointwise_eq
       exact ⟨j, hjn, by simpa [hω j] using hjs⟩
     rw [MeasureTheory.hittingAfter_def, MeasureTheory.hittingAfter_def]
     simp only
-    rw [if_neg hu, if_neg hv]
+    rw [ite_eq_right hu, ite_eq_right hv]
 
 /-- Coordinatewise `ae` equality of increment families gives `ae`
 equality of the associated partial-sum walks. -/
@@ -1542,7 +1542,7 @@ private lemma firstIncrementLeavesInterval_prob_le_meanAbs_div
             symm
             simpa using
               (Measure.map_apply_of_aemeasurable
-                ((hZ_law 0).aemeasurable) (measurableSet_setOf.2 <| by fun_prop))
+                ((hZ_law 0).aemeasurable) (measurableSet_setOfPred.2 <| by fun_prop))
       _ = (ν : Measure ℤ) {z : ℤ | (m : ℝ) ≤ |(z : ℝ)|} := by
             rw [(hZ_law 0).map_eq]
   have hbound :

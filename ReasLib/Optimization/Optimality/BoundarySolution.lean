@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Order.Minimizer
 public import Mathlib.Topology.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Convex.Extreme
 
 universe u v

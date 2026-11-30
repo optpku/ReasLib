@@ -109,7 +109,7 @@ with integer indices `N` and positive fractional part of the right-hand side. -/
     supportedGomoryMixedCoefficient N tableauCoeff tableauRhs h_rhs j = 0 := by
   rw [supportedGomoryMixedCoefficient,
     gomory_mixed_integer_inequality_coefficient_eq N (tableauSupportCoefficients N tableauCoeff)
-      (tableauRhs : ℝ) (by exact_mod_cast h_rhs) j, if_neg hj]
+      (tableauRhs : ℝ) (by exact_mod_cast h_rhs) j, ite_eq_right hj]
   simp [tableauSupportCoefficients, hj]
 
 /-- Membership in the supported Gomory mixed cut is equivalent to the sum over `N` of coordinates
@@ -156,13 +156,13 @@ theorem pureGomoryMixedCoefficient_eq_of_rhs_lt
   rw [pureGomoryMixedCoefficient,
     gomory_mixed_integer_inequality_coefficient_eq Finset.univ
       (tableauCoefficientsReal tableauCoeff) (tableauRhs : ℝ) (by exact_mod_cast h_rhs) j,
-    if_pos (by simp)]
+    ite_eq_left (by simp)]
   have hj_cast : Int.fract (tableauRhs : ℝ) < Int.fract (tableauCoeff j : ℝ) := by
     exact_mod_cast hj
   have hj' :
       ¬ Int.fract (tableauCoefficientsReal tableauCoeff j) ≤ Int.fract (tableauRhs : ℝ) := by
     simpa [tableauCoefficientsReal] using not_le_of_gt hj_cast
-  rw [if_neg hj']
+  rw [ite_eq_right hj']
   simp [tableauCoefficientsReal]
 
 /-- If the fractional part `f_j` of a tableau coefficient exceeds the positive fractional part
@@ -207,7 +207,8 @@ lemma supportedGomoryMixedCoefficient_eq_pure_of_mem
   rw [supportedGomoryMixedCoefficient, pureGomoryMixedCoefficient,
     gomory_mixed_integer_inequality_coefficient_eq,
     gomory_mixed_integer_inequality_coefficient_eq]
-  simp [tableauSupportCoefficients, tableauCoefficientsReal, hj]
+  simp only [hj, Finset.mem_univ, ite_true, tableauSupportCoefficients,
+    Finset.piecewise_eq_of_mem, tableauCoefficientsReal] <;> rfl
 
 /-- At each index in the tableau support `N`, the supported mixed Gomory coefficient is at most
 the ratio of the tableau coefficient's fractional part to the positive fractional part of the

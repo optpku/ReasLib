@@ -41,8 +41,8 @@ variable (X : RingedSpace.{u}) (Z : Closeds X)
 /-- Closed-subset module sheaves use their standard unbounded derived category. -/
 @[reducible, instance]
 noncomputable def modulesHasDerivedCategory :
-    HasDerivedCategory (SheafOfModules.ClosedSubset.Modules X.ringCatSheaf Z) :=
-  HasDerivedCategory.standard _
+    HasDerivedCategory (Modules X Z) :=
+  HasDerivedCategory.standard (Modules X Z)
 
 /-- The unbounded derived category of modules on a bundled closed subset of a ringed space. -/
 @[stacks 0A3B "ringed-space closed-subset module derived category"]

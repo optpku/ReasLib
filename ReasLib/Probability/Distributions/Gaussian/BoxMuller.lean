@@ -245,6 +245,7 @@ private theorem centeredAngle_map_volume :
     _ = ENNReal.ofReal |(2 * Real.pi)⁻¹| •
           Measure.map (fun x : ℝ ↦ x + (-Real.pi)) (volume : Measure ℝ) := by
             rw [Measure.map_smul]
+            exact (by fun_prop : Measurable (fun x : ℝ ↦ x + (-Real.pi))).aemeasurable
     _ = ENNReal.ofReal |(2 * Real.pi)⁻¹| • (volume : Measure ℝ) := by
           rw [map_add_right_eq_self]
     _ = ENNReal.ofReal ((2 * Real.pi)⁻¹) • (volume : Measure ℝ) := by

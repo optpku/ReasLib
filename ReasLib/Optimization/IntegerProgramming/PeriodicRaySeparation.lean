@@ -506,7 +506,7 @@ lemma cornerPoint_mem_closure_periodicPrefixTube {n : ℕ}
     have hadot_nonneg : 0 ≤ a ⬝ᵥ s :=
       dotProduct_nonneg_of_nonneg ha_nonneg hs_nonneg
     have hscaled_lt : c m * (a ⬝ᵥ s) < 1 :=
-      mul_lt_one_of_nonneg_of_lt_one_left hc_nonneg hc_lt hs_sublevel
+      (mul_le_of_le_one_right hc_nonneg hs_sublevel).trans_lt hc_lt
     refine ⟨c m • s, ?_, ?_⟩
     · intro j
       simp only [Pi.smul_apply, smul_eq_mul]

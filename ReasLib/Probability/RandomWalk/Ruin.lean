@@ -578,7 +578,7 @@ private theorem stoppedShiftedCapitalExponential_repr {θStar : ℝ} {k₀ : ℕ
     have hτN_eq : τN ω = N := by
       -- On the no-hit slice, the bounded hitting time never finds `0`, so it returns the endpoint.
       dsimp [τN]
-      rw [hittingBtwn, if_neg]
+      rw [hittingBtwn, ite_eq_right]
       intro hexists
       apply hnohit
       rcases hexists with ⟨j, hj, hj0⟩

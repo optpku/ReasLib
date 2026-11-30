@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Descending functors of complexes to homotopy categories
 

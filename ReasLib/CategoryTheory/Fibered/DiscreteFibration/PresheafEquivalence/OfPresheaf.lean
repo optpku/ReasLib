@@ -64,7 +64,7 @@ displayed base object. -/
 @[stacks 02Y2 "Grothendieck fiber evaluation",
   stacks 04SI "Grothendieck fiber evaluation"]
 def ofPresheaf.fiberToValue (F : Cᵒᵖ ⥤ Type w) (U : C) :
-    ((CategoryOfElements.π F).leftOp).Fiber U → F.obj (op U) :=
+    ((Functor.Elements.π F).leftOp).Fiber U → F.obj (op U) :=
   fun x => F.map (eqToHom (congrArg op x.2)) x.1.unop.2
 
 /-- Regard an element of a presheaf value as the corresponding object in the standard fiber of
@@ -72,8 +72,8 @@ its discrete Grothendieck construction. -/
 @[stacks 02Y2 "presheaf value as a Grothendieck fiber object",
   stacks 04SI "presheaf value as a Grothendieck fiber object"]
 def ofPresheaf.valueToFiber (F : Cᵒᵖ ⥤ Type w) (U : C) :
-    F.obj (op U) → ((CategoryOfElements.π F).leftOp).Fiber U :=
-  fun x => ⟨op ⟨op U, x⟩, rfl⟩
+    F.obj (op U) → ((Functor.Elements.π F).leftOp).Fiber U :=
+  fun x => ⟨op (F.elementsMk (op U) x), rfl⟩
 
 /- Proof strategy: destruct the fiber object, eliminate its equality to `U`, and apply
 `Functor.Elements.ext`; the transported element then reduces by the identity-map law of `F`. -/

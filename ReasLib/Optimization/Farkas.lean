@@ -804,13 +804,14 @@ theorem valid_iff_exists_nonneg_row_multiplier
     (hP_nonempty : Set.Nonempty {x : n → 𝕜 | A *ᵥ x ≤ b}) :
     (∀ ⦃x : n → 𝕜⦄, x ∈ {x : n → 𝕜 | A *ᵥ x ≤ b} → c ⬝ᵥ x ≤ δ) ↔
       ∃ u : m → 𝕜, 0 ≤ u ∧ u ᵥ* A = c ∧ u ⬝ᵥ b ≤ δ := by
+  let B : Matrix Unit m 𝕜 := Matrix.of (fun _ i ↦ b i)
   let M : Matrix (n ⊕ Unit) (m ⊕ Unit) 𝕜 :=
-    Matrix.fromBlocks A.transpose 0 (fun _ i ↦ b i) (1 : Matrix Unit Unit 𝕜)
+    Matrix.fromBlocks A.transpose 0 B (1 : Matrix Unit Unit 𝕜)
   let d : (n ⊕ Unit) → 𝕜 := Sum.elim c fun _ ↦ δ
   have htranspose_mulVec (u : m → 𝕜) : A.transpose *ᵥ u = u ᵥ* A := by
     simpa using (Matrix.vecMul_transpose A.transpose u).symm
   have hbottom_block_mulVec (u : m → 𝕜) :
-      ((fun _ i ↦ b i : Matrix Unit m 𝕜) *ᵥ u) () = u ⬝ᵥ b := by
+      (B *ᵥ u) () = u ⬝ᵥ b := by
     change ∑ i, b i * u i = u ⬝ᵥ b
     simpa [dotProduct] using dotProduct_comm b u
   have hrow_eval (w : (n ⊕ Unit) → 𝕜) (i : m) :
@@ -819,15 +820,19 @@ theorem valid_iff_exists_nonneg_row_multiplier
       simpa using congrFun (Matrix.vecMul_transpose A (w ∘ Sum.inl)) i
     calc
       (w ᵥ* M) (Sum.inl i)
-          = ((w ∘ Sum.inl) ᵥ* A.transpose) i + ((w ∘ Sum.inr) ᵥ* (fun _ j ↦ b j)) i := by
-              simp [M, Matrix.vecMul_fromBlocks]
-      _ = (A *ᵥ (w ∘ Sum.inl)) i + ((w ∘ Sum.inr) ᵥ* (fun _ j ↦ b j)) i := by
+          = ((w ∘ Sum.inl) ᵥ* A.transpose) i + ((w ∘ Sum.inr) ᵥ* B) i := by
+              exact congrFun
+                (Matrix.vecMul_fromBlocks A.transpose 0 B
+                  (1 : Matrix Unit Unit 𝕜) w) (Sum.inl i)
+      _ = (A *ᵥ (w ∘ Sum.inl)) i + ((w ∘ Sum.inr) ᵥ* B) i := by
             rw [htop]
       _ = (A *ᵥ (w ∘ Sum.inl)) i + w (Sum.inr ()) * b i := by
-            simp [Matrix.vecMul, dotProduct]
+            simp [B, Matrix.vecMul, dotProduct]
   have hslack_eval (w : (n ⊕ Unit) → 𝕜) :
       (w ᵥ* M) (Sum.inr ()) = w (Sum.inr ()) := by
-    simp [M, Matrix.vecMul_fromBlocks]
+    unfold M
+    rw [Matrix.vecMul_fromBlocks]
+    simp only [Sum.elim_inr, Matrix.vecMul_zero, Matrix.vecMul_one, zero_add, Function.comp_apply]
   have hdual_eval (w : (n ⊕ Unit) → 𝕜) :
       w ⬝ᵥ d = c ⬝ᵥ (w ∘ Sum.inl) + w (Sum.inr ()) * δ := by
     have hw : w = Sum.elim (w ∘ Sum.inl) (w ∘ Sum.inr) := by
@@ -855,24 +860,34 @@ theorem valid_iff_exists_nonneg_row_multiplier
         ext j
         have hj : (M *ᵥ z) (Sum.inl j) = d (Sum.inl j) :=
           congrFun hz (Sum.inl j)
-        simpa [M, d, u, Matrix.fromBlocks_mulVec, htranspose_mulVec u] using hj
+        unfold M at hj
+        rw [Matrix.fromBlocks_mulVec, Matrix.zero_mulVec, add_zero, htranspose_mulVec] at hj
+        exact hj
       have hu_eval_le : u ⬝ᵥ b ≤ δ := by
         have hbottom : (M *ᵥ z) (Sum.inr ()) = d (Sum.inr ()) :=
           congrFun hz (Sum.inr ())
         have hs_nonneg : 0 ≤ z (Sum.inr ()) := hz_nonneg (Sum.inr ())
         have hbottom' : u ⬝ᵥ b + z (Sum.inr ()) = δ := by
-          simpa [M, d, u, Matrix.fromBlocks_mulVec, hbottom_block_mulVec] using hbottom
+          unfold M at hbottom
+          rw [Matrix.fromBlocks_mulVec, Matrix.one_mulVec] at hbottom
+          change (B *ᵥ u) () + z (Sum.inr ()) = δ at hbottom
+          rw [hbottom_block_mulVec] at hbottom
+          exact hbottom
         linarith
       exact ⟨u, fun i ↦ hz_nonneg (Sum.inl i), hu_row, hu_eval_le⟩
     · rintro ⟨u, hu_nonneg, hu_row, hu_eval_le⟩
       let z : m ⊕ Unit → 𝕜 := Sum.elim u fun _ ↦ δ - u ⬝ᵥ b
       refine ⟨z, ?_, ?_⟩
-      · ext s
-        rcases s with j | _
-        · simpa [M, d, z, Matrix.fromBlocks_mulVec, htranspose_mulVec u] using congrFun hu_row j
-        · have hbottom : u ⬝ᵥ b + (δ - u ⬝ᵥ b) = δ := by
-            ring
-          simp [M, d, z, Matrix.fromBlocks_mulVec, hbottom_block_mulVec, hbottom]
+      · unfold M
+        rw [Matrix.fromBlocks_mulVec, Matrix.zero_mulVec, add_zero, Matrix.one_mulVec]
+        funext s
+        rcases s with j | ⟨⟩
+        · change (A.transpose *ᵥ u) j = c j
+          rw [htranspose_mulVec]
+          exact congrFun hu_row j
+        · change (B *ᵥ u) () + (δ - u ⬝ᵥ b) = δ
+          rw [hbottom_block_mulVec]
+          ring
       · intro s
         rcases s with i | _
         · exact hu_nonneg i

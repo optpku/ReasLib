@@ -115,7 +115,7 @@ theorem prox_norm_composition_eq_piecewise
   classical
   by_cases hx : x = 0
   · subst x
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     ext u
     constructor
     · intro hu
@@ -146,7 +146,7 @@ theorem prox_norm_composition_eq_piecewise
         _ = proximal_objective (g ∘ norm) (0 : E) v := by
           simp [proximal_objective_apply, Function.comp]
   · ext u
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     constructor
     · intro hu
       -- Away from the origin, a proximal vector determines a proximal scalar radius and then must

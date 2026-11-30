@@ -55,7 +55,8 @@ instance addCommGrpWEqualsLocallyBijectiveOver (X : TopCat.{u}) :
   -- Mathlib's concrete-site criterion uses the coefficient universe for the site.
   -- Transport to its standard small model to apply that criterion at `max u w`.
   let J := (Opens.grothendieckTopology X).over U
-  let K := (equivSmallModel.{max u w} (Over U)).inverse.inducedTopology J
+  let e := equivSmallModel.{max u w} (Over U)
+  let K := e.inverse.inducedTopology J
   letI : ∀ V : SmallModel.{max u w} (Over U), CategoryTheory.Limits.PreservesColimitsOfShape
       (K.Cover V)ᵒᵖ (forget AddCommGrpCat.{max u w}) := fun V => by
     letI : FinallySmall.{max u w} (K.Cover V)ᵒᵖ :=
@@ -63,7 +64,9 @@ instance addCommGrpWEqualsLocallyBijectiveOver (X : TopCat.{u}) :
     exact FinallySmall.preservesColimitsOfShape_of_isFiltered
       (K.Cover V)ᵒᵖ (forget AddCommGrpCat.{max u w})
   letI : K.WEqualsLocallyBijective AddCommGrpCat.{max u w} := inferInstance
-  exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall J
+  letI := (e.sheafCongr J K AddCommGrpCat.{max u w}).isEquivalence_functor
+  exact GrothendieckTopology.WEqualsLocallyBijective.transport J K e.inverse
+    (Functor.IsDenseSubsite.coverPreserving _ _ _)
 
 /-- Abelian-group-valued weak sheafification is available on every twice-sliced opens site,
 with coefficients in a universe containing the space. -/

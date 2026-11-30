@@ -288,7 +288,7 @@ noncomputable def limitComparison
     limit (system I M N) →
       (AdicCompletion I M ≃ₗ[AdicCompletion I R] AdicCompletion I N) :=
   fun z ↦
-    LinearEquiv.ofLinear (completionMap I M N z) (completionInv I M N z)
+    LinearEquiv.ofLinearMap (completionMap I M N z) (completionInv I M N z)
       (completionMap_comp_completionInv I M N z)
       (completionInv_comp_completionMap I M N z)
 

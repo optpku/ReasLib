@@ -55,13 +55,19 @@ def relocalizationFunctor_id_iso :
 
 /-- The identity-base relocalization is full. -/
 instance relocalizationFunctor_id_full :
-    (relocalizationFunctor (𝟙 X)).Full :=
-  Functor.Full.of_iso (relocalizationFunctor_id_iso X).symm
+    (relocalizationFunctor (𝟙 X)).Full := by
+  letI : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Full :=
+    (MorphismProperty.Comma.forgetFullyFaithful
+      (Functor.id (AlgebraicSpace S)) (Functor.fromPUnit.{0} X) (@Etale S)).full
+  exact Functor.Full.of_iso (relocalizationFunctor_id_iso X).symm
 
 /-- The identity-base relocalization is faithful. -/
 instance relocalizationFunctor_id_faithful :
-    (relocalizationFunctor (𝟙 X)).Faithful :=
-  Functor.Faithful.of_iso (relocalizationFunctor_id_iso X).symm
+    (relocalizationFunctor (𝟙 X)).Faithful := by
+  letI : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Faithful :=
+    (MorphismProperty.Comma.forgetFullyFaithful
+      (Functor.id (AlgebraicSpace S)) (Functor.fromPUnit.{0} X) (@Etale S)).faithful
+  exact Functor.Faithful.of_iso (relocalizationFunctor_id_iso X).symm
 
 end Identity
 

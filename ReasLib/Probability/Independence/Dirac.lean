@@ -5,6 +5,7 @@ public import Mathlib.Probability.IdentDistrib
 import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.Tactic.Linarith
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 

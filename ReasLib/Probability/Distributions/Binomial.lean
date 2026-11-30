@@ -24,7 +24,7 @@ lemma ae_abs_le_binomialReal (n : ℕ) (p : I) :
         (X := id) (P := Bin(n, p)) (ProbabilityTheory.HasLaw.id (μ := Bin(n, p))))
   -- Transport the support bound through the defining cast map of `Bin(ℝ, n, p)`.
   rw [show Bin(ℝ, n, p) = Measure.map (Nat.cast : ℕ → ℝ) (Bin(n, p)) by rfl]
-  rw [ae_map_iff (measurable_of_countable (Nat.cast : ℕ → ℝ)).aemeasurable (measurableSet_setOf.2 (by fun_prop))]
+  rw [ae_map_iff (measurable_of_countable (Nat.cast : ℕ → ℝ)).aemeasurable (measurableSet_setOfPred.2 (by fun_prop))]
   filter_upwards [hNat] with k hk
   simpa [abs_of_nonneg (show (0 : ℝ) ≤ (k : ℝ) by exact_mod_cast Nat.zero_le k)] using
     (show (k : ℝ) ≤ (n : ℝ) by exact_mod_cast hk)

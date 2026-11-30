@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Extreme
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Analysis.Convex.Hull

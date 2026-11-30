@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 open Classical SimpleGraph

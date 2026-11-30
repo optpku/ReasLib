@@ -9,7 +9,7 @@ module
 public import ReasLib.CategoryTheory.Semigroupal.Unit
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.CategoryTheory.Endomorphism
-public import Mathlib.Logic.Unique
+public import Mathlib.Basic.Unique
 
 @[expose] public section
 

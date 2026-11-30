@@ -42,8 +42,8 @@ theorem isCompact_iff_closedSetFiniteIntersectionPropertyIn (C : Set X) :
   · intro hC J Z hZ hfinite
     by_contra hCZ
     rcases (isCompact_iff_finite_subfamily_closed.mp hC) Z hZ
-        (Set.not_nonempty_iff_eq_empty.mp hCZ) with ⟨I, hI⟩
-    exact (Set.not_nonempty_iff_eq_empty.mpr hI) (hfinite I)
+        (Set.disjoint_iff_inter_eq_empty.mpr (Set.not_nonempty_iff_eq_empty.mp hCZ)) with ⟨I, hI⟩
+    exact (Set.not_nonempty_iff_eq_empty.mpr hI.inter_eq) (hfinite I)
   · intro hC
     refine (isCompact_iff_finite_subfamily_closed.mpr ?_)
     intro J Z hZ hCZ
@@ -51,8 +51,8 @@ theorem isCompact_iff_closedSetFiniteIntersectionPropertyIn (C : Set X) :
     have hfinite' : ∀ I : Finset J, (C ∩ ⋂ i ∈ I, Z i).Nonempty := by
       intro I
       by_contra hI
-      exact hfinite ⟨I, Set.not_nonempty_iff_eq_empty.mp hI⟩
-    exact (Set.not_nonempty_iff_eq_empty.mpr hCZ) (hC Z hZ hfinite')
+      exact hfinite ⟨I, Set.disjoint_iff_inter_eq_empty.mpr (Set.not_nonempty_iff_eq_empty.mp hI)⟩
+    exact (Set.not_nonempty_iff_eq_empty.mpr hCZ.inter_eq) (hC Z hZ hfinite')
 
 /-- The cluster-point criterion and the convergent-subnet criterion are equivalent. -/
 theorem everyNetHasClusterPointIn_iff_everyNetHasConvergentSubnetIn (C : Set X) :

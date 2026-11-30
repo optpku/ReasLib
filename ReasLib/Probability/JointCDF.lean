@@ -12,6 +12,7 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import ReasLib.Probability.DiscreteLaw
 public import ReasLib.Probability.PMF.Real
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -51,7 +52,7 @@ theorem HasLaw.jointCdf_eq
   have hOrthant :
       (Set.univ.pi fun i ↦ Set.Iic (x i)) = {y : ι → ℝ | ∀ i, y i ≤ x i} := by
     ext y
-    simp only [Set.mem_univ_pi, Set.mem_Iic, Set.mem_setOf_eq]
+    simp only [Set.mem_univ_pi, Set.mem_Iic, Set.mem_ofPred_eq]
   have hMeasurable : MeasurableSet {y : ι → ℝ | ∀ i, y i ≤ x i} := by
     rw [← hOrthant]
     exact MeasurableSet.univ_pi fun i ↦ measurableSet_Iic
@@ -107,7 +108,7 @@ theorem toMeasure_real_lowerOrthant_eq_tsum
   have hOrthant :
       (Set.univ.pi fun i ↦ Set.Iic (x i)) = {y : ι → ℝ | ∀ i, y i ≤ x i} := by
     ext y
-    simp only [Set.mem_univ_pi, Set.mem_Iic, Set.mem_setOf_eq]
+    simp only [Set.mem_univ_pi, Set.mem_Iic, Set.mem_ofPred_eq]
   rw [MeasureTheory.Measure.real_def, hOrthant]
   exact p.toMeasure_toReal_eq_tsum_indicator _
 

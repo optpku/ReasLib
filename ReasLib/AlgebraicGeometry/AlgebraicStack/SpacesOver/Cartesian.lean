@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import ReasLib.CategoryTheory.Bicategory.HomotopyCategory.Category
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback

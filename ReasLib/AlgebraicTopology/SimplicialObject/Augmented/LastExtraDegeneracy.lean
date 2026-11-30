@@ -241,7 +241,7 @@ theorem s'_comp_ε :
   set_option backward.isDefEq.respectTransparency false in
     change (e.inv.right ≫ ed.s' ≫ e.hom.left.app (op ⦋0⦌)) ≫
       Y.hom.app (op ⦋0⦌) = 𝟙 Y.right
-    rw [Category.assoc, Category.assoc, w_app e.hom, ed.s'_comp_ε_assoc, Category.id_comp]
+    rw [Category.assoc, Category.assoc, w_app e.hom, ed.s'_comp_ε_assoc]
     exact (SimplicialObject.Augmented.point.mapIso e).inv_hom_id
 
 /-- The transported initial last-degeneracy relation. -/

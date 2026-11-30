@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.Analysis.Convex.Subdifferential.SquareTransform
 public import ReasLib.Analysis.Matrix.EuclideanSeminorm

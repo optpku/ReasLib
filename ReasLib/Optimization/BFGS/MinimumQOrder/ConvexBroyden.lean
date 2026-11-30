@@ -119,7 +119,7 @@ private theorem bfgsStepGeometry
       exact Set.Icc_subset_Ici_self
     have hMinZero : IsMinOn (fun t : ℝ ↦ F (x k + t • d)) (Set.Ici 0) 0 := by
       simpa only [hαEq] using hExactData.2
-    have hNonnegative := hMinZero.localize.hasFDerivWithinAt_nonneg
+    have hNonnegative := hMinZero.isLocalMinOn.hasFDerivWithinAt_nonneg
       hDerivative.hasFDerivAt.hasFDerivWithinAt hCone
     have hNonnegative' : 0 ≤ inner ℝ g d := by
       simpa only [g, zero_smul, add_zero, ContinuousLinearMap.toSpanSingleton_apply,

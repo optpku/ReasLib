@@ -96,7 +96,7 @@ lemma tsum_poissonMeasure_Ici_succ_ne_top (Λ : NNReal) (rates : ℕ → NNReal)
     intro m
     by_cases hnm : n + 1 ≤ m
     · have hm : m ∈ Set.Ici (n + 1) := hnm
-      rw [Set.indicator_of_mem hm, poissonMeasure_singleton, poissonTailEnvelope, if_pos hnm]
+      rw [Set.indicator_of_mem hm, poissonMeasure_singleton, poissonTailEnvelope, ite_eq_left hnm]
       exact ENNReal.ofReal_le_ofReal (poisson_mass_le_pow_div_factorial Λ _ (hΛ (n + 1)) m)
     · have hnotmem : m ∉ Set.Ici (n + 1) := hnm
       simp [poissonTailEnvelope, Set.indicator_of_notMem, hnotmem, hnm]

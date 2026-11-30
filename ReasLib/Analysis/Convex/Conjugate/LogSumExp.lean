@@ -6,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ variable [NeZero n]
 /-- On simplex points, every affine-minus-log-sum-exp value is bounded above by the
 negative-entropy sum `∑ i, y i * log (y i)`. -/
 theorem logSumExpObjective_le_negativeEntropy_of_memStdSimplex
-    {y x : (Fin n → ℝ)} (hy : y ∈ stdSimplex ℝ (Fin n)) :
+    {y x : (Fin n → ℝ)} (hy : y ∈ standardSimplex ℝ (Fin n)) :
     (((dotProductEquiv ℝ (Fin n) y x : ℝ) : EReal) - log_sum_exp_function x) ≤
       ((∑ i, y i * Real.log (y i) : ℝ) : EReal) := by
   -- Apply Fenchel's inequality to the negative-entropy conjugate pair.
@@ -105,7 +106,7 @@ private theorem constantVectorObjective_value
 /-- Every strict lower real bound below the negative-entropy value on the simplex is exceeded
 by the conjugate objective at an explicit logarithmic witness. -/
 private theorem existsLogSumExpWitness_gt_of_ltEntropy_onStdSimplex
-    {y : (Fin n → ℝ)} (hy : y ∈ stdSimplex ℝ (Fin n)) {r : ℝ}
+    {y : (Fin n → ℝ)} (hy : y ∈ standardSimplex ℝ (Fin n)) {r : ℝ}
     (hr : r < ∑ i, y i * Real.log (y i)) :
     ∃ x : (Fin n → ℝ), (r : EReal) < (((dotProductEquiv ℝ (Fin n) y x : ℝ) : EReal) - log_sum_exp_function x) := by
   let entropy : ℝ := ∑ i, y i * Real.log (y i)
@@ -185,7 +186,7 @@ private theorem existsLogSumExpWitness_gt_of_ltEntropy_onStdSimplex
 /-- Outside the simplex, the defining supremum for the conjugate of
 `log_sum_exp_function` is unbounded above, so the conjugate value is `⊤`. -/
 private theorem logSumExpConjugate_eq_top_of_notMemStdSimplex
-    {y : (Fin n → ℝ)} (hy : y ∉ stdSimplex ℝ (Fin n)) :
+    {y : (Fin n → ℝ)} (hy : y ∉ standardSimplex ℝ (Fin n)) :
     conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) = ⊤ := by
   rw [conjugate_function_apply, EReal.eq_top_iff_forall_lt]
   intro b
@@ -332,7 +333,7 @@ theorem log_sum_exp_function_conjugate :
     (fun y : (Fin n → ℝ) ↦ conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y)) =
       negative_entropy_on_stdSimplex n := by
   funext y
-  by_cases hy : y ∈ stdSimplex ℝ (Fin n)
+  by_cases hy : y ∈ standardSimplex ℝ (Fin n)
   · -- On the simplex, identify the supremum with the entropy value using upper and lower witnesses.
     rw [conjugate_function_apply, negative_entropy_on_stdSimplex_of_mem hy]
     refine sSup_eq_of_forall_le_of_forall_lt_exists_gt ?_ ?_
@@ -361,7 +362,7 @@ theorem log_sum_exp_function_conjugate_eq (y : (Fin n → ℝ)) :
 /-- On `stdSimplex ℝ (Fin n)`, the conjugate of `log_sum_exp_function` is the entropy sum
 `∑ i, y i * log (y i)`. -/
 @[simp] theorem log_sum_exp_function_conjugate_of_mem
-    {y : (Fin n → ℝ)} (hy : y ∈ stdSimplex ℝ (Fin n)) :
+    {y : (Fin n → ℝ)} (hy : y ∈ standardSimplex ℝ (Fin n)) :
     conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) =
       ((∑ i, y i * Real.log (y i) : ℝ) : EReal) := by
   rw [log_sum_exp_function_conjugate_eq]
@@ -369,7 +370,7 @@ theorem log_sum_exp_function_conjugate_eq (y : (Fin n → ℝ)) :
 
 /-- Outside `stdSimplex ℝ (Fin n)`, the conjugate of `log_sum_exp_function` is `∞`. -/
 @[simp] theorem log_sum_exp_function_conjugate_of_not_mem
-    {y : (Fin n → ℝ)} (hy : y ∉ stdSimplex ℝ (Fin n)) :
+    {y : (Fin n → ℝ)} (hy : y ∉ standardSimplex ℝ (Fin n)) :
     conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) = ⊤ := by
   rw [log_sum_exp_function_conjugate_eq]
   simpa using negative_entropy_on_stdSimplex_of_not_mem hy

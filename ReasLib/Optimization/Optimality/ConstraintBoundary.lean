@@ -126,7 +126,7 @@ theorem optimalSolutionSet_xor_singleton_or_boundary
     (yTilde : E)
     (hyTilde :
       constrained_problem_solutions (fun x => OrderDual.toDual (g x)) ({x | f1 x ≤ 0}) = {yTilde}) :
-    Xor'
+    Xor
       (f2 yTilde ≤ 0 ∧ constrained_problem_solutions (fun x => OrderDual.toDual (g x)) ({x | f1 x ≤ 0 ∧ f2 x ≤ 0}) = {yTilde})
       (0 < f2 yTilde ∧
       constrained_problem_solutions (fun x => OrderDual.toDual (g x)) ({x | f1 x ≤ 0 ∧ f2 x ≤ 0}) =

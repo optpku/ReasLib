@@ -5,6 +5,7 @@ public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.StdSimplex
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ noncomputable def coordinatewiseMax (x : ι → ℝ) : ℝ :=
 /-- The face of the standard simplex supported on the active coordinates of `x`, namely the
 indices `i` with `coordinatewiseMax x = x i`. -/
 def activeCoordinateFace (x : ι → ℝ) : Set (ι → ℝ) :=
-  {l | l ∈ stdSimplex ℝ ι ∧ ∀ i, coordinatewiseMax x ≠ x i → l i = 0}
+  {l | l ∈ standardSimplex ℝ ι ∧ ∀ i, coordinatewiseMax x ≠ x i → l i = 0}
 
 -- Proof sketch: unfold `activeCoordinateFace`; membership is exactly the conjunction that `λ`
 -- lies in the standard simplex and vanishes on every inactive coordinate.
@@ -33,7 +34,7 @@ def activeCoordinateFace (x : ι → ℝ) : Set (ι → ℝ) :=
 supported on the active coordinates of `x`. -/
 @[simp] theorem mem_activeCoordinateFace_iff {x l : ι → ℝ} :
     l ∈ activeCoordinateFace x ↔
-      l ∈ stdSimplex ℝ ι ∧ ∀ i, coordinatewiseMax x ≠ x i → l i = 0 := by
+      l ∈ standardSimplex ℝ ι ∧ ∀ i, coordinatewiseMax x ≠ x i → l i = 0 := by
   -- Unfolding the owner definition exposes exactly the simplex and inactive-support clauses.
   rfl
 
@@ -104,7 +105,7 @@ theorem coordinatewiseMax_add_const [Finite ι] (x : ι → ℝ) (t : ℝ) :
 /-- For a constant coordinate vector, every coordinate is active, so the active face is the whole
 standard simplex. -/
 @[simp] theorem activeCoordinateFace_const_eq_stdSimplex (α : ℝ) :
-    activeCoordinateFace (fun _ : ι ↦ α) = stdSimplex ℝ ι := by
+    activeCoordinateFace (fun _ : ι ↦ α) = standardSimplex ℝ ι := by
   ext l
   simp [activeCoordinateFace, coordinatewiseMax_eq_sup']
 
@@ -422,7 +423,7 @@ theorem euclidean_subdifferentialAt_coordinatewiseMax_const_eq_stdSimplex
     euclideanSubdifferentialAt
         (fun y : EuclideanSpace ℝ ι ↦ coordinatewiseMax (ofLp y))
         (toLp 2 fun _ : ι ↦ α) =
-      toLp 2 '' (stdSimplex ℝ ι : Set (ι → ℝ)) := by
+      toLp 2 '' (standardSimplex ℝ ι : Set (ι → ℝ)) := by
   -- Rewrite the main theorem at the constant vector and collapse the active face to the simplex.
   simpa [activeCoordinateFace_const_eq_stdSimplex] using
     (euclidean_subdifferentialAt_coordinatewiseMax_eq_activeCoordinateFace
@@ -434,7 +435,7 @@ theorem subdifferentialAt_coordinatewiseMax_const_eq_image_stdSimplex
     subdifferentialAt
         (fun y : EuclideanSpace ℝ ι ↦ coordinatewiseMax (ofLp y))
         (toLp 2 fun _ : ι ↦ α) =
-      toDualMap ℝ (EuclideanSpace ℝ ι) '' (toLp 2 '' (stdSimplex ℝ ι : Set (ι → ℝ))) := by
+      toDualMap ℝ (EuclideanSpace ℝ ι) '' (toLp 2 '' (standardSimplex ℝ ι : Set (ι → ℝ))) := by
   -- The dual-side constant-vector case is the corresponding specialization of the image theorem.
   simpa [activeCoordinateFace_const_eq_stdSimplex] using
     (subdifferentialAt_coordinatewiseMax_eq_image_activeCoordinateFace

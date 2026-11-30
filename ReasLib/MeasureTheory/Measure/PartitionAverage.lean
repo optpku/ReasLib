@@ -79,7 +79,7 @@ theorem partitionAverageDensity_integrable
     Integrable (partitionAverageDensity μ ν Z) μ := by
   -- Finite sums of indicator constants are integrable under `IsFiniteMeasure μ`.
   unfold partitionAverageDensity
-  refine integrable_finset_sum Z.parts ?_
+  refine integrable_finsetSum Z.parts ?_
   intro C hC
   exact (integrable_const _).indicator C.2
 
@@ -174,7 +174,7 @@ private theorem setIntegral_partitionAverageDensity_eq_sum_of_subset
             (C : Set Ω).indicator
               (fun _ ↦ if μ (C : Set Ω) = 0 then 0 else (ν (C : Set Ω)).toReal / (μ (C : Set Ω)).toReal)
               ω ∂μ := by
-      rw [integral_finset_sum]
+      rw [integral_finsetSum]
       intro C hCZ
       exact (integrable_const _).indicator C.2
     _ = ∑ C ∈ S,
@@ -199,7 +199,7 @@ private theorem setIntegral_partitionAverageDensity_eq_sum_of_subset
       · simp [hμC]
       · have hμC_toReal : (μ (C : Set Ω)).toReal ≠ 0 := by
           exact ENNReal.toReal_ne_zero.mpr ⟨hμC, by finiteness⟩
-        rw [Measure.real, if_neg hμC]
+        rw [Measure.real, ite_eq_right hμC]
         calc
           (μ (C : Set Ω)).toReal * ((ν (C : Set Ω)).toReal / (μ (C : Set Ω)).toReal)
             = ((ν (C : Set Ω)).toReal / (μ (C : Set Ω)).toReal) * (μ (C : Set Ω)).toReal := by
@@ -361,7 +361,7 @@ private theorem eLpNorm_indicator_partitionAverageDensity_eq_setIntegral
   calc
     eLpNorm (cellUnion S |>.indicator (partitionAverageDensity μ ν Z)) 1 μ
       = ∫⁻ ω, ENNReal.ofReal (((cellUnion S).indicator (partitionAverageDensity μ ν Z)) ω) ∂μ := by
-          rw [eLpNorm_one_eq_lintegral_enorm]
+          rw [eLpNorm_one_eq_lintegral_enorm hInt.aestronglyMeasurable]
           congr 1
           ext ω
           by_cases hω : ω ∈ cellUnion S
@@ -403,7 +403,7 @@ private theorem highRatioCell_nonzero_and_mulMeasureReal_le
     K * μ.real (C : Set Ω) = K * (μ (C : Set Ω)).toReal := rfl
     _ ≤ cellAverage (μ := μ) (ν := ν) C * (μ (C : Set Ω)).toReal := hKC'
     _ = ν.real (C : Set Ω) := by
-      rw [Measure.real, cellAverage, if_neg hμC]
+      rw [Measure.real, cellAverage, ite_eq_right hμC]
       field_simp [hμC_toReal_ne]
 
 /-- At a positive threshold `K`, the real `μ`-mass of the union of cells with average at
@@ -782,7 +782,13 @@ theorem partitionAverage_iff_absolutelyContinuous :
     refine uniformIntegrable_of le_rfl ENNReal.one_ne_top
       (fun Z ↦ partitionAverageDensity_aestronglyMeasurable (μ := μ) (ν := ν) Z) ?_
     intro ε hε
-    exact tailBound_partitionAverageDensity_of_absolutelyContinuous (μ := μ) (ν := ν) hνμ hε
+    by_cases hε_top : ε = ∞
+    · subst ε
+      exact ⟨0, fun _ ↦ le_top⟩
+    · have hε_real : 0 < ε.toReal := ENNReal.toReal_pos hε.ne' hε_top
+      simpa only [ENNReal.ofReal_toReal hε_top] using
+        tailBound_partitionAverageDensity_of_absolutelyContinuous
+          (μ := μ) (ν := ν) hνμ hε_real
 
 -- Proof sketch: combine the preceding equivalence with
 -- `absolutelyContinuous_iff_totallyContinuous`.

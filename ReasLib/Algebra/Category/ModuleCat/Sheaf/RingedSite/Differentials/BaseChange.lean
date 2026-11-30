@@ -21,7 +21,6 @@ presheaves and then descended through the universal derivation.
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
 open scoped RelativeDerivation SheafOfModules.RingedSite
 
 noncomputable section

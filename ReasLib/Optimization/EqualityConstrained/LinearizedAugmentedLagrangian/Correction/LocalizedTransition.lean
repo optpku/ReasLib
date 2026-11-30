@@ -133,7 +133,7 @@ theorem canonicalRawEstimateAt_of_refresh
         oracle.sampleGradient s.1 (batch i) := by
   -- Select the refresh branch of the owner definition once.
   unfold canonicalRawEstimateAt
-  rw [if_pos hrefresh]
+  rw [ite_eq_left hrefresh]
 
 /-- Away from refresh indices, the explicit
 transition adds the fresh difference-batch average to the stored raw estimate. -/
@@ -147,7 +147,7 @@ theorem canonicalRawEstimateAt_of_update
           oracle.sampleGradient s.2.1 (batch i)) := by
   -- Select the update branch of the owner definition once.
   unfold canonicalRawEstimateAt
-  rw [if_neg hnonrefresh]
+  rw [ite_eq_right hnonrefresh]
 
 /-- The explicit raw-estimate transition is
 measurable in the numerical state and fresh batch. -/
@@ -170,11 +170,11 @@ theorem measurable_canonicalRawEstimateAt
     (measurable_pi_apply i).comp measurable_snd
   -- Split only the deterministic refresh schedule; each branch is a finite sum.
   by_cases hrefresh : k % Q = 0
-  · simp only [canonicalRawEstimateAt, if_pos hrefresh]
+  · simp only [canonicalRawEstimateAt, ite_eq_left hrefresh]
     exact (Finset.measurable_sum (Finset.range B) fun i _ ↦
       oracle.measurable_sampleGradient.comp
         (hpoint.prodMk (hsample i))).const_smul ((B : ℝ)⁻¹)
-  · simp only [canonicalRawEstimateAt, if_neg hrefresh]
+  · simp only [canonicalRawEstimateAt, ite_eq_right hrefresh]
     exact hpreviousRaw.add
       ((Finset.measurable_sum (Finset.range b) fun i _ ↦
         (oracle.measurable_sampleGradient.comp
@@ -309,12 +309,12 @@ theorem measurable_canonicalActiveBaseStepAt
         (Q := Q) (B := B) (b := b) h_region k) :=
     ((measurable_canonicalModelInputAt h oracle Q B b k).comp
       measurable_activeNumericalInput).subtype_mk
-  let solver := Set.restrict (LALM.Run.modelStepRegularityDomain h)
+  let solver := Set.domRestrict (LALM.Run.modelStepRegularityDomain h)
     (fun input ↦ LALM.Run.modelStep c params.rho params.beta
       input.1 input.2.1 input.2.2)
   have hsolver : Continuous solver :=
     (LALM.Run.continuousOn_modelStep h params.rho params.beta
-      params.spec.1.2.2.1 params.spec.1.2.1).restrict
+      params.spec.1.2.2.1 params.spec.1.2.1).domRestrict
   change Measurable
     (solver ∘ canonicalActiveRegularModelInput
       (Q := Q) (B := B) (b := b) h_region k)
@@ -424,7 +424,7 @@ with correction restricted to its regularity domain. -/
 theorem canonicalActiveNextPointAt_eq_restrict
     (h_region : RegionCondition h oracle params confidence X) (k : ℕ) :
     canonicalActiveNextPointAt h oracle params Q B b (X := X) k =
-      Set.restrict
+      Set.domRestrict
           (stepRegularityDomain h)
           (fun xp ↦ nextPoint c xp.1 xp.2) ∘
         canonicalActiveTrialData h_region (Q := Q) (B := B) (b := b) k := by
@@ -437,10 +437,10 @@ theorem measurable_canonicalActiveNextPointAt
     (h_region : RegionCondition h oracle params confidence X) (k : ℕ) :
     Measurable (canonicalActiveNextPointAt h oracle params Q B b (X := X) k) := by
   have hrestricted : Continuous
-      (Set.restrict
+      (Set.domRestrict
         (stepRegularityDomain h)
         (fun xp ↦ nextPoint c xp.1 xp.2)) :=
-    (continuousOn_nextPoint h).restrict
+    (continuousOn_nextPoint h).domRestrict
   -- Compose the continuous restricted correction with measurable active trial data.
   rw [canonicalActiveNextPointAt_eq_restrict h_region k]
   exact hrestricted.measurable.comp
@@ -845,7 +845,7 @@ theorem canonicalLocalizedTransition_active_of_mem
   have hdistrib :
       (MeasurableEquiv.sumProdDistrib Unit (ActivePreBatchState h params X) (ℕ → Ξ))
           (Sum.inr s, batch) = Sum.inr (s, batch) := rfl
-  rw [Function.comp_apply, hdistrib, Sum.elim_inr, dif_pos hnext]
+  rw [Function.comp_apply, hdistrib, Sum.elim_inr, dite_eq_left hnext]
 
 /-- An active transition whose corrected point
 leaves the localization set becomes inactive. -/
@@ -862,7 +862,7 @@ theorem canonicalLocalizedTransition_active_of_not_mem
   have hdistrib :
       (MeasurableEquiv.sumProdDistrib Unit (ActivePreBatchState h params X) (ℕ → Ξ))
           (Sum.inr s, batch) = Sum.inr (s, batch) := rfl
-  rw [Function.comp_apply, hdistrib, Sum.elim_inr, dif_neg hnext]
+  rw [Function.comp_apply, hdistrib, Sum.elim_inr, dite_eq_right hnext]
 
 end LALM.Correction.StochasticRun.Localization
 

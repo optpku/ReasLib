@@ -49,6 +49,6 @@ class IsGradedCommutative (A : GradedAlgebraSheaf 𝒪 ℕ) : Prop where
   mul_comm : ∀ (U : Cᵒᵖ) (n m : ℕ)
     (a : A.sections U n) (b : A.sections U m),
     HEq (A.mul U n m a b)
-      ((-1 : 𝒪.obj.obj U) ^ (n * m) • A.mul U m n b a)
+      ((-1 : (ringSheaf J 𝒪).obj.obj U) ^ (n * m) • A.mul U m n b a)
 
 end SheafOfModules.RingedSite.GradedAlgebraSheaf

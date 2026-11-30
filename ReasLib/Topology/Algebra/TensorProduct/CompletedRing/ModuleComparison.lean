@@ -104,8 +104,7 @@ theorem stageFactors_mapFactor {I I' : Ideal A} {J J' : Ideal B}
         (Ideal.Quotient.factorₐ R hJJ') z) =
     _root_.TensorProduct.map (stageFactor R (fun _ hx => hIU (hII' hx)))
       (stageFactor R (fun _ hx => hJV (hJJ' hx))) z := by
-  induction z using _root_.TensorProduct.induction_on with
-  | zero => simp
+  induction z using _root_.TensorProduct.inductionOn with
   | tmul x y =>
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -195,8 +194,7 @@ theorem toRingStage_compatible (f : _root_.TensorProduct.Completed R A B)
   rw [← f.2 ⟨idealSubmodule R I.1, I.2⟩ ⟨idealSubmodule R I'.1, I'.2⟩
     ⟨idealSubmodule R J.1, J.2⟩ ⟨idealSubmodule R J'.1, J'.2⟩ hII' hJJ']
   generalize f.1 ⟨idealSubmodule R I.1, I.2⟩ ⟨idealSubmodule R J.1, J.2⟩ = z
-  induction z using _root_.TensorProduct.induction_on with
-  | zero => simp
+  induction z using _root_.TensorProduct.inductionOn with
   | tmul x y =>
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective (idealSubmodule R I.1) x
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective (idealSubmodule R J.1) y

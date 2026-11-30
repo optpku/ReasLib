@@ -56,7 +56,7 @@ private lemma isSemialgebraic_infimum_graph {S : ℝ → Set ℝ}
     (Set.isSemialgebraic_binary hAbove hEPulled (· → ·))
   convert Set.isSemialgebraic_binary hl hGreatest And using 1
   ext z
-  simp only [scalarGraphOn, mem_setOf_eq, mem_univ, true_and]
+  simp only [scalarGraphOn, mem_ofPred_eq, mem_univ, true_and]
   constructor
   · intro hz
     rw [hz]
@@ -87,7 +87,7 @@ private lemma isSemialgebraic_div_graph {l : ℝ → ℝ} {η : ℝ}
     simpa only [x, y, s, map_mul, MvPolynomial.eval_X] using
       Set.isSemialgebraicEval_eq (y * s) x
   have hw : {z : K → ℝ | z (Sum.inl (Sum.inl ())) ∈ Ioo 0 η}.isSemialgebraic := by
-    simpa only [x, map_zero, MvPolynomial.eval_X, MvPolynomial.eval_C, mem_Ioo, mem_setOf_eq] using
+    simpa only [x, map_zero, MvPolynomial.eval_X, MvPolynomial.eval_C, mem_Ioo, mem_ofPred_eq] using
       Set.isSemialgebraic_binary (Set.isSemialgebraicEval_lt 0 x)
         (Set.isSemialgebraicEval_lt x (MvPolynomial.C η)) And
   have hProj := @Set.isSemialgebraicExistsScalar (Unit ⊕ Unit) _ (fun z v ↦
@@ -95,7 +95,7 @@ private lemma isSemialgebraic_div_graph {l : ℝ → ℝ} {η : ℝ}
     (Set.isSemialgebraic_binary (Set.isSemialgebraic_binary hL hEq And) hw And)
   convert hProj using 1
   ext z
-  simp only [scalarGraphOn, mem_setOf_eq]
+  simp only [scalarGraphOn, mem_ofPred_eq]
   constructor
   · rintro ⟨ht, hy⟩
     exact ⟨_, ⟨rfl, (eq_div_iff (hPos _ ht).ne').mp hy⟩, ht⟩
@@ -123,7 +123,7 @@ private lemma isSemialgebraic_clipped_level_norm {d : ℕ}
     (MvPolynomial.C (1 : ℝ))
   convert Set.isSemialgebraic_binary hOne hProj Or using 1
   ext z
-  simp only [mem_setOf_eq, mem_preimage, Function.comp_apply, MvPolynomial.eval_X,
+  simp only [mem_ofPred_eq, mem_preimage, Function.comp_apply, MvPolynomial.eval_X,
     MvPolynomial.eval_C, coord, Sum.elim_inl, Sum.elim_inr, mem_insert_iff]
   refine or_congr Iff.rfl ⟨?_, ?_⟩
   · rintro ⟨y, hy, v, hv, hval, hn⟩

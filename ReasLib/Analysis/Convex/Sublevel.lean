@@ -115,7 +115,7 @@ lemma convex_iInter_sublevel_sets {n : Nat} {I : Type*}
   have hconv : ∀ i, Convex ℝ {x | f i x ≤ (α i : EReal)} := by
     intro i
     exact (convexFunction_level_sets_convex (f := f i) (α := (α i : EReal)) (hf i)).2
-  simpa [Set.setOf_forall] using (convex_iInter hconv)
+  simpa [Set.ofPred_forall] using (convex_iInter hconv)
 
 /-- A convex extended-real function has convex strict and weak sublevels. Simultaneous
 real sublevel constraints for a family of convex functions define a convex set. When the

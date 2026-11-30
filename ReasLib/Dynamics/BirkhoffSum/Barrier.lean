@@ -40,7 +40,7 @@ lemma measurableSet_birkhoffSumBarrierEvent [MeasurableSpace Ω]
         (⋂ n : ℕ,
           {ω : Ω | (1 : ℝ) / (k + 1) <
             birkhoffSum τ f (n + 1) ω}) by
-    simpa [birkhoffSumBarrierEvent, Set.setOf_forall]
+    simpa [birkhoffSumBarrierEvent, Set.ofPred_forall]
   refine MeasurableSet.iInter fun n : ℕ ↦ ?_
   exact measurableSet_lt measurable_const (measurable_birkhoffSum hτ hf (n + 1))
 
@@ -67,7 +67,7 @@ private lemma birkhoffSum_iterate_eq_sub (τ : Ω → Ω) (f : Ω → ℝ) (j m 
       birkhoffSum τ f (j + m) ω =
         birkhoffSum τ f j ω +
           birkhoffSum τ f m (τ^[j] ω) :=
-    birkhoffSum_add τ f j m ω
+    birkhoffSum_add_right_apply τ f j m ω
   have hsub :=
     congrArg
       (fun t : ℝ ↦ t - birkhoffSum τ f j ω)

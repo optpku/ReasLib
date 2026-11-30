@@ -104,11 +104,10 @@ theorem evalAddIso_zero_add_hom
     (evalAddIso L A 0 n).hom =
       (evalIndexIso L A (Int.zero_add n)).hom ≫
         ((tensorRight L).asEquivalence ^ n).functor.map (evalZeroIso L A).inv := by
-  dsimp [eval, evalAddIso, evalIndexIso, evalZeroIso,
+  dsimp only [eval, evalAddIso, evalIndexIso, evalZeroIso,
     Equivalence.powObjAddIso, Equivalence.powObjIndexIso,
-    Equivalence.powIndexIso, Functor.comp, Functor.id, Equivalence.refl]
-  simpa only [Iso.app_hom, Iso.app_inv, eqToIso.hom, eqToHom_app,
-    Functor.comp, Functor.id, Equivalence.refl, Equivalence.pow_zero] using
+    Equivalence.powIndexIso, Iso.app]
+  simpa only [eqToIso.hom, eqToHom_app] using
     Equivalence.powAddIso_zero_add_hom_app
       (tensorRight L).asEquivalence n A
 
@@ -118,11 +117,10 @@ theorem evalAddIso_add_zero_hom
     (evalAddIso L A n 0).hom =
       (evalIndexIso L A (Int.add_zero n)).hom ≫
         (evalZeroIso L (eval L A n)).inv := by
-  dsimp [eval, evalAddIso, evalIndexIso, evalZeroIso,
+  dsimp only [eval, evalAddIso, evalIndexIso, evalZeroIso,
     Equivalence.powObjAddIso, Equivalence.powObjIndexIso,
-    Equivalence.powIndexIso, Functor.comp, Functor.id, Equivalence.refl]
-  simpa only [Iso.app_hom, Iso.app_inv, eqToIso.hom, eqToHom_app,
-    Functor.comp, Functor.id, Equivalence.refl, Equivalence.pow_zero] using
+    Equivalence.powIndexIso, Iso.app]
+  simpa only [eqToIso.hom, eqToHom_app] using
     Equivalence.powAddIso_add_zero_hom_app
       (tensorRight L).asEquivalence n A
 

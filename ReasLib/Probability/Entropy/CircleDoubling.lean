@@ -10,6 +10,8 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.MeasureTheory.Measure.Measurability
+public import ReasLib.Probability.PMF.Uniform
 
 public section
 
@@ -343,7 +345,7 @@ private theorem measurePreserving_modOneDoublingChartToUnitInterval :
 theorem measurable_doublingBinaryCode :
     Measurable doublingBinaryCode := by
   classical
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro n
   let s : Set UnitAddCircle := (doubling^[n]) ⁻¹' rightHalf
   have hs : MeasurableSet s := by
@@ -405,7 +407,7 @@ measurable finite-valued map. -/
 private theorem measurable_bernoulliPrefixProjection (n : ℕ+) :
     Measurable (fun ω : ℕ → Bool ↦ fun i : Fin n ↦ ω i) := by
   -- Proof comment: the finite restriction map is measurable coordinatewise.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa using (measurable_pi_apply (i : ℕ) :
     Measurable (fun ω : ℕ → Bool ↦ ω (i : ℕ)))
 
@@ -539,15 +541,15 @@ private theorem binaryPrefixLeftEndpoint_bounds :
       by_cases h0 : w 0
       · -- Proof comment: the `true` branch prepends the right half `[1/2, 1)`.
         constructor
-        · rw [binaryPrefixLeftEndpoint, if_pos h0]
+        · rw [binaryPrefixLeftEndpoint, ite_eq_left h0]
           positivity
-        · rw [binaryPrefixLeftEndpoint, if_pos h0, pow_succ]
+        · rw [binaryPrefixLeftEndpoint, ite_eq_left h0, pow_succ]
           nlinarith
       · -- Proof comment: the `false` branch prepends the left half `[0, 1/2)`.
         constructor
-        · rw [binaryPrefixLeftEndpoint, if_neg h0]
+        · rw [binaryPrefixLeftEndpoint, ite_eq_right h0]
           positivity
-        · rw [binaryPrefixLeftEndpoint, if_neg h0, pow_succ]
+        · rw [binaryPrefixLeftEndpoint, ite_eq_right h0, pow_succ]
           nlinarith
 
 /-- The dyadic interval cut out by a Boolean prefix has measure
@@ -568,7 +570,7 @@ private theorem volume_binaryPrefixInterval (n : ℕ) (w : Fin n → Bool) :
     -- Proof comment: once the endpoint bounds are known, coercing from `unitInterval` to `ℝ`
     -- identifies the subtype interval with the usual real half-open interval.
     ext y
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, Set.mem_Ico]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact hx
@@ -611,7 +613,7 @@ private theorem chartPrefix_eq_iff_mem_binaryPrefixInterval :
           have hstep :=
             (chartPrefix_eq_iff_mem_binaryPrefixInterval n wTail (modOneDoublingChartStep x)).1 hxTail
           rw [modOneDoublingChartStep_eq_two_mul_sub_one_of_half_le x hxHalf] at hstep
-          rw [binaryPrefixLeftEndpoint, if_pos h0, pow_succ]
+          rw [binaryPrefixLeftEndpoint, ite_eq_left h0, pow_succ]
           constructor <;> nlinarith
         · have hxHalf : (x : ℝ) < 1 / 2 := by
             have hxFalse : finTwoEquiv (Real.digits (x : ℝ) 2 0) = false := by
@@ -633,12 +635,12 @@ private theorem chartPrefix_eq_iff_mem_binaryPrefixInterval :
           have hstep :=
             (chartPrefix_eq_iff_mem_binaryPrefixInterval n wTail (modOneDoublingChartStep x)).1 hxTail
           rw [modOneDoublingChartStep_eq_two_mul_of_lt_half x hxHalf] at hstep
-          rw [binaryPrefixLeftEndpoint, if_neg h0, pow_succ]
+          rw [binaryPrefixLeftEndpoint, ite_eq_right h0, pow_succ]
           constructor <;> nlinarith
       · intro hx
         by_cases h0 : w 0
         · have hxHalf : (1 / 2 : ℝ) ≤ (x : ℝ) := by
-            rw [binaryPrefixLeftEndpoint, if_pos h0, pow_succ] at hx
+            rw [binaryPrefixLeftEndpoint, ite_eq_left h0, pow_succ] at hx
             nlinarith [hx.1, hTailLo]
           have hstep :
               binaryPrefixLeftEndpoint n wTail ≤
@@ -646,7 +648,7 @@ private theorem chartPrefix_eq_iff_mem_binaryPrefixInterval :
                 (((modOneDoublingChartStep x : Set.Ico (0 : ℝ) ((0 : ℝ) + 1)) : ℝ)) <
                   binaryPrefixLeftEndpoint n wTail + (1 / 2 : ℝ) ^ n := by
             rw [modOneDoublingChartStep_eq_two_mul_sub_one_of_half_le x hxHalf]
-            rw [binaryPrefixLeftEndpoint, if_pos h0, pow_succ] at hx
+            rw [binaryPrefixLeftEndpoint, ite_eq_left h0, pow_succ] at hx
             constructor <;> nlinarith
           have hxTail :=
             (chartPrefix_eq_iff_mem_binaryPrefixInterval n wTail (modOneDoublingChartStep x)).2 hstep
@@ -656,7 +658,7 @@ private theorem chartPrefix_eq_iff_mem_binaryPrefixInterval :
           · intro i
             simpa [wTail] using (modOneDoublingChartStep_digit_shift x i).symm.trans (hxTail i)
         · have hxHalf : (x : ℝ) < 1 / 2 := by
-            rw [binaryPrefixLeftEndpoint, if_neg h0, pow_succ] at hx
+            rw [binaryPrefixLeftEndpoint, ite_eq_right h0, pow_succ] at hx
             nlinarith [hx.2, hTailHi]
           have hstep :
               binaryPrefixLeftEndpoint n wTail ≤
@@ -664,7 +666,7 @@ private theorem chartPrefix_eq_iff_mem_binaryPrefixInterval :
                 (((modOneDoublingChartStep x : Set.Ico (0 : ℝ) ((0 : ℝ) + 1)) : ℝ)) <
                   binaryPrefixLeftEndpoint n wTail + (1 / 2 : ℝ) ^ n := by
             rw [modOneDoublingChartStep_eq_two_mul_of_lt_half x hxHalf]
-            rw [binaryPrefixLeftEndpoint, if_neg h0, pow_succ] at hx
+            rw [binaryPrefixLeftEndpoint, ite_eq_right h0, pow_succ] at hx
             constructor <;> nlinarith
           have hxTail :=
             (chartPrefix_eq_iff_mem_binaryPrefixInterval n wTail (modOneDoublingChartStep x)).2 hstep
@@ -708,7 +710,7 @@ private theorem canonicalPrefixFiber_ae_eq_binaryPrefixInterval (n : ℕ) (w : F
 distributed on Boolean words. -/
 private theorem fairBernoulliPrefixLaw_eq_uniform (n : ℕ+) :
     Measure.map (fun ω : ℕ → Bool ↦ fun i : Fin n ↦ ω i) ProbabilityTheory.binaryDigitMeasure =
-      (PMF.uniformOfFintype (Fin n → Bool)).toMeasure := by
+      (PMF.uniformOnFintype (Fin n → Bool)).toMeasure := by
   rw [ProbabilityTheory.binaryDigitMeasure]
   rw [Measure.map_map (measurable_bernoulliPrefixProjection n) Real.measurable_binaryDigits]
   have hprefixMeas :
@@ -719,7 +721,7 @@ private theorem fairBernoulliPrefixLaw_eq_uniform (n : ℕ+) :
   change (Measure.map
       (fun x : unitInterval ↦ fun i : Fin n ↦ Real.binaryDigits x i) volume)
       ({w} : Set (Fin n → Bool)) =
-    (PMF.uniformOfFintype (Fin n → Bool)).toMeasure ({w} : Set (Fin n → Bool))
+    (PMF.uniformOnFintype (Fin n → Bool)).toMeasure ({w} : Set (Fin n → Bool))
   rw [Measure.map_apply hprefixMeas (measurableSet_singleton w)]
   have hfiber :
       {x : unitInterval | ∀ i : Fin n, Real.binaryDigits x i = w i} =ᵐ[volume]
@@ -744,14 +746,14 @@ private theorem fairBernoulliPrefixLaw_eq_uniform (n : ℕ+) :
             (x : ℝ) < binaryPrefixLeftEndpoint n w + (1 / 2 : ℝ) ^ (n : ℕ)} := by
           exact measure_congr hfiber
     _ = ENNReal.ofReal ((1 / 2 : ℝ) ^ (n : ℕ)) := volume_binaryPrefixInterval (n : ℕ) w
-    _ = (PMF.uniformOfFintype (Fin n → Bool)).toMeasure ({w} : Set (Fin n → Bool)) := by
-          simp [PMF.uniformOfFintype_apply, ENNReal.inv_pow]
+    _ = (PMF.uniformOnFintype (Fin n → Bool)).toMeasure ({w} : Set (Fin n → Bool)) := by
+          simp [PMF.uniformOnFintype_apply, ENNReal.inv_pow]
 
 /-- The first `n` bits of the doubling itinerary are uniformly
 distributed. -/
 private theorem modOneDoublingPrefixLaw_eq_uniform (n : ℕ+) :
     Measure.map (modOneDoublingPrefixCode n) volume =
-      (PMF.uniformOfFintype (Fin n → Bool)).toMeasure := by
+      (PMF.uniformOnFintype (Fin n → Bool)).toMeasure := by
   -- Proof comment: truncate the full Bernoulli itinerary law to the first `n` coordinates and
   -- invoke the corresponding finite-prefix law of the fair Bernoulli measure.
   calc
@@ -764,7 +766,7 @@ private theorem modOneDoublingPrefixLaw_eq_uniform (n : ℕ+) :
     _ = Measure.map (fun ω : ℕ → Bool ↦ fun i : Fin n ↦ ω i)
           ProbabilityTheory.binaryDigitMeasure := by
             rw [map_doublingBinaryCode_eq_binaryDigitMeasure]
-    _ = (PMF.uniformOfFintype (Fin n → Bool)).toMeasure :=
+    _ = (PMF.uniformOnFintype (Fin n → Bool)).toMeasure :=
           fairBernoulliPrefixLaw_eq_uniform n
 
 /-- The explicit Boolean prefix code is the coordinatewise relabeling
@@ -786,14 +788,14 @@ private theorem modOneDoublingPrefixSimpleFunc_eq_label_prefixBlockCode (n : ℕ
 /-- The entropy of a uniform Boolean word of length `n` is `n * log 2`,
 so the normalized value equals the entropy of the fair two-point law. -/
 private theorem uniformBoolWordEntropyNormalized (n : ℕ+) :
-    entropy (PMF.uniformOfFintype (Fin n → Bool)) * (((n : ℕ) : EReal)⁻¹) =
-      entropy (PMF.uniformOfFintype (Fin 2)) := by
+    entropy (PMF.uniformOnFintype (Fin n → Bool)) * (((n : ℕ) : EReal)⁻¹) =
+      entropy (PMF.uniformOnFintype (Fin 2)) := by
   have hwords :
-      entropy (PMF.uniformOfFintype (Fin n → Bool)) =
+      entropy (PMF.uniformOnFintype (Fin n → Bool)) =
         (Real.log (Fintype.card (Fin n → Bool)) : EReal) := by
     simpa using (entropy_uniformOfFintype_eq_log_card (E := Fin n → Bool))
   have htwo :
-      entropy (PMF.uniformOfFintype (Fin 2)) =
+      entropy (PMF.uniformOnFintype (Fin 2)) =
         (Real.log (Fintype.card (Fin 2)) : EReal) := by
     simpa using (entropy_uniformOfFintype_eq_log_card (E := Fin 2))
   rw [hwords, htwo]
@@ -836,7 +838,8 @@ theorem halfPartition_isGenerator_doubling :
   have hA : A ∈ halfPartition.parts := (mem_parts_halfPartition_iff A).2 (Or.inl rfl)
   let mGenerated : MeasurableSpace UnitAddCircle := MeasurableSpace.generateFrom G
   have hcode : Measurable[mGenerated, inferInstance] doublingBinaryCode := by
-    refine @measurable_pi_lambda _ _ _ mGenerated _ _ ?_
+    letI : MeasurableSpace UnitAddCircle := mGenerated
+    refine Measurable.of_eval ?_
     intro n
     let s : Set UnitAddCircle := (doubling^[n]) ⁻¹' rightHalf
     have hs_mem : s ∈ G :=
@@ -862,7 +865,7 @@ theorem halfPartition_blockEntropyNormalized_doubling (n : ℕ+) :
     (halfPartition.block doubling
         measurePreserving_doubling.measurable n).partitionEntropy volume *
       (((n : ℕ) : EReal)⁻¹) =
-        entropy (PMF.uniformOfFintype (Fin 2)) := by
+        entropy (PMF.uniformOnFintype (Fin 2)) := by
   classical
   let g : SimpleFunc UnitAddCircle (Fin n → halfPartition.parts) :=
     blockCode doubling measurePreserving_doubling.measurable halfPartition n
@@ -886,12 +889,12 @@ theorem halfPartition_blockEntropyNormalized_doubling (n : ℕ+) :
     rw [Measure.toPMF_toMeasure, ← PMF.toMeasure_map _ _ hlabel, Measure.toPMF_toMeasure]
     exact (congrArg (fun f : UnitAddCircle → Fin n → Bool ↦ Measure.map f volume) hfactor).trans
       (Measure.map_map hlabel g.measurable).symm
-  have huniform : pq = PMF.uniformOfFintype (Fin n → Bool) := by
+  have huniform : pq = PMF.uniformOnFintype (Fin n → Bool) := by
     apply PMF.toMeasure_injective
     dsimp only [pq]
     rw [Measure.toPMF_toMeasure]
     exact modOneDoublingPrefixLaw_eq_uniform n
-  have hEntropy : entropy pg = entropy (PMF.uniformOfFintype (Fin n → Bool)) := by
+  have hEntropy : entropy pg = entropy (PMF.uniformOnFintype (Fin n → Bool)) := by
     rw [← huniform, hmap]
     exact (PMF.entropy_map_eq_of_injective pg label (halfPartitionWordLabel_injective n)).symm
   rw [hblock, hEntropy]
@@ -901,7 +904,7 @@ theorem halfPartition_blockEntropyNormalized_doubling (n : ℕ+) :
 of the half partition for doubling, since each block has this value. -/
 private theorem modOneDoublingHalfPartition_dynamicalEntropy_eq_entropy_uniformFinTwo :
     h(volume, doubling, measurePreserving_doubling.measurable;
-      halfPartition) = entropy (PMF.uniformOfFintype (Fin 2)) := by
+      halfPartition) = entropy (PMF.uniformOnFintype (Fin 2)) := by
   -- Proof comment: once every normalized block entropy is the same constant, the defining infimum
   -- of dynamical entropy collapses to that singleton value.
   rw [MeasurableFinpartition.dynamicalEntropy_def]
@@ -911,7 +914,7 @@ private theorem modOneDoublingHalfPartition_dynamicalEntropy_eq_entropy_uniformF
             (halfPartition.block doubling
                 measurePreserving_doubling.measurable n).partitionEntropy volume *
               (((n : ℕ) : EReal)⁻¹)) =
-        {entropy (PMF.uniformOfFintype (Fin 2))} := by
+        {entropy (PMF.uniformOnFintype (Fin 2))} := by
     -- Proof comment: the previous helper shows that every point of the range is the same entropy
     -- constant.
     ext x
@@ -929,7 +932,7 @@ private theorem modOneDoublingHalfPartition_dynamicalEntropy_eq_entropy_uniformF
 binary Bernoulli shift. -/
 theorem kolmogorovSinai_doubling_eq_entropy_uniformFinTwo :
     h(volume, doubling, measurePreserving_doubling.measurable) =
-      entropy (PMF.uniformOfFintype (Fin 2)) := by
+      entropy (PMF.uniformOnFintype (Fin 2)) := by
   rw [MeasurableFinpartition.kolmogorovSinai_eq_dynamicalEntropy_of_isGenerator
     volume measurePreserving_doubling halfPartition halfPartition_isGenerator_doubling]
   exact modOneDoublingHalfPartition_dynamicalEntropy_eq_entropy_uniformFinTwo

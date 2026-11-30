@@ -170,14 +170,14 @@ public lemma nullMeasurableSet_of_isCaratheodory
     calc
       (MeasureTheory.volume : MeasureTheory.Measure ℝ) (V \ E) =
           (MeasureTheory.volume : MeasureTheory.Measure ℝ) (⋃ n : ℕ, U n \ E) := by
-            simp [V, Set.iUnion_diff]
+            simp [V, Set.iUnion_sdiff]
       _ ≤ ∑' n : ℕ, (MeasureTheory.volume : MeasureTheory.Measure ℝ) (U n \ E) :=
             MeasureTheory.measure_iUnion_le (fun n => U n \ E)
       _ = 0 := by simp [hU_diff_zero]
   have hAE : E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] V := by
     refine (MeasureTheory.ae_eq_set).2 ?_
     constructor
-    · have hEmpty : E \ V = ∅ := Set.diff_eq_empty.2 hSubset
+    · have hEmpty : E \ V = ∅ := Set.sdiff_eq_empty.2 hSubset
       simp [hEmpty]
     · exact hV_diff_zero
   exact ⟨V, hV_meas, hAE⟩

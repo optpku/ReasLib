@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.FieldSimp

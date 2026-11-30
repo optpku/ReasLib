@@ -47,6 +47,23 @@ abbrev obj {n : ℕ} {K : Fin n → Type z}
     (Ucover : ∀ i, K i → C) (K' : ∀ i, Finset (K i)) (a : Index K') : C :=
   Ucover a.1 a.2
 
+local instance (priority := 2000) selectedCoverHasColimitsOfShape
+    (ι : Type z) [Finite ι] : HasColimitsOfShape (Discrete ι) (SheafOfModules.{w} R) := by
+  letI : HasFiniteColimits (PresheafOfModules.{w} R.obj) :=
+    PresheafOfModules.Finite.hasFiniteColimits R.obj
+  letI : HasFiniteCoproducts (PresheafOfModules.{w} R.obj) :=
+    hasFiniteCoproducts_of_hasFiniteColimits _
+  letI : HasColimitsOfShape (Discrete ι) (PresheafOfModules.{w} R.obj) :=
+    hasColimitsOfShape_discrete _ ι
+  refine ⟨fun F => ?_⟩
+  letI : HasColimit (F ⋙ SheafOfModules.forget R) :=
+    HasColimitsOfShape.has_colimit _
+  let e : F ≅ (F ⋙ SheafOfModules.forget R) ⋙
+      PresheafOfModules.sheafification (𝟙 R.obj) :=
+    Functor.isoWhiskerLeft F
+      (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit).symm
+  exact hasColimit_of_iso e
+
 /-- The canonical coproduct map induced by finite subfamilies of covers of the objects `U i`. -/
 @[stacks 093F "selected-cover map"]
 noncomputable def map {n : ℕ} {K : Fin n → Type z}
@@ -54,7 +71,7 @@ noncomputable def map {n : ℕ} {K : Fin n → Type z}
     (π : ∀ i k, Ucover i k ⟶ U i) (K' : ∀ i, Finset (K i)) :
     (∐ fun a : Index K' ↦ structureModule R (obj Ucover K' a)) ⟶
       (∐ fun i ↦ structureModule R (U i)) :=
-  Sigma.desc fun a ↦
+  Sigma.desc (f := fun a : Index K' ↦ structureModule R (obj Ucover K' a)) fun a ↦
     structureModuleMap R (π a.1 a.2) ≫
       Sigma.ι (fun i ↦ structureModule R (U i)) a.1
 

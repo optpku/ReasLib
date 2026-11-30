@@ -83,7 +83,7 @@ extension. -/
 theorem extension_unique {X Y Z : C} {f : X ⟶ Y} (hf : P.trW f)
     (hZ : P.rightOrthogonal Z) (g : X ⟶ Z) {h : Y ⟶ Z} (hh : f ≫ h = g) :
     h = extension hf hZ g := by
-  exact (homEquiv hf hZ).apply_eq_iff_eq_symm_apply.mp hh
+  exact (homEquiv hf hZ).eq_symm_apply.mpr hh
 
 /-- Right-orthogonal extension is natural under postcomposition between right-orthogonal
 targets. -/
@@ -185,7 +185,7 @@ theorem lift_fac {X Y Z : C} {g : Y ⟶ Z} (hg : P.trW g)
 theorem lift_unique {X Y Z : C} {g : Y ⟶ Z} (hg : P.trW g)
     (hX : P.leftOrthogonal X) (f : X ⟶ Z) {h : X ⟶ Y} (hh : h ≫ g = f) :
     h = lift hg hX f := by
-  exact (homEquiv hg hX).apply_eq_iff_eq_symm_apply.mp hh
+  exact (homEquiv hg hX).eq_symm_apply.mpr hh
 
 /-- Left-orthogonal lifting is natural under precomposition between left-orthogonal sources. -/
 theorem comp_lift {X' X Y Z : C} {g : Y ⟶ Z} (hg : P.trW g)

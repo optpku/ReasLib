@@ -106,9 +106,12 @@ theorem zero_coface {Y : C ⥤ C} {d : 𝟭 C ⟶ Y} {s : Y ⋙ Y ⟶ Y}
     {U : CosimplicialObject (C ⥤ C)} (hU : CosimplicialRealization d s U) :
     d ≫ (hU.objIso 0).inv ≫ U.δ 0 =
       d ≫ (hU.objIso 0).inv ≫ U.δ 1 := by
+  let d₀ : 𝟭 C ⟶ Y ⁺⦋0⦌ := d
+  change d₀ ≫ (hU.objIso 0).inv ≫ U.δ 0 =
+    d₀ ≫ (hU.objIso 0).inv ≫ U.δ 1
   apply (cancel_mono (hU.objIso 1).hom).mp
-  simp only [Category.assoc, ← objIso.δ]
-  erw [(hU.objIso 0).inv_hom_id_assoc, (hU.objIso 0).inv_hom_id_assoc]
+  simp only [Category.assoc, ← objIso.δ hU (n := 0) 0, ← objIso.δ hU (n := 0) 1,
+    (hU.objIso 0).inv_hom_id_assoc]
   ext X
   change d.app X ≫ (𝟙 _ ≫ Y.map (d.app X)) =
     d.app X ≫ (𝟙 _ ≫ d.app (Y.obj X))
@@ -134,7 +137,13 @@ theorem coaugmentation_map_eq {Y : C ⥤ C} {d : 𝟭 C ⟶ Y} {s : Y ⋙ Y ⟶ 
         SimplexCategory.const _ Δ 0 := by
       rw [SimplexCategory.δ_one_eq_const, SimplexCategory.const_comp]
       rfl
-    have h := congrArg (fun f => f ≫ U.map edge) (zero_coface hU)
+    let d₀ : 𝟭 C ⟶ Y ⁺⦋0⦌ := d
+    change (d₀ ≫ (hU.objIso 0).inv) ≫ U.map (SimplexCategory.const _ Δ 0) =
+      (d₀ ≫ (hU.objIso 0).inv) ≫ U.map g
+    have hcoface : d₀ ≫ (hU.objIso 0).inv ≫ U.δ 0 =
+        d₀ ≫ (hU.objIso 0).inv ≫ U.δ 1 :=
+      zero_coface hU
+    have h := congrArg (fun f => f ≫ U.map edge) hcoface
     simpa only [CosimplicialObject.δ, Category.assoc, ← U.map_comp, h₀, h₁]
       using h.symm
   exact (hvertex g₁).symm.trans (hvertex g₂)

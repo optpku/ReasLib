@@ -102,22 +102,21 @@ noncomputable def resLEFiberInv {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
   letI : IsIso m := by
     dsimp only [m]
     infer_instance
-  let p₁ := (f.fiberι (V.ι s)).resLE U W le_rfl
+  have hW : W ≤ f.fiberι (V.ι s) ⁻¹ᵁ U := by
+    exact le_rfl
+  let p₁ := (f.fiberι (V.ι s)).resLE U W hW
   let p₂ := W.ι ≫ f.fiberToSpecResidueField (V.ι s) ≫ inv m
   refine pullback.lift p₁ p₂ ?_
   apply (cancel_mono V.ι).1
   calc
     (p₁ ≫ f.resLE V U hU) ≫ V.ι = W.ι ≫ f.fiberι (V.ι s) ≫ f := by
-      dsimp only [p₁]
-      rw [Category.assoc, Scheme.Hom.resLE_comp_ι,
-        ← Category.assoc, Scheme.Hom.resLE_comp_ι]
-      exact Category.assoc _ _ _
+      simp only [p₁, Category.assoc, Scheme.Hom.resLE_comp_ι,
+        Scheme.Hom.resLE_comp_ι_assoc]
     _ = W.ι ≫ f.fiberToSpecResidueField (V.ι s) ≫ S.fromSpecResidueField (V.ι s) := by
       rw [f.fiber_fac (V.ι s)]
     _ = (p₂ ≫ V.toScheme.fromSpecResidueField s) ≫ V.ι := by
-      dsimp only [p₂]
-      rw [Category.assoc, Category.assoc, Category.assoc,
-        ← V.ι.SpecMap_residueFieldMap_fromSpecResidueField s]
-      simp [m]
+      have hm : m ≫ S.fromSpecResidueField (V.ι s) = V.toScheme.fromSpecResidueField s ≫ V.ι :=
+        V.ι.SpecMap_residueFieldMap_fromSpecResidueField s
+      simp only [p₂, Category.assoc, ← hm, IsIso.inv_hom_id_assoc]
 
 end AlgebraicGeometry.Scheme.Hom

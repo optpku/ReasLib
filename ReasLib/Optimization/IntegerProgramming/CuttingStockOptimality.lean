@@ -41,18 +41,18 @@ abbrev Assignment.toPatternCount
     {w : Fin m → ℕ} {W : ℕ}
     (x : Assignment W w) (s : Fin m → ℕ) (hs : s ∈ patterns W w) :
     x.patternCount s = x ⟨s, hs⟩ := by
-  simpa [patternCount] using
-    Finsupp.embDomain_apply_self
-      ⟨Subtype.val, fun _ _ h ↦ Subtype.ext h⟩
-      x
-      ⟨s, hs⟩
+  unfold patternCount
+  exact Finsupp.embDomain_apply_self
+    ⟨Subtype.val, fun _ _ h ↦ Subtype.ext h⟩
+    x
+    ⟨s, hs⟩
 
 /-- The raw multiplicity profile vanishes outside the width-feasible pattern set. -/
 @[simp] theorem Assignment.patternCount_apply_of_not_mem
     {w : Fin m → ℕ} {W : ℕ}
     (x : Assignment W w) (s : Fin m → ℕ) (hs : s ∉ patterns W w) :
     x.patternCount s = 0 := by
-  refine Finsupp.embDomain_notin_range
+  refine Finsupp.embDomain_of_notMem_range
     ⟨Subtype.val, fun _ _ h ↦ Subtype.ext h⟩
     x
     s
@@ -285,7 +285,8 @@ lemma patternCount_singleItemAssignment
   rw [Finsupp.mapDomain_finsetSum]
   refine Finset.sum_congr rfl ?_
   intro i hi
-  simp
+  rw [Finsupp.mapDomain_single]
+  rfl
 
 /-- The explicit singleton raw-pattern family delivers exactly `b j` in
 coordinate `j`. -/
@@ -308,7 +309,18 @@ lemma singletonPatternFamily_exactCoordinate
   -- Evaluate the additive coordinate-delivery functional on the finite singleton sum.
   change delivered (∑ i, Finsupp.single (Pi.single i (1 : ℕ)) (b i)) = b j
   rw [map_sum]
-  simp [delivered, Pi.single_apply]
+  have delivered_single (i : Fin m) :
+      delivered (Finsupp.single (Pi.single i (1 : ℕ)) (b i)) =
+        (Pi.single i (1 : ℕ) : Fin m → ℕ) j * b i := by
+    change (Finsupp.single (Pi.single i (1 : ℕ)) (b i)).sum
+      (fun (s : Fin m → ℕ) n ↦ s j * n) = _
+    exact Finsupp.sum_single_index (h := fun (s : Fin m → ℕ) n ↦ s j * n)
+      (Nat.mul_zero _)
+  simp_rw [delivered_single]
+  rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
+  · simp [Pi.single_apply]
+  · intro i _ hij
+    simp [Pi.single_apply, Ne.symm hij]
 
 /-- `singleItemAssignment` realizes the demand vector exactly. -/
 lemma singleItemAssignment_exactDemand

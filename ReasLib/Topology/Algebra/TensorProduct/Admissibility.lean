@@ -79,7 +79,8 @@ theorem isCountablyGenerated_nhds [IsTopologicalRing B] [IsLinearTopology B B]
       ⨅ (I' : {I' : Ideal A // IsOpen (I' : Set A)})
         (J' : {J' : Ideal C // IsOpen (J' : Set C)}),
         Filter.principal {x : Completed B A C | π B A C I'.1 J'.1 I'.2 J'.2 x = 0} := by
-    change @nhds _ (TopologicalSpace.induced Subtype.val _) _ = _
+    change @nhds (Completed B A C)
+      (TopologicalSpace.induced (fun x : Completed B A C ↦ x.1) _) (0 : Completed B A C) = _
     simp only [nhds_induced, nhds_iInf, Filter.comap_iInf, Filter.comap_comap]
     apply iInf_congr
     intro I'

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 public section

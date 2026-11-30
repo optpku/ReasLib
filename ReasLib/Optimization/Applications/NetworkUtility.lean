@@ -1,8 +1,8 @@
 module
 
 public import ReasLib.Algebra.BigOperators.FiniteSum
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.Interval.Set.Defs
 
 open scoped BigOperators

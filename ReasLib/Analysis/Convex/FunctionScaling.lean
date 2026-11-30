@@ -19,7 +19,7 @@ lemma realEpigraph_scaled_function_eq_preimage_of_pos
     realEpigraph (((lam : EReal) • f)) =
       (fun p : E × ℝ ↦ (p.1, p.2 / (lam : ℝ))) ⁻¹' realEpigraph f := by
   ext p
-  simp only [realEpigraph, Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [realEpigraph, Set.mem_ofPred_eq, Set.mem_preimage]
   constructor
   · intro hp
     rw [Pi.smul_apply, smul_eq_mul] at hp
@@ -64,26 +64,28 @@ lemma scaled_function_proper_closed_convex_of_pos
             ⟨Or.inl (EReal.coe_ne_bot _), Or.inl hlam_nonneg,
               Or.inl (EReal.coe_ne_top _), Or.inr (mem_effective_domain.mp hx).ne⟩
   have hclosed : LowerSemicontinuous (((lam : EReal) • f)) := by
-    rw [lowerSemicontinuous_iff_isClosed_real_epigraph]
-    simpa [realEpigraph_scaled_function_eq_preimage_of_pos] using
-      IsClosed.preimage (by fun_prop)
-        ((lowerSemicontinuous_iff_isClosed_real_epigraph f).1 hf_closed)
+    refine (lowerSemicontinuous_iff_isClosed_real_epigraph _).2 ?_
+    have hcontinuous : Continuous (fun p : E × ℝ ↦ (p.1, p.2 / (lam : ℝ))) :=
+      continuous_fst.prodMk (continuous_snd.div_const (lam : ℝ))
+    exact (congrArg IsClosed (realEpigraph_scaled_function_eq_preimage_of_pos f lam)).mpr
+      (IsClosed.preimage hcontinuous
+        ((lowerSemicontinuous_iff_isClosed_real_epigraph f).1 hf_closed))
   have hconvex : is_convex_function (((lam : EReal) • f)) := by
     rw [is_convex_function]
     intro p hp q hq a b ha hb hab
     have hp0 : ((lam : EReal) • f) p.1 ≤ (p.2 : EReal) := by
-      simpa [Set.mem_setOf_eq] using hp
+      simpa [Set.mem_ofPred_eq] using hp
     have hq0 : ((lam : EReal) • f) q.1 ≤ (q.2 : EReal) := by
-      simpa [Set.mem_setOf_eq] using hq
+      simpa [Set.mem_ofPred_eq] using hq
     have hlam_pos : (0 : EReal) < (lam : ℝ) := by
       exact_mod_cast (show 0 < (lam : ℝ) from lam.2)
     have hlam_top : ((lam : ℝ) : EReal) ≠ ⊤ := EReal.coe_ne_top _
     have hp' : (p.1, p.2 / (lam : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
-      rw [Set.mem_setOf_eq, EReal.coe_div]
+      rw [Set.mem_ofPred_eq, EReal.coe_div]
       rw [Pi.smul_apply, smul_eq_mul] at hp0
       exact (EReal.le_div_iff_mul_le hlam_pos hlam_top).2 (by simpa [mul_comm] using hp0)
     have hq' : (q.1, q.2 / (lam : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
-      rw [Set.mem_setOf_eq, EReal.coe_div]
+      rw [Set.mem_ofPred_eq, EReal.coe_div]
       rw [Pi.smul_apply, smul_eq_mul] at hq0
       exact (EReal.le_div_iff_mul_le hlam_pos hlam_top).2 (by simpa [mul_comm] using hq0)
     have hcombo := hf_convex hp' hq' ha hb hab
@@ -93,8 +95,8 @@ lemma scaled_function_proper_closed_convex_of_pos
       field_simp [(show 0 < (lam : ℝ) from lam.2).ne']
     have hcombo' :
         f (a • p.1 + b • q.1) ≤ ((((a * p.2 + b * q.2) / (lam : ℝ) : ℝ)) : EReal) := by
-      simpa [Set.mem_setOf_eq, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, hdivr] using hcombo
-    rw [Set.mem_setOf_eq, Pi.smul_apply, smul_eq_mul]
+      simpa [Set.mem_ofPred_eq, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, hdivr] using hcombo
+    rw [Set.mem_ofPred_eq, Pi.smul_apply, smul_eq_mul]
     rw [EReal.coe_div] at hcombo'
     have hscaled := (EReal.le_div_iff_mul_le hlam_pos hlam_top).1 hcombo'
     simpa [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
@@ -163,19 +165,19 @@ lemma scaled_function_convex_of_pos
   rw [is_convex_function]
   intro p hp q hq a b ha hb hab
   have hp0 : ((μ : EReal) • f) p.1 ≤ (p.2 : EReal) := by
-    simpa [Set.mem_setOf_eq] using hp
+    simpa [Set.mem_ofPred_eq] using hp
   have hq0 : ((μ : EReal) • f) q.1 ≤ (q.2 : EReal) := by
-    simpa [Set.mem_setOf_eq] using hq
+    simpa [Set.mem_ofPred_eq] using hq
   have hμ_pos : (0 : EReal) < (μ : ℝ) := by
     exact_mod_cast (show 0 < (μ : ℝ) from μ.2)
   have hμ_top : ((μ : ℝ) : EReal) ≠ ⊤ := EReal.coe_ne_top _
   have hp' : (p.1, p.2 / (μ : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
     -- Endpoint membership for the scaled epigraph is equivalent to membership in the original one.
-    rw [Set.mem_setOf_eq, EReal.coe_div]
+    rw [Set.mem_ofPred_eq, EReal.coe_div]
     rw [Pi.smul_apply, smul_eq_mul] at hp0
     exact (EReal.le_div_iff_mul_le hμ_pos hμ_top).2 (by simpa [mul_comm] using hp0)
   have hq' : (q.1, q.2 / (μ : ℝ)) ∈ {r : E × ℝ | f r.1 ≤ (r.2 : EReal)} := by
-    rw [Set.mem_setOf_eq, EReal.coe_div]
+    rw [Set.mem_ofPred_eq, EReal.coe_div]
     rw [Pi.smul_apply, smul_eq_mul] at hq0
     exact (EReal.le_div_iff_mul_le hμ_pos hμ_top).2 (by simpa [mul_comm] using hq0)
   have hcombo := hf_convex hp' hq' ha hb hab
@@ -185,8 +187,8 @@ lemma scaled_function_convex_of_pos
     field_simp [(show 0 < (μ : ℝ) from μ.2).ne']
   have hcombo' :
       f (a • p.1 + b • q.1) ≤ ((((a * p.2 + b * q.2) / (μ : ℝ) : ℝ)) : EReal) := by
-    simpa [Set.mem_setOf_eq, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, hdivr] using hcombo
-  rw [Set.mem_setOf_eq, Pi.smul_apply, smul_eq_mul]
+    simpa [Set.mem_ofPred_eq, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, hdivr] using hcombo
+  rw [Set.mem_ofPred_eq, Pi.smul_apply, smul_eq_mul]
   rw [EReal.coe_div] at hcombo'
   have hscaled := (EReal.le_div_iff_mul_le hμ_pos hμ_top).1 hcombo'
   simpa [Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using

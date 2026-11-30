@@ -106,7 +106,7 @@ attribute [stacks 034I "relative inertia induced category"] RelativeInertia.cate
 /-- Build a relative-inertia morphism from an underlying arrow and its intertwining equation. -/
 @[stacks 034I "construct a relative-inertia morphism"]
 def RelativeInertia.homMk {X Y : RelativeInertia F} (f : X.obj ⟶ Y.obj)
-    (naturality : X.aut.hom ≫ f = f ≫ Y.aut.hom) : X ⟶ Y :=
+    (naturality : X.aut.asIso.hom ≫ f = f ≫ Y.aut.asIso.hom) : X ⟶ Y :=
   InducedCategory.homMk (Inertia.homMk f naturality)
 
 /-- The underlying arrow of a relative-inertia morphism. This transparent view hides only the
@@ -122,7 +122,7 @@ no new isomorphism data. -/
 @[stacks 034I "construct a relative-inertia isomorphism"]
 def RelativeInertia.isoMk {X Y : RelativeInertia F}
     (e : X.obj ≅ Y.obj)
-    (naturality : X.aut.hom ≫ e.hom = e.hom ≫ Y.aut.hom) :
+    (naturality : X.aut.asIso.hom ≫ e.hom = e.hom ≫ Y.aut.asIso.hom) :
     X ≅ Y :=
   InducedCategory.isoMk (Inertia.isoMk e naturality)
 
@@ -159,7 +159,7 @@ objectwise isomorphism. -/
 
 end RelativeInertia.forget
 
-/- Proof strategy: apply `Aut.ext`, use naturality of `τ` on `X.aut.hom`, and finish with the
+/- Proof strategy: apply `Aut.ext`, use naturality of `τ` on `X.aut.asIso.hom`, and finish with the
 hom-level bridge `X.mapAut_hom`. -/
 
 /- Proof strategy: apply `RelativeInertia.hom_ext` and use `G.map_id`. -/

@@ -18,7 +18,28 @@ inductive Generator
   | b1
   | a2
   | b2
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The four generators in constructor-index order. -/
+protected abbrev Generator.enumList : List Generator := [.a1, .b1, .a2, .b2]
+
+protected theorem Generator.enumList_getElem?_ctorIdx_eq (x : Generator) :
+    Generator.enumList[Generator.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Generator.enumList_nodup : Generator.enumList.Nodup := by
+  apply List.Nodup.of_map Generator.ctorIdx
+  have h : Generator.enumList.map Generator.ctorIdx = List.range 4 := rfl
+  exact h ▸ List.nodup_range
+
+instance instFintypeGenerator : Fintype Generator where
+  elems := ⟨(Generator.enumList : Multiset Generator),
+    Multiset.coe_nodup.mpr Generator.enumList_nodup⟩
+  complete x := by
+    refine Finset.mem_def.mpr ?_
+    change x ∈ (Generator.enumList : Multiset Generator)
+    exact Multiset.mem_coe.mpr (List.mem_iff_getElem?.mpr
+      ⟨Generator.ctorIdx x, Generator.enumList_getElem?_ctorIdx_eq x⟩)
 
 /-- The standard relator `[a1,b1][a2,b2]` in the free group on the genus-2 generators. -/
 abbrev relator : FreeGroup Generator :=

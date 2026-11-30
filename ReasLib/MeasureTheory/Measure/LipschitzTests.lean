@@ -41,7 +41,7 @@ lemma scaledCutoff_mem [MetricSpace E]
         LipschitzWith ε.toNNReal⁻¹ (fun x : E ↦ (thickenedIndicator hε K x : ℝ)) := by
       change LipschitzWith ε.toNNReal⁻¹ (NNReal.toReal ∘ ⇑(thickenedIndicator hε K))
       simpa only [one_mul] using
-        (NNReal.isometry_coe.lipschitz.comp (lipschitzWith_thickenedIndicator hε K))
+        (NNReal.isometry_coe.lipschitzWith.comp (lipschitzWith_thickenedIndicator hε K))
     have hsmul : LipschitzWith ‖ε‖₊ (fun r : ℝ ↦ ε * r) := by
       simpa using (lipschitzWith_smul (α := ℝ) (β := ℝ) ε)
     have hcomp :

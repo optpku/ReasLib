@@ -49,13 +49,14 @@ noncomputable abbrev sectionComparison
     (localTwistIso :
       (Scheme.Modules.pullback localSchemeIso.hom).obj ((P U).actualTwist (Int.ofNat n)) ≅
         Scheme.Modules.restrict
-          (twistAlgebra (Int.ofNat n)) (π ⁻¹ᵁ (U : S.Opens)).ι)
+          (twistAlgebra.obj (Int.ofNat n)) (π ⁻¹ᵁ (U : S.Opens)).ι)
     (x : Γ((P U).actualTwist (Int.ofNat n), ⊤)) :
-    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat n)), (U : S.Opens)) :=
+    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat n)), (U : S.Opens)) :=
   Eq.mp
-    (congrArg (fun V : X.Opens ↦ (Γ(twistAlgebra (Int.ofNat n), V) : Type u)) (by simp))
+    (congrArg (fun V : X.Opens ↦ (Γ(twistAlgebra.obj (Int.ofNat n), V) : Type u))
+      (π ⁻¹ᵁ (U : S.Opens)).ι_image_top)
     ((Scheme.Modules.restrictAppIso
-        (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra (Int.ofNat n)) ⊤).hom
+        (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra.obj (Int.ofNat n)) ⊤).hom
       ((Scheme.Modules.globalSectionsMap localTwistIso.hom).hom
         ((Scheme.Modules.globalSectionsPullback localSchemeIso.hom
           ((P U).actualTwist (Int.ofNat n))).hom x)))
@@ -63,24 +64,24 @@ noncomputable abbrev sectionComparison
 /-- Multiplication on nonnegative homogeneous sections of an integral graded algebra sheaf. -/
 abbrev natMul {X : Scheme.{u}} (ℬ : GradedAlgebraSheaf.{u, u} X.sheaf)
     (U : X.Opens) (i j : ℕ) :
-    Γ(ℬ (Int.ofNat i), U) → Γ(ℬ (Int.ofNat j), U) → Γ(ℬ (Int.ofNat (i + j)), U) :=
+    Γ(ℬ.obj (Int.ofNat i), U) → Γ(ℬ.obj (Int.ofNat j), U) → Γ(ℬ.obj (Int.ofNat (i + j)), U) :=
   fun x y ↦
     Eq.mp
-      (congrArg (fun z : ℤ ↦ (Γ(ℬ z, U) : Type u)) (Int.natCast_add i j).symm)
+      (congrArg (fun z : ℤ ↦ (Γ(ℬ.obj z, U) : Type u)) (Int.natCast_add i j).symm)
       (ℬ.mul (Opposite.op U) (Int.ofNat i) (Int.ofNat j) x y)
 
 /-- The degree-zero unit of a graded algebra sheaf, regarded as a section of its pushforward. -/
 abbrev pushforwardOne {X : Scheme.{u}} (π : X ⟶ S)
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf) (U : S.Opens) :
-    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra 0), U) :=
+    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra.obj 0), U) :=
   twistAlgebra.one (Opposite.op (π ⁻¹ᵁ U))
 
 /-- Multiplication on the nonnegative pieces of a pushed-forward integral graded algebra sheaf. -/
 abbrev pushforwardMul {X : Scheme.{u}} (π : X ⟶ S)
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf) (U : S.Opens) (i j : ℕ) :
-    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat i)), U) →
-      Γ((Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat j)), U) →
-        Γ((Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat (i + j))), U) :=
+    Γ((Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat i)), U) →
+      Γ((Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat j)), U) →
+        Γ((Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat (i + j))), U) :=
   natMul twistAlgebra (π ⁻¹ᵁ U) i j
 
 /-- A multiplicative degreewise map from the nonnegative pieces of a graded algebra sheaf to
@@ -89,15 +90,15 @@ structure Hom (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf)
     {X : Scheme.{u}} (π : X ⟶ S)
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf) where
   /-- The map on each nonnegative homogeneous piece. -/
-  hom : ∀ n : ℕ, 𝒜 (Int.ofNat n) ⟶
-    (Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat n))
+  hom : ∀ n : ℕ, (𝒜.obj (Int.ofNat n) : S.Modules) ⟶
+    (Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat n))
   /-- The degree-zero component preserves the unit. -/
   map_one : ∀ U : S.Opens,
     (Scheme.Modules.Hom.app (hom 0) U).hom (𝒜.one (Opposite.op U)) =
       pushforwardOne π twistAlgebra U
   /-- The homogeneous components preserve multiplication. -/
   map_mul : ∀ (U : S.Opens) (i j : ℕ)
-      (x : Γ(𝒜 (Int.ofNat i), U)) (y : Γ(𝒜 (Int.ofNat j), U)),
+      (x : Γ(𝒜.obj (Int.ofNat i), U)) (y : Γ(𝒜.obj (Int.ofNat j), U)),
     (Scheme.Modules.Hom.app (hom (i + j)) U).hom (natMul 𝒜 U i j x y) =
       pushforwardMul π twistAlgebra U i j
         ((Scheme.Modules.Hom.app (hom i) U).hom x)
@@ -109,13 +110,13 @@ namespace Hom
 def ofComponents {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
     {X : Scheme.{u}} {π : X ⟶ S}
     {twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf}
-    (hom : ∀ n : ℕ, 𝒜 (Int.ofNat n) ⟶
-      (Scheme.Modules.pushforward π).obj (twistAlgebra (Int.ofNat n)))
+    (hom : ∀ n : ℕ, (𝒜.obj (Int.ofNat n) : S.Modules) ⟶
+      (Scheme.Modules.pushforward π).obj (twistAlgebra.obj (Int.ofNat n)))
     (map_one : ∀ U : S.Opens,
       (Scheme.Modules.Hom.app (hom 0) U).hom (𝒜.one (Opposite.op U)) =
         pushforwardOne π twistAlgebra U)
     (map_mul : ∀ (U : S.Opens) (i j : ℕ)
-        (x : Γ(𝒜 (Int.ofNat i), U)) (y : Γ(𝒜 (Int.ofNat j), U)),
+        (x : Γ(𝒜.obj (Int.ofNat i), U)) (y : Γ(𝒜.obj (Int.ofNat j), U)),
       (Scheme.Modules.Hom.app (hom (i + j)) U).hom (natMul 𝒜 U i j x y) =
         pushforwardMul π twistAlgebra U i j
           ((Scheme.Modules.Hom.app (hom i) U).hom x)
@@ -134,7 +135,7 @@ theorem spec {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
       (Scheme.Modules.Hom.app (ψ.hom 0) U).hom (𝒜.one (Opposite.op U)) =
         pushforwardOne π twistAlgebra U) ∧
     ∀ (U : S.Opens) (i j : ℕ)
-        (x : Γ(𝒜 (Int.ofNat i), U)) (y : Γ(𝒜 (Int.ofNat j), U)),
+        (x : Γ(𝒜.obj (Int.ofNat i), U)) (y : Γ(𝒜.obj (Int.ofNat j), U)),
       (Scheme.Modules.Hom.app (ψ.hom (i + j)) U).hom (natMul 𝒜 U i j x y) =
         pushforwardMul π twistAlgebra U i j
           ((Scheme.Modules.Hom.app (ψ.hom i) U).hom x)
@@ -147,9 +148,9 @@ end Hom
 abbrev restrictedOne {X : Scheme.{u}} (π : X ⟶ S)
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf)
     (U : S.affineOpens) (V : ((π ⁻¹ᵁ (U : S.Opens)).toScheme.Opens)ᵒᵖ) :
-    Γ(Scheme.Modules.restrict (twistAlgebra 0) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) :=
+    Γ(Scheme.Modules.restrict (twistAlgebra.obj 0) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) :=
   (Scheme.Modules.restrictAppIso
-      (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra 0) V.unop).inv
+      (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra.obj 0) V.unop).inv
     (twistAlgebra.one
       (Opposite.op (((π ⁻¹ᵁ (U : S.Opens)).ι) ''ᵁ V.unop)))
 
@@ -157,19 +158,19 @@ abbrev restrictedOne {X : Scheme.{u}} (π : X ⟶ S)
 abbrev restrictedMul {X : Scheme.{u}} (π : X ⟶ S)
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf)
     (U : S.affineOpens) (V : ((π ⁻¹ᵁ (U : S.Opens)).toScheme.Opens)ᵒᵖ) (a b : ℤ) :
-    Γ(Scheme.Modules.restrict (twistAlgebra a) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) →
-      Γ(Scheme.Modules.restrict (twistAlgebra b) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) →
-        Γ(Scheme.Modules.restrict (twistAlgebra (a + b))
+    Γ(Scheme.Modules.restrict (twistAlgebra.obj a) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) →
+      Γ(Scheme.Modules.restrict (twistAlgebra.obj b) (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) →
+        Γ(Scheme.Modules.restrict (twistAlgebra.obj (a + b))
           (π ⁻¹ᵁ (U : S.Opens)).ι, V.unop) :=
   fun x y ↦
     (Scheme.Modules.restrictAppIso
-        (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra (a + b)) V.unop).inv
+        (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra.obj (a + b)) V.unop).inv
       (twistAlgebra.mul
         (Opposite.op (((π ⁻¹ᵁ (U : S.Opens)).ι) ''ᵁ V.unop)) a b
         ((Scheme.Modules.restrictAppIso
-            (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra a) V.unop).hom x)
+            (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra.obj a) V.unop).hom x)
         ((Scheme.Modules.restrictAppIso
-            (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra b) V.unop).hom y))
+            (π ⁻¹ᵁ (U : S.Opens)).ι (twistAlgebra.obj b) V.unop).hom y))
 
 /-- A degreewise affine-chart identification between absolute twists and restricted relative
 twists that preserves the graded-algebra unit and multiplication. -/
@@ -187,7 +188,7 @@ structure ChartComparison
   /-- The comparison in every integral degree. -/
   iso : ∀ n : ℤ,
     (Scheme.Modules.pullback localSchemeIso.hom).obj ((P U).actualTwist n) ≅
-      Scheme.Modules.restrict (twistAlgebra n) (π ⁻¹ᵁ (U : S.Opens)).ι
+      Scheme.Modules.restrict (twistAlgebra.obj n) (π ⁻¹ᵁ (U : S.Opens)).ι
   /-- The degree-zero comparison preserves the unit. -/
   map_one : ∀ V : ((π ⁻¹ᵁ (U : S.Opens)).toScheme.Opens)ᵒᵖ,
     ((((iso 0).hom).app V.unop).hom) ((P U).actualOne localSchemeIso.hom V) =
@@ -217,7 +218,7 @@ def ofComponents
     {localSchemeIso : (π ⁻¹ᵁ (U : S.Opens)).toScheme ≅ Proj (sectionGrading U)}
     (iso : ∀ n : ℤ,
       (Scheme.Modules.pullback localSchemeIso.hom).obj ((P U).actualTwist n) ≅
-        Scheme.Modules.restrict (twistAlgebra n) (π ⁻¹ᵁ (U : S.Opens)).ι)
+        Scheme.Modules.restrict (twistAlgebra.obj n) (π ⁻¹ᵁ (U : S.Opens)).ι)
     (map_one : ∀ V : ((π ⁻¹ᵁ (U : S.Opens)).toScheme.Opens)ᵒᵖ,
       ((((iso 0).hom).app V.unop).hom) ((P U).actualOne localSchemeIso.hom V) =
         restrictedOne π twistAlgebra U V)
@@ -273,7 +274,7 @@ variable [∀ U, AddSubgroupClass (σ U) (A U)]
 variable (sectionGrading : ∀ U : S.affineOpens, ℕ → σ U)
 variable [∀ U, GradedRing (sectionGrading U)]
 variable (model : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
 variable (hModel : ∀ U : S.affineOpens,
   AffineOpenSectionProj.IsAffineOpenSectionModel (sectionGrading U) 𝒜 U (model U))
 variable (P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U))
@@ -283,7 +284,7 @@ variable (sectionRestrict_spec :
   ∀ ⦃U U' : S.affineOpens⦄ (h : (U : S.Opens) ≤ (U' : S.Opens))
     (d : ℕ) (x : sectionGrading U' d),
     model U d
-        ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
+        ((((𝒜.obj (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
 
 namespace TransitionSystem
@@ -303,7 +304,7 @@ variable (sectionGrading : ∀ U : S.affineOpens, ℕ → σ U)
 variable [∀ U, GradedRing (sectionGrading U)]
 variable (P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U))
 variable (model : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d)
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃ sectionGrading U d)
 
 /-- A relative-projective twist algebra, its multiplicative map, and compatible affine-chart
 identifications satisfying the defining section diagrams. -/
@@ -311,7 +312,7 @@ structure Presentation {X : Scheme.{u}} (π : X ⟶ S) where
   /-- The integral graded algebra sheaf of relative twists. -/
   twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf
   /-- Every integral twist is quasi-coherent. -/
-  twist_isQuasicoherent : ∀ n : ℤ, (twistAlgebra n).IsQuasicoherent
+  twist_isQuasicoherent : ∀ n : ℤ, (twistAlgebra.obj n).IsQuasicoherent
   /-- The multiplicative map from the nonnegative pieces of the original graded algebra. -/
   psi : Hom 𝒜 π twistAlgebra
   /-- The chosen affine projective-spectrum chart over every affine open of the base. -/
@@ -322,7 +323,7 @@ structure Presentation {X : Scheme.{u}} (π : X ⟶ S) where
     ChartComparison sectionGrading P π twistAlgebra U (localSchemeIso U)
   /-- The global map agrees with the absolute section map in every affine chart and degree. -/
   psi_commutes : ∀ (U : S.affineOpens) (n : ℕ)
-      (x : Γ(𝒜 (Int.ofNat n), (U : S.Opens))),
+      (x : Γ(𝒜.obj (Int.ofNat n), (U : S.Opens))),
     (Scheme.Modules.Hom.app (psi.hom n) (U : S.Opens)).hom x =
       sectionComparison sectionGrading P twistAlgebra U n (localSchemeIso U)
         ((localTwistComparison U).iso (Int.ofNat n))
@@ -334,14 +335,14 @@ namespace Presentation
 def ofComponents
     {X : Scheme.{u}} {π : X ⟶ S}
     (twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf)
-    (twist_isQuasicoherent : ∀ n : ℤ, (twistAlgebra n).IsQuasicoherent)
+    (twist_isQuasicoherent : ∀ n : ℤ, (twistAlgebra.obj n).IsQuasicoherent)
     (psi : Hom 𝒜 π twistAlgebra)
     (localSchemeIso :
       ∀ U : S.affineOpens, (π ⁻¹ᵁ (U : S.Opens)).toScheme ≅ Proj (sectionGrading U))
     (localTwistComparison : ∀ U : S.affineOpens,
       ChartComparison sectionGrading P π twistAlgebra U (localSchemeIso U))
     (psi_commutes : ∀ (U : S.affineOpens) (n : ℕ)
-        (x : Γ(𝒜 (Int.ofNat n), (U : S.Opens))),
+        (x : Γ(𝒜.obj (Int.ofNat n), (U : S.Opens))),
       (Scheme.Modules.Hom.app (psi.hom n) (U : S.Opens)).hom x =
         sectionComparison sectionGrading P twistAlgebra U n (localSchemeIso U)
           ((localTwistComparison U).iso (Int.ofNat n))
@@ -358,7 +359,7 @@ def ofComponents
 of its defining affine section diagrams. -/
 theorem spec {X : Scheme.{u}} {π : X ⟶ S}
     (presentation : Presentation 𝒜 A σ sectionGrading P model π) :
-    (∀ n : ℤ, (presentation.twistAlgebra n).IsQuasicoherent) ∧
+    (∀ n : ℤ, (presentation.twistAlgebra.obj n).IsQuasicoherent) ∧
     (∀ (U : S.affineOpens)
         (V : ((π ⁻¹ᵁ (U : S.Opens)).toScheme.Opens)ᵒᵖ),
       (((((presentation.localTwistComparison U).iso 0).hom).app V.unop).hom)
@@ -376,7 +377,7 @@ theorem spec {X : Scheme.{u}} {π : X ⟶ S}
           (((((presentation.localTwistComparison U).iso a).hom).app V.unop).hom x)
           (((((presentation.localTwistComparison U).iso b).hom).app V.unop).hom y)) ∧
     ∀ (U : S.affineOpens) (n : ℕ)
-        (x : Γ(𝒜 (Int.ofNat n), (U : S.Opens))),
+        (x : Γ(𝒜.obj (Int.ofNat n), (U : S.Opens))),
       (Scheme.Modules.Hom.app (presentation.psi.hom n) (U : S.Opens)).hom x =
         sectionComparison sectionGrading P presentation.twistAlgebra U n
           (presentation.localSchemeIso U)
@@ -400,7 +401,7 @@ def HomCompatibility
       ChartComparison sectionGrading P π twistAlgebra U (localSchemeIso U))
     (ψ : Hom 𝒜 π twistAlgebra) : Prop :=
   ∀ (U : S.affineOpens) (n : ℕ)
-      (x : Γ(𝒜 (Int.ofNat n), (U : S.Opens))),
+      (x : Γ(𝒜.obj (Int.ofNat n), (U : S.Opens))),
     (Scheme.Modules.Hom.app (ψ.hom n) (U : S.Opens)).hom x =
       sectionComparison sectionGrading P twistAlgebra U n (localSchemeIso U)
         ((localTwistComparison U).iso (Int.ofNat n))
@@ -423,7 +424,7 @@ variable [∀ U, AddSubgroupClass (σ U) (A U)]
 variable (sectionGrading : ∀ U : S.affineOpens, ℕ → σ U)
 variable [∀ U, GradedRing (sectionGrading U)]
 variable (model : ∀ (U : S.affineOpens) (d : ℕ),
-  (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
+  (𝒜.obj (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
 variable (hModel : ∀ U : S.affineOpens,
   AffineOpenSectionProj.IsAffineOpenSectionModel (sectionGrading U) 𝒜 U (model U))
 variable (P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U))
@@ -433,7 +434,7 @@ variable (sectionRestrict_spec :
   ∀ ⦃U U' : S.affineOpens⦄ (h : (U : S.Opens) ≤ (U' : S.Opens))
     (d : ℕ) (x : sectionGrading U' d),
     model U d
-        ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
+        ((((𝒜.obj (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
 
 end Existence

@@ -47,8 +47,7 @@ private theorem cotangent_liftBaseChange_eq_on_cycles
       (f.sub g).liftBaseChange C ∘ₗ P.toExtension.cotangentComplex.baseChange C := by
     apply LinearMap.ext
     intro z
-    induction z with
-    | zero => simp only [map_zero]
+    induction z using TensorProduct.inductionOn with
     | tmul r y =>
       simp only [LinearMap.sub_apply, LinearMap.liftBaseChange_tmul, LinearMap.comp_apply,
         LinearMap.baseChange_tmul]

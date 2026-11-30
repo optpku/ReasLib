@@ -46,6 +46,8 @@ abbrev moduleRestrictionToOpen (X : RingedSpace.{u}) (U : Opens X.carrier) :
 abbrev moduleRestrictionComplexToOpen (X : RingedSpace.{u}) (U : Opens X.carrier) :
     CochainComplex (RingedSpace.Modules X) ℤ ⥤
       CochainComplex (openSubspaceModuleCategory X U) ℤ :=
+  letI : Functor.IsLeftAdjoint (moduleRestrictionToOpen X U) :=
+    (RingedSpace.Hom.pullbackPushforwardAdjunction (X.ofRestrict U.isOpenEmbedding)).isLeftAdjoint
   (moduleRestrictionToOpen X U).mapHomologicalComplex (up ℤ)
 
 /-- The cochain complex obtained by restricting `K` to the open subspace `U`. -/

@@ -302,7 +302,7 @@ lemma singular_value_diagonal_matrix_transpose_mul
       rw [Fintype.sum_eq_single ii]
       · -- On the diagonal, the unique surviving term is the matching singular-value product.
         have hmin : i.1 < min m n := Nat.lt_min.mpr ⟨hi, i.2⟩
-        rw [Matrix.diagonal_apply, if_pos rfl]
+        rw [Matrix.diagonal_apply, ite_eq_left rfl]
         simp [singular_value_diagonal_matrix, hmin, ii]
       · intro k hk
         -- Every nonmatching row index forces one of the rectangular diagonal entries to vanish.
@@ -326,7 +326,7 @@ lemma singular_value_diagonal_matrix_transpose_mul
       have hmin : ¬ i.1 < min m n := by
         intro h
         exact hi (Nat.lt_of_lt_of_le h (Nat.min_le_left _ _))
-      rw [Matrix.diagonal_apply, if_pos rfl]
+      rw [Matrix.diagonal_apply, ite_eq_left rfl]
       simpa [hmin] using hsum
   · rw [Matrix.diagonal_apply]
     have hmul :
@@ -361,7 +361,7 @@ lemma singular_value_diagonal_matrix_transpose_mul
           intro k
           simp [singular_value_diagonal_matrix, hk' k]
         simpa using hsum
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
     exact hmul
 
 /-- The trace pairing of two rectangular singular-value diagonal matrices
@@ -388,7 +388,7 @@ lemma trace_singular_value_diagonal_matrix_transpose_mul
       intro i hi
       show f i = singular_value_function X i * singular_value_function Y i
       dsimp [f]
-      rw [if_pos i.2]
+      rw [ite_eq_left i.2]
     calc
       (∑ j ∈ Finset.range (min m n), f j) = ∑ i : Fin (min m n), f i := by
         exact (Fin.sum_univ_eq_sum_range f (min m n)).symm
@@ -401,7 +401,7 @@ lemma trace_singular_value_diagonal_matrix_transpose_mul
     have hj' : ¬ j < min m n := by
       exact not_lt_of_ge (Finset.mem_Ico.mp hj).1
     show f j = 0
-    simpa [f] using (dif_neg hj' : (if h : j < min m n then
+    simpa [f] using (dite_eq_right hj' : (if h : j < min m n then
       singular_value_function X ⟨j, h⟩ * singular_value_function Y ⟨j, h⟩ else 0) = 0)
   calc
     (∑ i : Fin n, f i)

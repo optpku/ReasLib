@@ -22,7 +22,7 @@ private lemma monomialCoordinateBound {ι : Type*} [Fintype ι] {u exponent : ι
     (u i) ^ (∑ j, exponent j) ≤ ∏ j, (u j) ^ exponent j := by
   -- Inactive coordinates make the factor inequality an equality.
   rw [Real.rpow_sum_of_pos (hu i)]
-  refine Finset.prod_le_prod (fun j _ ↦ Real.rpow_nonneg (hu i).le _) (fun j _ ↦ ?_)
+  refine Finset.prod_le_prod₀ (fun j _ ↦ Real.rpow_nonneg (hu i).le _) (fun j _ ↦ ?_)
   rcases (he j).eq_or_lt with hj | hj
   · rw [← hj, Real.rpow_zero, Real.rpow_zero]
   · exact Real.rpow_le_rpow (hu i).le (hi j hj) hj.le
@@ -398,7 +398,7 @@ private lemma existsSmoothRamificationOfMonomials {I J : Type*} [Finite I] [Fint
       have hPower : ContDiff ℝ 1 (fun x : ℝ ↦ x ^ (q * exponent i j)) := by
         refine Real.contDiff_rpow_const_of_le (n := 1) ?_
         simpa only [Nat.cast_one] using hScaled
-      exact hPower.comp (contDiff_apply ℝ ℝ j)
+      exact hPower.comp (contDiff_apply ℝ (fun _ : J ↦ ℝ) j)
   · intro i u hu
     exact Finset.prod_congr rfl fun j _ ↦ Real.rpow_mul (hu j) _ _
 

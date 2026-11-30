@@ -120,12 +120,8 @@ private theorem fundamental_group_cover_cocone_app_eq_map_inclusion
     (i : TopologicalSpace.IsOpenCover.Index O) :
     ((FundamentalGroup.openCoverCocone O x hx).ι.app i).hom =
       FundamentalGroup.map (TopologicalSpace.Opens.inclusion' (O i)).hom ⟨x, hx i⟩ := by
-  rw [FundamentalGroup.openCoverCocone_app]
-  ext g
-  change FundamentalGroup.mapOfEq (TopologicalSpace.Opens.inclusion' (O i)).hom (x := ⟨x, hx i⟩) rfl g = _
-  rw [FundamentalGroup.mapOfEq_apply]
-  rw [Path.Homotopic.Quotient.cast_rfl_rfl]
-  rfl
+  exact (FundamentalGroup.mapOfEq_rfl
+    (f := (TopologicalSpace.Opens.inclusion' (O i)).hom) ⟨x, hx i⟩).symm
 
 /-- Each morphism in the van Kampen diagram is the induced
 map on fundamental groups for the corresponding inclusion between cover members. -/
@@ -138,12 +134,8 @@ private theorem fundamental_group_cover_diagram_map_eq_map_of_inclusion
     ((FundamentalGroup.openCoverDiagram O x hx).map f).hom =
       FundamentalGroup.map (((TopologicalSpace.Opens.toTopCat (TopCat.of X)).map f.hom).hom)
         ⟨x, hx i⟩ := by
-  rw [FundamentalGroup.openCoverDiagram_map]
-  ext g
-  change FundamentalGroup.mapOfEq (((TopologicalSpace.Opens.toTopCat (TopCat.of X)).map f.hom).hom) (x := ⟨x, hx i⟩) rfl g = _
-  rw [FundamentalGroup.mapOfEq_apply]
-  rw [Path.Homotopic.Quotient.cast_rfl_rfl]
-  rfl
+  exact (FundamentalGroup.mapOfEq_rfl
+    (f := ((TopologicalSpace.Opens.toTopCat (TopCat.of X)).map f.hom).hom) ⟨x, hx i⟩).symm
 
 /-- A family of summand opens containing every wedge basepoint
 descends to an ambient open subset of the wedge with the prescribed pullbacks. -/
@@ -196,7 +188,8 @@ private theorem wide_pushout_open_of_compatible_pullbacks
       congrArg
         (fun f : (⊤_ TopCat.{u}) ⟶ TopCat.of (ULift Prop) => f.hom u)
         ((wedge_wide_pushout_is_colimit X).fac c none)
-    simpa [W, φ, c, trueIndicator, opensIndicator] using! congrArg ULift.down hfac
+    change φ.hom (((∐ X).hom) u) = ULift.up True at hfac
+    exact Iff.of_eq (congrArg ULift.down hfac)
   · intro j
     ext y
     -- On each summand, the descended characteristic map is the original one for `U j`.
@@ -205,7 +198,8 @@ private theorem wide_pushout_open_of_compatible_pullbacks
       congrArg
         (fun f : (X j).right ⟶ TopCat.of (ULift Prop) => f.hom y)
         ((wedge_wide_pushout_is_colimit X).fac c (some j))
-    simpa [W, φ, c, trueIndicator, opensIndicator] using! congrArg ULift.down hfac
+    change φ.hom (((Sigma.ι X j).right) y) = ULift.up (y ∈ U j) at hfac
+    exact Iff.of_eq (congrArg ULift.down hfac)
 
 /-- The `some i` star family uses the full distinguished summand and
 the chosen neighborhoods on the others. -/
@@ -1343,8 +1337,8 @@ private noncomputable def open_subtype_wide_pushout_is_colimit_type
           Φ ((Sigma.ι X j).right y.1) =
             open_subtype_wide_pushout_extension_branch X W U hhead hsummand s j y.1 at hfac
         change Φ ((Sigma.ι X j).right y.1) = s.ι.app (some j) y
-        simpa [Φ, hambient, sExt, open_subtype_wide_pushout_extension_cocone,
-          open_subtype_wide_pushout_extension_branch, y.2] using hfac
+        refine hfac.trans ?_
+        rw [open_subtype_wide_pushout_extension_branch, dite_eq_left y.2] <;> rfl
   refine ⟨TypeCat.ofHom desc, hdescFac, ?_⟩
   intro m hm
   -- Uniqueness is now the map-ext principle for functions out of `W`.
@@ -1766,11 +1760,11 @@ private theorem wedge_star_member_forward_branch_fun_continuous
   · subst j
     -- On the distinguished branch, the forward map is just the subtype projection.
     unfold wedge_star_member_forward_branch_fun
-    simp only [dif_pos rfl]
+    simp only [dite_eq_left rfl]
     exact continuous_subtype_val
   · -- Away from the distinguished branch, the forward map is constant at the basepoint.
     unfold wedge_star_member_forward_branch_fun
-    simp only [dif_neg hji]
+    simp only [dite_eq_right hji]
     exact continuous_const
 
 /-- The head vertex of the starred-member forward cocone is the
@@ -1827,11 +1821,11 @@ private theorem wedge_star_member_forward_comm
   · subst j
     change wedge_star_member_forward_branch_fun X V hxV i i _ = underTopBasepoint (X i)
     unfold wedge_star_member_forward_branch_fun
-    rw [dif_pos rfl]
+    rw [dite_eq_left rfl]
     rfl
   · change wedge_star_member_forward_branch_fun X V hxV i j _ = underTopBasepoint (X i)
     unfold wedge_star_member_forward_branch_fun
-    rw [dif_neg hji]
+    rw [dite_eq_right hji]
 
 /-- The `i`-th starred member admits the forward map
 to the distinguished summand, obtained by descending the identity on branch `i` and the
@@ -1987,7 +1981,7 @@ private theorem wedge_star_member_forward_map_comp_some_same_leg
   change _ = wedge_star_member_forward_branch_fun X V hxV i i
     (wedge_star_cover_some_same_branch_entry X V i y) at hfac
   unfold wedge_star_member_forward_branch_fun at hfac
-  rw [dif_pos rfl] at hfac
+  rw [dite_eq_left rfl] at hfac
   exact hfac
 
 /-- On an off-center branch, the descended forward map for the
@@ -2044,7 +2038,7 @@ private theorem wedge_star_member_forward_map_comp_some_ne_leg
         (some j))
   change _ = wedge_star_member_forward_branch_fun X V hxV i j zU at hfac
   unfold wedge_star_member_forward_branch_fun at hfac
-  rw [dif_neg hji] at hfac
+  rw [dite_eq_right hji] at hfac
   exact hfac
 
 /-- The starred-member forward map sends the wedge basepoint of the
@@ -2683,9 +2677,9 @@ private theorem wedge_star_member_fundamental_group_subsingleton_of_hom_to_other
   have hcomp_a := congrArg (fun z => z.hom a) hcomp
   have hcomp_b := congrArg (fun z => z.hom b) hcomp
   have hcomp_a' : h.hom (g.hom a) = a := by
-    simpa [g, h] using hcomp_a
+    exact hcomp_a
   have hcomp_b' : h.hom (g.hom b) = b := by
-    simpa [g, h] using hcomp_b
+    exact hcomp_b
   have hstep : a = h.hom (g.hom b) := by
     rw [← hcomp_a', hab]
   exact hstep.trans hcomp_b'
@@ -2939,10 +2933,7 @@ private theorem wedgeStarCoverLeg_map_eq
         (underTopBasepoint (∐ X))
         (wedge_star_cover_basepoint_mem X V hxV)).ι.app o := by
   -- Both legs are induced by the same literal subtype inclusion of the star member into the wedge.
-  ext g
-  induction g using Path.Homotopic.Quotient.ind with
-  | mk γ =>
-      rfl
+  rfl
 
 /-- The star-cover legs to the free product are natural along the
 actual open-cover diagram. -/
@@ -3350,39 +3341,19 @@ public theorem wedge_fundamental_group_is_free_product
           congrArg fundamentalGroupFunctor.map
             (wedge_star_cover_some_same_under_hom_comp_forward_under_hom_eq_id
               X V hxV i (hsomeColim i))
-      calc
-        fundamentalGroupFunctor.map (wedge_star_cover_some_same_under_hom X V hxV i) ≫
-            wedge_star_cover_to_coprod_some_leg X V hxV hbase hsomeColim i =
-          (fundamentalGroupFunctor.map (wedge_star_cover_some_same_under_hom X V hxV i) ≫
-              fundamentalGroupFunctor.map
-                (wedge_star_member_forward_under_hom X V hxV i (hsomeColim i))) ≫
-            GrpCat.ofHom
-              (Monoid.CoprodI.of
-                (M := fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))
-                (i := i)) := by
-              change
-                fundamentalGroupFunctor.map (wedge_star_cover_some_same_under_hom X V hxV i) ≫
-                    (fundamentalGroupFunctor.map
-                      (wedge_star_member_forward_under_hom X V hxV i (hsomeColim i)) ≫
-                      GrpCat.ofHom
-                        (Monoid.CoprodI.of
-                          (M := fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))
-                          (i := i))) =
-                  (fundamentalGroupFunctor.map
-                      (wedge_star_cover_some_same_under_hom X V hxV i) ≫
-                    fundamentalGroupFunctor.map
-                      (wedge_star_member_forward_under_hom X V hxV i (hsomeColim i))) ≫
-                    GrpCat.ofHom
-                      (Monoid.CoprodI.of
-                        (M := fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))
-                        (i := i))
-              simp [Category.assoc]
-        _ =
-          GrpCat.ofHom
-            (Monoid.CoprodI.of
-              (M := fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))
-              (i := i)) := by
-              simp [hsame_forward]
+      let generator : fundamentalGroupFunctor.obj (X i) ⟶
+          GrpCat.of (Monoid.CoprodI
+            (fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))) :=
+        GrpCat.ofHom
+          (Monoid.CoprodI.of
+            (M := fun j ↦ FundamentalGroup (X j).right (underTopBasepoint (X j)))
+            (i := i))
+      change fundamentalGroupFunctor.map (wedge_star_cover_some_same_under_hom X V hxV i) ≫
+          (fundamentalGroupFunctor.map
+            (wedge_star_member_forward_under_hom X V hxV i (hsomeColim i)) ≫ generator) =
+        generator
+      exact (Category.assoc _ _ _).symm.trans
+        ((congrArg (fun m ↦ m ≫ generator) hsame_forward).trans (Category.id_comp generator))
     -- Precompose the descent equation with the centered branch inclusion.
     have hgenerator :
         GrpCat.ofHom
@@ -3418,16 +3389,21 @@ public theorem wedge_fundamental_group_is_free_product
                 δ =
             fundamentalGroupFunctor.map (wedge_star_cover_some_same_under_hom X V hxV i) ≫
               wedge_star_cover_to_coprod_some_leg X V hxV hbase hsomeColim i := by
-        simpa [Category.assoc] using!
-          congrArg
+        exact (Category.assoc _ _ _).trans
+          (congrArg
             (fun m ↦ fundamentalGroupFunctor.map
                 (wedge_star_cover_some_same_under_hom X V hxV i) ≫ m)
-            hfac
+            hfac)
       exact hgenerator₁.trans (hgenerator₂.trans hretract)
     simpa [Category.assoc] using! congrArg (fun m ↦ m.hom g) hgenerator
   · -- Check the right inverse on the actual cover vertices and descend by the colimit property.
     apply hcolim.hom_ext
     intro o
+    refine Eq.trans ?_ (Category.comp_id
+      ((FundamentalGroup.openCoverCocone
+        (wedge_star_cover X V hxV)
+        (underTopBasepoint (∐ X))
+        (wedge_star_cover_basepoint_mem X V hxV)).ι.app o)).symm
     cases o with
     | none =>
         have hfac :=
@@ -3449,22 +3425,12 @@ public theorem wedge_fundamental_group_is_free_product
                   (wedge_star_cover_basepoint_mem X V hxV)).obj none) := by
           simpa [wedge_star_cover_member_based_space] using! hnoneSubsingleton
         -- The `none` source group is trivial, so the remaining comparison is unique.
-        calc
-          (FundamentalGroup.openCoverCocone
-              (wedge_star_cover X V hxV)
-              (underTopBasepoint (∐ X))
-              (wedge_star_cover_basepoint_mem X V hxV)).ι.app none ≫
-              δ ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X) =
-            S.ι.app none ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X) := by
-              simpa [Category.assoc] using! hfac_comp
-          _ =
-            (FundamentalGroup.openCoverCocone
-              (wedge_star_cover X V hxV)
-              (underTopBasepoint (∐ X))
-              (wedge_star_cover_basepoint_mem X V hxV)).ι.app none := by
-              ext x
-              have hx : x = 1 := hsub.elim _ _
-              rw [hx, map_one, map_one]
+        refine Eq.trans
+          (b := S.ι.app none ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X)) ?_ ?_
+        · exact (Category.assoc _ _ _).symm.trans hfac_comp
+        · ext x
+          have hx : x = 1 := hsub.elim _ _
+          rw [hx, map_one, map_one]
     | some i =>
         have hfac :=
           FundamentalGroup.openCoverIsColimit_desc_fac
@@ -3478,18 +3444,8 @@ public theorem wedge_fundamental_group_is_free_product
         have hfac_comp :=
           congrArg (fun m ↦ m ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X)) hfac
         -- The `some i` branch is exactly the normalized comparison identity proved above.
-        calc
-          (FundamentalGroup.openCoverCocone
-              (wedge_star_cover X V hxV)
-              (underTopBasepoint (∐ X))
-              (wedge_star_cover_basepoint_mem X V hxV)).ι.app (some i) ≫
-              δ ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X) =
-            S.ι.app (some i) ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X) := by
-              simpa [Category.assoc] using! hfac_comp
-          _ =
-            (FundamentalGroup.openCoverCocone
-              (wedge_star_cover X V hxV)
-              (underTopBasepoint (∐ X))
-              (wedge_star_cover_basepoint_mem X V hxV)).ι.app (some i) := by
-              simpa [S, wedge_star_cover_to_coprod_cocone] using!
-                wedge_star_some_leg_comp_comparison_eq_cover_leg X V hxV hbase hsomeColim i
+        refine Eq.trans
+          (b := S.ι.app (some i) ≫ GrpCat.ofHom (wedge_fundamental_group_comparison X)) ?_ ?_
+        · exact (Category.assoc _ _ _).symm.trans hfac_comp
+        · simpa [S, wedge_star_cover_to_coprod_cocone] using!
+            wedge_star_some_leg_comp_comparison_eq_cover_leg X V hxV hbase hsomeColim i

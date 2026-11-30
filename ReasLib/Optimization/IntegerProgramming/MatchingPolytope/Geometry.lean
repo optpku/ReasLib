@@ -471,7 +471,10 @@ private lemma connectedIsTree_isPath_of_neighborSet_ncard_le_two {W : Type*}
   have huv : u ≠ v := by
     intro huv
     subst huv
-    have hpnil : p = .nil := SimpleGraph.Walk.isPath_iff_eq_nil.mp hp
+    have hnil : p.Nil := SimpleGraph.Walk.isPath_iff_nil.mp hp
+    have hpnil : p = .nil := by
+      clear hp
+      exact?
     simpa [hpnil] using hlen_pos
   exact ⟨u, v, huv, p, hp, hp_eq⟩
 
@@ -667,7 +670,7 @@ private lemma isCycleOrPath_of_uniqueEdgeNonemptyConnectedComponent {H : SimpleG
       exact huv (Subtype.ext huv')
     refine Or.inr
       ⟨u.1, v.1, huv_val, p.map c.toSimpleGraph_hom,
-        SimpleGraph.Walk.map_isPath_of_injective hhom_injective hpPath, ?_⟩
+        Walk.IsPath.map hhom_injective hpPath, ?_⟩
     -- The same mapped-walk computation handles the spanning equality in the path case.
     calc
       (p.map c.toSimpleGraph_hom).toSubgraph.spanningCoe = c.toSimpleGraph.spanningCoe := by
@@ -920,7 +923,8 @@ private lemma swapEdgeSubgraph_adj_sub
 symmetric. -/
 private lemma swapEdgeSubgraph_symm
     (A B : G.Subgraph) (S : Set (Sym2 V)) :
-    Symmetric fun v w ↦ s(v, w) ∈ (A.edgeSet \ S) ∪ (B.edgeSet ∩ S) := by
+    Std.Symm fun v w ↦ s(v, w) ∈ (A.edgeSet \ S) ∪ (B.edgeSet ∩ S) := by
+  constructor
   intro v w h
   rcases h with hA | hB
   · left
@@ -947,7 +951,7 @@ private def swapEdgeSubgraph
     Adj := fun v w ↦ s(v, w) ∈ (A.edgeSet \ S) ∪ (B.edgeSet ∩ S)
     adj_sub := swapEdgeSubgraph_adj_sub G A B S
     edge_vert := swapEdgeSubgraph_edge_vert G A B S
-    symm.symm _ _ h := swapEdgeSubgraph_symm G A B S h }
+    symm := swapEdgeSubgraph_symm G A B S }
 
 /-- An ambient edge belongs to `swapEdgeSubgraph G G A B S` exactly when
 it comes from `A` off `S` or from `B` on `S`. -/
@@ -2518,8 +2522,8 @@ private lemma matching_eq_endpoints_of_pathWitnessSeed
     intro j hj
     intro hEq
     have hEq' := hp.getVert_injOn
-      (by simp only [Set.mem_setOf_eq]; omega)
-      (by simp only [Set.mem_setOf_eq]; omega) hEq
+      (by simp only [Set.mem_ofPred_eq]; omega)
+      (by simp only [Set.mem_ofPred_eq]; omega) hEq
     omega
   -- The path branch delegates all propagation to the generic witness-seed
   -- helper, so the theorem body only supplies the path-specific local injectivity input.
@@ -3209,7 +3213,8 @@ private lemma integralSupportSubgraphAdj_edge_vert (x : G.edgeSet → ℝ) {v w 
 
 /-- The support adjacency relation is symmetric. -/
 private lemma integralSupportSubgraphAdj_symm (x : G.edgeSet → ℝ) :
-    Symmetric (integralSupportSubgraphAdj G x) := by
+    Std.Symm (integralSupportSubgraphAdj G x) := by
+  constructor
   intro v w h
   rcases h with ⟨hvw, hxvw⟩
   refine ⟨hvw.symm, ?_⟩
@@ -3221,7 +3226,7 @@ private def integralSupportSubgraph (x : G.edgeSet → ℝ) : G.Subgraph :=
     Adj := integralSupportSubgraphAdj G x
     adj_sub := integralSupportSubgraphAdj_sub G x
     edge_vert := integralSupportSubgraphAdj_edge_vert G x
-    symm.symm _ _ h := integralSupportSubgraphAdj_symm G x h }
+    symm := integralSupportSubgraphAdj_symm G x }
 
 /-- Adjacency in the support subgraph means that the corresponding edge
 coordinate is `1`. -/
@@ -3838,11 +3843,13 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
         J (skip i) = (tail i).succ.succ := htail_eq i
         _ = (tail i').succ.succ := by simpa [hij]
         _ = J (skip i') := (htail_eq i').symm⟩
+  have hI_apply (i : Fin (n - 1)) : I i = tail i := rfl
   refine ⟨I, ?_, ?_⟩
   · intro i
+    rw [hI_apply i]
     have hi := hJ_active (skip i)
     rw [htail_eq i] at hi
-    simpa [I, Matrix.mulVec, cardinalitySliceAugmentedMatrix_tail_row,
+    simpa only [Matrix.mulVec, cardinalitySliceAugmentedMatrix_tail_row,
       cardinalitySliceAugmentedRhs_tail_row] using hi
   · have hskip_linearIndependent :
         LinearIndependent ℝ
@@ -3852,7 +3859,8 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
         apply pivot.succAboveEmb.inj'
         apply Fin.cast_injective hn_cast
         exact hij)
-    simpa [I, htail_eq, cardinalitySliceAugmentedMatrix_tail_row] using hskip_linearIndependent
+    simp only [hI_apply]
+    simpa only [htail_eq, cardinalitySliceAugmentedMatrix_tail_row] using hskip_linearIndependent
 
 /-- The left endpoint of a nondegenerate segment in `Fin n → ℝ` is an
 extreme point of that segment. -/
@@ -3928,13 +3936,13 @@ private lemma matchingCardinalityDist_eq_dist_symmDiffParts [Finite V]
         (M.edgeSet \ N.edgeSet).ncard + (M.edgeSet ∩ N.edgeSet).ncard := by
     -- Split the left matching into its exclusive part and its common part with `N`.
     simpa [add_comm] using
-      (Set.ncard_inter_add_ncard_diff_eq_ncard M.edgeSet N.edgeSet).symm
+      (Set.ncard_inter_add_ncard_sdiff_eq_ncard M.edgeSet N.edgeSet).symm
   have hN :
       N.edgeSet.ncard =
         (N.edgeSet \ M.edgeSet).ncard + (M.edgeSet ∩ N.edgeSet).ncard := by
     -- The same decomposition holds for `N`, with the same common intersection term.
     simpa [Set.inter_comm, add_comm] using
-      (Set.ncard_inter_add_ncard_diff_eq_ncard N.edgeSet M.edgeSet).symm
+      (Set.ncard_inter_add_ncard_sdiff_eq_ncard N.edgeSet M.edgeSet).symm
   -- Cancel the shared intersection cardinality from both sides of the natural-number distance.
   rw [hM, hN]
   simpa [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
@@ -4115,11 +4123,11 @@ private lemma ncardDist_eq_dist_diffParts [Fintype V] {A B : Set V} :
     Nat.dist A.ncard B.ncard = Nat.dist (A \ B).ncard (B \ A).ncard := by
   have hA :
       A.ncard = (A \ B).ncard + (A ∩ B).ncard := by
-    simpa [add_comm] using (Set.ncard_inter_add_ncard_diff_eq_ncard A B).symm
+    simpa [add_comm] using (Set.ncard_inter_add_ncard_sdiff_eq_ncard A B).symm
   have hB :
       B.ncard = (B \ A).ncard + (A ∩ B).ncard := by
     simpa [Set.inter_comm, add_comm] using
-      (Set.ncard_inter_add_ncard_diff_eq_ncard B A).symm
+      (Set.ncard_inter_add_ncard_sdiff_eq_ncard B A).symm
   -- The shared intersection contributes equally to both cardinalities.
   rw [hA, hB]
   simpa [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
@@ -4497,7 +4505,7 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
     rcases not_and_or.mp ((mem_extremePoints_iff_forall_segment).not.mp hxbarNotFaceExtreme) with
       hNotFace | hSeg
     · exact False.elim (hNotFace hxbarFace)
-    · push_neg at hSeg
+    · push Not at hSeg
       rcases hSeg with ⟨u₀, hu₀, v₀, hv₀, hxbarSeg, hu₀ne, hv₀ne⟩
       exact ⟨u₀, hu₀, v₀, hv₀, mem_openSegment_of_ne_left_right hu₀ne hv₀ne hxbarSeg,
         hu₀ne, hv₀ne⟩
@@ -4543,7 +4551,8 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
       exact
         selectedRowsZero_mem_spanSingleton
           A hr₀_ne_zero I₀ hI₀_r₀_zero hI₀_linearIndependent hd_zero
-    simpa [direction_affineSpan] using hspan_le
+    rw [direction_affineSpan]
+    exact hspan_le
   have hr₀_dir : v₀ - u₀ ∈ (affineSpan ℝ F).direction := by
     simpa only [vsub_eq_sub] using
       AffineSubspace.vsub_mem_direction (mem_affineSpan ℝ hv₀) (mem_affineSpan ℝ hu₀)

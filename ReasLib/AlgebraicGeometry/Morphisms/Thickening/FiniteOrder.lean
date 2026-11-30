@@ -48,13 +48,15 @@ private theorem locallyQuasiFinite_of_isPullback {P X Y Z : Scheme.{u}}
     inferInstanceAs (IsIso (Scheme.Spec.map (j.residueFieldMap y).op))
   let sqf := isPullback_fiberToSpecResidueField_of_isPullback sq y
   haveI : IsIso sqf.cone.fst := sqf.isIso_fst_of_isIso
-  apply (MorphismProperty.cancel_left_of_respectsIso @LocallyQuasiFinite
-    sqf.cone.fst (f'.fiberToSpecResidueField (j y))).mp
+  letI : MorphismProperty.RespectsIso @LocallyQuasiFinite.{u} :=
+    MorphismProperty.respectsIso_of_isStableUnderComposition
+      (fun _ _ g (_ : IsIso g) ↦ inferInstance)
   have hcomp : LocallyQuasiFinite
       (f.fiberToSpecResidueField y ≫ Spec.map (j.residueFieldMap y)) :=
-    MorphismProperty.comp_mem @LocallyQuasiFinite _ _ inferInstance
-      (MorphismProperty.of_isIso @LocallyQuasiFinite _)
-  exact sqf.w.symm ▸ hcomp
+    MorphismProperty.comp_mem @LocallyQuasiFinite.{u} _ _ inferInstance
+      (inferInstanceAs (LocallyQuasiFinite (Spec.map (j.residueFieldMap y))))
+  exact (MorphismProperty.cancel_left_of_respectsIso @LocallyQuasiFinite.{u}
+    sqf.cone.fst (f'.fiberToSpecResidueField (j y))).mp (sqf.w.symm ▸ hcomp)
 
 private theorem nonempty_fiberHomeomorph_of_isPullback {P X Y Z : Scheme.{u}}
     {i : P ⟶ X} {f : P ⟶ Y} {f' : X ⟶ Z} {j : Y ⟶ Z}

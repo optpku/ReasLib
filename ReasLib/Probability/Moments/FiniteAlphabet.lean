@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.Tactic.Positivity
 
+set_option backward.isDefEq.respectTransparency false
+
 public section
 
 open Filter MeasureTheory
@@ -49,7 +51,7 @@ theorem measurable_finiteAlphabetFirstMoment {α : Type v} [MeasurableSpace α]
     [MeasurableSingletonClass α] {d : ℕ} [Fintype α] (v : α → Fin d → ℝ) :
     Measurable (finiteAlphabetFirstMoment v) := by
   -- each coordinate is a finite sum of measurable singleton-mass evaluations.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   have hMass (a : α) : Measurable (fun ν : ProbabilityMeasure α ↦ (ν : Measure α).real {a}) :=
     ((Measure.measurable_coe (measurableSet_singleton a)).ennreal_toReal).comp
       (measurable_subtype_coe : Measurable (fun ν : ProbabilityMeasure α ↦ (ν : Measure α)))

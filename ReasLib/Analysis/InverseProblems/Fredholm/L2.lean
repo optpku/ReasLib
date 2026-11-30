@@ -48,7 +48,7 @@ private theorem integral_norm_unitInterval_le (f : Lp ℝ 2 unitIntervalMeasure)
     (p := 1) (q := 2) (by norm_num) (Lp.aestronglyMeasurable f)
   rw [unitIntervalMeasure_univ, ENNReal.one_rpow, mul_one] at h
   rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable f), Lp.norm_def,
-    ← eLpNorm_one_eq_lintegral_enorm]
+    ← eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable f)]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) h
 
 private theorem integrable_gaussianSection (C γ x : ℝ) (f : Lp ℝ 2 unitIntervalMeasure) :
@@ -148,6 +148,7 @@ theorem gaussianBlurL2_continuous (C γ : ℝ) :
     change ‖(gaussianBlurFunction_memLp C γ f).toLp (gaussianBlurFunction C γ f)‖ ≤ _
     rw [Lp.norm_toLp]
     have h := eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞)) (μ := unitIntervalMeasure)
+      (gaussianBlurFunction_memLp C γ f).aestronglyMeasurable
       (Filter.Eventually.of_forall (norm_gaussianBlurFunction_le C γ f))
     rw [unitIntervalMeasure_univ, ENNReal.one_rpow, one_mul] at h
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq

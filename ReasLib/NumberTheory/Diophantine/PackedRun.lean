@@ -111,7 +111,7 @@ theorem expDioph_runBody_of_bundle {P : Program (k + 1)}
       (t := .add (.const P.length) (.mul (widthTerm (.var (Sum.inr 1))) (Y.map Sum.inl))))
     (hP (.var (Sum.inr 0)) (.var (Sum.inr 1)) (.var (Sum.inr 2))))))) ?_
   intro u
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, runBody, StepBundle, widthTerm, ExpTerm.eval,
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, runBody, StepBundle, widthTerm, ExpTerm.eval,
     eval_blockTerm]
 
 /-- Uniform aggregation for `k + 1` registers makes the accepting-run witness
@@ -128,7 +128,7 @@ theorem expDioph_accepts_of_bundle {P : Program (k + 1)}
     (hP : ∀ {β : Type} (N W R : ExpTerm β), ExpDioph (StepBundle P N W R)) (X Y : ExpTerm α) :
     ExpDioph {v : α → ℕ | Accepts P (X.eval v) (Y.eval v)} := by
   refine ExpDioph.congr (ExpDioph.ex (expDioph_runBody_of_bundle hP X Y)) fun v => ?_
-  simp only [runBody, Set.mem_setOf_eq, ExpTerm.eval_map, Sum.elim_comp_inl, Sum.elim_inr]
+  simp only [runBody, Set.mem_ofPred_eq, ExpTerm.eval_map, Sum.elim_comp_inl, Sum.elim_inr]
   rw [accepts_iff_exists_encodedRun]
   simp only [EncodedRun, configCode_unaryConfig, Nat.zero_add]
   constructor

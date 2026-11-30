@@ -7,8 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.RingTheory.Length
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -36,7 +36,7 @@ lemma disconnected_iff_exists_open_separation {X : Type*} [PseudoMetricSpace X]
               (S ∩ U₁).Nonempty → (S ∩ U₂).Nonempty →
               (S ∩ (U₁ ∩ U₂)).Nonempty := by
         simpa [IsPreconnected] using hpre
-      push_neg at hpre''
+      push Not at hpre''
       exact hpre''
     rcases hpre' with
       ⟨U₁, U₂, hU₁open, hU₂open, hcover, hU₁ne, hU₂ne, hdisj⟩

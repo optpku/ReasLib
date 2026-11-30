@@ -6,8 +6,8 @@ public import ReasLib.Analysis.Convex.SupportFunction
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.WithLp
-public import Mathlib.Data.Real.ConjExponents
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.ConjExponents
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum

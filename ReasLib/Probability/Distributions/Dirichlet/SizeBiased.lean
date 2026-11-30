@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 

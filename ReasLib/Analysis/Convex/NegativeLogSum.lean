@@ -32,7 +32,7 @@ theorem sum_negative_log_barrier_apply (x : Fin n → ℝ) :
   classical
   by_cases hx : ∀ i : Fin n, 0 < x i
   · -- On the positive orthant, every summand is the finite value `-log (x i)`.
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     calc
       sum_negative_log_barrier n x
           = ∑ i : Fin n, ((-Real.log (x i) : ℝ) : EReal) := by
@@ -44,7 +44,7 @@ theorem sum_negative_log_barrier_apply (x : Fin n → ℝ) :
             congr 1
             simp [Finset.sum_neg_distrib]
   · -- If one coordinate is nonpositive, its scalar barrier is `⊤`, so the whole sum is `⊤`.
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     obtain ⟨i, hi⟩ := not_forall.mp hx
     have hrest_ne_bot :
         Finset.sum (Finset.univ.erase i) (fun j : Fin n ↦ negative_log_barrier (x j)) ≠ ⊥ := by
@@ -96,7 +96,7 @@ lemma sum_negative_log_barrier_scalar_conjugates (y : Fin n → ℝ) :
   classical
   by_cases hy : ∀ i : Fin n, y i < 0
   · -- If every coordinate is negative, the scalar finite values sum inside `EReal`.
-    rw [if_pos hy]
+    rw [ite_eq_left hy]
     have hconst : (∑ _i : Fin n, (-1 : ℝ)) = -(n : ℝ) := by
       calc
         (∑ _i : Fin n, (-1 : ℝ)) = (Fintype.card (Fin n) : ℕ) • (-1 : ℝ) := by simp
@@ -120,7 +120,7 @@ lemma sum_negative_log_barrier_scalar_conjugates (y : Fin n → ℝ) :
       _ = ((-(n : ℝ) - ∑ i : Fin n, Real.log (-y i) : ℝ) : EReal) := by
             rw [hreal]
   · -- If one coordinate violates negativity, the corresponding scalar conjugate is `⊤`.
-    rw [if_neg hy]
+    rw [ite_eq_right hy]
     obtain ⟨i, hi⟩ := not_forall.mp hy
     have hrest_ne_bot :
         Finset.sum (Finset.univ.erase i)
@@ -202,7 +202,7 @@ theorem PiLp.negativeLogBarrier_apply (x : EuclideanSpace ℝ ι) :
   classical
   unfold PiLp.negativeLogBarrier
   by_cases hx : ∀ i, 0 < x i
-  · rw [if_pos hx, PiLp.separableSum_apply]
+  · rw [ite_eq_left hx, PiLp.separableSum_apply]
     calc
       (∑ i, negative_log_barrier (x i)) =
           ∑ i, ((-Real.log (x i) : ℝ) : EReal) := by
@@ -216,7 +216,7 @@ theorem PiLp.negativeLogBarrier_apply (x : EuclideanSpace ℝ ι) :
       _ = ((-∑ i, Real.log (x i) : ℝ) : EReal) := by
             congr 1
             simp [Finset.sum_neg_distrib]
-  · rw [if_neg hx, PiLp.separableSum_apply]
+  · rw [ite_eq_right hx, PiLp.separableSum_apply]
     obtain ⟨i, hi⟩ := not_forall.mp hx
     have hrest_ne_bot :
         Finset.sum (Finset.univ.erase i) (fun j ↦ negative_log_barrier (x j)) ≠ ⊥ := by
@@ -454,7 +454,7 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
               else ⊤ := by
           exact PiLp.negativeLogBarrier_apply (a • x + b • y)
         rw [hsum]
-        rw [if_pos hcomb_pos]
+        rw [ite_eq_left hcomb_pos]
         simp [Finset.sum_neg_distrib]
       calc
         (PiLp.negativeLogBarrier (a • x + b • y)).toReal = ∑ i, -Real.log ((a • x + b • y) i) := hcomb_toReal

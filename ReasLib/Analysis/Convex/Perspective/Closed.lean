@@ -8,6 +8,7 @@ public import ReasLib.Analysis.InnerProductSpace.Affine
 public import ReasLib.Topology.Semicontinuity.Envelope
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Tactic.NormNum
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import ReasLib.Analysis.Convex.RecessionCone.Closure
 import ReasLib.Analysis.Convex.RecessionFunction.Epigraph
 import ReasLib.Topology.Semicontinuity.EReal
@@ -71,7 +72,9 @@ theorem closedPerspectiveEReal_ne_bot
   rcases p with ⟨ξ, x⟩
   by_cases hξ : ξ = 0
   · -- On the zero slice, the subtype-valued recession function is already `]-∞,+∞]`-valued.
-    simpa [closedPerspectiveEReal, hξ] using (recession φ hdom x).2
+    subst ξ
+    rw [closedPerspectiveEReal_apply_zero]
+    exact (recession φ hdom x).2
   · rw [closedPerspectiveEReal_apply_of_ne_zero (φ := φ) (hdom := hdom) hξ]
     by_cases hpos : 0 < ξ
     · -- Positive-height values are positive scalar multiples of a `]-∞,+∞]`-valued value.
@@ -231,7 +234,7 @@ private lemma cone_union_translationRecessionCone_eq_closure_prod
   let V := WithLp 2 (WithLp 2 (ℝ × H) × ℝ)
   let e : V ≃L[ℝ] ((ℝ × H) × ℝ) :=
     (WithLp.prodContinuousLinearEquiv 2 ℝ (WithLp 2 (ℝ × H)) ℝ).trans
-      ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ H).prodCongr
+      (ContinuousLinearEquiv.prodCongr (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ H)
         (ContinuousLinearEquiv.refl ℝ ℝ))
   let D : Set V := e ⁻¹' C
   have hDne : D.Nonempty := by
@@ -332,7 +335,8 @@ theorem closedPerspective_mem_gammaZero
       rw [hclosed_eq, epi_lowerSemicontinuousHull_eq_closure_epi]
       exact (convex_epigraph_perspective F hφ.2.convex_realEpigraph).closure
     refine ⟨?_, subset_rfl, ?_⟩
-    · obtain ⟨x, hx⟩ := hφ.2.nonempty
+    · refine Exists.elim (show ∃ x, x ∈ effectiveDomain φ from hφ.2.nonempty) ?_
+      intro x hx
       refine ⟨(1, x), ?_⟩
       rw [mem_effectiveDomain_iff, closedPerspective_coe,
         closedPerspectiveEReal_apply_of_ne_zero _ _ one_ne_zero,

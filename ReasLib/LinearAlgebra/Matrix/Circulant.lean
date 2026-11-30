@@ -496,7 +496,7 @@ private lemma circulantExtensionEmbeddedSub_crossHalfVal
       have hbase := Fin.coe_int_sub_eq_ite
         ((finCongr (two_mul n)).symm (Fin.castAdd n i))
         ((finCongr (two_mul n)).symm (Fin.natAdd n j))
-      rw [if_neg hcrossLeft, finCongr_symm_apply_coe,
+      rw [ite_eq_right hcrossLeft, finCongr_symm_apply_coe,
         finCongr_symm_apply_coe] at hbase
       simp only [Fin.castAdd, Fin.natAdd, Fin.castLE] at *
       omega
@@ -518,7 +518,7 @@ private lemma circulantExtensionEmbeddedSub_crossHalfVal
       have hbase := Fin.coe_int_sub_eq_ite
         ((finCongr (two_mul n)).symm (Fin.natAdd n i))
         ((finCongr (two_mul n)).symm (Fin.castAdd n j))
-      rw [if_pos hcrossRight, finCongr_symm_apply_coe,
+      rw [ite_eq_left hcrossRight, finCongr_symm_apply_coe,
         finCongr_symm_apply_coe] at hbase
       simp only [Fin.castAdd, Fin.natAdd, Fin.castLE] at *
       omega

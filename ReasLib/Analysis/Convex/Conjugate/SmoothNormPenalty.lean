@@ -298,9 +298,9 @@ theorem smooth_norm_penalty_conjugate_eq
     conjugateFunctional Set.univ (smooth_norm_penalty β) y =
       if ‖y‖ ≤ 1 then (((-β) * Real.sqrt (1 - ‖y‖ ^ 2) : ℝ) : EReal) else ⊤ := by
   by_cases hy : ‖y‖ ≤ 1
-  · rw [if_pos hy]
+  · rw [ite_eq_left hy]
     exact smooth_norm_penalty_conjugate_eq_of_norm_le_one β hβ y hy
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     exact smooth_norm_penalty_conjugate_eq_top_of_one_lt_norm β hβ y (lt_of_not_ge hy)
 
 /-- For a positive parameter, the conjugate set of the smooth norm penalty on the whole space

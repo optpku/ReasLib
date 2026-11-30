@@ -199,8 +199,7 @@ theorem smulApp_naturality {U V : Cᵒᵖ} (f : U ⟶ V) :
     ((ringCarrier R) ⊗ (carrier R M)).obj.map f ≫ smulApp R M V =
       smulApp R M U ≫ (carrier R M).obj.map f := by
   ext x
-  change R.obj.map f x.1 • M.val.map f x.2 = M.val.map f (x.1 • x.2)
-  exact (M.val.map_smul f x.1 x.2).symm
+  exact (M.val.map_smul f (ringSectionEquiv R U x.1) (sectionEquiv R M U x.2)).symm
 
 /-- The left action of the internal ring on the internalized module. -/
 def smul : ringCarrier R ⊗ carrier R M ⟶ carrier R M :=
@@ -389,8 +388,8 @@ theorem toInternal_isModuleHom (R : Sheaf J RingCat.{w})
       (ToInternal.carrier R N) (ToInternal.moduleObj R M).toModObj
       (ToInternal.moduleObj R N).toModObj (ToInternal.carrierMap R f) ?_
     ext U x
-    change f.val.app U (x.1 • x.2) = x.1 • f.val.app U x.2
-    exact (f.val.app U).hom.map_smul _ _
+    exact (f.val.app U).hom.map_smul (ToInternal.ringSectionEquiv R U x.1)
+      (ToInternal.sectionEquiv R M U x.2)
 
 /-- Convert a morphism of sheaves of modules to an internal-module morphism. -/
 noncomputable def toInternalMap (R : Sheaf J RingCat.{w})

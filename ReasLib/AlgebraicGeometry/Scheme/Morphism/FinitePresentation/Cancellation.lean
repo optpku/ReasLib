@@ -30,19 +30,28 @@ theorem LocallyOfFinitePresentation.of_comp
     [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
     LocallyOfFinitePresentation f := by
   let h : LocallyOfFinitePresentation (f ≫ g) := inferInstance
+  letI : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
+    @HasRingHomProperty.instIsZariskiLocalAtTarget
+      (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
+      instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation
+  letI : IsZariskiLocalAtSource @LocallyOfFinitePresentation.{u} :=
+    @HasRingHomProperty.instIsZariskiLocalAtSource
+      (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
+      instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation
   wlog hZ : IsAffine Z generalizing X Y Z
-  · rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-      (P := @LocallyOfFinitePresentation) _
-      (g.iSup_preimage_eq_top (iSup_affineOpens_eq_top Z))]
+  · refine IsZariskiLocalAtTarget.of_iSup_eq_top
+      (P := @LocallyOfFinitePresentation.{u}) (f := f)
+      (fun U : Z.affineOpens => g ⁻¹ᵁ U.1)
+      (g.iSup_preimage_eq_top (iSup_affineOpens_eq_top Z)) ?_
     intro U
     have H := IsZariskiLocalAtTarget.restrict h U.1
     rw [morphismRestrict_comp] at H
-    have hg' : LocallyOfFiniteType (g ∣_ U.1) :=
-      IsZariskiLocalAtTarget.restrict (show LocallyOfFiniteType g from inferInstance) U.1
+    have hg' : LocallyOfFiniteType (g ∣_ U.1) := inferInstance
     exact @this _ _ _ (f ∣_ (g ⁻¹ᵁ U.1)) (g ∣_ U.1) H hg' inferInstance
   wlog hY : IsAffine Y generalizing X Y
-  · rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-      (P := @LocallyOfFinitePresentation) _ (iSup_affineOpens_eq_top Y)]
+  · refine IsZariskiLocalAtTarget.of_iSup_eq_top
+      (P := @LocallyOfFinitePresentation.{u}) (f := f)
+      (fun U : Y.affineOpens => U.1) (iSup_affineOpens_eq_top Y) ?_
     intro U
     have H := HasRingHomProperty.comp_of_isOpenImmersion
       @LocallyOfFinitePresentation (f ⁻¹ᵁ U.1).ι (f ≫ g) h
@@ -53,8 +62,9 @@ theorem LocallyOfFinitePresentation.of_comp
       @locallyOfFiniteType_comp _ _ _ U.1.ι g hi inferInstance
     exact @this _ _ (f ∣_ U.1) (U.1.ι ≫ g) H hg' inferInstance
   wlog hX : IsAffine X generalizing X
-  · rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top
-      (P := @LocallyOfFinitePresentation) _ (iSup_affineOpens_eq_top X)]
+  · refine IsZariskiLocalAtSource.of_iSup_eq_top
+      (P := @LocallyOfFinitePresentation.{u}) (f := f)
+      (fun U : X.affineOpens => U.1) (iSup_affineOpens_eq_top X) ?_
     intro U
     have H := HasRingHomProperty.comp_of_isOpenImmersion
       @LocallyOfFinitePresentation U.1.ι (f ≫ g) h

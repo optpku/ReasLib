@@ -37,7 +37,7 @@ variable {S T : Scheme.{u}}
 `S` by relocalization along `f`. -/
 noncomputable def realizationIso (f : T ⟶ S) :
     Scheme.smallEtaleToScheme T ≅ relocalizationFunctor f ⋙ Over.forget S :=
-  Functor.isoWhiskerLeft (MorphismProperty.Over.forget @Etale ⊤ T)
-    (Over.mapForget f).symm
+  Functor.isoWhiskerLeft (Scheme.Etale.forget T) (Over.mapForget f).symm ≪≫
+    (Functor.associator (Scheme.Etale.forget T) (Over.map f) (Over.forget S)).symm
 
 end AlgebraicGeometry.Scheme.Etale.SmallToBig

@@ -92,7 +92,7 @@ iteration is the corresponding latent sample row. -/
 theorem measurable_batch
     (attempt : StoppedAttempt h oracle P x₀ multiplier₀ params Q B b confidence K X)
     (k : ℕ) : Measurable (attempt.batch k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact attempt.measurable_sample k i
 

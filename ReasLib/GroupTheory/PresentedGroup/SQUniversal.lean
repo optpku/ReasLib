@@ -122,10 +122,10 @@ private theorem primitiveKernel {ι : Type*} [Fintype ι] (v : ι → ℤ) (hv :
   let z' (i : ι) := if g = d then z i else -z i
   have hsum : (∑ i, z' i * v i) = d := by
     by_cases h : g = d
-    · simp only [z', if_pos h]
+    · simp only [z', ite_eq_left h]
       exact hz.trans h
     · have hneg := hg'.resolve_left h
-      simp only [z', if_neg h, neg_mul, Finset.sum_neg_distrib]
+      simp only [z', ite_eq_right h, neg_mul, Finset.sum_neg_distrib]
       rw [hz, hneg, neg_neg]
   refine ⟨d, c, z', hd, hc, ?_⟩
   simp_rw [hc, ← mul_assoc, mul_comm _ d, mul_assoc, ← Finset.mul_sum] at hsum
@@ -195,7 +195,7 @@ private theorem windowPattern (trace : List (Bool × ℤ × ℤ)) (m : ℕ)
       intro b k s h
       obtain ⟨hk₀, hk₁⟩ := hm b k s h
       unfold window
-      rw [dif_neg]
+      rw [dite_eq_right]
       simp only [Finset.mem_Ico, not_and] at hj
       omega
     · apply row_zero
@@ -239,10 +239,10 @@ private theorem walk_bound {X : Type*} (t a b : X) (word : List (X × Bool)) (k 
       rcases x with ⟨x, positive⟩
       intro i l s hs
       by_cases ht : x = t
-      · simp only [walk, if_pos ht] at hs
+      · simp only [walk, ite_eq_left ht] at hs
         obtain ⟨h₀, h₁⟩ := ih _ _ _ _ hs
         cases positive <;> simp [signed] at h₀ h₁ <;> simp <;> omega
-      · simp only [walk, if_neg ht] at hs
+      · simp only [walk, ite_eq_right ht] at hs
         cases hi : stationaryTag a b x with
         | none =>
             rw [hi] at hs
@@ -293,7 +293,7 @@ private theorem evaluateWalk {X H : Type*} [Group H] (t a b : X) (f : Bool → �
       change ((bif positive then shiftGenerator t a b f x else
         (shiftGenerator t a b f x)⁻¹) * g).left (j + k) = _
       by_cases ht : x = t
-      · simp only [shiftGenerator, if_pos ht, walk]
+      · simp only [shiftGenerator, ite_eq_left ht, walk]
         cases positive
         · simp only [Bool.cond_false, ← map_inv, SemidirectProduct.mul_left,
             SemidirectProduct.left_inr, SemidirectProduct.right_inr, one_mul, signed]
@@ -305,7 +305,7 @@ private theorem evaluateWalk {X H : Type*} [Group H] (t a b : X) (f : Bool → �
           change g.left (j + k + 1) = _
           rw [add_assoc]
           exact ih _
-      · simp only [shiftGenerator, if_neg ht, walk]
+      · simp only [shiftGenerator, ite_eq_right ht, walk]
         cases hi : stationaryTag a b x with
         | none =>
             cases positive
@@ -373,7 +373,7 @@ private theorem windowValue_out {H : Type*} [Group H] {L : ℕ} {D j : ℤ}
     windowValue D h c i j = 1 := by
   have hn := hj (j / D).toNat
   unfold inWindow at hn
-  simp only [windowValue, window, dif_neg hn, zpow_zero]
+  simp only [windowValue, window, dite_eq_right hn, zpow_zero]
 
 private theorem windowValue_row {H : Type*} [Group H] {L : ℕ} (m : ℕ)
     (hL : 0 < L) (h : ℕ → H) (c : Bool × Fin L → ℤ)
@@ -400,13 +400,13 @@ private theorem windowValue_row {H : Type*} [Group H] {L : ℕ} (m : ℕ)
       · have hnone (n' : ℕ) : ¬ inWindow L D (j + k') n' := fun hn' ↦ he' ⟨n', hn'⟩
         have ho := hnone n
         unfold inWindow at ho
-        rw [windowValue_out hnone, ← eq, window, dif_neg ho, zpow_zero]
+        rw [windowValue_out hnone, ← eq, window, dite_eq_right ho, zpow_zero]
     · refine ⟨0, fun i k s hs ↦ ?_⟩
       have hnone (n : ℕ) : ¬ inWindow L D (j + k) n := fun hn ↦ he ⟨i, k, s, n, hs, hn⟩
       rw [windowValue_out hnone, window]
       simp only [Nat.cast_zero, mul_zero, sub_zero]
       have ho : ¬ (0 ≤ j + k ∧ j + k < (L : ℤ)) := by simpa [inWindow] using hnone 0
-      rw [dif_neg ho, zpow_zero]
+      rw [dite_eq_right ho, zpow_zero]
   obtain ⟨n, hn⟩ := sameWindow
   change (trace.map fun (i, k, s) ↦ windowValue D h c i (j + k) ^ s).prod = 1
   have hmap : (trace.map fun (i, k, s) ↦ windowValue D h c i (j + k) ^ s) =

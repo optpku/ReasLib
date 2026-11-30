@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Finite morphisms from finite coproducts
 
@@ -40,7 +42,7 @@ theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
     convert IH (X ∘ e) (fun i ↦ f (e i)) (fun i ↦ hf (e i)) using 1
     ext i
     rw [← Category.assoc, Sigma.ι_reindex_hom]
-    exact (Sigma.ι_desc f (e i)).trans (Sigma.ι_desc (fun i ↦ f (e i)) i).symm
+    exact (Sigma.ι_comp_desc f (e i)).trans (Sigma.ι_comp_desc (fun i ↦ f (e i)) i).symm
   · intro X f hf
     have hinit : IsInitial (∐ X) :=
       IsInitial.ofUniqueHom
@@ -62,17 +64,17 @@ theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
           | some i => Sigma.ι tail i ≫ coprod.inr
         hom_inv_id := by
           apply coprod.hom_ext
-          · rw [coprod.inl_desc_assoc, Sigma.ι_desc, Category.comp_id]
+          · rw [coprod.inl_desc_assoc, Sigma.ι_comp_desc, Category.comp_id]
           · apply Sigma.hom_ext
             intro i
-            rw [coprod.inr_desc_assoc, Sigma.ι_desc_assoc, Sigma.ι_desc, Category.comp_id]
+            rw [coprod.inr_desc_assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.comp_id]
         inv_hom_id := by
           apply Sigma.hom_ext
           intro o
           cases o with
-          | none => rw [Sigma.ι_desc_assoc, coprod.inl_desc, Category.comp_id]
+          | none => rw [Sigma.ι_comp_desc_assoc, coprod.inl_desc, Category.comp_id]
           | some i =>
-            rw [Sigma.ι_desc_assoc, Category.assoc, coprod.inr_desc, Sigma.ι_desc,
+            rw [Sigma.ι_comp_desc_assoc, Category.assoc, coprod.inr_desc, Sigma.ι_comp_desc,
               Category.comp_id] }
     -- Local instance justification (proof-local temporary data): register the finite head component.
     letI : IsFinite (f none) := hf none
@@ -87,18 +89,18 @@ theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
     convert (inferInstance : IsFinite
       (coprod.desc (f none) (Sigma.desc fun i : α ↦ f (some i)))) using 1
     apply coprod.hom_ext
-    · rw [coprod.inl_desc_assoc, coprod.inl_desc, Sigma.ι_desc]
+    · rw [coprod.inl_desc_assoc, coprod.inl_desc, Sigma.ι_comp_desc]
     · apply Sigma.hom_ext
       intro i
       calc
         Sigma.ι tail i ≫ coprod.inr ≫
               (coprod.desc (Sigma.ι X none) (Sigma.desc fun i ↦ Sigma.ι X (some i)) ≫
                 Sigma.desc f) = f (some i) := by
-          rw [coprod.inr_desc_assoc, Sigma.ι_desc_assoc, Sigma.ι_desc]
+          rw [coprod.inr_desc_assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
         _ = Sigma.ι tail i ≫ coprod.inr ≫
               coprod.desc (f none) (Sigma.desc fun i : α ↦ f (some i)) := by
           symm
-          rw [coprod.inr_desc, Sigma.ι_desc]
+          rw [coprod.inr_desc, Sigma.ι_comp_desc]
 
 /-- The morphism from a finite coproduct induced by a family of finite morphisms is finite. -/
 instance instIsFiniteSigmaDesc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}

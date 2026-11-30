@@ -5,8 +5,8 @@ public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Data.Real.Archimedean
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Bounds.Basic
 
@@ -60,7 +60,7 @@ theorem mem_realLatticeSet_iff
         p.1 ∈ Set.range (Int.cast : ℤ → ℝ) ∧
         p.2 ∈ Set.range (Int.cast : ℤ → ℝ) := by
   -- Reassociate the intersections defining the real lattice set.
-  simp only [realLatticeSet, Set.mem_inter_iff, Set.mem_setOf_eq, and_assoc]
+  simp only [realLatticeSet, Set.mem_inter_iff, Set.mem_ofPred_eq, and_assoc]
 
 /-- The ambient real lattice set is the coordinatewise real image of the discrete integer carrier
 `latticeSet a₁ a₂ u`. -/
@@ -410,7 +410,7 @@ lemma boundaryCut_le_on_convexHull
     rw [realLatticeSet_eq_image_latticeSet] at hq
     obtain ⟨x, hx, rfl⟩ := hq
     have hcut := latticePoint_boundaryCut_le E hx
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact_mod_cast hcut
   have hconvex :
       Convex ℝ
@@ -420,7 +420,7 @@ lemma boundaryCut_le_on_convexHull
             (E.k : ℝ) * (E.xStar.1 : ℝ)} := by
     -- The cut defines a halfspace because its left side is linear in the point.
     intro q hq r hr a b ha hb hab
-    simp only [Set.mem_setOf_eq] at hq hr ⊢
+    simp only [Set.mem_ofPred_eq] at hq hr ⊢
     have haq := mul_le_mul_of_nonneg_left hq ha
     have hbr := mul_le_mul_of_nonneg_left hr hb
     simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,

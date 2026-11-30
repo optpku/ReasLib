@@ -66,7 +66,7 @@ noncomputable def pushforwardAlong [IsFibered.InGroupoids p.op]
       (h : p.IsHomLift g φ) : p.op.IsHomLift g.op φ.op := by
     cases h
     exact IsHomLift.map (p := p.op) _
-  letI : p.op.IsHomLift (u' ≫ f).op a.hom.op := op_lift _ _ hlift
+  letI haOp : p.op.IsHomLift (u' ≫ f).op a.hom.op := op_lift _ _ hlift
   letI : p.op.IsStronglyCartesian u'.op φ := hφ'
   let m := @IsStronglyCartesian.map _ _ _ _ p.op
       (Opposite.op S) (Opposite.op (p.obj a.left))
@@ -78,12 +78,24 @@ noncomputable def pushforwardAlong [IsFibered.InGroupoids p.op]
       (Quiver.Hom.op u') φ hφ'
       (Opposite.op T) (Opposite.op (Fiber.fiberInclusion.obj x))
       (Quiver.Hom.op f) (Quiver.Hom.op (u' ≫ f)) rfl
-      (Quiver.Hom.op a.hom) inferInstance
+      (Quiver.Hom.op a.hom) haOp
+  have hm : p.op.IsHomLift f.op m :=
+    @IsStronglyCartesian.map_isHomLift _ _ _ _ p.op
+      (Opposite.op S) (Opposite.op (p.obj a.left))
+      (IsPreFibered.pullbackObj
+        (p := p.op) (a := Opposite.op a.left)
+        (rfl : p.op.obj (Opposite.op a.left) = Opposite.op (p.obj a.left))
+        (Quiver.Hom.op u'))
+      (Opposite.op a.left)
+      (Quiver.Hom.op u') φ hφ'
+      (Opposite.op T) (Opposite.op (Fiber.fiberInclusion.obj x))
+      (Quiver.Hom.op f) (Quiver.Hom.op (u' ≫ f)) rfl
+      (Quiver.Hom.op a.hom) haOp
   have unop_lift {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (g : R ⟶ S) (φ : a ⟶ b)
       (h : p.op.IsHomLift g φ) : p.IsHomLift g.unop φ.unop := by
     cases h
     exact IsHomLift.map (p := p) _
-  exact ⟨Over.mk (Quiver.Hom.unop m), unop_lift f.op m (by dsimp [m]; infer_instance)⟩
+  exact ⟨Over.mk (Quiver.Hom.unop m), unop_lift f.op m hm⟩
 
 /-- The transported lift lies over the second base morphism and has its expected
 domain object. -/

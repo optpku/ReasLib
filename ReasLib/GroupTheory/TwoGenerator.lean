@@ -80,7 +80,7 @@ private theorem shift_conj_single (n i : ℤ) (a : D) :
     rw [single_apply]
     by_cases h : x.toAdd = i + n
     · have he : x.toAdd - n = i := by omega
-      rw [he, Pi.mulSingle_eq_same, if_pos h]
+      rw [he, Pi.mulSingle_eq_same, ite_eq_left h]
     · have he : x.toAdd - n ≠ i := by omega
       simp [h, Pi.mulSingle_eq_of_ne he]
   · rfl
@@ -158,7 +158,7 @@ private theorem lamps_coord (e : ℕ → D) (n : ℕ) :
     lamps e (coord n) = baseHom (step (e n)) := by
   classical
   have h : ∃ m, coord m = coord n := ⟨n, rfl⟩
-  rw [lamps, if_neg (show coord n ≠ 1 by have := coord_ge_two n; omega), dif_pos h,
+  rw [lamps, ite_eq_right (show coord n ≠ 1 by have := coord_ge_two n; omega), dite_eq_left h,
     coord_injective h.choose_spec]
 
 private theorem lamps_overlap (e : ℕ → D) (n : ℕ) (i : ℤ)
@@ -194,9 +194,9 @@ private theorem isolate_lamp (e : ℕ → D) (n : ℕ) :
       (single (coord n) (single 0 (e n))).left (ofAdd i)
     rw [single_apply]
     by_cases hi : i = coord n
-    · rw [if_pos hi, hi, lamps_coord, show coord n - (coord n - 1) = 1 by omega]
+    · rw [ite_eq_left hi, hi, lamps_coord, show coord n - (coord n - 1) = 1 by omega]
       simpa [lamps] using step_comm_shift (e n)
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       by_cases h : lamps e i = 1
       · simp [h]
       · have h' : lamps e (i - (coord n - 1)) = 1 := by

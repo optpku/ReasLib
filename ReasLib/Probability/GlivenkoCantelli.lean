@@ -10,6 +10,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -67,6 +68,7 @@ private theorem ae_tendsto_empirical_cdf_at_point
       SimpleFunc.const_apply]
     change _ = (Set.Iic x).indicator (fun _ ↦ (1 : ℝ)) (X 1 ω)
     rw [Set.indicator_apply, hω]
+    by_cases hx : X 1 ω ∈ Set.Iic x <;> simp only [hx, ite_true, ite_false]
   have hYo_integrable : Integrable (Yo 0) P := by
     -- Proof comment: the open indicator is handled in the same way.
     have hmk :
@@ -84,6 +86,7 @@ private theorem ae_tendsto_empirical_cdf_at_point
       SimpleFunc.const_apply]
     change _ = (Set.Iio x).indicator (fun _ ↦ (1 : ℝ)) (X 1 ω)
     rw [Set.indicator_apply, hω]
+    by_cases hx : X 1 ω ∈ Set.Iio x <;> simp only [hx, ite_true, ite_false]
   have hYc_iIndep : iIndepFun Yc P := by
     -- Proof comment: independence is preserved under measurable postcomposition.
     exact hX_iid.iIndepFun.comp (fun _ ↦ Fc) fun _ ↦ hFc_meas

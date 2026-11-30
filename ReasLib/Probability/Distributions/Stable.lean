@@ -18,7 +18,7 @@ def IsStableInBroadSense (μ : ProbabilityMeasure ℝ) : Prop :=
   (∀ x : ℝ, μ ≠ diracProba x) ∧
     ∃ a : ℕ+ → ℝ, ∃ d : ℕ+ → ℝ,
       (∀ n : ℕ+, 0 ≤ a n) ∧
-        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) (d n)).aemeasurable
+        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + d n)
 
 -- Proof sketch: unpack the second component of `IsStableInBroadSense`.
 /-- A broadly stable law admits nonnegative scale factors and shifts realizing every positive
@@ -27,7 +27,7 @@ theorem IsStableInBroadSense.exists_scale_shift
     {μ : ProbabilityMeasure ℝ} (hμ : IsStableInBroadSense μ) :
     ∃ a : ℕ+ → ℝ, ∃ d : ℕ+ → ℝ,
       (∀ n : ℕ+, 0 ≤ a n) ∧
-        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) (d n)).aemeasurable :=
+        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + d n) :=
   hμ.2
 
 /-- A probability law on `ℝ` is stable in the strict sense if it is not a Dirac mass and every
@@ -36,7 +36,7 @@ def IsStable (μ : ProbabilityMeasure ℝ) : Prop :=
   (∀ x : ℝ, μ ≠ diracProba x) ∧
     ∃ a : ℕ+ → ℝ,
       (∀ n : ℕ+, 0 ≤ a n) ∧
-        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) 0).aemeasurable
+        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + 0)
 
 -- Proof sketch: unpack the second component of `IsStable`.
 /-- A strictly stable law admits nonnegative scale factors whose positive convolution powers are
@@ -45,7 +45,7 @@ theorem IsStable.exists_scale
     {μ : ProbabilityMeasure ℝ} (hμ : IsStable μ) :
     ∃ a : ℕ+ → ℝ,
       (∀ n : ℕ+, 0 ≤ a n) ∧
-        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) 0).aemeasurable :=
+        ∀ n : ℕ+, μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + 0) :=
   hμ.2
 
 /-- A probability law on `ℝ` is stable in the broad sense with index `α ∈ (0,2]` if it is not a
@@ -57,7 +57,7 @@ def IsStableInBroadSenseWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Pro
       ∃ d : ℕ+ → ℝ,
         ∀ n : ℕ+,
           μ ^ (n : ℕ) =
-            map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable
+            map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + d n)
 
 /-- A broadly stable law with index `α` admits a centering sequence whose affine rescalings realize
 all positive convolution powers. -/
@@ -66,7 +66,7 @@ theorem IsStableInBroadSenseWithIndex.exists_centering
     ∃ d : ℕ+ → ℝ,
       ∀ n : ℕ+,
         μ ^ (n : ℕ) =
-          map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable :=
+          map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + d n) :=
   hμ.2.2
 
 -- Proof sketch: unpack the index-range witness carried by
@@ -85,7 +85,7 @@ def IsStableWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Prop :=
     α ∈ Set.Ioc (0 : ℝ) 2 ∧
       ∀ n : ℕ+,
         μ ^ (n : ℕ) =
-          map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable
+          map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + 0)
 
 /-- A strictly stable law with index `α` satisfies the canonical scaling relation for every
 positive convolution power. -/
@@ -93,7 +93,7 @@ theorem IsStableWithIndex.scaling
     {μ : ProbabilityMeasure ℝ} {α : ℝ} (hμ : IsStableWithIndex μ α) :
     ∀ n : ℕ+,
       μ ^ (n : ℕ) =
-        map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable :=
+        map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + 0) :=
   hμ.2.2
 
 -- Proof sketch: unpack the index-range witness carried by `IsStableWithIndex`.
@@ -109,7 +109,7 @@ theorem IsStableInBroadSense.scale_pos
     {μ : ProbabilityMeasure ℝ} (hμ : IsStableInBroadSense μ)
     {a d : ℕ+ → ℝ} (ha_nonneg : ∀ n : ℕ+, 0 ≤ a n)
     (hscale : ∀ n : ℕ+,
-      μ ^ (n : ℕ) = map μ (measurable_affineMap (a n) (d n)).aemeasurable) :
+      μ ^ (n : ℕ) = map μ (fun x ↦ a n * x + d n)) :
     ∀ n : ℕ+, 0 < a n := by
   intro n
   rcases hμ with ⟨hnotDirac, _⟩
@@ -122,7 +122,7 @@ theorem IsStableInBroadSense.scale_pos
     rw [ProbabilityMeasure.toMeasure_map]
     change (μ : Measure ℝ).map (fun x : ℝ ↦ 0 * x + d n) = Measure.dirac (d n)
     simp [Measure.map_const]
-  rcases eq_diracProba_of_convPow_eq_diracProba hdiracPow with ⟨x, hx⟩
+  rcases eq_diracProba_of_convPow_eq_diracProba (n := n) hdiracPow with ⟨x, hx⟩
   exact hnotDirac x hx
 
 /-- If `μ` is stable in the broad sense, then it is infinitely divisible. -/
@@ -134,7 +134,7 @@ theorem IsStableInBroadSense.isInfinitelyDivisible
   refine ⟨?_⟩
   intro n
   let ν : ProbabilityMeasure ℝ :=
-    map μ (measurable_affineMap (a n)⁻¹ (-((a n)⁻¹ * d n) / (n : ℝ))).aemeasurable
+    map μ (fun x ↦ (a n)⁻¹ * x + -((a n)⁻¹ * d n) / (n : ℝ))
   refine ⟨ν, ?_⟩
   -- The inverse affine normalization furnishes the desired convolution root.
   simpa [ν] using
@@ -148,7 +148,7 @@ def IsStrictlyStableWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Prop :=
     (∀ x : ℝ, μ ≠ diracProba x) ∧
       ∀ n : ℕ+,
         μ ^ (n : ℕ) =
-          map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable
+          map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + 0)
 
 /-- A real probability law is broadly stable with positive index `α` if it is not
 a Dirac law and one sequence of shifts realizes every positive convolution power as
@@ -159,7 +159,7 @@ def IsBroadlyStableWithIndex (μ : ProbabilityMeasure ℝ) (α : ℝ) : Prop :=
       ∃ d : ℕ+ → ℝ,
         ∀ n : ℕ+,
           μ ^ (n : ℕ) =
-            map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable
+            map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + d n)
 
 variable {μ : ProbabilityMeasure ℝ} {α : ℝ}
 
@@ -168,7 +168,7 @@ namespace IsStrictlyStableWithIndex
 /-- The `n`th convolution power of a strictly stable law of index `α` is its dilation
 by `n^(1 / α)`. -/
 theorem scaling (hμ : IsStrictlyStableWithIndex μ α) (n : ℕ+) :
-    μ ^ (n : ℕ) = map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) 0).aemeasurable :=
+    μ ^ (n : ℕ) = map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + 0) :=
   hμ.2.2 n
 
 /-- A strictly stable law with index at most two satisfies the bounded-index stability
@@ -186,7 +186,7 @@ namespace IsBroadlyStableWithIndex
 convolution powers as affine images with scale `n^(1 / α)`. -/
 theorem exists_centering (hμ : IsBroadlyStableWithIndex μ α) :
     ∃ d : ℕ+ → ℝ, ∀ n : ℕ+,
-      μ ^ (n : ℕ) = map μ (measurable_affineMap ((n : ℝ) ^ (1 / α)) (d n)).aemeasurable :=
+      μ ^ (n : ℕ) = map μ (fun x ↦ ((n : ℝ) ^ (1 / α)) * x + d n) :=
   hμ.2.2
 
 /-- A broadly stable law with index at most two satisfies the bounded-index broad

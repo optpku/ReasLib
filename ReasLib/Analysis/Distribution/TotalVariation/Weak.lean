@@ -145,7 +145,6 @@ theorem totalVariation_le_liminf_of_tendsto_weakLp
           (toWeakSpace ℝ (MeasureTheory.Lp ℝ p (domainMeasure Ω)) u) =
         toWeakSpace ℝ (MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
           (inclusion (domainMeasure Ω) (show (1 : ENNReal) ≤ p from Fact.out) u) := by
-      rw [WeakSpace.map_apply, inclusionContinuousLinear_apply]
       rfl
     simpa only [hmap] using htransport
   -- Finish with the already-proved weak-`L¹` liminf theorem.

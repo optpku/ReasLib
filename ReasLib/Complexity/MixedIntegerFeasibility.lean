@@ -164,9 +164,9 @@ private theorem answerBranchInstanceOutputLe
         (D.encodingSize i) := by
   -- Both branch targets are fixed instances, so their encoding sizes are uniformly bounded.
   by_cases h : D.answer i = true
-  · simpa only [answerBranchInstance, if_pos h, Polynomial.eval_C] using
+  · simpa only [answerBranchInstance, ite_eq_left h, Polynomial.eval_C] using
       (le_max_left trivialFeasibleInstance.encodingSize trivialInfeasibleInstance.encodingSize)
-  · simpa only [answerBranchInstance, if_neg h, Polynomial.eval_C] using
+  · simpa only [answerBranchInstance, ite_eq_right h, Polynomial.eval_C] using
       (le_max_right trivialFeasibleInstance.encodingSize trivialInfeasibleInstance.encodingSize)
 
 /-- branching on the source Boolean answer preserves the Boolean answer of

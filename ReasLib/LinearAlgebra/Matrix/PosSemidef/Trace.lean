@@ -1,6 +1,6 @@
 module
 public import Mathlib.Analysis.Matrix.Order
-public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Algebra.Order.Star.Real
 
 open scoped MatrixOrder
 

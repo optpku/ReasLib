@@ -5,6 +5,7 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Kernel.CompProdEqIff
 public import Mathlib.Probability.Kernel.CondDistrib
 public import Mathlib.Probability.Kernel.WithDensity
+import Mathlib.Probability.Kernel.Composition.WithDensity
 import ReasLib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.Ring
@@ -279,7 +280,10 @@ private theorem map_pair_eq_compProd_densityRatio
   have hκfinite : IsFiniteKernel κ := by
     refine ⟨⟨1, by simp, fun x ↦ ?_⟩⟩
     simpa [κ] using densityRatioKernel_univ_le_one (f := f) hf x
-  have hκsfinite : IsSFiniteKernel κ := Kernel.IsFiniteKernel.isSFiniteKernel (h := hκfinite)
+  letI : IsSFiniteKernel
+      (Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+        (fun x y ↦ f x y / fstMarginalDensity f x)) :=
+    Kernel.IsFiniteKernel.isSFiniteKernel (h := hκfinite)
   have hfactor_ae :=
     jointDensity_ae_eq_fstMarginalDensity_mul_ratio
       (P := P) (X := X) (Y := Y) (f := f) hf hXY_law
@@ -321,9 +325,9 @@ private theorem map_pair_eq_compProd_densityRatio
           rw [← hX_law.map_eq]
     _ = P.map X ⊗ₘ κ := by
           rw [← Measure.compProd_const (μ := P.map X) (ν := (volume : Measure ℝ))]
-          exact (@Measure.compProd_withDensity ℝ ℝ _ _ (P.map X)
-            (Kernel.const ℝ (volume : Measure ℝ)) (fun x y ↦ f x y / fstMarginalDensity f x)
-            inferInstance inferInstance hκsfinite hratio_meas).symm
+          exact (Measure.compProd_withDensity (μ := P.map X)
+            (κ := Kernel.const ℝ (volume : Measure ℝ))
+            (g := fun x y ↦ f x y / fstMarginalDensity f x) hratio_meas).symm
 
 variable [IsProbabilityMeasure P]
 
@@ -354,13 +358,14 @@ theorem condDistrib_ae_eq_densityRatio
   have hpair :=
     map_pair_eq_compProd_densityRatio
       (P := P) (X := X) (Y := Y) (f := f) hf hXY_law
+  have hX_meas : AEMeasurable X P :=
+    measurable_fst.aemeasurable.comp_aemeasurable hXY_law.aemeasurable
   have hY_meas : AEMeasurable Y P := by
     exact measurable_snd.aemeasurable.comp_aemeasurable hXY_law.aemeasurable
   -- Proof comment: once the joint law is written as a composition-product, the a.e. uniqueness
   -- theorem for `condDistrib` identifies the conditional kernel with the density-ratio kernel.
-  exact @condDistrib_ae_eq_of_measure_eq_compProd (α := Ω) (β := ℝ) (Ω := ℝ)
-    (mα := _) (mβ := _) (μ := P) (Y := Y) (X := X) (hY := hY_meas)
-    (κ := κ) (hκ := hpair) inferInstance inferInstance inferInstance inferInstance hκfinite
+  letI : IsFiniteKernel κ := hκfinite
+  exact condDistrib_ae_eq_of_measure_eq_compProd (κ := κ) hX_meas hY_meas hpair
 
 -- Proof sketch: apply the kernel-valued conditional-density statement above and evaluate both
 -- sides on `s` using `Kernel.withDensity_apply'`.

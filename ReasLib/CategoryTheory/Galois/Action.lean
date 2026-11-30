@@ -22,7 +22,7 @@ def finiteActionFunctor : C ⥤ Action FintypeCat.{w} (Aut F) where
   obj X := Action.FintypeCat.ofMulAction (Aut F) (F.obj X)
   map morphism := {
     hom := F.map morphism
-    comm := fun automorphism ↦ (automorphism.hom.naturality morphism).symm
+    comm := fun automorphism ↦ (automorphism.asIso.hom.naturality morphism).symm
   }
 
 end CategoryTheory.PreGaloisCategory

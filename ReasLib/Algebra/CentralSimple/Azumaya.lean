@@ -14,6 +14,8 @@ public import Mathlib.LinearAlgebra.Basis.MulOpposite
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+
 /-! # Central Simple Algebras are Azumaya
 
 Every finite-dimensional central simple k-algebra is Azumaya over k.

@@ -88,7 +88,7 @@ theorem radical_sup_mul_colon (I J : Ideal R) :
   apply le_antisymm
   · exact radical_mono (by
       rw [sup_mul]
-      exact sup_le mul_le_right (mul_colon_le I J))
+      exact sup_le mul_le_left (mul_colon_le I J))
   · refine (radical_le_radical_iff).2 ?_
     intro x hx
     have hx_colon : x ∈ I.colon J := by

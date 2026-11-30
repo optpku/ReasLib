@@ -61,8 +61,7 @@ private theorem aeval_eps_eq_coeff_zero_add_coeff_one_eps (p : Polynomial R) :
       (⟨p.coeff 0, p.coeff 1⟩ : R[ε]) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-      rw [map_add, hp, hq]
-      ext <;> simp
+      simp only [map_add, hp, hq, Polynomial.coeff_add] <;> rfl
   | monomial n a =>
       obtain _ | n := n
       · ext <;>

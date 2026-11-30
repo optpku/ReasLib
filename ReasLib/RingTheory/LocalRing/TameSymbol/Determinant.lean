@@ -35,7 +35,7 @@ variable (A : Type u) (K : Type v) [CommRing A] [IsDomain A] [IsLocalRing A]
 `K`. -/
 noncomputable def mapNonzero : A⁰ →* Kˣ :=
   (nonZeroDivisorsEquivUnits : K⁰ ≃* Kˣ).toMonoidHom.comp <|
-    ((algebraMap A K).toMonoidHom.restrict A⁰).codRestrict K⁰ fun a ↦
+    ((algebraMap A K).toMonoidHom.domRestrict A⁰).codRestrict K⁰ fun a ↦
       map_mem_nonZeroDivisors (algebraMap A K) (IsFractionRing.injective A K) a.property
 
 end TameSymbol

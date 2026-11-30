@@ -49,7 +49,7 @@ lemma gaussianSampleLikelihood_pos (d : ι → ℝ) (mean variance : ℝ) (hvari
     intro h
     exact hvariance.ne' (congrArg NNReal.toReal h)
   -- In the positive-variance branch every Gaussian pdf factor is positive.
-  rw [gaussianSampleLikelihood_def, dif_pos hvariance]
+  rw [gaussianSampleLikelihood_def, dite_eq_left hvariance]
   refine Finset.prod_pos ?_
   intro i hi
   simpa [v] using ProbabilityTheory.gaussianPDFReal_pos mean v (d i) hvnn
@@ -64,7 +64,7 @@ lemma log_gaussianSampleLikelihood_eq (d : ι → ℝ) (mean variance : ℝ) (hv
     intro h
     exact hvariance.ne' (congrArg NNReal.toReal h)
   -- Convert the product likelihood into a sum of pointwise log-densities.
-  rw [gaussianSampleLikelihood_def, dif_pos hvariance, Real.log_prod]
+  rw [gaussianSampleLikelihood_def, dite_eq_left hvariance, Real.log_prod]
   · calc
       ∑ i,
           Real.log (ProbabilityTheory.gaussianPDFReal mean ⟨variance, le_of_lt hvariance⟩ (d i))
@@ -145,7 +145,7 @@ theorem isMLE_gaussianSampleLikelihood_sampleMean (d : ι → ℝ) (variance : �
   · -- Outside the positive-variance regime the likelihood is identically zero.
     rw [ProbabilityTheory.isMLE_iff, isMaxOn_univ_iff]
     intro mean
-    simp only [gaussianSampleLikelihood_def, dif_neg hvariance, le_refl]
+    simp only [gaussianSampleLikelihood_def, dite_eq_right hvariance, le_refl]
 
 /-- For a finite nonempty Gaussian sample with fixed mean, the mean squared deviation from
 that mean maximizes the likelihood over positive variances, provided the deviation average

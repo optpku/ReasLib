@@ -33,7 +33,7 @@ def IsEulerValue (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     ∀ (F : S.U.toScheme.Modules) (F₀ : S.Y.Modules) [F.IsCoherent] [F₀.IsCoherent],
       (∀ V : S.U.toScheme.Opens, Function.Injective
         (F.smul (S.U.toScheme.presheaf.map V.leTop.op (S.U.ι.appTop
-          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))).hom) →
+          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))).asHom.hom) →
       (α : (pullback (S.y ∣_ S.U)).obj F ≅ F₀.restrict U₀.ι) →
       ℤ → Prop := by
   let S := AffineAlgebraizationSetup.ofIdeals (Ideal.span {f})
@@ -44,7 +44,7 @@ def IsEulerValue (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     ∃ F' : S.X.Modules, F'.IsCoherent ∧
       (∀ V : S.X.Opens, Function.Injective
         (F'.smul (S.X.presheaf.map V.leTop.op
-          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f))).hom) ∧
+          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f))).asHom.hom) ∧
       ∃ (α' : F'.restrict S.U.ι ≅ F) (β : (pullback S.y).obj F' ⟶ F₀),
         (pullback (S.y ∣_ S.U)).map α'.hom ≫ α.hom =
             (pullbackRestrictIso S.y S.U F').hom ≫
@@ -62,7 +62,7 @@ noncomputable def eulerCharacteristic (A : Type u) [CommRing A] [IsLocalRing A]
     ∀ (F : S.U.toScheme.Modules) (F₀ : S.Y.Modules) [F.IsCoherent] [F₀.IsCoherent],
       (hF : ∀ V : S.U.toScheme.Opens, Function.Injective
         (F.smul (S.U.toScheme.presheaf.map V.leTop.op (S.U.ι.appTop
-          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))).hom) →
+          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)))).asHom.hom) →
       (α : (pullback (S.y ∣_ S.U)).obj F ≅ F₀.restrict U₀.ι) → ℤ :=
   fun F F₀ _ _ hF α => by
     classical

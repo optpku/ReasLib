@@ -566,7 +566,7 @@ private lemma step_beforeReturn_self_iff_firstReturn_eq
       lt_of_le_of_lt hle (by simp)
     let m := ENat.lift (iteratedEntranceTime X x 1 ω) hlt_top
     have hm_eq : (m : ℕ∞) = iteratedEntranceTime X x 1 ω :=
-      ENat.coe_lift (iteratedEntranceTime X x 1 ω) hlt_top
+      ENat.natCast_lift (iteratedEntranceTime X x 1 ω) hlt_top
     have hm_le : m ≤ n + 1 := by
       simpa [m, hm_eq] using hle
     have hn_lt_m : n < m := by
@@ -586,7 +586,7 @@ private lemma step_beforeReturn_self_iff_firstReturn_eq
       simpa [iteratedEntranceTime_one, Set.mem_singleton_iff] using! h
     have huntop : (iteratedEntranceTime X x 1 ω).untopA = n + 1 := by
       rw [WithTop.untopA_eq_untop hne_top]
-      simpa [ENat.lift, hτ] using (ENat.lift_coe (n + 1))
+      simpa [ENat.lift, hτ] using (ENat.lift_natCast (n + 1))
     have hstate : X (n + 1) ω = x := by
       simpa [huntop] using hmem
     have htail : (n : ℕ∞) < iteratedEntranceTime X x 1 ω := by
@@ -611,7 +611,7 @@ private lemma nextStepBeforeReturn_eq_succTail_of_ne
       have hlt_top : iteratedEntranceTime X x 1 ω < ⊤ := lt_of_le_of_lt hle (by simp)
       let m := ENat.lift (iteratedEntranceTime X x 1 ω) hlt_top
       have hm_eq : (m : ℕ∞) = iteratedEntranceTime X x 1 ω :=
-        ENat.coe_lift (iteratedEntranceTime X x 1 ω) hlt_top
+        ENat.natCast_lift (iteratedEntranceTime X x 1 ω) hlt_top
       have hm_le : m ≤ n + 1 := by
         simpa [m, hm_eq] using hle
       have hn_lt_m : n < m := by
@@ -645,7 +645,7 @@ private lemma tsum_firstReturnProbabilities_eq_one
       simpa [A] using hωm
     have hn : iteratedEntranceTime X x 1 ω = n + 1 := by
       simpa [A] using hωn
-    have hsuc : m + 1 = n + 1 := ENat.coe_inj.mp (hm.symm.trans hn)
+    have hsuc : m + 1 = n + 1 := ENat.natCast_inj.mp (hm.symm.trans hn)
     exact hmn (Nat.succ.inj hsuc)
   have hMeas : ∀ n : ℕ, MeasurableSet (A n) := by
     intro n
@@ -676,7 +676,7 @@ private lemma tsum_firstReturnProbabilities_eq_one
     · intro hω
       let m := ENat.lift (iteratedEntranceTime X x 1 ω) hω
       have hm_eq : (m : ℕ∞) = iteratedEntranceTime X x 1 ω :=
-        ENat.coe_lift (iteratedEntranceTime X x 1 ω) hω
+        ENat.natCast_lift (iteratedEntranceTime X x 1 ω) hω
       have hτge1 : (1 : ℕ∞) ≤ iteratedEntranceTime X x 1 ω := by
         have h : (1 : ℕ) ≤ MeasureTheory.hittingAfter X ({x} : Set E) 1 ω := le_hittingAfter ω
         simpa [iteratedEntranceTime_one] using! h
@@ -722,7 +722,7 @@ private lemma nextStepBeforeReturn_mem_eq_succTail_of_not_mem
       have hlt_top : iteratedEntranceTime X x 1 ω < ⊤ := lt_of_le_of_lt hle (by simp)
       let m := ENat.lift (iteratedEntranceTime X x 1 ω) hlt_top
       have hm_eq : (m : ℕ∞) = iteratedEntranceTime X x 1 ω :=
-        ENat.coe_lift (iteratedEntranceTime X x 1 ω) hlt_top
+        ENat.natCast_lift (iteratedEntranceTime X x 1 ω) hlt_top
       have hm_le : m ≤ n + 1 := by
         simpa [m, hm_eq] using hle
       have hn_lt_m : n < m := by
@@ -767,7 +767,7 @@ private lemma comp_returnCycleOccupationMeasure_apply_eq_of_not_mem
     -- `s` avoids `x`.
     dsimp [f]
     rw [hEq, ← Measure.map_apply (hReal.measurable_process 0) hs, hReal.initial_eq x]
-    exact (dirac_eq_zero_iff_not_mem hs).2 hx
+    exact (dirac_eq_zero_iff_notMem hs).2 hx
   have hshift :
       (∑' n : ℕ, (P x : Measure Ω) {ω |
           X (n + 1) ω ∈ s ∧ (n : ℕ∞) < iteratedEntranceTime X x 1 ω}) =

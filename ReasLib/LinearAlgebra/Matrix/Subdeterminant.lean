@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Int.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
@@ -112,9 +112,9 @@ lemma abs_subdet_le_of_signedRows
     -- Split the selected signed rows into their underlying row of `A` and the sign carried by the
     -- choice of the top or bottom equality block.
     ext i j
-    rcases hrow : rows i with r | r
-    · simpa [Matrix.mul_apply, Matrix.diagonal_apply, baseMatrix, baseRow, rowSign, hrow]
-    · simpa [Matrix.mul_apply, Matrix.diagonal_apply, baseMatrix, baseRow, rowSign, hrow]
+    rw [Matrix.diagonal_mul]
+    rcases hrow : rows i with r | r <;>
+      simp [baseMatrix, baseRow, rowSign, hrow]
   by_cases hbase_inj : Function.Injective baseRow
   · let rowsA : Fin k ↪ Fin m := ⟨baseRow, hbase_inj⟩
     have hbaseMatrix : baseMatrix = A.submatrix rowsA cols := by

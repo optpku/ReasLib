@@ -101,11 +101,13 @@ theorem sectionsOverEquiv_symm_apply
     (M : SheafOfModules.{z} S) {V U : D} (f : V ⟶ U)
     (m : M.val.obj (op U)) :
     ((sectionsOverEquiv M U).symm m).1 (op (Over.mk f)) = M.val.map f.op m := by
-  change ((overSectionsEquivEvaluation (M.over U)).symm m).1 (op (Over.mk f)) = _
-  rw [overSectionsEquivEvaluation_symm_apply]
-  change M.val.map ((Over.mkIdTerminal.from (Over.mk f)).left).op m = _
-  rw [Over.mkIdTerminal_from_left]
-  rfl
+  have heval :
+      ((sectionsOverEquiv M U).symm m).1 (op (Over.mk f)) =
+        M.val.map ((Over.mkIdTerminal.from (Over.mk f)).left).op m :=
+    overSectionsEquivEvaluation_symm_apply (M.over U) m (Over.mk f)
+  refine Eq.trans heval ?_
+  exact congrArg (fun g : V ⟶ U => M.val.map g.op m)
+    (Over.mkIdTerminal_from_left (Over.mk f))
 
 /-- The direct restriction-to-slice section equivalence is natural in a module-sheaf morphism. -/
 @[simp]

@@ -81,7 +81,7 @@ theorem initialized_delayed_position (α : ℝ) (η : ℕ → E) (k : ℕ) :
   cases k with
   | zero => simp
   | succ k =>
-      simp only [Nat.succ_ne_zero, if_false, delay_succ, zero_add, pow_succ, smul_smul]
+      simp only [Nat.succ_ne_zero, ite_false, delay_succ, zero_add, pow_succ, smul_smul]
       module
 
 /-- The scalar causal resolvent is the scaled delay of the input plus the resolvent. -/

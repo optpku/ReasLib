@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 
 @[expose] public section
@@ -20,7 +20,26 @@ noncomputable section
 inductive Block
   | F
   | J
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+/-- The constructors of `Block` in constructor index order. -/
+protected abbrev Block.enumList : List Block := [Block.F, Block.J]
+
+protected theorem Block.enumList_getElem?_ctorIdx_eq (x : Block) :
+    Block.enumList[Block.ctorIdx x]? = some x := by
+  cases x <;> rfl
+
+protected theorem Block.enumList_nodup : Block.enumList.Nodup := by
+  apply List.Nodup.of_map Block.ctorIdx
+  change ([0, 1] : List Nat).Nodup
+  decide
+
+instance instFintypeBlock : Fintype Block where
+  elems := Finset.mk (Block.enumList : Multiset Block)
+    (Multiset.coe_nodup.mpr Block.enumList_nodup)
+  complete x :=
+    Finset.mem_mk.mpr (Multiset.mem_coe.mpr
+      (List.mem_iff_getElem?.mpr ⟨Block.ctorIdx x, Block.enumList_getElem?_ctorIdx_eq x⟩))
 
 /-- The residual `r_j = w_j - w_{j+1}` of a newest-first state history. -/
 def residual {ℓ : ℕ} {E : Type u} [AddGroup E]

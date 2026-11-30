@@ -34,16 +34,15 @@ variable {S T : Scheme.{u}}
 noncomputable def pullbackObj (f : T ⟶ S) [IsAffineHom f] (U : S.AffineEtale) :
     T.AffineEtale :=
   let h_affine : IsAffine (CategoryTheory.Limits.pullback U.hom f) :=
-    @isAffine_of_isAffineHom _ _ (CategoryTheory.Limits.pullback.fst U.hom f)
-      (MorphismProperty.pullback_fst _ _ (show IsAffineHom f from inferInstance))
-      (isAffine_Spec _)
-  let h_iso : Etale (@Scheme.isoSpec _ h_affine).inv :=
-    MorphismProperty.of_isIso @Etale _
-  let h_snd : Etale (CategoryTheory.Limits.pullback.snd U.hom f) :=
-    MorphismProperty.pullback_snd _ _ U.prop
-  let h_map : Etale
+    IsAffine.of_isPullback (IsPullback.of_hasPullback U.hom f)
+  let h_iso : AlgebraicGeometry.Etale (@Scheme.isoSpec _ h_affine).inv :=
+    inferInstance
+  let h_snd : AlgebraicGeometry.Etale (CategoryTheory.Limits.pullback.snd U.hom f) :=
+    letI : AlgebraicGeometry.Etale U.hom := U.prop
+    inferInstance
+  let h_map : AlgebraicGeometry.Etale
       ((@Scheme.isoSpec _ h_affine).inv ≫ CategoryTheory.Limits.pullback.snd U.hom f) :=
-    MorphismProperty.comp_mem @Etale _ _ h_iso h_snd
+    @AlgebraicGeometry.Etale.etale_comp _ _ _ _ _ h_iso h_snd
   @AffineEtale.mk _ _
     ((@Scheme.isoSpec _ h_affine).inv ≫ CategoryTheory.Limits.pullback.snd U.hom f) h_map
 
@@ -53,13 +52,9 @@ noncomputable def pullbackMapScheme (f : T ⟶ S) [IsAffineHom f]
     Spec Γ(CategoryTheory.Limits.pullback U.hom f, ⊤) ⟶
       Spec Γ(CategoryTheory.Limits.pullback V.hom f, ⊤) :=
   let hU : IsAffine (CategoryTheory.Limits.pullback U.hom f) :=
-    @isAffine_of_isAffineHom _ _ (CategoryTheory.Limits.pullback.fst U.hom f)
-      (MorphismProperty.pullback_fst _ _ (show IsAffineHom f from inferInstance))
-      (isAffine_Spec _)
+    IsAffine.of_isPullback (IsPullback.of_hasPullback U.hom f)
   let hV : IsAffine (CategoryTheory.Limits.pullback V.hom f) :=
-    @isAffine_of_isAffineHom _ _ (CategoryTheory.Limits.pullback.fst V.hom f)
-      (MorphismProperty.pullback_fst _ _ (show IsAffineHom f from inferInstance))
-      (isAffine_Spec _)
+    IsAffine.of_isPullback (IsPullback.of_hasPullback V.hom f)
   (@Scheme.isoSpec _ hU).inv ≫
     CategoryTheory.Limits.pullback.map U.hom f V.hom f (Scheme.Spec.map g.left) (𝟙 T) (𝟙 S)
       ((Category.comp_id U.hom).trans g.w.symm)

@@ -76,7 +76,7 @@ public theorem submartingale_maximal_event_expectation_bounds
     change ¬ threshold ≤ (range (n + 1)).sup' nonempty_range_add_one (fun k ↦ X k ω) at hω
     have hτ_eq_nat : τ ω = n := by
       classical
-      simp only [τ, hittingBtwn, Set.mem_setOf_eq, ite_eq_right_iff, forall_exists_index, and_imp]
+      simp only [τ, hittingBtwn, Set.mem_ofPred_eq, ite_eq_right_iff, forall_exists_index, and_imp]
       intro m hm hmthreshold
       exact False.elim <| hω <|
         (le_sup'_iff _).2 ⟨m, mem_range.2 (Nat.lt_succ_of_le hm.2), hmthreshold⟩
@@ -685,7 +685,7 @@ private lemma lintegral_absRunningMax_cutoff_rpow_le_weighted
       have hAt := absRunningMax_cutoff_event (X := X) (t := t) n N
       by_cases htN : t ≤ (N : ℝ)
       · have hAt_eq : At = {ω | t ≤ absRunningMax X n ω} := by
-          simpa only [if_pos htN] using hAt
+          simpa only [ite_eq_left htN] using hAt
         calc
           ENNReal.ofReal t * μ At = ENNReal.ofReal t * μ {ω | t ≤ absRunningMax X n ω} := by
             rw [hAt_eq]
@@ -694,7 +694,7 @@ private lemma lintegral_absRunningMax_cutoff_rpow_le_weighted
           _ = ∫⁻ ω in At, weight ω ∂μ := by rw [hAt_eq]
           _ = ν At := hν_apply.symm
       · have hAt_empty : At = ∅ := by
-          simpa only [if_neg htN] using hAt
+          simpa only [ite_eq_right htN] using hAt
         simp [hAt_empty, ν]
     have ht_split :
         ENNReal.ofReal (t ^ (p - 1)) =

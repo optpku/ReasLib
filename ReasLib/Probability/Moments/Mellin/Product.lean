@@ -98,13 +98,13 @@ theorem identDistrib_of_mul_right_of_indepFun [IsProbabilityMeasure μ] {X Y Z :
         simp only [ENNReal.rpow_zero]
       · have hZ_t_lt_top :=
           @mellinTransform_lt_top_of_le_exponent (μ.map Z)
-            (μ.isProbabilityMeasure_map hZ.aemeasurable) t s₀ ht.1 ht.2
+            inferInstance t s₀ ht.1 ht.2
             (lt_top_iff_ne_top.mpr hZ_s₀_top)
         have hZ_t_pos := mellinTransform_map_pos hZ ht_pos hZ_pos
         exact (ENNReal.mul_left_inj hZ_t_pos.ne' hZ_t_lt_top.ne).mp (hmul_eq t)
     refine ⟨hX.aemeasurable, hY.aemeasurable, ?_⟩
     exact @measure_eq_of_mellinTransform_eqOn_Icc (μ.map X) (μ.map Y)
-      (μ.isProbabilityMeasure_map hX.aemeasurable) (μ.isProbabilityMeasure_map hY.aemeasurable)
+      inferInstance inferInstance
       s₀ s₀ hs₀_pos hs₀_pos hX_s₀_lt_top hXY_eq
 
 end ProbabilityTheory

@@ -277,7 +277,7 @@ lemma shifted_log_sum_exp_smoothing_is_inv_mu_smooth (μ : PosReal) :
         Set.univ
         (1 * ‖Aμ‖₊ ^ (2 : ℕ)) := by
     -- Proposition 5.8 gives the base log-sum-exp model, and the dilation contributes `‖Aμ‖²`.
-    simpa [Aμ, ContinuousLinearMap.smul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
+    simpa [Aμ, smul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
       (is_l_smooth_on.precompose_continuousAffineMap
         (φ := Aμ.toContinuousAffineMap)
         (log_sum_exp_l2_function_is_one_smooth n))

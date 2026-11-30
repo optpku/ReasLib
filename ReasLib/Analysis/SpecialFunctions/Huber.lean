@@ -406,7 +406,7 @@ theorem huberOneSided_eq_piecewise
   change sSup s = if τ ≤ (μ : ℝ) then τ ^ (2 : ℕ) / (2 * (μ : ℝ)) else τ - (μ : ℝ) / 2
   have hμhalf : 0 ≤ (μ : ℝ) / 2 := div_nonneg μ.2.le (by norm_num)
   by_cases hτμ : τ ≤ (μ : ℝ)
-  · rw [if_pos hτμ]
+  · rw [ite_eq_left hτμ]
     have hs_upper : ∀ y ∈ s, y ≤ τ ^ (2 : ℕ) / (2 * (μ : ℝ)) := by
       intro y hy
       rcases hy with ⟨γ, hγ, rfl⟩
@@ -428,7 +428,7 @@ theorem huberOneSided_eq_piecewise
     refine le_antisymm ?_ ?_
     · exact csSup_le hs_nonempty hs_upper
     · exact le_csSup_of_le hs_bdd hopt_mem le_rfl
-  · rw [if_neg hτμ]
+  · rw [ite_eq_right hτμ]
     have hμ_le_τ : (μ : ℝ) ≤ τ := le_of_lt (lt_of_not_ge hτμ)
     have hs_upper : ∀ y ∈ s, y ≤ τ - (μ : ℝ) / 2 := by
       intro y hy
@@ -631,7 +631,7 @@ theorem hasFDerivAt_huber_function_radial_ball_clip (μ : PosReal) (x : E) :
       have hclip :
           InnerProductSpace.toDualMap ℝ E (((1 / μ : ℝ) • radial_ball_clip μ x)) =
             InnerProductSpace.toDualMap ℝ E (((1 / ‖x‖ : ℝ) • x)) := by
-        rw [radial_ball_clip, if_neg (not_le_of_gt houtside), smul_smul]
+        rw [radial_ball_clip, ite_eq_right (not_le_of_gt houtside), smul_smul]
         have hscalar : (1 / μ : ℝ) * ((μ : ℝ) / ‖x‖) = (1 / ‖x‖ : ℝ) := by
           field_simp [show (μ : ℝ) ≠ 0 by exact ne_of_gt μ.2, houtside.ne']
         rw [hscalar]
@@ -746,7 +746,7 @@ theorem hasFDerivAt_huber_function_piecewise (μ : PosReal) (x : E) :
     convert hasFDerivAt_huber_function_radial_ball_clip (E := E) μ x using 1
     ext z
     simp only [one_div, InnerProductSpace.toDualMap_apply_apply, map_smul,
-      ContinuousLinearMap.coe_smul', Pi.smul_apply, smul_eq_mul, radial_ball_clip, hx, if_false,
+      FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, radial_ball_clip, hx, ite_false,
       smul_smul]
     calc
       ‖x‖⁻¹ * inner ℝ x z = ((μ : ℝ)⁻¹ * ((μ : ℝ) / ‖x‖)) * inner ℝ x z := by

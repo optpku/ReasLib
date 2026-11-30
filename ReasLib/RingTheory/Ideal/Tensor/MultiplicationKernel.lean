@@ -49,14 +49,12 @@ theorem mulKer_isTorsionBySet (I : Ideal R) :
   let m : I ⊗[R] I →ₗ[R] I :=
     TensorProduct.lift ((LinearMap.lsmul R I).comp I.subtype)
   have hm (y : I ⊗[R] I) : (m y : R) = Submodule.mulMap I I y := by
-    induction y using TensorProduct.induction_on with
-    | zero => simp
+    induction y using TensorProduct.inductionOn with
     | tmul b c => rfl
     | add y z hy hz => simp [hy, hz]
   have hx : m x.1 = 0 := Subtype.ext ((hm x.1).trans x.2)
   have ha (y : I ⊗[R] I) : (a : R) • y = a ⊗ₜ[R] m y := by
-    induction y using TensorProduct.induction_on with
-    | zero => simp
+    induction y using TensorProduct.inductionOn with
     | tmul b c =>
       change (a : R) • (b ⊗ₜ[R] c) = a ⊗ₜ[R] ((b : R) • c)
       rw [TensorProduct.smul_tmul', ← TensorProduct.smul_tmul]
@@ -238,10 +236,11 @@ theorem mulKerMap_mem (f : R →+* S) {I : Ideal R} {J : Ideal S}
       Submodule.mulMap J J
         (TensorProduct.map (f.toSemilinearMap.restrict h) (f.toSemilinearMap.restrict h) y) =
       f (Submodule.mulMap I I y) := by
-    induction y using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b => exact (map_mul f (a : R) (b : R)).symm
-    | add y z hy hz => simp [hy, hz]
+    refine TensorProduct.inductionOn y ?_ ?_
+    · intro a b
+      exact (map_mul f (a : R) (b : R)).symm
+    · intro y z hy hz
+      simp [hy, hz]
   change Submodule.mulMap I I x = 0 at hx
   rw [mulKer_mem_iff, hm, hx, map_zero]
 

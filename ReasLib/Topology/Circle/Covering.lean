@@ -104,8 +104,10 @@ through the normalized Fourier character starting at `0`, determines the loop ho
 theorem circleFundamentalGroupLiftIndex_injective :
     Function.Injective circleFundamentalGroupLiftIndex := by
   intro γ₀ γ₁ h
-  apply real_fourierChar_isCoveringMap.monodromy_injective_of_simplyConnected
-    (e := ⟨0, AddChar.map_zero_eq_one Real.fourierChar⟩)
+  refine congrArg (FundamentalGroup.fromPath (x := (1 : Circle)))
+    (show FundamentalGroup.toPath γ₀ = FundamentalGroup.toPath γ₁ from ?_)
+  refine real_fourierChar_isCoveringMap.monodromy_injective_of_simplyConnected
+    (e := ⟨0, AddChar.map_zero_eq_one Real.fourierChar⟩) ?_
   change Circle.fourierCharLiftEndpoint γ₀ = Circle.fourierCharLiftEndpoint γ₁
   apply Subtype.ext
   calc

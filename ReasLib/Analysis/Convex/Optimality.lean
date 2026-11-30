@@ -51,7 +51,7 @@ theorem ConvexOn.isMinOn_iff_forall_hasFDerivWithinAt_nonneg
   · intro hmin x hx
     have hdir : x - xStar ∈ posTangentConeAt Q xStar :=
       sub_mem_posTangentConeAt_of_segment_subset (hf_conv.1.segment_subset hxStar hx)
-    exact hmin.localize.hasFDerivWithinAt_nonneg hf_deriv hdir
+    exact hmin.isLocalMinOn.hasFDerivWithinAt_nonneg hf_deriv hdir
   · intro hvari
     rw [isMinOn_iff]
     intro x hx

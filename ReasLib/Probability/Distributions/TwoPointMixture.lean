@@ -285,8 +285,14 @@ private lemma twoPointMixingMeasure_apply_Iio
         have hvNonneg : 0 ≤ (v : ℝ) := v.2
         have huMem : (u : ℝ) ∈ s ∩ Set.Iio (0 : ℝ) := by
           exact ⟨hu, huNeg⟩
+        have hvNotMem : (v : ℝ) ∉ s ∩ Set.Iio (0 : ℝ) := by
+          rintro ⟨_, hvIio⟩
+          exact (not_lt_of_ge hvNonneg) hvIio
         rw [negativeNonnegativeTwoPointKernel_apply, Measure.add_apply]
-        simp [Measure.dirac_apply' _ (hs.inter measurableSet_Iio), huMem, smul_eq_mul]
+        simp only [Measure.coe_smul, Pi.smul_apply, smul_eq_mul]
+        simp_rw [Measure.dirac_apply' _ (hs.inter measurableSet_Iio)]
+        rw [Set.indicator_of_mem huMem, Set.indicator_of_notMem hvNotMem]
+        simp
       calc
         density (u, v) * negativeNonnegativeTwoPointKernel (u, v) (s ∩ Set.Iio (0 : ℝ))
             = density (u, v) * ENNReal.ofReal ((v : ℝ) / ((v : ℝ) - (u : ℝ))) := by
@@ -303,8 +309,14 @@ private lemma twoPointMixingMeasure_apply_Iio
         have huNotMem : (u : ℝ) ∉ s ∩ Set.Iio (0 : ℝ) := by
           rintro ⟨huMem, _⟩
           exact hu huMem
+        have hvNotMem : (v : ℝ) ∉ s ∩ Set.Iio (0 : ℝ) := by
+          rintro ⟨_, hvIio⟩
+          exact (not_lt_of_ge hvNonneg) hvIio
         rw [negativeNonnegativeTwoPointKernel_apply, Measure.add_apply]
-        simp [Measure.dirac_apply' _ (hs.inter measurableSet_Iio), huNotMem, smul_eq_mul]
+        simp only [Measure.coe_smul, Pi.smul_apply, smul_eq_mul]
+        simp_rw [Measure.dirac_apply' _ (hs.inter measurableSet_Iio)]
+        rw [Set.indicator_of_notMem huNotMem, Set.indicator_of_notMem hvNotMem]
+        simp
       calc
         density (u, v) * negativeNonnegativeTwoPointKernel (u, v) (s ∩ Set.Iio (0 : ℝ))
             = density (u, v) * 0 := by rw [hkernel]
@@ -427,7 +439,7 @@ private lemma twoPointMixingMeasure_apply_Ici
         _ = ENNReal.ofReal (-(u : ℝ) / m) * posSecond v := by
               have hposSecond : posSecond v = 1 := by
                 simpa [posSecond] using
-                  (if_pos hv : (if (v : ℝ) ∈ s then (1 : ENNReal) else 0) = 1)
+                  (ite_eq_left hv : (if (v : ℝ) ∈ s then (1 : ENNReal) else 0) = 1)
               rw [hposSecond, mul_one]
     · have hkernel :
           negativeNonnegativeTwoPointKernel (u, v) (s ∩ Set.Ici (0 : ℝ)) = 0 := by
@@ -449,7 +461,7 @@ private lemma twoPointMixingMeasure_apply_Ici
         _ = ENNReal.ofReal (-(u : ℝ) / m) * posSecond v := by
               have hposSecond : posSecond v = 0 := by
                 simpa [posSecond] using
-                  (if_neg hv : (if (v : ℝ) ∈ s then (1 : ENNReal) else 0) = 0)
+                  (ite_eq_right hv : (if (v : ℝ) ∈ s then (1 : ENNReal) else 0) = 0)
               rw [hposSecond]
               simp [density]
   change

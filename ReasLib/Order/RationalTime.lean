@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Interval.Set.Infinite
 

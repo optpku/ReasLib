@@ -35,7 +35,7 @@ private lemma Subdifferential.existsInfEDistLowerBound {τ : E → EReal} {x : E
   let C : Set (E × EReal × E) :=
     closure {q | q.2.1 = τ q.1 ∧ q.2.2 ∈ frechet τ q.1}
   have hmem {y : E} {v : E} : v ∈ limiting τ y ↔ (y, τ y, v) ∈ C := by
-    simp only [limiting, Set.mem_setOf_eq, C]
+    simp only [limiting, Set.mem_ofPred_eq, C]
   have hC : Cᶜ ∈ 𝓝 (x, τ x, (0 : E)) :=
     isClosed_closure.isOpen_compl.mem_nhds (fun h ↦ hzero (hmem.mpr h))
   obtain ⟨U, hU, W, hW, hUW⟩ := mem_nhds_prod_iff.mp hC
@@ -93,7 +93,7 @@ private lemma Subdifferential.memFrechetAtReal_iff {τ : E → EReal} {y v : E} 
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp (h ε hε)
     refine ⟨δ, hδ, fun z hz b hb ↦ ?_⟩
     have hsupport := hball (Metric.mem_ball.mpr (dist_eq_norm z y ▸ hz))
-    rw [Set.mem_setOf_eq, hy, hb, ← EReal.coe_add, EReal.coe_le_coe_iff] at hsupport
+    rw [Set.mem_ofPred_eq, hy, hb, ← EReal.coe_add, EReal.coe_le_coe_iff] at hsupport
     exact hsupport
   · intro h
     refine ⟨hbot y, hy ▸ EReal.coe_lt_top a, fun ε hε ↦ ?_⟩
@@ -463,7 +463,7 @@ private lemma isSemialgebraicFiniteValue {ι : Type*} [Finite ι] {d : ℕ}
   convert isSemialgebraic_preimage_polynomial (Function.isSemialgebraic_iff.mp hσ)
     (fun i ↦ i.elim value position) using 1
   ext z
-  simp only [mem_setOf_eq, mem_preimage, Function.mem_finiteGraph, Function.comp_def,
+  simp only [mem_ofPred_eq, mem_preimage, Function.mem_finiteGraph, Function.comp_def,
     Option.elim_none, Option.elim_some]
 
 /-- The inner Fréchet support test (at a specified
@@ -499,7 +499,7 @@ private lemma isSemialgebraicFrechetSupport {ι : Type*} [Finite ι] {d : ℕ}
   -- Split and combine witnesses in the normal-form statement of the support test.
   convert hQuant using 1
   ext z
-  simp only [mem_setOf_eq, map_zero, map_sub, map_pow, map_add, map_mul, map_sum,
+  simp only [mem_ofPred_eq, map_zero, map_sub, map_pow, map_add, map_mul, map_sum,
     diff, lift, Y, n, b, MvPolynomial.eval_rename, MvPolynomial.eval_X,
     Sum.elim_inr, Function.comp_def, Sum.elim_inl]
   constructor
@@ -586,7 +586,7 @@ lemma isSemialgebraicLevelNorm {d : ℕ}
     (isSemialgebraic_binary (isSemialgebraicFrechetAtValue hσ Y V (MvPolynomial.C a + t)) hNorm And)
     And using 1
   ext z
-  simp only [mem_setOf_eq, map_zero, map_sub, map_pow, map_add, map_sum,
+  simp only [mem_ofPred_eq, map_zero, map_sub, map_pow, map_add, map_sum,
     Y, V, t, n, MvPolynomial.eval_X, MvPolynomial.eval_C]
   let y : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun i ↦ z (Sum.inr (Sum.inl i)))
   let v : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun i ↦ z (Sum.inr (Sum.inr (Sum.inl i))))
@@ -630,7 +630,7 @@ private lemma isSemialgebraicNearFiber {κ : Type*} [Finite κ]
       z (Sum.inr cost) < w cost + z (Sum.inl ()) / 2}.isSemialgebraic := by
     convert hAll using 1
     ext z
-    simp only [mem_setOf_eq, mem_preimage, Function.comp_apply, MvPolynomial.eval_X,
+    simp only [mem_ofPred_eq, mem_preimage, Function.comp_apply, MvPolynomial.eval_X,
       map_add, map_mul, MvPolynomial.eval_C, t, n, n', Sum.elim_inl, Sum.elim_inr, div_eq_mul_inv]
     have hProjection (w : κ → ℝ) : (fun i ↦ Sum.elim z w (proj i)) =
         Sum.elim (z ∘ Sum.inl) w := by
@@ -651,7 +651,7 @@ private lemma isSemialgebraicCostBelow {κ : Type*} [Finite κ]
     {S : Set (Unit ⊕ κ → ℝ)} (hS : S.isSemialgebraic) (cost : κ) (threshold : ℝ) :
     {z | z ∈ S ∧ z (Sum.inr cost) < threshold}.isSemialgebraic := by
   -- The threshold is a single strict polynomial test.
-  simpa only [mem_setOf_eq, MvPolynomial.eval_X, MvPolynomial.eval_C] using
+  simpa only [mem_ofPred_eq, MvPolynomial.eval_X, MvPolynomial.eval_C] using
     isSemialgebraic_binary (P := fun z ↦ z ∈ S) hS (isSemialgebraicEval_lt
       (MvPolynomial.X (Sum.inr cost)) (MvPolynomial.C threshold)) And
 
@@ -721,7 +721,7 @@ theorem KurdykaLojasiewicz.isKL_of_semialgebraic {d : ℕ}
     have hLevel : level.isSemialgebraic := by
       convert Set.isSemialgebraicLevelNorm hσ x a 1 zero_lt_one using 1
       ext z
-      simp only [level, Set.mem_setOf_eq, candidate, pos, vec, cost,
+      simp only [level, Set.mem_ofPred_eq, candidate, pos, vec, cost,
         hFiniteValue, ← WithTop.coe_add]
       exact ⟨fun ⟨⟨hy, hval, hv⟩, hn⟩ ↦ ⟨hy, hv, hval, hn⟩,
         fun ⟨hy, hv, hval, hn⟩ ↦ ⟨⟨hy, hval, hv⟩, hn⟩⟩
@@ -800,7 +800,7 @@ theorem KurdykaLojasiewicz.isKL_of_semialgebraic {d : ℕ}
         ((fun t ↦ γ t i) '' Set.Ioo 0 δ) := by
       let p : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ := PiLp.proj 2 (fun _ ↦ ℝ) i
       have hball : Bornology.IsBounded U := Metric.isBounded_ball
-      refine (p.lipschitz.isBounded_image hball).subset ?_
+      refine (p.lipschitzWith.isBounded_image hball).subset ?_
       rintro _ ⟨t, ht, rfl⟩
       exact Set.mem_image_of_mem p (hselect t ht).1.1
     obtain ⟨ψ, hψ, hmajor⟩ :=
@@ -823,7 +823,7 @@ lemma IsDesingularizingOn.continuousOn_deriv {η : ℝ} {φ : ℝ → ℝ}
   -- Identify the strict window before transferring the C¹ property to the real derivative.
   have hWindow : {s : ℝ | 0 < s ∧ (s : EReal) < η} = Set.Ioo 0 η := by
     ext s
-    simp only [Set.mem_setOf_eq, EReal.coe_lt_coe_iff, Set.mem_Ioo]
+    simp only [Set.mem_ofPred_eq, EReal.coe_lt_coe_iff, Set.mem_Ioo]
   have hSmooth := hφ.2.2.2.2.1
   rw [hWindow] at hSmooth
   with_unfolding_all
@@ -890,7 +890,7 @@ private lemma desingularizerOfAntitoneVariation {m A : ℝ → ℝ} {η : ℝ} (
           ((mul_nonneg hlt.le (hpos t (hSub ⟨hlt, ht.2⟩)).le).trans (hSlope t (hSub ⟨hlt, ht.2⟩)))
     have hScaled : ContDiffOn ℝ 1 (fun t ↦ 2 * A t) (Set.Ioo 0 δ) :=
       contDiffOn_const.mul (hSmooth.mono hSub)
-    simp only [IsDesingularizingOn, Set.mem_setOf_eq, EReal.coe_lt_coe_iff]
+    simp only [IsDesingularizingOn, Set.mem_ofPred_eq, EReal.coe_lt_coe_iff]
     with_unfolding_all
       refine ⟨?_, hNonneg, continuousOn_const.mul (hA.mono hSub'),
         ConcaveOn.smul zero_le_two hConcave, hScaled, ?_⟩
@@ -971,7 +971,7 @@ lemma isSemialgebraicClosedBallLevelNorm {d : ℕ}
     (isSemialgebraic_binary (isSemialgebraicFrechetAtValue hσ Y V (MvPolynomial.C a + t)) hNorm And)
     And using 1
   ext z
-  simp only [mem_setOf_eq, map_zero, map_sub, map_pow, map_add, map_sum,
+  simp only [mem_ofPred_eq, map_zero, map_sub, map_pow, map_add, map_sum,
     Y, V, t, n, MvPolynomial.eval_X, MvPolynomial.eval_C]
   let y : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun i ↦ z (Sum.inr (Sum.inl i)))
   let v : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 (fun i ↦ z (Sum.inr (Sum.inr (Sum.inl i))))

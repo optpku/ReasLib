@@ -76,7 +76,7 @@ theorem discountedProx_prefix_nonexpansive {m : ℕ}
   apply lp.norm_mono (by norm_num : (2 : ℝ≥0∞) ≠ 0)
   intro k
   by_cases hk : k < T
-  · simpa only [truncate_apply, hk, if_true, Pi.sub_apply] using
+  · simpa only [truncate_apply, hk, ite_true, Pi.sub_apply] using
       discountedProx_pointwise_nonexpansive hφ hα v w k
   · simp [hk]
 

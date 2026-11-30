@@ -10,6 +10,7 @@ public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 
 /-!
 # Baire topological additive groups

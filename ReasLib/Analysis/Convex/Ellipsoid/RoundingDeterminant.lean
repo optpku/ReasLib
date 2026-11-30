@@ -376,7 +376,7 @@ theorem oneSidedRoundingAlphaStar_eq_if_dualRadius_eq_one_of_dim_one
   · -- On the boundary `r = 1`, the numerator vanishes, so the conventionally-defined ratio is `0`.
     simp [oneSidedRoundingAlphaStar, OneSidedRounding.alphaStar, hr1]
   · -- Away from the boundary, the scalar ratio collapses to `1`.
-    rw [if_neg hr1, oneSidedRoundingAlphaStar, OneSidedRounding.alphaStar]
+    rw [ite_eq_right hr1, oneSidedRoundingAlphaStar, OneSidedRounding.alphaStar]
     have hgap_ne : ‖g‖[G,*] - 1 ≠ 0 := sub_ne_zero.mpr hr1
     field_simp [hgap_ne]
     ring

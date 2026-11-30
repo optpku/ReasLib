@@ -37,6 +37,11 @@ abbrev smallZariskiSite {S : Scheme.{u}} (F : AlgebraicSpace S) :=
   MorphismProperty.Over
     (fun {X Y : AlgebraicSpace S} (f : X ⟶ Y) ↦ IsOpenImmersion f) ⊤ F
 
+instance smallZariskiSite.instCategory {S : Scheme.{u}} (F : AlgebraicSpace S) :
+    Category.{u + 1, u + 1} (smallZariskiSite F) :=
+  MorphismProperty.Comma.instCategory (Functor.id (AlgebraicSpace S)) (Functor.fromPUnit.{0} F)
+    (fun {X Y : AlgebraicSpace S} (f : X ⟶ Y) ↦ IsOpenImmersion f) ⊤ ⊤
+
 /-- The canonical forgetful functor from the small Zariski site of `F` to `Over F`. -/
 abbrev smallZariskiForget {S : Scheme.{u}} (F : AlgebraicSpace S) :
     smallZariskiSite F ⥤ Over F :=
@@ -58,7 +63,8 @@ def smallZariskiPrecoverage {S : Scheme.{u}} (F : AlgebraicSpace S) :
     { R | ∃ (I : Type u) (_ : Small.{u} I) (V : I → smallZariskiSite F) (f : ∀ i, V i ⟶ U),
         R = Presieve.ofArrows V f ∧
           Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-            (Sigma.desc fun i ↦ (f i).left) }
+            (Sigma.desc (f := fun i ↦ (V i).left.functorOfPoints) fun i ↦
+              ((f i).left : (V i).left.functorOfPoints ⟶ U.left.functorOfPoints)) }
 
 /-- The small Zariski topology of an algebraic space `F` is the Grothendieck topology generated
 by Zariski covering families of open subspaces of `F`. -/

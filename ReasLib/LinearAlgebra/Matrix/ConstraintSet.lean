@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section
@@ -225,8 +225,8 @@ lemma mulVec_zeroExtend_subtype
       D *ᵥ (fun j : {b : β // p b} ↦ x j.1) := by
   -- Rewrite the subtype-indexed sum over the ambient owner with an indicator function.
   classical
-  ext i
-  rw [Matrix.mulVec, dotProduct, Matrix.mulVec, dotProduct]
+  funext i
+  simp only [Matrix.mulVec_apply_eq_sum]
   calc
     ∑ j, (if h : p j then D i ⟨j, h⟩ else 0) * x j
         = Finset.sum (Finset.univ.filter p)

@@ -50,10 +50,26 @@ noncomputable def pullbackCompIso (D : PreorderInverseSystem I Scheme.{u})
   let siteIso :
       Scheme.smallEtalePullback (D.transitionMap hij) ⋙
           Scheme.smallEtalePullback (D.transitionMap hjk) ≅
-        Scheme.smallEtalePullback (D.transitionMap (le_trans hij hjk)) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-      (D.transitionMap hjk) (D.transitionMap hij)).symm ≪≫
-        eqToIso (congrArg Scheme.smallEtalePullback mapEq.symm)
+        Scheme.smallEtalePullback (D.transitionMap (le_trans hij hjk)) := by
+    let etaleBaseChangeAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Etale.{u}) f := by
+      constructor
+      intro Z W f' g' g pb hp
+      exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
+        (P := @AlgebraicGeometry.Etale.{u}) pb hp
+    let etalePullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
+        MorphismProperty.HasPullbacksAlong (@AlgebraicGeometry.Etale.{u}) f := by
+      constructor
+      intro W g hg
+      infer_instance
+    letI := etaleBaseChangeAlong (D.transitionMap hjk)
+    letI := etaleBaseChangeAlong (D.transitionMap hij)
+    letI := etalePullbacksAlong (D.transitionMap hjk)
+    letI := etalePullbacksAlong (D.transitionMap hij)
+    exact (MorphismProperty.Over.pullbackComp (T := Scheme.{u})
+      (P := @AlgebraicGeometry.Etale.{u}) (Q := ⊤)
+      (D.transitionMap hjk) (D.transitionMap hij)
+      (D.transitionMap (le_trans hij hjk)) mapEq).symm
   Adjunction.leftAdjointCompIso
     ((Scheme.smallEtalePullback (D.transitionMap hij)).sheafAdjunctionContinuous
       (Type (u + 1)) (D.obj (Opposite.op i)).smallEtaleTopology

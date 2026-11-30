@@ -3,6 +3,7 @@ module
 public import Mathlib.Probability.CDF
 public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Order.Lattice
+public import ReasLib.MeasureTheory.Measure.Measurability
 
 public section
 
@@ -60,7 +61,7 @@ theorem aemeasurable_sampleMinimum (hX : ∀ i, AEMeasurable (X i) P) :
     AEMeasurable (sampleMinimum X) P := by
   change AEMeasurable (fun ω ↦ Finset.univ.inf' Finset.univ_nonempty (fun i ↦ X i ω)) P
   simpa [Function.comp_def, minCoord] using
-    measurable_minCoord.comp_aemeasurable (aemeasurable_pi_lambda (fun ω i ↦ X i ω) hX)
+    measurable_minCoord.comp_aemeasurable (AEMeasurable.of_eval hX)
 
 /-- The CDF of the maximum of a finite nonempty family of independent real random variables
 equals the product of their marginal CDFs at each threshold `x`. -/

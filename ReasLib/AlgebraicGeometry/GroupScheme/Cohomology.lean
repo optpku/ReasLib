@@ -46,8 +46,8 @@ def additiveFppfPresheaf {W : Scheme.{u}} (G : GroupScheme W) [IsCommMonObj G.X]
     apply AddCommGrpCat.ext
     intro s
     change Additive.ofMul (𝟙 U.unop ≫ s.toMul) = s
-    rw [Category.id_comp]
-    exact ofMul_toMul s
+    exact congrArg (fun (h : U.unop ⟶ G.X) => Additive.ofMul h)
+      (Category.id_comp (Additive.toMul (α := U.unop ⟶ G.X) s))
   map_comp f g := by
     apply AddCommGrpCat.ext
     intro s

@@ -12,7 +12,7 @@ variable {G : Type u} {S : Type v} [Group G] [MulAction G S]
 noncomputable def quotientStabilizerEquivOfIsPretransitive [MulAction.IsPretransitive G S] (s : S) :
     G ⧸ MulAction.stabilizer G s ≃ S :=
   (MulAction.orbitEquivQuotientStabilizer G s).symm.trans
-    ((Equiv.setCongr (MulAction.orbit_eq_univ G s)).trans (Equiv.Set.univ S))
+    ((Set.equivOfEq (MulAction.orbit_eq_univ G s)).trans (Equiv.Set.univ S))
 
 /-- The forward map of the quotient-stabilizer equivalence is the canonical map sending
 the coset of `g` to `g • s`. -/

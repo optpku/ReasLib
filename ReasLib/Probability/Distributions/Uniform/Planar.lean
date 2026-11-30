@@ -13,6 +13,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Kernel.CompProdEqIff
 import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import Mathlib.Probability.Kernel.Composition.WithDensity
 public import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.Probability.Kernel.WithDensity
 import Mathlib.Tactic.FunProp
@@ -217,7 +218,7 @@ theorem measurableSet_squarePrincipalAngleSupport (r : ℝ) :
     exact measurableSet_le (by fun_prop) measurable_const
   have h_sin : MeasurableSet {θ : ℝ | r * |Real.sin θ| ≤ 1} := by
     exact measurableSet_le (by fun_prop) measurable_const
-  simpa [squarePrincipalAngleSupport, Set.setOf_and] using
+  simpa [squarePrincipalAngleSupport, Set.ofPred_and] using
     measurableSet_Icc.inter (h_nonneg.inter (h_cos.inter h_sin))
 
 /-- The square full-angle support is a measurable subset of `ℝ`. -/
@@ -231,7 +232,7 @@ private theorem measurableSet_squareFullAngleSupport (r : ℝ) :
     exact measurableSet_le (by fun_prop) measurable_const
   have h_sin : MeasurableSet {θ : ℝ | r * |Real.sin θ| ≤ 1} := by
     exact measurableSet_le (by fun_prop) measurable_const
-  simpa [squareFullAngleSupport, Set.setOf_and] using
+  simpa [squareFullAngleSupport, Set.ofPred_and] using
     measurableSet_Ioo.inter (h_nonneg.inter (h_cos.inter h_sin))
 
 /-- The polar chart inverse preserves the radius as the first
@@ -756,9 +757,13 @@ private theorem prodWithDensity_eq_compProd_discVerticalKernel :
             rw [← Measure.compProd_const]
     _ = ((volume : Measure ℝ).withDensity discChordDensity) ⊗ₘ
           Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ)) discConditionalDensity := by
-            exact (@Measure.compProd_withDensity _ _ _ _ _ _ _ inferInstance inferInstance
-              (@Kernel.IsFiniteKernel.isSFiniteKernel _ _ _ _ _ discVerticalKernel_isFinite)
-              measurable_discConditionalDensity).symm
+            letI : IsFiniteKernel
+                (Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
+                  discConditionalDensity) := discVerticalKernel_isFinite
+            exact (Measure.compProd_withDensity
+              (μ := (volume : Measure ℝ).withDensity discChordDensity)
+              (κ := Kernel.const ℝ (volume : Measure ℝ))
+              (g := discConditionalDensity) measurable_discConditionalDensity).symm
 
 /-- The unit-disc law factors as the first marginal composed with the
 explicit vertical conditional kernel built from `discConditionalDensity`. -/
@@ -879,9 +884,10 @@ theorem condDistrib_snd_uniformUnitDisc :
             simpa [κ] using unitDisc_eq_compProd_discVerticalKernel
   have hcond :
       condDistrib Prod.snd Prod.fst uniformUnitDisc =ᵐ[uniformUnitDisc.map Prod.fst]
-        κ :=
-    @condDistrib_ae_eq_of_measure_eq_compProd _ _ _ _ _ _ _ _ inferInstance _ _
-      Prod.fst measurable_snd.aemeasurable κ discVerticalKernel_isFinite hpair
+        κ := by
+    letI : IsFiniteKernel κ := discVerticalKernel_isFinite
+    exact condDistrib_ae_eq_of_measure_eq_compProd (κ := κ)
+      measurable_fst.aemeasurable measurable_snd.aemeasurable hpair
   -- Proof comment: combine uniqueness of the conditional kernel with the explicit row formula for
   -- the vertical kernel.
   filter_upwards [hcond, ae_discVerticalKernel_eq_uniformSegment] with x hx hrow
@@ -921,9 +927,10 @@ theorem condDistrib_snd_uniformUnitSquare :
       _ = uniformUnitSquare.map Prod.fst ⊗ₘ Kernel.const ℝ ν := by rw [hsq]
   have hcond :
       condDistrib Prod.snd Prod.fst uniformUnitSquare =ᵐ[uniformUnitSquare.map Prod.fst]
-        Kernel.const ℝ ν :=
-    @condDistrib_ae_eq_of_measure_eq_compProd _ _ _ _ _ _ _ _ inferInstance _ _
-      Prod.fst measurable_snd.aemeasurable _ hfiniteConst hpair
+        Kernel.const ℝ ν := by
+    letI : IsFiniteKernel (Kernel.const ℝ ν) := hfiniteConst
+    exact condDistrib_ae_eq_of_measure_eq_compProd (κ := Kernel.const ℝ ν)
+      measurable_fst.aemeasurable measurable_snd.aemeasurable hpair
   -- Evaluate the constant kernel pointwise to obtain the claimed conditional law.
   filter_upwards [hcond] with x hx
   simpa [ν] using hx
@@ -2262,8 +2269,8 @@ theorem condDistrib_principalAngle_uniformUnitDisc :
           (condDistrib Prod.snd Prod.fst discPolarMeasure).map foldPolarAngle r := by
     -- Proof comment: pushing the angular observable through `foldPolarAngle` is exactly the
     -- `condDistrib_comp` transport.
-    exact condDistrib_comp (μ := discPolarMeasure) Prod.fst
-      measurable_snd.aemeasurable measurable_foldPolarAngle
+    exact condDistrib_comp (μ := discPolarMeasure)
+      measurable_fst.aemeasurable measurable_snd.aemeasurable measurable_foldPolarAngle
   have hfoldCircle :
       Measure.map foldPolarAngle (volume[|Set.Ioo (-Real.pi) Real.pi]) =
         volume[|Set.Icc (-(Real.pi / 2)) (Real.pi / 2)] := by
@@ -2370,8 +2377,8 @@ theorem condDistrib_principalAngle_uniformUnitSquare :
         condDistrib (foldPolarAngle ∘ Prod.snd) Prod.fst squarePolarMeasure r =
           (condDistrib Prod.snd Prod.fst squarePolarMeasure).map foldPolarAngle r := by
     -- Proof comment: compose the full-angle conditional rows with the measurable fold map.
-    exact condDistrib_comp (μ := squarePolarMeasure) Prod.fst
-      measurable_snd.aemeasurable measurable_foldPolarAngle
+    exact condDistrib_comp (μ := squarePolarMeasure)
+      measurable_fst.aemeasurable measurable_snd.aemeasurable measurable_foldPolarAngle
   have hrows :
       ∀ᵐ r ∂(squarePolarMeasure.map Prod.fst),
         (condDistrib Prod.snd Prod.fst squarePolarMeasure).map foldPolarAngle r =

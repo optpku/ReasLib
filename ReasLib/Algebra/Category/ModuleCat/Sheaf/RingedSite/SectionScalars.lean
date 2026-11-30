@@ -42,6 +42,7 @@ abbrev sectionAlgebra (φ : O₁ ⟶ O₂) (X : Cᵒᵖ) :
 @[stacks 0G3T "section scalar module"]
 abbrev sectionModule (φ : O₁ ⟶ O₂) (F : ringedSiteModuleCategory J O₂) (X : Cᵒᵖ) :
     Module (O₁.obj.obj X) (F.val.obj X) :=
+  letI : Module (O₂.obj.obj X) (F.val.obj X) := (F.val.obj X).isModule
   Module.compHom (F.val.obj X) (φ.hom.app X).hom
 
 /-- The restricted module structure on a section, expressed through the underlying `RingCat`-

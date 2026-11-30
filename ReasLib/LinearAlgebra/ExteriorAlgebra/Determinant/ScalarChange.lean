@@ -33,14 +33,29 @@ local instance : IsScalarTower R S (ExteriorAlgebra S (S ⊗[R] M)) := by
 
 /-- The actual degree-one map m ↦ ι(1⊗m). -/
 def generators : M →ₗ[R] ExteriorAlgebra S (S ⊗[R] M) :=
-  ((ExteriorAlgebra.ι S).restrictScalars R).comp (TensorProduct.mk R S M 1)
+  { toFun := fun m => ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] m)
+    map_add' := by
+      intro m n
+      rw [TensorProduct.tmul_add, map_add]
+    map_smul' := by
+      intro r m
+      change ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] (r • m)) =
+        r • ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] m)
+      calc
+        ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] (r • m)) =
+            ExteriorAlgebra.ι S ((r • (1 : S)) • ((1 : S) ⊗ₜ[R] m)) := by
+          simp only [TensorProduct.tmul_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+        _ = (r • (1 : S)) • ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] m) :=
+          map_smul (ExteriorAlgebra.ι S) _ _
+        _ = r • ExteriorAlgebra.ι S ((1 : S) ⊗ₜ[R] m) :=
+          smul_one_smul S r _ }
 
 /-- The exterior map is obtained from the universal property, not selected
 from an existence assertion about exterior-algebra equivalences. -/
 def exterior : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra S (S ⊗[R] M) :=
   ExteriorAlgebra.lift R ⟨generators R S M, by
     intro m
-    exact ExteriorAlgebra.ι_sq_zero ((1 : S) ⊗ₜ[R] m)⟩
+    exact ExteriorAlgebra.ι_sq_zero (R := S) ((1 : S) ⊗ₜ[R] m)⟩
 
 variable (N : Type u) [AddCommGroup N] [Module R N]
 variable [Module.Finite R M] [Module.Projective R M]

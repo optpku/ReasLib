@@ -6,7 +6,7 @@ module
 
 public import ReasLib.MeasureTheory.Measure.AddContent.Continuity
 public import ReasLib.MeasureTheory.SetSemiring
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal

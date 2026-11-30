@@ -107,9 +107,9 @@ private theorem positiveOperatorTail_mul_eq_upperRow (a : L1Seq) (n : ℕ) :
   apply tsum_congr
   intro m
   by_cases hnm : n < m
-  · simp only [if_pos hnm]
+  · simp only [ite_eq_left hnm]
     ring
-  · simp only [if_neg hnm, zero_mul]
+  · simp only [ite_eq_right hnm, zero_mul]
 
 /-- The quadratic pairing for `positiveOperator` is its diagonal series plus
 twice its strict-upper-triangle series. -/

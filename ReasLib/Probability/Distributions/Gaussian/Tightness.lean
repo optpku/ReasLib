@@ -321,8 +321,9 @@ private lemma isBounded_of_isTightMeasureSet_gaussianReal_image
         (1 / 2 : ℝ≥0∞) < gaussianReal p.1 p.2 (Metric.closedBall (0 : ℝ) R) :=
       one_half_lt_measure_closedBall_of_measure_norm_gt_lt_quarter
         (μ := gaussianReal p.1 p.2) (htailR p hp)
+    have hvpos : 0 < (p.2 : ℝ≥0) := p.2.property
     have habs : |p.1| ≤ R :=
-      abs_mean_le_radius_of_closedBall_mass_gt_half (μ := p.1) (v := p.2) p.2.2.ne' hmass
+      abs_mean_le_radius_of_closedBall_mass_gt_half (μ := p.1) (v := p.2) hvpos.ne' hmass
     simpa [Metric.mem_closedBall, dist_zero_right] using habs
   have hvarianceBound :
       Bornology.IsBounded (Subtype.val '' (Prod.snd '' L)) := by
@@ -338,9 +339,10 @@ private lemma isBounded_of_isTightMeasureSet_gaussianReal_image
         (1 / 2 : ℝ≥0∞) < gaussianReal p.1 p.2 (Metric.closedBall (0 : ℝ) R) :=
       one_half_lt_measure_closedBall_of_measure_norm_gt_lt_quarter
         (μ := gaussianReal p.1 p.2) (htailR p hp)
+    have hvpos : 0 < (p.2 : ℝ≥0) := p.2.property
     have hvar_le : (p.2 : ℝ) ≤ V := by
       simpa [V] using
-        variance_le_of_closedBall_mass_gt_half (μ := p.1) (v := p.2) hRpos p.2.2.ne' hmass
+        variance_le_of_closedBall_mass_gt_half (μ := p.1) (v := p.2) hRpos hvpos.ne' hmass
     have hmem : (p.2 : ℝ≥0) ∈ Metric.closedBall (0 : ℝ≥0) V := by
       rw [NNReal.closedBall_zero_eq_Icc hVnonneg]
       · refine ⟨by simp, ?_⟩

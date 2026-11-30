@@ -38,8 +38,22 @@ private noncomputable def setInverseImageCompIso {A B C : Scheme.{u}}
       (Scheme.smallEtalePullback a).sheafPullback (Type (u + 1))
         B.smallEtaleTopology A.smallEtaleTopology :=
   let siteIso : Scheme.smallEtalePullback b ⋙ Scheme.smallEtalePullback a ≅
-      Scheme.smallEtalePullback (a ≫ b) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤) a b).symm
+      Scheme.smallEtalePullback (a ≫ b) := by
+    let etaleBaseChangeAlong {U V : Scheme.{u}} (f : U ⟶ V) :
+        MorphismProperty.IsStableUnderBaseChangeAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun pb hp ↦
+        AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+    let etaleHasPullbacksAlong {U V : Scheme.{u}} (f : U ⟶ V) :
+        MorphismProperty.HasPullbacksAlong
+          (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) f :=
+      ⟨fun {_} g _ ↦ (inferInstance : HasPullback g f)⟩
+    refine Iso.symm ?_
+    exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+      (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) A B C a b
+      (etaleBaseChangeAlong a) (etaleBaseChangeAlong b)
+      (etaleHasPullbacksAlong a) (etaleHasPullbacksAlong b)
+      (by infer_instance) (by infer_instance) (a ≫ b) rfl
   let directImageCompIso := Functor.sheafPushforwardContinuousComp' siteIso
     (Type (u + 1)) C.smallEtaleTopology B.smallEtaleTopology A.smallEtaleTopology
   (Adjunction.leftAdjointCompIso

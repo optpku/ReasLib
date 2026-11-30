@@ -19,7 +19,7 @@ their open subschemes, and affine spaces over them.
 @[expose] public section
 
 open AlgebraicGeometry
-open scoped AlgebraicGeometry SpecOfNotation
+open scoped AlgebraicGeometry
 
 universe u
 

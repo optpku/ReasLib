@@ -15,6 +15,8 @@ public import Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Locally finite type étale slice
 

@@ -264,7 +264,7 @@ noncomputable def curryFamily (θ : F ⊗ G ⟶ N) {X : Cᵒᵖ} (y : G.obj X) :
     intro Y Z f g x
     exact (naturality_apply θ g (x ⊗ₜ[R.obj Y] (show G.obj Y from G.map f y))).symm.trans
       ((congrArg (θ.app Z)
-        (PresheafOfModules.Monoidal.tensorObj_map_tmul
+        (PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul
           (M₁ := F) (M₂ := G) g x (show G.obj Y from G.map f y))).trans
         (congrArg (fun z : G.obj Z => θ.app Z (F.map g x ⊗ₜ[R.obj Z] z))
           (G.map_comp_apply f g y).symm))⟩
@@ -326,12 +326,6 @@ noncomputable def uncurryApp (κ : G ⟶ ihomObj F N) (X : Cᵒᵖ) : (F ⊗ G).
       rw [R.map_id]
       rfl)
 
-lemma tensorObj_map_tmul' {X Y : Cᵒᵖ} (g : X ⟶ Y) (x : F.obj X) (y : G.obj X) :
-    DFunLike.coe (α := (F.obj X ⊗ G.obj X :))
-      (β := fun _ => (ModuleCat.restrictScalars (R.map g).hom).obj (F.obj Y ⊗ G.obj Y))
-      (ModuleCat.Hom.hom (R := ↑(R.obj X)) ((F ⊗ G).map g)) (x ⊗ₜ[R.obj X] y) =
-    F.map g x ⊗ₜ[R.obj Y] G.map g y := rfl
-
 lemma uncurryApp_tmul (κ : G ⟶ ihomObj F N) (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) :
     DFunLike.coe (α := (F.obj X ⊗ G.obj X :)) (β := fun _ => N.obj X)
       (uncurryApp F κ X).hom (x ⊗ₜ[R.obj X] y) = (κ.app X y).1 (𝟙 X) x := by
@@ -344,7 +338,8 @@ noncomputable def uncurry' (κ : G ⟶ ihomObj F N) : F ⊗ G ⟶ N where
     have hκ := naturality_apply κ g y
     have hev := congrArg
       (fun φ : naturalFamilies F N Y => φ.1 (𝟙 Y) (F.map g x)) hκ
-    exact (congrArg (uncurryApp F κ Y) (tensorObj_map_tmul' F (G := G) g x y)).trans
+    exact (congrArg (uncurryApp F κ Y)
+      (PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul (M₁ := F) (M₂ := G) g x y)).trans
       ((uncurryApp_tmul F κ Y (F.map g x) (G.map g y)).trans
         (hev.trans
           ((ihomObj_map_val F N g (κ.app X y) (𝟙 Y) (F.map g x)).trans

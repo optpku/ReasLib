@@ -85,13 +85,10 @@ lemma canonicalSaturation_isOpen {S : Scheme.{u}} (G : GroupoidScheme S) {U' : O
   -- Local instance justification (proof-local temporary data): the lower pullback projection
   -- is integral, so the pullback-source morphism is universally closed.
   let _ : IsIntegralHom snd := by
-    change IsIntegralHom (Over.Hom.left (Limits.pullback.snd g G.t))
-    rw [← Over.forget_map, ← CategoryTheory.Limits.PreservesPullback.iso_hom_snd]
-    exact (CategoryTheory.MorphismProperty.cancel_left_of_respectsIso
-      (P := @IsIntegralHom) (Limits.PreservesPullback.iso (Over.forget S) g G.t).hom
-      (Limits.pullback.snd g.left G.t.left)).mpr
-        (CategoryTheory.MorphismProperty.pullback_snd (P := @IsIntegralHom)
-          g.left G.t.left inferInstance)
+    have hPullback : IsPullback pr0 snd g.left G.t.left :=
+      (IsPullback.of_hasPullback g G.t).map (Over.forget S)
+    exact MorphismProperty.of_isPullback (P := @IsIntegralHom.{u})
+      hPullback ‹IsIntegralHom g.left›
   -- Local instance justification (proof-local temporary data): integrality is closed under
   -- composition with the source morphism.
   let _ : IsIntegralHom h := by

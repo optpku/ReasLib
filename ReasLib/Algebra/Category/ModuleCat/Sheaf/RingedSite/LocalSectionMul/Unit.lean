@@ -15,8 +15,7 @@ import Mathlib.Tactic.CrossRefAttribute
 # Endomorphisms of the structure module on a slice
 
 Every endomorphism of the restricted structure module is multiplication by a unique local
-section.  The inverse map is explicit: view the endomorphism as a section of the structure module
-and evaluate that section at the terminal object of the slice.
+section. The inverse evaluates the endomorphism on `1` at the terminal object of the slice.
 -/
 
 @[expose] public section
@@ -37,7 +36,6 @@ variable (O : Sheaf J CommRingCat.{w})
 @[stacks 03EM "local section from a structure-module endomorphism"]
 noncomputable def sectionActionUnitInv (U : C)
     (f : End ((unitModule J O).over U)) : O.obj.obj (op U) :=
-  sectionsOverEquiv (unitModule J O) U
-    (((unitModule J O).over U).unitHomEquiv f)
+  f.asHom.val.app (op (Over.mk (𝟙 U))) (1 : O.obj.obj (op U))
 
 end SheafOfModules.RingedSite

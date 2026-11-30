@@ -155,7 +155,7 @@ variable [X.smallEtaleTopology.HasSheafCompose
 when the coefficient ring is additively torsion. -/
 def compactSupportAdmissible :
     ObjectProperty (DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :=
-  fun K ↦ (etaleDerivedIsTorsion K ∧ ∃ n : ℤ, K.IsGE n) ∨ AddMonoid.IsTorsion Λ
+  fun K ↦ (etaleDerivedIsTorsion K ∧ ∃ n : ℤ, K.IsGE n) ∨ IsAddTorsion Λ
 
 end Admissible
 

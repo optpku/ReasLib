@@ -42,6 +42,11 @@ abbrev pullbackModuleCategory
   SheafOfModules
     ((TopCat.Sheaf.pullback RingCat U.inclusion').obj (RingedSpace.ringCatSheaf X))
 
+local instance (X : RingedSpace.{u}) (U : Opens X.carrier) :
+    Category.{u} (pullbackModuleCategory.{u, u} X U) :=
+  SheafOfModules.instCategory
+    (R := (TopCat.Sheaf.pullback RingCat U.inclusion').obj (RingedSpace.ringCatSheaf X))
+
 /-- The canonical identification of the structure ring sheaf on `X|_U` with the pullback of the
 structure ring sheaf on `X`. -/
 noncomputable abbrev openSubspaceRingSheafIso
@@ -78,7 +83,7 @@ noncomputable abbrev OpenSubspace.restrictionAlongRingSheafIso
     (X : RingedSpace.{u}) (U : Opens X.carrier)
     [(Opens.grothendieckTopology (TopCat.of U)).PreservesSheafification
       (forget₂ CommRingCat RingCat.{u})] :
-    openSubspaceModuleCategory X U ⥤ pullbackModuleCategory X U :=
+    openSubspaceModuleCategory X U ⥤ pullbackModuleCategory.{u, u} X U :=
   SheafOfModules.restrictScalars (openSubspaceRingSheafIso X U).inv
 
 namespace OpenSubspace
@@ -89,7 +94,7 @@ noncomputable def moduleEquivalence
     (X : RingedSpace.{u}) (U : Opens X.carrier)
     [(Opens.grothendieckTopology (TopCat.of U)).PreservesSheafification
       (forget₂ CommRingCat RingCat.{u})] :
-    openSubspaceModuleCategory X U ≌ pullbackModuleCategory X U :=
+    openSubspaceModuleCategory X U ≌ pullbackModuleCategory.{u, u} X U :=
   SheafOfModules.Restriction.equivalenceOfIso (openSubspaceRingSheafIso X U)
 
 end OpenSubspace

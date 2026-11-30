@@ -36,7 +36,7 @@ def IsGalEquivariant {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
     (ρ : G →* Aut U) {k k' : Type u} [Field k] [Field k'] [Algebra k k']
     {H : Subgroup G} (e : H ≃* Gal(k'/k))
     {σ : Spec (CommRingCat.of k) ⟶ S} (φ : specExtend σ k' ⟶ U) : Prop :=
-  ∀ h : H, FieldExtension.Galois.baseAut k k' ((e h)⁻¹) ≫ φ.left = φ.left ≫ (ρ (h : G)).hom.left
+  ∀ h : H, FieldExtension.Galois.baseAut k k' ((e h)⁻¹) ≫ φ.left = φ.left ≫ (ρ (h : G)).asIso.hom.left
 
 /-- Unfolding of `IsGalEquivariant` as the scheme-level intertwining identity. -/
 theorem isGalEquivariant_iff {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
@@ -44,7 +44,7 @@ theorem isGalEquivariant_iff {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G
     {H : Subgroup G} (e : H ≃* Gal(k'/k))
     {σ : Spec (CommRingCat.of k) ⟶ S} (φ : specExtend σ k' ⟶ U) :
     IsGalEquivariant ρ e φ ↔
-      ∀ h : H, FieldExtension.Galois.baseAut k k' ((e h)⁻¹) ≫ φ.left = φ.left ≫ (ρ (h : G)).hom.left :=
+      ∀ h : H, FieldExtension.Galois.baseAut k k' ((e h)⁻¹) ≫ φ.left = φ.left ≫ (ρ (h : G)).asIso.hom.left :=
   Iff.rfl
 
 /-- A morphism `Spec(k) ⟶ U/G` of fppf sheaves over `S`. -/

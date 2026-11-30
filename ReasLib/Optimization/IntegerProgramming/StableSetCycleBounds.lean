@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Combinatorics.SimpleGraph.CyclicSupport
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

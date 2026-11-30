@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Order.Basic
 public import Mathlib.Order.Interval.Set.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Algebra.Order.Pi
@@ -107,7 +107,7 @@ private lemma coord_nonpos_of_mem_dual_nonnegOrthant (n : ℕ) (y : EuclideanSpa
     intro j
     by_cases h : j = i
     · subst h; simp
-    · simp [EuclideanSpace.single_apply, h]
+    · simp [PiLp.single_apply, h]
   have hinner : ⟪EuclideanSpace.single i (1 : ℝ), y⟫ ≤ 0 := hy' _ hxmem
   simpa [EuclideanSpace.inner_single_left] using hinner
 

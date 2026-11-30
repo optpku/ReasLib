@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Set.Insert
-public import Mathlib.Logic.ExistsUnique
+public import Mathlib.Basic.ExistsUnique
 
 @[expose] public section
 

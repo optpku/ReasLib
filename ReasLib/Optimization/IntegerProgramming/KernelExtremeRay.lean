@@ -518,8 +518,7 @@ lemma abs_subdet_le_of_kernelConstraintMatrix
       ((nonnegativeKernelConstraintMatrix A).submatrix rows cols) =
         stacked.submatrix rowsSum cols := by
     -- Rewrite the selected minor back to the unreindexed stacked matrix.
-    ext i j
-    simp [nonnegativeKernelConstraintMatrix, equalities, stacked, rowsSum, Matrix.submatrix_apply]
+    rfl
   have hstack :
       ∀ {s : ℕ} (selectedRows : Fin s ↪ Sum (Fin (m + m)) (Fin n))
         (selectedCols : Fin s ↪ Fin n),
@@ -551,8 +550,7 @@ lemma abs_subdet_le_of_kernelConstraintMatrix
             have hminor :
                 M.submatrix i.succAbove x.succAbove =
                   stacked.submatrix rowsTail colsTail := by
-              ext a b
-              simp [M, rowsTail, colsTail]
+              rfl
             have hmain_entry : M i x = -1 := by
               -- The chosen `-I` row meets the chosen column in exactly one entry equal to `-1`.
               simp [M, stacked, hrowi, hx]

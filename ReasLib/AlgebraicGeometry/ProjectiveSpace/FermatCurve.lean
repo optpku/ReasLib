@@ -17,6 +17,8 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.FieldPoint
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
 public import ReasLib.RingTheory.KrullDimension.Polynomial.PrincipalQuotient
 
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+
 /-!
 # Fermat plane curves of degree `d`
 
@@ -169,8 +171,10 @@ private theorem quotientChartMap_surjective (k : Type u) [Field k] (d : ℕ) :
   refine ⟨HomogeneousLocalization.Away.mk (grading k 2) (isHomogeneous_X k (2 : Fin 3))
     m p.val p.property, ?_⟩
   apply HomogeneousLocalization.val_injective
-  simp [quotientChartMap, HomogeneousLocalization.Away.map, HomogeneousLocalization.Away.mk,
-    HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk, projQuotientGradedHom, hp]
+  simp only [quotientChartMap, HomogeneousLocalization.Away.map_mk,
+    HomogeneousLocalization.Away.val_mk]
+  exact congrArg (fun b ↦ Localization.mk b
+    (⟨quotientCoordinate k d 2 ^ m, m, rfl⟩ : Submonoid.powers (quotientCoordinate k d 2))) hp
 
 private abbrev affineEquation (k : Type u) [Field k] (d : ℕ) : MvPolynomial (Fin 2) k :=
   dehomogenizeAt 2 (2 : Fin 3) (Equiv.refl (Fin 2)) (equation k d)
@@ -294,7 +298,7 @@ private theorem quotient_maximal_height {k : Type u} [Field k]
   have hupp := Ideal.height_le_ringKrullDim_of_ne_top (I := M) Ideal.IsPrime.ne_top'
   rw [ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit h0 hu] at hupp
   have hupp' : M.height ≤ 1 := by exact_mod_cast hupp
-  exact le_antisymm hupp' ((ENat.add_le_add_iff_right (by simp)).mp hl)
+  exact le_antisymm hupp' ((ENat.add_le_add_iff_right ENat.one_ne_top).mp hl)
 
 private abbrev quotientChartOpen (k : Type u) [Field k] (d : ℕ) : (scheme k d).Opens :=
   Proj.basicOpen

@@ -19,7 +19,7 @@ linear part times the displacement of its argument. -/
 theorem norm_sub_le (φ : E →ᴬ[𝕜] V) (x y : E) :
     ‖φ x - φ y‖ ≤ ‖φ.contLinear‖ * ‖x - y‖ := by
   have hmap : φ.contLinear (x - y) = φ x - φ y := by
-    simpa [vsub_eq_sub] using φ.contLinear_map_vsub x y
+    simpa [vsub_eq_sub] using φ.contLinear_apply_vsub x y
   calc
     ‖φ x - φ y‖ = ‖φ.contLinear (x - y)‖ := by rw [hmap]
     _ ≤ ‖φ.contLinear‖ * ‖x - y‖ := φ.contLinear.le_opNorm (x - y)

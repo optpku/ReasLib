@@ -99,7 +99,9 @@ private theorem omitPoint_coverSum_eq_cardErase
     C.sum (omitPoint C j) = ((C.erase j).card : ℝ) := by
   -- The omit-one point contributes `1` exactly on `C.erase j`.
   have hsplit : (C.erase j).sum (omitPoint C j) = C.sum (omitPoint C j) := by
-    simpa [omitPoint] using (C.sum_erase_add (omitPoint C j) _hj)
+    have hj_zero : omitPoint C j j = 0 := by
+      simp only [omitPoint, ite_eq_right (Finset.notMem_erase j C)]
+    simpa only [hj_zero, add_zero] using (C.sum_erase_add (omitPoint C j) _hj)
   calc
     C.sum (omitPoint C j) = (C.erase j).sum (omitPoint C j) := hsplit.symm
     _ = (C.erase j).sum (fun _ ↦ (1 : ℝ)) := by

@@ -14,6 +14,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.FiniteEvaluation
 
+import Mathlib.RingTheory.RingHom.FinitePresentation
+
 /-!
 # Operations on finite locally free scheme morphisms
 

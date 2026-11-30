@@ -154,7 +154,7 @@ lemma taylorWithinEval_eq_taylorPolynomial {f : ℝ → ℝ} {x0 x : ℝ} {n : �
         ∑ k ∈ Finset.range (n + 1),
           ((Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) • iteratedDeriv k f x0 := by
     classical
-    simp [taylorPolynomial, Polynomial.eval_finset_sum, smul_eq_mul, div_eq_mul_inv,
+    simp [taylorPolynomial, Polynomial.eval_finsetSum, smul_eq_mul, div_eq_mul_inv,
       Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_sub,
       Polynomial.eval_X, mul_comm, mul_assoc]
   exact htaylor.trans hpoly.symm
@@ -246,7 +246,7 @@ lemma taylor_with_remainder_neg {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}
         ∀ k, iteratedDeriv k g (-x0) = (-1 : ℝ) ^ k * iteratedDeriv k f x0 := by
       intro k
       simp [g, iteratedDeriv_comp_neg, smul_eq_mul]
-    simp [taylorPolynomial, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+    simp [taylorPolynomial, Polynomial.eval_finsetSum, Polynomial.eval_mul,
       Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X,
       div_eq_mul_inv]
     refine Finset.sum_congr rfl ?_

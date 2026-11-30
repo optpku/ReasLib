@@ -30,7 +30,7 @@ abbrev unitCube (d : ℕ) : Set (Fin d → ℝ) :=
 /-- The coordinate half-open cube `(-1 / 2, 1 / 2]^d` is measurable. -/
 lemma measurableSet_unitCube (d : ℕ) : MeasurableSet (unitCube d) := by
   unfold unitCube
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun i : Fin d ↦
     (continuous_apply i).measurable measurableSet_Ioc
 
@@ -152,13 +152,13 @@ lemma piCubeIoc_ae_eq_piCubeIco (d : ℕ) :
   have hIoc :
       piCubeIoc d =ᵐ[Measure.pi μ] Set.Icc (fun _ : Fin d ↦ -Real.pi)
         (fun _ ↦ Real.pi) := by
-    simpa [piCubeIoc, μ, Set.pi, Set.mem_setOf_eq, Set.Icc, Pi.le_def] using
+    simpa [piCubeIoc, μ, Set.pi, Set.mem_ofPred_eq, Set.Icc, Pi.le_def] using
       (Measure.univ_pi_Ioc_ae_eq_Icc
         (μ := μ) (f := fun _ : Fin d ↦ -Real.pi) (g := fun _ ↦ Real.pi))
   have hIco :
       piCubeIco d =ᵐ[Measure.pi μ] Set.Icc (fun _ : Fin d ↦ -Real.pi)
         (fun _ ↦ Real.pi) := by
-    simpa [piCubeIco, μ, Set.pi, Set.mem_setOf_eq, Set.Icc, Pi.le_def] using
+    simpa [piCubeIco, μ, Set.pi, Set.mem_ofPred_eq, Set.Icc, Pi.le_def] using
       (Measure.univ_pi_Ico_ae_eq_Icc
         (μ := μ) (f := fun _ : Fin d ↦ -Real.pi) (g := fun _ ↦ Real.pi))
   -- Proof comment: both half-open boxes agree almost everywhere with the same closed cube.

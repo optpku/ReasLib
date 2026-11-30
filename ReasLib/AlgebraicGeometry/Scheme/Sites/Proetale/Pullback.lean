@@ -9,6 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Pullback on small pro-étale sites
 

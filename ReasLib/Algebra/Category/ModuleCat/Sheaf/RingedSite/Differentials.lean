@@ -22,7 +22,7 @@ of this owner.
 @[expose] public section
 
 open CategoryTheory
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 open scoped RelativeDerivation
 
 noncomputable section

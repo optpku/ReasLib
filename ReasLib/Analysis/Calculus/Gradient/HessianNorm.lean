@@ -21,20 +21,19 @@ theorem norm_fderiv_gradient_eq_norm_fderiv_fderiv
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     (f : E → ℝ) (x : E) :
     ‖fderiv ℝ (gradient f) x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖ := by
-  unfold gradient
-  have hRiesz :
-      fderiv ℝ
-          (fun y ↦ (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f y)) x =
-        ((InnerProductSpace.toDual ℝ E).symm : StrongDual ℝ E →L[ℝ] E) ∘L
-          fderiv ℝ (fderiv ℝ f) x := by
-    have hfun :
-        (fun y ↦ (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f y)) =
-          (InnerProductSpace.toDual ℝ E).symm ∘ fderiv ℝ f := rfl
-    rw [hfun]
-    exact LinearIsometryEquiv.comp_fderiv (InnerProductSpace.toDual ℝ E).symm
-  rw [hRiesz]
-  exact LinearIsometry.norm_toContinuousLinearMap_comp
-    (InnerProductSpace.toDual ℝ E).symm.toLinearIsometry
+  let riesz := (InnerProductSpace.toDual ℝ E).symm
+  let rieszLinear : StrongDual ℝ E ≃ₗᵢ[ℝ] E :=
+    { toAddEquiv := riesz.toLinearEquiv.toAddEquiv
+      map_smul' := by
+        intro c y
+        change riesz (c • y) = c • riesz y
+        simpa only [starRingEnd_apply, star_id_of_comm, RingHom.id_apply] using
+          (map_smulₛₗ riesz c y)
+      norm_map' := riesz.norm_map }
+  change ‖fderiv ℝ (rieszLinear ∘ fderiv ℝ f) x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖
+  rw [LinearIsometryEquiv.comp_fderiv rieszLinear (f := fderiv ℝ f) (x := x)]
+  exact rieszLinear.toLinearIsometry.norm_toContinuousLinearMap_comp
+    (g := fderiv ℝ (fderiv ℝ f) x)
 
 /- ReasLib/Analysis/Calculus/Gradient/HessianNorm.lean:
 DFP-ReasBook-4-32-1, source statement norm_fderiv_gradient_eq_norm_iteratedFDeriv_two. -/

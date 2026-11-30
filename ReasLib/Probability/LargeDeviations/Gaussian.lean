@@ -683,7 +683,8 @@ theorem gaussian_ldp_upperBound_strictAtZero :
 /-- The centered Gaussian probability family `μ_ε = 𝒩(0, ε²)` for positive standard deviations `ε`. -/
 @[expose] noncomputable def gaussianStddevFamily : PositiveProbabilityFamily ℝ :=
   fun ε ↦
-    ⟨gaussianReal 0 ⟨(ε : ℝ) ^ 2, sq_nonneg (ε : ℝ)⟩, inferInstance⟩
+    ⟨gaussianReal 0 ⟨(ε : ℝ) ^ 2, sq_nonneg (ε : ℝ)⟩,
+      instIsProbabilityMeasureGaussianReal 0 ⟨(ε : ℝ) ^ 2, sq_nonneg (ε : ℝ)⟩⟩
 
 /-- Evaluating `gaussianStddevFamily` at `ε` gives the centered Gaussian law with variance
 `ε²`. -/
@@ -848,11 +849,8 @@ private theorem gaussianStddevFamily_scaledLogMass_nonpos (s : Set ℝ) (ε : Po
     scaledLogMassAlong (fun ε ↦ (gaussianStddevFamily ε : Measure ℝ)) id s ε ≤ 0 := by
   rw [scaledLogMassAlong_def]
   have hmass :
-      (gaussianStddevFamily ε : Measure ℝ) s ≤ 1 := by
-    calc
-      (gaussianStddevFamily ε : Measure ℝ) s
-          ≤ (gaussianStddevFamily ε : Measure ℝ) Set.univ := measure_mono (by simp)
-      _ = 1 := by simp [gaussianStddevFamily]
+      (gaussianStddevFamily ε : Measure ℝ) s ≤ 1 :=
+    prob_le_one (μ := (gaussianStddevFamily ε : Measure ℝ))
   have hlog :
       ENNReal.log ((gaussianStddevFamily ε : Measure ℝ) s) ≤ 0 := by
     simpa using

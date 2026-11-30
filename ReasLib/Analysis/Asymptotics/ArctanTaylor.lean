@@ -47,14 +47,20 @@ theorem arctan_sub_cubic_isBigO :
     field_simp
   have hdZero : iteratedDeriv 0 d 0 = 1 := by
     norm_num [d, den]
-  have hdOne : iteratedDeriv 1 d 0 = 0 := by
-    simp [d, den, iteratedDeriv_succ]
   have hdenZero : iteratedDeriv 0 den 0 = 1 := by
     norm_num [den]
   have hdenOne : iteratedDeriv 1 den 0 = 0 := by
     rw [show den = fun x : ℝ ↦ 1 + x ^ 2 by rfl,
       iteratedDeriv_const_add (by norm_num) 1]
     simp
+  have hdOne : iteratedDeriv 1 d 0 = 0 := by
+    have hdenDeriv : deriv den 0 = 0 := by
+      simpa only [iteratedDeriv_one] using hdenOne
+    rw [iteratedDeriv_one]
+    change deriv (den⁻¹) 0 = 0
+    rw [deriv_inv'' ((hden.differentiable (by norm_num)).differentiableAt)
+      (show den 0 ≠ 0 by norm_num [den])]
+    simp [hdenDeriv]
   have hdenTwo : iteratedDeriv 2 den 0 = 2 := by
     rw [show den = fun x : ℝ ↦ 1 + x ^ 2 by rfl,
       iteratedDeriv_const_add (by norm_num) 1]
@@ -84,7 +90,8 @@ theorem arctan_sub_cubic_isBigO :
   have h₁ : iteratedDeriv 1 Real.arctan 0 = 1 := by
     simp [iteratedDeriv_succ, Real.deriv_arctan]
   have h₂ : iteratedDeriv 2 Real.arctan 0 = 0 := by
-    simp [iteratedDeriv_succ, Real.deriv_arctan]
+    rw [show 2 = 1 + 1 by norm_num, iteratedDeriv_succ', hderivArctan]
+    exact hdOne
   have h₃ : iteratedDeriv 3 Real.arctan 0 = -2 := by
     rw [show 3 = 2 + 1 by norm_num, iteratedDeriv_succ', hderivArctan]
     exact hdTwo

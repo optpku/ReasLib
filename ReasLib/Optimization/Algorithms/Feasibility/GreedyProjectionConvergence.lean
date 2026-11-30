@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import ReasLib.Analysis.MetricSpace.Fejer
 public import ReasLib.Analysis.Series.SummationByParts

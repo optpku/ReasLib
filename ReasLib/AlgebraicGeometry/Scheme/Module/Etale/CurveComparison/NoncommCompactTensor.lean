@@ -24,7 +24,7 @@ structure Index where
   submodule : Submodule R M.obj.V.toModule
   isOpen : IsOpen (submodule : Set M.obj.V.toModule)
   stable : ∀ g : G, submodule ≤ submodule.comap
-    (show M.obj.V.toModule →L[R] M.obj.V.toModule from M.obj.ρ g).toLinearMap
+    (show M.obj.V.toModule →L[R] M.obj.V.toModule from (M.obj.ρ g).asHom).toLinearMap
 
 namespace Index
 variable {R G M}
@@ -42,6 +42,6 @@ end Index
 /-- The closed geometric relation submodule of the original compact module. -/
 def relations : Submodule R M.obj.V.toModule :=
   (Submodule.span R (Set.range (fun gm : G × M.obj.V.toModule ↦
-    (show _ →L[R] _ from M.obj.ρ gm.1) gm.2 - gm.2))).topologicalClosure
+    (show _ →L[R] _ from (M.obj.ρ gm.1).asHom) gm.2 - gm.2))).topologicalClosure
 
 end NoncommCompactTensor

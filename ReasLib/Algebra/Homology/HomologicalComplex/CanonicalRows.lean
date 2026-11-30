@@ -34,7 +34,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- The canonical map from the image of an incoming differential to cycles at its target. -/
 noncomputable def imageToCycles (K : HomologicalComplex C c) (i j : ι) :
     image (K.d i j) ⟶ K.cycles j :=
-  (K.sc j).liftCycles (image.ι (K.d i j))
-    (CategoryTheory.Limits.image_ι_comp_eq_zero (K.d_comp_d i j (c.next j)))
+  K.liftCycles (i := j) (image.ι (K.d i j)) (c.next j) rfl
+    (CategoryTheory.Limits.image_ι_comp_eq_zero (f := K.d i j) (g := K.d j (c.next j))
+      (K.d_comp_d i j (c.next j)))
 
 end HomologicalComplex

@@ -140,6 +140,6 @@ theorem canonicalForm_eq_smul_dX {k : Type u} [Field k] (F : MvPolynomial (Fin 3
     [IsDomain (affineCoordinateRing F)] (hfy : pderivYFrac F ≠ 0) :
     canonicalForm F =
       (pderivYFrac F)⁻¹ • KaehlerDifferential.D k (fractionField F) (xFrac F) := by
-  simp only [canonicalForm, if_neg hfy]
+  simp only [canonicalForm, ite_eq_right hfy]
 
 end AlgebraicGeometry.ProjectiveSpace.PlaneCurve

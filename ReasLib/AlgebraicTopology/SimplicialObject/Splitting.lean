@@ -159,8 +159,15 @@ theorem map_id (S : Split C) (Δ : SimplexCategoryᵒᵖ) :
 theorem map_comp {S T R : Split C} (f : S ⟶ T) (g : T ⟶ R)
     (Δ : SimplexCategoryᵒᵖ) :
     map (f ≫ g) Δ = map f Δ ≫ map g Δ := by
-  exact (Sigma.map_comp_map (fun a : Splitting.IndexSet Δ ↦ f.f a.1.unop.len)
-    (fun a : Splitting.IndexSet Δ ↦ g.f a.1.unop.len)).symm
+  apply Sigma.hom_ext
+  intro a
+  simp only [ι_map, ι_map_assoc, Split.comp_f]
+  calc
+    _ = f.f a.1.unop.len ≫ (g.f a.1.unop.len ≫ Sigma.ι (Splitting.summand R.s.N Δ) a) :=
+      Category.assoc _ _ _
+    _ = f.f a.1.unop.len ≫ (Sigma.ι (Splitting.summand T.s.N Δ) a ≫ map g Δ) :=
+      congrArg (fun h ↦ f.f a.1.unop.len ≫ h) (ι_map g Δ a).symm
+    _ = _ := (Category.assoc _ _ _).symm
 
 /-- Coproduct sources in a fixed degree form a functor on split simplicial objects. -/
 @[stacks 017P "coproduct source functor of split simplicial objects"]
@@ -198,7 +205,7 @@ summand. -/
 theorem ι (S : Split C) (Δ : SimplexCategoryᵒᵖ) (a : Splitting.IndexSet Δ) :
     Sigma.ι (Splitting.summand S.s.N Δ) a ≫ decomposition S Δ =
       (S.s.cofan Δ).inj a := by
-  exact Sigma.ι_desc _ _
+  exact Sigma.ι_comp_desc _ _
 
 /-- The decomposition comparison of a split simplicial object is an isomorphism. -/
 @[stacks 017P "split decomposition isomorphism"]
@@ -341,7 +348,7 @@ theorem app_injective {S₁ S₂ : Split (Type u)} (Φ : S₁ ⟶ S₂)
     (S₁.s.isColimit (op ⦋n⦌)) x
   obtain ⟨b, y, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit
     (S₁.s.isColimit (op ⦋n⦌)) y
-  rw [cofan_app, cofan_app] at h
+  rw [cofan_app Φ a x, cofan_app Φ b y] at h
   have hab := Cofan.eq_of_inj_apply_eq_of_isColimit (S₂.s.isColimit (op ⦋n⦌)) _ _ h
   subst b
   have hxy := Cofan.inj_injective_of_isColimit (S₂.s.isColimit (op ⦋n⦌)) a h
@@ -360,7 +367,7 @@ theorem app_injective_iff {S₁ S₂ : Split (Type u)} (Φ : S₁ ⟶ S₂) (n :
     let a : Splitting.IndexSet (op ⦋n⦌) := Splitting.IndexSet.mk e
     apply Cofan.inj_injective_of_isColimit (S₁.s.isColimit (op ⦋n⦌)) a
     apply hΦ
-    rw [cofan_app, cofan_app]
+    rw [cofan_app Φ a x, cofan_app Φ a y]
     exact congrArg ((S₂.s.cofan (op ⦋n⦌)).inj a) hxy
   · exact app_injective Φ n
 
@@ -391,7 +398,7 @@ theorem app_surjective_iff {S₁ S₂ : Split (Type u)} (Φ : S₁ ⟶ S₂) (n 
     obtain ⟨x, hx⟩ := hΦ ((S₂.s.cofan (op ⦋n⦌)).inj a y)
     obtain ⟨b, z, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit
       (S₁.s.isColimit (op ⦋n⦌)) x
-    rw [cofan_app] at hx
+    rw [cofan_app Φ b z] at hx
     have hba := Cofan.eq_of_inj_apply_eq_of_isColimit
       (S₂.s.isColimit (op ⦋n⦌)) _ _ hx
     subst b

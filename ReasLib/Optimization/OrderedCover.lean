@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Optimization.IntegerProgramming.PureIntegerLinearProgram
 public import ReasLib.Optimization.MixedIntegerProgram
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 open scoped BigOperators IntegerVectorNotation Matrix MixedIntegerNotation
@@ -176,7 +176,7 @@ theorem point_mem_ilpFeasibleSet_iff
   constructor
   · intro hpoint
     -- Unpack ILP feasibility into LP feasibility together with the two integrality blocks.
-    rw [ilpFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_setOf_eq] at hpoint
+    rw [ilpFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_ofPred_eq] at hpoint
     rcases hpoint with ⟨hleft, hx_int⟩
     rcases hleft with ⟨hlp, hy_int⟩
     rcases (point_mem_lpFeasibleSet_iff h b c y x).mp hlp with ⟨hy_nonneg, hx_nonneg, hcover⟩
@@ -186,7 +186,7 @@ theorem point_mem_ilpFeasibleSet_iff
     · simpa [point_snd] using hx_int
   · rintro ⟨hy_nonneg, hx_nonneg, hy_int, hx_int, hcover⟩
     -- Rebuild the three ILP conjuncts from the source data.
-    rw [ilpFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_setOf_eq]
+    rw [ilpFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_ofPred_eq]
     refine ⟨?_, ?_⟩
     · refine ⟨?_, ?_⟩
       · exact (point_mem_lpFeasibleSet_iff h b c y x).mpr ⟨hy_nonneg, hx_nonneg, hcover⟩

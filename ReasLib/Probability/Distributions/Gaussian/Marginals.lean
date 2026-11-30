@@ -36,6 +36,11 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
     rw [hBranchPos, hBranchNeg]
     simpa using ENNReal.inv_two_add_inv_two
   let P : ProbabilityMeasure (ℝ × Bool) := ⟨Pm, hPm_prob⟩
+  have hTrueSet : MeasurableSet {ω : ℝ × Bool | ω.2 = true} := by
+    change MeasurableSet ((fun ω : ℝ × Bool ↦ ω.2) ⁻¹' ({true} : Set Bool))
+    exact measurable_snd (MeasurableSet.singleton true)
+  have hSignedMeas : Measurable (fun ω : ℝ × Bool ↦ if ω.2 then ω.1 else -ω.1) := by
+    exact Measurable.ite hTrueSet measurable_fst measurable_fst.neg
   refine ⟨P, ?_, ?_, ?_⟩
   · have hFirstMap : Pm.map (fun ω : ℝ × Bool ↦ ω.1) = gaussianReal 0 1 := by
       -- The first projection sees `z` on one branch and `-z` on the other, so both laws agree.
@@ -51,7 +56,9 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
       have hNegZero : Measure.map (fun z : ℝ ↦ -z) (gaussianReal 0 1) = gaussianReal 0 1 := by
         simpa using (gaussianReal_map_neg (μ := (0 : ℝ)) (v := (1 : NNReal)))
       dsimp [Pm]
-      rw [Measure.map_add _ _ measurable_fst, Measure.map_smul, Measure.map_smul,
+      rw [Measure.map_add _ _ measurable_fst,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) measurable_fst.aemeasurable,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) measurable_fst.aemeasurable,
         Measure.map_map measurable_fst (by fun_prop),
         Measure.map_map measurable_fst (by fun_prop), hFirstCompPos, hFirstCompNeg, hId,
         Measure.map_id]
@@ -61,16 +68,11 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
         simpa using ENNReal.inv_two_add_inv_two
       rw [hHalf, one_smul]
     have hGaussianStd : IsGaussian (gaussianReal 0 1) := inferInstance
-    refine ⟨?_⟩
+    refine ⟨measurable_fst.aemeasurable, ?_⟩
     simpa [P, hFirstMap] using hGaussianStd
   · have hSignedMap : Pm.map (fun ω : ℝ × Bool ↦ if ω.2 then ω.1 else -ω.1) =
         gaussianReal 0 1 := by
       -- The signed coordinate is `z` on both branches by construction.
-      have hTrueSet : MeasurableSet {ω : ℝ × Bool | ω.2 = true} := by
-        change MeasurableSet ((fun ω : ℝ × Bool ↦ ω.2) ⁻¹' ({true} : Set Bool))
-        exact measurable_snd (MeasurableSet.singleton true)
-      have hSignedMeas : Measurable (fun ω : ℝ × Bool ↦ if ω.2 then ω.1 else -ω.1) := by
-        exact Measurable.ite hTrueSet measurable_fst measurable_fst.neg
       have hSignedCompPos :
           (fun ω : ℝ × Bool ↦ if ω.2 then ω.1 else -ω.1) ∘
             (fun z : ℝ ↦ (z, true)) = fun z : ℝ ↦ z := by
@@ -82,7 +84,9 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
         ext z
         simp
       dsimp [Pm]
-      rw [Measure.map_add _ _ hSignedMeas, Measure.map_smul, Measure.map_smul,
+      rw [Measure.map_add _ _ hSignedMeas,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) hSignedMeas.aemeasurable,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) hSignedMeas.aemeasurable,
         Measure.map_map hSignedMeas (by fun_prop), Measure.map_map hSignedMeas (by fun_prop),
         hSignedCompPos, hSignedCompNeg, ← add_smul]
       have hHalf : (1 / 2 : ℝ≥0∞) + 1 / 2 = 1 := by
@@ -92,7 +96,7 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
         simp
       rw [hMapId]
     have hGaussianStd : IsGaussian (gaussianReal 0 1) := inferInstance
-    refine ⟨?_⟩
+    refine ⟨hSignedMeas.aemeasurable, ?_⟩
     simpa [P, hSignedMap] using hGaussianStd
   · intro hPair
     have hPair' :
@@ -108,11 +112,6 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
     have hSumMap :
         Pm.map (fun ω : ℝ × Bool ↦ ω.1 + if ω.2 then ω.1 else -ω.1) = ν := by
       -- The sum is `0` on the reflected branch and `2z` on the unreflected branch.
-      have hTrueSet : MeasurableSet {ω : ℝ × Bool | ω.2 = true} := by
-        change MeasurableSet ((fun ω : ℝ × Bool ↦ ω.2) ⁻¹' ({true} : Set Bool))
-        exact measurable_snd (MeasurableSet.singleton true)
-      have hSignedMeas : Measurable (fun ω : ℝ × Bool ↦ if ω.2 then ω.1 else -ω.1) := by
-        exact Measurable.ite hTrueSet measurable_fst measurable_fst.neg
       have hSumMeas : Measurable (fun ω : ℝ × Bool ↦ ω.1 + if ω.2 then ω.1 else -ω.1) := by
         exact measurable_fst.add hSignedMeas
       have hSumCompPos :
@@ -127,7 +126,9 @@ theorem exists_gaussian_marginals_not_jointly_gaussian :
         ext z
         simp
       dsimp [Pm]
-      rw [Measure.map_add _ _ hSumMeas, Measure.map_smul, Measure.map_smul,
+      rw [Measure.map_add _ _ hSumMeas,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) hSumMeas.aemeasurable,
+        Measure.map_smul (1 / 2 : ℝ≥0∞) hSumMeas.aemeasurable,
         Measure.map_map hSumMeas (by fun_prop), Measure.map_map hSumMeas (by fun_prop),
         hSumCompPos, hSumCompNeg, Measure.map_const]
       have hMuUniv : μ Set.univ = 1 := by

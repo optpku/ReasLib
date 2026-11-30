@@ -4,6 +4,7 @@ public import ReasLib.Analysis.Calculus.FiberCritical
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Analytic.Constructions
 
 public section
 

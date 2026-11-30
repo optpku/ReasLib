@@ -2,7 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Polyhedral
 public import Mathlib.Analysis.Convex.Combination
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Data.Fintype.EquivFin
 
@@ -88,9 +88,7 @@ lemma exists_simplex_dim_convexSetDim (n : Nat) (C : Set (Fin n → Real))
   obtain ⟨t, htC, htspan, htind⟩ :=
     exists_affineIndependent (k:=Real) (V:=Fin n → Real) (s:=C)
   have htfin : t.Finite := by
-    simpa using
-      (finite_set_of_fin_dim_affineIndependent (k:=Real) (s:=t)
-        (f:=((↑) : t → Fin n → Real)) htind)
+    exact (finiteDimensional_iff_setFinite ℝ htind).mp inferInstance
   let ft := htfin.fintype
   have ht_nonempty : t.Nonempty := by
     apply (affineSpan_nonempty (k := ℝ) (s := t)).mp

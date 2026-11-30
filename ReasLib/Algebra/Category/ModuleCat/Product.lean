@@ -170,9 +170,8 @@ theorem leftFunctor_map_exact (T : ShortComplex (ModuleCat.{w} (R × S))) (hT : 
   · apply Subtype.ext
     change T.f (Module.Product.leftIdempotent R S • y) = x.1
     rw [T.f.hom.map_smul, hy]
-    simpa only [Module.Product.leftIdempotent, one_smul] using
-      Module.Product.leftSubmodule_smul_val R S T.X₂
-        (Module.Product.leftIdempotent R S) x
+    exact (Module.Product.leftSubmodule_smul_val R S T.X₂
+      (Module.Product.leftIdempotent R S) x).trans (congrArg Subtype.val (one_smul R x))
 
 /-- Taking the right idempotent factor preserves exact short complexes. -/
 @[stacks 00JH "product ring right factor preserves exact complexes"]
@@ -188,15 +187,14 @@ theorem rightFunctor_map_exact (T : ShortComplex (ModuleCat.{w} (R × S))) (hT :
   · apply Subtype.ext
     change T.f (Module.Product.rightIdempotent R S • y) = x.1
     rw [T.f.hom.map_smul, hy]
-    simpa only [Module.Product.rightIdempotent, one_smul] using
-      Module.Product.rightSubmodule_smul_val R S T.X₂
-        (Module.Product.rightIdempotent R S) x
+    exact (Module.Product.rightSubmodule_smul_val R S T.X₂
+      (Module.Product.rightIdempotent R S) x).trans (congrArg Subtype.val (one_smul S x))
 
 /-- The left-factor functor is exact. -/
 @[stacks 00JH "product ring left factor exact"]
 theorem leftFunctor_exact :
     exactFunctor (ModuleCat.{w} (R × S)) (ModuleCat.{w} R) (leftFunctor R S) := by
-  exact ((Functor.exact_tfae (leftFunctor R S)).out 1 3).mp (leftFunctor_map_exact R S)
+  exact ((Functor.exact_tfae (leftFunctor R S)).out 2 4).mp (leftFunctor_map_exact R S)
 
 /-- The left-factor functor bundled as an exact functor. -/
 @[stacks 00JH "product ring left exact factor functor"]
@@ -207,7 +205,7 @@ def leftExactFunctor : ModuleCat.{w} (R × S) ⥤ₑ ModuleCat.{w} R :=
 @[stacks 00JH "product ring right factor exact"]
 theorem rightFunctor_exact :
     exactFunctor (ModuleCat.{w} (R × S)) (ModuleCat.{w} S) (rightFunctor R S) := by
-  exact ((Functor.exact_tfae (rightFunctor R S)).out 1 3).mp (rightFunctor_map_exact R S)
+  exact ((Functor.exact_tfae (rightFunctor R S)).out 2 4).mp (rightFunctor_map_exact R S)
 
 /-- The right-factor functor bundled as an exact functor. -/
 @[stacks 00JH "product ring right exact factor functor"]

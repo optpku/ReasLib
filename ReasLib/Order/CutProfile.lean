@@ -1,8 +1,9 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Defs
 import Mathlib.Order.CountableDenseLinearOrder
+import Mathlib.Data.Finset.Max
 
 /-! Optional real intervals and comparison profiles for finite cut arrangements. -/
 

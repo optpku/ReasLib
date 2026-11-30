@@ -122,7 +122,7 @@ theorem pairingL_lpSingle_apply (x : C0Seq) (n : ℕ) (r : ℝ) :
   rw [pairingL_apply, tsum_eq_single n]
   · rw [lp.single_apply_self]
   · intro m hm
-    simp only [lp.single_apply, Pi.single_apply, if_neg hm, mul_zero]
+    simp only [lp.single_apply, Pi.single_apply, ite_eq_right hm, mul_zero]
 
 /-- The coordinatewise pairing embeds `C0Seq` into the continuous dual of `L1Seq`. -/
 theorem pairingL_injective : Function.Injective pairingL := by
@@ -140,8 +140,8 @@ theorem pairingL_c0Single_apply (n : ℕ) (r : ℝ) (a : L1Seq) :
     pairingL (c0Single n r) a = r * a n := by
   -- Collapse the coordinatewise sum to the support of `c0Single`.
   rw [pairingL_apply, tsum_eq_single n]
-  · rw [c0Single_apply, if_pos rfl]
+  · rw [c0Single_apply, ite_eq_left rfl]
   · intro m hm
-    rw [c0Single_apply, if_neg hm, zero_mul]
+    rw [c0Single_apply, ite_eq_right hm, zero_mul]
 
 end C0Seq

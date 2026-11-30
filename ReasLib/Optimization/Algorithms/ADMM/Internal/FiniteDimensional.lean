@@ -143,7 +143,7 @@ private lemma times_eq : (range (fun n => (x₁ n,  x₂ n, y n ) ))
    simp [range]
    intro x hx
    dsimp at hx
-   simp only [mem_prod, mem_setOf_eq]
+   simp only [mem_prod, mem_ofPred_eq]
    rcases hx with ⟨n , hn⟩
    have h1 : x₁ n = x.1 := hn.symm ▸ rfl
    have h2 : x₂ n = x.2.1 := hn.symm ▸ rfl
@@ -586,7 +586,7 @@ include admm admm_kkt in private lemma Φ_bddbelow :
       BddBelow (range (fun n ↦ Φ★ (n + 1))) := by
    simp [BddBelow , lowerBounds]
    use 0
-   simp only [mem_setOf_eq]
+   simp only [mem_ofPred_eq]
    intro a
    apply (Φ_is_nonneg (admm := admm) (admm_kkt := (admm_kkt₁ (admm := admm) (admm_kkt := admm_kkt) fullrank₁ fullrank₂))) (a+1)
 

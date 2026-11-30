@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.Data.PNat.Order
+public import Mathlib.Order.SuccPred.PNat
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.InverseSystem.Preorder
 

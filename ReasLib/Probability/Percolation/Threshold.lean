@@ -7,7 +7,7 @@ Project-level attribution: optpku/ReasBook@cdaedff51aa8473d10341ae5afb27386db4d1
 module
 
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Order.CompleteLatticeIntervals
 
 public section

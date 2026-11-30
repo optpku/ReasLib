@@ -69,7 +69,7 @@ theorem exists_epi_from_coproduct
       g.val.app (op V) m = h.val.app (op V) m := by
     let i : I := ⟨⟨V, hV⟩, ⟨m⟩⟩
     have hp : p i ≫ g = p i ≫ h := by
-      simpa only [Sigma.ι_desc_assoc] using
+      simpa only [Sigma.ι_comp_desc_assoc] using
         congrArg (fun k ↦ Sigma.ι (fun i ↦ structureModule R (U i)) i ≫ k) hgh
     have hn := congrArg (structureModuleHomEquiv R V N) hp
     simpa only [homEquiv_comp, p, U, i, Equiv.apply_symm_apply] using hn
@@ -84,7 +84,9 @@ theorem exists_epi_from_coproduct
     N.val.map ((a ≫ b).op) (h.val.app X x)
   rw [op_comp, PresheafOfModules.map_comp_apply, PresheafOfModules.map_comp_apply,
     ← PresheafOfModules.naturality_apply g.val b.op,
-    ← PresheafOfModules.naturality_apply h.val b.op, hB W (hSB b hb)]
+    ← PresheafOfModules.naturality_apply h.val b.op]
+  exact congrArg (fun m : N.val.obj (op W) ↦ N.val.map a.op m)
+    (hB W (hSB b hb) (M.val.map b.op x))
 
 end SheafOfModules.Localization.Basis
 

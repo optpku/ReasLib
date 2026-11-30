@@ -12,7 +12,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 evaluation at `i + 1`. -/
 theorem Stream'.measurable_tail {α : Type*} [MeasurableSpace α] :
     Measurable (α := ℕ → α) (β := ℕ → α) Stream'.tail :=
-  measurable_pi_lambda (fun (ω : ℕ → α) i ↦ Stream'.tail ω i)
+  Measurable.of_eval
     fun i ↦ measurable_pi_apply (i + 1)
 
 namespace MeasureTheory
@@ -31,7 +31,7 @@ variable [MeasurableSpace E] in
 theorem measurable_finiteCoordinateProjection {n : ℕ} (j : Π _ : Finset.Iic n, I) :
     Measurable (finiteCoordinateProjection j : (I → E) → Π _ : Finset.Iic n, E) := by
   -- Proof comment: each finite coordinate is just evaluation on the product path space.
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro k
   exact measurable_pi_apply (j k)
 
@@ -52,7 +52,7 @@ variable [MeasurableSpace E] in
 is an evaluation map on the product path space. -/
 theorem measurable_finiteCoordinateProjectionFin {n : ℕ} (times : Fin (n + 1) → I) :
     Measurable (finiteCoordinateProjectionFin times : (I → E) → Fin (n + 1) → E) :=
-  measurable_pi_lambda _ fun i ↦ measurable_pi_apply (times i)
+  Measurable.of_eval fun i ↦ measurable_pi_apply (times i)
 
 section CoordinateRestriction
 
@@ -69,7 +69,7 @@ noncomputable def extendCoordinates
 subsystem configuration. -/
 lemma restrict_extendCoordinates
     (J : Set I) [DecidablePred J] [∀ i, Nonempty (Ω i)] (x : (j : J) → Ω j) :
-    J.restrict (extendCoordinates (Ω := Ω) J x) = x := by
+    J.domRestrict (extendCoordinates (Ω := Ω) J x) = x := by
   -- Proof comment: on coordinates inside `J`, the extension uses the original subsystem values.
   funext j
   cases j with
@@ -79,8 +79,9 @@ lemma restrict_extendCoordinates
         change
           dite (J i) (fun h => x ⟨i, h⟩)
               (fun _ => Classical.choice (inferInstance : Nonempty (Ω i))) = x ⟨i, hi⟩
-        exact dif_pos (show J i from hi)
-      simpa using hEq
+        exact dite_eq_left (show J i from hi)
+      change extendCoordinates (Ω := Ω) J x i = x ⟨i, hi⟩
+      exact hEq
 
 variable [∀ i, MeasurableSpace (Ω i)] in
 /-- The extension map is measurable because each coordinate is either a
@@ -205,7 +206,7 @@ lemma finiteSubtypeSupportMeasurableEquiv_comp_restrict_extendCoordinates
       (i := l)
   rw [Function.comp_apply, Function.comp_apply, hleft]
   change x l.1 = extendCoordinates (Ω := Ω) J x l.1.1
-  simpa using (congrFun (restrict_extendCoordinates (Ω := Ω) J x) l).symm
+  exact (congrFun (restrict_extendCoordinates (Ω := Ω) J x) l.1).symm
 
 /-- Extend a finite-coordinate tuple to the ambient product by filling
 the missing coordinates with default points. -/
@@ -366,9 +367,8 @@ private theorem generateFrom_boxExample_ne_pi :
       · exact PUnit.unit
       · exact false
     have hx : Function.update y jTrue true ∈ s := by
-      change Function.update y jTrue true jTrue ∈ ({true} : Set Bool)
-      rw [Function.update_self]
-      exact Set.mem_singleton _
+      change Function.update y jTrue true jTrue ∈ ({true} : Set (boxExampleSpace jTrue.1))
+      exact Set.mem_singleton_iff.mpr (Function.update_self jTrue true y)
     have hy : y ∉ s := by
       change false ∉ ({true} : Set Bool)
       simp

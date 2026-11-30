@@ -156,7 +156,7 @@ theorem quotientMap_pieceIso {P : ModuleCat.DGMod A} {F : SemiFreeFiltration P}
   apply (cancel_epi (F'.filtration.pieceIso i).inv).1
   apply Sigma.hom_ext
   intro j
-  simpa only [Category.assoc, Iso.inv_hom_id_assoc, Sigma.ι_desc] using F'.pieceMap_ι i j
+  simpa only [Category.assoc, Iso.inv_hom_id_assoc, Sigma.ι_comp_desc] using F'.pieceMap_ι i j
 
 /-- The cochain complex underlying a finite-support subfiltration. -/
 abbrev obj {P : ModuleCat.DGMod A} {F : SemiFreeFiltration P}

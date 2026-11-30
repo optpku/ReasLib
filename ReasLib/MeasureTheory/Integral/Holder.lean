@@ -378,12 +378,12 @@ theorem memLp_and_lpNorm_le_of_bounded_measurable_pairing
     calc
       lpNorm X (ENNReal.ofReal a) P = (eLpNorm X (ENNReal.ofReal a) P).toReal := by
         symm
-        exact toReal_eLpNorm hX_memLp.aestronglyMeasurable
+        exact toReal_eLpNorm
       _ = (eLpNorm Xm (ENNReal.ofReal a) P).toReal := by
         congr 1
         exact eLpNorm_congr_ae hXm_eq
       _ = lpNorm Xm (ENNReal.ofReal a) P := by
-        exact toReal_eLpNorm hXm_memLp.aestronglyMeasurable
+        exact toReal_eLpNorm
   exact ⟨hX_memLp, by simpa [hlpNorm_eq] using hXm_lpNorm_le⟩
 
 /-- For Hölder-conjugate exponents `p` and `q`, a real-valued function `X` on a

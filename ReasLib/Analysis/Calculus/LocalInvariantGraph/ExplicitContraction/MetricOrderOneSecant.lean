@@ -163,7 +163,7 @@ theorem smul_metricTranslatedSecantValue
     (zeta : SmallLipschitzGraph X d.radius d.slope)
     (s u : ℝ) (hs : s ≠ 0) :
     s • metricTranslatedSecantValue zeta s u = zeta (u + s) - zeta u := by
-  simp only [metricTranslatedSecantValue, if_neg hs, smul_smul, mul_inv_cancel₀ hs, one_smul]
+  simp only [metricTranslatedSecantValue, ite_eq_right hs, smul_smul, mul_inv_cancel₀ hs, one_smul]
 
 /-- Supporting fact: the two-point Taylor residual of the smooth remainder along
 the Lipschitz graph, expressed on the actual graph increment. -/
@@ -570,7 +570,7 @@ theorem metricOrderOneVariableIncrement_residual_eq
         s • metricOrderOneNumerator d zeta a u +
           (metricOrderOneGraphRemainder d zeta u s).2 := by
     simpa only [u, s, a] using hstable
-  rw [metricTranslatedSecantValue, if_neg ht, hstable']
+  rw [metricTranslatedSecantValue, ite_eq_right ht, hstable']
   change t⁻¹ •
       (s • metricOrderOneNumerator d zeta a u +
         (metricOrderOneGraphRemainder d zeta u s).2) -

@@ -113,7 +113,7 @@ theorem sizeBiasOfUnitMean_apply (μ : ProbabilityMeasure NNReal)
 the integral of that random variable. -/
 theorem firstMoment_map {Ω : Type v} [MeasurableSpace Ω] (P : ProbabilityMeasure Ω)
     {X : Ω → NNReal} (hX : AEMeasurable X (P : Measure Ω)) :
-    firstMoment (P.map hX) =
+    firstMoment (P.map X) =
       ∫⁻ ω, X ω ∂(P : Measure Ω) := by
   rw [firstMoment, ProbabilityMeasure.toMeasure_map]
   simpa using
@@ -125,7 +125,7 @@ theorem firstMoment_map_eq_one {Ω : Type v} [MeasurableSpace Ω]
     (P : ProbabilityMeasure Ω)
     {X : Ω → NNReal} (hX : AEMeasurable X (P : Measure Ω))
     (hmean : ∫⁻ ω, X ω ∂(P : Measure Ω) = 1) :
-    firstMoment (P.map hX) = 1 := by
+    firstMoment (P.map X) = 1 := by
   rw [firstMoment_map P hX]
   exact hmean
 
@@ -135,7 +135,7 @@ noncomputable def sizeBiasOfUnitMeanMap {Ω : Type v} [MeasurableSpace Ω]
     (X : Ω → NNReal) (hX : AEMeasurable X (P : Measure Ω))
     (hmean : ∫⁻ ω, X ω ∂(P : Measure Ω) = 1) :
     ProbabilityMeasure NNReal :=
-  sizeBiasOfUnitMean (P.map hX) (firstMoment_map_eq_one P hX hmean)
+  sizeBiasOfUnitMean (P.map X) (firstMoment_map_eq_one P hX hmean)
 
 /-- The strict upper tail of the size-biased law at level `R`
 matches the truncated first moment of the original nonnegative random variable. -/
@@ -151,11 +151,11 @@ lemma sizeBiasOfUnitMeanMap_apply_Ioi
   -- Rewrite the tail mass of the pushed-forward law as an indicator integral on `Ω`.
   calc
     (sizeBiasOfUnitMeanMap P X hX hmean : Measure NNReal) (Set.Ioi R.toNNReal) =
-        ∫⁻ x in Set.Ioi R.toNNReal, (x : ENNReal) ∂((P.map hX : ProbabilityMeasure NNReal) :
+        ∫⁻ x in Set.Ioi R.toNNReal, (x : ENNReal) ∂((P.map X : ProbabilityMeasure NNReal) :
           Measure NNReal) := by
           simpa [sizeBiasOfUnitMeanMap] using
             sizeBiasOfUnitMean_apply
-              (μ := P.map hX)
+              (μ := P.map X)
               (hmean := firstMoment_map_eq_one P hX hmean) hs
     _ = ∫⁻ ω, (Set.Ioi R.toNNReal).indicator (fun x : NNReal ↦ (x : ENNReal)) (X ω) ∂
           (P : Measure Ω) := by
@@ -186,8 +186,12 @@ private lemma eLpNorm_cutoff_eq_tailIntegral
   have hs : NullMeasurableSet {ω | C ≤ f ω} μ := by
     simpa [Set.preimage] using
       (hf.nullMeasurableSet_preimage (measurableSet_Ici (a := C)))
+  have hfReal : AEStronglyMeasurable (fun ω ↦ (f ω : ℝ)) μ :=
+    hf.coe_nnreal_real.aestronglyMeasurable
+  have hsCutoff : NullMeasurableSet {ω | C ≤ ‖(f ω : ℝ)‖₊} μ :=
+    nullMeasurableSet_le aemeasurable_const hfReal.nnnorm.aemeasurable
   -- Expand the `L¹` seminorm and simplify the cutoff indicator pointwise.
-  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm (hfReal.indicator₀ hsCutoff)]
   calc
     ∫⁻ ω, ‖({ω | C ≤ ‖(f ω : ℝ)‖₊}.indicator fun ω ↦ (f ω : ℝ)) ω‖ₑ ∂μ =
         ∫⁻ ω, ‖({ω | C ≤ f ω}.indicator fun ω ↦ (f ω : ℝ)) ω‖ₑ ∂μ := by
@@ -251,7 +255,7 @@ theorem isTightMeasureSet_range_sizeBias_iff_uniformIntegrable
           atTop (nhds 0) :=
       (MeasureTheory.isTightMeasureSet_iff_tendsto_measure_compl_closedBall (0 : NNReal)).mp htight
     rw [ENNReal.tendsto_atTop_zero] at htail
-    obtain ⟨R, hR⟩ := htail (ENNReal.ofReal ε) (ENNReal.ofReal_pos.2 hε)
+    obtain ⟨R, hR⟩ := htail ε hε
     let r : ℝ := max R 0
     have hr_nonneg : 0 ≤ r := le_max_right _ _
     let C : NNReal := ⟨r + 1, add_nonneg hr_nonneg zero_le_one⟩
@@ -260,7 +264,7 @@ theorem isTightMeasureSet_range_sizeBias_iff_uniformIntegrable
     have hr : R ≤ r := le_max_left _ _
     have htail_i :
         (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
-          ((Metric.closedBall (0 : NNReal) r)ᶜ) ≤ ENNReal.ofReal ε := by
+          ((Metric.closedBall (0 : NNReal) r)ᶜ) ≤ ε := by
       refine le_trans ?_ (hR r hr)
       exact
         le_iSup_of_le
@@ -283,40 +287,34 @@ theorem isTightMeasureSet_range_sizeBias_iff_uniformIntegrable
       _ = (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
             ((Metric.closedBall (0 : NNReal) r)ᶜ) := by
             rw [compl_closedBall_zero_eq_Ioi r hr_nonneg]
-      _ ≤ ENNReal.ofReal ε := htail_i
+      _ ≤ ε := htail_i
   · intro hUI
     refine
       MeasureTheory.isTightMeasureSet_of_tendsto_measure_compl_closedBall (x := (0 : NNReal)) ?_
     rw [ENNReal.tendsto_atTop_zero]
     intro ε hε
-    by_cases hε_top : ε = ∞
-    · refine ⟨0, fun r hr ↦ ?_⟩
-      simp [hε_top]
-    · have hε_real : 0 < ε.toReal := ENNReal.toReal_pos hε.ne' hε_top
-      obtain ⟨C, hC⟩ :=
-        hUI.spec one_ne_zero ENNReal.one_ne_top (ε := ε.toReal) hε_real
-      refine ⟨(C : ℝ), fun r hr ↦ ?_⟩
-      have hr_nonneg : 0 ≤ r := le_trans C.2 hr
-      -- Compare the strict size-biased tail at radius `r` with the non-strict UI cutoff at `C`.
-      simp only [iSup_range]
-      refine iSup_le fun i ↦ ?_
-      calc
-        (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
-            ((Metric.closedBall (0 : NNReal) r)ᶜ) =
-            (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
-              (Set.Ioi r.toNNReal) := by
-                rw [compl_closedBall_zero_eq_Ioi r hr_nonneg]
-        _ = ∫⁻ ω in {ω | r < X i ω}, (X i ω : ENNReal) ∂(P : Measure Ω) := by
-              exact sizeBiasOfUnitMeanMap_apply_Ioi P (hX i) (hmean i) r hr_nonneg
-        _ ≤ ∫⁻ ω in {ω | (C : ℝ) ≤ X i ω}, (X i ω : ENNReal) ∂(P : Measure Ω) := by
-              refine MeasureTheory.lintegral_mono_set ?_
-              intro ω hω
-              exact le_trans hr hω.le
-        _ = eLpNorm ({ω | C ≤ ‖(X i ω : ℝ)‖₊}.indicator fun ω ↦ (X i ω : ℝ)) 1
-              (P : Measure Ω) := by
-              symm
-              exact eLpNorm_cutoff_eq_tailIntegral (hX i) C
-        _ ≤ ENNReal.ofReal ε.toReal := hC i
-        _ ≤ ε := ENNReal.ofReal_toReal_le
+    obtain ⟨C, hC⟩ := hUI.spec one_ne_zero ENNReal.one_ne_top hε
+    refine ⟨(C : ℝ), fun r hr ↦ ?_⟩
+    have hr_nonneg : 0 ≤ r := le_trans C.2 hr
+    -- Compare the strict size-biased tail at radius `r` with the non-strict UI cutoff at `C`.
+    simp only [iSup_range]
+    refine iSup_le fun i ↦ ?_
+    calc
+      (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
+          ((Metric.closedBall (0 : NNReal) r)ᶜ) =
+          (sizeBiasOfUnitMeanMap P (X i) (hX i) (hmean i) : Measure NNReal)
+            (Set.Ioi r.toNNReal) := by
+              rw [compl_closedBall_zero_eq_Ioi r hr_nonneg]
+      _ = ∫⁻ ω in {ω | r < X i ω}, (X i ω : ENNReal) ∂(P : Measure Ω) := by
+            exact sizeBiasOfUnitMeanMap_apply_Ioi P (hX i) (hmean i) r hr_nonneg
+      _ ≤ ∫⁻ ω in {ω | (C : ℝ) ≤ X i ω}, (X i ω : ENNReal) ∂(P : Measure Ω) := by
+            refine MeasureTheory.lintegral_mono_set ?_
+            intro ω hω
+            exact le_trans hr hω.le
+      _ = eLpNorm ({ω | C ≤ ‖(X i ω : ℝ)‖₊}.indicator fun ω ↦ (X i ω : ℝ)) 1
+            (P : Measure Ω) := by
+            symm
+            exact eLpNorm_cutoff_eq_tailIntegral (hX i) C
+      _ ≤ ε := hC i
 
 end MeasureTheory.ProbabilityMeasure

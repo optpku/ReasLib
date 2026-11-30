@@ -60,14 +60,14 @@ noncomputable def lowerSemicontinuousClosure (f : X → EReal) : X → EReal :=
 theorem lowerSemicontinuousClosure_eq_envelope_of_no_bot (f : X → EReal)
     (h : ∀ x, f x ≠ ⊥) : lowerSemicontinuousClosure f = lowerSemicontinuousEnvelope f := by
   unfold lowerSemicontinuousClosure
-  exact if_pos h
+  exact ite_eq_left h
 
 /-- The lower semicontinuous closure is constantly `-∞` if the function takes `-∞` anywhere. -/
 theorem lowerSemicontinuousClosure_eq_bot_of_exists_bot (f : X → EReal)
     (h : ∃ x, f x = ⊥) : lowerSemicontinuousClosure f = fun _ ↦ ⊥ := by
   obtain ⟨x, hx⟩ := h
   unfold lowerSemicontinuousClosure
-  exact if_neg fun hNoBot ↦ hNoBot x hx
+  exact ite_eq_right fun hNoBot ↦ hNoBot x hx
 
 /-- The closure of a bifunction is the curried lower semicontinuous closure of its associated
 function on the product space. -/

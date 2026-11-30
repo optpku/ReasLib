@@ -77,7 +77,12 @@ def natFamily (ι : ℕ+ → Type u) : ℕ → Type u
 /-- Extending finite positive-degree families by an empty zero degree preserves finiteness. -/
 instance natFamily_finite (ι : ℕ+ → Type u) [∀ d, Finite (ι d)] (n : ℕ) :
     Finite (natFamily ι n) := by
-  cases n <;> dsimp [natFamily] <;> infer_instance
+  cases n with
+  | zero =>
+      dsimp [natFamily]
+      infer_instance
+  | succ n =>
+      exact ‹∀ d : ℕ+, Finite (ι d)› ⟨n + 1, Nat.succ_pos n⟩
 
 /-- The extension of a positive-degree family agrees with that family in degree one. -/
 @[simp] theorem natFamily_one (ι : ℕ+ → Type u) : natFamily ι 1 = ι 1 := rfl

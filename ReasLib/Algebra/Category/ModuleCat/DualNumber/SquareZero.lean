@@ -205,22 +205,11 @@ theorem smul (M : ModuleCat.{v} R[ε]) (a : R[ε])
       (restrictedEpsEnd_hom_sq M)) :
     (a • x : ofSquareZero (restrictedEpsEnd M).hom
       (restrictedEpsEnd_hom_sq M)) = originalSmul M a x := by
-  change OfSquareZero.smul (restrictedEpsEnd M).hom
-    (restrictedEpsEnd_hom_sq M) a x = originalSmul M a x
-  rw [OfSquareZero.smul, representation, _root_.DualNumber.lift_apply_apply]
-  change OfSquareZero.baseSmul a.fst (show restrict M from x) +
-      OfSquareZero.baseSmul a.snd
-        ((restrictedEpsEnd M).hom (show restrict M from x)) =
-    originalSmul M a (show M from x)
-  rw [restrictedEpsEnd_apply]
-  unfold OfSquareZero.baseSmul originalSmul
-  rw [ModuleCat.restrictScalars.smul_def, ModuleCat.restrictScalars.smul_def]
-  simp only [TrivSqZeroExt.algebraMap_eq_inl]
-  conv_rhs => rw [← a.inl_fst_add_inr_snd_eq]
-  rw [add_smul]
-  congr 1
-  rw [← mul_smul, TrivSqZeroExt.inl_mul_eq_smul,
-    ← _root_.DualNumber.inr_eq_smul_eps]
+  change (TrivSqZeroExt.inl a.fst : R[ε]) • (show M from x) +
+      (TrivSqZeroExt.inl a.snd : R[ε]) • ((ε : R[ε]) • (show M from x)) =
+    a • (show M from x)
+  rw [← mul_smul, ← add_smul, TrivSqZeroExt.inl_mul_eq_smul,
+    ← _root_.DualNumber.inr_eq_smul_eps, a.inl_fst_add_inr_snd_eq]
 
 /-- The identity additive equivalence used in reconstruction is linear over the dual numbers. -/
 theorem map_smul (M : ModuleCat.{v} R[ε]) (a : R[ε])

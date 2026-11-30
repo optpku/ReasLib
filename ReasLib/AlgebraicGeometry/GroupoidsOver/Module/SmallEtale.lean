@@ -51,8 +51,7 @@ def etaleOverHomMap {X : GroupoidsOver S} {x : X.total}
     change f.left ≫ (W'.hom ≫ (X.p.obj x).hom) = V'.hom ≫ (X.p.obj x).hom
     have hf : f.left ≫ W'.hom = V'.hom := by
       simpa using f.w
-    rw [← Category.assoc, hf]
-    rfl)
+    rw [← Category.assoc, hf])
 
 /-- Compatibility of `etaleOverHom` with morphisms of étale neighborhoods. -/
 theorem etaleOverHom_comp {X : GroupoidsOver S} {x : X.total}

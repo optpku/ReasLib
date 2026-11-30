@@ -56,7 +56,7 @@ theorem measurable_clip (G : ℝ≥0) :
 theorem clip_eq_self (G : ℝ≥0) (z : EuclideanSpace ℝ (Fin n))
     (hz : ‖z‖ ≤ G) :
     clip G z = z := by
-  simp only [clip, if_pos hz]
+  simp only [clip, ite_eq_left hz]
 
 /-- The norm of a clipped vector is at most the clipping radius. -/
 theorem norm_clip_le (G : ℝ≥0) (z : EuclideanSpace ℝ (Fin n)) :
@@ -68,7 +68,7 @@ theorem norm_clip_le (G : ℝ≥0) (z : EuclideanSpace ℝ (Fin n)) :
       exact lt_of_le_of_lt G.coe_nonneg (lt_of_not_ge hz)
     have hratioNonnegative : 0 ≤ (G : ℝ) / ‖z‖ := by
       positivity
-    rw [clip, if_neg hz, norm_smul, Real.norm_of_nonneg hratioNonnegative,
+    rw [clip, ite_eq_right hz, norm_smul, Real.norm_of_nonneg hratioNonnegative,
       div_mul_cancel₀ (G : ℝ) hnormPositive.ne']
 
 /-- Clipping cannot increase distance from a vector in the clipping ball. -/
@@ -97,7 +97,7 @@ theorem norm_clip_sub_le (G : ℝ≥0) (z g : EuclideanSpace ℝ (Fin n))
       nlinarith only [hscaledSquare, hradius, hinner]
     have hproductNonnegative := mul_nonneg hfactorNonnegative hbracketNonnegative
     apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-    rw [clip, if_neg hz, norm_sub_sq_real, norm_sub_sq_real, norm_smul,
+    rw [clip, ite_eq_right hz, norm_sub_sq_real, norm_sub_sq_real, norm_smul,
       Real.norm_of_nonneg hratioNonnegative, real_inner_smul_left]
     nlinarith only [hproductNonnegative]
 
@@ -133,7 +133,7 @@ theorem rawEstimate_of_refresh
         oracle.sampleGradient (point k ω) (sample k i ω) := by
   cases k with
   | zero => rfl
-  | succ k => simp only [rawEstimate, hk, if_pos]
+  | succ k => simp only [rawEstimate, hk, ite_eq_left]
 
 /-- At a nonrefresh positive index, the raw estimate adds the average of
 same-sample gradient differences to the preceding estimate. -/

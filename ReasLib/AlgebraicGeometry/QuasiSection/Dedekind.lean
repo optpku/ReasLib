@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.DedekindDomain.Basic
@@ -46,6 +46,6 @@ class FiniteIntegralClosurePicTorsion (A : Type u) [CommRing A] [IsDomain A] : P
   pic_torsion :
     ∀ (L : Type u) [Field L] [Algebra A L] [Algebra (FractionRing A) L]
       [IsScalarTower A (FractionRing A) L] [FiniteDimensional (FractionRing A) L],
-      Monoid.IsTorsion (CommRing.Pic (integralClosure A L))
+      IsMulTorsion (CommRing.Pic (integralClosure A L))
 
 end AlgebraicGeometry

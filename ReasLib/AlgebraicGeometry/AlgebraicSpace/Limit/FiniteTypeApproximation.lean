@@ -187,13 +187,24 @@ theorem cone_toBase {I : Type u} [Preorder I] {S : Scheme.{u}}
     (sys : FiniteTypeApproximationLimitSystem D c i Xsys xCone toS)
     (j : Over (OrderDual.toDual i)) :
     xCone.π.app j ≫ sys.toBase.app j = toS ≫ c.π.app j.left := by
-  change xCone.π.app j ≫
-    (sys.toImage.app j ≫ pullback.fst (D.map j.hom) sys.approximation.toBi) = _
-  rw [← Category.assoc]
-  erw [(sys.image j).fac]
-  simp [FiniteTypeApproximationDiagram.baseChangeCone, baseChangeOverCone, Over.conePost]
-  erw [pullback.lift_fst, ← Category.assoc, pullback.lift_fst]
-  rfl
+  let toLimit := pullback.lift toS sys.approximation.toW sys.approximation.comm.w.symm
+  let stage := (baseChangeOverCone D c (OrderDual.toDual i) sys.approximation.toBi).π.app j
+  let stageFst := pullback.fst (D.map j.hom) sys.approximation.toBi
+  let limitFst := pullback.fst (c.π.app i) sys.approximation.toBi
+  have hstage : stage ≫ stageFst = limitFst ≫ c.π.app j.left :=
+    pullback.lift_fst (limitFst ≫ c.π.app j.left) _ _
+  have hlimit : toLimit ≫ limitFst = toS :=
+    pullback.lift_fst toS sys.approximation.toW sys.approximation.comm.w.symm
+  calc
+    xCone.π.app j ≫ sys.toBase.app j = (xCone.π.app j ≫ sys.toImage.app j) ≫ stageFst :=
+      (Category.assoc (xCone.π.app j) (sys.toImage.app j) stageFst).symm
+    _ = (toLimit ≫ stage) ≫ stageFst :=
+      congrArg (fun f => f ≫ stageFst) (sys.image j).fac
+    _ = toLimit ≫ (stage ≫ stageFst) := Category.assoc _ _ _
+    _ = toLimit ≫ (limitFst ≫ c.π.app j.left) :=
+      congrArg (fun f => toLimit ≫ f) hstage
+    _ = (toLimit ≫ limitFst) ≫ c.π.app j.left := (Category.assoc _ _ _).symm
+    _ = toS ≫ c.π.app j.left := congrArg (fun f => f ≫ c.π.app j.left) hlimit
 
 end FiniteTypeApproximationLimitSystem
 

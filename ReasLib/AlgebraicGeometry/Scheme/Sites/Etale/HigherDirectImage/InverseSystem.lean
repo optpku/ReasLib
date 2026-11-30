@@ -59,13 +59,32 @@ variable [hInjectiveResolutions_pt :
     HasInjectiveResolutions (Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})]
 variable  (p : ℕ)
 
+private def sitePullbackCompIso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (k : Y ⟶ Z)
+    (fk : X ⟶ Z) (hfk : fk = f ≫ k) :
+    smallEtalePullback k ⋙ smallEtalePullback f ≅ smallEtalePullback fk := by
+  let etaleBaseChangeAlong {A B : Scheme.{u}} (a : A ⟶ B) :
+      MorphismProperty.IsStableUnderBaseChangeAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) a :=
+    ⟨fun pb hp =>
+      AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback pb hp⟩
+  let etalePullbacksAlong {A B : Scheme.{u}} (a : A ⟶ B) :
+      MorphismProperty.HasPullbacksAlong
+        (C := Scheme.{u}) (@AlgebraicGeometry.Etale.{u}) a :=
+    ⟨fun {_} b _ => (inferInstance : HasPullback b a)⟩
+  refine Iso.symm ?_
+  exact @MorphismProperty.Over.pullbackComp Scheme.{u} _
+    (@AlgebraicGeometry.Etale.{u}) ⊤ (by infer_instance) X Y Z f k
+    (etaleBaseChangeAlong f) (etaleBaseChangeAlong k)
+    (etalePullbacksAlong f) (etalePullbacksAlong k)
+    (by infer_instance) (by infer_instance) fk hfk
+
 /-- The site isomorphism induced by the commuting triangle of structure maps. -/
-def structureSiteCompIso {i j : I} (hij : i ≤ j) :
+@[no_expose] def structureSiteCompIso {i j : I} (hij : i ≤ j) :
     smallEtalePullback (g i) ⋙
         smallEtalePullback (OrderDualInverseSystem.transitionMap D hij) ≅
       smallEtalePullback (g j) :=
-  (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-      (OrderDualInverseSystem.transitionMap D hij) (g i) (g j) (hg i j hij).symm).symm
+  sitePullbackCompIso (OrderDualInverseSystem.transitionMap D hij) (g i) (g j)
+    (hg i j hij).symm
 
 /-- The underived pushforward composition isomorphism for a transition. -/
 def structurePushforwardCompIso {i j : I} (hij : i ≤ j) :
@@ -84,11 +103,10 @@ include hg
 include c gX hgX hSheafify_pt hAbelian_pt
 
 /-- The site isomorphism induced by a cone projection and its structure map. -/
-def coneSiteCompIso (i : I) :
+@[no_expose] def coneSiteCompIso (i : I) :
     smallEtalePullback (g i) ⋙ smallEtalePullback (c.π.app (OrderDual.toDual i)) ≅
       smallEtalePullback gX :=
-  (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-      (c.π.app (OrderDual.toDual i)) (g i) gX (hgX i).symm).symm
+  sitePullbackCompIso (c.π.app (OrderDual.toDual i)) (g i) gX (hgX i).symm
 
 /-- The underived pushforward composition isomorphism for a cone projection. -/
 def conePushforwardCompIso (i : I) :

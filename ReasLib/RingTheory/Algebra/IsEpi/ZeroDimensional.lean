@@ -20,6 +20,8 @@ public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
+import Mathlib.Algebra.MonoidAlgebra.Ideal
+
 @[expose] public section
 
 universe u

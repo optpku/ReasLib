@@ -285,7 +285,7 @@ theorem zero_mem_convexHull_activeResidualSubdifferential
     -- Rewrite the residual objective to the frozen branch family and invoke the max rule.
     rw [residualPointwiseSupEqBranchFamily (f := f) (g := g) (xstar := xstar)]
     exact
-      subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential
+      subdifferential.iSup_eq_convexHull_active
         r xstar h_ne_bot_r hconvex_r hxInterior
   -- Transport the Fermat subgradient membership through the max-rule identification.
   rw [hsubEq] at hzero_mem

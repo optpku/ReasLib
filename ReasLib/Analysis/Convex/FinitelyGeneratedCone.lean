@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.RingTheory.Finiteness.Defs

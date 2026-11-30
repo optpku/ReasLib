@@ -38,10 +38,11 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S T : Scheme.{u}}
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Base change along `f` on the small etale sites of schemes. -/
 noncomputable abbrev smallEtalePullback (f : T ⟶ S) :
     S.Etale ⥤ T.Etale :=
-  MorphismProperty.Over.pullback @Etale ⊤ f
+  MorphismProperty.Over.pullback (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Base change is continuous for the small etale topologies. -/
@@ -49,8 +50,10 @@ set_option backward.isDefEq.respectTransparency false in
 instance smallEtalePullback_isContinuous (f : T ⟶ S) :
     Functor.IsContinuous (smallEtalePullback f) S.smallEtaleTopology
       T.smallEtaleTopology := by
-  have : PreservesFiniteLimits (smallEtalePullback f) :=
-    inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.pullback @Etale ⊤ f))
+  have : PreservesFiniteLimits (smallEtalePullback f) := by
+    change PreservesFiniteLimits
+      (MorphismProperty.Over.pullback (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ f)
+    infer_instance
   have : RepresentablyFlat (smallEtalePullback f) := flat_of_preservesFiniteLimits _
   rw [Functor.isContinuous_iff_coverPreserving]
   constructor
@@ -93,6 +96,7 @@ noncomputable def smallEtaleDirectImage (f : T ⟶ S) :
   (smallEtalePullback f).sheafPushforwardContinuous
     (Type v) S.smallEtaleTopology T.smallEtaleTopology
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Small etale base change presents a morphism of sites. -/
 @[stacks 021I]
 instance smallEtalePullback_isMorphismOfSites (f : T ⟶ S) :
@@ -100,8 +104,10 @@ instance smallEtalePullback_isMorphismOfSites (f : T ⟶ S) :
       (smallEtalePullback f) where
   toIsContinuous := smallEtalePullback_isContinuous f
   toRepresentablyFlat := by
-    have : PreservesFiniteLimits (smallEtalePullback f) :=
-      inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.pullback @Etale ⊤ f))
+    have : PreservesFiniteLimits (smallEtalePullback f) := by
+      change PreservesFiniteLimits
+        (MorphismProperty.Over.pullback (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ f)
+      infer_instance
     exact flat_of_preservesFiniteLimits _
 
 /-- Pullback of coefficient-valued sheaves on small etale sites is left adjoint to

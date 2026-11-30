@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Order.Group.Int
 public import Mathlib.Algebra.Order.Monoid.Prod
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.RingTheory.HahnSeries.Valuation
 public import Mathlib.RingTheory.Valuation.ValuationRing

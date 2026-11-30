@@ -49,7 +49,7 @@ theorem frechetNormalCone_eq_empty_of_not_mem {C : Set E} {x : E} (hx : x ∉ C)
 theorem zero_mem_frechetNormalCone_iff {C : Set E} {x : E} :
     (0 : StrongDual ℝ E) ∈ frechetNormalCone C x ↔ x ∈ C := by
   rw [mem_frechetNormalCone_iff]
-  simp only [ContinuousLinearMap.zero_apply]
+  simp only [zero_apply]
   exact ⟨fun h => h.1,fun hx => ⟨hx,fun ε hε => Filter.Eventually.of_forall
     (fun y _ => mul_nonneg hε.le (norm_nonneg _))⟩⟩
 

@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Constructors
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.Topology.Homeomorph.Defs
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Universal homeomorphisms of schemes
 

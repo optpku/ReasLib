@@ -9,7 +9,7 @@ module
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
 public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
-public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 

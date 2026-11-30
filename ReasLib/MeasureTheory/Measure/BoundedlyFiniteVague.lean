@@ -224,7 +224,9 @@ private theorem BoundedlyFiniteMeasure.existsCompactlySupportedNonnegative_eqOne
     ⟨g, hgK, hgsupp, -, hgIcc⟩
   refine ⟨(⟨g, hgsupp⟩ : C_c(E, ℝ)).nnrealPart, ?_, ?_⟩
   · intro x hx
-    simp [CompactlySupportedContinuousMap.nnrealPart_apply, hgK hx]
+    have hgx : g x = (1 : ℝ) := hgK hx
+    change Real.toNNReal (g x) = 1
+    rw [hgx, Real.toNNReal_one]
   · intro x
     exact Real.toNNReal_le_iff_le_coe.2 (hgIcc x).2
 
@@ -522,7 +524,7 @@ private theorem BoundedlyFiniteMeasure.isFiniteMeasure_compactPieceComap
   have hK := (K.isCompact n).measurableSet
   rw [Measure.comap_apply _ Subtype.val_injective
     (fun _ hs ↦ (MeasurableEmbedding.subtype_coe hK).measurableSet_image' hs)
-    _ MeasurableSet.univ, Set.image_univ, Subtype.range_coe_subtype, Set.setOf_mem_eq]
+    _ MeasurableSet.univ, Set.image_univ, Subtype.range_coe_subtype, ofPred_mem_eq]
   exact μ.lt_top_of_isBounded hK (K.isCompact n).isBounded
 
 /-- The finite measure on a compact exhaustion piece obtained by pulling back a boundedly
@@ -564,7 +566,7 @@ private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable 
     rw [SigmaCompactSpace_iff_exists_compact_covering]
     refine ⟨C, ?_, ?_⟩
     · intro m
-      simpa [C] using isCompact_setOf_finiteMeasure_le_of_compactSpace (↥K0) (m : NNReal)
+      simpa [C] using isCompact_setOfPred_finiteMeasure_le_of_compactSpace (↥K0) (m : NNReal)
     · ext ν
       constructor
       · intro _

@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.Martingale.Basic
+public import ReasLib.Probability.PMF.Uniform
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -21,7 +22,7 @@ abbrev State := Fin 3
 
 /-- The uniform probability measure on the three counterexample states. -/
 abbrev uniformMeasure : Measure State :=
-  (PMF.uniformOfFintype State).toMeasure
+  (PMF.uniformOnFintype State).toMeasure
 
 /-- The two-step process `X` with `X₀ = 0` and terminal values `-1`, `0`, and `1`. -/
 @[expose] def X : Fin 2 → State → ℝ
@@ -91,9 +92,9 @@ lemma integral_Y_one :
     ∫ ω, Y 1 ω ∂uniformMeasure = 0 := by
   -- Compute the expectation by averaging the three explicit values `-1`, `-1`, and `2`.
   rw [show uniformMeasure =
-      (PMF.uniformOfFintype State).toMeasure by rfl]
+      (PMF.uniformOnFintype State).toMeasure by rfl]
   rw [PMF.integral_eq_sum, Fin.sum_univ_three]
-  norm_num [PMF.uniformOfFintype_apply, State, ENNReal.toReal_inv, Y, X]
+  norm_num [PMF.uniformOnFintype_apply, State, ENNReal.toReal_inv, Y, X]
 
 /-- Conditioning `Y₁` on the initial sigma-algebra yields zero. -/
 lemma condExp_Y_one_zero :

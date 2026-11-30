@@ -1,12 +1,12 @@
 module
 
 public import Mathlib.Algebra.Order.Group.PosPart
-public import Mathlib.Data.Sign.Defs
+public import Mathlib.Basic.Sign.Defs
 public import Mathlib.Algebra.Order.Ring.Basic
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic.Abel
-public import Mathlib.Data.NNReal.Defs
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Tactic.Positivity
 
 @[expose] public section
@@ -88,9 +88,9 @@ private theorem signType_sign_coe_eq_real_sign (t : ℝ) :
     (((SignType.sign t : SignType) : ℝ)) = Real.sign t := by
   -- Compare the three scalar sign regimes directly.
   obtain hneg | rfl | hpos := lt_trichotomy t 0
-  · simp [Real.sign_of_neg hneg, SignType.sign, hneg, not_lt.mpr hneg.le]
+  · rw [_root_.sign_neg hneg, SignType.coe_neg_one, Real.sign_of_neg hneg]
   · simp [Real.sign_zero]
-  · simp [Real.sign_of_pos hpos, SignType.sign, hpos]
+  · rw [_root_.sign_pos hpos, SignType.coe_one, Real.sign_of_pos hpos]
 
 /-- For a nonnegative threshold `μ`, the magnitude of real soft thresholding is the
 positive-part radius `max (|t| - μ) 0`. -/

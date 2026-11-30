@@ -37,7 +37,7 @@ theorem gcd_isLeast_positiveLinearCombination
   simp_rw [← Int.gcd_dvd_iff]
   constructor
   · exact ⟨h_gcd_pos, dvd_refl (Int.gcd a b)⟩
-  · simp only [lowerBounds, Set.mem_setOf_eq, and_imp]
+  · simp only [lowerBounds, Set.mem_ofPred_eq, and_imp]
     exact fun n hn_pos hn_dvd ↦ Nat.le_of_dvd hn_pos hn_dvd
 
 /-- A pair of integers that are not both zero has nonzero integer-cast gcd. -/

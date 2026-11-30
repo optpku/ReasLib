@@ -23,7 +23,7 @@ open CategoryTheory TopologicalSpace
 
 noncomputable section
 
-universe u
+universe u v
 
 namespace SheafOfModules.ClosedSubset
 
@@ -47,11 +47,15 @@ abbrev structureMap :
   Subset.structureSheafHom 𝒪 (Z : Set X)
 
 /-- Restriction of module sheaves to a closed subspace. -/
-abbrev pullback : SheafOfModules 𝒪 ⥤ Modules 𝒪 Z :=
+abbrev pullback :
+    SheafOfModules.{u} (OpenSubset.Restriction.onSite 𝒪) ⥤
+      SheafOfModules.{u} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) :=
   Subset.pullback 𝒪 (Z : Set X)
 
 /-- Direct image of module sheaves from a closed subspace. -/
-noncomputable abbrev pushforward : Modules 𝒪 Z ⥤ SheafOfModules 𝒪 :=
+noncomputable abbrev pushforward :
+    SheafOfModules.{v} (OpenSubset.Restriction.onSite (ringSheaf 𝒪 Z)) ⥤
+      SheafOfModules.{v} (OpenSubset.Restriction.onSite 𝒪) :=
   Subset.pushforward 𝒪 (Z : Set X)
 
 end SheafOfModules.ClosedSubset

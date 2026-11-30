@@ -33,7 +33,9 @@ abbrev globalProEt (X : Scheme.{u}) : X.ProEt :=
   ProEt.mk (𝟙 X)
 
 /-- The identity object of the small pro-étale site is terminal. -/
-def globalProEt_isTerminal (X : Scheme.{u}) : IsTerminal (globalProEt X) :=
-  MorphismProperty.Over.mkIdTerminal @WeaklyEtale X
+def globalProEt_isTerminal (X : Scheme.{u}) : IsTerminal (globalProEt X) := by
+  letI : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+    ⟨fun Y => (inferInstance : WeaklyEtale (𝟙 Y))⟩
+  exact MorphismProperty.Over.mkIdTerminal @WeaklyEtale X
 
 end AlgebraicGeometry.Scheme.ProEt

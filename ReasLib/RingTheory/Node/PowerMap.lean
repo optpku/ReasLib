@@ -38,7 +38,7 @@ variable (k : Type u) [Field k]
 /-- The polynomial algebra homomorphism sending the nodal coordinates to their prescribed powers. -/
 def powerPolynomialMap (n m : ℕ+) :
     MvPolynomial (Fin 2) k →ₐ[k] Ring k :=
-  MvPolynomial.eval₂AlgHom k fun i ↦
+  aeval fun i ↦
     coordinate k i ^ if i = 0 then (n : ℕ) else (m : ℕ)
 
 /-- The polynomial power map evaluated on a coordinate variable. -/
@@ -76,12 +76,15 @@ def powerMap (n m : ℕ+) : Ring k →ₐ[k] Ring k :=
 /-- The nodal power map sends the first coordinate to its `n`-th power. -/
 theorem powerMap_apply_zero (n m : ℕ+) :
     powerMap k n m (coordinate k 0) = coordinate k 0 ^ (n : ℕ) := by
-  simp [powerMap, coordinate, powerPolynomialMap_X]
+  change powerPolynomialMap k n m (X (0 : Fin 2)) = _
+  rw [powerPolynomialMap_X] <;> rfl
 
 /-- The nodal power map sends the second coordinate to its `m`-th power. -/
 theorem powerMap_apply_one (n m : ℕ+) :
     powerMap k n m (coordinate k 1) = coordinate k 1 ^ (m : ℕ) := by
-  simp [powerMap, coordinate, powerPolynomialMap_X]
+  change powerPolynomialMap k n m (X (1 : Fin 2)) = _
+  simpa only [ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] using
+    (powerPolynomialMap_X k n m (1 : Fin 2))
 
 /-- The image of the nodal coordinate sum under the power map. -/
 theorem powerMap_apply_branchSum (n m : ℕ+) :
@@ -240,11 +243,11 @@ noncomputable instance genericFiber_moduleFinite (n m : ℕ+) :
   apply top_unique
   intro z hz
   clear hz
-  induction z using TensorProduct.induction_on with
-  | zero => exact P.zero_mem
-  | add z w hz hw => exact P.add_mem hz hw
-  | tmul b q =>
+  letI : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
+  refine TensorProduct.inductionOn (motive := fun x : GenericFiber k n m => x ∈ P) z ?_ ?_
+  · intro b q
     simpa only [hmul] using P.smul_mem q (hb b)
+  · exact fun _ _ hz hw => P.add_mem hz hw
 
 /-- The generic fibre is projective over the source fraction ring. -/
 noncomputable instance genericFiber_moduleProjective (n m : ℕ+) :

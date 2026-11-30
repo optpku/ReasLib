@@ -228,7 +228,7 @@ private lemma tendsto_restrictedIntegral_of_tendsto_L1
       exact eLpNorm_mono_measure (fun ω ↦ f n ω - g ω) Measure.restrict_le_self
   -- Proof comment: after transferring the `L¹` convergence to `μ.restrict s`, continuity of the
   -- integral on `L¹` yields convergence of the restricted integrals.
-  exact tendsto_integral_of_L1' g hg.restrict.aestronglyMeasurable
+  exact tendsto_integral_of_L1' g
     (Filter.Eventually.of_forall fun n ↦ (hfi n).restrict) hL1_restrict
 
 /-- the dyadic stopped slices at a fixed deterministic time converge in
@@ -391,7 +391,7 @@ private lemma martingale_stoppedProcess_of_martingale_of_countableRangeStoppingT
   have hCover : Set.univ = ⋃ i ∈ Set.range τs, {ω : Ω | τs ω = i} := by
     ext ω
     simp only [Set.mem_univ, Set.mem_range, Set.iUnion_exists, Set.iUnion_iUnion_eq',
-      Set.mem_iUnion, Set.mem_setOf_eq, exists_apply_eq_apply']
+      Set.mem_iUnion, Set.mem_ofPred_eq, exists_apply_eq_apply']
   have hStoppedEq :
       μ[stoppedValue X τt | ℱ s] =ᵐ[μ] stoppedValue X τs := by
     -- Proof comment: instead of rewriting the stopping-time sigma-algebra globally, split

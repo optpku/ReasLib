@@ -187,8 +187,15 @@ theorem predecomposeAlgHom_apply (a : A) :
       DirectSum.lmap (fun i ↦ componentMap 𝒜 J i) := by
     apply DirectSum.linearMap_ext
     intro i
-    ext x
-    simp [directSumAlgHom, DirectSum.toAlgebra, DirectSum.lof_eq_of]
+    apply LinearMap.ext
+    intro x
+    change DirectSum.toModule R ι (⨁ k, grading 𝒜 J k)
+        (fun k ↦ (DirectSum.lof R ι (fun j ↦ grading 𝒜 J j) k).comp
+          (componentMap 𝒜 J k))
+        (DirectSum.lof R ι (fun k ↦ 𝒜 k) i x) =
+      DirectSum.lmap (fun k ↦ componentMap 𝒜 J k)
+        (DirectSum.lof R ι (fun k ↦ 𝒜 k) i x)
+    rw [DirectSum.toModule_lof, DirectSum.lmap_lof, LinearMap.comp_apply]
   exact DFunLike.congr_fun h (DirectSum.decompose 𝒜 a)
 
 /-- A homogeneous source element maps under the quotient predecomposition to
@@ -242,12 +249,12 @@ theorem decomposeAlgHom_right_inv (hJ : J.IsHomogeneous 𝒜) :
     (DirectSum.coeAlgHom (grading 𝒜 J)).comp (decomposeAlgHom 𝒜 J hJ) =
       AlgHom.id R (A ⧸ J) := by
   apply Ideal.Quotient.algHom_ext
+  rw [AlgHom.comp_assoc, decomposeAlgHom_comp_mk]
   apply (AlgHom.cancel_right (f := (DirectSum.decomposeAlgEquiv 𝒜).symm.toAlgHom)
     (DirectSum.decomposeAlgEquiv 𝒜).symm.surjective).mp
   apply DirectSum.algHom_ext
   intro i x
-  simp [AlgHom.comp_apply, decomposeAlgHom, predecomposeAlgHom_apply,
-    predecompose_eq_of_mem 𝒜 J x.2]
+  simp [AlgHom.comp_apply, predecomposeAlgHom_apply, predecompose_eq_of_mem 𝒜 J x.2]
 
 /-- The descended quotient decomposition sends each quotient homogeneous
 element to its matching direct-sum generator. -/

@@ -423,7 +423,7 @@ private lemma partialSum_memLp_two_of_memLp_two
   -- Proof comment: expand the chapter partial sum as a finite sum and use stability of `MemLp`
   -- under finite addition.
   change MemLp (fun ω ↦ ∑ i ∈ Finset.range n, Y i ω) 2 P
-  exact memLp_finset_sum (Finset.range n) fun i _ ↦ hY_memLp i
+  exact memLp_finsetSum (Finset.range n) fun i _ ↦ hY_memLp i
 
 /-- Centered summands give centered finite partial sums. -/
 private lemma partialSum_mean_zero_of_mean_zero
@@ -435,7 +435,7 @@ private lemma partialSum_mean_zero_of_mean_zero
   -- Proof comment: integrate the finite-sum presentation termwise and use the centeredness of
   -- each summand.
   change ∫ ω, ∑ i ∈ Finset.range n, Y i ω ∂P = 0
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · exact Finset.sum_eq_zero fun i _ ↦ hY_centered i
   · intro i _
     exact (hY_memLp i).integrable (by norm_num)
@@ -748,7 +748,7 @@ private lemma integral_dyadicScaleEnergy_eq_blockVarianceMass
               ∫ ω,
                 ∑ q ∈ Finset.range (2 ^ (m + 1 - j)),
                   (blockIncrement Y (2 ^ (m + 1) + q * 2 ^ j) (2 ^ j) ω) ^ 2 ∂P = _
-            rw [integral_finset_sum]
+            rw [integral_finsetSum]
             intro q hq
             exact
               (blockIncrement_memLp_two_of_memLp_two P Y hY_memLp
@@ -793,7 +793,7 @@ private lemma integral_totalDyadicScaleEnergy_eq_scaleCount_mul_blockVarianceMas
   -- Proof comment: every scale has the same expected energy, so summing over the `m + 2`
   -- admissible scales contributes a scalar factor of `m + 2`.
   dsimp [totalDyadicScaleEnergy]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · calc
       ∑ j ∈ Finset.range (m + 2), ∫ ω, dyadicScaleEnergy Y m j ω ∂P
         =
@@ -815,7 +815,7 @@ private lemma integral_totalDyadicScaleEnergy_eq_scaleCount_mul_blockVarianceMas
           (fun ω ↦
             ∑ q ∈ Finset.range (2 ^ (m + 1 - j)),
               (blockIncrement Y (2 ^ (m + 1) + q * 2 ^ j) (2 ^ j) ω) ^ 2) P from by
-        refine integrable_finset_sum _ ?_
+        refine integrable_finsetSum _ ?_
         intro q hq
         exact
           (blockIncrement_memLp_two_of_memLp_two P Y hY_memLp
@@ -852,7 +852,7 @@ private lemma blockIncrement_sq_le_totalDyadicScaleEnergy
   have hcover_sum : (L.map fun j ↦ 2 ^ j).sum = d := by
     change ((d.bitIndices.reverse).map fun j ↦ 2 ^ j).sum = d
     rw [List.map_reverse, List.sum_reverse]
-    exact Nat.twoPowSum_bitIndices d
+    exact Nat.sum_map_two_pow_bitIndices d
   have hpieces_sum : pieces.sum = blockIncrement Y (2 ^ (m + 1)) d ω := by
     simpa [pieces, hcover_sum] using
       (pieceIncrements_sum_eq_blockIncrement Y ω L (2 ^ (m + 1)))
@@ -998,10 +998,10 @@ private lemma integralAbs_le_sqrt_variance_of_meanZero
     ∫ ω, |B ω| ∂P ≤ Real.sqrt (Var[B; P]) := by
   have hcompare : eLpNorm B 1 P ≤ eLpNorm B 2 P :=
     MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le
-      (show (1 : ℝ≥0∞) ≤ 2 by norm_num) hB_memLp.aestronglyMeasurable
+      (show (1 : ℝ≥0∞) ≤ 2 by norm_num)
   -- Proof comment: rewrite the `p = 1` and `p = 2` seminorms as the textbook `L¹` integral and
   -- the centered second-moment square root.
-  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm,
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hB_memLp.aestronglyMeasurable,
     ← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm
       (hB_memLp.integrable (by norm_num))] at hcompare
   have htwo :
@@ -1165,7 +1165,7 @@ private lemma ae_summable_abs_dyadicAnchors
     exact hAnchorSummable.tsum_ofReal_ne_top
   refine
     (MeasureTheory.ae_lt_top'
-      (AEMeasurable.ennreal_tsum hMeas) hSeriesLintegral_ne_top).mono ?_
+      (AEMeasurable.tsum hMeas) hSeriesLintegral_ne_top).mono ?_
   intro ω hω
   have hω_ne_top :
       (∑' m : ℕ, ENNReal.ofReal |dyadicAnchorIncrement Y m ω|) ≠ ⊤ := hω.ne
@@ -1211,7 +1211,7 @@ private lemma measureReal_dyadicBlockBadEvent_le_weightedBlockVariance
   let F : Ω → ℝ := fun ω ↦ (m + 2 : ℝ) * totalDyadicScaleEnergy Y m ω
   have hEnergyInt : Integrable (totalDyadicScaleEnergy Y m) P := by
     change Integrable (fun ω ↦ ∑ j ∈ Finset.range (m + 2), dyadicScaleEnergy Y m j ω) P
-    refine integrable_finset_sum _ ?_
+    refine integrable_finsetSum _ ?_
     intro j hj
     change Integrable
       (fun ω ↦ ∑ q ∈ Finset.range (2 ^ (m + 1 - j)),
@@ -1221,7 +1221,7 @@ private lemma measureReal_dyadicBlockBadEvent_le_weightedBlockVariance
           (fun ω ↦
             ∑ q ∈ Finset.range (2 ^ (m + 1 - j)),
               (blockIncrement Y (2 ^ (m + 1) + q * 2 ^ j) (2 ^ j) ω) ^ 2) P from by
-        refine integrable_finset_sum _ ?_
+        refine integrable_finsetSum _ ?_
         intro q hq
         exact
           (blockIncrement_memLp_two_of_memLp_two P Y hY_memLp

@@ -366,7 +366,7 @@ private theorem unitDirectionQuadraticModel_subLe
       have hinner_le' : |inner ℝ u e| ≤ 1 * ‖u‖ := by
         simpa using hinner_le
       dsimp [t]
-      rw [if_neg hu, abs_div, abs_of_nonneg (norm_nonneg _)]
+      rw [ite_eq_right hu, abs_div, abs_of_nonneg (norm_nonneg _)]
       exact (div_le_iff₀ hnorm_pos).2 hinner_le'
   have hcoeff_nonneg : 0 ≤ 1 - t ^ (2 : ℕ) := by
     have ht_sq : t ^ (2 : ℕ) ≤ 1 := by
@@ -384,7 +384,7 @@ private theorem unitDirectionQuadraticModel_subLe
     · simp [t, hu]
     · have hnorm0 : ‖u‖ ≠ 0 := hu
       dsimp [t]
-      rw [if_neg hu]
+      rw [ite_eq_right hu]
       field_simp [pow_two, hnorm0]
       ring
   have hv_test :
@@ -667,8 +667,10 @@ omit [CompleteSpace E]
 /-- The centered cubic power function `d₃(x) = (1 / 3) * ‖x‖³`,
 realized as `powerDistance (3 : ℝ) 0`, lies in `C22[2]`. -/
 public theorem powerDistance_three_zero_mem_C22 :
-    powerDistance (3 : ℝ) (0 : E) ∈ C22[(2 : NNReal)] := by
-  simpa using powerDistance_three_mem_C22 (0 : E)
+    powerDistance (3 : ℝ) (0 : E) ∈
+      Set.ofPred (HasLipschitzContinuousHessian (2 : NNReal)) := by
+  change HasLipschitzContinuousHessian (2 : NNReal) (powerDistance (3 : ℝ) (0 : E))
+  exact powerDistance_three_mem_C22 (0 : E)
 
 end
 

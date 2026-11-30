@@ -12,6 +12,7 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.LinearAlgebra.Matrix.Unique
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # Centrality transfer and tensor product simplicity
@@ -125,8 +126,9 @@ theorem isSimpleRing_tensorProduct_of_finite_central_left_factor
   letI : Algebra.IsCentral k K := Algebra.IsCentral.of_matrix (k := k) n K
   have hTensor : IsSimpleRing (K ⊗[k] A') :=
     IsSimpleRing.tensorProduct_of_central_division_right (k := k) (A' := A')
-  have hMatrix : IsSimpleRing (Matrix (Fin n) (Fin n) (K ⊗[k] A')) :=
-    IsSimpleRing.matrix (Fin n) (K ⊗[k] A')
+  have hMatrix : IsSimpleRing (Matrix (Fin n) (Fin n) (K ⊗[k] A')) := by
+    letI := hTensor
+    exact IsSimpleRing.matrix (Fin n) (K ⊗[k] A')
   -- Transport simplicity back along the canonical tensor/matrix identification.
   exact IsSimpleRing.of_ringEquiv
     (CSA.tensorProductMatrixEquiv (k := k) (A := A) (A' := A') e).symm.toRingEquiv

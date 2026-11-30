@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Data.ENat.Basic
 public import Mathlib.Tactic.CrossRefAttribute
+import Mathlib.Data.ENat.Monoid
 
 /-!
 # Elementary extended-natural order bridges
@@ -31,6 +32,6 @@ theorem coe_le_sub_one_of_succ_le {a : ℕ} {b : ℕ∞}
 /-- Adding one to an extended natural is always at least one. -/
 @[stacks 00N0 "extended-natural unit lower bound"]
 theorem one_le_add_one (a : ℕ∞) : (1 : ℕ∞) ≤ a + 1 := by
-  exact self_le_add_left 1 a
+  simpa [add_comm] using (le_self_add : (1 : ℕ∞) ≤ 1 + a)
 
 end ENat

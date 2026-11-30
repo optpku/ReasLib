@@ -38,7 +38,7 @@ geometric point. -/
 def spacesSectionsDiagram (xbar : GeometricPoint X)
     (F' : (spacesEtaleSite X)ᵒᵖ ⥤ Type (u + 1)) :
     (EtaleNeighborhood xbar)ᵒᵖ ⥤ Type (u + 1) :=
-  (CategoryOfElements.π (etaleLiftFunctor xbar)).op ⋙ F'
+  (Functor.Elements.π (etaleLiftFunctor xbar)).op ⋙ F'
 
 /-- The colimit of a spaces-étale presheaf over all étale neighborhoods of a geometric point. -/
 def spacesEtaleStalk (xbar : GeometricPoint X)

@@ -48,7 +48,7 @@ def grading (e : ℕ+) (n : ℕ) :
 
 /-- Evaluation at the origin as an algebra homomorphism from the polynomial ring. -/
 def zeroEval : MvPolynomial σ k →ₐ[k] k :=
-  MvPolynomial.eval₂AlgHom k (fun _ : σ => (0 : k))
+  aeval (fun _ : σ => (0 : k))
 
 /-- The constant-polynomial embedding into the degree-zero quotient piece. -/
 def baseToDegreeZero (e : ℕ+) : k →ₗ[k] grading (σ := σ) (k := k) e 0 :=

@@ -44,8 +44,10 @@ variable (s : Spec ((Spec (CommRingCat.of R)).residueField (IsLocalRing.closedPo
   f.fiber (IsLocalRing.closedPoint R))
 variable (h_section : s ≫ f.fiberToSpecResidueField (IsLocalRing.closedPoint R) = 𝟙 _)
 variable (h_smooth : (f.fiberToSpecResidueField (IsLocalRing.closedPoint R)).SmoothAt
-  (s (IsLocalRing.closedPoint
-    ((Spec (CommRingCat.of R)).residueField (IsLocalRing.closedPoint R)))))
+  (s (by
+    let closedPoint (Y : Scheme.{u}) (y : Y) : Spec (Y.residueField y) :=
+      IsLocalRing.closedPoint (Y.residueField y)
+    exact closedPoint (Spec (CommRingCat.of R)) (IsLocalRing.closedPoint R))))
 
 end
 

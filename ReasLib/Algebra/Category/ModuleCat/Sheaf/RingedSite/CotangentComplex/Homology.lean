@@ -26,7 +26,7 @@ open CategoryTheory.Limits
 open AlgebraicTopology
 open HomologicalComplex
 open Opposite
-open PresheafOfModules.DifferentialsConstruction
+open PresheafOfModulesOfCommRing.DifferentialsConstruction
 open SheafOfModules.RingedSite
 open scoped Simplicial
 open scoped IteratedEndofunctor

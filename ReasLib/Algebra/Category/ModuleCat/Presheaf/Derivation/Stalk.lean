@@ -32,7 +32,7 @@ variable {X : TopCat.{u}}
 variable {S R : X.Presheaf CommRingCat.{u}}
 variable {M : PresheafOfModules
   (CategoryTheory.Presheaf.ringPresheafOfComm R)}
-variable {φ : S ⟶ R} (D : M.Derivation' φ) (x : X)
+variable {φ : S ⟶ R} (D : PresheafOfModulesOfCommRing.Derivation' M φ) (x : X)
 
 /-- The map from the additive group of one neighborhood section ring to the stalk of the target
 module, obtained by applying the derivation and then taking its germ. -/

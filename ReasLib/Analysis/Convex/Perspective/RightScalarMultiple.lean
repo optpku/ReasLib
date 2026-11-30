@@ -43,14 +43,14 @@ private lemma convexFunctionOn_perspective_h {n : Nat} {f : (Fin n → Real) →
     by_contra hp0
     have htop : (⊤ : EReal) ≤ (p.2 : EReal) := by
       have hp'' := hp'
-      rw [if_neg hp0] at hp''
+      rw [ite_eq_right hp0] at hp''
       exact hp''
     exact (not_top_le_coe p.2) htop
   have hq0 : q.1 0 = (1 : Real) := by
     by_contra hq0
     have htop : (⊤ : EReal) ≤ (q.2 : EReal) := by
       have hq'' := hq'
-      rw [if_neg hq0] at hq''
+      rw [ite_eq_right hq0] at hq''
       exact hq''
     exact (not_top_le_coe q.2) htop
   have hp_f : f (fun i => p.1 i.succ) ≤ (p.2 : EReal) := by
@@ -89,7 +89,7 @@ private lemma convexFunctionOn_perspective_h {n : Nat} {f : (Fin n → Real) →
           f (fun i => (a • p + b • q).1 i.succ)
         else
           (⊤ : EReal)) ≤ (a • p + b • q).2 := by
-    simpa only [hy0, if_true, hy_succ, Prod.snd_add, Prod.smul_snd, smul_eq_mul] using hcomb_le
+    simpa only [hy0, ite_true, hy_succ, Prod.snd_add, Prod.smul_snd, smul_eq_mul] using hcomb_le
   exact
     (mem_epigraph_univ_iff
       (f := fun y => if y 0 = (1 : Real) then f (fun i => y i.succ) else (⊤ : EReal))).2 hle

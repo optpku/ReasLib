@@ -50,7 +50,7 @@ theorem mem_feasibleSet_iff
         ∀ j : Fin n, x j = 0 ∨ x j = 1 := by
   -- Read the stacked mixed-`0,1` constraints rowwise and discard the redundant upper-bound
   -- block when passing back to the source-facing formulation.
-  rw [feasibleSet, Set.mem_setOf_eq]
+  rw [feasibleSet, Set.mem_ofPred_eq]
   rw [(toMixedIntegerLinearProgram c A b).mem_mixedZeroOneFeasibleSet_iff (x, fun i ↦ Fin.elim0 i)]
   constructor
   · rintro ⟨hineq, hx_binary, _⟩
@@ -190,7 +190,7 @@ theorem toMixedIntegerLinearProgram_isMixedZeroOne
   subst y
   have hsource : x ∈ feasibleSet c A b :=
     mem_toMixedIntegerLinearProgram_feasibleSet_iff.mp hxy
-  rw [feasibleSet, Set.mem_setOf_eq] at hsource
+  rw [feasibleSet, Set.mem_ofPred_eq] at hsource
   exact hsource
 
 /-- The attained-value set agrees with the objective-value set of the corresponding

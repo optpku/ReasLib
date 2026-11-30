@@ -39,7 +39,7 @@ noncomputable def ord (x : Kˣ) : ℤ :=
 /-- The algebra map sends nonzerodivisors of `A` canonically to units of `K`. -/
 noncomputable def mapNonzero : A⁰ →* Kˣ :=
   (nonZeroDivisorsEquivUnits : K⁰ ≃* Kˣ).toMonoidHom.comp <|
-    ((algebraMap A K).toMonoidHom.restrict A⁰).codRestrict K⁰ fun a ↦
+    ((algebraMap A K).toMonoidHom.domRestrict A⁰).codRestrict K⁰ fun a ↦
       map_mem_nonZeroDivisors (algebraMap A K) (IsFractionRing.injective A K) a.property
 
 /-- The signed valuation-zero ratio whose residue is the tame symbol. -/

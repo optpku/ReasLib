@@ -77,7 +77,7 @@ theorem IsMinOn.inner_gradient_eq_zero_of_mem_affine_direction
   have hderiv :
       (fderiv ℝ f x : E →L[ℝ] ℝ) v = 0 := by
     exact
-      hmin.localize.hasFDerivWithinAt_eq_zero
+      hmin.isLocalMinOn.hasFDerivWithinAt_eq_zero
         hf.hasFDerivAt.hasFDerivWithinAt hv_pos hnegv_pos
   simpa only [hf.hasGradientAt.fderiv_apply] using hderiv
 

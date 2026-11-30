@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import Mathlib.CategoryTheory.Sites.Pullback
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The lisse-étale site of a scheme
 

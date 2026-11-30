@@ -20,7 +20,9 @@ abbrev twoFactorFamily (A : Type u) (B : Type v) : Bool → Type (max u v) :=
 instance (priority := 50) twoFactorFamilyMonoid
     (A : Type u) (B : Type v) [Monoid A] [Monoid B] (b : Bool) :
     Monoid (twoFactorFamily A B b) := by
-  cases b <;> dsimp [twoFactorFamily] <;> infer_instance
+  cases b with
+  | false => exact (ULift.monoid : Monoid (ULift.{max u v} A))
+  | true => exact (ULift.monoid : Monoid (ULift.{max u v} B))
 
 /-- Each member of the two-factor family inherits the group structure of its lifted factor,
 with the inherited family monoid as its monoid parent. -/

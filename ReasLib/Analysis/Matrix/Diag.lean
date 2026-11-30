@@ -3,8 +3,8 @@ module
 public import ReasLib.Order.Rearrangement
 public import Mathlib.Tactic.Linarith
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Real.Star
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -73,7 +73,7 @@ public theorem rectangularDiagonal_gram {m n : ℕ}
       rw [Fintype.sum_eq_single ii]
       · -- On the diagonal, the surviving term is the square of the corresponding diagonal entry.
         have hmin : i.1 < min m n := Nat.lt_min.mpr ⟨hi, i.2⟩
-        rw [Matrix.diagonal_apply, if_pos rfl]
+        rw [Matrix.diagonal_apply, ite_eq_left rfl]
         simpa [hmin, pow_two, rectangularDiagonal, ii]
       · intro k hk
         -- Away from the matching row index, the summand is zero.
@@ -96,7 +96,7 @@ public theorem rectangularDiagonal_gram {m n : ℕ}
       have hmin : ¬ i.1 < min m n := by
         intro h
         exact hi (Nat.lt_of_lt_of_le h (Nat.min_le_left _ _))
-      rw [Matrix.diagonal_apply, if_pos rfl]
+      rw [Matrix.diagonal_apply, ite_eq_left rfl]
       simpa [hmin] using hsum
   · rw [Matrix.diagonal_apply]
     have hmul : (((rectangularDiagonal (m := m) (n := n) x)ᴴ * rectangularDiagonal (m := m) (n := n) x) i j) = 0 := by
@@ -129,7 +129,7 @@ public theorem rectangularDiagonal_gram {m n : ℕ}
           intro k
           simp [rectangularDiagonal, hk' k]
         simpa using hsum
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
     exact hmul
 
 /-- A real `m × n` matrix is generalized diagonal when every entry outside the

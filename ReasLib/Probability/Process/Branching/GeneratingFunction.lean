@@ -96,7 +96,7 @@ private lemma rowSequence_comap_le_offspringRowSpace
       offspringRowSpace (Ω := Ω) Y n := by
   have hrow_meas :
       Measurable[offspringRowSpace Y n] (fun ω ↦ fun i : ℕ ↦ Y n i ω) := by
-    refine @measurable_pi_lambda Ω ℕ (fun _ ↦ ℕ)
+    refine @Measurable.of_eval Ω ℕ (fun _ ↦ ℕ)
       (offspringRowSpace Y n) (fun _ ↦ inferInstance) _ fun i ↦ ?_
     exact measurable_iff_comap_le.mpr <|
       le_iSup_of_le (n, i) <| le_iSup_of_le (by simp) le_rfl

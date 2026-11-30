@@ -85,7 +85,7 @@ private noncomputable def idealSectionOfDifference (h_comm : h ≫ π1 = π2) (U
     (a : 𝒪1.obj.obj U) (b : 𝒪2.obj.obj U)
     (hb : (π2.hom.app U).hom b = (π1.hom.app U).hom a) :
     (KernelIdeal.sheaf π1).val.obj U :=
-  (KernelIdeal.sectionsIso π1 U).inv
+  ModuleCat.Hom.hom (KernelIdeal.sectionsIso π1 U).inv
     ⟨a - (h.hom.app U).hom b, by
       change (π1.hom.app U).hom (a - (h.hom.app U).hom b) = 0
       have hU : (π1.hom.app U).hom ((h.hom.app U).hom b) = (π2.hom.app U).hom b :=
@@ -99,7 +99,7 @@ noncomputable def actionOnKernel (h_comm : h ≫ π1 = π2) (k : E₂.kernel ⟶
     (pushoutUnderlying E₂ k).obj.obj U :=
   let aO : (forget₂ CommRingCat.{max u v} RingCat.{max u v}).obj (𝒪.obj.obj U) :=
     (π1.hom.app U).hom a
-  let xAct := CategoryTheory.ConcreteCategory.hom ((K1.val.obj U).smul aO) x
+  let xAct := AddCommGrpCat.Hom.hom ((K1.val.obj U).smul aO).asHom x
   ((InducedCategory.Hom.hom (pushoutInrSheaf E₂ k)).app U) xAct
 
 /-- Type-valued underlying presheaf of the abelian pushout. -/

@@ -5,7 +5,7 @@ Authors: Yuxuan Wu, Chenyi Li
 -/
 module
 public import Mathlib.Algebra.Order.Ring.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Abel

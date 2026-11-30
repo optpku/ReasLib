@@ -51,14 +51,14 @@ lemma gramSchmidtChangeMatrix_blockTriangular (w : ι → E) :
   -- An entry below the diagonal reaches the zero branch of the definition.
   intro i j hji
   change j < i at hji
-  rw [gramSchmidtChangeMatrix, if_neg hji.ne', if_neg (not_lt.mpr hji.le)]
+  rw [gramSchmidtChangeMatrix, ite_eq_right hji.ne', ite_eq_right (not_lt.mpr hji.le)]
 
 /-- The Gram-Schmidt change
 matrix has determinant one. -/
 lemma gramSchmidtChangeMatrix_det (w : ι → E) :
     (gramSchmidtChangeMatrix w).det = 1 := by
   -- Evaluate the determinant of the unit upper-triangular matrix on its diagonal.
-  rw [Matrix.det_of_upperTriangular (gramSchmidtChangeMatrix_blockTriangular w)]
+  rw [Matrix.det_of_isUpperTriangular (gramSchmidtChangeMatrix_blockTriangular w)]
   simp [gramSchmidtChangeMatrix_apply_self]
 
 /-- Multiplication by the
@@ -168,8 +168,14 @@ lemma det_gram_finIic_eq_prod_norm_sq {n : ℕ} (C : Basis (Fin n) ℝ E) (j : F
   calc
     (Matrix.gram ℝ (C ∘ ((↑) : Set.Iic j → Fin n))).det =
         ∏ i : Set.Iic j,
-          ‖gramSchmidt ℝ (C ∘ ((↑) : Set.Iic j → Fin n)) i‖ ^ 2 :=
-      det_gram_eq_prod_norm_sq _
+          ‖gramSchmidt ℝ (C ∘ ((↑) : Set.Iic j → Fin n)) i‖ ^ 2 := by
+      have hdet := det_gram_eq_prod_norm_sq (ι := Set.Iic j) (E := E)
+        (C ∘ ((↑) : Set.Iic j → Fin n))
+      refine Eq.trans ?_ hdet
+      apply congrArg (fun decEq : DecidableEq (Set.Iic j) =>
+        @Matrix.det (Set.Iic j) decEq inferInstance ℝ inferInstance
+          (Matrix.gram ℝ (C ∘ ((↑) : Set.Iic j → Fin n))))
+      exact Subsingleton.elim _ _
     _ = ∏ i : Set.Iic j, ‖gramSchmidt ℝ C i.1‖ ^ 2 := by
       apply Finset.prod_congr rfl
       intro i hi

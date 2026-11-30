@@ -130,14 +130,14 @@ lemma maxSquareObjective_spec
     refine ⟨Fintype.card (Option (ZMod N)),
       fun j ↦ a (e.symm j) - a (e.symm i), fun _ ↦ 0, ?_⟩
     ext z
-    simp only [cells, Set.mem_setOf_eq, inner_sub_left, sub_nonpos]
+    simp only [cells, Set.mem_ofPred_eq, inner_sub_left, sub_nonpos]
   have cells_cover (z : E) : ∃ i, z ∈ cells i := by
     -- Choose a form attaining the finite maximum and use its maximizing
     -- inequality as the cell-membership certificate.
     obtain ⟨r, _, maximum_eq⟩ := Finset.exists_mem_eq_sup'
       (s := Finset.univ) indices_nonempty (fun i ↦ inner ℝ (a i) z)
     refine ⟨e r, ?_⟩
-    dsimp only [cells, Set.mem_setOf_eq]
+    dsimp only [cells, Set.mem_ofPred_eq]
     intro j
     have competitor_le := Finset.le_sup'
       (fun i : Option (ZMod N) ↦ inner ℝ (a i) z)
@@ -151,7 +151,7 @@ lemma maxSquareObjective_spec
     -- supplies the reverse finite-maximum bound.
     apply le_antisymm
     · dsimp only [h]
-      dsimp only [cells, Set.mem_setOf_eq] at hz
+      dsimp only [cells, Set.mem_ofPred_eq] at hz
       apply Finset.sup'_le
       intro r _
       simpa only [Equiv.symm_apply_apply] using hz (e r)

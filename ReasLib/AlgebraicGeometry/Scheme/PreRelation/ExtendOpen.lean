@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Extending an étale relation along an open immersion
 

@@ -53,9 +53,9 @@ theorem of_linearEquiv [IsLocalRing R] {N : Type w} [AddCommGroup N] [Module R N
   have hlengths : Ideal.regularSequenceLengths (IsLocalRing.maximalIdeal R) M =
       Ideal.regularSequenceLengths (IsLocalRing.maximalIdeal R) N := by
     ext d
-    simp only [Ideal.regularSequenceLengths, Set.mem_setOf_eq, e.isRegular_congr]
+    simp only [Ideal.regularSequenceLengths, Set.mem_ofPred_eq, e.isRegular_congr]
   have hdepth : moduleDepth R M = moduleDepth R N := by
-    simp only [moduleDepth, Ideal.depth, if_neg hM, if_neg hN, hlengths]
+    simp only [moduleDepth, Ideal.depth, ite_eq_right hM, ite_eq_right hN, hlengths]
   refine { supportDim_eq_moduleDepth := ?_ }
   calc
     Module.supportDim R N = Module.supportDim R M := (Module.supportDim_eq_of_equiv e).symm
@@ -73,7 +73,7 @@ theorem of_supportDim_eq_zero [IsLocalRing R] [Module.Finite R M]
   have hM := (Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
     (IsLocalRing.maximalIdeal_le_jacobson (Module.annihilator R M))).symm
   have hdepth : moduleDepth R M = 0 := by
-    simp only [moduleDepth, Ideal.depth, if_neg hM]
+    simp only [moduleDepth, Ideal.depth, ite_eq_right hM]
     apply le_antisymm
     · change sSup (Ideal.regularSequenceLengths (IsLocalRing.maximalIdeal R) M) ≤ 0
       refine sSup_le ?_
@@ -179,7 +179,7 @@ private theorem moduleDepth_eq_of_ringEquiv
         by simpa using hd⟩
       rw [← Ideal.map_ofList, ← IsLocalRing.map_ringEquiv_maximalIdeal f.symm]
       exact Ideal.map_mono hI
-  simp only [moduleDepth, Ideal.depth, if_neg hM, if_neg hN, hlengths]
+  simp only [moduleDepth, Ideal.depth, ite_eq_right hM, ite_eq_right hN, hlengths]
 
 /-- A locally Cohen-Macaulay module has full support. -/
 theorem support_eq_univ (h : Module.LocallyCohenMacaulay R M) :

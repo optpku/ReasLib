@@ -61,7 +61,7 @@ public theorem uniformIntegrable_stoppedValue
     μ[ℱ.limitProcess X μ | hτ.measurableSpace] ω = stoppedValue X τ ω
   have hs_univ : Set.univ = ⋃ n : ℕ, s n := by
     ext ω
-    simp only [s, Set.mem_univ, Set.mem_iUnion, Set.mem_setOf_eq, true_iff]
+    simp only [s, Set.mem_univ, Set.mem_iUnion, Set.mem_ofPred_eq, true_iff]
     rcases ENat.ne_top_iff_exists.1 (hτ_fin ω) with ⟨n, hn⟩
     exact ⟨n, by simpa using hn.symm⟩
   have hp_univ : ∀ᵐ ω ∂μ.restrict Set.univ, p ω := by

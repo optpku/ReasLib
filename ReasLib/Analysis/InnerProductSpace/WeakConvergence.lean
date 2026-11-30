@@ -86,7 +86,7 @@ public theorem weakSeqTendsto_iff {f : ℕ → H} {fStar : H} :
 /-- Transporting a vector to the weak topology preserves evaluation by a continuous
 linear functional. -/
 private lemma dual_apply_toWeakSpace (ℓ : StrongDual ℝ H) (x : H) :
-    ℓ (toWeakSpace ℝ H x) = ℓ x := rfl
+    ((topDualPairing ℝ H).flip (toWeakSpace ℝ H x)) ℓ = ℓ x := rfl
 
 /-- A sequence converges weakly to `fStar` if and only if every continuous linear
 functional `ℓ` maps it to a scalar sequence converging to `ℓ fStar`. -/
@@ -97,8 +97,7 @@ public theorem weakSeqTendsto_iff_forall_dual_apply_tendsto {f : ℕ → H} {fSt
       (fun (x : WeakSpace ℝ H) (ℓ : StrongDual ℝ H) ↦ (topDualPairing ℝ H).flip x ℓ) :=
     ⟨rfl⟩
   rw [weakSeqTendsto_iff, hInducing.tendsto_nhds_iff, tendsto_pi_nhds]
-  simp only [Function.comp_apply, LinearMap.flip_apply, topDualPairing_apply,
-    dual_apply_toWeakSpace]
+  simp only [Function.comp_apply, dual_apply_toWeakSpace]
 
 /-- A sequence that converges in norm to `fStar` in a real inner product space
 also converges weakly to `fStar`. -/
@@ -192,8 +191,7 @@ public theorem weakConvergence_iff_forall_tendsto_inner_right (ξ : A → H) (x 
       (fun (y : WeakSpace ℝ H) (ℓ : StrongDual ℝ H) ↦ (topDualPairing ℝ H).flip y ℓ) :=
     ⟨rfl⟩
   rw [hInducing.tendsto_nhds_iff, tendsto_pi_nhds]
-  simp only [Function.comp_apply, LinearMap.flip_apply, topDualPairing_apply,
-    dual_apply_toWeakSpace]
+  simp only [Function.comp_apply, dual_apply_toWeakSpace]
 
 omit [CompleteSpace H] in
 /-- For a nonzero normal `u`, the distance from `ξ a` to the hyperplane through `x` with

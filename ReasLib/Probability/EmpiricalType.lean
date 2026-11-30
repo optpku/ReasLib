@@ -36,7 +36,7 @@ private theorem multinomialCount_encoded_eq_empiricalCount [Fintype S] [Decidabl
           change (Finset.univ.filter fun j : Fin n ↦ Fintype.equivFin S (y j) = i).card = _
           congr 1
           ext j
-          simp [(Fintype.equivFin S).apply_eq_iff_eq_symm_apply]
+          simp [← (Fintype.equivFin S).eq_symm_apply]
     _ = empiricalCount n y ((Fintype.equivFin S).symm i) := by
       exact (Fintype.card_subtype (fun j : Fin n ↦ y j = (Fintype.equivFin S).symm i)).symm
 
@@ -653,7 +653,7 @@ theorem empiricalDistributionProbability_bounds
             EReal.exp (-((n : EReal) * (klDiv (ν : Measure S) (μ : Measure S) : EReal)))
           ≤ empiricalDistributionProbability ν n ν *
               EReal.exp (-((n : EReal) * (klDiv (ν : Measure S) (μ : Measure S) : EReal))) := by
-                exact mul_le_mul_right' hselfLower _
+                exact mul_le_mul_left hselfLower _
         _ = empiricalDistributionProbability μ n ν := by
               simpa [mul_comm] using hratio.symm
     · calc
@@ -663,7 +663,7 @@ theorem empiricalDistributionProbability_bounds
                 simpa [mul_comm] using hratio
         _ ≤ 1 *
               EReal.exp (-((n : EReal) * (klDiv (ν : Measure S) (μ : Measure S) : EReal))) := by
-                exact mul_le_mul_right' hselfUpper _
+                exact mul_le_mul_left hselfUpper _
         _ = EReal.exp (-((n : EReal) * (klDiv (ν : Measure S) (μ : Measure S) : EReal))) := by
               simp
   · have hprob_zero :

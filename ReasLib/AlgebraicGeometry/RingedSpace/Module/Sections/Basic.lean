@@ -89,6 +89,8 @@ noncomputable abbrev moduleSectionsModuleOnOpenAlong
     (R : Type u) [CommRing R] (X : RingedSpace.{u}) (U : Opens X.carrier)
     (ρ : R →+* sectionsRingOnOpen X U) (M : X.Modules) :
     Module R (M.val.obj (op U)) :=
+  letI : Module (sectionsRingOnOpen X U) (M.val.obj (op U)) :=
+    (M.val.obj (op U)).isModule
   Module.compHom (M.val.obj (op U)) ρ
 
 /-- The sections of a module sheaf on `U`, viewed as an `R`-module by restricting scalars along

@@ -143,7 +143,7 @@ private theorem universalCoverDeck_exists_smul_eq_of_mem_fiber
       (IsPathConnectedCoveringMap.coveringSpaceMorphism_isIso_iff_fundamentalGroup_range_eq
         hp.isPathConnectedCoveringMap hp.isPathConnectedCoveringMap (p e) ⟨e, rfl⟩ x h hh).2 ?_
     rw [hbot ⟨e, rfl⟩, hbot x]
-  let i : Aut (Over.mk (TopCat.ofHom p)) := asIso h
+  let i : Aut (Over.mk (TopCat.ofHom p)) := Aut.of (asIso h)
   refine ⟨coveringSpaceAutMulEquivFundamentalGroup hp e i, ?_⟩
   simpa [i, universalCoverDeck_smul_def, CategoryTheory.asIso_hom] using! hh
 
@@ -626,7 +626,7 @@ private theorem weylGroup_quotientAut_apply_identity_of_stabilizer_eq_bot
     ((weylGroupMulEquivQuotientAut (MulAction.stabilizer G s))
         ((Subgroup.weylGroupMulEquivQuotientOfNormal (MulAction.stabilizer G s)).symm
           ((QuotientGroup.quotientMulEquivOfEq hstab).symm
-            (QuotientGroup.quotientBot.symm g⁻¹)))).hom.hom
+            (QuotientGroup.quotientBot.symm g⁻¹)))).asIso.hom.hom
       ((((1 : G) : G) : G ⧸ MulAction.stabilizer G s)) =
         g • (((1 : G) : G) : G ⧸ MulAction.stabilizer G s) := by
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in weylGroup_quotientAut_apply_identity_of_stabilizer_eq_bot.
@@ -663,7 +663,7 @@ private theorem weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot
         ((Subgroup.weylGroupMulEquivQuotientOfNormal (MulAction.stabilizer G s)).symm
           ((QuotientGroup.quotientMulEquivOfEq hstab).symm
             (QuotientGroup.quotientBot.symm g⁻¹)))
-    φ.hom.hom s = g • s := by
+    φ.asIso.hom.hom s = g • s := by
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot.
   letI : (MulAction.stabilizer G s).Normal := hstab ▸ Subgroup.normal_bot
   let φ : Aut (Action.ofMulAction G S) :=
@@ -680,7 +680,7 @@ private theorem weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot
       (((weylGroupMulEquivQuotientAut (MulAction.stabilizer G s))
             ((Subgroup.weylGroupMulEquivQuotientOfNormal (MulAction.stabilizer G s)).symm
               ((QuotientGroup.quotientMulEquivOfEq hstab).symm
-                (QuotientGroup.quotientBot.symm g⁻¹)))).hom.hom
+                (QuotientGroup.quotientBot.symm g⁻¹)))).asIso.hom.hom
         (e.symm s)) =
       g • s
   rw [quotientStabilizerEquivOfIsPretransitive_symm_basepoint (G := G) (S := S) s]
@@ -763,7 +763,7 @@ private theorem universalCoverFiberAutEquiv_apply_basepoint
         ((Subgroup.weylGroupMulEquivQuotientOfNormal ((FundamentalGroup.map p e).range)).symm
           ((QuotientGroup.quotientMulEquivOfEq (hp.fundamentalGroup_map_range_eq_bot e)).symm
             (QuotientGroup.quotientBot.symm γ⁻¹)))
-    φ.hom.hom x0 = γ • x0 := by
+    φ.asIso.hom.hom x0 = γ • x0 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
   letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberAutEquiv_apply_basepoint.
@@ -809,7 +809,7 @@ private theorem universalCoverFiberAutEquiv_apply_basepoint
           (K := MulAction.stabilizer (FundamentalGroup B (p e)) x0)
           (R := (FundamentalGroup.map p e).range)
           hstabRange (hp.fundamentalGroup_map_range_eq_bot e) γ)
-  change φ.hom.hom x0 = γ • x0
+  change φ.asIso.hom.hom x0 = γ • x0
   rw [hφ]
   -- The remaining pointwise computation is exactly the generic stabilizer-`⊥` statement.
   exact weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot x0 hstab γ
@@ -856,12 +856,12 @@ private theorem universalCoverDeck_basepoint_fiberPerm_eq_monodromy
     -- Reuse the extracted normalization lemma so the remaining blocker is purely pointwise.
     simpa [h_regular, α, φ] using universalCoverDeck_basepoint_fiberAut_eq_explicit hp e γ
   -- Evaluate the explicit quotient/Weyl-group automorphism at the distinguished fiber point.
-  have hbase : φ.hom.hom x0 = γ • x0 := by
+  have hbase : φ.asIso.hom.hom x0 = γ • x0 := by
     simpa [h_regular, x0, φ] using universalCoverFiberAutEquiv_apply_basepoint hp e γ
   -- Rewrite the deck permutation into the fiber automorphism identified above.
   change
     ((IsPathConnectedCoveringMap.coveringSpaceAutMulEquivFiberAut
-      hp.isPathConnectedCoveringMap e) α).hom.hom x0 = γ • x0
+      hp.isPathConnectedCoveringMap e) α).asIso.hom.hom x0 = γ • x0
   rw [hφ]
   exact hbase
 
@@ -892,7 +892,7 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_compare
     δ⁻¹ • ξ0 =
       Functor.IsCovering.mapOfCoveringsToFiberFun
         (FundamentalGroupoid.mk (p e))
-        (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+        (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
         ξ0 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
   letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
@@ -949,12 +949,12 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_compare
     _ = IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e α x0 := by
           symm
           simpa [x0, α] using universalCoverDeck_basepoint_fiberPerm_eq_monodromy hp e γ
-    _ = IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.hom x0 := by
+    _ = IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun (p := p) (p' := p) (p e) α.asIso.hom x0 := by
           rfl
     _ = hp'.fundamentalGroupoidMapFiberEquiv (p e)
           (Functor.IsCovering.mapOfCoveringsToFiberFun
             (FundamentalGroupoid.mk (p e))
-            (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+            (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
             ξ0) := by
           symm
           simpa [x0, α] using! hp.isPathConnectedCoveringMap.fundamentalGroupoidFiberEquiv_deck_smul e α ξ0
@@ -1020,7 +1020,7 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
       hp'.fundamentalGroupoidMapFiberEquiv (p e)
           (Functor.IsCovering.mapOfCoveringsToFiberFun
             (FundamentalGroupoid.mk (p e))
-            (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+            (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
             ξ0) =
         universalCoverDeckFiberPoint hp e γ⁻¹ := by
     -- Transport the induced categorical map of the chosen deck transformation back to the
@@ -1029,10 +1029,10 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
       hp'.fundamentalGroupoidMapFiberEquiv (p e)
           (Functor.IsCovering.mapOfCoveringsToFiberFun
             (FundamentalGroupoid.mk (p e))
-            (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+            (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
             ξ0) =
           IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun
-            (p := p) (p' := p) (p e) α.hom x0 := by
+            (p := p) (p' := p) (p e) α.asIso.hom x0 := by
               simpa [hp', x0] using!
                 hp.isPathConnectedCoveringMap.fundamentalGroupoidFiberEquiv_deck_smul e α ξ0
       _ = universalCoverDeckFiberPoint hp e γ⁻¹ := by
@@ -1046,7 +1046,7 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
         δ⁻¹ • ξ0 =
           Functor.IsCovering.mapOfCoveringsToFiberFun
             (FundamentalGroupoid.mk (p e))
-            (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+            (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
             ξ0 := by
       -- Compare the two categorical points by transporting them to the ordinary fiber over `p e`.
       simpa [hp', ξ0, δ, α] using universalCoverDeck_basepoint_groupoidFiber_compare hp e γ
@@ -1057,7 +1057,7 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
           hp'.fundamentalGroupoidMapFiberEquiv (p e)
             (Functor.IsCovering.mapOfCoveringsToFiberFun
               (FundamentalGroupoid.mk (p e))
-              (hp'.toFundamentalGroupoidCoveringHom hp' α.hom)
+              (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
               ξ0) := by rw [hcompare]
       _ = universalCoverDeckFiberPoint hp e γ⁻¹ := hdeckMap
   -- compare monodromy with the explicit representative by transporting the

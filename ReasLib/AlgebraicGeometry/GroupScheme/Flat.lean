@@ -61,10 +61,11 @@ instance instFlatMulLeft {S : Scheme.{u}} (G : Over S) [GrpObj G] (T : Over S)
   have hmul_left : e'.hom ≫ (snd T G).left = (((ψ ⊗ₘ 𝟙 G) ≫ μ[G]).left) := by
     simpa [e'] using congrArg Over.Hom.left hmul
   rw [← hmul_left]
-  change Flat (e'.hom ≫ (snd T G).left)
-  rw [MorphismProperty.cancel_left_of_respectsIso @Flat e'.hom (snd T G).left]
-  change Flat (Limits.pullback.snd T.hom G.hom)
-  infer_instance
+  letI : IsIso e'.hom := e'.isIso_hom
+  letI : Flat (snd T G).left := by
+    change Flat (Limits.pullback.snd T.hom G.hom)
+    infer_instance
+  exact Flat.comp e'.hom (snd T G).left
 
 /-- The multiplication morphism of a flat group scheme is flat. -/
 instance instFlatMul {S : Scheme.{u}} (G : Over S) [GrpObj G] [Flat G.hom] :

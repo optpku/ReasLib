@@ -10,6 +10,7 @@ public import Mathlib.Probability.Process.HittingTime
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedObservables
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticSchedule
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
+public import ReasLib.Probability.PMF.Uniform
 
 public section
 
@@ -162,7 +163,7 @@ theorem ae_outputIndex_mem_uniformRange
       simpa only [s] using hk
     have hpZero : p k = 0 := by
       simp only [p, LALM.StochasticRun.UniformOutput.indexLaw_def,
-        PMF.uniformOfFinset_apply, if_neg hk']
+        PMF.uniformOnFinset_apply, ite_eq_right hk']
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)
@@ -372,7 +373,7 @@ theorem firstAccepted_eq_coe_iff
   · intro hfirst
     have htermination : firstAccepted restart ω ≠ ⊤ := by
       rw [hfirst]
-      exact ENat.coe_ne_top i
+      exact ENat.natCast_ne_top i
     constructor
     · have hsuccess := firstAccepted_completion restart ω htermination
       have hindex : (firstAccepted restart ω).untop htermination = i := by

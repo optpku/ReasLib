@@ -23,7 +23,6 @@ term to the ambient tensor product `Ω(phi) ⊗ F`.
 
 open CategoryTheory
 open CategoryTheory.MonoidalCategory
-open PresheafOfModules.DifferentialsConstruction
 
 noncomputable section
 

@@ -193,7 +193,21 @@ theorem jordanHolderFactors
     F.jordan_holder G (hF₀.trans hG₀.symm) (hF₁.trans hG₁.symm)
   refine ⟨hEq.choose, ?_⟩
   intro i
-  exact hEq.choose_spec i
+  refine JordanHolderLattice.Iso.rel
+    (fun (a b : Submodule R M × Submodule R M) =>
+      Nonempty ((a.2 ⧸ a.1.comap a.2.subtype) ≃ₗ[R] (b.2 ⧸ b.1.comap b.2.subtype)))
+    ?_ ?_ ?_ ?_ (hEq.choose_spec i)
+  · intro a
+    exact ⟨LinearEquiv.refl R _⟩
+  · rintro a b ⟨e⟩
+    exact ⟨e.symm⟩
+  · rintro a b c ⟨e⟩ ⟨f⟩
+    exact ⟨e.trans f⟩
+  · intro x y _
+    refine ⟨?_⟩
+    rw [sup_comm x y, inf_comm x y]
+    simpa only [Submodule.comap_inf] using
+      (LinearMap.quotientInfEquivSupQuotient y x).symm
 
 end JordanHolder
 

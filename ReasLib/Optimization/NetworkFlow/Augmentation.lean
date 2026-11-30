@@ -440,7 +440,7 @@ private lemma sum_single_edge_delta
     Finset.sum S (fun e ↦ if a = e then δ else (0 : ℝ)) = if a ∈ S then δ else 0 := by
   -- Only the summand indexed by `a` can be nonzero, so the finite sum collapses to an indicator.
   by_cases ha : a ∈ S
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     rw [Finset.sum_eq_single_of_mem a ha]
     · simp
     · intro e heS hne
@@ -448,7 +448,7 @@ private lemma sum_single_edge_delta
         intro hae
         exact hne hae.symm
       simp [hne']
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     refine Finset.sum_eq_zero ?_
     intro e heS
     have hne : a ≠ e := by

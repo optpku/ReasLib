@@ -7,6 +7,7 @@ public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 public section
 
@@ -22,7 +23,7 @@ variable (m : ℕ+)
 smoothing parameter `μ`. The entropy term is carried by
 `normalizedEntropyProxFunction`; the convention `0 \log 0 = 0` is realized by `Real.log 0 = 0`. -/
 @[expose] def entropyRegularizedSimplexObjective
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) : ↥(stdSimplex ℝ (Fin (m : ℕ))) → ℝ :=
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) : ↥(standardSimplex ℝ (Fin (m : ℕ))) → ℝ :=
   fun u ↦
     ∑ j : Fin (m : ℕ), u j * s j -
       (μ : ℝ) * normalizedEntropyProxFunction m u + (μ : ℝ) * Real.log (m : ℝ)
@@ -31,7 +32,7 @@ smoothing parameter `μ`. The entropy term is carried by
 /-- Evaluating `entropyRegularizedSimplexObjective m μ s` gives the coordinate formula
 `∑_j u_j s_j - μ ∑_j u_j log u_j`. -/
 theorem entropyRegularizedSimplexObjective_apply
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     entropyRegularizedSimplexObjective m μ s u =
       ∑ j : Fin (m : ℕ), u j * s j - (μ : ℝ) * ∑ j : Fin (m : ℕ), u j * Real.log (u j) := by
   rw [entropyRegularizedSimplexObjective, normalizedEntropyProxFunction_apply]
@@ -54,13 +55,13 @@ theorem entropySimplexSoftmaxDenominator_pos (μ : PosReal) (s : EuclideanSpace 
 theorem entropySimplexSoftmax_mem_stdSimplex (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) :
     (fun j : Fin (m : ℕ) ↦
       Real.exp (s j / (μ : ℝ)) / entropySimplexSoftmaxDenominator m μ s) ∈
-        stdSimplex ℝ (Fin (m : ℕ)) := by
+        standardSimplex ℝ (Fin (m : ℕ)) := by
   exact softmax_point_mem_stdSimplex (fun j : Fin (m : ℕ) ↦ s j / (μ : ℝ))
 
 /-- The canonical softmax point in `Δ_m` associated to `s` and the positive smoothing parameter
 `μ`. -/
 @[expose] def entropySimplexSoftmax
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) : ↥(stdSimplex ℝ (Fin (m : ℕ))) :=
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) : ↥(standardSimplex ℝ (Fin (m : ℕ))) :=
   ⟨fun j : Fin (m : ℕ) ↦
       Real.exp (s j / (μ : ℝ)) / entropySimplexSoftmaxDenominator m μ s,
     entropySimplexSoftmax_mem_stdSimplex m μ s⟩
@@ -83,15 +84,15 @@ theorem entropySimplexSoftmax_pos
 /-- The gap from the log-sum-exp value to the entropy-regularized simplex objective is the
 softmax-weighted Kullback–Leibler sum scaled by the positive temperature. -/
 theorem eta_sub_entropyRegularizedSimplexObjective_eq_softmax_weighted_kl
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     η μ s - entropyRegularizedSimplexObjective m μ s u =
       (μ : ℝ) * ∑ j : Fin (m : ℕ), entropySimplexSoftmax m μ s j *
         InformationTheory.klFun (u j / entropySimplexSoftmax m μ s j) := by
-  let p : ↥(stdSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
+  let p : ↥(standardSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
   let Z : ℝ := entropySimplexSoftmaxDenominator m μ s
   have hμ_ne : (μ : ℝ) ≠ 0 := ne_of_gt μ.property
-  have hsum_p : ∑ j : Fin (m : ℕ), p j = 1 := stdSimplex.sum_eq_one p
-  have hsum_u : ∑ j : Fin (m : ℕ), u j = 1 := stdSimplex.sum_eq_one u
+  have hsum_p : ∑ j : Fin (m : ℕ), p j = 1 := standardSimplex.sum_eq_one p
+  have hsum_u : ∑ j : Fin (m : ℕ), u j = 1 := standardSimplex.sum_eq_one u
   have hp : ∀ j : Fin (m : ℕ), 0 < p j := by
     -- This is the positivity bridge needed for divisions and logarithms.
     intro j
@@ -249,11 +250,11 @@ theorem eta_sub_entropyRegularizedSimplexObjective_eq_softmax_weighted_kl
 /-- The softmax-weighted Kullback–Leibler sum vanishes exactly at the
 softmax point. -/
 theorem softmax_weighted_kl_eq_zero_iff
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     (∑ j : Fin (m : ℕ), entropySimplexSoftmax m μ s j *
         InformationTheory.klFun (u j / entropySimplexSoftmax m μ s j) = 0) ↔
       u = entropySimplexSoftmax m μ s := by
-  let p : ↥(stdSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
+  let p : ↥(standardSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
   have hp : ∀ j : Fin (m : ℕ), 0 < p j := by
     -- The simplex softmax is strictly positive coordinatewise.
     intro j
@@ -268,7 +269,7 @@ theorem softmax_weighted_kl_eq_zero_iff
       intro i hi
       refine mul_nonneg (le_of_lt (hp i)) ?_
       refine InformationTheory.klFun_nonneg ?_
-      exact div_nonneg (stdSimplex.zero_le u i) (le_of_lt (hp i))
+      exact div_nonneg (standardSimplex.zero_le u i) (le_of_lt (hp i))
     have hterm : p j * InformationTheory.klFun (u j / p j) = 0 := by
       -- A sum of nonnegative terms can be zero only if each summand is zero.
       exact (Finset.sum_eq_zero_iff_of_nonneg hnonneg).1 hsum j (Finset.mem_univ j)
@@ -276,7 +277,7 @@ theorem softmax_weighted_kl_eq_zero_iff
       exact (mul_eq_zero.mp hterm).resolve_left (hp j).ne'
     have hratio : u j / p j = 1 := by
       refine (InformationTheory.klFun_eq_zero_iff ?_).1 hkl
-      exact div_nonneg (stdSimplex.zero_le u j) (le_of_lt (hp j))
+      exact div_nonneg (standardSimplex.zero_le u j) (le_of_lt (hp j))
     have hp_ne : p j ≠ 0 := (hp j).ne'
     -- Multiply the ratio identity back by `p j` to recover equality of coordinates.
     have hcoord := congrArg (fun t : ℝ ↦ t * p j) hratio
@@ -296,12 +297,12 @@ theorem softmax_weighted_kl_eq_zero_iff
 /-- A simplex point maximizes the entropy-regularized linear functional exactly when it
 is the canonical softmax point `u_μ(s)`. -/
 lemma entropyRegularizedSimplexObjective_isMaxOn_iff
-    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (μ : PosReal) (s : EuclideanSpace ℝ (Fin (m : ℕ))) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     IsMaxOn (entropyRegularizedSimplexObjective m μ s) Set.univ u ↔
       u = entropySimplexSoftmax m μ s := by
-  let p : ↥(stdSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
+  let p : ↥(standardSimplex ℝ (Fin (m : ℕ))) := entropySimplexSoftmax m μ s
   have hupper :
-      ∀ v : ↥(stdSimplex ℝ (Fin (m : ℕ))), entropyRegularizedSimplexObjective m μ s v ≤ η μ s := by
+      ∀ v : ↥(standardSimplex ℝ (Fin (m : ℕ))), entropyRegularizedSimplexObjective m μ s v ≤ η μ s := by
     intro v
     -- The KL decomposition gives a nonnegative gap between `η μ s` and the objective.
     have hgap_nonneg :
@@ -313,7 +314,7 @@ lemma entropyRegularizedSimplexObjective_isMaxOn_iff
       intro j hj
       refine mul_nonneg (le_of_lt (entropySimplexSoftmax_pos (m := m) μ s j)) ?_
       refine InformationTheory.klFun_nonneg ?_
-      exact div_nonneg (stdSimplex.zero_le v j) <|
+      exact div_nonneg (standardSimplex.zero_le v j) <|
         le_of_lt (entropySimplexSoftmax_pos (m := m) μ s j)
     linarith
   have hsoftmax_value :
@@ -412,7 +413,7 @@ space, with independently indexed values, vectors, and base points. -/
 the entropy-smoothed affine formula without the additive constant `μ₂ log m`. -/
 theorem affineSimplexObjective_apply
     {μ₂ : ℝ} (hμ₂ : 0 < μ₂) (xBar : E) (f : Fin (m : ℕ) → ℝ)
-    (g points : Fin (m : ℕ) → E) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (g points : Fin (m : ℕ) → E) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     entropyRegularizedSimplexObjective m ⟨μ₂, hμ₂⟩
       (affineScores m xBar f g points) u =
         (∑ j : Fin (m : ℕ), u j * (f j + inner ℝ (g j) (xBar - points j))) -
@@ -434,9 +435,9 @@ normalized entropy exactly when it is the softmax point with coordinates
 `exp (s_j / μ₂) / \sum_l exp (s_l / μ₂)`, where `s_j = f_j + ⟪g_j, xBar - x_j⟫`. -/
 theorem affineSimplexObjective_isMaxOn_iff
     {μ₂ : ℝ} (hμ₂ : 0 < μ₂) (xBar : E) (f : Fin (m : ℕ) → ℝ)
-    (g points : Fin (m : ℕ) → E) (u : ↥(stdSimplex ℝ (Fin (m : ℕ)))) :
+    (g points : Fin (m : ℕ) → E) (u : ↥(standardSimplex ℝ (Fin (m : ℕ)))) :
     IsMaxOn
-        (fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦
+        (fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦
           (∑ j : Fin (m : ℕ), v j * (f j + inner ℝ (g j) (xBar - points j))) -
             μ₂ * (Real.log (m : ℝ) + ∑ j : Fin (m : ℕ), v j * Real.log (v j)))
         Set.univ u ↔
@@ -444,15 +445,15 @@ theorem affineSimplexObjective_isMaxOn_iff
   let μ : PosReal := ⟨μ₂, hμ₂⟩
   let s : EuclideanSpace ℝ (Fin (m : ℕ)) := affineScores m xBar f g points
   have hshift :
-      IsMaxOn (fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦ entropyRegularizedSimplexObjective m μ s v - μ₂ * Real.log (m : ℝ))
+      IsMaxOn (fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦ entropyRegularizedSimplexObjective m μ s v - μ₂ * Real.log (m : ℝ))
         Set.univ u ↔
         IsMaxOn (entropyRegularizedSimplexObjective m μ s) Set.univ u := by
     simp only [isMaxOn_iff, sub_le_sub_iff_right]
   have hsource :
-      (fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦
+      (fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦
         (∑ j : Fin (m : ℕ), v j * (f j + inner ℝ (g j) (xBar - points j))) -
           μ₂ * (Real.log (m : ℝ) + ∑ j : Fin (m : ℕ), v j * Real.log (v j))) =
-        fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦ entropyRegularizedSimplexObjective m μ s v - μ₂ * Real.log (m : ℝ) := by
+        fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦ entropyRegularizedSimplexObjective m μ s v - μ₂ * Real.log (m : ℝ) := by
     funext v
     rw [affineSimplexObjective_apply m hμ₂ xBar f g points v]
     ring
@@ -468,15 +469,15 @@ theorem affineSimplexObjective_hasUniqueMaximizer
     {μ₂ : ℝ} (hμ₂ : 0 < μ₂) (xBar : E) (f : Fin (m : ℕ) → ℝ)
     (g points : Fin (m : ℕ) → E) :
     IsMaxOn
-        (fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦
+        (fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦
           (∑ j : Fin (m : ℕ), v j * (f j + inner ℝ (g j) (xBar - points j))) -
             μ₂ * (Real.log (m : ℝ) + ∑ j : Fin (m : ℕ), v j * Real.log (v j)))
         Set.univ
         (entropySimplexSoftmax m ⟨μ₂, hμ₂⟩
           (affineScores m xBar f g points)) ∧
-      ∀ u : ↥(stdSimplex ℝ (Fin (m : ℕ))),
+      ∀ u : ↥(standardSimplex ℝ (Fin (m : ℕ))),
         IsMaxOn
-            (fun v : ↥(stdSimplex ℝ (Fin (m : ℕ))) ↦
+            (fun v : ↥(standardSimplex ℝ (Fin (m : ℕ))) ↦
               (∑ j : Fin (m : ℕ), v j * (f j + inner ℝ (g j) (xBar - points j))) -
                 μ₂ * (Real.log (m : ℝ) + ∑ j : Fin (m : ℕ), v j * Real.log (v j)))
             Set.univ u →
@@ -498,7 +499,7 @@ namespace ReasLib.Analysis.Convex
 vector belongs to the standard simplex for every real temperature. -/
 theorem sum_exp_div_pos_and_softmax_mem (m : ℕ) (μ : ℝ) (s : Fin m → ℝ) (hm : 0 < m) :
     let Z : ℝ := ∑ j : Fin m, Real.exp (s j / μ)
-    0 < Z ∧ (fun j : Fin m => Real.exp (s j / μ) / Z) ∈ stdSimplex ℝ (Fin m) := by
+    0 < Z ∧ (fun j : Fin m => Real.exp (s j / μ) / Z) ∈ standardSimplex ℝ (Fin m) := by
   exact ⟨sum_exp_div_pos m μ s hm,
     @softmax_point_mem_stdSimplex m ⟨Nat.ne_of_gt hm⟩ (fun j => s j / μ)⟩
 
@@ -519,7 +520,7 @@ theorem entropyObjective_softmax_eq_logSumExp (m : ℕ) (μ : ℝ) (s : Fin m �
 theorem entropyObjective_le_logSumExp (m : ℕ) (μ : ℝ) (s : Fin m → ℝ) (hm : 0 < m) (hμ : 0 < μ) :
     let Z : ℝ := ∑ j : Fin m, Real.exp (s j / μ)
     let _uμ : Fin m → ℝ := fun j => Real.exp (s j / μ) / Z
-    ∀ v ∈ stdSimplex ℝ (Fin m),
+    ∀ v ∈ standardSimplex ℝ (Fin m),
       (∑ j, v j * s j) - μ * (∑ j, v j * Real.log (v j)) ≤ μ * Real.log Z := by
   let dim : ℕ+ := ⟨m, hm⟩
   let temperature : PosReal := ⟨μ, hμ⟩
@@ -543,11 +544,11 @@ theorem entropyObjective_softmax_maximizes (m : ℕ) (μ : ℝ) (s : Fin m → �
     let Φμ : ℝ :=
       sSup
         ((fun u =>
-            (∑ j, u j * s j) - μ * (∑ j, u j * Real.log (u j))) '' stdSimplex ℝ (Fin m))
+            (∑ j, u j * s j) - μ * (∑ j, u j * Real.log (u j))) '' standardSimplex ℝ (Fin m))
     let uμ : Fin m → ℝ :=
       fun j => Real.exp (s j / μ) / (∑ l, Real.exp (s l / μ))
-    uμ ∈ stdSimplex ℝ (Fin m) ∧
-      (∀ v ∈ stdSimplex ℝ (Fin m),
+    uμ ∈ standardSimplex ℝ (Fin m) ∧
+      (∀ v ∈ standardSimplex ℝ (Fin m),
         (∑ j, v j * s j) - μ * (∑ j, v j * Real.log (v j)) ≤
           (∑ j, uμ j * s j) - μ * (∑ j, uμ j * Real.log (uμ j))) ∧
       Φμ = μ * Real.log (∑ j, Real.exp (s j / μ)) := by
@@ -555,20 +556,20 @@ theorem entropyObjective_softmax_maximizes (m : ℕ) (μ : ℝ) (s : Fin m → �
   let uμ : Fin m → ℝ := fun j => Real.exp (s j / μ) / ∑ l, Real.exp (s l / μ)
   let objective : (Fin m → ℝ) → ℝ :=
     fun u => (∑ j, u j * s j) - μ * (∑ j, u j * Real.log (u j))
-  have hmem : uμ ∈ stdSimplex ℝ (Fin m) := (sum_exp_div_pos_and_softmax_mem m μ s hm).2
+  have hmem : uμ ∈ standardSimplex ℝ (Fin m) := (sum_exp_div_pos_and_softmax_mem m μ s hm).2
   have hvalue : objective uμ = μ * Real.log (∑ j, Real.exp (s j / μ)) :=
     entropyObjective_softmax_eq_logSumExp m μ s hm hμ
-  have hupper : ∀ v ∈ stdSimplex ℝ (Fin m), objective v ≤ objective uμ := by
+  have hupper : ∀ v ∈ standardSimplex ℝ (Fin m), objective v ≤ objective uμ := by
     intro v hv
     rw [hvalue]
     exact entropyObjective_le_logSumExp m μ s hm hμ v hv
   refine ⟨hmem, hupper, ?_⟩
-  have hattains : objective uμ ∈ objective '' stdSimplex ℝ (Fin m) := ⟨uμ, hmem, rfl⟩
-  have hbound : ∀ y ∈ objective '' stdSimplex ℝ (Fin m), y ≤ objective uμ := by
+  have hattains : objective uμ ∈ objective '' standardSimplex ℝ (Fin m) := ⟨uμ, hmem, rfl⟩
+  have hbound : ∀ y ∈ objective '' standardSimplex ℝ (Fin m), y ≤ objective uμ := by
     rintro _ ⟨v, hv, rfl⟩
     exact hupper v hv
   calc
-    sSup (objective '' stdSimplex ℝ (Fin m)) = objective uμ :=
+    sSup (objective '' standardSimplex ℝ (Fin m)) = objective uμ :=
       le_antisymm (csSup_le ⟨_, hattains⟩ hbound) (le_csSup ⟨_, hbound⟩ hattains)
     _ = μ * Real.log (∑ j, Real.exp (s j / μ)) := hvalue
 

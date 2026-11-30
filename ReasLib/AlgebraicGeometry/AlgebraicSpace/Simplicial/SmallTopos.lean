@@ -44,13 +44,21 @@ private def totalChartMap (Y : sliceTotalSite U) (c : ChartCode Y.fiber.left) :
     totalChart U Y c ⟶ Y :=
   (Grothendieck.ι (sliceDiagram U) Y.base).map (overChartMap Y.fiber c)
 
+private theorem overEqToHom_comp_left {A : AlgebraicSpace S} {V W T : Over A}
+    (h : V = W) (k : W ⟶ T) :
+    (eqToHom h ≫ k).left = eqToHom (congrArg (fun B : Over A ↦ B.left) h) ≫ k.left := by
+  cases h
+  simp only [eqToHom_refl, Category.id_comp]
+
 /-- The underlying covering morphism is the coded chart morphism. -/
 private theorem totalChartMap_left (Y : sliceTotalSite U) (c : ChartCode Y.fiber.left) :
     (totalChartMap U Y c).fiber.left = (chart c).hom := by
-  change (eqToHom _ ≫ overChartMap Y.fiber c).left = _
-  rw [Over.comp_left, Over.eqToHom_left]
-  change 𝟙 _ ≫ (chart c).hom = _
-  exact Category.id_comp _
+  have h : (Over.map (U.map (𝟙 Y.base))).obj (overChart Y.fiber c) = overChart Y.fiber c :=
+    congrArg (fun F : Over (U.obj Y.base) ⥤ Over (U.obj Y.base) ↦
+      F.obj (overChart Y.fiber c))
+      ((congrArg (fun k ↦ Over.map k) (U.map_id Y.base)).trans (Over.mapId_eq _))
+  exact (overEqToHom_comp_left h (overChartMap Y.fiber c)).trans
+    (Category.id_comp (chart c).hom)
 
 /-- A coded factorization gives the actual chart morphism over the degree map of a total arrow. -/
 private def totalLiftMap {Y Z : sliceTotalSite U} (f : Y ⟶ Z)
@@ -58,20 +66,37 @@ private def totalLiftMap {Y Z : sliceTotalSite U} (f : Y ⟶ Z)
     (l : Lift f.fiber.left d c) : totalChart U Y d ⟶ totalChart U Z c where
   base := f.base
   fiber := Over.homMk (liftMap (f := f.fiber.left) l) (by
-    change liftMap (f := f.fiber.left) l ≫ ((chart c).hom ≫ Z.fiber.hom) =
+    let f' : (Over.map (U.map f.base)).obj Y.fiber ⟶ (Z.fiber : Over (U.obj Z.base)) :=
+      f.fiber
+    change liftMap (f := f'.left) l ≫ ((chart c).hom ≫ Z.fiber.hom) =
       ((chart d).hom ≫ Y.fiber.hom) ≫ U.map f.base
-    rw [← Category.assoc, liftMap_w, Category.assoc, Over.w f.fiber, Category.assoc]
-    rfl)
+    calc
+      _ = (liftMap (f := f'.left) l ≫ (chart c).hom) ≫ Z.fiber.hom :=
+        (Category.assoc _ _ _).symm
+      _ = ((chart d).hom ≫ f'.left) ≫ Z.fiber.hom :=
+        congrArg (fun k ↦ k ≫ Z.fiber.hom)
+          (liftMap_w (S := S) (X := Z.fiber.left) (Y := Y.fiber.left)
+            (f := f'.left) (d := d) (c := c) l)
+      _ = (chart d).hom ≫ (f'.left ≫ Z.fiber.hom) := Category.assoc _ _ _
+      _ = (chart d).hom ≫ (Y.fiber.hom ≫ U.map f.base) :=
+        congrArg (fun k ↦ (chart d).hom ≫ k) (Over.w f')
+      _ = _ := (Category.assoc _ _ _).symm)
 
 /-- Underlying maps of total arrows compose without changing their carriers. -/
 private theorem totalFiber_comp_left {Y Z W : sliceTotalSite U}
     (f : Y ⟶ Z) (g : Z ⟶ W) :
     (f ≫ g).fiber.left = f.fiber.left ≫ g.fiber.left := by
-  change (eqToHom _ ≫ (Over.map (U.map g.base)).map f.fiber ≫ g.fiber).left = _
-  simp only [Over.comp_left, Over.eqToHom_left, Over.map_map_left,
-    eqToHom_refl, Category.id_comp]
-  change 𝟙 Y.fiber.left ≫ f.fiber.left ≫ g.fiber.left = _
-  exact Category.id_comp _
+  let f' : (Over.map (U.map f.base)).obj Y.fiber ⟶ (Z.fiber : Over (U.obj Z.base)) :=
+    f.fiber
+  let g' : (Over.map (U.map g.base)).obj Z.fiber ⟶ (W.fiber : Over (U.obj W.base)) :=
+    g.fiber
+  have h : (Over.map (U.map (f.base ≫ g.base))).obj Y.fiber =
+      (Over.map (U.map g.base)).obj ((Over.map (U.map f.base)).obj Y.fiber) :=
+    congrArg (fun F : Over (U.obj Y.base) ⥤ Over (U.obj W.base) ↦ F.obj Y.fiber)
+      ((congrArg (fun k ↦ Over.map k) (U.map_comp f.base g.base)).trans
+        (Over.mapComp_eq (U.map f.base) (U.map g.base)))
+  exact (overEqToHom_comp_left h ((Over.map (U.map g.base)).map f' ≫ g')).trans
+    (Category.id_comp (f'.left ≫ g'.left))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A lifted chart morphism has the prescribed composite to the covered object. -/

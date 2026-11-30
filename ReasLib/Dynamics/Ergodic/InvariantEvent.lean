@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 public import Mathlib.MeasureTheory.Measure.Restrict
@@ -84,13 +84,14 @@ theorem Ergodic.ae_mem_iff_measure_pos
   constructor
   · intro hAae
     have hAuniv : A =ᵐ[P] Set.univ := by
-      exact Filter.eventuallyEq_univ.mpr hAae
+      exact Filter.eventuallyEqSet_univ.mpr hAae
     have hPA : P A = 1 := by
       simpa using measure_congr hAuniv
     simp [hPA]
   · intro hPA
-    rcases hτ.toPreErgodic.ae_empty_or_univ hA hτA with hAempty | hAuniv
+    rcases hτ.toPreErgodic.ae_empty_or_univ hA.nullMeasurableSet hτA.eventuallyEq with
+      hAempty | hAuniv
     · have hPA0 : P A = 0 := by
         simpa using measure_congr hAempty
       simp [hPA0] at hPA
-    · exact Filter.eventuallyEq_univ.mp hAuniv
+    · exact Filter.eventuallyEqSet_univ.mp hAuniv

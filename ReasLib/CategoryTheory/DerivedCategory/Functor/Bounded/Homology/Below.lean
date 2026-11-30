@@ -47,8 +47,10 @@ noncomputable def homologyIso (L : CochainComplex.Plus A) (n : ℤ) :
       ((DerivedCategory.Plus.Qh.compInclusionIso B).symm.app
         (F.mapCochainComplexPlus.obj L)) ≪≫
     (DerivedCategory.Plus.homologyFunctor B n).mapIso
-      (DerivedCategory.Plus.Qh.mapIso
-        ((Functor.Homotopy.Plus.quotientIso F).app L))
+      ((DerivedCategory.Plus.quotientCompQhIso B).symm.app
+        (F.mapCochainComplexPlus.obj L) ≪≫
+        DerivedCategory.Plus.Qh.mapIso
+          ((Functor.Homotopy.Plus.quotientIso F).app L))
 
 namespace homologyIso
 

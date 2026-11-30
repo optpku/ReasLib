@@ -67,8 +67,8 @@ private theorem conductanceKernel_flow
       _ = ∑' y : E, Set.indicator B (fun y ↦ C x y) y := by
             refine tsum_congr fun y ↦ ?_
             by_cases hy : y ∈ B
-            · rw [Set.indicator_of_mem hy, if_pos hy, conductance_mul_transitionMatrix hC_finite hC_pos]
-            · rw [Set.indicator_of_notMem hy, if_neg hy, mul_zero]
+            · rw [Set.indicator_of_mem hy, ite_eq_left hy, conductance_mul_transitionMatrix hC_finite hC_pos]
+            · rw [Set.indicator_of_notMem hy, ite_eq_right hy, mul_zero]
   · simp only [Set.indicator_of_notMem hx, mul_zero]
 
 -- Proof sketch: on singleton sets `{x}` and `{y}`, the reversibility identity becomes

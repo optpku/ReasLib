@@ -31,7 +31,7 @@ structure BasisSubgroups {X : TopCat.{u}} (A : X → AddCommGrpCat.{u}) where
   isBasis : Opens.IsBasis basis
   subgroup : ∀ U, U ∈ basis → AddSubgroup (∀ x : U, A x)
   compatible : ∀ {U V} (hU : U ∈ basis) (hV : V ∈ basis) (hUV : U ≤ V)
-      {s : ∀ x : V, A x}, s ∈ subgroup V hV → Set.restrict₂ (π := fun x ↦ A x) hUV s ∈ subgroup U hU
+      {s : ∀ x : V, A x}, s ∈ subgroup V hV → Set.domRestrict₂ (π := fun x ↦ A x) hUV s ∈ subgroup U hU
 
 namespace BasisSubgroups
 
@@ -53,7 +53,7 @@ restriction belongs to the assigned subgroup. -/
 def locallyMem {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) (U : Opens X)
     (s : ∀ x : U, A x) : Prop :=
   ∀ x : U, ∃ (V : Opens X) (hV : V ∈ S.basis) (hx : x.1 ∈ V) (hVU : V ≤ U),
-    Set.restrict₂ (π := fun x ↦ A x) hVU s ∈ S.subgroup V hV
+    Set.domRestrict₂ (π := fun x ↦ A x) hVU s ∈ S.subgroup V hV
 
 end BasisSubgroups
 

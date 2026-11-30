@@ -31,7 +31,11 @@ namespace AlgebraicGeometry.GroupoidScheme
 
 /-- Groupoid inversion exchanges smoothness of the source and target maps. -/
 theorem sourceSmooth_iff_targetSmooth {S : Scheme.{u}} (G : GroupoidScheme S) :
-    Smooth G.s.left ↔ Smooth G.t.left :=
-  sourceProperty_iff_targetProperty G (@Smooth)
+    Smooth G.s.left ↔ Smooth G.t.left := by
+  letI : MorphismProperty.RespectsIso (@Smooth.{u}) := by
+    rw [HasRingHomProperty.eq_affineLocally (@Smooth.{u})]
+    exact affineLocally_respectsIso _
+      (HasRingHomProperty.isLocal_ringHomProperty (@Smooth.{u})).respectsIso
+  exact sourceProperty_iff_targetProperty G (@Smooth)
 
 end AlgebraicGeometry.GroupoidScheme

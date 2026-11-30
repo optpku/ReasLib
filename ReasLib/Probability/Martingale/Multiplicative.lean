@@ -5,6 +5,7 @@ public import ReasLib.Probability.Martingale.SquareVariation
 import ReasLib.Probability.Process.Filtration
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.BorelCantelli
+import Mathlib.Probability.ConditionalExpectation
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Function.L2Space

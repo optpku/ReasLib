@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Algebra.Polynomial.Roots
@@ -41,10 +41,10 @@ private lemma strictMonoOnInsertEndpoints {S : Finset ℝ} {f : ℝ → ℝ} {l 
   classical
   -- The original points and their images lie strictly between the fixed endpoints.
   let extend (x : ℝ) := if x = l ∨ x = u then x else f x
-  have hleft : extend l = l := if_pos (Or.inl rfl)
-  have hright : extend u = u := if_pos (Or.inr rfl)
+  have hleft : extend l = l := ite_eq_left (Or.inl rfl)
+  have hright : extend u = u := ite_eq_left (Or.inr rfl)
   have hmid (x : ℝ) (hx : x ∈ S) : extend x = f x :=
-    if_neg (not_or.mpr ⟨(hS hx).1.ne', (hS hx).2.ne⟩)
+    ite_eq_right (not_or.mpr ⟨(hS hx).1.ne', (hS hx).2.ne⟩)
   change StrictMonoOn extend _
   intro x hx y hy hxy
   simp only [Set.mem_insert_iff] at hx hy
@@ -80,7 +80,7 @@ nonzero polynomials is finite. -/
 private lemma existsRootAnchors {ι : Type*} [Finite ι] (D : ι → ℝ[X])
     (hD : ∀ i, D i ≠ 0) : ∃ A : Finset ℝ, ∀ x, x ∈ A ↔ ∃ i, (D i).eval x = 0 := by
   -- Collect all roots once; the order argument need not distinguish their multiplicities.
-  have hfinite := Set.finite_iUnion (fun i ↦ finite_setOf_isRoot (hD i))
+  have hfinite := Set.finite_iUnion (fun i ↦ finite_setOfPred_isRoot (hD i))
   exact ⟨hfinite.toFinset, fun _ ↦ hfinite.mem_toFinset.trans Set.mem_iUnion⟩
 
 /-- On root-free intervals, the common derivative sign
@@ -163,7 +163,7 @@ lemma existsOrderedSampleTransferWithAdjoined {ι κ : Type*} [Finite κ]
   let anchors := insert l (insert u A)
   let f (x : ℝ) := if x = l ∨ x = u then x else g x
   have hfs (x : ℝ) (hx : x ∈ T) : f x = g x :=
-    if_neg (not_or.mpr ⟨(hT hx).1.ne', (hT hx).2.ne⟩)
+    ite_eq_right (not_or.mpr ⟨(hT hx).1.ne', (hT hx).2.ne⟩)
   have hf : StrictMonoOn f (anchors : Set ℝ) := by
     refine (strictMonoOnInsertEndpoints hlu hT hIm hg).mono ?_
     simpa only [anchors, Finset.coe_insert] using Set.insert_subset_insert
@@ -172,9 +172,9 @@ lemma existsOrderedSampleTransferWithAdjoined {ι κ : Type*} [Finite κ]
     simp only [anchors, Finset.mem_insert] at ha
     rcases ha with ha | ha | ha
     · subst a
-      simpa only [f, if_pos (Or.inl rfl : l = l ∨ l = u)] using hL
+      simpa only [f, ite_eq_left (Or.inl rfl : l = l ∨ l = u)] using hL
     · subst a
-      simpa only [f, if_pos (Or.inr rfl : u = l ∨ u = u)] using hU
+      simpa only [f, ite_eq_left (Or.inr rfl : u = l ∨ u = u)] using hU
     · rw [hfs a (hAT ha)]
       exact (hsign a (hAT ha)).2.2 ((hA a).mp ha)
   refine Finset.existsStrictMonoOnOfGapMaps (Finset.mem_insert_self _ _) ?_

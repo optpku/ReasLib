@@ -194,7 +194,7 @@ theorem eval_pderiv (I : Ideal A) (i : ι) (n : ℕ) (x : polynomialCompletion A
     AdicCompletion.eval (polynomialIdeal A I ι) (MvPolynomial ι A) n (pderiv I i x) =
       pderivStage I i n
         (AdicCompletion.eval (polynomialIdeal A I ι) (MvPolynomial ι A) n x) := by
-  simp only [pderiv, pderivValue, AdicCompletion.eval_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  rfl
 
 /-- Completed partials extend ordinary polynomial partials along the dense map
 from `A[x_ι]`. -/
@@ -296,11 +296,10 @@ private theorem jacobianValue_smul [Fintype ι] (P : Presentation A B I ι)
   have hsmul : P.toAlgHom r • Algebra.Extension.Cotangent.mk (P := P.toExtension) g =
       Algebra.Extension.Cotangent.mk (P := P.toExtension)
         ((show P.toExtension.Ring from r) • g) := by
-    change (algebraMap P.toExtension.Ring B r) •
-      Algebra.Extension.Cotangent.mk (P := P.toExtension) g = _
-    rw [algebraMap_smul]
-    exact (map_smul (Algebra.Extension.Cotangent.mk (P := P.toExtension))
-      (show P.toExtension.Ring from r) g).symm
+    exact (IsScalarTower.algebraMap_smul (R := P.toExtension.Ring) B r
+      (Algebra.Extension.Cotangent.mk (P := P.toExtension) g)).trans
+      (map_smul (Algebra.Extension.Cotangent.mk (P := P.toExtension))
+        (show P.toExtension.Ring from r) g).symm
   rw [hsmul]
   funext i
   let g' : polynomialCompletion A I ι := g.val

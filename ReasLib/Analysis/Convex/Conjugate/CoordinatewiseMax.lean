@@ -6,6 +6,7 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.Tactic
+public import ReasLib.Analysis.Convex.StandardSimplex
 
 @[expose] public section
 open Matrix
@@ -19,9 +20,9 @@ theorem conjugate_coordinatewiseMax_eq_extendedIndicator_stdSimplex {n : ℕ}
     (fun y : Fin n → ℝ ↦
       conjugate_function (fun x : Fin n → ℝ ↦ (coordinatewiseMax x : EReal))
         (dotProductEquiv ℝ (Fin n) y)) =
-      extendedIndicator (stdSimplex ℝ (Fin n)) := by
+      extendedIndicator (standardSimplex ℝ (Fin n)) := by
   funext y
-  by_cases hy : y ∈ stdSimplex ℝ (Fin n)
+  by_cases hy : y ∈ standardSimplex ℝ (Fin n)
   · rw [extendedIndicator_of_mem hy, conjugate_function_apply]
     apply le_antisymm
     · apply sSup_le
@@ -94,8 +95,10 @@ theorem conjugate_coordinatewiseMax_eq_extendedIndicator_stdSimplex {n : ℕ}
           by_cases hij : i = j
           · simp [x, hij]
           · simp [x, hij]
-        · simpa [x, hkj] using
-            (Finset.le_sup' (s := Finset.univ) (f := x) (Finset.mem_univ k))
+        · have hxk : x k = 0 := by simp [x, hkj]
+          calc
+            0 = x k := hxk.symm
+            _ ≤ _ := Finset.le_sup' (s := Finset.univ) (f := x) (Finset.mem_univ k)
       have hvalue :
           (((dotProductEquiv ℝ (Fin n) y) x : ℝ) : EReal) - (coordinatewiseMax x : EReal) =
             (((m : ℝ) * gap : ℝ) : EReal) := by
@@ -202,7 +205,7 @@ theorem conjugate_coordinatewiseMax_eq_extendedIndicator_stdSimplex_apply {n : �
     [Nonempty (Fin n)] (y : Fin n → ℝ) :
     conjugate_function (fun x : Fin n → ℝ ↦ (coordinatewiseMax x : EReal))
         (dotProductEquiv ℝ (Fin n) y) =
-      extendedIndicator (stdSimplex ℝ (Fin n)) y := by
+      extendedIndicator (standardSimplex ℝ (Fin n)) y := by
   simpa using
     congrArg (fun f : (Fin n → ℝ) → EReal ↦ f y)
       conjugate_coordinatewiseMax_eq_extendedIndicator_stdSimplex
@@ -218,8 +221,8 @@ theorem conjugate_coordinatewiseMax_eq_if_mem_stdSimplex {n : ℕ} [Nonempty (Fi
     (y : Fin n → ℝ) :
     conjugate_function (fun x : Fin n → ℝ ↦ (coordinatewiseMax x : EReal))
         (dotProductEquiv ℝ (Fin n) y) =
-      if y ∈ stdSimplex ℝ (Fin n) then (0 : EReal) else ⊤ := by
-  by_cases hy : y ∈ stdSimplex ℝ (Fin n)
+      if y ∈ standardSimplex ℝ (Fin n) then (0 : EReal) else ⊤ := by
+  by_cases hy : y ∈ standardSimplex ℝ (Fin n)
   · simpa [hy] using
       conjugate_coordinatewiseMax_eq_extendedIndicator_stdSimplex_apply y
   · simpa [hy] using

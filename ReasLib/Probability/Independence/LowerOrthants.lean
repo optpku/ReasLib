@@ -55,7 +55,7 @@ theorem iIndepFun_iff_measure_iInter_preimage_Iic_eq_prod (μ : Measure Ω := by
     let A : ι → Set ℝ := fun i ↦ if hi : i ∈ J then Iic (x ⟨i, hi⟩) else univ
     have hA : ∀ i, i ∈ J → MeasurableSet (A i) := by
       intro i hi
-      simpa only [A, dif_pos hi] using measurableSet_Iic (a := x ⟨i, hi⟩)
+      simpa only [A, dite_eq_left hi] using measurableSet_Iic (a := x ⟨i, hi⟩)
     -- Specialize the measurable-set factorization to the selected closed lower intervals.
     have h_main := h.measure_inter_preimage_eq_mul J hA
     rw [← Set.iInter_subtype (· ∈ J) (fun j : J ↦ X j.1 ⁻¹' A j.1),
@@ -63,7 +63,7 @@ theorem iIndepFun_iff_measure_iInter_preimage_Iic_eq_prod (μ : Measure Ω := by
     have h_restrict : (fun j : J ↦ X j.1 ⁻¹' A j.1) =
         fun j : J ↦ X j.1 ⁻¹' Iic (x j) := by
       funext j
-      simp only [A, dif_pos j.2]
+      simp only [A, dite_eq_left j.2]
     exact (congrArg (fun f : J → Set Ω ↦ μ (⋂ j, f j) = ∏ j, μ (f j)) h_restrict).mp h_main
   · intro h
     -- The real closed lower intervals form a π-system generating the Borel σ-algebra.

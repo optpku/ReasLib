@@ -743,8 +743,8 @@ theorem ncard_edgeSet_augment_matching {M : G.Subgraph} {p : G.Walk u v} [Finite
     have hlen : 0 < p.length := Walk.not_nil_iff_lt_length.mp hp.not_nil
     have hidx : (0 : ℕ) = p.length := by
       apply hpPath.getVert_injOn
-      · simp [Set.mem_setOf_eq]
-      · simp [Set.mem_setOf_eq]
+      · simp [Set.mem_ofPred_eq]
+      · simp [Set.mem_ofPred_eq]
       · calc
           p.getVert 0 = u := p.getVert_zero
           _ = v := huvEq

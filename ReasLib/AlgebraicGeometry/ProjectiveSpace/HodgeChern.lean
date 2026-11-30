@@ -80,7 +80,7 @@ theorem hodgeChernSupport_le_coordinatePair (A : Type u) [CommRing A]
       hodgeChernSupport A n p I =
         ⨅ t : Fin (p + 1),
           (coordinateBasicOpen (R := A) n (I t) : (scheme A n).Opens) :=
-    if_neg hp
+    ite_eq_right hp
   rw [hsup, coordinatePairBasicOpen_eq]
   exact le_inf (iInf_le _ k.castSucc) (iInf_le _ k.succ)
 

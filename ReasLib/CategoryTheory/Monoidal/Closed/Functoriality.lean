@@ -573,7 +573,7 @@ theorem unitOfPreOfIsoUnit_app_expanded
     (unitOfPreOfIsoUnit H s p).app K =
       (unitNatIsoOf H).hom.app K ≫
         (preOf H (p ≫ s.hom)).app K := by
-  simpa using NatTrans.congr_app (unitOfPreOfIsoUnit_eq H s p) K
+  rw [unitOfPreOfIsoUnit_eq H s p, NatTrans.comp_app]
 
 /-- The unit constructed from an explicit tensor-unit identification is natural in its target
 object. -/

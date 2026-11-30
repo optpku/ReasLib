@@ -171,7 +171,8 @@ theorem has_nonnegative_rank_factorization_iff_exists_sum_vecMulVec
           (Matrix.sum_apply i j Finset.univ (fun h ↦ vecMulVec (F.col h) (W.row h)))
       rw [Matrix.mul_apply, hsum]
   · rintro ⟨U, V, hU, hV, hS⟩
-    refine (has_nonnegative_rank_factorization_iff).2 ⟨fun i h ↦ U h i, fun h j ↦ V h j, ?_, ?_, ?_⟩
+    refine (has_nonnegative_rank_factorization_iff).2
+      ⟨Matrix.of (fun i h ↦ U h i), Matrix.of (fun h j ↦ V h j), ?_, ?_, ?_⟩
     · intro i h
       exact hU h i
     · intro h j
@@ -182,7 +183,7 @@ theorem has_nonnegative_rank_factorization_iff_exists_sum_vecMulVec
           (∑ h, vecMulVec (U h) (V h)) i j = ∑ h, U h i * V h j := by
         simpa [Matrix.vecMulVec] using
           (Matrix.sum_apply i j Finset.univ (fun h ↦ vecMulVec (U h) (V h)))
-      rw [hsum, Matrix.mul_apply]
+      simp only [hsum, Matrix.mul_apply, Matrix.of_apply]
 
 section ZeroLEOneClass
 

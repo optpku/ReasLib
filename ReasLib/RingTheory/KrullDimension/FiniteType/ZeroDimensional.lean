@@ -107,7 +107,7 @@ algebra over a field. -/
 @[stacks 0ALW "finite maximal spectrum criterion"]
 theorem finiteMaximalSpectrum_iff_krullDimLE_zero :
     Finite (MaximalSpectrum S) ↔ Ring.KrullDimLE 0 S := by
-  simpa using ((zeroDimensionalTFAE (k := k) (S := S)).out 0 2 rfl rfl).symm
+  simpa using ((zeroDimensionalTFAE (k := k) (S := S)).out 1 3 rfl rfl).symm
 
 /-- The maximal spectrum is infinite exactly when the finite-type algebra is not
 zero-dimensional.  This is the negative, instance-producing form of

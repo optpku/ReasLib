@@ -78,7 +78,7 @@ private theorem translate_pow_isSFiniteKernel (μ : Measure E) [SFinite μ] (n :
 
 private theorem translate_pow_sFinite (μ : Measure E) [SFinite μ] (n : ℕ) (x : E) :
     SFinite ((translate μ ^ n) x) :=
-  @IsSFiniteKernel.sFinite E E _ _ (translate μ ^ n) (translate_pow_isSFiniteKernel μ n) x
+  @IsSFiniteKernel.sfinite E E _ _ (translate μ ^ n) (translate_pow_isSFiniteKernel μ n) x
 
 /-- The `n`-step row of a translation kernel at `x` is the convolution of the Dirac mass at
 `x` with its `n`-step row at zero. -/

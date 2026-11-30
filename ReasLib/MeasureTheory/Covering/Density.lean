@@ -179,7 +179,7 @@ private lemma setAverage_mono {d : ℕ} {s : Set (Fin d → ℝ)} {u v : (Fin d 
 
 /-- On a set of positive finite Lebesgue volume, the average of the sum of two integrable
 real functions equals the sum of their averages. -/
-private lemma setAverage_add {d : ℕ} {s : Set (Fin d → ℝ)} {u v : (Fin d → ℝ) → ℝ}
+private lemma setAverage_add_volume {d : ℕ} {s : Set (Fin d → ℝ)} {u v : (Fin d → ℝ) → ℝ}
     (hs0 : volume s ≠ 0) (hsfin : volume s ≠ ⊤)
     (hu : IntegrableOn u s volume) (hv : IntegrableOn v s volume) :
     ⨍ x in s, (u x + v x) ∂volume = (⨍ x in s, u x ∂volume) + (⨍ x in s, v x ∂volume) := by
@@ -199,7 +199,7 @@ private lemma setAverage_const_add {d : ℕ} {s : Set (Fin d → ℝ)} {g : (Fin
   calc
     ⨍ x in s, (c + g x) ∂volume
       = (⨍ x in s, (fun _ : Fin d → ℝ ↦ c) x ∂volume) + (⨍ x in s, g x ∂volume) := by
-          exact setAverage_add hs0 hsfin (integrableOn_const hsfin) hg
+          exact setAverage_add_volume hs0 hsfin (integrableOn_const hsfin) hg
     _ = c + ⨍ x in s, g x ∂volume := by
           rw [setAverage_const hs0 hsfin c]
 
@@ -543,7 +543,7 @@ theorem LocallyIntegrable.ae_tendsto_average_translated_smul {d : ℕ}
             have hpos : 0 < (q : ℝ) - f y := sub_pos.mpr hy'
             rw [max_eq_left (le_of_lt hpos)]
             linarith
-      rw [setAverage_const hs0 hsfin (q : ℝ), setAverage_add hs0 hsfin hf_int hminus_int] at hmono
+      rw [setAverage_const hs0 hsfin (q : ℝ), setAverage_add_volume hs0 hsfin hf_int hminus_int] at hmono
       exact hmono
     have : a < ⨍ y in s, f y ∂volume := by
       linarith

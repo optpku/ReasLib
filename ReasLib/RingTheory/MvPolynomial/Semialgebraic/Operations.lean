@@ -73,7 +73,7 @@ private lemma semialgebraicZeroValue {ι : Type*} [Finite ι] {f : (ι → ℝ) 
   constructor
   · rintro ⟨y, hValue, hTest⟩
     have hy : y () = 0 := by simpa only [MvPolynomial.eval_X, Sum.elim_inr] using hTest
-    simpa only [Set.mem_setOf_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr, hy,
+    simpa only [Set.mem_ofPred_eq, Function.comp_def, Sum.elim_inl, Sum.elim_inr, hy,
       WithTop.coe_zero] using hValue
   · intro hx
     refine ⟨fun _ ↦ 0, hx, ?_⟩
@@ -129,7 +129,7 @@ lemma Function.isSemialgebraic_add {ι : Type*} [Finite ι] {f g : (ι → ℝ) 
     MvPolynomial.X (Sum.inr false) + MvPolynomial.X (Sum.inr true) - MvPolynomial.X (Sum.inl none)
   refine (semialgebraicBinaryValue hf hg p).congr ?_
   intro x
-  simp only [Function.mem_finiteGraph, Set.mem_setOf_eq, p, MvPolynomial.eval_sub, map_add,
+  simp only [Function.mem_finiteGraph, Set.mem_ofPred_eq, p, MvPolynomial.eval_sub, map_add,
     MvPolynomial.eval_X, Sum.elim_inl, Sum.elim_inr, sub_eq_zero]
   generalize f (x ∘ some) = a
   generalize g (x ∘ some) = b
@@ -170,7 +170,7 @@ lemma Function.isSemialgebraic_mul {ι : Type*} [Finite ι] {f g : (ι → ℝ) 
     (semialgebraicEqTest (MvPolynomial.X (none : Option ι))) And
   refine (Set.isSemialgebraic_binary (semialgebraicBinaryValue hf hg p) hZero Or).congr ?_
   intro x
-  simpa only [Function.mem_finiteGraph, Set.mem_setOf_eq, p, MvPolynomial.eval_sub, map_mul,
+  simpa only [Function.mem_finiteGraph, Set.mem_ofPred_eq, p, MvPolynomial.eval_sub, map_mul,
     MvPolynomial.eval_X, Sum.elim_inl, Sum.elim_inr, sub_eq_zero]
     using (withTopMul_eq_coe_iff (f (x ∘ some)) (g (x ∘ some)) (x none)).symm
 
@@ -266,10 +266,10 @@ private lemma Function.isSemialgebraic_add3GraphWitness {ι : Type*} [Finite ι]
       h (((z ∘ some) ∘ some) ∘ some) =
         ((z (some (some none)) - z none - z (some none) : ℝ) : WithTop ℝ) := by
     simp only [S, pull, Set.mem_inter_iff, Set.mem_preimage, Function.finiteGraph,
-      Set.mem_setOf_eq, p, Function.comp_def, Option.elim_some, Option.elim_none, A, B, C,
+      Set.mem_ofPred_eq, p, Function.comp_def, Option.elim_some, Option.elim_none, A, B, C,
       MvPolynomial.eval_X, map_sub, embed]
   ext z
-  simp only [Set.mem_image, Function.finiteGraph, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Function.finiteGraph, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨_, ⟨w, hw, rfl⟩, rfl⟩
     -- A witness evaluates the sum at three finite real values.

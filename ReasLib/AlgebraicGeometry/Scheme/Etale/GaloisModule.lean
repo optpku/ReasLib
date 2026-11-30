@@ -119,26 +119,22 @@ def etaleStalkAction
 theorem etaleStalkAction_map_one
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}) :
     ModuleCat.ofHom (etaleStalkAction K Ksep F 1).hom.toIntLinearMap =
-      (1 : End (ModuleCat.of ℤ (etaleFiber K Ksep F))) := by
+      (1 : End (ModuleCat.of ℤ (etaleFiber K Ksep F))).asHom := by
   have h : (geometricPointIso K Ksep 1).hom =
       𝟙 (Over.mk (geometricPoint K Ksep)) := by
     apply Over.OverMorphism.ext
     change Spec.map (CommRingCat.ofHom (1 : Gal(Ksep / K)).toRingHom) = 𝟙 _
-    rw [← Spec.map_id]
-    rfl
+    rw [← Spec.map_id] <;> rfl
   have hp : (⟨etaleFiberAction K Ksep 1⟩ : etalePoint K Ksep ⟶ etalePoint K Ksep) =
       𝟙 (etalePoint K Ksep) := by
     apply GrothendieckTopology.Point.hom_ext
-    dsimp only [etaleFiberAction, Scheme.Etale.geometricPointFiberMap]
-    rw [h]
-    simp only [op_id, Functor.map_id, Functor.whiskerLeft_id]
-    rfl
+    change etaleFiberAction K Ksep 1 = 𝟙 _
+    simp only [etaleFiberAction, Scheme.Etale.geometricPointFiberMap, h, op_id]
+    rw [coyoneda.map_id, Functor.whiskerLeft_id'] <;> rfl
   have ha : etaleStalkAction K Ksep F 1 = 𝟙 (etaleFiber K Ksep F) := by
     unfold etaleStalkAction
-    rw [hp, GrothendieckTopology.Point.Hom.sheafFiber_id]
-    rfl
-  rw [ha]
-  rfl
+    rw [hp, GrothendieckTopology.Point.Hom.sheafFiber_id] <;> rfl
+  rw [ha] <;> rfl
 
 /-- Composition of Galois automorphisms agrees with composition of their additive stalk maps. -/
 theorem etaleStalkAction_map_mul
@@ -155,7 +151,8 @@ theorem etaleStalkAction_map_mul
         Spec.map (CommRingCat.ofHom tau.toRingHom)
     rw [← Spec.map_comp]
     rfl
-  let p (g : Gal(Ksep/K)) : End (etalePoint K Ksep) := ⟨etaleFiberAction K Ksep g⟩
+  let p (g : Gal(Ksep/K)) : etalePoint K Ksep ⟶ etalePoint K Ksep :=
+    ⟨etaleFiberAction K Ksep g⟩
   have hp : p (sigma * tau) = p sigma ≫ p tau := by
     apply GrothendieckTopology.Point.hom_ext
     change etaleFiberAction K Ksep (sigma * tau) =

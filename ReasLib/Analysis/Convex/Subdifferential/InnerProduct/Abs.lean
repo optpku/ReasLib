@@ -10,7 +10,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Calculus
 public import ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
@@ -35,7 +35,7 @@ theorem innerProductSubdifferentialAt_abs (x : ℝ) :
     change toDualMap ℝ ℝ z ∈ strongDualSubdifferential (fun y : ℝ => (‖y‖ : EReal)) 0 ↔ _
     rw [mem_strongDualSubdifferential_norm_zero_iff]
     simpa only [(toDualMap ℝ ℝ).norm_map,Real.norm_eq_abs,mem_Icc] using (abs_le (a:=z) (b:=1))
-  · rw [if_neg hx,← innerProductSubdifferentialWithinAt_univ]
+  · rw [ite_eq_right hx,← innerProductSubdifferentialWithinAt_univ]
     have hd : HasGradientAt abs (Real.sign x) x := by
       obtain hn | hp := lt_or_gt_of_ne hx
       · simpa [Real.sign_of_neg hn] using (hasDerivAt_abs_neg hn).hasGradientAt
@@ -104,13 +104,13 @@ theorem euclidean_subdifferentialAt_abs_eq_piecewise
   by_cases hx : x = 0
   · subst x
     ext z
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact mem_euclideanSubdifferentialAt_abs_zero_iff
   · have hconvex : ConvexOn ℝ Set.univ (fun y : ℝ ↦ |y|) := by
       simpa [Real.norm_eq_abs] using!
         (convexOn_univ_norm : ConvexOn ℝ Set.univ (fun y : ℝ ↦ ‖y‖))
     have hdiff : DifferentiableAt ℝ (fun y : ℝ ↦ |y|) x := differentiableAt_abs hx
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     simpa only [gradient_abs_eq_sign] using
       (euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt hconvex hdiff)
 

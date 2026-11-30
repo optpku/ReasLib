@@ -948,7 +948,7 @@ lemma unscaledCenterResidual_uniformBound (β B : ℝ) (hβ : 0 < β)
         intro θ r hr hθ hr0
         have hzero : θ.1 * r ^ (3 : ℕ) ≠ 0 :=
           mul_ne_zero hθ (pow_ne_zero 3 hr0)
-        simp only [Q, hzero, if_false, smul_eq_mul]
+        simp only [Q, hzero, ite_false, smul_eq_mul]
         rw [mul_div_cancel₀ _ hzero]
       intro θ r hr
       by_cases hθ : θ.1 = 0

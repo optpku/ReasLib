@@ -171,7 +171,6 @@ private theorem tensorHomComparison_curryIso_uncurry (K L M : C) :
   change uncurry _ = _ at h
   rw [h]
   simp [tensorLeftTensorAdjunction, Adjunction.ofNatIsoLeft]
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHomComparison_curryIso_natural_left

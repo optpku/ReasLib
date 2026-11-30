@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Data.Sign.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Sign.Defs
 import Mathlib.Data.Finset.Union
 
 public section

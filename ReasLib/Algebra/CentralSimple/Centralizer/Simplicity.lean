@@ -10,6 +10,7 @@ public import ReasLib.Algebra.CentralSimple.SimpleModule.SimpleModule
 public import ReasLib.Algebra.CentralSimple.TensorProduct
 public import Mathlib.Algebra.BrauerGroup.Defs
 public import Mathlib.Tactic.CrossRefAttribute
+import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # Simplicity of the Centralizer
 
@@ -208,9 +209,7 @@ private theorem tensor_product_action_to_End_tmul_apply
     [Module k M] [IsScalarTower k A M] (b : B) (l : Module.End A M) (m : M) :
     tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M) (b ⊗ₜ[k] l) m =
       (b : A) • l m := by
-  -- Evaluate the defining tensor-product lift on a pure tensor.
-  rw [tensor_product_action_to_End, Algebra.TensorProduct.lift_tmul]
-  simp [subalgebra_action_to_End, moduleEnd_action_to_End]
+  rfl
 
 /-- The tensor-product action on `M` obtained from the commuting
 `B`- and `Module.End A M`-actions. -/

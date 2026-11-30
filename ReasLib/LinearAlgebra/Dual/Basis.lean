@@ -15,9 +15,9 @@ variable [CommSemiring R] [Fintype ι] [AddCommMonoid E] [Module R E]
 of the dual functional's basis evaluations with the vector's coordinates. -/
 public theorem Module.dualPairing_eq_basis_dotProduct
     (B : Basis ι R E) (s : Dual R E) (x : E) :
-    Module.dualPairing R E s x = (fun i ↦ s (B i)) ⬝ᵥ B.equivFun x := by
+    (LinearMap.id : Dual R E →ₗ[R] Dual R E) s x = (fun i ↦ s (B i)) ⬝ᵥ B.equivFun x := by
   classical
-  rw [Module.dualPairing_apply]
+  change s x = _
   calc
     s x = s (∑ i : ι, B.equivFun x i • B i) := by
       exact congrArg s (B.sum_equivFun x).symm

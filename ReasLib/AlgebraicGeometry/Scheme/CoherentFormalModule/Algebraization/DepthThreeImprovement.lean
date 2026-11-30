@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Inequalities
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.MapAnnihilation
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology

@@ -133,8 +133,8 @@ theorem rightScalarMultiple_zero_eq_extendedIndicator {n : Nat}
   funext y
   rw [rightScalarMultiple_zero_eval hne y]
   by_cases hy : y = 0
-  · rw [if_pos hy, extendedIndicator_of_mem (Set.mem_singleton_iff.mpr hy)]
-  · rw [if_neg hy, extendedIndicator_of_not_mem (fun h => hy (Set.mem_singleton_iff.mp h))]
+  · rw [ite_eq_left hy, extendedIndicator_of_mem (Set.mem_singleton_iff.mpr hy)]
+  · rw [ite_eq_right hy, extendedIndicator_of_not_mem (fun h => hy (Set.mem_singleton_iff.mp h))]
 
 /-- If `f` is positively homogeneous, all positive right scalar multiples equal `f`. -/
 private lemma rightScalarMultiple_eq_self_of_posHom {n : Nat} {f : (Fin n → Real) → EReal}

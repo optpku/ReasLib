@@ -372,7 +372,7 @@ theorem convex_l_smooth_iff_quadratic_upper_model
       List.TFAE.out
         (convex_l_smooth_tfae
           f hf_convex hf_diff L hL)
-        0 1
+        1 2
         (by rfl)
         (by rfl)
   · have hL0 : L = 0 := le_antisymm (not_lt.mp hL) (by positivity)
@@ -423,7 +423,7 @@ theorem convex_l_smooth_iff_gradient_quadratic_lower_bound
     List.TFAE.out
       (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
-      0 2
+      1 3
       (by rfl)
       (by rfl)
 
@@ -448,7 +448,7 @@ theorem convex_l_smooth_iff_convex_combination_quadratic_lower_bound
     List.TFAE.out
       (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
-      0 4
+      1 5
       (by rfl)
       (by rfl)
 

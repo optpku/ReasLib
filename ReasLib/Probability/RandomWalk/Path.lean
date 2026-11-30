@@ -74,7 +74,11 @@ lemma pathPartialSum_add (ω : ℕ → E) (k j : ℕ) :
       pathPartialSum ω k + pathPartialSum ((Stream'.tail^[k]) ω) j := by
   -- Proof comment: split the finite sum at `k`, then rewrite the tail coordinates as shifted
   -- original coordinates.
-  simp [pathPartialSum, Finset.sum_range_add, Stream'.iterate_tail_apply]
+  simp only [pathPartialSum, Finset.sum_range_add]
+  refine congrArg (fun s : E => (∑ i ∈ Finset.range k, ω i) + s) ?_
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  exact (Stream'.iterate_tail_apply ω k i).symm
 
 /-- The event that the partial sums of `X` return to zero infinitely often at positive times. -/
 @[expose] def returnsToZeroInfinitelyOften {Ω : Type*} (X : ℕ → Ω → E) : Set Ω :=

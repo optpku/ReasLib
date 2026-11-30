@@ -102,8 +102,8 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
             if (p : ℕ) = (cs i).pc then f p * ordFlagK P (cs i) p else 0 := by
         funext p
         by_cases hp : (p : ℕ) = (cs i).pc
-        · rw [if_pos hp, if_pos hp]
-        · rw [if_neg hp, if_neg hp, Nat.mul_zero]
+        · rw [ite_eq_left hp, ite_eq_left hp]
+        · rw [ite_eq_right hp, ite_eq_right hp, Nat.mul_zero]
       rw [show (∑ p : Fin P.length,
           f p * (if (p : ℕ) = (cs i).pc then ordFlagK P (cs i) p else 0))
           = ∑ p : Fin P.length,
@@ -119,8 +119,8 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
             if (p : ℕ) = (cs i).pc then f p * (1 - ordFlagK P (cs i) p) else 0 := by
         funext p
         by_cases hp : (p : ℕ) = (cs i).pc
-        · rw [if_pos hp, if_pos hp]
-        · rw [if_neg hp, if_neg hp, Nat.mul_zero]
+        · rw [ite_eq_left hp, ite_eq_left hp]
+        · rw [ite_eq_right hp, ite_eq_right hp, Nat.mul_zero]
       rw [show (∑ p : Fin P.length,
           f p * (if (p : ℕ) = (cs i).pc then 1 - ordFlagK P (cs i) p else 0))
           = ∑ p : Fin P.length,
@@ -136,9 +136,9 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         funext p
         by_cases hp : (p : ℕ) = (cs i).pc
         · have hle := ordFlagK_le_one P (cs i) p
-          rw [if_pos hp, if_pos hp, if_pos hp]
+          rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left hp]
           omega
-        · rw [if_neg hp, if_neg hp, if_neg hp]
+        · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right hp]
       rw [show (∑ p : Fin P.length,
           ((if (p : ℕ) = (cs i).pc then ordFlagK P (cs i) p else 0)
             + (if (p : ℕ) = (cs i).pc then 1 - ordFlagK P (cs i) p else 0)))
@@ -154,9 +154,9 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         funext p
         by_cases hp : (p : ℕ) = (cs i).pc
         · have hle := ordFlagK_le_one P (cs i) p
-          rw [if_pos hp, if_pos hp, if_pos hp,
+          rw [ite_eq_left hp, ite_eq_left hp, ite_eq_left hp,
             show ordFlagK P (cs i) p + (1 - ordFlagK P (cs i) p) = 1 from by omega, Nat.mul_one]
-        · rw [if_neg hp, if_neg hp, if_neg hp]
+        · rw [ite_eq_right hp, ite_eq_right hp, ite_eq_right hp]
           simp
       rw [show (∑ p : Fin P.length, (p : ℕ) *
           ((if (p : ℕ) = (cs i).pc then ordFlagK P (cs i) p else 0)
@@ -196,7 +196,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
       · intro p
         by_cases hp : (p : ℕ) = (cs i).pc
         · have hpq : p = q := Fin.ext hp
-          rw [if_pos hp, hpq, hord]
+          rw [ite_eq_left hp, hpq, hord]
           simp
         · simp [hp]
       · intro s hzs
@@ -215,11 +215,11 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         · have hpq : p = q := Fin.ext hp
           rw [hpq, hinstr]
           simpa [Instr.jumpPos, hpcn] using hb0
-        · rw [if_neg hp] at hA; omega
+        · rw [ite_eq_right hp] at hA; omega
       · intro p hZ
         by_cases hp : (p : ℕ) = (cs i).pc
-        · rw [if_pos hp, show p = q from Fin.ext hp, hord] at hZ; omega
-        · rw [if_neg hp] at hZ; omega
+        · rw [ite_eq_left hp, show p = q from Fin.ext hp, hord] at hZ; omega
+        · rw [ite_eq_right hp] at hZ; omega
       · exact hb1
     · -- a decrement
       rcases eq_or_ne ((cs i).regs r) 0 with hz0 | hz0
@@ -231,7 +231,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         have hexec : cs (i + 1) = ⟨jzero, (cs i).regs⟩ := by
           rw [hnext, hget, hinstr]
           simp only [Instr.exec]
-          rw [if_pos hz0]
+          rw [ite_eq_left hz0]
         have hpcn : (cs (i + 1)).pc = jzero := by rw [hexec]
         have hrn : ∀ s, (cs (i + 1)).regs s = (cs i).regs s := by intro s; rw [hexec]
         refine ⟨hsum1, hsumPc.symm, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by omega, ?_⟩ <;>
@@ -246,7 +246,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         · intro p
           by_cases hp : (p : ℕ) = (cs i).pc
           · have hpq : p = q := Fin.ext hp
-            rw [if_pos hp, hpq, hord, hinstr]
+            rw [ite_eq_left hp, hpq, hord, hinstr]
             simp [Instr.branches]
           · simp [hp]
         · intro s hzs
@@ -254,7 +254,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
           simp only [Instr.lossAt, Nat.sub_zero, Nat.mul_one] at hzs
           by_cases hs : r = s
           · subst hs; exact hz0
-          · rw [if_neg hs] at hzs; omega
+          · rw [ite_eq_right hs] at hzs; omega
         · intro s
           rw [hsumA (fun p => (P.get p).lossAt s), hord]
           simp
@@ -263,14 +263,14 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
           simpa using hbr s
         · intro p hA
           by_cases hp : (p : ℕ) = (cs i).pc
-          · rw [if_pos hp, show p = q from Fin.ext hp, hord] at hA; omega
-          · rw [if_neg hp] at hA; omega
+          · rw [ite_eq_left hp, show p = q from Fin.ext hp, hord] at hA; omega
+          · rw [ite_eq_right hp] at hA; omega
         · intro p hZ
           by_cases hp : (p : ℕ) = (cs i).pc
           · have hpq : p = q := Fin.ext hp
             rw [hpq, hinstr]
             simpa [Instr.jumpZero, hpcn] using hb0
-          · rw [if_neg hp] at hZ; omega
+          · rw [ite_eq_right hp] at hZ; omega
         · exact hb1
       · -- the positive branch
         have hord : ordFlagK P (cs i) q = 1 := by
@@ -281,7 +281,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
             = ⟨jpos, Function.update (cs i).regs r ((cs i).regs r - 1)⟩ := by
           rw [hnext, hget, hinstr]
           simp only [Instr.exec]
-          rw [if_neg hz0]
+          rw [ite_eq_right hz0]
         have hpcn : (cs (i + 1)).pc = jpos := by rw [hexec]
         have hpos : 0 < (cs i).regs r := Nat.pos_of_ne_zero hz0
         have hrn : ∀ s, (cs (i + 1)).regs s + (if r = s then 1 else 0) = (cs i).regs s := by
@@ -303,7 +303,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         · intro p
           by_cases hp : (p : ℕ) = (cs i).pc
           · have hpq : p = q := Fin.ext hp
-            rw [if_pos hp, hpq, hord, hinstr]
+            rw [ite_eq_left hp, hpq, hord, hinstr]
             simp [Instr.branches]
           · simp [hp]
         · intro s hzs
@@ -315,8 +315,8 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
           simp only [Instr.lossAt, Nat.mul_one]
           have := hrn s
           by_cases hs : r = s
-          · subst hs; rw [if_pos rfl] at this ⊢; omega
-          · rw [if_neg hs] at this ⊢; omega
+          · subst hs; rw [ite_eq_left rfl] at this ⊢; omega
+          · rw [ite_eq_right hs] at this ⊢; omega
         · intro s
           rw [hsumA (fun p => (P.get p).lossAt s), hord, hinstr]
           simp only [Instr.lossAt, Nat.mul_one]
@@ -327,11 +327,11 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
           · have hpq : p = q := Fin.ext hp
             rw [hpq, hinstr]
             simpa [Instr.jumpPos, hpcn] using hb0
-          · rw [if_neg hp] at hA; omega
+          · rw [ite_eq_right hp] at hA; omega
         · intro p hZ
           by_cases hp : (p : ℕ) = (cs i).pc
-          · rw [if_pos hp, show p = q from Fin.ext hp, hord] at hZ; omega
-          · rw [if_neg hp] at hZ; omega
+          · rw [ite_eq_left hp, show p = q from Fin.ext hp, hord] at hZ; omega
+          · rw [ite_eq_right hp] at hZ; omega
         · exact hb1
   · rintro ⟨A, Z, res, h⟩ i hi
     obtain ⟨hone, hpcH, hpcN, hupd, hzb, hzero, hres, hresb, htA, htZ, hpb, hrb⟩ := h i hi
@@ -384,11 +384,11 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
         rcases eq_or_ne s r with rfl | hs
         · rw [Function.update_self]
           have h1 := hrn s
-          rw [if_pos rfl] at h1
+          rw [ite_eq_left rfl] at h1
           omega
         · rw [Function.update_of_ne hs]
           have h1 := hrn s
-          rw [if_neg (Ne.symm hs)] at h1
+          rw [ite_eq_right (Ne.symm hs)] at h1
           omega
       · rcases hAZ with ⟨hAq, hZq⟩ | ⟨hAq, hZq⟩
         · -- the positive branch
@@ -408,17 +408,17 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
             simp only [Instr.lossAt, Instr.gainAt, Nat.mul_one, Nat.add_zero] at hu
             exact hu
           simp only [Instr.exec]
-          rw [if_neg (by omega : ¬ (cs i).regs r = 0)]
+          rw [ite_eq_right (by omega : ¬ (cs i).regs r = 0)]
           refine config_ext (by simpa using hpcn) fun s => ?_
           change (cs (i + 1)).regs s = Function.update (cs i).regs r ((cs i).regs r - 1) s
           rcases eq_or_ne s r with rfl | hs
           · rw [Function.update_self]
             have h1 := hrn s
-            rw [if_pos rfl] at h1
+            rw [ite_eq_left rfl] at h1
             omega
           · rw [Function.update_of_ne hs]
             have h1 := hrn s
-            rw [if_neg (Ne.symm hs)] at h1
+            rw [ite_eq_right (Ne.symm hs)] at h1
             omega
         · -- the zero branch
           have hzsum : (∑ p : Fin P.length, (P.get p).lossAt r * Z i p) = 1 := by
@@ -437,7 +437,7 @@ theorem blockStepK_iff (P : Program (k + 1)) (w n : ℕ) (cs : ℕ → Config (k
             simp only [Nat.mul_zero, Nat.add_zero] at hu
             exact hu
           simp only [Instr.exec]
-          rw [if_pos hr0]
+          rw [ite_eq_left hr0]
           exact config_ext (by simpa using hpcn) fun s => by simpa using hrn s
     have hfits : FitsConfig w (step P (cs i)) := by rw [← hnext]; exact hfit (i + 1)
     have := encodedStep_configCode (hfit i) hfits hpcLt

@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Ring.Pi
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import ReasLib.RingTheory.Topology.AdicStar
 public import ReasLib.RingTheory.Topology.LocalizeSquare

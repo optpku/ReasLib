@@ -362,7 +362,7 @@ private theorem scaledResidualProduct_fst_eq
     calc
       Measure.map Prod.fst ((ρ Set.univ)⁻¹ • (ρ.prod σ))
           = (ρ Set.univ)⁻¹ • Measure.map Prod.fst (ρ.prod σ) := by
-              rw [Measure.map_smul]
+              exact Measure.map_smul _ measurable_fst.aemeasurable
       _ = (ρ Set.univ)⁻¹ • ((σ Set.univ) • ρ) := by
               rw [Measure.map_fst_prod]
       _ = ((ρ Set.univ)⁻¹ * σ Set.univ) • ρ := by
@@ -389,7 +389,7 @@ private theorem scaledResidualProduct_snd_eq
     calc
       Measure.map Prod.snd ((ρ Set.univ)⁻¹ • (ρ.prod σ))
           = (ρ Set.univ)⁻¹ • Measure.map Prod.snd (ρ.prod σ) := by
-              rw [Measure.map_smul]
+              exact Measure.map_smul _ measurable_snd.aemeasurable
       _ = (ρ Set.univ)⁻¹ • ((ρ Set.univ) • σ) := by
               rw [Measure.map_snd_prod]
       _ = ((ρ Set.univ)⁻¹ * ρ Set.univ) • σ := by

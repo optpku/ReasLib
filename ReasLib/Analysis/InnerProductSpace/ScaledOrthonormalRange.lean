@@ -232,12 +232,9 @@ private lemma weakspace_zero_nhds_contains_finite_dual_tube {V : Set (WeakSpace 
     rw [Seminorm.ball_finset_sup_eq_iInter _ _ _ hε]
     apply Set.mem_biInter
     intro f hf
-    change x ∈
-      {y : WeakSpace ℝ 𝓗 |
-        (((topDualPairing ℝ 𝓗).flip.toSeminormFamily f) (y - (0 : WeakSpace ℝ 𝓗)) < ε)}
-    simp only [Set.mem_setOf_eq, sub_zero]
-    rw [LinearMap.toSeminormFamily_apply]
-    exact hx f hf
+    change (B.toSeminormFamily f) ((toWeakSpace ℝ 𝓗).symm x - (0 : 𝓗)) < ε
+    simpa only [sub_zero, LinearMap.toSeminormFamily_apply, B, LinearMap.flip_apply,
+      topDualPairing_apply] using (hx f hf)
   exact hUV hx'
 
 -- Proof sketch: if `0 = α n • e n`, taking norms gives `0 = α n * ‖e n‖ = α n`, but
@@ -415,7 +412,7 @@ theorem zero_mem_closure_weakImage_range_smul (e : ℕ → 𝓗)
       toWeakSpace ℝ 𝓗 (α n • e n) ∈
         {x : WeakSpace ℝ 𝓗 | ∀ f ∈ s, ‖f ((toWeakSpace ℝ 𝓗).symm x)‖ < ε} := by
     show ∀ f ∈ s, ‖f ((toWeakSpace ℝ 𝓗).symm (toWeakSpace ℝ 𝓗 (α n • e n)))‖ < ε
-    simpa [toWeakSpace] using hn
+    simpa only [LinearEquiv.symm_apply_apply] using hn
   refine ⟨toWeakSpace ℝ 𝓗 (α n • e n), ?_⟩
   constructor
   · exact hsubset hsmall

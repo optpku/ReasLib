@@ -81,14 +81,14 @@ theorem positiveOperatorCoordBound_le (a : L1Seq) (n : ℕ) :
   have hTailAbs : Summable (fun m : ℕ ↦ if n < m then |a m| else 0) :=
     hAbs.summable_of_eq_zero_or_self fun m ↦ by
       by_cases hnm : n < m
-      · exact Or.inr (if_pos hnm)
-      · exact Or.inl (if_neg hnm)
+      · exact Or.inr (ite_eq_left hnm)
+      · exact Or.inl (ite_eq_right hnm)
   have hTail : (∑' m : ℕ, if n < m then |a m| else 0) ≤ ‖a‖ := by
     rw [norm_eq_tsum_abs]
     refine Summable.tsum_le_tsum (fun m ↦ ?_) hTailAbs hAbs
     by_cases hnm : n < m
-    · simp only [if_pos hnm, le_refl]
-    · simp only [if_neg hnm, abs_nonneg]
+    · simp only [ite_eq_left hnm, le_refl]
+    · simp only [ite_eq_right hnm, abs_nonneg]
   -- Add the two estimates and collect the norm coefficients.
   calc
     |a n| + 2 * (∑' m : ℕ, if n < m then |a m| else 0) ≤
@@ -109,12 +109,12 @@ private theorem summable_positiveOperatorTail (a : L1Seq) (n : ℕ) :
   -- Each kernel coefficient lies in `[0, 1]`, so comparison with `|a m|` applies.
   refine hAbs.of_norm_bounded (fun m ↦ ?_)
   by_cases hnm : n < m
-  · rw [if_pos hnm, Real.norm_eq_abs, abs_mul,
+  · rw [ite_eq_left hnm, Real.norm_eq_abs, abs_mul,
       abs_of_nonneg (le_min (rationalTime_mem_Ioo n).1.le
         (rationalTime_mem_Ioo m).1.le)]
     exact mul_le_of_le_one_left (abs_nonneg (a m))
       ((min_le_left _ _).trans (rationalTime_mem_Ioo n).2.le)
-  · simp only [if_neg hnm, norm_zero, abs_nonneg]
+  · simp only [ite_eq_right hnm, norm_zero, abs_nonneg]
 
 /-- A positive-operator coordinate is dominated by its diagonal absolute value and
 twice the absolute strict upper tail. -/
@@ -131,8 +131,8 @@ private theorem abs_positiveOperatorCoord_le (a : L1Seq) (n : ℕ) :
   have hTailAbs : Summable (fun m : ℕ ↦ if n < m then |a m| else 0) :=
     hAbs.summable_of_eq_zero_or_self fun m ↦ by
       by_cases hnm : n < m
-      · exact Or.inr (if_pos hnm)
-      · exact Or.inl (if_neg hnm)
+      · exact Or.inr (ite_eq_left hnm)
+      · exact Or.inl (ite_eq_right hnm)
   -- Compare the weighted series with the unweighted absolute tail term by term.
   have hWeightedSum :
       |∑' m : ℕ, if n < m then min (rationalTime n) (rationalTime m) * a m else 0| ≤
@@ -140,12 +140,12 @@ private theorem abs_positiveOperatorCoord_le (a : L1Seq) (n : ℕ) :
     rw [← Real.norm_eq_abs]
     refine tsum_of_norm_bounded hTailAbs.hasSum (fun m ↦ ?_)
     by_cases hnm : n < m
-    · rw [if_pos hnm, if_pos hnm, Real.norm_eq_abs, abs_mul,
+    · rw [ite_eq_left hnm, ite_eq_left hnm, Real.norm_eq_abs, abs_mul,
         abs_of_nonneg (le_min (rationalTime_mem_Ioo n).1.le
           (rationalTime_mem_Ioo m).1.le)]
       exact mul_le_of_le_one_left (abs_nonneg (a m))
         ((min_le_left _ _).trans (rationalTime_mem_Ioo n).2.le)
-    · simp only [if_neg hnm, norm_zero, le_refl]
+    · simp only [ite_eq_right hnm, norm_zero, le_refl]
   -- Apply the triangle inequality, then insert the kernel and series bounds.
   have hDiagonalAbs : |rationalTime n * a n| = rationalTime n * |a n| := by
     rw [abs_mul, abs_of_nonneg (rationalTime_mem_Ioo n).1.le]
@@ -198,8 +198,8 @@ private theorem positiveOperatorValue_add (a b : L1Seq) :
           (if n < m then min (rationalTime n) (rationalTime m) * b m else 0) := by
     funext m
     by_cases hnm : n < m
-    · simp only [if_pos hnm, mul_add]
-    · simp only [if_neg hnm, add_zero]
+    · simp only [ite_eq_left hnm, mul_add]
+    · simp only [ite_eq_right hnm, add_zero]
   simp only [positiveOperatorValue, C0Seq.ofTendsto_apply, positiveOperatorCoord,
     ZeroAtInftyContinuousMap.add_apply, lp.coeFn_add, Pi.add_apply]
   rw [hTailAdd, (summable_positiveOperatorTail a n).tsum_add
@@ -218,9 +218,9 @@ private theorem positiveOperatorValue_smul (c : ℝ) (a : L1Seq) :
           (if n < m then min (rationalTime n) (rationalTime m) * a m else 0) := by
     funext m
     by_cases hnm : n < m
-    · simp only [if_pos hnm]
+    · simp only [ite_eq_left hnm]
       ring
-    · simp only [if_neg hnm, mul_zero]
+    · simp only [ite_eq_right hnm, mul_zero]
   simp only [positiveOperatorValue, C0Seq.ofTendsto_apply, positiveOperatorCoord,
     ZeroAtInftyContinuousMap.smul_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
   rw [hTailSmul, (summable_positiveOperatorTail a n).tsum_mul_left c]
