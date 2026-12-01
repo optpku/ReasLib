@@ -119,17 +119,31 @@ def status(out, log):
     if not (out / "provider").exists():
         print(json.dumps(plan["summary"], ensure_ascii=False))
         return
-    planned = {row["target"] for row in plan["modules"].values()
-               if (out / "provider" / path_of(row["target"])).is_file()}
-    observed, failed = set(), set()
+    pairs = {name: row["target"] for name, row in plan["modules"].items()
+             if (out / "provider" / path_of(row["target"])).is_file()}
+    planned = set(pairs.values())
+    observed, legacy, failed = set(), set(), set()
+    completed = 0
     if log:
         with log.open(errors="replace") as lines:
             for line in lines:
+                if line.startswith("Build completed successfully ("):
+                    completed += 1
                 event = re.match(r"([✔⚠✖]) \[\d+/\d+\] (?:Built|Replayed|Building) ([\w.]+)", line)
-                if event and event[2] in planned:
-                    (failed if event[1] == "✖" else observed).add(event[2])
-    print(json.dumps(dict(planned=len(planned), observed_successes=len(observed),
-                          failed_modules=sorted(failed), two_package_verification=verified.exists(),
+                if event:
+                    if event[1] == "✖":
+                        failed.add(event[2])
+                    elif event[2] in planned:
+                        observed.add(event[2])
+                    elif event[2] in pairs:
+                        legacy.add(event[2])
+    provider_done = completed >= 1 or verified.exists()
+    consumer_done = completed >= 2 or verified.exists()
+    print(json.dumps(dict(planned=len(planned),
+                          provider_passed=len(planned) if provider_done else len(observed),
+                          legacy_passed=len(planned) if consumer_done else len(legacy),
+                          failed_modules=sorted(failed), provider_build=provider_done,
+                          consumer_build=consumer_done, two_package_verification=verified.exists(),
                           installed=(out / "applied.json").exists()), indent=2))
 
 
