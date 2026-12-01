@@ -108,3 +108,9 @@ sbatch -p AMD -c 16 --mem=48G -t 00:15:00 -o .lake/ns-organic/uses-%j.log \
 ```
 
 该原理在 1,006 个来源模块中定位到三个声明，其中一个是交替流的模型估计，几何级数只出现在证明中。对照这三处推导，可以把多项式乘几何级数的可求和性放入主库的 `ReasLib.Analysis.SpecificLimits.GeometricSeries`。再由位移幂的推论分别实例化，模型特有的尺度假设和系数比较留在原专题。后续可用相同命令检查其他 Mathlib 或 ReasLib 声明。`--anchor` 可重复指定。
+
+## 迁入进度和旧入口回归
+
+逐文件进度见 [NS 迁移清单](../../work/NS-迁移清单.md)。清单分别统计 NS 本体和被其导入的支撑模块。已迁入条目按分支提交中的入口和受验源文件摘要核对，直接链接到数学实现；仅在隔离环境编译通过的候选仍列为未迁入。
+
+为一个已选择的闭包添加原样调用方，可以在 `verify` 后重复指定 `--client`。这些文件只在消费端编译，批次的落盘回执只包含 `--module` 选定的生产端闭包。例如选 `ForcedComputation.Scalar.WeaklySingularIntegral` 时，可把同目录的 `WeaklySingularContinuity` 与 `WeaklySingularOperator` 都作为调用方，三个参数均填写以 `ReasPool.openai.OAI.MathematicalPhysics.NavierStokes.` 开头的完整模块名。前者检验定义的一步展开，后者检验原定理能否在使用旧名称的代数证明中重写。

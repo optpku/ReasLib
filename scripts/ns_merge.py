@@ -32,56 +32,44 @@ EXISTING = {
 NATIVE_TOPICS = {
     "ForcedComputation.Flow.VariationBounds": (
         "ReasLib.Analysis.ODE.Gronwall.Variation",
-        "ODE", "OAI.ForcedComputation",
+        "OAI.ForcedComputation",
         "97f77ff45b9b33cd2176b5f5cd18237a47799a31d6b38e01f543531f5f1169e0",
     ),
     "ForcedComputation.Scalar.VolterraDifferentiation": (
         "ReasLib.MeasureTheory.Integral.Volterra.Derivative",
-        "intervalIntegral", "OAI.ForcedComputation",
+        "OAI.ForcedComputation",
         "7f20609aef406b30c137b110845d0e028c405076f6e60fd077146b6a170e52a2",
     ),
     "ForcedComputation.Scalar.WeaklySingularIntegral": (
         "ReasLib.MeasureTheory.Integral.Volterra.InverseSqrt",
-        "ReasLib.Volterra", "OAI.ForcedComputation.WeaklySingular",
+        "OAI.ForcedComputation.WeaklySingular",
         "441cd57350ba7af03189568d56962157e92bbea74d2658f58a373be58b9e69f5",
     ),
     "VelocityDetection.IntegrableSumNormed": (
         "ReasLib.MeasureTheory.Integral.LinearCombination",
-        "MeasureTheory", "OAI",
+        "OAI",
         "4e054702e8498ea5fa089e888f3e79b7e8a8371b3cd511af426f05101be2784f",
     ),
     "VelocityDetection.PeriodicIntegrableSumNormed": (
         "ReasLib.MeasureTheory.Integral.LinearCombination",
-        "MeasureTheory", "OAI",
+        "OAI",
         "02efe9627de61d6058495b565d02fe99dcde2d26082776cfd9b6e592f4687e36",
     ),
 }
 
 
-def native_topic_bridge(short, text, header_imports):
-    provider, canonical_ns, legacy_ns, reviewed_source = NATIVE_TOPICS[short]
+def native_topic_bridge(short, text, target, credit):
+    # The checked-in Lean entry point is the authoritative spelling of the old API.
+    # In particular theorem statements must mention legacy kernel names for ring/simp.
+    _, legacy_ns, reviewed_source = NATIVE_TOPICS[short]
     if digest(text.encode()) != reviewed_source:
         raise ValueError(f"source changed; review the native declarations for {short}")
-    # Preserve the public imports used by clients of the original (pre-module-system) file.
-    imports = ["public import " + ".".join(parts) for _, _, parts in header_imports(text)]
-    lines = ["module", "", *imports, "public import " + provider, "import Batteries.Tactic.Alias"]
-    if re.search(r"(?m)^def ", text):
-        lines.append("import Mathlib.Util.TermReduce")
-    lines.extend(["", "@[expose] public section", "", "namespace " + legacy_ns, ""])
-    names = []
-    for attr, kind, name in re.findall(r"(?m)^(@\[simp\] )?(theorem|lemma|def) (\w+)", text):
-        canonical = ("integrable_fintype_sum" if name in
-                     {"integrable_sum_normed", "periodic_integrable_sum_normed"} else name)
-        target = f"_root_.{canonical_ns}.{canonical}"
-        if kind == "def":
-            # Existing callers use unfold and simp only on the old name. Store the same
-            # body at that name so one unfolding step still exposes the kernel expression.
-            lines.append(f"{attr}noncomputable def {name} := delta% @{target}")
-        else:
-            lines.append(f"{attr}alias {name} := {target}")
-        names.append(legacy_ns + "." + name)
-    lines.extend(["", "end " + legacy_ns, ""])
-    return "\n".join(lines), names
+    bridge = (LIB / path_of(target)).read_text()
+    if not bridge.startswith(credit):
+        raise ValueError(f"source attribution differs for {short}")
+    names = [legacy_ns + "." + name for name in
+             re.findall(r"(?m)^(?:@\[simp\] )?(?:theorem|lemma|def) (\w+)", text)]
+    return bridge[len(credit):], names
 
 
 def digest(data):
@@ -354,11 +342,14 @@ def verify(args, pool, out, plan, header_imports):
         sources[name] = digest(raw)
         if sources[name] != records[name]["sha256"]:
             raise ValueError(f"source changed since planning: {name}")
+        upstream = path_of(name.removeprefix("ReasPool.openai."))
+        credit = f"/- Adapted from openai/math, lean/{upstream} at {origin} (Apache 2.0). -/\n"
+        target = records[name]["target"]
         text = raw.decode()
         short = name.removeprefix(SCOPE[1])
         if short in NATIVE_TOPICS or short in EXISTING:
             if short in NATIVE_TOPICS:
-                moved, names = native_topic_bridge(short, text, header_imports)
+                moved, names = native_topic_bridge(short, text, target, credit)
                 host_imports.add(NATIVE_TOPICS[short][0])
             else:
                 moved, names = curated_bridge(short, text, provider, header_imports)
@@ -378,9 +369,6 @@ def verify(args, pool, out, plan, header_imports):
                     host_imports.add(imported)
                 if imported in records:
                     moved = moved[:start] + records[imported]["target"] + moved[end:]
-        upstream = path_of(name.removeprefix("ReasPool.openai."))
-        credit = f"/- Adapted from openai/math, lean/{upstream} at {origin} (Apache 2.0). -/\n"
-        target = records[name]["target"]
         output = (credit + moved).encode()
         put(provider, target, output)
         targets[target] = digest(output)
@@ -400,7 +388,7 @@ def verify(args, pool, out, plan, header_imports):
     for client in args.client:
         if client not in records or client in selected or client == caller:
             raise ValueError(f"expected an additional downstream module outside the batch: {client}")
-        if not set(records[client]["dependencies"]) <= selected:
+        if not set(records[client]["dependencies"]) <= selected | set(args.client):
             raise ValueError(f"client dependencies missing from the selected batch: {client}")
         content = (pool / path_of(client)).read_bytes()
         sources[client] = digest(content)
