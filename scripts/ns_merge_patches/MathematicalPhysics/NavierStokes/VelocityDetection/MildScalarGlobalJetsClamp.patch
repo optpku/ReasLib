@@ -1,0 +1,10 @@
+--- a/MildScalarGlobalJetsClamp.lean
++++ b/MildScalarGlobalJetsClamp.lean
+@@ -267,6 +267,7 @@
+       rw [timeGenerator_nonpos hν W g hg a (le_refl 0)] at hr
+       simpa only [Iic_union_Ici, hasDerivWithinAt_univ] using hl.union hr
+ 
++set_option maxSynthPendingDepth 1 in
+ theorem contDiff_globalJets_nat (k : ℕ) (a : ℕ) :
+     ContDiff ℝ k (globalJets hν W g a) := by
+   induction k generalizing a with
