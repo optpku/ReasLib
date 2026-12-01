@@ -27,6 +27,55 @@ EXISTING = {
 }
 
 
+# These source modules keep their established NS import paths. Their mathematical
+# implementations live in the native topic modules; legacy names are public aliases.
+NATIVE_TOPICS = {
+    "ForcedComputation.Flow.VariationBounds": (
+        "ReasLib.Analysis.ODE.Gronwall.Variation",
+        "ODE", "OAI.ForcedComputation",
+        "97f77ff45b9b33cd2176b5f5cd18237a47799a31d6b38e01f543531f5f1169e0",
+    ),
+    "ForcedComputation.Scalar.VolterraDifferentiation": (
+        "ReasLib.MeasureTheory.Integral.Volterra.Derivative",
+        "intervalIntegral", "OAI.ForcedComputation",
+        "7f20609aef406b30c137b110845d0e028c405076f6e60fd077146b6a170e52a2",
+    ),
+    "ForcedComputation.Scalar.WeaklySingularIntegral": (
+        "ReasLib.MeasureTheory.Integral.Volterra.InverseSqrt",
+        "ReasLib.Volterra", "OAI.ForcedComputation.WeaklySingular",
+        "441cd57350ba7af03189568d56962157e92bbea74d2658f58a373be58b9e69f5",
+    ),
+    "VelocityDetection.IntegrableSumNormed": (
+        "ReasLib.MeasureTheory.Integral.LinearCombination",
+        "MeasureTheory", "OAI",
+        "4e054702e8498ea5fa089e888f3e79b7e8a8371b3cd511af426f05101be2784f",
+    ),
+    "VelocityDetection.PeriodicIntegrableSumNormed": (
+        "ReasLib.MeasureTheory.Integral.LinearCombination",
+        "MeasureTheory", "OAI",
+        "02efe9627de61d6058495b565d02fe99dcde2d26082776cfd9b6e592f4687e36",
+    ),
+}
+
+
+def native_topic_bridge(short, text, header_imports):
+    provider, canonical_ns, legacy_ns, reviewed_source = NATIVE_TOPICS[short]
+    if digest(text.encode()) != reviewed_source:
+        raise ValueError(f"source changed; review the native declarations for {short}")
+    # Preserve the public imports used by clients of the original (pre-module-system) file.
+    imports = ["public import " + ".".join(parts) for _, _, parts in header_imports(text)]
+    lines = ["module", "", *imports, "public import " + provider, "import Batteries.Tactic.Alias",
+             "", "@[expose] public section", "", "namespace " + legacy_ns, ""]
+    names = []
+    for attr, name in re.findall(r"(?m)^(@\[simp\] )?(?:theorem|lemma|def) (\w+)", text):
+        canonical = ("integrable_fintype_sum" if name in
+                     {"integrable_sum_normed", "periodic_integrable_sum_normed"} else name)
+        lines.append(f"{attr}alias {name} := _root_.{canonical_ns}.{canonical}")
+        names.append(legacy_ns + "." + name)
+    lines.extend(["", "end " + legacy_ns, ""])
+    return "\n".join(lines), names
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -298,12 +347,16 @@ def verify(args, pool, out, plan, header_imports):
             raise ValueError(f"source changed since planning: {name}")
         text = raw.decode()
         short = name.removeprefix(SCOPE[1])
-        if short in EXISTING:
-            moved, names = curated_bridge(short, text, provider, header_imports)
+        if short in NATIVE_TOPICS or short in EXISTING:
+            if short in NATIVE_TOPICS:
+                moved, names = native_topic_bridge(short, text, header_imports)
+                host_imports.add(NATIVE_TOPICS[short][0])
+            else:
+                moved, names = curated_bridge(short, text, provider, header_imports)
+                curated[EXISTING[short]] = CURATED_HASHES[short][1]
             api.extend(names)
             old_olean = pool / ".lake/namespaced/openai/.lake/build/lib/lean" / path_of(name).with_suffix(".olean")
             audit_rows.append("\t".join([str(old_olean), name, *names]))
-            curated[EXISTING[short]] = CURATED_HASHES[short][1]
         else:
             patch = LIB / "scripts/ns_merge_patches" / path_of(name.removeprefix(OAI)).with_suffix(".patch")
             if patch.is_file():
@@ -337,7 +390,7 @@ def verify(args, pool, out, plan, header_imports):
             (consumer / "UnmodifiedClient.lean").write_bytes(content)
     check = "NSMergeClient"
     imports = ([caller] if test_client else []) + sorted(n for n in selected
-                                                   if n.removeprefix(SCOPE[1]) in EXISTING)
+                                                   if n.removeprefix(SCOPE[1]) in (EXISTING.keys() | NATIVE_TOPICS.keys()))
     put(consumer, check, ("".join(f"import {n}\n" for n in imports)
                           + "".join(f"#check {n}\n" for n in api)).encode())
 

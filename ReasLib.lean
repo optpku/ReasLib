@@ -5409,6 +5409,7 @@ public import ReasLib.Analysis.Normed.Lp.WeightedDual
 public import ReasLib.Analysis.Normed.SupNormOn
 public import ReasLib.Analysis.Order.NonnegativeOrthant
 public import ReasLib.Analysis.Order.SignVector
+public import ReasLib.Analysis.ODE.Gronwall.Variation
 public import ReasLib.Analysis.PSeries
 public import ReasLib.Analysis.Polynomial.Interval
 public import ReasLib.Analysis.Polynomial.RealRoot
@@ -5866,11 +5867,14 @@ public import ReasLib.MeasureTheory.Integral.ChangeOfVariables
 public import ReasLib.MeasureTheory.Integral.EReal
 public import ReasLib.MeasureTheory.Integral.FundamentalTheorem
 public import ReasLib.MeasureTheory.Integral.Indicator
+public import ReasLib.MeasureTheory.Integral.LinearCombination
 public import ReasLib.MeasureTheory.Integral.PointwiseConvergence
 public import ReasLib.MeasureTheory.Integral.Prod
 public import ReasLib.MeasureTheory.Integral.SimpleMinorant
 public import ReasLib.MeasureTheory.Integral.UniformConvergence
 public import ReasLib.MeasureTheory.Integral.UpperLower
+public import ReasLib.MeasureTheory.Integral.Volterra.Derivative
+public import ReasLib.MeasureTheory.Integral.Volterra.InverseSqrt
 public import ReasLib.MeasureTheory.Lebesgue
 public import ReasLib.MeasureTheory.Lebesgue.Euclidean
 public import ReasLib.MeasureTheory.MeasurableFunction

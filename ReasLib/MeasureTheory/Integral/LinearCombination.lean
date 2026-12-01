@@ -16,4 +16,10 @@ theorem integrable_linear_combination {f g : α → ℝ} (hf : Integrable f μ) 
     (a b : ℝ) : Integrable (a • f + b • g) μ := by
   exact (hf.smul a).add (hg.smul b)
 
+/-- A finite sum of integrable functions into a normed additive group is integrable. -/
+theorem integrable_fintype_sum {α E ι : Type*} [MeasurableSpace α] {μ : Measure α}
+    [NormedAddCommGroup E] [Fintype ι] {f : ι → α → E} (hf : ∀ i, Integrable (f i) μ) :
+    Integrable (fun x ↦ ∑ i, f i x) μ :=
+  integrable_finsetSum _ (fun i _ ↦ hf i)
+
 end MeasureTheory
