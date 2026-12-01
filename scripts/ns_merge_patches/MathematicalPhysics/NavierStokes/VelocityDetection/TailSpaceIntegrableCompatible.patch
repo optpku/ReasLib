@@ -1,0 +1,43 @@
+--- a/TailSpaceIntegrableCompatible.lean
++++ b/TailSpaceIntegrableCompatible.lean
+@@ -98,7 +98,10 @@
+     { toFun := restrict hab
+       map_add' := by intros; apply value_injective; rfl
+       map_smul' := by intros; apply value_injective; rfl }
+-    1 (fun J => by simpa using norm_restrict_le hab J)
++    1 (fun J => by
++      change ‖restrict hab J‖ ≤ 1 * ‖J‖
++      rw [one_mul]
++      exact norm_restrict_le hab J)
+ 
+ private theorem init_cons {α : Type*} {k : ℕ} (i : α) (w : Fin (k + 1) → α) :
+     Fin.init (Fin.cons (α := fun _ => α) i w) = Fin.cons (α := fun _ => α) i (Fin.init w) := by
+@@ -155,7 +158,10 @@
+     { toFun := differentiate i
+       map_add' := by intros; apply Subtype.ext; rfl
+       map_smul' := by intros; apply Subtype.ext; rfl }
+-    1 (fun J => by simpa using norm_differentiate_le i J)
++    1 (fun J => by
++      change ‖differentiate i J‖ ≤ 1 * ‖J‖
++      rw [one_mul]
++      exact norm_differentiate_le i J)
+ 
+ def glueData {n a : ℕ} (v : compatible n) (D : Fin n → compatibleJets n a) : Data n (a + 1) :=
+   fun ⟨⟨k, hk⟩, w⟩ => match k, hk, w with
+@@ -263,6 +269,7 @@
+       ContinuousLinearMap.proj i
+     rw [he]
+ 
++set_option maxHeartbeats 800000 in
+ theorem exists_product {n : ℕ} (a : ℕ) (J K : compatibleJets n a) :
+     ∃ L : compatibleJets n a, value L = value J * value K ∧
+       ‖L‖ ≤ (2 : ℝ)^a * ‖J‖ * ‖K‖ := by
+@@ -277,7 +284,7 @@
+       _ ≤ ‖J‖ * ‖K‖ := mul_le_mul (norm_entry_le J 0 (by omega) Fin.elim0)
+         (norm_entry_le K 0 (by omega) Fin.elim0)
+           (norm_nonneg (entry K 0 (by omega) Fin.elim0)) (norm_nonneg J)
+-      _ = _ := by simp
++      _ = _ := by simp only [pow_zero, one_mul]
+   | succ a ih =>
+     let Jr := restrict (Nat.le_succ a) J
+     let Kr := restrict (Nat.le_succ a) K
