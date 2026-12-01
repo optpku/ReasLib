@@ -43,6 +43,12 @@ sbatch -p AMD -c 32 --mem=128G -t 02:00:00 -J ns-pilot \
 
 在 `verify` 后加 `--module 原模块全名` 可验证单个数学结果及其依赖闭包，可重复给出多个模块。`--through-wave 2` 包含前两层共 112 个模块。`--all` 会为全部 1,006 个模块建立兼容入口。整批可从 AMD 64 核、320G 开始，用独立的 `cache-full`。查看进展时按日志中的实际 `Built ReasLib.Analysis.FluidMechanics.NavierStokes.…` 统计，Lake 总任务数还含 Mathlib 等依赖。
 
+```bash
+sbatch -p AMD -c 64 --mem=320G -t 04:00:00 -J ns-root \
+  -o .lake/ns-integration/full-%j.log \
+  --wrap='python3 -Bu ../reaslib-435/scripts/ns_merge.py verify --all --build-cache .lake/ns-integration/cache-full --out .lake/ns-integration/full-$SLURM_JOB_ID'
+```
+
 生成候选后，`status` 可以边编译边读取日志。它给出本批模块数、日志中已观察到成功的目标数、直接失败的模块，以及两端验证与落盘回执是否已生成。增量命中时 Lake 有时会静默复用产物，运行中的成功数是下界。
 
 ```bash
@@ -62,3 +68,5 @@ python3 -B ../reaslib-435/scripts/ns_merge.py apply \
 按三个里程碑记录进度。第一步是主库中的首批模块、旧路径与真实调用方均通过；第二步是全部 1,006 个目标与相应兼容模块通过，形成可审查的源码和声明对应表；第三步是把受验的生产端收进主库，给真实 ReasPool 配置可取得的 ReasLib 固定提交，用受验兼容文件替换对应旧实现，复验真实主库和原 844 模块目标。第三步还应对原目录外已迁入的支撑模块复验其余直接调用方。
 
 运行目录下的 `provider/` 和 `consumer/` 是两端候选源码。`consumer/` 同时含测试文件，回接真实仓库时只取映射清单中对应旧模块路径的封装。独立消费端验证、主库落盘及真实下游切换各有自己的回执。一次全量候选编译通过，表示第二步达到；项目的数学定理和主题压缩率另外衡量。
+
+截至 2026-12-01，29 模块批次通过作业 `466372` 并落盘，其实际主库全目标通过作业 `466404`。全量作业 `466569` 已通过两个 Lake 包、1,006 个模块与旧入口，以及原样客户端和 51 项旧声明审计。两次主验证均以 Slurm `COMPLETED 0:0` 结束。下游固定提交以及其余 977 个候选的主库落盘属于第三步。
