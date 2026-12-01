@@ -64,13 +64,21 @@ def native_topic_bridge(short, text, header_imports):
         raise ValueError(f"source changed; review the native declarations for {short}")
     # Preserve the public imports used by clients of the original (pre-module-system) file.
     imports = ["public import " + ".".join(parts) for _, _, parts in header_imports(text)]
-    lines = ["module", "", *imports, "public import " + provider, "import Batteries.Tactic.Alias",
-             "", "@[expose] public section", "", "namespace " + legacy_ns, ""]
+    lines = ["module", "", *imports, "public import " + provider, "import Batteries.Tactic.Alias"]
+    if re.search(r"(?m)^def ", text):
+        lines.append("import Mathlib.Util.TermReduce")
+    lines.extend(["", "@[expose] public section", "", "namespace " + legacy_ns, ""])
     names = []
-    for attr, name in re.findall(r"(?m)^(@\[simp\] )?(?:theorem|lemma|def) (\w+)", text):
+    for attr, kind, name in re.findall(r"(?m)^(@\[simp\] )?(theorem|lemma|def) (\w+)", text):
         canonical = ("integrable_fintype_sum" if name in
                      {"integrable_sum_normed", "periodic_integrable_sum_normed"} else name)
-        lines.append(f"{attr}alias {name} := _root_.{canonical_ns}.{canonical}")
+        target = f"_root_.{canonical_ns}.{canonical}"
+        if kind == "def":
+            # Existing callers use unfold and simp only on the old name. Store the same
+            # body at that name so one unfolding step still exposes the kernel expression.
+            lines.append(f"{attr}noncomputable def {name} := delta% @{target}")
+        else:
+            lines.append(f"{attr}alias {name} := {target}")
         names.append(legacy_ns + "." + name)
     lines.extend(["", "end " + legacy_ns, ""])
     return "\n".join(lines), names
@@ -205,6 +213,7 @@ def run():
     choose.add_argument("--all", action="store_true")
     choose.add_argument("--through-wave", type=int, help="verify all modules up to this dependency depth")
     choose.add_argument("--module", action="append", help="original full module name; repeat to combine closures")
+    parser.add_argument("--client", action="append", default=[], help="check an unchanged downstream source in the scoped consumer")
     parser.add_argument("--build-cache", type=Path, help="reuse private Lake build artifacts across retries")
     parser.add_argument("--log", type=Path, help="Slurm log for live status")
     args = parser.parse_args()
@@ -388,6 +397,16 @@ def verify(args, pool, out, plan, header_imports):
             # Keep the legacy wrapper at its real import path. Elaborate the
             # unchanged client separately in the same downstream environment.
             (consumer / "UnmodifiedClient.lean").write_bytes(content)
+    for client in args.client:
+        if client not in records or client in selected or client == caller:
+            raise ValueError(f"expected an additional downstream module outside the batch: {client}")
+        if not set(records[client]["dependencies"]) <= selected:
+            raise ValueError(f"client dependencies missing from the selected batch: {client}")
+        content = (pool / path_of(client)).read_bytes()
+        sources[client] = digest(content)
+        if sources[client] != records[client]["sha256"]:
+            raise ValueError(f"client changed since planning: {client}")
+        put(consumer, client, content)
     check = "NSMergeClient"
     imports = ([caller] if test_client else []) + sorted(n for n in selected
                                                    if n.removeprefix(SCOPE[1]) in (EXISTING.keys() | NATIVE_TOPICS.keys()))
@@ -452,7 +471,7 @@ def verify(args, pool, out, plan, header_imports):
     receipt = dict(branch="lean-4.35", head=head, upstream=origin, pins=pins,
                    job=os.environ["SLURM_JOB_ID"], sources=sources, curated=curated,
                    targets=targets, aliases=api, unchanged_client=caller if test_client else None,
-                   consumer_targets=consumer_targets)
+                   consumer_targets=consumer_targets, additional_clients=args.client)
     save_json(out / "verified.json", receipt)
     print(f"Verified {len(targets)} target modules and {len(api)} legacy names", flush=True)
 
