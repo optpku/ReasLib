@@ -99,14 +99,20 @@ def enqueue(args):
                     (not args.base or commit(args.base) == spec["base"]), "existing request differs")
         else:
             base = commit(args.base or "HEAD")
-            require(base != sha, "candidate already at base")
-            git("merge-base", "--is-ancestor", base, sha)
-            verify_pins(base, sha)
-            git("update-ref", "refs/ns-service/" + sha, sha)
-            batch.mkdir(exist_ok=True)
-            save(batch / "spec.json", dict(candidate=sha, base=base, modules=modules, clients=clients,
-                                           created=time.time(), since=str(date.today())))
+            register(sha, base, modules, clients)
     print(batch)
+
+
+def register(sha, base, modules, clients, automatic=False):
+    """Record a pinned candidate while the caller holds queue.lock."""
+    batch = QUEUE / sha
+    require(base != sha, "candidate already at base")
+    git("merge-base", "--is-ancestor", base, sha)
+    verify_pins(base, sha)
+    git("update-ref", "refs/ns-service/" + sha, sha)
+    batch.mkdir(exist_ok=True)
+    save(batch / "spec.json", dict(candidate=sha, base=base, modules=modules, clients=clients,
+                                   automatic=automatic, created=time.time(), since=str(date.today())))
 
 
 def scheduler(job, name, since):
@@ -356,6 +362,8 @@ def main():
     add.add_argument("--base")
     for action in ("worker", "retry"):
         sub.add_parser(action).add_argument("batch")
+    sub.add_parser("start").add_argument("--batch-size", type=int, default=48)
+    sub.add_parser("stop")
     sub.add_parser("tick")
     sub.add_parser("status")
     sub.add_parser("next").add_argument("--limit", type=int, default=12)
@@ -363,7 +371,18 @@ def main():
     QUEUE.mkdir(parents=True, exist_ok=True)
     if a.action == "enqueue":
         enqueue(a)
-    elif a.action == "tick":
+    elif a.action in ("tick", "start", "stop"):
+        from ns_batches import refill
+        branch_guard()
+        if a.action in ("start", "stop"):
+            with lock(ROOT / "refill.lock"):
+                config = ROOT / "continuous.json"
+                if a.action == "stop":
+                    save(config, {"enabled": False})
+                    return
+                require(a.batch_size > 0, "batch size must be positive")
+                save(config, {"enabled": True, "size": a.batch_size})
+        refill(sys.modules[__name__])
         dispatch()
     elif a.action == "next":
         require(a.limit > 0, "limit must be positive")
@@ -383,6 +402,9 @@ def main():
             save(b / "attempt.json", {"number": n + 1})
             (b / "blocked.json").unlink()
     else:
+        for path in ("continuous.json", "feed.json"):
+            if (ROOT / path).is_file():
+                print(path, json.dumps(read(ROOT / path), ensure_ascii=False))
         for spec in sorted(QUEUE.glob("*/spec.json")):
             b = spec.parent
             attempt = read(b / "attempt.json") if (b / "attempt.json").is_file() else {}

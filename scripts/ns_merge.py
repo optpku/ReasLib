@@ -395,16 +395,22 @@ def verify(args, pool, out, plan, header_imports):
             # Keep the legacy wrapper at its real import path. Elaborate the
             # unchanged client separately in the same downstream environment.
             (consumer / "UnmodifiedClient.lean").write_bytes(content)
-    for client in args.client:
-        if client not in records or client in selected or client == caller:
-            raise ValueError(f"expected an additional downstream module outside the batch: {client}")
+    original_clients = []
+    for idx, client in enumerate(args.client):
+        if client not in records or client == caller:
+            raise ValueError(f"expected an additional downstream module: {client}")
         if not set(records[client]["dependencies"]) <= selected | set(args.client):
             raise ValueError(f"client dependencies missing from the selected batch: {client}")
         content = (pool / path_of(client)).read_bytes()
         sources[client] = digest(content)
         if sources[client] != records[client]["sha256"]:
             raise ValueError(f"client changed since planning: {client}")
-        put(consumer, client, content)
+        if client in selected:
+            filename = f"OriginalBatchClient{idx}.lean"
+            (consumer / filename).write_bytes(content)
+            original_clients.append(filename)
+        else:
+            put(consumer, client, content)
     check = "NSMergeClient"
     imports = ([caller] if test_client else []) + sorted(n for n in selected
                                                    if n.removeprefix(SCOPE[1]) in (EXISTING.keys() | NATIVE_TOPICS.keys()))
@@ -461,6 +467,9 @@ def verify(args, pool, out, plan, header_imports):
         subprocess.run(lake + consumer_targets, cwd=c, env=env, check=True)
         if test_client and caller in selected:
             subprocess.run(["lake", "env", "lean", "UnmodifiedClient.lean"], cwd=c, env=env, check=True)
+        for filename in original_clients:
+            print(f"Elaborating unchanged caller {filename}", flush=True)
+            subprocess.run(["lake", "env", "lean", filename], cwd=c, env=env, check=True)
         if audit_rows:
             audit = out / "audit.tsv"
             audit.write_text("\n".join(audit_rows) + "\n")
