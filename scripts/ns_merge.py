@@ -241,6 +241,20 @@ def stage_pool_consumer(pool, workspace, manifest, local_library, support, stage
     (workspace / "lakefile.toml").write_text(cfg)
 
 
+def stage_host_imports(modules, provider, curated, header_imports):
+    """Supply native ReasLib imports in the scoped producer and pin their sources."""
+    pending = list(modules)
+    while pending:
+        name = pending.pop()
+        if (provider / path_of(name)).is_file():
+            continue
+        data = (LIB / path_of(name)).read_bytes()
+        put(provider, name, data)
+        curated[name] = digest(data)
+        pending.extend(".".join(parts) for _, _, parts in header_imports(data.decode())
+                       if parts[0] == "ReasLib")
+
+
 def verify(args, pool, out, plan, header_imports):
     from priority_build import restore_mathlib, stage_package_sources
     manifest = json.loads((LIB / "lake-manifest.json").read_text())
@@ -274,6 +288,7 @@ def verify(args, pool, out, plan, header_imports):
     sources = {}
     targets = {}
     curated = {}
+    host_imports = set()
     origin = subprocess.check_output(["git", "-C", pool / "upstream/openai", "rev-parse", "HEAD"],
                                      text=True).strip()
     for name in sorted(selected):
@@ -297,6 +312,8 @@ def verify(args, pool, out, plan, header_imports):
             moved = text
             for start, end, parts in reversed(list(header_imports(text))):
                 imported = ".".join(parts)
+                if parts[0] == "ReasLib":
+                    host_imports.add(imported)
                 if imported in records:
                     moved = moved[:start] + records[imported]["target"] + moved[end:]
         upstream = path_of(name.removeprefix("ReasPool.openai."))
@@ -306,6 +323,7 @@ def verify(args, pool, out, plan, header_imports):
         put(provider, target, output)
         targets[target] = digest(output)
         put(consumer, name, f"import {target}\n".encode())
+    stage_host_imports(host_imports, provider, curated, header_imports)
     if test_client:
         content = (pool / path_of(caller)).read_bytes()
         if digest(content) != records[caller]["sha256"]:

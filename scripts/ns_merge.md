@@ -70,3 +70,29 @@ python3 -B ../reaslib-435/scripts/ns_merge.py apply \
 运行目录下的 `provider/` 和 `consumer/` 是两端候选源码。`consumer/` 同时含测试文件，回接真实仓库时只取映射清单中对应旧模块路径的封装。独立消费端验证、主库落盘及真实下游切换各有自己的回执。一次全量候选编译通过，表示第二步达到；项目的数学定理和主题压缩率另外衡量。
 
 截至 2026-12-01，29 模块批次通过作业 `466372` 并落盘，其实际主库全目标通过作业 `466404`。全量作业 `466569` 已通过两个 Lake 包、1,006 个模块与旧入口，以及原样客户端和 51 项旧声明审计。两次主验证均以 Slurm `COMPLETED 0:0` 结束。下游固定提交以及其余 977 个候选的主库落盘属于第三步。
+
+## 按数学内容选择落点
+
+`scripts/ns_alignment.py` 读取已编译的 Lean 模块。基线取试点迁入前的 ReasLib 提交，来源取全量演练的模块清单。应在与基线源文件一致、另有本次新增文件的已编译主库运行。已有目标文件的存在仅用于计算迁入成本，验收仍以构建回执为准。
+
+在 ReasPool 根目录提交以下两个作业。第二步需要含 NumPy、SciPy 和 NetworkX 的 Python 环境。本集群的 `MS4L2O` 环境已装齐。
+
+```bash
+plan=.lake/ns-integration/full-466569/plan.json
+runs=.lake/ns-alignment
+mkdir -p "$runs"
+extract=$(sbatch --parsable -p AMD -c 32 --mem=160G -t 01:00:00 \
+  -o "$runs/index-%j.log" \
+  --wrap="python3 -Bu ../reaslib-435/scripts/ns_alignment.py extract --plan $plan --out $runs/run-\$SLURM_JOB_ID")
+sbatch -p AMD -c 16 --mem=80G -t 00:45:00 --dependency="afterok:$extract" \
+  -o "$runs/rank-%j.log" \
+  --wrap="OPENBLAS_NUM_THREADS=1 ~/.conda/envs/MS4L2O/bin/python -Bu ../reaslib-435/scripts/ns_alignment.py rank --plan $plan --out $runs/run-$extract"
+```
+
+结果在 `run-<编号>/alignment.json`。查 `exact` 取规范化类型相同的声明对，查 `similar` 取最多三个主库候选。按 `groups` 找经常互相导入的模块，按 `next_reviews` 在同一类中优先审查估计可节省证明行数多、直接使用方多、附带新增依赖少的文件。关系涉及定义、实例、参数特化或假设强弱时，需要另外写 Lean 验证。人工确认后，保留两个旧名字及其参数接口，先验证直接使用方，再验证原目标和主库。
+
+需要验证能否直接引用已有定理时，生成四列 TSV，依次填原声明的绝对 `.olean` 路径、原声明全名、提供方模块名、提供方声明全名。在与实际包一致的 `LEAN_PATH` 下运行 `lean --run scripts/ns_alignment.lean prove input.tsv result.tsv`。每行都新建环境，把提供方常量作为原类型的证明交给内核。
+
+首轮 NS 实验索引了主库 30,557 个模块和来源 1,006 个模块。在调参用的 400 个主库模块上选出数学符号权重 0.75，名称词项权重 0.25。另外 400 个模块按定理对半拆开测试，369 个找回原文件为第一名，391 个进入前五。构建产物中有自动生成的同名引理，`different_name_counts` 将这类匹配另计。异名精确匹配得到 25 对来源到主库、100 对来源内部关系。前者利用编译器产生的 `.ilean` 声明位置估计可省 138 行证明，未扣新增导入。后者的 `placement` 标注已有上游方向或需审查的共同依赖。Louvain 聚类只用于组队审查，有向 import 决定能否直接引用。主库外的定理蕴含关系需用具体证明建立。
+
+首个基于比对结果的补丁在 `BalancedTransport.EffectiveArithmetic` 复用 `ReasLib.Computability.Primrec.Int` 的五个定理。局部回归可在上文的 `verify` 作业中指定两个 `--module`，分别选 `ReasPool.openai.OAI.MathematicalPhysics.NavierStokes.BalancedTransport.RelativeForce` 和同级的 `RationalAlgorithms`。它们会带入被修改的算术模块；作业 466945 已通过整个 13 模块闭包。受验候选中沿这些导入使用的主库源码摘要记录在 `verified.json` 的 `curated` 字段，落盘时重新核对。
