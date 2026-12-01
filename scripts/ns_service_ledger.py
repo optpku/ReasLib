@@ -27,6 +27,19 @@ def render(lib, pool, ledger, request, run, previous):
     def check(path, expected):
         require(hashlib.sha256(path.read_bytes()).hexdigest() == expected, f"receipt differs: {path}")
 
+    history = sorted(request.parent.parent.glob("*/done.json"),
+                     key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    for path in history:
+        release = json.loads(path.read_bytes())
+        if subprocess.run(["git", "merge-base", "--is-ancestor", release["candidate"], spec["base"]],
+                          cwd=tree).returncode:
+            continue
+        prior = json.loads((Path(release["run"]) / "full/verified.json").read_bytes())
+        for field in ("sources", "targets", "aliases"):
+            missing = set(prior[field]) - set(full[field])
+            require(not missing, f"previously verified {field} missing: {sorted(missing)}")
+        break
+
     files = files_at(spec["candidate"])
     old = files_at(spec["base"])
     installed = {n for n, r in records.items() if str(path_of(r["target"])) in files}

@@ -1,7 +1,9 @@
 """Durable Slurm queue for reviewed NS commits on the local lean-4.35 branch."""
 import argparse
 from contextlib import contextmanager
+from collections import Counter
 from datetime import date
+from graphlib import TopologicalSorter
 import fcntl
 import hashlib
 import json
@@ -65,12 +67,21 @@ def commit(rev):
     return git("rev-parse", "--verify", "--end-of-options", rev + "^{commit}")
 
 
+def verify_pins(base, candidate):
+    from ns_merge import PINS
+    changed = git("diff", "--name-only", base, candidate, "--", *PINS)
+    require(not changed, f"NS batches must use the baseline Lake configuration: {changed}")
+
+
 def branch_guard():
     require(git("branch", "--show-current") == BRANCH, f"expected {BRANCH}")
 
 
 def clean(tree):
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=tree, check=True)
+    for flags in ([], ["--cached"]):
+        subprocess.run(["git", "diff", "--quiet", *flags, "--"], cwd=tree, check=True)
+    extra = git("ls-files", "--others", "--exclude-standard", "--", "ReasLib", "ReasLib.lean", cwd=tree)
+    require(not any(name.endswith(".lean") for name in extra.splitlines()), f"untracked library source: {extra}")
 
 
 def enqueue(args):
@@ -90,6 +101,7 @@ def enqueue(args):
             base = commit(args.base or "HEAD")
             require(base != sha, "candidate already at base")
             git("merge-base", "--is-ancestor", base, sha)
+            verify_pins(base, sha)
             git("update-ref", "refs/ns-service/" + sha, sha)
             batch.mkdir(exist_ok=True)
             save(batch / "spec.json", dict(candidate=sha, base=base, modules=modules, clients=clients,
@@ -126,25 +138,41 @@ def dispatch():
                 if job and attempt.get("job") != job:
                     attempt["job"] = job
                     save(b / "attempt.json", attempt)
-                if not job and time.time() - attempt["intent"] > 300:
-                    save(b / "blocked.json", {"reason": "submission unconfirmed in squeue and sacct",
-                                              "name": name})
-                    continue
-                if state in ACTIVE or not state:
-                    # Keep an ambiguous submission for reconciliation, never submit it twice.
+                if not state:
+                    # A successful query on both controllers must find the job
+                    # before an ambiguous submission can be retried automatically.
+                    if "missing_since" not in attempt:
+                        attempt["missing_since"] = time.time()
+                        save(b / "attempt.json", attempt)
+                    elif time.time() - attempt["missing_since"] > 300:
+                        save(b / "blocked.json", {"reason": "job unconfirmed in squeue and sacct",
+                                                  "name": name, "job": job})
+                        continue
                     return
-                if state in TRANSIENT and number < 3:
+                if attempt.pop("missing_since", None) is not None:
+                    save(b / "attempt.json", attempt)
+                if state in ACTIVE:
+                    return
+                unfinished_release = (b / "release.json").is_file() and commit("HEAD") == spec["candidate"]
+                if (state in TRANSIENT or unfinished_release) and number < 3:
                     save(b / "attempt.json", {"number": number + 1})
                 else:
-                    save(b / "blocked.json", {"job": job, "reason": state + " without release receipt"})
+                    where = read(b / "progress.json") if (b / "progress.json").is_file() else {}
+                    save(b / "blocked.json", dict(where, job=job, reason=state + " without release receipt",
+                                                  slurm_log=str(b / f"slurm-{job}.log")))
                 continue
             if commit("HEAD") not in (spec["base"], spec["candidate"]):
                 # An explicitly chained batch can wait for the earlier release.
                 parent = QUEUE / spec["base"] / "spec.json"
                 if parent.exists() and not (parent.parent / "done.json").exists():
+                    reason = "prerequisite blocked" if (parent.parent / "blocked.json").exists() else "prerequisite queued"
+                    waiting = {"reason": reason, "base": spec["base"]}
+                    if not (b / "waiting.json").exists() or read(b / "waiting.json") != waiting:
+                        save(b / "waiting.json", waiting)
                     continue
                 save(b / "blocked.json", {"reason": "branch base moved; review a rebased candidate"})
                 continue
+            (b / "waiting.json").unlink(missing_ok=True)
             attempt = {"number": number, "intent": time.time(), "name": name}
             save(b / "attempt.json", attempt)
             cmd = [sys.executable, "-Bu", __file__, "worker", b.name]
@@ -172,7 +200,8 @@ def host_lock(run):
             # the worker flock. Other tools own ordinary directories here.
             if path.is_symlink():
                 owner = path.readlink()
-                if owner.parent.parent.parent == QUEUE and owner.name.startswith("run-"):
+                if (owner.parent.parent == QUEUE and re.fullmatch(r"[a-f0-9]{40}", owner.parent.name)
+                        and owner.name.startswith("run-")):
                     path.unlink()
                     continue
             time.sleep(10)
@@ -195,6 +224,8 @@ def stage(b, run, name, cmd, cwd):
 def release(b, spec):
     pending = b / "release.json"
     release = read(pending)
+    require((release["base"], release["candidate"]) == (spec["base"], spec["candidate"]) and
+            Path(release["run"]).parent == b, "release receipt belongs to a different request")
     branch_guard()
     clean(LIB)
     head = commit("HEAD")
@@ -232,6 +263,7 @@ def worker(batch):
                 release(b, spec)
             return
         require(commit("HEAD") == spec["base"], "base moved before build")
+        verify_pins(spec["base"], batch)
         save(b / "progress.json", {"job": os.environ["SLURM_JOB_ID"], "stage": "checkout",
                                    "log": str(b / ("slurm-" + os.environ["SLURM_JOB_ID"] + ".log"))})
         print("checkout", batch, flush=True)
@@ -273,6 +305,47 @@ def worker(batch):
             release(b, spec)
 
 
+def ready_candidates(limit):
+    """Rank the dependency frontier of the last landed inventory at the current branch."""
+    from ns_merge import path_of
+    branch_guard()
+    releases = sorted(QUEUE.glob("*/done.json"), key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    for path in releases:
+        release = read(path)
+        if subprocess.run(["git", "merge-base", "--is-ancestor", release["candidate"], "HEAD"],
+                          cwd=LIB).returncode == 0:
+            break
+    else:
+        print("No published service batch on the current branch.")
+        return
+    records = read(Path(release["run"]) / "full/plan.json")["modules"]
+    files = set(git("ls-tree", "-r", "--name-only", release["candidate"], "--",
+                    "ReasLib/Analysis/FluidMechanics/NavierStokes").splitlines())
+    installed = {n for n, r in records.items() if str(path_of(r["target"])) in files}
+    before = set(read(path.parent / "spec.json")["modules"])
+    pending = set(records) - installed
+    users = Counter(dep for n in pending for dep in records[n]["dependencies"])
+    frontier = []
+    covered = set()
+    graph = {n: r["dependencies"] for n, r in records.items()}
+    for n in TopologicalSorter(graph).static_order():
+        if all(d in covered for d in graph[n]):
+            if n in installed:
+                covered.add(n)
+            else:
+                frontier.append(n)
+
+    def score(n):
+        recent = len(set(records[n]["dependencies"]) & before)
+        return (-recent, -users[n], records[n]["lines"], n)
+    print(f"inventory {release['candidate'][:12]}, branch {commit('HEAD')[:12]}, "
+          f"{len(installed)}/{len(records)} landed, {len(frontier)} ready for review")
+    print("recent_deps  pending_direct_users  lines  source_module")
+    for n in sorted(frontier, key=score)[:limit]:
+        recent, count, lines, _ = score(n)
+        print(f"{-recent:11}  {-count:20}  {lines:5}  {n}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -285,12 +358,16 @@ def main():
         sub.add_parser(action).add_argument("batch")
     sub.add_parser("tick")
     sub.add_parser("status")
+    sub.add_parser("next").add_argument("--limit", type=int, default=12)
     a = parser.parse_args()
     QUEUE.mkdir(parents=True, exist_ok=True)
     if a.action == "enqueue":
         enqueue(a)
     elif a.action == "tick":
         dispatch()
+    elif a.action == "next":
+        require(a.limit > 0, "limit must be positive")
+        ready_candidates(a.limit)
     elif a.action == "worker":
         worker(a.batch)
     elif a.action == "retry":
@@ -308,10 +385,14 @@ def main():
     else:
         for spec in sorted(QUEUE.glob("*/spec.json")):
             b = spec.parent
-            for state in ("done", "blocked", "progress", "attempt", "spec"):
+            attempt = read(b / "attempt.json") if (b / "attempt.json").is_file() else {}
+            for state in ("done", "blocked", "waiting", "progress", "attempt", "spec"):
                 p = b / (state + ".json")
                 if p.exists():
-                    print(b.name[:12], state, json.dumps(read(p), ensure_ascii=False))
+                    value = read(p)
+                    if state == "progress" and value["job"] != attempt.get("job"):
+                        continue
+                    print(b.name[:12], state, json.dumps(value, ensure_ascii=False))
                     break
 
 
