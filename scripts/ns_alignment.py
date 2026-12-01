@@ -54,19 +54,47 @@ def extract(pool, plan, out, workers, base):
     print(f"Read {len(rows)} compiled modules", flush=True)
 
 
+def reference_sites(pool, plan, anchors):
+    """Find elaborated references to the selected declarations, including local proof steps."""
+    artifacts = pool / ".lake/namespaced/openai/.lake/build/lib/lean"
+    matches = []
+    for module in sorted(plan["modules"]):
+        path = artifacts.joinpath(*module.split(".")).with_suffix(".ilean")
+        data = json.loads(path.read_bytes())
+        if data["module"] != module or data["version"] != 5:
+            raise ValueError(f"unexpected Lean reference index in {path}")
+        for key, entry in data["references"].items():
+            constant = json.loads(key).get("c", {})
+            name = constant.get("n")
+            if name not in anchors:
+                continue
+            for row in entry.get("usages", []):
+                matches.append(dict(anchor=name, provider=constant["m"], module=module,
+                                    declaration=row[4] if len(row) > 4 else None, line=row[0] + 1))
+    return dict(modules_scanned=len(plan["modules"]), anchors=sorted(anchors), references=matches)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["extract","rank"])
+    p.add_argument("action", choices=["extract","rank","uses"])
     p.add_argument("--pool", type=Path, default=ROOT.parent / "ReasPool")
     p.add_argument("--plan", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--base", default=BASE)
+    p.add_argument("--anchor", action="append", help="exact Lean declaration to trace (repeatable)")
     args = p.parse_args()
+    if bool(args.anchor) != (args.action == "uses"):
+        p.error("uses requires one or more --anchor arguments")
     plan = json.loads(args.plan.read_text())
     out = args.out.resolve()
     if args.action == "extract":
         out.mkdir(parents=True, exist_ok=False)
         extract(args.pool.resolve(), plan, out, min(32, int(os.environ.get("SLURM_CPUS_PER_TASK","1"))), args.base)
+    elif args.action == "uses":
+        out.mkdir(parents=True, exist_ok=False)
+        report = reference_sites(args.pool.resolve(), plan, set(args.anchor))
+        (out / "references.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+        print(f"Found {len(report['references'])} references in {report['modules_scanned']} modules")
     else:
         rank(plan, out, args.pool.resolve())
 

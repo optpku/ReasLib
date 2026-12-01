@@ -1,0 +1,15 @@
+--- ReasPool/openai/OAI/MathematicalPhysics/AlternatingFlow/Scales.lean
++++ ReasPool/openai/OAI/MathematicalPhysics/AlternatingFlow/Scales.lean
+@@ -1,0 +2 @@
++import ReasLib.Analysis.SpecificLimits.GeometricSeries
+@@ -166,3 +166,0 @@
+-  have h₀ := summable_pow_mul_geometric_of_norm_lt_one J
+-    (by norm_num : ‖(1 / 2 : ℝ)‖ < 1)
+-  have h₁ := ((summable_nat_add_iff 1).2 h₀).mul_left (2 : ℝ)
+@@ -170,4 +168,2 @@
+-    apply h₁.congr
+-    intro n
+-    simp only [Nat.cast_add, Nat.cast_one, pow_succ]
+-    ring
++    simpa only [add_comm (1 : ℝ)] using
++      ReasLib.summable_add_pow_mul_geometric 1 J (r := 1 / 2) (by norm_num)

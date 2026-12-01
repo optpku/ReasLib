@@ -96,3 +96,15 @@ sbatch -p AMD -c 16 --mem=80G -t 00:45:00 --dependency="afterok:$extract" \
 首轮 NS 实验索引了主库 30,557 个模块和来源 1,006 个模块。在调参用的 400 个主库模块上选出数学符号权重 0.75，名称词项权重 0.25。另外 400 个模块按定理对半拆开测试，369 个找回原文件为第一名，391 个进入前五。构建产物中有自动生成的同名引理，`different_name_counts` 将这类匹配另计。异名精确匹配得到 25 对来源到主库、100 对来源内部关系。前者利用编译器产生的 `.ilean` 声明位置估计可省 138 行证明，未扣新增导入。后者的 `placement` 标注已有上游方向或需审查的共同依赖。Louvain 聚类只用于组队审查，有向 import 决定能否直接引用。主库外的定理蕴含关系需用具体证明建立。
 
 首个基于比对结果的补丁在 `BalancedTransport.EffectiveArithmetic` 复用 `ReasLib.Computability.Primrec.Int` 的五个定理。局部回归可在上文的 `verify` 作业中指定两个 `--module`，分别选 `ReasPool.openai.OAI.MathematicalPhysics.NavierStokes.BalancedTransport.RelativeForce` 和同级的 `RationalAlgorithms`。它们会带入被修改的算术模块；作业 466945 已通过整个 13 模块闭包。受验候选中沿这些导入使用的主库源码摘要记录在 `verified.json` 的 `curated` 字段，落盘时重新核对。
+
+## 从多个证明抽一个公共结果
+
+从定理内部调用的 Mathlib 原理出发，也可以找到定理类型各异的使用方。在 ReasPool 根目录执行下面的 Slurm 提交。报告 `references.json` 的 `declaration` 和 `line` 来自 Lean 的 `.ilean` 引用位置。有些引用可能发生在陈述或类型中，需要查看对应源码。
+
+```bash
+mkdir -p .lake/ns-organic
+sbatch -p AMD -c 16 --mem=48G -t 00:15:00 -o .lake/ns-organic/uses-%j.log \
+  --wrap='python3 -Bu ../reaslib-435/scripts/ns_alignment.py uses --anchor summable_pow_mul_geometric_of_norm_lt_one --plan .lake/ns-integration/full-466569/plan.json --out .lake/ns-organic/uses-$SLURM_JOB_ID'
+```
+
+该原理在 1,006 个来源模块中定位到三个声明，其中一个是交替流的模型估计，几何级数只出现在证明中。对照这三处推导，可以把多项式乘几何级数的可求和性放入主库的 `ReasLib.Analysis.SpecificLimits.GeometricSeries`。再由位移幂的推论分别实例化，模型特有的尺度假设和系数比较留在原专题。后续可用相同命令检查其他 Mathlib 或 ReasLib 声明。`--anchor` 可重复指定。

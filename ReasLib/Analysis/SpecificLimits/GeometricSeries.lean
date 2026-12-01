@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Normed.FunctionSeries
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Field.GeomSum
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic.Linarith
@@ -12,6 +13,23 @@ public import Mathlib.Tactic.FieldSimp
 @[expose] public section
 
 namespace ReasLib
+
+/-- A real polynomial weight preserves summability of a geometric series inside the unit disk. -/
+theorem summable_polynomial_eval_mul_geometric (P : Polynomial ℝ) {r : ℝ} (hr : ‖r‖ < 1) :
+    Summable (fun n : ℕ ↦ P.eval (n : ℝ) * r ^ n) := by
+  induction P using Polynomial.induction_on' with
+  | add P Q hP hQ =>
+    exact (hP.add hQ).congr fun n ↦ by simp [Polynomial.eval_add, add_mul]
+  | monomial k a =>
+    exact ((summable_pow_mul_geometric_of_norm_lt_one k hr).mul_left a).congr
+      fun n ↦ by simp [Polynomial.eval_monomial, mul_assoc]
+
+/-- A shifted power of the index is a polynomial weight for a real geometric series. -/
+theorem summable_add_pow_mul_geometric (a : ℝ) (k : ℕ) {r : ℝ} (hr : ‖r‖ < 1) :
+    Summable (fun n : ℕ ↦ ((n : ℝ) + a) ^ k * r ^ n) := by
+  apply (summable_polynomial_eval_mul_geometric ((Polynomial.X + Polynomial.C a) ^ k) hr).congr
+  intro n
+  simp only [Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
 
 /-- The geometric series term function on `(-1,1)` given by `x ↦ x^n`. -/
 def geometricSeriesTermOnIoo (n : ℕ) (x : {x : ℝ // x ∈ Set.Ioo (-1) 1}) : ℝ :=
