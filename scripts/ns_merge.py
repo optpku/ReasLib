@@ -204,9 +204,14 @@ def run():
     parser.add_argument("--client", action="append", default=[], help="check an unchanged downstream source in the scoped consumer")
     parser.add_argument("--build-cache", type=Path, help="reuse private Lake build artifacts across retries")
     parser.add_argument("--log", type=Path, help="Slurm log for live status")
+    parser.add_argument("--snapshot", help="verify a detached checkout at this exact commit")
     args = parser.parse_args()
     branch = subprocess.check_output(["git", "-C", LIB, "branch", "--show-current"], text=True).strip()
-    if branch != "lean-4.35":
+    if args.snapshot:
+        head = subprocess.check_output(["git", "-C", LIB, "rev-parse", "HEAD"], text=True).strip()
+        if args.action != "verify" or branch or head != args.snapshot:
+            parser.error("--snapshot requires verify in the matching detached checkout")
+    elif branch != "lean-4.35":
         parser.error(f"expected lean-4.35, found {branch}")
     pool = args.pool.resolve()
     out = args.out.resolve()
