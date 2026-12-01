@@ -30,6 +30,16 @@ EXISTING = {
 # These source modules keep their established NS import paths. Their mathematical
 # implementations live in the native topic modules; legacy names are public aliases.
 NATIVE_TOPICS = {
+    "ForcedComputation.Flow.SecondVariationSharp": (
+        "ReasLib.Analysis.ODE.Gronwall.Variation",
+        "OAI.ForcedComputation",
+        "90230c08853c32f6179cc5ad0b14822ed5aa1bed7dc7b38404e087c58860725c",
+    ),
+    "ForcedComputation.Flow.FlowVariational": (
+        "ReasLib.Analysis.ODE.Flow.Variational",
+        "OAI.ForcedComputation.Flow",
+        "29f11ebfa8851142abba24525c87a4a95a268edf7a177405fcd393ab2f06e60c",
+    ),
     "ForcedComputation.Flow.FlowMixedPartials": (
         "ReasLib.Analysis.Calculus.PartialDeriv.MixedTimeSpace",
         "OAI.ForcedComputation.Flow",

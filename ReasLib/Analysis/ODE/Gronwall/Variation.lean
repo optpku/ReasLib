@@ -36,14 +36,13 @@ theorem first_variation_bound {J J' : ℝ → E} {K t : ℝ} (ht : 0 ≤ t)
     ‖J t‖ ≤ Real.exp (K * t) := by
   simpa only [one_mul] using first_variation_bound_mul ht hc hd h₀ hb
 
-/-- Bound a second variation driven by an exponentially growing forcing term. -/
-theorem second_variation_bound_mul {B B' : ℝ → E} {K C t : ℝ}
+private theorem second_variation_gronwall_estimate {B B' : ℝ → E} {K C t : ℝ}
     (hK : 0 < K) (hC : 0 ≤ C) (ht : 0 ≤ t) (hc : ContinuousOn B (Icc 0 t))
     (hd : ∀ s ∈ Ico 0 t, HasDerivAt B (B' s) s)
     (h₀ : B 0 = 0)
     (hb : ∀ s ∈ Ico 0 t,
       ‖B' s‖ ≤ K * ‖B s‖ + C * K * Real.exp (2 * K * s)) :
-    ‖B t‖ ≤ C * (Real.exp (4 * K * t) - Real.exp (2 * K * t)) := by
+    ‖B t‖ ≤ C * Real.exp (2 * K * t) * (Real.exp (K * t) - 1) := by
   have hbound (s : ℝ) (hs : s ∈ Ico 0 t) :
       ‖B' s‖ ≤ K * ‖B s‖ + C * K * Real.exp (2 * K * t) := by
     apply (hb s hs).trans
@@ -61,6 +60,17 @@ theorem second_variation_bound_mul {B B' : ℝ → E} {K C t : ℝ}
   have hcancel : (C * K * Real.exp (2 * K * t)) / K = C * Real.exp (2 * K * t) := by
     field_simp [hK.ne']
   rw [hcancel] at h
+  exact h
+
+/-- Bound a second variation driven by an exponentially growing forcing term. -/
+theorem second_variation_bound_mul {B B' : ℝ → E} {K C t : ℝ}
+    (hK : 0 < K) (hC : 0 ≤ C) (ht : 0 ≤ t) (hc : ContinuousOn B (Icc 0 t))
+    (hd : ∀ s ∈ Ico 0 t, HasDerivAt B (B' s) s)
+    (h₀ : B 0 = 0)
+    (hb : ∀ s ∈ Ico 0 t,
+      ‖B' s‖ ≤ K * ‖B s‖ + C * K * Real.exp (2 * K * s)) :
+    ‖B t‖ ≤ C * (Real.exp (4 * K * t) - Real.exp (2 * K * t)) := by
+  have h := second_variation_gronwall_estimate hK hC ht hc hd h₀ hb
   have heq : Real.exp (2 * K * t) * (Real.exp (K * t) - 1) =
       Real.exp (3 * K * t) - Real.exp (2 * K * t) := by
     have he : 2 * K * t + K * t = 3 * K * t := by ring
@@ -82,5 +92,33 @@ theorem second_variation_bound {B B' : ℝ → E} {K t : ℝ}
     ‖B t‖ ≤ Real.exp (4 * K * t) - Real.exp (2 * K * t) := by
   simpa only [one_mul] using second_variation_bound_mul (C := 1) hK
     (by norm_num) ht hc hd h₀ (by simpa only [one_mul] using hb)
+
+/- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/SecondVariationSharp.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+/-- A tangent-line bound for the exponential increment. -/
+theorem exp_sub_one_le_mul_exp (r : ℝ) :
+    Real.exp r - 1 ≤ r * Real.exp r := by
+  have h := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-r)) (Real.exp_pos r).le
+  rw [← Real.exp_add, neg_add_cancel, Real.exp_zero] at h
+  nlinarith
+
+/-- The second variation bound retaining its vanishing time factor. -/
+theorem second_variation_bound_sharp_mul
+    {B B' : ℝ → E} {K C t : ℝ}
+    (hK : 0 < K) (hC : 0 ≤ C) (ht : 0 ≤ t) (hc : ContinuousOn B (Icc 0 t))
+    (hd : ∀ s ∈ Ico 0 t, HasDerivAt B (B' s) s) (h₀ : B 0 = 0)
+    (hb : ∀ s ∈ Ico 0 t,
+      ‖B' s‖ ≤ K * ‖B s‖ + C * K * Real.exp (2 * K * s)) :
+    ‖B t‖ ≤ C * K * t * Real.exp (3 * K * t) := by
+  calc
+    ‖B t‖ ≤ C * Real.exp (2 * K * t) * (Real.exp (K * t) - 1) :=
+      second_variation_gronwall_estimate hK hC ht hc hd h₀ hb
+    _ ≤ C * Real.exp (2 * K * t) * (K * t * Real.exp (K * t)) :=
+      mul_le_mul_of_nonneg_left (exp_sub_one_le_mul_exp _)
+        (mul_nonneg hC (Real.exp_pos _).le)
+    _ = C * K * t * (Real.exp (2 * K * t) * Real.exp (K * t)) := by ring
+    _ = C * K * t * Real.exp (3 * K * t) := by
+      rw [← Real.exp_add]
+      congr 2
+      ring
 
 end ODE

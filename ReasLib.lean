@@ -5411,6 +5411,7 @@ public import ReasLib.Analysis.Normed.SupNormOn
 public import ReasLib.Analysis.Order.NonnegativeOrthant
 public import ReasLib.Analysis.Order.SignVector
 public import ReasLib.Analysis.ODE.Gronwall.Variation
+public import ReasLib.Analysis.ODE.Flow.Variational
 public import ReasLib.Analysis.PSeries
 public import ReasLib.Analysis.Polynomial.Interval
 public import ReasLib.Analysis.Polynomial.RealRoot
