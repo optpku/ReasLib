@@ -171,12 +171,16 @@ def dispatch():
                 # An explicitly chained batch can wait for the earlier release.
                 parent = QUEUE / spec["base"] / "spec.json"
                 if parent.exists() and not (parent.parent / "done.json").exists():
+                    if spec.get("automatic") and (parent.parent / "blocked.json").exists():
+                        save(b / "blocked.json", {"reason": "prerequisite superseded", "base": spec["base"]})
+                        continue
                     reason = "prerequisite blocked" if (parent.parent / "blocked.json").exists() else "prerequisite queued"
                     waiting = {"reason": reason, "base": spec["base"]}
                     if not (b / "waiting.json").exists() or read(b / "waiting.json") != waiting:
                         save(b / "waiting.json", waiting)
                     continue
-                save(b / "blocked.json", {"reason": "branch base moved; review a rebased candidate"})
+                reason = "base superseded" if spec.get("automatic") else "branch base moved; review a rebased candidate"
+                save(b / "blocked.json", {"reason": reason})
                 continue
             (b / "waiting.json").unlink(missing_ok=True)
             attempt = {"number": number, "intent": time.time(), "name": name}
@@ -300,6 +304,9 @@ def worker(batch):
             branch_guard()
             clean(LIB)
             require(commit("HEAD") == spec["base"], "base moved during verification")
+            stage(b, run, "cache", [sys.executable, "-B", LIB / "scripts/ns_service_cache.py",
+                  POOL / ".lake/ns-integration/cache-full", LIB / ".lake/build", TREE,
+                  spec["base"], batch, run / "full"], TREE)
             stage(b, run, "host", ["lake", "--no-ansi", "build", "ReasLib"], TREE)
             clean(TREE)
             prior = hashlib.sha256(LEDGER.read_bytes()).hexdigest()

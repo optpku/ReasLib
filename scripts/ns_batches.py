@@ -77,7 +77,7 @@ def latest_release(service, base):
     raise ValueError("a published full NS receipt is required")
 
 
-def prepare(service, base, size, excluded):
+def prepare(service, base, size, excluded, failures=(), previous=None):
     from ns_merge import PREFIX, destination
 
     release, last = latest_release(service, base)
@@ -89,7 +89,13 @@ def prepare(service, base, size, excluded):
     service.verify_pins(receipt["head"], base)
     files = set(service.git("ls-tree", "-r", "--name-only", base, "--", PREFIX.rstrip(".").replace(".", "/")).splitlines())
     installed = {n for n, r in records.items() if str(path_of(r["target"])) in files}
-    chosen = choose(records, installed, last["modules"], excluded, size)
+    chosen = choose(records, installed, previous or last["modules"], excluded, size)
+    # Bisect an unlocalized failed batch whenever its entire outstanding set
+    # would otherwise be retried together. Prefixes preserve dependency order.
+    for failed in failures:
+        if failed.isdisjoint(installed) and failed <= set(chosen):
+            members = [i for i, n in enumerate(chosen) if n in failed]
+            chosen = chosen[:members[(len(members) + 1) // 2]]
     content = {}
     for n in chosen:
         target = records[n]["target"]
@@ -114,24 +120,42 @@ def refill(service):
             return
         # Recheck inside queue.lock to avoid racing a manual submission or a second timer.
         with service.lock(service.ROOT / "queue.lock"):
-            excluded = set()
+            head = service.commit("HEAD")
+            base, previous = head, None
+            excluded, failures, live = set(), [], []
             for path in service.QUEUE.glob("*/spec.json"):
                 batch = path.parent
                 if (batch / "done.json").is_file():
                     continue
-                if not (batch / "blocked.json").is_file():
-                    return
                 spec = service.read(path)
+                if not (batch / "blocked.json").is_file():
+                    live.append((batch, spec))
+                    continue
                 blocked = service.read(batch / "blocked.json")
-                if spec.get("automatic"):
-                    if blocked.get("stage") == "full" and spec["base"] == service.commit("HEAD"):
-                        service.save(service.ROOT / "feed.json", dict(state="needs repair", batch=batch.name,
-                                                                     reason="full regression failed", log=blocked.get("log")))
-                        return
-                    excluded.update(spec["modules"])
-            base = service.commit("HEAD")
-            chosen, clients, content, pending = prepare(service, base, settings["size"], excluded)
+                if blocked["reason"] in ("base superseded", "prerequisite superseded"):
+                    continue
+                if blocked.get("stage") in ("full", "ledger") and spec["base"] == head:
+                    service.save(service.ROOT / "feed.json", dict(state="needs repair", batch=batch.name,
+                                                                 reason=blocked["reason"], log=blocked.get("log")))
+                    return
+                failed = set(spec["modules"])
+                if not spec.get("automatic") or len(failed) == 1:
+                    excluded.update(failed)
+                else:
+                    failures.append(failed)
+            if live:
+                if len(live) != 1:
+                    return
+                parent, spec = live[0]
+                if spec["base"] != head or not (parent / "attempt.json").is_file():
+                    return
+                # Keep exactly one dependent candidate ready while Slurm checks its parent.
+                base, previous = spec["candidate"], spec["modules"]
+            chosen, clients, content, pending = prepare(service, base, settings["size"], excluded,
+                                                        failures, previous)
             if not chosen:
+                if live:
+                    return
                 state = "complete" if not pending else "needs repair"
                 summary = dict(state=state, base=base, pending=pending, excluded=sorted(excluded))
                 feed = service.ROOT / "feed.json"
@@ -142,5 +166,5 @@ def refill(service):
             sha = make_commit(service.LIB, base, content, f"Integrate {len(chosen)} verified NS modules around {topic}")
             service.register(sha, base, sorted(chosen), clients, automatic=True)
             service.save(service.ROOT / "feed.json", dict(state="queued", batch=sha, modules=len(chosen),
-                                                          pending_before=pending, topic=topic))
+                                                          pending_before=pending, base=base, topic=topic))
             print("prepared", sha, len(chosen), flush=True)
