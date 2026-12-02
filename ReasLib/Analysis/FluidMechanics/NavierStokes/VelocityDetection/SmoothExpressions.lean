@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.Expanding
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.CenterPaths
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailDifferentiability
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -56,13 +57,8 @@ theorem polyBound_nonneg (p : Poly) : 0 ≤ polyBound p := by
     exact add_nonneg (mul_nonneg (abs_nonneg _) (Nat.cast_nonneg _)) ih
 
 theorem monomial_exp_bound (y : ℝ) (hy : 0 ≤ y) (k : ℕ) :
-    y^k * Real.exp (-y) ≤ k.factorial := by
-  have h := Real.pow_div_factorial_le_exp y hy k
-  have hf : (0:ℝ) < k.factorial := by exact_mod_cast k.factorial_pos
-  have he : 0 < Real.exp y := Real.exp_pos _
-  rw [div_le_iff₀ hf] at h
-  rw [Real.exp_neg,← div_eq_mul_inv,div_le_iff₀ he]
-  nlinarith
+    y^k * Real.exp (-y) ≤ k.factorial :=
+  Real.pow_mul_exp_neg_le_factorial hy k
 
 theorem flat_bound (p : Poly) (x : ℝ) : |flat p x| ≤ (polyBound p:ℝ) := by
   by_cases hx : x ≤ 0

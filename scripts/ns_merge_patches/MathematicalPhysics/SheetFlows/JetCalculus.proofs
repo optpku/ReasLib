@@ -1,0 +1,3 @@
+364f4fa9e1a2a426897fd882c1f7ebe314f3de1b54f81092054be0890f8aa8c7 ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+36:40-42	pow_mul_exp_neg_le_factorial	Real.pow_mul_exp_neg_le_factorial hz n
+75:77-94	transitionReciprocal_bound	(expNegInvGlue.abs_inv_denom_le x).trans (by norm_num)

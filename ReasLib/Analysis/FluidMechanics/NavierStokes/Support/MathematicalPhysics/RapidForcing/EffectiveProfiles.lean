@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.SchwartzRestriction
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -33,14 +34,8 @@ lemma glueBound_nonneg (p : GluePoly) : 0 ≤ glueBound p := by
   | cons a p ih => rcases a with ⟨a, n⟩; dsimp [glueBound]; positivity
 
 lemma hasDerivAt_monoGlue (n : ℕ) (x : ℝ) :
-    HasDerivAt (monoGlue n) (monoGlue (n + 2) x - n * monoGlue (n + 1) x) x := by
-  have h := expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul ((Polynomial.X : ℝ[X]) ^ n) x
-  simp only [Polynomial.derivative_X_pow, Polynomial.eval_mul, Polynomial.eval_sub,
-    Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C] at h
-  convert! h using 1
-  · cases n with
-    | zero => simp [monoGlue]
-    | succ n => simp [monoGlue, pow_add]; ring
+    HasDerivAt (monoGlue n) (monoGlue (n + 2) x - n * monoGlue (n + 1) x) x :=
+  expNegInvGlue.hasDerivAt_invPowMul n x
 
 lemma hasDerivAt_glue (p : GluePoly) (x : ℝ) :
     HasDerivAt (glue p) (glue (glueDiff p) x) x := by
@@ -64,23 +59,11 @@ lemma contDiff_glue (p : GluePoly) : ContDiff ℝ (⊤ : ℕ∞) (glue p) := by
     exact (contDiff_const.mul hm).add ih
 
 lemma pow_mul_exp_neg_le (y : ℝ) (hy : 0 ≤ y) (n : ℕ) :
-    y ^ n * Real.exp (-y) ≤ n.factorial := by
-  have h := mul_le_mul_of_nonneg_right (Real.pow_div_factorial_le_exp y hy n)
-    (Real.exp_pos (-y)).le
-  rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at h
-  have hn : (0 : ℝ) < n.factorial := by positivity
-  have h' : (y ^ n * Real.exp (-y)) / n.factorial ≤ 1 := by
-    simpa only [mul_div_right_comm] using h
-  simpa only [one_mul] using (div_le_iff₀ hn).mp h'
+    y ^ n * Real.exp (-y) ≤ n.factorial :=
+  Real.pow_mul_exp_neg_le_factorial hy n
 
-lemma abs_monoGlue_le (n : ℕ) (x : ℝ) : |monoGlue n x| ≤ (n.factorial : ℝ) := by
-  by_cases hx : x ≤ 0
-  · simp only [monoGlue, expNegInvGlue.zero_of_nonpos hx, mul_zero, abs_zero]
-    positivity
-  have hi : 0 ≤ x⁻¹ := (inv_pos.mpr (lt_of_not_ge hx)).le
-  simpa only [monoGlue, expNegInvGlue, ite_eq_right hx,
-    abs_of_nonneg (mul_nonneg (pow_nonneg hi n) (Real.exp_pos _).le)] using
-    pow_mul_exp_neg_le x⁻¹ hi n
+lemma abs_monoGlue_le (n : ℕ) (x : ℝ) : |monoGlue n x| ≤ (n.factorial : ℝ) :=
+  expNegInvGlue.abs_invPowMul_le n x
 
 lemma abs_glue_le (p : GluePoly) (x : ℝ) : |glue p x| ≤ (glueBound p : ℝ) := by
   induction p with
@@ -97,20 +80,8 @@ lemma glue_one : glue [(1, 0)] = expNegInvGlue := by
   simp [glue, monoGlue]
 
 lemma denominator_lower (x : ℝ) :
-    (1 / 16 : ℝ) ≤ expNegInvGlue x + expNegInvGlue (1 - x) := by
-  have he : Real.exp 2 < 16 := by
-    calc
-      Real.exp 2 = Real.exp 1 ^ 2 := by simp [← Real.exp_nat_mul]
-      _ < 3 ^ 2 := pow_lt_pow_left₀ Real.exp_one_lt_three (Real.exp_pos 1).le (by decide)
-      _ < 16 := by norm_num
-  have hb : (1 / 16 : ℝ) ≤ expNegInvGlue (1 / 2) := by
-    norm_num [expNegInvGlue, Real.exp_neg] at ⊢
-    simpa only [one_div] using (inv_le_inv₀ (by norm_num : (0 : ℝ) < 16) (Real.exp_pos 2)).mpr he.le
-  have hmono := expNegInvGlue.monotone
-  rcases le_total (1 / 2 : ℝ) x with hx | hx
-  · exact hb.trans ((hmono hx).trans (le_add_of_nonneg_right (expNegInvGlue.nonneg _)))
-  · exact hb.trans ((hmono (show (1 / 2 : ℝ) ≤ 1 - x by linarith)).trans
-      (le_add_of_nonneg_left (expNegInvGlue.nonneg _)))
+    (1 / 16 : ℝ) ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
+  le_trans (by norm_num : (1 / 16 : ℝ) ≤ 1 / 9) (expNegInvGlue.one_div_nine_le_denom x)
 
 inductive Expr where
   | const : ℚ → Expr

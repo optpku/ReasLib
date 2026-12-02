@@ -1,0 +1,5 @@
+a5e16ff96c1c6d85d38d1a3ead106029590ca5adeea3d667f1ecb0add8eccb58 ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+66:42-73	pow_mul_exp_neg_le	Real.pow_mul_exp_neg_le_factorial hy n
+35:78-42	hasDerivAt_monoGlue	expNegInvGlue.hasDerivAt_invPowMul n x
+75:77-82	abs_monoGlue_le	expNegInvGlue.abs_invPowMul_le n x
+99:61-112	denominator_lower	le_trans (by norm_num : (1 / 16 : ℝ) ≤ 1 / 9) (expNegInvGlue.one_div_nine_le_denom x)

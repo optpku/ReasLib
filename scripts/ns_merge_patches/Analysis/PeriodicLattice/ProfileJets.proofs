@@ -1,0 +1,6 @@
+0b4da6293d473f9b1668aa90150943bba9fdf4d8068cd123ae4b644cf3b958be ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+51:60-63	denominator_lower	expNegInvGlue.one_div_nine_le_denom x
+21:62-24	rhoTerm_contDiff	expNegInvGlue.contDiff_invPowMul k
+39:80-48	rhoTerm_bound	expNegInvGlue.abs_invPowMul_le k x
+27:81-37	rhoTerm_hasDerivAt	expNegInvGlue.hasDerivAt_invPowMul k x
+72:70-75	denomInv_bound	expNegInvGlue.abs_inv_denom_pow_le k x

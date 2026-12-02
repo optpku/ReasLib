@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/FlatBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -95,23 +96,8 @@ lemma rhoJet_seam_bound (n k : ℕ) {x ε : ℝ} (hε : 0 ≤ ε) (hx : x ≤ ε
     positivity
 
 lemma transition_denom_lower (x : ℝ) :
-    1 / 9 ≤ expNegInvGlue x + expNegInvGlue (1 - x) := by
-  have hb : (1 / 9 : ℝ) ≤ expNegInvGlue (1 / 2) := by
-    have he : Real.exp (2 : ℝ) < 9 := by
-      have hh := Real.exp_one_lt_three
-      have hp := Real.exp_pos 1
-      rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
-      nlinarith
-    norm_num [expNegInvGlue, Real.exp_neg]
-    rw [← one_div]
-    apply (le_div_iff₀ (Real.exp_pos (2 : ℝ))).mpr
-    linarith
-  by_cases hx : 1 / 2 ≤ x
-  · exact hb.trans ((expNegInvGlue.monotone hx).trans
-      (le_add_of_nonneg_right (expNegInvGlue.nonneg _)))
-  · have hh : 1 / 2 ≤ 1 - x := by linarith
-    exact hb.trans ((expNegInvGlue.monotone hh).trans
-      (le_add_of_nonneg_left (expNegInvGlue.nonneg _)))
+    1 / 9 ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
+  expNegInvGlue.one_div_nine_le_denom x
 
 def transitionWeight : ℕ → ℕ
   | 0 => 1

@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Profiles
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -13,56 +14,21 @@ namespace ShearFlows
 
 def gluePower (k : ℕ) (x : ℝ) : ℝ := x⁻¹ ^ k * expNegInvGlue x
 
-theorem gluePower_smooth (k : ℕ) : ContDiff ℝ ∞ (gluePower k) := by
-  convert! (expNegInvGlue.contDiff_polynomial_eval_inv_mul (n := ⊤) (Polynomial.X ^ k)) using 1
-  funext x
-  simp only [gluePower, Polynomial.eval_pow, Polynomial.eval_X]
+theorem gluePower_smooth (k : ℕ) : ContDiff ℝ ∞ (gluePower k) :=
+  expNegInvGlue.contDiff_invPowMul k
 
 theorem gluePower_deriv (k : ℕ) (x : ℝ) :
     HasDerivAt (gluePower k)
-      (gluePower (k+2) x - (k : ℝ) * gluePower (k+1) x) x := by
-  have h := expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (Polynomial.X ^ k) x
-  simp only [Polynomial.derivative_X_pow, Polynomial.eval_mul, Polynomial.eval_sub,
-    Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C] at h
-  convert! h using 1
-  dsimp [gluePower]
-  cases k <;> simp [pow_succ]
-  ring
+      (gluePower (k+2) x - (k : ℝ) * gluePower (k+1) x) x :=
+  expNegInvGlue.hasDerivAt_invPowMul k x
 
-theorem gluePower_bound (k : ℕ) (x : ℝ) : |gluePower k x| ≤ (k.factorial : ℝ) := by
-  by_cases hx : x ≤ 0
-  · simp [gluePower, expNegInvGlue.zero_of_nonpos hx]
-  have hxp : 0 < x := lt_of_not_ge hx
-  have hy : 0 ≤ x⁻¹ := (inv_pos.mpr hxp).le
-  have h := Real.pow_div_factorial_le_exp x⁻¹ hy k
-  have he : 0 < Real.exp x⁻¹ := Real.exp_pos _
-  have hf : (0 : ℝ) < k.factorial := by positivity
-  rw [div_le_iff₀ hf] at h
-  calc
-    |gluePower k x| = x⁻¹ ^ k / Real.exp x⁻¹ := by
-      simp [gluePower, expNegInvGlue, hx, Real.exp_neg, div_eq_mul_inv,
-        abs_of_pos hxp]
-    _ ≤ k.factorial := (div_le_iff₀ he).2 (by simpa [mul_comm] using h)
+theorem gluePower_bound (k : ℕ) (x : ℝ) : |gluePower k x| ≤ (k.factorial : ℝ) :=
+  expNegInvGlue.abs_invPowMul_le k x
 
 def transitionDen (x : ℝ) : ℝ := expNegInvGlue x + expNegInvGlue (1-x)
 
-theorem transitionDen_ge (x : ℝ) : (1 / 9 : ℝ) ≤ transitionDen x := by
-  have he : Real.exp (2 : ℝ) ≤ 9 := by
-    have h := Real.exp_one_lt_three
-    have hpos := Real.exp_pos (1 : ℝ)
-    rw [show (2 : ℝ) = 1+1 by norm_num, Real.exp_add]
-    nlinarith
-  have hh : (1 / 9 : ℝ) ≤ expNegInvGlue (1/2) := by
-    norm_num [expNegInvGlue, Real.exp_neg]
-    simpa only [one_div] using (one_div_le_one_div_of_le (Real.exp_pos _) he)
-  rcases le_total (1/2 : ℝ) x with hx | hx
-  · exact hh.trans ((expNegInvGlue.monotone hx).trans
-      (le_add_of_nonneg_right (expNegInvGlue.nonneg _)))
-  · apply hh.trans
-    calc
-      expNegInvGlue (1/2) ≤ expNegInvGlue (1-x) :=
-        expNegInvGlue.monotone (by linarith)
-      _ ≤ transitionDen x := le_add_of_nonneg_left (expNegInvGlue.nonneg _)
+theorem transitionDen_ge (x : ℝ) : (1 / 9 : ℝ) ≤ transitionDen x :=
+  expNegInvGlue.one_div_nine_le_denom x
 
 def denomPower (k : ℕ) (x : ℝ) : ℝ := (transitionDen x)⁻¹ ^ k
 
@@ -94,12 +60,8 @@ theorem denomPower_deriv (k : ℕ) (x : ℝ) :
   | succ k => simp only [Nat.succ_sub_one, Nat.cast_add, Nat.cast_one, pow_succ, div_eq_mul_inv, inv_pow]
               ring
 
-theorem denomPower_bound (k : ℕ) (x : ℝ) : |denomPower k x| ≤ (9 : ℝ)^k := by
-  have hb : (transitionDen x)⁻¹ ≤ 9 := by
-    exact (inv_le_comm₀ (transitionDen_pos x) (by norm_num)).2
-      (by simpa using transitionDen_ge x)
-  simpa [denomPower, abs_of_pos (transitionDen_pos x)]
-    using pow_le_pow_left₀ (inv_nonneg.mpr (transitionDen_pos x).le) hb k
+theorem denomPower_bound (k : ℕ) (x : ℝ) : |denomPower k x| ≤ (9 : ℝ)^k :=
+  expNegInvGlue.abs_inv_denom_pow_le k x
 
 inductive ProfileExpr
   | const (r : ℚ)

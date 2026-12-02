@@ -1,0 +1,6 @@
+231ca9cbe8c3d8a48c3dbad3b361ef2290623c254ea52b8b1d3ac6cd0e143f90 ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+15:64-18	gluePower_smooth	expNegInvGlue.contDiff_invPowMul k
+22:60-29	gluePower_deriv	expNegInvGlue.hasDerivAt_invPowMul k x
+31:80-44	gluePower_bound	expNegInvGlue.abs_invPowMul_le k x
+48:67-64	transitionDen_ge	expNegInvGlue.one_div_nine_le_denom x
+96:74-101	denomPower_bound	expNegInvGlue.abs_inv_denom_pow_le k x

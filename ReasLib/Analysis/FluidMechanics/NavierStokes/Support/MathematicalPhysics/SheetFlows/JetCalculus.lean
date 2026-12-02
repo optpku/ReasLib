@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/JetCalculus.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Model
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -34,13 +35,8 @@ theorem flatBound_nonneg (p : ℚ[X]) : 0 ≤ flatBound p := by
   positivity
 
 theorem pow_mul_exp_neg_le_factorial {z : ℝ} (hz : 0 ≤ z) (n : ℕ) :
-    z^n * Real.exp (-z) ≤ n.factorial := by
-  have h := Real.pow_div_factorial_le_exp z hz n
-  have hf : (0:ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
-  have hh : z^n ≤ (n.factorial:ℝ)*Real.exp z := by
-    simpa [mul_comm] using (div_le_iff₀ hf).mp h
-  rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
-  exact hh
+    z^n * Real.exp (-z) ≤ n.factorial :=
+  Real.pow_mul_exp_neg_le_factorial hz n
 
 theorem flatJet_bound (p : ℚ[X]) (x : ℝ) : |flatJet p x| ≤ (flatBound p : ℝ) := by
   by_cases hx : x ≤ 0
@@ -73,26 +69,8 @@ theorem transitionReciprocal_smooth : ContDiff ℝ (⊤ : ℕ∞) transitionReci
     (expNegInvGlue.contDiff.comp (contDiff_const.sub contDiff_id))).inv
       (fun x => (Real.smoothTransition.pos_denom x).ne')
 
-theorem transitionReciprocal_bound (x : ℝ) : |transitionReciprocal x| ≤ 16 := by
-  have hhalf : expNegInvGlue (1/2) = Real.exp (-2) := by norm_num [expNegInvGlue]
-  have hlow : Real.exp (-2) ≤ expNegInvGlue x + expNegInvGlue (1-x) := by
-    rw [← hhalf]
-    rcases le_or_gt (1/2:ℝ) x with hx | hx
-    · exact (expNegInvGlue.monotone hx).trans (le_add_of_nonneg_right (expNegInvGlue.nonneg _))
-    · exact (expNegInvGlue.monotone (by linarith : (1/2:ℝ) ≤ 1-x)).trans
-        (le_add_of_nonneg_left (expNegInvGlue.nonneg _))
-  have hpos := Real.smoothTransition.pos_denom x
-  have hb : (expNegInvGlue x + expNegInvGlue (1-x))⁻¹ ≤ Real.exp 2 := by
-    calc
-      _ ≤ (Real.exp (-2))⁻¹ := inv_anti₀ (Real.exp_pos _) hlow
-      _ = Real.exp 2 := by rw [Real.exp_neg, inv_inv]
-  have he : Real.exp (2:ℝ) < 9 := by
-    have he := Real.exp_one_lt_three
-    have hp := Real.exp_pos (1:ℝ)
-    rw [show (2:ℝ) = 1+1 by norm_num, Real.exp_add]
-    nlinarith
-  rw [transitionReciprocal, abs_of_pos (inv_pos.mpr hpos)]
-  linarith
+theorem transitionReciprocal_bound (x : ℝ) : |transitionReciprocal x| ≤ 16 :=
+  (expNegInvGlue.abs_inv_denom_le x).trans (by norm_num)
 
 theorem transitionReciprocal_hasDerivAt (x : ℝ) :
     HasDerivAt transitionReciprocal

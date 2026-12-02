@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/ProfileJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.Solenoidal
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -19,49 +20,19 @@ open Polynomial
 
 def rhoTerm (k : ℕ) (x : ℝ) : ℝ := x⁻¹ ^ k * expNegInvGlue x
 
-theorem rhoTerm_contDiff (k : ℕ) : ContDiff ℝ ∞ (rhoTerm k) := by
-  change ContDiff ℝ ∞ (fun x : ℝ => x⁻¹ ^ k * expNegInvGlue x)
-  simpa only [Polynomial.eval_pow, Polynomial.eval_X] using
-    (expNegInvGlue.contDiff_polynomial_eval_inv_mul (n := ⊤) (X ^ k))
+theorem rhoTerm_contDiff (k : ℕ) : ContDiff ℝ ∞ (rhoTerm k) :=
+  expNegInvGlue.contDiff_invPowMul k
 
 theorem rhoTerm_hasDerivAt (k : ℕ) (x : ℝ) :
-    HasDerivAt (rhoTerm k) (rhoTerm (k + 2) x - (k : ℝ) * rhoTerm (k + 1) x) x := by
-  have hh := expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul ((X : ℝ[X]) ^ k) x
-  convert hh using 1
-  · funext y
-    simp only [rhoTerm, Polynomial.eval_pow, Polynomial.eval_X]
-  · simp only [rhoTerm, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub,
-      Polynomial.eval_X, Polynomial.derivative_X_pow, Polynomial.eval_C]
-    rcases k with _ | k
-    · simp
-    · simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, pow_succ]
-      ring
+    HasDerivAt (rhoTerm k) (rhoTerm (k + 2) x - (k : ℝ) * rhoTerm (k + 1) x) x :=
+  expNegInvGlue.hasDerivAt_invPowMul k x
 
-theorem rhoTerm_bound (k : ℕ) (x : ℝ) : |rhoTerm k x| ≤ (Nat.factorial k : ℝ) := by
-  by_cases hx : x ≤ 0
-  · simp only [rhoTerm, expNegInvGlue.zero_of_nonpos hx, mul_zero, abs_zero]
-    positivity
-  · have hx' : 0 < x := lt_of_not_ge hx
-    have h := Real.pow_div_factorial_le_exp (x⁻¹) (inv_nonneg.mpr hx'.le) k
-    have hf : (0 : ℝ) < Nat.factorial k := by exact_mod_cast Nat.factorial_pos k
-    rw [rhoTerm, expNegInvGlue, ite_eq_right hx, abs_of_nonneg (by positivity), Real.exp_neg]
-    rw [← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
-    exact (div_le_iff₀ hf).mp h |>.trans_eq (mul_comm _ _)
+theorem rhoTerm_bound (k : ℕ) (x : ℝ) : |rhoTerm k x| ≤ (Nat.factorial k : ℝ) :=
+  expNegInvGlue.abs_invPowMul_le k x
 
 theorem denominator_lower (x : ℝ) :
-    (1 : ℝ) / 9 ≤ expNegInvGlue x + expNegInvGlue (1 - x) := by
-  have hh : (1 : ℝ) / 9 ≤ expNegInvGlue (1 / 2) := by
-    norm_num only [expNegInvGlue, show ¬((1 : ℝ) / 2 ≤ 0) by norm_num, ↓reduceIte, inv_div, inv_one]
-    rw [Real.exp_neg, ← one_div]
-    apply one_div_le_one_div_of_le (Real.exp_pos _)
-    have he := Real.exp_one_lt_three
-    have hz := Real.exp_pos 1
-    rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
-    nlinarith
-  rcases le_total (1 / 2 : ℝ) x with hx | hx
-  · exact hh.trans ((expNegInvGlue.monotone hx).trans (le_add_of_nonneg_right (expNegInvGlue.nonneg _)))
-  · exact hh.trans ((expNegInvGlue.monotone (show (1 / 2 : ℝ) ≤ 1 - x by linarith)).trans
-      (le_add_of_nonneg_left (expNegInvGlue.nonneg _)))
+    (1 : ℝ) / 9 ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
+  expNegInvGlue.one_div_nine_le_denom x
 
 def denomInv (k : ℕ) (x : ℝ) : ℝ :=
   (expNegInvGlue x + expNegInvGlue (1 - x))⁻¹ ^ k
@@ -70,10 +41,8 @@ theorem denomInv_contDiff (k : ℕ) : ContDiff ℝ ∞ (denomInv k) :=
   (expNegInvGlue.contDiff.add (expNegInvGlue.contDiff.comp
     (contDiff_const.sub contDiff_id))).inv (fun x => (Real.smoothTransition.pos_denom x).ne') |>.pow k
 
-theorem denomInv_bound (k : ℕ) (x : ℝ) : |denomInv k x| ≤ (9 : ℝ)^k := by
-  have hp := Real.smoothTransition.pos_denom x
-  rw [denomInv, abs_of_nonneg (by positivity)]
-  exact pow_le_pow_left₀ (inv_nonneg.mpr hp.le) ((inv_le_comm₀ hp (by norm_num)).mpr (by simpa using denominator_lower x)) k
+theorem denomInv_bound (k : ℕ) (x : ℝ) : |denomInv k x| ≤ (9 : ℝ)^k :=
+  expNegInvGlue.abs_inv_denom_pow_le k x
 
 theorem denomInv_hasDerivAt (k : ℕ) (x : ℝ) :
     HasDerivAt (denomInv k)

@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/Analysis/BoxTransport/Expressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.BoxTransport.Computation
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -857,11 +858,8 @@ theorem div {f g : SpaceTime → ℝ} (hf : Representable f) (hg : Representable
   simpa only [div_eq_mul_inv] using hf.mul (hg.inv hsep)
 
 theorem transition_denom_lower (x : ℝ) :
-    expNegInvGlue (1 / 2) ≤ expNegInvGlue x + expNegInvGlue (1 - x) := by
-  rcases le_total (1 / 2 : ℝ) x with hx | hx
-  · exact (expNegInvGlue.monotone hx).trans (le_add_of_nonneg_right (expNegInvGlue.nonneg _))
-  · have hy : (1 / 2 : ℝ) ≤ 1 - x := by linarith
-    exact (expNegInvGlue.monotone hy).trans (le_add_of_nonneg_left (expNegInvGlue.nonneg _))
+    expNegInvGlue (1 / 2) ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
+  expNegInvGlue.half_le_denom x
 
 @[fun_prop] theorem transition {f : SpaceTime → ℝ} (hf : Representable f) :
     Representable (fun p => Real.smoothTransition (f p)) := by

@@ -1,0 +1,6 @@
+fe325fd0d2a90cf7fecb906fc3f535156bcbafb548a2096d11c835c97a30c6e8 ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+98:60-113	transition_denom_lower	expNegInvGlue.one_div_nine_le_denom x
+34:42-41	exp_monomial_bound	Real.pow_mul_exp_neg_le_factorial hy m
+43:68-49	rhoTerm_bound	expNegInvGlue.abs_invPowMul_le m x
+14:58-17	rhoTerm_smooth	expNegInvGlue.contDiff_invPowMul m
+20:77-31	rhoTerm_deriv	funext (fun x => (expNegInvGlue.hasDerivAt_invPowMul m x).deriv)
