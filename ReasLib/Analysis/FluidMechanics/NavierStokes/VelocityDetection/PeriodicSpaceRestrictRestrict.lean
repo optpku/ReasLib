@@ -4,6 +4,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceC
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TimeIntegral
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSpaceRestrictLApply
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicIntegrableSumNormed
+import ReasLib.Analysis.Calculus.Deriv.AffineExtension
 
 namespace OAI
 
@@ -228,36 +229,12 @@ theorem continuous_heatExtension_derivative {a : ℕ} (ν : ℝ) :
 
 theorem hasDerivAt_heatExtension {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     (J : compatibleJets 2 (a + 2)) (s : ℝ) :
-    HasDerivAt (fun r => heatExtension ν r J) (ν • heat ν s (laplaceJet J)) s := by
-  rcases lt_trichotomy s 0 with hs | rfl | hs
-  · have he : (fun r => heatExtension ν r J) =ᶠ[𝓝 s]
-        (fun r => restrict (by omega : a ≤ a + 2) J + r • (ν • laplaceJet J)) := by
-      filter_upwards [Iio_mem_nhds hs] with r hr
-      exact heatExtension_of_nonpos hν.le hr.le J
-    rw [heat_of_nonpos hν.le hs.le]
-    apply HasDerivAt.congr_of_eventuallyEq _ he
-    have hh := ((hasDerivAt_id s).smul_const (ν • laplaceJet J)).const_add
-      (restrict (by omega : a ≤ a + 2) J)
-    simp only [one_smul, id_eq] at hh
-    convert hh using 1
-  · rw [heat_zero]
-    have hl : HasDerivWithinAt (fun r => heatExtension ν r J) (ν • laplaceJet J) (Iic (0 : ℝ)) 0 := by
-      have hh : HasDerivAt (fun r : ℝ => restrict (by omega : a ≤ a + 2) J + r • (ν • laplaceJet J))
-          (ν • laplaceJet J) 0 := by
-        have he := ((hasDerivAt_id (0 : ℝ)).smul_const (ν • laplaceJet J)).const_add
-          (restrict (by omega : a ≤ a + 2) J)
-        simp only [one_smul, id_eq] at he
-        convert he using 1
-      exact hh.hasDerivWithinAt.congr_of_mem (fun r hr => heatExtension_of_nonpos hν.le hr J) (by simp)
-    have hr : HasDerivWithinAt (fun r => heatExtension ν r J) (ν • laplaceJet J) (Ici (0 : ℝ)) 0 :=
-      (hasDerivWithinAt_heat_zero hν J).congr_of_mem (fun r hr => heatExtension_of_nonneg ν hr J) (by simp)
-    have hh := hl.union hr
-    rwa [Iic_union_Ici, hasDerivWithinAt_univ] at hh
-  · have he : (fun r => heatExtension ν r J) =ᶠ[𝓝 s]
-        (fun r => heat ν r (restrict (by omega : a ≤ a + 2) J)) := by
-      filter_upwards [Ioi_mem_nhds hs] with r hr
-      exact heatExtension_of_nonneg ν hr.le J
-    exact (hasDerivAt_heat hν hs J).congr_of_eventuallyEq he
+    HasDerivAt (fun r => heatExtension ν r J) (ν • heat ν s (laplaceJet J)) s :=
+  ReasLib.hasDerivAt_affineExtension (d := fun r => ν • heat ν r (laplaceJet J))
+    (fun _ h => heatExtension_of_nonpos hν.le h J)
+    (fun _ h => heatExtension_of_nonneg ν h J)
+    (fun _ h => congrArg (ν • ·) (heat_of_nonpos hν.le h (laplaceJet J)))
+    (hasDerivWithinAt_heat_zero hν J) (fun _ h => hasDerivAt_heat hν h J) s
 
 def duhamel {a : ℕ} (ν : ℝ) (F : ℝ → compatibleJets 2 (a + 2)) (t : ℝ) :
     compatibleJets 2 a := ∫ r in (0 : ℝ)..t, heat ν (t-r) (restrict (by omega : a ≤ a + 2) (F r))

@@ -6,6 +6,7 @@ Authors: Wanli Ma
 
 module
 public import ReasLib.Analysis.Calculus.ContDiff.JetEvaluation
+public import ReasLib.Analysis.Calculus.Deriv.AffineExtension
 public import ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
 public import ReasLib.Analysis.Calculus.NormalCone
 public import ReasLib.Analysis.Calculus.PartialDeriv.MixedTimeSpace

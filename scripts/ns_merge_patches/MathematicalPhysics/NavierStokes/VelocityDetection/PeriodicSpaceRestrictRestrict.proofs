@@ -1,0 +1,6 @@
+36738c3058c31d08a91c9c7663b00ab70c7a663f83603be0b2e4dd323994ee73 ReasLib.Analysis.Calculus.Deriv.AffineExtension
+230:80-259	hasDerivAt_heatExtension	ReasLib.hasDerivAt_affineExtension (d := fun r => ν • heat ν r (laplaceJet J))
+    (fun _ h => heatExtension_of_nonpos hν.le h J)
+    (fun _ h => heatExtension_of_nonneg ν h J)
+    (fun _ h => congrArg (ν • ·) (heat_of_nonpos hν.le h (laplaceJet J)))
+    (hasDerivWithinAt_heat_zero hν J) (fun _ h => hasDerivAt_heat hν h J) s

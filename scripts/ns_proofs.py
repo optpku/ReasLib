@@ -12,7 +12,17 @@ def apply_proofs(text, recipe, header_imports):
     # use one-based lines and the number of characters through the final ':='.
     lines = text.splitlines(keepends=True)
     edits = []
+    # Indented continuation lines keep longer Lean terms readable in the
+    # generated module. Existing single-line records have the same output.
+    records = []
     for row in rows:
+        if row.startswith("    "):
+            if not records:
+                raise ValueError(f"proof continuation without a record in {recipe}")
+            records[-1] += "\n" + row
+        else:
+            records.append(row)
+    for row in records:
         span, theorem, term = row.split("\t")
         start, last = span.split("-")
         first, column = map(int, start.split(":"))
