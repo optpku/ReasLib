@@ -1,0 +1,9 @@
+93aca2e8300ecd5f2dea9b2f9a6192b7a3090818f7d60ac202a0542923a9a224 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+250:68-268	hasDerivAt_globalJets	ReasLib.hasDerivAt_of_zero_on_nonpos
+    (fun _ ht => globalJets_nonpos hν W g a ht) (fun _ ht => timeGenerator_nonpos hν W g hg a ht)
+    (fun _ ht => hasDerivWithinAt_globalJets hν W g a ht) t
+272:41-291	contDiff_globalJets_nat	ReasLib.contDiff_jet_evolution (E := fun a => ↥(E a)) ν (laplaceL 2)
+    (fun a i => differentiateL (n := 2) (a := a) i) (productL 2)
+    (fun i => (W i).jets) g.jets (globalJets hν W g)
+    (fun i => (W i).contDiff_jets_nat) g.contDiff_jets_nat
+    (continuous_globalJets hν W g) (hasDerivAt_globalJets hν W g hg) k a

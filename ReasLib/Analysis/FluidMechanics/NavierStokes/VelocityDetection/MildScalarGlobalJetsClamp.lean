@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/MildScalarGlobalJetsClamp.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.MildScalarTimeDerivative
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceContinuousProduct
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -248,48 +249,19 @@ theorem sourceJets_nonpos (a : ℕ) {t : ℝ} (ht : t ≤ 0) : g.jets a t = 0 :=
     sub_zero, zero_add]
 
 theorem hasDerivAt_globalJets (a : ℕ) (t : ℝ) :
-    HasDerivAt (globalJets hν W g a) (timeGenerator hν W g a t) t := by
-  by_cases ht : 0 < t
-  · exact (hasDerivWithinAt_globalJets hν W g a ht.le).hasDerivAt (Ici_mem_nhds ht)
-  · have ht' : t ≤ 0 := le_of_not_gt ht
-    rw [timeGenerator_nonpos hν W g hg a ht']
-    by_cases hlt : t < 0
-    · apply (hasDerivAt_const t (0 : E a)).congr_of_eventuallyEq
-      filter_upwards [Iio_mem_nhds hlt] with r hr
-      exact globalJets_nonpos hν W g a (le_of_lt hr)
-    · have he : t = 0 := le_antisymm ht' (le_of_not_gt hlt)
-      subst t
-      have hl : HasDerivWithinAt (globalJets hν W g a) 0 (Iic (0:ℝ)) 0 := by
-        apply (hasDerivWithinAt_const (0:ℝ) (Iic 0) (0 : E a)).congr_of_mem
-        · intro r hr
-          exact globalJets_nonpos hν W g a hr
-        · exact (show (0:ℝ) ∈ Iic (0:ℝ) from le_refl (0:ℝ))
-      have hr := hasDerivWithinAt_globalJets hν W g a (le_refl 0)
-      rw [timeGenerator_nonpos hν W g hg a (le_refl 0)] at hr
-      simpa only [Iic_union_Ici, hasDerivWithinAt_univ] using hl.union hr
+    HasDerivAt (globalJets hν W g a) (timeGenerator hν W g a t) t :=
+  ReasLib.hasDerivAt_of_zero_on_nonpos
+    (fun _ ht => globalJets_nonpos hν W g a ht) (fun _ ht => timeGenerator_nonpos hν W g hg a ht)
+    (fun _ ht => hasDerivWithinAt_globalJets hν W g a ht) t
 
 set_option maxSynthPendingDepth 1 in
 theorem contDiff_globalJets_nat (k : ℕ) (a : ℕ) :
-    ContDiff ℝ k (globalJets hν W g a) := by
-  induction k generalizing a with
-  | zero => exact contDiff_zero.mpr (continuous_globalJets hν W g a)
-  | succ k ih =>
-    have hp : ContDiff ℝ k (pdeSource hν W g a) := by
-      have hm (i : Fin 2) : ContDiff ℝ k (fun t : ℝ =>
-          product ((W i).jets (a+1) t) (globalJets hν W g (a+1) t)) :=
-        ((productL 2 (a+1)).contDiff.comp
-          ((W i).contDiff_jets_nat k (a+1))).clm_apply (ih (a+1))
-      have hd (i : Fin 2) : ContDiff ℝ k (fun t : ℝ =>
-          differentiate i (product ((W i).jets (a+1) t) (globalJets hν W g (a+1) t))) :=
-        (differentiateL (n := 2) (a := a) i).contDiff.comp (hm i)
-      exact (g.contDiff_jets_nat k a).sub (ContDiff.sum (fun i _ => hd i))
-    have hg' : ContDiff ℝ k (timeGenerator hν W g a) :=
-      (((laplaceL 2 a).contDiff.comp (ih (a+2))).const_smul ν).add hp
-    apply contDiff_succ_iff_hasFDerivAt.mpr
-    refine ⟨fun t => (1 : ℝ →L[ℝ] ℝ).smulRight (timeGenerator hν W g a t), ?_, ?_⟩
-    · exact (ContinuousLinearMap.smulRightL ℝ ℝ (E a) 1).contDiff.comp hg'
-    · intro t
-      exact (hasDerivAt_globalJets hν W g hg a t).hasFDerivAt
+    ContDiff ℝ k (globalJets hν W g a) :=
+  ReasLib.contDiff_jet_evolution (E := fun a => ↥(E a)) ν (laplaceL 2)
+    (fun a i => differentiateL (n := 2) (a := a) i) (productL 2)
+    (fun i => (W i).jets) g.jets (globalJets hν W g)
+    (fun i => (W i).contDiff_jets_nat) g.contDiff_jets_nat
+    (continuous_globalJets hν W g) (hasDerivAt_globalJets hν W g hg) k a
 
 theorem contDiff_globalJets (a : ℕ) : ContDiff ℝ ∞ (globalJets hν W g a) :=
   contDiff_infty.mpr (fun k => contDiff_globalJets_nat hν W g hg k a)
