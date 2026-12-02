@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/TailSpaceNormValueLe.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceContDiffPartialDInfty
+import ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
 
 namespace OAI
 
@@ -23,23 +24,8 @@ theorem norm_value_le {n a : ℕ} (J : compatibleJets n a) (X : Coord n) :
 theorem hasDerivAt_of_values {n a : ℕ} {F dF : ℝ → compatibleJets n a}
     (hdF : Continuous dF)
     (hder : ∀ t X, HasDerivAt (fun s => value (F s) X) (value (dF t) X) t) (t : ℝ) :
-    HasDerivAt F (dF t) t := by
-  have heq (s : ℝ) : F s = F 0 + ∫ r in (0 : ℝ)..s, dF r := by
-    apply value_injective
-    ext X
-    change value (F s) X = evaluate X (F 0 + ∫ r in (0 : ℝ)..s, dF r)
-    rw [map_add, ← (evaluate X).intervalIntegral_comp_comm (hdF.intervalIntegrable 0 s)]
-    have hc : Continuous (fun r => value (dF r) X) := (evaluate X).continuous.comp hdF
-    have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (fun r (_ : r ∈ uIcc (0 : ℝ) s) => hder r X) (hc.intervalIntegrable 0 s)
-    simp only [evaluate_apply]
-    rw [hh]
-    ring
-  let := secondCountableTopologyEither_of_left ℝ (compatibleJets n a)
-  have hm : StronglyMeasurable dF := Continuous.stronglyMeasurable hdF
-  have H := (intervalIntegral.integral_hasDerivAt_right (E := compatibleJets n a)
-      (hdF.intervalIntegrable 0 t) hm.stronglyMeasurableAtFilter hdF.continuousAt).const_add (F 0)
-  exact H.congr_of_eventuallyEq (Eventually.of_forall heq)
+    HasDerivAt F (dF t) t :=
+  ReasLib.hasDerivAt_of_separatingEvaluations (E := ↥(compatibleJets n a)) (evaluate (n := n) (a := a)) value_injective hdF hder t
 
 def directional {n a : ℕ} (v : Coord n) (J : compatibleJets n (a + 1)) :
     compatibleJets n a := ∑ i : Fin n, v i • differentiate i J

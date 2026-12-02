@@ -1,0 +1,2 @@
+8ce39b480fe83963c6370826e37e68ffa49c56a2cfbae192259ef74cfa4cc848 ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
+25:28-41	hasDerivAt_of_values	ReasLib.hasDerivAt_of_separatingEvaluations (E := ↥(compatibleJets n a)) (evaluate (n := n) (a := a)) value_injective hdF hder t
