@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Arithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.ProfileJets
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -16,12 +17,10 @@ namespace RecursiveArithmetic
 open Encodable Primrec
 
 theorem natPow : Primrec₂ (fun a b : ℕ => a ^ b) :=
-  Primrec₂.unpaired'.mp Nat.Primrec.pow
+  Primrec.nat_pow
 
-theorem factorial : Primrec Nat.factorial := by
-  have h := Primrec.nat_rec₁ (1 : ℕ)
-    ((Primrec.nat_mul.comp (Primrec.succ.comp Primrec.fst) Primrec.snd).to₂)
-  exact h.of_eq (fun n => by induction n <;> simp [Nat.factorial, *])
+theorem factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 @[simp] theorem encode_int_ofNat (n : ℕ) : encode (n : ℤ) = 2 * n := rfl
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2 * n + 1 := rfl

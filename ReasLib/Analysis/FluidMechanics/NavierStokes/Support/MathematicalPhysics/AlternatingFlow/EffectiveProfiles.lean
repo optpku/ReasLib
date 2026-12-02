@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DerivativeBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Effective
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Quantitative
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -12,15 +13,8 @@ open scoped BigOperators ContDiff
 namespace AlternatingNS
 namespace Effective
 
-lemma factorial : Primrec Nat.factorial := by
-  have hs : Primrec₂ (fun n a : ℕ => (n + 1) * a) :=
-    Primrec.nat_mul.comp (Primrec.succ.comp Primrec.fst) Primrec.snd
-  have h := Primrec.nat_rec₁ 1 hs
-  refine h.of_eq ?_
-  intro n
-  induction n with
-  | zero => rfl
-  | succ n ih => simpa only [Nat.rec_add_one, ih] using (Nat.factorial_succ n).symm
+lemma factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 lemma sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Primrec₂ f) :
     Primrec₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by

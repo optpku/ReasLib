@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveArithmetic
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -87,16 +88,8 @@ lemma computable_rat_div : Computable₂ ((· / ·) : ℚ → ℚ → ℚ) := by
   exact (computable_rat_mul.comp Computable.fst (computable_rat_inv.comp Computable.snd)).of_eq
     (fun _ => (div_eq_mul_inv _ _).symm)
 
-lemma primrec_nat_factorial : Primrec Nat.factorial := by
-  have h : Primrec₂ (fun (_ : Unit) n => Nat.rec (motive := fun _ => ℕ) 1 (fun n r => (n + 1) * r) n) :=
-    Primrec.nat_rec (Primrec.const 1)
-      (Primrec.nat_mul.comp (Primrec.succ.comp (Primrec.fst.comp Primrec.snd))
-        (Primrec.snd.comp Primrec.snd)).to₂
-  refine (h.comp (Primrec.const ()) Primrec.id).of_eq ?_
-  intro n
-  induction n with
-  | zero => rfl
-  | succ n ih => simpa [Nat.factorial_succ] using congrArg (fun k => (n + 1) * k) ih
+lemma primrec_nat_factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 lemma computable_rat_pow : Computable₂ ((· ^ ·) : ℚ → ℕ → ℚ) := by
   have h : Computable (fun p : ℚ × ℕ =>

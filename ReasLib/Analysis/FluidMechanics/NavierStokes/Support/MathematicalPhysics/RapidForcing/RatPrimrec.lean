@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/RatPrimrec.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.RationalProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.ArithmeticAutomation
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -9,9 +10,8 @@ section
 open Encodable Denumerable
 namespace RapidForcing.EffectiveArithmetic
 
-@[fun_prop] lemma primrec_nat_coprime : PrimrecPred (fun p : ℕ × ℕ => p.1.Coprime p.2) := by
-  simpa only [Nat.Coprime] using
-    (Primrec.eq.comp primrec_nat_gcd (Primrec.const 1))
+@[fun_prop] lemma primrec_nat_coprime : PrimrecPred (fun p : ℕ × ℕ => p.1.Coprime p.2) :=
+  Primrec.nat_coprime
 
 lemma rat_encoding (q : ℚ) : encode q = encode (q.num, q.den) := rfl
 

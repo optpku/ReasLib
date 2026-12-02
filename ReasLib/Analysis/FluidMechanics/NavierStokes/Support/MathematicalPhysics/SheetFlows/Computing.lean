@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/Computing.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.RationalBalls
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -11,35 +12,14 @@ open Encodable
 namespace Solenoidal.Computing
 
 theorem gcd_findGreatest (a b : ℕ) :
-    Nat.findGreatest (fun d => d ∣ a ∧ d ∣ b) (a+b) = Nat.gcd a b := by
-  by_cases h : a+b=0
-  · have ha : a=0 := by omega
-    have hb : b=0 := by omega
-    simp [ha,hb]
-  have hg : 0 < Nat.gcd a b := by
-    rcases Nat.eq_zero_or_pos a with rfl | ha
-    · simpa using (show 0 < b by omega)
-    · exact Nat.gcd_pos_of_pos_left b ha
-  apply le_antisymm
-  · have hh := Nat.findGreatest_spec (P := fun d => d ∣ a ∧ d ∣ b)
-      (show 1 ≤ a+b by omega) (show 1 ∣ a ∧ 1 ∣ b from ⟨one_dvd _,one_dvd _⟩)
-    exact Nat.le_of_dvd hg (Nat.dvd_gcd hh.1 hh.2)
-  · apply Nat.le_findGreatest
-    · rcases Nat.eq_zero_or_pos a with rfl | ha
-      · simp
-      · exact (Nat.gcd_le_left b ha).trans (Nat.le_add_right a b)
-    · exact ⟨Nat.gcd_dvd_left _ _,Nat.gcd_dvd_right _ _⟩
+    Nat.findGreatest (fun d => d ∣ a ∧ d ∣ b) (a+b) = Nat.gcd a b :=
+  Nat.findGreatest_dvd_eq_gcd a b
 
 theorem nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
-  (Primrec.eq.comp (Primrec.nat_mod.comp .snd .fst) (.const 0)).of_eq
-    (fun _ => Nat.dvd_iff_mod_eq_zero.symm)
+  Primrec.nat_dvd
 
-theorem nat_gcd : Primrec₂ Nat.gcd := by
-  refine (Primrec.nat_findGreatest Primrec.nat_add
-    (((nat_dvd.comp .snd (Primrec.fst.comp .fst)).and
-      (nat_dvd.comp .snd (Primrec.snd.comp .fst))).primrecRel)).of_eq ?_
-  intro p
-  exact gcd_findGreatest p.1 p.2
+theorem nat_gcd : Primrec₂ Nat.gcd :=
+  Primrec.nat_gcd
 
 @[simp] theorem encode_int_ofNat (n : ℕ) : encode (Int.ofNat n) = 2*n := rfl
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2*n+1 := rfl
@@ -261,13 +241,8 @@ theorem rat_pow : Primrec₂ ((·^·) : ℚ → ℕ → ℚ) := by
         | zero => simp
         | succ n ih => simp_all [pow_succ])
 
-theorem nat_factorial : Primrec Nat.factorial := by
-  have h : Primrec (fun n : ℕ => Nat.rec (motive := fun _ => ℕ) 1 (fun m r => (m+1)*r) n) :=
-    Primrec.nat_rec₁ 1
-      (Primrec.nat_mul.comp (Primrec.succ.comp .fst) .snd)
-  exact h.of_eq (fun n => by induction n with
-    | zero => rfl
-    | succ n ih => simp [Nat.factorial_succ,ih])
+theorem nat_factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 theorem rat_floor : Primrec (fun q : ℚ => ⌊q⌋) :=
   (int_edivNat.comp rat_num rat_den).of_eq (fun q => by

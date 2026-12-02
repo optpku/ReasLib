@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/RationalArithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.FieldCertificates
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -62,38 +63,19 @@ namespace RecursiveArithmetic
 open Encodable Primrec
 
 theorem natDvd : PrimrecRel (fun a b : ℕ => a ∣ b) :=
-  (Primrec.eq.comp (Primrec.nat_mod.comp Primrec.snd Primrec.fst) (Primrec.const 0)).of_eq
-    (fun _ => Nat.dvd_iff_mod_eq_zero.symm)
+  Primrec.nat_dvd
 
 def gcdSearch (a b : ℕ) : ℕ :=
   Nat.findGreatest (fun k => k ∣ a ∧ k ∣ b) (a+b)
 
-theorem gcdSearch_eq (a b : ℕ) : gcdSearch a b = Nat.gcd a b := by
-  unfold gcdSearch
-  by_cases hab : a + b = 0
-  · have ha : a = 0 := by omega
-    have hb : b = 0 := by omega
-    simp [ha, hb]
-  have hpos : 0 < Nat.gcd a b := Nat.gcd_pos_iff.mpr (by omega)
-  have hle : Nat.gcd a b ≤ a + b := Nat.le_of_dvd (by omega)
-    (dvd_add (Nat.gcd_dvd_left a b) (Nat.gcd_dvd_right a b))
-  have hs : (Nat.findGreatest (fun k => k ∣ a ∧ k ∣ b) (a+b)) ∣ a ∧
-      (Nat.findGreatest (fun k => k ∣ a ∧ k ∣ b) (a+b)) ∣ b :=
-    Nat.findGreatest_spec (P := fun k => k ∣ a ∧ k ∣ b) hle ⟨Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _⟩
-  apply le_antisymm
-  · exact Nat.le_of_dvd hpos (Nat.dvd_gcd
-      hs.1
-      hs.2)
-  · exact Nat.le_findGreatest hle ⟨Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _⟩
+theorem gcdSearch_eq (a b : ℕ) : gcdSearch a b = Nat.gcd a b :=
+  Nat.findGreatest_dvd_eq_gcd a b
 
-@[fun_prop] theorem nat_gcd : Primrec (fun p : ℕ × ℕ => Nat.gcd p.1 p.2) := by
-  have h := Primrec.nat_findGreatest (Primrec.nat_add.comp Primrec.fst Primrec.snd)
-    ((natDvd.comp (Primrec.snd) (Primrec.fst.comp Primrec.fst)).and
-      (natDvd.comp (Primrec.snd) (Primrec.snd.comp Primrec.fst))).primrecRel
-  exact h.of_eq (fun p => gcdSearch_eq p.1 p.2)
+@[fun_prop] theorem nat_gcd : Primrec (fun p : ℕ × ℕ => Nat.gcd p.1 p.2) :=
+  Primrec.nat_gcd
 
 theorem natCoprime : PrimrecRel Nat.Coprime :=
-  (Primrec.eq.comp nat_gcd (Primrec.const 1)).of_eq (fun _ => Iff.rfl)
+  Primrec.nat_coprime
 
 theorem reducedPred : PrimrecPred (fun p : ℤ × ℕ => 0 < p.2 ∧ p.1.natAbs.Coprime p.2) :=
   (Primrec.nat_lt.comp (Primrec.const 0) Primrec.snd).and

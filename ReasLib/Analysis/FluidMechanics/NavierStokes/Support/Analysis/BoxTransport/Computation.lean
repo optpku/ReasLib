@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/Analysis/BoxTransport/Computation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.BoxTransport.Definitions
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -209,14 +210,8 @@ def qAbs (q : QCode) : QCode := if qLe qZero q then q else qNeg q
 theorem primrec_qAbs : Primrec qAbs :=
   Primrec.ite (primrec_qLe.comp (.const qZero) .id) .id primrec_qNeg
 
-theorem primrec_factorial : Primrec Nat.factorial := by
-  have hp : Primrec (Nat.rec 1 (fun n s => (n + 1) * s)) :=
-    Primrec.nat_rec₁ 1 (Primrec.nat_mul.comp (Primrec.succ.comp Primrec.fst) Primrec.snd)
-  apply hp.of_eq
-  intro n
-  induction n with
-  | zero => rfl
-  | succ n ih => dsimp; rw [ih, Nat.factorial_succ]
+theorem primrec_factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 def qTaylor (q : QCode) (n : ℕ) : QCode :=
   ((List.range n).map fun m => qDiv (qPow q m) (qNat m.factorial)).foldr qAdd qZero

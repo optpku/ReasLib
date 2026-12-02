@@ -1,0 +1,7 @@
+--- ReasPool/openai/OAI/MathematicalPhysics/AlternatingFlow/Effective.lean
++++ ReasPool/openai/OAI/MathematicalPhysics/AlternatingFlow/Effective.lean
+@@ -1,0 +2 @@
++import ReasLib.Computability.PrimrecNat
+@@ -14 +15 @@
+-  Primrec₂.unpaired'.mp Nat.Primrec.pow
++  Primrec.nat_pow

@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/EffectiveArithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Computability.Primrec.Int
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -74,34 +75,14 @@ lemma computable_find {α : Type*} [Primcodable α] {p : α → ℕ → Prop}
   · intro m hm
     simpa using Nat.find_min (hex a) hm
 
-lemma primrec_nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) := by
-  exact (Primrec.eq.comp (Primrec.nat_mod.comp Primrec.snd Primrec.fst)
-    (Primrec.const 0)).of_eq (fun _ => Nat.dvd_iff_mod_eq_zero.symm)
+lemma primrec_nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
+  Primrec.nat_dvd
 
-lemma primrec_nat_gcd : Primrec₂ Nat.gcd := by
-  have hp : PrimrecRel (fun ab : ℕ × ℕ => fun k => k ∣ ab.1 ∧ k ∣ ab.2) :=
-    (primrec_nat_dvd.comp Primrec.snd (Primrec.fst.comp Primrec.fst)).and
-      (primrec_nat_dvd.comp Primrec.snd (Primrec.snd.comp Primrec.fst))
-  refine (Primrec.nat_findGreatest Primrec.nat_add hp).of_eq ?_
-  intro ⟨a,b⟩
-  dsimp only
-  apply Nat.findGreatest_eq_iff.mpr
-  refine ⟨?_, (fun _ => ⟨Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _⟩), ?_⟩
-  · rcases eq_or_lt_of_le (Nat.zero_le (a+b)) with h | h
-    · have : a = 0 ∧ b = 0 := by omega
-      simp [this.1, this.2]
-    · exact Nat.le_of_dvd h (dvd_add (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _))
-  · intro k hk hkb ⟨hka, hkb'⟩
-    have hd := Nat.dvd_gcd hka hkb'
-    have hg : 0 < a.gcd b := by
-      by_contra hn
-      have : a = 0 ∧ b = 0 := Nat.gcd_eq_zero_iff.mp (Nat.eq_zero_of_not_pos hn)
-      omega
-    exact (not_le_of_gt hk) (Nat.le_of_dvd hg hd)
+lemma primrec_nat_gcd : Primrec₂ Nat.gcd :=
+  Primrec.nat_gcd
 
-lemma primrec_nat_coprime : PrimrecRel Nat.Coprime := by
-  exact (Primrec.eq.comp primrec_nat_gcd (Primrec.const 1)).of_eq
-    (fun _ => Iff.rfl)
+lemma primrec_nat_coprime : PrimrecRel Nat.Coprime :=
+  Primrec.nat_coprime
 
 def rawRatCode (q : ℚ) : ℕ := Nat.pair (Encodable.encode q.num) q.den
 

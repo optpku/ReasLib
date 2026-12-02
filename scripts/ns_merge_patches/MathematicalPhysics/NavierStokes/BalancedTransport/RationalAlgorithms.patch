@@ -1,0 +1,17 @@
+--- ReasPool/openai/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean
++++ ReasPool/openai/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean
+@@ -1,0 +2 @@
++import ReasLib.Computability.PrimrecNat
+@@ -89,10 +90,2 @@
+-lemma primrec_nat_factorial : Primrec Nat.factorial := by
+-  have h : Primrec₂ (fun (_ : Unit) n => Nat.rec (motive := fun _ => ℕ) 1 (fun n r => (n + 1) * r) n) :=
+-    Primrec.nat_rec (Primrec.const 1)
+-      (Primrec.nat_mul.comp (Primrec.succ.comp (Primrec.fst.comp Primrec.snd))
+-        (Primrec.snd.comp Primrec.snd)).to₂
+-  refine (h.comp (Primrec.const ()) Primrec.id).of_eq ?_
+-  intro n
+-  induction n with
+-  | zero => rfl
+-  | succ n ih => simpa [Nat.factorial_succ] using congrArg (fun k => (n + 1) * k) ih
++lemma primrec_nat_factorial : Primrec Nat.factorial :=
++  Primrec.nat_factorial

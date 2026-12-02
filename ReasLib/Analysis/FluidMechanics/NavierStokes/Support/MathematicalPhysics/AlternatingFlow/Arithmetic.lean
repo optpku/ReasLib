@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Arithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Model
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -107,27 +108,10 @@ end AlternatingNS
 
 namespace AlternatingNS.Arithmetic
 lemma nat_dvd : PrimrecRel (fun a b : ℕ => a ∣ b) :=
-  (Primrec.eq.comp (Primrec.nat_mod.comp Primrec.snd Primrec.fst) (Primrec.const 0)).of_eq
-    (fun _ => Nat.dvd_iff_mod_eq_zero.symm)
+  Primrec.nat_dvd
 
-lemma nat_gcd : Primrec₂ Nat.gcd := by
-  have h := Primrec.nat_findGreatest (p := fun z : ℕ × ℕ => fun d => d ∣ z.1 ∧ d ∣ z.2)
-    (Primrec.nat_add.comp Primrec.fst Primrec.snd)
-    ((nat_dvd.comp Primrec.snd (Primrec.fst.comp Primrec.fst)).and
-      (nat_dvd.comp Primrec.snd (Primrec.snd.comp Primrec.fst)))
-  refine h.of_eq ?_
-  rintro ⟨a,b⟩
-  apply Nat.findGreatest_eq_iff.mpr
-  refine ⟨?_, fun _ => ⟨Nat.gcd_dvd_left a b, Nat.gcd_dvd_right a b⟩, ?_⟩
-  · by_cases ha : a = 0
-    · simp [ha]
-    · exact (Nat.le_of_dvd (by omega) (Nat.gcd_dvd_left a b)).trans (Nat.le_add_right a b)
-  · intro d hd _ hab
-    have hpos : 0 < a.gcd b := by
-      by_contra hn
-      have hz := Nat.gcd_eq_zero_iff.mp (by omega : a.gcd b = 0)
-      omega
-    exact (not_lt_of_ge (Nat.le_of_dvd hpos (Nat.dvd_gcd hab.1 hab.2))) hd
+lemma nat_gcd : Primrec₂ Nat.gcd :=
+  Primrec.nat_gcd
 
 lemma rat_valid : PrimrecPred (fun z : ℤ × ℕ => 0 < z.2 ∧ z.1.natAbs.Coprime z.2) :=
   (Primrec.nat_lt.comp (Primrec.const 0) Primrec.snd).and

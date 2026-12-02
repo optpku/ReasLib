@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/ArithmeticAutomation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.IntegerPrimrec
+import ReasLib.Computability.PrimrecNat
 
 namespace OAI
 
@@ -31,23 +32,11 @@ attribute [fun_prop] primrec_int_ofNat primrec_int_negSucc primrec_int_natAbs
 @[fun_prop] lemma primrec_eq {A : Type} [Primcodable A] :
     PrimrecPred (fun p : A × A => p.1 = p.2) := Primrec.eq
 
-@[fun_prop] lemma primrec_nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) := by
-  have h := Primrec.nat_rec' (f := fun p : ℕ × ℕ => p.2)
-    (g := fun _ => 1) (h := fun p r => r.2 * p.1)
-    (by fun_prop) (by fun_prop) (by unfold Primrec₂; fun_prop)
-  apply h.of_eq
-  intro p
-  induction p.2 with
-  | zero => rfl
-  | succ n ih => simp only [pow_succ, ih]
+@[fun_prop] lemma primrec_nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) :=
+  Primrec.nat_pow
 
-@[fun_prop] lemma primrec_factorial : Primrec Nat.factorial := by
-  exact (Primrec.nat_rec' Primrec.id (Primrec.const 1)
-    (Primrec.nat_mul.comp (Primrec.succ.comp (Primrec.fst.comp Primrec.snd))
-      (Primrec.snd.comp Primrec.snd)).to₂).of_eq
-        (fun n => by
-          change Nat.rec 1 (fun j IH => (j + 1) * IH) n = n.factorial
-          induction n <;> simp [Nat.factorial, *])
+@[fun_prop] lemma primrec_factorial : Primrec Nat.factorial :=
+  Primrec.nat_factorial
 
 @[fun_prop] lemma primrec_int_subNat : Primrec (fun p : ℕ × ℕ => (p.1 : ℤ) - p.2) := by
   have h : Primrec (fun p : ℕ × ℕ => if p.2 ≤ p.1 then Int.ofNat (p.1 - p.2)
@@ -86,34 +75,8 @@ lemma int_difference_parts (z : ℤ) : (z.toNat : ℤ) - (-z).toNat = z := by om
   exact (PrimrecPred.not (primrec_int_le.comp (Primrec.snd.pair Primrec.fst))).of_eq
     (fun p => not_le)
 
-@[fun_prop] lemma primrec_nat_gcd : Primrec (fun p : ℕ × ℕ => p.1.gcd p.2) := by
-  have h : Primrec (fun p : ℕ × ℕ => Nat.findGreatest (fun k => p.1 % k = 0 ∧ p.2 % k = 0)
-      (p.1 + p.2)) := by
-    apply Primrec.nat_findGreatest (by fun_prop)
-    unfold PrimrecRel
-    fun_prop
-  apply h.of_eq
-  rintro ⟨m, n⟩
-  by_cases hmn : m + n = 0
-  · have hm : m = 0 := by omega
-    have hn : n = 0 := by omega
-    subst m; subst n; rfl
-  have hg : m.gcd n ≤ m + n := by
-    by_cases hm : 0 < m
-    · exact (Nat.gcd_le_left n hm).trans (Nat.le_add_right _ _)
-    · have hn : 0 < n := by omega
-      exact (Nat.gcd_le_right m hn).trans (Nat.le_add_left _ _)
-  have hgpos : 0 < m.gcd n := by
-    by_cases hm : 0 < m
-    · exact Nat.gcd_pos_of_pos_left n hm
-    · exact Nat.gcd_pos_of_pos_right m (by omega)
-  have hd : ∀ k, m % k = 0 ∧ n % k = 0 ↔ k ∣ m.gcd n := by
-    intro k
-    rw [← Nat.dvd_iff_mod_eq_zero, ← Nat.dvd_iff_mod_eq_zero, Nat.dvd_gcd_iff]
-  apply le_antisymm
-  · have hs := Nat.findGreatest_spec (P := fun k => m % k = 0 ∧ n % k = 0) hg ((hd _).mpr (dvd_refl _))
-    exact Nat.le_of_dvd hgpos ((hd _).mp hs)
-  · exact Nat.le_findGreatest hg ((hd _).mpr (dvd_refl _))
+@[fun_prop] lemma primrec_nat_gcd : Primrec (fun p : ℕ × ℕ => p.1.gcd p.2) :=
+  Primrec.nat_gcd
 
 end RapidForcing.EffectiveArithmetic
 
