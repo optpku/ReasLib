@@ -6903,3 +6903,4 @@ public import ReasLib.Topology.UniformSpace.UniformConvergence
 
 public import ReasLib.Analysis.Complex.PolarChord
 public import ReasLib.Analysis.Convex.HessianLowerBound
+public import ReasLib.Analysis.FluidMechanics.NavierStokes.Energy.Domain

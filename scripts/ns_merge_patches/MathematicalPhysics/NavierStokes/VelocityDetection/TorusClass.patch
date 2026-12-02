@@ -1,0 +1,19 @@
+--- a/TorusClass.lean
++++ b/TorusClass.lean
+@@ -130,0 +131,9 @@
++
++/-- Energy estimates for this geometry via its integration-by-parts formula. -/
++noncomputable abbrev energyDomain : ReasLib.NavierStokes.EnergyDomain Space where
++  measure := measure
++  frame := frame
++  admissible := periodic
++  square_mem := fun hf => by simpa only [sq] using periodic_mul hf hf
++  derivative_mem := fun hf hp i => periodic_D hf hp i
++  integrate_by_parts := fun hf hg hp hq i hfg hdg hfd => integral_mul_D hf hg hp hq i hfg hdg hfd
+@@ -275,0 +285,6 @@
++
++theorem SliceH2.toEnergyDomain {v} (h : SliceH2 v) : energyDomain.SliceH2 v :=
++  ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable, h.second_square_integrable⟩
++
++theorem PressureH1.toEnergyDomain {q} (h : PressureH1 q) : energyDomain.PressureH1 q :=
++  ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable⟩
