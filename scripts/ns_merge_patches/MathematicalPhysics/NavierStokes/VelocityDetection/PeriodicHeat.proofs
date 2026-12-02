@@ -1,0 +1,15 @@
+5570b5867b56bfb530ae241d55ce7eebdd63ade8375b9b355ad250447497f46f ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.GaussianMoment
+41:54-45	integrable_kernel_value	ReasLib.integrable_mul_affine_comp hk (contDiff_value J).continuous
+    (fun Y => norm_value_le J Y) X s
+49:53-76	moment_average_eq	by
+    apply value_injective
+    ext X
+    simp only [value_average (integrable_momentKernel i), restrict_value, value_smul,
+      Pi.smul_apply, smul_eq_mul, value_average (integrable_normal 2)]
+    apply ReasLib.integral_momentKernel_mul
+      (((contDiff_value J).differentiable (by simp)).comp
+        ((differentiable_const X).add (differentiable_id.const_smul s)))
+      (partialD_scaled_value J X s i)
+      (integrable_kernel_value (integrable_momentKernel i) J X s)
+      (integrable_kernel_value (integrable_normal 2) J X s)
+      (integrable_kernel_value (integrable_normal 2) (differentiate i J) X s)

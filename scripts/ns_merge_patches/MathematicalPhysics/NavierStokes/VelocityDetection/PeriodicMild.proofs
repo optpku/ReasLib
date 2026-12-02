@@ -1,0 +1,19 @@
+4b038b8fd7fa0185d6f551317d749ea9568e357ffdee849e423b7eac27a919d2 ReasLib.Analysis.FluidMechanics.NavierStokes.DriftKernel
+42:30-54	continuousOn_driftKernel	by
+    apply ReasLib.continuousOn_driftKernel_apply
+      (H := heatGradient ν) (B := fun i r => productL 2 a (extend hT (W i) r))
+    · exact continuousOn_heatGradient_joint hν
+    · intro i
+      exact (productL 2 a).continuous.comp (continuous_extend hT (W i))
+77:72-98	norm_driftKernel_le	by
+    apply ReasLib.norm_driftKernel_apply_le
+      (H := heatGradient ν s) (B := fun i => productL 2 a (extend hT (W i) r))
+      (c := fun i => absoluteMoment i / Real.sqrt (2 * ν))
+      (b := fun i => (2 : ℝ)^a * ‖W i‖) (d := (Real.sqrt s)⁻¹)
+    · intro i
+      exact div_nonneg (absoluteMoment_nonneg i) (Real.sqrt_nonneg _)
+    · positivity
+    · exact norm_heatGradient_le hν hs
+    · intro i x
+      exact (norm_product_le _ _).trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (norm_extend_le hT (W i) r) (by positivity)) (norm_nonneg x))

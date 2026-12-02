@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.WeakVolterra
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Compat.VelocityDetection.HeatKernelsIntegrableOnInvSqrt
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicHeat
+import ReasLib.Analysis.FluidMechanics.NavierStokes.DriftKernel
 
 namespace OAI
 
@@ -40,19 +41,13 @@ include hν in
 
 theorem continuousOn_driftKernel :
     ContinuousOn (fun p : ℝ × ℝ × E a => driftKernel hT (ν := ν) W p.1 p.2.1 p.2.2)
-      (Ioi (0 : ℝ) ×ˢ univ) := by
-  simp only [driftKernel_apply]
-  apply ContinuousOn.neg
-  apply continuousOn_finsetSum
-  intro i _
-  have hmul : Continuous (fun p : ℝ × ℝ × E a =>
-      product (extend hT (W i) p.2.1) p.2.2) :=
-    ((productL 2 a).continuous.comp
-      ((continuous_extend hT (W i)).comp continuous_snd.fst)).clm_apply continuous_snd.snd
-  apply (continuousOn_heatGradient_joint hν i).comp
-    (continuous_fst.prodMk hmul).continuousOn
-  intro p hp
-  exact ⟨hp.1, mem_univ _⟩
+      (Ioi (0 : ℝ) ×ˢ univ) :=
+  by
+    apply ReasLib.continuousOn_driftKernel_apply
+      (H := heatGradient ν) (B := fun i r => productL 2 a (extend hT (W i) r))
+    · exact continuousOn_heatGradient_joint hν
+    · intro i
+      exact (productL 2 a).continuous.comp (continuous_extend hT (W i))
 
 def driftConstant : ℝ :=
   ∑ i : Fin 2, (absoluteMoment i / Real.sqrt (2 * ν)) * ((2 : ℝ)^a * ‖W i‖)
@@ -75,28 +70,19 @@ theorem integrableOn_driftBound : IntegrableOn (driftBound (ν := ν) W) (Ioc (0
 include hν in
 
 theorem norm_driftKernel_le {s : ℝ} (hs : 0 < s) (r : ℝ) (J : E a) :
-    ‖driftKernel hT (ν := ν) W s r J‖ ≤ driftBound (ν := ν) W s * ‖J‖ := by
-  rw [driftKernel_apply, norm_neg]
-  apply (norm_sum_le _ _).trans
-  calc
-    (∑ i : Fin 2, ‖heatGradient ν s i (product (extend hT (W i) r) J)‖) ≤
-        ∑ i : Fin 2, ((absoluteMoment i / Real.sqrt (2 * ν)) *
-          ((2 : ℝ)^a * ‖W i‖)) * (Real.sqrt s)⁻¹ * ‖J‖ := by
-      apply Finset.sum_le_sum
-      intro i _
-      calc
-        ‖heatGradient ν s i (product (extend hT (W i) r) J)‖ ≤
-            (absoluteMoment i / Real.sqrt (2 * ν)) * (Real.sqrt s)⁻¹ *
-              ‖product (extend hT (W i) r) J‖ := norm_heatGradient_le hν hs i _
-        _ ≤ (absoluteMoment i / Real.sqrt (2 * ν)) * (Real.sqrt s)⁻¹ *
-              ((2 : ℝ)^a * ‖W i‖ * ‖J‖) := by
-          apply mul_le_mul_of_nonneg_left
-          · apply (norm_product_le _ _).trans
-            exact mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_left (norm_extend_le hT (W i) r) (by positivity)) (norm_nonneg J)
-          · exact mul_nonneg (div_nonneg (absoluteMoment_nonneg i) (Real.sqrt_nonneg _)) (by positivity)
-        _ = _ := by ring
-    _ = driftBound (ν := ν) W s * ‖J‖ := by simp only [driftBound, driftConstant, Finset.sum_mul]
+    ‖driftKernel hT (ν := ν) W s r J‖ ≤ driftBound (ν := ν) W s * ‖J‖ :=
+  by
+    apply ReasLib.norm_driftKernel_apply_le
+      (H := heatGradient ν s) (B := fun i => productL 2 a (extend hT (W i) r))
+      (c := fun i => absoluteMoment i / Real.sqrt (2 * ν))
+      (b := fun i => (2 : ℝ)^a * ‖W i‖) (d := (Real.sqrt s)⁻¹)
+    · intro i
+      exact div_nonneg (absoluteMoment_nonneg i) (Real.sqrt_nonneg _)
+    · positivity
+    · exact norm_heatGradient_le hν hs
+    · intro i x
+      exact (norm_product_le _ _).trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (norm_extend_le hT (W i) r) (by positivity)) (norm_nonneg x))
 
 def sourceKernel (ν s _r : ℝ) : E a →L[ℝ] E a := heat (a := a) ν s
 
