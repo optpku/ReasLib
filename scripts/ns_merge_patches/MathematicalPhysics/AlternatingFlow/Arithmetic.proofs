@@ -1,0 +1,16 @@
+7eb254266efb1199621156b4c5a8b66282f38b89e4f70ae31ce5ac80606d99ed ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
+108:52-110	nat_dvd	Primrec.nat_dvd
+112:35-129	nat_gcd	Primrec.nat_gcd
+10:53-12	int_natCast	Primrec.int_natCast
+14:42-16	int_negSucc	Primrec.int_negSucc
+20:71-34	int_cases	Primrec.int_casesOn Primrec.snd (hf.comp (Primrec.fst.comp Primrec.fst) Primrec.snd) (hg.comp (Primrec.fst.comp Primrec.fst) Primrec.snd)
+36:38-39	int_toNat	Primrec.int_toNat
+41:37-44	int_abs	Primrec.int_natAbs
+46:57-53	int_diff	Primrec.int_subNat
+55:44-64	int_neg	Primrec.int_neg
+66:50-71	int_add	Primrec.int_add
+73:50-74	int_sub	Primrec.int_sub
+76:50-102	int_mul	Primrec.int_mul
+160:72-171	int_ediv_nat	Primrec.int_ediv_nat
+216:51-218	int_le	Primrec.int_le
+220:51-221	int_lt	Primrec.int_lt

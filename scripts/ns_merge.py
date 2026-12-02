@@ -14,6 +14,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from ns_proofs import apply_proofs
+
 LIB = Path(__file__).resolve().parents[1]
 OAI = "ReasPool.openai.OAI."
 PREFIX = "ReasLib.Analysis.FluidMechanics.NavierStokes."
@@ -382,6 +384,9 @@ def verify(args, pool, out, plan, header_imports):
             if patch.is_file():
                 text = subprocess.check_output(["patch", "--batch", "--silent", "--fuzz=0", "--output=-",
                                                 pool / path_of(name), patch]).decode()
+            recipe = patch.with_suffix(".proofs")
+            if recipe.is_file():
+                text = apply_proofs(text, recipe, header_imports)
             moved = text
             for start, end, parts in reversed(list(header_imports(text))):
                 imported = ".".join(parts)

@@ -1,0 +1,3 @@
+5c9027e653d1a33ce723592a5912de61c3642f28d9b262dfe048f9d361985cb4 ReasLib.Computability.Primrec.IntArithmetic
+59:51-61	intToNat	Primrec.int_toNat
+62:69-64	int_mod	Primrec.int_emod

@@ -1,0 +1,13 @@
+fde9a8f10a5c5ce6d2fe4f20a85f1d1babc916ef2988096620998e320ddc14cc ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
+20:44-23	factorial	Primrec.nat_factorial
+17:51-18	natPow	Primrec.nat_pow
+28:52-29	intOfNat	Primrec.int_natCast
+31:43-32	intNegSucc	Primrec.int_negSucc
+34:41-38	intNatAbs	Primrec.int_natAbs
+40:57-43	intNegative	(Primrec.int_lt.comp Primrec.id (Primrec.const 0))
+51:45-57	intNeg	Primrec.int_neg
+59:60-65	intSubNat	Primrec.int_subNat
+67:51-81	intAdd	Primrec.int_add
+83:51-84	intSub	Primrec.int_sub
+86:51-98	intMul	Primrec.int_mul
+100:52-101	intLE	Primrec.int_le

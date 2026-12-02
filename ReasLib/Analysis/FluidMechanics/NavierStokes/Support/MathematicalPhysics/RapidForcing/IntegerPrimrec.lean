@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/IntegerPrimrec.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.Model
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -30,46 +31,25 @@ lemma ofNat_int (n : ℕ) : Denumerable.ofNat ℤ n =
     omega
 
 lemma primrec_int_ofNat : Primrec Int.ofNat :=
-  Primrec.encode_iff.mp ((Primrec.nat_mul.comp (Primrec.const 2) Primrec.id).of_eq
-    (fun n => (encode_int_ofNat n).symm))
+  Primrec.int_natCast
 
 lemma primrec_int_negSucc : Primrec Int.negSucc :=
-  Primrec.encode_iff.mp ((Primrec.nat_add.comp
-    (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id) (Primrec.const 1)).of_eq
-      (fun n => (encode_int_negSucc n).symm))
+  Primrec.int_negSucc
 
 lemma primrec_int_cases {A B : Type} [Primcodable A] [Primcodable B]
     {f : A → ℤ} (hf : Primrec f) {p q : A → ℕ → B}
     (hp : Primrec₂ p) (hq : Primrec₂ q) :
-    Primrec (fun a => Int.rec (motive := fun _ => B) (p a) (q a) (f a)) := by
-  have he := Primrec.encode.comp hf
-  have hd := Primrec.nat_div.comp he (Primrec.const 2)
-  have hb := Primrec.nat_mod.comp he (Primrec.const 2)
-  have h := Primrec.ite (Primrec.eq.comp hb (Primrec.const 0))
-    (hp.comp Primrec.id hd) (hq.comp Primrec.id hd)
-  apply h.of_eq
-  intro a
-  have hh := ofNat_int (Encodable.encode (f a))
-  rw [ofNat_encode] at hh
-  conv_rhs => rw [hh]
-  split_ifs <;> rfl
+    Primrec (fun a => Int.rec (motive := fun _ => B) (p a) (q a) (f a)) :=
+  Primrec.int_casesOn hf hp hq
 
-lemma primrec_int_natAbs : Primrec Int.natAbs := by
-  have h := primrec_int_cases Primrec.id Primrec₂.right (Primrec.succ.comp Primrec.snd).to₂
-  exact h.of_eq (fun z => by cases z <;> rfl)
+lemma primrec_int_natAbs : Primrec Int.natAbs :=
+  Primrec.int_natAbs
 
-lemma primrec_int_toNat : Primrec Int.toNat := by
-  have h := primrec_int_cases Primrec.id Primrec₂.right (Primrec₂.const 0)
-  exact h.of_eq (fun z => by cases z <;> rfl)
+lemma primrec_int_toNat : Primrec Int.toNat :=
+  Primrec.int_toNat
 
-lemma primrec_int_neg : Primrec (fun z : ℤ => -z) := by
-  have hn : Primrec (fun n : ℕ => -(n : ℤ)) :=
-    (Primrec.ite (Primrec.eq.comp Primrec.id (Primrec.const 0)) (Primrec.const 0)
-      (primrec_int_negSucc.comp (Primrec.nat_sub.comp Primrec.id (Primrec.const 1)))).of_eq
-        (fun n => by cases n <;> simp [Int.negSucc_eq])
-  have h := primrec_int_cases Primrec.id (hn.comp Primrec.snd).to₂
-    (primrec_int_ofNat.comp (Primrec.succ.comp Primrec.snd)).to₂
-  exact h.of_eq (fun z => by cases z <;> rfl)
+lemma primrec_int_neg : Primrec (fun z : ℤ => -z) :=
+  Primrec.int_neg
 
 end EffectiveArithmetic
 end RapidForcing

@@ -1,0 +1,6 @@
+c35703e79929e7ac0615e2217244db474eb5b394690b4d3b2df2b6eb2d23c693 ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
+63:53-65	natDvd	Primrec.nat_dvd
+70:63-86	gcdSearch_eq	Nat.findGreatest_dvd_eq_gcd a b
+88:75-92	nat_gcd	Primrec.nat_gcd
+94:46-95	natCoprime	Primrec.nat_coprime
+150:69-187	int_div	Primrec.int_ediv

@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveArithmetic
 import ReasLib.Computability.PrimrecNat
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -14,18 +15,11 @@ lemma computable_ite {α β : Type*} [Primcodable α] [Primcodable β]
   exact (Computable.cond hp hf hg).of_eq (fun a => by
     by_cases h : p a <;> simp [h])
 
-lemma primrec_int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) := by
-  refine ⟨inferInstance, (primrec_int_cases Primrec.id (Primrec.const true).to₂
-    (Primrec.const false).to₂).of_eq ?_⟩
-  intro z
-  cases z with
-  | ofNat n => cases n <;> rfl
-  | negSucc n => rfl
+lemma primrec_int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) :=
+  Primrec.int_nonneg
 
-lemma primrec_int_le : PrimrecRel ((· ≤ ·) : ℤ → ℤ → Prop) := by
-  exact (primrec_int_nonneg.comp
-    (primrec_int_add.comp Primrec.snd (primrec_int_neg.comp Primrec.fst))).of_eq
-    (fun p => by simp only [← sub_eq_add_neg, sub_nonneg])
+lemma primrec_int_le : PrimrecRel ((· ≤ ·) : ℤ → ℤ → Prop) :=
+  Primrec.int_le
 
 lemma computable_rat_le : Computable₂ (fun a b : ℚ => decide (a ≤ b)) := by
   have ha : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ)) :=

@@ -1,0 +1,10 @@
+6c2564560ac4b1dcf16276a6a605f79b52580580b3303be08eaafc6f18c4dead ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
+43:62-49	primrec_factorial	Primrec.nat_factorial
+33:75-41	primrec_nat_pow	Primrec.nat_pow
+88:77-115	primrec_nat_gcd	Primrec.nat_gcd
+51:84-55	primrec_int_subNat	Primrec.int_subNat
+59:75-64	primrec_int_add	Primrec.int_add
+66:75-67	primrec_int_sub	Primrec.int_sub
+69:75-77	primrec_int_mul	Primrec.int_mul
+79:78-82	primrec_int_le	Primrec.int_le
+84:78-86	primrec_int_lt	Primrec.int_lt

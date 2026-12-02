@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/RationalArithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.FieldCertificates
 import ReasLib.Computability.PrimrecNat
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -130,44 +131,8 @@ local instance ratPrimcodable : Primcodable ℚ :=
   exact ((Primrec.snd.comp Primrec.unpair).comp
     (Primrec.encode : Primrec (encode : ℚ → ℕ))).of_eq (fun q => by simp)
 
-@[fun_prop] theorem int_div : Primrec (fun p : ℤ × ℤ => p.1 / p.2) := by
-  have hc : Primrec (fun p : ℤ × ℤ =>
-      if p.2 = 0 then 0 else if p.1 < 0 then
-        if p.2 < 0 then (((p.1.natAbs-1) / p.2.natAbs + 1 : ℕ) : ℤ)
-        else Int.negSucc ((p.1.natAbs-1) / p.2.natAbs)
-      else if p.2 < 0 then -((p.1.natAbs / p.2.natAbs : ℕ) : ℤ)
-        else ((p.1.natAbs / p.2.natAbs : ℕ) : ℤ)) := by
-    apply Primrec.ite (Primrec.eq.comp Primrec.snd (Primrec.const 0)) (Primrec.const 0)
-    apply Primrec.ite (intNegative.comp Primrec.fst)
-    · apply Primrec.ite (intNegative.comp Primrec.snd)
-      · fun_prop
-      · exact intNegSucc.comp (by fun_prop)
-    · apply Primrec.ite (intNegative.comp Primrec.snd) <;> fun_prop
-  exact hc.of_eq (fun p => by
-    rcases p with ⟨a,b⟩
-    cases a with
-    | ofNat a =>
-      cases b with
-      | ofNat b =>
-        simp only [Int.ofNat_eq_natCast, Int.natAbs_natCast,
-          not_lt_of_ge (Int.natCast_nonneg _), ↓reduceIte, Int.natCast_ediv]
-        split_ifs with hb <;> simp_all
-      | negSucc b =>
-        rw [Int.ofNat_ediv_negSucc]
-        simp only [Int.ofNat_eq_natCast, Int.negSucc_ne_zero, Int.negSucc_lt_zero,
-          not_lt_of_ge (Int.natCast_nonneg _), ↓reduceIte,
-          Int.natAbs_natCast, Int.natAbs_negSucc]
-    | negSucc a =>
-      cases b with
-      | ofNat b =>
-        cases b with
-        | zero => simp
-        | succ b => simp only [Int.ofNat_eq_natCast,
-          Int.natCast_eq_zero, Nat.succ_ne_zero, Int.negSucc_lt_zero,
-          not_lt_of_ge (Int.natCast_nonneg _), ↓reduceIte, Int.natAbs_natCast,
-          Int.natAbs_negSucc,
-          Int.negSucc_ediv_ofNat_succ, Nat.succ_sub_one]
-      | negSucc b => simp [Int.negSucc_ediv_negSucc])
+@[fun_prop] theorem int_div : Primrec (fun p : ℤ × ℤ => p.1 / p.2) :=
+  Primrec.int_ediv
 
 @[fun_prop] theorem ratMk : Primrec (fun p : ℤ × ℕ => mkRat p.1 p.2) := by
   apply Primrec.encode_iff.mp

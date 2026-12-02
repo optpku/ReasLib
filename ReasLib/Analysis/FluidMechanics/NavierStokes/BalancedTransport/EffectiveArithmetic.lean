@@ -2,6 +2,7 @@
 import Mathlib
 import ReasLib.Computability.Primrec.Int
 import ReasLib.Computability.PrimrecNat
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -9,29 +10,16 @@ noncomputable section
 namespace BalancedTransport.Effectivity
 open Encodable
 
-lemma primrec_int_ofNat : Primrec (Int.ofNat : ℕ → ℤ) := by
-  apply Primrec.encode_iff.mp
-  exact Primrec.nat_double
+lemma primrec_int_ofNat : Primrec (Int.ofNat : ℕ → ℤ) :=
+  Primrec.int_natCast
 
-lemma primrec_int_negSucc : Primrec (Int.negSucc : ℕ → ℤ) := by
-  apply Primrec.encode_iff.mp
-  exact Primrec.nat_double_succ
+lemma primrec_int_negSucc : Primrec (Int.negSucc : ℕ → ℤ) :=
+  Primrec.int_negSucc
 
 lemma primrec_int_cases {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
-    Primrec fun a => Int.casesOn (motive := fun _ => β) (f a) (g a) (h a) := by
-  refine (Primrec.cond (Primrec.nat_bodd.comp (Primrec.encode.comp hf))
-    (hh.comp Primrec.id (Primrec.nat_div2.comp (Primrec.encode.comp hf)))
-    (hg.comp Primrec.id (Primrec.nat_div2.comp (Primrec.encode.comp hf)))).of_eq ?_
-  intro a
-  generalize he : f a = z
-  cases z with
-  | ofNat n =>
-    change (bif (2*n).bodd then h a (2*n).div2 else g a (2*n).div2) = g a n
-    simp [Nat.div2_val]
-  | negSucc n =>
-    change (bif (2*n+1).bodd then h a (2*n+1).div2 else g a (2*n+1).div2) = h a n
-    simp [Nat.div2_val]
+    Primrec fun a => Int.casesOn (motive := fun _ => β) (f a) (g a) (h a) :=
+  Primrec.int_casesOn hf hg hh
 
 lemma primrec_int_natAbs : Primrec Int.natAbs :=
   Primrec.int_natAbs
@@ -45,20 +33,8 @@ lemma primrec_int_neg : Primrec (fun z : ℤ => -z) :=
 lemma primrec_int_natSub : Primrec₂ (fun a b : ℕ => (a : ℤ) - b) :=
   Primrec.int_subNat
 
-lemma primrec_int_add : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) := by
-  have h₀ : Primrec₂ (fun a : ℕ => fun z : ℤ => (a : ℤ) + z) := by
-    refine (primrec_int_cases Primrec.snd
-      (primrec_int_ofNat.comp (Primrec.nat_add.comp (Primrec.fst.comp Primrec.fst) Primrec.snd)).to₂
-      (primrec_int_natSub.comp (Primrec.fst.comp Primrec.fst) (Primrec.succ.comp Primrec.snd)).to₂).of_eq ?_
-    intro ⟨a,z⟩; cases z <;> simp [Int.negSucc_eq, sub_eq_add_neg]
-  have h₁ : Primrec₂ (fun a : ℕ => fun z : ℤ => Int.negSucc a + z) := by
-    refine (primrec_int_neg.comp
-      (h₀.comp (Primrec.succ.comp Primrec.fst) (primrec_int_neg.comp Primrec.snd))).of_eq ?_
-    intro ⟨a,z⟩; simp; omega
-  exact (primrec_int_cases Primrec.fst
-    (h₀.comp Primrec.snd (Primrec.snd.comp Primrec.fst)).to₂
-    (h₁.comp Primrec.snd (Primrec.snd.comp Primrec.fst)).to₂).of_eq
-      (fun ⟨z,w⟩ => by cases z <;> rfl)
+lemma primrec_int_add : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) :=
+  Primrec.int_add
 
 lemma primrec_int_mul : Primrec₂ ((· * ·) : ℤ → ℤ → ℤ) :=
   Primrec.int_mul

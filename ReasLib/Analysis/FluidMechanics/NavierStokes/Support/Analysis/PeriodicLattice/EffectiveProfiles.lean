@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.EffectiveDerivatives
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -57,12 +58,10 @@ theorem bump : Effective (fun q : ℚ => Profiles.bump (q : ℝ)) := by
 end EffectiveProfiles
 
 namespace RecursiveArithmetic
-@[fun_prop] theorem intToNat : Primrec Int.toNat := by
-  exact (Primrec.ite intNegative (Primrec.const 0) intNatAbs).of_eq (fun z => by
-    cases z <;> simp)
-@[fun_prop] theorem int_mod : Primrec (fun p : ℤ × ℤ => p.1 % p.2) := by
-  exact (intSub.comp Primrec.fst (intMul.comp Primrec.snd int_div)).of_eq
-    (fun p => (Int.emod_def p.1 p.2).symm)
+@[fun_prop] theorem intToNat : Primrec Int.toNat :=
+  Primrec.int_toNat
+@[fun_prop] theorem int_mod : Primrec (fun p : ℤ × ℤ => p.1 % p.2) :=
+  Primrec.int_emod
 @[fun_prop] theorem finVal {n : ℕ} : Primrec (fun i : Fin n => i.val) := Primrec.fin_val
 @[fun_prop] theorem machineLookup : Primrec (fun p : Machine × ℕ × ℕ => p.1.lookup p.2.1 p.2.2) := by
   exact (Primrec.list_getD none).comp

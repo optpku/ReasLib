@@ -2,6 +2,7 @@
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.RationalBalls
 import ReasLib.Computability.PrimrecNat
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -25,10 +26,10 @@ theorem nat_gcd : Primrec₂ Nat.gcd :=
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2*n+1 := rfl
 
 theorem int_ofNat : Primrec Int.ofNat :=
-  Primrec.encode_iff.mp (Primrec.nat_mul.comp (.const 2) .id)
+  Primrec.int_natCast
 
 theorem int_negSucc : Primrec Int.negSucc :=
-  Primrec.encode_iff.mp (Primrec.nat_add.comp (Primrec.nat_mul.comp (.const 2) .id) (.const 1))
+  Primrec.int_negSucc
 
 def intToSum : ℤ → ℕ ⊕ ℕ := fun z => Int.casesOn z Sum.inl Sum.inr
 
@@ -38,96 +39,34 @@ theorem intToSum_pr : Primrec intToSum :=
 theorem int_cases {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
     Primrec (fun a => Int.casesOn (motive := fun _ => β) (f a) (g a) (h a)) :=
-  (Primrec.sumCasesOn (intToSum_pr.comp hf) hg hh).of_eq
-    (fun a => by cases f a <;> rfl)
+  Primrec.int_casesOn hf hg hh
 
 theorem int_natAbs : Primrec Int.natAbs :=
-  (int_cases .id .right (Primrec.succ.comp₂ .right)).of_eq
-    (fun z => by cases z <;> rfl)
+  Primrec.int_natAbs
 
-theorem int_neg : Primrec ((- ·) : ℤ → ℤ) := by
-  have h : Primrec (fun z : ℤ => Int.casesOn (motive := fun _ => ℤ) z
-      (fun n => Nat.casesOn n (0 : ℤ) Int.negSucc) (fun n => Int.ofNat (n+1))) := by
-    exact int_cases .id
-      (Primrec.nat_casesOn .snd (.const 0) (int_negSucc.comp .snd).to₂)
-      (int_ofNat.comp (Primrec.succ.comp .snd))
-  exact h.of_eq (fun z => by cases z with
-    | ofNat n => cases n <;> rfl
-    | negSucc n => rfl)
+theorem int_neg : Primrec ((- ·) : ℤ → ℤ) :=
+  Primrec.int_neg
 
-theorem int_subNatNat : Primrec₂ Int.subNatNat := by
-  refine (Primrec.ite Primrec.nat_le
-    (Primrec.nat_casesOn (Primrec.nat_sub.comp .snd .fst) (.const 0)
-      (int_negSucc.comp .snd).to₂)
-    (int_ofNat.comp (Primrec.nat_sub.comp .fst .snd))).of_eq ?_
-  intro p
-  simp only [Int.subNatNat]
-  split <;> rename_i h
-  · split <;> simp_all
-  · split <;> simp_all; omega
+theorem int_subNatNat : Primrec₂ Int.subNatNat :=
+  Primrec.int_subNat.of_eq (fun _ _ => Int.subNatNat_eq_coe.symm)
 
-theorem int_add : Primrec₂ ((·+·) : ℤ → ℤ → ℤ) := by
-  let f : ℤ×ℤ → ℤ := fun p => Int.casesOn p.1
-    (fun n => Int.casesOn p.2 (fun m => Int.ofNat (n+m))
-      (fun m => Int.subNatNat n (m+1)))
-    (fun n => Int.casesOn p.2 (fun m => Int.subNatNat m (n+1))
-      (fun m => Int.negSucc (n+m+1)))
-  have h : Primrec f := by
-    apply int_cases .fst
-    · apply int_cases (Primrec.snd.comp .fst)
-      · exact int_ofNat.comp (Primrec.nat_add.comp (Primrec.snd.comp .fst) .snd)
-      · exact int_subNatNat.comp (Primrec.snd.comp .fst) (Primrec.succ.comp .snd)
-    · apply int_cases (Primrec.snd.comp .fst)
-      · exact int_subNatNat.comp .snd (Primrec.succ.comp (Primrec.snd.comp .fst))
-      · exact int_negSucc.comp (Primrec.succ.comp
-          (Primrec.nat_add.comp (Primrec.snd.comp .fst) .snd))
-  exact h.of_eq (fun ⟨a,b⟩ => by cases a <;> cases b <;> rfl)
+theorem int_add : Primrec₂ ((·+·) : ℤ → ℤ → ℤ) :=
+  Primrec.int_add
 
-theorem int_mul : Primrec₂ ((·*·) : ℤ → ℤ → ℤ) := by
-  let f : ℤ×ℤ → ℤ := fun p => Int.casesOn p.1
-    (fun n => Int.casesOn p.2 (fun m => Int.ofNat (n*m))
-      (fun m => -(Int.ofNat (n*(m+1)))))
-    (fun n => Int.casesOn p.2 (fun m => -(Int.ofNat ((n+1)*m)))
-      (fun m => Int.ofNat ((n+1)*(m+1))))
-  have h : Primrec f := by
-    apply int_cases .fst
-    · apply int_cases (Primrec.snd.comp .fst)
-      · exact int_ofNat.comp (Primrec.nat_mul.comp (Primrec.snd.comp .fst) .snd)
-      · exact int_neg.comp (int_ofNat.comp (Primrec.nat_mul.comp
-          (Primrec.snd.comp .fst) (Primrec.succ.comp .snd)))
-    · apply int_cases (Primrec.snd.comp .fst)
-      · exact int_neg.comp (int_ofNat.comp (Primrec.nat_mul.comp
-          (Primrec.succ.comp (Primrec.snd.comp .fst)) .snd))
-      · exact int_ofNat.comp (Primrec.nat_mul.comp
-          (Primrec.succ.comp (Primrec.snd.comp .fst)) (Primrec.succ.comp .snd))
-  exact h.of_eq (fun ⟨a,b⟩ => by cases a <;> cases b <;> rfl)
+theorem int_mul : Primrec₂ ((·*·) : ℤ → ℤ → ℤ) :=
+  Primrec.int_mul
 
-theorem int_edivNat : Primrec₂ (fun (z : ℤ) (n : ℕ) => z / (n:ℤ)) := by
-  let f : ℤ×ℕ → ℤ := fun p => Int.casesOn p.1
-    (fun m => Int.ofNat (m / p.2))
-    (fun m => Nat.casesOn p.2 0 (fun n => Int.negSucc (m / (n+1))))
-  have h : Primrec f := by
-    apply int_cases .fst
-    · exact int_ofNat.comp (Primrec.nat_div.comp .snd (Primrec.snd.comp .fst))
-    · exact Primrec.nat_casesOn (Primrec.snd.comp .fst) (.const 0)
-        (int_negSucc.comp (Primrec.nat_div.comp (Primrec.snd.comp .fst)
-          (Primrec.succ.comp .snd))).to₂
-  exact h.of_eq (fun ⟨a,b⟩ => by cases a <;> cases b <;> rfl)
+theorem int_edivNat : Primrec₂ (fun (z : ℤ) (n : ℕ) => z / (n:ℤ)) :=
+  Primrec.int_ediv_nat
 
-theorem int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) := by
-  refine ⟨inferInstance, ?_⟩
-  refine (int_cases .id (Primrec₂.const true) (Primrec₂.const false)).of_eq ?_
-  intro z
-  cases z with
-  | ofNat n => change true = decide (0 ≤ (n:ℤ)); simp
-  | negSucc n => rfl
+theorem int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) :=
+  Primrec.int_nonneg
 
 theorem int_le : PrimrecRel ((· ≤ ·) : ℤ → ℤ → Prop) :=
-  (int_nonneg.comp (int_add.comp .snd (int_neg.comp .fst))).of_eq
-    (fun p => by simp [← sub_eq_add_neg])
+  Primrec.int_le
 
 theorem int_lt : PrimrecRel ((· < ·) : ℤ → ℤ → Prop) :=
-  ((int_le.comp .snd .fst).not).of_eq (fun _ => not_le)
+  Primrec.int_lt
 
 def ratValid (p : ℤ×ℕ) : Prop := 0 < p.2 ∧ p.1.natAbs.Coprime p.2
 

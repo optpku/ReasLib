@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Arithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.ProfileJets
 import ReasLib.Computability.PrimrecNat
+import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
 
@@ -26,21 +27,16 @@ theorem factorial : Primrec Nat.factorial :=
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2 * n + 1 := rfl
 
 theorem intOfNat : Primrec (fun n : ℕ => (n : ℤ)) :=
-  Primrec.encode_iff.mp (Primrec.nat_double.of_eq (fun _ => rfl))
+  Primrec.int_natCast
 
 theorem intNegSucc : Primrec Int.negSucc :=
-  Primrec.encode_iff.mp (Primrec.nat_double_succ.of_eq (fun _ => rfl))
+  Primrec.int_negSucc
 
-theorem intNatAbs : Primrec Int.natAbs := by
-  have h := Primrec.cond (Primrec.nat_bodd.comp (Primrec.encode : Primrec (encode : ℤ → ℕ)))
-    (Primrec.succ.comp (Primrec.nat_div2.comp Primrec.encode))
-    (Primrec.nat_div2.comp Primrec.encode)
-  exact h.of_eq (fun z => by cases z <;> simp [Nat.bodd, Nat.div2_val, show (2 : ℕ) ≠ 0 from by decide])
+theorem intNatAbs : Primrec Int.natAbs :=
+  Primrec.int_natAbs
 
-theorem intNegative : PrimrecPred (fun z : ℤ => z < 0) := by
-  refine ⟨inferInstance, ?_⟩
-  exact (Primrec.nat_bodd.comp Primrec.encode).of_eq (fun z => by
-    cases z <;> simp [Nat.bodd])
+theorem intNegative : PrimrecPred (fun z : ℤ => z < 0) :=
+  (Primrec.int_lt.comp Primrec.id (Primrec.const 0))
 
 theorem intAbsSign {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
@@ -48,57 +44,23 @@ theorem intAbsSign {α β : Type*} [Primcodable α] [Primcodable β]
   Primrec.ite (intNegative.comp hf) (hh.comp Primrec.id (intNatAbs.comp hf))
     (hg.comp Primrec.id (intNatAbs.comp hf))
 
-theorem intNeg : Primrec (fun z : ℤ => -z) := by
-  have hc : Primrec (fun z : ℤ => if z < 0 then (z.natAbs : ℤ)
-      else if z.natAbs = 0 then 0 else Int.negSucc (z.natAbs - 1)) :=
-    Primrec.ite intNegative (intOfNat.comp intNatAbs)
-      (Primrec.ite (Primrec.eq.comp intNatAbs (Primrec.const 0)) (Primrec.const 0)
-        (intNegSucc.comp (Primrec.nat_sub.comp intNatAbs (Primrec.const 1))))
-  exact hc.of_eq (fun z => by cases z <;> simp; split_ifs <;> omega)
+theorem intNeg : Primrec (fun z : ℤ => -z) :=
+  Primrec.int_neg
 
-theorem intSubNat : Primrec₂ (fun a b : ℕ => (a : ℤ) - b) := by
-  have hc : Primrec (fun p : ℕ × ℕ => if p.2 ≤ p.1 then ((p.1 - p.2 : ℕ) : ℤ)
-      else Int.negSucc (p.2 - p.1 - 1)) :=
-    Primrec.ite (Primrec.nat_le.comp Primrec.snd Primrec.fst)
-      (intOfNat.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd))
-      (intNegSucc.comp (Primrec.nat_sub.comp (Primrec.nat_sub.comp Primrec.snd Primrec.fst) (Primrec.const 1)))
-  exact hc.of_eq (fun p => by dsimp only; split_ifs <;> omega)
+theorem intSubNat : Primrec₂ (fun a b : ℕ => (a : ℤ) - b) :=
+  Primrec.int_subNat
 
-theorem intAdd : Primrec₂ (fun a b : ℤ => a + b) := by
-  have ap := Primrec.fst (α := ℤ) (β := ℤ)
-  have bp := Primrec.snd (α := ℤ) (β := ℤ)
-  have aa := intNatAbs.comp ap
-  have ab := intNatAbs.comp bp
-  have hp := intOfNat.comp (Primrec.nat_add.comp aa ab)
-  have hc := Primrec.ite (intNegative.comp ap)
-    (Primrec.ite (intNegative.comp bp) (intNeg.comp hp) (intSubNat.comp ab aa))
-    (Primrec.ite (intNegative.comp bp) (intSubNat.comp aa ab) hp)
-  exact hc.of_eq (fun p => by
-    rcases p with ⟨a,b⟩
-    cases a <;> cases b <;>
-      simp only [Int.natAbs_natCast, Int.natAbs_negSucc, Int.ofNat_eq_natCast,
-      Int.negSucc_lt_zero, not_lt_of_ge (Int.natCast_nonneg _), ↓reduceIte]
-    all_goals simp [Int.negSucc_eq] <;> omega)
+theorem intAdd : Primrec₂ (fun a b : ℤ => a + b) :=
+  Primrec.int_add
 
 theorem intSub : Primrec₂ (fun a b : ℤ => a - b) :=
-  (intAdd.comp Primrec.fst (intNeg.comp Primrec.snd)).of_eq (fun _ => by simp [sub_eq_add_neg])
+  Primrec.int_sub
 
-theorem intMul : Primrec₂ (fun a b : ℤ => a * b) := by
-  have ap := Primrec.fst (α := ℤ) (β := ℤ)
-  have bp := Primrec.snd (α := ℤ) (β := ℤ)
-  have hp := intOfNat.comp (Primrec.nat_mul.comp (intNatAbs.comp ap) (intNatAbs.comp bp))
-  have hc := Primrec.ite (intNegative.comp ap)
-    (Primrec.ite (intNegative.comp bp) hp (intNeg.comp hp))
-    (Primrec.ite (intNegative.comp bp) (intNeg.comp hp) hp)
-  exact hc.of_eq (fun p => by
-    rcases p with ⟨a,b⟩
-    cases a <;> cases b <;>
-      simp only [Int.natAbs_natCast, Int.natAbs_negSucc, Int.ofNat_eq_natCast,
-      Int.negSucc_lt_zero, not_lt_of_ge (Int.natCast_nonneg _), ↓reduceIte]
-    all_goals simp [Int.negSucc_eq] <;> ring)
+theorem intMul : Primrec₂ (fun a b : ℤ => a * b) :=
+  Primrec.int_mul
 
-theorem intLE : PrimrecRel (fun a b : ℤ => a ≤ b) := by
-  exact (intNegative.comp (intSub.comp Primrec.snd Primrec.fst)).not.of_eq (fun p => by dsimp only; omega)
+theorem intLE : PrimrecRel (fun a b : ℤ => a ≤ b) :=
+  Primrec.int_le
 
 end RecursiveArithmetic
 
