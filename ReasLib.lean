@@ -5,6 +5,7 @@ Authors: Wanli Ma
 -/
 
 module
+public import ReasLib.Analysis.Calculus.ContDiff.JetEvaluation
 public import ReasLib.Analysis.Calculus.NormalCone
 public import ReasLib.Analysis.Calculus.PartialDeriv.MixedTimeSpace
 public import ReasLib.Analysis.Normed.Convergence
