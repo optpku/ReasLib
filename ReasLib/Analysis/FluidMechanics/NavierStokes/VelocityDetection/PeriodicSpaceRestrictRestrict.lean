@@ -5,6 +5,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TimeIntegr
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSpaceRestrictLApply
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicIntegrableSumNormed
 import ReasLib.Analysis.Calculus.Deriv.AffineExtension
+import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
 
 namespace OAI
 
@@ -138,44 +139,20 @@ theorem hasDerivAt_average_normal_laplace {a : ℕ}
 theorem hasDerivAt_heat {a : ℕ} {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
     (J : compatibleJets 2 (a + 2)) :
     HasDerivAt (fun r => heat ν r (restrict (by omega : a ≤ a + 2) J))
-      (ν • heat ν t (laplaceJet J)) t := by
-  have hpos : 0 < 2 * ν * t := by positivity
-  have hr : Real.sqrt (2 * ν * t) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
-  have hd : HasDerivAt (fun r : ℝ => -Real.sqrt (2 * ν * r))
-      (-(ν / Real.sqrt (2 * ν * t))) t := by
-    have hs := ((Real.hasDerivAt_sqrt hpos.ne').comp t
-      ((hasDerivAt_id t).const_mul (2 * ν))).neg
-    have he : 1 / (2 * Real.sqrt (2 * ν * t)) * (2 * ν * 1) =
-        ν / Real.sqrt (2 * ν * t) := by ring
-    simp only [he] at hs
-    convert hs using 1
-    rfl
-  have hh := (hasDerivAt_average_normal_laplace J (-Real.sqrt (2 * ν * t))).scomp t hd
-  have he : -(ν / Real.sqrt (2 * ν * t)) * (-Real.sqrt (2 * ν * t)) = ν := by
-    field_simp
-  simp only [comp_def, smul_smul, he] at hh
-  convert hh using 1 <;> rfl
+      (ν • heat ν t (laplaceJet J)) t :=
+  ReasLib.hasDerivAt_heatTimeChange (hasDerivAt_average_normal_laplace J) hν ht
 
 theorem hasDerivWithinAt_heat_zero {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     (J : compatibleJets 2 (a + 2)) :
     HasDerivWithinAt (fun r => heat ν r (restrict (by omega : a ≤ a + 2) J))
-      (ν • laplaceJet J) (Ici (0 : ℝ)) 0 := by
-  apply hasDerivWithinAt_Ici_of_tendsto_deriv (E := compatibleJets 2 a)
-    (f := fun r => heat ν r (restrict (by omega : a ≤ a + 2) J)) (s := Ioi (0 : ℝ))
-  · intro t ht
-    exact (hasDerivAt_heat hν ht J).differentiableAt.differentiableWithinAt
-  · have hc : Continuous (fun r : ℝ => heat ν r (restrict (by omega : a ≤ a + 2) J)) :=
-      continuous_heat (a := a) ν _
-    exact hc.continuousWithinAt
-  · exact self_mem_nhdsWithin
-  · have hc : Continuous (fun r : ℝ => ν • heat ν r (laplaceJet J)) :=
-      (continuous_heat (a := a) ν _).const_smul ν
-    have ht := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
-    have he : (fun r : ℝ => deriv (fun s => heat ν s (restrict (by omega : a ≤ a + 2) J)) r) =ᶠ[𝓝[>] (0 : ℝ)]
-        (fun r => ν • heat ν r (laplaceJet J)) := by
-      filter_upwards [self_mem_nhdsWithin] with r hr
-      exact (hasDerivAt_heat hν hr J).deriv
-    simpa only [heat_zero] using ht.congr' he.symm
+      (ν • laplaceJet J) (Ici (0 : ℝ)) 0 :=
+  by
+    simpa only [heat_zero] using
+      (ReasLib.hasDerivWithinAt_zero_of_continuous_derivative
+        (d := fun t => ν • heat ν t (laplaceJet J))
+        (continuous_heat ν (restrict (by omega : a ≤ a + 2) J)).continuousWithinAt
+        ((continuous_heat ν (laplaceJet J)).const_smul ν).continuousWithinAt
+        (fun _ ht => hasDerivAt_heat hν ht J))
 
 end VelocityDetection.PeriodicSpace.Jets
 end

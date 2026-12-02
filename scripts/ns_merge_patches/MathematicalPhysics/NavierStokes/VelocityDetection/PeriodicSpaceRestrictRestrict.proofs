@@ -1,6 +1,14 @@
-36738c3058c31d08a91c9c7663b00ab70c7a663f83603be0b2e4dd323994ee73 ReasLib.Analysis.Calculus.Deriv.AffineExtension
+36738c3058c31d08a91c9c7663b00ab70c7a663f83603be0b2e4dd323994ee73 ReasLib.Analysis.Calculus.Deriv.AffineExtension ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
 230:80-259	hasDerivAt_heatExtension	ReasLib.hasDerivAt_affineExtension (d := fun r => ν • heat ν r (laplaceJet J))
     (fun _ h => heatExtension_of_nonpos hν.le h J)
     (fun _ h => heatExtension_of_nonneg ν h J)
     (fun _ h => congrArg (ν • ·) (heat_of_nonpos hν.le h (laplaceJet J)))
     (hasDerivWithinAt_heat_zero hν J) (fun _ h => hasDerivAt_heat hν h J) s
+139:40-155	hasDerivAt_heat	ReasLib.hasDerivAt_heatTimeChange (hasDerivAt_average_normal_laplace J) hν ht
+160:43-176	hasDerivWithinAt_heat_zero	by
+    simpa only [heat_zero] using
+      (ReasLib.hasDerivWithinAt_zero_of_continuous_derivative
+        (d := fun t => ν • heat ν t (laplaceJet J))
+        (continuous_heat ν (restrict (by omega : a ≤ a + 2) J)).continuousWithinAt
+        ((continuous_heat ν (laplaceJet J)).const_smul ν).continuousWithinAt
+        (fun _ ht => hasDerivAt_heat hν ht J))

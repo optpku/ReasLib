@@ -1,0 +1,9 @@
+a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
+141:40-157	hasDerivAt_heat	ReasLib.hasDerivAt_heatTimeChange (hasDerivAt_average_normal_laplace J) hν ht
+162:43-178	hasDerivWithinAt_heat_zero	by
+    simpa only [heat_zero] using
+      (ReasLib.hasDerivWithinAt_zero_of_continuous_derivative
+        (d := fun t => ν • heat ν t (laplaceJet J))
+        (continuous_heat ν (restrict (by omega : a ≤ a + 2) J)).continuousWithinAt
+        ((continuous_heat ν (laplaceJet J)).const_smul ν).continuousWithinAt
+        (fun _ ht => hasDerivAt_heat hν ht J))
