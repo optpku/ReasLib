@@ -1,0 +1,3 @@
+3c24f2952f87c6dc552d2ae75011453c2cf4fab8e27246d8dbbba2668a3bb6d9 ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
+21:70-32	hasDerivAt_parameter	ReasLib.hasDerivAt_parametricIntervalIntegral hK hL hd a b t
+37:41-60	hasDerivAt_diagonal	ReasLib.hasDerivAt_variableIntervalIntegral hK hL hd a t
