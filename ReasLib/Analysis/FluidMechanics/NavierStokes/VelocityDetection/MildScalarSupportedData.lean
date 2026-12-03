@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/MildScalarSupportedData.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.MildScalarMild
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -120,21 +121,13 @@ theorem globalJets_eq_finite {T t : ℝ} (hT : 0 ≤ T) (ht : t ∈ Icc 0 T) (a 
   exact congrArg (fun q => q ⟨max t 0, le_max_right _ _, by linarith⟩)
     (lower_finiteSolution hν W g (show 0 ≤ max t 0 + 1 by positivity) hab)
 
-theorem continuousOn_globalJets (a : ℕ) : ContinuousOn (globalJets hν W g a) (Ici (0 : ℝ)) := by
-  intro t ht
-  change 0 ≤ t at ht
-  let T := t + 1
-  have hT : 0 ≤ T := by dsimp [T]; linarith [ht]
-  have hn : Iio T ∈ 𝓝 t := Iio_mem_nhds (by dsimp [T]; linarith)
-  have he : globalJets hν W g a =ᶠ[𝓝[Ici (0 : ℝ)] t]
-      extend hT (finiteSolution hν W g hT a) := by
-    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hn] with r hr hTr
-    rw [globalJets_eq_finite hν W g hT ⟨hr, le_of_lt hTr⟩,
-      extend_of_mem hT _ ⟨hr, le_of_lt hTr⟩]
-  apply (continuous_extend hT (finiteSolution hν W g hT a)).continuousWithinAt.congr_of_eventuallyEq
-    he ?_
-  rw [globalJets_eq_finite hν W g hT ⟨ht, by dsimp [T]; linarith⟩,
-    extend_of_mem hT _ ⟨ht, by dsimp [T]; linarith⟩]
+theorem continuousOn_globalJets (a : ℕ) : ContinuousOn (globalJets hν W g a) (Ici (0 : ℝ)) :=
+  by
+    apply ReasLib.continuousOn_Ici_of_continuousOn_Icc
+    intro T hT
+    apply (continuous_extend hT (finiteSolution hν W g hT a)).continuousOn.congr
+    intro r hr
+    rw [globalJets_eq_finite hν W g hT hr, extend_of_mem hT _ hr]
 
 def scalar : ScalarField 2 := fun t => value (globalJets hν W g 0 t)
 

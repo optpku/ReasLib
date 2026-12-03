@@ -1,0 +1,7 @@
+d5da565cf6b340ad237be658ce6dce69df7b0d98b05b6eb16e834852db2c0ddd ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+122:93-136	continuousOn_globalJets	by
+    apply ReasLib.continuousOn_Ici_of_continuousOn_Icc
+    intro T hT
+    apply (continuous_extend hT (finiteSolution hν W g hT a)).continuousOn.congr
+    intro r hr
+    rw [globalJets_eq_finite hν W g hT hr, extend_of_mem hT _ hr]

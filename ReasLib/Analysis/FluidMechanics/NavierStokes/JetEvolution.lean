@@ -13,6 +13,15 @@ open Set
 
 namespace ReasLib
 
+/-- Continuity on every finite time interval implies continuity on the nonnegative half-line. -/
+theorem continuousOn_Ici_of_continuousOn_Icc {E : Type*} [TopologicalSpace E] {u : ℝ → E}
+    (hu : ∀ T ≥ 0, ContinuousOn u (Icc 0 T)) : ContinuousOn u (Ici 0) := by
+  intro t ht
+  have hlt : t < t + 1 := lt_add_one t
+  have hc := hu (t + 1) (ht.trans hlt.le) t ⟨ht, hlt.le⟩
+  apply (continuousWithinAt_inter (Iio_mem_nhds hlt)).mp
+  exact hc.mono fun _ hr => ⟨hr.1, hr.2.le⟩
+
 /-- A curve and its prescribed derivative vanish up to time zero. A right derivative
 on the nonnegative half-line therefore gives the derivative on the entire real line. -/
 theorem hasDerivAt_of_zero_on_nonpos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
