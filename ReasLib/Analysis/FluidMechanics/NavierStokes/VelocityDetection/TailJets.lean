@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/TailJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SpatialCalculus
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceToC0
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -65,41 +66,18 @@ theorem gradient_sub {n a : ℕ} (J K : Data n a) (k : Fin a)
 
 theorem norm_gradient_le {n a : ℕ} (J : Data n a) (k : Fin a)
     (w : Fin k.val → Fin n) (X : Coord n) :
-    ‖gradient J k w X‖ ≤ (n : ℝ) * ‖J‖ := by
-  apply (norm_sum_le _ _).trans
-  calc
-    ∑ i : Fin n, ‖(J ⟨k.succ, Fin.cons i w⟩).val.1 X •
-        (ContinuousLinearMap.proj i : Coord n →L[ℝ] ℝ)‖ ≤ ∑ _i : Fin n, ‖J‖ := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [norm_smul]
-      have he : ‖(J ⟨k.succ, Fin.cons i w⟩).val.1 X‖ ≤ ‖J‖ :=
-        (BoundedContinuousFunction.norm_coe_le_norm (J ⟨k.succ, Fin.cons i w⟩).val.1.toBCF X).trans
+    ‖gradient J k w X‖ ≤ (n : ℝ) * ‖J‖ :=
+  by
+    apply ReasLib.norm_sum_smul_projections_le (fun i => (J ⟨k.succ, Fin.cons i w⟩).val.1 X)
+    intro i
+    exact (BoundedContinuousFunction.norm_coe_le_norm (J ⟨k.succ, Fin.cons i w⟩).val.1.toBCF X).trans
           ((norm_fst_le (J ⟨k.succ, Fin.cons i w⟩).val).trans (norm_le_pi_norm J _))
-      have hp : ‖(ContinuousLinearMap.proj i : Coord n →L[ℝ] ℝ)‖ ≤ 1 := by
-        apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-        intro v
-        simpa using norm_le_pi_norm v i
-      exact (mul_le_mul_of_nonneg_left hp (norm_nonneg _)).trans (by simpa using he)
-    _ = (n : ℝ) * ‖J‖ := by simp
 
 theorem gradient_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n a}
     (hF : Tendsto F atTop (𝓝 f)) (k : Fin a) (w : Fin k.val → Fin n) :
-    TendstoUniformly (fun j X => gradient (F j) k w X) (gradient f k w) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  have hn : (0 : ℝ) < n + 1 := by positivity
-  have hh := (Metric.tendsto_nhds.mp hF) (ε / (n + 1)) (div_pos hε hn)
-  filter_upwards [hh] with j hj X
-  rw [dist_comm, dist_eq_norm, ← gradient_sub]
-  calc
-    ‖gradient (F j - f) k w X‖ ≤ (n : ℝ) * ‖F j - f‖ := norm_gradient_le _ _ _ _
-    _ ≤ ((n : ℝ) + 1) * ‖F j - f‖ := by gcongr; linarith
-    _ < ((n : ℝ) + 1) * (ε / (n + 1)) := by
-      apply mul_lt_mul_of_pos_left _ hn
-      rw [@dist_eq_norm (Data n a) _ (F j) f] at hj
-      exact hj
-    _ = ε := mul_div_cancel₀ ε (ne_of_gt hn)
+    TendstoUniformly (fun j X => gradient (F j) k w X) (gradient f k w) atTop :=
+  ReasLib.tendstoUniformly_of_norm_sub_bound (fun J X => gradient J k w X) n
+    (fun u v X => gradient_sub u v k w X) (fun u X => norm_gradient_le u k w X) hF
 
 theorem component_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n a}
     (hF : Tendsto F atTop (𝓝 f)) (i : Index n a) :

@@ -1,0 +1,8 @@
+2fdd396f9bc3e60adbdc618f5a7069f916fb278df6a75d8c40d9269735762364 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+67:41-83	norm_gradient_le	by
+    apply ReasLib.norm_sum_smul_projections_le (fun i => (J ⟨k.succ, Fin.cons i w⟩).val.1 X)
+    intro i
+    exact (BoundedContinuousFunction.norm_coe_le_norm (J ⟨k.succ, Fin.cons i w⟩).val.1.toBCF X).trans
+          ((norm_fst_le (J ⟨k.succ, Fin.cons i w⟩).val).trans (norm_le_pi_norm J _))
+87:80-101	gradient_tendstoUniformly	ReasLib.tendstoUniformly_of_norm_sub_bound (fun J X => gradient J k w X) n
+    (fun u v X => gradient_sub u v k w X) (fun u X => norm_gradient_le u k w X) hF

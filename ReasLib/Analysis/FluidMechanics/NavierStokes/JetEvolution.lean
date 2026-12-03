@@ -58,4 +58,39 @@ theorem contDiff_jet_evolution {ι : Type*} [Fintype ι] {E : ℕ → Type*}
     exact ⟨_, (ContinuousLinearMap.smulRightL ℝ ℝ (E a) 1).contDiff.comp hgen,
       fun t => (hd a t).hasFDerivAt⟩
 
+/-- A coordinate derivative with coefficients bounded by B has norm at most n B. -/
+theorem norm_sum_smul_projections_le {n : ℕ} (c : Fin n → ℝ) {B : ℝ}
+    (hc : ∀ i, ‖c i‖ ≤ B) :
+    ‖∑ i, c i • (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ n * B := by
+  apply (norm_sum_le _ _).trans
+  calc
+    _ ≤ ∑ _i : Fin n, B := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [norm_smul]
+      have hp : ‖(ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)‖ ≤ 1 := by
+        apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+        intro v
+        simpa using norm_le_pi_norm v i
+      exact (mul_le_mul_of_nonneg_left hp (norm_nonneg _)).trans (by simpa using hc i)
+    _ = n * B := by simp
+
+/-- A uniform bound on the differences of jet evaluations gives uniform convergence in space. -/
+theorem tendstoUniformly_of_norm_sub_bound {E H X ι : Type*}
+    [NormedAddCommGroup E] [NormedAddCommGroup H] {l : Filter ι} {F : ι → E} {f : E}
+    (A : E → X → H) (n : ℕ) (hsub : ∀ u v x, A (u - v) x = A u x - A v x)
+    (hbound : ∀ u x, ‖A u x‖ ≤ n * ‖u‖) (hF : Filter.Tendsto F l (nhds f)) :
+    TendstoUniformly (fun j x => A (F j) x) (A f) l := by
+  rw [Metric.tendstoUniformly_iff]
+  intro ε hε
+  have hn : (0 : ℝ) < n + 1 := by positivity
+  filter_upwards [Metric.tendsto_nhds.mp hF _ (div_pos hε hn)] with j hj x
+  rw [dist_comm, dist_eq_norm, ← hsub]
+  calc
+    ‖A (F j - f) x‖ ≤ n * ‖F j - f‖ := hbound _ _
+    _ ≤ ((n : ℝ) + 1) * ‖F j - f‖ := by gcongr <;> linarith
+    _ < ((n : ℝ) + 1) * (ε / (n + 1)) :=
+      mul_lt_mul_of_pos_left (by simpa only [dist_eq_norm] using hj) hn
+    _ = ε := mul_div_cancel₀ ε (ne_of_gt hn)
+
 end ReasLib
