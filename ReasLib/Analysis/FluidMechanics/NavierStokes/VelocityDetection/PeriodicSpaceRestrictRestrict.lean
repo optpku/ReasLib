@@ -6,6 +6,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSp
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicIntegrableSumNormed
 import ReasLib.Analysis.Calculus.Deriv.AffineExtension
 import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
 
 namespace OAI
 
@@ -230,21 +231,15 @@ theorem hasDerivAt_extendedDuhamel {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     {F : ℝ → compatibleJets 2 (a + 2)} (hF : Continuous F) (t : ℝ) :
     HasDerivAt (extendedDuhamel ν F)
       ((∫ r in (0 : ℝ)..t, ν • heat ν (t-r) (laplaceJet (F r))) +
-        restrict (by omega : a ≤ a + 2) (F t)) t := by
-  have hc : Continuous (fun p : ℝ × ℝ => (p.1-p.2, F p.2)) :=
-    (continuous_fst.sub continuous_snd).prodMk (hF.comp continuous_snd)
-  have hK := (continuous_heatExtension (a := a) ν).comp hc
-  have hL := (continuous_heatExtension_derivative (a := a) ν).comp hc
-  have hd (s r : ℝ) : HasDerivAt (fun t => heatExtension ν (t-r) (F r))
-      (ν • heat ν (s-r) (laplaceJet (F r))) s := by
-    have hh := (hasDerivAt_heatExtension hν (F r) (s-r)).scomp s ((hasDerivAt_id s).sub_const r)
-    simpa only [one_smul, comp_def, id_eq] using hh
-  have hh := TimeIntegral.hasDerivAt_diagonal
-    (K := fun s r => heatExtension ν (s-r) (F r))
-    (L := fun s r => ν • heat ν (s-r) (laplaceJet (F r))) hK hL hd 0 t
-  simp only [sub_self, heatExtension_of_nonneg ν le_rfl, heat_zero] at hh
-  convert hh using 1
-  rfl
+        restrict (by omega : a ≤ a + 2) (F t)) t :=
+  by
+    have h := ReasLib.hasDerivAt_duhamelIntegral (K := heatExtension ν)
+        (D := fun s J => ν • heat ν s (laplaceJet J))
+        (continuous_heatExtension ν) (continuous_heatExtension_derivative ν)
+        (hasDerivAt_heatExtension hν) hF 0 t
+    simp only [heatExtension_of_nonneg ν le_rfl, heat_zero] at h
+    convert h using 1
+    rfl
 
 theorem hasDerivWithinAt_duhamel {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     {F : ℝ → compatibleJets 2 (a + 2)} (hF : Continuous F) {t : ℝ} (ht : 0 ≤ t) :

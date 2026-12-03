@@ -9,6 +9,7 @@ public import ReasLib.Analysis.Calculus.ContDiff.JetEvaluation
 public import ReasLib.Analysis.Calculus.Deriv.AffineExtension
 public import ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
 public import ReasLib.Analysis.Calculus.DirectionalMoment
+public import ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
 public import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
 public import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 public import ReasLib.Analysis.FluidMechanics.NavierStokes.DriftKernel
