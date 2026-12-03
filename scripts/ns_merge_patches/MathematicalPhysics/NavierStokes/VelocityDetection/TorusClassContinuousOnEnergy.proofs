@@ -1,0 +1,10 @@
+a00e9e734bd53e90eeb61d5f42c1937b4a52520827dc43cccd520c257ef43d98 ReasLib.Analysis.FluidMechanics.NavierStokes.Energy.Domain
+127:67-131	lap_sub	energyDomain.lap_sub hf hg x
+134:41-150	SliceH2.sub	by
+    have h := ReasLib.NavierStokes.EnergyDomain.SliceH2.sub energyDomain hv.toEnergyDomain
+      hU.toEnergyDomain (fun i => periodic_sub (hv.per i) (hU.per i))
+    exact ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable, h.second_square_integrable⟩
+153:38-160	PressureH1.sub	by
+    have h := ReasLib.NavierStokes.EnergyDomain.PressureH1.sub energyDomain hp.toEnergyDomain
+      hq.toEnergyDomain (periodic_sub hp.per hq.per)
+    exact ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable⟩

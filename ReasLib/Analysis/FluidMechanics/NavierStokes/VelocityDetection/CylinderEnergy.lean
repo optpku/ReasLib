@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/CylinderEnergy.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.Cylinder
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Energy.Domain
 
 namespace OAI
 
@@ -124,40 +125,22 @@ theorem difference_zero
     (he t ht).square_integrable (hz t ht)
 
 theorem lap_sub {f g : Space → ℝ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
-    (x : Space) : lap (fun y => f y - g y) x = lap f x - lap g x := by
-  have hd : ∀ i, D i (fun y => f y - g y) = fun y => D i f y - D i g y :=
-    fun i => funext (D_sub (hf.differentiable (by norm_num)) (hg.differentiable (by norm_num)) i)
-  simp only [lap, hd, D_sub ((contDiff_D hf _).differentiable (by norm_num))
-    ((contDiff_D hg _).differentiable (by norm_num)), Finset.sum_sub_distrib]
+    (x : Space) : lap (fun y => f y - g y) x = lap f x - lap g x :=
+  energyDomain.lap_sub hf hg x
 
 theorem SliceH2.sub {v U : Space → Vect} (hv : SliceH2 v) (hU : SliceH2 U) :
-    SliceH2 (fun x i => v x i - U x i) := by
-  have hd (i k : Fin 3) : D k (fun x => v x i - U x i) =
-      fun x => D k (fun y => v y i) x - D k (fun y => U y i) x :=
-    funext (D_sub ((hv.smooth i).differentiable (by norm_num))
-      ((hU.smooth i).differentiable (by norm_num)) k)
-  refine ⟨fun i => (hv.smooth i).sub (hU.smooth i),
-    fun i => periodic_sub (hv.per i) (hU.per i),
-    fun i => (hv.square_integrable i).sub (hU.square_integrable i), ?_, ?_⟩
-  · intro i k
-    rw [hd]
-    exact (hv.derivative_square_integrable i k).sub (hU.derivative_square_integrable i k)
-  · intro i k l
-    rw [hd]
-    change MemLp (fun x => D l (fun y => D k (fun z => v z i) y - D k (fun z => U z i) y) x) 2 measure
-    simp_rw [D_sub ((contDiff_D (hv.smooth i) k).differentiable (by norm_num))
-      ((contDiff_D (hU.smooth i) k).differentiable (by norm_num))]
-    exact (hv.second_square_integrable i k l).sub (hU.second_square_integrable i k l)
+    SliceH2 (fun x i => v x i - U x i) :=
+  by
+    have h := ReasLib.NavierStokes.EnergyDomain.SliceH2.sub energyDomain hv.toEnergyDomain
+      hU.toEnergyDomain (fun i => periodic_sub (hv.per i) (hU.per i))
+    exact ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable, h.second_square_integrable⟩
 
 theorem PressureH1.sub {p q : Space → ℝ} (hp : PressureH1 p) (hq : PressureH1 q) :
-    PressureH1 (fun x => p x - q x) := by
-  refine ⟨hp.smooth.sub hq.smooth, periodic_sub hp.per hq.per,
-    hp.square_integrable.sub hq.square_integrable, ?_⟩
-  intro k
-  change MemLp (fun x => D k (fun y => p y - q y) x) 2 measure
-  simp_rw [D_sub (hp.smooth.differentiable (by norm_num))
-    (hq.smooth.differentiable (by norm_num))]
-  exact (hp.derivative_square_integrable k).sub (hq.derivative_square_integrable k)
+    PressureH1 (fun x => p x - q x) :=
+  by
+    have h := ReasLib.NavierStokes.EnergyDomain.PressureH1.sub energyDomain hp.toEnergyDomain
+      hq.toEnergyDomain (periodic_sub hp.per hq.per)
+    exact ⟨h.smooth, h.per, h.square_integrable, h.derivative_square_integrable⟩
 
 theorem measure_univ : measure univ = ⊤ := by
   rw [measure, ← Set.univ_prod_univ, Measure.prod_prod,

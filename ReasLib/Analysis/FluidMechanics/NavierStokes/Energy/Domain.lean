@@ -215,6 +215,47 @@ structure PressureH1 (q : X → ℝ) : Prop where
   derivative_square_integrable : ∀ k, MemLp (G.D k q) 2 G.measure
 
 omit [OpensMeasurableSpace X] in
+theorem lap_sub {f g : X → ℝ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
+    (x : X) : G.lap (fun y => f y - g y) x = G.lap f x - G.lap g x := by
+  have hd : ∀ i, G.D i (fun y => f y - g y) = fun y => G.D i f y - G.D i g y :=
+    fun i => funext (G.D_sub (hf.differentiable (by norm_num)) (hg.differentiable (by norm_num)) i)
+  simp only [lap, hd, G.D_sub ((G.contDiff_D hf _).differentiable (by norm_num))
+    ((G.contDiff_D hg _).differentiable (by norm_num)), Finset.sum_sub_distrib]
+
+omit [OpensMeasurableSpace X] in
+theorem SliceH2.sub {v U : X → (Fin 3 → ℝ)} (hv : G.SliceH2 v) (hU : G.SliceH2 U)
+    (hper : ∀ i, G.admissible (fun x => v x i - U x i)) :
+    G.SliceH2 (fun x i => v x i - U x i) := by
+  have hd (i k : Fin 3) : G.D k (fun x => v x i - U x i) =
+      fun x => G.D k (fun y => v y i) x - G.D k (fun y => U y i) x :=
+    funext (G.D_sub ((hv.smooth i).differentiable (by norm_num))
+      ((hU.smooth i).differentiable (by norm_num)) k)
+  refine ⟨fun i => (hv.smooth i).sub (hU.smooth i),
+    hper,
+    fun i => (hv.square_integrable i).sub (hU.square_integrable i), ?_, ?_⟩
+  · intro i k
+    rw [hd]
+    exact (hv.derivative_square_integrable i k).sub (hU.derivative_square_integrable i k)
+  · intro i k l
+    rw [hd]
+    change MemLp (fun x => G.D l (fun y => G.D k (fun z => v z i) y - G.D k (fun z => U z i) y) x) 2 G.measure
+    simp_rw [G.D_sub ((G.contDiff_D (hv.smooth i) k).differentiable (by norm_num))
+      ((G.contDiff_D (hU.smooth i) k).differentiable (by norm_num))]
+    exact (hv.second_square_integrable i k l).sub (hU.second_square_integrable i k l)
+
+omit [OpensMeasurableSpace X] in
+theorem PressureH1.sub {p q : X → ℝ} (hp : G.PressureH1 p) (hq : G.PressureH1 q)
+    (hper : G.admissible (fun x => p x - q x)) :
+    G.PressureH1 (fun x => p x - q x) := by
+  refine ⟨hp.smooth.sub hq.smooth, hper,
+    hp.square_integrable.sub hq.square_integrable, ?_⟩
+  intro k
+  change MemLp (fun x => G.D k (fun y => p y - q y) x) 2 G.measure
+  simp_rw [G.D_sub (hp.smooth.differentiable (by norm_num))
+    (hq.smooth.differentiable (by norm_num))]
+  exact (hp.derivative_square_integrable k).sub (hq.derivative_square_integrable k)
+
+omit [OpensMeasurableSpace X] in
 theorem integrable_energy {e : X → (Fin 3 → ℝ)} (h2 : ∀ i, MemLp (fun x => e x i) 2 G.measure) :
     Integrable (fun x => ∑ i, (e x i)^2) G.measure :=
   integrable_finsetSum _ (fun i _ => G.integrable_sq_L2 (h2 i))
