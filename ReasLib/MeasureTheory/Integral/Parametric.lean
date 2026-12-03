@@ -79,4 +79,21 @@ public theorem hasDerivAt_integral_of_dominated_on_open
       (F' := fun y ω ↦ f' ω y) (hI_open.mem_nhds hx) h_meas (h_int x hx)
       (deriv_slice_aestronglyMeasurable hI_open hx h_int h_diff) h_bound h_bound_int h_diff
 
+/-- Differentiate a parameter-dependent integral whose derivative is a finite sum of integrable terms. -/
+public theorem hasDerivAt_integral_sum_of_dominated {X E ι : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] {μ : Measure X}
+    (F : ℝ → X → E) (D : ι → ℝ → X → E) (s : ℝ) {bound : X → ℝ}
+    (hF : ∀ r, Integrable (F r) μ) (hD : ∀ i, Integrable (D i s) μ)
+    (hb : Integrable bound μ) (hle : ∀ x r, ‖∑ i, D i r x‖ ≤ bound x)
+    (hd : ∀ x r, HasDerivAt (fun t => F t x) (∑ i, D i r x) r) :
+    HasDerivAt (fun t => ∫ x, F t x ∂μ) (∑ i, ∫ x, D i s x ∂μ) s := by
+  have hint := integrable_finsetSum Finset.univ (fun i _ => hD i)
+  have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := F) (F' := fun r x => ∑ i, D i r x) (s := Set.univ) univ_mem
+    (Eventually.of_forall fun r => (hF r).aestronglyMeasurable) (hF s)
+    hint.aestronglyMeasurable (Eventually.of_forall fun x r _ => hle x r) hb
+    (Eventually.of_forall fun x r _ => hd x r)
+  rw [integral_finsetSum Finset.univ (fun i _ => hD i)] at h
+  exact h.2
+
 end MeasureTheory

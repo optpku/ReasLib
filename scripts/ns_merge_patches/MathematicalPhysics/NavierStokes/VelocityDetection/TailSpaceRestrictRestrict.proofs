@@ -1,4 +1,4 @@
-a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
+a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange ReasLib.MeasureTheory.Integral.Parametric
 141:40-157	hasDerivAt_heat	ReasLib.hasDerivAt_heatTimeChange (hasDerivAt_average_normal_laplace J) hν ht
 162:43-178	hasDerivWithinAt_heat_zero	by
     simpa only [heat_zero] using
@@ -7,3 +7,13 @@ a191300d3d4c9ff24c13a916861e58f29f74c11acb263d505414278340664b27 ReasLib.Analysi
         (continuous_heat ν (restrict (by omega : a ≤ a + 2) J)).continuousWithinAt
         ((continuous_heat ν (laplaceJet J)).const_smul ν).continuousWithinAt
         (fun _ ht => hasDerivAt_heat hν ht J))
+86:72-103	hasDerivAt_average_normal	by
+    apply MeasureTheory.hasDerivAt_integral_sum_of_dominated
+      (fun r Y => normal 2 Y • translate (r • Y) (restrict (Nat.le_succ a) J))
+      (fun i r Y => momentKernel i Y • translate (r • Y) (differentiate i J)) s
+      (bound := fun Y => (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖)
+    · exact fun r => integrable_average (integrable_normal 2) r _
+    · exact fun i => integrable_average (integrable_momentKernel i) s _
+    · exact (integrable_sum_normed (fun i : Fin 2 => (integrable_momentKernel i).norm)).mul_const ‖J‖
+    · exact norm_normalAverageDerivative J
+    · exact hasDerivAt_normal_integrand J

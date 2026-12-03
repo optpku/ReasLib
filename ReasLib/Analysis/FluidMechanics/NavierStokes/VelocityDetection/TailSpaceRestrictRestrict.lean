@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceIntegrableKernelValue
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.IntegrableSumNormed
 import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
+import ReasLib.MeasureTheory.Integral.Parametric
 
 namespace OAI
 
@@ -85,24 +86,17 @@ private theorem hasDerivAt_normal_integrand {a : ℕ} (J : compatibleJets 2 (a +
 
 theorem hasDerivAt_average_normal {a : ℕ} (J : compatibleJets 2 (a + 1)) (s : ℝ) :
     HasDerivAt (fun r => average (normal 2) r (restrict (Nat.le_succ a) J))
-      (∑ i : Fin 2, average (momentKernel i) s (differentiate i J)) s := by
-  have hB : Integrable (fun Y => (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖) :=
-    (integrable_sum_normed (fun i : Fin 2 => (integrable_momentKernel i).norm)).mul_const ‖J‖
-  have hh := hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (F := fun r Y => normal 2 Y • translate (r • Y) (restrict (Nat.le_succ a) J))
-    (F' := normalAverageDerivative J) (bound := fun Y => (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖)
-    (x₀ := s) (s := univ) (univ_mem : Set.univ ∈ 𝓝 s)
-    (Eventually.of_forall (fun r => (integrable_average (a := a) (integrable_normal 2) r (restrict (Nat.le_succ a) J)).aestronglyMeasurable))
-    (integrable_average (a := a) (integrable_normal 2) s (restrict (Nat.le_succ a) J)) (normalAverageDerivative_integrable J s).aestronglyMeasurable
-    (Eventually.of_forall (fun Y r _ => norm_normalAverageDerivative J Y r)) hB
-    (Eventually.of_forall (fun Y r _ => hasDerivAt_normal_integrand J Y r))
-  have he : (∫ Y, normalAverageDerivative J s Y) =
-      ∑ i : Fin 2, average (momentKernel i) s (differentiate i J) := by
-    change (∫ Y, ∑ i : Fin 2, momentKernel i Y • translate (s • Y) (differentiate i J)) = _
-    exact integral_finsetSum Finset.univ (fun i _ =>
-      integrable_average (a := a) (integrable_momentKernel i) s (differentiate i J))
-  rw [he] at hh
-  exact hh.2
+      (∑ i : Fin 2, average (momentKernel i) s (differentiate i J)) s :=
+  by
+    apply MeasureTheory.hasDerivAt_integral_sum_of_dominated
+      (fun r Y => normal 2 Y • translate (r • Y) (restrict (Nat.le_succ a) J))
+      (fun i r Y => momentKernel i Y • translate (r • Y) (differentiate i J)) s
+      (bound := fun Y => (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖)
+    · exact fun r => integrable_average (integrable_normal 2) r _
+    · exact fun i => integrable_average (integrable_momentKernel i) s _
+    · exact (integrable_sum_normed (fun i : Fin 2 => (integrable_momentKernel i).norm)).mul_const ‖J‖
+    · exact norm_normalAverageDerivative J
+    · exact hasDerivAt_normal_integrand J
 
 def laplaceJet {n a : ℕ} (J : compatibleJets n (a + 2)) : compatibleJets n a :=
   ∑ i : Fin n, differentiate i (differentiate i J)
