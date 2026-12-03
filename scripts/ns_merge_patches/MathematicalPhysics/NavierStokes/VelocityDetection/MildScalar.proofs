@@ -17,3 +17,9 @@ b38f60fd5015643db38333af43bdd3ba7a18daaf0e54591d7a2ba9af7637fc61 ReasLib.Analysi
     · intro i x
       exact (norm_product_le _ _).trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (norm_extend_le hT (W i) r) (by positivity)) (norm_nonneg x))
+137:80-151	existsUnique_mild	by
+    simpa only [sourceCurve_apply, driftKernel_apply, integral_neg, sub_eq_add_neg] using
+      (existsUnique_pointwise hT (driftKernel hT (ν := ν) W)
+        (driftBound (ν := ν) W) (continuousOn_driftKernel hT hν W)
+        (integrableOn_driftBound hT W) (fun s _ => driftBound_nonneg W s)
+        (fun s hs r J => norm_driftKernel_le hT hν W hs.1 r J) (sourceCurve hT (ν := ν) g))

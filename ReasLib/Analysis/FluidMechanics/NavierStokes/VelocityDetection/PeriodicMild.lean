@@ -111,21 +111,13 @@ theorem existsUnique_mild (g : TimeCurve T a) :
       q t = (∫ s in Ioc (0 : ℝ) t.val, heat ν s (extend hT g (t.val - s))) -
         ∫ s in Ioc (0 : ℝ) t.val,
           ∑ i : Fin 2, heatGradient ν s i
-            (product (extend hT (W i) (t.val - s)) (extend hT q (t.val - s))) := by
-  have heq (q : TimeCurve T a) : (∀ t : Icc (0 : ℝ) T,
-        q t = sourceCurve hT (ν := ν) g t +
-          ∫ s in Ioc (0 : ℝ) t.val,
-            driftKernel hT (ν := ν) W s (t.val - s) (extend hT q (t.val - s))) ↔
-      (∀ t : Icc (0 : ℝ) T,
-        q t = (∫ s in Ioc (0 : ℝ) t.val, heat ν s (extend hT g (t.val - s))) -
-          ∫ s in Ioc (0 : ℝ) t.val,
-            ∑ i : Fin 2, heatGradient ν s i
-              (product (extend hT (W i) (t.val - s)) (extend hT q (t.val - s)))) := by
-    simp only [sourceCurve_apply, driftKernel_apply, integral_neg, sub_eq_add_neg]
-  exact (existsUnique_congr heq).mp (existsUnique_pointwise hT (driftKernel hT (ν := ν) W)
-    (driftBound (ν := ν) W) (continuousOn_driftKernel hT hν W)
-    (integrableOn_driftBound hT W) (fun s _ => driftBound_nonneg W s)
-    (fun s hs r J => norm_driftKernel_le hT hν W hs.1 r J) (sourceCurve hT (ν := ν) g))
+            (product (extend hT (W i) (t.val - s)) (extend hT q (t.val - s))) :=
+  by
+    simpa only [sourceCurve_apply, driftKernel_apply, integral_neg, sub_eq_add_neg] using
+      (existsUnique_pointwise hT (driftKernel hT (ν := ν) W)
+        (driftBound (ν := ν) W) (continuousOn_driftKernel hT hν W)
+        (integrableOn_driftBound hT W) (fun s _ => driftBound_nonneg W s)
+        (fun s hs r J => norm_driftKernel_le hT hν W hs.1 r J) (sourceCurve hT (ν := ν) g))
 
 end VelocityDetection.PeriodicMild
 end
