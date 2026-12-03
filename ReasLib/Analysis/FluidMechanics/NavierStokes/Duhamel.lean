@@ -87,4 +87,14 @@ theorem hasDerivAt_duhamelIntegral {X E : Type*} [TopologicalSpace X]
     (K := fun s r => K (s - r) (F r)) (L := fun s r => D (s - r) (F r))
     (hK.comp hc) (hD.comp hc) h a t
 
+/-- A Volterra integral at time `t ≤ T` depends only on kernel values with
+nonnegative elapsed time and lag in `[0,T]`. -/
+theorem integral_timeLag_congr {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {K L : ℝ → E} {t T : ℝ} (ht : t ≤ T)
+    (h : ∀ s ∈ Ioc 0 t, t - s ∈ Icc 0 T → K s = L s) :
+    (∫ s in Ioc 0 t, K s) = ∫ s in Ioc 0 t, L s := by
+  apply setIntegral_congr_fun measurableSet_Ioc
+  intro s hs
+  exact h s hs ⟨sub_nonneg.mpr hs.2, (sub_le_self _ hs.1.le).trans ht⟩
+
 end ReasLib

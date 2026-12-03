@@ -1,0 +1,13 @@
+1c238595e829c96224b74a72ea4f3e1b8fbe41f201dcb67d2732202a4a4dae53 ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
+124:75-141	short_evolution	by
+    apply mild_unique hS hν _ _ ?_ (evolution_mild hS hν _ _)
+    intro t
+    let t' : Icc (0 : ℝ) T := ⟨t.val, t.property.1, t.property.2.trans hST⟩
+    change evolution hT hν W g t' = _
+    rw [evolution_mild hT hν W g t', sourceCurve_apply, sourceCurve_apply]
+    apply congrArg₂ (· + ·)
+    · apply ReasLib.integral_timeLag_congr t.property.2
+      intro s _ hr
+      exact congrArg (heat ν s) (extend_shortCurve hS hT hST g hr).symm
+    · exact ReasLib.integral_timeLag_congr t.property.2 fun s _ hr =>
+        (short_driftKernel hS hT hST W (evolution hT hν W g) ν s hr).symm

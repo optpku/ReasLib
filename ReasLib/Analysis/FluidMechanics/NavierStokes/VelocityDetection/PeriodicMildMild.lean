@@ -2,6 +2,7 @@
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.MachineCylinder
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicMild
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSpaceRestrictLApply
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
 
 namespace OAI
 
@@ -122,24 +123,19 @@ theorem short_driftKernel (hS : 0 ≤ S) (hT : 0 ≤ T) (hST : S ≤ T)
 theorem short_evolution (hS : 0 ≤ S) (hT : 0 ≤ T) (hST : S ≤ T) (hν : 0 < ν)
     (W : Fin 2 → TimeCurve T a) (g : TimeCurve T a) :
     shortCurve hST (evolution hT hν W g) =
-      evolution hS hν (fun i => shortCurve hST (W i)) (shortCurve hST g) := by
-  apply mild_unique hS hν _ _ ?_ (evolution_mild hS hν _ _)
-  intro t
-  let t' : Icc (0 : ℝ) T := ⟨t.val, t.property.1, t.property.2.trans hST⟩
-  have hh := evolution_mild hT hν W g t'
-  change evolution hT hν W g t' = _
-  rw [hh, sourceCurve_apply, sourceCurve_apply]
-  apply congrArg₂ (· + ·)
-  · apply setIntegral_congr_fun measurableSet_Ioc
-    intro s hs
-    change heat ν s (extend hT g (t.val - s)) = heat ν s (extend hS (shortCurve hST g) (t.val - s))
-    rw [extend_shortCurve hS hT hST g (show t.val - s ∈ Icc 0 S by
-      constructor <;> linarith [hs.1, hs.2, t.property.2])]
-  · apply setIntegral_congr_fun measurableSet_Ioc
-    intro s hs
-    have hr : t.val - s ∈ Icc 0 S := by
-      constructor <;> linarith [hs.1, hs.2, t.property.2]
-    exact (short_driftKernel hS hT hST W (evolution hT hν W g) ν s hr).symm
+      evolution hS hν (fun i => shortCurve hST (W i)) (shortCurve hST g) :=
+  by
+    apply mild_unique hS hν _ _ ?_ (evolution_mild hS hν _ _)
+    intro t
+    let t' : Icc (0 : ℝ) T := ⟨t.val, t.property.1, t.property.2.trans hST⟩
+    change evolution hT hν W g t' = _
+    rw [evolution_mild hT hν W g t', sourceCurve_apply, sourceCurve_apply]
+    apply congrArg₂ (· + ·)
+    · apply ReasLib.integral_timeLag_congr t.property.2
+      intro s _ hr
+      exact congrArg (heat ν s) (extend_shortCurve hS hT hST g hr).symm
+    · exact ReasLib.integral_timeLag_congr t.property.2 fun s _ hr =>
+        (short_driftKernel hS hT hST W (evolution hT hν W g) ν s hr).symm
 
 end VelocityDetection.PeriodicMild
 end
