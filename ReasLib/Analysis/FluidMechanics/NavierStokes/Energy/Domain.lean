@@ -5,6 +5,7 @@ adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0).
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic
@@ -254,6 +255,31 @@ theorem PressureH1.sub {p q : X → ℝ} (hp : G.PressureH1 p) (hq : G.PressureH
   simp_rw [G.D_sub (hp.smooth.differentiable (by norm_num))
     (hq.smooth.differentiable (by norm_num))]
   exact (hp.derivative_square_integrable k).sub (hq.derivative_square_integrable k)
+
+omit [OpensMeasurableSpace X] in
+theorem energy_eq_L2 (e : X → (Fin 3 → ℝ)) (E : Fin 3 → Lp ℝ 2 G.measure)
+    (hE : ∀ i, (fun x => E i x) =ᵐ[G.measure] (fun x => e x i)) :
+    G.energy e = ∑ i, ‖E i‖^2 := by
+  have h2 (i : Fin 3) : MemLp (fun x => e x i) 2 G.measure := (memLp_congr_ae (hE i)).mp (Lp.memLp (E i))
+  rw [energy, integral_finsetSum _ (fun i _ => G.integrable_sq_L2 (h2 i))]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← real_inner_self_eq_norm_sq, L2.inner_def]
+  apply integral_congr_ae
+  filter_upwards [hE i] with x hx
+  simp [hx, sq]
+
+omit [OpensMeasurableSpace X] in
+/-- Vanishing energy forces each component to vanish almost everywhere. -/
+theorem ae_zero_of_energy_zero {e : X → (Fin 3 → ℝ)}
+    (h2 : ∀ i, MemLp (fun x => e x i) 2 G.measure) (hz : G.energy e = 0) (i : Fin 3) :
+    (fun x => e x i) =ᵐ[G.measure] 0 := by
+  let E (j : Fin 3) := (h2 j).toLp (fun x => e x j)
+  have hE (j : Fin 3) : (fun x => E j x) =ᵐ[G.measure] (fun x => e x j) := (h2 j).coeFn_toLp
+  have hsum := (G.energy_eq_L2 e E hE).symm.trans hz
+  have hsq := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg ‖E j‖)).mp hsum i (Finset.mem_univ i)
+  have hi : E i = 0 := norm_eq_zero.mp (by nlinarith only [hsq, norm_nonneg (E i)])
+  exact (hE i).symm.trans (by simpa only [hi] using Lp.coeFn_zero ℝ 2 G.measure)
 
 omit [OpensMeasurableSpace X] in
 theorem integrable_energy {e : X → (Fin 3 → ℝ)} (h2 : ∀ i, MemLp (fun x => e x i) 2 G.measure) :

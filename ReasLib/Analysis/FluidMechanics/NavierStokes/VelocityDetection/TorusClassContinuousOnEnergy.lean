@@ -38,15 +38,8 @@ abbrev L2Space := Lp ℝ 2 measure
 
 theorem energy_eq_L2 (e : Space → Vect) (E : Fin 3 → L2Space)
     (hE : ∀ i, (fun x => E i x) =ᵐ[measure] (fun x => e x i)) :
-    energy e = ∑ i, ‖E i‖^2 := by
-  have h2 (i : Fin 3) : MemLp (fun x => e x i) 2 measure := (memLp_congr_ae (hE i)).mp (Lp.memLp (E i))
-  rw [energy, integral_finsetSum _ (fun i _ => integrable_sq_L2 (h2 i))]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [← real_inner_self_eq_norm_sq, L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [hE i] with x hx
-  simp [hx, sq]
+    energy e = ∑ i, ‖E i‖^2 :=
+  energyDomain.energy_eq_L2 e E hE
 
 theorem periodic_eq_zero_of_ae {f : Space → ℝ} (hf : Continuous f) (hp : periodic f)
     (hz : f =ᵐ[measure] 0) : ∀ x, f x = 0 := by
@@ -72,18 +65,11 @@ theorem periodic_eq_zero_of_ae {f : Space → ℝ} (hf : Continuous f) (hp : per
 
 theorem eq_zero_of_energy_zero {e : Space → Vect} (he : ∀ i, Continuous (fun x => e x i))
     (hp : ∀ i, periodic (fun x => e x i)) (h2 : ∀ i, MemLp (fun x => e x i) 2 measure)
-    (hz : energy e = 0) : ∀ x, e x = 0 := by
-  let E : Fin 3 → L2Space := fun i => (h2 i).toLp (fun x => e x i)
-  have hE (i : Fin 3) : (fun x => E i x) =ᵐ[measure] (fun x => e x i) := (h2 i).coeFn_toLp
-  have hsum : ∑ i, ‖E i‖^2 = 0 := (energy_eq_L2 e E hE).symm.trans hz
-  have hnorm (i : Fin 3) : E i = 0 := by
-    have hsq := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg ‖E j‖)).mp hsum i (Finset.mem_univ i)
-    apply norm_eq_zero.mp
-    nlinarith only [hsq, norm_nonneg (E i)]
-  intro x
-  ext i
-  exact periodic_eq_zero_of_ae (he i) (hp i)
-    ((hE i).symm.trans (by simpa only [hnorm i] using Lp.coeFn_zero ℝ 2 measure)) x
+    (hz : energy e = 0) : ∀ x, e x = 0 :=
+  by
+    intro x
+    ext i
+    exact periodic_eq_zero_of_ae (he i) (hp i) (energyDomain.ae_zero_of_energy_zero h2 hz i) x
 
 theorem difference_zero
     {e de v U : ℝ → Space → Vect} {q : ℝ → Space → ℝ}

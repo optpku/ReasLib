@@ -252,15 +252,8 @@ abbrev L2Space : Type :=
 
 theorem energy_eq_L2 (e : Space → Vect) (E : Fin 3 → L2Space)
     (hE : ∀ i, (fun x => E i x) =ᵐ[measure] (fun x => e x i)) :
-    energy e = ∑ i, ‖E i‖^2 := by
-  have h2 (i : Fin 3) : MemLp (fun x => e x i) 2 measure := (memLp_congr_ae (hE i)).mp (Lp.memLp (E i))
-  rw [energy, integral_finsetSum _ (fun i _ => integrable_sq_L2 (h2 i))]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [← real_inner_self_eq_norm_sq, L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [hE i] with x hx
-  simp [hx, sq]
+    energy e = ∑ i, ‖E i‖^2 :=
+  energyDomain.energy_eq_L2 e E hE
 
 theorem work_eq_L2 (e g : Space → Vect) (E G : Fin 3 → L2Space)
     (hE : ∀ i, (fun x => E i x) =ᵐ[measure] (fun x => e x i))

@@ -10,3 +10,4 @@
 284:55-285	integrable_work	energyDomain.integrable_work (e := e) (g := g) he hg
 287:58-288	energy_nonneg	energyDomain.energy_nonneg e
 311:35-385	difference_energy_inequality	energyDomain.difference_energy_inequality (v := v) (U := U) hν hB he.toEnergyDomain hv hvp hU hq.toEnergyDomain hvb hDvb hDUb hvdiv hediv hpde
+398:30-406	energy_eq_L2	energyDomain.energy_eq_L2 e E hE
